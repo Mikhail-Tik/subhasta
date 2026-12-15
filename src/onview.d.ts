@@ -122,6 +122,8 @@ interface OnViewEvent {
   sessionDates?:string[]
   starts?:Record<string,string[]>
   startUrls?:Record<string,string>
+  /** Local end as explicitly published for that date and start. */
+  finishes?:Record<string,Record<string,{at:string,url:string}>>
   bySchedule?:true
   title:OnViewText
   from:string

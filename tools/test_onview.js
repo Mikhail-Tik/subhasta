@@ -1485,3 +1485,16 @@ test('five document walks reuse the same street lines and preserve the general e
   }
   assert.equal(seen.size,15);
 });
+
+test('explicit session finishes require an existing start, local time and organiser evidence',()=>{
+  for(const mutate of [
+    e=>{e.finishes={};},
+    e=>{e.starts=undefined;},
+    e=>{e.finishes['2026-12-16']['15:01']=e.finishes['2026-12-16']['15:00'];},
+    (e,f)=>{f.url='https://www.maisonsvictorhugo.paris.fr/paris/agenda?event=332';},
+    (e,f)=>{delete f.url;}, (e,f)=>{f.at='24:01';}, (e,f)=>{f.at='15:00';}
+  ])rejectMutation(data=>{
+    const e=data.events.find(e=>e.id==='par-car-hat');
+    mutate(e,e.finishes['2026-12-16']['15:00']);
+  });
+});

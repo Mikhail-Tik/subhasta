@@ -51,11 +51,17 @@ function ovEventStatus(event){
   if(day<event.from)return 'upcoming';
   return day>event.to?'ended':ovOnDay(event,day)?'current':'scheduled';
 }
+// Dates and start times retain their original keys in old invitations.
+/** @param {OnViewEvent} event @param {string} day @param {string} at */
+function ovSlotText(event,day,at){
+  const finish=event.finishes?.[day]?.[at];
+  return finish?at+'–'+finish.at:at;
+}
 /** @param {OnViewEvent} event */
 function ovPeriod(event){
   if(event.starts){
     const days=Object.keys(event.starts).sort();
-    const list=days.map(day=>ovDate(day)+' · '+event.starts?.[day].join(' / ')).join(' · ');
+    const list=days.map(day=>ovDate(day)+' · '+event.starts?.[day].map(at=>ovSlotText(event,day,at)).join(' / ')).join(' · ');
     return days.at(-1)===event.to?list:list+ovText(' · окончание ',' · ends ')+ovDate(event.to);
   }
   if(event.sessionDates)return event.sessionDates.map(d=>ovDate(d)).join(' · ');

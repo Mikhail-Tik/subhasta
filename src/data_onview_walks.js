@@ -859,7 +859,7 @@ const OV_EVENT_QUESTIONS=[
 // or waiting until opening. A clock comparison never establishes admission.
 /** @typedef {{status:'outdoor'|'unknown'|'unconfirmed'|'special'|'before-start'|'at-start'|'after-start'|'venue-closed'|'event-closed'|
  * 'before-open'|'within-hours'|'at-last-entry'|'after-last-entry'|'at-close'|'after-close',
- * agreed?:string,starts?:string[],hours?:NonNullable<OnViewCalendar['hours']>[number],url?:string,note?:OnViewText}} OvArrivalCheck */
+ * agreed?:string,starts?:string[],finishes?:NonNullable<OnViewEvent["finishes"]>[string],hours?:NonNullable<OnViewCalendar['hours']>[number],url?:string,note?:OnViewText}} OvArrivalCheck */
 /** @typedef {OvArrivalCheck & {venueId:string,minutes:number,day:string,time:string}} OvArrival */
 /** Compare the civil time on the arrival date, including a change of day.
  * @param {OnViewVenue} v @param {string} day @param {string} time
@@ -878,7 +878,7 @@ function ovArrivalCheck(v,day,time,event,choice){
       const starts=agreed?[agreed]:list;
       // A missed matinee does not rule out an advertised evening performance.
       const next=starts.find(at=>at>=time);
-      return {status:!next?'after-start':next===time?'at-start':'before-start',starts,url,...(agreed?{agreed}:{})};
+      return {status:!next?'after-start':next===time?'at-start':'before-start',starts,url,...(event.finishes?.[day]?{finishes:event.finishes[day]}:{}),...(agreed?{agreed}:{})};
     }
     // A specific session, lecture or tour can have separate access.
     if(event.category!=='exhibition'||event.sessionDates||event.from===event.to)
@@ -931,7 +931,7 @@ function ovWalkArrivals(p){
 // Keep the original arrival day as the date of each document and selection.
 // Only a later bound is returned. No visit, queue or show duration is assumed.
 /** @typedef {{index:number,from:number,since:string,day:string,time:string,
- * delay:number,limit?:string,status:OvArrivalCheck['status']}} OvVisitBound */
+ * delay:number,limit?:string,finish?:{start:string,url:string},status:OvArrivalCheck['status']}} OvVisitBound */
 /** @param {Parameters<typeof ovWalkArrivals>[0]} p
  * @param {OvArrival[]} [rows] @returns {OvVisitBound[]} */
 function ovVisitBounds(p,rows=ovWalkArrivals(p)){
@@ -948,6 +948,8 @@ function ovVisitBounds(p,rows=ovWalkArrivals(p)){
   /** @type {OvVisitBound[]} */
   const bounds=[];
   let delay=0,from=-1,since='';
+  /** @type {OvVisitBound['finish']} */
+  let finish;
   for(const [index,row] of rows.entries()){
     if(!delay&&index===rows.length-1)break;
     const arrival=row.minutes+delay;
@@ -960,6 +962,8 @@ function ovVisitBounds(p,rows=ovWalkArrivals(p)){
     /** @type {OvArrivalCheck['status']} */
     let status='unknown';
     let limit,waitFor,waitUntil=NaN;
+    /** @type {OvVisitBound['finish']} */
+    let attended;
     if(row.url&&row.starts?.length){
       const slots=row.starts.map(at=>({at,minute:instant(at)}));
       if(slots.every(s=>Number.isFinite(s.minute))){
@@ -968,7 +972,22 @@ function ovVisitBounds(p,rows=ovWalkArrivals(p)){
         const next=slots.find(s=>s.minute>=arrival);
         limit=(next||slots[slots.length-1]).at;
         status=!next?'after-start':next.minute===arrival?'at-start':'before-start';
-        if(next){waitFor=next.at;waitUntil=next.minute;}
+        if(next){
+          // For an open choice, take the earliest possible departure over
+          // all reachable slots. A later short event may end sooner. If no
+          // end was published the start remains the only lower bound.
+          let earliest=Infinity;
+          for(const slot of slots){
+            if(slot.minute<arrival)continue;
+            const end=row.finishes?.[slot.at],until=end?instant(end.at):NaN;
+            const known=end&&until>slot.minute;
+            const release=known?until:slot.minute;
+            if(release>=earliest)continue;
+            earliest=waitUntil=release;
+            waitFor=known?end.at:slot.at;
+            attended=known?{start:slot.at,url:end.url}:undefined;
+          }
+        }
       }
     }else if(row.url&&row.hours){
       const {open,close,lastEntry}=row.hours;
@@ -986,9 +1005,9 @@ function ovVisitBounds(p,rows=ovWalkArrivals(p)){
         }
       }
     }
-    if(delay)bounds.push({index,from,since,...project(arrival),delay,status,limit});
+    if(delay)bounds.push({index,from,since,...project(arrival),delay,status,limit,...(finish?{finish}:{})});
     if(waitFor&&waitUntil>arrival){
-      delay=waitUntil-row.minutes;from=index;since=waitFor;
+      delay=waitUntil-row.minutes;from=index;since=waitFor;finish=attended;
     }
   }
   return bounds;

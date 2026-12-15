@@ -156,6 +156,32 @@ async function audit(){
     await get('#ow-show-tul-drama').selectOption('tul-nutcracker');
     assert(!p.url().includes('~s1:'));
     assert.equal(await get(radio).count(),0);
+    const marais='paris-carnavalet.par-hugo-vosges~art~4~2026-12-16T14:45~par-car-hat~p1:par-hugo-women';
+    for(const lang of ['en','ru']){
+      await p.goto(base+'walk/'+marais);
+      await p.waitForSelector('[data-selected-event=par-car-hat]');
+      if(!(await p.getAttribute('html','lang')).startsWith(lang))await click('#langBtn');
+      await p.waitForSelector('html[lang|='+lang+'] [data-bound=after-start]');
+      const note=get('.ow-arrival [data-bound=after-start]');
+      assert.match(await note.textContent(),/15:00–16:00.*16:08/);
+      const source=OV_EVENTS.find(e=>e.id==='par-car-hat').finishes['2026-12-16']['15:00'].url;
+      assert.equal(await note.locator('a').getAttribute('href'),source);
+      await click('[data-ow=share]');
+      const share=await p.evaluate(()=>window.sent);
+      assert.equal(share.url,base+'join/'+marais);
+      assert.match(share.text,/15:00–16:00.*16:08/);
+      const [ical]=await Promise.all([p.waitForEvent('download'),click('[data-ow=ical]')]);
+      const ics=fs.readFileSync(await ical.path(),'utf8').replaceAll('\r\n ','');
+      assert.match(ics,/15:00–16:00.*16:08/);
+      assert(ics.includes('DTSTART:20261216T134500Z'));
+      await p.goto(share.url);
+      await note.waitFor();
+      if(directory)await get('.ow-arrivals').screenshot({path:directory+'/finish-'+lang+'.jpg',quality:92});
+      await click('.ol-enter');
+      await click('[data-ol-next]');
+      await p.waitForSelector('#ol-arrival:not(:empty)');
+      assert.match(await get('#ol-arrival').textContent(),/16:08/);
+    }
     assert.deepEqual(errors,[]);
     console.log('PASS · '+layouts+' performance layouts, RU/EN, axe, arrows, invitations, calendar, HUD, fork and reset');
   }finally{await browser.close();}

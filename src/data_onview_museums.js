@@ -60374,6 +60374,50 @@ const OV_EVENTS=[
       "2027-02-17": [
         "15:00"
       ]
+    },
+    "finishes": {
+      "2026-12-16": {
+        "15:00": {
+          "at": "16:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda#agenda409-1797429600"
+        }
+      },
+      "2026-12-22": {
+        "14:00": {
+          "at": "15:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda#agenda409-1797944400"
+        }
+      },
+      "2026-12-23": {
+        "15:00": {
+          "at": "16:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=1#agenda409-1798034400"
+        }
+      },
+      "2027-01-13": {
+        "15:00": {
+          "at": "16:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=3#agenda409-1799848800"
+        }
+      },
+      "2027-01-27": {
+        "15:00": {
+          "at": "16:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=4#agenda409-1801058400"
+        }
+      },
+      "2027-02-10": {
+        "15:00": {
+          "at": "16:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=6#agenda409-1802268000"
+        }
+      },
+      "2027-02-17": {
+        "15:00": {
+          "at": "16:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=7#agenda409-1802872800"
+        }
+      }
     }
   },
   {
@@ -60418,6 +60462,32 @@ const OV_EVENTS=[
       "2027-02-24": [
         "14:30"
       ]
+    },
+    "finishes": {
+      "2026-12-16": {
+        "15:30": {
+          "at": "17:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda#agenda522-1797431400"
+        }
+      },
+      "2027-02-10": {
+        "14:30": {
+          "at": "16:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=6#agenda522-1802266200"
+        }
+      },
+      "2027-02-17": {
+        "14:30": {
+          "at": "16:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=7#agenda522-1802871000"
+        }
+      },
+      "2027-02-24": {
+        "14:30": {
+          "at": "16:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=8#agenda522-1803475800"
+        }
+      }
     }
   },
   {
@@ -60454,6 +60524,20 @@ const OV_EVENTS=[
       "2027-01-27": [
         "16:00"
       ]
+    },
+    "finishes": {
+      "2026-12-16": {
+        "16:00": {
+          "at": "17:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda#agenda506-1797433200"
+        }
+      },
+      "2027-01-27": {
+        "16:00": {
+          "at": "17:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=4#agenda506-1801062000"
+        }
+      }
     }
   },
   {
@@ -60518,6 +60602,62 @@ const OV_EVENTS=[
       "2027-02-13": [
         "10:00"
       ]
+    },
+    "finishes": {
+      "2026-12-19": {
+        "10:00": {
+          "at": "11:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda#agenda1124-1797670800"
+        }
+      },
+      "2026-12-26": {
+        "10:00": {
+          "at": "11:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=1#agenda1124-1798275600"
+        }
+      },
+      "2027-01-02": {
+        "10:00": {
+          "at": "11:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=2#agenda1124-1798880400"
+        }
+      },
+      "2027-01-09": {
+        "10:00": {
+          "at": "11:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=2#agenda1124-1799485200"
+        }
+      },
+      "2027-01-16": {
+        "10:00": {
+          "at": "11:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=3#agenda1124-1800090000"
+        }
+      },
+      "2027-01-23": {
+        "10:00": {
+          "at": "11:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=4#agenda1124-1800694800"
+        }
+      },
+      "2027-01-30": {
+        "10:00": {
+          "at": "11:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=4#agenda1124-1801299600"
+        }
+      },
+      "2027-02-06": {
+        "10:00": {
+          "at": "11:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=5#agenda1124-1801904400"
+        }
+      },
+      "2027-02-13": {
+        "10:00": {
+          "at": "11:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=6#agenda1124-1802509200"
+        }
+      }
     }
   },
   {
@@ -60554,6 +60694,20 @@ const OV_EVENTS=[
       "2027-01-02": [
         "11:45"
       ]
+    },
+    "finishes": {
+      "2026-12-19": {
+        "11:45": {
+          "at": "13:15",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda#agenda511-1797677100"
+        }
+      },
+      "2027-01-02": {
+        "11:45": {
+          "at": "13:15",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=2#agenda511-1798886700"
+        }
+      }
     }
   },
   {
@@ -60594,6 +60748,26 @@ const OV_EVENTS=[
       "2027-02-07": [
         "14:30"
       ]
+    },
+    "finishes": {
+      "2026-12-19": {
+        "14:30": {
+          "at": "15:45",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda#agenda1281-1797687000"
+        }
+      },
+      "2027-01-10": {
+        "14:30": {
+          "at": "15:45",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=3#agenda1281-1799587800"
+        }
+      },
+      "2027-02-07": {
+        "14:30": {
+          "at": "15:45",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=5#agenda1281-1802007000"
+        }
+      }
     }
   },
   {
@@ -60623,6 +60797,14 @@ const OV_EVENTS=[
       "2026-12-19": [
         "16:00"
       ]
+    },
+    "finishes": {
+      "2026-12-19": {
+        "16:00": {
+          "at": "17:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda#agenda592-1797692400"
+        }
+      }
     }
   },
   {
@@ -60666,6 +60848,38 @@ const OV_EVENTS=[
         "14:30",
         "15:30"
       ]
+    },
+    "finishes": {
+      "2026-12-22": {
+        "10:00": {
+          "at": "11:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda#agenda1280-1797930000"
+        }
+      },
+      "2026-12-23": {
+        "10:00": {
+          "at": "11:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=1#agenda1280-1798016400"
+        }
+      },
+      "2026-12-24": {
+        "10:00": {
+          "at": "11:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=1#agenda1280-1798102800"
+        },
+        "11:00": {
+          "at": "12:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=1#agenda1280-1798106400"
+        },
+        "14:30": {
+          "at": "15:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=1#agenda1280-1798119000"
+        },
+        "15:30": {
+          "at": "16:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=1#agenda1280-1798122600"
+        }
+      }
     }
   },
   {
@@ -60730,6 +60944,62 @@ const OV_EVENTS=[
       "2027-02-23": [
         "11:30"
       ]
+    },
+    "finishes": {
+      "2026-12-22": {
+        "11:30": {
+          "at": "13:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda#agenda509-1797935400"
+        }
+      },
+      "2027-01-05": {
+        "11:30": {
+          "at": "13:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=2#agenda509-1799145000"
+        }
+      },
+      "2027-01-12": {
+        "11:30": {
+          "at": "13:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=3#agenda509-1799749800"
+        }
+      },
+      "2027-01-19": {
+        "11:30": {
+          "at": "13:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=3#agenda509-1800354600"
+        }
+      },
+      "2027-01-26": {
+        "11:30": {
+          "at": "13:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=4#agenda509-1800959400"
+        }
+      },
+      "2027-02-02": {
+        "11:30": {
+          "at": "13:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=5#agenda509-1801564200"
+        }
+      },
+      "2027-02-09": {
+        "11:30": {
+          "at": "13:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=6#agenda509-1802169000"
+        }
+      },
+      "2027-02-16": {
+        "11:30": {
+          "at": "13:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=6#agenda509-1802773800"
+        }
+      },
+      "2027-02-23": {
+        "11:30": {
+          "at": "13:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=7#agenda509-1803378600"
+        }
+      }
     }
   },
   {
@@ -60770,6 +61040,26 @@ const OV_EVENTS=[
       "2027-02-17": [
         "16:00"
       ]
+    },
+    "finishes": {
+      "2026-12-22": {
+        "15:00": {
+          "at": "16:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=1#agenda608-1797948000"
+        }
+      },
+      "2026-12-23": {
+        "14:00": {
+          "at": "15:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=1#agenda608-1798030800"
+        }
+      },
+      "2027-02-17": {
+        "16:00": {
+          "at": "17:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=7#agenda608-1802876400"
+        }
+      }
     }
   },
   {
@@ -60826,6 +61116,50 @@ const OV_EVENTS=[
       "2027-02-28": [
         "10:00"
       ]
+    },
+    "finishes": {
+      "2026-12-26": {
+        "11:45": {
+          "at": "13:15",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=1#agenda469-1798281900"
+        }
+      },
+      "2027-01-09": {
+        "11:45": {
+          "at": "13:15",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=2#agenda469-1799491500"
+        }
+      },
+      "2027-01-23": {
+        "11:45": {
+          "at": "13:15",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=4#agenda469-1800701100"
+        }
+      },
+      "2027-02-06": {
+        "11:45": {
+          "at": "13:15",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=5#agenda469-1801910700"
+        }
+      },
+      "2027-02-20": {
+        "10:00": {
+          "at": "11:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=7#agenda469-1803114000"
+        }
+      },
+      "2027-02-27": {
+        "10:00": {
+          "at": "11:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=8#agenda469-1803718800"
+        }
+      },
+      "2027-02-28": {
+        "10:00": {
+          "at": "11:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=8#agenda469-1803805200"
+        }
+      }
     }
   },
   {
@@ -60870,6 +61204,32 @@ const OV_EVENTS=[
       "2027-02-19": [
         "15:30"
       ]
+    },
+    "finishes": {
+      "2026-12-26": {
+        "16:00": {
+          "at": "17:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=2#agenda518-1798297200"
+        }
+      },
+      "2027-01-02": {
+        "16:00": {
+          "at": "17:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=2#agenda518-1798902000"
+        }
+      },
+      "2027-02-12": {
+        "15:30": {
+          "at": "17:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=6#agenda518-1802442600"
+        }
+      },
+      "2027-02-19": {
+        "15:30": {
+          "at": "17:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=7#agenda518-1803047400"
+        }
+      }
     }
   },
   {
@@ -60910,6 +61270,26 @@ const OV_EVENTS=[
       "2027-02-07": [
         "10:00"
       ]
+    },
+    "finishes": {
+      "2027-01-03": {
+        "10:00": {
+          "at": "11:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=2#agenda676-1798966800"
+        }
+      },
+      "2027-01-31": {
+        "10:00": {
+          "at": "11:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=5#agenda676-1801386000"
+        }
+      },
+      "2027-02-07": {
+        "10:00": {
+          "at": "11:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=5#agenda676-1801990800"
+        }
+      }
     }
   },
   {
@@ -60946,6 +61326,20 @@ const OV_EVENTS=[
       "2027-01-20": [
         "15:30"
       ]
+    },
+    "finishes": {
+      "2027-01-06": {
+        "15:30": {
+          "at": "17:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=2#agenda578-1799245800"
+        }
+      },
+      "2027-01-20": {
+        "15:30": {
+          "at": "17:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=4#agenda578-1800455400"
+        }
+      }
     }
   },
   {
@@ -60982,6 +61376,20 @@ const OV_EVENTS=[
       "2027-01-23": [
         "16:00"
       ]
+    },
+    "finishes": {
+      "2027-01-09": {
+        "11:45": {
+          "at": "13:15",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=2#agenda586-1799491500"
+        }
+      },
+      "2027-01-23": {
+        "16:00": {
+          "at": "17:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=4#agenda586-1800716400"
+        }
+      }
     }
   },
   {
@@ -61018,6 +61426,20 @@ const OV_EVENTS=[
       "2027-02-14": [
         "10:00"
       ]
+    },
+    "finishes": {
+      "2027-01-10": {
+        "10:00": {
+          "at": "11:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=3#agenda677-1799571600"
+        }
+      },
+      "2027-02-14": {
+        "10:00": {
+          "at": "11:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=6#agenda677-1802595600"
+        }
+      }
     }
   },
   {
@@ -61047,6 +61469,14 @@ const OV_EVENTS=[
       "2027-01-13": [
         "16:00"
       ]
+    },
+    "finishes": {
+      "2027-01-13": {
+        "16:00": {
+          "at": "17:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=3#agenda438-1799852400"
+        }
+      }
     }
   },
   {
@@ -61087,6 +61517,26 @@ const OV_EVENTS=[
       "2027-02-20": [
         "11:45"
       ]
+    },
+    "finishes": {
+      "2027-01-16": {
+        "11:45": {
+          "at": "13:15",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=3#agenda441-1800096300"
+        }
+      },
+      "2027-02-13": {
+        "11:45": {
+          "at": "13:15",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=6#agenda441-1802515500"
+        }
+      },
+      "2027-02-20": {
+        "11:45": {
+          "at": "13:15",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=7#agenda441-1803120300"
+        }
+      }
     }
   },
   {
@@ -61123,6 +61573,20 @@ const OV_EVENTS=[
       "2027-01-30": [
         "16:00"
       ]
+    },
+    "finishes": {
+      "2027-01-16": {
+        "16:00": {
+          "at": "17:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=3#agenda580-1800111600"
+        }
+      },
+      "2027-01-30": {
+        "16:00": {
+          "at": "17:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=5#agenda580-1801321200"
+        }
+      }
     }
   },
   {
@@ -61159,6 +61623,20 @@ const OV_EVENTS=[
       "2027-02-21": [
         "15:30"
       ]
+    },
+    "finishes": {
+      "2027-01-17": {
+        "15:30": {
+          "at": "17:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=3#agenda955-1800196200"
+        }
+      },
+      "2027-02-21": {
+        "15:30": {
+          "at": "17:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=7#agenda955-1803220200"
+        }
+      }
     }
   },
   {
@@ -61189,6 +61667,14 @@ const OV_EVENTS=[
       "2027-01-21": [
         "19:00"
       ]
+    },
+    "finishes": {
+      "2027-01-21": {
+        "19:00": {
+          "at": "20:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/evenements/programmation-culturelle-autour-de-lexposition-paris-larrache#agenda1245-1800554400"
+        }
+      }
     }
   },
   {
@@ -61225,6 +61711,20 @@ const OV_EVENTS=[
       "2027-02-27": [
         "11:45"
       ]
+    },
+    "finishes": {
+      "2027-01-30": {
+        "11:45": {
+          "at": "13:15",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=4#agenda493-1801305900"
+        }
+      },
+      "2027-02-27": {
+        "11:45": {
+          "at": "13:15",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=8#agenda493-1803725100"
+        }
+      }
     }
   },
   {
@@ -61265,6 +61765,26 @@ const OV_EVENTS=[
       "2027-02-27": [
         "16:00"
       ]
+    },
+    "finishes": {
+      "2027-02-03": {
+        "15:30": {
+          "at": "17:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=5#agenda520-1801665000"
+        }
+      },
+      "2027-02-13": {
+        "16:00": {
+          "at": "17:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=6#agenda520-1802530800"
+        }
+      },
+      "2027-02-27": {
+        "16:00": {
+          "at": "17:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=8#agenda520-1803740400"
+        }
+      }
     }
   },
   {
@@ -61295,6 +61815,14 @@ const OV_EVENTS=[
       "2027-02-04": [
         "19:00"
       ]
+    },
+    "finishes": {
+      "2027-02-04": {
+        "19:00": {
+          "at": "20:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/evenements/programmation-culturelle-autour-de-lexposition-paris-larrache#agenda1246-1801764000"
+        }
+      }
     }
   },
   {
@@ -61335,6 +61863,26 @@ const OV_EVENTS=[
       "2027-02-24": [
         "14:30"
       ]
+    },
+    "finishes": {
+      "2027-02-06": {
+        "16:00": {
+          "at": "17:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=5#agenda724-1801926000"
+        }
+      },
+      "2027-02-20": {
+        "16:00": {
+          "at": "17:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=7#agenda724-1803135600"
+        }
+      },
+      "2027-02-24": {
+        "14:30": {
+          "at": "16:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=7#agenda724-1803475800"
+        }
+      }
     }
   },
   {
@@ -61364,6 +61912,14 @@ const OV_EVENTS=[
       "2027-02-10": [
         "16:00"
       ]
+    },
+    "finishes": {
+      "2027-02-10": {
+        "16:00": {
+          "at": "17:00",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda?page=6#agenda723-1802271600"
+        }
+      }
     }
   },
   {
@@ -61394,6 +61950,14 @@ const OV_EVENTS=[
       "2026-11-12": [
         "19:00"
       ]
+    },
+    "finishes": {
+      "2026-11-12": {
+        "19:00": {
+          "at": "20:30",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/evenements/programmation-culturelle-autour-de-lexposition-paris-larrache#agenda1243-1794506400"
+        }
+      }
     }
   },
   {
@@ -61424,6 +61988,14 @@ const OV_EVENTS=[
       "2026-11-26": [
         "19:15"
       ]
+    },
+    "finishes": {
+      "2026-11-26": {
+        "19:15": {
+          "at": "20:45",
+          "url": "https://www.carnavalet.paris.fr/evenements-et-activites/evenements/programmation-culturelle-autour-de-lexposition-paris-larrache#agenda1244-1795716900"
+        }
+      }
     }
   }
 ];

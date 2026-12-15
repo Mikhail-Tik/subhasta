@@ -104,7 +104,7 @@ function ovPruneSessions(p){
 }
 /** @param {OnViewPlan} p */
 function ovSessionSummary(p){
-  return ovSessions(p).map(r=>ovText(...r.e.title)+' · '+ovDate(r.day)+' · '+r.at).join(' / ');
+  return ovSessions(p).map(r=>ovText(...r.e.title)+' · '+ovDate(r.day)+' · '+ovSlotText(r.e,r.day,r.at)).join(' / ');
 }
 /** @param {OnViewPlan} p */
 const ovEncode=p=>[p.stops.join('.'),p.lensId,p.capacity,p.when,p.subject].join('~')+(p.copyId?'~'+p.copyId:'')+ovProgramCode(p)+ovSessionCode(p);
@@ -397,7 +397,10 @@ function ovWaitText(bound,rows){
   const t=ovText,origin=rows[bound.from],dest=rows[bound.index];
   const next=bound.day!==origin.day?ovDate(bound.day)+' · ':'';
   const time=next+bound.time;
-  const prefix=t('Если дождаться ','Waiting until ')+bound.since+t(' в точке ',' at stop ')+
+  const prefix=bound.finish?
+    t('Если остаться до конца сеанса ','If you stay for the full session ')+bound.finish.start+'–'+bound.since+
+      t(' в точке ',' at stop ')+'0'+(bound.from+1)+t(', здесь не раньше ',', here no earlier than ')+time:
+    t('Если дождаться ','Waiting until ')+bound.since+t(' в точке ',' at stop ')+
     '0'+(bound.from+1)+t(', здесь не раньше ',', here no earlier than ')+time;
   const limit=bound.limit?(bound.day!==dest.day?ovDate(dest.day)+' · ':'')+bound.limit:'';
   const issue=bound.status==='after-start'?t('Позже начала в','After the start'):
@@ -410,7 +413,7 @@ function ovWaitText(bound,rows){
 /** @param {OvVisitBound|undefined} bound @param {OvArrival[]} rows */
 function ovWaitLine(bound,rows){
   if(!bound)return '';
-  const url=rows[bound.from].url;
+  const url=bound.finish?.url||rows[bound.from].url;
   return `<small class="ow-bound" data-bound="${bound.status}">${esc(ovWaitText(bound,rows))}
     ${url?ovSource(url,ovText('Время в точке ','Time at stop ')+'0'+(bound.from+1)+' →'):''}</small>`;
 }
@@ -467,7 +470,7 @@ function ovProgramLines(p){
     const at=arrivals[i]?.day;
     const times=at&&e.starts?.[at];
     const picked=arrivals[i]?.agreed;
-    const period=times?ovDate(at)+' · '+(picked?t('Выбрано ','Selected ')+picked:times.join(' / ')):ovPeriod(e);
+    const period=times?ovDate(at)+' · '+(picked?t('Выбрано ','Selected ')+ovSlotText(e,at,picked):times.map(time=>ovSlotText(e,at,time)).join(' / ')):ovPeriod(e);
     return ['0'+(i+1)+' · '+ovVenueName(ovVenue(id))+' · '+t(...e.title)+' · '+period+label];
   });
   if(programme.length)lines.push(...programme,t('Уточните сеансы и билеты у организаторов.','Check times and tickets with each organiser.'));
@@ -660,14 +663,14 @@ function ovWalkView(el,p){
     const times=selected&&row?.starts&&selected.starts?.[stopDay];
     const group='ow-time-'+id;
     const sessions=selected&&times&&times.length>1?join?
-      row.agreed?`<strong class="ow-agreed">${t('Выбрано ','Selected ')}${row.agreed} · ${esc(ovDate(stopDay))}</strong>`:'':
+      row.agreed?`<strong class="ow-agreed">${t('Выбрано ','Selected ')}${ovSlotText(selected,stopDay,row.agreed)} · ${esc(ovDate(stopDay))}</strong>`:'':
       `<fieldset class="ow-sessions"><legend>${t('Сеанс','Performance')} · ${esc(ovDate(stopDay))}</legend>
         <div>${['',...times].map((time,i)=>`<label><input type="radio" name="${group}" id="${group}-${i}"
           data-session-at="${id}" value="${time}"${time===(row.agreed||'')?' checked':''}>
-          <span>${time||t('Без выбора','No preference')}</span></label>`).join('')}</div></fieldset>`:'';
+          <span>${time?ovSlotText(selected,stopDay,time):t('Без выбора','No preference')}</span></label>`).join('')}</div></fieldset>`:'';
     const entry=selected?`<div class="ow-selected" data-selected-event="${selected.id}">
       <a href="#onview/events/${selected.id}">${esc(t(...selected.title))} →</a>
-      <small>${esc(ovPeriod(selected))} · ${ovProgrammeSource(selected,t('Организатор →','Organiser →'))}</small>
+      <small>${esc(times?ovDate(stopDay)+' · '+times.map(at=>ovSlotText(selected,stopDay,at)).join(' / '):ovPeriod(selected))} · ${ovProgrammeSource(selected,t('Организатор →','Organiser →'))}</small>
       ${sessions}${ovProvisional(selected)?ovEventLabel(selected):''}
       ${p.when&&!ovOnDay(selected,stopDay)?`<small class="ow-unconfirmed">${t('На дату посещения не подтверждено.','Not confirmed for the visit date.')}</small>`:''}
     </div>`:'';
@@ -1183,7 +1186,7 @@ function ovMeetingIssue(p,now=new Date()){
   if(moments.length>1)return ovText('При переводе часов это время повторяется.','This time occurs twice when the clocks change.');
   return moments[0]<=now.getTime()?ovText('Время встречи прошло.','The meeting time has passed.'):'';
 }
-/** Export just the rendezvous. Visiting times and end times are unknown.
+/** Export just the rendezvous. A listed session end does not fix the end of the walk.
  * @param {OnViewPlan} p */
 function ovCalendarFile(p){
   const first=ovVenue(p.stops[0]),moments=ovInstants(first.city,p.when);

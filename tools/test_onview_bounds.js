@@ -146,3 +146,34 @@ test('ranking compares known waits in both directions before dropping a mirror p
     assert.equal(option.stops.join('.'),'tul-oktava.tul-drama');assert.equal(option.conflicts,0);
   }
 });
+
+test('a documented end, not an assumed duration, puts a Paris visit out of reach',()=>{
+  const p={stops:['paris-carnavalet','par-hugo-vosges'],when:'2026-12-16T14:45',subject:'par-car-hat',programmes:['par-hugo-women']};
+  const rows=walk(p),[b]=bounds(p,rows);
+  assert.equal(rows[1].time,'14:53');
+  assert.equal(b.since,'16:00');assert.equal(b.finish.start,'15:00');
+  assert.equal(b.finish.url,rows[0].finishes['15:00'].url);
+  assert.equal(b.time,'16:08');assert.equal(b.limit,'16:00');assert.equal(b.status,'after-start');
+  const [earlier]=bounds(p,[{...rows[0],finishes:undefined},rows[1]]);
+  assert.equal(earlier.time,'15:08');assert.equal(earlier.status,'before-start');
+  const atStart={...p,when:'2026-12-16T15:00'};
+  assert.equal(bounds(atStart)[0].time,'16:08');
+  assert.equal(bounds({...p,when:'2026-12-16T15:01'}).length,0);
+});
+
+test('four starts lead to four distinct finishes and an open choice stays open',()=>{
+  const p={stops:['paris-carnavalet','par-hugo-vosges'],when:'2026-12-24T09:40',subject:'par-car-frost'};
+  for(const [start,time] of [['10:00','11:08'],['11:00','12:08'],['14:30','15:38'],['15:30','16:38']]){
+    const plan={...p,sessionChoice:{'par-car-frost':'2026-12-24T'+start}};
+    const [b]=bounds(plan);
+    assert.equal(b.finish.start,start);
+    assert.equal(b.time,time);
+  }
+  assert.equal(bounds(p)[0].time,'11:08');assert.equal(p.sessionChoice,undefined);
+  const rows=walk(p);
+  const copy={...rows[0],finishes:{...rows[0].finishes,'10:00':{at:'13:00',url:rows[0].url}}};
+  const [b]=bounds(p,[copy,rows[1]]);
+  assert.equal(b.time,'12:08');assert.equal(b.finish.start,'11:00');
+  delete copy.finishes['11:00'];
+  assert.equal(bounds(p,[copy,rows[1]])[0].time,'11:08');
+});

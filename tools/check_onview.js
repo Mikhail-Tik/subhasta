@@ -292,7 +292,7 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
       const days=e.sessionDates;
       assert(Array.isArray(days)&&days.length>=2&&days[0]===e.from&&days.at(-1)===e.to&&days.every((d,i)=>isDay(d)&&(!i||d>days[i-1])),e.id+' session dates');
     }
-    if(e.starts!==undefined||e.startUrls!==undefined){
+    if(e.starts!==undefined||e.startUrls!==undefined||e.finishes!==undefined){
       const starts=e.starts;
       assert(starts&&typeof starts==='object'&&!Array.isArray(starts)&&!e.bySchedule&&
         !e.sourceKind&&starts[e.from]&&(!e.sessionDates||e.sessionDates.every(day=>starts[day])),e.id+' start dates');
@@ -301,6 +301,21 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
           Array.isArray(times)&&times.length&&times.every((time,i)=>typeof time==='string'&&
           /^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(time)&&(!i||times[i-1]<time)&&
           ovInstants(buildings.get(e.venueId).city,day+'T'+time).length===1),e.id+' invalid local session');
+      }
+      if(e.finishes!==undefined){
+        const dict=x=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length;
+        const city=buildings.get(e.venueId).city;
+        assert(dict(e.finishes),e.id+' finish dates');
+        for(const [day,items] of Object.entries(e.finishes)){
+          assert(isDay(day)&&starts[day]&&dict(items),e.id+' unknown finish date');
+          for(const [start,entry] of Object.entries(items)){
+            assert(starts[day].includes(start)&&dict(entry)&&typeof entry.at==='string'&&
+              /^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(entry.at)&&entry.at>start&&
+              ovInstants(city,day+'T'+entry.at).length===1,e.id+' invalid session finish');
+            institutional(entry.url,programmeHosts);
+            assert([e.url,e.dateUrl].some(url=>url&&new URL(url).origin===new URL(entry.url).origin),e.id+' finish source mismatch');
+          }
+        }
       }
       if(e.startUrls!==undefined){
         const urls=e.startUrls;
