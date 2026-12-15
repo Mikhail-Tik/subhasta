@@ -1,6 +1,10 @@
 /* Walk URLs contain public catalogue keys, a civil time and the group size.
    No visitor names, answers, sensor readings or arbitrary URLs are accepted. */
+/** @type {Map<string,string[]>} */
+const ovSession=new Map();
 const ovWalkKey='subhasta.ov.walks.v1';
+/** @param {string[]} ids @param {string} lens */
+const ovTaskKey=(ids,lens)=>ovWalkKey+'.'+ids.join('.')+'.'+lens;
 const ovEventIndex=new Map(OV_EVENTS.map(e=>[e.id,e]));
 /** @param {string} lensId */
 const ovLens=lensId=>OV_LENSES.find(l=>l.lensId===lensId)||OV_LENSES[0];
@@ -33,7 +37,7 @@ function ovNeighbours(id){
 /** @param {string} arg @returns {OnViewPlan} */
 function ovStart(arg){
   const [key,subject='']=arg.split('~');
-  const template=OV_WALKS.find(r=>r.routeId===key)||OV_WALKS[0];
+  const template=OV_WALKS.find(r=>r.routeId===key)||OV_WALKS.find(r=>r.routeId==='volkhonka')||OV_WALKS[0];
   const stops=ovVenues.has(key)&&ovNeighbours(key).length?[key,ovNeighbours(key)[0]]:template.stops.slice();
   return {stops,lensId:template.lensId,capacity:4,when:'',subject:stops.includes(ovEventIndex.get(subject)?.venueId||'')||ovWorks.has(subject)?subject:''};
 }
@@ -62,6 +66,7 @@ function ovWalkHash(){
 }
 /** @param {string} key */
 function ovLocal(key){
+  if(ovSession.has(key))return [...(ovSession.get(key)||[])];
   try{
     const data=JSON.parse(localStorage.getItem(key)||'[]');
     return /** @type {string[]} */(Array.isArray(data)?data.filter(s=>typeof s==='string'):[]);
@@ -69,7 +74,7 @@ function ovLocal(key){
 }
 /** @param {string} key @param {string[]} data */
 function ovKeep(key,data){
-  try{localStorage.setItem(key,JSON.stringify(data));return true;}catch{return false;}
+  try{localStorage.setItem(key,JSON.stringify(data));ovSession.delete(key);return true;}catch{ovSession.set(key,[...data]);return false;}
 }
 /** @param {OnViewPlan} p */
 function ovWalkTitle(p){
@@ -149,7 +154,7 @@ function ovWalkView(el,p){
   const stops=p.stops,first=ovVenue(stops[0]),city=first.city,lens=ovLens(p.lensId);
   const entry=join?'join/'+code:code;
   const saved=ovLocal(ovWalkKey).filter(s=>ovDecode(s.replace(/^join\//,''))),isSaved=saved.includes(entry);
-  const progressKey=ovWalkKey+'.'+stops.join('.')+'.'+p.lensId;
+  const progressKey=ovTaskKey(stops,p.lensId);
   const quiz=OV_QUIZZES[ovRouteId(p)];
   const quizKey=ovWalkKey+'.quiz.'+ovRouteId(p);
   const done=new Set(ovLocal(progressKey).filter(s=>['0','1','2'].includes(s)));
@@ -226,7 +231,7 @@ function ovWalkView(el,p){
   }
   /** @param {string} text */
   const notify=text=>{$('.ow-notice',el).textContent=text;};
-  const fail=()=>notify(t('Браузер не разрешил сохранить данные.','Browser storage is unavailable.'));
+  const fail=()=>notify(t('Сохранено до перезагрузки. Браузер запретил постоянное хранение.','Kept until reload. Browser storage is unavailable.'));
   function score(){
     $('#ow-score',el).textContent=done.size+' / 3'+(done.size===3?t(' · Пройдено',' · Complete'):'');
   }
@@ -279,8 +284,9 @@ function ovWalkView(el,p){
     }
     if(ow==='save'||ow==='delete'){
       const next=key||isSaved?saved.filter(s=>s!==(key||entry)):[entry,...saved];
-      if(!ovKeep(ovWalkKey,next))return fail();
+      const persisted=ovKeep(ovWalkKey,next);
       update('[data-ow="save"]');
+      if(!persisted)return fail();
       notify(next.length>saved.length?t('Сохранено на этом устройстве.','Saved on this device.'):t('Удалено из моих прогулок.','Removed from your walks.'));
       return;
     }

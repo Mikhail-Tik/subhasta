@@ -11,9 +11,9 @@ function ovBearing(from,to){
 /** @param {OnViewVenue} v @param {string} lensId */
 function ovThrough(v,lensId){
   const id=v.venueId;
-  if(lensId==='books')return /bulgakov|peredelkino|brodsky|voznesensky|mhat|nations|bdt-|fomenko|opera|drama|theatre|shakespeare|carnavalet/.test(id);
-  if(lensId==='hidden')return /gisich|anna-nova|myth|brodsky|winzavod|triumph|ekaterina|zotov|melnikov|scriabin|radio|sevcable|holland|peredelkino|sovcom|isaw|ton-centre|tinguely|jardin/.test(id);
-  if(lensId==='art')return !/theatre|mariinsky|concert|philharmonia|mhat|bdt-|fomenko|tchaikovsky|opera|brodsky|bulgakov|radio|zaryadye/.test(id);
+  if(lensId==='books')return /bulgakov|peredelkino|brodsky|voznesensky|mhat|nations|bdt-|fomenko|opera|drama|theatre|shakespeare|carnavalet|gorky|novat/.test(id);
+  if(lensId==='hidden')return /gisich|anna-nova|myth|brodsky|winzavod|triumph|ekaterina|zotov|melnikov|scriabin|radio|sevcable|holland|peredelkino|sovcom|isaw|ton-centre|tinguely|jardin|naive|arsenal|sandetsky|khazine|nsk-local|srn-local|petit-palais|carnavalet/.test(id);
+  if(lensId==='art')return !/theatre|mariinsky|concert|philharmoni|mhat|novat|gorky|bdt-|fomenko|tchaikovsky|opera|brodsky|bulgakov|radio|zaryadye/.test(id);
   return true;
 }
 /** @param {string} city @returns {OvPosition} */
@@ -103,6 +103,7 @@ function ovFieldView(el){
             </svg>
           </div>
           <div class="ol-target-nav"><button data-ol-step="-1" aria-label="${t('Предыдущая цель','Previous target')}">←</button><div id="ol-target"></div><button data-ol-step="1" aria-label="${t('Следующая цель','Next target')}">→</button></div>
+          <div id="ol-leg" class="ow-row"></div>
           <div class="ow-row ol-readout"><span id="ol-angle"></span><strong id="ol-delta"></strong><span id="ol-range"></span></div>
           <label class="ol-heading">${t('Азимут','Heading')} <input id="ol-heading" type="range" min="0" max="359" step="1" value="${s.heading}"><output for="ol-heading"></output></label>
           <div class="ol-switches">
@@ -114,7 +115,7 @@ function ovFieldView(el){
         </div>
       </section>
     </div>
-    <p id="ol-tip"></p>
+    <div id="ol-tip"></div>
     <div class="ol-policy"><span id="ol-origin"></span> ${t('Расстояния по прямой. Включайте датчики только на остановке. Данные остаются на устройстве.','Straight-line distances. Stop walking before using sensors. Readings stay on this device.')}</div>
     <div class="ol-lower"><aside><div class="ow-row"><span>${t('Рядом','Nearby')}</span><span id="ol-count"></span></div><div id="ol-list"></div></aside><div id="ol-place"></div></div>
   </div>`;
@@ -185,9 +186,29 @@ function ovFieldView(el){
     const panel=$('#ol-place',el);
     $$('[data-ol-step]',el).forEach(b=>{if(b instanceof HTMLButtonElement)b.disabled=local.length<2;});
     const v=target;
+    const leg=$('#ol-leg',el),tip=$('#ol-tip',el);
+    leg.textContent=tip.textContent='';
     if(s.route&&v){
-      const idx=s.route.stops.indexOf(v.venueId);
-      $('#ol-tip',el).textContent=t(...ovLens(s.lensId).prompts[Math.max(0,idx-1)]);
+      const ids=s.route.stops,idx=ids.indexOf(v.venueId);
+      const legText=idx>0?t('От предыдущей пешком','Walk from previous')+' · '+ovLeg(OV_FOOT[ids[idx-1]][ids[idx]]):t('Место встречи','Meeting point');
+      leg.innerHTML=`<span>${idx+1} / ${ids.length}</span><span>${legText}</span>`;
+      const key=ovTaskKey(ids,s.lensId),done=new Set(ovLocal(key).filter(i=>['0','1','2'].includes(i)));
+      const tasks=ovLens(s.lensId).prompts;
+      // The final stop always has the last prompt. For two stops the first
+      // has one and the last has two. Four stops leave the meeting point free.
+      const slots=ids.length===2?[0,1,1]:ids.length===3?[0,1,2]:[1,2,3];
+      tip.innerHTML=`<div class="ow-row"><span>${t('Наблюдения','Observations')}</span><output>${done.size} / 3</output></div>
+        ${slots.map((at,i)=>at!==idx?'':`<button data-ol-task="${i}" aria-pressed="${done.has(String(i))}"><span>0${i+1}</span> ${esc(t(...tasks[i]))}</button>`).join('')}
+        ${idx+1<ids.length?`<button data-ol-next>${t('Дальше','Next')} · ${esc(ovVenueName(ovVenue(ids[idx+1])))} · ${ovLeg(OV_FOOT[v.venueId][ids[idx+1]])} →</button>`:
+          `<a href="#onview/${s.guest?'join':'walk'}/${ovEncode(s.route)}">${t('К заданиям прогулки','Back to challenges')} →</a>`}`;
+      $$('[data-ol-task]',tip).forEach(b=>b.onclick=()=>{
+        const i=b.dataset.olTask||'0';
+        if(done.has(i))done.delete(i);else done.add(i);
+        if(!ovKeep(key,[...done]))notice.textContent=t('Прогресс сохранится до перезагрузки.','Progress lasts until reload.');
+        pressed(b,done.has(i));$('output',tip).textContent=done.size+' / 3';
+      });
+      const next=$('[data-ol-next]',tip);
+      if(next)next.onclick=()=>{choose(ids[idx+1]);focusEl(slider);scrollToEl($('.ol-scope',el));};
     }
     $('#ol-target',el).textContent=v?ovVenueName(v):t('Выберите другую линзу','Try another lens');
     if(!v){
@@ -216,7 +237,7 @@ function ovFieldView(el){
     city.value=s.city;
     const lens=ovLens(s.lensId);
     $$('[data-ol-lens]',el).forEach(b=>pressed(b,b.dataset.olLens===lens.lensId));
-    const sites=OV_VENUES.filter(v=>ovThrough(v,s.lensId));
+    const sites=s.route?s.route.stops.map(ovVenue):OV_VENUES.filter(v=>ovThrough(v,s.lensId));
     ovScene?.filter(sites.map(v=>({origin:v.city,destination:''})));
     local=s.route?s.route.stops.map(ovVenue):sites.filter(v=>v.city===s.city).sort((a,b)=>distance(a).metres-distance(b).metres);
     $('#ol-count',el).textContent=String(local.length);

@@ -1126,6 +1126,381 @@ const OV_VENUES=[
     "lat": 40.76118664,
     "lon": -73.97700363,
     "url": "https://data.cityofnewyork.us/resource/fn6f-htvy.json?name=Museum%20of%20Modern%20Art%20%28MoMA%29"
+  },
+  {
+    "venueId": "nn-arsenal",
+    "city": "Nizhny Novgorod",
+    "name": [
+      "Арсенал · Волго-Вятский филиал Пушкинского музея",
+      "Arsenal · Pushkin Museum Volga-Vyatka Branch"
+    ],
+    "address": [
+      "Кремль, корпус 6",
+      "Kremlin, building 6"
+    ],
+    "lat": 56.328139,
+    "lon": 44.0065,
+    "url": "https://arsenal-museum.art/posetiteli/"
+  },
+  {
+    "venueId": "nn-art-west",
+    "city": "Nizhny Novgorod",
+    "name": [
+      "НГХМ · Зарубежное искусство",
+      "Nizhny Novgorod State Art Museum · European Art"
+    ],
+    "address": [
+      "Верхневолжская набережная, 3",
+      "3 Verkhnevolzhskaya Embankment"
+    ],
+    "lat": 56.329382,
+    "lon": 44.012698,
+    "url": "https://artmuseumnn.ru/dept/"
+  },
+  {
+    "venueId": "nn-art-xx",
+    "city": "Nizhny Novgorod",
+    "name": [
+      "НГХМ · Искусство XX века",
+      "Nizhny Novgorod State Art Museum · Twentieth-Century Art"
+    ],
+    "address": [
+      "Площадь Минина и Пожарского, 2/2",
+      "2/2 Minin and Pozharsky Square"
+    ],
+    "lat": 56.325716,
+    "lon": 44.004898,
+    "url": "https://artmuseumnn.ru/dept/"
+  },
+  {
+    "venueId": "nn-gorky-drama",
+    "city": "Nizhny Novgorod",
+    "name": [
+      "Театр драмы имени М. Горького",
+      "Gorky Drama Theatre"
+    ],
+    "address": [
+      "Улица Большая Покровская, 13",
+      "13 Bolshaya Pokrovskaya Street"
+    ],
+    "lat": 56.324128,
+    "lon": 44.001458,
+    "url": "https://drama.nnov.ru/about/kontakty"
+  },
+  {
+    "venueId": "kzn-hermitage",
+    "city": "Kazan",
+    "name": [
+      "Центр «Эрмитаж-Казань»",
+      "Hermitage-Kazan Centre"
+    ],
+    "address": [
+      "Кремль, 12, бывшее Юнкерское училище, 3-й этаж",
+      "12 Kremlin, former Cadet School, third floor"
+    ],
+    "lat": 55.798487,
+    "lon": 49.106111,
+    "url": "https://kazan-kremlin.ru/museums/czentr-ermitazh-kazan"
+  },
+  {
+    "venueId": "kzn-annunciation",
+    "city": "Kazan",
+    "name": [
+      "Музей истории Благовещенского собора",
+      "Annunciation Cathedral History Museum"
+    ],
+    "address": [
+      "Кремль, 2",
+      "2 Kremlin"
+    ],
+    "lat": 55.799916,
+    "lon": 49.105851,
+    "url": "https://kazan-kremlin.ru/museums/muzej-istorii-blagoveshhenskogo-sobora"
+  },
+  {
+    "venueId": "kzn-opera",
+    "city": "Kazan",
+    "name": [
+      "Театр оперы и балета имени Мусы Джалиля",
+      "Musa Jalil Tatar Opera and Ballet Theatre"
+    ],
+    "address": [
+      "Площадь Свободы, 2",
+      "2 Svobody Square"
+    ],
+    "lat": 55.795367,
+    "lon": 49.124724,
+    "url": "https://kazan-opera.ru/contacts/"
+  },
+  {
+    "venueId": "kzn-sandetsky",
+    "city": "Kazan",
+    "name": [
+      "ГМИИ Татарстана · Усадьба Сандецкого",
+      "Tatarstan Museum of Fine Arts · Sandetsky Estate"
+    ],
+    "address": [
+      "Улица Карла Маркса, 64",
+      "64 Karla Marksa Street"
+    ],
+    "lat": 55.794902,
+    "lon": 49.134946,
+    "url": "https://izo-museum.ru/museum/usadba-sandetskogo/"
+  },
+  {
+    "venueId": "kzn-modern",
+    "city": "Kazan",
+    "name": [
+      "ГМИИ Татарстана · Галерея современного искусства",
+      "Tatarstan Museum of Fine Arts · Gallery of Modern Art"
+    ],
+    "address": [
+      "Улица Карла Маркса, 57",
+      "57 Karla Marksa Street"
+    ],
+    "lat": 55.795481,
+    "lon": 49.135803,
+    "url": "https://izo-museum.ru/museum/galereya-sovremennogo-iskusstva/"
+  },
+  {
+    "venueId": "kzn-khazine",
+    "city": "Kazan",
+    "name": [
+      "Национальная художественная галерея «Хазинэ»",
+      "Khazine National Art Gallery"
+    ],
+    "address": [
+      "Казанский Кремль, 1, корпус 80, здание Юнкерского училища",
+      "1 Kazan Kremlin, building 80, former Cadet School"
+    ],
+    "lat": 55.798669,
+    "lon": 49.105983,
+    "url": "https://izo-museum.ru/museum/natsionalnaya-khudozhestvennaya-galereya/"
+  },
+  {
+    "venueId": "ekb-yeltsin",
+    "city": "Yekaterinburg",
+    "name": [
+      "Ельцин Центр",
+      "Yeltsin Center"
+    ],
+    "address": [
+      "Улица Бориса Ельцина, 3",
+      "3 Borisa Yeltsina Street"
+    ],
+    "lat": 56.844913,
+    "lon": 60.591528,
+    "url": "https://yeltsin.ru/artgallery/"
+  },
+  {
+    "venueId": "ekb-opera",
+    "city": "Yekaterinburg",
+    "name": [
+      "Урал Опера Балет",
+      "Ural Opera Ballet"
+    ],
+    "address": [
+      "Проспект Ленина, 46А",
+      "46A Lenina Avenue"
+    ],
+    "lat": 56.838934,
+    "lon": 60.616702,
+    "url": "https://uralopera.ru/contacts"
+  },
+  {
+    "venueId": "ekb-philharmonic",
+    "city": "Yekaterinburg",
+    "name": [
+      "Свердловская филармония",
+      "Sverdlovsk Philharmonic"
+    ],
+    "address": [
+      "Улица Карла Либкнехта, 38А",
+      "38A Karla Libknekhta Street"
+    ],
+    "lat": 56.842727,
+    "lon": 60.610768,
+    "url": "https://sgaf.ru/contacts"
+  },
+  {
+    "venueId": "ekb-fine-arts",
+    "city": "Yekaterinburg",
+    "name": [
+      "Екатеринбургский музей изобразительных искусств",
+      "Yekaterinburg Museum of Fine Arts"
+    ],
+    "address": [
+      "Улица Воеводина, 5",
+      "5 Voevodina Street"
+    ],
+    "lat": 56.835213,
+    "lon": 60.60338,
+    "url": "https://i-z-o.art/about/kontakty/voevodina-5/"
+  },
+  {
+    "venueId": "ekb-hermitage",
+    "city": "Yekaterinburg",
+    "name": [
+      "Центр «Эрмитаж-Урал»",
+      "Hermitage-Ural Centre"
+    ],
+    "address": [
+      "Улица Вайнера, 11",
+      "11 Vaynera Street"
+    ],
+    "lat": 56.833025,
+    "lon": 60.596432,
+    "url": "https://i-z-o.art/about/kontakty/vainera-11/"
+  },
+  {
+    "venueId": "ekb-naive",
+    "city": "Yekaterinburg",
+    "name": [
+      "Музей наивного искусства",
+      "Museum of Naive Art"
+    ],
+    "address": [
+      "Улица Розы Люксембург, 18",
+      "18 Rozy Lyuksemburg Street"
+    ],
+    "lat": 56.833488,
+    "lon": 60.612138,
+    "url": "https://i-z-o.art/about/kontakty/naive-art/"
+  },
+  {
+    "venueId": "nsk-art",
+    "city": "Novosibirsk",
+    "name": [
+      "Новосибирский государственный художественный музей",
+      "Novosibirsk State Art Museum"
+    ],
+    "address": [
+      "ул. Свердлова, 10 · выставочные залы",
+      "10 Sverdlova Street · exhibition halls"
+    ],
+    "lat": 55.021789,
+    "lon": 82.921812,
+    "url": "https://nsartmuseum.ru/buildings/vystavochnye-zaly/"
+  },
+  {
+    "venueId": "nsk-novat",
+    "city": "Novosibirsk",
+    "name": [
+      "НОВАТ · Новосибирский театр оперы и балета",
+      "NOVAT · Novosibirsk Opera and Ballet Theatre"
+    ],
+    "address": [
+      "Красный проспект, 36",
+      "36 Krasny Prospekt"
+    ],
+    "lat": 55.030425,
+    "lon": 82.924605,
+    "url": "https://novat.ru/theatre/contacts/"
+  },
+  {
+    "venueId": "nsk-local",
+    "city": "Novosibirsk",
+    "name": [
+      "Новосибирский государственный краеведческий музей",
+      "Novosibirsk State Museum of Local Lore"
+    ],
+    "address": [
+      "Красный проспект, 23",
+      "23 Krasny Prospekt"
+    ],
+    "lat": 55.028706,
+    "lon": 82.920302,
+    "url": "https://youmuseum.ru/contacts/information/"
+  },
+  {
+    "venueId": "srn-erzia",
+    "city": "Saransk",
+    "name": [
+      "Музей изобразительных искусств им. С. Д. Эрьзи",
+      "Mordovian Erzia Museum of Fine Arts"
+    ],
+    "address": [
+      "ул. Коммунистическая, 61",
+      "61 Kommunisticheskaya Street"
+    ],
+    "lat": 54.185195,
+    "lon": 45.179702,
+    "url": "https://erzia-museum.ru/kontakty/"
+  },
+  {
+    "venueId": "srn-opera",
+    "city": "Saransk",
+    "name": [
+      "Театр оперы и балета им. И. М. Яушева",
+      "Yaushev State Opera and Ballet Theatre"
+    ],
+    "address": [
+      "ул. Богдана Хмельницкого, 36",
+      "36 Bogdana Khmelnitskogo Street"
+    ],
+    "lat": 54.186125,
+    "lon": 45.180141,
+    "url": "https://muzteatr-saransk.ru/contacts"
+  },
+  {
+    "venueId": "srn-local",
+    "city": "Saransk",
+    "name": [
+      "Мордовский краеведческий музей им. И. Д. Воронина",
+      "Voronin Museum of Local Lore of Mordovia"
+    ],
+    "address": [
+      "ул. Саранская, 2",
+      "2 Saranskaya Street"
+    ],
+    "lat": 54.177573,
+    "lon": 45.179874,
+    "url": "https://mrkm.ru/kontakty/"
+  },
+  {
+    "venueId": "paris-petit-palais",
+    "city": "Paris",
+    "name": [
+      "Пти-Пале · Музей изящных искусств Парижа",
+      "Petit Palais · Musée des Beaux-Arts de la Ville de Paris"
+    ],
+    "lat": 48.86604,
+    "lon": 2.31453,
+    "address": [
+      "Авеню Уинстона Черчилля, 8-й округ",
+      "Avenue Winston-Churchill, 75008 Paris"
+    ],
+    "url": "https://www.petitpalais.paris.fr/visiter/preparer-votre-visite"
+  },
+  {
+    "venueId": "paris-carnavalet",
+    "city": "Paris",
+    "name": [
+      "Музей Карнавале · История Парижа",
+      "Musée Carnavalet · Histoire de Paris"
+    ],
+    "lat": 48.8574,
+    "lon": 2.36214,
+    "address": [
+      "Улица Мадам де Севинье, 23",
+      "23 rue Madame de Sévigné, 75003 Paris"
+    ],
+    "url": "https://www.carnavalet.paris.fr/visiter/informations-pratiques"
+  },
+  {
+    "venueId": "london-tate-britain",
+    "city": "London",
+    "name": [
+      "Тейт Бритен",
+      "Tate Britain"
+    ],
+    "lat": 51.4911,
+    "lon": -0.1275,
+    "address": [
+      "Миллбанк, Лондон, SW1P 4RG",
+      "Millbank, London SW1P 4RG"
+    ],
+    "url": "https://www.tate.org.uk/visit/tate-britain"
   }
 ];
 /** @type {OnViewMuseum[]} */
@@ -10887,18 +11262,18 @@ const OV_COLLECTION=[
       ]
     },
     "show": {
-      "venueId": "spb-rusmuseum-benois",
-      "venue": "State Russian Museum, Benois Wing",
-      "city": "Saint Petersburg",
-      "title": "Arkhip Kuindzhi from the Russian Museum Collection",
-      "titleRu": "Архип Куинджи. Из собрания Русского музея",
-      "url": "https://rusmuseum.ru/exhibitions/archive/arkhip-kuindzhi-from-the-collection-of-the-russian-museum/",
-      "from": "2007-12-26",
-      "to": "2008-03-10"
+      "from": "2026-10-15",
+      "to": "2027-03-08",
+      "url": "https://izo-museum.ru/events/arkhip-kuindzhi-absolyutnyy-svet-/",
+      "venueId": "kzn-sandetsky",
+      "venue": "Sandetsky Estate",
+      "title": "Arkhip Kuindzhi. Absolute Light",
+      "titleRu": "Архип Куинджи. Абсолютный свет",
+      "city": "Kazan"
     },
     "note": [
-      "Музей называет «Радугу» среди ключевых работ выставки. Предметная карточка уточняет диапазон дат, 1900–1905 годы.",
-      "The museum names Rainbow among the highlights. The object entry narrows its date to 1900–1905."
+      "На странице казанской выставки совпадают название, Русский музей и датировка 1900–1905. Размеры и инвентарный номер сверены по карточке собрания.",
+      "The Kazan exhibition notice identifies this title, the Russian Museum and the date range 1900–1905. The collection record supplies the dimensions and inventory number."
     ],
     "checked": "2026-12-15"
   },
@@ -10924,18 +11299,18 @@ const OV_COLLECTION=[
       ]
     },
     "show": {
-      "venueId": "spb-rusmuseum-benois",
-      "venue": "State Russian Museum, Benois Wing",
-      "city": "Saint Petersburg",
-      "title": "Arkhip Kuindzhi from the Russian Museum Collection",
-      "titleRu": "Архип Куинджи. Из собрания Русского музея",
-      "url": "https://rusmuseum.ru/exhibitions/archive/arkhip-kuindzhi-from-the-collection-of-the-russian-museum/",
-      "from": "2007-12-26",
-      "to": "2008-03-10"
+      "from": "2026-10-15",
+      "to": "2027-03-08",
+      "url": "https://izo-museum.ru/events/arkhip-kuindzhi-absolyutnyy-svet-/",
+      "venueId": "kzn-sandetsky",
+      "venue": "Sandetsky Estate",
+      "title": "Arkhip Kuindzhi. Absolute Light",
+      "titleRu": "Архип Куинджи. Абсолютный свет",
+      "city": "Kazan"
     },
     "note": [
-      "В выставочном тексте «Ночное» указано отдельно от «Лунной ночи на Днепре». Карточка сельского пейзажа упоминает лошадей.",
-      "The exhibition text lists Night Grazing separately from Moonlit Night on the Dnieper. The record for the rural landscape mentions horses."
+      "На странице казанской выставки совпадают название, Русский музей и датировка 1905–1908. Размеры и инвентарный номер сверены по карточке собрания.",
+      "The Kazan exhibition notice identifies this title, the Russian Museum and the date range 1905–1908. The collection record supplies the dimensions and inventory number."
     ],
     "checked": "2026-12-15"
   },
@@ -16715,6 +17090,1990 @@ const OV_COLLECTION=[
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
+  },
+  {
+    "id": "paris-ppp3130",
+    "artist": "Gustave Courbet",
+    "artistRu": "Гюстав Курбе",
+    "title": "Sleep",
+    "titleRu": "Сон",
+    "year": "1866",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "135 × 200 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPP3130",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/le-sommeil",
+      "provenance": [
+        "Музей купил полотно в 1953 году.",
+        "Purchased by the museum in 1953."
+      ]
+    },
+    "note": [
+      "Полотно заказал дипломат Халиль-бей. Из мастерской оно попало прямо в частное собрание, минуя Салон.",
+      "The diplomat Khalil Bey commissioned the canvas. It went straight into a private collection without passing through the Salon."
+    ],
+    "show": {
+      "venueId": "paris-petit-palais",
+      "city": "Paris",
+      "venue": "Petit Palais",
+      "title": "On view in the Petit Palais galleries",
+      "titleRu": "В залах Пти-Пале",
+      "galleryAsOf": "2026-12-15",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/le-sommeil"
+    },
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-gdut4008",
+    "artist": "Albrecht Dürer",
+    "artistRu": "Альбрехт Дюрер",
+    "title": "Melencolia I",
+    "titleRu": "Меланхолия I",
+    "year": "1514",
+    "medium": [
+      "резцовая гравюра",
+      "engraving"
+    ],
+    "size": "24.3 × 18.7 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "GDUT4008",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/renaissance/melencolia-i",
+      "provenance": [
+        "Из собрания Дютюи, завещанного Парижу в 1902 году.",
+        "From the Dutuit bequest to the City of Paris, 1902."
+      ]
+    },
+    "note": [
+      "Над морем видна комета, у ног крылатой фигуры лежат инструменты. Музей приводит размеры листа с полями.",
+      "A comet hangs over the sea and tools lie at the winged figure’s feet. The recorded sheet size includes the margins."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-gdut1720",
+    "artist": "Lucas Cranach the Elder",
+    "artistRu": "Лукас Кранах Старший",
+    "title": "The Penance of Saint John Chrysostom",
+    "titleRu": "Покаяние святого Иоанна Златоуста",
+    "year": "1509",
+    "medium": [
+      "резцовая гравюра на меди",
+      "copper engraving"
+    ],
+    "size": "25.8 × 20.1 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "GDUT1720",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/renaissance/la-penitence-de-saint-jean-chrysostome",
+      "provenance": [
+        "Из собрания Дютюи, завещанного Парижу в 1902 году.",
+        "From the Dutuit bequest to the City of Paris, 1902."
+      ]
+    },
+    "note": [
+      "В густом пейзаже спрятаны животные. Музей связывает эту деталь с ранней манерой Кранаха.",
+      "Animals hide in the dense landscape. The museum traces this detail to Cranach’s early style."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ddut980",
+    "artist": "Raphael",
+    "artistRu": "Рафаэль Санти",
+    "title": "Modello for the Saint Cecilia Altarpiece",
+    "titleRu": "Эскиз алтарного образа святой Цецилии",
+    "year": "c. 1514",
+    "medium": [
+      "бумага, чёрный мел, перо, коричневые чернила и отмывка, белила",
+      "black chalk, pen and brown ink, brown wash and white highlights on paper"
+    ],
+    "size": "27.3 × 16.5 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "DDUT980",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/renaissance/modello-pour-le-retable-de-sainte-cecile",
+      "provenance": [
+        "Из собрания Дютюи, завещанного Парижу в 1902 году.",
+        "From the Dutuit bequest to the City of Paris, 1902."
+      ]
+    },
+    "note": [
+      "Лист долго приписывали Джованни Франческо Пенни. Сейчас музей считает его подготовительным рисунком самого Рафаэля к картине в Болонье.",
+      "Long attributed to Giovanni Francesco Penni, the sheet is now catalogued as Raphael’s own study for the painting in Bologna."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ptuck3",
+    "artist": "Jan Mostaert",
+    "artistRu": "Ян Мостарт",
+    "title": "Joost van Bronckhorst",
+    "titleRu": "Йост ван Бронкхорст",
+    "year": "c. 1520",
+    "medium": [
+      "дерево, масло",
+      "oil on panel"
+    ],
+    "size": "43 × 28.5 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PTUCK3",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/renaissance/joost-van-bronckhorst",
+      "provenance": [
+        "Дар Эдварда Така и Джулии Стелл, 1921 год.",
+        "Gift of Edward Tuck and Julia Stell, 1921."
+      ]
+    },
+    "note": [
+      "За спиной чиновника из Гааги открывается пейзаж с крошечными фигурами. Портрет написан на деревянной панели.",
+      "A landscape with tiny figures opens behind the official from The Hague. The portrait is painted on a wooden panel."
+    ],
+    "show": {
+      "venueId": "paris-petit-palais",
+      "city": "Paris",
+      "venue": "Petit Palais",
+      "title": "On view in the Petit Palais galleries",
+      "titleRu": "В залах Пти-Пале",
+      "galleryAsOf": "2026-12-15",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/renaissance/joost-van-bronckhorst"
+    },
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ddut1111",
+    "artist": "Claude Lorrain",
+    "artistRu": "Клод Лоррен",
+    "title": "Rest on the Flight into Egypt",
+    "titleRu": "Отдых на пути в Египет",
+    "year": "1663",
+    "medium": [
+      "голубая бумага, перо, чёрные чернила, коричневая отмывка и белила",
+      "pen and black ink, brown wash and white highlights on blue paper"
+    ],
+    "size": "43.5 × 35.5 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "DDUT1111",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xviie-siecle/le-repos-pendant-la-fuite-en-egypte",
+      "provenance": [
+        "Из собрания Дютюи, завещанного Парижу в 1902 году.",
+        "From the Dutuit bequest to the City of Paris, 1902."
+      ]
+    },
+    "note": [
+      "Блики белил на голубой бумаге придают рисунку сходство с гризайлью. Музей считает его самостоятельной работой.",
+      "White highlights on blue paper give the drawing the look of a grisaille. The museum treats it as an independent work."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-pdut879",
+    "artist": "Nicolas Poussin",
+    "artistRu": "Никола Пуссен",
+    "title": "The Massacre of the Innocents",
+    "titleRu": "Избиение младенцев",
+    "year": "c. 1626–1627",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "97 × 131.7 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PDUT879",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xviie-siecle/le-massacre-des-innocents",
+      "provenance": [
+        "Из собрания Дютюи, завещанного Парижу в 1902 году.",
+        "From the Dutuit bequest to the City of Paris, 1902."
+      ]
+    },
+    "note": [
+      "Музей относит полотно к первой римской версии сюжета. Многочисленные реставрации затрудняли атрибуцию.",
+      "The museum identifies this as the first Roman version of the subject. Repeated restorations complicated the attribution."
+    ],
+    "show": {
+      "venueId": "paris-petit-palais",
+      "city": "Paris",
+      "venue": "Petit Palais",
+      "title": "On view in the Petit Palais galleries",
+      "titleRu": "В залах Пти-Пале",
+      "galleryAsOf": "2026-12-15",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xviie-siecle/le-massacre-des-innocents"
+    },
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-pdut941",
+    "artist": "Unknown artist, possibly Dutch",
+    "artistRu": "Неизвестный художник, возможно голландская школа",
+    "title": "Woman at an Easel",
+    "titleRu": "Женщина за мольбертом",
+    "year": "XVII",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "41 × 21.7 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PDUT941",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xviie-siecle/femme-au-chevalet",
+      "provenance": [
+        "Из собрания Дютюи, завещанного Парижу в 1902 году.",
+        "From the Dutuit bequest to the City of Paris, 1902."
+      ]
+    },
+    "note": [
+      "Авторство Яна Минсе Моленара и предположение, что перед нами Юдит Лейстер, остаются гипотезами. Музей датирует работу второй половиной XVII века.",
+      "Both the attribution to Jan Miense Molenaer and the identification of Judith Leyster as the sitter remain hypotheses. The museum dates it to the second half of the seventeenth century."
+    ],
+    "show": {
+      "venueId": "paris-petit-palais",
+      "city": "Paris",
+      "venue": "Petit Palais",
+      "title": "On view in the Petit Palais galleries",
+      "titleRu": "В залах Пти-Пале",
+      "galleryAsOf": "2026-12-15",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xviie-siecle/femme-au-chevalet"
+    },
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-pdut954",
+    "artist": "Peter Paul Rubens",
+    "artistRu": "Питер Пауль Рубенс",
+    "title": "The Abduction of Proserpina",
+    "titleRu": "Похищение Прозерпины",
+    "year": "c. 1614–1615",
+    "medium": [
+      "дерево, масло",
+      "oil on panel"
+    ],
+    "size": "38 × 67 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PDUT954",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xviie-siecle/lenlevement-de-proserpine",
+      "provenance": [
+        "Из собрания Дютюи, завещанного Парижу в 1902 году.",
+        "From the Dutuit bequest to the City of Paris, 1902."
+      ]
+    },
+    "note": [
+      "Это небольшой эскиз на дереве. Большое полотно, заказанное Рубенсу около 1614 года, погибло при пожаре в Бленхейме в 1861-м.",
+      "This is a small sketch on wood. The large painting commissioned around 1614 was lost in the fire at Blenheim in 1861."
+    ],
+    "show": {
+      "venueId": "paris-petit-palais",
+      "city": "Paris",
+      "venue": "Petit Palais",
+      "title": "On view in the Petit Palais galleries",
+      "titleRu": "В залах Пти-Пале",
+      "galleryAsOf": "2026-12-15",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xviie-siecle/lenlevement-de-proserpine"
+    },
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ddut1033",
+    "artist": "Anthony van Dyck",
+    "artistRu": "Антонис ван Дейк",
+    "title": "The Crowning with Thorns",
+    "titleRu": "Коронование терновым венцом",
+    "year": "c. 1620",
+    "medium": [
+      "чёрный мел, перо, коричневые и чёрные чернила, отмывка",
+      "black chalk, pen, brown and black inks and washes"
+    ],
+    "size": "22.3 × 19.4 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "DDUT1033",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xviie-siecle/le-couronnement-depines",
+      "provenance": [
+        "Из собрания Дютюи, завещанного Парижу в 1902 году.",
+        "From the Dutuit bequest to the City of Paris, 1902."
+      ]
+    },
+    "note": [
+      "Парижский лист подготовительный. Музей отдельно упоминает погибшее в Берлине полотно и авторское повторение в Прадо.",
+      "The Paris sheet is a study. The catalogue distinguishes the painting lost in Berlin from the artist’s own replica in the Prado."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppd1801",
+    "artist": "Jacques-Louis David",
+    "artistRu": "Жак Луи Давид",
+    "title": "The Grief of Andromache",
+    "titleRu": "Горе Андромахи",
+    "year": "1782",
+    "medium": [
+      "бумага, чёрный мел, перо, чёрные чернила и серая отмывка",
+      "pen and black ink with grey wash over black chalk on paper"
+    ],
+    "size": "29 × 24 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPD1801",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xviiie-siecle/la-douleur-dandromaque",
+      "provenance": [
+        "Рисунок приобретён в 1922 году.",
+        "The drawing was purchased in 1922."
+      ]
+    },
+    "note": [
+      "Один из трёх сохранившихся рисунков к полотну Лувра. Здесь композиция уже близка к версии, написанной в Риме в 1783 году.",
+      "One of three surviving studies for the Louvre canvas. Its composition is close to the version painted in Rome in 1783."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppp746",
+    "artist": "Berthe Morisot",
+    "artistRu": "Берта Моризо",
+    "title": "In the Park",
+    "titleRu": "В парке",
+    "year": "c. 1874",
+    "medium": [
+      "бумага на картоне, пастель",
+      "pastel on paper mounted on cardboard"
+    ],
+    "size": "71 × 89 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPP746",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/dans-le-parc",
+      "provenance": [
+        "Дар сэра Джозефа Дювина, 1923 год.",
+        "Gift of Sir Joseph Duveen, 1923."
+      ]
+    },
+    "note": [
+      "В зелени теряются садовая мебель и сетка сачка. Основу пастели составляет бумага, наклеенная на картон.",
+      "The garden furniture and butterfly net blend into the foliage. The pastel is on paper mounted on cardboard."
+    ],
+    "show": {
+      "venueId": "paris-petit-palais",
+      "city": "Paris",
+      "venue": "Petit Palais",
+      "title": "On view in the Petit Palais galleries",
+      "titleRu": "В залах Пти-Пале",
+      "galleryAsOf": "2026-12-15",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/dans-le-parc"
+    },
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppp377",
+    "artist": "Gustave Courbet",
+    "artistRu": "Гюстав Курбе",
+    "title": "Young Ladies on the Banks of the Seine (Summer)",
+    "titleRu": "Девушки на берегу Сены (Лето)",
+    "year": "1857",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "174 × 206 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPP377",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/les-demoiselles-des-bords-de-la-seine-ete",
+      "provenance": [
+        "В 1906 году Этьен Бодри передал картину в дар через Жюльетту Курбе.",
+        "Étienne Baudry donated the painting through Juliette Courbet in 1906."
+      ]
+    },
+    "note": [
+      "Две женщины лежат в траве. Именно это полотно шириной более двух метров Курбе представил в Салоне 1857 года.",
+      "Two women recline on the grass. Courbet showed this canvas, more than two metres wide, at the Salon of 1857."
+    ],
+    "show": {
+      "venueId": "paris-petit-palais",
+      "city": "Paris",
+      "venue": "Petit Palais",
+      "title": "On view in the Petit Palais galleries",
+      "titleRu": "В залах Пти-Пале",
+      "galleryAsOf": "2026-12-15",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/les-demoiselles-des-bords-de-la-seine-ete"
+    },
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppg2174",
+    "artist": "Henri de Toulouse-Lautrec",
+    "artistRu": "Анри де Тулуз-Лотрек",
+    "title": "Dress Rehearsal at the Folies Bergère (Émilienne d’Alençon and Mariquita)",
+    "titleRu": "Генеральная репетиция в Фоли-Бержер (Эмильен д’Алансон и Марикита)",
+    "year": "1893",
+    "medium": [
+      "бумага, литография карандашом, кистью и набрызгом",
+      "crayon, brush and spatter lithograph on paper"
+    ],
+    "size": "38.3 × 27.9 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPG2174",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/repetition-generale-aux-folies-bergere",
+      "provenance": [
+        "Дар Адольфа Альбера, 1908 год.",
+        "Gift of Adolphe Albert, 1908."
+      ]
+    },
+    "note": [
+      "На литографском камне художник передал взмах юбок широкими штрихами карандаша. Канаты и блоки намечены кистью.",
+      "Broad crayon strokes on the lithographic stone follow the sweep of skirts. Brush marks suggest ropes and pulleys."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-gdut1822",
+    "artist": "Eugène Delacroix",
+    "artistRu": "Эжен Делакруа",
+    "title": "Faust in His Study",
+    "titleRu": "Фауст в своём кабинете",
+    "year": "1827",
+    "medium": [
+      "бумага, литография",
+      "lithograph on paper"
+    ],
+    "size": "37.3 × 28.2 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "GDUT1822",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/faust-dans-son-cabinet",
+      "provenance": [
+        "Из собрания Дютюи, завещанного Парижу в 1902 году.",
+        "From the Dutuit bequest to the City of Paris, 1902."
+      ]
+    },
+    "note": [
+      "Первая встреча с Мефистофелем ещё впереди. В свете последней свечи Фауст один разглядывает череп.",
+      "The first meeting with Mephistopheles still lies ahead. By the light of the last candle, Faust studies a skull alone."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppg175",
+    "artist": "Félix Bracquemond",
+    "artistRu": "Феликс Бракмон",
+    "title": "Edmond de Goncourt",
+    "titleRu": "Эдмон де Гонкур",
+    "year": "1882",
+    "medium": [
+      "японская бумага, офорт, сухая игла, рулетка, гладилка",
+      "etching, drypoint, roulette and burnisher on Japanese paper"
+    ],
+    "size": "54.5 × 35.8 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPG175",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/edmond-de-goncourt",
+      "provenance": [
+        "В 1908 году автор подарил музею оттиски.",
+        "The artist gave the impressions to the museum in 1908."
+      ]
+    },
+    "note": [
+      "В одной карточке музей сопоставляет оттиски четырёх состояний доски. По мере работы портрет обрастает новыми штрихами.",
+      "One catalogue entry compares impressions from four states of the plate. New lines accumulate as the portrait develops."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppp2099",
+    "artist": "Paul Cézanne",
+    "artistRu": "Поль Сезанн",
+    "title": "Three Bathers",
+    "titleRu": "Три купальщицы",
+    "year": "1879–1882",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "52 × 55 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPP2099",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/trois-baigneuses",
+      "provenance": [
+        "В 1936 году картину подарили Анри и Амели Матисс.",
+        "Henri and Amélie Matisse donated the painting in 1936."
+      ]
+    },
+    "note": [
+      "Полотно почти квадратное. Стволы деревьев и три фигуры у воды образуют внутри него пирамиду.",
+      "The canvas is nearly square. Tree trunks and three figures by the water form a pyramid within it."
+    ],
+    "show": {
+      "venueId": "paris-petit-palais",
+      "city": "Paris",
+      "venue": "Petit Palais",
+      "title": "On view in the Petit Palais galleries",
+      "titleRu": "В залах Пти-Пале",
+      "galleryAsOf": "2026-12-15",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/trois-baigneuses"
+    },
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppp693",
+    "artist": "Alfred Sisley",
+    "artistRu": "Альфред Сислей",
+    "title": "Edge of the Forest of Fontainebleau",
+    "titleRu": "Опушка леса Фонтенбло",
+    "year": "1865",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "129 × 208 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPP693",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/lisiere-de-la-foret-de-fontainebleau",
+      "provenance": [
+        "Дар сэра Джозефа Дювина, 1921 год.",
+        "Gift of Sir Joseph Duveen, 1921."
+      ]
+    },
+    "note": [
+      "Музей предполагает, что этот пейзаж мог стать первым опытом работы Сислея на пленэре. В палитре преобладают охра, зелёные и коричневые тона.",
+      "The museum suggests this may be Sisley’s first landscape painted outdoors. Ochres, greens and browns dominate the palette."
+    ],
+    "show": {
+      "venueId": "paris-petit-palais",
+      "city": "Paris",
+      "venue": "Petit Palais",
+      "title": "On view in the Petit Palais galleries",
+      "titleRu": "В залах Пти-Пале",
+      "galleryAsOf": "2026-12-15",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/lisiere-de-la-foret-de-fontainebleau"
+    },
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppp744",
+    "artist": "Georges Clairin",
+    "artistRu": "Жорж Клерен",
+    "title": "Portrait of Sarah Bernhardt",
+    "titleRu": "Портрет Сары Бернар",
+    "year": "1876",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "250 × 200 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPP744",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/portrait-de-sarah-bernhardt",
+      "provenance": [
+        "В 1923 году портрет подарил Морис Бернар.",
+        "Maurice Bernhardt gave the portrait in 1923."
+      ]
+    },
+    "note": [
+      "Портрет представили в Салоне 1876 года. Актриса полулежит на диване в своей мастерской, у её ног борзая.",
+      "Exhibited at the Salon of 1876, the portrait shows Bernhardt reclining on a divan in her studio with a greyhound at her feet."
+    ],
+    "show": {
+      "venueId": "paris-petit-palais",
+      "city": "Paris",
+      "venue": "Petit Palais",
+      "title": "On view in the Petit Palais galleries",
+      "titleRu": "В залах Пти-Пале",
+      "galleryAsOf": "2026-12-15",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/portrait-de-sarah-bernhardt"
+    },
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppd1220",
+    "artist": "Odilon Redon",
+    "artistRu": "Одилон Редон",
+    "title": "Nude Woman among Rocks",
+    "titleRu": "Обнажённая среди скал",
+    "year": "c. 1912",
+    "medium": [
+      "бумага на картоне, пастель",
+      "pastel on paper mounted on cardboard"
+    ],
+    "size": "82 × 62 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPD1220",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xxe-siecle/femme-nue-dans-les-rochers",
+      "provenance": [
+        "Дар Жака-Мишеля Зубалова, 1916 год.",
+        "Gift of Jacques-Michel Zoubaloff, 1916."
+      ]
+    },
+    "note": [
+      "Музей узнаёт в фигуре Венеру. Форму её укрытия подсказала раковина, которую художнику привезли с Сейшел.",
+      "The museum identifies the figure as Venus. A shell brought to Redon from the Seychelles inspired the shape of her shelter."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppd3065",
+    "artist": "Henri Rivière",
+    "artistRu": "Анри Ривьер",
+    "title": "Cliffs of Port Haor, Morgat",
+    "titleRu": "Скалы Пор-Аор. Морга",
+    "year": "1905",
+    "medium": [
+      "бумага верже, чёрный мел и акварель",
+      "black chalk and watercolour on laid paper"
+    ],
+    "size": "41.2 × 26.5 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPD3065",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xxe-siecle/falaises-de-port-haor-morgat",
+      "provenance": [
+        "По завещанию Анри Ривьера, 1952 год.",
+        "Bequest of Henri Rivière, 1952."
+      ]
+    },
+    "note": [
+      "Скалы полуострова Крозон художник передал акварелью и чёрным мелом. В завещании Ривьера музею достались 58 акварелей.",
+      "Rivière used watercolour and black chalk for these cliffs on the Crozon peninsula. His bequest to the museum included 58 watercolours."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppp742",
+    "artist": "Mary Cassatt",
+    "artistRu": "Мэри Кассат",
+    "title": "The Bath",
+    "titleRu": "Купание",
+    "year": "1910",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "98 × 129 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPP742",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xxe-siecle/le-bain",
+      "provenance": [
+        "Дар Эрнеста Г. Стиллмана, 1923 год.",
+        "Gift of Ernest G. Stillman, 1923."
+      ]
+    },
+    "note": [
+      "От других сцен купания у Кассат эту отличает лодка с двумя женщинами и детьми. Музей указывает платья дома Пакен.",
+      "A boat carrying two women and children distinguishes this scene from Cassatt’s other bathing subjects. The catalogue identifies dresses by Paquin."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppd1005",
+    "artist": "Mary Cassatt",
+    "artistRu": "Мэри Кассат",
+    "title": "Margot Lux in a Large Hat",
+    "titleRu": "Марго Люкс в большой шляпе",
+    "year": "c. 1902",
+    "medium": [
+      "бумага на картоне, пастель",
+      "pastel on paper mounted on cardboard"
+    ],
+    "size": "58 × 45 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPD1005",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xxe-siecle/margot-lux-avec-un-large-chapeau",
+      "provenance": [
+        "Музей указывает покупку на публичных торгах в 1914 году. Номер лота не приведён.",
+        "The museum records a public auction purchase in 1914 without a lot number."
+      ]
+    },
+    "note": [
+      "В погрудном портрете маленькая Марго сидит на коленях матери, соседки художницы Рейн Лефевр.",
+      "In this bust-length portrait, young Margot sits on the lap of her mother, Cassatt’s neighbour Reine Lefebvre."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ddut2123",
+    "artist": "Alfred Johannot",
+    "artistRu": "Альфред Жоанно",
+    "title": "Francis I and Charles V",
+    "titleRu": "Франциск I и Карл V",
+    "year": "1834",
+    "medium": [
+      "бумага, графитный карандаш, акварель и гуашь",
+      "graphite, watercolour and gouache on paper"
+    ],
+    "size": "48.5 × 68 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "DDUT2123",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/francois-ier-et-charles-quint",
+      "provenance": [
+        "Куплено в 2002 году на доходы от наследства Дютюи.",
+        "Purchased in 2002 with income from the Dutuit bequest."
+      ]
+    },
+    "note": [
+      "На акварели Карл V навещает пленённого в Мадриде Франциска I. Битва при Павии состоялась в 1525 году, рисунок создан три века спустя.",
+      "Charles V visits Francis I during his captivity in Madrid. The Battle of Pavia took place in 1525, three centuries before this watercolour."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppp581",
+    "artist": "Carolus-Duran",
+    "artistRu": "Каролюс-Дюран",
+    "title": "Portrait of Mademoiselle de Lancey",
+    "titleRu": "Портрет мадемуазель де Ланси",
+    "year": "1876",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "157.5 × 211 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPP581",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/portrait-de-mademoiselle-de-lancey",
+      "provenance": [
+        "По завещанию модели, известной под именем де Ланси, 1915 год.",
+        "Bequeathed in 1915 by the sitter, known as Mademoiselle de Lancey."
+      ]
+    },
+    "note": [
+      "Портрет датирован маем 1876 года. Каролюс-Дюран представил его в Салоне только в следующем году.",
+      "The portrait dates to May 1876. Carolus-Duran showed it at the Salon the following year."
+    ],
+    "show": {
+      "venueId": "paris-petit-palais",
+      "city": "Paris",
+      "venue": "Petit Palais",
+      "title": "On view in the Petit Palais galleries",
+      "titleRu": "В залах Пти-Пале",
+      "galleryAsOf": "2026-12-15",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/portrait-de-mademoiselle-de-lancey"
+    },
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppp3587",
+    "artist": "Charles Giron",
+    "artistRu": "Шарль Жирон",
+    "title": "Woman with Gloves, known as The Parisienne",
+    "titleRu": "Женщина в перчатках, или Парижанка",
+    "year": "1883",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "200 × 91 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPP3587",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/la-femme-aux-gants-dite-la-parisienne",
+      "provenance": [
+        "Дар Симоны Жирон де Пурталес, 1960 год.",
+        "Gift of Simone Giron de Pourtalès, 1960."
+      ]
+    },
+    "note": [
+      "Портрет показали в Париже в 1883 году. Название «Парижанка» появилось на ретроспективе Жирона в Берне в 1955-м.",
+      "The portrait was exhibited in Paris in 1883. The name The Parisienne came from Giron’s retrospective in Bern in 1955."
+    ],
+    "show": {
+      "venueId": "paris-petit-palais",
+      "city": "Paris",
+      "venue": "Petit Palais",
+      "title": "On view in the Petit Palais galleries",
+      "titleRu": "В залах Пти-Пале",
+      "galleryAsOf": "2026-12-15",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/la-femme-aux-gants-dite-la-parisienne"
+    },
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppp2279",
+    "artist": "Aristide Maillol",
+    "artistRu": "Аристид Майоль",
+    "title": "The Wave",
+    "titleRu": "Волна",
+    "year": "c. 1898",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "95.5 × 89 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPP2279",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/la-vague",
+      "provenance": [
+        "В 1937 году картину подарил Амбруаз Воллар.",
+        "Gift of Ambroise Vollard, 1937."
+      ]
+    },
+    "note": [
+      "В тесных границах почти квадратного холста фигура купальщицы сливается с движением волны.",
+      "Within the close crop of a nearly square canvas, the swimmer’s movement merges with that of the wave."
+    ],
+    "show": {
+      "venueId": "paris-petit-palais",
+      "city": "Paris",
+      "venue": "Petit Palais",
+      "title": "On view in the Petit Palais galleries",
+      "titleRu": "В залах Пти-Пале",
+      "galleryAsOf": "2026-12-15",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/la-vague"
+    },
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppp143",
+    "artist": "Léon Lhermitte",
+    "artistRu": "Леон Лермитт",
+    "title": "Les Halles",
+    "titleRu": "Центральный рынок Ле-Аль",
+    "year": "1895",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "396 × 630 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPP143",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/les-halles",
+      "provenance": [
+        "Заказ художнику. В каталоге приобретение датировано 1895 годом.",
+        "Commissioned from the artist. The catalogue records the acquisition in 1895."
+      ]
+    },
+    "note": [
+      "Место действия — открытый рынок Карро, где торговали привезёнными за ночь овощами и фруктами. Ширина полотна составляет 6,3 метра.",
+      "The setting is the open-air Carreau market, where produce delivered overnight was sold. The canvas is 6.3 metres wide."
+    ],
+    "show": {
+      "venueId": "paris-petit-palais",
+      "city": "Paris",
+      "venue": "Petit Palais",
+      "title": "On view in the Petit Palais galleries",
+      "titleRu": "В залах Пти-Пале",
+      "galleryAsOf": "2026-12-15",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/les-halles"
+    },
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppp2100",
+    "artist": "Paul Cézanne",
+    "artistRu": "Поль Сезанн",
+    "title": "Portrait of Ambroise Vollard",
+    "titleRu": "Портрет Амбруаза Воллара",
+    "year": "1899",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "101 × 81 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPP2100",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/portrait-dambroise-vollard",
+      "provenance": [
+        "По завещанию Амбруаза Воллара, 1945 год.",
+        "Bequest of Ambroise Vollard, 1945."
+      ]
+    },
+    "note": [
+      "О многочисленных сеансах у Сезанна Воллар рассказал в главе «Мои портреты» своих воспоминаний, вышедших в 1937 году.",
+      "Vollard recalled his many sittings for Cézanne in the chapter “My Portraits” of his memoirs, published in 1937."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppp4881",
+    "artist": "Franghias Kavertzas",
+    "artistRu": "Франгиас Кавердзас",
+    "title": "All Creation Rejoices in You",
+    "titleRu": "О Тебе радуется всякая тварь",
+    "year": "1615–1648",
+    "medium": [
+      "грунтованный холст на доске, темпера и золото",
+      "tempera and gold on prepared canvas applied to panel"
+    ],
+    "size": "58 × 55 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPP4881",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/icones-orient-chretien/en-toi-se-rejouit-toute-la",
+      "provenance": [
+        "По завещанию Роже Кабаля, 1998 год.",
+        "Roger Cabal bequest, 1998."
+      ]
+    },
+    "note": [
+      "Круг в центре иконы объединяет фигуры вокруг Богоматери. Основой композиции послужил гимн, приписываемый Иоанну Дамаскину.",
+      "A central circle gathers figures around the Virgin. The composition draws on a hymn attributed to John of Damascus."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppp4902",
+    "artist": "Novgorod school",
+    "artistRu": "Новгородская школа",
+    "title": "Mother of God, the Uncut Mountain",
+    "titleRu": "Богоматерь Гора Нерукосечная",
+    "year": "XVI",
+    "medium": [
+      "дерево, темпера",
+      "tempera on panel"
+    ],
+    "size": "34.5 × 28.6 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPP4902",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/icones-orient-chretien/la-mere-de-dieu-montagne",
+      "provenance": [
+        "По завещанию Роже Кабаля, 1998 год.",
+        "Roger Cabal bequest, 1998."
+      ]
+    },
+    "note": [
+      "Музей датирует икону началом XVI века и связывает образ горы со сном Навуходоносора из книги Даниила.",
+      "The museum dates the icon to the early sixteenth century and traces the mountain motif to Nebuchadnezzar’s dream in the Book of Daniel."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppp4900",
+    "artist": "Greek school",
+    "artistRu": "Греческая школа",
+    "title": "Saint Simeon Stylites",
+    "titleRu": "Святой Симеон Столпник",
+    "year": "1807",
+    "medium": [
+      "дерево, темпера",
+      "tempera on panel"
+    ],
+    "size": "24.5 × 19 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPP4900",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/icones-orient-chretien/saint-symeon-le-stylite",
+      "provenance": [
+        "По завещанию Роже Кабаля, 1998 год.",
+        "Roger Cabal bequest, 1998."
+      ]
+    },
+    "note": [
+      "Греческая надпись в левом верхнем углу называет святого. Дата иконы в каталоге приведена с точностью до дня — 20 июня 1807 года.",
+      "A Greek inscription at upper left identifies the saint. The catalogue gives an exact date for the icon, 20 June 1807."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppp4936",
+    "artist": "Central Russian school",
+    "artistRu": "Среднерусская школа",
+    "title": "The Creation of the World",
+    "titleRu": "Сотворение мира",
+    "year": "XVIII",
+    "medium": [
+      "дерево, темпера",
+      "tempera on panel"
+    ],
+    "size": "31.3 × 27.5 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPP4936",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/icones-orient-chretien/la-creation-du-monde",
+      "provenance": [
+        "По завещанию Роже Кабаля, 1998 год.",
+        "Roger Cabal bequest, 1998."
+      ]
+    },
+    "note": [
+      "Клейма по сторонам центрального круга ведут рассказ от сотворения мира до гибели Авеля. Икона относится к концу XVIII века.",
+      "Scenes beside the central circle run from Creation to the death of Abel. The icon dates to the late eighteenth century."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppp4889",
+    "artist": "Bulgarian school",
+    "artistRu": "Болгарская школа",
+    "title": "The Prophet Elijah and Scenes from His Life",
+    "titleRu": "Пророк Илия с житием",
+    "year": "c. 1700",
+    "medium": [
+      "дерево, темпера и золото",
+      "tempera and gold on panel"
+    ],
+    "size": "71 × 54.4 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPP4889",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/icones-orient-chretien/le-prophete-elie-et-scenes-de",
+      "provenance": [
+        "По завещанию Роже Кабаля, 1998 год.",
+        "Roger Cabal bequest, 1998."
+      ]
+    },
+    "note": [
+      "Илия в пустыне опирается головой на правую руку. Сцены его жизни расположены двумя рядами вдоль верхнего и нижнего краёв.",
+      "Elijah rests his head on his right hand in the wilderness. Scenes from his life run in two bands along the top and bottom."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppp4908",
+    "artist": "Moscow school",
+    "artistRu": "Московская школа",
+    "title": "Head of Saint John the Baptist in a Bowl",
+    "titleRu": "Глава Иоанна Предтечи в чаше",
+    "year": "XVI",
+    "medium": [
+      "дерево, темпера",
+      "tempera on panel"
+    ],
+    "size": "31 × 27 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPP4908",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/icones-orient-chretien/tete-de-saint-jean-baptiste",
+      "provenance": [
+        "По завещанию Роже Кабаля, 1998 год.",
+        "Roger Cabal bequest, 1998."
+      ]
+    },
+    "note": [
+      "На ровном зелёном фоне московской иконы конца XVI века выделяется чаша с главой Иоанна Предтечи.",
+      "A plain green ground sets off the bowl holding the head of John the Baptist in this late sixteenth-century Moscow icon."
+    ],
+    "show": {
+      "venueId": "paris-petit-palais",
+      "city": "Paris",
+      "venue": "Petit Palais",
+      "title": "On view in the Petit Palais galleries",
+      "titleRu": "В залах Пти-Пале",
+      "galleryAsOf": "2026-12-15",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/icones-orient-chretien/tete-de-saint-jean-baptiste"
+    },
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppp4891",
+    "artist": "Nikitarea",
+    "artistRu": "Никитареа",
+    "title": "The Forty Martyrs of Sebaste",
+    "titleRu": "Сорок мучеников Севастийских",
+    "year": "171[1?]",
+    "medium": [
+      "дерево, темпера и золото",
+      "tempera and gold on panel"
+    ],
+    "size": "39.3 × 29.5 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPP4891",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/icones-orient-chretien/les-quarante-martyrs-de",
+      "provenance": [
+        "По завещанию Роже Кабаля, 1998 год.",
+        "Roger Cabal bequest, 1998."
+      ]
+    },
+    "note": [
+      "Последняя цифра даты в каталоге прочитана предположительно. Сцена на замёрзшем озере отсылает к событиям 320 года.",
+      "The catalogue leaves the final digit of the date uncertain. The scene on the frozen lake refers to events in the year 320."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppp4870",
+    "artist": "Cretan-Venetian school",
+    "artistRu": "Критско-венецианская школа",
+    "title": "Saint Martin",
+    "titleRu": "Святой Мартин",
+    "year": "c. 1500",
+    "medium": [
+      "дерево, темпера и золото",
+      "tempera and gold on panel"
+    ],
+    "size": "35 × 28.3 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPP4870",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/icones-orient-chretien/saint-martin",
+      "provenance": [
+        "По завещанию Роже Кабаля, 1998 год.",
+        "Roger Cabal bequest, 1998."
+      ]
+    },
+    "note": [
+      "В латинской надписи музей видит свидетельство того, что икону святого Мартина заказал западный клиент.",
+      "The museum reads the Latin inscription as evidence that a Western patron commissioned the icon of Saint Martin."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppp4869",
+    "artist": "Cretan school",
+    "artistRu": "Критская школа",
+    "title": "Mother of God Glykophilousa",
+    "titleRu": "Богоматерь Гликофилуса",
+    "year": "c. 1500–1520",
+    "medium": [
+      "дерево, темпера и золото",
+      "tempera and gold on panel"
+    ],
+    "size": "38.5 × 27.2 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPP4869",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/icones-orient-chretien/la-mere-de-dieu-glycophilousa",
+      "provenance": [
+        "По завещанию Роже Кабаля, 1998 год.",
+        "Roger Cabal bequest, 1998."
+      ]
+    },
+    "note": [
+      "У младенца соскальзывает сандалия. Левой рукой он держится за край плаща Богоматери, в правой сжимает свиток.",
+      "The child is losing a sandal. He grips the edge of the Virgin’s mantle with his left hand and a scroll with his right."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ppp4880",
+    "artist": "Cretan school",
+    "artistRu": "Критская школа",
+    "title": "Lamentation over the Dead Christ",
+    "titleRu": "Оплакивание Христа",
+    "year": "XVII",
+    "medium": [
+      "грунтованная доска, темпера и золото",
+      "tempera and gold on prepared panel"
+    ],
+    "size": "30.5 × 39.5 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PPP4880",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/icones-orient-chretien/la-deploration-sur-le-christ",
+      "provenance": [
+        "По завещанию Роже Кабаля, 1998 год.",
+        "Roger Cabal bequest, 1998."
+      ]
+    },
+    "note": [
+      "В центре композиции видна розовая мраморная плита. Каталог связывает её с Камнем помазания в Иерусалиме.",
+      "The pink marble slab at the centre of the composition recalls the Stone of Anointing in Jerusalem, according to the catalogue."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-ptuck1",
+    "artist": "Master of the Saint Bartholomew Altarpiece",
+    "artistRu": "Мастер алтаря святого Варфоломея",
+    "title": "Adoration of the Child",
+    "titleRu": "Поклонение Младенцу",
+    "year": "1475–1480",
+    "medium": [
+      "дерево, масло",
+      "oil on panel"
+    ],
+    "size": "72.5 × 62 cm",
+    "collection": {
+      "venueId": "paris-petit-palais",
+      "inventory": "PTUCK1",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/moyen-age/ladoration-de-lenfant",
+      "provenance": [
+        "Дар Эдварда Така и Джулии Стелл, 1921 год.",
+        "Gift of Edward Tuck and Julia Stell, 1921."
+      ]
+    },
+    "note": [
+      "Доска входила в разобранный алтарь о жизни Марии. Три коленопреклонённых ангела держат ленту с началом пророчества Исайи.",
+      "The panel belonged to a dismantled altarpiece about the life of Mary. Three kneeling angels hold a scroll with the opening words of a prophecy of Isaiah."
+    ],
+    "show": {
+      "venueId": "paris-petit-palais",
+      "city": "Paris",
+      "venue": "Petit Palais",
+      "title": "On view in the Petit Palais galleries",
+      "titleRu": "В залах Пти-Пале",
+      "galleryAsOf": "2026-12-15",
+      "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/moyen-age/ladoration-de-lenfant"
+    },
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-carnavalet-p642",
+    "artist": "Attributed to Johann Wolfgang Baumgartner",
+    "artistRu": "Приписывается Иоганну Вольфгангу Баумгартнеру",
+    "title": "View of the Pont Neuf, the Louvre and the Collège des Quatre-Nations",
+    "titleRu": "Вид на Пон-Нёф, Лувр и Коллеж четырёх наций",
+    "year": "XVIII",
+    "medium": [
+      "стекло, гуашь",
+      "gouache on glass"
+    ],
+    "size": "40 × 65 cm",
+    "collection": {
+      "venueId": "paris-carnavalet",
+      "inventory": "P642",
+      "url": "https://www.carnavalet.paris.fr/collections/vue-du-pont-neuf-du-palais-du-louvre-et-du-college-des-quatre-nations",
+      "provenance": [
+        "Карнавале хранит два вида Сены на стекле. Историю поступления работы P642 музей здесь не приводит.",
+        "Carnavalet holds two views of the Seine on glass. The record gives no acquisition history for P642."
+      ]
+    },
+    "note": [
+      "В этой работе Лувр и Коллеж стоят по разные стороны Сены. Второй пейзаж музея показывает реку около 1680 года.",
+      "Here the Louvre and the Collège stand on opposite banks of the Seine. The museum’s other view depicts the river around 1680."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "tate-n04592",
+    "artist": "Camille Pissarro",
+    "artistRu": "Камиль Писсарро",
+    "title": "Self-Portrait",
+    "titleRu": "Автопортрет",
+    "year": "1903",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "41 × 33.3 cm",
+    "collection": {
+      "venueId": "london-tate-modern",
+      "inventory": "N04592",
+      "url": "https://www.tate.org.uk/art/artworks/pissarro-self-portrait-n04592",
+      "provenance": [
+        "Дар сына художника Люсьена Писсарро, 1931 год.",
+        "Presented by Lucien Pissarro, the artist's son 1931."
+      ]
+    },
+    "note": [
+      "Свой последний автопортрет Писсарро написал в парижской квартире на площади Дофина. Из окон был виден Пон-Нёф.",
+      "Pissarro painted his last self-portrait in his Paris apartment on Place Dauphine, overlooking the Pont Neuf."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "tate-n04683",
+    "artist": "Pablo Picasso",
+    "artistRu": "Пабло Пикассо",
+    "title": "Flowers",
+    "titleRu": "Цветы",
+    "year": "1901",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "65.1 × 48.9 cm",
+    "collection": {
+      "venueId": "london-tate-modern",
+      "inventory": "N04683",
+      "url": "https://www.tate.org.uk/art/artworks/picasso-flowers-n04683",
+      "provenance": [
+        "Куплено в 1933 году при поддержке Общества современного искусства.",
+        "Purchased with assistance from the Contemporary Art Society 1933."
+      ]
+    },
+    "note": [
+      "По данным Тейт, этот натюрморт 1901 года стал первой работой Пикассо, которую приобрела галерея.",
+      "Tate identifies this still life from 1901 as the first work by Picasso that the gallery purchased."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "tate-n04717",
+    "artist": "Henri Matisse",
+    "artistRu": "Анри Матисс",
+    "title": "Trivaux Pond",
+    "titleRu": "Пруд Триво",
+    "year": "1916 / 1917",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "92.7 × 74.3 cm",
+    "collection": {
+      "venueId": "london-tate-modern",
+      "inventory": "N04717",
+      "url": "https://www.tate.org.uk/art/artworks/matisse-trivaux-pond-n04717",
+      "provenance": [
+        "Из завещания Ч. Фрэнка Ступа, 1933 год.",
+        "Bequeathed by C. Frank Stoop 1933."
+      ]
+    },
+    "note": [
+      "Тейт оставляет два возможных года создания. Место узнаваемо по ритму вертикальных стволов у пруда в лесу Мёдон.",
+      "Tate leaves two possible years for the painting. The upright trunks set the rhythm of this view of the pond in the Bois de Meudon."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "tate-n04719",
+    "artist": "Pablo Picasso",
+    "artistRu": "Пабло Пикассо",
+    "title": "Seated Woman in a Chemise",
+    "titleRu": "Сидящая женщина в сорочке",
+    "year": "1923",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "92.1 × 73 cm",
+    "collection": {
+      "venueId": "london-tate-modern",
+      "inventory": "N04719",
+      "url": "https://www.tate.org.uk/art/artworks/picasso-seated-woman-in-a-chemise-n04719",
+      "provenance": [
+        "Из завещания Ч. Фрэнка Ступа, 1933 год.",
+        "Bequeathed by C. Frank Stoop 1933."
+      ]
+    },
+    "note": [
+      "Для этого полотна Пикассо позировала его жена, балерина Ольга Хохлова. В той же коллекции есть более ранняя «Девушка в сорочке».",
+      "Picasso’s wife, ballet dancer Olga Khokhlova, posed for this canvas. The collection also holds the earlier Girl in a Chemise."
+    ],
+    "show": {
+      "venueId": "london-tate-modern",
+      "city": "London",
+      "venue": "Tate Modern",
+      "title": "Media Networks. Monsieur Vénus",
+      "titleRu": "Медиасети. Месье Венера",
+      "galleryAsOf": "2026-12-15",
+      "url": "https://www.tate.org.uk/art/artworks/picasso-seated-woman-in-a-chemise-n04719",
+      "extraUrl": "https://www.tate.org.uk/visit/tate-modern/display/media-networks/monsieur-venus"
+    },
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "tate-n04720",
+    "artist": "Pablo Picasso",
+    "artistRu": "Пабло Пикассо",
+    "title": "Girl in a Chemise",
+    "titleRu": "Девушка в сорочке",
+    "year": "c. 1905",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "72.7 × 60 cm",
+    "collection": {
+      "venueId": "london-tate-modern",
+      "inventory": "N04720",
+      "url": "https://www.tate.org.uk/art/artworks/picasso-girl-in-a-chemise-n04720",
+      "provenance": [
+        "Из завещания Ч. Фрэнка Ступа, 1933 год.",
+        "Bequeathed by C. Frank Stoop 1933."
+      ]
+    },
+    "note": [
+      "На фоне проступают тёплые розовато-коричневые тона. Тейт связывает работу с первыми годами жизни Пикассо в Париже после переезда в 1904 году.",
+      "Warm pinkish browns show through the background. Tate places the painting in Picasso’s early years in Paris following his move in 1904."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "tate-n04724",
+    "artist": "Paul Cézanne",
+    "artistRu": "Поль Сезанн",
+    "title": "The Gardener Vallier",
+    "titleRu": "Садовник Валье",
+    "year": "c. 1906",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "65.4 × 54.9 cm",
+    "collection": {
+      "venueId": "london-tate-modern",
+      "inventory": "N04724",
+      "url": "https://www.tate.org.uk/art/artworks/cezanne-the-gardener-vallier-n04724",
+      "provenance": [
+        "Из завещания Ч. Фрэнка Ступа, 1933 год.",
+        "Bequeathed by C. Frank Stoop 1933."
+      ]
+    },
+    "note": [
+      "Валье работал у Сезанна близ Экс-ан-Прованса. Тейт относит этот портрет, один из шести, предположительно к лету и осени 1906 года.",
+      "Vallier worked for Cézanne near Aix-en-Provence. Tate tentatively dates this portrait, one of six, to the summer and autumn of 1906."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "tate-n04924",
+    "artist": "Henri Matisse",
+    "artistRu": "Анри Матисс",
+    "title": "Reading Woman with Parasol",
+    "titleRu": "Читающая женщина с зонтиком",
+    "year": "1921",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "50.8 × 61.6 cm",
+    "collection": {
+      "venueId": "london-tate-modern",
+      "inventory": "N04924",
+      "url": "https://www.tate.org.uk/art/artworks/matisse-reading-woman-with-parasol-n04924",
+      "provenance": [
+        "Дар Общества современного искусства, 1938 год.",
+        "Presented by the Contemporary Art Society 1938."
+      ]
+    },
+    "note": [
+      "Общество купило работу в 1926 году, собираясь передать её Тейт. Каталог разделяет эту покупку и состоявшийся двенадцать лет спустя дар.",
+      "The society bought the painting in 1926 intending to give it to Tate. The catalogue distinguishes that purchase from the gift twelve years later."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "tate-n05141",
+    "artist": "Henri Matisse",
+    "artistRu": "Анри Матисс",
+    "title": "The Inattentive Reader",
+    "titleRu": "Рассеянная читательница",
+    "year": "1919",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "73 × 92.4 cm",
+    "collection": {
+      "venueId": "london-tate-modern",
+      "inventory": "N05141",
+      "url": "https://www.tate.org.uk/art/artworks/matisse-the-inattentive-reader-n05141",
+      "provenance": [
+        "Завещание Монтегю Ширмана через Общество современного искусства, 1940 год.",
+        "Bequeathed by Montague Shearman through the Contemporary Art Society 1940."
+      ]
+    },
+    "note": [
+      "Матисс работал в гостинице в Ницце. В позе читательницы, подпирающей голову рукой, музей видит традиционный жест меланхолии.",
+      "Matisse painted this in a hotel in Nice. The reader’s head resting in her hand recalls a traditional gesture of melancholy."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "tate-n05833",
+    "artist": "Camille Pissarro",
+    "artistRu": "Камиль Писсарро",
+    "title": "The Pilots’ Jetty, Le Havre, Morning, Cloudy and Misty Weather",
+    "titleRu": "Лоцманская пристань в Гавре. Утро, пасмурно и туманно",
+    "year": "1903",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "65.1 × 81.3 cm",
+    "collection": {
+      "venueId": "london-tate-modern",
+      "inventory": "N05833",
+      "url": "https://www.tate.org.uk/art/artworks/pissarro-the-pilots-jetty-le-havre-morning-cloudy-and-misty-weather-n05833",
+      "provenance": [
+        "Дар Люсьена Писсарро, сына художника, 1948 год.",
+        "Presented by Lucien Pissarro, the artist's son 1948."
+      ]
+    },
+    "note": [
+      "Из гостиничного номера в Гавре Писсарро мог писать порт в трёх направлениях. Здесь он выбрал вид на лоцманскую пристань.",
+      "From his room in Le Havre, Pissarro could paint the harbour in three directions. Here he chose the pilots’ jetty."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "tate-n05905",
+    "artist": "Henri Matisse",
+    "artistRu": "Анри Матисс",
+    "title": "Notre-Dame",
+    "titleRu": "Собор Парижской Богоматери",
+    "year": "c. 1900",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "46 × 37.5 cm",
+    "collection": {
+      "venueId": "london-tate-modern",
+      "inventory": "N05905",
+      "url": "https://www.tate.org.uk/art/artworks/matisse-notre-dame-n05905",
+      "provenance": [
+        "Приобретено в 1949 году.",
+        "Purchased 1949."
+      ]
+    },
+    "note": [
+      "Собор был виден из парижской мастерской Матисса. Дым от речных судов поднимается перед его фасадом.",
+      "Matisse could see the cathedral from his Paris studio. Smoke from riverboats rises in front of its façade."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "tate-n06003",
+    "artist": "Camille Pissarro",
+    "artistRu": "Камиль Писсарро",
+    "title": "A Corner of the Meadow at Eragny",
+    "titleRu": "Уголок луга в Эраньи",
+    "year": "1902",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "60 × 81.3 cm",
+    "collection": {
+      "venueId": "london-tate-modern",
+      "inventory": "N06003",
+      "url": "https://www.tate.org.uk/art/artworks/pissarro-a-corner-of-the-meadow-at-eragny-n06003",
+      "provenance": [
+        "Дар Эстер Писсарро, невестки художника, 1951 год.",
+        "Presented by Mrs Esther Pissarro, the artist's daughter-in-law 1951."
+      ]
+    },
+    "note": [
+      "Музей узнаёт в пейзаже часть сада у дома художника в Нормандии. Взгляд из сада уходит вдаль поверх стены.",
+      "Tate identifies part of the garden at the artist’s Normandy home. The view extends over the wall into the distance."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "tate-n06039",
+    "artist": "Lucian Freud",
+    "artistRu": "Люсьен Фрейд",
+    "title": "Girl with a White Dog",
+    "titleRu": "Девушка с белой собакой",
+    "year": "1951–1952",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "76.2 × 101.6 cm",
+    "collection": {
+      "venueId": "london-tate-britain",
+      "inventory": "N06039",
+      "url": "https://www.tate.org.uk/art/artworks/freud-girl-with-a-white-dog-n06039",
+      "provenance": [
+        "Приобретено в 1952 году.",
+        "Purchased 1952."
+      ]
+    },
+    "note": [
+      "Тейт называет моделью Китти Гарман, первую жену Фрейда. Этот горизонтальный портрет написан несколько лет спустя после «Девушки с котёнком».",
+      "Tate identifies the sitter as Kitty Garman, Freud’s first wife. This horizontal portrait followed Girl with a Kitten by several years."
+    ],
+    "show": {
+      "venueId": "london-tate-britain",
+      "city": "London",
+      "venue": "Tate Britain",
+      "title": "Modern and Contemporary British Art. Fear and Freedom",
+      "titleRu": "Современное британское искусство. Страх и свобода, 1940–1965",
+      "galleryAsOf": "2026-12-15",
+      "url": "https://www.tate.org.uk/art/artworks/freud-girl-with-a-white-dog-n06039",
+      "extraUrl": "https://www.tate.org.uk/visit/tate-britain/display/modern-and-contemporary-british-art/19401965"
+    },
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "tate-n06241",
+    "artist": "Henri Matisse",
+    "artistRu": "Анри Матисс",
+    "title": "André Derain",
+    "titleRu": "Андре Дерен",
+    "year": "1905",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "39.4 × 28.9 cm",
+    "collection": {
+      "venueId": "london-tate-modern",
+      "inventory": "N06241",
+      "url": "https://www.tate.org.uk/art/artworks/matisse-andre-derain-n06241",
+      "provenance": [
+        "Приобретено в 1954 году на средства фондов, Общества современного искусства и частных жертвователей.",
+        "Purchased with assistance from the Knapping Fund, the Art Fund and the Contemporary Art Society and private subscribers 1954."
+      ]
+    },
+    "note": [
+      "Во время пребывания в Коллиуре Матисс и Дерен написали друг друга. В этой версии солнечный свет делит лицо Дерена на две контрастные части.",
+      "Matisse and Derain painted each other in Collioure. In Matisse’s portrait, sunlight splits Derain’s face into contrasting halves."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "tate-t00275",
+    "artist": "Mark Rothko",
+    "artistRu": "Марк Ротко",
+    "title": "Light Red Over Black",
+    "titleRu": "Светло-красное над чёрным",
+    "year": "1957",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "230.6 × 152.7 cm",
+    "collection": {
+      "venueId": "london-tate-modern",
+      "inventory": "T00275",
+      "url": "https://www.tate.org.uk/art/artworks/rothko-light-red-over-black-t00275",
+      "provenance": [
+        "Приобретено в 1959 году.",
+        "Purchased 1959."
+      ]
+    },
+    "note": [
+      "Высота холста превышает два метра. Расплывчатые края прямоугольников Тейт связывает со зрелой манерой Ротко.",
+      "The canvas stands over two metres tall. Tate associates the blurred edges of its rectangles with Rothko’s mature style."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "tate-t00596",
+    "artist": "David Hockney",
+    "artistRu": "Дэвид Хокни",
+    "title": "The First Marriage (A Marriage of Styles I)",
+    "titleRu": "Первый брак (Брак стилей I)",
+    "year": "1962",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "182.9 × 214 cm",
+    "collection": {
+      "venueId": "london-tate-britain",
+      "inventory": "T00596",
+      "url": "https://www.tate.org.uk/art/artworks/hockney-the-first-marriage-a-marriage-of-styles-i-t00596",
+      "provenance": [
+        "Дар Общества друзей галереи Тейт, 1963 год.",
+        "Presented by the Friends of the Tate Gallery 1963."
+      ]
+    },
+    "note": [
+      "Летом 1962 года в берлинском музее Хокни заметил спутника рядом с древнеегипетской статуей сидящей женщины. Так возникла эта пара.",
+      "In a Berlin museum in summer 1962, Hockney noticed his travelling companion beside an ancient Egyptian statue of a seated woman. Their juxtaposition inspired this pair."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "tate-t00680",
+    "artist": "René Magritte",
+    "artistRu": "Рене Магритт",
+    "title": "Man with a Newspaper",
+    "titleRu": "Человек с газетой",
+    "year": "1928",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "115.6 × 81.3 cm",
+    "collection": {
+      "venueId": "london-tate-modern",
+      "inventory": "T00680",
+      "url": "https://www.tate.org.uk/art/artworks/magritte-man-with-a-newspaper-t00680",
+      "provenance": [
+        "Дар Общества друзей галереи Тейт, 1964 год.",
+        "Presented by the Friends of the Tate Gallery 1964."
+      ]
+    },
+    "note": [
+      "На одном холсте четыре вида комнаты. Кроме исчезновения читателя, между частями меняется и перспектива.",
+      "Four views of a room share one canvas. The reader disappears, and the perspective also shifts between sections."
+    ],
+    "show": {
+      "venueId": "london-tate-modern",
+      "city": "London",
+      "venue": "Tate Modern",
+      "title": "In the Studio. International Surrealism",
+      "titleRu": "В мастерской. Международный сюрреализм",
+      "galleryAsOf": "2026-12-15",
+      "url": "https://www.tate.org.uk/art/artworks/magritte-man-with-a-newspaper-t00680",
+      "extraUrl": "https://www.tate.org.uk/visit/tate-modern/display/in-the-studio/international-surrealism"
+    },
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "tate-t00729",
+    "artist": "Pablo Picasso",
+    "artistRu": "Пабло Пикассо",
+    "title": "The Three Dancers",
+    "titleRu": "Три танцовщицы",
+    "year": "1925",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "215.3 × 142.2 cm",
+    "collection": {
+      "venueId": "london-tate-modern",
+      "inventory": "T00729",
+      "url": "https://www.tate.org.uk/art/artworks/picasso-the-three-dancers-t00729",
+      "provenance": [
+        "Куплено в 1965 году при участии нескольких фондов и Общества друзей галереи Тейт.",
+        "Purchased with a special Grant-in-Aid and the Florence Fox Bequest with assistance from the Friends of the Tate Gallery and the Contemporary Art Society 1965."
+      ]
+    },
+    "note": [
+      "Тейт прослеживает замысел картины до реалистического изображения репетиции балета. Итоговый холст высоко ценили сюрреалисты.",
+      "Tate traces the painting back to a realistic depiction of a ballet rehearsal. The finished canvas won the admiration of the Surrealists."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "tate-t00879",
+    "artist": "Francis Bacon",
+    "artistRu": "Фрэнсис Бэкон",
+    "title": "Portrait of Isabel Rawsthorne",
+    "titleRu": "Портрет Изабеллы Росторн",
+    "year": "1966",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "81.3 × 68.6 cm",
+    "collection": {
+      "venueId": "london-tate-britain",
+      "inventory": "T00879",
+      "url": "https://www.tate.org.uk/art/artworks/bacon-portrait-of-isabel-rawsthorne-t00879",
+      "provenance": [
+        "Приобретено в 1966 году.",
+        "Purchased 1966."
+      ]
+    },
+    "note": [
+      "Бэкон не раз писал свою подругу, художницу Изабеллу Росторн. Портрет 1966 года в Тейт имеет размеры 81,3 на 68,6 см.",
+      "Bacon painted his friend and fellow artist Isabel Rawsthorne many times. Tate’s 1966 portrait measures 81.3 by 68.6 cm."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "tate-t03255",
+    "artist": "David Hockney",
+    "artistRu": "Дэвид Хокни",
+    "title": "My Parents",
+    "titleRu": "Мои родители",
+    "year": "1977",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "182.9 × 182.9 cm",
+    "collection": {
+      "venueId": "london-tate-britain",
+      "inventory": "T03255",
+      "url": "https://www.tate.org.uk/art/artworks/hockney-my-parents-t03255",
+      "provenance": [
+        "Приобретено в 1981 году.",
+        "Purchased 1981."
+      ]
+    },
+    "note": [
+      "После двух оставленных вариантов Хокни закончил этот квадратный портрет Кеннета и Лоры. Обе стороны холста равны 182,9 см.",
+      "Hockney completed this square portrait of Kenneth and Laura after two abandoned versions. Each side measures 182.9 cm."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "tate-t03889",
+    "artist": "Henri Matisse",
+    "artistRu": "Анри Матисс",
+    "title": "Studio Interior",
+    "titleRu": "Интерьер мастерской",
+    "year": "c. 1903–1904",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "55 × 46 cm",
+    "collection": {
+      "venueId": "london-tate-modern",
+      "inventory": "T03889",
+      "url": "https://www.tate.org.uk/art/artworks/matisse-studio-interior-t03889",
+      "provenance": [
+        "Завещание лорда Амулри, 1984 год.",
+        "Bequeathed by Lord Amulree 1984."
+      ]
+    },
+    "note": [
+      "На картине угол парижской квартиры, где Матисс жил с 1899 по 1907 год. На маленькой подставке расставлены предметы натюрморта.",
+      "The scene is a corner of the Paris apartment where Matisse lived from 1899 to 1907. A small stand holds a carefully arranged still life."
+    ],
+    "show": {
+      "venueId": "london-tate-modern",
+      "city": "London",
+      "venue": "Tate Modern",
+      "title": "In the Studio. Studio Practice",
+      "titleRu": "В мастерской. Практика художника",
+      "galleryAsOf": "2026-12-15",
+      "url": "https://www.tate.org.uk/art/artworks/matisse-studio-interior-t03889",
+      "extraUrl": "https://www.tate.org.uk/visit/tate-modern/display/in-the-studio/studio-practice"
+    },
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "tate-t04367",
+    "artist": "René Magritte",
+    "artistRu": "Рене Магритт",
+    "title": "The Annunciation",
+    "titleRu": "Благовещение",
+    "year": "1930",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "113.7 × 145.9 cm",
+    "collection": {
+      "venueId": "london-tate-modern",
+      "inventory": "T04367",
+      "url": "https://www.tate.org.uk/art/artworks/magritte-the-annunciation-t04367",
+      "provenance": [
+        "Приобретено в 1986 году при поддержке Общества друзей галереи Тейт.",
+        "Purchased with assistance from the Friends of the Tate Gallery 1986."
+      ]
+    },
+    "note": [
+      "Среди огромных предметов пейзажа видны две балясины. Похожие формы Магритт называл бильбоке по названию французской игры.",
+      "Two balusters stand among the oversized objects in the landscape. Magritte called similar forms bilboquets after the French cup-and-ball game."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "tate-t05010",
+    "artist": "Pablo Picasso",
+    "artistRu": "Пабло Пикассо",
+    "title": "Weeping Woman",
+    "titleRu": "Плачущая женщина",
+    "year": "1937",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "60.8 × 50 cm",
+    "collection": {
+      "venueId": "london-tate-modern",
+      "inventory": "T05010",
+      "url": "https://www.tate.org.uk/art/artworks/picasso-weeping-woman-t05010",
+      "provenance": [
+        "В 1987 году государство приняло картину в счёт налога с доплатой при содействии фондов и друзей галереи.",
+        "Accepted by HM Government in lieu of tax with additional payment (Grant-in-Aid) made with assistance from the National Heritage Memorial Fund, the Art Fund and the Friends of the Tate Gallery 1987."
+      ]
+    },
+    "note": [
+      "Тейт связывает фигуру с образом матери в «Гернике». Этот холст из серии 1937 года имеет высоту 60,8 см и ширину 50 см.",
+      "Tate connects the figure to the mother in Guernica. This canvas from the 1937 series measures 60.8 cm in height and 50 cm in width."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "tate-t07075",
+    "artist": "David Hockney",
+    "artistRu": "Дэвид Хокни",
+    "title": "Tea Painting in an Illusionistic Style",
+    "titleRu": "Чайная картина в иллюзионистском стиле",
+    "year": "1961",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "231.2 × 82.5 cm",
+    "collection": {
+      "venueId": "london-tate-britain",
+      "inventory": "T07075",
+      "url": "https://www.tate.org.uk/art/artworks/hockney-tea-painting-in-an-illusionistic-style-t07075",
+      "provenance": [
+        "Куплено в 1996 году при поддержке Art Fund.",
+        "Purchased with assistance from the Art Fund 1996."
+      ]
+    },
+    "note": [
+      "В студенческой работе Хокни использовал знакомую упаковку чая. Тейт описывает специально сконструированный холст высотой более двух метров.",
+      "Hockney used a familiar tea packet in this student work. Tate describes a specially constructed canvas over two metres tall."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "tate-t12617",
+    "artist": "Lucian Freud",
+    "artistRu": "Люсьен Фрейд",
+    "title": "Girl with a Kitten",
+    "titleRu": "Девушка с котёнком",
+    "year": "1947",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "size": "41 × 30.7 cm",
+    "collection": {
+      "venueId": "london-tate-britain",
+      "inventory": "T12617",
+      "url": "https://www.tate.org.uk/art/artworks/freud-girl-with-a-kitten-t12617",
+      "provenance": [
+        "Завещание Саймона Сейнсбери 2006 года. Включено в собрание в 2008 году.",
+        "Bequeathed by Simon Sainsbury 2006, accessioned 2008."
+      ]
+    },
+    "note": [
+      "Один из восьми портретов Китти Гарман. Тейт обращает внимание на отражения в её зрачках, которые Фрейд изучал с близкого расстояния.",
+      "One of eight portraits of Kitty Garman. Tate draws attention to the reflections in her pupils, studied by Freud at close range."
+    ],
+    "show": null,
+    "checked": "2026-12-15"
   }
 ];
 /** @type {OnViewEvent[]} */
@@ -25522,6 +27881,1951 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15"
+  },
+  {
+    "id": "nn-leger",
+    "venueId": "nn-arsenal",
+    "category": "exhibition",
+    "title": [
+      "Фернан Леже. Формула стиля",
+      "Fernand Léger. A Formula for Style"
+    ],
+    "from": "2026-10-20",
+    "to": "2027-01-24",
+    "url": "https://arsenal-museum.art/2026/fernand-leger/",
+    "description": [
+      [
+        "Из собрания Пушкинского музея в Арсенал привезли больше тридцати предметов. Живопись и графика Леже соседствуют с керамическими панно и текстилем.",
+        "The Pushkin Museum has sent more than thirty works to the Arsenal. Paintings and drawings by Léger hang alongside ceramic panels and textiles."
+      ],
+      [
+        "Проследите одну и ту же форму от эскиза до готовой вещи. Дата исполнения особенно важна для панно, которые последователи художника создавали по его проектам.",
+        "Follow a shape from a preliminary study to a finished object. Execution dates matter for panels made by the artist’s followers from his designs."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "nn-polar-mirages",
+    "venueId": "nn-arsenal",
+    "category": "exhibition",
+    "title": [
+      "Архипелаг открытых миражей",
+      "An Archipelago of Discovered Mirages"
+    ],
+    "from": "2026-12-19",
+    "to": "2027-04-04",
+    "url": "https://arsenal-museum.art/2026/vystavka-arhipelag-otkrytyh-mirazhey-opyt-hudozhestvenno-nauchnyh-ekspeditsiy-v-arktiku-i-antarktiku/",
+    "description": [
+      [
+        "Арсенал собрал материалы двух экспедиций художников и учёных. Антарктическая биеннале прошла в 2017 году, арктическая — летом и осенью 2026-го.",
+        "The Arsenal brings together records of two expeditions by artists and scientists. The Antarctic Biennale took place in 2017 and the Arctic Biennale in the summer and autumn of 2026."
+      ],
+      [
+        "В Арктике участники создали 27 работ для конкретных мест. В правом крыле музея поищите, какие особенности льда и ландшафта можно восстановить по документации.",
+        "The Arctic expedition produced 27 site-specific works. In the museum’s right wing, see what the documentation can tell you about the ice and the landscape."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "nn-crafts",
+    "venueId": "nn-arsenal",
+    "category": "exhibition",
+    "title": [
+      "Практическое искусствознание",
+      "Art History in Practice"
+    ],
+    "from": "2026-09-20",
+    "to": "2026-12-18",
+    "url": "https://arsenal-museum.art/2026/vystavka-prakticheskoe-iskusstvoznanie-v-knizhnom-zale-arsenala/",
+    "description": [
+      [
+        "Книжный зал Арсенала показывает проекты музеев, которые работают с местными ремёслами. В центре внимания стекло, керамика и ткани.",
+        "The Arsenal’s Book Hall presents museum projects built around local crafts, with a focus on glass, ceramics and textiles."
+      ],
+      [
+        "Сравните две мастерские. В Свияжске нашли применение переработанному стеклу, в Павловском Посаде вернулись к ручной набойке.",
+        "Compare two workshops. In Sviyazhsk artists have found a use for recycled glass, while in Pavlovsky Posad they have returned to hand block printing."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "nn-polar-bears",
+    "venueId": "nn-arsenal",
+    "category": "performance",
+    "title": [
+      "К белым мишкам на облаке белом",
+      "On a White Cloud to the Polar Bears"
+    ],
+    "from": "2026-12-19",
+    "to": "2026-12-19",
+    "url": "https://arsenal-museum.art/events/nov-god-2027-124-789/",
+    "description": [
+      [
+        "Кукольный спектакль по пьесе Олега Капорейко начинается в 11:00. Зайцы отправляются за Полярный круг, чтобы узнать, как там встречают Новый год.",
+        "The puppet show based on Oleg Kaporeyko’s play starts at 11 am. A party of hares crosses the Arctic Circle to find out how New Year is celebrated there."
+      ],
+      [
+        "Сцену устроили посреди киноконцертного зала. Зрители сидят с двух сторон, а первые ряды оставили детям.",
+        "The stage stands in the middle of the auditorium. Spectators sit on both sides, with the front rows reserved for children."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "nn-tsarskoye-selo",
+    "venueId": "nn-art-west",
+    "category": "exhibition",
+    "title": [
+      "Царское Село. Шедевры императорской резиденции",
+      "Tsarskoye Selo. Masterpieces of an Imperial Residence"
+    ],
+    "from": "2026-11-11",
+    "to": "2027-02-14",
+    "url": "https://artmuseumnn.ru/vystavki/091120264914/",
+    "description": [
+      [
+        "Музей-заповедник «Царское Село» передал на выставку 300 предметов. Среди них настольные игры и шкатулки XVIII–XIX веков.",
+        "The Tsarskoye Selo museum reserve has lent 300 objects, including board games and caskets from the eighteenth and nineteenth centuries."
+      ],
+      [
+        "В Нижнем Новгороде впервые показывают флорентийскую мозаику «Осязание и обоняние». Вглядитесь в границы каменных пластин, по которым проходит рисунок.",
+        "The Florentine mosaic Touch and Smell is on view in Nizhny Novgorod for the first time. Trace the edges of the stone pieces that form its design."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "nn-evstigneev",
+    "venueId": "nn-art-xx",
+    "category": "exhibition",
+    "title": [
+      "Евгений Евстигнеев. Искусство быть настоящим",
+      "Evgeny Evstigneev. The Art of Being Real"
+    ],
+    "from": "2026-10-20",
+    "to": "2027-01-10",
+    "url": "https://artmuseumnn.ru/vystavki/1310264862/",
+    "description": [
+      [
+        "К столетию актёра музей восстановил его нижегородские годы по заводским фотографиям и ранним газетным заметкам. Один из ориентиров на этой карте — завод «Красная Этна».",
+        "For the actor’s centenary the museum reconstructs his early years in Nizhny Novgorod through factory photographs and press cuttings. One landmark is the Krasnaya Etna plant."
+      ],
+      [
+        "Бахрушинский театральный музей предоставил 120 предметов. Отдельный раздел посвящён ролям Евстигнеева в кино.",
+        "The Bakhrushin Theatre Museum lent 120 objects. A separate section follows Evstigneev’s film roles."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "nn-holidays",
+    "venueId": "nn-art-xx",
+    "category": "exhibition",
+    "title": [
+      "Каникулы",
+      "School Holidays"
+    ],
+    "from": "2026-12-05",
+    "to": "2027-01-17",
+    "url": "https://artmuseumnn.ru/vystavki/0212264951/",
+    "description": [
+      [
+        "Ольга Ёлкина и Марта Бондарева собрали зимние работы более ста авторов. В залах можно пройти от рождественского вертепа до городской набережной.",
+        "Olga Yolkina and Marta Bondareva bring together winter scenes by over a hundred artists. The galleries lead from Nativity scenes to a city embankment."
+      ],
+      [
+        "Сравните виды кремлёвских стен и дворов с сегодняшним маршрутом по городу. Какую улицу вы узнаете даже под снегом?",
+        "Compare the Kremlin walls and courtyards in the pictures with your route through town. Which street could you recognise even under snow?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "nn-other-worlds",
+    "venueId": "nn-art-xx",
+    "category": "exhibition",
+    "title": [
+      "Пределы восприятия. Другие миры",
+      "Limits of Perception. Other Worlds"
+    ],
+    "from": "2026-11-21",
+    "to": "2027-01-17",
+    "url": "https://artmuseumnn.ru/vystavki/231120264934/",
+    "description": [
+      [
+        "Куратор Ольга Ёлкина собрала около двухсот работ художников-аутсайдеров и мастеров наивного искусства. Среди участников есть и начинающие авторы.",
+        "Curator Olga Yolkina brings together around two hundred works by outsider and naive artists, including newcomers."
+      ],
+      [
+        "Часть работ привезли участники «Аутсайдервиля» и клуба «Внутри Я». Найдите две картины, где знакомый предмет занимает совершенно разную долю листа.",
+        "Contributors include artists from Outsiderville and the Inside Me club. Find two works in which a familiar object takes up very different amounts of space."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "nn-zoya",
+    "venueId": "nn-gorky-drama",
+    "category": "performance",
+    "title": [
+      "Зойкина квартира",
+      "Zoya’s Apartment"
+    ],
+    "from": "2026-12-16",
+    "to": "2026-12-16",
+    "url": "https://drama.nnov.ru/performance/152",
+    "description": [
+      [
+        "Трагическую буффонаду Михаила Булгакова Александр Марин поставил в собственной сценической редакции. Он же создал сценографию.",
+        "Alexander Marin directs his own stage adaptation of Mikhail Bulgakov’s tragic farce and designs its sets."
+      ],
+      [
+        "Представьте, что вы впервые попали в квартиру Зои. Какие детали помогают ей выдавать одно заведение за другое?",
+        "Imagine entering Zoya’s flat for the first time. Which details help her pass one kind of establishment off as another?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://drama.nnov.ru/anonsy/cpart-1249"
+  },
+  {
+    "id": "nn-island",
+    "venueId": "nn-gorky-drama",
+    "category": "performance",
+    "title": [
+      "Концерт для острова с оркестром",
+      "Concerto for Island and Orchestra"
+    ],
+    "from": "2026-12-17",
+    "to": "2026-12-17",
+    "url": "https://drama.nnov.ru/performance/168",
+    "description": [
+      [
+        "Алла Решетникова написала и поставила музыкальный спектакль о семье на вымышленном острове. На карте у острова нет точных координат.",
+        "Alla Reshetnikova wrote and directed this musical play about a family on an imaginary island. Its location is deliberately left off the map."
+      ],
+      [
+        "Музыку специально для постановки сочинил Павел Амбарнов. В каких эпизодах она меняет представление о том, где происходит действие?",
+        "Pavel Ambarnov composed the score for this production. When does the music change your sense of where the story takes place?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://drama.nnov.ru/anonsy/cpart-1249"
+  },
+  {
+    "id": "nn-wife",
+    "venueId": "nn-gorky-drama",
+    "category": "performance",
+    "title": [
+      "Супруга",
+      "The Wife"
+    ],
+    "from": "2026-12-18",
+    "to": "2026-12-19",
+    "url": "https://drama.nnov.ru/performance/189",
+    "description": [
+      [
+        "Анатолий Праудин соединил в одном спектакле три чеховских рассказа. Вместе с «Супругой» на сцену вышли «Пьяные» и «О том, как я в законный брак вступил».",
+        "Anatoly Praudin brings three Chekhov stories together. The Wife shares the stage with The Drunkards and How I Entered into Lawful Wedlock."
+      ],
+      [
+        "У двух показов разное время начала. В пятницу занавес поднимается в 18:30, в субботу спектакль играют в 11:00.",
+        "The performances start at different times. Friday’s curtain is at 6.30 pm and Saturday’s matinee at 11 am."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://drama.nnov.ru/anonsy/cpart-1249"
+  },
+  {
+    "id": "nn-angel",
+    "venueId": "nn-gorky-drama",
+    "category": "performance",
+    "title": [
+      "Вышел ангел из тумана",
+      "An Angel Emerged from the Mist"
+    ],
+    "from": "2026-12-19",
+    "to": "2026-12-19",
+    "url": "https://drama.nnov.ru/performance/13",
+    "description": [
+      [
+        "Нижегородская премьера комедии Петра Гладилина состоялась в октябре 2005 года. Декабрьский показ назначен на 18:30.",
+        "Pyotr Gladilin’s comedy premiered here in October 2005. The December performance starts at 6.30 pm."
+      ],
+      [
+        "Валерий Саркисов отвечает и за режиссуру, и за музыкальное оформление. Послушайте, каким звуком он обозначает перемену настроения в семье.",
+        "Valery Sarkisov directs and selects the music. Listen for the sound that signals a change of mood in the family."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://drama.nnov.ru/anonsy/cpart-1249"
+  },
+  {
+    "id": "nn-three-sisters",
+    "venueId": "nn-gorky-drama",
+    "category": "performance",
+    "title": [
+      "Три сестры",
+      "Three Sisters"
+    ],
+    "from": "2026-12-20",
+    "to": "2026-12-20",
+    "url": "https://drama.nnov.ru/performance/14",
+    "description": [
+      [
+        "Валерий Саркисов поселил семью Прозоровых в интерьере Онегинского зала Дома Станиславского. История комнаты связана с самой пьесой Чехова.",
+        "Valery Sarkisov places the Prozorov family in a setting modelled on the Onegin Hall in Stanislavsky’s house. The room has a history of its own with Chekhov’s play."
+      ],
+      [
+        "Именно в этом зале режиссёр репетировал «Три сестры» с артистами Художественного театра. В Нижнем Новгороде комната для репетиций стала декорацией.",
+        "Stanislavsky rehearsed Three Sisters there with Moscow Art Theatre actors. In Nizhny Novgorod that rehearsal room has become a stage set."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://drama.nnov.ru/anonsy/cpart-1249"
+  },
+  {
+    "id": "kzn-nicholas",
+    "venueId": "kzn-hermitage",
+    "category": "exhibition",
+    "title": [
+      "Николай II. Семья и престол",
+      "Nicholas II. Family and Throne"
+    ],
+    "from": "2026-10-23",
+    "to": "2027-09-05",
+    "url": "https://kazan-kremlin.ru/exhibitions/nikolaj-ii-semya-i-prestol-iz-sobraniya-gosudarstvennogo-ermitazha",
+    "description": [
+      [
+        "В Казань из Государственного Эрмитажа приехало более 350 предметов. Среди них мундиры Николая II, платья Александры Фёдоровны и игрушки их детей.",
+        "The State Hermitage has sent over 350 objects to Kazan, including uniforms worn by Nicholas II, dresses belonging to Alexandra Feodorovna and the children’s toys."
+      ],
+      [
+        "Сравните костюмы с бала 1903 года с вещами из библиотеки и приёмной Зимнего дворца. Какие детали предназначались для публики, а какие видели только домашние?",
+        "Compare costumes from the 1903 ball with objects from the Winter Palace library and reception room. Which details were meant for public view and which for the family?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "kzn-meeting-place",
+    "venueId": "kzn-annunciation",
+    "category": "exhibition",
+    "title": [
+      "Место встречи",
+      "Meeting Place"
+    ],
+    "from": "2026-12-15",
+    "to": "2027-02-14",
+    "url": "https://kazan-kremlin.ru/exhibitions/mesto-vstrechi",
+    "description": [
+      [
+        "В Музее истории Благовещенского собора собраны четырнадцать картин Каролины Гартавер-Сас. Библейские пейзажи художницы строятся вокруг нескольких повторяющихся образов.",
+        "The Annunciation Cathedral History Museum brings together fourteen paintings by Karolina Gartaver-Sas. A few recurring motifs give structure to her biblical landscapes."
+      ],
+      [
+        "Найдите гору, храм на скале и круг. Какая из этих форм первой перестаёт казаться частью пейзажа и превращается в знак?",
+        "Look for a mountain, a temple on a rock and a circle. Which shape first begins to look like a symbol within the landscape?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "kzn-kuindzhi",
+    "venueId": "kzn-sandetsky",
+    "category": "exhibition",
+    "title": [
+      "Архип Куинджи. Абсолютный свет",
+      "Arkhip Kuindzhi. Absolute Light"
+    ],
+    "from": "2026-10-15",
+    "to": "2027-03-08",
+    "url": "https://izo-museum.ru/events/arkhip-kuindzhi-absolyutnyy-svet-/",
+    "description": [
+      [
+        "Русский музей привёз в усадьбу Сандецкого пейзажи и этюды Куинджи. Казанское собрание дополняет выставку работами его учеников.",
+        "The Russian Museum has brought landscapes and studies by Kuindzhi to the Sandetsky Estate. The Kazan collection contributes works by his pupils."
+      ],
+      [
+        "Сопоставьте «Радугу» 1900–1905 годов и «Ночное» 1905–1908 годов. Где эффект свечения создаёт контраст, а где едва заметная смена оттенков?",
+        "Compare Rainbow of 1900–05 with Night Grazing of 1905–08. Where does light come from a strong contrast and where from a subtle shift in colour?"
+      ]
+    ],
+    "workIds": [
+      "ru-kuindzhi-rainbow",
+      "ru-kuindzhi-night-grazing"
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "kzn-left-march",
+    "venueId": "kzn-modern",
+    "category": "exhibition",
+    "title": [
+      "Шагай левой! Фаик Тагиров и Александра Коробкова",
+      "Left March! Faik Tagirov and Alexandra Korobkova"
+    ],
+    "from": "2026-11-19",
+    "to": "2026-12-20",
+    "url": "https://izo-museum.ru/events/vystavka-shagay-levoy-faik-tagirov-aleksandra-korobkova-v-avangarde-sovetskoy-grafiki-1920-1930-kh-g/",
+    "description": [
+      [
+        "Галерея показывает свыше девяноста книг и графических работ 1920–1930-х годов. Их предоставили музей и научная библиотека Казанского университета.",
+        "The gallery presents over ninety books and graphic works from the 1920s and 1930s, drawn from the museum and Kazan University’s research library."
+      ],
+      [
+        "Тагиров работал с арабским шрифтом и татарской латиницей, Коробкова рисовала газетную гарнитуру. Сравните очертания букв с геометрией обложек.",
+        "Tagirov worked with Arabic script and the Tatar Latin alphabet. Korobkova designed a newspaper typeface. Compare the letterforms with the geometry of the covers."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "kzn-bakhtiyarova",
+    "venueId": "kzn-khazine",
+    "category": "exhibition",
+    "title": [
+      "Сания Бахтиярова. Нева и Волга. Два берега традиции",
+      "Saniya Bakhtiyarova. The Neva and the Volga"
+    ],
+    "from": "2026-12-19",
+    "to": "2027-01-17",
+    "url": "https://izo-museum.ru/events/saniya-bakhtiyarova-neva-i-volga-dva-berega-traditsii/",
+    "description": [
+      [
+        "В «Хазинэ» собраны 28 картин Сании Бахтияровой. Художница училась портретной живописи в Ленинграде, а о Среднем Поволжье знала по рассказам матери и песням, звучавшим дома.",
+        "Khazine brings together 28 paintings by Saniya Bakhtiyarova. She trained in portraiture in Leningrad and knew the Middle Volga through her mother’s stories and songs heard at home."
+      ],
+      [
+        "В семейных портретах обратите внимание на одежду. Как меняется роль костюма, когда художница пишет саму себя?",
+        "Look closely at the clothing in the family portraits. How does the role of costume change when the artist paints herself?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "kzn-butterfly",
+    "venueId": "kzn-opera",
+    "category": "performance",
+    "title": [
+      "Мадам Баттерфляй",
+      "Madama Butterfly"
+    ],
+    "from": "2026-12-16",
+    "to": "2026-12-16",
+    "url": "https://kazan-opera.ru/playbill/madam-batterflyay-16-12-2026/",
+    "description": [
+      [
+        "Казанскую постановку оперы Пуччини создал Михаил Панджавидзе в 2009 году. Спектакль идёт на итальянском языке с русскими субтитрами.",
+        "Mikhail Pandzhavidze staged Puccini’s opera in Kazan in 2009. It is sung in Italian with Russian surtitles."
+      ],
+      [
+        "Место действия — Нагасаки на рубеже XIX и XX веков. Какие перемены в доме на склоне холма помогают почувствовать, сколько времени прошло?",
+        "The opera takes place in Nagasaki at the turn of the twentieth century. What changes in the hillside house give a sense of the passing years?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "kzn-caucasus",
+    "venueId": "kzn-opera",
+    "category": "performance",
+    "title": [
+      "Танец души Кавказа",
+      "Dance of the Caucasian Soul"
+    ],
+    "from": "2026-12-17",
+    "to": "2026-12-17",
+    "url": "https://kazan-opera.ru/playbill/tanets-dushi-kavkaza-17-12-26/",
+    "description": [
+      [
+        "Государственный ансамбль танца Дагестана «Лезгинка» выступает на сцене театра имени Мусы Джалиля. Начало в 18:30.",
+        "Lezginka, the State Dance Ensemble of Dagestan, takes the stage at the Musa Jalil Theatre at 6.30 pm."
+      ],
+      [
+        "Коллектив Джамбулата Магомедова привозит программу «Мир сквозь танец». Посмотрите, как солист передаёт движение группе и как оно меняется в общем рисунке.",
+        "Dzhambulat Magomedov’s company brings its programme The World Through Dance. Follow a soloist’s movement as the ensemble takes it up and reshapes it."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "kzn-masked-ball",
+    "venueId": "kzn-opera",
+    "category": "performance",
+    "title": [
+      "Бал-маскарад",
+      "Un ballo in maschera"
+    ],
+    "from": "2027-01-30",
+    "to": "2027-01-30",
+    "url": "https://kazan-opera.ru/playbill/bal-maskarad30-01-27/",
+    "description": [
+      [
+        "Опера Верди открывает 45-й Международный оперный фестиваль имени Фёдора Шаляпина. В афише заявлено концертно-сценическое исполнение в двух действиях.",
+        "Verdi’s opera opens the 45th Feodor Chaliapin International Opera Festival. The theatre announces a semi-staged performance in two acts."
+      ],
+      [
+        "На маскараде решающее значение имеет узнавание. Попробуйте определить персонажа по голосу ещё до того, как увидите, кто поёт.",
+        "Recognition matters at a masked ball. Try identifying a character by voice before you see who is singing."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "kzn-trovatore",
+    "venueId": "kzn-opera",
+    "category": "performance",
+    "title": [
+      "Трубадур",
+      "Il trovatore"
+    ],
+    "from": "2027-02-10",
+    "to": "2027-02-10",
+    "url": "https://kazan-opera.ru/playbill/trubadur-10-02-2027/",
+    "description": [
+      [
+        "Ефим Майзель поставил оперу Верди в Казани в 2015 году. На февральский вечер театр объявил исполнение на итальянском языке с русскими субтитрами.",
+        "Efim Maizel staged Verdi’s opera in Kazan in 2015. The February performance is listed in Italian with Russian surtitles."
+      ],
+      [
+        "Декорации создал Виктор Герасименко, за компьютерную графику и проекции отвечал Данил Герасименко. В какой момент пространство начинает двигаться?",
+        "Viktor Gerasimenko designed the set and Danil Gerasimenko created the graphics and projections. When does the space itself begin to move?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "kzn-tosca",
+    "venueId": "kzn-opera",
+    "category": "performance",
+    "title": [
+      "Тоска",
+      "Tosca"
+    ],
+    "from": "2027-02-15",
+    "to": "2027-02-15",
+    "url": "https://kazan-opera.ru/playbill/toska-15-02-2027/",
+    "description": [
+      [
+        "Юрий Александров поставил «Тоску» Пуччини в 2022 году. У оперы три действия и три римских адреса.",
+        "Yury Alexandrov directed this production of Puccini’s Tosca in 2022. Its three acts unfold at three addresses in Rome."
+      ],
+      [
+        "Проследите путь из церкви Сант-Андреа-делла-Валле через палаццо Фарнезе к замку Святого Ангела. Где художник Каварадосси ещё может работать над картиной?",
+        "Trace the route from Sant’Andrea della Valle through Palazzo Farnese to Castel Sant’Angelo. At which stop can Cavaradossi still work on his painting?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "kzn-life-for-tsar",
+    "venueId": "kzn-opera",
+    "category": "performance",
+    "title": [
+      "Жизнь за царя",
+      "A Life for the Tsar"
+    ],
+    "from": "2027-02-18",
+    "to": "2027-02-18",
+    "url": "https://kazan-opera.ru/playbill/zhizn-za-tsarya-18-02-2027/",
+    "description": [
+      [
+        "Оперу Михаила Глинки театр показывает в постановке Юрия Александрова 2024 года. В казанской версии два действия с прологом и эпилогом.",
+        "The theatre presents Yury Alexandrov’s 2024 production of Mikhail Glinka’s opera. The Kazan version has two acts with a prologue and epilogue."
+      ],
+      [
+        "Антонида ждёт возвращения жениха Богдана Собинина. Попробуйте услышать, в какой момент история семьи Сусаниных становится рассказом о целой стране.",
+        "Antonida awaits the return of her fiancé Bogdan Sobinin. Listen for the moment the story of the Susanin family becomes the story of an entire country."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ekb-romanticism",
+    "venueId": "ekb-yeltsin",
+    "category": "exhibition",
+    "title": [
+      "Романтизм жив! Архитектура Екатеринбурга в эпоху между и внутри кризисов",
+      "Romanticism Lives! Yekaterinburg Architecture Between and During Crises"
+    ],
+    "from": "2026-09-19",
+    "to": "2027-01-10",
+    "url": "https://yeltsin.ru/affair/romantizm-zhiv-arhitektura-ekaterinburga-v-epohu-mezhdu-i-vnutri-krizisov/?id=55516",
+    "description": [
+      [
+        "Ксения Инверс придумала путеводитель по архитектуре капиталистического романтизма. В Круглом зале Ельцин Центра его страницы заменяют фотографии городских зданий.",
+        "Ksenia Invers imagines a guide to the architecture of capitalist romanticism. Photographs of city buildings stand in for its pages in the Yeltsin Center’s Round Hall."
+      ],
+      [
+        "Рядом с фотографиями можно прочитать газетные заметки и рекламу 1990–2000-х годов. Сравните обещания застройщиков с тем, что видно на улице сегодня.",
+        "Newspaper stories and advertisements from the 1990s and 2000s accompany the photographs. Compare the developers’ promises with what you can see on the street today."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ekb-gavrilov",
+    "venueId": "ekb-yeltsin",
+    "category": "exhibition",
+    "title": [
+      "«Кадровый голод». Игорь Гаврилов",
+      "Frame Hunger. Igor Gavrilov"
+    ],
+    "from": "2026-11-25",
+    "to": "2027-01-24",
+    "url": "https://yeltsin.ru/affair/vystavka-kadrovyj-golod-igor-gavrilov/?id=56306",
+    "description": [
+      [
+        "В фойе кинозала на первом этаже показывают документальные фотографии Игоря Гаврилова 1980–1990-х годов. Вход свободный.",
+        "The first-floor cinema foyer hosts Igor Gavrilov’s documentary photographs from the 1980s and 1990s. Admission is free."
+      ],
+      [
+        "Серия «Кадровый голод» посвящена фотографам девяностых. До Гаврилова здесь показывали работы Юрия Феклистова и Алексея Сазонова.",
+        "The Frame Hunger series follows photographers active in the 1990s. Earlier instalments featured Yury Feklistov and Alexey Sazonov."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ekb-zabrin",
+    "venueId": "ekb-yeltsin",
+    "category": "lecture",
+    "title": [
+      "Встреча с фотографом Александром Забриным",
+      "An Evening with Photographer Alexander Zabrin"
+    ],
+    "from": "2026-12-15",
+    "to": "2026-12-15",
+    "url": "https://yeltsin.ru/affair/vstrecha-s-fotografom-aleksandrom-zabrinym/?id=56590",
+    "description": [
+      [
+        "Александр Забрин рассказывает о съёмках музыкантов и художников и о дружбе с дизайнером Владимиром Кричевским. Разговор в медиазале ведёт Кирилл Маевский.",
+        "Alexander Zabrin talks about photographing musicians and artists and about his friendship with designer Vladimir Krichevsky. Kirill Maevsky hosts the conversation in the Media Hall."
+      ],
+      [
+        "Встреча начинается в 19:00. Фотографии Забрина войдут в выставку «Крич», которую галерея откроет двумя днями позже.",
+        "The talk starts at 7 pm. Zabrin’s photographs will appear in the Krich exhibition, opening in the gallery two days later."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ekb-krich",
+    "venueId": "ekb-yeltsin",
+    "category": "exhibition",
+    "title": [
+      "Крич. Всёчество и разборчивость",
+      "Krich. Everythingism and Discernment"
+    ],
+    "from": "2026-12-17",
+    "to": "2027-03-08",
+    "url": "https://yeltsin.ru/affair/vystavka-krich-vsyochestvo-i-razborchivost/?id=56588",
+    "description": [
+      [
+        "Центр Вознесенского и Ельцин Центр показывают графику Владимира Кричевского. Рядом с собственными работами дизайнера можно увидеть тиражную графику, которую он собирал.",
+        "The Voznesensky Center and Yeltsin Center present Vladimir Krichevsky’s graphic work alongside printed matter collected by the designer."
+      ],
+      [
+        "В экспозицию включены фотографии Александра Забрина. Сравните, каким предстаёт Кричевский в объективе друга и в собственных изданиях.",
+        "Alexander Zabrin’s photographs offer another view. Compare Krichevsky as seen through a friend’s lens with the designer who emerges from his publications."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ekb-horizons",
+    "venueId": "ekb-yeltsin",
+    "category": "exhibition",
+    "title": [
+      "Сближение горизонтов",
+      "Converging Horizons"
+    ],
+    "from": "2026-12-19",
+    "to": "2027-03-08",
+    "url": "https://yeltsin.ru/affair/vystavka-sblizhenie-gorizontov/?id=56589",
+    "description": [
+      [
+        "Выставка начинается с «Союза хороших художников», придуманного в середине девяностых Олегом Еловым, Виктором Давыдовым и Сергеем Лаушкиным.",
+        "The starting point is the Union of Good Artists, conceived in the mid-1990s by Oleg Yelov, Viktor Davydov and Sergey Laushkin."
+      ],
+      [
+        "На третьем этаже галереи собраны работы уральских авторов вплоть до 2020-х годов. Найдите совместную вещь и попробуйте различить почерк каждого участника.",
+        "The third-floor gallery brings together works by artists from the Urals through the 2020s. Pick a collaboration and try to distinguish each contributor’s hand."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ekb-resolutions",
+    "venueId": "ekb-yeltsin",
+    "category": "performance",
+    "title": [
+      "С 1 января обещаю…",
+      "Starting on 1 January, I Promise…"
+    ],
+    "from": "2026-12-30",
+    "to": "2026-12-31",
+    "url": "https://yeltsin.ru/affair/c-1-yanvarya-obeshayu-novogodnij-spektakl-dlya-vzroslyh/?id=56300",
+    "description": [
+      [
+        "Куликовы уже составили планы на новый год, когда в дверь постучал курьер. Екатерина Шихова поставила в кинозале комедию по пьесе Ольги Демидюк.",
+        "The Kulikovs have already made their resolutions when a courier knocks at the door. Ekaterina Shikhova directs Olga Demidyuk’s play in the cinema hall."
+      ],
+      [
+        "В афише спектакля для взрослых две декабрьские встречи. 30 декабря представление начнётся в 19:00, а 31 декабря в 15:00.",
+        "The adult production has two December performances. The first starts at 7 pm on 30 December, followed by a 3 pm matinee on New Year’s Eve."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ekb-christmas",
+    "venueId": "ekb-opera",
+    "category": "concert",
+    "title": [
+      "Рождественский концерт",
+      "Christmas Concert"
+    ],
+    "from": "2026-12-15",
+    "to": "2026-12-15",
+    "url": "https://uralopera.ru/events/rozhdestvenskiy-kontsert?date=2507",
+    "description": [
+      [
+        "Режиссёр Анна Булахова переносит действие на итальянскую киностудию накануне Нового года. Концертные номера соединяются в историю о съёмках фильма.",
+        "Director Anna Bulakhova takes the audience to an Italian film studio on New Year’s Eve. The concert numbers tell a story about making a film."
+      ],
+      [
+        "В постановку включены фрагменты итальянского кино. Заметьте, в какой момент экран продолжает то, что начали артисты на сцене.",
+        "Clips from Italian cinema become part of the staging. Look for the moment when the screen picks up a story begun by the live performers."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ekb-romeo-juliet",
+    "venueId": "ekb-opera",
+    "category": "performance",
+    "title": [
+      "Ромео и Джульетта",
+      "Romeo and Juliet"
+    ],
+    "from": "2026-12-16",
+    "to": "2026-12-17",
+    "url": "https://uralopera.ru/events/romeo-i-dzhuletta?date=2508",
+    "description": [
+      [
+        "Вячеслав Самодуров поставил балет Прокофьева в трёх действиях. Накренившуюся красную конструкцию на сцене придумал Энтони Макилуэйн.",
+        "Vyacheslav Samodurov stages Prokofiev’s ballet in three acts. Anthony McIlwaine designed the tilted red structure on stage."
+      ],
+      [
+        "Ирэна Белоусова соединила повседневную одежду с фрагментами ренессансной живописи. Присмотритесь, как фигуры с полотен движутся вместе с танцовщиками.",
+        "Irena Belousova combines everyday clothes with fragments of Renaissance paintings. Watch how the figures from the canvases move with the dancers."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ekb-morozko",
+    "venueId": "ekb-opera",
+    "category": "performance",
+    "title": [
+      "Морозко",
+      "Father Frost"
+    ],
+    "from": "2026-12-19",
+    "to": "2026-12-19",
+    "url": "https://uralopera.ru/events/morozko?date=2511",
+    "description": [
+      [
+        "Оперу для детей написал екатеринбургский композитор Владимир Бочаров. В двух действиях чередуются разговорные сцены и музыкальные номера.",
+        "Yekaterinburg composer Vladimir Bocharov wrote this two-act opera for children. Spoken scenes alternate with musical numbers."
+      ],
+      [
+        "Вместе со взрослыми певцами выступают детский хор и танцовщики. Сам Морозко появляется и в зрительном зале.",
+        "A children’s choir and dancers join the adult singers. Father Frost himself makes an appearance in the auditorium."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ekb-snow-queen",
+    "venueId": "ekb-opera",
+    "category": "performance",
+    "title": [
+      "Снежная королева",
+      "The Snow Queen"
+    ],
+    "from": "2026-12-20",
+    "to": "2026-12-20",
+    "url": "https://uralopera.ru/events/snezhnaya-koroleva?date=2513",
+    "description": [
+      [
+        "Для балета на музыку Артёма Васильева Вячеслав Самодуров написал либретто по сказке Андерсена и поставил хореографию.",
+        "Vyacheslav Samodurov adapted Andersen’s tale for the stage and choreographed the ballet to a score by Artyom Vasilyev."
+      ],
+      [
+        "Проследите путешествие Герды от сада до ледяного дворца. В каких сценах смену сезона первой выдаёт работа художника по свету Нины Индриксон?",
+        "Follow Gerda from the garden to the ice palace. In which scenes does Nina Indrikson’s lighting give the first clue to a change of season?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ekb-vienna",
+    "venueId": "ekb-philharmonic",
+    "category": "concert",
+    "title": [
+      "Венский бал с Большим оркестром",
+      "Viennese Ball with the Grand Orchestra"
+    ],
+    "from": "2026-12-18",
+    "to": "2026-12-18",
+    "url": "https://sgaf.ru/afisha/6501",
+    "description": [
+      [
+        "В Большом зале Свердловской филармонии Уральский академический филармонический оркестр играет музыку Иоганна Штрауса и его современников.",
+        "In the Great Hall of the Sverdlovsk Philharmonic, the Ural Philharmonic Orchestra plays Johann Strauss and his contemporaries."
+      ],
+      [
+        "Среди танцев есть «Сказки Венского леса» и «Зимняя полька». Попробуйте уловить, как меняется счёт при переходе от вальса к польке.",
+        "The dances include Tales from the Vienna Woods and the Winter Polka. Listen for the change of metre between a waltz and a polka."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ekb-irony-of-fate",
+    "venueId": "ekb-philharmonic",
+    "category": "concert",
+    "title": [
+      "Ирония судьбы, или Новый год с Молодёжным оркестром",
+      "The Irony of Fate, or New Year with the Youth Orchestra"
+    ],
+    "from": "2026-12-20",
+    "to": "2026-12-20",
+    "url": "https://sgaf.ru/afisha/6512",
+    "description": [
+      [
+        "Уральский молодёжный симфонический оркестр играет музыку советского кино. От фильма Эльдара Рязанова в программе вальс и «Снег над Ленинградом» Микаэла Таривердиева.",
+        "The Ural Youth Symphony Orchestra plays Soviet film scores. Mikael Tariverdiev’s waltz and Snow over Leningrad come from Eldar Ryazanov’s The Irony of Fate."
+      ],
+      [
+        "У Александра Зацепина здесь два разных танца. Сумеете узнать фильм по танго из «Двенадцати стульев» раньше, чем по твисту из «Кавказской пленницы»?",
+        "Alexander Zatsepin supplies two very different dances. Which film do you recognise first, the tango from The Twelve Chairs or the twist from Kidnapping, Caucasian Style?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ekb-lebedev",
+    "venueId": "ekb-fine-arts",
+    "category": "exhibition",
+    "title": [
+      "Concerto Grosso. Художник Алексей Лебедев",
+      "Concerto Grosso. The Art of Alexey Lebedev"
+    ],
+    "from": "2026-10-01",
+    "to": "2027-01-17",
+    "url": "https://i-z-o.art/exhibitions/concerto-grosso-hudozhnik-aleksei-lebedev-event-3702.html",
+    "description": [
+      [
+        "Устройство ретроспективы Алексея Лебедева повторяет форму старинного концерта. От главной линии отходят небольшие самостоятельные разделы, как партии солистов.",
+        "Alexey Lebedev’s retrospective follows the form of a concerto grosso. Smaller sections branch from the main line like passages for soloists."
+      ],
+      [
+        "На Северной антресоли второго этажа речь идёт о литературе. Вглядитесь в триптих «Творчество Ахматовой. Время» 1989 года и сравните ритм трёх листов.",
+        "The northern mezzanine on the second floor is devoted to literature. Compare the rhythms of the three sheets in the 1989 triptych Akhmatova’s Work. Time."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ekb-heaven-earth",
+    "venueId": "ekb-hermitage",
+    "category": "exhibition",
+    "title": [
+      "От красоты небесной к красоте земной. Искусство стран Европы XIV–XVIII веков",
+      "From Heavenly to Earthly Beauty. European Art of the 14th to 18th Centuries"
+    ],
+    "from": "2026-09-05",
+    "to": "2027-01-24",
+    "url": "https://i-z-o.art/exhibitions/ot-krasoty-nebesnoi-k-krasote-zemnoi-iskusstvo-stran-evropy-xiv-xviii-vekov-event-3820.html",
+    "description": [
+      [
+        "Пять разделов выставки знакомят с частным собранием европейского искусства. Начало маршрута составляют изображения Мадонны с Младенцем.",
+        "Five sections introduce a private collection of European art. The route opens with a sequence of depictions of the Madonna and Child."
+      ],
+      [
+        "Сравните две деревянные основы. Сано ди Пьетро пишет темперой и использует золочение, у Луки Синьорелли в подписи указано масло.",
+        "Compare two wooden panels. Sano di Pietro uses tempera and gilding, while the label for Luca Signorelli lists oil."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ekb-athena",
+    "venueId": "ekb-hermitage",
+    "category": "exhibition",
+    "title": [
+      "Полис – это люди, а не стены и пустые корабли",
+      "A City Is Its People, Not Walls and Empty Ships"
+    ],
+    "from": "2026-10-23",
+    "to": "2027-03-08",
+    "url": "https://i-z-o.art/exhibitions/polis-eto-lyudi-a-ne-steny-i-pustye-korabli-event-3884.html",
+    "description": [
+      [
+        "Выставка одного шедевра посвящена мраморному бюсту Афины из Эрмитажа. Это римская копия II века нашей эры, восходящая к греческому образцу конца V века до нашей эры.",
+        "A single marble bust of Athena from the Hermitage is the focus of the exhibition. This second-century Roman copy follows a Greek model from the late fifth century BC."
+      ],
+      [
+        "Рядом помещена современная тактильная копия. Сопоставьте её с мрамором и найдите рельефные детали шлема.",
+        "A modern tactile replica stands beside the marble. Compare the two and locate the reliefs on the helmet."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ekb-interbellum",
+    "venueId": "ekb-hermitage",
+    "category": "exhibition",
+    "title": [
+      "Интербеллум. Искусство Европы и Америки 1920–1930-х годов из собрания Государственного Эрмитажа",
+      "Interbellum. European and American Art of the 1920s and 1930s from the State Hermitage"
+    ],
+    "from": "2026-10-23",
+    "to": "2027-03-08",
+    "url": "https://i-z-o.art/exhibitions/interbellum-iskusstvo-evropy-i-ameriki-1920-1930-h-godov-iz-sobraniya-gosudarstvennogo-ermitazha-event-3888.html",
+    "description": [
+      [
+        "Эрмитаж привёз около ста произведений живописи и графики. В выставочном списке есть литография Эриха Годала из серии «Революция» 1920 года.",
+        "The Hermitage has lent around a hundred paintings and works on paper. They include a lithograph from Erich Godal’s 1920 series Revolution."
+      ],
+      [
+        "На поздней границе этого отрезка времени стоит «Молодая женщина в синей блузе» Матисса. В музейной подписи указаны имя модели, Лидия Делекторская, и год создания, 1939-й.",
+        "Near the end of this period comes Matisse’s Young Woman in a Blue Blouse. The museum identifies the sitter as Lydia Delectorskaya and dates the portrait to 1939."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ekb-medvedeva",
+    "venueId": "ekb-naive",
+    "category": "exhibition",
+    "title": [
+      "Катя Медведева. Легенда наивного искусства. Из частных собраний",
+      "Katya Medvedeva. A Legend of Naive Art from Private Collections"
+    ],
+    "from": "2026-11-19",
+    "to": "2027-02-21",
+    "url": "https://i-z-o.art/exhibitions/katya-medvedeva-legenda-naivnogo-iskusstva-iz-chastnyh-sobranii-event-3907.html",
+    "description": [
+      [
+        "Музей наивного искусства собрал полотна Кати Медведевой из частных коллекций. В числе работ «Сильфида» 2001 года и автопортрет 2015 года.",
+        "The Museum of Naive Art presents paintings by Katya Medvedeva from private collections. They include The Sylph of 2001 and a self-portrait from 2015."
+      ],
+      [
+        "Обе работы написаны акрилом на холсте. У «Сильфиды» в подписи стоит размер 80 × 60 сантиметров и имя владельца, Алексей Савельев.",
+        "Both works are acrylic on canvas. The label for The Sylph records dimensions of 80 × 60 cm and names the lender, Alexey Savelyev."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "kzn-imperial-ball",
+    "venueId": "kzn-hermitage",
+    "category": "performance",
+    "title": [
+      "Успеть на императорский бал!",
+      "In Time for the Imperial Ball!"
+    ],
+    "from": "2026-12-11",
+    "to": "2026-12-29",
+    "url": "https://kazan-kremlin.ru/events/uspet-na-imperatorskij-bal-novogodnij-spektakl-dlya-mladshej-shkoly-na-vystavke-nikolaj-ii-semya-i-prestol-iz-sobraniya-gosudarstvennogo-ermitazha",
+    "description": [
+      [
+        "В залах выставки «Николай II. Семья и престол» младшим школьникам предлагают помочь императорскому слуге. По пути на бал нужно разгадать загадки и доставить подарок.",
+        "Primary school children help an imperial servant in the galleries of Nicholas II. Family and Throne. They solve riddles and deliver a gift on their way to the ball."
+      ],
+      [
+        "Музей указывает период программы и принимает предварительные заявки от групп по 25–35 человек. Дату сеанса согласуют с центром. Для небольшой компании доступна сама выставка.",
+        "The dates cover the programme period. The museum takes advance bookings for groups of 25 to 35 and arranges the session with the group. Smaller parties can visit the exhibition itself."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "bySchedule": true
+  },
+  {
+    "id": "spb-kuindzhi-light",
+    "venueId": "spb-rusmuseum-benois",
+    "category": "exhibition",
+    "title": [
+      "Архип Куинджи. Иллюзия света",
+      "Arkhip Kuindzhi. The Illusion of Light"
+    ],
+    "from": "2025-09-11",
+    "to": "2026-03-31",
+    "url": "https://rusmuseum.ru/exhibitions/current/arkhip-kuindzhi-illyuziya-sveta/",
+    "description": [
+      [
+        "В корпусе Бенуа можно было сопоставить лунную дорожку на Днепре и солнце, которое пробивается сквозь тучи в «Радуге». Между картинами прошло около двадцати лет.",
+        "The Benois Wing brought together a trail of moonlight on the Dnieper and the sun breaking through clouds in Rainbow. Kuindzhi painted the two pictures some twenty years apart."
+      ],
+      [
+        "Закройте ладонью самое светлое место на репродукции «Ночного». В каких участках земли и воды ещё чувствуется свет неба?",
+        "Cover the brightest part of the reproduction of Night Grazing with your hand. Where on the land and water can you still sense the light in the sky?"
+      ]
+    ],
+    "workIds": [
+      "ru-kuindzhi-moonlit-night",
+      "ru-kuindzhi-rainbow",
+      "ru-kuindzhi-night-grazing"
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "spb-surikov-175",
+    "venueId": "spb-rusmuseum-benois",
+    "category": "exhibition",
+    "title": [
+      "Василий Суриков. К 175-летию со дня рождения",
+      "Vasily Surikov. The 175th Anniversary Exhibition"
+    ],
+    "from": "2023-12-01",
+    "to": "2024-06-10",
+    "url": "https://rusmuseum.ru/exhibitions/archive/vasiliy-surikov/",
+    "description": [
+      [
+        "Петербург, Москва и Красноярск собрали в корпусе Бенуа свыше 120 работ Сурикова. Рядом с историческими полотнами показали портретные этюды к ним.",
+        "Museums in St Petersburg, Moscow and Krasnoyarsk brought more than 120 works by Surikov to the Benois Wing. Portrait studies hung alongside the history paintings they helped to shape."
+      ],
+      [
+        "Сравните два заснеженных склона. Во «Взятии снежного городка» всадник прорывается к зрителю, а на альпийском перевале взгляд соскальзывает вслед за солдатами.",
+        "Compare the two scenes in snow. A rider bursts towards the viewer in The Capture of the Snow Fortress, while in the Alps the eye follows the soldiers down the slope."
+      ]
+    ],
+    "workIds": [
+      "ru-surikov-snow-fortress",
+      "ru-surikov-alps"
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "nsk-surikov-175",
+    "venueId": "nsk-art",
+    "category": "exhibition",
+    "title": [
+      "Василий Суриков. К 175-летию со дня рождения",
+      "Vasily Surikov. The 175th Anniversary Exhibition"
+    ],
+    "from": "2023-07-26",
+    "to": "2023-10-15",
+    "url": "https://rusmuseum.ru/exhibitions/archive/vasiliy-surikov-k-175-letiyu-so-dnya-rozhdeniya-v-novosibiske/",
+    "description": [
+      [
+        "Русский музей отправил в Новосибирск десять работ Сурикова. Среди них было «Взятие снежного городка» 1891 года со всадником в центре масленичной игры.",
+        "The Russian Museum sent ten works by Surikov to Novosibirsk. They included The Capture of the Snow Fortress of 1891, with a rider at the heart of a Shrovetide game."
+      ],
+      [
+        "В сообщении Русского музея открытие датировано 25 июля. Для календаря взят первый день в афише принимающего музея, 26 июля.",
+        "The Russian Museum dates the opening to 25 July. The calendar starts on 26 July, the first day listed by the host museum."
+      ]
+    ],
+    "workIds": [
+      "ru-surikov-snow-fortress"
+    ],
+    "checked": "2026-12-15",
+    "dateUrl": "https://nsartmuseum.ru/events/exhibitions/detail/vasiliy-surikov-lt-br-gt-k-175-letiyu-so-dnya-rozhdeniya/"
+  },
+  {
+    "id": "nsk-kuindzhi",
+    "venueId": "nsk-art",
+    "category": "exhibition",
+    "title": [
+      "Архип Куинджи",
+      "Arkhip Kuindzhi"
+    ],
+    "from": "2024-05-17",
+    "to": "2024-09-01",
+    "url": "https://nsartmuseum.ru/events/exhibitions/detail/arkhip-kuindzhi/",
+    "description": [
+      [
+        "К тридцати шести работам из Русского музея новосибирские кураторы добавили три из собственного собрания. Среди них была «Лунная ночь» 1881 года.",
+        "The Novosibirsk curators added three works of their own to the thirty-six from the Russian Museum. One was Moonlit Night of 1881."
+      ],
+      [
+        "Новосибирский музей называет её авторским повторением «Лунной ночи на Днепре» 1880 года. Проверьте в каталоге обе даты и названия собраний.",
+        "The host museum identifies it as the artist’s own version of Moonlit Night on the Dnieper of 1880. Look up both dates and the names of the collections in the catalogue."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://rusmuseum.ru/exhibitions/archive/vystavka-arkhipa-kuindzhi-v-novosibirske/"
+  },
+  {
+    "id": "nsk-raphael",
+    "venueId": "nsk-art",
+    "category": "exhibition",
+    "title": [
+      "Рафаэль. Версии",
+      "Raphael. Versions"
+    ],
+    "from": "2026-10-16",
+    "to": "2027-03-14",
+    "url": "https://nsartmuseum.ru/events/exhibitions/detail/rafael-versii/",
+    "description": [
+      [
+        "Музей Академии художеств собрал более семидесяти работ по мотивам произведений Рафаэля. Для выпускников академии копирование фрески в Италии было учебным заданием.",
+        "The Academy of Arts Museum assembled more than seventy works after Raphael. For graduates of the academy, copying a fresco in Italy was part of their training."
+      ],
+      [
+        "Найдите на этикетке имя копииста и дату его поездки, если она указана. Сколько веков отделяет эту версию от оригинала?",
+        "Look for the copyist’s name on a label and the date of the trip if listed. How many centuries separate this version from the original?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "nsk-ceramics",
+    "venueId": "nsk-art",
+    "category": "exhibition",
+    "title": [
+      "XXII Международный Сибирский фестиваль керамики",
+      "22nd International Siberian Ceramics Festival"
+    ],
+    "from": "2026-12-12",
+    "to": "2027-01-24",
+    "url": "https://nsartmuseum.ru/events/exhibitions/detail/vystavka-khudozhestvennoy-keramiki-xxii-mezhdunarodnogo-sibirskogo-festivalya-keramiki/",
+    "description": [
+      [
+        "В центре выставки раздел «Поэзия формы». Работы мастеров из разных регионов России, Узбекистана и Таджикистана соседствуют со студенческой керамикой.",
+        "Poetry of Form is the central section of this exhibition. Work by ceramic artists from across Russia, Uzbekistan and Tajikistan sits alongside pieces by students."
+      ],
+      [
+        "Проведите взглядом по контуру одной вещи, затем обойдите её. В какой точке объём сильнее всего меняет силуэт?",
+        "Trace the outline of a piece with your eyes, then walk around it. At what point does the shape of the object change its silhouette most?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "nsk-kryachkov",
+    "venueId": "nsk-local",
+    "category": "exhibition",
+    "title": [
+      "Андрей Крячков. К 150-летию сибирского архитектора",
+      "Andrey Kryachkov. A Siberian Architect at 150"
+    ],
+    "from": "2026-11-27",
+    "to": "2027-02-14",
+    "url": "https://youmuseum.ru/exhibitions/andrey-kryachkov/",
+    "description": [
+      [
+        "Крячков спроектировал Городской торговый корпус, в котором теперь работает музей. Макет показывает, как здание выглядело в начале XX века.",
+        "Kryachkov designed the City Trade Building that now houses the museum. A scale model shows what it looked like in the early twentieth century."
+      ],
+      [
+        "Перед выходом выберите на макете один фрагмент фасада. Выйдите на Красный проспект и проверьте, что сохранилось за сто лет.",
+        "Choose one detail of the façade on the model. Step out onto Krasny Prospekt to check what has survived the past hundred years."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://youmuseum.ru/news/programma-meropriyatiy-na-dekabr_2026/"
+  },
+  {
+    "id": "nsk-barber",
+    "venueId": "nsk-novat",
+    "category": "performance",
+    "title": [
+      "Севильский цирюльник",
+      "The Barber of Seville"
+    ],
+    "from": "2026-12-22",
+    "to": "2026-12-22",
+    "url": "https://novat.ru/afisha/performances/detail/5166293/",
+    "description": [
+      [
+        "В новосибирской версии оперы Россини Фигаро работает в санатории. Здесь он успевает быть врачом, изобретателем и консьержем.",
+        "In Novosibirsk’s production of Rossini’s opera, Figaro works in a sanatorium. He finds time to be a doctor, inventor and concierge."
+      ],
+      [
+        "Поймайте момент, когда очередной аппарат для лечения становится частью любовной интриги. Начало на Большой сцене в 19:00.",
+        "Watch for the moment a piece of medical equipment becomes part of the romantic intrigue. The Main Stage performance starts at 7 pm."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "nsk-cipollino",
+    "venueId": "nsk-novat",
+    "category": "performance",
+    "title": [
+      "Чиполлино",
+      "Cipollino"
+    ],
+    "from": "2027-01-03",
+    "to": "2027-01-03",
+    "url": "https://novat.ru/afisha/performances/detail/5176816/",
+    "description": [
+      [
+        "В балете на музыку Карэна Хачатуряна Чиполлино и Редисочка встречаются на площади. Друзья помогают Тыкве построить дом.",
+        "In the ballet set to music by Karen Khachaturian, Cipollino and Radish meet in the town square. The friends help Pumpkin build a house."
+      ],
+      [
+        "На представлении в 13:00 попробуйте угадать, кто выходит на площадь. Какой жест узнаётся ещё до того, как виден весь костюм?",
+        "At the 1 pm performance, try to guess who is entering the square. Which gesture gives away a character before the costume comes fully into view?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "nsk-humpbacked-horse",
+    "venueId": "nsk-novat",
+    "category": "performance",
+    "title": [
+      "Конёк-Горбунок",
+      "The Little Humpbacked Horse"
+    ],
+    "from": "2027-01-30",
+    "to": "2027-01-30",
+    "url": "https://novat.ru/afisha/performances/detail/5219077/",
+    "description": [
+      [
+        "Балет Родиона Щедрина по сказке Петра Ершова идёт на Большой сцене с видеопроекциями. Дневной показ начинается в 13:00.",
+        "Rodion Shchedrin’s ballet after Pyotr Yershov’s fairy tale uses video projections on the Main Stage. The matinee begins at 1 pm."
+      ],
+      [
+        "Следите за пером Жар-птицы. Когда оно касается стены, нарисованная Царь-девица оживает. Как хореограф соединяет рисунок и движение?",
+        "Watch the Firebird’s feather. When it touches the wall, the painted Tsar Maiden comes to life. How does the choreography connect the image to the dancer?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "nsk-nutcracker",
+    "venueId": "nsk-novat",
+    "category": "performance",
+    "title": [
+      "Щелкунчик",
+      "The Nutcracker"
+    ],
+    "from": "2026-12-15",
+    "to": "2026-12-15",
+    "url": "https://novat.ru/afisha/performances/detail/5166244/",
+    "description": [
+      [
+        "Юрий Григорович впервые поставил этот балет в Большом театре в 1966 году. Новосибирская премьера его версии состоялась в октябре 2023-го.",
+        "Yuri Grigorovich first staged this ballet at the Bolshoi Theatre in 1966. His version opened in Novosibirsk in October 2023."
+      ],
+      [
+        "Вечером 15 декабря проследите за Дроссельмейером. В какой момент его подарок Мари меняет ход сражения с мышами?",
+        "On the evening of 15 December, keep an eye on Drosselmeyer. When does his gift to Marie change the course of the battle with the mice?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "nsk-novo-nikolayevsk",
+    "venueId": "nsk-local",
+    "category": "lecture",
+    "title": [
+      "Ново-Николаевск — Новосибирск. 1893–1926 гг.",
+      "Novo-Nikolayevsk to Novosibirsk, 1893–1926"
+    ],
+    "from": "2026-12-20",
+    "to": "2026-12-20",
+    "url": "https://youmuseum.ru/news/programma-meropriyatiy-na-dekabr_2026/",
+    "description": [
+      [
+        "В 15:00 начинается экскурсия о первых городских школах. В залах истории Новосибирской области покажут дневники и учебники рубежа XIX и XX веков.",
+        "A tour of the city’s first schools begins at 3 pm. Diaries and textbooks from the turn of the twentieth century are on view in the regional history galleries."
+      ],
+      [
+        "Попробуйте вдвоём восстановить один урок. Один из вас ищет подсказку в дневнике, другой выбирает, чем ученик мог бы сделать запись.",
+        "Reconstruct a lesson with a friend. One of you can search a pupil’s diary for a clue while the other picks out a writing implement the pupil might have used."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "srn-kuindzhi",
+    "venueId": "srn-erzia",
+    "category": "exhibition",
+    "title": [
+      "Архип Куинджи. Выставка в Саранске",
+      "Arkhip Kuindzhi in Saransk"
+    ],
+    "from": "2023-12-01",
+    "to": "2024-02-04",
+    "url": "https://rusmuseum.ru/exhibitions/archive/arkhip-kuindzhi-vystavka-v-saranske/",
+    "description": [
+      [
+        "В Саранск приехали сорок работ Куинджи из Русского музея. Среди этюдов 1870-х годов в списке есть «Березовая роща».",
+        "Forty works by Kuindzhi travelled from the Russian Museum to Saransk. Birch Grove appears among the studies of the 1870s."
+      ],
+      [
+        "Такие же название и год есть у картины в Третьяковской галерее. В архивном описании внимательно прочтите, из какого собрания поступил этюд.",
+        "A painting in the Tretyakov Gallery has the same title and date. Read the archive entry carefully to find out which collection lent the study."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "srn-shishkin",
+    "venueId": "srn-erzia",
+    "category": "exhibition",
+    "title": [
+      "Выставка Ивана Шишкина в Саранске",
+      "Ivan Shishkin in Saransk"
+    ],
+    "from": "2024-10-03",
+    "to": "2025-01-12",
+    "url": "https://rusmuseum.ru/exhibitions/archive/vystavka-ivana-shishkina-v-saranske/",
+    "description": [
+      [
+        "Для выставки в Музее Эрьзи Русский музей снял с постоянной экспозиции Михайловского дворца «Дорожку в лесу» 1880 года и «Ручей в березовом лесу» 1883-го.",
+        "The Russian Museum lent Forest Path of 1880 and Stream in a Birch Forest of 1883 from the permanent display at the Mikhailovsky Palace for this exhibition at the Erzia Museum."
+      ],
+      [
+        "Попробуйте нарисовать по памяти только изгиб тропинки и русло ручья. Какая линия уводит взгляд глубже в лес?",
+        "Try sketching just the bend in the path and the course of the stream from memory. Which line draws your eye further into the woods?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "srn-christmas",
+    "venueId": "srn-local",
+    "category": "exhibition",
+    "title": [
+      "Свет Рождества",
+      "The Light of Christmas"
+    ],
+    "from": "2026-12-11",
+    "to": "2027-01-18",
+    "url": "https://mrkm.ru/sobytiya/otchety-o-tekushchikh-sobytiyakh/vystavka-svet-rozhdestva/",
+    "description": [
+      [
+        "Картонные и ватные ёлочные игрушки соседствуют в музее с праздничными платьями. Несколько украшений выполнены в форме рыбы, раннего христианского символа.",
+        "Christmas ornaments made from cardboard and cotton wool share the display with festive dresses. Several decorations take the shape of a fish, an early Christian symbol."
+      ],
+      [
+        "Найдите ноты вальса из оперы Владимира Ребикова «Ёлка». Чей голос в истории девочки за окном праздничного дома вы представляете, глядя на эти страницы?",
+        "Look for the score of the waltz from Vladimir Rebikov’s opera The Christmas Tree. Whose voice do you imagine as you read about the girl outside a brightly lit home?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "srn-butterfly",
+    "venueId": "srn-opera",
+    "category": "performance",
+    "title": [
+      "Мадам Баттерфляй",
+      "Madama Butterfly"
+    ],
+    "from": "2026-12-12",
+    "to": "2026-12-12",
+    "url": "https://muzteatr-saransk.ru/teatr/repertuar/opera/madam-batterflyaj",
+    "description": [
+      [
+        "В Театре Яушева оперу Пуччини поют на итальянском языке. Спектакль Ляйсан Сафаргуловой идёт в двух действиях.",
+        "The Yaushev Theatre performs Puccini’s opera in Italian. Director Laysan Safargulova tells the story in two acts."
+      ],
+      [
+        "Вспомните сцену с письмом Пинкертона. Как меняется интонация консула, когда Чио-Чио-сан показывает ему сына?",
+        "Recall the scene with Pinkerton’s letter. How does the consul’s tone change when Cio-Cio-San shows him her son?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://muzteatr-saransk.ru/"
+  },
+  {
+    "id": "srn-thousand-nights",
+    "venueId": "srn-opera",
+    "category": "performance",
+    "title": [
+      "Тысяча и одна ночь",
+      "One Thousand and One Nights"
+    ],
+    "from": "2026-12-13",
+    "to": "2026-12-13",
+    "url": "https://muzteatr-saransk.ru/teatr/repertuar/balet/tyisyacha-i-odna-noch",
+    "description": [
+      [
+        "Виталий Ахундов поставил балет Фикрета Амирова по мотивам арабских сказок. Дирижёр-постановщик спектакля — Максим Акулов.",
+        "Vitaly Akhundov choreographed Fikret Amirov’s ballet based on the Arabian Nights. Maxim Akulov was the production’s musical director."
+      ],
+      [
+        "Вспомните первый танец Шехерезады. Каким движением рассказчица даёт понять, что зритель уже внутри её сказки?",
+        "Recall Scheherazade’s first dance. Which movement tells you that the storyteller has drawn the audience into her tale?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://muzteatr-saransk.ru/"
+  },
+  {
+    "id": "srn-nutcracker",
+    "venueId": "srn-opera",
+    "category": "performance",
+    "title": [
+      "Щелкунчик. Новогодняя серия",
+      "The Nutcracker. Holiday Performances"
+    ],
+    "from": "2026-12-20",
+    "to": "2027-01-10",
+    "url": "https://muzteatr-saransk.ru/teatr/repertuar/balet/shhelkunchik",
+    "description": [
+      [
+        "В версии Алексея Батракова Мари встречает сочельник на улице. Пока горожане несут домой подарки, девочка мечтает хотя бы об одной игрушке.",
+        "In Alexey Batrakov’s version, Marie spends Christmas Eve outside. As townspeople carry presents home, the girl dreams of having even one toy."
+      ],
+      [
+        "Для сравнения с другими постановками запомните, где впервые появляется Мари. Даты в календаре охватывают всю серию, отдельные сеансы указаны в афише театра.",
+        "Note where Marie first appears and compare this scene with other productions. The dates span the holiday run. Check the theatre programme for individual performances."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://muzteatr-saransk.ru/",
+    "bySchedule": true
+  },
+  {
+    "id": "paris-petit-palais-gonzales",
+    "category": "exhibition",
+    "title": [
+      "Ева Гонсалес. Путь свободной художницы",
+      "Eva Gonzalès. The Journey of an Independent Artist"
+    ],
+    "description": [
+      [
+        "Почти сто картин, пастелей и гравюр выстроены по хронологии. Моделями Гонсалес часто становились близкие и друзья.",
+        "Almost a hundred paintings, pastels and prints follow the course of Gonzalès’s career. Friends and relatives often sat for her."
+      ],
+      [
+        "Как меняется изображение повседневной сцены при переходе от масла к пастели? Следующая остановка выставки — Музей Ван Гога в Амстердаме.",
+        "How does a domestic scene change from oil to pastel? The exhibition’s next stop is the Van Gogh Museum in Amsterdam."
+      ]
+    ],
+    "venueId": "paris-petit-palais",
+    "from": "2026-09-15",
+    "to": "2027-01-24",
+    "checked": "2026-12-15",
+    "url": "https://www.petitpalais.paris.fr/decouvrir-la-programmation/expositions/eva-gonzales",
+    "workIds": []
+  },
+  {
+    "id": "paris-petit-palais-visionaries",
+    "category": "exhibition",
+    "title": [
+      "Провидицы. Проект Прюн Нурри",
+      "Visionaries. Carte Blanche to Prune Nourry"
+    ],
+    "description": [
+      [
+        "Прюн Нурри собрала в залах музея истории восемнадцати женщин-скульпторов. Среди них Сара Бернар и Кете Кольвиц.",
+        "Prune Nourry brings the stories of eighteen women sculptors into the galleries, including Sarah Bernhardt and Käthe Kollwitz."
+      ],
+      [
+        "В аудиогиде современные артистки читают их письма и другие тексты. Выставка входит в бесплатный маршрут по коллекции.",
+        "In the audio guide, contemporary performers read their letters and other writings. The displays are part of the free collection route."
+      ]
+    ],
+    "venueId": "paris-petit-palais",
+    "from": "2026-10-20",
+    "to": "2027-01-24",
+    "checked": "2026-12-15",
+    "url": "https://www.petitpalais.paris.fr/decouvrir-la-programmation/expositions/visionnaires",
+    "workIds": []
+  },
+  {
+    "id": "paris-petit-palais-brussels",
+    "category": "exhibition",
+    "title": [
+      "Брюссель 1900",
+      "Brussels 1900"
+    ],
+    "description": [
+      [
+        "Отправная точка выставки — знакомство парижской публики с бельгийским искусством на Всемирной выставке 1900 года.",
+        "The starting point is the Paris public’s encounter with Belgian art at the 1900 World’s Fair."
+      ],
+      [
+        "В Пти-Пале собрали более 250 произведений. Попробуйте найти одну и ту же линию в рисунке, плакате и украшении.",
+        "The Petit Palais brings together over 250 works. Try tracing a single line across a drawing, a poster and a piece of jewellery."
+      ]
+    ],
+    "venueId": "paris-petit-palais",
+    "from": "2026-11-10",
+    "to": "2027-04-25",
+    "checked": "2026-12-15",
+    "url": "https://www.petitpalais.paris.fr/decouvrir-la-programmation/expositions/bruxelles-1900",
+    "workIds": []
+  },
+  {
+    "id": "paris-petit-palais-juliette",
+    "category": "exhibition",
+    "title": [
+      "Жюльетта Курбе. Принять и передать наследие",
+      "Juliette Courbet. Inheriting and Passing On a Legacy"
+    ],
+    "description": [
+      [
+        "После смерти Гюстава Курбе его сестра Жюльетта создала в мастерской художника в Орнане первый посвящённый ему музей.",
+        "After Gustave Courbet’s death, his sister Juliette established the first museum devoted to him in his Ornans studio."
+      ],
+      [
+        "Париж и Орнан объединят около тридцати работ. Архивные документы помогут проследить, какие картины попали в Пти-Пале благодаря Жюльетте.",
+        "Paris and Ornans will bring together some thirty works. Archival records trace Juliette’s role in bringing paintings to the Petit Palais."
+      ]
+    ],
+    "venueId": "paris-petit-palais",
+    "from": "2027-02-23",
+    "to": "2027-06-06",
+    "checked": "2026-12-15",
+    "url": "https://www.petitpalais.paris.fr/decouvrir-la-programmation/expositions/juliette-courbet",
+    "workIds": []
+  },
+  {
+    "id": "paris-carnavalet-villegle",
+    "category": "exhibition",
+    "title": [
+      "Париж на обрывках афиш. Жак Виллегле и уличное искусство",
+      "Paris à l’arraché. Jacques Villeglé and Urban Art"
+    ],
+    "description": [
+      [
+        "К столетию Жака Виллегле музей рассказывает, как художник собирал фрагменты афиш с парижских стен.",
+        "For the centenary of Jacques Villeglé’s birth, the museum traces his practice of collecting pieces of posters from Paris walls."
+      ],
+      [
+        "Попробуйте восстановить последовательность наклеенных листов. Какие слова становятся видны только благодаря разрыву?",
+        "Try reconstructing the order in which the sheets were pasted up. Which words only emerge through a tear?"
+      ]
+    ],
+    "venueId": "paris-carnavalet",
+    "from": "2026-10-14",
+    "to": "2027-02-14",
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/expositions/paris-larrache",
+    "workIds": []
+  },
+  {
+    "id": "paris-carnavalet-cain",
+    "category": "exhibition",
+    "title": [
+      "Памяти Жоржа Кена. Второе рождение музея Карнавале",
+      "Remembering Georges Cain. The Reinvention of Musée Carnavalet"
+    ],
+    "description": [
+      [
+        "В 1897 году Жорж Кен стал хранителем Карнавале. После переезда исторической библиотеки в музее освободились залы.",
+        "Georges Cain became curator in 1897. The departure of the historical library left new rooms at his disposal."
+      ],
+      [
+        "Кен отделал их деревянными панелями, спасёнными из домов под снос. Теперь и история этих залов стала темой выставки.",
+        "Cain fitted them with wood panelling rescued from buildings facing demolition. The history of those rooms now has a display of its own."
+      ]
+    ],
+    "venueId": "paris-carnavalet",
+    "from": "2026-10-06",
+    "to": "2027-04-26",
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/expositions/en-memoire-de-georges-cain-1853-1919-refondateur-du-musee-carnavalet",
+    "workIds": []
+  },
+  {
+    "id": "paris-carnavalet-new-paris",
+    "category": "exhibition",
+    "title": [
+      "Новый Париж. С 1977 года до наших дней",
+      "New Paris. From 1977 to Today"
+    ],
+    "description": [
+      [
+        "В последнем зале постоянного маршрута около тридцати работ показывают, как менялся облик столицы после открытия Центра Помпиду.",
+        "Around thirty works in the final collection room trace changes in the city since the opening of the Centre Pompidou."
+      ],
+      [
+        "Сопоставьте колонны Бюрена в Пале-Рояле и пирамиду Лувра. Эти два вмешательства в историческую застройку разделяют три года.",
+        "Compare Buren’s columns at the Palais-Royal with the Louvre pyramid. Only three years separate the two interventions."
+      ]
+    ],
+    "venueId": "paris-carnavalet",
+    "from": "2026-09-25",
+    "to": "2027-12-05",
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/expositions/nouveau-paris-de-1977-nos-jours",
+    "workIds": []
+  },
+  {
+    "id": "paris-carnavalet-philadelphia",
+    "category": "exhibition",
+    "title": [
+      "1776–2026. 250 лет франко-американской дружбы",
+      "1776–2026. 250 Years of Franco-American Friendship"
+    ],
+    "description": [
+      [
+        "К годовщине Декларации независимости США Карнавале собрал свидетельства связей Парижа и Филадельфии.",
+        "Carnavalet marked the anniversary of the US Declaration of Independence with works tracing ties between Paris and Philadelphia."
+      ],
+      [
+        "Две даты обозначили французскую часть истории. В 1778 году состоялся приём Бенджамина Франклина, в 1783-м в Париже подписали мир.",
+        "Two dates framed the French chapter. Benjamin Franklin was received in 1778, and peace was signed in Paris in 1783."
+      ]
+    ],
+    "venueId": "paris-carnavalet",
+    "from": "2025-12-16",
+    "to": "2026-09-27",
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/expositions/1776-2026-250-ans-damitie-franco-americaine",
+    "workIds": []
+  },
+  {
+    "id": "paris-carnavalet-faces",
+    "category": "exhibition",
+    "title": [
+      "Лица Парижа",
+      "Parisian Faces"
+    ],
+    "description": [
+      [
+        "На фотографиях, плакатах и картинах горожане встречаются в общественных пространствах Парижа.",
+        "Photographs, posters and paintings bring city dwellers together in the public spaces of Paris."
+      ],
+      [
+        "Большинство работ взяли из собрания Карнавале. Портреты показывали в зале истории столицы с 1977 года.",
+        "Most works came from Carnavalet’s own holdings. The portraits occupied the room dedicated to the capital since 1977."
+      ]
+    ],
+    "venueId": "paris-carnavalet",
+    "from": "2025-06-17",
+    "to": "2026-09-13",
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/expositions/visages-parisiens",
+    "workIds": []
+  },
+  {
+    "id": "paris-carnavalet-sevigne",
+    "category": "exhibition",
+    "title": [
+      "Мадам де Севинье. Парижские письма",
+      "Madame de Sévigné. Letters from Paris"
+    ],
+    "description": [
+      [
+        "Четыре столетия со дня рождения маркизы де Севинье музей отметил выставкой из более чем двухсот предметов.",
+        "The museum marked four centuries since Madame de Sévigné’s birth with an exhibition of more than two hundred objects."
+      ],
+      [
+        "Путь по её Парижу начинается на Королевской площади, где в 1626 году родилась будущая писательница. Сегодня это площадь Вогезов.",
+        "A walk through her Paris starts at Place Royale, where the future writer was born in 1626. Today it is Place des Vosges."
+      ]
+    ],
+    "venueId": "paris-carnavalet",
+    "from": "2026-04-15",
+    "to": "2026-08-23",
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/expositions/madame-de-sevigne",
+    "workIds": []
+  },
+  {
+    "id": "paris-carnavalet-census",
+    "category": "exhibition",
+    "title": [
+      "Парижане 1926–1936 годов в зеркале переписей",
+      "The People of Paris, 1926–1936. Reflections in the Census"
+    ],
+    "description": [
+      [
+        "В основе выставки три переписи населения Парижа за 1926, 1931 и 1936 годы. Их листы хранятся в городском архиве.",
+        "The show drew on the Paris censuses of 1926, 1931 and 1936, preserved in the municipal archives."
+      ],
+      [
+        "В 1926 году столица впервые составила поимённые списки. За общей цифрой населения стало возможно различить отдельных жителей.",
+        "In 1926 the capital drew up its first census lists by name. Individual residents came into view behind the totals."
+      ]
+    ],
+    "venueId": "paris-carnavalet",
+    "from": "2025-10-08",
+    "to": "2026-02-08",
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/expositions/les-gens-de-paris-1926-1936",
+    "workIds": []
+  },
+  {
+    "id": "paris-carnavalet-varda",
+    "category": "exhibition",
+    "title": [
+      "Париж Аньес Варда. Здесь и там",
+      "Agnès Varda’s Paris. Here and There"
+    ],
+    "description": [
+      [
+        "В центре выставки фотографий Аньес Варда оказался двор её мастерской на улице Дагер.",
+        "The courtyard of Agnès Varda’s studio on rue Daguerre was at the heart of this exhibition of her photographs."
+      ],
+      [
+        "Автопортрет 1956 года музей поместил в анонс. Как мастерская превращается в декорацию, когда автор входит в кадр?",
+        "The announcement featured a 1956 self-portrait. How does the studio become a set when the artist steps into the frame?"
+      ]
+    ],
+    "venueId": "paris-carnavalet",
+    "from": "2025-04-09",
+    "to": "2025-08-24",
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/expositions/le-paris-dagnes-varda",
+    "workIds": []
+  },
+  {
+    "id": "paris-carnavalet-seine",
+    "category": "exhibition",
+    "title": [
+      "Сена с 1977 года до наших дней",
+      "The Seine from 1977 to Today"
+    ],
+    "description": [
+      [
+        "Художники, фотографы и авторы видео проследили, как менялись берега Сены и привычки горожан.",
+        "Painters, photographers and video artists traced changes in the banks of the Seine and in the habits of Parisians."
+      ],
+      [
+        "Одним из ориентиров для датировки вида служит пешеходный мост Симоны де Бовуар. Его открыли в 2006 году.",
+        "The Simone de Beauvoir footbridge offers a clue for dating views of the river. It opened in 2006."
+      ]
+    ],
+    "venueId": "paris-carnavalet",
+    "from": "2024-04-02",
+    "to": "2025-06-01",
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/expositions/la-seine-de-1977-nos-jours",
+    "workIds": []
+  },
+  {
+    "id": "paris-carnavalet-revolution",
+    "category": "exhibition",
+    "title": [
+      "Париж 1793–1794. Год революции",
+      "Paris 1793–1794. A Revolutionary Year"
+    ],
+    "description": [
+      [
+        "Музей взял за основу второй год республиканского календаря. Он длился с 22 сентября 1793-го по 21 сентября 1794-го.",
+        "The museum focused on Year II of the Republican calendar. It ran from 22 September 1793 to 21 September 1794."
+      ],
+      [
+        "На обложке выставки изображена «Свобода» Нанин Валлен 1794 года. Как меняется чтение дат, если год начинается осенью?",
+        "The exhibition image featured Nanine Vallain’s Liberty of 1794. How does a year beginning in autumn affect the way you read dates?"
+      ]
+    ],
+    "venueId": "paris-carnavalet",
+    "from": "2024-10-16",
+    "to": "2025-02-16",
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/expositions/paris-1793-1794",
+    "workIds": []
+  },
+  {
+    "id": "london-tate-britain-sedira",
+    "category": "exhibition",
+    "title": [
+      "Зинеб Седира. Когда слова умолкают, говорит кино",
+      "Zineb Sedira. When Words Fall Silent, Cinema Speaks"
+    ],
+    "description": [
+      [
+        "Тейт заказала Зинеб Седира инсталляцию для неоклассических галерей Дювина на Миллбанке.",
+        "Tate commissioned Zineb Sedira to create an installation for the neoclassical Duveen Galleries on Millbank."
+      ],
+      [
+        "Художница обращается к семейным архивам и истории кино. Где в пространстве этих залов личное воспоминание становится общим?",
+        "Sedira draws on family archives and cinema history. Where in these galleries does a personal memory become a shared one?"
+      ]
+    ],
+    "venueId": "london-tate-britain",
+    "from": "2026-05-13",
+    "to": "2027-01-17",
+    "checked": "2026-12-15",
+    "url": "https://www.tate.org.uk/whats-on/tate-britain/zineb-sedira",
+    "workIds": []
+  },
+  {
+    "id": "london-tate-britain-nineties",
+    "category": "exhibition",
+    "title": [
+      "Девяностые. Искусство и мода",
+      "The 90s. Art and Fashion"
+    ],
+    "description": [
+      [
+        "Куратор Эдвард Эннинфул вспоминает британские девяностые через моду, искусство, дизайн и фотографию.",
+        "Curator Edward Enninful revisits Britain in the 1990s through fashion, art, design and photography."
+      ],
+      [
+        "В анонсе выставки — снятая Юргеном Теллером в Лондоне Кейт Мосс. Какие приметы 1998 года выдаёт портрет?",
+        "The exhibition announcement features Juergen Teller’s London portrait of Kate Moss. What gives away its date of 1998?"
+      ]
+    ],
+    "venueId": "london-tate-britain",
+    "from": "2026-10-08",
+    "to": "2027-02-14",
+    "checked": "2026-12-15",
+    "url": "https://www.tate.org.uk/whats-on/tate-britain/the-90s",
+    "workIds": []
+  },
+  {
+    "id": "london-tate-britain-bloomsbury",
+    "category": "exhibition",
+    "title": [
+      "Ванесса Белл и Дункан Грант. В кругу Блумсбери",
+      "Vanessa Bell and Duncan Grant. Inside Bloomsbury"
+    ],
+    "description": [
+      [
+        "Творческое партнёрство Белл и Гранта продолжалось больше полувека. Выставка прослеживает их место в группе Блумсбери.",
+        "Bell and Grant worked together for over half a century. The exhibition traces their place within the Bloomsbury Group."
+      ],
+      [
+        "В афише соседствуют два автопортрета, написанные с разницей примерно в пять лет. Сравните, с какой точки каждый автор смотрит на себя.",
+        "The poster pairs two self-portraits painted about five years apart. Compare the vantage point each artist chooses."
+      ]
+    ],
+    "venueId": "london-tate-britain",
+    "from": "2026-11-12",
+    "to": "2027-04-11",
+    "checked": "2026-12-15",
+    "url": "https://www.tate.org.uk/whats-on/tate-britain/vanessa-bell-and-duncan-grant",
+    "workIds": []
+  },
+  {
+    "id": "london-tate-modern-frida",
+    "category": "exhibition",
+    "title": [
+      "Фрида. Рождение иконы",
+      "Frida. The Making of an Icon"
+    ],
+    "description": [
+      [
+        "Более тридцати работ Фриды Кало соседствуют с одеждой, украшениями и фотографиями из её жизни.",
+        "Over thirty works by Frida Kahlo appear alongside garments, jewellery and photographs from her life."
+      ],
+      [
+        "Выставка включает свыше двухсот работ современников и последователей Кало. Какие детали её автопортретов путешествуют между поколениями?",
+        "The exhibition includes over two hundred works by contemporaries and later artists. Which details of Kahlo’s self-portraits travel between generations?"
+      ]
+    ],
+    "venueId": "london-tate-modern",
+    "from": "2026-06-25",
+    "to": "2027-01-03",
+    "checked": "2026-12-15",
+    "url": "https://www.tate.org.uk/whats-on/tate-modern/frida-kahlo-the-making-of-an-icon",
+    "workIds": []
+  },
+  {
+    "id": "london-tate-modern-le-parc",
+    "category": "exhibition",
+    "title": [
+      "Хулио Ле Парк. Свет. Цвет. Действие",
+      "Julio Le Parc. Light. Colour. Action."
+    ],
+    "description": [
+      [
+        "От конца 1950-х до 2020-х выставка ведёт через семь десятилетий экспериментов Хулио Ле Парка.",
+        "Seven decades of Julio Le Parc’s experiments take visitors from the late 1950s to the 2020s."
+      ],
+      [
+        "У зеркальных скульптур попробуйте сделать шаг в сторону. Какие перемены вызваны движением механизма, а какие вашим собственным?",
+        "Take a step to one side by the mirrored sculptures. Which changes come from the mechanism, and which from your own movement?"
+      ]
+    ],
+    "venueId": "london-tate-modern",
+    "from": "2026-06-08",
+    "to": "2027-05-03",
+    "checked": "2026-12-15",
+    "url": "https://www.tate.org.uk/whats-on/tate-modern/julio-le-parc",
+    "workIds": []
+  },
+  {
+    "id": "london-tate-modern-mendieta",
+    "category": "exhibition",
+    "title": [
+      "Ана Мендьета",
+      "Ana Mendieta"
+    ],
+    "description": [
+      [
+        "В серии «Силуэты» Мендьета работала с огнём, водой и цветами. Следы недолговечных композиций остались на фотографиях и плёнке.",
+        "Mendieta worked with fire, water and flowers in her Silueta series. Photographs and film preserve traces of these short-lived compositions."
+      ],
+      [
+        "На выставке восстановленные фильмы можно сопоставить с ранней живописью и поздней скульптурой художницы.",
+        "The exhibition pairs newly remastered films with early paintings and later sculpture."
+      ]
+    ],
+    "venueId": "london-tate-modern",
+    "from": "2026-07-14",
+    "to": "2027-01-17",
+    "checked": "2026-12-15",
+    "url": "https://www.tate.org.uk/whats-on/tate-modern/ana-mendieta",
+    "workIds": []
   }
 ];
 
@@ -25531,6 +29835,8 @@ const OV_EVENTS=[
 const OV_TIME_ZONES={
   Moscow:'Europe/Moscow','Saint Petersburg':'Europe/Moscow',Chelyabinsk:'Asia/Yekaterinburg',
   Paris:'Europe/Paris',London:'Europe/London','New York':'America/New_York',
+  'Nizhny Novgorod':'Europe/Moscow',Kazan:'Europe/Moscow',Yekaterinburg:'Asia/Yekaterinburg',
+  Novosibirsk:'Asia/Novosibirsk',Saransk:'Europe/Moscow',
   Basel:'Europe/Zurich',Venice:'Europe/Rome',Tokyo:'Asia/Tokyo'
 };
 /** @param {string} city @param {Date} at */

@@ -27,7 +27,19 @@ const OV_WALKS=[
   {routeId:'volkhonka',title:['По следам Щукина и Морозова','In the footsteps of Shchukin and Morozov'],lensId:'art',stops:['msk-pushkin-museum','msk-pushkin-gallery','msk-ges-2']},
   {routeId:'palace-square',title:['Вокруг Дворцовой','Around Palace Square'],lensId:'history',stops:['spb-hermitage-winter-palace','spb-hermitage-general-staff','spb-manege']},
   {routeId:'krymsky',title:['Два берега парка','Along Krymsky Val'],lensId:'hidden',stops:['msk-tretyakov-krymsky','msk-garage']},
-  {routeId:'ink',title:['Город между строк','Between the lines'],lensId:'books',stops:['spb-rusmuseum-benois','spb-rusmuseum-mikhailovsky','spb-rusmuseum-marble']}
+  {routeId:'ink',title:['Город между строк','Between the lines'],lensId:'books',stops:['spb-rusmuseum-benois','spb-rusmuseum-mikhailovsky','spb-rusmuseum-marble']},
+  {routeId:'nn-kremlin',title:['От Арсенала до сцены','From Arsenal to the stage'],lensId:'history',stops:['nn-arsenal', 'nn-art-xx', 'nn-gorky-drama']},
+  {routeId:'kazan-light',title:['Казанский свет','Kazan light'],lensId:'art',stops:['kzn-opera', 'kzn-sandetsky', 'kzn-modern']},
+  {routeId:'ural-collectors',title:['Как собирали Урал','Collecting the Urals'],lensId:'hidden',stops:['ekb-hermitage', 'ekb-fine-arts', 'ekb-naive']},
+  {routeId:'nsk-prospect',title:['Три адреса Красного проспекта','Three stops on Krasny Prospekt'],lensId:'history',stops:['nsk-art', 'nsk-local', 'nsk-novat']},
+  {routeId:'saransk-theatre',title:['От скульптуры к опере','From sculpture to opera'],lensId:'art',stops:['srn-erzia', 'srn-opera']},
+  {routeId:'paris-gardens',title:['Искусство в Булонском лесу','Art in the Bois de Boulogne'],lensId:'hidden',stops:['paris-fondation-louis-vuitton', 'paris-jardin-acclimatation']},
+  {routeId:'tate-thames',title:['Две галереи на Темзе','Two galleries on the Thames'],lensId:'art',stops:['london-tate-britain', 'london-tate-modern']},
+  {routeId:'after-brodsky',title:['Полторы комнаты и две галереи','One and a half rooms and two galleries'],lensId:'books',stops:['spb-brodsky', 'spb-myth-gallery', 'spb-anna-nova']},
+  {routeId:'moscow-stage',title:['От Камергерского до Большого','From Kamergersky to the Bolshoi'],lensId:'books',stops:['msk-mhat-chekhov', 'msk-theatre-of-nations', 'msk-bolshoi-historic']},
+  {routeId:'moscow-avant-garde',title:['Архитектурный авангард Москвы','Moscow’s architectural avant-garde'],lensId:'history',stops:['msk-melnikov-house', 'msk-shchusev', 'msk-ges-2']},
+  {routeId:'winzavod',title:['Соседи по Винзаводу','Neighbours at Winzavod'],lensId:'hidden',stops:['msk-ovcharenko-winzavod', 'msk-pop-off-art-winzavod']},
+  {routeId:'spb-fontanka',title:['С Фонтанки к Новой Голландии','From the Fontanka to New Holland'],lensId:'history',stops:['spb-bdt-fontanka', 'spb-marina-gisich', 'spb-mariinsky', 'spb-new-holland']}
 ];
 
 // A document question stays attached to its sources, not to the visitor's location.

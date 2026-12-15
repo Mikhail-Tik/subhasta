@@ -90,8 +90,10 @@ function validate(records, places=ON_VIEW_PLACES) {
 // The Met publishes its digitised exhibition catalogues on this Sanity project.
 const museumHosts = new Set(('newestmuseum.ru my.tretyakov.ru tretyakovgallery.ru pushkinmuseum.art '+
   'collection.pushkinmuseum.art morozov.pushkinmuseum.art rusmuseum.ru rusmuseumvrm.ru '+
-  'fondationlouisvuitton.fr presse.fondationlouisvuitton.fr erarta.com rusimp.su garagemca.org ges-2.org metmuseum.org isaw.nyu.edu moma.org cdn.sanity.io').split(' '));
+  'fondationlouisvuitton.fr presse.fondationlouisvuitton.fr erarta.com rusimp.su garagemca.org ges-2.org izo-museum.ru tate.org.uk carnavalet.paris.fr petitpalais.paris.fr metmuseum.org isaw.nyu.edu moma.org cdn.sanity.io').split(' '));
 const programmeHosts=new Set([...museumHosts,...('jardindacclimatation.fr tate.org.uk tinguely.ch tnm.jp chelopera.ru chelmusart.ru christies.com cosmoscow.com ekaterina-foundation.ru '+
+  'arsenal-museum.art artmuseumnn.ru drama.nnov.ru kazan-kremlin.ru kazan-opera.ru yeltsin.ru uralopera.ru sgaf.ru i-z-o.art '+
+  'nsartmuseum.ru novat.ru youmuseum.ru erzia-museum.ru muzteatr-saransk.ru mrkm.ru '+
   'data.cityofnewyork.us annanova-gallery.ru brodsky.online spbcult.ru bdt.spb.ru benois.theatre.ru bulgakovmuseum.ru centrezotov.ru dom.radio dombulgakova.ru electrotheatre.ru fomenki.ru '+
   'meloman.ru mikhailovsky.ru muar.ru musicaeterna.org mxat.ru mythgallery.art newhollandsp.ru pro-peredelkino.org '+
   'scriabinmuseum.ru sevcableport.ru theatremuseum.ru theatreofnations.ru voznesenskycenter.ru zaryadyehall.ru '+
@@ -180,7 +182,13 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
       assert(Array.isArray(days)&&days.length>=2&&days[0]===e.from&&days.at(-1)===e.to&&days.every((d,i)=>isDay(d)&&(!i||d>days[i-1])),e.id+' session dates');
     }
     institutional(e.url,programmeHosts);
-    if(e.dateUrl!==undefined){institutional(e.dateUrl,programmeHosts);assert(e.dateUrl!==e.url,e.id+' duplicate date URL');}
+    if(e.dateUrl!==undefined){
+      // Saransk's December calendar is on the theatre's front page.
+      // Its production record must still be a separate, direct URL.
+      const playbill=e.venueId==='srn-opera'&&e.dateUrl==='https://muzteatr-saransk.ru/';
+      institutional(e.dateUrl,programmeHosts,playbill);
+      assert(e.dateUrl!==e.url,e.id+' duplicate date URL');
+    }
     unique(programmes,[e.venueId,e.from,e.title[0]].join('|'),'event');
     assert(Array.isArray(e.description)&&e.description.length===2,e.id+' two paragraphs');
     e.description.forEach(p=>bilingual(p,e.id));

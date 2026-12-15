@@ -189,3 +189,21 @@ test('programme gaps require dates and comparison links require a museum',()=>{
   const dance=events.find(e=>e.id==='msk-ges2-masquerade');
   assert.deepEqual(dance.sessionDates,['2026-12-12','2026-12-26']);
 });
+
+test('regional programmes use local days and separate collections from touring works',()=>{
+  const {ovVenueDay}=require('./check_onview');
+  const t=new Date('2026-12-15T18:00:00Z');
+  assert.equal(ovVenueDay('Novosibirsk',t),'2026-12-16');
+  assert.equal(ovVenueDay('Yekaterinburg',t),'2026-12-15');
+  for(const city of ['Nizhny Novgorod','Kazan','Yekaterinburg','Saransk','Novosibirsk']){
+    const ids=venues.filter(v=>v.city===city).map(v=>v.venueId);
+    assert(OV_WALKS.some(r=>r.stops.every(s=>ids.includes(s))));
+    assert(events.some(e=>ids.includes(e.venueId)));
+  }
+  for(const id of ['ru-kuindzhi-rainbow','ru-kuindzhi-night-grazing']){
+    const work=works.find(w=>w.id===id);
+    assert.equal(work.show.city,'Kazan');
+    assert(work.collection.venueId.startsWith('spb-'));
+    assert(!events.find(e=>e.id==='nsk-kuindzhi').workIds.includes(id));
+  }
+});

@@ -81,3 +81,16 @@
 .ol-left:has(.ov-dense){min-height:364px}
 #ol-map .ov-inset .ov-hit{pointer-events:all}
 #v-onview #ol-tip:not(:empty){font:19px/1.4 var(--read);padding:12px 0;border-bottom:1px solid var(--rule2)}
+#ol-leg:empty,#ol-tip:empty{display:none}
+#ol-leg{border-top:1px solid #ebd29f5c;padding-top:10px;letter-spacing:.03em}
+#ol-leg span+span{text-align:right}
+#ol-tip:not(:empty){display:grid;gap:10px}
+#ol-tip button{text-align:left;font:17px/1.35 var(--read)}
+#ol-tip button span{color:var(--gilt);font:14px var(--mono);margin-right:8px}
+#ol-tip button[aria-pressed=true]::after{content:' ✓';font:16px var(--ui);color:var(--verd)}
+#ol-tip [data-ol-next]{font:15px/1.4 var(--ui);color:var(--gilt);border:none;padding:0}
+@media(max-width:800px){
+ .ol-stage:has(#ol-leg:not(:empty)) .ol-radar svg{height:158px}
+ .ol-stage:has(#ol-leg:not(:empty)) .ol-reticle{padding:16px;gap:6px}
+ #ol-leg{font-size:11px}
+}

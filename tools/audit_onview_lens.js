@@ -129,6 +129,36 @@ async function audit(){
       await click('[data-ol-lens="'+lens+'"]');
       assert.equal(await get('#ol-place article').getAttribute('data-lens-id'),lens);
     }
+    for(const [slug,city] of [['nn-kremlin','Nizhny Novgorod'],['kazan-light','Kazan'],['ural-collectors','Yekaterinburg'],['saransk-theatre','Saransk'],['nsk-prospect','Novosibirsk']]){
+      await p.goto(url+'plan/'+slug);
+      await p.waitForFunction(c=>document.querySelector('#ow-city')?.value===c,city);
+      await click('.ol-enter');
+      await p.waitForSelector('#ol-jump');
+      await click('#ol-jump');
+      await p.waitForFunction(()=>document.querySelector('#ol-target').getBoundingClientRect().bottom<innerHeight);
+      await click('[data-ov-layer="1"]');
+      await p.waitForSelector('#ov-event-city');
+      assert.equal(await get('#ov-event-city').inputValue(),city);
+      assert(await get('[data-ov-programme]').count()>0);
+    }
+    for(const [slug,n] of [['saransk-theatre',2],['nn-kremlin',3],['spb-fontanka',4]]){
+      await p.goto(url+'plan/'+slug);
+      await click('.ol-enter');
+      await p.waitForSelector('#ol-jump');
+      assert.equal(await get('#ol-list button').count(),n);
+      await click('#ol-map [data-ov-marker]');
+      const tasks=[];
+      for(let i=0;i<n;i++){
+        const ids=await get('[data-ol-task]').evaluateAll(bs=>bs.map(b=>b.dataset.olTask));
+        tasks.push(...ids);
+        for(const id of ids)await click('[data-ol-task="'+id+'"]');
+        if(i<n-1)await click('[data-ol-next]');
+      }
+      assert.deepEqual(tasks,['0','1','2']);
+      await click('#ol-tip a');
+      await p.waitForSelector('#ow-score');
+      assert.match(await get('#ow-score').textContent(),/3 \/ 3/);
+    }
     assert.deepEqual(errors,[]);
     console.log('PASS · '+samples+' field layouts, permission denial, GPS, true bearing, video tracks, deferred grant, route pins, 4 lenses, axe');
   }finally{await browser.close();}
