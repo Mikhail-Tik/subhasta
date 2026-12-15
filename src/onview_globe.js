@@ -336,7 +336,7 @@ function ovMakeGlobe(host,works,onCity){
         const count=records.filter(w=>(!displaysOnly&&(ovOrigin(w)===p.name||ovRouteStart(w)===p.name))||ovDestination(w)===p.name).length;
         if(count!==p.count){
           p.count=count;p.width=0;
-          $('b',p.el).textContent=String(count);
+          if(!mini)$('b',p.el).textContent=String(count);
         }
       }
     },

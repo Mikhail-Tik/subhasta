@@ -167,6 +167,13 @@ async function audit(){
     await page.fill('#ov-q','Nave nave moe');
     assert.equal(await find('.ov-map').getAttribute('data-origin'),'Paris');
     assert.equal(await find('.ov-map').getAttribute('data-destination'),'Moscow');
+    await nav('onview/ru-vangogh-prison-courtyard','.ov-history .ov-unknown');
+    assert.equal(await find('.ov-history .ov-stop').count(),2);
+    assert.equal(await find('.ov-history [href$="#page=53"]').count(),1);
+    await click('[data-ov-visit="flv-paris-morozov"]');
+    assert.equal(await find('.ov-map').getAttribute('data-destination'),'Paris');
+    await click('[data-ov-event="show"]');
+    assert.equal(await find('.ov-map').getAttribute('data-destination'),'Moscow');
     await nav('onview/ru-gauguin-nave-nave-moe','#ov-record');
     await page.waitForFunction(()=>document.querySelector('.ov-map')?.dataset.origin==='Paris');
     await click('[data-ov-event="gap"]');

@@ -153,6 +153,12 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
       assert(isDay(s.date)&&s.date<=w.checked&&nonempty(s.lot)&&!('price' in s),id+' historic lot');
       unique(lots,[s.city,s.date,s.label[0],s.lot].join('/'),'historical sale');
     }
+    for(const [eventId,document] of Object.entries(w.eventSources||{})){
+      const event=events.find(e=>e.id===eventId);
+      assert(event?.category==='exhibition'&&event.workIds.includes(w.id),id+' unrelated exhibition source');
+      institutional(document);
+      assert(document!==event.url,id+' exhibition detail must add evidence');
+    }
     if(w.checkAccess)assert(x?.permanent&&events.some(e=>e.id===w.checkAccess&&e.venueId===x.venueId),id+' room access exception');
     if(x===null)continue;
     assert(x&&nonempty(x.title)&&nonempty(x.venue)&&!('status' in x),id+' display');

@@ -394,3 +394,18 @@
   .ov-places button{font-size:12px}
   .ov-city-pin{font-size:9px}
 }
+
+.ov-history{margin-top:24px;gap:0}
+.ov-history .ov-caption{padding-bottom:12px}
+.ov-stop{display:grid;grid-template-columns:minmax(190px,1fr) 2fr auto;gap:12px 28px;align-items:start;border-top:1px solid var(--rule2);padding:18px 0}
+.ov-stop b{display:block;font:25px/1.3 var(--display)}
+.ov-stop span,.ov-stop small,.ov-unknown{display:block;color:var(--ink2);font:14px/1.5 var(--ui)}
+.ov-stop>div+div>a{font:21px/1.2 var(--read)}
+.ov-stop>div>div{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:8px}
+.ov-stop button{color:var(--ink);padding:10px 14px;font:14px var(--ui);min-height:44px;background:transparent;border:1px solid var(--rule2)}
+.ov-stop button:is(:hover,[aria-pressed=true]){color:var(--paper);background:var(--ink)}
+.ov-history .ov-unknown{border-top:1px dashed var(--rule2);padding:10px 0;text-align:center}
+@media(max-width:740px){
+  .ov-stop{grid-template-columns:1fr;justify-items:start}
+  .ov-stop b{font-size:22px}
+}

@@ -71,6 +71,7 @@ interface OnViewWork extends OnViewIdentity {
   collection?: never
 }
 interface OnViewMuseum extends OnViewIdentity {
+  eventSources?:Record<string,string>
   sale?: never
   titleRu: string
   collection: {

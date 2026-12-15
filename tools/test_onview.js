@@ -218,3 +218,16 @@ test('street paths meet each public stop in order and match the walking matrix',
   p.volkhonka.line[0]=[25,66];
   assert.throws(()=>validatePaths(p),/off-site/);
 });
+
+test('an exhibition dossier belongs to this work and remains distinct from the programme page',()=>{
+  const get=data=>data.find(w=>w.id==='ru-vangogh-prison-courtyard');
+  assert.match(get(works).eventSources['flv-paris-morozov'],/#page=53$/);
+  assert.equal(get(works).show.city,'Moscow');
+  for(const key of ['unrelated','empty','copied']){
+    rejectMutation(d=>{
+      const w=get(d.works),id='flv-paris-morozov';
+      if(key==='unrelated')w.eventSources['pushkin-fayet']=w.eventSources[id];
+      else w.eventSources[id]=key==='empty'?'':d.events.find(e=>e.id===id).url;
+    });
+  }
+});

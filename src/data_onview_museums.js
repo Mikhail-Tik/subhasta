@@ -1501,6 +1501,21 @@ const OV_VENUES=[
       "Millbank, London SW1P 4RG"
     ],
     "url": "https://www.tate.org.uk/visit/tate-britain"
+  },
+  {
+    "venueId": "msk-pushkin-richter",
+    "city": "Moscow",
+    "name": [
+      "Мемориальная квартира Святослава Рихтера",
+      "Sviatoslav Richter Memorial Apartment"
+    ],
+    "address": [
+      "ул. Большая Бронная, д. 2/6, 16 этаж, кв. 58",
+      "Flat 58, floor 16, 2/6 Bolshaya Bronnaya Street"
+    ],
+    "lat": 55.760106,
+    "lon": 37.59748,
+    "url": "https://pushkinmuseum.art/museum/buildings/index.php"
   }
 ];
 /** @type {OnViewMuseum[]} */
@@ -4393,21 +4408,23 @@ const OV_COLLECTION=[
       "extraUrl": "https://presse.fondationlouisvuitton.fr/download/?n=4fa811ca819a31ba5ee459db82f61617-pdf&picid=19425#page=53"
     },
     "show": {
-      "venueId": "paris-fondation-louis-vuitton",
-      "from": "2021-09-22",
-      "to": "2022-04-03",
-      "url": "https://www.fondationlouisvuitton.fr/en/events/icones-de-lart-moderne-la-collection-morozov",
-      "title": "The Morozov Collection. Icons of Modern Art",
-      "venue": "Fondation Louis Vuitton",
-      "city": "Paris",
-      "extraUrl": "https://presse.fondationlouisvuitton.fr/download/?n=4fa811ca819a31ba5ee459db82f61617-pdf&picid=19425#page=53",
-      "titleRu": "Коллекция Морозовых. Иконы современного искусства"
+      "venueId": "msk-pushkin-museum",
+      "from": "2022-06-28",
+      "to": "2022-10-30",
+      "url": "https://morozov.pushkinmuseum.art/",
+      "city": "Moscow",
+      "title": "Brother Ivan. The Collections of Mikhail and Ivan Morozov",
+      "titleRu": "Брат Иван. Коллекции Михаила и Ивана Морозовых",
+      "venue": "Pushkin State Museum of Fine Arts · Main Building"
     },
     "note": [
       "В Париже картине посвятили зал 10. В досье выставки она проходит под названием The Prison Courtyard. Совпадают 1890 год, техника и размеры 80 × 64 см.",
       "Room 10 in Paris was devoted to this painting. The exhibition’s entry for The Prison Courtyard matches the year 1890, the medium and the dimensions of 80 × 64 cm."
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "eventSources": {
+      "flv-paris-morozov": "https://presse.fondationlouisvuitton.fr/download/?n=4fa811ca819a31ba5ee459db82f61617-pdf&picid=19425#page=53"
+    }
   },
   {
     "id": "ru-gauguin-cafe-arles",
@@ -4432,21 +4449,23 @@ const OV_COLLECTION=[
       "extraUrl": "https://presse.fondationlouisvuitton.fr/download/?n=4fa811ca819a31ba5ee459db82f61617-pdf&picid=19425#page=40"
     },
     "show": {
-      "venueId": "paris-fondation-louis-vuitton",
-      "from": "2021-09-22",
-      "to": "2022-04-03",
-      "url": "https://www.fondationlouisvuitton.fr/en/events/icones-de-lart-moderne-la-collection-morozov",
-      "title": "The Morozov Collection. Icons of Modern Art",
-      "venue": "Fondation Louis Vuitton",
-      "city": "Paris",
-      "extraUrl": "https://presse.fondationlouisvuitton.fr/download/?n=4fa811ca819a31ba5ee459db82f61617-pdf&picid=19425#page=40",
-      "titleRu": "Коллекция Морозовых. Иконы современного искусства"
+      "venueId": "msk-pushkin-museum",
+      "from": "2022-06-28",
+      "to": "2022-10-30",
+      "url": "https://morozov.pushkinmuseum.art/",
+      "city": "Moscow",
+      "title": "Brother Ivan. The Collections of Mikhail and Ivan Morozov",
+      "titleRu": "Брат Иван. Коллекции Михаила и Ивана Морозовых",
+      "venue": "Pushkin State Museum of Fine Arts · Main Building"
     },
     "note": [
       "На странице 40 парижского досье указан холст Гогена из ГМИИ. В записи Café at Arles совпадают год и размеры. Авторство особенно важно для арльских сцен, которые писал и Ван Гог.",
       "Page 40 of the Paris press kit credits Gauguin and the Pushkin Museum. The date and dimensions of Café at Arles match. Van Gogh also painted café scenes in Arles."
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "eventSources": {
+      "flv-paris-morozov": "https://presse.fondationlouisvuitton.fr/download/?n=4fa811ca819a31ba5ee459db82f61617-pdf&picid=19425#page=40"
+    }
   },
   {
     "id": "ru-derain-drying-sails",
@@ -4471,21 +4490,23 @@ const OV_COLLECTION=[
       "extraUrl": "https://presse.fondationlouisvuitton.fr/download/?n=4fa811ca819a31ba5ee459db82f61617-pdf&picid=19425#page=43"
     },
     "show": {
-      "venueId": "paris-fondation-louis-vuitton",
-      "from": "2021-09-22",
-      "to": "2022-04-03",
-      "url": "https://www.fondationlouisvuitton.fr/en/events/icones-de-lart-moderne-la-collection-morozov",
-      "title": "The Morozov Collection. Icons of Modern Art",
-      "venue": "Fondation Louis Vuitton",
-      "city": "Paris",
-      "extraUrl": "https://presse.fondationlouisvuitton.fr/download/?n=4fa811ca819a31ba5ee459db82f61617-pdf&picid=19425#page=43",
-      "titleRu": "Коллекция Морозовых. Иконы современного искусства"
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 19",
+      "title": "Gallery of Modern Art · Room 19",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
     },
     "note": [
       "В досье фонда указано, что Дерен написал «Просушку парусов» в Коллиуре. В подписи на странице 43 названы ГМИИ, 1905 год и размер 82 × 101 см.",
       "The foundation locates Drying the Sails in Collioure. The caption on page 43 names the Pushkin Museum, the year 1905 and the dimensions of 82 × 101 cm."
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "eventSources": {
+      "flv-paris-morozov": "https://presse.fondationlouisvuitton.fr/download/?n=4fa811ca819a31ba5ee459db82f61617-pdf&picid=19425#page=43"
+    }
   },
   {
     "id": "ru-matisse-dance",
@@ -7205,7 +7226,17 @@ const OV_COLLECTION=[
         "Gift of Margarita Morozova in 1910, from the Mikhail and Margarita Morozov collection."
       ]
     },
-    "show": null,
+    "show": {
+      "venueId": "paris-fondation-louis-vuitton",
+      "from": "2021-09-22",
+      "to": "2022-04-03",
+      "url": "https://www.fondationlouisvuitton.fr/en/events/icones-de-lart-moderne-la-collection-morozov",
+      "city": "Paris",
+      "title": "The Morozov Collection. Icons of Modern Art",
+      "titleRu": "Коллекция Морозовых. Иконы современного искусства",
+      "venue": "Fondation Louis Vuitton",
+      "extraUrl": "https://presse.fondationlouisvuitton.fr/download/?n=4fa811ca819a31ba5ee459db82f61617-pdf&picid=19425#page=38"
+    },
     "note": [
       "В 1888 году Коровин работал на даче Поленовых в Жуковке. Картина попала в галерею спустя 22 года с даром Маргариты Морозовой.",
       "Korovin worked at the Polenov family’s dacha in Zhukovka in 1888. The painting entered the gallery 22 years later as a gift from Margarita Morozova."
@@ -9787,7 +9818,17 @@ const OV_COLLECTION=[
         "The design came from Zh. L. Rumanova’s collection in Petrograd in 1920."
       ]
     },
-    "show": null,
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Nicholas Roerich. In Search of Shambhala",
+      "titleRu": "Николай Рерих. В поисках Шамбалы",
+      "url": "https://rusmuseum.ru/exhibitions/archive/nikolay-rerikh-v-poiskakh-shambaly/",
+      "from": "2020-11-12",
+      "to": "2021-05-10",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-1979/index.php"
+    },
     "note": [
       "У двух работ Рериха совпадают название, год и размеры. Только карточка Ж-1979 прямо называет эскиз первого действия «Весны священной» Стравинского для Русского сезона 1913 года.",
       "Two works by Roerich share a title, date and dimensions. Of the two entries, only Ж-1979 explicitly identifies a design for Act I of Stravinsky’s The Rite of Spring for the 1913 Russian season."
@@ -9816,7 +9857,17 @@ const OV_COLLECTION=[
         "Formerly in V. N. Argutinsky-Dolgorukov’s collection in Petrograd. The catalogue gives 1919 as a tentative accession year."
       ]
     },
-    "show": null,
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Nicholas Roerich. In Search of Shambhala",
+      "titleRu": "Николай Рерих. В поисках Шамбалы",
+      "url": "https://rusmuseum.ru/exhibitions/archive/nikolay-rerikh-v-poiskakh-shambaly/",
+      "from": "2020-11-12",
+      "to": "2021-05-10",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-1983/index.php"
+    },
     "note": [
       "Музей датирует эскиз к «Половецким пляскам» из «Князя Игоря» 1909 годом. Полная постановка оперы в Лондоне состоялась пять лет спустя.",
       "The museum dates this design for the Polovtsian Dances from Prince Igor to 1909. The complete opera was staged in London five years later."
@@ -9881,7 +9932,17 @@ const OV_COLLECTION=[
         "The panel came from the Chekhov Library in Leningrad in 1964."
       ]
     },
-    "show": null,
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Nicholas Roerich. In Search of Shambhala",
+      "titleRu": "Николай Рерих. В поисках Шамбалы",
+      "url": "https://rusmuseum.ru/exhibitions/archive/nikolay-rerikh-v-poiskakh-shambaly/",
+      "from": "2020-11-12",
+      "to": "2021-05-10",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh_7956/index.php"
+    },
     "note": [
       "В «Богатырском фризе» два панно отличаются по ширине всего на сантиметр. «Вольга Святославович» шире «Микулы Селяниновича».",
       "Two panels in the Frieze of Heroes differ by just one centimetre in width. Volga Svyatoslavich is wider than Mikula Selyaninovich."
@@ -9910,7 +9971,17 @@ const OV_COLLECTION=[
         "The Chekhov Library in Leningrad transferred the panel in 1964."
       ]
     },
-    "show": null,
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Nicholas Roerich. In Search of Shambhala",
+      "titleRu": "Николай Рерих. В поисках Шамбалы",
+      "url": "https://rusmuseum.ru/exhibitions/archive/nikolay-rerikh-v-poiskakh-shambaly/",
+      "from": "2020-11-12",
+      "to": "2021-05-10",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh_7957/index.php"
+    },
     "note": [
       "Соседние номера Ж-7956 и Ж-7957 относятся к разным героям. У «Микулы» ширина 494 см при той же высоте, что у «Вольги».",
       "The consecutive numbers Ж-7956 and Ж-7957 identify different heroes. Mikula is 494 cm wide and the same height as Volga."
@@ -9939,7 +10010,17 @@ const OV_COLLECTION=[
         "The panel came from the Chekhov Library in Leningrad in 1964."
       ]
     },
-    "show": null,
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Nicholas Roerich. In Search of Shambhala",
+      "titleRu": "Николай Рерих. В поисках Шамбалы",
+      "url": "https://rusmuseum.ru/exhibitions/archive/nikolay-rerikh-v-poiskakh-shambaly/",
+      "from": "2020-11-12",
+      "to": "2021-05-10",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh_7954/index.php"
+    },
     "note": [
       "В каталоге панно входит в «Богатырский фриз». Высота 202 см отличает его от «Садко» высотой 203 см.",
       "The museum lists this panel in the Frieze of Heroes. At 202 cm, it is one centimetre shorter than Sadko."
@@ -10004,7 +10085,17 @@ const OV_COLLECTION=[
         "The work came from A. A. Korovin’s collection in Petrograd in 1920."
       ]
     },
-    "show": null,
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Nicholas Roerich. In Search of Shambhala",
+      "titleRu": "Николай Рерих. В поисках Шамбалы",
+      "url": "https://rusmuseum.ru/exhibitions/archive/nikolay-rerikh-v-poiskakh-shambaly/",
+      "from": "2020-11-12",
+      "to": "2021-05-10",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-1964/index.php"
+    },
     "note": [
       "Название близко к «Заморским гостям». Здесь Рерих писал маслом на холсте, а в работе 1902 года выбрал картон.",
       "The title resembles Guests from Overseas. Roerich painted this work on canvas and the 1902 composition on cardboard."
@@ -10033,7 +10124,17 @@ const OV_COLLECTION=[
         "The painting came from the State Museum Fund in Moscow in 1927."
       ]
     },
-    "show": null,
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Nicholas Roerich. In Search of Shambhala",
+      "titleRu": "Николай Рерих. В поисках Шамбалы",
+      "url": "https://rusmuseum.ru/exhibitions/archive/nikolay-rerikh-v-poiskakh-shambaly/",
+      "from": "2020-11-12",
+      "to": "2021-05-10",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh_1974/index.php"
+    },
     "note": [
       "Пейзаж на картоне имеет ширину ровно метр. В каталоге «Иноземные гости» 1901 года значительно меньше и написаны на холсте.",
       "This painting on cardboard measures exactly one metre across. The 1901 Foreign Guests is considerably smaller and is painted on canvas."
@@ -10164,7 +10265,17 @@ const OV_COLLECTION=[
         "The work was purchased from L. P. Gritsenko in Petrograd in 1919."
       ]
     },
-    "show": null,
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "Alexandre Benois. The 150th Anniversary of His Birth",
+      "titleRu": "Александр Бенуа. К 150-летию со дня рождения",
+      "url": "https://rusmuseum.ru/exhibitions/archive/aleksandr-benua-k-150-letiyu-so-dnya-rozhdeniya-/",
+      "from": "2020-12-09",
+      "to": "2021-05-31",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/a_benua/items/zh_2094/index.php"
+    },
     "note": [
       "В аннотации музея Версаль безлюден. Зимний вид написан маслом на холсте, а у «Итальянской комедии» с её открытой сценой — бумага на холсте.",
       "The museum describes a deserted Versailles. The winter view is painted directly on canvas, while Italian Comedy with its outdoor stage uses paper mounted on canvas."
@@ -10365,12 +10476,22 @@ const OV_COLLECTION=[
       "inventory": "Ж-1833",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/vrubel_m._a._dama_v_lilovom_portret_n._i._zabeli-vrubel._19041905._zh-1833/index.php",
       "provenance": [
-        "Русский музей, инв. Ж-1833. В карточке нет даты поступления.",
-        "State Russian Museum, inv. Ж-1833. The record gives no accession date."
+        "В 1920 году портрет поступил из собрания А. А. Коровина в Петрограде. Ранее он принадлежал Н. И. Забеле-Врубель.",
+        "The portrait came from A. A. Korovin’s Petrograd collection in 1920. It previously belonged to Nadezhda Zabela-Vrubel."
       ],
       "extraUrl": "https://rusmuseum.ru/exhibitions/archive/mikhail-vrubel-k-165-letiyu-so-dnya-rozhdeniya/"
     },
-    "show": null,
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Mikhail Vrubel. The 165th Anniversary of His Birth",
+      "titleRu": "Михаил Врубель. К 165-летию со дня рождения",
+      "url": "https://rusmuseum.ru/exhibitions/archive/mikhail-vrubel-k-165-letiyu-so-dnya-rozhdeniya/",
+      "from": "2022-06-03",
+      "to": "2022-11-14",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/vrubel/items/zh-1833/index.php"
+    },
     "note": [
       "Модель — певица Надежда Забела-Врубель. В её портрете на фоне берёзок из архива выставки 2022 года использована бумага, здесь — холст.",
       "The sitter is the singer Nadezhda Zabela-Vrubel. Her portrait against birch trees in the 2022 exhibition archive is on paper, while this one is on canvas."
@@ -10497,8 +10618,8 @@ const OV_COLLECTION=[
     "titleRu": "Карусель",
     "year": "1908",
     "medium": [
-      "Холст, масло",
-      "oil on canvas"
+      "Холст, темпера, клеевая краска (по данным реставраторов)",
+      "Tempera and glue paint on canvas (conservation record)"
     ],
     "size": "146 × 193.5 cm",
     "collection": {
@@ -10506,14 +10627,24 @@ const OV_COLLECTION=[
       "inventory": "Ж-2177",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/sapunov_nn_karusel_1908_zh-2177/index.php",
       "provenance": [
-        "В 1920 году холст поступил из собрания А. А. Коровина.",
-        "The canvas came from A. A. Korovin’s collection in 1920."
+        "Музей называет 1920 год и собрание Коровина. Инициалы владельца в каталоге и на выставке различаются.",
+        "The museum identifies the Korovin collection and the year 1920. The owner’s initials differ in the catalogue and on the exhibition label."
       ]
     },
-    "show": null,
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Preserving History. A Century of Conservation at the Russian Museum",
+      "titleRu": "Сохраняя историю. Реставрационным мастерским Русского музея 100 лет",
+      "url": "https://rusmuseum.ru/exhibitions/archive/sokhranyaya-istoriyu-restavratsionnym-masterskim-russkogo-muzeya-100-let/",
+      "from": "2022-04-21",
+      "to": "2022-09-12",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/sohranyaya_istoriyu/items/zh_2177/index.php"
+    },
     "note": [
-      "В музейной карточке названы жёлтые лошадки и всадник, размахивающий платком. Найдите обе детали в репродукции.",
-      "The museum mentions yellow horses and a rider waving a handkerchief. Look for both in the reproduction."
+      "В каталоге указано масло, в материалах реставрации — темпера и клеевая краска. Совпадают номер Ж-2177 и размер 146 × 193,5 см.",
+      "The catalogue lists oil. Conservators identify tempera and glue paint. Both records give Ж-2177 and 146 × 193.5 cm."
     ],
     "checked": "2026-12-15"
   },
@@ -10827,7 +10958,16 @@ const OV_COLLECTION=[
         "The portrait came from N. P. Albrecht in 1907."
       ]
     },
-    "show": null,
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "“Master of Painting…” The 325th Anniversary of Ivan Vishnyakov’s Birth",
+      "titleRu": "«Живописных дел мастер…» К 325-летию со дня рождения Ивана Яковлевича Вишнякова",
+      "url": "https://rusmuseum.ru/exhibitions/archive/zhivopisnykh-del-master-k-325-letiyu-so-dnya-rozhdeniya-ivana-yakovlevicha-vishnyakova/",
+      "from": "2024-04-26",
+      "to": "2024-07-01"
+    },
     "note": [
       "У детских портретов семьи Фермор соседние номера. У портрета девочки высота 138 см и предположительная дата на рубеже 1749 и 1750 годов.",
       "The Fermor children’s portraits have consecutive inventory numbers. The girl’s portrait is 138 cm high and tentatively dated to 1749 or 1750."
@@ -10856,7 +10996,16 @@ const OV_COLLECTION=[
         "The portrait came from N. P. Albrecht in 1907."
       ]
     },
-    "show": null,
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "“Master of Painting…” The 325th Anniversary of Ivan Vishnyakov’s Birth",
+      "titleRu": "«Живописных дел мастер…» К 325-летию со дня рождения Ивана Яковлевича Вишнякова",
+      "url": "https://rusmuseum.ru/exhibitions/archive/zhivopisnykh-del-master-k-325-letiyu-so-dnya-rozhdeniya-ivana-yakovlevicha-vishnyakova/",
+      "from": "2024-04-26",
+      "to": "2024-07-01"
+    },
     "note": [
       "Вишняков писал декорации для придворного театра. Среди сохранившихся его работ — портреты детей Фермор. Этот холст на три сантиметра ниже портрета сестры.",
       "Vishnyakov painted scenery for the court theatre. His surviving works include the Fermor children’s portraits. This canvas is three centimetres shorter than the portrait of the sitter’s sister."
@@ -10971,7 +11120,17 @@ const OV_COLLECTION=[
         "The portrait came from the Museum of the Academy of Arts in 1923."
       ]
     },
-    "show": null,
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "Catherine the Great at Home and Abroad",
+      "titleRu": "Екатерина Великая в стране и мире",
+      "url": "https://rusmuseum.ru/exhibitions/archive/catherine-the-great-in-the-country-and-the-world/",
+      "from": "2018-02-15",
+      "to": "2018-05-28",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/ekaterina_velikaya/items/levickiy_d.g._portret_ekaterini_ii._1782._zh-41/index.php"
+    },
     "note": [
       "Сравните с портретом Екатерины работы Рокотова 1779 года. Полотно Левицкого ровно вдвое выше.",
       "Compare this painting with Rokotov’s portrait of Catherine from 1779. Levitsky’s canvas is exactly twice as tall."
@@ -11000,7 +11159,17 @@ const OV_COLLECTION=[
         "The portrait came from A. I. Zimmermann in 1906."
       ]
     },
-    "show": null,
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "Catherine the Great at Home and Abroad",
+      "titleRu": "Екатерина Великая в стране и мире",
+      "url": "https://rusmuseum.ru/exhibitions/archive/catherine-the-great-in-the-country-and-the-world/",
+      "from": "2018-02-15",
+      "to": "2018-05-28",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/ekaterina_velikaya/items/rokotov_f.s._portret_ekaterini_ii._1779._zh-4949/index.php"
+    },
     "note": [
       "В Русском музее есть и портрет Екатерины работы Левицкого. Эта картина написана тремя годами раньше и имеет номер Ж-4949.",
       "The Russian Museum also holds a portrait of Catherine by Levitsky. This one predates it by three years and carries number Ж-4949."
@@ -11372,7 +11541,17 @@ const OV_COLLECTION=[
         "The portrait came from the Kuindzhi Society in Leningrad in 1930."
       ]
     },
-    "show": null,
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_ie__portret_hudozhnika_arhipa_ivanovicha_kuindzhi_18421910_1877_zh_4076/index.php"
+    },
     "note": [
       "Куинджи здесь позирует Репину. Годы в скобках относятся к модели, а портрет написан в 1877 году.",
       "Kuindzhi sat for Repin. The years in parentheses refer to the sitter’s life, while the portrait dates to 1877."
@@ -11574,7 +11753,17 @@ const OV_COLLECTION=[
         "From the Museum of Artistic Culture. The painting arrived via the State Institute of Artistic Culture in 1926."
       ]
     },
-    "show": null,
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Dreams of Universal Flowering",
+      "titleRu": "Мечты о мировом расцвете",
+      "url": "https://rusmuseum.ru/exhibitions/archive/the-dream-of-world-prosperity/",
+      "from": "2017-09-14",
+      "to": "2017-11-20",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/mechty/items/malevich_ks_krasniy_kvadrat_1915_zhb_1643/index.php"
+    },
     "note": [
       "У «Красного квадрата» есть второе название о крестьянке. Его сторона составляет ровно половину стороны «Чёрного квадрата» из Русского музея.",
       "The subtitle refers to a peasant woman. Each side of Red Square is exactly half as long as a side of the Russian Museum’s Black Square."
@@ -11863,7 +12052,17 @@ const OV_COLLECTION=[
         "The portrait was bought from the artist’s widow, Yu. E. Kustodieva, in Leningrad in 1938."
       ]
     },
-    "show": null,
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Military Life in Russian Art from the 16th to the 20th Century",
+      "titleRu": "Картины военной жизни в отечественном искусстве XVI–XX веков",
+      "url": "https://rusmuseum.ru/exhibitions/archive/kartiny-voennoy-zhizni/",
+      "from": "2022-10-20",
+      "to": "2023-05-09",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/kart_voen_zhizni/items/zh-1882/index.php"
+    },
     "note": [
       "Николая Милиоти писал и Сапунов. Между двумя портретами восемь лет, и только у Кустодиева в графе техники стоит масло.",
       "Sapunov also painted Nikolai Milioti. The portraits are eight years apart. Only Kustodiev’s entry lists oil."
@@ -11892,7 +12091,17 @@ const OV_COLLECTION=[
         "Ya. I. Savich donated the work in Petrograd in 1917."
       ]
     },
-    "show": null,
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Dreams of Universal Flowering",
+      "titleRu": "Мечты о мировом расцвете",
+      "url": "https://rusmuseum.ru/exhibitions/archive/the-dream-of-world-prosperity/",
+      "from": "2017-09-14",
+      "to": "2017-11-20",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/mechty/items/kustodiev_bm_balagani_1917_zh4357/index.php"
+    },
     "note": [
       "Дата создания совпадает с годом дара. В каталоге эта зимняя сцена на городской площади имеет номер Ж-4357.",
       "The work was donated the same year it was painted. The catalogue lists the winter scene in a city square under Ж-4357."
@@ -19074,6 +19283,2273 @@ const OV_COLLECTION=[
     ],
     "show": null,
     "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-shibanov-catherine-travel",
+    "artist": "Mikhail Shibanov",
+    "artistRu": "Михаил Шибанов",
+    "title": "Catherine II in Travelling Dress",
+    "titleRu": "Портрет Екатерины II в дорожном костюме",
+    "year": "1787",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "70.5 × 56 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4963",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/shibanov_m._portret_ekaterini_ii_v_dorozhnom_kostyume._1787._zh-4963/index.php",
+      "provenance": [
+        "В 1924 году портрет поступил из Государственного музейного фонда. Ранее он находился в Романовской галерее Зимнего дворца.",
+        "The portrait entered from the State Museum Fund in 1924. It was previously in the Romanov Gallery at the Winter Palace."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "Catherine the Great at Home and Abroad",
+      "titleRu": "Екатерина Великая в стране и мире",
+      "url": "https://rusmuseum.ru/exhibitions/archive/catherine-the-great-in-the-country-and-the-world/",
+      "from": "2018-02-15",
+      "to": "2018-05-28",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/ekaterina_velikaya/items/shibanov_m._portret_ekaterini_ii_v_dorozhnom_kostyume._1787._zh-4963/index.php"
+    },
+    "note": [
+      "В пятом зале сравните дорожный костюм императрицы с нарядом на портрете Эриксена. Высота двух холстов различается всего на полтора сантиметра.",
+      "In room five, compare Catherine’s travelling dress with her attire in Eriksen’s portrait. The canvases differ in height by just 1.5 cm."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-eriksen-catherine-mirror",
+    "artist": "Vigilius Eriksen",
+    "artistRu": "Вигилиус Эриксен",
+    "title": "Catherine II Before a Mirror",
+    "titleRu": "Портрет Екатерины II перед зеркалом",
+    "year": "1779",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "72 × 55 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-5380",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/eriksen_v._portret_ekaterini_ii_pered_zerkalom._1779._zh-5380/index.php",
+      "provenance": [
+        "В 1926 году поступила из Эрмитажа. Ранее находилась в Романовской галерее Зимнего дворца.",
+        "Transferred from the Hermitage in 1926, previously in the Romanov Gallery at the Winter Palace."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "Catherine the Great at Home and Abroad",
+      "titleRu": "Екатерина Великая в стране и мире",
+      "url": "https://rusmuseum.ru/exhibitions/archive/catherine-the-great-in-the-country-and-the-world/",
+      "from": "2018-02-15",
+      "to": "2018-05-28",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/ekaterina_velikaya/items/eriksen_v._portret_ekaterini_ii_pered_zerkalom._1779._zh-5380/index.php"
+    },
+    "note": [
+      "В Русском музее хранится уменьшенное повторение 1779 года. Дата 1762 в подписи относится к образцу из Эрмитажа.",
+      "The Russian Museum holds a smaller repeat from 1779. The date 1762 on the label refers to the earlier painting in the Hermitage."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-shchukin-paul",
+    "artist": "Stepan Shchukin",
+    "artistRu": "Степан Щукин",
+    "title": "Portrait of Emperor Paul I",
+    "titleRu": "Портрет императора Павла I",
+    "year": "1799",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "74 × 54 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-5424",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/schukin_s._s._portret_imperatora_pavla_i._1799._zh-5424/index.php",
+      "provenance": [
+        "В 1920 году поступил из собрания М. П. Гренстранда в Петрограде.",
+        "From M. P. Grenstrand’s Petrograd collection in 1920."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Preserving History. A Century of Conservation at the Russian Museum",
+      "titleRu": "Сохраняя историю. Реставрационным мастерским Русского музея 100 лет",
+      "url": "https://rusmuseum.ru/exhibitions/archive/sokhranyaya-istoriyu-restavratsionnym-masterskim-russkogo-muzeya-100-let/",
+      "from": "2022-04-21",
+      "to": "2022-09-12",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/sohranyaya_istoriyu/items/zh-5424/index.php"
+    },
+    "note": [
+      "В описи портрет датирован 1799 годом. Другая дата на выставочной этикетке, 2014 год, относится к работе реставратора О. Ю. Клёновой.",
+      "The inventory dates the portrait to 1799. The second date on the label, 2014, records treatment by conservator O. Yu. Klyonova."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-tropinin-morkov",
+    "artist": "Vasily Tropinin",
+    "artistRu": "Василий Тропинин",
+    "title": "The Guitarist. Portrait of the Virtuoso Guitarist Vladimir Morkov",
+    "titleRu": "Гитарист. Портрет гитариста-виртуоза В. И. Моркова",
+    "year": "1839",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "86.5 × 69 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-5230",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/tropinin_v._a._gitarist._1839._zh-5230/index.php",
+      "provenance": [
+        "В 1897 году портрет поступил из Александровского дворца в Царском Селе.",
+        "Transferred from the Alexander Palace in Tsarskoye Selo in 1897."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Preserving History. A Century of Conservation at the Russian Museum",
+      "titleRu": "Сохраняя историю. Реставрационным мастерским Русского музея 100 лет",
+      "url": "https://rusmuseum.ru/exhibitions/archive/sokhranyaya-istoriyu-restavratsionnym-masterskim-russkogo-muzeya-100-let/",
+      "from": "2022-04-21",
+      "to": "2022-09-12",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/sohranyaya_istoriyu/items/zh-5230/index.php"
+    },
+    "note": [
+      "В первом зале название сократили до «Гитариста». Установить имя музыканта помогает полная подпись к холсту Ж-5230.",
+      "The label in room one shortens the title to The Guitarist. The full entry for Ж-5230 gives the musician’s name."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-surikov-gardener",
+    "artist": "Vasily Surikov",
+    "artistRu": "Василий Суриков",
+    "title": "The Old Gardener",
+    "titleRu": "Старик-огородник",
+    "year": "1882",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "140.9 × 97.3 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4252",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/surikov_vi_starik_ogorodnik_1882_zh_4252/index.php",
+      "provenance": [
+        "В 1941 году поступил в музей. До 1917 года картина принадлежала И. Н. Терещенко в Киеве.",
+        "Entered the museum in 1941. Before 1917 the painting belonged to I. N. Tereshchenko in Kyiv."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Preserving History. A Century of Conservation at the Russian Museum",
+      "titleRu": "Сохраняя историю. Реставрационным мастерским Русского музея 100 лет",
+      "url": "https://rusmuseum.ru/exhibitions/archive/sokhranyaya-istoriyu-restavratsionnym-masterskim-russkogo-muzeya-100-let/",
+      "from": "2022-04-21",
+      "to": "2022-09-12",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/sohranyaya_istoriyu/items/zh_4252/index.php"
+    },
+    "note": [
+      "Сопоставьте год создания полотна с записью О. Ю. Клёновой. Между созданием и реставрацией в 2016 году прошло 134 года.",
+      "Compare the painting’s date with O. Yu. Klyonova’s record. Conservation in 2016 came 134 years after the work was made."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-repin-shishkin",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Portrait of Ivan Shishkin",
+    "titleRu": "Портрет Ивана Шишкина",
+    "year": "1876",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "112 × 91.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4052",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_ivana_shishkina._1876._zh-4052/index.php",
+      "provenance": [
+        "В 1925 году портрет передал Ленинградский отдел Главнауки.",
+        "Transferred by the Leningrad branch of Glavnauka in 1925."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_ivana_shishkina._1876._zh-4052/index.php"
+    },
+    "note": [
+      "В первом зале у Репина две модели-пейзажиста. Портрет Шишкина на 29,1 см ниже портрета Куинджи.",
+      "Two landscape painters sit for Repin in room one. Shishkin’s portrait is 29.1 cm shorter than Kuindzhi’s."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-repin-hauler-study",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Barge Hauler",
+    "titleRu": "Бурлак",
+    "year": "1870",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "38.5 × 31 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4055",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._burlak._1870._zh-4055/index.php",
+      "provenance": [
+        "Поступил в 1920 году из собрания А. А. Коровина в Петрограде.",
+        "From A. A. Korovin’s Petrograd collection in 1920."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._burlak._1870._zh-4055/index.php"
+    },
+    "note": [
+      "Название дано в единственном числе. «Бурлак» 1870 года — небольшой этюд для многофигурной картины «Бурлаки на Волге».",
+      "The title is singular. The small 1870 study of a single hauler was made for the group composition Barge Haulers on the Volga."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-repin-pushkin-study",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Alexander Pushkin at the Lyceum Ceremony on 8 January 1815",
+    "titleRu": "Александр Пушкин на акте в лицее 8 января 1815 года",
+    "year": "1910",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "43 × 60.7 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-2776",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._aleksandr_pushkin_na_akte_v_licee_8_yanvarya_1815_goda._1910._zh-2776/index.php",
+      "provenance": [
+        "В 1918 году поступил из собрания Н. Д. Ермакова в Петрограде.",
+        "From N. D. Ermakov’s Petrograd collection in 1918."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._aleksandr_pushkin_na_akte_v_licee_8_yanvarya_1815_goda._1910._zh-2776/index.php"
+    },
+    "note": [
+      "Дата в заглавии относится к выступлению Пушкина. Репин написал эскиз в 1910 году, а большую картину музей указывает в Пражском Граде.",
+      "The date in the title refers to Pushkin’s recital. Repin made this sketch in 1910. The museum locates the full painting at Prague Castle."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-repin-tolstoy-barefoot",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Leo Tolstoy Barefoot",
+    "titleRu": "Лев Толстой босой",
+    "year": "1901",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "207 × 73 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4010",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._lev_tolstoy_bosoy._1901._zh-4010/index.php",
+      "provenance": [
+        "Портрет поступил от Репина в Петербурге в 1901 году.",
+        "Received from Repin in St Petersburg in 1901."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/zh_4010/index.php"
+    },
+    "note": [
+      "Музей группирует портрет с материалами о дружбе писателя и художника. Проверьте формат холста — его высота почти втрое больше ширины.",
+      "The portrait appears in a section on the friendship between writer and painter. Check the canvas format. It is nearly three times as tall as it is wide."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-repin-glazunov",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Portrait of Alexander Glazunov",
+    "titleRu": "Портрет Александра Глазунова",
+    "year": "1887",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "119 × 90.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4014",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_a._k._glazunova._1887._zh-4014/index.php",
+      "provenance": [
+        "В 1904 году поступил по завещанию М. П. Беляева в Петербурге.",
+        "Entered in 1904 through M. P. Belyayev’s bequest in St Petersburg."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_a._k._glazunova._1887._zh-4014/index.php"
+    },
+    "note": [
+      "Портреты Глазунова и Рубинштейна в музыкальном разделе датированы одним годом. У Глазунова высота холста на девять сантиметров больше.",
+      "The portraits of Glazunov and Rubinstein in the music section share a date. The Glazunov canvas is nine centimetres taller."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-repin-rubinstein",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Portrait of Anton Rubinstein",
+    "titleRu": "Портрет А. Г. Рубинштейна",
+    "year": "1887",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "110 × 85 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4074",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_a._g._rubinshteyna._1887._zh-4074/index.php",
+      "provenance": [
+        "В 1918 году поступил из собрания Н. Д. Ермакова в Петрограде.",
+        "From N. D. Ermakov’s Petrograd collection in 1918."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_a._g._rubinshteyna._1887._zh-4074/index.php"
+    },
+    "note": [
+      "На выставке художник и музыкант встречаются в разделе о композиторах, исполнителях и писателях. Инициалы А. Г. в подписи относятся к Антону Григорьевичу.",
+      "The portrait appears in the section on composers, performers and writers. The initials A. G. identify Anton Grigoryevich."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-repin-borodin",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Portrait of the Composer and Chemist Alexander Borodin",
+    "titleRu": "Портрет композитора и ученого-химика А. П. Бородина",
+    "year": "1888",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "209 × 138.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4011",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_kompozitora_i_uchenogo-himika_a._p._borodina._1888._zh-4011/index.php",
+      "provenance": [
+        "В 1903 году поступил по завещанию М. П. Беляева в Петербурге.",
+        "Entered in 1903 through M. P. Belyayev’s bequest in St Petersburg."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_kompozitora_i_uchenogo-himika_a._p._borodina._1888._zh-4011/index.php"
+    },
+    "note": [
+      "Сверьте годы жизни Бородина с годом создания портрета. Композитор умер в 1887 году, Репин написал этот холст в 1888-м.",
+      "Compare Borodin’s dates with the painting’s date. The composer died in 1887 and Repin painted this canvas in 1888."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-roerich-idols-study",
+    "artist": "Nicholas Roerich",
+    "artistRu": "Николай Рерих",
+    "title": "Idols",
+    "titleRu": "Идолы",
+    "year": "1901",
+    "medium": [
+      "Картон, гуашь",
+      "gouache on cardboard"
+    ],
+    "size": "49 × 56 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-1961",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n._k._idoli._eskiz._1901._zh-1961/index.php",
+      "provenance": [
+        "В 1910 году княгиня М. К. Тенишева подарила эскиз музею.",
+        "Princess M. K. Tenisheva gave the sketch to the museum in 1910."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Nicholas Roerich. In Search of Shambhala",
+      "titleRu": "Николай Рерих. В поисках Шамбалы",
+      "url": "https://rusmuseum.ru/exhibitions/archive/nikolay-rerikh-v-poiskakh-shambaly/",
+      "from": "2020-11-12",
+      "to": "2021-05-10",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-1961/index.php"
+    },
+    "note": [
+      "Слово «эскиз» на этикетке уточняет, какой вариант «Идолов» находился в первом зале. Основа — картон шириной 56 см.",
+      "The word “sketch” on the label identifies the version of Idols in room one. Its support is cardboard, 56 cm wide."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-vrubel-morning",
+    "artist": "Mikhail Vrubel",
+    "artistRu": "Михаил Врубель",
+    "title": "Morning",
+    "titleRu": "Утро",
+    "year": "1897",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "261 × 447 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-1834",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_1834/index.php",
+      "provenance": [
+        "В 1918 году поступило из собрания В. Г. Винтерфельда в Петрограде. Ранее полотно принадлежало княгине М. К. Тенишевой.",
+        "From V. G. Winterfeld’s Petrograd collection in 1918. The canvas previously belonged to Princess M. K. Tenisheva."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Mikhail Vrubel. The 165th Anniversary of His Birth",
+      "titleRu": "Михаил Врубель. К 165-летию со дня рождения",
+      "url": "https://rusmuseum.ru/exhibitions/archive/mikhail-vrubel-k-165-letiyu-so-dnya-rozhdeniya/",
+      "from": "2022-06-03",
+      "to": "2022-11-14",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/vrubel/items/zh_1834/index.php"
+    },
+    "note": [
+      "В первом зале выставляли панно «Утро». Сравните его с «Летящим демоном» из второго зала. Разница в ширине всего 16,5 см, в высоте — более метра.",
+      "Compare Morning in room one with The Flying Demon in room two. Their widths differ by just 16.5 cm, their heights by more than a metre."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-vrubel-flying-demon",
+    "artist": "Mikhail Vrubel",
+    "artistRu": "Михаил Врубель",
+    "title": "The Flying Demon",
+    "titleRu": "Летящий демон",
+    "year": "1899",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "138.5 × 430.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-1846",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_1846/index.php",
+      "provenance": [
+        "В 1930 году полотно передала Третьяковская галерея в Москве. Ранней владелицей была сестра художника А. А. Врубель.",
+        "Transferred by the Tretyakov Gallery in Moscow in 1930. The artist’s sister A. A. Vrubel was an earlier owner."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Mikhail Vrubel. The 165th Anniversary of His Birth",
+      "titleRu": "Михаил Врубель. К 165-летию со дня рождения",
+      "url": "https://rusmuseum.ru/exhibitions/archive/mikhail-vrubel-k-165-letiyu-so-dnya-rozhdeniya/",
+      "from": "2022-06-03",
+      "to": "2022-11-14",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/vrubel/items/zh_1846/index.php"
+    },
+    "note": [
+      "В зале о лермонтовском «Демоне» ищите вытянутый по горизонтали холст 1899 года. Его ширина превышает четыре метра.",
+      "In the room devoted to Lermontov’s Demon, look for a long horizontal canvas dated 1899. It spans more than four metres."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-ivanov-benois",
+    "artist": "Sergei Ivanov",
+    "artistRu": "Сергей Иванов",
+    "title": "Portrait of Alexandre Benois",
+    "titleRu": "Портрет А. Н. Бенуа",
+    "year": "1944",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "129 × 97 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-10561",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-10561/index.php",
+      "provenance": [
+        "В 1982 году художник подарил портрет музею. Место дара по каталогу — Париж.",
+        "The artist gave the portrait to the museum in 1982. The catalogue records the gift in Paris."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "Alexandre Benois. The 150th Anniversary of His Birth",
+      "titleRu": "Александр Бенуа. К 150-летию со дня рождения",
+      "url": "https://rusmuseum.ru/exhibitions/archive/aleksandr-benua-k-150-letiyu-so-dnya-rozhdeniya-/",
+      "from": "2020-12-09",
+      "to": "2021-05-31",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/a_benua/items/zh-10561/index.php"
+    },
+    "note": [
+      "В шестом зале выставки Бенуа художник меняет роль. Здесь он сам позирует Сергею Иванову.",
+      "In the sixth room of the Benois exhibition the artist changes roles. Here he sits for Sergei Ivanov."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-filonov-flowers",
+    "artist": "Pavel Filonov",
+    "artistRu": "Павел Филонов",
+    "title": "Flowers of Universal Flowering",
+    "titleRu": "Цветы мирового расцвета",
+    "year": "1915",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "154.5 × 117 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "ЖБ-990",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/filonov_pn_cveti_mirovogo_rascveta_1915_zhb_990/index.php",
+      "provenance": [
+        "В 1926 году поступила из Музея художественной культуры в Ленинграде.",
+        "Transferred from the Museum of Artistic Culture in Leningrad in 1926."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Dreams of Universal Flowering",
+      "titleRu": "Мечты о мировом расцвете",
+      "url": "https://rusmuseum.ru/exhibitions/archive/the-dream-of-world-prosperity/",
+      "from": "2017-09-14",
+      "to": "2017-11-20",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/mechty/items/filonov_pn_cveti_mirovogo_rascveta_1915_zhb_990/index.php"
+    },
+    "note": [
+      "Фраза «мировой расцвет» сближает название полотна и выставки. У Филонова она появляется уже в 1915 году.",
+      "The phrase “universal flowering” links the painting to the exhibition title. Filonov used it as early as 1915."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-malevich-girls-field",
+    "artist": "Kazimir Malevich",
+    "artistRu": "Казимир Малевич",
+    "title": "Girls in a Field",
+    "titleRu": "Девушки в поле",
+    "year": "1928–1929",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "106 × 125 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-9433",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/malevich_ks_devushki_v_pole_1928_1929_zh_9433/index.php",
+      "provenance": [
+        "Каталог фиксирует передачу из Министерства культуры СССР в 1977 году.",
+        "The catalogue records a transfer from the USSR Ministry of Culture in 1977."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Dreams of Universal Flowering",
+      "titleRu": "Мечты о мировом расцвете",
+      "url": "https://rusmuseum.ru/exhibitions/archive/the-dream-of-world-prosperity/",
+      "from": "2017-09-14",
+      "to": "2017-11-20",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/mechty/items/malevich_ks_devushki_v_pole_1928_1929_zh_9433/index.php"
+    },
+    "note": [
+      "Музей относит «Девушек в поле» ко второму крестьянскому циклу. В пятом зале сравните силуэты с фигурами «Текстильщиц» Дейнеки.",
+      "The museum places Girls in a Field in the second peasant cycle. In room five compare the silhouettes with the figures in Deineka’s Textile Workers."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-deineka-textile-workers",
+    "artist": "Alexander Deineka",
+    "artistRu": "Александр Дейнека",
+    "title": "Textile Workers",
+    "titleRu": "Текстильщицы",
+    "year": "1927",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "171 × 195 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "ЖБ-988",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/deyneka_aa_tekstilschici_1927__zhb_988/index.php",
+      "provenance": [
+        "Музей датирует поступление картины 1928 годом.",
+        "The museum records the painting’s accession in 1928."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Dreams of Universal Flowering",
+      "titleRu": "Мечты о мировом расцвете",
+      "url": "https://rusmuseum.ru/exhibitions/archive/the-dream-of-world-prosperity/",
+      "from": "2017-09-14",
+      "to": "2017-11-20",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/mechty/items/deyneka_aa_tekstilschici_1927__zhb_988/index.php"
+    },
+    "note": [
+      "В описании выставки есть неожиданный источник сюжета — поездка Дейнеки по заданию журнала «Безбожник».",
+      "The exhibition text traces the subject to a trip Deineka took on assignment for the magazine Bezbozhnik."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-petrov-vodkin-herring",
+    "artist": "Kuzma Petrov-Vodkin",
+    "artistRu": "Кузьма Петров-Водкин",
+    "title": "Herring",
+    "titleRu": "Селедка",
+    "year": "1918",
+    "medium": [
+      "Клеенка, масло",
+      "oil on oilcloth"
+    ],
+    "size": "58 × 88.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "ЖБ-1254",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov_vodkin_ks_seledka_1918_zhb_1254/index.php",
+      "provenance": [
+        "Музей купил натюрморт у Петрова-Водкина в 1933 году.",
+        "The museum bought the still life from Petrov-Vodkin in 1933."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Dreams of Universal Flowering",
+      "titleRu": "Мечты о мировом расцвете",
+      "url": "https://rusmuseum.ru/exhibitions/archive/the-dream-of-world-prosperity/",
+      "from": "2017-09-14",
+      "to": "2017-11-20",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/mechty/items/petrov_vodkin_ks_seledka_1918_zhb_1254/index.php"
+    },
+    "note": [
+      "Хлеб, картофель и селёдку Петров-Водкин написал на клеёнке. Сверьте основу в каталоге с этикеткой четвёртого зала.",
+      "Petrov-Vodkin painted bread, potatoes and herring on oilcloth. Check the support against the room four label."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-friedrich-giant-mountains",
+    "artist": "Caspar David Friedrich",
+    "artistRu": "Каспар Давид Фридрих",
+    "title": "The Giant Mountains (View of the Little Sturmhaube from Warmbrunn, Mountain Landscape)",
+    "titleRu": "Исполиновы горы (Вид на Малую Штурмхаубе из Вармбрунна, горный пейзаж)",
+    "year": "c. 1810",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "45 × 58 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-2199",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/79029",
+      "provenance": [
+        "Среди прежних владельцев в каталоге указана императрица Александра Фёдоровна. ГМИИ зарегистрировал картину 5 июля 1928 года.",
+        "The catalogue names Empress Alexandra Feodorovna as a former owner. The museum recorded accession on 5 July 1928."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 8",
+      "title": "Gallery of Modern Art · Room 8",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "Заглавие перечисляет и вершину, и точку обзора. В описи день поступления указан полностью, а время создания — лишь приблизительно.",
+      "The title names both the peak and the viewpoint. The museum records the precise day of acquisition but gives only an approximate date of creation."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Около 1810"
+  },
+  {
+    "id": "ru-pushkin-delacroix-shipwreck",
+    "artist": "Eugène Delacroix",
+    "artistRu": "Эжен Делакруа",
+    "title": "After the Shipwreck (The Barque of Don Juan, a Dead Body Thrown Overboard)",
+    "titleRu": "После кораблекрушения (Барка Дон Жуана – мертвое тело бросают в воду)",
+    "year": "c. 1840–1847",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "36 × 57 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-860",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/77923",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1925 году.",
+        "The Pushkin Museum records accession in 1925."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 8",
+      "title": "Gallery of Modern Art · Room 8",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "Уточнение в скобках связывает сцену с Дон Жуаном. В описи Эжен Делакруа назван и полным именем — Фердинанд Виктор Эжен.",
+      "The subtitle connects the scene with Don Juan. The inventory also gives Delacroix’s full forenames, Ferdinand Victor Eugène."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Около 1840–1847"
+  },
+  {
+    "id": "ru-pushkin-ingres-madonna",
+    "artist": "Jean-Auguste-Dominique Ingres",
+    "artistRu": "Жан Огюст Доминик Энгр",
+    "title": "The Virgin Adoring the Host",
+    "titleRu": "Мадонна перед чашей с причастием",
+    "year": "1841",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "116 × 84 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-2761",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78055",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1930 году.",
+        "The Pushkin Museum records accession in 1930."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 8",
+      "title": "Gallery of Modern Art · Room 8",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "Сверьте чашу в названии и пропорции холста. В собрании ГМИИ эта работа Энгра имеет высоту 116 см и ширину 84 см.",
+      "Check the chalice in the Russian title and the proportions of the canvas. The Pushkin Museum’s painting by Ingres stands 116 cm tall and 84 cm wide."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-corot-diana",
+    "artist": "Camille Corot",
+    "artistRu": "Камиль Коро",
+    "title": "Diana Bathing",
+    "titleRu": "Купание Дианы",
+    "year": "1873–1874",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "161 × 80 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-952",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/77992",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1925 году.",
+        "The Pushkin Museum records accession in 1925."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 9",
+      "title": "Gallery of Modern Art · Room 9",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "Среди пейзажей Коро в зале 9 этот холст выделяется вертикальным форматом. Высота чуть больше удвоенной ширины.",
+      "This upright canvas stands out among Corot’s landscapes in Room 9. Its height exceeds twice its width by a single centimetre."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-millet-brushwood",
+    "artist": "Jean-François Millet",
+    "artistRu": "Жан-Франсуа Милле",
+    "title": "The Brushwood Gatherers (The Charcoal Burners)",
+    "titleRu": "Собирательницы хвороста (угольщицы)",
+    "year": "Early 1850s",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "37 × 45 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-1019",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78011",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1925 году.",
+        "The Pushkin Museum records accession in 1925."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 9",
+      "title": "Gallery of Modern Art · Room 9",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "У работы два названия. В перечне зала «Угольщицы» указаны в скобках. Дата относится к началу десятилетия.",
+      "The room list retains the second title, The Charcoal Burners, in brackets. The museum places the painting in the early part of the decade."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Начало 1850-х"
+  },
+  {
+    "id": "ru-pushkin-courbet-sea",
+    "artist": "Gustave Courbet",
+    "artistRu": "Гюстав Курбе",
+    "title": "The Sea",
+    "titleRu": "Море",
+    "year": "1867",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "103 × 126 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-969",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/77997",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1925 году.",
+        "The Pushkin Museum records accession in 1925."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 9",
+      "title": "Gallery of Modern Art · Room 9",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "В зале 9 есть ещё одна морская сцена Курбе — «Волна». «Море» в описи имеет собственный номер Ж-969 и датировано 1867 годом.",
+      "Room 9 contains another marine painting by Courbet, The Wave. The Sea has its own number, Ж-969, and dates to 1867."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-courbet-hut",
+    "artist": "Gustave Courbet",
+    "artistRu": "Гюстав Курбе",
+    "title": "Hut in the Mountains",
+    "titleRu": "Хижина в горах",
+    "year": "c. 1874",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "33 × 49 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3542",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/77999",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1948 году.",
+        "The Pushkin Museum records accession in 1948."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 9",
+      "title": "Gallery of Modern Art · Room 9",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "Горный пейзаж Курбе шириной всего 49 см. Его и «Море» разделяют разные годы поступления в ГМИИ — 1948 и 1925.",
+      "Courbet’s mountain view is only 49 cm wide. It entered the museum in 1948, while The Sea arrived in 1925."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Около 1874"
+  },
+  {
+    "id": "ru-pushkin-bastien-lepage-rural-love",
+    "artist": "Jules Bastien-Lepage",
+    "artistRu": "Жюль Бастьен-Лепаж",
+    "title": "Rural Love",
+    "titleRu": "Деревенская любовь",
+    "year": "1882",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "194 × 180 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3482",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78059",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1948 году.",
+        "The Pushkin Museum records accession in 1948."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 9",
+      "title": "Gallery of Modern Art · Room 9",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "Сравните эту почти квадратную картину с «Купанием Дианы» в том же зале. При разнице в высоте 33 см ширина полотен отличается на метр.",
+      "Compare this nearly square canvas with Diana Bathing in the same room. They differ by 33 cm in height and exactly a metre in width."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-degas-rehearsal",
+    "artist": "Edgar Degas",
+    "artistRu": "Эдгар Дега",
+    "title": "Dancers at Rehearsal",
+    "titleRu": "Танцовщицы на репетиции",
+    "year": "1875–1877",
+    "medium": [
+      "пастель на картоне",
+      "pastel on card"
+    ],
+    "size": "50 × 63 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3276",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78121",
+      "provenance": [
+        "Прежний владелец по описи — Государственный музей нового западного искусства. В ГМИИ с 1948 года.",
+        "The inventory names the State Museum of New Western Art as the previous owner. At the Pushkin Museum since 1948."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 10",
+      "title": "Gallery of Modern Art · Room 10",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "Пастель связывает эту работу с «Голубыми танцовщицами». У репетиции основа из картона, у «Голубых танцовщиц» — из бумаги.",
+      "Both this work and Blue Dancers use pastel. The rehearsal scene is on card, while Blue Dancers is on paper."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-degas-racehorses",
+    "artist": "Edgar Degas",
+    "artistRu": "Эдгар Дега",
+    "title": "Exercising the Racehorses",
+    "titleRu": "Проездка скаковых лошадей",
+    "year": "c. 1880",
+    "medium": [
+      "пастель на бумаге",
+      "pastel on paper"
+    ],
+    "size": "36 × 86 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3275",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78122",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1948 году.",
+        "The Pushkin Museum records accession in 1948."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 10",
+      "title": "Gallery of Modern Art · Room 10",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "Обратите внимание на форму листа. Пастель с лошадьми занимает полосу больше двух высот в ширину. У репетиции балета соотношение сторон иное.",
+      "Look at the shape of the sheet. This racing scene extends across a strip more than twice as wide as it is high. The ballet rehearsal has different proportions."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Около 1880"
+  },
+  {
+    "id": "ru-pushkin-renoir-girls-black",
+    "artist": "Pierre-Auguste Renoir",
+    "artistRu": "Пьер Огюст Ренуар",
+    "title": "Girls in Black",
+    "titleRu": "Девушки в черном",
+    "year": "1880–1882",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "81.3 × 65.2 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3329",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78255",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1948 году.",
+        "The Pushkin Museum records accession in 1948."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 11",
+      "title": "Gallery of Modern Art · Room 11",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "«Девушки в чёрном» и «В саду» Ренуара почти совпадают по формату. У первого полотна обе стороны на несколько миллиметров длиннее.",
+      "Girls in Black and Renoir’s In the Garden are almost the same size. Both sides of the former are a few millimetres longer."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-renoir-moulin-galette",
+    "artist": "Pierre-Auguste Renoir",
+    "artistRu": "Пьер Огюст Ренуар",
+    "title": "In the Garden (Under the Trees of the Moulin de la Galette)",
+    "titleRu": "В саду (Под деревьями Мулен де ла Галет)",
+    "year": "1876",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "81 × 65 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3406",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78252",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1948 году.",
+        "The Pushkin Museum records accession in 1948."
+      ],
+      "extraUrl": "https://presse.fondationlouisvuitton.fr/download/?n=4fa811ca819a31ba5ee459db82f61617-pdf&picid=19425#page=38"
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 11",
+      "title": "Gallery of Modern Art · Room 11",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "У московского каталога и парижского досье выставки Морозовых разные датировки — 1876 и 1875 годы. Размер 81 × 65 см совпадает. Оставляем дату из ГМИИ.",
+      "The Moscow catalogue dates this work to 1876 and the Morozov exhibition in Paris to 1875. Both give 81 × 65 cm. The date here follows the Pushkin Museum."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-monet-etretat",
+    "artist": "Claude Monet",
+    "artistRu": "Клод Моне",
+    "title": "Cliffs at Étretat",
+    "titleRu": "Скалы в Этрета",
+    "year": "1885–1886",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "66 × 81 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3308",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78224",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1948 году.",
+        "The Pushkin Museum records accession in 1948."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 14",
+      "title": "Gallery of Modern Art · Room 14",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "У скал в Этрета и скал на острове Бель-Иль одинаковая ширина. Холст с видом Этрета выше на один сантиметр.",
+      "Monet’s cliff paintings at Étretat and Belle-Île share a width. The Étretat canvas is one centimetre taller."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-monet-belle-ile",
+    "artist": "Claude Monet",
+    "artistRu": "Клод Моне",
+    "title": "Cliffs at Belle-Île (The Pyramids of Port-Coton, Rough Sea)",
+    "titleRu": "Скалы в Бель Иль («Пирамиды Порт-Котон. Бурное море»)",
+    "year": "1886",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "65 × 81 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3310",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78225",
+      "provenance": [
+        "Из собрания Сергея Щукина. В ГМИИ с 1948 года.",
+        "Formerly in Sergei Shchukin’s collection. At the Pushkin Museum since 1948."
+      ],
+      "extraUrl": "https://pushkinmuseum.art/data/publications/2019/schukin_monet/index.php?lang=ru"
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 14",
+      "title": "Gallery of Modern Art · Room 14",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "В перечне зала указаны два вида скал Моне. Пирамиды Порт-Котон и 1886 год указывают на Бель-Иль.",
+      "The museum lists two cliff paintings by Monet under different place names. The Port-Coton rock formations and the date 1886 identify Belle-Île."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-monet-lilacs",
+    "artist": "Claude Monet",
+    "artistRu": "Клод Моне",
+    "title": "Lilacs in the Sun",
+    "titleRu": "Сирень на солнце",
+    "year": "1872–1873",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "50 × 65 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3311",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78222",
+      "provenance": [
+        "Из собрания Сергея Щукина. В ГМИИ с 1948 года.",
+        "Formerly in Sergei Shchukin’s collection. At the Pushkin Museum since 1948."
+      ],
+      "extraUrl": "https://pushkinmuseum.art/data/publications/2019/schukin_monet/index.php?lang=ru"
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 14",
+      "title": "Gallery of Modern Art · Room 14",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "У Врубеля в Третьяковке есть «Сирень» 1900 года. У работы Моне в ГМИИ заглавие длиннее, а ширина холста всего 65 см.",
+      "Vrubel’s Lilac at the Tretyakov dates to 1900. Monet’s painting at the Pushkin has a longer title and measures only 65 cm across."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-monet-gulls-thames",
+    "artist": "Claude Monet",
+    "artistRu": "Клод Моне",
+    "title": "Seagulls. The Thames in London. The Houses of Parliament",
+    "titleRu": "Чайки. Река Темза в Лондоне. Здание парламента",
+    "year": "1903–1904",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "82 × 92 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3306",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78231",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1948 году.",
+        "The Pushkin Museum records accession in 1948."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 14",
+      "title": "Gallery of Modern Art · Room 14",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "В названии перечислены птицы, река и здание. Вместе они помогают отличить московский холст от других лондонских видов Моне.",
+      "The title names the birds, river and building. Together they help identify the Moscow canvas among Monet’s views of London."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-monet-capucines",
+    "artist": "Claude Monet",
+    "artistRu": "Клод Моне",
+    "title": "Boulevard des Capucines in Paris",
+    "titleRu": "Бульвар Капуцинок в Париже",
+    "year": "1873",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "61 × 80 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3397",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78223",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1948 году.",
+        "The Pushkin Museum records accession in 1948."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-museum",
+      "from": "2022-06-28",
+      "to": "2022-10-30",
+      "url": "https://morozov.pushkinmuseum.art/",
+      "city": "Moscow",
+      "title": "Brother Ivan. The Collections of Mikhail and Ivan Morozov",
+      "titleRu": "Брат Иван. Коллекции Михаила и Ивана Морозовых",
+      "venue": "Pushkin State Museum of Fine Arts · Main Building"
+    },
+    "note": [
+      "На московской выставке Морозовых показали вид парижского бульвара кисти Моне 1873 года. Коровин написал тот же бульвар в 1911 году. Его полотно зарегистрировано в Третьяковке.",
+      "The Moscow Morozov exhibition featured Monet’s Paris boulevard of 1873. Korovin painted the same boulevard in 1911. The Tretyakov catalogue records his canvas."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-cezanne-interior",
+    "artist": "Paul Cézanne",
+    "artistRu": "Поль Сезанн",
+    "title": "Interior",
+    "titleRu": "Сцена в интерьере",
+    "year": "1869–1871",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "91 × 72 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3409",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78265",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1948 году.",
+        "The Pushkin Museum records accession in 1948."
+      ],
+      "extraUrl": "https://morozov.pushkinmuseum.art/"
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 15",
+      "title": "Gallery of Modern Art · Room 15",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "На сайте выставки «Брат Иван» приведён и второй вариант заглавия — «В комнатах». В обоих источниках датировка охватывает 1869–1871 годы.",
+      "The Brother Ivan page also gives the alternative title In the Rooms. Both records date this interior to 1869–71."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-cezanne-smoker",
+    "artist": "Paul Cézanne",
+    "artistRu": "Поль Сезанн",
+    "title": "Man Smoking a Pipe (The Smoker)",
+    "titleRu": "Мужчина, курящий трубку (Курильщик)",
+    "year": "1890–1892",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "91 × 72 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3336",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78272",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1948 году.",
+        "The Pushkin Museum records accession in 1948."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 15",
+      "title": "Gallery of Modern Art · Room 15",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "Портрет курильщика и «Сцена в интерьере» занимают одинаковые холсты 91 × 72 см. Время их создания разделяют почти два десятилетия.",
+      "The Smoker and Interior both measure 91 × 72 cm. Nearly two decades separate their dates."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-cezanne-aix",
+    "artist": "Paul Cézanne",
+    "artistRu": "Поль Сезанн",
+    "title": "Landscape at Aix (Mont Sainte-Victoire)",
+    "titleRu": "Пейзаж в Эксе (Гора Святой Виктории)",
+    "year": "c. 1906",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "60 × 73 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3339",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78278",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1948 году.",
+        "The Pushkin Museum records accession in 1948."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 15",
+      "title": "Gallery of Modern Art · Room 15",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "Гора Сент-Виктуар есть и в Эрмитаже. В московской версии первым в заглавии идёт Экс. Ширина пейзажа из ГМИИ — 73 см.",
+      "The Hermitage also holds a view of Mont Sainte-Victoire. The Moscow record names Aix first. The Pushkin Museum’s canvas is 73 cm wide."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Около 1906"
+  },
+  {
+    "id": "ru-pushkin-gauguin-matamoe",
+    "artist": "Paul Gauguin",
+    "artistRu": "Поль Гоген",
+    "title": "MATAMOE (Death). Landscape with Peacocks",
+    "titleRu": "MATAMOE («Смерть»). Пейзаж с павлинами",
+    "year": "1892",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "116.5 × 89 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3369",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78108",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1948 году.",
+        "The Pushkin Museum records accession in 1948."
+      ],
+      "extraUrl": "https://morozov.pushkinmuseum.art/"
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 17",
+      "title": "Gallery of Modern Art · Room 17",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "Найдите слово Matamoe и упоминание павлинов в двух документах. В подписи к выставке «Брат Иван» первым стоит русский перевод таитянского названия.",
+      "Find Matamoe and the reference to peacocks in both records. The Brother Ivan caption puts the Russian translation of the Tahitian title first."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-gauguin-jealous",
+    "artist": "Paul Gauguin",
+    "artistRu": "Поль Гоген",
+    "title": "AHA OE FEII? (Are You Jealous?)",
+    "titleRu": "AHA OE FEII? («А, ты ревнуешь?»)",
+    "year": "1892",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "66 × 89 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3269",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78109",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1948 году.",
+        "The Pushkin Museum records accession in 1948."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 17",
+      "title": "Gallery of Modern Art · Room 17",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "У трёх таитянских полотен Гогена в подборке общий год — 1892. Только эта работа шире, чем выше, а название заканчивается вопросом.",
+      "Three Tahitian paintings by Gauguin here date to 1892. Only this one is wider than it is tall and bears a question as its title."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-gauguin-vairaumati",
+    "artist": "Paul Gauguin",
+    "artistRu": "Поль Гоген",
+    "title": "VAIRAUMATI TEI OA (Her Name Was Vairaumati)",
+    "titleRu": "VAIRAUMATI TEI OA («Ее звали Вайраумати»)",
+    "year": "1892",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "91 × 68 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3266",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78110",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1948 году.",
+        "The Pushkin Museum records accession in 1948."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 17",
+      "title": "Gallery of Modern Art · Room 17",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "В заглавии есть имя Вайраумати. Размеры 91 × 68 см отличают эту работу от другого вертикального холста Гогена 1892 года с павлинами.",
+      "The title names Vairaumati. Its 91 × 68 cm format distinguishes it from Gauguin’s other vertical painting of 1892 here, the landscape with peacocks."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-bonnard-early-spring",
+    "artist": "Pierre Bonnard",
+    "artistRu": "Пьер Боннар",
+    "title": "Early Spring in the Country",
+    "titleRu": "Ранней весной в деревне",
+    "year": "1912",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "368.5 × 348 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3359",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78074",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1948 году.",
+        "The Pushkin Museum records accession in 1948."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-museum",
+      "from": "2022-06-28",
+      "to": "2022-10-30",
+      "url": "https://morozov.pushkinmuseum.art/",
+      "city": "Moscow",
+      "title": "Brother Ivan. The Collections of Mikhail and Ivan Morozov",
+      "titleRu": "Брат Иван. Коллекции Михаила и Ивана Морозовых",
+      "venue": "Pushkin State Museum of Fine Arts · Main Building"
+    },
+    "note": [
+      "На выставке «Брат Иван» весеннее и осеннее панно Боннара датированы 1912 годом. У весеннего ширина на сантиметр меньше.",
+      "The Brother Ivan exhibition dates Bonnard’s spring and autumn panels to 1912. The spring panel is one centimetre narrower."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-bonnard-autumn",
+    "artist": "Pierre Bonnard",
+    "artistRu": "Пьер Боннар",
+    "title": "Autumn. Gathering Fruit",
+    "titleRu": "Осенью. Сбор фруктов",
+    "year": "1912",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "368.8 × 349 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3360",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78075",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1948 году.",
+        "The Pushkin Museum records accession in 1948."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-museum",
+      "from": "2022-06-28",
+      "to": "2022-10-30",
+      "url": "https://morozov.pushkinmuseum.art/",
+      "city": "Moscow",
+      "title": "Brother Ivan. The Collections of Mikhail and Ivan Morozov",
+      "titleRu": "Брат Иван. Коллекции Михаила и Ивана Морозовых",
+      "venue": "Pushkin State Museum of Fine Arts · Main Building"
+    },
+    "note": [
+      "Сверьте соседние номера Ж-3359 и Ж-3360. За первым закреплена весна, за вторым — осенний сбор фруктов. Разница в высоте панно всего 3 мм.",
+      "Compare consecutive numbers Ж-3359 and Ж-3360. The first marks spring, the second the autumn fruit harvest. The panels differ by just 3 mm in height."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-bonnard-normandy",
+    "artist": "Pierre Bonnard",
+    "artistRu": "Пьер Боннар",
+    "title": "Summer in Normandy",
+    "titleRu": "Лето в Нормандии",
+    "year": "c. 1912",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "114 × 128 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3356",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78072",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1948 году.",
+        "The Pushkin Museum records accession in 1948."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 18",
+      "title": "Gallery of Modern Art · Room 18",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "В перечне зала две работы со словом «Лето». Нормандский пейзаж шириной 128 см почти вдвое уже полотна с танцем.",
+      "Two entries in this room include Summer in their titles. The Normandy scene is 128 cm wide, about half the width of the dancing scene."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Около 1912"
+  },
+  {
+    "id": "ru-pushkin-bonnard-summer-dance",
+    "artist": "Pierre Bonnard",
+    "artistRu": "Пьер Боннар",
+    "title": "Summer (Dance)",
+    "titleRu": "Лето (танец)",
+    "year": "c. 1912",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "202 × 254 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3358",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78073",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1948 году.",
+        "The Pushkin Museum records accession in 1948."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 18",
+      "title": "Gallery of Modern Art · Room 18",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "Слово «танец» в скобках отличает это «Лето» от «Лета в Нормандии». В электронном каталоге оба полотна датированы приблизительно.",
+      "The word Dance in brackets distinguishes this Summer from Summer in Normandy. The museum gives both works approximate dates."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Около 1912"
+  },
+  {
+    "id": "ru-pushkin-matisse-tangier",
+    "artist": "Henri Matisse",
+    "artistRu": "Анри Матисс",
+    "title": "View from the Window, Tangier",
+    "titleRu": "Вид из окна Танжер",
+    "year": "1912",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "115 × 80 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3395",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78212",
+      "provenance": [
+        "Иван Морозов заказал триптих весной 1911 года. ГМИИ указывает для этой части год поступления — 1948.",
+        "Ivan Morozov commissioned the triptych in spring 1911. The museum records the accession of this panel in 1948."
+      ],
+      "extraUrl": "https://presse.fondationlouisvuitton.fr/download/?n=4fa811ca819a31ba5ee459db82f61617-pdf&picid=19425#page=56"
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 20",
+      "title": "Gallery of Modern Art · Room 20",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "В перечне зала этот вид открывает «Марокканский триптих». ГМИИ датирует отдельный холст 1912 годом. На странице 56 парижского досье у трёх частей общая дата 1912–1913.",
+      "The room list places this view first in the Moroccan Triptych. The Pushkin Museum dates the canvas to 1912. Page 56 of the Paris press kit dates all three panels to 1912–13."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "flv-paris-morozov": "https://presse.fondationlouisvuitton.fr/download/?n=4fa811ca819a31ba5ee459db82f61617-pdf&picid=19425#page=56"
+    }
+  },
+  {
+    "id": "ru-pushkin-matisse-zorah",
+    "artist": "Henri Matisse",
+    "artistRu": "Анри Матисс",
+    "title": "Zorah on the Terrace",
+    "titleRu": "Зора на террасе",
+    "year": "1912–1913",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "115 × 100 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3396",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78213",
+      "provenance": [
+        "Иван Морозов заказал триптих весной 1911 года. ГМИИ указывает для этой части год поступления — 1948.",
+        "Ivan Morozov commissioned the triptych in spring 1911. The museum records the accession of this panel in 1948."
+      ],
+      "extraUrl": "https://presse.fondationlouisvuitton.fr/download/?n=4fa811ca819a31ba5ee459db82f61617-pdf&picid=19425#page=56"
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 20",
+      "title": "Gallery of Modern Art · Room 20",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "Средняя часть триптиха шире каждой боковой на 20 см. Датировка, техника и размер центрального полотна совпадают в каталогах ГМИИ и парижской выставки.",
+      "The central panel is 20 cm wider than either wing. The date, medium and dimensions match in the Pushkin catalogue and the Paris exhibition records."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "flv-paris-morozov": "https://presse.fondationlouisvuitton.fr/download/?n=4fa811ca819a31ba5ee459db82f61617-pdf&picid=19425#page=56"
+    }
+  },
+  {
+    "id": "ru-pushkin-matisse-kasbah",
+    "artist": "Henri Matisse",
+    "artistRu": "Анри Матисс",
+    "title": "Entrance to the Kasbah",
+    "titleRu": "Вход в Касбу",
+    "year": "1912",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "116 × 80 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-4058",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78214",
+      "provenance": [
+        "Иван Морозов заказал триптих весной 1911 года. ГМИИ указывает для этой части год поступления — 1968.",
+        "Ivan Morozov commissioned the triptych in spring 1911. The museum records the accession of this panel in 1968."
+      ],
+      "extraUrl": "https://presse.fondationlouisvuitton.fr/download/?n=4fa811ca819a31ba5ee459db82f61617-pdf&picid=19425#page=56"
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 20",
+      "title": "Gallery of Modern Art · Room 20",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "Холст с входом в Касбу на сантиметр выше двух соседних. Парижское досье датирует весь триптих 1912–1913 годами, московская опись эту часть — 1912-м.",
+      "The Kasbah panel is one centimetre taller than its neighbours. The Paris press kit dates the triptych to 1912–13. The Moscow entry assigns this panel to 1912."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "flv-paris-morozov": "https://presse.fondationlouisvuitton.fr/download/?n=4fa811ca819a31ba5ee459db82f61617-pdf&picid=19425#page=56"
+    }
+  },
+  {
+    "id": "ru-pushkin-matisse-studio-corner",
+    "artist": "Henri Matisse",
+    "artistRu": "Анри Матисс",
+    "title": "Corner of the Studio",
+    "titleRu": "Уголок мастерской",
+    "year": "1912",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "191.5 × 114 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3302",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78211",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1948 году.",
+        "The Pushkin Museum records accession in 1948."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 20",
+      "title": "Gallery of Modern Art · Room 20",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "В одном зале указаны две мастерские Матисса. В названии картины 1912 года есть «уголок». «Розовую мастерскую» ГМИИ датирует 1911 годом.",
+      "Two studios by Matisse appear in this room. Corner of the Studio dates to 1912. The museum dates The Pink Studio to 1911."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-matisse-shell",
+    "artist": "Henri Matisse",
+    "artistRu": "Анри Матисс",
+    "title": "Still Life. Shell on Black Marble",
+    "titleRu": "Натюрморт. Раковина на черном мраморе",
+    "year": "1940",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "54 × 81 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3769",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78218",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1958 году.",
+        "The Pushkin Museum records accession in 1958."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 23",
+      "title": "Gallery of Modern Art · Room 23",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "Холст шириной 81 см в полтора раза шире своей высоты. Карточка отдельно фиксирует 1940 год создания и 1958 год поступления.",
+      "The canvas measures 81 cm across, one and a half times its height. The catalogue distinguishes its creation in 1940 from its accession in 1958."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-picasso-sabartes",
+    "artist": "Pablo Picasso",
+    "artistRu": "Пабло Пикассо",
+    "title": "Portrait of the Poet Sabartés",
+    "titleRu": "Портрет поэта Сабартеса",
+    "year": "1901",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "82 × 66 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3317",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/77606",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1948 году.",
+        "The Pushkin Museum records accession in 1948."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 21",
+      "title": "Gallery of Modern Art · Room 21",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "В перечне зала портрет поэта снабжён вторым названием «Кружка пива». Электронный каталог оставляет имя модели и дату 1901.",
+      "The room list also calls this portrait of the poet The Beer Mug. The digital entry identifies the sitter and gives the date as 1901."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-picasso-majorca",
+    "artist": "Pablo Picasso",
+    "artistRu": "Пабло Пикассо",
+    "title": "Spanish Woman from Majorca",
+    "titleRu": "Испанка с острова Майорка",
+    "year": "1905",
+    "medium": [
+      "гуашь и акварель на картоне",
+      "gouache and watercolour on card"
+    ],
+    "size": "67 × 51 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3316",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/77608",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1948 году.",
+        "The Pushkin Museum records accession in 1948."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 21",
+      "title": "Gallery of Modern Art · Room 21",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "Эта работа и «Девочка на шаре» датированы 1905 годом. Для «Испанки» в обоих московских источниках указаны гуашь и акварель на картоне.",
+      "This work and Young Acrobat on a Ball date to 1905. Both Moscow sources identify the Spanish Woman as gouache and watercolour on card."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-picasso-violin",
+    "artist": "Pablo Picasso",
+    "artistRu": "Пабло Пикассо",
+    "title": "Violin",
+    "titleRu": "Скрипка",
+    "year": "1912",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "55 × 46 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3321",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/77614",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1948 году.",
+        "The Pushkin Museum records accession in 1948."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 21",
+      "title": "Gallery of Modern Art · Room 21",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "В перечне зала инструмент обозначен одним словом. В электронной карточке к нему добавлены 1912 год и инвентарный номер Ж-3321.",
+      "The room list names the instrument in a single word. The object record adds the date 1912 and inventory number Ж-3321."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-picasso-garden-house",
+    "artist": "Pablo Picasso",
+    "artistRu": "Пабло Пикассо",
+    "title": "House in a Garden (House and Trees)",
+    "titleRu": "Домик в саду (домик и деревья)",
+    "year": "1909",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "92 × 73.5 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3350",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/77610",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1948 году.",
+        "The Pushkin Museum records accession in 1948."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 21",
+      "title": "Gallery of Modern Art · Room 21",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "Пикассо написал «Домик» и «Королеву Изабо» в 1909 году на холстах одной высоты. У «Домика» ширина на полсантиметра больше.",
+      "Picasso painted this house and Queen Isabeau on equally tall canvases in 1909. The house canvas is half a centimetre wider."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-rousseau-muse",
+    "artist": "Henri Rousseau",
+    "artistRu": "Анри Руссо",
+    "title": "The Muse Inspiring the Poet (The Poet and His Muse). Portrait of Guillaume Apollinaire and Marie Laurencin",
+    "titleRu": "«Муза, вдохновляющая поэта» (Поэт и муза). Портрет поэта Гийома Аполлинера и художницы Мари Лорансен",
+    "year": "1909",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "131 × 97 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3334",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78262",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1948 году.",
+        "The Pushkin Museum records accession in 1948."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 22",
+      "title": "Gallery of Modern Art · Room 22",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "В названии из перечня зала указаны роли — муза и поэт. Карточка расшифровывает их имена — художница Мари Лорансен и поэт Гийом Аполлинер.",
+      "The room list names a muse and a poet. The catalogue identifies them as the artist Marie Laurencin and the poet Guillaume Apollinaire."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-marquet-sun",
+    "artist": "Albert Marquet",
+    "artistRu": "Альбер Марке",
+    "title": "Sun over the Trees (Sun over Paris)",
+    "titleRu": "Солнце над деревьями (Солнце над Парижем)",
+    "year": "1905",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "65 × 82 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-3391",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78192",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1948 году.",
+        "The Pushkin Museum records accession in 1948."
+      ],
+      "extraUrl": "https://morozov.pushkinmuseum.art/"
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 19",
+      "title": "Gallery of Modern Art · Room 19",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "Московская выставка Морозовых использовала краткое название «Солнце над деревьями». В описи есть второй вариант с указанием Парижа.",
+      "The Moscow Morozov exhibition used the short title Sun over the Trees. The catalogue gives a second title naming Paris."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-chagall-nocturne",
+    "artist": "Marc Chagall",
+    "artistRu": "Марк Шагал",
+    "title": "Nocturne (Night Scene)",
+    "titleRu": "Ноктюрн (Ночная сцена)",
+    "year": "1947",
+    "medium": [
+      "масло на холсте",
+      "oil on canvas"
+    ],
+    "size": "89.6 × 72.6 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-4636",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/79323",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1990 году.",
+        "The Pushkin Museum records accession in 1990."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 23",
+      "title": "Gallery of Modern Art · Room 23",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "«Ноктюрн» и «Белая лошадь» Шагала поступили в ГМИИ в 1990 году. У «Ноктюрна» основа из холста, а у «Белой лошади» есть слой картона.",
+      "Chagall’s Nocturne and The White Horse both arrived in 1990. Nocturne is on canvas. The White Horse also has a layer of card."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-pushkin-chagall-white-horse",
+    "artist": "Marc Chagall",
+    "artistRu": "Марк Шагал",
+    "title": "The White Horse",
+    "titleRu": "Белая лошадь",
+    "year": "c. 1960",
+    "medium": [
+      "масло на картоне, наклеенном на холст",
+      "oil on card mounted on canvas"
+    ],
+    "size": "63 × 48.7 cm",
+    "collection": {
+      "venueId": "msk-pushkin-gallery",
+      "inventory": "Ж-4637",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/79324",
+      "provenance": [
+        "ГМИИ зарегистрировал поступление в 1990 году.",
+        "The Pushkin Museum records accession in 1990."
+      ]
+    },
+    "show": {
+      "venueId": "msk-pushkin-gallery",
+      "venue": "Pushkin State Museum of Fine Arts · Gallery of Modern Art",
+      "city": "Moscow",
+      "permanent": true,
+      "titleRu": "Галерея нового искусства · Зал 23",
+      "title": "Gallery of Modern Art · Room 23",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php",
+      "extraUrl": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    },
+    "note": [
+      "В перечне зала 23 и в описи совпадает необычное сочетание материалов — картон на холсте. Каталог относит работу примерно к 1960 году.",
+      "Both the Room 23 list and the catalogue specify the unusual support of card on canvas. The catalogue dates the work to around 1960."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Около 1960"
   }
 ];
 /** @type {OnViewEvent[]} */
@@ -19833,7 +22309,11 @@ const OV_EVENTS=[
       "ru-monet-montgeron-garden",
       "ru-monet-montgeron-pond",
       "ru-gauguin-woman-fruit",
-      "ru-cezanne-victoire-hermitage"
+      "ru-cezanne-victoire-hermitage",
+      "ru-pushkin-matisse-tangier",
+      "ru-pushkin-matisse-zorah",
+      "ru-pushkin-matisse-kasbah",
+      "ru-korovin-in-a-boat"
     ]
   },
   {
@@ -19911,7 +22391,20 @@ const OV_EVENTS=[
     ],
     "workIds": [
       "ru-gauguin-nave-nave-moe",
-      "ru-cezanne-blue-landscape"
+      "ru-cezanne-blue-landscape",
+      "ru-pushkin-monet-capucines",
+      "ru-pushkin-cezanne-interior",
+      "ru-pushkin-gauguin-matamoe",
+      "ru-pushkin-bonnard-early-spring",
+      "ru-pushkin-bonnard-autumn",
+      "ru-pushkin-marquet-sun",
+      "ru-renoir-jeanne-samary-pushkin",
+      "ru-vangogh-prison-courtyard",
+      "ru-gauguin-cafe-arles",
+      "ru-gauguin-great-buddha",
+      "ru-derain-drying-sails",
+      "ru-picasso-acrobat-ball",
+      "ru-picasso-vollard-pushkin"
     ],
     "checked": "2026-12-15"
   },
@@ -26808,7 +29301,10 @@ const OV_EVENTS=[
     ],
     "workIds": [
       "ru-vrubel-seraph",
-      "ru-vrubel-venice"
+      "ru-vrubel-venice",
+      "ru-vrubel-lilac",
+      "ru-vrubel-morning",
+      "ru-vrubel-flying-demon"
     ],
     "checked": "2026-12-15"
   },
@@ -26860,7 +29356,9 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [
-      "ru-benois-comedy"
+      "ru-benois-comedy",
+      "ru-benois-flora",
+      "ru-ivanov-benois"
     ],
     "checked": "2026-12-15"
   },
@@ -29826,6 +32324,238 @@ const OV_EVENTS=[
     "checked": "2026-12-15",
     "url": "https://www.tate.org.uk/whats-on/tate-modern/ana-mendieta",
     "workIds": []
+  },
+  {
+    "id": "rm-roerich-2020",
+    "venueId": "spb-rusmuseum-benois",
+    "category": "exhibition",
+    "title": [
+      "Николай Рерих. В поисках Шамбалы",
+      "Nicholas Roerich. In Search of Shambhala"
+    ],
+    "url": "https://rusmuseum.ru/exhibitions/archive/nikolay-rerikh-v-poiskakh-shambaly/",
+    "description": [
+      [
+        "Первый зал собрал героев былин. Сравните, сколько места Рерих отвёл Вольге и Микуле на двух соседних по инвентарным номерам панно.",
+        "The first room brought together figures from Russian epics. Compare the space Roerich gave Volga and Mikula on two panels with consecutive inventory numbers."
+      ],
+      [
+        "В третьем зале действие переносилось на сцену. «Половецкий стан» и «Поцелуй Земле» разделяют три года.",
+        "Room three turned to the stage. Three years separate the designs for The Polovtsian Camp and The Kiss of the Earth."
+      ]
+    ],
+    "workIds": [
+      "ru-roerich-kiss",
+      "ru-roerich-polovtsian",
+      "ru-roerich-volga",
+      "ru-roerich-mikula",
+      "ru-roerich-nightingale",
+      "ru-roerich-foreign-guests",
+      "ru-roerich-overseas",
+      "ru-roerich-idols-study"
+    ],
+    "checked": "2026-12-15",
+    "from": "2020-11-12",
+    "to": "2021-05-10"
+  },
+  {
+    "id": "rm-vishnyakov-2024",
+    "venueId": "spb-rusmuseum-engineers-castle",
+    "category": "exhibition",
+    "title": [
+      "«Живописных дел мастер…» К 325-летию со дня рождения Ивана Яковлевича Вишнякова",
+      "“Master of Painting…” The 325th Anniversary of Ivan Vishnyakov’s Birth"
+    ],
+    "url": "https://rusmuseum.ru/exhibitions/archive/zhivopisnykh-del-master-k-325-letiyu-so-dnya-rozhdeniya-ivana-yakovlevicha-vishnyakova/",
+    "description": [
+      [
+        "В Михайловский замок приехали портреты Вишнякова из Москвы, Твери и Рыбинска. Вместе с петербургскими работами их набралось десять.",
+        "Portraits by Vishnyakov travelled to St Michael’s Castle from Moscow, Tver and Rybinsk. The St Petersburg works brought the total to ten."
+      ],
+      [
+        "Портреты Сарры-Элеоноры и Вильгельма-Георга Фермор написаны в разные годы. Сравните постановку рук на двух детских портретах.",
+        "Vishnyakov painted Sarah Eleonora and Wilhelm Georg Fermor in different years. Compare the positions of the children’s hands."
+      ]
+    ],
+    "workIds": [
+      "ru-vishnyakov-sarah-fermor",
+      "ru-vishnyakov-wilhelm-fermor"
+    ],
+    "checked": "2026-12-15",
+    "from": "2024-04-26",
+    "to": "2024-07-01"
+  },
+  {
+    "id": "rm-catherine-2018",
+    "venueId": "spb-rusmuseum-engineers-castle",
+    "category": "exhibition",
+    "title": [
+      "Екатерина Великая в стране и мире",
+      "Catherine the Great at Home and Abroad"
+    ],
+    "url": "https://rusmuseum.ru/exhibitions/archive/catherine-the-great-in-the-country-and-the-world/",
+    "description": [
+      [
+        "Парадные портреты Екатерины II открывали выставку в Михайловском замке. В пятом зале к той же модели возвращались через историю костюма.",
+        "Formal portraits of Catherine II opened the exhibition at St Michael’s Castle. Room five revisited the sitter through the history of dress."
+      ],
+      [
+        "Отметьте смену масштаба. Портрет Левицкого 1782 года вдвое выше холста Рокотова 1779 года.",
+        "Notice the shift in scale. Levitsky’s portrait of 1782 is twice the height of Rokotov’s canvas of 1779."
+      ]
+    ],
+    "workIds": [
+      "ru-levitsky-catherine",
+      "ru-rokotov-catherine",
+      "ru-shibanov-catherine-travel",
+      "ru-eriksen-catherine-mirror"
+    ],
+    "checked": "2026-12-15",
+    "from": "2018-02-15",
+    "to": "2018-05-28"
+  },
+  {
+    "id": "rm-repin-2019",
+    "venueId": "spb-rusmuseum-benois",
+    "category": "exhibition",
+    "title": [
+      "И. Е. Репин. К 175-летию со дня рождения",
+      "Ilya Repin. The 175th Anniversary of His Birth"
+    ],
+    "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+    "description": [
+      [
+        "К юбилею Репина в корпусе Бенуа встретились работы из Русского музея, Третьяковской галереи и финского Атенеума.",
+        "For Repin’s anniversary the Benois Wing brought together works from the Russian Museum, the Tretyakov Gallery and Finland’s Ateneum."
+      ],
+      [
+        "В первом зале можно было увидеть, как Репин писал коллег. Шишкин позировал в 1876 году, Куинджи — годом позже.",
+        "Room one showed how Repin portrayed his fellow painters. Shishkin sat in 1876 and Kuindzhi a year later."
+      ]
+    ],
+    "workIds": [
+      "ru-repin-kuindzhi",
+      "ru-repin-shishkin",
+      "ru-repin-hauler-study",
+      "ru-repin-pushkin-study",
+      "ru-repin-tolstoy-barefoot",
+      "ru-repin-glazunov",
+      "ru-repin-rubinstein",
+      "ru-repin-borodin"
+    ],
+    "checked": "2026-12-15",
+    "from": "2019-10-03",
+    "to": "2020-03-09"
+  },
+  {
+    "id": "rm-dreams-2017",
+    "venueId": "spb-rusmuseum-benois",
+    "category": "exhibition",
+    "title": [
+      "Мечты о мировом расцвете",
+      "Dreams of Universal Flowering"
+    ],
+    "url": "https://rusmuseum.ru/exhibitions/archive/the-dream-of-world-prosperity/",
+    "description": [
+      [
+        "В корпусе Бенуа историю от революции 1905 года до первой пятилетки рассказывали через живопись.",
+        "In the Benois Wing, paintings traced the years from the 1905 revolution to the first Five-Year Plan."
+      ],
+      [
+        "В первом зале один и тот же 1915 год соединял «Красный квадрат» Малевича и «Цветы мирового расцвета» Филонова. Как меняется ритм от холста к холсту?",
+        "Room one paired two works from 1915, Malevich’s Red Square and Filonov’s Flowers of Universal Flowering. How does the rhythm change from one canvas to the next?"
+      ]
+    ],
+    "workIds": [
+      "ru-malevich-red-square",
+      "ru-kustodiev-booths",
+      "ru-filonov-flowers",
+      "ru-malevich-girls-field",
+      "ru-deineka-textile-workers",
+      "ru-petrov-vodkin-herring"
+    ],
+    "checked": "2026-12-15",
+    "from": "2017-09-14",
+    "to": "2017-11-20"
+  },
+  {
+    "id": "rm-military-life-2022",
+    "venueId": "spb-rusmuseum-benois",
+    "category": "exhibition",
+    "title": [
+      "Картины военной жизни в отечественном искусстве XVI–XX веков",
+      "Military Life in Russian Art from the 16th to the 20th Century"
+    ],
+    "url": "https://rusmuseum.ru/exhibitions/archive/kartiny-voennoy-zhizni/",
+    "description": [
+      [
+        "В пятом зале выставки соседствовали свидетельства Первой мировой, Гражданской и Великой Отечественной войн.",
+        "Room five brought together images of the First World War, the Russian Civil War and the Great Patriotic War."
+      ],
+      [
+        "Взгляните на портрет Николая Милиоти. В 1916 году Кустодиев писал коллегу для группового портрета художников «Мира искусства».",
+        "Look for the portrait of Nikolai Milioti. In 1916 Kustodiev painted his colleague as a study for a group portrait of the World of Art artists."
+      ]
+    ],
+    "workIds": [
+      "ru-kustodiev-milioti"
+    ],
+    "checked": "2026-12-15",
+    "from": "2022-10-20",
+    "to": "2023-05-09"
+  },
+  {
+    "id": "rm-conservation-2022",
+    "venueId": "spb-rusmuseum-benois",
+    "category": "exhibition",
+    "title": [
+      "Сохраняя историю. Реставрационным мастерским Русского музея 100 лет",
+      "Preserving History. A Century of Conservation at the Russian Museum"
+    ],
+    "url": "https://rusmuseum.ru/exhibitions/archive/sokhranyaya-istoriyu-restavratsionnym-masterskim-russkogo-muzeya-100-let/",
+    "description": [
+      [
+        "В год столетия мастерских музей открыл рабочие записи реставраторов. В первом зале речь шла о масляной живописи, во втором — также о смешанных техниках.",
+        "For the centenary of its workshops the museum shared its conservators’ notes. The first room explored oil painting and the second also covered mixed media."
+      ],
+      [
+        "Сравните две музейные записи о «Карусели» Сапунова. Размеры совпадают, но реставраторы называют другие краски.",
+        "Compare the two museum records for Sapunov’s Carousel. They agree on the dimensions but identify different paints."
+      ]
+    ],
+    "workIds": [
+      "ru-sapunov-carousel",
+      "ru-shchukin-paul",
+      "ru-tropinin-morkov",
+      "ru-surikov-gardener"
+    ],
+    "checked": "2026-12-15",
+    "from": "2022-04-21",
+    "to": "2022-09-12"
+  },
+  {
+    "id": "pushkin-neuhaus-richter-2026",
+    "venueId": "msk-pushkin-richter",
+    "title": [
+      "Учитель и ученик. Генрих Нейгауз и Святослав Рихтер",
+      "Teacher and Pupil. Heinrich Neuhaus and Sviatoslav Richter"
+    ],
+    "category": "exhibition",
+    "to": "2027-01-24",
+    "checked": "2026-12-15",
+    "url": "https://pushkinmuseum.art/events/archive/2026/exhibitions/neuhaus_and_richter/index.php",
+    "workIds": [],
+    "description": [
+      [
+        "В 1937 году Святослав Рихтер приехал в Московскую консерваторию в надежде попасть к Генриху Нейгаузу. Уже через год он жил в семье учителя. Их письма, рукописи и фотографии собраны в квартире Рихтера на Большой Бронной.",
+        "In 1937 Sviatoslav Richter came to the Moscow Conservatory hoping to study with Heinrich Neuhaus. A year later he was living with his teacher’s family. Their letters, manuscripts and photographs come together in Richter’s apartment on Bolshaya Bronnaya."
+      ],
+      [
+        "В воспоминаниях Нейгауза о прослушивании фигурирует молодой человек из Одессы. Сравните рассказ педагога с тем, как сам Рихтер вспоминал первые встречи с учителем. По понедельникам и вторникам квартира закрыта.",
+        "Neuhaus remembers a young man from Odesa coming to audition. Compare the teacher’s account with Richter’s memories of their first encounters. The apartment is closed on Mondays and Tuesdays."
+      ]
+    ],
+    "from": "2026-10-21"
   }
 ];
 

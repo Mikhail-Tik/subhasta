@@ -330,8 +330,26 @@ function ovCalendar(el){
 
 /** @param {OnViewItem} w */
 function ovLinkedEvents(w){
-  const events=OV_EVENTS.filter(e=>e.workIds.includes(w.id));
+  const events=OV_EVENTS.filter(e=>e.workIds.includes(w.id)).sort((a,b)=>a.from.localeCompare(b.from));
   if(!events.length)return '';
+  if(w.collection&&events.some(e=>e.category==='exhibition')){
+    const t=ovText;
+    return `<section class="ov-related ov-history">
+      <h2 class="ov-caption">${t('В афише','In the calendar')} · ${events.length}</h2>
+      ${events.map((e,i)=>{
+        const supplement=w.eventSources?.[e.id];
+        const previous=events[i-1];
+        const gap=previous&&Date.parse(e.from)-Date.parse(previous.to)>86400000;
+        const city=ovCity(ovOrigin(e));
+        return `${gap?`<small class="ov-unknown">${t('Место хранения между показами не установлено','Whereabouts between shows unknown')}</small>`:''}
+          <div class="ov-stop">
+            <div><span>${ovPeriod(e)}</span><b>${esc(city)}</b></div>
+            <div><a href="#onview/events/${e.id}">${esc(t(...e.title))} →</a><small>${esc(ovVenueName(ovVenue(e.venueId)))}</small>
+            <div>${ovSource(e.url,t('Организатор','Organiser'))}${supplement?ovSource(supplement,t('Страница досье','Dossier page')):''}</div></div>
+            ${events.length>1?`<button data-ov-visit="${e.id}" aria-label="${esc(t('Показать на глобусе','Show on globe')+' · '+city+' · '+t(...e.title))}">${t('На глобусе','On globe')} ↗</button>`:''}
+          </div>`;
+      }).join('')}</section>`;
+  }
   return `<section class="ov-related"><h2 class="ov-caption">${ovText('В афише','In the calendar')}</h2>
     ${events.map(e=>`<a href="#onview/events/${e.id}">${esc(ovCity(ovOrigin(e)))} · ${esc(ovText(...e.title))} · ${e.from.slice(0,4)} →</a>`).join('')}</section>`;
 }
@@ -393,14 +411,34 @@ function ovMuseumRecord(el,w){
     ${ovWorkWalk(w)}${ovLinkedEvents(w)}${ovMethod(w)}
   </article>`;
   const route=sale?{origin:sale.city,destination:x?.city||v.city}:w;
-  ovScene=ovMakeGlobe($('.ov-map',el),[route]);
+  const visits=OV_EVENTS.filter(e=>e.category==='exhibition'&&e.workIds.includes(w.id));
+  const scenes=[route,...visits.filter(e=>ovOrigin(e)!==ovDestination(route)).map(e=>({origin:v.city,destination:ovOrigin(e)}))];
+  ovScene=ovMakeGlobe($('.ov-map',el),scenes);
+  ovScene?.filter([route]);
+  const mapNote=$('.ov-mini p',el),caption=mapNote.textContent;
   /** @param {string} step */
   function select(step){
+    mapNote.textContent=caption;
+    ovScene?.filter([route]);
+    $$('[data-ov-visit]',el).forEach(b=>b.setAttribute('aria-pressed','false'));
     $$('[data-ov-event]',el).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ovEvent===step)));
     $('.ov-evidence',el).textContent=step==='source'?t(...m.provenance):step==='show'&&x?[ovShowName(x),ovHall(x),ovLabel(ovStatus(w))].join(' · '):gap;
     ovScene?.set(route,step==='source'?sale?.city||v.city:step==='show'&&x?x.city:'');
   }
   $$('[data-ov-event]',el).forEach(b=>b.onclick=()=>select(b.dataset.ovEvent||'gap'));
+  $$('[data-ov-visit]',el).forEach(b=>b.onclick=()=>{
+    const e=visits.find(v=>v.id===b.dataset.ovVisit);
+    if(!e)return;
+    const destination=ovOrigin(e),point={origin:v.city,destination};
+    $$('[data-ov-visit],[data-ov-event]',el).forEach(other=>other.setAttribute('aria-pressed',String(other===b)));
+    const text=ovCity(destination)+' · '+t(...e.title)+' · '+ovPeriod(e);
+    mapNote.textContent=text;
+    $('.ov-evidence',el).textContent=text+'. '+gap;
+    ovScene?.filter([point]);
+    ovScene?.set(point,destination);
+    const box=$('.ov-mini',el);
+    box.tabIndex=-1;focusEl(box);scrollToEl(box);
+  });
   select(sale?'gap':'source');
 }
 
