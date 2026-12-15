@@ -2223,6 +2223,104 @@ const OV_VENUES=[
         "2026-12-22"
       ]
     }
+  },
+  {
+    "venueId": "london-soane",
+    "city": "London",
+    "name": [
+      "Музей сэра Джона Соуна",
+      "Sir John Soane’s Museum"
+    ],
+    "address": [
+      "Линкольнс-Инн-Филдс, 13",
+      "13 Lincoln’s Inn Fields, London WC2A 3BP"
+    ],
+    "lat": 51.5169647,
+    "lon": -0.1174313,
+    "url": "https://www.soane.org/your-visit",
+    "lensIds": [
+      "history",
+      "art",
+      "hidden"
+    ]
+  },
+  {
+    "venueId": "london-dickens",
+    "city": "London",
+    "name": [
+      "Дом-музей Чарльза Диккенса",
+      "Charles Dickens Museum"
+    ],
+    "address": [
+      "Даути-стрит, 48–49",
+      "48–49 Doughty Street, London WC1N 2LX"
+    ],
+    "lat": 51.5235936,
+    "lon": -0.1163232,
+    "url": "https://dickensmuseum.com/",
+    "lensIds": [
+      "books",
+      "history"
+    ]
+  },
+  {
+    "venueId": "london-foundling",
+    "city": "London",
+    "name": [
+      "Музей Воспитательного дома",
+      "Foundling Museum"
+    ],
+    "address": [
+      "Брансуик-сквер, 40",
+      "40 Brunswick Square, London WC1N 1AZ"
+    ],
+    "lat": 51.5251299,
+    "lon": -0.121624,
+    "url": "https://foundlingmuseum.org.uk/visit-us/",
+    "lensIds": [
+      "history",
+      "art",
+      "hidden"
+    ]
+  },
+  {
+    "venueId": "london-british-library",
+    "city": "London",
+    "name": [
+      "Британская библиотека",
+      "British Library"
+    ],
+    "address": [
+      "Юстон-роуд, 96",
+      "96 Euston Road, London NW1 2DB"
+    ],
+    "lat": 51.5293661,
+    "lon": -0.1270769,
+    "url": "https://www.bl.uk/visit",
+    "lensIds": [
+      "books",
+      "history"
+    ]
+  },
+  {
+    "venueId": "london-wellcome",
+    "city": "London",
+    "name": [
+      "Коллекция Уэллкома",
+      "Wellcome Collection"
+    ],
+    "address": [
+      "Юстон-роуд, 183",
+      "183 Euston Road, London NW1 2BE"
+    ],
+    "lat": 51.5259739,
+    "lon": -0.1340195,
+    "url": "https://wellcomecollection.org/visit-us",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   }
 ];
 /** @type {OnViewMuseum[]} */
@@ -42451,6 +42549,438 @@ const OV_EVENTS=[
     "sourceKind": "exhibitionHistory",
     "from": "1993-10-25",
     "to": "1994-02-14"
+  },
+  {
+    "id": "london-future-ruins",
+    "venueId": "london-soane",
+    "category": "exhibition",
+    "title": [
+      "Майкл Лэнди. Руины будущего",
+      "Michael Landy: Future Ruins"
+    ],
+    "from": "2026-10-14",
+    "to": "2027-01-17",
+    "url": "https://www.soane.org/exhibitions/michael-landy-future-ruins",
+    "description": [
+      [
+        "В 1798 году по заказу Джона Соуна Банк Англии изобразили в виде римских руин. Два столетия спустя Майкл Лэнди вообразил, что останется от того же здания.",
+        "In 1798 John Soane commissioned a view of the Bank of England as a Roman ruin. Two centuries later Michael Landy imagined what would survive of the same building."
+      ],
+      [
+        "В версии Лэнди над обветшалым фасадом всё ещё развевается британский флаг. Какую деталь художник сохранил на рисунке самого дома-музея?",
+        "In Landy’s version a Union Jack still flies above the crumbling façade. Which detail has he preserved in his drawing of the museum itself?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "london-landy-bsl",
+    "venueId": "london-soane",
+    "category": "tour",
+    "title": [
+      "«Руины будущего» на британском жестовом языке",
+      "BSL Tour – Michael Landy: Future Ruins"
+    ],
+    "from": "2026-12-19",
+    "to": "2026-12-19",
+    "url": "https://www.soane.org/whats-on/bsl-tour-michael-landy-future-ruins",
+    "description": [
+      [
+        "После закрытия музея Джон Уилсон проведёт экскурсию для глухих и слабослышащих посетителей. Рабочий язык встречи — британский жестовый язык (BSL).",
+        "After closing time John Wilson leads a tour for Deaf and hard of hearing visitors. The group will explore the drawings in British Sign Language (BSL)."
+      ],
+      [
+        "В рисунках Лэнди природа отвоёвывает Чатсуорт-хаус и Банк Англии. Музей отвёл на осмотр около часа и на дату проверки сообщил, что все места заняты.",
+        "Nature takes back Chatsworth House and the Bank of England in Landy’s drawings. The museum lists an hour for this tour and marked it sold out when we checked."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "london-soane-twilight",
+    "venueId": "london-soane",
+    "category": "tour",
+    "title": [
+      "Сумерки в доме Соуна",
+      "Twilight Tour"
+    ],
+    "from": "2027-01-23",
+    "to": "2027-01-23",
+    "url": "https://www.soane.org/whats-on/twilight-tour-23-jan-2027",
+    "description": [
+      [
+        "В библиотеке, которая служила семье Соуна ещё и столовой, тикают астрономические часы. С наступлением сумерек группе из пятнадцати посетителей откроют комнаты дома.",
+        "An astronomical clock ticks in the room that served the Soane family as both library and dining room. At dusk the house opens to a group of fifteen."
+      ],
+      [
+        "Экскурсия идёт с 18 до 19 часов. Присмотритесь к семейным портретам и выберите тот, с которого удобнее всего наблюдать за гостями.",
+        "The tour runs from 6 to 7 pm. Take a look at the family portraits and pick the one with the best view of visitors crossing the room."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "london-magic-lantern-city",
+    "venueId": "london-dickens",
+    "category": "exhibition",
+    "title": [
+      "Лондон Диккенса. Город волшебного фонаря",
+      "Dickensian London: The Magic Lantern City"
+    ],
+    "from": "2026-10-21",
+    "to": "2027-04-18",
+    "url": "https://dickensmuseum.com/blogs/all-events/dickensian-london-the-magic-lantern-city",
+    "description": [
+      [
+        "Трость писателя и дверной молоток из дома его детства соседствуют с рукописью «Оливера Твиста». Музей на Даути-стрит показывает, как настоящий Лондон проник в романы Диккенса.",
+        "The writer’s walking stick and a door knocker from his childhood home share an exhibition with the manuscript of Oliver Twist. The museum on Doughty Street traces London’s passage into Dickens’s novels."
+      ],
+      [
+        "Особенно буквальная связь с городом есть у экземпляра «Барнеби Раджа». В переплёт книги пошло дерево из Ньюгейтской тюрьмы.",
+        "One copy of Barnaby Rudge carries a piece of London in its binding. The wood came from Newgate Prison."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "london-swanton-signal-man",
+    "venueId": "london-dickens",
+    "category": "performance",
+    "title": [
+      "Джеймс Суонтон. «Сигнальщик» и «Суд по делу об убийстве»",
+      "James Swanton: The Signal-Man and The Trial for Murder"
+    ],
+    "from": "2026-12-17",
+    "to": "2026-12-17",
+    "url": "https://dickensmuseum.com/blogs/all-events/signal-man-trial-for-murder-performed-james-swanton-xmas26",
+    "description": [
+      [
+        "17 декабря в 16 часов Джеймс Суонтон сыграет два рассказа Диккенса о призраках. В первом зритель встречает человека у чёрного туннеля и видит красный огонь.",
+        "At 4 pm on 17 December James Swanton performs two of Dickens’s ghost stories. The first opens up a world of railway signals, a dark tunnel and a red light."
+      ],
+      [
+        "Второй рассказ переносит слушателей в суд. Для часового спектакля музей открывает зал в соседнем доме № 49 на Даути-стрит. Возраст зрителей — от 12 лет.",
+        "The second tale takes the audience into a courtroom. The hour-long double bill plays next door to Dickens’s home at 49 Doughty Street and is for ages twelve and up."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "london-dickens-hawksley",
+    "venueId": "london-dickens",
+    "category": "tour",
+    "title": [
+      "Рождество с Диккенсами. Люсинда Диккенс Хоксли",
+      "Christmas with the Dickens hosted by Lucinda Dickens Hawksley"
+    ],
+    "from": "2026-12-23",
+    "to": "2026-12-23",
+    "url": "https://dickensmuseum.com/blogs/all-events/victorian-christmas-dickens",
+    "description": [
+      [
+        "23 декабря в 17 часов гостей встречает Люсинда Диккенс Хоксли, прапраправнучка писателя. Она проведёт группу по дому и расскажет о семейных праздниках.",
+        "On 23 December at 5 pm Lucinda Dickens Hawksley, the author’s great-great-great-granddaughter, welcomes visitors for a tour of the house and its Christmas traditions."
+      ],
+      [
+        "За столом подадут рождественский пудинг. Гостям вручат копию викторианского пенни — такую монету счастливчик мог найти в своей порции.",
+        "The group gathers around the table for Christmas pudding. Each guest takes home a replica Victorian penny, the coin a lucky diner might once have found in a slice."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "london-dickens-christmas-eve",
+    "venueId": "london-dickens",
+    "category": "tour",
+    "title": [
+      "Сочельник в доме Чарльза Диккенса",
+      "Christmas Eve at the Charles Dickens Museum"
+    ],
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "url": "https://dickensmuseum.com/blogs/all-events/christmas-eve-at-the-charles-dickens-museum",
+    "description": [
+      [
+        "Лестницу украсят гирляндами из остролиста с красными лентами. В доме на Даути-стрит весь день будут показывать экранизации «Рождественской песни».",
+        "Holly garlands tied with red ribbon will wind up the staircase. The house on Doughty Street will screen adaptations of A Christmas Carol throughout the day."
+      ],
+      [
+        "Для прогулки по комнатам в сочельник нужен отдельный билет с выбранным временем входа. Последних гостей впускают в 17 часов.",
+        "The Christmas Eve opening has its own timed tickets. Choose an entry slot for a self-guided visit to the rooms, with the last admission at 5 pm."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "london-dickens-evening",
+    "venueId": "london-dickens",
+    "category": "tour",
+    "title": [
+      "По комнатам Диккенса после закрытия музея",
+      "Literary House Guided Tours"
+    ],
+    "from": "2027-01-06",
+    "to": "2027-01-06",
+    "url": "https://dickensmuseum.com/blogs/all-events/a-guided-evening-tour-of-the-museum",
+    "description": [
+      [
+        "6 января в 17 часов экскурсовод проведёт по дому небольшую группу. В комнатах, где Диккенс работал и жил с семьёй, речь пойдёт о его первых годах славы.",
+        "At 5 pm on 6 January a guide takes a small group through the rooms where Dickens lived and worked. The stories follow the writer through his early years of fame."
+      ],
+      [
+        "В группе до шестнадцати человек. Попробуйте выбрать одну вещь из собрания, по которой можно рассказать о буднях семьи в начале викторианской эпохи.",
+        "Each group is limited to sixteen. Pick one object from the collection that could tell a story about everyday family life in the early Victorian years."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "london-where-we-grow",
+    "venueId": "london-foundling",
+    "category": "exhibition",
+    "title": [
+      "Где мы растём. Природа, воспитание и детство",
+      "Where We Grow: Nature, Nurture & Childhood"
+    ],
+    "from": "2026-11-17",
+    "to": "2027-04-18",
+    "url": "https://foundlingmuseum.org.uk/event/where-we-grow/",
+    "description": [
+      [
+        "Кому в Лондоне доставалось место для игры на воздухе? Списки семян XVIII века из архива Воспитательного дома открывают разговор о садах, дворах и детских площадках.",
+        "Who had space to play outdoors in London? Eighteenth-century seed lists from the Foundling Hospital open a conversation about gardens, courtyards and playgrounds."
+      ],
+      [
+        "Поищите растения в орнаментах зала заседаний. В галерее Генделя та же тропа приведёт к истории лондонских увеселительных садов.",
+        "Look for plants in the decoration of the Court Room. The trail continues in the Handel Gallery with the story of London’s pleasure gardens."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "london-balancing-act",
+    "venueId": "london-foundling",
+    "category": "exhibition",
+    "title": [
+      "В поисках равновесия. Первые годы Воспитательного дома",
+      "The Balancing Act"
+    ],
+    "from": "2026-12-08",
+    "to": "2027-05-30",
+    "url": "https://foundlingmuseum.org.uk/event/the-balancing-act/",
+    "description": [
+      [
+        "Основание Воспитательного дома в 1739 году вызвало спор о том, кто должен заботиться о детях, оставшихся без родителей. Попечители искали влиятельных сторонников и вводили правила отчётности.",
+        "The founding of the Hospital in 1739 provoked debate over the care of abandoned children. Governors sought influential supporters and drew up rules to win public trust."
+      ],
+      [
+        "В небольшой комнате рядом с Картинной галереей куратор Джанетт Брайт обращает внимание на труд женщин, которые каждый день ухаживали за детьми.",
+        "In a small room off the Picture Gallery, curator Janette Bright draws attention to the women who provided much of the children’s day-to-day care."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "london-britten-temple",
+    "venueId": "london-foundling",
+    "category": "concert",
+    "title": [
+      "Бенджамин Бриттен. Венок рождественских песен",
+      "Benjamin Britten: A Ceremony of Carols with Temple Church Choristers"
+    ],
+    "from": "2026-12-18",
+    "to": "2026-12-18",
+    "url": "https://foundlingmuseum.org.uk/event/benjamin-britten-a-ceremony-of-carols/",
+    "description": [
+      [
+        "Бриттен сочинял этот цикл в 1942 году на корабле посреди Атлантики. В Картинной галерее его споёт 21 юный хорист лондонской церкви Темпла в сопровождении арфы.",
+        "Britten worked on this cycle aboard ship in the Atlantic in 1942. In the Picture Gallery, twenty-one young Temple Church choristers will sing it with harp accompaniment."
+      ],
+      [
+        "За пультом Томас Эллери, у арфы Кезайя Томас. Прислушайтесь, как в одиннадцати частях цикла меняется ритм средневековых и более поздних стихов.",
+        "Thomas Allery conducts, with Keziah Thomas on harp. Across the eleven movements, listen for shifts in the rhythm of the medieval and later poems."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "london-gatti-comini",
+    "venueId": "london-foundling",
+    "category": "concert",
+    "title": [
+      "Молодые исполнители. Клара Гатти Комини",
+      "Young Artists’ Platform: Clara Gatti Comini"
+    ],
+    "from": "2027-01-07",
+    "to": "2027-01-07",
+    "url": "https://foundlingmuseum.org.uk/event/yap-clara-gatti-comini/",
+    "description": [
+      [
+        "Итальянская арфистка Клара Гатти Комини изучает в Лондонском музыкальном колледже, как звук арфы меняет наше восприятие пространства. На её дневной концерт отведён час.",
+        "Italian harpist Clara Gatti Comini studies how the harp can change our sense of space at the London College of Music. Her lunchtime recital lasts an hour."
+      ],
+      [
+        "Встреча со стипендиаткой оркестра «Филармония» начнётся в 13 часов. Попробуйте уловить, сколько длится звук струны после того, как рука от неё отрывается.",
+        "The Philharmonia fellowship recital begins at 1 pm. Listen to how long a string keeps ringing after the player’s hand has moved away."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "london-foundling-gardens",
+    "venueId": "london-foundling",
+    "category": "lecture",
+    "title": [
+      "Чему учили в садах Воспитательного дома",
+      "Meet the Experts: Learning in the Gardens of the Foundling Hospital"
+    ],
+    "from": "2027-01-22",
+    "to": "2027-01-22",
+    "url": "https://foundlingmuseum.org.uk/event/meet-the-experts-learning-in-the-gardens-of-the-foundling-hospital/",
+    "description": [
+      [
+        "Что означало слово «детский сад» для педагога Фридриха Фрёбеля? Дебора Элбон и Эми Палмер расскажут, как знания о растениях входили в повседневную жизнь детей.",
+        "What did the word kindergarten mean to educator Friedrich Froebel? Deborah Albon and Amy Palmer explore how children learned about plants in the course of everyday life."
+      ],
+      [
+        "Садоводство могло стать для воспитанников дома будущей профессией. Очная лекция начнётся в 15 часов, после сорокаминутного выступления можно задать вопросы.",
+        "For children at the Hospital, gardening could lead to paid work. The in-person talk begins at 3 pm and lasts forty minutes, with time for questions afterwards."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "london-beniston",
+    "venueId": "london-foundling",
+    "category": "concert",
+    "title": [
+      "Молодые исполнители. Аннабел Бенистон",
+      "Young Artists’ Platform: Annabel Beniston"
+    ],
+    "from": "2027-02-04",
+    "to": "2027-02-04",
+    "url": "https://foundlingmuseum.org.uk/event/yap-annabel-beniston/",
+    "description": [
+      [
+        "В 13 часов в музее прозвучит контрабас. Аннабел Бенистон играет с британскими оркестрами и учится в лондонской Гилдхоллской школе музыки и театра.",
+        "At 1 pm double bassist Annabel Beniston gives a recital at the museum. She plays with British orchestras and studies at London’s Guildhall School of Music & Drama."
+      ],
+      [
+        "В сольной партии легче расслышать верхний регистр контрабаса. Во время часового концерта попробуйте запомнить мелодию, по которой вы узнали бы инструмент с закрытыми глазами.",
+        "A solo line can bring out the upper register of the double bass. During the hour, listen for a phrase that would let you recognise the instrument with your eyes closed."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "london-christie-mystery",
+    "venueId": "london-british-library",
+    "category": "exhibition",
+    "title": [
+      "Агата Кристи. Мир загадок",
+      "Agatha Christie: A World of Mystery"
+    ],
+    "from": "2026-10-30",
+    "to": "2027-06-20",
+    "url": "https://events.bl.uk/exhibitions/agathachristie",
+    "description": [
+      [
+        "В Британской библиотеке можно увидеть конспекты Агаты Кристи к экзамену по фармации 1917 года и письмо мужу о поездке на Восточном экспрессе.",
+        "At the British Library, look for Agatha Christie’s 1917 pharmacy exam notes and a letter to her husband describing a journey on the Orient Express."
+      ],
+      [
+        "У машинки Remington 1937 года своя загадка. Библиотека осторожно предполагает, что Кристи печатала на ней роман «И никого не стало». Как это проверить?",
+        "There is a mystery about the 1937 Remington. The library describes it as the machine Christie may have used for And Then There Were None. How would you check that claim?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "london-audrey-amiss",
+    "venueId": "london-wellcome",
+    "category": "exhibition",
+    "title": [
+      "Одри Эмис. Уцелевшие выставки",
+      "Audrey Amiss: The Surviving Exhibitions"
+    ],
+    "from": "2026-07-10",
+    "to": "2027-02-07",
+    "url": "https://wellcomecollection.org/exhibitions/audrey-amiss-the-surviving-exhibitions",
+    "description": [
+      [
+        "В 2014 году архив Одри Эмис передали в Коллекцию Уэллкома. По рисункам, живописи и бумагам художницы кураторы попытались воссоздать три её персональные выставки.",
+        "Audrey Amiss’s archive came to Wellcome Collection in 2014. Curators used her drawings, paintings and papers to try to reconstruct three of her solo exhibitions."
+      ],
+      [
+        "Среди работ есть и те, что Эмис только собиралась показать публике. Какие документы помогли бы отличить замысел выставки от состоявшегося показа?",
+        "The selection includes work Amiss intended to show. Which documents would help you tell a plan for an exhibition from a record of what actually went on view?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "london-loewe-care",
+    "venueId": "london-wellcome",
+    "category": "exhibition",
+    "title": [
+      "Руди Лёве. Близость и забота. Пространства скорби и надежды",
+      "Rudy Loewe: Intimacies of Care – Spaces of Grief and Possibility"
+    ],
+    "from": "2026-07-10",
+    "to": "2027-02-07",
+    "url": "https://wellcomecollection.org/exhibitions/rudy-loewe-intimacies-of-care-spaces-of-grief-and-possibility",
+    "description": [
+      [
+        "Руди Лёве создаёт скульптуры, картины и звуковые работы о том, с какими проявлениями расизма сталкиваются темнокожие жители Британии, когда обращаются за психологической помощью.",
+        "Through sculpture, painting and sound, Rudy Loewe explores how racism affects Black people seeking mental health care in Britain."
+      ],
+      [
+        "В работе участвовали общественные организации. Присмотритесь к «Скульптуре активации» и представьте, где разместятся слушатели, когда она станет площадкой для камерной встречи.",
+        "Community organisations helped shape the exhibition. Look at Activation Sculpture and imagine where listeners might gather when it hosts a small live event."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "london-tenderness-rage",
+    "venueId": "london-wellcome",
+    "category": "exhibition",
+    "title": [
+      "Нежность и ярость",
+      "Tenderness and Rage"
+    ],
+    "from": "2026-05-29",
+    "to": "2027-06-20",
+    "url": "https://wellcomecollection.org/exhibitions/tenderness-and-rage",
+    "description": [
+      [
+        "В центре показа о жизни с ВИЧ две серии фотографий, созданные при участии Гидеона Менделя. «Палата» рассказывает о пациентах лондонской больницы Мидлсекс.",
+        "Two photographic series made with Gideon Mendel anchor this display about living with HIV. The Ward follows patients at London’s Middlesex Hospital."
+      ],
+      [
+        "В проекте Through Positive Eyes о своём опыте говорят активисты из разных стран. Как меняется расстояние между человеком и камерой от одной серии к другой?",
+        "In Through Positive Eyes, activists from around the world tell their own stories. How does the distance between camera and subject change from one series to the next?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
   }
 ];
 

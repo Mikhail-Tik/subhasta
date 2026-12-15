@@ -360,6 +360,16 @@ async function audit(){
       await click('[data-bookmark-remove]');
       assert.equal(await get('.ow-continue').count(),0);
     }
+    await nav('plan/bloomsbury','.ow-question');
+    assert.equal(await get('.ow li').count(),4);
+    assert.equal(await get('.ow-question').count(),3);
+    await click('.ol-enter');
+    await page.waitForSelector('#ol-map .ow-trail');
+    await click('[data-ol-id=london-british-library]');
+    await page.waitForSelector('#ol-place [data-venue-id="london-british-library"]');
+    await click('#ol-route a');
+    await page.waitForSelector('#ow-template');
+    assert.equal(await get('#ow-template').inputValue(),'bloomsbury');
     await nav('plan/accademia-bridge','.ow-question');
     assert.equal(await get('.ow li').count(),4);
     assert.match(await get('.ow li').last().textContent(),/2027/);
