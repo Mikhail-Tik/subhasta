@@ -41053,7 +41053,19 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31"
+    "dateUrl": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31",
+    "starts": {
+      "2026-12-17": [
+        "19:00"
+      ],
+      "2026-12-18": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-17": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31",
+      "2026-12-18": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31"
+    }
   },
   {
     "id": "msk-execution",
@@ -41078,7 +41090,23 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31"
+    "dateUrl": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31",
+    "starts": {
+      "2026-12-18": [
+        "20:00"
+      ],
+      "2026-12-19": [
+        "20:00"
+      ],
+      "2026-12-20": [
+        "20:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-18": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31",
+      "2026-12-19": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31",
+      "2026-12-20": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31"
+    }
   },
   {
     "id": "msk-cabaret",
@@ -41103,7 +41131,27 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31"
+    "dateUrl": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31",
+    "starts": {
+      "2026-12-27": [
+        "19:00"
+      ],
+      "2026-12-28": [
+        "19:00"
+      ],
+      "2026-12-29": [
+        "19:00"
+      ],
+      "2026-12-30": [
+        "18:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-27": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31",
+      "2026-12-28": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31",
+      "2026-12-29": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31",
+      "2026-12-30": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31"
+    }
   },
   {
     "id": "msk-blue-blue-bird",
@@ -41128,7 +41176,26 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31"
+    "dateUrl": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+    "starts": {
+      "2027-01-05": [
+        "13:00",
+        "18:00"
+      ],
+      "2027-01-06": [
+        "13:00",
+        "18:00"
+      ],
+      "2027-01-07": [
+        "13:00",
+        "18:00"
+      ]
+    },
+    "startUrls": {
+      "2027-01-05": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+      "2027-01-06": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+      "2027-01-07": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31"
+    }
   },
   {
     "id": "msk-vassa",
@@ -41153,7 +41220,19 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31"
+    "dateUrl": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+    "starts": {
+      "2027-01-09": [
+        "19:00"
+      ],
+      "2027-01-10": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2027-01-09": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+      "2027-01-10": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31"
+    }
   },
   {
     "id": "msk-gergiev-cinderella",
@@ -41419,7 +41498,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://electrotheatre.ru/playbill/?month=2026-12#day-2026-12-16"
+    "dateUrl": "https://electrotheatre.ru/playbill/?month=2026-12#day-2026-12-16",
+    "starts": {
+      "2026-12-16": [
+        "19:00"
+      ],
+      "2026-12-17": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-life-of-planets",
@@ -41444,7 +41531,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://electrotheatre.ru/playbill/?month=2026-12#day-2026-12-19"
+    "dateUrl": "https://electrotheatre.ru/playbill/?month=2026-12#day-2026-12-19",
+    "starts": {
+      "2026-12-19": [
+        "19:00"
+      ],
+      "2026-12-20": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-christmas-memory",
@@ -41469,7 +41564,13 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://electrotheatre.ru/playbill/?month=2026-12#day-2026-12-31"
+    "dateUrl": "https://electrotheatre.ru/playbill/?month=2026-12#day-2026-12-31",
+    "starts": {
+      "2026-12-31": [
+        "12:00",
+        "15:00"
+      ]
+    }
   },
   {
     "id": "msk-bunin",
@@ -41494,7 +41595,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://electrotheatre.ru/playbill/?month=2027-01#day-2027-01-14"
+    "dateUrl": "https://electrotheatre.ru/playbill/?month=2027-01#day-2027-01-14",
+    "starts": {
+      "2027-01-14": [
+        "19:00"
+      ],
+      "2027-01-15": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-cod-roe",
@@ -41519,7 +41628,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://electrotheatre.ru/playbill/?month=2027-01#day-2027-01-16"
+    "dateUrl": "https://electrotheatre.ru/playbill/?month=2027-01#day-2027-01-16",
+    "starts": {
+      "2027-01-16": [
+        "19:00"
+      ],
+      "2027-01-17": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-cricket",
@@ -41544,7 +41661,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://electrotheatre.ru/playbill/?month=2027-01#day-2027-01-21"
+    "dateUrl": "https://electrotheatre.ru/playbill/?month=2027-01#day-2027-01-21",
+    "starts": {
+      "2027-01-21": [
+        "20:00"
+      ],
+      "2027-01-22": [
+        "20:00"
+      ]
+    }
   },
   {
     "id": "msk-life-is-a-dream",
@@ -41569,7 +41694,12 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://electrotheatre.ru/playbill/?month=2027-01#day-2027-01-28"
+    "dateUrl": "https://electrotheatre.ru/playbill/?month=2027-01#day-2027-01-28",
+    "starts": {
+      "2027-01-28": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-talents-admirers",
@@ -41594,7 +41724,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://electrotheatre.ru/playbill/?month=2027-01#day-2027-01-30"
+    "dateUrl": "https://electrotheatre.ru/playbill/?month=2027-01#day-2027-01-30",
+    "starts": {
+      "2027-01-30": [
+        "19:00"
+      ],
+      "2027-01-31": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-arcadia",
@@ -41619,7 +41757,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://fomenki.ru/timetable/12-2026/"
+    "dateUrl": "https://fomenki.ru/timetable/12-2026/",
+    "starts": {
+      "2026-12-15": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-15": "https://fomenki.ru/timetable/12-2026/"
+    }
   },
   {
     "id": "msk-king-lear",
@@ -41644,7 +41790,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://fomenki.ru/timetable/12-2026/"
+    "dateUrl": "https://fomenki.ru/timetable/12-2026/",
+    "starts": {
+      "2026-12-17": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-17": "https://fomenki.ru/timetable/12-2026/"
+    }
   },
   {
     "id": "msk-fomenko-on-love",
@@ -41669,7 +41823,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://fomenki.ru/timetable/12-2026/"
+    "dateUrl": "https://fomenki.ru/timetable/12-2026/",
+    "starts": {
+      "2026-12-18": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-18": "https://fomenki.ru/timetable/12-2026/"
+    }
   },
   {
     "id": "msk-riverside",
@@ -41694,7 +41856,19 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://fomenki.ru/timetable/12-2026/"
+    "dateUrl": "https://fomenki.ru/timetable/12-2026/",
+    "starts": {
+      "2026-12-19": [
+        "14:00"
+      ],
+      "2026-12-20": [
+        "14:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-19": "https://fomenki.ru/timetable/12-2026/",
+      "2026-12-20": "https://fomenki.ru/timetable/12-2026/"
+    }
   },
   {
     "id": "msk-chaillot",
@@ -41719,7 +41893,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://fomenki.ru/timetable/12-2026/"
+    "dateUrl": "https://fomenki.ru/timetable/12-2026/",
+    "starts": {
+      "2026-12-19": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-19": "https://fomenki.ru/timetable/12-2026/"
+    }
   },
   {
     "id": "msk-comedy-tragedy",
@@ -41744,7 +41926,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://fomenki.ru/timetable/12-2026/"
+    "dateUrl": "https://fomenki.ru/timetable/12-2026/",
+    "starts": {
+      "2026-12-20": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-20": "https://fomenki.ru/timetable/12-2026/"
+    }
   },
   {
     "id": "msk-cherry-orchard",
@@ -41769,7 +41959,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://fomenki.ru/timetable/12-2026/"
+    "dateUrl": "https://fomenki.ru/timetable/12-2026/",
+    "starts": {
+      "2026-12-21": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-21": "https://fomenki.ru/timetable/12-2026/"
+    }
   },
   {
     "id": "msk-midsummer-dream",
@@ -41794,7 +41992,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://fomenki.ru/timetable/12-2026/"
+    "dateUrl": "https://fomenki.ru/timetable/12-2026/",
+    "starts": {
+      "2026-12-22": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-22": "https://fomenki.ru/timetable/12-2026/"
+    }
   },
   {
     "id": "msk-cyrano",
@@ -41819,7 +42025,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://fomenki.ru/timetable/12-2026/"
+    "dateUrl": "https://fomenki.ru/timetable/12-2026/",
+    "starts": {
+      "2026-12-23": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-23": "https://fomenki.ru/timetable/12-2026/"
+    }
   },
   {
     "id": "msk-war-peace",
@@ -41844,7 +42058,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://fomenki.ru/timetable/12-2026/"
+    "dateUrl": "https://fomenki.ru/timetable/12-2026/",
+    "starts": {
+      "2026-12-24": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-24": "https://fomenki.ru/timetable/12-2026/"
+    }
   },
   {
     "id": "msk-fomenko-seagull",
@@ -41869,7 +42091,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://fomenki.ru/timetable/12-2026/"
+    "dateUrl": "https://fomenki.ru/timetable/12-2026/",
+    "starts": {
+      "2026-12-25": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-25": "https://fomenki.ru/timetable/12-2026/"
+    }
   },
   {
     "id": "msk-wolves-sheep",
@@ -41894,7 +42124,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://fomenki.ru/timetable/12-2026/"
+    "dateUrl": "https://fomenki.ru/timetable/12-2026/",
+    "starts": {
+      "2026-12-26": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-26": "https://fomenki.ru/timetable/12-2026/"
+    }
   },
   {
     "id": "msk-theatrical-novel",
@@ -41919,7 +42157,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://fomenki.ru/timetable/12-2026/"
+    "dateUrl": "https://fomenki.ru/timetable/12-2026/",
+    "starts": {
+      "2026-12-27": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-27": "https://fomenki.ru/timetable/12-2026/"
+    }
   },
   {
     "id": "msk-adams-will",
@@ -41944,7 +42190,19 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://fomenki.ru/timetable/12-2026/"
+    "dateUrl": "https://fomenki.ru/timetable/12-2026/",
+    "starts": {
+      "2026-12-28": [
+        "19:00"
+      ],
+      "2026-12-29": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-28": "https://fomenki.ru/timetable/12-2026/",
+      "2026-12-29": "https://fomenki.ru/timetable/12-2026/"
+    }
   },
   {
     "id": "msk-masha-vitya",
@@ -41969,7 +42227,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://fomenki.ru/timetable/12-2026/"
+    "dateUrl": "https://fomenki.ru/timetable/12-2026/",
+    "starts": {
+      "2026-12-30": [
+        "14:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-30": "https://fomenki.ru/timetable/12-2026/"
+    }
   },
   {
     "id": "msk-stepanchikovo",
@@ -41994,7 +42260,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://fomenki.ru/timetable/12-2026/"
+    "dateUrl": "https://fomenki.ru/timetable/12-2026/",
+    "starts": {
+      "2026-12-30": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-30": "https://fomenki.ru/timetable/12-2026/"
+    }
   },
   {
     "id": "msk-alice-mirror",
@@ -42019,7 +42293,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://fomenki.ru/timetable/12-2026/"
+    "dateUrl": "https://fomenki.ru/timetable/12-2026/",
+    "starts": {
+      "2026-12-31": [
+        "14:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-31": "https://fomenki.ru/timetable/12-2026/"
+    }
   },
   {
     "id": "msk-my-brel",
@@ -42044,7 +42326,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://fomenki.ru/timetable/12-2026/"
+    "dateUrl": "https://fomenki.ru/timetable/12-2026/",
+    "starts": {
+      "2026-12-31": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-31": "https://fomenki.ru/timetable/12-2026/"
+    }
   },
   {
     "id": "msk-melnikov-reopening",
@@ -42332,7 +42622,12 @@ const OV_EVENTS=[
     "from": "2027-01-06",
     "to": "2027-01-06",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2027-01-06": [
+        "18:00"
+      ]
+    }
   },
   {
     "id": "msk-zotov-hodila",
@@ -42356,7 +42651,12 @@ const OV_EVENTS=[
     "from": "2027-01-15",
     "to": "2027-01-15",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2027-01-15": [
+        "19:30"
+      ]
+    }
   },
   {
     "id": "msk-letov",
@@ -42428,7 +42728,12 @@ const OV_EVENTS=[
     "from": "2026-12-19",
     "to": "2026-12-19",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2026-12-19": [
+        "14:00"
+      ]
+    }
   },
   {
     "id": "msk-poetry-thinking",
@@ -42452,7 +42757,12 @@ const OV_EVENTS=[
     "from": "2026-12-17",
     "to": "2026-12-17",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2026-12-17": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-sperling",
@@ -42677,7 +42987,18 @@ const OV_EVENTS=[
       "2026-12-04",
       "2026-12-11",
       "2026-12-18"
-    ]
+    ],
+    "starts": {
+      "2026-12-04": [
+        "19:00"
+      ],
+      "2026-12-11": [
+        "19:00"
+      ],
+      "2026-12-18": [
+        "17:00"
+      ]
+    }
   },
   {
     "id": "msk-ges2-lost",
@@ -42730,7 +43051,15 @@ const OV_EVENTS=[
     "sessionDates": [
       "2026-12-12",
       "2026-12-26"
-    ]
+    ],
+    "starts": {
+      "2026-12-12": [
+        "12:30"
+      ],
+      "2026-12-26": [
+        "12:30"
+      ]
+    }
   },
   {
     "id": "msk-ges2-cleaning",
@@ -42884,7 +43213,18 @@ const OV_EVENTS=[
       "2027-01-17",
       "2027-01-24",
       "2027-02-07"
-    ]
+    ],
+    "starts": {
+      "2027-01-17": [
+        "11:00"
+      ],
+      "2027-01-24": [
+        "11:00"
+      ],
+      "2027-02-07": [
+        "11:00"
+      ]
+    }
   },
   {
     "id": "msk-garage-rowe",
@@ -42908,7 +43248,12 @@ const OV_EVENTS=[
     "from": "2026-12-20",
     "to": "2026-12-20",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2026-12-20": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-zotov-gospel",
@@ -42932,7 +43277,12 @@ const OV_EVENTS=[
     "from": "2026-12-26",
     "to": "2026-12-26",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2026-12-26": [
+        "15:00"
+      ]
+    }
   },
   {
     "id": "msk-peredelkino-bookplate",
@@ -42956,7 +43306,12 @@ const OV_EVENTS=[
     "from": "2026-12-19",
     "to": "2026-12-19",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2026-12-19": [
+        "13:00"
+      ]
+    }
   },
   {
     "id": "msk-dog-heart",
@@ -42980,7 +43335,12 @@ const OV_EVENTS=[
     "from": "2026-12-16",
     "to": "2026-12-16",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2026-12-16": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-dead-souls",
@@ -43004,7 +43364,12 @@ const OV_EVENTS=[
     "from": "2026-12-17",
     "to": "2026-12-17",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2026-12-17": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-fatal-eggs",
@@ -43484,7 +43849,12 @@ const OV_EVENTS=[
     "from": "2026-12-20",
     "to": "2026-12-20",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2026-12-20": [
+        "17:00"
+      ]
+    }
   },
   {
     "id": "msk-zotov-princess",
@@ -43508,7 +43878,17 @@ const OV_EVENTS=[
     "from": "2026-12-19",
     "to": "2026-12-20",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2026-12-19": [
+        "13:00",
+        "15:00"
+      ],
+      "2026-12-20": [
+        "13:00",
+        "15:00"
+      ]
+    }
   },
   {
     "id": "msk-zotov-me4ta",
@@ -43532,7 +43912,12 @@ const OV_EVENTS=[
     "from": "2026-12-17",
     "to": "2026-12-17",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2026-12-17": [
+        "19:30"
+      ]
+    }
   },
   {
     "id": "msk-zotov-design",
@@ -43556,7 +43941,12 @@ const OV_EVENTS=[
     "from": "2026-12-17",
     "to": "2026-12-17",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2026-12-17": [
+        "19:30"
+      ]
+    }
   },
   {
     "id": "msk-zotov-photo",
@@ -43580,7 +43970,12 @@ const OV_EVENTS=[
     "from": "2026-12-24",
     "to": "2026-12-24",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2026-12-24": [
+        "19:30"
+      ]
+    }
   },
   {
     "id": "msk-zotov-theatre",
@@ -43604,7 +43999,12 @@ const OV_EVENTS=[
     "from": "2027-01-21",
     "to": "2027-01-21",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2027-01-21": [
+        "19:30"
+      ]
+    }
   },
   {
     "id": "msk-zotov-architecture",
@@ -43628,7 +44028,12 @@ const OV_EVENTS=[
     "from": "2027-02-04",
     "to": "2027-02-04",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2027-02-04": [
+        "19:30"
+      ]
+    }
   },
   {
     "id": "msk-zotov-composer",
@@ -43652,7 +44057,12 @@ const OV_EVENTS=[
     "from": "2026-12-16",
     "to": "2026-12-16",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2026-12-16": [
+        "19:30"
+      ]
+    }
   },
   {
     "id": "msk-zotov-collage",
@@ -43676,7 +44086,12 @@ const OV_EVENTS=[
     "from": "2026-12-22",
     "to": "2026-12-22",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2026-12-22": [
+        "13:20"
+      ]
+    }
   },
   {
     "id": "msk-zotov-menagerie",
@@ -43700,7 +44115,12 @@ const OV_EVENTS=[
     "from": "2027-01-03",
     "to": "2027-01-03",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2027-01-03": [
+        "12:00"
+      ]
+    }
   },
   {
     "id": "msk-zotov-mobile",
@@ -43724,7 +44144,12 @@ const OV_EVENTS=[
     "from": "2027-01-04",
     "to": "2027-01-04",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2027-01-04": [
+        "12:00"
+      ]
+    }
   },
   {
     "id": "msk-zotov-tote",
@@ -43748,7 +44173,12 @@ const OV_EVENTS=[
     "from": "2027-01-05",
     "to": "2027-01-05",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2027-01-05": [
+        "12:00"
+      ]
+    }
   },
   {
     "id": "msk-zotov-textile",
@@ -43772,7 +44202,12 @@ const OV_EVENTS=[
     "from": "2027-01-06",
     "to": "2027-01-06",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2027-01-06": [
+        "12:00"
+      ]
+    }
   },
   {
     "id": "msk-zotov-minor",
@@ -43796,7 +44231,13 @@ const OV_EVENTS=[
     "from": "2027-01-30",
     "to": "2027-01-30",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2027-01-30": [
+        "18:00",
+        "20:00"
+      ]
+    }
   },
   {
     "id": "msk-zotov-constructivism",
@@ -44300,7 +44741,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-15": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "spb-arts-square-nutcracker",
@@ -44324,7 +44770,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-17": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "spb-zakharova-repin",
@@ -44377,7 +44828,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-21": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "spb-snowfall",
@@ -44431,7 +44887,19 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://bdt.spb.ru/afisha/"
+    "dateUrl": "https://bdt.spb.ru/afisha/",
+    "starts": {
+      "2026-12-19": [
+        "18:00"
+      ],
+      "2026-12-20": [
+        "15:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-19": "https://bdt.spb.ru/afisha/",
+      "2026-12-20": "https://bdt.spb.ru/afisha/"
+    }
   },
   {
     "id": "spb-bdt-backstage",
@@ -44481,7 +44949,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://bdt.spb.ru/afisha/"
+    "dateUrl": "https://bdt.spb.ru/afisha/",
+    "starts": {
+      "2026-12-22": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-22": "https://bdt.spb.ru/afisha/"
+    }
   },
   {
     "id": "spb-bdt-glory",
@@ -44506,7 +44982,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://bdt.spb.ru/afisha/"
+    "dateUrl": "https://bdt.spb.ru/afisha/",
+    "starts": {
+      "2026-12-23": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-23": "https://bdt.spb.ru/afisha/"
+    }
   },
   {
     "id": "spb-bdt-games",
@@ -44531,7 +45015,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://bdt.spb.ru/afisha/"
+    "dateUrl": "https://bdt.spb.ru/afisha/",
+    "starts": {
+      "2026-12-23": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-23": "https://bdt.spb.ru/afisha/"
+    }
   },
   {
     "id": "spb-bdt-happiness",
@@ -44556,7 +45048,23 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://bdt.spb.ru/afisha/"
+    "dateUrl": "https://bdt.spb.ru/afisha/",
+    "starts": {
+      "2026-12-25": [
+        "19:00"
+      ],
+      "2026-12-26": [
+        "19:00"
+      ],
+      "2026-12-27": [
+        "15:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-25": "https://bdt.spb.ru/afisha/",
+      "2026-12-26": "https://bdt.spb.ru/afisha/",
+      "2026-12-27": "https://bdt.spb.ru/afisha/"
+    }
   },
   {
     "id": "spb-bdt-human-voice",
@@ -44581,7 +45089,19 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://bdt.spb.ru/afisha/"
+    "dateUrl": "https://bdt.spb.ru/afisha/",
+    "starts": {
+      "2026-12-26": [
+        "19:00"
+      ],
+      "2026-12-27": [
+        "18:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-26": "https://bdt.spb.ru/afisha/",
+      "2026-12-27": "https://bdt.spb.ru/afisha/"
+    }
   },
   {
     "id": "spb-bdt-sisters",
@@ -44606,7 +45126,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://bdt.spb.ru/afisha/"
+    "dateUrl": "https://bdt.spb.ru/afisha/",
+    "starts": {
+      "2026-12-29": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-29": "https://bdt.spb.ru/afisha/"
+    }
   },
   {
     "id": "spb-bdt-luxembourg",
@@ -44631,7 +45159,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://bdt.spb.ru/afisha/"
+    "dateUrl": "https://bdt.spb.ru/afisha/",
+    "starts": {
+      "2026-12-29": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-29": "https://bdt.spb.ru/afisha/"
+    }
   },
   {
     "id": "spb-bdt-kaplan",
@@ -44656,7 +45192,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://bdt.spb.ru/afisha/"
+    "dateUrl": "https://bdt.spb.ru/afisha/",
+    "starts": {
+      "2026-12-30": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-30": "https://bdt.spb.ru/afisha/"
+    }
   },
   {
     "id": "spb-bdt-opera",
@@ -44681,7 +45225,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://bdt.spb.ru/afisha/"
+    "dateUrl": "https://bdt.spb.ru/afisha/",
+    "starts": {
+      "2026-12-31": [
+        "17:30"
+      ]
+    },
+    "startUrls": {
+      "2026-12-31": "https://bdt.spb.ru/afisha/"
+    }
   },
   {
     "id": "spb-bdt-nothing",
@@ -44706,7 +45258,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://bdt.spb.ru/afisha/"
+    "dateUrl": "https://bdt.spb.ru/afisha/",
+    "starts": {
+      "2026-12-15": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-15": "https://bdt.spb.ru/afisha/"
+    }
   },
   {
     "id": "spb-bdt-zholdak",
@@ -44731,7 +45291,19 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://bdt.spb.ru/afisha/"
+    "dateUrl": "https://bdt.spb.ru/afisha/",
+    "starts": {
+      "2026-12-19": [
+        "19:00"
+      ],
+      "2026-12-20": [
+        "18:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-19": "https://bdt.spb.ru/afisha/",
+      "2026-12-20": "https://bdt.spb.ru/afisha/"
+    }
   },
   {
     "id": "spb-bdt-brain",
@@ -44756,7 +45328,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://bdt.spb.ru/afisha/"
+    "dateUrl": "https://bdt.spb.ru/afisha/",
+    "starts": {
+      "2026-12-22": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-22": "https://bdt.spb.ru/afisha/"
+    }
   },
   {
     "id": "spb-bdt-if-only",
@@ -44806,7 +45386,19 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://bdt.spb.ru/afisha/"
+    "dateUrl": "https://bdt.spb.ru/afisha/",
+    "starts": {
+      "2026-12-29": [
+        "19:00"
+      ],
+      "2026-12-30": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-29": "https://bdt.spb.ru/afisha/",
+      "2026-12-30": "https://bdt.spb.ru/afisha/"
+    }
   },
   {
     "id": "spb-dmitriev",
@@ -44864,7 +45456,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-16": [
+        "13:00"
+      ]
+    }
   },
   {
     "id": "spb-palace-history",
@@ -44888,7 +45485,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-16": [
+        "15:00"
+      ]
+    }
   },
   {
     "id": "spb-fontanny-house",
@@ -44912,7 +45514,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-16": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "spb-sheremetev-music",
@@ -44936,7 +45543,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-17": [
+        "17:00"
+      ]
+    }
   },
   {
     "id": "spb-dmitriev-walk",
@@ -44960,7 +45572,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-18": [
+        "17:30"
+      ]
+    }
   },
   {
     "id": "spb-stage-magic",
@@ -45033,7 +45650,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-16": [
+        "18:00"
+      ]
+    }
   },
   {
     "id": "spb-theatre-scents",
@@ -45057,7 +45679,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-16": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "spb-ballet-walk",
@@ -45081,7 +45708,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-17": [
+        "17:00"
+      ]
+    }
   },
   {
     "id": "spb-vertov",
@@ -45159,7 +45791,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-16": [
+        "16:00"
+      ]
+    }
   },
   {
     "id": "spb-electricity",
@@ -45232,7 +45869,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-19": [
+        "14:00"
+      ]
+    }
   },
   {
     "id": "spb-dom-radio-restoration",
@@ -45256,7 +45898,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-22": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "spb-orkiko",
@@ -45280,7 +45927,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-25": [
+        "20:00"
+      ]
+    }
   },
   {
     "id": "spb-smirnov",
@@ -45333,7 +45985,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-29": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "spb-zifergauz",
@@ -45434,7 +46091,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-19": [
+        "20:00"
+      ]
+    }
   },
   {
     "id": "spb-hold-breath",
@@ -50058,7 +50720,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-19": [
+        "14:00"
+      ]
+    }
   },
   {
     "id": "msk-bulgakov-dmitriev-tour",
@@ -50082,7 +50749,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-19": [
+        "13:00"
+      ]
+    }
   },
   {
     "id": "msk-bulgakov-study",
@@ -50106,7 +50778,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-17": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-hammond-moscow",
@@ -50130,7 +50807,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-18": [
+        "19:30"
+      ]
+    }
   },
   {
     "id": "msk-letov-chumakova",
@@ -50154,7 +50836,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-22": [
+        "19:30"
+      ]
+    }
   },
   {
     "id": "msk-walk-in-silence",
@@ -50178,7 +50865,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-25": [
+        "20:00"
+      ]
+    }
   },
   {
     "id": "msk-scriabin-schubert",
@@ -50857,7 +51549,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-15": [
+        "19:30"
+      ]
+    }
   },
   {
     "id": "met-2000-fireworks",
@@ -52684,7 +53381,18 @@ const OV_EVENTS=[
       "2026-12-13",
       "2026-12-19",
       "2026-12-26"
-    ]
+    ],
+    "starts": {
+      "2026-12-13": [
+        "17:00"
+      ],
+      "2026-12-19": [
+        "19:00"
+      ],
+      "2026-12-26": [
+        "13:00"
+      ]
+    }
   },
   {
     "id": "msk-peredelkino-linocut",
@@ -52716,7 +53424,27 @@ const OV_EVENTS=[
       "2026-12-25",
       "2026-12-26",
       "2026-12-27"
-    ]
+    ],
+    "starts": {
+      "2026-12-18": [
+        "16:00"
+      ],
+      "2026-12-19": [
+        "15:00"
+      ],
+      "2026-12-20": [
+        "16:00"
+      ],
+      "2026-12-25": [
+        "16:00"
+      ],
+      "2026-12-26": [
+        "15:00"
+      ],
+      "2026-12-27": [
+        "16:00"
+      ]
+    }
   },
   {
     "id": "msk-zaryadye-stikhina",

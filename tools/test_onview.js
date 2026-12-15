@@ -890,13 +890,20 @@ test('winter suggestions use measured street lines without inferring a reverse p
     const row=rows('2026-12-21T12:00',pair,'',['spb-dmitriev'])[0];
     assert.equal(row.status,'event-closed');assert.equal(row.url,event('spb-dmitriev').calendar.url);
     assert.equal(states('2026-12-21T12:00',pair)[0],'within-hours');
-    assert.equal(states('2026-12-18T12:00',pair,'spb-dmitriev-walk')[0],'special');
+    const tour=event('spb-dmitriev-walk');
+    const v=venue(pair[0]);
+    assert.equal(ovArrivalCheck(v,'2026-12-18','12:00',{...tour,starts:undefined}).status,'special');
+    assert.equal(states('2026-12-18T12:00',pair,tour.id)[0],'before-start');
+    assert.equal(states('2026-12-18T17:30',pair,tour.id)[0],'at-start');
     assert.equal(states('2026-12-21T12:00',pair,'spb-dmitriev-walk')[0],'unconfirmed');
   });
 
   test('Session dates do not imply hours. When midnight intervenes use the actual arrival date',()=>{
     const stops=['msk-pushkin-gallery','msk-ges-2'],id='msk-ges2-masquerade';
-    assert.equal(states('2026-12-26T12:00',stops,id)[1],'special');
+    const v=venue(stops[1]);
+    assert.equal(ovArrivalCheck(v,'2026-12-26','12:00',{...event(id),starts:undefined}).status,'special');
+    assert.equal(states('2026-12-26T12:00',stops,id)[1],'before-start');
+    assert.equal(ovArrivalCheck(v,'2026-12-26','12:30',event(id)).status,'at-start');
     assert.equal(states('2026-12-25T12:00',stops,id)[1],'unconfirmed');
     assert.equal(states('2026-12-26T23:59',stops,id)[1],'unconfirmed');
     assert.equal(states('2026-12-26T12:00',stops,'msk-ges2-braille')[1],'unconfirmed');
@@ -1068,7 +1075,11 @@ test('Saint Petersburg distinguishes holiday hours, conflicting notices and an e
   assert.equal(at(theatre,'2027-01-05','14:00').status,'venue-closed');
   assert.equal(at(theatre,'2027-01-07','14:00').status,'venue-closed');
   assert.equal(at(theatre,'2027-01-08','18:00').status,'at-last-entry');
-  assert.equal(at(theatre,'2026-12-16','19:15','spb-video-lecture').status,'special');
+  const screening=at(theatre,'2026-12-16','19:15','spb-video-lecture');
+  assert.equal(screening.status,'after-start');
+  assert.deepEqual([...screening.starts],['18:00']);
+  const undated={...events.find(e=>e.id==='spb-video-lecture'),starts:undefined};
+  assert.equal(ovArrivalCheck(OV_VENUES.find(v=>v.venueId===theatre),'2026-12-16','19:15',undated).status,'special');
 });
 test('Saint Petersburg ticket sales times do not establish a last admission',()=>{
   const {OV_VENUES,ovArrivalCheck}=require('./check_onview');
@@ -1347,4 +1358,25 @@ test('Music in the studio is neither an authorship nor a score for the depicted 
   assert.throws(()=>validatePeople([wrong]));
   for(const deck of ['music-in-the-studio','portraits-and-studies'])
     assert.equal(OV_ROLE_DECKS.find(d=>d.id===deck).rounds.length,3);
+});
+
+test('an explicit theatre schedule takes precedence for times while conflicting BDT starts stay open',()=>{
+  const {ovArrivalCheck}=require('./check_onview');
+  const at=(id,day,time,choice)=>{
+    const e=events.find(e=>e.id===id),v=venues.find(v=>v.venueId===e.venueId);
+    return ovArrivalCheck(v,day,time,e,choice&&day+'T'+choice);
+  };
+  const row=at('msk-adams-will','2026-12-28','18:47');
+  assert.equal(row.status,'before-start');
+  assert.equal(row.url,'https://fomenki.ru/timetable/12-2026/');
+  assert.equal(at('msk-lito-diary','2026-12-19','14:00').status,'at-start');
+  for(const [id,day,time,first] of [['msk-christmas-memory','2026-12-31','12:01','12:00'],
+    ['msk-zotov-minor','2027-01-30','18:01','18:00'],['msk-blue-blue-bird','2027-01-06','13:01','13:00']]){
+    assert.equal(at(id,day,time).status,'before-start');
+    assert.equal(at(id,day,time,first).status,'after-start');
+  }
+  for(const id of ['spb-bdt-backstage','spb-bdt-if-only']){
+    const e=events.find(e=>e.id===id);
+    assert(!e.starts);
+  }
 });
