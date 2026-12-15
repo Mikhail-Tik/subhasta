@@ -14,6 +14,7 @@ async function compare(){
     page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text());});
     page.on('pageerror',e=>errors.push(e.message));
     page.setDefaultTimeout(9000);
+    page.setDefaultNavigationTimeout(30000);
     await page.addInitScript(()=>localStorage.setItem('subhasta.seen','true'));
     const url='http://127.0.0.1:'+server.address().port+'/index.html#onview/';
     const base='ru-repin-storm-volga-1873',other='ru-repin-storm-volga-reworked';

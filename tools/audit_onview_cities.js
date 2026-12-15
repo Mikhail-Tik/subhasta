@@ -189,8 +189,22 @@ async function audit(){
       await click('[data-ov-focus="'+city+'"]');
       await click('[data-ov-filter="current"]');
       const shown=await find('[data-ov-work]').evaluateAll(rows=>rows.map(r=>r.dataset.ovWork));
-      const wanted=OV_COLLECTION.filter(w=>w.show?.city===city&&(now(w.show)||w.show.permanent)
-        &&!OV_EVENTS.some(e=>e.id===w.checkAccess&&now(e)));
+      const day=ovVenueDay(city,instant);
+      const wanted=OV_COLLECTION.filter(w=>{
+        const x=w.show;
+        if(x?.city!==city||!['permanent','current'].includes(ovStatusAt(x,day)))return false;
+        if(OV_EVENTS.some(e=>e.id===w.checkAccess&&ovStatusAt(e,day)==='current'))return false;
+        // A gallery number can be documented while the building is closed.
+        if(x.from&&x.from===x.to)return true;
+        const venue=OV_VENUES.find(v=>v.venueId===x.venueId);
+        if(venue?.calendar?.closedDates.includes(day))return false;
+        return !OV_EVENTS.some(e=>e.venueId===x.venueId&&e.category==='exhibition'
+          &&e.from===x.from&&e.to===x.to&&e.workIds.includes(w.id)&&e.calendar?.closedDates.includes(day));
+      });
+      if(city==='Saint Petersburg'&&day==='2026-12-15'){
+        assert(!shown.includes('ru-moller-gogol'));
+        assert(shown.includes('ru-ivanov-apollo-study'));
+      }
       assert.deepEqual(shown,wanted.map(w=>w.id));
     }
     await click('[data-ov-focus="Moscow"]');

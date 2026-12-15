@@ -1672,3 +1672,4 @@ test('Kazan calendars respect late days, closures and the limit of the published
     assert(!ovVisitOptions('kzn-hermitage',day(d)).some(e=>e.id==='kzn-imperial-ball'));
   }
 });
+require('./test_onview_petersburg_art');

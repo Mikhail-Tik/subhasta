@@ -41007,6 +41007,1234 @@ const OV_COLLECTION=[
     "checked": "2026-12-15",
     "show": null,
     "comparisonUrl": "https://www.tate.org.uk/art/artworks/picasso-nude-woman-in-a-red-armchair-n06205"
+  },
+  {
+    "id": "ru-bonnard-paris-evening",
+    "artist": "Pierre Bonnard",
+    "artistRu": "Пьер Боннар",
+    "title": "Evening in Paris",
+    "titleRu": "Вечер в Париже",
+    "year": "1911",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "78 × 121 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "9105",
+      "url": "https://www.newestmuseum.ru/data/authors/b/bonnard_pierre/evening_in_paris.php",
+      "provenance": [
+        "В записи за 1918 год указано собрание Ивана Морозова. В Эрмитаже с 1948 года.",
+        "The 1918 entry names the collection of Ivan Morozov. In the Hermitage since 1948."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Сопоставьте «Утро» и «Вечер». На обоих холстах стоит 1911 год, но «Вечер» на два сантиметра уже. В Эрмитаже у них разные номера.",
+      "Compare Morning and Evening. Both canvases date from 1911, but Evening is two centimetres narrower. Each has its own Hermitage number."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/b/bonnard_pierre/morning_in_paris.php"
+  },
+  {
+    "id": "ru-bonnard-paris-morning",
+    "artist": "Pierre Bonnard",
+    "artistRu": "Пьер Боннар",
+    "title": "Morning in Paris",
+    "titleRu": "Утро в Париже",
+    "year": "1911",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "78 × 123 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "9107",
+      "url": "https://www.newestmuseum.ru/data/authors/b/bonnard_pierre/morning_in_paris.php",
+      "provenance": [
+        "В записи за 1918 год указано собрание Ивана Морозова. В Эрмитаже с 1948 года.",
+        "The 1918 entry names the collection of Ivan Morozov. In the Hermitage since 1948."
+      ]
+    },
+    "show": null,
+    "note": [
+      "При одинаковой высоте двух парижских видов «Утро» шире. В каталоге ГМНЗИ для обоих приведён номер 264. Эрмитаж различает их как 9107 и 9105.",
+      "The two Paris views are equally tall, but Morning is wider. Both records cite no. 264 at the State Museum of New Western Art. Their Hermitage numbers are 9107 and 9105."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/b/bonnard_pierre/evening_in_paris.php"
+  },
+  {
+    "id": "ru-bonnard-little-fauns",
+    "artist": "Pierre Bonnard",
+    "artistRu": "Пьер Боннар",
+    "title": "The Beginning of Spring. Little Fauns",
+    "titleRu": "Начало весны. Маленькие фавны",
+    "year": "1909",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "102 × 126 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "9106",
+      "url": "https://www.newestmuseum.ru/data/authors/b/bonnard_pierre/beginning_of_spring_small_fauns/index.php",
+      "provenance": [
+        "В записи за 1918 год указано собрание Ивана Морозова. В Эрмитаже с 1948 года.",
+        "The 1918 entry names the collection of Ivan Morozov. In the Hermitage since 1948."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Сравните «Маленьких фавнов» и «Поезд и шаланды». Оба холста датированы 1909 годом и происходят из одного собрания, но в Эрмитаж они попали с разницей в 18 лет.",
+      "Compare Little Fauns with Train and Barges. Both paintings date from 1909 and come from the same collection. They entered the Hermitage eighteen years apart."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/b/bonnard_pierre/train_and_bardes.php"
+  },
+  {
+    "id": "ru-bonnard-over-fence",
+    "artist": "Pierre Bonnard",
+    "artistRu": "Пьер Боннар",
+    "title": "Over the Fence",
+    "titleRu": "За забором",
+    "year": "1895",
+    "medium": [
+      "Картон, масло",
+      "oil on cardboard"
+    ],
+    "size": "31 × 35 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "7709",
+      "url": "https://www.newestmuseum.ru/data/authors/b/bonnard_pierre/over_the_fence/index.php",
+      "provenance": [
+        "ГМНЗИ называет Михаила Морозова и Маргариту Морозову (с 1903 года). В 1925 году работа поступила из Третьяковской галереи. Указаны Наркомпрос в 1931-м и Эрмитаж в 1934-м.",
+        "The record names Mikhail Morozov and, from 1903, Margarita Morozova. The work came from the Tretyakov Gallery in 1925. It lists the People’s Commissariat for Education in 1931 and the Hermitage in 1934."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Боннар пишет маслом по картону. У пейзажа в Дофине основа деревянная. Эти два материала легко упустить, если читать только названия.",
+      "Bonnard painted in oil on cardboard here. Landscape in Dauphiné has a wooden support. The titles alone omit this distinction."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/b/bonnard_pierre/landscape_in_dauphine.php"
+  },
+  {
+    "id": "ru-bonnard-dauphine",
+    "artist": "Pierre Bonnard",
+    "artistRu": "Пьер Боннар",
+    "title": "Landscape in Dauphiné",
+    "titleRu": "Пейзаж в Дофине",
+    "year": "c. 1899",
+    "medium": [
+      "Дерево, масло",
+      "oil on wood"
+    ],
+    "size": "43 × 54 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "7757",
+      "url": "https://www.newestmuseum.ru/data/authors/b/bonnard_pierre/landscape_in_dauphine.php",
+      "provenance": [
+        "В записи за 1918 год указано собрание Ивана Морозова. В 1933 году упомянут Наркомпрос. В Эрмитаже с 1934 года.",
+        "The 1918 entry names the collection of Ivan Morozov. The People’s Commissariat for Education is listed in 1933. In the Hermitage since 1934."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В списке работ у Боннара стоит 1899 год. У самой картины перед годом есть уточнение «Ок.». Сохраняем приблизительную датировку.",
+      "The artist’s list gives 1899. The individual painting record qualifies this with “circa”, which is retained here."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Ок. 1899",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/b/bonnard_pierre/over_the_fence/index.php"
+  },
+  {
+    "id": "ru-bonnard-train-barges",
+    "artist": "Pierre Bonnard",
+    "artistRu": "Пьер Боннар",
+    "title": "Train and Barges (Freight Train)",
+    "titleRu": "Поезд и шаланды (Товарный поезд)",
+    "year": "1909",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "77 × 108 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "6537",
+      "url": "https://www.newestmuseum.ru/data/authors/b/bonnard_pierre/train_and_bardes.php",
+      "provenance": [
+        "В записи за 1918 год указано собрание Ивана Морозова. В Эрмитаже с 1930 года.",
+        "The 1918 entry names the collection of Ivan Morozov. In the Hermitage since 1930."
+      ]
+    },
+    "show": null,
+    "note": [
+      "«Товарный поезд» дан в скобках как второе название. Номер 6537 и размер 77 × 108 см относятся к одному полотну.",
+      "Freight Train appears in parentheses as an alternative title. No. 6537 and the measurement 77 × 108 cm refer to a single canvas."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/b/bonnard_pierre/beginning_of_spring_small_fauns/index.php"
+  },
+  {
+    "id": "ru-bonnard-paris-corner",
+    "artist": "Pierre Bonnard",
+    "artistRu": "Пьер Боннар",
+    "title": "A Corner of Paris",
+    "titleRu": "Уголок Парижа",
+    "year": "c. 1905",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "51 × 51 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "9025",
+      "url": "https://www.newestmuseum.ru/data/authors/b/bonnard_pierre/area_of_paris.php",
+      "provenance": [
+        "В записи за 1918 год указано собрание Ивана Морозова. В Эрмитаже с 1948 года.",
+        "The 1918 entry names the collection of Ivan Morozov. In the Hermitage since 1948."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Здесь Боннар выбирает квадрат. В «Утре в Париже» при той же городской теме ширина холста больше высоты на 45 см.",
+      "Bonnard chose a square here. In Morning in Paris, another view of the city, the canvas is 45 cm wider than it is tall."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Ок. 1905",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/b/bonnard_pierre/morning_in_paris.php"
+  },
+  {
+    "id": "ru-monet-dieppe-cliffs",
+    "artist": "Claude Monet",
+    "artistRu": "Клод Моне",
+    "title": "On the Cliffs near Dieppe",
+    "titleRu": "На крутых берегах близ Дьеппа",
+    "year": "1897",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "65.4 × 100.2 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "8992",
+      "url": "https://www.newestmuseum.ru/data/authors/m/monet_claude/on_the_steep_banks_near_dieppe.php",
+      "provenance": [
+        "В записи за 1918 год указано собрание Сергея Щукина. В Эрмитаже с 1948 года.",
+        "The 1918 entry names the collection of Sergei Shchukin. In the Hermitage since 1948."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В названии Моне уточняет, откуда открыт вид на побережье. В каталоге сохранены обе дробные величины размера, вплоть до миллиметра.",
+      "The title locates the viewpoint on the cliffs near Dieppe. The catalogue gives both dimensions to the nearest millimetre."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-gauguin-idol",
+    "artist": "Paul Gauguin",
+    "artistRu": "Поль Гоген",
+    "title": "Idol. Rave te hiti aamu",
+    "titleRu": "Идол. Rave te hiti aamu",
+    "year": "1898",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "73.5 × 92 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "9121",
+      "url": "https://www.newestmuseum.ru/data/authors/g/gauguin_paul/rave_te_hiti_aamu/index.php",
+      "provenance": [
+        "В записи перечислены парижская галерея Амбруаза Воллара, собрание Сергея Щукина в Москве (1918) и Эрмитаж (1948).",
+        "The record lists Ambroise Vollard’s Paris gallery, the collection of Sergei Shchukin in Moscow (1918) and the Hermitage (1948)."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В заголовке ГМНЗИ последнее слово передано как «aamu», а в строке с подписью художника как «aavu». Обе формы относятся к № 9121.",
+      "The catalogue title ends in “aamu”, while the artist’s inscription is transcribed as “aavu”. Both spellings occur in the record for no. 9121."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-gauguin-month-of-mary",
+    "artist": "Paul Gauguin",
+    "artistRu": "Поль Гоген",
+    "title": "Te avae no Maria. The Month of Mary (Woman Holding Flowers)",
+    "titleRu": "Te avae no Maria. Месяц Марии (Женщина с цветами в руках)",
+    "year": "1899",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "96 × 74.5 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "6515",
+      "url": "https://www.newestmuseum.ru/data/authors/g/gauguin_paul/te_avae_no_marie.php",
+      "provenance": [
+        "В записи за 1918 год указано собрание Сергея Щукина. В Эрмитаже с 1930 года.",
+        "The 1918 entry names the collection of Sergei Shchukin. In the Hermitage since 1930."
+      ]
+    },
+    "show": null,
+    "note": [
+      "У названия три части. Таитянскую строку сопровождают «Месяц Марии» и описание женщины с цветами. У всех трёх один инвентарный номер.",
+      "The title has three parts. The Tahitian wording is followed by The Month of Mary and a description of the woman holding flowers. All three belong to one inventory entry."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/g/gauguin_paul/three_taityanki.php"
+  },
+  {
+    "id": "ru-gauguin-picking-fruit",
+    "artist": "Paul Gauguin",
+    "artistRu": "Поль Гоген",
+    "title": "Man Picking Fruit from a Tree",
+    "titleRu": "Мужчина, собирающий плоды с дерева",
+    "year": "1897",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "91.8 × 73.2 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "9118",
+      "url": "https://www.newestmuseum.ru/data/authors/g/gauguin_paul/man_who_gathers_the_fruit_of_the_tree.php",
+      "provenance": [
+        "В записи за 1918 год указано собрание Сергея Щукина. В Эрмитаже с 1948 года.",
+        "The 1918 entry names the collection of Sergei Shchukin. In the Hermitage since 1948."
+      ]
+    },
+    "show": null,
+    "note": [
+      "У этой вертикальной композиции высота 91,8 см. У «Сцены из жизни таитян» она почти такая же, но холст вытянут в ширину.",
+      "This vertical composition is 91.8 cm tall. Scene from Tahitian Life is nearly as tall, yet its canvas extends horizontally."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/g/gauguin_paul/scene_from_tahitian_life/index.php"
+  },
+  {
+    "id": "ru-gauguin-tahitian-scene",
+    "artist": "Paul Gauguin",
+    "artistRu": "Поль Гоген",
+    "title": "Scene from Tahitian Life",
+    "titleRu": "Сцена из жизни таитян",
+    "year": "1896",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "90 × 125.7 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "6517",
+      "url": "https://www.newestmuseum.ru/data/authors/g/gauguin_paul/scene_from_tahitian_life/index.php",
+      "provenance": [
+        "В записи за 1918 год указано собрание Сергея Щукина. В Эрмитаже с 1930 года.",
+        "The 1918 entry names the collection of Sergei Shchukin. In the Hermitage since 1930."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Прочитайте размер в порядке «высота × ширина». Ширина полотна на 35,7 см больше его высоты.",
+      "Read the height before the width. The canvas is 35.7 cm wider than it is tall."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/g/gauguin_paul/man_who_gathers_the_fruit_of_the_tree.php"
+  },
+  {
+    "id": "ru-gauguin-yellow-ground",
+    "artist": "Paul Gauguin",
+    "artistRu": "Поль Гоген",
+    "title": "Three Women against a Yellow Background",
+    "titleRu": "Три женщины на желтом фоне",
+    "year": "1899",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "67 × 72 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "7708",
+      "url": "https://www.newestmuseum.ru/data/authors/g/gauguin_paul/three_taityanki.php",
+      "provenance": [
+        "В записи за 1918 год указано собрание Ивана Морозова. В 1932 году упомянут Наркомпрос. В Эрмитаже с 1934 года.",
+        "The 1918 entry names the collection of Ivan Morozov. The People’s Commissariat for Education is listed in 1932. In the Hermitage since 1934."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Сравните две работы 1899 года. У «Трёх женщин» почти квадратное поле, у «Месяца Марии» — вытянутое по вертикали.",
+      "Compare the two paintings from 1899. Three Women is nearly square, while The Month of Mary has a vertical format."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/g/gauguin_paul/te_avae_no_marie.php"
+  },
+  {
+    "id": "ru-gauguin-foot-mountain",
+    "artist": "Paul Gauguin",
+    "artistRu": "Поль Гоген",
+    "title": "Fatate te Mouà. At the Foot of the Mountain (The Great Tree)",
+    "titleRu": "Fatate te Mouà. У подножия горы (Большое дерево)",
+    "year": "1892",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "68 × 92 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "8977",
+      "url": "https://www.newestmuseum.ru/data/authors/g/gauguin_paul/fatata_te_moua.php",
+      "provenance": [
+        "В записи за 1918 год указано собрание Ивана Морозова. В Эрмитаже с 1948 года.",
+        "The 1918 entry names the collection of Ivan Morozov. In the Hermitage since 1948."
+      ]
+    },
+    "show": null,
+    "note": [
+      "«Большое дерево» — второе название того же пейзажа. Каталог объединяет его с таитянским заглавием в записи № 8977.",
+      "The Great Tree is an alternative title for this landscape. The catalogue places it alongside the Tahitian title in record no. 8977."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-matisse-sunflowers-vase",
+    "artist": "Henri Matisse",
+    "artistRu": "Анри Матисс",
+    "title": "Sunflowers in a Vase",
+    "titleRu": "Подсолнечники в вазе",
+    "year": "1898",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "46 × 37.8 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "7706",
+      "url": "https://www.newestmuseum.ru/data/authors/m/matisse_henri/ge_7706/index.php",
+      "provenance": [
+        "До 1918 года в собрании М. И. Цейтлина. В 1925 году работа поступила из Государственного музейного фонда. В 1933 году указан Наркомпрос, с 1934 года — Эрмитаж.",
+        "In M. I. Tseitlin’s collection before 1918. Received from the State Museum Fund in 1925. The record lists the People’s Commissariat for Education in 1933 and the Hermitage from 1934."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Поставьте рядом два букета Матисса. Холст с каллами 1912 года ровно на метр выше ранних «Подсолнечников».",
+      "Set the two Matisse bouquets side by side. The canvas with calla lilies from 1912 is exactly one metre taller than the earlier Sunflowers."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/m/matisse_henri/callas.php"
+  },
+  {
+    "id": "ru-matisse-calla-lilies",
+    "artist": "Henri Matisse",
+    "artistRu": "Анри Матисс",
+    "title": "Bouquet of Flowers. Calla Lilies (Flowers in a Grey Vase / On the Veranda)",
+    "titleRu": "Букет цветов. Каллы (Букет цветов в серой вазе / На веранде)",
+    "year": "1912",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "146 × 97 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "7700",
+      "url": "https://www.newestmuseum.ru/data/authors/m/matisse_henri/callas.php",
+      "provenance": [
+        "В записи за 1918 год указано собрание Сергея Щукина. В 1932 году упомянут Наркомпрос. В Эрмитаже с 1934 года.",
+        "The 1918 entry names the collection of Sergei Shchukin. The People’s Commissariat for Education is listed in 1932. In the Hermitage since 1934."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В названии перечислены цветы, цвет вазы и место действия. С «Вазой с ирисами» эту картину объединяет 1912 год, но высота различается на 28,4 см.",
+      "The name gives the flowers, the colour of the vase and the setting. Both this painting and Vase with Irises date from 1912. Their heights differ by 28.4 cm."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/m/matisse_henri/vase_with_irises.php"
+  },
+  {
+    "id": "ru-matisse-irises",
+    "artist": "Henri Matisse",
+    "artistRu": "Анри Матисс",
+    "title": "Vase with Irises",
+    "titleRu": "Ваза с ирисами",
+    "year": "1912",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "117.6 × 100 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "8965",
+      "url": "https://www.newestmuseum.ru/data/authors/m/matisse_henri/vase_with_irises.php",
+      "provenance": [
+        "В записи за 1918 год указано собрание Сергея Щукина. В Эрмитаже с 1948 года.",
+        "The 1918 entry names the collection of Sergei Shchukin. In the Hermitage since 1948."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Один из двух букетов 1912 года в собрании Щукина. У «Ирисов» ширина ровно метр, у «Калл» — 97 см.",
+      "Compare two bouquets from 1912 in Shchukin’s collection. The irises occupy a canvas exactly one metre wide. The calla lilies measure 97 cm across."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/m/matisse_henri/callas.php"
+  },
+  {
+    "id": "ru-matisse-wife-1913",
+    "artist": "Henri Matisse",
+    "artistRu": "Анри Матисс",
+    "title": "Portrait of the Artist’s Wife",
+    "titleRu": "Портрет жены художника",
+    "year": "1913",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "146.8 × 97.5 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "9156",
+      "url": "https://www.newestmuseum.ru/data/authors/m/matisse_henri/portrait_of_the_artist_wife.php",
+      "provenance": [
+        "В записи за 1918 год указано собрание Сергея Щукина. В Эрмитаже с 1948 года.",
+        "The 1918 entry names the collection of Sergei Shchukin. In the Hermitage since 1948."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Портрет почти совпадает по формату с «Каллами» предыдущего года. Для различения достаточно сверить сюжет и инвентарь 9156 и 7700.",
+      "The portrait almost matches the format of Calla Lilies from the previous year. Check the subjects and the inventory numbers 9156 and 7700."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/m/matisse_henri/callas.php"
+  },
+  {
+    "id": "ru-ivanov-apollo-study",
+    "artist": "Alexander Ivanov",
+    "artistRu": "Александр Иванов",
+    "title": "Apollo, Hyacinthus and Cyparissus Making Music and Singing",
+    "titleRu": "Аполлон, Гиацинт и Кипарис, занимающиеся музыкой и пением",
+    "year": "1831",
+    "medium": [
+      "Бумага на холсте, масло",
+      "oil on paper mounted on canvas"
+    ],
+    "size": "33.7 × 42.5 cm",
+    "collection": {
+      "inventory": "Ж-5262",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/ivanov_a._a._apollon_giacint_i_kiparis_zanimayuschiesya_muzikoy_i_peniem._1831._zh-5262/index.php",
+      "provenance": [
+        "В 1917 году поступил из собрания М. П. Боткина в Петрограде.",
+        "Received in 1917 from M. P. Botkin’s collection in Petrograd."
+      ],
+      "venueId": "spb-rusmuseum-mikhailovsky"
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-mikhailovsky",
+      "venue": "State Russian Museum, Mikhailovsky Palace",
+      "city": "Saint Petersburg",
+      "title": "Gallery 15",
+      "titleRu": "Зал 15",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/ivanov_a._a._apollon_giacint_i_kiparis_zanimayuschiesya_muzikoy_i_peniem._1831._zh-5262/index.php",
+      "galleryAsOf": "2026-12-15"
+    },
+    "note": [
+      "Слово «эскиз» ищите в музейном комментарии. Иванов написал эту сцену на бумаге, закреплённой на холсте. Картина, к которой относится этот эскиз, хранится в Третьяковской галерее.",
+      "The museum’s note identifies this as a study on paper mounted on canvas. The painting for which Ivanov made the study is in the Tretyakov Gallery."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-moller-gogol",
+    "artist": "Fyodor Moller",
+    "artistRu": "Фёдор Моллер",
+    "title": "Portrait of Nikolai Gogol",
+    "titleRu": "Портрет Н. В. Гоголя",
+    "year": "early 1840s",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "46.3 × 37 cm",
+    "collection": {
+      "inventory": "Ж-3476",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/moller_fa_portret_nvgogolya_nachalo_1840_h_zh_3476/index.php",
+      "provenance": [
+        "В 1923 году поступил из Строгановского дворца-музея. Среди прежних собраний музей называет Кочубеев в Царском Селе.",
+        "Received in 1923 from the Stroganov Palace Museum. The museum lists the Kochubey collection at Tsarskoye Selo among the earlier collections."
+      ],
+      "venueId": "spb-rusmuseum-engineers-castle"
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "Gallery 204a",
+      "titleRu": "Зал 204 а",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/moller_fa_portret_nvgogolya_nachalo_1840_h_zh_3476/index.php",
+      "galleryAsOf": "2026-12-15"
+    },
+    "note": [
+      "Сравните Гоголя у Моллера и Булгаковой. Между написанным при жизни писателя портретом и картиной 1980 года прошло больше столетия.",
+      "Compare Moller’s portrait, painted during Gogol’s lifetime, with Bulgakova’s interpretation of the writer more than a century later."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Начало 1840-х",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/bulgakova_o._v._nikolay_vasilevich_gogol._1980._zh-11267/index.php"
+  },
+  {
+    "id": "ru-burliuk-kamensky",
+    "artist": "David Burliuk",
+    "artistRu": "Давид Бурлюк",
+    "title": "Portrait of the Futurist Poet Vasily Kamensky",
+    "titleRu": "Портрет поэта-футуриста Василия Каменского",
+    "year": "1917",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "104 × 104 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-10133",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/burlyuk_d.d._portret_poeta-futurista_vasiliya_kamenskogo._1917._zh-10133/index.php",
+      "provenance": [
+        "В 1980 году поступил от В. В. Каменского из Москвы.",
+        "Received in 1980 from V. V. Kamensky in Moscow."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Бурлюк вписал портрет в квадрат со стороной 104 см. В комментарии к работе открывается ещё одна профессия поэта Каменского. Он был одним из первых российских авиаторов.",
+      "Burliuk used a square canvas measuring 104 cm on each side. The museum introduces another side of the poet Kamensky, one of Russia’s pioneering aviators."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-ugarov-petrov",
+    "artist": "Boris Ugarov",
+    "artistRu": "Борис Угаров",
+    "title": "Portrait of the Composer Andrei Petrov",
+    "titleRu": "Портрет композитора А. П. Петрова",
+    "year": "1971",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "150 × 110.5 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-8798",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/ugarov_b._s._portret_kompozitora_a._p._petrova._1971._zh-8798/index.php",
+      "provenance": [
+        "В записи Русского музея Ж-8798 нет сведений о поступлении.",
+        "The Russian Museum record Ж-8798 gives no acquisition history."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Найдите в биографии Петрова балет «Сотворение мира». Музей датирует музыку 1968 годом, а портрет написан тремя годами позже.",
+      "Find The Creation of the World in Petrov’s biography. The museum dates the ballet score to 1968. Ugarov painted the portrait three years later."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-bulgakova-gogol",
+    "artist": "Olga Bulgakova",
+    "artistRu": "Ольга Булгакова",
+    "title": "Nikolai Gogol",
+    "titleRu": "Николай Васильевич Гоголь",
+    "year": "1980",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "150 × 100 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-11267",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/bulgakova_o._v._nikolay_vasilevich_gogol._1980._zh-11267/index.php",
+      "provenance": [
+        "Русский музей получил картину от Ольги Булгаковой в 1985 году.",
+        "The Russian Museum received the painting from Olga Bulgakova in 1985."
+      ]
+    },
+    "show": null,
+    "note": [
+      "У Булгаковой персонажи Гоголя оживают рядом с писателем. Сравните эту сцену с камерным портретом Моллера. Высота холста Булгаковой — ровно полтора метра.",
+      "Bulgakova brings Gogol’s characters to life beside the writer. Compare this scene, on a canvas 150 cm high, with Moller’s small portrait."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/moller_fa_portret_nvgogolya_nachalo_1840_h_zh_3476/index.php"
+  },
+  {
+    "id": "ru-samokhvalov-blok",
+    "artist": "Alexander Samokhvalov",
+    "artistRu": "Александр Самохвалов",
+    "title": "Alexander Blok on a Workers’ Picket Line",
+    "titleRu": "Александр Блок в рабочем пикете",
+    "year": "1964",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "200 × 150 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-8165",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/samohvalov_a._n._aleksandr_blok_v_rabochem_pikete._1964._zh-8165/index.php",
+      "provenance": [
+        "Поступила в 1966 году через Министерство культуры РСФСР.",
+        "Received in 1966 through the Ministry of Culture of the Russian SFSR."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В мемуарах Самохвалов вспоминает, что видел Блока на поэтическом вечере. О встрече с ним у костра рабочего пикета художнику рассказал Маяковский.",
+      "Samokhvalov recalled seeing Blok at a poetry reading. It was Mayakovsky who told him about meeting the poet beside the fire on a workers’ picket line."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-moiseyenko-memory-poet",
+    "artist": "Yevsey Moiseyenko",
+    "artistRu": "Евсей Моисеенко",
+    "title": "In Memory of the Poet",
+    "titleRu": "Памяти поэта",
+    "year": "1984–1985",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "150 × 170 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "ЖС-58",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/moiseenko_e._e._pamyati_poeta._19841985._zhs-58/index.php",
+      "provenance": [
+        "В записи Русского музея ЖС-58 нет сведений о поступлении.",
+        "The Russian Museum record ЖС-58 gives no acquisition history."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Имя Пушкина появляется в рубрике «Пушкин и его окружение». В самом названии художник оставил только слово «поэт».",
+      "Pushkin’s name appears in the museum’s subject tag “Pushkin and his circle”. The title itself simply refers to the poet."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-lanceray-petersburg-xviii",
+    "artist": "Eugene Lanceray",
+    "artistRu": "Евгений Лансере",
+    "title": "Petersburg in the Early Eighteenth Century",
+    "titleRu": "Петербург начала XVIII века",
+    "year": "1906",
+    "medium": [
+      "Бумага, темпера",
+      "tempera on paper"
+    ],
+    "size": "58.5 × 111.5 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-2145",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/lansere_e._e._peterburg_nachala_xviii_veka._1906._zh-2145/index.php",
+      "provenance": [
+        "В записи Русского музея Ж-2145 нет сведений о поступлении.",
+        "The Russian Museum record Ж-2145 gives no acquisition history."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Найдите здание Двенадцати коллегий. Этот ориентир помог Лансере представить, как к Васильевскому острову подплывает лодка. В заглавии — эпоха Петра, в каталоге — дата 1906.",
+      "Look for the Twelve Collegia. The building helped Lanceray imagine a boat approaching Vasilyevsky Island. The title refers to Peter’s era. The work dates from 1906."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/alekseev_f._ya._vid_angliyskoy_naberezhnoy_so_storoni_vasilevskogo_ostrova._1810-e._zh-5050/index.php"
+  },
+  {
+    "id": "ru-alekseyev-castle-fontanka",
+    "artist": "Fyodor Alekseyev",
+    "artistRu": "Фёдор Алексеев",
+    "title": "View of St Michael’s Castle in Petersburg from the Fontanka",
+    "titleRu": "Вид на Михайловский замок в Петербурге со стороны Фонтанки",
+    "year": "c. 1800",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "156 × 185 cm",
+    "collection": {
+      "inventory": "Ж-3293",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/alekseev_fya_vid_na_mih_zamok_s_fontanki_ok1800_zh_3293/index.php",
+      "provenance": [
+        "В записи Русского музея Ж-3293 нет сведений о поступлении.",
+        "The Russian Museum record Ж-3293 gives no acquisition history."
+      ],
+      "venueId": "spb-rusmuseum-engineers-castle"
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "Gallery 232. Dining Room",
+      "titleRu": "Зал 232. Столовый зал",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/alekseev_fya_vid_na_mih_zamok_s_fontanki_ok1800_zh_3293/index.php",
+      "galleryAsOf": "2026-12-15"
+    },
+    "note": [
+      "Алексеев смотрит на замок с Фонтанки. У Мартынова угол зрения иной. Найдите в музейном комментарии название моста, с которого открывается второй вид.",
+      "Alekseyev looks towards the castle from the Fontanka. Martynov chose a different viewpoint. Find the name of the bridge in the museum’s note on the second painting."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Ок. 1800",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/martinov_a._e._vid_mihaylovskogo_zamka_v_peterburge._1815._zh-6352/index.php"
+  },
+  {
+    "id": "ru-martynov-castle",
+    "artist": "Andrei Martynov",
+    "artistRu": "Андрей Мартынов",
+    "title": "View of St Michael’s Castle in Petersburg",
+    "titleRu": "Вид Михайловского замка в Петербурге",
+    "year": "1815",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "66 × 81.5 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-6352",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/martinov_a._e._vid_mihaylovskogo_zamka_v_peterburge._1815._zh-6352/index.php",
+      "provenance": [
+        "В записи Русского музея Ж-6352 нет сведений о поступлении.",
+        "The Russian Museum record Ж-6352 gives no acquisition history."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Музей называет точку обзора — Конюшенный мост. Справа от замка найдите постройки Конюшенного ведомства и сравните их положение с видом Алексеева.",
+      "The museum locates the viewpoint at Konyushenny Bridge. Find the Court Stables to the right of the castle and compare the composition with Alekseyev’s view."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/alekseev_fya_vid_na_mih_zamok_s_fontanki_ok1800_zh_3293/index.php"
+  },
+  {
+    "id": "ru-alekseyev-palace-embankment",
+    "artist": "Fyodor Alekseyev",
+    "artistRu": "Фёдор Алексеев",
+    "title": "View of the Palace Embankment from the Peter and Paul Fortress",
+    "titleRu": "Вид Дворцовой набережной от Петропавловской крепости",
+    "year": "1790s",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "72 × 107 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-3292",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/alekseev_f._ya._vid_dvorcovoy_naberezhnoy_ot_petropavlovskoy_kreposti._1790-e._zh-3292/index.php",
+      "provenance": [
+        "В 1930 году картина поступила из Государственного Эрмитажа.",
+        "Received from the State Hermitage Museum in 1930."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Музей называет полотно повторением-вариантом. У картины в Третьяковской галерее есть точная дата — 1794 год. Петербургскую работу каталог датирует десятилетием.",
+      "The museum describes this painting as a variant by the artist. The Tretyakov Gallery’s version is dated 1794. The Petersburg catalogue dates its own canvas to the decade."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "1790-е",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/alekseev_f._ya._vid_petropavlovskoy_kreposti_i_dvorcovoy_naberezhnoy._1799._zh-5048/index.php"
+  },
+  {
+    "id": "ru-vorobyov-sphinxes",
+    "artist": "Maxim Vorobyov",
+    "artistRu": "Максим Воробьёв",
+    "title": "The Neva Embankment at the Academy of Arts. The Landing with Egyptian Sphinxes by Day",
+    "titleRu": "Набережная Невы у Академии художеств. Вид пристани с египетскими сфинксами днем",
+    "year": "1835",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "75 × 111 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-5122",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/vorobev_m._n._naberezhnaya_nevi_u_akademii_hudozhestv._vid_pristani_s_egipetskimi_sfinksami_dnem._18/index.php",
+      "provenance": [
+        "В записи Русского музея Ж-5122 нет сведений о поступлении.",
+        "The Russian Museum record Ж-5122 gives no acquisition history."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Сверяя виды на пристань у Академии художеств, обратите внимание на последнее слово заглавия. Воробьёв писал набережную в разное время суток.",
+      "When comparing views of the landing by the Academy of Arts, check the final words of the title. Vorobyov painted the embankment at different times of day."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/18_19/alekseev_fya__vid_na_admiralteystvo_i_dvorcovuyu_naberezhnuyu_ot_pervogo_kadetskogo_korpusa_1810_e_z/index.php"
+  },
+  {
+    "id": "ru-alekseyev-admiralty",
+    "artist": "Fyodor Alekseyev",
+    "artistRu": "Фёдор Алексеев",
+    "title": "View of the Admiralty and Palace Embankment from the First Cadet Corps",
+    "titleRu": "Вид на Адмиралтейство и Дворцовую набережную от Первого кадетского корпуса",
+    "year": "1810s",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "138 × 178 cm",
+    "collection": {
+      "inventory": "Ж-5813",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/18_19/alekseev_fya__vid_na_admiralteystvo_i_dvorcovuyu_naberezhnuyu_ot_pervogo_kadetskogo_korpusa_1810_e_z/index.php",
+      "provenance": [
+        "В 1930 году картина поступила из Государственного Эрмитажа.",
+        "Received from the State Hermitage Museum in 1930."
+      ],
+      "venueId": "spb-rusmuseum-engineers-castle"
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "Gallery 235. State Bedchamber of Empress Maria Feodorovna",
+      "titleRu": "Зал 235. Парадная Опочивальня императрицы Марии Федоровны",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/18_19/alekseev_fya__vid_na_admiralteystvo_i_dvorcovuyu_naberezhnuyu_ot_pervogo_kadetskogo_korpusa_1810_e_z/index.php",
+      "galleryAsOf": "2026-12-15"
+    },
+    "note": [
+      "В заглавии есть и место наблюдения, и вид на другом берегу. Сравните эту панораму с видом Английской набережной того же десятилетия.",
+      "The title identifies both the viewpoint and the scene across the river. Compare this panorama with Alekseyev’s view of the English Embankment from the same decade."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "1810-е",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/alekseev_f._ya._vid_angliyskoy_naberezhnoy_so_storoni_vasilevskogo_ostrova._1810-e._zh-5050/index.php"
+  },
+  {
+    "id": "ru-alekseyev-english-embankment",
+    "artist": "Fyodor Alekseyev",
+    "artistRu": "Фёдор Алексеев",
+    "title": "View of the English Embankment from Vasilyevsky Island",
+    "titleRu": "Вид Английской набережной со стороны Васильевского острова",
+    "year": "1810s",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "53 × 72.5 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-5050",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/alekseev_f._ya._vid_angliyskoy_naberezhnoy_so_storoni_vasilevskogo_ostrova._1810-e._zh-5050/index.php",
+      "provenance": [
+        "Картина поступила в 1897 году из Александровского дворца в Царском Селе.",
+        "Received in 1897 from the Alexander Palace in Tsarskoye Selo."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В двух видах 1810-х годов Алексеев выбирает разные масштабы. Здесь ширина всего 72,5 см, а у панорамы с Адмиралтейством — 178 см.",
+      "Alekseyev worked on two quite different scales in these views of the 1810s. This canvas is just 72.5 cm wide. The panorama with the Admiralty spans 178 cm."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "1810-е",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/18_19/alekseev_fya__vid_na_admiralteystvo_i_dvorcovuyu_naberezhnuyu_ot_pervogo_kadetskogo_korpusa_1810_e_z/index.php"
+  },
+  {
+    "id": "ru-scotti-benois-brothers",
+    "artist": "Mikhail Scotti",
+    "artistRu": "Михаил Скотти",
+    "title": "The Five Benois Brothers",
+    "titleRu": "Пять братьев Бенуа",
+    "year": "1847",
+    "medium": [
+      "Картон, масло",
+      "oil on cardboard"
+    ],
+    "size": "28 × 40 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-3552",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/skotti_m._i._pyat_bratev_benua._1847._zh-3552/index.php",
+      "provenance": [
+        "В записи Русского музея Ж-3552 нет сведений о поступлении.",
+        "The Russian Museum record Ж-3552 gives no acquisition history."
+      ]
+    },
+    "show": null,
+    "note": [
+      "У кого из пяти братьев в руках письмо? В музейной подписи имена идут слева направо. В центре — Леонтий Леонтьевич Бенуа.",
+      "Which brother holds a letter? The museum lists the five sitters from left to right. Leonty Leontyevich Benois is in the middle."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-kustodiev-dobuzhinsky",
+    "artist": "Boris Kustodiev",
+    "artistRu": "Борис Кустодиев",
+    "title": "Portrait of Mstislav Dobuzhinsky",
+    "titleRu": "Портрет М. В. Добужинского",
+    "year": "1913",
+    "medium": [
+      "Пастель, картон",
+      "pastel on cardboard"
+    ],
+    "size": "60 × 72 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-1863",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kustodiev_b._m._portret_m._v._dobuzhinskogo._1913._zh-1863/index.php",
+      "provenance": [
+        "В записи Русского музея Ж-1863 нет сведений о поступлении.",
+        "The Russian Museum record Ж-1863 gives no acquisition history."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Для портрета театрального художника Добужинского Кустодиев выбрал горизонтальный лист. Сравните его с вертикальной пастелью, на которой изображён Игорь Грабарь.",
+      "Kustodiev chose a horizontal format for his portrait of stage designer Mstislav Dobuzhinsky. Compare it with the upright pastel of Igor Grabar."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kustodiev_b._m._portret_i._e._grabarya._1916._zh-4359/index.php"
+  },
+  {
+    "id": "ru-kustodiev-grabar",
+    "artist": "Boris Kustodiev",
+    "artistRu": "Борис Кустодиев",
+    "title": "Portrait of Igor Grabar",
+    "titleRu": "Портрет И. Э. Грабаря",
+    "year": "1916",
+    "medium": [
+      "Пастель, картон",
+      "pastel on cardboard"
+    ],
+    "size": "106 × 71 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-4359",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kustodiev_b._m._portret_i._e._grabarya._1916._zh-4359/index.php",
+      "provenance": [
+        "В записи о поступлении за 1926 год музей указывает «из МХК через ГИНХУК».",
+        "The 1926 acquisition record reads “from МХК through ГИНХУК”."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Художник и историк искусства Грабарь здесь выступает в роли модели. Обе пастели Кустодиева выполнены на картоне. Портрет Добужинского появился на три года раньше.",
+      "Painter and art historian Igor Grabar appears here as the sitter. Kustodiev used cardboard for both pastels. His portrait of Dobuzhinsky dates from three years earlier."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kustodiev_b._m._portret_m._v._dobuzhinskogo._1913._zh-1863/index.php"
+  },
+  {
+    "id": "ru-levitan-cloudy-day",
+    "artist": "Isaac Levitan",
+    "artistRu": "Исаак Левитан",
+    "title": "A Cloudy Day",
+    "titleRu": "Хмурый день",
+    "year": "1895",
+    "medium": [
+      "Бумага, пастель",
+      "pastel on paper"
+    ],
+    "size": "48 × 62 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-4268",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/levitan_i._i._hmuriy_den._1895._zh-4268/index.php",
+      "provenance": [
+        "Пастель поступила в 1903 году от М. К. Тенишевой.",
+        "The pastel came from M. K. Tenisheva in 1903."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Хотя каталог помещает работу в раздел живописи, в графе техники указана пастель. Основа — бумага. Сравните её с пастелью Кустодиева на картоне.",
+      "The catalogue places the work under painting and specifies pastel on paper in the medium field. Compare it with Kustodiev’s pastel on cardboard."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kustodiev_b._m._portret_m._v._dobuzhinskogo._1913._zh-1863/index.php"
+  },
+  {
+    "id": "ru-shchedrin-petrovsky",
+    "artist": "Sylvester Shchedrin",
+    "artistRu": "Сильвестр Щедрин",
+    "title": "View from Petrovsky Island in Petersburg",
+    "titleRu": "Вид с Петровского острова в Петербурге",
+    "year": "1816",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "68 × 95.5 cm",
+    "collection": {
+      "inventory": "Ж-3571",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/18_19/schedrin_sf_vid_s_petrovskogo_ostrova_v_peterburge_1816_zh_3571/index.php",
+      "provenance": [
+        "Картина поступила в 1923 году из Академии художеств.",
+        "Received in 1923 from the Academy of Arts."
+      ],
+      "venueId": "spb-rusmuseum-mikhailovsky"
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-mikhailovsky",
+      "venue": "State Russian Museum, Mikhailovsky Palace",
+      "city": "Saint Petersburg",
+      "title": "Gallery 16",
+      "titleRu": "Зал 16",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/18_19/schedrin_sf_vid_s_petrovskogo_ostrova_v_peterburge_1816_zh_3571/index.php",
+      "galleryAsOf": "2026-12-15"
+    },
+    "note": [
+      "С Петровского острова Щедрин пишет Петербург. Музей связывает этот ранний пейзаж с видами города у Фёдора Алексеева. Сопоставьте точки обзора двух художников.",
+      "Shchedrin’s title names Petrovsky Island. The museum’s note links his early views of Petersburg with those of Fyodor Alekseyev. Compare their viewpoints."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/alekseev_f._ya._vid_angliyskoy_naberezhnoy_so_storoni_vasilevskogo_ostrova._1810-e._zh-5050/index.php"
+  },
+  {
+    "id": "ru-mitoire-rossi",
+    "artist": "Benoît-Charles Mitoire",
+    "artistRu": "Бенуа Шарль Митуар",
+    "title": "Portrait of the Architect Carlo Rossi (1775–1849)",
+    "titleRu": "Портрет архитектора К. И. Росси (1775-1849)",
+    "year": "before 1812",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "109.5 × 91 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-5041",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/mituar_b._sh._portret_arhitektora_k._i._rossi_1775-1849._do_1812._zh-5041/index.php",
+      "provenance": [
+        "В записи Русского музея Ж-5041 нет сведений о поступлении.",
+        "The Russian Museum record Ж-5041 gives no acquisition history."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Даты в скобках — годы жизни Росси. Портрет написан до 1812 года. Среди работ архитектора музей называет ансамбль Михайловского дворца.",
+      "The dates in parentheses give Rossi’s lifespan. The portrait was painted before 1812. The museum names the Mikhailovsky Palace ensemble among his works."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "До 1812"
+  },
+  {
+    "id": "ru-bogolyubov-petersburg-sunset",
+    "artist": "Alexey Bogolyubov",
+    "artistRu": "Алексей Боголюбов",
+    "title": "Petersburg at Sunset",
+    "titleRu": "Петербург при заходе солнца",
+    "year": "early 1850s",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "103 × 151 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-2838",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/bogolyubov_ap__peterburg_pri_zahode_solnca_nachalo_1850_h_zh_2838/index.php",
+      "provenance": [
+        "Картина поступила до 1940 года. Музей отмечает, что источник поступления неизвестен.",
+        "Received before 1940. The museum records the source of acquisition as unknown."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В годы учёбы в Академии художеств Боголюбов неоднократно писал Петербург. Здесь время суток входит в название, а дата создания дана с точностью до начала десятилетия.",
+      "Bogolyubov repeatedly painted Petersburg as a student at the Academy of Arts. The title specifies the time of day, while the record dates the canvas to the early part of a decade."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Начало 1850-х",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/vorobev_m._n._naberezhnaya_nevi_u_akademii_hudozhestv._vid_pristani_s_egipetskimi_sfinksami_dnem._18/index.php"
+  },
+  {
+    "id": "ru-alekseyev-fortress",
+    "artist": "Fyodor Alekseyev",
+    "artistRu": "Фёдор Алексеев",
+    "title": "View of the Peter and Paul Fortress and Palace Embankment",
+    "titleRu": "Вид Петропавловской крепости и Дворцовой набережной",
+    "year": "1799",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "71.5 × 109 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-5048",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/alekseev_f._ya._vid_petropavlovskoy_kreposti_i_dvorcovoy_naberezhnoy._1799._zh-5048/index.php",
+      "provenance": [
+        "Дар С. С. Яценко в 1906 году.",
+        "Gift of S. S. Yatsenko, 1906."
+      ]
+    },
+    "show": null,
+    "note": [
+      "У двух видов крепости и Дворцовой набережной близкие размеры. Этот холст шире на два сантиметра и имеет точную дату — 1799 год.",
+      "Two views of the fortress and Palace Embankment are close in size. This canvas is two centimetres wider and has a precise date of 1799."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/alekseev_f._ya._vid_dvorcovoy_naberezhnoy_ot_petropavlovskoy_kreposti._1790-e._zh-3292/index.php"
+  },
+  {
+    "id": "ru-kuchumov-winter-palace",
+    "artist": "Vasily Kuchumov",
+    "artistRu": "Василий Кучумов",
+    "title": "Neva Embankment by the Winter Palace",
+    "titleRu": "Набережная Невы у Зимнего дворца",
+    "year": "1942",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "75 × 97 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Жб-1277",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kuchumov_v.n._naberezhnaya_nevi_u_zimnego_dvorca._1942._zhb-1277/index.php",
+      "provenance": [
+        "В записи Русского музея Жб-1277 нет сведений о поступлении.",
+        "The Russian Museum record Жб-1277 gives no acquisition history."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Рядом с дореволюционными видами Невы поставьте этот холст 1942 года. Чтобы определить место действия, найдите в заглавии название дворца.",
+      "Set this 1942 canvas beside earlier views of the Neva. Identify the stretch of the river by finding the palace named in the title."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/18_19/alekseev_fya__vid_na_admiralteystvo_i_dvorcovuyu_naberezhnuyu_ot_pervogo_kadetskogo_korpusa_1810_e_z/index.php"
   }
 ];
 /** @type {OnViewEvent[]} */
