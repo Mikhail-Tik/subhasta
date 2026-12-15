@@ -2,6 +2,8 @@
 // or a display. Institution-only works produce city counts but no street pin.
 /** @type {Record<string,OnViewInstitution>} */
 const OV_COLLECTION_OWNERS={
+  "met":{"catalogueHost":"metmuseum.org","routeId":"bakst-ny","name":["Метрополитен-музей","The Metropolitan Museum of Art"],"city":"New York","url":"https://www.metmuseum.org/"},
+  "tate":{"catalogueHost":"tate.org.uk","routeId":"tate-thames","name":["Тейт","Tate"],"city":"London","url":"https://www.tate.org.uk/"},
   "hermitage":{"catalogueHost":"newestmuseum.ru","routeId":"palace-square","name":["Государственный Эрмитаж","State Hermitage Museum"],"city":"Saint Petersburg","url":"https://www.newestmuseum.ru/about/authors/index.php"},
   "yarartmuseum":{"catalogueHost":"yarartmuseum.ru","routeId":"yar-volga","name":["Ярославский художественный музей","Yaroslavl Art Museum"],"city":"Yaroslavl","url":"https://yarartmuseum.ru/"},
   pushkin:{routeId:'volkhonka',catalogueHost:'collection.pushkinmuseum.art',name:['ГМИИ им. А. С. Пушкина','Pushkin State Museum of Fine Arts'],city:'Moscow',url:'https://pushkinmuseum.art/'},
@@ -38760,6 +38762,1983 @@ const OV_COLLECTION=[
     ],
     "checked": "2026-12-15",
     "yearRu": "Между 1867 и 1869"
+  },
+  {
+    "id": "met-335003",
+    "artist": "Léon Bakst",
+    "artistRu": "Лев Бакст",
+    "title": "A Russian Devotee",
+    "titleRu": "Русский богомолец",
+    "year": "1922",
+    "medium": [
+      "Гуашь и акварель по графитному рисунку",
+      "Gouache and watercolor over graphite"
+    ],
+    "size": "48.6 × 32.7 cm",
+    "collection": {
+      "institutionId": "met",
+      "inventory": "22.226.3",
+      "url": "https://www.metmuseum.org/art/collection/search/335003",
+      "provenance": [
+        "Дар сэра Джозефа Дювина, 1922.",
+        "Gift of Sir Joseph Duveen, 1922."
+      ]
+    },
+    "note": [
+      "Музей не связывает этот портрет с определённой постановкой «Русских балетов». Бакст часто брал детали для спектаклей из натурных наблюдений.",
+      "The Met has not linked this portrait to a particular Ballets Russes production. Bakst often drew on studies from life for details of his stage designs."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Drawings and Prints: Selections from the Permanent Collection",
+      "titleRu": "Рисунки и гравюры. Избранное из постоянного собрания",
+      "url": "https://www.metmuseum.org/art/collection/search/335003",
+      "from": "2017-05-09",
+      "to": "2017-08-07"
+    }
+  },
+  {
+    "id": "met-363103",
+    "artist": "Randolph Gunter",
+    "artistRu": "Рэндольф Гантер",
+    "title": "Stage design - Terraced Garden and Fountains",
+    "titleRu": "Эскиз декорации. Сад на террасах и фонтаны",
+    "year": "19th–20th century",
+    "yearRu": "XIX–XX века",
+    "medium": [
+      "Графитный карандаш, синяя акварель",
+      "Graphite with blue watercolor"
+    ],
+    "size": "37.5 × 50.8 cm",
+    "collection": {
+      "institutionId": "met",
+      "inventory": "62.676.7",
+      "url": "https://www.metmuseum.org/art/collection/search/363103",
+      "provenance": [
+        "По завещанию Рэндольфа Гантера, 1962.",
+        "Bequest of the Estate of Randolph Gunter, 1962."
+      ]
+    },
+    "note": [
+      "В названии указан сад с фонтанами. Пьеса в карточке не названа. Дата 1962 относится к поступлению листа.",
+      "The title identifies the garden and fountains. The catalogue names no play. The year 1962 records the bequest."
+    ],
+    "checked": "2026-12-15",
+    "show": null
+  },
+  {
+    "id": "met-382684",
+    "artist": "Boris Konstantinovitch Bilinsky",
+    "artistRu": "Борис Константинович Билинский",
+    "title": "Stage design for a palace interior",
+    "titleRu": "Эскиз декорации. Дворцовый интерьер",
+    "year": "1915–48",
+    "yearRu": "1915–1948",
+    "medium": [
+      "Перо, чёрная тушь, коричневая размывка, графитный карандаш",
+      "Pen and black ink, brown wash, and graphite"
+    ],
+    "size": "42.9 × 32.2 cm",
+    "collection": {
+      "institutionId": "met",
+      "inventory": "69.632.11",
+      "url": "https://www.metmuseum.org/art/collection/search/382684",
+      "provenance": [
+        "Дар Никиты Д. Лобанова, 1969.",
+        "Gift of Nikita D. Lobanov, 1969."
+      ]
+    },
+    "note": [
+      "Сравните с эскизом сводчатого зала Павла Фромана. Оба листа подарил Никита Лобанов. У Билинского лист вертикальный.",
+      "Compare Pavel Froman’s vaulted hall. Nikita Lobanov gave both sheets to the museum. Bilinsky’s sheet is vertical."
+    ],
+    "checked": "2026-12-15",
+    "show": null,
+    "comparisonUrl": "https://www.metmuseum.org/art/collection/search/387799"
+  },
+  {
+    "id": "met-387799",
+    "artist": "Pavel Petrovic Froman",
+    "artistRu": "Павел Петрович Фроман",
+    "title": "Stage Design Showing a Vaulted Hall with Double-Headed Bird Seal",
+    "titleRu": "Эскиз декорации. Сводчатый зал с печатью в виде двуглавой птицы",
+    "year": "1930",
+    "medium": [
+      "Акварель, гуашь и золотая краска по графитному рисунку",
+      "Watercolor, gouache, gold paint, over graphite."
+    ],
+    "size": "31.9 × 49.9 cm",
+    "collection": {
+      "institutionId": "met",
+      "inventory": "68.759.1",
+      "url": "https://www.metmuseum.org/art/collection/search/387799",
+      "provenance": [
+        "Дар Никиты Д. Лобанова, 1968.",
+        "Gift of Nikita D. Lobanov, 1968."
+      ]
+    },
+    "note": [
+      "Музей описывает печать с двуглавой птицей. Золотая краска указана отдельно от акварели и гуаши. Для сравнения откройте дворцовый интерьер Билинского.",
+      "The catalogue identifies the seal of a double-headed bird. It lists gold paint separately from the watercolor and gouache. Compare Bilinsky’s palace interior."
+    ],
+    "checked": "2026-12-15",
+    "show": null,
+    "comparisonUrl": "https://www.metmuseum.org/art/collection/search/382684"
+  },
+  {
+    "id": "met-392388",
+    "artist": "Olga Marynowsky",
+    "artistRu": "Ольга Мариновская",
+    "title": "Costume Design",
+    "titleRu": "Эскиз костюма",
+    "year": "ca. 1930s",
+    "yearRu": "около 1930-х годов",
+    "medium": [
+      "Веленевая бумага, акварель и металлизированные чернила по графитному рисунку",
+      "Watercolor with metallic inks over graphite on wove paper"
+    ],
+    "size": "37.9 × 25.9 cm",
+    "collection": {
+      "institutionId": "met",
+      "inventory": "64.501.6",
+      "url": "https://www.metmuseum.org/art/collection/search/392388",
+      "provenance": [
+        "Собрание Элайши Уиттелси, фонд Элайши Уиттелси, 1964.",
+        "The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1964."
+      ]
+    },
+    "note": [
+      "Зелёный ромб на лифе удерживает три золотые полосы. Найдите второй ромб на юбке справа.",
+      "A green lozenge on the top holds three gold strips. Find its counterpart at the right hip of the skirt."
+    ],
+    "checked": "2026-12-15",
+    "show": null
+  },
+  {
+    "id": "met-436002",
+    "artist": "Gustave Courbet",
+    "artistRu": "Гюстав Курбе",
+    "title": "Woman with a Parrot",
+    "titleRu": "Женщина с попугаем",
+    "year": "1866",
+    "medium": [
+      "Холст, масло",
+      "Oil on canvas"
+    ],
+    "size": "129.5 × 195.6 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "29.100.57",
+      "url": "https://www.metmuseum.org/art/collection/search/436002",
+      "provenance": [
+        "Собрание Хавемайеров. По завещанию Луизины Хавемайер, 1929.",
+        "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929."
+      ]
+    },
+    "note": [
+      "На выставке «От Делакруа до Матисса» это полотно шло под № 10. В 1988 году его показывали в Эрмитаже с 15 марта по 10 мая и в ГМИИ с 10 июня по 30 июля.",
+      "This canvas was no. 10 in From Delacroix to Matisse. In 1988 it appeared at the Hermitage from 15 March to 10 May and at the Pushkin Museum from 10 June to 30 July."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 811",
+      "titleRu": "Зал 811",
+      "url": "https://www.metmuseum.org/art/collection/search/436002",
+      "galleryAsOf": "2026-12-15"
+    },
+    "eventSources": {
+      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436002",
+      "met-1994-origins": "https://www.metmuseum.org/art/collection/search/436002",
+      "met-2028-cassatt": "https://www.metmuseum.org/art/collection/search/436002"
+    },
+    "image": {
+      "file": "met-436002.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/436002",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-436120",
+    "artist": "Edgar Degas",
+    "artistRu": "Эдгар Дега",
+    "title": "The Old Italian Woman",
+    "titleRu": "Старая итальянка",
+    "year": "1857",
+    "medium": [
+      "Холст, масло",
+      "Oil on canvas"
+    ],
+    "size": "74.9 × 61 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "66.65.2",
+      "url": "https://www.metmuseum.org/art/collection/search/436120",
+      "provenance": [
+        "По завещанию Чарльза Голдмана, 1966.",
+        "Bequest of Charles Goldman, 1966."
+      ]
+    },
+    "note": [
+      "Дега работал в Италии с 1856 по 1859 год. Там он копировал старых мастеров и рисовал людей в местных костюмах.",
+      "In Italy from 1856 to 1859, Degas copied old masters and made studies of people in local dress."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 815",
+      "titleRu": "Зал 815",
+      "url": "https://www.metmuseum.org/art/collection/search/436120",
+      "galleryAsOf": "2026-12-15"
+    },
+    "eventSources": {
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436120"
+    },
+    "image": {
+      "file": "met-436120.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/436120",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-436127",
+    "artist": "Edgar Degas",
+    "artistRu": "Эдгар Дега",
+    "title": "Woman Bathing in a Shallow Tub",
+    "titleRu": "Женщина, купающаяся в неглубокой ванне",
+    "year": "1885",
+    "medium": [
+      "Светло-зелёная веленевая бумага на шёлковом сите, уголь, пастель. Бумага приобрела тёплый серый оттенок",
+      "Charcoal and pastel on light green wove paper, now discolored to warm gray, laid down on silk bolting"
+    ],
+    "size": "81.3 × 56.2 cm",
+    "collection": {
+      "institutionId": "met",
+      "inventory": "29.100.41",
+      "url": "https://www.metmuseum.org/art/collection/search/436127",
+      "provenance": [
+        "Собрание Хавемайеров. По завещанию Луизины Хавемайер, 1929.",
+        "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929."
+      ]
+    },
+    "note": [
+      "В 1886 году Дега включил эту пастель в серию на последней выставке импрессионистов. В каталоге собрания Хавемайеров 1993 года её номер A239.",
+      "Degas included this pastel in a series at the last Impressionist exhibition in 1886. Its number in the 1993 Havemeyer catalogue is A239."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Splendid Legacy: The Havemeyer Collection",
+      "titleRu": "Великолепное наследие. Собрание Хавемайеров",
+      "url": "https://www.metmuseum.org/art/collection/search/436127",
+      "from": "1993-03-27",
+      "to": "1993-06-20"
+    },
+    "comparisonUrl": "https://www.metmuseum.org/art/collection/search/436131",
+    "image": {
+      "file": "met-436127.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/436127",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-436128",
+    "artist": "Edgar Degas",
+    "artistRu": "Эдгар Дега",
+    "title": "Woman with a Towel",
+    "titleRu": "Женщина с полотенцем",
+    "year": "1894 or 1898",
+    "yearRu": "1894 или 1898",
+    "medium": [
+      "Кремовая веленевая бумага с красными и синими волокнами, пастель",
+      "Pastel on cream-colored wove paper with red and blue fibers throughout"
+    ],
+    "size": "95.9 × 76.2 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "29.100.37",
+      "url": "https://www.metmuseum.org/art/collection/search/436128",
+      "provenance": [
+        "Собрание Хавемайеров. По завещанию Луизины Хавемайер, 1929.",
+        "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929."
+      ]
+    },
+    "note": [
+      "Чтобы проявились нижние слои цвета, Дега растирал и процарапывал пастель пальцами, кистями и острыми инструментами. Музей допускает две датировки.",
+      "Degas worked the pastel with his fingers, brushes and sharp tools to expose layers of color. The museum gives two possible dates."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 817",
+      "titleRu": "Зал 817",
+      "url": "https://www.metmuseum.org/art/collection/search/436128",
+      "galleryAsOf": "2026-12-15"
+    },
+    "eventSources": {
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436128",
+      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436128",
+      "met-2028-cassatt": "https://www.metmuseum.org/art/collection/search/436128"
+    },
+    "image": {
+      "file": "met-436128.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/436128",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-436131",
+    "artist": "Edgar Degas",
+    "artistRu": "Эдгар Дега",
+    "title": "Bather Stepping into a Tub",
+    "titleRu": "Купальщица, входящая в ванну",
+    "year": "ca. 1890",
+    "yearRu": "около 1890",
+    "medium": [
+      "Голубая бумага верже, пастель и уголь. Лист закреплён по краям на картоне",
+      "Pastel and charcoal on blue laid paper, mounted at perimeter on backing board"
+    ],
+    "size": "55.9 × 47.6 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "29.100.190",
+      "url": "https://www.metmuseum.org/art/collection/search/436131",
+      "provenance": [
+        "Собрание Хавемайеров. По завещанию Луизины Хавемайер, 1929.",
+        "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929."
+      ]
+    },
+    "note": [
+      "Сравните с пастелью «Женщина, купающаяся в неглубокой ванне». Для фигуры, входящей в воду, Дега выбрал голубую бумагу верже.",
+      "Compare Woman Bathing in a Shallow Tub. For the figure stepping into the water Degas chose blue laid paper."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 817",
+      "titleRu": "Зал 817",
+      "url": "https://www.metmuseum.org/art/collection/search/436131",
+      "galleryAsOf": "2026-12-15"
+    },
+    "comparisonUrl": "https://www.metmuseum.org/art/collection/search/436127",
+    "eventSources": {
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436131",
+      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436131"
+    },
+    "image": {
+      "file": "met-436131.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/436131",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-436173",
+    "artist": "Edgar Degas",
+    "artistRu": "Эдгар Дега",
+    "title": "Woman Having Her Hair Combed",
+    "titleRu": "Женщина, которой расчёсывают волосы",
+    "year": "ca. 1886–88",
+    "yearRu": "около 1886–1888",
+    "medium": [
+      "Светло-зелёная веленевая бумага на авторском картоне, пастель. Бумага приобрела тёплый серый оттенок",
+      "Pastel on light green wove paper, now discolored to warm gray, affixed to original pulpboard mount"
+    ],
+    "size": "74 × 60.6 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "29.100.35",
+      "url": "https://www.metmuseum.org/art/collection/search/436173",
+      "provenance": [
+        "Собрание Хавемайеров. По завещанию Луизины Хавемайер, 1929.",
+        "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929."
+      ]
+    },
+    "note": [
+      "Светло-зелёная бумага стала серой. Сопоставьте с купальщицей 1885 года. Эти листы Дега различаются и основой, на которую наклеена бумага.",
+      "The light green paper has turned gray. Compare the bather of 1885. The two sheets also differ in the material used for the backing."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 817",
+      "titleRu": "Зал 817",
+      "url": "https://www.metmuseum.org/art/collection/search/436173",
+      "galleryAsOf": "2026-12-15"
+    },
+    "eventSources": {
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436173",
+      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436173",
+      "met-2028-cassatt": "https://www.metmuseum.org/art/collection/search/436173"
+    },
+    "image": {
+      "file": "met-436173.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/436173",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-436658",
+    "artist": "Hans Holbein the Younger",
+    "artistRu": "Ганс Гольбейн Младший",
+    "title": "Hermann von Wedigh III (died 1560)",
+    "titleRu": "Герман фон Ведиг III (умер в 1560 году)",
+    "year": "1532",
+    "medium": [
+      "Дубовая доска, масло, золото",
+      "Oil and gold on oak"
+    ],
+    "size": "42.2 × 32.4 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "50.135.4",
+      "url": "https://www.metmuseum.org/art/collection/search/436658",
+      "provenance": [
+        "По завещанию Эдварда С. Харкнесса, 1940.",
+        "Bequest of Edward S. Harkness, 1940."
+      ]
+    },
+    "note": [
+      "Поищите записку между страницами книги. Для идентификации портрета музей отмечает и другую деталь, добавленную внизу полосу шириной 1,3 см.",
+      "Find the slip of paper between the pages of the book. The museum also records a strip 1.3 cm wide added at the bottom of the panel."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 612",
+      "titleRu": "Зал 612",
+      "url": "https://www.metmuseum.org/art/collection/search/436658",
+      "galleryAsOf": "2026-12-15"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/436658"
+    },
+    "image": {
+      "file": "met-436658.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/436658",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-436918",
+    "artist": "Lorenzo Lotto",
+    "artistRu": "Лоренцо Лотто",
+    "title": "Venus and Cupid",
+    "titleRu": "Венера и Амур",
+    "year": "1520s",
+    "yearRu": "1520-е",
+    "medium": [
+      "Холст, масло",
+      "Oil on canvas"
+    ],
+    "size": "92.4 × 111.4 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "1986.138",
+      "url": "https://www.metmuseum.org/art/collection/search/436918",
+      "provenance": [
+        "Приобретено на средства миссис Чарльз Райтсман в честь Мариэтты Три, 1986.",
+        "Purchase, Mrs. Charles Wrightsman Gift, in honor of Marietta Tree, 1986."
+      ]
+    },
+    "note": [
+      "Найдите лавровый венок. Музей связывает шутливую сцену с Амуром и Венерой с символикой плодородия.",
+      "Look for the laurel wreath. The Met connects the playful episode with Cupid and Venus to imagery of fertility."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 608",
+      "titleRu": "Зал 608",
+      "url": "https://www.metmuseum.org/art/collection/search/436918",
+      "galleryAsOf": "2026-12-15"
+    },
+    "image": {
+      "file": "met-436918.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/436918",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-437175",
+    "artist": "Bartolomé Estebán Murillo",
+    "artistRu": "Бартоломе Эстебан Мурильо",
+    "title": "Virgin and Child",
+    "titleRu": "Богоматерь с Младенцем",
+    "year": "1670s",
+    "yearRu": "1670-е",
+    "medium": [
+      "Холст, масло",
+      "Oil on canvas"
+    ],
+    "size": "165.7 × 109.2 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "43.13",
+      "url": "https://www.metmuseum.org/art/collection/search/437175",
+      "provenance": [
+        "Фонд Роджерса, 1943.",
+        "Rogers Fund, 1943."
+      ]
+    },
+    "note": [
+      "Младенец на миг отворачивается от груди, словно заметил зрителя. Мурильо провёл всю свою творческую жизнь в Севилье.",
+      "The infant pauses while nursing, as if aware of the viewer. Murillo spent his entire career in Seville."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 624",
+      "titleRu": "Зал 624",
+      "url": "https://www.metmuseum.org/art/collection/search/437175",
+      "galleryAsOf": "2026-12-15"
+    },
+    "image": {
+      "file": "met-437175.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/437175",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-437283",
+    "artist": "Piero di Cosimo (Piero di Lorenzo di Piero d'Antonio)",
+    "artistRu": "Пьеро ди Козимо",
+    "title": "A Hunting Scene",
+    "titleRu": "Сцена охоты",
+    "year": "ca. 1494–1500",
+    "yearRu": "около 1494–1500",
+    "medium": [
+      "Темпера и масло, перенесены на мазонит",
+      "Tempera and oil transferred to Masonite"
+    ],
+    "size": "70.5 × 169.5 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "75.7.2",
+      "url": "https://www.metmuseum.org/art/collection/search/437283",
+      "provenance": [
+        "Дар Роберта Гордона, 1875.",
+        "Gift of Robert Gordon, 1875."
+      ]
+    },
+    "note": [
+      "Музей предполагает, что вытянутая композиция могла служить панно для кабинета. Живопись перенесли на древесноволокнистую плиту.",
+      "The Met suggests the long composition may once have served as a panel in a study. The paint was transferred to hardboard."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 613",
+      "titleRu": "Зал 613",
+      "url": "https://www.metmuseum.org/art/collection/search/437283",
+      "galleryAsOf": "2026-12-15"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/437283"
+    },
+    "image": {
+      "file": "met-437283.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/437283",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-437423",
+    "artist": "Guido Reni",
+    "artistRu": "Гвидо Рени",
+    "title": "The Immaculate Conception",
+    "titleRu": "Непорочное зачатие",
+    "year": "1627",
+    "medium": [
+      "Холст, масло",
+      "Oil on canvas"
+    ],
+    "size": "268 × 185.4 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "59.32",
+      "url": "https://www.metmuseum.org/art/collection/search/437423",
+      "provenance": [
+        "Мемориальный фонд Виктора Уилбура, 1959.",
+        "Victor Wilbour Memorial Fund, 1959."
+      ]
+    },
+    "note": [
+      "Около 1627 года испанский посол в Риме заказал алтарную картину для инфанты. Позднее она висела в Севильском соборе.",
+      "Around 1627 the Spanish ambassador in Rome commissioned the altarpiece for the infanta. It later hung in Seville Cathedral."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 620",
+      "titleRu": "Зал 620",
+      "url": "https://www.metmuseum.org/art/collection/search/437423",
+      "galleryAsOf": "2026-12-15"
+    },
+    "image": {
+      "file": "met-437423.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/437423",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-437455",
+    "artist": "Jusepe de Ribera (called Lo Spagnoletto)",
+    "artistRu": "Хусепе де Рибера",
+    "title": "The Holy Family with Saints Anne and Catherine of Alexandria",
+    "titleRu": "Святое семейство со святыми Анной и Екатериной Александрийской",
+    "year": "1648",
+    "medium": [
+      "Холст, масло",
+      "Oil on canvas"
+    ],
+    "size": "209.6 × 154.3 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "34.73",
+      "url": "https://www.metmuseum.org/art/collection/search/437455",
+      "provenance": [
+        "Фонд Сэмюэла Д. Ли, 1934.",
+        "Samuel D. Lee Fund, 1934."
+      ]
+    },
+    "note": [
+      "У святых нет нимбов. Присмотритесь к деталям одежды и к лицам на втором плане, где особенно заметна работа с натурщиками.",
+      "The saints have no halos. Look at the details of dress and the faces in the background, where Ribera’s use of live models is particularly clear."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 624",
+      "titleRu": "Зал 624",
+      "url": "https://www.metmuseum.org/art/collection/search/437455",
+      "galleryAsOf": "2026-12-15"
+    },
+    "image": {
+      "file": "met-437455.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/437455",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-437769",
+    "artist": "Michiel Sweerts",
+    "artistRu": "Михил Свертс",
+    "title": "Clothing the Naked",
+    "titleRu": "Одеть нагого",
+    "year": "ca. 1661",
+    "yearRu": "около 1661",
+    "medium": [
+      "Холст, масло",
+      "Oil on canvas"
+    ],
+    "size": "81.9 × 114.3 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "1984.459.1",
+      "url": "https://www.metmuseum.org/art/collection/search/437769",
+      "provenance": [
+        "Дар супругов Райтсман, 1984.",
+        "Gift of Mr. and Mrs. Charles Wrightsman, 1984."
+      ]
+    },
+    "note": [
+      "Одно из семи дел милосердия Свертс свёл к встрече двух людей. Богатый костюм одного подчёркивает наготу другого.",
+      "Sweerts condensed one of the seven works of mercy into an encounter between two people. The rich clothes of one draw attention to the other’s nakedness."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 621",
+      "titleRu": "Зал 621",
+      "url": "https://www.metmuseum.org/art/collection/search/437769",
+      "galleryAsOf": "2026-12-15"
+    },
+    "image": {
+      "file": "met-437769.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/437769",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-437826",
+    "artist": "Titian (Tiziano Vecellio)",
+    "artistRu": "Тициан",
+    "title": "Venus and Adonis",
+    "titleRu": "Венера и Адонис",
+    "year": "1550s",
+    "yearRu": "1550-е",
+    "medium": [
+      "Холст, масло",
+      "Oil on canvas"
+    ],
+    "size": "106.7 × 133.4 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "49.7.16",
+      "url": "https://www.metmuseum.org/art/collection/search/437826",
+      "provenance": [
+        "Коллекция Жюля Баша, 1949.",
+        "The Jules Bache Collection, 1949."
+      ]
+    },
+    "note": [
+      "Картина Тициана получила № 4 на выставке ста картин из Метрополитен-музея. В 1975 году её принимали Эрмитаж с 22 мая по 27 июля и ГМИИ с 28 августа по 2 ноября.",
+      "Titian’s painting was no. 4 in 100 Paintings from the Metropolitan Museum. In 1975 the Hermitage hosted the exhibition from 22 May to 27 July and the Pushkin Museum from 28 August to 2 November."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 608",
+      "titleRu": "Зал 608",
+      "url": "https://www.metmuseum.org/art/collection/search/437826",
+      "galleryAsOf": "2026-12-15"
+    },
+    "eventSources": {
+      "met-1974-venetian": "https://www.metmuseum.org/art/collection/search/437826"
+    },
+    "image": {
+      "file": "met-437826.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/437826",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-437900",
+    "artist": "Elisabeth Louise Vigée Le Brun",
+    "artistRu": "Элизабет Луиза Виже-Лебрен",
+    "title": "Comtesse de la Châtre (Marie Charlotte Louise Perrette Aglaé Bontemps, 1762–1848)",
+    "titleRu": "Графиня де Ла Шатр (Мари Шарлотта Луиза Перретта Аглаэ Бонтан, 1762–1848)",
+    "year": "1789",
+    "medium": [
+      "Холст, масло",
+      "Oil on canvas"
+    ],
+    "size": "114.3 × 87.6 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "54.182",
+      "url": "https://www.metmuseum.org/art/collection/search/437900",
+      "provenance": [
+        "Дар Джесси Вулворт Донахью, 1954.",
+        "Gift of Jessie Woolworth Donahue, 1954."
+      ]
+    },
+    "note": [
+      "В названии указаны годы жизни графини. Сам портрет Виже-Лебрен написала в 1789 году.",
+      "The dates in the title are the countess’s lifetime. Vigée Le Brun painted her portrait in 1789."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 632",
+      "titleRu": "Зал 632",
+      "url": "https://www.metmuseum.org/art/collection/search/437900",
+      "galleryAsOf": "2026-12-15"
+    },
+    "eventSources": {
+      "met-2028-cassatt": "https://www.metmuseum.org/art/collection/search/437900"
+    },
+    "image": {
+      "file": "met-437900.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/437900",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-438112",
+    "artist": "Anthony van Dyck",
+    "artistRu": "Антонис ван Дейк",
+    "title": "Queen Henrietta Maria",
+    "titleRu": "Королева Генриетта Мария",
+    "year": "1636",
+    "medium": [
+      "Холст, масло",
+      "Oil on canvas"
+    ],
+    "size": "105.7 × 84.5 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "2019.141.10",
+      "url": "https://www.metmuseum.org/art/collection/search/438112",
+      "provenance": [
+        "По завещанию миссис Чарльз Райтсман в честь Аннет де ла Ренты, 2019.",
+        "Bequest of Mrs. Charles Wrightsman in honor of Annette de la Renta, 2019."
+      ]
+    },
+    "note": [
+      "Генриетта Мария заказала этот портрет в подарок кардиналу Франческо Барберини. Рядом с королевой художник поместил корону.",
+      "Henrietta Maria commissioned the portrait as a gift for Cardinal Francesco Barberini. Van Dyck placed a crown beside the queen."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 618",
+      "titleRu": "Зал 618",
+      "url": "https://www.metmuseum.org/art/collection/search/438112",
+      "galleryAsOf": "2026-12-15"
+    },
+    "image": {
+      "file": "met-438112.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/438112",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-438605",
+    "artist": "Pietro Lorenzetti",
+    "artistRu": "Пьетро Лоренцетти",
+    "title": "The Crucifixion",
+    "titleRu": "Распятие",
+    "year": "1340s",
+    "yearRu": "1340-е",
+    "medium": [
+      "Дерево, темпера, сусальное золото",
+      "Tempera and gold leaf on wood"
+    ],
+    "size": "41.9 × 31.8 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "2002.436",
+      "url": "https://www.metmuseum.org/art/collection/search/438605",
+      "provenance": [
+        "Приобретено на средства Лайлы Ачесон Уоллес и фонда Гвинн Эндрюс, 2002.",
+        "Purchase, Lila Acheson Wallace Gift and Gwynne Andrews Fund, 2002."
+      ]
+    },
+    "note": [
+      "Музей указывает два размера. Вся доска имеет размер 41,9 × 31,8 см, а живописная поверхность занимает 35,9 × 25,7 см.",
+      "The museum gives two measurements. The full panel measures 41.9 × 31.8 cm and the painted surface 35.9 × 25.7 cm."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 635",
+      "titleRu": "Зал 635",
+      "url": "https://www.metmuseum.org/art/collection/search/438605",
+      "galleryAsOf": "2026-12-15"
+    },
+    "eventSources": {
+      "met-2024-siena": "https://www.metmuseum.org/art/collection/search/438605"
+    },
+    "image": {
+      "file": "met-438605.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/438605",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-438816",
+    "artist": "Théodore Rousseau",
+    "artistRu": "Теодор Руссо",
+    "title": "The Forest in Winter at Sunset",
+    "titleRu": "Зимний лес на закате",
+    "year": "ca. 1846–67",
+    "yearRu": "около 1846–1867",
+    "medium": [
+      "Холст, масло",
+      "Oil on canvas"
+    ],
+    "size": "162.6 × 260 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "11.4",
+      "url": "https://www.metmuseum.org/art/collection/search/438816",
+      "provenance": [
+        "Дар П. А. Уайденера, 1911.",
+        "Gift of P. A. B. Widener, 1911."
+      ]
+    },
+    "note": [
+      "Руссо начал картину ещё в молодости. К моменту смерти художника работа шириной 2,6 метра оставалась незавершённой.",
+      "Rousseau began the painting early in his career. The canvas, 2.6 metres wide, remained unfinished at his death."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 802",
+      "titleRu": "Зал 802",
+      "url": "https://www.metmuseum.org/art/collection/search/438816",
+      "galleryAsOf": "2026-12-15"
+    },
+    "image": {
+      "file": "met-438816.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/438816",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-438818",
+    "artist": "Jean Auguste Dominique Ingres",
+    "artistRu": "Жан Огюст Доминик Энгр",
+    "title": "Joseph-Antoine Moltedo (born 1775)",
+    "titleRu": "Жозеф Антуан Мольтедо (родился в 1775 году)",
+    "year": "ca. 1810",
+    "yearRu": "около 1810",
+    "medium": [
+      "Холст, масло",
+      "Oil on canvas"
+    ],
+    "size": "75.2 × 58.1 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "29.100.23",
+      "url": "https://www.metmuseum.org/art/collection/search/438818",
+      "provenance": [
+        "Собрание Хавемайеров. По завещанию Луизины Хавемайер, 1929.",
+        "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929."
+      ]
+    },
+    "note": [
+      "Портрет Мольтедо получил № 55 на выставке ста картин из Метрополитен-музея. В 1975 году её принимали Эрмитаж с 22 мая по 27 июля и ГМИИ с 28 августа по 2 ноября.",
+      "Moltedo’s portrait was no. 55 in 100 Paintings from the Metropolitan Museum. In 1975 the Hermitage hosted the exhibition from 22 May to 27 July and the Pushkin Museum from 28 August to 2 November."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 801",
+      "titleRu": "Зал 801",
+      "url": "https://www.metmuseum.org/art/collection/search/438818",
+      "galleryAsOf": "2026-12-15"
+    },
+    "eventSources": {
+      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/438818"
+    },
+    "image": {
+      "file": "met-438818.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/438818",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-439933",
+    "artist": "Valentin de Boulogne",
+    "artistRu": "Валантен де Булонь",
+    "title": "Lute Player",
+    "titleRu": "Лютнист",
+    "year": "ca. 1625–26",
+    "yearRu": "около 1625–1626",
+    "medium": [
+      "Холст, масло",
+      "Oil on canvas"
+    ],
+    "size": "128.3 × 99.1 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "2008.459",
+      "url": "https://www.metmuseum.org/art/collection/search/439933",
+      "provenance": [
+        "Приобретено при участии фонда Уолтера и Леоноры Анненберг и других дарителей, 2008.",
+        "Purchased with contributions from several donors and funds, 2008."
+      ]
+    },
+    "note": [
+      "Юный солдат поёт любовный мадригал. Музей допускает, что выбор песни перекликается с прозвищем художника в Риме, Амадор.",
+      "The young soldier sings a love madrigal. The Met suggests the song may echo the painter’s nickname in Rome, Amador."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 622",
+      "titleRu": "Зал 622",
+      "url": "https://www.metmuseum.org/art/collection/search/439933",
+      "galleryAsOf": "2026-12-15"
+    },
+    "image": {
+      "file": "met-439933.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/439933",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-440393",
+    "artist": "Jacopo Bassano (Jacopo da Ponte)",
+    "artistRu": "Якопо Бассано",
+    "title": "The Baptism of Christ",
+    "titleRu": "Крещение Христа",
+    "year": "ca. 1590",
+    "yearRu": "около 1590",
+    "medium": [
+      "Холст, масло",
+      "Oil on canvas"
+    ],
+    "size": "191.8 × 160.3 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "2012.99",
+      "url": "https://www.metmuseum.org/art/collection/search/440393",
+      "provenance": [
+        "Дар Марка Фиша и Рейчел Дэвидсон, 2012.",
+        "Gift of Mark Fisch and Rachel Davidson, 2012."
+      ]
+    },
+    "note": [
+      "Действие происходит ночью. Последняя известная работа Бассано осталась незаконченной и более века хранилась у наследников.",
+      "The scene takes place at night. Bassano’s last known work remained unfinished and stayed with his heirs for over a century."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 608",
+      "titleRu": "Зал 608",
+      "url": "https://www.metmuseum.org/art/collection/search/440393",
+      "galleryAsOf": "2026-12-15"
+    },
+    "image": {
+      "file": "met-440393.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/440393",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-440723",
+    "artist": "Jean-Léon Gérôme",
+    "artistRu": "Жан-Леон Жером",
+    "title": "Bashi-Bazouk",
+    "titleRu": "Башибузук",
+    "year": "1868–69",
+    "yearRu": "1868–1869",
+    "medium": [
+      "Холст, масло",
+      "Oil on canvas"
+    ],
+    "size": "80.6 × 66 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "2008.547.1",
+      "url": "https://www.metmuseum.org/art/collection/search/440723",
+      "provenance": [
+        "Дар миссис Чарльз Райтсман, 2008.",
+        "Gift of Mrs. Charles Wrightsman, 2008."
+      ]
+    },
+    "note": [
+      "Жером написал портрет в парижской мастерской после путешествия 1868 года. Одежду и аксессуары для модели он привёз из поездки.",
+      "Gérôme painted the portrait in his Paris studio after his trip in 1868. He dressed the model in clothes and accessories he had brought home."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 804",
+      "titleRu": "Зал 804",
+      "url": "https://www.metmuseum.org/art/collection/search/440723",
+      "galleryAsOf": "2026-12-15"
+    },
+    "image": {
+      "file": "met-440723.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/440723",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-626692",
+    "artist": "Charles Le Brun",
+    "artistRu": "Шарль Лебрен",
+    "title": "The Jabach Family",
+    "titleRu": "Семья Ябаха",
+    "year": "ca. 1660",
+    "yearRu": "около 1660",
+    "medium": [
+      "Холст, масло",
+      "Oil on canvas"
+    ],
+    "size": "280 × 328 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "2014.250",
+      "url": "https://www.metmuseum.org/art/collection/search/626692",
+      "provenance": [
+        "Приобретено на средства миссис Чарльз Райтсман в честь Кита Кристиансена, 2014.",
+        "Purchase, Mrs. Charles Wrightsman Gift, in honor of Keith Christiansen, 2014."
+      ]
+    },
+    "note": [
+      "Вместе с финансистом и коллекционером Эверхардом Ябахом позируют его жена Анна Мария и четверо детей.",
+      "The financier and collector Everhard Jabach sits for the family portrait with his wife Anna Maria and their four children."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 618",
+      "titleRu": "Зал 618",
+      "url": "https://www.metmuseum.org/art/collection/search/626692",
+      "galleryAsOf": "2026-12-15"
+    },
+    "image": {
+      "file": "met-626692.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/626692",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-634108",
+    "artist": "Ferdinand Hodler",
+    "artistRu": "Фердинанд Ходлер",
+    "title": "The Dream of the Shepherd (Der Traum des Hirten)",
+    "titleRu": "Сон пастуха",
+    "year": "1896",
+    "medium": [
+      "Холст, масло",
+      "Oil on canvas"
+    ],
+    "size": "250.2 × 130.5 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "2013.1134",
+      "url": "https://www.metmuseum.org/art/collection/search/634108",
+      "provenance": [
+        "Приобретено при участии фондов европейской живописи и других дарителей, 2013.",
+        "Purchased with contributions from several donors and funds, 2013."
+      ]
+    },
+    "note": [
+      "Найдите границу между двумя частями картины. Внизу пастух стоит на коленях среди Альп, вверху ему является видение.",
+      "Find the dividing line between the two parts of the painting. Below, the shepherd kneels in the Alps. Above him a vision unfolds."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 800",
+      "titleRu": "Зал 800",
+      "url": "https://www.metmuseum.org/art/collection/search/634108",
+      "galleryAsOf": "2026-12-15"
+    },
+    "image": {
+      "file": "met-634108.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/634108",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-679844",
+    "artist": "Joachim Beuckelaer",
+    "artistRu": "Иоахим Бейкелар",
+    "title": "Fish Market",
+    "titleRu": "Рыбный рынок",
+    "year": "1568",
+    "medium": [
+      "Балтийская дубовая доска, масло",
+      "Oil on Baltic oak"
+    ],
+    "size": "128.6 × 174.9 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "2015.146",
+      "url": "https://www.metmuseum.org/art/collection/search/679844",
+      "provenance": [
+        "Приобретено на средства Лайлы Ачесон Уоллес и за счёт обмена из завещанного Джорджем Блюменталем собрания, 2015.",
+        "Purchase, Lila Acheson Wallace Gift and Bequest of George Blumenthal, by exchange, 2015."
+      ]
+    },
+    "note": [
+      "Музей связывает появление таких рыночных сцен в Антверпене с Бейкеларом и его учителем Питером Артсеном, дядей художника.",
+      "The museum traces the emergence of these Antwerp market scenes to Beuckelaer and his teacher Pieter Aertsen, who was also his uncle."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 637",
+      "titleRu": "Зал 637",
+      "url": "https://www.metmuseum.org/art/collection/search/679844",
+      "galleryAsOf": "2026-12-15"
+    },
+    "image": {
+      "file": "met-679844.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/679844",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-749639",
+    "artist": "Franz von Stuck",
+    "artistRu": "Франц фон Штук",
+    "title": "Inferno",
+    "titleRu": "Ад",
+    "year": "1908",
+    "medium": [
+      "Холст, масло",
+      "Oil on canvas"
+    ],
+    "size": "128.9 × 209.6 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "2017.250",
+      "url": "https://www.metmuseum.org/art/collection/search/749639",
+      "provenance": [
+        "Приобретено при участии фонда Уолтера и Леоноры Анненберг и других дарителей, 2017.",
+        "Purchased with contributions from several donors and funds, 2017."
+      ]
+    },
+    "note": [
+      "Название отсылает к поэме Данте. Найдите три приметы преисподней, которые называет музей, — змею, демона и огненную яму.",
+      "The title refers to Dante’s poem. Find three signs of the underworld singled out by the museum, a snake, a demon and a pit of fire."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 800",
+      "titleRu": "Зал 800",
+      "url": "https://www.metmuseum.org/art/collection/search/749639",
+      "galleryAsOf": "2026-12-15"
+    }
+  },
+  {
+    "id": "met-815112",
+    "artist": "Theo Van Rysselberghe",
+    "artistRu": "Тео ван Рейссельберге",
+    "title": "Little Denise (Denise Maréchal, later Madame Georges Béart, 1883–1956)",
+    "titleRu": "Маленькая Дениза (Дениза Марешаль, впоследствии мадам Жорж Беар, 1883–1956)",
+    "year": "1889",
+    "medium": [
+      "Холст, масло",
+      "Oil on canvas"
+    ],
+    "size": "103 × 60.3 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "2019.48",
+      "url": "https://www.metmuseum.org/art/collection/search/815112",
+      "provenance": [
+        "Приобретено при участии фонда Уолтера и Леоноры Анненберг и других дарителей, 2019.",
+        "Purchased with contributions from several donors and funds, 2019."
+      ]
+    },
+    "note": [
+      "Шестилетняя Дениза была племянницей художника. Над мраморной каминной полкой висит японский свиток.",
+      "Six-year-old Denise was the artist’s niece. A Japanese scroll hangs above the marble mantelpiece."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 825",
+      "titleRu": "Зал 825",
+      "url": "https://www.metmuseum.org/art/collection/search/815112",
+      "galleryAsOf": "2026-12-15"
+    }
+  },
+  {
+    "id": "met-827660",
+    "artist": "Clara Peeters",
+    "artistRu": "Клара Петерс",
+    "title": "A Bouquet of Flowers",
+    "titleRu": "Букет цветов",
+    "year": "ca. 1612",
+    "yearRu": "около 1612",
+    "medium": [
+      "Дерево, масло",
+      "Oil on wood"
+    ],
+    "size": "46 × 32 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "2020.22",
+      "url": "https://www.metmuseum.org/art/collection/search/827660",
+      "provenance": [
+        "Приобретено при участии друзей отдела европейской живописи и других дарителей, 2020.",
+        "Purchased with contributions from several donors and funds, 2020."
+      ]
+    },
+    "note": [
+      "Найдите подпись на каменном выступе. Рядом с ней художница положила веточку незабудок.",
+      "Look for the signature on the stone ledge. Peeters placed a sprig of forget-me-nots beside it."
+    ],
+    "checked": "2026-12-15",
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "city": "New York",
+      "venue": "The Met Fifth Avenue",
+      "title": "Gallery 617",
+      "titleRu": "Зал 617",
+      "url": "https://www.metmuseum.org/art/collection/search/827660",
+      "galleryAsOf": "2026-12-15"
+    },
+    "image": {
+      "file": "met-827660.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/827660",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-922546",
+    "artist": "Eugene Camille Fitsch",
+    "artistRu": "Юджин Камилл Фитч",
+    "title": "Stage Design for \"Lazarus Laughed\" by Eugene O'Neill",
+    "titleRu": "Эскиз декорации к пьесе Юджина О’Нила «Лазарь смеялся»",
+    "year": "ca. 1928",
+    "yearRu": "около 1928",
+    "medium": [
+      "Литография",
+      "Lithograph"
+    ],
+    "size": "27.9 × 47.9 cm",
+    "collection": {
+      "institutionId": "met",
+      "inventory": "30.90.1",
+      "url": "https://www.metmuseum.org/art/collection/search/922546",
+      "provenance": [
+        "Дар миссис Леоноры Мортон, 1930.",
+        "Gift of Mrs. Leonora Morton, 1930."
+      ]
+    },
+    "note": [
+      "В карточке указаны два автора. Фитч выполнил литографию, О’Нил написал пьесу. Дата листа приблизительная.",
+      "The record assigns different roles to two names. Fitsch made the lithograph and O’Neill wrote the play. The print’s date is approximate."
+    ],
+    "checked": "2026-12-15",
+    "show": null
+  },
+  {
+    "id": "met-924549",
+    "artist": "Joseph Schillinger",
+    "artistRu": "Иосиф Шиллингер",
+    "title": "Stage design no. 1, for Schoenberg's \"Pelleas and Melissande\"",
+    "titleRu": "Эскиз декорации № 1 к «Пеллеасу и Мелизанде» Шёнберга",
+    "year": "ca. 1934",
+    "yearRu": "около 1934",
+    "medium": [
+      "Гуашь",
+      "Gouache"
+    ],
+    "size": "25.3 × 30.4 cm",
+    "collection": {
+      "institutionId": "met",
+      "inventory": "1975.547.10",
+      "url": "https://www.metmuseum.org/art/collection/search/924549",
+      "provenance": [
+        "Дар миссис Шиллингер, 1975.",
+        "Gift of Mrs. Joseph Schillinger, 1975."
+      ]
+    },
+    "note": [
+      "Первый из двух эскизов имеет номер 1975.547.10. Сравните высоту листа со вторым эскизом. Разница всего два миллиметра.",
+      "The first of two designs is numbered 1975.547.10. Compare its height with the second sheet. They differ by just two millimetres."
+    ],
+    "checked": "2026-12-15",
+    "show": null,
+    "comparisonUrl": "https://www.metmuseum.org/art/collection/search/924551"
+  },
+  {
+    "id": "met-924551",
+    "artist": "Joseph Schillinger",
+    "artistRu": "Иосиф Шиллингер",
+    "title": "Stage design no. 2, for Schoenberg's \"Pelleas and Melissande\"",
+    "titleRu": "Эскиз декорации № 2 к «Пеллеасу и Мелизанде» Шёнберга",
+    "year": "ca. 1934",
+    "yearRu": "около 1934",
+    "medium": [
+      "Гуашь",
+      "Gouache"
+    ],
+    "size": "25.5 × 30.7 cm",
+    "collection": {
+      "institutionId": "met",
+      "inventory": "1975.547.11",
+      "url": "https://www.metmuseum.org/art/collection/search/924551",
+      "provenance": [
+        "Дар миссис Шиллингер, 1975.",
+        "Gift of Mrs. Joseph Schillinger, 1975."
+      ]
+    },
+    "note": [
+      "У второго листа номер 1975.547.11. Обе гуаши датированы приблизительно 1934 годом и поступили в музей в 1975 году.",
+      "The second sheet is numbered 1975.547.11. Both gouaches date to around 1934 and came to the museum in 1975."
+    ],
+    "checked": "2026-12-15",
+    "show": null,
+    "comparisonUrl": "https://www.metmuseum.org/art/collection/search/924549"
+  },
+  {
+    "id": "tate-n04725",
+    "artist": "Paul Cézanne",
+    "artistRu": "Поль Сезанн",
+    "title": "Still Life with Water Jug",
+    "titleRu": "Натюрморт с кувшином для воды",
+    "year": "c.1892–3",
+    "yearRu": "около 1892–1893",
+    "medium": [
+      "Холст, масло",
+      "Oil paint on canvas"
+    ],
+    "size": "53 × 71.1 cm",
+    "collection": {
+      "institutionId": "tate",
+      "inventory": "N04725",
+      "url": "https://www.tate.org.uk/art/artworks/cezanne-still-life-with-water-jug-n04725",
+      "provenance": [
+        "По завещанию Ч. Фрэнка Ступа, 1933.",
+        "Bequeathed by C. Frank Stoop 1933."
+      ]
+    },
+    "note": [
+      "Сопоставьте округлый кувшин и фрукты. Сезанн соединил в натюрморте несколько точек зрения. Картина осталась незаконченной.",
+      "Compare the round jug with the fruit. Cézanne combined several viewpoints in this still life and left it unfinished."
+    ],
+    "checked": "2026-12-15",
+    "show": null
+  },
+  {
+    "id": "tate-n04948",
+    "artist": "Wassily Kandinsky",
+    "artistRu": "Василий Кандинский",
+    "title": "Cossacks",
+    "titleRu": "Казаки",
+    "year": "1910–1",
+    "yearRu": "1910–1911",
+    "medium": [
+      "Холст, масло",
+      "Oil paint on canvas"
+    ],
+    "size": "94.6 × 130.2 cm",
+    "collection": {
+      "institutionId": "tate",
+      "inventory": "N04948",
+      "url": "https://www.tate.org.uk/art/artworks/kandinsky-cossacks-n04948",
+      "provenance": [
+        "Дар Хейзел Маккинли, 1938.",
+        "Presented by Mrs Hazel McKinley 1938."
+      ]
+    },
+    "note": [
+      "Поищите вверху и справа оранжевые шапки. Они помогают различить всадников, вынесенных в название картины.",
+      "Look for orange hats at the top and on the right. They help identify the horsemen named in the title."
+    ],
+    "checked": "2026-12-15",
+    "show": null
+  },
+  {
+    "id": "tate-n05574",
+    "artist": "Camille Pissarro",
+    "artistRu": "Камиль Писсарро",
+    "title": "Portrait of Felix Pissarro",
+    "titleRu": "Портрет Феликса Писсарро",
+    "year": "1881",
+    "medium": [
+      "Холст, масло",
+      "Oil paint on canvas"
+    ],
+    "size": "55.2 × 46.4 cm",
+    "collection": {
+      "institutionId": "tate",
+      "inventory": "N05574",
+      "url": "https://www.tate.org.uk/art/artworks/pissarro-portrait-of-felix-pissarro-n05574",
+      "provenance": [
+        "По завещанию Люсьена Писсарро, сына художника, 1944.",
+        "Bequeathed by Lucien Pissarro, the artist's son 1944."
+      ]
+    },
+    "note": [
+      "Третьему сыну Писсарро на портрете семь лет. В соседней каталожной записи N05575 за столом сидит другой сын художника.",
+      "Pissarro’s third son was seven when he sat for this portrait. A different son sits at the table in the next catalogue entry, N05575."
+    ],
+    "checked": "2026-12-15",
+    "show": null,
+    "comparisonUrl": "https://www.tate.org.uk/art/artworks/pissarro-the-little-country-maid-n05575"
+  },
+  {
+    "id": "tate-n05575",
+    "artist": "Camille Pissarro",
+    "artistRu": "Камиль Писсарро",
+    "title": "The Little Country Maid",
+    "titleRu": "Маленькая сельская служанка",
+    "year": "1882",
+    "medium": [
+      "Холст, масло",
+      "Oil paint on canvas"
+    ],
+    "size": "63.5 × 53 cm",
+    "collection": {
+      "institutionId": "tate",
+      "inventory": "N05575",
+      "url": "https://www.tate.org.uk/art/artworks/pissarro-the-little-country-maid-n05575",
+      "provenance": [
+        "По завещанию Люсьена Писсарро, сына художника, 1944.",
+        "Bequeathed by Lucien Pissarro, the artist's son 1944."
+      ]
+    },
+    "note": [
+      "В столовой дома Писсарро в Осни за столом сидит четвёртый сын художника Людовик Родольф. Сравните с портретом Феликса.",
+      "The child seated in the dining room of Pissarro’s house at Osny is his fourth son, Ludovic Rodolphe. Compare the portrait of Felix."
+    ],
+    "checked": "2026-12-15",
+    "show": null,
+    "comparisonUrl": "https://www.tate.org.uk/art/artworks/pissarro-portrait-of-felix-pissarro-n05574"
+  },
+  {
+    "id": "tate-n05941",
+    "artist": "Francis Bacon",
+    "artistRu": "Фрэнсис Бэкон",
+    "title": "Figure in a Landscape",
+    "titleRu": "Фигура в пейзаже",
+    "year": "1945",
+    "medium": [
+      "Холст, масло",
+      "Oil paint on canvas"
+    ],
+    "size": "144.8 × 128.3 cm",
+    "collection": {
+      "institutionId": "tate",
+      "inventory": "N05941",
+      "url": "https://www.tate.org.uk/art/artworks/bacon-figure-in-a-landscape-n05941",
+      "provenance": [
+        "Приобретено в 1950 году.",
+        "Purchased 1950."
+      ]
+    },
+    "note": [
+      "По предположению Тейт, основой для картины послужил снимок задремавшего в Гайд-парке Эрика Холла. Часть фигуры Бэкон закрасил.",
+      "Tate suggests that a photograph of Eric Hall dozing in Hyde Park may have inspired the painting. Bacon painted over part of the figure."
+    ],
+    "checked": "2026-12-15",
+    "show": null
+  },
+  {
+    "id": "tate-n04183",
+    "artist": "Claude Monet",
+    "artistRu": "Клод Моне",
+    "title": "Poplars on the Epte",
+    "titleRu": "Тополя на Эпте",
+    "year": "1891",
+    "medium": [
+      "Холст, масло",
+      "Oil paint on canvas"
+    ],
+    "size": "92.4 × 73.7 cm",
+    "collection": {
+      "institutionId": "tate",
+      "inventory": "N04183",
+      "url": "https://www.tate.org.uk/art/artworks/monet-poplars-on-the-epte-n04183",
+      "provenance": [
+        "Дар Art Fund, 1926.",
+        "Presented by the Art Fund 1926."
+      ]
+    },
+    "note": [
+      "В 1891 году Моне узнал, что тополя у Живерни собираются срубить. Он заплатил за отсрочку, чтобы успеть их написать.",
+      "In 1891 Monet learned that the poplars near Giverny were due to be felled. He paid to keep the trees standing while he painted them."
+    ],
+    "checked": "2026-12-15",
+    "show": null,
+    "comparisonUrl": "https://www.tate.org.uk/art/artworks/monet-woman-seated-on-a-bench-n04184"
+  },
+  {
+    "id": "tate-n06182",
+    "artist": "Claude Monet",
+    "artistRu": "Клод Моне",
+    "title": "The Seine at Port-Villez",
+    "titleRu": "Сена в Пор-Вилле",
+    "year": "1894",
+    "medium": [
+      "Холст, масло",
+      "Oil paint on canvas"
+    ],
+    "size": "65.4 × 100.3 cm",
+    "collection": {
+      "institutionId": "tate",
+      "inventory": "N06182",
+      "url": "https://www.tate.org.uk/art/artworks/monet-the-seine-at-port-villez-n06182",
+      "provenance": [
+        "Приобретено в 1953 году.",
+        "Purchased 1953."
+      ]
+    },
+    "note": [
+      "Виды Сены близ Живерни Моне, вероятно, начинал на специально оборудованной плоскодонке. Затем художник возвращался к работе в мастерской.",
+      "Monet probably began his views of the Seine near Giverny in a specially fitted flat-bottomed boat. He continued working on the canvases in his studio."
+    ],
+    "checked": "2026-12-15",
+    "show": null
+  },
+  {
+    "id": "tate-n06205",
+    "artist": "Pablo Picasso",
+    "artistRu": "Пабло Пикассо",
+    "title": "Nude Woman in a Red Armchair",
+    "titleRu": "Обнажённая женщина в красном кресле",
+    "year": "1932",
+    "medium": [
+      "Холст, масло",
+      "Oil paint on canvas"
+    ],
+    "size": "129.9 × 97.2 cm",
+    "collection": {
+      "institutionId": "tate",
+      "inventory": "N06205",
+      "url": "https://www.tate.org.uk/art/artworks/picasso-nude-woman-in-a-red-armchair-n06205",
+      "provenance": [
+        "Приобретено в 1953 году.",
+        "Purchased 1953."
+      ]
+    },
+    "note": [
+      "Это один из портретов Марии-Терезы Вальтер, которые Пикассо написал в своём имении Буажелу. Сверьте год и формат с «Мастерской» 1955 года.",
+      "This portrait belongs to a series Picasso painted of Marie-Thérèse Walter at Boisgeloup. Compare its date and format with The Studio of 1955."
+    ],
+    "checked": "2026-12-15",
+    "show": null,
+    "comparisonUrl": "https://www.tate.org.uk/art/artworks/picasso-the-studio-t06802"
+  },
+  {
+    "id": "tate-t00145",
+    "artist": "Pablo Picasso",
+    "artistRu": "Пабло Пикассо",
+    "title": "Goat’s Skull, Bottle and Candle",
+    "titleRu": "Козий череп, бутылка и свеча",
+    "year": "1952",
+    "medium": [
+      "Холст, масло",
+      "Oil paint on canvas"
+    ],
+    "size": "89.4 × 116.2 × 2 cm",
+    "collection": {
+      "institutionId": "tate",
+      "inventory": "T00145",
+      "url": "https://www.tate.org.uk/art/artworks/picasso-goats-skull-bottle-and-candle-t00145",
+      "provenance": [
+        "Приобретено в 1957 году.",
+        "Purchased 1957."
+      ]
+    },
+    "note": [
+      "У этого натюрморта четыре версии. Номер T00145 относится к холсту с основой толщиной 2 см. Серые тона подчёркивают траурный характер композиции.",
+      "Picasso painted four versions of this still life. T00145 identifies a canvas with a support 2 cm deep. Gray tones give the work its somber mood."
+    ],
+    "checked": "2026-12-15",
+    "show": null
+  },
+  {
+    "id": "tate-n04184",
+    "artist": "Claude Monet",
+    "artistRu": "Клод Моне",
+    "title": "Woman Seated on a Bench",
+    "titleRu": "Женщина, сидящая на скамье",
+    "year": "c.1874",
+    "yearRu": "около 1874",
+    "medium": [
+      "Холст, масло",
+      "Oil paint on canvas"
+    ],
+    "size": "73.7 × 55.9 cm",
+    "collection": {
+      "institutionId": "tate",
+      "inventory": "N04184",
+      "url": "https://www.tate.org.uk/art/artworks/monet-woman-seated-on-a-bench-n04184",
+      "provenance": [
+        "Дар Art Fund, 1926.",
+        "Presented by the Art Fund 1926."
+      ]
+    },
+    "note": [
+      "Сопоставьте с «Тополями на Эпте». Оба полотна передал Art Fund в 1926 году. У них соседние номера N04184 и N04183.",
+      "Compare Poplars on the Epte. The Art Fund gave both canvases in 1926. They carry consecutive numbers N04184 and N04183."
+    ],
+    "checked": "2026-12-15",
+    "show": null,
+    "comparisonUrl": "https://www.tate.org.uk/art/artworks/monet-poplars-on-the-epte-n04183"
+  },
+  {
+    "id": "tate-t00895",
+    "artist": "Paul Gauguin",
+    "artistRu": "Поль Гоген",
+    "title": "Harvest: Le Pouldu",
+    "titleRu": "Жатва в Ле-Пульдю",
+    "year": "1890",
+    "medium": [
+      "Холст, масло",
+      "Oil paint on canvas"
+    ],
+    "size": "73 × 92.1 cm",
+    "collection": {
+      "institutionId": "tate",
+      "inventory": "T00895",
+      "url": "https://www.tate.org.uk/art/artworks/gauguin-harvest-le-pouldu-t00895",
+      "provenance": [
+        "Принято правительством Великобритании в счёт налога и передано галерее Тейт в 1966 году.",
+        "Accepted by HM Government in lieu of tax and allocated to the Tate Gallery 1966."
+      ]
+    },
+    "note": [
+      "Гоген написал жатву в бретонском Ле-Пульдю. В соседнем Понт-Авене он был центральной фигурой группы художников.",
+      "Gauguin painted the harvest while staying in Le Pouldu in Brittany. He had been a central figure among the painters at nearby Pont-Aven."
+    ],
+    "checked": "2026-12-15",
+    "show": null
+  },
+  {
+    "id": "tate-t01074",
+    "artist": "Paul Cézanne",
+    "artistRu": "Поль Сезанн",
+    "title": "The Avenue at the Jas de Bouffan",
+    "titleRu": "Аллея в Жа-де-Буффан",
+    "year": "c.1874–5",
+    "yearRu": "около 1874–1875",
+    "medium": [
+      "Холст, масло",
+      "Oil paint on canvas"
+    ],
+    "size": "38.1 × 46 cm",
+    "collection": {
+      "institutionId": "tate",
+      "inventory": "T01074",
+      "url": "https://www.tate.org.uk/art/artworks/cezanne-the-avenue-at-the-jas-de-bouffan-t01074",
+      "provenance": [
+        "По завещанию миссис А. Э. Плейделл-Бувери через общество друзей галереи Тейт, 1968.",
+        "Bequeathed by the Hon. Mrs A.E. Pleydell-Bouverie through the Friends of the Tate Gallery 1968."
+      ]
+    },
+    "note": [
+      "Каштановая аллея в поместье семьи Сезанна возле Экс-ан-Прованса стала мотивом целой серии. Тейт считает этот вид самым ранним.",
+      "The chestnut avenue on the Cézanne family estate outside Aix-en-Provence inspired a series of paintings. Tate identifies this as the earliest."
+    ],
+    "checked": "2026-12-15",
+    "show": null
+  },
+  {
+    "id": "tate-t01122",
+    "artist": "René Magritte",
+    "artistRu": "Рене Магритт",
+    "title": "The Reckless Sleeper",
+    "titleRu": "Безрассудный спящий",
+    "year": "1928",
+    "medium": [
+      "Холст, масло",
+      "Oil paint on canvas"
+    ],
+    "size": "116 × 81 × 2 cm",
+    "collection": {
+      "institutionId": "tate",
+      "inventory": "T01122",
+      "url": "https://www.tate.org.uk/art/artworks/magritte-the-reckless-sleeper-t01122",
+      "provenance": [
+        "Приобретено в 1969 году.",
+        "Purchased 1969."
+      ]
+    },
+    "note": [
+      "Человек спит в деревянной нише над облаками. Вход преграждает плита с обиходными вещами. Тейт указывает толщину основы 2 см.",
+      "A figure sleeps in a wooden recess above the clouds. A slab set with everyday objects blocks the entrance. Tate records a support depth of 2 cm."
+    ],
+    "checked": "2026-12-15",
+    "show": null
+  },
+  {
+    "id": "tate-t03105",
+    "artist": "Lucian Freud",
+    "artistRu": "Люсьен Фрейд",
+    "title": "Two Plants",
+    "titleRu": "Два растения",
+    "year": "1977–80",
+    "yearRu": "1977–1980",
+    "medium": [
+      "Холст, масло",
+      "Oil paint on canvas"
+    ],
+    "size": "149.9 × 120 cm",
+    "collection": {
+      "institutionId": "tate",
+      "inventory": "T03105",
+      "url": "https://www.tate.org.uk/art/artworks/freud-two-plants-t03105",
+      "provenance": [
+        "Приобретено в 1980 году.",
+        "Purchased 1980."
+      ]
+    },
+    "note": [
+      "Фрейд писал растения три года. По его воспоминаниям, эта работа помогла ему привыкнуть к свету новой мастерской.",
+      "Freud spent three years painting the plants. He recalled that the work helped him get used to the light in his new studio."
+    ],
+    "checked": "2026-12-15",
+    "show": null
+  },
+  {
+    "id": "tate-t03568",
+    "artist": "Henri Matisse",
+    "artistRu": "Анри Матисс",
+    "title": "Cap d’Antibes",
+    "titleRu": "Мыс Антиб",
+    "year": "1922",
+    "medium": [
+      "Холст, масло",
+      "Oil paint on canvas"
+    ],
+    "size": "50.6 × 61.2 cm",
+    "collection": {
+      "institutionId": "tate",
+      "inventory": "T03568",
+      "url": "https://www.tate.org.uk/art/artworks/matisse-cap-dantibes-t03568",
+      "provenance": [
+        "По завещанию миссис А. Ф. Кесслер, 1983.",
+        "Bequeathed by Mrs A.F. Kessler 1983."
+      ]
+    },
+    "note": [
+      "Найдите женщину на скамье. В 1920-е годы Матисс подолгу жил в Ницце и писал пейзажи на юге Франции в мягких тонах.",
+      "Find the woman on the bench. In the 1920s Matisse spent much of each year in Nice and painted southern French landscapes in soft colors."
+    ],
+    "checked": "2026-12-15",
+    "show": null
+  },
+  {
+    "id": "tate-t06802",
+    "artist": "Pablo Picasso",
+    "artistRu": "Пабло Пикассо",
+    "title": "The Studio",
+    "titleRu": "Мастерская",
+    "year": "1955",
+    "medium": [
+      "Холст, масло",
+      "Oil paint on canvas"
+    ],
+    "size": "80.9 × 64.9 cm",
+    "collection": {
+      "institutionId": "tate",
+      "inventory": "T06802",
+      "url": "https://www.tate.org.uk/art/artworks/picasso-the-studio-t06802",
+      "provenance": [
+        "Дар Густава и Элли Канвейлер, 1974. Внесено в инвентарь в 1994 году.",
+        "Presented by Gustav and Elly Kahnweiler 1974, accessioned 1994."
+      ]
+    },
+    "note": [
+      "Пикассо и Жаклин Рок переехали на виллу «Калифорния» под Каннами летом 1955 года. На холсте изображена мастерская на этой вилле.",
+      "Picasso and Jacqueline Roque moved to La Californie near Cannes in the summer of 1955. The painting shows the studio in that villa."
+    ],
+    "checked": "2026-12-15",
+    "show": null,
+    "comparisonUrl": "https://www.tate.org.uk/art/artworks/picasso-nude-woman-in-a-red-armchair-n06205"
   }
 ];
 /** @type {OnViewEvent[]} */
@@ -47977,7 +49956,9 @@ const OV_EVENTS=[
       "met-438820",
       "met-438821",
       "met-436139",
-      "met-333815"
+      "met-333815",
+      "met-436658",
+      "met-437283"
     ],
     "checked": "2026-12-15",
     "sourceKind": "exhibitionHistory"
@@ -48062,7 +50043,11 @@ const OV_EVENTS=[
       "met-333942",
       "met-333943",
       "met-333944",
-      "met-334311"
+      "met-334311",
+      "met-436120",
+      "met-436128",
+      "met-436131",
+      "met-436173"
     ],
     "checked": "2026-12-15",
     "sourceKind": "exhibitionHistory"
@@ -48150,7 +50135,8 @@ const OV_EVENTS=[
       "met-698631",
       "met-698632",
       "met-698633",
-      "met-698634"
+      "met-698634",
+      "met-335003"
     ],
     "checked": "2026-12-15",
     "sourceKind": "exhibitionHistory"
@@ -48270,7 +50256,8 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [
-      "met-437675"
+      "met-437675",
+      "met-438605"
     ],
     "checked": "2026-12-15"
   },
@@ -53217,7 +55204,13 @@ const OV_EVENTS=[
       "met-436149",
       "met-333942",
       "met-333943",
-      "met-333944"
+      "met-333944",
+      "met-436002",
+      "met-436127",
+      "met-436128",
+      "met-436131",
+      "met-436173",
+      "met-438818"
     ],
     "checked": "2026-12-15",
     "from": "1993-03-27",
@@ -55505,7 +57498,8 @@ const OV_EVENTS=[
       "met-436964",
       "met-437131",
       "met-437133",
-      "met-437299"
+      "met-437299",
+      "met-436002"
     ],
     "checked": "2026-12-15",
     "sourceKind": "exhibitionHistory"
@@ -55523,18 +57517,19 @@ const OV_EVENTS=[
     "url": "https://www.metmuseum.org/art/collection/search/437891",
     "description": [
       [
-        "В 1974 году на выставке встретились три картины. Это «Мадонна с Младенцем» Беллини, «Размышление о Страстях Христовых» Карпаччо и «Марс и Венера, соединённые Любовью» Веронезе.",
-        "In 1974 the museum exhibited Bellini’s Madonna and Child, Carpaccio’s The Meditation on the Passion and Veronese’s Mars and Venus United by Love."
+        "Среди работ венецианской выставки 1974 года были «Венера и Адонис» Тициана, «Мадонна с Младенцем» Беллини, «Размышление о Страстях Христовых» Карпаччо и «Марс и Венера, соединённые Любовью» Веронезе.",
+        "The 1974 Venetian exhibition included Titian’s Venus and Adonis, Bellini’s Madonna and Child, Carpaccio’s The Meditation on the Passion and Veronese’s Mars and Venus United by Love."
       ],
       [
-        "В историях всех трёх картин стоит помета «без каталога». Сверьте в каждой карточке город, название музея и даты. Что позволяет связать три записи между собой?",
-        "All three exhibition histories say “no catalogue”. Check the city, museum and dates in each record. What makes it possible to connect the three entries?"
+        "В историях всех четырёх картин стоит помета «без каталога». Сверьте в каждой карточке город, музей, название выставки и даты. Какие сведения объединяют эти записи?",
+        "All four exhibition histories say “no catalogue”. Compare the city, museum, exhibition title and dates. Which details link these records?"
       ]
     ],
     "workIds": [
       "met-435641",
       "met-435851",
-      "met-437891"
+      "met-437891",
+      "met-437826"
     ],
     "checked": "2026-12-15",
     "sourceKind": "exhibitionHistory"
@@ -55634,7 +57629,11 @@ const OV_EVENTS=[
       "met-436142",
       "met-436573",
       "met-436947",
-      "met-438817"
+      "met-438817",
+      "met-436002",
+      "met-436128",
+      "met-436173",
+      "met-437900"
     ],
     "checked": "2026-12-15",
     "sourceKind": "exhibitionHistory"

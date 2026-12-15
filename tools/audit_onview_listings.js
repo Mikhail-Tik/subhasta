@@ -134,7 +134,8 @@ async function audit(){
     const badge=get('#ov-feature .ov-badge');
     assert.equal(await badge.innerText().then(s=>s.toLowerCase()),'provisional checklist');
     await page.click('#ov-feature .ov-artlist summary');
-    assert.equal(await get('#ov-feature .ov-links a').count(),11);
+    assert.equal(await get('#ov-feature .ov-links a').count(),listed.workIds.length);
+    for(const id of listed.workIds)assert.equal(await get('#ov-feature .ov-links a[href="#onview/'+id+'"]').count(),1);
     await page.click('#ov-feature .ov-links a[href="#onview/'+work.id+'"]');
     const row=get('.ov-history .ov-stop').filter({has:get('a[href="#onview/events/'+listed.id+'"]')});
     await row.waitFor();

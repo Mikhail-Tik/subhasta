@@ -381,7 +381,7 @@ test('every Met exhibition-history link identifies a specific documented sheet',
   const fs=require('node:fs'),path=require('node:path');
   // Only the first three columns are IDs and a URL. Later free text can contain commas.
   const pairs=new Map();
-  for(const name of ['met-exhibitions','met-stage-eventproof','met-paper-eventproof','met-calendar-history']){
+  for(const name of ['met-exhibitions','met-stage-eventproof','met-paper-eventproof','met-calendar-history','met-tate-events']){
     const text=fs.readFileSync(path.join(__dirname,'../audit/on-view/evidence/'+name+'.csv'),'utf8');
     for(const line of text.split(/\r?\n/).slice(1)){
       const [eventId,workId,url]=line.split(',',3);
@@ -775,7 +775,8 @@ test('the allegories share a temporary venue, not an inventory number or accessi
 test('Met exhibition histories stay object-specific and future checklists are not confirmed visits',()=>{
   const {ovVisitOptions}=require('./check_onview');
   const event=events.find(e=>e.id==='met-2028-cassatt');
-  assert.equal(event.workIds.length,11);
+  assert.equal(event.workIds.length,15);
+  for(const id of ['met-436002','met-436128','met-436173','met-437900'])assert(event.workIds.includes(id));
   assert(!ovVisitOptions(event.venueId,event.from).some(e=>e.id===event.id));
   const show=d=>d.events.find(e=>e.id==='met-2013-fashion');
   rejectMutation(d=>show(d).workIds.push('met-436135'));
@@ -1509,3 +1510,19 @@ test('sessions that run past midnight require a published end date inside the pr
   assert.equal(e.finishes['2026-12-30']['19:00'].at,'20:30');
 });
 require('./test_onview_day_plan');
+
+test('Met floor records, dated prints and unlocated Tate holdings are distinct',()=>{
+  const find=id=>works.find(w=>w.id===id);
+  const c=find('met-436002'),bakst=find('met-335003'),tate=find('tate-t06802');
+  assert.equal(c.collection.inventory,'29.100.57');
+  assert.equal(c.show.title,'Gallery 811');
+  assert.equal(c.show.galleryAsOf,c.checked);
+  assert.equal(c.image.license,'CC0');
+  assert(!c.show.permanent);
+  assert.equal(bakst.show.to,'2017-08-07');
+  assert.equal(bakst.collection.institutionId,'met');
+  assert(!bakst.collection.venueId);
+  assert(!tate.show&&!tate.collection.venueId&&tate.collection.institutionId==='tate');
+  assert(!tate.image);
+  assert(events.find(e=>e.id==='met-1974-venetian').workIds.includes('met-437826'));
+});
