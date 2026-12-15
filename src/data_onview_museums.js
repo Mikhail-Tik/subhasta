@@ -30698,7 +30698,11 @@ const OV_EVENTS=[
       "ru-rubens-roman-charity",
       "ru-rubens-stone-carriers"
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "scalePair": [
+      "ru-rembrandt-flora",
+      "ru-rubens-roman-charity"
+    ]
   },
   {
     "id": "tretyakov-collectors-choice-2026",
@@ -30731,7 +30735,11 @@ const OV_EVENTS=[
       "ru-levitan-eternal-peace",
       "ru-perov-tea-at-mytishchi"
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "scalePair": [
+      "ru-savrasov-rooks",
+      "ru-levitan-eternal-peace"
+    ]
   },
   {
     "id": "tretyakov-polenov-2026",
@@ -30813,7 +30821,11 @@ const OV_EVENTS=[
       "ru-vrubel-faust-flight",
       "ru-vrubel-lilac-tretyakov"
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "scalePair": [
+      "ru-vrubel-seated-demon",
+      "ru-vrubel-faust-flight"
+    ]
   },
   {
     "id": "tretyakov-repin-2019",
@@ -30872,7 +30884,11 @@ const OV_EVENTS=[
       "ru-aivazovsky-mercury",
       "ru-aivazovsky-deluge"
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "scalePair": [
+      "ru-aivazovsky-ninth-wave",
+      "ru-aivazovsky-wave"
+    ]
   },
   {
     "id": "ru-kandinsky-160-benois",
@@ -30900,7 +30916,11 @@ const OV_EVENTS=[
       "ru-kandinsky-two-ovals",
       "ru-kandinsky-saint-george"
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "scalePair": [
+      "ru-kandinsky-two-ovals",
+      "ru-kandinsky-saint-george"
+    ]
   },
   {
     "id": "ru-great-women-mikhailovsky",
@@ -30928,7 +30948,11 @@ const OV_EVENTS=[
       "ru-serov-orlova",
       "ru-nesterov-amazon"
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "scalePair": [
+      "ru-serov-orlova",
+      "ru-nesterov-amazon"
+    ]
   },
   {
     "id": "ru-chaliapin-chelyabinsk-2018",
@@ -43308,6 +43332,66 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15"
+  },
+  {
+    "id": "rm-2025-our-avant-garde",
+    "venueId": "spb-rusmuseum-benois",
+    "category": "exhibition",
+    "title": [
+      "Наш авангард",
+      "Our Avant-Garde"
+    ],
+    "url": "https://rusmuseum.ru/exhibitions/current/nash-avangard/",
+    "description": [
+      [
+        "В корпусе Бенуа объединили более трёхсот произведений живописи, печатной графики и фарфора. Путь через выставку вёл от одного течения русского авангарда к другому.",
+        "The Benois Wing brought together over three hundred paintings, prints and pieces of porcelain. The route led visitors from one movement of the Russian avant-garde to the next."
+      ],
+      [
+        "«Прачки» Гончаровой и «Дама с фазанами» Машкова написаны в 1911 году. Сравните форматы двух холстов. Как меняется ритм фигур при переходе от горизонтали к вертикали?",
+        "Goncharova’s The Laundresses and Mashkov’s Lady with Pheasants both date to 1911. Compare the canvases. How does the rhythm of the figures change from a horizontal format to a vertical one?"
+      ]
+    ],
+    "workIds": [
+      "ru-grigoriev-meyerhold",
+      "ru-larionov-barber",
+      "ru-kandinsky-improvisation-eleven",
+      "ru-mashkov-pheasants",
+      "ru-goncharova-laundresses"
+    ],
+    "checked": "2026-12-15",
+    "from": "2025-06-21",
+    "to": "2025-12-01",
+    "scalePair": [
+      "ru-goncharova-laundresses",
+      "ru-mashkov-pheasants"
+    ]
+  },
+  {
+    "id": "rm-2010-benois-versailles",
+    "venueId": "spb-rusmuseum-mikhailovsky",
+    "category": "exhibition",
+    "title": [
+      "Версальские грезы А. Н. Бенуа",
+      "Alexandre Benois’s Dreams of Versailles"
+    ],
+    "url": "https://rusmuseum.ru/exhibitions/archive/versailles-dreams-a-n-benoit/",
+    "description": [
+      [
+        "К третьему фестивалю «Императорские сады России» Русский музей собрал в Михайловском дворце около сорока картин и графических листов Бенуа о Версале.",
+        "For the third Imperial Gardens of Russia festival, the Russian Museum brought together some forty paintings and works on paper by Benois at the Mikhailovsky Palace. All depicted Versailles."
+      ],
+      [
+        "Отыщите среди изображений в архиве выставки «Зеркальце» в Трианоне. Отличить его от «Бассейна Аполлона» помогают размеры. Высота первого холста 45 сантиметров, второго — 50.",
+        "Find The Little Mirror at Trianon in the exhibition images. The canvas height helps distinguish it from the Basin of Apollo. The first measures 45 centimetres and the second 50."
+      ]
+    ],
+    "workIds": [
+      "ru-benois-trianon"
+    ],
+    "checked": "2026-12-15",
+    "from": "2010-06-09",
+    "to": "2010-06-22"
   }
 ];
 

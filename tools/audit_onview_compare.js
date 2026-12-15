@@ -65,6 +65,27 @@ async function compare(){
     await page.goBack();
     await page.waitForFunction(id=>document.querySelector('#oc-other')?.value===id,other);
     assert.equal(await page.locator('.oc-pair a[href^="https://"]').count(),2);
+    const {OV_EVENTS}=require('./check_onview');
+    for(const event of OV_EVENTS.filter(e=>e.scalePair)){
+      await page.goto(url+'events/'+event.id);
+      await page.click('#ov-feature .ov-pair-entry');
+      await page.waitForSelector('.oc-origin');
+      assert(page.url().endsWith('/compare/'+event.scalePair.join('/')));
+      assert.equal(await page.locator('.oc-origin a[href^="https://"]').getAttribute('href'),event.url);
+      if(dir&&event.id==='rm-2025-our-avant-garde'){
+        await page.setViewportSize({width:1440,height:950});
+        await page.locator('.oc').screenshot({path:dir+'/avant-garde.jpg',quality:90});
+      }
+      await page.click('.oc-origin a[href^="#onview/"]');
+      await page.waitForSelector('#ov-feature .ov-pair-entry');
+      assert(page.url().endsWith('/events/'+event.id));
+    }
+    await page.goto(url+'ru-benois-trianon');
+    await page.waitForSelector('.ov-history');
+    const dates=await page.locator('.ov-history .ov-stop').allTextContents();
+    assert.match(dates[0],/2010/);
+    assert(dates.some(v=>v.includes('2020')));
+    assert(await page.locator('.ov-history .ov-unknown').count()>=1);
     await page.goto(url+'compare/'+base+'/'+base);
     await page.waitForSelector('.ov-gallery');
     assert.deepEqual(errors,[]);

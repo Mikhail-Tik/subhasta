@@ -214,6 +214,13 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
     assert(!['lat','lon','address','city'].some(k=>k in e),e.id+' use the venue address');
     assert(['exhibition','premiere','date','lecture','auction','performance','concert','tour','workshop'].includes(e.category),e.id+' event category');
     bilingual(e.title,e.id);dates(e,e.id);
+    if(e.scalePair!==undefined){
+      assert(e.category==='exhibition'&&Array.isArray(e.scalePair)&&e.scalePair.length===2&&
+        new Set(e.scalePair).size===2&&e.scalePair.every(id=>{
+          const w=works.find(item=>item.id===id),shape=w&&ovDimensions(w.size);
+          return e.workIds.includes(id)&&shape?.panels===1&&!shape.depth;
+        }),e.id+' invalid scale pair');
+    }
     if(e.calendar!==undefined){
       calendar(e.calendar,e.id);
       assert(e.category==='exhibition'&&!e.bySchedule&&!e.sessionDates&&e.calendar.url&&

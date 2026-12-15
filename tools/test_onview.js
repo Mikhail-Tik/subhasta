@@ -480,3 +480,15 @@ test('gallery hours and ticketed Christmas Eve are scoped to the correct buildin
   for(const mutate of [r=>r.lastEntry='23:30',r=>r.from='2026-01-01',r=>r.close='24:10',r=>r.open=r.close])
     rejectMutation(d=>mutate(d.venues.find(v=>v.calendar?.hours).calendar.hours[0]));
 });
+
+test('an exhibition scale pair must name two distinct documented objects in that exhibition',()=>{
+  const id='rm-2025-our-avant-garde';
+  assert.deepEqual(events.find(e=>e.id===id).scalePair,['ru-goncharova-laundresses','ru-mashkov-pheasants']);
+  for(const other of ['ru-benois-trianon','ru-goncharova-laundresses','invalid']){
+    rejectMutation(d=>{d.events.find(e=>e.id===id).scalePair[1]=other;});
+  }
+  const trianon=works.find(w=>w.id==='ru-benois-trianon');
+  assert.equal(trianon.show.from,'2020-12-09');
+  assert.equal(events.find(e=>e.id==='rm-2010-benois-versailles').venueId,'spb-rusmuseum-mikhailovsky');
+  assert.notEqual(trianon.show.venueId,'spb-rusmuseum-mikhailovsky');
+});

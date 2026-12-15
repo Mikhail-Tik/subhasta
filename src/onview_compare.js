@@ -6,6 +6,17 @@ const ovFlat=OV_COLLECTION.filter(w=>{
   const d=ovDimensions(w.size);
   return d&&d.panels===1&&!d.depth;
 });
+// A cross-artist comparison requires a specific editorial pair. Sharing
+// an exhibition alone is not a reason to treat any two works as related.
+const ovScaleShows=OV_EVENTS.filter(e=>e.scalePair);
+/** @param {OnViewEvent} e */
+function ovShowPair(e){
+  if(!e.scalePair)return '';
+  const works=e.scalePair.map(id=>ovWorks.get(id));
+  const label=works.map(w=>w?ovTitle(w):'').join(' / ');
+  return `<a class="ov-pair-entry" href="#onview/compare/${e.scalePair.join('/')}">
+    <span>${ovText('Сравнить в одном масштабе','Compare at the same scale')} →</span>${esc(label)}</a>`;
+}
 /** @param {OnViewMuseum} w */
 function ovCounterparts(w){
   if(!ovFlat.includes(w))return [];
@@ -13,10 +24,10 @@ function ovCounterparts(w){
   function priority(other){
     if(w.comparisonUrl===other.collection.url)return 0;
     if(w.collection.url===other.comparisonUrl)return 1;
-    if(w.artist!==other.artist)return 4;
+    if(w.artist!==other.artist)return ovScaleShows.some(e=>e.scalePair?.includes(w.id)&&e.scalePair.includes(other.id))?4:5;
     return w.title===other.title?2:3;
   }
-  return ovFlat.filter(o=>w!==o&&priority(o)<4).sort((a,b)=>priority(a)-priority(b));
+  return ovFlat.filter(o=>w!==o&&priority(o)<5).sort((a,b)=>priority(a)-priority(b));
 }
 /** @param {OnViewMuseum} w */
 function ovCompareLink(w){
@@ -80,6 +91,10 @@ function ovCompareView(el,pair){
   el.innerHTML=`<article class="oc">
     <nav class="ov-rail"><a href="#onview/${a.id}">← ${t('К первой работе','First work')}</a><a href="#onview">ON VIEW</a></nav>
     <h1>${t('В одном масштабе','At the same scale')}</h1>
+    ${ovScaleShows.filter(e=>e.scalePair?.includes(a.id)&&e.scalePair.includes(b.id)).map(e=>
+      `<div class="oc-origin"><span>${t('Обе работы в программе','Both works in the exhibition')}</span>
+        <a href="#onview/events/${e.id}">${esc(t(...e.title))} · ${esc(ovPeriod(e))} →</a>
+        ${ovSource(e.url,t('Документ организатора','Organiser’s record'))}</div>`).join('')}
     <div class="oc-choose"><div class="ov-modes"><button data-oc-mode="0" aria-pressed="true">${t('Рядом','Side by side')}</button>
       <button data-oc-mode="1" aria-pressed="false">${t('Наложить контуры','Overlay outlines')}</button></div>
       ${alternatives.length>1?`<label>${t('Вторая работа','Second work')}<select id="oc-other">${alternatives.map(o=>`<option value="${o.id}"${o===b?' selected':''}>${esc([ovYear(o),o.collection.inventory||ovSize(o),ovTitle(o),ovArtist(o)].join(' · '))}</option>`).join('')}</select></label>`:''}

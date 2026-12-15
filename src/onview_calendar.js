@@ -99,7 +99,7 @@ function ovOpen(path=''){
   if(fromWork&&!path)return;
   if(ovState.work)return;
   const [layer,slug]=path.split('/');
-  if(layer==='city'){
+  if(layer==='city'||layer==='compare'&&!ovPair){
     const city=ovAllCities.find(c=>ovSlugs[c]===slug)||'';
     Object.assign(ovState,{calendar:false,q:'',city,house:'',venue:'',russia:false,status:'all',pilot:false,pick:undefined,catalogue:false});
     return;
@@ -323,6 +323,7 @@ function ovCalendar(el){
       ${visit>=e.from&&visit<=e.to?ovVisitWarning(v,visit,e):''}
       ${e.category==='exhibition'&&ovEventStatus(e)!=='ended'?`<p class="ov-history-note">${ovOpeningCaveat()}</p>`:''}
       ${e.sourceKind?`<p class="ov-history-note">${t('Сверка по разделу Exhibition History в карточке каждой работы. Отдельной страницы этой выставки в нашей подборке нет.','Verified against the Exhibition History section of each object record. This edition has no separate exhibition page.')}</p>`:''}
+      ${ovShowPair(e)}
       ${e.workIds.length?`<details class="ov-artlist"><summary>${t('Связанные работы','Related works')} · ${e.workIds.length}</summary>${ovConnections(e)}</details>`:''}
       <div class="ov-end">${ovProgrammeSource(e,t('У организатора →','Organiser’s page →'))}${e.dateUrl?ovSource(e.dateUrl,e.sourceKind?t('Реестр MoMA · № 1048, CSV →','MoMA register · 1048, CSV →'):t('Афиша с датами →','Schedule →')):''}<time datetime="${e.checked}">${ovChecked(e)}</time></div>`;
   }

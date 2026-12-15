@@ -116,6 +116,7 @@ interface OnViewEvent {
   url:string
   description:[OnViewText,OnViewText]
   workIds:string[]
+  scalePair?:[string,string]
 }
 type OnViewPin = OnViewItem | OnViewEvent | {origin:string, destination:string}
 declare function setHash(hash:string,push?:boolean):boolean

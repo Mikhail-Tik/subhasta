@@ -507,3 +507,9 @@
 
 #v-onview :is(.ov-day-off,.ov-special-hours){display:block;margin-block:8px;font:14px/1.45 var(--ui);color:var(--ink2)}
 #v-onview #ov-feature :is(.ov-day-off,.ov-special-hours){color:var(--ov-brass)}
+
+#ov-feature .ov-pair-entry{display:grid;gap:4px;border-block:1px solid #ddc99e49;padding:12px 0;font:17px/1.35 var(--read);color:var(--ov-brass);text-decoration:none}
+#ov-feature .ov-pair-entry span{font:14px/1.4 var(--ui);color:var(--ov-mint)}
+#ov-feature .ov-pair-entry:hover span{text-decoration:underline}
+.oc-origin{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;padding:10px 0 18px;color:var(--ink2);font:15px/1.4 var(--ui)}
+.oc-origin a:first-of-type{font:20px/1.35 var(--read)}
