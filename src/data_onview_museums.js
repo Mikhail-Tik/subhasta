@@ -2783,7 +2783,53 @@ const OV_VENUES=[
     "lensIds": [
       "art",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-27",
+      "closedDates": [
+        "2026-12-21"
+      ],
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-17",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-18",
+          "to": "2026-12-18",
+          "open": "11:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-19",
+          "to": "2026-12-20",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-24",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-25",
+          "open": "11:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-26",
+          "to": "2026-12-27",
+          "open": "10:00",
+          "close": "18:00"
+        }
+      ],
+      "url": "https://kazan-kremlin.ru/museums/czentr-ermitazh-kazan"
+    }
   },
   {
     "venueId": "kzn-annunciation",
@@ -2803,7 +2849,53 @@ const OV_VENUES=[
       "art",
       "history",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-27",
+      "closedDates": [
+        "2026-12-21"
+      ],
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-17",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-18",
+          "to": "2026-12-18",
+          "open": "11:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-19",
+          "to": "2026-12-20",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-24",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-25",
+          "open": "11:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-26",
+          "to": "2026-12-27",
+          "open": "10:00",
+          "close": "18:00"
+        }
+      ],
+      "url": "https://kazan-kremlin.ru/museums/muzej-istorii-blagoveshhenskogo-sobora"
+    }
   },
   {
     "venueId": "kzn-opera",
@@ -2842,7 +2934,53 @@ const OV_VENUES=[
       "art",
       "history",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-27",
+      "closedDates": [
+        "2026-12-21"
+      ],
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-16",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-17",
+          "to": "2026-12-17",
+          "open": "11:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-18",
+          "to": "2026-12-20",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-23",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "open": "11:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-27",
+          "open": "10:00",
+          "close": "18:00"
+        }
+      ],
+      "url": "https://izo-museum.ru/museum/usadba-sandetskogo/"
+    }
   },
   {
     "venueId": "kzn-modern",
@@ -2862,7 +3000,29 @@ const OV_VENUES=[
       "art",
       "books",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-27",
+      "closedDates": [
+        "2026-12-21"
+      ],
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-20",
+          "open": "11:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-27",
+          "open": "11:00",
+          "close": "20:00"
+        }
+      ],
+      "url": "https://izo-museum.ru/museum/galereya-sovremennogo-iskusstva/"
+    }
   },
   {
     "venueId": "kzn-khazine",
@@ -2882,7 +3042,53 @@ const OV_VENUES=[
       "art",
       "history",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-27",
+      "closedDates": [
+        "2026-12-21"
+      ],
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-16",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-17",
+          "to": "2026-12-17",
+          "open": "11:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-18",
+          "to": "2026-12-20",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-23",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "open": "11:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-27",
+          "open": "10:00",
+          "close": "18:00"
+        }
+      ],
+      "url": "https://izo-museum.ru/museum/natsionalnaya-khudozhestvennaya-galereya/"
+    }
   },
   {
     "venueId": "ekb-yeltsin",

@@ -1616,3 +1616,59 @@ test('keeping the second exhibition does not turn it into a new meeting point on
     ['pushkin-food','pushkin-japonism'],undefined,a);
   assert.deepEqual([...pairs.find(p=>p.stops.includes(a)).stops],[a,b]);
 });
+
+test('Kazan adds a route connecting the Hermitage-Kazan Centre to the cathedral',()=>{
+  const {OV_WALKS,OV_QUIZZES,OV_FOOT,ovSections,ovQuizRoute}=require('./check_onview');
+  const seen=new Set();
+  for(const [id,m,t] of [['kzn-symbols', 214, 3]]){
+    const {stops}=OV_WALKS.find(r=>r.routeId===id);
+    assert.equal(ovQuizRoute(stops).routeId,id);
+    const legs=stops.slice(1).map((v,i)=>OV_FOOT[stops[i]][v]);
+    assert.equal(ovSections(stops).length,legs.length);
+    assert.equal(legs.reduce((v,x)=>v+x[0],0),m);
+    assert.equal(legs.reduce((v,x)=>v+x[1],0),t);
+    const [a,pair,b]=OV_QUIZZES[id];
+    assert(a.routeOnly&&b.routeOnly);
+    assert.equal(a.events.length,1);
+    assert.equal(b.events.length,1);
+    assert.deepEqual([...pair.events],[a.events[0],'kzn-imperial-ball']);
+    assert.equal(b.events[0],'kzn-meeting-place');
+    for(const q of [a,b,pair])seen.add(q.question[0]);
+  }
+  assert.equal(seen.size,3);
+});
+
+test('Kazan calendars respect late days, closures and the limit of the published schedule',()=>{
+  const {OV_VENUES,ovVisitOptions,ovFriendPairs,ovArrivalCheck,ovWalkArrivals}=require('./check_onview');
+  const stops=["kzn-hermitage","kzn-annunciation","kzn-sandetsky","kzn-modern","kzn-khazine"];
+  const day=n=>'2026-12-'+n;
+  for(const site of stops){
+    const v=OV_VENUES.find(v=>v.venueId===site);
+    assert.equal(ovVisitOptions(site,day(21)).length,0);
+    for(let d=14;d<=28;d++){
+      const check=(time,expected)=>{
+        const row=ovArrivalCheck(v,day(d),time);
+        assert.equal(row.status,expected);
+        assert(!row.hours?.lastEntry);
+      };
+      if(d===14||d===28){check('12:00','unknown');continue;}
+      if(d===21){check('12:00','venue-closed');continue;}
+      const late=site==='kzn-modern'||(['kzn-hermitage','kzn-annunciation'].includes(site)?[18,25]:[17,24]).includes(d);
+      check(late?'10:59':'09:59','before-open');
+      check(late?'11:00':'10:00','within-hours');
+      check(late?'19:59':'17:59','within-hours');
+      check(late?'20:00':'18:00','at-close');
+      check(late?'20:01':'18:01','after-close');
+    }
+  }
+  for(const d of [20,21,26]){
+    const when=day(d)+'T12:00';
+    const plan={stops:['kzn-hermitage','kzn-annunciation'],subject:'kzn-nicholas',programmes:['kzn-meeting-place'],when};
+    const {pairs}=ovFriendPairs('Kazan','art','history',day(d),15,'',true,when);
+    assert.equal(pairs.length===0,d===21);
+    const rows=ovWalkArrivals(plan);
+    assert.equal(rows.length,2);
+    assert(rows.every(r=>r.status===(d===21?'venue-closed':'within-hours')));
+    assert(!ovVisitOptions('kzn-hermitage',day(d)).some(e=>e.id==='kzn-imperial-ball'));
+  }
+});

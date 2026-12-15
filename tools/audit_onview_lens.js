@@ -297,7 +297,7 @@ async function audit(){
       const slots=stops.length===2?[0,1,1]:stops.length===3?[0,1,2]:[1,2,3];
       await p.goto(url+'plan/'+slug);
       await p.waitForFunction(id=>document.querySelector('#ow-template')?.value===id,slug);
-      if(shots&&['moscow-room-memory','petersburg-set-design','yar-volga','yar-governor-hill','tul-stage','spb-actors','paris-marais','msk-pocket-show','msk-arbat-fable','spb-gart-duet','spb-suitcase','spb-poem-score','kzn-two-banks','nn-winter-games','venice-drawing-glass','spb-fan-dream','venice-two-views'].includes(slug)){
+      if(shots&&['moscow-room-memory','petersburg-set-design','yar-volga','yar-governor-hill','tul-stage','spb-actors','paris-marais','msk-pocket-show','msk-arbat-fable','spb-gart-duet','spb-suitcase','spb-poem-score','kzn-two-banks','nn-winter-games','venice-drawing-glass','spb-fan-dream','venice-two-views','kzn-symbols'].includes(slug)){
         await p.setViewportSize({width:1440,height:2000});
         await get('.ow-layout').screenshot({path:shots+'/'+slug+'.jpg',quality:90});
       }
@@ -332,7 +332,7 @@ async function audit(){
         if(!await get('[data-ol-next]').count())break;
         await click('[data-ol-next]');
       }
-      if(['kzn-two-banks','nn-winter-games','venice-drawing-glass','spb-fan-dream','venice-two-views'].includes(slug)){
+      if(['kzn-two-banks','nn-winter-games','venice-drawing-glass','spb-fan-dream','venice-two-views','kzn-symbols'].includes(slug)){
         assert.deepEqual(visited,[0,1,2],slug);
       }
       assert.deepEqual(visited.sort(),[0,1,2]);
