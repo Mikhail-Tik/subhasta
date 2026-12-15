@@ -268,10 +268,17 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
         assert(w&&(direct||dossier),e.id+' work exhibition history');
       }
     }
+    if(e.scheduleEntry!==undefined){
+      assert(e.dateUrl&&['ru','en'].includes(e.scheduleEntry.lang)&&nonempty(e.scheduleEntry.text)&&
+        e.scheduleEntry.text.length<=250&&e.scheduleEntry.text.includes(e.from.slice(0,4)),e.id+' dated schedule evidence');
+    }
     if(e.dateUrl!==undefined){
-      // Saransk's December calendar is on the theatre's front page.
-      // Its production record must still be a separate, direct URL.
-      const playbill=e.venueId==='srn-opera'&&e.dateUrl==='https://muzteatr-saransk.ru/';
+      // The secondary schedule can rotate on these organisers' homepages.
+      // A separate, direct event page is mandatory even in these cases.
+      const playbill=e.venueId==='srn-opera'&&e.dateUrl==='https://muzteatr-saransk.ru/'||
+        !!e.scheduleEntry&&(
+          e.id==='london-soane-spotlight'&&e.venueId==='london-soane'&&e.dateUrl==='https://www.soane.org/'&&e.from==='2027-01-29'&&e.to===e.from||
+          e.id==='london-norman-england'&&e.venueId==='london-british-library'&&e.dateUrl==='https://events.bl.uk/'&&e.from==='2027-10-01'&&e.to==='2028-02-27');
       if(e.venueId==='new-york-moma'&&e.dateUrl===momaRegister){
         assert(e.id==='moma-1973-theatre'&&e.from==='1973-11-19'&&e.to==='1974-01-13','MoMA register 1048');
       }else institutional(e.dateUrl,programmeHosts,playbill);

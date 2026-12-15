@@ -47,7 +47,7 @@ async function audit(){
     let total=0;
     for(const lang of ['ru','en']){
       if(await page.getAttribute('html','lang')!==lang)await page.click('#langBtn');
-      await page.waitForSelector('html[lang='+lang+'] .ow');
+      await page.waitForSelector('html[lang='+lang+']');
       const done=new Set(),index=lang==='ru'?0:1;
       for(const {code,ids} of plans){
         await page.goto(base+code);
@@ -82,7 +82,14 @@ async function audit(){
           await page.waitForSelector('[data-selected-event]');
         }
       }
-      assert(done.size>=56);total+=done.size;
+      assert(done.size>=58);total+=done.size;
+      for(const e of OV_EVENTS.filter(item=>item.scheduleEntry)){
+        await page.goto(base.replace('/walk/','/events/')+e.id);
+        await page.waitForFunction(text=>document.querySelector('.ov-dated-listing [lang]')?.textContent===text,e.scheduleEntry.text);
+        await page.click('.ov-dated-listing summary');
+        assert.equal(await get('.ov-dated-listing [lang]').getAttribute('lang'),e.scheduleEntry.lang);
+        assert.equal(await get('#ov-feature .ov-end a').nth(1).getAttribute('href'),e.dateUrl);
+      }
     }
     assert.deepEqual(errors,[]);
     console.log('PASS ·',total,'programme question views, RU/EN, both answers, evidence, two quiz types in City Lens');

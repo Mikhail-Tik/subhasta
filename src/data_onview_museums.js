@@ -45032,6 +45032,717 @@ const OV_EVENTS=[
     "checked": "2026-12-15",
     "from": "2010-06-09",
     "to": "2010-06-22"
+  },
+  {
+    "id": "msk-zaryadye-piazzolla",
+    "venueId": "msk-zaryadye-hall",
+    "category": "concert",
+    "title": [
+      "Страдивари-ансамбль. Танго Пьяццоллы",
+      "Stradivarius Ensemble. Piazzolla’s Tangos"
+    ],
+    "from": "2027-01-02",
+    "to": "2027-01-02",
+    "url": "https://zaryadyehall.ru/events/mood/8729/",
+    "description": [
+      [
+        "Лоренц Настурика-Гершовичи дирижирует Страдивари-ансамблем в Большом зале. Первое отделение открывает «Либертанго» Астора Пьяццоллы.",
+        "Lorenz Nasturica-Herschcowici conducts the Stradivarius Ensemble in the Grand Hall. Astor Piazzolla’s Libertango opens the first half."
+      ],
+      [
+        "До антракта прозвучит «Лето» из «Времён года в Буэнос-Айресе», после него — «Весна». Сравните, каким инструментам Леонид Десятников поручил вести мелодию в своих переложениях.",
+        "Summer from The Four Seasons of Buenos Aires comes before the interval and Spring after it. Listen for which instruments carry the tune in Leonid Desyatnikov’s arrangements."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-zaryadye-bat",
+    "venueId": "msk-zaryadye-hall",
+    "category": "performance",
+    "title": [
+      "Иоганн Штраус. Летучая мышь",
+      "Johann Strauss II. Die Fledermaus"
+    ],
+    "from": "2027-01-03",
+    "to": "2027-01-03",
+    "url": "https://zaryadyehall.ru/events/mood/9619/",
+    "description": [
+      [
+        "На маскараде Айзенштайн ухаживает за собственной женой. В оперетте Штрауса партию Розалинды исполняет Мария Баянкина, её мужа поёт Сергей Семишкур.",
+        "At a masquerade Eisenstein flirts with his own wife. Maria Bayankina sings Rosalinde in Strauss’s operetta, with Sergei Semishkur as her unsuspecting husband."
+      ],
+      [
+        "За пультом Московского государственного симфонического оркестра Иван Рудин. В какой момент голос Розалинды мог бы выдать её под маской?",
+        "Ivan Rudin conducts the Moscow State Symphony Orchestra. At what point might Rosalinde’s voice betray her identity behind the mask?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-scriabin-candles",
+    "venueId": "msk-scriabin",
+    "category": "concert",
+    "title": [
+      "Магия Рождества. Вечер в квартире Скрябина",
+      "Christmas Magic. An Evening at Scriabin’s Home"
+    ],
+    "from": "2026-12-27",
+    "to": "2026-12-30",
+    "url": "https://scriabinmuseum.ru/poster/10223/",
+    "description": [
+      [
+        "В квартире Скрябина расскажут, когда в России стали украшать ёлку. Затем Виталий Щербаков сыграет при свечах «Январь» и «Ноябрь» из «Времён года» Чайковского.",
+        "The tour of Scriabin’s flat explores when decorating a Christmas tree became a custom in Russia. Vitaly Shcherbakov then plays January and November from Tchaikovsky’s The Seasons by candlelight."
+      ],
+      [
+        "В программе есть и «Танец феи Драже» из «Щелкунчика». Сравните знакомый оркестровый звук с фортепианным. 27 декабря начало в 18:00, 30 декабря — в 18:30.",
+        "The programme also includes the Dance of the Sugar Plum Fairy from The Nutcracker. Compare the orchestral sound you remember with the piano version. Start times are 6 pm on 27 December and 6.30 pm on 30 December."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://scriabinmuseum.ru/poster/10224/",
+    "sessionDates": [
+      "2026-12-27",
+      "2026-12-30"
+    ]
+  },
+  {
+    "id": "msk-ges2-devia",
+    "venueId": "msk-ges-2",
+    "category": "tour",
+    "title": [
+      "Искусство глухих. De’VIA",
+      "Deaf Art. De’VIA"
+    ],
+    "from": "2026-12-13",
+    "to": "2026-12-26",
+    "url": "https://ges-2.org/deaf-art-de-via",
+    "description": [
+      [
+        "Митя Сорокин ведёт встречу на русском жестовом языке на Площади «ГЭС-2». Участники познакомятся с американскими авторами, которые стояли у истоков De’VIA, и с опытом художников из России.",
+        "Mitya Sorokin leads a tour in Russian Sign Language on the Square at GES-2. The group looks at the American artists behind De’VIA alongside the work of artists in Russia."
+      ],
+      [
+        "Какими средствами художник передаёт опыт глухоты? Обратите внимание на изображение жестов и на то, как собеседники располагаются по отношению друг к другу.",
+        "How can an artist convey the experience of deafness? Look at the way hands are drawn and how people face one another as they communicate."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "sessionDates": [
+      "2026-12-13",
+      "2026-12-19",
+      "2026-12-26"
+    ]
+  },
+  {
+    "id": "msk-peredelkino-linocut",
+    "venueId": "msk-peredelkino",
+    "category": "workshop",
+    "title": [
+      "Переделкино. Мастерская линогравюры",
+      "Peredelkino. Linocut Workshop"
+    ],
+    "from": "2026-12-18",
+    "to": "2026-12-27",
+    "url": "https://pro-peredelkino.org/events/masterskaya-linogravyury",
+    "description": [
+      [
+        "В цокольном этаже Дома творчества художники студии «Станок» показывают, как вырезать рисунок на линолеуме и равномерно нанести краску валиком.",
+        "In the lower ground floor studio at the House of Creativity, artists from Stanok show how to cut a design into linoleum and roll on an even layer of ink."
+      ],
+      [
+        "Оттиск сделают на столетнем офортном станке. Можно выбрать бумагу или сумку. Перед печатью попробуйте угадать, какая сторона рисунка окажется слева.",
+        "The studio uses a century-old etching press. Choose paper or a tote bag for your print. Before it goes through the press, guess which side of your drawing will appear on the left."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "sessionDates": [
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-25",
+      "2026-12-26",
+      "2026-12-27"
+    ]
+  },
+  {
+    "id": "msk-zaryadye-stikhina",
+    "venueId": "msk-zaryadye-hall",
+    "category": "workshop",
+    "title": [
+      "Елена Стихина. Открытый мастер-класс",
+      "Elena Stikhina. Open Masterclass"
+    ],
+    "from": "2026-12-16",
+    "to": "2026-12-16",
+    "url": "https://zaryadyehall.ru/events/zaradys/10131/",
+    "description": [
+      [
+        "В Малом зале сопрано Елена Стихина работает с вокалистами в рамках фестиваля ArsLonga. На встречу отвели три часа без антракта.",
+        "Soprano Elena Stikhina works with singers in the Small Hall as part of the ArsLonga festival. The session runs for three hours without an interval."
+      ],
+      [
+        "Слушателям нужна бесплатная регистрация. Заявки на работу с певицей на сцене принимали отдельно, до 12 декабря включительно.",
+        "Listeners need to register in advance, free of charge. Singers who wanted to work with Stikhina on stage had a separate application deadline of 12 December."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-zaryadye-rubalcaba",
+    "venueId": "msk-zaryadye-hall",
+    "category": "concert",
+    "title": [
+      "Гонсало Рубалькаба. Новый альбом",
+      "Gonzalo Rubalcaba. New Album"
+    ],
+    "from": "2027-01-25",
+    "to": "2027-01-25",
+    "url": "https://zaryadyehall.ru/events/mood/8074/",
+    "description": [
+      [
+        "Кубинский пианист Гонсало Рубалькаба представит новый альбом в Большом зале. Организаторы отвели на концерт 80 минут без антракта.",
+        "Cuban pianist Gonzalo Rubalcaba brings his new album to the Grand Hall. The organisers have set aside eighty minutes for the concert, with no interval."
+      ],
+      [
+        "Попробуйте удержать в памяти ритм первых тактов. Как долго он узнаётся в импровизации пианиста, когда гармония уже изменилась?",
+        "Keep the rhythm of the opening bars in mind. How far into the pianist’s improvisation can you recognise it as the harmony shifts?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-scriabin-nutcracker",
+    "venueId": "msk-scriabin",
+    "category": "concert",
+    "title": [
+      "Константин Алексеев. «Щелкунчик» и «Времена года»",
+      "Konstantin Alexeyev. The Nutcracker and The Seasons"
+    ],
+    "from": "2026-12-12",
+    "to": "2026-12-12",
+    "url": "https://scriabinmuseum.ru/poster/9848/",
+    "description": [
+      [
+        "В первом отделении вечера Константина Алексеева афиша перечисляет девять пьес Чайковского. После июньской «Баркаролы» сразу идёт октябрьская «Осенняя песнь».",
+        "The programme for the first half of Konstantin Alexeyev’s recital lists nine pieces by Tchaikovsky. June’s Barcarolle leads straight into October’s Autumn Song."
+      ],
+      [
+        "Во втором отделении рядом с сюитой из «Щелкунчика» стоит Фантазия Шопена фа минор. По одному названию вечера такой поворот трудно предугадать.",
+        "In the second half Chopin’s Fantaisie in F minor shares the programme with a suite from The Nutcracker. The concert title gives little hint of this change of direction."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-letov-fireworks",
+    "venueId": "msk-voznesensky",
+    "category": "lecture",
+    "title": [
+      "Егор Летов. «Фейерверк». Презентация книги",
+      "Egor Letov. Fireworks Book Launch"
+    ],
+    "from": "2026-12-08",
+    "to": "2026-12-08",
+    "url": "https://www.voznesenskycenter.ru/events/prezentacziya-knigi-fejerverk-pryamaya-rech-intervyu-monologi-2005-2008/",
+    "description": [
+      [
+        "Книга «Фейерверк» собрана из интервью и монологов Егора Летова 2005–2008 годов. Центр Вознесенского пригласил составителя Катерину Марсову и автора комментариев Наталью Чумакову.",
+        "Fireworks brings together interviews and monologues by Egor Letov from 2005 to 2008. The Voznesensky Centre invited Katerina Marsova, who compiled the book, and Natalia Chumakova, who wrote the commentary."
+      ],
+      [
+        "Сопоставьте два высказывания на одну тему. Что меняется в рассказе музыканта о себе, когда тему задаёт собеседник, а что он выбирает сам?",
+        "Compare two passages on the same subject. What changes in Letov’s account of himself when an interviewer sets the agenda and when he chooses his own topic?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-pushkin-aulnoy",
+    "venueId": "msk-pushkin-museum",
+    "category": "lecture",
+    "title": [
+      "Переделкино в Пушкинском. «Прелестница и Персинет»",
+      "Peredelkino at the Pushkin. Gracieuse and Percinet"
+    ],
+    "from": "2026-12-17",
+    "to": "2026-12-17",
+    "url": "https://pro-peredelkino.org/knizhnyj-klub-k-vystavke-markiza-de-pompadur-triumf-rokoko",
+    "description": [
+      [
+        "Книжный клуб Переделкина собирается в зале Микеланджело в главном здании ГМИИ. В анонсе указан зал № 29. К выставке о маркизе де Помпадур клуб выбрал сказку Мари-Катрин д’Онуа.",
+        "The Peredelkino book club meets in the Michelangelo Room (Room 29) in the Pushkin Museum’s main building. Its choice for the Madame de Pompadour exhibition is a fairy tale by Marie-Catherine d’Aulnoy."
+      ],
+      [
+        "Почему образованная и решительная принцесса оказывается уязвимой при дворе? Об этом предложат поговорить с Анастасией Колесниковой из научной библиотеки музея.",
+        "Why is an educated and resourceful princess so vulnerable at court? Anastasia Kolesnikova, deputy head of the museum’s research library, joins the conversation."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-mamm-zhukenov",
+    "venueId": "msk-mamm",
+    "category": "exhibition",
+    "title": [
+      "Дамир Жукенов. Вне времени. Московский показ",
+      "Damir Zhukenov. Timeless in Moscow"
+    ],
+    "from": "2025-06-11",
+    "to": "2025-09-14",
+    "url": "https://mamm.art/exhibitions/vne-vremeni/",
+    "description": [
+      [
+        "До начала съёмки Дамир Жукенов подбирает зрительные образцы и составляет подробную раскадровку. В тексте МАММ работу фотографа моды сравнивают с режиссурой.",
+        "Before a shoot Damir Zhukenov gathers reference images and draws up detailed storyboards. The museum compares the fashion photographer’s process to that of a film director."
+      ],
+      [
+        "Московскую выставку на Остоженке стоит искать в нижней строке раздела «Площадка». Даты с декабря 2026 года относятся к показу в Краснодаре.",
+        "Look at the lower entry in the museum’s venue list for the Moscow show on Ostozhenka Street. The dates starting in December 2026 belong to Krasnodar."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-mamm-tarasevich",
+    "venueId": "msk-mamm",
+    "category": "exhibition",
+    "title": [
+      "Всеволод Тарасевич. Формула времени. Остоженка",
+      "Vsevolod Tarasevich. A Formula for Time on Ostozhenka"
+    ],
+    "from": "2013-06-06",
+    "to": "2013-07-14",
+    "url": "https://mamm.art/exhibitions/vsevolod-tarasevich/",
+    "description": [
+      [
+        "В 1960-е и 1970-е годы Всеволод Тарасевич снимал учёных и студентов в Москве, Протвине и Пущине. В каталоге МАММ есть кадр «Поединок» из серии о Московском университете.",
+        "In the 1960s and 1970s Vsevolod Tarasevich photographed scientists and students in Moscow, Protvino and Pushchino. The museum page features Duel from his Moscow University series."
+      ],
+      [
+        "Снимок датирован 1963 годом, выставка в МАММ — 2013-м. Позднейшие показы в Сатке и Сколкове музей перечисляет отдельно, каждый со своим адресом.",
+        "The photograph dates to 1963 and the show at MAMM to 2013. The venue list gives separate addresses for later presentations in Satka and Skolkovo."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-ovcharenko-dreams",
+    "venueId": "msk-ovcharenko-winzavod",
+    "category": "exhibition",
+    "title": [
+      "Мечты сбываются. Групповая выставка",
+      "Dreams Come True. Group Exhibition"
+    ],
+    "from": "2026-07-08",
+    "to": "2026-08-30",
+    "url": "https://ovcharenko.art/ru/exhibitions/270-dreams-come-true-group-exhibition/overview/",
+    "description": [
+      [
+        "В зале на Винзаводе галерея Ovcharenko собрала произведения с конца 1980-х по 2014 год. Среди участников Алексей Каллима, Анна Паркина и Влад Кульков.",
+        "At Winzavod, Ovcharenko brought together works dating from the late 1980s to 2014. The artists included Alexei Kallima, Anna Parkina and Vlad Kulkov."
+      ],
+      [
+        "Галерея предложила курс 60 рублей за евро и сравнила его с 2014 годом. Что этот жест говорит о замысле выставки и какие документы нужны, чтобы подтвердить цену конкретной продажи?",
+        "The gallery proposed a rate of 60 roubles to the euro and compared it with 2014. What does that reveal about the show, and which records would establish the price of an actual sale?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "nn-inspector-general",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Афиша — Декабрь 2026 / 22 декабря (Вт) 18:30 Ревизор (16+)"
+    },
+    "venueId": "nn-gorky-drama",
+    "category": "performance",
+    "title": [
+      "Николай Гоголь. Ревизор",
+      "Nikolai Gogol. The Government Inspector"
+    ],
+    "from": "2026-12-22",
+    "to": "2026-12-22",
+    "url": "https://drama.nnov.ru/performance/174",
+    "description": [
+      [
+        "Александр Марин поставил комедию Гоголя в двух действиях и сам придумал пространство спектакля. За костюмы отвечает Любовь Шепета, за свет — Сергей Скорнецкий.",
+        "Alexander Marin directs Gogol’s two-act comedy and designed the set himself. Lyubov Shepeta created the costumes and Sergei Skornetsky designed the lighting."
+      ],
+      [
+        "Понаблюдайте за городничим во время встречи с Хлестаковым. В какой момент расстояние между ними выдаёт то, кто на самом деле боится собеседника?",
+        "Watch the mayor as he meets Khlestakov. At what point does the distance between the two men give away which of them is afraid of the other?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://drama.nnov.ru/posters/"
+  },
+  {
+    "id": "nn-love-lessons",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Афиша — Декабрь 2026 / 23 декабря (Ср) 18:30 Уроки любви (16+)"
+    },
+    "venueId": "nn-gorky-drama",
+    "category": "performance",
+    "title": [
+      "Уроки любви. По мотивам Мариво",
+      "Lessons in Love. After Marivaux"
+    ],
+    "from": "2026-12-23",
+    "to": "2026-12-23",
+    "url": "https://drama.nnov.ru/performance/206",
+    "description": [
+      [
+        "Геннадий Тростянецкий и Леся Гура написали пьесу для Нижегородского театра драмы. Тростянецкий поставил спектакль, Борис Шлямин оформил сцену.",
+        "Gennady Trostyanetsky and Lesya Gura wrote this play for the Nizhny Novgorod Drama Theatre. Trostyanetsky directs, with sets by Boris Shlyamin."
+      ],
+      [
+        "В афише обещают переход от лирической комедии к фарсу. Сравните с друзьями, что первым подсказало смену жанра — жест, музыка или темп реплик.",
+        "The theatre describes a shift from lyrical comedy to farce. Compare notes on what first signalled the change to you, a gesture, the music or the pace of the dialogue."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://drama.nnov.ru/posters/"
+  },
+  {
+    "id": "nn-marriage-contract",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Афиша — Декабрь 2026 / 24 декабря (Чт) 18:30 Брачный договор (12+)"
+    },
+    "venueId": "nn-gorky-drama",
+    "category": "performance",
+    "title": [
+      "Эфраим Кишон. Брачный договор",
+      "Ephraim Kishon. The Marriage Contract"
+    ],
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "url": "https://drama.nnov.ru/performance/6",
+    "description": [
+      [
+        "Была ли свадьба? В комедии Эфраима Кишона этот вопрос задевает сразу два поколения. Алла Решетникова поставила пьесу в переводе с иврита М. Беленького.",
+        "Was there ever a wedding? In Ephraim Kishon’s comedy that question unsettles two generations of one family. Alla Reshetnikova directs M. Belenky’s translation from Hebrew."
+      ],
+      [
+        "У этого спектакля и «Уроков любви», которые театр играет накануне, один сценограф — Борис Шлямин. Как он обозначает границу семейного пространства?",
+        "Boris Shlyamin designed both this production and Lessons in Love, on stage the previous evening. How do his sets mark out the family’s private space?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://drama.nnov.ru/posters/"
+  },
+  {
+    "id": "ekb-under-the-dome",
+    "venueId": "ekb-yeltsin",
+    "category": "workshop",
+    "title": [
+      "Под куполом музея. Мастерская новогодней игрушки",
+      "Under the Museum Dome. Ornament Workshop"
+    ],
+    "from": "2026-12-20",
+    "to": "2026-12-27",
+    "url": "https://yeltsin.ru/affair/pod-kupolom-muzeya-masterskaya-novogodnej-igrushki/?id=56584",
+    "description": [
+      [
+        "Участники встречаются в фойе Музея Бориса Ельцина в 17 часов. Под куполом искусствовед Надежда Маценко расскажет об истории ёлочной игрушки.",
+        "Participants meet in the Boris Yeltsin Museum foyer at 5 pm. Under the dome, art historian Nadezhda Matsenko introduces the history of Christmas tree ornaments."
+      ],
+      [
+        "После рассказа художник поможет расписать керамическую игрушку. Вспомните семейное украшение и перенесите на новую вещь одну его деталь.",
+        "An artist will then help the group paint ceramic ornaments. Think of one your family used to hang on the tree and carry a detail of it over to your new piece."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "sessionDates": [
+      "2026-12-20",
+      "2026-12-27"
+    ]
+  },
+  {
+    "id": "spb-bdt-japanese-tales",
+    "venueId": "spb-bdt-fontanka",
+    "category": "premiere",
+    "title": [
+      "Где свету конец. Премьера на Малой сцене БДТ",
+      "Where the World Ends. BDT Small Stage Premiere"
+    ],
+    "from": "2026-10-13",
+    "to": "2026-10-13",
+    "url": "https://bdt.spb.ru/spektakli/gde-svetu-konets/",
+    "description": [
+      [
+        "В спектакле Глеба Пихлакаса звучат японские народные сказки в переводе Веры Марковой. Постановка вошла в проект БДТ «Школа традиционной режиссуры».",
+        "Gleb Pikhlakas stages Japanese folk tales in Vera Markova’s translation. The production is part of the Bolshoi Drama Theatre’s School of Traditional Directing project."
+      ],
+      [
+        "Режиссёр описывает, как место встречи героев постепенно становится домом. Какие следы прежних обитателей нужно оставить на сцене, чтобы зритель это почувствовал?",
+        "The director describes the characters’ meeting place gradually becoming a home. What traces of earlier occupants could a stage designer leave in view to suggest that change?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "spb-filippov-optics",
+    "venueId": "spb-anna-nova",
+    "category": "lecture",
+    "title": [
+      "Дима Филиппов. Свет и память места",
+      "Dima Filippov. Light and the Memory of a Place"
+    ],
+    "from": "2026-10-10",
+    "to": "2026-10-10",
+    "url": "https://www.annanova-gallery.ru/news/278-artist-talk-10-anna-nova/",
+    "description": [
+      [
+        "К открытию выставки «В воображаемой стране» галерея Anna Nova пригласила Диму Филиппова рассказать о старом снимке, оптических инструментах и личной памяти.",
+        "For the opening of In an Imaginary Country, Anna Nova Gallery invited Dima Filippov to discuss an old photograph, optical instruments and personal memory."
+      ],
+      [
+        "Среди примет пейзажа художника — изломанные линии, вертикали руин и ряды солнц. Попробуйте передать знакомое место всего тремя повторяющимися знаками.",
+        "Broken lines, upright fragments of ruins and rows of suns recur in the artist’s landscapes. Try describing a familiar place with just three repeated signs."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "spb-erarta-schatz",
+    "venueId": "spb-erarta",
+    "category": "exhibition",
+    "title": [
+      "Говард Шатц. Движущая сила",
+      "Howard Schatz. Driving Force"
+    ],
+    "from": "2027-02-12",
+    "to": "2027-05-09",
+    "url": "https://www.erarta.com/ru/calendar/exhibitions/detail/01062601/",
+    "description": [
+      [
+        "«Эрарта» указывает место выставки Говарда Шатца — четвёртый этаж выставочного крыла. В календаре музея указаны открытие 12 февраля и завершение 9 мая.",
+        "Erarta lists Howard Schatz’s exhibition on the fourth floor of its exhibition wing. The museum calendar gives 12 February as the opening date and 9 May as the final day."
+      ],
+      [
+        "На дату проверки музей опубликовал название и даты. В анонсе нет перечня снимков и пояснения, откуда взялось название выставки.",
+        "When we checked, the museum had published a title and dates. The notice gave no list of photographs or explanation of the title."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "london-dickens-haunted",
+    "venueId": "london-dickens",
+    "category": "performance",
+    "title": [
+      "Джеймс Суонтон. Одержимый",
+      "James Swanton. The Haunted Man"
+    ],
+    "from": "2026-12-02",
+    "to": "2026-12-16",
+    "url": "https://dickensmuseum.com/blogs/all-events/haunted-man-performed-by-james-swanton-christmas-2026",
+    "description": [
+      [
+        "«Одержимый» завершает ряд рождественских книг Диккенса. Джеймс Суонтон играет эту историю о пожилом человеке и привидениях в зале на Даути-стрит, 49.",
+        "The Haunted Man closes Dickens’s series of Christmas books. James Swanton performs this tale of an older man and his ghosts in the museum room at 49 Doughty Street."
+      ],
+      [
+        "Показы начинаются в 16 часов и длятся час. Тем, кто знает историю Скруджа, стоит прислушаться, как Суонтон меняет голос, когда в разговор вступает призрак.",
+        "The hour-long performances start at 4 pm. If you know the story of Scrooge, listen for the change in Swanton’s voice as a ghost joins the conversation."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "sessionDates": [
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-08",
+      "2026-12-10",
+      "2026-12-16"
+    ]
+  },
+  {
+    "id": "london-dickens-carol",
+    "venueId": "london-dickens",
+    "category": "performance",
+    "title": [
+      "Джеймс Суонтон. Рождественская песнь",
+      "James Swanton. A Christmas Carol"
+    ],
+    "from": "2026-12-01",
+    "to": "2026-12-23",
+    "url": "https://dickensmuseum.com/blogs/all-events/a-christmas-carol-live",
+    "description": [
+      [
+        "В декабре Джеймс Суонтон один играет историю Скруджа в доме № 49 на Даути-стрит. Зрители сидят в небольшой комнате, устроенной наподобие гостиной.",
+        "In December James Swanton performs the story of Scrooge solo at 49 Doughty Street. The small room at the museum is arranged to recall a drawing room."
+      ],
+      [
+        "В каждый игровой день есть сеанс в 18 часов, в отдельные дни ещё и в 16 часов. Сравните, как актёр произносит первые и последние слова Скруджа.",
+        "There is a 6 pm performance on each listed date, with an extra 4 pm show on selected days. Compare the way Swanton delivers Scrooge’s first and last lines."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "sessionDates": [
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-06",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-12",
+      "2026-12-13",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-22",
+      "2026-12-23"
+    ]
+  },
+  {
+    "id": "london-soane-georgian",
+    "scheduleEntry": {
+      "lang": "en",
+      "text": "Soane Late: A Georgian Christmas 18 December, 2026"
+    },
+    "venueId": "london-soane",
+    "category": "tour",
+    "title": [
+      "Георгианское Рождество у Соуна",
+      "Soane Late. A Georgian Christmas"
+    ],
+    "from": "2026-12-18",
+    "to": "2026-12-18",
+    "url": "https://www.soane.org/whats-on/soane-late-georgian-christmas-18-dec-2026",
+    "description": [
+      [
+        "На последнем вечернем открытии года музей покажет на старой кухне зимние рецепты миссис Кондуитт, экономки сэра Джона Соуна.",
+        "For its final late opening of the year, the museum brings the winter recipes of Sir John Soane’s housekeeper, Mrs Conduitt, back to the historic kitchen."
+      ],
+      [
+        "Сравните обстановку кухни и библиотеки-столовой, где ждали гостей. На дату проверки музей сообщил, что билеты на этот вечер распроданы.",
+        "Compare the kitchen with the library and dining room where guests were entertained. The museum listed this evening as sold out when we checked."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://www.soane.org/whats-on"
+  },
+  {
+    "id": "london-foundling-tasters",
+    "scheduleEntry": {
+      "lang": "en",
+      "text": "Sunday Drop-In Tours 10 Jan 2027"
+    },
+    "venueId": "london-foundling",
+    "category": "tour",
+    "title": [
+      "Воскресные экскурсии по Воспитательному дому",
+      "Sunday Drop-In Tours at the Foundling Museum"
+    ],
+    "from": "2027-01-10",
+    "to": "2027-01-10",
+    "url": "https://foundlingmuseum.org.uk/event/sunday-drop-in-tours-10-jan/",
+    "description": [
+      [
+        "В 11:30 волонтёр расскажет об истории Воспитательного дома. В 12:30 экскурсию посвятят картинам из собрания музея или Генделю и посвящённой ему коллекции Джеральда Коука.",
+        "At 11.30 am a volunteer introduces the history of the Foundling Hospital. The museum gives two possible subjects for the 12.30 pm slot, its paintings or Handel and the Gerald Coke Handel Collection."
+      ],
+      [
+        "Экскурсия длится двадцать минут и входит в стоимость посещения. В группу набирают до десяти человек в порядке живой очереди.",
+        "Each twenty-minute tour is included in museum admission. Up to ten people can join a group, with places offered in order of arrival."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://foundlingmuseum.org.uk/whats-on/"
+  },
+  {
+    "id": "london-soane-spotlight",
+    "scheduleEntry": {
+      "lang": "en",
+      "text": "Soane Late: Spotlight on Soane 29 Jan 2027"
+    },
+    "venueId": "london-soane",
+    "category": "tour",
+    "title": [
+      "Вечерние рассказы в доме Соуна",
+      "Soane Late. Spotlight on Soane"
+    ],
+    "from": "2027-01-29",
+    "to": "2027-01-29",
+    "url": "https://www.soane.org/whats-on/soane-late-spotlight-soane-29-jan-2027",
+    "description": [
+      [
+        "В первом вечернем открытии года участвуют гиды музея. Каждый выберет предмет из собрания или эпизод из жизни архитектора для короткого рассказа.",
+        "For the first late opening of the year, the museum’s guides pick objects from the collection and episodes from the architect’s life for a series of short talks."
+      ],
+      [
+        "В коридорах зажгут свечи. Войти можно в 18:00, 18:30, 19:30 или 20:00. Выберите один предмет, о котором вы сами могли бы рассказать за минуту, и сравните выбор с друзьями.",
+        "Candles will light the corridors. Entry times are 6, 6.30, 7.30 and 8 pm. Pick an object you could talk about for a minute and compare choices with friends."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://www.soane.org/"
+  },
+  {
+    "id": "london-norman-england",
+    "scheduleEntry": {
+      "lang": "en",
+      "text": "Conquest: The Making of Norman England Friday 1 October 2027 – Sunday 27 February 2028"
+    },
+    "venueId": "london-british-library",
+    "category": "exhibition",
+    "title": [
+      "Завоевание. Как сложилась нормандская Англия",
+      "Conquest. The Making of Norman England"
+    ],
+    "from": "2027-10-01",
+    "to": "2028-02-27",
+    "url": "https://events.bl.uk/exhibitions/conquest-the-making-of-norman-england",
+    "description": [
+      [
+        "Британская библиотека соберёт документы и произведения искусства нескольких поколений по обе стороны 1066 года. Выставка приурочена к тысячелетию со дня рождения Вильгельма Завоевателя.",
+        "The British Library will bring together documents and art from generations on either side of 1066. The exhibition marks a thousand years since the birth of William the Conqueror."
+      ],
+      [
+        "Попробуйте выбрать один эпизод, в котором интересы соперников расходятся. Чей взгляд на перемену власти сохранился в документе и чей голос в нём труднее услышать?",
+        "Choose an episode in which two rivals had different interests. Whose view of the change of power survives in a document, and whose voice is harder to hear?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://events.bl.uk/"
   }
 ];
 

@@ -327,6 +327,11 @@ function ovCalendar(el){
       ${visit>=e.from&&visit<=e.to?ovVisitWarning(v,visit,e):''}
       ${e.category==='exhibition'&&ovEventStatus(e)!=='ended'?`<p class="ov-history-note">${ovOpeningCaveat()}</p>`:''}
       ${e.sourceKind?`<p class="ov-history-note">${t('Сверка по разделу Exhibition History в карточке каждой работы. Отдельной страницы этой выставки в нашей подборке нет.','Verified against the Exhibition History section of each object record. This edition has no separate exhibition page.')}</p>`:''}
+      ${e.scheduleEntry?`<details class="ov-artlist ov-dated-listing">
+        <summary>${t('Запись в афише на ','Schedule entry as of ')}${ovDate(e.checked)}</summary>
+        <p class="ov-blurb" lang="${e.scheduleEntry.lang}">${esc(e.scheduleEntry.text)}</p>
+        <p class="ov-history-note">${t('Организатор обновляет расписание. Сведения выше относятся к дате проверки.','The organiser updates the schedule. This entry reflects the date we checked it.')}</p>
+      </details>`:''}
       ${ovShowPair(e)}
       ${e.workIds.length?`<details class="ov-artlist"><summary>${t('Связанные работы','Related works')} · ${e.workIds.length}</summary>${ovConnections(e)}</details>`:''}
       <div class="ov-end">${ovProgrammeSource(e,t('У организатора →','Organiser’s page →'))}${e.dateUrl?ovSource(e.dateUrl,e.sourceKind?t('Реестр MoMA · № 1048, CSV →','MoMA register · 1048, CSV →'):t('Афиша с датами →','Schedule →')):''}<time datetime="${e.checked}">${ovChecked(e)}</time></div>`;

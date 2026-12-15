@@ -567,7 +567,7 @@ test('holiday walks with programmes at both stops have a question for each selec
       }
     }
   }
-  assert(total>=1110);
+  assert(total>=1118);
 });
 
 test('the two Roerich sheets require separate museum numbers and matching labels',()=>{
@@ -581,4 +581,16 @@ test('the two Roerich sheets require separate museum numbers and matching labels
   rejectMutation(d=>{const [left]=pair(d.works);d.works.push({...left,id:'third-sheet'});});
   assert(works.filter(w=>w.sizeScope==='sight').length>=3);
   rejectMutation(d=>{pair(d.works)[0].sizeScope='frame';});
+});
+
+test('rolling calendars supplement direct pages, with dated listings and discrete sessions',()=>{
+  const {ovVisitOptions}=require('./check_onview');
+  const get=data=>data.events.find(e=>e.id==='london-norman-england');
+  assert.match(get({events}).scheduleEntry.text,/1 October 2027.*27 February 2028/);
+  rejectMutation(d=>delete get(d).scheduleEntry);
+  rejectMutation(d=>get(d).scheduleEntry.text='Autumn');
+  rejectMutation(d=>get(d).url=get(d).dateUrl);
+  rejectMutation(d=>get(d).dateUrl='https://www.soane.org/');
+  const candles=day=>ovVisitOptions('msk-scriabin','2026-12-'+day).some(e=>e.id==='msk-scriabin-candles');
+  assert(candles(27)&&!candles(28)&&!candles(29)&&candles(30));
 });

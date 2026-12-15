@@ -115,6 +115,7 @@ interface OnViewEvent {
   venueId:string
   category:'exhibition'|'premiere'|'auction'|'date'|'lecture'|'performance'|'concert'|'tour'|'workshop'
   dateUrl?:string
+  scheduleEntry?:{lang:'ru'|'en',text:string}
   sessionDates?:string[]
   bySchedule?:true
   title:OnViewText
