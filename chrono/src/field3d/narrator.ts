@@ -20,6 +20,7 @@ export type Voice = 'off' | 'ru' | 'en';
 export class Narrator {
   private manifest: Manifest | null = null;
   private readonly audio = new Audio();
+  private readonly lifetime = new AbortController();
   private readonly at: number[] = [];
   private voice: Voice = 'off';
   private playing = -1;
@@ -33,16 +34,17 @@ export class Narrator {
     this.caption.className = 'cg-g-caption';
     this.caption.hidden = true;
     this.audio.preload = 'none';
-    this.audio.addEventListener('ended', () => { this.caption.hidden = true; });
+    this.audio.addEventListener('ended', () => { this.caption.hidden = true; }, { signal: this.lifetime.signal });
   }
 
   /** Reads the manifest; a battle without recordings simply has no voice. */
   async load(): Promise<boolean> {
     try {
-      const r = await fetch(`${this.base}${this.b.id}/narration.json`);
+      const { signal } = this.lifetime;
+      const r = await fetch(`${this.base}${this.b.id}/narration.json`, { signal });
       if (!r.ok) return false;
       const m = (await r.json()) as Manifest;
-      if (m.battle !== this.b.id || m.phases.length !== this.b.phases.length) return false;
+      if (signal.aborted || m.battle !== this.b.id || m.phases.length !== this.b.phases.length) return false;
       const clock = battleClock(this.b);
       for (const p of m.phases) this.at.push(clock(p.time, p.date || undefined));
       this.manifest = m;
@@ -89,5 +91,13 @@ export class Narrator {
     if (rate === 0 && !this.audio.paused) this.audio.pause();
   }
 
-  dispose(): void { this.audio.pause(); this.audio.removeAttribute('src'); this.caption.remove(); }
+  dispose(): void {
+    if (this.lifetime.signal.aborted) return;
+    this.lifetime.abort();
+    this.manifest = null;
+    this.audio.pause();
+    this.audio.removeAttribute('src');
+    this.audio.load(); // cancel fetching/decoding the previous phase immediately
+    this.caption.remove();
+  }
 }

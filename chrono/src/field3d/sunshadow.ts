@@ -19,51 +19,76 @@ export class SunShadow {
   readonly target: THREE.WebGLRenderTarget;
   readonly camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 4000);
   readonly matrix = new THREE.Matrix4();
-  private readonly none: THREE.DepthTexture;
-  private readonly noneTarget: THREE.WebGLRenderTarget;
-  constructor(readonly size = 2048) {
+  private readonly lastSun = new THREE.Vector3();
+  private readonly lastCentre = new THREE.Vector3();
+  private radius = 0;
+  private readonly up = new THREE.Vector3();
+  private readonly zero = new THREE.Vector3();
+  private readonly look = new THREE.Matrix4();
+  private readonly inverse = new THREE.Matrix4();
+  private readonly snapped = new THREE.Vector3();
+  private readonly savedEye = new THREE.Vector3();
+
+  invalidate(): void { this.radius = 0; }
+
+  constructor(readonly size: number) {
     this.target = new THREE.WebGLRenderTarget(size, size, { depthBuffer: true, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
     this.target.depthTexture = new THREE.DepthTexture(size, size);
     this.target.depthTexture.type = THREE.UnsignedIntType;
+    // WebGL2 compares before filtering, preserving occlusion at depth edges.
+    this.target.depthTexture.compareFunction = THREE.LessEqualCompare;
+    this.target.depthTexture.magFilter = this.target.depthTexture.minFilter = THREE.LinearFilter;
     this.camera.layers.set(CASTS);
-    /* while the map is drawn every shader samples this one instead (no texture is read and written in one pass) */
-    this.noneTarget = new THREE.WebGLRenderTarget(1, 1, { depthBuffer: true });
-    this.none = new THREE.DepthTexture(1, 1);
-    this.noneTarget.depthTexture = this.none;
   }
 
-  /** Draws the map for the sun `sun` over a square of half-side `R` round `centre`. `u` — the shared uniforms (uSunShadow*,
-   *  uEye): the eye is set on the sun's side for the pass (the trees turn to it) and given back. `before` runs just before the
-   *  pass (the trees' fading radius lifted), `after` just after. */
-  update(r: THREE.WebGLRenderer, scene: THREE.Scene, sun: THREE.Vector3, centre: THREE.Vector3, R: number, u: Record<string, THREE.IUniform>, k: number, before?: () => void, after?: () => void): void {
+  /** Reuse the previous projection and depth together while the sun, footprint
+   * and casters are stable. Sub-texel camera motion need not render a pass. */
+  update(r: THREE.WebGLRenderer, scene: THREE.Scene, sun: THREE.Vector3, centre: THREE.Vector3, R: number,
+    u: Record<string, THREE.IUniform>, k: number, treeRadius?: THREE.IUniform): void {
     const sm = u.uSunShadowK!.value as THREE.Vector4;
     if (k <= 0.001) { sm.x = 0; return; }
+    if (Math.abs(this.radius - R) < R / this.size &&
+        this.lastCentre.distanceToSquared(centre) < (4 * R / this.size) ** 2 &&
+        this.lastSun.dot(sun) > .9999996) {
+      sm.x = k;
+      return;
+    }
     const cam = this.camera, texel = (2 * R) / this.size;
     /* the square's frame: x across the sun's azimuth, y up the sun's slope; the centre snapped to whole texels in that frame */
-    const up = Math.abs(sun.y) > 0.98 ? new THREE.Vector3(0, 0, -1) : new THREE.Vector3(0, 1, 0);
-    const look = new THREE.Matrix4().lookAt(sun, new THREE.Vector3(), up);
-    const inv = look.clone().invert(), c = centre.clone().applyMatrix4(inv);
+    const up = Math.abs(sun.y) > 0.98 ? this.up.set(0, 0, -1) : this.up.set(0, 1, 0);
+    const look = this.look.lookAt(sun, this.zero, up);
+    const inv = this.inverse.copy(look).invert(), c = this.snapped.copy(centre).applyMatrix4(inv);
     c.x = Math.round(c.x / texel) * texel; c.y = Math.round(c.y / texel) * texel;
     c.applyMatrix4(look);
     cam.left = -R; cam.right = R; cam.top = R; cam.bottom = -R; cam.near = 1; cam.far = 3000;
     cam.position.copy(c).addScaledVector(sun, 1500); cam.up.copy(up); cam.lookAt(c);
     cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
     this.matrix.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
-    const eye = u.uEye!.value as THREE.Vector3, saved = eye.clone(), was = r.getRenderTarget();
+    const eye = u.uEye!.value as THREE.Vector3, was = r.getRenderTarget(), keep = treeRadius?.value;
+    this.savedEye.copy(eye);
     eye.copy(cam.position);
-    sm.x = 0; u.uSunShadow!.value = this.none;
-    before?.();
-    r.setRenderTarget(this.target); r.clear(); r.render(scene, cam);
-    after?.();
-    r.setRenderTarget(was);
-    eye.copy(saved);
-    u.uSunShadow!.value = this.target.depthTexture;
+    // Use Three's empty sampler during the pass to avoid reading the active target.
+    sm.x = 0; u.uSunShadow!.value = null;
+    if (treeRadius) treeRadius.value = 1e7;
+    try {
+      r.setRenderTarget(this.target); r.clear(); r.render(scene, cam);
+    } finally {
+      if (treeRadius) treeRadius.value = keep;
+      r.setRenderTarget(was);
+      eye.copy(this.savedEye);
+      u.uSunShadow!.value = this.target.depthTexture;
+    }
+    this.lastCentre.copy(centre);
+    this.lastSun.copy(sun);
+    this.radius = R;
     (u.uSunShadowMat!.value as THREE.Matrix4).copy(this.matrix);
-    /* the bias: about 0.35 m of depth over the camera's 3 km; a texel, for the five taps */
-    sm.set(k, 0.35 / 2999, 1 / this.size, 0);
+    // Bias follows the world-space texel, not a fixed gap under every
+    // object. Widen the penumbra towards grazing light on the same map.
+    const bias = Math.min(.65, texel * (.65 + .56 * (1 - sun.y)));
+    sm.set(k, bias / (cam.far - cam.near), 1 / this.size, 1 + .48 * (1 - sun.y));
   }
 
-  dispose(): void { this.target.dispose(); this.target.depthTexture?.dispose(); this.noneTarget.dispose(); this.none.dispose(); }
+  dispose(): void { this.target.dispose(); }
 }
 
 /** The contact shadow round the town's feet: the drawn heights (citycut.ts builtFrom) as a soft dark ring outside each footprint,

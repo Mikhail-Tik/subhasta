@@ -18,6 +18,8 @@ import * as THREE from 'three';
 import type { Evidence } from '../types/chronoglobe';
 import { AIR_GLSL } from './common';
 import { SURFACE_GLSL } from './materials';
+import { SURFACE_GLSL as PILOT_SURFACES } from './shared/surfaces';
+import { cityVisits } from './cityVisit';
 import type { Ground } from './ground';
 import type { BlazeSeat, CityLayer, Masonry } from './plan1812';
 
@@ -39,10 +41,43 @@ const P_STONE: RGB = [0.74, 0.71, 0.65], P_SHOP: RGB = [0.3, 0.22, 0.16];
 /** a fixed hash in [0, 1): the same house on every load */
 const rnd = (a: number, b: number, c = 0): number => { const h = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return h - Math.floor(h); };
 
+/** A city can have two million vertices. Pack per-attribute pages as each face
+ * is generated, avoiding simultaneous full-size JS number and GPU arrays.
+ * Writes are whole tuples, so a page ends between vertices. */
+class Column<T extends Float32Array | Uint32Array | Uint8Array | Int8Array> {
+  private readonly pages: T[] = [];
+  private top: T;
+  private used = 0;
+  length = 0;
+  constructor(private readonly type: new (n: number) => T) {
+    this.top = new type(12288); // divisible by 1, 3 and 4
+  }
+  push(a: number, b?: number, c?: number, d?: number): void {
+    if (this.used === this.top.length) {
+      this.pages.push(this.top);
+      this.top = new this.type(this.top.length);
+      this.used = 0;
+    }
+    this.top[this.used++] = a;
+    if (b !== undefined) this.top[this.used++] = b;
+    if (c !== undefined) this.top[this.used++] = c;
+    if (d !== undefined) this.top[this.used++] = d;
+    this.length = this.pages.length * this.top.length + this.used;
+  }
+  packed(): T {
+    const array = new this.type(this.length);
+    let offset = 0;
+    for (const page of this.pages) { array.set(page, offset); offset += page.length; }
+    array.set(this.top.subarray(0, this.used), offset);
+    return array;
+  }
+}
+
 /** One indexed mesh: positions, normals (bytes), colours (bytes), the material's kind of surface (works.ts: 1 logs, 3 plaster,
     4 metal and glass, 5 brick). Faces are turned away from a given point (the body's middle), so they show from outside. */
 class Geo {
-  pos: number[] = []; nor: number[] = []; col: number[] = []; kind: number[] = []; idx: number[] = []; burn: number[] = [];
+  pos = new Column(Float32Array); nor = new Column(Int8Array); col = new Column(Uint8Array);
+  kind = new Column(Uint8Array); idx = new Column(Uint32Array); burn = new Column(Float32Array);
   /** the house being drawn: the minute it catches fire (1e9: never), its floor, its height, wood (1) or stone (0) */
   ctx: [number, number, number, number] = [1e9, 0, 10, 0];
   private readonly e1 = new THREE.Vector3(); private readonly e2 = new THREE.Vector3(); private readonly n = new THREE.Vector3();
@@ -62,12 +97,13 @@ class Geo {
   get tris(): number { return this.idx.length / 3; }
   build(): THREE.BufferGeometry {
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3));
-    g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(this.nor), 3, true));
-    g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(this.col), 3, true));
-    g.setAttribute('aKind', new THREE.BufferAttribute(new Uint8Array(this.kind), 1, false));
-    g.setAttribute('aBurn', new THREE.Float32BufferAttribute(this.burn, 4));
-    g.setIndex(this.pos.length / 3 > 65535 ? new THREE.Uint32BufferAttribute(this.idx, 1) : new THREE.Uint16BufferAttribute(this.idx, 1));
+    g.setAttribute('position', new THREE.BufferAttribute(this.pos.packed(), 3));
+    g.setAttribute('normal', new THREE.BufferAttribute(this.nor.packed(), 3, true));
+    g.setAttribute('color', new THREE.BufferAttribute(this.col.packed(), 3, true));
+    g.setAttribute('aKind', new THREE.BufferAttribute(this.kind.packed(), 1, false));
+    g.setAttribute('aBurn', new THREE.BufferAttribute(this.burn.packed(), 4));
+    const indices = this.idx.packed();
+    g.setIndex(new THREE.BufferAttribute(this.pos.length / 3 > 65535 ? indices : new Uint16Array(indices), 1));
     g.computeBoundingSphere();
     return g;
   }
@@ -82,7 +118,7 @@ class Frame {
 }
 
 /* ───────── what one bumps into and what a touch finds ───────── */
-interface Solid { poly: number[] | null; cx: number; cz: number; r: number; top: number; card: number; pad: number }
+interface Solid { x0: number; x1: number; z0: number; z1: number; poly: number[] | null; cx: number; cz: number; r: number; top: number; card: number; pad: number }
 /** a lot along a red line, kept for its yard: the yards are laid after all the houses, so a yard never takes a house's place */
 interface YardLot { A: XZ; ux: number; uz: number; nx: number; nz: number; t0: number; t1: number; D: number; kind: 'stone' | 'manor' | 'wood' | 'shop'; kg: boolean; bi: number; k: number; lot: number; near: boolean; contains: (x: number, z: number) => boolean; poly?: XZ[] }
 const CELL = 24;
@@ -95,6 +131,27 @@ export class City {
   readonly group = new THREE.Group();
   /** what the card «Вид и слои» says of the town */
   readonly note: string;
+  // On a compact device the first district is interactive before the
+  // surrounding streets are filled. Block indices (the seeds) never change.
+  private readonly rings: number[][] = [];
+  private district: Set<number> | null = null;
+  private firstDistrict = true;
+  extend(): THREE.Mesh | undefined {
+    const ring = this.rings.shift();
+    if (!ring) return;
+    this.district = new Set(ring);
+    const geo = new Geo();
+    this.yardLots.length = 0;
+    this.gardens.length = 0;
+    this.buildQuarters(geo, { x: 0, z: 0 });
+    this.buildYards(geo);
+    this.stats.tris += geo.tris;
+    if (!geo.pos.length) return;
+    const mesh = new THREE.Mesh(geo.build(), this.material);
+    this.owned.push(mesh.geometry);
+    this.group.add(mesh);
+    return mesh;
+  }
   readonly stats = { houses: 0, stone: 0, manors: 0, wooden: 0, rows: 0, lanterns: 0, tris: 0, yards: 0, gardens: 0 };
   /** the yards behind the houses, on the paving's rectangle, one RGBA texel ≈ 2–5 m: r a trodden yard, g a kitchen garden's beds,
    *  b an orchard (trees stand there, field3d/trees.ts), a the lot's direction along its street (0..π), for the beds' rows */
@@ -113,8 +170,8 @@ export class City {
 
   /** the near detail (window frames and reveals, sills, drainpipes, quoins, rustication, shutters, yards' wells, woodpiles and
    *  carts, the shops' awnings): drawn per 120 m tile, only the tiles within 150 m of the eye (one draw call each) */
-  private readonly jobs = new Map<number, { x0: number; z0: number; list: ((geo: Geo) => void)[] }>();
-  private readonly tiles = new Map<number, THREE.Mesh>();
+  private readonly jobs = new Map<number, { x0: number; z0: number; list: ((geo: Geo) => void)[]; mesh?: THREE.Mesh }>();
+  private readonly detailEyes: XZ[] = [];
   private job(x: number, z: number, f: (geo: Geo) => void): void {
     const i = Math.floor(x / TILE), j = Math.floor(z / TILE), key = i * 100003 + j;
     let t = this.jobs.get(key);
@@ -122,25 +179,29 @@ export class City {
     t.list.push(f);
   }
   /** The eye's place: the near tiles are built (once, kept) and shown, the others hidden — the frame is a function of the eye. */
-  near3d(eye: THREE.Vector3, ahead: readonly { x: number; y: number; z: number }[] = []): void {
+  near3d(eye: THREE.Vector3, ahead?: readonly { x: number; y: number; z: number }[]): void {
     /* near the eye — and, in a film, near where the eye will stand in this shot and the next (Director.eyesAhead), so the detail
        is there before the shot and no house sharpens while it runs; a function of the film's minute, the same on a rewind */
-    const near = (e: { x: number; y: number; z: number }, t: { x0: number; z0: number }): boolean => {
-      const dx = Math.max(t.x0 - e.x, 0, e.x - (t.x0 + TILE)), dz = Math.max(t.z0 - e.z, 0, e.z - (t.z0 + TILE));
-      return Math.hypot(dx, dz) < NEAR && e.y - this.g.heightAt(e.x, e.z) < 260;
-    };
-    for (const [key, t] of this.jobs) {
-      const want = near(eye, t) || ahead.some((e) => near(e, t));
-      let m = this.tiles.get(key);
-      if (want && !m) {
+    const eyes = this.detailEyes;
+    eyes.length = 0;
+    if (eye.y - this.g.heightAt(eye.x, eye.z) < 260) eyes.push(eye);
+    if (ahead) for (const e of ahead) if (e.y - this.g.heightAt(e.x, e.z) < 260) eyes.push(e);
+    for (const t of this.jobs.values()) {
+      let want = false;
+      for (let i = 0; i < eyes.length; i++) {
+        const e = eyes[i]!;
+        const dx = Math.max(t.x0 - e.x, 0, e.x - (t.x0 + TILE)), dz = Math.max(t.z0 - e.z, 0, e.z - (t.z0 + TILE));
+        if (dx < NEAR && dz < NEAR && Math.hypot(dx, dz) < NEAR) { want = true; break; }
+      }
+      if (want && !t.mesh) {
         const geo = new Geo();
         for (const f of t.list) f(geo);
         if (!geo.pos.length) continue;
-        m = new THREE.Mesh(geo.build(), this.material);
-        m.frustumCulled = true;
-        this.tiles.set(key, m); this.group.add(m); this.owned.push(m.geometry);
+        t.list.length = 0;
+        t.mesh = new THREE.Mesh(geo.build(), this.material);
+        this.group.add(t.mesh); this.owned.push(t.mesh.geometry);
       }
-      if (m) m.visible = want;
+      if (t.mesh) t.mesh.visible = want;
     }
   }
   /** The middle of a named street where houses stand on both hands: an eye on its axis and the way along it. */
@@ -176,25 +237,44 @@ export class City {
   /** the town's own material: the works' light and surfaces, and the fire by the minute (uMinute) */
   readonly material: THREE.ShaderMaterial;
   private readonly seats: readonly BlazeSeat[];
-  constructor(private readonly g: Ground, private readonly c: CityLayer, private readonly masonry: Masonry | null, _material: THREE.Material, waterShared: Record<string, THREE.IUniform>, seats: readonly BlazeSeat[] = []) {
+  constructor(private readonly g: Ground, private readonly c: CityLayer, private readonly masonry: Masonry | null, _material: THREE.Material, waterShared: Record<string, THREE.IUniform>, seats: readonly BlazeSeat[] = [], compact = false, focus?: XZ) {
     const geo = new Geo();
+    const visit = cityVisits.get(g.m);
+    if (visit) {
+      focus = visit.focus ?? focus;
+      this.masonry = visit.masonry ?? masonry;
+      visit.manors = this.manors;
+    }
     this.seats = seats;
     const material = (this.material = cityMaterial(waterShared));
     const centre = c.heart ?? (c.paving ? { x: (c.paving.rect[0] + c.paving.rect[2]) / 2, z: (c.paving.rect[1] + c.paving.rect[3]) / 2 } : { x: 0, z: 0 });
+    if (compact && focus && c.blocks.length > 150 && !c.lanes?.length) {
+      const order = c.blocks.map((b, i) => ({
+        i, d: Math.min(...b.p.map(p => Math.hypot(p.x - focus.x, p.z - focus.z))),
+      })).sort((a, b) => a.d - b.d);
+      this.district = new Set(order.filter(b => b.d < (this.paris ? 560 : 850)).map(b => b.i));
+      const more = order.filter(b => !this.district!.has(b.i)).map(b => b.i);
+      for (let k = 0; k < more.length; k += 80) this.rings.push(more.slice(k, k + 80));
+    }
     this.collideMasonry(geo);
     this.buildRows(geo);
     this.buildQuarters(geo, centre);
     this.buildYards(geo);
     this.buildLanterns(geo);
+    this.firstDistrict = false;
     this.stats.tris = geo.tris;
     const bg = geo.build(), mesh = new THREE.Mesh(bg, material);
     this.owned.push(material);
     this.group.add(mesh);
     this.owned.push(bg);
-    const water = buildWater(g, waterShared);
+    /* Keep all mapped samples. On small devices draw the interpolated river on its native
+       grid, rather than tessellating each of its cells into twenty-five squares. */
+    const water = buildWater(g, waterShared, compact ? 1 : 5);
     if (water) { this.group.add(water); this.owned.push(water.geometry, water.material as THREE.Material); }
     const st = this.stats;
-    this.note = this.paris
+    this.note = this.district
+      ? `План ${c.planDate} г. · ${c.blocks.length} кварталов. Улицы и границы кварталов считаны с плана. Дома и дворы реконструированы. Ближние кварталы появляются первыми.`
+      : this.paris
       ? `Город на земле. Кварталы — по плану ${c.planDate} г. (${c.blocks.length} кварталов прочитаны со скана; чего на плане ещё нет, он не показывает). `
         + `Дома вдоль улиц плана — реконструкция: ${st.houses.toLocaleString('ru-RU')} каменных домов в два–пять этажей стена к стене; их число, этажность и облик — допущение. `
         + `Дворы — реконструкция (${st.yards.toLocaleString('ru-RU')} построек): дворовые корпуса, службы и каменные стены участков, сады в глубине кварталов; план показывает квартал, но не двор. К краю листа плана дома редеют и ниже: ${st.gardens.toLocaleString('ru-RU')} участков — сады и огороды за каменными стенами, дальше поля (реконструкция: какие участки стояли открытыми, источники пакета не говорят; лист 1705 г. за своей рамкой ничего не показывает). ${c.paving?.note ?? ''} Вода — сегодняшняя река, уровень сглажен. `
@@ -374,17 +454,32 @@ export class City {
         : this.card({ kick: 'Забор — реконструкция', title: 'Забор и ворота', lines: [{ head: 'Откуда', text: why }], evidence: 'reconstruction', evidenceText: 'допущение' }),
       paris: this.card({ kick: 'Дом — реконструкция', title: 'Парижский дом', lines: [{ head: 'Что это', text: 'Каменный дом в два–пять этажей стена к стене с соседями: лавки и ворота во двор внизу, высокие окна, мансарда под шифером или черепицей, трубы на общих стенах.' }, { head: 'Откуда', text: why }], evidence: 'reconstruction', evidenceText: 'облик и место дома — допущение' }),
     };
+    /* The 1776 print outlines the Admiralty itself as urban blocks. Keep
+       their indices and paving, but don't generate speculative tenements
+       along the three wings or across their entrances. */
+    const wings = this.masonry?.buildings.filter(b => b.name.startsWith('Адмиралтейство, '));
+    const senate = wings?.length && this.masonry?.buildings.find(b => b.name === 'Сенат');
     this.c.blocks.forEach((blk, bi) => {
+      if (this.district && !this.district.has(bi)) return;
       const P = blk.p, n = P.length;
       let area2 = 0;
       for (let k = 0; k < n; k++) { const a = P[k]!, b = P[(k + 1) % n]!; area2 += a.x * b.z - b.x * a.z; }
       const sgn = area2 > 0 ? 1 : -1;
       let cx = 0, cz = 0; for (const q of P) { cx += q.x / n; cz += q.z / n; }
+      if (wings?.some(b => {
+        const dx = cx - b.x, dz = cz - b.z, c = Math.cos(b.yaw), s = Math.sin(b.yaw);
+        return Math.abs(dx * c + dz * s) < b.l / 2 + 18 && Math.abs(dz * c - dx * s) < b.w / 2 + 40;
+      })) return;
       const near = Math.hypot(cx - centre.x, cz - centre.z) < (this.c.nearRadius ?? 1150);
       for (let k = 0; k < n; k++) {
         if (blk.f[k] !== '1') continue;
         const A = P[k]!, B = P[(k + 1) % n]!, L = Math.hypot(B.x - A.x, B.z - A.z);
         if (L < 9) continue;
+        if (senate) {
+          const dx = (A.x + B.x) * .5 - senate.x, dz = (A.z + B.z) * .5 - senate.z;
+          const c = Math.cos(senate.yaw), s = Math.sin(senate.yaw);
+          if (Math.abs(dx*c + dz*s) < senate.l / 2 + 12 && Math.abs(dz*c - dx*s) < senate.w / 2 + 26) continue;
+        }
         const ux = (B.x - A.x) / L, uz = (B.z - A.z) / L;
         /* inward: with a counter-clockwise ring in x-z (area > 0), the inside is on the left of A→B */
         this.lots(geo, A, ux, uz, -uz * sgn, ux * sgn, L, bi, k, blk.kg, near, (x, z) => inside(x, z, P), cards, [stoneOut, stoneIn], P);
@@ -392,6 +487,7 @@ export class City {
     });
     /* streets read as lines (a plan too small to read its quarters whole): houses on both sides, inside the town's wall, not onto
        another street */
+    if (!this.firstDistrict) return;
     const lanes = this.c.lanes ?? [], town = this.c.town;
     const offLanes = (x: number, z: number, skip: number): boolean => {
       for (let i = 0; i < lanes.length; i++) {
@@ -587,7 +683,7 @@ export class City {
     };
     /* the mask: on the paving's rectangle (the quarters' town), 1024 texels a side */
     const pv = this.c.paving, N = 1024;
-    const mask = pv ? new Uint8Array(N * N * 4) : null;
+    const mask = pv ? this.yardMask?.data ?? new Uint8Array(N * N * 4) : null;
     const rc = pv ? pv.rect : [0, 0, 1, 1];
     const tx = N / (rc[2]! - rc[0]!), tz = N / (rc[3]! - rc[1]!);
     const paint = (L: Pick<YardLot, 'A' | 'ux' | 'uz' | 'nx' | 'nz'>, a0: number, a1: number, b0: number, b1: number, ch: number): void => {
@@ -706,6 +802,7 @@ export class City {
        longest side, 14 m and more off its edges — the quarter built up in stone, its yards between them (reconstruction) */
     const court = card('Дворовый корпус', pa ? 'Каменный корпус в глубине квартала: квартал на плане застроен плотно, застройка его двора — допущение.' : 'Каменный корпус в глубине квартала: квартал на плане каменный, застройка его двора — допущение.');
     this.c.blocks.forEach((blk, bi) => {
+      if (this.district && !this.district.has(bi)) return;
       if (!blk.kg) return;
       const P = blk.p, n = P.length;
       let best = 0, ux = 1, uz = 0;
@@ -743,7 +840,8 @@ export class City {
     });
     /* the quarters' deep middles no lot reaches: orchards (a quarter's own trees, field3d/trees.ts); a stone quarter's — yards */
     if (mask) {
-      this.c.blocks.forEach((blk) => {
+      this.c.blocks.forEach((blk, bi) => {
+        if (this.district && !this.district.has(bi)) return;
         const P = blk.p;
         let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
         for (const q of P) { x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); z0 = Math.min(z0, q.z); z1 = Math.max(z1, q.z); }
@@ -830,7 +928,9 @@ export class City {
   private burnAt(x: number, z: number): number {
     let m = 1e9;
     for (const q of this.seats) {
-      const d = Math.hypot(x - q.x, z - q.z);
+      const dx = x - q.x, dz = z - q.z;
+      if (Math.abs(dx) >= q.r * 1.1 || Math.abs(dz) >= q.r * 1.1) continue;
+      const d = Math.hypot(dx, dz);
       if (d < q.r * 1.1) m = Math.min(m, q.from + (d / Math.max(1, q.r)) * 45 + rnd(x, z) * 20);
     }
     return m;
@@ -843,9 +943,9 @@ export class City {
   }
   private add(poly: number[] | null, cx: number, cz: number, r: number, top: number, card: number, pad = 0.35): void {
     const id = this.solids.length;
-    this.solids.push({ poly, cx, cz, r, top, card, pad });
     let x0 = cx - r, x1 = cx + r, z0 = cz - r, z1 = cz + r;
     if (poly) for (let i = 0; i < poly.length; i += 2) { x0 = Math.min(x0, poly[i]!); x1 = Math.max(x1, poly[i]!); z0 = Math.min(z0, poly[i + 1]!); z1 = Math.max(z1, poly[i + 1]!); }
+    this.solids.push({ poly, cx, cz, r, top, card, pad, x0, x1, z0, z1 });
     for (let i = Math.floor((x0 - 1) / CELL); i <= Math.floor((x1 + 1) / CELL); i++) for (let j = Math.floor((z0 - 1) / CELL); j <= Math.floor((z1 + 1) / CELL); j++) {
       const key = i * 100003 + j, l = this.grid.get(key);
       if (l) l.push(id); else this.grid.set(key, [id]);
@@ -870,9 +970,16 @@ export class City {
   }
   /** whether a footprint (x, z pairs) overlaps anything already standing */
   private hits(foot: number[], x: number, z: number): boolean {
+    /* Most candidates on a block do not even share a bounding box. Reserve
+       polygon tests for neighbours which could actually touch this footprint. */
+    let x0 = x, x1 = x, z0 = z, z1 = z;
+    for (let i = 0; i < foot.length; i += 2) {
+      x0 = Math.min(x0, foot[i]!); x1 = Math.max(x1, foot[i]!);
+      z0 = Math.min(z0, foot[i + 1]!); z1 = Math.max(z1, foot[i + 1]!);
+    }
     for (const id of this.near(x, z)) {
       const s = this.solids[id]!;
-      if (s.pad < 0) continue;
+      if (s.pad < 0 || x1 < s.x0 || x0 > s.x1 || z1 < s.z0 || z0 > s.z1) continue;
       if (s.poly) { if (polysTouch(foot, s.poly)) return true; }
       else if (s.r > 0) { for (let i = 0; i < foot.length; i += 2) if (Math.hypot(foot[i]! - s.cx, foot[i + 1]! - s.cz) < s.r) return true; if (insideArr(s.cx, s.cz, foot)) return true; }
     }
@@ -957,7 +1064,12 @@ export class City {
       { head: 'Мостовая', text: this.c.paving?.note ?? 'реконструкция' }], evidence: 'reconstruction', evidenceText: 'место — по плану; имя и мостовая — реконструкция с основанием' };
   }
 
-  dispose(): void { for (const o of this.owned) o.dispose(); this.group.clear(); }
+  dispose(): void {
+    for (const o of this.owned) o.dispose();
+    this.owned.length = this.detailEyes.length = 0;
+    this.jobs.clear();
+    this.group.clear();
+  }
 }
 
 /* ───────── shapes ───────── */
@@ -1476,7 +1588,7 @@ function polysTouch(A: number[], B: number[]): boolean {
 }
 
 /* ───────── the river: one smooth sheet over the measured water ───────── */
-/** The relief's water (marks bit 4) is stepped by its 30-m grid. The sheet: a finer mesh (5 × 5 under each cell of the grid) where
+/** The relief's water (marks bit 4) is stepped by its 30-m grid. The sheet: a mesh (S × S per cell of the grid) where
     the water's blurred share is over a third, its level the local median of the water's own heights (so the river's slope stays,
     the steps go), lifted 0.3 m; the edge fades by the share. */
 /** The town's material: the works' surfaces and light (field3d/materials.ts), and the fire of the records by the minute — a wooden
@@ -1551,8 +1663,9 @@ function cityMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMater
         vec3 n = normalize(vN), c = vC;
         if (!gl_FrontFacing) n = -n;
         float d = length(vW - uEye);
-        c = weathered(c, n, vW, vK, d);
+        // Project wall courses using the geometric normal, before adding relief.
         c = aged(c, n, vW, vK, vWood, d, vUp);
+        c = weathered(c, n, vW, vK, d);
         /* soot and char: the wood goes black, the stone sooted from the windows up */
         float charK = vWood > 0.5 ? smoothstep(0.08, 0.6, vB) : 0.7 * smoothstep(0.15, 0.8, vB) * (0.45 + 0.55 * smoothstep(0.2, 0.9, vUp));
         /* a burnt stone house: soot in plumes up the face from the windows the fire came out of */
@@ -1571,8 +1684,21 @@ function cityMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMater
           float fl = 0.6 + 0.4 * mn2(vec2(vW.x + vW.z, vW.y) * 0.8 + uMinute * 0.9);
           col += vec3(1.0, 0.36, 0.08) * burning * fl * (vWood > 0.5 ? 0.9 : 0.35) * (1.0 - 0.6 * vUp);
         }
+        // The panes pick up a narrow band of horizon even in the shade.
+        // Keep the candle mask independent of the view and the glass response.
+        bool pane = vK > 3.5 && vK < 4.5 && abs(n.y) < .3 && vC.b > vC.r + .025 && dot(vC,vec3(1.)) < .45 && vB < .05;
+        if (pane && d < 300.) {
+          vec3 ray = reflect((vW-uEye)/max(.001,d),n);
+          float reflected = smoothstep(-.12,.24,ray.y) * (1.-smoothstep(110.,300.,d));
+          vec2 face = vec2(dot(vW.xz,normalize(vec2(-n.z,n.x))), vW.y);
+          vec2 paneUV = abs(fract(face*vec2(2.25,1.72))-.5);
+          float frame = smoothstep(.40,.49,max(paneUV.x,paneUV.y)) * (1.-smoothstep(24.,68.,d));
+          float gleam = pow(max(dot(ray,uSun),0.),104.)*lit;
+          col = mix(col,mix(uFog,uSky,.62),.43*reflected);
+          col = mix(col + uSunColour*.55*gleam, uSky*.62, .68*frame);
+        }
         /* a candle in a window at night, where the street's record leaves people in the houses (field3d/life.ts, windows) */
-        if (uWinLit > 0.001 && vK > 3.5 && vK < 4.5 && abs(n.y) < 0.3 && vC.b > vC.r + 0.025 && dot(vC, vec3(1.0)) < 0.45 && vB < 0.05) {
+        if (uWinLit > .001 && pane) {
           vec2 t2 = normalize(vec2(-n.z, n.x) + 1e-5); float up2 = vW.y - groundUnder(vW.xz);
           float h = fract(sin(dot(floor(vec2(dot(vW.xz, t2) / 1.7, up2 / 3.7)) + floor(vW.xz / 30.0) * 0.37, vec2(127.1, 311.7))) * 43758.5453);
           if (h < uWinLit) col += vec3(1.0, 0.64, 0.28) * (0.4 + 0.06 * sin(uMinute * 3.0 + h * 50.0));
@@ -1582,7 +1708,7 @@ function cityMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMater
   });
 }
 
-export function buildWater(g: Ground, shared: Record<string, THREE.IUniform>): THREE.Mesh | null {
+export function buildWater(g: Ground, shared: Record<string, THREE.IUniform>, S = 5): THREE.Mesh | null {
   const { cols, rows } = g, n = cols * rows, wet = new Float32Array(n), lev = new Float32Array(n).fill(NaN);
   let any = 0;
   for (let k = 0; k < n; k++) if (g.marks[k]! & 4) { wet[k] = 1; any++; }
@@ -1624,7 +1750,6 @@ export function buildWater(g: Ground, shared: Record<string, THREE.IUniform>): T
     return w > 0 ? s / w : NaN;
   };
   const pos: number[] = [], shr: number[] = [], idx: number[] = [];
-  const S = 5;
   const vid = new Map<number, number>();
   const vert = (gx: number, gz: number): number => {
     const key = Math.round(gx * S) * 100000 + Math.round(gz * S);
@@ -1659,25 +1784,42 @@ export function buildWater(g: Ground, shared: Record<string, THREE.IUniform>): T
     fragmentShader: /* glsl */ `
       uniform vec3 uSun; uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uFog; uniform float uFogDensity; uniform vec3 uEye; uniform float uTime;
       ${AIR_GLSL}
+      ${PILOT_SURFACES}
       varying float vS; varying vec3 vW;
-      float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-      float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
       void main() {
         float d = length(vW - uEye);
         /* small slow ripples: a function of the clock (uTime is the battle's own seconds), so a frame is the same however it was reached */
         vec2 p = vW.xz;
-        float t = uTime * 0.25;
-        float e = 0.6;
-        float hx = n2(p * 0.35 + vec2(t, 0.3 * t)) - n2(p * 0.35 + vec2(t, 0.3 * t) + vec2(e, 0.0));
-        float hz = n2(p * 0.35 + vec2(t, 0.3 * t)) - n2(p * 0.35 + vec2(t, 0.3 * t) + vec2(0.0, e));
-        float near_ = 1.0 - smoothstep(40.0, 700.0, d);
-        vec3 n = normalize(vec3(hx * 0.35 * near_, 1.0, hz * 0.35 * near_));
+        vec2 grad = riverNormal(p, uTime) * (1.0 - smoothstep(40.0, 700.0, d));
+        // Broad swells remain visible beyond the fine, filtered capillary waves.
+        float swell = surfNoise(p * vec2(.094,.32) - vec2(.06,.18)*uTime)-.5;
+        grad += vec2(.037,.081)*swell*(1.-smoothstep(1.,22.,length(fwidth(p))));
+        vec3 n = normalize(vec3(grad.x, 1.0, grad.y));
         vec3 v = normalize(uEye - vW);
-        float fres = 0.04 + 0.96 * pow(1.0 - max(dot(n, v), 0.0), 5.0);
-        vec3 deep = vec3(0.1, 0.17, 0.2), sky = mix(uSky, uFog, 0.35);
-        vec3 col = mix(deep * (0.6 + 0.4 * max(uSun.y, 0.0)), sky, fres);
-        vec3 h = normalize(uSun + v);
-        col += uSunColour * pow(max(dot(n, h), 0.0), 220.0) * 1.4 * step(0.0, uSun.y);
+        // The sky is lighter at the horizon, darkening towards the
+        // zenith. A ripple moves both its reflection and the sun streak.
+        vec3 ray = reflect(-v,n);
+        float fres = waterFresnel(dot(n,v));
+        float facing = clamp(.5+.5*dot(ray.xz,uSun.xz),0.,1.);
+        vec3 horizon = mix(uFarAir,uFog,facing);
+        vec3 sky = mix(horizon,uSky*vec3(.67,.84,1.),smoothstep(.0,.62,abs(ray.y)));
+        // Approximate the opposite bank at grazing angles without a reflection pass.
+        float bankLine = surfNoise(ray.xz*72.);
+        float skyline = 1.-smoothstep(.004, .025+.025*bankLine,abs(ray.y));
+        sky = mix(sky, mix(uGround,uFarAir,.32+.23*bankLine), skyline*.72);
+        float shelter = 1.-smoothstep(.38,.82,vS);
+        vec3 deep = vec3(.14,.25,.26) * uSky;
+        float shine = clamp(dot(ray,uSun),0.,1.);
+        float glitter = waterGlint(shine);
+        vec3 col = mix(deep,sky,fres) * (1.-.32*shelter);
+        col += uSunColour * glitter * sunShadow(vW+n*.2) * smoothstep(-.01,.05,uSun.y);
+        /* Shoreline inferred from the blurred river mask. Approximate its width in
+           metres from the local coverage gradient; no extra geometry or surveyed edge. */
+        float rate = length(vec2(dFdx(vS), dFdy(vS))) / max(0.001, length(fwidth(p)));
+        float bank = abs(vS - 0.48) / max(rate, 0.002);
+        float foam = foamEdge(bank, surfNoise(p * 1.15 - vec2(uTime * 0.1, 0.0)));
+        col *= .69 + .31*smoothstep(.1,2.9,bank);
+        col = mix(col, sky * 0.90 + uSunColour * 0.24, .42 * foam * (1.0 - smoothstep(25.0, 170.0, d)));
         float a = smoothstep(0.3, 0.55, vS);
         gl_FragColor = vec4(inAir(col, vW, d), a * 0.96);
       }`,

@@ -243,13 +243,13 @@ export class ShadowMap {
   private readonly material: THREE.ShaderMaterial;
   private readonly last = new THREE.Vector3(0, -1, 0);
 
-  constructor(ground: Ground) {
-    this.target = new THREE.WebGLRenderTarget(ground.cols, ground.rows, { depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+  constructor(private readonly ground: Ground, scale = 1) {
+    this.target = new THREE.WebGLRenderTarget(Math.ceil(ground.cols * scale), Math.ceil(ground.rows * scale), { depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
     this.material = new THREE.ShaderMaterial({
-      uniforms: { uHeight: { value: ground.heightTex }, uGrid: { value: ground.grid }, uCurve: { value: ground.curve }, uSun: { value: new THREE.Vector3(0, 1, 0) } },
+      uniforms: { uCell: { value: new THREE.Vector2(ground.cols / this.target.width, ground.rows / this.target.height) }, uHeight: { value: ground.heightTex }, uGrid: { value: ground.grid }, uCurve: { value: ground.curve }, uSun: { value: new THREE.Vector3(0, 1, 0) } },
       vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }',
       fragmentShader: /* glsl */ `
-        uniform sampler2D uHeight; uniform vec4 uGrid; uniform float uCurve; uniform vec3 uSun;
+        uniform vec2 uCell; uniform sampler2D uHeight; uniform vec4 uGrid; uniform float uCurve; uniform vec3 uSun;
         float hAt(ivec2 c, ivec2 s) { return texelFetch(uHeight, clamp(c, ivec2(0), s - 1), 0).r; }
         float hGrid(vec2 g, ivec2 s) {
           vec2 i = floor(g), f = g - i; ivec2 c = ivec2(i);
@@ -257,7 +257,7 @@ export class ShadowMap {
         }
         void main() {
           ivec2 s = textureSize(uHeight, 0);
-          vec2 g0 = gl_FragCoord.xy - 0.5;
+          vec2 g0 = gl_FragCoord.xy * uCell - 0.5;
           vec2 xz0 = uGrid.xy + g0 * uGrid.zw;
           if (uSun.y < -0.01) { gl_FragColor = vec4(0.0); return; }
           float y0 = hAt(ivec2(g0 + 0.5), s) - uCurve * dot(xz0, xz0) + 0.4;
@@ -283,6 +283,15 @@ export class ShadowMap {
     const mesh = new THREE.Mesh(tri, this.material);
     mesh.frustumCulled = false;
     this.scene.add(mesh);
+  }
+
+  resize(scale: number): void {
+    const { cols, rows } = this.ground;
+    const w = Math.ceil(cols * scale), h = Math.ceil(rows * scale);
+    if (this.target.width === w && this.target.height === h) return;
+    this.target.setSize(w, h);
+    (this.material.uniforms.uCell!.value as THREE.Vector2).set(cols / w, rows / h);
+    this.last.set(0, 0, 0);
   }
 
   /** Bakes the map for a sun, when the sun has moved by more than a tenth of a degree since the last time. */
@@ -361,8 +370,23 @@ void main() {
     float woodK;
     vec3 base = landPaint(p, uv, d, vCan, woodK);
     /* the ground's own grain close by, so distance and size read at a man's height (it fades before it could shimmer) */
-    float nearGrain = 1.0 - smoothstep(20.0, 220.0, d);
-    base *= 0.96 + 0.08 * n2(p * 0.07) + 0.2 * nearGrain * (n2(p * 0.37) * 0.3 + n2(p * 1.3) * 0.35 + n2(p * 4.7) * 0.2 + n2(p * 13.0) * 0.15 - 0.5);
+    float span = length(fwidth(p));
+    float detail = 1. - smoothstep(.035,.24,span);
+    float closeUp = 1. - smoothstep(20.,95.,d);
+    float patchTone = n2(p * .07);
+    vec4 grain = vec4(.5);
+    if (d < 220.) grain = vec4(n2(p*.37),n2(p*1.3),n2(p*4.7),surfNoise(p*13.));
+    float grit = dot(grain-.5, vec4(.3,.35,.2*detail,.15*detail));
+    base *= .96 + .08 * patchTone + .26 * (1.-smoothstep(20.,220.,d)) * grit;
+    float hard = 0., polish = 0.;
+#ifndef WINTER_SQUARE
+    // Damp soil catches the sky where rain collects in shallow hollows.
+    // Exclude the modern reservoir, steep slopes and the floor under trees.
+    float bank = uRiver * smoothstep(.015,.48,mk.g);
+    float hollow = smoothstep(.12,.32,grit) * smoothstep(.986,.999,n.y);
+    float dew = .13*uMist.z*(1.-smoothstep(.09,.36,uSun.y));
+    float pool = (1.-woodK) * max(.34*bank,max(dew,uRainFilm)*hollow);
+    base *= 1. - .25 * bank - .32 * dew * closeUp;
     /* a town: cobbles on the plan's streets and squares, trodden earth at a street's edge and in the yards (reconstruction) */
     if (uCityOn > 0.5) {
       vec2 cuv = (p - uCityRect.xy) / (uCityRect.zw - uCityRect.xy);
@@ -372,18 +396,6 @@ void main() {
            farther), the stone's average colour beyond */
         float nearC = 1.0 - smoothstep(10.0, 60.0, d);
         vec3 cob = vec3(0.5, 0.47, 0.42) * (0.92 + 0.1 * n2(p * 0.9)) * (0.94 + 0.12 * n2(p * 0.13));
-        if (nearC > 0.0) {
-          vec2 q = p * 4.4, ci = floor(q), cf = fract(q);
-          float f1 = 9.0, f2 = 9.0, idn = 0.0;
-          for (int jj = -1; jj <= 1; jj++) for (int ii = -1; ii <= 1; ii++) {
-            vec2 o = vec2(float(ii), float(jj)), r = o + 0.15 + 0.7 * vec2(h1(ci + o), h1(ci + o + 17.3)) - cf;
-            float dd = dot(r, r);
-            if (dd < f1) { f2 = f1; f1 = dd; idn = h1(ci + o + 3.1); } else if (dd < f2) f2 = dd;
-          }
-          float joint = 1.0 - smoothstep(0.03, 0.14, sqrt(f2) - sqrt(f1));
-          vec3 st = cob * (0.86 + 0.26 * idn) + vec3(0.03, 0.02, 0.0) * (1.0 - sqrt(f1) * 2.0);
-          cob = mix(cob, mix(st, cob * 0.62, joint * 0.8), nearC);
-        }
         vec3 earth = vec3(0.47, 0.41, 0.32) * (0.88 + 0.2 * n2(p * 0.45) + 0.06 * n2(p * 3.1));
         float street = smoothstep(0.3, 0.6, m.r), sq = smoothstep(0.3, 0.6, m.g);
         float edgeK = 1.0;
@@ -392,6 +404,24 @@ void main() {
           float de = min(dd.x, dd.y) + (n2(p * 0.004) - 0.5) * 220.0 + (n2(p * 0.021) - 0.5) * 70.0;
           edgeK = smoothstep(10.0, uCityFade, de);
           street *= edgeK; sq *= edgeK;
+        }
+        hard = max(street * smoothstep(.55,.95,m.r),sq);
+        float paved = hard * nearC;
+        if (paved > 0.) {
+          // Reuse the same bevel for colour and light. The puddles in
+          // the joints follow the rain track and flatten the local slope.
+          vec4 stone = pavingSample(p);
+          // Darker grit between the polished crowns, wet only in the
+          // deepest pockets in dry weather. Rain joins these into puddles.
+          float low = smoothstep(.78,.99,stone.y);
+          pool = mix(pool, stone.y * mix(.23*low,1.,uRainFilm),paved);
+          polish = paved * (.17 + .54*stone.y);
+          vec2 slope = stone.zw * (1. - .92 * pool);
+          float side = dot(slope,uSun.xz);
+          vec3 face = cob * (.16 + .98 * stone.x) * (1. - .15*uRainFilm);
+          face *= 1. + .48 * side;
+          cob = mix(cob,face,nearC);
+          n = normalize(n + vec3(slope.x,0.,slope.y)*paved);
         }
         base = mix(base, mix(earth, cob, smoothstep(0.55, 0.95, m.r)), street * 0.96);
         base = mix(base, cob * vec3(1.02, 1.0, 0.97), sq);
@@ -419,7 +449,31 @@ void main() {
     }
     /* steep banks show their earth */
     base = mix(base, vec3(0.45, 0.38, 0.28), clamp((1.0 - n.y) * 3.0 - 0.25, 0.0, 0.45) * (1.0 - woodK));
+#else
+    // Drifting snow bridges the joints in the stone. Two worn grooves
+    // about 1.35 m apart bend along the square, revealing slush and grit.
+    vec2 lane = vec2(dot(p,vec2(.986,-.167)),dot(p,vec2(.167,.986)));
+    float bend = n2(p*.055)-.5;
+    float across = mod(lane.y + 1.36*bend + 4.5, 9.) - 4.5;
+    float groove = abs(abs(across + .1*grit)-.675);
+    float rut = (1.-smoothstep(.047,.139 + .13*grain.z, groove))*closeUp
+                * (1.-smoothstep(.18,.46,fwidth(lane.y)));
+    // An alternating line of boot prints, partly filled by drifting snow.
+    float foot = lane.x*1.52 + bend;
+    vec2 sole = vec2((fract(foot)-.5)*.66,across-1.35-.19*mod(floor(foot),2.)-.18*grit);
+    float printK = (1.-smoothstep(.58,1.25,length(sole*vec2(7.,16.)))) * detail;
+    float packedSnow = max(rut,printK) * (.48 + .52*grain.x);
+    vec3 powder = vec3(.77,.837,.90) + .20*grit + .13*(patchTone-.5);
+    vec3 ice = mix(vec3(.52,.60,.67),vec3(.37,.315,.27),grain.y);
+    base = mix(powder,ice,packedSnow*.82);
+    polish = .13+.68*packedSnow;
+    float pool = .38*packedSnow*smoothstep(.34,.75,grain.z);
+#endif
+    // Shared micro-slope for earth and snow. Do not displace the surveyed mesh.
+    float relief = (1.-hard)*detail*(1.-woodK)*(1.-pool)*.115;
+    n = normalize(n+vec3(grain.z-.5,0.,grain.w-.5)*relief);
     base = landMaterial(base, p, vW.y - vCan + uCurveK * dot(vW.xz, vW.xz), n, woodK, d);
+    base *= 1.-.35*pool*closeUp;
     /* lines of equal height (off unless asked): thin every 2.5 m, firmer every 10 m; they fade where they would crowd */
     float hAbs = vW.y - vCan + uYRef + uCurveK * dot(vW.xz, vW.xz);
     float fade = 1.0 - smoothstep(0.35, 0.9, fwidth(hAbs) / 2.5);
@@ -434,6 +488,7 @@ void main() {
       float hw = 1.0 - smoothstep(0.30, 0.42, abs(fract((p.x + p.y) / 22.0) - 0.5));
       base = mix(vec3(0.70, 0.72, 0.72), vec3(0.47, 0.53, 0.58), hw * (1.0 - far_ * 0.7));
       lit = 1.0;
+      pool = polish = 0.;
     }
     /* the ring of a place the sources put only roughly: dashed, on the ground */
     if (uRing.z > 0.0) {
@@ -451,8 +506,21 @@ void main() {
     float under = woodK * (1.0 - clamp(vCan / 10.0, 0.0, 1.0));
     vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
     col = base * (amb * (0.85 - 0.35 * under) + uSunColour * rel * 0.55 * (1.0 - 0.75 * under));
+    // Environment reflection is already lit. Apply it after diffuse shading.
+    if (closeUp > 0. && polish+pool > .001) {
+      vec3 view = (uEye-vW)/max(d,.001);
+      vec3 normal = normalize(mix(n,vec3(0.,1.,0.),pool*.95));
+      vec3 ray = reflect(-view,normal);
+      float grazing = 1.-clamp(dot(normal,view),0.,1.);
+      float fresnel = .025+.85*pow(grazing,5.);
+      float roughness = mix(.82-.35*polish,.18,pool);
+      float sun = pow(max(0.,dot(ray,uSun)), 12./(roughness*roughness));
+      float sheen = closeUp * (.15*polish + .76*pool);
+      col = mix(col,skyIn(ray,p),sheen*fresnel);
+      col += uSunColour * lit * sun * sheen;
+    }
     /* a river of the time: water, a mirror of the hour's sky (field3d/materials.ts) */
-    if (uRiver > 0.5 && mk.g > 0.05) col = mix(col, riverWater(vW, d, lit), smoothstep(0.3, 0.7, mk.g));
+    if (uRiver > 0.5 && mk.g > 0.05) col = mix(col, riverWater(vW, d, lit, mk.g), smoothstep(0.3, 0.7, mk.g));
   }
   col = inAir(col, vW, d);
   gl_FragColor = vec4(col, 1.0);

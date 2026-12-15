@@ -49,7 +49,7 @@ export function startBench(host: HTMLElement, cartridge: unknown): void {
   let renderer: THREE.WebGLRenderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
   catch { host.textContent = 'Браузер не дал трёхмерную графику (WebGL).'; return; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, 1, 0.25, 40000);
 

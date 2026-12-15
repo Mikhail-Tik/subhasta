@@ -1,0 +1,86 @@
+import type { Scene, ShaderMaterial } from 'three';
+import type { Masonry } from '../plan1812';
+import type { Workshop } from './workshop';
+
+const lime = 0xd4bd97, brick = 0x995543, wood = 0x473329;
+
+/** The plan notes the church over the gate. Its openings and trim, and
+ * the wear on the approach below, are editorial reconstructions (U). */
+export function smolensk(scene: Scene, k: Workshop, m: Masonry) {
+  const gate = m.towers.find(t => t.gate && t.name.startsWith('Днепровская'));
+  if (!gate) return;
+  // works.ts builds open-bottomed plank roofs, 1.5 m below nominal height.
+  for (const t of m.towers) {
+    if (t.tent != null) continue;
+    const round = t.shape === 'round', size = round ? 14.15 : 12.18;
+    k.at(t.x, t.z);
+    k.put(round ? 'post' : 'box', wood, 0, t.height - 1.74, 0, size, .62, size, 0, 0, 'timber');
+    k.put(round ? 'post' : 'box', 0xa28569, 0, t.height - 2.16, 0, size - .39, .28, size - .39, 0, 0, 'limestone');
+  }
+  // The closed trace has two different end normals. Bond the last corner.
+  const wall = m.walls[0];
+  if (wall?.pts.length) {
+    const a = wall.pts[0], b = wall.pts[wall.pts.length - 1];
+    if (a.x === b.x && a.z === b.z) {
+      k.at(a.x, a.z);
+      k.box(brick, 0, wall.height / 2 - .55, 0, wall.thickness, wall.height + 1, wall.thickness, 0, 'ashlar');
+    }
+  }
+
+  k.at(gate.x, gate.z);
+  const h = gate.height - 1.5;
+  const arch = (x: number, y: number, z: number, r: number, w: number) => {
+    for (let i = 0; i < 19; i++) {
+      const a = (i + .5) * Math.PI / 19;
+      k.box(i % 3 ? lime : 0xbfa686, x + r * Math.cos(a), y + r * Math.sin(a), z,
+        i === 9 ? w * 1.44 : w, r * .171, .54, a, 'limestone');
+    }
+  };
+  // Match City.arch's spring line and width. The portal projects three
+  // metres from the shaft, leaving the existing passage and pick intact.
+  for (const s of [-1, 1]) {
+    k.box(brick, 4.01*s, 4.82, -7, 3.42, 11.62, 3.05, 0, 'ashlar');
+    k.box(0x957d67, 4.15*s, .22, -7.1, 3.42, 2.26, 3.27, 0, 'ashlar');
+    k.box(lime, 2.55*s, 3.17, -8.66, .66, 6.89, .72, 0, 'ashlar');
+    for (const y of [1.2,6.57]) k.box(lime, 2.65*s, y, -8.72, 1.16, .38, .91);
+    k.box(0xb37859, 5.1*s, h - 7.84, -5.48, .68, 13.95, .47, 0, 'ashlar');
+  }
+  for (let i = -9; i <= 9; i++) {
+    const x = i * .24, bottom = 6.6 + Math.sqrt(5.29 - x*x);
+    k.box(brick, x, (10.6 + bottom)/2, -6.98, .24, 10.6 - bottom, 3.06);
+  }
+  arch(0, 6.6, -8.67, 2.55, .69);
+  k.box(lime, 0, 10.66, -7.07, 11.94, .49, 3.93, 0, 'limestone');
+  for (const y of [13.4,h-1.56]) k.box(lime, 0, y, 0, 11.65, .42, 11.65, 0, 'limestone');
+  for (const x of [-3.18,0,3.18]) {
+    k.box(0x352827, x, 18.63, -5.55, 1.83, 4.86, .22);
+    k.put('post', 0x352827, x, 21, -5.55, 1.84, .21, 1.84, 0, Math.PI/2);
+    k.box(0x384049, x, 18.6, -5.67, 1.48, 4.43, .09, 0, 'glass');
+    for (const s of [-1,1]) k.box(lime, x+s, 18.54, -5.63, .27, 5.04, .45);
+    k.box(lime, x, 16, -5.71, 2.55, .32, .71);
+    arch(x, 21, -5.66, .99, .32);
+  }
+  for (let i = -8; i <= 8; i++) k.box(wood, i*.67, h-.88, -5.75, .29, .74, .85, 0, 'timber');
+
+  // Reuse the city shader's stone relief and wet joints, with packed
+  // earth showing through at the edges and in the two wheel tracks.
+  const original = new Map<ShaderMaterial, string>();
+  scene.traverse(o => {
+    if (!('material' in o)) return;
+    const mat = o.material as ShaderMaterial;
+    if (!mat?.uniforms?.uCityOn || original.has(mat)) return;
+    original.set(mat, mat.fragmentShader);
+    mat.fragmentShader = mat.fragmentShader.replace('vec3 m = texture(uCity, cuv).rgb;', /* glsl */ `
+        vec3 m = texture(uCity, cuv).rgb;
+        vec2 q = p - vec2(${gate.x.toFixed(3)},${gate.z.toFixed(3)});
+        float track = abs(q.x+.023*q.y+.36*(patchTone-.5)+.11*grit);
+        float path = (1.-smoothstep(2.5,3.85,track+grit*1.34))
+                    * smoothstep(-103.,-83.,q.y)*(1.-smoothstep(-7.,1.,q.y));
+        float rut = (1.-smoothstep(.045,.18,abs(track-.73)))*path*closeUp;
+        float wear = smoothstep(1.48,2.89,track+.92*grit);
+        m.rb = mix(m.rb,vec2(.88+.31*grit-.36*wear-.23*rut,0.),path);`)
+      .replace('vec3 earth =', 'cob *= 1.-.24*rut; vec3 earth = (1.-.24*rut)*');
+    mat.needsUpdate = true;
+  });
+  return () => original.forEach((s, mat) => { mat.fragmentShader = s; mat.needsUpdate = true; });
+}

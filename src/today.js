@@ -55,7 +55,9 @@ function liveInit(){if(!dbRef)return;const val=d=>d.exists===false?null:(typeof 
 /* v29.1: the website has no database — it reads the same documents as files beside the page (docs/live/<id>.json, docs/kb/index.json),
    which the daily desk writes to the repository; the same validators apply, so a bad file is ignored like a bad document */
 function liveStatic(){if(window.claude&&window.claude.use)return;if(!/^https?:$/.test(location.protocol))return;const J=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
-  Promise.all(['status','read','sales','wire','lots'].map(id=>J(`live/${id}.json`).then(x=>[id,x]))).then(rows=>{const ch=new Set();rows.forEach(([id,x])=>{if(liveValid(id,x)){LIVEDB[id]=x;ch.add(id);}});if(ch.size)liveApply(ch);}).catch(()=>{});
+  const local=document.querySelector('meta[name="subhasta-local-feeds"]');
+  const ids=['status','read','sales','wire','lots'].filter(id=>!local||local.content.split(' ').includes(id));
+  Promise.all(ids.map(id=>J(`live/${id}.json`).then(x=>[id,x]))).then(rows=>{const ch=new Set();rows.forEach(([id,x])=>{if(liveValid(id,x)){LIVEDB[id]=x;ch.add(id);}});if(ch.size)liveApply(ch);}).catch(()=>{});
   J('kb/index.json').then(L=>{if(!Array.isArray(L))return;const K=L.filter(x=>x&&/^[a-z0-9-]{1,80}$/.test(x.id)&&kbValid(x)).slice(0,500);if(K.length){LIVEDB.kb=K;liveApply(new Set(['kb']));}}).catch(()=>{});}
 /* a live document arrived: the index learns it and the blocks that show it are drawn again */
 function liveApply(ch){kxInvalidate();if(typeof wdInvalidate==='function')wdInvalidate();const on=id=>{const el=$(id);return el&&$('#v-floor').contains(el)?el:null;};

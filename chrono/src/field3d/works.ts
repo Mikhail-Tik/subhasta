@@ -46,7 +46,7 @@ class Mesh {
   quad(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, d: THREE.Vector3, rgb: [number, number, number], k: number): void { this.tri(a, b, c, rgb, k); this.tri(a, c, d, rgb, k); }
 }
 
-export function buildWorks(g: Ground, works: Work[], villages: Village[], masonry: Masonry | null = null): THREE.BufferGeometry {
+export function buildWorks(g: Pick<Ground, 'heightAt'>, works: Work[], villages: Village[], masonry: Masonry | null = null): THREE.BufferGeometry {
   const m = new Mesh();
   const V = (x: number, y: number, z: number): THREE.Vector3 => new THREE.Vector3(x, y, z);
   /* a rampart along a polyline: a trapezoid in section, its outer side to the front, the ditch a dark band before it */
@@ -622,22 +622,38 @@ export function roadMaterial(shared: Record<string, THREE.IUniform>): THREE.Shad
       void main() { vS = aSide; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
     fragmentShader: /* glsl */ `
       uniform vec3 uSun; uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uFog; uniform float uFogDensity; uniform vec3 uEye;
-      uniform sampler2D uShade; uniform float uShadeOn; uniform vec4 uHRect;
+      uniform sampler2D uShade; uniform float uShadeOn; uniform vec4 uHRect; uniform float uRainFilm;
       ${AIR_GLSL}
       varying float vS; varying vec3 vW;
       float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
       void main() {
         float s = abs(vS), d = length(vW - uEye), near_ = 1.0 - smoothstep(20.0, 300.0, d);
-        vec3 c = vec3(0.47, 0.41, 0.31) * (0.85 + 0.25 * n2(vW.xz * 0.6));
-        /* the carts' ruts, darker and damp; grass on the crown of the road between them */
-        float rut = 1.0 - smoothstep(0.05, 0.12, abs(s - 0.32));
-        c = mix(c, vec3(0.32, 0.27, 0.21), rut * 0.6 * near_ + rut * 0.25);
+        vec2 p = vW.xz;
+        float hollow = n2(p*.6);
+        vec3 c = vec3(.47,.41,.31) * (.85+.25*hollow);
+        // Narrow, paired wheel tracks follow the surveyed road ribbon.
+        // Rain fills the depressions, morning mist leaves a damp rim.
+        float fine = 1.-smoothstep(.012,.08,fwidth(vS));
+        float grains = (n2(p*5.6)-.5)*fine;
+        float across = vS + (n2(p*.085)-.5)*.145 + grains*.028;
+        float rut = (1.-smoothstep(.012,.058,abs(abs(across)-.15)))*near_*fine;
+        float wet = max(.34*uMist.z,uRainFilm);
+        float pool = rut * smoothstep(.34,.7,hollow+grains*.37)*wet;
+        c *= 1.+.2*grains-.14*wet;
+        c = mix(c,vec3(.26,.195,.135),rut*(.51+.34*wet));
         c = mix(c, vec3(0.44, 0.47, 0.30), (1.0 - smoothstep(0.0, 0.14, s)) * 0.35);
         float a = 1.0 - smoothstep(0.7, 1.0, s + (n2(vW.xz * 0.35) - 0.5) * 0.25);
         float lit = 1.0;
         if (uShadeOn > 0.5) { vec2 sz = vec2(textureSize(uShade, 0)); lit = texture(uShade, ((vW.xz - uHRect.xy) / uHRect.zw + 0.5) / sz).r; }
+        lit *= sunShadow(vW+vec3(0.,.15,0.));
         vec3 col = c * (mix(uGround, uSky, 0.75) * 0.85 + uSunColour * max(uSun.y, 0.0) * 0.6 * lit / max(uSun.y, 0.08) * 0.55);
+        if (pool > .001) {
+          vec3 ray = reflect((vW-uEye)/max(.001,d),normalize(vec3(grains*.06,1.,grains*.04)));
+          float grazing = 1.-clamp(ray.y,0.,1.);
+          col = mix(col,mix(uSky,uFarAir,grazing),pool*(.07+.57*pow(grazing,4.)));
+          col += uSunColour * lit * pool * pow(max(dot(ray,uSun),0.),94.);
+        }
         gl_FragColor = vec4(inAir(col, vW, d), a * 0.92);
       }`,
   });

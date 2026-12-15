@@ -92,17 +92,23 @@ void main() {
     lo = 0.0; float t = clamp(y / 0.95, 0.0, 1.0);
     hw = sqrt(max(0.0, 1.0 - pow(1.6 * t - 0.6, 2.0))); cy = 0.45;
   }
+  // Lean the upper crown relative to the planted trunk. Break the outline
+  // into lobes at two scales, retaining the species' underlying shape.
+  x -= (s-.5)*.14*y + .018*sin(y*9.+s*21.)*y;
   float r = abs(x) / 0.5;
   /* no two crowns alike: lobes along the height, clumps of leaves that fray the outline, gaps where the sky shows through */
   hw *= 0.8 + 0.34 * n2(vec2(y * 5.0 + s * 13.0, s * 7.0 + (x > 0.0 ? 3.0 : 0.0)));
   vec2 q = vec2(x * 7.0, y * (k < 0.5 ? 14.0 : 9.0)) + s * 31.0;
   float clump = n2(q) * 0.5 + n2(q * 2.3) * 0.3 + n2(q * 5.1) * 0.2;
-  float edge = hw * (0.6 + 0.55 * clump);
-  float crown = y > lo - 0.02 ? 1.0 - smoothstep(edge - 0.05, edge + 0.02, r) : 0.0;
-  if (k > 1.5 && k < 4.5 && r < hw * 0.8 && n2(q * 1.6 + 7.0) < 0.22) crown *= 0.0;
+  float detail = 1.-smoothstep(.15,.89,length(fwidth(q)));
+  float tuft = mix(.5,n2(q*6.7 + clump*3.1),detail);
+  float edge = hw * (.37 + .78*clump + .16*tuft);
+  float crown = y > lo - .02 ? 1.-smoothstep(edge-.062,edge+.042,r) : 0.;
+  if (k > 1.5 && k < 4.5 && r < hw*.8)
+    crown *= smoothstep(.08,.23,n2(q*1.6+7.) + .26*(tuft-.4));
   /* the trunk */
-  float tw = k < 4.5 ? (k < 1.5 ? 0.05 : 0.045) : 0.0;
-  float trunk = (1.0 - smoothstep(tw * 0.7, tw, abs(x))) * step(y, k < 0.5 ? 0.25 : cy);
+  float tw = (k < 1.5 ? .043 : .036) * (1.-.74*y);
+  float trunk = k < 4.5 ? (1.-smoothstep(tw*.65,tw,abs(x)))*step(y,k < .5 ? .25 : cy) : 0.;
   float a = max(crown, trunk);
   if (a < 0.4) discard;
   /* the crown's own shape for its light: a sphere-ish normal from the quad */
@@ -113,7 +119,8 @@ void main() {
             : k < 3.5 ? vec3(0.29, 0.37, 0.17) : k < 4.5 ? vec3(0.22, 0.30, 0.14) : vec3(0.26, 0.33, 0.17);
   /* early September: some birches and aspens turning */
   if (k > 1.5 && k < 3.5) leaf = mix(leaf, vec3(0.62, 0.55, 0.20), step(0.78, h1(vec2(s, 3.0))) * (0.5 + 0.5 * n2(q * 0.7)));
-  leaf *= 0.5 + 0.75 * clump * clump;
+  leaf *= (.7+.91*clump*clump)*(.79+.42*tuft);
+  n = normalize(n + vRight*(tuft-.5)*.61 + vUp*(clump-.4)*.74);
   vec3 bark = k > 1.5 && k < 2.5 ? mix(vec3(0.86, 0.85, 0.80), vec3(0.12, 0.11, 0.10), step(0.72, n2(vec2(x * 40.0, y * 70.0 + s * 9.0))))
             : k > 0.5 && k < 1.5 ? mix(vec3(0.33, 0.24, 0.17), vec3(0.62, 0.38, 0.22), smoothstep(0.3, 0.55, y)) : vec3(0.27, 0.24, 0.21);
   vec3 base = crown > 0.5 ? leaf : bark;
@@ -121,9 +128,11 @@ void main() {
   float sun = max(dot(n, uSun), 0.0);
   /* the low sun through the crown's edge, when the eye looks towards it */
   float through = pow(max(dot(-vTo, uSun), 0.0), 4.0) * (1.0 - clump) * crown * 0.8;
-  float inner = mix(0.55, 1.0, smoothstep(0.0, 0.9, r)) ;
+  float inner = mix(.77, 1., smoothstep(.08, .85, r));
   vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
-  vec3 col = base * (amb * 0.9 * inner + uSunColour * (sun * 0.85 + through) * lit);
+  float fringe = smoothstep(.26,.85,r+.45*clump) * crown;
+  vec3 col = base * (amb * inner + uSunColour * (sun*.89 + through) * lit);
+  col += leaf * uSunColour * fringe * (.18+.43*max(0.,dot(vRight*nx,uSun))) * lit;
   col = inAir(col, vW, length(vW - uEye));
   gl_FragColor = vec4(col, smoothstep(0.4, 0.7, a));
 }`;
@@ -202,6 +211,8 @@ export class Trees {
     }
     const n = out.length / 4;
     if (this.attr.array.length < out.length) {
+      // Retire the old GPU buffer and instance limit before replacing the attribute.
+      this.geometry.dispose();
       this.attr = new THREE.InstancedBufferAttribute(new Float32Array(Math.ceil(n * 1.3) * 4), 4);
       this.geometry.setAttribute('aTree', this.attr);
     }
@@ -250,10 +261,10 @@ void main() {
   float ang = h1(cellW * 2.1 + b) * 6.2831;
   vec2 dir = vec2(cos(ang), sin(ang));
   vec3 p = position;                                   /* x across the blade, y up 0..1 */
-  float hb = h * (0.6 + 0.8 * h1(at));
+  float hb = h * (.48 + 1.03 * h1(at));
   float wide = (stiff > 0.8 ? 0.0035 : 0.009) * (1.0 - p.y * 0.85) * (1.0 + 0.004 * dist);
   float sway = (sin(uTime * 1.6 + dot(at, vec2(0.21, 0.13))) * 0.6 + n2(at * 0.15 + uTime * 0.3) * 0.8 - 0.4) * (1.0 - stiff * 0.85);
-  vec3 off = vec3(dir.x, 0.0, dir.y) * p.y * p.y * hb * (stiff > 0.8 ? 0.08 : 0.3);
+  vec3 off = vec3(dir.x, 0.0, dir.y) * p.y * p.y * hb * mix(.11, .58, h1(at + 2.3));
   off.x += sway * p.y * p.y * hb * 0.3;
   vec3 w = vec3(at.x, ground(at), at.y) + vec3(-dir.y * p.x * wide, p.y * hb, dir.x * p.x * wide) + off;
   vW = w; vC = c * (0.72 + 0.5 * h1(cellW + b)); vT = p.y;

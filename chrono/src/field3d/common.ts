@@ -1,5 +1,6 @@
 /* field3d/common.ts — what the drill ground and the battlefield share: the sun of the hour, the sky, the colours of the plates. */
 import * as THREE from 'three';
+import { NOISE_GLSL, SUN_GLSL } from './shared/finish';
 import { D2R } from '../core/math';
 import { sunDirection } from '../core/sun';
 import type { UniformDrawing } from '../types/chronoglobe';
@@ -89,6 +90,13 @@ export function airOf(sun: THREE.Vector3, w: Weather = { smoke: 0, haze: 0, rain
   const sunColour = ramp(elev, SUN_KEYS).multiplyScalar(lit);
   const sky = ramp(elev, SKY_KEYS), bounce = ramp(elev, BOUNCE_KEYS), top = ramp(elev, TOP_KEYS);
   const horizon = ramp(elev, HOR_KEYS), anti = ramp(elev, ANTI_KEYS);
+  // Skylight scattered out of the direct beam reaches the shadow side.
+  // The distinction is strongest near sunrise, when the sun is amber.
+  const clear = (1 - Math.min(1, w.rain)) * (1 - .68 * w.smoke);
+  sky.multiply(rgb(.96, 1.01, 1.09)).multiplyScalar(1 + .11 * lit * (1 - day));
+  bounce.lerp(sky, .12 * clear);
+  top.multiply(rgb(.82, .95, 1.06));
+  sunColour.multiplyScalar(1 + .075 * clear);
   /* the smoke of the day: the sun through it goes red and dim, the sky brown-grey; the rain: an overcast, grey and soft */
   const smoke = Math.min(1, w.smoke * 0.9 + w.haze * 0.35), rain = Math.min(1, w.rain);
   sunColour.multiply(rgb(1, 1 - 0.38 * smoke, 1 - 0.62 * smoke)).multiplyScalar((1 - 0.5 * smoke) * Math.max(0.06, 1 - 1.7 * rain));
@@ -118,6 +126,26 @@ export function skyDome(): { mesh: THREE.Mesh; u: Record<string, THREE.IUniform>
     /* uVeil: how far the eye stands inside the morning fog — the sky goes to the fog's own white, most at the horizon, and the
        sun's disc dims to a pale glow through it */
     fragmentShader: `varying vec3 vD; uniform vec3 uSun; uniform vec3 uTop; uniform vec3 uHor; uniform vec3 uAnti; uniform vec3 uGlow; uniform float uVeil; uniform vec3 uVeilColour;
+      ${SUN_GLSL}
+      ${NOISE_GLSL}
+      // Project the view ray on a high deck. A second displaced sample
+      // distinguishes the sunlit rim from the cooler underside.
+      vec3 highClouds(vec3 sky, vec3 ray, vec3 horizon, float facing) {
+        float coverage = smoothstep(.012,.15,ray.y) * (1.-.8*uVeil);
+        if (coverage < .003) return sky;
+        vec2 st = ray.xz / (ray.y + .16) * vec2(2.28,2.45);
+        st += .37 * vec2(surfNoise(st.yx*1.7),surfNoise(st*2.3));
+        float broad = surfNoise(st);
+        vec2 curl = vec2(st.x*.86-st.y*.51, st.x*.51+st.y*.86)*2.4;
+        float wisps = surfNoise(curl+broad)*.245 + surfNoise(st*7.+broad)*.14;
+        float mass = broad*.615+wisps;
+        float under = smoothstep(.49,.82,mass);
+        float sunward = surfNoise(st + .19*uSun.xz);
+        float crest = clamp(.52+1.8*(broad-sunward)-.46*under,0.,1.);
+        vec3 shade = mix(sky,horizon*.85,.62);
+        vec3 cloud = shade + uGlow*(.21+.32*facing)*crest;
+        return mix(sky, cloud, coverage*.89*smoothstep(.41,.69,mass));
+      }
       uniform vec4 uFireDir; uniform vec3 uFireSky;
       void main(){ vec3 d = normalize(vD); float up = max(d.y, 0.0), k = pow(up, 0.55);
         vec2 dh = normalize(d.xz + vec2(1e-5)), sh = normalize(uSun.xz + vec2(1e-5));
@@ -126,8 +154,10 @@ export function skyDome(): { mesh: THREE.Mesh; u: Record<string, THREE.IUniform>
         vec3 hor = mix(uAnti, uHor, mix(0.55 + 0.25 * side, side * side * (3.0 - 2.0 * side), low));
         vec3 c = mix(hor, uTop, pow(up, mix(0.42, 0.32, low * (1.0 - side))));
         float g = max(dot(d, uSun), 0.0);
+        c = highClouds(c, d, hor, g*g);
         c = mix(c, uVeilColour, uVeil * (1.0 - 0.55 * k));
-        c += uGlow * (pow(g, 10.0) * 0.32 * (1.0 + uVeil) + pow(g, 3.0) * 0.16 * low * (1.0 - up) + pow(g, 1400.0) * 1.4 * (1.0 - 0.85 * uVeil));
+        c += sunlitHaze(d, uSun, uGlow, uSun.y) * (1.0 - 0.7 * uVeil);
+        c += uGlow * (pow(g, 10.0) * 0.20 * (1.0 + uVeil) + pow(g, 3.0) * 0.16 * low * (1.0 - up) + pow(g, 1400.0) * 1.4 * (1.0 - 0.85 * uVeil));
         if (uFireDir.w > 0.0) { float t = dot(dh, normalize(uFireDir.xz + vec2(1e-5))) * 0.5 + 0.5; c += uFireSky * uFireDir.w * pow(t, 4.0) * exp(-up * 5.0); }
         gl_FragColor = vec4(c, 1.0); }`,
     side: THREE.BackSide, depthWrite: false,
@@ -152,6 +182,7 @@ export function skyDome(): { mesh: THREE.Mesh; u: Record<string, THREE.IUniform>
    change too: it is the lowest ground near each end), and the optical depth of such layers has a closed form — no marching, no
    texture read beyond one for the floor. */
 export const AIR_GLSL = /* glsl */ `
+${SUN_GLSL}
 uniform sampler2D uPool; uniform vec4 uPoolGrid;
 uniform vec4 uMist;        // x density inside the fog (1/m), y its depth above the floor (m), z strength 0..1, w the floor under the eye
 uniform vec4 uHaze;        // x density at the base (1/m), y scale height (m), z strength 0..1, w the base height
@@ -159,19 +190,24 @@ uniform vec3 uMistColour; uniform vec3 uHazeColour; uniform vec3 uMistGlow; unif
 uniform vec3 uFarAir;      // the far air away from the sun: colder and lighter than uFog, the air on the sun's side
 uniform vec4 uFire;        // a town on fire: xy its glow's centre (x, z), z the glow's radius (m), w how strong (0: no fire)
 uniform vec3 uFireAir;     // the colour the fire gives the smoke and the haze over it
-uniform sampler2D uSunShadow; uniform mat4 uSunShadowMat;
-uniform vec4 uSunShadowK;  // x how dark a full shadow is (0: no map), y the depth bias, z a texel (uv), w unused
+uniform highp sampler2DShadow uSunShadow; uniform mat4 uSunShadowMat;
+uniform vec4 uSunShadowK;  // x how dark a full shadow is (0: no map), y the depth bias, z a texel (uv), w penumbra scale
 /* the share of the sun's direct light that reaches a point past what casts (field3d/sunshadow.ts): 1 in the sun, 1 − x in a
    building's or a tree's shadow; five taps, soft towards the edge of the mapped square */
+float shadeAt(vec2 uv, float z) {
+  return 1. - texture(uSunShadow, vec3(uv,z));
+}
 float sunShadow(vec3 p) {
   if (uSunShadowK.x <= 0.0) return 1.0;
   vec4 q = uSunShadowMat * vec4(p, 1.0);
   vec3 s = q.xyz / q.w * 0.5 + 0.5;
   if (s.x <= 0.0 || s.y <= 0.0 || s.x >= 1.0 || s.y >= 1.0 || s.z >= 1.0) return 1.0;
-  float z = s.z - uSunShadowK.y, t = uSunShadowK.z * 1.5, o = 0.0;
-  o += step(texture(uSunShadow, s.xy).r, z);
-  o += step(texture(uSunShadow, s.xy + vec2(t, 0.0)).r, z); o += step(texture(uSunShadow, s.xy - vec2(t, 0.0)).r, z);
-  o += step(texture(uSunShadow, s.xy + vec2(0.0, t)).r, z); o += step(texture(uSunShadow, s.xy - vec2(0.0, t)).r, z);
+  float z = s.z - uSunShadowK.y;
+  // Each comparison sample filters the four surrounding depths. Rotate the
+  // footprint away from texel axes to soften diagonal edges at low sun.
+  vec2 v = uSunShadowK.z * uSunShadowK.w * vec2(.94,.47), w = vec2(-v.y,v.x);
+  float o = shadeAt(s.xy,z) + shadeAt(s.xy + v,z) + shadeAt(s.xy - v,z)
+          + shadeAt(s.xy + w,z) + shadeAt(s.xy - w,z);
   float edge = 1.0 - smoothstep(0.4, 0.49, max(abs(s.x - 0.5), abs(s.y - 0.5)));
   return 1.0 - uSunShadowK.x * (o / 5.0) * edge;
 }
@@ -202,23 +238,40 @@ vec3 fireAir(vec3 p, float d) {
   float r = length(a + ab * t - uFire.xy) / uFire.z, rp = length(p.xz - uFire.xy) / uFire.z;
   return uFireAir * uFire.w * (exp(-r * r * 2.0) * (1.0 - exp(-d / 900.0)) * 0.16 + exp(-rp * rp * 3.0) * 0.045);
 }
+// Warm light on backlit edges, cooler broad sky light on the opposite
+// edge. Use the existing atmospheric light colours, attenuated at night.
+vec3 edgeLight(vec3 n, vec3 p) {
+  vec3 v = normalize(uEye-p);
+  float edge = 1.-clamp(dot(v,n),0.,1.);
+  float back = max(0.,-dot(v,uSunAir));
+  float wrap = clamp(.3 + dot(n,uSunAir),0.,1.);
+  return edge*edge*edge*(uMistGlow*(.18+.82*back)*wrap
+      + uFarAir * (.035+.055*max(n.y,0.)));
+}
 vec3 inAir(vec3 col, vec3 p, float d) {
   vec3 v = (p - uEye) / max(d, 1e-3);
   /* the distance's own air (aerial perspective): towards the sun it takes the warm horizon, away from it the cold, lighter far
      air — the far planes go cool and pale, the near keep their colour */
   float x = uFogDensity * d, side = dot(normalize(v.xz + vec2(1e-5)), normalize(uSunAir.xz + vec2(1e-5))) * 0.5 + 0.5;
-  col = mix(col, mix(uFarAir, uFog, side * side), clamp(1.0 - exp(-(0.18 * x + 0.8 * x * x)), 0.0, 1.0));
+  // FogExp2 with a thin, forward-scattering aerosol component close to
+  // street level. Converge on the dome colour before geometry cuts off.
+  float forward = max(0., dot(v,uSunAir));
+  vec3 sky = mix(uFarAir, uFog, side * side);
+  sky += uMistGlow * (.14*forward*forward*forward);
+  float haze = x * (.32 + .36 * forward);
+  col = mix(col, sky, 1. - exp(-x*x - haze));
   if (uFire.w > 0.0) col += fireAir(p, d);
   if (uMist.z + uHaze.z <= 0.0) return col;
   float hp = p.y + uCurveAir * dot(p.xz, p.xz), he = uEye.y + uCurveAir * dot(uEye.xz, uEye.xz);
-  float glow = pow(max(dot(v, uSunAir), 0.0), 6.0);
+  vec3 glow = uMistGlow * pow(max(dot(v, uSunAir), 0.0), 6.0) * 0.82
+            + sunlitHaze(v, uSunAir, uMistGlow, uSunAir.y);
   if (uHaze.z > 0.0) {
     float t = uHaze.z * airExp(uHaze.x, uHaze.y, he - uHaze.w, hp - uHaze.w, d);
-    col = mix(col, uHazeColour + uMistGlow * glow * 0.5, 1.0 - exp(-t));
+    col = mix(col, uHazeColour + glow * 0.5, 1.0 - exp(-t));
   }
   if (uMist.z > 0.0) {
     float t = uMist.z * airFog(uMist.x, uMist.y, he - uMist.w, hp - airFloor(p.xz), d);
-    col = mix(col, uMistColour + uMistGlow * glow, 1.0 - exp(-t));
+    col = mix(col, uMistColour + glow, 1.0 - exp(-t));
   }
   return col;
 }`;
@@ -233,6 +286,6 @@ export function airUniforms(): Record<string, THREE.IUniform> {
     uMistColour: { value: new THREE.Color(0.8, 0.82, 0.84) }, uHazeColour: { value: new THREE.Color(0.6, 0.58, 0.55) },
     uMistGlow: { value: new THREE.Color(0, 0, 0) }, uSunAir: { value: new THREE.Vector3(0, 1, 0) }, uCurveAir: { value: 0 },
     uFarAir: { value: new THREE.Color(0.74, 0.8, 0.87) }, uFire: { value: new THREE.Vector4(0, 0, 1000, 0) }, uFireAir: { value: new THREE.Color(1.0, 0.42, 0.14) },
-    uSunShadow: { value: none }, uSunShadowMat: { value: new THREE.Matrix4() }, uSunShadowK: { value: new THREE.Vector4(0, 0, 0, 0) },
+    uSunShadow: { value: null }, uSunShadowMat: { value: new THREE.Matrix4() }, uSunShadowK: { value: new THREE.Vector4(0, 0, 0, 0) },
   };
 }

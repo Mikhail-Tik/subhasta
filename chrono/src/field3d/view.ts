@@ -1,3 +1,7 @@
+import { dressFigures } from './shared/finish';
+import { P as clothing } from './geometry';
+import { VisibleFaces } from './visibleFaces';
+import { FrameGate, softwareRenderer } from './shared/frameGate';
 /* field3d/view.ts — the battlefield at 1:1: the real relief, the sun of the hour, the units where the sources put them.
 
    It opens from the plan, under the same panel and the same hours: the bar that moves the plan's units moves these, by the
@@ -32,7 +36,8 @@ import { Director } from './director';
 import { Cover } from './cover';
 import { Ground, groundBytes, type GroundManifest, ShadowMap, type Stream, TERRAIN_FS, TERRAIN_VS } from './ground';
 import { Narrator, type Voice } from './narrator';
-import { Post, type Quality } from './post';
+import { Post } from './post';
+import { preference, remember, Resolution, tiers, type Quality } from './shared/quality';
 import { Rain } from './rain';
 import { Smoke } from './smoke';
 import { Fire } from './fire';
@@ -59,7 +64,9 @@ export interface FieldViewOptions {
   /** where the page's relief files are */
   textures: string;
   minutes: number;
-  /** told when the view's own clock (played in real time) reaches a new minute, so the page's bar can follow */
+  /** After the GPU finishes all passes on the shared canvas. */
+  onFrame?: (calls: number) => void;
+  arrival?: import('../data/eras').GroundRoute['view'];
   onMinute?: (m: number) => void;
   /** where the narrator's recordings are (tools/narrate.py writes them), when the page has them */
   audio?: string;
@@ -116,7 +123,9 @@ export class FieldView {
   private readonly inspectBox = document.createElement('aside');
   private readonly readout = document.createElement('p');
   private readonly scene = new THREE.Scene();
-  private readonly camera = new THREE.PerspectiveCamera(45, 1, 0.3, 70000);
+  private readonly fog = new THREE.FogExp2(0xadb8ca);
+  private seaLevelDensity = 0;
+  protected readonly camera = new THREE.PerspectiveCamera(45, 1, 0.3, 70000);
   private ground: Ground | null = null;
   private shadow: ShadowMap | null = null;
   private crowd: Crowd | null = null;
@@ -151,7 +160,22 @@ export class FieldView {
   private terrainMat: THREE.ShaderMaterial | null = null;
   private trailMesh: THREE.Mesh | null = null;
   private readonly owned: { dispose(): void }[] = [];
-  private raf = 0;
+  private readonly gate: FrameGate;
+  private compact = false;
+  private drawn = false;
+  switching = false;
+  private readonly software: boolean;
+  private readonly cull: VisibleFaces[] = [];
+  readonly projection = { camera: this.camera, relief: null as Ground | null };
+  private resolution!: Resolution;
+  private readonly lifetime = new AbortController();
+  private ready = false;
+  protected reading = false;
+  private markup = '';
+  private readonly labelPoint = new THREE.Vector3();
+  private readonly sightLine = new THREE.Vector3();
+  private readonly minuteAt = (t: number) => this.film ? this.film.cut.minuteAt(t) : t / 60;
+  private wind: [number, number] = [0, 0];
   private dead = false;
   private last = performance.now();
   private minutes: number;
@@ -224,7 +248,11 @@ export class FieldView {
   private lastRate = 1;
 
   constructor(o: FieldViewOptions) {
+    const gl = o.renderer.getContext() as WebGL2RenderingContext;
+    this.software = softwareRenderer(gl);
+    this.gate = new FrameGate(gl, o.onFrame);
     this.o = o;
+    this.scene.fog = this.fog;
     this.minutes = o.minutes;
     this.sec = o.minutes * 60;
     /* a ground whose manifest says it has no recorded voice asks for none (no request for a file that is not there) */
@@ -256,26 +284,28 @@ export class FieldView {
     this.buildLive();
     (o.strip ?? this.card).append(this.live);
     this.scene.add(this.sky.mesh, this.rain.mesh);
-    this.owned.push(this.rain);
+    this.owned.push(this.rain, this.post);
     this.listen();
   }
 
   /** Reads the files, builds the land, and starts drawing. */
   async load(): Promise<void> {
     const base = this.o.textures, f = this.o.ground.files;
+    const options = { signal: this.lifetime.signal };
     /* the plan of the time tied to this ground, when tools/plans_1812.py made one (named after the ground's file) */
     const planFile = f.ground.replace(/-ground\.(json|png)$/, '-plan1812.json');
     /* the land beyond the square, to the horizon (tools/horizon.py, field3d/horizon.ts); a grid in a PNG is read as bytes (gridfile.ts) */
     const farFile = f.ground.replace(/-ground\.(json|png)$/, '-far.$1');
     const body = (r: Response, file: string): Promise<unknown> => (file.endsWith('.png') ? r.arrayBuffer() : r.json());
-    const farRaw = farFile !== f.ground ? fetch(base + farFile).then((r) => (r.ok ? body(r, farFile) : null)).catch(() => null) : Promise.resolve(null);
+    const farRaw = farFile !== f.ground ? fetch(base + farFile, options).then((r) => (r.ok ? body(r, farFile) : null)).catch(() => null) : Promise.resolve(null);
     const [raw, s, planRaw] = await Promise.all([
-      fetch(base + f.ground).then((r) => { if (!r.ok) throw new Error(f.ground); return body(r, f.ground); }),
-      fetch(base + f.streams).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-      planFile !== f.ground ? fetch(base + planFile).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null),
+      fetch(base + f.ground, options).then((r) => { if (!r.ok) throw new Error(f.ground); return body(r, f.ground); }),
+      fetch(base + f.streams, options).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      planFile !== f.ground ? fetch(base + planFile, options).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null),
     ]);
     if (this.dead) return;
-    const { heights, marks } = await groundBytes(raw);
+    const [{ heights, marks }, far] = await Promise.all([groundBytes(raw), farRaw.then(readFar)]);
+    if (this.dead) return;
     const g = new Ground(this.o.ground, heights, marks);
     this.ground = g;
     this.owned.push(g);
@@ -284,6 +314,7 @@ export class FieldView {
 
     /* the figures' engine, standing on these heights, in these shadows */
     const crowd = new Crowd(g.heightTex, g.grid, 1024, 16);
+    dressFigures(crowd.group, clothing);
     crowd.terrain(this.shadow.target.texture, g.curve);
     crowd.palette(0, { ...MATERIAL });
     this.crowd = crowd;
@@ -313,6 +344,8 @@ export class FieldView {
     /* both moments of one ground (Paris: 1789 and 1814) read one file: what stood only for a while is kept if it stood on the battle's day */
     const plan: PlanLayer | null = planRaw ? readPlan(planRaw, g, this.o.battle.date.start) : null;
     this.plan = plan;
+    const drift = plan?.blazes.find(q => q.drift[0] || q.drift[1])?.drift;
+    if (drift) this.wind = [drift[0], drift[1]];
     if (plan?.blazes.length) { this.blaze = new Blaze(g, plan.blazes); this.scene.add(this.blaze.mesh); this.owned.push(this.blaze); }
     /* villages: where the plan puts them, else where the cartridge does */
     const villagePts = [
@@ -372,10 +405,11 @@ export class FieldView {
       ...airOfCrowd(u),
       uShadeMap: { value: this.shadow.target.texture }, uCover: { value: g.coverTex }, uGrid: { value: g.grid }, uYRef: { value: g.yRef }, uCurveK: { value: g.curve },
       uLand: { value: cover.tex }, uTreeR: { value: 1100 },
-      uCity: { value: CITY_NONE }, uCityRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uCityOn: { value: 0 }, uCityFade: { value: 0 }, uYard: { value: CITY_NONE }, uYardOn: { value: 0 }, uCut: { value: CITY_NONE }, uCutRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uCutOn: { value: 0 },
+      uCity: { value: null }, uCityRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uCityOn: { value: 0 }, uCityFade: { value: 0 }, uYard: { value: null }, uYardOn: { value: 0 }, uCut: { value: null }, uCutRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uCutOn: { value: 0 },
       uShowCover: { value: 0 }, uContours: { value: 0 }, uRing: { value: new THREE.Vector4(0, 0, 0, 0) }, uRingColour: { value: new THREE.Color('#7a2418') }, uSide: { value: 0 },
       /* the marked water: a river of the time is drawn as water; a modern reservoir (the manifest says «водохранилище») stays hatched */
       uRiver: { value: this.o.ground.method.some((t) => /водохранил/i.test(t)) ? 0 : 1 },
+      uRainFilm: { value: 0 },
       uSkyTop: this.sky.u.uTop!, uSkyHor: this.sky.u.uHor!, uSkyAnti: this.sky.u.uAnti!, uWaterTime: u.uTime!,
       uContact: { value: u.uPool!.value }, uContactRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uContactK: { value: 0 },
     };
@@ -383,12 +417,11 @@ export class FieldView {
     const sideMat = new THREE.ShaderMaterial({ uniforms: { ...terrainUniforms, uSide: { value: 1 } }, vertexShader: TERRAIN_VS, fragmentShader: TERRAIN_FS, side: THREE.DoubleSide });
     const land = new THREE.Mesh(g.surface(), this.terrainMat);
     /* the land to the horizon round the square; where there is none, the square's cut sides, as on a museum's relief model */
-    const far = await readFar(await farRaw);
-    if (this.dead) return;
     if (far) {
       const hz = new Horizon(g, far, terrainUniforms);
       this.scene.add(land, hz.mesh);
       this.owned.push(land.geometry, this.terrainMat, sideMat, hz);
+      if (this.software) this.cull.push(new VisibleFaces(hz.mesh.geometry, 64));
       const q = document.createElement('p'); q.textContent = far.note; this.card.querySelector('.cg-g-how')?.append(q);
     } else {
       const sides = new THREE.Mesh(g.sides(40), sideMat);
@@ -408,9 +441,8 @@ export class FieldView {
     this.persons = new Persons({ battle: this.o.battle, ix: this.o.ix, heightAt: (x, z) => g.heightAt(x, z), toLocal: (la, ln) => g.toLocal(la, ln), facing: (x, z, side) => this.facing(x, z, side), shared: lightShared });
     this.scene.add(this.persons.group);
     this.owned.push(this.persons);
-    let q: Quality = 'auto';
-    try { const v = localStorage.getItem('cg-ground-quality'); if (v === 'high' || v === 'mid' || v === 'low') q = v; } catch { /* no storage */ }
-    this.setQuality(q);
+    this.setQuality(preference());
+    if (this.compact) this.cull.push(new VisibleFaces(land.geometry, 64, g));
     {
       /* the villages the plan draws: the church where it marks one; the houses in two rows along the road (their number a scheme) */
       const roadsNear = (x: number, z: number): number | undefined => {
@@ -453,18 +485,24 @@ export class FieldView {
       this.owned.push(wg, wm);
       /* a town one walks in: its houses along the plan's quarters, its paving, its river (field3d/city.ts) */
       if (this.plan?.city) {
-        const city = new City(g, this.plan.city, this.plan.masonry, wm, lightShared, this.plan.blazes);
+        /* On slower renderers use the outlying houses’ distant facades everywhere.
+           City.near3d still builds the close-up windows and shutters at street level. */
+        const layout = this.compact ? { ...this.plan.city, nearRadius: 0 } : this.plan.city;
+        const focus = this.o.arrival && this.o.battle.features.find(f => f.id === this.o.arrival!.landmark)?.point;
+        const city = new City(g, layout, this.plan.masonry, wm, lightShared, this.plan.blazes, this.compact,
+          focus ? g.toLocal(focus.lat, focus.lng) : undefined);
         this.city = city;
         this.scene.add(city.group);
         /* the houses cast (the river does not) */
         const houses = city.group.children[0];
         if (houses) houses.layers.enable(CASTS);
+        if (this.compact && houses instanceof THREE.Mesh) this.cull.push(new VisibleFaces(houses.geometry));
         /* no grass through the cobbles: the town's ground is its paving and its trodden yards */
         this.grass?.setShare(0);
         this.owned.push(city);
         /* the streets' life: a file beside the page when the ground's manifest names one, read when the town is up (none — the
            streets stay as they are, and nothing is asked for) */
-        if (f.life) void fetch(this.o.textures + f.life).then((r) => (r.ok ? r.json() : null)).then((raw: unknown) => {
+        if (f.life) void fetch(this.o.textures + f.life, options).then((r) => (r.ok ? r.json() : null)).then((raw: unknown) => {
           if (!raw || this.dead || !this.plan?.city) return;
           const life = new Life(g, this.plan.city, raw as LifeFile, lightShared, this.o.battle.date.start, city.chimneys, (x, z) => city.solidAt(x, z), city.manors);
           this.life = life; this.scene.add(life.group); this.owned.push(life);
@@ -493,15 +531,15 @@ export class FieldView {
         }
       }
       if (this.plan?.roads.length) {
-        const rg = buildRoads(g, this.plan.roads.map((r) => ({ pts: r.pts, width: r.id.startsWith('new') ? 12 : 8 }))), rm = roadMaterial(lightShared);
+        const rg = buildRoads(g, this.plan.roads.map((r) => ({ pts: r.pts, width: r.id.startsWith('new') ? 12 : 8 }))), rm = roadMaterial({ ...lightShared, uRainFilm: terrainUniforms.uRainFilm });
         const roads = new THREE.Mesh(rg, rm);
         roads.renderOrder = 1;
         this.scene.add(roads);
         this.owned.push(rg, rm);
       }
     }
-    this.owned.push(this.trees, this.grass, this.post);
-    {
+    this.owned.push(this.trees, this.grass);
+    if (!this.compact) {
       /* the contact shadow round what stands on the land: the works, the landmarks and the town's houses, blurred once */
       const parts: ArrayLike<number>[] = [];
       for (const geo of [this.worksGeo, this.heroGeo, (this.city?.group.children[0] as THREE.Mesh | undefined)?.geometry ?? null]) {
@@ -551,8 +589,20 @@ export class FieldView {
     this.fillViews();
     this.preset(0, true);
     this.openLesson();
+    // Arrive over a documented feature. A pedestrian rig placed at the
+    // centre of a palace can otherwise open against the inside of a wall.
+    const view = this.o.arrival;
+    const point = view && this.o.battle.features.find(f => f.id === view.landmark)?.point;
+    if (view && point) {
+      const at = g.toLocal(point.lat, point.lng);
+      Object.assign(this.rig, { mode: 'orbit', tx: at.x, tz: at.z, dist: view.distance, pitch: view.pitch, bearing: view.bearing });
+      this.o.onPerspective?.('');
+      this.steer(10);
+    }
     this.layer.classList.add('cg-g-ready');
-    this.raf = requestAnimationFrame(this.frame);
+    this.projection.relief = g;
+    this.ready = true;
+    this.last = 0;
   }
 
   /** The hour on the battle's clock: the sun, the units, their roads. */
@@ -570,8 +620,18 @@ export class FieldView {
     this.airNow = airAt(b, m);
     this.fireNow = fireGlow(this.plan?.blazes ?? [], m);
     const air = airOf(this.sunNow, { smoke: this.airNow.smoke, haze: this.airNow.haze, rain: this.airNow.rain, fire: this.fireNow.k });
+    if (this.terrainMat) this.terrainMat.uniforms.uRainFilm!.value = Math.min(1, Math.max(0, this.airNow.rain));
     this.lightNow = air;
-    crowd.light(this.sunNow, air.sky, air.bounce, air.fog, 0.00011);
+    // Distances are metres. The shorter urban sightlines need more separation
+    // than the kilometres of open land. Recorded valley fog remains a separate layer.
+    const winter = b.id === 'senate-1825';
+    const density = winter ? .00074 : b.id === 'moscow' || b.id === 'smolensk' ? .00055
+      : b.id === 'petersburg' ? .0004 : b.id === 'austerlitz' ? .00029 : .00023;
+    this.seaLevelDensity = density * (1 + 1.35 * this.airNow.rain + .76 * this.airNow.smoke + .44 * this.airNow.haze);
+    // A snow field returns a much cooler, brighter fill to the underside of forms.
+    if (winter) air.bounce.lerp(air.sky, .68);
+    this.fog.color.copy(air.fog);
+    crowd.light(this.sunNow, air.sky, air.bounce, this.fog.color, this.seaLevelDensity);
     (crowd.uniforms.uSunColour!.value as THREE.Color).copy(air.sunColour);
     (crowd.uniforms.uFarAir!.value as THREE.Color).copy(air.far);
     (crowd.uniforms.uFire!.value as THREE.Vector4).set(this.fireNow.x, this.fireNow.z, this.fireNow.r, this.fireNow.k * (0.3 + 0.7 * air.night));
@@ -589,7 +649,7 @@ export class FieldView {
     this.drawAir();
     /* the roads the units came by (dashed) and where they are going (an arrow), laid on the ground — as of the minute, so the
        lines are the same whether the clock jumped to it or played into it */
-    this.units = unitsAt(b, Math.floor(this.sec / 60)).sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
+    this.units = unitsAt(b, Math.floor(this.sec / 60)).sort(unitOrder);
     const lines: Line[] = [];
     for (const x of this.units) {
       const col = new THREE.Color(this.colourOf(x.u.side));
@@ -614,12 +674,14 @@ export class FieldView {
   }
 
   dispose(): void {
+    if (this.dead) return;
+    this.dead = true;
+    this.lifetime.abort();
     clearTimeout(this.tapTimer);
     this.film?.dispose();
     this.tactics?.dispose();
     this.o.host.classList.remove('cg-clean');
-    this.dead = true;
-    cancelAnimationFrame(this.raf);
+    this.gate.dispose();
     this.o.renderer.info.autoReset = true;
     this.narrator?.dispose();
     if (!this.o.lesson) this.o.host.classList.remove('cg-lesson');
@@ -628,16 +690,31 @@ export class FieldView {
     for (const d of this.owned) d.dispose();
     this.sunShadow?.dispose();
     this.sky.dispose();
+    this.scene.clear();
+    this.owned.length = this.cull.length = 0;
+    this.o.renderer.renderLists.dispose();
     this.layer.remove();
     /* the controls lent to the page's strips go with the view; its sheets the page takes away itself */
     this.live.remove(); this.cleanButton.remove();
   }
 
   /* ───────── the frame ───────── */
-  private readonly frame = (now: number): void => {
-    if (this.dead) return;
-    this.raf = requestAnimationFrame(this.frame);
-    const dt = Math.min(0.1, (now - this.last) / 1000);
+  protected updateStreet(_dt: number): void {}
+  protected onReading(_on: boolean): void {}
+  protected invalidateShadow(): void { this.sunShadow?.invalidate(); }
+
+  /** Called exclusively by the page clock, after load and until dispose. */
+  frame(now: number, reading: boolean): void {
+    if (this.dead || !this.ready || this.switching) return;
+    if (reading !== this.reading) {
+      this.reading = reading;
+      this.last = 0;
+      if (reading) this.narrator?.update(this.sec / 60, 0);
+      this.onReading(reading);
+    }
+    if (reading || !this.gate.ready()) return;
+    const ms = this.last ? now - this.last : 0;
+    const dt = Math.min(0.1, ms / 1000);
     this.last = now;
     this.drill += dt;
     /* the battle's clock, played: a new minute moves the page's bar (which tells this view, see setMinutes) */
@@ -652,6 +729,10 @@ export class FieldView {
     r.info.autoReset = false; r.info.reset();
     const size = r.getSize(this.size);
     const w = Math.max(1, size.x), h = Math.max(1, size.y), inset = this.o.inset();
+    const ratio = this.resolution.ratio(w, h, window.devicePixelRatio);
+    if (r.getPixelRatio() !== ratio) r.setPixelRatio(ratio);
+    if (this.rate || this.film || this.keys.size || this.pointers.size) this.resolution.sample(ms);
+    this.post.scale = this.resolution.scale;
     /* the sheet and the strips cover part of the picture: its centre glides into the rest */
     if (this.clean) { this.insetNow.x = 0; this.insetNow.y = 0; }   /* «Только поле»: nothing covers it, and nothing glides */
     else {
@@ -677,7 +758,10 @@ export class FieldView {
         + haze.z * haze.x * Math.exp(-Math.max(-3, (flat - haze.w) / haze.y)) * 1500;
       this.sky.veil(1 - Math.exp(-inside), (mist.z >= haze.z ? crowd.uniforms.uMistColour!.value : crowd.uniforms.uHazeColour!.value) as THREE.Color);
     }
-    crowd.uniforms.uFogDensity!.value = 0.00012 * (1 + 2.2 * (this.airNow?.rain ?? 0)) * (1 - 0.7 * Math.min(1, Math.max(0, (above - 200) / 3500)));
+    // The aerial camera moves above the boundary layer. Share the depth
+    // falloff between Three materials and the custom directional air shader.
+    this.fog.density = .000065 + (this.seaLevelDensity - .000065) * Math.exp(-Math.max(0, above - 25) / 815);
+    crowd.uniforms.uFogDensity!.value = this.fog.density;
     {
       /* the town's fire on the low sky, in its direction from the eye; fainter from far off and by day */
       const f = this.fireNow, cp = this.camera.position, dx = f.x - cp.x, dz = f.z - cp.z, dd = Math.hypot(dx, dz) || 1;
@@ -685,40 +769,57 @@ export class FieldView {
       this.sky.fire(this.tmpV.set(dx / dd, 0, dz / dd), f.k * (0.15 + 0.85 * night) * (0.35 + 0.65 * Math.exp(-Math.max(0, dd - f.r) / 6000)));
     }
     crowd.set(this.batRow, this.battalion());
-    const smokeNow = this.army!.update(this.sec, this.camera.position);
+    // Sample the timeline once. Labels need the same poses, in rank order.
+    this.units = unitsAt(this.o.battle, this.sec / 60);
+    const smokeNow = this.army!.update(this.sec, this.camera.position, undefined, this.units);
     this.smoke!.update(this.sec, smokeNow);
     this.fire!.update(this.sec, this.army!.shots, h / (2 * Math.tan((this.camera.fov * D2R) / 2)));
     const anim = this.film ? this.film.cut.timeAt(this.sec / 60) : this.sec;
     this.blaze?.update(this.sec, h / (2 * Math.tan((this.camera.fov * D2R) / 2)), this.sunNow.y, anim);
     this.rain.update(this.camera.position, anim, this.airNow?.rain ?? 0, this.lightNow?.sky ?? this.tmpC);
+    if (this.city && this.drawn) {
+      const district = this.city.extend();
+      if (district) {
+        this.invalidateShadow();
+        district.layers.enable(CASTS);
+        if (this.compact) this.cull.push(new VisibleFaces(district.geometry));
+        const yard = this.terrainMat?.uniforms.uYard?.value as THREE.DataTexture | undefined;
+        if (yard) yard.needsUpdate = true;
+      }
+    }
     this.city?.setMinute(this.sec / 60);
-    this.city?.near3d(this.camera.position, this.film ? this.film.eyesAhead() : []);
+    this.city?.near3d(this.camera.position, this.film?.eyesAhead());
     if (this.life) {
-      const film = this.film, wind = (this.plan?.blazes.find((q) => q.drift[0] || q.drift[1])?.drift ?? [0, 0]) as [number, number];
-      this.life.update(this.sec / 60, anim, film ? (t: number) => film.cut.minuteAt(t) : (t: number) => t / 60, this.camera.position, this.lightNow?.night ?? 0,
-        h / (2 * Math.tan((this.camera.fov * D2R) / 2)), wind);
+      this.life.update(this.sec / 60, anim, this.minuteAt, this.camera.position, this.lightNow?.night ?? 0,
+        h / (2 * Math.tan((this.camera.fov * D2R) / 2)), this.wind);
       if (this.city) this.city.material.uniforms.uWinLit!.value = this.life.windows(this.sec / 60, this.lightNow?.night ?? 0);
     }
-    this.units = unitsAt(this.o.battle, this.sec / 60).sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
+    this.units.sort(unitOrder);
     crowd.update(this.camera, this.sec);
     this.trees!.update(this.camera.position);
     this.grass!.update(this.camera.position, above);
     this.shadow!.bake(r, this.sunNow);
     this.sky.mesh.position.copy(this.camera.position);
-    this.post.cost(dt * 1000);
+    if (this.cull.length) {
+      this.camera.updateMatrixWorld();
+      for (const mesh of this.cull) mesh.update(this.compact ? this.camera : null);
+    }
+    this.updateStreet(dt);
     this.castShadows(r, above);
     this.printLight();
     this.post.render(r, this.scene, this.camera, this.sec);
+    this.gate.submit(r.info.render.calls);
+    this.drawn = true;
     this.narrator?.update(this.sec / 60, this.rate);
     /* «Тактика сверху» first: its texts take their room, the names of the ground set themselves around them */
-    this.draw(w, h, above, this.tactics?.draw(this.camera, w, h, this.sec / 60) ?? []);
-  };
+    this.draw(w, h, above, this.tactics?.draw(this.camera, w, h, this.sec / 60) ?? EMPTY);
+  }
 
   /** The sun's shadows of what stands on the land (the top tier): a square round where the eye looks, wider the higher it is. */
   private castShadows(r: THREE.WebGLRenderer, above: number): void {
     const sh = this.sunShadow, crowd = this.crowd, sun = this.sunNow;
     if (!sh || !crowd || !this.ground) return;
-    const now = this.airNow, k = Math.min(1, Math.max(0, (sun.y + 0.005) / 0.04)) * (1 - 0.85 * (now?.rain ?? 0)) * (1 - 0.5 * (now?.smoke ?? 0)) * 0.92;
+    const now = this.airNow, k = Math.min(1, Math.max(0, (sun.y + 0.005) / 0.04)) * (1 - 0.85 * (now?.rain ?? 0)) * (1 - 0.5 * (now?.smoke ?? 0)) * 0.82;
     /* at a man's height the square lies ahead of him; from the air it lies round what the camera looks at */
     const cp = this.camera.position, c = this.tmpV;
     let R: number;
@@ -731,8 +832,7 @@ export class FieldView {
       c.set(this.look.x, 0, this.look.z);
     }
     c.y = this.ground.heightAt(c.x, c.z);
-    const tu = this.trees?.uniforms.uTreeR, keep = tu?.value as number;
-    sh.update(r, this.scene, sun, c, R, crowd.uniforms, k, () => { if (tu) tu.value = 1e7; }, () => { if (tu) tu.value = keep; });
+    sh.update(r, this.scene, sun, c, R, crowd.uniforms, k, this.trees?.uniforms.uTreeR);
   }
 
   /** The print's light this frame: the exposure by the hour (the night lifted a little, so the eye reads it) and the rays of a
@@ -1156,7 +1256,7 @@ export class FieldView {
   private draw(w: number, h: number, above: number, keep: readonly { x: number; y: number; w: number; h: number }[] = []): void {
     const g = this.ground!, b = this.o.battle, cam = this.camera;
     this.marks.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    const v = new THREE.Vector3();
+    const v = this.labelPoint;
     const project = (x: number, y: number, z: number): [number, number] | null => {
       v.set(x, y, z).project(cam);
       if (v.z > 1 || v.z < -1) return null;
@@ -1165,7 +1265,7 @@ export class FieldView {
     const low = above < 450;
     const hidden = (x: number, y: number, z: number): boolean => {
       if (!low) return false;
-      const to = new THREE.Vector3(x, y + 3, z).sub(cam.position), d = to.length();
+      const to = this.sightLine.set(x, y + 3, z).sub(cam.position), d = to.length();
       const hit = g.pick(cam.position, to.normalize(), d);
       return !!hit && hit.distanceTo(cam.position) < d - 25;
     };
@@ -1253,7 +1353,8 @@ export class FieldView {
       if (s && free({ x: s[0] - a.name.length * 3.4, y: s[1] - 14, w: a.name.length * 6.8, h: 15 })) labels.push(`<text class="cg-g-uname cg-g-suite" text-anchor="middle" data-k="hq:${esc(a.who)}" x="${s[0].toFixed(1)}" y="${(s[1] - 3).toFixed(1)}">${esc(a.name)}</text>`);
     }
     if (lesson) for (const a of attackers.sort((p, q) => p.d - q.d)) { if (labels.length >= 5) break; if (free(a.box)) labels.push(a.svg); }
-    this.marks.innerHTML = out.join('') + labels.join('');
+    const markup = out.join('') + labels.join('');
+    if (this.markup !== markup) this.marks.innerHTML = this.markup = markup;
     if (lesson) this.drawLesson();
     this.drawVerse(lesson);
     this.groundLesson?.update(this.rig.mode === 'walk' ? `${Math.round(this.rig.wx / 15)},${Math.round(this.rig.wz / 15)}` : 'air');
@@ -1266,7 +1367,8 @@ export class FieldView {
       if (this.o.seconds.textContent !== txt) this.o.seconds.textContent = txt;
     }
     this.labelStand();
-    this.readout.textContent = `${ll.lat.toFixed(4)}° с. ш. · ${ll.lng.toFixed(4)}° в. д. · земля ${alt.toFixed(0)} м над морем · глаз ${Math.max(0, above).toFixed(0)} м над землёй`;
+    const readout = `${ll.lat.toFixed(4)}° с. ш. · ${ll.lng.toFixed(4)}° в. д. · земля ${alt.toFixed(0)} м над морем · глаз ${Math.max(0, above).toFixed(0)} м над землёй`;
+    if (this.readout.textContent !== readout) this.readout.textContent = readout;
     this.drawPick();
   }
 
@@ -1462,7 +1564,7 @@ export class FieldView {
         </div>
       </details>
       <details class="cg-g-menu"><summary>Настройки</summary>
-        <div class="cg-g-live cg-g-quality" role="group" aria-label="Качество картинки"><span class="cg-g-vlabel">качество</span><button type="button" data-q="auto" aria-pressed="true" title="По устройству; разрешение подстраивается под скорость кадра">авто</button><button type="button" data-q="high" aria-pressed="false" title="Компьютер учителя с видеокартой, проектор">высокое</button><button type="button" data-q="mid" aria-pressed="false" title="Ноутбук без видеокарты">среднее</button><button type="button" data-q="low" aria-pressed="false" title="Планшет, телефон, старый компьютер">лёгкое</button></div>
+        <div class="cg-g-live cg-g-quality" role="group" aria-label="Качество картинки"><span class="cg-g-vlabel">качество</span><button type="button" data-q="auto" aria-pressed="true" title="По устройству; разрешение подстраивается под скорость кадра">авто</button><button type="button" data-q="high" aria-pressed="false" title="Компьютер учителя с видеокартой, проектор">High</button><button type="button" data-q="mid" aria-pressed="false" title="Ноутбук без видеокарты">Balanced</button><button type="button" data-q="low" aria-pressed="false" title="Планшет, телефон, старый компьютер">Lite</button></div>
         <div class="cg-g-live cg-g-voice" role="group" aria-label="Голос рассказчика" hidden><span class="cg-g-vlabel">голос</span><button type="button" data-v="off" aria-pressed="true">выкл</button><button type="button" data-v="ru" aria-pressed="false">рус</button><button type="button" data-v="en" aria-pressed="false">англ</button></div>
       </details>
       <div class="cg-g-air" aria-live="polite"></div>
@@ -1517,23 +1619,28 @@ export class FieldView {
       Object.assign(this.rig, { mode: 'walk', wx: ex, wz: ez, wb: Math.atan2(p.x + fx * 2 - ex, -(p.z + fz * 2 - ez)) / D2R, wt: -4 });
     });
   }
-  /** How much the frame draws: 'auto' picks by the device (touch screens light, others high, the resolution following the
-   *  frame's cost); a teacher's computer with a projector may hold 'high'. Kept for this viewer in the browser. */
+  /** Manual profiles still adapt within the selected detail budget. */
   setQuality(q: Quality): void {
-    try { localStorage.setItem('cg-ground-quality', q); } catch { /* private window: the choice lasts this visit */ }
+    remember(q);
     for (const b of this.card.querySelectorAll('[data-q]')) b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.q === q));
-    const touch = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
-    const tier = q === 'auto' ? (touch ? 'low' : 'high') : q;
-    /* the sun's shadows of buildings and trees: a depth pass on the top tier only */
-    if (tier === 'high' && !this.sunShadow) this.sunShadow = new SunShadow(2048);
-    if (tier !== 'high' && this.sunShadow) { this.sunShadow.dispose(); this.sunShadow = null; if (this.crowd) (this.crowd.uniforms.uSunShadowK!.value as THREE.Vector4).x = 0; }
-    this.post.quality = q === 'auto' ? 'auto' : q;
-    /* the heavy part of the print (the rays through the smoke) only on the top tier */
+    this.resolution = new Resolution(q, this.software, matchMedia('(pointer: coarse)').matches);
+    const { tier, cpu } = this.resolution;
+    this.compact = tier === 'low';
+    this.shadow?.resize(cpu ? .3 : tiers[tier].terrain);
+    if (tier === 'high') this.sunShadow ??= new SunShadow(tiers.high.shadow);
+    else if (this.sunShadow) {
+      this.sunShadow.dispose();
+      this.sunShadow = null;
+      if (this.crowd) {
+        (this.crowd.uniforms.uSunShadowK!.value as THREE.Vector4).x = 0;
+        this.crowd.uniforms.uSunShadow!.value = null;
+      }
+    }
     this.post.raysOn = tier === 'high';
-    if (q === 'auto') this.post.scale = touch ? 0.7 : 1;
     /* the figures in full (about 1300 triangles a man) and simplified (about 300): field3d/crowd.ts */
     const t = { high: { near: 1600, mid: 6000, far: 160000, trees: 1100, grass: 1 }, mid: { near: 700, mid: 2500, far: 80000, trees: 800, grass: 0.5 },
       low: { near: 200, mid: 900, far: 30000, trees: 500, grass: 0 } }[tier];
+    if (cpu) Object.assign(t, { near: 70, mid: 320, far: 10500, trees: 240 });
     if (this.crowd) Object.assign(this.crowd.budget, { near: t.near, mid: t.mid, far: t.far });
     this.trees?.setRadius(t.trees);
     if (this.terrainMat) this.terrainMat.uniforms.uTreeR!.value = t.trees;
@@ -1978,9 +2085,8 @@ function knowledge(lines: readonly { head: string; text: string }[]): { story: {
   for (const l of lines) (KNOWLEDGE.test(l.head) || / · [VSU]$/.test(l.head) ? more : story).push(l);
   return { story, more };
 }
-/** the town's paving texture before it loads (or on a ground without a town): one empty texel */
-const CITY_NONE = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1, THREE.RGBAFormat);
-CITY_NONE.needsUpdate = true;
+const EMPTY: never[] = [];
+const unitOrder = (a: UnitAt, b: UnitAt) => RANK[a.u.level] - RANK[b.u.level];
 /* the speeds of the battle's clock on the strip */
 const RATES = [0.25, 1, 10, 60];
 const RATE_NAME: Record<number, string> = { 0.25: '×¼', 1: '×1', 10: '×10', 60: '×60' };

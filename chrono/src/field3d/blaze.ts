@@ -7,6 +7,7 @@
    One draw call: points sized in metres; flames add their light, smoke covers (premultiplied alpha); a wide soft glow sits over each
    seat and grows as the sun goes down. Budget: at most 96 seats × 28 particles. */
 import * as THREE from 'three';
+import { NOISE_GLSL } from './shared/finish';
 import type { Ground } from './ground';
 import type { BlazeSeat } from './plan1812';
 
@@ -56,15 +57,24 @@ export class Blaze {
           gl_PointSize = on <= 0.001 ? 0.0 : min(1400.0, size * uPx / max(1.0, -mv.z));
         }`,
       fragmentShader: /* glsl */ `
+        ${NOISE_GLSL}
         uniform float uNight; varying float vKind; varying float vLife; varying float vOn; varying float vSeed;
         void main() {
           vec2 q = gl_PointCoord * 2.0 - 1.0; float d = dot(q, q);
           if (d > 1.0) discard;
+          // Keep the distant glow smooth. Break the circular edges
+          // of the overlapping smoke billows with advected turbulence.
+          if (vKind > .5) {
+            vec2 st = q * vec2(2.4,1.7) + vec2(vSeed*31., vLife*2.);
+            float curl = surfNoise(st);
+            float fold = surfNoise(st*2.7+curl);
+            d = clamp(d + (.7*curl + .3*fold - .43)*.82, 0., 1.);
+          }
           float soft = (1.0 - d) * (1.0 - d);
           if (vKind < 0.5) { gl_FragColor = vec4(vec3(1.0, 0.36, 0.1) * soft * vOn * (0.03 + 0.11 * uNight), 0.0); return; }
-          if (vKind < 1.5) { vec3 c = mix(vec3(1.6, 1.1, 0.4), vec3(1.2, 0.22, 0.05), vLife); gl_FragColor = vec4(c * soft * vOn * (1.0 - vLife * 0.7) * (0.75 + 0.6 * uNight), 0.0); return; }
+          if (vKind < 1.5) { vec3 c = mix(vec3(1.42, .83, .24), vec3(1.2, 0.22, 0.05), vLife); gl_FragColor = vec4(c * soft * vOn * (1.0 - vLife * 0.7) * (0.75 + 0.6 * uNight), 0.0); return; }
           float a = soft * vOn * 0.34 * (1.0 - vLife) * smoothstep(0.0, 0.08, vLife);
-          vec3 smoke = mix(vec3(0.16, 0.13, 0.12), vec3(0.42, 0.4, 0.38), vLife) * (1.0 - 0.75 * uNight) + vec3(0.55, 0.16, 0.04) * uNight * (1.0 - vLife) * 0.6;
+          vec3 smoke = mix(vec3(0.22, 0.18, 0.15), vec3(0.54, 0.51, 0.47), vLife) * (1.0 - 0.75 * uNight) + vec3(0.55, 0.16, 0.04) * uNight * (1.0 - vLife) * 0.6;
           gl_FragColor = vec4(smoke * a, a);
         }`,
     });

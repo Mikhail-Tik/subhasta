@@ -43,6 +43,8 @@ import lessonPack from './lessons.generated.json';
 import lessonSources from './lessons.sources.generated.json';
 import frameSources from './sources.frame.generated.json';
 import frameChronicle from './chronicle.frame.generated.json';
+import { senate, senateSources } from '../europe/senate';
+import { austerlitz, austerlitzSources } from '../europe/austerlitz';
 import p0 from './chapters/p0-roots.generated.json';
 import p1 from './chapters/p1-austerlitz.generated.json';
 import p2 from './chapters/p2-tilsit.generated.json';
@@ -65,10 +67,26 @@ import c7 from './chapters/07-berezina.json';
 const stopsOf = peopleStops as Record<string, unknown[]>;
 const people = peopleRecorded.map((p) => ((p as { stops?: unknown[] }).stops?.length || !stopsOf[p.id] ? p : { ...p, stops: stopsOf[p.id] }));
 
+// A dated city study parallel to the campaign. Reuse only landmarks identified
+// in the older plan, never the order of battle or itinerary from March 1814.
+const river = battles.find(b => b.id === 'paris')!.features.filter(f => ['louvre', 'tuileries', 'notre-dame'].includes(f.id));
+const parisDay = {
+  id: 'paris-1812', name: 'Париж · вдоль Сены', chapterId: 'borodino', date: { start: '1812-09-07', precision: 'day' },
+  centre: { lat: 48.860913, lng: 2.337134 }, extentKm: 4, features: river,
+  units: [], hq: [], strengths: [], losses: [],
+  phases: river.map((f, i) => ({
+    time: ['09:00', '12:00', '16:00'][i], timeLabel: 'условный час осмотра', title: f.name,
+    text: 'На плане де Фера можно отыскать этот ориентир. Час выбран для осмотра города, события в этот час не установлены.',
+    evidence: 'reconstruction', provenance: f.provenance,
+  })),
+  method: 'Городской этюд на день Бородинского сражения. План 1705 года даёт ориентиры. Застройка между ними и часы осмотра условны (U).',
+  provenance: river.map(f => f.provenance),
+};
+
 /** Untyped on purpose: JSON becomes a SynchronyCartridge only by passing through the loader. */
 export const era1812: unknown = {
-  ...era, schemaVersion: '2.4', sources: [...sources, ...authorities, ...gridSources, ...depthSources, ...lessonSources, ...frameSources], regions, synchrony, artworks,
+  ...era, schemaVersion: '2.4', sources: [...sources, ...authorities, ...gridSources, ...depthSources, ...lessonSources, ...frameSources, ...senateSources, ...austerlitzSources], regions, synchrony, artworks,
   vectors: [...generated, ...authored, ...columns], chapters: [p0, p1, p2, p3, p4, c1, c2, c3, c4, c5, c6, c7, e1, e2, e3, e4],
   people, forces, arms, equipment, uniforms, chronicle: [...chronicle, ...frameChronicle],
-  lessons: lessonPack.lessons, fires: lessonPack.fires, archive: lessonPack.archive, battles,
+  lessons: lessonPack.lessons, fires: lessonPack.fires, archive: lessonPack.archive, battles: [...battles, austerlitz, senate, parisDay],
 };

@@ -484,8 +484,16 @@ void main() {
   }
   /* the coat's tails swing with the stride */
   if (b == ${B.tails}) limb(p, n, vec3(0.0, 0.98, 0.1), 0.1 * swing + (run ? 0.25 : 0.0));
-  /* the head: looks about a little when the men stand at ease */
-  if (b == ${B.head}) limbY(p, n, vec3(0.0, 1.47, 0.0), idle * (hash11(seed * 9.9) - 0.5) * 0.7 * sin(uTime * (0.05 + 0.05 * hash11(seed * 3.3)) + seed * 40.0));
+  /* A glance settles for a moment before the eyes return to the front.
+     Only standing figures close enough to see a face need this motion. */
+  if (b == ${B.head} && !goes && (gait < .5 || idle > .5) && distance(at, uEye) < 60.) {
+    float pace = hash11(seed * 3.3);
+    float look = sin(uTime * (.26 + .19 * pace) + seed * 40.);
+    float turn = look * smoothstep(.76, .94, abs(look));
+    vec3 neck = vec3(0., 1.47, 0.);
+    limbY(p, n, neck, turn * (.17 + .22 * idle));
+    limb(p, n, neck, .009 * breath - .045 * abs(turn));
+  }
   /* the upper body leans over the hips: forward at the run; it rides on the hips */
   bool upper = b == ${B.torso} || b == ${B.head} || b == ${B.tails} || (b >= ${B.upperArmL} && b <= ${B.musket});
   if (upper || b == ${B.root}) {
@@ -752,7 +760,8 @@ void main() {
   vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
   /* sky light all round, the low sun on one side, a little light back from the ground on the shaded side; a soft dark at the
      feet, where the ground and the man's own body shade him */
-  vec3 col = base * (amb * 1.05 + uSunColour * sun * 0.95 * sunlit(vW.xz) * sunShadow(vW + vN * 0.08));
+  vec3 key = uSunColour * sun * 0.95 * sunShadow(vW + vN * 0.08);
+  vec3 col = base * (amb * 1.05 + (key + edgeLight(n, vW)) * sunlit(vW.xz));
   if (vPart > ${P.flash - 0.5} && vPart < ${P.flash + 0.5}) col = vec3(1.0, 0.78, 0.38) * 1.6;
   float d = length(vW - uEye);
   col = inAir(col, vW, d);
@@ -980,8 +989,11 @@ export class Crowd {
   readonly group = new THREE.Group();
   readonly units: UnitSpec[] = [];
   private readonly poses: UnitPose[] = [];
+  private readonly lines: Lines[] = [];
   private readonly data: Float32Array;
   private readonly tex: THREE.DataTexture;
+  /** The field can replace both air samplers with borrowed textures. Keep ownership of their initial texel. */
+  private readonly emptyAir: THREE.DataTexture;
   private readonly pal: Uint8Array;
   private readonly palTex: THREE.DataTexture;
   private readonly buckets = new Map<string, Bucket>();
@@ -989,6 +1001,10 @@ export class Crowd {
   private readonly shown: boolean[] = [];
   private readonly alive: number[] = [];
   private readonly dist: number[] = [];
+  private readonly order: number[] = [];
+  private readonly splitRows: number[] = [];
+  private readonly fill = new Map<Bucket, number>();
+  private readonly byDistance = (a: number, b: number) => this.dist[a]! - this.dist[b]! || a - b;
   private readonly materials: Record<Model, THREE.ShaderMaterial>;
   private readonly fallenMaterial: THREE.ShaderMaterial;
   private readonly spriteGeometry: THREE.InstancedBufferGeometry;
@@ -1007,7 +1023,7 @@ export class Crowd {
   /** the most figures a frame in the hero's, full, simplified and flat detail */
   readonly budget = { hero: 450, near: 1600, mid: 6000, far: 160000 };
   private readonly drawnStatic = { near: 0, mid: 0, far: 0 };
-  private readonly drawnSplit = { hero: 0, near: 0, mid: 0 };
+  private readonly drawnSplit = { hero: 0, near: 0, mid: 0, far: 0 };
   private hadSplit = false;
   private sRow = new Int32Array(0);
   private sNum = new Int32Array(0);
@@ -1034,6 +1050,7 @@ export class Crowd {
       uFogDensity: { value: 0.00022 }, uEye: { value: new THREE.Vector3() }, uCuts: { value: new THREE.Vector4(0, BAND_H, 0, BAND_N) }, uSize: { value: 0.55 }, uOpacity: { value: 0.32 }, uView: { value: new THREE.Vector4(800, 0, 0, 0) },
       ...airUniforms(),
     };
+    this.emptyAir = this.uniforms.uPool!.value;
     const mat = (vs: string): THREE.ShaderMaterial => new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: FIGURE_FS, uniforms: this.uniforms, side: THREE.DoubleSide });
     this.materials = { foot: mat(FOOT_VS), horse: mat(HORSE_VS), gun: mat(GUN_VS),
       sprite: new THREE.ShaderMaterial({ vertexShader: SPRITE_VS, fragmentShader: SPRITE_FS, uniforms: this.uniforms, side: THREE.DoubleSide, alphaToCoverage: true }) };
@@ -1074,6 +1091,7 @@ export class Crowd {
     const row = this.units.length;
     if (row >= this.capacity) throw new Error('crowd: no room for another unit');
     this.units.push(spec);
+    this.lines.push({ ...spec, crewPerGun: spec.crewPerGun ?? 8 });
     this.poses.push({ x: 0, z: 0, yaw: 0, form: 'line', gait: 'halt', odometer: 0, alive: 1 });
     this.lodOf.push(3);
     this.shown.push(true);
@@ -1110,7 +1128,7 @@ export class Crowd {
   /* a bucket: one model in one detail; `dyn` for the man-by-man figures near the eye (refilled every frame), else the units
      drawn whole (refilled when their detail changes) */
   private bucket(key: string, lod: -1 | 0 | 1 | 2, spec: UnitSpec, dyn = false): Bucket {
-    const k = lod === 2 ? 'sprite' : `${key}|${lod}${dyn ? '|d' : ''}`;
+    const k = lod === 2 ? (dyn ? 'sprite|d' : 'sprite') : `${key}|${lod}${dyn ? '|d' : ''}`;
     let bk = this.buckets.get(k);
     if (bk) return bk;
     const model: Model = lod === 2 ? 'sprite' : spec.kind === 'gun' ? 'gun' : spec.kind === 'horse' ? 'horse' : 'foot';
@@ -1175,7 +1193,7 @@ export class Crowd {
    *  sergeant). False when the formation does not show him. */
   private manAt(r: number, n: number, out: Float64Array): boolean {
     const s = this.units[r]!, p = this.poses[r]!, alive = this.alive[r]!;
-    const g: Lines = { files: s.files, ranks: s.ranks, fileSpacing: s.fileSpacing, rankSpacing: s.rankSpacing, columnFiles: s.columnFiles, crewPerGun: s.crewPerGun ?? 8, men: s.men };
+    const g = this.lines[r]!;
     const seed = Math.fround(seedOf(r, n < 0 ? 7001 + (-1 - n) : n));
     const at = (form: Formation): { x: number; z: number } | null => (n < 0 ? oslotOf(form, -1 - n, s.officers ?? 0, alive, g) : slotOf(form, n, seed, alive, g));
     const a = at(p.form);
@@ -1226,7 +1244,10 @@ export class Crowd {
     /* detail by distance within the budgets, nearest first — from this frame's distances alone (no memory of the last frame's
        choice: the same eye at the same second draws the same figures, however the clock got there). Men and horses near the eye
        are chosen man by man (split, below); guns by their unit */
-    const order = this.units.map((_, r) => r).filter((r) => this.shown[r]).sort((a, b) => this.dist[a]! - this.dist[b]! || a - b);
+    const order = this.order;
+    order.length = 0;
+    for (let r = 0; r < this.units.length; r++) if (this.shown[r]) order.push(r);
+    order.sort(this.byDistance);
     let mid = 0, far = 0;
     for (const r of order) {
       const was = this.lodOf[r]!, dist = this.dist[r]!, s = this.units[r]!, men = s.men;
@@ -1240,11 +1261,12 @@ export class Crowd {
     if (this.dirty) this.refill();
     this.split(eye);
     this.drawn.hero = this.drawnSplit.hero; this.drawn.near = this.drawnSplit.near + this.drawnStatic.near;
-    this.drawn.mid = this.drawnSplit.mid + this.drawnStatic.mid; this.drawn.far = this.drawnStatic.far;
+    this.drawn.mid = this.drawnSplit.mid + this.drawnStatic.mid; this.drawn.far = this.drawnStatic.far + this.drawnSplit.far;
     this.gatherFallen(camera.position, time);
   }
 
-  /* the instances of one bucket: grown when they do not fit (three.js then must forget the old length, roomFor) */
+  /* Dispose while the old attributes are still attached. The next draw then uploads the
+     resized bucket with a fresh instance limit, without leaving the old GPU buffers behind. */
   private room(bk: Bucket, n: number): Float32Array {
     let arr = bk.slots.array as Float32Array;
     if (arr.length < n * 4) {
@@ -1253,9 +1275,14 @@ export class Crowd {
       arr.set(old);
       bk.slots = new THREE.InstancedBufferAttribute(arr, 4);
       bk.slots.setUsage(THREE.DynamicDrawUsage);
+      bk.geometry.dispose();
       bk.geometry.setAttribute('aSlot', bk.slots);
-      roomFor(bk.geometry);
-      if (bk.blob) { bk.blobSlots = new THREE.InstancedBufferAttribute(new Float32Array(arr.length), 4); bk.blobSlots.setUsage(THREE.DynamicDrawUsage); (bk.blob.geometry as THREE.InstancedBufferGeometry).setAttribute('aSlot', bk.blobSlots); roomFor(bk.blob.geometry as THREE.InstancedBufferGeometry); }
+      if (bk.blob) {
+        bk.blobSlots = new THREE.InstancedBufferAttribute(new Float32Array(arr.length), 4);
+        bk.blobSlots.setUsage(THREE.DynamicDrawUsage);
+        bk.blob.geometry.dispose();
+        bk.blob.geometry.setAttribute('aSlot', bk.blobSlots);
+      }
     }
     return arr;
   }
@@ -1308,7 +1335,8 @@ export class Crowd {
   /* the units near the eye, man by man: each man's distance, the boundaries the budgets allow, and each man in his detail (in two
      at a boundary, each copy dithered by its share). Every frame, from this frame's eye and second alone. */
   private split(eye: THREE.Vector3): void {
-    const rows: number[] = [];
+    const rows = this.splitRows;
+    rows.length = 0;
     for (let r = 0; r < this.units.length; r++) if (this.shown[r] && this.lodOf[r] === -2) rows.push(r);
     if (!rows.length && !this.hadSplit) return;
     this.hadSplit = rows.length > 0;
@@ -1338,10 +1366,25 @@ export class Crowd {
     let nacc = 0, nearCut = heroCut;
     for (let i = Math.floor(heroCut * 2); i < bins.length; i++) { const edge = (i + 1) / 2; if (edge > NEAR_MAX || nacc + bins[i]! > this.budget.near) break; nacc += bins[i]!; nearCut = edge; }
     if (nearCut - heroCut < 2 * BAND_N + 1) nearCut = heroCut;
+    // A dense row inside the transition band used to submit hundreds of
+    // full meshes on top of the profile budget. Include the overlap in
+    // the count, and use the same animated sprites as distant groups beyond it.
+    let midCut = Infinity;
+    if (c > this.budget.mid) {
+      let count = 0;
+      for (let i = 0; i < bins.length; i++) {
+        count += bins[i]!;
+        if (count > this.budget.mid) { midCut = i / 2; break; }
+      }
+      // Figures beyond the histogram are at least SPLIT metres away.
+      midCut = Math.min(midCut, SPLIT);
+      nearCut = Math.min(nearCut, midCut) - BAND_N - SLACK;
+      if (nearCut < heroCut + BAND_N * 2 + 1) nearCut = heroCut;
+    }
     (this.uniforms.uCuts!.value as THREE.Vector4).set(heroCut, BAND_H, nearCut, BAND_N);
     const h0 = heroCut - BAND_H - SLACK, h1 = heroCut + BAND_H + SLACK, n0 = nearCut - BAND_N - SLACK, n1 = nearCut + BAND_N + SLACK;
     /* each man to his bucket(s) */
-    const fill = new Map<Bucket, number>();
+    const fill = this.fill;
     for (const bk of this.buckets.values()) if (bk.dyn) fill.set(bk, 0);
     const put = (bk: Bucket, i: number, code: number): void => {
       const at = fill.get(bk) ?? 0, arr = this.room(bk, at + 1);
@@ -1360,12 +1403,13 @@ export class Crowd {
       else if (heroCut > 0 && dd <= h1) { put(keyOf(r, kind, -1), i, 1); put(keyOf(r, kind, 0), i, nearCut > heroCut ? 2 : 0); }
       else if (nearCut > heroCut && dd < n0) put(keyOf(r, kind, 0), i, 0);
       else if (nearCut > heroCut && dd <= n1) { put(keyOf(r, kind, 0), i, 3); put(keyOf(r, kind, 1), i, 4); }
-      else put(keyOf(r, kind, 1), i, 0);
+      else if (dd < midCut || kind >= 3) put(keyOf(r, kind, 1), i, 0);
+      else put(this.bucket('sprite', 2, this.units[r]!, true), i, 0);
     }
-    this.drawnSplit.hero = 0; this.drawnSplit.near = 0; this.drawnSplit.mid = 0;
+    this.drawnSplit.hero = 0; this.drawnSplit.near = 0; this.drawnSplit.mid = 0; this.drawnSplit.far = 0;
     for (const [bk, k] of fill) {
       this.close(bk, k);
-      if (bk.lod === -1) this.drawnSplit.hero += k; else if (bk.lod === 0) this.drawnSplit.near += k; else this.drawnSplit.mid += k;
+      if (bk.lod === -1) this.drawnSplit.hero += k; else if (bk.lod === 0) this.drawnSplit.near += k; else if (bk.lod === 1) this.drawnSplit.mid += k; else this.drawnSplit.far += k;
     }
   }
 
@@ -1403,8 +1447,8 @@ export class Crowd {
         const n = Math.ceil(l.items.length * 1.5) * 4;
         fb.body = new THREE.InstancedBufferAttribute(new Float32Array(n), 4); fb.who = new THREE.InstancedBufferAttribute(new Float32Array(n), 4);
         fb.body.setUsage(THREE.DynamicDrawUsage); fb.who.setUsage(THREE.DynamicDrawUsage);
+        fb.geometry.dispose();
         fb.geometry.setAttribute('aBody', fb.body); fb.geometry.setAttribute('aWho', fb.who);
-        roomFor(fb.geometry);
       }
       const b = fb.body.array as Float32Array, w = fb.who.array as Float32Array;
       l.items.forEach((f, j) => {
@@ -1439,13 +1483,9 @@ export class Crowd {
     for (const m of Object.values(this.materials)) m.dispose();
     this.fallenMaterial.dispose();
     this.blobMaterial.dispose(); this.blockMesh.geometry.dispose(); this.spriteGeometry.dispose(); (this.blockMesh.material as THREE.Material).dispose();
-    this.tex.dispose(); this.palTex.dispose();
+    this.tex.dispose(); this.palTex.dispose(); this.emptyAir.dispose();
   }
 }
-
-/* three.js keeps the largest instance count an instanced geometry can draw from the first attribute it binds, and does not look
-   again when that attribute is replaced by a longer one: without this, a bucket draws its first 1024 figures and no more */
-function roomFor(g: THREE.InstancedBufferGeometry): void { delete (g as unknown as { _maxInstanceCount?: number })._maxInstanceCount; }
 
 const CELL = 64;
 const key2 = (cx: number, cz: number): number => (cx + 4096) * 8192 + (cz + 4096);
