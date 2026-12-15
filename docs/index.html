@@ -4246,6 +4246,56 @@ span.lthumb-w{display:inline-block;background:var(--ground)}
 #v-onview .ow-extract blockquote,#v-onview .ow-extract figure div{margin:4px 0;font:19px/1.4 var(--read);color:inherit}
 #v-onview .ow-extract small{display:block;font:14px/1.4 var(--ui);margin:10px 0 3px}
 
+/* Two readers share one phone. Keep the handover control in reach. */
+#v-onview button.od-play{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;margin:14px 0 18px;padding:12px 15px;width:100%;min-height:48px;background:var(--paper2);border:1px solid var(--rule2);text-align:left;color:var(--ink);font:21px/1.2 var(--read)}
+#v-onview button.od-play span+span{font:14px/1.4 var(--ui);color:var(--gilt)}
+#v-onview .ov-calendar button.od-play{background:transparent;border-color:#d6bc8b88;color:#fff5e6}
+#v-onview .ov-calendar button.od-play span+span{color:var(--ov-brass)}
+#v-onview button.od-play:hover{border-color:currentColor}
+.od-game{margin:auto;max-width:calc(100% - 16px);width:min(660px,calc(100% - 24px));max-height:calc(100dvh - 28px);background:var(--ground);color:var(--ink);border:1px solid var(--rule2);padding:0;overscroll-behavior:contain;overflow-wrap:anywhere;--od-gap:clamp(12px,3vw,24px);font:17px/1.38 var(--read)}
+.od-game[open]{display:flex;flex-direction:column;overflow:hidden}
+.od-game::backdrop{background:#10171ed9}
+.od-head,.od-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px var(--od-gap);font:14px/1.35 var(--ui);color:var(--gilt)}
+.od-head{border-bottom:1px solid var(--rule2)}
+.od-foot{border-top:1px solid var(--rule2);font-variant-numeric:tabular-nums}
+.od-foot span:empty{display:none}
+.od-page{padding:var(--od-gap);display:grid;gap:14px;grid-template-columns:minmax(0,1fr);overflow:auto;overscroll-behavior:contain;scroll-padding:8px}
+#v-onview .od-page h2{font:normal clamp(25px,4vw,35px)/1.08 var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+#v-onview .od-game p{font:17px/1.4 var(--read)}
+#v-onview .od-game :is(small,.od-turn,.od-reason,.od-event p,#od-from,label){font:14px/1.4 var(--ui);color:var(--ink2)}
+.od-game select,.od-game button{border:1px solid var(--rule2);border-radius:2px;font:15px/1.3 var(--ui);padding:8px 12px;min-height:44px;color:var(--ink);min-width:0;background:var(--ground);max-width:100%}
+.od-game :is(button,summary,a,select):focus-visible{outline:2px solid var(--gilt);outline-offset:2px}
+.od-game select{display:block;width:100%;margin-top:6px}
+.od-game :is(button,summary){cursor:pointer}
+.od-game button:hover{border-color:var(--gilt)}
+.od-game #od-next{background:var(--ink);color:var(--ground);margin-left:auto}
+.od-game #od-next:disabled{opacity:.52;cursor:default}
+.od-cards,.od-pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.od-pairs>div,.od-cards button{display:grid;text-align:left;align-content:start;gap:5px;padding:14px;border:1px solid var(--rule2);font:16px/1.4 var(--read)}
+.od-game :is(.od-cards,.od-reason,.od-pairs) b{display:block;font:500 15px/1.4 var(--mono);color:var(--gilt)}
+.od-cards b::after{float:right;content:'○'}
+.od-cards [aria-pressed=true] b::after{content:'✓'}
+.od-cards [aria-pressed=true]{border-color:var(--gilt);background:var(--paper2);box-shadow:inset 3px 0 var(--gilt)}
+.od-cards [aria-disabled=true]{cursor:default}
+.od-game a{text-decoration:underline;text-underline-offset:3px;color:var(--gilt)}
+.od-answer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px;align-items:center}
+.od-answer .ov-room{height:170px;width:100%}
+#v-onview .od-answer .ov-credit{padding-top:6px;font-size:12px}
+.od-game strong{font:normal 24px/1.12 var(--display)}
+#v-onview .od-answer p,.od-reason b{margin-top:5px}
+.od-game summary{min-height:44px;padding:12px 0;border-top:1px solid var(--rule2);font:16px/1.25 var(--ui)}
+.od-game details a{display:inline-flex;align-items:center;min-height:44px;margin-right:12px}
+#v-onview .od-game details p{margin-bottom:6px}
+@media(max-width:540px){
+ .od-game{width:calc(100% - 16px);max-height:calc(100dvh - 16px)}
+ .od-cards,.od-pairs,.od-answer{grid-template-columns:minmax(0,1fr);gap:7px}
+ .od-page{gap:10px}
+ .od-cards button,.od-pairs>div{padding:9px 11px;font-size:16px}
+ .od-game #od-next{padding-inline:9px}
+ .od-head,.od-foot{padding-block:6px}
+ .od-answer .ov-room{height:130px}
+}
+
 /* The camera, if enabled, is a local video behind the compass. */
 .ol-enter{display:block;padding:14px 16px;color:var(--gilt);border:1px solid var(--rule2);font:15px var(--ui);text-align:center}
 .ol .ow-bar{border-bottom:0}
@@ -85590,6 +85640,54 @@ const OV_WALKS=[
   {"routeId":"msk-stage-poster","title":["С Ильинки в Большой. Рисуем афишу","From Ilyinka to the Bolshoi. Design a Poster"],"lensId":"hidden","stops":["msk-triumph","msk-ekaterina","msk-bolshoi-historic"]}
 ];
 
+// Two readers get different halves of four museum records. The two possible
+// queries on each side must partition the records into disjoint pairs in both
+// languages. Use a dated exhibition with a work-level source for every entry.
+/** @typedef {{eventId:string,ids:string[],terms:[OnViewText,OnViewText],axis:'year'|'width'|'shape',cut?:number,together:OnViewText}} OvDuet */
+/** @type {OvDuet[]} */
+const OV_DUETS=[
+  {eventId:'pushkin-fayet',
+    ids:['ru-gauguin-ruperupe','ru-vangogh-arles-arena','ru-matisse-tableware-fruit','ru-gauguin-ford'],
+    terms:[['Файе','Fayet'],['Щукина','Shchukin']],axis:'year',cut:1900,
+    together:['Назовите по очереди коллекционера и музей, в собрании которого числится работа. Где устроили выставку?',
+      'Take turns naming the collector and the museum that holds the work. Where was the exhibition held?']},
+  {eventId:'tretyakov-collectors-choice-2026',
+    ids:['ru-jacobi-court-jesters','ru-fedotov-major','ru-savrasov-rooks','ru-borovikovsky-lopukhina'],
+    terms:[['1925','1925'],['Павел Третьяков','Pavel Tretyakov']],axis:'year',cut:1860,
+    together:['Один прочтёт год создания, другой — когда работу приобрели или передали. Получится назвать точную разницу или только интервал?',
+      'Read out the year of creation and the date of purchase or transfer. Can you give the exact gap or only a range?']},
+  {eventId:'ru-aivazovsky-benois-2026',
+    ids:['ru-aivazovsky-creation','ru-aivazovsky-pushkin','ru-aivazovsky-wave','ru-aivazovsky-mercury'],
+    terms:[['1897','1897'],['1936|1988','1936|1988']],axis:'width',cut:240,
+    together:['Какой участок фасада мог бы занять холст? Выберите по одной точке на стене и прикиньте расстояние между ними.',
+      'How much of the façade would the canvas span? Each pick a point on the wall and estimate the gap.']},
+  {eventId:'tretyakov-vrubel-2021',
+    ids:['ru-vrubel-pearl','ru-vrubel-faust-flight','ru-vrubel-seated-demon','ru-vrubel-lilac-tretyakov'],
+    terms:[['1929','1929'],['1917|1925','1917|1925']],axis:'year',cut:1900,
+    together:['Найдите две работы, поступившие в один год из разных музеев. Кто первым заметит, откуда пришла каждая?',
+      'Find the two works that arrived in the same year from different museums. Who can name both museums first?']},
+  {eventId:'rm-roerich-2020',
+    ids:['ru-roerich-uglich','ru-roerich-heavens','ru-roerich-foreign-guests','ru-roerich-kiss'],
+    terms:[['Румановой','Rumanova'],['Коровина','Korovin']],axis:'year',cut:1910,
+    together:['Две записи датированы 1912 годом. Один назовёт прежнего владельца, другой найдёт соответствующий номер.',
+      'Two works date to 1912. Name a former owner and ask your partner to find the matching inventory number.']},
+  {eventId:'rm-filonov-school-2023',
+    ids:['ru-mordvinova-revolutionary','ru-filonov-mosaic','ru-zaklikovskaya-old-new','ru-kuptsov-maxim-gorky'],
+    terms:[['1978','1978'],['1940|1973','1940|1973']],axis:'width',cut:200,
+    together:['У двух самых широких работ разница по ширине всего 7 см. Покажите руками, насколько сильнее отличается высота.',
+      'The two widest paintings differ in width by just 7 cm. Use your hands to show how much more their heights differ.']},
+  {eventId:'rm-petrov-vodkin-2018',
+    ids:['ru-petrov-vodkin-akhmatova','ru-petrov-vodkin-herring','ru-petrov-vodkin-cluny','ru-petrov-vodkin-morning-bathers'],
+    terms:[['1933','1933'],['1920','1920']],axis:'width',cut:60,
+    together:['На улице выберите по одному фрагменту для вертикальной и горизонтальной композиции. Сравните их с форматами этих работ.',
+      'Frame a vertical and a horizontal street view together. Compare them with the shapes of the four works.']},
+  {eventId:'flv-paris-morozov',
+    ids:['ru-gauguin-cafe-arles','ru-korovin-in-a-boat','ru-vangogh-seascape-saintes-maries','ru-vangogh-prison-courtyard'],
+    terms:[['Ивана Морозова','Ivan Morozov'],['1901|1910','1901|1910']],axis:'shape',
+    together:['Один найдёт в документах город выставки, другой — музей собрания. Что эти источники говорят о пути между городами?',
+      'One person finds the city of the exhibition, the other the collecting museum. What can the records tell you about the journey between the two?']}
+];
+
 // A document question stays attached to its sources, not to the visitor's location.
 /** @type {Record<string,OnViewQuiz[]>} */
 const OV_QUIZZES={
@@ -100653,6 +100751,7 @@ function ovCalendar(el){
       ovWalkBackToEvent={event:e,path:ovHash().slice('onview/'.length)};
     };
     ovLensShortcut(panel,e.id);
+    ovDuetEntry($('.ov-end',panel),ovDuetList([e.venueId],[],e.id),true);
     ovBindDayPlan(panel);
   }
   let q='';
@@ -102601,6 +102700,7 @@ function ovWalkView(el,p){
   ovBindLayers(el);
   if(ovWalkNarrow?.matches)ovPlaceWalkMap();
   ovShowBookmark($('#ow-bookmark',el),p);
+  ovDuetEntry($('.ow-play',el),ovDuetList(stops,fixedEvents.map(e=>e.id)));
   if(ovChallengeReturn&&ovChallengeReturn==='#'+ovWalkHash()){
     ovChallengeReturn='';
     const play=$('.ow-play',el);
@@ -103403,6 +103503,197 @@ function ovJournal(plan,saved){
       'Complete three observations or answer every question correctly to earn a gold stamp. Includes custom walks marked on this device. Quizzes belong to the original itinerary lens. Marks do not verify attendance.')}</p>
     ${ovListingDiary(plan,keys)}
     ${pages.length?`<p>${t('Откройте маршрут для новой встречи.','Open an itinerary to plan a new meeting.')}</p><div class="ow-stamps">${pages.join('')}</div>`:''}`;
+}
+
+// Each work must be traceable to this particular show. Never select by artist,
+// venue or an unlabelled size. A broken or ambiguous deck has no entry point.
+/** @param {OvDuet} set */
+function ovDuetDeck(set){
+  const event=ovEventIndex.get(set.eventId);
+  if(!event||event.category!=='exhibition'||ovProvisional(event)||!event.url||set.ids.length!==4)return;
+  const cards=[];
+  for(const id of set.ids){
+    const w=ovWorks.get(id);
+    if(!w?.collection?.inventory||!w.collection.url||!w.checked||!event.workIds.includes(id))return;
+    const direct=w.show?.url===event.url&&w.show.venueId===event.venueId;
+    const label=w.eventSources?.[event.id]||(direct?w.show?.extraUrl:undefined);
+    if(!direct&&!label)return;
+    // Both translations have to select the same two documents.
+    const matches=set.terms.map(pair=>pair.map((words,i)=>
+      words.split('|').some(word=>!!word&&w.collection.provenance[i].includes(word))));
+    const first=matches.findIndex(pair=>pair.every(Boolean));
+    if(first<0||matches[1-first].some(Boolean))return;
+    let second;
+    if(set.axis==='year'){
+      if(!/^\d{4}$/.test(w.year)||w.yearRu&&w.yearRu!==w.year||!set.cut)return;
+      second=Number(+w.year>=set.cut);
+    }else{
+      const d=ovDimensions(w.size);
+      if(w.sizeEvidence||w.sizeScope||!d||d.depth||d.panels!==1)return;
+      if(set.axis==='width'&&set.cut)second=Number(d.width>=set.cut);
+      else if(set.axis==='shape'&&d.width!==d.height)second=Number(d.width>d.height);
+      else return;
+    }
+    cards.push({w,label,number:w.collection.inventory,sides:[first,second]});
+  }
+  if(new Set(cards.map(c=>c.number)).size!==4||new Set(cards.map(c=>c.sides.join())).size!==4)return;
+  return {event,cards,set};
+}
+/** @typedef {NonNullable<ReturnType<typeof ovDuetDeck>>} OvDuetDeck */
+/** @param {OvDuetDeck} deck @param {number} variant */
+function ovDuetClues(deck,variant){
+  const {set,cards}=deck,t=ovText,first=variant%2,second=Math.floor(variant/2)%2;
+  const words=t(...set.terms[first]).split('|').map(s=>t('«'+s+'»','“'+s+'”')).join(t(' или ',' or '));
+  const titles=[t('Найдите в записях ','Look for ')+words,
+    set.axis==='year'?t('Работы, созданные ','Works made ')+(second?t('в '+set.cut+' году или позже','in '+set.cut+' or later'):t('до '+set.cut+' года','before '+set.cut)):
+    set.axis==='width'?t('Ширина ','Width ')+(second?t('от '+set.cut+' см включительно','of '+set.cut+' cm or more'):t('меньше '+set.cut+' см','under '+set.cut+' cm')):
+    second?t('Ширина больше высоты','Wider than tall'):t('Высота больше ширины','Taller than wide')];
+  const pairs=[first,second].map((v,k)=>cards.filter(card=>card.sides[k]===v));
+  const match=pairs[0].filter(c=>pairs[1].includes(c))[0];
+  return {titles,pairs,match};
+}
+/** @param {string[]} stops @param {string[]} [preferred] @param {string} [only] */
+function ovDuetList(stops,preferred=[],only=''){
+  const decks=[];
+  for(const set of OV_DUETS){
+    const v=ovEventIndex.get(set.eventId)?.venueId;
+    if(!v||!stops.includes(v)||only&&only!==set.eventId)continue;
+    const deck=ovDuetDeck(set);
+    if(deck)decks.push(deck);
+  }
+  return decks.sort((a,b)=>Number(preferred.includes(b.event.id))-Number(preferred.includes(a.event.id))||
+    Number(ovEventStatus(a.event)==='ended')-Number(ovEventStatus(b.event)==='ended')||
+    stops.indexOf(a.event.venueId)-stops.indexOf(b.event.venueId));
+}
+/** @param {HTMLElement} anchor @param {OvDuetDeck[]} decks @param {boolean} [before] */
+function ovDuetEntry(anchor,decks,before=false){
+  if(!decks.length)return;
+  const t=ovText,b=document.createElement('button');
+  b.type='button';b.className='od-play';b.setAttribute('aria-haspopup','dialog');
+  b.innerHTML='<span>'+t('Одна работа на двоих','One work, two clues')+'</span>'+
+    '<span>'+t('Игра на одном телефоне','Pass and play')+' →</span>';
+  b.onclick=()=>ovPlayDuet(b,decks);
+  if(before)anchor.before(b);else anchor.after(b);
+}
+// A single dialog owns all answers. No URL, storage, journal or group changes.
+/** @param {HTMLButtonElement} opener @param {OvDuetDeck[]} decks */
+function ovPlayDuet(opener,decks){
+  const t=ovText,box=document.createElement('dialog');
+  box.className='od-game';box.setAttribute('aria-labelledby','od-heading');
+  let deck=decks[0],variant=0;
+  /** @type {Set<string>[]} */
+  const picks=[new Set(),new Set()];
+  const title=t('Одна работа на двоих','One work, two clues');
+  const labels=[t('История поступления','Acquisition history'),t('Этикетка','Object label')];
+  /** @param {string} label @param {string} body @param {string} action @param {()=>void} next */
+  function page(label,body,action,next){
+    box.innerHTML=`<div class="od-head"><span>${title}</span><button type="button" id="od-close">${t('Закрыть','Close')}</button></div>
+      <div class="od-page"><h2 id="od-heading" tabindex="-1" autofocus>${esc(label)}</h2>${body}</div>
+      <div class="od-foot"><span id="od-notice" role="status"></span><button type="button" id="od-next">${action}</button></div>`;
+    $('#od-close',box).onclick=()=>box.close();
+    $('#od-next',box).onclick=next;
+    box.scrollTop=0;
+    if(box.open)focusEl($('#od-heading',box));
+  }
+  function intro(){
+    variant=0;
+    const {event}=deck;
+    page(t('Четыре номера, одна работа','Four numbers, one work'),
+      `<p>${t('Один читает историю поступления, другой сверяет этикетки. Выберите по два инвентарных номера и найдите общий.',
+        'One of you reads acquisition records, the other checks object labels. Pick two inventory numbers each and find the one in common.')}</p>
+      ${decks.length===1?`<strong>${esc(t(...event.title))}</strong>`:`<label>${t('Выставка','Exhibition')}
+        <select id="od-show">${decks.map(d=>`<option value="${d.event.id}"${d===deck?' selected':''}>${esc(t(...d.event.title))}</option>`).join('')}</select></label>`}
+      <div id="od-from"></div>
+      <small>${t('Играть можно с улицы. Выставочные документы не гарантируют доступ в зал. Закроете игру — ответы исчезнут.',
+        'Play from the street. Exhibition records cannot guarantee access. Closing the game clears your choices.')}</small>`,
+      t('Первый ход','First turn'),()=>turn(0));
+    const summary=()=>{
+      const e=deck.event;
+      $('#od-from',box).innerHTML=`${esc(ovVenueName(ovVenue(e.venueId)))}<br>${ovEventStatus(e)==='ended'?t('Архив · ','Archive · '):''}${esc(ovPeriod(e))}`;
+    };
+    summary();
+    const select=$('#od-show',box);
+    if(select instanceof HTMLSelectElement)select.onchange=()=>{
+      deck=decks.find(d=>d.event.id===select.value)||decks[0];summary();
+    };
+  }
+  /** @param {number} who */
+  function turn(who){
+    const {titles}=ovDuetClues(deck,variant),mine=picks[who];
+    const label=t('Игрок ','Player ')+(who+1)+' · '+labels[who];
+    const instruction=t('Выберите 2 из 4.','Pick 2 of 4.')+(who&&deck.set.axis!=='year'?t(' Высота × ширина.',' Height × width.'):'');
+    // Different reading orders. Neither the other player's choices nor the
+    // solution are rendered until the phone is back with both readers.
+    const cards=[...deck.cards].sort((a,b)=>a.number.localeCompare(b.number,'en'));
+    if(who)cards.reverse();
+    page(titles[who],`<p class="od-turn">${label} · ${instruction}</p>
+      <div class="od-cards">${cards.map(({w,number},i)=>`<button type="button" data-od-card="${i}" aria-pressed="false">
+        <b>${esc(number)}</b><span>${esc(who?(deck.set.axis==='year'?ovYear(w):ovSize(w)):t(...w.collection.provenance))}</span></button>`).join('')}</div>`,
+      who?t('Сравнить вместе','Compare together'):t('Скрыть и передать','Hide and pass'),()=>{
+        if(mine.size!==2)return;
+        if(who)compare();
+        else page(t('Передайте телефон','Pass the phone'),`<p>${t('Первый выбор скрыт. Второму игроку достанутся те же четыре номера с другой частью записи.',
+          'The first selection is hidden. The next reader sees the same four numbers with different information.')}</p>`,
+          t('Второй ход','Second turn'),()=>turn(1));
+      });
+    const buttons=$$('[data-od-card]',box);
+    function mark(){
+      buttons.forEach((b,i)=>{
+        const chosen=mine.has(cards[i].number);
+        b.setAttribute('aria-pressed',String(chosen));
+        b.setAttribute('aria-disabled',String(!chosen&&mine.size===2));
+      });
+      $('#od-notice',box).textContent=t('Выбрано ','Selected ')+mine.size+' / 2';
+      $('#od-next',box).toggleAttribute('disabled',mine.size!==2);
+    }
+    buttons.forEach((b,i)=>b.onclick=()=>{
+      const n=cards[i].number;
+      if(mine.has(n))mine.delete(n);else if(mine.size<2)mine.add(n);
+      mark();
+    });
+    mark();
+  }
+  function compare(){
+    const common=[...picks[0]].filter(n=>picks[1].has(n));
+    page(t('Какой номер общий?','Which number do you share?'),
+      `<div class="od-pairs">${picks.map((picked,i)=>`<div>${labels[i]}<b>${[...picked].map(esc).join(' · ')}</b>
+        <button type="button" data-od-edit="${i}">${t('Изменить выбор ','Change picks ')}0${i+1}</button></div>`).join('')}</div>
+        <p>${common.length===1?t('Прочтите общий номер вслух и вместе откройте этикетку.','Read the matching number aloud and reveal the label together.'):
+          common.length?t('Совпали оба номера. Пересмотрите выбор или откройте разбор.','Both numbers match. Check your picks or see the records.'):
+            t('Нет совпадений. Пересмотрите выбор или откройте разбор.','No shared numbers. Check your picks or see the records.')}</p>`,
+      t('Сверить с музеем','Check the records'),reveal);
+    $$('[data-od-edit]',box).forEach((b,i)=>b.onclick=()=>turn(i));
+  }
+  function clear(){picks.forEach(s=>s.clear());}
+  function reveal(){
+    const {titles,pairs,match}=ovDuetClues(deck,variant),{event,cards,set}=deck;
+    const exact=pairs.map((pair,i)=>pair.every(c=>picks[i].has(c.number)));
+    const correct=exact.every(Boolean);
+    const records=[match,...cards.filter(c=>c!==match)];
+    page((correct?t('Нашли вместе · ','Found together · '):t('По документам · ','The records point to · '))+match.number,
+      `<div class="od-answer"><div>${ovFrame(match.w)}${ovCredit(match.w)}</div>
+        <div><strong>${esc(ovTitle(match.w))}</strong><p>${esc(ovArtist(match.w))} · ${esc(ovYear(match.w))}</p>
+          <p>${esc(t(...set.together))}</p></div></div>
+        ${pairs.map((pair,i)=>`<div class="od-reason">${esc(titles[i])}
+          <b>${pair.map(c=>esc(c.number)).join(' · ')}</b>
+          <span>${exact[i]?t('Выбор совпал','Your choices match'):t('Вы выбрали ','You chose ')+[...picks[i]].map(esc).join(' · ')}</span></div>`).join('')}
+        <div class="od-event">${ovSource(event.url,t(...event.title))}<p>${esc(ovPeriod(event))} · ${ovChecked(event)}</p></div>
+        ${records.map(({number,w,label},i)=>`<details${i?'':' open'}><summary>${esc(number)} · ${esc(ovTitle(w))}</summary>
+          <p>${esc(ovArtist(w))} · ${esc(ovYear(w))} · ${esc(t(...w.medium))}${set.axis==='year'?'':' · '+esc(ovSize(w))}</p>
+          <p>${esc(t(...w.collection.provenance))}</p>
+          ${ovSource(w.collection.url,ovVenueName(ovCollectionOwner(w.collection))+' →')}
+          ${label&&label!==event.url?ovSource(label,t('Документ выставки →','Exhibition record →')):''}
+          <small>${ovChecked(w)}</small></details>`).join('')}
+        ${decks.length>1?`<button type="button" id="od-menu">${t('Другая выставка','Another exhibition')}</button>`:''}`,
+      t('Поменяться ролями','Swap roles'),()=>{
+        variant=(variant+1)%4;clear();turn(0);
+      });
+    const menu=$('#od-menu',box);
+    if(menu)menu.onclick=()=>{clear();intro();};
+  }
+  $('#v-onview').append(box);
+  box.onclose=()=>{clear();box.remove();if(opener.isConnected)focusEl(opener);};
+  intro();box.showModal();
 }
 
 // QR Code Model 2, byte mode, level M. Render [row][column] with a light
@@ -104360,6 +104651,7 @@ function ovFieldView(el){
         <button disabled>${t('Виртуальный зал · скоро','Virtual gallery · soon')}</button></div>
       ${s.route||s.point?'':ovExtendWalk(v.venueId,s.eventId||s.workId)}${s.point&&!event?'':ovFieldNote(v,p,visit,!!s.point)}
     </article>`;
+    if(!s.point)ovDuetEntry($('.ol-links',panel),ovDuetList([v.venueId],[event?.id||ovStopProgramme(p,v.venueId)?.id||'']));
   }
   function explainChoice(){
     const choice=$('#ol-choice',el);

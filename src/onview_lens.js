@@ -724,6 +724,7 @@ function ovFieldView(el){
         <button disabled>${t('Виртуальный зал · скоро','Virtual gallery · soon')}</button></div>
       ${s.route||s.point?'':ovExtendWalk(v.venueId,s.eventId||s.workId)}${s.point&&!event?'':ovFieldNote(v,p,visit,!!s.point)}
     </article>`;
+    if(!s.point)ovDuetEntry($('.ol-links',panel),ovDuetList([v.venueId],[event?.id||ovStopProgramme(p,v.venueId)?.id||'']));
   }
   function explainChoice(){
     const choice=$('#ol-choice',el);

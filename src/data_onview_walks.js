@@ -80,6 +80,54 @@ const OV_WALKS=[
   {"routeId":"msk-stage-poster","title":["С Ильинки в Большой. Рисуем афишу","From Ilyinka to the Bolshoi. Design a Poster"],"lensId":"hidden","stops":["msk-triumph","msk-ekaterina","msk-bolshoi-historic"]}
 ];
 
+// Two readers get different halves of four museum records. The two possible
+// queries on each side must partition the records into disjoint pairs in both
+// languages. Use a dated exhibition with a work-level source for every entry.
+/** @typedef {{eventId:string,ids:string[],terms:[OnViewText,OnViewText],axis:'year'|'width'|'shape',cut?:number,together:OnViewText}} OvDuet */
+/** @type {OvDuet[]} */
+const OV_DUETS=[
+  {eventId:'pushkin-fayet',
+    ids:['ru-gauguin-ruperupe','ru-vangogh-arles-arena','ru-matisse-tableware-fruit','ru-gauguin-ford'],
+    terms:[['Файе','Fayet'],['Щукина','Shchukin']],axis:'year',cut:1900,
+    together:['Назовите по очереди коллекционера и музей, в собрании которого числится работа. Где устроили выставку?',
+      'Take turns naming the collector and the museum that holds the work. Where was the exhibition held?']},
+  {eventId:'tretyakov-collectors-choice-2026',
+    ids:['ru-jacobi-court-jesters','ru-fedotov-major','ru-savrasov-rooks','ru-borovikovsky-lopukhina'],
+    terms:[['1925','1925'],['Павел Третьяков','Pavel Tretyakov']],axis:'year',cut:1860,
+    together:['Один прочтёт год создания, другой — когда работу приобрели или передали. Получится назвать точную разницу или только интервал?',
+      'Read out the year of creation and the date of purchase or transfer. Can you give the exact gap or only a range?']},
+  {eventId:'ru-aivazovsky-benois-2026',
+    ids:['ru-aivazovsky-creation','ru-aivazovsky-pushkin','ru-aivazovsky-wave','ru-aivazovsky-mercury'],
+    terms:[['1897','1897'],['1936|1988','1936|1988']],axis:'width',cut:240,
+    together:['Какой участок фасада мог бы занять холст? Выберите по одной точке на стене и прикиньте расстояние между ними.',
+      'How much of the façade would the canvas span? Each pick a point on the wall and estimate the gap.']},
+  {eventId:'tretyakov-vrubel-2021',
+    ids:['ru-vrubel-pearl','ru-vrubel-faust-flight','ru-vrubel-seated-demon','ru-vrubel-lilac-tretyakov'],
+    terms:[['1929','1929'],['1917|1925','1917|1925']],axis:'year',cut:1900,
+    together:['Найдите две работы, поступившие в один год из разных музеев. Кто первым заметит, откуда пришла каждая?',
+      'Find the two works that arrived in the same year from different museums. Who can name both museums first?']},
+  {eventId:'rm-roerich-2020',
+    ids:['ru-roerich-uglich','ru-roerich-heavens','ru-roerich-foreign-guests','ru-roerich-kiss'],
+    terms:[['Румановой','Rumanova'],['Коровина','Korovin']],axis:'year',cut:1910,
+    together:['Две записи датированы 1912 годом. Один назовёт прежнего владельца, другой найдёт соответствующий номер.',
+      'Two works date to 1912. Name a former owner and ask your partner to find the matching inventory number.']},
+  {eventId:'rm-filonov-school-2023',
+    ids:['ru-mordvinova-revolutionary','ru-filonov-mosaic','ru-zaklikovskaya-old-new','ru-kuptsov-maxim-gorky'],
+    terms:[['1978','1978'],['1940|1973','1940|1973']],axis:'width',cut:200,
+    together:['У двух самых широких работ разница по ширине всего 7 см. Покажите руками, насколько сильнее отличается высота.',
+      'The two widest paintings differ in width by just 7 cm. Use your hands to show how much more their heights differ.']},
+  {eventId:'rm-petrov-vodkin-2018',
+    ids:['ru-petrov-vodkin-akhmatova','ru-petrov-vodkin-herring','ru-petrov-vodkin-cluny','ru-petrov-vodkin-morning-bathers'],
+    terms:[['1933','1933'],['1920','1920']],axis:'width',cut:60,
+    together:['На улице выберите по одному фрагменту для вертикальной и горизонтальной композиции. Сравните их с форматами этих работ.',
+      'Frame a vertical and a horizontal street view together. Compare them with the shapes of the four works.']},
+  {eventId:'flv-paris-morozov',
+    ids:['ru-gauguin-cafe-arles','ru-korovin-in-a-boat','ru-vangogh-seascape-saintes-maries','ru-vangogh-prison-courtyard'],
+    terms:[['Ивана Морозова','Ivan Morozov'],['1901|1910','1901|1910']],axis:'shape',
+    together:['Один найдёт в документах город выставки, другой — музей собрания. Что эти источники говорят о пути между городами?',
+      'One person finds the city of the exhibition, the other the collecting museum. What can the records tell you about the journey between the two?']}
+];
+
 // A document question stays attached to its sources, not to the visitor's location.
 /** @type {Record<string,OnViewQuiz[]>} */
 const OV_QUIZZES={

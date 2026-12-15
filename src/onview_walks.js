@@ -1142,6 +1142,7 @@ function ovWalkView(el,p){
   ovBindLayers(el);
   if(ovWalkNarrow?.matches)ovPlaceWalkMap();
   ovShowBookmark($('#ow-bookmark',el),p);
+  ovDuetEntry($('.ow-play',el),ovDuetList(stops,fixedEvents.map(e=>e.id)));
   if(ovChallengeReturn&&ovChallengeReturn==='#'+ovWalkHash()){
     ovChallengeReturn='';
     const play=$('.ow-play',el);
@@ -1944,4 +1945,195 @@ function ovJournal(plan,saved){
       'Complete three observations or answer every question correctly to earn a gold stamp. Includes custom walks marked on this device. Quizzes belong to the original itinerary lens. Marks do not verify attendance.')}</p>
     ${ovListingDiary(plan,keys)}
     ${pages.length?`<p>${t('Откройте маршрут для новой встречи.','Open an itinerary to plan a new meeting.')}</p><div class="ow-stamps">${pages.join('')}</div>`:''}`;
+}
+
+// Each work must be traceable to this particular show. Never select by artist,
+// venue or an unlabelled size. A broken or ambiguous deck has no entry point.
+/** @param {OvDuet} set */
+function ovDuetDeck(set){
+  const event=ovEventIndex.get(set.eventId);
+  if(!event||event.category!=='exhibition'||ovProvisional(event)||!event.url||set.ids.length!==4)return;
+  const cards=[];
+  for(const id of set.ids){
+    const w=ovWorks.get(id);
+    if(!w?.collection?.inventory||!w.collection.url||!w.checked||!event.workIds.includes(id))return;
+    const direct=w.show?.url===event.url&&w.show.venueId===event.venueId;
+    const label=w.eventSources?.[event.id]||(direct?w.show?.extraUrl:undefined);
+    if(!direct&&!label)return;
+    // Both translations have to select the same two documents.
+    const matches=set.terms.map(pair=>pair.map((words,i)=>
+      words.split('|').some(word=>!!word&&w.collection.provenance[i].includes(word))));
+    const first=matches.findIndex(pair=>pair.every(Boolean));
+    if(first<0||matches[1-first].some(Boolean))return;
+    let second;
+    if(set.axis==='year'){
+      if(!/^\d{4}$/.test(w.year)||w.yearRu&&w.yearRu!==w.year||!set.cut)return;
+      second=Number(+w.year>=set.cut);
+    }else{
+      const d=ovDimensions(w.size);
+      if(w.sizeEvidence||w.sizeScope||!d||d.depth||d.panels!==1)return;
+      if(set.axis==='width'&&set.cut)second=Number(d.width>=set.cut);
+      else if(set.axis==='shape'&&d.width!==d.height)second=Number(d.width>d.height);
+      else return;
+    }
+    cards.push({w,label,number:w.collection.inventory,sides:[first,second]});
+  }
+  if(new Set(cards.map(c=>c.number)).size!==4||new Set(cards.map(c=>c.sides.join())).size!==4)return;
+  return {event,cards,set};
+}
+/** @typedef {NonNullable<ReturnType<typeof ovDuetDeck>>} OvDuetDeck */
+/** @param {OvDuetDeck} deck @param {number} variant */
+function ovDuetClues(deck,variant){
+  const {set,cards}=deck,t=ovText,first=variant%2,second=Math.floor(variant/2)%2;
+  const words=t(...set.terms[first]).split('|').map(s=>t('«'+s+'»','“'+s+'”')).join(t(' или ',' or '));
+  const titles=[t('Найдите в записях ','Look for ')+words,
+    set.axis==='year'?t('Работы, созданные ','Works made ')+(second?t('в '+set.cut+' году или позже','in '+set.cut+' or later'):t('до '+set.cut+' года','before '+set.cut)):
+    set.axis==='width'?t('Ширина ','Width ')+(second?t('от '+set.cut+' см включительно','of '+set.cut+' cm or more'):t('меньше '+set.cut+' см','under '+set.cut+' cm')):
+    second?t('Ширина больше высоты','Wider than tall'):t('Высота больше ширины','Taller than wide')];
+  const pairs=[first,second].map((v,k)=>cards.filter(card=>card.sides[k]===v));
+  const match=pairs[0].filter(c=>pairs[1].includes(c))[0];
+  return {titles,pairs,match};
+}
+/** @param {string[]} stops @param {string[]} [preferred] @param {string} [only] */
+function ovDuetList(stops,preferred=[],only=''){
+  const decks=[];
+  for(const set of OV_DUETS){
+    const v=ovEventIndex.get(set.eventId)?.venueId;
+    if(!v||!stops.includes(v)||only&&only!==set.eventId)continue;
+    const deck=ovDuetDeck(set);
+    if(deck)decks.push(deck);
+  }
+  return decks.sort((a,b)=>Number(preferred.includes(b.event.id))-Number(preferred.includes(a.event.id))||
+    Number(ovEventStatus(a.event)==='ended')-Number(ovEventStatus(b.event)==='ended')||
+    stops.indexOf(a.event.venueId)-stops.indexOf(b.event.venueId));
+}
+/** @param {HTMLElement} anchor @param {OvDuetDeck[]} decks @param {boolean} [before] */
+function ovDuetEntry(anchor,decks,before=false){
+  if(!decks.length)return;
+  const t=ovText,b=document.createElement('button');
+  b.type='button';b.className='od-play';b.setAttribute('aria-haspopup','dialog');
+  b.innerHTML='<span>'+t('Одна работа на двоих','One work, two clues')+'</span>'+
+    '<span>'+t('Игра на одном телефоне','Pass and play')+' →</span>';
+  b.onclick=()=>ovPlayDuet(b,decks);
+  if(before)anchor.before(b);else anchor.after(b);
+}
+// A single dialog owns all answers. No URL, storage, journal or group changes.
+/** @param {HTMLButtonElement} opener @param {OvDuetDeck[]} decks */
+function ovPlayDuet(opener,decks){
+  const t=ovText,box=document.createElement('dialog');
+  box.className='od-game';box.setAttribute('aria-labelledby','od-heading');
+  let deck=decks[0],variant=0;
+  /** @type {Set<string>[]} */
+  const picks=[new Set(),new Set()];
+  const title=t('Одна работа на двоих','One work, two clues');
+  const labels=[t('История поступления','Acquisition history'),t('Этикетка','Object label')];
+  /** @param {string} label @param {string} body @param {string} action @param {()=>void} next */
+  function page(label,body,action,next){
+    box.innerHTML=`<div class="od-head"><span>${title}</span><button type="button" id="od-close">${t('Закрыть','Close')}</button></div>
+      <div class="od-page"><h2 id="od-heading" tabindex="-1" autofocus>${esc(label)}</h2>${body}</div>
+      <div class="od-foot"><span id="od-notice" role="status"></span><button type="button" id="od-next">${action}</button></div>`;
+    $('#od-close',box).onclick=()=>box.close();
+    $('#od-next',box).onclick=next;
+    box.scrollTop=0;
+    if(box.open)focusEl($('#od-heading',box));
+  }
+  function intro(){
+    variant=0;
+    const {event}=deck;
+    page(t('Четыре номера, одна работа','Four numbers, one work'),
+      `<p>${t('Один читает историю поступления, другой сверяет этикетки. Выберите по два инвентарных номера и найдите общий.',
+        'One of you reads acquisition records, the other checks object labels. Pick two inventory numbers each and find the one in common.')}</p>
+      ${decks.length===1?`<strong>${esc(t(...event.title))}</strong>`:`<label>${t('Выставка','Exhibition')}
+        <select id="od-show">${decks.map(d=>`<option value="${d.event.id}"${d===deck?' selected':''}>${esc(t(...d.event.title))}</option>`).join('')}</select></label>`}
+      <div id="od-from"></div>
+      <small>${t('Играть можно с улицы. Выставочные документы не гарантируют доступ в зал. Закроете игру — ответы исчезнут.',
+        'Play from the street. Exhibition records cannot guarantee access. Closing the game clears your choices.')}</small>`,
+      t('Первый ход','First turn'),()=>turn(0));
+    const summary=()=>{
+      const e=deck.event;
+      $('#od-from',box).innerHTML=`${esc(ovVenueName(ovVenue(e.venueId)))}<br>${ovEventStatus(e)==='ended'?t('Архив · ','Archive · '):''}${esc(ovPeriod(e))}`;
+    };
+    summary();
+    const select=$('#od-show',box);
+    if(select instanceof HTMLSelectElement)select.onchange=()=>{
+      deck=decks.find(d=>d.event.id===select.value)||decks[0];summary();
+    };
+  }
+  /** @param {number} who */
+  function turn(who){
+    const {titles}=ovDuetClues(deck,variant),mine=picks[who];
+    const label=t('Игрок ','Player ')+(who+1)+' · '+labels[who];
+    const instruction=t('Выберите 2 из 4.','Pick 2 of 4.')+(who&&deck.set.axis!=='year'?t(' Высота × ширина.',' Height × width.'):'');
+    // Different reading orders. Neither the other player's choices nor the
+    // solution are rendered until the phone is back with both readers.
+    const cards=[...deck.cards].sort((a,b)=>a.number.localeCompare(b.number,'en'));
+    if(who)cards.reverse();
+    page(titles[who],`<p class="od-turn">${label} · ${instruction}</p>
+      <div class="od-cards">${cards.map(({w,number},i)=>`<button type="button" data-od-card="${i}" aria-pressed="false">
+        <b>${esc(number)}</b><span>${esc(who?(deck.set.axis==='year'?ovYear(w):ovSize(w)):t(...w.collection.provenance))}</span></button>`).join('')}</div>`,
+      who?t('Сравнить вместе','Compare together'):t('Скрыть и передать','Hide and pass'),()=>{
+        if(mine.size!==2)return;
+        if(who)compare();
+        else page(t('Передайте телефон','Pass the phone'),`<p>${t('Первый выбор скрыт. Второму игроку достанутся те же четыре номера с другой частью записи.',
+          'The first selection is hidden. The next reader sees the same four numbers with different information.')}</p>`,
+          t('Второй ход','Second turn'),()=>turn(1));
+      });
+    const buttons=$$('[data-od-card]',box);
+    function mark(){
+      buttons.forEach((b,i)=>{
+        const chosen=mine.has(cards[i].number);
+        b.setAttribute('aria-pressed',String(chosen));
+        b.setAttribute('aria-disabled',String(!chosen&&mine.size===2));
+      });
+      $('#od-notice',box).textContent=t('Выбрано ','Selected ')+mine.size+' / 2';
+      $('#od-next',box).toggleAttribute('disabled',mine.size!==2);
+    }
+    buttons.forEach((b,i)=>b.onclick=()=>{
+      const n=cards[i].number;
+      if(mine.has(n))mine.delete(n);else if(mine.size<2)mine.add(n);
+      mark();
+    });
+    mark();
+  }
+  function compare(){
+    const common=[...picks[0]].filter(n=>picks[1].has(n));
+    page(t('Какой номер общий?','Which number do you share?'),
+      `<div class="od-pairs">${picks.map((picked,i)=>`<div>${labels[i]}<b>${[...picked].map(esc).join(' · ')}</b>
+        <button type="button" data-od-edit="${i}">${t('Изменить выбор ','Change picks ')}0${i+1}</button></div>`).join('')}</div>
+        <p>${common.length===1?t('Прочтите общий номер вслух и вместе откройте этикетку.','Read the matching number aloud and reveal the label together.'):
+          common.length?t('Совпали оба номера. Пересмотрите выбор или откройте разбор.','Both numbers match. Check your picks or see the records.'):
+            t('Нет совпадений. Пересмотрите выбор или откройте разбор.','No shared numbers. Check your picks or see the records.')}</p>`,
+      t('Сверить с музеем','Check the records'),reveal);
+    $$('[data-od-edit]',box).forEach((b,i)=>b.onclick=()=>turn(i));
+  }
+  function clear(){picks.forEach(s=>s.clear());}
+  function reveal(){
+    const {titles,pairs,match}=ovDuetClues(deck,variant),{event,cards,set}=deck;
+    const exact=pairs.map((pair,i)=>pair.every(c=>picks[i].has(c.number)));
+    const correct=exact.every(Boolean);
+    const records=[match,...cards.filter(c=>c!==match)];
+    page((correct?t('Нашли вместе · ','Found together · '):t('По документам · ','The records point to · '))+match.number,
+      `<div class="od-answer"><div>${ovFrame(match.w)}${ovCredit(match.w)}</div>
+        <div><strong>${esc(ovTitle(match.w))}</strong><p>${esc(ovArtist(match.w))} · ${esc(ovYear(match.w))}</p>
+          <p>${esc(t(...set.together))}</p></div></div>
+        ${pairs.map((pair,i)=>`<div class="od-reason">${esc(titles[i])}
+          <b>${pair.map(c=>esc(c.number)).join(' · ')}</b>
+          <span>${exact[i]?t('Выбор совпал','Your choices match'):t('Вы выбрали ','You chose ')+[...picks[i]].map(esc).join(' · ')}</span></div>`).join('')}
+        <div class="od-event">${ovSource(event.url,t(...event.title))}<p>${esc(ovPeriod(event))} · ${ovChecked(event)}</p></div>
+        ${records.map(({number,w,label},i)=>`<details${i?'':' open'}><summary>${esc(number)} · ${esc(ovTitle(w))}</summary>
+          <p>${esc(ovArtist(w))} · ${esc(ovYear(w))} · ${esc(t(...w.medium))}${set.axis==='year'?'':' · '+esc(ovSize(w))}</p>
+          <p>${esc(t(...w.collection.provenance))}</p>
+          ${ovSource(w.collection.url,ovVenueName(ovCollectionOwner(w.collection))+' →')}
+          ${label&&label!==event.url?ovSource(label,t('Документ выставки →','Exhibition record →')):''}
+          <small>${ovChecked(w)}</small></details>`).join('')}
+        ${decks.length>1?`<button type="button" id="od-menu">${t('Другая выставка','Another exhibition')}</button>`:''}`,
+      t('Поменяться ролями','Swap roles'),()=>{
+        variant=(variant+1)%4;clear();turn(0);
+      });
+    const menu=$('#od-menu',box);
+    if(menu)menu.onclick=()=>{clear();intro();};
+  }
+  $('#v-onview').append(box);
+  box.onclose=()=>{clear();box.remove();if(opener.isConnected)focusEl(opener);};
+  intro();box.showModal();
 }

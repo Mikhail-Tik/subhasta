@@ -351,3 +351,53 @@
 #v-onview .ow-extract figcaption a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;margin:0}
 #v-onview .ow-extract blockquote,#v-onview .ow-extract figure div{margin:4px 0;font:19px/1.4 var(--read);color:inherit}
 #v-onview .ow-extract small{display:block;font:14px/1.4 var(--ui);margin:10px 0 3px}
+
+/* Two readers share one phone. Keep the handover control in reach. */
+#v-onview button.od-play{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;margin:14px 0 18px;padding:12px 15px;width:100%;min-height:48px;background:var(--paper2);border:1px solid var(--rule2);text-align:left;color:var(--ink);font:21px/1.2 var(--read)}
+#v-onview button.od-play span+span{font:14px/1.4 var(--ui);color:var(--gilt)}
+#v-onview .ov-calendar button.od-play{background:transparent;border-color:#d6bc8b88;color:#fff5e6}
+#v-onview .ov-calendar button.od-play span+span{color:var(--ov-brass)}
+#v-onview button.od-play:hover{border-color:currentColor}
+.od-game{margin:auto;max-width:calc(100% - 16px);width:min(660px,calc(100% - 24px));max-height:calc(100dvh - 28px);background:var(--ground);color:var(--ink);border:1px solid var(--rule2);padding:0;overscroll-behavior:contain;overflow-wrap:anywhere;--od-gap:clamp(12px,3vw,24px);font:17px/1.38 var(--read)}
+.od-game[open]{display:flex;flex-direction:column;overflow:hidden}
+.od-game::backdrop{background:#10171ed9}
+.od-head,.od-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px var(--od-gap);font:14px/1.35 var(--ui);color:var(--gilt)}
+.od-head{border-bottom:1px solid var(--rule2)}
+.od-foot{border-top:1px solid var(--rule2);font-variant-numeric:tabular-nums}
+.od-foot span:empty{display:none}
+.od-page{padding:var(--od-gap);display:grid;gap:14px;grid-template-columns:minmax(0,1fr);overflow:auto;overscroll-behavior:contain;scroll-padding:8px}
+#v-onview .od-page h2{font:normal clamp(25px,4vw,35px)/1.08 var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+#v-onview .od-game p{font:17px/1.4 var(--read)}
+#v-onview .od-game :is(small,.od-turn,.od-reason,.od-event p,#od-from,label){font:14px/1.4 var(--ui);color:var(--ink2)}
+.od-game select,.od-game button{border:1px solid var(--rule2);border-radius:2px;font:15px/1.3 var(--ui);padding:8px 12px;min-height:44px;color:var(--ink);min-width:0;background:var(--ground);max-width:100%}
+.od-game :is(button,summary,a,select):focus-visible{outline:2px solid var(--gilt);outline-offset:2px}
+.od-game select{display:block;width:100%;margin-top:6px}
+.od-game :is(button,summary){cursor:pointer}
+.od-game button:hover{border-color:var(--gilt)}
+.od-game #od-next{background:var(--ink);color:var(--ground);margin-left:auto}
+.od-game #od-next:disabled{opacity:.52;cursor:default}
+.od-cards,.od-pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.od-pairs>div,.od-cards button{display:grid;text-align:left;align-content:start;gap:5px;padding:14px;border:1px solid var(--rule2);font:16px/1.4 var(--read)}
+.od-game :is(.od-cards,.od-reason,.od-pairs) b{display:block;font:500 15px/1.4 var(--mono);color:var(--gilt)}
+.od-cards b::after{float:right;content:'○'}
+.od-cards [aria-pressed=true] b::after{content:'✓'}
+.od-cards [aria-pressed=true]{border-color:var(--gilt);background:var(--paper2);box-shadow:inset 3px 0 var(--gilt)}
+.od-cards [aria-disabled=true]{cursor:default}
+.od-game a{text-decoration:underline;text-underline-offset:3px;color:var(--gilt)}
+.od-answer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px;align-items:center}
+.od-answer .ov-room{height:170px;width:100%}
+#v-onview .od-answer .ov-credit{padding-top:6px;font-size:12px}
+.od-game strong{font:normal 24px/1.12 var(--display)}
+#v-onview .od-answer p,.od-reason b{margin-top:5px}
+.od-game summary{min-height:44px;padding:12px 0;border-top:1px solid var(--rule2);font:16px/1.25 var(--ui)}
+.od-game details a{display:inline-flex;align-items:center;min-height:44px;margin-right:12px}
+#v-onview .od-game details p{margin-bottom:6px}
+@media(max-width:540px){
+ .od-game{width:calc(100% - 16px);max-height:calc(100dvh - 16px)}
+ .od-cards,.od-pairs,.od-answer{grid-template-columns:minmax(0,1fr);gap:7px}
+ .od-page{gap:10px}
+ .od-cards button,.od-pairs>div{padding:9px 11px;font-size:16px}
+ .od-game #od-next{padding-inline:9px}
+ .od-head,.od-foot{padding-block:6px}
+ .od-answer .ov-room{height:130px}
+}

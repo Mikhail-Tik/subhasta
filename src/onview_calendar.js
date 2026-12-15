@@ -737,6 +737,7 @@ function ovCalendar(el){
       ovWalkBackToEvent={event:e,path:ovHash().slice('onview/'.length)};
     };
     ovLensShortcut(panel,e.id);
+    ovDuetEntry($('.ov-end',panel),ovDuetList([e.venueId],[],e.id),true);
     ovBindDayPlan(panel);
   }
   let q='';
