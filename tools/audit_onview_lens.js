@@ -1,0 +1,128 @@
+'use strict';
+const {chromium}=require('playwright');
+const {server}=require('./audit_onview');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const shots=process.env.OV_SHOTS;
+async function audit(){
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const url='http://127.0.0.1:'+server.address().port+'/index.html#onview/';
+  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME});
+  const errors=[];
+  try{
+    const p=await browser.newPage({colorScheme:'light',viewport:{width:1440,height:900},reducedMotion:'reduce'});
+    p.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text());});
+    p.on('pageerror',e=>{errors.push(e.stack);console.error(e.message);});
+    p.setDefaultTimeout(7500);
+    const get=s=>p.locator(s),click=s=>get(s).first().click();
+    await p.addInitScript(()=>{
+      localStorage.setItem('subhasta.seen','true');
+      window.checks={geo:0,camera:0,compass:0,stopped:0};
+      window.allow=false;
+      Object.defineProperty(navigator,'geolocation',{value:{
+        watchPosition(ok,err){
+          checks.geo++;setTimeout(()=>window.allow?ok({coords:{latitude:55.747,longitude:37.605,accuracy:9}}):err({}),20);
+          return 41;
+        },
+        clearWatch(id){if(id===41)checks.stopped++;}
+      }});
+      DeviceOrientationEvent.requestPermission=async()=>{checks.compass++;return window.allow?'granted':'denied';};
+      navigator.mediaDevices.getUserMedia=async options=>{
+        checks.camera++;
+        if(!window.allow||options.audio!==false)throw Error('denied');
+        const canvas=document.createElement('canvas');
+        window.stream=canvas.captureStream();
+        canvas.getContext('2d').fillRect(20,20,200,100);
+        if(window.delayed)await new Promise(res=>{window.finishVideo=res;});
+        return window.stream;
+      };
+    });
+    await p.goto(url+'lens/moscow/art/msk-pushkin-gallery');
+    await p.waitForSelector('#ol-place article');
+    await p.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+    await p.waitForFunction(()=>document.querySelector('.ol .ov-map canvas').width>100);
+    assert.deepEqual(await p.evaluate(()=>window.checks),{geo:0,camera:0,compass:0,stopped:0});
+    const bridge=await get('#ol-place article').evaluate(e=>({...e.dataset}));
+    assert.equal(bridge.venueId,'msk-pushkin-gallery');assert.equal(bridge.lensId,'art');assert(bridge.routeId&&Number(bridge.lat)>55);
+    assert.equal(await get('.ol-links button:disabled').count(),2);
+    const pointer=()=>get('#ol-pointer').getAttribute('transform');
+    const initial=await pointer();
+    await get('#ol-heading').fill('96');
+    assert.notEqual(await pointer(),initial);
+    for(const sensor of ['geo','camera','compass']){
+      await click('#ol-'+sensor);
+      await p.waitForFunction(()=>document.querySelector('.ol-message').textContent.length>0);
+      assert.equal(await get('#ol-'+sensor).getAttribute('aria-pressed'),'false');
+    }
+    await p.evaluate(()=>window.allow=true);
+    await click('#ol-geo');
+    await p.waitForFunction(()=>document.querySelector('#ol-mode').textContent.includes('GPS'));
+    await click('#ol-compass');
+    await p.evaluate(()=>window.dispatchEvent(new DeviceOrientationEvent('deviceorientationabsolute',{absolute:true,alpha:80})));
+    await p.waitForFunction(()=>document.querySelector('.ol output').textContent==='280°');
+    await click('#ol-camera');
+    await p.waitForSelector('#ol-video:visible');
+    assert(!p.url().includes('55.747'));
+    await click('[data-ov-layer="1"]');
+    await p.waitForSelector('#ov-event-day');
+    await p.waitForFunction(()=>window.stream.getTracks()[0].readyState==='ended');
+    assert.equal(await p.evaluate(()=>checks.stopped),2);
+    await p.goto(url+'plan/volkhonka');
+    await click('.ol-enter');
+    await p.waitForSelector('#ol-map:visible');
+    assert.equal(await get('#ol-map .ov-locator').count(),3);
+    await click('#ol-map [data-ov-marker="msk-ges-2"]');
+    assert.equal(await get('#ol-place article').getAttribute('data-venue-id'),'msk-ges-2');
+    await p.evaluate(()=>window.delayed=true);
+    await click('#ol-camera');
+    await p.waitForFunction(()=>!!window.finishVideo);
+    await p.goto(url+'hockney-pool');
+    await p.waitForSelector('#ov-record');
+    await p.evaluate(()=>window.finishVideo());
+    await p.waitForFunction(()=>window.stream.getTracks()[0].readyState==='ended');
+    await p.goto(url+'lens/saint-petersburg/books/spb-brodsky');
+    await p.waitForSelector('#ol-list');
+    if(shots)fs.mkdirSync(shots,{recursive:true});
+    let samples=0;
+    for(const lang of ['en','ru']){
+      if(lang==='ru'){await click('#langBtn');await p.waitForSelector('html[lang=ru] #ol-list');}
+      for(const theme of ['light','dark']){
+        const current=await p.evaluate(()=>document.documentElement.dataset.theme||'light');
+        if(current!==theme)await click('#themeBtn');
+        for(const [width,height] of [[1920,1080],[1440,900],[834,1112],[390,844]]){
+          await p.setViewportSize({width,height});
+          for(const mode of ['globe','map']){
+            await click('[data-ol-layer="'+mode+'"]');
+            await p.evaluate(async()=>{await document.fonts.ready;window.scrollTo(0,0);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
+            const faults=await p.evaluate(()=>{
+              const issues=[];
+              if(document.documentElement.scrollWidth>innerWidth+1)issues.push('body');
+              for(const el of document.querySelectorAll('.ol-scope,.ol-readout,.ol-stage,.ol-switches,.ol button,.ov-head button,.ol-links,#ol-place')){
+                if(el.scrollWidth>el.clientWidth+3)issues.push(el.className||el.innerText);
+              }
+              const pins=Array.from(document.querySelectorAll('.ol .ov-city-pin:not([hidden])'),e=>e.getBoundingClientRect()).filter(r=>r.width);
+              for(const [j,a] of pins.entries())for(const b of pins.slice(j+1)){
+                if(Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1&&Math.min(a.right,b.right)-Math.max(a.left,b.left)>1)issues.push('pin overlap');
+              }
+              return issues;
+            });
+            const label=[lang,theme,mode,width].join('-');
+            if(faults.length)errors.push([label,faults]);
+            if(shots)await p.screenshot({path:shots+'/'+label+'.jpg',quality:85,fullPage:true});
+            samples++;
+          }
+        }
+        const v=await p.evaluate(async()=>(await axe.run({include:['#v-onview']})).violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>[v.id,v.nodes.slice(0,2).map(n=>n.target)]));
+        if(v.length)errors.push(v);
+      }
+    }
+    await get('#ol-city').selectOption('Moscow');
+    for(const lens of ['hidden','art','history','books']){
+      await click('[data-ol-lens="'+lens+'"]');
+      assert.equal(await get('#ol-place article').getAttribute('data-lens-id'),lens);
+    }
+    assert.deepEqual(errors,[]);
+    console.log('PASS · '+samples+' field layouts, permission denial, GPS, true bearing, video tracks, deferred grant, route pins, 4 lenses, axe');
+  }finally{await browser.close();}
+}
+audit().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());

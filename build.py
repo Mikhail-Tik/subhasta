@@ -55,7 +55,7 @@ read = lambda p: p.read_text(encoding='utf-8')
 
 DATA_ORDER = ['data_houses', 'data_market', 'data_more', 'data_people', 'data_reel', 'data_under', 'data_pulse', 'data_atlas', 'data_world', 'data_flows', 'data_globe', 'data_circle', 'data_bench', 'data_movements', 'data_live', 'data_places', 'data_nav', 'data_season', 'data_net', 'data_eye', 'data_school', 'data_landmarks', 'data_regions', 'data_history', 'data_objects', 'data_russia', 'data_geo', 'data_econ', 'data_field', 'data_onview']
 page = read(src / 'page.html')
-css = read(src / 'style.css') + '\n' + read(src / 'globe.css') + '\n' + read(src / 'circle.css') + '\n' + read(src / 'lab.css') + '\n' + read(src / 'ask.css') + '\n' + read(src / 'world.css') + '\n' + read(src / 'library.css') + '\n' + read(src / 'nav.css') + '\n' + read(src / 'polish.css') + '\n' + read(src / 'onview.css') + '\n' + read(src / 'onview_school.css') + '\n' + read(src / 'onview_walks.css')
+css = read(src / 'style.css') + '\n' + read(src / 'globe.css') + '\n' + read(src / 'circle.css') + '\n' + read(src / 'lab.css') + '\n' + read(src / 'ask.css') + '\n' + read(src / 'world.css') + '\n' + read(src / 'library.css') + '\n' + read(src / 'nav.css') + '\n' + read(src / 'polish.css') + '\n' + read(src / 'onview.css') + '\n' + read(src / 'onview_school.css') + '\n' + read(src / 'onview_walks.css') + '\n' + read(src / 'onview_lens.css')
 data = {n: read(src / f'{n}.js') for n in DATA_ORDER}
 data['data_onview'] += '\n' + read(src / 'data_onview_museums.js') + '\n' + read(src / 'data_onview_walks.js') + '\n' + read(src / 'data_onview_foot.js')
 imeta = json.load(open(root / 'data' / 'images_meta.json', encoding='utf-8'))
@@ -69,7 +69,7 @@ for ph, f in (('/*__UNDER__*/', 'under.js'), ('/*__PULSE__*/', 'pulse.js'), ('/*
     assert app.count(ph) == 1, f'app.js must carry exactly one {ph}'
     engine = read(src / f)
     if f == 'onview.js':
-        engine += '\n' + read(src / 'onview_calendar.js') + '\n' + read(src / 'onview_globe.js') + '\n' + read(src / 'onview_walks.js')
+        engine += '\n' + read(src / 'onview_calendar.js') + '\n' + read(src / 'onview_globe.js') + '\n' + read(src / 'onview_walks.js') + '\n' + read(src / 'onview_lens.js')
     app = app.replace(ph, engine)
 reel = read(src / 'reel.js')
 

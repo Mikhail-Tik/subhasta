@@ -10,11 +10,11 @@
 .ow-bar,.ow-controls,.ow-actions,.ow-lenses{flex-wrap:wrap}
 .ow-bar{border-block:1px solid var(--rule2);padding:12px 0}
 .ow-bar .ov-caption{margin-right:auto}
-.ow select,.ow input,.ow textarea,.ow button{max-width:100%;min-width:0;min-height:42px;border:1px solid var(--rule2);border-radius:2px;color:var(--ink);background:var(--paper);font:14px/1.3 var(--ui);padding:9px 12px;text-overflow:ellipsis}
-.ow button:hover,.ow button[aria-pressed=true]{background:var(--paper2);border-color:var(--gilt)}
+.ow select,.ow input,.ow textarea,.ow button:not(:where(.ov-map *)){max-width:100%;min-width:0;min-height:42px;border:1px solid var(--rule2);border-radius:2px;color:var(--ink);background:var(--paper);font:14px/1.3 var(--ui);padding:9px 12px;text-overflow:ellipsis}
+.ow button:not(:where(.ov-map *)):hover,.ow button:not(:where(.ov-map *))[aria-pressed=true]{background:var(--paper2);border-color:var(--gilt)}
 .ow .ow-primary,.ow-lenses [aria-pressed=true]{color:var(--ground);background:var(--ink)}
-.ow button:hover{color:var(--ink)}
-.ow button:disabled{opacity:.55;cursor:default}
+.ow button:not(:where(.ov-map *)):hover{color:var(--ink)}
+.ow button:not(:where(.ov-map *)):disabled{opacity:.55;cursor:default}
 .ow textarea{width:100%;height:160px}
 .ow-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--ov-gap);padding:28px 0}
 .ow-row{font:12px/1.4 var(--mono);letter-spacing:.08em;color:var(--gilt);text-transform:uppercase}

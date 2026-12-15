@@ -179,7 +179,7 @@ function ovWalkView(el,p){
           <select id="ow-start" aria-label="${t('Начать у другой площадки','Start from another venue')}"><option value="">${t('Выбрать новую точку старта','Pick a new starting point')}</option>${options.map(v=>opt(v.venueId,ovVenueName(v),'')).join('')}</select></div>`}
         <small class="ow-note">${t('Пешком по сети улиц, без времени на посещение. Проверьте входы, часы работы и билеты.','Estimates follow pedestrian paths and exclude visits. Check entrances, opening times and tickets.')} ${ovSource(ovWalkingURL(p),t('Открыть путь на карте →','Walking directions →'))}</small>
       </section>
-      <div>${ovWalkMap(p)}
+      <div>${ovWalkMap(p)}<a class="ol-enter" href="${ovFieldLink(p)}">City Lens · ${t("Открыть визир маршрута","Open route viewfinder")} →</a>
         <div class="ow-ticket">
           ${join?'':`<div class="ow-controls"><label>${t('Время в городе встречи','Local meeting time')}<input id="ow-when" type="datetime-local" min="${day}T00:00" value="${p.when}"></label>
             <label>${t('Человек','Group size')}<select id="ow-size">${Array.from({length:9},(_,i)=>opt(String(i+2),String(i+2),String(p.capacity))).join('')}</select></label></div>`}

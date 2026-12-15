@@ -66,6 +66,7 @@ function ovAddress(v,subject='',walk=true){
 }
 /** @param {string} [path] */
 function ovOpen(path=''){
+  if(ovFieldOpen(path))return;
   if(ovWalkOpen(path)){ovState.work=undefined;return;}
   const fromWork=!!ovState.work;
   ovState.work=ovWorks.get(path);
@@ -98,6 +99,7 @@ function ovOpen(path=''){
   }
 }
 function ovHash(){
+  if(ovField.active)return ovFieldHash();
   if(ovTrip.plan)return ovWalkHash();
   if(ovState.work)return 'onview/'+ovState.work.id;
   if(ovState.calendar&&ovDiary.event&&ovDiary.direct)return 'onview/events/'+ovDiary.event.id;
@@ -117,12 +119,24 @@ function ovHeader(){
   const t=ovText,calendar=ovState.calendar;
   return `<header class="ov-head"><div><h1>ON VIEW</h1><p>${t('Собрания, торги и выставки','Collections, auctions and exhibitions')}</p></div>
     <div class="ov-modes">${[t('Маршруты работ','Artwork routes'),t('Афиша и события городов','City calendar')].map((name,i)=>
-      `<button aria-pressed="${!ovTrip.plan&&calendar===!!i}" data-ov-layer="${i}">${ovIcon(i?'calendar':'globe')} ${name}</button>`).join('')}<button data-ov-layer="2" aria-pressed="${!!ovTrip.plan}">${t('Прогулки','Walks')}</button></div></header>`;
+      `<button aria-pressed="${!ovField.active&&!ovTrip.plan&&calendar===!!i}" data-ov-layer="${i}">${ovIcon(i?'calendar':'globe')} ${name}</button>`).join('')}<button data-ov-layer="2" aria-pressed="${!!ovTrip.plan}">${t('Прогулки','Walks')}</button><button data-ov-layer="3" aria-pressed="${ovField.active}">City Lens</button></div></header>`;
 }
 /** @param {HTMLElement} el */
 function ovBindLayers(el){
   $$('[data-ov-layer]',el).forEach(b=>b.onclick=()=>{
     const calendar=b.dataset.ovLayer==='1';
+    if(b.dataset.ovLayer==='3'){
+      if(ovField.active)return;
+      const city=(ovState.calendar?ovDiary.city:ovState.city)||'Moscow';
+      location.hash=ovTrip.plan?ovFieldLink(ovTrip.plan):'onview/lens/'+(ovSlugs[city]||'moscow')+'/art';
+      return;
+    }
+    if(ovField.active){
+      const city=ovSlugs[ovField.city];
+      location.hash=b.dataset.ovLayer==='2'?(ovField.route?'onview/walk/'+ovEncode(ovField.route):'onview/plan/'+ovField.target):
+        calendar?'onview/events/'+city:ovRussia.includes(ovField.city)?'onview/russia/'+city:'onview';
+      return;
+    }
     if(b.dataset.ovLayer==='2'){
       if(ovTrip.plan&&!ovTrip.invite)return;
       const city=ovState.calendar?ovDiary.city:ovState.city;

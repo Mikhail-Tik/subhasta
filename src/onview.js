@@ -414,10 +414,12 @@ function ovRecord(el,w){
   ovEvents(el,w);
 }
 function renderOnView(){
+  ovField.stop?.();
   ovRefreshDays();
   ovScene?.destroy();ovScene=undefined;
   const el=$('#v-onview');
-  if(ovTrip.plan)ovWalkView(el,ovTrip.plan);
+  if(ovField.active)ovFieldView(el);
+  else if(ovTrip.plan)ovWalkView(el,ovTrip.plan);
   else if(ovState.work?.collection)ovMuseumRecord(el,ovState.work);
   else if(ovState.work)ovRecord(el,ovState.work);
   else ovCatalogue(el);
