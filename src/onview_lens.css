@@ -127,3 +127,5 @@
 }
 
 @media(min-width:801px){#ol-route:has(#ol-jump:only-child){display:none}}
+#ol-arrival{font:15px/1.35 var(--ui);text-align:center;text-wrap:balance;border-block:1px solid #efd09877;padding:6px 0;color:#ffe1aa}
+#ol-arrival:empty{display:none}

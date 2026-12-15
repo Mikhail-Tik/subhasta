@@ -808,3 +808,140 @@ test('winter suggestions use measured street lines without inferring a reverse p
   assert.throws(()=>validatePaths(OV_PATHS,changed),/off-site/);
   assert.throws(()=>validatePaths(OV_PATHS,{...OV_LINK_PATHS,'unknown.venue':changed[key]}),/additional walking leg/);
 });
+
+// Arrival checks run against the same data as the walk planner.
+{
+  const {OV_VENUES,OV_WALKS,OV_EVENTS,OV_FOOT,ovWalkArrivals,ovArrivalCheck}=require('./check_onview');
+  const venue=id=>OV_VENUES.find(v=>v.venueId===id),event=id=>OV_EVENTS.find(e=>e.id===id);
+  const doors=OV_WALKS.find(r=>r.routeId==='three-doors').stops;
+  const london=['london-dickens','london-british-library'];
+  const plan=(when,stops=doors,subject='',programmes=[])=>({when,stops,subject,programmes});
+  const rows=(...args)=>Array.from(ovWalkArrivals(plan(...args)));
+  const states=(...args)=>rows(...args).map(a=>a.status);
+
+  test('Three Doors uses cumulative directed walking minutes without visit time',()=>{
+    const selected=[ 'tretyakov-polenov-2026','tretyakov-bakst-2026' ];
+    const route=Object.freeze(plan('2026-12-26T19:59',Object.freeze([...doors]),
+        'tretyakov-icon-symbolism-2026',Object.freeze(selected)));
+    const result=Array.from(ovWalkArrivals(route));
+    assert.deepEqual(result.map(r=>[r.venueId,r.minutes,r.time,r.status]),[
+      [doors[0],0,'19:59','within-hours'],[doors[1],3,'20:02','after-last-entry'],[doors[2],5,'20:04','after-last-entry']]);
+    assert(result.every(r=>r.url===venue(r.venueId).calendar.url&&r.hours.lastEntry==='20:00'));
+    assert.deepEqual(result,Array.from(ovWalkArrivals(route)));
+    assert.deepEqual(states('2026-12-26T21:15'),Array(3).fill('after-close'));
+  });
+
+  test('Open, last entry and close have distinct boundaries',()=>{
+    for(const [time,status] of [['09:59','before-open'],['10:00','within-hours'],['20:00','at-last-entry'],
+      ['20:01','after-last-entry'],['21:00','at-close'],['21:01','after-close']])
+      assert.equal(states('2026-12-26T'+time)[0],status);
+    assert.deepEqual(states('2026-12-26T19:57'),['within-hours','at-last-entry','after-last-entry']);
+  });
+
+  test('Holidays override hours and date ranges do not leak beyond their endpoints',()=>{
+    assert.deepEqual(states('2026-12-21T12:00'),Array(3).fill('venue-closed'));
+    assert.deepEqual(states('2027-01-01T13:58'),['before-open','within-hours','within-hours']);
+    assert.equal(rows('2027-01-01T15:00')[0].hours.open,'14:00');
+    assert.equal(rows('2027-01-02T15:00')[0].hours.open,'10:00');
+    assert.equal(rows('2027-01-10T21:00')[0].status,'at-last-entry');
+    for(const when of ['2026-12-14T12:00','2027-01-11T21:00']){
+      assert(rows(when).every(r=>r.status==='unknown'&&!r.hours&&!r.url));
+    }
+  });
+
+  test('Crossing midnight uses the arrival day and New Year hours',()=>{
+    assert.deepEqual(rows('2026-12-31T23:57').map(r=>[r.day,r.time,r.status]),[
+      ['2026-12-31','23:57','venue-closed'],['2027-01-01','00:00','before-open'],['2027-01-01','00:02','before-open']]);
+    assert.deepEqual(states('2027-01-10T23:58'),['after-close','unknown','unknown']);
+  });
+
+  test('A single documented day at the British Library gives no last-entry rule',()=>{
+    assert.deepEqual(states('2026-12-31T16:42',london),['unknown','at-close']);
+    const before=rows('2026-12-31T16:41',london)[1];
+    assert.equal(before.time,'16:59');assert.equal(before.status,'within-hours');
+    assert.equal(before.hours.lastEntry,undefined);
+    assert.equal(states('2026-12-31T16:43',london)[1],'after-close');
+    assert.equal(states('2026-12-30T16:43',london)[1],'unknown');
+  });
+
+  test('Absence of a calendar or hours never creates a visit window',()=>{
+    assert.deepEqual(states('2026-12-26T15:00',['msk-ges-2','msk-pushkin-gallery']),['unknown','unknown']);
+    const v=venue(doors[0]);
+    assert.equal(ovArrivalCheck({...v,calendar:{...v.calendar,url:undefined}},'2026-12-26','22:00').status,'unknown');
+    assert.equal(ovArrivalCheck(venue('venice-punta-dogana'),'2026-12-26','12:00').status,'outdoor');
+  });
+
+  test('A regular closure and its special ticketed programme have separate scopes',()=>{
+    const a=rows('2026-12-24T17:30',london,'london-magic-lantern-city')[0];
+    const b=rows('2026-12-24T17:30',london,'london-dickens-christmas-eve')[0];
+    assert.equal(a.status,'venue-closed');assert.equal(b.status,'special');
+    assert.equal(b.url,event('london-dickens-christmas-eve').url);
+    assert.equal(a.url,b.url);assert.equal(a.note[0],b.note[0]);assert.equal(b.hours,undefined);
+    const [building,gallery]=rows('2026-12-18T19:00',['msk-pushkin-museum','msk-pushkin-gallery'],'pushkin-pompadour');
+    assert.equal(building.status,'venue-closed');
+    assert.equal(building.url,venue('msk-pushkin-museum').calendar.exceptions[0].url);
+    assert.equal(gallery.status,'unknown');
+  });
+
+  test('An exhibition-only closure is neither a building closure nor a different programme',()=>{
+    const pair=['spb-sheremetev-palace','spb-theatre-museum'];
+    const row=rows('2026-12-21T12:00',pair,'',['spb-dmitriev'])[0];
+    assert.equal(row.status,'event-closed');assert.equal(row.url,event('spb-dmitriev').calendar.url);
+    assert.equal(states('2026-12-21T12:00',pair)[0],'unknown');
+    assert.equal(states('2026-12-18T12:00',pair,'spb-dmitriev-walk')[0],'special');
+    assert.equal(states('2026-12-21T12:00',pair,'spb-dmitriev-walk')[0],'unconfirmed');
+  });
+
+  test('Session dates do not imply hours. When midnight intervenes use the actual arrival date',()=>{
+    const stops=['msk-pushkin-gallery','msk-ges-2'],id='msk-ges2-masquerade';
+    assert.equal(states('2026-12-26T12:00',stops,id)[1],'special');
+    assert.equal(states('2026-12-25T12:00',stops,id)[1],'unconfirmed');
+    assert.equal(states('2026-12-26T23:59',stops,id)[1],'unconfirmed');
+    assert.equal(states('2026-12-26T12:00',stops,'msk-ges2-braille')[1],'unconfirmed');
+    assert.equal(states('2026-12-26T12:00',stops,'ru-monet-luncheon-pushkin')[1],'unknown');
+  });
+
+  test('An exhibition window must not apply to a separately timed performance',()=>{
+    const v=venue(doors[0]);
+    const synthetic={...event('tretyakov-icon-symbolism-2026'),category:'performance'};
+    assert.equal(ovArrivalCheck(v,'2026-12-26','21:01',synthetic).status,'special');
+    assert.equal(ovArrivalCheck(v,'2026-12-26','21:01',event('london-dickens-christmas-eve')).status,'after-close');
+  });
+
+  test('City clock advances by elapsed walking minutes across both London DST transitions',()=>{
+    assert.deepEqual(rows('2027-03-28T00:55',london).map(r=>r.time),['00:55','02:13']);
+    const fall=['london-dickens','london-tate-britain','london-tate-modern'];
+    assert.deepEqual(rows('2027-10-31T00:55',fall).map(r=>[r.minutes,r.time]),[[0,'00:55'],[58,'01:53'],[103,'01:38']]);
+    assert.deepEqual(rows('2027-03-28T01:15',london),[]);
+    assert.deepEqual(rows('2027-10-31T01:15',london),[]);
+  });
+
+  test('No implicit current time, substitutions or partial schedules',()=>{
+    for(const when of ['','2026-02-30T12:00','2026-12-26T24:00','garbage'])assert.deepEqual(rows(when),[]);
+    for(const stops of [[],['unknown',doors[0]],[doors[0],'unknown'],[doors[0],london[1]],[doors[0],doors[0]]])
+      assert.deepEqual(rows('2026-12-26T15:00',stops),[]);
+  });
+
+  test('All editorial walks respect the ordered network matrix',()=>{
+    for(const {stops} of OV_WALKS){
+      const out=rows('2026-12-26T12:00',stops);
+      assert.equal(out.length,stops.length);
+      for(let i=1;i<stops.length;i++)
+        assert.equal(out[i].minutes-out[i-1].minutes,OV_FOOT[stops[i-1]][stops[i]][1]);
+    }
+  });
+  test('a preliminary checklist never establishes admission on the arrival date',()=>{
+    const venueId='new-york-met-fifth-avenue';
+    assert.equal(ovArrivalCheck(venue(venueId),'2028-10-02','14:00',event('met-2028-cassatt')).status,'unconfirmed');
+  });
+}
+
+test('programme recommendations count the second venue on the local arrival day',()=>{
+  const {ovFriendPairs,ovVisitOptions}=require('./check_onview');
+  const pairs=ovFriendPairs('Moscow','books','history','2026-12-26',30,'msk-pushkin-gallery',true,'2026-12-26T23:55').pairs;
+  const pair=pairs.find(p=>p.stops.join('.')==='msk-pushkin-gallery.msk-scriabin');
+  assert.equal(pair.secondDay,'2026-12-27');
+  const options=ovVisitOptions(pair.stops[1],pair.secondDay).map(e=>e.id);
+  assert(options.includes('msk-scriabin-candles')&&!options.includes('msk-berezovsky-pupils'));
+  assert.equal(pair.coverage,2);
+});

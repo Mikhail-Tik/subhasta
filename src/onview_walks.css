@@ -245,3 +245,14 @@
 .ow-option-leg .ow-chart{padding:10px;max-width:520px;margin-inline:auto}
 .ow-option-leg .ow-chart .ow-row{flex-wrap:wrap;gap:4px}
 .ow-option-leg .ow-chart a{color:var(--ov-brass);padding:5px 0;font-size:12px;text-transform:none;letter-spacing:0}
+
+.ow-arrivals{border-block:1px solid var(--rule2);margin:14px 0;font:15px/1.4 var(--ui)}
+.ow-arrivals summary{cursor:pointer;padding:12px 0;color:var(--gilt)}
+.ow-arrivals p{margin:0 0 10px;font:14px/1.4 var(--ui);color:var(--ink2)}
+.ow-arrival{display:grid;grid-template-columns:minmax(5ch,22%) 1fr;gap:10px;padding:10px 0 10px 12px;border-left:2px solid var(--rule2)}
+.ow-arrival time{font:14px/1.45 var(--mono);white-space:nowrap}
+.ow-arrival[data-risk]{border-color:var(--gilt)}
+.ow-arrival[data-risk] time{color:var(--gilt);font-weight:600}
+#v-onview .ow-arrival small{display:block;margin-top:4px;font:14px/1.45 var(--ui)}
+.ow-arrival a{color:var(--gilt);text-decoration:underline}
+.ow-arrival:last-child{margin-bottom:14px}

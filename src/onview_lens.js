@@ -131,13 +131,13 @@ function ovBookmark(p,guest,index){
 }
 /** @param {OnViewPlan} p @param {number} [index] */
 const ovFieldLink=(p,index=0)=>'#onview/lens/'+ovSlugs[ovVenue(p.stops[0]).city]+'/'+p.lensId+'/'+p.stops[index]+'/'+ovEncode(p)+(ovTrip.invite?'/guest':'');
-/** @param {OnViewVenue} v @param {OnViewPlan} [plan] */
-function ovFieldNote(v,plan){
+/** @param {OnViewVenue} v @param {OnViewPlan} [plan] @param {string} [day] */
+function ovFieldNote(v,plan,day){
   const t=ovText;
   const all=OV_EVENTS.filter(e=>e.venueId===v.venueId);
   const order={current:0,scheduled:1,upcoming:2,ended:3};
   const picked=plan&&ovStopProgramme(plan,v.venueId);
-  const visit=plan?.when.slice(0,10);
+  const visit=day||plan?.when.slice(0,10);
   const options=visit?ovVisitOptions(v.venueId,visit):[];
   const e=picked||(visit?options[0]:all.sort((a,b)=>order[ovEventStatus(a)]-order[ovEventStatus(b)]||(ovEventStatus(a)==='ended'?b.to.localeCompare(a.to):a.from.localeCompare(b.from)))[0]);
   const linked=e?.workIds.map(id=>ovWorks.get(id)).find(w=>w?.collection&&w.show?.venueId===v.venueId);
@@ -149,10 +149,10 @@ function ovFieldNote(v,plan){
       <p>${esc(t(...match.collection.provenance))}</p>${match.show?esc(ovCity(match.show.city))+' · '+esc(ovHall(match.show))+' · ':''}${ovBadge(match)}</div>`:''}
     ${e?`<div><span class="ov-caption">${ovEventLabel(e)} · ${ovPeriod(e)}</span>
       <a href="#onview/events/${e.id}">${esc(t(...e.title))} →</a>
-      ${picked||visit?`<p>${picked?(ovField.eventId?t('Выбрано в афише','Calendar selection'):t('Выбрано для прогулки','Walk selection')):t('В день встречи','Meeting day')}${visit?' · '+ovDate(visit)+' · '+(ovOnDay(e,visit)?t('В программе. Уточните время.','Listed. Check the time.'):t('Сеанс не подтверждён.','Session unconfirmed.')):''}</p>`:''}
+      ${picked||visit?`<p>${picked?(ovField.eventId?t('Выбрано в афише','Calendar selection'):t('Выбрано для прогулки','Walk selection')):t('В день посещения','Visit day')}${visit?' · '+ovDate(visit)+' · '+(ovOnDay(e,visit)?t('В программе. Уточните время.','Listed. Check the time.'):t('Сеанс не подтверждён.','Session unconfirmed.')):''}</p>`:''}
       <p>${esc(t(...e.description[0]))}</p>
       ${e.category==='exhibition'&&ovEventStatus(e)!=='ended'?`<p>${ovOpeningCaveat()}</p>`:''}</div>`:''}
-    ${visit&&options.some(x=>x!==e)?`<div><span class="ov-caption">${t('Ещё в день встречи','Also on the meeting day')} · ${ovDate(visit)}</span>
+    ${visit&&options.some(x=>x!==e)?`<div><span class="ov-caption">${t('Ещё в день посещения','Also on the visit day')} · ${ovDate(visit)}</span>
       ${options.filter(x=>x!==e).map(x=>`<a href="#onview/events/${x.id}">${esc(t(...x.title))} →</a>`).join('')}</div>`:''}
     ${visit&&!options.length?`<div>${ovDate(visit)} · ${t('Подтверждённых сеансов нет.','No confirmed sessions.')} ${ovSource(v.url,t('Сверить у площадки →','Check with the venue →'))}</div>`:''}
     ${!visit&&!match&&!e?`<p>${t('Программы с подтверждёнными датами пока нет. Сверьте время визита с площадкой.','No dated programme in this edition. Check visiting hours with the venue.')}</p>`:''}
@@ -203,6 +203,7 @@ function ovFieldView(el){
           <div class="ol-target-nav"><button data-ol-step="-1" aria-label="${t('Предыдущая цель','Previous target')}">←</button><div id="ol-target" role="status" aria-atomic="true"></div><button data-ol-step="1" aria-label="${t('Следующая цель','Next target')}">→</button></div>
           <div id="ol-street"></div>
           <div id="ol-leg" class="ow-row"></div>
+          <div id="ol-arrival" role="status"></div>
           <div id="ol-reference"></div>
           <div class="ow-row ol-readout"><span id="ol-angle"></span><strong id="ol-delta"></strong><span id="ol-range" aria-describedby="ol-reference"></span></div>
           <div id="ol-precision"></div>
@@ -402,6 +403,7 @@ function ovFieldView(el){
       const next=$('[data-ol-next]',tip);
       if(next)next.onclick=()=>{choose(ids[idx+1]);focusEl(slider);scrollToEl($('.ol-scope',el));};
     }
+    $('#ol-arrival',el).textContent='';
     $('#ol-street',el).textContent=v?t(...v.address):'';
     $('#ol-target',el).textContent=v?ovVenueName(v):t('Выберите другую линзу','Try another lens');
     if(!v){
@@ -415,15 +417,20 @@ function ovFieldView(el){
     }
     const p=s.route||ovFieldPlan(v.venueId,s);
     const bridge=ovBridge({...p,lensId:s.lensId},v.venueId);
+    const arrival=ovWalkArrivals(p).find(row=>row.venueId===v.venueId);
+    if(arrival&&ovEntryRisk(arrival)){
+      $('#ol-arrival',el).textContent=t('По плану ','Planned ')+ovArrivalClock(arrival,p.when.slice(0,10))+' · '+ovArrivalLabel(arrival);
+    }
     panel.innerHTML=`<article data-venue-id="${bridge.venueId}" data-route-id="${bridge.routeId}" data-lens-id="${bridge.lensId}" data-lat="${bridge.lat}" data-lon="${bridge.lon}">
       <div class="ow-row"><span>${esc(ovCity(v.city))}</span><span>${bridge.lat.toFixed(5)}° · ${bridge.lon.toFixed(5)}°</span></div>
       <h2>${esc(ovVenueName(v))}</h2>${ovSource(v.url,t(...v.address)+' →')}
-      ${ovVisitWarning(v,p.when.slice(0,10)||ovDays.get(v.city)||NOW,s.eventId?ovEventIndex.get(s.eventId):ovStopProgramme(p,v.venueId))}
+      ${ovVisitWarning(v,arrival?.day||p.when.slice(0,10)||ovDays.get(v.city)||NOW,s.eventId?ovEventIndex.get(s.eventId):ovStopProgramme(p,v.venueId))}
+      ${arrival&&ovEntryRisk(arrival)?`<p class="ow-unconfirmed">${t('Пешком без остановок','Walking without stops')} · ${esc(ovArrivalClock(arrival,p.when.slice(0,10)))} · ${esc(ovArrivalLabel(arrival))}</p>`:''}
       ${v.outdoorStop?`<p>${esc(t(...v.outdoorStop))}</p>`:''}
       <div class="ol-links"><a href="#onview/${s.guest?'join':'walk'}/${ovEncode(p)}" >${s.route?t('К прогулке','Back to walk'):t('Собрать прогулку','Plan a walk')} →</a>
         <button disabled>${t('На улицу 1:1 · Chrono · скоро','Street 1:1 · Chrono · soon')}</button>
         <button disabled>${t('Виртуальный зал · скоро','Virtual gallery · soon')}</button></div>
-      ${s.route?'':ovExtendWalk(v.venueId,s.eventId)}${ovFieldNote(v,p)}
+      ${s.route?'':ovExtendWalk(v.venueId,s.eventId)}${ovFieldNote(v,p,arrival?.day)}
     </article>`;
   }
   function explainChoice(){

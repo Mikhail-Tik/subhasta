@@ -431,22 +431,32 @@ const ovTaskSlots=length=>length===2?[0,1,1]:length===3?[0,1,2]:[1,2,3];
  * mirror pairs, since the street graph is directed. Programmes measure
  * coverage of the two stops, never popularity or ticket availability.
  * @param {string} city @param {string} first @param {string} second
- * @param {string} day @param {number} budget @param {string} [pinned] @param {boolean} [complete] */
-function ovFriendPairs(city,first,second,day,budget,pinned='',complete=false){
-  const places=OV_VENUES.filter(v=>v.city===city&&!v.outdoorStop&&!ovClosedDays.get(v.venueId)?.has(day));
-  const programmes=new Set(OV_EVENTS.filter(e=>ovOnDay(e,day)).map(e=>e.venueId));
+ * @param {string} day @param {number} budget @param {string} [pinned] @param {boolean} [complete] @param {string} [when] */
+function ovFriendPairs(city,first,second,day,budget,pinned='',complete=false,when=''){
+  const places=OV_VENUES.filter(v=>v.city===city&&!v.outdoorStop);
+  const start=when?ovInstants(city,when):[];
+  const byDuration=new Map();
+  const programmes=new Map([[day,new Set(OV_EVENTS.filter(e=>ovOnDay(e,day)).map(e=>e.venueId))]]);
+  /** @param {string} stopDay @param {string} id */
+  function listed(stopDay,id){
+    if(!programmes.has(stopDay))programmes.set(stopDay,new Set(OV_EVENTS.filter(e=>ovOnDay(e,stopDay)).map(e=>e.venueId)));
+    return Number(programmes.get(stopDay)?.has(id));
+  }
   const choices=[];
   let minimum=Infinity;
-  for(const a of places.filter(v=>v.lensIds?.includes(first))){
+  for(const a of places.filter(v=>v.lensIds?.includes(first)&&!ovClosedDays.get(v.venueId)?.has(day))){
     for(const b of places){
       if(a===b||!b.lensIds?.includes(second))continue;
       if(pinned&&a.venueId!==pinned&&b.venueId!==pinned)continue;
       const leg=OV_FOOT[a.venueId]?.[b.venueId];
       if(!leg)continue;
+      if(start.length===1&&!byDuration.has(leg[1]))byDuration.set(leg[1],ovVenueDay(city,new Date(start[0]+leg[1]*60000)));
+      const secondDay=String(byDuration.get(leg[1])||day);
+      if(ovClosedDays.get(b.venueId)?.has(secondDay))continue;
       minimum=Math.min(minimum,leg[1]);
       if(budget&&leg[1]>budget)continue;
       const stops=[a.venueId,b.venueId];
-      choices.push({stops,leg,coverage:stops.filter(id=>programmes.has(id)).length});
+      choices.push({stops,leg,secondDay,coverage:listed(day,a.venueId)+listed(secondDay,b.venueId)});
     }
   }
   choices.sort((a,b)=>b.coverage-a.coverage||a.leg[1]-b.leg[1]||a.leg[0]-b.leg[0]);
@@ -555,3 +565,67 @@ const OV_EVENT_QUESTIONS=[
   {"works":[],"events":["spb-island-mail"],"question":["Вы нашли подарок по списку благотворительного фонда для «Новогодней почты». Кому, по сообщению Новой Голландии, поручена доставка адресату?","You picked a gift from a charity’s wish list for New Year Post. Who delivers it to the recipient under New Holland’s scheme?"],"choices":[["Самому дарителю","The donor"],["Сотрудникам почтового отделения","Post office staff"],["Волонтёрам","Volunteers"]],"correct":2,"why":["Фонды готовят списки пожеланий. Подарки собирают на острове, а до адресатов их довозят волонтёры.","Charities prepare the wish lists. Gifts are collected on the island and volunteers deliver them to recipients."]},
   {"works":[],"events":["spb-petersburg-fair"],"question":["Вы хотите спросить мастера о рисунке, который повторился на чашке и в украшении. Где на «Петербургской ярмарке» авторы представляют свои вещи?","You want to ask a maker about a motif on both a cup and a piece of jewellery. Which space does the St Petersburg Fair list for meeting the makers?"],"choices":[["В Цехе","Tsekh"],["В Доме 12","House 12"],["В «Скайлайте»","Skylight Gallery"]],"correct":0,"why":["Ярмарка проходит в Цехе. Здесь можно поговорить с авторами керамики и украшений о том, как устроен их рисунок.","The fair takes place in Tsekh. You can ask the makers of ceramics and jewellery how they build a pattern."]}
 ]
+
+// Meeting plus published walking estimates only. No time for visits, queues
+// or waiting until opening. A clock comparison never establishes admission.
+/** @typedef {{status:'outdoor'|'unknown'|'unconfirmed'|'special'|'venue-closed'|'event-closed'|
+ * 'before-open'|'within-hours'|'at-last-entry'|'after-last-entry'|'at-close'|'after-close',
+ * hours?:NonNullable<OnViewCalendar['hours']>[number],url?:string,note?:OnViewText}} OvArrivalCheck */
+/** @typedef {OvArrivalCheck & {venueId:string,minutes:number,day:string,time:string}} OvArrival */
+/** Compare the civil time on the arrival date, including a change of day.
+ * @param {OnViewVenue} v @param {string} day @param {string} time
+ * @param {OnViewEvent} [event] @returns {OvArrivalCheck} */
+function ovArrivalCheck(v,day,time,event){
+  if(v.outdoorStop)return {status:'outdoor'};
+  const c=v.calendar,exception=c?.exceptions?.find(x=>x.day===day);
+  if(event&&event.venueId===v.venueId){
+    if(ovProvisional(event)||event.bySchedule||day<event.from||day>event.to||event.sessionDates&&!event.sessionDates.includes(day))
+      return {status:'unconfirmed',url:event.dateUrl||event.url};
+    // A specific session, lecture or tour can have separate access.
+    if(event.category!=='exhibition'||event.sessionDates||event.from===event.to)
+      return {status:'special',url:event.url,note:exception?.url===event.url?exception.note:undefined};
+    if(event.calendar?.closedDates.includes(day))
+      return {status:'event-closed',url:event.calendar.url||event.url};
+  }
+  if(!c||day<c.checked||day>c.through)return {status:'unknown'};
+  if(c.closedDates.includes(day)){
+    return {status:'venue-closed',url:exception?.url||c.url||v.url,note:exception?.note};
+  }
+  const hours=c.hours?.find(r=>r.from<=day&&day<=r.to);
+  if(!hours||!c.url)return {status:'unknown'};
+  const {open,close,lastEntry}=hours;
+  const status=time<open?'before-open':
+    time>close?'after-close':time===close?'at-close':
+    lastEntry&&time>lastEntry?'after-last-entry':
+    time===lastEntry?'at-last-entry':'within-hours';
+  return {status,hours,url:c.url};
+}
+
+/** Input is a decoded plan. No timeline for missing, skipped or repeated
+ * meeting times. Advance actual minutes, then project to the city's clock.
+ * @param {Pick<OnViewPlan,'when'|'stops'|'subject'|'programmes'>} p
+ * @returns {OvArrival[]} */
+function ovWalkArrivals(p){
+  if(!p.when||!p.stops.length)return [];
+  const first=OV_VENUES.find(v=>v.venueId===p.stops[0]);
+  if(!first)return [];
+  const start=ovInstants(first.city,p.when);
+  if(start.length!==1)return [];
+  const clock=new Intl.DateTimeFormat('en-GB',{timeZone:OV_TIME_ZONES[first.city],
+    year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const chosen=[p.subject,...(p.programmes||[])].map(id=>OV_EVENTS.find(e=>e.id===id));
+  /** @type {OvArrival[]} */
+  const rows=[];
+  let minutes=0;
+  for(const [index,venueId] of p.stops.entries()){
+    const venue=OV_VENUES.find(v=>v.venueId===venueId);
+    const leg=index?OV_FOOT[p.stops[index-1]]?.[venueId]?.[1]:0;
+    if(!venue||venue.city!==first.city||!Number.isSafeInteger(leg)||leg<0)return [];
+    minutes+=leg;
+    const at=Object.fromEntries(clock.formatToParts(start[0]+minutes*60000).map(part=>[part.type,part.value]));
+    const day=at.year+'-'+at.month+'-'+at.day,time=at.hour+':'+at.minute;
+    const event=chosen.find(e=>e?.venueId===venueId);
+    rows.push({venueId,minutes,day,time,...ovArrivalCheck(venue,day,time,event)});
+  }
+  return rows;
+}

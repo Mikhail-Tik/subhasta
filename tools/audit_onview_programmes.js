@@ -282,6 +282,86 @@ async function audit(){
     await click('#ow-retry');
     assert.equal(await single.locator('[aria-pressed=true]').count(),1);
     assert.equal(await routeQuestion.locator('[aria-pressed=true]').count(),0);
+    const timed='msk-tretyakov-kadashi.msk-tretyakov-lavrushinsky.msk-tretyakov-engineering~art~4~2026-12-26T';
+    const programme='~~p1:tretyakov-icon-symbolism-2026.tretyakov-polenov-2026.tretyakov-bakst-2026';
+    const risks=get('.ow-arrival[data-risk]');
+    const late=timed+'19:59'+programme;
+    await p.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+    for(const lang of ['ru','en']){
+      if(await p.getAttribute('html','lang')!==lang)await click('#langBtn');
+      await p.waitForSelector('html[lang='+lang+'] .ow');
+      await p.goto(base+'walk/'+late);
+      await p.waitForSelector('.ow-arrivals[open] [data-arrival="after-last-entry"]');
+      assert.deepEqual(await risks.locator('time').allTextContents(),['20:02','20:04']);
+      assert.equal(await risks.locator('a').count(),2);
+      assert((await risks.allTextContents()).every(text=>text.includes('20:00')));
+      await click('[data-ow=share]');
+      const sent=await p.evaluate(()=>window.sent);
+      assert.equal(sent.url,base+'join/'+late);
+      const [file]=await Promise.all([p.waitForEvent('download'),click('[data-ow=ical]')]);
+      const ical=fs.readFileSync(await file.path(),'utf8').replaceAll('\r\n ','');
+      for(const when of ['20:00','20:02','20:04'])assert(sent.text.includes(when)&&ical.includes(when));
+      for(const width of [1920,1440,834,390,320]){
+        await p.setViewportSize({width,height:1100});
+        assert(await get('.ow-ticket').evaluate(el=>[el,...el.querySelectorAll('.ow-arrivals, .ow-arrival, time')].every(n=>n.scrollWidth<=n.clientWidth+1)));
+        if(directory&&[1440,390].includes(width)){
+          await get('.ow-ticket').screenshot({path:directory+'/last-entry-'+lang+'-'+width+'.jpg',quality:92});
+        }
+      }
+      assert.deepEqual(await p.evaluate(async()=>(await axe.run({include:['.ow-arrivals']})).violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>v.id)),[]);
+      await p.goto(sent.url);
+      await p.waitForSelector('.ow-offer');
+      assert.equal(await risks.count(),2);
+      await p.setViewportSize({width:390,height:844});
+      await click('.ol-enter');await click('[data-ol-next]');
+      await p.waitForSelector('#ol-arrival');
+      assert.match(await get('#ol-arrival').textContent(),/20:02.*20:00/);
+      await p.waitForFunction(()=>document.querySelector('#ol-arrival').getBoundingClientRect().bottom<innerHeight);
+      if(directory)await p.screenshot({path:directory+'/entry-hud-'+lang+'.jpg',quality:91});
+      await p.goto(base+'walk/'+timed+'21:15'+programme);
+      await p.waitForSelector('[data-arrival="after-close"]');
+      assert.equal(await risks.count(),3);
+      await p.goto(base+'walk/'+timed+'12:00'+programme);
+      await p.waitForSelector('[data-arrival="within-hours"]',{state:'attached'});
+      assert.equal(await risks.count(),0);
+      assert.equal(await get('.ow-arrivals[open]').count(),0);
+    }
+    const night='msk-pushkin-gallery.msk-scriabin~books~4~2026-12-26T23:55~pushkin-food';
+    for(const id of ['msk-berezovsky-pupils','msk-scriabin-candles']){
+      await p.goto(base+'walk/'+night+'~p1:'+id);
+      await p.waitForSelector('[data-selected-event="'+id+'"]');
+      const missed=id==='msk-berezovsky-pupils';
+      await click('[data-ow=share]');
+      const sent=await p.evaluate(()=>window.sent);
+      assert(sent.text.includes('27 December 2026 · 00:14'));
+      const [file]=await Promise.all([p.waitForEvent('download'),click('[data-ow=ical]')]);
+      assert(fs.readFileSync(await file.path(),'utf8').replaceAll('\r\n ','').includes('27 December 2026 · 00:14'));
+      assert.equal(await get('.ow-selected .ow-unconfirmed').count(),Number(missed));
+      await click('.ol-enter');await click('[data-ol-next]');
+      const note=get('#ol-place .ol-facts a[href$="/'+id+'"]').first().locator('..');
+      assert.match(await note.innerText(),/27 December 2026/);
+      assert.equal((await note.innerText()).includes('Session unconfirmed.'),missed);
+    }
+    await p.goto(base+'walk/'+night);
+    await p.waitForSelector('#ow-pin',{state:'attached'});
+    const pane=get('.ow-find').first();
+    if(!await pane.evaluate(el=>el.open))await pane.locator('summary').first().click();
+    await click('[data-find=friends]');
+    await get('#ow-first').selectOption('books');
+    await get('#ow-second').selectOption('history');
+    await click('[data-budget="30"]');
+    const stop=get('[data-pick-at="msk-scriabin"]');
+    for(let n=0;n<10&&!await stop.count();n++)await click('[data-ow-page="3"]:enabled');
+    assert.equal(await stop.getAttribute('data-pick-day'),'2026-12-27');
+    assert.equal(await stop.locator('[data-choose-event="msk-berezovsky-pupils"]').count(),0);
+    assert.equal(await stop.locator('[data-choose-event="msk-scriabin-candles"]').count(),1);
+    await p.setViewportSize({width:320,height:680});
+    await p.goto(base+'walk/'+timed.replace('12-26','12-31')+'23:57~');
+    await p.waitForSelector('.ow-arrival time[datetime="2027-01-01T00:00"]',{state:'attached'});
+    if(!await get('.ow-arrivals').evaluate(el=>el.open))await click('.ow-arrivals summary');
+    assert.deepEqual(await get('.ow-arrival time').allTextContents(),['23:57','00:00','00:02']);
+    assert((await get('.ow-arrival').nth(1).textContent()).includes('1 January 2027'));
+    assert(await get('.ow-arrival').evaluateAll(els=>els.every(el=>el.scrollWidth<=el.clientWidth+2)));
     assert.deepEqual(errors,[]);
     console.log('PASS · four programme pairs, invitation, QR view, calendar, guest, copy, reload, lens, dates, order, removal and malformed codes');
   }finally{await browser.close();}
