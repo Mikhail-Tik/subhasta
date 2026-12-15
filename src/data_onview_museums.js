@@ -55548,7 +55548,11 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "bySchedule": true
+    "bySchedule": true,
+    "access": [
+      "6+. На спектакль записывают группы от 25 до 35 человек. Взрослому нужен входной билет. Даты в афише охватывают весь период программы.",
+      "Ages 6+. The centre takes bookings for groups of 25 to 35 for the performance. Adults need admission tickets. The dates cover the full programme period."
+    ]
   },
   {
     "id": "spb-kuindzhi-light",
@@ -69120,12 +69124,12 @@ const OV_EVENTS=[
     ],
     "description": [
       [
-        "Программу «Ночи искусств» в Картинной галерее открыл показ коллекции одежды VANITAS дизайнера Евгения Синицы.",
-        "A presentation of designer Evgeny Sinitsa’s VANITAS clothing collection opened the Night of the Arts programme at the Picture Gallery."
+        "В программе «Ночи искусств» на улице Труда первым указан показ коллекции одежды VANITAS дизайнера Евгения Синицы.",
+        "The Picture Gallery’s Night of the Arts listing opens with Evgeny Sinitsa’s VANITAS clothing collection."
       ],
       [
-        "У музея в этот вечер работали две площадки. Найдите в афише строку с улицей Труда и посмотрите, как после модного показа начались мастер-классы по рисунку.",
-        "The museum ran events at two addresses that evening. Find the Truda Street entry in the programme and see how drawing workshops followed the fashion show."
+        "В афише музея два адреса. Найдите строку Картинной галереи и посмотрите, какие мастер-классы по рисунку стоят в расписании после показа.",
+        "The programme lists two addresses. Look for the Picture Gallery on Truda Street and see which drawing workshops were scheduled after the fashion show."
       ]
     ],
     "workIds": [],
@@ -69149,8 +69153,8 @@ const OV_EVENTS=[
     ],
     "description": [
       [
-        "На мастер-классе в Картинной галерее участникам предложили сделать быстрые наброски советской скульптуры. Параллельно другая группа рисовала интерьеры Пассажа Яушевых.",
-        "Participants in a Picture Gallery workshop made quick sketches of Soviet sculpture. At the same time, another group drew the interiors of the Yaushev Arcade."
+        "В Картинной галерее анонсировали быстрые наброски советской скульптуры. На то же время в афише поставили занятие по рисунку интерьеров Пассажа Яушевых.",
+        "The Picture Gallery advertised two workshops at the same time. One focused on quick studies of Soviet sculpture, the other on the interiors of the Yaushev Arcade."
       ],
       [
         "Попробуйте повторить упражнение вдвоём. Один рисует силуэт фигуры, другой отмечает только освещённые участки. Сравните, какой рисунок точнее передаёт объём.",
@@ -69203,7 +69207,11 @@ const OV_EVENTS=[
         }
       }
     },
-    "from": "2026-12-18"
+    "from": "2026-12-18",
+    "access": [
+      "18+. Вход свободный по регистрации. Аудитория 603 на шестом этаже.",
+      "Ages 18+. Free admission with registration. Room 603 on the sixth floor."
+    ]
   },
   {
     "id": "ekb-architecture-code",
@@ -69240,7 +69248,11 @@ const OV_EVENTS=[
         }
       }
     },
-    "from": "2026-12-19"
+    "from": "2026-12-19",
+    "access": [
+      "6+. Рекомендуют для детей 8–12 лет. Возьмите сменную обувь. Разовый билет доступен онлайн и в кассах Ельцин Центра.",
+      "Rated 6+. Recommended for ages 8–12. Bring indoor shoes. Single-session tickets are available online and at Yeltsin Center ticket offices."
+    ]
   },
   {
     "id": "ekb-sandarina",
@@ -69290,6 +69302,10 @@ const OV_EVENTS=[
     "sessionDates": [
       "2026-12-19",
       "2026-12-20"
+    ],
+    "access": [
+      "0+. Вход свободный. Маркет пройдёт в атриуме Ельцин Центра.",
+      "All ages. Free admission. The market is in the Yeltsin Center atrium."
     ]
   },
   {
@@ -69340,6 +69356,10 @@ const OV_EVENTS=[
     "sessionDates": [
       "2026-12-19",
       "2026-12-20"
+    ],
+    "access": [
+      "Маркировка 6+. Детей младше шести лет принимают только с родителями. Билет оплачивается отдельно. Возьмите сменную обувь.",
+      "Rated 6+. Children under six may attend only with a parent. A separate ticket charge applies. Bring indoor shoes."
     ]
   },
   {
@@ -69400,6 +69420,10 @@ const OV_EVENTS=[
       "2026-12-19",
       "2027-01-02",
       "2027-01-05"
+    ],
+    "access": [
+      "6+. Программу рекомендуют детям 8–12 лет. Для ребёнка и сопровождающего взрослого предусмотрены отдельные билеты.",
+      "Rated 6+. Recommended for ages 8–12. The child and accompanying adult each need their own ticket."
     ]
   },
   {
@@ -69437,7 +69461,11 @@ const OV_EVENTS=[
         }
       }
     },
-    "from": "2026-12-19"
+    "from": "2026-12-19",
+    "access": [
+      "Маркировка 6+. Детей младше шести лет принимают только с родителями. Билет оплачивается отдельно. Возьмите сменную обувь.",
+      "Rated 6+. Children under six may attend only with a parent. A separate ticket charge applies. Bring indoor shoes."
+    ]
   },
   {
     "id": "ekb-monologues",
@@ -69487,6 +69515,10 @@ const OV_EVENTS=[
     "sessionDates": [
       "2026-12-19",
       "2026-12-26"
+    ],
+    "access": [
+      "12+. Рекомендуют подросткам 12–18 лет. Возьмите сменную обувь.",
+      "Rated 12+. Recommended for ages 12–18. Bring indoor shoes."
     ]
   },
   {
@@ -69524,7 +69556,11 @@ const OV_EVENTS=[
         }
       }
     },
-    "from": "2026-12-19"
+    "from": "2026-12-19",
+    "access": [
+      "18+. Сеанс в кинозале начинается с рекламы и объявлений. Длительность этого блока можно уточнить у администратора.",
+      "Ages 18+. The cinema session opens with adverts and announcements. Ask the cinema staff about the length of this segment."
+    ]
   },
   {
     "id": "ekb-inventing-traditions",
@@ -69598,7 +69634,11 @@ const OV_EVENTS=[
         }
       }
     },
-    "from": "2026-12-24"
+    "from": "2026-12-24",
+    "access": [
+      "12+. Лекция пройдёт в медиазале. Вход платный.",
+      "Ages 12+. The lecture takes place in the Media Hall. Admission fee applies."
+    ]
   },
   {
     "id": "ekb-nutcracker-secret",
@@ -69635,7 +69675,11 @@ const OV_EVENTS=[
         }
       }
     },
-    "from": "2026-12-26"
+    "from": "2026-12-26",
+    "access": [
+      "6+. Рекомендуют детям 6–10 лет. Возьмите сменную обувь.",
+      "Rated 6+. Recommended for ages 6–10. Bring indoor shoes."
+    ]
   },
   {
     "id": "ekb-nureyev-nutcracker",
@@ -69685,6 +69729,10 @@ const OV_EVENTS=[
     "sessionDates": [
       "2026-12-26",
       "2027-01-09"
+    ],
+    "access": [
+      "6+. Показ в кинозале. Вход платный.",
+      "Ages 6+. Cinema screening. Admission fee applies."
     ]
   },
   {
@@ -69840,6 +69888,10 @@ const OV_EVENTS=[
       "2027-01-08",
       "2027-01-09",
       "2027-01-30"
+    ],
+    "access": [
+      "12+. Сбор группы в фойе Музея Бориса Ельцина.",
+      "Ages 12+. Meet in the lobby of the Boris Yeltsin Museum."
     ]
   },
   {
@@ -69930,6 +69982,10 @@ const OV_EVENTS=[
       "2027-01-04",
       "2027-01-05",
       "2027-01-07"
+    ],
+    "access": [
+      "0+. Программу рекомендуют детям 4–7 лет. Для ребёнка и сопровождающего взрослого предусмотрены отдельные билеты.",
+      "All ages. Recommended for ages 4–7. The child and accompanying adult each need their own ticket."
     ]
   },
   {
@@ -70010,6 +70066,10 @@ const OV_EVENTS=[
       "2027-01-04",
       "2027-01-06",
       "2027-01-08"
+    ],
+    "access": [
+      "6+. Программу рекомендуют детям 8–12 лет. Для ребёнка и сопровождающего взрослого предусмотрены отдельные билеты.",
+      "Rated 6+. Recommended for ages 8–12. The child and accompanying adult each need their own ticket."
     ]
   },
   {
@@ -70070,6 +70130,10 @@ const OV_EVENTS=[
       "2027-01-02",
       "2027-01-03",
       "2027-01-05"
+    ],
+    "access": [
+      "0+. Рекомендуют детям до пяти лет включительно. Базовый билет для родителя с ребёнком. За ещё одного взрослого нужно доплатить. Возьмите сменную обувь.",
+      "All ages. Recommended for ages 0–5. The standard ticket covers a parent and child. An extra adult pays a supplement. Bring indoor shoes."
     ]
   },
   {
@@ -70130,6 +70194,10 @@ const OV_EVENTS=[
       "2027-01-02",
       "2027-01-03",
       "2027-01-05"
+    ],
+    "access": [
+      "0+. Рекомендуют детям 5–9 лет. Возьмите сменную обувь. Спектакль длится 40 минут, в расписании на программу отведён час.",
+      "All ages. Recommended for ages 5–9. Bring indoor shoes. The performance lasts 40 minutes within a one-hour slot."
     ]
   },
   {
@@ -70190,6 +70258,10 @@ const OV_EVENTS=[
       "2027-01-02",
       "2027-01-05",
       "2027-01-08"
+    ],
+    "access": [
+      "12+. Занятие пройдёт в зале Свободы в музее.",
+      "Ages 12+. The workshop takes place in the museum’s Freedom Hall."
     ]
   },
   {
@@ -70250,6 +70322,10 @@ const OV_EVENTS=[
       "2027-01-03",
       "2027-01-04",
       "2027-01-09"
+    ],
+    "access": [
+      "12+. В фойе музея собирают группу для квеста от 2 до 20 человек. Рекомендуют взять мобильный телефон и надеть удобную обувь без каблука.",
+      "Ages 12+. The museum forms groups of 2 to 20 for the quest in its lobby. Bring a mobile phone and wear comfortable flat shoes, as recommended by the museum."
     ]
   },
   {
@@ -70300,6 +70376,10 @@ const OV_EVENTS=[
     "sessionDates": [
       "2027-01-04",
       "2027-01-05"
+    ],
+    "access": [
+      "12+. Сбор группы в фойе Музея Бориса Ельцина.",
+      "Ages 12+. Meet in the lobby of the Boris Yeltsin Museum."
     ]
   },
   {
@@ -70350,6 +70430,10 @@ const OV_EVENTS=[
     "sessionDates": [
       "2027-01-05",
       "2027-01-06"
+    ],
+    "access": [
+      "12+. Квест проходит в арт-галерее на втором этаже.",
+      "Ages 12+. The quest takes place in the Art Gallery on the second floor."
     ]
   },
   {
@@ -70387,7 +70471,11 @@ const OV_EVENTS=[
         }
       }
     },
-    "from": "2027-01-05"
+    "from": "2027-01-05",
+    "access": [
+      "12+. Лекция пройдёт в медиазале. Вход платный.",
+      "Ages 12+. The lecture takes place in the Media Hall. Admission fee applies."
+    ]
   },
   {
     "id": "ekb-yel-jazz",
@@ -70424,7 +70512,11 @@ const OV_EVENTS=[
         }
       }
     },
-    "from": "2027-01-05"
+    "from": "2027-01-05",
+    "access": [
+      "0+. Вход в атриум свободный по регистрации. Регистрация не гарантирует сидячего места.",
+      "All ages. Free admission to the atrium with registration. Registration does not guarantee a seat."
+    ]
   },
   {
     "id": "ekb-kickin-jass",
@@ -70461,7 +70553,11 @@ const OV_EVENTS=[
         }
       }
     },
-    "from": "2027-01-07"
+    "from": "2027-01-07",
+    "access": [
+      "0+. Вход в атриум свободный по регистрации. Регистрация не гарантирует сидячего места.",
+      "All ages. Free admission to the atrium with registration. Registration does not guarantee a seat."
+    ]
   },
   {
     "id": "ekb-horizons-dialogue",
@@ -70498,7 +70594,11 @@ const OV_EVENTS=[
         }
       }
     },
-    "from": "2027-01-10"
+    "from": "2027-01-10",
+    "access": [
+      "16+. Встреча пройдёт в арт-галерее на втором этаже.",
+      "Ages 16+. The discussion takes place in the Art Gallery on the second floor."
+    ]
   },
   {
     "id": "spb-rimsky-balakirev",

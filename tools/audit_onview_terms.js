@@ -89,6 +89,15 @@ async function audit(){
       }
       await p.click('.ol-enter');
       await check('.ol-facts',primary,i);
+      const shoes=all.find(e=>e.id==='ekb-architecture-code');
+      assert(shoes);
+      await p.setViewportSize({width:390,height:844});
+      await p.goto(base+'join/ekb-yeltsin.ekb-fine-arts~art~4~2026-12-19T09:30~~p1:'+shoes.id);
+      await p.waitForSelector('.ow-offer');
+      await check('.ow-selected',shoes,i);
+      const card=get('[data-selected-event="'+shoes.id+'"]');
+      assert.match(await card.innerText(),/сменную обувь|indoor shoes/i);
+      if(out)await card.screenshot({path:out+'/terms-ekb-'+lang+'.jpg',quality:94});
     }
     assert.deepEqual(errors,[]);
     console.log('PASS ·',all.length*2,'programme notes, pre-selection, guest, plan, field and 20 layouts');

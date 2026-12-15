@@ -1852,3 +1852,19 @@ test('walk excerpts follow the event and are backed by a dated quotation',()=>{
     assert.throws(()=>validateWalks(undefined,undefined,undefined,edit),/extracts/);
   }
 });
+test('Kazan school bookings and Yekaterinburg admission terms follow their source without creating a session',()=>{
+  const {OV_EVENTS,ovVisitOptions}=require('./check_onview');
+  const records=require('node:fs').readFileSync(require('node:path').join(__dirname,'../audit/on-view/evidence/kazan-ekaterinburg-conditions.csv'),'utf8').trim().split(/\r?\n/);
+  assert.equal(records.length,26);
+  for(const line of records.slice(1)){
+    const [id,venue,,date,url,sha,ru,en,proof]=Array.from((line+',').matchAll(/("(?:[^"]|"")*"|[^",]*),/g),
+      m=>m[1].startsWith('"')?m[1].slice(1,-1).replaceAll('""','"'):m[1]);
+    const e=OV_EVENTS.find(e=>e.id===id);
+    assert.deepEqual([e.venueId,e.checked,e.url,...e.access],[venue,date,url,ru,en]);
+    assert.match(sha,/^[0-9a-f]{64}$/);assert(proof);
+    if(id==='kzn-imperial-ball'){
+      assert.match(ru,/25 до 35/);assert(e.bySchedule);
+      assert(!ovVisitOptions(venue,'2026-12-26').some(other=>other.id===id));
+    }else assert.equal(e.venueId,'ekb-yeltsin');
+  }
+});
