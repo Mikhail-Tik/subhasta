@@ -43,6 +43,21 @@ async function audit(){
         n++;
       }
     }
+    await page.goto(url+'/people/igor-stravinsky/ru-roerich-kiss');
+    await page.waitForSelector('.op-text a[href*="/vtours/roerich/items/zh-1979/"]');
+    for(const id of ['1979','1982'])assert.equal(await page.locator('.op-branches button').filter({hasText:'Ж-'+id}).count(),1);
+    if(dir){
+      await page.setViewportSize({width:1440,height:1600});
+      await page.locator('.op-graph').screenshot({path:dir+'/stravinsky.jpg',quality:90});
+    }
+    for(const [person,work] of [['nicholas-roerich','ru-kustodiev-roerich'],['boris-kustodiev','ru-kustodiev-bilibin'],['ivan-bilibin','ru-bilibin-ship']]){
+      await page.click('.op-more a[href*="/people/'+person+'/"]');
+      await page.click('[data-op-work="'+work+'"]');
+      assert(page.url().endsWith('/people/'+person+'/'+work));
+    }
+    await page.goto(url+'/people/evdokia-glebova/ru-filonov-feast');
+    await page.waitForSelector('.op-gift');
+    assert.match(await page.locator('.op-gift').innerText(),/Glebova.+1977/);
     const many=[...OV_PEOPLE].sort((a,b)=>b.links.length-a.links.length)[0];
     await page.setViewportSize({width:390,height:844});
     await page.goto(url+'/people/'+many.id);

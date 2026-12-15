@@ -11,7 +11,8 @@ const ovRelationLabels={
   monument:['Памятник','Monument'],interpretation:['Интерпретация','Interpretation'],
   namesake:['В честь писателя','Namesake'],theatre:['Театр','Theatre'],
   'backstage-access':['За кулисами','Backstage'],'exhibition-context':['Контекст выставки','Exhibition context'],
-  'production-context':['Контекст постановки','Production context']
+  'production-context':['Контекст постановки','Production context'],
+  donor:['Дар музею','Museum gift']
 };
 /** @param {string} path */
 function ovOpenPerson(path){
@@ -47,7 +48,7 @@ function ovPersonView(el,person,active){
         return `<button data-op-work="${edge.workId}" aria-pressed="${edge===active}">
           <span>${label(i+1)} · ${t(...ovRelationLabels[edge.kind])}</span>
           <strong>${esc(ovTitle(work))}</strong>
-          <small>${esc(ovArtist(work))} · ${esc(ovYear(work))}</small>
+          <small>${esc(ovArtist(work))} · ${esc(ovYear(work))}${work.collection.inventory?' · '+esc(work.collection.inventory):''}</small>
         </button>`;
       }).join('')}</div>
       <section class="op-display" aria-label="${t('Текущая работа','Selected work')}">
@@ -74,9 +75,10 @@ function ovPersonView(el,person,active){
       <div class="op-text">
         <div class="ov-caption">${label(position)} · ${t(...ovRelationLabels[edge.kind])}</div>
         <p>${esc(t(...edge.relation))}</p>
-        <div>${ovSource(edge.url,t('Проверить по музею','Museum evidence')+' →')} · ${ovChecked(w)}</div>
+        <div>${ovSource(edge.url,(edge.url===w.show?.extraUrl?t('Документ выставки','Exhibition record'):t('Проверить по музею','Museum evidence'))+' →')} · ${ovChecked(w)}</div>
         <h2><a href="#onview/${w.id}">${esc(ovTitle(w))} →</a></h2>
-        <small>${esc(ovArtist(w))} · ${esc(ovYear(w))} · ${esc(ovSize(w))}</small>
+        <small>${esc(ovArtist(w))} · ${esc(ovYear(w))} · ${esc(ovSize(w))}${w.collection.inventory?' · '+esc(w.collection.inventory):''}</small>
+        ${edge.kind==='donor'?`<blockquote class="op-gift">${esc(t(...w.collection.provenance))}</blockquote>`:''}
         <div class="op-more">${ovPeopleLinks(w.id,person.id)}${ovCompareLink(w)}${ovWorkWalk(w)}</div>
       </div>`;
   }

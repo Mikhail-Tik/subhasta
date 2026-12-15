@@ -513,3 +513,5 @@
 #ov-feature .ov-pair-entry:hover span{text-decoration:underline}
 .oc-origin{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;padding:10px 0 18px;color:var(--ink2);font:15px/1.4 var(--ui)}
 .oc-origin a:first-of-type{font:20px/1.35 var(--read)}
+
+.op-text .op-gift{margin:14px 0 0;padding:2px 14px;border-left:1px solid var(--ov-brass);color:#f1ebde;font:italic 18px/1.45 var(--read)}

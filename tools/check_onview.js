@@ -374,7 +374,7 @@ function validatePaths(paths=OV_PATHS){
 }
 function validatePeople(people=OV_PEOPLE){
   const ids=new Set(),works=new Map(OV_COLLECTION.map(w=>[w.id,w]));
-  const types=new Set(['artist','designer','composer','literary-author','depicted','critic','monument','interpretation','namesake','theatre','backstage-access','exhibition-context','production-context']);
+  const types=new Set(['artist','designer','composer','literary-author','depicted','critic','monument','interpretation','namesake','theatre','backstage-access','exhibition-context','production-context','donor']);
   const bilingual=p=>Array.isArray(p)&&p.length===2&&p.every(nonempty);
   for(const p of people){
     assert(/^[a-z][a-z0-9-]*$/.test(p.id)&&!ids.has(p.id)&&bilingual(p.name)&&bilingual(p.role),'person identifier');
@@ -384,6 +384,11 @@ function validatePeople(people=OV_PEOPLE){
       const w=works.get(l.workId);
       assert(w&&types.has(l.kind)&&bilingual(l.relation),'person connection');
       assert([w.collection.url,w.show?.extraUrl,w.show?.url].includes(l.url)&&nonempty(l.url),'connection source');
+      if(l.kind==='donor'){
+        const surname=p.name[1].trim().split(/\s+/).at(-1);
+        assert(l.url===w.collection.url&&w.collection.provenance[1].includes(surname)&&
+          /\b(gift|gave|given|donated)\b/i.test(w.collection.provenance[1]),'unsupported gift attribution');
+      }
       if(['artist','designer'].includes(l.kind))assert(p.name[0]===w.artistRu,'incorrect artist attribution');
       institutional(l.url);
     }

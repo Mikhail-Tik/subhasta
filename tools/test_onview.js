@@ -594,3 +594,22 @@ test('rolling calendars supplement direct pages, with dated listings and discret
   const candles=day=>ovVisitOptions('msk-scriabin','2026-12-'+day).some(e=>e.id==='msk-scriabin-candles');
   assert(candles(27)&&!candles(28)&&!candles(29)&&candles(30));
 });
+
+test('stage credits, portraits and documented gifts keep different roles',()=>{
+  const {validatePeople,OV_PEOPLE}=require('./check_onview');
+  const get=id=>OV_PEOPLE.find(p=>p.id===id);
+  for(const id of ['ru-roerich-kiss','ru-roerich-kiss-1982']){
+    for(const [name,kind] of [['nicholas-roerich','designer'],['igor-stravinsky','composer']]){
+      const edge=get(name).links.find(e=>e.workId===id);
+      assert.equal(edge.kind,kind);
+      assert.equal(edge.url,works.find(w=>w.id===id).show.extraUrl);
+    }
+  }
+  const choreography=get('vaslav-nijinsky').links.find(e=>e.workId==='ru-roerich-kiss');
+  assert.equal(choreography.kind,'production-context');
+  assert.equal(choreography.url,works.find(w=>w.id===choreography.workId).show.extraUrl);
+  const g=get('evdokia-glebova');
+  assert.equal(g.links.filter(l=>l.kind==='donor').length,5);
+  assert.equal(g.links.find(l=>l.workId==='ru-filonov-glebova').kind,'depicted');
+  assert.throws(()=>validatePeople([{...g,name:['Николай Рерих','Nicholas Roerich']}]));
+});
