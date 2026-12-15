@@ -3,6 +3,9 @@
 /** @type {Record<string,Record<string,[number,number]>>} */
 // Venice pairs checked with walking-only steps via bridges. A default table can include ferries.
 const OV_FOOT={
+  "yar-governor":{"yar-foreign":[187,2],"yar-chambers":[783,10]},
+  "yar-foreign":{"yar-chambers":[694,9],"yar-governor":[187,2]},
+  "yar-chambers":{"yar-governor":[783,10],"yar-foreign":[694,9]},
   "venice-giardini":{"venice-arsenale":[753,10],"venice-palazzo-grassi":[2730,36],"venice-accademia":[2745,37],"venice-guggenheim":[3023,40],"venice-punta-dogana":[3556,47],"venice-rezzonico":[3316,45]},
   "venice-arsenale":{"venice-giardini":[753,10],"venice-palazzo-grassi":[2020,27],"venice-accademia":[2036,27],"venice-guggenheim":[2314,31],"venice-punta-dogana":[2847,38],"venice-rezzonico":[2607,35]},
   "venice-palazzo-grassi":{"venice-giardini":[2730,36],"venice-arsenale":[2020,27],"venice-accademia":[455,6],"venice-guggenheim":[733,10],"venice-punta-dogana":[1266,17],"venice-rezzonico":[1026,14]},

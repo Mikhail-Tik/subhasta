@@ -197,6 +197,16 @@ async function audit(){
     await page.fill('#ov-q','Nave nave moe');
     assert.equal(await find('.ov-map').getAttribute('data-origin'),'Paris');
     assert.equal(await find('.ov-map').getAttribute('data-destination'),'Moscow');
+    await nav('onview/events/yar-repin','#ov-feature .ov-artlist summary');
+    assert.equal(await find('#ov-event-city').inputValue(),'Yaroslavl');
+    assert.equal(await find('#ov-feature .ov-artlist a').count(),2);
+    await click('#ov-feature .ov-artlist summary');
+    await click('#ov-feature a[href="#onview/ru-repin-self-1878"]');
+    await page.waitForSelector('#ov-record .ov-history');
+    assert.equal(await find('.ov-map').getAttribute('data-origin'),'Saint Petersburg');
+    assert.equal(await find('.ov-map').getAttribute('data-destination'),'Yaroslavl');
+    assert(await find('#ov-record [href$="IMG_7183.jpeg"]').count());
+    assert(await find('#ov-record [href*="/vtours/repin/"]').count());
     await nav('onview/events/moma-1973-theatre','#ov-feature .ov-history-note');
     assert.match(await find('#ov-feature .ov-artlist').textContent(),/2007\.49\.35/);
     await click('#ov-feature .ov-artlist summary');

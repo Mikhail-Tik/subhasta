@@ -1060,7 +1060,9 @@ function ovQuizMarkup(quiz,subset){
           const w=ovWorks.get(id);
           if(!w?.collection)return '';
           const details=w.eventSources?.['flv-paris-morozov']||[w.show?.url,w.show?.extraUrl].find(url=>url?.includes('#page='))||w.show?.extraUrl||w.show?.url;
-          return `<div>${ovSource(w.collection.url,ovArtist(w)+' · '+w.collection.inventory+' →')}${details?ovSource(details,t('Показ →','Display →')):''}<a href="#onview/${w.id}">${t('Карточка','Work record')} →</a></div>`;
+          const study=w.id==='ru-repin-barge-haulers'&&w.collection.extraUrl;
+          return `<div>${ovSource(w.collection.url,ovArtist(w)+' · '+w.collection.inventory+' →')}
+            ${study?ovSource(study,t('Эскиз · Ж-7928 →','Study · Ж-7928 →')):''}${details?ovSource(details,t('Показ →','Display →')):''}<a href="#onview/${w.id}">${t('Карточка','Work record')} →</a></div>`;
         }).join(' ')}</div>
       <div>${q.choices.map((a,j)=>`<button data-answer="${j}" aria-pressed="false">${esc(t(...a))}</button>`).join('')}<p role="status"></p></div>
     </div>`).join('')}

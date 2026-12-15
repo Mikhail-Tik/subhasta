@@ -2,6 +2,7 @@
 // or a display. Institution-only works produce city counts but no street pin.
 /** @type {Record<string,OnViewInstitution>} */
 const OV_COLLECTION_OWNERS={
+  "yarartmuseum":{"catalogueHost":"yarartmuseum.ru","routeId":"yar-volga","name":["Ярославский художественный музей","Yaroslavl Art Museum"],"city":"Yaroslavl","url":"https://yarartmuseum.ru/"},
   pushkin:{routeId:'volkhonka',catalogueHost:'collection.pushkinmuseum.art',name:['ГМИИ им. А. С. Пушкина','Pushkin State Museum of Fine Arts'],city:'Moscow',url:'https://pushkinmuseum.art/'},
   rusmuseum:{catalogueHost:'rusmuseumvrm.ru',routeId:'ink',name:['Государственный Русский музей','State Russian Museum'],city:'Saint Petersburg',url:'https://rusmuseum.ru/'},
   tretyakov:{routeId:'three-doors',catalogueHost:'my.tretyakov.ru',name:['Государственная Третьяковская галерея','State Tretyakov Gallery'],city:'Moscow',url:'https://www.tretyakovgallery.ru/'}
@@ -2646,6 +2647,98 @@ const OV_VENUES=[
       ],
       "url": "https://wellcomecollection.org/visit-us/opening-times"
     }
+  },
+  {
+    "venueId": "yar-governor",
+    "city": "Yaroslavl",
+    "name": [
+      "Губернаторский дом",
+      "Governor’s House"
+    ],
+    "address": [
+      "Волжская набережная, 23",
+      "23 Volzhskaya Embankment"
+    ],
+    "lat": 57.627852,
+    "lon": 39.896127,
+    "url": "https://yarartmuseum.ru/contacts/gubernatorskiy-dom/",
+    "lensIds": [
+      "art",
+      "history"
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28",
+        "2027-01-01",
+        "2027-01-04"
+      ],
+      "url": "https://yarartmuseum.ru/contacts/gubernatorskiy-dom/"
+    }
+  },
+  {
+    "venueId": "yar-foreign",
+    "city": "Yaroslavl",
+    "name": [
+      "Музей зарубежного искусства",
+      "Museum of Foreign Art"
+    ],
+    "address": [
+      "Советская площадь, 2",
+      "2 Sovetskaya Square"
+    ],
+    "lat": 57.627082,
+    "lon": 39.895763,
+    "url": "https://yarartmuseum.ru/contacts/muzey-zarubezhnogo-iskusstva/",
+    "lensIds": [
+      "art",
+      "hidden",
+      "books"
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28",
+        "2027-01-01",
+        "2027-01-04"
+      ],
+      "url": "https://yarartmuseum.ru/contacts/muzey-zarubezhnogo-iskusstva/"
+    }
+  },
+  {
+    "venueId": "yar-chambers",
+    "city": "Yaroslavl",
+    "name": [
+      "Митрополичьи палаты",
+      "Metropolitan’s Chambers"
+    ],
+    "address": [
+      "Волжская набережная, 1",
+      "1 Volzhskaya Embankment"
+    ],
+    "lat": 57.623471,
+    "lon": 39.902343,
+    "url": "https://yarartmuseum.ru/contacts/mitropolichi-palaty/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28",
+        "2027-01-01",
+        "2027-01-04"
+      ],
+      "url": "https://yarartmuseum.ru/contacts/mitropolichi-palaty/"
+    }
   }
 ];
 /** @type {OnViewMuseum[]} */
@@ -4914,17 +5007,19 @@ const OV_COLLECTION=[
       "extraUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._burlaki_na_volge._1870._zh-7928/index.php"
     },
     "show": {
-      "venueId": "spb-rusmuseum-mikhailovsky",
-      "venue": "State Russian Museum, Mikhailovsky Palace",
-      "city": "Saint Petersburg",
-      "title": "Russian Art of the Second Half of the 19th Century",
-      "titleRu": "Русское искусство второй половины XIX века",
-      "url": "https://rusmuseum.ru/exhibitions/permanent-expo/russian-art-of-second-half-of-xix-century/",
-      "permanent": true
+      "venueId": "yar-governor",
+      "venue": "Governor’s House",
+      "city": "Yaroslavl",
+      "title": "Ilya Repin",
+      "titleRu": "Илья Репин",
+      "url": "https://yarartmuseum.ru/exhibitions/ilya-repin/",
+      "from": "2026-10-24",
+      "to": "2027-02-14",
+      "extraUrl": "https://yarartmuseum.ru/exhibitions/sbornye-ekskursii-repin/"
     },
     "note": [
-      "В музейном каталоге есть и одноимённый эскиз 1870 года. Большая картина размером 132 × 283 см датирована 1870–1873 годами.",
-      "The collection also includes a sketch with the same title from 1870. The large painting measures 132 × 283 cm and dates from 1870–73."
+      "Ярославский музей называет главным полотном «Бурлаков на Волге» 1870–1873 годов. Одноимённый эскиз Ж-7928 датирован 1870 годом. Для рамы взят размер из русской версии записи Ж-4056 — 132 × 283 см. Английская версия даёт 131,5 × 281 см. Организатор размеры не приводит.",
+      "Yaroslavl Art Museum names the 1870–1873 painting as the centrepiece. The study with the same title, Ж-7928, dates to 1870. The frame uses 132 × 283 cm from the Russian entry for Ж-4056. Its English version gives 131.5 × 281 cm. The host museum lists no dimensions."
     ],
     "checked": "2026-12-15"
   },
@@ -26990,23 +27085,24 @@ const OV_COLLECTION=[
       ]
     },
     "show": {
-      "venueId": "spb-rusmuseum-benois",
-      "venue": "State Russian Museum, Benois Wing",
-      "city": "Saint Petersburg",
-      "title": "Ilya Repin. The 175th Anniversary of His Birth",
-      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
-      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._avtoportret._1878._zh-4063/index.php",
-      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
-      "from": "2019-10-03",
-      "to": "2020-03-09"
+      "venueId": "yar-governor",
+      "venue": "Governor’s House",
+      "city": "Yaroslavl",
+      "title": "Ilya Repin",
+      "titleRu": "Илья Репин",
+      "url": "https://yarartmuseum.ru/exhibitions/ilya-repin/",
+      "from": "2026-10-24",
+      "to": "2027-02-14",
+      "extraUrl": "https://yarartmuseum.ru/upload/iblock/f79/uba5kk8537lo6xygzq535vni1cjyvgef/IMG_7183.jpeg"
     },
     "note": [
-      "У первого зала хронологический подзаголовок «1864–1873». Он относится к учёбе в Академии. На этикетке самого автопортрета стоит 1878 год.",
-      "The dates 1864–1873 in the room one heading refer to studies at the Academy. The self-portrait’s own label gives 1878."
+      "На фотографии из зала Ярославского музея читается этикетка «Автопортрет», 1878, холст, масло, собрание Русского музея. Номер Ж-4063 и размер 60,5 × 49,6 см даёт каталог Русского музея.",
+      "An installation photograph from Yaroslavl shows the label for Self-Portrait, 1878, oil on canvas, State Russian Museum. The lender’s catalogue gives the number Ж-4063 and dimensions of 60.5 × 49.6 cm."
     ],
     "checked": "2026-12-15",
     "eventSources": {
-      "rm-repin-2019": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._avtoportret._1878._zh-4063/index.php"
+      "rm-repin-2019": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._avtoportret._1878._zh-4063/index.php",
+      "yar-repin": "https://yarartmuseum.ru/upload/iblock/f79/uba5kk8537lo6xygzq535vni1cjyvgef/IMG_7183.jpeg"
     }
   },
   {
@@ -33530,6 +33626,126 @@ const OV_COLLECTION=[
     "checked": "2026-12-15",
     "yearRu": "Между 1762 и 1764",
     "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/borovikovskiy_v._l._portret_aleksandra_i._1802-1803._zh-3161/index.php"
+  },
+  {
+    "id": "yar-kuznetsov-bebutova",
+    "artist": "Pavel Kuznetsov",
+    "artistRu": "Павел Кузнецов",
+    "title": "Portrait of E. M. Bebutova",
+    "titleRu": "Портрет Е. М. Бебутовой",
+    "year": "1918",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "134 × 115 cm",
+    "collection": {
+      "url": "https://yarartmuseum.ru/about/collections/painting-xx-xxi/",
+      "provenance": [
+        "В 1918 году художник передал портрет в Третьяковскую галерею. В Ярославский художественный музей картина поступила в 1927 году из Государственного музейного фонда.",
+        "The artist gave the portrait to the Tretyakov Gallery in 1918. It reached Yaroslavl Art Museum from the State Museum Fund in 1927."
+      ],
+      "institutionId": "yarartmuseum",
+      "inventory": "Ж-340"
+    },
+    "show": null,
+    "note": [
+      "В разделе «Живопись XX–XXI века» найдите портрет по номеру Ж-340. В графе о поступлении указаны две даты и две разные коллекции.",
+      "In the section on twentieth- and twenty-first-century painting, look for Ж-340. The acquisition history names two dates and two different collections."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "yar-roerich-yarilo",
+    "artist": "Nicholas Roerich",
+    "artistRu": "Николай Рерих",
+    "title": "Yarilo’s Valley. Set Design for Nikolai Rimsky-Korsakov’s Opera The Snow Maiden",
+    "titleRu": "Ярилина долина. Эскиз декорации к опере Н. А. Римского-Корсакова «Снегурочка»",
+    "year": "1908",
+    "medium": [
+      "Картон, темпера",
+      "tempera on cardboard"
+    ],
+    "size": "48.5 × 65 cm",
+    "collection": {
+      "url": "https://yarartmuseum.ru/about/collections/illustration/",
+      "provenance": [
+        "Поступил в 1927 году из Государственного музейного фонда в Москве.",
+        "Received in 1927 from the State Museum Fund in Moscow."
+      ],
+      "institutionId": "yarartmuseum",
+      "inventory": "Р-5389"
+    },
+    "show": null,
+    "note": [
+      "Каталог рисунка даёт номер Р-5389. Лист размером 48,5 × 65 см показывает замысел сцены. Когда и в каком театре его воплотили, карточка не сообщает.",
+      "The drawing record gives the number Р-5389. The 48.5 × 65 cm sheet shows a stage design. The record does not specify a production date or theatre."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "yar-voitynskaya-gippius",
+    "artist": "Nadezhda Voitinskaya-Levidova",
+    "artistRu": "Надежда Войтинская-Левидова",
+    "title": "Portrait of Zinaida Gippius",
+    "titleRu": "Портрет Зинаиды Гиппиус",
+    "year": "1909",
+    "medium": [
+      "Бумага, литография",
+      "lithograph on paper"
+    ],
+    "size": "22.4 × 20 cm",
+    "collection": {
+      "url": "https://yarartmuseum.ru/about/collections/engraving/",
+      "provenance": [
+        "Музей приобрёл литографию у Т. В. Хвостенко в 1981 году.",
+        "The museum purchased the lithograph from T. V. Khvostenko in 1981."
+      ],
+      "institutionId": "yarartmuseum",
+      "inventory": "Л-1498"
+    },
+    "show": null,
+    "note": [
+      "В разделе «Гравюра и печатная графика» портрет стоит под номером Л-1498. Сокращение «Л» рядом с размерами обозначает весь лист.",
+      "In the print collection the portrait is numbered Л-1498. The letter Л beside the measurements refers to the full sheet."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "yar-procession-cross",
+    "artist": "Unknown artist",
+    "artistRu": "Неизвестный мастер",
+    "title": "Procession of the Precious Wood of the Cross",
+    "titleRu": "Происхождение Честных Древ Креста",
+    "year": "Early 16th century",
+    "medium": [
+      "Дерево, левкас, темпера",
+      "tempera and gesso on wood"
+    ],
+    "size": "135 × 112 cm",
+    "collection": {
+      "url": "https://yarartmuseum.ru/about/collections/drevnerusskoe-iskusstvo/",
+      "provenance": [
+        "Поступила в конце 1920-х годов. В открытой карточке не назван прежний владелец.",
+        "Acquired in the late 1920s. The public record does not name the previous owner."
+      ],
+      "venueId": "yar-chambers"
+    },
+    "show": {
+      "venueId": "yar-chambers",
+      "venue": "Metropolitan’s Chambers",
+      "city": "Yaroslavl",
+      "title": "Early Russian Art, 13th–17th Centuries",
+      "titleRu": "Древнерусское искусство XIII–XVII веков",
+      "url": "https://yarartmuseum.ru/exhibitions/drevnerusskoe-iskusstvo-xii-xvii-vekov/",
+      "permanent": true
+    },
+    "note": [
+      "В разделе древнерусского искусства указаны начало XVI века и размер 135 × 112 см. Описание второго зала называет икону по полному заглавию. Инвентарный номер в открытой карточке отсутствует.",
+      "The Early Russian Art catalogue dates the 135 × 112 cm icon to the early sixteenth century. The second room description gives its full title. The public record has no inventory number."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Начало XVI века"
   }
 ];
 /** @type {OnViewEvent[]} */
@@ -48598,6 +48814,274 @@ const OV_EVENTS=[
     ],
     "checked": "2026-12-15",
     "sourceKind": "exhibitionHistory"
+  },
+  {
+    "id": "yar-repin",
+    "venueId": "yar-governor",
+    "category": "exhibition",
+    "title": [
+      "Илья Репин",
+      "Ilya Repin"
+    ],
+    "from": "2026-10-24",
+    "to": "2027-02-14",
+    "url": "https://yarartmuseum.ru/exhibitions/ilya-repin/",
+    "description": [
+      [
+        "В Губернаторском доме показывают произведения Репина из Русского музея. Главным полотном выставки музей называет «Бурлаков на Волге» 1870–1873 годов.",
+        "The Governor’s House presents works by Repin from the State Russian Museum. The host museum identifies Barge Haulers on the Volga of 1870–1873 as the exhibition’s centrepiece."
+      ],
+      [
+        "Выберите одного из бурлаков и опишите, куда он смотрит. Затем найдите автопортрет Репина. По сведениям музея, художнику было 34 года.",
+        "Pick one of the haulers and describe where he is looking. Then look for Repin’s self-portrait. The museum says he was 34 when he painted it."
+      ]
+    ],
+    "workIds": [
+      "ru-repin-barge-haulers",
+      "ru-repin-self-1878"
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "yar-falk",
+    "venueId": "yar-governor",
+    "category": "exhibition",
+    "title": [
+      "Личная история. Роберт Фальк и Андрей Юмашев",
+      "A Personal Story. Robert Falk and Andrey Yumashev"
+    ],
+    "from": "2026-09-25",
+    "to": "2027-01-17",
+    "url": "https://yarartmuseum.ru/exhibitions/lichnaya-istoriya/",
+    "description": [
+      [
+        "Роберт Фальк и лётчик Андрей Юмашев познакомились в 1936 году в Ле-Бурже под Парижем. Юмашев помогал другу с мастерской, а у Фалька учился живописи.",
+        "Robert Falk and pilot Andrey Yumashev met at Le Bourget outside Paris in 1936. Yumashev helped his friend secure a studio and studied painting with him."
+      ],
+      [
+        "В собрании Ярославского художественного музея сохранились работы обоих друзей. Начните с «Сосен» Фалька 1922 года. Какие цвета он оставил для вечернего света?",
+        "Yaroslavl Art Museum holds works by both friends. Start with Falk’s Pines, an Evening Landscape of 1922. Which colours did he choose for the evening light?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "yar-cinderella",
+    "venueId": "yar-governor",
+    "category": "performance",
+    "title": [
+      "Золушка, Новогодний бал и сказочное приключение",
+      "Cinderella, a New Year’s Ball and a Fairy-Tale Adventure"
+    ],
+    "from": "2026-12-25",
+    "to": "2026-12-30",
+    "url": "https://yarartmuseum.ru/exhibitions/zolushka-novogodniy-bal-i-skazochnoe-priklyuchenie/",
+    "description": [
+      [
+        "В парадных залах Губернаторского дома Принц ищет Золушку. У него осталась хрустальная туфелька. Помочь в поисках приглашают детей от пяти до десяти лет.",
+        "In the state rooms of the Governor’s House, the Prince is looking for Cinderella. A glass slipper is his only clue. Children aged five to ten can join the search."
+      ],
+      [
+        "25 декабря спектакль начинается в 11:00 и 15:00. 26, 27 и 30 декабря к этим двум сеансам добавляется представление в 13:00.",
+        "On 25 December performances start at 11 am and 3 pm. On 26, 27 and 30 December there is an additional performance at 1 pm."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "sessionDates": [
+      "2026-12-25",
+      "2026-12-26",
+      "2026-12-27",
+      "2026-12-30"
+    ],
+    "dateUrl": "https://yarartmuseum.ru/exhibitions/meropriyatiya-v-muzee-dekabr-2026/"
+  },
+  {
+    "id": "yar-film-music",
+    "venueId": "yar-governor",
+    "category": "concert",
+    "title": [
+      "Новогодний вечер в музее. Музыкальная кинолента",
+      "New Year’s Eve at the Museum. A Musical Film Reel"
+    ],
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "url": "https://yarartmuseum.ru/exhibitions/novogodniy-vecher-v-muzee-muzykalnaya-kinolenta/",
+    "description": [
+      [
+        "Вечером 31 декабря в Губернаторском доме сыграют музыку из кино. Среди исполнителей Дед Мороз с саксофоном и Снегурочка со скрипкой.",
+        "On New Year’s Eve the Governor’s House hosts an evening of film music. Listen for two unusual players, Father Frost on saxophone and the Snow Maiden on violin."
+      ],
+      [
+        "Гостей собирают в 18:00, концерт начинается в 18:30. Угадайте фильм по первым тактам, затем обменяйтесь подсказками с друзьями.",
+        "Guests arrive from 6 pm for a 6.30 pm concert. Try to name a film from its opening bars and trade clues with your friends."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://yarartmuseum.ru/exhibitions/meropriyatiya-v-muzee-dekabr-2026/"
+  },
+  {
+    "id": "yar-moonlight",
+    "venueId": "yar-governor",
+    "category": "concert",
+    "title": [
+      "В лунном сиянии",
+      "In the Moonlight"
+    ],
+    "from": "2027-01-08",
+    "to": "2027-01-08",
+    "url": "https://yarartmuseum.ru/exhibitions/kontsert-v-lunnom-siyanii/",
+    "description": [
+      [
+        "8 января в 16:00 в Парадном зале Губернаторского дома меццо-сопрано Юлия Меннибаева исполнит арии и романсы.",
+        "At 4 pm on 8 January, mezzo-soprano Yulia Mennibaeva sings arias and romances in the state hall of the Governor’s House."
+      ],
+      [
+        "В программе соседствуют Беллини, Бизе, Мусоргский и Чайковский. Выберите две мелодии и сравните, в какой из них певица дольше удерживает одну гласную.",
+        "The programme includes Bellini, Bizet, Mussorgsky and Tchaikovsky. Pick two melodies and listen for the one in which the singer holds a single vowel longer."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "yar-dutch",
+    "venueId": "yar-foreign",
+    "category": "exhibition",
+    "title": [
+      "Голландская коллекция Ярославского художественного музея",
+      "The Dutch Collection of Yaroslavl Art Museum"
+    ],
+    "from": "2026-11-14",
+    "to": "2027-02-28",
+    "url": "https://yarartmuseum.ru/exhibitions/gollandskaya-kollektsiya-yaroslavskogo-khudozhestvennogo-muzeya/",
+    "description": [
+      [
+        "В Музее зарубежного искусства выставлены шесть подлинных рисунков XVII века. Среди авторов Давид Тенирс Младший и Паулюс Поттер.",
+        "The Museum of Foreign Art shows six original seventeenth-century drawings. The artists include David Teniers the Younger and Paulus Potter."
+      ],
+      [
+        "Сравните с ними гравюры по картинам Ван Дейка и Йорданса. Где на листе стоит имя автора картины и где можно найти имя гравёра?",
+        "Compare them with prints after paintings by Van Dyck and Jordaens. Where on the sheet can you find the painter’s name and where does the engraver sign?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "yar-stitch",
+    "venueId": "yar-foreign",
+    "category": "exhibition",
+    "title": [
+      "Могу я крестиком, могу я козликом…",
+      "I Can Cross-Stitch, I Can Herringbone…"
+    ],
+    "from": "2026-12-26",
+    "to": "2027-07-04",
+    "url": "https://yarartmuseum.ru/exhibitions/mogu-ya-krestikom-mogu-ya-kozlikom-/",
+    "description": [
+      [
+        "На двух вышитых панно повторяется «Берёзовая роща» Куинджи. Обе работы выполнены крестом. Одну из них Тамара Половинкина вышила в начале 1940-х годов.",
+        "Two embroidered panels take their subject from Kuindzhi’s Birch Grove. Both use cross-stitch. Tamara Polovinkina made one of them in the early 1940s."
+      ],
+      [
+        "Выберите по одному белому стволу на каждом панно. Сколько оттенков ниток понадобится, чтобы передать светлую кору и тень на ней?",
+        "Choose a white tree trunk on each panel. How many shades of thread would you need for the pale bark and the shadow across it?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "yar-dutch-tour",
+    "venueId": "yar-foreign",
+    "category": "tour",
+    "title": [
+      "Голландская коллекция. Сборные экскурсии",
+      "The Dutch Collection. Guided Tours"
+    ],
+    "from": "2026-12-19",
+    "to": "2026-12-26",
+    "url": "https://yarartmuseum.ru/exhibitions/sbornye-ekskursii-gollandia/",
+    "description": [
+      [
+        "19 и 26 декабря в 17:00 в музее расскажут о Библии Пискатора 1643 года. В России её гравюры служили образцами для икон и фресок.",
+        "At 5 pm on 19 and 26 December, the tour introduces the 1643 Piscator Bible. In Russia its prints served as models for icons and frescoes."
+      ],
+      [
+        "В витрине виден только один лист переплетённой книги. Найдите на экране другие страницы и проследите, как гравёр показывает глубину комнаты.",
+        "Only one leaf of the bound volume is visible in the case. Browse the other pages on screen and look for how the engraver suggests depth in a room."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "sessionDates": [
+      "2026-12-19",
+      "2026-12-26"
+    ],
+    "dateUrl": "https://yarartmuseum.ru/exhibitions/meropriyatiya-v-muzee-dekabr-2026/"
+  },
+  {
+    "id": "yar-monastery-icons",
+    "venueId": "yar-chambers",
+    "category": "lecture",
+    "title": [
+      "Монастырские иконы Ростово-Ярославской епархии",
+      "Monastery Icons of the Rostov and Yaroslavl Diocese"
+    ],
+    "from": "2026-12-19",
+    "to": "2026-12-19",
+    "url": "https://yarartmuseum.ru/exhibitions/lektoriy-v-mitropolichikh-palatakh-2026/",
+    "description": [
+      [
+        "19 декабря в 15:00 в Митрополичьих палатах о монастырских иконах расскажет Виктория Горшкова, главный научный сотрудник Ярославского художественного музея.",
+        "At 3 pm on 19 December, Viktoria Gorshkova, chief researcher at Yaroslavl Art Museum, speaks about monastery icons in the Metropolitan’s Chambers."
+      ],
+      [
+        "Тема цикла — сельские храмы и их заказчики. Выберите один образ и запишите отдельно, кто его заказал и откуда музей узнал это имя.",
+        "The series looks at rural churches and their patrons. Choose one icon and note who commissioned it and which document gives the museum that name."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "yar-icons-tour",
+    "venueId": "yar-chambers",
+    "category": "tour",
+    "title": [
+      "Древнерусское искусство XIII–XVII веков. Сборные экскурсии",
+      "Early Russian Art, 13th–17th Centuries. Guided Tours"
+    ],
+    "from": "2026-12-05",
+    "to": "2026-12-27",
+    "url": "https://yarartmuseum.ru/exhibitions/sbornye-ekskursii-drevnerusskoe-new/",
+    "description": [
+      [
+        "Экскурсии по Митрополичьим палатам начинаются в 13:00. Во втором зале показывают «Происхождение Честных Древ Креста» и икону Варлаама Хутынского с 36 клеймами.",
+        "Tours of the Metropolitan’s Chambers start at 1 pm. The second room holds the Procession of the Precious Wood of the Cross and an icon of Varlaam of Khutyn with 36 border scenes."
+      ],
+      [
+        "Начните с одного клейма на краю иконы Варлаама. Как художник помогает перейти от этой сцены к следующей и вернуться к центральной фигуре?",
+        "Start at the edge of Varlaam’s icon. How does the painter guide you from one scene to the next and back to the central figure?"
+      ]
+    ],
+    "workIds": [
+      "yar-procession-cross"
+    ],
+    "checked": "2026-12-15",
+    "sessionDates": [
+      "2026-12-05",
+      "2026-12-06",
+      "2026-12-12",
+      "2026-12-13",
+      "2026-12-20",
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "dateUrl": "https://yarartmuseum.ru/exhibitions/meropriyatiya-v-muzee-dekabr-2026/"
   }
 ];
 
@@ -48608,7 +49092,7 @@ const OV_TIME_ZONES={
   Perm:'Asia/Yekaterinburg',
   Moscow:'Europe/Moscow','Saint Petersburg':'Europe/Moscow',Chelyabinsk:'Asia/Yekaterinburg',
   Paris:'Europe/Paris',London:'Europe/London','New York':'America/New_York',
-  'Nizhny Novgorod':'Europe/Moscow',Kazan:'Europe/Moscow',Yekaterinburg:'Asia/Yekaterinburg',
+  'Nizhny Novgorod':'Europe/Moscow',Kazan:'Europe/Moscow',Yaroslavl:'Europe/Moscow',Yekaterinburg:'Asia/Yekaterinburg',
   Novosibirsk:'Asia/Novosibirsk',Saransk:'Europe/Moscow',
   Basel:'Europe/Zurich',Venice:'Europe/Rome',Tokyo:'Asia/Tokyo'
 };

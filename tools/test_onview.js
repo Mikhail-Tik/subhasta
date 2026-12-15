@@ -994,3 +994,35 @@ test('the new portrait, bequest and design rounds cite distinct works and preser
   lilac.url=works.find(w=>w.id===lilac.workId).collection.url;
   assert.throws(()=>validatePeople([other]),/previous collection/);
 });
+
+test('Yaroslavl distinguishes a dated loan, a study and the institution without a street pin',()=>{
+  const {OV_FOOT,OV_QUIZZES,OV_WALKS,OV_EVENT_QUESTIONS,ovVisitOptions,ovVenueDay}=require('./check_onview');
+  const picture=works.find(w=>w.id==='ru-repin-barge-haulers');
+  const portrait=works.find(w=>w.id==='ru-repin-self-1878');
+  assert.equal(picture.collection.inventory,'Ж-4056');
+  assert(picture.collection.extraUrl.includes('7928'));
+  assert.equal(picture.show.venueId,'yar-governor');
+  assert.equal(picture.show.to,'2027-02-14');
+  assert.equal(portrait.show.extraUrl,portrait.eventSources['yar-repin']);
+  assert(portrait.eventSources['rm-repin-2019'].includes('4063'));
+  assert(events.find(e=>e.id==='rm-repin-2019').workIds.includes(portrait.id));
+  const loose=works.filter(w=>w.collection.institutionId==='yarartmuseum');
+  assert(loose.length>=3);
+  for(const work of loose)assert(!work.collection.venueId&&!work.show);
+  assert.equal(ovVenueDay('Yaroslavl',new Date('2026-12-31T21:00:00Z')),'2027-01-01');
+  const offered=date=>ovVisitOptions('yar-governor',date).map(e=>e.id);
+  assert(offered('2026-12-26').includes('yar-cinderella'));
+  assert(!offered('2026-12-29').includes('yar-cinderella'));
+  assert(!offered('2027-01-01').length);
+  const quests=[...OV_EVENT_QUESTIONS,...Object.values(OV_QUIZZES).flat()];
+  const local=events.filter(e=>e.id.startsWith('yar-'));
+  assert(local.length>=10);
+  for(const e of local)assert(quests.some(q=>q.events?.includes(e.id)),e.id);
+  for(const [routeId,m,minutes] of [['yar-volga',881,11],['yar-governor-hill',970,12]]){
+    const {stops}=OV_WALKS.find(w=>w.routeId===routeId);
+    assert.equal(OV_QUIZZES[routeId].length,3);
+    const [a,b,c]=stops;
+    for(const v of stops)for(const dest of stops)if(v!==dest)assert(OV_FOOT[v][dest][0]>0);
+    assert.deepEqual(OV_FOOT[a][b].map((v,i)=>v+OV_FOOT[b][c][i]),[m,minutes]);
+  }
+});

@@ -9730,6 +9730,7 @@ const ON_VIEW_PLACES={
   Munich:{ru:'Мюнхен',ll:[11.58,48.14]}, Eugene:{ru:'Юджин',ll:[-123.09,44.05]},
   Taipei:{ru:'Тайбэй',ll:[121.56,25.04]},
   'Nizhny Novgorod':{ru:'Нижний Новгород',ll:[44.0065,56.3281]},Kazan:{ru:'Казань',ll:[49.1233,55.7963]},
+  Yaroslavl:{ru:'Ярославль',ll:[39.896127,57.627852]},
   Yekaterinburg:{ru:'Екатеринбург',ll:[60.5975,56.8389]},Novosibirsk:{ru:'Новосибирск',ll:[82.920302,55.028706]},
   Saransk:{ru:'Саранск',ll:[45.179702,54.185195]},
   Perm:{ru:'Пермь',ll:[56.245056,58.013894]},
@@ -9753,6 +9754,7 @@ function ovDimensions(size){
 // or a display. Institution-only works produce city counts but no street pin.
 /** @type {Record<string,OnViewInstitution>} */
 const OV_COLLECTION_OWNERS={
+  "yarartmuseum":{"catalogueHost":"yarartmuseum.ru","routeId":"yar-volga","name":["Ярославский художественный музей","Yaroslavl Art Museum"],"city":"Yaroslavl","url":"https://yarartmuseum.ru/"},
   pushkin:{routeId:'volkhonka',catalogueHost:'collection.pushkinmuseum.art',name:['ГМИИ им. А. С. Пушкина','Pushkin State Museum of Fine Arts'],city:'Moscow',url:'https://pushkinmuseum.art/'},
   rusmuseum:{catalogueHost:'rusmuseumvrm.ru',routeId:'ink',name:['Государственный Русский музей','State Russian Museum'],city:'Saint Petersburg',url:'https://rusmuseum.ru/'},
   tretyakov:{routeId:'three-doors',catalogueHost:'my.tretyakov.ru',name:['Государственная Третьяковская галерея','State Tretyakov Gallery'],city:'Moscow',url:'https://www.tretyakovgallery.ru/'}
@@ -12397,6 +12399,98 @@ const OV_VENUES=[
       ],
       "url": "https://wellcomecollection.org/visit-us/opening-times"
     }
+  },
+  {
+    "venueId": "yar-governor",
+    "city": "Yaroslavl",
+    "name": [
+      "Губернаторский дом",
+      "Governor’s House"
+    ],
+    "address": [
+      "Волжская набережная, 23",
+      "23 Volzhskaya Embankment"
+    ],
+    "lat": 57.627852,
+    "lon": 39.896127,
+    "url": "https://yarartmuseum.ru/contacts/gubernatorskiy-dom/",
+    "lensIds": [
+      "art",
+      "history"
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28",
+        "2027-01-01",
+        "2027-01-04"
+      ],
+      "url": "https://yarartmuseum.ru/contacts/gubernatorskiy-dom/"
+    }
+  },
+  {
+    "venueId": "yar-foreign",
+    "city": "Yaroslavl",
+    "name": [
+      "Музей зарубежного искусства",
+      "Museum of Foreign Art"
+    ],
+    "address": [
+      "Советская площадь, 2",
+      "2 Sovetskaya Square"
+    ],
+    "lat": 57.627082,
+    "lon": 39.895763,
+    "url": "https://yarartmuseum.ru/contacts/muzey-zarubezhnogo-iskusstva/",
+    "lensIds": [
+      "art",
+      "hidden",
+      "books"
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28",
+        "2027-01-01",
+        "2027-01-04"
+      ],
+      "url": "https://yarartmuseum.ru/contacts/muzey-zarubezhnogo-iskusstva/"
+    }
+  },
+  {
+    "venueId": "yar-chambers",
+    "city": "Yaroslavl",
+    "name": [
+      "Митрополичьи палаты",
+      "Metropolitan’s Chambers"
+    ],
+    "address": [
+      "Волжская набережная, 1",
+      "1 Volzhskaya Embankment"
+    ],
+    "lat": 57.623471,
+    "lon": 39.902343,
+    "url": "https://yarartmuseum.ru/contacts/mitropolichi-palaty/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28",
+        "2027-01-01",
+        "2027-01-04"
+      ],
+      "url": "https://yarartmuseum.ru/contacts/mitropolichi-palaty/"
+    }
   }
 ];
 /** @type {OnViewMuseum[]} */
@@ -14665,17 +14759,19 @@ const OV_COLLECTION=[
       "extraUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._burlaki_na_volge._1870._zh-7928/index.php"
     },
     "show": {
-      "venueId": "spb-rusmuseum-mikhailovsky",
-      "venue": "State Russian Museum, Mikhailovsky Palace",
-      "city": "Saint Petersburg",
-      "title": "Russian Art of the Second Half of the 19th Century",
-      "titleRu": "Русское искусство второй половины XIX века",
-      "url": "https://rusmuseum.ru/exhibitions/permanent-expo/russian-art-of-second-half-of-xix-century/",
-      "permanent": true
+      "venueId": "yar-governor",
+      "venue": "Governor’s House",
+      "city": "Yaroslavl",
+      "title": "Ilya Repin",
+      "titleRu": "Илья Репин",
+      "url": "https://yarartmuseum.ru/exhibitions/ilya-repin/",
+      "from": "2026-10-24",
+      "to": "2027-02-14",
+      "extraUrl": "https://yarartmuseum.ru/exhibitions/sbornye-ekskursii-repin/"
     },
     "note": [
-      "В музейном каталоге есть и одноимённый эскиз 1870 года. Большая картина размером 132 × 283 см датирована 1870–1873 годами.",
-      "The collection also includes a sketch with the same title from 1870. The large painting measures 132 × 283 cm and dates from 1870–73."
+      "Ярославский музей называет главным полотном «Бурлаков на Волге» 1870–1873 годов. Одноимённый эскиз Ж-7928 датирован 1870 годом. Для рамы взят размер из русской версии записи Ж-4056 — 132 × 283 см. Английская версия даёт 131,5 × 281 см. Организатор размеры не приводит.",
+      "Yaroslavl Art Museum names the 1870–1873 painting as the centrepiece. The study with the same title, Ж-7928, dates to 1870. The frame uses 132 × 283 cm from the Russian entry for Ж-4056. Its English version gives 131.5 × 281 cm. The host museum lists no dimensions."
     ],
     "checked": "2026-12-15"
   },
@@ -36741,23 +36837,24 @@ const OV_COLLECTION=[
       ]
     },
     "show": {
-      "venueId": "spb-rusmuseum-benois",
-      "venue": "State Russian Museum, Benois Wing",
-      "city": "Saint Petersburg",
-      "title": "Ilya Repin. The 175th Anniversary of His Birth",
-      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
-      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._avtoportret._1878._zh-4063/index.php",
-      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
-      "from": "2019-10-03",
-      "to": "2020-03-09"
+      "venueId": "yar-governor",
+      "venue": "Governor’s House",
+      "city": "Yaroslavl",
+      "title": "Ilya Repin",
+      "titleRu": "Илья Репин",
+      "url": "https://yarartmuseum.ru/exhibitions/ilya-repin/",
+      "from": "2026-10-24",
+      "to": "2027-02-14",
+      "extraUrl": "https://yarartmuseum.ru/upload/iblock/f79/uba5kk8537lo6xygzq535vni1cjyvgef/IMG_7183.jpeg"
     },
     "note": [
-      "У первого зала хронологический подзаголовок «1864–1873». Он относится к учёбе в Академии. На этикетке самого автопортрета стоит 1878 год.",
-      "The dates 1864–1873 in the room one heading refer to studies at the Academy. The self-portrait’s own label gives 1878."
+      "На фотографии из зала Ярославского музея читается этикетка «Автопортрет», 1878, холст, масло, собрание Русского музея. Номер Ж-4063 и размер 60,5 × 49,6 см даёт каталог Русского музея.",
+      "An installation photograph from Yaroslavl shows the label for Self-Portrait, 1878, oil on canvas, State Russian Museum. The lender’s catalogue gives the number Ж-4063 and dimensions of 60.5 × 49.6 cm."
     ],
     "checked": "2026-12-15",
     "eventSources": {
-      "rm-repin-2019": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._avtoportret._1878._zh-4063/index.php"
+      "rm-repin-2019": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._avtoportret._1878._zh-4063/index.php",
+      "yar-repin": "https://yarartmuseum.ru/upload/iblock/f79/uba5kk8537lo6xygzq535vni1cjyvgef/IMG_7183.jpeg"
     }
   },
   {
@@ -43281,6 +43378,126 @@ const OV_COLLECTION=[
     "checked": "2026-12-15",
     "yearRu": "Между 1762 и 1764",
     "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/borovikovskiy_v._l._portret_aleksandra_i._1802-1803._zh-3161/index.php"
+  },
+  {
+    "id": "yar-kuznetsov-bebutova",
+    "artist": "Pavel Kuznetsov",
+    "artistRu": "Павел Кузнецов",
+    "title": "Portrait of E. M. Bebutova",
+    "titleRu": "Портрет Е. М. Бебутовой",
+    "year": "1918",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "134 × 115 cm",
+    "collection": {
+      "url": "https://yarartmuseum.ru/about/collections/painting-xx-xxi/",
+      "provenance": [
+        "В 1918 году художник передал портрет в Третьяковскую галерею. В Ярославский художественный музей картина поступила в 1927 году из Государственного музейного фонда.",
+        "The artist gave the portrait to the Tretyakov Gallery in 1918. It reached Yaroslavl Art Museum from the State Museum Fund in 1927."
+      ],
+      "institutionId": "yarartmuseum",
+      "inventory": "Ж-340"
+    },
+    "show": null,
+    "note": [
+      "В разделе «Живопись XX–XXI века» найдите портрет по номеру Ж-340. В графе о поступлении указаны две даты и две разные коллекции.",
+      "In the section on twentieth- and twenty-first-century painting, look for Ж-340. The acquisition history names two dates and two different collections."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "yar-roerich-yarilo",
+    "artist": "Nicholas Roerich",
+    "artistRu": "Николай Рерих",
+    "title": "Yarilo’s Valley. Set Design for Nikolai Rimsky-Korsakov’s Opera The Snow Maiden",
+    "titleRu": "Ярилина долина. Эскиз декорации к опере Н. А. Римского-Корсакова «Снегурочка»",
+    "year": "1908",
+    "medium": [
+      "Картон, темпера",
+      "tempera on cardboard"
+    ],
+    "size": "48.5 × 65 cm",
+    "collection": {
+      "url": "https://yarartmuseum.ru/about/collections/illustration/",
+      "provenance": [
+        "Поступил в 1927 году из Государственного музейного фонда в Москве.",
+        "Received in 1927 from the State Museum Fund in Moscow."
+      ],
+      "institutionId": "yarartmuseum",
+      "inventory": "Р-5389"
+    },
+    "show": null,
+    "note": [
+      "Каталог рисунка даёт номер Р-5389. Лист размером 48,5 × 65 см показывает замысел сцены. Когда и в каком театре его воплотили, карточка не сообщает.",
+      "The drawing record gives the number Р-5389. The 48.5 × 65 cm sheet shows a stage design. The record does not specify a production date or theatre."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "yar-voitynskaya-gippius",
+    "artist": "Nadezhda Voitinskaya-Levidova",
+    "artistRu": "Надежда Войтинская-Левидова",
+    "title": "Portrait of Zinaida Gippius",
+    "titleRu": "Портрет Зинаиды Гиппиус",
+    "year": "1909",
+    "medium": [
+      "Бумага, литография",
+      "lithograph on paper"
+    ],
+    "size": "22.4 × 20 cm",
+    "collection": {
+      "url": "https://yarartmuseum.ru/about/collections/engraving/",
+      "provenance": [
+        "Музей приобрёл литографию у Т. В. Хвостенко в 1981 году.",
+        "The museum purchased the lithograph from T. V. Khvostenko in 1981."
+      ],
+      "institutionId": "yarartmuseum",
+      "inventory": "Л-1498"
+    },
+    "show": null,
+    "note": [
+      "В разделе «Гравюра и печатная графика» портрет стоит под номером Л-1498. Сокращение «Л» рядом с размерами обозначает весь лист.",
+      "In the print collection the portrait is numbered Л-1498. The letter Л beside the measurements refers to the full sheet."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "yar-procession-cross",
+    "artist": "Unknown artist",
+    "artistRu": "Неизвестный мастер",
+    "title": "Procession of the Precious Wood of the Cross",
+    "titleRu": "Происхождение Честных Древ Креста",
+    "year": "Early 16th century",
+    "medium": [
+      "Дерево, левкас, темпера",
+      "tempera and gesso on wood"
+    ],
+    "size": "135 × 112 cm",
+    "collection": {
+      "url": "https://yarartmuseum.ru/about/collections/drevnerusskoe-iskusstvo/",
+      "provenance": [
+        "Поступила в конце 1920-х годов. В открытой карточке не назван прежний владелец.",
+        "Acquired in the late 1920s. The public record does not name the previous owner."
+      ],
+      "venueId": "yar-chambers"
+    },
+    "show": {
+      "venueId": "yar-chambers",
+      "venue": "Metropolitan’s Chambers",
+      "city": "Yaroslavl",
+      "title": "Early Russian Art, 13th–17th Centuries",
+      "titleRu": "Древнерусское искусство XIII–XVII веков",
+      "url": "https://yarartmuseum.ru/exhibitions/drevnerusskoe-iskusstvo-xii-xvii-vekov/",
+      "permanent": true
+    },
+    "note": [
+      "В разделе древнерусского искусства указаны начало XVI века и размер 135 × 112 см. Описание второго зала называет икону по полному заглавию. Инвентарный номер в открытой карточке отсутствует.",
+      "The Early Russian Art catalogue dates the 135 × 112 cm icon to the early sixteenth century. The second room description gives its full title. The public record has no inventory number."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Начало XVI века"
   }
 ];
 /** @type {OnViewEvent[]} */
@@ -58349,6 +58566,274 @@ const OV_EVENTS=[
     ],
     "checked": "2026-12-15",
     "sourceKind": "exhibitionHistory"
+  },
+  {
+    "id": "yar-repin",
+    "venueId": "yar-governor",
+    "category": "exhibition",
+    "title": [
+      "Илья Репин",
+      "Ilya Repin"
+    ],
+    "from": "2026-10-24",
+    "to": "2027-02-14",
+    "url": "https://yarartmuseum.ru/exhibitions/ilya-repin/",
+    "description": [
+      [
+        "В Губернаторском доме показывают произведения Репина из Русского музея. Главным полотном выставки музей называет «Бурлаков на Волге» 1870–1873 годов.",
+        "The Governor’s House presents works by Repin from the State Russian Museum. The host museum identifies Barge Haulers on the Volga of 1870–1873 as the exhibition’s centrepiece."
+      ],
+      [
+        "Выберите одного из бурлаков и опишите, куда он смотрит. Затем найдите автопортрет Репина. По сведениям музея, художнику было 34 года.",
+        "Pick one of the haulers and describe where he is looking. Then look for Repin’s self-portrait. The museum says he was 34 when he painted it."
+      ]
+    ],
+    "workIds": [
+      "ru-repin-barge-haulers",
+      "ru-repin-self-1878"
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "yar-falk",
+    "venueId": "yar-governor",
+    "category": "exhibition",
+    "title": [
+      "Личная история. Роберт Фальк и Андрей Юмашев",
+      "A Personal Story. Robert Falk and Andrey Yumashev"
+    ],
+    "from": "2026-09-25",
+    "to": "2027-01-17",
+    "url": "https://yarartmuseum.ru/exhibitions/lichnaya-istoriya/",
+    "description": [
+      [
+        "Роберт Фальк и лётчик Андрей Юмашев познакомились в 1936 году в Ле-Бурже под Парижем. Юмашев помогал другу с мастерской, а у Фалька учился живописи.",
+        "Robert Falk and pilot Andrey Yumashev met at Le Bourget outside Paris in 1936. Yumashev helped his friend secure a studio and studied painting with him."
+      ],
+      [
+        "В собрании Ярославского художественного музея сохранились работы обоих друзей. Начните с «Сосен» Фалька 1922 года. Какие цвета он оставил для вечернего света?",
+        "Yaroslavl Art Museum holds works by both friends. Start with Falk’s Pines, an Evening Landscape of 1922. Which colours did he choose for the evening light?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "yar-cinderella",
+    "venueId": "yar-governor",
+    "category": "performance",
+    "title": [
+      "Золушка, Новогодний бал и сказочное приключение",
+      "Cinderella, a New Year’s Ball and a Fairy-Tale Adventure"
+    ],
+    "from": "2026-12-25",
+    "to": "2026-12-30",
+    "url": "https://yarartmuseum.ru/exhibitions/zolushka-novogodniy-bal-i-skazochnoe-priklyuchenie/",
+    "description": [
+      [
+        "В парадных залах Губернаторского дома Принц ищет Золушку. У него осталась хрустальная туфелька. Помочь в поисках приглашают детей от пяти до десяти лет.",
+        "In the state rooms of the Governor’s House, the Prince is looking for Cinderella. A glass slipper is his only clue. Children aged five to ten can join the search."
+      ],
+      [
+        "25 декабря спектакль начинается в 11:00 и 15:00. 26, 27 и 30 декабря к этим двум сеансам добавляется представление в 13:00.",
+        "On 25 December performances start at 11 am and 3 pm. On 26, 27 and 30 December there is an additional performance at 1 pm."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "sessionDates": [
+      "2026-12-25",
+      "2026-12-26",
+      "2026-12-27",
+      "2026-12-30"
+    ],
+    "dateUrl": "https://yarartmuseum.ru/exhibitions/meropriyatiya-v-muzee-dekabr-2026/"
+  },
+  {
+    "id": "yar-film-music",
+    "venueId": "yar-governor",
+    "category": "concert",
+    "title": [
+      "Новогодний вечер в музее. Музыкальная кинолента",
+      "New Year’s Eve at the Museum. A Musical Film Reel"
+    ],
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "url": "https://yarartmuseum.ru/exhibitions/novogodniy-vecher-v-muzee-muzykalnaya-kinolenta/",
+    "description": [
+      [
+        "Вечером 31 декабря в Губернаторском доме сыграют музыку из кино. Среди исполнителей Дед Мороз с саксофоном и Снегурочка со скрипкой.",
+        "On New Year’s Eve the Governor’s House hosts an evening of film music. Listen for two unusual players, Father Frost on saxophone and the Snow Maiden on violin."
+      ],
+      [
+        "Гостей собирают в 18:00, концерт начинается в 18:30. Угадайте фильм по первым тактам, затем обменяйтесь подсказками с друзьями.",
+        "Guests arrive from 6 pm for a 6.30 pm concert. Try to name a film from its opening bars and trade clues with your friends."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://yarartmuseum.ru/exhibitions/meropriyatiya-v-muzee-dekabr-2026/"
+  },
+  {
+    "id": "yar-moonlight",
+    "venueId": "yar-governor",
+    "category": "concert",
+    "title": [
+      "В лунном сиянии",
+      "In the Moonlight"
+    ],
+    "from": "2027-01-08",
+    "to": "2027-01-08",
+    "url": "https://yarartmuseum.ru/exhibitions/kontsert-v-lunnom-siyanii/",
+    "description": [
+      [
+        "8 января в 16:00 в Парадном зале Губернаторского дома меццо-сопрано Юлия Меннибаева исполнит арии и романсы.",
+        "At 4 pm on 8 January, mezzo-soprano Yulia Mennibaeva sings arias and romances in the state hall of the Governor’s House."
+      ],
+      [
+        "В программе соседствуют Беллини, Бизе, Мусоргский и Чайковский. Выберите две мелодии и сравните, в какой из них певица дольше удерживает одну гласную.",
+        "The programme includes Bellini, Bizet, Mussorgsky and Tchaikovsky. Pick two melodies and listen for the one in which the singer holds a single vowel longer."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "yar-dutch",
+    "venueId": "yar-foreign",
+    "category": "exhibition",
+    "title": [
+      "Голландская коллекция Ярославского художественного музея",
+      "The Dutch Collection of Yaroslavl Art Museum"
+    ],
+    "from": "2026-11-14",
+    "to": "2027-02-28",
+    "url": "https://yarartmuseum.ru/exhibitions/gollandskaya-kollektsiya-yaroslavskogo-khudozhestvennogo-muzeya/",
+    "description": [
+      [
+        "В Музее зарубежного искусства выставлены шесть подлинных рисунков XVII века. Среди авторов Давид Тенирс Младший и Паулюс Поттер.",
+        "The Museum of Foreign Art shows six original seventeenth-century drawings. The artists include David Teniers the Younger and Paulus Potter."
+      ],
+      [
+        "Сравните с ними гравюры по картинам Ван Дейка и Йорданса. Где на листе стоит имя автора картины и где можно найти имя гравёра?",
+        "Compare them with prints after paintings by Van Dyck and Jordaens. Where on the sheet can you find the painter’s name and where does the engraver sign?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "yar-stitch",
+    "venueId": "yar-foreign",
+    "category": "exhibition",
+    "title": [
+      "Могу я крестиком, могу я козликом…",
+      "I Can Cross-Stitch, I Can Herringbone…"
+    ],
+    "from": "2026-12-26",
+    "to": "2027-07-04",
+    "url": "https://yarartmuseum.ru/exhibitions/mogu-ya-krestikom-mogu-ya-kozlikom-/",
+    "description": [
+      [
+        "На двух вышитых панно повторяется «Берёзовая роща» Куинджи. Обе работы выполнены крестом. Одну из них Тамара Половинкина вышила в начале 1940-х годов.",
+        "Two embroidered panels take their subject from Kuindzhi’s Birch Grove. Both use cross-stitch. Tamara Polovinkina made one of them in the early 1940s."
+      ],
+      [
+        "Выберите по одному белому стволу на каждом панно. Сколько оттенков ниток понадобится, чтобы передать светлую кору и тень на ней?",
+        "Choose a white tree trunk on each panel. How many shades of thread would you need for the pale bark and the shadow across it?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "yar-dutch-tour",
+    "venueId": "yar-foreign",
+    "category": "tour",
+    "title": [
+      "Голландская коллекция. Сборные экскурсии",
+      "The Dutch Collection. Guided Tours"
+    ],
+    "from": "2026-12-19",
+    "to": "2026-12-26",
+    "url": "https://yarartmuseum.ru/exhibitions/sbornye-ekskursii-gollandia/",
+    "description": [
+      [
+        "19 и 26 декабря в 17:00 в музее расскажут о Библии Пискатора 1643 года. В России её гравюры служили образцами для икон и фресок.",
+        "At 5 pm on 19 and 26 December, the tour introduces the 1643 Piscator Bible. In Russia its prints served as models for icons and frescoes."
+      ],
+      [
+        "В витрине виден только один лист переплетённой книги. Найдите на экране другие страницы и проследите, как гравёр показывает глубину комнаты.",
+        "Only one leaf of the bound volume is visible in the case. Browse the other pages on screen and look for how the engraver suggests depth in a room."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "sessionDates": [
+      "2026-12-19",
+      "2026-12-26"
+    ],
+    "dateUrl": "https://yarartmuseum.ru/exhibitions/meropriyatiya-v-muzee-dekabr-2026/"
+  },
+  {
+    "id": "yar-monastery-icons",
+    "venueId": "yar-chambers",
+    "category": "lecture",
+    "title": [
+      "Монастырские иконы Ростово-Ярославской епархии",
+      "Monastery Icons of the Rostov and Yaroslavl Diocese"
+    ],
+    "from": "2026-12-19",
+    "to": "2026-12-19",
+    "url": "https://yarartmuseum.ru/exhibitions/lektoriy-v-mitropolichikh-palatakh-2026/",
+    "description": [
+      [
+        "19 декабря в 15:00 в Митрополичьих палатах о монастырских иконах расскажет Виктория Горшкова, главный научный сотрудник Ярославского художественного музея.",
+        "At 3 pm on 19 December, Viktoria Gorshkova, chief researcher at Yaroslavl Art Museum, speaks about monastery icons in the Metropolitan’s Chambers."
+      ],
+      [
+        "Тема цикла — сельские храмы и их заказчики. Выберите один образ и запишите отдельно, кто его заказал и откуда музей узнал это имя.",
+        "The series looks at rural churches and their patrons. Choose one icon and note who commissioned it and which document gives the museum that name."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "yar-icons-tour",
+    "venueId": "yar-chambers",
+    "category": "tour",
+    "title": [
+      "Древнерусское искусство XIII–XVII веков. Сборные экскурсии",
+      "Early Russian Art, 13th–17th Centuries. Guided Tours"
+    ],
+    "from": "2026-12-05",
+    "to": "2026-12-27",
+    "url": "https://yarartmuseum.ru/exhibitions/sbornye-ekskursii-drevnerusskoe-new/",
+    "description": [
+      [
+        "Экскурсии по Митрополичьим палатам начинаются в 13:00. Во втором зале показывают «Происхождение Честных Древ Креста» и икону Варлаама Хутынского с 36 клеймами.",
+        "Tours of the Metropolitan’s Chambers start at 1 pm. The second room holds the Procession of the Precious Wood of the Cross and an icon of Varlaam of Khutyn with 36 border scenes."
+      ],
+      [
+        "Начните с одного клейма на краю иконы Варлаама. Как художник помогает перейти от этой сцены к следующей и вернуться к центральной фигуре?",
+        "Start at the edge of Varlaam’s icon. How does the painter guide you from one scene to the next and back to the central figure?"
+      ]
+    ],
+    "workIds": [
+      "yar-procession-cross"
+    ],
+    "checked": "2026-12-15",
+    "sessionDates": [
+      "2026-12-05",
+      "2026-12-06",
+      "2026-12-12",
+      "2026-12-13",
+      "2026-12-20",
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "dateUrl": "https://yarartmuseum.ru/exhibitions/meropriyatiya-v-muzee-dekabr-2026/"
   }
 ];
 
@@ -58359,7 +58844,7 @@ const OV_TIME_ZONES={
   Perm:'Asia/Yekaterinburg',
   Moscow:'Europe/Moscow','Saint Petersburg':'Europe/Moscow',Chelyabinsk:'Asia/Yekaterinburg',
   Paris:'Europe/Paris',London:'Europe/London','New York':'America/New_York',
-  'Nizhny Novgorod':'Europe/Moscow',Kazan:'Europe/Moscow',Yekaterinburg:'Asia/Yekaterinburg',
+  'Nizhny Novgorod':'Europe/Moscow',Kazan:'Europe/Moscow',Yaroslavl:'Europe/Moscow',Yekaterinburg:'Asia/Yekaterinburg',
   Novosibirsk:'Asia/Novosibirsk',Saransk:'Europe/Moscow',
   Basel:'Europe/Zurich',Venice:'Europe/Rome',Tokyo:'Asia/Tokyo'
 };
@@ -58427,12 +58912,16 @@ const OV_WALKS=[
   {"routeId":"bloomsbury","title":["Блумсбери. От Диккенса до Агаты Кристи","Bloomsbury. From Dickens to Agatha Christie"],"lensId":"books","stops":["london-soane","london-dickens","london-foundling","london-british-library"]},
   {routeId:'spb-fontanka',title:['С Фонтанки к Новой Голландии','From the Fontanka to New Holland'],lensId:'history',stops:['spb-bdt-fontanka', 'spb-marina-gisich', 'spb-mariinsky', 'spb-new-holland']},
   {"routeId":"moscow-room-memory","title":["Что помнят московские квартиры","What Moscow Apartments Remember"],"lensId":"hidden","stops":["msk-pushkin-richter","msk-scriabin","msk-bulgakov-arbat"]},
-  {"routeId":"petersburg-set-design","title":["От холста до декорации","From Canvas to Stage Set"],"lensId":"art","stops":["spb-marina-gisich","spb-mariinsky","spb-mariinsky-2"]}
+  {"routeId":"petersburg-set-design","title":["От холста до декорации","From Canvas to Stage Set"],"lensId":"art","stops":["spb-marina-gisich","spb-mariinsky","spb-mariinsky-2"]},
+  {"routeId":"yar-volga","title":["Волга крупным планом","The Volga in close-up"],"lensId":"art","stops":["yar-governor","yar-foreign","yar-chambers"]},
+  {"routeId":"yar-governor-hill","title":["Книга, лётчик и монастырские иконы","A Bible, a pilot and monastic icons"],"lensId":"history","stops":["yar-foreign","yar-governor","yar-chambers"]}
 ];
 
 // A document question stays attached to its sources, not to the visitor's location.
 /** @type {Record<string,OnViewQuiz[]>} */
 const OV_QUIZZES={
+  "yar-volga":[{"works":["ru-repin-barge-haulers"],"events":["yar-repin"],"question":["В афише Губернаторского дома найдите «Бурлаков на Волге». По двум записям Русского музея назовите номер большой картины и ширину одноимённого эскиза. Какая пара верна?","Find Barge Haulers on the Volga in the Governor’s House listing. Check both Russian Museum records. Which pair gives the large painting’s inventory number and the width of the sketch with the same title?"],"choices":[["Ж-7928 · 42 см","Ж-7928 · 42 cm"],["Ж-4056 · 42 см","Ж-4056 · 42 cm"],["Ж-4056 · 28,7 см","Ж-4056 · 28.7 cm"]],"correct":1,"why":["Ярославский музей указывает 1870–1873 годы. Этой датировке отвечает Ж-4056, полотно шириной больше 2,8 м. У эскиза Ж-7928 1870 года высота 28,7 см, ширина 42 см.","The Yaroslavl listing gives 1870–73. Those dates match Ж-4056, a canvas over 2.8 m wide. The sketch Ж-7928 dates to 1870 and measures 28.7 cm high by 42 cm wide."]},{"works":[],"events":["yar-stitch"],"question":["На Советской площади сравните две вышивки. Какой приём объединяет оба панно «Берёзовая роща» по картине Куинджи?","On Sovetskaya Square, compare two embroideries. Which technique do both Birch Grove panels after Kuindzhi have in common?"],"choices":[["Вышивка гладью","Satin stitch"],["Вышивка бисером","Bead embroidery"],["Вышивка крестом","Cross-stitch"]],"correct":2,"why":["Обе рощи вышиты крестом. Музей называет картину Куинджи образцом. Как бы вы подписали панно, чтобы не перепутать автора пейзажа и вышивальщицу?","Both panels use cross-stitch. The museum credits Kuindzhi for the painting that inspired them. How would you label a panel to give both painter and embroiderer their due?"]},{"works":[],"events":["yar-icons-tour"],"question":["В Митрополичьих палатах одна икона рассказывает целую жизнь. Сколько клейм со сценами из жития Варлаама Хутынского указано в описании экскурсии?","At the Metropolitan’s Chambers, a single icon tells a life story. How many individual scenes does the tour description count on the icon of Varlaam of Khutyn?"],"choices":[["36","36"],["24","24"],["18","18"]],"correct":0,"why":["Во втором зале музей отмечает образ Варлаама с 36 клеймами. Разделите рассказ поровну. Сколько сцен достанется каждому из вас двоих?","The museum lists 36 scenes on the icon of Varlaam in the second room. Divide the story evenly between you. How many scenes would each of you tell?"]}],
+  "yar-governor-hill":[{"works":[],"events":["yar-dutch-tour"],"question":["На Советской площади откройте описание Библии Пискатора 1643 года. Для каких работ русские мастера брали её гравюры за образец?","On Sovetskaya Square, read the entry on the 1643 Piscator Bible. What did artists in Russia use its engravings as models for?"],"choices":[["Для изразцов и печных росписей","Tiles and painted stoves"],["Для портретов и миниатюр","Portraits and miniatures"],["Для икон и фресок","Icons and frescoes"]],"correct":2,"why":["Музей называет иконы и фрески. В самой книге посетителям показывают один лист. Остальные изображения можно рассмотреть на экране.","The museum names icons and frescoes. Only one leaf is on view in the bound volume. Visitors can explore the other images on a screen."]},{"works":[],"events":["yar-falk"],"question":["В Губернаторском доме сошлись картины художника и лётчика. Где в 1936 году познакомились Роберт Фальк и Андрей Юмашев?","At the Governor’s House you find paintings by an artist and a pilot. Where did Robert Falk and Andrey Yumashev meet in 1936?"],"choices":[["В Ле-Бурже под Парижем","In Le Bourget near Paris"],["В Ярославле на Волге","In Yaroslavl on the Volga"],["В Москве у мастерской Фалька","Outside Falk’s studio in Moscow"]],"correct":0,"why":["Знакомство началось в Ле-Бурже во время авиасалона. Фальк стал наставником Юмашева в живописи. Позже друзья вместе писали на пленэре в Крыму и Средней Азии.","They met during the air show in Le Bourget. Falk became Yumashev’s painting teacher. The friends later painted outdoors together in Crimea and Central Asia."]},{"works":[],"events":["yar-monastery-icons"],"question":["У Митрополичьих палат составьте подпись к лекции о монастырских иконах 19 декабря 2026 года. Чьё имя поставить в строке «Лектор»?","At the Metropolitan’s Chambers, draft a programme note for the 19 December 2026 lecture on monastic icons. Who belongs in the speaker credit?"],"choices":[["Тамара Половинкина","Tamara Polovinkina"],["Виктория Горшкова","Viktoria Gorshkova"],["Юлия Меннибаева","Yulia Mennibaeva"]],"correct":1,"why":["Виктория Горшкова, главный научный сотрудник Ярославского художественного музея, ведёт весь цикл о сельских храмах, их заказчиках и иконах.","Viktoria Gorshkova, chief researcher at Yaroslavl Art Museum, gives the whole series of talks on village churches, their patrons and their icons."]}],
   "nn-kremlin":[
     {"works":[],"events":["nn-crafts"],"question":["Разберите по одному примеру из Книжного зала Арсенала. В Свияжске работали с переработанным стеклом. Какой приём вернули в Павловском Посаде?","Take one workshop each in the Arsenal’s account. Sviyazhsk used recycled glass. Which technique was revived in Pavlovsky Posad?"],"choices":[["Роспись по стеклу","Glass painting"],["Ручная набойка","Hand block printing"],["Резьба по дереву","Wood carving"]],"correct":1,"why":["В Павловском Посаде узор печатали на ткани вручную. Покажите друг другу жест мастера, по которому вы узнали бы каждое ремесло.","In Pavlovsky Posad the pattern was printed onto cloth by hand. Mime a gesture that would help your partner recognise each craft."]},
     {"works":[],"events":["nn-evstigneev"],"question":["Партнёр нашёл завод «Красная Этна» в биографии Евстигнеева. По каким двум видам документов музей восстанавливал нижегородские годы актёра?","Your partner has located the Krasnaya Etna plant in Evstigneev’s biography. Which two sources did the museum use to reconstruct his early years in Nizhny Novgorod?"],"choices":[["Афиши и письма","Playbills and letters"],["Дневники и кинопробы","Diaries and screen tests"],["Заводские фото и газетные заметки","Factory photos and press cuttings"]],"correct":2,"why":["На выставке к столетию Евстигнеева рядом с заводскими фотографиями упомянуты ранние газетные заметки. Киноролям посвящён отдельный раздел.","The centenary exhibition pairs factory photographs with early press cuttings. Film roles have a section of their own."]},
@@ -58644,6 +59133,8 @@ const OV_QUIZZES={
 // The indices are road network snaps. Venue coordinates remain independent.
 /** @type {Record<string,{via:number[],line:[number,number][]}>} */
 const OV_PATHS={
+  "yar-volga":{"via":[0,4,17],"line":[[39.895702,57.628196],[39.894618,57.627813],[39.894576,57.627798],[39.894608,57.627775],[39.89564,57.627033],[39.897192,57.62594],[39.897203,57.625895],[39.897309,57.625822],[39.897401,57.625795],[39.898992,57.624708],[39.898883,57.624661],[39.899304,57.624383],[39.899753,57.624368],[39.900072,57.62417],[39.900188,57.624174],[39.901739,57.624617],[39.902685,57.623657],[39.902281,57.623525]]},
+  "yar-governor-hill":{"via":[0,3,11],"line":[[39.89564,57.627033],[39.894576,57.627798],[39.894618,57.627813],[39.895702,57.628196],[39.897075,57.628682],[39.899546,57.626471],[39.900713,57.625401],[39.900857,57.625333],[39.900989,57.625324],[39.901795,57.624563],[39.902685,57.623657],[39.902281,57.623525]]},
   "bloomsbury":{"via":[0,98,144,218],"line":[[-0.11738,51.51687],[-0.1184,51.51665],[-0.1185,51.51663],[-0.11864,51.51662],[-0.11867,51.51667],[-0.11867,51.51667],[-0.11869,51.51669],[-0.11882,51.51686],[-0.11885,51.5169],[-0.11902,51.51712],[-0.11907,51.51721],[-0.11913,51.51722],[-0.11914,51.51726],[-0.11896,51.5175],[-0.1188,51.51754],[-0.11874,51.51765],[-0.11895,51.51764],[-0.11896,51.51766],[-0.11897,51.51769],[-0.11898,51.51772],[-0.11898,51.51774],[-0.11891,51.51779],[-0.1189,51.51779],[-0.11886,51.51782],[-0.11884,51.51782],[-0.11888,51.51783],[-0.11892,51.51786],[-0.11896,51.5179],[-0.11899,51.51793],[-0.11901,51.51797],[-0.11902,51.518],[-0.1191,51.51823],[-0.11912,51.51829],[-0.11914,51.51834],[-0.11921,51.51852],[-0.11925,51.51859],[-0.11929,51.51866],[-0.11934,51.51875],[-0.11934,51.51876],[-0.11934,51.51877],[-0.11933,51.51877],[-0.11931,51.51878],[-0.11932,51.51878],[-0.11933,51.51882],[-0.11935,51.51886],[-0.11938,51.51892],[-0.11942,51.51893],[-0.11949,51.51902],[-0.11946,51.51902],[-0.11941,51.51904],[-0.11942,51.51907],[-0.11941,51.5191],[-0.1194,51.51912],[-0.11937,51.51915],[-0.11934,51.51916],[-0.11897,51.51927],[-0.119,51.51931],[-0.11901,51.51932],[-0.1189,51.51935],[-0.11891,51.51937],[-0.11893,51.51939],[-0.11895,51.51942],[-0.11896,51.51944],[-0.11892,51.51945],[-0.11842,51.51959],[-0.11837,51.5196],[-0.11831,51.5196],[-0.11829,51.5196],[-0.11827,51.51962],[-0.11761,51.52017],[-0.11754,51.52023],[-0.11756,51.52028],[-0.11757,51.52029],[-0.11754,51.5203],[-0.11753,51.52033],[-0.1175,51.52038],[-0.11714,51.52046],[-0.11657,51.5206],[-0.11653,51.52061],[-0.11648,51.52062],[-0.11642,51.52063],[-0.1164,51.52064],[-0.11641,51.52066],[-0.11641,51.52067],[-0.1164,51.52069],[-0.11623,51.52073],[-0.11624,51.52074],[-0.11627,51.52078],[-0.1163,51.52083],[-0.11631,51.52085],[-0.11479,51.52119],[-0.11474,51.5212],[-0.11529,51.52208],[-0.11537,51.52217],[-0.11561,51.52247],[-0.11582,51.52274],[-0.11586,51.52281],[-0.11593,51.52286],[-0.11649,51.52354],[-0.1169,51.52403],[-0.11699,51.52401],[-0.11701,51.52401],[-0.11703,51.52403],[-0.11704,51.52403],[-0.11707,51.52403],[-0.11708,51.52404],[-0.1171,51.52408],[-0.11713,51.52413],[-0.11714,51.52414],[-0.11733,51.5241],[-0.1177,51.52403],[-0.11773,51.52402],[-0.11776,51.52401],[-0.11833,51.52387],[-0.11838,51.52386],[-0.11843,51.52385],[-0.11897,51.52373],[-0.11916,51.52369],[-0.11918,51.52369],[-0.11928,51.52366],[-0.11943,51.52363],[-0.11954,51.5236],[-0.1198,51.52354],[-0.11989,51.52354],[-0.12035,51.52343],[-0.1204,51.52341],[-0.12053,51.52338],[-0.12087,51.52397],[-0.12093,51.52403],[-0.12101,51.52405],[-0.12109,51.52404],[-0.12112,51.52403],[-0.12117,51.52407],[-0.12118,51.52409],[-0.12121,51.52414],[-0.1211,51.52418],[-0.12144,51.52478],[-0.12152,51.52483],[-0.1216,51.52485],[-0.12173,51.52486],[-0.12191,51.52483],[-0.12195,51.52488],[-0.12197,51.52492],[-0.12202,51.52499],[-0.1216,51.52509],[-0.12202,51.52499],[-0.12288,51.52479],[-0.12289,51.52482],[-0.12297,51.52495],[-0.12312,51.52522],[-0.12318,51.52533],[-0.12323,51.52542],[-0.12324,51.52543],[-0.12326,51.52546],[-0.12327,51.52548],[-0.12327,51.5255],[-0.12329,51.52551],[-0.12361,51.52604],[-0.12364,51.52609],[-0.12362,51.52611],[-0.12363,51.52612],[-0.12365,51.52616],[-0.12367,51.52619],[-0.12367,51.52621],[-0.12369,51.52621],[-0.1237,51.52621],[-0.12372,51.52624],[-0.1239,51.52656],[-0.12398,51.52671],[-0.12408,51.52688],[-0.12423,51.52712],[-0.12425,51.52714],[-0.12434,51.52722],[-0.12443,51.52732],[-0.12443,51.52734],[-0.12441,51.52735],[-0.12442,51.52736],[-0.12444,51.5274],[-0.12447,51.52742],[-0.12448,51.52743],[-0.12452,51.52742],[-0.12523,51.52822],[-0.12524,51.52826],[-0.12525,51.52826],[-0.12527,51.52828],[-0.12529,51.52831],[-0.1253,51.52833],[-0.12533,51.52834],[-0.12534,51.52835],[-0.12546,51.52847],[-0.1256,51.52863],[-0.12561,51.52865],[-0.12562,51.52866],[-0.12564,51.52869],[-0.12567,51.52872],[-0.1257,51.52872],[-0.12599,51.52902],[-0.12602,51.52901],[-0.12606,51.529],[-0.12607,51.52901],[-0.12608,51.52903],[-0.1261,51.52904],[-0.12612,51.52906],[-0.1262,51.52909],[-0.12625,51.52912],[-0.12628,51.52914],[-0.12632,51.52917],[-0.12634,51.5292],[-0.12641,51.52918],[-0.12645,51.52917],[-0.1265,51.52918],[-0.12653,51.52917],[-0.12694,51.52901],[-0.12699,51.52905],[-0.12732,51.52893],[-0.12749,51.52892],[-0.12749,51.52912],[-0.12728,51.52921],[-0.1273,51.52936]]},
   "accademia-bridge":{"via":[0,69,115,165],"line":[[12.32801,45.43367],[12.32787,45.43364],[12.32791,45.43351],[12.32802,45.43336],[12.32807,45.43337],[12.32824,45.43344],[12.32844,45.43351],[12.32861,45.43326],[12.32865,45.4332],[12.32876,45.43324],[12.32877,45.43324],[12.32879,45.43321],[12.32886,45.43312],[12.32889,45.43309],[12.32889,45.43308],[12.32897,45.43299],[12.32899,45.43297],[12.329,45.43296],[12.32901,45.43295],[12.32902,45.43293],[12.32903,45.43292],[12.32905,45.43291],[12.32906,45.43289],[12.32914,45.43281],[12.32915,45.4328],[12.32919,45.43277],[12.32926,45.43272],[12.3291,45.43261],[12.32909,45.43258],[12.32879,45.43237],[12.32888,45.43232],[12.32896,45.43227],[12.32896,45.43227],[12.32906,45.43221],[12.32907,45.43221],[12.32911,45.4322],[12.32915,45.43218],[12.32916,45.43218],[12.32929,45.43211],[12.32926,45.43209],[12.32921,45.43201],[12.32912,45.4319],[12.32908,45.43186],[12.3288,45.4315],[12.32873,45.4314],[12.32869,45.43142],[12.32859,45.43146],[12.32857,45.43144],[12.32854,45.43142],[12.32852,45.4314],[12.32852,45.4314],[12.32845,45.43144],[12.32845,45.43144],[12.32844,45.43144],[12.32844,45.43144],[12.32835,45.43148],[12.32835,45.43148],[12.32834,45.43149],[12.32833,45.43148],[12.32834,45.43148],[12.32831,45.43145],[12.32831,45.43145],[12.3283,45.43144],[12.3283,45.43144],[12.32825,45.43139],[12.32825,45.43139],[12.32824,45.43138],[12.32825,45.43138],[12.32823,45.43136],[12.32817,45.43139],[12.32823,45.43136],[12.32825,45.43138],[12.32824,45.43138],[12.32825,45.43139],[12.32825,45.43139],[12.3283,45.43144],[12.3283,45.43144],[12.32831,45.43145],[12.32831,45.43145],[12.32834,45.43148],[12.32833,45.43148],[12.32834,45.43149],[12.32835,45.43148],[12.32835,45.43148],[12.32844,45.43144],[12.32844,45.43144],[12.32845,45.43144],[12.32845,45.43144],[12.32852,45.4314],[12.32852,45.4314],[12.32854,45.43142],[12.32881,45.4313],[12.32885,45.43128],[12.32867,45.43105],[12.3291,45.43087],[12.32904,45.43075],[12.32918,45.43072],[12.32976,45.43063],[12.32981,45.43062],[12.32985,45.43061],[12.32989,45.4306],[12.32992,45.43059],[12.32995,45.43058],[12.33008,45.4306],[12.33009,45.4306],[12.33017,45.43062],[12.33018,45.43062],[12.33025,45.4306],[12.33039,45.43055],[12.33076,45.43045],[12.33077,45.43044],[12.33079,45.43043],[12.33098,45.43039],[12.33111,45.43038],[12.33172,45.43037],[12.33178,45.43056],[12.33197,45.43055],[12.33211,45.43055],[12.33213,45.43054],[12.33219,45.43054],[12.33225,45.43052],[12.33231,45.43053],[12.3323,45.43068],[12.33256,45.4307],[12.33257,45.4307],[12.33264,45.4307],[12.33267,45.4307],[12.33313,45.43069],[12.33316,45.43069],[12.33341,45.4307],[12.33362,45.43071],[12.33366,45.43076],[12.33387,45.43076],[12.33415,45.43076],[12.33419,45.43076],[12.33423,45.43077],[12.33429,45.43078],[12.33432,45.43079],[12.33425,45.43104],[12.33435,45.43104],[12.3344,45.43104],[12.3345,45.43104],[12.33451,45.43102],[12.3347,45.43102],[12.33491,45.43103],[12.33491,45.43106],[12.33501,45.43106],[12.33509,45.43107],[12.33516,45.43107],[12.33516,45.43103],[12.33528,45.43103],[12.33547,45.43104],[12.33546,45.43107],[12.33557,45.43107],[12.3356,45.43107],[12.33626,45.43103],[12.33637,45.43102],[12.33679,45.43099],[12.33689,45.43098],[12.3369,45.43095],[12.3369,45.43092],[12.33691,45.43088],[12.33692,45.43086],[12.33687,45.43084],[12.33663,45.43073],[12.33639,45.43062]]},
   "tverskaya-stage":{"line":[[37.59363,55.76726],[37.59347,55.76715],[37.59317,55.7673],[37.59589,55.769],[37.59472,55.76827],[37.59532,55.76792],[37.59545,55.76793],[37.5957,55.76808],[37.596,55.76797],[37.59683,55.76848],[37.59668,55.76863],[37.59696,55.76881],[37.59759,55.76845],[37.59791,55.76864],[37.60134,55.76673],[37.60043,55.76622],[37.60006,55.76651],[37.60069,55.76676]],"via":[0,3,17]},
@@ -58716,6 +59207,8 @@ function ovICalLine(line){
 // requires a separate trace. © OpenStreetMap contributors, ODbL 1.0.
 /** @type {Record<string,{via:number[],line:[number,number][]}>} */
 const OV_LINK_PATHS={
+  "yar-chambers.yar-governor":{"line":[[39.902281,57.623525],[39.902685,57.623657],[39.901795,57.624563],[39.900989,57.625324],[39.900857,57.625333],[39.900713,57.625401],[39.899546,57.626471],[39.897075,57.628682],[39.895702,57.628196]],"via":[0,8]},
+  "yar-chambers.yar-foreign":{"line":[[39.902281,57.623525],[39.902685,57.623657],[39.901739,57.624617],[39.900188,57.624174],[39.900072,57.62417],[39.899753,57.624368],[39.899304,57.624383],[39.899148,57.624484],[39.898883,57.624661],[39.898992,57.624708],[39.897401,57.625795],[39.897309,57.625822],[39.897203,57.625895],[39.897192,57.62594],[39.89564,57.627033]],"via":[0,14]},
   "msk-pushkin-gallery.msk-pushkin-museum":{"via":[0,7],"line":[[37.605174,55.746713],[37.604055,55.747125],[37.604109,55.747173],[37.603976,55.747233],[37.603968,55.747298],[37.60455,55.747708],[37.604953,55.747573],[37.604831,55.747458]]},
   "msk-tretyakov-engineering.msk-tretyakov-lavrushinsky":{"via":[0,5],"line":[[37.621325,55.740924],[37.621163,55.741179],[37.621326,55.741211],[37.621076,55.741571],[37.620721,55.741498],[37.620577,55.741728]]},
   "msk-pushkin-museum.msk-bulgakov-arbat":{"via":[0,34],"line":[[37.604831,55.747458],[37.604953,55.747573],[37.604623,55.747683],[37.604809,55.747802],[37.604657,55.74787],[37.604671,55.747905],[37.604625,55.747924],[37.603068,55.748509],[37.602824,55.748575],[37.602829,55.7486],[37.602759,55.748618],[37.600674,55.748777],[37.600575,55.748769],[37.600552,55.74878],[37.600561,55.748831],[37.600506,55.748835],[37.600527,55.748933],[37.599587,55.748992],[37.599605,55.749071],[37.598973,55.749118],[37.598991,55.749184],[37.59887,55.749195],[37.59877,55.749279],[37.598714,55.749272],[37.598669,55.749292],[37.598687,55.749338],[37.598581,55.749435],[37.59845,55.749446],[37.598259,55.748753],[37.59774,55.748796],[37.597716,55.748629],[37.597352,55.748629],[37.597377,55.748331],[37.597286,55.748332],[37.597308,55.748063]]},
@@ -58844,6 +59337,11 @@ function ovFriendPairs(city,first,second,day,budget,pinned='',complete=false,whe
 
 /** @type {OnViewQuiz[]} */
 const OV_EVENT_QUESTIONS=[
+  {"works":[],"events":["yar-dutch"],"question":["В ярославской «Голландской коллекции» рисунки соседствуют с гравюрами. Сколько оригинальных рисунков XVII века музей особо выделяет в описании выставки?","The Dutch collection in Yaroslavl includes drawings and prints. How many original 17th-century drawings does the exhibition text single out?"],"choices":[["Шесть","Six"],["Четыре","Four"],["Восемь","Eight"]],"correct":0,"why":["Музей особо отмечает шесть рисунков. Среди их авторов — Давид Тенирс Младший и Паулюс Поттер. Сравните, как в подписи к гравюре указывают автора картины-образца.","The museum singles out six drawings, including works by David Teniers the Younger and Paulus Potter. Compare how a print label credits the painter whose work inspired it."]},
+  {"works":[],"events":["yar-cinderella"],"question":["Принц ищет помощников на новогоднем спектакле о Золушке. Детей какого возраста приглашает ярославский музей?","Check the Yaroslavl listing for the New Year production of Cinderella. Which age group does the Prince invite to help him?"],"choices":[["От 3 до 6 лет","Ages 3–6"],["От 5 до 10 лет","Ages 5–10"],["От 8 до 12 лет","Ages 8–12"]],"correct":1,"why":["В приглашении указаны дети от пяти до десяти лет. Подсказку для поисков Принц уже нашёл — у него осталась хрустальная туфелька.","The invitation is for children aged five to ten. The Prince already has a clue to guide the search, a glass slipper."]},
+  {"works":[],"events":["yar-film-music"],"question":["Вы раздаёте инструменты на новогоднем концерте в Губернаторском доме. Что достанется Деду Морозу и Снегурочке по программе?","Hand out the instruments for the New Year concert at the Governor’s House. Which parts does the programme give to Father Frost and the Snow Maiden?"],"choices":[["Дед Мороз на скрипке, Снегурочка на саксофоне","Father Frost on violin, the Snow Maiden on saxophone"],["Дед Мороз на контрабасе, Снегурочка на скрипке","Father Frost on double bass, the Snow Maiden on violin"],["Дед Мороз на саксофоне, Снегурочка на скрипке","Father Frost on saxophone, the Snow Maiden on violin"]],"correct":2,"why":["В программе Деду Морозу достался саксофон, а Снегурочке — скрипка. Покажите друг другу без звука, кто какую партию выбрал.","The programme gives Father Frost the saxophone and the Snow Maiden the violin. Mime your chosen part and let your partner guess."]},
+  {"works":[],"events":["yar-moonlight"],"question":["Вы представляете солистку концерта «В лунном сиянии» в Ярославле. Какой голос указан у Юлии Меннибаевой в программе?","You are introducing the soloist at In the Moonlight in Yaroslavl. Which voice type does the programme give for Yulia Mennibaeva?"],"choices":[["Контральто","Contralto"],["Меццо-сопрано","Mezzo-soprano"],["Сопрано","Soprano"]],"correct":1,"why":["В программе рядом с именем Юлии Меннибаевой стоит «меццо-сопрано». В Парадном зале она исполнит арии и романсы.","The programme lists Yulia Mennibaeva as a mezzo-soprano. Her recital in the State Hall pairs arias with art songs."]},
+  {"works":[],"events":["yar-repin"],"question":["В описании автопортрета Репина ярославский музей приводит возраст художника. Сколько лет было Репину, когда он написал этот портрет?","The Yaroslavl exhibition text gives Repin’s age when he painted the self-portrait. How old was he?"],"choices":[["34 года","34"],["37 лет","37"],["43 года","43"]],"correct":0,"why":["Музей указывает 34 года. Чтобы связать портрет с конкретной записью в каталоге, какие сведения, кроме возраста художника, вы запросили бы у хранителя?","The museum says 34. What evidence beyond the artist’s age would you ask a curator for before matching the portrait to a specific catalogue entry?"]},
   {"works":[],"events":["tretyakov-bakst-2026"],"question":["Какие два вида работ Бакста показаны в Инженерном корпусе рядом с портретами и театральными эскизами?","Which two kinds of work by Bakst appear alongside portraits and stage designs in the Engineering Building?"],"choices":[["Книжные заставки и афиши","Book ornaments and posters"],["Рисунки для тканей и проекты интерьеров","Textile patterns and interior designs"],["Эскизы мебели и витражей","Furniture and stained-glass designs"]],"correct":1,"why":["В описании названы ткани и интерьеры. Придумайте вдвоём, где в комнате мог бы повториться узор с платья.","The exhibition text names textiles and interiors. Where in a room might you repeat a pattern from a dress?"]},
   {"works":[],"events":["tretyakov-polenov-2026"],"question":["Один из вас описывает «Московский дворик», другой — «Бабушкин сад». Какие части одного дома видны на картинах в этом порядке?","Describe Moscow Courtyard and Grandmother’s Garden to each other. Which two views of the same house did Polenov paint, in that order?"],"choices":[["Крыльцо и ворота","Porch and gate"],["Фасад и торец","Façade and end wall"],["Торец и фасад","End wall and façade"]],"correct":2,"why":["В «Московском дворике» виден торец дома, а в «Бабушкином саду» — фасад. Обе картины написаны в 1878 году.","Moscow Courtyard shows the end wall and Grandmother’s Garden the façade. Both paintings date to 1878."]},
   {"works":[],"events":["tretyakov-collectors-choice-2026"],"question":["Сведите две подписи 1848 года. В чьём собрании встретились автопортрет Брюллова и «Сватовство майора» Федотова?","Match two labels dated 1848. Whose collection included both Bryullov’s self-portrait and Fedotov’s The Major’s Marriage Proposal?"],"choices":[["Фёдора Прянишникова","Fyodor Pryanishnikov’s"],["Козьмы Солдатёнкова","Kozma Soldatyonkov’s"],["Павла Третьякова","Pavel Tretyakov’s"]],"correct":0,"why":["Обе картины принадлежали Прянишникову. Сравните, как Брюллов выделяет одну фигуру, а Федотов распределяет действие между несколькими.","Pryanishnikov owned both. Compare Bryullov’s focus on a single figure with the way Fedotov shares the action among several people."]},
@@ -59038,6 +59536,9 @@ function ovWalkArrivals(p){
 /** @type {Record<string,Record<string,[number,number]>>} */
 // Venice pairs checked with walking-only steps via bridges. A default table can include ferries.
 const OV_FOOT={
+  "yar-governor":{"yar-foreign":[187,2],"yar-chambers":[783,10]},
+  "yar-foreign":{"yar-chambers":[694,9],"yar-governor":[187,2]},
+  "yar-chambers":{"yar-governor":[783,10],"yar-foreign":[694,9]},
   "venice-giardini":{"venice-arsenale":[753,10],"venice-palazzo-grassi":[2730,36],"venice-accademia":[2745,37],"venice-guggenheim":[3023,40],"venice-punta-dogana":[3556,47],"venice-rezzonico":[3316,45]},
   "venice-arsenale":{"venice-giardini":[753,10],"venice-palazzo-grassi":[2020,27],"venice-accademia":[2036,27],"venice-guggenheim":[2314,31],"venice-punta-dogana":[2847,38],"venice-rezzonico":[2607,35]},
   "venice-palazzo-grassi":{"venice-giardini":[2730,36],"venice-arsenale":[2020,27],"venice-accademia":[455,6],"venice-guggenheim":[733,10],"venice-punta-dogana":[1266,17],"venice-rezzonico":[1026,14]},
@@ -71933,7 +72434,9 @@ function ovQuizMarkup(quiz,subset){
           const w=ovWorks.get(id);
           if(!w?.collection)return '';
           const details=w.eventSources?.['flv-paris-morozov']||[w.show?.url,w.show?.extraUrl].find(url=>url?.includes('#page='))||w.show?.extraUrl||w.show?.url;
-          return `<div>${ovSource(w.collection.url,ovArtist(w)+' · '+w.collection.inventory+' →')}${details?ovSource(details,t('Показ →','Display →')):''}<a href="#onview/${w.id}">${t('Карточка','Work record')} →</a></div>`;
+          const study=w.id==='ru-repin-barge-haulers'&&w.collection.extraUrl;
+          return `<div>${ovSource(w.collection.url,ovArtist(w)+' · '+w.collection.inventory+' →')}
+            ${study?ovSource(study,t('Эскиз · Ж-7928 →','Study · Ж-7928 →')):''}${details?ovSource(details,t('Показ →','Display →')):''}<a href="#onview/${w.id}">${t('Карточка','Work record')} →</a></div>`;
         }).join(' ')}</div>
       <div>${q.choices.map((a,j)=>`<button data-answer="${j}" aria-pressed="false">${esc(t(...a))}</button>`).join('')}<p role="status"></p></div>
     </div>`).join('')}

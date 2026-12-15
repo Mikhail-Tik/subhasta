@@ -272,7 +272,7 @@ async function audit(){
       const slots=stops.length===2?[0,1,1]:stops.length===3?[0,1,2]:[1,2,3];
       await p.goto(url+'plan/'+slug);
       await p.waitForFunction(id=>document.querySelector('#ow-template')?.value===id,slug);
-      if(shots&&['moscow-room-memory','petersburg-set-design'].includes(slug)){
+      if(shots&&['moscow-room-memory','petersburg-set-design','yar-volga','yar-governor-hill'].includes(slug)){
         await p.setViewportSize({width:1440,height:2000});
         await get('.ow-layout').screenshot({path:shots+'/'+slug+'.jpg',quality:90});
       }
@@ -290,6 +290,11 @@ async function audit(){
             assert.equal(address,current,slug+' / '+i);
             const proofs=get('[data-question="'+i+'"] a[href^="https://"]');
             assert(await proofs.count()>=q.works.length+(q.events?.length||0));
+            if(slug==='yar-volga'&&!i){
+              const urls=await proofs.evaluateAll(rows=>rows.map(a=>a.href));
+              assert(urls.some(x=>x.includes('zh_4056/'))&&urls.some(x=>x.includes('zh-7928/')));
+              assert(urls.includes('https://yarartmuseum.ru/exhibitions/ilya-repin/'));
+            }
             answered++;
             await click('[data-question="'+i+'"] [data-answer="'+q.correct+'"]');
             visited.push(i);

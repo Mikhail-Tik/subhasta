@@ -88,7 +88,7 @@ function validate(records, places=ON_VIEW_PLACES) {
 
 // Only institutions and their publishing partners can substantiate a museum entry.
 // The Met publishes its digitised exhibition catalogues on this Sanity project.
-const museumHosts = new Set(('newestmuseum.ru my.tretyakov.ru tretyakovgallery.ru pushkinmuseum.art '+
+const museumHosts = new Set(('yarartmuseum.ru newestmuseum.ru my.tretyakov.ru tretyakovgallery.ru pushkinmuseum.art '+
   'collection.pushkinmuseum.art morozov.pushkinmuseum.art rusmuseum.ru rusmuseumvrm.ru '+
   'fondationlouisvuitton.fr presse.fondationlouisvuitton.fr erarta.com rusimp.su garagemca.org ges-2.org izo-museum.ru tate.org.uk carnavalet.paris.fr petitpalais.paris.fr metmuseum.org isaw.nyu.edu moma.org cdn.sanity.io').split(' '));
 const programmeHosts=new Set([...museumHosts,...('soane.org dickensmuseum.com foundlingmuseum.org.uk bl.uk events.bl.uk wellcomecollection.org '+
