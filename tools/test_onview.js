@@ -1541,3 +1541,4 @@ test('published hours for architectural lectures, ballets and timed tours',()=>{
     assert.equal(item('ekb-under-the-dome').finishes[day]['17:00'].at,'19:00');
   }
 });
+require('./test_onview_diary');

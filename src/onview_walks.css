@@ -298,3 +298,13 @@
 #v-onview .ow .ow-bound{display:block;max-width:100%;margin:8px 0;font:14px/1.45 var(--ui);color:var(--ink)}
 #v-onview .ow-bound a{display:block;width:fit-content;text-decoration:underline;text-underline-offset:3px}
 #v-onview [data-risk] .ow-bound{padding-left:9px;border-left:2px solid var(--gilt)}
+
+.ow-listing-diary{margin:20px 0 0;border-top:1px solid var(--rule2);padding:18px 0 4px;overflow-wrap:anywhere}
+#v-onview .ow-listing-diary h4{font:clamp(22px,2.4vw,30px)/1.14 var(--display);margin:0}
+.ow-listing-diary article{margin:14px 0;padding:16px clamp(14px,2.4vw,24px);border:1px solid var(--rule2);border-left:3px solid var(--gilt);background:var(--paper)}
+#v-onview .ow-listing-diary h5{font:500 15px/1.4 var(--ui);color:var(--gilt);margin:0 0 12px}
+.ow-listing-diary article>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.ow-listing-diary [data-listing-source]{border-top:1px solid var(--rule2);padding-top:10px}
+.ow-listing-diary strong{display:block;font:21px/1.25 var(--display);margin:6px 0}
+#v-onview .ow-listing-diary a{display:block;font:inherit;min-height:44px;padding:6px 0;text-decoration:underline;text-decoration-color:var(--gilt)}
+.ow-listing-diary button{display:block;margin-top:14px}

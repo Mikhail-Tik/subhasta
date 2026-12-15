@@ -4,6 +4,10 @@
 const ovSession=new Map();
 let ovBudget=30;
 const ovWalkKey='subhasta.ov.walks.v1';
+const ovListingPrefix=ovWalkKey+'.listing.';
+// Update the open journal without replacing a host's editor or a guest's draft.
+/** @type {WeakMap<HTMLElement,(key:string)=>void>} */
+const ovJournalSync=new WeakMap();
 // Preferences are a private draft. Only the chosen pair enters a new walk.
 /** @typedef {{first:string,second:string,open:boolean,friends:boolean,pinned:boolean,keep?:string,budget:number,offset:number,choices:Record<string,string>}} OvMatchDraft */
 /** @type {Map<string,OvMatchDraft>} */
@@ -25,9 +29,16 @@ function ovRefreshWalk(){
   if(view.querySelector('.ow-change[open]')||document.activeElement?.matches('.ow :is(select,input,textarea)')){
     ovPendingWalk=true;return;
   }
+  const open=view.querySelector('#ow-journal:not([hidden])');
   ovWalkView(view,ovTrip.plan);
+  if(open)$('[data-ow="journal"]',view).click();
 }
 window.addEventListener('storage',event=>{
+  if(event.key?.startsWith(ovListingPrefix)){
+    const journal=document.getElementById('ow-journal');
+    if(journal)ovJournalSync.get(journal)?.(event.key);
+    return;
+  }
   if(event.key?.startsWith(ovWalkKey+'.leads.')){
     // A host checking an item in another tab should never replace a guest
     // reply, an open form, the current keyboard focus or an unsent draft.
@@ -899,7 +910,29 @@ function ovWalkView(el,p){
   }
   score();
   if(quiz)ovQuizBind(el,quiz,quizKey,fail,refresh);
-  ovBindEventQuestions(el,fail);
+  const pairButton=$('[data-open-listings]',el);
+  function showListings(){
+    if(pairButton){
+      const n=ovListingPairs(p).get(city)?.length||0;
+      pairButton.textContent=t('Две афиши одного города','Two listings in one city')+' · '+n+'/2 · '+t('В дневник →','View journal →');
+    }
+    refresh();
+  }
+  const syncListings=ovBindEventQuestions(el,fail,showListings);
+  ovJournalSync.set(journal,key=>{syncListings(key);showListings();});
+  if(pairButton){
+    showListings();
+    pairButton.onclick=()=>{
+      if(journal.hidden)$('[data-ow="journal"]',el).click();
+      const heading=$('.ow-listing-diary',journal);
+      heading.tabIndex=-1;focusEl(heading);scrollToEl(heading);
+    };
+  }
+  journal.onclick=e=>{
+    if(!(e.target instanceof Element)||!e.target.closest('[data-listing-return]'))return;
+    const target=$('.ow-event-check',el)||$('.ow-layout',el);
+    target.tabIndex=-1;focusEl(target);scrollToEl(target);
+  };
   if(!join){
     ovRefreshLeads(el,p);
     const routes=OV_WALKS.filter(r=>ovVenue(r.stops[0]).city===city).map(r=>{
@@ -1300,6 +1333,16 @@ for(const q of [...Object.values(OV_QUIZZES).flat(),...OV_EVENT_QUESTIONS]){
   if(!q.routeOnly&&!q.works.length&&q.events?.length===1&&!ovEventQuestionIndex.has(q.events[0]))
     ovEventQuestionIndex.set(q.events[0],q);
 }
+// A city with a single question venue cannot yet offer this distinction.
+/** @type {Map<string,Set<string>>} */
+const ovListingSites=new Map();
+for(const id of ovEventQuestionIndex.keys()){
+  const e=ovEventIndex.get(id);
+  if(!e)continue;
+  const city=ovVenue(e.venueId).city;
+  const venues=ovListingSites.get(city)||new Set();
+  venues.add(e.venueId);ovListingSites.set(city,venues);
+}
 /** @param {OnViewPlan} plan @param {string} [only] */
 function ovEventQuestions(plan,only){
   const t=ovText;
@@ -1325,16 +1368,16 @@ function ovEventQuestions(plan,only){
   return `<section class="ow-quiz ow-event-check">
     <div class="ow-bar"><h3>${t('Сверка по афише','Programme questions')}</h3></div>
     <p>${t('Один читает анонс, другой отвечает. Меняйтесь ролями на каждой остановке. Эти ответы хранятся отдельно от отметок за маршрут.','One reads the listing, the other answers. Swap roles at each stop. These answers are separate from route stamps.')}</p>
-    ${questions}</section>`;
+    ${questions}${only||(ovListingSites.get(ovVenue(plan.stops[0]).city)?.size||0)<2?'':'<div class="ow-jumps"><button data-open-listings aria-controls="ow-journal" aria-live="polite"></button></div>'}</section>`;
 }
-/** @param {HTMLElement} el @param {()=>void} fail */
-function ovBindEventQuestions(el,fail){
+/** @param {HTMLElement} el @param {()=>void} fail @param {()=>void} [onAnswer] */
+function ovBindEventQuestions(el,fail,onAnswer){
   const t=ovText;
   const rows=$$('[data-check-event]',el);
   /** @param {string|null} [changed] */
   function render(changed){
     for(const row of rows){
-      const id=row.dataset.checkEvent||'',key=ovWalkKey+'.listing.'+id;
+      const id=row.dataset.checkEvent||'',key=ovListingPrefix+id;
       if(changed&&key!==changed)continue;
       const q=/** @type {OnViewQuiz} */(ovEventQuestionIndex.get(id));
       const value=ovLocal(key)[0],right=value===String(q.correct);
@@ -1343,7 +1386,7 @@ function ovBindEventQuestions(el,fail){
         b.setAttribute('aria-pressed',String(option===value));
         b.onclick=()=>{
           if(!ovKeep(key,ovLocal(key)[0]===option?[]:[option]))fail();
-          render(key);
+          render(key);onAnswer?.();
         };
       });
       const answer=$('p',row);
@@ -1411,6 +1454,54 @@ function ovQuizBind(el,quiz,key,fail,refresh){
   show();return show;
 }
 
+function ovJournalKeys(){
+  const keys=new Set(ovSession.keys());
+  try{Object.keys(localStorage).forEach(k=>keys.add(k));}catch{/* session only */}
+  return keys;
+}
+// One pair per city, using only independent listing answers. Prefer the
+// current plan in stop order, then use stable IDs. No extra saved award.
+/** @param {OnViewPlan} plan @param {Set<string>} [keys] */
+function ovListingPairs(plan,keys=ovJournalKeys()){
+  /** @type {Map<string,OnViewEvent[]>} */
+  const groups=new Map();
+  const ids=[...keys].filter(k=>k.startsWith(ovListingPrefix)).map(k=>k.slice(ovListingPrefix.length)).sort();
+  const first=plan.stops.map(stop=>ovStopProgramme(plan,stop)?.id);
+  for(const id of new Set([...first,...ids])){
+    if(!id)continue;
+    const q=ovEventQuestionIndex.get(id),e=ovEventIndex.get(id);
+    if(!e||!q)continue;
+    const city=ovVenue(e.venueId).city;
+    const pair=groups.get(city)||[];
+    if(pair.length===2||pair.some(x=>x.venueId===e.venueId))continue;
+    const answers=ovLocal(ovListingPrefix+id);
+    if(answers.length!==1||answers[0]!==String(q.correct))continue;
+    pair.push(e);groups.set(city,pair);
+  }
+  return groups;
+}
+/** @param {OnViewPlan} plan @param {Set<string>} keys */
+function ovListingDiary(plan,keys){
+  const t=ovText,city=ovVenue(plan.stops[0]).city;
+  const groups=ovListingPairs(plan,keys);
+  const earned=[...groups].filter(([,pair])=>pair.length===2);
+  const current=groups.get(city)?.length||0,sites=ovListingSites.get(city)?.size||0;
+  if(!sites&&!earned.length)return '';
+  return `<section class="ow-listing-diary">
+    <h4>${t('Две афиши одного города','Two listings in one city')}</h4>
+    <p>${t('Ответьте верно на вопросы по двум программам разных площадок одного города. Даты могут различаться. Здесь учитываются ответы в этом браузере. Посещение и состав группы не проверяются.',
+      'Answer questions correctly about programmes at two venues in one city. The dates can differ. This mark uses answers in this browser. Attendance and group play are not verified.')}</p>
+    ${sites&&current<2?`<small>${esc(ovCity(city))} · ${sites===1?
+      t('Вопросы пока есть только по одной площадке.','Only one venue has programme questions so far.'):
+      t('Площадки','Venues')+' '+current+'/2'}</small>`:''}
+    ${earned.map(([name,pair])=>`<article data-listing-award="${ovSlugs[name]}">
+      <h5>${esc(ovCity(name))} · ${t('Две афиши сверены','Two listings checked')}</h5>
+      <div>${pair.map(e=>`<div data-listing-source="${e.id}"><small>${esc(ovVenueName(ovVenue(e.venueId)))}</small>
+        <strong>${ovSource(e.url,t(...e.title)+' →')}</strong></div>`).join('')}</div>
+    </article>`).join('')}
+    <button data-listing-return>${t('К текущей прогулке','Back to this walk')} →</button>
+  </section>`;
+}
 /** Read on demand. Earned marks follow the current local answers, never GPS.
  * @param {OnViewPlan} plan @param {string[]} saved */
 function ovJournal(plan,saved){
@@ -1421,8 +1512,7 @@ function ovJournal(plan,saved){
   const stops=new Map(all.map(p=>[p.stops.join('.'),p.stops]));
   // Recover marked custom itineraries from existing task keys, without
   // persisting a second copy of the plan, its time or its invitation.
-  const keys=new Set(ovSession.keys());
-  try{Object.keys(localStorage).forEach(k=>keys.add(k));}catch{/* session only */}
+  const keys=ovJournalKeys();
   for(const key of keys){
     if(!key.startsWith(ovWalkKey+'.'))continue;
     const parts=key.slice(ovWalkKey.length+1).split('.');
@@ -1465,5 +1555,6 @@ function ovJournal(plan,saved){
     <div class="ow-totals">${[t('Серии наблюдений','Observation sets'),t('Линзы','Lenses'),t('Города','Cities'),t('Сверки в паре','Pair quizzes')].map((label,i)=>`<span>${label}<b>${[complete,topics.size,cities.size,solved][i]}</b></span>`).join('')}</div>
     <p>${t('Отметьте три наблюдения или верно ответьте на все вопросы, чтобы получить золотой оттиск. Здесь видны и свои маршруты с отметками на этом устройстве. Сверка относится к исходной линзе маршрута. Отметки не подтверждают посещение.',
       'Complete three observations or answer every question correctly to earn a gold stamp. Includes custom walks marked on this device. Quizzes belong to the original itinerary lens. Marks do not verify attendance.')}</p>
+    ${ovListingDiary(plan,keys)}
     ${pages.length?`<p>${t('Откройте маршрут для новой встречи.','Open an itinerary to plan a new meeting.')}</p><div class="ow-stamps">${pages.join('')}</div>`:''}`;
 }

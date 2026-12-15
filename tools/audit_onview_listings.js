@@ -46,8 +46,10 @@ async function audit(){
   const browser=await chromium.launch({executablePath:process.env.CHROME,headless:true});
   const errors=[],plans=samples();
   try{
-    const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+    const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
+    const page=await context.newPage();
     page.setDefaultTimeout(8000);
+    page.setDefaultNavigationTimeout(30000);
     await page.addInitScript(()=>localStorage.setItem('subhasta.seen','true'));
     await page.clock.setFixedTime(new Date('2026-12-15T10:00:00Z'));
     page.on('pageerror',e=>errors.push(e.message));
@@ -55,6 +57,61 @@ async function audit(){
     const get=s=>page.locator(s);
     await page.goto(base+plans[0].code);
     await page.waitForSelector('.ow-attend');
+    // Independent answers for the two musical apartments. Opening the
+    // journal must not turn a shared meeting into a new host plan.
+    const first='spb-rimsky-colours',second='spb-samoilov-wednesday';
+    const invite=base.replace('/walk/','/join/')+'spb-rimsky-korsakov.spb-samoilov~art~4~2026-12-23T15:40~'+first+'~p1:'+second;
+    const win='[data-listing-award="saint-petersburg"]';
+    const choice=(p,id)=>p.locator('[data-check-event="'+id+'"] [data-check-choice="'+questions.get(id).correct+'"]');
+    const unchanged=async()=>{
+      assert.deepEqual(await get('.ow-totals b').allTextContents(),['0','0','0','0']);
+      assert.equal(await get('.ow-stamp').count(),0);
+      assert.equal(page.url(),invite);
+    };
+    await page.goto(invite);
+    await choice(page,first).click();
+    await page.click('[data-open-listings]');
+    assert.equal(await get(win).count(),0);
+    await unchanged();
+    await choice(page,second).click();
+    await page.waitForSelector(win);
+    await unchanged();
+    await page.reload();await page.waitForSelector('[data-open-listings]');
+    for(const lang of ['ru','en']){
+      if(await page.getAttribute('html','lang')!==lang)await page.click('#langBtn');
+      // A language change may replace the complete walk asynchronously.
+      await page.waitForSelector('html[lang='+lang+'] [data-open-listings]');
+      await page.waitForFunction(()=>document.querySelector('[data-open-listings]')?.textContent.includes('2/2'));
+      await page.click('[data-open-listings]');
+      await page.waitForSelector(win);
+      assert.equal(await get(win).count(),1);
+      for(const id of [first,second]){
+        const source=get(win+' [data-listing-source="'+id+'"] a');
+        assert.equal(await source.getAttribute('href'),events.get(id).url);
+        assert((await source.textContent()).includes(events.get(id).title[lang==='ru'?0:1]));
+      }
+      assert(await get('.ow-listing-diary').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+      if(process.env.OV_SHOTS){
+        require('node:fs').mkdirSync(process.env.OV_SHOTS,{recursive:true});
+        await get('.ow-listing-diary').screenshot({path:process.env.OV_SHOTS+'/diary-'+lang+'.jpg',quality:92});
+      }
+      await page.click('[data-listing-return]');
+      assert(await get('.ow-event-check').evaluate(el=>el===document.activeElement));
+      await unchanged();
+    }
+    const peer=await context.newPage();
+    try{
+      await peer.goto(invite);
+      await choice(peer,second).click();
+      await get(win).waitFor({state:'detached'});
+      await unchanged();
+      await choice(peer,second).click();
+      await page.waitForSelector(win);
+      await peer.evaluate(id=>localStorage.removeItem('subhasta.ov.walks.v1.listing.'+id),second);
+      await get(win).waitFor({state:'detached'});
+      await unchanged();
+    }finally{await peer.close();}
+    await choice(page,first).click();
     let total=0,shared=0,mixed=0;
     for(const lang of ['ru','en']){
       if(await page.getAttribute('html','lang')!==lang)await page.click('#langBtn');
