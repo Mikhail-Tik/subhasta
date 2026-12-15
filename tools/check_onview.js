@@ -94,7 +94,7 @@ const museumHosts = new Set(('newestmuseum.ru my.tretyakov.ru tretyakovgallery.r
 const programmeHosts=new Set([...museumHosts,...('jardindacclimatation.fr tate.org.uk tinguely.ch tnm.jp chelopera.ru chelmusart.ru christies.com cosmoscow.com ekaterina-foundation.ru '+
   'arsenal-museum.art artmuseumnn.ru drama.nnov.ru kazan-kremlin.ru kazan-opera.ru yeltsin.ru uralopera.ru sgaf.ru i-z-o.art '+
   'nsartmuseum.ru novat.ru youmuseum.ru erzia-museum.ru muzteatr-saransk.ru mrkm.ru '+
-  'data.cityofnewyork.us annanova-gallery.ru brodsky.online spbcult.ru bdt.spb.ru benois.theatre.ru bulgakovmuseum.ru centrezotov.ru dom.radio dombulgakova.ru electrotheatre.ru fomenki.ru '+
+  'data.cityofnewyork.us annanova-gallery.ru akhmatova.spb.ru mosconcert.moscow nebesnyymost.ru brodsky.online spbcult.ru bdt.spb.ru benois.theatre.ru bulgakovmuseum.ru centrezotov.ru dom.radio dombulgakova.ru electrotheatre.ru fomenki.ru '+
   'meloman.ru mikhailovsky.ru muar.ru musicaeterna.org mxat.ru mythgallery.art newhollandsp.ru pro-peredelkino.org '+
   'scriabinmuseum.ru sevcableport.ru theatremuseum.ru theatreofnations.ru voznesenskycenter.ru zaryadyehall.ru '+
   'ges-2.org gisich.com hermitageday.ru kunstmuseumbasel.ch labiennale.org mamm.art manege.spb.ru metmuseum.org '+

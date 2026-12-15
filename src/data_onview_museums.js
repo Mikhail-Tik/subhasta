@@ -1982,6 +1982,27 @@ const OV_VENUES=[
       "history",
       "hidden"
     ]
+  },
+  {
+    "venueId": "spb-akhmatova",
+    "lensIds": [
+      "books",
+      "art",
+      "hidden",
+      "history"
+    ],
+    "city": "Saint Petersburg",
+    "name": [
+      "Музей Анны Ахматовой в Фонтанном доме",
+      "Anna Akhmatova Museum at the Fountain House"
+    ],
+    "address": [
+      "Литейный пр., 53 · вход в сад",
+      "53 Liteyny Avenue · garden entrance"
+    ],
+    "lat": 59.935955,
+    "lon": 30.346791,
+    "url": "https://spbcult.ru/places/muzey-anny-akhmatovoy-v-fontannom-dome/"
   }
 ];
 /** @type {OnViewMuseum[]} */
@@ -22016,6 +22037,1672 @@ const OV_COLLECTION=[
     ],
     "checked": "2026-12-15",
     "yearRu": "Около 1960"
+  },
+  {
+    "id": "ru-repin-stasov",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Portrait of Vladimir Stasov",
+    "titleRu": "Портрет В. В. Стасова",
+    "year": "1883",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "74 × 60 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4043",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_v._v._stasova._1883._zh-4043/index.php",
+      "provenance": [
+        "Музей приобрёл портрет у А. Д. Стасова в Петрограде в 1918 году.",
+        "Purchased from A. D. Stasov in Petrograd in 1918."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_v._v._stasova._1883._zh-4043/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09"
+    },
+    "note": [
+      "У двух Стасовых в музейной записи разные роли. Владимир Васильевич, художественный и музыкальный критик, позировал Репину. А. Д. Стасов позднее продал портрет музею.",
+      "Two Stasovs appear in the record. Art and music critic Vladimir Stasov sat for Repin. A. D. Stasov later sold the portrait to the museum."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-repin-2019": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_v._v._stasova._1883._zh-4043/index.php"
+    }
+  },
+  {
+    "id": "ru-repin-storm-volga-1873",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Storm on the Volga",
+    "titleRu": "Шторм на Волге",
+    "year": "1873",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "38 × 55 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4072",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._shtorm_na_volge._1873._zh-4072/index.php",
+      "provenance": [
+        "В 1925 году поступила из Гатчинского дворца-музея.",
+        "Transferred from the Gatchina Palace Museum in 1925."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._shtorm_na_volge._1873._zh-4072/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09"
+    },
+    "note": [
+      "В третьем зале выставили два «Шторма на Волге». У картины 1873 года ширина всего 55 см. У другой почти столько же составляет высота.",
+      "Two paintings titled Storm on the Volga appeared in room three. The 1873 canvas is just 55 cm wide, almost exactly the height of the other version."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-repin-2019": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._shtorm_na_volge._1873._zh-4072/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._shtorm_na_volge._1891_._zh-4054/index.php"
+  },
+  {
+    "id": "ru-repin-storm-volga-reworked",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Storm on the Volga",
+    "titleRu": "Шторм на Волге",
+    "year": "1891 (?)",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "55.3 × 102.4 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-mikhailovsky",
+      "inventory": "Ж-4054",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._shtorm_na_volge._1891_._zh-4054/index.php",
+      "provenance": [
+        "В 1921 году поступила из собрания Ручко в Петрограде.",
+        "From the Ruchko collection in Petrograd in 1921."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._shtorm_na_volge._1891_._zh-4054/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09"
+    },
+    "note": [
+      "Репин начал полотно в 1870 году и позднее переписал. Музей ставит знак вопроса после 1891 года. От версии 1873 года холст отличает и ширина — более метра.",
+      "Repin began the work in 1870 and later reworked it. The museum marks 1891 as uncertain. At over a metre wide, this canvas also differs in scale from the 1873 version."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-repin-2019": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._shtorm_na_volge._1891_._zh-4054/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._shtorm_na_volge._1873._zh-4072/index.php"
+  },
+  {
+    "id": "ru-repin-belyayev",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Portrait of Mitrofan Belyayev",
+    "titleRu": "Портрет Митрофана Беляева",
+    "year": "1886",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "125 × 89 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4012",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_mitrofana_belyaeva._1886._zh-4012/index.php",
+      "provenance": [
+        "Поступил в 1904 году по завещанию М. П. Беляева в Петербурге.",
+        "Entered in 1904 through M. P. Belyayev’s bequest in St Petersburg."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_mitrofana_belyaeva._1886._zh-4012/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09"
+    },
+    "note": [
+      "Сверьте имя модели с историей поступления портрета Глазунова. Оба произведения завещал музею музыкальный меценат Митрофан Беляев.",
+      "Compare the sitter’s name with the accession record for the portrait of Glazunov. Music patron Mitrofan Belyayev bequeathed both paintings to the museum."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-repin-2019": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_mitrofana_belyaeva._1886._zh-4012/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_a._k._glazunova._1887._zh-4014/index.php"
+  },
+  {
+    "id": "ru-repin-nordman-1911",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Portrait of Natalia Nordman-Severova",
+    "titleRu": "Портрет Наталии Нордман-Северовой",
+    "year": "1911",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "76 × 65 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-5540",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_natalii_nordman-severovoy._1911._zh-5540/index.php",
+      "provenance": [
+        "В 1920 году поступил из собрания А. А. Коровина в Петрограде.",
+        "From A. A. Korovin’s Petrograd collection in 1920."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_natalii_nordman-severovoy._1911._zh-5540/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09"
+    },
+    "note": [
+      "Северова — литературный псевдоним Наталии Нордман. Сравните два портрета писательницы из десятого зала. Поздний на 20,5 см ниже.",
+      "Severova was Natalia Nordman’s pen name. Compare the two portraits of the writer in room ten. The later one is 20.5 cm shorter."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-repin-2019": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_natalii_nordman-severovoy._1911._zh-5540/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_natalii_nordman-severovoy._1905._zh-4078/index.php"
+  },
+  {
+    "id": "ru-repin-nordman-1905",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Portrait of Natalia Nordman-Severova",
+    "titleRu": "Портрет Наталии Нордман-Северовой",
+    "year": "1905",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "96.5 × 68.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4078",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_natalii_nordman-severovoy._1905._zh-4078/index.php",
+      "provenance": [
+        "В 1931 году поступил из собрания Е. П. Тархановой-Антокольской в Ленинграде.",
+        "From E. P. Tarkhanova-Antokolskaya’s Leningrad collection in 1931."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_natalii_nordman-severovoy._1905._zh-4078/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09"
+    },
+    "note": [
+      "В разделе «Пенаты» один и тот же заголовок относится к двум картинам. Этот портрет Репин написал на шесть лет раньше, но в музей он попал позже.",
+      "Two paintings share a title in the section on Penaty. Repin painted this one six years earlier, yet it entered the museum later."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-repin-2019": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_natalii_nordman-severovoy._1905._zh-4078/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_natalii_nordman-severovoy._1911._zh-5540/index.php"
+  },
+  {
+    "id": "ru-repin-picnic",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Picnic",
+    "titleRu": "Пикник",
+    "year": "1875",
+    "medium": [
+      "Картон, масло",
+      "oil on cardboard"
+    ],
+    "size": "35 × 49 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4073",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._piknik._1875._zh-4073/index.php",
+      "provenance": [
+        "В 1929 году поступил от С. П. Тюнина в Москве.",
+        "Received from S. P. Tyunin in Moscow in 1929."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._piknik._1875._zh-4073/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09"
+    },
+    "note": [
+      "На пикнике во Франции две Веры — жена Репина и его дочь. На небольшой картине на картоне есть и сам художник.",
+      "Two Veras attend the picnic in France, Repin’s wife and daughter. The artist himself also appears in this small oil on cardboard."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-repin-2019": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._piknik._1875._zh-4073/index.php"
+    }
+  },
+  {
+    "id": "ru-repin-shestakova",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Portrait of Lyudmila Shestakova",
+    "titleRu": "Портрет Людмилы Шестаковой",
+    "year": "1899",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "65 × 51 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4006",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_lyudmili_shestakovoy._1899._zh-4006/index.php",
+      "provenance": [
+        "В 1900 году портрет передали И. Е. Репин и Л. И. Шестакова в Петербурге.",
+        "Received from Ilya Repin and Lyudmila Shestakova in St Petersburg in 1900."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_lyudmili_shestakovoy._1899._zh-4006/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09"
+    },
+    "note": [
+      "Сама модель участвовала в передаче портрета. Девичья фамилия Шестаковой — Глинка, она была сестрой композитора Михаила Глинки.",
+      "The sitter helped transfer her portrait to the museum. Born Lyudmila Glinka, she was the sister of composer Mikhail Glinka."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-repin-2019": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_lyudmili_shestakovoy._1899._zh-4006/index.php"
+    }
+  },
+  {
+    "id": "ru-repin-shchegolyonok",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Portrait of Vasily Shchegolyonok",
+    "titleRu": "Портрет Василия Щеголенка",
+    "year": "1879",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "102 × 80 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4085",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_vasiliya_schegolenka._1879._zh-4085/index.php",
+      "provenance": [
+        "Поступил в 1937 году. Ранее находился в собрании А. С. Жигалко в Москве.",
+        "Entered in 1937, previously in A. S. Zhigalko’s Moscow collection."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_vasiliya_schegolenka._1879._zh-4085/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09"
+    },
+    "note": [
+      "Почему в разделе о музыкантах и писателях появился Василий Щеголёнок? Он рассказывал былины. В этикетке есть и второй вариант фамилии — Щеголёнков.",
+      "Why does Vasily Shchegolyonok appear among musicians and writers? He performed Russian oral epics. The label also gives the surname Shchegolyonkov."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-repin-2019": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_vasiliya_schegolenka._1879._zh-4085/index.php"
+    }
+  },
+  {
+    "id": "ru-repin-molas",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Portrait of Alexandra Molas",
+    "titleRu": "Портрет Александры Молас",
+    "year": "1883",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "112 × 85 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4071",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_aleksandri_molas._1883._zh-4071/index.php",
+      "provenance": [
+        "В 1933 году портрет поступил от В. О. Нордгейм в Ленинграде.",
+        "Received from V. O. Nordheim in Leningrad in 1933."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_aleksandri_molas._1883._zh-4071/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09"
+    },
+    "note": [
+      "В музыкальном разделе найдите певицу и педагога Александру Молас. Этикетка называет её голос — меццо-сопрано — и девичью фамилию Пургольд.",
+      "Find singer and teacher Alexandra Molas in the music section. Her label identifies her as a mezzo-soprano and gives her maiden name, Purgold."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-repin-2019": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_aleksandri_molas._1883._zh-4071/index.php"
+    }
+  },
+  {
+    "id": "ru-repin-wierzbillowicz",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Portrait of Alexander Wierzbiłłowicz",
+    "titleRu": "Портрет Александра Вержбиловича",
+    "year": "1895",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "89 × 58 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-mikhailovsky",
+      "inventory": "Ж-4084",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_aleksandra_verzhbilovicha._1895._zh-4084/index.php",
+      "provenance": [
+        "В 1937 году поступил от А. М. Альперович в Ленинграде. Ранее принадлежал М. П. Рябушинскому.",
+        "Received from A. M. Alperovich in Leningrad in 1937. Previously owned by M. P. Ryabushinsky."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_aleksandra_verzhbilovicha._1895._zh-4084/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09"
+    },
+    "note": [
+      "Вержбилович играл на виолончели. Сравните формат его портрета с портретом певицы Молас из того же раздела — у виолончелиста холст уже на 27 см.",
+      "Wierzbiłłowicz played the cello. Compare this portrait with that of the singer Molas in the same section. The cellist’s canvas is 27 cm narrower."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-repin-2019": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_aleksandra_verzhbilovicha._1895._zh-4084/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_aleksandri_molas._1883._zh-4071/index.php"
+  },
+  {
+    "id": "ru-repin-gorky",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Portrait of Maxim Gorky",
+    "titleRu": "Портрет М. Горького",
+    "year": "1899",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "75 × 57 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-8471",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_m._gorkogo._1899._zh-8471/index.php",
+      "provenance": [
+        "В 1906 году поступил от Э. И. Блэка в Петербурге.",
+        "Received from E. I. Black in St Petersburg in 1906."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_m._gorkogo._1899._zh-8471/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09"
+    },
+    "note": [
+      "До отъезда Максима Горького Репин успел провести два сеанса. В описании выставки обратите внимание на замечание о просвечивающем красочном слое.",
+      "Repin had just two sittings before Maxim Gorky left. Look for the note on the translucent paint layer in the exhibition text."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-repin-2019": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_m._gorkogo._1899._zh-8471/index.php"
+    }
+  },
+  {
+    "id": "ru-repin-haulers-sketch",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Barge Haulers on the Volga",
+    "titleRu": "Бурлаки на Волге",
+    "year": "1870",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "28.7 × 42 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-7928",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._burlaki_na_volge._1870._zh-7928/index.php",
+      "provenance": [
+        "В 1963 году музей получил эскиз от И. В. Павлова в Ленинграде.",
+        "Received from I. V. Pavlov in Leningrad in 1963."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._burlaki_na_volge._1870._zh-7928/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09"
+    },
+    "note": [
+      "У эскиза и большой картины одно название. Ширина этой версии 1870 года — 42 см. В том же зале был и отдельный этюд бурлака.",
+      "The sketch and the large painting have the same title. This 1870 version measures 42 cm across. The same room also featured a separate study of one hauler."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-repin-2019": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._burlaki_na_volge._1870._zh-7928/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._burlak._1870._zh-4055/index.php"
+  },
+  {
+    "id": "ru-repin-expanse",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "What Freedom!",
+    "titleRu": "«Какой простор!»",
+    "year": "1903",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "179 × 284.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-mikhailovsky",
+      "inventory": "Ж-2774",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i.e._kakoy_prostor._1903._zh-2774/index.php",
+      "provenance": [
+        "В 1918 году поступила из собрания Н. Д. Ермакова в Петрограде.",
+        "From N. D. Ermakov’s Petrograd collection in 1918."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i.e._kakoy_prostor._1903._zh-2774/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09"
+    },
+    "note": [
+      "Репин связывал замысел с впечатлениями от берега Финского залива в Куоккале. Сравните запись первого зала выставки 2017 года с этикеткой ретроспективы 2019 года.",
+      "Repin traced the idea to the shore of the Gulf of Finland in Kuokkala. Compare the room one entry from 2017 with the 2019 retrospective label."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-repin-2019": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i.e._kakoy_prostor._1903._zh-2774/index.php",
+      "rm-dreams-2017": "https://rusmuseumvrm.ru/data/vtours/mechty/items/repin_i.e._kakoy_prostor._1903._zh-2774/index.php"
+    }
+  },
+  {
+    "id": "ru-repin-october",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "17 October 1905",
+    "titleRu": "17 октября 1905 года",
+    "year": "1907",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "184 × 323 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-6666",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i.e._17_oktyabrya_1905_goda._1907._zh-6666/index.php",
+      "provenance": [
+        "В 1938 году поступила из Музея революции. Ранее принадлежала В. Г. Винтерфельду.",
+        "Transferred from the Museum of the Revolution in 1938. Previously owned by V. G. Winterfeld."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i.e._17_oktyabrya_1905_goda._1907._zh-6666/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09"
+    },
+    "note": [
+      "В названии стоит дата события, в подписи — год работы Репина. Оба выставочных архива датируют полотно 1907 годом и указывают ширину 323 см.",
+      "The title dates the event. The label dates the painting. Both exhibition records give 1907 and a width of 323 cm."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-repin-2019": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i.e._17_oktyabrya_1905_goda._1907._zh-6666/index.php",
+      "rm-dreams-2017": "https://rusmuseumvrm.ru/data/vtours/mechty/items/repin_i.e._17_oktyabrya_1905_goda._1907._zh-6666/index.php"
+    }
+  },
+  {
+    "id": "ru-roerich-beatrice",
+    "artist": "Nicholas Roerich",
+    "artistRu": "Николай Рерих",
+    "title": "In the Convent",
+    "titleRu": "В монастыре",
+    "year": "1914",
+    "medium": [
+      "Картон, темпера",
+      "tempera on cardboard"
+    ],
+    "size": "75.5 × 86 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-1981",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-1981/index.php",
+      "provenance": [
+        "В 1918 году эскиз поступил из собрания Е. М. Терещенко в Петрограде.",
+        "From E. M. Tereshchenko’s Petrograd collection in 1918."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Nicholas Roerich. In Search of Shambhala",
+      "titleRu": "Николай Рерих. В поисках Шамбалы",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-1981/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/nikolay-rerikh-v-poiskakh-shambaly/",
+      "from": "2020-11-12",
+      "to": "2021-05-10"
+    },
+    "note": [
+      "У «Сестры Беатрисы» три автора в разных ролях. Метерлинк написал пьесу, Давидов — оперу, Рерих в 1914 году создал эскиз для постановки 1915 года.",
+      "Three names connect Sister Beatrice to the stage. Maeterlinck wrote the play, Davidov the opera, and Roerich made this design in 1914 for the 1915 production."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-roerich-2020": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-1981/index.php"
+    }
+  },
+  {
+    "id": "ru-roerich-peer-gynt",
+    "artist": "Nicholas Roerich",
+    "artistRu": "Николай Рерих",
+    "title": "A Mill in the Mountains",
+    "titleRu": "Мельница в горах",
+    "year": "1912",
+    "medium": [
+      "Картон, темпера",
+      "tempera on cardboard"
+    ],
+    "size": "66 × 88 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-1965",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-1965/index.php",
+      "provenance": [
+        "В 1919 году поступила из собрания М. В. Слепцовой в Петрограде.",
+        "From M. V. Sleptsova’s Petrograd collection in 1919."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Nicholas Roerich. In Search of Shambhala",
+      "titleRu": "Николай Рерих. В поисках Шамбалы",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-1965/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/nikolay-rerikh-v-poiskakh-shambaly/",
+      "from": "2020-11-12",
+      "to": "2021-05-10"
+    },
+    "note": [
+      "У горного пейзажа есть точный адрес на сцене. В третьем зале подпись отсылает к первому действию «Пера Гюнта» Ибсена в Московском Художественном театре.",
+      "This mountain landscape has a precise place on stage. The label in room three identifies Act I of Ibsen’s Peer Gynt at the Moscow Art Theatre."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-roerich-2020": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-1965/index.php"
+    }
+  },
+  {
+    "id": "ru-roerich-messenger",
+    "artist": "Nicholas Roerich",
+    "artistRu": "Николай Рерих",
+    "title": "The Messenger",
+    "titleRu": "Вестник",
+    "year": "1914",
+    "medium": [
+      "Картон, пастель, уголь",
+      "pastel and charcoal on cardboard"
+    ],
+    "size": "75 × 89 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-1976",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-1976/index.php",
+      "provenance": [
+        "В 1920 году поступил из собрания Ж. Л. Румановой в Петрограде.",
+        "From Zh. L. Rumanova’s Petrograd collection in 1920."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Nicholas Roerich. In Search of Shambhala",
+      "titleRu": "Николай Рерих. В поисках Шамбалы",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-1976/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/nikolay-rerikh-v-poiskakh-shambaly/",
+      "from": "2020-11-12",
+      "to": "2021-05-10"
+    },
+    "note": [
+      "Сравните «Вестника» с работой о Прокопии Праведном из второго зала. В 1914 году Рерих на одном листе картона работал пастелью и углём, на другом — темперой.",
+      "Compare The Messenger with the painting of St Procopius in room two. In 1914 Roerich used pastel and charcoal on one sheet of cardboard and tempera on the other."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-roerich-2020": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-1976/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_nk_prokopiy_pravedniy_za_nevedomih_plavayuschih_molitsya_1914_zh_1980/index.php"
+  },
+  {
+    "id": "ru-roerich-procopius",
+    "artist": "Nicholas Roerich",
+    "artistRu": "Николай Рерих",
+    "title": "St Procopius the Righteous Prays for Unknown Seafarers",
+    "titleRu": "Прокопий Праведный за неведомых плавающих молится",
+    "year": "1914",
+    "medium": [
+      "Темпера, картон",
+      "tempera on cardboard"
+    ],
+    "size": "70 × 105 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-1980",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_nk_prokopiy_pravedniy_za_nevedomih_plavayuschih_molitsya_1914_zh_1980/index.php",
+      "provenance": [
+        "В 1919 году поступила из собрания М. В. Слепцовой.",
+        "From M. V. Sleptsova’s collection in 1919."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Nicholas Roerich. In Search of Shambhala",
+      "titleRu": "Николай Рерих. В поисках Шамбалы",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh_1980/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/nikolay-rerikh-v-poiskakh-shambaly/",
+      "from": "2020-11-12",
+      "to": "2021-05-10"
+    },
+    "note": [
+      "У двух работ в собрании Слепцовой разное назначение. «Мельница в горах» связана с театром, а здесь музей рассказывает о житии святого из Великого Устюга.",
+      "Two works from the Sleptsova collection tell different stories. A Mill in the Mountains was designed for the stage. Here the label recounts the life of a saint in Veliky Ustyug."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-roerich-2020": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh_1980/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-1965/index.php"
+  },
+  {
+    "id": "ru-roerich-boris-gleb",
+    "artist": "Nicholas Roerich",
+    "artistRu": "Николай Рерих",
+    "title": "Boris and Gleb",
+    "titleRu": "Борис и Глеб",
+    "year": "1942",
+    "medium": [
+      "Темпера, холст",
+      "tempera on canvas"
+    ],
+    "size": "61 × 123 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-7089",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n._k._boris_i_gleb._1942._zh-7089/index.php",
+      "provenance": [
+        "В 1960 году Ю. Н. Рерих передал полотно по завещанию художника.",
+        "Transferred by Yuri Roerich in 1960 under the artist’s will."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Nicholas Roerich. In Search of Shambhala",
+      "titleRu": "Николай Рерих. В поисках Шамбалы",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-7089/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/nikolay-rerikh-v-poiskakh-shambaly/",
+      "from": "2020-11-12",
+      "to": "2021-05-10"
+    },
+    "note": [
+      "Сопоставьте два холста 1942 года из четвёртого зала. «Борис и Глеб» на сантиметр шире и на сантиметр ниже «Похода Игоря».",
+      "Compare two canvases from 1942 in room four. Boris and Gleb is one centimetre wider and one centimetre shorter than Igor’s Campaign."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-roerich-2020": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-7089/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n._k._pohod_igorya._1942._zh-7092/index.php"
+  },
+  {
+    "id": "ru-roerich-igor-campaign",
+    "artist": "Nicholas Roerich",
+    "artistRu": "Николай Рерих",
+    "title": "Igor’s Campaign",
+    "titleRu": "Поход Игоря",
+    "year": "1942",
+    "medium": [
+      "Темпера, холст",
+      "tempera on canvas"
+    ],
+    "size": "62 × 122 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-7092",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n._k._pohod_igorya._1942._zh-7092/index.php",
+      "provenance": [
+        "В 1960 году Ю. Н. Рерих передал полотно по завещанию художника.",
+        "Transferred by Yuri Roerich in 1960 under the artist’s will."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Nicholas Roerich. In Search of Shambhala",
+      "titleRu": "Николай Рерих. В поисках Шамбалы",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-7092/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/nikolay-rerikh-v-poiskakh-shambaly/",
+      "from": "2020-11-12",
+      "to": "2021-05-10"
+    },
+    "note": [
+      "Рерих написал «Поход Игоря» в Индии. Сравните с ранним «Половецким станом» для оперы Бородина. В 1942 году основой служил холст, в 1909-м — картон.",
+      "Roerich painted Igor’s Campaign in India. Compare it with his early stage design for Borodin’s opera. In 1942 he used canvas, in 1909 cardboard."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-roerich-2020": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-7092/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n._k._poloveckiy_stan._1909._zh-1983/index.php"
+  },
+  {
+    "id": "ru-roerich-ilya",
+    "artist": "Nicholas Roerich",
+    "artistRu": "Николай Рерих",
+    "title": "Ilya Muromets",
+    "titleRu": "Илья Муромец",
+    "year": "1910",
+    "medium": [
+      "Холст, темпера",
+      "tempera on canvas"
+    ],
+    "size": "203 × 338 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-7953",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_nk_ilya_muromec_1910_zh_7953/index.php",
+      "provenance": [
+        "В 1964 году панно поступило из библиотеки имени А. П. Чехова в Ленинграде.",
+        "Transferred from the Chekhov Library in Leningrad in 1964."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Nicholas Roerich. In Search of Shambhala",
+      "titleRu": "Николай Рерих. В поисках Шамбалы",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh_7953/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/nikolay-rerikh-v-poiskakh-shambaly/",
+      "from": "2020-11-12",
+      "to": "2021-05-10"
+    },
+    "note": [
+      "У «Ильи Муромца» и «Соловья-разбойника» соседние номера. Эти панно из «Богатырского фриза» предназначались для столовой в доме Бажанова.",
+      "Ilya Muromets and Nightingale the Robber have consecutive inventory numbers. Both panels from the Frieze of Heroes were designed for the dining room in the Bazhanov house."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-roerich-2020": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh_7953/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_nk_solovey_razboynik_1910_zh_7954/index.php"
+  },
+  {
+    "id": "ru-surikov-irtysh",
+    "artist": "Vasily Surikov",
+    "artistRu": "Василий Суриков",
+    "title": "The Irtysh",
+    "titleRu": "Иртыш",
+    "year": "1892",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "33 × 25.9 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-8117",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-8117/index.php",
+      "provenance": [
+        "В 1965 году поступил от внука художника М. П. Кончаловского в Москве.",
+        "Received from the artist’s grandson, M. P. Konchalovsky, in Moscow in 1965."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Vasily Surikov. The 175th Anniversary Exhibition",
+      "titleRu": "Василий Суриков. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-8117/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/vasiliy-surikov/",
+      "from": "2023-12-01",
+      "to": "2024-06-10"
+    },
+    "note": [
+      "В этикетке четвёртого зала музей связывает речной пейзаж с работой над «Покорением Сибири Ермаком». Раньше «Иртыш» считали самостоятельной картиной.",
+      "The room four label links the river landscape to work on The Conquest of Siberia by Yermak. The Irtysh was previously regarded as an independent painting."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "spb-surikov-175": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-8117/index.php"
+    }
+  },
+  {
+    "id": "ru-surikov-senate-square",
+    "artist": "Vasily Surikov",
+    "artistRu": "Василий Суриков",
+    "title": "View of the Monument to Peter I on Senate Square in St Petersburg",
+    "titleRu": "Вид памятника Петру I на Сенатской площади в Петербурге",
+    "year": "1870",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "52 × 71 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4241",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4241/index.php",
+      "provenance": [
+        "В 1928 году поступил из Государственного музейного фонда.",
+        "From the State Museum Fund in 1928."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Vasily Surikov. The 175th Anniversary Exhibition",
+      "titleRu": "Василий Суриков. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-4241/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/vasiliy-surikov/",
+      "from": "2023-12-01",
+      "to": "2024-06-10"
+    },
+    "note": [
+      "По описанию музея, это первая самостоятельная работа Сурикова после приезда из Красноярска в Петербург и поступления в Академию художеств.",
+      "The museum identifies this view as Surikov’s first independent work after arriving from Krasnoyarsk and entering the Academy of Arts in St Petersburg."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "spb-surikov-175": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-4241/index.php"
+    }
+  },
+  {
+    "id": "ru-surikov-old-soldier",
+    "artist": "Vasily Surikov",
+    "artistRu": "Василий Суриков",
+    "title": "Old Soldier Descending a Snowy Mountainside",
+    "titleRu": "Старый солдат, спускающийся по склону снежной горы",
+    "year": "1898",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "69 × 49.8 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-8118",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-8118/index.php",
+      "provenance": [
+        "В 1965 году поступил от внука художника М. П. Кончаловского в Москве.",
+        "Received from the artist’s grandson, M. P. Konchalovsky, in Moscow in 1965."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Vasily Surikov. The 175th Anniversary Exhibition",
+      "titleRu": "Василий Суриков. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-8118/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/vasiliy-surikov/",
+      "from": "2023-12-01",
+      "to": "2024-06-10"
+    },
+    "note": [
+      "В одной подписи три даты. Событие произошло в 1799 году, этюд Суриков написал в 1898-м, картину о переходе Суворова через Альпы завершил в 1899-м.",
+      "Three dates share one label. Suvorov crossed the Alps in 1799. Surikov painted this study in 1898 and finished the large canvas in 1899."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "spb-surikov-175": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-8118/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4242/index.php"
+  },
+  {
+    "id": "ru-surikov-constantinople",
+    "artist": "Vasily Surikov",
+    "artistRu": "Василий Суриков",
+    "title": "The Second Ecumenical Council at Constantinople",
+    "titleRu": "Второй Вселенский Константинопольский Собор",
+    "year": "1876",
+    "medium": [
+      "Холст на картоне, масло",
+      "oil on canvas mounted on cardboard"
+    ],
+    "size": "30.5 × 32.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4254",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4254/index.php",
+      "provenance": [
+        "В 1923 году поступил из Академии художеств в Петрограде.",
+        "From the Academy of Arts in Petrograd in 1923."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Vasily Surikov. The 175th Anniversary Exhibition",
+      "titleRu": "Василий Суриков. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-4254/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/vasiliy-surikov/",
+      "from": "2023-12-01",
+      "to": "2024-06-10"
+    },
+    "note": [
+      "Эскиз для храма Христа Спасителя в Москве сохранил указание на место росписи — внизу северной стены на хорах. Масло нанесено на холст, закреплённый на картоне.",
+      "The sketch specifies a site in Moscow’s Cathedral of Christ the Saviour, low on the north wall of the choir gallery. Surikov painted in oils on canvas mounted on cardboard."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "spb-surikov-175": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-4254/index.php"
+    }
+  },
+  {
+    "id": "ru-surikov-razin-head",
+    "artist": "Vasily Surikov",
+    "artistRu": "Василий Суриков",
+    "title": "Head of Stepan Razin",
+    "titleRu": "Голова Степана Разина",
+    "year": "First half of the 1900s",
+    "medium": [
+      "Бумага, масло",
+      "oil on paper"
+    ],
+    "size": "25.2 × 17 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4250",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4250/index.php",
+      "provenance": [
+        "Музей датирует поступление этюда 1940 годом.",
+        "The museum dates the study’s accession to 1940."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Vasily Surikov. The 175th Anniversary Exhibition",
+      "titleRu": "Василий Суриков. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-4250/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/vasiliy-surikov/",
+      "from": "2023-12-01",
+      "to": "2024-06-10"
+    },
+    "note": [
+      "Сравните работы в первом зале. Для этюда головы Суриков выбрал бумагу шириной 17 см, для большой картины о Разине — шестиметровый холст.",
+      "Compare the works in room one. Surikov chose paper just 17 cm wide for the head study and a six-metre canvas for the large painting of Razin."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "spb-surikov-175": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-4250/index.php"
+    },
+    "yearRu": "Первая половина 1900-х",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4236/index.php"
+  },
+  {
+    "id": "ru-surikov-razin",
+    "artist": "Vasily Surikov",
+    "artistRu": "Василий Суриков",
+    "title": "Stepan Razin",
+    "titleRu": "Степан Разин",
+    "year": "1906",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "318 × 600 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-mikhailovsky",
+      "inventory": "Ж-4236",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4236/index.php",
+      "provenance": [
+        "В 1918 году поступил из собрания В. Г. Винтерфельда.",
+        "From V. G. Winterfeld’s collection in 1918."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Vasily Surikov. The 175th Anniversary Exhibition",
+      "titleRu": "Василий Суриков. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-4236/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/vasiliy-surikov/",
+      "from": "2023-12-01",
+      "to": "2024-06-10"
+    },
+    "note": [
+      "В этикетке два авторских этапа. Полотно датировано 1906 годом, в 1910 году Суриков частично его переписал. Реставрацию 2023 года каталог отмечает отдельно.",
+      "The label records two stages of work by the artist. The painting dates to 1906 and Surikov partly repainted it in 1910. The catalogue lists conservation in 2023 separately."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "spb-surikov-175": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-4236/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4250/index.php"
+  },
+  {
+    "id": "ru-surikov-morozova-study",
+    "artist": "Vasily Surikov",
+    "artistRu": "Василий Суриков",
+    "title": "Head of a Woman in a Black Kerchief",
+    "titleRu": "Голова женщины в черном платке",
+    "year": "1886",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "46 × 36 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4232",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4232/index.php",
+      "provenance": [
+        "В 1904 году поступил от художника в Москве.",
+        "Received from the artist in Moscow in 1904."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Vasily Surikov. The 175th Anniversary Exhibition",
+      "titleRu": "Василий Суриков. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-4232/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/vasiliy-surikov/",
+      "from": "2023-12-01",
+      "to": "2024-06-10"
+    },
+    "note": [
+      "В третьем зале этикетка связывает модель с «Боярыней Морозовой». Из трёх этюдов головы 1886 года музей считает этот самым ранним.",
+      "The room three label links the sitter to Boyarina Morozova. The museum considers this the earliest of three head studies from 1886."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "spb-surikov-175": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-4232/index.php"
+    }
+  },
+  {
+    "id": "ru-surikov-self-portrait",
+    "artist": "Vasily Surikov",
+    "artistRu": "Василий Суриков",
+    "title": "Self-Portrait",
+    "titleRu": "Автопортрет",
+    "year": "1915",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "91 × 73 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "inventory": "Ж-6667",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/surikov_v_i_avtoportret_1915_zh_6667/index.php",
+      "provenance": [
+        "В 1928 году портрет передала дочь художника О. В. Кончаловская в Москве.",
+        "Received from the artist’s daughter, O. V. Konchalovskaya, in Moscow in 1928."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Vasily Surikov. The 175th Anniversary Exhibition",
+      "titleRu": "Василий Суриков. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh_6667/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/vasiliy-surikov/",
+      "from": "2023-12-01",
+      "to": "2024-06-10"
+    },
+    "note": [
+      "Суриков писал себя всю жизнь. Автопортрет из первого зала легко узнать по сочетанию 1915 года и номера Ж-6667.",
+      "Surikov painted himself throughout his life. The date 1915 and inventory number Ж-6667 identify the self-portrait in room one."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "spb-surikov-175": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh_6667/index.php"
+    }
+  },
+  {
+    "id": "ru-surikov-belshazzar",
+    "artist": "Vasily Surikov",
+    "artistRu": "Василий Суриков",
+    "title": "Belshazzar’s Feast",
+    "titleRu": "Пир Валтасара",
+    "year": "1874",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "81 × 140 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4259",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4259/index.php",
+      "provenance": [
+        "В 1930 году поступил из Академии художеств в Ленинграде.",
+        "From the Academy of Arts in Leningrad in 1930."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Vasily Surikov. The 175th Anniversary Exhibition",
+      "titleRu": "Василий Суриков. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-4259/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/vasiliy-surikov/",
+      "from": "2023-12-01",
+      "to": "2024-06-10"
+    },
+    "note": [
+      "Книга пророка Даниила дала сюжет для академического эскиза. Слово «эскиз» здесь не подсказывает масштаб — работа достигает 140 см в ширину.",
+      "The Book of Daniel supplied the subject of this academy sketch. The word “sketch” gives little clue to its scale. It measures 140 cm across."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "spb-surikov-175": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-4259/index.php"
+    }
+  },
+  {
+    "id": "ru-zaklikovskaya-old-new",
+    "artist": "Sofia Zaklikovskaya",
+    "artistRu": "Софья Закликовская",
+    "title": "Old and New Ways of Life",
+    "titleRu": "Старый и новый быт",
+    "year": "1927",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "121 × 282 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-9777",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-9777/index.php",
+      "provenance": [
+        "В 1978 году полотно передала дочь художницы в Ленинграде.",
+        "Received from the artist’s daughter in Leningrad in 1978."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-marble",
+      "venue": "State Russian Museum, Marble Palace",
+      "city": "Saint Petersburg",
+      "title": "The Filonov School",
+      "titleRu": "Школа Филонова",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/shkola_filonova/items/zh-9777/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/shkola-filonova/",
+      "from": "2023-10-06",
+      "to": "2024-04-14"
+    },
+    "note": [
+      "Во втором зале сравните два холста 1927 года. У Закликовской композиция развёрнута в ширину, а у Мордвиновой полотно поднимается на четыре с лишним метра.",
+      "Compare two paintings from 1927 in room two. Zaklikovskaya’s composition extends horizontally, while Mordvinova’s canvas rises more than four metres."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-filonov-school-2023": "https://rusmuseumvrm.ru/data/vtours/shkola_filonova/items/zh-9777/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-9194/index.php"
+  },
+  {
+    "id": "ru-mordvinova-revolutionary",
+    "artist": "Alevtina Mordvinova",
+    "artistRu": "Алевтина Мордвинова",
+    "title": "Execution of a Revolutionary",
+    "titleRu": "Казнь революционера",
+    "year": "1927",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "415 × 275 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-9194",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-9194/index.php",
+      "provenance": [
+        "В 1973 году Мордвинова передала полотно музею.",
+        "Received from Mordvinova in 1973."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-marble",
+      "venue": "State Russian Museum, Marble Palace",
+      "city": "Saint Petersburg",
+      "title": "The Filonov School",
+      "titleRu": "Школа Филонова",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/shkola_filonova/items/zh-9194/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/shkola-filonova/",
+      "from": "2023-10-06",
+      "to": "2024-04-14"
+    },
+    "note": [
+      "Зал в Мраморном дворце посвящён выставке 1927 года в Доме печати. Отмерьте мысленно высоту работы Мордвиновой — 415 см. Какое помещение могло вместить такую картину?",
+      "The Marble Palace room explored the 1927 exhibition at the House of the Press. Picture the height of Mordvinova’s canvas, 415 cm. What kind of room could accommodate it?"
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-filonov-school-2023": "https://rusmuseumvrm.ru/data/vtours/shkola_filonova/items/zh-9194/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-9777/index.php"
+  },
+  {
+    "id": "ru-evgrafov-self-portrait",
+    "artist": "Nikolai Evgrafov",
+    "artistRu": "Николай Евграфов",
+    "title": "Self-Portrait",
+    "titleRu": "Автопортрет",
+    "year": "1937",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "81.5 × 62.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-9000",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-9000/index.php",
+      "provenance": [
+        "Музей указывает поступление в 1969–1974 годах от вдовы художника А. Е. Мордвиновой в Ленинграде.",
+        "The museum records receipt from the artist’s widow, A. E. Mordvinova, in Leningrad between 1969 and 1974."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-marble",
+      "venue": "State Russian Museum, Marble Palace",
+      "city": "Saint Petersburg",
+      "title": "The Filonov School",
+      "titleRu": "Школа Филонова",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/shkola_filonova/items/zh-9000/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/shkola-filonova/",
+      "from": "2023-10-06",
+      "to": "2024-04-14"
+    },
+    "note": [
+      "Живописец и театральный художник Евграфов здесь изображает себя. Сравните с «Новой жизнью». На двух холстах соседние инвентарные номера.",
+      "The painter and theatre designer Evgrafov portrayed himself here. Compare New Life. The two canvases have consecutive inventory numbers."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-filonov-school-2023": "https://rusmuseumvrm.ru/data/vtours/shkola_filonova/items/zh-9000/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-9001/index.php"
+  },
+  {
+    "id": "ru-evgrafov-new-life",
+    "artist": "Nikolai Evgrafov",
+    "artistRu": "Николай Евграфов",
+    "title": "New Life",
+    "titleRu": "Новая жизнь",
+    "year": "1929–1930",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "87 × 125 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-9001",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-9001/index.php",
+      "provenance": [
+        "В 1969–1974 годах поступила от вдовы художника А. Е. Мордвиновой в Ленинграде.",
+        "Received from the artist’s widow, A. E. Mordvinova, in Leningrad between 1969 and 1974."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-marble",
+      "venue": "State Russian Museum, Marble Palace",
+      "city": "Saint Petersburg",
+      "title": "The Filonov School",
+      "titleRu": "Школа Филонова",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/shkola_filonova/items/zh-9001/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/shkola-filonova/",
+      "from": "2023-10-06",
+      "to": "2024-04-14"
+    },
+    "note": [
+      "В названии второго зала стоит 1927 год. «Новую жизнь» Евграфов написал позднее, в 1929–1930 годах. Заголовок зала не доказывает участия картины в выставке 1927 года.",
+      "The title of room two mentions 1927. Evgrafov painted New Life later, in 1929–1930. The room title cannot establish that this painting appeared in the 1927 exhibition."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-filonov-school-2023": "https://rusmuseumvrm.ru/data/vtours/shkola_filonova/items/zh-9001/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-9000/index.php"
+  },
+  {
+    "id": "ru-filonov-mosaic",
+    "artist": "Pavel Filonov",
+    "artistRu": "Павел Филонов",
+    "title": "Man against a Mosaic Background",
+    "titleRu": "Человек на мозаичном фоне",
+    "year": "1930",
+    "medium": [
+      "Бумага, дублированная на ватман и холст, масло",
+      "oil on paper backed with drawing paper and canvas"
+    ],
+    "size": "88 × 64 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-9598",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-9598/index.php",
+      "provenance": [
+        "Дар сестры художника Е. Н. Глебовой в Ленинграде в 1978 году.",
+        "A gift from the artist’s sister, E. N. Glebova, in Leningrad in 1978."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-marble",
+      "venue": "State Russian Museum, Marble Palace",
+      "city": "Saint Petersburg",
+      "title": "The Filonov School",
+      "titleRu": "Школа Филонова",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/shkola_filonova/items/zh-9598/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/shkola-filonova/",
+      "from": "2023-10-06",
+      "to": "2024-04-14"
+    },
+    "note": [
+      "Короткая этикетка сообщает о масле на бумаге. В каталоге под тем же номером Ж-9598 уточняют, что бумагу дублировали на ватман и холст.",
+      "The short label reads oil on paper. The full entry under the same inventory number, Ж-9598, adds that drawing paper and canvas back the sheet."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-filonov-school-2023": "https://rusmuseumvrm.ru/data/vtours/shkola_filonova/items/zh-9598/index.php"
+    }
+  },
+  {
+    "id": "ru-kuptsov-maxim-gorky",
+    "artist": "Vasily Kuptsov",
+    "artistRu": "Василий Купцов",
+    "title": "ANT-20 “Maxim Gorky”",
+    "titleRu": "АНТ-20 «Максим Горький»",
+    "year": "1934",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "110 × 121 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "ЖБ-1057",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kupcov_vv_ant_20_maksim_gorkiy_1934_zhb_1057/index.php",
+      "provenance": [
+        "В 1940 году полотно поступило из Ленсовета.",
+        "Transferred from the Leningrad City Soviet in 1940."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-marble",
+      "venue": "State Russian Museum, Marble Palace",
+      "city": "Saint Petersburg",
+      "title": "The Filonov School",
+      "titleRu": "Школа Филонова",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/shkola_filonova/items/zhb_1057/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/shkola-filonova/",
+      "from": "2023-10-06",
+      "to": "2024-04-14"
+    },
+    "note": [
+      "В двух выставочных архивах имя писателя носит самолёт. Для сравнения откройте портрет Горького у Репина. Между этими работами 35 лет.",
+      "The writer’s name belongs to an aircraft in both exhibition records. Compare Repin’s portrait of Gorky. The works are 35 years apart."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-filonov-school-2023": "https://rusmuseumvrm.ru/data/vtours/shkola_filonova/items/zhb_1057/index.php",
+      "rm-dreams-2017": "https://rusmuseumvrm.ru/data/vtours/mechty/items/kupcov_vv_ant_20_maksim_gorkiy_1934_zhb_1057/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_m._gorkogo._1899._zh-8471/index.php"
+  },
+  {
+    "id": "ru-benois-asia",
+    "artist": "Alexandre Benois",
+    "artistRu": "Александр Бенуа",
+    "title": "Asia",
+    "titleRu": "Азия",
+    "year": "1916",
+    "medium": [
+      "Холст, темпера, масло",
+      "tempera and oil on canvas"
+    ],
+    "size": "121.2 × 100 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-5506",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-5506/index.php",
+      "provenance": [
+        "Русский музей, Ж-5506. Дата поступления в карточке не указана.",
+        "Russian Museum, Ж-5506. The catalogue gives no accession date."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "Alexandre Benois. The 150th Anniversary of His Birth",
+      "titleRu": "Александр Бенуа. К 150-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/a_benua/items/zh-5506/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/aleksandr-benua-k-150-letiyu-so-dnya-rozhdeniya-/",
+      "from": "2020-12-09",
+      "to": "2021-05-31"
+    },
+    "note": [
+      "Эскиз декоративного панно связан с оформлением Казанского вокзала в Москве. В подписи к «Азии» две краски на одной основе — темпера и масло на холсте.",
+      "Benois designed this decorative panel for Kazansky railway station in Moscow. The label for Asia lists two paints on one support, tempera and oil on canvas."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-benois-2020": "https://rusmuseumvrm.ru/data/vtours/a_benua/items/zh-5506/index.php"
+    }
+  },
+  {
+    "id": "ru-benois-harlequinade",
+    "artist": "Alexandre Benois",
+    "artistRu": "Александр Бенуа",
+    "title": "Harlequinade",
+    "titleRu": "Арлекинада",
+    "year": "1906",
+    "medium": [
+      "Бумага на картоне, темпера",
+      "tempera on paper mounted on cardboard"
+    ],
+    "size": "99.5 × 70 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-2133",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-2133/index.php",
+      "provenance": [
+        "Русский музей, Ж-2133. Дата поступления в карточке не указана.",
+        "Russian Museum, Ж-2133. The catalogue gives no accession date."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "Alexandre Benois. The 150th Anniversary of His Birth",
+      "titleRu": "Александр Бенуа. К 150-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/a_benua/items/zh-2133/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/aleksandr-benua-k-150-letiyu-so-dnya-rozhdeniya-/",
+      "from": "2020-12-09",
+      "to": "2021-05-31"
+    },
+    "note": [
+      "Бенуа обратился к итальянской комедии масок. У «Арлекинады» бумага на картоне, у «Итальянской комедии» — на холсте. Сверьте обе основы.",
+      "Benois drew on the commedia dell’arte. Compare the supports. The paper in Harlequinade is mounted on cardboard, the paper in Italian Comedy on canvas."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-benois-2020": "https://rusmuseumvrm.ru/data/vtours/a_benua/items/zh-2133/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/benua_an_italyanskaya_komediya_1906_zh_2102/index.php"
+  },
+  {
+    "id": "ru-benois-trianon",
+    "artist": "Alexandre Benois",
+    "artistRu": "Александр Бенуа",
+    "title": "The Little Mirror at Trianon",
+    "titleRu": "«Зеркальце» в Трианоне",
+    "year": "1905",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "45 × 61 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-8006",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-8006/index.php",
+      "provenance": [
+        "В 1964 году поступила из Эрмитажа. Ранее находилась в собрании Ф. Ф. Нотгафта в Петрограде.",
+        "Transferred from the Hermitage in 1964. Previously in F. F. Notgaft’s Petrograd collection."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "Alexandre Benois. The 150th Anniversary of His Birth",
+      "titleRu": "Александр Бенуа. К 150-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/a_benua/items/zh-8006/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/aleksandr-benua-k-150-letiyu-so-dnya-rozhdeniya-/",
+      "from": "2020-12-09",
+      "to": "2021-05-31"
+    },
+    "note": [
+      "В третьем зале «Версаль» сопоставьте «Зеркальце» и «Бассейн Флоры». Оба написаны на холсте, но «Зеркальце» на четыре сантиметра уже.",
+      "Compare The Little Mirror and The Fountain of Flora in room three, Versailles. Both are oils on canvas. The Little Mirror is four centimetres narrower."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-benois-2020": "https://rusmuseumvrm.ru/data/vtours/a_benua/items/zh-8006/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/benua_an_basseyn_flori_v_versale_19051906_zh_2094/index.php"
   }
 ];
 /** @type {OnViewEvent[]} */
@@ -29824,7 +31511,10 @@ const OV_EVENTS=[
     "workIds": [
       "ru-benois-comedy",
       "ru-benois-flora",
-      "ru-ivanov-benois"
+      "ru-ivanov-benois",
+      "ru-benois-asia",
+      "ru-benois-harlequinade",
+      "ru-benois-trianon"
     ],
     "checked": "2026-12-15"
   },
@@ -29983,7 +31673,13 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [
-      "ru-filonov-shock-workers"
+      "ru-filonov-shock-workers",
+      "ru-zaklikovskaya-old-new",
+      "ru-mordvinova-revolutionary",
+      "ru-evgrafov-self-portrait",
+      "ru-evgrafov-new-life",
+      "ru-filonov-mosaic",
+      "ru-kuptsov-maxim-gorky"
     ],
     "checked": "2026-12-15"
   },
@@ -31914,7 +33610,16 @@ const OV_EVENTS=[
     ],
     "workIds": [
       "ru-surikov-snow-fortress",
-      "ru-surikov-alps"
+      "ru-surikov-alps",
+      "ru-surikov-irtysh",
+      "ru-surikov-senate-square",
+      "ru-surikov-old-soldier",
+      "ru-surikov-constantinople",
+      "ru-surikov-razin-head",
+      "ru-surikov-razin",
+      "ru-surikov-morozova-study",
+      "ru-surikov-self-portrait",
+      "ru-surikov-belshazzar"
     ],
     "checked": "2026-12-15"
   },
@@ -32818,7 +34523,14 @@ const OV_EVENTS=[
       "ru-roerich-nightingale",
       "ru-roerich-foreign-guests",
       "ru-roerich-overseas",
-      "ru-roerich-idols-study"
+      "ru-roerich-idols-study",
+      "ru-roerich-beatrice",
+      "ru-roerich-peer-gynt",
+      "ru-roerich-messenger",
+      "ru-roerich-procopius",
+      "ru-roerich-boris-gleb",
+      "ru-roerich-igor-campaign",
+      "ru-roerich-ilya"
     ],
     "checked": "2026-12-15",
     "from": "2020-11-12",
@@ -32907,7 +34619,22 @@ const OV_EVENTS=[
       "ru-repin-tolstoy-barefoot",
       "ru-repin-glazunov",
       "ru-repin-rubinstein",
-      "ru-repin-borodin"
+      "ru-repin-borodin",
+      "ru-repin-stasov",
+      "ru-repin-storm-volga-1873",
+      "ru-repin-storm-volga-reworked",
+      "ru-repin-belyayev",
+      "ru-repin-nordman-1911",
+      "ru-repin-nordman-1905",
+      "ru-repin-picnic",
+      "ru-repin-shestakova",
+      "ru-repin-shchegolyonok",
+      "ru-repin-molas",
+      "ru-repin-wierzbillowicz",
+      "ru-repin-gorky",
+      "ru-repin-haulers-sketch",
+      "ru-repin-expanse",
+      "ru-repin-october"
     ],
     "checked": "2026-12-15",
     "from": "2019-10-03",
@@ -32938,7 +34665,10 @@ const OV_EVENTS=[
       "ru-filonov-flowers",
       "ru-malevich-girls-field",
       "ru-deineka-textile-workers",
-      "ru-petrov-vodkin-herring"
+      "ru-petrov-vodkin-herring",
+      "ru-repin-expanse",
+      "ru-repin-october",
+      "ru-kuptsov-maxim-gorky"
     ],
     "checked": "2026-12-15",
     "from": "2017-09-14",
@@ -33022,6 +34752,729 @@ const OV_EVENTS=[
       ]
     ],
     "from": "2026-10-21"
+  },
+  {
+    "id": "msk-lito-diary",
+    "venueId": "msk-peredelkino",
+    "category": "workshop",
+    "title": [
+      "Предновогодний поэтический дневник клуба ЛИТО",
+      "LITO’s Year-End Poetry Diary"
+    ],
+    "from": "2026-12-19",
+    "to": "2026-12-19",
+    "url": "https://pro-peredelkino.org/events/lito-poeticheskij-dnevnik",
+    "description": [
+      [
+        "Встреча клуба начнётся в 14:00 в Клубном корпусе. Ведущий Егор Зайцев соберёт участников ЛИТО за чтением стихов и обменом книгами.",
+        "The afternoon poetry gathering starts at 2 pm in the Club Building. Host Egor Zaitsev brings members of LITO together to read poems and swap books."
+      ],
+      [
+        "Возьмите книгу для обмена. Перед тем как расстаться с ней, выберите одну строчку о том, что случилось с вами за год.",
+        "Bring a book to swap. Before you part with it, choose a line that says something about the year you have had."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-bulgakov-dmitriev-tour",
+    "venueId": "msk-bulgakov-pirogovskaya",
+    "category": "tour",
+    "title": [
+      "Михаил Булгаков и Владимир Дмитриев. Кураторская экскурсия",
+      "Mikhail Bulgakov and Vladimir Dmitriev. Curator’s Tour"
+    ],
+    "from": "2026-12-19",
+    "to": "2026-12-19",
+    "url": "https://bulgakovmuseum.ru/tours/79c9fc4e-1443-49f9-b76a-0b28fd74e5d5",
+    "description": [
+      [
+        "В 13:00 куратор выставки «Всю жизнь мечтал!» проведёт часовую экскурсию. Историю дружбы драматурга и театрального художника рассказывают письма и фотографии.",
+        "At 1 pm the curator of A Lifelong Dream leads an hour-long tour. Letters and photographs tell the story of a playwright’s friendship with a stage designer."
+      ],
+      [
+        "Выберите один предмет, который принадлежал кому-то из друзей. Какую подробность их общения он сохранил лучше фотографии?",
+        "Pick an object that belonged to either friend. What detail of their relationship does it preserve better than a photograph?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-bulgakov-study",
+    "venueId": "msk-bulgakov-pirogovskaya",
+    "category": "tour",
+    "title": [
+      "Квартира № 6. Экскурсия на Большой Пироговской",
+      "Flat No. 6. A Tour on Bolshaya Pirogovskaya"
+    ],
+    "from": "2026-12-17",
+    "to": "2026-12-17",
+    "url": "https://bulgakovmuseum.ru/tours/obzornye-ekskursii-na-bolshoj-pirogovskoj-35a",
+    "description": [
+      [
+        "В этой московской квартире у Михаила Булгакова впервые появился собственный кабинет. Здесь он сжёг черновик будущего романа «Мастер и Маргарита».",
+        "This was the first Moscow flat where Mikhail Bulgakov had a study of his own. Here he burned a draft of what would become The Master and Margarita."
+      ],
+      [
+        "На экскурсии в 19:00 прислушайтесь к рассказу о домашних питомцах. У кого писатель позаимствовал черты кота Бегемота?",
+        "On the 7 pm tour, listen for the story of the family pets. Which one lent its traits to Behemoth the cat?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-hammond-moscow",
+    "venueId": "msk-voznesensky",
+    "category": "lecture",
+    "title": [
+      "Томас Хаммонд. Американец в Москве",
+      "Thomas Hammond. An American in Moscow"
+    ],
+    "from": "2026-12-18",
+    "to": "2026-12-18",
+    "url": "https://www.voznesenskycenter.ru/events/prezentacziya-knigi-tomasa-hammonda-amerikanecz-v-moskve/",
+    "description": [
+      [
+        "В 1964 году американский профессор на пять месяцев стал московским студентом. На презентации книги Хаммонда литературовед Егор Сартаков прочитает лекцию об оттепели.",
+        "In 1964 an American professor spent five months as a student in Moscow. Literary scholar Egor Sartakov gives a talk on the Thaw at the launch of Hammond’s book."
+      ],
+      [
+        "Встреча начинается в 19:30. Сопоставьте одну бытовую подробность в рассказе приезжего с тем, как Сартаков описывает город.",
+        "The meeting starts at 7.30 pm. Compare one detail of everyday life in the visitor’s account with Sartakov’s portrait of the city."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-letov-chumakova",
+    "venueId": "msk-voznesensky",
+    "category": "tour",
+    "title": [
+      "Трава по пояс. Экскурсия с Натальей Чумаковой",
+      "Waist-High Grass. A Tour with Natalia Chumakova"
+    ],
+    "from": "2026-12-22",
+    "to": "2026-12-22",
+    "url": "https://www.voznesenskycenter.ru/events/kuratorskaya-ekskursiya-po-vystavke-trava-po-poyas-priroda-i-iskusstvo-egora-letova-11/",
+    "description": [
+      [
+        "Наталья Чумакова, вдова Егора Летова и сокуратор выставки, проведёт экскурсию в 19:30. В залах собраны оригиналы коллажей для обложек альбомов.",
+        "Natalia Chumakova, Egor Letov’s widow and co-curator of the exhibition, leads a tour at 7.30 pm. The galleries include original collages used for album covers."
+      ],
+      [
+        "Выберите знакомую обложку. Найдите на оригинале место склейки, которое трудно заметить на маленькой репродукции.",
+        "Choose a familiar cover. Find a join in the original that is hard to spot on a small reproduction."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-walk-in-silence",
+    "venueId": "msk-voznesensky",
+    "category": "performance",
+    "title": [
+      "Мы идем в тишине",
+      "We Walk in Silence"
+    ],
+    "from": "2026-12-25",
+    "to": "2026-12-25",
+    "url": "https://www.voznesenskycenter.ru/events/performans-my-idem-v-tishine/",
+    "description": [
+      [
+        "Документальный перформанс назван по песне Вадима Кузьмина из альбома «Солнцеворот». Участники готовили его в студии и работали с архивами.",
+        "This documentary performance takes its name from a song by Vadim Kuzmin on the album Solntsevorot. The performers drew on studio sessions and archival research."
+      ],
+      [
+        "Начало в 20:00. Попробуйте расслышать в речи актёров фрагмент архивного документа. После показа будет возможность обсудить его с Юрием Сапрыкиным.",
+        "The performance begins at 8 pm. Listen for a passage that sounds like a document being read aloud. A discussion with Yuri Saprykin follows."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-scriabin-schubert",
+    "venueId": "msk-scriabin",
+    "category": "concert",
+    "title": [
+      "Шуберт, Мендельсон",
+      "Schubert and Mendelssohn"
+    ],
+    "from": "2027-01-12",
+    "to": "2027-01-12",
+    "url": "https://scriabinmuseum.ru/poster/10258/",
+    "description": [
+      [
+        "На «Музыкальных вечерах на Арбате» скрипка и флейта по очереди вступают в диалог с фортепиано. Играют Ирина Павлихина, Наталья Белоколенко-Каргина и Наталия Гусь.",
+        "At Musical Evenings on the Arbat, violin and flute take turns in conversation with the piano. The performers are Irina Pavlikhina, Natalia Belokolenko-Kargina and Natalia Gus."
+      ],
+      [
+        "В вариациях Шуберта на тему «Засохшие цветы» проследите за флейтой. На какой вариации вы теряете знакомую мелодию?",
+        "Follow the flute in Schubert’s variations on Trockne Blumen. How long can you still recognise the opening tune?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://mosconcert.moscow/meropriyatiya/klassika/muzykalnye-vechera-na-arbate-shubert-mendelson/"
+  },
+  {
+    "id": "msk-scriabin-seasons",
+    "venueId": "msk-scriabin",
+    "category": "concert",
+    "title": [
+      "Времена года. Чайковский, Пьяццолла",
+      "The Seasons. Tchaikovsky and Piazzolla"
+    ],
+    "from": "2027-01-15",
+    "to": "2027-01-15",
+    "url": "https://scriabinmuseum.ru/poster/10260/",
+    "description": [
+      [
+        "У Чайковского каждому месяцу посвящена отдельная пьеса. Пьяццолла делит год в Буэнос-Айресе на четыре сезона. Вечер для фортепиано, скрипки и виолончели начнётся в 19:00.",
+        "Tchaikovsky assigns a piece to each month. Piazzolla divides the year in Buenos Aires into four seasons. The evening for piano, violin and cello begins at 7 pm."
+      ],
+      [
+        "Сравните июньскую «Баркаролу» с зимой в Буэнос-Айресе. Почему оба произведения можно поместить на одну страницу календаря?",
+        "Compare the June Barcarolle with Winter in Buenos Aires. Why do both belong on the same calendar page?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://mosconcert.moscow/meropriyatiya/klassika/muzykalnye-vechera-na-arbate-vremena-goda-chaykovskiy-pyatstsolla/"
+  },
+  {
+    "id": "msk-scriabin-new-year",
+    "venueId": "msk-scriabin",
+    "category": "concert",
+    "title": [
+      "Дебюсси, Брамс, Чайковский. Новогодний вечер",
+      "Debussy, Brahms and Tchaikovsky. A New Year’s Concert"
+    ],
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "url": "https://scriabinmuseum.ru/poster/10264/",
+    "description": [
+      [
+        "Пианистка Анастасия Рязанова и скрипачка Нина Арифулова играют в концертном зале музея. В первом отделении прозвучат «Бергамасская сюита» и скрипичная соната Дебюсси.",
+        "Pianist Anastasia Ryazanova and violinist Nina Arifulova play in the museum’s concert hall. The first half includes Debussy’s Suite bergamasque and Violin Sonata."
+      ],
+      [
+        "Запомните тембр скрипки в сонате соль минор. После антракта в том же составе прозвучит соната Брамса соль мажор. Как поменяется роль фортепиано?",
+        "Remember the violin’s tone in the G minor sonata. After the interval the duo plays Brahms’s G major sonata. How does the piano’s role change?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://nebesnyymost.ru/events/debyussi-brams-chaykovskiy-novogodniy-vecher-v-muzee-skryabina/"
+  },
+  {
+    "id": "msk-berezovsky-pupils",
+    "venueId": "msk-scriabin",
+    "category": "concert",
+    "title": [
+      "Играют ученики Бориса Березовского",
+      "Pupils of Boris Berezovsky in Concert"
+    ],
+    "from": "2026-12-26",
+    "to": "2026-12-26",
+    "url": "https://scriabinmuseum.ru/poster/10219/",
+    "description": [
+      [
+        "В 17:00 в музыкальной гостиной за рояль по очереди сядут Александр Артамонов, Роберт Куклин, Марсель Кутузов и Максим Улуханов.",
+        "At 5 pm Alexander Artamonov, Robert Kuklin, Marsel Kutuzov and Maxim Ulukhanov take turns at the piano in the music room."
+      ],
+      [
+        "Послушайте первые такты каждого выступления с закрытыми глазами. По какой детали вы могли бы узнать исполнителя во второй раз?",
+        "Close your eyes for the first few bars of each performance. What detail would help you recognise the pianist a second time?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-scriabin-vocal",
+    "venueId": "msk-scriabin",
+    "category": "concert",
+    "title": [
+      "Шедевры вокальной музыки",
+      "Vocal Masterpieces"
+    ],
+    "from": "2026-12-17",
+    "to": "2026-12-17",
+    "url": "https://scriabinmuseum.ru/poster/10191/",
+    "description": [
+      [
+        "Два сопрано и три меццо-сопрано исполнят музыку русских композиторов. За роялем студенты класса Татьяны Афанасьевской из Московской консерватории.",
+        "Two sopranos and three mezzo-sopranos perform music by Russian composers. Students from Tatyana Afanasyevskaya’s class at the Moscow Conservatory accompany them."
+      ],
+      [
+        "На концерте в 19:00 попробуйте один раз проследить за партией фортепиано от начала до конца. Что происходит в паузах между фразами певицы?",
+        "At the 7 pm concert, try following the piano part all the way through one song. What happens in the pauses between the singer’s phrases?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-scriabin-festivities",
+    "venueId": "msk-scriabin",
+    "category": "lecture",
+    "title": [
+      "Скрябин и музыкальные празднества",
+      "Scriabin and Musical Festivities"
+    ],
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "url": "https://scriabinmuseum.ru/poster/10256/",
+    "description": [
+      [
+        "Пианист Павел Шатский завершает год лекцией-концертом в мемориальной экспозиции. В 18:00 здесь начнётся разговор о Рождестве и Новом годе в жизни композитора.",
+        "Pianist Pavel Shatsky closes the year with a lecture-recital in the memorial rooms. The 6 pm talk explores Christmas and New Year in the composer’s life."
+      ],
+      [
+        "Прислушайтесь к роялю, подаренному Скрябину в начале его творческого пути. Как долго в небольшой комнате слышно затухающее созвучие?",
+        "Listen to the piano Scriabin received early in his career. How long can you hear a chord fading away in the small room?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "spb-brodsky-drinks",
+    "venueId": "spb-brodsky",
+    "category": "lecture",
+    "title": [
+      "Бродский. Алкоголь",
+      "Brodsky and Alcohol"
+    ],
+    "from": "2026-12-29",
+    "to": "2026-12-29",
+    "url": "https://brodsky.online/events/lektsiya-brodskiy-alkogol/",
+    "description": [
+      [
+        "Анна Маленкова и Анна Мельникова расскажут о привычках друзей Бродского. Один из источников — воспоминания Фейт Вигзелл о подарке из Лондона.",
+        "Anna Malenkova and Anna Melnikova explore the customs of Brodsky’s circle. One source is Faith Wigzell’s recollection of a gift from London."
+      ],
+      [
+        "В 19:00 начнётся лекция с дегустацией для гостей от 18 лет. Отметьте, в какой именно детали своего рассказа мемуаристка сомневается.",
+        "The lecture and tasting begin at 7 pm for visitors aged 18 and over. Listen for the detail the memoirist herself is unsure about."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "spb-brodsky-travels",
+    "venueId": "spb-brodsky",
+    "category": "tour",
+    "title": [
+      "Путешествия Иосифа Бродского",
+      "Joseph Brodsky’s Travels"
+    ],
+    "from": "2026-12-21",
+    "to": "2026-12-21",
+    "url": "https://brodsky.online/events/puteshestviya-iosifa-brodskogo-ekskursiya-v-muzee-obed-v-piteynom-zavedenii-shalman/",
+    "description": [
+      [
+        "В 19:00 Анна Мельникова начинает двухчасовую программу в «Полутора комнатах». Разговор о поездках поэта по СССР и за границу продолжится за ужином в «Шалмане».",
+        "Anna Melnikova starts this two-hour programme at One and a Half Rooms at 7 pm. A conversation about the poet’s journeys within the USSR and abroad continues over dinner at Shalman."
+      ],
+      [
+        "Наметьте на бумаге два пути. Как отличаются причины, по которым Бродский отправлялся в дорогу до эмиграции и после неё?",
+        "Sketch two itineraries on paper. How did Brodsky’s reasons for setting out on a journey change after he emigrated?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "spb-gart-native-soil",
+    "venueId": "spb-akhmatova",
+    "category": "exhibition",
+    "title": [
+      "Александра Гарт. Родная земля",
+      "Aleksandra Gart. Native Soil"
+    ],
+    "from": "2026-12-03",
+    "to": "2027-01-10",
+    "url": "https://www.akhmatova.spb.ru/gart",
+    "description": [
+      [
+        "Галерея «Сарай» в саду Фонтанного дома показывает инсталляцию Александры Гарт. Куратор Пётр Белый замечает, как художница переносит оттенки чёрного и серого из графики в пространство.",
+        "The Saray Gallery in the Fountain House garden presents an installation by Aleksandra Gart. Curator Pyotr Bely observes how the artist takes the blacks and greys of her prints into three dimensions."
+      ],
+      [
+        "Прочтите название рядом с одноимённым стихотворением Анны Ахматовой. Какой материал в инсталляции точнее всего передаёт ощущение земли?",
+        "Read the title alongside Anna Akhmatova’s poem of the same name. Which material in the installation conveys the feel of soil most vividly?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "spb-integral-patterns",
+    "venueId": "spb-dom-radio-nevsky",
+    "category": "performance",
+    "title": [
+      "Интегральное исчисление. Узоры Интеграла",
+      "Integral Calculus. Patterns of the Integral"
+    ],
+    "from": "2026-12-23",
+    "to": "2026-12-23",
+    "url": "https://dom.radio/events/integralnoe-ischislenie-film-1-uzory-integrala-rezhisser-2026-12-23/",
+    "description": [
+      [
+        "В 19:00 Мария Беляева представит первый фильм диптиха Бориса Юхананова. Действие разворачивается в сознании космического корабля, пережившего гибель мира.",
+        "At 7 pm Maria Belyaeva presents the first film in Boris Yukhananov’s diptych. The story unfolds in the mind of a spacecraft that has survived the end of the world."
+      ],
+      [
+        "Фильм длится 165 минут. Запомните зрительный мотив, который возвращается несколько раз. Можно ли по нему восстановить порядок событий?",
+        "The film runs for 165 minutes. Look for a recurring visual motif. Can it help you reconstruct the sequence of events?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "spb-integral-heliogabalus",
+    "venueId": "spb-dom-radio-nevsky",
+    "category": "performance",
+    "title": [
+      "Интегральное исчисление. Гелиогабал",
+      "Integral Calculus. Heliogabalus"
+    ],
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "url": "https://dom.radio/events/integralnoe-ischislenie-film-2-geliogabal-rezhisser-boris-2026-12-24/",
+    "description": [
+      [
+        "Второй фильм Бориса Юхананова представит его ученик Иван Сватковский, музыкант оркестра musicAeterna. Показ начинается в 19:00 и длится 135 минут.",
+        "Boris Yukhananov’s pupil Ivan Svatkovsky, a musician with the musicAeterna orchestra, introduces the second film. The screening begins at 7 pm and lasts 135 minutes."
+      ],
+      [
+        "Диптих вырос из работы над римскими трагедиями Шекспира. Прислушайтесь к интонациям героев. Где в фантастическом мире ещё слышна театральная сцена?",
+        "The diptych grew out of work on Shakespeare’s Roman tragedies. Listen to the characters’ voices. Where can you still hear the stage in this imagined world?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-mhat-seagull",
+    "venueId": "msk-mhat-chekhov",
+    "category": "performance",
+    "title": [
+      "Чайка",
+      "The Seagull"
+    ],
+    "from": "2026-12-23",
+    "to": "2026-12-23",
+    "url": "https://mxat.ru/repertuar/show/seagull_2024/",
+    "description": [
+      [
+        "Константин Хабенский ставит в центр чеховской пьесы женские судьбы. На Основной сцене в 19:00 встречаются две актрисы разных поколений — Аркадина и Нина Заречная.",
+        "Konstantin Khabensky places the women in Chekhov’s play at the centre of his production. At 7 pm the Main Stage brings together actresses of two generations, Arkadina and Nina Zarechnaya."
+      ],
+      [
+        "Выберите одну реплику о театре у каждой героини. У кого из них речь о профессии звучит как разговор о любви?",
+        "Pick a line about the theatre from each woman. Whose description of her profession sounds like a declaration of love?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-mhat-duel",
+    "venueId": "msk-mhat-chekhov",
+    "category": "performance",
+    "title": [
+      "Дуэль",
+      "The Duel"
+    ],
+    "from": "2026-12-23",
+    "to": "2026-12-23",
+    "url": "https://mxat.ru/repertuar/show/duel/",
+    "description": [
+      [
+        "В 19:00 на Малой сцене играют повесть, которую Чехов написал в 1891 году после возвращения с Сахалина. Антон Яковлев создал сценическую версию и поставил спектакль.",
+        "At 7 pm the Small Stage presents the novella Chekhov wrote in 1891 after his return from Sakhalin. Anton Yakovlev adapted and directed it."
+      ],
+      [
+        "Прислушайтесь к спору Лаевского и фон Корена. В какой момент собеседники начинают отвечать на слова, которых никто не произносил?",
+        "Listen to the quarrel between Laevsky and von Koren. When do they begin answering things the other has never said?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-mhat-seryozha",
+    "venueId": "msk-mhat-chekhov",
+    "category": "performance",
+    "title": [
+      "Серёжа",
+      "Seryozha"
+    ],
+    "from": "2026-12-30",
+    "to": "2026-12-30",
+    "url": "https://mxat.ru/repertuar/show/seryozha/",
+    "description": [
+      [
+        "В версии «Анны Карениной» на Основной сцене МХТ за пределами действия остались Левин и Кити. В заглавие вынесено имя сына Анны.",
+        "The Moscow Art Theatre’s Main Stage adaptation of Anna Karenina leaves Levin and Kitty out of the action. Anna’s son gives the production its title."
+      ],
+      [
+        "Перед спектаклем в 19:00 вспомните одну сцену из романа. Что в ней изменится, если посмотреть на взрослых глазами ребёнка?",
+        "Before the 7 pm performance, recall a scene from the novel. What changes if you see the adults through a child’s eyes?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-mhat-viy",
+    "venueId": "msk-mhat-chekhov",
+    "category": "performance",
+    "title": [
+      "Вий",
+      "Viy"
+    ],
+    "from": "2027-01-04",
+    "to": "2027-01-04",
+    "url": "https://mxat.ru/repertuar/show/viy/",
+    "description": [
+      [
+        "Арсений Мещеряков переносит историю Хомы Брута на Новую сцену. В анонсе театр предлагает вспомнить, как менялся образ гоголевского героя в кино и на подмостках.",
+        "Arseny Meshcheryakov brings Khoma Brut’s story to the New Stage. The theatre’s programme traces different interpretations of Gogol’s hero in film and on stage."
+      ],
+      [
+        "На показе в 19:00 отметьте переход от смеха к страху. Что сработало первым — перемена света, голоса или темпа?",
+        "At the 7 pm performance, mark the turn from laughter to fear. What changes first, the light, the voice or the pace?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-mhat-kuprin",
+    "venueId": "msk-mhat-chekhov",
+    "category": "performance",
+    "title": [
+      "Третий звонок, господа!",
+      "Third Bell, Ladies and Gentlemen!"
+    ],
+    "from": "2027-01-10",
+    "to": "2027-01-10",
+    "url": "https://mxat.ru/repertuar/show/kuprin/",
+    "description": [
+      [
+        "Кирилл Вытоптов взял за основу спектакля рассказ Куприна «На покое». В приюте для пожилых актёров каждый ещё помнит годы собственной славы.",
+        "Kirill Vytoptov’s production draws on Alexander Kuprin’s story In Retirement. In a home for elderly actors, everyone still remembers the years of personal glory."
+      ],
+      [
+        "На Малой сцене в 19:00 попробуйте уловить момент, когда бытовой разговор оборачивается представлением. Кто первым берёт на себя роль зрителя?",
+        "At 7 pm on the Small Stage, spot the moment an ordinary conversation turns into a performance. Who becomes the audience first?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-mhat-sisters",
+    "venueId": "msk-mhat-chekhov",
+    "category": "performance",
+    "title": [
+      "Три сестры",
+      "Three Sisters"
+    ],
+    "from": "2027-01-14",
+    "to": "2027-01-14",
+    "url": "https://mxat.ru/repertuar/show/sisters/",
+    "description": [
+      [
+        "Чеховская пьеса в постановке Константина Богомолова идёт на Основной сцене в 19:00. В режиссёрском комментарии к спектаклю главное место занимает звучание текста сегодня.",
+        "Konstantin Bogomolov directs Chekhov’s play on the Main Stage at 7 pm. His programme note asks how the words of the play sound today."
+      ],
+      [
+        "Запишите по памяти одну реплику, которую вы могли бы услышать от знакомого. Кто из сестёр её произносит и кому она адресована?",
+        "Write down from memory a line that could have come from a friend. Which sister says it, and whom is she addressing?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-mhat-sonnets",
+    "venueId": "msk-mhat-chekhov",
+    "category": "performance",
+    "title": [
+      "Сонеты Шекспира",
+      "Shakespeare’s Sonnets"
+    ],
+    "from": "2027-01-14",
+    "to": "2027-01-14",
+    "url": "https://mxat.ru/repertuar/show/sonety-shekspira/",
+    "description": [
+      [
+        "Зал ожидания аэропорта, задержка рейса. Несколько режиссёров ставят сонеты на одной площадке. Спектакль вырос из лаборатории «АРТХАБ».",
+        "A departure lounge and a delayed flight provide the setting for several directors to stage the sonnets together. The production grew out of the ARTKHAB laboratory."
+      ],
+      [
+        "На Новой сцене в 19:00 выберите одного пассажира. К кому он обращается со стихами и что меняется, когда слово берёт другой?",
+        "At the 7 pm performance on the New Stage, choose a passenger to follow. Who is listening to the poem, and what changes when someone else speaks?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-mhat-igor",
+    "venueId": "msk-mhat-chekhov",
+    "category": "performance",
+    "title": [
+      "Слово о полку Игореве. Лаборатория «АРТХАБ»",
+      "The Tale of Igor’s Campaign. ARTKHAB Laboratory"
+    ],
+    "from": "2027-01-22",
+    "to": "2027-01-22",
+    "url": "https://mxat.ru/repertuar/show/slovo-o-polku-igoreve-laboratoriya-artkhab/",
+    "description": [
+      [
+        "Александр Свиридонов представит на Новой сцене режиссёрский эскиз по древнерусскому эпосу. Показ в 19:00 входит в девятую сессию лаборатории МХТ.",
+        "Alexander Sviridonov presents a stage sketch based on the medieval epic on the New Stage. The 7 pm showing is part of the theatre’s ninth laboratory session."
+      ],
+      [
+        "В программе режиссёр говорит о страхе. Выберите один жест, который позволяет разглядеть сомнение в поступке героя.",
+        "The director’s programme note mentions fear. Pick a gesture that reveals a moment of doubt in a character’s actions."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-mhat-overcoat",
+    "venueId": "msk-mhat-chekhov",
+    "category": "performance",
+    "title": [
+      "Шинель",
+      "The Overcoat"
+    ],
+    "from": "2027-01-23",
+    "to": "2027-01-23",
+    "url": "https://mxat.ru/repertuar/show/shinel/",
+    "description": [
+      [
+        "Антон Коваленко поставил на Новой сцене собственную инсценировку повести Гоголя. Покупка шинели на время становится главным событием жизни Башмачкина.",
+        "Anton Kovalenko directs his own adaptation of Gogol’s story on the New Stage. For a time, getting an overcoat becomes the central event of Bashmachkin’s life."
+      ],
+      [
+        "К началу показа в 19:00 вспомните описание старой шинели. Какими средствами театр передаёт отношение человека к вещи?",
+        "Before the 7 pm performance, recall the description of the old coat. How does the production convey a person’s attachment to an object?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-mhat-flight",
+    "venueId": "msk-mhat-chekhov",
+    "category": "performance",
+    "title": [
+      "Бег",
+      "Flight"
+    ],
+    "from": "2027-01-27",
+    "to": "2027-01-27",
+    "url": "https://mxat.ru/repertuar/show/run/",
+    "description": [
+      [
+        "Булгаков написал «Бег» для МХАТ в 1928 году. В самом Художественном театре пьеса впервые прозвучала со сцены 15 мая 2019 года, в день рождения драматурга.",
+        "Bulgakov wrote Flight for the Moscow Art Theatre in 1928. The theatre first staged it on 15 May 2019, the playwright’s birthday."
+      ],
+      [
+        "Посмотрите постановку Сергея Женовача на Основной сцене в 19:00. В какой момент вы перестаёте отличать сон от воспоминания?",
+        "Sergey Zhenovach’s production begins at 7 pm on the Main Stage. At what point does a dream become hard to distinguish from a memory?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-mhat-school",
+    "venueId": "msk-mhat-chekhov",
+    "category": "performance",
+    "title": [
+      "Школа для дураков",
+      "A School for Fools"
+    ],
+    "from": "2027-01-29",
+    "to": "2027-01-29",
+    "url": "https://mxat.ru/repertuar/show/shkola-dlya-durakov/",
+    "description": [
+      [
+        "Денис Азаров ставит на Малой сцене роман Саши Соколова. Для его героя, школьника с берега реки Леты, прошлое и будущее существуют одновременно.",
+        "Denis Azarov stages Sasha Sokolov’s novel on the Small Stage. For the pupil who lives by the River Lethe, the past and the future exist at once."
+      ],
+      [
+        "Спектакль начинается в 19:00. После него составьте вдвоём две хронологии. Один из вас восстанавливает ход событий, другой отмечает, в каком порядке герой вспоминает о них.",
+        "After the 7 pm performance, draw two timelines with a friend. One of you can reconstruct events while the other notes the order in which the boy remembers them."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-mhat-cyrano",
+    "venueId": "msk-mhat-chekhov",
+    "category": "performance",
+    "title": [
+      "Сирано де Бержерак",
+      "Cyrano de Bergerac"
+    ],
+    "from": "2027-01-31",
+    "to": "2027-01-31",
+    "url": "https://mxat.ru/repertuar/show/sirano_2022/",
+    "description": [
+      [
+        "В предисловии к спектаклю Егор Перегудов говорит о поэте внутри пьесы в стихах. Комедия Эдмона Ростана идёт на Основной сцене в 19:00.",
+        "In his introduction to the production, Egor Peregudov describes the poet inside a play in verse. Edmond Rostand’s comedy begins on the Main Stage at 7 pm."
+      ],
+      [
+        "Прислушайтесь к сцене у балкона. В какой момент Роксана начинает слышать за знакомыми словами другой голос?",
+        "Listen to the balcony scene. When does Roxane begin to hear another voice behind the familiar words?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "msk-letov-mediation",
+    "venueId": "msk-voznesensky",
+    "category": "tour",
+    "title": [
+      "Трава по пояс. Диалог с медиатором",
+      "Waist-High Grass. A Conversation with a Gallery Guide"
+    ],
+    "from": "2026-12-15",
+    "to": "2026-12-15",
+    "url": "https://www.voznesenskycenter.ru/events/mediatorskie-tury-po-vystavke-trava-po-poyas-priroda-i-iskusstvo-egora-letova-5/",
+    "description": [
+      [
+        "В 19:30 в Центре Вознесенского начнётся часовая прогулка по выставке Егора Летова. Медиатор приглашает посетителей вместе обсудить, как автор песен изображал природу.",
+        "A one-hour walk through the Egor Letov exhibition starts at the Voznesensky Centre at 7.30 pm. A gallery guide invites visitors to discuss how the songwriter depicted nature."
+      ],
+      [
+        "Попробуйте вдвоём описать одну работу, не заглядывая в этикетку. С какой детали начал каждый из вас и что подсказал собеседник?",
+        "Describe one work to a friend before reading the label. Which detail did each of you start with, and what did the other person help you notice?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
   }
 ];
 

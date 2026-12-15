@@ -256,3 +256,17 @@ test('venue topics are explicit and pair exercises trace back to distinct museum
   assert(Object.keys(OV_QUIZZES).length>=12);
   for(const questions of Object.values(OV_QUIZZES))assert.equal(new Set(questions.map(q=>q.question[0])).size,3);
 });
+
+test('the literary district has measured legs and archival loans never imply access today',()=>{
+  const route=OV_WALKS.find(r=>r.routeId==='poets-fontanka');
+  assert.deepEqual(route.stops,['spb-brodsky','spb-akhmatova','spb-dom-radio-nevsky']);
+  assert(events.some(e=>e.id==='spb-gart-native-soil'&&e.venueId==='spb-akhmatova'));
+  const storms=works.filter(w=>['Ж-4054','Ж-4072'].includes(w.collection.inventory));
+  assert.equal(storms.length,2);
+  assert.notEqual(storms[0].size,storms[1].size);
+  assert.notEqual(storms[0].year,storms[1].year);
+  for(const w of storms){
+    assert.equal(ovStatusAt(w.show,w.checked),'ended');
+    assert(Object.values(w.eventSources).some(url=>url.includes('rusmuseumvrm.ru')));
+  }
+});
