@@ -5,7 +5,17 @@ const ovSession=new Map();
 let ovBudget=30;
 const ovWalkKey='subhasta.ov.walks.v1';
 // Preferences are a private draft. Only the chosen pair enters a new walk.
-const ovTaste={first:'art',second:'books'};
+/** @typedef {{first:string,second:string,open:boolean,friends:boolean,pinned:boolean,budget:number}} OvMatchDraft */
+/** @type {Map<string,OvMatchDraft>} */
+const ovMatchDrafts=new Map();
+/** A small tab-local back stack. No calendar time, location or link
+ * identifier is sent elsewhere. A guest view never reads or writes it.
+ * @param {string} code @param {OvMatchDraft} state */
+function ovRememberMatch(code,state){
+  ovMatchDrafts.delete(code);
+  ovMatchDrafts.set(code,{...state});
+  if(ovMatchDrafts.size>24)ovMatchDrafts.delete([...ovMatchDrafts.keys()][0]);
+}
 // Do not replace a draft while a field is being edited. The action handlers
 // also read the latest list and group size at the time of the click.
 let ovPendingWalk=false;
@@ -278,6 +288,8 @@ function ovWalkView(el,p){
   const t=ovText,code=ovEncode(p),join=ovTrip.invite;
   const stops=p.stops,first=ovVenue(stops[0]),city=first.city,lens=ovLens(p.lensId);
   const entry=join?'join/'+code:code;
+  const previous=join?undefined:ovMatchDrafts.get(code);
+  const ovTaste=previous?{...previous}:{first:'art',second:'books',open:false,friends:false,pinned:true,budget:ovBudget};
   const clone=join?ovEncode({...p,copyId:ovCopyId()}):'';
   const currentList=()=>ovLocal(ovWalkKey).filter(s=>ovDecode(s.replace(/^join\//,'')));
   const saved=currentList(),isSaved=saved.includes(entry);
@@ -388,6 +400,13 @@ function ovWalkView(el,p){
     const event=ovEventIndex.get(p.subject);
     const detached=event&&!p.stops.includes(event.venueId);
     if(detached)p.subject='';
+    if(!join&&ovMatchDrafts.has(code)){
+      // Native details fires its toggle event asynchronously. A size or
+      // time change may replace the panel before that event is delivered.
+      ovTaste.open=!!$('.ow-find[open]:not(.ow-agenda)',el);
+      ovRememberMatch(code,ovTaste);
+      if(focus==='#ow-when'||focus==='#ow-size')ovRememberMatch(ovEncode(p),ovTaste);
+    }
     setHash(ovWalkHash());ovWalkView(el,p);
     if(focus)focusEl($(focus,el)||$('#ow-start',el)||$('.ow-actions button',el));
     if(detached)notify(t('Событие убрано, его площадки нет в маршруте.','Event removed because its venue is no longer a stop.'));
@@ -415,6 +434,13 @@ function ovWalkView(el,p){
     }).sort((a,b)=>a.mins-b.mins);
     const filters=$$('[data-budget]',el);
     const chooser=$('#ow-friends',el);
+    const panel=/** @type {HTMLDetailsElement} */($('.ow-find',el));
+    panel.open=ovTaste.open;
+    chooser.hidden=!ovTaste.friends;
+    panel.ontoggle=()=>{
+      if(!panel.isConnected)return;
+      ovTaste.open=panel.open;ovRememberMatch(code,ovTaste);
+    };
     const firstChoice=/** @type {HTMLSelectElement} */($('#ow-first',el));
     const secondChoice=/** @type {HTMLSelectElement} */($('#ow-second',el));
     const pin=/** @type {HTMLInputElement|null} */($('#ow-pin',el));
@@ -446,7 +472,9 @@ function ovWalkView(el,p){
           <a href="#onview/walk/${ovEncode(draft)}" data-friend-pair="${ids.join('.')}" aria-label="${t('Открыть новый план','Open new plan')} · ${esc(ids.map(id=>ovVenueName(ovVenue(id))).join(' → '))}">${t('Открыть новый план','Open new plan')} →</a></article>`;
       }).join('')+`<small>${t('В новый план перейдут время и размер группы. Линза заданий — ','The new plan keeps the time and group size. Challenge lens — ')}${esc(t(...ovLens(ovTaste.first).name))}. ${event&&!pinned?t('Событие сохранится, только если в паре есть его площадка.','The event stays only if the pair includes its venue.'):''}</small>`;
     }
+    if(pin)pin.checked=ovTaste.pinned;
     const modes=$$('[data-find]',el);
+    modes.forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.find==='friends')===ovTaste.friends)));
     modes.forEach(b=>b.onclick=()=>{
       chooser.hidden=b.dataset.find!=='friends';
       modes.forEach(btn=>btn.setAttribute('aria-pressed',String(btn===b)));find(ovBudget);
@@ -459,6 +487,8 @@ function ovWalkView(el,p){
     /** @param {number} budget */
     function find(budget){
       ovBudget=budget;
+      Object.assign(ovTaste,{budget,pinned:pin?.checked??true,open:panel.open,friends:!chooser.hidden});
+      if(panel.open||previous)ovRememberMatch(code,ovTaste);
       filters.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.budget)===budget)));
       const results=$('.ow-results',el);
       if(!chooser.hidden){friends(results,budget);return;}
@@ -472,7 +502,7 @@ function ovWalkView(el,p){
       });
     }
     filters.forEach(b=>b.onclick=()=>find(Number(b.dataset.budget)));
-    find(ovBudget);
+    find(ovTaste.budget);
   }
   $$('.ow select,.ow input',el).forEach(node=>{
     if(!(node instanceof HTMLInputElement||node instanceof HTMLSelectElement))return;
