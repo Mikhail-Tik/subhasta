@@ -134,6 +134,7 @@ function ovOpen(path=''){
   }
 }
 function ovHash(){
+  if(ovPerson?.story)return 'onview/connections/'+ovPerson.person.id+'/'+ovPerson.story.to.id+'/'+(ovPerson.story.index+1);
   if(ovPerson)return 'onview/people/'+ovPerson.person.id+'/'+ovPerson.link.workId;
   if(ovPair)return 'onview/compare/'+ovPair.map(w=>w.id).join('/');
   if(ovField.active)return ovFieldHash();

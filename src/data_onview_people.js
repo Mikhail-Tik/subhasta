@@ -2469,3 +2469,49 @@ const OV_PEOPLE=[
     ]
   }
 ];
+
+// A step means that two documented roles concern the very same object.
+// Never connect names by city, theme, artist surname or exhibition alone.
+/** @typedef {{from:string,to:string,workId:string}} OvLinkStep */
+/** @type {Map<string,OvLinkStep[]>|undefined} */
+let ovContactIndex;
+function ovContacts(){
+  if(ovContactIndex)return ovContactIndex;
+  /** @type {Map<string,string[]>} */
+  const byWork=new Map();
+  for(const person of OV_PEOPLE)for(const link of person.links){
+    const people=byWork.get(link.workId)||[];
+    people.push(person.id);
+    byWork.set(link.workId,people);
+  }
+  /** @type {Map<string,OvLinkStep[]>} */
+  const index=new Map(OV_PEOPLE.map(p=>[p.id,[]]));
+  for(const workId of [...byWork.keys()].sort()){
+    const people=(byWork.get(workId)||[]).sort();
+    for(const from of people)for(const to of people){
+      if(from!==to)index.get(from)?.push({from,to,workId});
+    }
+  }
+  ovContactIndex=index;
+  return index;
+}
+/** @param {string} first @returns {Map<string,OvLinkStep[]>} */
+function ovReachable(first){
+  const graph=ovContacts();
+  /** @type {Map<string,OvLinkStep[]>} */
+  const paths=new Map();
+  if(!graph.has(first))return paths;
+  paths.set(first,[]);
+  // Insertion order is the FIFO queue. Keep the shortest proof only.
+  for(const [id,path] of paths)for(const edge of graph.get(id)||[]){
+    if(!paths.has(edge.to))paths.set(edge.to,[...path,edge]);
+  }
+  paths.delete(first);
+  return paths;
+}
+/** Use the same evidence in reverse even if several shortest paths exist.
+ * @param {string} from @param {string} to */
+function ovConnection(from,to){
+  return from<=to?ovReachable(from).get(to):
+    ovReachable(to).get(from)?.slice().reverse().map(e=>({from:e.to,to:e.from,workId:e.workId}));
+}

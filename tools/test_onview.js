@@ -613,3 +613,32 @@ test('stage credits, portraits and documented gifts keep different roles',()=>{
   assert.equal(g.links.find(l=>l.workId==='ru-filonov-glebova').kind,'depicted');
   assert.throws(()=>validatePeople([{...g,name:['Николай Рерих','Nicholas Roerich']}]));
 });
+
+test('each path step names the same object on both sides and works in reverse',()=>{
+  const {OV_PEOPLE,ovConnection,ovReachable}=require('./check_onview');
+  const byName=new Map(OV_PEOPLE.map(p=>[p.id,new Set(p.links.map(edge=>edge.workId))]));
+  let total=0;
+  for(const [start] of byName){
+    const paths=ovReachable(start);
+    for(const [end] of paths){
+      const steps=ovConnection(start,end),back=ovConnection(end,start);
+      assert(steps.length&&steps.length===back.length);
+      const visited=new Set([start]);
+      let prior=start;
+      for(const [index,{from,to,workId}] of steps.entries()){
+        assert.equal(prior,from);assert(!visited.has(to));
+        assert(byName.get(from).has(workId)&&byName.get(to).has(workId));
+        assert.equal(back.at(-1-index).workId,workId);
+        assert.equal(paths.get(to).length,index+1);
+        visited.add(to);prior=to;
+      }
+      assert.equal(prior,end);
+      total++;
+    }
+  }
+  assert(total>=1080);
+  assert.equal(ovConnection('not-a-name','ivan-bilibin'),undefined);
+  assert.equal(ovConnection('ivan-bilibin','ivan-bilibin'),undefined);
+  const example=ovConnection('igor-stravinsky','ivan-bilibin');
+  assert.deepEqual(Array.from(example,e=>e.workId),['ru-roerich-kiss','ru-kustodiev-roerich','ru-kustodiev-bilibin']);
+});

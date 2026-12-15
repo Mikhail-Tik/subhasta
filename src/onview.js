@@ -475,7 +475,8 @@ function renderOnView(){
   ovRefreshDays();
   ovScene?.destroy();ovScene=undefined;
   const el=$('#v-onview');
-  if(ovPerson)ovPersonView(el,ovPerson.person,ovPerson.link);
+  if(ovPerson?.story)ovConnectionView(el,ovPerson.person,ovPerson.story.to,ovPerson.story.index);
+  else if(ovPerson)ovPersonView(el,ovPerson.person,ovPerson.link);
   else if(ovPair)ovCompareView(el,ovPair);
   else if(ovField.active)ovFieldView(el);
   else if(ovTrip.plan)ovWalkView(el,ovTrip.plan);
