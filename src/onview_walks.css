@@ -182,7 +182,10 @@
 .ow-match-mode{display:flex;flex-wrap:wrap;margin-block:3px 12px;gap:4px}
 .ow .ow-match-mode button[aria-pressed=true]{color:var(--ground);background:var(--ink)}
 #ow-friends .ow-controls label{flex:1 1 245px}
-#ow-friends select{width:100%}
+#ow-friends select{width:100%;text-overflow:ellipsis}
+#ow-friends .ow-keep{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:12px 0}
+#ow-keep-info:empty{display:none}
+#ow-keep-info{overflow-wrap:anywhere}
 #ow-friends small,.ow-results>small{display:block;grid-column:1/-1;color:var(--ink2);margin-block:8px;line-height:1.45}
 .ow-pin{display:flex;align-items:center;gap:10px;cursor:pointer;font:15px/1.45 var(--ui)}
 .ow .ow-pin input{width:18px;min-height:18px;accent-color:var(--gilt)}

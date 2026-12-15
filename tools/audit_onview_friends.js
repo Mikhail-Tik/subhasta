@@ -107,6 +107,55 @@ async function audit(){
     await date('2026-12-26');
     assert.equal(await card.locator('.ow-omitted').count(),0);
     assert.match(await draft.getAttribute('href'),/msk-berezovsky-pupils/);
+    // Keep the second exhibition without losing the artwork or mutating the host's invitation.
+    for(const [lang,subject] of [['ru','ru-monet-luncheon-pushkin'],['en','pushkin-food']]){
+      await page.setViewportSize({width:320,height:720});
+      if(await page.getAttribute('html','lang')!==lang)await page.click('#langBtn');
+      const url=base.replace('/plan/','/walk/')+'msk-pushkin-gallery.msk-pushkin-museum~art~4~2026-12-26T12:00~'+subject+
+        '~p1:'+(lang==='ru'?'pushkin-food.':'')+'pushkin-japonism';
+      await page.goto(url);
+      await page.waitForSelector('#ow-keep',{state:'attached'});
+      const panel=page.locator('.ow-find').first();
+      if(!await panel.evaluate(d=>d.open))await panel.locator('summary').first().click();
+      await page.click('[data-find=friends]');
+      await page.selectOption('#ow-second','art');
+      await page.click('[data-budget="30"]');
+      const fixed=page.locator('#ow-keep');
+      const links=()=>page.locator('[data-friend-pair]').evaluateAll(rows=>rows.map(a=>a.hash));
+      assert.equal(await fixed.inputValue(),lang==='ru'?'':'pushkin-food');
+      assert.equal(await fixed.locator('option').count(),3);
+      await fixed.selectOption('');
+      const firstPair=page.locator('.ow-pair').filter({has:page.locator('[data-friend-pair="msk-pushkin-gallery.msk-pushkin-museum"]')});
+      const second=firstPair.locator('[data-pick-at="msk-pushkin-museum"]');
+      await second.locator('summary').click();
+      await second.locator('[data-choose-event="pushkin-japonism"]').click();
+      assert(!(await firstPair.locator('[data-friend-pair]').getAttribute('href')).includes('pushkin-japonism'));
+      await fixed.selectOption('pushkin-japonism');
+      const choices=await links();
+      assert.equal(choices.length,3);
+      assert(choices.every(h=>h.includes('msk-pushkin-museum')&&h.includes('pushkin-japonism')));
+      if(lang==='ru')assert(choices.every(h=>h.includes(subject)));
+      else assert(choices.slice(1).every(h=>!h.includes('pushkin-food')));
+      assert.equal(await panel.locator('[data-choose-event="pushkin-japonism"]:disabled').count(),3);
+      assert.equal(page.url(),url);
+      assert(await page.locator('#ow-keep-info').isVisible());
+      for(const [width,height] of sizes){
+        await page.setViewportSize({width,height});
+        assert(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+2));
+        if(width===390&&process.env.OV_SHOTS){
+          await page.locator('#ow-friends').screenshot({path:process.env.OV_SHOTS+'/fixed-'+lang+'.jpg',quality:92});
+        }
+      }
+      await firstPair.locator('[data-friend-pair]').click();
+      await page.waitForFunction(s=>location.hash===s,choices[0]);
+      assert(await page.locator('[data-selected-event="pushkin-japonism"]').count());
+      await page.goBack();
+      await page.waitForFunction(s=>location.href===s&&document.querySelector('#ow-keep')?.value==='pushkin-japonism',url);
+      assert(await panel.evaluate(d=>d.open));
+      await fixed.selectOption('');
+      assert(!(await firstPair.locator('[data-friend-pair]').getAttribute('href')).includes('pushkin-japonism'));
+      assert.equal(page.url(),url);
+    }
     // All three suggested pairs can be compared before the host leaves the current plan.
     for(const id of ['msk-tretyakov-lavrushinsky.msk-tretyakov-engineering','spb-rusmuseum-mikhailovsky.spb-rusmuseum-benois','kzn-hermitage.kzn-khazine','nn-art-xx.nn-gorky-drama']){
       const url=base.replace('/plan/','/walk/')+id+'~art~4~2026-12-26T12:00~';
