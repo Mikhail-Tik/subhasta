@@ -130,7 +130,9 @@ async function run() {
     const routes=async(a,b)=>{
       // The canvas first paints in ResizeObserver. A title may already be
       // present while this new map still has no backing surface.
-      await page.waitForSelector('.ov-map[data-origin][data-destination] canvas[data-center]',{timeout:6000});
+      // Locator.waitFor owns its temporary remote handle. Holding even
+      // one canvas per check keeps the entire detached article alive.
+      await find('.ov-map[data-origin][data-destination] canvas[data-center]').waitFor({state:'visible',timeout:6000});
       const host=find('.ov-map');
       assert.equal(await host.getAttribute('data-origin'),a,page.url());
       assert.equal(await host.getAttribute('data-destination'),b);

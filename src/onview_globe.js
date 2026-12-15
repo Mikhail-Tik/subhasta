@@ -21,6 +21,10 @@ function ovTarget(work,city){
 let ovPlate;
 /** @type {Promise<ImageData>|undefined} */
 let ovSurface;
+// The unlabelled relief depends only on the camera. Reuse one stationary
+// projection across neighbouring cards, never cache their pins or routes.
+/** @type {{key:string,image:ImageData}|undefined} */
+let ovStillRelief;
 // Compose the land mask only once. Alpha stores the Natural Earth coast, red the relief.
 function ovTexture(){
   if(ovSurface)return ovSurface;
@@ -110,6 +114,11 @@ function ovMakeGlobe(host,works,onCity){
     if(key===lastRaster){c.drawImage(shade,cx-r,cy-r,2*r,2*r);return;}
     lastRaster=key;
     if(shade.width!==n||shade.height!==n)shade.width=shade.height=n;
+    if(ovStillRelief?.key===key){
+      surface.putImageData(ovStillRelief.image,0,0);
+      c.drawImage(shade,cx-r,cy-r,2*r,2*r);
+      return;
+    }
     const image=surface.createImageData(n,n),out=image.data,data=tex.data;
     for(let j=0;j<n;j++){
       const up=1-(2*j+1)/n,half=Math.sqrt(1-up*up);
@@ -131,6 +140,7 @@ function ovMakeGlobe(host,works,onCity){
         out[idx+3]=255;
       }
     }
+    if(!drag&&!fly)ovStillRelief={key,image};
     surface.putImageData(image,0,0);
     c.drawImage(shade,cx-r,cy-r,2*r,2*r);
   }
@@ -265,6 +275,7 @@ function ovMakeGlobe(host,works,onCity){
     cv.dataset.zoom=zoom.toFixed(2);
   }
   function resize(){
+    if(!alive)return;
     lastScene='';w=cv.clientWidth;h=cv.clientHeight;
     for(const pin of pins)pin.width=0;
     const dpr=Math.max(1.5,Math.min(2,window.devicePixelRatio||1));
@@ -342,6 +353,16 @@ function ovMakeGlobe(host,works,onCity){
     },
     /** @param {OnViewPin|undefined} next @param {string} [focus] @param {string} [selected] */
     set(next,focus='',selected=''){work=next;city=focus;selectedCity=selected;centre();},
-    destroy(){alive=false;observer.disconnect();stop();}
+    destroy(){
+      if(!alive)return;
+      alive=false;observer.disconnect();stop();
+      cv.onpointerdown=cv.onpointermove=cv.onpointerup=cv.onpointercancel=null;
+      cv.onkeydown=null;
+      // A page transition or an inspector can hold the detached element.
+      // Drop both backing stores now, without waiting for DOM collection.
+      cv.width=cv.height=0;
+      shade.width=shade.height=0;
+      tex=undefined;
+    }
   };
 }
