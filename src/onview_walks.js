@@ -59,6 +59,35 @@ document.addEventListener('focusout',()=>{
 /** @param {string[]} ids @param {string} lens */
 const ovTaskKey=(ids,lens)=>ovWalkKey+'.'+ids.join('.')+'.'+lens;
 const ovEventIndex=new Map(OV_EVENTS.map(e=>[e.id,e]));
+// The documents in these six games can be read from either end. This
+// permission applies to the questions only, never to streets or itinerary IDs.
+const ovBidirectionalQuizzes=new Set(['ostozhenka','msk-arbat-fable','spb-suitcase','spb-poem-score','spb-fan-dream','kzn-symbols']);
+/** Keep the original indices for stored answers and the one journal stamp.
+ * @param {string[]} ids */
+function ovQuizGuide(ids){
+  const direct=ovQuizRoute(ids);
+  const source=direct||(ids.length===2&&(ovSections(ids)[0]?.length||0)>1
+    ?OV_WALKS.find(r=>ovBidirectionalQuizzes.has(r.routeId)&&r.stops.length===2&&r.stops[0]===ids[1]&&r.stops[1]===ids[0])
+    :undefined);
+  if(!source)return;
+  const quiz=OV_QUIZZES[source.routeId];
+  const stops=direct?source.stops:ids;
+  if(!direct&&(quiz?.length!==3||quiz.some(q=>q.works.length||!q.events?.length||
+    q.events.some(id=>!stops.includes(ovEventIndex.get(id)?.venueId||'')))))return;
+  const slots=ovTaskSlots(stops.length);
+  const sites=quiz.map((q,i)=>{
+    const places=(q.events||[]).map(id=>ovEventIndex.get(id)?.venueId);
+    // A comparison follows the last of its documents in the visitor's order.
+    if(places.length>1&&(!direct||i===quiz.length-1))return stops.filter(id=>places.includes(id)).pop();
+    return places[0]||stops[slots[i]];
+  });
+  const order=quiz.map((_,i)=>i);
+  if(!direct){
+    if(!stops.every(id=>sites.includes(id)))return;
+    order.sort((a,b)=>ids.indexOf(sites[a]||'')-ids.indexOf(sites[b]||''));
+  }
+  return {source,quiz,sites,order,reverse:!direct};
+}
 /** @param {string} lensId */
 const ovLens=lensId=>OV_LENSES.find(l=>l.lensId===lensId)||OV_LENSES[0];
 /** @param {Pick<OnViewPlan,'stops'>} p */
@@ -724,8 +753,7 @@ function ovWalkView(el,p){
   const currentList=()=>ovLocal(ovWalkKey).filter(s=>ovDecode(s.replace(/^join\//,'')));
   const saved=currentList(),isSaved=saved.includes(entry);
   const progressKey=ovTaskKey(stops,p.lensId);
-  const core=ovQuizRoute(stops);
-  const quiz=core&&OV_QUIZZES[core.routeId];
+  const guide=ovQuizGuide(stops),core=guide?.source,quiz=guide?.quiz;
   const quizKey=ovWalkKey+'.quiz.'+core?.routeId;
   const done=ovObservations(progressKey);
   const legs=ovLegs(p),last=stops[stops.length-1];
@@ -859,7 +887,7 @@ function ovWalkView(el,p){
       <div>${lens.prompts.map((prompt,i)=>btn('task',`<span>0${i+1}</span>${esc(t(...prompt))}`,`data-i="${i}" aria-pressed="${done.has(String(i))}"`)).join('')}</div>
     </section>
     ${core&&core.stops.length<stops.length?`<p class="ow-note">${t('Вопросы и ответы сохранены для части маршрута «','Questions and answers follow the original walk “')}${esc(t(...core.title))}${t('».','”.')}</p>`:''}
-    ${quiz?ovQuizMarkup(quiz,p):''}${ovEventQuestions(p)}
+    ${guide?ovQuizMarkup(guide,p):''}${ovEventQuestions(p)}
     ${saved.length?`<div class="ow-saved"><h3>${t('Мои прогулки','My walks')}</h3>${saved.map(s=>{
       const incoming=s.startsWith('join/');
       const a=/** @type {OnViewPlan} */(ovDecode(s.replace(/^join\//,'')));
@@ -1046,10 +1074,10 @@ function ovWalkView(el,p){
         }
         ovPruneSessions(draft);
         plans.set(tag,draft);
-        const game=ovQuizRoute(ids);
+        const game=ovQuizGuide(ids);
         const names=ids.map((id,i)=>'ow-pair-'+tag+'-'+i);
         return `<article class="ow-pair" tabindex="-1" aria-labelledby="${names.join(' ')}">
-          ${game?`<p class="ow-pair-game">${esc(t(...game.title))} · ${t('3 задания по документам','3 document challenges')}</p>`:''}
+          ${game?`<p class="ow-pair-game">${game.reverse?t('В порядке ваших остановок','In your stop order'):esc(t(...game.source.title))} · ${t('3 задания по документам','3 document challenges')}</p>`:''}
           <div class="ow-row ow-option-leg">${esc(ovLeg(leg))}
             ${ovSections(ids)[0]?`<details><summary>${t('Путь по улицам','Street route')}</summary>
               <div class="ow-chart">${ovInset(ids,ids[0],new Set(ids),true)}
@@ -1392,8 +1420,7 @@ for(const id of ovEventQuestionIndex.keys()){
 /** @param {OnViewPlan} plan @param {string} [only] */
 function ovEventQuestions(plan,only){
   const t=ovText;
-  const core=ovQuizRoute(plan.stops);
-  const existing=core?OV_QUIZZES[core.routeId]:undefined;
+  const existing=ovQuizGuide(plan.stops)?.quiz;
   const questions=plan.stops.map((id,i)=>{
     if(only&&only!==id)return '';
     const event=ovStopProgramme(plan,id);
@@ -1442,9 +1469,9 @@ function ovBindEventQuestions(el,fail,onAnswer){
   }
   render();return render;
 }
-/** @param {OnViewQuiz[]} quiz @param {OnViewPlan} plan @param {number[]} [subset] */
-function ovQuizMarkup(quiz,plan,subset){
-  const t=ovText;
+/** @param {NonNullable<ReturnType<typeof ovQuizGuide>>} guide @param {OnViewPlan} plan @param {number[]} [subset] */
+function ovQuizMarkup(guide,plan,subset){
+  const t=ovText,{quiz,order,source,reverse}=guide;
   // The walk and its sources are fixed even when a guest chooses another listing.
   const otherProgramme=quiz.some((q,i)=>(!subset||subset.includes(i))&&q.events?.some(id=>{
     const event=ovEventIndex.get(id);
@@ -1453,11 +1480,15 @@ function ovQuizMarkup(quiz,plan,subset){
   }));
   return `<section class="ow-quiz">
     <div class="ow-bar"><h3>${t('Сверка в паре','Compare in pairs')}</h3><output id="ow-quiz-score"></output></div>
+    ${reverse?`<p class="ow-note" data-quiz-source="${source.routeId}">${t('Вопросы из игры «','Questions from “')}${esc(t(...source.title))}${t('» идут в вашем порядке. На этом устройстве ответы общие для обоих направлений.','” follow your stop order. Both directions share answers on this device.')}</p>`:''}
     ${otherProgramme?`<p class="ow-route-note">${t('В этой игре встречается другая афиша. Откройте документ под вопросом. Ваша встреча и выбранные события остаются в плане.','This game also uses a different listing. Use the source under each question. Your meeting and selected events stay in the plan.')}</p>`:''}
     ${quiz.some(q=>q.works.length)?`<small>${t('Для сверки откройте музейные карточки. Работа может находиться в другом городе.','Use the museum records for comparison. The work may be in a different city.')}</small>`:''}
     <p>${t('Один читает документ, другой отвечает. После каждого вопроса меняйтесь ролями. Играть можно с улицы.','One person reads the record, the other answers. Swap roles after each question. You can play outdoors.')}</p>
-    ${quiz.map((q,i)=>subset&&!subset.includes(i)?'':`<div class="ow-question" data-question="${i}">
-      <div><span class="ov-caption">0${i+1}</span><h4 id="ow-question-${i}">${esc(t(...q.question))}</h4>
+    ${order.map((i,position)=>{
+      if(subset&&!subset.includes(i))return '';
+      const q=quiz[i];
+      return `<div class="ow-question" data-question="${i}">
+      <div><span class="ov-caption">0${position+1}</span><h4 id="ow-question-${i}">${esc(t(...q.question))}</h4>
         ${(q.events||[]).map(id=>{
           const e=ovEventIndex.get(id);
           if(!e)return '';
@@ -1473,13 +1504,15 @@ function ovQuizMarkup(quiz,plan,subset){
             ${study?ovSource(study,t('Эскиз · Ж-7928 →','Study · Ж-7928 →')):''}${details?ovSource(details,t('Показ →','Display →')):''}<a href="#onview/${w.id}">${t('Карточка','Work record')} →</a></div>`;
         }).join(' ')}</div>
       <div role="group" aria-labelledby="ow-question-${i}">${q.choices.map((a,j)=>`<button data-answer="${j}" aria-pressed="false">${esc(t(...a))}</button>`).join('')}<p role="status"></p></div>
-    </div>`).join('')}
+    </div>`;
+    }).join('')}
     ${subset?'':`<button id="ow-retry">${t('Начать заново','Play again')}</button>`}
   </section>`;
 }
 /** @param {HTMLElement} el @param {OnViewQuiz[]} quiz @param {string} key @param {()=>void} fail @param {()=>void} refresh */
 function ovQuizBind(el,quiz,key,fail,refresh){
   const t=ovText;
+  const solved=$('[data-quiz-source]',el)?t(' · Документы сверены',' · Documents checked'):t(' · Знатоки маршрута',' · Route experts');
   function show(){
     const answers=ovLocal(key);
     const score=quiz.filter((q,i)=>answers[i]===String(q.correct)).length;
@@ -1498,7 +1531,7 @@ function ovQuizBind(el,quiz,key,fail,refresh){
       out.textContent=!value?'':right?t('Верно. ','Correct. ')+t(...q.why):t('Проверьте подпись ещё раз. ','Check the caption again. ')+t(...q.why);
       out.classList.toggle('right',right);
     });
-    $('#ow-quiz-score',el).textContent=score+' / 3'+(score===3?t(' · Знатоки маршрута',' · Route experts'):'');
+    $('#ow-quiz-score',el).textContent=score+' / 3'+(score===3?solved:'');
   }
   /** @param {string[]} answers */
   function persist(answers){if(!ovKeep(key,answers))fail();show();refresh();}

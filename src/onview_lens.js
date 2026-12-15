@@ -510,24 +510,13 @@ function ovFieldView(el){
       // The final stop always has the last prompt. For two stops the first
       // has one and the last has two. Four stops leave the meeting point free.
       const slots=ovTaskSlots(ids.length);
-      const core=ovQuizRoute(ids),routeId=core?.routeId,quiz=routeId?OV_QUIZZES[routeId]:undefined;
-      const stops=core?.stops||ids;
-      const questionSlots=ovTaskSlots(stops.length);
-      // An event question follows the venue that supplied the document.
-      // A final comparison waits for the last of the referenced stops.
-      // Other questions follow the same three stops as the observation cards.
-      const subset=quiz?.flatMap((q,i)=>{
-        const sites=(q.events||[]).map(id=>ovEventIndex.get(id)?.venueId);
-        const at=i===quiz.length-1&&sites.length>1
-          ?stops.filter(id=>sites.includes(id)).pop()
-          :sites[0]||stops[questionSlots[i]];
-        return at===v.venueId?[i]:[];
-      });
+      const guide=ovQuizGuide(ids),quiz=guide?.quiz;
+      const subset=guide?.order.filter(i=>guide.sites[i]===v.venueId);
       const listing=ovEventQuestions(s.route,v.venueId);
       tip.innerHTML=`<h2 class="ol-tasks-heading">${t('Задания на остановке','At this stop')}</h2>
         <div class="ow-row"><span>${t('Наблюдения','Observations')}</span><output>${done.size} / 3</output></div>
         ${slots.map((at,i)=>at!==idx?'':`<button data-ol-task="${i}" aria-pressed="${done.has(String(i))}"><span>0${i+1}</span> ${esc(t(...tasks[i]))}</button>`).join('')}
-        ${quiz&&subset?.length?`<details class="ol-quiz"><summary>${t('Разобрать источник','Read the source')} · ${subset.length}</summary>${ovQuizMarkup(quiz,s.route,subset)}</details>`:''}
+        ${guide&&subset?.length?`<details class="ol-quiz"><summary>${t('Разобрать источник','Read the source')} · ${subset.length}</summary>${ovQuizMarkup(guide,s.route,subset)}</details>`:''}
         ${listing?`<details class="ol-quiz ol-listing"><summary>${t('Задание на этой остановке','Challenge at this stop')}</summary>${listing}</details>`:''}
         ${idx+1<ids.length?`<button data-ol-next>${t('Дальше','Next')} · ${esc(ovVenueName(ovVenue(ids[idx+1])))} · ${ovLeg(OV_FOOT[v.venueId][ids[idx+1]])} →</button>`:
           `<a href="#onview/${s.guest?'join':'walk'}/${ovEncode(s.route)}">${t('К заданиям прогулки','Back to challenges')} →</a>`}`;
@@ -537,7 +526,7 @@ function ovFieldView(el){
         if(!ovMark(key,i,b.getAttribute('aria-pressed')!=='true'))notice.textContent=t('Прогресс сохранится до перезагрузки.','Progress lasts until reload.');
         syncTip?.(key);
       });
-      const quizKey=ovWalkKey+'.quiz.'+routeId;
+      const quizKey=ovWalkKey+'.quiz.'+guide?.source.routeId;
       const syncQuiz=quiz&&subset?.length?ovQuizBind(tip,quiz,quizKey,()=>{
         notice.textContent=t('Ответы сохранятся до перезагрузки.','Answers last until reload.');
       },()=>{}):undefined;

@@ -1706,3 +1706,4 @@ test('session calendars cannot silently replace complete programme documents',()
   rejectMutation(data=>{get(data,dated).startUrls['2026-12-26']=get(data,dated).dateUrl;});
   rejectMutation(data=>{get(data,dated).fullRecordsByDay='true';});
 });
+require('./test_onview_reverse');
