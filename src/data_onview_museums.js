@@ -49127,6 +49127,15 @@ const OV_EVENTS=[
   },
   {
     "id": "msk-letov",
+    "datedAccess": {
+      "days": [
+        "2026-12-21"
+      ],
+      "text": [
+        "21 декабря 2026 года вход бесплатный только по тайм-слотам. Выберите время на странице выставки и получите билет.",
+        "Free admission on 21 December 2026 is by timed ticket only. Pick a slot and obtain a ticket on the exhibition page."
+      ]
+    },
     "category": "exhibition",
     "venueId": "msk-voznesensky",
     "title": [
@@ -49441,6 +49450,15 @@ const OV_EVENTS=[
   },
   {
     "id": "msk-ges2-collecting",
+    "datedAccess": {
+      "days": [
+        "2026-12-18"
+      ],
+      "text": [
+        "Для встречи о мейл-арте 18 декабря 2026 года в 17:00 в афише есть регистрация.",
+        "The listing offers registration for the mail art session on 18 December 2026 at 17:00."
+      ]
+    },
     "category": "lecture",
     "venueId": "msk-ges-2",
     "title": [
@@ -58500,6 +58518,38 @@ const OV_EVENTS=[
   },
   {
     "id": "spb-gart-native-soil",
+    "datedAccess": {
+      "days": [
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      "text": [
+        "Обычные часы выставки с 12:00 до 18:30, по средам до 20:00. Вход в музей прекращается за час до закрытия.",
+        "Regular exhibition hours are 12:00–18:30, until 20:00 on Wednesdays. Museum admission ends one hour before closing."
+      ]
+    },
+    "access": [
+      "18+. Выставку открывают по запросу. Обратитесь к администратору на первом этаже музея.",
+      "Ages 18+. The exhibition opens on request. Ask the administrator on the ground floor of the museum."
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-27",
+      "url": "https://www.akhmatova.spb.ru/gart",
+      "closedDates": [
+        "2026-12-21"
+      ]
+    },
     "venueId": "spb-akhmatova",
     "category": "exhibition",
     "title": [

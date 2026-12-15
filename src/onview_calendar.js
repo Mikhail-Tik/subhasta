@@ -131,11 +131,23 @@ function ovAddress(v,subject='',walk=true,preview=false){
 }
 // Programme terms have their own source. A session calendar or a
 // building entrance cannot substitute for the programme document.
-/** @param {OnViewEvent} e @param {boolean} [link] */
-function ovProgrammeTerms(e,link=false){
-  if(!e.access)return '';
+/** Date-dependent terms never travel with a programme to a different day.
+ * @param {OnViewEvent} e @param {string} [day] */
+function ovDatedAccess(e,day){
+  const rule=e.datedAccess;
+  return day&&rule?.days.includes(day)&&ovOnDay(e,day)?rule.text:undefined;
+}
+/** @param {OnViewEvent} e @param {string} [day] */
+function ovAccessText(e,day){
+  const dated=ovDatedAccess(e,day),base=e.access?ovText(...e.access):'';
+  return dated?(base?base+' ':'')+ovText(...dated):base;
+}
+/** @param {OnViewEvent} e @param {boolean} [link] @param {string} [day] */
+function ovProgrammeTerms(e,link=false,day){
+  const text=ovAccessText(e,day);
+  if(!text)return '';
   const proof=link?ovProgrammeSource(e,ovText('Условия у организатора →','Organiser’s terms →')):'';
-  return `<small class="ov-terms" data-terms="${e.id}">${esc(ovText(...e.access))}${proof?' '+proof:''}</small>`;
+  return `<small class="ov-terms" data-terms="${e.id}">${esc(text)}${proof?' '+proof:''}</small>`;
 }
 /** A programme may use a side entrance. Never move the shared venue marker.
  * @param {OnViewEvent} e @param {string} [day] */
@@ -484,7 +496,7 @@ function ovClockRow(row,day){
   const key=e.id+'~'+startDay+'~'+at;
   return `<li data-ov-clock="${key}" data-state="${state}">
     <div><time datetime="${startDay}T${at}">${esc(when)}</time><small>${labels[state]}</small></div>
-    <div>${esc(t(...e.title))}<small>${esc(ovVenueName(ovVenue(e.venueId)))}</small>${ovProgrammeTerms(e,true)}</div>
+    <div>${esc(t(...e.title))}<small>${esc(ovVenueName(ovVenue(e.venueId)))}</small>${ovProgrammeTerms(e,true,startDay)}</div>
     <div>${ovSource(url,t('Афиша →','Listing →'))}
       ${end&&end.url!==url?ovSource(end.url,t('Окончание →','Finish →')):''}</div>
     ${state==='next'?`<button type="button" data-ov-next="${key}" aria-label="${esc(t('Выбрать сеанс','Choose session')+' · '+t(...e.title)+' · '+at)}">${t('Выбрать','Choose')} →</button>`:''}
@@ -610,7 +622,9 @@ function ovCalendar(el){
       value=norm([...e.title,...ovVenue(e.venueId).name,...e.description.flat(),...(e.entrance||[]),...(e.access||[])].join(' '));
       ovProgramTerms.set(e,value);
     }
-    return value;
+    // Keep the shared index date-independent when a user changes the filter.
+    const extra=e.datedAccess&&ovDatedAccess(e,diary.day||ovDays.get(ovOrigin(e))||NOW);
+    return extra?value+' '+norm(extra.join(' ')):value;
   };
   const select=/** @type {HTMLSelectElement} */($('#ov-event-city',el));
   /** @type {OnViewEvent[]} */
@@ -639,7 +653,7 @@ function ovCalendar(el){
     const period=starts?ovDate(diary.day):ovPeriod(e);
     panel.innerHTML=`<p id="ov-programme-dates" class="ov-dates">${ovEventLabel(e)} · ${period}</p>
       <h2 tabindex="-1" aria-describedby="ov-programme-dates ov-programme-venue">${esc(t(...e.title))}</h2><h3 id="ov-programme-venue">${esc(ovVenueName(v))}</h3>${ovAddress(v,e.id,!starts,true)}
-      ${ovProgrammeTerms(e,true)}
+      ${ovProgrammeTerms(e,true,visit)}
       ${starts?ovDayPanel(e,diary.day,starts):''}
       ${ovCastList(e,diary.day)}
       <a class="ov-event-lens" href="#${ovEventLens(e)}">City Lens · ${t('Показать площадку','Show venue')} →</a>
@@ -702,7 +716,7 @@ function ovCalendar(el){
       return `<li><div>${ovEventLabel(e)}<p>${starts?ovDate(diary.day)+' · '+starts.map(at=>ovSlotText(e,diary.day,at)).join(' / '):ovPeriod(e)}</p></div>
         <div><span class="ov-caption">${t(...ovCategories[e.category])}</span>
           <button data-ov-programme="${e.id}">${esc(t(...e.title))} ${ovIcon('next')}</button>
-          ${ovProgrammeTerms(e)}${ovConnections(e)}</div><div>${esc(ovCity(v.city))} · ${esc(ovVenueName(v))}${ovAddress(v,e.id,!starts)}
+          ${ovProgrammeTerms(e,false,diary.day||ovDays.get(v.city)||NOW)}${ovConnections(e)}</div><div>${esc(ovCity(v.city))} · ${esc(ovVenueName(v))}${ovAddress(v,e.id,!starts)}
           ${starts?`<button class="ov-walk-link" data-ov-meet="${e.id}">${t('Назначить встречу','Plan a meeting')} →</button>`:''}
           ${ovProgrammeSource(e,t('Страница события →','Event page →'))}${e.dateUrl?' · '+ovSource(e.dateUrl,t('Даты →','Dates →')):''}</div></li>`;
     },`<li class="ov-empty">${t('Попробуйте другой город или категорию.','Try a different city or category.')}</li>`);

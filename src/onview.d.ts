@@ -120,6 +120,8 @@ interface OnViewEvent {
   entrance?:OnViewText
   /** Programme-wide booking, participation or sensory conditions published at url. */
   access?:OnViewText
+  /** Additional terms at url, only on the listed local dates at this stop. */
+  datedAccess?:{days:string[],text:OnViewText}
   calendar?:OnViewCalendar
   sourceKind?:'exhibitionHistory'
   id:string

@@ -663,7 +663,8 @@ function ovProgramLines(p){
     if(ovEventStatus(e)==='ended')return [listing+t(' · Прошедшее событие, тема прогулки',' · Past event, walk theme')];
     checkTickets=true;
     const entry=e.entrance&&(!at||ovOnDay(e,at))?' · '+t(...e.entrance):'';
-    return [listing+label+entry+(e.access?' · '+t(...e.access):'')];
+    const access=ovAccessText(e,at);
+    return [listing+label+entry+(access?' · '+access:'')];
   });
   lines.push(...programme);
   if(checkTickets)lines.push(t('Уточните сеансы и билеты у организаторов.','Check times and tickets with each organiser.'));
@@ -846,7 +847,7 @@ function ovOtherDayPanel(result){
       return `<div><time datetime="${row.day}T${row.time}">${ovArrivalClock(row,rows[0].day)}</time>
         <strong>${esc(ovVenueName(ovVenue(row.venueId)))}</strong>
         ${ovSource(row.url,t('Часы ','Hours ')+hours.open+'–'+hours.close+entry+' →')}
-        ${event?ovSource(event.url,t(...event.title)+' →')+ovProgrammeTerms(event):''}</div>`;
+        ${event?ovSource(event.url,t(...event.title)+' →')+ovProgrammeTerms(event,false,row.day):''}</div>`;
     }).join('')}
     <button id="ow-other-day" data-ow="other-day" aria-haspopup="dialog">${t('Сравнить даты','Compare dates')}</button>
   </details>`;
@@ -1012,20 +1013,22 @@ function ovWalkView(el,p){
         <div>${['',...times].map((time,i)=>`<label><input type="radio" name="${group}" id="${group}-${i}"
           data-session-at="${id}" value="${time}"${time===(row.agreed||'')?' checked':''}>
           <span>${time?ovSlotText(selected,stopDay,time):t('Без выбора','No preference')}</span></label>`).join('')}</div></fieldset>`:'';
+    const accessDay=row?.day;
+    const selectedTerms=selected&&ovProgrammeTerms(selected,true,accessDay);
     const entry=selected?`<div class="ow-selected" data-selected-event="${selected.id}">
       <a href="#onview/events/${selected.id}">${esc(t(...selected.title))} →</a>
       <small>${esc(times?ovDate(stopDay)+' · '+times.map(at=>ovSlotText(selected,stopDay,at)).join(' / '):ovPeriod(selected))} · ${ovProgrammeSource(ovWalkDocument(p,selected),t('Организатор →','Organiser →'))}</small>
-      ${selected.access?`<div id="ow-access-${id}">${ovProgrammeTerms(selected,true)}</div>`:''}${ovDoor(selected,p.when?stopDay:'')}
+      ${selectedTerms?`<div id="ow-access-${id}">${selectedTerms}</div>`:''}${ovDoor(selected,p.when?stopDay:'')}
       ${sessions}${ovProvisional(selected)?ovEventLabel(selected):''}
       ${p.when&&!ovOnDay(selected,stopDay)?`<small class="ow-unconfirmed">${t('На дату посещения не подтверждено.','Not confirmed for the visit date.')}</small>`:''}
     </div>`:'';
     if(join)return entry;
-    const extra=menu.filter(e=>e!==selected&&e.access);
+    const extra=menu.filter(e=>e!==selected&&ovAccessText(e,accessDay));
     const terms=extra.length?`<details class="ow-terms">
       <summary id="ow-more-${id}">${t('Условия участия','Before you choose')} · ${extra.length}</summary>
-      ${extra.map(e=>`<div>${esc(t(...e.title))}${ovProgrammeTerms(e,true)}</div>`).join('')}
+      ${extra.map(e=>`<div>${esc(t(...e.title))}${ovProgrammeTerms(e,true,accessDay)}</div>`).join('')}
     </details>`:'';
-    const hints=[selected?.access?'ow-access-'+id:'',extra.length?'ow-more-'+id:''].filter(Boolean).join(' ');
+    const hints=[selectedTerms?'ow-access-'+id:'',extra.length?'ow-more-'+id:''].filter(Boolean).join(' ');
     return entry+terms+`<select id="ow-show-${id}" class="ow-show" data-show-at="${id}" ${hints?'aria-describedby="'+hints+'" ':''}aria-label="${t('Событие','Event')} · ${esc(ovVenueName(ovVenue(id)))}">
       <option value="">${selected?t('Убрать из программы','Remove from plan'):t('Выбрать событие','Choose an event')} · ${ovDate(stopDay)}</option>
       ${menu.map(e=>opt(e.id,t(...e.title),selected?.id||'')).join('')}</select>`;
@@ -1086,7 +1089,8 @@ function ovWalkView(el,p){
         <small class="ow-note">${t('Пешком по сети улиц, без времени на посещение. Проверьте входы, часы работы и билеты.','Estimates follow pedestrian paths and exclude visits. Check entrances, opening times and tickets.')} ${ovSource(ovWalkingURL(p),t('Открыть путь на карте →','Walking directions →'))}</small>
         ${onRoute.length?`<details class="ow-find ow-agenda"><summary>${t('По пути','Along the way')} · ${ovDate(visit)}${arrivals.some(a=>a.day!==visit)?' – '+ovDate(arrivals[arrivals.length-1].day):''} · ${onRoute.length}</summary>
           <small>${t('Уточните часы работы в этот день у площадки.','Check opening hours for your date with the venue.')}</small>
-          ${onRoute.map(e=>`<div><a href="#onview/events/${e.id}">${esc(t(...e.title))}</a><small>${ovSource(ovWalkDocument(p,e).url,ovVenueName(ovVenue(e.venueId))+' →')}</small></div>`).join('')}</details>`:''}
+          ${onRoute.map(e=>`<div><a href="#onview/events/${e.id}">${esc(t(...e.title))}</a><small>${ovSource(ovWalkDocument(p,e).url,ovVenueName(ovVenue(e.venueId))+' →')}</small>
+            ${ovProgrammeTerms(e,false,arrivals[stops.indexOf(e.venueId)]?.day)}</div>`).join('')}</details>`:''}
       </section>
       <div>${ovWalkMap(p)}<a class="ol-enter" href="${ovFieldLink(p)}">City Lens · ${t("Карта и визир","Map and viewfinder")} →</a>
         <div class="ow-ticket">
@@ -1361,11 +1365,14 @@ function ovWalkView(el,p){
               ${menu.length?`<details class="ow-pick" data-pick-at="${id}" data-pick-day="${day}">
                 <summary aria-label="${t('Афиша','Listings')} · ${entries.length} · ${esc(ovVenueName(ovVenue(id)))}">${t('Афиша','Listings')} · ${entries.length}</summary>
                 ${pinned===id?`<small>${fixed?t('Для замены выберите «Без закрепления».','Select “No fixed event” to change it.'):t('Для замены снимите отметку «Оставить событие».','Uncheck “Keep this event” to change it.')}</small>`:''}
-                <div>${menu.map(e=>`<div>
-                  <button aria-pressed="${e===active}" ${e.access?'aria-describedby="access-'+tag+'-'+e.id+'" ':''}data-choose-event="${e.id}" ${pinned===id?'disabled':''}>${esc(t(...e.title))}</button>
+                <div>${menu.map(e=>{
+                  const hint=ovProgrammeTerms(e,false,p.when?day:'');
+                  return `<div>
+                  <button aria-pressed="${e===active}" ${hint?'aria-describedby="access-'+tag+'-'+e.id+'" ':''}data-choose-event="${e.id}" ${pinned===id?'disabled':''}>${esc(t(...e.title))}</button>
                   <small>${esc(ovPeriod(e))}${ovEventQuestionIndex.has(e.id)?t(' · Есть задание',' · Includes a question'):''} · ${ovProgrammeSource(e,t('Организатор →','Organiser →'))}</small>
-                  ${e.access?`<span id="access-${tag}-${e.id}">${ovProgrammeTerms(e)}</span>`:''}
-                </div>`).join('')}</div>
+                  ${hint?`<span id="access-${tag}-${e.id}">${hint}</span>`:''}
+                </div>`;
+                }).join('')}</div>
               </details><div class="ow-picked" aria-live="polite"></div>`:`<small>${t('В афише нет событий','No listings')}</small>`}</div>`;
           }).join('')}
           <a href="#onview/walk/${ovEncode(draft)}" data-friend-pair="${ids.join('.')}" aria-label="${t('Открыть новый план','Open new plan')} · ${esc(ids.map(id=>ovVenueName(ovVenue(id))).join(' → '))}">${t('Открыть новый план','Open new plan')} →</a></article>`;
@@ -1415,7 +1422,7 @@ function ovWalkView(el,p){
             caption.innerHTML=selected?`<small>${t('В плане','In this plan')} · ${esc(t(...selected.title))}
               ${draft.sessionChoice?.[selected.id]?t(' · Выбрано ',' · Selected ')+draft.sessionChoice[selected.id].slice(11):
                 p.sessionChoice?.[selected.id]?t(' · Другой день, выберите сеанс заново',' · Different day, choose the performance again'):''}
-              ${ovOnDay(selected,day)?'':t(' · На эту дату не подтверждено',' · Not confirmed for this date')}</small>${ovProgrammeTerms(selected,true)}`:'';
+              ${ovOnDay(selected,day)?'':t(' · На эту дату не подтверждено',' · Not confirmed for this date')}</small>${ovProgrammeTerms(selected,true,draft.when?day:'')}`:'';
             link.href='#onview/walk/'+ovEncode(draft);
           };
           buttons.forEach(b=>b.onclick=()=>{

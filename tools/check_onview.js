@@ -427,6 +427,16 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
       assert(!e.sourceKind&&e.access.every(line=>line.length<=240&&!/[<>\r\n]/.test(line)),
         e.id+' invalid access conditions');
     }
+    if(e.datedAccess!==undefined){
+      const {days,text}=e.datedAccess||{};
+      bilingual(text,e.id+' dated access');
+      const venue=buildings.get(e.venueId);
+      assert(!e.bySchedule&&!e.sourceKind&&text.every(line=>line.length<=240&&!/[<>\r\n]/.test(line))&&
+        Array.isArray(days)&&days.length&&days.every((d,i)=>isDay(d)&&d>=e.from&&d<=e.to&&
+          (!i||days[i-1]<d)&&(!e.sessionDates||e.sessionDates.includes(d))&&(!e.starts||e.starts[d])&&
+          !e.calendar?.closedDates.includes(d)&&!(e.category==='exhibition'&&!e.sessionDates&&e.from<e.to&&
+            venue.calendar?.closedDates.includes(d))),e.id+' invalid dated access');
+    }
     if(e.entrance!==undefined){
       bilingual(e.entrance,e.id+' programme entrance');
       assert(!e.bySchedule&&e.sourceKind!=='exhibitionHistory'&&e.entrance.every(line=>

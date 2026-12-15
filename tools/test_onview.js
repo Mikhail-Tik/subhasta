@@ -1907,3 +1907,4 @@ require('./test_onview_met_open');
 require('./test_onview_preview_labels');
 require('./test_onview_russian_folio');
 require('./test_onview_studios');
+require('./test_onview_dated_access');
