@@ -4224,7 +4224,9 @@ span.lthumb-w{display:inline-block;background:var(--ground)}
 #ow-round{margin:28px 0;padding:18px clamp(14px,3vw,28px);border:1px solid var(--rule2);background:var(--paper2)}
 #v-onview #ow-round p{max-width:68ch;font:16px/1.55 var(--ui);color:var(--ink);margin:8px 0 0}
 #ow-round .ow-actions{margin:14px 0 0}
-#ow-round:focus-visible{outline:2px solid var(--gilt);outline-offset:3px}
+#ow-round .ow-round-start{display:block;padding:11px 12px;margin-top:16px;text-align:center;text-wrap:balance;
+  font:16px/1.4 var(--ui);color:var(--ov-brass);background:var(--ov-night);border:1px solid #907755}
+.ow-play:focus-visible,#ow-round:focus-visible{outline:2px solid var(--gilt);outline-offset:3px}
 #v-onview .ow-extract{border-top:1px solid var(--rule);margin-top:10px;overflow-wrap:anywhere}
 #v-onview .ow-extract summary{cursor:pointer;min-height:44px;padding:11px 0;color:inherit;font:16px/1.4 var(--ui)}
 #v-onview .ow-extract figure{margin:0 0 18px;padding-left:14px;border-left:2px solid var(--gilt)}
@@ -4377,7 +4379,11 @@ span.lthumb-w{display:inline-block;background:var(--ground)}
 #ol-tip button{text-align:left;font:17px/1.35 var(--read)}
 #ol-tip button span{color:var(--gilt);font:14px var(--mono);margin-right:8px}
 #ol-tip [data-ol-task][aria-pressed=true]::after{content:' ✓';font:16px var(--ui);color:var(--verd)}
-#ol-tip [data-ol-next]{font:15px/1.4 var(--ui);color:var(--gilt);border:none;padding:0}
+#ol-tip [data-ol-next],#ol-tip>a{display:flex;align-items:center;min-height:44px;padding:9px 12px;text-wrap:balance;
+  color:var(--ov-brass);background:var(--ov-night);border:1px solid #907755;font:16px/1.4 var(--ui);text-decoration:none}
+#ol-tip .ow-leave{margin:4px 0 0}
+#ol-tip .ow-leave>div,#ol-tip .ow-leave strong a{text-wrap:balance}
+#ol-tip .ow-leave strong a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:800px){
  .ol-stage:has(#ol-leg:not(:empty)) .ol-radar svg{height:158px}
  .ol-stage:has(#ol-leg:not(:empty)) .ol-reticle{padding:16px;gap:6px}
@@ -98315,9 +98321,10 @@ function ovWalkView(el,p){
       <h3 id="ow-round-title">${t('Партия с друзьями','Playing with friends')}</h3>
       <p>${t('Ответы и наблюдения остаются в этой вкладке, без записи в дневник. При смене плана партия начнётся заново. После перезагрузки вернутся личные результаты.',
         'Answers and observations stay in this tab, outside your journal. A different plan starts a new round. Reloading restores your personal results.')}</p>
+      <a class="ow-round-start" href="${ovFieldLink(p)}">City Lens · ${t('К первой остановке','Go to the first stop')} →</a>
       <div class="ow-actions">${btn('fresh',t('Новая партия','New round'))}${btn('finish',t('Вернуться к дневнику','Return to journal'))}</div>
     </section>`:''}
-    <section class="ow-play"><div class="ow-bar"><h3>${t('Задания на внимательность','Look closer')}</h3><span role="status" id="ow-score"></span></div>
+    <section class="ow-play" aria-labelledby="ow-play-title"><div class="ow-bar"><h3 id="ow-play-title">${t('Задания на внимательность','Look closer')}</h3><span role="status" id="ow-score"></span></div>
       <div>${lens.prompts.map((prompt,i)=>btn('task',`<span>0${i+1}</span>${esc(t(...prompt))}`,`data-i="${i}" aria-pressed="${done.has(String(i))}"`)).join('')}</div>
     </section>
     ${core&&core.stops.length<stops.length?`<p class="ow-note">${t('Вопросы и ответы сохранены для части маршрута «','Questions and answers follow the original walk “')}${esc(t(...core.title))}${t('».','”.')}</p>`:''}
@@ -98336,6 +98343,14 @@ function ovWalkView(el,p){
   ovBindLayers(el);
   if(ovWalkNarrow?.matches)ovPlaceWalkMap();
   ovShowBookmark($('#ow-bookmark',el),p);
+  if(ovChallengeReturn&&ovChallengeReturn==='#'+ovWalkHash()){
+    ovChallengeReturn='';
+    const play=$('.ow-play',el);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(!play.isConnected||!play.getClientRects().length)return;
+      play.tabIndex=-1;focusEl(play);scrollToEl(play);
+    }));
+  }
   // Collapsing a long disclosure can move both the new terms and the
   // focused selector behind the masthead. Show both, prioritising focus
   // if a small screen cannot fit the full note.
@@ -99381,6 +99396,9 @@ const ovField={active:false,guest:false,city:'Moscow',lensId:'art',target:'',hea
 const ovTipPanels=new Map();
 /** @type {{key:string,href:string,at:number}|undefined} */
 let ovTipReturn;
+// One explicit trip from the last stop to the challenges. A normal Back
+// or a link opened in another tab keeps the walk's ordinary landing position.
+let ovChallengeReturn='';
 /** @param {HTMLElement} tip @param {string} key */
 function ovTipRestore(tip,key){
   const groups=Array.from(tip.querySelectorAll('details'));
@@ -99421,6 +99439,7 @@ function ovFieldOpen(path){
   const [mode,slug,lens,target,code,role,rest]=path.split('/');
   ovSourceReturn=ovField.active&&mode!=='lens'?(ovField.eventId||ovField.workId||''):'';
   ovField.active=mode==='lens';
+  if(ovChallengeReturn!=='#onview/'+path)ovChallengeReturn='';
   if(!ovField.active&&ovTipReturn?.href!=='#onview/'+path)ovTipReturn=undefined;
   if(!ovField.active)return false;
   ovField.city=Object.keys(ovSlugs).find(c=>ovSlugs[c]===slug)||'Moscow';
@@ -99873,12 +99892,21 @@ function ovFieldView(el){
   /** @param {StorageEvent} event */
   const syncProgress=event=>syncTip?.(event.key);
   window.addEventListener('storage',syncProgress);
+  // A stop change replaces the question DOM. Keep only disclosure flags
+  // for the duration of this view, never answers or excerpts.
+  /** @type {Set<string>} */
+  const openPassages=new Set();
   function detail(){
     syncTip=undefined;
     const panel=$('#ol-place',el);
     $$('[data-ol-step]',el).forEach(b=>{if(b instanceof HTMLButtonElement)b.disabled=local.length<2;});
     const v=target;
     const leg=$('#ol-leg',el),tip=$('#ol-tip',el);
+    $$('[data-question]',tip).forEach(row=>{
+      const id=row.dataset.question;
+      if(id===undefined)return;
+      if($('.ow-extract[open]',row))openPassages.add(id);else openPassages.delete(id);
+    });
     leg.textContent=tip.textContent='';
     const meet=$('#ol-meet',el);
     meet.hidden=true;meet.onclick=null;
@@ -99925,6 +99953,10 @@ function ovFieldView(el){
       const syncQuiz=quiz&&subset?.length?ovQuizBind(tip,quiz,quizKey,()=>{
         notice.textContent=t('Ответы сохранятся до перезагрузки.','Answers last until reload.');
       },()=>{},round):undefined;
+      for(const id of openPassages){
+        const passage=tip.querySelector('[data-question="'+id+'"] .ow-extract');
+        if(passage instanceof HTMLDetailsElement)passage.open=true;
+      }
       const syncListing=listing?ovBindEventQuestions(tip,()=>{
         notice.textContent=t('Ответ сохранится до перезагрузки.','Your answer lasts until reload.');
       },undefined,round):undefined;
@@ -99935,6 +99967,10 @@ function ovFieldView(el){
         const current=ovObservations(key,round);
         $$('[data-ol-task]',tip).forEach(b=>pressed(b,current.has(b.dataset.olTask||'')));
         $('output',tip).textContent=current.size+' / 3';
+      };
+      const challenges=$(':scope > a',tip);
+      if(challenges instanceof HTMLAnchorElement)challenges.onclick=e=>{
+        if(!e.defaultPrevented&&!e.button&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey)ovChallengeReturn=challenges.hash;
       };
       const next=$('[data-ol-next]',tip);
       if(next)next.onclick=()=>{choose(ids[idx+1]);focusEl(slider);scrollToEl($('.ol-scope',el));};
@@ -99969,6 +100005,8 @@ function ovFieldView(el){
     const bridge=ovBridge({...p,lensId:s.lensId},v.venueId);
     const times=ovWalkArrivals(p),at=times.findIndex(row=>row.venueId===v.venueId);
     const arrival=times[at],bounds=ovVisitBounds(p,times),bound=bounds.find(b=>b.index===at);
+    // Show the departure deadline before the action that leaves this stop.
+    if(s.route&&at>=0)tip.querySelector('[data-ol-next]')?.insertAdjacentHTML('beforebegin',ovDepartureLine(at+1,times,bounds,true));
     if(bound&&(ovEntryRisk(bound)||ovWaitShiftsSession(arrival,bound))){
       $('#ol-arrival',el).textContent=ovWaitText(bound,times);
     }else if(arrival&&(ovEntryRisk(arrival)||arrival.starts)){
@@ -99979,7 +100017,6 @@ function ovFieldView(el){
       <h2>${esc(ovVenueName(v))}</h2>${ovSource(v.url,t(...v.address)+' →')}
       ${ovVisitWarning(v,arrival?.day||p.when.slice(0,10)||ovDays.get(v.city)||NOW,s.eventId?ovEventIndex.get(s.eventId):ovStopProgramme(p,v.venueId))}
       ${ovWaitLine(bound,times)}
-      ${s.route&&at>=0?ovDepartureLine(at+1,times,bounds,true):''}
       ${arrival&&ovEntryRisk(arrival)?`<p class="ow-unconfirmed">${t('Пешком без остановок','Walking without stops')} · ${esc(ovArrivalClock(arrival,p.when.slice(0,10)))} · ${esc(ovArrivalLabel(arrival))}</p>`:''}
       ${v.outdoorStop?`<p>${esc(t(...v.outdoorStop))}</p>`:''}
       <div class="ol-links">${s.point?'':`<a href="#onview/${s.guest?'join':'walk'}/${ovEncode(p)}" >${s.route?t('К прогулке','Back to walk'):t('Собрать прогулку','Plan a walk')} →</a>`}

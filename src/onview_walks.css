@@ -330,7 +330,9 @@
 #ow-round{margin:28px 0;padding:18px clamp(14px,3vw,28px);border:1px solid var(--rule2);background:var(--paper2)}
 #v-onview #ow-round p{max-width:68ch;font:16px/1.55 var(--ui);color:var(--ink);margin:8px 0 0}
 #ow-round .ow-actions{margin:14px 0 0}
-#ow-round:focus-visible{outline:2px solid var(--gilt);outline-offset:3px}
+#ow-round .ow-round-start{display:block;padding:11px 12px;margin-top:16px;text-align:center;text-wrap:balance;
+  font:16px/1.4 var(--ui);color:var(--ov-brass);background:var(--ov-night);border:1px solid #907755}
+.ow-play:focus-visible,#ow-round:focus-visible{outline:2px solid var(--gilt);outline-offset:3px}
 #v-onview .ow-extract{border-top:1px solid var(--rule);margin-top:10px;overflow-wrap:anywhere}
 #v-onview .ow-extract summary{cursor:pointer;min-height:44px;padding:11px 0;color:inherit;font:16px/1.4 var(--ui)}
 #v-onview .ow-extract figure{margin:0 0 18px;padding-left:14px;border-left:2px solid var(--gilt)}

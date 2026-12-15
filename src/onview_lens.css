@@ -143,7 +143,11 @@
 #ol-tip button{text-align:left;font:17px/1.35 var(--read)}
 #ol-tip button span{color:var(--gilt);font:14px var(--mono);margin-right:8px}
 #ol-tip [data-ol-task][aria-pressed=true]::after{content:' ✓';font:16px var(--ui);color:var(--verd)}
-#ol-tip [data-ol-next]{font:15px/1.4 var(--ui);color:var(--gilt);border:none;padding:0}
+#ol-tip [data-ol-next],#ol-tip>a{display:flex;align-items:center;min-height:44px;padding:9px 12px;text-wrap:balance;
+  color:var(--ov-brass);background:var(--ov-night);border:1px solid #907755;font:16px/1.4 var(--ui);text-decoration:none}
+#ol-tip .ow-leave{margin:4px 0 0}
+#ol-tip .ow-leave>div,#ol-tip .ow-leave strong a{text-wrap:balance}
+#ol-tip .ow-leave strong a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:800px){
  .ol-stage:has(#ol-leg:not(:empty)) .ol-radar svg{height:158px}
  .ol-stage:has(#ol-leg:not(:empty)) .ol-reticle{padding:16px;gap:6px}

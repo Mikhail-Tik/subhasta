@@ -1026,9 +1026,10 @@ function ovWalkView(el,p){
       <h3 id="ow-round-title">${t('Партия с друзьями','Playing with friends')}</h3>
       <p>${t('Ответы и наблюдения остаются в этой вкладке, без записи в дневник. При смене плана партия начнётся заново. После перезагрузки вернутся личные результаты.',
         'Answers and observations stay in this tab, outside your journal. A different plan starts a new round. Reloading restores your personal results.')}</p>
+      <a class="ow-round-start" href="${ovFieldLink(p)}">City Lens · ${t('К первой остановке','Go to the first stop')} →</a>
       <div class="ow-actions">${btn('fresh',t('Новая партия','New round'))}${btn('finish',t('Вернуться к дневнику','Return to journal'))}</div>
     </section>`:''}
-    <section class="ow-play"><div class="ow-bar"><h3>${t('Задания на внимательность','Look closer')}</h3><span role="status" id="ow-score"></span></div>
+    <section class="ow-play" aria-labelledby="ow-play-title"><div class="ow-bar"><h3 id="ow-play-title">${t('Задания на внимательность','Look closer')}</h3><span role="status" id="ow-score"></span></div>
       <div>${lens.prompts.map((prompt,i)=>btn('task',`<span>0${i+1}</span>${esc(t(...prompt))}`,`data-i="${i}" aria-pressed="${done.has(String(i))}"`)).join('')}</div>
     </section>
     ${core&&core.stops.length<stops.length?`<p class="ow-note">${t('Вопросы и ответы сохранены для части маршрута «','Questions and answers follow the original walk “')}${esc(t(...core.title))}${t('».','”.')}</p>`:''}
@@ -1047,6 +1048,14 @@ function ovWalkView(el,p){
   ovBindLayers(el);
   if(ovWalkNarrow?.matches)ovPlaceWalkMap();
   ovShowBookmark($('#ow-bookmark',el),p);
+  if(ovChallengeReturn&&ovChallengeReturn==='#'+ovWalkHash()){
+    ovChallengeReturn='';
+    const play=$('.ow-play',el);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(!play.isConnected||!play.getClientRects().length)return;
+      play.tabIndex=-1;focusEl(play);scrollToEl(play);
+    }));
+  }
   // Collapsing a long disclosure can move both the new terms and the
   // focused selector behind the masthead. Show both, prioritising focus
   // if a small screen cannot fit the full note.

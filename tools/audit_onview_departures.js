@@ -45,10 +45,15 @@ async function exercise(page,root,lang){
   await press('[data-ow=share]');
   assert.equal(await page.evaluate(()=>window.lastReply.url),root+palace);
   await press('.ol-enter');
-  await get('#ol-place .ow-leave').waitFor();
+  await get('#ol-tip .ow-leave + [data-ol-next]').waitFor();
+  assert.equal(await hint.count(),1);
   await inspect('2026-12-27T16:47','2026-12-27T17:00');
   assert.equal(await hint.locator('a').getAttribute('href'),'https://theatremuseum.ru/event/2712ShDK');
   await shot(hint,'lens');
+  if(take){
+    await hint.evaluate(node=>node.scrollIntoView({block:'center',behavior:'instant'}));
+    await page.screenshot({path:take+'/before-next-'+lang+'.jpg',quality:93});
+  }
   await press('[data-ol-next]');
   await hint.waitFor({state:'detached'});
   await page.goto(root+tula);await get('#ow-size').waitFor();

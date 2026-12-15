@@ -77,7 +77,8 @@ async function exercise(page,root,lang){
   await press('#langBtn');
   assert.equal(await get('.ow-question .right').count(),2);
   await press('#langBtn');
-  await press('.ol-enter');
+  assert.equal(await get('.ow-round-start').getAttribute('href'),await get('.ol-enter').getAttribute('href'));
+  await press('.ow-round-start');
   await page.waitForSelector('#ol-tip .ol-quiz');
   assert.equal(await get('#ol-tip .ow-question .right').count(),2);
   await press('[data-ol-next]');
@@ -87,7 +88,15 @@ async function exercise(page,root,lang){
   assert.equal(await get('#ol-tip .ow-extract').count(),1);
   await press('#ol-tip .ow-extract summary');
   assert.equal(await get('#ol-tip .ow-extract[open] blockquote').innerText(),OV_QUIZZES['kzn-symbols'][2].extracts[0][1]);
+  await press('[data-ol-step="-1"]');
+  await press('[data-ol-step="1"]');
+  assert.equal(await get('#ol-tip .ow-extract[open]').count(),1);
+  if(take){
+    await get('#ol-tip > a').evaluate(node=>node.scrollIntoView({block:'center',behavior:'instant'}));
+    await page.screenshot({path:take+'/return-game-'+lang+'.jpg',quality:93});
+  }
   await press('#ol-tip > a');
+  await page.waitForSelector('.ow-play:focus');
   await page.waitForSelector('#ow-round');
   assert.equal(page.url(),other);
   assert.equal(await get('#ow-quiz-score').innerText(),'2 / 3');
