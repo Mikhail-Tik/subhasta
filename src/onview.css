@@ -636,3 +636,21 @@
   color:var(--ink);font:16px var(--mono);cursor:pointer}
 .oc-game button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
 .oc-game [role=status]:empty{display:none}
+/* The meeting is entered independently from the documented local starts. */
+#ov-agenda [data-ov-meet]{display:block;font:500 14px/1.45 var(--ui);color:var(--gilt);min-height:40px;margin:0 0 6px;text-decoration:underline}
+#ov-day-plan{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);margin:2px 0 16px;padding:14px 0 10px;border-block:1px solid #ddc99e49;min-width:0;font:15px/1.4 var(--ui);color:#efe9dc;color-scheme:dark}
+#ov-day-title{color:var(--ov-brass);font:20px/1.25 var(--read)}
+#ov-day-plan fieldset{min-width:0;border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+#ov-day-plan legend{padding:0;margin-bottom:6px}
+#ov-day-plan fieldset label{position:relative;cursor:pointer}
+#ov-day-plan fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#ov-day-plan fieldset span{display:flex;align-items:center;min-height:44px;padding:0 10px;font-variant-numeric:tabular-nums;border:1px solid #dabe88a6}
+#ov-day-plan fieldset input:checked+span{background:var(--ov-brass);color:var(--ov-night)}
+#ov-day-plan fieldset input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+#ov-day-plan a{font:14px/1.45 var(--ui);color:var(--ov-brass);text-underline-offset:4px;margin:0}
+.ov-day-proof,.ov-day-time{display:flex;align-items:center;flex-wrap:wrap;gap:5px 14px;justify-content:space-between}
+#ov-meet-time{font:16px/1.4 var(--ui);padding:7px 10px;max-width:100%;min-height:44px;border:1px solid #cec4ae99;background:#11191c;color:#fff}
+#ov-day-note{color:var(--ov-mint);font-variant-numeric:tabular-nums}
+#ov-day-note[data-risk]{color:#f4cc95}
+#ov-day-note:empty{display:none}
+#ov-day-plan button{background:var(--ov-brass);color:var(--ov-night);min-height:44px;font:500 16px/1.45 var(--ui);padding:8px 10px}

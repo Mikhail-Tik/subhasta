@@ -1508,3 +1508,4 @@ test('sessions that run past midnight require a published end date inside the pr
   const e=events.find(e=>e.id==='ekb-resolutions');
   assert.equal(e.finishes['2026-12-30']['19:00'].at,'20:30');
 });
+require('./test_onview_day_plan');

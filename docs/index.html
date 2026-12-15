@@ -3709,6 +3709,24 @@ span.lthumb-w{display:inline-block;background:var(--ground)}
   color:var(--ink);font:16px var(--mono);cursor:pointer}
 .oc-game button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
 .oc-game [role=status]:empty{display:none}
+/* The meeting is entered independently from the documented local starts. */
+#ov-agenda [data-ov-meet]{display:block;font:500 14px/1.45 var(--ui);color:var(--gilt);min-height:40px;margin:0 0 6px;text-decoration:underline}
+#ov-day-plan{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);margin:2px 0 16px;padding:14px 0 10px;border-block:1px solid #ddc99e49;min-width:0;font:15px/1.4 var(--ui);color:#efe9dc;color-scheme:dark}
+#ov-day-title{color:var(--ov-brass);font:20px/1.25 var(--read)}
+#ov-day-plan fieldset{min-width:0;border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+#ov-day-plan legend{padding:0;margin-bottom:6px}
+#ov-day-plan fieldset label{position:relative;cursor:pointer}
+#ov-day-plan fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#ov-day-plan fieldset span{display:flex;align-items:center;min-height:44px;padding:0 10px;font-variant-numeric:tabular-nums;border:1px solid #dabe88a6}
+#ov-day-plan fieldset input:checked+span{background:var(--ov-brass);color:var(--ov-night)}
+#ov-day-plan fieldset input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+#ov-day-plan a{font:14px/1.45 var(--ui);color:var(--ov-brass);text-underline-offset:4px;margin:0}
+.ov-day-proof,.ov-day-time{display:flex;align-items:center;flex-wrap:wrap;gap:5px 14px;justify-content:space-between}
+#ov-meet-time{font:16px/1.4 var(--ui);padding:7px 10px;max-width:100%;min-height:44px;border:1px solid #cec4ae99;background:#11191c;color:#fff}
+#ov-day-note{color:var(--ov-mint);font-variant-numeric:tabular-nums}
+#ov-day-note[data-risk]{color:#f4cc95}
+#ov-day-note:empty{display:none}
+#ov-day-plan button{background:var(--ov-brass);color:var(--ov-night);min-height:44px;font:500 16px/1.45 var(--ui);padding:8px 10px}
 
 /* The School · ON VIEW document exercise */
 :is(#sc-onview,#sc-onview-ru){
@@ -84702,6 +84720,8 @@ function ovAddress(v,subject='',walk=true){
 }
 /** @param {string} [path] */
 function ovOpen(path=''){
+  const fromDay=ovDayDraft?.back===path&&ovDayDraft.event===ovDiary.event&&
+    !ovTrip.invite&&ovTrip.plan?.subject===ovDayDraft.event.id;
   ovOpenPair(path);
   ovOpenPerson(path);
   if(ovFieldOpen(path))return;
@@ -84717,6 +84737,7 @@ function ovOpen(path=''){
     return;
   }
   if(layer==='events'||layer==='russia'){
+    if(layer==='events'&&fromDay){ovState.calendar=true;return;}
     // Returning from this event's own viewfinder keeps the visitor's filters
     // in the current tab. The public event URL contains no search terms.
     if(layer==='events'&&ovSourceReturn&&ovDiary.event?.id===ovSourceReturn&&
@@ -84803,6 +84824,8 @@ function ovBindLayers(el){
     }
     if(b.dataset.ovLayer==='2'){
       if(ovTrip.plan)return;
+      const dayPlan=$('#ov-day-plan',el);
+      if(dayPlan&&ovState.calendar&&ovDiary.direct){focusEl(dayPlan);scrollToEl(dayPlan);return;}
       if(ovState.calendar&&ovDiary.direct&&ovDiary.event){
         location.hash='onview/plan/'+ovDiary.event.venueId+'~'+ovDiary.event.id;return;
       }
@@ -84882,6 +84905,91 @@ function ovConnections(event){
       return work?`<a href="#onview/${id}">${esc(ovArtist(work))} · <i>${esc(ovTitle(work))}</i>${event.sourceKind&&work.collection?.inventory?' · '+esc(work.collection.inventory):''} →</a>`:'';
     }).join('')}</div>`;
 }
+// A private draft belongs to this event and local date only. A walk URL is
+// created on submit, from the times the visitor actually chose.
+/** @type {{event:OnViewEvent,day:string,time:string,slot:string,back?:string}|undefined} */
+let ovDayDraft;
+/** @param {OnViewEvent} e @param {string} day */
+function ovDayStarts(e,day){
+  return day&&e.starts?.[day]&&day>=(ovDays.get(ovOrigin(e))||NOW)&&ovOnDay(e,day)?e.starts[day]:undefined;
+}
+/** @param {OnViewEvent} e @param {string} day @param {string} slot @param {string} time
+ * @param {Date} [now] @returns {{error:string}|{plan:OnViewPlan}} */
+function ovDayWalk(e,day,slot,time,now=new Date()){
+  const t=ovText,times=ovDayStarts(e,day);
+  const error=t('Сверьте дату и сеанс в афише.','Check the date and time in the listing.');
+  if(!times||!times.includes(slot))return {error};
+  if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))return {error:t('Укажите время встречи.','Enter the meeting time.')};
+  const plan=ovStart(e.venueId+'~'+e.id);
+  if(plan.subject!==e.id||plan.stops[0]!==e.venueId)return {error};
+  plan.when=day+'T'+time;
+  const issue=ovMeetingIssue(plan,now);
+  if(issue)return {error:issue};
+  if(times.length>1)plan.sessionChoice={[e.id]:day+'T'+slot};
+  const [row]=ovWalkArrivals(plan);
+  if(row?.day!==day||row.time!==time||!row.starts?.includes(slot)||times.length>1&&row.agreed!==slot)return {error};
+  return {plan};
+}
+/** @param {OnViewEvent} e @param {string} day @param {string[]} times */
+function ovDayPanel(e,day,times){
+  const t=ovText,v=ovVenue(e.venueId);
+  const draft=ovDayDraft||={event:e,day,time:'',slot:times.length===1?times[0]:''};
+  return `<form id="ov-day-plan" aria-labelledby="ov-day-title" autocomplete="off" novalidate tabindex="-1">
+    <div id="ov-day-title">${esc(ovCity(v.city))} · ${ovDate(day)}</div>
+    ${times.length>1?`<fieldset><legend>${t('Выберите сеанс','Choose a session')}</legend>
+      ${times.map(at=>`<label><input type="radio" name="ov-slot" value="${at}" required${draft.slot===at?' checked':''}><span>${ovSlotText(e,day,at)}</span></label>`).join('')}
+    </fieldset>`:`<div>${t('Сеанс','Session')} · ${ovSlotText(e,day,times[0])}</div>`}
+    <div class="ov-day-proof">${ovSource(e.startUrls?.[day]||e.url,t('Начало по афише →','Listed start →'))}<span></span></div>
+    <label class="ov-day-time">${t('Встреча у входа по местному времени','Meet at the entrance, local time')}
+      <input type="time" id="ov-meet-time" required value="${esc(draft.time)}" aria-describedby="ov-day-note"></label>
+    <div role="status" id="ov-day-note"></div>
+    <button type="submit">${t('Собрать прогулку','Plan a walk')} →</button>
+    <a class="ov-walk-link" href="#onview/plan/${v.venueId}~${e.id}">${t('Открыть без даты и сеанса','Continue without a date or session')}</a>
+  </form>`;
+}
+/** @param {HTMLElement} panel */
+function ovBindDayPlan(panel){
+  const form=$('#ov-day-plan',panel),draft=ovDayDraft,t=ovText;
+  if(!form||!draft)return;
+  const {day,event:e}=draft;
+  const time=/** @type {HTMLInputElement} */($('#ov-meet-time',form));
+  const slots=/** @type {HTMLInputElement[]} */($$('input[name=ov-slot]',form));
+  const status=$('#ov-day-note',form);
+  function read(){
+    if(!draft)return;
+    if(slots.length)draft.slot=slots.find(s=>s.checked)?.value||'';
+    draft.time=time.value;
+    const at=draft.slot,finish=e.finishes?.[day]?.[at];
+    $('.ov-day-proof span',form).innerHTML=finish&&finish.url!==(e.startUrls?.[day]||e.url)?
+      ovSource(finish.url,t('Окончание по афише →','Listed finish →')):'';
+    // A device can show AM/PM. Echo the local meeting in the listing's clock.
+    status.textContent='';
+    if(!at||!draft.time)return;
+    const city=ovOrigin(e),meet=ovInstants(city,day+'T'+draft.time),start=ovInstants(city,day+'T'+at);
+    if(meet.length!==1||start.length!==1)return;
+    const margin=(start[0]-meet[0])/60000;
+    status.textContent=t('Встреча в ','Meet at ')+draft.time+' · '+(margin>0?
+      margin+t(' мин до начала',' min before the start'):margin<0?t('Позже начала в ','After the start at ')+at:
+      t('В момент начала. Запаса нет.','At the start. No margin.'));
+    status.toggleAttribute('data-risk',margin<=0);
+  }
+  form.oninput=read;
+  read();
+  form.onsubmit=ev=>{
+    ev.preventDefault();
+    if(draft!==ovDayDraft||!form.isConnected)return;
+    read();
+    if(!draft.slot){
+      status.textContent=t('Выберите сеанс.','Choose a session.');
+      focusEl(slots[0]);return;
+    }
+    const result=ovDayWalk(e,day,draft.slot,draft.time);
+    if('error' in result){status.textContent=result.error;focusEl(time);return;}
+    draft.back=ovHash().slice('onview/'.length);
+    location.hash='onview/walk/'+ovEncode(result.plan);
+  };
+}
+
 /** @type {WeakMap<OnViewEvent,string>} */
 const ovProgramTerms=new WeakMap();
 /** @param {HTMLElement} el */
@@ -84919,6 +85027,7 @@ function ovCalendar(el){
   let visible=[];
   /** @param {OnViewEvent|undefined} e */
   function pick(e){
+    if(ovDayDraft&&(ovDayDraft.event!==e||ovDayDraft.day!==diary.day))ovDayDraft=undefined;
     diary.event=e;
     if(diary.direct)setHash(ovHash());
     ovScene?.set(e,diary.city,diary.city);
@@ -84936,8 +85045,11 @@ function ovCalendar(el){
     }
     const v=ovVenue(e.venueId);
     const visit=diary.day||ovDays.get(v.city)||NOW;
-    panel.innerHTML=`<p class="ov-dates">${ovEventLabel(e)} · ${ovPeriod(e)}</p>
-      <h2>${esc(t(...e.title))}</h2><h3>${esc(ovVenueName(v))}</h3>${ovAddress(v,e.id)}
+    const starts=ovDayStarts(e,diary.day);
+    const period=starts?ovDate(diary.day):ovPeriod(e);
+    panel.innerHTML=`<p class="ov-dates">${ovEventLabel(e)} · ${period}</p>
+      <h2>${esc(t(...e.title))}</h2><h3>${esc(ovVenueName(v))}</h3>${ovAddress(v,e.id,!starts)}
+      ${starts?ovDayPanel(e,diary.day,starts):''}
       <a class="ov-event-lens" href="#${ovEventLens(e)}">City Lens · ${t('Показать площадку','Show venue')} →</a>
       ${ovExtendWalk(v.venueId,e.id)}
       ${e.description.map(par=>`<p class="ov-blurb">${esc(t(...par))}</p>`).join('')}
@@ -84953,6 +85065,7 @@ function ovCalendar(el){
       ${e.workIds.length?`<details class="ov-artlist"><summary>${t('Связанные работы','Related works')} · ${e.workIds.length}</summary>${ovConnections(e)}</details>`:''}
       <div class="ov-end">${ovProgrammeSource(e,t('У организатора →','Organiser’s page →'))}${e.dateUrl?ovSource(e.dateUrl,e.sourceKind?t('Реестр MoMA · № 1048, CSV →','MoMA register · 1048, CSV →'):t('Афиша с датами →','Schedule →')):''}<time datetime="${e.checked}">${ovChecked(e)}</time></div>`;
     ovLensShortcut(panel,e.id);
+    ovBindDayPlan(panel);
   }
   function refresh(){
     ovRefreshDays();
@@ -84971,12 +85084,15 @@ function ovCalendar(el){
       return order[aState]-order[bState]||(aState==='ended'?b.to.localeCompare(a.to):aState==='current'?a.to.localeCompare(b.to):a.from.localeCompare(b.from));
     });
     $('#ov-count',el).textContent=visible.length+' / '+OV_EVENTS.length;
-    ovRows($('#ov-agenda',el),visible,e=>{
-      const v=ovVenue(e.venueId);
-      return `<li><div>${ovEventLabel(e)}<p>${ovPeriod(e)}</p></div>
+    const agenda=$('#ov-agenda',el);
+    if(agenda.dataset.day!==diary.day){ovListCache.delete(agenda);agenda.dataset.day=diary.day;}
+    ovRows(agenda,visible,e=>{
+      const v=ovVenue(e.venueId),starts=ovDayStarts(e,diary.day);
+      return `<li><div>${ovEventLabel(e)}<p>${starts?ovDate(diary.day)+' · '+starts.map(at=>ovSlotText(e,diary.day,at)).join(' / '):ovPeriod(e)}</p></div>
         <div><span class="ov-caption">${t(...ovCategories[e.category])}</span>
           <button data-ov-programme="${e.id}">${esc(t(...e.title))} ${ovIcon('next')}</button>
-          ${ovConnections(e)}</div><div>${esc(ovCity(v.city))} · ${esc(ovVenueName(v))}${ovAddress(v,e.id)}
+          ${ovConnections(e)}</div><div>${esc(ovCity(v.city))} · ${esc(ovVenueName(v))}${ovAddress(v,e.id,!starts)}
+          ${starts?`<button class="ov-walk-link" data-ov-meet="${e.id}">${t('Назначить встречу','Plan a meeting')} →</button>`:''}
           ${ovProgrammeSource(e,t('Страница события →','Event page →'))}${e.dateUrl?' · '+ovSource(e.dateUrl,t('Даты →','Dates →')):''}</div></li>`;
     },`<li class="ov-empty">${t('Попробуйте другой город или категорию.','Try a different city or category.')}</li>`);
     pick(visible.find(e=>e===diary.event)||visible[0]);
@@ -84987,9 +85103,11 @@ function ovCalendar(el){
     setHash(ovHash());refresh();
   }
   $('#ov-agenda',el).onclick=event=>{
-    const b=event.target instanceof Element?event.target.closest('[data-ov-programme]'):null;
+    const b=event.target instanceof Element?event.target.closest('[data-ov-programme],[data-ov-meet]'):null;
     if(!(b instanceof HTMLElement))return;
-    diary.direct=true;pick(visible.find(e=>e.id===b.dataset.ovProgramme));
+    diary.direct=true;pick(visible.find(e=>e.id===(b.dataset.ovMeet||b.dataset.ovProgramme)));
+    const form=$('#ov-day-plan',el);
+    if(b.dataset.ovMeet&&form){focusEl(form);scrollToEl(form);return;}
     const target=$('#ov-feature',el);
     target.tabIndex=-1;focusEl(target);scrollToEl(innerWidth<=800?target:$('.ov-atlas',el));
   };
