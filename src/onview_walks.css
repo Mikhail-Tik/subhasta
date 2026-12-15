@@ -1,0 +1,95 @@
+/* Field notes and invitations reuse the paper and engraved plate colours. */
+.ov-walk-link{display:block;width:fit-content;margin:6px 0 12px;font:500 14px/1.5 var(--ui);color:var(--gilt);text-underline-offset:4px}
+.ov-calendar .ov-walk-link{color:var(--ov-brass)}
+.ov-head .ov-modes button{white-space:normal;justify-content:center;min-height:42px;padding-inline:12px}
+.ov-head .ov-modes svg{flex:none}
+.ow{font:16px/1.45 var(--read)}
+.ow a{text-underline-offset:4px}
+.ow-bar,.ow-row,.ow-controls,.ow-actions,.ow-lenses,.ow-edit,.ow-saved>div{display:flex;align-items:center;gap:10px}
+.ow-bar,.ow-row,.ow-saved>div{justify-content:space-between}
+.ow-bar,.ow-controls,.ow-actions,.ow-lenses{flex-wrap:wrap}
+.ow-bar{border-block:1px solid var(--rule2);padding:12px 0}
+.ow-bar .ov-caption{margin-right:auto}
+.ow select,.ow input,.ow textarea,.ow button{max-width:100%;min-width:0;min-height:42px;border:1px solid var(--rule2);border-radius:2px;color:var(--ink);background:var(--paper);font:14px/1.3 var(--ui);padding:9px 12px;text-overflow:ellipsis}
+.ow button:hover,.ow button[aria-pressed=true]{background:var(--paper2);border-color:var(--gilt)}
+.ow .ow-primary,.ow-lenses [aria-pressed=true]{color:var(--ground);background:var(--ink)}
+.ow button:hover{color:var(--ink)}
+.ow button:disabled{opacity:.55;cursor:default}
+.ow textarea{width:100%;height:160px}
+.ow-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--ov-gap);padding:28px 0}
+.ow-row{font:12px/1.4 var(--mono);letter-spacing:.08em;color:var(--gilt);text-transform:uppercase}
+#v-onview .ow h2{font:normal clamp(33px,3.65vw,60px)/1.05 var(--display);letter-spacing:-.022em;margin:15px 0 20px;text-wrap:balance}
+#v-onview .ow h3{font:normal clamp(25px,2.2vw,34px)/1.12 var(--display)}
+#v-onview .ow-subject{margin:14px 0;color:var(--ink2)}
+.ow-lenses{gap:6px}
+.ow-lenses button{padding:7px 11px;border-radius:24px;min-height:38px}
+.ow ol{padding:0;list-style:none;margin:20px 0}
+.ow li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;border-top:1px solid var(--rule2);padding:15px 0 4px;align-items:start}
+.ow li b{font:15px var(--mono);color:var(--gilt);padding-top:4px}
+.ow li a{font:21px/1.22 var(--read);text-decoration:none}
+.ow li a:hover{text-decoration:underline}
+#v-onview .ow li small{color:var(--ink2);margin-top:4px}
+.ow-edit{gap:5px}
+.ow-edit button{min-width:38px;padding:5px;font-size:18px}
+.ow-transfer{display:block;font:13px var(--mono);color:var(--gilt);padding:11px 0}
+.ow-controls>*{flex:1 1 auto;min-width:0}
+.ow-controls label{display:grid;gap:6px;color:var(--ink2);font:14px var(--ui)}
+#v-onview .ow-note{margin-top:15px}
+.ow-chart{padding:clamp(16px,2vw,28px);background:var(--ov-night);color:#fff6e7;border:1px solid #907755}
+.ow-chart .ow-row{color:var(--ov-brass);font-size:11px}
+.ow-chart .ov-inset{background:transparent;display:block;width:100%;max-width:520px;max-height:330px;color:var(--ov-brass);margin:8px auto}
+.ow-chart .ov-grid{stroke:#caba9e30}
+.ow-chart .ov-inset text{color:var(--ov-brass)}
+.ow-chart .ov-inset g{pointer-events:none}
+.ow-chart .ov-inset .live .ov-locator{stroke:var(--ov-brass);fill:#233038}
+.ow-chart .ov-inset .picked .ov-locator{fill:var(--ov-brass);stroke:var(--ov-brass)}
+.ow-chart .ov-inset .picked text{color:var(--ov-night)}
+.ow-chart a{color:inherit}
+.ow-meet{border-top:1px solid #d3be8e66;padding-top:18px;margin-top:15px}
+.ow-meet span,.ow-meet a{font:14px/1.4 var(--ui);color:var(--ov-brass)}
+#v-onview .ow-meet h3{margin:6px 0 8px;color:inherit}
+.ow-ticket{border:1px solid var(--rule2);border-top:0;padding:clamp(14px,1.6vw,24px)}
+.ow-actions{margin:14px 0}
+.ow-actions button{flex:1 1 auto;min-height:46px}
+#v-onview .ow-ticket small{color:var(--ink2)}
+.ow-notice{color:var(--verd)}
+.ow-play>div+div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.ow-play button{text-align:left;display:flex;flex-direction:column;gap:12px;font:18px/1.4 var(--read);padding:18px}
+.ow-play button span{font:14px/1.5 var(--mono);color:var(--gilt);width:100%}
+.ow-play button span:after{content:'○';float:right}
+.ow-play button[aria-pressed=true] span:after{content:'✓';color:var(--verd)}
+.ow-saved{margin:32px 0}
+.ow-saved>div{padding-block:12px;border-bottom:1px solid var(--rule)}
+.ow-saved button{flex:none}
+@media(max-width:1250px){
+ .ov-head .ov-modes button{font-size:13px;padding:8px;gap:4px}
+ .ov-head .ov-modes svg{display:none}
+}
+@media(max-width:1009px){
+ .ov-head{flex-wrap:wrap}
+ .ow-layout{gap:18px}
+ .ow-chart .ow-row{font-size:10px;letter-spacing:.02em}
+ .ow li a{font-size:18px}
+}
+@media(max-width:800px){
+ .ow-layout,.ow-play>div+div{grid-template-columns:minmax(0,1fr)}
+ .ow-layout{padding-block:16px}
+ .ow-bar select{flex:auto}
+ .ow-play button{padding:14px;gap:4px}
+ .ow-edit{flex-direction:column}
+}
+@media(max-width:610px){
+ .ov-head .ov-modes{grid-template-columns:1fr 1.15fr .85fr}
+ .ov-head .ov-modes button{font-size:12px;padding:6px 3px}
+ .ow-bar select{width:100%}
+ .ow-row{font-size:11px;letter-spacing:.03em}
+ .ow-chart .ow-row{flex-wrap:wrap}
+ .ow-controls label{width:100%}
+}
+.ow .ow-lenses button[aria-pressed=true]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+@media(min-width:801px){
+  .ow-bar #ow-city{width:clamp(185px,20%,280px)}
+  .ow-bar #ow-template{width:min(41%,480px)}
+}
+#v-onview .ow li a{color:var(--ink);text-decoration:none}
+#v-onview .ow li a:hover{text-decoration:underline}

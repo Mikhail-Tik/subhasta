@@ -4,8 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
-const source = ['data_onview.js','data_onview_museums.js'].map(f=>fs.readFileSync(path.join(__dirname,'../src',f),'utf8')).join('\n');
-const { ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION, OV_EVENTS, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt } = vm.runInNewContext(source + '\n;({ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION, OV_EVENTS, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt})');
+const source = ['data_onview.js','data_onview_museums.js','data_onview_walks.js','data_onview_foot.js'].map(f=>fs.readFileSync(path.join(__dirname,'../src',f),'utf8')).join('\n');
+const { ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION, OV_EVENTS, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt, OV_LENSES, OV_WALKS, OV_FOOT } = vm.runInNewContext(source + '\n;({ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION, OV_EVENTS, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt,OV_LENSES,OV_WALKS,OV_FOOT})');
 
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const isDay = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(Date.parse(s))
@@ -90,7 +90,7 @@ function validate(records, places=ON_VIEW_PLACES) {
 const museumHosts = new Set(('newestmuseum.ru my.tretyakov.ru tretyakovgallery.ru pushkinmuseum.art '+
   'collection.pushkinmuseum.art morozov.pushkinmuseum.art rusmuseum.ru rusmuseumvrm.ru '+
   'fondationlouisvuitton.fr presse.fondationlouisvuitton.fr erarta.com rusimp.su garagemca.org cdn.sanity.io').split(' '));
-const programmeHosts=new Set([...museumHosts,...('chelmusart.ru christies.com cosmoscow.com ekaterina-foundation.ru '+
+const programmeHosts=new Set([...museumHosts,...('jardindacclimatation.fr tate.org.uk tinguely.ch tnm.jp chelopera.ru chelmusart.ru christies.com cosmoscow.com ekaterina-foundation.ru '+
   'ges-2.org gisich.com hermitageday.ru kunstmuseumbasel.ch labiennale.org mamm.art manege.spb.ru metmuseum.org '+
   'nmwa.go.jp ovcharenko.art popoffart.com royalacademy.org.uk sovcom.ru ton-center.ru triumph.gallery visit-petersburg.ru').split(' ')]);
 function institutional(url,hosts=museumHosts,venue=false){
@@ -174,11 +174,35 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
     assert(Array.isArray(e.workIds)&&e.workIds.every(id=>catalogue.has(id))&&new Set(e.workIds).size===e.workIds.length,e.id+' invalid related work');
   }
 }
+function validateWalks(routes=OV_WALKS,lenses=OV_LENSES,foot=OV_FOOT){
+  const buildings=new Map(OV_VENUES.map(v=>[v.venueId,v.city]));
+  const ids=new Set();
+  const pair=p=>Array.isArray(p)&&p.length===2&&p.every(nonempty);
+  for(const {lensId,name,prompts} of lenses){
+    assert(/^[a-z][a-z0-9-]*$/.test(lensId)&&!ids.has(lensId)&&pair(name),'invalid lens');
+    ids.add(lensId);
+    assert(prompts.length===3&&prompts.every(pair)&&new Set(prompts.map(p=>p[0])).size===3,'three distinct tasks');
+  }
+  for(const [id,city] of buildings){
+    assert(foot[id]&&Object.keys(foot[id]).length,'no walk from '+id);
+    for(const [to,pair] of Object.entries(foot[id])){
+      assert(city===buildings.get(to)&&id!==to&&pair.length===2&&pair.every(n=>Number.isInteger(n)&&n>0)&&foot[to]?.[id],'invalid foot connection '+id+' '+to);
+    }
+  }
+  for(const r of routes){
+    assert(/^[a-z][a-z0-9-]*$/.test(r.routeId)&&!ids.has(r.routeId)&&pair(r.title),'invalid route');
+    ids.add(r.routeId);
+    assert(lenses.some(l=>l.lensId===r.lensId),'unknown lens');
+    assert(r.stops.length>=2&&r.stops.length<=4&&new Set(r.stops).size===r.stops.length,'two to four unique stops');
+    assert(r.stops.every((s,i)=>buildings.has(s)&&(!i||foot[r.stops[i-1]][s])),'missing walking leg');
+  }
+}
 if (require.main === module) {
+  validateWalks();
   validateMuseums(OV_COLLECTION, OV_EVENTS, OV_VENUES);
   validate(ON_VIEW);
   link(ON_VIEW_PILOT);
   console.log('ON VIEW · '+ON_VIEW.length+' lots, '+OV_COLLECTION.length+' collection records, '+OV_EVENTS.length+' events, '+OV_VENUES.length+' venues checked');
 }
-module.exports = {validateMuseums,validate,ovDimensions,ovStatusAt,ovVenueDay,
-  ...structuredClone({ON_VIEW,ON_VIEW_PILOT,ON_VIEW_PLACES,OV_VENUES,OV_COLLECTION,OV_EVENTS})};
+module.exports = {validateWalks,validateMuseums,validate,ovDimensions,ovStatusAt,ovVenueDay,
+  ...structuredClone({ON_VIEW,ON_VIEW_PILOT,ON_VIEW_PLACES,OV_VENUES,OV_COLLECTION,OV_EVENTS,OV_LENSES,OV_WALKS,OV_FOOT})};

@@ -94,7 +94,7 @@ async function audit(){
               const records=OV_EVENTS.filter(e=>OV_VENUES.find(v=>v.venueId===e.venueId).city===city);
               assert.equal(await find('#ov-agenda li').count(),records.length);
               assert.equal(await find('.ov-blurb').count(),2);
-              assert.equal(await find('#ov-agenda .ov-soon').count(),records.length);
+              assert.equal(await find('#ov-agenda .ov-walk-link').count(),records.length);
             }
             for(const [width,height] of sizes){
               await page.setViewportSize({width,height});

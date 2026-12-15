@@ -396,7 +396,7 @@ function ovRecord(el,w){
     </div>
     <div class="ov-foot"><time datetime="${w.checked}">${ovChecked(w)}</time>
       ${w.id==='hockney-pool'?`<a href="#school/onview">${t('Разбор в The School','The School workshop')} →</a>`:''}</div>
-    ${ovLinkedEvents(w)}${ovMethod(w)}
+    ${ovWorkWalk(w)}${ovLinkedEvents(w)}${ovMethod(w)}
   </article>`;
   ovScene=ovMakeGlobe($('.ov-map',el),[w]);
   ovEvents(el,w);
@@ -405,7 +405,8 @@ function renderOnView(){
   ovRefreshDays();
   ovScene?.destroy();ovScene=undefined;
   const el=$('#v-onview');
-  if(ovState.work?.collection)ovMuseumRecord(el,ovState.work);
+  if(ovTrip.plan)ovWalkView(el,ovTrip.plan);
+  else if(ovState.work?.collection)ovMuseumRecord(el,ovState.work);
   else if(ovState.work)ovRecord(el,ovState.work);
   else ovCatalogue(el);
 }

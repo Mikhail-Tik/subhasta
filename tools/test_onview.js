@@ -153,3 +153,17 @@ test('calendar dates advance at local midnight in each city',()=>{
   assert.equal(ovVenueDay('Paris',instant),'2026-12-14');
   assert.equal(ovVenueDay('Tokyo',instant),'2026-12-15');
 });
+
+const {validateWalks,OV_WALKS,OV_LENSES,OV_FOOT}=require('./check_onview');
+test('every venue can start a walk and every editorial walk has three tasks',()=>{
+  validateWalks();
+  assert.equal(OV_LENSES.length,4);
+  for(const stops of [[venues[0].venueId],[venues[0].venueId,venues[1].venueId],Array(3).fill(venues[0].venueId)]){
+    assert.throws(()=>validateWalks([{...OV_WALKS[0],stops}]));
+  }
+  assert.throws(()=>validateWalks([{...OV_WALKS[0],lensId:'missing'}]));
+  assert.throws(()=>validateWalks([], [{...OV_LENSES[0],prompts:[]}]));
+  const bad=structuredClone(OV_FOOT);
+  bad['msk-pushkin-museum']['msk-pushkin-gallery']=[-30,0];
+  assert.throws(()=>validateWalks([],OV_LENSES,bad));
+});

@@ -102,3 +102,29 @@ interface OnViewEvent {
 type OnViewPin = OnViewItem | OnViewEvent | {origin:string, destination:string}
 declare function setHash(hash:string,push?:boolean):boolean
 declare function scrollToEl(el:HTMLElement):void
+
+interface OnViewLens {
+  lensId:string
+  name:OnViewText
+  prompts:[OnViewText,OnViewText,OnViewText]
+}
+interface OnViewRoute {
+  routeId:string
+  lensId:string
+  stops:string[]
+  title:OnViewText
+}
+interface OnViewPlan {
+  lensId:string
+  stops:string[]
+  capacity:number
+  when:string
+  subject:string
+}
+interface OnViewBridge {
+  routeId:string
+  lensId:string
+  venueId:string
+  lat:number
+  lon:number
+}

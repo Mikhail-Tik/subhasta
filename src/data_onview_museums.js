@@ -451,6 +451,96 @@ const OV_VENUES=[
     "lat": 55.755807,
     "lon": 37.665661,
     "url": "https://popoffart.com/contacts"
+  },
+  {
+    "venueId": "paris-jardin-acclimatation",
+    "city": "Paris",
+    "name": [
+      "Сад Акклиматасьон",
+      "Jardin d’Acclimatation"
+    ],
+    "address": [
+      "Карфур-де-Саблон, Булонский лес",
+      "Carrefour des Sablons, Bois de Boulogne"
+    ],
+    "lat": 48.87775,
+    "lon": 2.26912,
+    "url": "https://www.jardindacclimatation.fr/"
+  },
+  {
+    "venueId": "london-tate-modern",
+    "city": "London",
+    "name": [
+      "Тейт Модерн",
+      "Tate Modern"
+    ],
+    "address": [
+      "Набережная Бэнксайд",
+      "Bankside, London SE1 9TG"
+    ],
+    "lat": 51.50765,
+    "lon": -0.09935,
+    "url": "https://www.tate.org.uk/visit/tate-modern"
+  },
+  {
+    "venueId": "basel-tinguely",
+    "city": "Basel",
+    "name": [
+      "Музей Тенгели",
+      "Museum Tinguely"
+    ],
+    "address": [
+      "Пауль-Захер-Анлаге, 1",
+      "Paul Sacher-Anlage 1"
+    ],
+    "lat": 47.55887,
+    "lon": 7.61246,
+    "url": "https://www.tinguely.ch/en.html"
+  },
+  {
+    "venueId": "venice-arsenale",
+    "city": "Venice",
+    "name": [
+      "Арсенал, вход на Биеннале",
+      "Arsenale, Biennale entrance"
+    ],
+    "address": [
+      "Кастелло, Кампо-делла-Тана, 2169/F",
+      "Campo della Tana 2169/F, Castello"
+    ],
+    "lat": 45.43276,
+    "lon": 12.34963,
+    "url": "https://www.labiennale.org/en/venues/arsenale"
+  },
+  {
+    "venueId": "tokyo-national-museum",
+    "city": "Tokyo",
+    "name": [
+      "Токийский национальный музей",
+      "Tokyo National Museum"
+    ],
+    "address": [
+      "Тайто, парк Уэно, 13-9",
+      "13-9 Ueno Park, Taito-ku"
+    ],
+    "lat": 35.71754,
+    "lon": 139.77645,
+    "url": "https://www.tnm.jp/?lang=en"
+  },
+  {
+    "venueId": "chelyabinsk-opera",
+    "city": "Chelyabinsk",
+    "name": [
+      "Театр оперы и балета им. М. И. Глинки",
+      "Glinka Opera and Ballet Theatre"
+    ],
+    "address": [
+      "Площадь Искусств, 1",
+      "1 Arts Square"
+    ],
+    "lat": 55.16742,
+    "lon": 61.4017,
+    "url": "https://www.chelopera.ru/"
   }
 ];
 /** @type {OnViewMuseum[]} */
