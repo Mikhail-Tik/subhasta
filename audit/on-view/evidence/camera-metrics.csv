@@ -1,0 +1,51 @@
+stage,step,mode,center,zoom,pressed,target,marker,address,drawUpdates,msToLastDraw
+before,manual,globe,"19.62,55.76",2.23,Moscow,msk-pushkin-museum,,"ул. Волхонка, 12",3,187
+before,address,globe,"37.62,55.76",1.32,Moscow,msk-pushkin-gallery,,"ул. Волхонка, 14",34,687
+before,plan,map,"37.62,55.76",1.32,Moscow,msk-pushkin-gallery,msk-pushkin-gallery,"ул. Волхонка, 14",0,
+before,return,globe,"37.62,55.76",1.32,Moscow,msk-pushkin-gallery,,"ул. Волхонка, 14",1,55
+before,home,globe,"37.62,55.76",1.32,Moscow,msk-pushkin-gallery,,"ул. Волхонка, 14",0,
+before,petersburg,globe,"30.32,59.94",1.32,Saint Petersburg,spb-hermitage-general-staff,,"Дворцовая площадь, 6–8",28,693
+before,tokyo,globe,"139.75,35.69",1.32,Tokyo,tokyo-nmwa,,"Тайто, парк Уэно, 7-7",25,692
+before,newyork,globe,"-74.00,40.72",1.32,New York,new-york-christies,,"Рокфеллер-плаза, 20",28,723
+before,datelineSnap,globe,"139.75,35.69",1.32,New York|Tokyo,tokyo-nmwa,,"Тайто, парк Уэно, 7-7",1,60
+before,instant,globe,"37.62,55.76",1.32,Moscow,msk-triumph,,"ул. Ильинка, 3/8, стр. 5",1,60
+before,reducedZoom,globe,"19.62,55.76",2.23,Moscow,msk-triumph,,"ул. Ильинка, 3/8, стр. 5",3,116
+before,plan2,map,"19.62,55.76",2.23,Moscow,msk-triumph,msk-triumph,"ул. Ильинка, 3/8, стр. 5",0,
+before,newMarker,map,"19.62,55.76",2.23,Moscow,msk-bolshoi-historic,msk-bolshoi-historic,"Театральная площадь, 1",0,
+before,restore,globe,"37.62,55.76",1.32,Moscow,msk-bolshoi-historic,,"Театральная площадь, 1",1,41
+before,newLens,globe,"37.62,55.76",1.32,Moscow,msk-bolshoi-historic,,"Театральная площадь, 1",1,16
+before,reset,globe,"37.62,55.76",1.32,Moscow,msk-bolshoi-historic,,"Театральная площадь, 1",0,
+before,handRotate,globe,"46.43,60.53",1.32,Moscow,msk-bolshoi-historic,,"Театральная площадь, 1",5,505
+before,dragAddress,globe,"37.62,55.76",1.32,Moscow,msk-mhat-chekhov,,"Камергерский переулок, 3",1,74
+before,resetDrag,globe,"37.62,55.76",1.32,Moscow,msk-mhat-chekhov,,"Камергерский переулок, 3",0,
+before,plan3,map,"37.62,55.76",1.32,Moscow,msk-mhat-chekhov,msk-mhat-chekhov,"Камергерский переулок, 3",0,
+before,newCityInMap,map,"37.62,55.76",1.32,Moscow,spb-hermitage-general-staff,spb-hermitage-general-staff,"Дворцовая площадь, 6–8",0,
+before,openOnOtherCity,globe,"30.32,59.94",1.32,Saint Petersburg,spb-hermitage-general-staff,,"Дворцовая площадь, 6–8",1,59
+before,cancel,globe,"37.62,55.76",1.32,Moscow,msk-triumph,,"ул. Ильинка, 3/8, стр. 5",44,1264
+before,toggleReduce,globe,"-74.00,40.72",1.32,New York,new-york-christies,,"Рокфеллер-плаза, 20",5,792
+before,crop,map,"37.62,55.76",1.32,Moscow,msk-triumph,msk-triumph,"ул. Ильинка, 3/8, стр. 5",1,65
+after,manual,globe,"19.62,55.76",2.23,Moscow,msk-pushkin-museum,,"ул. Волхонка, 12",3,317
+after,address,globe,"19.62,55.76",2.23,Moscow,msk-pushkin-gallery,,"ул. Волхонка, 14",0,
+after,plan,map,"19.62,55.76",2.23,Moscow,msk-pushkin-gallery,msk-pushkin-gallery,"ул. Волхонка, 14",0,
+after,return,globe,"19.62,55.76",2.23,Moscow,msk-pushkin-gallery,,"ул. Волхонка, 14",1,36
+after,home,globe,"37.62,55.76",1.32,Moscow,msk-pushkin-gallery,,"ул. Волхонка, 14",10,1041
+after,petersburg,globe,"30.32,59.94",1.32,Saint Petersburg,spb-hermitage-general-staff,,"Дворцовая площадь, 6–8",19,697
+after,tokyo,globe,"139.75,35.69",1.32,Tokyo,tokyo-nmwa,,"Тайто, парк Уэно, 7-7",13,817
+after,newyork,globe,"-74.00,40.72",1.32,New York,new-york-christies,,"Рокфеллер-плаза, 20",24,712
+after,datelineSnap,globe,"139.75,35.69",1.32,Tokyo,tokyo-nmwa,,"Тайто, парк Уэно, 7-7",1,71
+after,instant,globe,"37.62,55.76",1.32,Moscow,msk-triumph,,"ул. Ильинка, 3/8, стр. 5",1,66
+after,reducedZoom,globe,"19.62,55.76",2.23,Moscow,msk-triumph,,"ул. Ильинка, 3/8, стр. 5",3,180
+after,plan2,map,"19.62,55.76",2.23,Moscow,msk-triumph,msk-triumph,"ул. Ильинка, 3/8, стр. 5",0,
+after,newMarker,map,"19.62,55.76",2.23,Moscow,msk-bolshoi-historic,msk-bolshoi-historic,"Театральная площадь, 1",0,
+after,restore,globe,"19.62,55.76",2.23,Moscow,msk-bolshoi-historic,,"Театральная площадь, 1",1,23
+after,newLens,globe,"19.62,55.76",2.23,Moscow,msk-bolshoi-historic,,"Театральная площадь, 1",1,34
+after,reset,globe,"37.62,55.76",1.32,Moscow,msk-bolshoi-historic,,"Театральная площадь, 1",1,63
+after,handRotate,globe,"46.43,60.53",1.32,Moscow,msk-bolshoi-historic,,"Театральная площадь, 1",5,350
+after,dragAddress,globe,"46.43,60.53",1.32,Moscow,msk-mhat-chekhov,,"Камергерский переулок, 3",0,
+after,resetDrag,globe,"37.62,55.76",1.32,Moscow,msk-mhat-chekhov,,"Камергерский переулок, 3",1,76
+after,plan3,map,"37.62,55.76",1.32,Moscow,msk-mhat-chekhov,msk-mhat-chekhov,"Камергерский переулок, 3",0,
+after,newCityInMap,map,"37.62,55.76",1.32,Moscow,spb-hermitage-general-staff,spb-hermitage-general-staff,"Дворцовая площадь, 6–8",0,
+after,openOnOtherCity,globe,"30.32,59.94",1.32,Saint Petersburg,spb-hermitage-general-staff,,"Дворцовая площадь, 6–8",1,62
+after,cancel,globe,"37.62,55.76",1.32,Moscow,msk-triumph,,"ул. Ильинка, 3/8, стр. 5",16,1502
+after,toggleReduce,globe,"-74.00,40.72",1.32,New York,new-york-christies,,"Рокфеллер-плаза, 20",8,243
+after,crop,map,"37.62,55.76",1.32,Moscow,msk-triumph,msk-triumph,"ул. Ильинка, 3/8, стр. 5",1,61

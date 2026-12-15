@@ -47,6 +47,31 @@ async function audit(){
     const bridge=await get('#ol-place article').evaluate(e=>({...e.dataset}));
     assert.equal(bridge.venueId,'msk-pushkin-gallery');assert.equal(bridge.lensId,'art');assert(bridge.routeId&&Number(bridge.lat)>55);
     assert.equal(await get('.ol-links button:disabled').count(),2);
+    // The globe follows the city. Nearby addresses and the diagram retain
+    // the user's framing, even when motion is reduced.
+    {
+      const globe=get('.ol .ov-map canvas');
+      const view=()=>globe.evaluate(c=>[c.dataset.center,c.dataset.zoom]);
+      const home=await view();
+      await click('.ol [data-ov-move="+"]');await globe.press('ArrowLeft');
+      const manual=await view();
+      assert.notEqual(manual[0],home[0]);assert.notEqual(manual[1],home[1]);
+      await click('[data-ol-step="1"]');
+      const venue=await get('#ol-place article').getAttribute('data-venue-id');
+      assert.notEqual(venue,bridge.venueId);assert.deepEqual(await view(),manual);
+      await click('[data-ol-layer=map]');
+      assert.equal(await get('#ol-map .picked[aria-pressed=true]').getAttribute('data-ov-marker'),venue);
+      await click('[data-ol-step="-1"]');
+      assert.equal(await get('#ol-map .picked[aria-pressed=true]').getAttribute('data-ov-marker'),bridge.venueId);
+      await click('[data-ol-layer=globe]');
+      await p.waitForFunction(()=>document.querySelector('.ol .ov-map canvas').width>100);
+      assert.deepEqual(await view(),manual);
+      if(shots){
+        fs.mkdirSync(shots,{recursive:true});
+        await get('.ol .ov-map').screenshot({path:shots+'/camera-return.jpg',quality:92});
+      }
+      await globe.press('Home');assert.deepEqual(await view(),home);
+    }
     const pointer=()=>get('#ol-pointer').getAttribute('transform');
     const initial=await pointer();
     await get('#ol-heading').fill('96');
@@ -350,6 +375,13 @@ async function audit(){
     await p.waitForSelector('#ol-all');
     await click('#ol-all');
     assert.equal(await p.evaluate(()=>document.activeElement.dataset.olLens),'history');
+    // A marker hidden on the far side must not keep an old pressed state.
+    await click('[data-ol-layer=globe]');
+    for(const city of ['New York','Tokyo']){
+      await get('#ol-city').selectOption(city);
+      await p.waitForFunction(name=>document.querySelector('.ol .ov-map .ov-city-pin[aria-pressed=true]:not([hidden])')?.dataset.ovCity===name,city);
+      assert.equal(await get('.ol .ov-map .ov-city-pin[aria-pressed=true]').count(),1);
+    }
     await p.goto(url+'plan/accademia-bridge');
     await click('.ol-enter');await click('[data-ol-next]');
     const section='#ol-tip .ol-quiz:not(.ol-listing)';

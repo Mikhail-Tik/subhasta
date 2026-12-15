@@ -245,6 +245,7 @@ function ovMakeGlobe(host,works,onCity){
     }
     for(const pin of pins)if(!visible.has(pin)&&!pin.el.hidden){
       pin.el.hidden=true;pin.el.classList.remove('chosen','active');
+      if(onCity)pin.el.setAttribute('aria-pressed','false');
     }
     // Measure after all the text and position updates, never between writes.
     for(const {pin,side,tx,ty} of leaders){
@@ -288,11 +289,11 @@ function ovMakeGlobe(host,works,onCity){
     const [a,b]=ovTarget(work,city),x=lon,y=lat,dx=ovWrap(a-x),dy=b-y,t0=performance.now(),z=zoom;
     const targetZoom=city?1.32:1;
     const bounds=host.getBoundingClientRect();
-    const instant=reduce.matches||!started||bounds.bottom<=0||bounds.top>=innerHeight||
+    const instant=!started||bounds.bottom<=0||bounds.top>=innerHeight||
       (Math.abs(dx)+Math.abs(dy)+Math.abs(targetZoom-z)<.001);
     /** @param {number} t */
     function tick(t){
-      const u=instant?1:ovLimit((t-t0)/640,0,1),p=u*u*(3-2*u);
+      const u=instant||reduce.matches?1:ovLimit((t-t0)/640,0,1),p=u*u*(3-2*u);
       lon=ovWrap(x+dx*p);lat=y+dy*p;zoom=z+(targetZoom-z)*p;
       fly=u<1;draw();
       if(fly)raf=requestAnimationFrame(tick);
@@ -353,6 +354,13 @@ function ovMakeGlobe(host,works,onCity){
     },
     /** @param {OnViewPin|undefined} next @param {string} [focus] @param {string} [selected] */
     set(next,focus='',selected=''){work=next;city=focus;selectedCity=selected;centre();},
+    /** City Lens changes venues and filters without restarting a flight or
+     * discarding a manual camera adjustment within the same city.
+     * @param {string} name */
+    showCity(name){
+      if(city===name){draw();return;}
+      work=undefined;city=selectedCity=name;centre();
+    },
     destroy(){
       if(!alive)return;
       alive=false;observer.disconnect();stop();

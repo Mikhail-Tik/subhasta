@@ -415,7 +415,7 @@ function ovFieldView(el){
     const map=$('#ol-map',el);
     $('.ol-left .ov-map',el).hidden=s.local;map.hidden=!s.local;
     pressed($('[data-ol-layer=globe]',el),!s.local);pressed($('[data-ol-layer=map]',el),s.local);
-    if(!s.local){ovScene?.set(undefined,s.city,s.city);return;}
+    if(!s.local){ovScene?.showCity(s.city);return;}
     const focused=map.contains(document.activeElement)?document.activeElement?.getAttribute('data-ov-marker'):'';
     const ids=local.map(v=>v.venueId);
     map.innerHTML=`<div class="ow-row"><span>${esc(ovCity(s.city))}</span><span>${t('Схема','Diagram')} · ${ids.length}</span></div>${ovInset(ids,s.target,new Set(ids),!!s.route)||
