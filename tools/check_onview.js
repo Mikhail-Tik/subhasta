@@ -76,6 +76,7 @@ function validate(records, places=ON_VIEW_PLACES) {
     assert(![...saleHosts.values()].includes(organiser),id+' use an institutional source for the display');
     assert(organiser !== house && !organiser.endsWith('.'+house), id+' independent organiser required');
     if (show.extraUrl !== undefined) link(show.extraUrl);
+    assert(!('galleryAsOf' in show),id+' dated gallery snapshots require a museum record');
     if (show.permanent === true) {
       assert(show.from === undefined && show.to === undefined, id+' permanent display with dates');
     } else {
@@ -89,9 +90,9 @@ function validate(records, places=ON_VIEW_PLACES) {
 // The Met publishes its digitised exhibition catalogues on this Sanity project.
 const museumHosts = new Set(('newestmuseum.ru my.tretyakov.ru tretyakovgallery.ru pushkinmuseum.art '+
   'collection.pushkinmuseum.art morozov.pushkinmuseum.art rusmuseum.ru rusmuseumvrm.ru '+
-  'fondationlouisvuitton.fr presse.fondationlouisvuitton.fr erarta.com rusimp.su garagemca.org ges-2.org cdn.sanity.io').split(' '));
+  'fondationlouisvuitton.fr presse.fondationlouisvuitton.fr erarta.com rusimp.su garagemca.org ges-2.org metmuseum.org isaw.nyu.edu moma.org cdn.sanity.io').split(' '));
 const programmeHosts=new Set([...museumHosts,...('jardindacclimatation.fr tate.org.uk tinguely.ch tnm.jp chelopera.ru chelmusart.ru christies.com cosmoscow.com ekaterina-foundation.ru '+
-  'annanova-gallery.ru brodsky.online spbcult.ru bdt.spb.ru benois.theatre.ru bulgakovmuseum.ru centrezotov.ru dom.radio dombulgakova.ru electrotheatre.ru fomenki.ru '+
+  'data.cityofnewyork.us annanova-gallery.ru brodsky.online spbcult.ru bdt.spb.ru benois.theatre.ru bulgakovmuseum.ru centrezotov.ru dom.radio dombulgakova.ru electrotheatre.ru fomenki.ru '+
   'meloman.ru mikhailovsky.ru muar.ru musicaeterna.org mxat.ru mythgallery.art newhollandsp.ru pro-peredelkino.org '+
   'scriabinmuseum.ru sevcableport.ru theatremuseum.ru theatreofnations.ru voznesenskycenter.ru zaryadyehall.ru '+
   'ges-2.org gisich.com hermitageday.ru kunstmuseumbasel.ch labiennale.org mamm.art manege.spb.ru metmuseum.org '+
@@ -155,7 +156,10 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
     assert(buildings.has(x.venueId)&&buildings.get(x.venueId).city===x.city,id+' display venue');
     institutional(x.url);
     if(x.extraUrl!==undefined)link(x.extraUrl);
-    if(x.permanent===true)assert(x.from===undefined&&x.to===undefined,id+' permanent display with dates');
+    if('galleryAsOf' in x){
+      assert(isDay(x.galleryAsOf)&&x.galleryAsOf===w.checked&&!('permanent' in x)&&!('from' in x)&&!('to' in x)
+        &&x.venueId===m.venueId&&x.url===m.url&&nonempty(x.titleRu),id+' invalid dated gallery listing');
+    }else if(x.permanent===true)assert(x.from===undefined&&x.to===undefined,id+' permanent display with dates');
     else{
       assert(!x.permanent,id+' permanent flag');
       dates(x,id);

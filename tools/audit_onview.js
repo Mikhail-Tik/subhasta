@@ -195,6 +195,8 @@ async function run() {
     await page.selectOption('#ov-house','Christie’s');
     assert(await find('[data-ov-work="hockney-pool"]').isVisible());
     await reset();
+    await pill('images');
+    assert.deepEqual(await listed(),ON_VIEW.filter(w=>w.image).map(w=>w.id));
     await pill('missing');
     assert.equal(await find('.ov-row').count(),ON_VIEW.filter(w=>!w.show).length);
     await page.fill('#ov-q','no results expected');

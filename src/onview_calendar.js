@@ -59,10 +59,10 @@ function ovEventLabel(event){
   return `<span class="ov-badge ${status}">${label}</span>`;
 }
 /** @param {OnViewVenue} v */
-function ovAddress(v,subject=''){
+function ovAddress(v,subject='',walk=true){
   const t=ovText;
   return `<span class="ov-address" data-ov-venue="${v.venueId}">${esc(t(...v.address))}
-    <a class="ov-walk-link" href="#onview/plan/${v.venueId}${subject?'~'+subject:''}">${t('Начать прогулку здесь','Start a walk here')} →</a></span>`;
+    ${walk?`<a class="ov-walk-link" href="#onview/plan/${v.venueId}${subject?'~'+subject:''}">${t('Начать прогулку здесь','Start a walk here')} →</a>`:''}</span>`;
 }
 /** @param {string} [path] */
 function ovOpen(path=''){
@@ -330,7 +330,7 @@ function ovMuseumRecord(el,w){
     'The record has gaps. A museum address alone does not establish the work’s whereabouts today.');
   const museum=esc(ovVenueName(v)),city=esc(ovCity(v.city));
   const exhibition=x?.venueId?ovVenue(x.venueId):undefined;
-  const address=exhibition?ovAddress(exhibition):'';
+  const address=exhibition?ovAddress(exhibition,'',false):'';
   const link=ovState.calendar?'events':ovState.russia?'russia':'';
   const back=link?'#onview/'+link:'#onview';
   el.innerHTML=`<article id="ov-record">
@@ -351,7 +351,7 @@ function ovMuseumRecord(el,w){
       </div><p class="ov-evidence" role="status"></p></section>
     <div class="ov-docs">
       <section><h2 class="ov-caption">${t('Собрание и провенанс','Collection and provenance')}</h2>
-        <h3>${museum}, ${city}</h3>${ovAddress(v)}<p>${esc(t(...m.provenance))}</p>
+        <h3>${museum}, ${city}</h3>${ovAddress(v,'',false)}<p>${esc(t(...m.provenance))}</p>
         ${sale?`<small>${t('Архивные торги','Historical sale')} · ${esc(t(...sale.label))} · ${t('Лот ','Lot ')}${sale.lot} · ${ovDate(sale.date)}. ${t('Сведения о комиссии отсутствуют.','Buyer’s premium undocumented.')}</small>`:''}
         <div>${ovSource(m.url,t('Музейный каталог','Museum record'))}
           ${ovSource(v.url,t('Площадка и адрес','Venue and address'))}
@@ -360,7 +360,7 @@ function ovMuseumRecord(el,w){
       </section>
       <section><h2 class="ov-caption">${t('Публичный показ','Public display')}</h2>
         ${x?`<h3>${esc(ovShowName(x))}</h3><p>${esc(ovHall(x))}, ${esc(ovCity(x.city))}</p>${address}
-          <p class="ov-range">${ovDates(x)}</p><small>${ovCaution(w)?esc(t(...w.note)):x.permanent?t('Музей может временно снять работу с экспозиции. Проверьте зал перед визитом.','Works can be temporarily removed. Check the gallery before visiting.'):ovLabel(ovStatus(w))}</small>
+          <p class="ov-range">${ovDates(x)}</p><small>${ovCaution(w)?esc(t(...w.note)):x.galleryAsOf?t('Зал указан только на дату проверки. Уточните, где работа сегодня.','Gallery recorded only on the date checked. Verify the current display.'):x.permanent?t('Музей может временно снять работу с экспозиции. Проверьте зал перед визитом.','Works can be temporarily removed. Check the gallery before visiting.'):ovLabel(ovStatus(w))}</small>
           <div>${ovSource(x.url,t('Сведения о показе','Display record'))}${x.extraUrl?ovSource(x.extraUrl,t('Материалы показа','Supporting documents')):''}</div>`:
           `<h3>${ovLabel('missing')}</h3><p>${t('Музей включил работу в каталог. Отдельного подтверждения показа в зале у нас пока нет.','The museum catalogues this work. We have yet to verify a gallery display.')}</p>`}
       </section>

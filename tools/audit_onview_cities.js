@@ -31,7 +31,8 @@ async function audit(){
     await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
     const instant=new Date();
     const now=e=>ovStatusAt(e,ovVenueDay(OV_VENUES.find(v=>v.venueId===e.venueId).city,instant))==='current';
-    assert.equal(await find('.ov-row').count(),OV_COLLECTION.length);
+    const domestic=OV_COLLECTION.filter(w=>['Moscow','Saint Petersburg'].includes(OV_VENUES.find(v=>v.venueId===w.collection.venueId).city)||['Moscow','Saint Petersburg'].includes(w.show?.city));
+    assert.equal(await find('.ov-row').count(),domestic.length);
     if(shots)fs.mkdirSync(shots,{recursive:true});
     let samples=0;
     const settle=async()=>{

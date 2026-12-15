@@ -30,6 +30,7 @@ function ovDate(iso,omitYear=false){
 }
 /** @param {OnViewShow} show */
 function ovDates(show){
+  if(show.galleryAsOf!==undefined)return ovText("В зале на ","In the gallery on ")+ovDate(show.galleryAsOf);
   if(show.permanent)return ovText('Без даты закрытия','No closing date announced');
   return ovDate(show.from,show.from.slice(0,4)===show.to.slice(0,4))+' — '+ovDate(show.to);
 }
@@ -43,6 +44,7 @@ function ovPrice(s){
 const ovLabels={
   all:['Все','All'],current:['Показ идёт','On view'],upcoming:['Предстоит показ','Upcoming'],
   permanent:['Постоянная экспозиция','Permanent display'],ended:['Показ завершён','Exhibition ended'],
+  snapshot:['Зал на дату сверки','Gallery at last check'],
   missing:['Подтверждённый показ не найден','No confirmed display found']
 };
 /** @param {string} key */
@@ -74,7 +76,7 @@ function ovMethod(w){
     `Check lot ${w.sale.lot}, the date and the price in the ${w.sale.house} results. The price includes the buyer’s premium.`):
     t('Для музейной вещи сверьте фонд и инвентарный номер. Для лота найдите дату торгов, номер лота и цену с комиссией покупателя в результатах аукционного дома.',
       'For a museum object check the collection and accession number. For a lot find the date, lot number and price including the buyer’s premium in the auction house’s results.');
-  const display=w?.collection&&!w.show?t('Каталожная запись подтверждает принадлежность собранию. Для визита нужен список экспонатов или указание зала.', 'A collection record establishes the holding. Look for a gallery listing or a checklist before planning a visit.'):w?.show?.permanent?t(`${ovHall(w.show)} указывает эту работу в постоянной экспозиции. Перед визитом проверьте доступность зала.`,`${w.show.venue} lists this work on permanent display. Check the gallery before visiting.`):w?.show?t(`${ovHall(w.show)} называет эту работу в материалах экспозиции. Даты относятся к выставке в целом.`,
+  const display=w?.collection&&!w.show?t('Каталожная запись подтверждает принадлежность собранию. Для визита нужен список экспонатов или указание зала.', 'A collection record establishes the holding. Look for a gallery listing or a checklist before planning a visit.'):w?.show?.galleryAsOf?t('Музей указал зал на дату проверки. Начало и конец показа не опубликованы. Перед визитом проверьте карточку ещё раз.','The museum listed a gallery on the day of the check. No start or closing date is given. Recheck the record before visiting.'):w?.show?.permanent?t(`${ovHall(w.show)} указывает эту работу в постоянной экспозиции. Перед визитом проверьте доступность зала.`,`${w.show.venue} lists this work on permanent display. Check the gallery before visiting.`):w?.show?t(`${ovHall(w.show)} называет эту работу в материалах экспозиции. Даты относятся к выставке в целом.`,
     `${w.show.venue} identifies the work in its exhibition records. The dates refer to the exhibition as a whole.`):
     t('Ищем конкретную работу в каталоге, пресс-релизе или списке экспонатов организатора после торгов. Фамилии на афише недостаточно.',
       'Look for this work in the organiser’s catalogue, press release or checklist after the sale. A surname on a poster is insufficient.');
@@ -193,7 +195,7 @@ function ovCredit(w,large=false){
 function ovRow(w){
   const x=w.show;
   const sale=w.collection?`${esc(ovVenueName(ovVenue(w.collection.venueId)))}<small>${esc(ovCity(ovOrigin(w)))} · ${esc(w.collection.inventory||ovSize(w))}</small>`:`${esc(w.sale.house)} · ${esc(ovLot(w.sale))}<small>${esc(ovCity(w.sale.city))} · ${w.sale.date.slice(0,4)}${w.pilot?ovText(' · Пилот',' · Pilot'):''}</small>`;
-  const status=`${ovBadge(w)}<small>${x?esc(ovCity(x.city))+' · '+esc(x.permanent?ovHall(x):x.from.slice(0,4)):ovChecked(w)}</small>`;
+  const status=`${ovBadge(w)}<small>${x?esc(ovCity(x.city))+' · '+esc(x.permanent?ovHall(x):x.galleryAsOf!==undefined?ovShowName(x):x.from.slice(0,4)):ovChecked(w)}</small>`;
   return `<li id="ov-${w.id}"><a class="ov-row" data-ov-work="${w.id}" href="#onview/${w.id}">
     ${ovState.catalogue?'':ovFrame(w)}
     <span class="ov-work"><span class="ov-caption">${esc(ovArtist(w))}${w.pilot&&!ovState.catalogue?ovText(' · Пилот',' · Pilot'):''}</span><i>${esc(ovTitle(w))}</i> <small>${esc(ovYear(w))}</small></span>
@@ -209,7 +211,8 @@ function ovFilters(){
   const houses=[...new Set(ON_VIEW.map(w=>w.sale.house))];
   const pills=[['all',t('Все работы','All works')],['current',t('Можно увидеть сейчас','On view now')],
     ['permanent',ovLabel('permanent')],['ended',ovLabel('ended')],['missing',t('Показ не найден','No display found')],
-    ['pilot',t('Пилот Christie’s 2024','Christie’s 2024 pilot')]];
+    ['images',t('С изображением','With images')],['pilot',t('Пилот Christie’s 2024','Christie’s 2024 pilot')]];
+  if(ovAll.some(w=>ovStatus(w)==='snapshot'))pills.splice(3,0,['snapshot',ovLabel('snapshot')]);
   if(ovAll.some(w=>ovStatus(w)==='upcoming'))pills.splice(3,0,['upcoming',ovLabel('upcoming')]);
   return `<form class="ov-filters" role="search">
     <div class="ov-pills">${pills.map(([key,title])=>`<button type="button" data-ov-filter="${key}">${title}</button>`).join('')}</div>
@@ -222,15 +225,24 @@ function ovFilters(){
     </div>
   </form>`;
 }
+/** @type {WeakMap<OnViewItem,string>} */
+const ovTerms=new WeakMap();
+/** @param {OnViewItem} w */
+function ovIndex(w){
+  const cached=ovTerms.get(w);
+  if(cached)return cached;
+  const text=norm([w.artist,w.artistRu,w.title,w.titleRu,w.year,...w.medium,w.sale?.lot,w.collection?.historicSale?.lot,w.show?.venue,w.show?.title,w.show?.titleRu,
+      w.collection?.inventory,...(w.collection?[...ovVenue(w.collection.venueId).name,...w.collection.provenance]:[])].join(' '));
+  ovTerms.set(w,text);return text;
+}
 /** @param {boolean} [fromMap] */
 function ovResults(fromMap=false){
   ovRefreshDays();
   const {q,status,city,house,pilot,russia,venue}=ovState;
   const query=norm(q.trim());
-  const matches=ovAll.filter(w=>(!russia||w.collection||ovRussia.includes(ovDestination(w)))&&(!pilot||w.pilot)&&(!house||house===w.sale?.house)
-    &&(status==='current'?ovAvailable(w):status==='all'||status===ovStatus(w))
-    &&(!query||norm([w.artist,w.artistRu,w.title,w.titleRu,w.sale?.lot,w.collection?.historicSale?.lot,w.show?.venue,w.show?.title,w.show?.titleRu,
-      w.collection?.inventory,...(w.collection?[...ovVenue(w.collection.venueId).name,...w.collection.provenance]:[])].join(' ')).includes(query)));
+  const matches=ovAll.filter(w=>(!russia||ovRussia.includes(ovOrigin(w))||ovRussia.includes(ovDestination(w)))&&(!pilot||w.pilot)&&(!house||house===w.sale?.house)
+    &&(status==='images'?!!w.image:status==='current'?ovAvailable(w):status==='all'||status===ovStatus(w))
+    &&(!query||ovIndex(w).includes(query)));
   const local=city?matches.filter(w=>city===w.show?.city||(status!=='current'&&(city===ovOrigin(w)||city===ovRouteStart(w)))):matches;
   ovBuildings(city,local,venue,id=>{ovState.venue=id;ovResults(true);});
   ovVisible=venue?local.filter(w=>ovBuilding(w,city)===venue):local;

@@ -2858,6 +2858,7 @@ const ON_VIEW=[
 function ovStatusAt(show,day){
   if(!show)return 'missing';
   if(show.permanent)return 'permanent';
+  if(show.galleryAsOf!==undefined)return show.galleryAsOf===day?'current':'snapshot';
   if(day<show.from)return 'upcoming';
   return day>show.to?'ended':'current';
 }

@@ -170,3 +170,14 @@ test('every venue can start a walk and every editorial walk has three tasks',()=
   bad['msk-pushkin-museum']['msk-pushkin-gallery']=[-30,0];
   assert.throws(()=>validateWalks([],OV_LENSES,bad));
 });
+
+test('a gallery observed on a single date cannot become a perpetual recommendation',()=>{
+  const snap=works.find(w=>w.show?.galleryAsOf);
+  assert(snap);
+  assert.equal(ovStatusAt(snap.show,snap.checked),'current');
+  assert.equal(ovStatusAt(snap.show,'2030-01-01'),'snapshot');
+  for(const patch of [{permanent:true},{from:snap.checked},{galleryAsOf:'2029-04-20'},{url:'https://www.metmuseum.org/hubs/open-access'}]){
+    rejectMutation(d=>Object.assign(d.works.find(w=>w.id===snap.id).show,patch));
+  }
+  assert(works.length+ON_VIEW.length>=360);
+});

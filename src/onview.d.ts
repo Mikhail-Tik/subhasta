@@ -13,8 +13,9 @@ interface OnViewSale extends OnViewSource {
   currency: 'USD' | 'GBP' | 'HKD' | 'EUR'
 }
 type OnViewShow = OnViewSource & {title: string, venue: string, venueId?: string, titleRu?:string, venueRu?:string} & (
-  {from: string, to: string, permanent?: false} |
-  {permanent: true, from?: never, to?: never}
+  {from: string, to: string, permanent?: false, galleryAsOf?:never} |
+  {galleryAsOf:string, from?:never, to?:never, permanent?:never} |
+  {permanent: true, galleryAsOf?:never, from?: never, to?: never}
 )
 type OnViewPoint = [longitude:number, latitude:number]
 interface OnViewImage {
