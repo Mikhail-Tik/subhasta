@@ -514,3 +514,19 @@ test('a single listing question cannot borrow evidence or score from another sto
     assert.throws(()=>check([{...q[0],...patch}]));
   }
 });
+
+test('the Serovs of 1903 have the same dimensions and different museum identities',()=>{
+  const [a,b]=['ru-serov-yusupov-father','ru-serov-sumarokov-son'].map(id=>works.find(w=>w.id===id));
+  assert.equal(a.year,b.year);assert.equal(a.size,b.size);
+  assert.deepEqual([a.collection.inventory,b.collection.inventory],['Ж-4303','Ж-4304']);
+  assert.notEqual(a.collection.url,b.collection.url);
+  assert.notDeepEqual(a.collection.provenance,b.collection.provenance);
+  assert.equal(a.show,null);assert.equal(b.show,null);
+  const exhibition=events.find(e=>e.id==='rm-petrov-vodkin-2018');
+  for(const id of ['ru-petrov-vodkin-dream','ru-petrov-vodkin-noon']){
+    const record=works.find(w=>w.id===id);
+    assert(exhibition.workIds.includes(id));
+    assert.equal(record.show.url,exhibition.url);
+    assert(record.show.extraUrl.includes('/vtours/petrov-vodkin/items/'));
+  }
+});

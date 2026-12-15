@@ -111,6 +111,7 @@ function scOnViewLesson(panel,previous){
    never be inserted into the ownership history of the museum canvas. */
 function scOnViewRussia(panel,previous){
   const t=ovText,w=OV_COLLECTION.find(item=>item.id==='ru-serov-europa'),m=w.collection;
+  const portraits=['ru-serov-yusupov-father','ru-serov-sumarokov-son'].map(id=>OV_COLLECTION.find(item=>item.id===id));
   const tasks=[
     [t('Что именно выставили на торги?', 'What did the auction house offer?'),
       [t('Холст из Третьяковской галереи','The Tretyakov canvas'),t('Этюд фигуры Европы','A study for the figure of Europa')],1,
@@ -123,11 +124,15 @@ function scOnViewRussia(panel,previous){
     [t('Как подтвердить выставочный экземпляр?', 'How can you identify the version in a show?'),
       [t('Найти фамилию на афише','Find Serov’s name on the poster'),t('Сверить лист экспонатов с карточкой ГТГ','Compare the checklist with the museum record')],1,
       t('Ищите в списке экспонатов номер 1535, музей, технику и размеры. По этим двум документам показ именно этого холста установить нельзя.',
-        'Look for no. 1535, the lender, medium and dimensions in the exhibition checklist. These two records alone cannot establish a display of this canvas.')]
+        'Look for no. 1535, the lender, medium and dimensions in the exhibition checklist. These two records alone cannot establish a display of this canvas.')],
+    [t('Какой из двух портретов Феликса Феликсовича поступил из Детскосельских дворцов-музеев?', 'Which portrait of Felix Felixovich came from the palace museums in Detskoye Selo?'),
+      portraits.map(p=>p.collection.inventory),1,
+      t('Ж-4304 — сын с французским бульдогом. Ж-4303 — отец. Его портрет поступил через Петроградский филиал Государственного музейного фонда. Оба произведения поступили в 1921 году.',
+        'Ж-4304 shows the son with a French bulldog. Ж-4303 depicts the father and came via the Petrograd branch of the State Museum Fund. Both entered the museum in 1921.')]
   ];
   panel.open=previous?previous.open:location.hash==='#school/onview-russia';
   panel.innerHTML=`<summary>
-    <span class="sc-ov-cap">${t('Практикум · Российские собрания · 3 вопроса','Workshop · Russian collections · 3 questions')}</span>
+    <span class="sc-ov-cap">${t('Практикум · Российские собрания · 4 вопроса','Workshop · Russian collections · 4 questions')}</span>
     <span class="sc-ov-title">${t('ON VIEW · Серов. Что продали на торгах?','ON VIEW · Serov. Which work went to auction?')}</span>
     </summary>
     <div class="sc-ov-body">
@@ -143,6 +148,11 @@ function scOnViewRussia(panel,previous){
       <aside><h3>${t('Один замысел, несколько вещей','One composition, several objects')}</h3>
         ${t('Третьяковская галерея описывает работу над эскизами, а Sotheby’s упоминает несколько вариантов композиции. Определите, какой документ относится к каждому предмету.',
           'The gallery describes Serov’s preparatory sketches. Sotheby’s mentions several versions of the composition. Match each document to its object.')}</aside>
+      <aside class="sc-ov-portraits"><h3>${t('Отец и сын. Два портрета Серова','Father and son. Two Serov portraits')}</h3>
+        <p>${t('Совпадают инициалы, год и размеры. Откройте раздел о поступлении каждой работы в каталоге Русского музея.','The initials, year and dimensions match. Read the acquisition history in each Russian Museum record.')}</p>
+        ${portraits.map(p=>`<p>${ovSource(p.collection.url,p.collection.inventory+' →')} · <i>${esc(ovTitle(p))}</i><br>${esc(ovYear(p))} · ${esc(t(...p.medium))} · ${esc(ovSize(p))}</p>`).join('')}
+        <a href="#onview/compare/${portraits[0].id}/${portraits[1].id}">${t('Наложить контуры и сверить провенанс','Compare outlines and provenance')} →</a>
+      </aside>
     </div><div class="sc-ov-quiz">
       ${tasks.map(([question,answers],i)=>`<fieldset><legend><span class="sc-ov-cap">0${i+1}</span> ${esc(question)}</legend>
         ${answers.map((answer,j)=>`<label><input type="radio" name="sc-ov-ru-${i}" value="${j}">${esc(answer)}</label>`).join('')}

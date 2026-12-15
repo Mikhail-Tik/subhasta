@@ -230,18 +230,28 @@ async function audit(){
     await click('[data-ov-event="show"]');
     assert.match(await find('.ov-evidence').innerText(),/Брат Иван/);
     await nav('school/onview-russia','#sc-onview-ru[open]');
-    for(const [i,v] of [1,0,1].entries()){
+    assert.equal(await find('#sc-onview-ru .sc-ov-portraits a[href^="https://rusmuseumvrm.ru"]').count(),2);
+    for(const [i,v] of [1,0,1,1].entries()){
       const answer=n=>page.check('#sc-onview-ru [name="sc-ov-ru-'+i+'"][value="'+n+'"]');
       await answer(1-v);assert.equal(await find('#sc-onview-ru .correct').count(),i);
       await answer(v);
     }
     await click('#langBtn');
     await page.waitForSelector('html[lang="en"] #sc-onview-ru[open]');
-    assert.equal(await find('#sc-onview-ru .correct').count(),3);
+    assert.equal(await find('#sc-onview-ru .correct').count(),4);
     await click('#sc-onview-ru [href="#onview/ru-serov-europa"]');
     await page.waitForSelector('#ov-record');
     assert.match(await find('#ov-record').innerText(),/1535/);
     assert.equal(await find('#ov-record .ov-point').count(),0);
+    await nav('school/onview-russia','#sc-onview-ru[open]');
+    await click('.sc-ov-portraits a[href*="/compare/"]');
+    await page.waitForSelector('.oc-stage');
+    await click('[data-oc-mode="1"]');
+    const match=await find('.oc-pair').innerText();
+    assert(match.includes('Ж-4303')&&match.includes('Ж-4304'));
+    assert.match(await find('.oc-delta').innerText(),/0 cm.*0 cm/);
+    await nav('onview/ru-petrov-vodkin-noon','#ov-record');
+    assert.equal(await find('.ov-history a[href="#onview/events/rm-petrov-vodkin-2018"]').count(),1);
     assert.deepEqual(errors,[]);
     console.log('PASS · 64 city views, two layers, all categories, venue filters, cross-city loan, historical auction, Serov workshop, languages and themes');
   }finally{await browser.close();}

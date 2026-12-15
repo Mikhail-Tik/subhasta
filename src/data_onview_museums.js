@@ -29812,6 +29812,406 @@ const OV_COLLECTION=[
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
+  },
+  {
+    "id": "ru-serov-sumarokov-son",
+    "artist": "Valentin Serov",
+    "artistRu": "Валентин Серов",
+    "title": "Portrait of Count Felix Sumarokov-Elston, Later Prince Yusupov",
+    "titleRu": "Портрет графа Ф. Ф. Сумарокова-Эльстона, впоследствии князя Юсупова",
+    "year": "1903",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "89 × 71.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4304",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4304/index.php",
+      "provenance": [
+        "В 1921 году портрет поступил из Детскосельских дворцов-музеев. Прежде он входил в собрание особняка Юсуповых.",
+        "Transferred from the palace museums in Detskoye Selo in 1921. The portrait had belonged to the collection at the Yusupov mansion."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Феликс держит французского бульдога. У его отца те же имя и отчество. Серов написал оба портрета в 1903 году на холстах одного размера. У сына номер Ж-4304.",
+      "Felix holds a French bulldog. He shared his first name and patronymic with his father. Serov painted them both in 1903 on canvases of the same size. The son’s portrait is Ж-4304."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4303/index.php"
+  },
+  {
+    "id": "ru-serov-yusupov-father",
+    "artist": "Valentin Serov",
+    "artistRu": "Валентин Серов",
+    "title": "Portrait of Prince Felix Yusupov, Count Sumarokov-Elston",
+    "titleRu": "Портрет князя Ф. Ф. Юсупова, графа Сумарокова-Эльстона",
+    "year": "1903",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "89 × 71.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4303",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4303/index.php",
+      "provenance": [
+        "В 1921 году портрет поступил из Петроградского филиала Государственного музейного фонда. Ранее он принадлежал князю Ф. Ф. Юсупову, графу Сумарокову-Эльстону.",
+        "Transferred from the Petrograd branch of the State Museum Fund in 1921. Previously in the collection of Prince Felix Yusupov, Count Sumarokov-Elston."
+      ]
+    },
+    "show": null,
+    "note": [
+      "На коне изображён отец, родившийся в 1856 году. На портрете Ж-4304 изображён сын, родившийся в 1887 году. Проверьте годы рождения в двух музейных справках.",
+      "The rider is the father, born in 1856. The sitter in Ж-4304 is his son, born in 1887. Check both dates of birth in the museum’s biographical notes."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4304/index.php"
+  },
+  {
+    "id": "ru-sapunov-flowers-porcelain",
+    "artist": "Nikolai Sapunov",
+    "artistRu": "Николай Сапунов",
+    "title": "Flowers and Porcelain",
+    "titleRu": "Цветы и фарфор",
+    "year": "1912",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "178 × 161 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-2181",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/sapunov_nn_cveti_i_farfor_1912_zh_2181/index.php",
+      "provenance": [
+        "В 1920 году натюрморт поступил из собрания Ж. Л. Румановой.",
+        "From the collection of Zh. L. Rumanova in 1920."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Попробуйте провести взглядом линию стола под фарфором. Отчего предметы кажутся подвешенными в воздухе? Затем посмотрите, как Сапунов передаёт движение в «Карусели».",
+      "Trace the edge of the table beneath the porcelain. What makes the objects seem to float? Then see how Sapunov suggests movement in Carousel."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/sapunov_nn_karusel_1908_zh-2177/index.php"
+  },
+  {
+    "id": "ru-petrov-vodkin-dream",
+    "artist": "Kuzma Petrov-Vodkin",
+    "artistRu": "Кузьма Петров-Водкин",
+    "title": "Dream",
+    "titleRu": "Сон",
+    "year": "1910",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "161 × 187 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "ЖБ-1242",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._son._1910._zhb-1242/index.php",
+      "provenance": [
+        "В 1921 году картина поступила из Общества поощрения художников в Петрограде.",
+        "Transferred from the Society for the Encouragement of Artists in Petrograd in 1921."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Kuzma Petrov-Vodkin. The 140th Anniversary of His Birth",
+      "titleRu": "Кузьма Сергеевич Петров-Водкин. К 140-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._son._1910._zhb-1242/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/kuzma-sergeevich-petrov-vodkin-to-the-140th-anniversary-of-the-birth/",
+      "from": "2018-05-24",
+      "to": "2018-08-20"
+    },
+    "note": [
+      "Как передать близость пробуждения, если фигуры неподвижны? Сравните описание замысла в музейной карточке с этикеткой первого зала ретроспективы.",
+      "How can still figures suggest the moment before waking? Compare the artist’s intentions in the collection entry with the label in the first room of the retrospective."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov_vodkin_ks_polden_1917_zhb_1263/index.php",
+    "eventSources": {
+      "rm-petrov-vodkin-2018": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._son._1910._zhb-1242/index.php"
+    }
+  },
+  {
+    "id": "ru-petrov-vodkin-noon",
+    "artist": "Kuzma Petrov-Vodkin",
+    "artistRu": "Кузьма Петров-Водкин",
+    "title": "Noon",
+    "titleRu": "Полдень",
+    "year": "1917",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "89 × 128.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "ЖБ-1263",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov_vodkin_ks_polden_1917_zhb_1263/index.php",
+      "provenance": [
+        "В 1926 году картина поступила из Музея художественной культуры.",
+        "Transferred from the Museum of Artistic Culture in 1926."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Kuzma Petrov-Vodkin. The 140th Anniversary of His Birth",
+      "titleRu": "Кузьма Сергеевич Петров-Водкин. К 140-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov_vodkin_ks_polden_1917_zhb_1263/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/kuzma-sergeevich-petrov-vodkin-to-the-140th-anniversary-of-the-birth/",
+      "from": "2018-05-24",
+      "to": "2018-08-20"
+    },
+    "note": [
+      "В каталоге картина называется «Полдень». Этикетка седьмого зала использует и это название, и вариант «Полдень. Лето». Сверьте размеры и запись о поступлении в 1926 году.",
+      "The collection calls this work Noon. The room seven label uses both “Noon” and “Noon. Summer”. Compare the dimensions and the 1926 acquisition entry."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._son._1910._zhb-1242/index.php",
+    "eventSources": {
+      "rm-petrov-vodkin-2018": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov_vodkin_ks_polden_1917_zhb_1263/index.php"
+    }
+  },
+  {
+    "id": "ru-petrov-vodkin-mother-1915",
+    "artist": "Kuzma Petrov-Vodkin",
+    "artistRu": "Кузьма Петров-Водкин",
+    "title": "Mother",
+    "titleRu": "Мать",
+    "year": "1915",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "107 × 98.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "ЖБ-1250",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zhb_1250/index.php",
+      "provenance": [
+        "В 1936 году музей приобрёл картину у художника в Ленинграде через Государственную закупочную комиссию.",
+        "Purchased from the artist in Leningrad in 1936 through the State Purchasing Commission."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В строке с годом музей уточняет, что это вариант картины. Сверьте размер холста 107 × 98,5 см и номер ЖБ-1250, прежде чем связывать «Мать» с выставочным списком.",
+      "The museum identifies this as a version of the painting in the date field. Check the 107 × 98.5 cm canvas and number ЖБ-1250 before matching Mother to an exhibition list."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-kustodiev-merchant-wife-1915",
+    "artist": "Boris Kustodiev",
+    "artistRu": "Борис Кустодиев",
+    "title": "The Merchant’s Wife",
+    "titleRu": "Купчиха",
+    "year": "1915",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "204 × 109 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-1870",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_1870/index.php",
+      "provenance": [
+        "В 1920 году картина поступила из собрания А. А. Коровина в Петрограде.",
+        "From A. A. Korovin’s collection in Petrograd in 1920."
+      ]
+    },
+    "show": null,
+    "note": [
+      "У «Купчихи» 1915 года высота холста почти вдвое больше ширины. Сравните с «Купчихой за чаем» 1918 года. Сколько места остаётся для города за спиной героини?",
+      "The 1915 canvas is nearly twice as tall as it is wide. Compare it with The Merchant’s Wife at Tea from 1918. How much room is left for the town behind her?"
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_1868/index.php"
+  },
+  {
+    "id": "ru-shishkin-birch-stream",
+    "artist": "Ivan Shishkin",
+    "artistRu": "Иван Шишкин",
+    "title": "A Stream in a Birch Forest",
+    "titleRu": "Ручей в березовом лесу",
+    "year": "1883",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "105 × 153 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-mikhailovsky",
+      "inventory": "Ж-4136",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/shishkin_ii_ruchey_v_berezovom_lesu_1883_z_4136/index.php",
+      "provenance": [
+        "В 1935 году картина поступила от В. В. Анненковой.",
+        "Received from V. V. Annenkova in 1935."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Проведите взглядом по руслу ручья. Где оно исчезает среди стволов? Сравните с тем, как вода уводит взгляд в глубину «Корабельной рощи».",
+      "Follow the stream. Where does it disappear among the trunks? Compare the way water draws your eye into Ship Grove."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/korabelnaya_roshcha/index.php"
+  },
+  {
+    "id": "ru-losenko-miraculous-catch",
+    "artist": "Anton Losenko",
+    "artistRu": "Антон Лосенко",
+    "title": "The Miraculous Catch of Fish",
+    "titleRu": "Чудесный улов рыбы",
+    "year": "1762",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "159.5 × 194 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-mikhailovsky",
+      "inventory": "Ж-4968",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/18_19/losenko_ap_chudesniy_ulov_ribi_1762_zh__4968/index.php",
+      "provenance": [
+        "В 1897 году картина поступила из Эрмитажа. Ранее она находилась в Императорской Академии художеств.",
+        "Transferred from the Hermitage in 1897. Previously at the Imperial Academy of Arts."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Лосенко работал над картиной в Париже. В каталоге назван её образец, полотно Жана Жувене 1705 года. Как год и автор помогают различить две версии евангельского сюжета?",
+      "Losenko worked on the picture in Paris. The catalogue names its model, a 1705 painting by Jean Jouvenet. How do artist and date distinguish the two treatments of the Gospel story?"
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-borovikovsky-archbishop-michael",
+    "artist": "Vladimir Borovikovsky",
+    "artistRu": "Владимир Боровиковский",
+    "title": "Portrait of Archbishop Michael (M. M. Desnitsky)",
+    "titleRu": "Портрет архиепископа Михаила (М. М. Десницкого)",
+    "year": "1816",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "111 × 85 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "inventory": "Ж-3158",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/18_19/borovikovskiy_v_l_portret_arhiepiskopa_mihaila_m_m_desnickogo_1816_zh_3158/index.php",
+      "provenance": [
+        "В 1905 году портрет поступил из Александро-Невской лавры в Санкт-Петербурге.",
+        "Transferred from the Alexander Nevsky Lavra in Saint Petersburg in 1905."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В заголовке стоит церковное имя Михаил. Найдите в музейной биографии мирское имя Матвей Михайлович Десницкий. Почему инициалы в скобках относятся к тому же человеку?",
+      "The title uses the archbishop’s name, Michael. Find his birth name, Matvey Mikhailovich Desnitsky, in the museum biography. How do the initials in brackets identify the same sitter?"
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-aivazovsky-odesa-moonlight",
+    "artist": "Ivan Aivazovsky",
+    "artistRu": "Иван Айвазовский",
+    "title": "A View of Odesa by Moonlight",
+    "titleRu": "Вид Одессы в лунную ночь",
+    "year": "1846",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "122 × 190 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-mikhailovsky",
+      "inventory": "Ж-2201",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/18_19/zh_2201/index.php",
+      "provenance": [
+        "Николай I приобрёл картину у художника. В 1897 году полотно поступило из Императорского Эрмитажа.",
+        "Nicholas I bought the painting from the artist. It came from the Imperial Hermitage in 1897."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Айвазовский написал вид Одессы в Крыму. В каталоге упомянуты показы в Одессе и Феодосии. Для датированного маршрута нужны точные сроки каждого показа.",
+      "Aivazovsky painted this view of Odesa in Crimea. The catalogue mentions exhibitions in Odesa and Feodosia. Their exact dates are needed to plot either stop on a timeline."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/ayvazovskiy_ik_petr_i_pri_krasnoy_gorke_1846_zh_5879/index.php"
+  },
+  {
+    "id": "ru-aivazovsky-krasnaya-gorka",
+    "artist": "Ivan Aivazovsky",
+    "artistRu": "Иван Айвазовский",
+    "title": "Peter I Lighting a Fire on the Shore at Krasnaya Gorka to Signal to His Ships in Distress",
+    "titleRu": "Петр I при Красной Горке, зажигающий костер на берегу для подачи сигнала гибнущим судам своим",
+    "year": "1846",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "223 × 335 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-mikhailovsky",
+      "inventory": "Ж-5879",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/ayvazovskiy_ik_petr_i_pri_krasnoy_gorke_1846_zh_5879/index.php",
+      "provenance": [
+        "В 1929 году картина поступила из Государственной академии истории материальной культуры, из бывшего собрания Мраморного дворца. Принадлежность великому князю Константину Николаевичу указана под вопросом.",
+        "Transferred in 1929 from the State Academy for the History of Material Culture, formerly in the Marble Palace collection. The museum marks earlier ownership by Grand Duke Konstantin Nikolayevich as uncertain."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В «Походном журнале», который цитирует музей, события на воде относятся к 1710 году. У полотна другая дата. Найдите в карточке третью дату, год поступления в музей.",
+      "The campaign journal quoted by the museum describes events on the water in 1710. The canvas bears a later date. Find a third date in the catalogue, the year the museum received the work."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/18_19/zh_2201/index.php"
+  },
+  {
+    "id": "ru-surikov-yermak",
+    "artist": "Vasily Surikov",
+    "artistRu": "Василий Суриков",
+    "title": "The Conquest of Siberia by Yermak",
+    "titleRu": "Покорение Сибири Ермаком",
+    "year": "1895",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "285 × 599 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-mikhailovsky",
+      "inventory": "Ж-4231",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4231/index.php",
+      "provenance": [
+        "В 1897 году картина поступила из Зимнего дворца в Санкт-Петербурге.",
+        "Transferred from the Winter Palace in Saint Petersburg in 1897."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Ширина полотна почти шесть метров. Сравните с картиной «Переход Суворова через Альпы в 1799 году». Как меняется направление движения людей, когда художник выбирает вертикальный формат?",
+      "The canvas spans almost six metres. Compare it with Suvorov Crossing the Alps in 1799. How does the crowd’s movement change when Surikov uses a vertical format?"
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4242/index.php"
   }
 ];
 /** @type {OnViewEvent[]} */
@@ -42264,7 +42664,9 @@ const OV_EVENTS=[
       "ru-petrov-vodkin-inkwell",
       "ru-petrov-vodkin-workers",
       "ru-petrov-vodkin-fantasy",
-      "ru-petrov-vodkin-line-of-fire"
+      "ru-petrov-vodkin-line-of-fire",
+      "ru-petrov-vodkin-dream",
+      "ru-petrov-vodkin-noon"
     ],
     "checked": "2026-12-15",
     "from": "2018-05-24",
