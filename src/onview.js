@@ -248,7 +248,7 @@ function ovFrame(w,hideArtist=false){
   const dim=ovDimensions(w.size);
   if(!dim)return '';
   const {panels,ratio}=dim;
-  const label=esc(hideArtist?ovTitle(w):ovArtist(w)+' · '+ovTitle(w));
+  const label=esc(hideArtist?ovTitle(w):[ovArtist(w),ovTitle(w),ovYear(w)].join(' · '));
   const image=w.image?`<img alt="${label}" loading="lazy" decoding="async" src="img/onview/${w.image.file}">`:'';
   const plate=w.collection?`<span class="ov-plate ov-inventory"><span>${esc(ovCity(ovOrigin(w)))}</span><b>${esc(w.collection.inventory||ovYear(w)).replaceAll('_','_<wbr>')}</b><span>${esc(ovSize(w))}</span></span>`:`<span class="ov-plate"><span>${esc(w.sale.house)}</span><b>${esc(ovLot(w.sale))}</b><span>${esc(ovSize(w))}</span></span>`;
   return `<span class="ov-room ${image?'ov-picture':'ov-model'}" style="--ratio:${ratio};--pieces:${panels}">
@@ -259,7 +259,11 @@ function ovFrame(w,hideArtist=false){
 /** @param {OnViewItem} w @param {boolean} [large] */
 function ovCredit(w,large=false){
   const t=ovText,img=w.image;
-  if(img)return `<small class="ov-credit">${ovSource(img.rights,img.credit)} · ${ovSource(img.licenseUrl,img.license)}${img.caption?' · '+esc(t(...img.caption)):''}${large?' · '+ovSource(img.url,t('Музейная запись','Museum record')):''}</small>`;
+  if(img){
+    const record=w.collection?.inventory?t('Музейная запись','Museum record')+' · '+w.collection.inventory:
+      t('Источник о работе','Source for this work');
+    return `<small class="ov-credit">${ovSource(img.rights,img.credit)} · ${ovSource(img.licenseUrl,img.license)}${img.caption?' · '+esc(t(...img.caption)):''}${large?' · '+ovSource(img.url,record):''}</small>`;
+  }
   const model=t('Пропорции работы','Proportional model');
   if(w.collection)return `<small class="ov-credit">${model} · ${ovSource(w.collection.url,large?t('Музейный каталог','Museum catalogue'):ovVenueName(ovCollectionOwner(w.collection)))}</small>`;
   const source=w.show?.url;

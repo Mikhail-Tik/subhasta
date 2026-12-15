@@ -388,7 +388,7 @@ test('every Met exhibition-history link identifies a specific documented sheet',
   const fs=require('node:fs'),path=require('node:path');
   // Only the first three columns are IDs and a URL. Later free text can contain commas.
   const pairs=new Map();
-  for(const name of ['met-exhibitions','met-stage-eventproof','met-paper-eventproof','met-calendar-history','met-tate-events']){
+  for(const name of ['met-exhibitions','met-stage-eventproof','met-paper-eventproof','met-calendar-history','met-tate-events','met-open-history']){
     const text=fs.readFileSync(path.join(__dirname,'../audit/on-view/evidence/'+name+'.csv'),'utf8');
     for(const line of text.split(/\r?\n/).slice(1)){
       const [eventId,workId,url]=line.split(',',3);
@@ -1868,3 +1868,5 @@ test('Kazan school bookings and Yekaterinburg admission terms follow their sourc
     }else assert.equal(e.venueId,'ekb-yeltsin');
   }
 });
+require('./test_onview_met_open');
+require('./test_onview_preview_labels');

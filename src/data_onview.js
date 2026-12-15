@@ -317,7 +317,11 @@ const ON_VIEW=[
       "license": "CC BY-SA 3.0",
       "url": "https://www.nga.gov/sites/default/files/migrate_images/content/dam/ngaweb/research/publications/pdfs/virtue-and-beauty.pdf#page=178",
       "rights": "https://commons.wikimedia.org/wiki/File:Sandro_botticelli,_ritratto_di_giovane_con_medaglione_01.JPG",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "caption": [
+        "На снимке видна рама. Размер дан для самой картины.",
+        "The photograph includes the frame. Measurements refer to the painting."
+      ]
     }
   },
   {
@@ -502,8 +506,8 @@ const ON_VIEW=[
       "rights": "https://commons.wikimedia.org/wiki/File:Edvard_Munch-_The_Scream_(1895)_(8476629197).jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "caption": [
-        "Фото 2013 года",
-        "Photograph from 2013"
+        "Снимок зала 2013 года. Пастель в раме справа.",
+        "Gallery photograph from 2013. The framed pastel is on the right."
       ]
     }
   },
