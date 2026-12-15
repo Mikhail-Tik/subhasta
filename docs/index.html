@@ -4151,6 +4151,11 @@ span.lthumb-w{display:inline-block;background:var(--ground)}
 #v-onview .ow-arrival small{display:block;margin-top:4px;font:14px/1.45 var(--ui)}
 .ow-arrival a{color:var(--gilt);text-decoration:underline}
 .ow-arrival:last-child{margin-bottom:14px}
+.ow-leave{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin:8px 0 16px;padding:14px;background:var(--paper2);border-block:1px solid var(--rule2);font:14px/1.4 var(--ui);color:var(--ink)}
+.ow-leave>strong,.ow-leave>small{grid-column:1/-1;font:inherit;overflow-wrap:anywhere}
+.ow-leave>span{font:24px var(--read);color:var(--gilt)}
+.ow-leave>div:last-of-type{text-align:right}
+.ow-leave time{display:block;font:26px/1.25 var(--display);font-variant-numeric:tabular-nums}
 .ow-pair-time{color:var(--ink2);font:14px/1.45 var(--ui);padding:4px 0 4px 9px;border-left:2px solid var(--rule2);margin-bottom:6px}
 .ow-pair-time:empty{display:none}
 .ow-pair-time time{font:14px var(--mono);margin-inline-end:4px}
@@ -82225,6 +82230,48 @@ function ovVisitBounds(p,rows=ovWalkArrivals(p)){
   return bounds;
 }
 
+// A walking deadline is not a promise of entry. Work backwards from the
+// single published or agreed start. Never choose a performance for the group.
+/** @param {number} index Destination stop in walking order
+ * @param {OvArrival[]} rows @param {OvVisitBound[]} bounds */
+function ovDeparture(index,rows,bounds){
+  const last=rows[index-1],dest=rows[index];
+  if(!last||!dest?.url||dest.starts?.length!==1||dest.status!=='before-start')return;
+  const minutes=dest.minutes-last.minutes;
+  if(minutes<=0||OV_FOOT[last.venueId]?.[dest.venueId]?.[1]!==minutes)return;
+  // A previous conflict or an overnight wait cannot silently rebook a visit.
+  if(bounds.some(b=>b.index<=index&&(ovEntryRisk(b)||b.day!==rows[b.index].day)))return;
+  const bound=bounds.find(b=>b.index===index);
+  if(bound&&bound.status!=='before-start')return;
+  const city=OV_VENUES.find(v=>v.venueId===dest.venueId)?.city;
+  if(!city)return;
+  const start=dest.starts[0],target=ovInstants(city,dest.day+'T'+start);
+  const meeting=ovInstants(city,rows[0].day+'T'+rows[0].time);
+  if(target.length!==1||meeting.length!==1||
+    target[0]<=meeting[0]+(dest.minutes+(bound?.delay||0))*60000)return;
+  // Ambiguous starts and ends are not usable constraints. For timed events
+  // with no published finish show only the walking calculation and flag it.
+  let unknownEnd=false;
+  for(const row of rows.slice(0,index)){
+    if(ovEntryRisk(row))return;
+    if(row.status==='before-open'&&row.hours&&ovInstants(city,row.day+'T'+row.hours.open).length!==1)return;
+    if(!row.starts)continue;
+    if(!row.url||row.starts.length!==1)return;
+    const at=row.starts[0],begins=ovInstants(city,row.day+'T'+at);
+    if(begins.length!==1||begins[0]+(dest.minutes-row.minutes)*60000>=target[0])return;
+    const finish=row.finishes?.[at];
+    if(!finish){unknownEnd=true;continue;}
+    const ends=ovInstants(city,(finish.day||row.day)+'T'+finish.at);
+    if(!finish.url||ends.length!==1||ends[0]<=begins[0]||
+      ends[0]+(dest.minutes-row.minutes)*60000>=target[0])return;
+  }
+  const leave=ovWalkClock(city,target[0])(-minutes);
+  const civil=leave.day+'T'+leave.time;
+  if(ovInstants(city,civil).length!==1)return;
+  const clockChange=Date.parse(dest.day+'T'+start+'Z')-Date.parse(civil+'Z')!==minutes*60000;
+  return {leave,minutes,start,unknownEnd,clockChange};
+}
+
 // Foot profile, routing.openstreetmap.de (OSRM) · 2026-12-15. Metres, minutes between network snaps.
 // Contains information from OpenStreetMap © contributors, ODbL 1.0 · https://www.openstreetmap.org/copyright
 /** @type {Record<string,Record<string,[number,number]>>} */
@@ -97239,14 +97286,34 @@ function ovWaitLine(bound,rows){
   return `<small class="ow-bound" data-bound="${bound.status}">${esc(ovWaitText(bound,rows))}
     ${url?ovSource(url,ovText('Время в точке ','Time at stop ')+'0'+(bound.from+1)+' →'):''}</small>`;
 }
+/** @param {number} index @param {OvArrival[]} rows @param {OvVisitBound[]} bounds @param {boolean} [field] */
+function ovDepartureLine(index,rows,bounds,field=false){
+  const transfer=ovDeparture(index,rows,bounds);
+  const dest=rows[index];
+  if(!transfer||!dest.url)return '';
+  const {leave,minutes,start,unknownEnd,clockChange}=transfer;
+  const t=ovText,showDate=leave.day!==dest.day||dest.day!==rows[0].day;
+  return `<div class="ow-leave" data-leave-to="${dest.venueId}" role="group" aria-label="${t('Переход к сеансу без запаса','Walk to the next start with no margin')}">
+    ${field?`<strong>${ovSource(dest.url,ovVenueName(ovVenue(dest.venueId))+' →')}</strong>`:''}
+    <div>${t('Выход из точки ','Leave stop ')}0${index} <time datetime="${leave.day}T${leave.time}">${leave.time}</time>${showDate?ovDate(leave.day):''}</div>
+    <span aria-hidden="true">→</span>
+    <div>${t('Начало в точке ','Start at stop ')}0${index+1} <time datetime="${dest.day}T${start}">${start}</time>${showDate?ovDate(dest.day):''}</div>
+    <small>${minutes} ${t('мин пешком · ровно к началу, без запаса.','min on foot · right at the start, with no margin.')}
+      ${clockChange?t('В пути переводят часы.','Clocks change during this walk.'):''}
+      ${unknownEnd?t('Для одной из предыдущих программ время окончания не указано.','An earlier programme has no listed end time.'):''}
+      ${t('Учтите время на посещение и вход.','Allow extra time for visits and entry.')}</small>
+  </div>`;
+}
 /** @param {OnViewPlan} plan @param {OvArrival[]} rows */
 function ovArrivalPanel(plan,rows){
   if(!rows.length)return '';
   const bounds=ovVisitBounds(plan,rows);
+  const departures=rows.map((_,i)=>ovDepartureLine(i,rows,bounds));
   const t=ovText,risk=rows.some(ovEntryRisk)||bounds.some(ovEntryRisk);
   const shift=bounds.some(b=>ovWaitShiftsSession(rows[b.index],b));
   const title=risk?t('Проверьте время входа','Check admission times'):shift?
-    t('Сверьте сеанс после ожидания','Check the performance after waiting'):t('Время у каждой остановки','Arrival times');
+    t('Сверьте сеанс после ожидания','Check the performance after waiting'):departures.some(Boolean)?
+    t('Во сколько выйти к следующему сеансу','When to leave for the next session'):t('Время у каждой остановки','Arrival times');
   const last=rows[rows.length-1];
   const bound=bounds.find(b=>b.index===rows.length-1);
   const later=bound&&ovArrivalClock(bound,rows[0].day);
@@ -97260,7 +97327,7 @@ function ovArrivalPanel(plan,rows){
       <time datetime="${row.day}T${row.time}">${row.time}</time>
       <div>${row.day!==rows[0].day?`<small>${ovDate(row.day)}</small>`:''}0${i+1} · ${esc(ovVenueName(ovVenue(row.venueId)))}
         <small>${row.url?ovSource(row.url,ovArrivalLabel(row,bounds.find(b=>b.index===i))+' →'):esc(ovArrivalLabel(row))}</small>${ovWaitLine(bounds.find(b=>b.index===i),rows)}</div>
-    </div>`).join('')}
+    </div>${departures[i]}`).join('')}
   </details>`;
 }
 /** @param {OnViewPlan} p */
@@ -99292,7 +99359,7 @@ function ovFieldView(el){
     const p=s.route||ovFieldPlan(v.venueId,s);
     const bridge=ovBridge({...p,lensId:s.lensId},v.venueId);
     const times=ovWalkArrivals(p),at=times.findIndex(row=>row.venueId===v.venueId);
-    const arrival=times[at],bound=ovVisitBounds(p,times).find(b=>b.index===at);
+    const arrival=times[at],bounds=ovVisitBounds(p,times),bound=bounds.find(b=>b.index===at);
     if(bound&&(ovEntryRisk(bound)||ovWaitShiftsSession(arrival,bound))){
       $('#ol-arrival',el).textContent=ovWaitText(bound,times);
     }else if(arrival&&(ovEntryRisk(arrival)||arrival.starts)){
@@ -99303,6 +99370,7 @@ function ovFieldView(el){
       <h2>${esc(ovVenueName(v))}</h2>${ovSource(v.url,t(...v.address)+' →')}
       ${ovVisitWarning(v,arrival?.day||p.when.slice(0,10)||ovDays.get(v.city)||NOW,s.eventId?ovEventIndex.get(s.eventId):ovStopProgramme(p,v.venueId))}
       ${ovWaitLine(bound,times)}
+      ${s.route&&at>=0?ovDepartureLine(at+1,times,bounds,true):''}
       ${arrival&&ovEntryRisk(arrival)?`<p class="ow-unconfirmed">${t('Пешком без остановок','Walking without stops')} · ${esc(ovArrivalClock(arrival,p.when.slice(0,10)))} · ${esc(ovArrivalLabel(arrival))}</p>`:''}
       ${v.outdoorStop?`<p>${esc(t(...v.outdoorStop))}</p>`:''}
       <div class="ol-links">${s.point?'':`<a href="#onview/${s.guest?'join':'walk'}/${ovEncode(p)}" >${s.route?t('К прогулке','Back to walk'):t('Собрать прогулку','Plan a walk')} →</a>`}

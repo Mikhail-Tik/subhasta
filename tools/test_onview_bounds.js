@@ -181,3 +181,59 @@ test('four starts lead to four distinct finishes and an open choice stays open',
   delete copy.finishes['11:00'];
   assert.equal(bounds(p,[copy,rows[1]])[0].time,'11:08');
 });
+
+const depart=vm.runInContext('ovDeparture',context);
+const deadline=(p,index=1)=>{
+  const rows=walk(p);
+  return depart(index,rows,bounds(p,rows));
+};
+const palace={stops:['spb-samoilov','spb-sheremetev-palace'],when:'2026-12-27T14:40',
+  subject:'spb-samoilov-ball',programmes:['spb-sheremetev-fir']};
+test('walking deadline belongs to the last leg, separate from walking arrival and programme end',()=>{
+  const rows=walk(palace),limits=bounds(palace,rows);
+  const snapshot=JSON.stringify([palace,rows,limits]);
+  const d=depart(1,rows,limits);
+  assert.equal(rows[1].time,'14:53');assert.equal(limits[0].time,'16:13');
+  assert.deepEqual({...d.leave},{day:'2026-12-27',time:'16:47'});
+  assert.equal(d.minutes,13);assert.equal(d.start,'17:00');
+  assert.equal(d.unknownEnd,false);assert.equal(d.clockChange,false);
+  assert.equal(JSON.stringify([palace,rows,limits]),snapshot);
+  assert.equal(depart(0,rows,limits),undefined);assert.equal(depart(2,rows,limits),undefined);
+  for(const row of [{url:undefined},{minutes:15},{starts:undefined}]){
+    assert.equal(depart(1,[rows[0],{...rows[1],...row}],limits),undefined);
+  }
+  for(const when of ['','2026-12-28T14:40','2026-12-27T15:00','2026-12-27T15:01'])
+    assert.equal(deadline({...palace,when}),undefined);
+  for(const when of ['2026-12-27T16:47','2026-12-27T16:48'])
+    assert.equal(deadline({...palace,subject:'',when}),undefined);
+  assert.equal(deadline({...palace,programmes:[]}),undefined);
+});
+test('no silent choice or impossible visit, and an unspecified previous end is explicit',()=>{
+  for(const p of [core,tula('11:00'),tula('16:30'),{...core,sessionChoice:{'tul-prince':'2026-12-27T14:00'}},
+    {stops:['paris-carnavalet','par-hugo-vosges'],when:'2026-12-16T14:45',subject:'par-car-hat',programmes:['par-hugo-women']}])
+    assert.equal(deadline(p),undefined);
+  const d=deadline(tula('14:00'));
+  assert.equal(d.start,'14:00');assert.equal(d.leave.time,'13:52');
+  assert.equal(d.minutes,8);assert.equal(d.unknownEnd,true);
+  const trio={...tula('14:00'),stops:['tul-shm',...core.stops],programmes:['tul-silver','tul-prince'],when:'2026-12-26T09:00'};
+  const rows=walk(trio),limits=bounds(trio,rows);
+  assert.equal(depart(2,rows,limits).leave.time,'13:52');
+  for(const status of ['venue-closed','event-closed','unconfirmed','after-last-entry','after-close']){
+    assert.equal(depart(2,[{...rows[0],status},...rows.slice(1)],limits),undefined);
+    assert.equal(depart(2,rows,[{...limits[0],status},...limits.slice(1)]),undefined);
+  }
+});
+test('deadline respects local dates, strict time boundaries and elapsed minutes at clock changes',()=>{
+  const leg=(...args)=>{
+    const {rows,b}=synthetic(...args);
+    return depart(1,rows,b?[b]:[]);
+  };
+  const rollover={targetDay:'2027-01-01'};
+  assert.deepEqual({...leg('2026-12-31T23:54','23:55','00:05',rollover).leave},{day:'2026-12-31',time:'23:57'});
+  assert.equal(leg('2026-12-31T23:54','23:57','00:05',rollover),undefined);
+  assert.equal(leg('2026-12-31T23:40','23:58','23:59'),undefined);
+  const spring=leg('2027-03-28T00:40','00:50','02:04');
+  assert.equal(spring.leave.time,'00:56');assert.equal(spring.clockChange,true);
+  for(const end of ['01:30','02:04'])assert.equal(leg('2027-10-31T00:40','00:50',end),undefined);
+  assert.equal(leg('2027-03-28T00:40','01:30','02:04'),undefined);
+});

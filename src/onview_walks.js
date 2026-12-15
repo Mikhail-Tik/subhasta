@@ -520,14 +520,34 @@ function ovWaitLine(bound,rows){
   return `<small class="ow-bound" data-bound="${bound.status}">${esc(ovWaitText(bound,rows))}
     ${url?ovSource(url,ovText('Время в точке ','Time at stop ')+'0'+(bound.from+1)+' →'):''}</small>`;
 }
+/** @param {number} index @param {OvArrival[]} rows @param {OvVisitBound[]} bounds @param {boolean} [field] */
+function ovDepartureLine(index,rows,bounds,field=false){
+  const transfer=ovDeparture(index,rows,bounds);
+  const dest=rows[index];
+  if(!transfer||!dest.url)return '';
+  const {leave,minutes,start,unknownEnd,clockChange}=transfer;
+  const t=ovText,showDate=leave.day!==dest.day||dest.day!==rows[0].day;
+  return `<div class="ow-leave" data-leave-to="${dest.venueId}" role="group" aria-label="${t('Переход к сеансу без запаса','Walk to the next start with no margin')}">
+    ${field?`<strong>${ovSource(dest.url,ovVenueName(ovVenue(dest.venueId))+' →')}</strong>`:''}
+    <div>${t('Выход из точки ','Leave stop ')}0${index} <time datetime="${leave.day}T${leave.time}">${leave.time}</time>${showDate?ovDate(leave.day):''}</div>
+    <span aria-hidden="true">→</span>
+    <div>${t('Начало в точке ','Start at stop ')}0${index+1} <time datetime="${dest.day}T${start}">${start}</time>${showDate?ovDate(dest.day):''}</div>
+    <small>${minutes} ${t('мин пешком · ровно к началу, без запаса.','min on foot · right at the start, with no margin.')}
+      ${clockChange?t('В пути переводят часы.','Clocks change during this walk.'):''}
+      ${unknownEnd?t('Для одной из предыдущих программ время окончания не указано.','An earlier programme has no listed end time.'):''}
+      ${t('Учтите время на посещение и вход.','Allow extra time for visits and entry.')}</small>
+  </div>`;
+}
 /** @param {OnViewPlan} plan @param {OvArrival[]} rows */
 function ovArrivalPanel(plan,rows){
   if(!rows.length)return '';
   const bounds=ovVisitBounds(plan,rows);
+  const departures=rows.map((_,i)=>ovDepartureLine(i,rows,bounds));
   const t=ovText,risk=rows.some(ovEntryRisk)||bounds.some(ovEntryRisk);
   const shift=bounds.some(b=>ovWaitShiftsSession(rows[b.index],b));
   const title=risk?t('Проверьте время входа','Check admission times'):shift?
-    t('Сверьте сеанс после ожидания','Check the performance after waiting'):t('Время у каждой остановки','Arrival times');
+    t('Сверьте сеанс после ожидания','Check the performance after waiting'):departures.some(Boolean)?
+    t('Во сколько выйти к следующему сеансу','When to leave for the next session'):t('Время у каждой остановки','Arrival times');
   const last=rows[rows.length-1];
   const bound=bounds.find(b=>b.index===rows.length-1);
   const later=bound&&ovArrivalClock(bound,rows[0].day);
@@ -541,7 +561,7 @@ function ovArrivalPanel(plan,rows){
       <time datetime="${row.day}T${row.time}">${row.time}</time>
       <div>${row.day!==rows[0].day?`<small>${ovDate(row.day)}</small>`:''}0${i+1} · ${esc(ovVenueName(ovVenue(row.venueId)))}
         <small>${row.url?ovSource(row.url,ovArrivalLabel(row,bounds.find(b=>b.index===i))+' →'):esc(ovArrivalLabel(row))}</small>${ovWaitLine(bounds.find(b=>b.index===i),rows)}</div>
-    </div>`).join('')}
+    </div>${departures[i]}`).join('')}
   </details>`;
 }
 /** @param {OnViewPlan} p */

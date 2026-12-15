@@ -1109,3 +1109,45 @@ function ovVisitBounds(p,rows=ovWalkArrivals(p)){
   }
   return bounds;
 }
+
+// A walking deadline is not a promise of entry. Work backwards from the
+// single published or agreed start. Never choose a performance for the group.
+/** @param {number} index Destination stop in walking order
+ * @param {OvArrival[]} rows @param {OvVisitBound[]} bounds */
+function ovDeparture(index,rows,bounds){
+  const last=rows[index-1],dest=rows[index];
+  if(!last||!dest?.url||dest.starts?.length!==1||dest.status!=='before-start')return;
+  const minutes=dest.minutes-last.minutes;
+  if(minutes<=0||OV_FOOT[last.venueId]?.[dest.venueId]?.[1]!==minutes)return;
+  // A previous conflict or an overnight wait cannot silently rebook a visit.
+  if(bounds.some(b=>b.index<=index&&(ovEntryRisk(b)||b.day!==rows[b.index].day)))return;
+  const bound=bounds.find(b=>b.index===index);
+  if(bound&&bound.status!=='before-start')return;
+  const city=OV_VENUES.find(v=>v.venueId===dest.venueId)?.city;
+  if(!city)return;
+  const start=dest.starts[0],target=ovInstants(city,dest.day+'T'+start);
+  const meeting=ovInstants(city,rows[0].day+'T'+rows[0].time);
+  if(target.length!==1||meeting.length!==1||
+    target[0]<=meeting[0]+(dest.minutes+(bound?.delay||0))*60000)return;
+  // Ambiguous starts and ends are not usable constraints. For timed events
+  // with no published finish show only the walking calculation and flag it.
+  let unknownEnd=false;
+  for(const row of rows.slice(0,index)){
+    if(ovEntryRisk(row))return;
+    if(row.status==='before-open'&&row.hours&&ovInstants(city,row.day+'T'+row.hours.open).length!==1)return;
+    if(!row.starts)continue;
+    if(!row.url||row.starts.length!==1)return;
+    const at=row.starts[0],begins=ovInstants(city,row.day+'T'+at);
+    if(begins.length!==1||begins[0]+(dest.minutes-row.minutes)*60000>=target[0])return;
+    const finish=row.finishes?.[at];
+    if(!finish){unknownEnd=true;continue;}
+    const ends=ovInstants(city,(finish.day||row.day)+'T'+finish.at);
+    if(!finish.url||ends.length!==1||ends[0]<=begins[0]||
+      ends[0]+(dest.minutes-row.minutes)*60000>=target[0])return;
+  }
+  const leave=ovWalkClock(city,target[0])(-minutes);
+  const civil=leave.day+'T'+leave.time;
+  if(ovInstants(city,civil).length!==1)return;
+  const clockChange=Date.parse(dest.day+'T'+start+'Z')-Date.parse(civil+'Z')!==minutes*60000;
+  return {leave,minutes,start,unknownEnd,clockChange};
+}

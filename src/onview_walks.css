@@ -264,6 +264,11 @@
 #v-onview .ow-arrival small{display:block;margin-top:4px;font:14px/1.45 var(--ui)}
 .ow-arrival a{color:var(--gilt);text-decoration:underline}
 .ow-arrival:last-child{margin-bottom:14px}
+.ow-leave{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin:8px 0 16px;padding:14px;background:var(--paper2);border-block:1px solid var(--rule2);font:14px/1.4 var(--ui);color:var(--ink)}
+.ow-leave>strong,.ow-leave>small{grid-column:1/-1;font:inherit;overflow-wrap:anywhere}
+.ow-leave>span{font:24px var(--read);color:var(--gilt)}
+.ow-leave>div:last-of-type{text-align:right}
+.ow-leave time{display:block;font:26px/1.25 var(--display);font-variant-numeric:tabular-nums}
 .ow-pair-time{color:var(--ink2);font:14px/1.45 var(--ui);padding:4px 0 4px 9px;border-left:2px solid var(--rule2);margin-bottom:6px}
 .ow-pair-time:empty{display:none}
 .ow-pair-time time{font:14px var(--mono);margin-inline-end:4px}
