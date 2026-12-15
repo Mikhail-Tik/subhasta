@@ -463,8 +463,9 @@ function ovWalkClock(city,instant){
  * coverage of the two stops, never popularity or ticket availability.
  * @param {string} city @param {string} first @param {string} second
  * @param {string} day @param {number} budget @param {string} [pinned] @param {boolean} [complete] @param {string} [when]
- * @param {string[]} [selected] Programmes already chosen on the original plan. */
-function ovFriendPairs(city,first,second,day,budget,pinned='',complete=false,when='',selected=[]){
+ * @param {string[]} [selected] Programmes already chosen on the original plan.
+ * @param {OnViewPlan['sessionChoice']} [sessions] */
+function ovFriendPairs(city,first,second,day,budget,pinned='',complete=false,when='',selected=[],sessions=undefined){
   const places=OV_VENUES.filter(v=>v.city===city&&!v.outdoorStop);
   const start=when?ovInstants(city,when):[];
   const project=start.length===1?ovWalkClock(city,start[0]):undefined;
@@ -487,7 +488,7 @@ function ovFriendPairs(city,first,second,day,budget,pinned='',complete=false,whe
     if(!project)return 0;
     const at=clock(minutes);
     const e=selectedEvents.find(e=>e?.venueId===v.venueId);
-    return Number(ovEntryRisk(ovArrivalCheck(v,at.day,at.time,e)));
+    return Number(ovEntryRisk(ovArrivalCheck(v,at.day,at.time,e,e&&sessions?.[e.id])));
   }
   const programmes=new Map([[day,new Set(OV_EVENTS.filter(e=>ovOnDay(e,day)).map(e=>e.venueId))]]);
   /** @param {string} stopDay @param {string} id */
@@ -692,23 +693,26 @@ const OV_EVENT_QUESTIONS=[
 // or waiting until opening. A clock comparison never establishes admission.
 /** @typedef {{status:'outdoor'|'unknown'|'unconfirmed'|'special'|'before-start'|'at-start'|'after-start'|'venue-closed'|'event-closed'|
  * 'before-open'|'within-hours'|'at-last-entry'|'after-last-entry'|'at-close'|'after-close',
- * starts?:string[],hours?:NonNullable<OnViewCalendar['hours']>[number],url?:string,note?:OnViewText}} OvArrivalCheck */
+ * agreed?:string,starts?:string[],hours?:NonNullable<OnViewCalendar['hours']>[number],url?:string,note?:OnViewText}} OvArrivalCheck */
 /** @typedef {OvArrivalCheck & {venueId:string,minutes:number,day:string,time:string}} OvArrival */
 /** Compare the civil time on the arrival date, including a change of day.
  * @param {OnViewVenue} v @param {string} day @param {string} time
- * @param {OnViewEvent} [event] @returns {OvArrivalCheck} */
-function ovArrivalCheck(v,day,time,event){
+ * @param {OnViewEvent} [event] @param {string} [choice] @returns {OvArrivalCheck} */
+function ovArrivalCheck(v,day,time,event,choice){
   if(v.outdoorStop)return {status:'outdoor'};
   const c=v.calendar,exception=c?.exceptions?.find(x=>x.day===day);
   if(event&&event.venueId===v.venueId){
     if(ovProvisional(event)||event.bySchedule||day<event.from||day>event.to||event.sessionDates&&!event.sessionDates.includes(day))
       return {status:'unconfirmed',url:event.dateUrl||event.url};
     if(event.starts){
-      const starts=event.starts[day],url=event.startUrls?.[day]||event.url;
-      if(!starts)return {status:'unconfirmed',url};
+      const list=event.starts[day],url=event.startUrls?.[day]||event.url;
+      if(!list)return {status:'unconfirmed',url};
+      // Keep a group commitment by event, local date and time, never by menu index.
+      const agreed=list.length>1?list.find(at=>choice===day+'T'+at):undefined;
+      const starts=agreed?[agreed]:list;
       // A missed matinee does not rule out an advertised evening performance.
       const next=starts.find(at=>at>=time);
-      return {status:!next?'after-start':next===time?'at-start':'before-start',starts,url};
+      return {status:!next?'after-start':next===time?'at-start':'before-start',starts,url,...(agreed?{agreed}:{})};
     }
     // A specific session, lecture or tour can have separate access.
     if(event.category!=='exhibition'||event.sessionDates||event.from===event.to)
@@ -732,7 +736,7 @@ function ovArrivalCheck(v,day,time,event){
 
 /** Input is a decoded plan. No timeline for missing, skipped or repeated
  * meeting times. Advance actual minutes, then project to the city's clock.
- * @param {Pick<OnViewPlan,'when'|'stops'|'subject'|'programmes'>} p
+ * @param {Pick<OnViewPlan,'when'|'stops'|'subject'|'programmes'|'sessionChoice'>} p
  * @returns {OvArrival[]} */
 function ovWalkArrivals(p){
   if(!p.when||!p.stops.length)return [];
@@ -752,7 +756,7 @@ function ovWalkArrivals(p){
     minutes+=leg;
     const {day,time}=clock(minutes);
     const event=chosen.find(e=>e?.venueId===venueId);
-    rows.push({venueId,minutes,day,time,...ovArrivalCheck(venue,day,time,event)});
+    rows.push({venueId,minutes,day,time,...ovArrivalCheck(venue,day,time,event,event&&p.sessionChoice?.[event.id])});
   }
   return rows;
 }

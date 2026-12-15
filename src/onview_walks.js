@@ -73,6 +73,7 @@ function ovSetStopProgramme(p,stop,key){
     if(key)p.programmes.push(key);
   }
   p.programmes=ovProgrammeKeys(p);
+  ovPruneSessions(p);
 }
 /** @param {OnViewPlan} p */
 function ovProgramCode(p){
@@ -80,11 +81,38 @@ function ovProgramCode(p){
   return ids.length?'~p1:'+ids.join('.'):'';
 }
 /** @param {OnViewPlan} p */
-const ovEncode=p=>[p.stops.join('.'),p.lensId,p.capacity,p.when,p.subject].join('~')+(p.copyId?'~'+p.copyId:'')+ovProgramCode(p);
+function ovSessions(p){
+  if(!p.sessionChoice)return [];
+  return ovWalkArrivals(p).flatMap((row,i)=>{
+    if(!row.agreed)return [];
+    const e=ovStopProgramme(p,row.venueId);
+    return e?[{e,i,at:row.agreed,day:row.day}]:[];
+  });
+}
+/** Only explicit choices on a valid arrival day are serialised. @param {OnViewPlan} p */
+function ovSessionCode(p){
+  const entries=ovSessions(p).map(r=>(r.i+1)+'-'+r.day.replaceAll('-','')+'-'+r.at.replace(':',''));
+  return entries.length?'~s1:'+entries.join('.'):'';
+}
+/** @param {OnViewPlan} p */
+function ovPruneSessions(p){
+  if(!p.sessionChoice)return false;
+  const kept=ovSessions(p),removed=kept.length<Object.keys(p.sessionChoice).length;
+  if(kept.length)p.sessionChoice=Object.fromEntries(kept.map(r=>[r.e.id,r.day+'T'+r.at]));
+  else delete p.sessionChoice;
+  return removed;
+}
+/** @param {OnViewPlan} p */
+function ovSessionSummary(p){
+  return ovSessions(p).map(r=>ovText(...r.e.title)+' · '+ovDate(r.day)+' · '+r.at).join(' / ');
+}
+/** @param {OnViewPlan} p */
+const ovEncode=p=>[p.stops.join('.'),p.lensId,p.capacity,p.when,p.subject].join('~')+(p.copyId?'~'+p.copyId:'')+ovProgramCode(p)+ovSessionCode(p);
 /** @param {string} code @returns {OnViewPlan|undefined} */
 function ovDecode(code){
   if(typeof code!=='string'||code.length>480)return;
   const parts=code.split('~');
+  const sessions=parts.at(-1)?.startsWith('s1:')?parts.pop()?.slice(3).split('.'):undefined;
   const suffix=parts.at(-1);
   let programmes;
   if(suffix?.startsWith('p1:')){
@@ -99,7 +127,20 @@ function ovDecode(code){
   if(ovLens(lensId).lensId!==lensId||!Number.isInteger(capacity)||capacity<2||capacity>10)return;
   if(when&&(!/^\d{4}-\d\d-\d\dT[0-2]\d:[0-5]\d$/.test(when)||!Number.isFinite(Date.parse(when+'Z'))||new Date(when+'Z').toISOString().slice(0,16)!==when))return;
   if(subject&&!ovWorks.has(subject)&&!stops.includes(ovEventIndex.get(subject)?.venueId||''))return;
+  /** @type {OnViewPlan} */
   const plan={stops,lensId,capacity,when,subject,copyId,programmes};
+  if(sessions){
+    if(!when||sessions.length>stops.length)return;
+    plan.sessionChoice={};
+    for(const encoded of sessions){
+      const m=/^([1-4])-(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)$/.exec(encoded);
+      if(!m)return;
+      const e=ovStopProgramme(plan,stops[Number(m[1])-1]);
+      if(!e||plan.sessionChoice[e.id])return;
+      plan.sessionChoice[e.id]=m[2]+'-'+m[3]+'-'+m[4]+'T'+m[5]+':'+m[6];
+    }
+    // Re-encoding also verifies the source document, clock, date, order and stop.
+  }
   return ovEncode(plan)===code?plan:undefined;
 }
 /** @param {string} id */
@@ -300,6 +341,11 @@ function ovSubject(p){
 /** @param {OvArrival} row */
 function ovArrivalLabel(row){
   const t=ovText,h=row.hours;
+  if(row.agreed){
+    const chosen=t('Выбрано ','Selected ')+row.agreed;
+    return chosen+(row.status==='after-start'?t(' · После начала',' · Already started'):
+      row.status==='at-start'?t(' · Запаса нет',' · No margin'):'');
+  }
   switch(row.status){
     case 'before-open':return t('Открытие в ','Opens at ')+h?.open;
     case 'within-hours':return h?.lastEntry?t('Последний вход в ','Last entry at ')+h.lastEntry:t('Закрытие в ','Closes at ')+h?.close;
@@ -369,7 +415,8 @@ function ovProgramLines(p){
       e.bySchedule||p.when&&!ovOnDay(e,arrivals[i]?.day||p.when.slice(0,10))?t(' · Сеанс не подтверждён',' · Session unconfirmed'):'';
     const at=arrivals[i]?.day;
     const times=at&&e.starts?.[at];
-    const period=times?ovDate(at)+' · '+times.join(' / '):ovPeriod(e);
+    const picked=arrivals[i]?.agreed;
+    const period=times?ovDate(at)+' · '+(picked?t('Выбрано ','Selected ')+picked:times.join(' / ')):ovPeriod(e);
     return ['0'+(i+1)+' · '+ovVenueName(ovVenue(id))+' · '+t(...e.title)+' · '+period+label];
   });
   if(programme.length)lines.push(...programme,t('Уточните сеансы и билеты у организаторов.','Check times and tickets with each organiser.'));
@@ -382,8 +429,8 @@ function ovProgramLines(p){
 function ovMeetingProgramme(p){
   const work=ovWorks.has(p.subject)?p.subject:'';
   const events=p.stops.map(id=>ovStopProgramme(p,id)?.id).filter(Boolean);
-  if(!work&&events.length===1)return events[0]||'';
-  return work+(events.length?'~p1:'+events.join('.'):'');
+  const legacy=!work&&events.length===1?events[0]||'':work+(events.length?'~p1:'+events.join('.'):'');
+  return legacy+ovSessionCode(p);
 }
 /** @param {OnViewPlan} p */
 function ovInviteText(p){
@@ -456,7 +503,7 @@ function ovShowBookmark(panel,p){
 /** A local headcount applies to one time, route, copy and programme.
  * Preserve existing storage keys, including those made before p1.
  * @param {OnViewPlan} p */
-const ovAttendanceKey=p=>ovWalkKey+'.group.'+[p.stops.join('.'),p.when,p.subject].join('~')+(p.copyId?'~'+p.copyId:'')+ovProgramCode(p);
+const ovAttendanceKey=p=>ovWalkKey+'.group.'+[p.stops.join('.'),p.when,p.subject].join('~')+(p.copyId?'~'+p.copyId:'')+ovProgramCode(p)+ovSessionCode(p);
 /** Show only the fields that changed. Nothing about answers or attendance
  * goes in the new link, and an old invitation must keep working as sent.
  * @param {HTMLElement} el @param {OnViewPlan} before @param {OnViewPlan} after
@@ -469,8 +516,13 @@ function ovMeetingChange(el,before,after,count,focus){
   /** @param {OnViewPlan} v */
   const programme=v=>v.stops.flatMap(id=>{
     const a=ovStopProgramme(v,id);
-    if(!a||a.id===ovStopProgramme(v===before?after:before,id)?.id)return [];
-    return [t(...a.title)];
+    if(!a)return [];
+    const other=v===before?after:before;
+    const value=v.sessionChoice?.[a.id];
+    const same=a.id===ovStopProgramme(other,id)?.id;
+    if(same&&value===other.sessionChoice?.[a.id])return [];
+    return [t(...a.title)+(value?' · '+ovDate(value.slice(0,10))+' · '+value.slice(11):
+      same?t(' · Без выбора',' · No preference'):'')];
   }).join(' · ');
   /** @param {OnViewPlan} v */
   const route=v=>v.stops.flatMap((id,i)=>
@@ -553,10 +605,19 @@ function ovWalkView(el,p){
     const candidates=ovVisitOptions(id,stopDay);
     if(!selected&&(join||!candidates.length))return '';
     const menu=selected&&!candidates.includes(selected)?[selected,...candidates]:candidates;
+    const row=arrivals[stops.indexOf(id)];
+    const times=selected&&row?.starts&&selected.starts?.[stopDay];
+    const group='ow-time-'+id;
+    const sessions=selected&&times&&times.length>1?join?
+      row.agreed?`<strong class="ow-agreed">${t('Выбрано ','Selected ')}${row.agreed} · ${esc(ovDate(stopDay))}</strong>`:'':
+      `<fieldset class="ow-sessions"><legend>${t('Сеанс','Performance')} · ${esc(ovDate(stopDay))}</legend>
+        <div>${['',...times].map((time,i)=>`<label><input type="radio" name="${group}" id="${group}-${i}"
+          data-session-at="${id}" value="${time}"${time===(row.agreed||'')?' checked':''}>
+          <span>${time||t('Без выбора','No preference')}</span></label>`).join('')}</div></fieldset>`:'';
     const entry=selected?`<div class="ow-selected" data-selected-event="${selected.id}">
       <a href="#onview/events/${selected.id}">${esc(t(...selected.title))} →</a>
       <small>${esc(ovPeriod(selected))} · ${ovProgrammeSource(selected,t('Организатор →','Organiser →'))}</small>
-      ${ovProvisional(selected)?ovEventLabel(selected):''}
+      ${sessions}${ovProvisional(selected)?ovEventLabel(selected):''}
       ${p.when&&!ovOnDay(selected,stopDay)?`<small class="ow-unconfirmed">${t('На дату посещения не подтверждено.','Not confirmed for the visit date.')}</small>`:''}
     </div>`:'';
     if(join)return entry;
@@ -648,7 +709,7 @@ function ovWalkView(el,p){
       const event=ovEventIndex.get(a.subject),work=ovWorks.get(a.subject);
       const theme=event?t(...event.title):work?ovTitle(work):'';
       const chosen=ovProgrammeKeys(a).map(id=>ovEventIndex.get(id)).map(e=>e?t(...e.title):'');
-      const meta=[t(...ovLens(a.lensId).name),t('мест ','capacity ')+a.capacity,theme,...chosen,
+      const meta=[t(...ovLens(a.lensId).name),t('мест ','capacity ')+a.capacity,theme,...chosen,ovSessionSummary(a),
         a.copyId?t('копия ','copy ')+a.copyId.slice(0,4).toUpperCase():''].filter(Boolean).join(' · ');
       return `<div><a href="#onview/${incoming?'':'walk/'}${s}">${incoming?t('Приглашение · ','Invitation · '):''}${esc(ovWalkTitle(a))} · ${esc(ovTime(a))} · ${ovDistance(a)} →<small>${esc(meta)}</small></a>${btn('delete',t('Удалить','Remove'),'data-key="'+s+'" aria-label="'+esc([t('Удалить','Remove'),ovWalkTitle(a),ovTime(a),meta].join(' · '))+'"')}</div>`;
     }).join('')}</div>`:''}
@@ -663,6 +724,7 @@ function ovWalkView(el,p){
     const prior=p.programmes?.length||0;
     p.programmes=ovProgrammeKeys(p);
     const dropped=prior>p.programmes.length;
+    const unset=ovPruneSessions(p);
     if(!join&&ovAttendanceKey(p)!==slotsKey&&latestCount()>1){
       const before=ovDecode(code);
       if(before){
@@ -685,7 +747,8 @@ function ovWalkView(el,p){
     }
     setHash(ovWalkHash());ovWalkView(el,p);
     if(focus)focusEl($(focus,el)||$('#ow-start',el)||$('.ow-actions button',el));
-    if(detached||dropped)notify(t('Событие убрано, его площадки нет в маршруте.','Event removed because its venue is no longer a stop.'));
+    if(unset)notify(t('Изменился день прибытия. Выберите сеанс заново.','Arrival day changed. Choose a performance again.'));
+    else if(detached||dropped)notify(t('Событие убрано, его площадки нет в маршруте.','Event removed because its venue is no longer a stop.'));
   }
   /** @param {string} text */
   const notify=text=>{$('.ow-notice',el).textContent=text;};
@@ -732,7 +795,7 @@ function ovWalkView(el,p){
       const pinned=locked?.venueId||'';
       const info=$('#ow-keep-info',el);
       if(info)info.textContent=locked?ovVenueName(ovVenue(pinned))+' · '+t(...locked.title):'';
-      const {pairs:all,minimum}=ovFriendPairs(city,ovTaste.first,ovTaste.second,visit,budget,pinned,true,p.when,fixedEvents.map(e=>e.id));
+      const {pairs:all,minimum}=ovFriendPairs(city,ovTaste.first,ovTaste.second,visit,budget,pinned,true,p.when,fixedEvents.map(e=>e.id),p.sessionChoice);
       const offset=ovTaste.offset>=all.length?0:ovTaste.offset;
       const pairs=all.slice(offset,offset+3);
       ovTaste.offset=offset;
@@ -775,6 +838,7 @@ function ovWalkView(el,p){
           }
           if(!stored||candidate)ovSetStopProgramme(draft,id,stored);
         }
+        ovPruneSessions(draft);
         plans.set(tag,draft);
         return `<article class="ow-pair">
           <div class="ow-row ow-option-leg">${esc(ovLeg(leg))}
@@ -840,6 +904,8 @@ function ovWalkView(el,p){
             const selected=ovStopProgramme(draft,id);
             buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.chooseEvent===selected?.id)));
             caption.innerHTML=selected?`<small>${t('В плане','In this plan')} · ${esc(t(...selected.title))}
+              ${draft.sessionChoice?.[selected.id]?t(' · Выбрано ',' · Selected ')+draft.sessionChoice[selected.id].slice(11):
+                p.sessionChoice?.[selected.id]?t(' · Другой день, выберите сеанс заново',' · Different day, choose the performance again'):''}
               ${ovOnDay(selected,day)?'':t(' · На эту дату не подтверждено',' · Not confirmed for this date')}</small>`:'';
             link.href='#onview/walk/'+ovEncode(draft);
           };
@@ -893,6 +959,17 @@ function ovWalkView(el,p){
     if(node.hasAttribute('data-taste'))return;
     node.onchange=()=>{
       const key=node.value;
+      if(node.dataset.sessionAt&&!join){
+        const stop=node.dataset.sessionAt,e=ovStopProgramme(p,stop);
+        const day=arrivals.find(r=>r.venueId===stop)?.day;
+        const times=e&&day&&e.starts?.[day];
+        if(!e||!day||!times||times.length<2||key&&!times.includes(key))return;
+        p.sessionChoice={...p.sessionChoice};
+        if(key)p.sessionChoice[e.id]=day+'T'+key;
+        else delete p.sessionChoice[e.id];
+        update('#'+node.id);
+        return;
+      }
       if(node.dataset.showAt&&!join){
         const stop=node.dataset.showAt;
         if(!stops.includes(stop)||key&&ovEventIndex.get(key)?.venueId!==stop)return;
@@ -1023,7 +1100,7 @@ function ovWalkView(el,p){
       if(join){
         const i=ovVolunteer.get(p);
         data.text=[t('Я иду! Подтверди, пожалуйста, моё место.','I’m in! Please confirm my spot.'),
-          ovTime(p),i===undefined?'':t('Могу провести наблюдение ','I can lead observation ')+ovLeadLabel(p,i)].filter(Boolean).join('\n');
+          ovTime(p),ovSessionSummary(p),i===undefined?'':t('Могу провести наблюдение ','I can lead observation ')+ovLeadLabel(p,i)].filter(Boolean).join('\n');
       }
       return ovSend(data,el);
     }

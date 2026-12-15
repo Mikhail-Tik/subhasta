@@ -274,3 +274,15 @@
 .ow-themed details{border-top:1px solid var(--rule2);margin-inline-start:14px}
 .ow-themed details a{margin:0 0 8px 15px}
 @media(max-width:720px){.ow-origins{grid-template-columns:minmax(0,1fr)}}
+
+/* The chosen start is part of the invitation. Keep the native radio group
+   for arrow-key navigation and a visible focus ring on its label. */
+.ow-sessions{min-width:0;border:0;margin:10px 0 4px;padding:0}
+.ow-sessions legend,.ow-agreed{display:block;padding:0;margin-bottom:6px;font:500 14px/1.5 var(--ui)}
+.ow-sessions>div{display:flex;flex-wrap:wrap;gap:6px}
+.ow-sessions label{display:flex;position:relative;cursor:pointer}
+.ow .ow-sessions input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.ow .ow-sessions label span{display:flex;align-items:center;min-height:44px;padding:0 12px;
+  border:1px solid var(--rule2);font:14px/1.3 var(--ui);font-variant-numeric:tabular-nums;color:var(--ink)}
+.ow .ow-sessions input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ow .ow-sessions input:focus-visible+span{outline:2px solid var(--gilt);outline-offset:2px}

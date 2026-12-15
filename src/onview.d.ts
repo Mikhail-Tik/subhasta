@@ -148,6 +148,7 @@ interface OnViewRoute {
   title:OnViewText
 }
 interface OnViewPlan {
+  sessionChoice?:Record<string,string>
   programmes?:string[]
   copyId?:string
   lensId:string

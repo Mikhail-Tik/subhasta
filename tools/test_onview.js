@@ -1242,3 +1242,5 @@ test('Tula joins three addresses, a winter schedule, two matinees and 36 documen
   for(const v of stops)for(const dest of stops)if(v!==dest)assert(OV_FOOT[v][dest][0]>0);
   assert.deepEqual(OV_FOOT[a][b].map((v,i)=>v+OV_FOOT[b][c][i]),[1694,23]);
 });
+
+require('./test_onview_sessions');

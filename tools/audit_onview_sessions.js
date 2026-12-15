@@ -1,0 +1,135 @@
+'use strict';
+// Keep the meeting time and the selected performance distinct in every view.
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const {chromium}=require('playwright');
+const {server}=require('./audit_onview');
+const {OV_EVENTS}=require('./check_onview');
+async function audit(){
+  await new Promise(done=>server.listen(0,'127.0.0.1',done));
+  const base='http://127.0.0.1:'+server.address().port+'/index.html#onview/';
+  const browser=await chromium.launch({executablePath:process.env.CHROME,headless:true});
+  const errors=[],directory=process.env.OV_SHOTS;
+  try{
+    const context=await browser.newContext({reducedMotion:'reduce',colorScheme:'light',viewport:{width:390,height:844}});
+    const p=await context.newPage();
+    p.setDefaultTimeout(12000);
+    p.on('pageerror',e=>errors.push(e.message));
+    p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+    await p.addInitScript(()=>{
+      localStorage.setItem('subhasta.seen','true');
+      Object.defineProperty(navigator,'share',{value:async data=>{window.sent=data;}});
+    });
+    await p.clock.setFixedTime(new Date('2026-12-15T10:00:00Z'));
+    const get=s=>p.locator(s),click=s=>get(s).first().click();
+    const code='spb-mariinsky.spb-mariinsky-2~art~4~2026-12-31T12:56~spb-magic-flute-mariinsky';
+    const host=base+'walk/'+code,early='~s1:2-20261231-1300',late='~s1:2-20261231-1800';
+    const radio='.ow-sessions input';
+    const choose=async value=>click(radio+'[value="'+value+'"]');
+    await p.goto(host);
+    await p.waitForSelector(radio);
+    await p.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+    if(directory)fs.mkdirSync(directory,{recursive:true});
+    let layouts=0;
+    for(const lang of ['ru','en']){
+      await p.goto(host);
+      if(await p.getAttribute('html','lang')!==lang)await click('#langBtn');
+      await p.waitForSelector('html[lang='+lang+'] .ow-sessions');
+      assert.equal(await get(radio+':checked').inputValue(),'');
+      assert.match(await get('[data-arrival=before-start]').textContent(),/18:00/);
+      await get(radio).first().focus();
+      await p.keyboard.press('ArrowRight');
+      await p.waitForURL(host+early);
+      const text=lang==='ru'?'Выбрано 13:00':'Selected 13:00';
+      assert.equal(await get(radio+':focus').inputValue(),'13:00');
+      const row=get('.ow-arrival[data-arrival=after-start]');
+      assert((await row.innerText()).includes(text));
+      assert.equal(await row.locator('time').textContent(),'13:01');
+      await p.keyboard.press('ArrowRight');
+      await p.waitForURL(host+late);
+      assert.equal(await get(radio+':checked').inputValue(),'18:00');
+      await choose('');
+      await p.waitForURL(host);
+      await choose('13:00');
+      for(const theme of ['light','dark']){
+        if(await p.evaluate(()=>document.documentElement.dataset.theme||'light')!==theme)await click('#themeBtn');
+        await p.waitForSelector(radio+':checked');
+        for(const width of [320,390,834,1440,1920]){
+          await p.setViewportSize({width,height:width<=390?844:1030});
+          await get('.ow-sessions').scrollIntoViewIfNeeded();
+          const issues=await p.evaluate(()=>[...document.querySelectorAll('.ow-selected,.ow-sessions,.ow-sessions span,body')]
+            .filter(n=>n.scrollWidth>n.clientWidth+1).map(n=>[n.className,n.scrollWidth,n.clientWidth]));
+          assert.deepEqual(issues,[],[lang,theme,width,JSON.stringify(issues)].join(' '));
+          if(width===390){
+            const problems=await p.evaluate(async()=>(await axe.run({include:['.ow-selected']})).violations
+              .filter(v=>['serious','critical'].includes(v.impact)).map(v=>[v.id,v.nodes[0].target,v.nodes[0].failureSummary]));
+            assert.deepEqual(problems,[]);
+            if(directory)await get('.ow-selected').screenshot({path:directory+'/performance-'+lang+'-'+theme+'.jpg',quality:92});
+          }
+          layouts++;
+        }
+      }
+      await p.setViewportSize({width:390,height:844});
+      await click('[data-ow=share]');
+      const sent=await p.evaluate(()=>window.sent);
+      assert.equal(sent.url,base+'join/'+code+early);
+      assert(sent.text.includes(text)&&!sent.text.includes('18:00'));
+      const [cal]=await Promise.all([p.waitForEvent('download'),click('[data-ow=ical]')]);
+      const file=fs.readFileSync(await cal.path(),'utf8').replaceAll('\r\n ','');
+      assert(file.includes(text)&&file.includes('DTSTART:20261231T095600Z')&&file.includes(early+'@onview.subhasta'));
+      await p.goto(sent.url);
+      await p.waitForSelector('.ow-agreed');
+      assert.equal(await get(radio).count(),0);
+      assert((await get('.ow-agreed').textContent()).includes(text));
+      await click('[data-ow=share]');
+      assert((await p.evaluate(()=>window.sent.text)).includes('13:00'));
+      await click('.ol-enter');
+      await click('[data-ol-next]');
+      await p.waitForSelector('#ol-arrival:not(:empty)');
+      assert((await get('#ol-arrival').innerText()).includes(text));
+      await click('#ol-route a');
+      await p.waitForSelector('.ow-agreed');
+      assert.equal(p.url(),sent.url);
+    }
+    await p.goto(host+early);
+    await p.waitForSelector('.ow-sessions');
+    await click('[data-ow=plus]');await click('[data-ow=plus]');
+    await choose('18:00');
+    await p.waitForSelector('dialog[open]');
+    assert.match(await get('.ow-change').innerText(),/3 \/ 4/);
+    assert.match(await get('.ow-diff').innerText(),/13:00[\s\S]*18:00/);
+    assert.equal(p.url(),host+early);
+    await p.keyboard.press('Escape');
+    await p.waitForSelector(radio+':focus');
+    assert.equal(await get(radio+':checked').inputValue(),'13:00');
+    await click('[data-ow=plus]');
+    await choose('18:00');
+    await p.waitForSelector('dialog[open]');
+    assert.match(await get('.ow-change').innerText(),/4 \/ 4/);
+    await click('[data-fork]');
+    await p.waitForURL(/~[0-9a-f]{16}~s1:2-20261231-1800$/);
+    await p.waitForSelector(radio+'[value="18:00"]:checked');
+    assert.match(await get('.ow-attend').innerText(),/1\s*\/\s*4/);
+    await p.goto(host+early);
+    await p.waitForSelector('[data-ow=share]:disabled');
+    const tula='tul-oktava.tul-drama~art~4~2026-12-26T10:40~tul-space~p1:tul-prince';
+    await p.goto(base+'walk/'+tula);
+    await p.waitForSelector(radio+'[value="11:00"]');
+    await choose('11:00');
+    await p.waitForURL(base+'walk/'+tula+'~s1:2-20261226-1100');
+    await p.reload();
+    await p.waitForSelector(radio+'[value="11:00"]:checked');
+    await get('#ow-when').fill('2026-12-27T10:40');
+    await get('#ow-when').blur();
+    await p.waitForURL(base+'walk/'+tula.replace('-26T','-27T'));
+    assert.equal(await get(radio+':checked').inputValue(),'');
+    assert.match(await get('.ow-notice').textContent(),/Arrival day changed/);
+    await choose('14:00');
+    await get('#ow-show-tul-drama').selectOption('tul-nutcracker');
+    assert(!p.url().includes('~s1:'));
+    assert.equal(await get(radio).count(),0);
+    assert.deepEqual(errors,[]);
+    console.log('PASS · '+layouts+' performance layouts, RU/EN, axe, arrows, invitations, calendar, HUD, fork and reset');
+  }finally{await browser.close();}
+}
+audit().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());
