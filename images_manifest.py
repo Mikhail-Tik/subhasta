@@ -99,7 +99,7 @@ IMAGES = [
 ("picabia-udnie","Francis Picabia","Udnie (Young American Girl)","1913","Centre Pompidou, Paris","https://raw.githubusercontent.com/jcjohnson/fast-neural-style/master/images/styles/udnie.jpg","50% 50%"),
 ("leger-contrast","Fernand Léger","Contrast of Forms","1913","Museum of Modern Art, New York","https://raw.githubusercontent.com/xunhuang1995/AdaIN-style/master/input/style/contrast_of_forms.jpg","50% 50%"),
 # Asian
-("hokusai-wave","Katsushika Hokusai","The Great Wave off Kanagawa","c. 1831","Metropolitan Museum of Art, New York (impression)","https://raw.githubusercontent.com/misha260/appmobile/claude/bold-cori-o6j3pn/assets/great-wave.jpg","50% 50%"),
+("hokusai-wave","Katsushika Hokusai","Under the Wave off Kanagawa (The Great Wave)","ca. 1830–1832","The Metropolitan Museum of Art, New York (JP1847)","https://images.metmuseum.org/CRDImages/as/original/DP130155.jpg","50% 50%"),
 ("hokusai-fuji","Katsushika Hokusai","Fine Wind, Clear Morning (Red Fuji)","c. 1830–32","Thirty-Six Views of Mount Fuji","https://raw.githubusercontent.com/BhavyaAk25/GOART-Art-Gallery/main/public/paintings/hokusai-red-fuji.jpg","50% 50%"),
 ("hokusai-cranes","Katsushika Hokusai","Cranes on a Snowy Pine","c. 1834","Hanging scroll","https://raw.githubusercontent.com/BhavyaAk25/GOART-Art-Gallery/main/public/paintings/hokusai-cranes-pine.jpg","50% 30%"),
 # Undertow additions (found 4 Oct 2026)

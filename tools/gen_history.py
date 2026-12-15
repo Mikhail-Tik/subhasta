@@ -53,7 +53,9 @@ def event_row(e, default_tier, source):
     if kind not in KINDS: kind = 'event'
     tier = e.get('tier')
     tier = int(tier) if tier in (1, 2, 3, '1', '2', '3') else default_tier
-    row = {'id': e.get('id') or re.sub(r'[^a-z0-9]+', '-', clean(e['n']).lower())[:40], 'n': clean(e['n']), 'from': f, 'to': max(f, t), 'kind': kind, 'tier': tier, 'c': century_of(f), 't': clean(e.get('t')), 'src': e['src'], 'vf': e.get('vf', 'S')}
+    paragraphs = str(e.get('t') or '').split('\n\n')
+    body = '\n\n'.join(clean(p) for p in paragraphs if p.strip())
+    row = {'id': e.get('id') or re.sub(r'[^a-z0-9]+', '-', clean(e['n']).lower())[:40], 'n': clean(e['n']), 'from': f, 'to': max(f, t), 'kind': kind, 'tier': tier, 'c': century_of(f), 't': body, 'src': e['src'], 'vf': e.get('vf', 'S')}
     if isinstance(e.get('route'), list) and len(e['route']) >= 2 and all(ll_ok(p) for p in e['route']):
         row['route'] = [swap(p) for p in e['route']]
         wh = e.get('when')

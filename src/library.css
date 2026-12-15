@@ -43,6 +43,10 @@
 .lv-cap i{font-style:italic}
 .lv-cap .lv-c{color:#cfc8ba}
 .lv-cap .lv-pd{color:#9a958b;font-family:var(--ui);font-size:12px}
+.lv-dossier summary{cursor:pointer}
+.lv-dossier[open]{max-height:32vh;overflow:auto}
+.lv-dossier p{margin:.5em 0}
+html:not([lang="ru"]) .lib-ru,html[lang="ru"] .lib-en,html:not([lang="ru"]) .lv-dossier [lang="ru"],html[lang="ru"] .lv-dossier [lang="en"]{display:none}
 .lv-cap a{color:var(--gilt2)}
 .lv-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .lv-b{border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:5px 11px;font-size:12.5px;color:#f1ebdd;background:rgba(255,255,255,.04);cursor:pointer;white-space:nowrap}

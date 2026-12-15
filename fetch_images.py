@@ -2,23 +2,43 @@
 # fetch_images.py — download the public-domain pictures listed in images_manifest.py into data/raw_img, write the
 # page-size JPEG (max 1600 px) to build/img/<id>.jpg and the thumbnail (max 480 px) to build/img/t/<id>.jpg, and
 # merge each picture's record (artist, title, year, collection, size, focal point, average colour, source repo)
-# into data/images_meta.json. Needs Pillow and network access to raw.githubusercontent.com (a file already in
-# data/raw_img/<id>.bin is not fetched again). With ids as arguments, only those pictures are processed.
+# into data/images_meta.json. Needs Pillow and network access to the manifest's image hosts (a file already in
+# data/raw_img/<id>.bin is reused while its source URL is unchanged). With ids as arguments, only those pictures are processed.
 import os, sys, json, subprocess, concurrent.futures as cf
+import tempfile
+from urllib.parse import urlsplit
 from PIL import Image, ImageOps, ImageStat
 ROOT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ROOT)
 from images_manifest import IMAGES
 RAW = f'{ROOT}/data/raw_img'; OUT = f'{ROOT}/build/img'; THUMB = f'{ROOT}/build/img/t'
 os.makedirs(RAW, exist_ok=True); os.makedirs(OUT, exist_ok=True); os.makedirs(THUMB, exist_ok=True)
+meta_path = f'{ROOT}/data/images_meta.json'
+meta = json.load(open(meta_path, encoding='utf-8')) if os.path.exists(meta_path) else {}
+with open(f'{ROOT}/data/picture_dossiers.json', encoding='utf-8') as f:
+    dossiers = json.load(f)
+
 def fetch(e):
     id_, url = e[0], e[5]
     dst = f'{RAW}/{id_}.bin'
-    if not os.path.exists(dst) or os.path.getsize(dst) < 20000:
-        r = subprocess.run(['curl', '-sS', '-m', '120', '-L', '-o', dst, url], capture_output=True, text=True)
-        if r.returncode != 0: return (id_, 'curl fail ' + r.stderr[:80])
+    source_changed = id_ in meta and meta[id_].get('u') != url
+    if source_changed or not os.path.exists(dst) or os.path.getsize(dst) < 20000:
+        with tempfile.TemporaryDirectory(dir=RAW) as tmpdir:
+            staged = os.path.join(tmpdir, id_ + '.bin')
+            result = subprocess.run(['curl', '-fsSL', '-m', '120', '-o', staged, url], capture_output=True, text=True)
+            if result.returncode:
+                return (id_, 'curl fail ' + result.stderr[:80])
+            try:
+                with Image.open(staged) as downloaded:
+                    downloaded.load()
+                # Move only a validated download; retain the old source on failure.
+                os.replace(staged, dst)
+            except (OSError, ValueError) as ex:
+                return (id_, 'image fail ' + str(ex)[:60])
     try:
-        im = Image.open(dst); im.load()
-    except Exception as ex:
+        with Image.open(dst) as source:
+            source.load()
+            im = source.copy()
+    except (OSError, ValueError) as ex:
         return (id_, 'decode fail ' + str(ex)[:60])
     im = ImageOps.exif_transpose(im).convert('RGB')
     w, h = im.size
@@ -41,15 +61,17 @@ print('ok', len(ok), 'bad', len(bad)); print(bad)
 # Merge into the existing registry: an entry that fails to fetch keeps its previous record (the JPEGs are already in
 # build/img and published in the artifact); an id that is in the registry but no longer in the manifest is an error,
 # because the app may still reference it.
-meta_path = f'{ROOT}/data/images_meta.json'
-meta = json.load(open(meta_path, encoding='utf-8')) if os.path.exists(meta_path) else {}
 manifest_ids = {e[0] for e in IMAGES}
 missing = sorted(k for k in meta if k not in manifest_ids)
 if missing:
     sys.exit(f'images_manifest.py no longer lists {missing}, which are in data/images_meta.json; remove them from the data (tools/lint_data.js shows the references) before deleting them from the registry')
 for r in ok:
     e = next(x for x in IMAGES if x[0] == r[0])
-    meta[r[0]] = {'a': e[1], 't': e[2], 'y': e[3], 'c': e[4], 'w': r[2][0], 'h': r[2][1], 'fp': e[6], 'avg': r[4], 'src': e[5].split('/')[3] + '/' + e[5].split('/')[4], 'u': e[5], 'ow': r[5][0], 'oh': r[5][1]}   # u, ow, oh: the source file and its size, for the viewer's 'original' link
+    url = urlsplit(e[5])
+    credit = '/'.join(url.path.strip('/').split('/')[:2]) if url.hostname == 'raw.githubusercontent.com' else url.hostname
+    meta[r[0]] = {'a': e[1], 't': e[2], 'y': e[3], 'c': e[4], 'w': r[2][0], 'h': r[2][1], 'fp': e[6], 'avg': r[4], 'src': credit, 'u': e[5], 'ow': r[5][0], 'oh': r[5][1]}   # u, ow, oh: the source file and its size, for the viewer's 'original' link
+    if r[0] in dossiers:
+        meta[r[0]]['dossier'] = dossiers[r[0]]
 for r in bad:
     if r[0] not in meta:
         print('new image not fetched and not in the registry:', r)

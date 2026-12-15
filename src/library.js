@@ -19,7 +19,14 @@ function libCity(m){const c=String((m&&m.c)||'').replace(/\(.*?\)/g,'');if(!c||/
 const libMoves=m=>m&&m.a?movesOf(m.a):[];
 /* one record per picture, built once */
 let LIB=null;
-function libAll(){if(LIB)return LIB;LIB=libIds().map(id=>{const m=IMG[id];const y=libYear(m);return {id,m,y:y==null?99999:y,city:libCity(m),mv:libMoves(m).map(x=>x.id),s:norm(`${m.a} ${m.t} ${m.y} ${m.c} ${libMoves(m).map(x=>x.n).join(' ')}`)};}).sort((a,b)=>a.y-b.y||a.m.a.localeCompare(b.m.a));return LIB;}
+function libBilingual(en,ru){
+  if(!ru)return esc(en);
+  return `<span class="lib-en" lang="en" translate="no">${esc(en)}</span><span class="lib-ru" lang="ru" translate="no">${esc(ru)}</span>`;
+}
+function libLabel(m,key,fallback){
+  return libBilingual(fallback??m[key],m.dossier?.ruLabels?.[key]);
+}
+function libAll(){if(LIB)return LIB;LIB=libIds().map(id=>{const m=IMG[id];const y=libYear(m);return {id,m,y:y==null?99999:y,city:libCity(m),mv:libMoves(m).map(x=>x.id),s:norm(`${Object.values(m.dossier?.ruLabels||{}).join(' ')} ${m.a} ${m.t} ${m.y} ${m.c} ${libMoves(m).map(x=>x.n).join(' ')}`)};}).sort((a,b)=>a.y-b.y||a.m.a.localeCompare(b.m.a));return LIB;}
 const libs={q:'',era:'all',mv:'all',city:'all',sort:'year'};
 function libFilter(){const all=libAll();const era=LIB_ERAS.find(e=>e[0]===libs.era)||LIB_ERAS[0];const ql=norm(libs.q);
   let L=all.filter(r=>(r.y>=era[2]&&r.y<=era[3]||(libs.era==='all'))&&(libs.mv==='all'||r.mv.includes(libs.mv))&&(libs.city==='all'||r.city===libs.city)&&(!ql||r.s.includes(ql)));
@@ -48,7 +55,7 @@ function libDraw(){const el=$('#v-library');if(!el)return;const L=libFilter();co
   $('#librail',el).innerHTML=cs.map(c=>`<button class="lc${lit.get(c)?' on':''}" data-cent="${c}" title="${lit.get(c)||0} of ${cents.get(c)} pictures from the ${esc(wdYear(c))}s" aria-label="${c<1000?esc(wdYear(c)):String(c)}: ${lit.get(c)||0} shown of ${cents.get(c)}" aria-pressed="${libCent===c}"><i style="height:${Math.round(100*(cents.get(c)/max))}%"><b style="height:${Math.round(100*((lit.get(c)||0)/cents.get(c)))}%"></b></i><span>${c<1000?esc(wdYear(c)):String(c)}</span></button>`).join('');
   $$('#librail .lc',el).forEach(b=>b.addEventListener('click',()=>{const c=+b.dataset.cent;libs.q=`${c}`;const q=$('#libq',el);if(q)q.value='';libs.q='';libs.era='all';$$('[data-era]',el).forEach(x=>{const on=x.dataset.era==='all';x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on));});libCent=libCent===c?null:c;libDraw();}));
   const show=libCent==null?L:L.filter(r=>Math.floor(r.y/100)*100===libCent);
-  $('#libwall',el).innerHTML=show.length?show.map(r=>`<a href="#" class="lw" data-lb="${esc(r.id)}" data-list="wall" style="--avg:${esc(r.m.avg||'#222')}"><img src="img/t/${esc(r.id)}.jpg" alt="${esc(r.m.a+', '+r.m.t)}" loading="lazy" decoding="async" width="${r.m.w}" height="${r.m.h}"><span class="lw-cap"><b>${esc(r.m.a)}</b><em>${esc(r.m.t)}</em><small>${esc(r.m.y)}${r.city?` · ${esc(r.city)}`:''}</small></span></a>`).join(''):'<div class="libempty">Nothing matches. Widen the era, or clear the search.</div>';
+  $('#libwall',el).innerHTML=show.length?show.map(r=>`<a href="#" class="lw" data-lb="${esc(r.id)}" data-list="wall" style="--avg:${esc(r.m.avg||'#222')}"><img src="img/t/${esc(r.id)}.jpg" alt="${esc(r.m.a+', '+r.m.t)}" loading="lazy" decoding="async" width="${r.m.w}" height="${r.m.h}"><span class="lw-cap"><b>${libLabel(r.m,'a')}</b><em>${libLabel(r.m,'t')}</em><small>${libLabel(r.m,'y')}${r.city?` · ${libLabel(r.m,'city',r.city)}`:''}</small></span></a>`).join(''):'<div class="libempty">Nothing matches. Widen the era, or clear the search.</div>';
   const st=$('#v-library .status');if(st)st.innerHTML=`<span class="chip">${show.length} of ${all.length}</span>${libCent!=null?`<button class="chip" id="libclear">${esc(wdYear(libCent))}s × </button>`:''}`;const cl=$('#libclear',el);if(cl)cl.addEventListener('click',()=>{libCent=null;libDraw();});
   LIB_LIST=show.map(r=>r.id);bindLightbox($('#libwall',el));libLayout();}
 let libCent=null,LIB_LIST=[],libRO=null;
@@ -62,12 +69,21 @@ function libLayout(){const wall=$('#libwall');if(!wall)return;if(libRO!==wall.__
 /* ---- the viewer: the lightbox, grown up ---- */
 let lvList=null,lvId=null,lvZ=1,lvX=0,lvY=0,lvDrag=null,lvPinch=null;
 function libCredit(m){return `${m.a}, ${m.t}, ${m.y}. ${m.c}. Public domain.`;}
+function libDossier(dossier){
+  if(!dossier)return '';
+  const body=['en','ru'].map(lang=>{
+    const paragraphs=dossier[lang].map(p=>`<p>${esc(p)}</p>`).join('');
+    return `<div lang="${lang}">${paragraphs}</div>`;
+  }).join('');
+  const sources=dossier.sources.map(source=>`<a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.label)} ↗</a>`).join(' · ');
+  return `<details class="lv-dossier" translate="no"><summary><span lang="en">About this impression</span><span lang="ru">Об этом оттиске</span></summary>${body}<p>${sources}</p></details>`;
+}
 function openLightbox(id,list){const m=IMG[id];if(!m)return;const lb=$('#lightbox');const was=lb.classList.contains('on');if(!was)lbOpener=rememberOpener(lb);
   lvList=Array.isArray(list)&&list.length>1&&list.includes(id)?list:null;lvId=id;lvZ=1;lvX=0;lvY=0;
   const i=lvList?lvList.indexOf(id):-1;const y=libYear(m);const city=libCity(m);const born=typeof ARTIST_BORN==='object'&&ARTIST_BORN[m.a];const mv=libMoves(m);const artist=ARTISTS.includes(m.a)?m.a:null;const lots=RESULTS.filter(r=>r.artist===m.a).sort((a,b)=>b.price-a.price);
-  const place=(born&&y!=null&&y>=born[1]&&(born[2]==null||y<=born[2]))?born[0]:(city||(born&&born[0])||null);const worldBtn=y!=null&&y>-43000?`<button class="lv-b" data-world="${y}" data-city="${esc(place||'')}">The world in ${esc(wdYear(y))}</button>`:'';
+  const place=m.dossier?.mapCity||((born&&y!=null&&y>=born[1]&&(born[2]==null||y<=born[2]))?born[0]:(city||(born&&born[0])||null));const worldBtn=y!=null&&y>-43000?`<button class="lv-b" data-world="${y}" data-city="${esc(place||'')}">The world in ${esc(wdYear(y))}</button>`:'';
   lb.innerHTML=`<div class="lv" role="document"><div class="lv-stage" id="lvStage"><img class="lv-img" id="lvImg" src="img/${esc(id)}.jpg" alt="${esc(m.a+', '+m.t)}" draggable="false" style="background:${esc(m.avg||'#111')}"></div>
-    <div class="lv-bar"><div class="lv-cap"><b>${esc(m.a)}</b>, <i>${esc(m.t)}</i>, ${esc(m.y)}. <span class="lv-c">${esc(m.c)}.</span> <span class="lv-pd">Public domain${m.ow?` · original ${m.ow}×${m.oh}`:''}${m.u&&/^https:\/\/raw\.githubusercontent\.com\//.test(m.u)?` · <a href="${esc(m.u)}" target="_blank" rel="noopener" title="The source file, at full resolution">source file ↗</a>`:''}</span></div>
+    <div class="lv-bar"><div class="lv-cap"><b>${libLabel(m,'a')}</b>, <i>${libLabel(m,'t')}</i>, ${libLabel(m,'y')}. <span class="lv-c">${libLabel(m,'c')}.</span> <span class="lv-pd">${libBilingual('Public domain','Общественное достояние')}${m.ow?` · ${libBilingual('original','оригинал')} ${m.ow}×${m.oh}`:''}${m.u&&/^https:\/\/(?:raw\.githubusercontent\.com|images\.metmuseum\.org)\//.test(m.u)?` · <a href="${esc(m.u)}" target="_blank" rel="noopener" title="The source file, at full resolution">${libBilingual('source file ↗','исходный файл ↗')}</a>`:''}</span>${libDossier(m.dossier)}</div>
       <div class="lv-tools">${lvList?`<button class="lv-b lv-prev" aria-label="Previous picture">‹</button><span class="lv-n num">${i+1} / ${lvList.length}</span><button class="lv-b lv-next" aria-label="Next picture">›</button>`:''}<button class="lv-b lv-zoom" aria-pressed="false" title="Zoom (or scroll, pinch, double-click)">Look closer</button>${artist?`<button class="lv-b" data-artist="${esc(artist)}">${esc(surname(artist))}’s dossier${lots.length?` · ${lots.length} ${lots.length===1?'lot':'lots'}`:''}</button>`:''}${mv.length?`<button class="lv-b" data-move="${esc(mv[0].id)}">${esc(mv[0].n)}</button>`:''}${worldBtn}<button class="lv-b lv-x" aria-label="Close">×</button></div></div></div>`;
   lb.classList.add('on');lb.tabIndex=-1;lvBind(lb);if(!was)focusEl(lb);
   libLog(id);}
