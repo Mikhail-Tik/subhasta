@@ -16,6 +16,11 @@ function ovRefreshWalk(){
   ovWalkView(view,ovTrip.plan);
 }
 window.addEventListener('storage',event=>{
+  if(event.key===ovResumeKey){
+    const panel=document.getElementById('ow-bookmark');
+    if(panel&&ovTrip.plan)ovShowBookmark(panel,ovTrip.plan);
+    return;
+  }
   if(event.key===null||event.key.startsWith(ovWalkKey))ovRefreshWalk();
 });
 document.addEventListener('focusout',()=>{
@@ -211,13 +216,34 @@ async function ovSend(data,root){
   }
 }
 
+// A bookmark can change in another tab during an edit. Replace just the
+// navigation panel so a date field, invitation or open quiz retains focus.
+/** @param {HTMLElement} panel @param {OnViewPlan} p */
+function ovShowBookmark(panel,p){
+  const t=ovText,stops=p.stops,resume=ovBookmark(p,ovTrip.invite);
+  const old=panel.querySelector(':focus');
+  const selector=old?.matches('.ow-continue')?'.ow-continue':old?.matches('.ow-restart')?'.ow-restart':'button';
+  if(panel.dataset.index===String(resume))return;
+  panel.dataset.index=String(resume);
+  panel.innerHTML=resume?`<nav class="ow-resume" aria-label="${t('Последний выбор в визире','Last choice in City Lens')}">
+      <a class="ow-continue" href="${ovFieldLink(p,resume)}"><small>City Lens · ${t('Продолжить с точки ','Continue from stop ')}${resume+1} / ${stops.length}</small>
+      ${esc(ovVenueName(ovVenue(stops[resume])))} →</a>
+      <a class="ow-restart" href="${ovFieldLink(p)}">${t('С места встречи','From the meeting point')}</a>
+      <button type="button" data-bookmark-remove>${t('Забыть выбор','Forget stop')}</button>
+      <small>${t('Выбрано на этом устройстве. Закладка хранится до семи дней.','Selected on this device. Bookmarks last up to seven days.')}</small></nav>`:'';
+  const remove=$('[data-bookmark-remove]',panel);
+  if(remove)remove.onclick=()=>{
+    ovBookmark(p,ovTrip.invite,0);ovShowBookmark(panel,p);
+  };
+  if(old)focusEl($(selector,panel)||$('[data-ow="meet"]'));
+}
+
 /** @param {HTMLElement} el @param {OnViewPlan} p */
 function ovWalkView(el,p){
   ovPendingWalk=false;
   const t=ovText,code=ovEncode(p),join=ovTrip.invite;
   const stops=p.stops,first=ovVenue(stops[0]),city=first.city,lens=ovLens(p.lensId);
   const entry=join?'join/'+code:code;
-  const resume=ovBookmark(p,join);
   const clone=join?ovEncode({...p,copyId:ovCopyId()}):'';
   const currentList=()=>ovLocal(ovWalkKey).filter(s=>ovDecode(s.replace(/^join\//,'')));
   const saved=currentList(),isSaved=saved.includes(entry);
@@ -245,12 +271,7 @@ function ovWalkView(el,p){
   const onRoute=stops.flatMap(id=>ovVisitOptions(id,visit));
   el.innerHTML=ovHeader()+`<div class="ow">
     ${ovTrip.invalid?`<p role="alert">${t('Ссылка повреждена. Открыт пример прогулки.','Invalid link. Showing a sample walk.')}</p>`:''}
-    ${resume?`<nav class="ow-resume" aria-label="${t('Последний выбор в визире','Last choice in City Lens')}">
-      <a class="ow-continue" href="${ovFieldLink(p,resume)}"><small>City Lens · ${t('Продолжить с точки ','Continue from stop ')}${resume+1} / ${stops.length}</small>
-      ${esc(ovVenueName(ovVenue(stops[resume])))} →</a>
-      <a class="ow-restart" href="${ovFieldLink(p)}">${t('С места встречи','From the meeting point')}</a>
-      ${btn('forget',t('Забыть выбор','Forget stop'))}
-      <small>${t('Выбрано на этом устройстве. Закладка хранится до семи дней.','Selected on this device. Bookmarks last up to seven days.')}</small></nav>`:''}
+    <div id="ow-bookmark"></div>
     <div class="ow-bar"><span class="ov-caption">${join?t('Приглашение в группу','Group invitation'):t('Прогулки с друзьями','Walks with friends')}</span>
       ${join?`<a href="#onview/walk/${clone}">${t('Изменить копию','Edit a copy')} →</a>`:`<select id="ow-city" aria-label="${t('Город прогулки','Walk city')}">${available.sort((a,b)=>Number(ovRussia.includes(b))-Number(ovRussia.includes(a))).map(c=>opt(c,ovCity(c),city)).join('')}</select>
       <select id="ow-template" aria-label="${t('Готовые прогулки','Curated walks')}"><option value="">${t('Выбрать маршрут','Choose itinerary')} · ${OV_WALKS.length}</option>${OV_WALKS.map(r=>opt(r.routeId,ovCity(ovVenue(r.stops[0]).city)+' · '+t(...r.title),ovRouteId(p))).join('')}</select>`}
@@ -280,13 +301,13 @@ function ovWalkView(el,p){
         <small class="ow-note">${t('Пешком по сети улиц, без времени на посещение. Проверьте входы, часы работы и билеты.','Estimates follow pedestrian paths and exclude visits. Check entrances, opening times and tickets.')} ${ovSource(ovWalkingURL(p),t('Открыть путь на карте →','Walking directions →'))}</small>
         ${onRoute.length?`<details class="ow-find ow-agenda"><summary>${t('По пути','Along the way')} · ${ovDate(visit)} · ${onRoute.length}</summary>
           <small>${t('Уточните часы работы в этот день у площадки.','Check opening hours for your date with the venue.')}</small>
-          ${onRoute.map(e=>`<div><a href="#onview/events/${e.id}">${esc(t(...e.title))}</a><small>${ovSource(e.url,ovVenueName(ovVenue(e.venueId))+' ↗')}</small></div>`).join('')}</details>`:''}
+          ${onRoute.map(e=>`<div><a href="#onview/events/${e.id}">${esc(t(...e.title))}</a><small>${ovSource(e.url,ovVenueName(ovVenue(e.venueId))+' →')}</small></div>`).join('')}</details>`:''}
       </section>
       <div>${ovWalkMap(p)}<a class="ol-enter" href="${ovFieldLink(p)}">City Lens · ${t("Открыть визир маршрута","Open route viewfinder")} →</a>
         <div class="ow-ticket">
           ${join?'':`<div class="ow-controls"><label>${t('Время в городе встречи','Local meeting time')}<input id="ow-when" type="datetime-local" min="${day}T00:00" value="${p.when}"></label>
             <label>${t('Человек','Group size')}<select id="ow-size">${Array.from({length:9},(_,i)=>opt(String(i+2),String(i+2),String(p.capacity))).join('')}</select></label></div>`}
-          ${p.when?`<small>${t('Местное время','Local time')} · ${esc(ovCity(city))} · ${esc(OV_TIME_ZONES[city])}</small>`:''}
+          ${p.when?`<small>${esc(ovTime(p))} · ${esc(ovCity(city))} · ${esc(OV_TIME_ZONES[city])}</small>`:''}
           ${timeIssue?`<p role="alert">${timeIssue} ${join?t('Уточните время у организатора.','Ask the host to confirm the time.'):t('Выберите другое время.','Choose another time.')}</p>`:''}
           <div class="ow-actions">${btn('save',isSaved?t('Убрать из моих','Unsave'):join?t('Сохранить встречу','Save meeting'):t('Сохранить','Save'))}
             ${btn('share',join?t('Я иду · ответить','Count me in · reply'):t('Пригласить друзей','Invite friends'),'class="ow-primary"'+(timeIssue||!join&&confirmed>=p.capacity?' disabled':''))}${join?'':btn('postcard',t('Открытка · QR','Postcard · QR'),'aria-expanded="false" aria-controls="ow-postcard"'+(timeIssue||confirmed>=p.capacity?' disabled':''))}${p.when&&!timeIssue?btn('ical',t('В календарь · .ics','Add to calendar · .ics')):''}</div>
@@ -315,6 +336,7 @@ function ovWalkView(el,p){
     }).join('')}</div>`:''}
   </div>`;
   ovBindLayers(el);
+  ovShowBookmark($('#ow-bookmark',el),p);
   /** @param {string} [focus] */
   function update(focus=''){
     const event=ovEventIndex.get(p.subject);
@@ -396,9 +418,6 @@ function ovWalkView(el,p){
   });
   $$('[data-ow]',el).forEach(b=>b.onclick=()=>{
     const {ow,i='0',id,key}=b.dataset,j=Number(i);
-    if(ow==='forget'){
-      ovBookmark(p,join,0);update('[data-ow="meet"]');return;
-    }
     if(ow==='journal'){
       journal.hidden=!journal.hidden;
       b.setAttribute('aria-expanded',String(!journal.hidden));refresh();return;
@@ -526,7 +545,7 @@ function ovQuizMarkup(quiz,subset){
         ${(q.events||[]).map(id=>{
           const e=ovEventIndex.get(id);
           if(!e)return '';
-          return `<div class="ow-quiz-doc">${ovSource(e.url,ovVenueName(ovVenue(e.venueId))+' ↗')}
+          return `<div class="ow-quiz-doc">${ovSource(e.url,ovVenueName(ovVenue(e.venueId))+' →')}
             <a href="#onview/events/${e.id}">${esc(t(...e.title))} · ${esc(ovPeriod(e))} →</a></div>`;
         }).join('')}
         ${q.works.map(id=>{

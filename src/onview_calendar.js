@@ -360,7 +360,7 @@ function ovLinkedEvents(w){
     return `<section class="ov-related ov-history">
       <h2 class="ov-caption">${t('В афише','In the calendar')} · ${events.length}</h2>
       ${events.map((e,i)=>{
-        const supplement=w.eventSources?.[e.id];
+        const supplement=e.sourceKind?undefined:w.eventSources?.[e.id];
         const previous=events[i-1];
         const gap=previous&&Date.parse(e.from)-Date.parse(previous.to)>86400000;
         const city=ovCity(ovOrigin(e));

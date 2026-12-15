@@ -196,8 +196,10 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
         &&e.workIds.some(id=>works.find(w=>w.id===id)?.collection.url===e.url),e.id+' exhibition history');
       for(const id of e.workIds){
         const w=works.find(w=>w.id===id);
-        assert(w&&w.show?.from===e.from&&w.show?.to===e.to&&w.show?.venueId===e.venueId
-          &&w.collection.url===w.show.url,e.id+' work exhibition history');
+        const direct=w?.show?.from===e.from&&w.show?.to===e.to&&w.show?.venueId===e.venueId
+          &&w.collection.url===w.show.url;
+        const dossier=w?.eventSources?.[e.id]===w?.collection.url&&w?.collection.venueId===e.venueId;
+        assert(w&&(direct||dossier),e.id+' work exhibition history');
       }
     }
     if(e.dateUrl!==undefined){
@@ -212,6 +214,10 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
     e.description.forEach(p=>bilingual(p,e.id));
     assert(e.description[0].every((p,i)=>p!==e.description[1][i]),e.id+' duplicate paragraph');
     assert(Array.isArray(e.workIds)&&e.workIds.every(id=>catalogue.has(id))&&new Set(e.workIds).size===e.workIds.length,e.id+' invalid related work');
+  }
+  // A historical display must remain reachable from the city programme.
+  for(const {id,show} of works)if(show?.from){
+    assert(events.some(e=>e.venueId===show.venueId&&e.from===show.from&&e.to===show.to&&e.workIds.includes(id)),id+' display missing in calendar');
   }
 }
 function validateWalks(routes=OV_WALKS,lenses=OV_LENSES,foot=OV_FOOT,quizzes=OV_QUIZZES){

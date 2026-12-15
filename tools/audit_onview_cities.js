@@ -189,7 +189,10 @@ async function audit(){
     assert.equal(await find('.ov-map').getAttribute('data-origin'),'Paris');
     assert.equal(await find('.ov-map').getAttribute('data-destination'),'Moscow');
     await nav('onview/events/met-2000-fireworks','.ov-history-note');
-    assert.equal(await find('#ov-feature .ov-artlist a').count(),2);
+    const fireworks=OV_EVENTS.find(e=>e.id==='met-2000-fireworks').workIds;
+    assert(fireworks.length>=6&&fireworks.includes('met-338393'));
+    const hrefs=await find('#ov-feature .ov-artlist a').evaluateAll(links=>links.map(a=>a.getAttribute('href')));
+    assert.deepEqual(hrefs.sort(),fireworks.map(id=>'#onview/'+id).sort());
     await click('#ov-feature .ov-artlist summary');
     await click('#ov-feature a[href="#onview/met-341777"]');
     await page.waitForSelector('#ov-record .ov-object img');

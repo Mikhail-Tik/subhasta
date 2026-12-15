@@ -368,3 +368,11 @@ test('Perm series never imply daily admission or a workshop between sessions',()
     assert(!ovVisitOptions('perm-antiquities',day).some(e=>['perm-minerals','perm-mammoth',record.id].includes(e.id)));
   }
 });
+
+test('a second exhibition in the Met catalogue needs a record for the very same work',()=>{
+  const show=events.find(e=>e.id==='met-1993-havemeyer');
+  const id=show.workIds.find(k=>works.find(w=>w.id===k).show?.from!==show.from);
+  assert(id);
+  rejectMutation(d=>delete d.works.find(w=>w.id===id).eventSources[show.id]);
+  rejectMutation(d=>{d.works.find(w=>w.id===id).eventSources[show.id]=works.find(w=>w.id==='met-359815').collection.url;});
+});

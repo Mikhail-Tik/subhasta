@@ -329,7 +329,7 @@ async function audit(){
       await page.waitForSelector('#ol-place [data-venue-id="'+stops.at(-1)+'"]');
       assert(page.url().endsWith('/guest'));
       await click('#ol-route a');
-      await click('[data-ow=forget]');
+      await click('[data-bookmark-remove]');
       assert.equal(await get('.ow-continue').count(),0);
     }
     await nav('plan/accademia-bridge','.ow-question');
@@ -351,6 +351,21 @@ async function audit(){
     await get('#ow-when').fill('2030-01-20T13:00');
     const [outside]=await Promise.all([page.waitForEvent('download'),click('[data-ow=ical]')]);
     assert.match(fs.readFileSync(await outside.path(),'utf8').replaceAll('\\r\\n ',''),/набережной|waterfront/);
+    await nav('walk/msk-pushkin-museum.msk-pushkin-gallery.msk-ges-2~art~6~2030-06-08T11:00~','#ow-when');
+    assert.match(await get('.ow-ticket').textContent(),/8 (июня|June) 2030/);
+    const second=await context.newPage();
+    await second.goto(page.url());await second.locator('.ol-enter').click();
+    await get('#ow-when').focus();
+    await second.locator('[data-ol-next]').click();
+    await page.waitForSelector('.ow-continue[href*="/msk-pushkin-gallery/"]');
+    await second.locator('[data-ol-next]').click();
+    await page.waitForSelector('.ow-continue[href*="/msk-ges-2/"]');
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'ow-when');
+    await second.locator('#ol-route a').click();
+    await second.locator('[data-bookmark-remove]').click();
+    await get('.ow-continue').waitFor({state:'detached'});
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'ow-when');
+    await second.close();
     assert.deepEqual(errors,[]);
     console.log('PASS · walk builder, reload, invite and RSVP, invalid hash, event and work entry, axe, '+samples+' layouts');
   }finally{await browser.close();}
