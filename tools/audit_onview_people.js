@@ -43,6 +43,19 @@ async function audit(){
         n++;
       }
     }
+    const many=[...OV_PEOPLE].sort((a,b)=>b.links.length-a.links.length)[0];
+    await page.setViewportSize({width:390,height:844});
+    await page.goto(url+'/people/'+many.id);
+    await page.waitForFunction(name=>document.querySelector('.op h1')?.textContent===name,many.name[1]);
+    await page.click('[data-op-step="-1"]');
+    assert(page.url().endsWith('/'+many.links.at(-1).workId));
+    await page.click('.op-list-link');
+    assert.equal(await page.evaluate(()=>document.activeElement.dataset.opWork),many.links.at(-1).workId);
+    await page.click('[data-op-step="1"]');
+    assert(page.url().endsWith('/'+many.links[0].workId));
+    await page.reload();
+    await page.waitForSelector('.op-focus');
+    assert.equal(await page.locator('[data-op-work][aria-pressed=true]').getAttribute('data-op-work'),many.links[0].workId);
     await page.goto(url+'/people/william-shakespeare/met-376854');
     await page.waitForSelector('.op img');
     await page.locator('.op img').evaluate(img=>img.decode());

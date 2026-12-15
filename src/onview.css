@@ -485,3 +485,22 @@
  #v-onview .op-branches small{font-size:13px}
  .op-focus{scroll-margin-top:90px}
 }
+
+.op-display{min-width:0}
+.op-steps{display:flex;gap:18px;align-items:center;justify-content:space-between;margin-bottom:13px}
+.op-steps button,.op-list-link{border:1px solid #aa915f;color:#f3dbb1;min-width:48px;min-height:44px;font:21px/1 var(--ui)}
+.op-steps button:hover,.op-list-link:hover{background:#32383c}
+.op-list-link{display:none}
+.op-graph :is(.op-branches,.op-steps) button:focus-visible,.op-list-link:focus-visible{outline:2px solid #f6d289;outline-offset:2px}
+#v-onview .op-graph .ow-extend :is(summary,a span){color:var(--ov-brass)}
+.op-graph .ow-extend{color:#f1eadb}
+@media(min-width:801px){
+  .op-branches{max-height:min(84vh,880px);overflow:auto;scrollbar-color:#a0885e #283036;padding:5px 10px 5px 30px}
+  .op-branches:before{display:none}
+  .op-branches button:not(:last-child) strong:before{content:'';position:absolute;left:-24px;top:50%;height:calc(100% + 15px);width:1px;background:#998763}
+  .op-branches button:not(:first-child) strong:after{content:'';position:absolute;left:-24px;bottom:50%;height:calc(50% + 7px);width:1px;background:#998763}
+}
+@media(max-width:800px){
+  .op-display{grid-row:1}
+  .op-list-link{display:block;width:100%;margin:16px 0 8px;font:15px/1.4 var(--ui)}
+}
