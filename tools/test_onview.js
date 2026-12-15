@@ -1330,3 +1330,21 @@ test('Russian Museum buildings stay separate from historic events and unpinned w
 });
 
 require('./test_onview_bounds');
+
+test('Music in the studio is neither an authorship nor a score for the depicted work',()=>{
+  const {OV_PEOPLE,OV_ROLE_DECKS,validatePeople}=require('./check_onview');
+  for(const [id,workId,role] of [['vasily-repin','ru-repin-jairus','performed-during-painting'],
+    ['igor-stravinsky','ru-goncharova-magus','production-context']]){
+    const p=structuredClone(OV_PEOPLE.find(o=>o.id===id));
+    const link=p.links.find(l=>l.workId===workId);
+    assert.equal(link.kind,role);
+    validatePeople([p]);
+    link.kind='composer';
+    assert.throws(()=>validatePeople([p]));
+  }
+  const wrong=structuredClone(OV_PEOPLE.find(p=>p.id==='vasily-repin'));
+  wrong.id='ilya-repin';
+  assert.throws(()=>validatePeople([wrong]));
+  for(const deck of ['music-in-the-studio','portraits-and-studies'])
+    assert.equal(OV_ROLE_DECKS.find(d=>d.id===deck).rounds.length,3);
+});

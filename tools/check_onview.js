@@ -447,7 +447,7 @@ function validatePaths(paths=OV_PATHS,links=OV_LINK_PATHS){
 }
 function validatePeople(people=OV_PEOPLE){
   const ids=new Set(),works=new Map(OV_COLLECTION.map(w=>[w.id,w]));
-  const types=new Set(['artist','designer','composer','literary-author','depicted','critic','monument','interpretation','namesake','theatre','backstage-access','exhibition-context','production-context','donor','bequest','former-collection']);
+  const types=new Set(['artist','designer','performed-during-painting','composer','literary-author','depicted','critic','monument','interpretation','namesake','theatre','backstage-access','exhibition-context','production-context','donor','bequest','former-collection']);
   const bilingual=p=>Array.isArray(p)&&p.length===2&&p.every(nonempty);
   for(const p of people){
     assert(/^[a-z][a-z0-9-]*$/.test(p.id)&&!ids.has(p.id)&&bilingual(p.name)&&bilingual(p.role),'person identifier');
@@ -456,6 +456,16 @@ function validatePeople(people=OV_PEOPLE){
     for(const l of p.links){
       const w=works.get(l.workId);
       assert(w&&types.has(l.kind)&&bilingual(l.relation),'person connection');
+      if(p.id==='vasily-repin'&&w.id==='ru-repin-jairus')assert.equal(l.kind,'performed-during-painting');
+      if(p.id==='igor-stravinsky'&&w.id==='ru-goncharova-magus')assert.equal(l.kind,'production-context');
+      if(l.kind==='performed-during-painting'){
+        assert(p.id==='vasily-repin'&&p.name[0]==='Василий Репин'&&p.name[1]==='Vasily Repin'&&
+          w.id==='ru-repin-jairus'&&w.collection.inventory==='Ж-4050'&&l.url===w.collection.url&&
+          w.artistRu==='Илья Репин'&&/Бетховена/.test(l.relation[0])&&/Beethoven/.test(l.relation[1])&&
+          p.links.some(e=>e.kind==='depicted'&&e.workId==='ru-repin-vasily'&&
+            works.get(e.workId)?.collection.inventory==='Ж-2497'&&e.url===works.get(e.workId)?.collection.url),
+          'unsupported studio performance');
+      }
       assert([w.collection.url,w.show?.extraUrl,w.show?.url].includes(l.url)&&nonempty(l.url),'connection source');
       if(l.contextWorkId!==undefined){
         assert(l.kind==='literary-author'&&l.workId!==l.contextWorkId&&

@@ -841,6 +841,15 @@ const OV_PEOPLE=[
         ],
         "kind": "critic",
         "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._son._1910._zhb-1242/index.php"
+      },
+      {
+        "workId": "ru-bakst-gippius",
+        "relation": [
+          "Бакст подклеил к листу полосу бумаги, чтобы подчеркнуть длину ног Гиппиус.",
+          "Bakst attached a strip of paper to the sheet to emphasise the length of Gippius’s legs."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/21537"
       }
     ]
   },
@@ -1484,6 +1493,60 @@ const OV_PEOPLE=[
         ],
         "kind": "artist",
         "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_natalii_nordman-severovoy._1911._zh-5540/index.php"
+      },
+      {
+        "workId": "ru-repin-vasily",
+        "relation": [
+          "Илья написал портрет брата Василия. Каталог относит его к концу 1860-х — началу 1870-х годов.",
+          "Ilya painted his brother Vasily. The catalogue dates the portrait to the late 1860s or early 1870s."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-2497/index.php"
+      },
+      {
+        "workId": "ru-repin-jairus",
+        "relation": [
+          "Репин написал эту дипломную картину в 1871 году. Академия художеств присудила ему большую золотую медаль.",
+          "Repin painted this graduation work in 1871. The Academy of Arts awarded him a large gold medal."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4050/index.php"
+      },
+      {
+        "workId": "ru-repin-shevtsova",
+        "relation": [
+          "В 1869 году Репин изобразил будущую жену сидящей в кресле.",
+          "In 1869 Repin painted his future wife seated in an armchair."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4047/index.php"
+      },
+      {
+        "workId": "ru-repin-borodin",
+        "relation": [
+          "Репин писал Бородина после смерти композитора. Ему помогли фотографии и натурщик с похожей фигурой.",
+          "Repin painted Borodin after the composer’s death, using photographs and a model of similar build."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_kompozitora_i_uchenogo-himika_a._p._borodina._1888._zh-4011/index.php"
+      },
+      {
+        "workId": "ru-repin-heads-of-men",
+        "relation": [
+          "В этюдах к «Парижскому кафе» Репин искал необычные ракурсы мужских голов.",
+          "In his studies for A Parisian Café, Repin explored unusual angles from which to portray men’s heads."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4057/index.php"
+      },
+      {
+        "workId": "ru-repin-volost-office",
+        "relation": [
+          "В 1877 году Репин написал сцену в волостном правлении. Через местного писаря сельские жители общались с властями.",
+          "Repin painted the scene in a rural district office in 1877. The local clerk was the villagers’ point of contact with the authorities."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4060/index.php"
       }
     ]
   },
@@ -1569,6 +1632,15 @@ const OV_PEOPLE=[
         ],
         "kind": "artist",
         "url": "https://my.tretyakov.ru/app/masterpiece/9120"
+      },
+      {
+        "workId": "ru-petrov-vodkin-cafe",
+        "relation": [
+          "В «Кафе» Петров-Водкин работал маслом и графитным карандашом по холсту. Музей оставляет датировку открытой — 1907 (8?).",
+          "Petrov-Vodkin used oil and graphite pencil on canvas for Café. The museum retains the uncertain date 1907 (8?)."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._kafe._1907._zhb-1243/index.php"
       }
     ]
   },
@@ -1765,6 +1837,15 @@ const OV_PEOPLE=[
         ],
         "kind": "depicted",
         "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_veri_repinoy._1876._zh-4086/index.php"
+      },
+      {
+        "workId": "ru-repin-shevtsova",
+        "relation": [
+          "Вера Алексеевна изображена под девичьей фамилией Шевцова. В 1872 году она вышла замуж за Илью Репина.",
+          "The sitter appears under her maiden name, Vera Alekseyevna Shevtsova. She married Ilya Repin in 1872."
+        ],
+        "kind": "depicted",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4047/index.php"
       }
     ]
   },
@@ -1988,6 +2069,15 @@ const OV_PEOPLE=[
         ],
         "kind": "composer",
         "url": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-1982/index.php"
+      },
+      {
+        "workId": "ru-goncharova-magus",
+        "relation": [
+          "Стравинскому адресовано письмо Дягилева о «Литургии». Позднее для балета задумали сопровождение из одних шагов танцовщиков. Постановка не состоялась.",
+          "Diaghilev addressed his letter about Liturgy to Stravinsky. A later plan called for the dancers’ footsteps alone to accompany the ballet. It was never staged."
+        ],
+        "kind": "production-context",
+        "url": "https://my.tretyakov.ru/app/masterpiece/9007"
       }
     ]
   },
@@ -2184,6 +2274,15 @@ const OV_PEOPLE=[
         ],
         "kind": "production-context",
         "url": "https://www.metmuseum.org/art/collection/search/698632"
+      },
+      {
+        "workId": "ru-goncharova-magus",
+        "relation": [
+          "25 ноября 1914 года Дягилев описал замысел «Литургии» в письме Стравинскому. Для оформления он пригласил Гончарову. Балет остался проектом.",
+          "On 25 November 1914 Diaghilev described his idea for Liturgy in a letter to Stravinsky. He invited Goncharova to design the ballet, which never reached the stage."
+        ],
+        "kind": "production-context",
+        "url": "https://my.tretyakov.ru/app/masterpiece/9007"
       }
     ]
   },
@@ -2762,6 +2861,15 @@ const OV_PEOPLE=[
         ],
         "kind": "donor",
         "url": "https://my.tretyakov.ru/app/masterpiece/8950"
+      },
+      {
+        "workId": "ru-goncharova-magus",
+        "relation": [
+          "Эскиз костюма Волхва поступил в Третьяковскую галерею в 1989 году в дар от А. К. Ларионовой-Томилиной.",
+          "The Tretyakov Gallery received the Magus costume design as a gift from A. K. Larionova-Tomilina in 1989."
+        ],
+        "kind": "donor",
+        "url": "https://my.tretyakov.ru/app/masterpiece/9007"
       }
     ]
   },
@@ -3699,6 +3807,197 @@ const OV_PEOPLE=[
         ],
         "kind": "former-collection",
         "url": "https://rusmuseumvrm.ru/data/vtours/vrubel/items/zh-1833/index.php"
+      },
+      {
+        "workId": "ru-repin-heads-of-men",
+        "relation": [
+          "«Головы мужчин» поступили в Русский музей в 1920 году из петроградского собрания А. А. Коровина.",
+          "Heads of Men entered the Russian Museum in 1920 from A. A. Korovin’s collection in Petrograd."
+        ],
+        "kind": "former-collection",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4057/index.php"
+      },
+      {
+        "workId": "ru-ge-st-john",
+        "relation": [
+          "Музей указывает, что в 1920 году из собрания А. А. Коровина поступил именно этюд Ж-4148.",
+          "The museum records the study, Ж-4148, as coming from A. A. Korovin’s collection in 1920."
+        ],
+        "kind": "former-collection",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4148/index.php"
+      },
+      {
+        "workId": "ru-petrov-vodkin-cafe",
+        "relation": [
+          "Полотно «Кафе» поступило в 1920 году из собрания А. А. Коровина в Петрограде.",
+          "Café came from A. A. Korovin’s collection in Petrograd in 1920."
+        ],
+        "kind": "former-collection",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._kafe._1907._zhb-1243/index.php"
+      }
+    ]
+  },
+  {
+    "id": "vasily-repin",
+    "name": [
+      "Василий Репин",
+      "Vasily Repin"
+    ],
+    "role": [
+      "Музыкант, брат Ильи Репина",
+      "Musician, brother of Ilya Repin"
+    ],
+    "links": [
+      {
+        "workId": "ru-repin-vasily",
+        "relation": [
+          "На портрете брат художника Василий. Он учился у Римского-Корсакова и играл в оркестре Мариинского театра.",
+          "The sitter is the artist’s brother Vasily. He studied with Rimsky-Korsakov and played in the Mariinsky Theatre orchestra."
+        ],
+        "kind": "depicted",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-2497/index.php"
+      },
+      {
+        "workId": "ru-repin-jairus",
+        "relation": [
+          "Пока Илья работал над картиной, Василий исполнял музыку Бетховена. Музей не называет сочинение.",
+          "Vasily played Beethoven while Ilya worked on the painting. The museum does not identify the piece."
+        ],
+        "kind": "performed-during-painting",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4050/index.php"
+      }
+    ]
+  },
+  {
+    "id": "nikolai-ge",
+    "name": [
+      "Николай Ге",
+      "Nikolai Ge"
+    ],
+    "role": [
+      "Художник",
+      "Painter"
+    ],
+    "links": [
+      {
+        "workId": "ru-ge-st-john",
+        "relation": [
+          "Ге написал голову Иоанна Богослова как этюд к «Тайной вечере». Размер холста всего 36 × 31 см.",
+          "Ge painted this head of St John as a study for The Last Supper. The canvas measures just 36 × 31 cm."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4148/index.php"
+      },
+      {
+        "workId": "ru-ge-last-supper",
+        "relation": [
+          "В записи о «Тайной вечере» Ге музей отдельно называет этюд головы Иоанна Богослова и даёт его номер Ж-4148.",
+          "The entry for Ge’s Last Supper singles out the study of St John’s head and gives its inventory number, Ж-4148."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4141/index.php"
+      },
+      {
+        "workId": "ru-ge-anna-children",
+        "relation": [
+          "На семейном портрете Ге изобразил жену Анну Петровну и двух сыновей, Николая и Петра.",
+          "Ge portrayed his wife Anna Petrovna with their sons Nikolai and Pyotr."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-10117/index.php"
+      }
+    ]
+  },
+  {
+    "id": "alexander-ivanov",
+    "name": [
+      "Александр Иванов",
+      "Alexander Ivanov"
+    ],
+    "role": [
+      "Художник",
+      "Painter"
+    ],
+    "links": [
+      {
+        "workId": "ru-ivanov-appearance-of-christ",
+        "relation": [
+          "Иванов работал над «Явлением Христа народу» с 1837 по 1857 год. Ширина полотна составляет семь с половиной метров.",
+          "Ivanov worked on The Appearance of Christ to the People from 1837 to 1857. The canvas is seven and a half metres wide."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/8710"
+      },
+      {
+        "workId": "ru-repin-jairus",
+        "relation": [
+          "Русский музей видит в фигуре Христа у Иванова возможный прообраз Христа на картине Репина.",
+          "The Russian Museum suggests that Ivanov’s figure of Christ may have been a model for the figure in Repin’s painting."
+        ],
+        "kind": "interpretation",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4050/index.php"
+      }
+    ]
+  },
+  {
+    "id": "zinaida-gippius",
+    "name": [
+      "Зинаида Гиппиус",
+      "Zinaida Gippius"
+    ],
+    "role": [
+      "Поэтесса",
+      "Poet"
+    ],
+    "links": [
+      {
+        "workId": "ru-bakst-gippius",
+        "relation": [
+          "На рисунке Бакста 1906 года поэтесса Зинаида Гиппиус сидит в чёрном костюме-тройке.",
+          "In Bakst’s 1906 drawing, the poet Zinaida Gippius sits in a black three-piece suit."
+        ],
+        "kind": "depicted",
+        "url": "https://my.tretyakov.ru/app/masterpiece/21537"
+      },
+      {
+        "workId": "yar-voitynskaya-gippius",
+        "relation": [
+          "Ярославский художественный музей датирует литографический портрет Гиппиус работы Надежды Войтинской-Левидовой 1909 годом.",
+          "The Yaroslavl Art Museum dates Nadezhda Voitynskaya-Levidova’s lithograph of Gippius to 1909."
+        ],
+        "kind": "depicted",
+        "url": "https://yarartmuseum.ru/about/collections/engraving/#:~:text=%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82%20%D0%97%D0%B8%D0%BD%D0%B0%D0%B8%D0%B4%D1%8B%20%D0%93%D0%B8%D0%BF%D0%BF%D0%B8%D1%83%D1%81."
+      }
+    ]
+  },
+  {
+    "id": "natalia-goncharova",
+    "name": [
+      "Наталия Гончарова",
+      "Natalia Goncharova"
+    ],
+    "role": [
+      "Художница и сценограф",
+      "Painter and stage designer"
+    ],
+    "links": [
+      {
+        "workId": "ru-goncharova-magus",
+        "relation": [
+          "Гончарова придумала костюм Волхва для «Литургии». В эскизах к этому неосуществлённому балету она передавала блеск смальты с помощью фольги.",
+          "Goncharova designed the Magus’s costume for Liturgy. In sketches for this unrealised ballet she used foil to evoke the glint of mosaic glass."
+        ],
+        "kind": "designer",
+        "url": "https://my.tretyakov.ru/app/masterpiece/9007"
+      },
+      {
+        "workId": "ru-goncharova-laundresses",
+        "relation": [
+          "«Прачки» — картина Гончаровой 1911 года. Русский музей относит её к периоду неопримитивизма.",
+          "Goncharova painted The Laundresses in 1911. The Russian Museum places it in her Neo-Primitivist period."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/goncharova_ns_prachki_1911_zb1321/index.php"
       }
     ]
   }
@@ -3799,5 +4098,15 @@ const OV_ROLE_DECKS=[
     ["ru-golovin-dining-room","moliere","alexander-golovin","literary-author",["Эту столовую художник придумал для четвёртого действия комедии. Кто написал пьесу?","This dining room was designed for Act IV of a comedy. Who wrote the play?"]],
     ["met-698632","sergei-diaghilev","leon-bakst","production-context",["Эскиз костюма датирован 1912 годом. Кто возглавлял труппу, представившую «Шехеразаду» в Париже в 1910-м?","The costume design dates to 1912. Who led the company that premiered Schéhérazade in Paris in 1910?"]],
     ["ru-korovin-berendeys","konstantin-korovin","nikolai-rimsky-korsakov","designer",["Кто придумал, как будет выглядеть посад Берендеев на сцене Большого театра в опере «Снегурочка»?","Who designed the Berendeys’ settlement for the Bolshoi Theatre’s production of the opera The Snow Maiden?"]]
+  ]},
+  {id:"music-in-the-studio",title:["Музыка в мастерской","Music in the studio"],rounds:[
+    ["ru-repin-jairus","vasily-repin","ilya-repin","performed-during-painting",["Один брат работал над евангельской сценой. Кто в это время исполнял музыку Бетховена?","One brother was painting the Gospel scene. Who played Beethoven while he worked?"]],
+    ["ru-repin-borodin","ilya-repin","alexander-borodin","artist",["Портрет написан после смерти композитора. Кто использовал фотографии и помощь натурщика?","The portrait was made after the composer’s death. Who worked from photographs and a model?"]],
+    ["ru-goncharova-magus","sergei-diaghilev","natalia-goncharova","production-context",["Эскиз сохранился, а премьеры не было. Кто в 1914 году написал Стравинскому о замысле «Литургии»?","The sketch survives, but the ballet never opened. Who wrote to Stravinsky about the idea for Liturgy in 1914?"]]
+  ]},
+  {id:"portraits-and-studies",title:["Портреты и этюды","Portraits and studies"],rounds:[
+    ["ru-repin-shevtsova","vera-repina","ilya-repin","depicted",["На портрете 1869 года модель указана под девичьей фамилией. Кто сидит в кресле?","The 1869 portrait gives the sitter’s maiden name. Who is seated in the armchair?"]],
+    ["ru-bakst-gippius","leon-bakst","zinaida-gippius","artist",["Кто подклеил к рисунку полосу бумаги, чтобы подчеркнуть длину ног модели?","Who attached a strip of paper to the drawing to emphasise the length of the sitter’s legs?"]],
+    ["ru-ge-st-john","aa-korovin","nikolai-ge","former-collection",["Этюд к «Тайной вечере» поступил в музей в 1920 году. Чьё собрание указано в записи Ж-4148?","This study for The Last Supper entered the museum in 1920. Whose collection does entry Ж-4148 name?"]]
   ]}
 ];
