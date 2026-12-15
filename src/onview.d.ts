@@ -91,6 +91,7 @@ interface OnViewVenue {
   url:string
 }
 interface OnViewEvent {
+  sourceKind?:'exhibitionHistory'
   id:string
   venueId:string
   category:'exhibition'|'premiere'|'auction'|'date'|'lecture'|'performance'|'concert'|'tour'|'workshop'

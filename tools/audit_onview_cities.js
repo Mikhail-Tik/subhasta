@@ -188,6 +188,15 @@ async function audit(){
     await page.fill('#ov-q','Nave nave moe');
     assert.equal(await find('.ov-map').getAttribute('data-origin'),'Paris');
     assert.equal(await find('.ov-map').getAttribute('data-destination'),'Moscow');
+    await nav('onview/events/met-2000-fireworks','.ov-history-note');
+    assert.equal(await find('#ov-feature .ov-artlist a').count(),2);
+    await click('#ov-feature .ov-artlist summary');
+    await click('#ov-feature a[href="#onview/met-341777"]');
+    await page.waitForSelector('#ov-record .ov-object img');
+    await find('#ov-record .ov-object img').evaluate(img=>img.decode());
+    assert.match(await find('.ov-docs section').last().innerText(),/история выставок/i);
+    assert.equal(await find('.ov-related a[href$="search/341777"]').count(),1);
+    assert.equal(await find('.ov-map').getAttribute('data-destination'),'New York');
     await nav('onview/ru-vangogh-prison-courtyard','.ov-history .ov-unknown');
     assert.equal(await find('.ov-history .ov-stop').count(),2);
     assert.equal(await find('.ov-history [href$="#page=53"]').count(),1);

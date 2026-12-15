@@ -283,8 +283,9 @@ function ovCalendar(el){
     panel.innerHTML=`<p class="ov-dates">${ovEventLabel(e)} · ${ovPeriod(e)}</p>
       <h2>${esc(t(...e.title))}</h2><h3>${esc(ovVenueName(v))}</h3>${ovAddress(v,e.id)}
       ${e.description.map(par=>`<p class="ov-blurb">${esc(t(...par))}</p>`).join('')}
+      ${e.sourceKind?`<p class="ov-history-note">${t('Сверка по разделу Exhibition History в карточке каждой работы. Отдельной страницы этой выставки в нашей подборке нет.','Verified against the Exhibition History section of each object record. This edition has no separate exhibition page.')}</p>`:''}
       ${e.workIds.length?`<details class="ov-artlist"><summary>${t('Связанные работы','Related works')} · ${e.workIds.length}</summary>${ovConnections(e)}</details>`:''}
-      <div class="ov-end">${ovSource(e.url,t('У организатора →','Organiser’s page →'))}${e.dateUrl?ovSource(e.dateUrl,t('Афиша с датами →','Schedule →')):''}<time datetime="${e.checked}">${ovChecked(e)}</time></div>`;
+      <div class="ov-end">${ovProgrammeSource(e,t('У организатора →','Organiser’s page →'))}${e.dateUrl?ovSource(e.dateUrl,t('Афиша с датами →','Schedule →')):''}<time datetime="${e.checked}">${ovChecked(e)}</time></div>`;
   }
   function refresh(){
     ovRefreshDays();
@@ -309,7 +310,7 @@ function ovCalendar(el){
         <div><span class="ov-caption">${t(...ovCategories[e.category])}</span>
           <button data-ov-programme="${e.id}">${esc(t(...e.title))} ${ovIcon('next')}</button>
           ${ovConnections(e)}</div><div>${esc(ovCity(v.city))} · ${esc(ovVenueName(v))}${ovAddress(v,e.id)}
-          ${ovSource(e.url,t('Страница события →','Event page →'))}${e.dateUrl?' · '+ovSource(e.dateUrl,t('Даты →','Dates →')):''}</div></li>`;
+          ${ovProgrammeSource(e,t('Страница события →','Event page →'))}${e.dateUrl?' · '+ovSource(e.dateUrl,t('Даты →','Dates →')):''}</div></li>`;
     },`<li class="ov-empty">${t('Попробуйте другой город или категорию.','Try a different city or category.')}</li>`);
     pick(visible.find(e=>e===diary.event)||visible[0]);
   }
@@ -346,6 +347,10 @@ function ovCalendar(el){
   refresh();
 }
 
+/** @param {OnViewEvent} e @param {string} primary */
+function ovProgrammeSource(e,primary){
+  return ovSource(e.url,e.sourceKind==='exhibitionHistory'?ovText('История выставок в каталоге →','Catalogue exhibition history →'):primary);
+}
 /** @param {OnViewItem} w */
 function ovLinkedEvents(w){
   const events=OV_EVENTS.filter(e=>e.workIds.includes(w.id)).sort((a,b)=>a.from.localeCompare(b.from));
@@ -363,7 +368,7 @@ function ovLinkedEvents(w){
           <div class="ov-stop">
             <div><span>${ovPeriod(e)}</span><b>${esc(city)}</b></div>
             <div><a href="#onview/events/${e.id}">${esc(t(...e.title))} →</a><small>${esc(ovVenueName(ovVenue(e.venueId)))}</small>
-            <div>${ovSource(e.url,t('Организатор','Organiser'))}${supplement?ovSource(supplement,t('Страница досье','Dossier page')):''}</div></div>
+            <div>${e.sourceKind?ovSource(w.collection.url,t('История выставок в каталоге','Catalogue exhibition history')):ovSource(e.url,t('Организатор','Organiser'))}${supplement?ovSource(supplement,supplement===w.collection.url?t('История выставок в каталоге','Catalogue exhibition history'):t('Документ о работе','Object documentation')):''}</div></div>
             ${events.length>1?`<button data-ov-visit="${e.id}" aria-label="${esc(t('Показать на глобусе','Show on globe')+' · '+city+' · '+t(...e.title))}">${t('На глобусе','On globe')} ↗</button>`:''}
           </div>`;
       }).join('')}</section>`;
@@ -422,7 +427,7 @@ function ovMuseumRecord(el,w){
       <section><h2 class="ov-caption">${t('Публичный показ','Public display')}</h2>
         ${x?`<h3>${esc(ovShowName(x))}</h3><p>${esc(ovHall(x))}, ${esc(ovCity(x.city))}</p>${address}
           <p class="ov-range">${ovDates(x)}</p><small>${ovCaution(w)?esc(t(...w.note)):x.galleryAsOf?t('Зал указан только на дату проверки. Уточните, где работа сегодня.','Gallery recorded only on the date checked. Verify the current display.'):x.permanent?t('Музей может временно снять работу с экспозиции. Проверьте зал перед визитом.','Works can be temporarily removed. Check the gallery before visiting.'):ovLabel(ovStatus(w))}</small>
-          <div>${ovSource(x.url,t('Сведения о показе','Display record'))}${x.extraUrl?ovSource(x.extraUrl,t('Материалы показа','Supporting documents')):''}</div>`:
+          <div>${ovSource(x.url,x.from&&x.url===m.url?t('Каталог музея · история выставок','Museum catalogue · exhibition history'):t('Сведения о показе','Display record'))}${x.extraUrl?ovSource(x.extraUrl,t('Материалы показа','Supporting documents')):''}</div>`:
           `<h3>${ovLabel('missing')}</h3><p>${t('Музей включил работу в каталог. Отдельного подтверждения показа в зале у нас пока нет.','The museum catalogues this work. We have yet to verify a gallery display.')}</p>`}
       </section>
     </div>

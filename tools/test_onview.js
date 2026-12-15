@@ -279,3 +279,16 @@ test('a field question must have a source and its event must belong to this itin
     assert.throws(()=>validateWalks(undefined,undefined,undefined,subset),/quiz/);
   }
 });
+
+test('museum exhibition histories name the specific work and preserve the city of the display',()=>{
+  const fireworks=events.find(e=>e.id==='met-2000-fireworks');
+  assert.equal(fireworks.sourceKind,'exhibitionHistory');
+  for(const id of fireworks.workIds){
+    const w=works.find(w=>w.id===id);
+    assert.equal(w.show.city,'New York');
+    assert.equal(w.show.url,w.collection.url);
+    assert.equal(w.image.license,'CC0');
+  }
+  rejectMutation(d=>d.events.find(e=>e.id===fireworks.id).workIds.push('met-432705'));
+  rejectMutation(d=>d.events.find(e=>e.id===fireworks.id).sourceKind='press');
+});

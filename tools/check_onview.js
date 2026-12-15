@@ -190,6 +190,15 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
       assert(Array.isArray(days)&&days.length>=2&&days[0]===e.from&&days.at(-1)===e.to&&days.every((d,i)=>isDay(d)&&(!i||d>days[i-1])),e.id+' session dates');
     }
     institutional(e.url,programmeHosts);
+    if(e.sourceKind!==undefined){
+      assert(e.sourceKind==='exhibitionHistory'&&e.category==='exhibition'&&e.workIds.length
+        &&e.workIds.some(id=>works.find(w=>w.id===id)?.collection.url===e.url),e.id+' exhibition history');
+      for(const id of e.workIds){
+        const w=works.find(w=>w.id===id);
+        assert(w&&w.show?.from===e.from&&w.show?.to===e.to&&w.show?.venueId===e.venueId
+          &&w.collection.url===w.show.url,e.id+' work exhibition history');
+      }
+    }
     if(e.dateUrl!==undefined){
       // Saransk's December calendar is on the theatre's front page.
       // Its production record must still be a separate, direct URL.

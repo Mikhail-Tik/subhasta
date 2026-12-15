@@ -23703,6 +23703,1803 @@ const OV_COLLECTION=[
       "rm-benois-2020": "https://rusmuseumvrm.ru/data/vtours/a_benua/items/zh-8006/index.php"
     },
     "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/benua_an_basseyn_flori_v_versale_19051906_zh_2094/index.php"
+  },
+  {
+    "id": "met-432705",
+    "artist": "Karl Petrovich Beggrov",
+    "artistRu": "Карл Петрович Беггров",
+    "title": "Our Lady of Vladimir Church in St. Petersburg",
+    "titleRu": "Церковь Владимирской иконы Божией Матери в Петербурге",
+    "year": "1822",
+    "medium": [
+      "литография",
+      "Lithograph"
+    ],
+    "size": "38.9 × 55 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "66.506.58",
+      "url": "https://www.metmuseum.org/art/collection/search/432705",
+      "provenance": [
+        "Фонд Луиса В. Белла, 1966.",
+        "Louis V. Bell Fund, 1966."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Беггров оставляет слева от храма почти половину листа под открытое небо. Взгляд ведут вглубь площади крошечные экипажи. Размер изображения 30,2 × 42,7 см.",
+      "Beggrov gives nearly half the composition to open sky on the left. Tiny carriages lead the eye into the square. Image 30.2 × 42.7 cm."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-432705.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/432705",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-335861",
+    "artist": "Adolf Jossifowitsch Charlemagne",
+    "artistRu": "Адольф Иосифович Шарлемань",
+    "title": "The main telegraph office newly built in St. Petersburg and opened 14 October 1862",
+    "titleRu": "Здание главного телеграфа в Петербурге, открытое 14 октября 1862 года",
+    "year": "1862",
+    "medium": [
+      "графитный карандаш, перо, чёрная тушь, гуашь, серая отмывка",
+      "Graphite, pen and black ink, gouache, and gray wash"
+    ],
+    "size": "32.7 × 46.6 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "66.622.32",
+      "url": "https://www.metmuseum.org/art/collection/search/335861",
+      "provenance": [
+        "Коллекция и фонд Элайши Уиттелси, 1966.",
+        "The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1966."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Шарлемань собирает на одном листе фасад, служебные помещения и аппараты. Проследите, как круглые рамки связывают эти виды.",
+      "Charlemagne fits the façade, workrooms and instruments onto one sheet. Follow the circular frames that link these views."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-335861.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/335861",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-341740",
+    "artist": "Lieutenant-Captain Cheleyev",
+    "artistRu": "Капитан-лейтенант Челеев",
+    "title": "Coronation of the Czar Alexander I, Moscow, September 1801",
+    "titleRu": "Коронация Александра I в Москве, сентябрь 1801 года",
+    "year": "1801",
+    "medium": [
+      "акварель",
+      "Watercolor"
+    ],
+    "size": "33 × 50 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "62.647",
+      "url": "https://www.metmuseum.org/art/collection/search/341740",
+      "provenance": [
+        "Коллекция и фонд Элайши Уиттелси, 1962.",
+        "The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1962."
+      ],
+      "extraUrl": "https://www.metmuseum.org/art/collection/search/341777"
+    },
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "city": "New York",
+      "title": "Drawings and Prints, Fireworks! Four Centuries of Pyrotechnics in Prints and Drawings",
+      "titleRu": "Фейерверки! Четыре века пиротехники в гравюрах и рисунках",
+      "url": "https://www.metmuseum.org/art/collection/search/341740",
+      "from": "2000-06-06",
+      "to": "2000-07-09"
+    },
+    "note": [
+      "В центре праздничного убранства виден вензель. Аллея и парные украшения по сторонам подчёркивают его, как театральные кулисы.",
+      "A monogram sits at the centre of the festive display. An avenue and paired ornaments frame it like the wings of a stage."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-341740.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/341740",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-341777",
+    "artist": "Achille-Isidore Gilbert",
+    "artistRu": "Ашиль-Исидор Жильбер",
+    "title": "Coronation of Alexander II, Moscow, September 17, 1856: Fireworks Display before the Cadets' Building",
+    "titleRu": "Коронация Александра II в Москве, 17 сентября 1856 года. Фейерверк перед зданием Кадетского корпуса",
+    "year": "1856",
+    "medium": [
+      "цветная литография",
+      "Color lithograph"
+    ],
+    "size": "52.7 × 70.5 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "54.566.5",
+      "url": "https://www.metmuseum.org/art/collection/search/341777",
+      "provenance": [
+        "Коллекция и фонд Элайши Уиттелси, 1954.",
+        "The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1954."
+      ],
+      "extraUrl": "https://www.metmuseum.org/art/collection/search/341740"
+    },
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "city": "New York",
+      "title": "Drawings and Prints, Fireworks! Four Centuries of Pyrotechnics in Prints and Drawings",
+      "titleRu": "Фейерверки! Четыре века пиротехники в гравюрах и рисунках",
+      "url": "https://www.metmuseum.org/art/collection/search/341777",
+      "from": "2000-06-06",
+      "to": "2000-07-09"
+    },
+    "note": [
+      "Указан размер изображения. Музей указывает, что литография выполнена по работам Бланшара и Баганца. Дата в заглавии относится к фейерверку.",
+      "The dimensions refer to the image. The Met credits Blanchard and Bagantz as sources for the lithographer. The date in the title identifies the fireworks display."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-341777.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/341777",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-398467",
+    "artist": "Ernst Oppler",
+    "artistRu": "Эрнст Опплер",
+    "title": "Russian Ballet",
+    "titleRu": "Русский балет",
+    "year": "late 19th–early 20th century",
+    "yearRu": "конец XIX — начало XX века",
+    "medium": [
+      "офорт",
+      "Etching"
+    ],
+    "size": "23.1 × 33 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "23.67.71",
+      "url": "https://www.metmuseum.org/art/collection/search/398467",
+      "provenance": [
+        "Дар Фрэнка Джуэтта Мэзера-младшего, 1923.",
+        "Gift of Frank Jewett Mather Jr., 1923."
+      ]
+    },
+    "show": null,
+    "note": [
+      "На фоне тёмного свода сцены светлые костюмы образуют полосу у нижнего края. В названии листа нет ни названия спектакля, ни имени танцовщицы. Размер печатной формы 17,8 × 24,4 см.",
+      "Pale costumes form a band below the dark arch of the stage. The print’s title identifies neither the production nor a particular dancer. Plate 17.8 × 24.4 cm."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-398467.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/398467",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-436155",
+    "artist": "Edgar Degas",
+    "artistRu": "Эдгар Дега",
+    "title": "The Rehearsal of the Ballet Onstage",
+    "titleRu": "Репетиция балета на сцене",
+    "year": "ca. 1874",
+    "yearRu": "около 1874",
+    "medium": [
+      "разведённое скипидаром масло со следами акварели и пастели по рисунку пером и тушью на кремовой веленевой бумаге, наклеенной на бристольский картон и закреплённой на холсте",
+      "Oil colors freely mixed with turpentine, with traces of watercolor and pastel over pen-and-ink drawing on cream-colored wove paper, laid down on bristol board and mounted on canvas"
+    ],
+    "size": "54.3 × 73 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "29.160.26",
+      "url": "https://www.metmuseum.org/art/collection/search/436155",
+      "provenance": [
+        "Собрание Хавемайеров, дар Хораса Хавемайера, 1929.",
+        "H. O. Havemeyer Collection, Gift of Horace Havemeyer, 1929."
+      ]
+    },
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "city": "New York",
+      "title": "Gallery 816",
+      "titleRu": "Зал 816",
+      "url": "https://www.metmuseum.org/art/collection/search/436155",
+      "galleryAsOf": "2026-12-15"
+    },
+    "note": [
+      "Музей различает три близкие версии сцены. У этого листа инвентарный номер 29.160.26, у пастели из того же собрания 29.100.39.",
+      "The Met distinguishes three versions of this scene. This work bears the number 29.160.26 and the museum’s pastel version bears 29.100.39."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-436155.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/436155",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436155"
+    }
+  },
+  {
+    "id": "met-345014",
+    "artist": "Carlo Ferrario",
+    "artistRu": "Карло Феррарио",
+    "title": "Stage Set Design for a Ballet: Don Parasol",
+    "titleRu": "Эскиз декорации к балету «Дон Парасоль»",
+    "year": "1869",
+    "medium": [
+      "акварель и гуашь кистью по графитному рисунку, частичная разбивка на квадраты карандашом",
+      "Brush with watercolor and gouache, over graphite; partly squared in graphite"
+    ],
+    "size": "35 × 48.5 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "62.570.23",
+      "url": "https://www.metmuseum.org/art/collection/search/345014",
+      "provenance": [
+        "Коллекция и фонд Элайши Уиттелси, 1962.",
+        "The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1962."
+      ]
+    },
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "city": "New York",
+      "title": "Drawings and Prints: Selections from the Permanent Collection",
+      "titleRu": "Рисунки и гравюры. Избранное из постоянного собрания",
+      "url": "https://www.metmuseum.org/art/collection/search/345014",
+      "from": "2011-04-04",
+      "to": "2011-06-12"
+    },
+    "note": [
+      "За тяжёлыми драпировками виден пейзаж. Для переноса композиции художник разметил часть листа карандашной сеткой. Размер изображения 21,5 × 33 см.",
+      "A landscape appears behind the heavy drapes. The artist laid a pencil grid over part of the sheet to transfer the design. Image 21.5 × 33 cm."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-345014.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/345014",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-343201",
+    "artist": "Pierre-Numa Bassaget, called Numa",
+    "artistRu": "Пьер-Нюма Бассаже, прозванный Нюма",
+    "title": "Costume Design",
+    "titleRu": "Эскиз костюма",
+    "year": "1836–37",
+    "medium": [
+      "перо, коричневые чернила, акварель, графитный карандаш",
+      "Pen and brown ink, watercolor, graphite"
+    ],
+    "size": "24.2 × 15 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "53.664.39",
+      "url": "https://www.metmuseum.org/art/collection/search/343201",
+      "provenance": [
+        "Коллекция и фонд Элайши Уиттелси, 1953.",
+        "The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1953."
+      ],
+      "extraUrl": "https://www.metmuseum.org/art/collection/search/343202"
+    },
+    "show": null,
+    "note": [
+      "Из трёх фигур крайняя справа обращена спиной к зрителю. Сравните её тёмную юбку с коричневой отмывкой на соседнем листе 53.664.40.",
+      "The rightmost of three figures turns her back to the viewer. Compare the dark skirt with the brown wash on the companion sheet 53.664.40."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-343201.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/343201",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-343202",
+    "artist": "Pierre-Numa Bassaget, called Numa",
+    "artistRu": "Пьер-Нюма Бассаже, прозванный Нюма",
+    "title": "Costume Design",
+    "titleRu": "Эскиз костюма",
+    "year": "1836–37",
+    "medium": [
+      "перо, коричневые чернила, кисть, коричневая отмывка, графитный карандаш",
+      "Pen and brown ink, brush and brown wash, graphite"
+    ],
+    "size": "24.5 × 15 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "53.664.40",
+      "url": "https://www.metmuseum.org/art/collection/search/343202",
+      "provenance": [
+        "Коллекция и фонд Элайши Уиттелси, 1953.",
+        "The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1953."
+      ],
+      "extraUrl": "https://www.metmuseum.org/art/collection/search/343201"
+    },
+    "show": null,
+    "note": [
+      "Здесь две фигуры с цветочными головными уборами. У одноимённой акварели 53.664.39 высота листа на три миллиметра меньше.",
+      "Two figures wear floral headdresses. The watercolour with the same title, 53.664.39, is on a sheet three millimetres shorter."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-343202.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/343202",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-676826",
+    "artist": "Tranquillo Orsi",
+    "artistRu": "Транквилло Орси",
+    "title": "Interior of an Octagonal Room (Stage Design?)",
+    "titleRu": "Интерьер восьмиугольного зала (эскиз декорации?)",
+    "year": "ca. 1790–1830",
+    "yearRu": "около 1790–1830",
+    "medium": [
+      "тонкая кисть, коричневая отмывка по чёрному мелу, рамка чёрным мелом",
+      "Point of brush and brown wash over black chalk within black chalk framing lines"
+    ],
+    "size": "23.7 × 30 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "2014.468",
+      "url": "https://www.metmuseum.org/art/collection/search/676826",
+      "provenance": [
+        "Фонд Эдварда Пирса Кейси, 2014.",
+        "Edward Pearce Casey Fund, 2014."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Арки и верхние окна помогают сосчитать грани зала. Музей оставляет вопрос о театральном назначении рисунка открытым.",
+      "The arches and upper windows help trace the sides of the room. The Met leaves open whether the drawing was intended for the stage."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-676826.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/676826",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-703000",
+    "artist": "Carlo Antonio Forti",
+    "artistRu": "Карло Антонио Форти",
+    "title": "Stage design with allegorical figures on a staircase; from 'L'Eta Dell'Oro'",
+    "titleRu": "Декорация с аллегорическими фигурами на лестнице из «Золотого века»",
+    "year": "ca. 1690",
+    "yearRu": "около 1690",
+    "medium": [
+      "офорт",
+      "Etching"
+    ],
+    "size": "33.1 × 41.5 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "69.697.1",
+      "url": "https://www.metmuseum.org/art/collection/search/703000",
+      "provenance": [
+        "Дар Рэймонда Э. Льюиса, 1969.",
+        "Gift of Raymond E. Lewis, 1969."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Два лестничных марша расходятся в облаках. Под ними видна совсем другая сцена с крошечными зданиями у воды.",
+      "Two flights of stairs part in the clouds. Below them a second scene unfolds, with tiny buildings by the water."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-703000.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/703000",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-335322",
+    "artist": "Clemens Wenzel Coudray",
+    "artistRu": "Клеменс Венцель Кудре",
+    "title": "Design for a Theatre",
+    "titleRu": "Проект театра",
+    "year": "1800–1845",
+    "medium": [
+      "перо, чёрная тушь и коричневые чернила, кисть, коричневая отмывка",
+      "Pen and black, brown ink, brush and brown wash."
+    ],
+    "size": "15.3 × 21.5 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "67.539.399",
+      "url": "https://www.metmuseum.org/art/collection/search/335322",
+      "provenance": [
+        "Приобретение по завещанию Гарри Г. Фридмана, 1967.",
+        "Purchase, Harry G. Friedman Bequest, 1967."
+      ]
+    },
+    "show": null,
+    "note": [
+      "По бокам театра Кудре рисует деревья. Найдите три арочных входа на фасаде и сравните их с проёмами на боковой стене.",
+      "Coudray places trees on either side of the theatre. Find the three arched entrances on the façade and compare them with the openings along the side."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-335322.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/335322",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-388766",
+    "artist": "Thomas Rowlandson",
+    "artistRu": "Томас Роулендсон",
+    "title": "Covent Garden Theatre",
+    "titleRu": "Театр Ковент-Гарден",
+    "year": "July 20, 1786",
+    "yearRu": "20 июля 1786",
+    "medium": [
+      "офорт с ручной раскраской",
+      "Hand-colored etching"
+    ],
+    "size": "22.5 × 45.1 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "59.533.195",
+      "url": "https://www.metmuseum.org/art/collection/search/388766",
+      "provenance": [
+        "Коллекция и фонд Элайши Уиттелси, 1959.",
+        "The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1959."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Сцена занимает узкую полоску справа. Среди публики в королевской ложе музей узнаёт Георга III и королеву Шарлотту.",
+      "The stage occupies a narrow strip at the right. The Met identifies George III and Queen Charlotte among the spectators in the royal box."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-388766.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/388766",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-337335",
+    "artist": "Eugène Delacroix",
+    "artistRu": "Эжен Делакруа",
+    "title": "Le Grand Opéra, from \"Le Miroir\"",
+    "titleRu": "Гранд-опера. Лист из газеты «Le Miroir»",
+    "year": "July 26, 1821",
+    "yearRu": "26 июля 1821",
+    "medium": [
+      "литография, второе состояние из двух",
+      "Lithograph; second state of two"
+    ],
+    "size": "27.5 × 21.8 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "28.80.4",
+      "url": "https://www.metmuseum.org/art/collection/search/337335",
+      "provenance": [
+        "Фонд Харриса Брисбена Дика, 1928.",
+        "Harris Brisbane Dick Fund, 1928."
+      ]
+    },
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "city": "New York",
+      "title": "Devotion to Drawing: The Karen B. Cohen Collection of Eugène Delacroix",
+      "titleRu": "Преданность рисунку. Эжен Делакруа из собрания Карен Б. Коэн",
+      "url": "https://www.metmuseum.org/art/collection/search/337335",
+      "from": "2018-07-17",
+      "to": "2018-11-12"
+    },
+    "note": [
+      "Фигура в античной тунике держится на костылях. В газетной карикатуре Делакруа стареющий артист олицетворяет саму парижскую Оперу. Размер изображения 20,2 × 14,4 см.",
+      "A figure in a classical tunic leans on crutches. In Delacroix’s newspaper satire the ageing performer stands for the Paris Opéra itself. Image 20.2 × 14.4 cm."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-337335.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/337335",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-333990",
+    "artist": "Henri de Toulouse-Lautrec",
+    "artistRu": "Анри де Тулуз-Лотрек",
+    "title": "Moulin Rouge: La Goulue",
+    "titleRu": "«Мулен Руж». Ла Гулю",
+    "year": "1891",
+    "medium": [
+      "четырёхцветная литография на трёх листах веленевой бумаги",
+      "Lithograph printed in four colors; three sheets of wove paper"
+    ],
+    "size": "190 × 116.5 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "32.88.12",
+      "url": "https://www.metmuseum.org/art/collection/search/333990",
+      "provenance": [
+        "Фонд Харриса Брисбена Дика, 1932.",
+        "Harris Brisbane Dick Fund, 1932."
+      ]
+    },
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "city": "New York",
+      "title": "The Power of Prints: The Legacy of William M. Ivins and A. Hyatt Mayor",
+      "titleRu": "Сила гравюры. Наследие Уильяма М. Айвинса и А. Хайатта Мейора",
+      "url": "https://www.metmuseum.org/art/collection/search/333990",
+      "from": "2016-01-26",
+      "to": "2016-05-22"
+    },
+    "note": [
+      "Для афиши высотой почти два метра потребовалось три листа бумаги. На фоне чёрной цепочки зрителей особенно заметна белая юбка танцовщицы.",
+      "The poster stands nearly two metres tall and required three sheets of paper. The dancer’s white skirt stands out against a black frieze of spectators."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-333990.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/333990",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-334064",
+    "artist": "Henri de Toulouse-Lautrec",
+    "artistRu": "Анри де Тулуз-Лотрек",
+    "title": "The Englishman at the Moulin Rouge",
+    "titleRu": "Англичанин в «Мулен Руж»",
+    "year": "1892",
+    "medium": [
+      "шестицветная литография на бумаге верже, второе состояние из двух",
+      "Lithograph printed in six colors on laid paper; second state of two"
+    ],
+    "size": "62.5 × 48.5 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "41.12.17",
+      "url": "https://www.metmuseum.org/art/collection/search/334064",
+      "provenance": [
+        "Дар Бесси Поттер Вонно, 1941.",
+        "Gift of Bessie Potter Vonnoh, 1941."
+      ],
+      "extraUrl": "https://www.metmuseum.org/art/collection/search/334065"
+    },
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "city": "New York",
+      "title": "Toulouse-Lautrec in The Metropolitan Museum of Art",
+      "titleRu": "Тулуз-Лотрек в Метрополитен-музее",
+      "url": "https://www.metmuseum.org/art/collection/search/334064",
+      "from": "1996-07-02",
+      "to": "1996-09-29"
+    },
+    "note": [
+      "Контур цилиндра сливается с фиолетовым силуэтом мужчины. Этот оттиск и «Ла Гулю и её сестра» поступили в музей от Бесси Поттер Вонно в 1941 году. Размер изображения 47 × 37,3 см.",
+      "The top hat merges with the man’s violet silhouette. Bessie Potter Vonnoh gave this impression and La Goulue and Her Sister to the museum in 1941. Image 47 × 37.3 cm."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-334064.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/334064",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-334065",
+    "artist": "Henri de Toulouse-Lautrec",
+    "artistRu": "Анри де Тулуз-Лотрек",
+    "title": "At the Moulin Rouge: La Goulue and Her Sister",
+    "titleRu": "В «Мулен Руж». Ла Гулю и её сестра",
+    "year": "1892",
+    "medium": [
+      "шестицветная литография на веленевой бумаге, второе состояние из двух",
+      "Lithograph printed in six colors on wove paper; second state of two"
+    ],
+    "size": "62.2 × 48.3 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "41.12.18",
+      "url": "https://www.metmuseum.org/art/collection/search/334065",
+      "provenance": [
+        "Дар Бесси Поттер Вонно, 1941.",
+        "Gift of Bessie Potter Vonnoh, 1941."
+      ],
+      "extraUrl": "https://www.metmuseum.org/art/collection/search/334064"
+    },
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "city": "New York",
+      "title": "Toulouse-Lautrec in The Metropolitan Museum of Art",
+      "titleRu": "Тулуз-Лотрек в Метрополитен-музее",
+      "url": "https://www.metmuseum.org/art/collection/search/334065",
+      "from": "1996-07-02",
+      "to": "1996-09-29"
+    },
+    "note": [
+      "Одна женщина повёрнута к нам спиной, другая оглядывается. В паре с «Англичанином» можно сравнить, как выглядит шестицветная печать на двух сортах бумаги. Размер изображения 44,5 × 34,3 см.",
+      "One woman turns away while the other looks back. Compare the six-colour printing on this paper with the different stock used for The Englishman. Image 44.5 × 34.3 cm."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-334065.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/334065",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-334396",
+    "artist": "Henri de Toulouse-Lautrec",
+    "artistRu": "Анри де Тулуз-Лотрек",
+    "title": "At the Moulin Rouge:  The Franco-Russian Alliance",
+    "titleRu": "В «Мулен Руж». Франко-русский союз",
+    "year": "1893",
+    "medium": [
+      "чёрная литография карандашом, кистью и набрызгом на имитации японской бумаги, единственное состояние",
+      "Crayon, brush, and spatter lithograph printed in black on imitation japan paper; only state"
+    ],
+    "size": "46.4 × 30.8 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "1984.1203.158",
+      "url": "https://www.metmuseum.org/art/collection/search/334396",
+      "provenance": [
+        "Завещание Скофилда Тейера, 1982.",
+        "Bequest of Scofield Thayer, 1982."
+      ],
+      "extraUrl": "https://www.metmuseum.org/art/collection/search/334394"
+    },
+    "show": null,
+    "note": [
+      "Тёмный и светлый силуэты сидят плечом к плечу. Литография датирована 1893 годом, а журнал L’Escarmouche воспроизвёл её 7 января 1894 года. Размер изображения 33,5 × 25 см.",
+      "Dark and light silhouettes sit shoulder to shoulder. The lithograph dates to 1893 and appeared in L’Escarmouche on 7 January 1894. Image 33.5 × 25 cm."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-334396.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/334396",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-334394",
+    "artist": "Henri de Toulouse-Lautrec",
+    "artistRu": "Анри де Тулуз-Лотрек",
+    "title": "Au Moulin Rouge: Un Rude!  Un Vrai Rude!",
+    "titleRu": "В «Мулен Руж». Вот грубиян! Настоящий грубиян!",
+    "year": "1893",
+    "medium": [
+      "чёрная литография карандашом, кистью и набрызгом с применением шабера на имитации японской бумаги, единственное состояние",
+      "Crayon, brush, and spatter lithograph with scraper printed in black on imitation japan paper; only state"
+    ],
+    "size": "46.7 × 31.1 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "1984.1203.156",
+      "url": "https://www.metmuseum.org/art/collection/search/334394",
+      "provenance": [
+        "Завещание Скофилда Тейера, 1982.",
+        "Bequest of Scofield Thayer, 1982."
+      ],
+      "extraUrl": "https://www.metmuseum.org/art/collection/search/334396"
+    },
+    "show": null,
+    "note": [
+      "Музей относит этот лист к редким пробным оттискам вне тиража в сто экземпляров. Журнальная репродукция вышла 10 декабря 1893 года. Размер изображения 36,3 × 25,5 см.",
+      "The Met identifies this sheet as a rare proof outside the edition of one hundred. The magazine reproduction appeared on 10 December 1893. Image 36.3 × 25.5 cm."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-334394.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/334394",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-337352",
+    "artist": "Eugène Delacroix",
+    "artistRu": "Эжен Делакруа",
+    "title": "Polonius and Hamlet",
+    "titleRu": "Полоний и Гамлет",
+    "year": "1834–43",
+    "medium": [
+      "литография, второе состояние из четырёх",
+      "Lithograph; second state of four"
+    ],
+    "size": "28.2 × 20.4 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "22.56.8",
+      "url": "https://www.metmuseum.org/art/collection/search/337352",
+      "provenance": [
+        "Фонд Роджерса, 1922.",
+        "Rogers Fund, 1922."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Полоний заглядывает в книгу принца. Вторая сцена второго действия даёт этому жесту реплику Гамлета «Слова, слова, слова». Размер изображения 24,8 × 18,2 см.",
+      "Polonius peers at the prince’s book. Hamlet’s reply in Act II, scene 2 lends the gesture its punchline, “Words, words, words.” Image 24.8 × 18.2 cm."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-337352.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/337352",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-337337",
+    "artist": "Eugène Delacroix",
+    "artistRu": "Эжен Делакруа",
+    "title": "Hamlet and Guildenstern",
+    "titleRu": "Гамлет и Гильденстерн",
+    "year": "1834–43",
+    "medium": [
+      "литография, второе состояние из четырёх",
+      "Lithograph; second state of four"
+    ],
+    "size": "28.8 × 22.5 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "22.56.9",
+      "url": "https://www.metmuseum.org/art/collection/search/337337",
+      "provenance": [
+        "Фонд Роджерса, 1922.",
+        "Rogers Fund, 1922."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Между героями третьего действия появляется флейта. Гамлет предлагает Гильденстерну сыграть на ней и спрашивает, легче ли играть на нём самом. Размер изображения 25,4 × 20,3 см.",
+      "A recorder passes between the characters in Act III. Hamlet asks Guildenstern to play it, then questions whether he himself is any easier to play. Image 25.4 × 20.3 cm."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-337337.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/337337",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-337108",
+    "artist": "Eugène Delacroix",
+    "artistRu": "Эжен Делакруа",
+    "title": "Hamlet and the Queen",
+    "titleRu": "Гамлет и королева",
+    "year": "1834",
+    "medium": [
+      "литография, третье состояние из четырёх",
+      "Lithograph; third state of four"
+    ],
+    "size": "30.1 × 20.2 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "22.56.13",
+      "url": "https://www.metmuseum.org/art/collection/search/337108",
+      "provenance": [
+        "Фонд Роджерса, 1922.",
+        "Rogers Fund, 1922."
+      ],
+      "extraUrl": "https://www.metmuseum.org/art/collection/search/436178"
+    },
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "city": "New York",
+      "title": "Devotion to Drawing: The Karen B. Cohen Collection of Eugène Delacroix",
+      "titleRu": "Преданность рисунку. Эжен Делакруа из собрания Карен Б. Коэн",
+      "url": "https://www.metmuseum.org/art/collection/search/337108",
+      "from": "2018-07-17",
+      "to": "2018-11-12"
+    },
+    "note": [
+      "В четвёртой сцене третьего действия Гамлет показывает матери портрет отца. Сравните положение занавеса с картиной «Гамлет и его мать» 1849 года. Размер изображения 25,7 × 17,8 см.",
+      "In Act III, scene 4 Hamlet shows his mother a portrait of his father. Compare the position of the curtain with the 1849 painting Hamlet and His Mother. Image 25.7 × 17.8 cm."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-337108.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/337108",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-436178",
+    "artist": "Eugène Delacroix",
+    "artistRu": "Эжен Делакруа",
+    "title": "Hamlet and His Mother",
+    "titleRu": "Гамлет и его мать",
+    "year": "1849",
+    "medium": [
+      "масло на холсте",
+      "Oil on canvas"
+    ],
+    "size": "27.3 × 18.1 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "67.187.61",
+      "url": "https://www.metmuseum.org/art/collection/search/436178",
+      "provenance": [
+        "Завещание Аделаиды Милтон де Гроот, 1967.",
+        "Bequest of Miss Adelaide Milton de Groot (1876-1967), 1967."
+      ],
+      "extraUrl": "https://www.metmuseum.org/art/collection/search/337336"
+    },
+    "show": null,
+    "note": [
+      "Принц заметил движение за пологом. В литографии 1835 года Делакруа выбрал следующий момент той же сцены, когда Гамлет уже отдёрнул ткань.",
+      "The prince has detected a movement behind the curtain. In the 1835 lithograph Delacroix chose the next moment in the scene, when Hamlet has drawn it aside."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-436178.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/436178",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-337336",
+    "artist": "Eugène Delacroix",
+    "artistRu": "Эжен Делакруа",
+    "title": "Hamlet and the Corpse of Polonius",
+    "titleRu": "Гамлет и тело Полония",
+    "year": "1835",
+    "medium": [
+      "литография, второе состояние из четырёх",
+      "Lithograph; second state of four"
+    ],
+    "size": "28.4 × 20.1 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "22.56.14",
+      "url": "https://www.metmuseum.org/art/collection/search/337336",
+      "provenance": [
+        "Фонд Роджерса, 1922.",
+        "Rogers Fund, 1922."
+      ],
+      "extraUrl": "https://www.metmuseum.org/art/collection/search/436178"
+    },
+    "show": null,
+    "note": [
+      "У откинутого занавеса лежит Полоний. Сравните поднятую руку принца с его позой на картине 1849 года «Гамлет и его мать». Размер изображения 25,5 × 17,7 см.",
+      "Polonius lies by the parted curtain. Compare the prince’s raised arm with his pose in the 1849 painting Hamlet and His Mother. Image 25.5 × 17.7 cm."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-337336.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/337336",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-376854",
+    "artist": "Francesco Bartolozzi",
+    "artistRu": "Франческо Бартолоцци",
+    "title": "Ophelia (Shakespeare, Hamlet, Act 4)",
+    "titleRu": "Офелия. Уильям Шекспир, «Гамлет», действие четвёртое",
+    "year": "1784",
+    "medium": [
+      "офорт и пунктирная гравюра коричневой краской, четвёртое состояние из четырёх",
+      "Etching and stipple engraving, printed in brown ink; fourth state of four"
+    ],
+    "size": "21 × 17.8 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "17.3.2843",
+      "url": "https://www.metmuseum.org/art/collection/search/376854",
+      "provenance": [
+        "Фонд Харриса Брисбена Дика, 1917.",
+        "Harris Brisbane Dick Fund, 1917."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В овальном поле Офелия держит цветы у груди. Музей называет Джеймса Никсона автором оригинала для гравюры Бартолоцци. Размер изображения 11,4 × 9,2 см.",
+      "Within the oval Ophelia holds flowers to her chest. The Met credits James Nixon with the original design for Bartolozzi’s engraving. Image 11.4 × 9.2 cm."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-376854.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/376854",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-400326",
+    "artist": "John Hamilton Mortimer",
+    "artistRu": "Джон Гамильтон Мортимер",
+    "title": "Bardolph, from \"Twelve Characters from Shakespeare\"",
+    "titleRu": "Бардольф. Из серии «Двенадцать персонажей Шекспира»",
+    "year": "May 20, 1775",
+    "yearRu": "20 мая 1775",
+    "medium": [
+      "офорт",
+      "Etching"
+    ],
+    "size": "40 × 31.5 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "2002.330.1",
+      "url": "https://www.metmuseum.org/art/collection/search/400326",
+      "provenance": [
+        "Приобретение музея, 2002.",
+        "Purchase, 2002."
+      ],
+      "extraUrl": "https://www.metmuseum.org/art/collection/search/400327"
+    },
+    "show": null,
+    "note": [
+      "Внутри овала уместился резкий профиль в шапке с пером. Сопоставьте его с поворотом головы Шейлока в той же серии.",
+      "The oval encloses a sharp profile under a plumed cap. Compare it with the turn of Shylock’s head in the same series."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-400326.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/400326",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-400327",
+    "artist": "John Hamilton Mortimer",
+    "artistRu": "Джон Гамильтон Мортимер",
+    "title": "Shylock, from \"Twelve Characters from Shakespeare\"",
+    "titleRu": "Шейлок. Из серии «Двенадцать персонажей Шекспира»",
+    "year": "March 15, 1776",
+    "yearRu": "15 марта 1776",
+    "medium": [
+      "офорт",
+      "Etching"
+    ],
+    "size": "40 × 31.5 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "2002.330.2",
+      "url": "https://www.metmuseum.org/art/collection/search/400327",
+      "provenance": [
+        "Приобретение музея, 2002.",
+        "Purchase, 2002."
+      ],
+      "extraUrl": "https://www.metmuseum.org/art/collection/search/400326"
+    },
+    "show": null,
+    "note": [
+      "У героя «Венецианского купца» руки входят в поле овала. В парном по формату листе с Бардольфом Мортимер ограничился головой и плечами.",
+      "The hands of the character from The Merchant of Venice enter the oval. On a sheet of the same size Mortimer shows just Bardolph’s head and shoulders."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-400327.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/400327",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-441769",
+    "artist": "Joseph Wright (Wright of Derby)",
+    "artistRu": "Джозеф Райт из Дерби",
+    "title": "Virgil's Tomb by Moonlight, with Silius Italicus Declaiming",
+    "titleRu": "Гробница Вергилия при лунном свете. Декламирующий Силий Италик",
+    "year": "1779",
+    "medium": [
+      "масло на холсте",
+      "Oil on canvas"
+    ],
+    "size": "101.6 × 127 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "2013.155",
+      "url": "https://www.metmuseum.org/art/collection/search/441769",
+      "provenance": [
+        "Приобретение на средства Лайлы Ачесон Уоллес, фонда Морриса и Альмы Шапиро и других дарителей с использованием обмена, 2013.",
+        "Purchase with gifts from Lila Acheson Wallace, the Morris and Alma Schapiro Fund and other donors, in part by exchange, 2013."
+      ]
+    },
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "city": "New York",
+      "title": "Gallery 806",
+      "titleRu": "Зал 806",
+      "url": "https://www.metmuseum.org/art/collection/search/441769",
+      "galleryAsOf": "2026-12-15"
+    },
+    "note": [
+      "У гробницы Вергилия близ Неаполя поэт Силий Италик читает стихи. Найдите два источника света в картине, луну в облаках и тёплое сияние внутри гробницы.",
+      "The poet Silius Italicus recites at Virgil’s tomb near Naples. Look for two sources of light, the moon in the clouds and the warm glow within the tomb."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-441769.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/441769",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-437310",
+    "artist": "Camille Pissarro",
+    "artistRu": "Камиль Писсарро",
+    "title": "The Boulevard Montmartre on a Winter Morning",
+    "titleRu": "Бульвар Монмартр зимним утром",
+    "year": "1897",
+    "medium": [
+      "масло на холсте",
+      "Oil on canvas"
+    ],
+    "size": "64.8 × 81.3 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "60.174",
+      "url": "https://www.metmuseum.org/art/collection/search/437310",
+      "provenance": [
+        "Дар Катрин С. Витор в память об Эрнесте Г. Виторе, 1960.",
+        "Gift of Katrin S. Vietor, in loving memory of Ernest G. Vietor, 1960."
+      ]
+    },
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "city": "New York",
+      "title": "Gallery 820",
+      "titleRu": "Зал 820",
+      "url": "https://www.metmuseum.org/art/collection/search/437310",
+      "galleryAsOf": "2026-12-15"
+    },
+    "note": [
+      "Писсарро смотрел на бульвар из окна парижского «Гранд-отеля де Рюсси». С этой высоты видны сразу крыши экипажей и верхние этажи домов.",
+      "Pissarro looked down on the boulevard from the Grand Hôtel de Russie in Paris. From that height he could see both the roofs of the carriages and the upper floors of the houses."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-437310.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/437310",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-386068",
+    "artist": "Félix-Hilaire Buhot",
+    "artistRu": "Феликс-Илер Бюо",
+    "title": "Winter in Paris, or Paris in the Snow",
+    "titleRu": "Зима в Париже, или Париж под снегом",
+    "year": "1879",
+    "medium": [
+      "офорт, мягкий лак, сухая игла, акватинта, серное травление и рулетка, пятое состояние из пяти",
+      "Etching, soft-ground etching, drypoint, aquatint, sulphur tint, and roulette; fifth state of five"
+    ],
+    "size": "31.7 × 45 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "17.21.5",
+      "url": "https://www.metmuseum.org/art/collection/search/386068",
+      "provenance": [
+        "Дар Дэвида Кеппела, 1917.",
+        "Gift of David Keppel, 1917."
+      ]
+    },
+    "show": null,
+    "note": [
+      "На полях листа снежная улица распадается на маленькие эпизоды. Сравните собак в центре с едва видимыми силуэтами под основной сценой. Размер печатной формы 23,7 × 35 см.",
+      "Small incidents from the snowy street spill into the margins. Compare the dogs in the centre with the faint silhouettes below the main scene. Plate 23.7 × 35 cm."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-386068.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/386068",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-395580",
+    "artist": "Charles Meryon",
+    "artistRu": "Шарль Мерион",
+    "title": "The Clock Tower, Paris, from \"Etchings of Paris\"",
+    "titleRu": "Часовая башня в Париже. Из серии «Парижские офорты»",
+    "year": "1852",
+    "medium": [
+      "офорт",
+      "Etching"
+    ],
+    "size": "45 × 31 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "17.22.19",
+      "url": "https://www.metmuseum.org/art/collection/search/395580",
+      "provenance": [
+        "Дар Теодора Де Витта, 1917.",
+        "Gift of Theodore De Witt, 1917."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Арки моста задают нижний край городской панорамы. Найдите строительные леса слева от башни и проследите, как их вертикали продолжаются в шпилях.",
+      "Bridge arches anchor the city view. Find the scaffolding to the left of the tower and follow the vertical lines into the spires."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-395580.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/395580",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-372732",
+    "artist": "James McNeill Whistler",
+    "artistRu": "Джеймс Макнил Уистлер",
+    "title": "Fruit-Shop, Paris (Greengrocer's Shop, Paris)",
+    "titleRu": "Фруктовая лавка в Париже (Овощная лавка в Париже)",
+    "year": "1892–93",
+    "medium": [
+      "офорт и сухая игла чёрной краской на охристой бумаге верже, единственное состояние по каталогу Глазго",
+      "Etching and drypoint; only state (Glasgow); printed in black ink on buff laid paper"
+    ],
+    "size": "12.5 × 21.7 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "1991.1162",
+      "url": "https://www.metmuseum.org/art/collection/search/372732",
+      "provenance": [
+        "Коллекция и фонд Элайши Уиттелси, 1991.",
+        "The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1991."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Покупательницы у входа намечены несколькими штрихами. Размеры печатной формы и листа совпадают, поля у этого экземпляра почти неразличимы.",
+      "A few strokes sketch the shoppers by the doorway. The plate and sheet measurements coincide, leaving almost no visible margins on this impression."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-372732.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/372732",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-398668",
+    "artist": "Georges Jacques Gatine",
+    "artistRu": "Жорж Жак Гатин",
+    "title": "Le Boulevard de Gand à Paris",
+    "titleRu": "Гентский бульвар в Париже",
+    "year": "19th century",
+    "yearRu": "XIX век",
+    "medium": [
+      "офорт с ручной раскраской",
+      "Hand-colored etching"
+    ],
+    "size": "21.4 × 30.3 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "67.539.109",
+      "url": "https://www.metmuseum.org/art/collection/search/398668",
+      "provenance": [
+        "Приобретение по завещанию Гарри Г. Фридмана, 1967.",
+        "Purchase, Harry G. Friedman Bequest, 1967."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Обратите внимание, как встречаются всадник и пешеход. Пешеход держит поводья, а в толпе справа можно заметить гитару.",
+      "Notice the greeting between rider and pedestrian. The pedestrian holds the reins. Look for a guitar among the onlookers on the right."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-398668.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/398668",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-386675",
+    "artist": "Richardson Ellson & Co.",
+    "artistRu": "Ричардсон Эллсон и компания",
+    "title": "A Metal Street Lamp, Boulevard St. Martin",
+    "titleRu": "Металлический уличный фонарь на бульваре Сен-Мартен",
+    "year": "ca. 1880",
+    "yearRu": "около 1880",
+    "medium": [
+      "перо и тушь",
+      "Pen and ink"
+    ],
+    "size": "10.4 × 13.2 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "60.632.153(5)",
+      "url": "https://www.metmuseum.org/art/collection/search/386675",
+      "provenance": [
+        "Коллекция и фонд Элайши Уиттелси, 1960.",
+        "The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1960."
+      ]
+    },
+    "show": null,
+    "note": [
+      "На крошечном рисунке фонаря видны даже завитки кронштейна. Подпись над креплением помогает привязать эту деталь к парижскому бульвару.",
+      "Even the scrolls on the bracket are visible in this tiny drawing. An inscription above the fixture locates the detail on a Paris boulevard."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-386675.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/386675",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-388074",
+    "artist": "Alfred E. Baker",
+    "artistRu": "Альфред Э. Бейкер",
+    "title": "Vive la France, \"French\" Style in Broadway",
+    "titleRu": "Да здравствует Франция! «Французский» стиль на Бродвее",
+    "year": "1840",
+    "medium": [
+      "литография с ручной раскраской",
+      "Lithograph, hand colored"
+    ],
+    "size": "36 × 27 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "54.90.1355",
+      "url": "https://www.metmuseum.org/art/collection/search/388074",
+      "provenance": [
+        "Собрание гравюр, карт и изображений Нью-Йорка Эдварда У. К. Арнольда, по его завещанию, 1954.",
+        "The Edward W. C. Arnold Collection of New York Prints, Maps and Pictures, Bequest of Edward W. C. Arnold, 1954."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Три фигуры стоят в ряд, словно на подмостках. У мужчины высокий цилиндр, а у обеих дам лица почти скрыты полями шляп.",
+      "Three figures stand in a row as if on stage. A tall top hat crowns the man, while the women’s hat brims almost hide their faces."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-388074.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/388074",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-388813",
+    "artist": "J. Beigel",
+    "artistRu": "Дж. Бейгель",
+    "title": "Elevated Railroad, Broadway, New York",
+    "titleRu": "Надземная железная дорога на Бродвее, Нью-Йорк",
+    "year": "1861",
+    "medium": [
+      "акварель поверх графитного рисунка",
+      "Watercolor over graphite"
+    ],
+    "size": "64.8 × 90.9 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "54.90.229",
+      "url": "https://www.metmuseum.org/art/collection/search/388813",
+      "provenance": [
+        "Собрание гравюр, карт и изображений Нью-Йорка Эдварда У. К. Арнольда, по его завещанию, 1954.",
+        "The Edward W. C. Arnold Collection of New York Prints, Maps and Pictures, Bequest of Edward W. C. Arnold, 1954."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Опоры эстакады ведут к точке схода в глубине улицы. Дата на карточке относится к рисунку и сама по себе не датирует открытие железной дороги.",
+      "The supports of the elevated track lead towards a vanishing point down the street. The date on the catalogue record applies to the drawing alone and cannot establish when a railway opened."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-388813.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/388813",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-436144",
+    "artist": "Edgar Degas",
+    "artistRu": "Эдгар Дега",
+    "title": "James-Jacques-Joseph Tissot (1836–1902)",
+    "titleRu": "Джеймс-Жак-Жозеф Тиссо (1836–1902)",
+    "year": "ca. 1867–68",
+    "yearRu": "около 1867–68",
+    "medium": [
+      "масло на холсте",
+      "Oil on canvas"
+    ],
+    "size": "151.4 × 111.8 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "39.161",
+      "url": "https://www.metmuseum.org/art/collection/search/436144",
+      "provenance": [
+        "Фонд Роджерса, 1939.",
+        "Rogers Fund, 1939."
+      ]
+    },
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "city": "New York",
+      "title": "Gallery 810",
+      "titleRu": "Зал 810",
+      "url": "https://www.metmuseum.org/art/collection/search/436144",
+      "galleryAsOf": "2026-12-15"
+    },
+    "note": [
+      "В мастерской художника Тиссо окружили картины. Музей предлагает разглядеть за мольбертом венецианский сюжет, а у стены найти работу в японском вкусе.",
+      "Pictures surround the painter Tissot in the studio. The Met points to a Venetian scene behind the easel and a Japanese-style picture on the wall."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-436144.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/436144",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436144",
+      "met-2023-manet-degas": "https://www.metmuseum.org/art/collection/search/436144"
+    }
+  },
+  {
+    "id": "met-436122",
+    "artist": "Edgar Degas",
+    "artistRu": "Эдгар Дега",
+    "title": "The Collector of Prints",
+    "titleRu": "Коллекционер эстампов",
+    "year": "1866",
+    "medium": [
+      "масло на холсте",
+      "Oil on canvas"
+    ],
+    "size": "53 × 40 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "29.100.44",
+      "url": "https://www.metmuseum.org/art/collection/search/436122",
+      "provenance": [
+        "Собрание Хавемайеров, завещание Луизины Хавемайер, 1929.",
+        "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929."
+      ]
+    },
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "city": "New York",
+      "title": "Gallery 815",
+      "titleRu": "Зал 815",
+      "url": "https://www.metmuseum.org/art/collection/search/436122",
+      "galleryAsOf": "2026-12-15"
+    },
+    "note": [
+      "Найдите образцы тканей над стопкой листов. Рядом с японским текстилем у коллекционера хранятся цветные литографии с цветами Пьера-Жозефа Редуте.",
+      "Find the fabric samples above the stack of prints. The collector has Japanese textiles as well as colour lithographs of flowers by Pierre-Joseph Redouté."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-436122.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/436122",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436122",
+      "met-2023-manet-degas": "https://www.metmuseum.org/art/collection/search/436122"
+    }
+  },
+  {
+    "id": "met-436126",
+    "artist": "Edgar Degas",
+    "artistRu": "Эдгар Дега",
+    "title": "At the Milliner's",
+    "titleRu": "У модистки",
+    "year": "1882",
+    "medium": [
+      "пастель на светло-серой веленевой упаковочной бумаге, наклеенной на шёлковую сетку",
+      "Pastel on pale gray wove paper (industrial wrapping paper), laid down on silk bolting"
+    ],
+    "size": "76.2 × 86.4 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "29.100.38",
+      "url": "https://www.metmuseum.org/art/collection/search/436126",
+      "provenance": [
+        "Собрание Хавемайеров, завещание Луизины Хавемайер, 1929.",
+        "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929."
+      ]
+    },
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "city": "New York",
+      "title": "Gallery 816",
+      "titleRu": "Зал 816",
+      "url": "https://www.metmuseum.org/art/collection/search/436126",
+      "galleryAsOf": "2026-12-15"
+    },
+    "note": [
+      "В роли покупательницы Дега позировала художница Мэри Кассат. В 1886 году эту пастель показали на последней выставке импрессионистов.",
+      "The painter Mary Cassatt posed for the customer. This pastel appeared in the final Impressionist exhibition in 1886."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-436126.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/436126",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436126"
+    }
+  },
+  {
+    "id": "met-436125",
+    "artist": "Edgar Degas",
+    "artistRu": "Эдгар Дега",
+    "title": "Woman on a Sofa",
+    "titleRu": "Женщина на диване",
+    "year": "1875",
+    "medium": [
+      "масло, разведённое скипидаром, и штрихи пастели по графитному рисунку на розовой бумаге",
+      "Oil colors freely mixed with turpentine, with touches of pastel, over graphite underdrawing, on pink paper"
+    ],
+    "size": "48.6 × 42.5 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "29.100.185",
+      "url": "https://www.metmuseum.org/art/collection/search/436125",
+      "provenance": [
+        "Собрание Хавемайеров, завещание Луизины Хавемайер, 1929.",
+        "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929."
+      ]
+    },
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "city": "New York",
+      "title": "Gallery 816",
+      "titleRu": "Зал 816",
+      "url": "https://www.metmuseum.org/art/collection/search/436125",
+      "galleryAsOf": "2026-12-15"
+    },
+    "note": [
+      "Музей предполагает, что Дега увеличил первоначальный лист полосами бумаги снизу и по краям. Имя модели остаётся неизвестным.",
+      "The Met suggests that Degas enlarged the original sheet with strips of paper along the bottom and sides. The sitter remains unidentified."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-436125.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/436125",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436125"
+    }
+  },
+  {
+    "id": "met-436124",
+    "artist": "Edgar Degas",
+    "artistRu": "Эдгар Дега",
+    "title": "The Artist's Cousin, Probably Mrs. William Bell (Mathilde Musson, 1841–1878)",
+    "titleRu": "Кузина художника, вероятно, миссис Уильям Белл (Матильда Мюссон, 1841–1878)",
+    "year": "1873",
+    "medium": [
+      "пастель на зелёной веленевой бумаге, потемневшей до коричневого цвета",
+      "Pastel on green wove paper, now darkened to brown"
+    ],
+    "size": "47.3 × 38.4 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "29.100.40",
+      "url": "https://www.metmuseum.org/art/collection/search/436124",
+      "provenance": [
+        "Собрание Хавемайеров, завещание Луизины Хавемайер, 1929.",
+        "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929."
+      ]
+    },
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "city": "New York",
+      "title": "Gallery 817",
+      "titleRu": "Зал 817",
+      "url": "https://www.metmuseum.org/art/collection/search/436124",
+      "galleryAsOf": "2026-12-15"
+    },
+    "note": [
+      "Музей сопоставляет наклон головы и взгляд с другой пастелью из Копенгагена. Сходство позволяет предположить, что Дега изобразил Матильду, одну из трёх сестёр.",
+      "The Met compares the tilt of the head and the gaze with another pastel in Copenhagen. The resemblance suggests that the sitter may be Mathilde, one of three sisters."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-436124.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/436124",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436124"
+    }
+  },
+  {
+    "id": "met-436149",
+    "artist": "Edgar Degas",
+    "artistRu": "Эдгар Дега",
+    "title": "Madame Théodore Gobillard (Yves Morisot, 1838–1893)",
+    "titleRu": "Мадам Теодор Гобийяр (Ив Моризо, 1838–1893)",
+    "year": "1869",
+    "medium": [
+      "масло на холсте",
+      "Oil on canvas"
+    ],
+    "size": "55.2 × 65.1 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "29.100.45",
+      "url": "https://www.metmuseum.org/art/collection/search/436149",
+      "provenance": [
+        "Собрание Хавемайеров, завещание Луизины Хавемайер, 1929.",
+        "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929."
+      ]
+    },
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "city": "New York",
+      "title": "Gallery 815",
+      "titleRu": "Зал 815",
+      "url": "https://www.metmuseum.org/art/collection/search/436149",
+      "galleryAsOf": "2026-12-15"
+    },
+    "note": [
+      "В парижской гостиной сидит старшая сестра Берты Моризо. В том же собрании хранятся два подготовительных рисунка и пастель к этому незаконченному портрету.",
+      "Berthe Morisot’s eldest sister sits in a Paris drawing room. The same collection holds two preparatory drawings and a pastel for this unfinished portrait."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-436149.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/436149",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436149",
+      "met-2023-manet-degas": "https://www.metmuseum.org/art/collection/search/436149"
+    }
+  },
+  {
+    "id": "met-333778",
+    "artist": "Charles-François Daubigny",
+    "artistRu": "Шарль-Франсуа Добиньи",
+    "title": "The Hamlet of Optevoz",
+    "titleRu": "Деревня Оптево",
+    "year": "ca. 1852",
+    "yearRu": "около 1852",
+    "medium": [
+      "уголь и свинцовые белила",
+      "Charcoal and lead white"
+    ],
+    "size": "37.8 × 62.8 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "12.100",
+      "url": "https://www.metmuseum.org/art/collection/search/333778",
+      "provenance": [
+        "Фонд Роджерса, 1912.",
+        "Rogers Fund, 1912."
+      ],
+      "extraUrl": "https://www.metmuseum.org/art/collection/search/436089"
+    },
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "city": "New York",
+      "title": "Light and Tone: Selections from the Department of Drawings and Prints",
+      "titleRu": "Свет и тон. Избранное из отдела рисунков и гравюр",
+      "url": "https://www.metmuseum.org/art/collection/search/333778",
+      "from": "2023-05-18",
+      "to": "2023-09-05"
+    },
+    "note": [
+      "На светлой бумаге заметны белые штрихи по обе стороны деревьев. Сравните их с полосой неба на одноимённой картине 11.45.3.",
+      "White strokes appear on either side of the trees against the light paper. Compare them with the strip of sky in the painting of the same name, 11.45.3."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-333778.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/333778",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "met-436089",
+    "artist": "Charles-François Daubigny",
+    "artistRu": "Шарль-Франсуа Добиньи",
+    "title": "The Hamlet of Optevoz",
+    "titleRu": "Деревня Оптево",
+    "year": "ca. 1852",
+    "yearRu": "около 1852",
+    "medium": [
+      "масло на холсте",
+      "Oil on canvas"
+    ],
+    "size": "57.8 × 92.7 cm",
+    "collection": {
+      "venueId": "new-york-met-fifth-avenue",
+      "inventory": "11.45.3",
+      "url": "https://www.metmuseum.org/art/collection/search/436089",
+      "provenance": [
+        "Завещание Роберта Грэма Дана, 1900.",
+        "Bequest of Robert Graham Dun, 1900."
+      ],
+      "extraUrl": "https://www.metmuseum.org/art/collection/search/333778"
+    },
+    "show": {
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "city": "New York",
+      "title": "Gallery 812",
+      "titleRu": "Зал 812",
+      "url": "https://www.metmuseum.org/art/collection/search/436089",
+      "galleryAsOf": "2026-12-15"
+    },
+    "note": [
+      "Для вечернего вида в долине Роны Добиньи использовал рисунки 1852 года. Угольный лист 12.100 помогает сопоставить очертания крыш в двух версиях.",
+      "Daubigny drew on sketches from 1852 for this evening view in the Rhône valley. Compare the rooflines in the painting and the charcoal sheet 12.100."
+    ],
+    "checked": "2026-12-15",
+    "image": {
+      "file": "met-436089.jpg",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/436089",
+      "rights": "https://www.metmuseum.org/hubs/open-access",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
   }
 ];
 /** @type {OnViewEvent[]} */
@@ -31856,7 +33653,14 @@ const OV_EVENTS=[
       "met-436141",
       "met-436142",
       "met-436143",
-      "met-436145"
+      "met-436145",
+      "met-436122",
+      "met-436124",
+      "met-436125",
+      "met-436126",
+      "met-436144",
+      "met-436149",
+      "met-436155"
     ],
     "checked": "2026-12-15"
   },
@@ -32029,7 +33833,10 @@ const OV_EVENTS=[
       "met-436944",
       "met-436947",
       "met-436964",
-      "met-436141"
+      "met-436141",
+      "met-436122",
+      "met-436144",
+      "met-436149"
     ],
     "checked": "2026-12-15"
   },
@@ -35475,6 +37282,171 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15"
+  },
+  {
+    "id": "met-2000-fireworks",
+    "venueId": "new-york-met-fifth-avenue",
+    "category": "exhibition",
+    "title": [
+      "Фейерверки! Четыре века пиротехники в гравюрах и рисунках",
+      "Drawings and Prints, Fireworks! Four Centuries of Pyrotechnics in Prints and Drawings"
+    ],
+    "url": "https://www.metmuseum.org/art/collection/search/341740",
+    "description": [
+      [
+        "В июне 2000 года в Нью-Йорке встретились два вида московских торжеств. Акварель связана с коронацией Александра I, цветная литография с коронацией Александра II.",
+        "Two views of festivities in Moscow came together in New York in June 2000. The watercolour marks the coronation of Alexander I and the colour lithograph that of Alexander II."
+      ],
+      [
+        "Между листами 55 лет. Сравните симметричную аллею первого с клубами дыма над толпой на втором.",
+        "The works are 55 years apart. Compare the symmetrical avenue in the first with the smoke billowing over the crowd in the second."
+      ]
+    ],
+    "workIds": [
+      "met-341740",
+      "met-341777"
+    ],
+    "checked": "2026-12-15",
+    "from": "2000-06-06",
+    "to": "2000-07-09",
+    "sourceKind": "exhibitionHistory"
+  },
+  {
+    "id": "met-1996-lautrec",
+    "venueId": "new-york-met-fifth-avenue",
+    "category": "exhibition",
+    "title": [
+      "Тулуз-Лотрек в Метрополитен-музее",
+      "Toulouse-Lautrec in The Metropolitan Museum of Art"
+    ],
+    "url": "https://www.metmuseum.org/art/collection/search/334064",
+    "description": [
+      [
+        "На летней выставке 1996 года показали два взгляда на публику «Мулен Руж». В одном листе зрителю виден профиль англичанина, во втором его место занимают Ла Гулю и её сестра.",
+        "The summer exhibition of 1996 included two views of the crowd at the Moulin Rouge. One shows an Englishman in profile and the other features La Goulue and her sister."
+      ],
+      [
+        "Лотрек использовал шесть цветов в обеих литографиях. Разницу между бумагой верже и веленевой бумагой подтверждают музейные карточки.",
+        "Lautrec used six colours in both lithographs. The museum records identify laid paper for one impression and wove paper for the other."
+      ]
+    ],
+    "workIds": [
+      "met-334064",
+      "met-334065"
+    ],
+    "checked": "2026-12-15",
+    "from": "1996-07-02",
+    "to": "1996-09-29",
+    "sourceKind": "exhibitionHistory"
+  },
+  {
+    "id": "met-2018-delacroix",
+    "venueId": "new-york-met-fifth-avenue",
+    "category": "exhibition",
+    "title": [
+      "Преданность рисунку. Эжен Делакруа из собрания Карен Б. Коэн",
+      "Devotion to Drawing: The Karen B. Cohen Collection of Eugène Delacroix"
+    ],
+    "url": "https://www.metmuseum.org/art/collection/search/337108",
+    "description": [
+      [
+        "На выставке Делакруа зрители могли сопоставить карикатуру на парижскую Оперу и сцену из «Гамлета». Оба листа вошли в экспозицию согласно их выставочной истории.",
+        "Visitors could compare a satire on the Paris Opéra with a scene from Hamlet. Both prints list the show in their exhibition history."
+      ],
+      [
+        "В карикатуре театральный герой держится на костылях. В трагедии Шекспира рука принца указывает матери на портрет отца.",
+        "In the caricature a performer leans on crutches. In Shakespeare’s tragedy the prince draws his mother’s attention to his father’s portrait."
+      ]
+    ],
+    "workIds": [
+      "met-337108",
+      "met-337335"
+    ],
+    "checked": "2026-12-15",
+    "from": "2018-07-17",
+    "to": "2018-11-12",
+    "sourceKind": "exhibitionHistory"
+  },
+  {
+    "id": "met-2011-ferrario",
+    "venueId": "new-york-met-fifth-avenue",
+    "category": "exhibition",
+    "title": [
+      "Рисунки и гравюры. Избранное из постоянного собрания",
+      "Drawings and Prints: Selections from the Permanent Collection"
+    ],
+    "url": "https://www.metmuseum.org/art/collection/search/345014",
+    "description": [
+      [
+        "Весной 2011 года музей включил в подборку графики декорацию Карло Феррарио к балету «Дон Парасоль». Эскиз 1869 года сохранил следы работы над переносом рисунка.",
+        "The spring 2011 selection included Carlo Ferrario’s set design for the ballet Don Parasol. The 1869 sheet preserves traces of the work of transferring a design."
+      ],
+      [
+        "Сравните белое поле листа и границы цветной сцены. Музей измерил их отдельно и отметил карандашную сетку на части рисунка.",
+        "Compare the paper margins with the edges of the coloured scene. The museum records separate measurements and notes a pencil grid over part of the design."
+      ]
+    ],
+    "workIds": [
+      "met-345014"
+    ],
+    "checked": "2026-12-15",
+    "from": "2011-04-04",
+    "to": "2011-06-12",
+    "sourceKind": "exhibitionHistory"
+  },
+  {
+    "id": "met-2023-light-tone",
+    "venueId": "new-york-met-fifth-avenue",
+    "category": "exhibition",
+    "title": [
+      "Свет и тон. Избранное из отдела рисунков и гравюр",
+      "Light and Tone: Selections from the Department of Drawings and Prints"
+    ],
+    "url": "https://www.metmuseum.org/art/collection/search/333778",
+    "description": [
+      [
+        "На выставке 2023 года показывали угольный пейзаж Шарля-Франсуа Добиньи. Художник работал в деревне Оптево в долине Роны.",
+        "The 2023 selection included a charcoal landscape by Charles-François Daubigny. The artist worked at Optevoz in the Rhône valley."
+      ],
+      [
+        "Взгляните на светлые полосы неба по сторонам от деревьев. Добиньи провёл эти линии свинцовыми белилами по тёплой бумаге.",
+        "Look at the bright bands of sky on either side of the trees. Daubigny used lead white for these strokes on warm-toned paper."
+      ]
+    ],
+    "workIds": [
+      "met-333778"
+    ],
+    "checked": "2026-12-15",
+    "from": "2023-05-18",
+    "to": "2023-09-05",
+    "sourceKind": "exhibitionHistory"
+  },
+  {
+    "id": "met-2016-power-prints",
+    "venueId": "new-york-met-fifth-avenue",
+    "category": "exhibition",
+    "title": [
+      "Сила гравюры. Наследие Уильяма М. Айвинса и А. Хайатта Мейора",
+      "The Power of Prints: The Legacy of William M. Ivins and A. Hyatt Mayor"
+    ],
+    "url": "https://www.metmuseum.org/art/collection/search/333990",
+    "description": [
+      [
+        "Среди экспонатов выставки 2016 года была афиша «Мулен Руж» работы Тулуз-Лотрека. Высота литографии достигает 190 сантиметров.",
+        "The 2016 exhibition included Toulouse-Lautrec’s poster for the Moulin Rouge. The lithograph stands 190 centimetres tall."
+      ],
+      [
+        "Посмотрите, как красные буквы пересекают границы фигур. Для этой четырёхцветной афиши печатнику понадобились три листа веленевой бумаги.",
+        "See how the red lettering cuts across the figures. The printer used three sheets of wove paper for the four-colour poster."
+      ]
+    ],
+    "workIds": [
+      "met-333990"
+    ],
+    "checked": "2026-12-15",
+    "from": "2016-01-26",
+    "to": "2016-05-22",
+    "sourceKind": "exhibitionHistory"
   }
 ];
 
