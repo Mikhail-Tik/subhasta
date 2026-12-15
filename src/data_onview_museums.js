@@ -2696,8 +2696,8 @@ const OV_VENUES=[
       "Arsenal · Pushkin Museum Volga-Vyatka Branch"
     ],
     "address": [
-      "Кремль, корпус 6",
-      "Kremlin, building 6"
+      "Кремль, корпус 6, правое крыло со стороны Дмитровской башни",
+      "Kremlin, building 6, right wing near Dmitrovskaya Tower"
     ],
     "lat": 56.328139,
     "lon": 44.0065,
@@ -2706,7 +2706,41 @@ const OV_VENUES=[
       "art",
       "history",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-27",
+      "closedDates": [
+        "2026-12-21"
+      ],
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-18",
+          "open": "12:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-19",
+          "to": "2026-12-20",
+          "open": "10:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-25",
+          "open": "12:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-26",
+          "to": "2026-12-27",
+          "open": "10:00",
+          "close": "20:00"
+        }
+      ],
+      "url": "https://arsenal-museum.art/posetiteli/"
+    }
   },
   {
     "venueId": "nn-art-west",
@@ -2725,7 +2759,53 @@ const OV_VENUES=[
     "lensIds": [
       "art",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-27",
+      "closedDates": [
+        "2026-12-21"
+      ],
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-16",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-17",
+          "to": "2026-12-17",
+          "open": "12:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-18",
+          "to": "2026-12-20",
+          "open": "11:00",
+          "close": "19:00"
+        },
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-23",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "open": "12:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-27",
+          "open": "11:00",
+          "close": "19:00"
+        }
+      ],
+      "url": "https://artmuseumnn.ru/dept/"
+    }
   },
   {
     "venueId": "nn-art-xx",
@@ -2744,7 +2824,53 @@ const OV_VENUES=[
     "lensIds": [
       "art",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-27",
+      "closedDates": [
+        "2026-12-21"
+      ],
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-16",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-17",
+          "to": "2026-12-17",
+          "open": "12:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-18",
+          "to": "2026-12-20",
+          "open": "11:00",
+          "close": "19:00"
+        },
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-23",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "open": "12:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-27",
+          "open": "11:00",
+          "close": "19:00"
+        }
+      ],
+      "url": "https://artmuseumnn.ru/dept/"
+    }
   },
   {
     "venueId": "nn-gorky-drama",

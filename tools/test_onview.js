@@ -1741,3 +1741,61 @@ test('participation and sensory notices use the organiser and do not create sess
   assert.equal(undated,7);
 });
 require('./test_onview_round');
+
+test('Nizhny Novgorod connects the Arsenal and the embankment',()=>{
+  const {OV_WALKS,OV_QUIZZES,OV_FOOT,ovSections,ovQuizRoute}=require('./check_onview');
+  const seen=new Set();
+  for(const [id,m,t] of [['nn-original', 523, 7]]){
+    const {stops}=OV_WALKS.find(r=>r.routeId===id);
+    assert.equal(ovQuizRoute(stops).routeId,id);
+    const legs=stops.slice(1).map((v,i)=>OV_FOOT[stops[i]][v]);
+    assert.equal(ovSections(stops).length,legs.length);
+    assert.equal(legs.reduce((v,x)=>v+x[0],0),m);
+    assert.equal(legs.reduce((v,x)=>v+x[1],0),t);
+    const [a,pair,b]=OV_QUIZZES[id];
+    assert(a.routeOnly&&b.routeOnly);
+    assert.equal(a.events.length,1);
+    assert.equal(b.events.length,1);
+    assert.deepEqual([...pair.events],[a.events[0],'nn-tsarskoye-selo']);
+    assert.equal(b.events[0],'nn-tsarskoye-selo');
+    for(const q of [a,b,pair])seen.add(q.question[0]);
+  }
+  assert.equal(seen.size,3);
+});
+
+test('Nizhny calendars respect late days, closures and the limit of the published schedule',()=>{
+  const {OV_VENUES,ovVisitOptions,ovFriendPairs,ovArrivalCheck,ovWalkArrivals}=require('./check_onview');
+  const stops=["nn-arsenal","nn-art-west","nn-art-xx"];
+  const day=n=>'2026-12-'+n;
+  for(const site of stops){
+    const v=OV_VENUES.find(v=>v.venueId===site);
+    assert.equal(ovVisitOptions(site,day(21)).length,0);
+    for(let d=14;d<=28;d++){
+      const check=(time,expected)=>{
+        const row=ovArrivalCheck(v,day(d),time);
+        assert.equal(row.status,expected);
+        assert(!row.hours?.lastEntry);
+      };
+      if(d===14||d===28){check('12:00','unknown');continue;}
+      if(d===21){check('12:00','venue-closed');continue;}
+      const dayOfWeek=new Date(day(d)).getUTCDay();
+      const weekend=dayOfWeek===0||dayOfWeek===6;
+      const opening=site==='nn-arsenal'?(weekend?10:12):dayOfWeek===4?12:dayOfWeek===0||dayOfWeek>=5?11:10;
+      const closing=site==='nn-arsenal'?20:opening+8;
+      check(String(opening-1).padStart(2,'0')+':59','before-open');
+      check(opening+':00','within-hours');
+      check(closing-1+':59','within-hours');
+      check(closing+':00','at-close');
+      check(closing+':01','after-close');
+    }
+  }
+  for(const d of [20,21,26]){
+    const when=day(d)+'T12:00';
+    const plan={stops:['nn-arsenal','nn-art-west'],subject:'nn-leger',programmes:['nn-tsarskoye-selo'],when};
+    const {pairs}=ovFriendPairs('Nizhny Novgorod','art','history',day(d),15,'',true,when);
+    assert.equal(pairs.length===0,d===21);
+    const rows=ovWalkArrivals(plan);
+    assert.equal(rows.length,2);
+    assert(rows.every(r=>r.status===(d===21?'venue-closed':'within-hours')));
+  }
+});
