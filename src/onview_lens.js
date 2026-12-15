@@ -182,6 +182,40 @@ function ovPointPreview(root,v,index,e){
   };
   box.showModal();
 }
+// Preview a single public leg. No private location, guest state or group
+// metadata belongs in the directions link or the distance between addresses.
+/** @param {HTMLElement} root @param {HTMLElement} opener @param {OnViewPlan} route @param {number} to */
+function ovLegPreview(root,opener,route,to){
+  const t=ovText,ids=route.stops.slice(to-1,to+1);
+  const [a,b]=ids.map(ovVenue);
+  const plan={...route,stops:ids};
+  const track=ovSections(ids)[0],walk=ovLeg(OV_FOOT[ids[0]][ids[1]]);
+  const direct=ovLength(ovBearing(a,b).metres);
+  const box=document.createElement('dialog');
+  box.className='ow-change ol-preview ol-passage';
+  box.setAttribute('aria-labelledby','ol-passage-title');
+  box.innerHTML=`<div class="ol-passage-head">
+      <h2 id="ol-passage-title">${t('Переход','Walk')} 0${to} → 0${to+1}</h2>
+      <button type="button" autofocus>${t('Закрыть','Close')}</button>
+    </div>
+    <div class="ow-diff" role="region" tabindex="0" aria-label="${t('Между остановками','Between stops')}">
+      <dl class="ol-passage-length">
+        <div><dt>${t('Пешком','On foot')}</dt><dd>${walk}</dd></div>
+        <div><dt>${t('По прямой','Straight line')}</dt><dd>${direct}</dd></div>
+      </dl>
+      ${track?`<div class="ow-chart">${ovInset(ids,ids[1],new Set(ids),true)}${ovTrailKey(plan)}</div>`:
+        `<p>${t('Для этого перехода нет уличного трека. Сверьте путь с картой.','No street path is stored for this leg. Check a map before setting out.')}</p>`}
+      ${[a,b].map((v,i)=>`<div class="ol-passage-stop"><span>0${to+i}</span>
+        <div><strong>${esc(ovVenueName(v))}</strong>${esc(t(...v.address))}</div></div>`).join('')}
+    </div>
+    <div class="ol-passage-link">${ovSource(ovWalkingURL(plan),t('Открыть в Google Картах','Open in Google Maps'))}</div>`;
+  // Keep the stop numbers from the full walk, even on a two-stop inset.
+  box.querySelectorAll('[data-ov-marker] text').forEach((label,i)=>{label.textContent=String(to+i);});
+  root.append(box);
+  $('button',box).onclick=()=>box.close();
+  box.onclose=()=>{box.remove();if(opener.isConnected)focusEl(opener);};
+  box.showModal();
+}
 function ovFieldHash(){
   const s=ovField;
   if(s.point)return s.target?ovPointPath(ovVenue(s.target),ovEventIndex.get(s.eventId||'')):'onview/lens/point';
@@ -503,8 +537,13 @@ function ovFieldView(el){
         meet.hidden=false;
         meet.onclick=()=>ovPointPreview($('.ol',el),v,idx,event);
       }
-      const legText=idx>0?t('От предыдущей пешком','Walk from previous')+' · '+ovLeg(OV_FOOT[ids[idx-1]][ids[idx]]):t('Место встречи','Meeting point');
-      leg.innerHTML=`<span>${idx+1} / ${ids.length}</span><span>${legText}</span>`;
+      leg.innerHTML=`<span>${idx+1} / ${ids.length}</span>${idx>0?
+        `<button type="button" data-ol-leg-open aria-haspopup="dialog">
+          <b>${ovSections(ids)[idx-1]?t('Схема','Map'):t('Переход','Leg')} 0${idx} → 0${idx+1}</b>
+          ${t('Пешком','On foot')} · ${ovLeg(OV_FOOT[ids[idx-1]][ids[idx]])}</button>`:
+        `<span>${t('Место встречи','Meeting point')}</span>`}`;
+      const route=s.route,preview=$('[data-ol-leg-open]',leg);
+      if(preview)preview.onclick=()=>ovLegPreview($('.ol',el),preview,route,idx);
       const round=ovRoundFor(s.route,s.guest);
       const key=ovTaskKey(ids,s.lensId),done=ovObservations(key,round);
       const tasks=ovLens(s.lensId).prompts;
