@@ -136,3 +136,14 @@
 #ol-back small,#ol-back .ov-badge{color:#f9f3e6;font:14px/1.25 var(--ui)}
 .ol-reticle:has(#ol-back:not([hidden])){grid-template-columns:minmax(0,1fr)}
 @media(max-width:800px){.ol-reticle:has(#ol-back:not([hidden])) .ol-radar svg{height:clamp(115px,19vh,158px)}}
+
+#ol-meet{justify-self:center;background:transparent;color:var(--ov-brass);border:1px solid #efd09888;min-height:42px;padding:6px 18px}
+#ol-meet:hover,#ol-meet:focus-visible{background:var(--ov-brass);color:var(--ov-night)}
+#ol-meet[hidden]{display:none}
+.ol .ol-preview .ow-actions{gap:6px;margin:0;padding-top:12px}
+.ol .ol-preview .ow-actions button{flex:1 1 auto;padding:8px}
+.ol .ol-preview .ow-actions button:last-child{background:var(--ink);color:var(--ground)}
+.ol .ol-preview [role=status]:not(:empty){font:15px/1.4 var(--ui);padding-top:10px}
+.ol-post{overflow-wrap:anywhere;font:16px/1.4 var(--ui);padding:8px 0}
+.ol-post>div{margin-top:8px}
+.ol-post .ol-url{color:var(--gilt);font:13px/1.45 var(--mono)}

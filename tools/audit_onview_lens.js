@@ -473,8 +473,69 @@ async function audit(){
       assert.equal(await get('#ov-event-search').inputValue(),'Искусство про еду');
       assert.equal(await get('#ov-event-day').inputValue(),'2026-12-26');
     }
+    // Public rendezvous cards cannot reissue an expired invitation or a host copy.
+    const expired='msk-tretyakov-kadashi.msk-tretyakov-engineering.msk-tretyakov-lavrushinsky~books~4~2020-01-10T12:00~tretyakov-icon-symbolism-2026~92223333abcdefff~p1:tretyakov-bakst-2026.tretyakov-polenov-2026';
+    const publicStop=url+'lens/moscow/art/msk-tretyakov-engineering/point/tretyakov-bakst-2026';
+    await p.evaluate(()=>{
+      window.posts=[];
+      Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>posts.push(text)}});
+      Object.defineProperty(navigator,'share',{value:async data=>posts.push(data)});
+    });
+    for(const path of ['walk/'+expired,'join/'+expired.replace('~92223333abcdefff','')]){
+      await p.goto(url+path);
+      await p.waitForSelector('.ol-enter');
+      assert(await get('[data-ow=share]').isDisabled());
+      await click('.ol-enter');
+      await click('[data-ol-id=msk-tretyakov-engineering]');
+      await click('[data-ol-lens=history]');
+      const original=p.url();
+      await click('#ol-meet');
+      assert.equal(await get('.ol-url').textContent(),publicStop);
+      assert(await get('.ol-preview').evaluate(el=>el.scrollWidth<=el.clientWidth));
+      await p.keyboard.press('Escape');
+      await p.waitForSelector('#ol-meet:focus');
+      assert.deepEqual(await p.evaluate(()=>window.posts),[]);
+      await click('#ol-meet');
+      if(shots)await p.screenshot({path:shots+'/meeting-point.jpg',quality:90});
+      await click('[data-ol-copy]');
+      await click('[data-ol-send]');
+      const [copied,shared]=await p.evaluate(()=>window.posts.splice(0));
+      assert.equal(shared.url,publicStop);
+      assert.equal(copied,shared.text+'\n'+publicStop);
+      assert.doesNotMatch(copied,/\?|~|2020|92223333|books|history|kadashi|polenov|GPS/);
+      await click('[data-ol-cancel]');
+      assert.equal(p.url(),original);
+      await click('#ol-route a');
+      await p.waitForSelector('.ol-enter');
+      assert.equal(p.url(),url+path);
+      assert(await get('[data-ow=share]').isDisabled());
+    }
+    const beforePoint=await p.evaluate(()=>window.checks);
+    await p.goto(publicStop);
+    await p.waitForSelector('#ol-heading:focus');
+    assert.equal(await get('#ol-place article').getAttribute('data-venue-id'),'msk-tretyakov-engineering');
+    assert.equal(await get('#ol-back').getAttribute('href'),'#onview/events/tretyakov-bakst-2026');
+    assert.equal(await get('#ol-meet:visible,#ol-route a,#ol-tip button,.ol-links a,.ol a[href*="/join/"],.ol a[href*="/walk/"]').count(),0);
+    assert.deepEqual(await p.evaluate(()=>window.checks),beforePoint);
+    await p.goto(url+'lens/moscow/art/msk-pushkin-gallery/point/tretyakov-bakst-2026');
+    await p.waitForSelector('#ol-place [data-venue-id=msk-pushkin-gallery]');
+    assert.equal(p.url(),url+'lens/moscow/art/msk-pushkin-gallery/point');
+    assert.equal(await get('#ol-back:visible,.ol-facts').count(),0);
+    const decoded=expired.replace('~92223333abcdefff','');
+    for(const [venue,code] of [
+      ['msk-tretyakov-engineering',expired+'/guest'],
+      ['msk-tretyakov-engineering',decoded+'/guest/extra'],
+      ['msk-pushkin-gallery',decoded+'/guest'],
+      ['msk-tretyakov-engineering',decoded+'/guest/'],
+      ['msk-tretyakov-engineering',decoded+'/owner']
+    ]){
+      await p.goto(url+'lens/moscow/books/'+venue+'/'+code);
+      await p.waitForURL(url+'lens/point');
+      await p.waitForSelector('.ol h2');
+      assert.equal(await get('#ol-meet,.ol-enter,#ol-route,#ol-heading,.ol a[href*="/walk/"]').count(),0);
+    }
     assert.deepEqual(errors,[]);
-    console.log('PASS · '+answered+' paired challenges · '+samples+' field layouts, permission denial, GPS, true bearing, video tracks, deferred grant, route pins, 4 lenses, axe');
+    console.log('PASS · '+answered+' paired challenges · '+samples+' field layouts, permission denial, GPS, true bearing, video tracks, deferred grant, route pins, public points, invalid guest codes, 4 lenses, axe');
   }finally{await browser.close();}
 }
 audit().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());
