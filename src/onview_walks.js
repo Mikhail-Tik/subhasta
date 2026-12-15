@@ -594,6 +594,7 @@ function ovQuizMarkup(quiz,subset){
   const t=ovText;
   return `<section class="ow-quiz">
     <div class="ow-bar"><h3>${t('Сверка в паре','Compare in pairs')}</h3><output id="ow-quiz-score"></output></div>
+    ${quiz.some(q=>q.works.length)?`<small>${t('Для сверки откройте музейные карточки. Работа может находиться в другом городе.','Use the museum records for comparison. The work may be in a different city.')}</small>`:''}
     <p>${t('Один читает документ, другой отвечает. После каждого вопроса меняйтесь ролями. Играть можно с улицы.','One person reads the record, the other answers. Swap roles after each question. You can play outdoors.')}</p>
     ${quiz.map((q,i)=>subset&&!subset.includes(i)?'':`<div class="ow-question" data-question="${i}">
       <div><span class="ov-caption">0${i+1}</span><h4>${esc(t(...q.question))}</h4>

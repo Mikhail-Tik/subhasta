@@ -162,8 +162,12 @@ async function audit(){
       await p.waitForSelector('#ow-score');
       assert.match(await get('#ow-score').textContent(),/3 \/ 3/);
     }
-    const {OV_QUIZZES,OV_EVENTS}=require('./check_onview');
-    for(const [slug,questions] of Object.entries(OV_QUIZZES).filter(([,qs])=>qs[0].events)){
+    const {OV_QUIZZES,OV_EVENTS,OV_WALKS}=require('./check_onview');
+    let answered=0;
+    for(const {routeId:slug,stops} of OV_WALKS){
+      const questions=OV_QUIZZES[slug];
+      // Observation slots follow the walk. Programme records stay with the venue.
+      const slots=stops.length===2?[0,1,1]:stops.length===3?[0,1,2]:[1,2,3];
       await p.goto(url+'plan/'+slug);
       await p.waitForFunction(id=>document.querySelector('#ow-template')?.value===id,slug);
       await click('.ol-enter');
@@ -176,7 +180,11 @@ async function audit(){
           const rows=await get('.ol-quiz [data-question]').evaluateAll(rows=>rows.map(r=>Number(r.dataset.question)));
           for(const i of rows){
             const q=questions[i];
-            assert.equal(OV_EVENTS.find(e=>e.id===q.events[0]).venueId,current);
+            const address=q.events?.length?OV_EVENTS.find(e=>e.id===q.events[0]).venueId:stops[slots[i]];
+            assert.equal(address,current,slug+' / '+i);
+            const proofs=get('[data-question="'+i+'"] a[href^="https://"]');
+            assert(await proofs.count()>=q.works.length+(q.events?.length||0));
+            answered++;
             await click('[data-question="'+i+'"] [data-answer="'+q.correct+'"]');
             visited.push(i);
           }
@@ -189,8 +197,9 @@ async function audit(){
       await p.waitForSelector('#ow-quiz-score');
       assert.match(await get('#ow-quiz-score').textContent(),/3 \/ 3/);
     }
+    assert.equal(answered,3*OV_WALKS.length);
     assert.deepEqual(errors,[]);
-    console.log('PASS · '+samples+' field layouts, permission denial, GPS, true bearing, video tracks, deferred grant, route pins, 4 lenses, axe');
+    console.log('PASS · '+answered+' paired challenges · '+samples+' field layouts, permission denial, GPS, true bearing, video tracks, deferred grant, route pins, 4 lenses, axe');
   }finally{await browser.close();}
 }
 audit().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());

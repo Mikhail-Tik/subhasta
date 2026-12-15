@@ -253,7 +253,7 @@ test('venue topics are explicit and pair exercises trace back to distinct museum
   assert(!venues.find(v=>v.venueId==='venice-arsenale').lensIds.includes('hidden'));
   for(const lensIds of [[],['books','books'],['not-a-lens']])rejectMutation(d=>d.venues[0].lensIds=lensIds);
   const {OV_QUIZZES}=require('./check_onview');
-  assert(Object.keys(OV_QUIZZES).length>=12);
+  assert.deepEqual(Object.keys(OV_QUIZZES).sort(),OV_WALKS.map(r=>r.routeId).sort());
   for(const questions of Object.values(OV_QUIZZES))assert.equal(new Set(questions.map(q=>q.question[0])).size,3);
 });
 

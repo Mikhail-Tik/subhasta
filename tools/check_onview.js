@@ -235,6 +235,7 @@ function validateWalks(routes=OV_WALKS,lenses=OV_LENSES,foot=OV_FOOT,quizzes=OV_
   const workIds=new Set([...ON_VIEW,...OV_COLLECTION].map(w=>w.id));
   for(const [route,qs] of Object.entries(quizzes)){
     assert(OV_WALKS.some(r=>r.routeId===route)&&qs.length===3,'quiz route');
+    assert([0,1].every(l=>new Set(qs.map(q=>q.question[l])).size===3),'three distinct quiz questions');
     for(const q of qs){
       assert(q.works.length||q.events?.length,'quiz requires evidence');
       if(q.events){
