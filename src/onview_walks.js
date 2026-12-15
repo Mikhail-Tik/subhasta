@@ -318,6 +318,20 @@ function ovWalkMap(p){
       <h3>${esc(ovVenueName(first))}</h3>${ovSource('https://www.openstreetmap.org/?mlat='+first.lat+'&mlon='+first.lon+'#map=18/'+first.lat+'/'+first.lon,t(...first.address)+' →')}</div>
   </div>`;
 }
+// Keep one map and one route URL. Move the same nodes at the single-column
+// breakpoint so keyboard order follows the visual order, without rerendering forms.
+const ovWalkNarrow=typeof matchMedia==='function'?matchMedia('(max-width:800px)'):undefined;
+function ovPlaceWalkMap(){
+  const panel=document.querySelector('#v-onview .ow-layout');
+  const chart=panel?.querySelector('.ow-chart'),enter=panel?.querySelector('.ol-enter');
+  const stops=panel?.querySelector('section > .ow-lenses,section > ol'),ticket=panel?.querySelector('.ow-ticket');
+  if(!chart||!enter||!stops||!ticket)return;
+  const focused=document.activeElement;
+  if(ovWalkNarrow?.matches)stops.before(enter,chart);
+  else ticket.before(chart,enter);
+  if(focused instanceof HTMLElement&&(focused===enter||chart.contains(focused)))focusEl(focused);
+}
+ovWalkNarrow?.addEventListener('change',ovPlaceWalkMap);
 /** @param {OnViewPlan} p */
 function ovWalkOrigin(p){
   const t=ovText,w=ovWorks.get(p.subject);
@@ -656,7 +670,7 @@ function ovWalkView(el,p){
     <div class="ow-jumps">${btn('meet',t('К встрече','Meeting'))}${btn('play',t('Задания','Challenges'))}${btn('journal',t('Полевой дневник','Field journal'),'aria-expanded="false" aria-controls="ow-journal"')}${saved.length?btn('saved',t('Мои прогулки','My walks')):''}</div>
     <section id="ow-journal" hidden></section>
     <div class="ow-layout">
-      <section><div class="ow-row"><span>${t('Пешком','On foot')} · ${ovDistance(p)}</span><span>${t('Остановки','Stops')} · 0${stops.length}</span></div>
+      <section><div class="ow-row"><span>${t('Пешком','On foot')} · ${ovDistance(p)}</span><button class="ow-to-stops" data-ow="stops">${t('Остановки','Stops')} · 0${stops.length} ↓</button></div>
         <h2>${esc(title)}</h2>${ovSubject(p)}
         ${join?`<p>${esc(ovTime(p))} · ${t('До ','Up to ')}${p.capacity} ${t('чел.','people')} · ${t(...lens.name)}</p>`:
           `<div class="ow-lenses">${OV_LENSES.map(l=>btn('lens',t(...l.name),`aria-pressed="${l===lens}" data-id="${l.lensId}"`)).join('')}</div>`}
@@ -679,7 +693,7 @@ function ovWalkView(el,p){
           <small>${t('Уточните часы работы в этот день у площадки.','Check opening hours for your date with the venue.')}</small>
           ${onRoute.map(e=>`<div><a href="#onview/events/${e.id}">${esc(t(...e.title))}</a><small>${ovSource(e.url,ovVenueName(ovVenue(e.venueId))+' →')}</small></div>`).join('')}</details>`:''}
       </section>
-      <div>${ovWalkMap(p)}<a class="ol-enter" href="${ovFieldLink(p)}">City Lens · ${t("Открыть визир маршрута","Open route viewfinder")} →</a>
+      <div>${ovWalkMap(p)}<a class="ol-enter" href="${ovFieldLink(p)}">City Lens · ${t("Карта и визир","Map and viewfinder")} →</a>
         <div class="ow-ticket">
           ${join?'':`<div class="ow-controls"><label>${t('Время в городе встречи','Local meeting time')}<input id="ow-when" type="datetime-local" min="${day}T00:00" value="${p.when}"></label>
             <label>${t('Человек','Group size')}<select id="ow-size">${Array.from({length:9},(_,i)=>opt(String(i+2),String(i+2),String(p.capacity))).join('')}</select></label></div>`}
@@ -715,6 +729,7 @@ function ovWalkView(el,p){
     }).join('')}</div>`:''}
   </div>`;
   ovBindLayers(el);
+  if(ovWalkNarrow?.matches)ovPlaceWalkMap();
   ovShowBookmark($('#ow-bookmark',el),p);
   /** @param {string} [focus] */
   function update(focus=''){
@@ -1016,8 +1031,8 @@ function ovWalkView(el,p){
       journal.hidden=!journal.hidden;
       b.setAttribute('aria-expanded',String(!journal.hidden));refresh();return;
     }
-    if(ow==='play'||ow==='meet'||ow==='saved'){
-      const dest=$(ow==='play'?'.ow-play':ow==='meet'?'.ow-ticket':'.ow-saved',el);
+    if(ow==='play'||ow==='meet'||ow==='saved'||ow==='stops'){
+      const dest=$(ow==='stops'?'.ow-layout section>ol':ow==='play'?'.ow-play':ow==='meet'?'.ow-ticket':'.ow-saved',el);
       dest.tabIndex=-1;focusEl(dest);scrollToEl(dest);return;
     }
     if(ow==='minus'||ow==='plus'){

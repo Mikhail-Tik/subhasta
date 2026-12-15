@@ -4078,6 +4078,10 @@ span.lthumb-w{display:inline-block;background:var(--ground)}
   border:1px solid var(--rule2);font:14px/1.3 var(--ui);font-variant-numeric:tabular-nums;color:var(--ink)}
 .ow .ow-sessions input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .ow .ow-sessions input:focus-visible+span{outline:2px solid var(--gilt);outline-offset:2px}
+/* Preserve a one-tap route to the first stop even when the map leads. */
+#v-onview .ow .ow-to-stops{background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:4px;
+  min-height:44px;margin-block:-10px;padding:0 2px;font:inherit;text-transform:inherit;letter-spacing:inherit}
+.ow-layout section>ol:focus-visible{outline:2px solid var(--gilt);outline-offset:3px}
 
 /* The camera, if enabled, is a local video behind the compass. */
 .ol-enter{display:block;padding:14px 16px;color:var(--gilt);border:1px solid var(--rule2);font:15px var(--ui);text-align:center}
@@ -4130,6 +4134,42 @@ span.lthumb-w{display:inline-block;background:var(--ground)}
 .ol-facts>div{border-top:1px solid var(--rule2);padding-top:12px}
 .ol-facts a{display:block;margin:6px 0;font-size:19px}
 .ol-facts p{color:var(--ink2)}
+/* Single-column walks lead with the plotted route. The itinerary stays editable. */
+@media(max-width:800px){
+  #v-onview .ov-head:has(+.ow){gap:8px;margin-bottom:6px}
+  #v-onview .ov-head:has(+.ow) .ov-modes button{font-size:14px;padding:4px;line-height:1.15}
+  #v-onview .ow>.ow-bar{padding-block:8px;gap:6px}
+  #v-onview .ow>.ow-bar select{font-size:16px;padding:7px}
+  #v-onview .ow #ow-city{width:48%;flex:1 1 44%}
+  .ow>.ow-bar .ov-caption{flex:1 1 38%;letter-spacing:.07em}
+  .ow>.ow-find summary{padding:10px 0}
+  .ow>.ow-jumps{margin-top:4px;gap:4px}
+  .ow>.ow-jumps button{padding:5px}
+  .ow>.ow-layout{padding-top:10px}
+  #v-onview .ow-layout h2{margin:9px 0 12px}
+  .ow-layout .ol-enter{margin-top:12px;background:var(--ov-night);color:var(--ov-brass);border:1px solid #907755;padding:12px 8px;font:16px/1.25 var(--ui);text-underline-offset:4px}
+  .ow-layout .ow-chart{margin-bottom:15px;border-top:0;padding:12px}
+  .ow-layout .ow-ticket{border-top:1px solid var(--rule2)}
+  #v-onview .ow-layout .ow-row,#v-onview .ol .ow-chart .ow-row{font-size:12px;letter-spacing:.01em;gap:5px;flex-wrap:wrap}
+  .ow-layout .ow-lenses button,#v-onview .ol .ow-bar button{font-size:14px;min-height:42px;padding:7px}
+  #v-onview #ol-route{gap:6px;margin:4px 0 10px}
+  #ol-route>a{padding:6px 0;line-height:1.3}
+  #ol-route #ol-jump{background:var(--ink);color:var(--ground);padding:9px 10px;flex:auto}
+  .ol-left .ov-city-pin,.ol-left .ov-city-pin b,.ol .ol-reticle .ow-row{font-size:12px}
+  .ol-left .ov-city-pin{padding-block:5px;overflow:hidden;text-overflow:ellipsis}
+  .ow-layout .ow-chart .ow-meet{margin-top:8px;padding-top:10px}
+}
+@media(max-width:620px){
+  #v-onview .ov-head:has(+.ow) h1{font-size:34px}
+  #v-onview .ov-head:has(+.ow) p{font-size:15px}
+  #v-onview .ol #ol-city{flex:1 1 160px;min-width:120px}
+  @supports(field-sizing:content){#v-onview .ol #ol-city{field-sizing:content;flex-basis:auto}}
+  .ol .ow-bar .ow-lenses{width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:5px}
+  #v-onview .ol .ow-bar .ow-lenses button{padding:5px 3px;line-height:1.15}
+  .ol .ol-tabs{flex:auto}
+  .ol .ol-tabs button{flex:auto}
+}
+
 @media(min-width:1010px) and (max-width:1440px){
   .ov-head .ov-modes svg{display:none}
   .ov-head .ov-modes button{font-size:13px;padding-inline:8px}
@@ -80097,6 +80137,20 @@ function ovWalkMap(p){
       <h3>${esc(ovVenueName(first))}</h3>${ovSource('https://www.openstreetmap.org/?mlat='+first.lat+'&mlon='+first.lon+'#map=18/'+first.lat+'/'+first.lon,t(...first.address)+' →')}</div>
   </div>`;
 }
+// Keep one map and one route URL. Move the same nodes at the single-column
+// breakpoint so keyboard order follows the visual order, without rerendering forms.
+const ovWalkNarrow=typeof matchMedia==='function'?matchMedia('(max-width:800px)'):undefined;
+function ovPlaceWalkMap(){
+  const panel=document.querySelector('#v-onview .ow-layout');
+  const chart=panel?.querySelector('.ow-chart'),enter=panel?.querySelector('.ol-enter');
+  const stops=panel?.querySelector('section > .ow-lenses,section > ol'),ticket=panel?.querySelector('.ow-ticket');
+  if(!chart||!enter||!stops||!ticket)return;
+  const focused=document.activeElement;
+  if(ovWalkNarrow?.matches)stops.before(enter,chart);
+  else ticket.before(chart,enter);
+  if(focused instanceof HTMLElement&&(focused===enter||chart.contains(focused)))focusEl(focused);
+}
+ovWalkNarrow?.addEventListener('change',ovPlaceWalkMap);
 /** @param {OnViewPlan} p */
 function ovWalkOrigin(p){
   const t=ovText,w=ovWorks.get(p.subject);
@@ -80435,7 +80489,7 @@ function ovWalkView(el,p){
     <div class="ow-jumps">${btn('meet',t('К встрече','Meeting'))}${btn('play',t('Задания','Challenges'))}${btn('journal',t('Полевой дневник','Field journal'),'aria-expanded="false" aria-controls="ow-journal"')}${saved.length?btn('saved',t('Мои прогулки','My walks')):''}</div>
     <section id="ow-journal" hidden></section>
     <div class="ow-layout">
-      <section><div class="ow-row"><span>${t('Пешком','On foot')} · ${ovDistance(p)}</span><span>${t('Остановки','Stops')} · 0${stops.length}</span></div>
+      <section><div class="ow-row"><span>${t('Пешком','On foot')} · ${ovDistance(p)}</span><button class="ow-to-stops" data-ow="stops">${t('Остановки','Stops')} · 0${stops.length} ↓</button></div>
         <h2>${esc(title)}</h2>${ovSubject(p)}
         ${join?`<p>${esc(ovTime(p))} · ${t('До ','Up to ')}${p.capacity} ${t('чел.','people')} · ${t(...lens.name)}</p>`:
           `<div class="ow-lenses">${OV_LENSES.map(l=>btn('lens',t(...l.name),`aria-pressed="${l===lens}" data-id="${l.lensId}"`)).join('')}</div>`}
@@ -80458,7 +80512,7 @@ function ovWalkView(el,p){
           <small>${t('Уточните часы работы в этот день у площадки.','Check opening hours for your date with the venue.')}</small>
           ${onRoute.map(e=>`<div><a href="#onview/events/${e.id}">${esc(t(...e.title))}</a><small>${ovSource(e.url,ovVenueName(ovVenue(e.venueId))+' →')}</small></div>`).join('')}</details>`:''}
       </section>
-      <div>${ovWalkMap(p)}<a class="ol-enter" href="${ovFieldLink(p)}">City Lens · ${t("Открыть визир маршрута","Open route viewfinder")} →</a>
+      <div>${ovWalkMap(p)}<a class="ol-enter" href="${ovFieldLink(p)}">City Lens · ${t("Карта и визир","Map and viewfinder")} →</a>
         <div class="ow-ticket">
           ${join?'':`<div class="ow-controls"><label>${t('Время в городе встречи','Local meeting time')}<input id="ow-when" type="datetime-local" min="${day}T00:00" value="${p.when}"></label>
             <label>${t('Человек','Group size')}<select id="ow-size">${Array.from({length:9},(_,i)=>opt(String(i+2),String(i+2),String(p.capacity))).join('')}</select></label></div>`}
@@ -80494,6 +80548,7 @@ function ovWalkView(el,p){
     }).join('')}</div>`:''}
   </div>`;
   ovBindLayers(el);
+  if(ovWalkNarrow?.matches)ovPlaceWalkMap();
   ovShowBookmark($('#ow-bookmark',el),p);
   /** @param {string} [focus] */
   function update(focus=''){
@@ -80795,8 +80850,8 @@ function ovWalkView(el,p){
       journal.hidden=!journal.hidden;
       b.setAttribute('aria-expanded',String(!journal.hidden));refresh();return;
     }
-    if(ow==='play'||ow==='meet'||ow==='saved'){
-      const dest=$(ow==='play'?'.ow-play':ow==='meet'?'.ow-ticket':'.ow-saved',el);
+    if(ow==='play'||ow==='meet'||ow==='saved'||ow==='stops'){
+      const dest=$(ow==='stops'?'.ow-layout section>ol':ow==='play'?'.ow-play':ow==='meet'?'.ow-ticket':'.ow-saved',el);
       dest.tabIndex=-1;focusEl(dest);scrollToEl(dest);return;
     }
     if(ow==='minus'||ow==='plus'){

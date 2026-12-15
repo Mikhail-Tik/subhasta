@@ -286,3 +286,7 @@
   border:1px solid var(--rule2);font:14px/1.3 var(--ui);font-variant-numeric:tabular-nums;color:var(--ink)}
 .ow .ow-sessions input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .ow .ow-sessions input:focus-visible+span{outline:2px solid var(--gilt);outline-offset:2px}
+/* Preserve a one-tap route to the first stop even when the map leads. */
+#v-onview .ow .ow-to-stops{background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:4px;
+  min-height:44px;margin-block:-10px;padding:0 2px;font:inherit;text-transform:inherit;letter-spacing:inherit}
+.ow-layout section>ol:focus-visible{outline:2px solid var(--gilt);outline-offset:3px}

@@ -26,6 +26,40 @@ async function audit(){
     async function nav(path,sel){
       await page.goto(url+path);await page.waitForSelector(sel);
     }
+    if(directory)fs.mkdirSync(directory,{recursive:true});
+    // On a fresh walk the actual route, not just a generic Lens tab, must be discoverable.
+    await nav('plan/volkhonka','.ol-enter');
+    const lensHref=await get('.ol-enter').getAttribute('href');
+    await get('.ol-enter').focus();
+    for(const [width,height] of [[390,844],[320,680],[800,1024],[801,1024],[1440,900]]){
+      await page.setViewportSize({width,height});
+      await page.waitForFunction(mobile=>!!document.querySelector('.ow-layout section .ol-enter')===mobile,width<=800);
+      const plate=await page.evaluate(()=>{
+        scrollTo(0,0);
+        return {
+          link:document.querySelector('.ol-enter').getBoundingClientRect().bottom,
+          map:document.querySelector('.ow-layout .ov-inset').getBoundingClientRect().top,
+          focus:document.activeElement.matches('.ol-enter'),
+          overflow:document.documentElement.scrollWidth-innerWidth
+        };
+      });
+      assert(plate.focus&&plate.overflow<=1,JSON.stringify({width,plate}));
+      if(width===390)assert(plate.link<height&&plate.map+90<height,'Route preview below the fold');
+      if(width===320)assert(plate.link<height,'Viewfinder link below the fold');
+      assert.equal(await get('.ow-layout .ov-inset').count(),1);
+      assert.equal(await get('.ol-enter').getAttribute('href'),lensHref);
+      if(width<=390){
+        if(directory)await page.screenshot({path:directory+'/quick-'+width+'.jpg',quality:92});
+        await click('.ow-to-stops');
+        await page.waitForSelector('.ow-layout section > ol:focus');
+        await page.waitForFunction(()=>{
+          const r=document.querySelector('.ow-layout section > ol > li').getBoundingClientRect();
+          return r.top>20&&r.top<innerHeight-65;
+        });
+        assert.equal(await get('.ol-enter').getAttribute('href'),lensHref);
+        await get('.ol-enter').focus();
+      }
+    }
     await nav('events/pushkin-fayet','#ov-feature .ov-walk-link');
     await click('#ov-feature .ov-walk-link');
     await page.waitForSelector('#ow-add');
@@ -169,7 +203,6 @@ async function audit(){
     await nav('plan/volkhonka','#ow-city');
     await page.waitForFunction(()=>document.querySelector('#ow-city')?.value==='Moscow');
     await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
-    if(directory)fs.mkdirSync(directory,{recursive:true});
     for(const lang of ['en','ru']){
       if(lang==='ru'){await click('#langBtn');await page.waitForSelector('html[lang=ru] .ow');}
       for(const theme of ['light','dark']){

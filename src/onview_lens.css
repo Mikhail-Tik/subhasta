@@ -49,6 +49,42 @@
 .ol-facts>div{border-top:1px solid var(--rule2);padding-top:12px}
 .ol-facts a{display:block;margin:6px 0;font-size:19px}
 .ol-facts p{color:var(--ink2)}
+/* Single-column walks lead with the plotted route. The itinerary stays editable. */
+@media(max-width:800px){
+  #v-onview .ov-head:has(+.ow){gap:8px;margin-bottom:6px}
+  #v-onview .ov-head:has(+.ow) .ov-modes button{font-size:14px;padding:4px;line-height:1.15}
+  #v-onview .ow>.ow-bar{padding-block:8px;gap:6px}
+  #v-onview .ow>.ow-bar select{font-size:16px;padding:7px}
+  #v-onview .ow #ow-city{width:48%;flex:1 1 44%}
+  .ow>.ow-bar .ov-caption{flex:1 1 38%;letter-spacing:.07em}
+  .ow>.ow-find summary{padding:10px 0}
+  .ow>.ow-jumps{margin-top:4px;gap:4px}
+  .ow>.ow-jumps button{padding:5px}
+  .ow>.ow-layout{padding-top:10px}
+  #v-onview .ow-layout h2{margin:9px 0 12px}
+  .ow-layout .ol-enter{margin-top:12px;background:var(--ov-night);color:var(--ov-brass);border:1px solid #907755;padding:12px 8px;font:16px/1.25 var(--ui);text-underline-offset:4px}
+  .ow-layout .ow-chart{margin-bottom:15px;border-top:0;padding:12px}
+  .ow-layout .ow-ticket{border-top:1px solid var(--rule2)}
+  #v-onview .ow-layout .ow-row,#v-onview .ol .ow-chart .ow-row{font-size:12px;letter-spacing:.01em;gap:5px;flex-wrap:wrap}
+  .ow-layout .ow-lenses button,#v-onview .ol .ow-bar button{font-size:14px;min-height:42px;padding:7px}
+  #v-onview #ol-route{gap:6px;margin:4px 0 10px}
+  #ol-route>a{padding:6px 0;line-height:1.3}
+  #ol-route #ol-jump{background:var(--ink);color:var(--ground);padding:9px 10px;flex:auto}
+  .ol-left .ov-city-pin,.ol-left .ov-city-pin b,.ol .ol-reticle .ow-row{font-size:12px}
+  .ol-left .ov-city-pin{padding-block:5px;overflow:hidden;text-overflow:ellipsis}
+  .ow-layout .ow-chart .ow-meet{margin-top:8px;padding-top:10px}
+}
+@media(max-width:620px){
+  #v-onview .ov-head:has(+.ow) h1{font-size:34px}
+  #v-onview .ov-head:has(+.ow) p{font-size:15px}
+  #v-onview .ol #ol-city{flex:1 1 160px;min-width:120px}
+  @supports(field-sizing:content){#v-onview .ol #ol-city{field-sizing:content;flex-basis:auto}}
+  .ol .ow-bar .ow-lenses{width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:5px}
+  #v-onview .ol .ow-bar .ow-lenses button{padding:5px 3px;line-height:1.15}
+  .ol .ol-tabs{flex:auto}
+  .ol .ol-tabs button{flex:auto}
+}
+
 @media(min-width:1010px) and (max-width:1440px){
   .ov-head .ov-modes svg{display:none}
   .ov-head .ov-modes button{font-size:13px;padding-inline:8px}
