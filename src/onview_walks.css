@@ -221,3 +221,14 @@
 .ow-picked small{border-left:2px solid var(--gilt);padding:4px 8px;margin:6px 0}
 .ow-pick[open]+.ow-picked{display:none}
 .ow-pick button,.ow-pick summary{scroll-margin-block:96px 18px}
+
+.ow-change{margin:auto;width:min(510px,calc(100% - 32px));max-height:86dvh;padding:clamp(18px,4vw,34px);background:var(--ground);color:var(--ink);border:1px solid var(--rule2);overflow:auto;overscroll-behavior:contain}
+.ow-change[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 28px)}
+.ow-change .ow-diff{overflow:auto;min-height:min(100px,25dvh);overscroll-behavior:contain}
+.ow-change .ow-diff:focus-visible{outline:2px solid var(--gilt);outline-offset:2px}
+.ow-change::backdrop{background:#10171ecc}
+#v-onview .ow-change h2{margin:0 0 12px;font-size:clamp(25px,4vw,34px);line-height:1.15}
+#v-onview .ow-change p{font:15px/1.55 var(--ui);color:var(--ink2);margin-bottom:16px}
+#v-onview .ow-change small{display:block;margin:10px 0 3px;color:var(--gilt);font:14px var(--ui)}
+.ow-change .ow-actions{border-top:1px solid var(--rule2);padding-top:18px;margin-top:18px}
+.ow-change button{flex:1 1 180px}

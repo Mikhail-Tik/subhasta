@@ -326,6 +326,13 @@ async function audit(){
     await nav('plan/volkhonka','#ow-add');
     await click('[data-question="0"] [data-answer="1"]');
     await get('#ow-add').selectOption('msk-voznesensky');
+    // Earlier in this scenario the host filled the Volkhonka group in a
+    // second tab. Its four replies must not follow a changed route.
+    await page.waitForSelector('.ow-change[open]');
+    assert.equal(await get('.ow-attend output').textContent(),'4 / 4');
+    await click('[data-fork]');
+    await page.waitForSelector('.ow li:nth-child(4)');
+    assert.equal(await get('.ow-attend output').textContent(),'1 / 4');
     assert.equal(await get('.ow-question').count(),3);
     assert.equal(await get('[data-question="0"] [data-answer="1"]').getAttribute('aria-pressed'),'true');
     assert.equal(await get('.ow-chart .ow-trail').count(),2);
@@ -497,6 +504,10 @@ async function audit(){
     assert.deepEqual(await pairKeys(),unpinned);
     await get('#ow-when').fill('2026-12-19T13:00');
     await get('#ow-when').blur();
+    await page.waitForSelector('.ow-change[open]');
+    await click('[data-fork]');
+    await page.waitForURL(/2026-12-19T13:00/);
+    await page.waitForSelector('#ow-first');
     assert.match(page.url(),/2026-12-19T13:00/);
     assert.equal(await get('[data-find=friends]').getAttribute('aria-pressed'),'true');
     assert(!await get('#ow-pin').isChecked());

@@ -11,7 +11,8 @@ async function audit(){
   const browser=await chromium.launch({executablePath:process.env.CHROME,headless:true});
   const errors=[],directory=process.env.OV_SHOTS;
   try{
-    const p=await browser.newPage({reducedMotion:'reduce',colorScheme:'light',viewport:{width:390,height:844}});
+    const context=await browser.newContext({reducedMotion:'reduce',colorScheme:'light',viewport:{width:390,height:844}});
+    const p=await context.newPage();
     p.setDefaultTimeout(8000);
     p.on('pageerror',e=>errors.push(e.message));
     p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
@@ -216,6 +217,61 @@ async function audit(){
     await p.goto(expandedInvite.url);await p.waitForSelector('.ow-offer');
     assert.equal(await get('.ow-subject a[href$="/'+theme+'"]').count(),1);
     assert.equal((await exported()).uid,expanded.uid);
+    // A full group has answered an earlier plan, not the proposed edit.
+    const filled=base+'walk/'+stem+'pushkin-food~p1:pushkin-japonism';
+    await p.goto(filled);await p.waitForSelector('[data-selected-event="pushkin-food"]');
+    await click('[data-ow=save]');await click('[data-ow=plus]');
+    const editor='#ow-show-msk-pushkin-gallery';
+    const other=await context.newPage();
+    await other.goto(filled);await other.waitForSelector('[data-ow=share]:disabled');
+    await get(editor).selectOption('pushkin-fayet');
+    await p.waitForSelector('.ow-change[open]');
+    assert.equal(p.url(),filled);
+    assert.match(await get('.ow-change').innerText(),/2 \/ 2/);
+    assert(await get('[data-ow=postcard]').isDisabled());
+    assert(await get('[data-ow=share]').isDisabled());
+    assert.equal(await get('.ow-change').evaluate(d=>d.scrollWidth<=d.clientWidth),true);
+    assert.equal(await p.evaluate(()=>document.activeElement.hasAttribute('data-keep')),true);
+    if(directory)await get('.ow-change').screenshot({path:directory+'/meeting.jpg',quality:92});
+    await p.evaluate(()=>{window.received=new Promise(done=>window.addEventListener('storage',()=>done(true),{once:true}));});
+    await other.locator('[data-ow=task]').first().click();
+    await p.evaluate(()=>window.received);
+    assert(await get('.ow-change[open]').isVisible());
+    assert.equal(await p.evaluate(()=>document.activeElement.hasAttribute('data-keep')),true);
+    await p.keyboard.press('Escape');await p.waitForSelector('.ow-change',{state:'detached'});
+    assert.equal(await get('[data-ow=task]').first().getAttribute('aria-pressed'),'true');
+    assert.equal(await get(editor).inputValue(),'pushkin-food');
+    assert.equal(await get('.ow-attend output').textContent(),'2 / 2');
+    await get('#ow-when').fill('2026-12-27T12:00');
+    await click('[data-keep]');await p.waitForSelector('.ow-change',{state:'detached'});
+    assert.equal(await get('#ow-when').inputValue(),'2026-12-26T12:00');
+    await get(editor).selectOption('pushkin-fayet');
+    await click('[data-fork]');
+    await p.waitForSelector('[data-selected-event="pushkin-fayet"]');
+    assert.match(p.url(),/~pushkin-fayet~[0-9a-f]{16}~p1:/);
+    assert.equal(await get('.ow-attend output').textContent(),'1 / 2');
+    assert(await get('[data-ow=share]').isEnabled());
+    await click('[data-ow=postcard]');await p.waitForSelector('.ow-zoom-qr');
+    assert.equal(await other.locator('.ow-attend output').textContent(),'2 / 2');
+    assert(await other.locator('[data-ow=postcard]').isDisabled());
+    await other.close();
+    await p.goBack();await p.waitForSelector('[data-ow=share]:disabled');
+    assert.equal(p.url(),filled);
+    assert.equal(await get('.ow-attend output').textContent(),'2 / 2');
+    const long='msk-pushkin-gallery.msk-pushkin-museum.msk-mamm.msk-tretyakov-lavrushinsky~art~2~2026-12-26T12:00~pushkin-food~p1:pushkin-japonism.msk-automobile.tretyakov-polenov-2026';
+    await p.goto(base+'walk/'+long);
+    await p.waitForSelector('[data-selected-event="msk-automobile"]');
+    await click('[data-ow=plus]');
+    for(const [width,height] of [[320,680],[390,844],[1366,768]]){
+      await p.setViewportSize({width,height});
+      await click('[data-ow=up]');
+      await p.waitForSelector('.ow-change[open]');
+      assert(await get('.ow-change').evaluate(dialog=>dialog.scrollTop===0&&
+        dialog.querySelector('h2').getBoundingClientRect().top>=0&&
+        dialog.querySelector('[data-fork]').getBoundingClientRect().bottom<=innerHeight));
+      await click('[data-keep]');
+      await p.waitForSelector('.ow-change',{state:'detached'});
+    }
     assert.deepEqual(errors,[]);
     console.log('PASS · four programme pairs, invitation, QR view, calendar, guest, copy, reload, lens, dates, order, removal and malformed codes');
   }finally{await browser.close();}

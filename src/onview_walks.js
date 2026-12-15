@@ -22,7 +22,7 @@ let ovPendingWalk=false;
 function ovRefreshWalk(){
   const view=document.getElementById('v-onview');
   if(!ovTrip.plan||!view?.querySelector('.ow-ticket')||!view.getClientRects().length)return;
-  if(document.activeElement?.matches('.ow :is(select,input,textarea)')){
+  if(view.querySelector('.ow-change[open]')||document.activeElement?.matches('.ow :is(select,input,textarea)')){
     ovPendingWalk=true;return;
   }
   ovWalkView(view,ovTrip.plan);
@@ -344,6 +344,58 @@ function ovShowBookmark(panel,p){
   if(old)focusEl($(selector,panel)||$('[data-ow="meet"]'));
 }
 
+/** A local headcount applies to one time, route, copy and programme.
+ * Preserve existing storage keys, including those made before p1.
+ * @param {OnViewPlan} p */
+const ovAttendanceKey=p=>ovWalkKey+'.group.'+[p.stops.join('.'),p.when,p.subject].join('~')+(p.copyId?'~'+p.copyId:'')+ovProgramCode(p);
+/** Show only the fields that changed. Nothing about answers or attendance
+ * goes in the new link, and an old invitation must keep working as sent.
+ * @param {HTMLElement} el @param {OnViewPlan} before @param {OnViewPlan} after
+ * @param {number} count @param {string} focus */
+function ovMeetingChange(el,before,after,count,focus){
+  const t=ovText,dialog=document.createElement('dialog');
+  dialog.className='ow-change';
+  dialog.setAttribute('aria-labelledby','ow-change-title');
+  dialog.setAttribute('aria-describedby','ow-change-note');
+  /** @param {OnViewPlan} v */
+  const programme=v=>v.stops.flatMap(id=>{
+    const a=ovStopProgramme(v,id);
+    if(!a||a.id===ovStopProgramme(v===before?after:before,id)?.id)return [];
+    return [t(...a.title)];
+  }).join(' · ');
+  /** @param {OnViewPlan} v */
+  const route=v=>v.stops.flatMap((id,i)=>
+    id===(v===before?after:before).stops[i]?[]:[String(i+1)+' · '+ovVenueName(ovVenue(id))]).join(' → ');
+  const updates=[[ovTime(before),ovTime(after)],[route(before),route(after)],[programme(before),programme(after)]]
+    .filter(([a,b])=>a!==b);
+  const empty='—';
+  dialog.innerHTML=`<h2 id="ow-change-title">${t('У друзей прежний план','Your friends have the previous plan')}</h2>
+    <p id="ow-change-note">${t('Подтвердили участие','Confirmed')} · ${count} / ${before.capacity}.
+      ${t('Для новой встречи согласуйте изменения в чате. Ответы останутся у прежней встречи.',
+      'Check the changes with friends in the chat. Replies stay with the original meeting.')}</p>
+    <div class="ow-diff" tabindex="0" role="region" aria-label="${t('Изменения встречи','Meeting changes')}">
+    ${updates.map(([a,b])=>`<div><small>${t('Было','Original')}</small>${esc(a||empty)}
+      <small>${t('Предложение','Proposed')}</small>${esc(b||empty)}</div>`).join('')}</div>
+    <div class="ow-actions"><button autofocus data-keep>${t('Оставить прежний план','Keep previous plan')}</button>
+      <button data-fork>${t('Создать новую встречу','Start a new meeting')} · 1 / ${after.capacity}</button></div>`;
+  $('.ow',el).append(dialog);
+  dialog.onclose=()=>{
+    if(!dialog.isConnected)return;
+    dialog.remove();
+    if(dialog.returnValue==='new'){
+      const next=ovEncode({...after,copyId:ovCopyId()});
+      const taste=ovMatchDrafts.get(ovEncode(before));
+      if(taste&&focus==='#ow-when')ovRememberMatch(next,taste);
+      location.hash='onview/walk/'+next;
+    }else{
+      if(ovPendingWalk)ovWalkView(el,before);
+      focusEl(focus&&$(focus,el)||$('#ow-start',el)||$('[data-ow="save"]',el));
+    }
+  };
+  $('[data-keep]',dialog).onclick=()=>dialog.close();
+  $('[data-fork]',dialog).onclick=()=>dialog.close('new');
+  dialog.showModal();
+}
 /** @param {HTMLElement} el @param {OnViewPlan} p */
 function ovWalkView(el,p){
   ovPendingWalk=false;
@@ -367,7 +419,7 @@ function ovWalkView(el,p){
   const options=OV_VENUES.filter(v=>v.city===city);
   const day=ovDays.get(city)||NOW;
   const timeIssue=ovMeetingIssue(p);
-  const slotsKey=ovWalkKey+'.group.'+[p.stops.join('.'),p.when,p.subject].join('~')+(p.copyId?'~'+p.copyId:'')+ovProgramCode(p);
+  const slotsKey=ovAttendanceKey(p);
   const latestCount=()=>Math.max(1,Math.min(10,Math.trunc(Number(ovLocal(slotsKey)[0]))||1));
   const confirmed=latestCount();
   /** @param {string} action @param {string} label @param {string} [attrs] */
@@ -485,6 +537,19 @@ function ovWalkView(el,p){
     const prior=p.programmes?.length||0;
     p.programmes=ovProgrammeKeys(p);
     const dropped=prior>p.programmes.length;
+    if(!join&&ovAttendanceKey(p)!==slotsKey&&latestCount()>1){
+      const before=ovDecode(code);
+      if(before){
+        if(ovMatchDrafts.has(code)){
+          ovTaste.open=!!$('.ow-find[open]:not(.ow-agenda)',el);
+          ovRememberMatch(code,ovTaste);
+        }
+        ovTrip.plan=before;
+        ovWalkView(el,before);
+        ovMeetingChange(el,before,p,latestCount(),focus);
+        return;
+      }
+    }
     if(!join&&ovMatchDrafts.has(code)){
       // Native details fires its toggle event asynchronously. A size or
       // time change may replace the panel before that event is delivered.
