@@ -1147,3 +1147,40 @@ test('each Yaroslavl catalogue link selects the matching Russian caption without
     rejectMutation(data=>data.works.find(w=>w.id===exter.id).collection.url=other);
   }
 });
+
+test('auction lots have independent street addresses for sales and documented displays',()=>{
+  const sales=ON_VIEW.filter(w=>w.sale.venueId);
+  const shown=ON_VIEW.filter(w=>w.show?.venueId);
+  assert.equal(sales.length,37);
+  assert.equal(shown.length,10);
+  assert.equal(new Set([...sales,...shown]).size,42);
+  assert.equal(sales.filter(w=>w.pilot).length,10);
+  assert.equal(anchor.sale.venueId,'new-york-christies');
+  assert.equal(anchor.show.venueId,'paris-fondation-louis-vuitton');
+  for(const id of ['rothko-orange','lichtenstein-flowered-hat'])assert(!ON_VIEW.find(w=>w.id===id).sale.venueId);
+  for(const id of ['van-gogh-verger','cezanne-estaque']){
+    const {show}=ON_VIEW.find(w=>w.id===id);
+    assert.equal(show.venueUrl,show.extraUrl);
+  }
+  for(const mutate of [w=>delete w.sale.venueUrl,w=>w.sale.venueUrl=w.sale.url,
+    w=>w.sale.venueId='new-york-met-fifth-avenue',w=>delete w.show.venueId,
+    w=>w.show.venueUrl=w.sale.url,w=>w.show.venueId='new-york-christies']){
+    const item=structuredClone(anchor);mutate(item);
+    assert.throws(()=>validate([item]));
+  }
+});
+
+test('each walking start agrees with the individual venue and auction evidence registers',()=>{
+  const fs=require('node:fs'),path=require('node:path');
+  const read=slug=>fs.readFileSync(path.join(__dirname,'../audit/on-view/evidence/hammer-walks-'+slug+'.csv'),'utf8').split('\n');
+  const showing=read('matched'),sales=read('auction');
+  for(const w of ON_VIEW){
+    const entry=showing.find(r=>r.startsWith(w.id+','));
+    const room=sales.find(r=>r.startsWith(w.id+',')&&!r.includes(',branch-only,'));
+    assert.equal(!!entry,!!w.show?.venueId,w.id);
+    assert.equal(!!room,!!w.sale.venueId,w.id);
+    if(entry)assert(entry.startsWith(w.id+','+w.show.venueId+',')&&entry.includes(w.show.venueUrl),w.id);
+    if(room)assert(room.startsWith(w.id+','+w.sale.venueId+',')&&room.includes(w.sale.url)&&
+      room.includes(w.sale.venueUrl)&&room.includes(','+w.sale.date+','+w.sale.lot+','),w.id);
+  }
+});

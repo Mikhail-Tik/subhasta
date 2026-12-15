@@ -6,13 +6,15 @@ interface OnViewSource {
   city: string
 }
 interface OnViewSale extends OnViewSource {
+  venueId?: string
+  venueUrl?: string
   house: string
   date: string
   lot: string
   price: number
   currency: 'USD' | 'GBP' | 'HKD' | 'EUR'
 }
-type OnViewShow = OnViewSource & {title: string, venue: string, venueId?: string, titleRu?:string, venueRu?:string} & (
+type OnViewShow = OnViewSource & {title: string, venue: string, venueId?: string, venueUrl?: string, titleRu?:string, venueRu?:string} & (
   {from: string, to: string, permanent?: false, galleryAsOf?:never} |
   {galleryAsOf:string, from?:never, to?:never, permanent?:never} |
   {permanent: true, galleryAsOf?:never, from?: never, to?: never}

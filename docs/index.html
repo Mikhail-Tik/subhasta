@@ -4050,6 +4050,15 @@ span.lthumb-w{display:inline-block;background:var(--ground)}
 .ow-pair-time[data-risk]{border-color:var(--gilt);color:var(--ink)}
 .ow-pair-time[data-risk] time{font-weight:bold}
 .ow-pair-time a{font:inherit;padding:0;text-decoration:underline}
+.ow-origins{border-block:1px solid var(--rule2);padding-block:20px;display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ow-origins>*:not([data-start-kind]),.ow-origins [data-start-kind]:only-of-type{grid-column:1/-1}
+.ow-origins small{font:15px/1.45 var(--ui);color:var(--ink2)}
+.ow-origins .ov-walk-link{margin:0;font:21px/1.4 var(--read);padding:6px 0}
+.ow-origins small a{color:var(--gilt);text-underline-offset:3px;margin-inline-start:6px}
+.ow-themed summary{cursor:pointer;padding-block:12px;font:16px/1.4 var(--ui)}
+.ow-themed details{border-top:1px solid var(--rule2);margin-inline-start:14px}
+.ow-themed details a{margin:0 0 8px 15px}
+@media(max-width:720px){.ow-origins{grid-template-columns:minmax(0,1fr)}}
 
 /* The camera, if enabled, is a local video behind the compass. */
 .ol-enter{display:block;padding:14px 16px;color:var(--gilt);border:1px solid var(--rule2);font:15px var(--ui);text-align:center}
@@ -6891,7 +6900,9 @@ const ON_VIEW=[
       "price": 90312500,
       "currency": "USD",
       "url": "https://www.christies.com/en/lot/lot-6171867",
-      "extraUrl": "https://www.christies.com/presscenter/pdf/9218/Top%20Ten%20Price%20List%20Records_PWC%20Eve_15974_9218_1.pdf"
+      "extraUrl": "https://www.christies.com/presscenter/pdf/9218/Top%20Ten%20Price%20List%20Records_PWC%20Eve_15974_9218_1.pdf",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-15974-nyr"
     },
     "show": {
       "title": "David Hockney 25",
@@ -6900,7 +6911,9 @@ const ON_VIEW=[
       "from": "2025-04-09",
       "to": "2025-09-01",
       "url": "https://www.fondationlouisvuitton.fr/en/events/david-hockney-25",
-      "extraUrl": "https://presse.fondationlouisvuitton.fr/download/?n=press-release-david-hockney-19-02-2025&picid=28937"
+      "extraUrl": "https://presse.fondationlouisvuitton.fr/download/?n=press-release-david-hockney-19-02-2025&picid=28937",
+      "venueId": "paris-fondation-louis-vuitton",
+      "venueUrl": "https://www.fondationlouisvuitton.fr/en/events/david-hockney-25"
     },
     "note": [
       "У Christie’s и фонда совпадают автор, полное название, 1972 год, техника и размер в дюймах (84 × 120). Christie’s округляет его до 213,5 × 305 см. В той же экспозиции была другая картина Хокни с бассейном — A Bigger Splash, 1967. В феврале фонд анонсировал закрытие 31 августа. На странице выставки указано 1 сентября.",
@@ -6984,7 +6997,9 @@ const ON_VIEW=[
       "lot": "23C",
       "price": 53030000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6341139"
+      "url": "https://www.christies.com/en/lot/lot-6341139",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-20376-nyr"
     },
     "show": {
       "title": "Gustave Caillebotte: Painting Men",
@@ -7024,7 +7039,9 @@ const ON_VIEW=[
       "lot": "22",
       "price": 117180000,
       "currency": "USD",
-      "url": "https://www.christies.com/lot/lot-6397113"
+      "url": "https://www.christies.com/lot/lot-6397113",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-22010-nyr/browse-lots"
     },
     "show": {
       "title": "Van Gogh’s Cypresses",
@@ -7033,7 +7050,9 @@ const ON_VIEW=[
       "url": "https://www.metmuseum.org/exhibitions/van-gogh-cypresses/exhibition-objects",
       "from": "2023-05-22",
       "to": "2023-08-27",
-      "extraUrl": "https://www.metmuseum.org/exhibitions/van-gogh-cypresses"
+      "extraUrl": "https://www.metmuseum.org/exhibitions/van-gogh-cypresses",
+      "venueId": "new-york-met-fifth-avenue",
+      "venueUrl": "https://www.metmuseum.org/exhibitions/van-gogh-cypresses"
     },
     "note": [
       "В списке The Met это Orchard with Peach Trees and Cypresses (VGC.063). Совпадают изображение, апрель 1888 года, техника и размеры. У двух других садов с кипарисами в списке выставки размеры и композиция иные.",
@@ -7108,7 +7127,9 @@ const ON_VIEW=[
       "lot": "10C",
       "price": 75960000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6367902"
+      "url": "https://www.christies.com/en/lot/lot-6367902",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-21517-nyr/browse-lots"
     },
     "show": {
       "title": "Impressionism: Hasso Plattner Collection",
@@ -7195,7 +7216,9 @@ const ON_VIEW=[
       "lot": "10C",
       "price": 55320000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6341126"
+      "url": "https://www.christies.com/en/lot/lot-6341126",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-20376-nyr"
     },
     "show": {
       "title": "The EY Exhibition: Cezanne",
@@ -7204,7 +7227,9 @@ const ON_VIEW=[
       "from": "2022-10-05",
       "to": "2023-03-12",
       "url": "https://www.tate.org.uk/documents/1802/TM_EXH_0082_Cezanne_LargePrintGuide_V4_web_Katarzyna_Rakowska.pdf#page=73",
-      "extraUrl": "https://www.tate.org.uk/whats-on/tate-modern/ey-exhibition-cezanne"
+      "extraUrl": "https://www.tate.org.uk/whats-on/tate-modern/ey-exhibition-cezanne",
+      "venueId": "london-tate-modern",
+      "venueUrl": "https://www.tate.org.uk/whats-on/tate-modern/ey-exhibition-cezanne"
     },
     "note": [
       "В путеводителе Tate на с. 73 указана L’Estaque with Red Roofs (X76791). Совпадают название, годы и техника. У соседних видов Л’Эстака в зале 5 другие названия и датировки.",
@@ -7247,7 +7272,9 @@ const ON_VIEW=[
       "venue": "The National Museum of Western Art",
       "city": "Tokyo",
       "permanent": true,
-      "url": "https://collection.nmwa.go.jp/en/P.2024-0005.html"
+      "url": "https://collection.nmwa.go.jp/en/P.2024-0005.html",
+      "venueId": "tokyo-nmwa",
+      "venueUrl": "https://collection.nmwa.go.jp/en/P.2024-0005.html"
     },
     "note": [
       "Музей прямо называет лот 43. Совпадают размеры, техника и подпись FEDE GALITIA на шве мешка слева внизу. Датировки расходятся. Музей указывает около 1622 года, Dorotheum — около 1610–1615 годов. Цена включает комиссию и НДС.",
@@ -7410,7 +7437,9 @@ const ON_VIEW=[
       "lot": "14",
       "price": 137790000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6397105"
+      "url": "https://www.christies.com/en/lot/lot-6397105",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-22010-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -7447,7 +7476,9 @@ const ON_VIEW=[
       "lot": "36A",
       "price": 195040000,
       "currency": "USD",
-      "url": "https://www.christies.com/lot/lot-6369449"
+      "url": "https://www.christies.com/lot/lot-6369449",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-21508-nyr/browse-lots"
     },
     "show": {
       "title": "Pop Forever, Tom Wesselmann &…",
@@ -7456,7 +7487,9 @@ const ON_VIEW=[
       "from": "2024-10-17",
       "to": "2025-02-24",
       "url": "https://www.fondationlouisvuitton.fr/en/events/pop-forever-tom-wesselmann-and",
-      "extraUrl": "https://presse.fondationlouisvuitton.fr/download/?n=flv-dp-pop-forever-bd&picid=28106#page=51"
+      "extraUrl": "https://presse.fondationlouisvuitton.fr/download/?n=flv-dp-pop-forever-bd&picid=28106#page=51",
+      "venueId": "paris-fondation-louis-vuitton",
+      "venueUrl": "https://www.fondationlouisvuitton.fr/en/events/pop-forever-tom-wesselmann-and"
     },
     "note": [
       "В досье выставки на с. 51 приведено полное название с указанием оттенка фона — Sage Blue. Совпадают год, акрил и шелкография на льняном холсте и обе стороны квадрата по 101,6 см.",
@@ -7483,7 +7516,9 @@ const ON_VIEW=[
       "lot": "8",
       "price": 149240000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6397099"
+      "url": "https://www.christies.com/en/lot/lot-6397099",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-22010-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -7643,7 +7678,9 @@ const ON_VIEW=[
       "from": "2022-01-29",
       "to": "2022-04-17",
       "url": "https://www.royalacademy.org.uk/exhibition/francis-bacon",
-      "extraUrl": "https://www.royalacademy.org.uk/file/1649"
+      "extraUrl": "https://www.royalacademy.org.uk/file/1649",
+      "venueId": "london-royal-academy",
+      "venueUrl": "https://www.royalacademy.org.uk/exhibition/francis-bacon"
     },
     "note": [
       "В путеводителе Королевской академии (зал 8, № 55, с. 63) указан триптих по «Орестее» Эсхила. Совпадают название, год и техника. Рядом в каталоге — другой триптих Бэкона, 1988 года.",
@@ -7670,7 +7707,9 @@ const ON_VIEW=[
       "lot": "6",
       "price": 106482500,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-5313319"
+      "url": "https://www.christies.com/en/lot/lot-5313319",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-2410-nyr"
     },
     "show": {
       "title": "Picasso 1932 – Love, Fame, Tragedy",
@@ -7679,7 +7718,9 @@ const ON_VIEW=[
       "from": "2018-03-08",
       "to": "2018-09-09",
       "url": "https://www.tate.org.uk/whats-on/tate-modern/ey-exhibition-picasso-1932-love-fame-tragedy",
-      "extraUrl": "https://www.tate.org.uk/whats-on/tate-modern/ey-exhibition-picasso-1932-love-fame-tragedy/exhibition-guide"
+      "extraUrl": "https://www.tate.org.uk/whats-on/tate-modern/ey-exhibition-picasso-1932-love-fame-tragedy/exhibition-guide",
+      "venueId": "london-tate-modern",
+      "venueUrl": "https://www.tate.org.uk/whats-on/tate-modern/ey-exhibition-picasso-1932-love-fame-tragedy"
     },
     "note": [
       "Tate, Large Print Guide, зал 4, с. 65, X64218. Совпадают название, техника и точная дата — 8 марта 1932 года. Картину Nude in a Black Armchair художник написал на следующий день.",
@@ -7706,7 +7747,9 @@ const ON_VIEW=[
       "lot": "15",
       "price": 115000000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6134213"
+      "url": "https://www.christies.com/en/lot/lot-6134213",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-16718-nyr"
     },
     "show": {
       "title": "Picasso. Bleu et rose",
@@ -7743,7 +7786,9 @@ const ON_VIEW=[
       "price": 40000000,
       "currency": "USD",
       "url": "https://www.christies.com/en/lot/lot-6343225",
-      "extraUrl": "https://www.christies.com/en/stories/21st-century-20th-century-evening-sale-results-november-2021-0c9bdd6b2a514ebabafe790820d713e0"
+      "extraUrl": "https://www.christies.com/en/stories/21st-century-20th-century-evening-sale-results-november-2021-0c9bdd6b2a514ebabafe790820d713e0",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-20095-nyr/browse-lots"
     },
     "note": [
       "Christie’s приводит надпись автора с названием, местом и годом создания. В путеводителе фонда (зал 9, № 11) совпадают название, год и все три материала. В центре картины — фигура в чёрном цилиндре.",
@@ -7789,7 +7834,9 @@ const ON_VIEW=[
       "from": "2025-09-20",
       "to": "2026-01-18",
       "url": "https://www.royalacademy.org.uk/exhibition/kerry-james-marshall",
-      "extraUrl": "https://www.royalacademy.org.uk/file/2229#page=30"
+      "extraUrl": "https://www.royalacademy.org.uk/file/2229#page=30",
+      "venueId": "london-royal-academy",
+      "venueUrl": "https://www.royalacademy.org.uk/exhibition/kerry-james-marshall"
     },
     "note": [
       "На с. 26 путеводителя Академии указаны Past Times, 1997, акрил и коллаж на холсте. У Маршалла есть и Study for Past Times того же года. Этюд выполнен на бумаге и продан отдельно как лот 207.",
@@ -7826,7 +7873,9 @@ const ON_VIEW=[
       "from": "2023-10-18",
       "to": "2024-04-02",
       "url": "https://www.fondationlouisvuitton.fr/en/events/mark-rothko",
-      "extraUrl": "https://presse.fondationlouisvuitton.fr/download/?n=dp-rothko-flv-en-pdf&picid=23489#page=32"
+      "extraUrl": "https://presse.fondationlouisvuitton.fr/download/?n=dp-rothko-flv-en-pdf&picid=23489#page=32",
+      "venueId": "paris-fondation-louis-vuitton",
+      "venueUrl": "https://www.fondationlouisvuitton.fr/en/events/mark-rothko"
     },
     "note": [
       "На с. 32 досье Fondation Louis Vuitton указан No. 7 за 1951 год. У Ротко номера повторяются, поэтому сверили также год с оборота холста, технику и размер вплоть до миллиметра.",
@@ -8117,7 +8166,9 @@ const ON_VIEW=[
       "from": "2026-03-29",
       "to": "2026-06-28",
       "url": "https://www.metmuseum.org/exhibitions/raphael-sublime-poetry",
-      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/f2224b9a5ca5be6b4397b9323231cbec58f688fb.pdf#page=108"
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/f2224b9a5ca5be6b4397b9323231cbec58f688fb.pdf#page=108",
+      "venueId": "new-york-met-fifth-avenue",
+      "venueUrl": "https://www.metmuseum.org/exhibitions/raphael-sublime-poetry"
     },
     "note": [
       "В путеводителе Метрополитен-музея на с. 108 муза названа Полигимнией. Это этюд к «Парнасу». В обоих описаниях указаны чёрный мел, следы припороха и штрихи стилуса. Музей датирует лист 1511–1512 годами, Hammer — примерно 1510 годом.",
@@ -8284,7 +8335,9 @@ const ON_VIEW=[
       "price": 91075000,
       "currency": "USD",
       "url": "https://www.christies.com/en/lot/lot-6205139",
-      "extraUrl": "https://www.christies.com/en/stories/new-york-post-war-results-may-2019-9800aae2fd4b4c95816b5bbe2ab5538c"
+      "extraUrl": "https://www.christies.com/en/stories/new-york-post-war-results-may-2019-9800aae2fd4b4c95816b5bbe2ab5538c",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/en/stories/new-york-post-war-results-may-2019-9800aae2fd4b4c95816b5bbe2ab5538c"
     },
     "show": null,
     "note": [
@@ -8314,7 +8367,9 @@ const ON_VIEW=[
       "price": 58405000,
       "currency": "USD",
       "url": "https://www.christies.com/en/lot/lot-5739099",
-      "extraUrl": "https://www.christies.com/en/stories/in-the-saleroom-jeff-koons-balloon-dog-orange-92e3e2ad2e2a4699b7117e33be3df0f8"
+      "extraUrl": "https://www.christies.com/en/stories/in-the-saleroom-jeff-koons-balloon-dog-orange-92e3e2ad2e2a4699b7117e33be3df0f8",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-2791-nyr"
     },
     "show": null,
     "note": [
@@ -8492,7 +8547,9 @@ const ON_VIEW=[
       "lot": "4C",
       "price": 71350000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6341120"
+      "url": "https://www.christies.com/en/lot/lot-6341120",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-20376-nyr"
     },
     "show": null,
     "note": [
@@ -8521,7 +8578,9 @@ const ON_VIEW=[
       "lot": "11",
       "price": 105730000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6397102"
+      "url": "https://www.christies.com/en/lot/lot-6397102",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-22010-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -8550,7 +8609,9 @@ const ON_VIEW=[
       "lot": "10",
       "price": 84687500,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6134208"
+      "url": "https://www.christies.com/en/lot/lot-6134208",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-16718-nyr"
     },
     "show": null,
     "note": [
@@ -8579,7 +8640,9 @@ const ON_VIEW=[
       "lot": "41",
       "price": 64510000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6397132"
+      "url": "https://www.christies.com/en/lot/lot-6397132",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-22010-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -8608,7 +8671,9 @@ const ON_VIEW=[
       "lot": "27",
       "price": 51915000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6397118"
+      "url": "https://www.christies.com/en/lot/lot-6397118",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-22010-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -8637,7 +8702,9 @@ const ON_VIEW=[
       "lot": "23A",
       "price": 28235000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6585786"
+      "url": "https://www.christies.com/en/lot/lot-6585786",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-24265-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -8729,7 +8796,9 @@ const ON_VIEW=[
       "lot": "13A",
       "price": 95365000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-5946119"
+      "url": "https://www.christies.com/en/lot/lot-5946119",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-3789-nyr"
     },
     "show": null,
     "note": [
@@ -8758,7 +8827,9 @@ const ON_VIEW=[
       "lot": "26A",
       "price": 68260000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6509401"
+      "url": "https://www.christies.com/en/lot/lot-6509401",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-23141-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -8787,7 +8858,9 @@ const ON_VIEW=[
       "lot": "39A",
       "price": 2970000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6316997"
+      "url": "https://www.christies.com/en/lot/lot-6316997",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-20000-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -8992,7 +9065,9 @@ const ON_VIEW=[
       "price": 450312500,
       "currency": "USD",
       "url": "https://www.christies.com/lot/lot-6110563",
-      "extraUrl": "https://www.christies.com/en/stories/leonardo-and-post-war-results-new-york-ad70dd5889e64989a76c94e4358c760d"
+      "extraUrl": "https://www.christies.com/en/stories/leonardo-and-post-war-results-new-york-ad70dd5889e64989a76c94e4358c760d",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/en/stories/leonardo-and-post-war-results-new-york-ad70dd5889e64989a76c94e4358c760d"
     },
     "show": null,
     "comparisonUrl": "https://www.nationalgallery.org.uk/exhibitions/past/leonardo-da-vinci-painter-at-the-court-of-milan",
@@ -9143,7 +9218,9 @@ const ON_VIEW=[
       "price": 121160000,
       "currency": "USD",
       "url": "https://www.christies.com/en/lot/lot-6508394",
-      "date": "2024-11-19"
+      "date": "2024-11-19",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-23870-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -9172,7 +9249,9 @@ const ON_VIEW=[
       "price": 170405000,
       "currency": "USD",
       "url": "https://www.christies.com/en/lot/lot-5946114",
-      "date": "2015-11-09"
+      "date": "2015-11-09",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-3789-nyr"
     },
     "show": null,
     "note": [
@@ -9202,7 +9281,9 @@ const ON_VIEW=[
       "price": 179365000,
       "currency": "USD",
       "url": "https://www.christies.com/en/lot/lot-5895962",
-      "date": "2015-05-11"
+      "date": "2015-05-11",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-3739-nyr"
     },
     "show": null,
     "note": [
@@ -9232,7 +9313,9 @@ const ON_VIEW=[
       "price": 104585000,
       "currency": "USD",
       "url": "https://www.christies.com/en/lot/lot-6397108",
-      "date": "2022-11-09"
+      "date": "2022-11-09",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-22010-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -9446,7 +9529,9 @@ const ON_VIEW=[
       "lot": "27A",
       "price": 73080,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6482275"
+      "url": "https://www.christies.com/en/lot/lot-6482275",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-23171-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -9475,7 +9560,9 @@ const ON_VIEW=[
       "lot": "28A",
       "price": 579600,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6482276"
+      "url": "https://www.christies.com/en/lot/lot-6482276",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-23171-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -9504,7 +9591,9 @@ const ON_VIEW=[
       "lot": "29A",
       "price": 504000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6482277"
+      "url": "https://www.christies.com/en/lot/lot-6482277",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-23171-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -9533,7 +9622,9 @@ const ON_VIEW=[
       "lot": "30A",
       "price": 2470000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6482278"
+      "url": "https://www.christies.com/en/lot/lot-6482278",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-23171-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -9562,7 +9653,9 @@ const ON_VIEW=[
       "lot": "31A",
       "price": 2228000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6482279"
+      "url": "https://www.christies.com/en/lot/lot-6482279",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-23171-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -9591,7 +9684,9 @@ const ON_VIEW=[
       "lot": "32A",
       "price": 5858000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6482280"
+      "url": "https://www.christies.com/en/lot/lot-6482280",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-23171-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -9620,7 +9715,9 @@ const ON_VIEW=[
       "lot": "33A",
       "price": 2954000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6482281"
+      "url": "https://www.christies.com/en/lot/lot-6482281",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-23171-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -9649,7 +9746,9 @@ const ON_VIEW=[
       "lot": "34A",
       "price": 882000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6482282"
+      "url": "https://www.christies.com/en/lot/lot-6482282",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-23171-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -9678,7 +9777,9 @@ const ON_VIEW=[
       "lot": "35A",
       "price": 1623000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6482283"
+      "url": "https://www.christies.com/en/lot/lot-6482283",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-23171-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -9707,7 +9808,9 @@ const ON_VIEW=[
       "lot": "36A",
       "price": 32035000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6482284"
+      "url": "https://www.christies.com/en/lot/lot-6482284",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-23171-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -73720,10 +73823,16 @@ function ovNeighbours(id){
 }
 /** @param {string} arg @returns {OnViewPlan} */
 function ovStart(arg){
-  const [key,subject='']=arg.split('~');
-  const template=OV_WALKS.find(r=>r.routeId===key)||OV_WALKS.find(r=>r.routeId==='volkhonka')||OV_WALKS[0];
-  const stops=ovVenues.has(key)&&ovNeighbours(key).length?[key,ovNeighbours(key)[0]]:template.stops.slice();
-  return {stops,lensId:template.lensId,capacity:4,when:'',subject:stops.includes(ovEventIndex.get(subject)?.venueId||'')||ovWorks.has(subject)?subject:''};
+  const [key,subject='',extra]=arg.split('~');
+  const route=OV_WALKS.find(r=>r.routeId===key);
+  const next=ovVenues.has(key)&&ovNeighbours(key)[0];
+  const template=route||OV_WALKS.find(r=>r.routeId==='volkhonka')||OV_WALKS[0];
+  const stops=next?[key,next]:template.stops.slice();
+  const work=ovWorks.get(subject);
+  // A named route can have any theme. A specific building requires a match.
+  const matches=work?!!route||!!next&&[work.sale?.venueId,work.show?.venueId,work.collection?.venueId].includes(key):
+    !!next&&ovEventIndex.get(subject)?.venueId===key;
+  return {stops,lensId:template.lensId,capacity:4,when:'',subject:extra===undefined&&matches?subject:''};
 }
 const ovCopyId=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join('');
 /** Only append a documented venue to an editable host plan. A new copy gets
@@ -73750,26 +73859,60 @@ function ovExtendWalk(venueId,subject=''){
 }
 /** @param {OnViewItem} w */
 function ovWorkWalk(w){
-  const match=OV_VENUES.find(v=>v.city===w.show?.city&&v.name[1]===w.show.venue);
-  const exact=w.show?.venueId||match?.venueId||w.collection?.venueId;
-  // A thematic starting point is not a claim about the object's location.
+  const t=ovText;
+  const exact=w.show?.venueId||w.collection?.venueId;
+  if(w.sale){
+    // An address only starts a walk. Keep the two documents and dates separate.
+    const gallery=w.show?.venueId,auction=w.sale.venueId;
+    const starts=[gallery,auction].map((id,i)=>{
+      if(!id||!ovNeighbours(id).length)return '';
+      const v=ovVenue(id);
+      const proof=i?w.sale?.venueUrl:w.show?.venueUrl;
+      const year=i?w.sale?.date.slice(0,4):w.show?.from?.slice(0,4);
+      const role=i?t('От места торгов','From the auction venue'):t('От места показа','From the display venue');
+      return `<div data-start-kind="${i?'sale':'show'}">
+        <a class="ov-walk-link" href="#onview/plan/${id}~${w.id}">${role} · ${esc(ovCity(v.city))} →</a>
+        <small>${esc(ovVenueName(v))}${year?' · '+year:''} · ${esc(t(...v.address))}
+        ${proof?ovSource(proof,t('Источник','Source')):''}</small>${ovExtendWalk(id,w.id)}</div>`;
+    }).join('');
+    const note=w.show&&!gallery?
+      ovCity(w.show.city)+' · '+t('У места показа пока нет проверенного пешеходного маршрута.','No verified walking route starts at the display venue yet.'):
+      !starts?t('Адрес старта по источникам не подтверждён.','The sources do not establish a starting address.'):'';
+    const options=starts?'':`<details class="ow-themed"><summary>${t('Выбрать город и тематическую прогулку','Choose a city and a themed walk')}</summary>
+      ${[...new Set(OV_VENUES.map(v=>v.city))].sort((a,b)=>ovCity(a).localeCompare(ovCity(b),L10N.lang)).map(city=>{
+        const routes=OV_WALKS.filter(r=>ovVenue(r.stops[0]).city===city);
+        return routes.length?`<details><summary>${esc(ovCity(city))} · ${routes.length}</summary>
+          ${routes.map(r=>`<a class="ov-walk-link" href="#onview/plan/${r.routeId}~${w.id}">${esc(t(...r.title))} →</a>`).join('')}</details>`:'';
+      }).join('')}</details>`;
+    return `<section class="ow-origins"><h2 class="ov-caption">${t('Прогулка по мотивам работы','Walk inspired by this work')}</h2>
+      <small>${note?esc(note)+' ':''}${t('Прогулка не подтверждает, что работа сейчас здесь.','The walk does not establish the work’s current location.')}</small>
+      ${starts}${options}</section>`;
+  }
   if(!exact&&w.collection?.institutionId){
     const owner=ovCollectionOwner(w.collection),routeId=OV_COLLECTION_OWNERS[w.collection.institutionId].routeId;
     return `<a class="ov-walk-link" href="#onview/plan/${routeId}~${w.id}">${esc(ovVenueName(owner))} · ${ovText('Тематическая прогулка без подтверждения показа','Themed walk · display unconfirmed')} →</a>`;
   }
-  const id=exact||
-    OV_VENUES.find(v=>v.city===(w.show?.city||ovOrigin(w)))?.venueId||'volkhonka';
-  return `<a class="ov-walk-link" href="#onview/plan/${id}~${w.id}">${ovText('Собрать прогулку по мотивам работы','Plan a walk inspired by this work')} →</a>${exact?ovExtendWalk(exact,w.id):''}`;
+  if(!exact||!ovNeighbours(exact).length)return '';
+  return `<a class="ov-walk-link" href="#onview/plan/${exact}~${w.id}">${t('Собрать прогулку по мотивам работы','Plan a walk inspired by this work')} →</a>${ovExtendWalk(exact,w.id)}`;
+
 }
 /** @type {{plan?:OnViewPlan,invite:boolean,invalid:boolean}} */
 const ovTrip={invite:false,invalid:false};
 /** @param {string} path */
 function ovWalkOpen(path){
-  const [key,arg='']=path.split('/');
+  const [key,arg='',tail]=path.split('/');
   ovTrip.invite=key==='join';
   ovTrip.invalid=false;
-  ovTrip.plan=key==='plan'?ovStart(arg):key==='walk'||ovTrip.invite?ovDecode(arg):undefined;
-  if((key==='walk'||ovTrip.invite)&&(!ovTrip.plan||ovTrip.invite&&ovTrip.plan.copyId)){
+  if(key==='plan'){
+    const [start,subject='',extra]=arg.split('~');
+    const plan=ovStart(arg);
+    ovTrip.invalid=tail!==undefined||extra!==undefined||arg.endsWith('~')||subject!==plan.subject||!!start&&
+      !OV_WALKS.some(r=>r.routeId===start)&&!(ovVenues.has(start)&&ovNeighbours(start).length>0);
+    ovTrip.plan=ovTrip.invalid?ovStart(''):plan;
+    return true;
+  }
+  ovTrip.plan=key==='walk'||ovTrip.invite?ovDecode(arg):undefined;
+  if((key==='walk'||ovTrip.invite)&&(tail!==undefined||!ovTrip.plan||ovTrip.invite&&ovTrip.plan.copyId)){
     ovTrip.invalid=true;ovTrip.plan=ovStart('');ovTrip.invite=false;
   }
   return !!ovTrip.plan;
@@ -73850,13 +73993,22 @@ function ovWalkMap(p){
   </div>`;
 }
 /** @param {OnViewPlan} p */
+function ovWalkOrigin(p){
+  const t=ovText,w=ovWorks.get(p.subject);
+  if(!w?.sale)return '';
+  if(w.sale.venueId===p.stops[0])return [t('Место торгов','Auction venue'),w.sale.house,ovCity(w.sale.city),t('Продажа ','Sale on ')+ovDate(w.sale.date)].join(' · ');
+  const x=w.show;
+  return x&&x.venueId===p.stops[0]?[t('Место показа','Display venue'),ovCity(x.city),x.permanent?t('Постоянная экспозиция','Permanent display'):t('Показ ','Exhibition dates ')+ovDates(x)].join(' · '):'';
+}
+/** @param {OnViewPlan} p */
 function ovSubject(p){
   const e=ovEventIndex.get(p.subject),w=ovWorks.get(p.subject),t=ovText;
   const at=e&&p.when?ovWalkArrivals(p).find(row=>row.venueId===e.venueId)?.day:undefined;
   if(e)return `<p class="ow-subject"><a href="#onview/events/${e.id}">${esc(t(...e.title))} →</a> · ${ovPeriod(e)} · ${ovEventLabel(e)}
     ${p.when&&!ovOnDay(e,at||p.when.slice(0,10))?t('На эту дату сеанс не подтверждён.','No session confirmed on this date.'):e.category==='exhibition'?ovOpeningCaveat():''}</p>`;
+  const startRole=ovWalkOrigin(p);
   const otherCity=w&&![ovOrigin(w),ovDestination(w)].includes(ovVenue(p.stops[0]).city);
-  if(w)return `<p class="ow-subject">${otherCity?`<small>${ovTrip.invite?t('Тематическая прогулка в другом городе. Откройте копию для выбора города.','A themed walk in a different city. Open an editable copy to choose a city.'):t('У этой работы другой город. Выберите город для тематической прогулки.','Sample route in another city. Choose a city above.')}</small>`:''}<a href="#onview/${w.id}">${esc(ovArtist(w))} · ${esc(ovTitle(w))} →</a> · ${ovBadge(w)}
+  if(w)return `<p class="ow-subject">${startRole?`<small>${esc(startRole)}</small>`:''}${otherCity?`<small>${ovTrip.invite?t('Тематическая прогулка в другом городе. Откройте копию для выбора города.','A themed walk in a different city. Open an editable copy to choose a city.'):t('Тематическая прогулка в другом городе.','A themed walk in a different city.')}</small>`:''}<a href="#onview/${w.id}">${esc(ovArtist(w))} · ${esc(ovTitle(w))} →</a> · ${w.sale&&w.show?esc(ovCity(w.show.city))+' · ':''}${ovBadge(w)}
     <small>${t('Работа задаёт тему. Маршрут не гарантирует её присутствия в зале.','A theme for the walk. A stop does not guarantee the work is on view.')}</small></p>`;
   return '';
 }
@@ -73917,6 +74069,8 @@ function ovProgramLines(p){
   const t=ovText,work=ovWorks.get(p.subject);
   const lines=work?[t('Тема прогулки, без гарантии показа','Walk theme, display not guaranteed')+' · '+ovArtist(work)+' · '+ovTitle(work)]:[];
   const arrivals=ovWalkArrivals(p);
+  const origin=ovWalkOrigin(p);
+  if(origin)lines.push(origin);
   const programme=p.stops.flatMap((id,i)=>{
     const e=ovStopProgramme(p,id);
     if(!e)return [];
@@ -75195,11 +75349,21 @@ function ovFieldNote(v,plan,day){
   const options=visit?ovVisitOptions(v.venueId,visit):[];
   const e=picked||(visit?options[0]:all.sort((a,b)=>order[ovEventStatus(a)]-order[ovEventStatus(b)]||(ovEventStatus(a)==='ended'?b.to.localeCompare(a.to):a.from.localeCompare(b.from)))[0]);
   const linked=e?.workIds.map(id=>ovWorks.get(id)).find(w=>w?.collection&&w.show?.venueId===v.venueId);
+  const theme=plan?.subject?ovWorks.get(plan.subject):undefined;
+  const source=theme?.sale?theme:undefined;
+  const atSale=source?.sale?.venueId===v.venueId;
+  const atDisplay=source?.show?.venueId===v.venueId;
   const subject=ovField.workId?ovWorks.get(ovField.workId):undefined;
   const match=(ovLensVenue(subject)===v.venueId?subject:undefined)||linked||ovAll.find(w=>w.show?.venueId===v.venueId&&ovAvailable(w)&&w.collection)||
     ovAll.find(w=>w.collection?.venueId===v.venueId);
   return `<div class="ol-facts">
-    ${match?.collection?`<div><span class="ov-caption">${t('Провенанс','Provenance')}</span>
+    ${source?.sale&&(atSale||atDisplay)?`<div class="ol-lot">
+      <span class="ov-caption">${atSale?t('Место торгов','Auction venue'):t('Место показа','Display venue')}</span>
+      <a href="#onview/${source.id}">${esc(ovArtist(source))} · ${esc(ovTitle(source))} →</a>
+      ${atSale?`<p>${ovDate(source.sale.date)} · ${esc(ovLot(source.sale))} · ${ovPrice(source.sale)} ${t('с комиссией покупателя','including buyer’s premium')}</p>
+        ${ovSource(source.sale.url,t('Результат торгов','Auction result'))}`:source.show?`<p>${esc(ovShowName(source.show))} · ${ovDates(source.show)} · ${ovLabel(ovStatus(source))}</p>
+        ${ovSource(source.show.url,t('Документ показа','Display record'))}`:''}</div>`:''}
+    ${!atSale&&!atDisplay&&match?.collection?`<div><span class="ov-caption">${t('Провенанс','Provenance')}</span>
       <a href="#onview/${match.id}">${esc(ovArtist(match))} · ${esc(ovTitle(match))} →</a>
       <p>${esc(t(...match.collection.provenance))}</p>${match.show?esc(ovCity(match.show.city))+' · '+esc(ovHall(match.show))+' · ':''}${ovBadge(match)}</div>`:''}
     ${e?`<div><span class="ov-caption">${ovEventLabel(e)} · ${ovPeriod(e)}</span>

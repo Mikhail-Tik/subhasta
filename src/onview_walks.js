@@ -108,10 +108,16 @@ function ovNeighbours(id){
 }
 /** @param {string} arg @returns {OnViewPlan} */
 function ovStart(arg){
-  const [key,subject='']=arg.split('~');
-  const template=OV_WALKS.find(r=>r.routeId===key)||OV_WALKS.find(r=>r.routeId==='volkhonka')||OV_WALKS[0];
-  const stops=ovVenues.has(key)&&ovNeighbours(key).length?[key,ovNeighbours(key)[0]]:template.stops.slice();
-  return {stops,lensId:template.lensId,capacity:4,when:'',subject:stops.includes(ovEventIndex.get(subject)?.venueId||'')||ovWorks.has(subject)?subject:''};
+  const [key,subject='',extra]=arg.split('~');
+  const route=OV_WALKS.find(r=>r.routeId===key);
+  const next=ovVenues.has(key)&&ovNeighbours(key)[0];
+  const template=route||OV_WALKS.find(r=>r.routeId==='volkhonka')||OV_WALKS[0];
+  const stops=next?[key,next]:template.stops.slice();
+  const work=ovWorks.get(subject);
+  // A named route can have any theme. A specific building requires a match.
+  const matches=work?!!route||!!next&&[work.sale?.venueId,work.show?.venueId,work.collection?.venueId].includes(key):
+    !!next&&ovEventIndex.get(subject)?.venueId===key;
+  return {stops,lensId:template.lensId,capacity:4,when:'',subject:extra===undefined&&matches?subject:''};
 }
 const ovCopyId=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join('');
 /** Only append a documented venue to an editable host plan. A new copy gets
@@ -138,26 +144,60 @@ function ovExtendWalk(venueId,subject=''){
 }
 /** @param {OnViewItem} w */
 function ovWorkWalk(w){
-  const match=OV_VENUES.find(v=>v.city===w.show?.city&&v.name[1]===w.show.venue);
-  const exact=w.show?.venueId||match?.venueId||w.collection?.venueId;
-  // A thematic starting point is not a claim about the object's location.
+  const t=ovText;
+  const exact=w.show?.venueId||w.collection?.venueId;
+  if(w.sale){
+    // An address only starts a walk. Keep the two documents and dates separate.
+    const gallery=w.show?.venueId,auction=w.sale.venueId;
+    const starts=[gallery,auction].map((id,i)=>{
+      if(!id||!ovNeighbours(id).length)return '';
+      const v=ovVenue(id);
+      const proof=i?w.sale?.venueUrl:w.show?.venueUrl;
+      const year=i?w.sale?.date.slice(0,4):w.show?.from?.slice(0,4);
+      const role=i?t('От места торгов','From the auction venue'):t('От места показа','From the display venue');
+      return `<div data-start-kind="${i?'sale':'show'}">
+        <a class="ov-walk-link" href="#onview/plan/${id}~${w.id}">${role} · ${esc(ovCity(v.city))} →</a>
+        <small>${esc(ovVenueName(v))}${year?' · '+year:''} · ${esc(t(...v.address))}
+        ${proof?ovSource(proof,t('Источник','Source')):''}</small>${ovExtendWalk(id,w.id)}</div>`;
+    }).join('');
+    const note=w.show&&!gallery?
+      ovCity(w.show.city)+' · '+t('У места показа пока нет проверенного пешеходного маршрута.','No verified walking route starts at the display venue yet.'):
+      !starts?t('Адрес старта по источникам не подтверждён.','The sources do not establish a starting address.'):'';
+    const options=starts?'':`<details class="ow-themed"><summary>${t('Выбрать город и тематическую прогулку','Choose a city and a themed walk')}</summary>
+      ${[...new Set(OV_VENUES.map(v=>v.city))].sort((a,b)=>ovCity(a).localeCompare(ovCity(b),L10N.lang)).map(city=>{
+        const routes=OV_WALKS.filter(r=>ovVenue(r.stops[0]).city===city);
+        return routes.length?`<details><summary>${esc(ovCity(city))} · ${routes.length}</summary>
+          ${routes.map(r=>`<a class="ov-walk-link" href="#onview/plan/${r.routeId}~${w.id}">${esc(t(...r.title))} →</a>`).join('')}</details>`:'';
+      }).join('')}</details>`;
+    return `<section class="ow-origins"><h2 class="ov-caption">${t('Прогулка по мотивам работы','Walk inspired by this work')}</h2>
+      <small>${note?esc(note)+' ':''}${t('Прогулка не подтверждает, что работа сейчас здесь.','The walk does not establish the work’s current location.')}</small>
+      ${starts}${options}</section>`;
+  }
   if(!exact&&w.collection?.institutionId){
     const owner=ovCollectionOwner(w.collection),routeId=OV_COLLECTION_OWNERS[w.collection.institutionId].routeId;
     return `<a class="ov-walk-link" href="#onview/plan/${routeId}~${w.id}">${esc(ovVenueName(owner))} · ${ovText('Тематическая прогулка без подтверждения показа','Themed walk · display unconfirmed')} →</a>`;
   }
-  const id=exact||
-    OV_VENUES.find(v=>v.city===(w.show?.city||ovOrigin(w)))?.venueId||'volkhonka';
-  return `<a class="ov-walk-link" href="#onview/plan/${id}~${w.id}">${ovText('Собрать прогулку по мотивам работы','Plan a walk inspired by this work')} →</a>${exact?ovExtendWalk(exact,w.id):''}`;
+  if(!exact||!ovNeighbours(exact).length)return '';
+  return `<a class="ov-walk-link" href="#onview/plan/${exact}~${w.id}">${t('Собрать прогулку по мотивам работы','Plan a walk inspired by this work')} →</a>${ovExtendWalk(exact,w.id)}`;
+
 }
 /** @type {{plan?:OnViewPlan,invite:boolean,invalid:boolean}} */
 const ovTrip={invite:false,invalid:false};
 /** @param {string} path */
 function ovWalkOpen(path){
-  const [key,arg='']=path.split('/');
+  const [key,arg='',tail]=path.split('/');
   ovTrip.invite=key==='join';
   ovTrip.invalid=false;
-  ovTrip.plan=key==='plan'?ovStart(arg):key==='walk'||ovTrip.invite?ovDecode(arg):undefined;
-  if((key==='walk'||ovTrip.invite)&&(!ovTrip.plan||ovTrip.invite&&ovTrip.plan.copyId)){
+  if(key==='plan'){
+    const [start,subject='',extra]=arg.split('~');
+    const plan=ovStart(arg);
+    ovTrip.invalid=tail!==undefined||extra!==undefined||arg.endsWith('~')||subject!==plan.subject||!!start&&
+      !OV_WALKS.some(r=>r.routeId===start)&&!(ovVenues.has(start)&&ovNeighbours(start).length>0);
+    ovTrip.plan=ovTrip.invalid?ovStart(''):plan;
+    return true;
+  }
+  ovTrip.plan=key==='walk'||ovTrip.invite?ovDecode(arg):undefined;
+  if((key==='walk'||ovTrip.invite)&&(tail!==undefined||!ovTrip.plan||ovTrip.invite&&ovTrip.plan.copyId)){
     ovTrip.invalid=true;ovTrip.plan=ovStart('');ovTrip.invite=false;
   }
   return !!ovTrip.plan;
@@ -238,13 +278,22 @@ function ovWalkMap(p){
   </div>`;
 }
 /** @param {OnViewPlan} p */
+function ovWalkOrigin(p){
+  const t=ovText,w=ovWorks.get(p.subject);
+  if(!w?.sale)return '';
+  if(w.sale.venueId===p.stops[0])return [t('Место торгов','Auction venue'),w.sale.house,ovCity(w.sale.city),t('Продажа ','Sale on ')+ovDate(w.sale.date)].join(' · ');
+  const x=w.show;
+  return x&&x.venueId===p.stops[0]?[t('Место показа','Display venue'),ovCity(x.city),x.permanent?t('Постоянная экспозиция','Permanent display'):t('Показ ','Exhibition dates ')+ovDates(x)].join(' · '):'';
+}
+/** @param {OnViewPlan} p */
 function ovSubject(p){
   const e=ovEventIndex.get(p.subject),w=ovWorks.get(p.subject),t=ovText;
   const at=e&&p.when?ovWalkArrivals(p).find(row=>row.venueId===e.venueId)?.day:undefined;
   if(e)return `<p class="ow-subject"><a href="#onview/events/${e.id}">${esc(t(...e.title))} →</a> · ${ovPeriod(e)} · ${ovEventLabel(e)}
     ${p.when&&!ovOnDay(e,at||p.when.slice(0,10))?t('На эту дату сеанс не подтверждён.','No session confirmed on this date.'):e.category==='exhibition'?ovOpeningCaveat():''}</p>`;
+  const startRole=ovWalkOrigin(p);
   const otherCity=w&&![ovOrigin(w),ovDestination(w)].includes(ovVenue(p.stops[0]).city);
-  if(w)return `<p class="ow-subject">${otherCity?`<small>${ovTrip.invite?t('Тематическая прогулка в другом городе. Откройте копию для выбора города.','A themed walk in a different city. Open an editable copy to choose a city.'):t('У этой работы другой город. Выберите город для тематической прогулки.','Sample route in another city. Choose a city above.')}</small>`:''}<a href="#onview/${w.id}">${esc(ovArtist(w))} · ${esc(ovTitle(w))} →</a> · ${ovBadge(w)}
+  if(w)return `<p class="ow-subject">${startRole?`<small>${esc(startRole)}</small>`:''}${otherCity?`<small>${ovTrip.invite?t('Тематическая прогулка в другом городе. Откройте копию для выбора города.','A themed walk in a different city. Open an editable copy to choose a city.'):t('Тематическая прогулка в другом городе.','A themed walk in a different city.')}</small>`:''}<a href="#onview/${w.id}">${esc(ovArtist(w))} · ${esc(ovTitle(w))} →</a> · ${w.sale&&w.show?esc(ovCity(w.show.city))+' · ':''}${ovBadge(w)}
     <small>${t('Работа задаёт тему. Маршрут не гарантирует её присутствия в зале.','A theme for the walk. A stop does not guarantee the work is on view.')}</small></p>`;
   return '';
 }
@@ -305,6 +354,8 @@ function ovProgramLines(p){
   const t=ovText,work=ovWorks.get(p.subject);
   const lines=work?[t('Тема прогулки, без гарантии показа','Walk theme, display not guaranteed')+' · '+ovArtist(work)+' · '+ovTitle(work)]:[];
   const arrivals=ovWalkArrivals(p);
+  const origin=ovWalkOrigin(p);
+  if(origin)lines.push(origin);
   const programme=p.stops.flatMap((id,i)=>{
     const e=ovStopProgramme(p,id);
     if(!e)return [];

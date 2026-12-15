@@ -168,11 +168,21 @@ function ovFieldNote(v,plan,day){
   const options=visit?ovVisitOptions(v.venueId,visit):[];
   const e=picked||(visit?options[0]:all.sort((a,b)=>order[ovEventStatus(a)]-order[ovEventStatus(b)]||(ovEventStatus(a)==='ended'?b.to.localeCompare(a.to):a.from.localeCompare(b.from)))[0]);
   const linked=e?.workIds.map(id=>ovWorks.get(id)).find(w=>w?.collection&&w.show?.venueId===v.venueId);
+  const theme=plan?.subject?ovWorks.get(plan.subject):undefined;
+  const source=theme?.sale?theme:undefined;
+  const atSale=source?.sale?.venueId===v.venueId;
+  const atDisplay=source?.show?.venueId===v.venueId;
   const subject=ovField.workId?ovWorks.get(ovField.workId):undefined;
   const match=(ovLensVenue(subject)===v.venueId?subject:undefined)||linked||ovAll.find(w=>w.show?.venueId===v.venueId&&ovAvailable(w)&&w.collection)||
     ovAll.find(w=>w.collection?.venueId===v.venueId);
   return `<div class="ol-facts">
-    ${match?.collection?`<div><span class="ov-caption">${t('Провенанс','Provenance')}</span>
+    ${source?.sale&&(atSale||atDisplay)?`<div class="ol-lot">
+      <span class="ov-caption">${atSale?t('Место торгов','Auction venue'):t('Место показа','Display venue')}</span>
+      <a href="#onview/${source.id}">${esc(ovArtist(source))} · ${esc(ovTitle(source))} →</a>
+      ${atSale?`<p>${ovDate(source.sale.date)} · ${esc(ovLot(source.sale))} · ${ovPrice(source.sale)} ${t('с комиссией покупателя','including buyer’s premium')}</p>
+        ${ovSource(source.sale.url,t('Результат торгов','Auction result'))}`:source.show?`<p>${esc(ovShowName(source.show))} · ${ovDates(source.show)} · ${ovLabel(ovStatus(source))}</p>
+        ${ovSource(source.show.url,t('Документ показа','Display record'))}`:''}</div>`:''}
+    ${!atSale&&!atDisplay&&match?.collection?`<div><span class="ov-caption">${t('Провенанс','Provenance')}</span>
       <a href="#onview/${match.id}">${esc(ovArtist(match))} · ${esc(ovTitle(match))} →</a>
       <p>${esc(t(...match.collection.provenance))}</p>${match.show?esc(ovCity(match.show.city))+' · '+esc(ovHall(match.show))+' · ':''}${ovBadge(match)}</div>`:''}
     ${e?`<div><span class="ov-caption">${ovEventLabel(e)} · ${ovPeriod(e)}</span>

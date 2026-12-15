@@ -265,3 +265,12 @@
 .ow-pair-time[data-risk]{border-color:var(--gilt);color:var(--ink)}
 .ow-pair-time[data-risk] time{font-weight:bold}
 .ow-pair-time a{font:inherit;padding:0;text-decoration:underline}
+.ow-origins{border-block:1px solid var(--rule2);padding-block:20px;display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ow-origins>*:not([data-start-kind]),.ow-origins [data-start-kind]:only-of-type{grid-column:1/-1}
+.ow-origins small{font:15px/1.45 var(--ui);color:var(--ink2)}
+.ow-origins .ov-walk-link{margin:0;font:21px/1.4 var(--read);padding:6px 0}
+.ow-origins small a{color:var(--gilt);text-underline-offset:3px;margin-inline-start:6px}
+.ow-themed summary{cursor:pointer;padding-block:12px;font:16px/1.4 var(--ui)}
+.ow-themed details{border-top:1px solid var(--rule2);margin-inline-start:14px}
+.ow-themed details a{margin:0 0 8px 15px}
+@media(max-width:720px){.ow-origins{grid-template-columns:minmax(0,1fr)}}

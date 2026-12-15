@@ -57,6 +57,11 @@ function validate(records, places=ON_VIEW_PLACES) {
     const house = link(sale.url);
     assert(saleHosts.get(sale.house)===house,id+' incorrect auction source');
     if (sale.extraUrl !== undefined) link(sale.extraUrl);
+    if(sale.venueId!==undefined||sale.venueUrl!==undefined){
+      const building=OV_VENUES.find(v=>v.venueId===sale.venueId);
+      assert(building&&building.city===sale.city&&link(building.url)===house&&Object.keys(OV_FOOT[building.venueId]||{}).length,id+' auction building');
+      assert(link(sale.venueUrl)===house&&sale.venueUrl!==building.url&&sale.venueUrl!==sale.url,id+' auction address document');
+    }
     if (work.comparisonUrl !== undefined) link(work.comparisonUrl);
     const key = [sale.house,sale.city,sale.date,sale.lot].join('/');
     assert(!sales.has(key), id+' duplicate lot');
@@ -72,6 +77,13 @@ function validate(records, places=ON_VIEW_PLACES) {
     assert(show && [show.title,show.venue,show.city].every(nonempty), id+' exhibition record');
     assert(!('status' in show), id+' manual exhibition status');
     checkCity(show.city,places);
+    if(show.venueId!==undefined||show.venueUrl!==undefined){
+      assert(nonempty(show.venueUrl)&&[show.url,show.extraUrl].includes(show.venueUrl),id+' unknown venue document');
+      const building=OV_VENUES.find(v=>v.venueId===show.venueId);
+      assert(building&&building.city===show.city&&Object.keys(OV_FOOT[building.venueId]||{}).length,id+' exhibition building');
+      assert(show.permanent?building.name[1]===show.venue:OV_EVENTS.some(e=>e.venueId===show.venueId&&
+        e.from===show.from&&e.to===show.to&&e.workIds.includes(id)&&[show.url,show.extraUrl].includes(e.url)),id+' display address document');
+    }
     const organiser = link(show.url);
     assert(![...saleHosts.values()].includes(organiser),id+' use an institutional source for the display');
     assert(organiser !== house && !organiser.endsWith('.'+house), id+' independent organiser required');
