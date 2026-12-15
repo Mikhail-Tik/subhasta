@@ -166,3 +166,27 @@ test('archive actions retain the subject without scheduling a past session or as
     if(prior)api.ovDays.set('Saint Petersburg',prior);else api.ovDays.delete('Saint Petersburg');
   }
 });
+
+test('public stops keep venue evidence without guessing a host date or an entrance',()=>{
+  const {OV_EVENTS,ovPointInfo,ovPointPath,ovEventStatus,ovOnDay}=vm.runInContext(
+    '({OV_EVENTS,ovPointInfo,ovPointPath,ovEventStatus,ovOnDay})',site);
+  const other=ov.ovVenue('msk-bulgakov-flat');
+  for(const [i,lang] of ['ru','en'].entries()){
+    L10N.lang=lang;
+    for(const e of OV_EVENTS){
+      const venue=ov.ovVenue(e.venueId),live=ovEventStatus(e)!=='ended';
+      const info=ovPointInfo(venue,e);
+      assert.equal(ovPointPath(venue,e),ov.ovVenueLens(venue)+'/point/'+e.id,e.id);
+      assert.equal(info.entry,live&&e.entrance?e.entrance[i]:venue.outdoorStop?.[i]||'',e.id);
+      assert.equal(info.terms,live&&e.access?e.access[i]:'',e.id);
+      const sources=e.startUrls||{};
+      const days=new Set([...(e.datedAccess?.days||[]),...(new Set(Object.values(sources)).size>1?Object.keys(sources):[])]);
+      assert.deepEqual([...info.days],[...days].filter(day=>live&&ovOnDay(e,day)).sort(),e.id);
+      if(e.venueId!==other.venueId){
+        assert.equal(ovPointPath(other,e),ovPointPath(other));
+        assert.deepEqual(ovPointInfo(other,e),ovPointInfo(other));
+      }
+    }
+  }
+  L10N.lang='ru';
+});

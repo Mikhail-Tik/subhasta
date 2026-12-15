@@ -137,15 +137,53 @@ function ovFieldPlan(id,view=ovField){
 function ovPointPath(v,e){
   return ovVenueLens(v)+'/point'+(e?.venueId===v.venueId?'/'+e.id:'');
 }
-/** @param {HTMLElement} root @param {OnViewVenue} v @param {number} index @param {OnViewEvent} [e] */
-function ovPointPreview(root,v,index,e){
-  const t=ovText;
+/** Public stops contain no agreed day. Never borrow one from the sender,
+ * this device's calendar, the first session or the recipient's other plans.
+ * @param {OnViewVenue} v @param {OnViewEvent} [record] */
+function ovPointInfo(v,record){
+  const t=ovText,e=record?.venueId===v.venueId?record:undefined;
+  const active=e&&ovEventStatus(e)!=='ended'?e:undefined;
+  const programme=e?(active?t('В афише','Programme'):t('Архив','Archive'))+' · '+t(...e.title):'';
+  const entry=active?.entrance?t(...active.entrance):v.outdoorStop?t(...v.outdoorStop):'';
+  const terms=active?ovAccessText(active):'';
+  const sources=active?.startUrls||{};
+  const varies=new Set(Object.values(sources)).size>1;
+  const days=[...new Set([...(active?.datedAccess?.days||[]),...(varies?Object.keys(sources):[])])]
+    .filter(day=>active&&ovOnDay(active,day)).sort();
+  const note=days.length?t('Согласуйте время в чате. По ссылке выберите дату для сверки.','Agree on a time in chat. Open the link to check details by date.'):
+    t('Сверьте время в чате, а условия входа у площадки.','Check the time in the chat and admission with the venue.');
+  return {e,active,programme,entry,terms,days,note};
+}
+/** A date selection is local to this panel and does not edit an invitation.
+ * @param {HTMLElement} leg @param {OnViewVenue} v @param {OnViewEvent} [e] */
+function ovPointGuide(leg,v,e){
+  const t=ovText,{entry,terms,days,active}=ovPointInfo(v,e);
+  const check=t('Согласуйте день и время встречи в чате.','Agree on a date and time in chat.');
+  leg.innerHTML=`<div class="ol-point">
+    <div id="ol-point-info">${entry?`<strong>${esc(entry)}</strong>`:''}
+      ${terms?`<div>${esc(terms)}</div>`:''}
+      <div>${check}</div></div>
+    ${days.length?`<select aria-label="${t('Дополнительные сведения по датам','Additional details by date')}">
+      <option value="">${t('Сведения по датам','Details by date')}</option>
+      ${days.map(day=>`<option value="${day}">${ovDate(day)}</option>`).join('')}
+    </select><div role="status"></div>`:active&&(entry||terms)?ovProgrammeSource(active,t('Условия у организатора →','Organiser’s terms →')):''}
+  </div>`;
+  const select=$('select',leg);
+  if(active&&select instanceof HTMLSelectElement)select.onchange=()=>{
+    const day=select.value,info=ovDatedAccess(active,day);
+    $('[role=status]',leg).innerHTML=days.includes(day)?
+      (info?esc(t(...info))+' ':'')+ovSource(active.startUrls?.[day]||active.url,t('Источник · ','Source · ')+ovDate(day)+' →'):'';
+  };
+}
+/** @param {HTMLElement} root @param {OnViewVenue} v @param {number} index @param {OnViewEvent} [event] */
+function ovPointPreview(root,v,index,event){
+  const t=ovText,{e,programme,entry,terms,note}=ovPointInfo(v,event);
   const url=location.origin+location.pathname+'#'+ovPointPath(v,e);
   const title=t('Предлагаю встретиться здесь','Let’s meet here');
   const name=ovVenueName(v),address=ovCity(v.city)+' · '+t(...v.address);
-  const programme=e?(ovEventStatus(e)==='ended'?t('Архив','Archive'):t('В афише','Programme'))+' · '+t(...e.title):'';
-  const note=t('Сверьте время в чате, а условия входа у площадки.','Check the time in the chat and admission with the venue.');
-  const text=[title,name,address,programme,note].filter(Boolean).join('\n');
+  const detail=[programme,entry,terms,note].filter(Boolean);
+  const text=[title,name,address,...detail].join('\n');
+  const qr=/^https?:$/.test(location.protocol)&&ovQrImage(url,t('QR-код места встречи','Meeting point QR code'));
   const box=document.createElement('dialog');
   box.className='ow-change ol-preview';
   box.setAttribute('aria-labelledby','ol-preview-title');
@@ -153,12 +191,14 @@ function ovPointPreview(root,v,index,e){
     <div class="ow-diff" role="region" tabindex="0" aria-labelledby="ol-preview-title">
       <div class="ol-post"><h2>${title}</h2>
         <strong>${esc(name)}</strong><div>${esc(address)}</div>
-        ${programme?`<div>${esc(programme)}</div>`:''}
-        <div>${note}</div><div class="ol-url">${esc(url)}</div></div>
+        ${detail.map(line=>`<div>${esc(line)}</div>`).join('')}
+        <div class="ol-url">${esc(url)}</div></div>
+      ${qr?`<div id="ol-scan" class="ow-scan" hidden>${qr}<strong>${esc(name)}</strong><div>${esc(address)}</div></div>`:''}
     </div>
-    <p>${t('В ссылке только выбранное место и сведения из каталога. Маршрут и геопозиция останутся у вас.',
-      'Only public venue details are linked. Your itinerary and location stay private.')}</p>
+    <p>${t('В ссылке только данные каталога. Дата встречи, маршрут и геопозиция останутся у вас.',
+      'Only public details are linked. Your meeting date, itinerary and location stay private.')}</p>
     <div class="ow-actions"><button autofocus data-ol-cancel>${t('Закрыть','Close')}</button>
+      ${qr?`<button data-ol-qr aria-controls="ol-scan" aria-expanded="false" aria-label="${t('QR-код места встречи','Meeting point QR code')}">QR</button>`:''}
       <button data-ol-copy>${t('Копировать','Copy')}</button>
       ${typeof navigator.share==='function'?`<button data-ol-send>${t('Поделиться','Share')}</button>`:''}</div>
     <div role="status"></div>`;
@@ -166,6 +206,17 @@ function ovPointPreview(root,v,index,e){
   box.onclose=()=>box.remove();
   $('[data-ol-cancel]',box).onclick=()=>box.close();
   const status=$('[role=status]',box);
+  const toggle=$('[data-ol-qr]',box);
+  if(toggle)toggle.onclick=()=>{
+    const panel=$('#ol-scan',box);
+    panel.hidden=!panel.hidden;
+    $$('.ol-post,[data-ol-copy],[data-ol-send]',box).forEach(node=>{node.hidden=!panel.hidden;});
+    status.textContent='';
+    toggle.setAttribute('aria-expanded',String(!panel.hidden));
+    toggle.textContent=panel.hidden?'QR':t('Текст','Text');
+    toggle.setAttribute('aria-label',panel.hidden?t('QR-код места встречи','Meeting point QR code'):t('Текст сообщения','Message text'));
+    $('.ow-diff',box).scrollTop=0;
+  };
   $('[data-ol-copy]',box).onclick=async()=>{
     try{
       await navigator.clipboard.writeText(text+'\n'+url);
@@ -287,8 +338,8 @@ function ovFieldRecord(w,venueId){
     <small>${esc(ovChecked(w))}</small>
   </div>`;
 }
-/** @param {OnViewVenue} v @param {OnViewPlan} [plan] @param {string} [day] */
-function ovFieldNote(v,plan,day){
+/** @param {OnViewVenue} v @param {OnViewPlan} [plan] @param {string} [day] @param {boolean} [point] */
+function ovFieldNote(v,plan,day,point=false){
   const t=ovText;
   const all=OV_EVENTS.filter(e=>e.venueId===v.venueId);
   const order={current:0,scheduled:1,upcoming:2,ended:3};
@@ -316,8 +367,8 @@ function ovFieldNote(v,plan,day){
       <p>${esc(t(...match.collection.provenance))}</p>${match.show?esc(ovCity(match.show.city))+' · '+esc(ovHall(match.show))+' · ':''}${ovBadge(match)}</div>`:''}
     ${e?`<div><span class="ov-caption">${ovEventLabel(e)} · ${ovPeriod(e)}</span>
       <a href="#onview/events/${e.id}">${esc(t(...e.title))} →</a>
-      ${picked||visit?`<p>${picked?(ovField.eventId?t('Выбрано в афише','Calendar selection'):t('Выбрано для прогулки','Walk selection')):t('В день посещения','Visit day')}${visit?' · '+ovDate(visit)+' · '+(ovOnDay(e,visit)?t('В программе. Уточните время.','Listed. Check the time.'):t('Сеанс не подтверждён.','Session unconfirmed.')):''}</p>`:''}
-      ${ovProgrammeTerms(e,true,visit)}${ovDoor(e,visit)}
+      ${!point&&(picked||visit)?`<p>${picked?(ovField.eventId?t('Выбрано в афише','Calendar selection'):t('Выбрано для прогулки','Walk selection')):t('В день посещения','Visit day')}${visit?' · '+ovDate(visit)+' · '+(ovOnDay(e,visit)?t('В программе. Уточните время.','Listed. Check the time.'):t('Сеанс не подтверждён.','Session unconfirmed.')):''}</p>`:''}
+      ${point?'':ovProgrammeTerms(e,true,visit)+ovDoor(e,visit)}
       <p>${esc(t(...e.description[0]))}</p>
       ${e.category==='exhibition'&&ovEventStatus(e)!=='ended'?`<p>${ovOpeningCaveat()}</p>`:''}</div>`:''}
     ${visit&&options.some(x=>x!==e)?`<div><span class="ov-caption">${t('Ещё в день посещения','Also on the visit day')} · ${ovDate(visit)}</span>
@@ -554,7 +605,10 @@ function ovFieldView(el){
     leg.textContent=tip.textContent='';
     const meet=$('#ol-meet',el);
     meet.hidden=true;meet.onclick=null;
-    if(s.point)leg.textContent=t('Предложенное место встречи · уточните время и вход','Suggested meeting point · check time and admission');
+    if(s.point&&v){
+      ovPointGuide(leg,v,ovEventIndex.get(s.eventId||''));
+      slider.setAttribute('aria-describedby','ol-street ol-point-info');
+    }else slider.removeAttribute('aria-describedby');
     if(s.route&&v){
       const ids=s.route.stops,idx=ids.indexOf(v.venueId);
       // Preview is an explicit choice of this stop, never a nearby GPS suggestion.
@@ -661,14 +715,14 @@ function ovFieldView(el){
     panel.innerHTML=`<article data-venue-id="${bridge.venueId}" data-route-id="${bridge.routeId}" data-lens-id="${bridge.lensId}" data-lat="${bridge.lat}" data-lon="${bridge.lon}">
       <div class="ow-row"><span>${esc(ovCity(v.city))}</span><span>${bridge.lat.toFixed(5)}° · ${bridge.lon.toFixed(5)}°</span></div>
       <h2>${esc(ovVenueName(v))}</h2>${ovSource(v.url,t(...v.address)+' →')}
-      ${ovVisitWarning(v,visit||p.when.slice(0,10)||ovDays.get(v.city)||NOW,s.eventId?ovEventIndex.get(s.eventId):ovStopProgramme(p,v.venueId))}
+      ${s.point?'':ovVisitWarning(v,visit||p.when.slice(0,10)||ovDays.get(v.city)||NOW,s.eventId?ovEventIndex.get(s.eventId):ovStopProgramme(p,v.venueId))}
       ${ovWaitLine(bound,times)}
       ${arrival&&ovEntryRisk(arrival)?`<p class="ow-unconfirmed">${t('Пешком без остановок','Walking without stops')} · ${esc(ovArrivalClock(arrival,p.when.slice(0,10)))} · ${esc(ovArrivalLabel(arrival))}</p>`:''}
-      ${v.outdoorStop?`<p>${esc(t(...v.outdoorStop))}</p>`:''}
+      ${v.outdoorStop&&!s.point?`<p>${esc(t(...v.outdoorStop))}</p>`:''}
       <div class="ol-links">${s.point?'':`<a href="#onview/${s.guest?'join':'walk'}/${ovEncode(p)}" >${s.route?t('К прогулке','Back to walk'):t('Собрать прогулку','Plan a walk')} →</a>`}
         <button disabled>${t('На улицу 1:1 · Chrono · скоро','Street 1:1 · Chrono · soon')}</button>
         <button disabled>${t('Виртуальный зал · скоро','Virtual gallery · soon')}</button></div>
-      ${s.route||s.point?'':ovExtendWalk(v.venueId,s.eventId||s.workId)}${s.point&&!event?'':ovFieldNote(v,p,visit)}
+      ${s.route||s.point?'':ovExtendWalk(v.venueId,s.eventId||s.workId)}${s.point&&!event?'':ovFieldNote(v,p,visit,!!s.point)}
     </article>`;
   }
   function explainChoice(){

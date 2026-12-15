@@ -200,13 +200,21 @@ function ovPostcard(p){
   return canvas;
 }
 
-/** A separate scan view keeps the full quiet zone at phone widths.
- * @param {OnViewPlan} p @param {string} url */
-function ovScanView(p,url){
+/** One renderer for two distinct payloads. Preserve the four-module quiet zone.
+ * @param {string} url @param {string} label */
+function ovQrImage(url,label){
   const grid=ovQr(url);
   if(!grid)return;
   const extent=grid.length+8;
   const path=grid.map((row,i)=>row.map((dark,j)=>dark?'M'+(j+4)+' '+(i+4)+'h1v1h-1z':'').join('')).join('');
+  return `<svg width="${extent}" height="${extent}" viewBox="0 0 ${extent} ${extent}" shape-rendering="crispEdges"
+      role="img" aria-label="${esc(label)}">
+      <rect width="100%" height="100%" fill="white"/><path fill="#10191b" d="${path}"/></svg>`;
+}
+/** @param {OnViewPlan} p @param {string} url */
+function ovScanView(p,url){
+  const image=ovQrImage(url,ovText('QR-код гостевого приглашения','Guest invitation QR code'));
+  if(!image)return;
   const holder=document.createElement('div');
   holder.className='ow-scan';
   holder.id='ow-scan';
@@ -214,9 +222,7 @@ function ovScanView(p,url){
   holder.innerHTML=`<div class="ov-caption">ON VIEW · ${esc(ovCity(first.city))}</div>
     <h3>${esc(ovWalkTitle(p))}</h3>
     <small>${esc(ovTime(p))} · ${esc(t(...first.address))}</small>
-    <svg width="${extent}" height="${extent}" viewBox="0 0 ${extent} ${extent}" shape-rendering="crispEdges"
-      role="img" aria-label="${t('QR-код гостевого приглашения','Guest invitation QR code')}">
-      <rect width="100%" height="100%" fill="white"/><path fill="#10191b" d="${path}"/></svg>
+    ${image}
     <small>${t('Откройте приглашение камерой телефона. Подтвердите участие в чате.','Use your phone camera to open the invitation. Confirm in chat.')}</small>`;
   return holder;
 }

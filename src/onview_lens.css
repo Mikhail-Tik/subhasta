@@ -202,6 +202,21 @@
 .ol .ol-preview [role=status]:not(:empty){font:15px/1.4 var(--ui);padding-top:10px}
 .ol-post{overflow-wrap:anywhere;font:16px/1.4 var(--ui);padding:8px 0}
 .ol-post>div{margin-top:8px}
+#ol-scan svg{width:min(100%,330px,43svh);margin:6px auto}
+.ol .ol-preview .ow-actions button[hidden]{display:none}
+#ol-scan{font:16px/1.4 var(--ui)}
+@media(max-height:640px){
+ .ol .ol-preview:has(#ol-scan:not([hidden])){padding:6px 12px 12px}
+ #ol-scan{font:14px/1.3 var(--ui)}
+ #ol-scan svg{width:min(100%,38svh)}
+}
+#ol-point-info{display:grid;gap:6px}
+#ol-leg .ol-point{display:grid;gap:6px;width:100%;text-align:center;text-transform:none;font:15px/1.36 var(--ui);letter-spacing:normal;overflow-wrap:anywhere}
+.ol-point strong{color:#fff7e8}
+.ol-point a,.ol-point select{display:block;width:fit-content;max-width:100%;margin:auto;min-height:44px;font:16px/1.4 var(--ui)}
+.ol-point a{padding:10px 0;text-underline-offset:4px;color:var(--ov-brass)}
+.ol-point select{background:var(--ov-night);color:#fff7e8;border-color:#bd9e6b}
+.ol-point :is(select,a):focus-visible{outline:2px solid #fff7e8;outline-offset:2px}
 .ol-post .ol-url{color:var(--gilt);font:13px/1.45 var(--mono)}
 
 #ol-leg [data-ol-leg-open]{flex:1;min-width:0;min-height:44px;padding:5px 8px;color:#fff4de;background:#17242a;
