@@ -301,7 +301,10 @@ async function audit(){
     const invited=page.url();
     await click('.ol-enter');await click('[data-ol-next]');await click('[data-ol-lens=books]');
     assert.match(await get('#ol-leg').textContent(),/^2 \/ 3/);
-    assert.equal(await get('.ol-personal').count(),1);
+    assert.equal(await get('#ol-choice .ol-personal').count(),1);
+    assert.equal(await get('[data-ol-lens=books]').getAttribute('aria-describedby'),'ol-choice');
+    assert.match(page.url(),/lens\/moscow\/art\/msk-pushkin-gallery\/.+~art~.+\/guest$/);
+    assert(!page.url().includes('books'));
     await click('#ol-route a');await page.waitForURL(invited);
     await nav('plan/msk-scriabin~msk-scriabin-schubert','#ow-size');
     await get('#ow-when').fill('2027-01-12T18:30');
