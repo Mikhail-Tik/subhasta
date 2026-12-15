@@ -475,6 +475,13 @@ function validatePaths(paths=OV_PATHS,links=OV_LINK_PATHS){
   }
 }
 function validatePeople(people=OV_PEOPLE){
+  // The Pushkin register identifies the painting. Its supplementary catalogue
+  // or exhibition label can be the document that actually names its collector.
+  const collectors=new Map([
+    ['sergei-shchukin',['Сергей Щукин','Sergei Shchukin',/Серге[йя] Щукин/]],
+    ['ivan-morozov',['Иван Морозов','Ivan Morozov',/Ивана? Морозов/]],
+    ['mikhail-morozov',['Михаил Морозов','Mikhail Morozov',/Михаила? Морозов/]]
+  ]);
   const ids=new Set(),works=new Map(OV_COLLECTION.map(w=>[w.id,w]));
   const types=new Set(['artist','designer','performed-during-painting','composer','literary-author','depicted','critic','monument','interpretation','namesake','theatre','backstage-access','exhibition-context','production-context','donor','bequest','former-collection']);
   const bilingual=p=>Array.isArray(p)&&p.length===2&&p.every(nonempty);
@@ -495,7 +502,17 @@ function validatePeople(people=OV_PEOPLE){
             works.get(e.workId)?.collection.inventory==='Ж-2497'&&e.url===works.get(e.workId)?.collection.url),
           'unsupported studio performance');
       }
-      assert([w.collection.url,w.show?.extraUrl,w.show?.url].includes(l.url)&&nonempty(l.url),'connection source');
+      const collector=collectors.get(p.id);
+      if(collector){
+        const [ruName,enName,credit]=collector;
+        const c=w.collection;
+        const context=w.id==='ru-matisse-pink-studio';
+        const separate=link(c.url)==='collection.pushkinmuseum.art'&&w.id!=='ru-munch-white-night';
+        const expected=separate?c.extraUrl:c.url;
+        assert(p.name[0]===ruName&&p.name[1]===enName&&credit.test(c.provenance[0])&&
+          c.provenance[1].includes(enName)&&l.url===expected&&nonempty(l.url)&&
+          l.kind===(context?'exhibition-context':'former-collection'),'unsupported collector or document');
+      }else assert([w.collection.url,w.show?.extraUrl,w.show?.url].includes(l.url)&&nonempty(l.url),'connection source');
       if(l.contextWorkId!==undefined){
         assert(l.kind==='literary-author'&&l.workId!==l.contextWorkId&&
           p.links.some(ref=>ref.workId===l.contextWorkId&&ref.kind===l.kind&&!ref.contextWorkId&&
@@ -512,7 +529,7 @@ function validatePeople(people=OV_PEOPLE){
         assert(l.url===w.collection.url&&en===credits.get(p.id)&&/завещание/i.test(ru)&&
           en.includes(p.name[1].split(' ').at(-1)),'unsupported bequest');
       }
-      if(l.kind==='former-collection'){
+      if(l.kind==='former-collection'&&!collector){
         const received=['Жб-1633','Жб-1634'].includes(w.collection.inventory)?'1926':'1920';
         // The catalogue lacks the acquisition credit for Lady in Lilac.
         // Here the Russian Museum gives it in the individual exhibition label.
@@ -528,7 +545,13 @@ function validatePeople(people=OV_PEOPLE){
         assert(l.url===w.collection.url&&w.collection.provenance[1].includes(surname)&&
           /\b(gift|gave|given|donated)\b/i.test(w.collection.provenance[1]),'unsupported gift attribution');
       }
-      if(['artist','designer'].includes(l.kind))assert(p.name[0]===w.artistRu,'incorrect artist attribution');
+      if(['artist','designer'].includes(l.kind)){
+        // The Girl with a Fan entry gives both forms of Renoir’s name.
+        const renoir=l.kind==='artist'&&p.id==='auguste-renoir'&&p.name[0]==='Огюст Ренуар'&&
+          p.name[1]==='Auguste Renoir'&&w.artistRu==='Пьер Огюст Ренуар'&&w.artist==='Pierre-Auguste Renoir'&&
+          l.url===w.collection.url;
+        assert(p.name[0]===w.artistRu||renoir,'incorrect artist attribution');
+      }
       institutional(l.url);
     }
   }

@@ -1529,3 +1529,4 @@ test('Met floor records, dated prints and unlocated Tate holdings are distinct',
 });
 require('./test_onview_next');
 require('./test_onview_archive');
+require('./test_onview_collectors');
