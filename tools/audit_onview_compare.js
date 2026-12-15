@@ -1,0 +1,74 @@
+'use strict';
+const {chromium}=require('playwright');
+const {server}=require('./audit_onview');
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+
+async function compare(){
+  await new Promise(done=>server.listen(0,'127.0.0.1',done));
+  const browser=await chromium.launch({executablePath:process.env.CHROME,headless:true});
+  const errors=[],dir=process.env.OV_SHOTS;
+  if(dir)fs.mkdirSync(dir,{recursive:true});
+  try{
+    const page=await browser.newPage({reducedMotion:'reduce',colorScheme:'light'});
+    page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text());});
+    page.on('pageerror',e=>errors.push(e.message));
+    page.setDefaultTimeout(9000);
+    await page.addInitScript(()=>localStorage.setItem('subhasta.seen','true'));
+    const url='http://127.0.0.1:'+server.address().port+'/index.html#onview/';
+    const base='ru-repin-storm-volga-1873',other='ru-repin-storm-volga-reworked';
+    await page.goto(url+base);
+    await page.click('.oc-entry');
+    await page.waitForSelector('.oc-stage');
+    assert(page.url().endsWith('compare/'+base+'/'+other));
+    await page.reload();
+    await page.waitForSelector('.oc-stage');
+    await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+    let layouts=0;
+    for(const lang of ['en','ru']){
+      if(lang==='ru'){await page.click('#langBtn');await page.waitForSelector('html[lang=ru] .oc-stage');}
+      for(const theme of ['light','dark']){
+        if(await page.evaluate(()=>document.documentElement.dataset.theme||'light')!==theme)await page.click('#themeBtn');
+        for(const [width,height] of [[1920,1080],[1440,900],[834,1112],[390,844]]){
+          await page.setViewportSize({width,height});
+          for(const mode of [0,1]){
+            await page.click('[data-oc-mode="'+mode+'"]');
+            const check=await page.evaluate(async overlay=>{
+              window.scrollTo(0,0);
+              await document.fonts.ready;
+              const boxes=[...document.querySelectorAll('[data-oc-size]')].map(el=>el.querySelector('rect').getBoundingClientRect());
+              const [a,b]=boxes;
+              const issues=[];
+              if(document.documentElement.scrollWidth>innerWidth+1)issues.push('overflow');
+              if(Math.abs(a.bottom-b.bottom)>.1)issues.push('baseline');
+              const ratios=[a.width/55,b.width/102.4,a.height/38,b.height/55.3];
+              if(Math.max(...ratios)-Math.min(...ratios)>.001)issues.push('scale');
+              if(overlay?Math.abs((a.x+a.right)-(b.x+b.right))>.2:a.right>=b.left)issues.push('placement');
+              for(const el of document.querySelectorAll('.oc-stage text')){
+                const r=el.getBoundingClientRect(),s=document.querySelector('.oc-stage').getBoundingClientRect();
+                if(r.left<s.left||r.right>s.right||r.bottom>s.bottom||r.top<s.top)issues.push(el.innerHTML);
+              }
+              return issues;
+            },mode);
+            const key=[lang,theme,width,mode].join('-');
+            if(check.length)errors.push([key,check]);
+            if(dir)await page.screenshot({path:dir+'/'+key+'.jpg',quality:87,fullPage:true});
+            layouts++;
+          }
+        }
+        const faults=await page.evaluate(async()=>(await axe.run({include:['.oc']})).violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>[v.id,v.nodes[0].target]));
+        if(faults.length)errors.push(faults);
+      }
+    }
+    const next=(await page.locator('#oc-other').selectOption({index:1}))[0];
+    await page.waitForFunction(id=>document.querySelector('.oc-pair section:nth-child(2) h2 a')?.hash.endsWith('/'+id),next);
+    await page.goBack();
+    await page.waitForFunction(id=>document.querySelector('#oc-other')?.value===id,other);
+    assert.equal(await page.locator('.oc-pair a[href^="https://"]').count(),2);
+    await page.goto(url+'compare/'+base+'/'+base);
+    await page.waitForSelector('.ov-gallery');
+    assert.deepEqual(errors,[]);
+    console.log('PASS · '+layouts+' scale drawings, ratio, common baseline, selector, history, RU/EN, accessibility');
+  }finally{await browser.close();}
+}
+compare().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());

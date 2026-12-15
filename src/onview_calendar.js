@@ -71,6 +71,7 @@ function ovAddress(v,subject='',walk=true){
 }
 /** @param {string} [path] */
 function ovOpen(path=''){
+  ovOpenPair(path);
   if(ovFieldOpen(path))return;
   if(ovWalkOpen(path)){ovState.work=undefined;return;}
   const fromWork=!!ovState.work;
@@ -109,6 +110,7 @@ function ovOpen(path=''){
   }
 }
 function ovHash(){
+  if(ovPair)return 'onview/compare/'+ovPair.map(w=>w.id).join('/');
   if(ovField.active)return ovFieldHash();
   if(ovTrip.plan)return ovWalkHash();
   if(ovState.work)return 'onview/'+ovState.work.id;
@@ -385,6 +387,7 @@ function ovMuseumRecord(el,w){
       <div class="ov-object">${ovFrame(w)}${ovCredit(w,true)}</div>
       <div class="ov-mini">${ovMapShell(false,!sale)}<p>${sale?t('Архивные торги и музейный показ. Маршрут перевозки неизвестен.','Historic auction and museum display. Transport route unknown.'):t('Город собрания и документированные показы. Перед визитом уточните доступность зала.','Collection and confirmed displays. Check gallery access before visiting.')}</p></div>
     </div>
+    ${ovCompareLink(w)}
     <section class="ov-timeline"><h2 class="ov-caption">${t('История произведения','Object history')}</h2>
       <div class="ov-track">
         <button data-ov-event="source">${sale?ovDate(sale.date):city}<small>${sale?esc(ovCity(sale.city))+' · '+esc(t(...sale.label)):museum}</small></button>

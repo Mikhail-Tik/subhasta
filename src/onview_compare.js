@@ -1,0 +1,119 @@
+/* The scale drawing compares recorded dimensions. It does not reconstruct a
+   frame, supply a missing reproduction or infer that the works are versions. */
+/** @type {[OnViewMuseum,OnViewMuseum]|undefined} */
+let ovPair;
+const ovFlat=OV_COLLECTION.filter(w=>{
+  const d=ovDimensions(w.size);
+  return d&&d.panels===1&&!d.depth;
+});
+/** @param {OnViewMuseum} w */
+function ovCounterparts(w){
+  if(!ovFlat.includes(w))return [];
+  /** @param {OnViewMuseum} other */
+  function priority(other){
+    if(w.comparisonUrl===other.collection.url)return 0;
+    if(w.collection.url===other.comparisonUrl)return 1;
+    if(w.artist!==other.artist)return 4;
+    return w.title===other.title?2:3;
+  }
+  return ovFlat.filter(o=>w!==o&&priority(o)<4).sort((a,b)=>priority(a)-priority(b));
+}
+/** @param {OnViewMuseum} w */
+function ovCompareLink(w){
+  const second=ovCounterparts(w)[0];
+  if(!second)return '';
+  return `<a class="oc-entry" href="#onview/compare/${w.id}/${second.id}">${ovText('Сравнить в одном масштабе','Compare at the same scale')} →</a>`;
+}
+/** @param {string} path */
+function ovOpenPair(path){
+  ovPair=undefined;
+  const [layer,first,next,extra]=path.split('/');
+  if(layer!=='compare'||extra!==undefined)return;
+  const w=ovWorks.get(first),other=ovWorks.get(next);
+  if(w?.collection&&other?.collection&&ovCounterparts(w).includes(other))ovPair=[w,other];
+}
+/** @param {OnViewMuseum[]} works @param {boolean} overlap */
+function ovSilhouettes(works,overlap){
+  const t=ovText;
+  const dims=works.map(w=>/** @type {NonNullable<ReturnType<typeof ovDimensions>>} */(ovDimensions(w.size)));
+  const widest=Math.max(...dims.map(d=>d.width)),tallest=Math.max(...dims.map(d=>d.height));
+  const k=Math.min((overlap?550:278)/widest,242/tallest);
+  const scale=[200,100,50,20,10,5,2,1,.5].find(n=>n*k<=110)||.1;
+  const title=t('Контуры произведений в общем масштабе','Outlines drawn to the same scale');
+  return `<svg class="oc-stage" viewBox="0 0 660 358" role="img" aria-label="${title}">
+    <defs>
+      <pattern id="oc-weave" width="4" height="4" patternUnits="userSpaceOnUse">
+        <path d="M0 2H4M2 0V4" fill="none" stroke="#403c36" opacity=".13" stroke-width=".7"/>
+      </pattern>
+      <pattern id="oc-grid" width="33" height="33" patternUnits="userSpaceOnUse">
+        <path d="M0 33V0H33" fill="none" stroke="#cadae0" opacity=".12"/>
+      </pattern>
+    </defs>
+    <rect width="660" height="358" fill="url(#oc-grid)"/>
+    <path d="M18 285H642" stroke="#c7bc9a" stroke-opacity=".55" fill="none"/>
+    ${dims.map(({width,height},i)=>{
+      const w=width*k,h=height*k;
+      const x=(overlap?330:i?490:170)-w/2,y=285-h;
+      const colour=i?'#a6ded2':'#f4d59a';
+      return `<g data-oc-size="${i}">
+        <text x="${i?490:170}" y="27" text-anchor="middle" fill="${colour}">0${i+1}${ovYear(works[i]).length<15?' · '+esc(ovYear(works[i])):''}</text>
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${overlap?colour:'#e8dec9'}" fill-opacity="${overlap?0.12:1}"
+          stroke="${colour}" stroke-width="${overlap?2:1.5}" stroke-dasharray="${overlap&&i?'6 4':'none'}"/>
+        ${overlap?'':`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#oc-weave)"/>`}
+      </g>`;
+    }).join('')}
+    <path d="M20 319v8h${scale*k}v-8" stroke="#f4d59a" stroke-width="2" fill="none"/>
+    <text x="${30+scale*k}" y="332" fill="#f4d59a">${scale} ${t('см','cm')}</text>
+    <text x="634" y="332" text-anchor="end" fill="#e8dec9">${t('Высота × ширина','Height × width')}</text>
+  </svg>`;
+}
+/** @param {HTMLElement} el @param {[OnViewMuseum,OnViewMuseum]} pair */
+function ovCompareView(el,pair){
+  const t=ovText,[a,b]=pair;
+  const alternatives=ovCounterparts(a);
+  const ds=pair.map(w=>/** @type {NonNullable<ReturnType<typeof ovDimensions>>} */(ovDimensions(w.size)));
+  /** @param {'width'|'height'} key */
+  function difference(key){
+    const d=Math.abs(ds[0][key]-ds[1][key]);
+    return d.toLocaleString(t('ru-RU','en-GB'),{maximumFractionDigits:3})+t(' см',' cm');
+  }
+  el.innerHTML=`<article class="oc">
+    <nav class="ov-rail"><a href="#onview/${a.id}">← ${t('К первой работе','First work')}</a><a href="#onview">ON VIEW</a></nav>
+    <h1>${t('В одном масштабе','At the same scale')}</h1>
+    <div class="oc-choose"><div class="ov-modes"><button data-oc-mode="0" aria-pressed="true">${t('Рядом','Side by side')}</button>
+      <button data-oc-mode="1" aria-pressed="false">${t('Наложить контуры','Overlay outlines')}</button></div>
+      ${alternatives.length>1?`<label>${t('Вторая работа','Second work')}<select id="oc-other">${alternatives.map(o=>`<option value="${o.id}"${o===b?' selected':''}>${esc([ovYear(o),o.collection.inventory||ovSize(o),ovTitle(o),ovArtist(o)].join(' · '))}</option>`).join('')}</select></label>`:''}
+    </div>
+    <div class="oc-figure">${ovSilhouettes(pair,false)}</div>
+    <p class="oc-delta" role="status"></p>
+    <div class="oc-pair">${pair.map((w,i)=>`<section>
+      <div class="ov-caption">0${i+1} · ${esc(ovArtist(w))}</div>
+      <h2><a href="#onview/${w.id}">${esc(ovTitle(w))} →</a></h2>
+      <p>${esc(ovYear(w))} · ${esc(t(...w.medium))}</p>
+      <strong>${esc(ovSize(w))}</strong>
+      <p>${esc(ovVenueName(ovVenue(w.collection.venueId)))}${w.collection.inventory?' · '+esc(w.collection.inventory):''}</p>
+      <div>${ovSource(w.collection.url,t('Музейная запись','Museum record'))} · ${ovChecked(w)}</div>
+      <p>${esc(t(...w.note))}</p>
+    </section>`).join('')}</div>
+    <p>${t('Схема построена по размерам из каталога. Сходство названий или контуров не доказывает, что перед нами одно произведение. Сверьте даты, материалы и номера двух музейных записей.',
+      'The outlines use catalogue dimensions. Similar titles or outlines cannot establish identity. Compare dates, materials and accession numbers in both records.')}</p>
+    <a class="oc-entry" href="#school/onview-russia">${t('The School · Отличить этюд от картины','The School · Tell a study from a painting')} →</a>
+  </article>`;
+  /** @param {boolean} overlay */
+  function describe(overlay){
+    const legend=overlay?t('01 — сплошной контур, 02 — пунктир. ','01 is solid, 02 is dashed. '):'';
+    $('.oc-delta',el).textContent=legend+t('Разница по высоте ','Height difference ')+difference('height')+t(' · по ширине ',' · width difference ')+difference('width');
+  }
+  describe(false);
+  $$('[data-oc-mode]',el).forEach(button=>button.onclick=()=>{
+    const overlay=button.dataset.ocMode==='1';
+    $$('[data-oc-mode]',el).forEach(b=>b.setAttribute('aria-pressed',String(button===b)));
+    $('.oc-figure',el).innerHTML=ovSilhouettes(pair,overlay);
+    describe(overlay);
+  });
+  const select=$('#oc-other',el);
+  if(select instanceof HTMLSelectElement)select.onchange=()=>{
+    location.hash='onview/compare/'+a.id+'/'+select.value;
+  };
+}
+

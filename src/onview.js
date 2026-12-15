@@ -418,7 +418,8 @@ function renderOnView(){
   ovRefreshDays();
   ovScene?.destroy();ovScene=undefined;
   const el=$('#v-onview');
-  if(ovField.active)ovFieldView(el);
+  if(ovPair)ovCompareView(el,ovPair);
+  else if(ovField.active)ovFieldView(el);
   else if(ovTrip.plan)ovWalkView(el,ovTrip.plan);
   else if(ovState.work?.collection)ovMuseumRecord(el,ovState.work);
   else if(ovState.work)ovRecord(el,ovState.work);
