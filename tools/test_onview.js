@@ -1526,3 +1526,4 @@ test('Met floor records, dated prints and unlocated Tate holdings are distinct',
   assert(!tate.image);
   assert(events.find(e=>e.id==='met-1974-venetian').workIds.includes('met-437826'));
 });
+require('./test_onview_next');

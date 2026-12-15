@@ -96,7 +96,7 @@ function ovEventLabel(event){
   if(ovProvisional(event))return `<span class="ov-badge upcoming">${ovText('Предварительный список','Provisional checklist')}</span>`;
   const status=ovEventStatus(event);
   const closed=status==='scheduled'&&ovDayOff(event,ovDays.get(ovOrigin(event))||NOW);
-  const label=closed?ovText('Нет обычного входа','No general admission'):status==='scheduled'?ovText('По расписанию','Selected dates'):status==='current'?ovText('Идёт сейчас','On now'):status==='upcoming'?ovText('Впереди','Coming up'):ovText('Архив','Archive');
+  const label=closed?ovText('Нет обычного входа','No general admission'):status==='scheduled'?ovText('По расписанию','Selected dates'):status==='current'&&event.starts?ovText('По расписанию','Scheduled sessions'):status==='current'?ovText('Идёт сейчас','On now'):status==='upcoming'?ovText('Впереди','Coming up'):ovText('Архив','Archive');
   return `<span class="ov-badge ${status}">${label}</span>`;
 }
 /** @param {OnViewVenue} v */
@@ -280,7 +280,7 @@ function ovBuildings(city,records,selected,apply){
     if(next)focusEl(next);
   });
 }
-/** @type {{city:string,category:string,venue:string,direct?:boolean,live?:boolean,day:string,query:string,event?:OnViewEvent}} */
+/** @type {{city:string,category:string,venue:string,direct?:boolean,live?:boolean,next?:boolean,day:string,query:string,event?:OnViewEvent}} */
 const ovDiary={city:'',category:'all',venue:'',day:'',query:''};
 /** @param {OnViewEvent} event */
 function ovConnections(event){
@@ -377,6 +377,117 @@ function ovBindDayPlan(panel){
   };
 }
 
+// This panel uses published instants. Exhibition periods and ordinary opening
+// hours stay in the calendar and never stand in for a performance time.
+/** @typedef {{event:OnViewEvent,day:string,at:string,
+ * state:'next'|'running'|'started'|'ended'|'overnight'|'uncertain'}} OvClockSlot */
+/** @param {string} city @param {string} date @param {OnViewEvent[]} events @param {number} [now] */
+function ovClockSlots(city,date,events,now=Date.now()){
+  const local=ovWalkClock(city,now)(0),day=date||local.day;
+  const midnight=Date.parse(day+'T00:00Z');
+  if(!Number.isFinite(midnight))return {local,day,rows:[],dateOnly:0};
+  const previous=new Date(midnight-86400000).toISOString().slice(0,10);
+  /** @type {OvClockSlot[]} */
+  const rows=[];
+  let dateOnly=0;
+  for(const event of events){
+    if(ovOrigin(event)!==city)continue;
+    if(!event.starts){
+      if(ovOnDay(event,day))dateOnly++;
+      continue;
+    }
+    for(const startDay of [day,previous]){
+      const times=event.starts[startDay];
+      if(!times||!ovOnDay(event,startDay))continue;
+      for(const at of times){
+        const end=event.finishes?.[startDay]?.[at];
+        const carry=startDay!==day;
+        if(carry&&(!end||end.day!==day||end.at==='00:00'))continue;
+        const a=ovInstants(city,startDay+'T'+at);
+        const b=end?ovInstants(city,(end.day||startDay)+'T'+end.at):[];
+        // A skipped or repeated hour cannot prove a unique order.
+        const state=a.length!==1||end&&(b.length!==1||b[0]<=a[0])?'uncertain':
+          now<a[0]?carry?'overnight':'next':!end?'started':now<b[0]?'running':'ended';
+        rows.push({event,day:startDay,at,state});
+      }
+    }
+  }
+  const order={next:0,running:1,overnight:2,started:3,ended:4,uncertain:5};
+  rows.sort((a,b)=>order[a.state]-order[b.state]||
+    ((a.day+a.at).localeCompare(b.day+b.at))*(a.state==='next'?1:-1));
+  return {local,day,rows,dateOnly};
+}
+/** @param {OvClockSlot} row @param {string} day */
+function ovClockRow(row,day){
+  const {event:e,day:startDay,at,state}=row,t=ovText;
+  const labels={next:t('Предстоит','Upcoming'),running:t('Идёт по расписанию','Underway per listing'),
+    started:t('Начало прошло. Время окончания неизвестно.','Start time passed. End time unknown.'),
+    ended:t('Завершён по расписанию','Scheduled end has passed'),overnight:t('Начало накануне','Starts the previous day'),
+    uncertain:t('Уточните местное время','Check the local time')};
+  const end=e.finishes?.[startDay]?.[at],url=e.startUrls?.[startDay]||e.url;
+  const when=(day!==startDay?ovDate(startDay,true)+' · ':'')+ovSlotText(e,startDay,at);
+  const key=e.id+'~'+startDay+'~'+at;
+  return `<li data-ov-clock="${key}" data-state="${state}">
+    <div><time datetime="${startDay}T${at}">${esc(when)}</time><small>${labels[state]}</small></div>
+    <div>${esc(t(...e.title))}<small>${esc(ovVenueName(ovVenue(e.venueId)))}</small></div>
+    <div>${ovSource(url,t('Афиша →','Listing →'))}
+      ${end&&end.url!==url?ovSource(end.url,t('Окончание →','Finish →')):''}</div>
+    ${state==='next'?`<button type="button" data-ov-next="${key}" aria-label="${esc(t('Выбрать сеанс','Choose session')+' · '+t(...e.title)+' · '+at)}">${t('Выбрать','Choose')} →</button>`:''}
+  </li>`;
+}
+/** @param {HTMLElement} el @param {(e:OnViewEvent)=>boolean} matches
+ * @param {(row:OvClockSlot)=>void} choose */
+function ovBindNext(el,matches,choose){
+  const panel=/** @type {HTMLDetailsElement} */($('#ov-next',el));
+  const body=$('.ov-next-list',panel),head=$('summary',panel),t=ovText;
+  let last='',timer=0;
+  function update(){
+    clearTimeout(timer);
+    document.removeEventListener('visibilitychange',update);
+    const {city,day,venue,live}=ovDiary;
+    panel.hidden=!city||!!live||!!day&&!Number.isFinite(Date.parse(day+'T00:00Z'));
+    if(!panel.isConnected||panel.hidden||!panel.open)return;
+    document.addEventListener('visibilitychange',update);
+    timer=window.setTimeout(update,60100-Date.now()%60000);
+    const candidates=OV_EVENTS.filter(e=>ovOrigin(e)===city&&(!venue||e.venueId===venue)&&matches(e));
+    const result=ovClockSlots(city,day,candidates);
+    const date=result.day,local=result.local;
+    $('.ov-next-now',panel).textContent=ovCity(city)+' · '+ovDate(local.day)+' · '+local.time;
+    const count=result.rows.filter(r=>r.state==='next').length;
+    const title=(date===local.day?t('Сегодня','Today'):ovDate(date))+' · '+
+      t('Всего ','Total ')+result.rows.length+' · '+t('Впереди ','Upcoming ')+count;
+    const html=`<div class="ov-next-total">${title}</div>
+      <div class="ov-next-note">${t('Время местное. Наличие билетов и вход уточните у организатора.','Local times. Check tickets and entry with the organiser.')}</div>
+      ${result.rows.length?`<ol>${result.rows.map(r=>ovClockRow(r,date)).join('')}</ol>`:
+        `<div>${t('В этой выборке нет сеансов с точным временем.','No timed sessions in these results.')}</div>`}
+      ${result.dateOnly?`<div class="ov-next-note">${t('События без времени начала','Listings without a start time')} · ${result.dateOnly}</div>`:''}`;
+    if(last===html)return;
+    last=html;
+    const active=document.activeElement;
+    const old=active?.closest('[data-ov-clock]');
+    const key=old?.getAttribute('data-ov-clock');
+    const href=active?.getAttribute('href');
+    body.innerHTML=html;
+    if(old&&key){
+      const row=$('[data-ov-clock="'+key+'"]',body);
+      const target=row&&(href?$$('a',row).find(a=>a.getAttribute('href')===href):$('button',row));
+      focusEl(target||head);
+    }
+    $$('[data-ov-next]',body).forEach(b=>b.onclick=()=>{
+      const row=result.rows.find(r=>r.event.id+'~'+r.day+'~'+r.at===b.dataset.ovNext);
+      // A tab can be suspended across the start or midnight. Recheck before
+      // handing off. Never substitute another session or book a meeting.
+      if(!row||ovClockSlots(city,day,[row.event]).rows.find(r=>r.day===row.day&&r.at===row.at)?.state!=='next'){
+        update();return;
+      }
+      choose(row);
+    });
+  }
+  panel.open=!!ovDiary.next;
+  panel.ontoggle=()=>{if(panel.isConnected){ovDiary.next=panel.open;update();}};
+  return update;
+}
+
 /** @type {WeakMap<OnViewEvent,string>} */
 const ovProgramTerms=new WeakMap();
 /** @param {HTMLElement} el */
@@ -391,7 +502,9 @@ function ovCalendar(el){
       <label>${t('Дата в городе','Local date')}<input type="date" value="${diary.day}" id="ov-event-day"></label>
       <button data-ov-reset>${t('Сбросить','Reset')}</button>
     </div>
-    ${ovAtlas(true)}<div class="ov-pills ov-categories"><button data-ov-live>${t('Идёт сейчас','On now')}</button>${Object.entries(ovCategories).map(([id,title])=>`<button data-ov-category="${id}">${t(...title)}</button>`).join('')}</div>
+    <details id="ov-next" hidden><summary>${t('Ближайшие сеансы','Upcoming sessions')}<span class="ov-next-now"></span></summary>
+      <div class="ov-next-list"></div></details>
+    ${ovAtlas(true)}<div class="ov-pills ov-categories"><button data-ov-live>${t('Сегодня','Today')}</button>${Object.entries(ovCategories).map(([id,title])=>`<button data-ov-category="${id}">${t(...title)}</button>`).join('')}</div>
     <section id="ov-buildings" hidden></section>
     <p class="ov-schedule-note">${t('Даты обозначают период программы. Перед встречей проверьте конкретный сеанс, выходные и условия входа у организатора.','Dates cover the programme period. Check individual sessions, closing days and admission with the organiser.')}</p>
     <div class="ov-agenda-head"><h2>${t('Календарь','Calendar')}</h2><span id="ov-count" role="status"></span></div>
@@ -454,14 +567,27 @@ function ovCalendar(el){
     ovLensShortcut(panel,e.id);
     ovBindDayPlan(panel);
   }
+  let q='';
+  /** @param {OnViewEvent} e */
+  const matchesText=e=>(!q||terms(e).includes(q))&&(diary.category==='all'||e.category===diary.category);
+  const updateClock=ovBindNext(el,matchesText,row=>{
+    const previous=ovDayDraft;
+    day.value=diary.day=row.day;diary.event=row.event;diary.direct=true;
+    ovDayDraft={event:row.event,day:row.day,slot:row.at,
+      time:previous?.event===row.event&&previous.day===row.day?previous.time:''};
+    refresh();
+    const form=$('#ov-day-plan',el);
+    if(form){focusEl(form);scrollToEl(form);}
+  });
   function refresh(){
     ovRefreshDays();
     select.value=diary.city;
     $$('[data-ov-category]',el).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ovCategory===diary.category)));
     $$('[data-ov-focus]',el).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ovFocus===diary.city)));
     $('[data-ov-live]',el).setAttribute('aria-pressed',String(!!diary.live));
-    const q=norm(diary.query);
-    const matches=OV_EVENTS.filter(e=>(!q||terms(e).includes(q))&&(!diary.day||ovOnDay(e,diary.day))&&(!diary.live||ovEventStatus(e)==='current')&&(diary.category==='all'||e.category===diary.category));
+    q=norm(diary.query);
+    updateClock();
+    const matches=OV_EVENTS.filter(e=>matchesText(e)&&(!diary.day||ovOnDay(e,diary.day))&&(!diary.live||ovEventStatus(e)==='current'));
     ovScene?.filter(matches);
     const local=matches.filter(e=>!diary.city||ovOrigin(e)===diary.city);
     ovBuildings(diary.city,local,diary.venue,id=>{diary.venue=id;refresh();});
