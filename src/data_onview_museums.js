@@ -2,7 +2,8 @@
 // or a display. Institution-only works produce city counts but no street pin.
 /** @type {Record<string,OnViewInstitution>} */
 const OV_COLLECTION_OWNERS={
-  tretyakov:{catalogueHost:'my.tretyakov.ru',name:['Государственная Третьяковская галерея','State Tretyakov Gallery'],city:'Moscow',url:'https://www.tretyakovgallery.ru/'}
+  rusmuseum:{catalogueHost:'rusmuseumvrm.ru',routeId:'ink',name:['Государственный Русский музей','State Russian Museum'],city:'Saint Petersburg',url:'https://rusmuseum.ru/'},
+  tretyakov:{routeId:'three-doors',catalogueHost:'my.tretyakov.ru',name:['Государственная Третьяковская галерея','State Tretyakov Gallery'],city:'Moscow',url:'https://www.tretyakovgallery.ru/'}
 };
 // ON VIEW · Catalogue evidence and city programmes. A holding never implies public access.
 
@@ -10974,8 +10975,8 @@ const OV_COLLECTION=[
       "extraUrl": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-1979/index.php"
     },
     "note": [
-      "У двух работ Рериха совпадают название, год и размеры. Только карточка Ж-1979 прямо называет эскиз первого действия «Весны священной» Стравинского для Русского сезона 1913 года.",
-      "Two works by Roerich share a title, date and dimensions. Of the two entries, only Ж-1979 explicitly identifies a design for Act I of Stravinsky’s The Rite of Spring for the 1913 Russian season."
+      "В заголовке этикетки Ж-1979 указано «Действие 1-е». В заголовке Ж-1982 этой строки нет. Обе этикетки связывают эскизы с постановкой «Весны священной» в Париже в 1913 году.",
+      "The label title for Ж-1979 specifies Act I. The title for Ж-1982 omits it. Both labels connect the designs to the 1913 Paris production of The Rite of Spring."
     ],
     "checked": "2026-12-15",
     "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n._k._poceluy_zemle._1912._zh-1982/index.php"
@@ -30781,6 +30782,662 @@ const OV_COLLECTION=[
       "A bottle and paint tubes sit to the right of the white jug. Behind the flowers on the left Goncharova included part of her own painting of peasant life."
     ],
     "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-benois-feast-plague",
+    "artist": "Alexandre Benois",
+    "artistRu": "Александр Бенуа",
+    "title": "Set Design for A Feast in Time of Plague",
+    "titleRu": "Эскиз декорации к «Пиру во время чумы»",
+    "year": "1914",
+    "medium": [
+      "Бумага, пастель",
+      "pastel on paper"
+    ],
+    "size": "43 × 69 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-2103",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-2103/index.php",
+      "provenance": [
+        "В 1916 году пастель поступила от Н. Е. Добычиной в Петрограде.",
+        "Received from N. E. Dobychina in Petrograd in 1916."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Вспомните, что действие пушкинской пьесы разворачивается на улице. Как Бенуа превращает город в декорацию? Сверьте материал с «Арлекинадой», где вместо пастели художник использовал темперу.",
+      "Pushkin sets his play in the street. How does Benois turn a city into a stage? Compare the pastel with Harlequinade, where he used tempera."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-2133/index.php"
+  },
+  {
+    "id": "ru-kustodiev-masquerade-children",
+    "artist": "Boris Kustodiev",
+    "artistRu": "Борис Кустодиев",
+    "title": "Children in Fancy Dress",
+    "titleRu": "Дети в маскарадных костюмах",
+    "year": "1909",
+    "medium": [
+      "Бумага, пастель",
+      "pastel on paper"
+    ],
+    "size": "115 × 97 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-1890",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kustodiev_b._m._deti_v_maskaradnih_kostyumah._1909._zh-1890/index.php",
+      "provenance": [
+        "В 1941 году работу купили у вдовы художника Ю. Е. Кустодиевой в Ленинграде через ЛГЗК.",
+        "Purchased in 1941 from the artist’s widow, Yulia Kustodieva, through the purchasing commission (ЛГЗК)."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Костюмы для Ирины и Кирилла сшила их мать. Как дети разыгрывают роли перед художником? Размер дан в свету, по видимой части пастели.",
+      "Their mother sewed the costumes for Irina and Kirill. How do the children act out their parts for the artist? The dimensions refer to the visible area of the pastel."
+    ],
+    "checked": "2026-12-15",
+    "sizeScope": "sight",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kustodiev_b._m._portret_i._ya._bilibina._1914._zh-5667/index.php"
+  },
+  {
+    "id": "ru-kustodiev-roerich",
+    "artist": "Boris Kustodiev",
+    "artistRu": "Борис Кустодиев",
+    "title": "Portrait of Nicholas Roerich",
+    "titleRu": "Портрет Н. К. Рериха",
+    "year": "1913",
+    "medium": [
+      "Картон, пастель",
+      "pastel on cardboard"
+    ],
+    "size": "60 × 52.5 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-1861",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kustodiev_b._m._portret_n._k._reriha._1913._zh-1861/index.php",
+      "provenance": [
+        "В 1920 году портрет приобрели у Кустодиева в Петрограде.",
+        "Purchased from Kustodiev in Petrograd in 1920."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В этой пастели Рерих позирует Кустодиеву. В «Поцелуе Земле» он сам работает как художник театра. Музей указывает размер видимой части пастели.",
+      "Here Roerich sits for Kustodiev. In Kiss to the Earth he is the stage designer. The museum gives the dimensions of the visible area of the pastel."
+    ],
+    "checked": "2026-12-15",
+    "sizeScope": "sight",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n._k._poceluy_zemle._1912._zh-1979/index.php"
+  },
+  {
+    "id": "ru-kustodiev-bilibin",
+    "artist": "Boris Kustodiev",
+    "artistRu": "Борис Кустодиев",
+    "title": "Portrait of Ivan Bilibin",
+    "titleRu": "Портрет И. Я. Билибина",
+    "year": "1914",
+    "medium": [
+      "Картон, пастель",
+      "pastel on cardboard"
+    ],
+    "size": "67 × 43 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-5667",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kustodiev_b._m._portret_i._ya._bilibina._1914._zh-5667/index.php",
+      "provenance": [
+        "В 1920 году портрет приобрели у Кустодиева в Петрограде.",
+        "Purchased from Kustodiev in Petrograd in 1920."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Портреты Билибина и Рериха служили этюдами для группового портрета художников «Мира искусства». Сравните посадку головы. В обоих случаях измерена видимая часть пастели.",
+      "The portraits of Bilibin and Roerich were studies for a group portrait of the World of Art artists. Compare how the sitters hold their heads. Both measurements are sight sizes."
+    ],
+    "checked": "2026-12-15",
+    "sizeScope": "sight",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kustodiev_b._m._portret_n._k._reriha._1913._zh-1861/index.php"
+  },
+  {
+    "id": "ru-altman-rsfsr",
+    "artist": "Nathan Altman",
+    "artistRu": "Натан Альтман",
+    "title": "Non-Objective Composition, RSFSR",
+    "titleRu": "Беспредметная композиция РСФСР",
+    "year": "1919–1920",
+    "medium": [
+      "Холст, масло, эмаль",
+      "oil and enamel on canvas"
+    ],
+    "size": "59 × 48 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "ЖБ-1318",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/altman_n.i._bespredmetnaya_kompoziciya_rsfsr._1919-1920._zhb-1318/index.php",
+      "provenance": [
+        "В 1929 году картина поступила из Государственной Третьяковской галереи.",
+        "Transferred from the State Tretyakov Gallery in 1929."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Dreams of Universal Flowering",
+      "titleRu": "Мечты о мировом расцвете",
+      "url": "https://rusmuseum.ru/exhibitions/archive/the-dream-of-world-prosperity/",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/mechty/items/altman_n.i._bespredmetnaya_kompoziciya_rsfsr._1919-1920._zhb-1318/index.php",
+      "from": "2017-09-14",
+      "to": "2017-11-20"
+    },
+    "note": [
+      "Этикетка третьего зала знакомит и с работой Альтмана в театре. Найдите в биографии художника название петроградского клуба, в котором ставили пьесу Метерлинка.",
+      "The room three label also traces Altman’s stage work. Find the name of the Petrograd club where a play by Maeterlinck was staged."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-dreams-2017": "https://rusmuseumvrm.ru/data/vtours/mechty/items/altman_n.i._bespredmetnaya_kompoziciya_rsfsr._1919-1920._zhb-1318/index.php"
+    }
+  },
+  {
+    "id": "ru-malevich-self-portrait-paper",
+    "artist": "Kazimir Malevich",
+    "artistRu": "Казимир Малевич",
+    "title": "Self-Portrait",
+    "titleRu": "Автопортрет",
+    "year": "1910–1911",
+    "medium": [
+      "Бумага, гуашь, акварель, тушь",
+      "gouache, watercolour and ink on paper"
+    ],
+    "size": "46.2 × 41.3 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Рс-56720",
+      "url": "https://rusmuseumvrm.ru/data/collections/drawings/malevich_k.s._avtoportret._19101911._rs-56720/index.php",
+      "provenance": [
+        "В 1926 году лист поступил из Музея художественной культуры через Государственный институт художественной культуры в Ленинграде.",
+        "Transferred in 1926 from the Museum of Artistic Culture through the State Institute of Artistic Culture in Leningrad."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Музей связывает образ чёрного квадрата со сценографией оперы «Победа над Солнцем» 1913 года. Этот автопортрет появился раньше. Сравните его с поздним «Художником».",
+      "The museum traces the black square motif to the stage design for the 1913 opera Victory over the Sun. This self-portrait came earlier. Compare it with the later Artist."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zhb_1516/index.php"
+  },
+  {
+    "id": "ru-dobuzhinsky-self-portrait",
+    "artist": "Mstislav Dobuzhinsky",
+    "artistRu": "Мстислав Добужинский",
+    "title": "Self-Portrait",
+    "titleRu": "Автопортрет",
+    "year": "1901",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "55 × 42 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-1730",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/dobuzhinskiy_m._v._avtoportret._1901._zh-1730/index.php",
+      "provenance": [
+        "В 1931 году автопортрет поступил из архива Мстислава Добужинского в Ленинграде.",
+        "From Mstislav Dobuzhinsky’s archive in Leningrad in 1931."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В 1901 году Добужинский пишет себя маслом. Сопоставьте лицо с городом в его «Петербурге». Какими средствами в каждой работе художник направляет взгляд?",
+      "In 1901 Dobuzhinsky portrayed himself in oils. Compare his face with the city in his Petersburg. How does he guide the eye in each work?"
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/dobuzhinskiy_m._v._peterburg._1914._zh-2139/index.php"
+  },
+  {
+    "id": "ru-borovikovsky-arbeneva",
+    "artist": "Vladimir Borovikovsky",
+    "artistRu": "Владимир Боровиковский",
+    "title": "Portrait of Marfa Arbeneva",
+    "titleRu": "Портрет М. И. Арбеневой",
+    "year": "1798",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "78.4 × 58.2 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-5012",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/borovikovskiy_v._l._portret_m._i._arbenevoy._1798._zh-5012/index.php",
+      "provenance": [
+        "В 1911 году портрет поступил от М. С. и Е. Р. Крупиных в Санкт-Петербурге.",
+        "Received from M. S. and E. R. Krupin in Saint Petersburg in 1911."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Марфа Арбенева приходилась тёткой поэту Ивану Козлову. Кто ещё из поэтов бывал в её доме? Найдите имя Державина в музейной справке.",
+      "Marfa Arbeneva was the aunt of the poet Ivan Kozlov. Which other poets visited her house? Look for Derzhavin in the museum biography."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-somov-in-the-woods",
+    "artist": "Konstantin Somov",
+    "artistRu": "Константин Сомов",
+    "title": "In the Woods",
+    "titleRu": "В лесу",
+    "year": "1914",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "113 × 142 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-5516",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/somov_ka_v_lesu_1914_zh_5516/index.php",
+      "provenance": [
+        "В 1920 году картина поступила из собрания А. А. Коровина.",
+        "From the collection of A. A. Korovin in 1920."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Что превращает лес на картине Сомова в сцену? Присмотритесь к костюмам и расстоянию между фигурами. Сравните эту мизансцену с «Осмеянным поцелуем».",
+      "What turns Somov’s woodland into a stage? Look at the costumes and the space between the figures. Compare the staging with The Mocked Kiss."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/somov_ka_osmeyanniy_poceluy_1908_zh_2112/index.php"
+  },
+  {
+    "id": "ru-roerich-mstislav-rededya",
+    "artist": "Nicholas Roerich",
+    "artistRu": "Николай Рерих",
+    "title": "The Duel of Mstislav and Rededya",
+    "titleRu": "Единоборство Мстислава с Редедей",
+    "year": "1943",
+    "medium": [
+      "Темпера, холст",
+      "tempera on canvas"
+    ],
+    "size": "57 × 123 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-7088",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n._k._edinoborstvo_mstislava_s_rededey._1943._zh-7088/index.php",
+      "provenance": [
+        "В 1960 году картина поступила по завещанию художника как дар через его сына Юрия Рериха.",
+        "Received in 1960 as a gift under the artist’s will through his son Yuri Roerich."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Nicholas Roerich. In Search of Shambhala",
+      "titleRu": "Николай Рерих. В поисках Шамбалы",
+      "url": "https://rusmuseum.ru/exhibitions/archive/nikolay-rerikh-v-poiskakh-shambaly/",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-7088/index.php",
+      "from": "2020-11-12",
+      "to": "2021-05-10"
+    },
+    "note": [
+      "В подписи четвёртого зала назвали «Повесть временных лет». В учётной карточке рядом с именем Ломоносова вы встретите «Слово о полку Игореве». Какие тексты приводит каждый документ?",
+      "The room four label names the Primary Chronicle. The collection entry mentions Lomonosov and The Tale of Igor’s Campaign. Which texts does each document cite?"
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n._k._pohod_igorya._1942._zh-7092/index.php",
+    "eventSources": {
+      "rm-roerich-2020": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-7088/index.php"
+    }
+  },
+  {
+    "id": "ru-kustodiev-stepan-razin",
+    "artist": "Boris Kustodiev",
+    "artistRu": "Борис Кустодиев",
+    "title": "Stepan Razin",
+    "titleRu": "Степан Разин",
+    "year": "1918",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "79 × 98 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-6170",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-6170/index.php",
+      "provenance": [
+        "В 1955 году картина поступила от П. Г. Варакосина в Ленинграде.",
+        "Received from P. G. Varakosin in Leningrad in 1955."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Музей вспоминает песню «Из-за острова на стрежень». Сравните, сколько места занимает лодка у Кустодиева и в одноимённой картине Сурикова.",
+      "The catalogue mentions the song From Behind the Island. How much space does the boat occupy here and in Surikov’s painting of the same name?"
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4236/index.php"
+  },
+  {
+    "id": "ru-petrov-vodkin-morning-bathers",
+    "artist": "Kuzma Petrov-Vodkin",
+    "artistRu": "Кузьма Петров-Водкин",
+    "title": "Morning. Bathers",
+    "titleRu": "Утро. Купальщицы",
+    "year": "1917",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "161 × 129 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "ЖБ-1261",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._utro._1917._zhb-1261/index.php",
+      "provenance": [
+        "В 1920 году картину приобрели у художника в Петрограде.",
+        "Purchased from the artist in Petrograd in 1920."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Kuzma Petrov-Vodkin. The 140th Anniversary of His Birth",
+      "titleRu": "Кузьма Сергеевич Петров-Водкин. К 140-летию со дня рождения",
+      "url": "https://rusmuseum.ru/exhibitions/archive/kuzma-sergeevich-petrov-vodkin-to-the-140th-anniversary-of-the-birth/",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._utro._1917._zhb-1261/index.php",
+      "from": "2018-05-24",
+      "to": "2018-08-20"
+    },
+    "note": [
+      "Утро и полдень одного года. В «Купальщицах» художник выбирает вертикальный холст, в «Полдне» — горизонтальный. Как меняется пространство вокруг фигур?",
+      "Morning and noon in the same year. Petrov-Vodkin chose a vertical canvas for Bathers and a horizontal one for Noon. How does that change the space around the figures?"
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov_vodkin_ks_polden_1917_zhb_1263/index.php",
+    "eventSources": {
+      "rm-petrov-vodkin-2018": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._utro._1917._zhb-1261/index.php"
+    }
+  },
+  {
+    "id": "ru-kandinsky-summer-1633",
+    "artist": "Wassily Kandinsky",
+    "artistRu": "Василий Кандинский",
+    "title": "Summer Landscape",
+    "titleRu": "Летний пейзаж",
+    "year": "1909",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "34 × 46 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Жб-1633",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kandinskiy_vv_murnau_letniy_peyzazh_1909_zhb_1633/index.php",
+      "provenance": [
+        "В 1926 году пейзаж поступил из собрания А. А. Коровина в Ленинграде.",
+        "From A. A. Korovin’s collection in Leningrad in 1926."
+      ]
+    },
+    "show": null,
+    "note": [
+      "На двух «Летних пейзажах» Кандинского совпадают год и ширина. У этой картины высота 34 см. Какая деталь отличает музейное описание соседней по номеру работы Жб-1634?",
+      "Two Summer Landscapes by Kandinsky share a date and width. This one is 34 cm high. What detail distinguishes the collection entry for the next inventory number, Жб-1634?"
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kandinskiy_vv_murnau_letniy_peyzazh_1909_zhb_1634/index.php"
+  },
+  {
+    "id": "ru-kandinsky-summer-1634",
+    "artist": "Wassily Kandinsky",
+    "artistRu": "Василий Кандинский",
+    "title": "Summer Landscape",
+    "titleRu": "Летний пейзаж",
+    "year": "1909",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "33.5 × 46 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Жб-1634",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kandinskiy_vv_murnau_letniy_peyzazh_1909_zhb_1634/index.php",
+      "provenance": [
+        "В 1926 году пейзаж поступил из собрания А. А. Коровина в Ленинграде.",
+        "From A. A. Korovin’s collection in Leningrad in 1926."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Музей называет эту работу эскизом к картине «Дома на горе». Сверьте высоту с пейзажем Жб-1633. Разница всего в полсантиметра.",
+      "The museum identifies this as a study for Houses on the Hill. Compare its height with landscape Жб-1633. The difference is just half a centimetre."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kandinskiy_vv_murnau_letniy_peyzazh_1909_zhb_1633/index.php"
+  },
+  {
+    "id": "ru-filonov-german-war",
+    "artist": "Pavel Filonov",
+    "artistRu": "Павел Филонов",
+    "title": "The German War",
+    "titleRu": "Германская война",
+    "year": "1915",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "176 × 156.3 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Жб-987",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/filonov_pn_germanskaya_voyna_1915_zhb_987/index.php",
+      "provenance": [
+        "В 1926–1928 годах картина поступила из Музея художественной культуры в Ленинграде.",
+        "Transferred from the Museum of Artistic Culture in Leningrad between 1926 and 1928."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Dreams of Universal Flowering",
+      "titleRu": "Мечты о мировом расцвете",
+      "url": "https://rusmuseum.ru/exhibitions/archive/the-dream-of-world-prosperity/",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/mechty/items/filonov_pn_germanskaya_voyna_1915_zhb_987/index.php",
+      "from": "2017-09-14",
+      "to": "2017-11-20"
+    },
+    "note": [
+      "В первом зале выставки «Мечты о мировом расцвете» этикетка описывает, как фигуры сливаются в общую массу. Попробуйте найти границу одной фигуры.",
+      "In the first room of Dreams of Universal Flowering the label describes figures merging into a mass. Try to trace the outline of just one."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/filonov_p.n._formula_perioda_1904_po_iyul_1922._19201922._zh-9571/index.php",
+    "eventSources": {
+      "rm-dreams-2017": "https://rusmuseumvrm.ru/data/vtours/mechty/items/filonov_pn_germanskaya_voyna_1915_zhb_987/index.php"
+    }
+  },
+  {
+    "id": "ru-filonov-formula-period",
+    "artist": "Pavel Filonov",
+    "artistRu": "Павел Филонов",
+    "title": "Formula for the Period from 1904 to July 1922 (Universal Shift through the Russian Revolution towards Universal Flowering)",
+    "titleRu": "Формула периода 1904 по июль 1922 (Вселенский сдвиг через Русскую революцию в мировой расцвет)",
+    "year": "1920–1922",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "186 × 186 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-9571",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/filonov_p.n._formula_perioda_1904_po_iyul_1922._19201922._zh-9571/index.php",
+      "provenance": [
+        "В 1978 году картину подарила музею сестра художника Е. Н. Глебова в Ленинграде.",
+        "Given to the museum in Leningrad in 1978 by the artist’s sister E. N. Glebova."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Dreams of Universal Flowering",
+      "titleRu": "Мечты о мировом расцвете",
+      "url": "https://rusmuseum.ru/exhibitions/archive/the-dream-of-world-prosperity/",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/mechty/items/filonov_p.n._formula_perioda_1904_po_iyul_1922._19201922._zh-9571/index.php",
+      "from": "2017-09-14",
+      "to": "2017-11-20"
+    },
+    "note": [
+      "В заглавии отсчёт начинается с 1904 года. Чтобы датировать саму картину, найдите на этикетке седьмого зала строку с именем Филонова и годами работы.",
+      "The title starts the clock in 1904. To date the painting itself, find the line with Filonov’s name and working dates on the room seven label."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/filonov_pn_germanskaya_voyna_1915_zhb_987/index.php",
+    "eventSources": {
+      "rm-dreams-2017": "https://rusmuseumvrm.ru/data/vtours/mechty/items/filonov_p.n._formula_perioda_1904_po_iyul_1922._19201922._zh-9571/index.php"
+    }
+  },
+  {
+    "id": "ru-malagis-still-life-herring",
+    "artist": "Vladimir Malagis",
+    "artistRu": "Владимир Малагис",
+    "title": "Still Life with a Herring",
+    "titleRu": "Натюрморт с селедкой",
+    "year": "1925",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "65 × 53 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-9986",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/malagis_v.i._natyurmort_s_seledkoy._1925._zh-9986/index.php",
+      "provenance": [
+        "В 1977 году картину передала вдова художника Е. В. Байкова в Ленинграде.",
+        "Received from the artist’s widow E. V. Baykova in Leningrad in 1977."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Dreams of Universal Flowering",
+      "titleRu": "Мечты о мировом расцвете",
+      "url": "https://rusmuseum.ru/exhibitions/archive/the-dream-of-world-prosperity/",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/mechty/items/malagis_v.i._natyurmort_s_seledkoy._1925._zh-9986/index.php",
+      "from": "2017-09-14",
+      "to": "2017-11-20"
+    },
+    "note": [
+      "У Малагиса и Петрова-Водкина в названии появляется селёдка. На выставке «Мечты о мировом расцвете» найдите автора по этикетке, затем сравните даты и пропорции холстов.",
+      "The titles by Malagis and Petrov-Vodkin both mention herring. Find the artist on the Dreams of Universal Flowering label, then compare the dates and canvas proportions."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov_vodkin_ks_seledka_1918_zhb_1254/index.php",
+    "eventSources": {
+      "rm-dreams-2017": "https://rusmuseumvrm.ru/data/vtours/mechty/items/malagis_v.i._natyurmort_s_seledkoy._1925._zh-9986/index.php"
+    }
+  },
+  {
+    "id": "ru-drevin-supper",
+    "artist": "Alexander Drevin",
+    "artistRu": "Александр Древин",
+    "title": "Supper",
+    "titleRu": "Ужин",
+    "year": "1915",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "130 × 143 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "ЖБ-1720",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/drevin_a.d._uzhin._1915._zhb-1720/index.php",
+      "provenance": [
+        "В 1929 году картина поступила из Государственной Третьяковской галереи.",
+        "Transferred from the State Tretyakov Gallery in 1929."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Dreams of Universal Flowering",
+      "titleRu": "Мечты о мировом расцвете",
+      "url": "https://rusmuseum.ru/exhibitions/archive/the-dream-of-world-prosperity/",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/mechty/items/drevin_a.d._uzhin._1915._zhb-1720/index.php",
+      "from": "2017-09-14",
+      "to": "2017-11-20"
+    },
+    "note": [
+      "В каталоге указан год поступления 1929. На этикетке первого зала рядом с заглавием «Ужин» стоит 1915 год. Какое событие фиксирует каждая дата?",
+      "The collection entry records an acquisition in 1929. On the room one label the title Supper is dated 1915. What does each year record?"
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/malagis_v.i._natyurmort_s_seledkoy._1925._zh-9986/index.php",
+    "eventSources": {
+      "rm-dreams-2017": "https://rusmuseumvrm.ru/data/vtours/mechty/items/drevin_a.d._uzhin._1915._zhb-1720/index.php"
+    }
+  },
+  {
+    "id": "ru-roerich-kiss-1982",
+    "artist": "Nicholas Roerich",
+    "artistRu": "Николай Рерих",
+    "year": "1912",
+    "title": "Kiss to the Earth",
+    "titleRu": "Поцелуй Земле",
+    "medium": [
+      "Картон, темпера",
+      "tempera on cardboard"
+    ],
+    "size": "62 × 94 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-1982",
+      "provenance": [
+        "В 1920 году эскиз поступил из собрания Ж. Л. Румановой в Петрограде.",
+        "The design came from Zh. L. Rumanova’s collection in Petrograd in 1920."
+      ],
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n._k._poceluy_zemle._1912._zh-1982/index.php"
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Nicholas Roerich. In Search of Shambhala",
+      "titleRu": "Николай Рерих. В поисках Шамбалы",
+      "url": "https://rusmuseum.ru/exhibitions/archive/nikolay-rerikh-v-poiskakh-shambaly/",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-1982/index.php",
+      "from": "2020-11-12",
+      "to": "2021-05-10"
+    },
+    "eventSources": {
+      "rm-roerich-2020": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-1982/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n._k._poceluy_zemle._1912._zh-1979/index.php",
+    "checked": "2026-12-15",
+    "note": [
+      "Название и размер совпадают с Ж-1979. Каталог относит Ж-1982 к пейзажам. Этикетка зала 3 уточняет, что и этот лист связан с «Весной священной» Стравинского в Париже в 1913 году. Сверьте номера на обеих этикетках.",
+      "The title and dimensions match Ж-1979. The collection lists Ж-1982 as a landscape. The room three label connects this sheet to Stravinsky’s The Rite of Spring in Paris in 1913 as well. Compare the inventory numbers on both labels."
+    ]
   }
 ];
 /** @type {OnViewEvent[]} */
@@ -41648,6 +42305,10 @@ const OV_EVENTS=[
   },
   {
     "id": "rm-roerich-2020",
+    "scalePair": [
+      "ru-roerich-kiss",
+      "ru-roerich-kiss-1982"
+    ],
     "venueId": "spb-rusmuseum-benois",
     "category": "exhibition",
     "title": [
@@ -41685,7 +42346,9 @@ const OV_EVENTS=[
       "ru-roerich-uglich",
       "ru-roerich-ominous",
       "ru-roerich-serpent",
-      "ru-roerich-nevsky"
+      "ru-roerich-nevsky",
+      "ru-roerich-mstislav-rededya",
+      "ru-roerich-kiss-1982"
     ],
     "checked": "2026-12-15",
     "from": "2020-11-12",
@@ -41838,7 +42501,12 @@ const OV_EVENTS=[
       "ru-kuptsov-maxim-gorky",
       "ru-petrov-vodkin-workers",
       "ru-petrov-vodkin-fantasy",
-      "ru-petrov-vodkin-line-of-fire"
+      "ru-petrov-vodkin-line-of-fire",
+      "ru-altman-rsfsr",
+      "ru-filonov-german-war",
+      "ru-filonov-formula-period",
+      "ru-malagis-still-life-herring",
+      "ru-drevin-supper"
     ],
     "checked": "2026-12-15",
     "from": "2017-09-14",
@@ -43235,7 +43903,8 @@ const OV_EVENTS=[
       "ru-petrov-vodkin-fantasy",
       "ru-petrov-vodkin-line-of-fire",
       "ru-petrov-vodkin-dream",
-      "ru-petrov-vodkin-noon"
+      "ru-petrov-vodkin-noon",
+      "ru-petrov-vodkin-morning-bathers"
     ],
     "checked": "2026-12-15",
     "from": "2018-05-24",

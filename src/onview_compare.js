@@ -82,6 +82,7 @@ function ovSilhouettes(works,overlap){
 function ovCompareView(el,pair){
   const t=ovText,[a,b]=pair;
   const alternatives=ovCounterparts(a);
+  const common=ovScaleShows.filter(e=>e.scalePair?.includes(a.id)&&e.scalePair.includes(b.id));
   const ds=pair.map(w=>/** @type {NonNullable<ReturnType<typeof ovDimensions>>} */(ovDimensions(w.size)));
   /** @param {'width'|'height'} key */
   function difference(key){
@@ -91,7 +92,7 @@ function ovCompareView(el,pair){
   el.innerHTML=`<article class="oc">
     <nav class="ov-rail"><a href="#onview/${a.id}">← ${t('К первой работе','First work')}</a><a href="#onview">ON VIEW</a></nav>
     <h1>${t('В одном масштабе','At the same scale')}</h1>
-    ${ovScaleShows.filter(e=>e.scalePair?.includes(a.id)&&e.scalePair.includes(b.id)).map(e=>
+    ${common.map(e=>
       `<div class="oc-origin"><span>${t('Обе работы в программе','Both works in the exhibition')}</span>
         <a href="#onview/events/${e.id}">${esc(t(...e.title))} · ${esc(ovPeriod(e))} →</a>
         ${ovSource(e.url,t('Документ организатора','Organiser’s record'))}</div>`).join('')}
@@ -108,6 +109,10 @@ function ovCompareView(el,pair){
       <strong>${esc(ovSize(w))}</strong>
       <p>${esc(ovVenueName(ovCollectionOwner(w.collection)))}${w.collection.inventory?' · '+esc(w.collection.inventory):''}</p>
       <div>${ovSource(w.collection.url,t('Музейная запись','Museum record'))} · ${ovChecked(w)}</div>
+      ${common.map(e=>{
+        const label=w.eventSources?.[e.id]||(e.url===w.show?.url?w.show.extraUrl:'');
+        return label?ovSource(label,t('Выставочный документ','Exhibition record')+' · '+(w.collection.inventory||ovTitle(w))):'';
+      }).join('')}
       <p>${esc(t(...w.note))}</p>
     </section>`).join('')}</div>
     <p>${t('Схема построена по размерам из каталога. Сходство названий или контуров не доказывает, что перед нами одно произведение. Сверьте даты, материалы и номера двух музейных записей.',

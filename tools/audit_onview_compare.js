@@ -72,6 +72,16 @@ async function compare(){
       await page.waitForSelector('.oc-origin');
       assert(page.url().endsWith('/compare/'+event.scalePair.join('/')));
       assert.equal(await page.locator('.oc-origin a[href^="https://"]').getAttribute('href'),event.url);
+      if(event.id==='rm-roerich-2020'){
+        assert.equal(await page.locator('.oc-pair a[href*="/vtours/roerich/items/zh-"]').count(),2);
+        assert.match(await page.locator('.oc-pair').innerText(),/Ж-1979[\s\S]*Ж-1982/);
+        await page.click('[data-oc-mode="1"]');
+        assert.match(await page.locator('.oc-delta').textContent(),/0 (см|cm).*0 (см|cm)/);
+        if(dir){
+          await page.setViewportSize({width:1440,height:2200});
+          await page.locator('.oc').screenshot({path:dir+'/roerich.jpg',quality:90});
+        }
+      }
       if(dir&&event.id==='rm-2025-our-avant-garde'){
         await page.setViewportSize({width:1440,height:950});
         await page.locator('.oc').screenshot({path:dir+'/avant-garde.jpg',quality:90});

@@ -18,7 +18,8 @@ const ovChecked=w=>ovText('Проверено','Checked')+' '+w.checked.split('-
 /** @param {OnViewItem} w */
 const ovYear=w=>w.year==='XVIII'?ovText('XVIII век','18th century'):ovText(w.yearRu||w.year.replace(/^c\. /,'ок. '),w.year);
 /** @param {OnViewItem} w */
-const ovSize=w=>ovText(w.size.replaceAll('.',',').replaceAll('cm','см'),w.size);
+const ovSize=w=>ovText(w.size.replaceAll('.',',').replaceAll('cm','см'),w.size)+
+  (w.collection&&w.sizeScope==='sight'?ovText(' в свету',' (sight size)'):'');
 /** @param {OnViewSale} s */
 const ovLot=s=>ovText('Лот ','Lot ')+s.lot;
 /** @type {Map<string,Intl.DateTimeFormat>} */

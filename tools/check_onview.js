@@ -167,6 +167,8 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
       assert(!('venueId' in m)&&typeof m.institutionId==='string'&&Object.hasOwn(OV_COLLECTION_OWNERS,m.institutionId),id+' owner scope');
       const owner=OV_COLLECTION_OWNERS[m.institutionId];
       bilingual(owner.name,id);checkCity(owner.city,places);institutional(owner.url,museumHosts,true);
+      const theme=OV_WALKS.find(r=>r.routeId===owner.routeId);
+      assert(theme&&theme.stops.every(key=>buildings.get(key)?.city===owner.city),id+' local collection walk');
       assert(link(m.url)===owner.catalogueHost&&nonempty(m.inventory),id+' collection owner evidence');
       assert(x===null||x?.venueId&&buildings.has(x.venueId)&&!x.permanent&&!x.galleryAsOf,id+' venue evidence missing');
     }else assert(buildings.has(m.venueId),id+' collection venue');
@@ -175,10 +177,24 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
     if(w.image)checkImage(w.image);
     const shape=ovDimensions(w.size);
     assert(shape&&shape.ratio>=.03&&shape.ratio<=30&&Number.isFinite(shape.ratio),id+' invalid proportions');
-    unique(objects,[w.artist,w.title,w.year,w.size].join('|').toLowerCase(),'object');
+    if(w.sizeScope!==undefined)assert(w.sizeScope==='sight'&&shape.panels===1&&!shape.depth,id+' measurement type');
+    // Only this documented pair may share the four identity fields.
+    // Catalogue and exhibition label must independently identify each sheet.
+    const sheet=id==='ru-roerich-kiss'?'1979':id==='ru-roerich-kiss-1982'?'1982':'';
+    const signature=[w.artist,w.title,w.year,w.size].join('|').toLowerCase();
+    if(sheet){
+      const base='https://rusmuseumvrm.ru/data/';
+      assert(signature==='nicholas roerich|kiss to the earth|1912|62 × 94 cm'&&
+        w.titleRu==='Поцелуй Земле'&&w.medium[0]==='Картон, темпера'&&m.inventory==='Ж-'+sheet&&
+        m.url===base+'collections/painting/19_20/rerih_n._k._poceluy_zemle._1912._zh-'+sheet+'/index.php'&&
+        x?.extraUrl===base+'vtours/roerich/items/zh-'+sheet+'/index.php'&&
+        events.some(e=>e.id==='rm-roerich-2020'&&e.url===x.url&&e.workIds.includes(id)&&e.scalePair?.includes(id)),id+' sheet evidence');
+    }
+    unique(objects,signature+(sheet==='1982'?'|Ж-1982':''),'object');
     if(m.inventory!==undefined){
       assert(nonempty(m.inventory),id+' inventory');
-      const issuer=m.venueId?.startsWith('msk-tretyakov-')?'tretyakov':m.institutionId||m.venueId;
+      const issuer=m.venueId?.startsWith('msk-tretyakov-')?'tretyakov':
+        m.venueId?.startsWith('spb-rusmuseum-')?'rusmuseum':m.institutionId||m.venueId;
       unique(objects,issuer+'/'+m.inventory,'inventory');
     }
     if(w.comparisonUrl!==undefined)institutional(w.comparisonUrl);

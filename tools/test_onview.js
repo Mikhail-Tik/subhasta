@@ -569,3 +569,16 @@ test('holiday walks with programmes at both stops have a question for each selec
   }
   assert(total>=1110);
 });
+
+test('the two Roerich sheets require separate museum numbers and matching labels',()=>{
+  const pair=items=>['ru-roerich-kiss','ru-roerich-kiss-1982'].map(id=>items.find(w=>w.id===id));
+  const [a,b]=pair(works);
+  assert.notEqual(a.collection.inventory,b.collection.inventory);
+  assert.equal(a.comparisonUrl,b.collection.url);assert.equal(b.comparisonUrl,a.collection.url);
+  rejectMutation(d=>{const [left,right]=pair(d.works);right.show.extraUrl=left.show.extraUrl;});
+  rejectMutation(d=>{const [left,right]=pair(d.works);right.collection.inventory=left.collection.inventory;});
+  rejectMutation(d=>{const [left,right]=pair(d.works);right.collection.url=left.collection.url;});
+  rejectMutation(d=>{const [left]=pair(d.works);d.works.push({...left,id:'third-sheet'});});
+  assert(works.filter(w=>w.sizeScope==='sight').length>=3);
+  rejectMutation(d=>{pair(d.works)[0].sizeScope='frame';});
+});

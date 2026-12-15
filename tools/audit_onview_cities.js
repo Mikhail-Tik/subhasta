@@ -259,6 +259,10 @@ async function audit(){
     assert.match(await find('.ow-subject').innerText(),/does not guarantee/);
     await nav('onview/ru-shishkin-rye','#ov-record [data-ov-venue="msk-tretyakov-lavrushinsky"]');
     assert.equal(await find('#ov-record .ov-point').count(),0);
+    await nav('onview/ru-kustodiev-roerich','#ov-record .ov-owner-note');
+    assert.match(await find('.ov-medium').innerText(),/sight size/);
+    assert.match(await find('.ov-plate').innerText(),/sight size/i);
+    assert.equal(await find('.ov-walk-link').getAttribute('href'),'#onview/plan/ink~ru-kustodiev-roerich');
     await nav('onview/ru-petrov-vodkin-noon','#ov-record');
     assert.equal(await find('.ov-history a[href="#onview/events/rm-petrov-vodkin-2018"]').count(),1);
     assert.deepEqual(errors,[]);

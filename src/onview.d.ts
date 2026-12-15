@@ -71,6 +71,7 @@ interface OnViewWork extends OnViewIdentity {
   collection?: never
 }
 interface OnViewMuseum extends OnViewIdentity {
+  sizeScope?:'sight'
   eventSources?:Record<string,string>
   sale?: never
   titleRu: string
@@ -89,6 +90,7 @@ interface OnViewCalendar {
   exceptions?:{day:string,url:string,note:OnViewText}[]
 }
 interface OnViewInstitution {
+  routeId:string
   catalogueHost:string
   name:OnViewText
   city:string
