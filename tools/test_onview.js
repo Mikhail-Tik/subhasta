@@ -1448,3 +1448,4 @@ test('Carnavalet evening talks use the Orangerie door on rue Payenne, independen
     }
   }
 });
+require('./test_onview_field_works');

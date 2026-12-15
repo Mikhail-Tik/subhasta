@@ -85883,6 +85883,32 @@ function ovBookmark(p,guest,index){
 }
 /** @param {OnViewPlan} p @param {number} [index] */
 const ovFieldLink=(p,index=0)=>'#onview/lens/'+ovSlugs[ovVenue(p.stops[0]).city]+'/'+p.lensId+'/'+p.stops[index]+'/'+ovEncode(p)+(ovTrip.invite?'/guest':'');
+/** A work can have a collection address and a different exhibition venue.
+ * A city, institution or thematic route alone cannot establish the building.
+ * @param {string|undefined} id @param {string} venueId */
+function ovFieldMuseum(id,venueId){
+  const w=id?ovWorks.get(id):undefined;
+  return w?.collection&&(w.collection.venueId===venueId||w.show?.venueId===venueId)?w:undefined;
+}
+/** @param {OnViewMuseum} w @param {string} venueId */
+function ovFieldRecord(w,venueId){
+  const t=ovText,m=w.collection,x=w.show,owner=ovCollectionOwner(m);
+  const display=x?.venueId===venueId,collection=m.venueId===venueId;
+  const role=display&&collection?t('Собрание и показ','Collection and display'):
+    display?t('Адрес показа','Display venue'):t('Адрес собрания','Collection venue');
+  const caution=ovCaution(w)?t('В зале временная выставка. Уточните доступность.','Temporary exhibition in this room. Check access.'):
+    x?.permanent?t('Сверьте доступность зала перед визитом.','Check gallery access before visiting.'):'';
+  return `<div data-ol-work="${w.id}" data-ol-site="${display?(collection?'both':'display'):'collection'}">
+    <span class="ov-caption">${role}</span>
+    <a href="#onview/${w.id}">${esc(ovArtist(w))} · ${esc(ovTitle(w))}, ${esc(ovYear(w))} →</a>
+    <small>${esc(ovVenueName(owner))}${m.inventory?' · '+t('Инв. ','Inv. ')+esc(m.inventory):''}</small>
+    <p>${esc(t(...m.provenance))}</p>${ovSource(m.url,t('Музейный каталог →','Museum record →'))}
+    ${x?`<p>${esc(ovCity(x.city))} · ${esc(ovShowName(x))} · ${esc(ovDates(x))}</p>${ovBadge(w)}
+      ${caution?`<p>${caution}</p>`:''}
+      ${ovSource(x.url,t('Сведения о показе →','Display record →'))}`:ovBadge(w)}
+    <small>${esc(ovChecked(w))}</small>
+  </div>`;
+}
 /** @param {OnViewVenue} v @param {OnViewPlan} [plan] @param {string} [day] */
 function ovFieldNote(v,plan,day){
   const t=ovText;
@@ -85897,8 +85923,8 @@ function ovFieldNote(v,plan,day){
   const source=theme?.sale?theme:undefined;
   const atSale=source?.sale?.venueId===v.venueId;
   const atDisplay=source?.show?.venueId===v.venueId;
-  const subject=ovField.workId?ovWorks.get(ovField.workId):undefined;
-  const match=(ovLensVenue(subject)===v.venueId?subject:undefined)||linked||ovAll.find(w=>w.show?.venueId===v.venueId&&ovAvailable(w)&&w.collection)||
+  const subject=ovFieldMuseum(plan?.subject,v.venueId);
+  const match=subject||linked||ovAll.find(w=>w.show?.venueId===v.venueId&&ovAvailable(w)&&w.collection)||
     ovAll.find(w=>w.collection?.venueId===v.venueId);
   return `<div class="ol-facts">
     ${source?.sale&&(atSale||atDisplay)?`<div class="ol-lot">
@@ -85907,7 +85933,7 @@ function ovFieldNote(v,plan,day){
       ${atSale?`<p>${ovDate(source.sale.date)} · ${esc(ovLot(source.sale))} · ${ovPrice(source.sale)} ${t('с комиссией покупателя','including buyer’s premium')}</p>
         ${ovSource(source.sale.url,t('Результат торгов','Auction result'))}`:source.show?`<p>${esc(ovShowName(source.show))} · ${ovDates(source.show)} · ${ovLabel(ovStatus(source))}</p>
         ${ovSource(source.show.url,t('Документ показа','Display record'))}`:''}</div>`:''}
-    ${!atSale&&!atDisplay&&match?.collection?`<div><span class="ov-caption">${t('Провенанс','Provenance')}</span>
+    ${subject?ovFieldRecord(subject,v.venueId):!atSale&&!atDisplay&&match?.collection?`<div><span class="ov-caption">${t('Провенанс','Provenance')}</span>
       <a href="#onview/${match.id}">${esc(ovArtist(match))} · ${esc(ovTitle(match))} →</a>
       <p>${esc(t(...match.collection.provenance))}</p>${match.show?esc(ovCity(match.show.city))+' · '+esc(ovHall(match.show))+' · ':''}${ovBadge(match)}</div>`:''}
     ${e?`<div><span class="ov-caption">${ovEventLabel(e)} · ${ovPeriod(e)}</span>
@@ -86188,12 +86214,13 @@ function ovFieldView(el){
     $('#ol-street',el).textContent=v?t(...v.address):'';
     const source=$('#ol-back',el);
     const event=s.eventId?ovEventIndex.get(s.eventId):undefined;
-    const work=s.workId?ovWorks.get(s.workId):undefined;
+    const work=ovFieldMuseum(s.workId||s.route?.subject,s.target);
     source.hidden=!event&&!work;
     source.textContent='';
     if(event||work){
-      source.setAttribute('href','#onview/'+(event?'events/'+event.id:s.workId));
-      const name=event?t('К событию','Event')+' · '+t(...event.title):work?t('К работе','Work')+' · '+ovTitle(work):'';
+      source.setAttribute('href','#onview/'+(event?'events/'+event.id:work?.id));
+      const label=s.route?t('Тема прогулки','Walk theme'):t('К работе','Work');
+      const name=event?t('К событию','Event')+' · '+t(...event.title):work?label+' · '+ovTitle(work):'';
       const status=event?ovEventLabel(event):work?esc(work.show?.venueId===s.target&&!ovCaution(work)?
         ovLabel(ovStatus(work)):t('Доступ к работе не подтверждён','Access to this work is unconfirmed')):'';
       source.innerHTML=`<span>← ${esc(name)}</span><small>${status}</small>`;
