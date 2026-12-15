@@ -64057,8 +64057,11 @@ function ovExtendWalk(venueId,subject=''){
     const last=p.stops[p.stops.length-1],leg=OV_FOOT[last]?.[venueId];
     if(!leg||ovMeetingIssue(p))return '';
     const programmes=ovProgrammeKeys(p);
-    if(subject&&ovEventIndex.has(p.subject))programmes.push(p.subject);
-    const next=ovEncode({...p,stops:[...p.stops,venueId],subject:subject||p.subject,programmes,copyId:ovCopyId()});
+    // When a work sets the theme, a new event belongs to its own stop.
+    const keepTheme=ovWorks.has(p.subject)&&ovEventIndex.has(subject);
+    if(keepTheme)programmes.push(subject);
+    else if(subject&&ovEventIndex.has(p.subject))programmes.push(p.subject);
+    const next=ovEncode({...p,stops:[...p.stops,venueId],subject:keepTheme?p.subject:subject||p.subject,programmes,copyId:ovCopyId()});
     return `<a href="#onview/walk/${next}">${esc(ovWalkTitle(p))} · ${esc(ovTime(p))}
       <span>${esc(ovVenueName(ovVenue(last)))} → ${esc(ovVenueName(venue))} · +${ovLeg(leg)}</span></a>`;
   }).join('');
@@ -64184,24 +64187,32 @@ function ovPlanNotices(p){
 }
 /** @param {OnViewPlan} p */
 function ovProgramLines(p){
-  if(!p.programmes?.length)return [];
-  const t=ovText;
-  return p.stops.flatMap((id,i)=>{
+  const t=ovText,work=ovWorks.get(p.subject);
+  const lines=work?[t('Тема прогулки, без гарантии показа','Walk theme, display not guaranteed')+' · '+ovArtist(work)+' · '+ovTitle(work)]:[];
+  const programme=p.stops.flatMap((id,i)=>{
     const e=ovStopProgramme(p,id);
     if(!e)return [];
-    const label=p.when&&!ovOnDay(e,p.when.slice(0,10))?t(' · На эту дату не подтверждено',' · Unconfirmed on this date'):'';
+    const label=e.bySchedule||p.when&&!ovOnDay(e,p.when.slice(0,10))?t(' · Сеанс не подтверждён',' · Session unconfirmed'):'';
     return ['0'+(i+1)+' · '+ovVenueName(ovVenue(id))+' · '+t(...e.title)+' · '+ovPeriod(e)+label];
-  }).concat(t('Уточните сеансы и билеты у организаторов.','Check times and tickets with each organiser.'));
+  });
+  if(programme.length)lines.push(...programme,t('Уточните сеансы и билеты у организаторов.','Check times and tickets with each organiser.'));
+  return lines;
+}
+/** Equivalent invitations have the same meeting identity regardless of
+ * whether the first programme came from an event card or the editor.
+ * Keep the legacy single-event UID when there is no artwork theme.
+ * @param {OnViewPlan} p */
+function ovMeetingProgramme(p){
+  const work=ovWorks.has(p.subject)?p.subject:'';
+  const events=p.stops.map(id=>ovStopProgramme(p,id)?.id).filter(Boolean);
+  if(!work&&events.length===1)return events[0]||'';
+  return work+(events.length?'~p1:'+events.join('.'):'');
 }
 /** @param {OnViewPlan} p */
 function ovInviteText(p){
   const v=ovVenue(p.stops[0]),t=ovText;
   const link=location.origin+location.pathname+'#onview/join/'+ovEncode({...p,copyId:undefined});
-  const event=ovEventIndex.get(p.subject),work=ovWorks.get(p.subject);
-  const context=event?t(...event.title)+' · '+ovPeriod(event)+(event.bySchedule||p.when&&!ovOnDay(event,p.when.slice(0,10))?
-    t(' · Проверьте сеанс. В этот день он не подтверждён.',' · Check the schedule. The session is unconfirmed.'):''):
-    work?t('Тема прогулки, без гарантии показа','Walk theme, display not guaranteed')+' · '+ovArtist(work)+' · '+ovTitle(work):'';
-  return {title:'ON VIEW · '+ovWalkTitle(p),text:[p.programmes?.length&&event?'':context,...ovProgramLines(p),ovCity(v.city)+' · '+ovTime(p)+(p.when?' · '+OV_TIME_ZONES[v.city]:''),t(...v.address),p.stops.map(id=>ovVenueName(ovVenue(id))).join(' → '),...p.stops.map(ovVenue).flatMap(x=>x.outdoorStop?[ovVenueName(x)+' · '+t(...x.outdoorStop)]:[]),
+  return {title:'ON VIEW · '+ovWalkTitle(p),text:[...ovProgramLines(p),ovCity(v.city)+' · '+ovTime(p)+(p.when?' · '+OV_TIME_ZONES[v.city]:''),t(...v.address),p.stops.map(id=>ovVenueName(ovVenue(id))).join(' → '),...p.stops.map(ovVenue).flatMap(x=>x.outdoorStop?[ovVenueName(x)+' · '+t(...x.outdoorStop)]:[]),
     ...ovPlanNotices(p),ovDistance(p)+' · '+t('до ','up to ')+p.capacity+t(' человек',' people'),t('Подтверди участие ответом в чат.','Reply in the chat to confirm.')].filter(Boolean).join('\n'),url:link};
 }
 // Volunteering is an unsent draft, specific to one invitation object.
@@ -64730,7 +64741,7 @@ function ovCalendarFile(p){
   const start=stamp(new Date(moments[0])),invite=ovInviteText(p);
   const date=stamp(new Date());
   const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Subhasta//ON VIEW//EN','CALSCALE:GREGORIAN',
-    'BEGIN:VEVENT','UID:'+start+'-'+p.stops.join('.')+'-'+p.subject+ovProgramCode(p)+'@onview.subhasta',
+    'BEGIN:VEVENT','UID:'+start+'-'+p.stops.join('.')+'-'+ovMeetingProgramme(p)+'@onview.subhasta',
     'DTSTAMP:'+date,'DTSTART:'+start,'SUMMARY:'+value(invite.title),
     'LOCATION:'+value([ovVenueName(first),ovText(...first.address),ovCity(first.city)].join(', ')),
     'DESCRIPTION:'+value([first.outdoorStop?ovText(...first.outdoorStop):ovText('Встреча у входа','Meet at the entrance'),ovTime(p),ovCity(first.city),...ovProgramLines(p),...ovPlanNotices(p),invite.url].join('\n')),

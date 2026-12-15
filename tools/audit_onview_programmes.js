@@ -164,6 +164,58 @@ async function audit(){
       await panel.locator('[data-choose-event="'+ids[0]+'"]').click();
       assert((await link.getAttribute('href')).endsWith('~p1:'+ids[1]));
     }
+    const stem='msk-pushkin-gallery.msk-pushkin-museum~art~2~2026-12-26T12:00~';
+    const exported=async()=>{
+      const [file]=await Promise.all([p.waitForEvent('download'),click('[data-ow=ical]')]);
+      const raw=fs.readFileSync(await file.path(),'utf8');
+      assert(raw.split('\r\n').every(line=>Buffer.byteLength(line)<=75));
+      assert(!raw.includes('DTEND:'));
+      const text=raw.replaceAll('\r\n ','').replaceAll('\\,',',').replaceAll('\\;',';');
+      assert(text.includes('DTSTART:20261226T090000Z'));
+      return {uid:text.match(/^UID:.+$/m)[0],description:text.match(/^DESCRIPTION:.+$/m)[0].split('http://')[0]};
+    };
+    const food=OV_EVENTS.find(e=>e.id==='pushkin-food');
+    for(const lang of ['en','ru']){
+      if(await p.getAttribute('html','lang')!==lang)await click('#langBtn');
+      const outputs=[];
+      for(const suffix of ['pushkin-food','~p1:pushkin-food']){
+        await p.goto(base+'walk/'+stem+suffix);
+        await p.waitForSelector('[data-selected-event="pushkin-food"]');
+        const record=await exported();
+        const title=food.title[lang==='ru'?0:1];
+        assert.equal(record.description.split(title).length,2);
+        assert.match(record.description,/билеты|tickets/);
+        outputs.push(record);
+        await click('[data-ow=share]');
+        assert.equal(await p.evaluate(t=>window.sent.text.split(t).length,title),2);
+      }
+      assert.deepEqual(outputs[0],outputs[1]);
+    }
+    const theme='ru-monet-luncheon-pushkin',original=base+'walk/'+stem+theme+'~p1:pushkin-food.pushkin-japonism';
+    await p.goto(original);
+    await p.waitForSelector('.ow-subject a[href$="/'+theme+'"]');
+    await click('[data-ow=save]');
+    await p.goto(base+'events/msk-catiere');
+    await click('#ov-feature .ow-extend summary');
+    await click('#ov-feature .ow-extend a[href*="'+theme+'"]');
+    await p.waitForSelector('.ow-subject a[href$="/'+theme+'"]');
+    assert.deepEqual(await selected(),['pushkin-food','pushkin-japonism','msk-catiere']);
+    assert.equal(await get('.ow-saved a[href*="'+theme+'"]').first().evaluate(a=>a.href),original);
+    const expanded=await exported();
+    assert.match(expanded.description,/без гарантии показа.*Моне/);
+    const headings=(await selected()).map(id=>OV_EVENTS.find(e=>e.id===id).title[0]);
+    let last=-1;
+    for(const title of headings){
+      const at=expanded.description.indexOf(title);
+      assert(at>last,title);last=at;
+    }
+    await click('[data-ow=share]');
+    const expandedInvite=await p.evaluate(()=>window.sent);
+    assert.match(expandedInvite.text,/без гарантии показа.*Моне/);
+    assert(expandedInvite.url.endsWith(theme+'~p1:pushkin-food.pushkin-japonism.msk-catiere'));
+    await p.goto(expandedInvite.url);await p.waitForSelector('.ow-offer');
+    assert.equal(await get('.ow-subject a[href$="/'+theme+'"]').count(),1);
+    assert.equal((await exported()).uid,expanded.uid);
     assert.deepEqual(errors,[]);
     console.log('PASS · four programme pairs, invitation, QR view, calendar, guest, copy, reload, lens, dates, order, removal and malformed codes');
   }finally{await browser.close();}
