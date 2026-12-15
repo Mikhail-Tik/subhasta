@@ -3,6 +3,9 @@
 /** @type {Record<string,Record<string,[number,number]>>} */
 // Venice pairs checked with walking-only steps via bridges. A default table can include ferries.
 const OV_FOOT={
+  "tul-shm":{"tul-oktava":[1107,15],"tul-drama":[1387,18]},
+  "tul-oktava":{"tul-drama":[587,8],"tul-shm":[1107,15]},
+  "tul-drama":{"tul-shm":[1387,18],"tul-oktava":[587,8]},
   "yar-governor":{"yar-foreign":[187,2],"yar-chambers":[783,10]},
   "yar-foreign":{"yar-chambers":[694,9],"yar-governor":[187,2]},
   "yar-chambers":{"yar-governor":[783,10],"yar-foreign":[694,9]},

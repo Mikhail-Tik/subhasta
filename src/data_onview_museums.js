@@ -3729,6 +3729,161 @@ const OV_VENUES=[
       ],
       "url": "https://yarartmuseum.ru/contacts/mitropolichi-palaty/"
     }
+  },
+  {
+    "venueId": "tul-shm",
+    "city": "Tula",
+    "name": [
+      "Исторический музей, филиал в Туле",
+      "State Historical Museum, Tula Branch"
+    ],
+    "address": [
+      "улица Металлистов, 10",
+      "10 Metallistov Street"
+    ],
+    "lat": 54.197853,
+    "lon": 37.61701,
+    "url": "https://tula.shm.ru/kontakty-i-chasy-raboty/",
+    "lensIds": [
+      "history",
+      "art"
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-31",
+      "closedDates": [
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-26"
+      ],
+      "url": "https://tula.shm.ru/kontakty-i-chasy-raboty/",
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-17",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-18",
+          "to": "2026-12-19",
+          "open": "10:00",
+          "close": "21:00"
+        },
+        {
+          "from": "2026-12-20",
+          "to": "2026-12-24",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-26",
+          "open": "10:00",
+          "close": "21:00"
+        },
+        {
+          "from": "2026-12-27",
+          "to": "2026-12-30",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2027-01-02",
+          "to": "2027-01-09",
+          "open": "10:00",
+          "close": "21:00"
+        },
+        {
+          "from": "2027-01-10",
+          "to": "2027-01-14",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2027-01-15",
+          "to": "2027-01-16",
+          "open": "10:00",
+          "close": "21:00"
+        },
+        {
+          "from": "2027-01-17",
+          "to": "2027-01-21",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2027-01-22",
+          "to": "2027-01-23",
+          "open": "10:00",
+          "close": "21:00"
+        },
+        {
+          "from": "2027-01-24",
+          "to": "2027-01-25",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2027-01-27",
+          "to": "2027-01-28",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2027-01-29",
+          "to": "2027-01-30",
+          "open": "10:00",
+          "close": "21:00"
+        },
+        {
+          "from": "2027-01-31",
+          "to": "2027-01-31",
+          "open": "10:00",
+          "close": "18:00"
+        }
+      ]
+    }
+  },
+  {
+    "venueId": "tul-oktava",
+    "city": "Tula",
+    "name": [
+      "Творческий индустриальный кластер «Октава»",
+      "Oktava Creative Industrial Cluster"
+    ],
+    "address": [
+      "Центральный переулок, 18",
+      "18 Tsentralny Lane"
+    ],
+    "lat": 54.191136,
+    "lon": 37.612173,
+    "url": "https://oktavaklaster.ru/contacts/",
+    "lensIds": [
+      "books",
+      "hidden",
+      "art"
+    ]
+  },
+  {
+    "venueId": "tul-drama",
+    "city": "Tula",
+    "name": [
+      "Тульский академический театр драмы имени М. Горького",
+      "Gorky Academic Drama Theatre, Tula"
+    ],
+    "address": [
+      "проспект Ленина, 34-а",
+      "34A Lenin Avenue"
+    ],
+    "lat": 54.188548,
+    "lon": 37.609563,
+    "url": "https://tuldramteatr.ru/kontaktyi/",
+    "lensIds": [
+      "books",
+      "art",
+      "history"
+    ]
   }
 ];
 /** @type {OnViewMuseum[]} */
@@ -51645,6 +51800,1226 @@ const OV_EVENTS=[
       "2026-12-27"
     ],
     "dateUrl": "https://yarartmuseum.ru/exhibitions/meropriyatiya-v-muzee-dekabr-2026/"
+  },
+  {
+    "id": "tul-silver",
+    "venueId": "tul-shm",
+    "category": "exhibition",
+    "title": [
+      "От Возрождения до Модерна. Шедевры художественного серебра из собрания Государственного исторического музея",
+      "From the Renaissance to Art Nouveau. Silver from the State Historical Museum"
+    ],
+    "from": "2026-11-18",
+    "to": "2027-05-24",
+    "url": "https://tula.shm.ru/event/vystavka-ot-vozrozhdeniya-do-moderna-shedevry-xudozhestvennogo-serebra/",
+    "description": [
+      [
+        "Выставку открывают работы немецких серебряников конца XVI и начала XVII века. В Тулу привезли более 150 предметов из собрания Исторического музея.",
+        "German silver from the late 16th and early 17th centuries opens the exhibition. The State Historical Museum has brought more than 150 objects to Tula."
+      ],
+      [
+        "Найдите барочные сцены из мифов и Библии. Как меняется место орнамента на посуде, когда в моду входит классицизм?",
+        "Look for Baroque scenes from myths and the Bible. How does the placement of ornament on tableware change as Neoclassicism comes into fashion?"
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": []
+  },
+  {
+    "id": "tul-1941",
+    "venueId": "tul-shm",
+    "category": "exhibition",
+    "title": [
+      "1941. Жизнь в обороне. К 85-летию Тульской оборонительной операции",
+      "1941. Life under Siege. The 85th Anniversary of the Defence of Tula"
+    ],
+    "from": "2026-11-03",
+    "to": "2026-12-18",
+    "url": "https://tula.shm.ru/event/vystavka-1941-zhizn-v-oborone-k-85-letiyu-tulskoj-oboronitelnoj-operacii/",
+    "description": [
+      [
+        "Что ели туляки и как они узнавали городские новости осенью и зимой 1941 года? О повседневной жизни города рассказывают архивные документы и предметы из школьных музеев.",
+        "What did people in Tula eat and how did they follow local news in the autumn and winter of 1941? Archival documents and objects from school museums tell stories of daily life."
+      ],
+      [
+        "У выставки две части. Стенды стоят в Музейном дворе, небольшая экспозиция занимает лекторий филиала.",
+        "The show has two parts. Display panels stand in the museum courtyard and a small exhibition occupies the lecture room."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": []
+  },
+  {
+    "id": "tul-english",
+    "venueId": "tul-shm",
+    "category": "workshop",
+    "title": [
+      "Разговорный клуб английского языка",
+      "English Conversation Club"
+    ],
+    "from": "2026-12-17",
+    "to": "2026-12-17",
+    "url": "https://tula.shm.ru/event/razgovornyj-klub-anglijskogo-yazyka/",
+    "description": [
+      [
+        "В цикле «Изучая культуру» участники обсуждают по-английски предметы из собрания музея. Среди тем цикла есть русское чаепитие и британский five o’clock.",
+        "The Exploring Culture series uses objects from the museum to start conversations in English. Topics include Russian tea traditions and British five o’clock tea."
+      ],
+      [
+        "Встреча в 16:00 длится полтора часа. Музей приглашает подростков и взрослых с базовым английским и указывает, как записаться.",
+        "The 90-minute meeting starts at 16:00. The museum welcomes teenagers and adults with basic English and lists registration details."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-17": [
+        "16:00"
+      ]
+    }
+  },
+  {
+    "id": "tul-table",
+    "venueId": "tul-shm",
+    "category": "workshop",
+    "title": [
+      "Волшебный мир Нового года",
+      "The Magic of New Year"
+    ],
+    "from": "2026-12-19",
+    "to": "2027-01-05",
+    "url": "https://tula.shm.ru/event/novogodnie-programmy-v-filiale-istoricheskogo-muzeya-v-tule-2/",
+    "description": [
+      [
+        "Декоратор Ольга Крупий покажет, как накрыть праздничный стол. На занятии можно рассмотреть коллекцию бумажных салфеток и попробовать разные способы складывания.",
+        "Decorator Olga Krupiy shows participants how to set a festive table. Explore a collection of paper napkins and try different folds."
+      ],
+      [
+        "Занятие для детей от семи лет длится час. В декабре встречаются в лектории в 16:00, в январе в детском центре в 15:00.",
+        "The hour-long workshop is for ages seven and up. The December session is in the lecture room at 16:00 and the January session in the children’s centre at 15:00."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "sessionDates": [
+      "2026-12-19",
+      "2027-01-05"
+    ],
+    "starts": {
+      "2026-12-19": [
+        "16:00"
+      ],
+      "2027-01-05": [
+        "15:00"
+      ]
+    }
+  },
+  {
+    "id": "tul-fashion",
+    "venueId": "tul-shm",
+    "category": "lecture",
+    "title": [
+      "История моды: XIX век",
+      "A History of Fashion in the 19th Century"
+    ],
+    "from": "2027-01-30",
+    "to": "2027-01-30",
+    "url": "https://tula.shm.ru/event/lekciya-istoriya-mody-xix-vek/",
+    "description": [
+      [
+        "Историк Армине Макичян проследит, как менялся силуэт дворянского костюма. Отправной точкой станет Французская революция 1789 года.",
+        "Historian Armine Makichyan looks at how the silhouette of aristocratic dress changed, beginning with the French Revolution of 1789."
+      ],
+      [
+        "Вторая тема для наблюдения — мужские и женские аксессуары. Какой из них сильнее всего меняет облик человека? Начало в 14:00, возраст 12+.",
+        "Watch for the men’s and women’s accessories. Which one changes a person’s appearance the most? The talk starts at 14:00 and is for ages 12 and up."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-30": [
+        "14:00"
+      ]
+    }
+  },
+  {
+    "id": "tul-our-days",
+    "venueId": "tul-oktava",
+    "category": "workshop",
+    "title": [
+      "«Наши дни». Книжный клуб о современной литературе",
+      "Our Days. Contemporary Literature Club"
+    ],
+    "from": "2026-12-16",
+    "to": "2026-12-16",
+    "url": "https://oktavaklaster.ru/events/nashi-dni-knizhnyij-klub-o-sovremennoj-literature/",
+    "description": [
+      [
+        "В библиотеке «Октавы» читают современных русскоязычных и зарубежных авторов. Первый вопрос можно взять из анонса клуба. Что делает литературу современной?",
+        "Oktava’s library brings together readers of contemporary Russian-language and international writing. The club poses a question to start with. What makes literature contemporary?"
+      ],
+      [
+        "На встрече можно просто слушать. Начало в 19:00 в лектории библиотеки, вход свободный, 18+.",
+        "Listeners are welcome. The meeting starts at 19:00 in the library lecture room. Admission is free, ages 18 and up."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "dateUrl": "https://oktavaklaster.ru/events/?date_from=2026-12-16&date_to=2026-12-16",
+    "starts": {
+      "2026-12-16": [
+        "19:00"
+      ]
+    }
+  },
+  {
+    "id": "tul-comics",
+    "venueId": "tul-oktava",
+    "category": "lecture",
+    "title": [
+      "Комикс-клуб",
+      "Comics Club"
+    ],
+    "from": "2026-12-17",
+    "to": "2026-12-17",
+    "url": "https://oktavaklaster.ru/events/komiks-klub-knigi-na-oktave/",
+    "description": [
+      [
+        "«Книги на Октаве» и магазин BWComics собирают читателей в библиотеке. На встречах обсуждают, как работают рисованные истории.",
+        "Books at Oktava and the BWComics shop bring readers together at the library to discuss stories told in drawings."
+      ],
+      [
+        "Выберите знакомую страницу. С какого кадра вы начали её читать и что направило взгляд дальше? Начало в 19:00, вход свободный, 16+.",
+        "Choose a familiar page. Which panel did you read first and what led your eye to the next one? The meeting starts at 19:00. Free admission, ages 16 and up."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "dateUrl": "https://oktavaklaster.ru/events/?date_from=2026-12-17&date_to=2026-12-17",
+    "starts": {
+      "2026-12-17": [
+        "19:00"
+      ]
+    }
+  },
+  {
+    "id": "tul-libraries",
+    "venueId": "tul-oktava",
+    "category": "exhibition",
+    "title": [
+      "Библиотечный переполох. День библиотек в Октаве",
+      "Library Buzz. Library Day at Oktava"
+    ],
+    "from": "2026-12-20",
+    "to": "2026-12-20",
+    "url": "https://oktavaklaster.ru/events/bibliotechnyij-perepoloh-den-bibliotek-v-oktave/",
+    "description": [
+      [
+        "Библиотеки Тульской области представят свои проекты на двух этажах «Октавы». В полдень в большом зале откроется викторина «Новогодний калейдоскоп».",
+        "Libraries from across the Tula region present projects on two floors at Oktava. The New Year Kaleidoscope quiz begins at noon in the main hall."
+      ],
+      [
+        "В холле библиотеки с 12:00 до 14:00 проходит мастер-класс «Брайль. Письмо без чернил». Участники попробуют приборы для письма рельефными точками.",
+        "From noon to 14:00, the library lobby hosts a workshop on writing Braille without ink. Try the tools used to make raised dots."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "dateUrl": "https://oktavaklaster.ru/events/?date_from=2026-12-20&date_to=2026-12-20",
+    "starts": {
+      "2026-12-20": [
+        "12:00"
+      ]
+    }
+  },
+  {
+    "id": "tul-glass-card",
+    "venueId": "tul-oktava",
+    "category": "workshop",
+    "title": [
+      "Библиотечный переполох. Витражная открытка",
+      "Library Buzz. Stained Glass Card"
+    ],
+    "from": "2026-12-20",
+    "to": "2026-12-20",
+    "url": "https://oktavaklaster.ru/events/bibliotechnyij-perepoloh-master-klass-po-sozdaniyuBHc/",
+    "description": [
+      [
+        "В мастерской Музея станка участники сделают открытку в витражной технике. Занятие входит в программу Дня библиотек.",
+        "In the Machine Tool Museum workshop, participants make a card using a stained glass technique. The session is part of Library Day."
+      ],
+      [
+        "Посмотрите, как контур делит рисунок на цветные участки. Каким станет узор, если убрать одну линию? Начало в 15:30, возраст 6+.",
+        "See how outlines divide a drawing into areas of colour. What happens to the pattern if you remove a line? The workshop starts at 15:30, ages six and up."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "dateUrl": "https://oktavaklaster.ru/events/?date_from=2026-12-20&date_to=2026-12-20",
+    "starts": {
+      "2026-12-20": [
+        "15:30"
+      ]
+    }
+  },
+  {
+    "id": "tul-names",
+    "venueId": "tul-oktava",
+    "category": "lecture",
+    "title": [
+      "Почему мы любим книги о Гарри Поттере (и нам за это не стыдно)",
+      "Why We Love the Harry Potter Books (and Feel No Shame About It)"
+    ],
+    "from": "2026-12-22",
+    "to": "2026-12-22",
+    "url": "https://oktavaklaster.ru/events/lektsiya-pochemu-myi-lyubim-knigi-o-garri-pottera-/",
+    "description": [
+      [
+        "В Музее станка обсудят литературные отсылки и игру слов в книгах Джоан Роулинг. В центре разговора окажутся имена персонажей.",
+        "A talk at the Machine Tool Museum explores literary allusions and wordplay in J. K. Rowling’s books, with a close look at character names."
+      ],
+      [
+        "Вспомните имя, которое показалось вам смешным или странным. Изменилось ли первое впечатление после чтения? Начало в 19:00, возраст 16+.",
+        "Think of a name that initially struck you as funny or odd. Did reading the book change that first impression? The talk starts at 19:00, ages 16 and up."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "dateUrl": "https://oktavaklaster.ru/events/?date_from=2026-12-22&date_to=2026-12-22",
+    "starts": {
+      "2026-12-22": [
+        "19:00"
+      ]
+    }
+  },
+  {
+    "id": "tul-wardrobe",
+    "venueId": "tul-oktava",
+    "category": "workshop",
+    "title": [
+      "Книжный клуб «Волшебный шкаф» для детей 6–9 лет",
+      "The Magic Wardrobe Book Club for Ages 6–9"
+    ],
+    "from": "2026-12-23",
+    "to": "2026-12-23",
+    "url": "https://oktavaklaster.ru/events/detskij-knizhnyij-klub-6-8-letyVJ/",
+    "description": [
+      [
+        "В детском зале библиотеки ребята читают вместе, обсуждают героев и придумывают свои истории. Встреча рассчитана на тех, кто уже читает самостоятельно.",
+        "Young readers share books in the children’s room, discuss characters and invent stories. The club is for children who already read independently."
+      ],
+      [
+        "Предложите ребёнку выбрать одного героя и придумать для него новую встречу. «Волшебный шкаф» открывается в 18:30.",
+        "Invite a child to pick a character and invent a new encounter for them. The Magic Wardrobe opens at 18:30."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "dateUrl": "https://oktavaklaster.ru/events/?date_from=2026-12-23&date_to=2026-12-23",
+    "starts": {
+      "2026-12-23": [
+        "18:30"
+      ]
+    }
+  },
+  {
+    "id": "tul-readers",
+    "venueId": "tul-oktava",
+    "category": "workshop",
+    "title": [
+      "Книжный клуб для детей 9–12 лет",
+      "Book Club for Ages 9–12"
+    ],
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "url": "https://oktavaklaster.ru/events/detskij-knizhnyij-klub-9-12-let/",
+    "description": [
+      [
+        "Читатели встречаются в детском зале на первом этаже. После совместного чтения они спорят о поступках героев и ищут скрытые смыслы в тексте.",
+        "Readers meet in the children’s room on the ground floor. After reading together they debate the characters’ decisions and look for hidden meanings."
+      ],
+      [
+        "Встреча начнётся в 18:30. Участие бесплатное, регистрацию оформляет родитель.",
+        "The meeting begins at 18:30. Admission is free and a parent must register."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "dateUrl": "https://oktavaklaster.ru/events/?date_from=2026-12-24&date_to=2026-12-24",
+    "starts": {
+      "2026-12-24": [
+        "18:30"
+      ]
+    }
+  },
+  {
+    "id": "tul-words",
+    "venueId": "tul-oktava",
+    "category": "workshop",
+    "title": [
+      "Слова имеют значение. Интенсив по сторителлингу",
+      "Words Matter. Storytelling Course"
+    ],
+    "from": "2026-12-24",
+    "to": "2026-12-27",
+    "url": "https://oktavaklaster.ru/events/intensiv-po-storitellingu-slova-imeyut-znachenie/",
+    "description": [
+      [
+        "Педагог по сценической речи Александр Филиппов поможет найти сюжет в личных воспоминаниях и подготовить рассказ для слушателей.",
+        "Stage speech teacher Alexander Filippov helps participants find a story in their memories and prepare to tell it to an audience."
+      ],
+      [
+        "Курс для участников от 16 лет рассчитан на четыре вечера подряд. Каждое занятие начинается в 19:00. Планируйте участие во всём курсе.",
+        "This course for ages 16 and up runs on four consecutive evenings. Each session starts at 19:00. Plan to attend the full course."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "sessionDates": [
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "dateUrl": "https://oktavaklaster.ru/events/?date_from=2026-12-24&date_to=2026-12-24",
+    "starts": {
+      "2026-12-24": [
+        "19:00"
+      ],
+      "2026-12-25": [
+        "19:00"
+      ],
+      "2026-12-26": [
+        "19:00"
+      ],
+      "2026-12-27": [
+        "19:00"
+      ]
+    }
+  },
+  {
+    "id": "tul-space",
+    "venueId": "tul-oktava",
+    "category": "performance",
+    "title": [
+      "Новогодняя ёлка «На полной яркости!»",
+      "At Full Brightness! A New Year Show"
+    ],
+    "from": "2026-12-26",
+    "to": "2026-12-26",
+    "url": "https://oktavaklaster.ru/events/novogodnyaya-yolka-na-polnoj-yarkosti/",
+    "description": [
+      [
+        "В полдень в «Октаве» стартует детское представление о космическом путешествии. В 13:00 участники делают собственные космические артефакты.",
+        "A children’s show about space travel starts at noon at Oktava. At 13:00 participants make their own space artefacts."
+      ],
+      [
+        "В 14:00 выступают юные вокалисты, а в 15:30 начинается общий танец. Организаторы рекомендуют программу детям от трёх лет.",
+        "Young singers perform at 14:00 and a group dance begins at 15:30. The organisers recommend the programme for children aged three and over."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "dateUrl": "https://oktavaklaster.ru/events/?date_from=2026-12-26&date_to=2026-12-26",
+    "starts": {
+      "2026-12-26": [
+        "12:00"
+      ]
+    }
+  },
+  {
+    "id": "tul-tolstoy",
+    "venueId": "tul-drama",
+    "category": "performance",
+    "title": [
+      "Толстого нет",
+      "Tolstoy Is Gone"
+    ],
+    "from": "2026-12-15",
+    "to": "2027-01-21",
+    "url": "https://tuldramteatr.ru/repertuar/tolstogo-net/",
+    "description": [
+      [
+        "Ясная Поляна, весна 1910 года. Разговор о завещании Льва Толстого ставит под угрозу привычную жизнь семьи.",
+        "Yasnaya Polyana, spring 1910. A dispute over Leo Tolstoy’s will threatens to upend family life."
+      ],
+      [
+        "Ольга Погодина-Кузмина построила пьесу на документах. За какими словами Софьи Андреевны слышнее всего тревога за детей? Начало в 18:30.",
+        "Olga Pogodina-Kuzmina drew on archival documents for her play. Where in Sophia’s words do you hear her anxiety for her children? Starts at 18:30."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "sessionDates": [
+      "2026-12-15",
+      "2027-01-21"
+    ],
+    "dateUrl": "https://tuldramteatr.ru/afisha/december-2026/",
+    "starts": {
+      "2026-12-15": [
+        "18:30"
+      ],
+      "2027-01-21": [
+        "18:30"
+      ]
+    }
+  },
+  {
+    "id": "tul-reserve",
+    "venueId": "tul-drama",
+    "category": "performance",
+    "title": [
+      "Заповедник",
+      "Pushkin Hills"
+    ],
+    "from": "2026-12-16",
+    "to": "2026-12-16",
+    "url": "https://tuldramteatr.ru/repertuar/zapovednik/",
+    "description": [
+      [
+        "Вячеслав Федотов один играет комедию по Сергею Довлатову. Его герой, писатель, попадает в Пушкинский заповедник.",
+        "Vyacheslav Fedotov performs a solo comedy based on Sergei Dovlatov’s writing. His character, a writer, arrives at the Pushkin museum reserve."
+      ],
+      [
+        "Когда в рассказе о работе писателя проступает семейная драма? На малой сцене спектакль начинается в 18:30 и длится 70 минут.",
+        "When does the story of a writer’s work turn into a family drama? The 70-minute performance starts at 18:30 on the Small Stage."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "dateUrl": "https://tuldramteatr.ru/afisha/december-2026/",
+    "starts": {
+      "2026-12-16": [
+        "18:30"
+      ]
+    }
+  },
+  {
+    "id": "tul-nobody",
+    "venueId": "tul-drama",
+    "category": "performance",
+    "title": [
+      "Никто, совершенно никто",
+      "Nobody, Absolutely Nobody"
+    ],
+    "from": "2026-12-17",
+    "to": "2026-12-17",
+    "url": "https://tuldramteatr.ru/repertuar/nikto-sovershenno-nikto/",
+    "description": [
+      [
+        "Уля снова живёт с бабушкой и её рыжим котом. Раньше здесь проходили её детские годы. Теперь Уле двадцать один.",
+        "Ulya is living with her grandmother and her ginger cat again. This is where Ulya spent her childhood. Now she is twenty-one."
+      ],
+      [
+        "Режиссёр Ичэнь Лю поставила пьесу Ульяны Петровой на малой сцене. Сравните ритм дня бабушки и внучки. Начало в 18:30, продолжительность один час.",
+        "Liu Yichen directs Ulyana Petrova’s play on the Small Stage. Compare the rhythms of the two women’s days. The hour-long play starts at 18:30."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "dateUrl": "https://tuldramteatr.ru/afisha/december-2026/",
+    "starts": {
+      "2026-12-17": [
+        "18:30"
+      ]
+    }
+  },
+  {
+    "id": "tul-varvara",
+    "venueId": "tul-drama",
+    "category": "performance",
+    "title": [
+      "Варвара-краса, длинная коса",
+      "Varvara the Fair, with the Long Braid"
+    ],
+    "from": "2026-12-19",
+    "to": "2027-01-07",
+    "url": "https://tuldramteatr.ru/repertuar/varvara-krasa-dlinnaya-kosa/",
+    "description": [
+      [
+        "Царь Берендей взялся пересчитать всё в своём царстве. Из этой затеи вырастает сказка Евгения Муравьева и Владимира Баскина по мотивам Жуковского.",
+        "Tsar Berendey sets out to count everything in his kingdom. His plan sets in motion a tale by Evgeny Muravyov and Vladimir Baskin based on Zhukovsky."
+      ],
+      [
+        "Премьера состоится 19 декабря. Представление у ёлки начинается за 20 минут до спектакля. Время показа зависит от дня.",
+        "The production premieres on 19 December. A show by the festive tree begins 20 minutes before curtain time. Performance times vary by date."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "sessionDates": [
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-28",
+      "2026-12-29",
+      "2026-12-30",
+      "2027-01-02",
+      "2027-01-03",
+      "2027-01-04",
+      "2027-01-07"
+    ],
+    "dateUrl": "https://tuldramteatr.ru/afisha/december-2026/",
+    "starts": {
+      "2026-12-19": [
+        "11:00"
+      ],
+      "2026-12-20": [
+        "11:00"
+      ],
+      "2026-12-28": [
+        "18:00"
+      ],
+      "2026-12-29": [
+        "11:00"
+      ],
+      "2026-12-30": [
+        "11:00"
+      ],
+      "2027-01-02": [
+        "11:00"
+      ],
+      "2027-01-03": [
+        "11:00",
+        "14:00"
+      ],
+      "2027-01-04": [
+        "11:00"
+      ],
+      "2027-01-07": [
+        "11:00",
+        "14:00"
+      ]
+    }
+  },
+  {
+    "id": "tul-scales",
+    "venueId": "tul-drama",
+    "category": "performance",
+    "title": [
+      "Весы",
+      "The Scales"
+    ],
+    "from": "2026-12-19",
+    "to": "2027-01-31",
+    "url": "https://tuldramteatr.ru/repertuar/vesyi/",
+    "description": [
+      [
+        "Четверо мужчин ждут рождения детей. В пьесе Евгения Гришковца разговор об отцовстве быстро доходит до работы, ипотеки и отношений с тёщей.",
+        "Four men wait for their children to be born. In Evgeny Grishkovets’s play, talk of fatherhood soon turns to work, mortgages and mothers-in-law."
+      ],
+      [
+        "У каждого своя мера семейного счастья. В какой момент в шутках слышна тревога? Начало в 18:30, продолжительность 1 час 40 минут.",
+        "Each man has his own measure of family happiness. When do you hear anxiety creep into the jokes? Starts at 18:30 and runs for one hour and 40 minutes."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "sessionDates": [
+      "2026-12-19",
+      "2027-01-06",
+      "2027-01-31"
+    ],
+    "dateUrl": "https://tuldramteatr.ru/afisha/december-2026/",
+    "starts": {
+      "2026-12-19": [
+        "18:30"
+      ],
+      "2027-01-06": [
+        "18:30"
+      ],
+      "2027-01-31": [
+        "18:30"
+      ]
+    }
+  },
+  {
+    "id": "tul-zhukovsky",
+    "venueId": "tul-drama",
+    "category": "performance",
+    "title": [
+      "Жуковский: призраки счастья",
+      "Zhukovsky. Ghosts of Happiness"
+    ],
+    "from": "2026-12-22",
+    "to": "2026-12-22",
+    "url": "https://tuldramteatr.ru/repertuar/zhukovskij-prizraki-schastya/",
+    "description": [
+      [
+        "Рагим Мусаев написал романтическую хронику о Василии Жуковском. В ней встречаются разные роли поэта, наставника Пушкина и переводчика.",
+        "Ragim Musaev’s romantic chronicle follows Vasily Zhukovsky in his roles as a poet, a mentor to Pushkin and a translator."
+      ],
+      [
+        "Проследите, как Жуковский помогает другим писателям найти читателя. Два действия с антрактом занимают 2 часа 10 минут. Начало в 18:30.",
+        "Follow the ways in which Zhukovsky helps other writers reach readers. Two acts with an interval run for two hours and ten minutes. Starts at 18:30."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "dateUrl": "https://tuldramteatr.ru/afisha/december-2026/",
+    "starts": {
+      "2026-12-22": [
+        "18:30"
+      ]
+    }
+  },
+  {
+    "id": "tul-prince",
+    "venueId": "tul-drama",
+    "category": "performance",
+    "title": [
+      "Маленький принц",
+      "The Little Prince"
+    ],
+    "from": "2026-12-26",
+    "to": "2027-01-06",
+    "url": "https://tuldramteatr.ru/repertuar/malenkij-princz/",
+    "description": [
+      [
+        "Сказка Антуана де Сент-Экзюпери идёт в переводе Норы Галь. После шести астероидов Маленький принц попадает на Землю и встречает Лиса и Лётчика.",
+        "Antoine de Saint-Exupéry’s tale is performed in Nora Gal’s Russian translation. After six asteroids the Little Prince reaches Earth, where he meets the Fox and the Pilot."
+      ],
+      [
+        "В декабре спектакль играют в 11:00 и 14:00, в январе в 14:00. Одно действие длится 1 час 20 минут.",
+        "December performances are at 11:00 and 14:00. January performances are at 14:00. The single act runs for 80 minutes."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "sessionDates": [
+      "2026-12-26",
+      "2026-12-27",
+      "2027-01-05",
+      "2027-01-06"
+    ],
+    "dateUrl": "https://tuldramteatr.ru/afisha/december-2026/",
+    "starts": {
+      "2026-12-26": [
+        "11:00",
+        "14:00"
+      ],
+      "2026-12-27": [
+        "11:00",
+        "14:00"
+      ],
+      "2027-01-05": [
+        "14:00"
+      ],
+      "2027-01-06": [
+        "14:00"
+      ]
+    }
+  },
+  {
+    "id": "tul-nutcracker",
+    "venueId": "tul-drama",
+    "category": "performance",
+    "title": [
+      "Щелкунчик",
+      "The Nutcracker"
+    ],
+    "from": "2026-12-26",
+    "to": "2026-12-27",
+    "url": "https://tuldramteatr.ru/repertuar/shchelkunchik/",
+    "description": [
+      [
+        "Белорусский государственный академический музыкальный театр привозит в Тулу балет Чайковского. Сценическая редакция и постановка Екатерины Фадеевой.",
+        "The Belarusian State Academic Musical Theatre brings Tchaikovsky’s ballet to Tula in a version adapted and staged by Ekaterina Fadeeva."
+      ],
+      [
+        "Пролог переносит зрителей в дом Штальбаумов в канун Рождества. Оба вечера спектакль начинается в 18:30 и длится 1 час 50 минут.",
+        "The prologue brings the audience to the Stahlbaum family home on Christmas Eve. Both performances start at 18:30 and last one hour and 50 minutes."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "sessionDates": [
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "dateUrl": "https://tuldramteatr.ru/afisha/december-2026/",
+    "starts": {
+      "2026-12-26": [
+        "18:30"
+      ],
+      "2026-12-27": [
+        "18:30"
+      ]
+    }
+  },
+  {
+    "id": "tul-bolotov",
+    "venueId": "tul-drama",
+    "category": "performance",
+    "title": [
+      "Болотов: жизнь как приключение",
+      "Bolotov. Life as an Adventure"
+    ],
+    "from": "2026-12-30",
+    "to": "2027-01-20",
+    "url": "https://tuldramteatr.ru/repertuar/bolotov-zhizn-kak-priklyuchenie/",
+    "description": [
+      [
+        "В комедии Рагима Мусаева герой родом из Тульского края. Андрей Болотов изучал растения и смену времён года, а ещё писал пьесы для детей.",
+        "The hero of Ragim Musaev’s comedy is a native of the Tula region. Andrei Bolotov studied plants and the changing seasons and wrote plays for children."
+      ],
+      [
+        "Заметьте, как один и тот же человек наблюдает за природой и за людьми. Начало в 18:30, два действия занимают 2 часа 10 минут.",
+        "Watch how the same person observes nature and people. The two-act performance starts at 18:30 and runs for two hours and ten minutes."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "sessionDates": [
+      "2026-12-30",
+      "2027-01-20"
+    ],
+    "dateUrl": "https://tuldramteatr.ru/afisha/december-2026/",
+    "starts": {
+      "2026-12-30": [
+        "18:30"
+      ],
+      "2027-01-20": [
+        "18:30"
+      ]
+    }
+  },
+  {
+    "id": "tul-treasure",
+    "venueId": "tul-drama",
+    "category": "performance",
+    "title": [
+      "Остров сокровищ",
+      "Treasure Island"
+    ],
+    "from": "2027-01-05",
+    "to": "2027-01-06",
+    "url": "https://tuldramteatr.ru/repertuar/ostrov-sokrovishh/",
+    "description": [
+      [
+        "Джим Хокинс получает карту, которая ведёт к сокровищам капитана Флинта. В основе музыкального спектакля лежат произведения Роберта Льюиса Стивенсона.",
+        "Jim Hawkins gets hold of a map leading to Captain Flint’s treasure. Robert Louis Stevenson’s writing is the basis for this musical adventure."
+      ],
+      [
+        "Какая мелодия первой выдаёт приближение опасности? Оба утренних спектакля начинаются в 11:00. Продолжительность 2 часа 5 минут.",
+        "Which tune first signals danger? Both morning performances begin at 11:00 and run for two hours and five minutes."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "sessionDates": [
+      "2027-01-05",
+      "2027-01-06"
+    ],
+    "dateUrl": "https://tuldramteatr.ru/afisha/yanvar/",
+    "starts": {
+      "2027-01-05": [
+        "11:00"
+      ],
+      "2027-01-06": [
+        "11:00"
+      ]
+    }
+  },
+  {
+    "id": "tul-spades",
+    "venueId": "tul-drama",
+    "category": "performance",
+    "title": [
+      "Пиковая дама",
+      "The Queen of Spades"
+    ],
+    "from": "2027-01-08",
+    "to": "2027-01-08",
+    "url": "https://tuldramteatr.ru/repertuar/pikovaya-dama/",
+    "description": [
+      [
+        "Екатерина Анохина и Зураб Нанобашвили перенесли на сцену повесть Пушкина. Театр предлагает вспомнить, насколько хорошо современники писателя знали правила карточной игры.",
+        "Ekaterina Anokhina and Zurab Nanobashvili adapt Pushkin’s story for the stage. The theatre recalls how well his contemporaries knew the rules of card games."
+      ],
+      [
+        "Понаблюдайте, когда игра перестаёт быть развлечением. Спектакль в двух частях начинается в 18:30 и длится два с половиной часа.",
+        "Watch for the moment the game stops being a pastime. The two-part production begins at 18:30 and runs for two and a half hours."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "dateUrl": "https://tuldramteatr.ru/afisha/yanvar/",
+    "starts": {
+      "2027-01-08": [
+        "18:30"
+      ]
+    }
+  },
+  {
+    "id": "tul-chagin",
+    "venueId": "tul-drama",
+    "category": "performance",
+    "title": [
+      "Чагин",
+      "Chagin"
+    ],
+    "from": "2027-01-09",
+    "to": "2027-01-09",
+    "url": "https://tuldramteatr.ru/repertuar/chagin/",
+    "description": [
+      [
+        "Исидор Чагин запоминает любой текст. В сценической версии Рагима Мусаева по Евгению Водолазкину герою трудно именно потому, что он ничего не может забыть.",
+        "Isidor Chagin can memorise any text. In Ragim Musaev’s adaptation of Evgeny Vodolazkin’s work, his gift becomes a burden because he cannot forget."
+      ],
+      [
+        "Попробуйте после спектакля дословно вспомнить одну реплику. Какие слова вы заменили своими? Начало в полдень, продолжительность 2 часа 10 минут.",
+        "After the performance, try recalling a line word for word. Which words did you replace with your own? Starts at noon and runs for two hours and ten minutes."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "dateUrl": "https://tuldramteatr.ru/afisha/yanvar/",
+    "starts": {
+      "2027-01-09": [
+        "12:00"
+      ]
+    }
+  },
+  {
+    "id": "tul-shagreen",
+    "venueId": "tul-drama",
+    "category": "performance",
+    "title": [
+      "Шагреневая кожа (рок)",
+      "The Wild Ass’s Skin (Rock)"
+    ],
+    "from": "2027-01-10",
+    "to": "2027-01-10",
+    "url": "https://tuldramteatr.ru/repertuar/shagrenevaya-kozha/",
+    "description": [
+      [
+        "Мюзикл Кима Брейтбурга меняет географию романа Бальзака. Авторы перенесли действие из Парижа в Санкт-Петербург и дали героям новые имена.",
+        "Kim Breitburg’s musical redraws the geography of Balzac’s novel. Its creators move the action from Paris to St Petersburg and rename the characters."
+      ],
+      [
+        "Сравните желание Валентина обрести свободу с ценой, которую он готов заплатить. Начало в 18:30, продолжительность два с половиной часа.",
+        "Compare Valentin’s wish for freedom with the price he is willing to pay. The show begins at 18:30 and runs for two and a half hours."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "dateUrl": "https://tuldramteatr.ru/afisha/yanvar/",
+    "starts": {
+      "2027-01-10": [
+        "18:30"
+      ]
+    }
+  },
+  {
+    "id": "tul-maugham",
+    "venueId": "tul-drama",
+    "category": "performance",
+    "title": [
+      "Красотка и семья",
+      "The Beauty and the Family"
+    ],
+    "from": "2026-12-20",
+    "to": "2027-01-04",
+    "url": "https://tuldramteatr.ru/repertuar/krasotka-i-semya/",
+    "description": [
+      [
+        "У Виктории два мужа. Как сохранить достоинство в этой невероятной ситуации? Тульский театр играет комедию Сомерсета Моэма в переводе Виктора Вебера.",
+        "Victoria has two husbands. How can she keep her composure? The theatre stages Somerset Maugham’s comedy in Viktor Veber’s Russian translation."
+      ],
+      [
+        "Прислушайтесь к репликам Виктории. В какой момент ирония даёт ей преимущество? Начало в 18:30, продолжительность 2 часа 10 минут.",
+        "Listen to Victoria’s lines. When does irony give her the upper hand? Starts at 18:30 and runs for two hours and ten minutes."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "sessionDates": [
+      "2026-12-20",
+      "2027-01-04"
+    ],
+    "dateUrl": "https://tuldramteatr.ru/afisha/december-2026/",
+    "starts": {
+      "2026-12-20": [
+        "18:30"
+      ],
+      "2027-01-04": [
+        "18:30"
+      ]
+    }
+  },
+  {
+    "id": "tul-leading-ladies",
+    "venueId": "tul-drama",
+    "category": "performance",
+    "title": [
+      "Примадонны",
+      "Leading Ladies"
+    ],
+    "from": "2026-12-23",
+    "to": "2027-01-28",
+    "url": "https://tuldramteatr.ru/repertuar/primadonnyi/",
+    "description": [
+      [
+        "Актёры Лео и Джек решили выдать себя за наследников миллионерши. Проблема в том, что она ищет двух племянниц. Так начинается комедия Кена Людвига.",
+        "Actors Leo and Jack decide to pass themselves off as heirs to a millionaire. She is looking for two nieces. That is the premise of Ken Ludwig’s comedy."
+      ],
+      [
+        "За чьей реакцией на переодевание интереснее следить? Спектакль в переводе Михаила Барского начинается в 18:30 и длится два часа.",
+        "Whose reaction to the disguise is the most revealing? The performance in Mikhail Barsky’s translation starts at 18:30 and runs for two hours."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "sessionDates": [
+      "2026-12-23",
+      "2026-12-29",
+      "2027-01-05",
+      "2027-01-09",
+      "2027-01-28"
+    ],
+    "dateUrl": "https://tuldramteatr.ru/afisha/december-2026/",
+    "starts": {
+      "2026-12-23": [
+        "18:30"
+      ],
+      "2026-12-29": [
+        "18:30"
+      ],
+      "2027-01-05": [
+        "18:30"
+      ],
+      "2027-01-09": [
+        "18:30"
+      ],
+      "2027-01-28": [
+        "18:30"
+      ]
+    }
+  },
+  {
+    "id": "tul-mothers",
+    "venueId": "tul-drama",
+    "category": "performance",
+    "title": [
+      "Знойные мамочки",
+      "Hot Mamas"
+    ],
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "url": "https://tuldramteatr.ru/repertuar/znojnyie-mamochki/",
+    "description": [
+      [
+        "Дэн и Эбби приглашают обеих матерей пожить у них дома. В семейной комедии Дэвида У. Кристнера привычная жизнь пары меняется буквально на глазах.",
+        "Dan and Abby invite both mothers to live with them. Their familiar routines unravel in David W. Christner’s family comedy."
+      ],
+      [
+        "Выберите сцену, в которой гости впервые меняют домашние правила. Спектакль начинается в 18:30 и длится 2 часа 40 минут.",
+        "Pick the moment when the guests first change the house rules. The performance starts at 18:30 and runs for two hours and 40 minutes."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "dateUrl": "https://tuldramteatr.ru/afisha/december-2026/",
+    "starts": {
+      "2026-12-24": [
+        "18:30"
+      ]
+    }
+  },
+  {
+    "id": "tul-nights",
+    "venueId": "tul-drama",
+    "category": "performance",
+    "title": [
+      "Тысяча и одна ночь",
+      "One Thousand and One Nights"
+    ],
+    "from": "2026-12-25",
+    "to": "2026-12-25",
+    "url": "https://tuldramteatr.ru/repertuar/tysyacha-i-odna-noch/",
+    "description": [
+      [
+        "Белорусский государственный академический музыкальный театр показывает балет Фикрета Амирова. Медина Алиева написала либретто по сказкам Шехеразады.",
+        "The Belarusian State Academic Musical Theatre performs Fikret Amirov’s ballet. Medina Aliyeva based the libretto on Scheherazade’s tales."
+      ],
+      [
+        "По каким движениям вы узнаете Синдбада-морехода? Два действия занимают полтора часа. Начало в 18:30, возраст 16+.",
+        "Which movements help you recognise Sinbad the Sailor? The two acts run for 90 minutes. Starts at 18:30, ages 16 and up."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "dateUrl": "https://tuldramteatr.ru/afisha/december-2026/",
+    "starts": {
+      "2026-12-25": [
+        "18:30"
+      ]
+    }
+  },
+  {
+    "id": "tul-manger",
+    "venueId": "tul-drama",
+    "category": "performance",
+    "title": [
+      "Собака на сене",
+      "The Dog in the Manger"
+    ],
+    "from": "2027-01-02",
+    "to": "2027-01-29",
+    "url": "https://tuldramteatr.ru/repertuar/sobaka-na-sene/",
+    "description": [
+      [
+        "В комедии Лопе де Веги Теодоро ухаживает то за служанкой Марселой, то за графиней Дианой. Для каждого разговора ему приходится искать свой тон.",
+        "In Lope de Vega’s comedy, Teodoro courts both Marcela, a servant, and Diana, a countess. Every conversation calls for a different tone."
+      ],
+      [
+        "Сравните, как герой говорит об одном и том же с разными собеседницами. Начало в 18:30, продолжительность 2 часа 50 минут.",
+        "Listen to the way he speaks about the same subject to each woman. Starts at 18:30 and runs for two hours and 50 minutes."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "sessionDates": [
+      "2027-01-02",
+      "2027-01-29"
+    ],
+    "dateUrl": "https://tuldramteatr.ru/afisha/yanvar/",
+    "starts": {
+      "2027-01-02": [
+        "18:30"
+      ],
+      "2027-01-29": [
+        "18:30"
+      ]
+    }
+  },
+  {
+    "id": "tul-christie",
+    "venueId": "tul-drama",
+    "category": "performance",
+    "title": [
+      "Объявляется убийство",
+      "A Murder Is Announced"
+    ],
+    "from": "2027-01-03",
+    "to": "2027-01-03",
+    "url": "https://tuldramteatr.ru/repertuar/obyavlyaetsya-ubijstvo/",
+    "description": [
+      [
+        "Соседи принимают странное объявление в газете за приглашение на вечеринку. В детективе по Агате Кристи гости собираются в усадьбе Литтл-Пэддокс.",
+        "The neighbours take a strange newspaper notice for a party invitation. In this adaptation of Agatha Christie’s mystery, the guests gather at Little Paddocks."
+      ],
+      [
+        "С кем из гостей вы согласились при первом чтении объявления? Два действия начинаются в 18:30 и занимают два часа.",
+        "Whose first reading of the notice did you agree with? The two-act performance begins at 18:30 and lasts two hours."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "dateUrl": "https://tuldramteatr.ru/afisha/yanvar/",
+    "starts": {
+      "2027-01-03": [
+        "18:30"
+      ]
+    }
+  },
+  {
+    "id": "tul-waltz",
+    "venueId": "tul-drama",
+    "category": "performance",
+    "title": [
+      "Вальс в облаках",
+      "Waltz in the Clouds"
+    ],
+    "from": "2027-01-07",
+    "to": "2027-01-07",
+    "url": "https://tuldramteatr.ru/repertuar/vals-v-oblakakh/",
+    "description": [
+      [
+        "Один звонок из Америки меняет жизнь Бориса и Клавдии в маленьком Норске. К их семейной истории возвращается внук Саша.",
+        "A phone call from America changes life for Boris and Klavdia in the small town of Norsk. Their grandson Sasha revisits the family story."
+      ],
+      [
+        "В спектакле по пьесе Елены Исаевой один актёр играет Сашу и молодого Бориса. Какие жесты переходят от деда к внуку? Начало в 18:30.",
+        "In Elena Isaeva’s play, the same actor plays Sasha and young Boris. Which gestures pass from grandfather to grandson? Starts at 18:30."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "dateUrl": "https://tuldramteatr.ru/afisha/yanvar/",
+    "starts": {
+      "2027-01-07": [
+        "18:30"
+      ]
+    }
+  },
+  {
+    "id": "tul-snow-maiden",
+    "venueId": "tul-drama",
+    "category": "performance",
+    "title": [
+      "Снегурочка",
+      "The Snow Maiden"
+    ],
+    "from": "2027-01-16",
+    "to": "2027-01-17",
+    "url": "https://tuldramteatr.ru/repertuar/snegurochka/",
+    "description": [
+      [
+        "Мюзикл Владимира Баскина и Евгения Муравьёва привозит Белорусский государственный академический музыкальный театр. В основе одноактного спектакля лежат народные сказки.",
+        "The Belarusian State Academic Musical Theatre brings a one-act musical by Vladimir Baskin and Evgeny Muravyov based on folk tales."
+      ],
+      [
+        "Что зовёт дочь Мороза и Весны к людям? Прислушайтесь к девичьим песням. Оба представления начинаются в полдень.",
+        "What draws the daughter of Frost and Spring to the human world? Listen for the girls’ songs. Both performances begin at noon."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "sessionDates": [
+      "2027-01-16",
+      "2027-01-17"
+    ],
+    "dateUrl": "https://tuldramteatr.ru/afisha/yanvar/",
+    "starts": {
+      "2027-01-16": [
+        "12:00"
+      ],
+      "2027-01-17": [
+        "12:00"
+      ]
+    }
+  },
+  {
+    "id": "tul-lady-macbeth",
+    "venueId": "tul-drama",
+    "category": "performance",
+    "title": [
+      "Леди Макбет Мценского уезда",
+      "Lady Macbeth of Mtsensk"
+    ],
+    "from": "2027-01-24",
+    "to": "2027-01-24",
+    "url": "https://tuldramteatr.ru/repertuar/ledi-makbet-mczenskogo-uezda/",
+    "description": [
+      [
+        "Вера Анненкова перенесла на сцену очерк Николая Лескова. В центре событий оказываются купеческая жена Катерина и Сергей.",
+        "Vera Annenkova brings Nikolai Leskov’s story to the stage. The drama follows Katerina, a merchant’s wife, and Sergei."
+      ],
+      [
+        "Кто из двоих чаще говорит о будущем? Какие обещания сбываются? Спектакль в двух действиях начинается в 18:30 и длится два с половиной часа.",
+        "Which of them speaks about the future more often? Which promises come true? The two-act performance starts at 18:30 and runs for two and a half hours."
+      ]
+    ],
+    "checked": "2026-12-15",
+    "workIds": [],
+    "dateUrl": "https://tuldramteatr.ru/afisha/yanvar/",
+    "starts": {
+      "2027-01-24": [
+        "18:30"
+      ]
+    }
   }
 ];
 
@@ -51655,7 +53030,7 @@ const OV_TIME_ZONES={
   Perm:'Asia/Yekaterinburg',
   Moscow:'Europe/Moscow','Saint Petersburg':'Europe/Moscow',Chelyabinsk:'Asia/Yekaterinburg',
   Paris:'Europe/Paris',London:'Europe/London','New York':'America/New_York',
-  'Nizhny Novgorod':'Europe/Moscow',Kazan:'Europe/Moscow',Yaroslavl:'Europe/Moscow',Yekaterinburg:'Asia/Yekaterinburg',
+  'Nizhny Novgorod':'Europe/Moscow',Kazan:'Europe/Moscow',Yaroslavl:'Europe/Moscow',Tula:'Europe/Moscow',Yekaterinburg:'Asia/Yekaterinburg',
   Novosibirsk:'Asia/Novosibirsk',Saransk:'Europe/Moscow',
   Basel:'Europe/Zurich',Venice:'Europe/Rome',Tokyo:'Asia/Tokyo'
 };

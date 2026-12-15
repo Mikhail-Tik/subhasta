@@ -134,7 +134,7 @@ async function audit(){
       await click('[data-ol-lens="'+lens+'"]');
       assert.equal(await get('#ol-place article').getAttribute('data-lens-id'),lens);
     }
-    for(const [slug,city] of [['nn-kremlin','Nizhny Novgorod'],['kazan-light','Kazan'],['ural-collectors','Yekaterinburg'],['saransk-theatre','Saransk'],['nsk-prospect','Novosibirsk']]){
+    for(const [slug,city] of [['nn-kremlin','Nizhny Novgorod'],['kazan-light','Kazan'],['ural-collectors','Yekaterinburg'],['saransk-theatre','Saransk'],['nsk-prospect','Novosibirsk'],['tul-stage','Tula']]){
       await p.goto(url+'plan/'+slug);
       await p.waitForFunction(c=>document.querySelector('#ow-city')?.value===c,city);
       await click('.ol-enter');
@@ -272,7 +272,7 @@ async function audit(){
       const slots=stops.length===2?[0,1,1]:stops.length===3?[0,1,2]:[1,2,3];
       await p.goto(url+'plan/'+slug);
       await p.waitForFunction(id=>document.querySelector('#ow-template')?.value===id,slug);
-      if(shots&&['moscow-room-memory','petersburg-set-design','yar-volga','yar-governor-hill'].includes(slug)){
+      if(shots&&['moscow-room-memory','petersburg-set-design','yar-volga','yar-governor-hill','tul-stage'].includes(slug)){
         await p.setViewportSize({width:1440,height:2000});
         await get('.ow-layout').screenshot({path:shots+'/'+slug+'.jpg',quality:90});
       }

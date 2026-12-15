@@ -14,7 +14,7 @@ function samples(){
   const seen=new Set(),plans=[];
   for(let i=0;i<16;i++){
     const day=new Date(Date.UTC(2026,11,26+i)).toISOString().slice(0,10);
-    for(const city of ['Moscow','Saint Petersburg','Kazan','Nizhny Novgorod','Perm','Yekaterinburg','Novosibirsk','Venice']){
+    for(const city of ['Moscow','Saint Petersburg','Kazan','Nizhny Novgorod','Perm','Yekaterinburg','Novosibirsk','Venice','Tula']){
       const pairs=new Set(OV_LENSES.flatMap(a=>OV_LENSES.flatMap(b=>
         ovFriendPairs(city,a.lensId,b.lensId,day,30,undefined,true).pairs.map(p=>p.stops.join('.')))));
       for(const pair of pairs){

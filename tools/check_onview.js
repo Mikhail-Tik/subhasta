@@ -103,7 +103,7 @@ function validate(records, places=ON_VIEW_PLACES) {
 const museumHosts = new Set(('yarartmuseum.ru newestmuseum.ru my.tretyakov.ru tretyakovgallery.ru pushkinmuseum.art '+
   'collection.pushkinmuseum.art morozov.pushkinmuseum.art rusmuseum.ru rusmuseumvrm.ru '+
   'fondationlouisvuitton.fr presse.fondationlouisvuitton.fr erarta.com rusimp.su garagemca.org ges-2.org izo-museum.ru tate.org.uk carnavalet.paris.fr petitpalais.paris.fr metmuseum.org isaw.nyu.edu moma.org cdn.sanity.io').split(' '));
-const programmeHosts=new Set([...museumHosts,...('soane.org dickensmuseum.com foundlingmuseum.org.uk bl.uk events.bl.uk wellcomecollection.org '+
+const programmeHosts=new Set([...museumHosts,...('tula.shm.ru oktavaklaster.ru tuldramteatr.ru soane.org dickensmuseum.com foundlingmuseum.org.uk bl.uk events.bl.uk wellcomecollection.org '+
   'permtuz.ru museumperm.ru permartmuseum.ru pinaultcollection.com gallerieaccademia.it guggenheim-venice.it carezzonico.visitmuve.it jardindacclimatation.fr tate.org.uk tinguely.ch tnm.jp chelopera.ru chelmusart.ru christies.com cosmoscow.com ekaterina-foundation.ru '+
   'arsenal-museum.art artmuseumnn.ru drama.nnov.ru kazan-kremlin.ru kazan-opera.ru yeltsin.ru uralopera.ru sgaf.ru i-z-o.art '+
   'nsartmuseum.ru novat.ru youmuseum.ru erzia-museum.ru muzteatr-saransk.ru mrkm.ru '+

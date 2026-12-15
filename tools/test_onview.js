@@ -1221,3 +1221,24 @@ test('start fields reject wrong dates, duplicate times and unrelated documents',
     rejectMutation(data=>edit(data.events.find(e=>e.id===id)));
   }
 });
+
+test('Tula joins three addresses, a winter schedule, two matinees and 36 document games',()=>{
+  const {OV_FOOT,OV_QUIZZES,OV_WALKS,OV_EVENT_QUESTIONS,ovVisitOptions,ovVenueDay}=require('./check_onview');
+  assert.equal(ovVenueDay('Tula',new Date('2026-12-31T21:00:00Z')),'2027-01-01');
+  const offered=date=>ovVisitOptions('tul-shm',date).map(e=>e.id);
+  assert(offered('2026-12-26').includes('tul-silver'));
+  for(const d of ['2026-12-31','2027-01-01','2027-01-26'])assert(!offered(d).length,d);
+  const quests=[...OV_EVENT_QUESTIONS,...Object.values(OV_QUIZZES).flat()];
+  const local=events.filter(e=>e.id.startsWith('tul-'));
+  assert(local.length>=36);
+  assert(local.flatMap(e=>Object.values(e.starts||{}).flat()).length>=66);
+  for(const e of local)assert(quests.some(q=>q.events?.length===1&&q.events[0]===e.id),e.id);
+  const day='2026-12-26';
+  const prince=ovVisitOptions('tul-drama',day).find(e=>e.id==='tul-prince');
+  assert.deepEqual([...prince.starts[day]],['11:00','14:00']);
+  const {stops}=OV_WALKS.find(w=>w.routeId==='tul-stage');
+  assert.equal(OV_QUIZZES['tul-stage'].length,3);
+  const [a,b,c]=stops;
+  for(const v of stops)for(const dest of stops)if(v!==dest)assert(OV_FOOT[v][dest][0]>0);
+  assert.deepEqual(OV_FOOT[a][b].map((v,i)=>v+OV_FOOT[b][c][i]),[1694,23]);
+});
