@@ -1815,3 +1815,4 @@ test('The Snow Maiden has separate literary, musical and visual evidence',()=>{
   assert.match(link(painter).relation[0],/Р-5389/);
   assert(OV_COLLECTION.find(w=>w.id===id));
 });
+require('./test_onview_hermitage_met');

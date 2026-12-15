@@ -123,6 +123,24 @@ function institutional(url,hosts=museumHosts,venue=false){
   assert(hosts.has(host),'unverified institution '+host);
   if(host==='cdn.sanity.io')assert(/^\/files\/cctd4ker\/production\/[a-f\d]+\.pdf$/.test(new URL(url).pathname),'unknown publication');
 }
+// The Met published the 1988 Hermitage loans as one scanned catalogue.
+// Each inventory number must resolve to its own page, with dates on PDF page 5.
+const hermitageMetPages={
+  429:101,430:104,484:115,486:120,492:121,502:129,503:130,534:105,
+  545:111,612:135,616:113,737:83,744:74,752:79,806:43,817:67,
+  828:38,881:32,907:63,939:86,942:90,1021:93,1051:52,2822:56,
+  2913:91,3654:137,3783:29,4612:47,5187:97,5599:35,8306:57,8523:39
+};
+const hermitageMetPDF='https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=';
+function hermitageMetEntry(id,m,x,events){
+  if(m.institutionId!=='hermitage'||!Object.hasOwn(hermitageMetPages,m.inventory))return false;
+  const page=hermitageMetPDF+hermitageMetPages[m.inventory];
+  return m.url===page&&x?.url===page&&x.extraUrl===hermitageMetPDF+'5'&&
+    x.venueId==='new-york-met-fifth-avenue'&&x.title==='Dutch and Flemish Paintings from the Hermitage'&&
+    x.from==='1988-03-26'&&x.to==='1988-06-05'&&events.some(e=>
+      e.id==='hermitage-dutch-flemish-met-1988'&&e.category==='exhibition'&&e.venueId===x.venueId&&
+      e.from===x.from&&e.to===x.to&&e.url===x.extraUrl&&e.workIds.includes(id));
+}
 function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
   const ids=new Set(ON_VIEW.map(w=>w.id)), buildings=new Map(),sources=new Set(),objects=new Set(),lots=new Set();
   const unique=(set,key,msg)=>{assert(!set.has(key),'duplicate '+msg+' '+key);set.add(key);};
@@ -200,7 +218,8 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
       bilingual(owner.name,id);checkCity(owner.city,places);institutional(owner.url,museumHosts,true);
       const theme=OV_WALKS.find(r=>r.routeId===owner.routeId);
       assert(theme&&theme.stops.every(key=>buildings.get(key)?.city===owner.city),id+' local collection walk');
-      assert(link(m.url)===owner.catalogueHost&&nonempty(m.inventory),id+' collection owner evidence');
+      assert(nonempty(m.inventory)&&(link(m.url)===owner.catalogueHost||hermitageMetEntry(id,m,x,events)),
+        id+' collection owner evidence');
       assert(x===null||x?.venueId&&buildings.has(x.venueId)&&!x.permanent&&!x.galleryAsOf,id+' venue evidence missing');
     }else assert(buildings.has(m.venueId),id+' collection venue');
     assert([w.artist,w.artistRu,w.year,w.title,w.titleRu].every(nonempty),id+' identity');

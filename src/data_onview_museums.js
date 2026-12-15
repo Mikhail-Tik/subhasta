@@ -42418,6 +42418,1242 @@ const OV_COLLECTION=[
     ],
     "checked": "2026-12-15",
     "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/18_19/alekseev_fya__vid_na_admiralteystvo_i_dvorcovuyu_naberezhnuyu_ot_pervogo_kadetskogo_korpusa_1810_e_z/index.php"
+  },
+  {
+    "id": "ru-ter-borch-catrina",
+    "artist": "Gerard ter Borch",
+    "artistRu": "Герард Терборх",
+    "title": "Catrina van Luenink",
+    "titleRu": "Катрина ван Лёнинк",
+    "year": "1662–1663",
+    "size": "80 × 59 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "3783",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=29",
+      "provenance": [
+        "В 1922 году Музей Академии художеств в Петрограде передал картину Эрмитажу.",
+        "The Museum of the Academy of Arts in Petrograd transferred the painting to the Hermitage in 1922."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=29",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "По костюму и возрасту модели автор каталога датирует портрет 1662–1663 годами.",
+      "The catalogue dates the portrait to 1662–63 from the sitter’s dress and age."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-ter-borch-lemonade",
+    "artist": "Gerard ter Borch",
+    "artistRu": "Герард Терборх",
+    "title": "A Glass of Lemonade",
+    "titleRu": "Бокал лимонада",
+    "year": "second half of the 1660s",
+    "size": "67 × 54 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "881",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=32",
+      "provenance": [
+        "В 1814 году картина поступила в Эрмитаж из собрания императрицы Жозефины в Мальмезоне.",
+        "The Hermitage acquired the painting in 1814 from Empress Josephine’s collection at Malmaison."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=32",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Каталог предлагает проследить за взглядами молодых людей. Какую роль в их разговоре играет бокал?",
+      "The catalogue draws attention to the glance between the young people. What part does the glass play in their exchange?"
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "вторая половина 1660-х"
+  },
+  {
+    "id": "ru-ter-brugghen-concert",
+    "artist": "Hendrik ter Brugghen",
+    "artistRu": "Хендрик Тербрюгген",
+    "title": "The Concert",
+    "titleRu": "Концерт",
+    "year": "1626",
+    "size": "102 × 83 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "5599",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=35",
+      "provenance": [
+        "В 1921 году картина поступила в Эрмитаж из собрания В. Аргутинского-Долгорукова в Петрограде.",
+        "The painting entered the Hermitage in 1921 from the V. Argutinsky-Dolgorukov collection in Petrograd."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=35",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "На нотном листе справа художник поместил свои инициалы HTB и дату.",
+      "The sheet of music on the right carries the painter’s initials HTB and the date."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-cuyp-dairymaid",
+    "artist": "Aelbert Cuyp",
+    "artistRu": "Альберт Кёйп",
+    "title": "The Dairymaid",
+    "titleRu": "Доярка",
+    "year": "ca. 1647",
+    "size": "106 × 172 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "828",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=38",
+      "provenance": [
+        "Картина поступила в Эрмитаж между 1794 и 1797 годами. Каталог лишь предполагает, что ранее она принадлежала князю Потёмкину-Таврическому.",
+        "The painting entered the Hermitage between 1794 and 1797. Earlier ownership by Prince Potemkin-Tavrichesky is a possibility in the catalogue."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=38",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Справа внизу стоит подпись A Cuyp. Дату автор каталога определяет по стилю живописи.",
+      "A Cuyp signed at lower right. The catalogue uses stylistic evidence to suggest a date."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "около 1647"
+  },
+  {
+    "id": "ru-eeckhout-abraham",
+    "artist": "Gerbrand van den Eeckout",
+    "artistRu": "Гербранд ван ден Экхаут",
+    "title": "Abraham and Three Angels",
+    "titleRu": "Авраам и три ангела",
+    "year": "1656",
+    "size": "71 × 82 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "8523",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=39",
+      "provenance": [
+        "Эрмитаж приобрёл картину в 1938 году через Ленинградскую государственную закупочную комиссию.",
+        "The Hermitage acquired the work in 1938 through the Leningrad State Purchasing Commission."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=39",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Подсказка на ножке скамьи слева внизу. Сохранились следы подписи и цифры года.",
+      "The clue lies on a bench leg at lower left. Traces of the signature and date survive there."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-van-goyen-oak",
+    "artist": "Jan van Goyen",
+    "artistRu": "Ян ван Гойен",
+    "title": "Landscape with an Oak",
+    "titleRu": "Пейзаж с дубом",
+    "year": "1634",
+    "size": "83 × 105 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "806",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=43",
+      "provenance": [
+        "В 1920 году картину передали в Эрмитаж из Гатчинского дворца.",
+        "In 1920 the painting was transferred from Gatchina Palace to the Hermitage."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=43",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "В подписи справа буквы V и G соединены. За фамилией следует дата.",
+      "The signature at right joins the letters V and G. The date follows the name."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-honthorst-gethsemane",
+    "artist": "Gerrit van Honthorst",
+    "artistRu": "Геррит ван Хонтхорст",
+    "title": "Christ in the Garden of Gethsemane",
+    "titleRu": "Христос в Гефсиманском саду",
+    "year": "ca. 1617",
+    "size": "113 × 110 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "4612",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=47",
+      "provenance": [
+        "По данным каталога, картина поступила в Эрмитаж до 1859 года.",
+        "The catalogue places the Hermitage acquisition before 1859."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=47",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Датировка приблизительна. Автор статьи принимает предложение Джадсона, опубликованное в 1959 году.",
+      "The date is an estimate. The catalogue author follows Judson’s proposal of 1959."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "около 1617"
+  },
+  {
+    "id": "ru-van-huysum-bouquet",
+    "artist": "Jan van Huysum",
+    "artistRu": "Ян ван Хёйсум",
+    "title": "A Bouquet of Flowers",
+    "titleRu": "Букет цветов",
+    "year": "1722",
+    "size": "79 × 60 cm",
+    "medium": [
+      "холст, масло (перенесено с дерева в 1835 году)",
+      "oil on canvas (transferred from wood in 1835)"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "1051",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=52",
+      "provenance": [
+        "В 1779 году картина поступила в Эрмитаж из собрания Уолпола в английской усадьбе Хоутон-холл.",
+        "The Hermitage acquired the painting in 1779 from the Walpole collection at Houghton Hall, England."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=52",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "В правом углу читается «Jan Van Huysum fecit 1722». В 1835 году живопись перенесли с дерева на холст.",
+      "The right corner reads “Jan Van Huysum fecit 1722”. The transfer from wood to canvas took place in 1835."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-kalf-dessert",
+    "artist": "Willem Kalf",
+    "artistRu": "Виллем Калф",
+    "title": "The Dessert",
+    "titleRu": "Десерт",
+    "year": "1653–1664",
+    "size": "105 × 87.5 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "2822",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=56",
+      "provenance": [
+        "В 1915 году картина поступила в Эрмитаж из собрания П. П. Семёнова-Тян-Шанского в Петрограде.",
+        "The Hermitage acquired the painting in 1915 from the P. P. Semenov-Tianshansky collection in Petrograd."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=56",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Слева внизу на фоне видна подпись WKalf. Первые две буквы художник соединил в один знак.",
+      "Look for WKalf in the background at lower left. The first two letters form a single mark."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-lastman-canaan",
+    "artist": "Pieter Lastman",
+    "artistRu": "Питер Ластман",
+    "title": "Abraham on the Road to Canaan",
+    "titleRu": "Авраам на пути в Ханаан",
+    "year": "1614",
+    "size": "72 × 122 cm",
+    "medium": [
+      "холст, масло (перенесено с дерева)",
+      "oil on canvas (transferred from wood)"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "8306",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=57",
+      "provenance": [
+        "Картина поступила в Эрмитаж до 1797 года. В 1854 году её продали на аукционе эрмитажных картин. В 1938 году она вернулась в музей через Государственную закупочную комиссию.",
+        "The work entered the Hermitage before 1797 and sold at an auction of Hermitage paintings in 1854. It returned to the museum in 1938 through the State Purchasing Commission."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=57",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Подпись на камне слева начинается с итальянской формы имени художника «Pietro».",
+      "The signature on the stone at left begins with the Italian form of the painter’s name, Pietro."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-van-ostade-frozen",
+    "artist": "Isaack van Ostade",
+    "artistRu": "Исаак ван Остаде",
+    "title": "The Frozen Waterway",
+    "titleRu": "Замёрзший водоём",
+    "year": "1648",
+    "size": "59 × 80.5 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "907",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=63",
+      "provenance": [
+        "В 1769 году картина поступила в Эрмитаж из дрезденского собрания Брюля.",
+        "The painting entered the Hermitage in 1769 from the Brühl collection in Dresden."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=63",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Подпись и дата помещены на стене дома справа внизу. Последнюю цифру года прежде читали как двойку.",
+      "The signature and date appear on the house wall at lower right. The last digit of the year was once read as a two."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-potter-watchdog",
+    "artist": "Paulus Potter",
+    "artistRu": "Паулюс Поттер",
+    "title": "The Watchdog",
+    "titleRu": "Цепная собака",
+    "year": "1653–1654",
+    "size": "96.5 × 132 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "817",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=67",
+      "provenance": [
+        "В 1814 году картина поступила в Эрмитаж из собрания императрицы Жозефины в Мальмезоне.",
+        "The Hermitage acquired the painting in 1814 from Empress Josephine’s collection at Malmaison."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=67",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "На ящике справа стоит подпись Поттера. Каталог датирует картину по широкому мазку.",
+      "Potter’s signature is on the box at right. The catalogue uses the broad brushwork to date the painting."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-rembrandt-scholar",
+    "artist": "Rembrandt van Rijn",
+    "artistRu": "Рембрандт ван Рейн",
+    "title": "Portrait of a Scholar",
+    "titleRu": "Портрет учёного",
+    "year": "1631",
+    "size": "104 × 92 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "744",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=74",
+      "provenance": [
+        "В 1769 году картина поступила в Эрмитаж из дрезденского собрания Брюля.",
+        "The painting entered the Hermitage in 1769 from the Brühl collection in Dresden."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=74",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "В правом нижнем углу три буквы RHL и год. Сравните эту подпись с именем Rembrandt на поздних картинах.",
+      "The three letters RHL and the year appear at lower right. Compare this mark with the name Rembrandt on later paintings."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-rembrandt-haman",
+    "artist": "Rembrandt van Rijn",
+    "artistRu": "Рембрандт ван Рейн",
+    "title": "Haman Recognizes His Fate (David and Uriah?)",
+    "titleRu": "Аман узнаёт свою судьбу (Давид и Урия?)",
+    "year": "ca. 1665",
+    "size": "127 × 116 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "752",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=79",
+      "provenance": [
+        "В 1769 году картина поступила в Эрмитаж из лондонского собрания Джона Блэквуда.",
+        "The Hermitage acquired the painting in 1769 from John Blackwood’s collection in London."
+      ],
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=82"
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=79",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "В каталоге оставлены две трактовки сюжета. Сомнения касаются и участия Рембрандта в работе над фигурами второго плана.",
+      "The catalogue leaves two readings of the subject open. It also records doubts about Rembrandt’s hand in the background figures."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "около 1665"
+  },
+  {
+    "id": "ru-rembrandt-old-jew",
+    "artist": "Rembrandt van Rijn",
+    "artistRu": "Рембрандт ван Рейн",
+    "title": "Portrait of an Old Jew",
+    "titleRu": "Портрет старого еврея",
+    "year": "1654",
+    "size": "109 × 84.8 cm",
+    "medium": [
+      "дублированный холст, масло",
+      "oil on canvas (relined)"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "737",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=83",
+      "provenance": [
+        "В 1781 году картина поступила в Эрмитаж из парижского собрания Бодуэна.",
+        "The painting entered the Hermitage in 1781 from the Baudouin collection in Paris."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=83",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Приведён размер с полосами холста, добавленными снизу и по бокам. Без них каталог указывает 89 × 76,5 см.",
+      "The dimensions include strips added at the foot and sides. The catalogue gives 89 × 76.5 cm without them."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-ruisdael-grove",
+    "artist": "Jacob van Ruisdael",
+    "artistRu": "Якоб ван Рёйсдал",
+    "title": "Small House in a Grove",
+    "titleRu": "Домик в роще",
+    "year": "1646",
+    "size": "105 × 163 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "939",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=86",
+      "provenance": [
+        "По данным каталога, пейзаж поступил в Эрмитаж до 1838 года.",
+        "The catalogue dates the Hermitage acquisition of this landscape to before 1838."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=86",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Подпись стоит справа на середине высоты картины. В гильдию Харлема художника приняли двумя годами позже.",
+      "The signature appears halfway up the right side. Ruisdael joined the Haarlem guild two years later."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-ruisdael-norway",
+    "artist": "Jacob van Ruisdael",
+    "artistRu": "Якоб ван Рёйсдал",
+    "title": "Waterfall in Norway",
+    "titleRu": "Водопад в Норвегии",
+    "year": "probably late 1660s or early 1670s",
+    "size": "108 × 142.5 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "942",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=90",
+      "provenance": [
+        "В 1769 году картина поступила в Эрмитаж из дрезденского собрания Брюля.",
+        "The painting entered the Hermitage in 1769 from the Brühl collection in Dresden."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=90",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Подпись находится справа внизу. Для этого варианта водопада каталог допускает две соседние датировки.",
+      "The signature appears at lower right. The catalogue considers dates on either side of 1670 for this waterfall."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "вероятно, конец 1660-х или начало 1670-х"
+  },
+  {
+    "id": "ru-stomer-esau",
+    "artist": "Matthias Stomer (Stom)",
+    "artistRu": "Маттиас Стомер (Стом)",
+    "title": "Esau Selling His Birthright",
+    "titleRu": "Исав продаёт своё первородство",
+    "year": "1640s",
+    "size": "118 × 164 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "2913",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=91",
+      "provenance": [
+        "В 1915 году картина поступила в Эрмитаж из собрания П. П. Семёнова-Тян-Шанского в Петрограде.",
+        "The Hermitage acquired the painting in 1915 from the P. P. Semenov-Tianshansky collection in Petrograd."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=91",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Раньше работу приписывали Хонтхорсту. В центре композиции сходятся пять рук. Чьи жесты вы замечаете первыми?",
+      "The painting was once attributed to Honthorst. Five hands meet at the centre. Whose gestures do you notice first?"
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "1640-е"
+  },
+  {
+    "id": "ru-van-de-velde-ships",
+    "artist": "Willem van de Velde the Younger",
+    "artistRu": "Виллем ван де Велде Младший",
+    "title": "Ships in the Roads",
+    "titleRu": "Корабли на рейде",
+    "year": "1653",
+    "size": "106.7 × 121.9 cm",
+    "medium": [
+      "холст, масло (перенесено на новый холст в 1893 году)",
+      "oil on canvas (transferred to a new canvas in 1893)"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "1021",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=93",
+      "provenance": [
+        "В 1770 году картина поступила в Эрмитаж из женевского собрания Троншена.",
+        "The painting entered the Hermitage in 1770 from the Tronchin collection in Geneva."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=93",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Дата рядом с подписью справа внизу относится к созданию картины. В 1893 году живопись перенесли на новый холст.",
+      "The date beside the signature at lower right records when the picture was painted. It was transferred to a new canvas in 1893."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-wttewael-baptism",
+    "artist": "Joachim Wttewael",
+    "artistRu": "Иоахим Эйтевал",
+    "title": "The Baptism of Christ",
+    "titleRu": "Крещение Христа",
+    "year": "1607",
+    "size": "92 × 146.5 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "5187",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=97",
+      "provenance": [
+        "В 1926 году картина поступила в Эрмитаж через Государственный музейный фонд.",
+        "The Hermitage acquired the painting through the State Museum Fund in 1926."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=97",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "На камне слева внизу художник поместил подпись и надпись «fecit Anno 1607».",
+      "A rock at lower left bears the artist’s signature and the words “fecit Anno 1607”."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-brueghel-egypt",
+    "artist": "Jan Brueghel I",
+    "artistRu": "Ян Брейгель Старший",
+    "title": "Edge of a Forest (The Flight into Egypt)",
+    "titleRu": "Опушка леса (Бегство в Египет)",
+    "year": "1610",
+    "size": "25 × 36 cm",
+    "medium": [
+      "медь, масло",
+      "oil on copper"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "429",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=101",
+      "provenance": [
+        "В 1772 году картина поступила в Эрмитаж из парижского собрания Кроза.",
+        "The Hermitage acquired the painting in 1772 from the Crozat collection in Paris."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=101",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Лесной пейзаж написан на медной пластине. Подпись и год ищите слева внизу.",
+      "The forest landscape is painted on copper. Look for the signature and year at lower left."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-brueghel-village",
+    "artist": "Jan Brueghel I",
+    "artistRu": "Ян Брейгель Старший",
+    "title": "Village Street",
+    "titleRu": "Деревенская улица",
+    "year": "ca. 1611",
+    "size": "25.5 × 38 cm",
+    "medium": [
+      "медь, масло",
+      "oil on copper"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "430",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=104",
+      "provenance": [
+        "В 1769 году картина поступила в Эрмитаж из дрезденского собрания Брюля.",
+        "The painting entered the Hermitage in 1769 from the Brühl collection in Dresden."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=104",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Основанием для датировки стала похожая композиция из частного собрания в Утрехте. На ней стоит 1611 год.",
+      "A related composition in a private collection in Utrecht bears the date 1611. It supplies the clue for dating this version."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "около 1611"
+  },
+  {
+    "id": "ru-van-dyck-family",
+    "artist": "Anthony van Dyck",
+    "artistRu": "Антонис ван Дейк",
+    "title": "Family Portrait",
+    "titleRu": "Семейный портрет",
+    "year": "late 1621",
+    "size": "113.5 × 93.5 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "534",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=105",
+      "provenance": [
+        "До поступления в Эрмитаж картина находилась в парижском собрании Ла Лива де Жюлли. В музей она попала до 1774 года.",
+        "The painting belonged to the La Live de Jully collection in Paris before entering the Hermitage sometime before 1774."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=105",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Каталог относит портрет к последним месяцам перед отъездом ван Дейка в Италию и упоминает две копии.",
+      "The catalogue places the portrait just before van Dyck’s departure for Italy and lists two copies."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "конец 1621 года"
+  },
+  {
+    "id": "ru-van-dyck-danby",
+    "artist": "Anthony van Dyck",
+    "artistRu": "Антонис ван Дейк",
+    "title": "Henry Danvers, Earl of Danby",
+    "titleRu": "Генри Дэнверс, граф Дэнби",
+    "year": "late 1630s",
+    "size": "223 × 130.6 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "545",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=111",
+      "provenance": [
+        "В 1779 году картина поступила в Эрмитаж из собрания Уолпола в английской усадьбе Хоутон-холл.",
+        "The Hermitage acquired the painting in 1779 from the Walpole collection at Houghton Hall, England."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=111",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "По характеру мазка автор статьи предполагает, что ван Дейк написал голову, а одежду и аксессуары исполнили помощники.",
+      "The catalogue suggests from the brushwork that van Dyck painted the head and his assistants worked on the clothes and accessories."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "конец 1630-х"
+  },
+  {
+    "id": "ru-fyt-hare",
+    "artist": "Jan Fyt",
+    "artistRu": "Ян Фейт",
+    "title": "Hare, Fruit, and Parrot",
+    "titleRu": "Заяц, фрукты и попугай",
+    "year": "1647",
+    "size": "70.5 × 97 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "616",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=113",
+      "provenance": [
+        "Эрмитаж приобрёл картину до 1774 года. С конца XVIII века она находилась в павильоне «Эрмитаж» в Петергофе, а в 1921 году вернулась в музей.",
+        "The Hermitage acquired the work before 1774. From the late eighteenth century it was in the Hermitage Pavilion at Peterhof. It returned to the museum in 1921."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=113",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Слева внизу на листке бумаги можно прочесть «Joannes Fyt 1647».",
+      "The slip of paper at lower left reads “Joannes Fyt 1647”."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-jordaens-family",
+    "artist": "Jacob Jordaens",
+    "artistRu": "Якоб Йорданс",
+    "title": "Self-portrait with Parents, Brothers, and Sisters",
+    "titleRu": "Автопортрет с родителями, братьями и сёстрами",
+    "year": "ca. 1615",
+    "size": "175.2 × 137.5 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "484",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=115",
+      "provenance": [
+        "В 1779 году картина поступила в Эрмитаж из собрания Уолпола в английской усадьбе Хоутон-холл.",
+        "The Hermitage acquired the painting in 1779 from the Walpole collection at Houghton Hall, England."
+      ],
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=118"
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=115",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Фигуры над семейной группой автор каталога связывает с детьми, умершими в младенчестве. От опознания членов семьи зависит и датировка.",
+      "The catalogue relates the figures hovering over the family to children who died in infancy. The date depends on identifying the sitters."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "около 1615"
+  },
+  {
+    "id": "ru-jordaens-old-man",
+    "artist": "Jacob Jordaens",
+    "artistRu": "Якоб Йорданс",
+    "title": "Portrait of an Old Man",
+    "titleRu": "Портрет старика",
+    "year": "before 1641",
+    "size": "154 × 118.5 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "486",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=120",
+      "provenance": [
+        "В 1772 году картина поступила в Эрмитаж из парижского собрания Кроза.",
+        "The Hermitage acquired the painting in 1772 from the Crozat collection in Paris."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=120",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Надпись слева внизу указывает возраст модели — 73 года. Дата 1641 стоит на другой версии портрета.",
+      "The inscription at lower left gives the sitter’s age, 73. The date 1641 appears on another version of the portrait."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "до 1641"
+  },
+  {
+    "id": "ru-rubens-shepherds",
+    "artist": "Peter Paul Rubens",
+    "artistRu": "Питер Пауль Рубенс",
+    "title": "The Adoration of the Shepherds",
+    "titleRu": "Поклонение пастухов",
+    "year": "by early May 1608",
+    "size": "63.5 × 47 cm",
+    "medium": [
+      "холст, масло (перенесено с дерева в 1868 году)",
+      "oil on canvas (transferred from wood in 1868)"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "492",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=121",
+      "provenance": [
+        "В 1769 году картина поступила в Эрмитаж из дрезденского собрания Брюля.",
+        "The painting entered the Hermitage in 1769 from the Brühl collection in Dresden."
+      ],
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=123"
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=121",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Это эскиз для заказа в Фермо. Предельную дату автор статьи выводит из писем о ходе работы над большой картиной.",
+      "This is a sketch for the Fermo commission. Letters about the progress of the larger painting suggest an upper limit for the date."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "не позднее начала мая 1608 года"
+  },
+  {
+    "id": "ru-rubens-arch-ferdinand",
+    "artist": "Peter Paul Rubens",
+    "artistRu": "Питер Пауль Рубенс",
+    "title": "The Arch of Ferdinand",
+    "titleRu": "Арка Фердинанда",
+    "year": "before 24 November 1634",
+    "size": "104 × 72.5 cm",
+    "medium": [
+      "холст, масло (перенесено с дерева в 1864 году)",
+      "oil on canvas (transferred from wood in 1864)"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "502",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=129",
+      "provenance": [
+        "В 1779 году картина поступила в Эрмитаж из собрания Уолпола в английской усадьбе Хоутон-холл.",
+        "The Hermitage acquired the painting in 1779 from the Walpole collection at Houghton Hall, England."
+      ],
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=130"
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=129",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Эскиз арки для торжественного въезда в Антверпен. Документ от 24 ноября касается заказа её деревянного каркаса.",
+      "A sketch for the ceremonial entry into Antwerp. A document of 24 November records the commission for the wooden framework."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "до 24 ноября 1634 года"
+  },
+  {
+    "id": "ru-rubens-arch-hercules",
+    "artist": "Peter Paul Rubens",
+    "artistRu": "Питер Пауль Рубенс",
+    "title": "The Arch of Hercules",
+    "titleRu": "Арка Геркулеса",
+    "year": "after 5 January 1635",
+    "size": "103 × 72 cm",
+    "medium": [
+      "холст, масло (перенесено с дерева в 1871 году)",
+      "oil on canvas (transferred from wood in 1871)"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "503",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=130",
+      "provenance": [
+        "В 1779 году картина поступила в Эрмитаж из собрания Уолпола в английской усадьбе Хоутон-холл.",
+        "The Hermitage acquired the painting in 1779 from the Walpole collection at Houghton Hall, England."
+      ],
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=133"
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=130",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Дата связана с выделением денег на третью арку для Антверпена. Сравните эскиз с соседней в каталоге «Аркой Фердинанда».",
+      "The date follows the funding of a third arch for Antwerp. Compare the sketch with The Arch of Ferdinand in the preceding entry."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "после 5 января 1635 года"
+  },
+  {
+    "id": "ru-snyders-fruit",
+    "artist": "Frans Snyders",
+    "artistRu": "Франс Снейдерс",
+    "title": "Fruit in a Bowl on a Red Cloth",
+    "titleRu": "Фрукты в миске на красной скатерти",
+    "year": "ca. 1616",
+    "size": "59.8 × 90.8 cm",
+    "medium": [
+      "холст, масло (перенесено с дерева в 1867 году)",
+      "oil on canvas (transferred from wood in 1867)"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "612",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=135",
+      "provenance": [
+        "По данным каталога, натюрморт поступил в Эрмитаж до 1797 года.",
+        "The catalogue places the acquisition of the still life by the Hermitage before 1797."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=135",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Большая фаянсовая миска с фруктами повторяется в ранних натюрмортах Снейдерса. Для датировки автор каталога сравнивает несколько таких работ.",
+      "A large earthenware bowl of fruit recurs in Snyders’s early still lifes. The catalogue compares several of them to date this painting."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "около 1616"
+  },
+  {
+    "id": "ru-sweerts-young-man",
+    "artist": "Michael Sweerts",
+    "artistRu": "Михаэль Свертс",
+    "title": "Portrait of a Young Man (Self-portrait)",
+    "titleRu": "Портрет молодого человека (Автопортрет)",
+    "year": "1656",
+    "size": "114 × 92 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "3654",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=137",
+      "provenance": [
+        "В 1922 году Музей Академии художеств в Петрограде передал картину Эрмитажу.",
+        "The Museum of the Academy of Arts in Petrograd transferred the painting to the Hermitage in 1922."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=137",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Подпись и дату художник оставил на листке бумаги, прикреплённом к скатерти.",
+      "The artist placed his signature and date on a slip of paper attached to the tablecloth."
+    ],
+    "checked": "2026-12-15"
   }
 ];
 /** @type {OnViewEvent[]} */
@@ -43359,7 +44595,39 @@ const OV_EVENTS=[
       "ru-rembrandt-sacrifice-isaac",
       "ru-rembrandt-holy-family",
       "ru-rubens-roman-charity",
-      "ru-rubens-stone-carriers"
+      "ru-rubens-stone-carriers",
+      "ru-ter-borch-catrina",
+      "ru-ter-borch-lemonade",
+      "ru-ter-brugghen-concert",
+      "ru-cuyp-dairymaid",
+      "ru-eeckhout-abraham",
+      "ru-van-goyen-oak",
+      "ru-honthorst-gethsemane",
+      "ru-van-huysum-bouquet",
+      "ru-kalf-dessert",
+      "ru-lastman-canaan",
+      "ru-van-ostade-frozen",
+      "ru-potter-watchdog",
+      "ru-rembrandt-scholar",
+      "ru-rembrandt-haman",
+      "ru-rembrandt-old-jew",
+      "ru-ruisdael-grove",
+      "ru-ruisdael-norway",
+      "ru-stomer-esau",
+      "ru-van-de-velde-ships",
+      "ru-wttewael-baptism",
+      "ru-brueghel-egypt",
+      "ru-brueghel-village",
+      "ru-van-dyck-family",
+      "ru-van-dyck-danby",
+      "ru-fyt-hare",
+      "ru-jordaens-family",
+      "ru-jordaens-old-man",
+      "ru-rubens-shepherds",
+      "ru-rubens-arch-ferdinand",
+      "ru-rubens-arch-hercules",
+      "ru-snyders-fruit",
+      "ru-sweerts-young-man"
     ],
     "checked": "2026-12-15",
     "scalePair": [

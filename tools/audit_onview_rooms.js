@@ -4,8 +4,9 @@ const {server}=require('./audit_onview');
 const {chromium}=require('playwright');
 const {OV_COLLECTION}=require('./check_onview');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const ids=fs.readFileSync(path.join(__dirname,'../audit/on-view/evidence/petersburg-art.csv'),'utf8')
-  .trim().split(/\r?\n/).slice(1).map(s=>s.split(',')[0]);
+const ids=['petersburg-art','hermitage-met-1988'].flatMap(key=>
+  fs.readFileSync(path.join(__dirname,'../audit/on-view/evidence/'+key+'.csv'),'utf8')
+  .trim().split(/\r?\n/).slice(1).map(s=>s.split(',')[0]));
 async function audit(){
   await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
   const b=await chromium.launch({executablePath:process.env.CHROME,headless:true});
@@ -38,7 +39,7 @@ async function audit(){
         if(((await p.getAttribute('html','data-theme'))||'light')!==theme)await p.click('#themeBtn');
         for(const width of [1920,1440,834,390]){
           await p.setViewportSize({width,height:1100});
-          for(const id of ['ru-moller-gogol','ru-bonnard-paris-evening']){
+          for(const id of ['ru-moller-gogol','ru-bonnard-paris-evening','ru-rembrandt-haman','ru-brueghel-village']){
             await open(id);
             await p.evaluate(()=>document.fonts.ready);
             for(const sel of ['.ov-object','.ov-inventory','.ov-medium','.ov-docs']){
@@ -53,7 +54,7 @@ async function audit(){
       }
     }
     assert.deepEqual(errors,[]);
-    console.log('PASS ·',ids.length*2,'museum records, 32 display and collection layouts, five dated rooms and 36 owners');
+    console.log('PASS ·',ids.length*2,'museum records, 64 layouts, 32 historical displays, five dated rooms and 36 owner records');
   }finally{await b.close();}
 }
 audit().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());
