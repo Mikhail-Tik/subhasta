@@ -1300,3 +1300,16 @@ works' and the units' places from the plan (the plan draws the dispositions of 2
 - Schema 2.2, `TacticalBattle.literature: LiteraryLine[]` (`from`, `to`, `text` as printed, `author`, `work`, `year`, `timing`,
   `provenance`): built by `tools/gen_depth_1812.py` from `data/research/v49/literature_borodino.json` (V and S only); the ground draws
   the stanza in force as a captioned figure (opacity by the minute: five minutes in and out) and, in the lesson, as the lesson's line.
+
+## 43. ON VIEW (15 December 2026)
+
+- `src/data_onview.js` holds two independent sources per confirmed record. Each sale carries the amount in whole
+  units of its original currency, including buyer’s premium. A null `show` means that a public display after the sale
+  has yet to be established. Timed shows include both boundary dates. A permanent display requires a museum record.
+  `ovStatusAt` derives status from the dates and the site's local day. `checked` records the last editorial review.
+- `src/onview.js` renders `#onview` and `#onview/<id>` inside the app. Hammer links use the sale ID and validate
+  the artist, title, year and sale date. The separate Christie’s pilot leaves Hammer totals unchanged.
+  `#school/onview` opens a bilingual exercise in `src/school.js` backed by the Hockney record.
+- `build.py` validates the records before writing the site. Run `npm run test:onview` for schema and date cases,
+  then `npm run audit:onview` against the built site with Playwright Chromium or a local executable in `CHROME`.
+  [Source register, scope and checks](audit/on-view.md).

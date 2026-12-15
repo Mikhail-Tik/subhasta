@@ -20,7 +20,7 @@
 const path = require('path');
 const fs = require('fs');
 const ROOT = path.resolve(__dirname, '..');
-const FILE = 'file://' + path.join(ROOT, 'build/preview.html');
+const FILE = process.env.SUBHASTA_AUDIT_URL || 'file://' + path.join(ROOT, 'build/preview.html');
 const AXE = path.join(ROOT, 'node_modules/axe-core/axe.min.js');
 const CHROME = process.env.CHROME || '/opt/google/chrome/chrome';
 const args = process.argv.slice(2);

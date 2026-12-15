@@ -19,9 +19,100 @@ const SC_GROUND=[
   {n:'The sanctions and the money-laundering rules',what:'A designated person and a politically exposed one are two different things; the lists, the thresholds (£10,000 and €10,000), the beneficial owner, the duty to refuse and report; the cases where the controls caught the pattern.',tools:[['walls','The Walls'],['currents','The Currents'],['cases','The cases']]},
   {n:'The provenance and the title',what:'The 1933–45 gap and the 1970 gap, the Art Loss Register, the Getty Provenance Index, the museum record, the forgery as the museum catalogues it.',tools:[['ledger','The Ledger'],['walls','The Walls'],['eye','The Eye: the forger round']]},
   {n:'The market as it is now',what:'The tides and the temperatures of the rooms, the whispers and their outcomes, the week ahead, what the houses themselves are worth and where the value is left on the table.',tools:[['tides','The Tides'],['whispers','The Whispers'],['circle','The Circle: the company model']]}];
+/* Source exercise. The School and ON VIEW share the sale, press release and final exhibition record. */
+function scOpenOnView(){
+  const panel=$('#sc-onview');
+  panel.open=true;
+  focusEl($('summary',panel));
+  scrollToEl(panel);
+}
+function scOnViewLesson(panel,previous){
+  const ru=L10N.lang==='ru';
+  const t=(en,ruText)=>ru?ruText:en;
+  const {sale,show}=ON_VIEW.find(w=>w.id==='hockney-pool');
+  const source=(url,text)=>`<a href="${esc(url)}" target="_blank" rel="noopener">${text}</a>`;
+  const price='$'+sale.price.toLocaleString(ru?'ru-RU':'en-US');
+  const date=s=>new Date(s+'T00:00Z').toLocaleDateString(ru?'ru-RU':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+  const questions=[
+    {
+      prompt:t(`Which document confirms the price of ${price}?`,`Какой документ подтверждает цену ${price}?`),
+      options:[t('The Christie’s results','Итоги торгов Christie’s'),t('The Fondation’s press release','Пресс-релиз фонда')],
+      key:0,
+      why:t('The first page of the results lists the price for lot 9C. The heading says the buyer’s premium is included.',
+            'На первой странице итогов торгов найдите строку 9C. В шапке таблицы указано, что цена включает комиссию покупателя.')
+    },
+    {
+      prompt:t('How can we identify lot 9C in the exhibition?', 'Как узнать лот 9C среди экспонатов?'),
+      options:[t('Look for a pool by Hockney','Найти бассейн у Хокни'),t('Compare the full catalogue entries','Сверить полные описания работ')],
+      key:1,
+      why:t('The artist, motif and medium fit both paintings. Only the 1972 Portrait matches the full title, year and size of the lot. Both sources give 84 × 120 inches.',
+            'У обеих картин один автор, похожий сюжет и одна техника. Полное название, год и размеры лота совпали только с портретом 1972 года. В обоих источниках указано 84 × 120 дюймов.')
+    },
+    {
+      prompt:t('Can you see the painting in Paris today?', 'Можно ли увидеть картину в Париже сегодня?'),
+      options:[t('Yes, the Fondation lists it','Да, она есть на сайте фонда'),t('These sources cannot tell us','По этим источникам неизвестно')],
+      key:1,
+      why:t(`The February release announced a closing date of 31 August. The exhibition page confirms that the show ended on ${date(show.to)}. A visit today would require a current listing naming this painting.`,
+            `В февральском анонсе фонд указал 31 августа. По данным страницы выставки, показ завершился ${date(show.to)} Чтобы планировать визит, нужна актуальная афиша с названием картины.`)
+    }
+  ];
+  panel.open=previous?previous.open:location.hash==='#school/onview';
+  panel.innerHTML=`
+    <summary>
+      <span class="sc-ov-cap">${t('Source workshop · 3 questions','Практикум по работе с источниками · 3 вопроса')}</span>
+      <span class="sc-ov-title">${t('ON VIEW: The sale and the exhibition in separate sources','ON VIEW: Продажа и показ в разных источниках')}</span>
+    </summary>
+    <div class="sc-ov-body">
+      <div class="sc-ov-docs">
+        <article>
+          <h2>Christie’s · ${t('New York','Нью-Йорк')}</h2>
+          <p>${date(sale.date)} · ${t('Lot','Лот')} ${sale.lot} · ${price}</p>
+          <blockquote lang="en">David Hockney (b. 1937)<br><i>Portrait of an Artist (Pool with Two Figures)</i><br>acrylic on canvas<br>84 x 120 in. (213.5 x 305 cm.)<br>Painted in 1972.</blockquote>
+          ${source(sale.url,t('Catalogue, Details','Каталог, раздел Details'))}
+          ${source(sale.extraUrl,t('Results, p. 1','Итоги торгов, с. 1'))}
+        </article>
+        <article>
+          <h2>Fondation Louis Vuitton · ${t('Paris','Париж')}</h2>
+          <p>David Hockney 25 · ${t('9 April – 1 September 2025','9 апреля — 1 сентября 2025')}</p>
+          <blockquote lang="en">“… A Bigger Splash, 1967 and Portrait of An Artist (Pool with Two Figures), 1972.”</blockquote>
+          ${source(show.extraUrl+'#page=2',t('Press release, 19 February 2025, p. 2','Пресс-релиз, 19.02.2025, с. 2'))}
+          ${source(show.url,t('Exhibition dates and captions','Даты выставки и подписи'))}
+        </article>
+        <aside>
+          <h3>${t('Two pools, two canvases','Два бассейна, два холста')}</h3>
+          ${t('Both are acrylic on canvas. The Fondation gives 84 × 120 inches for the Portrait and 96 × 96 for A Bigger Splash.',
+             'Обе работы написаны акрилом на холсте. Фонд указывает для портрета 84 × 120 дюймов, для A Bigger Splash — 96 × 96.')}
+        </aside>
+      </div>
+      <div class="sc-ov-quiz">
+        ${questions.map((q,i)=>`<fieldset>
+          <legend><span class="sc-ov-cap">0${i+1}</span> ${q.prompt}</legend>
+          ${q.options.map((label,j)=>`<label><input type="radio" name="sc-ov-${i}" value="${j}">${label}</label>`).join('')}
+          <p role="status"></p>
+        </fieldset>`).join('')}
+        <a href="#onview/hockney-pool">${t('Read the ON VIEW record','Открыть карточку ON VIEW')} →</a>
+      </div>
+    </div>`;
+  $$('fieldset',panel).forEach((group,i)=>{
+    const q=questions[i];
+    const explain=()=>{
+      const correct=+($('input:checked',group).value)===q.key;
+      const result=$('[role="status"]',group);
+      result.classList.toggle('correct',correct);
+      result.textContent=(correct?t('Correct. ','Верно. '):t('Look again. ','Проверьте ещё раз. '))+q.why;
+    };
+    group.addEventListener('change',explain);
+    // Keep answers through a language switch without adding them to the 50-lesson progress count.
+    const old=previous&&$(`[name="sc-ov-${i}"]:checked`,previous);
+    if(old){$(`input[value="${old.value}"]`,group).checked=true;explain();}
+  });
+}
 function renderSchool(){const el=$('#v-school');if(!el)return;const S=scS();const D=scDone();const paths=S.paths||[];const total=paths.reduce((a,p)=>a+(p.lessons||[]).length,0);const done=Object.keys(D).filter(k=>D[k]).length;
   const kinds=[...new Set((S.courses||[]).map(c=>c.kind).filter(Boolean))];const akinds=[...new Set((S.archives||[]).map(a=>a.kind).filter(Boolean))];
-  el.innerHTML=`<h1 id="h-school">The School</h1><p class="lead">Ground under the feet. A person entering the art market needs to know where the records are, where the money moves, what the sanctions and the trade rules forbid and allow, and how the trade itself judges skill. This section teaches it with the terminal’s own engines: five paths of ten lessons, each with an exercise and an answer from an opened page; the daily drills of the Eye; the archives and the datasets with their access and cost; the skills the houses advertise; the courses with the price where the school itself states it; and what the trade says the education on offer lacks. ${S.asof?`Research of ${esc(fdate(S.asof))}.`:''}</p>
+  const previousWorkshop=$('#sc-onview',el);
+  el.innerHTML=`<h1 id="h-school">The School</h1>
+  <details id="sc-onview" data-l10n="no"></details>
+  <p class="lead">Ground under the feet. A person entering the art market needs to know where the records are, where the money moves, what the sanctions and the trade rules forbid and allow, and how the trade itself judges skill. This section teaches it with the terminal’s own engines: five paths of ten lessons, each with an exercise and an answer from an opened page; the daily drills of the Eye; the archives and the datasets with their access and cost; the skills the houses advertise; the courses with the price where the school itself states it; and what the trade says the education on offer lacks. ${S.asof?`Research of ${esc(fdate(S.asof))}.`:''}</p>
   <div class="sc-prog"><b>${done}</b> of ${total} lessons marked done on this device${done?` <button class="lk" id="scReset">reset</button>`:''}</div>
   <nav class="sc-nav" aria-label="The School’s sections">${[['paths','The paths'],['drills','The drills'],['ground','The ground'],['archives','The archives and the data'],['skills','The skills by role'],['courses','The courses'],['reading','The reading'],['critique','What the trade says']].map(x=>`<a href="#school" data-sc-jump="${x[0]}">${x[1]}</a>`).join('')}</nav>
   <section class="sc-sec" id="sc-paths"><h2>The paths</h2><p class="faint">Each lesson names the tool to use, sets an exercise and holds the answer from the page that states it. Mark a lesson done when your number matches.</p>
@@ -34,6 +125,7 @@ function renderSchool(){const el=$('#v-school');if(!el)return;const S=scS();cons
   <section class="sc-sec" id="sc-reading"><h2>The reading</h2><ul class="sc-reading">${(S.reading||[]).map(r=>`<li><b>${esc(r.n)}</b>${r.author?`, ${esc(r.author)}`:''}${r.year?` (${esc(r.year)})`:''}${r.teaches?`<div>${esc(r.teaches)}</div>`:''}${r.cited_by?`<div class="faint">Cited by: ${esc(r.cited_by)}</div>`:''}${(r.src||[]).length?`<div class="src">${scSrcs(r.src,2)}</div>`:''} ${scFlag(r.vf)}</li>`).join('')}</ul></section>
   <section class="sc-sec" id="sc-critique"><h2>What the trade says the education lacks</h2><div class="sc-crit">${(S.critique||[]).map(c=>`<div class="sc-c"><h3>${esc(c.n)}</h3><p>${esc(c.what)}</p><p class="faint">${esc(c.who||'')}</p>${(c.src||[]).length?`<div class="src">${scSrcs(c.src,2)}</div>`:''} ${scFlag(c.vf)}</div>`).join('')}</div>
    ${(S.unconfirmed||[]).length?`<details class="sc-unc"><summary>What could not be confirmed (${S.unconfirmed.length})</summary><ul>${S.unconfirmed.map(u=>`<li>${esc(u)}</li>`).join('')}</ul></details>`:''}</section>`;
+  scOnViewLesson($('#sc-onview',el),previousWorkshop);
   el.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.scDone){const d=scDone();d[t.dataset.scDone]=t.checked;store.set('school.done',d);const li=t.closest('.sc-lesson');if(li)li.classList.toggle('done',t.checked);const det=t.closest('.sc-path');if(det){const c=det.querySelector('.sc-cnt');const n=det.querySelectorAll('input[data-sc-done]:checked').length,N=det.querySelectorAll('input[data-sc-done]').length;if(c)c.textContent=`${n}/${N}`;}const pr=$('.sc-prog b',el);if(pr)pr.textContent=String(Object.values(scDone()).filter(Boolean).length);}});
   if(!el.__scBound){el.__scBound=1;el.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;
     if(t.dataset.scJump){e.preventDefault();const s=$('#sc-'+t.dataset.scJump,el);if(s)scrollToEl(s);return;}

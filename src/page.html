@@ -21,6 +21,7 @@
       <button data-v="ask" class="asknav">Ask</button>
       <button data-v="navigator">Navigator</button>
       <button data-v="hammer">Hammer</button>
+      <button data-v="onview" translate="no">On View</button>
       <button data-v="walls">Walls</button>
       <button class="morebtn" id="moreBtn" type="button" aria-expanded="false" aria-controls="navMore">More <span aria-hidden="true">▾</span></button>
       <div class="navmore" id="navMore" role="group" aria-label="More sections">
@@ -53,7 +54,7 @@
     </nav>
     <div class="tools">
       <button class="chip askchip" id="palBtn" title="Search everything, or ask the analyst (⌘K or Ctrl-K)"><span class="tx">Ask or search</span><span class="ic" aria-hidden="true">⌕</span> <kbd aria-hidden="true">⌘K</kbd></button>
-      <button class="chip lang" id="langBtn" type="button" translate="no" title="Русский" aria-label="Переключить на русский"><span class="tx">RU</span></button>
+      <button class="chip lang" id="langBtn" type="button" translate="no" title="Русский" aria-label="RU · Переключить на русский"><span class="tx">RU</span></button>
       <button class="chip" id="themeBtn" title="Switch between light and dark"><span class="tx">Theme</span><span class="ic" aria-hidden="true">◐</span></button>
       <button class="chip menu" id="menuBtn" aria-label="Sections menu" aria-controls="nav" aria-expanded="false">Menu</button>
     </div>
@@ -89,6 +90,7 @@
     <section class="view" id="v-houses" aria-label="Houses and players"></section>
     <section class="view" id="v-people" aria-label="People"></section>
     <section class="view" id="v-hammer" aria-label="Hammer results"></section>
+    <section class="view" id="v-onview" aria-label="ON VIEW" data-l10n="no"></section>
     <section class="view" id="v-signals" aria-label="Signals"></section>
     <section class="view" id="v-ledger" aria-label="Provenance ledger"></section>
     <section class="view" id="v-salon" aria-label="Salon"></section>
@@ -156,6 +158,7 @@
 /*__DATA_GEO__*/
 /*__DATA_ECON__*/
 /*__DATA_FIELD__*/
+/*__DATA_ONVIEW__*/
 const NGA=/*__NGA__*/[];
 /*__APP__*/
 /*__REEL__*/

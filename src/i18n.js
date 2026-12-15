@@ -53,6 +53,27 @@ function l10nObserve(on){if(typeof MutationObserver!=='function')return;if(on&&!
       if(!L10N.raf)L10N.raf=(window.requestAnimationFrame||setTimeout)(()=>{L10N.raf=0;const q=[...L10N.queued];L10N.queued.clear();L10N.obs.disconnect();try{for(const x of q)l10nNode(x);}finally{L10N.obs.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']});}});});
     L10N.obs.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']});}
   else if(!on&&L10N.obs){L10N.obs.disconnect();L10N.obs=null;}}
+// The masthead survives view redraws. Preserve the original nav labels for the return to English.
+const mastLabels=[];
+function l10nMast(){
+  const mast=$('.mast');
+  if(!mast)return;
+  if(!mastLabels.length){
+    mast.querySelectorAll('[aria-label],[title]').forEach(el=>{
+      if(el.closest('[translate="no"]'))return;
+      for(const key of ['aria-label','title']){
+        const attr=el.getAttributeNode(key);
+        if(attr)mastLabels.push([attr,attr.nodeValue]);
+      }
+    });
+    const nodes=document.createTreeWalker(mast,4);
+    while(nodes.nextNode()){
+      const node=nodes.currentNode;
+      if(node.nodeValue.trim()&&!node.parentElement.closest('[translate="no"]'))mastLabels.push([node,node.nodeValue]);
+    }
+  }
+  if(L10N.lang==='en')mastLabels.forEach(([node,en])=>{node.nodeValue=en;});
+}
 /* switch: load the pack if needed, set the data, redraw the view; the header button shows the other language */
 function l10nSet(lang,opts){lang=lang==='ru'?'ru':'en';try{localStorage.setItem('subhasta.lang',lang);}catch(e){}
   if(lang==='ru'&&!L10N.pack){if(L10N.busy)return;const u=l10nUrl();if(!u||typeof fetch!=='function'){L10N.failed=true;l10nButton();return;}L10N.busy=true;l10nButton();
@@ -61,9 +82,9 @@ function l10nSet(lang,opts){lang=lang==='ru'?'ru':'en';try{localStorage.setItem(
   if(was!==lang||(opts&&opts.force)){l10nApplyData(lang==='ru');l10nObserve(lang==='ru');if(typeof WIKI_PIC==='object'&&WIKI_PIC&&WIKI_PIC.clear)WIKI_PIC.clear();
     if(!(opts&&opts.quiet)){try{if(typeof rendered==='object'){for(const k of Object.keys(rendered))delete rendered[k];}if(typeof renderView==='function'&&typeof current==='string')renderView(current);}catch(e){}
       try{if(window.__WORLD&&typeof window.__WORLD.rebuild==='function')window.__WORLD.rebuild();}catch(e){}
-      if(lang==='ru')l10nNode(document.body);}}
+      l10nMast();if(lang==='ru')l10nNode(document.body);requestAnimationFrame(fitNav);}}
   l10nButton();}
-function l10nButton(){const b=document.getElementById('langBtn');if(!b)return;const ru=L10N.lang==='ru';b.querySelector('.tx').textContent=ru?'EN':'RU';b.setAttribute('aria-label',ru?'Switch to English':'Переключить на русский');b.title=L10N.failed?'The Russian texts could not be loaded here':ru?'English':'Русский';b.classList.toggle('busy',!!L10N.busy);b.setAttribute('translate','no');}
+function l10nButton(){const b=document.getElementById('langBtn');if(!b)return;const ru=L10N.lang==='ru';b.querySelector('.tx').textContent=ru?'EN':'RU';b.setAttribute('aria-label',ru?'EN · Switch to English':'RU · Переключить на русский');b.title=L10N.failed?'The Russian texts could not be loaded here':ru?'English':'Русский';b.classList.toggle('busy',!!L10N.busy);b.setAttribute('translate','no');}
 function l10nInit(){const b=document.getElementById('langBtn');if(b)b.addEventListener('click',()=>l10nSet(L10N.lang==='ru'?'en':'ru'));let s=null;try{s=localStorage.getItem('subhasta.lang');}catch(e){}if(s==='ru')l10nSet('ru');else l10nButton();}
 /* Wikipedia in the reader's language: the Russian title of an English article, through its language links (cached) */
 const L10N_WT=new Map();

@@ -1,0 +1,120 @@
+/* Use the site's paper, ink and Caslon. Keep the nav in one line before fitNav folds it. */
+@media(min-width:1101px){
+  .mast .in{gap:10px}
+  .mast .tools .chip{padding-inline:7px;letter-spacing:.08em}
+  body:not(.navtight) #nav>button{padding-inline:6px;letter-spacing:.08em}
+}
+#v-onview{--ov-gap:clamp(20px,4vw,64px);padding-bottom:20px;overflow-wrap:anywhere}
+#v-onview h1,#v-onview h2,#v-onview h3,#v-onview p{margin:0}
+#v-onview p{max-width:72ch;line-height:1.52}
+#v-onview small,.ov-medium{color:var(--ink3);display:block;font:14px/1.45 var(--ui)}
+.ov-lead{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:var(--ov-gap);margin:10px 0 32px}
+.ov-lead h1{font:normal clamp(56px,7vw,98px)/1 var(--display);letter-spacing:-.04em}
+.ov-lead h2{font:normal clamp(25px,2.4vw,35px)/1.14 var(--display);text-wrap:balance}
+#v-onview .ov-lead p{margin-top:10px;color:var(--ink2);font-size:16px}
+.ov-method{border-block:1px solid var(--rule2)}
+.ov-method summary{list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:13px 0;font:17px/1.4 var(--read)}
+.ov-method summary::-webkit-details-marker{display:none}
+.ov-method summary::after{content:"+";font:24px/1 var(--read)}
+.ov-method[open] summary::after{content:"−"}
+.ov-method summary:hover,.ov-method h3 b{color:var(--gilt)}
+.ov-method ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:0;padding:22px 0;border-top:1px solid var(--rule)}
+.ov-method h3{font:19px/1.35 var(--read)}
+.ov-method h3 b{font:13px var(--mono);margin-right:6px}
+#v-onview .ov-method p{color:var(--ink2);margin:8px 0}
+#v-onview .ov-pilot-note{max-width:none;border-top:1px solid var(--rule);padding:14px 0}
+.ov-filters{display:grid;grid-template-columns:1.35fr 1.35fr 1fr .85fr;gap:16px 24px;padding:26px 0 14px}
+.ov-filters label{min-width:0;display:block;font:13px/1.4 var(--ui);color:var(--ink2)}
+.ov-filters input[type=search],.ov-filters select{
+  width:100%;min-width:0;max-width:100%;height:44px;background-color:transparent;
+  color:var(--ink);border:0;border-bottom:1px solid var(--rule2);border-radius:0;
+  padding-left:0;font:16px var(--ui);text-overflow:ellipsis
+}
+.ov-filters select option{background:var(--paper);color:var(--ink)}
+.ov-tools{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;color:var(--ink3);font-size:13px}
+.ov-tools label{display:flex;align-items:center;gap:8px;margin-right:auto;cursor:pointer}
+.ov-tools input[type=checkbox]{appearance:auto;accent-color:var(--ink);width:16px;height:16px;margin:0}
+.ov-tools button{font:inherit;text-decoration:underline;text-underline-offset:3px;color:var(--ink2);min-height:34px}
+#ov-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+#ov-list li{border-bottom:1px solid var(--rule)}
+#ov-list .ov-row{color:var(--ink);display:grid;align-items:center;gap:20px;grid-template-columns:2fr 1fr 1.25fr 26px;padding:18px 0;text-decoration:none}
+#v-onview .ov-caption{display:block;font:500 12px/1.45 var(--ui);text-transform:uppercase;letter-spacing:.13em;color:var(--ink2)}
+.ov-work i{font:italic clamp(19px,1.55vw,23px)/1.36 var(--read)}
+#v-onview .ov-work small{display:inline;margin-left:3px}
+.ov-sale,.ov-situation{font:16px/1.4 var(--read)}
+#v-onview .ov-row small{margin-top:3px;font-size:13px}
+.ov-arrow{font:24px var(--read);text-align:right}
+.ov-row:is(:hover,:focus-visible) :is(i,.ov-arrow){color:var(--gilt)}
+.ov-row:is(:hover,:focus-visible) i{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.ov-empty{padding:44px 0;font:22px/1.35 var(--read)}
+.ov-rail,.ov-foot{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.ov-rail{border-bottom:1px solid var(--rule2);padding-bottom:15px;margin-bottom:28px}
+.ov-rail span{font:18px/1.4 var(--read);color:var(--gilt)}
+#ov-record h1{font:normal clamp(32px,4vw,58px)/1.08 var(--display);margin:8px 0 12px;text-wrap:balance}
+.ov-docs{display:grid;grid-template-columns:1fr 1fr;margin:26px 0;border-block:1px solid var(--rule2);padding:23px 0}
+.ov-docs section{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding-right:var(--ov-gap)}
+.ov-docs section+section{border-left:1px solid var(--rule2);padding-right:0;padding-left:var(--ov-gap)}
+#ov-record .ov-docs h2{color:var(--gilt)}
+#ov-record .ov-docs h3{font:normal clamp(24px,2.15vw,32px)/1.2 var(--display);margin:16px 0 5px}
+.ov-docs p{color:var(--ink2);font-size:16px}
+#ov-record .ov-price,#ov-record .ov-range{font:clamp(21px,1.9vw,28px)/1.35 var(--read);font-variant-numeric:tabular-nums;color:var(--ink);margin-top:16px}
+.ov-docs section>div{display:flex;gap:8px 24px;flex-wrap:wrap;margin-top:auto;padding-top:22px}
+.ov-timeline{padding-top:3px}
+.ov-track{display:grid;grid-template-columns:minmax(20%,1fr) 1.7fr minmax(20%,1fr);margin:18px 0 16px;gap:3%}
+.ov-track>div{position:relative;padding-top:15px}
+.ov-track>div:not(.ov-gap){border-top:1px solid var(--ink);font:18px/1.35 var(--read)}
+.ov-track>div:not(.ov-gap)::before{content:"";position:absolute;top:-5px;left:0;border-radius:50%;width:9px;height:9px;background:var(--ink)}
+.ov-track .ov-point{text-align:right}
+.ov-track .ov-point::before{left:auto!important;right:0}
+.ov-gap{border-top:1px dashed var(--rule2);color:var(--ink2);font-size:15px;text-align:center}
+.ov-track .ov-gap:last-child{grid-column:2/-1;text-align:left}
+#v-onview .ov-track small{margin-top:4px}
+.ov-foot{color:var(--ink3);padding:10px 0 18px}
+#rtbl a.ov-hammer{display:block;margin:6px 0 0 auto;max-width:224px;font:12px/1.45 var(--ui);white-space:normal;letter-spacing:normal;text-decoration:none;color:var(--ink2)}
+#rtbl a.ov-hammer span{color:var(--gilt);display:block;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:950px){
+  .ov-filters{grid-template-columns:1fr 1fr}
+  .ov-lead{grid-template-columns:auto 1fr}
+}
+@media(max-width:760px){
+  .ov-lead,.ov-method ol,.ov-docs{grid-template-columns:1fr}
+  .ov-lead{gap:16px;margin:4px 0 22px}
+  .ov-filters{gap:12px}
+  .ov-filters label:nth-child(-n+2){grid-column:1/-1}
+  .ov-tools label{width:100%;min-height:40px}
+  #ov-count{margin-right:auto}
+  #ov-list .ov-row{grid-template-columns:1fr 1.2fr 22px;gap:10px 12px}
+  .ov-work{grid-column:1/3}
+  .ov-arrow{grid-column:3;grid-row:1}
+  .ov-sale,.ov-situation{align-self:start;font-size:15px}
+  .ov-situation{grid-column:2/4}
+  .ov-docs section{padding-right:0}
+  .ov-docs section+section{border-top:1px solid var(--rule);padding:20px 0 0;margin-top:20px;border-left:0}
+  .ov-track{display:block}
+  .ov-track>div,.ov-track .ov-point,.ov-track .ov-gap{text-align:left;margin:10px 0;padding:0 0 0 20px;border-top:0!important}
+  .ov-track>div:not(.ov-gap){border-left:1px solid var(--ink)}
+  .ov-track .ov-gap{border-left:1px dashed var(--rule2);padding-block:12px}
+  .ov-track>div:not(.ov-gap)::before{top:0;left:-5px!important}
+  #rtbl a.ov-hammer{max-width:125px}
+}
+@media(max-width:460px){
+  .ov-filters{grid-template-columns:minmax(0,1fr)}
+  .ov-rail{margin-bottom:18px}
+}
+/* Make room for all nine section names and keep the language switch legible. */
+@media(min-width:1101px) and (max-width:1280px){
+  #palBtn .tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  #palBtn kbd{display:none}
+  #palBtn .ic{display:inline;font-size:20px}
+  body:not(.navtight) #nav>button{padding-inline:5px;letter-spacing:.07em}
+}
+@media(max-width:900px){
+  #langBtn .tx{position:static;width:auto;height:auto;clip:auto}
+  .mast .tools .ic{font-size:17px}
+}
+@media(max-width:410px){
+  .mast .in{gap:6px;padding-inline:10px}
+  .mast .brand .word{font-size:clamp(16px,5vw,20px);letter-spacing:.14em}
+  .mast .tools{gap:0;padding-left:2px}
+  .mast .tools .chip{padding-inline:4px;min-width:34px}
+}
