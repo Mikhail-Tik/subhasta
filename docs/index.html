@@ -86214,19 +86214,34 @@ const ovLabels={
 /** @param {string} key */
 const ovLabel=key=>ovText(...ovLabels[key]);
 /** @param {OnViewItem} w */
-const ovStatus=w=>ovStatusAt(w.show,w.collection&&w.show?ovDays.get(w.show.city)||NOW:NOW);
+const ovStatus=w=>ovStatusAt(w.show,w.show?ovDays.get(w.show.city)||NOW:NOW);
 /** A temporary exhibition in the same room can make an otherwise
  * permanent display uncertain. Keep the catalogue status visible.
  * @param {OnViewItem} w */
 const ovCaution=w=>!!w.checkAccess&&OV_EVENTS.some(e=>e.id===w.checkAccess&&ovEventStatus(e)==='current');
 /** @param {OnViewItem} w */
-const ovAvailable=w=>!ovCaution(w)&&['current','permanent'].includes(ovStatus(w));
+function ovDisplayClosed(w){
+  const x=w.show;
+  if(!x?.venueId||!['current','permanent'].includes(ovStatus(w)))return false;
+  const day=ovDays.get(x.city)||NOW;
+  // A dated one-off opening overrides the normal building calendar.
+  if(x.from&&x.from===x.to)return false;
+  if(ovClosedDays.get(x.venueId)?.has(day))return true;
+  return !!x.from&&ovDisplayExceptions.some(e=>e.venueId===x.venueId&&e.from===x.from&&
+    e.to===x.to&&e.workIds.includes(w.id)&&ovDayOff(e,day));
+}
+// These exceptions apply to a particular show, never to every object in the building.
+const ovDisplayExceptions=OV_EVENTS.filter(e=>e.category==='exhibition'&&e.calendar?.closedDates.length);
+/** @param {OnViewItem} w */
+const ovAvailable=w=>!ovCaution(w)&&['current','permanent'].includes(ovStatus(w))&&!ovDisplayClosed(w);
+/** @param {OnViewItem} w */
+const ovDisplayLabel=w=>ovDisplayClosed(w)?ovText('Сегодня закрыто','Closed today'):ovLabel(ovStatus(w));
 /** @param {{id: string, artist: string, title: string, year: string, date: string}} r */
 function ovHammerLink(r){
   const w=ovLots.get(r.id);
   if(!w||w.artist!==r.artist||(w.hammerTitle||w.title)!==r.title||(r.year&&!r.year.startsWith(w.hammerYear||w.year))||!r.date||!w.sale.date.startsWith(r.date))return '';
   return `<a class="ov-hammer" data-l10n="no" href="#onview/${w.id}">
-    ${esc(ovLot(w.sale))} · ${ovLabel(ovStatus(w))}
+    ${esc(ovLot(w.sale))} · ${ovDisplayLabel(w)}
     <span>${ovText('Открыть историю показа','View exhibition history')} →</span></a>`;
 }
 /** @param {string} url @param {string} label */
@@ -86267,6 +86282,7 @@ let ovVisible=[];
 const ovAllCities=[...new Set(ovAll.flatMap(w=>[ovOrigin(w),ovRouteStart(w),...(w.show?[w.show.city]:[])]))];
 /** @param {OnViewItem} w */
 function ovBadge(w){
+  if(ovDisplayClosed(w))return `<span class="ov-badge scheduled">${ovText('Сегодня закрыто','Closed today')}</span>`;
   const status=ovStatus(w);
   return `<span class="ov-badge ${status}">${ovLabel(status)}</span>`;
 }
@@ -86582,7 +86598,7 @@ function ovEvents(el,w){
   function select(step){
     $$('[data-ov-event]',el).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ovEvent===step)));
     $('.ov-evidence',el).textContent=step==='sale'?[s.house,ovLot(s),ovPrice(s),t('с комиссией покупателя','including buyer’s premium')].join(' · '):
-      step==='show'&&x?[x.title,x.venue,ovLabel(ovStatus(w))].join(' · '):gap+unknown;
+      step==='show'&&x?[x.title,x.venue,ovDisplayLabel(w)].join(' · '):gap+unknown;
     ovScene?.set(w,step==='sale'?s.city:step==='show'&&x?x.city:'');
   }
   $$('[data-ov-event]',el).forEach(b=>b.onclick=()=>select(b.dataset.ovEvent||'gap'));
@@ -86613,7 +86629,7 @@ function ovRecord(el,w){
       </section>
       <section><h2 class="ov-caption">${t('Публичный показ','Public display')}</h2>
         ${x?`<h3>${esc(x.title)}</h3><p>${esc(x.venue)}, ${esc(ovCity(x.city))}</p>
-          <p class="ov-range">${ovDates(x)}</p><small>${ovLabel(ovStatus(w))}</small>
+          <p class="ov-range">${ovDates(x)}</p><small>${ovDisplayLabel(w)}</small>
           <div>${ovSource(x.url,t('Страница организатора','Organiser’s record'))}
           ${x.extraUrl?ovSource(w.id==='hockney-pool'?x.extraUrl+'#page=2':x.extraUrl,w.id==='hockney-pool'?t('Пресс-релиз, с. 2','Press release, p. 2'):t('Материалы выставки','Exhibition material')):''}</div>`:
           `<h3>${ovLabel('missing')}</h3><p>${t('В проверенных документах нет записи, которая подтверждала бы показ этой работы после торгов. Возможно, её выставляли.',
@@ -87326,7 +87342,7 @@ function ovMuseumStory(w){
     <div class="ov-journey"><div>${sale?`${esc(ovCity(sale.city))} <em>${sale.date.slice(0,4)}</em>
       <small>${esc(t(...sale.label))} · ${t('Лот ','Lot ')}${esc(sale.lot)}</small>`:
       `${esc(ovCity(v.city))} <em>${t('Собрание','Collection')}</em><small>${esc(ovVenueName(v))}</small>`}</div>
-      ${x?`<p>${ovCaution(w)?t('В зале временная выставка. Уточните доступность.','Temporary exhibition in this room. Check access.'):x.permanent?t('Сверьте доступность зала перед визитом','Check gallery access before visiting'):ovDates(x)}</p>
+      ${x?`<p>${ovDisplayClosed(w)?ovDisplayLabel(w):ovCaution(w)?t('В зале временная выставка. Уточните доступность.','Temporary exhibition in this room. Check access.'):x.permanent?t('Сверьте доступность зала перед визитом','Check gallery access before visiting'):ovDates(x)}</p>
         <div>${esc(ovCity(x.city))}<small>${esc(ovShowName(x))}</small></div>`:`<p>${t('Место в экспозиции не подтверждено','Gallery display unconfirmed')}</p>`}
     </div>
     <div class="ov-end">${ovBadge(w)}<a href="#onview/${w.id}">${t('Открыть карточку','View work')} ${ovIcon('next')}</a></div>`;
@@ -87377,7 +87393,7 @@ function ovMuseumRecord(el,w){
       </section>
       <section><h2 class="ov-caption">${t('Публичный показ','Public display')}</h2>
         ${x?`<h3>${esc(ovShowName(x))}</h3><p>${esc(ovHall(x))}, ${esc(ovCity(x.city))}</p>${address}
-          <p class="ov-range">${ovDates(x)}</p><small>${ovCaution(w)?esc(t(...w.note)):x.galleryAsOf?t('Зал указан только на дату проверки. Уточните, где работа сегодня.','Gallery recorded only on the date checked. Verify the current display.'):x.permanent?t('Музей может временно снять работу с экспозиции. Проверьте зал перед визитом.','Works can be temporarily removed. Check the gallery before visiting.'):ovLabel(ovStatus(w))}</small>
+          <p class="ov-range">${ovDates(x)}</p><small>${ovDisplayClosed(w)?ovDisplayLabel(w):ovCaution(w)?esc(t(...w.note)):x.galleryAsOf?t('Зал указан только на дату проверки. Уточните, где работа сегодня.','Gallery recorded only on the date checked. Verify the current display.'):x.permanent?t('Музей может временно снять работу с экспозиции. Проверьте зал перед визитом.','Works can be temporarily removed. Check the gallery before visiting.'):ovLabel(ovStatus(w))}</small>
           <div>${ovSource(x.url,x.from&&x.url===m.url?t('Каталог музея · история выставок','Museum catalogue · exhibition history'):t('Сведения о показе','Display record'))}${x.extraUrl?ovSource(x.extraUrl,t('Материалы показа','Supporting documents')):''}</div>`:
           `<h3>${ovLabel('missing')}</h3><p>${t('Музей включил работу в каталог. Отдельного подтверждения показа в зале у нас пока нет.','The museum catalogues this work. We have yet to verify a gallery display.')}</p>`}
       </section>
@@ -87398,7 +87414,7 @@ function ovMuseumRecord(el,w){
     ovScene?.filter([route]);
     $$('[data-ov-visit]',el).forEach(b=>b.setAttribute('aria-pressed','false'));
     $$('[data-ov-event]',el).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ovEvent===step)));
-    $('.ov-evidence',el).textContent=step==='source'?t(...m.provenance):step==='show'&&x?[ovShowName(x),ovHall(x),ovLabel(ovStatus(w))].join(' · '):gap;
+    $('.ov-evidence',el).textContent=step==='source'?t(...m.provenance):step==='show'&&x?[ovShowName(x),ovHall(x),ovDisplayLabel(w)].join(' · '):gap;
     ovScene?.set(route,step==='source'?sale?.city||v.city:step==='show'&&x?x.city:'');
   }
   $$('[data-ov-event]',el).forEach(b=>b.onclick=()=>select(b.dataset.ovEvent||'gap'));
@@ -89818,7 +89834,7 @@ function ovFieldRecord(w,venueId){
   const display=x?.venueId===venueId,collection=m.venueId===venueId;
   const role=display&&collection?t('Собрание и показ','Collection and display'):
     display?t('Адрес показа','Display venue'):t('Адрес собрания','Collection venue');
-  const caution=ovCaution(w)?t('В зале временная выставка. Уточните доступность.','Temporary exhibition in this room. Check access.'):
+  const caution=ovDisplayClosed(w)?'':ovCaution(w)?t('В зале временная выставка. Уточните доступность.','Temporary exhibition in this room. Check access.'):
     x?.permanent?t('Сверьте доступность зала перед визитом.','Check gallery access before visiting.'):'';
   return `<div data-ol-work="${w.id}" data-ol-site="${display?(collection?'both':'display'):'collection'}">
     <span class="ov-caption">${role}</span>
@@ -89853,7 +89869,7 @@ function ovFieldNote(v,plan,day){
       <span class="ov-caption">${atSale?t('Место торгов','Auction venue'):t('Место показа','Display venue')}</span>
       <a href="#onview/${source.id}">${esc(ovArtist(source))} · ${esc(ovTitle(source))} →</a>
       ${atSale?`<p>${ovDate(source.sale.date)} · ${esc(ovLot(source.sale))} · ${ovPrice(source.sale)} ${t('с комиссией покупателя','including buyer’s premium')}</p>
-        ${ovSource(source.sale.url,t('Результат торгов','Auction result'))}`:source.show?`<p>${esc(ovShowName(source.show))} · ${ovDates(source.show)} · ${ovLabel(ovStatus(source))}</p>
+        ${ovSource(source.sale.url,t('Результат торгов','Auction result'))}`:source.show?`<p>${esc(ovShowName(source.show))} · ${ovDates(source.show)} · ${ovDisplayLabel(source)}</p>
         ${ovSource(source.show.url,t('Документ показа','Display record'))}`:''}</div>`:''}
     ${subject?ovFieldRecord(subject,v.venueId):!atSale&&!atDisplay&&match?.collection?`<div><span class="ov-caption">${t('Провенанс','Provenance')}</span>
       <a href="#onview/${match.id}">${esc(ovArtist(match))} · ${esc(ovTitle(match))} →</a>
@@ -90144,7 +90160,7 @@ function ovFieldView(el){
       const label=s.route?t('Тема прогулки','Walk theme'):t('К работе','Work');
       const name=event?t('К событию','Event')+' · '+t(...event.title):work?label+' · '+ovTitle(work):'';
       const status=event?ovEventLabel(event):work?esc(work.show?.venueId===s.target&&!ovCaution(work)?
-        ovLabel(ovStatus(work)):t('Доступ к работе не подтверждён','Access to this work is unconfirmed')):'';
+        ovDisplayLabel(work):t('Доступ к работе не подтверждён','Access to this work is unconfirmed')):'';
       source.innerHTML=`<span>← ${esc(name)}</span><small>${status}</small>`;
       source.title=name;
     }else{source.removeAttribute('href');source.removeAttribute('title');}

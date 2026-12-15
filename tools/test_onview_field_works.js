@@ -70,3 +70,40 @@ test('distinguish the owner and the display, a changed building, and an institut
   assert.doesNotMatch(ov.ovFieldNote(ov.ovVenue(stay.stops[0]),{...stay,subject:ownerOnly.id}),/data-ol-work=/);
   assert.equal(ov.ovFieldMuseum('hockney-pool','paris-fondation-louis-vuitton'),undefined);
 });
+
+test('catalogue and field note respect local closure days while retaining exhibition dates',()=>{
+  const a=vm.runInContext('({ovDays,ovStatus,ovAvailable,ovDisplayClosed,ovOnDay,OV_EVENTS,ovDisplayExceptions})',site);
+  const comedy=ov.ovWorks.get('ru-pushkin-van-loo-comedy');
+  const square=ov.ovWorks.get('ru-malevich-black-square');
+  const red=ov.ovWorks.get('ru-vangogh-red-vineyard-arles');
+  const programme=a.OV_EVENTS.find(e=>e.id==='pushkin-pompadour');
+  const prev=a.ovDays.get('Moscow'),lang=L10N.lang;
+  try{
+    a.ovDays.set('Moscow','2026-12-18');
+    assert.equal(a.ovOnDay(programme,'2026-12-18'),false);
+    assert.equal(a.ovStatus(comedy),'current');
+    assert.equal(a.ovAvailable(comedy),false);
+    L10N.lang='ru';assert.match(ov.ovBadge(comedy),/Сегодня закрыто/);
+    L10N.lang='en';assert.match(ov.ovBadge(comedy),/Closed today/);
+    a.ovDays.set('Moscow','2026-12-21');
+    assert.equal(a.ovStatus(square),'permanent');
+    assert.equal(a.ovAvailable(square),false);
+    assert.equal(a.ovAvailable(red),false);
+    a.ovDays.set('Moscow','2026-12-22');
+    assert.equal(a.ovAvailable(square),true);
+    assert.equal(a.ovAvailable(red),false);
+    assert.equal(a.ovAvailable(comedy),true);
+    const temporary={...programme,calendar:{closedDates:['2026-12-22']},workIds:[comedy.id]};
+    a.ovDisplayExceptions.push(temporary);
+    try{
+      assert.equal(a.ovAvailable(comedy),false);
+      assert.equal(a.ovAvailable(ov.ovWorks.get('ru-pushkin-van-loo-tragedy')),true);
+    }finally{a.ovDisplayExceptions.pop();}
+    a.ovDays.set('Moscow','2027-03-15');
+    assert.equal(a.ovStatus(comedy),'ended');
+    assert.equal(a.ovDisplayClosed(comedy),false);
+  }finally{
+    if(prev===undefined)a.ovDays.delete('Moscow');else a.ovDays.set('Moscow',prev);
+    L10N.lang=lang;
+  }
+});

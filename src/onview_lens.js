@@ -236,7 +236,7 @@ function ovFieldRecord(w,venueId){
   const display=x?.venueId===venueId,collection=m.venueId===venueId;
   const role=display&&collection?t('Собрание и показ','Collection and display'):
     display?t('Адрес показа','Display venue'):t('Адрес собрания','Collection venue');
-  const caution=ovCaution(w)?t('В зале временная выставка. Уточните доступность.','Temporary exhibition in this room. Check access.'):
+  const caution=ovDisplayClosed(w)?'':ovCaution(w)?t('В зале временная выставка. Уточните доступность.','Temporary exhibition in this room. Check access.'):
     x?.permanent?t('Сверьте доступность зала перед визитом.','Check gallery access before visiting.'):'';
   return `<div data-ol-work="${w.id}" data-ol-site="${display?(collection?'both':'display'):'collection'}">
     <span class="ov-caption">${role}</span>
@@ -271,7 +271,7 @@ function ovFieldNote(v,plan,day){
       <span class="ov-caption">${atSale?t('Место торгов','Auction venue'):t('Место показа','Display venue')}</span>
       <a href="#onview/${source.id}">${esc(ovArtist(source))} · ${esc(ovTitle(source))} →</a>
       ${atSale?`<p>${ovDate(source.sale.date)} · ${esc(ovLot(source.sale))} · ${ovPrice(source.sale)} ${t('с комиссией покупателя','including buyer’s premium')}</p>
-        ${ovSource(source.sale.url,t('Результат торгов','Auction result'))}`:source.show?`<p>${esc(ovShowName(source.show))} · ${ovDates(source.show)} · ${ovLabel(ovStatus(source))}</p>
+        ${ovSource(source.sale.url,t('Результат торгов','Auction result'))}`:source.show?`<p>${esc(ovShowName(source.show))} · ${ovDates(source.show)} · ${ovDisplayLabel(source)}</p>
         ${ovSource(source.show.url,t('Документ показа','Display record'))}`:''}</div>`:''}
     ${subject?ovFieldRecord(subject,v.venueId):!atSale&&!atDisplay&&match?.collection?`<div><span class="ov-caption">${t('Провенанс','Provenance')}</span>
       <a href="#onview/${match.id}">${esc(ovArtist(match))} · ${esc(ovTitle(match))} →</a>
@@ -562,7 +562,7 @@ function ovFieldView(el){
       const label=s.route?t('Тема прогулки','Walk theme'):t('К работе','Work');
       const name=event?t('К событию','Event')+' · '+t(...event.title):work?label+' · '+ovTitle(work):'';
       const status=event?ovEventLabel(event):work?esc(work.show?.venueId===s.target&&!ovCaution(work)?
-        ovLabel(ovStatus(work)):t('Доступ к работе не подтверждён','Access to this work is unconfirmed')):'';
+        ovDisplayLabel(work):t('Доступ к работе не подтверждён','Access to this work is unconfirmed')):'';
       source.innerHTML=`<span>← ${esc(name)}</span><small>${status}</small>`;
       source.title=name;
     }else{source.removeAttribute('href');source.removeAttribute('title');}

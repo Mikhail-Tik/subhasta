@@ -57,19 +57,34 @@ const ovLabels={
 /** @param {string} key */
 const ovLabel=key=>ovText(...ovLabels[key]);
 /** @param {OnViewItem} w */
-const ovStatus=w=>ovStatusAt(w.show,w.collection&&w.show?ovDays.get(w.show.city)||NOW:NOW);
+const ovStatus=w=>ovStatusAt(w.show,w.show?ovDays.get(w.show.city)||NOW:NOW);
 /** A temporary exhibition in the same room can make an otherwise
  * permanent display uncertain. Keep the catalogue status visible.
  * @param {OnViewItem} w */
 const ovCaution=w=>!!w.checkAccess&&OV_EVENTS.some(e=>e.id===w.checkAccess&&ovEventStatus(e)==='current');
 /** @param {OnViewItem} w */
-const ovAvailable=w=>!ovCaution(w)&&['current','permanent'].includes(ovStatus(w));
+function ovDisplayClosed(w){
+  const x=w.show;
+  if(!x?.venueId||!['current','permanent'].includes(ovStatus(w)))return false;
+  const day=ovDays.get(x.city)||NOW;
+  // A dated one-off opening overrides the normal building calendar.
+  if(x.from&&x.from===x.to)return false;
+  if(ovClosedDays.get(x.venueId)?.has(day))return true;
+  return !!x.from&&ovDisplayExceptions.some(e=>e.venueId===x.venueId&&e.from===x.from&&
+    e.to===x.to&&e.workIds.includes(w.id)&&ovDayOff(e,day));
+}
+// These exceptions apply to a particular show, never to every object in the building.
+const ovDisplayExceptions=OV_EVENTS.filter(e=>e.category==='exhibition'&&e.calendar?.closedDates.length);
+/** @param {OnViewItem} w */
+const ovAvailable=w=>!ovCaution(w)&&['current','permanent'].includes(ovStatus(w))&&!ovDisplayClosed(w);
+/** @param {OnViewItem} w */
+const ovDisplayLabel=w=>ovDisplayClosed(w)?ovText('Сегодня закрыто','Closed today'):ovLabel(ovStatus(w));
 /** @param {{id: string, artist: string, title: string, year: string, date: string}} r */
 function ovHammerLink(r){
   const w=ovLots.get(r.id);
   if(!w||w.artist!==r.artist||(w.hammerTitle||w.title)!==r.title||(r.year&&!r.year.startsWith(w.hammerYear||w.year))||!r.date||!w.sale.date.startsWith(r.date))return '';
   return `<a class="ov-hammer" data-l10n="no" href="#onview/${w.id}">
-    ${esc(ovLot(w.sale))} · ${ovLabel(ovStatus(w))}
+    ${esc(ovLot(w.sale))} · ${ovDisplayLabel(w)}
     <span>${ovText('Открыть историю показа','View exhibition history')} →</span></a>`;
 }
 /** @param {string} url @param {string} label */
@@ -110,6 +125,7 @@ let ovVisible=[];
 const ovAllCities=[...new Set(ovAll.flatMap(w=>[ovOrigin(w),ovRouteStart(w),...(w.show?[w.show.city]:[])]))];
 /** @param {OnViewItem} w */
 function ovBadge(w){
+  if(ovDisplayClosed(w))return `<span class="ov-badge scheduled">${ovText('Сегодня закрыто','Closed today')}</span>`;
   const status=ovStatus(w);
   return `<span class="ov-badge ${status}">${ovLabel(status)}</span>`;
 }
@@ -425,7 +441,7 @@ function ovEvents(el,w){
   function select(step){
     $$('[data-ov-event]',el).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ovEvent===step)));
     $('.ov-evidence',el).textContent=step==='sale'?[s.house,ovLot(s),ovPrice(s),t('с комиссией покупателя','including buyer’s premium')].join(' · '):
-      step==='show'&&x?[x.title,x.venue,ovLabel(ovStatus(w))].join(' · '):gap+unknown;
+      step==='show'&&x?[x.title,x.venue,ovDisplayLabel(w)].join(' · '):gap+unknown;
     ovScene?.set(w,step==='sale'?s.city:step==='show'&&x?x.city:'');
   }
   $$('[data-ov-event]',el).forEach(b=>b.onclick=()=>select(b.dataset.ovEvent||'gap'));
@@ -456,7 +472,7 @@ function ovRecord(el,w){
       </section>
       <section><h2 class="ov-caption">${t('Публичный показ','Public display')}</h2>
         ${x?`<h3>${esc(x.title)}</h3><p>${esc(x.venue)}, ${esc(ovCity(x.city))}</p>
-          <p class="ov-range">${ovDates(x)}</p><small>${ovLabel(ovStatus(w))}</small>
+          <p class="ov-range">${ovDates(x)}</p><small>${ovDisplayLabel(w)}</small>
           <div>${ovSource(x.url,t('Страница организатора','Organiser’s record'))}
           ${x.extraUrl?ovSource(w.id==='hockney-pool'?x.extraUrl+'#page=2':x.extraUrl,w.id==='hockney-pool'?t('Пресс-релиз, с. 2','Press release, p. 2'):t('Материалы выставки','Exhibition material')):''}</div>`:
           `<h3>${ovLabel('missing')}</h3><p>${t('В проверенных документах нет записи, которая подтверждала бы показ этой работы после торгов. Возможно, её выставляли.',

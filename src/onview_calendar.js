@@ -681,7 +681,7 @@ function ovMuseumStory(w){
     <div class="ov-journey"><div>${sale?`${esc(ovCity(sale.city))} <em>${sale.date.slice(0,4)}</em>
       <small>${esc(t(...sale.label))} · ${t('Лот ','Lot ')}${esc(sale.lot)}</small>`:
       `${esc(ovCity(v.city))} <em>${t('Собрание','Collection')}</em><small>${esc(ovVenueName(v))}</small>`}</div>
-      ${x?`<p>${ovCaution(w)?t('В зале временная выставка. Уточните доступность.','Temporary exhibition in this room. Check access.'):x.permanent?t('Сверьте доступность зала перед визитом','Check gallery access before visiting'):ovDates(x)}</p>
+      ${x?`<p>${ovDisplayClosed(w)?ovDisplayLabel(w):ovCaution(w)?t('В зале временная выставка. Уточните доступность.','Temporary exhibition in this room. Check access.'):x.permanent?t('Сверьте доступность зала перед визитом','Check gallery access before visiting'):ovDates(x)}</p>
         <div>${esc(ovCity(x.city))}<small>${esc(ovShowName(x))}</small></div>`:`<p>${t('Место в экспозиции не подтверждено','Gallery display unconfirmed')}</p>`}
     </div>
     <div class="ov-end">${ovBadge(w)}<a href="#onview/${w.id}">${t('Открыть карточку','View work')} ${ovIcon('next')}</a></div>`;
@@ -732,7 +732,7 @@ function ovMuseumRecord(el,w){
       </section>
       <section><h2 class="ov-caption">${t('Публичный показ','Public display')}</h2>
         ${x?`<h3>${esc(ovShowName(x))}</h3><p>${esc(ovHall(x))}, ${esc(ovCity(x.city))}</p>${address}
-          <p class="ov-range">${ovDates(x)}</p><small>${ovCaution(w)?esc(t(...w.note)):x.galleryAsOf?t('Зал указан только на дату проверки. Уточните, где работа сегодня.','Gallery recorded only on the date checked. Verify the current display.'):x.permanent?t('Музей может временно снять работу с экспозиции. Проверьте зал перед визитом.','Works can be temporarily removed. Check the gallery before visiting.'):ovLabel(ovStatus(w))}</small>
+          <p class="ov-range">${ovDates(x)}</p><small>${ovDisplayClosed(w)?ovDisplayLabel(w):ovCaution(w)?esc(t(...w.note)):x.galleryAsOf?t('Зал указан только на дату проверки. Уточните, где работа сегодня.','Gallery recorded only on the date checked. Verify the current display.'):x.permanent?t('Музей может временно снять работу с экспозиции. Проверьте зал перед визитом.','Works can be temporarily removed. Check the gallery before visiting.'):ovLabel(ovStatus(w))}</small>
           <div>${ovSource(x.url,x.from&&x.url===m.url?t('Каталог музея · история выставок','Museum catalogue · exhibition history'):t('Сведения о показе','Display record'))}${x.extraUrl?ovSource(x.extraUrl,t('Материалы показа','Supporting documents')):''}</div>`:
           `<h3>${ovLabel('missing')}</h3><p>${t('Музей включил работу в каталог. Отдельного подтверждения показа в зале у нас пока нет.','The museum catalogues this work. We have yet to verify a gallery display.')}</p>`}
       </section>
@@ -753,7 +753,7 @@ function ovMuseumRecord(el,w){
     ovScene?.filter([route]);
     $$('[data-ov-visit]',el).forEach(b=>b.setAttribute('aria-pressed','false'));
     $$('[data-ov-event]',el).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ovEvent===step)));
-    $('.ov-evidence',el).textContent=step==='source'?t(...m.provenance):step==='show'&&x?[ovShowName(x),ovHall(x),ovLabel(ovStatus(w))].join(' · '):gap;
+    $('.ov-evidence',el).textContent=step==='source'?t(...m.provenance):step==='show'&&x?[ovShowName(x),ovHall(x),ovDisplayLabel(w)].join(' · '):gap;
     ovScene?.set(route,step==='source'?sale?.city||v.city:step==='show'&&x?x.city:'');
   }
   $$('[data-ov-event]',el).forEach(b=>b.onclick=()=>select(b.dataset.ovEvent||'gap'));
