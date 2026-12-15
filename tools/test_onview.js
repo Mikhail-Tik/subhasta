@@ -1542,3 +1542,23 @@ test('published hours for architectural lectures, ballets and timed tours',()=>{
   }
 });
 require('./test_onview_diary');
+
+test('five regional walks compare two independent local records',()=>{
+  const {OV_WALKS,OV_QUIZZES,OV_FOOT,ovSections,ovQuizRoute}=require('./check_onview');
+  const seen=new Set();
+  for(const [id,m,t] of [['kzn-two-banks', 193, 3], ['nn-winter-games', 785, 10], ['venice-drawing-glass', 973, 13], ['spb-fan-dream', 944, 13], ['venice-two-views', 1026, 14]]){
+    const {stops}=OV_WALKS.find(r=>r.routeId===id);
+    assert.equal(ovQuizRoute(stops).routeId,id);
+    const legs=stops.slice(1).map((v,i)=>OV_FOOT[stops[i]][v]);
+    assert.equal(ovSections(stops).length,legs.length);
+    assert.equal(legs.reduce((v,x)=>v+x[0],0),m);
+    assert.equal(legs.reduce((v,x)=>v+x[1],0),t);
+    const [a,b,pair]=OV_QUIZZES[id];
+    assert(a.routeOnly&&b.routeOnly);
+    assert.equal(a.events.length,1);
+    assert.equal(b.events.length,1);
+    assert.deepEqual([...pair.events].sort(),[a.events[0],b.events[0]].sort());
+    for(const q of [a,b,pair])seen.add(q.question[0]);
+  }
+  assert.equal(seen.size,15);
+});

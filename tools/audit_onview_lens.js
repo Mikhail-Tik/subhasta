@@ -297,7 +297,7 @@ async function audit(){
       const slots=stops.length===2?[0,1,1]:stops.length===3?[0,1,2]:[1,2,3];
       await p.goto(url+'plan/'+slug);
       await p.waitForFunction(id=>document.querySelector('#ow-template')?.value===id,slug);
-      if(shots&&['moscow-room-memory','petersburg-set-design','yar-volga','yar-governor-hill','tul-stage','spb-actors','paris-marais','msk-pocket-show','msk-arbat-fable','spb-gart-duet','spb-suitcase','spb-poem-score'].includes(slug)){
+      if(shots&&['moscow-room-memory','petersburg-set-design','yar-volga','yar-governor-hill','tul-stage','spb-actors','paris-marais','msk-pocket-show','msk-arbat-fable','spb-gart-duet','spb-suitcase','spb-poem-score','kzn-two-banks','nn-winter-games','venice-drawing-glass','spb-fan-dream','venice-two-views'].includes(slug)){
         await p.setViewportSize({width:1440,height:2000});
         await get('.ow-layout').screenshot({path:shots+'/'+slug+'.jpg',quality:90});
       }
@@ -311,8 +311,12 @@ async function audit(){
           const rows=await get('.ol-quiz [data-question]').evaluateAll(rows=>rows.map(r=>Number(r.dataset.question)));
           for(const i of rows){
             const q=questions[i];
-            const address=q.events?.length?OV_EVENTS.find(e=>e.id===q.events[0]).venueId:stops[slots[i]];
+            const docs=(q.events||[]).map(id=>OV_EVENTS.find(e=>e.id===id).venueId);
+            const address=i===2&&docs.length>1?stops[Math.max(...docs.map(id=>stops.indexOf(id)))]:docs[0]||stops[slots[i]];
             assert.equal(address,current,slug+' / '+i);
+            const row=get('[data-question="'+i+'"]');
+            const answerGroup=row.getByRole('group',{name:await row.locator('h4').textContent(),exact:true});
+            assert.equal(await answerGroup.getByRole('button').count(),q.choices.length,slug+' / '+i);
             const proofs=get('[data-question="'+i+'"] a[href^="https://"]');
             assert(await proofs.count()>=q.works.length+(q.events?.length||0));
             if(slug==='yar-volga'&&!i){
@@ -327,6 +331,9 @@ async function audit(){
         }
         if(!await get('[data-ol-next]').count())break;
         await click('[data-ol-next]');
+      }
+      if(['kzn-two-banks','nn-winter-games','venice-drawing-glass','spb-fan-dream','venice-two-views'].includes(slug)){
+        assert.deepEqual(visited,[0,1,2],slug);
       }
       assert.deepEqual(visited.sort(),[0,1,2]);
       await click('#ol-tip > a');

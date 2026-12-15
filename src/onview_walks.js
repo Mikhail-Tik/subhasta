@@ -1026,7 +1026,7 @@ function ovWalkView(el,p){
               ${p.when?`<div class="ow-pair-time" data-eta="${id}" aria-live="polite"></div>`:''}
               ${missed?`<small class="ow-omitted">${esc(t(...missed.title))} · ${t('На эту дату нет подтверждения. Программа не добавлена.','Not confirmed for this date. This option leaves the programme out.')}</small>`:''}
               ${menu.length?`<details class="ow-pick" data-pick-at="${id}" data-pick-day="${day}">
-                <summary>${t('Афиша','Listings')} · ${entries.length}</summary>
+                <summary aria-label="${t('Афиша','Listings')} · ${entries.length} · ${esc(ovVenueName(ovVenue(id)))}">${t('Афиша','Listings')} · ${entries.length}</summary>
                 ${pinned===id?`<small>${fixed?t('Для замены выберите «Без закрепления».','Select “No fixed event” to change it.'):t('Для замены снимите отметку «Оставить событие».','Uncheck “Keep this event” to change it.')}</small>`:''}
                 <div>${menu.map(e=>`<div>
                   <button aria-pressed="${e===active}" data-choose-event="${e.id}" ${pinned===id?'disabled':''}>${esc(t(...e.title))}</button>
@@ -1356,11 +1356,11 @@ function ovEventQuestions(plan,only){
     if(!q||existing?.includes(q))return '';
     return `<div class="ow-question" data-check-event="${event.id}">
       <div><span class="ov-caption">0${i+1} · ${esc(ovVenueName(ovVenue(id)))}</span>
-        <h4>${esc(t(...q.question))}</h4>
+        <h4 id="ow-programme-${event.id}">${esc(t(...q.question))}</h4>
         <div class="ow-quiz-doc">${ovSource(event.url,t('Документ организатора →','Organiser’s record →'))}
         <a href="#onview/events/${event.id}">${esc(t(...event.title))} · ${esc(ovPeriod(event))} →</a></div>
       </div>
-      <div>${q.choices.map((a,j)=>`<button data-check-choice="${j}" aria-pressed="false">${esc(t(...a))}</button>`).join('')}
+      <div role="group" aria-labelledby="ow-programme-${event.id}">${q.choices.map((a,j)=>`<button data-check-choice="${j}" aria-pressed="false">${esc(t(...a))}</button>`).join('')}
         <p role="status"></p></div>
     </div>`;
   }).join('');
@@ -1404,7 +1404,7 @@ function ovQuizMarkup(quiz,subset){
     ${quiz.some(q=>q.works.length)?`<small>${t('Для сверки откройте музейные карточки. Работа может находиться в другом городе.','Use the museum records for comparison. The work may be in a different city.')}</small>`:''}
     <p>${t('Один читает документ, другой отвечает. После каждого вопроса меняйтесь ролями. Играть можно с улицы.','One person reads the record, the other answers. Swap roles after each question. You can play outdoors.')}</p>
     ${quiz.map((q,i)=>subset&&!subset.includes(i)?'':`<div class="ow-question" data-question="${i}">
-      <div><span class="ov-caption">0${i+1}</span><h4>${esc(t(...q.question))}</h4>
+      <div><span class="ov-caption">0${i+1}</span><h4 id="ow-question-${i}">${esc(t(...q.question))}</h4>
         ${(q.events||[]).map(id=>{
           const e=ovEventIndex.get(id);
           if(!e)return '';
@@ -1419,7 +1419,7 @@ function ovQuizMarkup(quiz,subset){
           return `<div>${ovSource(w.collection.url,ovArtist(w)+' · '+w.collection.inventory+' →')}
             ${study?ovSource(study,t('Эскиз · Ж-7928 →','Study · Ж-7928 →')):''}${details?ovSource(details,t('Показ →','Display →')):''}<a href="#onview/${w.id}">${t('Карточка','Work record')} →</a></div>`;
         }).join(' ')}</div>
-      <div>${q.choices.map((a,j)=>`<button data-answer="${j}" aria-pressed="false">${esc(t(...a))}</button>`).join('')}<p role="status"></p></div>
+      <div role="group" aria-labelledby="ow-question-${i}">${q.choices.map((a,j)=>`<button data-answer="${j}" aria-pressed="false">${esc(t(...a))}</button>`).join('')}<p role="status"></p></div>
     </div>`).join('')}
     ${subset?'':`<button id="ow-retry">${t('Начать заново','Play again')}</button>`}
   </section>`;

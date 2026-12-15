@@ -117,6 +117,22 @@ async function audit(){
       if(await page.getAttribute('html','lang')!==lang)await page.click('#langBtn');
       await page.waitForSelector('html[lang='+lang+']');
       const done=new Set(),index=lang==='ru'?0:1;
+      // The two 'Listings · 1' disclosures need different accessible names.
+      await page.goto(base+'venice-rezzonico.venice-accademia~art~4~2026-12-26T11:00~venice-rubelli');
+      await page.waitForSelector('#ow-pin',{state:'attached'});
+      await get('.ow-find:not(.ow-agenda)').evaluate(el=>el.open=true);
+      await page.click('[data-budget="15"]');
+      await page.click('[data-find="friends"]');
+      await get('#ow-first').selectOption('art');
+      await get('#ow-second').selectOption('history');
+      const pair=get('.ow-pair').filter({has:get('[data-pick-at="venice-guggenheim"]')});
+      const names=await pair.locator('.ow-pick summary').evaluateAll(nodes=>nodes.map(s=>{
+        const venue=s.closest('.ow-pick').parentElement.querySelector('span').textContent;
+        return [s.getAttribute('aria-label'),s.textContent+' · '+venue];
+      }));
+      assert.equal(names.length,2);
+      for(const [name,expected] of names)assert.equal(name,expected);
+      assert.notEqual(names[0][0],names[1][0]);
       for(const {code,ids} of plans){
         await page.goto(base+code);
         await page.waitForFunction(pair=>[...document.querySelectorAll('[data-selected-event]')].map(e=>e.dataset.selectedEvent).join('.')===pair,ids.join('.'));
@@ -136,6 +152,8 @@ async function audit(){
           const key=idx<0?'data-check-choice':'data-answer';
           assert.equal(await row.count(),1,id);
           assert.equal(await row.locator('h4').textContent(),q.question[index]);
+          const group=row.getByRole('group',{name:q.question[index],exact:true});
+          assert.equal(await group.getByRole('button').count(),q.choices.length,id);
           assert.equal(await row.locator('.ow-quiz-doc a').first().getAttribute('href'),events.get(id).url);
           for(const choice of [(q.correct+1)%q.choices.length,q.correct]){
             await row.locator('['+key+'="'+choice+'"]').click();

@@ -513,9 +513,13 @@ function ovFieldView(el){
       const stops=core?.stops||ids;
       const questionSlots=ovTaskSlots(stops.length);
       // An event question follows the venue that supplied the document.
+      // A final comparison waits for the last of the referenced stops.
       // Other questions follow the same three stops as the observation cards.
       const subset=quiz?.flatMap((q,i)=>{
-        const at=q.events?.[0]?ovEventIndex.get(q.events[0])?.venueId:stops[questionSlots[i]];
+        const sites=(q.events||[]).map(id=>ovEventIndex.get(id)?.venueId);
+        const at=i===quiz.length-1&&sites.length>1
+          ?stops.filter(id=>sites.includes(id)).pop()
+          :sites[0]||stops[questionSlots[i]];
         return at===v.venueId?[i]:[];
       });
       const listing=ovEventQuestions(s.route,v.venueId);
