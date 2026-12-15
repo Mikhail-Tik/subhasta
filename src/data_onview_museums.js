@@ -13386,6 +13386,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/435641",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1974-venetian": "https://www.metmuseum.org/art/collection/search/435641"
     }
   },
   {
@@ -13667,6 +13670,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/435817",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-2007-age-rembrandt": "https://www.metmuseum.org/art/collection/search/435817"
     }
   },
   {
@@ -13850,7 +13856,8 @@ const OV_COLLECTION=[
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "eventSources": {
-      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/435851"
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/435851",
+      "met-1974-venetian": "https://www.metmuseum.org/art/collection/search/435851"
     }
   },
   {
@@ -14350,6 +14357,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/436095",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1973-van-gogh-critic": "https://www.metmuseum.org/art/collection/search/436095"
     }
   },
   {
@@ -14535,7 +14545,9 @@ const OV_COLLECTION=[
     "eventSources": {
       "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436121",
       "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/436121",
-      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436121"
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436121",
+      "met-2018-private-gardens": "https://www.metmuseum.org/art/collection/search/436121",
+      "met-1994-origins": "https://www.metmuseum.org/art/collection/search/436121"
     }
   },
   {
@@ -14811,7 +14823,9 @@ const OV_COLLECTION=[
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "eventSources": {
-      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/436528"
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/436528",
+      "met-2018-private-gardens": "https://www.metmuseum.org/art/collection/search/436528",
+      "met-1973-van-gogh-critic": "https://www.metmuseum.org/art/collection/search/436528"
     }
   },
   {
@@ -14991,7 +15005,8 @@ const OV_COLLECTION=[
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "eventSources": {
-      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436573"
+      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436573",
+      "met-2028-cassatt": "https://www.metmuseum.org/art/collection/search/436573"
     }
   },
   {
@@ -15179,6 +15194,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/436622",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-2007-age-rembrandt": "https://www.metmuseum.org/art/collection/search/436622"
     }
   },
   {
@@ -15634,7 +15652,9 @@ const OV_COLLECTION=[
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "eventSources": {
-      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/436964"
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/436964",
+      "met-2013-fashion": "https://www.metmuseum.org/art/collection/search/436964",
+      "met-1994-origins": "https://www.metmuseum.org/art/collection/search/436964"
     }
   },
   {
@@ -15849,7 +15869,10 @@ const OV_COLLECTION=[
       "Дерево назвали в честь швейцарского художника Карла Бодмера. Он показал свой вид дуба в Салоне за пятнадцать лет до работы Моне.",
       "The tree took its name from Swiss artist Karl Bodmer. His painting of the oak appeared at the Salon fifteen years before Monet’s version."
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "eventSources": {
+      "met-2018-private-gardens": "https://www.metmuseum.org/art/collection/search/437131"
+    }
   },
   {
     "id": "met-437133",
@@ -15887,7 +15910,9 @@ const OV_COLLECTION=[
     ],
     "checked": "2026-12-15",
     "eventSources": {
-      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/437133"
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/437133",
+      "met-2018-private-gardens": "https://www.metmuseum.org/art/collection/search/437133",
+      "met-1994-origins": "https://www.metmuseum.org/art/collection/search/437133"
     }
   },
   {
@@ -15969,7 +15994,11 @@ const OV_COLLECTION=[
       "Модель позировала в парижской квартире художницы. Музей датирует холст приблизительно 1879 годом.",
       "The model sat in the painter’s Paris apartment. The Met dates the canvas to about 1879."
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "eventSources": {
+      "met-2013-fashion": "https://www.metmuseum.org/art/collection/search/437160",
+      "met-2018-private-gardens": "https://www.metmuseum.org/art/collection/search/437160"
+    }
   },
   {
     "id": "met-437299",
@@ -16016,7 +16045,8 @@ const OV_COLLECTION=[
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "eventSources": {
-      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/437299"
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/437299",
+      "met-1994-origins": "https://www.metmuseum.org/art/collection/search/437299"
     }
   },
   {
@@ -16244,6 +16274,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/437397",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-2007-age-rembrandt": "https://www.metmuseum.org/art/collection/search/437397"
     }
   },
   {
@@ -16520,7 +16553,8 @@ const OV_COLLECTION=[
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "eventSources": {
-      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/437549"
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/437549",
+      "met-2007-age-rembrandt": "https://www.metmuseum.org/art/collection/search/437549"
     }
   },
   {
@@ -16662,6 +16696,10 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/437658",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-2013-fashion": "https://www.metmuseum.org/art/collection/search/437658",
+      "met-2018-private-gardens": "https://www.metmuseum.org/art/collection/search/437658"
     }
   },
   {
@@ -16754,6 +16792,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/437749",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-2007-age-rembrandt": "https://www.metmuseum.org/art/collection/search/437749"
     }
   },
   {
@@ -16977,6 +17018,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/437879",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-2007-age-rembrandt": "https://www.metmuseum.org/art/collection/search/437879"
     }
   },
   {
@@ -17025,7 +17069,8 @@ const OV_COLLECTION=[
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "eventSources": {
-      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/437881"
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/437881",
+      "met-2007-age-rembrandt": "https://www.metmuseum.org/art/collection/search/437881"
     }
   },
   {
@@ -17260,7 +17305,8 @@ const OV_COLLECTION=[
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "eventSources": {
-      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/438815"
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/438815",
+      "met-2013-fashion": "https://www.metmuseum.org/art/collection/search/438815"
     }
   },
   {
@@ -17308,7 +17354,8 @@ const OV_COLLECTION=[
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "eventSources": {
-      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/438817"
+      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/438817",
+      "met-2028-cassatt": "https://www.metmuseum.org/art/collection/search/438817"
     }
   },
   {
@@ -18282,7 +18329,8 @@ const OV_COLLECTION=[
     },
     "eventSources": {
       "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436136",
-      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436136"
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436136",
+      "met-2025-fanmania": "https://www.metmuseum.org/art/collection/search/436136"
     }
   },
   {
@@ -18380,7 +18428,8 @@ const OV_COLLECTION=[
     "eventSources": {
       "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436139",
       "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/436139",
-      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436139"
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436139",
+      "met-2028-cassatt": "https://www.metmuseum.org/art/collection/search/436139"
     }
   },
   {
@@ -18479,7 +18528,8 @@ const OV_COLLECTION=[
     },
     "eventSources": {
       "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436141",
-      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436141"
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436141",
+      "met-2028-cassatt": "https://www.metmuseum.org/art/collection/search/436141"
     }
   },
   {
@@ -18532,7 +18582,9 @@ const OV_COLLECTION=[
     },
     "eventSources": {
       "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436142",
-      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436142"
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436142",
+      "met-2025-fanmania": "https://www.metmuseum.org/art/collection/search/436142",
+      "met-2028-cassatt": "https://www.metmuseum.org/art/collection/search/436142"
     }
   },
   {
@@ -18585,7 +18637,8 @@ const OV_COLLECTION=[
     },
     "eventSources": {
       "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436143",
-      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436143"
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436143",
+      "met-2025-fanmania": "https://www.metmuseum.org/art/collection/search/436143"
     }
   },
   {
@@ -26023,7 +26076,8 @@ const OV_COLLECTION=[
     "eventSources": {
       "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436144",
       "met-2023-manet-degas": "https://www.metmuseum.org/art/collection/search/436144",
-      "met-1997-degas-private": "https://www.metmuseum.org/art/collection/search/436144"
+      "met-1997-degas-private": "https://www.metmuseum.org/art/collection/search/436144",
+      "met-1994-origins": "https://www.metmuseum.org/art/collection/search/436144"
     }
   },
   {
@@ -26072,7 +26126,9 @@ const OV_COLLECTION=[
     "eventSources": {
       "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436122",
       "met-2023-manet-degas": "https://www.metmuseum.org/art/collection/search/436122",
-      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436122"
+      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436122",
+      "met-1994-origins": "https://www.metmuseum.org/art/collection/search/436122",
+      "met-2028-cassatt": "https://www.metmuseum.org/art/collection/search/436122"
     }
   },
   {
@@ -26120,7 +26176,8 @@ const OV_COLLECTION=[
     },
     "eventSources": {
       "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436126",
-      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436126"
+      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436126",
+      "met-2028-cassatt": "https://www.metmuseum.org/art/collection/search/436126"
     }
   },
   {
@@ -26265,7 +26322,8 @@ const OV_COLLECTION=[
     "eventSources": {
       "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436149",
       "met-2023-manet-degas": "https://www.metmuseum.org/art/collection/search/436149",
-      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436149"
+      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436149",
+      "met-2013-fashion": "https://www.metmuseum.org/art/collection/search/436149"
     }
   },
   {
@@ -26359,6 +26417,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/436089",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1994-origins": "https://www.metmuseum.org/art/collection/search/436089"
     }
   },
   {
@@ -28838,7 +28899,8 @@ const OV_COLLECTION=[
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "eventSources": {
-      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/333942"
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/333942",
+      "met-2028-cassatt": "https://www.metmuseum.org/art/collection/search/333942"
     }
   },
   {
@@ -28888,7 +28950,8 @@ const OV_COLLECTION=[
     },
     "eventSources": {
       "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/333943",
-      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/333943"
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/333943",
+      "met-2028-cassatt": "https://www.metmuseum.org/art/collection/search/333943"
     }
   },
   {
@@ -28939,7 +29002,8 @@ const OV_COLLECTION=[
     },
     "eventSources": {
       "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/333944",
-      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/333944"
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/333944",
+      "met-2028-cassatt": "https://www.metmuseum.org/art/collection/search/333944"
     }
   },
   {
@@ -47791,6 +47855,739 @@ const OV_EVENTS=[
     "workIds": [],
     "checked": "2026-12-15",
     "dateUrl": "https://events.bl.uk/"
+  },
+  {
+    "id": "london-riviera",
+    "venueId": "london-royal-academy",
+    "category": "exhibition",
+    "title": [
+      "Живопись Лазурного Берега",
+      "Painting the French Riviera"
+    ],
+    "from": "2026-10-02",
+    "to": "2027-01-31",
+    "url": "https://www.royalacademy.org.uk/exhibition/painting-the-french-riviera",
+    "description": [
+      [
+        "Моне сравнил работу на Ривьере с плаванием в голубом воздухе. Дерен видел в тех же красках динамит, готовый взорваться светом.",
+        "Monet compared painting on the Riviera to swimming in blue air. Derain saw sticks of dynamite primed to release light in the same colours."
+      ],
+      [
+        "В главных залах Берлингтон-хауса поищите линию горизонта. Кто из художников проводит резкую границу между морем и небом, а кто её стирает?",
+        "Look for the horizon in the Main Galleries of Burlington House. Which painters draw a sharp line between the sea and sky, and which let it dissolve?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "tokyo-picturing-theater",
+    "venueId": "tokyo-nmwa",
+    "category": "exhibition",
+    "title": [
+      "Театр в изображениях. От Делакруа и Домье до Тулуз-Лотрека и Клингера",
+      "Picturing the Theater: From Delacroix and Daumier to Toulouse-Lautrec and Klinger"
+    ],
+    "from": "2026-10-20",
+    "to": "2027-01-11",
+    "url": "https://www.nmwa.go.jp/en/exhibitions/2026theater.html",
+    "description": [
+      [
+        "Токийский музей западного искусства предлагает посмотреть на сцену глазами Делакруа, Домье, Тулуз-Лотрека и Клингера.",
+        "Tokyo’s National Museum of Western Art invites visitors to see the stage through the eyes of Delacroix, Daumier, Toulouse-Lautrec and Klinger."
+      ],
+      [
+        "Выберите одну сцену и определите, где вы сидели бы в зале. Что выдаёт высоту вашего места и расстояние до актёров?",
+        "Pick a scene and work out where you would be sitting in the audience. What gives away the height of your seat and its distance from the actors?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "scheduleEntry": {
+      "lang": "en",
+      "text": "Current Exhibition Picturing the Theater: From Delacroix and Daumier to Toulouse-Lautrec and Klinger Tuesday, 20 October 2026 - Monday, 11 January 2027"
+    },
+    "dateUrl": "https://www.nmwa.go.jp/en/exhibitions/current.html"
+  },
+  {
+    "id": "tokyo-showa-conservation",
+    "venueId": "tokyo-nmwa",
+    "category": "exhibition",
+    "title": [
+      "Столетие Сёва. История реставрации в музее западного искусства",
+      "Shōwa 100th. How Conservation and Restoration Evolved at the NMWA during the Shōwa Period"
+    ],
+    "from": "2026-06-30",
+    "to": "2027-01-11",
+    "url": "https://www.nmwa.go.jp/en/exhibitions/2026showa100.html",
+    "description": [
+      [
+        "Музей рассказывает об истории реставрации в эпоху Сёва на примере «Роз» Ван Гога и «Женщины в шляпе» Ренуара.",
+        "The museum traces changes in conservation during the Shōwa period through Van Gogh’s Roses and Renoir’s Woman with a Hat."
+      ],
+      [
+        "Как отличить дату создания картины от даты реставрации? Посмотрите, с какими действиями музей связывает каждый год в своей подписи.",
+        "How can you tell the date of a painting from the date of a restoration? Check what the museum says happened in each year it mentions."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "scheduleEntry": {
+      "lang": "en",
+      "text": "Current The Collection Feature “Shōwa 100th” How Conservation and Restoration Evolved at the NMWA during the Shōwa Period Van Gogh's Roses and Renoir's Woman with a Hat Tuesday, 30 June 2026 - Monday, 11 January 2027"
+    },
+    "dateUrl": "https://www.nmwa.go.jp/en/exhibitions/current.html"
+  },
+  {
+    "id": "basel-bailly",
+    "venueId": "basel-kunstmuseum",
+    "category": "exhibition",
+    "title": [
+      "Алис Байи. Опыты с цветом",
+      "Alice Bailly. Experiments in Color"
+    ],
+    "from": "2026-12-08",
+    "to": "2027-04-25",
+    "url": "https://kunstmuseumbasel.ch/en/exhibitions/2026/alice-bailly",
+    "description": [
+      [
+        "Выставка Алис Байи проходит в кабинетах графики главного здания музея. Её тема — опыты художницы с цветом.",
+        "The print rooms in the museum’s main building introduce Alice Bailly through her experiments with colour."
+      ],
+      [
+        "Выберите два соседних цветовых пятна. Где контраст между ними заменяет контур, а где художница всё же проводит линию?",
+        "Choose two neighbouring patches of colour. Where does the contrast take the place of an outline, and where does Bailly still draw a line?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "scheduleEntry": {
+      "lang": "en",
+      "text": "Hauptbau , graphic cabinets 08.12.2026–25.04.2027 Alice Bailly Experiments in Color"
+    },
+    "dateUrl": "https://kunstmuseumbasel.ch/en/exhibitions/now"
+  },
+  {
+    "id": "basel-im-obersteg",
+    "venueId": "basel-kunstmuseum",
+    "category": "exhibition",
+    "title": [
+      "Дружба, коллекционирование, знаточество. Карл и Марианна Им Оберштег-Бюсс",
+      "Friendship, Collecting, Connoisseurship. Karl and Marianne Im Obersteg-Buess"
+    ],
+    "from": "2026-09-01",
+    "to": "2027-02-07",
+    "url": "https://kunstmuseumbasel.ch/en/exhibitions/2026/friendship-collecting-connoisseurship-karl-and-marianne-im-obersteg",
+    "description": [
+      [
+        "Дружба и коллекционирование встретились в названии выставки о Карле и Марианне Им Оберштег-Бюсс. Какие следы дружбы можно найти в музейных документах?",
+        "The title of this exhibition about Karl and Marianne Im Obersteg-Buess pairs friendship with collecting. What traces of friendship can you find in museum records?"
+      ],
+      [
+        "Выберите одну работу и прочтите этикетку. Указано ли, как она попала в собрание? Что ещё понадобилось бы, чтобы установить отношения между прежними владельцами?",
+        "Choose a work and read its label. Does it say how the work entered the collection? What else would you need to establish a connection between its former owners?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "scheduleEntry": {
+      "lang": "en",
+      "text": "HAUPTBAU 01.09.2026–07.02.2027 Friendship, Collecting, Connoisseurship Karl and Marianne Im Obersteg-Buess"
+    },
+    "dateUrl": "https://kunstmuseumbasel.ch/en/exhibitions/now"
+  },
+  {
+    "id": "basel-size-matters",
+    "venueId": "basel-kunstmuseum",
+    "category": "exhibition",
+    "title": [
+      "Размер имеет значение. Из собрания музея",
+      "Size Matters. Collection presentation"
+    ],
+    "from": "2025-04-11",
+    "to": "2027-12-31",
+    "url": "https://kunstmuseumbasel.ch/en/exhibitions/2025/size-matters",
+    "description": [
+      [
+        "В главном здании музея в Базеле работы из собственного собрания предлагают сравнить по размеру. Попробуйте оценить их масштаб до чтения этикеток.",
+        "A display from the Basel collection in the main building invites comparisons of scale. Try estimating the size of each work before reading its label."
+      ],
+      [
+        "От какого произведения приходится отойти на несколько шагов? Обернитесь и проверьте, что ещё с этой точки видно целиком.",
+        "Which work makes you take several steps back? Turn around and see what else fits into your field of view from that spot."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "scheduleEntry": {
+      "lang": "en",
+      "text": "HAUPTBAU 11.04.2025–31.12.2027 Size Matters Collection presentation"
+    },
+    "dateUrl": "https://kunstmuseumbasel.ch/en/exhibitions/now"
+  },
+  {
+    "id": "met-2026-year-horse",
+    "venueId": "new-york-met-fifth-avenue",
+    "category": "exhibition",
+    "title": [
+      "Встречая год Лошади",
+      "Celebrating the Year of the Horse"
+    ],
+    "from": "2026-02-07",
+    "to": "2027-01-26",
+    "url": "https://www.metmuseum.org/exhibitions/celebrating-the-year-of-the-horse",
+    "description": [
+      [
+        "Выставка открылась 7 февраля, за десять дней до начала года Лошади по лунному календарю. Среди экспонатов из собрания Метрополитен-музея есть изделия из керамики, стекла и нефрита.",
+        "The exhibition opened on 7 February, ten days before the lunar Year of the Horse began. The works from The Met’s collection include objects made of ceramic, glass and jade."
+      ],
+      [
+        "В Китае эпохи Тан рослый конь олицетворял могущество государства. Найдите, как художник передаёт силу животного, даже когда оно стоит на месте.",
+        "In Tang China a tall horse embodied the strength of the state. Look for ways an artist conveys the animal’s power even when it stands still."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "perm-meshkov-voices",
+    "venueId": "perm-meshkov",
+    "category": "exhibition",
+    "title": [
+      "Слушать в отсеках",
+      "Listen in the Compartments"
+    ],
+    "from": "2026-05-01",
+    "to": "2027-01-11",
+    "url": "https://museumperm.ru/event/3738",
+    "description": [
+      [
+        "К 120-летию подводного флота России в Доме Мешкова собрали фотографии, награды и личные вещи пермяков, служивших на подводных лодках.",
+        "To mark 120 years of Russia’s submarine fleet, Meshkov House brought together photographs, decorations and personal belongings of submariners from Perm."
+      ],
+      [
+        "Выберите фотографию и плакат. По какой детали вы узнаёте о человеке на снимке то, о чём плакат умалчивает?",
+        "Choose a photograph and a poster. Which detail tells you something about the person in the photograph that the poster leaves out?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "nn-energetic",
+    "venueId": "nn-gorky-drama",
+    "category": "performance",
+    "title": [
+      "Энергичные люди",
+      "Energetic People"
+    ],
+    "from": "2026-12-25",
+    "to": "2026-12-25",
+    "url": "https://drama.nnov.ru/performance/84",
+    "description": [
+      [
+        "В афише Нижегородского театра драмы «Энергичные люди» стоят на пятницу, 25 декабря, в 18:30. Возрастная маркировка спектакля — 18+.",
+        "The Nizhny Novgorod Drama Theatre lists Energetic People for Friday 25 December at 18:30. The performance is rated 18+."
+      ],
+      [
+        "Прислушайтесь к темпу разговора. Кто из героев чаще остальных перебивает собеседников и кому удаётся изменить ход сцены одной паузой?",
+        "Listen to the pace of the dialogue. Who interrupts the others most often, and who can change the course of a scene with a single pause?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Декабрь 2026. 25 декабря (Пт) 18:30 Энергичные люди (18+) Пушкинская карта"
+    },
+    "dateUrl": "https://drama.nnov.ru/posters/"
+  },
+  {
+    "id": "nn-truth",
+    "venueId": "nn-gorky-drama",
+    "category": "performance",
+    "title": [
+      "Правда – хорошо, а счастье лучше",
+      "Truth Is Good, but Happiness Is Better"
+    ],
+    "from": "2026-12-26",
+    "to": "2026-12-26",
+    "url": "https://drama.nnov.ru/performance/106",
+    "description": [
+      [
+        "Нижегородский театр драмы назначил показ на субботу, 26 декабря, в 18:30. В афише у спектакля стоит отметка 12+.",
+        "The Nizhny Novgorod Drama Theatre lists the performance for Saturday 26 December at 18:30, with a 12+ age rating."
+      ],
+      [
+        "Пусть один из вас следит за тем, кому из героев нужна правда, а другой — за тем, кто рискует счастьем. После спектакля сравните наблюдения.",
+        "One of you can watch for characters who need the truth, the other for those who risk their happiness. Compare notes after the performance."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Декабрь 2026. 26 декабря (Сб) 18:30 Правда – хорошо, а счастье лучше (12+) Пушкинская карта"
+    },
+    "dateUrl": "https://drama.nnov.ru/posters/"
+  },
+  {
+    "id": "exhibition-warhol-marilyn",
+    "venueId": "paris-fondation-louis-vuitton",
+    "category": "exhibition",
+    "title": [
+      "Поп навсегда. Том Вессельман и другие",
+      "Pop Forever, Tom Wesselmann &…"
+    ],
+    "from": "2024-10-17",
+    "to": "2025-02-24",
+    "url": "https://www.fondationlouisvuitton.fr/en/events/pop-forever-tom-wesselmann-and",
+    "description": [
+      [
+        "На парижской выставке о Томе Вессельмане показали «Мэрилин» Энди Уорхола 1964 года. Christie’s упоминает пять холстов с этим лицом, каждый со стороной 101,6 см.",
+        "The Paris exhibition on Tom Wesselmann included a Marilyn that Andy Warhol painted in 1964. Christie’s describes five canvases of Marilyn, each 101.6 cm square."
+      ],
+      [
+        "Сверьте музейную подпись с лотом 36A. Какие два слова в названии Shot Sage Blue Marilyn указывают на оттенок фона именно этого портрета?",
+        "Compare the exhibition caption with lot 36A. Which two words in Shot Sage Blue Marilyn identify the background colour of this particular portrait?"
+      ]
+    ],
+    "workIds": [
+      "warhol-marilyn"
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "exhibition-picasso-green-leaves",
+    "venueId": "london-tate-modern",
+    "category": "exhibition",
+    "title": [
+      "Пикассо в 1932 году. Любовь, слава, трагедия",
+      "Picasso 1932 – Love, Fame, Tragedy"
+    ],
+    "from": "2018-03-08",
+    "to": "2018-09-09",
+    "url": "https://www.tate.org.uk/whats-on/tate-modern/ey-exhibition-picasso-1932-love-fame-tragedy",
+    "description": [
+      [
+        "В путеводителе Tate Modern рядом стоят два мартовских дня 1932 года. 8 марта Пикассо написал «Обнажённую, зелёные листья и бюст», а 9 марта — «Обнажённую в чёрном кресле».",
+        "Two consecutive days in March 1932 appear in Tate Modern’s guide. Picasso painted Nude, Green Leaves and Bust on 8 March and Nude in a Black Armchair on 9 March."
+      ],
+      [
+        "В лоте 6 Christie’s найдите точную дату. Какие предметы в названии помогут отличить эту работу от картины следующего дня?",
+        "Find the exact date in Christie’s lot 6. Which objects in the title help you distinguish this work from the painting Picasso made the following day?"
+      ]
+    ],
+    "workIds": [
+      "picasso-green-leaves"
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "exhibition-cezanne-estaque",
+    "venueId": "london-tate-modern",
+    "category": "exhibition",
+    "title": [
+      "Сезанн. Выставка в Tate Modern",
+      "The EY Exhibition: Cezanne"
+    ],
+    "from": "2022-10-05",
+    "to": "2023-03-12",
+    "url": "https://www.tate.org.uk/documents/1802/TM_EXH_0082_Cezanne_LargePrintGuide_V4_web_Katarzyna_Rakowska.pdf#page=73",
+    "description": [
+      [
+        "В лондонской ретроспективе Сезанна было несколько видов Л’Эстака. В путеводителе на странице 73 ищите пейзаж с красными крышами.",
+        "Several views of L’Estaque appeared in Tate Modern’s Cezanne retrospective. Turn to page 73 of the large print guide for the landscape with red roofs."
+      ],
+      [
+        "Сравните запись X76791 с лотом 10C Christie’s. Как в двух документах указаны годы работы и техника? Какие слова во французском названии соответствуют словам Red Roofs?",
+        "Compare entry X76791 with Christie’s lot 10C. How does each document give the dates and medium? Which words in the French title correspond to Red Roofs?"
+      ]
+    ],
+    "workIds": [
+      "cezanne-estaque"
+    ],
+    "checked": "2026-12-15",
+    "dateUrl": "https://www.tate.org.uk/whats-on/tate-modern/ey-exhibition-cezanne/exhibition-guide"
+  },
+  {
+    "id": "venice-mehretu-ensemble",
+    "venueId": "venice-palazzo-grassi",
+    "category": "exhibition",
+    "title": [
+      "Джули Мерету. Ансамбль",
+      "Julie Mehretu. Ensemble"
+    ],
+    "from": "2024-03-17",
+    "to": "2025-01-06",
+    "url": "https://www.pinaultcollection.com/palazzograssi/en/julie-mehretu-ensemble",
+    "description": [
+      [
+        "На двух этажах Палаццо Грасси собрали более пятидесяти живописных и печатных работ Джули Мерету за четверть века. Семнадцать поступили из собрания Пино.",
+        "More than fifty paintings and prints spanning a quarter of a century of Julie Mehretu’s work filled two floors of Palazzo Grassi. Seventeen came from the Pinault Collection."
+      ],
+      [
+        "В экспозицию вошли и работы друзей художницы, среди них Тасита Дин и Дэвид Хэммонс. Перечитайте название выставки, теперь уже как список участников.",
+        "Works by friends of the artist, including Tacita Dean and David Hammons, punctuated the display. Read the title again with this ensemble of artists in mind."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "paris-basquiat-warhol",
+    "venueId": "paris-fondation-louis-vuitton",
+    "category": "exhibition",
+    "title": [
+      "Баския и Уорхол. Живопись в четыре руки",
+      "Basquiat × Warhol. Painting Four Hands"
+    ],
+    "from": "2023-04-05",
+    "to": "2023-08-28",
+    "url": "https://www.fondationlouisvuitton.fr/en/events/basquiat-x-warhol-painting-4-hands",
+    "description": [
+      [
+        "В 1984 и 1985 годах Жан-Мишель Баския и Энди Уорхол вместе написали около 160 картин. Парижская выставка была посвящена этому короткому сотрудничеству.",
+        "Jean-Michel Basquiat and Andy Warhol made around 160 paintings together in 1984 and 1985. The Paris exhibition traced this brief collaboration."
+      ],
+      [
+        "Кит Харинг назвал их работу разговором посредством живописи. Найдите на одной из репродукций место, где второй художник отвечает на жест первого.",
+        "Keith Haring described the pair’s work as a conversation in paint. Look in one of the reproductions for a passage where one artist answers the other’s gesture."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "london-yiadom-boakye",
+    "venueId": "london-tate-britain",
+    "category": "exhibition",
+    "title": [
+      "Линетт Ядом-Боакье. Лететь заодно с ночью",
+      "Lynette Yiadom-Boakye. Fly In League With The Night"
+    ],
+    "from": "2022-11-24",
+    "to": "2023-02-26",
+    "url": "https://www.tate.org.uk/whats-on/tate-britain/lynette-yiadom-boakye",
+    "description": [
+      [
+        "В Tate Britain показали около семидесяти работ Линетт Ядом-Боакье. Героев своих портретов художница придумывает, отталкиваясь от найденных изображений.",
+        "Tate Britain brought together around seventy works by Lynette Yiadom-Boakye. The artist draws on found images to invent the people in her portraits."
+      ],
+      [
+        "Выберите портрет и попробуйте угадать десятилетие по одежде или обстановке. Какую деталь пришлось бы добавить, чтобы датировать сцену точнее?",
+        "Pick a portrait and try to guess the decade from the clothes or setting. What detail would you have to add to date the scene more precisely?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "london-modigliani",
+    "venueId": "london-tate-modern",
+    "category": "exhibition",
+    "title": [
+      "Модильяни",
+      "Modigliani"
+    ],
+    "from": "2017-11-23",
+    "to": "2018-04-02",
+    "url": "https://www.tate.org.uk/whats-on/tate-modern/modigliani",
+    "description": [
+      [
+        "Tate Modern собрала на ретроспективе двенадцать ню Модильяни. Отдельное место в рассказе о художнике заняли его скульптуры и портреты друзей.",
+        "Tate Modern reunited twelve of Modigliani’s nudes. The retrospective also explored his sculptures and portraits of friends."
+      ],
+      [
+        "Найдите в путеводителе портрет и скульптурную голову. Сравните, как изгиб брови переходит в линию носа в каждом из двух материалов.",
+        "Find a portrait and a sculpted head in the exhibition guide. Compare the way the curve of the eyebrow runs into the line of the nose in the two media."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "nyu-2025-etruria",
+    "venueId": "new-york-isaw",
+    "category": "exhibition",
+    "title": [
+      "Этрурия. Новый взгляд",
+      "Rethinking Etruria"
+    ],
+    "from": "2025-04-23",
+    "to": "2025-07-20",
+    "url": "https://isaw.nyu.edu/exhibitions/etruria",
+    "description": [
+      [
+        "В нью-йоркском Институте изучения древнего мира показали около пятидесяти предметов из двух мест в Италии. Некоторые находки сделали в 2024 году.",
+        "New York’s Institute for the Study of the Ancient World displayed some fifty objects from two sites in Italy. Some had been excavated as recently as 2024."
+      ],
+      [
+        "Одни предметы нашли в святилище Поджо-Колла, другие в гробницах Латтанци в Норкии. Как меняется догадка о назначении вещи, когда известно место находки?",
+        "Some finds came from the sanctuary at Poggio Colla, others from the Lattanzi tombs at Norchia. How does knowing the findspot change your guess about an object’s use?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://isaw.nyu.edu/exhibitions/past-exhibitions"
+  },
+  {
+    "id": "met-2025-fanmania",
+    "venueId": "new-york-met-fifth-avenue",
+    "category": "exhibition",
+    "title": [
+      "Вееромания",
+      "Fanmania"
+    ],
+    "from": "2025-12-11",
+    "to": "2026-05-12",
+    "url": "https://www.metmuseum.org/art/collection/search/436135",
+    "description": [
+      [
+        "На выставке показали две работы Дега под названием «Танцовщица с веером». Для первой художник выбрал пастель и серо-зелёную бумагу, а во второй соединил пастель и уголь на кальке.",
+        "The exhibition included two works by Degas called Dancer with a Fan. He used pastel on grey-green paper for the earlier one and combined pastel and charcoal on tracing paper for the other."
+      ],
+      [
+        "На выставке были и два шёлковых экрана веера 1879 года. Как меняется композиция, когда Дега пишет танцовщиц на самом веере?",
+        "The exhibition also included two silk fan mounts from 1879. How does the composition change when Degas paints dancers on the fan itself?"
+      ]
+    ],
+    "workIds": [
+      "met-436135",
+      "met-436136",
+      "met-436142",
+      "met-436143"
+    ],
+    "checked": "2026-12-15",
+    "sourceKind": "exhibitionHistory"
+  },
+  {
+    "id": "met-2013-fashion",
+    "venueId": "new-york-met-fifth-avenue",
+    "category": "exhibition",
+    "title": [
+      "Импрессионизм, мода и современность",
+      "Impressionism, Fashion, and Modernity"
+    ],
+    "from": "2013-02-26",
+    "to": "2013-05-07",
+    "url": "https://www.metmuseum.org/art/collection/search/436126",
+    "description": [
+      [
+        "В каталоге показа «Молодая дама в 1866 году» Мане шла под номером 9, «У модистки» Дега под номером 101. Сравните движение рук на двух картинах.",
+        "Manet’s Young Lady in 1866 was number 9 in the catalogue and Degas’s At the Milliner’s was number 101. Compare the gestures of the hands in these two pictures."
+      ],
+      [
+        "«Молодую женщину на диване» Берты Моризо тоже показали в Нью-Йорке. В карточке музея есть важное уточнение, что в каталог работа не вошла.",
+        "Berthe Morisot’s Young Woman Seated on a Sofa also appeared in New York. The museum record makes an important distinction. The painting did not appear in the catalogue."
+      ]
+    ],
+    "workIds": [
+      "met-436126",
+      "met-436149",
+      "met-436964",
+      "met-437160",
+      "met-437658",
+      "met-438815"
+    ],
+    "checked": "2026-12-15",
+    "sourceKind": "exhibitionHistory"
+  },
+  {
+    "id": "met-2018-private-gardens",
+    "venueId": "new-york-met-fifth-avenue",
+    "category": "exhibition",
+    "title": [
+      "Городские парки и частные сады. От Парижа до Прованса",
+      "Public Parks, Private Gardens: Paris to Provence"
+    ],
+    "from": "2018-03-12",
+    "to": "2018-07-29",
+    "url": "https://www.metmuseum.org/art/collection/search/437127",
+    "description": [
+      [
+        "«Сад в Сент-Адрессе» и «Мост над прудом с кувшинками» Моне оказались на одной нью-йоркской выставке. Между двумя картинами прошло больше тридцати лет.",
+        "Monet’s Garden at Sainte-Adresse and Bridge over a Pond of Water Lilies appeared in the same New York show. More than thirty years separate the paintings."
+      ],
+      [
+        "Найдите ограду на первой картине и перила на второй. В какой из двух садов взгляд проникает свободнее?",
+        "Find the fence in the first painting and the handrail in the second. Which garden lets your eye wander further?"
+      ]
+    ],
+    "workIds": [
+      "met-436121",
+      "met-436528",
+      "met-437127",
+      "met-437131",
+      "met-437133",
+      "met-437160",
+      "met-437658"
+    ],
+    "checked": "2026-12-15",
+    "sourceKind": "exhibitionHistory"
+  },
+  {
+    "id": "met-1994-origins",
+    "venueId": "new-york-met-fifth-avenue",
+    "category": "exhibition",
+    "title": [
+      "Истоки импрессионизма",
+      "Origins of Impressionism"
+    ],
+    "from": "1994-09-27",
+    "to": "1995-01-08",
+    "url": "https://www.metmuseum.org/art/collection/search/437131",
+    "description": [
+      [
+        "На нью-йоркской выставке сопоставили работы Моне и Писсарро. «Дуб Бодмера в лесу Фонтенбло» получил в каталоге номер 120, «Холм Жале, Понтуаз» номер 158.",
+        "New York brought together landscapes by Monet and Pissarro. The Bodmer Oak, Fontainebleau Forest was catalogue number 120 and Jalais Hill, Pontoise was number 158."
+      ],
+      [
+        "Проведите взглядом от нижнего края каждого полотна до неба. Где путь преграждает один ствол и где рельеф местности задаёт движение?",
+        "Trace a path from the lower edge of each canvas to the sky. Where does a single tree trunk interrupt the journey, and where does the land guide your eye?"
+      ]
+    ],
+    "workIds": [
+      "met-436089",
+      "met-436121",
+      "met-436122",
+      "met-436144",
+      "met-436964",
+      "met-437131",
+      "met-437133",
+      "met-437299"
+    ],
+    "checked": "2026-12-15",
+    "sourceKind": "exhibitionHistory"
+  },
+  {
+    "id": "met-1974-venetian",
+    "venueId": "new-york-met-fifth-avenue",
+    "category": "exhibition",
+    "title": [
+      "Венецианская живопись в Метрополитен-музее",
+      "Venetian Paintings in the Metropolitan Museum"
+    ],
+    "from": "1974-05-01",
+    "to": "1974-09-02",
+    "url": "https://www.metmuseum.org/art/collection/search/437891",
+    "description": [
+      [
+        "В 1974 году на выставке встретились три картины. Это «Мадонна с Младенцем» Беллини, «Размышление о Страстях Христовых» Карпаччо и «Марс и Венера, соединённые Любовью» Веронезе.",
+        "In 1974 the museum exhibited Bellini’s Madonna and Child, Carpaccio’s The Meditation on the Passion and Veronese’s Mars and Venus United by Love."
+      ],
+      [
+        "В историях всех трёх картин стоит помета «без каталога». Сверьте в каждой карточке город, название музея и даты. Что позволяет связать три записи между собой?",
+        "All three exhibition histories say “no catalogue”. Check the city, museum and dates in each record. What makes it possible to connect the three entries?"
+      ]
+    ],
+    "workIds": [
+      "met-435641",
+      "met-435851",
+      "met-437891"
+    ],
+    "checked": "2026-12-15",
+    "sourceKind": "exhibitionHistory"
+  },
+  {
+    "id": "met-1973-van-gogh-critic",
+    "venueId": "new-york-met-fifth-avenue",
+    "category": "exhibition",
+    "title": [
+      "Ван Гог как критик и самокритик",
+      "Van Gogh as Critic and Self-Critic"
+    ],
+    "from": "1973-10-30",
+    "to": "1974-01-06",
+    "url": "https://www.metmuseum.org/art/collection/search/436532",
+    "description": [
+      [
+        "В каталоге выставки «Автопортрет в соломенной шляпе» Ван Гога получил номер 1, его «Ирисы» — номер 3, а «Вагон третьего класса» Оноре Домье — номер 38.",
+        "The exhibition catalogue lists Van Gogh’s Self-Portrait with a Straw Hat as number 1, his Irises as number 3 and Honoré Daumier’s The Third-Class Carriage as number 38."
+      ],
+      [
+        "Ван Гог написал автопортрет на обороте более раннего этюда. Найдите в музейной карточке название этюда. Какой номер стоит в поле Object Number и чем он отличается от номера в каталоге выставки?",
+        "Van Gogh painted his self-portrait on the back of an earlier study. Find the study’s title in the museum record. How does the entry under Object Number differ from the exhibition catalogue number?"
+      ]
+    ],
+    "workIds": [
+      "met-436095",
+      "met-436528",
+      "met-436532"
+    ],
+    "checked": "2026-12-15",
+    "sourceKind": "exhibitionHistory"
+  },
+  {
+    "id": "met-2007-age-rembrandt",
+    "venueId": "new-york-met-fifth-avenue",
+    "category": "exhibition",
+    "title": [
+      "Эпоха Рембрандта. Голландская живопись в Метрополитен-музее",
+      "The Age of Rembrandt: Dutch Paintings in The Metropolitan Museum of Art"
+    ],
+    "from": "2007-09-18",
+    "to": "2008-01-06",
+    "url": "https://www.metmuseum.org/art/collection/search/437394",
+    "description": [
+      [
+        "Среди работ Рембрандта были «Аристотель с бюстом Гомера» и «Автопортрет». У Вермеера найдите «Этюд молодой женщины» и «Молодую женщину с кувшином воды».",
+        "The exhibition included Rembrandt’s Aristotle with a Bust of Homer and Self-Portrait. Look for Vermeer’s Study of a Young Woman and Young Woman with a Water Pitcher."
+      ],
+      [
+        "Сравните, куда падает свет на картинах Рембрандта. Затем повторите наблюдение у Вермеера. С какого предмета в каждом случае начинается ваш осмотр?",
+        "Compare where the light falls in the two Rembrandts, then repeat the exercise with the Vermeers. Which object draws your eye first in each case?"
+      ]
+    ],
+    "workIds": [
+      "met-435817",
+      "met-436622",
+      "met-437394",
+      "met-437397",
+      "met-437549",
+      "met-437749",
+      "met-437879",
+      "met-437881"
+    ],
+    "checked": "2026-12-15",
+    "sourceKind": "exhibitionHistory"
+  },
+  {
+    "id": "met-2028-cassatt",
+    "venueId": "new-york-met-fifth-avenue",
+    "category": "exhibition",
+    "title": [
+      "Мэри Кассат. Посланница импрессионизма",
+      "Mary Cassatt: Impressionist Ambassador"
+    ],
+    "from": "2028-10-02",
+    "to": "2029-01-07",
+    "url": "https://www.metmuseum.org/art/collection/search/436947",
+    "description": [
+      [
+        "Метрополитен-музей указал будущие даты выставки о Мэри Кассат в карточках «В лодке» Эдуарда Мане и «У модистки» Эдгара Дега. В списке есть и рисунки Дега.",
+        "The Met lists future dates for a Mary Cassatt exhibition in its records for Manet’s Boating and Degas’s At the Milliner’s. Drawings by Degas are also listed."
+      ],
+      [
+        "Сравните даты в разделе Exhibition History у рисунка «Танцовщица, поправляющая туфельку» и у картины «В лодке». Сроки выставки и состав экспозиции ещё могут измениться. Перед визитом проверьте афишу музея.",
+        "Compare the dates under Exhibition History for the drawing Dancer Adjusting Her Slipper and the painting Boating. The dates and selection of works may change. Check the museum’s calendar before you visit."
+      ]
+    ],
+    "workIds": [
+      "met-333942",
+      "met-333943",
+      "met-333944",
+      "met-436122",
+      "met-436126",
+      "met-436139",
+      "met-436141",
+      "met-436142",
+      "met-436573",
+      "met-436947",
+      "met-438817"
+    ],
+    "checked": "2026-12-15",
+    "sourceKind": "exhibitionHistory"
   }
 ];
 

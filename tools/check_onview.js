@@ -266,8 +266,17 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
           &&w.collection.url===w.show.url;
         const loan=e.venueId==='new-york-moma'&&e.dateUrl===momaRegister;
         const dossier=w?.eventSources?.[e.id]===w?.collection.url&&(w?.collection.venueId===e.venueId||loan);
-        assert(w&&(direct||dossier),e.id+' work exhibition history');
+        // The catalogue record used as the event source is also proof
+        // for that exact object. Other objects require their own records.
+        const primary=w?.collection.venueId===e.venueId&&w?.collection.url===e.url;
+        assert(w&&(primary||direct||dossier),e.id+' work exhibition history');
       }
+    }
+    if(e.id.startsWith('exhibition-')){
+      const ref=ON_VIEW.find(w=>w.id===e.id.slice(11));
+      assert(ref?.show&&e.category==='exhibition'&&e.workIds.length===1&&e.workIds[0]===ref.id&&
+        ref.show.city===buildings.get(e.venueId).city&&ref.show.url===e.url&&ref.show.from===e.from&&ref.show.to===e.to,
+        e.id+' Hammer exhibition mismatch');
     }
     if(e.scheduleEntry!==undefined){
       assert(e.dateUrl&&['ru','en'].includes(e.scheduleEntry.lang)&&nonempty(e.scheduleEntry.text)&&

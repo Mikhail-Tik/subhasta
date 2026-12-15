@@ -81,6 +81,7 @@ function ovVisitWarning(v,day,event){
 const ovOpeningCaveat=()=>ovText('Указан период выставки. Проверьте часы работы и выходные у организатора.','Dates show the exhibition period. Check opening hours and closure days with the organiser.');
 /** @param {OnViewEvent} event */
 function ovEventLabel(event){
+  if(ovProvisional(event))return `<span class="ov-badge upcoming">${ovText('Предварительный список','Provisional checklist')}</span>`;
   const status=ovEventStatus(event);
   const closed=status==='scheduled'&&ovDayOff(event,ovDays.get(ovOrigin(event))||NOW);
   const label=closed?ovText('Нет обычного входа','No general admission'):status==='scheduled'?ovText('По расписанию','Selected dates'):status==='current'?ovText('Идёт сейчас','On now'):status==='upcoming'?ovText('Впереди','Coming up'):ovText('Архив','Archive');
@@ -413,14 +414,14 @@ function ovLinkedEvents(w){
       ${events.map((e,i)=>{
         const supplement=e.sourceKind?undefined:w.eventSources?.[e.id];
         const previous=events[i-1];
-        const gap=previous&&Date.parse(e.from)-Date.parse(previous.to)>86400000;
+        const gap=previous&&!ovProvisional(previous)&&!ovProvisional(e)&&Date.parse(e.from)-Date.parse(previous.to)>86400000;
         const city=ovCity(ovOrigin(e));
         return `${gap?`<small class="ov-unknown">${t('Место хранения между показами не установлено','Whereabouts between shows unknown')}</small>`:''}
           <div class="ov-stop">
-            <div><span>${ovPeriod(e)}</span><b>${esc(city)}</b></div>
+            <div><span>${ovPeriod(e)}</span><b>${esc(city)}</b>${ovProvisional(e)?ovEventLabel(e):''}</div>
             <div><a href="#onview/events/${e.id}">${esc(t(...e.title))} →</a><small>${esc(ovVenueName(ovVenue(e.venueId)))}</small>
             <div>${e.sourceKind?ovSource(w.collection.url,t('История выставок в каталоге','Catalogue exhibition history')):ovSource(e.url,t('Организатор','Organiser'))}${e.sourceKind&&e.dateUrl?ovSource(e.dateUrl,t('Реестр MoMA · № 1048, CSV','MoMA register · 1048, CSV')):''}${supplement?ovSource(supplement,supplement===w.collection.url?t('История выставок в каталоге','Catalogue exhibition history'):t('Документ о работе','Object documentation')):''}</div></div>
-            ${events.length>1?`<button data-ov-visit="${e.id}" aria-label="${esc(t('Показать на глобусе','Show on globe')+' · '+city+' · '+t(...e.title))}">${t('На глобусе','On globe')} ↗</button>`:''}
+            ${events.length>1&&!ovProvisional(e)?`<button data-ov-visit="${e.id}" aria-label="${esc(t('Показать на глобусе','Show on globe')+' · '+city+' · '+t(...e.title))}">${t('На глобусе','On globe')} ↗</button>`:''}
           </div>`;
       }).join('')}</section>`;
   }

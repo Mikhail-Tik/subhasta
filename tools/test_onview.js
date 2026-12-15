@@ -381,7 +381,7 @@ test('every Met exhibition-history link identifies a specific documented sheet',
   const fs=require('node:fs'),path=require('node:path');
   // Only the first three columns are IDs and a URL. Later free text can contain commas.
   const pairs=new Map();
-  for(const name of ['met-exhibitions','met-stage-eventproof','met-paper-eventproof']){
+  for(const name of ['met-exhibitions','met-stage-eventproof','met-paper-eventproof','met-calendar-history']){
     const text=fs.readFileSync(path.join(__dirname,'../audit/on-view/evidence/'+name+'.csv'),'utf8');
     for(const line of text.split(/\r?\n/).slice(1)){
       const [eventId,workId,url]=line.split(',',3);
@@ -769,4 +769,19 @@ test('the allegories share a temporary venue, not an inventory number or accessi
   const sheet=works.find(w=>w.id==='ru-golovin-donna-anna');
   assert.equal(sheet.sizeScope,'sight');
   assert.equal(sheet.collection.inventory,'Ж-1943');
+});
+
+test('Met exhibition histories stay object-specific and future checklists are not confirmed visits',()=>{
+  const {ovVisitOptions}=require('./check_onview');
+  const event=events.find(e=>e.id==='met-2028-cassatt');
+  assert.equal(event.workIds.length,11);
+  assert(!ovVisitOptions(event.venueId,event.from).some(e=>e.id===event.id));
+  const show=d=>d.events.find(e=>e.id==='met-2013-fashion');
+  rejectMutation(d=>show(d).workIds.push('met-436135'));
+  rejectMutation(d=>show(d).venueId='new-york-moma');
+  rejectMutation(d=>show(d).url=works.find(w=>w.id==='met-436135').collection.url);
+  for(const id of ['exhibition-warhol-marilyn','exhibition-picasso-green-leaves','exhibition-cezanne-estaque']){
+    rejectMutation(d=>d.events.find(e=>e.id===id).workIds=[anchor.id]);
+    rejectMutation(d=>d.events.find(e=>e.id===id).from='2001-01-01');
+  }
 });

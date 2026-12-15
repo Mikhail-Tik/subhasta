@@ -105,6 +105,33 @@ async function audit(){
       }
     }
     assert(shared>=2&&mixed>=2);
+    // A projected checklist and an archived show can both refer to a sheet.
+    const listed=events.get('met-2028-cassatt'),root=base.replace('/walk/','/');
+    const work=require('./check_onview').OV_COLLECTION.find(w=>w.id==='met-436139');
+    await page.goto(root+'events/'+listed.id);
+    await page.waitForSelector('#ov-feature .ov-links a[href="#onview/'+work.id+'"]',{state:'attached'});
+    const badge=get('#ov-feature .ov-badge');
+    assert.equal(await badge.innerText().then(s=>s.toLowerCase()),'provisional checklist');
+    await page.click('#ov-feature .ov-artlist summary');
+    assert.equal(await get('#ov-feature .ov-links a').count(),11);
+    await page.click('#ov-feature .ov-links a[href="#onview/'+work.id+'"]');
+    const row=get('.ov-history .ov-stop').filter({has:get('a[href="#onview/events/'+listed.id+'"]')});
+    await row.waitFor();
+    assert.equal(await row.locator('.ov-badge').count(),1);
+    assert.equal(await row.locator('[data-ov-visit]').count(),0);
+    assert.equal(await row.evaluate(r=>r.previousElementSibling?.classList.contains('ov-unknown')),false);
+    assert.equal(await row.locator('a[href^="https://"]').first().getAttribute('href'),work.collection.url);
+    if(process.env.OV_SHOTS){
+      require('node:fs').mkdirSync(process.env.OV_SHOTS,{recursive:true});
+      await page.setViewportSize({width:1440,height:1800});
+      await get('.ov-history').screenshot({path:process.env.OV_SHOTS+'/checklist.jpg',quality:91});
+    }
+    await page.evaluate(()=>Object.defineProperty(navigator,'share',{value:async data=>{window.testInvitation=data;}}));
+    await row.locator('a[href^="#onview/events/"]').click();
+    await page.click('#ov-feature .ov-walk-link');
+    await page.waitForSelector('[data-selected-event="met-2028-cassatt"] .ov-badge');
+    await page.click('[data-ow=share]');
+    await page.waitForFunction(()=>window.testInvitation?.text.includes('Provisional checklist'));
     assert.deepEqual(errors,[]);
     console.log('PASS ·',total,'programme question views,',shared,'shared with the route, RU/EN, both answers, evidence, two quiz types in City Lens');
   }finally{await browser.close();}

@@ -262,7 +262,8 @@ function ovProgramLines(p){
   const programme=p.stops.flatMap((id,i)=>{
     const e=ovStopProgramme(p,id);
     if(!e)return [];
-    const label=e.bySchedule||p.when&&!ovOnDay(e,p.when.slice(0,10))?t(' · Сеанс не подтверждён',' · Session unconfirmed'):'';
+    const label=ovProvisional(e)?t(' · Предварительный список',' · Provisional checklist'):
+      e.bySchedule||p.when&&!ovOnDay(e,p.when.slice(0,10))?t(' · Сеанс не подтверждён',' · Session unconfirmed'):'';
     return ['0'+(i+1)+' · '+ovVenueName(ovVenue(id))+' · '+t(...e.title)+' · '+ovPeriod(e)+label];
   });
   if(programme.length)lines.push(...programme,t('Уточните сеансы и билеты у организаторов.','Check times and tickets with each organiser.'));
@@ -440,7 +441,8 @@ function ovWalkView(el,p){
     const menu=selected&&!candidates.includes(selected)?[selected,...candidates]:candidates;
     const entry=selected?`<div class="ow-selected" data-selected-event="${selected.id}">
       <a href="#onview/events/${selected.id}">${esc(t(...selected.title))} →</a>
-      <small>${esc(ovPeriod(selected))} · ${ovSource(selected.url,t('Организатор →','Organiser →'))}</small>
+      <small>${esc(ovPeriod(selected))} · ${ovProgrammeSource(selected,t('Организатор →','Organiser →'))}</small>
+      ${ovProvisional(selected)?ovEventLabel(selected):''}
       ${p.when&&!ovOnDay(selected,visit)?`<small class="ow-unconfirmed">${t('На дату встречи не подтверждено.','Not confirmed for the meeting date.')}</small>`:''}
     </div>`:'';
     if(join)return entry;

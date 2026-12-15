@@ -365,8 +365,14 @@ function ovDayOff(e,day){
   return e.category==='exhibition'&&e.from<e.to&&!e.sessionDates&&day>=e.from&&day<=e.to&&
     (!!ovClosedDays.get(e.venueId)?.has(day)||!!e.calendar?.closedDates.includes(day));
 }
+// A future checklist needs confirmation once the exhibition opens.
+/** @param {OnViewEvent} event */
+function ovProvisional(event){
+  return event.sourceKind==='exhibitionHistory'&&event.from>event.checked;
+}
 /** @param {OnViewEvent} event @param {string} day */
 function ovOnDay(event,day){
+  if(ovProvisional(event))return false;
   return event.from<=day&&event.to>=day&&!event.bySchedule&&!ovDayOff(event,day)&&(!event.sessionDates||event.sessionDates.includes(day));
 }
 /** @param {string} venueId @param {string} day */
