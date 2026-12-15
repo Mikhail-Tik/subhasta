@@ -19,6 +19,9 @@
 .ol .ol-reticle .ow-row{color:var(--ov-brass)}
 .ol-radar svg{width:100%;height:clamp(205px,17vw,300px);fill:none;stroke:currentColor;stroke-width:.8;display:block}
 #ol-dots{stroke:none}
+/* The site-wide reduced-motion duration otherwise interpolates SVG
+   transforms and leaves the compass one sensor frame behind its reading. */
+#ol-cardinals text,#ol-dial,#ol-dots,#ol-pointer{transition-property:none}
 .ol-readout{display:grid;grid-template-columns:1fr 1.1fr 1fr;text-align:center;min-height:38px}
 .ol-readout span:first-child{text-align:left}
 .ol-readout span:last-child{text-align:right}
@@ -113,7 +116,7 @@
   .ol-switches button{font-size:12px}
 }
 #ol-cardinals text{fill:#fff6df;text-anchor:middle;stroke:#10191e;stroke-width:3px;paint-order:stroke;vector-effect:non-scaling-stroke;
-  font:600 16px var(--mono);dominant-baseline:central;transform:translateY(-4px)}
+  font:600 16px var(--mono);dominant-baseline:central}
 .ol-radar svg{overflow:visible}
 @media(max-width:800px){
   .ol-reticle:has(#ol-leg:not(:empty),#ol-back:not([hidden])) #ol-cardinals text{font-size:clamp(21px,42px - 2.55vh,28px)}

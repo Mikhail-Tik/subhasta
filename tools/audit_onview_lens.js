@@ -87,6 +87,32 @@ async function audit(){
     await click('#ol-compass');
     await p.evaluate(()=>window.dispatchEvent(new DeviceOrientationEvent('deviceorientationabsolute',{absolute:true,alpha:80})));
     await p.waitForFunction(()=>document.querySelector('.ol output').textContent==='280°');
+    // Repeated bearings must not rewrite the readout. A fractional turn
+    // still moves the pointer, even if rounded degrees stay unchanged.
+    const motion=await p.evaluate(async()=>{
+      const at=id=>document.getElementById('ol-'+id);
+      const yaw=alpha=>window.dispatchEvent(new DeviceOrientationEvent('deviceorientationabsolute',{absolute:true,alpha}));
+      const tick=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+      const changes=[];
+      const observe=new MutationObserver(list=>changes.push(...list));
+      observe.observe(at('dial'),{attributes:true,attributeFilter:['transform']});
+      for(const el of [at('mode'),at('angle'),at('range'),document.querySelector('.ol-heading output')]){
+        observe.observe(el,{childList:true,characterData:true,subtree:true});
+      }
+      const pointer=()=>at('pointer').getAttribute('transform');
+      const start=pointer();
+      yaw(80);await tick();
+      const idle=changes.splice(0).length;
+      yaw(79.875);await tick();
+      const fine=pointer()!==start&&at('dial').getAttribute('transform')==='rotate(-280.125)';
+      const matrix=at('dial').getScreenCTM();
+      const aligned=Math.abs(Math.atan2(matrix.b,matrix.a)*180/Math.PI-79.875)<.001;
+      const text=changes.splice(0).filter(r=>r.target!==at('dial')).length;
+      yaw(78);window.fix(55.747,37.605,9);yaw(75);await tick();await tick();
+      observe.disconnect();
+      return {idle,fine,aligned,text,turns:changes.filter(r=>r.target===at('dial')).length,last:at('heading').value};
+    });
+    assert.deepEqual(motion,{idle:0,fine:true,aligned:true,text:0,turns:1,last:'285'});
     await click('#ol-camera');
     await p.waitForSelector('#ol-video:visible');
     assert(!p.url().includes('55.747'));

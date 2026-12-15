@@ -420,35 +420,46 @@ function ovFieldView(el){
   const distance=v=>ovBearing(origin,v);
   /** @param {number} n */
   const degrees=n=>String(Math.round(n)%360).padStart(3,'0')+'°';
+  const mode=$('#ol-mode',el),cardinals=$('#ol-cardinals',el);
+  cardinals.innerHTML=directions.map((n,i)=>i%2?'':'<text>'+n+'</text>').join('');
+  const labels=Array.from(cardinals.children);
+  /** @param {HTMLElement} node @param {string} value */
+  const write=(node,value)=>{if(node.textContent!==value)node.textContent=value;};
+  // Only project() changes the target or the observer's position. Compass
+  // frames rotate that projection at full precision, including sub-degree turns.
+  let dialHeading=NaN,bearing=0,stationary='';
   function turn(){
-    frame=0;
     const h=s.heading;
-    slider.value=String(Math.round(h)%360);
-    heading.textContent=degrees(h);
-    dial.setAttribute('transform','rotate('+(-h)+')');
-    dots.setAttribute('transform','rotate('+(-h)+')');
-    const cardinals=$('#ol-cardinals',el);
-    if(!cardinals.childNodes.length)cardinals.innerHTML=directions.map((n,i)=>i%2?'':'<text>'+n+'</text>').join('');
-    [...cardinals.children].forEach((label,i)=>{
-      const a=(i*90-h)*ovRad;
-      label.setAttribute('x',String(111*Math.sin(a)));
-      label.setAttribute('y',String(4-111*Math.cos(a)));
-    });
-    const arrow=target?distance(target):null;
-    const d=arrow?ovWrap(arrow.bearing-h):0;
-    const here=arrow&&arrow.metres<=Math.max(5,accuracy);
-    pointer.style.visibility=arrow&&!here?'visible':'hidden';
-    pointer.setAttribute('transform','rotate('+d+')');
-    delta.textContent=!arrow?t('Нет точек','No stops'):here?(accuracy?t('В пределах точности','Within accuracy'):s.route&&s.target===s.route.stops[0]?t('Старт','Start'):t('У цели','At target')):Math.abs(d)<4?t('Прямо','Ahead'):(d<0?'← ':'')+Math.round(Math.abs(d))+'°'+(d>0?' →':'');
-    angle.textContent=arrow&&!here?directions[Math.round(arrow.bearing/45)%8]+' '+degrees(arrow.bearing):'';
-    range.textContent=arrow?(accuracy?'≈ ':'')+ovLength(arrow.metres):'';
-    $('#ol-mode',el).textContent=[accuracy?'GPS':t('Модель','Simulated'),headingSeen?t('компас','compass'):t('вручную','manual')].join(' · ');
+    if(h!==dialHeading){
+      dialHeading=h;
+      const value=String(Math.round(h)%360);
+      if(slider.value!==value)slider.value=value;
+      write(heading,degrees(h));
+      const rotation='rotate('+(-h)+')';
+      dial.setAttribute('transform',rotation);
+      dots.setAttribute('transform',rotation);
+      labels.forEach((label,i)=>{
+        const a=(i*90-h)*ovRad;
+        label.setAttribute('transform','translate('+(111*Math.sin(a))+' '+(-111*Math.cos(a))+')');
+      });
+    }
+    const d=ovWrap(bearing-h);
+    if(!stationary)pointer.setAttribute('transform','rotate('+d+')');
+    write(delta,stationary||(Math.abs(d)<4?t('Прямо','Ahead'):(d<0?'← ':'')+Math.round(Math.abs(d))+'°'+(d>0?' →':'')));
+    write(mode,[accuracy?'GPS':t('Модель','Simulated'),headingSeen?t('компас','compass'):t('вручную','manual')].join(' · '));
   }
   function project(){
     // Angle subtended by the reported location uncertainty on a local
     // tangent plane. This is not a measurement of compass accuracy.
     const cone=$('#ol-spread',el),caption=$('#ol-precision',el);
-    const metres=target?distance(target).metres:0;
+    const arrow=target?distance(target):null;
+    const metres=arrow?.metres||0;
+    bearing=arrow?.bearing||0;
+    stationary=!arrow?t('Нет точек','No stops'):metres>Math.max(5,accuracy)?'':
+      accuracy?t('В пределах точности','Within accuracy'):s.route&&s.target===s.route.stops[0]?t('Старт','Start'):t('У цели','At target');
+    pointer.style.visibility=stationary?'hidden':'visible';
+    write(angle,stationary?'':directions[Math.round(bearing/45)%8]+' '+degrees(bearing));
+    write(range,arrow?(accuracy?'≈ ':'')+ovLength(metres):'');
     cone.removeAttribute('d');caption.textContent='';
     if(target&&accuracy){
       if(metres<=Math.max(5,accuracy)){
@@ -474,7 +485,9 @@ function ovFieldView(el){
     $$('[data-ol-id]',el).forEach(b=>{
       if(b.dataset.olId&&b.lastElementChild)b.lastElementChild.textContent=ovLength(distance(ovVenue(b.dataset.olId)).metres);
     });
-    turn();
+    // A queued compass frame will use this projection. Keep its handle so
+    // a simultaneous GPS fix cannot enqueue a second turn or evade cancellation.
+    if(!frame)turn();
   }
   function showMap(){
     const map=$('#ol-map',el);
@@ -848,9 +861,11 @@ function ovFieldView(el){
     const a=typeof apple==='number'&&(event.webkitCompassAccuracy??0)>=0?apple:
       event.absolute&&event.alpha!==null?360-event.alpha:NaN;
     if(!Number.isFinite(a)||a<0||a>360)return;
-    headingSeen=true;clearTimeout(compassTimer);
-    s.heading=(a+(screen.orientation?.angle||0)+360)%360;
-    if(!frame)frame=requestAnimationFrame(turn);
+    const next=(a+(screen.orientation?.angle||0)+360)%360;
+    if(headingSeen&&s.heading===next)return;
+    if(!headingSeen){headingSeen=true;clearTimeout(compassTimer);}
+    s.heading=next;
+    if(!frame)frame=requestAnimationFrame(()=>{frame=0;turn();});
   }
   function stopCompass(){
     compassEpoch++;usingCompass=headingSeen=false;
