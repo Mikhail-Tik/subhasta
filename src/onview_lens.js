@@ -505,7 +505,8 @@ function ovFieldView(el){
       }
       const legText=idx>0?t('От предыдущей пешком','Walk from previous')+' · '+ovLeg(OV_FOOT[ids[idx-1]][ids[idx]]):t('Место встречи','Meeting point');
       leg.innerHTML=`<span>${idx+1} / ${ids.length}</span><span>${legText}</span>`;
-      const key=ovTaskKey(ids,s.lensId),done=ovObservations(key);
+      const round=ovRoundFor(s.route,s.guest);
+      const key=ovTaskKey(ids,s.lensId),done=ovObservations(key,round);
       const tasks=ovLens(s.lensId).prompts;
       // The final stop always has the last prompt. For two stops the first
       // has one and the last has two. Four stops leave the meeting point free.
@@ -514,6 +515,7 @@ function ovFieldView(el){
       const subset=guide?.order.filter(i=>guide.sites[i]===v.venueId);
       const listing=ovEventQuestions(s.route,v.venueId);
       tip.innerHTML=`<h2 class="ol-tasks-heading">${t('Задания на остановке','At this stop')}</h2>
+        ${round?`<p>${t('Партия с друзьями · без записи в дневник','Playing with friends · outside your journal')}</p>`:''}
         <div class="ow-row"><span>${t('Наблюдения','Observations')}</span><output>${done.size} / 3</output></div>
         ${slots.map((at,i)=>at!==idx?'':`<button data-ol-task="${i}" aria-pressed="${done.has(String(i))}"><span>0${i+1}</span> ${esc(t(...tasks[i]))}</button>`).join('')}
         ${guide&&subset?.length?`<details class="ol-quiz"><summary>${t('Разобрать источник','Read the source')} · ${subset.length}</summary>${ovQuizMarkup(guide,s.route,subset)}</details>`:''}
@@ -523,21 +525,21 @@ function ovFieldView(el){
       ovTipRestore(tip,(s.guest?'guest/':'host/')+ovEncode(s.route)+'/'+v.venueId);
       $$('[data-ol-task]',tip).forEach(b=>b.onclick=()=>{
         const i=b.dataset.olTask||'0';
-        if(!ovMark(key,i,b.getAttribute('aria-pressed')!=='true'))notice.textContent=t('Прогресс сохранится до перезагрузки.','Progress lasts until reload.');
+        if(!ovMark(key,i,b.getAttribute('aria-pressed')!=='true',round))notice.textContent=t('Прогресс сохранится до перезагрузки.','Progress lasts until reload.');
         syncTip?.(key);
       });
       const quizKey=ovWalkKey+'.quiz.'+guide?.source.routeId;
       const syncQuiz=quiz&&subset?.length?ovQuizBind(tip,quiz,quizKey,()=>{
         notice.textContent=t('Ответы сохранятся до перезагрузки.','Answers last until reload.');
-      },()=>{}):undefined;
+      },()=>{},round):undefined;
       const syncListing=listing?ovBindEventQuestions(tip,()=>{
         notice.textContent=t('Ответ сохранится до перезагрузки.','Your answer lasts until reload.');
-      }):undefined;
+      },undefined,round):undefined;
       syncTip=changed=>{
         syncListing?.(changed);
         if(!changed||changed===quizKey)syncQuiz?.();
         if(changed&&changed!==key)return;
-        const current=ovObservations(key);
+        const current=ovObservations(key,round);
         $$('[data-ol-task]',tip).forEach(b=>pressed(b,current.has(b.dataset.olTask||'')));
         $('output',tip).textContent=current.size+' / 3';
       };
@@ -640,7 +642,7 @@ function ovFieldView(el){
     if(s.eventId&&ovEventIndex.get(s.eventId)?.venueId!==s.target)s.eventId=undefined;
     if(s.workId&&ovLensVenue(ovWorks.get(s.workId))!==s.target)s.workId=undefined;
     if(s.route&&!accuracy)origin=site();
-    if(manual&&s.route)ovBookmark(s.route,s.guest,s.route.stops.indexOf(s.target));
+    if(manual&&s.route&&!ovRound)ovBookmark(s.route,s.guest,s.route.stops.indexOf(s.target));
     if(manual&&s!==ovField&&target){
       Object.assign(ovField,s);
       s=ovField;

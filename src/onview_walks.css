@@ -312,3 +312,8 @@
 .ow-alternatives small{flex-basis:100%}
 .ow-alternatives button{min-height:44px;white-space:normal;text-align:left;overflow-wrap:anywhere}
 #v-onview .ow-pair .ow-pair-game{font:19px/1.35 var(--read);margin:4px 0 10px;color:var(--ink)}
+
+#ow-round{margin:28px 0;padding:18px clamp(14px,3vw,28px);border:1px solid var(--rule2);background:var(--paper2)}
+#v-onview #ow-round p{max-width:68ch;font:16px/1.55 var(--ui);color:var(--ink);margin:8px 0 0}
+#ow-round .ow-actions{margin:14px 0 0}
+#ow-round:focus-visible{outline:2px solid var(--gilt);outline-offset:3px}

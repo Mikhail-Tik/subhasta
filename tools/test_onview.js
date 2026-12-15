@@ -1740,3 +1740,4 @@ test('participation and sensory notices use the organiser and do not create sess
   }
   assert.equal(undated,7);
 });
+require('./test_onview_round');
