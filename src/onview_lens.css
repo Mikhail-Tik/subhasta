@@ -99,3 +99,5 @@
 .ol-quiz .ow-question{grid-template-columns:1fr;gap:12px}
 .ol-quiz .ow-question button{display:inline-block}
 .ow-quiz-doc a{display:inline-block;max-width:100%}
+
+#ov-feature .ov-event-lens{display:inline-block;align-self:flex-start;color:var(--ov-brass);font:14px/1.4 var(--ui);text-underline-offset:4px;margin:0 0 9px;padding-block:5px}

@@ -394,6 +394,27 @@ async function audit(){
     await get('.ow-continue').waitFor({state:'detached'});
     assert.equal(await page.evaluate(()=>document.activeElement.id),'ow-when');
     await second.close();
+    // Calendar → named venue → the same event, including non-art venues.
+    await nav('events/msk-bashmet-mozart','#ov-feature .ov-event-lens');
+    const entry=await get('#ov-feature .ov-event-lens').getAttribute('href');
+    assert.match(entry,/msk-tchaikovsky-hall\/event\/msk-bashmet-mozart$/);
+    await click('[data-ov-layer="3"]');
+    await page.waitForSelector('#ol-place [href$="msk-bashmet-mozart"]');
+    assert.equal(new URL(page.url()).hash,entry);
+    await page.reload();
+    await page.waitForSelector('#ol-place [data-venue-id="msk-tchaikovsky-hall"]');
+    await click('[data-ov-layer="1"]');
+    await page.waitForURL(url+'events/msk-bashmet-mozart');
+    await click('#ov-feature .ov-event-lens');
+    await page.waitForSelector('#ol-place [href$="msk-bashmet-mozart"]');
+    await click('[data-ov-layer="2"]');
+    await page.waitForSelector('.ow-subject [href$="msk-bashmet-mozart"]');
+    await nav('lens/moscow/books/msk-tchaikovsky-hall/event/perm-mammoth','#ol-target');
+    assert.equal(await get('#ol-place [href$="perm-mammoth"]').count(),0);
+    await nav('events/perm-minerals','#ov-feature .ov-event-lens');
+    await click('[data-ov-layer="2"]');
+    await page.waitForSelector('.ow-subject [href$="perm-minerals"]');
+    assert.equal(await get('#ow-city').inputValue(),'Perm');
     assert.deepEqual(errors,[]);
     console.log('PASS · walk builder, reload, invite and RSVP, invalid hash, event and work entry, axe, '+samples+' layouts');
   }finally{await browser.close();}

@@ -139,17 +139,26 @@ function ovBindLayers(el){
     if(b.dataset.ovLayer==='3'){
       if(ovField.active)return;
       const city=(ovState.calendar?ovDiary.city:ovState.city)||'Moscow';
+      if(!ovTrip.plan&&ovState.calendar&&ovDiary.event){location.hash=ovEventLens(ovDiary.event);return;}
       location.hash=ovTrip.plan?ovFieldLink(ovTrip.plan):'onview/lens/'+(ovSlugs[city]||'moscow')+'/art';
       return;
     }
     if(ovField.active){
       const city=ovSlugs[ovField.city];
+      if(ovField.eventId&&calendar){location.hash='onview/events/'+ovField.eventId;return;}
+      if(ovField.eventId&&b.dataset.ovLayer==='2'){
+        const p=ovStart(ovField.target+'~'+ovField.eventId);
+        location.hash='onview/walk/'+ovEncode({...p,lensId:ovField.lensId});return;
+      }
       location.hash=b.dataset.ovLayer==='2'?(ovField.route?(ovField.guest?'onview/join/':'onview/walk/')+ovEncode(ovField.route):'onview/plan/'+(ovField.target||OV_VENUES.find(v=>v.city===ovField.city)?.venueId)):
         calendar?'onview/events/'+city:ovRussia.includes(ovField.city)?'onview/russia/'+city:ovAllCities.includes(ovField.city)?'onview/city/'+city:'onview';
       return;
     }
     if(b.dataset.ovLayer==='2'){
       if(ovTrip.plan)return;
+      if(ovState.calendar&&ovDiary.direct&&ovDiary.event){
+        location.hash='onview/plan/'+ovDiary.event.venueId+'~'+ovDiary.event.id;return;
+      }
       const city=ovState.calendar?ovDiary.city:ovState.city;
       const route=OV_WALKS.find(r=>ovVenue(r.stops[0]).city===city);
       const venue=OV_VENUES.find(v=>v.city===city);
@@ -280,7 +289,9 @@ function ovCalendar(el){
     }
     const v=ovVenue(e.venueId);
     panel.innerHTML=`<p class="ov-dates">${ovEventLabel(e)} · ${ovPeriod(e)}</p>
-      <h2>${esc(t(...e.title))}</h2><h3>${esc(ovVenueName(v))}</h3>${ovAddress(v,e.id)}${ovExtendWalk(v.venueId,e.id)}
+      <h2>${esc(t(...e.title))}</h2><h3>${esc(ovVenueName(v))}</h3>${ovAddress(v,e.id)}
+      <a class="ov-event-lens" href="#${ovEventLens(e)}">City Lens · ${t('Показать площадку','Show venue')} →</a>
+      ${ovExtendWalk(v.venueId,e.id)}
       ${e.description.map(par=>`<p class="ov-blurb">${esc(t(...par))}</p>`).join('')}
       ${e.category==='exhibition'&&ovEventStatus(e)!=='ended'?`<p class="ov-history-note">${ovOpeningCaveat()}</p>`:''}
       ${e.sourceKind?`<p class="ov-history-note">${t('Сверка по разделу Exhibition History в карточке каждой работы. Отдельной страницы этой выставки в нашей подборке нет.','Verified against the Exhibition History section of each object record. This edition has no separate exhibition page.')}</p>`:''}
