@@ -212,6 +212,13 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
       unique(objects,issuer+'/'+m.inventory,'inventory');
     }
     if(w.comparisonUrl!==undefined)institutional(w.comparisonUrl);
+    if(m.institutionId==='yarartmuseum'||m.venueId?.startsWith('yar-')){
+      const mark='#:~:text=';
+      const compact=s=>s.replace(/[«».\s]/g,'');
+      const [catalogue,fragment]=m.url.split(mark);
+      assert(/^https:\/\/yarartmuseum\.ru\/about\/collections\/[\w-]+\/$/.test(catalogue)&&fragment&&
+        compact(decodeURIComponent(fragment))===compact(w.titleRu),id+' Yaroslavl object caption');
+    }
     institutional(m.url);
     unique(sources,m.url,'catalogue entry');
     if(m.extraUrl!==undefined)link(m.extraUrl);

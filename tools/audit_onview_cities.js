@@ -197,6 +197,13 @@ async function audit(){
     await page.fill('#ov-q','Nave nave moe');
     assert.equal(await find('.ov-map').getAttribute('data-origin'),'Paris');
     assert.equal(await find('.ov-map').getAttribute('data-destination'),'Moscow');
+    await nav('onview/yar-exter-ballerina','#ov-record .ov-find-record');
+    assert.match(await find('.ov-find-record').textContent(),/Балерина/);
+    assert.equal(await find('#ov-record .ov-work-lens').count(),0);
+    assert.equal(await find('.ov-docs section').last().locator('a').count(),0);
+    assert.match(await find('.ov-walk-link').getAttribute('href'),/plan\/yar-volga~yar-exter-ballerina$/);
+    const record=await find('.ov-docs section a').first().getAttribute('href');
+    assert(decodeURIComponent(record).includes('#:~:text=Балерина.'));
     await nav('onview/events/yar-repin','#ov-feature .ov-artlist summary');
     assert.equal(await find('#ov-event-city').inputValue(),'Yaroslavl');
     assert.equal(await find('#ov-feature .ov-artlist a').count(),2);

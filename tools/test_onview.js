@@ -1133,3 +1133,17 @@ test('special December hours cite the announcement for that date and building',(
   rejectMutation(data=>data.venues.find(v=>v.venueId==='msk-ges-2').calendar.dateSources={'2028-12-22':'https://ges-2.org/'});
   rejectMutation(data=>data.venues.find(v=>v.venueId==='msk-ges-2').calendar.dateSources={'2026-12-22':'https://example.org/'});
 });
+
+test('each Yaroslavl catalogue link selects the matching Russian caption without inferring a room',()=>{
+  const local=works.filter(w=>w.collection.url.startsWith('https://yarartmuseum.ru/about/collections/'));
+  assert(local.length>=46);
+  assert.equal(new Set(local.map(w=>w.collection.url)).size,local.length);
+  const exter=local.find(w=>w.id==='yar-exter-ballerina');
+  assert.equal(exter.collection.inventory,'Р-6689');
+  assert.equal(exter.show,null);
+  assert(!exter.collection.venueId);
+  for(const record of local.filter(w=>w.id!=='yar-procession-cross'))assert(record.collection.inventory);
+  for(const other of [exter.collection.url.split('#')[0],local.find(w=>w.id==='yar-kandinsky-study').collection.url]){
+    rejectMutation(data=>data.works.find(w=>w.id===exter.id).collection.url=other);
+  }
+});

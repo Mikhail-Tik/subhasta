@@ -481,6 +481,9 @@ function ovMuseumRecord(el,w){
       <section><h2 class="ov-caption">${t('Собрание и провенанс','Collection and provenance')}</h2>
         <h3>${museum}, ${city}</h3>${m.venueId?ovAddress(ovVenue(m.venueId),'',false):`<p class="ov-owner-note">${t('В каталоге указано собрание. Корпус и зал для этой работы не подтверждены.','The catalogue identifies the collection. No building or gallery has been confirmed for this work.')}</p>`}<p>${esc(t(...m.provenance))}</p>
         ${sale?`<small>${t('Архивные торги','Historical sale')} · ${esc(t(...sale.label))} · ${t('Лот ','Lot ')}${sale.lot} · ${ovDate(sale.date)}. ${t('Сведения о комиссии отсутствуют.','Buyer’s premium undocumented.')}</small>`:''}
+        ${m.url.startsWith('https://yarartmuseum.ru/about/collections/')?`<p class="ov-owner-note ov-find-record">${t(
+          'В каталоге ЯХМ откройте изображение под названием «'+esc(w.titleRu)+'». В карточке можно сверить технику и размеры.',
+          'On the museum page, open the image labelled “'+esc(w.titleRu)+'” to check the medium and measurements.')}</p>`:''}
         <div>${ovSource(m.url,t('Музейный каталог','Museum record'))}
           ${ovSource(v.url,'venueId' in v?t('Площадка и адрес','Venue and address'):t('Музей','Museum'))}
           ${m.extraUrl?ovSource(m.extraUrl,w.id==='ru-serov-europa'?t('Для сравнения · этюд Sotheby’s','Compare · Sotheby’s study'):t('Дополнительный источник','Supporting record')):''}
