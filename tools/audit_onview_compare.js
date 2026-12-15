@@ -72,6 +72,15 @@ async function compare(){
       await page.waitForSelector('.oc-origin');
       assert(page.url().endsWith('/compare/'+event.scalePair.join('/')));
       assert.equal(await page.locator('.oc-origin a[href^="https://"]').getAttribute('href'),event.url);
+      if(event.id==='pushkin-pompadour'){
+        assert.match(await page.locator('.oc-pair').innerText(),/Ж-742[\s\S]*Ж-741/);
+        await page.click('[data-oc-mode="1"]');
+        assert.match(await page.locator('.oc-delta').textContent(),/6 (см|cm)/);
+        if(dir){
+          await page.setViewportSize({width:1440,height:1900});
+          await page.locator('.oc').screenshot({path:dir+'/van-loo.jpg',quality:92});
+        }
+      }
       if(event.id==='rm-roerich-2020'){
         assert.equal(await page.locator('.oc-pair a[href*="/vtours/roerich/items/zh-"]').count(),2);
         assert.match(await page.locator('.oc-pair').innerText(),/Ж-1979[\s\S]*Ж-1982/);

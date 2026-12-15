@@ -194,6 +194,7 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
     if(m.inventory!==undefined){
       assert(nonempty(m.inventory),id+' inventory');
       const issuer=m.venueId?.startsWith('msk-tretyakov-')?'tretyakov':
+        m.venueId?.startsWith('msk-pushkin-')?'pushkin':
         m.venueId?.startsWith('spb-rusmuseum-')?'rusmuseum':m.institutionId||m.venueId;
       unique(objects,issuer+'/'+m.inventory,'inventory');
     }

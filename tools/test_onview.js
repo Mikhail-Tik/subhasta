@@ -747,3 +747,26 @@ test('former collections and direct bequests do not imply gifts or a sale',()=>{
   const met=ovConnection('henri-de-toulouse-lautrec','eugene-delacroix');
   assert.equal(met[0].to,'adelaide-milton-de-groot');
 });
+
+test('the allegories share a temporary venue, not an inventory number or accession date',()=>{
+  const event=events.find(e=>e.id==='pushkin-pompadour');
+  assert.deepEqual(Array.from(event.scalePair),['ru-pushkin-van-loo-comedy','ru-pushkin-van-loo-tragedy']);
+  const data=[['Ж-742','122 × 157 cm','6 April 1925'],['Ж-741','121 × 151 cm','13 April 1927']];
+  data.forEach(([inventory,size,accession],i)=>{
+    const w=works.find(x=>x.id===event.scalePair[i]);
+    assert.equal(w.collection.institutionId,'pushkin');
+    assert.equal(w.collection.venueId,undefined);
+    assert.equal(w.collection.inventory,inventory);
+    assert(w.collection.provenance[1].includes(accession));
+    assert.equal(w.size,size);
+    assert.equal(w.show.venueId,'msk-pushkin-museum');
+    assert.equal(w.show.url,event.url);
+    assert.equal(w.show.to,event.to);
+    assert.equal(w.comparisonUrl,works.find(x=>x.id===event.scalePair[1-i]).collection.url);
+  });
+  const gallery=works.find(w=>w.collection.venueId==='msk-pushkin-gallery');
+  rejectMutation(d=>d.works.find(w=>w.id===gallery.id).collection.inventory='Ж-741');
+  const sheet=works.find(w=>w.id==='ru-golovin-donna-anna');
+  assert.equal(sheet.sizeScope,'sight');
+  assert.equal(sheet.collection.inventory,'Ж-1943');
+});
