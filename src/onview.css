@@ -293,6 +293,13 @@
 .ov-calendar .ov-step{margin-bottom:8px}
 .ov-calendar .ov-artlist{margin:4px 0 12px;color:var(--ov-brass)}
 .ov-artlist summary{font:14px/1.5 var(--ui);cursor:pointer}
+.ov-cast-list{max-height:min(40vh,350px);overflow:auto;overflow-wrap:anywhere;font:15px/1.5 var(--ui);padding-right:6px}
+#v-onview .ov-cast-list small{margin:5px 0 2px;color:#d4cfc6}
+.ov-cast-list a{text-decoration:underline;text-underline-offset:3px;color:inherit}
+.ov-cast-list>div{padding:10px 0;border-bottom:1px solid #ddc99e49}
+.ov-cast-list p{margin:6px 0;color:#ebe6da}
+.ov-cast-list p[aria-current=true]{padding-left:10px;border-left:2px solid var(--ov-mint)}
+.ov-cast-list time{color:var(--ov-mint);font-variant-numeric:tabular-nums}
 .ov-artlist .ov-links{max-height:160px;overflow:auto;padding:0 8px 0 2px}
 .ov-artlist .ov-links span{display:none}
 .ov-artlist .ov-links a{font:15px/1.4 var(--read);color:var(--ov-brass)}

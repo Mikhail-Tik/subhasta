@@ -326,7 +326,7 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
         urls.includes(e.dateUrl)&&new Set(urls).size===urls.length&&urls.length>1&&
         Object.keys(e.starts).every(day=>e.startUrls?.[day]),e.id+' missing dated programme');
     }
-    if(e.starts!==undefined||e.startUrls!==undefined||e.finishes!==undefined){
+    if(e.starts!==undefined||e.startUrls!==undefined||e.finishes!==undefined||e.cast!==undefined){
       const starts=e.starts;
       assert(starts&&typeof starts==='object'&&!Array.isArray(starts)&&!e.bySchedule&&
         !e.sourceKind&&starts[e.from]&&(!e.sessionDates||e.sessionDates.every(day=>starts[day])),e.id+' start dates');
@@ -355,11 +355,27 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
           }
         }
       }
+      if(e.cast!==undefined){
+        const keyed=(obj,keys)=>obj&&typeof obj==='object'&&!Array.isArray(obj)&&
+          Object.keys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k));
+        const days=Object.keys(starts);
+        assert(keyed(e.cast,days)&&keyed(e.startUrls,days),e.id+' cast dates and sources');
+        for(const day of days){
+          assert(keyed(e.cast[day],starts[day]),e.id+' cast times');
+          for(const at of starts[day])bilingual(e.cast[day][at],e.id+' cast');
+        }
+      }
       if(e.startUrls!==undefined){
         const urls=e.startUrls;
         assert(urls&&typeof urls==='object'&&!Array.isArray(urls)&&Object.keys(urls).length,e.id+' start sources');
         for(const [day,url] of Object.entries(urls)){
-          assert(isDay(day)&&starts[day]&&(url===e.dateUrl||url===e.url),e.id+' start source not linked');
+          // A theatre may publish a different calendar every month. The detail
+          // article remains the source for the production, never for other casts.
+          const base='https://mikhailovsky.ru/afisha/performances/';
+          const calendar=e.cast&&e.venueId==='spb-mikhailovsky'&&e.url.startsWith(base+'detail/')&&
+            (url===base+day.slice(0,4)+'/'+Number(day.slice(5,7))+'/'||
+              url===base&&day.slice(0,7)===e.checked.slice(0,7));
+          assert(isDay(day)&&starts[day]&&(calendar||!e.cast&&(url===e.dateUrl||url===e.url)),e.id+' start source not linked');
           institutional(url,programmeHosts);
         }
       }

@@ -130,6 +130,8 @@ interface OnViewEvent {
   sessionDates?:string[]
   starts?:Record<string,string[]>
   startUrls?:Record<string,string>
+  /** Announced cast keyed by local date and start. Source per day in startUrls. */
+  cast?:Record<string,Record<string,OnViewText>>
   /** Each listed day has a full verified programme, including the game evidence. */
   fullRecordsByDay?:true
   /** Local end as explicitly published for that date and start. */

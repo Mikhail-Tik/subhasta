@@ -1714,6 +1714,7 @@ test('session calendars cannot silently replace complete programme documents',()
 });
 require('./test_onview_reverse');
 require('./test_onview_petersburg_people');
+require('./test_onview_cast');
 
 test('participation and sensory notices use the organiser and do not create sessions',()=>{
   const {OV_EVENTS,ovVisitOptions}=require('./check_onview');

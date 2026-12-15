@@ -61,6 +61,10 @@ function ovSlotText(event,day,at){
 function ovPeriod(event){
   if(event.starts){
     const days=Object.keys(event.starts).sort();
+    if(event.cast&&days.length>4){
+      const n=Object.values(event.starts).flat().length;
+      return ovText('Сеансов по афише · ','Listed performances · ')+n+' · '+ovDate(event.from)+' … '+ovDate(event.to);
+    }
     const list=days.map(day=>ovDate(day)+' · '+event.starts?.[day].map(at=>ovSlotText(event,day,at)).join(' / ')).join(' · ');
     const spans=Object.values(event.finishes||{}).some(times=>Object.values(times).some(end=>end.day===event.to));
     return days.at(-1)===event.to||spans?list:list+ovText(' · окончание ',' · ends ')+ovDate(event.to);
@@ -68,6 +72,23 @@ function ovPeriod(event){
   if(event.sessionDates)return event.sessionDates.map(d=>ovDate(d)).join(' · ');
   if(event.from===event.to)return ovDate(event.from);
   return ovDate(event.from,event.from.slice(0,4)===event.to.slice(0,4))+' — '+ovDate(event.to);
+}
+/** @param {OnViewEvent} event @param {string} [day] */
+function ovCastList(event,day=''){
+  const {cast,startUrls}=event,t=ovText;
+  if(!cast||!startUrls||day&&!cast[day])return '';
+  const days=day?[day]:Object.keys(cast).sort();
+  const count=days.reduce((n,d)=>n+Object.keys(cast[d]).length,0);
+  return `<details class="ov-artlist ov-cast"${day?' open':''}>
+    <summary>${t('Состав по сеансам','Cast by performance')} · ${count}</summary>
+    <div class="ov-cast-list" tabindex="0">
+      <small>${t('По афише на ','As listed on ')}${ovDate(event.checked)}. ${t('Возможны замены.','Cast subject to change.')}</small>
+      ${days.map(d=>`<div>
+        ${ovSource(startUrls[d],ovDate(d)+' · '+t('Афиша театра →','Theatre calendar →'))}
+        ${Object.entries(cast[d]).sort(([a],[b])=>a.localeCompare(b)).map(([at,names])=>
+          `<p data-ov-cast="${d}T${at}"><time datetime="${d}T${at}">${at}</time> · ${esc(t(...names))}</p>`).join('')}
+      </div>`).join('')}
+    </div></details>`;
 }
 /** @param {OnViewVenue} v @param {string} day @param {OnViewEvent} [event] */
 function ovVisitNotice(v,day,event){
@@ -362,6 +383,7 @@ function ovBindDayPlan(panel){
     if(slots.length)draft.slot=slots.find(s=>s.checked)?.value||'';
     draft.time=time.value;
     const at=draft.slot,finish=e.finishes?.[day]?.[at];
+    if(e.cast)$$('[data-ov-cast]',panel).forEach(el=>el.setAttribute('aria-current',String(el.dataset.ovCast===day+'T'+at)));
     $('.ov-day-proof span',form).innerHTML=finish&&finish.url!==(e.startUrls?.[day]||e.url)?
       ovSource(finish.url,t('Окончание по афише →','Listed finish →')):'';
     // A device can show AM/PM. Echo the local meeting in the listing's clock.
@@ -566,6 +588,7 @@ function ovCalendar(el){
       <h2>${esc(t(...e.title))}</h2><h3>${esc(ovVenueName(v))}</h3>${ovAddress(v,e.id,!starts)}
       ${ovProgrammeTerms(e,true)}
       ${starts?ovDayPanel(e,diary.day,starts):''}
+      ${ovCastList(e,diary.day)}
       <a class="ov-event-lens" href="#${ovEventLens(e)}">City Lens · ${t('Показать площадку','Show venue')} →</a>
       ${ovExtendWalk(v.venueId,e.id)}
       ${ovDoor(e,diary.day)}

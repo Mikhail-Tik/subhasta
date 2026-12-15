@@ -50168,7 +50168,7 @@ const OV_EVENTS=[
       "Yesenin’s Women"
     ],
     "from": "2026-12-15",
-    "to": "2026-12-15",
+    "to": "2026-12-16",
     "url": "https://mikhailovsky.ru/afisha/performances/detail/2775266/",
     "description": [
       [
@@ -50185,28 +50185,53 @@ const OV_EVENTS=[
     "starts": {
       "2026-12-15": [
         "19:00"
+      ],
+      "2026-12-16": [
+        "19:00"
       ]
-    }
+    },
+    "startUrls": {
+      "2026-12-15": "https://mikhailovsky.ru/afisha/performances/",
+      "2026-12-16": "https://mikhailovsky.ru/afisha/performances/"
+    },
+    "cast": {
+      "2026-12-15": {
+        "19:00": [
+          "Сергей Есенин — Иван Серёдкин · Мать Есенина — Екатерина Стриженова · Айседора Дункан — Вера Шпак · Зина Райх — Наталия Чемеричко · Галя Бениславская — Агния Кузнецова · Соня Толстая — Наталия Медведева · Мариенгоф — Николай Коротаев",
+          "Sergei Yesenin — Ivan Seryodkin · Yesenin’s mother — Ekaterina Strizhenova · Isadora Duncan — Vera Shpak · Zina Reich — Natalia Chemerichko · Galya Benislavskaya — Agniya Kuznetsova · Sonya Tolstaya — Natalia Medvedeva · Marienhof — Nikolai Korotaev"
+        ]
+      },
+      "2026-12-16": {
+        "19:00": [
+          "Сергей Есенин — Иван Серёдкин · Мать Есенина — Екатерина Стриженова · Айседора Дункан — Вера Шпак · Зина Райх — Наталия Чемеричко · Галя Бениславская — Агния Кузнецова · Соня Толстая — Наталия Медведева · Мариенгоф — Николай Коротаев",
+          "Sergei Yesenin — Ivan Seryodkin · Yesenin’s mother — Ekaterina Strizhenova · Isadora Duncan — Vera Shpak · Zina Reich — Natalia Chemerichko · Galya Benislavskaya — Agniya Kuznetsova · Sonya Tolstaya — Natalia Medvedeva · Marienhof — Nikolai Korotaev"
+        ]
+      }
+    },
+    "sessionDates": [
+      "2026-12-15",
+      "2026-12-16"
+    ]
   },
   {
     "id": "spb-arts-square-nutcracker",
     "venueId": "spb-mikhailovsky",
     "category": "performance",
     "title": [
-      "Щелкунчик · фестиваль «Площадь Искусств»",
-      "The Nutcracker · Arts Square Festival"
+      "Щелкунчик · хореография Начо Дуато",
+      "The Nutcracker · choreography by Nacho Duato"
     ],
     "from": "2026-12-17",
-    "to": "2026-12-17",
+    "to": "2027-01-21",
     "url": "https://mikhailovsky.ru/afisha/performances/detail/2775271/",
     "description": [
       [
-        "В программе XXVI зимнего фестиваля — двухактный балет Чайковского. За пультом Михаил Татарников.",
-        "The 26th winter festival presents Tchaikovsky’s two-act ballet with Mikhail Tatarnikov conducting."
+        "Начо Дуато поставил балет Чайковского в двух актах. В афише у одного танцовщика указаны сразу две партии. Как меняется его пластика при превращении Щелкунчика в Принца?",
+        "In Nacho Duato’s two-act production of Tchaikovsky’s ballet, one dancer is credited with two roles. How does his movement change when the Nutcracker becomes the Prince?"
       ],
       [
-        "17 декабря Машу танцует Валерия Запасникова, Щелкунчика и Принца — Гильерме Висенте. Проследите, как меняется пластика одной и той же фигуры.",
-        "On 17 December Valeria Zapasnikova dances Masha, with Guilherme Vicente as the Nutcracker and the Prince. Watch how the same dancer’s movement changes."
+        "17 декабря 2026 года спектакль входит в программу XXVI зимнего фестиваля «Площадь Искусств». В этот вечер дирижирует Михаил Татарников. На другие даты сверьте состав в афише.",
+        "The performance on 17 December 2026 is part of the 26th Arts Square Winter Festival. Mikhail Tatarnikov conducts that evening. Check the cast for each date in the listings."
       ]
     ],
     "workIds": [],
@@ -50214,8 +50239,254 @@ const OV_EVENTS=[
     "starts": {
       "2026-12-17": [
         "19:00"
+      ],
+      "2026-12-18": [
+        "19:00"
+      ],
+      "2026-12-19": [
+        "13:00",
+        "18:00"
+      ],
+      "2026-12-20": [
+        "13:00",
+        "18:00"
+      ],
+      "2026-12-22": [
+        "19:00"
+      ],
+      "2026-12-25": [
+        "13:00"
+      ],
+      "2026-12-26": [
+        "13:00",
+        "18:00"
+      ],
+      "2026-12-27": [
+        "13:00",
+        "18:00"
+      ],
+      "2026-12-28": [
+        "19:00"
+      ],
+      "2026-12-29": [
+        "19:00"
+      ],
+      "2026-12-30": [
+        "13:00"
+      ],
+      "2027-01-06": [
+        "13:00",
+        "18:00"
+      ],
+      "2027-01-07": [
+        "13:00",
+        "18:00"
+      ],
+      "2027-01-08": [
+        "13:00",
+        "18:00"
+      ],
+      "2027-01-09": [
+        "13:00",
+        "18:00"
+      ],
+      "2027-01-10": [
+        "13:00",
+        "18:00"
+      ],
+      "2027-01-20": [
+        "19:00"
+      ],
+      "2027-01-21": [
+        "19:00"
       ]
-    }
+    },
+    "startUrls": {
+      "2026-12-17": "https://mikhailovsky.ru/afisha/performances/",
+      "2026-12-18": "https://mikhailovsky.ru/afisha/performances/",
+      "2026-12-19": "https://mikhailovsky.ru/afisha/performances/",
+      "2026-12-20": "https://mikhailovsky.ru/afisha/performances/",
+      "2026-12-22": "https://mikhailovsky.ru/afisha/performances/",
+      "2026-12-25": "https://mikhailovsky.ru/afisha/performances/",
+      "2026-12-26": "https://mikhailovsky.ru/afisha/performances/",
+      "2026-12-27": "https://mikhailovsky.ru/afisha/performances/",
+      "2026-12-28": "https://mikhailovsky.ru/afisha/performances/",
+      "2026-12-29": "https://mikhailovsky.ru/afisha/performances/",
+      "2026-12-30": "https://mikhailovsky.ru/afisha/performances/",
+      "2027-01-06": "https://mikhailovsky.ru/afisha/performances/2027/1/",
+      "2027-01-07": "https://mikhailovsky.ru/afisha/performances/2027/1/",
+      "2027-01-08": "https://mikhailovsky.ru/afisha/performances/2027/1/",
+      "2027-01-09": "https://mikhailovsky.ru/afisha/performances/2027/1/",
+      "2027-01-10": "https://mikhailovsky.ru/afisha/performances/2027/1/",
+      "2027-01-20": "https://mikhailovsky.ru/afisha/performances/2027/1/",
+      "2027-01-21": "https://mikhailovsky.ru/afisha/performances/2027/1/"
+    },
+    "cast": {
+      "2026-12-17": {
+        "19:00": [
+          "Маша — Валерия Запасникова · Щелкунчик/Принц — Гильерме Висенте · Дирижёр — Михаил Татарников",
+          "Masha — Valeria Zapasnikova · Nutcracker/Prince — Guilherme Vicente · Conductor — Mikhail Tatarnikov"
+        ]
+      },
+      "2026-12-18": {
+        "19:00": [
+          "Маша — Приска Цайзель · Щелкунчик/Принц — Эрнест Латыпов · Дирижёр — Михаил Татарников",
+          "Masha — Prisca Zeisel · Nutcracker/Prince — Ernest Latypov · Conductor — Mikhail Tatarnikov"
+        ]
+      },
+      "2026-12-19": {
+        "13:00": [
+          "Маша — Александра Трофимчук · Щелкунчик/Принц — Данила Хамзин · Дирижёр — Валентин Богданов",
+          "Masha — Alexandra Trofimchuk · Nutcracker/Prince — Danila Khamzin · Conductor — Valentin Bogdanov"
+        ],
+        "18:00": [
+          "Маша — Анастасия Соболева · Щелкунчик/Принц — Никита Четвериков · Дирижёр — Валентин Богданов",
+          "Masha — Anastasia Soboleva · Nutcracker/Prince — Nikita Chetverikov · Conductor — Valentin Bogdanov"
+        ]
+      },
+      "2026-12-20": {
+        "13:00": [
+          "Маша — Александра Трофимчук · Щелкунчик/Принц — Михаил Баталов · Дирижёр — Валентин Богданов",
+          "Masha — Alexandra Trofimchuk · Nutcracker/Prince — Mikhail Batalov · Conductor — Valentin Bogdanov"
+        ],
+        "18:00": [
+          "Маша — Приска Цайзель · Щелкунчик/Принц — Эрнест Латыпов · Дирижёр — Валентин Богданов",
+          "Masha — Prisca Zeisel · Nutcracker/Prince — Ernest Latypov · Conductor — Valentin Bogdanov"
+        ]
+      },
+      "2026-12-22": {
+        "19:00": [
+          "Маша — Анастасия Соболева · Щелкунчик/Принц — Никита Четвериков · Дирижёр — Валентин Богданов",
+          "Masha — Anastasia Soboleva · Nutcracker/Prince — Nikita Chetverikov · Conductor — Valentin Bogdanov"
+        ]
+      },
+      "2026-12-25": {
+        "13:00": [
+          "Маша — Валерия Запасникова · Щелкунчик/Принц — Гильерме Висенте · Дирижёр — Валентин Богданов",
+          "Masha — Valeria Zapasnikova · Nutcracker/Prince — Guilherme Vicente · Conductor — Valentin Bogdanov"
+        ]
+      },
+      "2026-12-26": {
+        "13:00": [
+          "Маша — Александра Трофимчук · Щелкунчик/Принц — Михаил Баталов · Дирижёр — Валентин Богданов",
+          "Masha — Alexandra Trofimchuk · Nutcracker/Prince — Mikhail Batalov · Conductor — Valentin Bogdanov"
+        ],
+        "18:00": [
+          "Маша — Приска Цайзель · Щелкунчик/Принц — Эрнест Латыпов · Дирижёр — Валентин Богданов",
+          "Masha — Prisca Zeisel · Nutcracker/Prince — Ernest Latypov · Conductor — Valentin Bogdanov"
+        ]
+      },
+      "2026-12-27": {
+        "13:00": [
+          "Маша — Стефания Гаштарска (дебют) · Щелкунчик/Принц — Данила Хамзин · Дирижёр — Валентин Богданов",
+          "Masha — Stefania Gashtarska (debut) · Nutcracker/Prince — Danila Khamzin · Conductor — Valentin Bogdanov"
+        ],
+        "18:00": [
+          "Маша — Анжелина Воронцова · Щелкунчик/Принц — Никита Четвериков · Дирижёр — Валентин Богданов",
+          "Masha — Angelina Vorontsova · Nutcracker/Prince — Nikita Chetverikov · Conductor — Valentin Bogdanov"
+        ]
+      },
+      "2026-12-28": {
+        "19:00": [
+          "Маша — Валерия Запасникова · Щелкунчик/Принц — Гильерме Висенте · Дирижёр — Михаил Татарников",
+          "Masha — Valeria Zapasnikova · Nutcracker/Prince — Guilherme Vicente · Conductor — Mikhail Tatarnikov"
+        ]
+      },
+      "2026-12-29": {
+        "19:00": [
+          "Маша — Приска Цайзель · Щелкунчик/Принц — Эрнест Латыпов · Дирижёр — Михаил Татарников",
+          "Masha — Prisca Zeisel · Nutcracker/Prince — Ernest Latypov · Conductor — Mikhail Tatarnikov"
+        ]
+      },
+      "2026-12-30": {
+        "13:00": [
+          "Маша — Стефания Гаштарска · Щелкунчик/Принц — Данила Хамзин · Дирижёр — Валентин Богданов",
+          "Masha — Stefania Gashtarska · Nutcracker/Prince — Danila Khamzin · Conductor — Valentin Bogdanov"
+        ]
+      },
+      "2027-01-06": {
+        "13:00": [
+          "Маша — Валерия Запасникова · Щелкунчик/Принц — Гильерме Висенте · Дирижёр — Валентин Богданов",
+          "Masha — Valeria Zapasnikova · Nutcracker/Prince — Guilherme Vicente · Conductor — Valentin Bogdanov"
+        ],
+        "18:00": [
+          "Маша — Приска Цайзель · Щелкунчик/Принц — Эрнест Латыпов · Дирижёр — Валентин Богданов",
+          "Masha — Prisca Zeisel · Nutcracker/Prince — Ernest Latypov · Conductor — Valentin Bogdanov"
+        ]
+      },
+      "2027-01-07": {
+        "13:00": [
+          "Маша — Александра Трофимчук · Щелкунчик/Принц — Михаил Баталов · Дирижёр — Валентин Богданов",
+          "Masha — Alexandra Trofimchuk · Nutcracker/Prince — Mikhail Batalov · Conductor — Valentin Bogdanov"
+        ],
+        "18:00": [
+          "Маша — Анастасия Соболева · Щелкунчик/Принц — Виктор Лебедев · Дирижёр — Валентин Богданов",
+          "Masha — Anastasia Soboleva · Nutcracker/Prince — Viktor Lebedev · Conductor — Valentin Bogdanov"
+        ]
+      },
+      "2027-01-08": {
+        "13:00": [
+          "Маша — Стефания Гаштарска · Щелкунчик/Принц — Данила Хамзин · Дирижёр — Валентин Богданов",
+          "Masha — Stefania Gashtarska · Nutcracker/Prince — Danila Khamzin · Conductor — Valentin Bogdanov"
+        ],
+        "18:00": [
+          "Маша — Анжелина Воронцова · Щелкунчик/Принц — Никита Четвериков · Дирижёр — Валентин Богданов",
+          "Masha — Angelina Vorontsova · Nutcracker/Prince — Nikita Chetverikov · Conductor — Valentin Bogdanov"
+        ]
+      },
+      "2027-01-09": {
+        "13:00": [
+          "Маша — Александра Трофимчук · Щелкунчик/Принц — Михаил Баталов · Дирижёр — Валентин Богданов",
+          "Masha — Alexandra Trofimchuk · Nutcracker/Prince — Mikhail Batalov · Conductor — Valentin Bogdanov"
+        ],
+        "18:00": [
+          "Маша — Приска Цайзель · Щелкунчик/Принц — Эрнест Латыпов · Дирижёр — Валентин Богданов",
+          "Masha — Prisca Zeisel · Nutcracker/Prince — Ernest Latypov · Conductor — Valentin Bogdanov"
+        ]
+      },
+      "2027-01-10": {
+        "13:00": [
+          "Маша — Стефания Гаштарска · Щелкунчик/Принц — Данила Хамзин · Дирижёр — Валентин Богданов",
+          "Masha — Stefania Gashtarska · Nutcracker/Prince — Danila Khamzin · Conductor — Valentin Bogdanov"
+        ],
+        "18:00": [
+          "Маша — Валерия Запасникова · Щелкунчик/Принц — Гильерме Висенте · Дирижёр — Михаил Татарников",
+          "Masha — Valeria Zapasnikova · Nutcracker/Prince — Guilherme Vicente · Conductor — Mikhail Tatarnikov"
+        ]
+      },
+      "2027-01-20": {
+        "19:00": [
+          "Маша — Анастасия Соболева · Щелкунчик/Принц — Эрнест Латыпов · Дирижёр — Валентин Богданов",
+          "Masha — Anastasia Soboleva · Nutcracker/Prince — Ernest Latypov · Conductor — Valentin Bogdanov"
+        ]
+      },
+      "2027-01-21": {
+        "19:00": [
+          "Маша — Валерия Запасникова · Щелкунчик/Принц — Гильерме Висенте · Дирижёр — Валентин Богданов",
+          "Masha — Valeria Zapasnikova · Nutcracker/Prince — Guilherme Vicente · Conductor — Valentin Bogdanov"
+        ]
+      }
+    },
+    "sessionDates": [
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-22",
+      "2026-12-25",
+      "2026-12-26",
+      "2026-12-27",
+      "2026-12-28",
+      "2026-12-29",
+      "2026-12-30",
+      "2027-01-06",
+      "2027-01-07",
+      "2027-01-08",
+      "2027-01-09",
+      "2027-01-10",
+      "2027-01-20",
+      "2027-01-21"
+    ]
   },
   {
     "id": "spb-zakharova-repin",
@@ -50284,16 +50555,16 @@ const OV_EVENTS=[
       "And the Snow Falls"
     ],
     "from": "2026-12-23",
-    "to": "2026-12-23",
+    "to": "2027-01-13",
     "url": "https://mikhailovsky.ru/afisha/performances/detail/2794545/",
     "description": [
       [
-        "Валентин Богданов дирижирует зимней программой солистов Михайловского театра.",
-        "Valentin Bogdanov conducts a winter programme with the Mikhailovsky’s soloists."
+        "Валентин Богданов дирижирует зимней программой солистов Михайловского театра. Среди участников — Полина Лаптева и Егор Мартыненко.",
+        "Valentin Bogdanov conducts a winter programme featuring Mikhailovsky soloists including Polina Lapteva and Egor Martynenko."
       ],
       [
-        "Среди участников вечера — Полина Лаптева и Егор Мартыненко. Запомните мелодию, которую узнаете по первым тактам.",
-        "The line-up includes Polina Lapteva and Egor Martynenko. Listen for a melody you can name from its opening bars."
+        "В афише есть и дневной концерт. Выберите в составе одного солиста и попробуйте узнать его голос с первых тактов.",
+        "The calendar also lists a matinee. Pick a soloist from the cast and listen for that voice in the opening bars."
       ]
     ],
     "workIds": [],
@@ -50301,8 +50572,60 @@ const OV_EVENTS=[
     "starts": {
       "2026-12-23": [
         "19:00"
+      ],
+      "2026-12-24": [
+        "19:00"
+      ],
+      "2027-01-02": [
+        "14:00",
+        "18:00"
+      ],
+      "2027-01-13": [
+        "19:00"
       ]
-    }
+    },
+    "startUrls": {
+      "2026-12-23": "https://mikhailovsky.ru/afisha/performances/",
+      "2026-12-24": "https://mikhailovsky.ru/afisha/performances/",
+      "2027-01-02": "https://mikhailovsky.ru/afisha/performances/2027/1/",
+      "2027-01-13": "https://mikhailovsky.ru/afisha/performances/2027/1/"
+    },
+    "cast": {
+      "2026-12-23": {
+        "19:00": [
+          "Солисты — Анастасия Барун, Полина Лаптева, Валентина Феденёва, Софья Файнберг, Дамир Закиров, Егор Мартыненко, Артём Савченко, Александр Шахов, Борис Пинхасович · Дирижёр — Валентин Богданов",
+          "Soloists — Anastasia Barun, Polina Lapteva, Valentina Fedenyova, Sofia Fainberg, Damir Zakirov, Egor Martynenko, Artyom Savchenko, Alexander Shakhov, Boris Pinkhasovich · Conductor — Valentin Bogdanov"
+        ]
+      },
+      "2026-12-24": {
+        "19:00": [
+          "Солисты — Анастасия Барун, Полина Лаптева, Валентина Феденёва, Софья Файнберг, Дамир Закиров, Егор Мартыненко, Артём Савченко, Александр Шахов, Борис Пинхасович · Дирижёр — Валентин Богданов",
+          "Soloists — Anastasia Barun, Polina Lapteva, Valentina Fedenyova, Sofia Fainberg, Damir Zakirov, Egor Martynenko, Artyom Savchenko, Alexander Shakhov, Boris Pinkhasovich · Conductor — Valentin Bogdanov"
+        ]
+      },
+      "2027-01-02": {
+        "14:00": [
+          "Солисты — Анастасия Барун, Полина Лаптева, Валентина Феденёва, Софья Файнберг, Дамир Закиров, Егор Мартыненко, Артём Савченко, Александр Шахов · Дирижёр — Валентин Богданов",
+          "Soloists — Anastasia Barun, Polina Lapteva, Valentina Fedenyova, Sofia Fainberg, Damir Zakirov, Egor Martynenko, Artyom Savchenko, Alexander Shakhov · Conductor — Valentin Bogdanov"
+        ],
+        "18:00": [
+          "Солисты — Анастасия Барун, Полина Лаптева, Валентина Феденёва, Софья Файнберг, Дамир Закиров, Егор Мартыненко, Артём Савченко, Александр Шахов · Дирижёр — Валентин Богданов",
+          "Soloists — Anastasia Barun, Polina Lapteva, Valentina Fedenyova, Sofia Fainberg, Damir Zakirov, Egor Martynenko, Artyom Savchenko, Alexander Shakhov · Conductor — Valentin Bogdanov"
+        ]
+      },
+      "2027-01-13": {
+        "19:00": [
+          "Солисты — Анастасия Барун, Полина Лаптева, Валентина Феденёва, Софья Файнберг, Дамир Закиров, Егор Мартыненко, Артём Савченко, Александр Шахов, Борис Пинхасович · Дирижёр — Валентин Богданов",
+          "Soloists — Anastasia Barun, Polina Lapteva, Valentina Fedenyova, Sofia Fainberg, Damir Zakirov, Egor Martynenko, Artyom Savchenko, Alexander Shakhov, Boris Pinkhasovich · Conductor — Valentin Bogdanov"
+        ]
+      }
+    },
+    "sessionDates": [
+      "2026-12-23",
+      "2026-12-24",
+      "2027-01-02",
+      "2027-01-13"
+    ]
   },
   {
     "id": "spb-bdt-heart",
@@ -63602,11 +63925,46 @@ const OV_EVENTS=[
     "workIds": [],
     "starts": {
       "2027-01-03": [
-        "13:00"
+        "13:00",
+        "18:00"
+      ],
+      "2027-01-04": [
+        "13:00",
+        "18:00"
       ]
     },
     "from": "2027-01-03",
-    "to": "2027-01-03"
+    "to": "2027-01-04",
+    "startUrls": {
+      "2027-01-03": "https://mikhailovsky.ru/afisha/performances/2027/1/",
+      "2027-01-04": "https://mikhailovsky.ru/afisha/performances/2027/1/"
+    },
+    "cast": {
+      "2027-01-03": {
+        "13:00": [
+          "Золушка — Анна Кулигина · Принц — Эрнест Латыпов · Дирижёр — Алексей Репников",
+          "Cinderella — Anna Kuligina · Prince — Ernest Latypov · Conductor — Alexei Repnikov"
+        ],
+        "18:00": [
+          "Золушка — Анастасия Соболева · Принц — Виктор Лебедев · Мачеха — Марфа Фёдорова · Дирижёр — Алексей Репников",
+          "Cinderella — Anastasia Soboleva · Prince — Viktor Lebedev · Stepmother — Marfa Fyodorova · Conductor — Alexei Repnikov"
+        ]
+      },
+      "2027-01-04": {
+        "13:00": [
+          "Золушка — Александра Трофимчук · Принц — Иван Зайцев · Дирижёр — Алексей Репников",
+          "Cinderella — Alexandra Trofimchuk · Prince — Ivan Zaitsev · Conductor — Alexei Repnikov"
+        ],
+        "18:00": [
+          "Золушка — Анжелина Воронцова · Принц — Никита Четвериков · Мачеха — Марфа Фёдорова · Дирижёр — Алексей Репников",
+          "Cinderella — Angelina Vorontsova · Prince — Nikita Chetverikov · Stepmother — Marfa Fyodorova · Conductor — Alexei Repnikov"
+        ]
+      }
+    },
+    "sessionDates": [
+      "2027-01-03",
+      "2027-01-04"
+    ]
   },
   {
     "id": "spb-mk-bat",
@@ -63631,11 +63989,27 @@ const OV_EVENTS=[
     "workIds": [],
     "starts": {
       "2027-01-05": [
-        "13:00"
+        "13:00",
+        "18:00"
       ]
     },
     "from": "2027-01-05",
-    "to": "2027-01-05"
+    "to": "2027-01-05",
+    "startUrls": {
+      "2027-01-05": "https://mikhailovsky.ru/afisha/performances/2027/1/"
+    },
+    "cast": {
+      "2027-01-05": {
+        "13:00": [
+          "Айзенштайн — Сергей Кузьмин · Розалинда — Анна Даттай · Фальк — Артём Савченко · Альфред — Егор Мартыненко · Адель — Алёна Демидова · Дирижёр — Валентин Богданов",
+          "Eisenstein — Sergei Kuzmin · Rosalinde — Anna Dattai · Falke — Artyom Savchenko · Alfred — Egor Martynenko · Adele — Alyona Demidova · Conductor — Valentin Bogdanov"
+        ],
+        "18:00": [
+          "Айзенштайн — Александр Шахов · Розалинда — Анастасия Барун · Фальк — Семён Антаков · Альфред — Дамир Закиров · Адель — Полина Лаптева · Дирижёр — Валентин Богданов",
+          "Eisenstein — Alexander Shakhov · Rosalinde — Anastasia Barun · Falke — Semyon Antakov · Alfred — Damir Zakirov · Adele — Polina Lapteva · Conductor — Valentin Bogdanov"
+        ]
+      }
+    }
   },
   {
     "id": "spb-mk-queen",
@@ -63776,11 +64150,27 @@ const OV_EVENTS=[
     "workIds": [],
     "starts": {
       "2027-01-17": [
-        "13:00"
+        "13:00",
+        "18:00"
       ]
     },
     "from": "2027-01-17",
-    "to": "2027-01-17"
+    "to": "2027-01-17",
+    "startUrls": {
+      "2027-01-17": "https://mikhailovsky.ru/afisha/performances/2027/1/"
+    },
+    "cast": {
+      "2027-01-17": {
+        "13:00": [
+          "Иван — Данила Хамзин · Царь-девица — Софья Валиуллина · Конёк-Горбунок — Анастасия Грачева · Дирижёр — Михаил Татарников",
+          "Ivan — Danila Khamzin · Tsar Maiden — Sofia Valiullina · Little Humpbacked Horse — Anastasia Gracheva · Conductor — Mikhail Tatarnikov"
+        ],
+        "18:00": [
+          "Иван — Иван Зайцев · Царь-девица — Юлия Лукьяненко · Конёк-Горбунок — Анна Кулигина · Кобылица — Марфа Фёдорова · Дирижёр — Михаил Татарников",
+          "Ivan — Ivan Zaitsev · Tsar Maiden — Yulia Lukyanenko · Little Humpbacked Horse — Anna Kuligina · Mare — Marfa Fyodorova · Conductor — Mikhail Tatarnikov"
+        ]
+      }
+    }
   },
   {
     "id": "spb-mk-masked-ball",
@@ -63863,11 +64253,27 @@ const OV_EVENTS=[
     "workIds": [],
     "starts": {
       "2027-01-23": [
-        "13:00"
+        "13:00",
+        "18:00"
       ]
     },
     "from": "2027-01-23",
-    "to": "2027-01-23"
+    "to": "2027-01-23",
+    "startUrls": {
+      "2027-01-23": "https://mikhailovsky.ru/afisha/performances/2027/1/"
+    },
+    "cast": {
+      "2027-01-23": {
+        "13:00": [
+          "Медора — Юлия Лукьяненко · Конрад — Иван Зайцев · Гюльнара — Екатерина Одаренко · Али — Михаил Баталов · Дирижёр — Валентин Богданов",
+          "Medora — Yulia Lukyanenko · Conrad — Ivan Zaitsev · Gulnare — Ekaterina Odarenko · Ali — Mikhail Batalov · Conductor — Valentin Bogdanov"
+        ],
+        "18:00": [
+          "Медора — Софья Валиуллина · Конрад — Эрнест Латыпов · Гюльнара — Валерия Запасникова · Али — Никита Четвериков · Дирижёр — Валентин Богданов",
+          "Medora — Sofia Valiullina · Conrad — Ernest Latypov · Gulnare — Valeria Zapasnikova · Ali — Nikita Chetverikov · Conductor — Valentin Bogdanov"
+        ]
+      }
+    }
   },
   {
     "id": "spb-mk-paris",
@@ -63892,11 +64298,27 @@ const OV_EVENTS=[
     "workIds": [],
     "starts": {
       "2027-01-24": [
-        "13:00"
+        "13:00",
+        "18:00"
       ]
     },
     "from": "2027-01-24",
-    "to": "2027-01-24"
+    "to": "2027-01-24",
+    "startUrls": {
+      "2027-01-24": "https://mikhailovsky.ru/afisha/performances/2027/1/"
+    },
+    "cast": {
+      "2027-01-24": {
+        "13:00": [
+          "Жанна — Приска Цайзель · Филипп — Данила Хамзин · Диана Мирей — Виктория Сафина · Антуан Мистраль — Гильерме Висенте · Дирижёр — Валентин Богданов",
+          "Jeanne — Prisca Zeisel · Philippe — Danila Khamzin · Diana Mireille — Victoria Safina · Antoine Mistral — Guilherme Vicente · Conductor — Valentin Bogdanov"
+        ],
+        "18:00": [
+          "Жанна — Анжелина Воронцова · Филипп — Иван Васильев · Диана Мирей — Александра Трофимчук · Антуан Мистраль — Никита Четвериков · Дирижёр — Валентин Богданов",
+          "Jeanne — Angelina Vorontsova · Philippe — Ivan Vasiliev · Diana Mireille — Alexandra Trofimchuk · Antoine Mistral — Nikita Chetverikov · Conductor — Valentin Bogdanov"
+        ]
+      }
+    }
   },
   {
     "id": "spb-mk-swan",
@@ -63922,10 +64344,46 @@ const OV_EVENTS=[
     "starts": {
       "2027-01-26": [
         "19:00"
+      ],
+      "2027-01-28": [
+        "19:00"
+      ],
+      "2027-01-29": [
+        "19:00"
       ]
     },
     "from": "2027-01-26",
-    "to": "2027-01-26"
+    "to": "2027-01-29",
+    "startUrls": {
+      "2027-01-26": "https://mikhailovsky.ru/afisha/performances/2027/1/",
+      "2027-01-28": "https://mikhailovsky.ru/afisha/performances/2027/1/",
+      "2027-01-29": "https://mikhailovsky.ru/afisha/performances/2027/1/"
+    },
+    "cast": {
+      "2027-01-26": {
+        "19:00": [
+          "Одетта — Юлия Лукьяненко · Одиллия — Софья Валиуллина · Принц Зигфрид — Эрнест Латыпов · Дирижёр — Михаил Татарников",
+          "Odette — Yulia Lukyanenko · Odile — Sofia Valiullina · Prince Siegfried — Ernest Latypov · Conductor — Mikhail Tatarnikov"
+        ]
+      },
+      "2027-01-28": {
+        "19:00": [
+          "Одетта-Одиллия — Приска Цайзель · Принц Зигфрид — Виктор Лебедев · Дирижёр — Михаил Татарников",
+          "Odette–Odile — Prisca Zeisel · Prince Siegfried — Viktor Lebedev · Conductor — Mikhail Tatarnikov"
+        ]
+      },
+      "2027-01-29": {
+        "19:00": [
+          "Одетта-Одиллия — Анжелина Воронцова · Принц Зигфрид — Никита Четвериков · Дирижёр — Михаил Татарников",
+          "Odette–Odile — Angelina Vorontsova · Prince Siegfried — Nikita Chetverikov · Conductor — Mikhail Tatarnikov"
+        ]
+      }
+    },
+    "sessionDates": [
+      "2027-01-26",
+      "2027-01-28",
+      "2027-01-29"
+    ]
   },
   {
     "id": "spb-mk-traviata",
@@ -63979,11 +64437,27 @@ const OV_EVENTS=[
     "workIds": [],
     "starts": {
       "2027-01-31": [
-        "13:00"
+        "13:00",
+        "18:00"
       ]
     },
     "from": "2027-01-31",
-    "to": "2027-01-31"
+    "to": "2027-01-31",
+    "startUrls": {
+      "2027-01-31": "https://mikhailovsky.ru/afisha/performances/2027/1/"
+    },
+    "cast": {
+      "2027-01-31": {
+        "13:00": [
+          "Чиполлино — Владислав Башмаков · Редисочка — Анастасия Грачева · Магнолия — Юлия Лукьяненко · Граф Вишенка — Гильерме Висенте · Дирижёр — Валентин Богданов",
+          "Cipollino — Vladislav Bashmakov · Radish — Anastasia Gracheva · Magnolia — Yulia Lukyanenko · Count Cherry — Guilherme Vicente · Conductor — Valentin Bogdanov"
+        ],
+        "18:00": [
+          "Чиполлино — Давиде Лориккио · Редисочка — Анна Кулигина · Магнолия — Анастасия Соболева · Граф Вишенка — Виктор Лебедев · Дирижёр — Валентин Богданов",
+          "Cipollino — Davide Loricchio · Radish — Anna Kuligina · Magnolia — Anastasia Soboleva · Count Cherry — Viktor Lebedev · Conductor — Valentin Bogdanov"
+        ]
+      }
+    }
   },
   {
     "id": "spb-mk-stabat",
