@@ -237,3 +237,41 @@ test('deadline respects local dates, strict time boundaries and elapsed minutes 
   for(const end of ['01:30','02:04'])assert.equal(leg('2027-10-31T00:40','00:50',end),undefined);
   assert.equal(leg('2027-03-28T00:40','01:30','02:04'),undefined);
 });
+
+test('capital street links retain the archived OSRM direction, nodes, lengths and matching matrix seconds',()=>{
+  const {ovSections,OV_FOOT,OV_VENUES}=vm.runInContext('({ovSections,OV_FOOT,OV_VENUES})',context);
+  const file=path.join(__dirname,'../audit/on-view/evidence/capital-streets.csv');
+  const lines=fs.readFileSync(file,'utf8').trim().split('\n').slice(1);
+  const keys=new Set();
+  for(const line of lines){
+    // The numeric prefix precedes the source URLs, whose coordinates may contain commas.
+    const [key,a,b,city,m,min,metres,seconds,tableM,tableS,delta,mode,hash,leg,steps,n]=line.split(',',16);
+    assert.equal(key,a+'.'+b);assert(!keys.has(key));keys.add(key);
+    assert.equal(OV_VENUES.find(v=>v.venueId===a).city,city);
+    assert.equal(OV_VENUES.find(v=>v.venueId===b).city,city);
+    assert.equal(mode,'walking');assert(+leg>=0&&+steps>0);
+    assert.equal(metres,tableM);assert.equal(seconds,tableS);assert.equal(+delta,0);
+    assert.deepEqual([...OV_FOOT[a][b]],[+m,+min]);
+    const [points]=ovSections([a,b]);
+    assert.equal(points.length,+n);
+    assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(points)).digest('hex'),hash);
+  }
+  assert.equal(keys.size,9);
+  for(const stops of [
+    ['spb-rusmuseum-mikhailovsky','spb-rusmuseum-engineers-castle','spb-brodsky'],
+    ['msk-triumph','msk-ekaterina','msk-bolshoi-historic'],
+    ['spb-bdt-fontanka','spb-rimsky-korsakov','spb-samoilov']
+  ]){
+    const [first,last]=ovSections(stops);
+    assert.deepEqual(first.at(-1),last[0]);
+  }
+});
+test('walking between two music museums on 23 December uses the documented end of the first session',()=>{
+  const p={stops:['spb-rimsky-korsakov','spb-samoilov'],when:'2026-12-23T15:30',
+    subject:'spb-rimsky-colours',programmes:['spb-samoilov-wednesday']};
+  const rows=walk(p),[bound]=bounds(p,rows);
+  assert.equal(rows[1].minutes,15);assert.equal(rows[1].time,'15:45');
+  assert.equal(bound.since,'17:30');assert.equal(bound.time,'17:45');
+  assert.equal(bound.limit,'18:30');assert.equal(bound.status,'before-start');
+  assert.equal(walk({...p,when:'2026-12-24T15:30'})[0].status,'unconfirmed');
+});
