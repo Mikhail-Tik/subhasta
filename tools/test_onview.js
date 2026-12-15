@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const {validate, ON_VIEW, ON_VIEW_PILOT, ovStatusAt} = require('./check_onview');
 const anchor = ON_VIEW.find(w=>w.id==='hockney-pool');
 require('./test_onview_sale_sources');
+require('./test_onview_other_day');
 
 test('every published record has a sale, identity, evidence note and check date', ()=>{
   validate(ON_VIEW);

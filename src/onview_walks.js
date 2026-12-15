@@ -714,6 +714,66 @@ function ovShowBookmark(panel,p){
   if(old)focusEl($(selector,panel)||$('[data-ow="meet"]'));
 }
 
+/** Offer a separate meeting only for a documented closure. Keep the civil
+ * time, route and every selected exhibition. Never rebook timed activities.
+ * @param {OnViewPlan} p @param {OvArrival[]} [rows] @param {Date} [now] */
+function ovOtherDay(p,rows=ovWalkArrivals(p),now=new Date()){
+  if(!p.when||p.sessionChoice||rows.length!==p.stops.length||
+    !rows.some(r=>r.status==='venue-closed'||r.status==='event-closed')||
+    rows.some(r=>r.status==='unknown'||r.status==='unconfirmed')||
+    p.subject&&!ovEventIndex.has(p.subject)||ovMeetingIssue(p,now))return;
+  const events=p.stops.map(id=>ovStopProgramme(p,id));
+  const limits=[];
+  for(const [i,id] of p.stops.entries()){
+    const venue=ovVenue(id),c=venue.calendar,e=events[i];
+    if(venue.outdoorStop||!c?.url||!c.hours?.length)return;
+    limits.push(c.through);
+    if(!e)continue;
+    if(e.category!=='exhibition'||e.bySchedule||e.starts||e.sessionDates||e.from===e.to||
+      ovProvisional(e)||e.calendar?.hours)return;
+    limits.push(e.to);
+    if(e.calendar)limits.push(e.calendar.through);
+  }
+  // Count calendar days, then resolve each local meeting afresh across DST.
+  const city=ovVenue(p.stops[0]).city,until=Date.parse(limits.sort()[0]+'T00:00:00Z');
+  const midnight=Date.parse(p.when.slice(0,10)+'T00:00:00Z');
+  for(let n=midnight+86400000;n<=until;n+=86400000){
+    const when=new Date(n).toISOString().slice(0,10)+p.when.slice(10);
+    const option={...p,when};
+    const next=ovWalkArrivals(option);
+    if(next.length!==p.stops.length||!next.every((row,i)=>{
+      const e=events[i];
+      return row.status==='within-hours'&&row.hours&&row.url&&
+        (!e||ovOnDay(e,row.day)&&(!e.calendar||row.day>=e.calendar.checked&&row.day<=e.calendar.through))&&
+        ovInstants(city,row.day+'T'+row.time).length===1;
+    }))continue;
+    return {option,rows:next};
+  }
+}
+
+/** @param {NonNullable<ReturnType<typeof ovOtherDay>>} result */
+function ovOtherDayPanel(result){
+  const t=ovText,{option,rows}=result;
+  const weekday=new Intl.DateTimeFormat(t('ru-RU','en-GB'),{weekday:'long',timeZone:'UTC'})
+    .format(new Date(rows[0].day+'T12:00:00Z'));
+  return `<details class="ow-other-day">
+    <summary>${t('Сверить другой день','Check another day')}
+      <time datetime="${option.when}">${weekday} · ${esc(ovTime(option))}</time></summary>
+    <p>${t('По часам площадок это ближайший вариант с тем же временем встречи. Расчёт учитывает только ходьбу. Проверьте билеты и оставьте время на посещение.',
+      'This is the next date that fits the published hours at the same meeting time. Estimates cover walking only. Check tickets and allow time for visits.')}</p>
+    ${rows.map(row=>{
+      const event=ovStopProgramme(option,row.venueId),hours=row.hours;
+      if(!hours||!row.url)return '';
+      const entry=hours.lastEntry?t(' · Последний вход ',' · Last entry ')+hours.lastEntry:'';
+      return `<div><time datetime="${row.day}T${row.time}">${ovArrivalClock(row,rows[0].day)}</time>
+        <strong>${esc(ovVenueName(ovVenue(row.venueId)))}</strong>
+        ${ovSource(row.url,t('Часы ','Hours ')+hours.open+'–'+hours.close+entry+' →')}
+        ${event?ovSource(event.url,t(...event.title)+' →')+ovProgrammeTerms(event):''}</div>`;
+    }).join('')}
+    <button id="ow-other-day" data-ow="other-day" aria-haspopup="dialog">${t('Сравнить даты','Compare dates')}</button>
+  </details>`;
+}
+
 /** A local headcount applies to one time, route, copy and programme.
  * Preserve existing storage keys, including those made before p1.
  * @param {OnViewPlan} p */
@@ -779,7 +839,8 @@ function ovMeetingChange(el,before,after,count,focus){
   const updates=[[ovTime(before),ovTime(after)],[route(before),route(after)],[programme(before),programme(after)]]
     .filter(([a,b])=>a!==b);
   const empty='—';
-  dialog.innerHTML=`<h2 id="ow-change-title">${t('У друзей прежний план','Your friends have the previous plan')}</h2>
+  const otherDay=focus==='#ow-other-day';
+  dialog.innerHTML=`<h2 id="ow-change-title">${otherDay?t('Назначить отдельную встречу?','Plan a separate meeting?'):t('У друзей прежний план','Your friends have the previous plan')}</h2>
     <p id="ow-change-note">${t('Подтвердили участие','Confirmed')} · ${count} / ${before.capacity}.
       ${t('Для новой встречи согласуйте изменения в чате. Ответы останутся у прежней встречи.',
       'Check the changes with friends in the chat. Replies stay with the original meeting.')}</p>
@@ -795,10 +856,11 @@ function ovMeetingChange(el,before,after,count,focus){
     if(dialog.returnValue==='new'){
       const next=ovEncode({...after,copyId:ovCopyId()});
       const taste=ovMatchDrafts.get(ovEncode(before));
-      if(taste&&focus==='#ow-when')ovRememberMatch(next,taste);
+      if(taste&&(otherDay||focus==='#ow-when'))ovRememberMatch(next,taste);
       location.hash='onview/walk/'+next;
     }else{
       if(ovPendingWalk)ovWalkView(el,before);
+      if(otherDay)$(focus,el)?.closest('details')?.setAttribute('open','');
       focusEl(focus&&$(focus,el)||$('#ow-start',el)||$('[data-ow="save"]',el));
     }
   };
@@ -829,6 +891,7 @@ function ovWalkView(el,p){
   const options=OV_VENUES.filter(v=>v.city===city);
   const day=ovDays.get(city)||NOW;
   const timeIssue=ovMeetingIssue(p),arrivals=ovWalkArrivals(p);
+  const another=join||round?undefined:ovOtherDay(p,arrivals);
   const slotsKey=ovAttendanceKey(p);
   const latestCount=()=>Math.max(1,Math.min(10,Math.trunc(Number(ovLocal(slotsKey)[0]))||1));
   const confirmed=latestCount();
@@ -946,6 +1009,7 @@ function ovWalkView(el,p){
           ${p.when?`<small>${esc(ovTime(p))} · ${esc(ovCity(city))} · ${esc(OV_TIME_ZONES[city])}</small>`:''}
           ${timeIssue?`<p role="alert">${timeIssue} ${join?t('Уточните время у организатора.','Ask the host to confirm the time.'):t('Выберите другое время.','Choose another time.')}</p>`:''}
           ${ovArrivalPanel(p,arrivals)}
+          ${another?ovOtherDayPanel(another):''}
           ${join&&!timeIssue?ovOffer(p):''}
           <div class="ow-actions">${round?'':btn('save',isSaved?t('Убрать из моих','Unsave'):join?t('Сохранить встречу','Save meeting'):t('Сохранить','Save'))}
             ${btn('share',join?t('Я иду · ответить','Count me in · reply'):t('Пригласить друзей','Invite friends'),'class="ow-primary"'+(timeIssue||!join&&confirmed>=p.capacity?' disabled':''))}${join?'':btn('postcard',t('Открытка · QR','Postcard · QR'),'aria-expanded="false" aria-controls="ow-postcard"'+(timeIssue||confirmed>=p.capacity?' disabled':''))}${p.when&&!timeIssue?btn('ical',t('В календарь · .ics','Add to calendar · .ics')):''}</div>
@@ -1367,6 +1431,12 @@ function ovWalkView(el,p){
       const panel=$('#ow-round',el);focusEl(panel);scrollToEl(panel);return;
     }
     if(ow==='finish'){ovFinishRound(el,p);return;}
+    if(ow==='other-day'&&another&&!join&&!round){
+      const current=ovOtherDay(p);
+      if(current?.option.when!==another.option.when){update('#ow-when');return;}
+      ovMeetingChange(el,p,current.option,latestCount(),'#ow-other-day');
+      return;
+    }
     if(ow==='journal'){
       journal.hidden=!journal.hidden;
       b.setAttribute('aria-expanded',String(!journal.hidden));refresh();return;

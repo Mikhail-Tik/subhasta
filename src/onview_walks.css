@@ -252,6 +252,15 @@
 .ow-option-leg .ow-chart .ow-row{flex-wrap:wrap;gap:4px}
 .ow-option-leg .ow-chart a{color:var(--ov-brass);padding:5px 0;font-size:12px;text-transform:none;letter-spacing:0}
 
+.ow-other-day{margin:14px 0;padding:0 14px;background:var(--paper2);border-left:2px solid var(--gilt);font:15px/1.45 var(--ui);overflow-wrap:anywhere}
+.ow-other-day summary{padding:12px 0;cursor:pointer;color:var(--gilt)}
+.ow-other-day summary time{display:block;margin-top:3px;color:var(--ink)}
+.ow-other-day summary time::first-letter{text-transform:uppercase}
+.ow-other-day p{color:var(--ink2);margin-bottom:10px}
+.ow-other-day>div{border-top:1px solid var(--rule2);padding:10px 0}
+.ow-other-day>div time{font:14px var(--mono);margin-right:6px}
+.ow-other-day a{display:block;width:fit-content;margin-top:4px;text-decoration:underline;color:var(--gilt)}
+.ow-other-day button{margin:4px 0 14px}
 .ow-arrivals{border-block:1px solid var(--rule2);margin:14px 0;font:15px/1.4 var(--ui)}
 .ow-arrivals summary{cursor:pointer;padding:12px 0;color:var(--gilt)}
 .ow-arrivals summary>span{display:block;margin-top:5px;color:var(--ink2);font:14px/1.5 var(--ui)}
