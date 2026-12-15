@@ -28,7 +28,9 @@
 #v-onview input#ol-heading{width:100%;margin:0;min-height:36px;padding:0;appearance:auto;accent-color:var(--ov-brass);cursor:ew-resize;background:none;border:0}
 .ol-switches{display:flex;gap:8px;flex-wrap:wrap}
 .ol-switches button{flex:auto;color:#fff4de;background:#131d22;border-color:#918972;padding:9px}
-.ol-switches button[aria-pressed=true],.ol-switches button:hover{background:var(--ov-brass);color:var(--ov-night)}
+.ol .ol-switches button[aria-pressed=false]{color:#fff4de;background:#131d22;border-color:#918972}
+@media(hover:hover){.ol-switches button[aria-pressed=false]:hover{border-color:var(--ov-brass);text-decoration:underline;text-underline-offset:4px}}
+.ol-switches button[aria-pressed=true]{background:var(--ov-brass);color:var(--ov-night)}
 .ol-message,.ol-policy{font:14px/1.45 var(--ui)}
 .ol-message:empty,#ol-route:empty,#ol-choice:empty{display:none}
 #ol-choice{display:flex;align-items:center;gap:5px 18px;flex-wrap:wrap;border-left:2px solid var(--ov-brass);padding:5px 13px;margin:4px 0 10px;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
@@ -85,7 +87,9 @@
 #v-onview #ol-tip:not(:empty){font:19px/1.4 var(--read);padding:12px 0;border-bottom:1px solid var(--rule2)}
 #ol-leg:empty,#ol-tip:empty{display:none}
 #ol-leg{border-top:1px solid #ebd29f5c;padding-top:10px;letter-spacing:.03em}
-#ol-leg span+span{text-align:right}
+#ol-leg span:first-child{white-space:nowrap;flex:none}
+#ol-leg span+span{text-align:right;text-wrap:balance}
+#ol-range{text-transform:none;letter-spacing:0}
 #ol-tip:not(:empty){display:grid;gap:10px}
 #ol-tip button{text-align:left;font:17px/1.35 var(--read)}
 #ol-tip button span{color:var(--gilt);font:14px var(--mono);margin-right:8px}
@@ -111,3 +115,13 @@
 #ol-map [data-ov-marker]:focus-visible{outline:none}
 #ol-map [data-ov-marker]:focus-visible .ov-hit{stroke:#fff;stroke-width:2.25;stroke-dasharray:4 2}
 #v-onview .ol-tasks-heading{margin:0;font:inherit;font-size:25px}
+
+#ol-street,#ol-reference{text-align:center;overflow-wrap:anywhere;text-wrap:balance;font:15px/1.32 var(--ui);color:#f9f3e6}
+#ol-reference{font-size:14px;color:var(--ov-brass)}
+#ol-street:empty,#ol-reference:empty{display:none}
+.ol-readout{margin-top:-5px}
+@media(max-width:440px){
+ .ol-stage .ol-reticle{gap:6px;padding:16px}
+ #ol-reference{font-size:13px}
+ .ol-stage:has(#ol-leg:not(:empty)) .ol-radar svg{height:clamp(116px,19vh,158px)}
+}

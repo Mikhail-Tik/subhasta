@@ -78,7 +78,6 @@ function ovFieldOpen(path){
   const route=ovDecode(code);
   ovField.route=route&&ovVenue(route.stops[0]).city===ovField.city?route:undefined;
   ovField.local=!!ovField.route;ovField.guest=!!ovField.route&&role==='guest';
-  if(ovField.route&&!ovField.guest)ovField.route.lensId=ovField.lensId;
   ovTrip.plan=undefined;ovState.work=undefined;
   return true;
 }
@@ -94,9 +93,9 @@ function ovFieldPlan(id,view=ovField){
 }
 function ovFieldHash(){
   const s=ovField;
-  // A guest may study the same walk through a personal lens. Copying the
-  // address bar must still open the lens chosen by the host.
-  const lens=s.guest&&s.route?s.route.lensId:s.lensId;
+  // The field lens is personal for host and guests alike. Only the
+  // editor can change the agreed challenges in a shared itinerary.
+  const lens=s.route?.lensId||s.lensId;
   return 'onview/lens/'+ovSlugs[s.city]+'/'+lens+'/'+s.target+(s.route?'/'+ovEncode(s.route)+(s.guest?'/guest':''):s.eventId?'/event/'+s.eventId:'');
 }
 // Bookmarks are local navigation hints. Never use GPS fixes or a sensor
@@ -202,8 +201,10 @@ function ovFieldView(el){
             </svg>
           </div>
           <div class="ol-target-nav"><button data-ol-step="-1" aria-label="${t('Предыдущая цель','Previous target')}">←</button><div id="ol-target" role="status" aria-atomic="true"></div><button data-ol-step="1" aria-label="${t('Следующая цель','Next target')}">→</button></div>
+          <div id="ol-street"></div>
           <div id="ol-leg" class="ow-row"></div>
-          <div class="ow-row ol-readout"><span id="ol-angle"></span><strong id="ol-delta"></strong><span id="ol-range"></span></div>
+          <div id="ol-reference"></div>
+          <div class="ow-row ol-readout"><span id="ol-angle"></span><strong id="ol-delta"></strong><span id="ol-range" aria-describedby="ol-reference"></span></div>
           <div id="ol-precision"></div>
           <label class="ol-heading">${t('Азимут','Heading')} <input id="ol-heading" type="range" min="0" max="359" step="1" value="${s.heading}"><output for="ol-heading"></output></label>
           <div class="ol-switches">
@@ -232,7 +233,10 @@ function ovFieldView(el){
   let stream;
   /** @param {HTMLElement} b @param {boolean} on */
   const pressed=(b,on)=>b.setAttribute('aria-pressed',String(on));
-  const site=()=>s.route?ovVenue(s.route.stops[0]):ovSimOrigin(s.city);
+  // The simulation starts at the previous waypoint in itinerary order,
+  // even after a reload or a backwards step. A GPS fix takes precedence.
+  const departure=()=>Math.max(0,(s.route?.stops.indexOf(s.target)??0)-1);
+  const site=()=>s.route?ovVenue(s.route.stops[departure()]):ovSimOrigin(s.city);
   origin=site();
   /** @param {OnViewVenue} v */
   const distance=v=>ovBearing(origin,v);
@@ -257,7 +261,7 @@ function ovFieldView(el){
     const here=arrow&&arrow.metres<=Math.max(5,accuracy);
     pointer.style.visibility=arrow&&!here?'visible':'hidden';
     pointer.setAttribute('transform','rotate('+d+')');
-    delta.textContent=!arrow?t('Нет точек','No stops'):here?t('В пределах точности','Within accuracy'):Math.abs(d)<4?t('Прямо','Ahead'):(d<0?'← ':'')+Math.round(Math.abs(d))+'°'+(d>0?' →':'');
+    delta.textContent=!arrow?t('Нет точек','No stops'):here?(accuracy?t('В пределах точности','Within accuracy'):s.route&&s.target===s.route.stops[0]?t('Старт','Start'):t('У цели','At target')):Math.abs(d)<4?t('Прямо','Ahead'):(d<0?'← ':'')+Math.round(Math.abs(d))+'°'+(d>0?' →':'');
     angle.textContent=arrow&&!here?directions[Math.round(arrow.bearing/45)%8]+' '+degrees(arrow.bearing):'';
     range.textContent=arrow?(accuracy?'≈ ':'')+ovLength(arrow.metres):'';
     $('#ol-mode',el).textContent=[accuracy?'GPS':t('Модель','Simulated'),headingSeen?t('компас','compass'):t('вручную','manual')].join(' · ');
@@ -285,7 +289,13 @@ function ovFieldView(el){
       const {metres,bearing}=distance(v),r=80*Math.sqrt(metres/max);
       return `<circle cx="${r*Math.sin(bearing*ovRad)}" cy="${-r*Math.cos(bearing*ovRad)}" r="${v===target?5:2.3}" fill="${v===target?'#ffe6aa':'#b8e4cf'}" opacity="${v===target?1:.7}"/>`;
     }).join('');
-    $('#ol-origin',el).textContent=accuracy?t('Моя позиция','My location')+' ± '+ovLength(accuracy)+'.':s.route?t('Симуляция от старта · ','Simulated from start · ')+ovVenueName(ovVenue(s.route.stops[0]))+'.':t('Симуляция от точки','Simulation from')+' '+origin.lat.toFixed(4)+'°, '+origin.lon.toFixed(4)+'°. ';
+    const from=String(departure()+1).padStart(2,'0');
+    $('#ol-reference',el).textContent=!target?'':accuracy?t('По прямой от вас · GPS ± ','Straight line from you · GPS ± ')+ovLength(accuracy):
+      s.route?t('По прямой от точки ','Straight line from stop ')+from:t('По прямой от центра города','Straight line from city centre');
+    $('#ol-origin',el).textContent=accuracy?t('Моя позиция','My location')+' ± '+ovLength(accuracy)+'.':s.route?t('Симуляция от точки ','Simulated from stop ')+from+' · '+ovVenueName(ovVenue(s.route.stops[departure()]))+'.':t('Симуляция от точки','Simulation from')+' '+origin.lat.toFixed(4)+'°, '+origin.lon.toFixed(4)+'°. ';
+    $$('[data-ol-id]',el).forEach(b=>{
+      if(b.dataset.olId&&b.lastElementChild)b.lastElementChild.textContent=ovLength(distance(ovVenue(b.dataset.olId)).metres);
+    });
     turn();
   }
   function showMap(){
@@ -392,6 +402,7 @@ function ovFieldView(el){
       const next=$('[data-ol-next]',tip);
       if(next)next.onclick=()=>{choose(ids[idx+1]);focusEl(slider);scrollToEl($('.ol-scope',el));};
     }
+    $('#ol-street',el).textContent=v?t(...v.address):'';
     $('#ol-target',el).textContent=v?ovVenueName(v):t('Выберите другую линзу','Try another lens');
     if(!v){
       panel.innerHTML=`<h2>${t('У этой линзы пока нет адресов в городе','No venues for this lens in this city yet')}</h2><button id="ol-all">${t('Все площадки города','All city venues')}</button>`;
@@ -417,7 +428,7 @@ function ovFieldView(el){
   }
   function explainChoice(){
     const choice=$('#ol-choice',el);
-    const personal=s.route&&s.guest&&s.lensId!==s.route.lensId;
+    const personal=s.route&&s.lensId!==s.route.lensId;
     choice.innerHTML=personal&&s.route?`<span class="ol-personal">${t('Личная линза. В ссылке останется «','Personal lens. The link keeps “')}${esc(t(...ovLens(s.route.lensId).name))}${t('». Отметки сохранятся у вас.','”. Marks stay on this device.')}</span>`:
       s!==ovField?`<span>${t('Выбор по GPS виден только вам.','GPS preview is private.')}</span>${target?` <button id="ol-pin">${t('Закрепить эту площадку в ссылке','Put this venue in the link')}</button>`:''}`:'';
     if(s!==ovField&&target)$('#ol-pin',choice).onclick=()=>{
@@ -459,6 +470,7 @@ function ovFieldView(el){
     target=local.find(v=>v.venueId===id)||local[0];s.target=target?.venueId||'';
     $$('[data-ol-id]',el).forEach(b=>pressed(b,b.dataset.olId===s.target));
     if(s.eventId&&ovEventIndex.get(s.eventId)?.venueId!==s.target)s.eventId=undefined;
+    if(s.route&&!accuracy)origin=site();
     if(manual&&s.route)ovBookmark(s.route,s.guest,s.route.stops.indexOf(s.target));
     if(manual&&s!==ovField&&target){
       Object.assign(ovField,s);
@@ -494,8 +506,7 @@ function ovFieldView(el){
   }
   /** @param {string} lensId */
   function changeLens(lensId){
-    if(s.route&&!s.guest)s.route.lensId=lensId;
-    else if(!s.route&&s.lensId!==lensId){
+    if(!s.route&&s.lensId!==lensId){
       // Keep the chosen venue across compatible lenses. A live location
       // preview remains local even if the suggested venue fits both lenses.
       const compatible=s.target&&ovThrough(ovVenue(s.target),lensId);
@@ -585,9 +596,6 @@ function ovFieldView(el){
           }
         }
         // Refresh just the readings. Preserve the target, focus and globe angle.
-        $$('[data-ol-id]',el).forEach(b=>{
-          if(b.dataset.olId&&b.lastElementChild)b.lastElementChild.textContent=ovLength(distance(ovVenue(b.dataset.olId)).metres);
-        });
         project();
       },()=>{if(ticket===geoEpoch&&available())rejectGeo();},{enableHighAccuracy:true,timeout:12000,maximumAge:5000});
     }catch{rejectGeo();}

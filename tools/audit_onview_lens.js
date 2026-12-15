@@ -364,6 +364,55 @@ async function audit(){
     await p.waitForSelector(section+'[open]');
     assert.deepEqual(await p.evaluate(async()=>(
       await axe.run({include:['#v-onview']},{runOnly:['heading-order']})).violations.map(v=>v.id)),[]);
+    const guest='join/spb-bdt-fontanka.spb-marina-gisich.spb-mariinsky.spb-new-holland~books~5~2026-12-26T13:00~~p1:spb-bdt-happiness.gisich-ragimov-dream.spb-zifergauz';
+    await p.goto(url+guest);
+    await click('.ol-enter');
+    await p.waitForSelector('#ol-jump');
+    for(const lang of ['ru','en']){
+      if(await p.getAttribute('html','lang')!==lang)await click('#langBtn');
+      await p.waitForSelector('html[lang='+lang+'] #ol-reference');
+      for(const [width,height] of [[390,844],[320,680]]){
+        await p.setViewportSize({width,height});
+        await click('[data-ol-id=spb-bdt-fontanka]');
+        await p.waitForFunction(()=>document.querySelector('#ol-leg').textContent.startsWith('1 / 4'));
+        assert.equal(await get('#ol-delta').textContent(),lang==='ru'?'Старт':'Start');
+        for(const ref of ['01','02','03']){
+          await click('[data-ol-next]');
+          await p.waitForFunction(n=>document.querySelector('#ol-reference').textContent.endsWith(n),ref);
+          assert(await get('#ol-leg span:first-child').evaluate(node=>{
+            const range=document.createRange();range.selectNodeContents(node);
+            return range.getClientRects().length===1;
+          }));
+        }
+        assert.match(await get('#ol-street').textContent(),/Адмиралтейского|Admiralty/);
+        assert.match(await get('#ol-range').textContent(),/^528 /);
+        assert.match(await get('#ol-leg').textContent(),/1[.,]29/);
+        assert.equal(await get('[data-ol-id=spb-new-holland] span:last-child').textContent(),await get('#ol-range').textContent());
+        await p.waitForFunction(()=>['#ol-target','#ol-street','#ol-reference','#ol-range','#ol-leg'].every(q=>{
+          const el=document.querySelector(q),r=el.getBoundingClientRect();
+          return r.top>50&&r.bottom<innerHeight&&el.scrollWidth<=el.clientWidth+1;
+        }));
+        if(shots)await p.screenshot({path:shots+'/admiralty-'+lang+'-'+width+'.jpg',quality:91});
+        await click('[data-ol-step="-1"]');
+        assert.match(await get('#ol-reference').textContent(),/02$/);
+        assert.match(await get('#ol-range').textContent(),/1[.,]03/);
+      }
+    }
+    const meeting=p.url();
+    const geoPaint=()=>get('#ol-geo').evaluate(b=>getComputedStyle(b).backgroundColor);
+    const inactive=await geoPaint();
+    await p.evaluate(()=>window.manualFix=true);
+    await click('#ol-geo');
+    await p.evaluate(()=>window.fix(59.92566,30.295962,8));
+    assert.match(await get('#ol-reference').textContent(),/GPS ± 8/);
+    await p.waitForFunction(color=>getComputedStyle(document.querySelector('#ol-geo')).backgroundColor!==color,inactive);
+    assert.equal(await get('#ol-geo').getAttribute('aria-pressed'),'true');
+    assert.match(await get('#ol-range').textContent(),/0 m/);
+    assert.equal(p.url(),meeting);
+    await click('#ol-geo');
+    await p.waitForFunction(color=>getComputedStyle(document.querySelector('#ol-geo')).backgroundColor===color,inactive);
+    assert.match(await get('#ol-reference').textContent(),/02$/);
+    assert.match(await get('#ol-range').textContent(),/1[.,]03/);
     assert.deepEqual(errors,[]);
     console.log('PASS · '+answered+' paired challenges · '+samples+' field layouts, permission denial, GPS, true bearing, video tracks, deferred grant, route pins, 4 lenses, axe');
   }finally{await browser.close();}
