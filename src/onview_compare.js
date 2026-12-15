@@ -89,6 +89,23 @@ function ovCompareView(el,pair){
     const d=Math.abs(ds[0][key]-ds[1][key]);
     return d.toLocaleString(t('ru-RU','en-GB'),{maximumFractionDigits:3})+t(' см',' cm');
   }
+  // Compare bounding widths only. This does not imply a reconstruction
+  // of a frame, an installation or the area of an irregular support.
+  const smaller=ds[0].width<ds[1].width?0:1;
+  const narrow=ds[smaller].width,wide=ds[1-smaller].width;
+  const total=Math.floor(wide/narrow+1e-10);
+  const locale=t('ru-RU','en-GB');
+  /** @param {number} x */
+  const cm=x=>x.toLocaleString(locale,{maximumFractionDigits:4})+t(' см',' cm');
+  const guesses=total>=2?[...new Set([total,Math.max(1,Math.floor(total*.65)),Math.ceil(total*1.4)])].sort((x,y)=>x-y):[];
+  // Rotate the positions without changing them on reload or language change.
+  guesses.push(...guesses.splice(0,(a.id.length+b.id.length)%3));
+  const left='0'+(smaller+1),right='0'+(2-smaller);
+  const challenge=guesses.length?`<details class="oc-game"><summary>${t('Задание для двоих · На глаз','For two · Judge by eye')}</summary>
+      <p>${t('Один оценивает на глаз, второй проверяет по каталогам. Возьмите за мерку ширину работы ',
+        'One person estimates, the other checks the catalogues. How many times does the full width of work ')}${left}${t('. Сколько раз мерка целиком уместится по ширине работы ',' fit across work ')}${right}?</p>
+      <div>${guesses.map(n=>`<button data-oc-guess="${n}" aria-pressed="false">${n}</button>`).join('')}</div>
+      <p role="status"></p></details>`:'';
   el.innerHTML=`<article class="oc">
     <nav class="ov-rail"><a href="#onview/${a.id}">← ${t('К первой работе','First work')}</a><a href="#onview">ON VIEW</a></nav>
     <h1>${t('В одном масштабе','At the same scale')}</h1>
@@ -102,9 +119,9 @@ function ovCompareView(el,pair){
     </div>
     <div class="oc-figure">${ovSilhouettes(pair,false)}</div>
     <p class="oc-delta" role="status"></p>
-    <div class="oc-pair">${pair.map((w,i)=>`<section>
+    ${challenge}<div class="oc-pair">${pair.map((w,i)=>`<section>
       <div class="ov-caption">0${i+1} · ${esc(ovArtist(w))}</div>
-      <h2><a href="#onview/${w.id}">${esc(ovTitle(w))} →</a></h2>
+      <h2><a href="#onview/${w.id}">${esc(ovTitle(w))}&nbsp;→</a></h2>
       <p>${esc(ovYear(w))} · ${esc(t(...w.medium))}</p>
       <strong>${esc(ovSize(w))}</strong>
       <p>${esc(ovVenueName(ovCollectionOwner(w.collection)))}${w.collection.inventory?' · '+esc(w.collection.inventory):''}</p>
@@ -125,6 +142,15 @@ function ovCompareView(el,pair){
     $('.oc-delta',el).textContent=legend+t('Разница по высоте ','Height difference ')+difference('height')+t(' · по ширине ',' · width difference ')+difference('width');
   }
   describe(false);
+  const buttons=$$('[data-oc-guess]',el);
+  for(const button of buttons)button.onclick=()=>{
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    const exact=Number(button.dataset.ocGuess)===total;
+    const remaining=Math.max(0,wide-total*narrow);
+    $('.oc-game [role=status]',el).textContent=(exact?t('Верно. ','Correct. '):t('Проверим. ','Let’s check. '))+
+      total+' × '+cm(narrow)+' = '+cm(total*narrow)+t(' из ',' out of ')+cm(wide)+'. '+
+      (remaining>1e-8?t('Остаётся ','Left over ')+cm(remaining)+'.':t('Без остатка.','An exact fit.'));
+  };
   $$('[data-oc-mode]',el).forEach(button=>button.onclick=()=>{
     const overlay=button.dataset.ocMode==='1';
     $$('[data-oc-mode]',el).forEach(b=>b.setAttribute('aria-pressed',String(button===b)));

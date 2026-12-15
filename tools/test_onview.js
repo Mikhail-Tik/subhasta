@@ -1244,3 +1244,23 @@ test('Tula joins three addresses, a winter schedule, two matinees and 36 documen
 });
 
 require('./test_onview_sessions');
+
+test('Russian catalogue numbers distinguish the study, cast, painting and two published dates',()=>{
+  const {ovDimensions}=require('./check_onview');
+  const study=works.find(w=>w.id==='ru-bryullov-pompeii-study');
+  const cast=works.find(w=>w.id==='ru-serov-europa-bronze');
+  const fruit=works.find(w=>w.id==='ru-pushkin-cezanne-peaches-pears');
+  assert.equal(study.collection.inventory,'11015');
+  assert.equal(study.size,'58 × 76 cm');
+  const canvas=works.find(w=>w.collection.url===study.comparisonUrl);
+  assert(canvas.collection.inventory.includes('5084'));
+  assert.equal(cast.collection.inventory,'4041');
+  assert.equal(ovDimensions(cast.size).depth,23.5);
+  const painting=works.find(w=>w.collection.url===cast.comparisonUrl);
+  assert(!ovDimensions(painting.size).depth);
+  assert.equal(fruit.collection.inventory,'Ж-3415');
+  assert.equal(fruit.year,'1890–1894');
+  assert(fruit.note.every(text=>text.includes('1895')));
+  assert.equal(fruit.collection.extraUrl,'https://morozov.pushkinmuseum.art/');
+  for(const item of [study,cast,fruit])assert.equal(item.show,null);
+});

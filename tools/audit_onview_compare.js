@@ -99,6 +99,32 @@ async function compare(){
       await page.waitForSelector('#ov-feature .ov-pair-entry');
       assert(page.url().endsWith('/events/'+event.id));
     }
+    for(const lang of ['ru','en']){
+      if(await page.getAttribute('html','lang')!==lang)await page.click('#langBtn');
+      await page.setViewportSize({width:lang==='ru'?1440:390,height:lang==='ru'?1600:844});
+      await page.goto(url+'ru-bryullov-pompeii-study');
+      await page.click('.oc-entry');
+      await page.waitForSelector('.oc-game');
+      assert(page.url().endsWith('/compare/ru-bryullov-pompeii-study/ru-bryullov-pompeii'));
+      assert.match(await page.locator('.oc-pair').innerText(),/11015[\s\S]*Ж-5084/);
+      await page.click('.oc-game summary');
+      await page.click('[data-oc-guess]:not([data-oc-guess="8"])');
+      const status=page.locator('.oc-game [role=status]');
+      assert.match(await status.innerText(),/Проверим|check/);
+      await page.click('[data-oc-guess="8"]');
+      assert.match(await status.innerText(),/8 × 76 (см|cm) = 608 .*651 .*43/);
+      await page.click('[data-oc-mode="1"]');
+      assert.equal(await page.locator('[data-oc-guess="8"]').getAttribute('aria-pressed'),'true');
+      assert.equal(await page.locator('.oc-game').evaluate(el=>el.scrollWidth<=el.clientWidth),true);
+      if(dir)await page.locator('.oc').screenshot({path:dir+'/pompeii-'+lang+'.jpg',quality:92});
+      await page.goto(url+'ru-serov-europa-bronze');
+      await page.waitForSelector('.ov-medium');
+      assert.equal(await page.locator('.oc-entry').count(),0);
+      await page.goto(url+'ru-pushkin-cezanne-peaches-pears');
+      await page.waitForSelector('.ov-medium');
+      assert.match(await page.locator('#v-onview').textContent(),/Ж-3415[\s\S]*1895/);
+      assert(await page.locator('a[href="https://morozov.pushkinmuseum.art/"]').count());
+    }
     await page.goto(url+'ru-benois-trianon');
     await page.waitForSelector('.ov-history');
     const dates=await page.locator('.ov-history .ov-stop').allTextContents();

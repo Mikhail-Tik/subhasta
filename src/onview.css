@@ -629,3 +629,10 @@
 .on-credit{margin:12px 0 15px}
 .on-credit summary{font:15px/1.4 var(--ui);color:#efd098;cursor:pointer}
 #v-onview .on-credit p{margin:8px 0 0;padding-left:15px;border-left:1px solid #ccb88e;font-style:italic}
+.oc-game{margin:14px auto 22px;max-width:720px;font:16px/1.5 var(--ui)}
+.oc-game summary{color:var(--gilt);cursor:pointer;padding:10px 0}
+.oc-game>div{display:flex;gap:10px;flex-wrap:wrap}
+.oc-game button{min-width:62px;min-height:44px;background:transparent;border:1px solid var(--rule2);
+  color:var(--ink);font:16px var(--mono);cursor:pointer}
+.oc-game button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+.oc-game [role=status]:empty{display:none}
