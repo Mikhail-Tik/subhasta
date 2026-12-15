@@ -41,8 +41,39 @@ function ovFieldHash(){
   const s=ovField;
   return 'onview/lens/'+ovSlugs[s.city]+'/'+s.lensId+'/'+s.target+(s.route?'/'+ovEncode(s.route)+(s.guest?'/guest':''):'');
 }
-/** @param {OnViewPlan} p */
-const ovFieldLink=p=>'#onview/lens/'+ovSlugs[ovVenue(p.stops[0]).city]+'/'+p.lensId+'/'+p.stops[0]+'/'+ovEncode(p)+(ovTrip.invite?'/guest':'');
+// Bookmarks are local navigation hints. Never use GPS fixes or a sensor
+// reading as evidence that a guest reached a stop. Keep at most 20 for 7 days.
+const ovResumeKey='subhasta.ov.bookmarks.v1';
+/** @param {OnViewPlan} p @param {boolean} guest */
+function ovBookmarkId(p,guest){
+  // Non-security hash of the public plan. Avoid storing the invitation text.
+  let code=14695981039346656037n;
+  for(const c of (guest?'guest/':'host/')+ovEncode(p)){
+    code=BigInt.asUintN(64,(code^BigInt(c.charCodeAt(0)))*1099511628211n);
+  }
+  return code.toString(16);
+}
+/** @param {OnViewPlan} p @param {boolean} guest @param {number} [index] */
+function ovBookmark(p,guest,index){
+  const key=ovBookmarkId(p,guest),now=Date.now();
+  try{
+    const raw=JSON.parse(localStorage.getItem(ovResumeKey)||'[]');
+    const entries=Array.isArray(raw)?raw.filter(a=>Array.isArray(a)&&a.length===3&&
+      typeof a[0]==='string'&&/^[a-f0-9]{1,16}$/.test(a[0])&&Number.isInteger(a[1])&&a[1]>0&&a[1]<4&&
+      Number.isFinite(a[2])&&a[2]>now&&a[2]<=now+7*86400000).slice(0,20):[];
+    const previous=entries.find(a=>a[0]===key)?.[1];
+    if(index===undefined){
+      if(entries.length!==raw?.length)localStorage.setItem(ovResumeKey,JSON.stringify(entries));
+      return previous<p.stops.length?Number(previous):0;
+    }
+    const next=entries.filter(a=>a[0]!==key);
+    if(index>0&&index<p.stops.length)next.unshift([key,index,now+7*86400000]);
+    localStorage.setItem(ovResumeKey,JSON.stringify(next.slice(0,20)));
+  }catch{/* A site that cannot retain a bookmark still opens at the meeting point. */}
+  return 0;
+}
+/** @param {OnViewPlan} p @param {number} [index] */
+const ovFieldLink=(p,index=0)=>'#onview/lens/'+ovSlugs[ovVenue(p.stops[0]).city]+'/'+p.lensId+'/'+p.stops[index]+'/'+ovEncode(p)+(ovTrip.invite?'/guest':'');
 /** @param {OnViewVenue} v @param {OnViewPlan} [plan] */
 function ovFieldNote(v,plan){
   const t=ovText;
@@ -260,9 +291,10 @@ function ovFieldView(el){
     </article>`;
   }
   /** @param {string} id */
-  function choose(id){
+  function choose(id,manual=true){
     target=local.find(v=>v.venueId===id)||local[0];s.target=target?.venueId||'';
     $$('[data-ol-id]',el).forEach(b=>pressed(b,b.dataset.olId===s.target));
+    if(manual&&s.route)ovBookmark(s.route,s.guest,s.route.stops.indexOf(s.target));
     setHash(ovFieldHash());showMap();detail();project();
   }
   function populate(){
@@ -285,7 +317,7 @@ function ovFieldView(el){
       bar.insertAdjacentHTML('beforeend',`<button id="ol-jump">${t('К визиру','Viewfinder')} ↓</button>`);
       $('#ol-jump',bar).onclick=()=>{focusEl(slider);scrollToEl($('.ol-scope',el));};
     }
-    choose(s.target);
+    choose(s.target,false);
   }
   /** @param {string} lensId */
   function changeLens(lensId){

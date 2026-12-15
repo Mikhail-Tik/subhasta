@@ -156,3 +156,11 @@
 #ow-postcard canvas{display:block;width:min(100%,390px);height:auto;margin:auto;border:1px solid #92794e}
 #ow-postcard .ow-actions{justify-content:center;gap:18px}
 #ow-postcard a{color:var(--ink);font:15px/1.35 var(--ui);padding:10px 0}
+
+.ow-resume{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;border-top:1px solid var(--rule2);padding:13px 0}
+.ow-resume a{display:block;font:15px/1.4 var(--ui);text-underline-offset:4px;padding:8px 0}
+.ow-resume .ow-continue{font:23px/1.15 var(--display);flex:1 1 42%;text-decoration:none}
+#v-onview .ow-resume small{font:13px/1.35 var(--ui);color:var(--ink2);display:block;margin:0 0 4px}
+#v-onview .ow-continue small{color:var(--gilt)}
+.ow-resume>small{flex-basis:100%}
+@media(max-width:660px){.ow-resume .ow-continue{flex-basis:100%}.ow-resume{gap:5px 11px}}

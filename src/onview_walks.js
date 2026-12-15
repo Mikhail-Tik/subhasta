@@ -211,6 +211,7 @@ function ovWalkView(el,p){
   const t=ovText,code=ovEncode(p),join=ovTrip.invite;
   const stops=p.stops,first=ovVenue(stops[0]),city=first.city,lens=ovLens(p.lensId);
   const entry=join?'join/'+code:code;
+  const resume=ovBookmark(p,join);
   const clone=join?ovEncode({...p,copyId:ovCopyId()}):'';
   const currentList=()=>ovLocal(ovWalkKey).filter(s=>ovDecode(s.replace(/^join\//,'')));
   const saved=currentList(),isSaved=saved.includes(entry);
@@ -238,6 +239,12 @@ function ovWalkView(el,p){
   const onRoute=stops.flatMap(id=>ovVisitOptions(id,visit));
   el.innerHTML=ovHeader()+`<div class="ow">
     ${ovTrip.invalid?`<p role="alert">${t('Ссылка повреждена. Открыт пример прогулки.','Invalid link. Showing a sample walk.')}</p>`:''}
+    ${resume?`<nav class="ow-resume" aria-label="${t('Последний выбор в визире','Last choice in City Lens')}">
+      <a class="ow-continue" href="${ovFieldLink(p,resume)}"><small>City Lens · ${t('Продолжить с точки ','Continue from stop ')}${resume+1} / ${stops.length}</small>
+      ${esc(ovVenueName(ovVenue(stops[resume])))} →</a>
+      <a class="ow-restart" href="${ovFieldLink(p)}">${t('С места встречи','From the meeting point')}</a>
+      ${btn('forget',t('Забыть выбор','Forget stop'))}
+      <small>${t('Выбрано на этом устройстве. Закладка хранится до семи дней.','Selected on this device. Bookmarks last up to seven days.')}</small></nav>`:''}
     <div class="ow-bar"><span class="ov-caption">${join?t('Приглашение в группу','Group invitation'):t('Прогулки с друзьями','Walks with friends')}</span>
       ${join?`<a href="#onview/walk/${clone}">${t('Изменить копию','Edit a copy')} →</a>`:`<select id="ow-city" aria-label="${t('Город прогулки','Walk city')}">${available.sort((a,b)=>Number(ovRussia.includes(b))-Number(ovRussia.includes(a))).map(c=>opt(c,ovCity(c),city)).join('')}</select>
       <select id="ow-template" aria-label="${t('Готовые прогулки','Curated walks')}"><option value="">${t('Выбрать маршрут','Choose itinerary')} · ${OV_WALKS.length}</option>${OV_WALKS.map(r=>opt(r.routeId,ovCity(ovVenue(r.stops[0]).city)+' · '+t(...r.title),ovRouteId(p))).join('')}</select>`}
@@ -382,6 +389,9 @@ function ovWalkView(el,p){
   });
   $$('[data-ow]',el).forEach(b=>b.onclick=()=>{
     const {ow,i='0',id,key}=b.dataset,j=Number(i);
+    if(ow==='forget'){
+      ovBookmark(p,join,0);update('[data-ow="meet"]');return;
+    }
     if(ow==='journal'){
       journal.hidden=!journal.hidden;
       b.setAttribute('aria-expanded',String(!journal.hidden));refresh();return;

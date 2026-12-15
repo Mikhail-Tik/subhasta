@@ -311,6 +311,27 @@ async function audit(){
     await page.waitForSelector('#ol-map .ow-trail');
     assert.equal(await get('#ol-map .ow-guide').count(),1);
     await page.waitForSelector('.ol-quiz summary');
+    // A guest can scan the same invitation again without sharing a position.
+    await page.setViewportSize({width:390,height:844});
+    for(const ids of ['london-tate-britain.london-tate-modern','msk-pushkin-museum.msk-pushkin-gallery.msk-ges-2','msk-pushkin-museum.msk-pushkin-gallery.msk-ges-2.msk-voznesensky']){
+      const code=ids+'~art~8~2030-01-21T15:00~',stops=ids.split('.');
+      await nav('join/'+code,'.ol-enter');
+      assert.equal(await get('.ow-continue').count(),0);
+      await click('.ol-enter');
+      for(let i=1;i<stops.length;i++)await click('[data-ol-next]');
+      await click('#ol-route a');
+      await page.waitForSelector('.ow-continue');
+      await page.reload();await page.waitForSelector('.ow-continue');
+      assert.equal(page.url(),url+'join/'+code);
+      assert(await get('.ow-continue').evaluate(a=>a.getBoundingClientRect().bottom<=innerHeight));
+      assert((await get('.ow-restart').getAttribute('href')).includes('/'+stops[0]+'/'));
+      await click('.ow-continue');
+      await page.waitForSelector('#ol-place [data-venue-id="'+stops.at(-1)+'"]');
+      assert(page.url().endsWith('/guest'));
+      await click('#ol-route a');
+      await click('[data-ow=forget]');
+      assert.equal(await get('.ow-continue').count(),0);
+    }
     assert.deepEqual(errors,[]);
     console.log('PASS · walk builder, reload, invite and RSVP, invalid hash, event and work entry, axe, '+samples+' layouts');
   }finally{await browser.close();}
