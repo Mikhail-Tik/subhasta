@@ -151,3 +151,8 @@
 .ow-extend a{margin-top:9px;padding:10px 0;border-top:1px solid var(--rule2);color:inherit}
 .ow-extend a span{font-size:13px;color:var(--ink2)}
 #ov-feature .ow-extend :is(summary,a span){color:var(--ov-brass)}
+
+#ow-postcard{margin-top:16px;border-top:1px solid var(--rule2);padding-top:18px}
+#ow-postcard canvas{display:block;width:min(100%,390px);height:auto;margin:auto;border:1px solid #92794e}
+#ow-postcard .ow-actions{justify-content:center;gap:18px}
+#ow-postcard a{color:var(--ink);font:15px/1.35 var(--ui);padding:10px 0}

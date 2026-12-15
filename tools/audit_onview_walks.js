@@ -20,6 +20,7 @@ async function audit(){
     const get=s=>page.locator(s),click=s=>get(s).first().click();
     await page.addInitScript(()=>{
       localStorage.setItem('subhasta.seen','true');
+      Object.defineProperty(navigator,'canShare',{value:data=>data.files?.[0]?.type==='image/png'});
       Object.defineProperty(navigator,'share',{value:async data=>{window.shared=data;}});
     });
     async function nav(path,sel){
@@ -52,9 +53,21 @@ async function audit(){
     await click('[data-ow=share]');
     const share=await page.evaluate(()=>window.shared);
     assert.match(share.url,/#onview\/join\/.+~books~7~2030-06-05T13:30~pushkin-fayet$/);
+    await click('[data-ow=postcard]');
+    const card=get('#ow-postcard canvas');
+    assert.deepEqual(await card.evaluate(c=>[c.width,c.height]),[1080,1540]);
+    const [png]=await Promise.all([page.waitForEvent('download'),click('#ow-postcard a')]);
+    assert.match(png.suggestedFilename(),/\.png$/);
+    const bytes=fs.readFileSync(await png.path());
+    assert.equal(bytes.subarray(1,4).toString(),'PNG');
+    await click('#ow-postcard button');
+    assert.equal(await page.evaluate(()=>window.shared.files[0].size),bytes.length);
+    await click('[data-ow=postcard]');
+    assert.equal(await card.count(),0);
     await page.goto(share.url);
     await page.waitForSelector('.ow-bar a');
     assert.equal(await get('.ow li').count(),3);
+    assert.equal(await get('[data-ow=postcard]').count(),0);
     await click('.ol-enter');
     await page.waitForSelector('#ol-route a');
     assert(await get('#ol-route a').getAttribute('href').then(v=>v.includes('/join/')));
@@ -95,6 +108,7 @@ async function audit(){
     await get('#ow-size').selectOption('2');
     await click('[data-ow=plus]');
     assert(await get('[data-ow=share]').isDisabled());
+    assert(await get('[data-ow=postcard]').isDisabled());
     await get('#ow-size').selectOption('3');
     assert.equal(await get('.ow-attend output').textContent(),'2 / 3');
     await get('#ow-size').selectOption('2');
@@ -164,9 +178,11 @@ async function audit(){
     await get('#ow-template').selectOption('tate-thames');
     await get('#ow-when').fill('2027-03-28T01:30');
     assert(await get('[data-ow=share]').isDisabled());
+    assert(await get('[data-ow=postcard]').isDisabled());
     assert.equal(await get('[data-ow=ical]').count(),0);
     await get('#ow-when').fill('2027-10-31T01:30');
     assert(await get('[data-ow=share]').isDisabled());
+    assert(await get('[data-ow=postcard]').isDisabled());
     await get('#ow-when').fill('2030-06-05T13:30');
     await get('#ow-size').selectOption('2');
     await click('[data-ow=save]');
@@ -247,6 +263,19 @@ async function audit(){
     await click('#ol-tip [data-question="0"] [data-answer="1"]');
     await other.waitForSelector('[data-question="0"] [data-answer="1"][aria-pressed=true]');
     assert.equal(await other.locator('[data-question="1"] [data-answer="0"]').getAttribute('aria-pressed'),'true');
+    await click('#ol-route a');
+    await page.waitForSelector('#ow-when');
+    await get('#ow-when').focus();
+    await other.locator('[data-ow=plus]').click();
+    await other.locator('[data-ow=task][data-i="2"]').click();
+    await get('#ow-when').blur();
+    await page.waitForSelector('[data-ow=share]:disabled');
+    assert.equal(await get('.ow-attend output').textContent(),'4 / 4');
+    assert.equal(await get('#ow-score').textContent(),'2 / 3');
+    const names=await get('[data-ow=delete]').evaluateAll(els=>els.map(e=>e.getAttribute('aria-label')));
+    assert(names.length>=2&&names.every(Boolean)&&new Set(names).size===names.length);
+    await click('[data-ow=delete]');
+    assert.equal(await page.evaluate(()=>document.activeElement.dataset.ow),'delete');
     await other.close();
     await nav('join/msk-pushkin-museum.msk-pushkin-gallery.msk-ges-2~art~4~~','.ol-enter');
     const invited=page.url();

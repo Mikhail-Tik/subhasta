@@ -6,12 +6,20 @@ let ovBudget=30;
 const ovWalkKey='subhasta.ov.walks.v1';
 // Do not replace a draft while a field is being edited. The action handlers
 // also read the latest list and group size at the time of the click.
-window.addEventListener('storage',event=>{
-  if(event.key!==null&&!event.key.startsWith(ovWalkKey))return;
+let ovPendingWalk=false;
+function ovRefreshWalk(){
   const view=document.getElementById('v-onview');
   if(!ovTrip.plan||!view?.querySelector('.ow-ticket')||!view.getClientRects().length)return;
-  if(document.activeElement?.matches('.ow :is(select,input,textarea)'))return;
+  if(document.activeElement?.matches('.ow :is(select,input,textarea)')){
+    ovPendingWalk=true;return;
+  }
   ovWalkView(view,ovTrip.plan);
+}
+window.addEventListener('storage',event=>{
+  if(event.key===null||event.key.startsWith(ovWalkKey))ovRefreshWalk();
+});
+document.addEventListener('focusout',()=>{
+  if(ovPendingWalk)window.setTimeout(()=>{if(ovPendingWalk)ovRefreshWalk();},150);
 });
 /** @param {string[]} ids @param {string} lens */
 const ovTaskKey=(ids,lens)=>ovWalkKey+'.'+ids.join('.')+'.'+lens;
@@ -195,6 +203,7 @@ async function ovSend(data,root){
 
 /** @param {HTMLElement} el @param {OnViewPlan} p */
 function ovWalkView(el,p){
+  ovPendingWalk=false;
   const t=ovText,code=ovEncode(p),join=ovTrip.invite;
   const stops=p.stops,first=ovVenue(stops[0]),city=first.city,lens=ovLens(p.lensId);
   const entry=join?'join/'+code:code;
@@ -261,11 +270,12 @@ function ovWalkView(el,p){
           ${p.when?`<small>${t('Местное время','Local time')} · ${esc(ovCity(city))} · ${esc(OV_TIME_ZONES[city])}</small>`:''}
           ${timeIssue?`<p role="alert">${timeIssue} ${join?t('Уточните время у организатора.','Ask the host to confirm the time.'):t('Выберите другое время.','Choose another time.')}</p>`:''}
           <div class="ow-actions">${btn('save',isSaved?t('Убрать из моих','Unsave'):join?t('Сохранить встречу','Save meeting'):t('Сохранить','Save'))}
-            ${btn('share',join?t('Я иду · ответить','Count me in · reply'):t('Пригласить друзей','Invite friends'),'class="ow-primary"'+(timeIssue||!join&&confirmed>=p.capacity?' disabled':''))}${p.when&&!timeIssue?btn('ical',t('В календарь · .ics','Add to calendar · .ics')):''}</div>
+            ${btn('share',join?t('Я иду · ответить','Count me in · reply'):t('Пригласить друзей','Invite friends'),'class="ow-primary"'+(timeIssue||!join&&confirmed>=p.capacity?' disabled':''))}${join?'':btn('postcard',t('Открытка · QR','Postcard · QR'),'aria-expanded="false" aria-controls="ow-postcard"'+(timeIssue||confirmed>=p.capacity?' disabled':''))}${p.when&&!timeIssue?btn('ical',t('В календарь · .ics','Add to calendar · .ics')):''}</div>
           <small>${join?t('Отправьте ответ организатору в чат. Место подтверждает организатор.','Share your reply in the group chat. The host confirms your spot.'):t('Согласуйте участие в чате. Отмечайте ответы здесь. Счётчик виден только вам, отправленные ссылки не обновляются.','Confirm attendance in chat. Track replies on this device. The count is private and sent links do not update.')}</small>
           ${join?'':`<div class="ow-attend"><span>${t('Подтвердили в чате, со мной','Confirmed in chat, including me')}</span>${btn('minus','−','aria-label="'+t('На одного меньше','One fewer')+'"'+(confirmed<=1?' disabled':''))}<output>${confirmed} / ${p.capacity}</output>${btn('plus','+','aria-label="'+t('На одного больше','One more')+'"'+(confirmed>=p.capacity?' disabled':''))}</div>`}
           ${!join&&confirmed>p.capacity?`<p role="alert">${t('Ответов больше, чем мест. Увеличьте группу или уточните число участников.','More replies than places. Increase capacity or review the count.')}</p>`:''}
           ${!join&&confirmed===p.capacity?`<small>${t('Группа набрана. Счётчик доступен только вам.','Group full. Only you see this count.')}</small>`:''}
+          ${join?'':`<div id="ow-postcard" hidden></div>`}
           <p role="status" class="ow-notice"></p><textarea hidden readonly aria-label="${t('Приглашение','Invitation')}"></textarea>
         </div>
       </div>
@@ -281,7 +291,7 @@ function ovWalkView(el,p){
       const theme=event?t(...event.title):work?ovTitle(work):'';
       const meta=[t(...ovLens(a.lensId).name),t('мест ','capacity ')+a.capacity,theme,
         a.copyId?t('копия ','copy ')+a.copyId.slice(0,4).toUpperCase():''].filter(Boolean).join(' · ');
-      return `<div><a href="#onview/${incoming?'':'walk/'}${s}">${incoming?t('Приглашение · ','Invitation · '):''}${esc(ovWalkTitle(a))} · ${esc(ovTime(a))} · ${ovDistance(a)} →<small>${esc(meta)}</small></a>${btn('delete',t('Удалить','Remove'),'data-key="'+s+'"')}</div>`;
+      return `<div><a href="#onview/${incoming?'':'walk/'}${s}">${incoming?t('Приглашение · ','Invitation · '):''}${esc(ovWalkTitle(a))} · ${esc(ovTime(a))} · ${ovDistance(a)} →<small>${esc(meta)}</small></a>${btn('delete',t('Удалить','Remove'),'data-key="'+s+'" aria-label="'+esc([t('Удалить','Remove'),ovWalkTitle(a),ovTime(a),meta].join(' · '))+'"')}</div>`;
     }).join('')}</div>`:''}
   </div>`;
   ovBindLayers(el);
@@ -388,6 +398,46 @@ function ovWalkView(el,p){
       if(ovMeetingIssue(p)){update('[data-ow="save"]');return;}
       ovCalendarFile(p);return;
     }
+    if(ow==='postcard'&&!join){
+      if(ovMeetingIssue(p)||latestCount()>=p.capacity){update('[data-ow="save"]');return;}
+      const box=$('#ow-postcard',el);
+      if(!box.hidden){
+        box.replaceChildren();box.hidden=true;b.setAttribute('aria-expanded','false');return;
+      }
+      const card=ovPostcard(p);
+      if(!card){notify(t('Открытка недоступна. Отправьте текст приглашения.','Postcard unavailable. Share the invitation text.'));return;}
+      const invite=ovInviteText(p);
+      card.setAttribute('role','img');
+      card.setAttribute('aria-label',invite.title+' · '+invite.text);
+      const actions=document.createElement('div'),download=document.createElement('a');
+      actions.className='ow-actions';
+      download.download='on-view-'+ovRouteId(p)+'.png';
+      download.href=card.toDataURL('image/png');
+      download.textContent=t('Скачать PNG','Download PNG');
+      actions.append(download);
+      box.replaceChildren(card,actions);
+      if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
+        const help=document.createElement('small');
+        help.textContent=t('Локальная копия. На другом устройстве потребуется тот же адрес сайта.','Local preview. Other devices need access to the same site address.');
+        box.append(help);
+      }
+      b.setAttribute('aria-expanded','true');box.hidden=false;
+      if(navigator.canShare&&navigator.share){
+        const bytes=Uint8Array.from(atob(download.href.split(',')[1]),c=>c.charCodeAt(0));
+        const file=new File([bytes],download.download,{type:'image/png'});
+        const data={files:[file],title:invite.title};
+        if(!navigator.canShare(data))return;
+        const send=document.createElement('button');
+        send.textContent=t('Отправить открытку','Share postcard');
+        send.onclick=async()=>{
+          if(ovMeetingIssue(p)||latestCount()>=p.capacity){update('[data-ow="save"]');return;}
+          try{await navigator.share(data);}
+          catch(e){if(!(e instanceof Error&&e.name==='AbortError'))notify(t('Скачайте PNG и отправьте в чат.','Download the PNG to share it in chat.'));}
+        };
+        actions.append(send);
+      }
+      return;
+    }
     if(ow==='share'){
       if(ovMeetingIssue(p)||!join&&latestCount()>=p.capacity){update('[data-ow="save"]');return;}
       const data=ovInviteText(p);
@@ -398,7 +448,8 @@ function ovWalkView(el,p){
       const now=currentList();
       const next=key||isSaved?now.filter(s=>s!==(key||entry)):[entry,...now.filter(s=>s!==entry)];
       const persisted=ovKeep(ovWalkKey,next);
-      update('[data-ow="save"]');
+      const nearest=Math.min(saved.indexOf(key||''),next.length-1);
+      update(key&&nearest>=0?'.ow-saved>div:nth-of-type('+(nearest+1)+') button':'[data-ow="save"]');
       if(!persisted)return fail();
       notify(!key&&!isSaved?t('Сохранено на этом устройстве.','Saved on this device.'):t('Удалено из моих прогулок.','Removed from your walks.'));
       return;
@@ -541,6 +592,7 @@ function ovJournal(plan,saved){
           <path d="M14 34L20 20L34 14L28 28ZM20 20L28 28M14 34L34 14"/></svg>
         <span><small>${esc(ovCity(city))} · ${esc(t(...lens.name))}</small>
           <strong>${esc(ovWalkTitle(route))} →</strong>
+          ${canonical?'':`<small>${esc(ids.map(v=>ovVenueName(ovVenue(v))).join(' → '))}</small>`}
           <small>${t('Наблюдения','Observations')} ${n}/3${questions?t(' · Сверка ',' · Quiz ')+right+'/3':''}</small>
         </span></a>`);
     }

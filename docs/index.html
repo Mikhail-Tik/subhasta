@@ -3793,6 +3793,11 @@ span.lthumb-w{display:inline-block;background:var(--ground)}
 .ow-extend a span{font-size:13px;color:var(--ink2)}
 #ov-feature .ow-extend :is(summary,a span){color:var(--ov-brass)}
 
+#ow-postcard{margin-top:16px;border-top:1px solid var(--rule2);padding-top:18px}
+#ow-postcard canvas{display:block;width:min(100%,390px);height:auto;margin:auto;border:1px solid #92794e}
+#ow-postcard .ow-actions{justify-content:center;gap:18px}
+#ow-postcard a{color:var(--ink);font:15px/1.35 var(--ui);padding:10px 0}
+
 /* The camera, if enabled, is a local video behind the compass. */
 .ol-enter{display:block;padding:14px 16px;color:var(--gilt);border:1px solid var(--rule2);font:15px var(--ui);text-align:center}
 .ol .ow-bar{border-bottom:0}
@@ -55864,12 +55869,20 @@ let ovBudget=30;
 const ovWalkKey='subhasta.ov.walks.v1';
 // Do not replace a draft while a field is being edited. The action handlers
 // also read the latest list and group size at the time of the click.
-window.addEventListener('storage',event=>{
-  if(event.key!==null&&!event.key.startsWith(ovWalkKey))return;
+let ovPendingWalk=false;
+function ovRefreshWalk(){
   const view=document.getElementById('v-onview');
   if(!ovTrip.plan||!view?.querySelector('.ow-ticket')||!view.getClientRects().length)return;
-  if(document.activeElement?.matches('.ow :is(select,input,textarea)'))return;
+  if(document.activeElement?.matches('.ow :is(select,input,textarea)')){
+    ovPendingWalk=true;return;
+  }
   ovWalkView(view,ovTrip.plan);
+}
+window.addEventListener('storage',event=>{
+  if(event.key===null||event.key.startsWith(ovWalkKey))ovRefreshWalk();
+});
+document.addEventListener('focusout',()=>{
+  if(ovPendingWalk)window.setTimeout(()=>{if(ovPendingWalk)ovRefreshWalk();},150);
 });
 /** @param {string[]} ids @param {string} lens */
 const ovTaskKey=(ids,lens)=>ovWalkKey+'.'+ids.join('.')+'.'+lens;
@@ -56053,6 +56066,7 @@ async function ovSend(data,root){
 
 /** @param {HTMLElement} el @param {OnViewPlan} p */
 function ovWalkView(el,p){
+  ovPendingWalk=false;
   const t=ovText,code=ovEncode(p),join=ovTrip.invite;
   const stops=p.stops,first=ovVenue(stops[0]),city=first.city,lens=ovLens(p.lensId);
   const entry=join?'join/'+code:code;
@@ -56119,11 +56133,12 @@ function ovWalkView(el,p){
           ${p.when?`<small>${t('Местное время','Local time')} · ${esc(ovCity(city))} · ${esc(OV_TIME_ZONES[city])}</small>`:''}
           ${timeIssue?`<p role="alert">${timeIssue} ${join?t('Уточните время у организатора.','Ask the host to confirm the time.'):t('Выберите другое время.','Choose another time.')}</p>`:''}
           <div class="ow-actions">${btn('save',isSaved?t('Убрать из моих','Unsave'):join?t('Сохранить встречу','Save meeting'):t('Сохранить','Save'))}
-            ${btn('share',join?t('Я иду · ответить','Count me in · reply'):t('Пригласить друзей','Invite friends'),'class="ow-primary"'+(timeIssue||!join&&confirmed>=p.capacity?' disabled':''))}${p.when&&!timeIssue?btn('ical',t('В календарь · .ics','Add to calendar · .ics')):''}</div>
+            ${btn('share',join?t('Я иду · ответить','Count me in · reply'):t('Пригласить друзей','Invite friends'),'class="ow-primary"'+(timeIssue||!join&&confirmed>=p.capacity?' disabled':''))}${join?'':btn('postcard',t('Открытка · QR','Postcard · QR'),'aria-expanded="false" aria-controls="ow-postcard"'+(timeIssue||confirmed>=p.capacity?' disabled':''))}${p.when&&!timeIssue?btn('ical',t('В календарь · .ics','Add to calendar · .ics')):''}</div>
           <small>${join?t('Отправьте ответ организатору в чат. Место подтверждает организатор.','Share your reply in the group chat. The host confirms your spot.'):t('Согласуйте участие в чате. Отмечайте ответы здесь. Счётчик виден только вам, отправленные ссылки не обновляются.','Confirm attendance in chat. Track replies on this device. The count is private and sent links do not update.')}</small>
           ${join?'':`<div class="ow-attend"><span>${t('Подтвердили в чате, со мной','Confirmed in chat, including me')}</span>${btn('minus','−','aria-label="'+t('На одного меньше','One fewer')+'"'+(confirmed<=1?' disabled':''))}<output>${confirmed} / ${p.capacity}</output>${btn('plus','+','aria-label="'+t('На одного больше','One more')+'"'+(confirmed>=p.capacity?' disabled':''))}</div>`}
           ${!join&&confirmed>p.capacity?`<p role="alert">${t('Ответов больше, чем мест. Увеличьте группу или уточните число участников.','More replies than places. Increase capacity or review the count.')}</p>`:''}
           ${!join&&confirmed===p.capacity?`<small>${t('Группа набрана. Счётчик доступен только вам.','Group full. Only you see this count.')}</small>`:''}
+          ${join?'':`<div id="ow-postcard" hidden></div>`}
           <p role="status" class="ow-notice"></p><textarea hidden readonly aria-label="${t('Приглашение','Invitation')}"></textarea>
         </div>
       </div>
@@ -56139,7 +56154,7 @@ function ovWalkView(el,p){
       const theme=event?t(...event.title):work?ovTitle(work):'';
       const meta=[t(...ovLens(a.lensId).name),t('мест ','capacity ')+a.capacity,theme,
         a.copyId?t('копия ','copy ')+a.copyId.slice(0,4).toUpperCase():''].filter(Boolean).join(' · ');
-      return `<div><a href="#onview/${incoming?'':'walk/'}${s}">${incoming?t('Приглашение · ','Invitation · '):''}${esc(ovWalkTitle(a))} · ${esc(ovTime(a))} · ${ovDistance(a)} →<small>${esc(meta)}</small></a>${btn('delete',t('Удалить','Remove'),'data-key="'+s+'"')}</div>`;
+      return `<div><a href="#onview/${incoming?'':'walk/'}${s}">${incoming?t('Приглашение · ','Invitation · '):''}${esc(ovWalkTitle(a))} · ${esc(ovTime(a))} · ${ovDistance(a)} →<small>${esc(meta)}</small></a>${btn('delete',t('Удалить','Remove'),'data-key="'+s+'" aria-label="'+esc([t('Удалить','Remove'),ovWalkTitle(a),ovTime(a),meta].join(' · '))+'"')}</div>`;
     }).join('')}</div>`:''}
   </div>`;
   ovBindLayers(el);
@@ -56246,6 +56261,46 @@ function ovWalkView(el,p){
       if(ovMeetingIssue(p)){update('[data-ow="save"]');return;}
       ovCalendarFile(p);return;
     }
+    if(ow==='postcard'&&!join){
+      if(ovMeetingIssue(p)||latestCount()>=p.capacity){update('[data-ow="save"]');return;}
+      const box=$('#ow-postcard',el);
+      if(!box.hidden){
+        box.replaceChildren();box.hidden=true;b.setAttribute('aria-expanded','false');return;
+      }
+      const card=ovPostcard(p);
+      if(!card){notify(t('Открытка недоступна. Отправьте текст приглашения.','Postcard unavailable. Share the invitation text.'));return;}
+      const invite=ovInviteText(p);
+      card.setAttribute('role','img');
+      card.setAttribute('aria-label',invite.title+' · '+invite.text);
+      const actions=document.createElement('div'),download=document.createElement('a');
+      actions.className='ow-actions';
+      download.download='on-view-'+ovRouteId(p)+'.png';
+      download.href=card.toDataURL('image/png');
+      download.textContent=t('Скачать PNG','Download PNG');
+      actions.append(download);
+      box.replaceChildren(card,actions);
+      if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
+        const help=document.createElement('small');
+        help.textContent=t('Локальная копия. На другом устройстве потребуется тот же адрес сайта.','Local preview. Other devices need access to the same site address.');
+        box.append(help);
+      }
+      b.setAttribute('aria-expanded','true');box.hidden=false;
+      if(navigator.canShare&&navigator.share){
+        const bytes=Uint8Array.from(atob(download.href.split(',')[1]),c=>c.charCodeAt(0));
+        const file=new File([bytes],download.download,{type:'image/png'});
+        const data={files:[file],title:invite.title};
+        if(!navigator.canShare(data))return;
+        const send=document.createElement('button');
+        send.textContent=t('Отправить открытку','Share postcard');
+        send.onclick=async()=>{
+          if(ovMeetingIssue(p)||latestCount()>=p.capacity){update('[data-ow="save"]');return;}
+          try{await navigator.share(data);}
+          catch(e){if(!(e instanceof Error&&e.name==='AbortError'))notify(t('Скачайте PNG и отправьте в чат.','Download the PNG to share it in chat.'));}
+        };
+        actions.append(send);
+      }
+      return;
+    }
     if(ow==='share'){
       if(ovMeetingIssue(p)||!join&&latestCount()>=p.capacity){update('[data-ow="save"]');return;}
       const data=ovInviteText(p);
@@ -56256,7 +56311,8 @@ function ovWalkView(el,p){
       const now=currentList();
       const next=key||isSaved?now.filter(s=>s!==(key||entry)):[entry,...now.filter(s=>s!==entry)];
       const persisted=ovKeep(ovWalkKey,next);
-      update('[data-ow="save"]');
+      const nearest=Math.min(saved.indexOf(key||''),next.length-1);
+      update(key&&nearest>=0?'.ow-saved>div:nth-of-type('+(nearest+1)+') button':'[data-ow="save"]');
       if(!persisted)return fail();
       notify(!key&&!isSaved?t('Сохранено на этом устройстве.','Saved on this device.'):t('Удалено из моих прогулок.','Removed from your walks.'));
       return;
@@ -56399,6 +56455,7 @@ function ovJournal(plan,saved){
           <path d="M14 34L20 20L34 14L28 28ZM20 20L28 28M14 34L34 14"/></svg>
         <span><small>${esc(ovCity(city))} · ${esc(t(...lens.name))}</small>
           <strong>${esc(ovWalkTitle(route))} →</strong>
+          ${canonical?'':`<small>${esc(ids.map(v=>ovVenueName(ovVenue(v))).join(' → '))}</small>`}
           <small>${t('Наблюдения','Observations')} ${n}/3${questions?t(' · Сверка ',' · Quiz ')+right+'/3':''}</small>
         </span></a>`);
     }
@@ -56408,6 +56465,207 @@ function ovJournal(plan,saved){
     <p>${t('Отметьте три наблюдения или верно ответьте на все вопросы, чтобы получить золотой оттиск. Здесь видны и свои маршруты с отметками на этом устройстве. Сверка относится к исходной линзе маршрута. Отметки не подтверждают посещение.',
       'Complete three observations or answer every question correctly to earn a gold stamp. Includes custom walks marked on this device. Quizzes belong to the original itinerary lens. Marks do not verify attendance.')}</p>
     ${pages.length?`<p>${t('Откройте маршрут для новой встречи.','Open an itinerary to plan a new meeting.')}</p><div class="ow-stamps">${pages.join('')}</div>`:''}`;
+}
+
+// QR Code Model 2, byte mode, level M. Render [row][column] with a light
+// quiet zone of at least four modules on every side. No external service.
+/** @param {string} payload @returns {boolean[][]|undefined} */
+function ovQr(payload){
+  if(typeof payload!=='string'||!payload.length||payload.length>550||/[^!-~]/.test(payload))return;
+  // Version, data codewords, number of RS blocks, parity per block,
+  // distance between the final two alignment centres.
+  const [v,size,blocks,ecc,step]=payload.length<=106?[6,108,4,16,28]:
+    payload.length<=213?[10,216,5,26,22]:payload.length<=362?[14,365,9,24,20]:[18,563,13,26,26];
+  const n=17+4*v, data=new Uint8Array(size);
+  let cursor=0;
+  /** @param {number} word @param {number} bits */
+  function put(word,bits){
+    while(bits--){data[cursor>>3]|=((word>>bits)&1)<<(7-(cursor&7));cursor++;}
+  }
+  put(4,4);put(payload.length,v<10?8:16);
+  for(let i=0;i<payload.length;i++)put(payload.charCodeAt(i),8);
+  put(0,4);
+  for(let pad=236;cursor<size*8;pad^=253)put(pad,8);
+
+  // Reed–Solomon in GF(256), primitive polynomial x^8 + x^4 + x^3 + x^2 + 1.
+  /** @param {number} a @param {number} b */
+  function mul(a,b){
+    let p=0;
+    for(;b;b>>=1){if(b&1)p^=a;a=(a<<1)^(a&128?285:0);}
+    return p;
+  }
+  const g=[1];
+  for(let i=0,root=1;i<ecc;i++,root=mul(root,2)){
+    g.push(0);
+    for(let j=i+1;j>0;j--)g[j]^=mul(root,g[j-1]);
+  }
+  const stream=new Uint8Array(size+blocks*ecc),short=Math.floor(size/blocks);
+  for(let b=0,pos=0;b<blocks;b++){
+    const len=short+Number(b>=blocks-size%blocks),work=new Uint8Array(len+ecc);
+    for(let i=0;i<len;i++){
+      const byte=data[pos++];
+      work[i]=byte;
+      stream[i===short?size-blocks+b:i*blocks+b]=byte;
+    }
+    for(let i=0;i<len;i++)for(let j=1;j<=ecc;j++)work[i+j]^=mul(work[i],g[j]);
+    for(let j=0;j<ecc;j++)stream[size+j*blocks+b]=work[len+j];
+  }
+
+  // -1 means a data module. The timing tracks pass behind the alignment marks.
+  const base=new Int8Array(n*n).fill(-1);
+  for(let i=0;i<n;i++)base[i*n+6]=base[6*n+i]=1-(i&1);
+  /** @param {number} x @param {number} y @param {number} r */
+  function square(x,y,r){
+    for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){
+      if(x+i<0||x+i>=n||y+j<0||y+j>=n)continue;
+      const d=Math.max(Math.abs(i),Math.abs(j));
+      base[(y+j)*n+x+i]=Number(r===2?d!==1:d!==4&&d!==2);
+    }
+  }
+  square(3,3,4);square(3,n-4,4);square(n-4,3,4);
+  const centres=[6];
+  for(let i=n-7;i>6;i-=step)centres.push(i);
+  for(const x of centres)for(const y of centres){
+    if(x===6&&(y===6||y===n-7)||y===6&&x===n-7)continue;
+    square(x,y,2);
+  }
+  /** @param {number} value @param {number} degree @param {number} poly */
+  function bch(value,degree,poly){
+    let rest=value<<degree;
+    for(let i=5;i>=0;i--)if(rest&(1<<(degree+i)))rest^=poly<<i;
+    return (value<<degree)|rest;
+  }
+  if(v>=7){
+    const version=bch(v,12,0x1f25);
+    for(let i=0;i<18;i++){
+      const a=n-11+i%3,b=Math.floor(i/3);
+      base[a*n+b]=base[b*n+a]=(version>>i)&1;
+    }
+  }
+  base[(n-8)*n+8]=1;
+  /** @param {number} mask */
+  function format(mask){
+    const code=bch(mask,10,0x537)^0x5412; // level M = 00
+    for(let i=0;i<15;i++){
+      const p=i<8?(i<6?i:i+1)*n+8:8*n+(i===8?7:14-i);
+      const q=i<8?8*n+n-1-i:(n-15+i)*n+8;
+      base[p]=base[q]=(code>>i)&1;
+    }
+  }
+  format(0);
+  // Each free cell stores its eight masked bits, ready for scoring.
+  const masked=new Uint8Array(n*n);
+  let ix=0,up=true;
+  for(let x=n-1;x>0;x-=2,up=!up){
+    if(x===6)x--;
+    for(let r=0;r<n;r++)for(let col=x;col>=x-1;col--){
+      const y=up?n-1-r:r,k=y*n+col;
+      if(base[k]!==-1)continue;
+      const bit=(stream[ix>>3]>>(7-(ix&7)))&1;ix++;
+      const p=col*y,s=col+y,t=p%2+p%3;
+      const tests=[s%2,y%2,col%3,s%3,((y>>1)+Math.floor(col/3))%2,t,t%2,(s+p%3)%2];
+      for(let m=0;m<8;m++)masked[k]|=(bit^Number(!tests[m]))<<m;
+    }
+  }
+  if(ix!==stream.length*8+(v===6?7:v>=14?3:0))return;
+  const cells=new Uint8Array(n*n);
+  /** @param {number} start @param {number} stride */
+  function line(start,stride){
+    let points=0,run=0,last=-1,windowBits=0;
+    for(let i=0;i<n;i++){
+      const bit=cells[start+i*stride];
+      run=bit===last?run+1:1;last=bit;
+      if(run>=5)points+=run===5?3:1;
+      windowBits=((windowBits<<1)|bit)&2047;
+      if(i>=10&&(windowBits===0x05d||windowBits===0x5d0))points+=40;
+    }
+    return points;
+  }
+  let best=Infinity;
+  const chosen=new Uint8Array(n*n);
+  for(let m=0;m<8;m++){
+    format(m);
+    let dark=0,penalty=0;
+    for(let k=0;k<cells.length;k++){
+      const bit=base[k]<0?(masked[k]>>m)&1:base[k];
+      cells[k]=bit;dark+=bit;
+      if(k>n&&k%n&&bit===cells[k-1]&&bit===cells[k-n]&&bit===cells[k-n-1])penalty+=3;
+    }
+    for(let i=0;i<n;i++)penalty+=line(i*n,1)+line(i,n);
+    penalty+=10*Math.floor(Math.abs(20*dark-10*n*n)/(n*n));
+    if(penalty<best){best=penalty;chosen.set(cells);}
+  }
+  return Array.from({length:n},(_,y)=>Array.from(chosen.subarray(y*n,(y+1)*n),Boolean));
+}
+
+/** Draw one printable invitation on demand. Only the public guest URL goes
+ * into the QR. The artwork is opaque paper in both screen themes.
+ * @param {OnViewPlan} p */
+function ovPostcard(p){
+  const invite=ovInviteText(p),qr=ovQr(invite.url);
+  if(!qr||!/^https?:$/.test(location.protocol))return;
+  const canvas=document.createElement('canvas');
+  canvas.width=1080;canvas.height=1540;
+  const drawing=canvas.getContext('2d',{alpha:false});
+  if(!drawing)return;
+  const ctx=drawing;
+  const t=ovText,first=ovVenue(p.stops[0]),city=first.city;
+  const ink='#19272a',ivory='#f6efe2',gold='#dabb85',brass='#775124';
+  const serif='Georgia, "Times New Roman", serif',sans='Arial, sans-serif';
+  /** @param {string} color @param {number} x @param {number} y @param {number} w @param {number} h */
+  const rect=(color,x,y,w,h)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h);};
+  /** @param {string} line @param {number} x @param {number} y @param {number} width @param {number} size @param {string} [color] @param {string} [font] */
+  function label(line,x,y,width,size,color=ink,font=sans){
+    ctx.font=size+'px '+font;
+    ctx.fillStyle=color;
+    ctx.fillText(line,x,y,width);
+  }
+  /** Fit up to two lines, with a balanced break at a word boundary.
+   * @param {string} text @param {number} x @param {number} cy @param {number} width @param {number} size @param {string} [color] @param {string} [font] */
+  function lines(text,x,cy,width,size,color=ink,font=serif){
+    ctx.font=size+'px '+font;
+    const words=text.split(' ');
+    let best=ctx.measureText(text).width,pair=[text];
+    if(best>width)for(let i=1;i<words.length;i++){
+      const parts=[words.slice(0,i).join(' '),words.slice(i).join(' ')];
+      const needed=Math.max(...parts.map(s=>ctx.measureText(s).width));
+      if(needed<best){best=needed;pair=parts;}
+    }
+    pair.forEach((s,i)=>label(s,x,cy+size*(.32+(i-(pair.length-1)*.5)*1.08),width,size,color,font));
+  }
+  rect(ivory,0,0,1080,1540);rect(ink,0,0,1080,405);
+  rect(brass,0,405,1080,4);
+  ctx.strokeStyle=gold;ctx.lineWidth=2;ctx.strokeRect(27,27,1026,1486);
+  label('S U B H A S T A    /    O N   V I E W',76,94,575,27,gold);
+  ctx.textAlign='right';
+  label(ovCity(city).toUpperCase(),1004,94,350,28,gold);
+  ctx.textAlign='left';rect(gold,76,132,928,1);
+  lines(ovWalkTitle(p),76,227,930,72,ivory);
+  label(ovTime(p)+(p.when?'   ·   '+OV_TIME_ZONES[city]:''),76,356,928,34,gold);
+  label(t('ВСТРЕЧА','MEETING POINT'),76,478,500,26,brass);
+  lines(t(...first.address),76,552,928,40);
+  rect('#bba37d',76,627,928,2);
+  const step=404/p.stops.length;
+  p.stops.forEach((id,i)=>{
+    const y=651+(i+.5)*step;
+    if(i+1<p.stops.length)rect('#bba37d',110,y+28,2,step-56);
+    label('0'+(i+1),92,y+11,64,32,brass,serif);
+    lines(ovVenueName(ovVenue(id)),185,y,812,p.stops.length===4?36:41);
+  });
+  rect('#bba37d',76,1080,928,2);
+  const unit=Math.floor(370/(qr.length+8)),side=unit*(qr.length+8);
+  const x=812-Math.floor(side/2),y=1298-Math.floor(side/2);
+  rect('#fff',x,y,side,side);
+  qr.forEach((row,r)=>row.forEach((dark,c)=>{
+    if(dark)rect('#10191b',x+(c+4)*unit,y+(r+4)*unit,unit,unit);
+  }));
+  label(t('ПЕШКОМ  /  БЕЗ ПОСЕЩЕНИЙ','WALKING  /  EXCLUDING VISITS'),76,1150,519,24,brass);
+  label(ovDistance(p),76,1211,519,46,ink,serif);
+  label(t('До ','Up to ')+p.capacity+t(' человек',' people'),76,1267,518,33);
+  label(t('Открой маршрут по QR-коду.','Scan to open the walk.'),76,1349,519,30);
+  label(t('Подтверди участие в чате.','Confirm in the group chat.'),76,1394,519,30);
+  label(t('Проверь часы работы и билеты.','Check hours and tickets.'),76,1458,519,27,brass);
+  return canvas;
 }
 
 /* City Lens. A bearing is a line of sight, never a walking instruction.

@@ -304,3 +304,28 @@ test('a portrait sitter, critic or composer cannot be substituted for the artist
     assert.throws(()=>validatePeople([copy]));
   }
 });
+
+test('guest QR grids match independently decoded reference symbols at version boundaries',()=>{
+  const qr=require('node:vm').runInNewContext(require('node:fs').readFileSync(require.resolve('../src/onview_qr.js'),'utf8')+'\novQr;');
+  const vectors=[
+    ["https://mikhail-tik.github.io/subhasta/#onview/join/msk-pushkin-museum.msk-pushkin-gallery.msk-ges-2~art~4~2028-06-15T17:30~",57,"ae21d637ade3cd4c8f2736d28c14fa75ea5dba118cd36860857f9540e7583bad"],
+    ["https://mikhail-tik.github.io/subhasta/#onview/join/srn-erzia.srn-opera~art~4~~",41,"895331f52c0b288b6deafdebc679458a72beb069a535dd5f70ff1610edd3b5c0"],
+    ["https://mikhail-tik.github.io/subhasta/#onview/join/paris-fondation-louis-vuitton.paris-jardin-acclimatation~hidden~10~2028-12-02T09:15~hockney-pool",57,"263a65bec6413a86da85a1ef2370fdafbd933bb8701bd4ae7d47c1d4dac8f8c7"],
+    ["https://x.co/?aB1-cD#onview/join/srn-erzia.srn-opera~art~4~~",41,"2300312413c7cd070469e5d644fda4aee669eed554fadc521e16db4b66fe830d"],
+    ["https://mikhail-tik.github.io/subhasta/?q=aB1-cD09aB1-cD09aB1-cD09#onview/join/srn-erzia.srn-opera~art~4~~",41,"0797c1f10e877a4fb21c57cd99a5c15a575d065da60cfe1c5804034919103ec9"],
+    ["https://mikhail-tik.github.io/subhasta/?q=aB1-cD09aB1-cD09aB1-cD09a#onview/join/srn-erzia.srn-opera~art~4~~",57,"e4b24622443e02e94fa894889fcf33fabce216ad03961b0fc157f9d35c906106"],
+    ["https://mikhail-tik.github.io/subhasta/?q=aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1#onview/join/srn-erzia.srn-opera~art~4~~",57,"c9afba5e485c87cd6fe24c1bbf326016d64307f11b00e7ecf1aa74c3a552229b"],
+    ["https://mikhail-tik.github.io/subhasta/?q=aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-#onview/join/srn-erzia.srn-opera~art~4~~",73,"d0b51e0631b3e1e803e2fd7dbd0abdac55c8cd6163291b687ae9d313fb9a09c7"],
+    ["https://mikhail-tik.github.io/subhasta/?q=aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09#onview/join/srn-erzia.srn-opera~art~4~~",73,"2bfe9862af244020811c2b615c469d822b7857fd5cc434af2e4b2fe79e6123e8"],
+    ["https://mikhail-tik.github.io/subhasta/?q=aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09a#onview/join/srn-erzia.srn-opera~art~4~~",89,"9e315e2b831252616e8043d2a10d2a2fa8b6f1949af1c96a609b101129248167"],
+    ["https://mikhail-tik.github.io/subhasta/?q=aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-cD09aB1-#onview/join/srn-erzia.srn-opera~art~4~~",89,"0038a134e71472ff429a6f55ef138d3f782ab78241f1435eafa7768edfcb6acc"]
+  ];
+  for(const [url,size,hash] of vectors){
+    const grid=qr(url);
+    assert.equal(grid.length,size);
+    assert(grid.every(row=>row.length===size&&row.every(x=>typeof x==='boolean')));
+    const bits=grid.map(row=>row.map(Number).join('')).join('');
+    assert.equal(require('node:crypto').createHash('sha256').update(bits).digest('hex'),hash);
+  }
+  for(const invalid of ['','x'.repeat(551),'тест','https://example.org/\n'])assert.equal(qr(invalid),undefined);
+});

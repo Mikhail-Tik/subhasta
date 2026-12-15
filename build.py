@@ -69,7 +69,7 @@ for ph, f in (('/*__UNDER__*/', 'under.js'), ('/*__PULSE__*/', 'pulse.js'), ('/*
     assert app.count(ph) == 1, f'app.js must carry exactly one {ph}'
     engine = read(src / f)
     if f == 'onview.js':
-        engine += '\n' + read(src / 'onview_calendar.js') + '\n' + read(src / 'onview_globe.js') + '\n' + read(src / 'onview_walks.js') + '\n' + read(src / 'onview_lens.js') + '\n' + read(src / 'onview_compare.js') + '\n' + read(src / 'onview_people.js')
+        engine += '\n' + read(src / 'onview_calendar.js') + '\n' + read(src / 'onview_globe.js') + '\n' + read(src / 'onview_walks.js') + '\n' + read(src / 'onview_qr.js') + '\n' + read(src / 'onview_lens.js') + '\n' + read(src / 'onview_compare.js') + '\n' + read(src / 'onview_people.js')
     app = app.replace(ph, engine)
 reel = read(src / 'reel.js')
 
