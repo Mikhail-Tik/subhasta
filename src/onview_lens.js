@@ -239,10 +239,10 @@ function ovFieldView(el){
       const tasks=ovLens(s.lensId).prompts;
       // The final stop always has the last prompt. For two stops the first
       // has one and the last has two. Four stops leave the meeting point free.
-      const slots=ids.length===2?[0,1,1]:ids.length===3?[0,1,2]:[1,2,3];
+      const slots=ovTaskSlots(ids.length);
       const core=ovQuizRoute(ids),routeId=core?.routeId,quiz=routeId?OV_QUIZZES[routeId]:undefined;
       const stops=core?.stops||ids;
-      const questionSlots=stops.length===2?[0,1,1]:stops.length===3?[0,1,2]:[1,2,3];
+      const questionSlots=ovTaskSlots(stops.length);
       // An event question follows the venue that supplied the document.
       // Other questions follow the same three stops as the observation cards.
       const subset=quiz?.flatMap((q,i)=>{

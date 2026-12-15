@@ -765,5 +765,780 @@ const OV_PEOPLE=[
         "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/golovin_a._ya._stolovaya_u_don-zhuana._1910._zh-1934/index.php"
       }
     ]
+  },
+  {
+    "id": "johann-wolfgang-von-goethe",
+    "name": [
+      "Иоганн Вольфганг Гёте",
+      "Johann Wolfgang von Goethe"
+    ],
+    "role": [
+      "Поэт и драматург",
+      "Poet and playwright"
+    ],
+    "links": [
+      {
+        "workId": "met-336615",
+        "relation": [
+          "Делакруа выбрал сцену из «Фауста» Гёте, где Мефистофель представляется Марте.",
+          "Delacroix chose the scene in Goethe’s Faust where Mephistopheles introduces himself to Martha."
+        ],
+        "kind": "literary-author",
+        "url": "https://www.metmuseum.org/art/collection/search/336615"
+      },
+      {
+        "workId": "paris-gdut1822",
+        "relation": [
+          "В этой иллюстрации к трагедии Гёте Фауст ещё один в кабинете. Встреча с Мефистофелем впереди.",
+          "In this illustration to Goethe’s tragedy, Faust is still alone in his study. He has yet to meet Mephistopheles."
+        ],
+        "kind": "literary-author",
+        "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/faust-dans-son-cabinet"
+      },
+      {
+        "workId": "met-343205",
+        "relation": [
+          "По предположению Метрополитен-музея, Бонингтон изобразил Фауста и Маргариту из трагедии Гёте.",
+          "The Met suggests that Bonington may have depicted Faust and Marguerite from Goethe’s tragedy."
+        ],
+        "kind": "interpretation",
+        "url": "https://www.metmuseum.org/art/collection/search/343205"
+      }
+    ]
+  },
+  {
+    "id": "edouard-manet",
+    "name": [
+      "Эдуард Мане",
+      "Édouard Manet"
+    ],
+    "role": [
+      "Художник",
+      "Painter"
+    ],
+    "links": [
+      {
+        "workId": "met-333812",
+        "relation": [
+          "Дега нарисовал профиль Мане. Волосы растрепались, когда Мане снял шляпу.",
+          "Degas draws Manet in profile, his hair tousled by his hat."
+        ],
+        "kind": "depicted",
+        "url": "https://www.metmuseum.org/art/collection/search/333812"
+      },
+      {
+        "workId": "met-333813",
+        "relation": [
+          "Мане сидит со шляпой в руке. Дега готовил офорт с его портретом.",
+          "Manet sits with his hat in his hand as Degas studies him for an etched portrait."
+        ],
+        "kind": "depicted",
+        "url": "https://www.metmuseum.org/art/collection/search/333813"
+      },
+      {
+        "workId": "met-333814",
+        "relation": [
+          "Дега зарисовал Мане среди зрителей на скачках.",
+          "Degas sketched Manet among the spectators at the races."
+        ],
+        "kind": "depicted",
+        "url": "https://www.metmuseum.org/art/collection/search/333814"
+      },
+      {
+        "workId": "met-436944",
+        "relation": [
+          "Мане написал «Испанского певца» в 1860 году. Через год картина принесла ему успех на Салоне.",
+          "Manet painted The Spanish Singer in 1860. A year later it won him acclaim at the Salon."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/436944"
+      },
+      {
+        "workId": "met-436947",
+        "relation": [
+          "Мане написал эту сцену в лодке в Аржантёе в 1874 году.",
+          "Manet painted this boating scene in Argenteuil in 1874."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/436947"
+      },
+      {
+        "workId": "met-436964",
+        "relation": [
+          "Мане изобразил свою модель Викторину Мёран в образе молодой дамы.",
+          "Manet portrayed his model Victorine Meurent as the young lady."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/436964"
+      }
+    ]
+  },
+  {
+    "id": "edgar-degas",
+    "name": [
+      "Эдгар Дега",
+      "Edgar Degas"
+    ],
+    "role": [
+      "Художник",
+      "Artist"
+    ],
+    "links": [
+      {
+        "workId": "met-333812",
+        "relation": [
+          "Дега рисовал профиль Мане чёрным мелом на розовой бумаге, теперь выцветшей.",
+          "Degas drew Manet’s profile in black chalk on pink paper that has since faded."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/333812"
+      },
+      {
+        "workId": "met-333813",
+        "relation": [
+          "Этот рисунок Дега входит в число подготовительных этюдов к офорту с портретом Мане.",
+          "Degas made this drawing as one of the studies for his etched portrait of Manet."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/333813"
+      },
+      {
+        "workId": "met-333814",
+        "relation": [
+          "В зарисовке Мане на скачках Дега сочетал графит и чёрный мел.",
+          "Degas combined graphite and black chalk in this drawing of Manet at the races."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/333814"
+      },
+      {
+        "workId": "met-333807",
+        "relation": [
+          "Для пастельного этюда скрипача Дега взял оборот рекламы книжного магазина.",
+          "Degas used the back of a bookseller’s advertisement for this pastel study of a violinist."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/333807"
+      },
+      {
+        "workId": "met-436132",
+        "relation": [
+          "К фигуре скрипача в «Уроке танца» Дега сделал отдельный пастельный этюд. Обе работы хранятся в Метрополитен-музее.",
+          "Degas made a separate pastel study of the violinist in The Dance Lesson. The Met holds both works."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/436132"
+      },
+      {
+        "workId": "met-333942",
+        "relation": [
+          "Дега вернулся к фигуре танцовщицы, поправляющей туфлю, в «Репетиции балета на сцене».",
+          "Degas returned to this figure adjusting her slipper in a painting of a stage rehearsal."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/333942"
+      },
+      {
+        "workId": "met-436155",
+        "relation": [
+          "Дега создал три близких варианта этой репетиции балета.",
+          "Degas made three closely related versions of this ballet rehearsal."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/436155"
+      }
+    ]
+  },
+  {
+    "id": "eugene-delacroix",
+    "name": [
+      "Эжен Делакруа",
+      "Eugène Delacroix"
+    ],
+    "role": [
+      "Художник",
+      "Artist"
+    ],
+    "links": [
+      {
+        "workId": "met-336615",
+        "relation": [
+          "В Метрополитен-музее хранится оттиск второго из семи состояний литографии Делакруа.",
+          "The Met holds an impression of the second of seven states of Delacroix’s lithograph."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/336615"
+      },
+      {
+        "workId": "paris-gdut1822",
+        "relation": [
+          "Делакруа показывает Фауста при свете свечи в кабинете.",
+          "Delacroix shows Faust by candlelight in his study."
+        ],
+        "kind": "artist",
+        "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/faust-dans-son-cabinet"
+      },
+      {
+        "workId": "met-337108",
+        "relation": [
+          "Делакруа изобразил момент, когда Гамлет показывает матери портрет покойного отца.",
+          "Delacroix depicts Hamlet showing his mother a portrait of his late father."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/337108"
+      },
+      {
+        "workId": "met-436178",
+        "relation": [
+          "Делакруа выбрал момент, когда Гамлет замечает за занавесом чью-то фигуру.",
+          "Delacroix chose the moment when Hamlet notices a figure behind the curtains."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/436178"
+      },
+      {
+        "workId": "met-438814",
+        "relation": [
+          "Сюжет «Похищения Ревекки» Делакруа взял из «Айвенго» Вальтера Скотта.",
+          "Delacroix took the subject of The Abduction of Rebecca from Walter Scott’s Ivanhoe."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/438814"
+      }
+    ]
+  },
+  {
+    "id": "marcelle-lender",
+    "name": [
+      "Марсель Лендер",
+      "Marcelle Lender"
+    ],
+    "role": [
+      "Актриса",
+      "Actress"
+    ],
+    "links": [
+      {
+        "workId": "met-333854",
+        "relation": [
+          "На листе Тулуз-Лотрека Лендер выступает вместе с Эвой Лавальер в ревю театра «Варьете».",
+          "Toulouse-Lautrec shows Lender performing with Eva Lavallière in a revue at the Variétés."
+        ],
+        "kind": "depicted",
+        "url": "https://www.metmuseum.org/art/collection/search/333854"
+      },
+      {
+        "workId": "met-333899",
+        "relation": [
+          "На погрудном портрете 1895 года Тулуз-Лотрек изображает Лендер одну.",
+          "In this 1895 bust portrait Toulouse-Lautrec shows Lender alone."
+        ],
+        "kind": "depicted",
+        "url": "https://www.metmuseum.org/art/collection/search/333899"
+      }
+    ]
+  },
+  {
+    "id": "henri-de-toulouse-lautrec",
+    "name": [
+      "Анри де Тулуз-Лотрек",
+      "Henri de Toulouse-Lautrec"
+    ],
+    "role": [
+      "Художник и график",
+      "Artist and printmaker"
+    ],
+    "links": [
+      {
+        "workId": "met-333854",
+        "relation": [
+          "Для сцены из ревю Тулуз-Лотрек выбрал оливково-зелёную краску.",
+          "Toulouse-Lautrec used olive green ink for this scene from a revue."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/333854"
+      },
+      {
+        "workId": "met-333899",
+        "relation": [
+          "Портрет Лендер в Метрополитен-музее — один из двух известных оттисков первого состояния литографии Тулуз-Лотрека.",
+          "The Met’s portrait of Lender is one of two known impressions from the first state of Toulouse-Lautrec’s lithograph."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/333899"
+      },
+      {
+        "workId": "met-333990",
+        "relation": [
+          "На афише «Мулен Руж» 1891 года Тулуз-Лотрек изобразил танцовщицу Ла Гулю.",
+          "Toulouse-Lautrec featured the dancer La Goulue on his 1891 Moulin Rouge poster."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/333990"
+      },
+      {
+        "workId": "met-334065",
+        "relation": [
+          "Тулуз-Лотрек изобразил Ла Гулю вместе с сестрой.",
+          "Toulouse-Lautrec depicted La Goulue alongside her sister."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/334065"
+      },
+      {
+        "workId": "met-330120",
+        "relation": [
+          "На обложке песенника Тулуз-Лотрек представил поэта Жана Гудезки в образе медведя.",
+          "On the songbook cover Toulouse-Lautrec portrayed the poet Jean Goudezki as a bear."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/330120"
+      }
+    ]
+  },
+  {
+    "id": "vladimir-stasov",
+    "name": [
+      "Владимир Стасов",
+      "Vladimir Stasov"
+    ],
+    "role": [
+      "Художественный и музыкальный критик",
+      "Art and music critic"
+    ],
+    "links": [
+      {
+        "workId": "ru-repin-stasov",
+        "relation": [
+          "Репин написал отдельный портрет Стасова в 1883 году.",
+          "Repin painted this individual portrait of Stasov in 1883."
+        ],
+        "kind": "depicted",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_v._v._stasova._1883._zh-4043/index.php"
+      },
+      {
+        "workId": "ru-repin-october",
+        "relation": [
+          "Русский музей узнаёт Стасова в толпе на картине Репина «17 октября 1905 года».",
+          "The Russian Museum identifies Stasov in the crowd in Repin’s 17 October 1905."
+        ],
+        "kind": "depicted",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i.e._17_oktyabrya_1905_goda._1907._zh-6666/index.php"
+      },
+      {
+        "workId": "ru-kramskoy-unknown",
+        "relation": [
+          "Стасов сравнивал «Неизвестную» Крамского со светскими портретами.",
+          "Stasov compared Kramskoy’s Unknown Woman to society portraits."
+        ],
+        "kind": "critic",
+        "url": "https://my.tretyakov.ru/app/masterpiece/8396"
+      },
+      {
+        "workId": "ru-vasnetsov-bogatyrs",
+        "relation": [
+          "Стасов увидел в богатырях Васнецова воплощение силы русского народа.",
+          "Stasov saw Vasnetsov’s heroes as an embodiment of the strength of the Russian people."
+        ],
+        "kind": "critic",
+        "url": "https://my.tretyakov.ru/app/masterpiece/8392"
+      }
+    ]
+  },
+  {
+    "id": "vasily-rozanov",
+    "name": [
+      "Василий Розанов",
+      "Vasily Rozanov"
+    ],
+    "role": [
+      "Писатель и критик",
+      "Writer and critic"
+    ],
+    "links": [
+      {
+        "workId": "ru-bakst-rozanov",
+        "relation": [
+          "В 1901 году Лев Бакст написал портрет Розанова пастелью.",
+          "Léon Bakst portrayed Rozanov in pastel in 1901."
+        ],
+        "kind": "depicted",
+        "url": "https://my.tretyakov.ru/app/masterpiece/21362"
+      },
+      {
+        "workId": "ru-repin-october",
+        "relation": [
+          "Розанов сравнил сцену на картине Репина с карнавалом.",
+          "Rozanov likened the scene in Repin’s painting to a carnival."
+        ],
+        "kind": "critic",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i.e._17_oktyabrya_1905_goda._1907._zh-6666/index.php"
+      }
+    ]
+  },
+  {
+    "id": "ilya-repin",
+    "name": [
+      "Илья Репин",
+      "Ilya Repin"
+    ],
+    "role": [
+      "Художник",
+      "Painter"
+    ],
+    "links": [
+      {
+        "workId": "ru-repin-self-1878",
+        "relation": [
+          "В этом портрете 1878 года Репин изобразил самого себя.",
+          "In this 1878 portrait Repin depicted himself."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._avtoportret._1878._zh-4063/index.php"
+      },
+      {
+        "workId": "ru-repin-picnic",
+        "relation": [
+          "Во Франции Репин изобразил себя, жену и дочь. Обеих звали Верой.",
+          "In France Repin depicted himself with his wife and daughter, both named Vera."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._piknik._1875._zh-4073/index.php"
+      },
+      {
+        "workId": "ru-repin-vera",
+        "relation": [
+          "Репин написал портрет жены в последний год своего пребывания в Париже.",
+          "Repin painted his wife during the final year of his stay in Paris."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_veri_repinoy._1876._zh-4086/index.php"
+      },
+      {
+        "workId": "ru-repin-stasov",
+        "relation": [
+          "Репин написал портрет критика Владимира Стасова, с которым его связывала многолетняя дружба.",
+          "Repin painted his longtime friend, the critic Vladimir Stasov."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_v._v._stasova._1883._zh-4043/index.php"
+      },
+      {
+        "workId": "ru-repin-gorky",
+        "relation": [
+          "До отъезда Максима Горького Репин успел провести только два сеанса.",
+          "Repin had only two sittings with Maxim Gorky before the writer left."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_m._gorkogo._1899._zh-8471/index.php"
+      },
+      {
+        "workId": "ru-repin-kuindzhi",
+        "relation": [
+          "В 1877 году Репин написал портрет пейзажиста Архипа Куинджи.",
+          "In 1877 Repin painted the landscape artist Arkhip Kuindzhi."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_ie__portret_hudozhnika_arhipa_ivanovicha_kuindzhi_18421910_1877_zh_4076/index.php"
+      }
+    ]
+  },
+  {
+    "id": "kuzma-petrov-vodkin",
+    "name": [
+      "Кузьма Петров-Водкин",
+      "Kuzma Petrov-Vodkin"
+    ],
+    "role": [
+      "Художник и писатель",
+      "Painter and writer"
+    ],
+    "links": [
+      {
+        "workId": "ru-petrov-vodkin-akhmatova",
+        "relation": [
+          "К портрету Анны Ахматовой 1922 года музей приводит строки самой поэтессы.",
+          "The museum pairs Petrov-Vodkin’s 1922 portrait of Anna Akhmatova with lines from her poetry."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov_vodkin_ks_portret_aaahmatovoy_1922_zh_2407/index.php"
+      },
+      {
+        "workId": "ru-petrov-vodkin-self-1918",
+        "relation": [
+          "В автопортрете Петрова-Водкина музей отмечает скульптурную лепку головы.",
+          "The museum draws attention to the sculptural modelling of the head in Petrov-Vodkin’s self-portrait."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov_vodkin_ks_avtoportret_1918_zh_2400/index.php"
+      },
+      {
+        "workId": "ru-petrov-vodkin-inkwell",
+        "relation": [
+          "В комментарии к натюрморту с чернильницей музей вспоминает, как Петров-Водкин писал автобиографические повести.",
+          "The museum’s note on the inkwell still life recalls Petrov-Vodkin’s time writing autobiographical fiction."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._natyurmort__s_chernilnicey._1934._zhb-1270/index.php"
+      },
+      {
+        "workId": "ru-petrov-vodkin-line-of-fire",
+        "relation": [
+          "Русский музей сопоставляет сцену боя у Петрова-Водкина с эпизодами «Войны и мира».",
+          "The Russian Museum compares Petrov-Vodkin’s battle scene to passages in War and Peace."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/18_19/petrov_vodkin_ks_na_linii_ognya_1916_zhb1894/index.php"
+      }
+    ]
+  },
+  {
+    "id": "vasily-perov",
+    "name": [
+      "Василий Перов",
+      "Vasily Perov"
+    ],
+    "role": [
+      "Художник",
+      "Painter"
+    ],
+    "links": [
+      {
+        "workId": "ru-perov-ostrovsky",
+        "relation": [
+          "В 1871 году Павел Третьяков купил портрет драматурга Островского у самого Перова.",
+          "In 1871 Pavel Tretyakov bought the portrait of the playwright Ostrovsky directly from Perov."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/8406"
+      },
+      {
+        "workId": "ru-perov-dahl",
+        "relation": [
+          "Перов написал портрет Владимира Даля в 1872 году, в последний год жизни писателя.",
+          "Perov portrayed Vladimir Dahl in 1872, the last year of the writer’s life."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/8444"
+      },
+      {
+        "workId": "ru-perov-turgenev",
+        "relation": [
+          "В 1872 году Перов написал портрет Ивана Тургенева, автора «Рудина».",
+          "In 1872 Perov painted Ivan Turgenev, the author of Rudin."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/perov_v._g._portret_i._s.turgeneva._1872._zh-4090/index.php"
+      }
+    ]
+  },
+  {
+    "id": "mikhail-vrubel",
+    "name": [
+      "Михаил Врубель",
+      "Mikhail Vrubel"
+    ],
+    "role": [
+      "Художник",
+      "Artist"
+    ],
+    "links": [
+      {
+        "workId": "ru-vrubel-hamlet",
+        "relation": [
+          "В 1884 году Врубель изобразил Гамлета и Офелию.",
+          "Vrubel depicted Hamlet and Ophelia in 1884."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/vrubel_m._a._gamlet_i_ofeliya._1884._zh-1839/index.php"
+      },
+      {
+        "workId": "ru-vrubel-princess-mary",
+        "relation": [
+          "Врубель изобразил княжну Мери и Грушницкого у источника в иллюстрации к «Герою нашего времени».",
+          "Vrubel drew on the Princess Mary chapter of Lermontov’s A Hero of Our Time."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/10599"
+      },
+      {
+        "workId": "ru-vrubel-prophet",
+        "relation": [
+          "Врубель иллюстрировал «Пророка» для издания к столетию Пушкина.",
+          "Vrubel illustrated The Prophet for a volume marking the centenary of Pushkin’s birth."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/10593"
+      },
+      {
+        "workId": "ru-vrubel-faust-flight",
+        "relation": [
+          "Врубель создал панно с полётом Фауста для особняка Алексея Морозова.",
+          "Vrubel made this panel of Faust in flight for Alexei Morozov’s mansion."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/10832"
+      }
+    ]
+  },
+  {
+    "id": "arkhip-kuindzhi",
+    "name": [
+      "Архип Куинджи",
+      "Arkhip Kuindzhi"
+    ],
+    "role": [
+      "Художник и педагог",
+      "Painter and teacher"
+    ],
+    "links": [
+      {
+        "workId": "ru-repin-kuindzhi",
+        "relation": [
+          "Куинджи изображён на портрете кисти Ильи Репина 1877 года.",
+          "Kuindzhi is the subject of Ilya Repin’s 1877 portrait."
+        ],
+        "kind": "depicted",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_ie__portret_hudozhnika_arhipa_ivanovicha_kuindzhi_18421910_1877_zh_4076/index.php"
+      },
+      {
+        "workId": "ru-kuindzhi-ai-petri",
+        "relation": [
+          "Куинджи написал Ай-Петри маслом на бумаге, наклеенной на холст.",
+          "Kuindzhi painted Ai-Petri in oil on paper mounted on canvas."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kuindzhi_a.i._ay-petri._krim._1890-e._zh-1532/index.php"
+      },
+      {
+        "workId": "ru-kuindzhi-birch-grove",
+        "relation": [
+          "Павел Третьяков купил «Берёзовую рощу» у Куинджи в 1879 году.",
+          "Pavel Tretyakov bought Birch Grove from Kuindzhi in 1879."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/8418"
+      },
+      {
+        "workId": "ru-roerich-ominous",
+        "relation": [
+          "После разговора с учителем Архипом Куинджи Рерих убрал город с дальнего плана.",
+          "After speaking with his teacher Arkhip Kuindzhi, Roerich removed the town from the background."
+        ],
+        "kind": "production-context",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-1958/index.php"
+      }
+    ]
+  },
+  {
+    "id": "vera-repina",
+    "name": [
+      "Вера Алексеевна Репина",
+      "Vera Alekseyevna Repina"
+    ],
+    "role": [
+      "Жена Ильи Репина",
+      "Ilya Repin’s wife"
+    ],
+    "links": [
+      {
+        "workId": "ru-repin-picnic",
+        "relation": [
+          "В семейной сцене изображены две Веры — жена художника Вера Алексеевна и их дочь.",
+          "Two Veras appear in the family scene, the artist’s wife Vera Alekseyevna and their daughter."
+        ],
+        "kind": "depicted",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._piknik._1875._zh-4073/index.php"
+      },
+      {
+        "workId": "ru-repin-vera",
+        "relation": [
+          "На портрете 1876 года изображена жена художника, урождённая Шевцова.",
+          "The sitter in this 1876 portrait is the artist’s wife, née Shevtsova."
+        ],
+        "kind": "depicted",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_veri_repinoy._1876._zh-4086/index.php"
+      }
+    ]
+  },
+  {
+    "id": "natalia-nordman",
+    "name": [
+      "Наталия Нордман",
+      "Natalia Nordman"
+    ],
+    "role": [
+      "Писательница",
+      "Writer"
+    ],
+    "links": [
+      {
+        "workId": "ru-repin-nordman-1905",
+        "relation": [
+          "Репин изобразил Нордман на открытой террасе под зонтиком.",
+          "Repin depicted Nordman seated under a parasol on an open terrace."
+        ],
+        "kind": "depicted",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_natalii_nordman-severovoy._1905._zh-4078/index.php"
+      },
+      {
+        "workId": "ru-repin-nordman-1911",
+        "relation": [
+          "Героиня портрета Репина публиковалась под псевдонимом Северова.",
+          "The sitter in Repin’s portrait wrote under the pen name Severova."
+        ],
+        "kind": "depicted",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_natalii_nordman-severovoy._1911._zh-5540/index.php"
+      }
+    ]
+  },
+  {
+    "id": "konstantin-somov",
+    "name": [
+      "Константин Сомов",
+      "Konstantin Somov"
+    ],
+    "role": [
+      "Художник",
+      "Artist"
+    ],
+    "links": [
+      {
+        "workId": "ru-somov-blok",
+        "relation": [
+          "Сомов создал портрет Александра Блока для журнала «Золотое руно».",
+          "Somov made this portrait of Alexander Blok for the journal Golden Fleece."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/10449"
+      },
+      {
+        "workId": "ru-somov-harlequin-death",
+        "relation": [
+          "В сцене с Арлекином и Смертью Сомов сочетал акварель и гуашь.",
+          "Somov combined watercolour and gouache in this scene with Harlequin and Death."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/9015"
+      },
+      {
+        "workId": "ru-somov-rachmaninoff",
+        "relation": [
+          "В 1925 году Сомов написал маслом портрет композитора Сергея Рахманинова.",
+          "In 1925 Somov painted the composer Sergei Rachmaninoff in oils."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/somov_k._a._portret_kompozitora_s._v._rahmaninova._1925._zh-8043/index.php"
+      },
+      {
+        "workId": "ru-kustodiev-somov",
+        "relation": [
+          "В 1914 году Борис Кустодиев изобразил Сомова пастелью на картоне.",
+          "In 1914 Boris Kustodiev portrayed Somov in pastel on cardboard."
+        ],
+        "kind": "depicted",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kustodiev_b._m._portret_k._a._somova._1914._zh-1862/index.php"
+      }
+    ]
   }
 ];

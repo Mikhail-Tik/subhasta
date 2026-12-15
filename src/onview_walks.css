@@ -164,3 +164,12 @@
 #v-onview .ow-continue small{color:var(--gilt)}
 .ow-resume>small{flex-basis:100%}
 @media(max-width:660px){.ow-resume .ow-continue{flex-basis:100%}.ow-resume{gap:5px 11px}}
+
+.ow-offer{margin:10px 0;border-block:1px solid var(--rule2);font:15px/1.45 var(--ui)}
+.ow-offer summary{cursor:pointer;color:var(--gilt);padding:12px 0}
+.ow-offer fieldset{padding:0 0 10px;min-width:0;margin:0;border:0}
+.ow-offer legend{font-size:14px;color:var(--ink2);padding:0 0 10px}
+.ow-offer label{cursor:pointer;display:flex;gap:12px;align-items:flex-start;padding:12px 6px;min-height:44px;border-top:1px solid var(--rule)}
+.ow .ow-offer input[type=radio]{appearance:auto;flex:none;min-height:18px;height:18px;width:18px;margin:2px 0 0;padding:0;accent-color:var(--gilt)}
+.ow-offer label:has(:checked){background:var(--paper2)}
+#v-onview .ow-offer small{margin-top:6px;line-height:1.45}

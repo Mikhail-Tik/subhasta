@@ -304,3 +304,8 @@ function ovOnDay(event,day){
 function ovVisitOptions(venueId,day){
   return OV_EVENTS.filter(e=>e.venueId===venueId&&ovOnDay(e,day));
 }
+
+/** Each walk has three observations. With four stops, the start is for
+ * introductions. With two, the second stop hosts two observations.
+ * @param {number} length */
+const ovTaskSlots=length=>length===2?[0,1,1]:length===3?[0,1,2]:[1,2,3];

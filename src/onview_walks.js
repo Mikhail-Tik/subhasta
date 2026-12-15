@@ -199,6 +199,28 @@ function ovInviteText(p){
     work?t('Тема прогулки, без гарантии показа','Walk theme, display not guaranteed')+' · '+ovArtist(work)+' · '+ovTitle(work):'';
   return {title:'ON VIEW · '+ovWalkTitle(p),text:[context,ovCity(v.city)+' · '+ovTime(p)+(p.when?' · '+OV_TIME_ZONES[v.city]:''),t(...v.address),p.stops.map(id=>ovVenueName(ovVenue(id))).join(' → '),...p.stops.map(ovVenue).flatMap(x=>x.outdoorStop?[ovVenueName(x)+' · '+t(...x.outdoorStop)]:[]),ovDistance(p)+' · '+t('до ','up to ')+p.capacity+t(' человек',' people'),t('Подтверди участие ответом в чат.','Reply in the chat to confirm.')].filter(Boolean).join('\n'),url:link};
 }
+// Volunteering is an unsent draft, specific to one invitation object.
+// It is separate from earned marks and never goes in a URL or storage.
+/** @type {WeakMap<OnViewPlan,number>} */
+const ovVolunteer=new WeakMap();
+/** @param {OnViewPlan} p @param {number} i */
+function ovLeadLabel(p,i){
+  const v=ovVenue(p.stops[ovTaskSlots(p.stops.length)[i]]);
+  return '0'+(i+1)+' · '+ovVenueName(v);
+}
+/** @param {OnViewPlan} p */
+function ovOffer(p){
+  const t=ovText;
+  const choice=ovVolunteer.get(p)??-1;
+  const prompts=ovLens(p.lensId).prompts;
+  return `<details class="ow-offer"${choice>=0?' open':''}>
+    <summary>${t('Могу провести задание','Offer to lead an observation')}</summary>
+    <fieldset><legend>${t('По желанию. Выбор добавится только к ответу в чат.','Optional. Your offer goes only in your chat reply.')}</legend>
+    ${[-1,0,1,2].map(i=>`<label><input type="radio" name="ow-lead" value="${i}"${i===choice?' checked':''}>
+      <span>${i<0?t('Просто приду','Just joining'):esc(ovLeadLabel(p,i))+`<small>${esc(t(...prompts[i]))}</small>`}</span>
+    </label>`).join('')}</fieldset>
+  </details>`;
+}
 /** @param {ShareData} data @param {HTMLElement} root */
 async function ovSend(data,root){
   const say=$('.ow-notice',root);
@@ -309,6 +331,7 @@ function ovWalkView(el,p){
             <label>${t('Человек','Group size')}<select id="ow-size">${Array.from({length:9},(_,i)=>opt(String(i+2),String(i+2),String(p.capacity))).join('')}</select></label></div>`}
           ${p.when?`<small>${esc(ovTime(p))} · ${esc(ovCity(city))} · ${esc(OV_TIME_ZONES[city])}</small>`:''}
           ${timeIssue?`<p role="alert">${timeIssue} ${join?t('Уточните время у организатора.','Ask the host to confirm the time.'):t('Выберите другое время.','Choose another time.')}</p>`:''}
+          ${join&&!timeIssue?ovOffer(p):''}
           <div class="ow-actions">${btn('save',isSaved?t('Убрать из моих','Unsave'):join?t('Сохранить встречу','Save meeting'):t('Сохранить','Save'))}
             ${btn('share',join?t('Я иду · ответить','Count me in · reply'):t('Пригласить друзей','Invite friends'),'class="ow-primary"'+(timeIssue||!join&&confirmed>=p.capacity?' disabled':''))}${join?'':btn('postcard',t('Открытка · QR','Postcard · QR'),'aria-expanded="false" aria-controls="ow-postcard"'+(timeIssue||confirmed>=p.capacity?' disabled':''))}${p.when&&!timeIssue?btn('ical',t('В календарь · .ics','Add to calendar · .ics')):''}</div>
           <small>${join?t('Отправьте ответ организатору в чат. Место подтверждает организатор.','Share your reply in the group chat. The host confirms your spot.'):t('Согласуйте участие в чате. Отмечайте ответы здесь. Счётчик виден только вам, отправленные ссылки не обновляются.','Confirm attendance in chat. Track replies on this device. The count is private and sent links do not update.')}</small>
@@ -389,6 +412,12 @@ function ovWalkView(el,p){
     if(!(node instanceof HTMLInputElement||node instanceof HTMLSelectElement))return;
     node.onchange=()=>{
       const key=node.value;
+      if(node.name==='ow-lead'){
+        const choice=Number(key);
+        if(join&&Number.isInteger(choice)&&choice>=0&&choice<=2)ovVolunteer.set(p,choice);
+        else ovVolunteer.delete(p);
+        return;
+      }
       if(!key&&node.id!=='ow-when')return;
       if(node.id==='ow-city'){
         const template=OV_WALKS.find(r=>ovVenue(r.stops[0]).city===key);
@@ -483,7 +512,11 @@ function ovWalkView(el,p){
     if(ow==='share'){
       if(ovMeetingIssue(p)||!join&&latestCount()>=p.capacity){update('[data-ow="save"]');return;}
       const data=ovInviteText(p);
-      if(join)data.text=t('Я иду! Подтверди, пожалуйста, моё место.','I’m in! Please confirm my spot.')+'\n'+ovTime(p);
+      if(join){
+        const i=ovVolunteer.get(p);
+        data.text=[t('Я иду! Подтверди, пожалуйста, моё место.','I’m in! Please confirm my spot.'),
+          ovTime(p),i===undefined?'':t('Могу провести наблюдение ','I can lead observation ')+ovLeadLabel(p,i)].filter(Boolean).join('\n');
+      }
       return ovSend(data,el);
     }
     if(ow==='save'||ow==='delete'){
