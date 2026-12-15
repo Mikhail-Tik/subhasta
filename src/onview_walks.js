@@ -143,9 +143,15 @@ function ovDistance(p){return ovLeg(ovLegs(p).reduce(([d,t],[m,n])=>[d+m,t+n],[0
 function ovTime(p){return p.when?ovDate(p.when.slice(0,10))+' · '+p.when.slice(11):ovText('Время согласуем в чате','Time to be agreed in chat');}
 /** @param {OnViewPlan} p */
 function ovWalkingURL(p){
-  return 'https://www.google.com/maps/dir/?api=1&travelmode=walking&origin='+p.stops.map(id=>{
-    const v=ovVenue(id);return v.lat+','+v.lon;
-  }).join('|').replace(/\|([^|]+)$/,'&destination=$1').replace('|','&waypoints=').replace('|','%7C');
+  const venice=ovVenue(p.stops[0]).city==='Venice';
+  const coords=p.stops.flatMap((id,i)=>{
+    const v=ovVenue(id);
+    const crossing=venice&&[id,p.stops[i-1]].sort().join('.')==='venice-accademia.venice-palazzo-grassi';
+    return [...(crossing?['45.4316777,12.328942']:[]),v.lat+','+v.lon];
+  });
+  const middle=coords.slice(1,-1);
+  return 'https://www.google.com/maps/dir/?api=1&travelmode=walking&origin='+coords[0]+
+    '&destination='+coords[coords.length-1]+(middle.length?'&waypoints='+middle.join('%7C'):'')+(venice?'&avoid=ferries':'');
 }
 /** @param {OnViewPlan} p */
 function ovTrailKey(p){
@@ -164,7 +170,7 @@ function ovWalkMap(p){
     <div class="ow-row"><span>${esc(ovCity(first.city))}</span><span>${first.lat.toFixed(4)}° · ${first.lon.toFixed(4)}°</span></div>
     ${inset}
     ${ovTrailKey(p)}
-    <div class="ow-meet"><span>01 · ${t('Встреча у входа','Meet at the entrance')}</span>
+    <div class="ow-meet"><span>01 · ${first.outdoorStop?t('Встреча снаружи','Meet outside'):t('Встреча у входа','Meet at the entrance')}</span>
       <h3>${esc(ovVenueName(first))}</h3>${ovSource('https://www.openstreetmap.org/?mlat='+first.lat+'&mlon='+first.lon+'#map=18/'+first.lat+'/'+first.lon,t(...first.address)+' →')}</div>
   </div>`;
 }
@@ -172,7 +178,7 @@ function ovWalkMap(p){
 function ovSubject(p){
   const e=ovEventIndex.get(p.subject),w=ovWorks.get(p.subject),t=ovText;
   if(e)return `<p class="ow-subject"><a href="#onview/events/${e.id}">${esc(t(...e.title))} →</a> · ${ovPeriod(e)} · ${ovEventLabel(e)}
-    ${p.when&&!ovOnDay(e,p.when.slice(0,10))?t('На эту дату сеанс не подтверждён.','No session confirmed on this date.'):''}</p>`;
+    ${p.when&&!ovOnDay(e,p.when.slice(0,10))?t('На эту дату сеанс не подтверждён.','No session confirmed on this date.'):e.category==='exhibition'?ovOpeningCaveat():''}</p>`;
   const otherCity=w&&![ovOrigin(w),ovDestination(w)].includes(ovVenue(p.stops[0]).city);
   if(w)return `<p class="ow-subject">${otherCity?`<small>${ovTrip.invite?t('Тематическая прогулка в другом городе. Откройте копию для выбора города.','A themed walk in a different city. Open an editable copy to choose a city.'):t('У этой работы другой город. Выберите город для тематической прогулки.','Sample route in another city. Choose a city above.')}</small>`:''}<a href="#onview/${w.id}">${esc(ovArtist(w))} · ${esc(ovTitle(w))} →</a> · ${ovBadge(w)}
     <small>${t('Работа задаёт тему. Маршрут не гарантирует её присутствия в зале.','A theme for the walk. A stop does not guarantee the work is on view.')}</small></p>`;
@@ -501,7 +507,7 @@ function ovCalendarFile(p){
     'BEGIN:VEVENT','UID:'+start+'-'+p.stops.join('.')+'-'+p.subject+'@onview.subhasta',
     'DTSTAMP:'+date,'DTSTART:'+start,'SUMMARY:'+value(invite.title),
     'LOCATION:'+value([ovVenueName(first),ovText(...first.address),ovCity(first.city)].join(', ')),
-    'DESCRIPTION:'+value([ovText('Встреча у входа','Meet at the entrance'),ovTime(p),ovCity(first.city),invite.url].join('\n')),
+    'DESCRIPTION:'+value([first.outdoorStop?ovText(...first.outdoorStop):ovText('Встреча у входа','Meet at the entrance'),ovTime(p),ovCity(first.city),invite.url].join('\n')),
     'URL:'+invite.url,'END:VEVENT','END:VCALENDAR'];
   const blob=new Blob([lines.map(ovICalLine).join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'});
   const anchor=document.createElement('a');

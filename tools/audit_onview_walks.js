@@ -337,10 +337,20 @@ async function audit(){
     assert.match(await get('.ow li').last().textContent(),/2027/);
     await click('[data-ow=share]');
     assert.match(await page.evaluate(()=>window.shared.text),/2027/);
+    const mapURL=new URL(await get('.ow-note a[href*="google.com/maps"]').getAttribute('href'));
+    assert.equal(mapURL.searchParams.get('avoid'),'ferries');
+    assert.equal(mapURL.searchParams.get('waypoints').split('|').length,3);
+    assert(mapURL.searchParams.get('waypoints').startsWith('45.4316777,12.328942|'));
     await click('.ol-enter');
     await page.waitForSelector('#ol-map .ow-trail');
     await click('[data-ol-id=venice-punta-dogana]');
     assert.match(await get('#ol-place').textContent(),/2027/);
+    await click('#ol-route a');
+    await get('#ow-start').selectOption('venice-punta-dogana');
+    assert.match(await get('.ow-meet span').textContent(),/снаружи|outside/);
+    await get('#ow-when').fill('2030-01-20T13:00');
+    const [outside]=await Promise.all([page.waitForEvent('download'),click('[data-ow=ical]')]);
+    assert.match(fs.readFileSync(await outside.path(),'utf8').replaceAll('\\r\\n ',''),/набережной|waterfront/);
     assert.deepEqual(errors,[]);
     console.log('PASS · walk builder, reload, invite and RSVP, invalid hash, event and work entry, axe, '+samples+' layouts');
   }finally{await browser.close();}

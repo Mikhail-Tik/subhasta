@@ -53,6 +53,7 @@ function ovPeriod(event){
   if(event.from===event.to)return ovDate(event.from);
   return ovDate(event.from,event.from.slice(0,4)===event.to.slice(0,4))+' — '+ovDate(event.to);
 }
+const ovOpeningCaveat=()=>ovText('Указан период выставки. Проверьте часы работы и выходные у организатора.','Dates show the exhibition period. Check opening hours and closure days with the organiser.');
 /** @param {OnViewEvent} event */
 function ovEventLabel(event){
   const status=ovEventStatus(event);
@@ -281,6 +282,7 @@ function ovCalendar(el){
     panel.innerHTML=`<p class="ov-dates">${ovEventLabel(e)} · ${ovPeriod(e)}</p>
       <h2>${esc(t(...e.title))}</h2><h3>${esc(ovVenueName(v))}</h3>${ovAddress(v,e.id)}${ovExtendWalk(v.venueId,e.id)}
       ${e.description.map(par=>`<p class="ov-blurb">${esc(t(...par))}</p>`).join('')}
+      ${e.category==='exhibition'&&ovEventStatus(e)!=='ended'?`<p class="ov-history-note">${ovOpeningCaveat()}</p>`:''}
       ${e.sourceKind?`<p class="ov-history-note">${t('Сверка по разделу Exhibition History в карточке каждой работы. Отдельной страницы этой выставки в нашей подборке нет.','Verified against the Exhibition History section of each object record. This edition has no separate exhibition page.')}</p>`:''}
       ${e.workIds.length?`<details class="ov-artlist"><summary>${t('Связанные работы','Related works')} · ${e.workIds.length}</summary>${ovConnections(e)}</details>`:''}
       <div class="ov-end">${ovProgrammeSource(e,t('У организатора →','Organiser’s page →'))}${e.dateUrl?ovSource(e.dateUrl,t('Афиша с датами →','Schedule →')):''}<time datetime="${e.checked}">${ovChecked(e)}</time></div>`;

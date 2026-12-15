@@ -358,3 +358,13 @@ test('a dated walk uses only confirmed sessions in the venue calendar',()=>{
   }
   assert(ovVisitOptions('spb-mariinsky','2026-12-19').some(e=>e.id==='spb-rossini-cinderella'));
 });
+
+test('Perm series never imply daily admission or a workshop between sessions',()=>{
+  const {OV_EVENTS,ovVisitOptions}=require('./check_onview');
+  const record=OV_EVENTS.find(e=>e.id==='perm-prehistoric-ornament');
+  assert.equal(record.sessionDates.length,7);
+  for(const day of record.sessionDates)assert(ovVisitOptions('perm-antiquities',day).some(e=>e.id===record.id));
+  for(const day of ['2026-12-15','2027-01-03','2027-01-05']){
+    assert(!ovVisitOptions('perm-antiquities',day).some(e=>['perm-minerals','perm-mammoth',record.id].includes(e.id)));
+  }
+});

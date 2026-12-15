@@ -39793,6 +39793,7 @@ const OV_EVENTS=[
   },
   {
     "id": "perm-mammoth",
+    "bySchedule": true,
     "venueId": "perm-antiquities",
     "category": "tour",
     "title": [
@@ -39817,6 +39818,15 @@ const OV_EVENTS=[
   },
   {
     "id": "perm-prehistoric-ornament",
+    "sessionDates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-26",
+      "2027-01-04",
+      "2027-01-06",
+      "2027-01-08",
+      "2027-01-10"
+    ],
     "venueId": "perm-antiquities",
     "category": "workshop",
     "title": [
@@ -39841,6 +39851,7 @@ const OV_EVENTS=[
   },
   {
     "id": "perm-minerals",
+    "bySchedule": true,
     "venueId": "perm-antiquities",
     "category": "workshop",
     "title": [

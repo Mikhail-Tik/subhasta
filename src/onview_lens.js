@@ -93,7 +93,8 @@ function ovFieldNote(v,plan){
     ${e?`<div><span class="ov-caption">${ovEventLabel(e)} · ${ovPeriod(e)}</span>
       <a href="#onview/events/${e.id}">${esc(t(...e.title))} →</a>
       ${picked||visit?`<p>${picked?t('Выбрано для прогулки','Walk selection'):t('В день встречи','Meeting day')}${visit?' · '+ovDate(visit)+' · '+(ovOnDay(e,visit)?t('В программе. Уточните время.','Listed. Check the time.'):t('Сеанс не подтверждён.','Session unconfirmed.')):''}</p>`:''}
-      <p>${esc(t(...e.description[0]))}</p></div>`:''}
+      <p>${esc(t(...e.description[0]))}</p>
+      ${e.category==='exhibition'&&ovEventStatus(e)!=='ended'?`<p>${ovOpeningCaveat()}</p>`:''}</div>`:''}
     ${visit&&options.some(x=>x!==e)?`<div><span class="ov-caption">${t('Ещё в день встречи','Also on the meeting day')} · ${ovDate(visit)}</span>
       ${options.filter(x=>x!==e).map(x=>`<a href="#onview/events/${x.id}">${esc(t(...x.title))} →</a>`).join('')}</div>`:''}
     ${visit&&!options.length?`<div>${ovDate(visit)} · ${t('Подтверждённых сеансов нет.','No confirmed sessions.')} ${ovSource(v.url,t('Сверить у площадки →','Check with the venue →'))}</div>`:''}
