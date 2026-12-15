@@ -279,7 +279,7 @@ function ovFieldNote(v,plan,day){
     ${e?`<div><span class="ov-caption">${ovEventLabel(e)} · ${ovPeriod(e)}</span>
       <a href="#onview/events/${e.id}">${esc(t(...e.title))} →</a>
       ${picked||visit?`<p>${picked?(ovField.eventId?t('Выбрано в афише','Calendar selection'):t('Выбрано для прогулки','Walk selection')):t('В день посещения','Visit day')}${visit?' · '+ovDate(visit)+' · '+(ovOnDay(e,visit)?t('В программе. Уточните время.','Listed. Check the time.'):t('Сеанс не подтверждён.','Session unconfirmed.')):''}</p>`:''}
-      ${ovDoor(e,visit)}
+      ${ovProgrammeTerms(e,true)}${ovDoor(e,visit)}
       <p>${esc(t(...e.description[0]))}</p>
       ${e.category==='exhibition'&&ovEventStatus(e)!=='ended'?`<p>${ovOpeningCaveat()}</p>`:''}</div>`:''}
     ${visit&&options.some(x=>x!==e)?`<div><span class="ov-caption">${t('Ещё в день посещения','Also on the visit day')} · ${ovDate(visit)}</span>

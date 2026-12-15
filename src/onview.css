@@ -725,3 +725,9 @@
 @media(max-width:740px){.on-more li{grid-template-columns:minmax(0,1fr);gap:6px}}
 #v-onview .ov-door{display:block;padding:6px 0 6px 12px;margin:12px 0;border-left:2px solid var(--gilt);font:16px/1.5 var(--read);color:inherit;overflow-wrap:anywhere}
 #v-onview .ov-door a{display:block;width:fit-content;font:14px/1.5 var(--ui);color:inherit;text-decoration:underline;text-underline-offset:3px}
+#v-onview .ov-terms{display:block;color:inherit;font:15px/1.48 var(--ui);margin:8px 0;padding-left:10px;border-left:2px solid var(--gilt);overflow-wrap:anywhere;white-space:normal}
+#v-onview .ov-terms a{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;font:14px/1.55 var(--ui);color:inherit}
+#v-onview .ow-terms{font:16px/1.4 var(--read);margin-top:8px;min-width:0;overflow-wrap:anywhere}
+#v-onview .ow-terms summary{font:14px/1.4 var(--ui);cursor:pointer;box-sizing:border-box;min-height:44px;padding:12px 0}
+#v-onview :is(.ow-terms summary,.ov-terms a,.ow-show):focus-visible{outline:2px solid var(--gilt);outline-offset:2px}
+@media(max-width:740px){#v-onview .ow .ow-show{font-size:16px;min-height:44px}}

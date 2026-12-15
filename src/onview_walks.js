@@ -536,7 +536,7 @@ function ovProgramLines(p){
     const picked=arrivals[i]?.agreed;
     const period=times?ovDate(at)+' · '+(picked?t('Выбрано ','Selected ')+ovSlotText(e,at,picked):times.map(time=>ovSlotText(e,at,time)).join(' / ')):ovPeriod(e);
     const entry=e.entrance&&(!at||ovOnDay(e,at))?' · '+t(...e.entrance):'';
-    return ['0'+(i+1)+' · '+ovVenueName(ovVenue(id))+' · '+t(...e.title)+' · '+period+label+entry];
+    return ['0'+(i+1)+' · '+ovVenueName(ovVenue(id))+' · '+t(...e.title)+' · '+period+label+entry+(e.access?' · '+t(...e.access):'')];
   });
   if(programme.length)lines.push(...programme,t('Уточните сеансы и билеты у организаторов.','Check times and tickets with each organiser.'));
   return lines;
@@ -799,12 +799,18 @@ function ovWalkView(el,p){
     const entry=selected?`<div class="ow-selected" data-selected-event="${selected.id}">
       <a href="#onview/events/${selected.id}">${esc(t(...selected.title))} →</a>
       <small>${esc(times?ovDate(stopDay)+' · '+times.map(at=>ovSlotText(selected,stopDay,at)).join(' / '):ovPeriod(selected))} · ${ovProgrammeSource(ovWalkDocument(p,selected),t('Организатор →','Organiser →'))}</small>
-      ${ovDoor(selected,p.when?stopDay:'')}
+      ${selected.access?`<div id="ow-access-${id}">${ovProgrammeTerms(selected,true)}</div>`:''}${ovDoor(selected,p.when?stopDay:'')}
       ${sessions}${ovProvisional(selected)?ovEventLabel(selected):''}
       ${p.when&&!ovOnDay(selected,stopDay)?`<small class="ow-unconfirmed">${t('На дату посещения не подтверждено.','Not confirmed for the visit date.')}</small>`:''}
     </div>`:'';
     if(join)return entry;
-    return entry+`<select id="ow-show-${id}" class="ow-show" data-show-at="${id}" aria-label="${t('Событие','Event')} · ${esc(ovVenueName(ovVenue(id)))}">
+    const extra=menu.filter(e=>e!==selected&&e.access);
+    const terms=extra.length?`<details class="ow-terms">
+      <summary id="ow-more-${id}">${t('Условия участия','Before you choose')} · ${extra.length}</summary>
+      ${extra.map(e=>`<div>${esc(t(...e.title))}${ovProgrammeTerms(e,true)}</div>`).join('')}
+    </details>`:'';
+    const hints=[selected?.access?'ow-access-'+id:'',extra.length?'ow-more-'+id:''].filter(Boolean).join(' ');
+    return entry+terms+`<select id="ow-show-${id}" class="ow-show" data-show-at="${id}" ${hints?'aria-describedby="'+hints+'" ':''}aria-label="${t('Событие','Event')} · ${esc(ovVenueName(ovVenue(id)))}">
       <option value="">${selected?t('Убрать из программы','Remove from plan'):t('Выбрать событие','Choose an event')} · ${ovDate(stopDay)}</option>
       ${menu.map(e=>opt(e.id,t(...e.title),selected?.id||'')).join('')}</select>`;
   }
@@ -902,6 +908,22 @@ function ovWalkView(el,p){
   ovBindLayers(el);
   if(ovWalkNarrow?.matches)ovPlaceWalkMap();
   ovShowBookmark($('#ow-bookmark',el),p);
+  // Collapsing a long disclosure can move both the new terms and the
+  // focused selector behind the masthead. Show both, prioritising focus
+  // if a small screen cannot fit the full note.
+  /** @param {HTMLSelectElement} field */
+  function revealProgramme(field){
+    requestAnimationFrame(()=>{
+      if(!field.isConnected||document.activeElement!==field)return;
+      const rect=field.getBoundingClientRect();
+      const first=field.parentElement?.querySelector('.ow-selected .ov-terms')?.getBoundingClientRect().top??rect.top;
+      const top=(document.querySelector('.mast')?.getBoundingClientRect().bottom||0)+10;
+      const bottom=window.innerHeight-10;
+      if(first>=top&&rect.bottom<=bottom)return;
+      const delta=rect.bottom-first<=bottom-top?(first+rect.bottom-top-bottom)/2:rect.bottom-bottom;
+      window.scrollBy({top:delta,behavior:'instant'});
+    });
+  }
   /** @param {string} [focus] */
   function update(focus=''){
     const event=ovEventIndex.get(p.subject);
@@ -932,7 +954,11 @@ function ovWalkView(el,p){
       if(focus==='#ow-when'||focus==='#ow-size')ovRememberMatch(ovEncode(p),ovTaste);
     }
     setHash(ovWalkHash());ovWalkView(el,p);
-    if(focus)focusEl($(focus,el)||$('#ow-start',el)||$('.ow-actions button',el));
+    if(focus){
+      const target=$(focus,el)||$('#ow-start',el)||$('.ow-actions button',el);
+      focusEl(target);
+      if(target instanceof HTMLSelectElement&&target.dataset.showAt)revealProgramme(target);
+    }
     if(unset)notify(t('Изменился день прибытия. Выберите сеанс заново.','Arrival day changed. Choose a performance again.'));
     else if(detached||dropped)notify(t('Событие убрано, его площадки нет в маршруте.','Event removed because its venue is no longer a stop.'));
   }
@@ -1098,8 +1124,9 @@ function ovWalkView(el,p){
                 <summary aria-label="${t('Афиша','Listings')} · ${entries.length} · ${esc(ovVenueName(ovVenue(id)))}">${t('Афиша','Listings')} · ${entries.length}</summary>
                 ${pinned===id?`<small>${fixed?t('Для замены выберите «Без закрепления».','Select “No fixed event” to change it.'):t('Для замены снимите отметку «Оставить событие».','Uncheck “Keep this event” to change it.')}</small>`:''}
                 <div>${menu.map(e=>`<div>
-                  <button aria-pressed="${e===active}" data-choose-event="${e.id}" ${pinned===id?'disabled':''}>${esc(t(...e.title))}</button>
+                  <button aria-pressed="${e===active}" ${e.access?'aria-describedby="access-'+tag+'-'+e.id+'" ':''}data-choose-event="${e.id}" ${pinned===id?'disabled':''}>${esc(t(...e.title))}</button>
                   <small>${esc(ovPeriod(e))}${ovEventQuestionIndex.has(e.id)?t(' · Есть задание',' · Includes a question'):''} · ${ovSource(e.url,t('Организатор →','Organiser →'))}</small>
+                  ${e.access?`<span id="access-${tag}-${e.id}">${ovProgrammeTerms(e)}</span>`:''}
                 </div>`).join('')}</div>
               </details><div class="ow-picked" aria-live="polite"></div>`:`<small>${t('В афише нет событий','No listings')}</small>`}</div>`;
           }).join('')}
@@ -1150,7 +1177,7 @@ function ovWalkView(el,p){
             caption.innerHTML=selected?`<small>${t('В плане','In this plan')} · ${esc(t(...selected.title))}
               ${draft.sessionChoice?.[selected.id]?t(' · Выбрано ',' · Selected ')+draft.sessionChoice[selected.id].slice(11):
                 p.sessionChoice?.[selected.id]?t(' · Другой день, выберите сеанс заново',' · Different day, choose the performance again'):''}
-              ${ovOnDay(selected,day)?'':t(' · На эту дату не подтверждено',' · Not confirmed for this date')}</small>`:'';
+              ${ovOnDay(selected,day)?'':t(' · На эту дату не подтверждено',' · Not confirmed for this date')}</small>${ovProgrammeTerms(selected,true)}`:'';
             link.href='#onview/walk/'+ovEncode(draft);
           };
           buttons.forEach(b=>b.onclick=()=>{

@@ -386,6 +386,11 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
     unique(programmes,[e.venueId,e.from,e.title[0]].join('|'),'event');
     assert(Array.isArray(e.description)&&e.description.length===2,e.id+' two paragraphs');
     e.description.forEach(p=>bilingual(p,e.id));
+    if(e.access!==undefined){
+      bilingual(e.access,e.id+' access conditions');
+      assert(!e.sourceKind&&e.access.every(line=>line.length<=240&&!/[<>\r\n]/.test(line)),
+        e.id+' invalid access conditions');
+    }
     if(e.entrance!==undefined){
       bilingual(e.entrance,e.id+' programme entrance');
       assert(!e.bySchedule&&e.sourceKind!=='exhibitionHistory'&&e.entrance.every(line=>

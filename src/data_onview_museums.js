@@ -42788,6 +42788,18 @@ const OV_EVENTS=[
       "2026-12-17": [
         "19:30"
       ]
+    },
+    "access": [
+      "Вход на лекцию бесплатный по предварительной регистрации.",
+      "Admission to the lecture is free with advance registration."
+    ],
+    "finishes": {
+      "2026-12-17": {
+        "19:30": {
+          "at": "21:00",
+          "url": "https://garagemca.org/event/alexey-maslyaev-s-lecture-the-russian-art-system-in-the-individual-and-collective-imagination-at-the-turn-of-the-1980s-and-1990s"
+        }
+      }
     }
   },
   {
@@ -42894,7 +42906,11 @@ const OV_EVENTS=[
       "2026-12-16": [
         "19:00"
       ]
-    }
+    },
+    "access": [
+      "На лекцию нужна бесплатная предварительная регистрация. Билет на выставку не требуется. Регистрация на лекцию не даёт доступа к выставке.",
+      "Register in advance for the free lecture. No exhibition ticket is needed. Lecture registration does not include exhibition entry."
+    ]
   },
   {
     "id": "night-at-manege-2026",
@@ -42932,7 +42948,11 @@ const OV_EVENTS=[
           "url": "https://manege.spb.ru/events/noch-v-manezhe-na-vystavke-sczena-dejstviya/"
         }
       }
-    }
+    },
+    "access": [
+      "18+. Анкеты принимают до 15 декабря 2026 года, 23:00. Места ограничены. Нужны взнос 3 500 ₽, спальный мешок и коврик-пенка. Ответ придёт не раньше 16 декабря.",
+      "Ages 18+. Apply by 23:00 on 15 December 2026. Places are limited. A ₽3,500 fee, sleeping bag and foam mat are required. Replies start on 16 December at the earliest."
+    ]
   },
   {
     "venueId": "msk-pushkin-gallery",
@@ -45347,7 +45367,11 @@ const OV_EVENTS=[
         "12:00",
         "15:00"
       ]
-    }
+    },
+    "access": [
+      "Отдельный билет нужен каждому зрителю независимо от возраста.",
+      "Each visitor needs a separate ticket, regardless of age."
+    ]
   },
   {
     "id": "msk-bunin",
@@ -46078,7 +46102,11 @@ const OV_EVENTS=[
     },
     "startUrls": {
       "2026-12-31": "https://fomenki.ru/timetable/12-2026/"
-    }
+    },
+    "access": [
+      "Спектакль для зрителей старше 7 лет. Детей младше 14 лет пускают только со взрослым. Каждому нужен свой билет.",
+      "For audiences over 7. Children under 14 must be accompanied by an adult. Everyone needs an individual ticket."
+    ]
   },
   {
     "id": "msk-my-brel",
@@ -46559,7 +46587,11 @@ const OV_EVENTS=[
       "2026-12-19": [
         "14:00"
       ]
-    }
+    },
+    "access": [
+      "Центр Вознесенского предлагает зарегистрироваться на встречу книжного клуба.",
+      "The Voznesensky Center offers registration for the book club meeting."
+    ]
   },
   {
     "id": "msk-poetry-thinking",
@@ -46588,7 +46620,11 @@ const OV_EVENTS=[
       "2026-12-17": [
         "19:00"
       ]
-    }
+    },
+    "access": [
+      "Центр Вознесенского предлагает зарегистрироваться на странице лекции.",
+      "The Voznesensky Center offers registration on the lecture page."
+    ]
   },
   {
     "id": "msk-sperling",
@@ -46760,7 +46796,11 @@ const OV_EVENTS=[
     "to": "2027-01-30",
     "checked": "2026-12-15",
     "workIds": [],
-    "bySchedule": true
+    "bySchedule": true,
+    "access": [
+      "Мастерская для постоянной группы на все шесть встреч. Места ограничены. Отправьте заявку и дождитесь подтверждения организатора.",
+      "A fixed group attends all six sessions. Places are limited. Apply and wait for the organiser’s confirmation."
+    ]
   },
   {
     "id": "msk-ges2-tree",
@@ -46869,7 +46909,11 @@ const OV_EVENTS=[
     "to": "2026-12-29",
     "checked": "2026-12-15",
     "workIds": [],
-    "bySchedule": true
+    "bySchedule": true,
+    "access": [
+      "Чтобы прослушать аудиоспектакль, зарегистрируйтесь. В день посещения возьмите плеер с наушниками и брошюру на стойке информации.",
+      "Register for the audio performance. On the day, collect a player, headphones and a booklet at the information desk."
+    ]
   },
   {
     "id": "msk-ges2-masquerade",
@@ -46944,7 +46988,11 @@ const OV_EVENTS=[
     "to": "2027-04-04",
     "checked": "2026-12-15",
     "workIds": [],
-    "bySchedule": true
+    "bySchedule": true,
+    "access": [
+      "Для участия глухих и слабослышащих школьников организатор просит написать в ГЭС-2 через Telegram.",
+      "For deaf and hard-of-hearing schoolchildren, the organiser asks you to contact GES-2 via Telegram."
+    ]
   },
   {
     "id": "msk-ges2-attention",
@@ -46969,7 +47017,11 @@ const OV_EVENTS=[
     "to": "2027-04-17",
     "checked": "2026-12-15",
     "workIds": [],
-    "bySchedule": true
+    "bySchedule": true,
+    "access": [
+      "Для участников 8–16 лет обязательно владение русским жестовым языком. Организатор просил написать до 20 ноября 2026 года. Места ограничены.",
+      "For ages 8–16. Russian Sign Language is required. The organiser asked participants to apply before 20 November 2026. Places are limited."
+    ]
   },
   {
     "id": "msk-ges2-seventh",
@@ -46994,7 +47046,11 @@ const OV_EVENTS=[
     "to": "2027-01-29",
     "checked": "2026-12-15",
     "workIds": [],
-    "bySchedule": true
+    "bySchedule": true,
+    "access": [
+      "На первые восемь занятий предусмотрена открытая регистрация. Во второй части участвует закрытая группа из числа участников первой.",
+      "Open registration applies to the first eight sessions. The second part is for a closed group drawn from those participants."
+    ]
   },
   {
     "id": "msk-garage-forms",
@@ -47019,7 +47075,11 @@ const OV_EVENTS=[
     "to": "2027-01-10",
     "checked": "2026-12-15",
     "workIds": [],
-    "bySchedule": true
+    "bySchedule": true,
+    "access": [
+      "Детей младше 6 лет пускают только с сопровождающим, у которого есть билет.",
+      "Children under 6 may enter only with a ticketed companion."
+    ]
   },
   {
     "id": "msk-garage-paper",
@@ -47044,7 +47104,11 @@ const OV_EVENTS=[
     "to": "2026-12-25",
     "checked": "2026-12-15",
     "workIds": [],
-    "bySchedule": true
+    "bySchedule": true,
+    "access": [
+      "До 10 человек в группе. Для организованной группы подайте заявку в музей минимум за 7 дней до визита.",
+      "Up to 10 people per group. Organised groups must contact the museum at least 7 days in advance."
+    ]
   },
   {
     "id": "msk-garage-jam",
@@ -47104,7 +47168,11 @@ const OV_EVENTS=[
           "url": "https://garagemca.org/event/comics-jam-a-three-day-marathon-of-collaborative-comic-zine-creation"
         }
       }
-    }
+    },
+    "access": [
+      "До 10 участников с опытом создания комиксов. Нужна анкета до 7 января 2027 года включительно. Результаты отбора объявят 11 января.",
+      "Up to 10 participants with experience making comics. Submit the application form by 7 January 2027. Selection results will be announced on 11 January."
+    ]
   },
   {
     "id": "msk-garage-rowe",
@@ -47207,7 +47275,11 @@ const OV_EVENTS=[
           "url": "https://pro-peredelkino.org/events/masterskaya-ekslibrisa"
         }
       }
-    }
+    },
+    "access": [
+      "При опоздании более чем на 15 минут присоединиться к мастер-классу нельзя.",
+      "You cannot join the workshop if you arrive more than 15 minutes late."
+    ]
   },
   {
     "id": "msk-dog-heart",
@@ -47248,6 +47320,10 @@ const OV_EVENTS=[
     "entrance": [
       "Большая Садовая, 10. Пройдите через арку к подъезду № 1.",
       "At 10 Bolshaya Sadovaya Street, go through the archway to entrance 1."
+    ],
+    "access": [
+      "Театр предупреждает об ограниченном числе мест. Уточните, хватит ли билетов всей группе.",
+      "The theatre lists limited seating. Check whether there are enough tickets for your group."
     ]
   },
   {
@@ -47794,7 +47870,11 @@ const OV_EVENTS=[
           "url": "https://pro-peredelkino.org/events/klub-chteniya-poezii"
         }
       }
-    }
+    },
+    "access": [
+      "На встречу клуба нужна регистрация. Вход бесплатный, встреча на втором этаже Исторического корпуса.",
+      "Register for free admission to the club meeting on the second floor of the Historic Building."
+    ]
   },
   {
     "id": "msk-zotov-princess",
@@ -48002,7 +48082,11 @@ const OV_EVENTS=[
       "2026-12-16": [
         "19:30"
       ]
-    }
+    },
+    "access": [
+      "На странице лекции есть регистрация. Возраст 16+, продолжительность 90 минут.",
+      "Registration is listed on the lecture page. Ages 16 and up. The listed running time is 90 minutes."
+    ]
   },
   {
     "id": "msk-zotov-collage",
@@ -48031,7 +48115,11 @@ const OV_EVENTS=[
       "2026-12-22": [
         "13:20"
       ]
-    }
+    },
+    "access": [
+      "Мастер-класс для посетителей старшего возраста. В афише есть регистрация. Продолжительность 60 минут.",
+      "A workshop for older visitors. The event page offers registration and lists a running time of 60 minutes."
+    ]
   },
   {
     "id": "msk-zotov-menagerie",
@@ -48857,7 +48945,11 @@ const OV_EVENTS=[
     "startUrls": {
       "2026-12-19": "https://bdt.spb.ru/afisha/",
       "2026-12-20": "https://bdt.spb.ru/afisha/"
-    }
+    },
+    "access": [
+      "БДТ указывает возраст старше 18 лет.",
+      "BDT specifies an audience over 18."
+    ]
   },
   {
     "id": "spb-bdt-backstage",
@@ -48882,7 +48974,11 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://bdt.spb.ru/afisha/"
+    "dateUrl": "https://bdt.spb.ru/afisha/",
+    "access": [
+      "БДТ собирает группу из 16 зрителей старше 16 лет. Проверьте наличие билетов для всех.",
+      "BDT takes groups of 16 spectators aged over 16. Check ticket availability for everyone."
+    ]
   },
   {
     "id": "spb-bdt-crime",
@@ -48915,7 +49011,11 @@ const OV_EVENTS=[
     },
     "startUrls": {
       "2026-12-22": "https://bdt.spb.ru/afisha/"
-    }
+    },
+    "access": [
+      "БДТ указывает возраст старше 16 лет.",
+      "BDT specifies an audience over 16."
+    ]
   },
   {
     "id": "spb-bdt-glory",
@@ -48948,7 +49048,11 @@ const OV_EVENTS=[
     },
     "startUrls": {
       "2026-12-23": "https://bdt.spb.ru/afisha/"
-    }
+    },
+    "access": [
+      "БДТ указывает возраст старше 12 лет.",
+      "BDT specifies an audience over 12."
+    ]
   },
   {
     "id": "spb-bdt-games",
@@ -48981,7 +49085,11 @@ const OV_EVENTS=[
     },
     "startUrls": {
       "2026-12-23": "https://bdt.spb.ru/afisha/"
-    }
+    },
+    "access": [
+      "БДТ указывает возраст старше 16 лет.",
+      "BDT specifies an audience over 16."
+    ]
   },
   {
     "id": "spb-bdt-happiness",
@@ -49022,7 +49130,11 @@ const OV_EVENTS=[
       "2026-12-25": "https://bdt.spb.ru/afisha/",
       "2026-12-26": "https://bdt.spb.ru/afisha/",
       "2026-12-27": "https://bdt.spb.ru/afisha/"
-    }
+    },
+    "access": [
+      "БДТ указывает возраст старше 12 лет.",
+      "BDT specifies an audience over 12."
+    ]
   },
   {
     "id": "spb-bdt-human-voice",
@@ -49059,7 +49171,11 @@ const OV_EVENTS=[
     "startUrls": {
       "2026-12-26": "https://bdt.spb.ru/afisha/",
       "2026-12-27": "https://bdt.spb.ru/afisha/"
-    }
+    },
+    "access": [
+      "БДТ указывает возраст старше 18 лет.",
+      "BDT specifies an audience over 18."
+    ]
   },
   {
     "id": "spb-bdt-sisters",
@@ -49092,7 +49208,11 @@ const OV_EVENTS=[
     },
     "startUrls": {
       "2026-12-29": "https://bdt.spb.ru/afisha/"
-    }
+    },
+    "access": [
+      "БДТ указывает возраст старше 16 лет.",
+      "BDT specifies an audience over 16."
+    ]
   },
   {
     "id": "spb-bdt-luxembourg",
@@ -49125,7 +49245,11 @@ const OV_EVENTS=[
     },
     "startUrls": {
       "2026-12-29": "https://bdt.spb.ru/afisha/"
-    }
+    },
+    "access": [
+      "БДТ указывает возраст старше 16 лет.",
+      "BDT specifies an audience over 16."
+    ]
   },
   {
     "id": "spb-bdt-kaplan",
@@ -49158,7 +49282,11 @@ const OV_EVENTS=[
     },
     "startUrls": {
       "2026-12-30": "https://bdt.spb.ru/afisha/"
-    }
+    },
+    "access": [
+      "БДТ указывает возраст старше 18 лет.",
+      "BDT specifies an audience over 18."
+    ]
   },
   {
     "id": "spb-bdt-opera",
@@ -49191,7 +49319,11 @@ const OV_EVENTS=[
     },
     "startUrls": {
       "2026-12-31": "https://bdt.spb.ru/afisha/"
-    }
+    },
+    "access": [
+      "БДТ указывает возраст старше 12 лет.",
+      "BDT specifies an audience over 12."
+    ]
   },
   {
     "id": "spb-bdt-nothing",
@@ -49224,7 +49356,11 @@ const OV_EVENTS=[
     },
     "startUrls": {
       "2026-12-15": "https://bdt.spb.ru/afisha/"
-    }
+    },
+    "access": [
+      "БДТ указывает возраст старше 16 лет.",
+      "BDT specifies an audience over 16."
+    ]
   },
   {
     "id": "spb-bdt-zholdak",
@@ -49261,7 +49397,11 @@ const OV_EVENTS=[
     "startUrls": {
       "2026-12-19": "https://bdt.spb.ru/afisha/",
       "2026-12-20": "https://bdt.spb.ru/afisha/"
-    }
+    },
+    "access": [
+      "БДТ указывает возраст старше 18 лет.",
+      "BDT specifies an audience over 18."
+    ]
   },
   {
     "id": "spb-bdt-brain",
@@ -49294,7 +49434,11 @@ const OV_EVENTS=[
     },
     "startUrls": {
       "2026-12-22": "https://bdt.spb.ru/afisha/"
-    }
+    },
+    "access": [
+      "БДТ указывает возраст старше 18 лет.",
+      "BDT specifies an audience over 18."
+    ]
   },
   {
     "id": "spb-bdt-if-only",
@@ -49319,7 +49463,11 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://bdt.spb.ru/afisha/"
+    "dateUrl": "https://bdt.spb.ru/afisha/",
+    "access": [
+      "БДТ указывает возраст старше 16 лет.",
+      "BDT specifies an audience over 16."
+    ]
   },
   {
     "id": "spb-bdt-mozart",
@@ -49356,7 +49504,11 @@ const OV_EVENTS=[
     "startUrls": {
       "2026-12-29": "https://bdt.spb.ru/afisha/",
       "2026-12-30": "https://bdt.spb.ru/afisha/"
-    }
+    },
+    "access": [
+      "БДТ не указывает фиксированной длительности. Артисты могут остановиться в любой момент или играть до последнего зрителя. Возраст старше 16 лет.",
+      "BDT sets no fixed running time. The performers may stop at any point or continue until the last spectator leaves. For audiences over 16."
+    ]
   },
   {
     "id": "spb-dmitriev",
@@ -49423,7 +49575,11 @@ const OV_EVENTS=[
       "2026-12-16": [
         "13:00"
       ]
-    }
+    },
+    "access": [
+      "Для организованной группы до 25 человек музей отдельно указывает плату за экскурсию и входные билеты.",
+      "For organised groups of up to 25, the museum lists a tour fee plus admission tickets."
+    ]
   },
   {
     "id": "spb-palace-history",
@@ -49452,7 +49608,11 @@ const OV_EVENTS=[
       "2026-12-16": [
         "15:00"
       ]
-    }
+    },
+    "access": [
+      "Для организованной группы до 25 человек в стоимость экскурсии не входят входные билеты.",
+      "For organised groups of up to 25, admission tickets are separate from the tour fee."
+    ]
   },
   {
     "id": "spb-fontanny-house",
@@ -49481,7 +49641,11 @@ const OV_EVENTS=[
       "2026-12-16": [
         "19:00"
       ]
-    }
+    },
+    "access": [
+      "Для организованных групп от 2 до 25 человек. К стоимости экскурсии добавляются входные билеты.",
+      "Organised groups of 2 to 25. Admission tickets are charged in addition to the group tour fee."
+    ]
   },
   {
     "id": "spb-sheremetev-music",
@@ -49884,7 +50048,11 @@ const OV_EVENTS=[
       "2026-12-19": [
         "14:00"
       ]
-    }
+    },
+    "access": [
+      "Дом Радио предлагает зарегистрироваться на мастер-класс. Возраст 12+.",
+      "Dom Radio offers workshop registration. Ages 12 and up."
+    ]
   },
   {
     "id": "spb-dom-radio-restoration",
@@ -49913,7 +50081,11 @@ const OV_EVENTS=[
       "2026-12-22": [
         "19:00"
       ]
-    }
+    },
+    "access": [
+      "Дом Радио предлагает зарегистрироваться на лекцию. Возраст 12+.",
+      "Dom Radio offers lecture registration. Ages 12 and up."
+    ]
   },
   {
     "id": "spb-orkiko",
@@ -50028,6 +50200,10 @@ const OV_EVENTS=[
     "entrance": [
       "«Дом 12», вход под козырьком. Поднимитесь на лифте на третий этаж.",
       "House 12, entrance under the canopy. Take the lift to level 3."
+    ],
+    "access": [
+      "Площадка просит зарегистрироваться заранее. Вход бесплатный, места ограничены. Сеанс длится 50 минут.",
+      "The venue asks visitors to register in advance. Admission is free, places are limited and each session lasts 50 minutes."
     ]
   },
   {
@@ -50057,7 +50233,11 @@ const OV_EVENTS=[
       "2026-12-15": [
         "20:00"
       ]
-    }
+    },
+    "access": [
+      "Вход с 19:30, концерт с 20:00. Число мест ограничено, рассадка свободная. Организатор указывает 75 минут.",
+      "Doors open at 19:30 for a 20:00 concert. Seating is limited and unreserved. The organiser lists a running time of 75 minutes."
+    ]
   },
   {
     "id": "spb-island-mail",
@@ -50208,7 +50388,11 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://sevcableport.ru/afisha/"
+    "dateUrl": "https://sevcableport.ru/afisha/",
+    "access": [
+      "На ярмарку пускают бесплатно по регистрации.",
+      "Admission to the fair is free with registration."
+    ]
   },
   {
     "id": "spb-petersburg-fair",
@@ -50525,7 +50709,11 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "access": [
+      "16+. Посещение только в экскурсионной группе по предварительной записи. Билет на выставку не включает музей «Полторы комнаты».",
+      "Ages 16+. Visits are by advance booking in a guided group only. The exhibition ticket excludes the One and a Half Rooms museum."
+    ]
   },
   {
     "id": "spb-brodsky-parents",
@@ -54956,7 +55144,11 @@ const OV_EVENTS=[
           "url": "https://pro-peredelkino.org/events/lito-poeticheskij-dnevnik"
         }
       }
-    }
+    },
+    "access": [
+      "Встреча бесплатная. Дом творчества предлагает зарегистрироваться в афише.",
+      "The meeting is free. The writers’ centre offers registration in the event listing."
+    ]
   },
   {
     "id": "msk-bulgakov-dmitriev-tour",
@@ -55043,7 +55235,11 @@ const OV_EVENTS=[
       "2026-12-18": [
         "19:30"
       ]
-    }
+    },
+    "access": [
+      "Центр предлагает зарегистрироваться на презентацию. 19:30 — время сбора гостей.",
+      "The centre offers registration for the book launch. The 19:30 listing is the gathering time."
+    ]
   },
   {
     "id": "msk-letov-chumakova",
@@ -55101,7 +55297,11 @@ const OV_EVENTS=[
       "2026-12-25": [
         "20:00"
       ]
-    }
+    },
+    "access": [
+      "Рассадка свободная. Организатор просит прийти заранее, после начала выбор мест ограничен.",
+      "Seating is unreserved. Arrive early for a wider choice of seats."
+    ]
   },
   {
     "id": "msk-scriabin-schubert",
@@ -55441,7 +55641,11 @@ const OV_EVENTS=[
       "2026-12-23": [
         "19:00"
       ]
-    }
+    },
+    "access": [
+      "МХТ объявляет даты показов с тифлокомментированием отдельно. Проверьте выбранный сеанс у театра.",
+      "The theatre announces audio-described performances separately. Check your chosen date with the theatre."
+    ]
   },
   {
     "id": "msk-mhat-duel",
@@ -57828,7 +58032,11 @@ const OV_EVENTS=[
           "url": "https://ges-2.org/deaf-art-de-via"
         }
       }
-    }
+    },
+    "access": [
+      "Для записи на тур отправьте организатору в Telegram имя, фамилию, выбранные дату и время.",
+      "To register for the tour, send the organiser your full name, chosen date and time on Telegram."
+    ]
   },
   {
     "id": "msk-peredelkino-linocut",
@@ -57918,7 +58126,11 @@ const OV_EVENTS=[
           "url": "https://pro-peredelkino.org/events/masterskaya-linogravyury"
         }
       }
-    }
+    },
+    "access": [
+      "При опоздании более чем на 15 минут присоединиться к мастер-классу нельзя.",
+      "You cannot join the workshop if you arrive more than 15 minutes late."
+    ]
   },
   {
     "id": "msk-zaryadye-stikhina",
@@ -57947,7 +58159,11 @@ const OV_EVENTS=[
       "2026-12-16": [
         "16:00"
       ]
-    }
+    },
+    "access": [
+      "Слушателям нужна бесплатная регистрация. Для выхода на сцену действовал отдельный отбор по заявкам до 12 декабря 2026 года включительно.",
+      "Listeners must register free of charge. Performing on stage required a separate application by 12 December 2026 and selection by the organisers."
+    ]
   },
   {
     "id": "msk-zaryadye-rubalcaba",
@@ -61750,6 +61966,10 @@ const OV_EVENTS=[
       "2027-01-17",
       "2027-01-18",
       "2027-01-19"
+    ],
+    "access": [
+      "Театр предупреждает о громких шумовых эффектах и мерцающем свете. Мерцание может вызвать приступ при фоточувствительной эпилепсии.",
+      "The theatre warns of loud noises and flickering light. Flicker may trigger a seizure in people with photosensitive epilepsy."
     ]
   },
   {
@@ -61832,7 +62052,11 @@ const OV_EVENTS=[
     "dateUrl": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
     "startUrls": {
       "2027-01-20": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31"
-    }
+    },
+    "access": [
+      "Театр предупреждает о мерцающем свете. Он может вызвать приступ при фоточувствительной эпилепсии.",
+      "The theatre warns of flickering light, which may trigger a seizure in people with photosensitive epilepsy."
+    ]
   },
   {
     "id": "msk-nations-voznesensky",
@@ -62439,6 +62663,10 @@ const OV_EVENTS=[
     "sessionDates": [
       "2027-01-06",
       "2027-01-07"
+    ],
+    "access": [
+      "БДТ указывает возраст старше 18 лет.",
+      "BDT specifies an audience over 18."
     ]
   },
   {
@@ -62484,6 +62712,10 @@ const OV_EVENTS=[
     "sessionDates": [
       "2027-01-02",
       "2027-01-08"
+    ],
+    "access": [
+      "БДТ указывает возраст старше 12 лет.",
+      "BDT specifies an audience over 12."
     ]
   },
   {
@@ -62529,6 +62761,10 @@ const OV_EVENTS=[
     "sessionDates": [
       "2027-01-06",
       "2027-01-07"
+    ],
+    "access": [
+      "БДТ указывает возраст старше 16 лет.",
+      "BDT specifies an audience over 16."
     ]
   },
   {
@@ -62574,6 +62810,10 @@ const OV_EVENTS=[
     "sessionDates": [
       "2027-01-10",
       "2027-01-12"
+    ],
+    "access": [
+      "БДТ указывает возраст старше 16 лет.",
+      "BDT specifies an audience over 16."
     ]
   },
   {
@@ -62611,7 +62851,11 @@ const OV_EVENTS=[
     "dateUrl": "https://bdt.spb.ru/afisha/?month=1",
     "startUrls": {
       "2027-01-08": "https://bdt.spb.ru/afisha/?month=1"
-    }
+    },
+    "access": [
+      "БДТ указывает возраст старше 18 лет.",
+      "BDT specifies an audience over 18."
+    ]
   },
   {
     "id": "spb-bdt-inishmaan",
@@ -62656,6 +62900,10 @@ const OV_EVENTS=[
     "sessionDates": [
       "2027-01-16",
       "2027-01-19"
+    ],
+    "access": [
+      "БДТ указывает возраст старше 18 лет.",
+      "BDT specifies an audience over 18."
     ]
   },
   {
@@ -62712,6 +62960,10 @@ const OV_EVENTS=[
       "2027-01-24",
       "2027-01-27",
       "2027-01-28"
+    ],
+    "access": [
+      "БДТ указывает возраст старше 6 лет.",
+      "BDT specifies an audience over 6."
     ]
   },
   {
@@ -62749,7 +63001,11 @@ const OV_EVENTS=[
     "dateUrl": "https://bdt.spb.ru/afisha/?month=1",
     "startUrls": {
       "2027-01-21": "https://bdt.spb.ru/afisha/?month=1"
-    }
+    },
+    "access": [
+      "БДТ указывает возраст старше 16 лет.",
+      "BDT specifies an audience over 16."
+    ]
   },
   {
     "id": "spb-bdt-disappearance",
@@ -62786,7 +63042,11 @@ const OV_EVENTS=[
     "dateUrl": "https://bdt.spb.ru/afisha/?month=1",
     "startUrls": {
       "2027-01-05": "https://bdt.spb.ru/afisha/?month=1"
-    }
+    },
+    "access": [
+      "В спектакле есть громкие звуковые эффекты. БДТ указывает возраст старше 16 лет.",
+      "The production uses loud sound effects. BDT specifies an audience over 16."
+    ]
   },
   {
     "id": "spb-bdt-erendira",
@@ -62823,7 +63083,11 @@ const OV_EVENTS=[
     "dateUrl": "https://bdt.spb.ru/afisha/?month=1",
     "startUrls": {
       "2027-01-12": "https://bdt.spb.ru/afisha/?month=1"
-    }
+    },
+    "access": [
+      "БДТ указывает возраст старше 18 лет.",
+      "BDT specifies an audience over 18."
+    ]
   },
   {
     "id": "spb-bdt-au",
@@ -62860,7 +63124,11 @@ const OV_EVENTS=[
     "dateUrl": "https://bdt.spb.ru/afisha/?month=1",
     "startUrls": {
       "2027-01-20": "https://bdt.spb.ru/afisha/?month=1"
-    }
+    },
+    "access": [
+      "БДТ указывает возраст старше 16 лет.",
+      "BDT specifies an audience over 16."
+    ]
   },
   {
     "id": "spb-bdt-human",
@@ -62905,6 +63173,10 @@ const OV_EVENTS=[
     "sessionDates": [
       "2027-01-26",
       "2027-01-27"
+    ],
+    "access": [
+      "БДТ указывает возраст старше 16 лет.",
+      "BDT specifies an audience over 16."
     ]
   },
   {
@@ -62955,6 +63227,10 @@ const OV_EVENTS=[
       "2027-01-29",
       "2027-01-30",
       "2027-01-31"
+    ],
+    "access": [
+      "БДТ указывает 4 часа 15 минут. Действие продолжается в обоих антрактах, из зала можно выйти. Возраст старше 16 лет.",
+      "BDT lists 4 hours 15 minutes. The action continues through both intervals. You may leave the auditorium. For audiences over 16."
     ]
   },
   {
@@ -63093,7 +63369,11 @@ const OV_EVENTS=[
       ]
     },
     "from": "2026-12-19",
-    "to": "2026-12-19"
+    "to": "2026-12-19",
+    "access": [
+      "Организованные группы до 15 человек. Входные билеты оплачиваются отдельно от экскурсии.",
+      "Organised groups of up to 15. Admission tickets are separate from the tour fee."
+    ]
   },
   {
     "id": "spb-samoilov-ballet",
@@ -63278,7 +63558,11 @@ const OV_EVENTS=[
           "url": "https://theatremuseum.ru/index.php?p=event&list=2"
         }
       }
-    }
+    },
+    "access": [
+      "Организованные группы до 25 человек. Входные билеты оплачиваются отдельно от экскурсии.",
+      "Organised groups of up to 25. Admission tickets are separate from the tour fee."
+    ]
   },
   {
     "id": "spb-sheremetev-weiss",

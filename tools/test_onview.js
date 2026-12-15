@@ -1713,3 +1713,30 @@ test('session calendars cannot silently replace complete programme documents',()
 });
 require('./test_onview_reverse');
 require('./test_onview_petersburg_people');
+
+test('participation and sensory notices use the organiser and do not create sessions',()=>{
+  const {OV_EVENTS,ovVisitOptions}=require('./check_onview');
+  const txt=require('node:fs').readFileSync(require('node:path').join(__dirname,'../audit/on-view/evidence/programme-conditions.csv'),'utf8').trimEnd();
+  const [head,...rows]=txt.split(/\r?\n/);
+  const fields=head.split(',');
+  assert.equal(rows.length,69);
+  let undated=0;
+  for(const line of rows){
+    const cells=Array.from((line+',').matchAll(/("(?:[^"]|"")*"|[^",]*),/g),
+      m=>m[1].startsWith('"')?m[1].slice(1,-1).replaceAll('""','"'):m[1]);
+    assert.equal(cells.length,fields.length);
+    const r=Object.fromEntries(fields.map((key,i)=>[key,cells[i]]));
+    const e=OV_EVENTS.find(x=>x.id===r.id);
+    assert.equal(e.url,r.url);
+    assert.equal(e.venueId,r.venueId);
+    assert.equal(e.checked,r.checked);
+    assert.deepEqual([...e.access],[r.instructionRu,r.instructionEn]);
+    assert.match(r.sha256,/^[a-f0-9]{64}$/);
+    assert(r.quote1);
+    if(e.bySchedule){
+      assert(!ovVisitOptions(e.venueId,e.from).some(x=>x.id===e.id));
+      undated++;
+    }else assert(ovVisitOptions(e.venueId,r.firstChoice).some(x=>x.id===e.id));
+  }
+  assert.equal(undated,7);
+});

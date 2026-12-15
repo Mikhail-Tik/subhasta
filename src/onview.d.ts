@@ -118,6 +118,8 @@ interface OnViewVenue {
 interface OnViewEvent {
   /** Arrival instructions for this programme only. No change to the venue pin. */
   entrance?:OnViewText
+  /** Programme-wide booking, participation or sensory conditions published at url. */
+  access?:OnViewText
   calendar?:OnViewCalendar
   sourceKind?:'exhibitionHistory'
   id:string
