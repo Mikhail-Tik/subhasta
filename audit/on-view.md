@@ -1,8 +1,59 @@
-# ON VIEW · Где увидеть искусство после аукциона
+# ON VIEW · Российские собрания и афиша городов
+
+[Карта России](https://mikhail-tik.github.io/subhasta/#onview/russia) · [Москва](https://mikhail-tik.github.io/subhasta/#onview/events/moscow) · [Санкт-Петербург](https://mikhail-tik.github.io/subhasta/#onview/events/saint-petersburg) · [Все 64 снимка](on-view/cities/README.md) · [Реестр собраний](on-view/collections.md)
+
+Срез на 15.12.2026. Для сайта действует обычный пароль Subhasta.
+
+| Каталог | Всего | Показ идёт | Постоянная экспозиция | Предстоит | Завершён | Подтверждённый показ не найден |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Аукционные лоты | 85 | 0 | 3 | 0 | 25 | 57 |
+| Российские собрания | 152 | 28 | 47 | 1 | 25 | 51 |
+| Всего | 237 | 28 | 50 | 1 | 50 | 108 |
+
+У произведения одна основная карточка. К ней могут вести разные события. В частности, [«Розовая мастерская» Матисса](https://mikhail-tik.github.io/subhasta/#onview/ru-matisse-pink-studio) есть и в перечне московских залов, и в истории парижских выставок. В фильтре «Можно увидеть сейчас» учитываются только местные показы. Пока в зале 16 ГМИИ проходит временная выставка, доступность «Красных виноградников» требует дополнительного подтверждения. В результате фильтр даёт **77 работ по миру**, из них **47 в Москве** и **27 в Петербурге**. Перед визитом уточняйте расписание и доступность зала.
+
+![Выставки и работы в Москве](on-view/on-now-ru.jpg)
+
+## Как показать раздел
+
+1. Откройте [Москву](https://mikhail-tik.github.io/subhasta/#onview/russia/moscow) и выберите «Можно увидеть сейчас». Откройте «Арену в Арле». Ван Гог связан с петербургским собранием и московской выставкой. Дуга обозначает связь документов. Путь перевозки неизвестен.
+2. Перейдите из карточки к [выставке о Гюставе Файе](https://mikhail-tik.github.io/subhasta/#onview/events/pushkin-fayet). Раскройте список связанных произведений. Через номер на схеме можно выбрать здание. Светлая и тёмная темы используют одни и те же данные.
+3. В [афише Петербурга](https://mikhail-tik.github.io/subhasta/#onview/events/saint-petersburg) выберите Русский музей или категорию «Лекции и симпозиумы». Серия «Дни Эрмитажа» находится в культурных датах. Метка «Прогулка по городу · скоро» пока неактивна.
+4. В [карточке Гогена](https://mikhail-tik.github.io/subhasta/#onview/ru-gauguin-nave-nave-moe) сопоставьте лот 23 парижских торгов 18.02.1895, запись ГМНЗИ и показ у ГМИИ в 2022 году. Сумму 340 франков даёт музейная хроника. Комиссия неизвестна. У [Рембрандта](https://mikhail-tik.github.io/subhasta/#onview/ru-rembrandt-sacrifice-isaac) продажу в Амстердаме в 1760 году подтверждает научный каталог The Met. Цена не указана. Оба случая хранятся как исторический провенанс, отдельно от результатов Hammer.
+5. Зайдите в [The School](https://mikhail-tik.github.io/subhasta/#school/onview-russia). Сравните холст Серова из Третьяковской галереи и рисунок к той же композиции, лот 54 Sotheby’s. Три вопроса помогают отличить этюд, авторское повторение и выставочный экземпляр. Ответы сохраняются при смене языка.
+
+[Карточка Гогена](on-view/gauguin-ru.jpg) · [Разбор Серова](on-view/serov-ru.jpg) · [Мобильная афиша Москвы](on-view/cities/events-moscow-ru-dark-390.jpg)
+
+## Афиша
+
+| Город | Событий | Идут | Предстоят | Архив |
+| --- | ---: | ---: | ---: | ---: |
+| Москва | 23 | 13 | 3 | 7 |
+| Санкт-Петербург | 11 | 6 | 2 | 3 |
+| Остальные семь городов | 19 | 6 | 2 | 11 |
+| Всего | 53 | 25 | 7 | 21 |
+
+Среди 53 событий есть 44 выставки, три события в категории торгов и ярмарок, три культурные даты, две лекции и одна премьера. Афиша составлена редакционно. По дням автоматически меняется статус, а новые события и изменения в программах требуют сверки. У каждого события есть два абзаца на каждом языке, источник и ключ здания. Через него получаем широту, долготу и адрес. Список связанных произведений может быть пустым.
+
+![Культурная афиша Санкт-Петербурга](on-view/cities/events-saint-petersburg-ru-dark-1440.jpg)
+
+## Два этапа проверки
+
+- **Данные.** Проверены сведения об объектах, размеры, валидность дат, источники, дубли, здания и соответствие временных показов событиям. В [журнале собраний и программ](on-view/evidence/museum-http.csv) 276 уникальных адресов без фрагментов PDF. У всех получен ответ HTTP 200. Ответ сервера проверяет доступность, идентификация основана на самих каталогах. [Реестр 152 произведений](on-view/collections.md) содержит инвентарные номера там, где они опубликованы.
+- **Источники аукционов.** [Журнал запросов](on-view/evidence/lot-http.csv) охватывает 254 адреса исходного каталога. У 15 перенаправлений сохранилось содержание. Исправлена ссылка на «Мэрилин» Уорхола, прежде открывавшая календарь Christie’s. У Орсе при автоматических обращениях встречается HTTP 429, подстраховка для картины Пикассо — [досье музея, с. 60](https://www.musee-orsay.fr/sites/default/files/exposition/booklet/2021-07/DP_picasso_bleu_et_rose.pdf#page=60). [Отдельно сверены суммы 85 продаж](on-view/evidence/sale-results.csv). Сведения о комиссии не пересматривались для каждой исторической сделки.
+- **Интерфейс.** После первого прохода увеличена схема для телефона, усилен контраст на светлых участках рельефа, разнесены метки с выносными линиями и добавлен выбор здания по номеру. В [повторном прогоне](on-view/cities/README.md) 64 комбинации двух городов, слоёв, языков и тем на четырёх разрешениях. Проверены переходы между выставкой и произведением, состояния фильтров и оба практикума. На четырёх дополнительных ширинах 320, 390, 768 и 1280 проверены все 237 карточек, декодирование превью и размеры рам. Серьёзных замечаний axe, ошибок страницы и консоли в проверенных сценариях нет.
+- **Скорость.** При неподвижной камере глобус повторно использует отрисованный рельеф. В локальном Chromium на ширине 1440 пикселей медиана синхронного времени семи переключений события в одном городе снизилась с 40 до 3 мс. Измерение включает обработчик и перерасчёт вёрстки при отключённой анимации. Сеть и вывод кадра в это время не входят. Бандл увеличился на 381 787 байт, около 2,9%. Снимки аудита не входят в сайт.
+- **Сборка.** Проверены типы ON VIEW, 13 тестов схемы, линтер данных (0 ошибок, 49 предупреждений) и глобальные имена. Сборка из чистого набора входных файлов совпала побайтно. В локальной зашифрованной копии проверены прямой вход, загрузка всех 13 изображений, две страницы практикума и восстановление московской афиши при перезагрузке.
+- **Общие тесты.** При прогоне `node test.js` на текущей дате проверка Ask не находит предстоящую декабрьскую ярмарку. Последняя заканчивается 6 декабря. На исходном `3892ea7` и на новой сборке отдельная проверка даёт одинаковый ответ. Один длинный прогон пересёк полночь по местному времени, проверка даты при отдельном повторе прошла на обеих версиях. Повторный прогон общего набора с редакционной датой 02.11.2026 прошёл полностью. Ожидания тестов Ask и The Season не менялись.
+
+Основа изменений — `3892ea7`. [Календарь и адреса](on-view/cities/README.md) · [Схема и источники](../src/data_onview_museums.js) · [Проверки](../tools/check_onview.js)
+
+## Аукционный каталог · 85 произведений
+
 
 [Открыть глобус и витрину](https://mikhail-tik.github.io/subhasta/#onview) · [Hammer](https://mikhail-tik.github.io/subhasta/#hammer) · [Практикум The School](https://mikhail-tik.github.io/subhasta/#school/onview)
 
-Проверено 15.12.2026. В каталоге **85 работ** из пяти аукционных домов. С Hammer связаны 75 лотов. Отдельно сохранены первые десять проданных картин торгов Christie’s № 23171 в Нью-Йорке. В 28 случаях удалось документировать показ после продажи.
+Проверено 15.12.2026. В аукционной выборке **85 работ** из пяти аукционных домов. С Hammer связаны 75 лотов. Отдельно сохранены первые десять проданных картин торгов Christie’s № 23171 в Нью-Йорке. В 28 случаях удалось документировать показ после продажи.
 
 | Статус | Hammer | Пилот | Всего |
 | --- | ---: | ---: | ---: |
@@ -14,18 +65,18 @@
 
 [На телефоне](on-view/phone-ru.jpg) · [Хокни](on-view/hockney-ru.jpg) · [Моне](on-view/monet-ru.jpg) · [В музеях сейчас](on-view/museum-en.jpg) · [Пилот в режиме каталога](on-view/pilot-en.jpg)
 
-## Как показать раздел
+### Как показать аукционную выборку
 
 1. Вращайте глобус мышью, пальцем или стрелками после фокусировки. Кнопки «+» и «−» меняют масштаб. Клавиша Home возвращает выбранный вид. Нажмите на город или его название, чтобы отфильтровать витрину. Нажмите повторно, чтобы снять фильтр.
 2. Выберите Париж и откройте [Хокни](https://mikhail-tik.github.io/subhasta/#onview/hockney-pool). На шкале нажмите дату продажи, затем пустой интервал и дату выставки. Документы подтверждают результат торгов 15.11.2018 и показ 09.04–01.09.2025. Место хранения между ними не установлено.
 3. Сбросьте фильтры и нажмите «Можно увидеть сейчас». MALBA, Museum Barberini и Национальный музей западного искусства в Токио отмечали эти работы как выставленные на дату проверки. Перед визитом уточните доступность зала на странице музея.
 4. Откройте «Каталог» и выберите «Пилот Christie’s 2024». Последовательность 27A–36A сохранена полностью. У [27A](https://mikhail-tik.github.io/subhasta/#onview/jaeger-two-windows) на глобусе только точка продажи. Венская выставка состоялась до торгов.
 
-## Что означает дуга
+### Что означает дуга в аукционной выборке
 
 Две точки соответствуют продаже и показу. Пунктирный разрыв означает пробел в сведениях о хранении. Линия условна. Документы не устанавливают путь перевозки, промежуточных владельцев или непрерывность экспонирования. Для двух событий в одном городе используется одна географическая точка. Счётчик показывает число уникальных работ с учётом фильтров, кроме фильтра города.
 
-География включает 16 городов. В частности, Fondation Beyeler отмечена в Риене, кантон Базель-Штадт. Выставка *Van Gogh and the Avant-Garde* в Амстердаме завершилась до продажи *Les canots amarrés* в Гонконге. Связь с Амстердамом в этом случае была бы ошибкой.
+Аукционная выборка охватывает 16 городов. В частности, Fondation Beyeler отмечена в Риене, кантон Базель-Штадт. Выставка *Van Gogh and the Avant-Garde* в Амстердаме завершилась до продажи *Les canots amarrés* в Гонконге. Связь с Амстердамом в этом случае была бы ошибкой.
 
 Автора, полное название, год, технику и опубликованные размеры сверяли с каталогом. Варианты названий, разные датировки, тиражи и округления разобраны в карточках. Для скульптур использованы высота и ширина фронтального вида. Глубина указана в подписи. Контроль по сходному объекту или по выставке до торгов не подтверждает показ после продажи.
 
@@ -52,11 +103,11 @@
 | [Поль Сезанн — *L’Estaque aux toits rouges*, 1883–85](https://mikhail-tik.github.io/subhasta/#onview/cezanne-estaque) | Christie’s, Нью-Йорк, 11.11.2021<br>[Лот 10C · USD 55 320 000](https://www.christies.com/en/lot/lot-6341126) | [The EY Exhibition: Cezanne](https://www.tate.org.uk/documents/1802/TM_EXH_0082_Cezanne_LargePrintGuide_V4_web_Katarzyna_Rakowska.pdf#page=73)<br>Tate Modern · Лондон<br>05.10.2022 – 12.03.2023 · [источник](https://www.tate.org.uk/whats-on/tate-modern/ey-exhibition-cezanne) |
 | [Эдвард Мунк — *The Scream*, 1895](https://mikhail-tik.github.io/subhasta/#onview/munch-scream) | Sotheby’s, Нью-Йорк, 02.05.2012<br>[Лот 20 · USD 119 922 500](https://www.sothebys.com/en/articles/girls-on-the-bridge-munchs-moody-resonant-masterwork) · [сверка](https://www.sothebys.com/en/auctions/ecatalogue/2012/impressionist-modern-art-evening-sale-n08850/lot.20.html) | [Munch and Expressionism](https://www.neuegalerie.org/exhibitions/munch-and-expressionism)<br>Neue Galerie New York · Нью-Йорк<br>18.02.2016 – 13.06.2016 |
 | [Жан-Мишель Баския — *Untitled*, 1982](https://mikhail-tik.github.io/subhasta/#onview/basquiat-untitled) | Sotheby’s, Нью-Йорк, 18.05.2017<br>[Лот 24 · USD 110 487 500](https://www.sothebys.com/en/slideshows/top-10-auction-results-of-2017) · [сверка](https://www.sothebys.com/en/auctions/ecatalogue/2017/contemporary-art-evening-auction-n09761/lot.24.html) | [Basquiat—Untitled](https://www.seattleartmuseum.org/whats-on/exhibitions/basquiat-untitled)<br>Seattle Art Museum · Сиэтл<br>21.03.2018 – 13.08.2018 |
-| [Энди Уорхол — *Shot Sage Blue Marilyn*, 1964](https://mikhail-tik.github.io/subhasta/#onview/warhol-marilyn) | Christie’s, Нью-Йорк, 09.05.2022<br>[Лот 36A · USD 195 040 000](https://www.christies.com/en/lot/lot-6369449) | [Pop Forever, Tom Wesselmann &…](https://www.fondationlouisvuitton.fr/en/events/pop-forever-tom-wesselmann-and)<br>Fondation Louis Vuitton · Париж<br>17.10.2024 – 24.02.2025 · [источник](https://presse.fondationlouisvuitton.fr/download/?n=flv-dp-pop-forever-bd&picid=28106#page=51) |
+| [Энди Уорхол — *Shot Sage Blue Marilyn*, 1964](https://mikhail-tik.github.io/subhasta/#onview/warhol-marilyn) | Christie’s, Нью-Йорк, 09.05.2022<br>[Лот 36A · USD 195 040 000](https://www.christies.com/lot/lot-6369449) | [Pop Forever, Tom Wesselmann &…](https://www.fondationlouisvuitton.fr/en/events/pop-forever-tom-wesselmann-and)<br>Fondation Louis Vuitton · Париж<br>17.10.2024 – 24.02.2025 · [источник](https://presse.fondationlouisvuitton.fr/download/?n=flv-dp-pop-forever-bd&picid=28106#page=51) |
 | [Герхард Рихтер — *Abstraktes Bild (649-2)*, 1987](https://mikhail-tik.github.io/subhasta/#onview/richter-649-2) | Sotheby’s, Гонконг, 06.10.2020<br>[Лот 1118 · HKD 214 631 000](https://www.sothebys.com/en/buy/auction/2020/contemporary-art-evening-sale/gerhard-richter-ge-ha-deli-xi-te-abstraktes-bild) · [сверка](https://www.sothebys.com/en/search?query=Gerhard+Richter+649-2&pfilters.dateRange=past) | [From Impressionism to Richter](https://www.polamuseum.or.jp/en/exhibition/20240601c01/)<br>Pola Museum of Art · Хаконе<br>01.06.2024 – 01.12.2024 · [источник](https://www.polamuseum.or.jp/en/wp-content/uploads/2024/05/20240531115653.pdf) |
 | [Фрэнсис Бэкон — *Triptych Inspired by the Oresteia of Aeschylus*, 1981](https://mikhail-tik.github.io/subhasta/#onview/bacon-oresteia) | Sotheby’s, Нью-Йорк, 29.06.2020<br>[Лот 105 · USD 84 550 000](https://www.sothebys.com/en/buy/auction/2020/contemporary-art-evening-auction/francis-bacon-triptych-inspired-by-the-oresteia-of) · [сверка](https://www.sothebys.com/en/search?query=Triptych+Inspired+by+the+Oresteia+of+Aeschylus&pfilters.dateRange=past) | [Francis Bacon: Man and Beast](https://www.royalacademy.org.uk/exhibition/francis-bacon)<br>Royal Academy of Arts · Лондон<br>29.01.2022 – 17.04.2022 · [источник](https://www.royalacademy.org.uk/file/1649) |
 | [Пабло Пикассо — *Nude, Green Leaves and Bust*, 1932](https://mikhail-tik.github.io/subhasta/#onview/picasso-green-leaves) | Christie’s, Нью-Йорк, 04.05.2010<br>[Лот 6 · USD 106 482 500](https://www.christies.com/en/lot/lot-5313319) | [Picasso 1932 – Love, Fame, Tragedy](https://www.tate.org.uk/whats-on/tate-modern/ey-exhibition-picasso-1932-love-fame-tragedy)<br>Tate Modern · Лондон<br>08.03.2018 – 09.09.2018 · [источник](https://www.tate.org.uk/whats-on/tate-modern/ey-exhibition-picasso-1932-love-fame-tragedy/exhibition-guide) |
-| [Пабло Пикассо — *Fillette à la corbeille fleurie*, 1905](https://mikhail-tik.github.io/subhasta/#onview/picasso-fillette) | Christie’s, Нью-Йорк, 08.05.2018<br>[Лот 15 · USD 115 000 000](https://www.christies.com/en/lot/lot-6134213) | [Picasso. Bleu et rose](https://www.musee-orsay.fr/fr/expositions/picasso-bleu-et-rose-196091)<br>Musée d’Orsay · Париж<br>18.09.2018 – 06.01.2019 · [источник](https://www.musee-orsay.fr/sites/default/files/exposition/booklet/2021-07/DP_picasso_bleu_et_rose.pdf) |
+| [Пабло Пикассо — *Fillette à la corbeille fleurie*, 1905](https://mikhail-tik.github.io/subhasta/#onview/picasso-fillette) | Christie’s, Нью-Йорк, 08.05.2018<br>[Лот 15 · USD 115 000 000](https://www.christies.com/en/lot/lot-6134213) | [Picasso. Bleu et rose](https://www.musee-orsay.fr/fr/expositions/picasso-bleu-et-rose-196091)<br>Musée d’Orsay · Париж<br>18.09.2018 – 06.01.2019 · [источник](https://www.musee-orsay.fr/sites/default/files/exposition/booklet/2021-07/DP_picasso_bleu_et_rose.pdf#page=60) |
 | [Жан-Мишель Баския — *The Guilt of Gold Teeth*, 1982](https://mikhail-tik.github.io/subhasta/#onview/basquiat-gold-teeth) | Christie’s, Нью-Йорк, 09.11.2021<br>[Лот 19A · USD 40 000 000](https://www.christies.com/en/lot/lot-6343225) · [сверка](https://www.christies.com/en/stories/21st-century-20th-century-evening-sale-results-november-2021-0c9bdd6b2a514ebabafe790820d713e0) | [Basquiat. The Modena Paintings](https://www.fondationbeyeler.ch/en/exhibitions/jean-michel-basquiat)<br>Fondation Beyeler · Риен<br>11.06.2023 – 27.08.2023 · [источник](https://archive-2026.fondationbeyeler.ch/fileadmin/user_upload/web_EN_Saalheft_Basquiat.pdf) |
 | [Керри Джеймс Маршалл — *Past Times*, 1997](https://mikhail-tik.github.io/subhasta/#onview/marshall-past-times) | Sotheby’s, Нью-Йорк, 16.05.2018<br>[Лот 5A · USD 21 114 500](https://www.sothebys.com/en/articles/monumental-kerry-james-marshall-painting-quadruples-record-plus-5-more-to-come) · [сверка](https://www.sothebys.com/en/auctions/ecatalogue/2018/contemporary-art-evening-auction-n09858/lot.5A.html) | [Kerry James Marshall: The Histories](https://www.royalacademy.org.uk/exhibition/kerry-james-marshall)<br>Royal Academy of Arts · Лондон<br>20.09.2025 – 18.01.2026 · [источник](https://www.royalacademy.org.uk/file/2229#page=30) |
 | [Марк Ротко — *No. 7*, 1951](https://mikhail-tik.github.io/subhasta/#onview/rothko-no-7) | Sotheby’s, Нью-Йорк, 15.11.2021<br>[Лот 10 · USD 82 468 500](https://www.sothebys.com/en/buy/auction/2021/the-macklowe-collection/no-7) · [сверка](https://www.sothebys.com/en/search?query=rothko+No.+7&pfilters.dateRange=past) | [Mark Rothko](https://www.fondationlouisvuitton.fr/en/events/mark-rothko)<br>Fondation Louis Vuitton · Париж<br>18.10.2023 – 02.04.2024 · [источник](https://presse.fondationlouisvuitton.fr/download/?n=dp-rothko-flv-en-pdf&picid=23489#page=32) |
@@ -186,21 +237,14 @@
 | [Piles de romans parisiens et roses dans une verre (Romans parisiens)](../docs/img/onview/vangogh-romans-parisiens.jpg) | [Vincent van Gogh, 1887 · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Stillleben_mit_franz%C3%B6sischen_Romanen_und_Glas_mit_Rose.jpeg) | [Public Domain](https://creativecommons.org/publicdomain/mark/1.0/) · [Сверка работы](https://digital.kunsthaus.ch/viewer/!fulltext/47612/17/) |
 | [Les canots amarrés](../docs/img/onview/van-gogh-canots.jpg) | [Vincent van Gogh, 1887 · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Flu%C3%9Flandschaft_mit_Ruderbooten_am_Ufer.jpeg) | [Public Domain](https://creativecommons.org/publicdomain/mark/1.0/) · [Сверка работы](https://www.vangoghmuseum.nl/assets/587b0428-8e63-49e1-956a-ad51498021d7/Gallery-Texts-Exhibition-Van-Gogh-along-the-Seine_Van-Gogh-Museum?c=5a4ec735b95145ed34ff578bd6853c148c0c7af9216598121500d592014dd954#page=20) |
 
-## Сборка и проверка · 15.12.2026
-
-База — `ff04d4c`. Отдельный модуль [onview_globe.js](../src/onview_globe.js) использует проекцию, геодезические дуги и контуры существующего глобуса Subhasta с локальным рельефом [Natural Earth](https://www.naturalearthdata.com/). У ON VIEW собственная камера. [Каталог](../src/data_onview.js) валидируется при сборке. Файлы активных интеграций, включая REFRESH.md, оставлены без изменений.
-
-- Восемь тестов схемы, строгая проверка типов, линтер данных и проверка глобальных имён. Линтер выдал 49 предупреждений и 0 ошибок.
-- В Chromium проверены 85 карточек при ширинах 320, 390, 768 и 1280 пикселей, все 75 привязок к Hammer, мобильная навигация, вращение и масштаб, выбор городов, фильтры, поиск, переключение вида и языка, мини-глобус, шкала, оба оформления и практикум. В этих сценариях нет ошибок страницы и консоли. Проверка axe охватывает шапку, витрину, карточку Хокни и практикум в обеих темах.
-- Сборка из отдельной копии файлов Git совпала побайтно. В локальной копии с защитой Pages проверены вход по прямой ссылке, русская локализация, фильтр города, практикум и все 13 файлов изображений.
-- Внешние ограничения и сбои общесайтовых тестов предыдущей версии описаны в [отчёте базовой интеграции](https://github.com/Mikhail-Tik/subhasta/blob/ff04d4c/audit/on-view.md). Здесь проверяется область ON VIEW.
+## Воспроизведение проверок ON VIEW
 
 ```sh
 python3 build.py
 npm run test:onview
-npm exec --yes --package=typescript@5.9.3 -- tsc --allowJs --checkJs --noEmit --strict --target es2022 src/onview.d.ts src/data_onview.js src/onview.js src/onview_globe.js
+npm exec --yes --package=typescript@5.9.3 -- tsc --allowJs --checkJs --noEmit --strict --target es2022 src/onview.d.ts src/data_onview.js src/data_onview_museums.js src/onview.js src/onview_globe.js src/onview_calendar.js
 npm run lint
 npm run globals
 CHROME=/usr/bin/chromium npm run audit:onview
-CHROME=/usr/bin/chromium npm run audit:onview -- --shots
+CHROME=/usr/bin/chromium npm run audit:onview:cities -- --shots
 ```

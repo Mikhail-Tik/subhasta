@@ -8,6 +8,7 @@
     "test": "npm run test:onview && node test.js",
     "test:onview": "node tools/test_onview.js",
     "audit:onview": "node tools/audit_onview.js",
+    "audit:onview:cities": "node tools/audit_onview_cities.js",
     "lint": "node tools/lint_data.js --quiet",
     "globals": "python3 tools/globals.py --no-tables",
     "audit": "node tools/audit_runtime.js",

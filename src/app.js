@@ -242,10 +242,10 @@ function go(v,workId){if(window.__REEL&&window.__REEL.isOpen())window.__REEL.clo
   const sp=SPREADS[v]?v:SPREAD_OF[v];if(sp){const M=SPREADS[sp];M.forEach(m=>{if(!rendered[m])renderView(m);else ensureAdvice(m);});spreadNav(sp);current=v===sp?M[0]:v;show(sp);setHash(v,true);
     if(v!==sp){const el=$('#v-'+v);if(el)requestAnimationFrame(()=>{const top=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top'))||64;window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-top-8});});}return;}
   if(v==='onview'){
-    ovState.work=ovWorks.get(workId);
+    ovOpen(workId);
     delete rendered.onview;
   }
-  current=v;const again=!!rendered[v];if(!again)renderView(v);else ensureAdvice(v);show(v);setHash(v==='onview'&&ovState.work?'onview/'+ovState.work.id:v,true);
+  current=v;const again=!!rendered[v];if(!again)renderView(v);else ensureAdvice(v);show(v);setHash(v==='onview'?ovHash():v,true);
   /* the Lab's round trip reads Follow the money's shipping and imported box: coming back redraws it on today's settings */
   if(again&&v==='lab'&&typeof labRedraw==='function')labRedraw();}
 /* the address: a view or a dossier the reader opens adds a history entry (push), so the browser's Back returns to where they were; a drawer,
@@ -274,7 +274,7 @@ function route(){const h=(location.hash||'').replace('#','');if(window.__REEL&&w
     if(booted&&!history.state&&prevAddr&&prevAddr!=='#'&&!/^#reel/.test(prevAddr)&&!(window.__REEL&&window.__REEL.isOpen())){try{history.replaceState({reel:1,from:prevAddr},'',location.hash);}catch(e){}}
     const floor=!$('.view.on');if(floor&&!rendered.world)renderView('world');if(window.__REEL)window.__REEL.open(n?Math.min(Math.max(+n,1),REEL.length)-1:0);if(floor){show('world');pageHash='#world';}return;}   /* the Reel opens first, so the first-visit guide waits until it closes */ /* #reel-N is clamped to 1…REEL.length, so #reel-0 opens the first card and an overshoot the last */if(VIEWS.includes(h)){go(h);return;}
 if(h.startsWith('onview/')){go('onview',h.slice(7));return;}
-if(h==='school/onview'){go('school');setHash(h);scOpenOnView();return;}
+if(h==='school/onview'||h==='school/onview-russia'){go('school');setHash(h);scOpenOnView(h==='school/onview-russia');return;}
 const lm=h.match(/^library-([a-z0-9]+)$/);if(lm){if(MOVEMENTS.find(x=>x.id===lm[1]))libs.mv=lm[1];if(rendered.library)renderLibrary();go('library');setHash(h);return;}   /* #library-<movement> opens the Library on that movement */
 if(/^lab-[a-z]+(?:-[a-z]+)?$/.test(h)){go('lab');setHash(h);const t=document.getElementById(h);if(t)setTimeout(()=>{scrollToEl(t);const hd=t.matches('h2,h3,h4')?t:$('h2,h3,h4',t);if(hd){if(!hd.hasAttribute('tabindex'))hd.tabIndex=-1;focusEl(hd);}},60);return;} /* #lab-<instrument> opens the Lab at that instrument, #lab-limits-<area> at that part of the limits; the address is kept */
   const m=h.match(/^(house|lot|artist|collector|story|person|under|station|symptom|hub|segment|inst|movement)-(.+)$/);if(m){const [,k,id]=m;if(k==='movement'&&MOVEMENTS.find(x=>x.id===id)){if(!rendered.movements)renderView('movements');return openMovement(id);}if(k==='inst'&&INST(id)){go('atlas');openInstitution(id);return;}if(k==='symptom'&&SYMPTOMS.find(x=>x.id===id)){go('pulse');openSymptom(id);return;}if(k==='hub'&&HUB(id)){go('atlas');openHub(id);return;}if(k==='segment'&&SEG(id)){go('atlas');openSegment(id);return;}if(k==='under'&&ATL(id)){go('undertow');openAtlas(id);return;}if(k==='station'&&UST(id)){go('undertow');selectStation(id,true);setHash('station-'+id);const rg=$('#ring');if(rg)setTimeout(()=>scrollToEl(rg),60);return;}if(k==='person'&&PEOPLE.find(p=>p.id===id))return openPerson(id);if(k==='house'&&byId(id))return openOrg(id);if(k==='lot'&&lotById(id))return openLot(lotById(id));if(k==='artist'&&artistBySlug(id))return openArtist(artistBySlug(id));if(k==='collector'&&COLLECTORS.find(c=>c.id===id))return openCollector(id);if(k==='story'&&STORIES.find(s=>s.id===id))return openStory(id);}go('world');}   /* an unknown address lands on the World */

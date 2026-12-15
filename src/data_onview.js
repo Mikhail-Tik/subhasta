@@ -578,7 +578,7 @@ const ON_VIEW=[
       "lot": "36A",
       "price": 195040000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6369449"
+      "url": "https://www.christies.com/lot/lot-6369449"
     },
     "show": {
       "title": "Pop Forever, Tom Wesselmann &…",
@@ -846,7 +846,7 @@ const ON_VIEW=[
       "from": "2018-09-18",
       "to": "2019-01-06",
       "url": "https://www.musee-orsay.fr/fr/expositions/picasso-bleu-et-rose-196091",
-      "extraUrl": "https://www.musee-orsay.fr/sites/default/files/exposition/booklet/2021-07/DP_picasso_bleu_et_rose.pdf"
+      "extraUrl": "https://www.musee-orsay.fr/sites/default/files/exposition/booklet/2021-07/DP_picasso_bleu_et_rose.pdf#page=60"
     },
     "note": [
       "В списке работ Музея Орсе (с. 59–60) картина названа Fillette au panier de fleurs. Год, техника и размеры 154,8 × 66,1 см совпадают с лотом 15. Под иллюстрацией указан источник Christie’s Images, 2018.",
@@ -2875,6 +2875,8 @@ const ON_VIEW_PLACES={
   Vienna:{ru:'Вена',ll:[16.36,48.2]}, Tokyo:{ru:'Токио',ll:[139.75,35.69]},
   Munich:{ru:'Мюнхен',ll:[11.58,48.14]}, Eugene:{ru:'Юджин',ll:[-123.09,44.05]},
   Taipei:{ru:'Тайбэй',ll:[121.56,25.04]},
+  Chelyabinsk:{ru:'Челябинск',ll:[61.4,55.16]}, Moscow:{ru:'Москва',ll:[37.6176,55.7558]}, 'Saint Petersburg':{ru:'Санкт-Петербург',ll:[30.3159,59.9391]},
+  Venice:{ru:'Венеция',ll:[12.335,45.438]}, Sydney:{ru:'Сидней',ll:[151.21,-33.87]},
   Basel:{ru:'Базель',ll:[7.59,47.56]}, Oxford:{ru:'Оксфорд',ll:[-1.26,51.75]}
 };
 

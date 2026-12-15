@@ -90,3 +90,66 @@ test('auction results must belong to the house and negative findings need compar
   assert.throws(()=>validate([{...museum,show:{...museum.show,url:''}}]),/source URL/);
   assert.throws(()=>validate([{...museum,checked:undefined}]),/check date/);
 });
+
+const {validateMuseums, OV_COLLECTION:works, OV_VENUES:venues, OV_EVENTS:events} = require('./check_onview');
+function rejectMutation(mutate){
+  const data=structuredClone({works,events,venues});
+  mutate(data);
+  assert.throws(()=>validateMuseums(data.works,data.events,data.venues),assert.AssertionError);
+}
+test('the collection catalogue supplements all existing lots without assuming auctions or displays',()=>{
+  validateMuseums(works,events,venues);
+  assert.equal(new Set([...ON_VIEW,...works].map(w=>w.id)).size,ON_VIEW.length+works.length);
+  assert(works.length+ON_VIEW.length>=180);
+  assert(works.some(w=>w.show===null)&&works.some(w=>w.show?.permanent));
+  assert(works.every(w=>!w.sale));
+  assert.equal(works.find(w=>w.id==='ru-gauguin-nave-nave-moe').collection.historicSale.lot,'23');
+  assert.equal(works.find(w=>w.id==='ru-serov-europa').collection.inventory,'1535');
+  assert.equal(new Set(events.map(e=>e.category)).size,5);
+  for(const city of ['Moscow','Saint Petersburg','London','Basel','New York','Venice','Paris','Tokyo']){
+    assert(events.some(e=>venues.some(v=>v.city===city&&e.venueId===v.venueId)),city);
+  }
+});
+test('a venue must resolve to one plausible, bilingual physical address',()=>{
+  for(const patch of [{lon:NaN},{lat:180},{lat:0,lon:0},{address:['','Street']},{venueId:''},{url:'https://other.org/venue'}]){
+    rejectMutation(d=>Object.assign(d.venues[0],patch));
+  }
+  rejectMutation(d=>d.venues.push(d.venues[0]));
+  rejectMutation(d=>d.works[0].collection.venueId='nowhere');
+  rejectMutation(d=>d.works[0].show.city='New York');
+  rejectMutation(d=>d.events[0].venueId='nowhere');
+  rejectMutation(d=>d.events[0].lat=0);
+});
+test('museum identity, catalogue sources and public display require distinct checks',()=>{
+  for(const bad of [
+    w=>delete w.checked,w=>delete w.show.url,w=>delete w.collection.url,w=>w.collection.url='https://example.com/',
+    w=>w.show.url=anchor.sale.url,w=>w.show.status='confirmed',w=>w.show.to='0001-01-01',
+    w=>w.show.permanent=true,w=>w.sale=anchor.sale,w=>w.size='234 × -5 cm',w=>w.titleRu='',
+    w=>w.medium=['',''],w=>w.note=null,w=>w.collection.provenance=[],w=>w.id=anchor.id
+  ])rejectMutation(d=>bad(d.works.find(w=>w.show?.from)));
+  rejectMutation(d=>d.works.push({...d.works[0],id:'other-id'}));
+  rejectMutation(d=>delete d.works.find(w=>w.show?.permanent).show.url);
+  rejectMutation(d=>d.works.find(w=>w.collection.historicSale).collection.historicSale.date='3000-02-01');
+  rejectMutation(d=>d.works.find(w=>!w.show).status='confirmed');
+});
+test('event dates, categories, sources, two bilingual paragraphs and links are mandatory',()=>{
+  for(const patch of [{from:'2025-02-30'},{to:'1999-01-01'},{checked:''},{category:'other'},{url:''},
+    {status:'current'},{workIds:['not-a-work']},{description:[['a','b']]},{workIds:[anchor.id,anchor.id]}]){
+    rejectMutation(d=>Object.assign(d.events[0],patch));
+  }
+  rejectMutation(d=>d.events.push({...d.events[0],id:'new-copy'}));
+  for(const w of works.filter(w=>w.show?.from)){
+    const x=w.show;
+    assert(events.some(e=>e.workIds.includes(w.id)&&e.from===x.from&&e.to===x.to&&e.venueId===x.venueId),w.id);
+  }
+});
+
+test('calendar dates advance at local midnight in each city',()=>{
+  const {ovVenueDay}=require('./check_onview');
+  const instant=new Date('2026-12-14T21:00:00Z');
+  assert.equal(ovVenueDay('Moscow',instant),'2026-12-15');
+  assert.equal(ovVenueDay('Saint Petersburg',instant),'2026-12-15');
+  assert.equal(ovVenueDay('New York',instant),'2026-12-14');
+  assert.equal(ovVenueDay('Paris',instant),'2026-12-14');
+  assert.equal(ovVenueDay('Tokyo',instant),'2026-12-15');
+});

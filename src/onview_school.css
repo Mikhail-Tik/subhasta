@@ -1,10 +1,10 @@
 /* The School · ON VIEW document exercise */
-#sc-onview{
+:is(#sc-onview,#sc-onview-ru){
   margin:24px 0;
   border-block:1px solid var(--rule2);
   scroll-margin-top:calc(var(--top) + 16px);
 }
-#sc-onview summary{
+:is(#sc-onview,#sc-onview-ru) summary{
   display:grid;
   grid-template-columns:1fr auto;
   align-items:center;
@@ -13,17 +13,17 @@
   list-style:none;
   cursor:pointer;
 }
-#sc-onview summary::-webkit-details-marker{display:none}
-#sc-onview summary::after{
+:is(#sc-onview,#sc-onview-ru) summary::-webkit-details-marker{display:none}
+:is(#sc-onview,#sc-onview-ru) summary::after{
   content:"+";
   grid-column:2;
   grid-row:1/3;
   font:28px/1 var(--read);
   color:var(--ink2);
 }
-#sc-onview[open] summary::after{content:"−"}
-#sc-onview summary:hover .sc-ov-title{color:var(--gilt)}
-#sc-onview summary:focus-visible{outline:var(--ring);outline-offset:var(--ring-off)}
+:is(#sc-onview,#sc-onview-ru)[open] summary::after{content:"−"}
+:is(#sc-onview,#sc-onview-ru) summary:hover .sc-ov-title{color:var(--gilt)}
+:is(#sc-onview,#sc-onview-ru) summary:focus-visible{outline:var(--ring);outline-offset:var(--ring-off)}
 .sc-ov-cap{
   font:11.5px/1.5 var(--ui);
   letter-spacing:var(--track-caps);

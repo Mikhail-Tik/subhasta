@@ -269,3 +269,128 @@
   .ov-pulse{animation:none;transform:translate(-50%,-50%)}
   .ov-frame{transition:none}
 }
+
+/* Collection routes and calendar use the same city index. */
+.ov-controls,.ov-places,.ov-controls .ov-modes,.ov-agenda-head{display:flex;align-items:center;gap:14px}
+.ov-controls{margin:16px 0;justify-content:space-between;flex-wrap:wrap;gap:10px 20px}
+.ov-places{margin-right:auto;flex-wrap:wrap;gap:6px 18px}
+.ov-controls .ov-modes{gap:2px}
+.ov-controls .ov-modes button{font-size:13px;padding:8px 10px}
+.ov-places button,.ov-controls>[data-ov-russia],#ov-event-city{color:var(--ink2);font:14px/1.4 var(--ui);padding:7px 0;border-bottom:1px solid transparent}
+.ov-places button[aria-pressed=true],.ov-places button:hover{color:var(--gilt);border-color:currentColor}
+.ov-controls>[data-ov-russia]{border:1px solid var(--rule2);padding-inline:13px;color:var(--gilt);border-radius:2px}
+.ov-controls>[data-ov-russia][aria-pressed=true],.ov-controls>[data-ov-russia]:hover{border-color:var(--gilt);background:var(--paper2)}
+#ov-event-city{width:auto;min-width:180px;padding-inline:12px 20px;border-color:var(--rule2);background:var(--paper);border-radius:0}
+.ov-controls:has(#ov-event-city){margin-top:0}
+.ov-calendar{grid-template-columns:minmax(0,1.25fr) minmax(415px,1fr)}
+.ov-calendar .ov-story{padding:0 clamp(22px,2.5vw,42px);margin-block:20px}
+.ov-calendar .ov-step{margin-bottom:8px}
+.ov-calendar .ov-artlist{margin:4px 0 12px;color:var(--ov-brass)}
+.ov-artlist summary{font:14px/1.5 var(--ui);cursor:pointer}
+.ov-artlist .ov-links{max-height:160px;overflow:auto;padding:0 8px 0 2px}
+.ov-artlist .ov-links span{display:none}
+.ov-artlist .ov-links a{font:15px/1.4 var(--read);color:var(--ov-brass)}
+.ov-categories button[data-ov-live]{color:var(--verd);border-color:currentColor}
+.ov-categories button[data-ov-live][aria-pressed=true]{background:var(--verd);color:var(--ground)}
+.ov-legend,.ov-city-pin{background:#151d22da;border-radius:2px}
+.ov-legend{padding:3px 5px}
+.ov-city-pin{padding-inline:6px}
+.ov-address .ov-soon{letter-spacing:.01em}
+#v-onview .ov-calendar .ov-dates{color:var(--ov-brass);font:14px/1.5 var(--ui);margin:0 0 10px}
+.ov-dates .ov-badge{color:#d9d7d0}
+.ov-dates .ov-badge.current{color:var(--ov-mint)}
+.ov-dates .ov-badge.upcoming{color:var(--ov-brass)}
+.ov-calendar #ov-feature h2{font-size:clamp(27px,2.1vw,36px);line-height:1.12}
+.ov-calendar #ov-feature h3{font:16px/1.32 var(--read);color:var(--ov-brass);margin-top:11px}
+.ov-address{display:block;color:var(--ink2);font:14px/1.5 var(--ui);margin:4px 0 12px}
+.ov-soon{display:block;color:var(--ink3);font-size:12px;margin-top:2px}
+.ov-calendar .ov-address,.ov-calendar .ov-soon,.ov-calendar time{color:#cccac0;font-size:13px}
+.ov-calendar .ov-soon{font-size:12px}
+#v-onview .ov-calendar .ov-blurb{font:16px/1.44 var(--read);color:#ebe6da;margin:0 0 10px;text-wrap:pretty}
+.ov-calendar .ov-clear{color:var(--ov-brass);text-decoration:underline;width:fit-content;margin-top:20px}
+.ov-calendar .ov-end{padding-top:12px}
+.ov-calendar .ov-end a{font:15px var(--ui)}
+.ov-categories{margin:20px 0}
+.ov-agenda-head{border-bottom:1px solid var(--rule2);padding:24px 0 13px}
+.ov-agenda-head h2,#ov-buildings h2{font:normal clamp(27px,2.5vw,38px)/1.1 var(--display)}
+#ov-agenda{list-style:none;padding:0}
+#ov-agenda li{display:grid;grid-template-columns:minmax(160px,1fr) 2.1fr 1.35fr;gap:16px 4%;border-bottom:1px solid var(--rule2);padding:24px 0;font:17px/1.38 var(--read)}
+#ov-agenda li>div{min-width:0}
+#ov-agenda button{font:normal clamp(22px,2vw,30px)/1.18 var(--display);text-align:left;margin:7px 0;display:inline}
+#ov-agenda button[aria-pressed=true],#ov-agenda button:hover{color:var(--gilt)}
+#ov-agenda button svg{vertical-align:middle;color:var(--gilt)}
+#ov-agenda a,.ov-related a{font:14px/1.45 var(--ui);text-underline-offset:4px}
+.ov-links,.ov-related{display:grid;gap:6px;margin-top:12px}
+.ov-links>span{color:var(--ink3);font:13px/1.4 var(--ui)}
+.ov-related{margin:0 0 24px}
+#ov-buildings{display:grid;grid-template-columns:minmax(185px,24%) 1fr;gap:24px;margin:20px 0;padding:20px 0;border-block:1px solid var(--rule2)}
+#ov-buildings>div>small{margin:6px 0;color:var(--ink2)}
+#ov-buildings>div>small span{margin-left:9px;color:var(--verd)}
+.ov-inset{display:block;margin-top:10px;width:100%;max-width:300px;background:var(--paper2);color:var(--ink2)}
+.ov-inset text{pointer-events:none;font:12px var(--mono);fill:currentColor;text-anchor:middle}
+.ov-grid{fill:none;stroke:var(--rule);stroke-width:.7}
+.ov-locator{stroke:currentColor;fill:var(--paper)}
+.ov-inset .live{color:var(--verd)}
+.ov-inset [data-ov-marker]{cursor:pointer}
+.ov-inset .picked .ov-locator,.ov-inset g:hover .ov-locator{fill:var(--ink);stroke:var(--ink)}
+.ov-inset .picked text,.ov-inset g:hover text{color:var(--paper)}
+.ov-venues{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr));align-items:stretch;gap:10px 18px}
+.ov-venues button{align-self:stretch;font:16px/1.3 var(--read);text-align:left;padding:9px 6px;color:var(--ink);border-top:1px solid var(--rule2)}
+.ov-venues button[aria-pressed=true],.ov-venues button:hover{background:var(--paper2);border-color:var(--gilt)}
+.ov-venues button span,.ov-venues button b{font:12px/1.4 var(--mono);color:var(--ink3);margin-right:6px}
+.ov-venues button b{margin-left:4px}
+#v-onview .ov-venues .live small{font-size:12px;color:var(--verd);margin-top:4px}
+.ov-venues .live small::before{content:"";display:inline-block;background:currentColor;width:6px;height:6px;border-radius:50%;margin-right:6px}
+.ov-plate.ov-inventory b{font-size:clamp(10px,10cqw,23px);text-align:center}
+.ov-gallery li{content-visibility:auto;contain-intrinsic-size:auto 400px}
+@media(max-width:1009px){
+  .ov-calendar{grid-template-columns:minmax(0,1fr) minmax(345px,1fr)}
+  .ov-places{gap:6px 12px}
+  #ov-agenda li{gap:15px;grid-template-columns:1fr 1.6fr 1fr}
+  .ov-controls{gap:7px 15px}
+}
+@media(max-width:800px){
+  .ov-calendar{grid-template-columns:minmax(0,1fr)}
+  .ov-calendar .ov-story{margin:0 20px;padding:16px 0 20px}
+  #ov-agenda li{grid-template-columns:1fr;gap:8px}
+  #ov-agenda li>div:first-child{display:flex;gap:8px 15px;flex-wrap:wrap;align-items:baseline}
+  #ov-agenda li .ov-caption{font-size:11px}
+  .ov-gallery li{contain-intrinsic-size:auto 345px}
+  .ov-controls .ov-modes{margin-left:0}
+  .ov-venues{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:621px) and (max-width:1040px){
+  #ov-buildings{grid-template-columns:minmax(235px,31%) 1fr;gap:18px}
+}
+@media(max-width:620px){
+  .ov-head .ov-modes{max-width:100%;display:grid;grid-template-columns:1fr 1.2fr;width:100%}
+  .ov-head .ov-modes button{font-size:13px;white-space:normal;justify-content:center;padding:8px 3px;min-height:42px;line-height:1.25}
+  .ov-head .ov-modes svg{flex:none}
+  #v-onview .ov-head h1{font-size:42px}
+  #v-onview .ov-head p{font-size:16px}
+  #v-onview .ov-head>div:first-child{display:flex;flex-direction:row;align-items:center;gap:16px}
+  .ov-controls{margin:10px 0 13px}
+  .ov-places button,#ov-event-city,.ov-controls>[data-ov-russia]{font-size:13px}
+  .ov-controls>[data-ov-russia]{width:100%;text-align:center}
+  .ov-places{width:100%;justify-content:space-between}
+  .ov-controls .ov-modes{width:100%;justify-content:space-around}
+  .ov-controls .ov-modes button{flex:auto;justify-content:center}
+  #ov-event-city{width:100%}
+  #ov-buildings{grid-template-columns:1fr;gap:12px}
+  #ov-buildings>div:first-child{display:block}
+  #ov-buildings .ov-inset{max-width:360px;margin:10px auto 0}
+  #ov-buildings>div>small span{margin-left:12px}
+  .ov-venues{gap:6px 12px}
+  .ov-venues button{font-size:15px;padding:8px 2px}
+  .ov-calendar .ov-end{padding-top:10px}
+  #v-onview .ov-inventory b{max-width:94%;line-height:1.15}
+  .ov-city-pin{max-width:calc(50% - 12px);font-size:clamp(10px,2.6vw,11px);padding-inline:3px}
+  .ov-city-pin b{margin-left:1px}
+}
+@media(max-width:365px){
+  .ov-head .ov-modes button{font-size:12px}
+  .ov-head .ov-modes button svg{display:none}
+  .ov-places{gap:6px}
+  .ov-places button{font-size:12px}
+  .ov-city-pin{font-size:9px}
+}

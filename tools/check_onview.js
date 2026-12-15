@@ -4,16 +4,16 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
-const source = fs.readFileSync(path.join(__dirname, '../src/data_onview.js'), 'utf8');
-const { ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, ovDimensions, ovStatusAt } = vm.runInNewContext(source + '\n;({ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, ovDimensions, ovStatusAt})');
+const source = ['data_onview.js','data_onview_museums.js'].map(f=>fs.readFileSync(path.join(__dirname,'../src',f),'utf8')).join('\n');
+const { ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION, OV_EVENTS, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt } = vm.runInNewContext(source + '\n;({ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION, OV_EVENTS, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt})');
 
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const isDay = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(Date.parse(s))
   && new Date(s).toISOString().slice(0,10) === s;
-function link(url) {
+function link(url,venue=false) {
   assert(nonempty(url) && /^https:\/\/[^\s<>"]+$/.test(url), 'missing or invalid source URL');
   const u = new URL(url);
-  assert(!u.username && !u.password && u.pathname !== '/', 'direct source required');
+  assert(!u.username && !u.password && (u.pathname !== '/' || venue===true || u.hostname==='morozov.pushkinmuseum.art'), 'direct source required');
   return u.hostname.replace(/^www\./, '');
 }
 const saleHosts = new Map([
@@ -84,9 +84,101 @@ function validate(records, places=ON_VIEW_PLACES) {
     }
   }
 }
+
+// Only institutions and their publishing partners can substantiate a museum entry.
+// The Met publishes its digitised exhibition catalogues on this Sanity project.
+const museumHosts = new Set(('newestmuseum.ru my.tretyakov.ru tretyakovgallery.ru pushkinmuseum.art '+
+  'collection.pushkinmuseum.art morozov.pushkinmuseum.art rusmuseum.ru rusmuseumvrm.ru '+
+  'fondationlouisvuitton.fr presse.fondationlouisvuitton.fr erarta.com rusimp.su garagemca.org cdn.sanity.io').split(' '));
+const programmeHosts=new Set([...museumHosts,...('chelmusart.ru christies.com cosmoscow.com ekaterina-foundation.ru '+
+  'ges-2.org gisich.com hermitageday.ru kunstmuseumbasel.ch labiennale.org mamm.art manege.spb.ru metmuseum.org '+
+  'nmwa.go.jp ovcharenko.art popoffart.com royalacademy.org.uk sovcom.ru ton-center.ru triumph.gallery visit-petersburg.ru').split(' ')]);
+function institutional(url,hosts=museumHosts,venue=false){
+  const host=link(url,venue);
+  assert(hosts.has(host),'unverified institution '+host);
+  if(host==='cdn.sanity.io')assert(/^\/files\/cctd4ker\/production\/[a-f\d]+\.pdf$/.test(new URL(url).pathname),'unknown publication');
+}
+function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
+  const ids=new Set(ON_VIEW.map(w=>w.id)), buildings=new Map(),sources=new Set(),objects=new Set(),lots=new Set();
+  const unique=(set,key,msg)=>{assert(!set.has(key),'duplicate '+msg+' '+key);set.add(key);};
+  const bilingual=(pair,id)=>assert(Array.isArray(pair)&&pair.length===2&&pair.every(nonempty),id+' bilingual text');
+  function identity(o){
+    assert(nonempty(o.id)&&/^[a-z0-9-]+$/.test(o.id),'invalid ID');
+    unique(ids,o.id,'ID');
+    assert(isDay(o.checked)&&o.checked<=new Date().toISOString().slice(0,10),o.id+' check date');
+    assert(!('status' in o),o.id+' status must be derived');
+  }
+  function dates(o,id){
+    assert(isDay(o.from)&&isDay(o.to)&&o.from<=o.to,id+' invalid date range');
+  }
+  for(const v of venues){
+    const key=v.venueId;
+    assert(nonempty(key)&&/^[a-z0-9-]+$/.test(key)&&!buildings.has(key),'invalid or duplicate venue ID');
+    checkCity(v.city,places);
+    assert(OV_TIME_ZONES[v.city]&&isDay(ovVenueDay(v.city,new Date())),key+' invalid local time zone');
+    const [lon,lat]=places[v.city].ll;
+    assert(Number.isFinite(v.lon)&&Number.isFinite(v.lat)&&Math.abs(v.lat)<=90&&Math.abs(v.lon)<=180
+      &&Math.hypot((v.lon-lon)*Math.cos(lat*Math.PI/180),v.lat-lat)<.55,key+' invalid building coordinates');
+    bilingual(v.name,key);bilingual(v.address,key);institutional(v.url,programmeHosts,true);
+    buildings.set(key,v);
+  }
+  for(const w of works){
+    const {id,collection:m,show:x}=w;
+    identity(w);
+    assert(!w.sale&&!w.hammerId&&!w.pilot&&m&&buildings.has(m.venueId),id+' collection venue');
+    assert([w.artist,w.artistRu,w.year,w.title,w.titleRu].every(nonempty),id+' identity');
+    [w.medium,w.note,m.provenance].forEach(pair=>bilingual(pair,id));
+    if(w.image)checkImage(w.image);
+    const shape=ovDimensions(w.size);
+    assert(shape&&shape.ratio>=.03&&shape.ratio<=30&&Number.isFinite(shape.ratio),id+' invalid proportions');
+    unique(objects,[w.artist,w.title,w.year,w.size].join('|').toLowerCase(),'object');
+    if(m.inventory!==undefined){
+      assert(nonempty(m.inventory),id+' inventory');
+      unique(objects,m.venueId+'/'+m.inventory,'inventory');
+    }
+    institutional(m.url);
+    unique(sources,m.url,'catalogue entry');
+    if(m.extraUrl!==undefined)link(m.extraUrl);
+    if(m.historicSale){
+      const s=m.historicSale;
+      checkCity(s.city,places);
+      bilingual(s.label,id);link(s.url);
+      assert(isDay(s.date)&&s.date<=w.checked&&nonempty(s.lot)&&!('price' in s),id+' historic lot');
+      unique(lots,[s.city,s.date,s.label[0],s.lot].join('/'),'historical sale');
+    }
+    if(w.checkAccess)assert(x?.permanent&&events.some(e=>e.id===w.checkAccess&&e.venueId===x.venueId),id+' room access exception');
+    if(x===null)continue;
+    assert(x&&nonempty(x.title)&&nonempty(x.venue)&&!('status' in x),id+' display');
+    assert(buildings.has(x.venueId)&&buildings.get(x.venueId).city===x.city,id+' display venue');
+    institutional(x.url);
+    if(x.extraUrl!==undefined)link(x.extraUrl);
+    if(x.permanent===true)assert(x.from===undefined&&x.to===undefined,id+' permanent display with dates');
+    else{
+      assert(!x.permanent,id+' permanent flag');
+      dates(x,id);
+      if(m.historicSale)assert(m.historicSale.date<x.from,id+' historic sale after display');
+    }
+  }
+  const catalogue=new Set(ids),programmes=new Set();
+  for(const e of events){
+    identity(e);
+    assert(buildings.has(e.venueId),e.id+' event venue');
+    assert(!['lat','lon','address','city'].some(k=>k in e),e.id+' use the venue address');
+    assert(['exhibition','premiere','date','lecture','auction'].includes(e.category),e.id+' event category');
+    bilingual(e.title,e.id);dates(e,e.id);
+    institutional(e.url,programmeHosts);
+    unique(programmes,[e.venueId,e.from,e.title[0]].join('|'),'event');
+    assert(Array.isArray(e.description)&&e.description.length===2,e.id+' two paragraphs');
+    e.description.forEach(p=>bilingual(p,e.id));
+    assert(e.description[0].every((p,i)=>p!==e.description[1][i]),e.id+' duplicate paragraph');
+    assert(Array.isArray(e.workIds)&&e.workIds.every(id=>catalogue.has(id))&&new Set(e.workIds).size===e.workIds.length,e.id+' invalid related work');
+  }
+}
 if (require.main === module) {
+  validateMuseums(OV_COLLECTION, OV_EVENTS, OV_VENUES);
   validate(ON_VIEW);
   link(ON_VIEW_PILOT);
-  console.log('ON VIEW · '+ON_VIEW.length+' records checked');
+  console.log('ON VIEW · '+ON_VIEW.length+' lots, '+OV_COLLECTION.length+' collection records, '+OV_EVENTS.length+' events, '+OV_VENUES.length+' venues checked');
 }
-module.exports = {validate, ON_VIEW: structuredClone(ON_VIEW), ON_VIEW_PILOT, ON_VIEW_PLACES, ovDimensions, ovStatusAt};
+module.exports = {validateMuseums,validate,ovDimensions,ovStatusAt,ovVenueDay,
+  ...structuredClone({ON_VIEW,ON_VIEW_PILOT,ON_VIEW_PLACES,OV_VENUES,OV_COLLECTION,OV_EVENTS})};

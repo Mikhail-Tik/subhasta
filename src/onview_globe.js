@@ -7,13 +7,13 @@ const ovLL=name=>ON_VIEW_PLACES[name].ll;
 const ovWrap=x=>((x%360+540)%360)-180;
 /** @param {number} x @param {number} lo @param {number} hi */
 const ovLimit=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
-/** @param {OnViewWork|undefined} work @param {string} city @returns {OnViewPoint} */
+/** @param {OnViewPin|undefined} work @param {string} city @returns {OnViewPoint} */
 function ovTarget(work,city){
   if(city)return ovLL(city);
   if(!work)return [-32,24];
-  const a=ovLL(work.sale.city);
-  if(!work.show||work.sale.city===work.show.city)return a;
-  const b=ovLL(work.show.city),u=glbVec(...a),v=glbVec(...b);
+  const a=ovLL(ovRouteStart(work));
+  if(!ovDestination(work)||ovRouteStart(work)===ovDestination(work))return a;
+  const b=ovLL(ovDestination(work)),u=glbVec(...a),v=glbVec(...b);
   const x=u[0]+v[0],y=u[1]+v[1],z=u[2]+v[2];
   return [Math.atan2(y,x)/ovRad,Math.atan2(z,Math.hypot(x,y))/ovRad-13];
 }
@@ -54,7 +54,7 @@ function ovTexture(){
   });
   return ovSurface;
 }
-/** @param {HTMLElement} host @param {OnViewWork[]} works @param {(name:string)=>void} [onCity] */
+/** @param {HTMLElement} host @param {OnViewPin[]} works @param {(name:string)=>void} [onCity] */
 function ovMakeGlobe(host,works,onCity){
   const cv=/** @type {HTMLCanvasElement} */($('canvas',host));
   if(typeof CanvasRenderingContext2D==='undefined')return;
@@ -66,16 +66,19 @@ function ovMakeGlobe(host,works,onCity){
   const surface=/** @type {CanvasRenderingContext2D} */(shade.getContext('2d'));
   /** @type {ImageData|undefined} */
   let tex;
-  /** @type {OnViewWork|undefined} */
+  // The relief is independent of the selected object and of the pin count.
+  // Reuse the last orthographic raster on each stationary camera redraw.
+  let lastRaster='',lastScene='';
+  /** @type {OnViewPin|undefined} */
   let work;
   let city='',selectedCity='',pointer=-1,lon=-32,lat=24,zoom=1,cl=1,sl=0,cp=1,sp=0,w=0,h=0,r=0,cx=0,cy=0;
   let alive=true,raf=0,drag=false,sx=0,sy=0,baseLon=0,baseLat=0,moved=false,fly=false,started=false;
   /** @type {Map<string, {count:number,sale:boolean,display:boolean}>} */
   const cities=new Map();
   for(const item of works){
-    for(const key of new Set([item.sale.city,...(item.show?[item.show.city]:[])])){
+    for(const key of new Set([ovOrigin(item),ovRouteStart(item),ovDestination(item)].filter(Boolean))){
       const record=cities.get(key)||{count:0,sale:false,display:false};
-      record.count++;record.sale||=item.sale.city===key;record.display||=item.show?.city===key;
+      record.count++;record.sale||=ovOrigin(item)===key||ovRouteStart(item)===key;record.display||=ovDestination(item)===key;
       cities.set(key,record);
     }
   }
@@ -101,9 +104,12 @@ function ovMakeGlobe(host,works,onCity){
   function circle(x,y,radius){c.beginPath();c.arc(x,y,radius,0,Math.PI*2);}
   // Invert the rotation for visible pixels only. Use a small working texture during a drag.
   function sphere(){
-    const n=Math.min(drag||fly?284:1100,Math.ceil(2*r*(drag||fly?1:1.85)));
+    const n=Math.min(drag||fly?284:900,Math.ceil(2*r*(drag||fly?1:1.85)));
     if(!tex||n<2)return;
-    shade.width=shade.height=n;
+    const key=[lon,lat,n].join('/');
+    if(key===lastRaster){c.drawImage(shade,cx-r,cy-r,2*r,2*r);return;}
+    lastRaster=key;
+    if(shade.width!==n||shade.height!==n)shade.width=shade.height=n;
     const image=surface.createImageData(n,n),out=image.data,data=tex.data;
     for(let j=0;j<n;j++){
       const up=1-(2*j+1)/n,half=Math.sqrt(1-up*up);
@@ -162,9 +168,9 @@ function ovMakeGlobe(host,works,onCity){
     c.strokeStyle='#e6c68c80';c.stroke();
   }
   function route(){
-    const a=work?.sale.city,b=work?.show?.city;
+    const a=ovRouteStart(work),b=ovDestination(work);
     host.dataset.origin=a||'';host.dataset.destination=b||'';
-    if(!a||!b||a===b)return;
+    if(!a||!b||a===b||!pins.some(p=>p.name===a&&p.count))return;
     const arc=glbArcPts(ovLL(a),ovLL(b),.32);
     if(!arc)return;
     // These are two documented events, separated by a gap. No intermediate stop is inferred.
@@ -193,14 +199,14 @@ function ovMakeGlobe(host,works,onCity){
       project(...pin.v,pin.p);
       const [x,y,d]=pin.p;
       if(!pin.count||d<.02||x<0||x>w||y<0||y>h)continue;
-      const active=pin.name===work?.sale.city||pin.name===work?.show?.city;
+      const active=pin.name===ovRouteStart(work)||pin.name===ovDestination(work);
       const selected=pin.name===selectedCity;
-      pin.score=(selected?500:0)+(active?250:0)+pin.count*2+d;
+      pin.score=(selected?500:0)+(active?250:0)+Math.min(120,pin.count*2)+d;
       pin.el.classList.toggle('active',active);
       pin.el.classList.toggle('chosen',selected);
       if(onCity)pin.el.setAttribute('aria-pressed',String(selected));
-      (x<cx?left:right).push(pin);
-      const isShow=active?work?.show?.city===pin.name:pin.display&&!pin.sale;
+      (x<cx-.5?left:right).push(pin);
+      const isShow=active?ovDestination(work)===pin.name:pin.display&&!pin.sale;
       const color=isShow?'#b8e4cf':'#ffda8e';
       c.save();c.strokeStyle=color;c.fillStyle=color;c.lineWidth=1.2;
       if(active||selected){circle(x,y,9);c.stroke();c.shadowBlur=9;c.shadowColor=color;}
@@ -211,8 +217,8 @@ function ovMakeGlobe(host,works,onCity){
     /** @type {Array<{pin:typeof pins[number],side:number,tx:number,ty:number}>} */
     const leaders=[];
     for(const [side,group] of [left,right].entries()){
-      const narrow=w<480,step=narrow?29:32;
-      const limit=Math.min(mini?2:narrow?4:6,Math.floor((h-100)/step));
+      const narrow=w<480,step=narrow?30:33;
+      const limit=Math.max(1,Math.min(mini?2:narrow?4:6,Math.floor((h-110)/step)));
       const sorted=group.sort((a,b)=>b.score-a.score).slice(0,limit).sort((a,b)=>a.p[1]-b.p[1]);
       let prev=36;
       sorted.forEach((pin,i)=>{
@@ -227,7 +233,9 @@ function ovMakeGlobe(host,works,onCity){
         leaders.push({pin,side,tx,ty});
       });
     }
-    for(const pin of pins)if(!visible.has(pin)&&!pin.el.hidden)pin.el.hidden=true;
+    for(const pin of pins)if(!visible.has(pin)&&!pin.el.hidden){
+      pin.el.hidden=true;pin.el.classList.remove('chosen','active');
+    }
     // Measure after all the text and position updates, never between writes.
     for(const {pin,side,tx,ty} of leaders){
       const [x,y]=pin.p,el=pin.el;
@@ -238,14 +246,17 @@ function ovMakeGlobe(host,works,onCity){
       c.lineWidth=pin.score>=250?.95:.65;c.strokeStyle=pin.score>=250?'#fbe3adbb':'#d9d1bd77';c.stroke();
     }
     $$('.ov-pulse',host).forEach((el,i)=>{
-      const name=i?work?.show?.city:work?.sale.city;
-      const pt=pins.find(p=>p.name===name)?.p;
-      el.hidden=!pt||pt[2]<0||(i===1&&name===work?.sale.city);
+      const name=i?ovDestination(work):ovRouteStart(work);
+      const pt=pins.find(p=>p.name===name&&p.count)?.p;
+      el.hidden=!pt||pt[2]<0||(i===1&&name===ovRouteStart(work));
       if(pt){el.style.left=pt[0]+'px';el.style.top=pt[1]+'px';}
     });
   }
   function draw(){
     if(!alive||!w||!h)return;
+    const state=[w,h,lon,lat,zoom,drag||fly,!!tex,selectedCity,ovRouteStart(work),ovDestination(work),...pins.map(p=>p.count)].join('/');
+    if(state===lastScene)return;
+    lastScene=state;
     cl=Math.cos(lon*ovRad);sl=Math.sin(lon*ovRad);cp=Math.cos(lat*ovRad);sp=Math.sin(lat*ovRad);
     cx=w/2;cy=h/2;r=Math.min(w*.432,h*.44)*zoom;
     c.clearRect(0,0,w,h);
@@ -254,7 +265,7 @@ function ovMakeGlobe(host,works,onCity){
     cv.dataset.zoom=zoom.toFixed(2);
   }
   function resize(){
-    w=cv.clientWidth;h=cv.clientHeight;
+    lastScene='';w=cv.clientWidth;h=cv.clientHeight;
     for(const pin of pins)pin.width=0;
     const dpr=Math.max(1.5,Math.min(2,window.devicePixelRatio||1));
     cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
@@ -319,17 +330,17 @@ function ovMakeGlobe(host,works,onCity){
   };
   $$('[data-ov-move]',host).forEach(b=>b.onclick=()=>move(b.dataset.ovMove||'Home'));
   return {
-    /** @param {OnViewWork[]} records */
-    filter(records){
+    /** @param {OnViewPin[]} records */
+    filter(records,displaysOnly=false){
       for(const p of pins){
-        const count=records.filter(w=>w.sale.city===p.name||w.show?.city===p.name).length;
+        const count=records.filter(w=>(!displaysOnly&&(ovOrigin(w)===p.name||ovRouteStart(w)===p.name))||ovDestination(w)===p.name).length;
         if(count!==p.count){
           p.count=count;p.width=0;
           $('b',p.el).textContent=String(count);
         }
       }
     },
-    /** @param {OnViewWork|undefined} next @param {string} [focus] @param {string} [selected] */
+    /** @param {OnViewPin|undefined} next @param {string} [focus] @param {string} [selected] */
     set(next,focus='',selected=''){work=next;city=focus;selectedCity=selected;centre();},
     destroy(){alive=false;observer.disconnect();stop();}
   };

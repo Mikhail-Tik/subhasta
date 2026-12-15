@@ -1,7 +1,9 @@
 'use strict';
 // Test the same HTTP build as Pages, including live files and the real Russian language pack.
 const {chromium} = require('playwright');
-const {ON_VIEW} = require('./check_onview');
+const {ON_VIEW:lots, OV_COLLECTION, OV_VENUES} = require('./check_onview');
+const ON_VIEW=[...lots,...OV_COLLECTION];
+const ownerCity=w=>w.sale?.city||OV_VENUES.find(v=>v.venueId===w.collection.venueId).city;
 const assert = require('node:assert/strict');
 const {createServer} = require('node:http');
 const fs = require('node:fs');
@@ -137,7 +139,7 @@ async function run() {
     await city('Paris').focus();
     await page.keyboard.press('Enter');
     assert.equal(await find('#ov-city').inputValue(),'Paris');
-    assert.deepEqual(await listed(),ON_VIEW.filter(w=>w.sale.city==='Paris'||w.show?.city==='Paris').map(w=>w.id));
+    assert.deepEqual(await listed(),ON_VIEW.filter(w=>ownerCity(w)==='Paris'||w.collection?.historicSale?.city==='Paris'||w.show?.city==='Paris').map(w=>w.id));
     assert(await city('Paris').evaluate(e=>document.activeElement===e),'lost city focus');
     await page.click('[data-ov-step="1"]');
     assert.equal(await city('Paris').getAttribute('aria-pressed'),'true');
@@ -253,15 +255,15 @@ async function run() {
       await fit('catalogue '+width);
       for(const w of ON_VIEW){
         await nav('#onview/'+w.id);
-        await page.waitForFunction(title=>document.querySelector('#ov-record h1')?.textContent===title,w.title);
+        await page.waitForFunction(title=>document.querySelector('#ov-record h1')?.textContent===title,w.titleRu||w.title);
         const sections=find('.ov-docs section');
         assert.equal(await sections.count(),2);
-        assert.equal(await sections.first().locator('a').first().getAttribute('href'),w.sale.url);
+        assert.equal(await sections.first().locator('a').first().getAttribute('href'),(w.sale||w.collection).url);
         if(w.show)assert.equal(await sections.last().locator('a').first().getAttribute('href'),w.show.url);
         else assert.equal(await sections.last().locator('a').count(),0);
         assert.equal(await find('.ov-point').count(),w.show?1:0);
         assert.equal(await find('.ov-foot time').getAttribute('datetime'),w.checked);
-        await routes(w.sale.city,w.show?.city||'');
+        await routes(w.collection?.historicSale?.city||ownerCity(w),w.show?.city||'');
         if(w.image){
           const image=find('.ov-object img');
           await image.evaluate(img=>img.decode());
@@ -306,4 +308,5 @@ async function run() {
     console.log('PASS · rotation, city filters, hover, plate ratios, image decoding, timeline, '+ON_VIEW.length+' cards × 4 widths, '+lotLinks.length+' Hammer links, RU/EN, filters, history, reload, axe in both themes, 3 questions, no console or page errors');
   } finally {await browser.close();}
 }
-run().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());
+module.exports={server};
+if(require.main===module)run().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());

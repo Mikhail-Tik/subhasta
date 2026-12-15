@@ -1320,3 +1320,15 @@ works' and the units' places from the plan (the plan draws the dispositions of 2
 - `build.py` validates the records before writing the site. Run `npm run test:onview` for schema and date cases,
   then `npm run audit:onview` against the built site with Playwright Chromium or a local executable in `CHROME`.
   Run `npm run audit:onview -- --shots` to refresh the six [screenshots and source register](audit/on-view.md) illustrations.
+- `src/data_onview_museums.js` adds `OV_COLLECTION`, `OV_VENUES` and `OV_EVENTS` in the ON VIEW data slot.
+  The original `ON_VIEW` array still requires a sale. The UI joins by immutable object ID and distinguishes
+  `OnViewWork` from `OnViewMuseum`. An optional historical lot is separate from the priced Hammer sales.
+  `collection.venueId` identifies the collection's building or department. Only `show` supplies display evidence.
+  `checkAccess` can exclude a permanent listing from the visit filter while another exhibition uses that room.
+- `src/onview_calendar.js` handles `#onview/russia[/<city>]`, `#onview/events[/<city-or-event>]` and the local
+  venue diagram. `venueId` resolves to a bilingual address and latitude/longitude, shared by the calendar and records.
+  A dated exhibition references the precise works that appear in it. The Christie’s event references lots sold there.
+  The venue's IANA time zone determines the calendar day for events and museum displays. The city walk is inactive.
+  `#school/onview-russia` compares Serov’s accession 1535 with an auctioned drawing.
+- `npm run audit:onview:cities -- --shots` captures the [64 city screens](audit/on-view/cities/README.md)
+  after the build. [Evidence](audit/on-view/collections.md) is maintained independently of the browser rendering.

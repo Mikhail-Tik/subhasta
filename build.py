@@ -57,6 +57,7 @@ DATA_ORDER = ['data_houses', 'data_market', 'data_more', 'data_people', 'data_re
 page = read(src / 'page.html')
 css = read(src / 'style.css') + '\n' + read(src / 'globe.css') + '\n' + read(src / 'circle.css') + '\n' + read(src / 'lab.css') + '\n' + read(src / 'ask.css') + '\n' + read(src / 'world.css') + '\n' + read(src / 'library.css') + '\n' + read(src / 'nav.css') + '\n' + read(src / 'polish.css') + '\n' + read(src / 'onview.css') + '\n' + read(src / 'onview_school.css')
 data = {n: read(src / f'{n}.js') for n in DATA_ORDER}
+data['data_onview'] += '\n' + read(src / 'data_onview_museums.js')
 imeta = json.load(open(root / 'data' / 'images_meta.json', encoding='utf-8'))
 imeta_js = json.dumps(imeta, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 assert data['data_reel'].count('/*__IMGMETA__*/{}') == 1, 'data_reel.js must carry exactly one /*__IMGMETA__*/{} placeholder'
@@ -68,7 +69,7 @@ for ph, f in (('/*__UNDER__*/', 'under.js'), ('/*__PULSE__*/', 'pulse.js'), ('/*
     assert app.count(ph) == 1, f'app.js must carry exactly one {ph}'
     engine = read(src / f)
     if f == 'onview.js':
-        engine += '\n' + read(src / 'onview_globe.js')
+        engine += '\n' + read(src / 'onview_calendar.js') + '\n' + read(src / 'onview_globe.js')
     app = app.replace(ph, engine)
 reel = read(src / 'reel.js')
 

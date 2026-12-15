@@ -20,8 +20,8 @@ const SC_GROUND=[
   {n:'The provenance and the title',what:'The 1933–45 gap and the 1970 gap, the Art Loss Register, the Getty Provenance Index, the museum record, the forgery as the museum catalogues it.',tools:[['ledger','The Ledger'],['walls','The Walls'],['eye','The Eye: the forger round']]},
   {n:'The market as it is now',what:'The tides and the temperatures of the rooms, the whispers and their outcomes, the week ahead, what the houses themselves are worth and where the value is left on the table.',tools:[['tides','The Tides'],['whispers','The Whispers'],['circle','The Circle: the company model']]}];
 /* Source exercise. The School and ON VIEW share the sale, press release and final exhibition record. */
-function scOpenOnView(){
-  const panel=$('#sc-onview');
+function scOpenOnView(russia=false){
+  const panel=$(russia?'#sc-onview-ru':'#sc-onview');
   panel.open=true;
   focusEl($('summary',panel));
   scrollToEl(panel);
@@ -107,11 +107,66 @@ function scOnViewLesson(panel,previous){
     if(old){$(`input[value="${old.value}"]`,group).checked=true;explain();}
   });
 }
+/* Compare a collection accession and an auctioned study. The lot must
+   never be inserted into the ownership history of the museum canvas. */
+function scOnViewRussia(panel,previous){
+  const t=ovText,w=OV_COLLECTION.find(item=>item.id==='ru-serov-europa'),m=w.collection;
+  const tasks=[
+    [t('Что именно выставили на торги?', 'What did the auction house offer?'),
+      [t('Холст из Третьяковской галереи','The Tretyakov canvas'),t('Этюд фигуры Европы','A study for the figure of Europa')],1,
+      t('В лоте 54 указаны сангина и бумага. У музейной картины другая основа и другие размеры. В каталоге Sotheby’s ищите размеры листа без рамы.',
+        'Lot 54 is a red chalk drawing on paper. The museum painting has a different support and dimensions. Use the unframed measurements at Sotheby’s.')],
+    [t('Встретилось авторское повторение. Совпали автор, сюжет и год. Можно объединить записи?', 'An artist repeated the composition in the same year. Can you merge the records?'),
+      [t('Нет, сверю инвентарный номер и провенанс','No, check the accession number and provenance'),t('Да, Серов повторил собственную работу','Yes, Serov repeated his own work')],0,
+      t('У авторского повторения своя история владения. В ГТГ полотно № 1535 поступило в 1911 году от О. Ф. Серовой. Для рисунка Sotheby’s указывает в провенансе Евгения Левитина.',
+        'An autograph repetition has its own ownership history. The gallery acquired no. 1535 from O. F. Serova in 1911. Sotheby’s lists Evgeny Levitin in the drawing’s provenance.')],
+    [t('Как подтвердить выставочный экземпляр?', 'How can you identify the version in a show?'),
+      [t('Найти фамилию на афише','Find Serov’s name on the poster'),t('Сверить лист экспонатов с карточкой ГТГ','Compare the checklist with the museum record')],1,
+      t('Ищите в списке экспонатов номер 1535, музей, технику и размеры. По этим двум документам показ именно этого холста установить нельзя.',
+        'Look for no. 1535, the lender, medium and dimensions in the exhibition checklist. These two records alone cannot establish a display of this canvas.')]
+  ];
+  panel.open=previous?previous.open:location.hash==='#school/onview-russia';
+  panel.innerHTML=`<summary>
+    <span class="sc-ov-cap">${t('Практикум · Российские собрания · 3 вопроса','Workshop · Russian collections · 3 questions')}</span>
+    <span class="sc-ov-title">${t('ON VIEW · Серов. Что продали на торгах?','ON VIEW · Serov. Which work went to auction?')}</span>
+    </summary>
+    <div class="sc-ov-body">
+    <div class="sc-ov-docs"><article><h2>${t('Третьяковская галерея','Tretyakov Gallery')}</h2>
+      <p>${t('Инв. ','Inv. ')}${esc(m.inventory)} · ${t('Москва','Moscow')}</p>
+      <blockquote>${esc(ovArtist(w))} · <i>${esc(ovTitle(w))}</i>, ${esc(w.year)}<br>${esc(t(...w.medium))} · ${esc(ovSize(w))}</blockquote>
+      <p>${esc(t(...m.provenance))}</p>${ovSource(m.url,t('Каталог ГТГ','Museum catalogue'))}</article>
+      <article><h2>Sotheby’s · ${t('Лондон','London')}</h2>
+      <p>${ovDate('2025-11-25')} · ${t('Лот 54','Lot 54')}</p>
+      <blockquote lang="en">Valentin Alexandrovich Serov · <i>Nude, Study for The Rape of Europe</i>, 1910<br>sanguine on paper laid on card · 42.5 × 26.5 cm</blockquote>
+      <p>${t('Сангина на бумаге, наклеенной на картон. Размер в раме 63,5 × 49,5 см.','The framed drawing measures 63.5 × 49.5 cm.')}</p>
+      ${ovSource(m.extraUrl,t('Каталог и провенанс лота','Lot and provenance'))}</article>
+      <aside><h3>${t('Один замысел, несколько вещей','One composition, several objects')}</h3>
+        ${t('Третьяковская галерея описывает работу над эскизами, а Sotheby’s упоминает несколько вариантов композиции. Определите, какой документ относится к каждому предмету.',
+          'The gallery describes Serov’s preparatory sketches. Sotheby’s mentions several versions of the composition. Match each document to its object.')}</aside>
+    </div><div class="sc-ov-quiz">
+      ${tasks.map(([question,answers],i)=>`<fieldset><legend><span class="sc-ov-cap">0${i+1}</span> ${esc(question)}</legend>
+        ${answers.map((answer,j)=>`<label><input type="radio" name="sc-ov-ru-${i}" value="${j}">${esc(answer)}</label>`).join('')}
+        <p role="status"></p></fieldset>`).join('')}
+      <a href="#onview/${w.id}">${t('К музейной записи','Museum record')} →</a>
+      <a href="#onview/ru-gauguin-nave-nave-moe">${t('Сравнить с подтверждённой продажей Гогена','Compare with Gauguin’s documented sale')} →</a>
+    </div></div>`;
+  $$('fieldset',panel).forEach((group,i)=>{
+    const explain=()=>{
+      const right=+($('input:checked',group).value)===tasks[i][2],p=$('[role="status"]',group);
+      p.classList.toggle('correct',right);
+      p.textContent=(right?t('Верно. ','Correct. '):t('Проверьте ещё раз. ','Look again. '))+tasks[i][3];
+    };
+    group.addEventListener('change',explain);
+    const old=previous&&$(`[name="sc-ov-ru-${i}"]:checked`,previous);
+    if(old){$(`input[value="${old.value}"]`,group).checked=true;explain();}
+  });
+}
 function renderSchool(){const el=$('#v-school');if(!el)return;const S=scS();const D=scDone();const paths=S.paths||[];const total=paths.reduce((a,p)=>a+(p.lessons||[]).length,0);const done=Object.keys(D).filter(k=>D[k]).length;
   const kinds=[...new Set((S.courses||[]).map(c=>c.kind).filter(Boolean))];const akinds=[...new Set((S.archives||[]).map(a=>a.kind).filter(Boolean))];
-  const previousWorkshop=$('#sc-onview',el);
+  const previousWorkshop=$('#sc-onview',el),previousRussia=$('#sc-onview-ru',el);
   el.innerHTML=`<h1 id="h-school">The School</h1>
   <details id="sc-onview" data-l10n="no"></details>
+  <details id="sc-onview-ru" data-l10n="no"></details>
   <p class="lead">Ground under the feet. A person entering the art market needs to know where the records are, where the money moves, what the sanctions and the trade rules forbid and allow, and how the trade itself judges skill. This section teaches it with the terminal’s own engines: five paths of ten lessons, each with an exercise and an answer from an opened page; the daily drills of the Eye; the archives and the datasets with their access and cost; the skills the houses advertise; the courses with the price where the school itself states it; and what the trade says the education on offer lacks. ${S.asof?`Research of ${esc(fdate(S.asof))}.`:''}</p>
   <div class="sc-prog"><b>${done}</b> of ${total} lessons marked done on this device${done?` <button class="lk" id="scReset">reset</button>`:''}</div>
   <nav class="sc-nav" aria-label="The School’s sections">${[['paths','The paths'],['drills','The drills'],['ground','The ground'],['archives','The archives and the data'],['skills','The skills by role'],['courses','The courses'],['reading','The reading'],['critique','What the trade says']].map(x=>`<a href="#school" data-sc-jump="${x[0]}">${x[1]}</a>`).join('')}</nav>
@@ -126,6 +181,7 @@ function renderSchool(){const el=$('#v-school');if(!el)return;const S=scS();cons
   <section class="sc-sec" id="sc-critique"><h2>What the trade says the education lacks</h2><div class="sc-crit">${(S.critique||[]).map(c=>`<div class="sc-c"><h3>${esc(c.n)}</h3><p>${esc(c.what)}</p><p class="faint">${esc(c.who||'')}</p>${(c.src||[]).length?`<div class="src">${scSrcs(c.src,2)}</div>`:''} ${scFlag(c.vf)}</div>`).join('')}</div>
    ${(S.unconfirmed||[]).length?`<details class="sc-unc"><summary>What could not be confirmed (${S.unconfirmed.length})</summary><ul>${S.unconfirmed.map(u=>`<li>${esc(u)}</li>`).join('')}</ul></details>`:''}</section>`;
   scOnViewLesson($('#sc-onview',el),previousWorkshop);
+  scOnViewRussia($('#sc-onview-ru',el),previousRussia);
   el.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.scDone){const d=scDone();d[t.dataset.scDone]=t.checked;store.set('school.done',d);const li=t.closest('.sc-lesson');if(li)li.classList.toggle('done',t.checked);const det=t.closest('.sc-path');if(det){const c=det.querySelector('.sc-cnt');const n=det.querySelectorAll('input[data-sc-done]:checked').length,N=det.querySelectorAll('input[data-sc-done]').length;if(c)c.textContent=`${n}/${N}`;}const pr=$('.sc-prog b',el);if(pr)pr.textContent=String(Object.values(scDone()).filter(Boolean).length);}});
   if(!el.__scBound){el.__scBound=1;el.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;
     if(t.dataset.scJump){e.preventDefault();const s=$('#sc-'+t.dataset.scJump,el);if(s)scrollToEl(s);return;}

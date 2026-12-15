@@ -12,7 +12,7 @@ interface OnViewSale extends OnViewSource {
   price: number
   currency: 'USD' | 'GBP' | 'HKD' | 'EUR'
 }
-type OnViewShow = OnViewSource & {title: string, venue: string} & (
+type OnViewShow = OnViewSource & {title: string, venue: string, venueId?: string, titleRu?:string, venueRu?:string} & (
   {from: string, to: string, permanent?: false} |
   {permanent: true, from?: never, to?: never}
 )
@@ -26,7 +26,7 @@ interface OnViewImage {
   url: string
   rights: string
 }
-interface OnViewWork {
+interface OnViewIdentity {
   image?: OnViewImage
   hammerYear?: string
   hammerTitle?: string
@@ -35,9 +35,10 @@ interface OnViewWork {
   artistRu: string
   title: string
   year: string
+  yearRu?: string
+  checkAccess?: string
   medium: OnViewText
   size: string
-  sale: OnViewSale
   show: OnViewShow | null
   checked: string
   note: OnViewText
@@ -62,3 +63,42 @@ declare function glbPlateDraw(c:CanvasRenderingContext2D,theme:object,view:objec
 declare const GLOBE_COUNTRIES: string[]
 declare const NE_LAND: number[][]
 declare function rlUrl(style:string):string|null
+
+interface OnViewWork extends OnViewIdentity {
+  sale: OnViewSale
+  titleRu?: never
+  collection?: never
+}
+interface OnViewMuseum extends OnViewIdentity {
+  sale?: never
+  titleRu: string
+  collection: {
+    historicSale?: {date:string, city:string, label:OnViewText, url:string, lot:string}
+    venueId:string, inventory?:string, url:string, provenance:OnViewText, extraUrl?:string
+  }
+}
+type OnViewItem = OnViewWork | OnViewMuseum
+interface OnViewVenue {
+  venueId:string
+  city:string
+  name:OnViewText
+  address:OnViewText
+  lat:number
+  lon:number
+  url:string
+}
+interface OnViewEvent {
+  id:string
+  venueId:string
+  category:'exhibition'|'premiere'|'auction'|'date'|'lecture'
+  title:OnViewText
+  from:string
+  to:string
+  checked:string
+  url:string
+  description:[OnViewText,OnViewText]
+  workIds:string[]
+}
+type OnViewPin = OnViewItem | OnViewEvent | {origin:string, destination:string}
+declare function setHash(hash:string,push?:boolean):boolean
+declare function scrollToEl(el:HTMLElement):void

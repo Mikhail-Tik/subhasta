@@ -1,0 +1,389 @@
+/* City calendar. Coordinates and address belong to the building. A loan or an
+   event points to a building without changing the collection's address. */
+const ovRussia=['Moscow','Saint Petersburg'];
+/** @type {Record<string,string>} */
+const ovSlugs=Object.fromEntries(Object.keys(OV_TIME_ZONES).map(city=>[city,city.toLowerCase().replaceAll(' ','-')]));
+// Share one instant across an entire render, even at midnight.
+/** @type {Map<string,string>} */
+const ovDays=new Map();
+let ovDayMinute=-1;
+function ovRefreshDays(){
+  const at=new Date(),minute=Math.floor(+at/60000);
+  if(ovDayMinute===minute)return;
+  ovDayMinute=minute;
+  for(const city of Object.keys(OV_TIME_ZONES))ovDays.set(city,ovVenueDay(city,at));
+}
+/** @type {Record<string,OnViewText>} */
+const ovCategories={
+  all:['Все события','All events'],exhibition:['Выставки','Exhibitions'],
+  premiere:['Музейные премьеры','Museum premieres'],auction:['Аукционы и ярмарки','Auctions & fairs'],
+  date:['Культурные и исторические даты','Cultural & historical dates'],lecture:['Лекции и симпозиумы','Lectures & symposia']
+};
+/** @param {OnViewPin|undefined} w */
+function ovOrigin(w){
+  if(!w)return '';
+  if('origin' in w)return w.origin;
+  if('venueId' in w)return ovVenue(w.venueId).city;
+  return w.sale?w.sale.city:ovVenue(w.collection.venueId).city;
+}
+// Historical lots can have three distinct places. The arc joins sale to
+// display. The collection city stays separately searchable and countable.
+/** @param {OnViewPin|undefined} w */
+function ovRouteStart(w){
+  return w&&'collection' in w&&w.collection?.historicSale?w.collection.historicSale.city:ovOrigin(w);
+}
+/** @param {OnViewPin|undefined} w */
+const ovDestination=w=>w&&'destination' in w?w.destination:w&&'show' in w?w.show?.city||'':'';
+/** @param {OnViewItem} w */
+const ovTitle=w=>ovText(w.titleRu||w.title,w.title);
+/** @param {OnViewShow} x */
+const ovShowName=x=>ovText(x.titleRu||x.title,x.title);
+/** @param {OnViewShow} x */
+const ovHall=x=>x.venueId?ovText(...ovVenue(x.venueId).name):ovText(x.venueRu||x.venue,x.venue);
+/** @param {OnViewEvent} event */
+function ovEventStatus(event){
+  const day=ovDays.get(ovOrigin(event))||NOW;
+  if(day<event.from)return 'upcoming';
+  return day>event.to?'ended':'current';
+}
+/** @param {OnViewEvent} event */
+function ovPeriod(event){
+  if(event.from===event.to)return ovDate(event.from);
+  return ovDate(event.from,event.from.slice(0,4)===event.to.slice(0,4))+' — '+ovDate(event.to);
+}
+/** @param {OnViewEvent} event */
+function ovEventLabel(event){
+  const status=ovEventStatus(event);
+  const label=status==='current'?ovText('Идёт сейчас','On now'):status==='upcoming'?ovText('Скоро откроется','Coming up'):ovText('Архив','Archive');
+  return `<span class="ov-badge ${status}">${label}</span>`;
+}
+/** @param {OnViewVenue} v */
+function ovAddress(v){
+  const t=ovText;
+  return `<span class="ov-address" data-ov-venue="${v.venueId}">${esc(t(...v.address))}
+    ${ovRussia.includes(v.city)?`<span class="ov-soon" aria-disabled="true">${t('Прогулка по городу · скоро','City walk · coming soon')}</span>`:''}</span>`;
+}
+/** @param {string} [path] */
+function ovOpen(path=''){
+  const fromWork=!!ovState.work;
+  ovState.work=ovWorks.get(path);
+  if(fromWork&&!path)return;
+  if(ovState.work)return;
+  const [layer,slug]=path.split('/');
+  if(layer==='events'||layer==='russia'){
+    if(layer==='events'&&slug){
+      const entry=OV_EVENTS.find(e=>e.id===slug);
+      if(entry){
+        ovState.calendar=true;
+        Object.assign(ovDiary,{event:entry,direct:true,live:false,city:ovOrigin(entry),category:'all',venue:''});
+        return;
+      }
+    }
+    const city=(layer==='events'?Object.keys(ovSlugs):ovRussia).find(c=>ovSlugs[c]===slug)||'';
+    if(layer==='events'){
+      ovState.calendar=true;
+      ovDiary.direct=false;ovDiary.live=false;ovDiary.city=city;
+      ovDiary.category='all';ovDiary.venue='';ovDiary.event=undefined;
+    }else{
+      ovState.calendar=false;
+      Object.assign(ovState,{q:'',city,house:'',venue:'',russia:true,status:'all',pilot:false,pick:undefined,catalogue:false});
+    }
+  }else if(!path){
+    ovState.calendar=false;
+    if(!ovState.russia)return;
+    ovState.russia=false;ovState.city='';ovState.venue='';
+  }
+}
+function ovHash(){
+  if(ovState.work)return 'onview/'+ovState.work.id;
+  if(ovState.calendar&&ovDiary.event&&ovDiary.direct)return 'onview/events/'+ovDiary.event.id;
+  const slug=ovSlugs[ovState.calendar?ovDiary.city:ovState.city];
+  const layer=ovState.calendar?'/events':ovState.russia?'/russia':'';
+  return 'onview'+layer+(layer&&slug?'/'+slug:'');
+}
+/** @param {OnViewVenue} v */
+const ovVenueName=v=>ovText(...v.name);
+/** @param {string} city */
+function ovCities(city){
+  const t=ovText;
+  return `<div class="ov-places">${ovRussia.map(name=>`<button type="button" data-ov-focus="${name}" aria-pressed="${city===name}">${ovCity(name)}</button>`).join('')}
+    <button type="button" data-ov-focus="" aria-pressed="${!city&&!ovState.russia}">${t('Весь мир','Worldwide')}</button></div>`;
+}
+function ovHeader(){
+  const t=ovText,calendar=ovState.calendar;
+  return `<header class="ov-head"><div><h1>ON VIEW</h1><p>${t('Собрания, торги и выставки','Collections, auctions and exhibitions')}</p></div>
+    <div class="ov-modes">${[t('Маршруты работ','Artwork routes'),t('Афиша и события городов','City calendar')].map((name,i)=>
+      `<button aria-pressed="${calendar===!!i}" data-ov-layer="${i}">${ovIcon(i?'calendar':'globe')} ${name}</button>`).join('')}</div></header>`;
+}
+/** @param {HTMLElement} el */
+function ovBindLayers(el){
+  $$('[data-ov-layer]',el).forEach(b=>b.onclick=()=>{
+    const calendar=b.dataset.ovLayer==='1';
+    if(calendar===ovState.calendar)return;
+    const city=calendar?ovState.city:ovDiary.city;
+    if(calendar){
+      if(!city||OV_EVENTS.some(e=>ovOrigin(e)===city))Object.assign(ovDiary,{city,category:'all',event:undefined,venue:'',live:false,direct:false});
+    }else if(ovAllCities.includes(city)){
+      Object.assign(ovState,{city,russia:ovRussia.includes(city),venue:'',q:'',house:'',status:'all',pilot:false,pick:undefined,catalogue:false});
+    }else{
+      Object.assign(ovState,{city:'',russia:false,venue:''});
+    }
+    ovState.calendar=calendar;
+    setHash(ovHash(),true);
+    ovCatalogue(el);
+    focusEl($('[data-ov-layer][aria-pressed=true]',el));
+  });
+}
+/** @param {OnViewPin} pin @param {string} city */
+function ovBuilding(pin,city){
+  if('origin' in pin)return '';
+  if('venueId' in pin)return pin.venueId;
+  return pin.show?.city===city&&pin.show.venueId?pin.show.venueId:ovOrigin(pin)===city?pin.collection?.venueId:'';
+}
+/** @param {string} city @param {OnViewPin[]} records @param {string} selected @param {(id:string)=>void} apply */
+function ovBuildings(city,records,selected,apply){
+  const el=$('#ov-buildings'),t=ovText;
+  const counts=new Map();
+  for(const record of records){
+    if('origin' in record)continue;
+    const id=ovBuilding(record,city);
+    if(!id)continue;
+    const group=counts.get(id)||{total:0,live:0};
+    group.total++;
+    if('venueId' in record?ovEventStatus(record)==='current':record.show?.city===city&&ovAvailable(record))group.live++;
+    counts.set(id,group);
+  }
+  el.hidden=!counts.size;
+  if(!counts.size){el.innerHTML='';return;}
+  const groups=[...counts].sort((a,b)=>b[1].live-a[1].live||b[1].total-a[1].total);
+  const active=groups.reduce((sum,[,v])=>sum+v.live,0);
+  const inset=ovInset(groups.map(([id])=>id),selected,new Set(groups.filter(([,g])=>g.live).map(([id])=>id)));
+  el.innerHTML=`<div><h2>${esc(ovCity(city))}</h2><small>${t('Площадок','Venues')} · ${groups.length} <span>${t('Сейчас','On now')} · ${active}</span></small>${inset}</div>
+    <div class="ov-venues">${groups.map(([id,count],i)=>{
+      const v=ovVenue(id);
+      return `<button type="button" class="${count.live?'live':''}" data-ov-building="${id}" aria-pressed="${selected===id}" title="${esc(t(...v.address))}">
+        ${inset?`<span>${i+1}</span>`:''}${esc(ovVenueName(v))} <b>${count.total}</b>${count.live?`<small>${t('Сейчас','On now')} · ${count.live}</small>`:''}</button>`;
+    }).join('')}</div>`;
+  // Each number has a keyboard-accessible counterpart in the venue list.
+  el.querySelectorAll('[data-ov-marker]').forEach(mark=>mark.addEventListener('click',()=>{
+    const id=mark.getAttribute('data-ov-marker');
+    $('[data-ov-building="'+id+'"]',el).click();
+  }));
+  $$('[data-ov-building]',el).forEach(b=>b.onclick=()=>{
+    const id=b.dataset.ovBuilding||'';
+    apply(id===selected?'':id);
+    const next=$('[data-ov-building="'+id+'"]',el);
+    if(next)focusEl(next);
+  });
+}
+/** @type {{city:string,category:string,venue:string,direct?:boolean,live?:boolean,event?:OnViewEvent}} */
+const ovDiary={city:'',category:'all',venue:''};
+/** @param {OnViewEvent} event */
+function ovConnections(event){
+  if(!event.workIds.length)return '';
+  const t=ovText;
+  return `<div class="ov-links"><span>${event.category==='auction'?t('Лоты торгов','Auction lots'):t('Работы в каталоге','Related works')} · ${event.workIds.length}</span>
+    ${event.workIds.map(id=>{
+      const work=ovWorks.get(id);
+      return work?`<a href="#onview/${id}">${esc(ovArtist(work))} · <i>${esc(ovTitle(work))}</i> →</a>`:'';
+    }).join('')}</div>`;
+}
+/** @param {HTMLElement} el */
+function ovCalendar(el){
+  const t=ovText,diary=ovDiary;
+  const cities=[...new Set(OV_EVENTS.map(ovOrigin))].sort((a,b)=>ovCity(a).localeCompare(ovCity(b),L10N.lang));
+  el.innerHTML=ovHeader()+`<div class="ov-controls">${ovCities(diary.city)}
+    <select id="ov-event-city" aria-label="${t('Город события','Event city')}">
+    <option value="">${t('Все города','All cities')}</option>${cities.map(c=>`<option value="${esc(c)}">${esc(ovCity(c))}</option>`).join('')}</select></div>
+    ${ovAtlas(true)}<div class="ov-pills ov-categories"><button data-ov-live>${t('Идёт сейчас','On now')}</button>${Object.entries(ovCategories).map(([id,title])=>`<button data-ov-category="${id}">${t(...title)}</button>`).join('')}</div>
+    <section id="ov-buildings" hidden></section>
+    <div class="ov-agenda-head"><h2>${t('Календарь','Calendar')}</h2><span id="ov-count" role="status"></span></div>
+    <ul id="ov-agenda"></ul>`;
+  ovBindLayers(el);
+  const select=/** @type {HTMLSelectElement} */($('#ov-event-city',el));
+  /** @type {OnViewEvent[]} */
+  let visible=[];
+  /** @param {OnViewEvent|undefined} e */
+  function pick(e){
+    diary.event=e;
+    if(diary.direct)setHash(ovHash());
+    ovScene?.set(e,diary.city,diary.city);
+    $$('[data-ov-programme]',el).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ovProgramme===e?.id)));
+    $$('.ov-step button',el).forEach(b=>{if(b instanceof HTMLButtonElement)b.disabled=visible.length<2;});
+    $('.ov-number',el).textContent=e?ovCity(ovOrigin(e))+' · '+(visible.indexOf(e)+1)+' / '+visible.length:t('Афиша','City calendar');
+    const panel=$('#ov-feature',el);
+    if(!e){
+      panel.innerHTML=`<h2>${t('Событий не найдено','No events found')}</h2><button class="ov-clear">${t('Показать все события','Show all events')}</button>`;
+      $('.ov-clear',panel).onclick=()=>{diary.category='all';diary.live=false;focusCity('');};
+      return;
+    }
+    const v=ovVenue(e.venueId);
+    panel.innerHTML=`<p class="ov-dates">${ovEventLabel(e)} · ${ovPeriod(e)}</p>
+      <h2>${esc(t(...e.title))}</h2><h3>${esc(ovVenueName(v))}</h3>${ovAddress(v)}
+      ${e.description.map(par=>`<p class="ov-blurb">${esc(t(...par))}</p>`).join('')}
+      ${e.workIds.length?`<details class="ov-artlist"><summary>${t('Связанные работы','Related works')} · ${e.workIds.length}</summary>${ovConnections(e)}</details>`:''}
+      <div class="ov-end">${ovSource(e.url,t('У организатора →','Organiser’s page →'))}<time datetime="${e.checked}">${ovChecked(e)}</time></div>`;
+  }
+  function refresh(){
+    ovRefreshDays();
+    select.value=diary.city;
+    $$('[data-ov-category]',el).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ovCategory===diary.category)));
+    $$('[data-ov-focus]',el).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ovFocus===diary.city)));
+    $('[data-ov-live]',el).setAttribute('aria-pressed',String(!!diary.live));
+    const matches=OV_EVENTS.filter(e=>(!diary.live||ovEventStatus(e)==='current')&&(diary.category==='all'||e.category===diary.category));
+    ovScene?.filter(matches);
+    const local=matches.filter(e=>!diary.city||ovOrigin(e)===diary.city);
+    ovBuildings(diary.city,local,diary.venue,id=>{diary.venue=id;refresh();});
+    const order={current:0,upcoming:1,ended:2};
+    visible=local.filter(e=>!diary.venue||e.venueId===diary.venue).sort((a,b)=>{
+      const aState=ovEventStatus(a),bState=ovEventStatus(b);
+      return order[aState]-order[bState]||(aState==='ended'?b.to.localeCompare(a.to):aState==='current'?a.to.localeCompare(b.to):a.from.localeCompare(b.from));
+    });
+    $('#ov-count',el).textContent=visible.length+' / '+OV_EVENTS.length;
+    $('#ov-agenda',el).innerHTML=visible.map(e=>{
+      const v=ovVenue(e.venueId);
+      return `<li><div>${ovEventLabel(e)}<p>${ovPeriod(e)}</p></div>
+        <div><span class="ov-caption">${t(...ovCategories[e.category])}</span>
+          <button data-ov-programme="${e.id}">${esc(t(...e.title))} ${ovIcon('next')}</button>
+          ${ovConnections(e)}</div><div>${esc(ovCity(v.city))} · ${esc(ovVenueName(v))}${ovAddress(v)}
+          ${ovSource(e.url,t('Страница события →','Event page →'))}</div></li>`;
+    }).join('')||`<li class="ov-empty">${t('Попробуйте другой город или категорию.','Try a different city or category.')}</li>`;
+    $$('[data-ov-programme]',el).forEach(b=>b.onclick=()=>{
+      diary.direct=true;pick(visible.find(e=>e.id===b.dataset.ovProgramme));
+      const target=$('#ov-feature',el);
+      target.tabIndex=-1;focusEl(target);scrollToEl(innerWidth<=800?target:$('.ov-atlas',el));
+    });
+    pick(visible.find(e=>e===diary.event)||visible[0]);
+  }
+  /** @param {string} city */
+  function focusCity(city){
+    diary.direct=false;diary.city=city;diary.venue='';diary.event=undefined;
+    setHash(ovHash());refresh();
+  }
+  select.onchange=()=>focusCity(select.value);
+  $('[data-ov-live]',el).onclick=()=>{diary.live=!diary.live;diary.venue='';refresh();};
+  $$('[data-ov-focus]',el).forEach(b=>b.onclick=()=>focusCity(b.dataset.ovFocus||''));
+  $$('[data-ov-step]',el).forEach(b=>b.onclick=()=>{
+    const index=diary.event?visible.indexOf(diary.event):0;
+    pick(visible[(index+Number(b.dataset.ovStep)+visible.length)%visible.length]);
+  });
+  $$('[data-ov-category]',el).forEach(b=>b.onclick=()=>{
+    diary.category=b.dataset.ovCategory||'all';diary.venue='';
+    if(diary.category==='all')diary.live=false;
+    refresh();
+  });
+  ovScene=ovMakeGlobe($('.ov-map',el),OV_EVENTS,name=>focusCity(name===diary.city?'':name));
+  refresh();
+}
+
+/** @param {OnViewItem} w */
+function ovLinkedEvents(w){
+  const events=OV_EVENTS.filter(e=>e.workIds.includes(w.id));
+  if(!events.length)return '';
+  return `<section class="ov-related"><h2 class="ov-caption">${ovText('В афише','In the calendar')}</h2>
+    ${events.map(e=>`<a href="#onview/events/${e.id}">${esc(ovCity(ovOrigin(e)))} · ${esc(ovText(...e.title))} · ${e.from.slice(0,4)} →</a>`).join('')}</section>`;
+}
+/** @param {OnViewMuseum} w */
+function ovMuseumStory(w){
+  const t=ovText,v=ovVenue(w.collection.venueId),x=w.show,sale=w.collection.historicSale;
+  return `<h2>${esc(ovArtist(w))}</h2><p class="ov-feature-title"><i>${esc(ovTitle(w))}</i>, ${esc(ovYear(w))}</p>
+    <div class="ov-journey"><div>${sale?`${esc(ovCity(sale.city))} <em>${sale.date.slice(0,4)}</em>
+      <small>${esc(t(...sale.label))} · ${t('Лот ','Lot ')}${esc(sale.lot)}</small>`:
+      `${esc(ovCity(v.city))} <em>${t('Собрание','Collection')}</em><small>${esc(ovVenueName(v))}</small>`}</div>
+      ${x?`<p>${ovCaution(w)?t('В зале временная выставка. Уточните доступность.','Temporary exhibition in this room. Check access.'):x.permanent?t('Сверьте доступность зала перед визитом','Check gallery access before visiting'):ovDates(x)}</p>
+        <div>${esc(ovCity(x.city))}<small>${esc(ovShowName(x))}</small></div>`:`<p>${t('Место в экспозиции не подтверждено','Gallery display unconfirmed')}</p>`}
+    </div>
+    <div class="ov-end">${ovBadge(w)}<a href="#onview/${w.id}">${t('Открыть карточку','View work')} ${ovIcon('next')}</a></div>`;
+}
+/** @param {HTMLElement} el @param {OnViewMuseum} w */
+function ovMuseumRecord(el,w){
+  const t=ovText,x=w.show,m=w.collection,v=ovVenue(m.venueId),sale=m.historicSale;
+  const gap=t('В документах есть пробелы. Музейный адрес сам по себе не подтверждает, где работа находится сегодня.',
+    'The record has gaps. A museum address alone does not establish the work’s whereabouts today.');
+  const museum=esc(ovVenueName(v)),city=esc(ovCity(v.city));
+  const exhibition=x?.venueId?ovVenue(x.venueId):undefined;
+  const address=exhibition?ovAddress(exhibition):'';
+  const link=ovState.calendar?'events':ovState.russia?'russia':'';
+  const back=link?'#onview/'+link:'#onview';
+  el.innerHTML=`<article id="ov-record">
+    <header><div class="ov-rail"><a href="#onview">← ON VIEW · ${ovState.calendar?t('Афиша','Calendar'):t('Каталог','Catalogue')}</a>
+      ${ovBadge(w)}</div>
+      <p class="ov-caption">${esc(ovArtist(w))} · ${esc(ovYear(w))}</p>
+      <h1>${esc(ovTitle(w))}</h1><p class="ov-medium">${esc(t(...w.medium))} · ${esc(ovSize(w))}${m.inventory?' · '+t('Инв. ','Inv. ')+esc(m.inventory):''}</p>
+    </header>
+    <div class="ov-diptych">
+      <div class="ov-object">${ovFrame(w)}${ovCredit(w,true)}</div>
+      <div class="ov-mini">${ovMapShell(false,!sale)}<p>${sale?t('Архивные торги и музейный показ. Маршрут перевозки неизвестен.','Historic auction and museum display. Transport route unknown.'):t('Город собрания и документированные показы. Перед визитом уточните доступность зала.','Collection and confirmed displays. Check gallery access before visiting.')}</p></div>
+    </div>
+    <section class="ov-timeline"><h2 class="ov-caption">${t('История произведения','Object history')}</h2>
+      <div class="ov-track">
+        <button data-ov-event="source">${sale?ovDate(sale.date):city}<small>${sale?esc(ovCity(sale.city))+' · '+esc(t(...sale.label)):museum}</small></button>
+        <button data-ov-event="gap" class="ov-gap">${t('История хранения','Storage history')}<small>${t('Сведения неполны','Incomplete record')}</small></button>
+        ${x?`<button data-ov-event="show" class="ov-point">${x.permanent?ovLabel('permanent'):ovDates(x)}<small>${esc(ovCity(x.city))}</small></button>`:''}
+      </div><p class="ov-evidence" role="status"></p></section>
+    <div class="ov-docs">
+      <section><h2 class="ov-caption">${t('Собрание и провенанс','Collection and provenance')}</h2>
+        <h3>${museum}, ${city}</h3>${ovAddress(v)}<p>${esc(t(...m.provenance))}</p>
+        ${sale?`<small>${t('Архивные торги','Historical sale')} · ${esc(t(...sale.label))} · ${t('Лот ','Lot ')}${sale.lot} · ${ovDate(sale.date)}. ${t('Сведения о комиссии отсутствуют.','Buyer’s premium undocumented.')}</small>`:''}
+        <div>${ovSource(m.url,t('Музейный каталог','Museum record'))}
+          ${ovSource(v.url,t('Площадка и адрес','Venue and address'))}
+          ${m.extraUrl?ovSource(m.extraUrl,w.id==='ru-serov-europa'?t('Для сравнения · этюд Sotheby’s','Compare · Sotheby’s study'):t('Дополнительный источник','Supporting record')):''}
+          ${sale&&sale.url!==m.url?ovSource(sale.url,t(...sale.label)+' · '+t('Лот ','Lot ')+sale.lot):''}</div>
+      </section>
+      <section><h2 class="ov-caption">${t('Публичный показ','Public display')}</h2>
+        ${x?`<h3>${esc(ovShowName(x))}</h3><p>${esc(ovHall(x))}, ${esc(ovCity(x.city))}</p>${address}
+          <p class="ov-range">${ovDates(x)}</p><small>${ovCaution(w)?esc(t(...w.note)):x.permanent?t('Музей может временно снять работу с экспозиции. Проверьте зал перед визитом.','Works can be temporarily removed. Check the gallery before visiting.'):ovLabel(ovStatus(w))}</small>
+          <div>${ovSource(x.url,t('Сведения о показе','Display record'))}${x.extraUrl?ovSource(x.extraUrl,t('Материалы показа','Supporting documents')):''}</div>`:
+          `<h3>${ovLabel('missing')}</h3><p>${t('Музей включил работу в каталог. Отдельного подтверждения показа в зале у нас пока нет.','The museum catalogues this work. We have yet to verify a gallery display.')}</p>`}
+      </section>
+    </div>
+    <div class="ov-foot"><time datetime="${w.checked}">${ovChecked(w)}</time>${w.id==='ru-serov-europa'?`<a href="#school/onview-russia">${t('Разбор в The School','The School workshop')} →</a>`:''}</div>
+    ${ovLinkedEvents(w)}${ovMethod(w)}
+  </article>`;
+  const route=sale?{origin:sale.city,destination:x?.city||v.city}:w;
+  ovScene=ovMakeGlobe($('.ov-map',el),[route]);
+  /** @param {string} step */
+  function select(step){
+    $$('[data-ov-event]',el).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ovEvent===step)));
+    $('.ov-evidence',el).textContent=step==='source'?t(...m.provenance):step==='show'&&x?[ovShowName(x),ovHall(x),ovLabel(ovStatus(w))].join(' · '):gap;
+    ovScene?.set(route,step==='source'?sale?.city||v.city:step==='show'&&x?x.city:'');
+  }
+  $$('[data-ov-event]',el).forEach(b=>b.onclick=()=>select(b.dataset.ovEvent||'gap'));
+  select(sale?'gap':'source');
+}
+
+// Local tangent-plane diagram in kilometres. Keep the anchor at the true
+// coordinate, then move overlapping number labels onto short leaders.
+/** @param {string[]} ids @param {string} selected @param {Set<string>} live */
+function ovInset(ids,selected,live){
+  if(ids.length<2)return '';
+  const sites=ids.map(ovVenue),north=Math.max(...sites.map(v=>v.lat));
+  const west=Math.min(...sites.map(v=>v.lon));
+  const points=sites.map(v=>({id:v.venueId,x:(v.lon-west)*111.32*Math.cos(north*ovRad),y:(north-v.lat)*111.13}));
+  const dx=Math.max(...points.map(p=>p.x)),dy=Math.max(...points.map(p=>p.y));
+  const k=Math.min(244/(dx||1),112/(dy||1));
+  /** @type {number[][]} */
+  const occupied=[];
+  const scale=[2,1,.5,.2,.1,.05,.01].find(d=>k*d<84)||.001;
+  /** @type {string[]} */
+  const leaders=[];
+  const labels=points.map(({x,y,id},i)=>{
+    x=150+(x-dx/2)*k;y=78+(y-dy/2)*k;
+    let a=x,b=y;
+    for(let j=1;j<=160;j++){
+      if(a>13&&a<268&&b>13&&b<136&&occupied.every(([u,v])=>Math.hypot(a-u,b-v)>26))break;
+      const angle=j*2.4;
+      a=x+Math.cos(angle)*8*Math.sqrt(j);b=y+Math.sin(angle)*8*Math.sqrt(j);
+    }
+    occupied.push([a,b]);
+    leaders.push(`<path d="M${x} ${y}L${a} ${b}" stroke="currentColor" stroke-dasharray="2 2"/>
+      <circle cx="${x}" cy="${y}" r="2" fill="currentColor"/>`);
+    return `<g data-ov-marker="${id}" class="${live.has(id)?'live':''} ${selected===id?'picked':''}"><title>${esc(ovVenueName(sites[i]))}</title>
+      <circle class="ov-locator" cx="${a}" cy="${b}" r="11.5"/><text x="${a}" y="${b+4}">${i+1}</text></g>`;
+  });
+  return `<svg viewBox="0 0 300 170" class="ov-inset" role="img" aria-label="${ovText('Схема площадок, север сверху','Venue map, north up')}">
+    <path class="ov-grid" d="M0 42.5H300M0 85H300M0 127.5H300M75 0V170M150 0V170M225 0V170"/>
+    <path d="M283 29v-17l-4 6m4-6 4 6M12 149v5h${k*scale}v-5" stroke="currentColor" fill="none"/>
+    <text x="283" y="41">N</text><text x="${38+k*scale}" y="157">${ovText(String(scale).replace('.',',')+' км',scale+' km')}</text>
+    ${leaders.join('')}${labels.join('')}</svg>`;
+}
