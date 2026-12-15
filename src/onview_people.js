@@ -400,7 +400,15 @@ function ovReturnToProof(el,key){
   const root=$('.op',el);
   const next=ovNextQuestion===key;
   ovNextQuestion='';
-  const hash=ovProofReturns.get(key);
+  // Only the history entry that opened the second label should reveal
+  // it on Back. Following a fresh link to the same pair starts collapsed.
+  const proof=history.state?.ovProof;
+  const returned=proof?.key===key&&typeof proof.hash==='string'?proof.hash:'';
+  if(returned){
+    const {ovProof:consumed,...rest}=history.state;
+    try{history.replaceState(Object.keys(rest).length?rest:null,'');}catch{}
+  }
+  const hash=returned||ovProofReturns.get(key);
   ovProofReturns.delete(key);
   root.onclick=event=>{
     if(event.button||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey||event.defaultPrevented)return;
@@ -410,13 +418,22 @@ function ovReturnToProof(el,key){
     const page=ovHash();
     if(a.hash==='#'+page)return;
     if(a.matches('.or-next,.or-turns a'))ovNextQuestion=a.hash.slice(1);
-    ovProofReturns.delete(page);ovProofReturns.set(page,a.matches('.or-next')?'next'+a.hash:a.hash);
+    ovProofReturns.delete(page);
+    if(a.closest('.on-more')){
+      try{
+        history.replaceState({...history.state,ovProof:{key:page,hash:a.hash}},'');
+        return;
+      }catch{} // Fall back to the same short-lived map as the main document.
+    }
+    ovProofReturns.set(page,a.matches('.or-next')?'next'+a.hash:a.hash);
     if(ovProofReturns.size>32)ovProofReturns.delete([...ovProofReturns.keys()][0]);
   };
   // The next unanswered round can change while the reader is away.
   const target=next?$('#or-question',root):hash?.startsWith('next#')?$('.or-next,#or-again',root):
     hash?$$('a',root).find(a=>a.getAttribute('href')===hash):null;
   if(!target)return;
+  const folded=target.closest('details.on-more');
+  if(folded instanceof HTMLDetailsElement)folded.open=true;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     if(!target.isConnected||!target.getClientRects().length)return;
     focusEl(target);
