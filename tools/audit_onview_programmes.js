@@ -134,7 +134,10 @@ async function audit(){
       await click('.ow-find summary');await click('[data-find=friends]');
       await get('#ow-first').selectOption('art');await get('#ow-second').selectOption('books');
       const source=p.url();
-      const panel=get('.ow-pair').first();
+      // Repertoire changes can put a shorter pair ahead of the two
+      // buildings under test. Require the exact pair of programme choices.
+      const panel=ids.reduce((scope,id)=>scope.filter({has:get('[data-choose-event="'+id+'"]')}),get('.ow-pair'));
+      assert.equal(await panel.count(),1,route+' has both museum stops');
       for(const [i,id] of ids.entries()){
         const pick=panel.locator('.ow-pick').nth(i);
         await pick.locator('summary').click();

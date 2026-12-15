@@ -643,12 +643,26 @@ function ovLeadLabel(p,i){
   const v=ovVenue(p.stops[ovTaskSlots(p.stops.length)[i]]);
   return '0'+(i+1)+' · '+ovVenueName(v);
 }
-// Only the public prompt selected by the guest belongs in a reply.
-/** @param {OnViewPlan} p */
-function ovReplyText(p){
-  const i=ovOfferChoice(p),lens=ovLens(p.lensId),t=ovText;
-  return [t('Я иду! Подтверди, пожалуйста, моё место.','I’m in! Please confirm my spot.'),
-    ovTime(p),ovSessionSummary(p),i===undefined?'':t('Могу провести наблюдение ','I can lead observation ')+
+// Chat apps can omit both the link title and preview. Keep the public
+// meeting recognisable in the text. A decline never includes a role offer.
+/** @param {OnViewPlan} p @param {boolean} [decline] */
+function ovReplyText(p,decline=false){
+  const i=decline?undefined:ovOfferChoice(p),lens=ovLens(p.lensId),t=ovText;
+  const route=p.stops.map(id=>ovVenueName(ovVenue(id))).join(' → ');
+  const work=ovWorks.get(p.subject),chosen=ovSessions(p);
+  const programme=p.stops.flatMap(id=>{
+    const e=ovStopProgramme(p,id);
+    if(!e)return [];
+    const slot=chosen.find(s=>s.e.id===e.id);
+    return [t(...e.title)+(slot?' · '+ovDate(slot.day)+' · '+ovSlotText(e,slot.day,slot.at):'')];
+  });
+  return [decline?t('Спасибо за приглашение! Не смогу прийти. Если место за мной, освободи его, пожалуйста.',
+      'Thanks for inviting me! I can’t make it. If you’re holding a spot for me, please release it.'):
+      t('Я иду! Подтверди, пожалуйста, моё место.','I’m in! Please confirm my spot.'),
+    [ovTime(p),ovCity(ovVenue(p.stops[0]).city),route].join(' · '),
+    work?t('Тема · ','Theme · ')+ovTitle(work):'',
+    programme.length?t('В плане · ','In the plan · ')+programme.join(' / '):'',
+    i===undefined?'':t('Могу провести наблюдение ','I can lead observation ')+
       ovLeadLabel(p,i)+' · '+t(...lens.name)+'\n'+t(...lens.prompts[i])].filter(Boolean).join('\n');
 }
 /** @param {OnViewPlan} p */
@@ -658,7 +672,7 @@ function ovOffer(p){
   const prompts=ovLens(p.lensId).prompts;
   return `<details class="ow-offer ow-roles"${choice>=0?' open':''}>
     <summary>${t('Могу провести задание','Offer to lead an observation')}</summary>
-    <fieldset><legend>${t('Предложение попадёт только в ответ в чате. Для сброса черновика в этой вкладке выберите «Просто приду».','Your offer goes only in your chat reply. Select “Just joining” to clear the draft in this tab.')}</legend>
+    <fieldset><legend>${t('Предложение попадёт только в ответ «Я иду». Для сброса черновика в этой вкладке выберите «Просто приду».','Only a “Count me in” reply includes your offer. Select “Just joining” to clear the draft in this tab.')}</legend>
     ${[-1,0,1,2].map(i=>`<label><input type="radio" name="ow-lead" value="${i}"${i===choice?' checked':''}>
       <span>${i<0?t('Просто приду','Just joining'):esc(ovLeadLabel(p,i))+`<small>${esc(t(...prompts[i]))}</small>`}</span>
     </label>`).join('')}</fieldset>
@@ -895,8 +909,16 @@ function ovWalkView(el,p){
   const slotsKey=ovAttendanceKey(p);
   const latestCount=()=>Math.max(1,Math.min(10,Math.trunc(Number(ovLocal(slotsKey)[0]))||1));
   const confirmed=latestCount();
+  // Ignore a delayed copy fallback once a different reply has been requested.
+  let replyAttempt=0;
   /** @param {string} action @param {string} label @param {string} [attrs] */
   const btn=(action,label,attrs='')=>`<button data-ow="${action}" ${attrs}>${label}</button>`;
+  const ticketActions=[
+    !round&&btn('save',isSaved?t('Убрать из моих','Unsave'):join?t('Сохранить встречу','Save meeting'):t('Сохранить','Save')),
+    !join&&btn('share',t('Пригласить друзей','Invite friends'),'class="ow-primary"'+(timeIssue||confirmed>=p.capacity?' disabled':'')),
+    !join&&btn('postcard',t('Открытка · QR','Postcard · QR'),'aria-expanded="false" aria-controls="ow-postcard"'+(timeIssue||confirmed>=p.capacity?' disabled':'')),
+    p.when&&!timeIssue&&btn('ical',t('В календарь · .ics','Add to calendar · .ics'))
+  ].filter(Boolean).join('');
   /** @param {string} id @param {string} label @param {string} selected */
   const opt=(id,label,selected)=>`<option value="${id}"${id===selected?' selected':''}>${esc(label)}</option>`;
   // An event can be the subject or belong to any of the chosen stops.
@@ -1011,14 +1033,18 @@ function ovWalkView(el,p){
           ${ovArrivalPanel(p,arrivals)}
           ${another?ovOtherDayPanel(another):''}
           ${join&&!timeIssue?ovOffer(p):''}
-          <div class="ow-actions">${round?'':btn('save',isSaved?t('Убрать из моих','Unsave'):join?t('Сохранить встречу','Save meeting'):t('Сохранить','Save'))}
-            ${btn('share',join?t('Я иду · ответить','Count me in · reply'):t('Пригласить друзей','Invite friends'),'class="ow-primary"'+(timeIssue||!join&&confirmed>=p.capacity?' disabled':''))}${join?'':btn('postcard',t('Открытка · QR','Postcard · QR'),'aria-expanded="false" aria-controls="ow-postcard"'+(timeIssue||confirmed>=p.capacity?' disabled':''))}${p.when&&!timeIssue?btn('ical',t('В календарь · .ics','Add to calendar · .ics')):''}</div>
-          <small>${join?t('Отправьте ответ организатору в чат. Место подтверждает организатор.','Share your reply in the group chat. The host confirms your spot.'):t('Согласуйте участие в чате. Отмечайте ответы здесь. Счётчик виден только вам, отправленные ссылки не обновляются.','Confirm attendance in chat. Track replies on this device. The count is private and sent links do not update.')}</small>
+          ${join?`<div class="ow-actions" role="group" aria-label="${t('Ответ в чат','Reply in chat')}" aria-describedby="ow-reply-note">
+            ${btn('share',t('Я иду · ответить','Count me in · reply'),'class="ow-primary"'+(timeIssue?' disabled':''))}
+            ${btn('decline',t('Не смогу · ответить','Can’t make it · reply'),timeIssue?'disabled':'')}</div>
+            <small id="ow-reply-note">${t('Группа до ','Invitation for up to ')}${p.capacity}${t(' человек, включая организатора. Ответьте за себя в чате встречи. Организатор подтверждает и освобождает места вручную.',
+              ' people including the host. Reply for yourself in the group chat. The host confirms and releases spots manually.')}</small>`:''}
+          ${ticketActions?`<div class="ow-actions">${ticketActions}</div>`:''}
+          ${join?'':`<small>${t('Согласуйте участие в чате. Отмечайте ответы здесь. Счётчик виден только вам, отправленные ссылки не обновляются.','Confirm attendance in chat. Track replies on this device. The count is private and sent links do not update.')}</small>`}
           ${join||round?'':`<div class="ow-attend"><span>${t('Подтвердили в чате, со мной','Confirmed in chat, including me')}</span>${btn('minus','−','aria-label="'+t('На одного меньше','One fewer')+'"'+(confirmed<=1?' disabled':''))}<output>${confirmed} / ${p.capacity}</output>${btn('plus','+','aria-label="'+t('На одного больше','One more')+'"'+(confirmed>=p.capacity?' disabled':''))}</div>`}
           ${!join&&confirmed>p.capacity?`<p role="alert">${t('Ответов больше, чем мест. Увеличьте группу или уточните число участников.','More replies than places. Increase capacity or review the count.')}</p>`:''}
           ${!join&&confirmed===p.capacity?`<small>${t('Группа набрана. Счётчик доступен только вам.','Group full. Only you see this count.')}</small>`:''}
           ${join?'':(round?'':ovHostLeads(p))+`<div id="ow-postcard" hidden></div>`}
-          <p role="status" class="ow-notice"></p><textarea hidden readonly aria-label="${t('Приглашение','Invitation')}"></textarea>
+          <p role="status" class="ow-notice"></p><textarea hidden readonly aria-label="${join?t('Ответ для чата','Chat reply'):t('Приглашение','Invitation')}"></textarea>
         </div>
       </div>
     </div>
@@ -1401,7 +1427,7 @@ function ovWalkView(el,p){
         ovRefreshLeads(el,p);return;
       }
       if(node.name==='ow-lead'){
-        ovResetReply(el);
+        replyAttempt++;ovResetReply(el);
         if(join)ovChooseOffer(p,Number(key));
         return;
       }
@@ -1528,14 +1554,14 @@ function ovWalkView(el,p){
       }
       return;
     }
-    if(ow==='share'){
+    if(ow==='share'||join&&ow==='decline'){
       if(ovMeetingIssue(p)||!join&&latestCount()>=p.capacity){update('[data-ow="save"]');return;}
       const data=ovInviteText(p);
       if(join){
-        const i=ovOfferChoice(p);
+        const attempt=++replyAttempt;
         ovResetReply(el);
-        data.text=ovReplyText(p);
-        return ovSend(data,el,()=>ovOfferChoice(p)===i);
+        data.text=ovReplyText(p,ow==='decline');
+        return ovSend(data,el,()=>replyAttempt===attempt);
       }
       return ovSend(data,el);
     }

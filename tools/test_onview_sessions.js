@@ -343,3 +343,44 @@ test('the theatre entrance travels with the performance and never applies to the
     }
   }finally{locale.lang='ru';}
 });
+
+test('guest replies give the public route in order, declining omits the offer without clearing it',()=>{
+  const r=vm.runInContext('({OV_WALKS,ovChooseOffer,ovReplyText,ovVenue,ovSession})',site);
+  const previous=locale.lang,before=JSON.stringify([...r.ovSession]);
+  try{
+    for(const [l,lang] of ['ru','en'].entries()){
+      locale.lang=lang;
+      for(const row of r.OV_WALKS)for(let n=2;n<=10;n++){
+        const code=row.stops.join('.')+'~'+row.lensId+'~'+n+'~2030-06-08T11:00~';
+        const p=parse(code),no=r.ovReplyText(p,true);
+        const route=row.stops.map(id=>r.ovVenue(id).name[l]).join(' → ');
+        assert(no.includes(route)&&no.includes('11:00'));
+        assert(no.includes(l?'I can’t make it':'Не смогу прийти'));
+        r.ovChooseOffer(p,1);
+        assert.equal(r.ovReplyText(p,true),no);
+        const yes=r.ovReplyText(p);
+        assert(yes.includes(route)&&yes.includes(l?'I can lead observation 02':'Могу провести наблюдение 02'));
+        assert.equal(ov.ovEncode(p),code);
+        r.ovChooseOffer(p,-1);
+      }
+    }
+  }finally{locale.lang=previous;}
+  assert.equal(JSON.stringify([...r.ovSession]),before);
+});
+test('reply text distinguishes plans even when the chat discards the title and URL',()=>{
+  const {ovReplyText:reply}=vm.runInContext('({ovReplyText})',site);
+  const first='msk-tretyakov-kadashi.msk-tretyakov-lavrushinsky.';
+  const a='msk-scriabin.msk-pushkin-gallery~art~2~2026-12-26T13:15~';
+  const variants=[a,a+'pushkin-fayet',a+'pushkin-food',a.replace('26T','27T'),a.replace('2026-12-26T13:15',''),
+    first+'msk-pushkin-gallery~art~2~2026-12-26T13:15~',
+    first+'msk-tretyakov-engineering~art~2~2026-12-26T13:15~',
+    mixed,mixed+'~s1:2-20261226-1100',mixed+'~s1:2-20261226-1400'];
+  for(const decline of [false,true]){
+    const texts=variants.map(code=>reply(parse(code),decline));
+    assert.equal(new Set(texts).size,variants.length);
+    assert(!texts.at(-1).includes('11:00'));assert(texts.at(-1).includes('14:00'));
+    assert(!texts.at(-2).includes('14:00'));assert(texts.at(-2).includes('11:00'));
+    assert.equal(reply(parse(plain),decline),reply(parse(asP1),decline));
+    assert.equal(reply(parse(plain+'~'+copy),decline),reply(parse(plain),decline));
+  }
+});
