@@ -437,7 +437,9 @@ const ON_VIEW=[
       "price": 6220000,
       "currency": "USD",
       "url": "https://www.sothebys.com/en/buy/auction/2026/magnum-opus-evening-auction/venice-view-of-the-grand-canal-looking-east-with",
-      "extraUrl": "https://www.sothebys.com/en/buy/auction/2019/master-paintings-evening-sale/giovanni-antonio-canal-called-canaletto-venice-a"
+      "extraUrl": "https://www.sothebys.com/en/buy/auction/2019/master-paintings-evening-sale/giovanni-antonio-canal-called-canaletto-venice-a",
+      "priceUrl": "https://www.sothebys.com/en/search?query=Venice+View+of+the+Grand+Canal+Looking+East+with+Santa+Maria+della+Salute&pfilters.dateRange=past",
+      "previousLot": {"house": "Sotheby’s", "date": "2020-01-29", "lot": "64"}
     },
     "show": null,
     "comparisonUrl": "https://www.rct.uk/collection/400520/the-grand-canal-with-santa-maria-della-salute-towards-the-riva-degli-schiavoni",
@@ -2280,7 +2282,9 @@ const ON_VIEW=[
       "price": 5000000,
       "currency": "USD",
       "url": "https://www.sothebys.com/en/buy/auction/2026/magnum-opus-evening-auction/still-life-with-oranges-nuts-and-spices-boxes-of",
-      "extraUrl": "https://www.christies.com/en/lot/lot-5527619"
+      "extraUrl": "https://www.christies.com/en/lot/lot-5527619",
+      "priceUrl": "https://www.sothebys.com/en/search?query=Melendez+Oranges+Sweetmeats&pfilters.dateRange=past",
+      "previousLot": {"house": "Christie’s", "date": "2012-02-09", "lot": "642"}
     },
     "show": null,
     "comparisonUrl": "https://www.nationalgallery.org.uk/paintings/luis-melendez-still-life-with-oranges-and-walnuts",

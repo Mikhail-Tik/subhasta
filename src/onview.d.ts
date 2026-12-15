@@ -6,6 +6,9 @@ interface OnViewSource {
   city: string
 }
 interface OnViewSale extends OnViewSource {
+  // When extraUrl is a prior lot, priceUrl documents the present sale.
+  priceUrl?: string
+  previousLot?: {house:string, date:string, lot:string}
   venueId?: string
   venueUrl?: string
   house: string

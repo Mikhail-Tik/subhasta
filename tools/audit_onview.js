@@ -3,6 +3,14 @@
 const {chromium} = require('playwright');
 const {ON_VIEW:lots, OV_COLLECTION, OV_COLLECTION_OWNERS, OV_VENUES} = require('./check_onview');
 const ON_VIEW=[...lots,...OV_COLLECTION];
+// The first document on a sale card is the object record, even when the
+// stored price was published separately in a press release or results index.
+const documentOf=w=>{
+  if(w.collection)return w.collection.url;
+  const s=w.sale;
+  if(s.house==='Sotheby’s')return [s.url,s.extraUrl].find(url=>url&&/\/en\/(buy\/auction|auctions)\//.test(url));
+  return w.id==='warhol-flowers'?s.extraUrl:s.url;
+};
 const ownerCity=w=>w.sale?.city||(w.collection.institutionId?OV_COLLECTION_OWNERS[w.collection.institutionId]:OV_VENUES.find(v=>v.venueId===w.collection.venueId)).city;
 const assert = require('node:assert/strict');
 const {createServer} = require('node:http');
@@ -272,10 +280,10 @@ async function run() {
       for(const w of ON_VIEW){
         await nav('#onview/'+w.id);
         await page.waitForFunction(([title,url])=>document.querySelector('#ov-record h1')?.textContent===title&&
-          document.querySelector('#ov-record .ov-docs section a')?.getAttribute('href')===url,[w.titleRu||w.title,(w.sale||w.collection).url]);
+          document.querySelector('#ov-record .ov-docs section a')?.getAttribute('href')===url,[w.titleRu||w.title,documentOf(w)]);
         const sections=find('.ov-docs section');
         assert.equal(await sections.count(),2);
-        assert.equal(await sections.first().locator('a').first().getAttribute('href'),(w.sale||w.collection).url);
+        assert.equal(await sections.first().locator('a').first().getAttribute('href'),documentOf(w));
         if(w.show)assert.equal(await sections.last().locator('a').first().getAttribute('href'),w.show.url);
         else assert.equal(await sections.last().locator('a').count(),0);
         assert.equal(await find('.ov-point').count(),w.show?1:0);

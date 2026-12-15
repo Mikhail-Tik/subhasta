@@ -271,7 +271,7 @@ function ovFieldNote(v,plan,day){
       <span class="ov-caption">${atSale?t('Место торгов','Auction venue'):t('Место показа','Display venue')}</span>
       <a href="#onview/${source.id}">${esc(ovArtist(source))} · ${esc(ovTitle(source))} →</a>
       ${atSale?`<p>${ovDate(source.sale.date)} · ${esc(ovLot(source.sale))} · ${ovPrice(source.sale)} ${t('с комиссией покупателя','including buyer’s premium')}</p>
-        ${ovSource(source.sale.url,t('Результат торгов','Auction result'))}`:source.show?`<p>${esc(ovShowName(source.show))} · ${ovDates(source.show)} · ${ovDisplayLabel(source)}</p>
+        ${ovSource(ovSaleDocuments(source.sale).result,t('Результат торгов','Auction result'))}`:source.show?`<p>${esc(ovShowName(source.show))} · ${ovDates(source.show)} · ${ovDisplayLabel(source)}</p>
         ${ovSource(source.show.url,t('Документ показа','Display record'))}`:''}</div>`:''}
     ${subject?ovFieldRecord(subject,v.venueId):!atSale&&!atDisplay&&match?.collection?`<div><span class="ov-caption">${t('Провенанс','Provenance')}</span>
       <a href="#onview/${match.id}">${esc(ovArtist(match))} · ${esc(ovTitle(match))} →</a>

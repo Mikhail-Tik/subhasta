@@ -91,6 +91,31 @@ function ovHammerLink(r){
 function ovSource(url,label){
   return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
 }
+/** @param {OnViewSale} s */
+function ovSaleDocuments(s){
+  // Ketterer publishes this lot in the catalogue and its price in a press release.
+  if(s.house==='Ketterer Kunst'&&s.url.includes('/downloads/press/')&&s.extraUrl?.includes('/downloads/KettererKunst-')){
+    return {lot:s.extraUrl,result:s.url};
+  }
+  // Some Sotheby’s records cite the price in an index, article or video.
+  const reversed=s.house==='Sotheby’s'&&s.extraUrl&&!/\/en\/(buy\/auction|auctions)\//.test(s.url);
+  const lot=reversed&&s.extraUrl?s.extraUrl:s.url;
+  const result=s.priceUrl||(s.house==='Sotheby’s'&&s.extraUrl&&!reversed?s.extraUrl:s.url);
+  return {lot,result};
+}
+/** @param {OnViewWork} w */
+function ovSaleLinks(w){
+  const s=w.sale,t=ovText,{lot,result}=ovSaleDocuments(s);
+  const links=[ovSource(lot,lot===result?t('Результат торгов','Auction result'):t('Лот '+s.house,s.house+' lot'))];
+  if(lot!==result)links.push(ovSource(result,result.includes('/search?')?t('Индекс результатов','Results index'):t('Итоги торгов','Sale results')));
+  if(s.extraUrl&&s.previousLot){
+    const p=s.previousLot;
+    links.push(ovSource(s.extraUrl,t('Предыдущие торги','Earlier sale')+' · '+p.house+' · '+ovDate(p.date)+t(' · лот ',' · lot ')+p.lot));
+  }else if(s.extraUrl&&lot!==s.extraUrl&&result!==s.extraUrl){
+    links.push(ovSource(s.extraUrl,w.id==='hockney-pool'?t('Таблица результатов, с. 1','Results sheet, p. 1'):t('Материалы торгов','Sale documents')));
+  }
+  return links.join(' ');
+}
 /** @param {OnViewItem} [w] */
 function ovMethod(w){
   const t=ovText;
@@ -214,7 +239,7 @@ function ovCredit(w,large=false){
   const model=t('Пропорции работы','Proportional model');
   if(w.collection)return `<small class="ov-credit">${model} · ${ovSource(w.collection.url,large?t('Музейный каталог','Museum catalogue'):ovVenueName(ovCollectionOwner(w.collection)))}</small>`;
   const source=w.show?.url;
-  return `<small class="ov-credit">${model} · ${large?ovSource(source||w.sale.url,
+  return `<small class="ov-credit">${model} · ${large?ovSource(source||ovSaleDocuments(w.sale).lot,
       source?t('Работа у организатора','Organiser’s record'):t('Аукционный каталог','Auction catalogue')):source?ovSource(source,w.show?.venue||''):esc(ovSize(w))}</small>`;
 }
 /** @param {OnViewItem} w */
@@ -467,8 +492,7 @@ function ovRecord(el,w){
         <h3>${esc(s.house)}, ${esc(ovCity(s.city))}</h3><p>${ovDate(s.date)}</p>
         <p class="ov-price">${ovPrice(s)}</p>
         <small>${t('с комиссией покупателя','including buyer’s premium')}</small>
-        <div>${ovSource(s.url,t('Результат торгов','Auction result'))}
-          ${s.extraUrl?ovSource(s.extraUrl,w.id==='hockney-pool'?t('Таблица результатов, с. 1','Results sheet, p. 1'):s.extraUrl.includes('/search?')?t('Индекс результатов','Results index'):t('Материалы торгов','Sale documents')):''}
+        <div>${ovSaleLinks(w)}
           ${w.pilot?ovSource(ON_VIEW_PILOT,t('Все лоты торгов','Full sale')):''}</div>
       </section>
       <section><h2 class="ov-caption">${t('Публичный показ','Public display')}</h2>

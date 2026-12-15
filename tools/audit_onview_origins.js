@@ -25,9 +25,20 @@ async function run(){
       await page.goto(base+id);
       await page.waitForSelector('.ow-origins a[href$="~'+id+'"]',{state:'attached'});
     };
+    const register=fs.readFileSync(require('node:path').join(__dirname,'../audit/on-view/evidence/sale-results.csv'),'utf8').trim().split(/\r?\n/).slice(1);
+    const prices=new Map(register.map(line=>{const [id,,, ...url]=line.split(',');return [id,url.join(',')];}));
     let shown=0,sold=0,themes=0;
     for(const w of ON_VIEW){
       await open(w.id);
+      const source=await get('.ov-docs section').first().locator('a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
+      assert(source.includes(prices.get(w.id)),w.id+' result');
+      assert(source.includes(w.sale.url),w.id+' main source');
+      if(w.sale.extraUrl)assert(source.includes(w.sale.extraUrl),w.id+' additional document');
+      if(w.sale.house==='Sotheby’s'){
+        assert.match(source[0],/\/en\/(buy\/auction|auctions)\//);
+        assert.equal(source[1],prices.get(w.id));
+        if(w.sale.previousLot)assert.equal(source[2],w.sale.extraUrl);
+      }
       const origins=get('.ow-origins');
       const addresses=await origins.locator('[data-start-kind]').evaluateAll(rows=>rows.map(el=>[
         el.dataset.startKind,el.querySelector('.ov-walk-link').hash,el.querySelector('small a').href
@@ -50,6 +61,14 @@ async function run(){
     assert.deepEqual([shown,sold,themes],[10,37,43]);
     for(const lang of ['ru','en']){
       if(await page.getAttribute('html','lang')!==lang)await page.click('#langBtn');
+      await open('warhol-flowers');
+      assert.match(await get('.ov-object .ov-credit a').getAttribute('href'),/EveningSale-EN.pdf#page=108$/);
+      const docs=get('.ov-docs section').first();
+      assert.match(await docs.locator('a').nth(1).getAttribute('href'),/09122024.pdf#page=3$/);
+      await open('canaletto-salute');
+      assert.match(await docs.locator('a').nth(2).innerText(),/2020.*64/);
+      assert(await docs.evaluate(el=>el.scrollWidth<=el.clientWidth+2));
+      if(shots)await docs.screenshot({path:shots+'/canaletto-'+lang+'.jpg',quality:92});
       for(const [kind,city] of [['show','Paris'],['sale','New York']]){
         await open('hockney-pool');
         if(shots&&kind==='show')await get('.ow-origins').screenshot({path:shots+'/starts-'+lang+'.jpg',quality:92});

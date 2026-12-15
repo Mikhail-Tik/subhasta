@@ -7448,7 +7448,9 @@ const ON_VIEW=[
       "price": 6220000,
       "currency": "USD",
       "url": "https://www.sothebys.com/en/buy/auction/2026/magnum-opus-evening-auction/venice-view-of-the-grand-canal-looking-east-with",
-      "extraUrl": "https://www.sothebys.com/en/buy/auction/2019/master-paintings-evening-sale/giovanni-antonio-canal-called-canaletto-venice-a"
+      "extraUrl": "https://www.sothebys.com/en/buy/auction/2019/master-paintings-evening-sale/giovanni-antonio-canal-called-canaletto-venice-a",
+      "priceUrl": "https://www.sothebys.com/en/search?query=Venice+View+of+the+Grand+Canal+Looking+East+with+Santa+Maria+della+Salute&pfilters.dateRange=past",
+      "previousLot": {"house": "Sotheby’s", "date": "2020-01-29", "lot": "64"}
     },
     "show": null,
     "comparisonUrl": "https://www.rct.uk/collection/400520/the-grand-canal-with-santa-maria-della-salute-towards-the-riva-degli-schiavoni",
@@ -9291,7 +9293,9 @@ const ON_VIEW=[
       "price": 5000000,
       "currency": "USD",
       "url": "https://www.sothebys.com/en/buy/auction/2026/magnum-opus-evening-auction/still-life-with-oranges-nuts-and-spices-boxes-of",
-      "extraUrl": "https://www.christies.com/en/lot/lot-5527619"
+      "extraUrl": "https://www.christies.com/en/lot/lot-5527619",
+      "priceUrl": "https://www.sothebys.com/en/search?query=Melendez+Oranges+Sweetmeats&pfilters.dateRange=past",
+      "previousLot": {"house": "Christie’s", "date": "2012-02-09", "lot": "642"}
     },
     "show": null,
     "comparisonUrl": "https://www.nationalgallery.org.uk/paintings/luis-melendez-still-life-with-oranges-and-walnuts",
@@ -86397,6 +86401,31 @@ function ovHammerLink(r){
 function ovSource(url,label){
   return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
 }
+/** @param {OnViewSale} s */
+function ovSaleDocuments(s){
+  // Ketterer publishes this lot in the catalogue and its price in a press release.
+  if(s.house==='Ketterer Kunst'&&s.url.includes('/downloads/press/')&&s.extraUrl?.includes('/downloads/KettererKunst-')){
+    return {lot:s.extraUrl,result:s.url};
+  }
+  // Some Sotheby’s records cite the price in an index, article or video.
+  const reversed=s.house==='Sotheby’s'&&s.extraUrl&&!/\/en\/(buy\/auction|auctions)\//.test(s.url);
+  const lot=reversed&&s.extraUrl?s.extraUrl:s.url;
+  const result=s.priceUrl||(s.house==='Sotheby’s'&&s.extraUrl&&!reversed?s.extraUrl:s.url);
+  return {lot,result};
+}
+/** @param {OnViewWork} w */
+function ovSaleLinks(w){
+  const s=w.sale,t=ovText,{lot,result}=ovSaleDocuments(s);
+  const links=[ovSource(lot,lot===result?t('Результат торгов','Auction result'):t('Лот '+s.house,s.house+' lot'))];
+  if(lot!==result)links.push(ovSource(result,result.includes('/search?')?t('Индекс результатов','Results index'):t('Итоги торгов','Sale results')));
+  if(s.extraUrl&&s.previousLot){
+    const p=s.previousLot;
+    links.push(ovSource(s.extraUrl,t('Предыдущие торги','Earlier sale')+' · '+p.house+' · '+ovDate(p.date)+t(' · лот ',' · lot ')+p.lot));
+  }else if(s.extraUrl&&lot!==s.extraUrl&&result!==s.extraUrl){
+    links.push(ovSource(s.extraUrl,w.id==='hockney-pool'?t('Таблица результатов, с. 1','Results sheet, p. 1'):t('Материалы торгов','Sale documents')));
+  }
+  return links.join(' ');
+}
 /** @param {OnViewItem} [w] */
 function ovMethod(w){
   const t=ovText;
@@ -86520,7 +86549,7 @@ function ovCredit(w,large=false){
   const model=t('Пропорции работы','Proportional model');
   if(w.collection)return `<small class="ov-credit">${model} · ${ovSource(w.collection.url,large?t('Музейный каталог','Museum catalogue'):ovVenueName(ovCollectionOwner(w.collection)))}</small>`;
   const source=w.show?.url;
-  return `<small class="ov-credit">${model} · ${large?ovSource(source||w.sale.url,
+  return `<small class="ov-credit">${model} · ${large?ovSource(source||ovSaleDocuments(w.sale).lot,
       source?t('Работа у организатора','Organiser’s record'):t('Аукционный каталог','Auction catalogue')):source?ovSource(source,w.show?.venue||''):esc(ovSize(w))}</small>`;
 }
 /** @param {OnViewItem} w */
@@ -86773,8 +86802,7 @@ function ovRecord(el,w){
         <h3>${esc(s.house)}, ${esc(ovCity(s.city))}</h3><p>${ovDate(s.date)}</p>
         <p class="ov-price">${ovPrice(s)}</p>
         <small>${t('с комиссией покупателя','including buyer’s premium')}</small>
-        <div>${ovSource(s.url,t('Результат торгов','Auction result'))}
-          ${s.extraUrl?ovSource(s.extraUrl,w.id==='hockney-pool'?t('Таблица результатов, с. 1','Results sheet, p. 1'):s.extraUrl.includes('/search?')?t('Индекс результатов','Results index'):t('Материалы торгов','Sale documents')):''}
+        <div>${ovSaleLinks(w)}
           ${w.pilot?ovSource(ON_VIEW_PILOT,t('Все лоты торгов','Full sale')):''}</div>
       </section>
       <section><h2 class="ov-caption">${t('Публичный показ','Public display')}</h2>
@@ -90070,7 +90098,7 @@ function ovFieldNote(v,plan,day){
       <span class="ov-caption">${atSale?t('Место торгов','Auction venue'):t('Место показа','Display venue')}</span>
       <a href="#onview/${source.id}">${esc(ovArtist(source))} · ${esc(ovTitle(source))} →</a>
       ${atSale?`<p>${ovDate(source.sale.date)} · ${esc(ovLot(source.sale))} · ${ovPrice(source.sale)} ${t('с комиссией покупателя','including buyer’s premium')}</p>
-        ${ovSource(source.sale.url,t('Результат торгов','Auction result'))}`:source.show?`<p>${esc(ovShowName(source.show))} · ${ovDates(source.show)} · ${ovDisplayLabel(source)}</p>
+        ${ovSource(ovSaleDocuments(source.sale).result,t('Результат торгов','Auction result'))}`:source.show?`<p>${esc(ovShowName(source.show))} · ${ovDates(source.show)} · ${ovDisplayLabel(source)}</p>
         ${ovSource(source.show.url,t('Документ показа','Display record'))}`:''}</div>`:''}
     ${subject?ovFieldRecord(subject,v.venueId):!atSale&&!atDisplay&&match?.collection?`<div><span class="ov-caption">${t('Провенанс','Provenance')}</span>
       <a href="#onview/${match.id}">${esc(ovArtist(match))} · ${esc(ovTitle(match))} →</a>

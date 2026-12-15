@@ -57,6 +57,12 @@ function validate(records, places=ON_VIEW_PLACES) {
     const house = link(sale.url);
     assert(saleHosts.get(sale.house)===house,id+' incorrect auction source');
     if (sale.extraUrl !== undefined) link(sale.extraUrl);
+    if(sale.previousLot!==undefined||sale.priceUrl!==undefined){
+      const p=sale.previousLot;
+      assert(sale.priceUrl&&sale.priceUrl!==sale.url&&sale.priceUrl!==sale.extraUrl&&link(sale.priceUrl)===house,id+' price source');
+      assert(p&&sale.extraUrl&&sale.extraUrl!==sale.url&&saleHosts.get(p.house)===link(sale.extraUrl)
+        &&isDay(p.date)&&p.date<sale.date&&nonempty(p.lot),id+' previous lot');
+    }
     if(sale.venueId!==undefined||sale.venueUrl!==undefined){
       const building=OV_VENUES.find(v=>v.venueId===sale.venueId);
       assert(building&&building.city===sale.city&&link(building.url)===house&&Object.keys(OV_FOOT[building.venueId]||{}).length,id+' auction building');
