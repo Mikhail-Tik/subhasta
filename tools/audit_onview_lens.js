@@ -424,6 +424,55 @@ async function audit(){
     await p.waitForFunction(color=>getComputedStyle(document.querySelector('#ol-geo')).backgroundColor===color,inactive);
     assert.match(await get('#ol-reference').textContent(),/02$/);
     assert.match(await get('#ol-range').textContent(),/1[.,]03/);
+    // A source opens its venue in one step. Neither a GPS fix nor a
+    // different work at this museum may displace the chosen record.
+    await p.setViewportSize({width:320,height:680});
+    for(const [path,entry,venue] of [
+      ['events/pushkin-food','.ov-event-lens','msk-pushkin-gallery'],
+      ['ru-pushkin-van-loo-comedy','.ov-work-lens','msk-pushkin-museum']
+    ]){
+      await p.goto(url+path);
+      await click(entry);
+      await p.waitForSelector('#ol-heading:focus');
+      assert.equal(await get('#ol-place article').getAttribute('data-venue-id'),venue);
+      assert.equal(await get('#ol-back').getAttribute('href'),'#onview/'+path);
+      assert(await get('.ol-facts a[href="#onview/'+path+'"]').count());
+      for(const sel of ['#ol-target','#ol-back','#ol-heading'])assert(await get(sel).evaluate(el=>{
+        const r=el.getBoundingClientRect();
+        return r.top>52&&r.bottom<innerHeight&&r.width>0;
+      }));
+      if(shots)await p.screenshot({path:shots+'/'+(path.startsWith('events/')?'event':'record')+'-shortcut.jpg',quality:91});
+      const recordURL=p.url();
+      await click('#ol-geo');
+      await p.evaluate(()=>window.fix(59.942744,30.350289,4));
+      assert.equal(await get('#ol-place article').getAttribute('data-venue-id'),venue);
+      assert.equal(p.url(),recordURL);
+      await click('#ol-geo');
+      await click('#ol-back');
+      await p.waitForSelector(entry+':focus');
+      assert.equal(p.url(),url+path);
+    }
+    await p.goto(url+'ru-serebryakova-peasants');
+    await p.waitForSelector('#ov-record');
+    assert.equal(await get('.ov-work-lens').count(),0);
+    await p.goto(url+'lens/moscow/art/msk-pushkin-gallery/work/ru-pushkin-van-loo-comedy');
+    await p.waitForSelector('#ol-target');
+    assert.equal(await get('#ol-back').isVisible(),false);
+    if(await p.getAttribute('html','lang')!=='ru')await click('#langBtn');
+    await p.goto(url+'events/moscow');
+    for(const back of [true,false]){
+      await p.waitForSelector('.ov-event-lens');
+      await get('#ov-event-search').fill('Искусство про еду');
+      await get('#ov-event-day').fill('2026-12-26');
+      const origin='.ov-event-lens[href*="pushkin-food"]';
+      await click(origin);
+      await p.waitForSelector('#ol-heading:focus');
+      assert(!p.url().includes('2026-12-26'));
+      if(back)await p.goBack();else await click('#ol-back');
+      await p.waitForSelector(origin+':focus');
+      assert.equal(await get('#ov-event-search').inputValue(),'Искусство про еду');
+      assert.equal(await get('#ov-event-day').inputValue(),'2026-12-26');
+    }
     assert.deepEqual(errors,[]);
     console.log('PASS · '+answered+' paired challenges · '+samples+' field layouts, permission denial, GPS, true bearing, video tracks, deferred grant, route pins, 4 lenses, axe');
   }finally{await browser.close();}

@@ -110,6 +110,13 @@ function ovOpen(path=''){
     return;
   }
   if(layer==='events'||layer==='russia'){
+    // Returning from this event's own viewfinder keeps the visitor's filters
+    // in the current tab. The public event URL contains no search terms.
+    if(layer==='events'&&ovSourceReturn&&ovDiary.event?.id===ovSourceReturn&&
+        (slug===ovSourceReturn||(slug||'')===(ovSlugs[ovDiary.city]||''))){
+      ovState.calendar=true;ovDiary.direct=slug===ovSourceReturn;
+      return;
+    }
     ovDiary.day='';ovDiary.query='';
     if(layer==='events'&&slug){
       const entry=OV_EVENTS.find(e=>e.id===slug);
@@ -338,6 +345,7 @@ function ovCalendar(el){
       ${ovShowPair(e)}
       ${e.workIds.length?`<details class="ov-artlist"><summary>${t('Связанные работы','Related works')} · ${e.workIds.length}</summary>${ovConnections(e)}</details>`:''}
       <div class="ov-end">${ovProgrammeSource(e,t('У организатора →','Organiser’s page →'))}${e.dateUrl?ovSource(e.dateUrl,e.sourceKind?t('Реестр MoMA · № 1048, CSV →','MoMA register · 1048, CSV →'):t('Афиша с датами →','Schedule →')):''}<time datetime="${e.checked}">${ovChecked(e)}</time></div>`;
+    ovLensShortcut(panel,e.id);
   }
   function refresh(){
     ovRefreshDays();
@@ -447,6 +455,7 @@ function ovMuseumRecord(el,w){
     'The record has gaps. A museum address alone does not establish the work’s whereabouts today.');
   const museum=esc(ovVenueName(v)),city=esc(ovCity(v.city));
   const exhibition=x?.venueId?ovVenue(x.venueId):undefined;
+  const site=ovLensVenue(w);
   const address=exhibition?ovAddress(exhibition,'',false):'';
   const link=ovState.calendar?'events':ovState.russia?'russia':'';
   const back=link?'#onview/'+link:'#onview';
@@ -455,6 +464,7 @@ function ovMuseumRecord(el,w){
       ${ovBadge(w)}</div>
       <p class="ov-caption">${esc(ovArtist(w))} · ${esc(ovYear(w))}</p>
       <h1>${esc(ovTitle(w))}</h1><p class="ov-medium">${esc(t(...w.medium))} · ${esc(ovSize(w))}${m.inventory?' · '+t('Инв. ','Inv. ')+esc(m.inventory):''}</p>
+      ${site?`<a class="ov-work-lens" href="#${ovVenueLens(ovVenue(site))}/work/${w.id}">City Lens · ${exhibition?t('Адрес показа','Display venue'):t('Адрес собрания','Collection venue')} →</a>`:''}
     </header>
     <div class="ov-diptych">
       <div class="ov-object">${ovFrame(w)}${ovCredit(w,true)}</div>
@@ -486,6 +496,7 @@ function ovMuseumRecord(el,w){
     <div class="ov-foot"><time datetime="${w.checked}">${ovChecked(w)}</time>${w.id==='ru-serov-europa'?`<a href="#school/onview-russia">${t('Разбор в The School','The School workshop')} →</a>`:''}</div>
     ${ovWorkWalk(w)}${ovLinkedEvents(w)}${ovMethod(w)}
   </article>`;
+  ovLensShortcut(el,w.id);
   const route=sale?{origin:sale.city,destination:x?.city||v.city}:w;
   const visits=OV_EVENTS.filter(e=>e.category==='exhibition'&&e.workIds.includes(w.id));
   const scenes=[route,...visits.filter(e=>ovOrigin(e)!==ovDestination(route)).map(e=>({origin:v.city,destination:ovOrigin(e)}))];

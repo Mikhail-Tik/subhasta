@@ -4177,6 +4177,13 @@ span.lthumb-w{display:inline-block;background:var(--ground)}
 #ol-arrival{font:15px/1.35 var(--ui);text-align:center;text-wrap:balance;border-block:1px solid #efd09877;padding:6px 0;color:#ffe1aa}
 #ol-arrival:empty{display:none}
 
+#ov-record .ov-work-lens{display:inline-block;color:var(--gilt);font:16px/1.35 var(--ui);padding:10px 0;text-underline-offset:4px}
+#ol-back:not([hidden]){display:block;color:var(--ov-brass);font:15px/1.4 var(--ui);text-align:center;min-width:0;padding:5px 0;text-decoration:none}
+#ol-back>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-decoration:underline;text-underline-offset:3px}
+#ol-back small,#ol-back .ov-badge{color:#f9f3e6;font:14px/1.25 var(--ui)}
+.ol-reticle:has(#ol-back:not([hidden])){grid-template-columns:minmax(0,1fr)}
+@media(max-width:800px){.ol-reticle:has(#ol-back:not([hidden])) .ol-radar svg{height:clamp(115px,19vh,158px)}}
+
 </style>
 
 <header class="mast">
@@ -70535,6 +70542,13 @@ function ovOpen(path=''){
     return;
   }
   if(layer==='events'||layer==='russia'){
+    // Returning from this event's own viewfinder keeps the visitor's filters
+    // in the current tab. The public event URL contains no search terms.
+    if(layer==='events'&&ovSourceReturn&&ovDiary.event?.id===ovSourceReturn&&
+        (slug===ovSourceReturn||(slug||'')===(ovSlugs[ovDiary.city]||''))){
+      ovState.calendar=true;ovDiary.direct=slug===ovSourceReturn;
+      return;
+    }
     ovDiary.day='';ovDiary.query='';
     if(layer==='events'&&slug){
       const entry=OV_EVENTS.find(e=>e.id===slug);
@@ -70763,6 +70777,7 @@ function ovCalendar(el){
       ${ovShowPair(e)}
       ${e.workIds.length?`<details class="ov-artlist"><summary>${t('Связанные работы','Related works')} · ${e.workIds.length}</summary>${ovConnections(e)}</details>`:''}
       <div class="ov-end">${ovProgrammeSource(e,t('У организатора →','Organiser’s page →'))}${e.dateUrl?ovSource(e.dateUrl,e.sourceKind?t('Реестр MoMA · № 1048, CSV →','MoMA register · 1048, CSV →'):t('Афиша с датами →','Schedule →')):''}<time datetime="${e.checked}">${ovChecked(e)}</time></div>`;
+    ovLensShortcut(panel,e.id);
   }
   function refresh(){
     ovRefreshDays();
@@ -70872,6 +70887,7 @@ function ovMuseumRecord(el,w){
     'The record has gaps. A museum address alone does not establish the work’s whereabouts today.');
   const museum=esc(ovVenueName(v)),city=esc(ovCity(v.city));
   const exhibition=x?.venueId?ovVenue(x.venueId):undefined;
+  const site=ovLensVenue(w);
   const address=exhibition?ovAddress(exhibition,'',false):'';
   const link=ovState.calendar?'events':ovState.russia?'russia':'';
   const back=link?'#onview/'+link:'#onview';
@@ -70880,6 +70896,7 @@ function ovMuseumRecord(el,w){
       ${ovBadge(w)}</div>
       <p class="ov-caption">${esc(ovArtist(w))} · ${esc(ovYear(w))}</p>
       <h1>${esc(ovTitle(w))}</h1><p class="ov-medium">${esc(t(...w.medium))} · ${esc(ovSize(w))}${m.inventory?' · '+t('Инв. ','Inv. ')+esc(m.inventory):''}</p>
+      ${site?`<a class="ov-work-lens" href="#${ovVenueLens(ovVenue(site))}/work/${w.id}">City Lens · ${exhibition?t('Адрес показа','Display venue'):t('Адрес собрания','Collection venue')} →</a>`:''}
     </header>
     <div class="ov-diptych">
       <div class="ov-object">${ovFrame(w)}${ovCredit(w,true)}</div>
@@ -70911,6 +70928,7 @@ function ovMuseumRecord(el,w){
     <div class="ov-foot"><time datetime="${w.checked}">${ovChecked(w)}</time>${w.id==='ru-serov-europa'?`<a href="#school/onview-russia">${t('Разбор в The School','The School workshop')} →</a>`:''}</div>
     ${ovWorkWalk(w)}${ovLinkedEvents(w)}${ovMethod(w)}
   </article>`;
+  ovLensShortcut(el,w.id);
   const route=sale?{origin:sale.city,destination:x?.city||v.city}:w;
   const visits=OV_EVENTS.filter(e=>e.category==='exhibition'&&e.workIds.includes(w.id));
   const scenes=[route,...visits.filter(e=>ovOrigin(e)!==ovDestination(route)).map(e=>({origin:v.city,destination:ovOrigin(e)}))];
@@ -72795,7 +72813,7 @@ function ovSimOrigin(city){
   const [lon,lat]=ovLL(city);
   return {lat,lon};
 }
-/** @type {{active:boolean,guest:boolean,eventId?:string,city:string,lensId:string,target:string,heading:number,local:boolean,route?:OnViewPlan,stop?:()=>void}} */
+/** @type {{active:boolean,guest:boolean,eventId?:string,workId?:string,city:string,lensId:string,target:string,heading:number,local:boolean,route?:OnViewPlan,stop?:()=>void}} */
 const ovField={active:false,guest:false,city:'Moscow',lensId:'art',target:'',heading:0,local:false};
 // Retain only expansion flags and a return link while this tab is open.
 // A passage through an event card never needs the user's position or answers.
@@ -72841,6 +72859,7 @@ function ovTipRestore(tip,key){
 /** @param {string} path */
 function ovFieldOpen(path){
   const [mode,slug,lens,target,code,role,rest]=path.split('/');
+  ovSourceReturn=ovField.active&&mode!=='lens'?(ovField.eventId||ovField.workId||''):'';
   ovField.active=mode==='lens';
   if(!ovField.active&&ovTipReturn?.href!=='#onview/'+path)ovTipReturn=undefined;
   if(!ovField.active)return false;
@@ -72851,28 +72870,54 @@ function ovFieldOpen(path){
   const chosen=ovVenues.get(ovField.target);
   ovField.eventId=code==='event'&&rest===undefined&&chosen&&ovThrough(chosen,ovField.lensId)&&
     ovEventIndex.get(role)?.venueId===chosen.venueId?role:undefined;
+  ovField.workId=code==='work'&&rest===undefined&&chosen&&ovThrough(chosen,ovField.lensId)&&
+    ovLensVenue(ovWorks.get(role))===chosen.venueId?role:undefined;
   const route=ovDecode(code);
   ovField.route=route&&ovVenue(route.stops[0]).city===ovField.city?route:undefined;
   ovField.local=!!ovField.route;ovField.guest=!!ovField.route&&role==='guest';
   ovTrip.plan=undefined;ovState.work=undefined;
   return true;
 }
+// Never infer an entrance from an institution or a city alone.
+/** @param {OnViewItem|undefined} w */
+function ovLensVenue(w){return w?.collection&&(w.show?.venueId||w.collection.venueId);}
+// Only an explicit activation skips the city overview. No sensor is started.
+let ovFastLens='',ovSourceReturn='';
+/** @param {HTMLElement} el @param {string} id */
+function ovLensShortcut(el,id){
+  const a=el.querySelector('.ov-event-lens,.ov-work-lens');
+  if(!(a instanceof HTMLAnchorElement))return;
+  a.onclick=e=>{
+    if(!e.defaultPrevented&&!e.button&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey)ovFastLens=a.hash;
+  };
+  if(ovSourceReturn!==id)return;
+  ovSourceReturn='';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(!a.isConnected||!a.getClientRects().length)return;
+    focusEl(a);
+    const r=a.getBoundingClientRect();
+    if(r.top<90||r.bottom>innerHeight-16)a.scrollIntoView({block:'center',behavior:'instant'});
+  }));
+}
+/** @param {OnViewVenue} v */
+function ovVenueLens(v){
+  const lens=ovThrough(v,'art')?'art':v.lensIds?.[0]||'history';
+  return 'onview/lens/'+ovSlugs[v.city]+'/'+lens+'/'+v.venueId;
+}
 /** @param {OnViewEvent} e */
 function ovEventLens(e){
-  const v=ovVenue(e.venueId);
-  const lens=ovThrough(v,'art')?'art':v.lensIds?.[0]||'history';
-  return 'onview/lens/'+ovSlugs[v.city]+'/'+lens+'/'+v.venueId+'/event/'+e.id;
+  return ovVenueLens(ovVenue(e.venueId))+'/event/'+e.id;
 }
 /** @param {string} id */
 function ovFieldPlan(id,view=ovField){
-  return {...ovStart(id+'~'+(view.eventId||'')),lensId:view.lensId};
+  return {...ovStart(id+'~'+(view.eventId||view.workId||'')),lensId:view.lensId};
 }
 function ovFieldHash(){
   const s=ovField;
   // The field lens is personal for host and guests alike. Only the
   // editor can change the agreed challenges in a shared itinerary.
   const lens=s.route?.lensId||s.lensId;
-  return 'onview/lens/'+ovSlugs[s.city]+'/'+lens+'/'+s.target+(s.route?'/'+ovEncode(s.route)+(s.guest?'/guest':''):s.eventId?'/event/'+s.eventId:'');
+  return 'onview/lens/'+ovSlugs[s.city]+'/'+lens+'/'+s.target+(s.route?'/'+ovEncode(s.route)+(s.guest?'/guest':''):s.eventId?'/event/'+s.eventId:s.workId?'/work/'+s.workId:'');
 }
 // Bookmarks are local navigation hints. Never use GPS fixes or a sensor
 // reading as evidence that a guest reached a stop. Keep at most 20 for 7 days.
@@ -72917,7 +72962,8 @@ function ovFieldNote(v,plan,day){
   const options=visit?ovVisitOptions(v.venueId,visit):[];
   const e=picked||(visit?options[0]:all.sort((a,b)=>order[ovEventStatus(a)]-order[ovEventStatus(b)]||(ovEventStatus(a)==='ended'?b.to.localeCompare(a.to):a.from.localeCompare(b.from)))[0]);
   const linked=e?.workIds.map(id=>ovWorks.get(id)).find(w=>w?.collection&&w.show?.venueId===v.venueId);
-  const match=linked||ovAll.find(w=>w.show?.venueId===v.venueId&&ovAvailable(w)&&w.collection)||
+  const subject=ovField.workId?ovWorks.get(ovField.workId):undefined;
+  const match=(ovLensVenue(subject)===v.venueId?subject:undefined)||linked||ovAll.find(w=>w.show?.venueId===v.venueId&&ovAvailable(w)&&w.collection)||
     ovAll.find(w=>w.collection?.venueId===v.venueId);
   return `<div class="ol-facts">
     ${match?.collection?`<div><span class="ov-caption">${t('Провенанс','Provenance')}</span>
@@ -72978,6 +73024,7 @@ function ovFieldView(el){
           </div>
           <div class="ol-target-nav"><button data-ol-step="-1" aria-label="${t('Предыдущая цель','Previous target')}">←</button><div id="ol-target" role="status" aria-atomic="true"></div><button data-ol-step="1" aria-label="${t('Следующая цель','Next target')}">→</button></div>
           <div id="ol-street"></div>
+          <a id="ol-back" hidden></a>
           <div id="ol-leg" class="ow-row"></div>
           <div id="ol-arrival" role="status"></div>
           <div id="ol-reference"></div>
@@ -73181,6 +73228,19 @@ function ovFieldView(el){
     }
     $('#ol-arrival',el).textContent='';
     $('#ol-street',el).textContent=v?t(...v.address):'';
+    const source=$('#ol-back',el);
+    const event=s.eventId?ovEventIndex.get(s.eventId):undefined;
+    const work=s.workId?ovWorks.get(s.workId):undefined;
+    source.hidden=!event&&!work;
+    source.textContent='';
+    if(event||work){
+      source.setAttribute('href','#onview/'+(event?'events/'+event.id:s.workId));
+      const name=event?t('К событию','Event')+' · '+t(...event.title):work?t('К работе','Work')+' · '+ovTitle(work):'';
+      const status=event?ovEventLabel(event):work?esc(work.show?.venueId===s.target&&!ovCaution(work)?
+        ovLabel(ovStatus(work)):t('Доступ к работе не подтверждён','Access to this work is unconfirmed')):'';
+      source.innerHTML=`<span>← ${esc(name)}</span><small>${status}</small>`;
+      source.title=name;
+    }else{source.removeAttribute('href');source.removeAttribute('title');}
     $('#ol-target',el).textContent=v?ovVenueName(v):t('Выберите другую линзу','Try another lens');
     if(!v){
       panel.innerHTML=`<h2>${t('У этой линзы пока нет адресов в городе','No venues for this lens in this city yet')}</h2><button id="ol-all">${t('Все площадки города','All city venues')}</button>`;
@@ -73206,7 +73266,7 @@ function ovFieldView(el){
       <div class="ol-links"><a href="#onview/${s.guest?'join':'walk'}/${ovEncode(p)}" >${s.route?t('К прогулке','Back to walk'):t('Собрать прогулку','Plan a walk')} →</a>
         <button disabled>${t('На улицу 1:1 · Chrono · скоро','Street 1:1 · Chrono · soon')}</button>
         <button disabled>${t('Виртуальный зал · скоро','Virtual gallery · soon')}</button></div>
-      ${s.route?'':ovExtendWalk(v.venueId,s.eventId)}${ovFieldNote(v,p,arrival?.day)}
+      ${s.route?'':ovExtendWalk(v.venueId,s.eventId||s.workId)}${ovFieldNote(v,p,arrival?.day)}
     </article>`;
   }
   function explainChoice(){
@@ -73253,6 +73313,7 @@ function ovFieldView(el){
     target=local.find(v=>v.venueId===id)||local[0];s.target=target?.venueId||'';
     $$('[data-ol-id]',el).forEach(b=>pressed(b,b.dataset.olId===s.target));
     if(s.eventId&&ovEventIndex.get(s.eventId)?.venueId!==s.target)s.eventId=undefined;
+    if(s.workId&&ovLensVenue(ovWorks.get(s.workId))!==s.target)s.workId=undefined;
     if(s.route&&!accuracy)origin=site();
     if(manual&&s.route)ovBookmark(s.route,s.guest,s.route.stops.indexOf(s.target));
     if(manual&&s!==ovField&&target){
@@ -73293,7 +73354,7 @@ function ovFieldView(el){
       // Keep the chosen venue across compatible lenses. A live location
       // preview remains local even if the suggested venue fits both lenses.
       const compatible=s.target&&ovThrough(ovVenue(s.target),lensId);
-      if(accuracy&&(!s.eventId||!compatible))s={...s};
+      if(accuracy&&(!(s.eventId||s.workId)||!compatible))s={...s};
       if(!compatible)s.target='';
     }
     s.lensId=lensId;
@@ -73317,6 +73378,14 @@ function ovFieldView(el){
   });
   slider.oninput=()=>{stopCompass();s.heading=Number(slider.value);turn();};
   populate();
+  if(ovFastLens==='#'+ovFieldHash()){
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(!slider.isConnected||!slider.getClientRects().length)return;
+      focusEl(slider);
+      $('.ol-scope',el).scrollIntoView({behavior:'instant',block:'center'});
+    }));
+  }
+  ovFastLens='';
 
   // Revoke late permission results as well as active tracks. The host hides
   // rather than unmounts inactive views, including on browser Back.
@@ -73353,7 +73422,7 @@ function ovFieldView(el){
         // cannot decide the city, even if its centre happens to be nearby.
         if(!located&&!s.route&&accuracy<=1000){
           located=true;
-          if(!s.eventId){
+          if(!s.eventId&&!s.workId){
             const nearest=OV_VENUES.reduce((a,b)=>distance(a).metres<distance(b).metres?a:b);
             if(distance(nearest).metres+accuracy<50000&&s.city!==nearest.city){
               s={...s,city:nearest.city,target:''};ranked={position:origin,accuracy};populate();return;
