@@ -134,6 +134,7 @@ interface OnViewRoute {
   title:OnViewText
 }
 interface OnViewPlan {
+  programmes?:string[]
   copyId?:string
   lensId:string
   stops:string[]

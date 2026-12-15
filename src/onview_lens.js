@@ -92,7 +92,7 @@ function ovFieldNote(v,plan){
   const t=ovText;
   const all=OV_EVENTS.filter(e=>e.venueId===v.venueId);
   const order={current:0,scheduled:1,upcoming:2,ended:3};
-  const picked=all.find(e=>e.id===plan?.subject);
+  const picked=plan&&ovStopProgramme(plan,v.venueId);
   const visit=plan?.when.slice(0,10);
   const options=visit?ovVisitOptions(v.venueId,visit):[];
   const e=picked||(visit?options[0]:all.sort((a,b)=>order[ovEventStatus(a)]-order[ovEventStatus(b)]||(ovEventStatus(a)==='ended'?b.to.localeCompare(a.to):a.from.localeCompare(b.from)))[0]);
@@ -298,7 +298,7 @@ function ovFieldView(el){
     panel.innerHTML=`<article data-venue-id="${bridge.venueId}" data-route-id="${bridge.routeId}" data-lens-id="${bridge.lensId}" data-lat="${bridge.lat}" data-lon="${bridge.lon}">
       <div class="ow-row"><span>${esc(ovCity(v.city))}</span><span>${bridge.lat.toFixed(5)}° · ${bridge.lon.toFixed(5)}°</span></div>
       <h2>${esc(ovVenueName(v))}</h2>${ovSource(v.url,t(...v.address)+' →')}
-      ${ovVisitWarning(v,p.when.slice(0,10)||ovDays.get(v.city)||NOW,ovEventIndex.get(s.eventId||p.subject))}
+      ${ovVisitWarning(v,p.when.slice(0,10)||ovDays.get(v.city)||NOW,s.eventId?ovEventIndex.get(s.eventId):ovStopProgramme(p,v.venueId))}
       ${v.outdoorStop?`<p>${esc(t(...v.outdoorStop))}</p>`:''}
       <div class="ol-links"><a href="#onview/${s.guest?'join':'walk'}/${ovEncode(p)}" >${s.route?t('К прогулке','Back to walk'):t('Собрать прогулку','Plan a walk')} →</a>
         <button disabled>${t('На улицу 1:1 · Chrono · скоро','Street 1:1 · Chrono · soon')}</button>

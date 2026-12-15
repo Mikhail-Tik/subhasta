@@ -203,3 +203,9 @@
     .ow-pair span{margin-bottom:auto;padding-bottom:5px}
   }
 }
+
+.ow .ow-show{display:block;width:100%;max-width:370px;margin-top:10px;font-size:14px}
+.ow li>div:not(.ow-edit){min-width:0}
+.ow-selected{margin-top:10px;border-left:2px solid var(--gilt);padding-left:11px}
+#v-onview .ow .ow-selected a{font:17px/1.35 var(--read);text-decoration:underline;text-underline-offset:3px}
+#v-onview .ow .ow-selected small a,.ow .ow-unconfirmed{font:14px/1.5 var(--ui);color:var(--gilt)}

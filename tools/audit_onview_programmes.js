@@ -1,0 +1,104 @@
+'use strict';
+// Two real listings, one guest link. Never send a message outside the test.
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const {chromium}=require('playwright');
+const {server}=require('./audit_onview');
+const {OV_EVENTS}=require('./check_onview');
+async function audit(){
+  await new Promise(done=>server.listen(0,'127.0.0.1',done));
+  const base='http://127.0.0.1:'+server.address().port+'/index.html#onview/';
+  const browser=await chromium.launch({executablePath:process.env.CHROME,headless:true});
+  const errors=[],directory=process.env.OV_SHOTS;
+  try{
+    const p=await browser.newPage({reducedMotion:'reduce',colorScheme:'light',viewport:{width:390,height:844}});
+    p.setDefaultTimeout(8000);
+    p.on('pageerror',e=>errors.push(e.message));
+    p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+    await p.addInitScript(()=>{
+      localStorage.setItem('subhasta.seen','true');
+      Object.defineProperty(navigator,'share',{value:async data=>{window.sent=data;}});
+    });
+    await p.clock.setFixedTime(new Date('2026-12-15T10:00:00Z'));
+    const get=s=>p.locator(s),click=s=>get(s).first().click();
+    const selected=()=>get('[data-selected-event]').evaluateAll(rows=>rows.map(x=>x.dataset.selectedEvent));
+    let count=0;
+    for(const ids of [
+      ['tretyakov-bakst-2026','tretyakov-polenov-2026'],
+      ['ru-great-women-mikhailovsky','ru-kandinsky-160-benois'],
+      ['pushkin-food','msk-catiere'],['spb-smirnov','spb-gart-native-soil']
+    ]){
+      const records=ids.map(id=>OV_EVENTS.find(e=>e.id===id));
+      const stops=records.map(e=>e.venueId);
+      const prefix=stops.join('.')+'~art~5~2026-12-26T12:00~';
+      await p.goto(base+'walk/'+prefix);
+      await p.waitForSelector('#ow-show-'+stops[0]);
+      const choose=async i=>get('#ow-show-'+stops[i]).selectOption(ids[i]);
+      await choose(1);await choose(0);
+      assert.deepEqual(await selected(),ids);
+      const code=prefix+'~p1:'+ids.join('.');
+      assert.equal(p.url(),base+'walk/'+code);
+      await p.reload();
+      await p.waitForSelector('[data-selected-event]');
+      assert.deepEqual(await selected(),ids);
+      await click('[data-ow=save]');
+      await click('[data-ow=share]');
+      const sent=await p.evaluate(()=>window.sent);
+      assert.equal(sent.url,base+'join/'+code);
+      for(const e of records)assert(e.title.some(t=>sent.text.includes(t)));
+      const [file]=await Promise.all([p.waitForEvent('download'),click('[data-ow=ical]')]);
+      const text=fs.readFileSync(await file.path(),'utf8').replaceAll('\r\n ','');
+      assert(text.includes(sent.url));
+      for(const e of records)assert(e.title.some(title=>text.replaceAll('\\,',',').replaceAll('\\;',';').includes(title)));
+      if(directory){
+        await click('[data-ow=postcard]');await click('.ow-zoom-qr');
+        await get('#ow-scan').screenshot({path:directory+'/pair-'+count+'.png'});
+        fs.writeFileSync(directory+'/pair-'+count+'.txt',sent.url);
+      }
+      await p.goto(sent.url);
+      await p.waitForSelector('.ow-offer');
+      assert.deepEqual(await selected(),ids);
+      assert.equal(await get('[data-show-at]').count(),0);
+      await click('.ol-enter');
+      await p.waitForSelector('.ol-facts [href$="/'+ids[0]+'"]');
+      await click('[data-ol-next]');
+      await p.waitForSelector('.ol-facts [href$="/'+ids[1]+'"]');
+      await p.reload();
+      await p.waitForSelector('.ol-facts [href$="/'+ids[1]+'"]');
+      await click('#ol-route a');
+      await p.waitForSelector('.ow-offer');
+      assert.equal(p.url(),sent.url);
+      await click('.ow-bar a[href*="/walk/"]');
+      await p.waitForSelector('#ow-size');
+      assert.match(p.url(),/~[a-f0-9]{16}~p1:/);
+      assert.deepEqual(await selected(),ids);
+      await click('[data-ow=share]');
+      assert.equal(await p.evaluate(()=>window.sent.url),sent.url);
+      await click('[data-ow=up]');
+      assert.deepEqual(await selected(),ids.slice().reverse());
+      assert(p.url().endsWith('~p1:'+ids.slice().reverse().join('.')));
+      await click('[data-ow=up]');
+      if(count>=2){
+        await get('#ow-when').fill(count===2?'2027-01-01T13:00':'2026-12-27T13:00');
+        await get('#ow-when').blur();
+        assert.deepEqual(await selected(),ids);
+        assert.equal(await get('.ow-selected .ow-unconfirmed').count(),1);
+      }
+      await get('#ow-show-'+stops[1]).selectOption('');
+      assert.deepEqual(await selected(),[ids[0]]);
+      await get('#ow-show-'+stops[0]).selectOption('');
+      assert(!p.url().includes('~p1:'));
+      if(!count){
+        for(const invalid of [ids[0]+'.'+ids[0],ids[1]+'.'+ids[0],'pushkin-food',ids[0]+'.missing',ids[1]+'.tretyakov-collectors-choice-2026','https://example.org','']){
+          await p.goto(base+'join/'+prefix+'~p1:'+invalid);
+          await p.waitForSelector('.ow [role=alert]');
+          assert.equal(await get('.ow-offer').count(),0);
+        }
+      }
+      count++;
+    }
+    assert.deepEqual(errors,[]);
+    console.log('PASS · four programme pairs, invitation, QR view, calendar, guest, copy, reload, lens, dates, order, removal and malformed codes');
+  }finally{await browser.close();}
+}
+audit().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());
