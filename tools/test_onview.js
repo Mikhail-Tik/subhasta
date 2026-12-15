@@ -1697,3 +1697,12 @@ test('Yeltsin Centre slots follow each programme and its local date',()=>{
   assert.equal(gifts.finishes['2027-01-30']['14:00'].at,'15:00');
 });
 require('./test_onview_early_records');
+test('session calendars cannot silently replace complete programme documents',()=>{
+  const dated='spb-sheremetev-fir';
+  const get=(data,id)=>data.events.find(e=>e.id===id);
+  assert(events.find(e=>e.id===dated).fullRecordsByDay);
+  rejectMutation(data=>{get(data,'msk-cabaret').fullRecordsByDay=true;});
+  rejectMutation(data=>{delete get(data,dated).startUrls['2026-12-27'];});
+  rejectMutation(data=>{get(data,dated).startUrls['2026-12-26']=get(data,dated).dateUrl;});
+  rejectMutation(data=>{get(data,dated).fullRecordsByDay='true';});
+});

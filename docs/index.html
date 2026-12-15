@@ -73779,6 +73779,7 @@ const OV_EVENTS=[
     "from": "2026-12-26",
     "to": "2026-12-27",
     "dateUrl": "https://theatremuseum.ru/event/2712ShDK",
+    "fullRecordsByDay": true,
     "startUrls": {
       "2026-12-26": "https://theatremuseum.ru/event/2612ShDK",
       "2026-12-27": "https://theatremuseum.ru/event/2712ShDK"
@@ -93579,6 +93580,17 @@ function ovProgrammeKeys(p){
 function ovStopProgramme(p,id){
   return [p.subject,...(p.programmes||[])].map(k=>ovEventIndex.get(k)).find(e=>e?.venueId===id);
 }
+/** A programme can publish a separate full record for each date. A calendar
+ * that lists times but omits the programme text must never replace the record.
+ * Resolve the date at this stop, not at the meeting, and leave shared data alone.
+ * @param {OnViewPlan} plan @param {OnViewEvent} e */
+function ovWalkDocument(plan,e){
+  if(!plan.when||!e.fullRecordsByDay||!e.startUrls||
+    ovStopProgramme(plan,e.venueId)?.id!==e.id)return e;
+  const visit=ovWalkArrivals(plan).find(row=>row.venueId===e.venueId);
+  const url=visit?.starts?.length&&e.startUrls[visit.day];
+  return url&&url!==e.url?{...e,url}:e;
+}
 /** @param {OnViewPlan} p @param {string} stop @param {string} key */
 function ovSetStopProgramme(p,stop,key){
   if(!p.stops.includes(stop)||key&&ovEventIndex.get(key)?.venueId!==stop)return;
@@ -94256,7 +94268,7 @@ function ovWalkView(el,p){
           <span>${time?ovSlotText(selected,stopDay,time):t('Без выбора','No preference')}</span></label>`).join('')}</div></fieldset>`:'';
     const entry=selected?`<div class="ow-selected" data-selected-event="${selected.id}">
       <a href="#onview/events/${selected.id}">${esc(t(...selected.title))} →</a>
-      <small>${esc(times?ovDate(stopDay)+' · '+times.map(at=>ovSlotText(selected,stopDay,at)).join(' / '):ovPeriod(selected))} · ${ovProgrammeSource(selected,t('Организатор →','Organiser →'))}</small>
+      <small>${esc(times?ovDate(stopDay)+' · '+times.map(at=>ovSlotText(selected,stopDay,at)).join(' / '):ovPeriod(selected))} · ${ovProgrammeSource(ovWalkDocument(p,selected),t('Организатор →','Organiser →'))}</small>
       ${ovDoor(selected,p.when?stopDay:'')}
       ${sessions}${ovProvisional(selected)?ovEventLabel(selected):''}
       ${p.when&&!ovOnDay(selected,stopDay)?`<small class="ow-unconfirmed">${t('На дату посещения не подтверждено.','Not confirmed for the visit date.')}</small>`:''}
@@ -94320,7 +94332,7 @@ function ovWalkView(el,p){
         <small class="ow-note">${t('Пешком по сети улиц, без времени на посещение. Проверьте входы, часы работы и билеты.','Estimates follow pedestrian paths and exclude visits. Check entrances, opening times and tickets.')} ${ovSource(ovWalkingURL(p),t('Открыть путь на карте →','Walking directions →'))}</small>
         ${onRoute.length?`<details class="ow-find ow-agenda"><summary>${t('По пути','Along the way')} · ${ovDate(visit)}${arrivals.some(a=>a.day!==visit)?' – '+ovDate(arrivals[arrivals.length-1].day):''} · ${onRoute.length}</summary>
           <small>${t('Уточните часы работы в этот день у площадки.','Check opening hours for your date with the venue.')}</small>
-          ${onRoute.map(e=>`<div><a href="#onview/events/${e.id}">${esc(t(...e.title))}</a><small>${ovSource(e.url,ovVenueName(ovVenue(e.venueId))+' →')}</small></div>`).join('')}</details>`:''}
+          ${onRoute.map(e=>`<div><a href="#onview/events/${e.id}">${esc(t(...e.title))}</a><small>${ovSource(ovWalkDocument(p,e).url,ovVenueName(ovVenue(e.venueId))+' →')}</small></div>`).join('')}</details>`:''}
       </section>
       <div>${ovWalkMap(p)}<a class="ol-enter" href="${ovFieldLink(p)}">City Lens · ${t("Карта и визир","Map and viewfinder")} →</a>
         <div class="ow-ticket">
@@ -94599,7 +94611,12 @@ function ovWalkView(el,p){
           const buttons=$$('[data-choose-event]',picker);
           const paint=()=>{
             const selected=ovStopProgramme(draft,id);
-            buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.chooseEvent===selected?.id)));
+            buttons.forEach(b=>{
+              b.setAttribute('aria-pressed',String(b.dataset.chooseEvent===selected?.id));
+              const e=ovEventIndex.get(b.dataset.chooseEvent||'');
+              const proof=b.parentElement?.querySelector('a');
+              if(e?.startUrls&&proof)proof.href=ovWalkDocument(draft,e).url;
+            });
             caption.innerHTML=selected?`<small>${t('В плане','In this plan')} · ${esc(t(...selected.title))}
               ${draft.sessionChoice?.[selected.id]?t(' · Выбрано ',' · Selected ')+draft.sessionChoice[selected.id].slice(11):
                 p.sessionChoice?.[selected.id]?t(' · Другой день, выберите сеанс заново',' · Different day, choose the performance again'):''}
@@ -94884,7 +94901,7 @@ function ovEventQuestions(plan,only){
     return `<div class="ow-question" data-check-event="${event.id}">
       <div><span class="ov-caption">0${i+1} · ${esc(ovVenueName(ovVenue(id)))}</span>
         <h4 id="ow-programme-${event.id}">${esc(t(...q.question))}</h4>
-        <div class="ow-quiz-doc">${ovSource(event.url,t('Документ организатора →','Organiser’s record →'))}
+        <div class="ow-quiz-doc">${ovSource(ovWalkDocument(plan,event).url,t('Документ организатора →','Organiser’s record →'))}
         <a href="#onview/events/${event.id}">${esc(t(...event.title))} · ${esc(ovPeriod(event))} →</a></div>
       </div>
       <div role="group" aria-labelledby="ow-programme-${event.id}">${q.choices.map((a,j)=>`<button data-check-choice="${j}" aria-pressed="false">${esc(t(...a))}</button>`).join('')}
@@ -94942,7 +94959,7 @@ function ovQuizMarkup(quiz,plan,subset){
         ${(q.events||[]).map(id=>{
           const e=ovEventIndex.get(id);
           if(!e)return '';
-          return `<div class="ow-quiz-doc">${ovSource(e.url,ovVenueName(ovVenue(e.venueId))+' →')}
+          return `<div class="ow-quiz-doc">${ovSource(ovWalkDocument(plan,e).url,ovVenueName(ovVenue(e.venueId))+' →')}
             <a href="#onview/events/${e.id}">${esc(t(...e.title))} · ${esc(ovPeriod(e))} →</a></div>`;
         }).join('')}
         ${q.works.map(id=>{
@@ -95031,7 +95048,7 @@ function ovListingDiary(plan,keys){
     ${earned.map(([name,pair])=>`<article data-listing-award="${ovSlugs[name]}">
       <h5>${esc(ovCity(name))} · ${t('Две афиши сверены','Two listings checked')}</h5>
       <div>${pair.map(e=>`<div data-listing-source="${e.id}"><small>${esc(ovVenueName(ovVenue(e.venueId)))}</small>
-        <strong>${ovSource(e.url,t(...e.title)+' →')}</strong></div>`).join('')}</div>
+        <strong>${ovSource(ovWalkDocument(plan,e).url,t(...e.title)+' →')}</strong></div>`).join('')}</div>
     </article>`).join('')}
     <button data-listing-return>${t('К текущей прогулке','Back to this walk')} →</button>
   </section>`;

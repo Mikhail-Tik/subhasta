@@ -56,6 +56,44 @@ function samples(){
   }
   return plans;
 }
+async function datedRecords(page,base){
+  const show='spb-sheremetev-fir',record=events.get(show),other='spb-dmitriev';
+  const url26=record.startUrls['2026-12-26'],url27=record.startUrls['2026-12-27'];
+  const prefix=base.replace('/walk/','/join/')+'spb-samoilov.spb-sheremetev-palace~history~4~2026-12-';
+  assert.notEqual(url26,url27);
+  const proof=async(selector,expected,n=1)=>{
+    const list=page.locator(selector);
+    assert.deepEqual(await list.evaluateAll(rows=>rows.map(a=>a.href)),Array(n).fill(expected),selector);
+  };
+  // Crossing midnight uses the date of arrival. Another programme at the
+  // same venue and an unselected show keep the editorial source.
+  for(const [at,id,url] of [['27T14:40',show,url27],['26T14:40',show,url26],
+    ['26T23:55',show,url27],['27T14:40',other,url26],['27T14:40','',url26]]){
+    const guest=prefix+at+'~spb-samoilov-ball'+(id?'~p1:'+id:'');
+    await page.goto(guest);
+    await page.waitForSelector('[data-question="2"]');
+    assert.equal(page.url(),guest);
+    await proof('[data-question] a[href$="ShDK"]',url,2);
+    await proof('.ow-agenda a[href$="ShDK"]',url);
+    if(id===show){
+      await proof('[data-selected-event="'+show+'"] a[href$="ShDK"]',url,2);
+      await proof('[data-check-event="'+show+'"] a[href$="ShDK"]',url);
+    }else assert.equal(await page.locator('[data-check-event="'+show+'"]').count(),0);
+    if(at==='27T14:40'&&id===show){
+      await page.click('.ol-enter');
+      await page.click('[data-ol-next]');
+      await page.waitForSelector('#ol-tip [data-question="2"]',{state:'attached'});
+      await proof('#ol-tip [data-question] a[href$="ShDK"]',url,2);
+      await proof('#ol-tip [data-check-event="'+show+'"] a[href$="ShDK"]',url);
+    }
+  }
+  // The Theatre of Nations calendar proves the start, not the game clue.
+  const cab=events.get('msk-cabaret');
+  await page.goto(base+'msk-theatre-of-nations.msk-pushkin-museum~art~4~2026-12-27T14:00~msk-cabaret');
+  await page.waitForSelector('[data-check-event="msk-cabaret"]');
+  await proof('[data-check-event="msk-cabaret"] a[href^="https:"]',cab.url);
+  assert.equal(await page.locator('.ow-arrivals a[href*="theatreofnations.ru/events/"]').first().getAttribute('href'),cab.startUrls['2026-12-27']);
+}
 async function audit(){
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const base='http://127.0.0.1:'+server.address().port+'/index.html#onview/walk/';
@@ -133,6 +171,7 @@ async function audit(){
       if(await page.getAttribute('html','lang')!==lang)await page.click('#langBtn');
       await page.waitForSelector('html[lang='+lang+']');
       const done=new Set(),index=lang==='ru'?0:1;
+      await datedRecords(page,base);
       // The two 'Listings · 1' disclosures need different accessible names.
       await page.goto(base+'venice-rezzonico.venice-accademia~art~4~2026-12-26T11:00~venice-rubelli');
       await page.waitForSelector('#ow-pin',{state:'attached'});

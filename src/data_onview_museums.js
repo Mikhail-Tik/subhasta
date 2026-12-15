@@ -63709,6 +63709,7 @@ const OV_EVENTS=[
     "from": "2026-12-26",
     "to": "2026-12-27",
     "dateUrl": "https://theatremuseum.ru/event/2712ShDK",
+    "fullRecordsByDay": true,
     "startUrls": {
       "2026-12-26": "https://theatremuseum.ru/event/2612ShDK",
       "2026-12-27": "https://theatremuseum.ru/event/2712ShDK"

@@ -301,6 +301,12 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
       const days=e.sessionDates;
       assert(Array.isArray(days)&&days.length>=2&&days[0]===e.from&&days.at(-1)===e.to&&days.every((d,i)=>isDay(d)&&(!i||d>days[i-1])),e.id+' session dates');
     }
+    if(e.fullRecordsByDay!==undefined){
+      const urls=Object.values(e.startUrls||{});
+      assert(e.fullRecordsByDay===true&&e.starts&&e.dateUrl&&urls.includes(e.url)&&
+        urls.includes(e.dateUrl)&&new Set(urls).size===urls.length&&urls.length>1&&
+        Object.keys(e.starts).every(day=>e.startUrls?.[day]),e.id+' missing dated programme');
+    }
     if(e.starts!==undefined||e.startUrls!==undefined||e.finishes!==undefined){
       const starts=e.starts;
       assert(starts&&typeof starts==='object'&&!Array.isArray(starts)&&!e.bySchedule&&

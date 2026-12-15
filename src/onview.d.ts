@@ -128,6 +128,8 @@ interface OnViewEvent {
   sessionDates?:string[]
   starts?:Record<string,string[]>
   startUrls?:Record<string,string>
+  /** Each listed day has a full verified programme, including the game evidence. */
+  fullRecordsByDay?:true
   /** Local end as explicitly published for that date and start. */
   finishes?:Record<string,Record<string,{at:string,url:string,day?:string}>>
   bySchedule?:true
