@@ -53090,7 +53090,7 @@ const OV_EVENTS=[
       "YUL · musicAeterna Dance"
     ],
     "from": "2027-01-29",
-    "to": "2027-01-29",
+    "to": "2027-01-30",
     "url": "https://musicaeterna.org/ru/visit/event/yul-spb-29-january/",
     "description": [
       [
@@ -53098,8 +53098,8 @@ const OV_EVENTS=[
         "Kazan choreographers Marsel and Maria Nuriev created an hour-long work for musicAeterna Dance. In Tatar, yul means a road or path."
       ],
       [
-        "Начало в 19:00. На момент проверки организатор отметил билеты на этот показ как проданные.",
-        "The performance starts at 19:00. The organiser listed this date as sold out when checked."
+        "29 и 30 января начало в 19:00. На момент проверки организатор отметил билеты на оба показа как проданные.",
+        "Both performances start at 19:00 on 29 and 30 January. The organiser listed both dates as sold out when checked."
       ]
     ],
     "workIds": [],
@@ -53107,8 +53107,21 @@ const OV_EVENTS=[
     "starts": {
       "2027-01-29": [
         "19:00"
+      ],
+      "2027-01-30": [
+        "19:00"
       ]
-    }
+    },
+    "sessionDates": [
+      "2027-01-29",
+      "2027-01-30"
+    ],
+    "dateUrl": "https://musicaeterna.org/ru/visit/event/yul-spb-30-january/",
+    "startUrls": {
+      "2027-01-29": "https://musicaeterna.org/ru/visit/event/yul-spb-29-january/",
+      "2027-01-30": "https://musicaeterna.org/ru/visit/event/yul-spb-30-january/"
+    },
+    "fullRecordsByDay": true
   },
   {
     "id": "spb-zifergauz",
@@ -58193,7 +58206,7 @@ const OV_EVENTS=[
       "Трава по пояс. Экскурсия с Натальей Чумаковой",
       "Waist-High Grass. A Tour with Natalia Chumakova"
     ],
-    "from": "2026-12-22",
+    "from": "2026-12-15",
     "to": "2026-12-22",
     "url": "https://www.voznesenskycenter.ru/events/kuratorskaya-ekskursiya-po-vystavke-trava-po-poyas-priroda-i-iskusstvo-egora-letova-11/",
     "description": [
@@ -58209,10 +58222,23 @@ const OV_EVENTS=[
     "workIds": [],
     "checked": "2026-12-15",
     "starts": {
+      "2026-12-15": [
+        "19:30"
+      ],
       "2026-12-22": [
         "19:30"
       ]
-    }
+    },
+    "sessionDates": [
+      "2026-12-15",
+      "2026-12-22"
+    ],
+    "dateUrl": "https://www.voznesenskycenter.ru/events/kuratorskaya-ekskursiya-po-vystavke-trava-po-poyas-priroda-i-iskusstvo-egora-letova-10/",
+    "startUrls": {
+      "2026-12-15": "https://www.voznesenskycenter.ru/events/kuratorskaya-ekskursiya-po-vystavke-trava-po-poyas-priroda-i-iskusstvo-egora-letova-10/",
+      "2026-12-22": "https://www.voznesenskycenter.ru/events/kuratorskaya-ekskursiya-po-vystavke-trava-po-poyas-priroda-i-iskusstvo-egora-letova-11/"
+    },
+    "fullRecordsByDay": true
   },
   {
     "id": "msk-walk-in-silence",
@@ -58919,7 +58945,7 @@ const OV_EVENTS=[
       "Waist-High Grass. A Conversation with a Gallery Guide"
     ],
     "from": "2026-12-15",
-    "to": "2026-12-15",
+    "to": "2026-12-22",
     "url": "https://www.voznesenskycenter.ru/events/mediatorskie-tury-po-vystavke-trava-po-poyas-priroda-i-iskusstvo-egora-letova-5/",
     "description": [
       [
@@ -58936,8 +58962,21 @@ const OV_EVENTS=[
     "starts": {
       "2026-12-15": [
         "19:30"
+      ],
+      "2026-12-22": [
+        "19:30"
       ]
-    }
+    },
+    "sessionDates": [
+      "2026-12-15",
+      "2026-12-22"
+    ],
+    "dateUrl": "https://www.voznesenskycenter.ru/events/mediatorskie-tury-po-vystavke-trava-po-poyas-priroda-i-iskusstvo-egora-letova-6/",
+    "startUrls": {
+      "2026-12-15": "https://www.voznesenskycenter.ru/events/mediatorskie-tury-po-vystavke-trava-po-poyas-priroda-i-iskusstvo-egora-letova-5/",
+      "2026-12-22": "https://www.voznesenskycenter.ru/events/mediatorskie-tury-po-vystavke-trava-po-poyas-priroda-i-iskusstvo-egora-letova-6/"
+    },
+    "fullRecordsByDay": true
   },
   {
     "id": "met-2000-fireworks",
@@ -71984,6 +72023,102 @@ const OV_EVENTS=[
     ]
   },
   {
+    "id": "spb-hermitage-sirotkin",
+    "venueId": "spb-hermitage-general-staff",
+    "category": "exhibition",
+    "title": [
+      "Рим — Петербург. О несходстве сходного. Фотографии Дмитрия Сироткина. Памяти Аркадия Ипполитова",
+      "Rome and St Petersburg. The Dissimilarity of the Similar. Photographs by Dmitry Sirotkin in memory of Arkady Ippolitov"
+    ],
+    "url": "https://spbcult.ru/articles/gotovye-resheniya-kuda-poyti/inklyuzivnyy-peterburg-14-20-dekabrya-2026-goda/#:~:text=%C2%AB%D0%A0%D0%B8%D0%BC%20%E2%80%94%20%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3.%20%D0%9E%20%D0%BD%D0%B5%D1%81%D1%85%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%B5%20%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE.%20%D0%A4%D0%BE%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%B8%20%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D1%8F%20%D0%A1%D0%B8%D1%80%D0%BE%D1%82%D0%BA%D0%B8%D0%BD%D0%B0.%20%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%B8%20%D0%90%D1%80%D0%BA%D0%B0%D0%B4%D0%B8%D1%8F%20%D0%98%D0%BF%D0%BF%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%B0%C2%BB",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "В Главном штабе сорок фотографий Дмитрия Сироткина предлагают сопоставить две бывшие имперские столицы. Отправной точкой для проекта стало эссе Аркадия Ипполитова.",
+        "Forty photographs by Dmitry Sirotkin at the General Staff Building invite a comparison of two former imperial capitals. An essay by Arkady Ippolitov inspired the project."
+      ],
+      [
+        "В инсталляцию «Игра в Рим» вошли обломки петербургских зданий. Найдите на снимке деталь, которая по масштабу могла бы оказаться среди этих предметов.",
+        "The installation Playing Rome incorporates fragments of St Petersburg buildings. Find a detail in a photograph that could fit among these objects at its actual scale."
+      ]
+    ],
+    "from": "2026-11-14",
+    "to": "2027-03-14"
+  },
+  {
+    "id": "spb-hermitage-kuznetsov",
+    "venueId": "spb-hermitage-general-staff",
+    "category": "exhibition",
+    "title": [
+      "Русский парижанин Константин Кузнецов",
+      "Konstantin Kuznetsov, a Russian Parisian"
+    ],
+    "url": "https://spbcult.ru/articles/gotovye-resheniya-kuda-poyti/inklyuzivnyy-peterburg-14-20-dekabrya-2026-goda/#:~:text=%C2%AB%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%B0%D1%80%D0%B8%D0%B6%D0%B0%D0%BD%D0%B8%D0%BD%20%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B0%D0%BD%D1%82%D0%B8%D0%BD%20%D0%9A%D1%83%D0%B7%D0%BD%D0%B5%D1%86%D0%BE%D0%B2%C2%BB",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "Два зала Главного штаба посвящены Константину Кузнецову и его месту в художественной жизни Монпарнаса.",
+        "Two rooms in the General Staff Building explore Konstantin Kuznetsov’s place in the artistic life of Montparnasse."
+      ],
+      [
+        "В анонсе вспоминают, как картины Кузнецова выставляли рядом с работами Сезанна и Матисса. Попробуйте отыскать на двух полотнах Кузнецова разный способ передать один цвет.",
+        "The listing recalls Kuznetsov’s paintings being exhibited alongside works by Cézanne and Matisse. Find two ways Kuznetsov renders a single colour across his canvases."
+      ]
+    ],
+    "from": "2026-10-17",
+    "to": "2027-03-14"
+  },
+  {
+    "id": "spb-hermitage-stone",
+    "venueId": "spb-hermitage-general-staff",
+    "category": "exhibition",
+    "title": [
+      "Современное камнерезное искусство",
+      "Contemporary Hardstone Carving"
+    ],
+    "url": "https://spbcult.ru/articles/gotovye-resheniya-kuda-poyti/inklyuzivnyy-peterburg-14-20-dekabrya-2026-goda/#:~:text=%C2%AB%D0%A1%D0%BE%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5%20%D0%BA%D0%B0%D0%BC%D0%BD%D0%B5%D1%80%D0%B5%D0%B7%D0%BD%D0%BE%D0%B5%20%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%BE%C2%BB",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "В зале 300 Главного штаба, среди залов памяти Карла Фаберже, современную резьбу по камню показывают на примерах работ петербургских мастеров и мастеров из Идар-Оберштайна.",
+        "Room 300 in the General Staff Building’s Carl Fabergé memorial galleries brings together hardstone carving from St Petersburg and Idar-Oberstein."
+      ],
+      [
+        "Рассмотрите цветной камень вблизи. Линия, которая задаёт направление взгляда, появилась под резцом или уже была в материале?",
+        "Look closely at a coloured stone. Did the carver create the line that guides your eye, or was it already in the material?"
+      ]
+    ],
+    "from": "2022-07-09",
+    "to": "2026-12-31"
+  },
+  {
+    "id": "spb-hermitage-still-art",
+    "venueId": "spb-hermitage-general-staff",
+    "category": "exhibition",
+    "title": [
+      "НИИ репутации. Модная фотография из собрания Фонда Still Art",
+      "The Reputation Institute. Fashion Photography from the Still Art Foundation"
+    ],
+    "url": "https://spbcult.ru/articles/gotovye-resheniya-kuda-poyti/inklyuzivnyy-peterburg-14-20-dekabrya-2026-goda/#:~:text=%C2%AB%D0%9D%D0%98%D0%98%20%D1%80%D0%B5%D0%BF%D1%83%D1%82%D0%B0%D1%86%D0%B8%D0%B8.%20%D0%9C%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F%20%D1%84%D0%BE%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F%20%D0%B8%D0%B7%20%D1%81%D0%BE%D0%B1%D1%80%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%A4%D0%BE%D0%BD%D0%B4%D0%B0%20Still%20Art%C2%BB",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "В Главном штабе 58 модных фотографий распределены по пяти «лабораториям». Их общая тема — как снимок влияет на представление о человеке.",
+        "The General Staff Building presents 58 fashion photographs across five “laboratories”. They explore how a picture helps shape a person’s public image."
+      ],
+      [
+        "Отдельный раздел посвящён первым съёмкам для Vogue в СССР и России. Сопоставьте впечатление от одного кадра с рассказом участника съёмки.",
+        "One section explores the first Vogue shoots in the USSR and Russia. Compare your reading of a photograph with an account from someone involved in the shoot."
+      ]
+    ],
+    "from": "2026-12-13",
+    "to": "2027-03-14"
+  },
+  {
     "id": "spb-ice-sound",
     "venueId": "spb-new-holland",
     "category": "date",
@@ -72406,6 +72541,1111 @@ const OV_EVENTS=[
         "20:00"
       ]
     }
+  },
+  {
+    "id": "msk-zotov-design2040",
+    "venueId": "msk-zotov",
+    "category": "lecture",
+    "title": [
+      "Дизайн 2040. Публичная защита магистров ПРОМДИЗ МИСИС",
+      "Design 2040. A public review of MISIS graduate projects"
+    ],
+    "url": "https://centrezotov.ru/events/#:~:text=%D0%94%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%202040%3A%20%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D1%87%D0%BD%D0%B0%D1%8F%20%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%B0%20%D1%81%D0%B5%D0%BC%D0%B5%D1%81%D1%82%D1%80%D0%BE%D0%B2%D1%8B%D1%85%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%BC%D0%B0%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%BE%D0%B2%20%D0%9F%D0%A0%D0%9E%D0%9C%D0%94%D0%98%D0%97%20%D0%9C%D0%98%D0%A1%D0%98%D0%A1",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "Магистры программы ПРОМДИЗ МИСИС выносят семестровые работы на публичную защиту в «Зотове». В названии встречи стоит 2040 год.",
+        "Graduate students from the MISIS industrial design programme present their semester projects at Zotov. The title looks ahead to 2040."
+      ],
+      [
+        "Выберите один проект и представьте его в сегодняшнем доме. Какую привычку владельцу пришлось бы изменить первой?",
+        "Pick a design and picture it in a home today. Which habit would its owner have to change first?"
+      ]
+    ],
+    "access": [
+      "В программе открыта форма регистрации. Уточните наличие мест у центра.",
+      "The programme offers registration. Check availability with the centre."
+    ],
+    "starts": {
+      "2026-12-16": [
+        "16:00"
+      ]
+    },
+    "to": "2026-12-16",
+    "from": "2026-12-16"
+  },
+  {
+    "id": "msk-zotov-masa",
+    "venueId": "msk-zotov",
+    "category": "lecture",
+    "title": [
+      "Masa Madre. Открытое производство и сэндвичи",
+      "Masa Madre. An open bakery and sandwiches"
+    ],
+    "url": "https://centrezotov.ru/events/#:~:text=Masa%20Madre.%20%D0%9D%D0%B5%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F%20%D0%BF%D0%B5%D0%BA%D0%B0%D1%80%D0%BD%D1%8F%3A%20%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D0%BE%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20%D0%B8%20%D1%81%D1%8D%D0%BD%D0%B4%D0%B2%D0%B8%D1%87%D0%B8%20%D0%B8%D0%B7%20%D0%BF%D0%BE%D0%B4-%D0%BD%D0%BE%D0%B6%D0%B0",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "В центре разговора о пекарне Masa Madre — открытое производство. Вторая часть заголовка обещает разговор о сэндвичах, которые готовят на месте.",
+        "The conversation about Masa Madre focuses on its open bakery and sandwiches prepared to order."
+      ],
+      [
+        "Нарисуйте план своей пекарни. Откуда посетителю будет виден момент, когда тесто отправляют в печь?",
+        "Sketch your own bakery. Where could a visitor stand to see the dough go into the oven?"
+      ]
+    ],
+    "access": [
+      "В программе открыта форма регистрации. Уточните наличие мест у центра.",
+      "The programme offers registration. Check availability with the centre."
+    ],
+    "starts": {
+      "2026-12-18": [
+        "19:00"
+      ]
+    },
+    "to": "2026-12-18",
+    "from": "2026-12-18"
+  },
+  {
+    "id": "msk-zotov-animation",
+    "venueId": "msk-zotov",
+    "category": "workshop",
+    "title": [
+      "Время оживает. Новогодняя анимация",
+      "Time Comes Alive. New Year animation"
+    ],
+    "url": "https://centrezotov.ru/events/#:~:text=%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%20%D1%81%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B2%D0%BE%D0%B4%D0%BE%D0%BC%20%D0%BD%D0%B0%20%D0%B6%D0%B5%D1%81%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D1%8F%D0%B7%D1%8B%D0%BA%20%C2%AB%D0%92%D1%80%D0%B5%D0%BC%D1%8F%20%D0%BE%D0%B6%D0%B8%D0%B2%D0%B0%D0%B5%D1%82%3A%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D1%8F%D1%8F%20%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D1%86%D0%B8%D1%8F%C2%BB",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "В «Зотове» дважды пройдёт мастерская новогодней анимации. Для обеих встреч объявлен перевод на жестовый язык.",
+        "Zotov lists two New Year animation workshops with sign language interpretation."
+      ],
+      [
+        "Попробуйте показать вдвоём, как на ветку ложится снег. Какие три положения руки вы выбрали бы для последовательных кадров?",
+        "Show a friend how snow settles on a branch. Which three positions of your hand would you choose for consecutive frames?"
+      ]
+    ],
+    "access": [
+      "В афише заявлен перевод на жестовый язык. Для участия предусмотрена регистрация.",
+      "Sign language interpretation is listed. The programme offers registration."
+    ],
+    "starts": {
+      "2026-12-20": [
+        "14:00"
+      ],
+      "2026-12-26": [
+        "14:00"
+      ]
+    },
+    "to": "2026-12-26",
+    "from": "2026-12-20",
+    "sessionDates": [
+      "2026-12-20",
+      "2026-12-26"
+    ]
+  },
+  {
+    "id": "msk-zotov-eisenstein",
+    "venueId": "msk-zotov",
+    "category": "lecture",
+    "title": [
+      "Эйзенштейн конструирует мир",
+      "Eisenstein Constructs a World"
+    ],
+    "url": "https://centrezotov.ru/events/#:~:text=%D0%AD%D0%B9%D0%B7%D0%B5%D0%BD%D1%88%D1%82%D0%B5%D0%B9%D0%BD%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%B8%D1%80%D1%83%D0%B5%D1%82%20%D0%BC%D0%B8%D1%80",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "В «Зотове» о Сергее Эйзенштейне будут говорить на лекции. Обратите внимание на глагол «конструирует» в заголовке.",
+        "Zotov’s lecture on Sergei Eisenstein begins with a choice of verb in its title. What might it mean to construct a world?"
+      ],
+      [
+        "По пути снимите два коротких плана одной улицы. Поменяйте их местами и сравните, какой рассказ получился у каждого.",
+        "Take two short shots of the same street on your way there. Swap their order and compare the stories you and a friend see."
+      ]
+    ],
+    "access": [
+      "В программе открыта форма регистрации. Уточните наличие мест у центра.",
+      "The programme offers registration. Check availability with the centre."
+    ],
+    "starts": {
+      "2026-12-22": [
+        "19:30"
+      ]
+    },
+    "to": "2026-12-22",
+    "from": "2026-12-22"
+  },
+  {
+    "id": "msk-zotov-london",
+    "venueId": "msk-zotov",
+    "category": "lecture",
+    "title": [
+      "Лондонский кутюр. Рождение столицы моды",
+      "London Couture. The Birth of a Fashion Capital"
+    ],
+    "url": "https://centrezotov.ru/events/#:~:text=%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BA%D0%BD%D0%B8%D0%B3%D0%B8%20%C2%AB%D0%9B%D0%BE%D0%BD%D0%B4%D0%BE%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BA%D1%83%D1%82%D1%8E%D1%80.%20%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D1%82%D0%BE%D0%BB%D0%B8%D1%86%D1%8B%20%D0%BC%D0%BE%D0%B4%D1%8B%C2%BB",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "«Зотов» приглашает на презентацию книги «Лондонский кутюр». В подзаголовке речь идёт о том, как город становится столицей моды.",
+        "Zotov hosts a book presentation about London couture. Its subtitle asks how a city becomes a fashion capital."
+      ],
+      [
+        "Сравните с другом два примера из разговора. Где важнее имя мастера, а где — улица или квартал, в котором он работает?",
+        "Compare two examples from the discussion. Where does the maker’s name matter most, and where does a street or neighbourhood count more?"
+      ]
+    ],
+    "access": [
+      "В программе открыта форма регистрации. Уточните наличие мест у центра.",
+      "The programme offers registration. Check availability with the centre."
+    ],
+    "starts": {
+      "2026-12-23": [
+        "19:30"
+      ]
+    },
+    "to": "2026-12-23",
+    "from": "2026-12-23"
+  },
+  {
+    "id": "msk-zotov-paladini",
+    "venueId": "msk-zotov",
+    "category": "lecture",
+    "title": [
+      "Между Италией и СССР. Конструктивизм глазами Виничио Паладини",
+      "Between Italy and the USSR. Constructivism through Vinicio Paladini’s eyes"
+    ],
+    "url": "https://centrezotov.ru/events/#:~:text=%D0%9C%D0%B5%D0%B6%D0%B4%D1%83%20%D0%98%D1%82%D0%B0%D0%BB%D0%B8%D0%B5%D0%B9%20%D0%B8%20%D0%A1%D0%A1%D0%A1%D0%A0%3A%20%D1%81%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D0%B8%D0%B2%D0%B8%D0%B7%D0%BC%20%D0%B3%D0%BB%D0%B0%D0%B7%D0%B0%D0%BC%D0%B8%20%D0%92%D0%B8%D0%BD%D0%B8%D1%87%D0%B8%D0%BE%20%D0%9F%D0%B0%D0%BB%D0%B0%D0%B4%D0%B8%D0%BD%D0%B8",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "Тема встречи в «Зотове» — взгляд Виничио Паладини на советский конструктивизм. Центр выбрал для неё форму диалога.",
+        "The conversation at Zotov takes Vinicio Paladini’s perspective on Soviet Constructivism as its starting point."
+      ],
+      [
+        "Прислушайтесь, как собеседники описывают один и тот же предмет. Какая деталь оказалась важной для обоих?",
+        "Listen for two descriptions of the same object. Which detail matters to both speakers?"
+      ]
+    ],
+    "access": [
+      "В программе открыта форма регистрации. Уточните наличие мест у центра.",
+      "The programme offers registration. Check availability with the centre."
+    ],
+    "starts": {
+      "2026-12-24": [
+        "19:30"
+      ]
+    },
+    "to": "2026-12-24",
+    "from": "2026-12-24"
+  },
+  {
+    "id": "msk-zotov-total-collage",
+    "venueId": "msk-zotov",
+    "category": "workshop",
+    "title": [
+      "Предновогодний тотальный коллаж",
+      "A Total Collage for the New Year"
+    ],
+    "url": "https://centrezotov.ru/events/#:~:text=%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%20%C2%AB%D0%9F%D1%80%D0%B5%D0%B4%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B8%D0%B9%20%D1%82%D0%BE%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%BE%D0%BB%D0%BB%D0%B0%D0%B6%C2%BB",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "Вечер 25 декабря «Зотов» отводит коллажу. В программе эта встреча обозначена как мастер-класс.",
+        "Zotov’s programme lists an evening collage workshop on 25 December."
+      ],
+      [
+        "Попробуйте собрать два варианта одной картинки. Что изменится, если самый крупный фрагмент переместить к краю?",
+        "Try two arrangements of the same image. What changes when you move its largest fragment to the edge?"
+      ]
+    ],
+    "access": [
+      "В программе открыта форма регистрации. Уточните наличие мест у центра.",
+      "The programme offers registration. Check availability with the centre."
+    ],
+    "starts": {
+      "2026-12-25": [
+        "19:00"
+      ]
+    },
+    "to": "2026-12-25",
+    "from": "2026-12-25"
+  },
+  {
+    "id": "msk-zotov-waltzes",
+    "venueId": "msk-zotov",
+    "category": "lecture",
+    "title": [
+      "Шостакович. Страшные вальсы и польки",
+      "Shostakovich. Frightening Waltzes and Polkas"
+    ],
+    "url": "https://centrezotov.ru/events/#:~:text=%D0%A8%D0%BE%D1%81%D1%82%D0%B0%D0%BA%D0%BE%D0%B2%D0%B8%D1%87.%20%D0%A1%D1%82%D1%80%D0%B0%D1%88%D0%BD%D1%8B%D0%B5%20%D0%B2%D0%B0%D0%BB%D1%8C%D1%81%D1%8B%20%D0%B8%20%D0%BF%D0%BE%D0%BB%D1%8C%D0%BA%D0%B8",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "Каким образом привычный танец может напугать слушателя? Так можно прочесть название январской лекции «Зотова» о Шостаковиче.",
+        "How can a familiar dance unsettle a listener? The title of Zotov’s January lecture on Shostakovich poses that question."
+      ],
+      [
+        "Вспомните вальс и отсчитайте три доли. Попробуйте вместе перенести ударение на последнюю. Изменилось ли настроение?",
+        "Recall a waltz and count three beats. Try placing the accent on the last one together. How does the mood change?"
+      ]
+    ],
+    "starts": {
+      "2027-01-09": [
+        "16:00"
+      ]
+    },
+    "to": "2027-01-09",
+    "from": "2027-01-09"
+  },
+  {
+    "id": "msk-zotov-feast",
+    "venueId": "msk-zotov",
+    "category": "lecture",
+    "title": [
+      "Старый Новый стол. Советское застолье между буднями и праздником",
+      "An Old New Year Table. Soviet meals on ordinary days and holidays"
+    ],
+    "url": "https://centrezotov.ru/events/#:~:text=%D0%A1%D1%82%D0%B0%D1%80%D1%8B%D0%B9%20%D0%9D%D0%BE%D0%B2%D1%8B%D0%B9%20%D1%81%D1%82%D0%BE%D0%BB%3A%20%D1%81%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%BE%D0%B5%20%D0%B7%D0%B0%D1%81%D1%82%D0%BE%D0%BB%D1%8C%D0%B5%20%D0%BC%D0%B5%D0%B6%D0%B4%D1%83%20%D0%B1%D1%83%D0%B4%D0%BD%D1%8F%D0%BC%D0%B8%20%D0%B8%20%D0%BF%D1%80%D0%B0%D0%B7%D0%B4%D0%BD%D0%B8%D0%BA%D0%BE%D0%BC",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "«Зотов» поставил лекцию о советском застолье на 14 января. Её заголовок обыгрывает название Старого Нового года.",
+        "Zotov schedules a lecture on Soviet dining for 14 January. Its title plays on the name of the Old New Year holiday."
+      ],
+      [
+        "Назовите друг другу по одному предмету, который в вашей семье доставали только к празднику. Какая деталь выдавала его особое назначение?",
+        "Name an object your family brought out only on special occasions. Which detail gave its purpose away?"
+      ]
+    ],
+    "access": [
+      "В программе открыта форма регистрации. Уточните наличие мест у центра.",
+      "The programme offers registration. Check availability with the centre."
+    ],
+    "starts": {
+      "2027-01-14": [
+        "19:30"
+      ]
+    },
+    "to": "2027-01-14",
+    "from": "2027-01-14"
+  },
+  {
+    "id": "msk-zotov-line",
+    "venueId": "msk-zotov",
+    "category": "workshop",
+    "title": [
+      "Линия. Исследование формы",
+      "Line. Exploring Form"
+    ],
+    "url": "https://centrezotov.ru/events/art-masterskaya/#:~:text=%D0%9B%D0%B8%D0%BD%D0%B8%D1%8F.%20%D0%98%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%84%D0%BE%D1%80%D0%BC%D1%8B",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "Лада Шаповалова открывает расписание арт-мастерской занятием о линии. В авторской программе рисунок и живопись помогают разбирать форму предметов.",
+        "Lada Shapovalova opens the workshop schedule with a session on line. Her programme uses drawing and painting to explore the shapes of objects."
+      ],
+      [
+        "Выберите простой предмет и обведите его на бумаге одной линией. В какой точке силуэт становится узнаваемым?",
+        "Choose a simple object and trace it in a single line. At what point does the outline become recognisable?"
+      ]
+    ],
+    "access": [
+      "Мастерская для участников от 15 лет. В афише предусмотрены билеты.",
+      "The workshop is for ages 15 and up. The programme lists ticketed admission."
+    ],
+    "starts": {
+      "2027-01-29": [
+        "19:00"
+      ]
+    },
+    "to": "2027-01-29",
+    "from": "2027-01-29"
+  },
+  {
+    "id": "msk-zotov-tower",
+    "venueId": "msk-zotov",
+    "category": "workshop",
+    "title": [
+      "Метод тектоники. Башня-маяк",
+      "The Tectonic Method. A Lighthouse Tower"
+    ],
+    "url": "https://centrezotov.ru/children/#:~:text=%D0%9C%D0%B5%D1%82%D0%BE%D0%B4%20%D1%82%D0%B5%D0%BA%D1%82%D0%BE%D0%BD%D0%B8%D0%BA%D0%B8%3A%20%D0%B1%D0%B0%D1%88%D0%BD%D1%8F-%D0%BC%D0%B0%D1%8F%D0%BA.%20%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D1%8F%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B5%D1%82%D0%B5%D0%B9%205-6%20%D0%BB%D0%B5%D1%82",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "Детская программа «Зотова» приглашает на занятие о башне-маяке. В афише оно отнесено к мастер-классам для детей пяти и шести лет.",
+        "Zotov’s children’s programme features a workshop on a lighthouse tower for five- and six-year-olds."
+      ],
+      [
+        "Попросите ребёнка показать руками основание башни и её верхушку. Как объяснить товарищу, какая часть удерживает другую?",
+        "Ask a child to show the base and top of a tower with their hands. How would they explain which part holds up the other?"
+      ]
+    ],
+    "access": [
+      "Занятие для детей 5–6 лет. В афише предусмотрены билеты.",
+      "The session is for children aged 5–6. The programme lists ticketed admission."
+    ],
+    "starts": {
+      "2026-12-19": [
+        "11:30"
+      ]
+    },
+    "to": "2026-12-19",
+    "from": "2026-12-19"
+  },
+  {
+    "id": "msk-zotov-mask",
+    "venueId": "msk-zotov",
+    "category": "workshop",
+    "title": [
+      "Карнавальная маска",
+      "Carnival Mask"
+    ],
+    "url": "https://centrezotov.ru/children/#:~:text=%D0%9A%D0%B0%D1%80%D0%BD%D0%B0%D0%B2%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%BC%D0%B0%D1%81%D0%BA%D0%B0.%20%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B5%D1%82%D0%B5%D0%B9%203-4%20%D0%BB%D0%B5%D1%82",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "В воскресенье 20 декабря в детской программе «Зотова» — мастер-класс о карнавальной маске для трёх- и четырёхлетних участников.",
+        "Zotov lists a carnival mask workshop on Sunday 20 December for children aged three and four."
+      ],
+      [
+        "Предложите ребёнку изобразить радость одними бровями. Как сохранить это выражение на неподвижной маске?",
+        "Try showing delight using only your eyebrows. How could you keep that expression on a mask that cannot move?"
+      ]
+    ],
+    "access": [
+      "Занятие для детей 3–4 лет. В афише предусмотрены билеты.",
+      "The session is for children aged 3–4. The programme lists ticketed admission."
+    ],
+    "starts": {
+      "2026-12-20": [
+        "11:30"
+      ]
+    },
+    "to": "2026-12-20",
+    "from": "2026-12-20"
+  },
+  {
+    "id": "msk-mhat-eight-women",
+    "venueId": "msk-mhat-chekhov",
+    "category": "performance",
+    "title": [
+      "8 разгневанных женщин",
+      "Eight Angry Women"
+    ],
+    "url": "https://mxat.ru/afisha/#:~:text=8%20%D1%80%D0%B0%D0%B7%D0%B3%D0%BD%D0%B5%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%20%D0%B6%D0%B5%D0%BD%D1%89%D0%B8%D0%BD",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "На Основной сцене МХТ режиссуру и хореографию спектакля объединила Алла Сигалова.",
+        "Alla Sigalova directs and choreographs Eight Angry Women on the Moscow Art Theatre’s Main Stage."
+      ],
+      [
+        "Выберите короткий разговор. Попробуйте пересказать его одними поворотами головы и движением рук.",
+        "Choose a short exchange. Try retelling it with turns of the head and movements of the hands alone."
+      ]
+    ],
+    "starts": {
+      "2026-12-26": [
+        "19:00"
+      ],
+      "2026-12-27": [
+        "19:00"
+      ],
+      "2027-01-18": [
+        "19:00"
+      ],
+      "2027-01-19": [
+        "19:00"
+      ],
+      "2027-02-15": [
+        "19:00"
+      ],
+      "2027-02-16": [
+        "19:00"
+      ],
+      "2027-02-17": [
+        "19:00"
+      ]
+    },
+    "to": "2027-02-17",
+    "from": "2026-12-26",
+    "sessionDates": [
+      "2026-12-26",
+      "2026-12-27",
+      "2027-01-18",
+      "2027-01-19",
+      "2027-02-15",
+      "2027-02-16",
+      "2027-02-17"
+    ]
+  },
+  {
+    "id": "msk-mhat-twentieth-ball",
+    "venueId": "msk-mhat-chekhov",
+    "category": "performance",
+    "title": [
+      "XX век. Бал",
+      "The Twentieth Century. The Ball"
+    ],
+    "url": "https://mxat.ru/afisha/#:~:text=XX%20%D0%B2%D0%B5%D0%BA.%20%D0%91%D0%B0%D0%BB",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "Алла Сигалова и Константин Эрнст вместе работали над инсценировкой воспоминаний для «Бала». Режиссёром постановки на Основной сцене МХТ стала Сигалова.",
+        "Alla Sigalova and Konstantin Ernst adapted recollections for The Ball. Sigalova directs the production on the Moscow Art Theatre’s Main Stage."
+      ],
+      [
+        "На какое десятилетие указывает первая знакомая вам деталь? Сравните с другом, что помогло каждому узнать время.",
+        "Which decade comes to mind at the first familiar detail? Compare the clues that helped each of you identify the period."
+      ]
+    ],
+    "starts": {
+      "2026-12-28": [
+        "19:00"
+      ],
+      "2027-01-20": [
+        "19:00"
+      ],
+      "2027-02-23": [
+        "19:00"
+      ]
+    },
+    "to": "2027-02-23",
+    "from": "2026-12-28",
+    "sessionDates": [
+      "2026-12-28",
+      "2027-01-20",
+      "2027-02-23"
+    ]
+  },
+  {
+    "id": "msk-mhat-walrus",
+    "venueId": "msk-mhat-chekhov",
+    "category": "performance",
+    "title": [
+      "Морж, учитель и поэт",
+      "The Walrus, the Teacher and the Poet"
+    ],
+    "url": "https://mxat.ru/afisha/#:~:text=%D0%9C%D0%BE%D1%80%D0%B6%2C%20%D1%83%D1%87%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%20%D0%B8%20%D0%BF%D0%BE%D1%8D%D1%82",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "Саша Золотовицкий подготовил инсценировку и поставил спектакль на Малой сцене МХТ. В декабрьской и январской афише начало назначено на шесть вечера.",
+        "Sasha Zolotovitsky adapted and directed the play on the Moscow Art Theatre’s Small Stage. Both the December and January listings give a 6 pm start."
+      ],
+      [
+        "Прочитайте название с тремя разными ударениями. Какое из них вы выбрали бы после спектакля?",
+        "Read the title aloud three times, stressing a different noun each time. Which reading would you choose after the play?"
+      ]
+    ],
+    "starts": {
+      "2026-12-27": [
+        "18:00"
+      ],
+      "2027-01-16": [
+        "18:00"
+      ]
+    },
+    "to": "2027-01-16",
+    "from": "2026-12-27",
+    "sessionDates": [
+      "2026-12-27",
+      "2027-01-16"
+    ]
+  },
+  {
+    "id": "msk-mhat-libra",
+    "venueId": "msk-mhat-chekhov",
+    "category": "performance",
+    "title": [
+      "Весы",
+      "The Scales"
+    ],
+    "url": "https://mxat.ru/afisha/#:~:text=%D0%92%D0%B5%D1%81%D1%8B",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "В афише Малой сцены Евгений Гришковец указан и автором, и режиссёром «Весов». Декабрьский, январский и февральский показы начинаются в 19 часов.",
+        "Evgeny Grishkovets writes and directs The Scales on the Small Stage. The December, January and February performances begin at 19:00."
+      ],
+      [
+        "Засеките одну паузу в диалоге. Как изменилась бы реплика, если бы вы произнесли её сразу?",
+        "Time a pause in the dialogue. How would the line change if it came immediately?"
+      ]
+    ],
+    "starts": {
+      "2026-12-28": [
+        "19:00"
+      ],
+      "2027-01-17": [
+        "19:00"
+      ],
+      "2027-02-23": [
+        "19:00"
+      ]
+    },
+    "to": "2027-02-23",
+    "from": "2026-12-28",
+    "sessionDates": [
+      "2026-12-28",
+      "2027-01-17",
+      "2027-02-23"
+    ]
+  },
+  {
+    "id": "msk-mhat-idiots",
+    "venueId": "msk-mhat-chekhov",
+    "category": "performance",
+    "title": [
+      "Идиоты",
+      "Idiots"
+    ],
+    "url": "https://mxat.ru/afisha/#:~:text=%D0%98%D0%B4%D0%B8%D0%BE%D1%82%D1%8B",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "На Малой сцене МХТ Сергей Волков отвечает и за инсценировку, и за режиссуру «Идиотов». В расписании есть несколько зимних дат.",
+        "Sergei Volkov wrote the adaptation and directs Idiots on the Moscow Art Theatre’s Small Stage. The calendar lists several winter dates."
+      ],
+      [
+        "Найдите эпизод, где жест помогает закончить фразу. Как вы записали бы его в виде короткой ремарки?",
+        "Find a moment when a gesture completes a sentence. How would you turn it into a short stage direction?"
+      ]
+    ],
+    "starts": {
+      "2026-12-30": [
+        "19:00"
+      ],
+      "2027-01-20": [
+        "19:00"
+      ],
+      "2027-01-24": [
+        "19:00"
+      ],
+      "2027-02-02": [
+        "19:00"
+      ],
+      "2027-02-11": [
+        "19:00"
+      ]
+    },
+    "to": "2027-02-11",
+    "from": "2026-12-30",
+    "sessionDates": [
+      "2026-12-30",
+      "2027-01-20",
+      "2027-01-24",
+      "2027-02-02",
+      "2027-02-11"
+    ]
+  },
+  {
+    "id": "msk-mhat-don-kikhot",
+    "venueId": "msk-mhat-chekhov",
+    "category": "performance",
+    "title": [
+      "Дон Кихот",
+      "Don Quixote"
+    ],
+    "url": "https://mxat.ru/afisha/#:~:text=%D0%94%D0%BE%D0%BD%20%D0%9A%D0%B8%D1%85%D0%BE%D1%82",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "У «Дон Кихота» на Основной сцене три творческих решения сосредоточены в одних руках. Николай Рощин подготовил инсценировку, оформил и поставил спектакль.",
+        "Nikolai Roshchin wrote the adaptation, designed the set and directed Don Quixote on the Main Stage."
+      ],
+      [
+        "Выберите предмет, который помогает рассказать историю. В какой момент он берёт на себя работу рассказчика?",
+        "Choose an object that helps tell the story. At what point does it take on the work of a narrator?"
+      ]
+    ],
+    "starts": {
+      "2027-01-21": [
+        "19:00"
+      ],
+      "2027-02-04": [
+        "19:00"
+      ]
+    },
+    "to": "2027-02-04",
+    "from": "2027-01-21",
+    "sessionDates": [
+      "2027-01-21",
+      "2027-02-04"
+    ]
+  },
+  {
+    "id": "msk-mhat-xmas",
+    "venueId": "msk-mhat-chekhov",
+    "category": "concert",
+    "title": [
+      "Рождественский концерт",
+      "Christmas Concert"
+    ],
+    "url": "https://mxat.ru/afisha/#:~:text=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "МХТ объявил два рождественских концерта на Основной сцене. Режиссёр обоих вечеров — Михаил Рахлин.",
+        "The Moscow Art Theatre lists two Christmas concerts on the Main Stage. Mikhail Rakhlin directs both evenings."
+      ],
+      [
+        "Следите за переходами между номерами. Что связывает два соседних выступления — пауза, движение или музыка?",
+        "Follow the transitions between numbers. What links two consecutive performances, a pause, movement or music?"
+      ]
+    ],
+    "starts": {
+      "2027-01-07": [
+        "19:00"
+      ],
+      "2027-01-08": [
+        "19:00"
+      ]
+    },
+    "to": "2027-01-08",
+    "from": "2027-01-07",
+    "sessionDates": [
+      "2027-01-07",
+      "2027-01-08"
+    ]
+  },
+  {
+    "id": "msk-mhat-mermaid",
+    "venueId": "msk-mhat-chekhov",
+    "category": "performance",
+    "title": [
+      "Русалка",
+      "The Mermaid"
+    ],
+    "url": "https://mxat.ru/afisha/#:~:text=%D0%A0%D1%83%D1%81%D0%B0%D0%BB%D0%BA%D0%B0",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "У «Русалки» на Новой сцене МХТ один автор сценической версии, режиссёр и художник — Максим Меламедов.",
+        "Maxim Melamedov is the writer of the stage version, director and designer of The Mermaid on the Moscow Art Theatre’s New Stage."
+      ],
+      [
+        "Попробуйте поймать момент, когда цвет или свет сообщает что-то раньше слов. Заметили ли вы с другом одну и ту же подсказку?",
+        "Look for a moment when colour or light tells you something before the words do. Did you and a friend notice the same clue?"
+      ]
+    ],
+    "starts": {
+      "2027-01-26": [
+        "19:00"
+      ],
+      "2027-02-13": [
+        "19:00"
+      ]
+    },
+    "to": "2027-02-13",
+    "from": "2027-01-26",
+    "sessionDates": [
+      "2027-01-26",
+      "2027-02-13"
+    ]
+  },
+  {
+    "id": "msk-mhat-hanuma",
+    "venueId": "msk-mhat-chekhov",
+    "category": "performance",
+    "title": [
+      "Авлабар, или Новая Ханума",
+      "Avlabar, or The New Khanuma"
+    ],
+    "url": "https://mxat.ru/afisha/#:~:text=%D0%90%D0%B2%D0%BB%D0%B0%D0%B1%D0%B0%D1%80%2C%20%D0%B8%D0%BB%D0%B8%20%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%A5%D0%B0%D0%BD%D1%83%D0%BC%D0%B0",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "Виктор Крамер поставил «Новую Хануму» и придумал сценографию для Основной сцены МХТ. В афише стоят два соседних февральских вечера.",
+        "Viktor Kramer directs The New Khanuma and designed its set for the Moscow Art Theatre’s Main Stage. The listing gives two consecutive evenings in February."
+      ],
+      [
+        "Выберите мысленно точку на сцене. Сколько раз она меняет назначение без перестановки декораций?",
+        "Pick a spot on the stage. How many different uses does it serve without a scene change?"
+      ]
+    ],
+    "starts": {
+      "2027-02-08": [
+        "19:00"
+      ],
+      "2027-02-09": [
+        "19:00"
+      ]
+    },
+    "to": "2027-02-09",
+    "from": "2027-02-08",
+    "sessionDates": [
+      "2027-02-08",
+      "2027-02-09"
+    ]
+  },
+  {
+    "id": "msk-mhat-maugli",
+    "venueId": "msk-mhat-chekhov",
+    "category": "performance",
+    "title": [
+      "Поколение Маугли",
+      "Generation Mowgli"
+    ],
+    "url": "https://mxat.ru/afisha/#:~:text=%D0%9F%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%9C%D0%B0%D1%83%D0%B3%D0%BB%D0%B8",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "Константин Хабенский поставил «Поколение Маугли» по сценарию Ростислава Лаврентьева и Александры Кречетовой. В субботу 13 февраля есть дневной и вечерний сеансы.",
+        "Konstantin Khabensky directs Generation Mowgli from a script by Rostislav Lavrentyev and Alexandra Krechetova. Saturday 13 February has a matinee and an evening performance."
+      ],
+      [
+        "Сравните два способа представить героя. Сначала назовите его одной фразой, затем покажите без слов.",
+        "Try introducing one character in two ways. Describe them in one sentence, then show them without words."
+      ]
+    ],
+    "starts": {
+      "2027-02-13": [
+        "13:00",
+        "18:00"
+      ]
+    },
+    "to": "2027-02-13",
+    "from": "2027-02-13"
+  },
+  {
+    "id": "msk-mhat-oblomov",
+    "venueId": "msk-mhat-chekhov",
+    "category": "performance",
+    "title": [
+      "Обломов · X Лаборатория «АРТХАБ»",
+      "Oblomov · 10th ARTHUB Laboratory"
+    ],
+    "url": "https://mxat.ru/afisha/#:~:text=%D0%9E%D0%B1%D0%BB%D0%BE%D0%BC%D0%BE%D0%B2%20%7C%20X%20%D0%9B%D0%B0%D0%B1%D0%BE%D1%80%D0%B0%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%C2%AB%D0%90%D0%A0%D0%A2%D0%A5%D0%90%D0%91%C2%BB",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "«Обломов» Кирилла Власова вошёл в программу десятой лаборатории «АРТХАБ». Власов выступает режиссёром и автором инсценировки.",
+        "Kirill Vlasov’s Oblomov is part of the tenth ARTHUB Laboratory. Vlasov both wrote the adaptation and directs it."
+      ],
+      [
+        "Прислушайтесь к ритму первой сцены. Где ожидание уже становится действием?",
+        "Listen to the rhythm of the opening scene. At what point does waiting become an action?"
+      ]
+    ],
+    "starts": {
+      "2027-02-27": [
+        "19:00"
+      ]
+    },
+    "to": "2027-02-27",
+    "from": "2027-02-27"
+  },
+  {
+    "id": "msk-mhat-gorbunok",
+    "venueId": "msk-mhat-chekhov",
+    "category": "performance",
+    "title": [
+      "Конёк-Горбунок",
+      "The Little Humpbacked Horse"
+    ],
+    "url": "https://mxat.ru/afisha/#:~:text=%D0%9A%D0%BE%D0%BD%D1%91%D0%BA-%D0%93%D0%BE%D1%80%D0%B1%D1%83%D0%BD%D0%BE%D0%BA",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "В афише МХТ «Конёк-Горбунок» Евгения Писарева занимает два сеанса одной январской даты. Оба проходят на Основной сцене.",
+        "The Moscow Art Theatre lists two performances of Evgeny Pisarev’s The Little Humpbacked Horse on the same January day. Both use the Main Stage."
+      ],
+      [
+        "Сыграйте с другом в переводчиков движения. Один показывает шаг героя, другой пробует передать его словами.",
+        "Take turns translating movement. One friend shows a character’s walk and the other puts it into words."
+      ]
+    ],
+    "starts": {
+      "2027-01-24": [
+        "13:00",
+        "18:00"
+      ]
+    },
+    "to": "2027-01-24",
+    "from": "2027-01-24"
+  },
+  {
+    "id": "msk-nedoslov-songs",
+    "venueId": "msk-stanislavsky-electrotheatre",
+    "category": "performance",
+    "title": [
+      "Верни мне музыку · «Недослов»",
+      "Bring Back the Music · Nedoslov"
+    ],
+    "url": "https://electrotheatre.ru/playbill/#day-2026-12-25",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "На Малой сцене Электротеатра труппа неслышащих актёров «Недослов» представит спектакль-концерт Елены Бидной. В основе программы советские и зарубежные хиты 1970-х.",
+        "The deaf actors of Nedoslov bring Elena Bidnaya’s concert performance to the Electrotheatre’s Small Stage. It draws on Soviet and international hits of the 1970s."
+      ],
+      [
+        "Выберите знакомый припев. Что позволяет узнать его первым — движение, ритм или память о словах?",
+        "Pick a familiar refrain. What helps you recognise it first, movement, rhythm or the words you remember?"
+      ]
+    ],
+    "access": [
+      "В афише театра указан возраст 6+.",
+      "The theatre lists the show for ages 6 and up."
+    ],
+    "starts": {
+      "2026-12-25": [
+        "19:00"
+      ]
+    },
+    "to": "2026-12-25",
+    "from": "2026-12-25"
+  },
+  {
+    "id": "spb-colab-lounge",
+    "venueId": "spb-new-holland",
+    "category": "date",
+    "title": [
+      "Учительская в «КоЛаб Простые числа»",
+      "Teachers’ Lounge at CoLab Simple Numbers"
+    ],
+    "url": "https://www.newhollandsp.ru/events/education/colab-teachers-lounge/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "На четвёртом этаже «Бутылки» фонд «Новый учитель» и «КоЛаб Простые числа» открывают место для совместной работы педагогов. Здесь можно найти книгу и подготовить материалы к занятию.",
+        "The New Teacher Foundation and CoLab Simple Numbers open a shared workspace for teachers on the fourth floor of the Bottle House. Visitors can find a book or prepare a lesson."
+      ],
+      [
+        "Во вторник пространство открывается после обеда, в субботу — с утра. На встречу с коллегой принесите по одному предмету, с которого можно начать урок.",
+        "The lounge opens after lunch on Tuesday and in the morning on Saturday. Bring an object each and see how you might use it to start a lesson."
+      ]
+    ],
+    "access": [
+      "Вход свободный по предварительной регистрации. Мест немного.",
+      "Free admission with advance registration. Places are limited."
+    ],
+    "entrance": [
+      "«КоЛаб Простые числа», четвёртый этаж «Бутылки», лестница B.",
+      "CoLab Simple Numbers, fourth floor of the Bottle House, staircase B."
+    ],
+    "starts": {
+      "2026-12-15": [
+        "15:00"
+      ],
+      "2026-12-19": [
+        "11:00"
+      ]
+    },
+    "to": "2026-12-19",
+    "from": "2026-12-15",
+    "sessionDates": [
+      "2026-12-15",
+      "2026-12-19"
+    ],
+    "finishes": {
+      "2026-12-15": {
+        "15:00": {
+          "at": "19:00",
+          "url": "https://www.newhollandsp.ru/events/education/colab-teachers-lounge/"
+        }
+      },
+      "2026-12-19": {
+        "11:00": {
+          "at": "19:00",
+          "url": "https://www.newhollandsp.ru/events/education/colab-teachers-lounge/"
+        }
+      }
+    }
+  },
+  {
+    "id": "spb-colab-case",
+    "venueId": "spb-new-holland",
+    "category": "workshop",
+    "title": [
+      "Случай из практики. Интервизия для учителей",
+      "A Case from the Classroom. Teacher peer discussion"
+    ],
+    "url": "https://www.newhollandsp.ru/events/education/colab-intervision/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "Для субботней встречи в «КоЛаб Простые числа» можно принести сложную ситуацию из школьной жизни. Разговор ведут педагоги-модераторы фонда «Новый учитель».",
+        "Teachers can bring a classroom dilemma to Saturday’s meeting at CoLab Simple Numbers. Teachers trained as moderators guide the conversation."
+      ],
+      [
+        "Есть и другой способ участвовать — слушать коллег и предлагать вопросы к чужому случаю. Сравните, как два разных вопроса меняют взгляд на одну историю.",
+        "Participants may also listen to colleagues or ask questions about someone else’s case. Compare how two different questions change your view of one story."
+      ]
+    ],
+    "access": [
+      "Встреча для педагогов. Вход свободный по предварительной регистрации, число мест ограничено.",
+      "For teachers. Free admission with advance registration. Places are limited."
+    ],
+    "starts": {
+      "2026-12-19": [
+        "13:00"
+      ]
+    },
+    "to": "2026-12-19",
+    "from": "2026-12-19"
+  },
+  {
+    "id": "spb-manege-sign-theatre",
+    "venueId": "spb-manege",
+    "category": "lecture",
+    "title": [
+      "Владимир Бочаров о театре на жестовом языке",
+      "Vladimir Bocharov on theatre in sign language"
+    ],
+    "url": "https://spbcult.ru/articles/gotovye-resheniya-kuda-poyti/inklyuzivnyy-peterburg-14-20-dekabrya-2026-goda/#:~:text=%D0%9A%D0%B0%D0%BA%20%D1%80%D0%BE%D0%B6%D0%B4%D0%B0%D0%B5%D1%82%D1%81%D1%8F%20%D1%82%D0%B5%D0%B0%D1%82%D1%80%20%D1%82%D0%B0%D0%BC%2C%20%D0%B3%D0%B4%D0%B5%20%D0%B7%D0%B2%D1%83%D0%BA%20%D0%BF%D0%B5%D1%80%D0%B5%D1%81%D1%82%D0%B0%D1%91%D1%82%20%D0%B1%D1%8B%D1%82%D1%8C%20%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%BC%20%D0%BF%D1%80%D0%BE%D0%B2%D0%BE%D0%B4%D0%BD%D0%B8%D0%BA%D0%BE%D0%BC%20%D1%81%D0%BC%D1%8B%D1%81%D0%BB%D0%B0%3F",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "Владимир Бочаров, руководитель Санкт-Петербургского театра глухих, выступит в Манеже. В центре лекции — путь от ранних учебных кружков до профессионального театра и современных трупп.",
+        "Vladimir Bocharov, head of the St Petersburg Theatre of the Deaf, speaks at the Manege. His lecture follows the history of signing on stage from early training groups to professional theatre and contemporary companies."
+      ],
+      [
+        "Как жест передаёт ритм поэтической строки? Обратите внимание на тот момент, когда меняются и направление движения, и выражение лица.",
+        "How does a sign convey the rhythm of a line of poetry? Watch for a change in both the direction of movement and facial expression."
+      ]
+    ],
+    "access": [
+      "На русском жестовом языке с переводом на русский. Участие бесплатное по предварительной регистрации.",
+      "In Russian Sign Language with interpretation into spoken Russian. Free with advance registration."
+    ],
+    "starts": {
+      "2026-12-18": [
+        "19:00"
+      ]
+    },
+    "to": "2026-12-18",
+    "from": "2026-12-18"
+  },
+  {
+    "id": "spb-hermitage-baroque-rome",
+    "venueId": "spb-hermitage-winter-palace",
+    "category": "exhibition",
+    "title": [
+      "Urbi et Orbi. Рим барочный и Рим античный",
+      "Urbi et Orbi. Baroque and Ancient Rome"
+    ],
+    "url": "https://spbcult.ru/articles/gotovye-resheniya-kuda-poyti/inklyuzivnyy-peterburg-14-20-dekabrya-2026-goda/#:~:text=%C2%ABUrbi%20et%20Orbi.%20%D0%A0%D0%B8%D0%BC%20%D0%B1%D0%B0%D1%80%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D0%B8%20%D0%A0%D0%B8%D0%BC%20%D0%B0%D0%BD%D1%82%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%C2%BB",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "В Манеже Малого Эрмитажа Рим XVI–XVIII веков рассматривают с трёх сторон. Город, его жители и искусство связывают более пятисот экспонатов.",
+        "The Manege of the Small Hermitage explores Rome from the 16th to the 18th century through three themes. The city, its people and its art bring together over five hundred exhibits."
+      ],
+      [
+        "Звуковое сопровождение подготовили «Солисты Екатерины Великой». Остановитесь перед одной работой и сравните, куда направляют взгляд линии композиции и музыкальная фраза.",
+        "The Soloists of Catherine the Great provide the soundtrack. Pause at one work and compare where the lines of the composition and the musical phrase lead your gaze."
+      ]
+    ],
+    "from": "2026-11-14",
+    "to": "2027-03-14"
+  },
+  {
+    "id": "spb-hermitage-light",
+    "venueId": "spb-hermitage-winter-palace",
+    "category": "exhibition",
+    "title": [
+      "Линии света. Швейцарские рисунки для витражей XVI–XVII веков",
+      "Lines of Light. Swiss Designs for Stained Glass of the 16th and 17th Centuries"
+    ],
+    "url": "https://spbcult.ru/articles/gotovye-resheniya-kuda-poyti/inklyuzivnyy-peterburg-14-20-dekabrya-2026-goda/#:~:text=%C2%AB%D0%9B%D0%B8%D0%BD%D0%B8%D0%B8%20%D1%81%D0%B2%D0%B5%D1%82%D0%B0.%20%D0%A8%D0%B2%D0%B5%D0%B9%D1%86%D0%B0%D1%80%D1%81%D0%BA%D0%B8%D0%B5%20%D1%80%D0%B8%D1%81%D1%83%D0%BD%D0%BA%D0%B8%20%D0%B4%D0%BB%D1%8F%20%D0%B2%D0%B8%D1%82%D1%80%D0%B0%D0%B6%D0%B5%D0%B9%20XVI%E2%80%93XVII%20%D0%B2%D0%B5%D0%BA%D0%BE%D0%B2%C2%BB",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "В залах 324–328 Галереи графики Главного музейного комплекса собрали швейцарские эскизы для витражей, гравюры и кабинетные витражи.",
+        "Rooms 324–328 of the Main Museum Complex’s Gallery of Prints and Drawings bring together Swiss designs for stained glass, prints and small stained-glass panels."
+      ],
+      [
+        "Сравните геральдическую композицию со сценой повседневной жизни. Где контур помогает прочесть знак, а где — заметить движение?",
+        "Compare a heraldic design with a scene from daily life. Where does the outline help you read a symbol, and where does it suggest movement?"
+      ]
+    ],
+    "from": "2026-10-28",
+    "to": "2027-02-28"
+  },
+  {
+    "id": "spb-hermitage-fans",
+    "venueId": "spb-hermitage-winter-palace",
+    "category": "exhibition",
+    "title": [
+      "Веера императрицы Марии Фёдоровны. 1860–1910-е годы",
+      "Empress Maria Feodorovna’s Fans. 1860s–1910s"
+    ],
+    "url": "https://spbcult.ru/articles/gotovye-resheniya-kuda-poyti/inklyuzivnyy-peterburg-14-20-dekabrya-2026-goda/#:~:text=%C2%AB%D0%92%D0%B5%D0%B5%D1%80%D0%B0%20%D0%B8%D0%BC%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D1%80%D0%B8%D1%86%D1%8B%20%D0%9C%D0%B0%D1%80%D0%B8%D0%B8%20%D0%A4%D1%91%D0%B4%D0%BE%D1%80%D0%BE%D0%B2%D0%BD%D1%8B.%201860%E2%80%931910-%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B%C2%BB",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "В Малой церкви Зимнего дворца представлены веера Марии Фёдоровны, супруги Александра III. В Эрмитаж они поступили из Аничкова дворца.",
+        "The Small Church of the Winter Palace displays fans belonging to Maria Feodorovna, wife of Alexander III. They entered the Hermitage from the Anichkov Palace."
+      ],
+      [
+        "Среди свадебных и сувенирных вееров ищите переклички с вечерними платьями императрицы. Какой орнамент легче представить в движении?",
+        "Look for echoes between the wedding and souvenir fans and the empress’s evening gowns. Which ornament is easiest to imagine in motion?"
+      ]
+    ],
+    "from": "2026-04-29",
+    "to": "2027-03-28"
+  },
+  {
+    "id": "spb-hermitage-copts",
+    "venueId": "spb-hermitage-winter-palace",
+    "category": "exhibition",
+    "title": [
+      "Мир коптов. От язычества к христианству",
+      "The World of the Copts. From Paganism to Christianity"
+    ],
+    "url": "https://spbcult.ru/articles/gotovye-resheniya-kuda-poyti/inklyuzivnyy-peterburg-14-20-dekabrya-2026-goda/#:~:text=%C2%AB%D0%9C%D0%B8%D1%80%20%D0%BA%D0%BE%D0%BF%D1%82%D0%BE%D0%B2%3A%20%D0%BE%D1%82%20%D1%8F%D0%B7%D1%8B%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0%20%D0%BA%20%D1%85%D1%80%D0%B8%D1%81%D1%82%D0%B8%D0%B0%D0%BD%D1%81%D1%82%D0%B2%D1%83%C2%BB",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "description": [
+      [
+        "В Зимнем дворце показаны ткани, сосуды, стелы и папирусы IV–XII веков. Выставка о христианском Египте прослеживает судьбу образов античных богов.",
+        "Textiles, vessels, stelae and papyri from the 4th to the 12th century are on display at the Winter Palace. The exhibition on Christian Egypt follows the changing imagery of ancient gods."
+      ],
+      [
+        "Среди двухсот шестидесяти с лишним экспонатов поищите один мотив на разных материалах. Что легче передать в ткани, а что — в камне?",
+        "Look among more than 260 exhibits for one motif in different materials. Which parts might be easier to render in cloth, and which in stone?"
+      ]
+    ],
+    "from": "2026-12-10",
+    "to": "2027-03-14"
   },
   {
     "id": "spb-anna-trauma",
