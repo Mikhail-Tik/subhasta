@@ -111,6 +111,8 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
   const lamp = new THREE.PointLight(0xffb066, 0, 5, 1.8);
   const handLight = new THREE.DirectionalLight(0xfff4e6, 0);
   const handRim = new THREE.DirectionalLight(0xbcd0ff, 0);
+  /* the hand's studio also lights the second pass (layer 1), where only the thing in hand is drawn */
+  handLight.layers.enable(1); handRim.layers.enable(1); hemi.layers.enable(1);
   scene.add(hemi, sun, sun.target, fire, lamp, handLight, handLight.target, handRim, handRim.target);
   const fabric = buildFabric(data.fabric, true, data.view ?? 'city');
   scene.add(fabric.group);
@@ -478,7 +480,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
       handRim.target.position.copy(before);
       veil.visible = handK > 0.01;
       (veil.material as THREE.MeshBasicMaterial).opacity = 0.8 * handK;
-      veil.position.copy(camera.position).add(new THREE.Vector3(0, 0, -0.3).applyQuaternion(camera.quaternion));
+      veil.position.copy(camera.position).add(new THREE.Vector3(0, 0, -0.12).applyQuaternion(camera.quaternion));
       veil.quaternion.copy(camera.quaternion);
       if (!inHand && handK < 0.003) {
         t.mesh.position.copy(handHome); t.mesh.quaternion.copy(handHomeQ); t.mesh.scale.setScalar(1);
@@ -506,7 +508,24 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     try {
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.2;
-      renderer.render(scene, camera);
+      /* the thing in hand is drawn last over a cleared depth: a wall or a table nearer than the hand never cuts it */
+      const held = holding && handK > 0.01 ? things.get(holding)?.mesh : undefined;
+      if (held) {
+        held.layers.set(1);
+        renderer.render(scene, camera);
+        const autoClear = renderer.autoClear;
+        renderer.autoClear = false;
+        renderer.clearDepth();
+        /* a colour background forces a clear in three.js: none for the second pass */
+        const background = scene.background;
+        scene.background = null;
+        camera.layers.set(1);
+        renderer.render(scene, camera);
+        camera.layers.set(0);
+        scene.background = background;
+        renderer.autoClear = autoClear;
+        held.layers.set(0);
+      } else renderer.render(scene, camera);
     } finally {
       renderer.toneMapping = toneMapping;
       renderer.toneMappingExposure = toneMappingExposure;
