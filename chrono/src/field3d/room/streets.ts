@@ -407,7 +407,7 @@ export const CLUTTER: Record<Clutter, () => THREE.BufferGeometry> = {
     for (let i = 0; i < 12; i++) k.put(new THREE.ConeGeometry(0.1, 0.16, 3).rotateX(Math.PI), i % 2 ? 0xc8b48a : 0x8a3a2a, [-1.1 + i * 0.2, 2.06, -0.82]);
     for (const [x, c] of [[-0.6, 0xb0402a], [0, 0xc9a23a], [0.6, 0x6a7a3a]] as const) {
       k.cyl(0.2, 0.24, 0.16, 0x9a7a4a, [x, 1.02, -0.1], undefined, 10);
-      for (let j = 0; j < 4; j++) k.ball(0.07, c, [x + (j % 2 ? 0.07 : -0.07), 1.14, -0.1 + (j < 2 ? 0.06 : -0.06)]);
+      for (let j = 0; j < 4; j++) k.put(new THREE.IcosahedronGeometry(0.07, 1), c, [x + (j % 2 ? 0.07 : -0.07), 1.14, -0.1 + (j < 2 ? 0.06 : -0.06)]);
     }
     return k.done();
   },
@@ -805,8 +805,8 @@ export function buildSmoke(mouths: [number, number, number][], wind: [number, nu
         if (r > 1.) discard;
         float soft = exp(-r * 3.) * (.75 + .25 * sin(c.x * 9. + vSeed * 30.) * sin(c.y * 7. + vSeed * 17.));
         /* by day a bluish grey, lighter on top where the sky lights it; at night dark, warm near the fire it rises from */
-        vec3 col = mix(vec3(.6, .64, .7), vec3(.78, .8, .84), vK) * (.18 + .82 * uDay) * (.85 + .3 * (.5 - c.y));
-        col += vec3(1., .45, .15) * (1. - uDay) * exp(-vK * 7.) * .8;
+        vec3 col = mix(vec3(.6, .64, .7), vec3(.78, .8, .84), vK) * (.04 + .96 * uDay * uDay) * (.85 + .3 * (.5 - c.y));
+        col += vec3(1., .45, .15) * (1. - uDay) * exp(-vK * 9.) * .45;
         gl_FragColor = vec4(col, vA * soft);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>

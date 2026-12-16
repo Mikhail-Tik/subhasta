@@ -402,8 +402,7 @@ function broadleaf(k: TreeKit, r: () => number, s: Season, o: {
   const [summer, fall] = o.leaf;
   const crown = new THREE.Vector3(...tips.reduce<V3>((m, t) => [m[0] + t[0] / tips.length, m[1] + t[1] / tips.length, m[2] + t[2] / tips.length], [0, 0, 0]));
   if (bare) {
-    /* bare twigs read as a thin grey-brown haze at a distance */
-    for (const t of tips) if (r() < 0.5) k.clump(t, o.clump * 0.35, 0x5e544b, 0x5e544b, { detail: 0, sy: o.sy, jitter: 0.35, crown: crown.toArray() as V3 });
+    /* bare: the limbs and the twigs alone (an opaque haze would read as lumps) */
     return;
   }
   for (const t of tips) k.clump(t, o.clump * (0.85 + 0.3 * r()), summer, fall, { sy: o.sy, crown: crown.toArray() as V3 });
@@ -454,7 +453,7 @@ export function treeGeometry(tree: Tree, season: Season, month = 6): THREE.Buffe
         const a = (i / 5) * TAU + r(), y0 = 6.5 + i * 1.3;
         k.branch(r, [0.1, y0, 0], up(Math.cos(a), 0.9, Math.sin(a)), 2.4, 0.08, s === 'bare' ? 2 : 1, 0x6a4f48, { spread: 0.5, up: -0.05 }, tips);
       }
-      if (s === 'bare') { for (const t of tips) if (r() < 0.6) k.clump(t, 0.8, 0x6a4a44, 0x6a4a44, { detail: 0, sy: 1.5, jitter: 0.3, crown: [0, 10, 0] }); break; }
+      if (s === 'bare') { for (const t of tips) if (r() < 0.4) k.clump(t, 0.45, 0x5e5450, 0x5e5450, { detail: 0, sy: 1.5, jitter: 0.3, crown: [0, 10, 0] }); break; }
       for (const t of tips) k.clump([t[0], t[1] - 0.6, t[2]], 1.5 + 0.5 * r(), summer, fall, { sy: 1.35, crown: [0, 10, 0] });
       k.clump([0.15, 13.8, 0], 1.4, summer, fall, { sy: 1.5, crown: [0, 10, 0] });
       break;
@@ -467,7 +466,7 @@ export function treeGeometry(tree: Tree, season: Season, month = 6): THREE.Buffe
         const a = (i / 5) * TAU + r() * 0.6;
         k.branch(r, [0.6, 3.2, 0], up(Math.cos(a), 1.4, Math.sin(a)), 3.4, 0.25, s === 'bare' ? 2 : 1, 0x6b5a40, { spread: 0.45, up: 0.2 }, tips);
       }
-      if (s === 'bare') { for (const t of tips) if (r() < 0.6) k.clump(t, 1, 0x8a7a50, 0x8a7a50, { detail: 0, sy: 1.6, jitter: 0.3, crown: [0.6, 8, 0] }); break; }
+      if (s === 'bare') { for (const t of tips) if (r() < 0.4) k.clump(t, 0.6, 0x8a7d5a, 0x8a7d5a, { detail: 0, sy: 1.6, jitter: 0.3, crown: [0.6, 8, 0] }); break; }
       for (const t of tips) k.clump(t, 2.3 + 0.5 * r(), summer, fall, { sy: 0.8, crown: [0.6, 8.5, 0] });
       for (let i = 0; i < 12; i++) {
         const a = (i / 12) * TAU + r() * 0.3, d = 3.6 + r() * 0.8, top = 8.5 + r();

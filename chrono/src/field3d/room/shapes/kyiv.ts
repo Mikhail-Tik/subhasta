@@ -43,6 +43,11 @@ function crossBody(depth: number): THREE.BufferGeometry {
   return g.translate(0, 0, -depth / 2);
 }
 
+/** a small low-poly sphere (a bead, a granule, an ember): Kit.ball's 18 × 12 is far too fine at a millimetre */
+function bead(c: Kit, r: number, color: number, at: V3, sy = 1, glow = 0, seg = 8) {
+  c.put(new THREE.SphereGeometry(r, seg, Math.max(4, seg - 2)).scale(1, sy, 1), color, at, undefined, glow);
+}
+
 /** Kufic-like lines: a baseline with upright strokes of seeded heights (a pattern of the script, not a text) */
 function kufic(c: Kit, x0: number, x1: number, y: number, z: number, h: number, seed: number, color: number) {
   c.box(x1 - x0, 0.00045, 0.0006, color, [(x0 + x1) / 2, y, z]);
@@ -104,7 +109,7 @@ export const SHAPES_KYIV: Record<string, Shape> = {
         for (let i = 0; i < 7; i++) f.box(0.0005, 0.0022, 0.0009, PATINA_HI, [m * (0.0105 + i * 0.0012), -0.0015, z], [0, 0, hash(i + (m > 0 ? 40 : 0)) < 0.3 ? 0.5 : 0]);
       }
       /* the beaded edge */
-      for (let i = 0; i < 18; i++) f.ball(0.0006, PATINA_HI, [(i % 2 ? 1 : -1) * 0.0098, -0.043 + i * 0.0022, z + 0.0002]);
+      for (let i = 0; i < 18; i++) bead(f, 0.0006, PATINA_HI, [(i % 2 ? 1 : -1) * 0.0098, -0.043 + i * 0.0022, z + 0.0002]);
     };
     const back = (b: Kit) => {
       b.put(crossBody(0.0055), PATINA, [0, 0, 0.0035]);
@@ -179,27 +184,27 @@ export const SHAPES_KYIV: Record<string, Shape> = {
     /* the bowl on its foot, with an inner wall so it reads hollow from above */
     k.lathe([[0.001, 0], [0.032, 0], [0.034, 0.006], [0.022, 0.014], [0.026, 0.02], [0.046, 0.034], [0.058, 0.058], [0.062, 0.07],
       [0.057, 0.071], [0.052, 0.06], [0.04, 0.038], [0.001, 0.03]], BRONZE, [cx, base, 0], 0, 28);
-    for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2; k.ball(0.0018, BRONZE, [cx + 0.061 * Math.cos(a), base + 0.07, 0.061 * Math.sin(a)]); }
+    for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2; bead(k, 0.0018, BRONZE, [cx + 0.061 * Math.cos(a), base + 0.07, 0.061 * Math.sin(a)], 1, 0, 6); }
     /* three lugs and three chains of links up to the ring */
     for (let j = 0; j < 3; j++) {
       const a = (j / 3) * Math.PI * 2 + Math.PI / 6, lx = cx + 0.06 * Math.cos(a), lz = 0.06 * Math.sin(a);
       k.box(0.008, 0.012, 0.004, BRONZE, [lx, base + 0.076, lz], [0, -a, 0]);
       const a0: V3 = [lx, base + 0.082, lz], a1: V3 = [cx + 0.012 * Math.cos(a), 0.548, 0.012 * Math.sin(a)];
-      const n = 24;
+      const n = 16;
       for (let i = 0; i < n; i++) {
         const t = (i + 0.5) / n, p: V3 = [a0[0] + (a1[0] - a0[0]) * t, a0[1] + (a1[1] - a0[1]) * t, a0[2] + (a1[2] - a0[2]) * t];
         const dir = Math.atan2(a1[0] - a0[0], a1[1] - a0[1]);
-        k.arc(0.0042, 0.0009, BRONZE, p, [0, i % 2 ? a : a + Math.PI / 2, -dir], Math.PI * 2, 4, 10);
+        k.arc(0.0042, 0.0009, BRONZE, p, [0, i % 2 ? a : a + Math.PI / 2, -dir], Math.PI * 2, 3, 8);
       }
     }
     if (s) {
       for (let i = 0; i < 9; i++) {
         const a = hash(i) * Math.PI * 2, r = 0.03 * hash(i + 9);
-        k.ball(0.009 + 0.004 * hash(i + 20), i % 3 ? EMBER : 0xffb060, [cx + r * Math.cos(a), base + 0.05 + 0.004 * hash(i + 30), r * Math.sin(a)], 0.6, 1);
+        bead(k, 0.009 + 0.004 * hash(i + 20), i % 3 ? EMBER : 0xffb060, [cx + r * Math.cos(a), base + 0.05 + 0.004 * hash(i + 30), r * Math.sin(a)], 0.6, 1, 10);
       }
-      k.ball(0.012, 0xe8d9b0, [cx + 0.004, base + 0.064, 0.002], 0.5, 0.3);
+      bead(k, 0.012, 0xe8d9b0, [cx + 0.004, base + 0.064, 0.002], 0.5, 0.3, 10);
     } else {
-      for (let i = 0; i < 6; i++) { const a = hash(i) * Math.PI * 2, r = 0.028 * hash(i + 9); k.ball(0.01, ASH, [cx + r * Math.cos(a), base + 0.048, r * Math.sin(a)], 0.5); }
+      for (let i = 0; i < 6; i++) { const a = hash(i) * Math.PI * 2, r = 0.028 * hash(i + 9); bead(k, 0.01, ASH, [cx + r * Math.cos(a), base + 0.048, r * Math.sin(a)], 0.5, 0, 10); }
     }
     return k.done();
   },
@@ -216,7 +221,7 @@ export const SHAPES_KYIV: Record<string, Shape> = {
         const y = 0.0058 - i * 0.0029, half = Math.sqrt(Math.max(0, 0.0098 ** 2 - y * y)) - 0.0008;
         kufic(c, -half, half, y - 0.0009, z, 0.0021, seed + i * 31, SILVER);
       }
-      for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2 + 0.4; c.ball(0.0007, SILVER, [0.0152 * Math.cos(a), 0.0152 * Math.sin(a), z]); }
+      for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2 + 0.4; bead(c, 0.0007, SILVER, [0.0152 * Math.cos(a), 0.0152 * Math.sin(a), z], 1, 0, 6); }
     };
     coinOnStand(k, R, s, (c, z) => field(c, z, 11), (c, z) => field(c, z, 77), SILVER);
     return k.done();
@@ -342,11 +347,11 @@ export const SHAPES_KYIV: Record<string, Shape> = {
     const k = new Kit(), WOOD = 0x8a6a45, WORN = 0x9e7d55;
     for (const x of [-0.8, 0.7]) k.bevel(0.12, 0.07, 0.2, 0.01, OAK_DARK, [x, 0.035, 0]);
     k.stick([-1.42, 0.09, 0], [0.55, 0.09, 0], 0.024, 0.032, WOOD, 12);
-    k.stick([-1.42, 0.09, 0], [-1.6, 0.09, 0], 0.024, 0.02, WORN, 10);
+    k.stick([-1.42, 0.09, 0], [-1.58, 0.09, 0], 0.024, 0.02, WORN, 10);
     /* the blade: an outline in the oar's plane, thin across */
     const blade = new THREE.Shape();
-    blade.moveTo(0.5, -0.03); blade.lineTo(0.95, -0.068); blade.lineTo(1.34, -0.068);
-    blade.quadraticCurveTo(1.42, -0.068, 1.42, 0); blade.quadraticCurveTo(1.42, 0.068, 1.34, 0.068);
+    blade.moveTo(0.5, -0.03); blade.lineTo(0.95, -0.068); blade.lineTo(1.33, -0.068);
+    blade.quadraticCurveTo(1.41, -0.068, 1.41, 0); blade.quadraticCurveTo(1.41, 0.068, 1.33, 0.068);
     blade.lineTo(0.95, 0.068); blade.lineTo(0.5, 0.03); blade.closePath();
     k.put(new THREE.ExtrudeGeometry(blade, { depth: 0.02, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 1, curveSegments: 6 })
       .translate(0, 0, -0.01).rotateX(Math.PI / 2), WOOD, [0, 0.09, 0]);
