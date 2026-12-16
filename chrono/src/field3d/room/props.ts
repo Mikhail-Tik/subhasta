@@ -5,10 +5,12 @@
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { SCENE_SHAPES, SCENE_FEEL } from './shapes';
 
 type V3 = [number, number, number];
 const dist = (a: V3, b: V3) => Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
-class Kit {
+/** the builder of a thing's geometry from primitives (exported for the scenes' own shapes, shapes/*.ts) */
+export class Kit {
   parts: THREE.BufferGeometry[] = [];
   private add(g: THREE.BufferGeometry, color: number, at: V3, turn: V3 = [0, 0, 0], glow = 0): this {
     let geo = g.index ? g.toNonIndexed() : g;
@@ -140,7 +142,9 @@ const LAND: [number, number, number, number, number][] = [
   [-55, 10, -80, -35, 0xd6a77a], [-90, -68, -180, 180, 0xece8de],
 ];
 
-export const SHAPES: Record<string, (state: number) => THREE.BufferGeometry> = {
+export type Shape = (state: number) => THREE.BufferGeometry;
+
+export const SHAPES: Record<string, Shape> = {
   /** a reverberatory furnace of brick, an iron door, a hood over it; lit: the mouth glows and the door stands open */
   furnace: (s) => {
     const k = new Kit();
@@ -905,6 +909,8 @@ export const SHAPES: Record<string, (state: number) => THREE.BufferGeometry> = {
   },
 };
 
+Object.assign(SHAPES, SCENE_SHAPES);
+
 export const hasShape = (shape: string): boolean => shape in SHAPES;
 
 export type Feel = 'wood' | 'metal' | 'glass' | 'paper' | 'stone' | 'cloth' | 'clay';
@@ -917,4 +923,5 @@ export const FEEL: Record<string, Feel> = {
   coin: 'metal', lamp: 'clay', amphora: 'clay', waxtablet: 'wood', bust: 'stone', altar: 'stone', cards: 'paper', barometer: 'glass',
   books: 'paper', inkwell: 'glass', newspaper: 'paper', telephone: 'metal', typewriter: 'metal', map: 'paper', samovar: 'metal',
   chair: 'wood', globe: 'wood', candle: 'metal', clock: 'wood', banner: 'cloth', sword: 'metal',
+  ...SCENE_FEEL,
 };

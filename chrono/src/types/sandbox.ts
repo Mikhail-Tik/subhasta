@@ -1,6 +1,8 @@
 /* types/sandbox.ts — a scene at 1:1 as a sandbox: the time machine's stops beyond the 1812 cartridge.
 
-   Schema 2.5 — approved by the project's author on 16 Dec 2026 as the standing standard of the time machine's 1:1 scenes: a module
+   Schema 2.6 (16 Dec 2026, built at the author's request for architecture, water, trees and streets; additive over 2.5 — every new
+   field is optional, a 2.5 scene reads as before once it names 2.6). Schema 2.5 — approved by the project's author on 16 Dec 2026 as
+   the standing standard of the time machine's 1:1 scenes: a module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
    src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
@@ -12,7 +14,7 @@
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
 /** The schema of the time machine's scenes, approved 16 Dec 2026. A scene file names it; a scene of another version is refused. */
-export const ROOM_SCHEMA_VERSION = '2.5' as const;
+export const ROOM_SCHEMA_VERSION = '2.6' as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -118,15 +120,52 @@ export interface SoundLayer {
 export type Material = 'plaster' | 'brick' | 'timber' | 'board' | 'iron' | 'copper' | 'glass' | 'stone' | 'snow' | 'roof' | 'cobble'
   | 'earth' | 'cloth' | 'paper' | 'water' | 'gilt' | 'ice'
   /* 2.5: surfaces with their own procedural PBR texture (field3d/room/textures.ts) */
-  | 'tuff' | 'mudbrick' | 'marble' | 'travertine' | 'wallpaper' | 'parquet' | 'oak' | 'fresco' | 'bronze' | 'grass' | 'tile';
+  | 'tuff' | 'mudbrick' | 'marble' | 'travertine' | 'wallpaper' | 'parquet' | 'oak' | 'fresco' | 'bronze' | 'grass' | 'tile'
+  /* 2.6: a log house's walls, shingles (тёс), thatch, white limestone (белый камень), river sand */
+  | 'log' | 'shingle' | 'thatch' | 'limestone' | 'sand';
+/** 2.6: how the engine dresses a box as a building (field3d/room/architecture.ts): the stepped plinth, the cornice, the windows with
+ *  their surrounds, the roof with its ridge, merlons on a wall, pilasters, a porch. The box stays the building's mass (and its block
+ *  for walking); the dressing is drawn around it, in a few instanced draws for the whole scene. */
+export interface Dressing {
+  style: 'classical' | 'urartian' | 'rus-wood' | 'rus-stone' | 'baroque' | 'tenement' | 'manor' | 'hanseatic' | 'plain';
+  /** storeys (the windows' rows); 0 — a blank wall */
+  floors?: number;
+  /** windows on the long side per storey; the short side gets its share */
+  bays?: number;
+  /** the roof over the box; 'none' — the box's own top (a terrace, a wall walk) */
+  roof?: 'gable' | 'hip' | 'tent' | 'flat' | 'none';
+  roofMaterial?: Material;
+  /** merlons along the top (a fortress wall, a tower) */
+  crenels?: boolean;
+  /** a stepped plinth, metres high (default by style) */
+  plinth?: number;
+  /** a porch or a portico on the side facing +z (after the part's turn): a stair and, for classical, columns with a pediment */
+  porch?: boolean;
+}
+
+/** 2.6: the classical orders and their kin, for columns drawn with a base, a shaft and a capital */
+export type Order = 'tuscan' | 'doric' | 'ionic' | 'corinthian' | 'urartian' | 'post';
+
 export interface FabricPart {
-  kind: 'box' | 'gable' | 'cylinder' | 'cone' | 'dome' | 'pyramid';
+  /** 2.6 adds: a column (size: diameter, height, diameter; `order`); a colonnade (size: length along x, height, column diameter;
+   *  `count` columns on a stylobate, with an entablature); an arcade (size: length, height, depth; `count` arches on piers); a stair
+   *  (size: width, rise, run; `count` steps); a mound — a hill with a smooth crown (size: diameter x, height, diameter z); a wall of
+   *  logs or a palisade (size: length, height, thickness; kind 'palisade') */
+  kind: 'box' | 'gable' | 'cylinder' | 'cone' | 'dome' | 'pyramid' | 'column' | 'colonnade' | 'arcade' | 'stair' | 'mound' | 'palisade';
   at: [number, number, number];          // centre of the base
   size: [number, number, number];        // width (x), height (y), depth (z); a cylinder: diameter, height, diameter
   turn?: number;                         // degrees about y
   material: Material;
   /** glass and fire give light: a window's pane by the sky, a furnace's mouth by its fire (0..1) */
   glow?: number;
+  /** 2.6: a box dressed as a building */
+  dress?: Dressing;
+  /** 2.6: a colour the surface is washed with, hex (a yellow ochre façade, a red-painted wall); default the material's own */
+  tint?: number;
+  /** 2.6: a column's or a colonnade's order */
+  order?: Order;
+  /** 2.6: columns of a colonnade, arches of an arcade, steps of a stair */
+  count?: number;
 }
 export interface Fabric {
   parts: FabricPart[];
@@ -140,10 +179,15 @@ export type Dress =
   | 'roman-toga' | 'roman-tunic' | 'roman-stola'
   | 'kaftan-18c' | 'peasant-18c' | 'student-18c'
   | 'frockcoat-19c' | 'gown-19c' | 'worker-19c'
-  | 'greatcoat-1917' | 'worker-1917' | 'sailor-1917' | 'suit-1917' | 'dress-1917';
+  | 'greatcoat-1917' | 'worker-1917' | 'sailor-1917' | 'suit-1917' | 'dress-1917'
+  /* 2.6 */
+  | 'rus-prince' | 'rus-warrior' | 'rus-man' | 'rus-woman' | 'byzantine-clergy'
+  | 'novgorod-merchant' | 'hanse-merchant' | 'tailcoat-1820s' | 'gown-1820s' | 'peasant-19c' | 'navy-officer-19c' | 'sailor-19c'
+  | 'blouse-1880s';
 
 /** What a figure does. Each pose is a loop of a few seconds, a function of the scene's clock only (no state). */
-export type Pose = 'stand' | 'walk' | 'talk' | 'work' | 'read' | 'sit' | 'carry';
+export type Pose = 'stand' | 'walk' | 'talk' | 'work' | 'read' | 'sit' | 'carry'
+  /* 2.6 */ | 'pray' | 'row' | 'write';
 
 /** A person in the scene: not a portrait (no face of a named person is drawn), a figure of the time in its dress, at its work.
  *  `note` says what the dress and the work rest on: a figure is a reconstruction unless a document puts someone there. */
@@ -160,6 +204,60 @@ export interface Figure {
   palette?: [number, number, number];
   /** height in metres (1.55–1.85); default 1.68 */
   height?: number;
+  /** 2.6: standing in water this deep (metres): the feet go down below the floor of the space */
+  depth?: number;
+  note: Sourced;
+}
+
+/** 2.6: water — a river, a canal, a pond, a bay: a moving surface with ripples, the sky in it, foam at its shore. */
+export interface Water {
+  id: Id;
+  kind: 'river' | 'canal' | 'pond' | 'sea';
+  /** the rectangle of the surface [minX, maxX, minZ, maxZ], local metres; the surface at y = `level` */
+  bounds: [number, number, number, number];
+  level: number;
+  /** the current's direction, degrees from north clockwise, and its speed in m/s (0 — still water) */
+  flow?: [number, number];
+  /** the shore lines along which foam is drawn: the rectangle's sides that are land ('n' | 's' | 'e' | 'w') */
+  shores?: ('n' | 's' | 'e' | 'w')[];
+  /** the water's own colour, hex (default by kind) */
+  tint?: number;
+  note: Sourced;
+}
+
+/** 2.6: trees and bushes, drawn as one instanced draw per kind, the crowns swaying in the wind (a function of time). */
+export type Tree = 'oak' | 'birch' | 'pine' | 'spruce' | 'lime' | 'apple' | 'willow' | 'poplar' | 'cypress' | 'stone-pine' | 'olive'
+  | 'shrub' | 'reed';
+export interface Grove {
+  tree: Tree;
+  /** single trees at [x, z] (or [x, z, height]), or `area` filled by a seeded scatter */
+  at?: [number, number, number?][];
+  area?: { bounds: [number, number, number, number]; count: number; seed?: number };
+  /** height of a grown tree, metres (default by kind) */
+  height?: number;
+  note: Sourced;
+}
+
+/** 2.6: what lies about a street, a quay, a yard: drawn as one instanced draw per kind. Not things one takes into the hand. */
+export type Clutter = 'cart' | 'barrel' | 'amphora' | 'stele' | 'lantern' | 'torch' | 'crate' | 'sack' | 'haystack' | 'woodpile'
+  | 'boat' | 'longship' | 'cog' | 'cross' | 'bench' | 'well' | 'bollard' | 'fence' | 'tent' | 'bell';
+export interface Scatter {
+  kind: Clutter;
+  /** [x, z] or [x, z, turn°] or [x, z, turn°, y] (a thing on a terrace or afloat) */
+  at: [number, number, number?, number?][];
+  /** scale (1 — the thing's own size) */
+  scale?: number;
+  note: Sourced;
+}
+
+/** 2.6: a road or a street: a ribbon on the ground with its kerbs and its ruts. */
+export interface Road {
+  /** the middle line, [x, z] points */
+  line: [number, number][];
+  width: number;
+  surface: 'paved' | 'cobble' | 'dirt' | 'timber' | 'flagstone';
+  kerbs?: boolean;
+  ruts?: boolean;
   note: Sourced;
 }
 
@@ -210,6 +308,16 @@ export interface RoomScene {
   skyline?: Skyline[];
   /** 2.5: what a window shows: the view painted on the panes' texture */
   view?: 'city' | 'steppe' | 'mountains' | 'garden' | 'river' | 'street';
+  /** 2.6: rivers, canals, ponds */
+  water?: Water[];
+  /** 2.6: trees, bushes, reeds */
+  groves?: Grove[];
+  /** 2.6: carts, barrels, boats, lanterns… */
+  clutter?: Scatter[];
+  /** 2.6: roads and streets */
+  roads?: Road[];
+  /** 2.6: smoke rising from a hearth, a chimney, a fire: [x, y, z] of each mouth */
+  smoke?: [number, number, number][];
   /** what the scene does not show and why: the honest edge of the reconstruction */
   gaps: string[];
 }

@@ -41,6 +41,11 @@ export const MATERIALS: Record<Material, { color: number; rough: number; metal: 
   bronze: { color: 0x9a7444, rough: 0.4, metal: 0.9, grain: 0.05 },
   grass: { color: 0x56683a, rough: 0.95, metal: 0, grain: 0.12 },
   tile: { color: 0xa25536, rough: 0.8, metal: 0, grain: 0.1 },
+  log: { color: 0x7a5a3a, rough: 0.9, metal: 0, grain: 0.14 },
+  shingle: { color: 0x6e5e4a, rough: 0.9, metal: 0, grain: 0.12 },
+  thatch: { color: 0x9a8456, rough: 1, metal: 0, grain: 0.14 },
+  limestone: { color: 0xe4dccb, rough: 0.9, metal: 0, grain: 0.06 },
+  sand: { color: 0xc9b48c, rough: 1, metal: 0, grain: 0.08 },
 };
 
 /** A hash of a point: the same grain on every run and every device. */

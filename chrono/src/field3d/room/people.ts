@@ -15,9 +15,10 @@ import type { Dress, Figure, Pose } from '../../types/sandbox';
 /** bones: a vertex follows one of these; limbs turn about their joints */
 const ROOT = 0, HEAD = 1, ARM_L = 2, FORE_L = 3, ARM_R = 4, FORE_R = 5, THIGH_L = 6, SHIN_L = 7, THIGH_R = 8, SHIN_R = 9, SKIRT = 10;
 export const MAX_FIGURES = 16;
-export const POSES: Record<Pose, number> = { stand: 0, walk: 1, talk: 2, work: 3, read: 4, sit: 5, carry: 6 };
+export const POSES: Record<Pose, number> = { stand: 0, walk: 1, talk: 2, work: 3, read: 4, sit: 5, carry: 6, pray: 7, row: 8, write: 9 };
 
-type Hat = 'none' | 'wig' | 'tricorne' | 'tophat' | 'cap' | 'peakcap' | 'papakha' | 'helmet' | 'bonnet' | 'kerchief' | 'hood' | 'bescozyrka' | 'band';
+type Hat = 'none' | 'wig' | 'tricorne' | 'tophat' | 'cap' | 'peakcap' | 'papakha' | 'helmet' | 'bonnet' | 'kerchief' | 'hood' | 'bescozyrka' | 'band'
+  | 'furcap' | 'skufia' | 'bicorne';
 type Hem = 'hip' | 'knee' | 'calf' | 'ankle' | 'none';
 interface DressSpec {
   palette: [number, number, number];
@@ -27,7 +28,8 @@ interface DressSpec {
   sleeve: 'outer' | 'under' | 'skin' | 'light';
   forearm: 'outer' | 'under' | 'skin' | 'light';
   hat: Hat; hair: number; beard?: boolean;
-  extras: ('toga' | 'sash' | 'belt' | 'shawl' | 'apron' | 'shield' | 'spear' | 'armband' | 'collar' | 'cravat' | 'fringe' | 'boots')[];
+  extras: ('toga' | 'sash' | 'belt' | 'shawl' | 'apron' | 'shield' | 'spear' | 'armband' | 'collar' | 'cravat' | 'fringe' | 'boots'
+    | 'cloak' | 'stole' | 'epaulettes')[];
 }
 const SKIN = 0xc99b7c, DARK = 0x24211f, LIGHT = 0xe6e0d2;
 export const DRESSES: Record<Dress, DressSpec> = {
@@ -53,6 +55,26 @@ export const DRESSES: Record<Dress, DressSpec> = {
   'sailor-1917': { palette: [0x1c1f26, 0x1c1f26, 0xe8e4da], hem: 'hip', flare: 0.05, thigh: 'under', shin: 'under', sleeve: 'outer', forearm: 'outer', hat: 'bescozyrka', hair: 0x3a2a20, extras: ['belt', 'collar'] },
   'suit-1917': { palette: [0x3a3c40, 0x2c2e32, 0xe8e4da], hem: 'hip', flare: 0.03, thigh: 'under', shin: 'under', sleeve: 'outer', forearm: 'outer', hat: 'none', hair: 0x3a2a20, extras: ['collar', 'cravat'] },
   'dress-1917': { palette: [0x2c2a30, 0xd8d0c0, 0x6a3a3a], hem: 'ankle', flare: 0.12, thigh: 'outer', shin: 'outer', sleeve: 'outer', forearm: 'outer', hat: 'kerchief', hair: 0x3a2a20, extras: ['collar'] },
+  /* Rus, the 980s: a prince's long kaftan and his cloak (корзно) pinned at the right shoulder, the fur-trimmed cap; a warrior of
+     the druzhina with the conical helmet, round shield and spear (the finds of Gnezdovo and the Kyiv burials); a man's belted shirt
+     over trousers and leg wraps; a woman's long shirt and head-cloth; a Byzantine priest in phelonion with the stole */
+  'rus-prince': { palette: [0x7a1f22, 0x3a3d52, 0xc9a24a], hem: 'calf', flare: 0.08, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'furcap', hair: 0x6a4a2a, beard: true, extras: ['cloak', 'belt', 'boots'] },
+  'rus-warrior': { palette: [0x5a5a5e, 0x6a5a40, 0xa0392c], hem: 'knee', flare: 0.06, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'helmet', hair: 0x5a4028, beard: true, extras: ['belt', 'shield', 'spear', 'boots'] },
+  'rus-man': { palette: [0xd8ccb0, 0x7a6a52, 0x9a3a2a], hem: 'knee', flare: 0.05, thigh: 'under', shin: 'light', sleeve: 'outer', forearm: 'outer', hat: 'none', hair: 0x6a4a2a, beard: true, extras: ['belt'] },
+  'rus-woman': { palette: [0xe2d8c0, 0x8a3a2a, 0xd8cfb8], hem: 'ankle', flare: 0.12, thigh: 'outer', shin: 'outer', sleeve: 'outer', forearm: 'outer', hat: 'kerchief', hair: 0x6a4a2a, extras: ['belt'] },
+  'byzantine-clergy': { palette: [0xd9c79a, 0xe8e2d2, 0xa8862e], hem: 'ankle', flare: 0.1, thigh: 'outer', shin: 'outer', sleeve: 'under', forearm: 'under', hat: 'skufia', hair: 0x2a2420, beard: true, extras: ['stole'] },
+  /* Novgorod, 13th–14th c.: a merchant's long coat and cap; a merchant of the Hanse in his tabard */
+  'novgorod-merchant': { palette: [0x3e4f6a, 0x7a6a52, 0xb08a3a], hem: 'calf', flare: 0.1, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'furcap', hair: 0x5a4028, beard: true, extras: ['belt', 'boots'] },
+  'hanse-merchant': { palette: [0x5a2a2a, 0x3a3530, 0x2a2a2a], hem: 'calf', flare: 0.1, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'hood', hair: 0x6a5030, beard: true, extras: ['belt', 'boots'] },
+  /* the 1820s: a tailcoat over a waistcoat, the top hat; an empire gown */
+  'tailcoat-1820s': { palette: [0x2a2c34, 0x6a6458, 0xeae6dc], hem: 'knee', flare: 0.04, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'none', hair: 0x2a2018, extras: ['cravat', 'collar', 'boots'] },
+  'gown-1820s': { palette: [0xe0d8c8, 0xd0c4ae, 0x5a6a8a], hem: 'ankle', flare: 0.18, thigh: 'outer', shin: 'outer', sleeve: 'outer', forearm: 'skin', hat: 'none', hair: 0x3a2a20, extras: ['shawl'] },
+  /* the 19th c. countryside: a peasant's shirt and belt, bast shoes' leg wraps; the 1880s: the long belted blouse of the country gentleman */
+  'peasant-19c': { palette: [0xd8ccb0, 0x5a5048, 0xa03a2a], hem: 'hip', flare: 0.04, thigh: 'under', shin: 'light', sleeve: 'outer', forearm: 'outer', hat: 'cap', hair: 0x6a4a2a, beard: true, extras: ['sash'] },
+  'blouse-1880s': { palette: [0xd6d0c2, 0x4a4640, 0x3a3028], hem: 'knee', flare: 0.07, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'none', hair: 0xb8b0a4, beard: true, extras: ['belt', 'boots'] },
+  /* the navy, 1800–1820s: an officer's dark-green coat with epaulettes and the bicorne; a sailor's jacket and round hat */
+  'navy-officer-19c': { palette: [0x1f2e2a, 0xe6e0d2, 0xc9a24a], hem: 'knee', flare: 0.06, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'bicorne', hair: 0x3a2a20, extras: ['epaulettes', 'collar', 'boots'] },
+  'sailor-19c': { palette: [0x232a36, 0xd8d0c0, 0x8a2a22], hem: 'hip', flare: 0.04, thigh: 'under', shin: 'under', sleeve: 'outer', forearm: 'outer', hat: 'peakcap', hair: 0x3a2a20, extras: ['belt'] },
 };
 
 /* ———— the figure's geometry, in its own axes: feet at y = 0, facing −z ———— */
@@ -121,6 +143,9 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
     add(fold, outer, ROOT);
     add(limb(0.07, 0.09, V(-0.15, shoulder - 0.02, 0.02), V(-0.17, 0.5, 0.04), 10), outer, ROOT);
   }
+  if (d.extras.includes('cloak')) add(new THREE.ConeGeometry(0.27 * s, (shoulder - 0.35) * s, 18, 1, true, 0.35, Math.PI * 1.55).translate(0, ((shoulder + 0.35) / 2) * s, 0.02 * s).scale(1, 1, 0.78), accent, ROOT);
+  if (d.extras.includes('stole')) add(new THREE.BoxGeometry(0.07 * s, (shoulder - 0.25) * s, 0.012 * s).translate(0, ((shoulder + 0.25) / 2) * s, -0.13 * s), accent, ROOT);
+  if (d.extras.includes('epaulettes')) for (const side of [-1, 1]) add(ball(0.045, V(side * 0.19, shoulder + 0.01, 0), 1.2, 0.35, 1, 8), accent, ROOT);
   if (d.extras.includes('shawl')) add(new THREE.ConeGeometry(0.25 * s, 0.32 * s, 18, 1, true).translate(0, (shoulder - 0.1) * s, 0).scale(1, 1, 0.75), accent, ROOT);
   if (d.extras.includes('collar') || d.extras.includes('cravat')) add(ball(0.06, V(0, neck - 0.07, -0.04), 1.2, 0.7, 0.8, 10), accent === LIGHT || d.extras.includes('cravat') ? 0xeeeae2 : LIGHT, ROOT);
   /* arms: upper arm from the shoulder, forearm from the elbow, the hand */
@@ -167,6 +192,10 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
       hat(new THREE.ConeGeometry(0.2 * s, 0.4 * s, 14, 1, true).translate(0, (shoulder - 0.08) * s, 0.02 * s).scale(1, 1, 0.7), outer); break;
     case 'bescozyrka': hat(new THREE.CylinderGeometry(0.13 * s, 0.11 * s, 0.05 * s, 16).translate(0, (headY + 0.09) * s, 0), DARK);
       for (const side of [-1, 1]) hat(new THREE.BoxGeometry(0.02 * s, 0.22 * s, 0.004 * s).translate(side * 0.03 * s, (headY - 0.03) * s, 0.12 * s), DARK); break;
+    case 'furcap': hat(new THREE.SphereGeometry(0.11 * s, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.5).scale(1, 1.15, 1).translate(0, (headY + 0.03) * s, 0), outer);
+      hat(new THREE.TorusGeometry(0.105 * s, 0.03 * s, 8, 20).rotateX(Math.PI / 2).translate(0, (headY + 0.03) * s, 0), 0x4a3a2a); break;
+    case 'skufia': hat(new THREE.CylinderGeometry(0.1 * s, 0.105 * s, 0.06 * s, 16).translate(0, (headY + 0.06) * s, 0), DARK); break;
+    case 'bicorne': hat(new THREE.CylinderGeometry(0.17 * s, 0.17 * s, 0.11 * s, 3, 1).rotateZ(Math.PI / 2).scale(1.25, 0.9, 0.35).translate(0, (headY + 0.1) * s, 0), DARK); break;
     case 'band': hat(new THREE.TorusGeometry(0.098 * s, 0.014 * s, 6, 18).rotateX(Math.PI / 2).translate(0, (headY + 0.04) * s, 0), accent); break;
     default: break;
   }
@@ -228,7 +257,7 @@ export function placeAt(fig: Figure, t: number): { x: number; z: number; heading
 
 const POSE_GLSL = `
 uniform float uT;
-uniform vec4 uPlace[${MAX_FIGURES}];   // x, z, heading, visible
+uniform vec4 uPlace[${MAX_FIGURES}];   // x, z, heading, depth in water (m)
 uniform vec4 uMove[${MAX_FIGURES}];    // pose, phase, walking (0..1), height scale
 attribute float aBone; attribute float aFig; attribute vec3 aJ1; attribute vec3 aJ2;
 mat3 rx(float a){ float c=cos(a), s=sin(a); return mat3(1.,0.,0., 0.,c,s, 0.,-s,c); }
@@ -247,7 +276,7 @@ void poseOf(float pose, float t, float walk, float bone, out float a1, out float
     float sw = .42 * sin(w + (L > 0. ? 0. : 3.1416)) * walk;
     if (!distal) a1 = sw + .03 * shift * L;
     else a1 = sw, a2 = -max(0., sin(w + (L > 0. ? -.9 : 2.24))) * .85 * walk - .05 * max(0., shift * L);
-    if (pose == 5.) { a1 = 1.45; if (distal) a2 = -1.5; }
+    if (pose == 5. || pose == 8.) { a1 = 1.45; if (distal) a2 = -1.5; }
     side = .02 * L;
   }
   if (arm) {
@@ -261,10 +290,14 @@ void poseOf(float pose, float t, float walk, float bone, out float a1, out float
     if (pose == 4.) { a1 = .45 + .02 * sin(t * .7); if (distal) a2 = 1.55; side = .32 * L; }
     if (pose == 5.) { a1 = .55; if (distal) a2 = .55; side = .12 * L; }
     if (pose == 6.) { a1 = .65; if (distal) a2 = 1.15; side = .28 * L; }
+    if (pose == 7.) { a1 = .62 + .03 * breath; if (distal) a2 = 1.62; side = -.14; }
+    if (pose == 8.) { float r = sin(t * 2.2); a1 = .95 + .45 * r; if (distal) a2 = .35 + .45 * (1. - r); side = .16 * L; }
+    if (pose == 9. && L < 0.) { a1 = .78 + .02 * sin(t * 1.1); if (distal) a2 = 1.32 + .05 * sin(t * 7.3) * sin(t * .9); side = -.12; }
+    if (pose == 9. && L > 0.) { a1 = .55; if (distal) a2 = 1.45; side = .18; }
   }
   if (bone == 1.) {
     yaw = .55 * sin(t * .23 + 1.7) * sin(t * .11) * (1. - walk);
-    a1 = pose == 4. ? .38 : pose == 3. ? .3 : -.03 + .04 * sin(t * .4);
+    a1 = pose == 4. || pose == 9. ? .38 : pose == 3. || pose == 7. ? .3 : -.03 + .04 * sin(t * .4);
     if (pose == 2.) a1 += .07 * sin(t * 2.1);
   }
   if (bone == 10.) a1 = .06 * sin(w) * walk;
@@ -287,14 +320,14 @@ vec3 deform(vec3 p, out mat3 turnN){
   } else if (aBone == 10.) { m = rx(a1); p = m * (p - aJ1) + aJ1; }
   /* the whole body: the breath, the weight from foot to foot, the bob of a walk, a lean into the work; sitting lowers it */
   float breath = sin(t * 1.3), bob = abs(sin(t * 5.4)) * .035 * mv.z;
-  float lean = mv.x == 3. ? .2 : mv.x == 4. ? .08 : 0.;
+  float lean = mv.x == 3. ? .2 : mv.x == 4. ? .08 : mv.x == 9. ? .14 : mv.x == 7. ? .06 : mv.x == 8. ? .18 * sin(t * 2.2) : 0.;
   if (aBone != 6. && aBone != 7. && aBone != 8. && aBone != 9.) {
     mat3 b = rz(.018 * sin(t * .31)) * rx(lean + .012 * breath);
     p = b * (p - vec3(0., .88, 0.)) + vec3(0., .88, 0.);
     m = b * m;
     p.y += .004 * breath;
   }
-  p.y += bob - (mv.x == 5. ? .43 : 0.);
+  p.y += bob - (mv.x == 5. || mv.x == 8. ? .43 : 0.) - place.w;
   p *= mv.w;
   mat3 h = ry(place.z);
   turnN = h * m;
@@ -335,7 +368,7 @@ export function buildPeople(figures: Figure[]): BuiltPeople | null {
       uniforms.uT.value = t;
       list.forEach((f, i) => {
         const p = placeAt(f, t), seen = f.space === space || visibleSpaces.has(f.space);
-        place[i]!.set(p.x, p.z, p.heading, seen ? 1 : 0);
+        place[i]!.set(p.x, p.z, p.heading, f.depth ?? 0);
         const pose = p.walking ? POSES[f.pose === 'carry' ? 'carry' : 'walk'] : POSES[f.pose === 'walk' || f.pose === 'carry' ? 'stand' : f.pose];
         move[i]!.set(pose, (i * 7.31) % 11, p.walking, seen ? 1 : 0);
       });

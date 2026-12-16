@@ -1,0 +1,14 @@
+/* field3d/room/shapes/index.ts — the scenes' own shapes, gathered: one file a scene, so that scenes made side by side never write
+   into the same file. props.ts merges these into SHAPES and FEEL. */
+
+import type { Shape, Feel } from '../props';
+import { SHAPES_KYIV, FEEL_KYIV } from './kyiv';
+import { SHAPES_PUSHKIN, FEEL_PUSHKIN } from './pushkin';
+import { SHAPES_TOLSTOY, FEEL_TOLSTOY } from './tolstoy';
+import { SHAPES_DOSTOEVSKY, FEEL_DOSTOEVSKY } from './dostoevsky';
+import { SHAPES_NOVGOROD, FEEL_NOVGOROD } from './novgorod';
+import { SHAPES_VOYAGES, FEEL_VOYAGES } from './voyages';
+import { SHAPES_STREETS, FEEL_STREETS } from './streets';
+
+export const SCENE_SHAPES: Record<string, Shape> = { ...SHAPES_KYIV, ...SHAPES_PUSHKIN, ...SHAPES_TOLSTOY, ...SHAPES_DOSTOEVSKY, ...SHAPES_NOVGOROD, ...SHAPES_VOYAGES, ...SHAPES_STREETS };
+export const SCENE_FEEL: Record<string, Feel> = { ...FEEL_KYIV, ...FEEL_PUSHKIN, ...FEEL_TOLSTOY, ...FEEL_DOSTOEVSKY, ...FEEL_NOVGOROD, ...FEEL_VOYAGES, ...FEEL_STREETS };
