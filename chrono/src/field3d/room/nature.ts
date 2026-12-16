@@ -396,7 +396,8 @@ function broadleaf(k: TreeKit, r: () => number, s: Season, o: {
   const tips: V3[] = [], bare = s === 'bare';
   for (let i = 0; i < o.limbs; i++) {
     const a = (i / o.limbs) * TAU + r() * 0.8;
-    k.branch(r, top, up(Math.cos(a), o.rise, Math.sin(a)), o.limbLen, o.radius * 0.55, o.depth + (bare ? 1 : 0), o.bark, { spread: o.spread, up: o.lift }, tips);
+    /* bare, the limbs reach where the crown's clumps did */
+    k.branch(r, top, up(Math.cos(a), o.rise * (bare ? 1.4 : 1), Math.sin(a)), o.limbLen * (bare ? 1.3 : 1), o.radius * 0.55, o.depth + (bare ? 1 : 0), o.bark, { spread: o.spread, up: o.lift + (bare ? 0.2 : 0) }, tips);
   }
   const [summer, fall] = o.leaf;
   const crown = new THREE.Vector3(...tips.reduce<V3>((m, t) => [m[0] + t[0] / tips.length, m[1] + t[1] / tips.length, m[2] + t[2] / tips.length], [0, 0, 0]));
@@ -510,7 +511,7 @@ export function treeGeometry(tree: Tree, season: Season, month = 6): THREE.Buffe
       k.limb([0, 0, 0], [0, 21.5, 0], 0.32, 0.05, 0x4a3d33, 6);
       for (let i = 0; i < 7; i++) {
         const f = i / 7, y = 1.2 + f * 17.5, rr = 3.3 * (1 - f) + 0.55;
-        k.tier(y, rr, 4.4 - f * 1.4, i < 2 ? 0x253b2a : summer, 9, i * 0.7);
+        k.tier(y, rr, 4.4 - f * 1.4, i < 2 ? 0x253b2a : summer, 11, i * 0.7);
       }
       k.tier(19.6, 0.5, 2.4, summer, 6);
       break;
@@ -556,11 +557,16 @@ export function treeGeometry(tree: Tree, season: Season, month = 6): THREE.Buffe
       break;
     }
   }
-  return k.geometry();
+  /* each kind exactly its height: an instance's scale is then its height over the kind's */
+  const g = k.geometry();
+  g.computeBoundingBox();
+  g.scale(H / g.boundingBox!.max.y, H / g.boundingBox!.max.y, H / g.boundingBox!.max.y);
+  g.computeBoundingSphere();
+  return g;
 }
 
 /** A tree where it stands: position, height, turn (radians), its scale across and up, and a hue offset (−1..1). */
-export interface Placed { x: number; z: number; height: number; turn: number; spread: number; hue: number }
+export interface Placed { x: number; y: number; z: number; height: number; turn: number; spread: number; hue: number }
 
 /** Where a grove's trees stand. Explicit `at` entries keep their place (and their height, if given); an `area` is filled by a
  *  best-candidate scatter (each tree the farthest of a few seeded candidates from those already set), so the trees are spaced as
@@ -572,7 +578,8 @@ export function placeGrove(g: Grove, seed: number): Placed[] {
     const s = fixed ? 1 : 0.82 + 0.3 * r();
     return { height: (fixed ?? H) * s, turn: r() * TAU, spread: 0.88 + 0.24 * r(), hue: r() * 2 - 1 };
   };
-  for (const a of g.at ?? []) out.push({ x: a[0], z: a[1], ...traits(a[2] ?? undefined) });
+  const y = g.y ?? 0;
+  for (const a of g.at ?? []) out.push({ x: a[0], y, z: a[1], ...traits(a[2] ?? undefined) });
   if (g.area) {
     const [minX, maxX, minZ, maxZ] = g.area.bounds, set: [number, number][] = [];
     for (let i = 0; i < g.area.count; i++) {
@@ -584,7 +591,7 @@ export function placeGrove(g: Grove, seed: number): Placed[] {
         if (d > bestD) { bestD = d; best = [x, z]; }
       }
       set.push(best);
-      out.push({ x: best[0], z: best[1], ...traits() });
+      out.push({ x: best[0], y, z: best[1], ...traits() });
     }
   }
   return out;
@@ -644,9 +651,9 @@ export function buildGroves(groves: Grove[], seedScene: string, at: { date?: str
           float ph = fract(sin(dot(ip.xz, vec2(12.9898, 78.233))) * 43758.5453) * 6.2832;
           float tl = uT - dot(ip.xz, uWind) * .08;
           float g = gust(tl);
-          mat3 im = mat3(instanceMatrix); float s2 = dot(im[0], im[0]);
-          vec3 wl = transpose(im) * vec3(uWind.x, 0., uWind.y) / s2;
-          vec3 sl = transpose(im) * vec3(-uWind.y, 0., uWind.x) / s2;
+          mat3 iM = mat3(instanceMatrix); float s2 = dot(iM[0], iM[0]);
+          vec3 wl = transpose(iM) * vec3(uWind.x, 0., uWind.y) / s2;
+          vec3 sl = transpose(iM) * vec3(-uWind.y, 0., uWind.x) / s2;
           float bend = sway * uSway * g * (.55 + .45 * sin(tl * 1.3 + ph) + .15 * sin(tl * 2.9 + ph * 1.7));
           transformed += wl * bend + sl * sway * uSway * .25 * sin(tl * 1.1 + ph * 2.3);
           transformed.y -= sway * sway * uSway * g * .1;
@@ -658,7 +665,7 @@ export function buildGroves(groves: Grove[], seedScene: string, at: { date?: str
     placed.forEach((p, i) => {
       const s = p.height / H;
       q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), p.turn);
-      m.compose(new THREE.Vector3(p.x, 0, p.z), q, new THREE.Vector3(s * p.spread, s, s * p.spread));
+      m.compose(new THREE.Vector3(p.x, p.y, p.z), q, new THREE.Vector3(s * p.spread, s, s * p.spread));
       mesh.setMatrixAt(i, m);
       c.setRGB(1 + 0.07 * p.hue, 1 + 0.03 * Math.sin(p.hue * 5), 1 - 0.06 * p.hue);
       mesh.setColorAt(i, c);

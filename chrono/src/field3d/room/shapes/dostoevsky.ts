@@ -78,7 +78,7 @@ export const SHAPES_DOSTOEVSKY: Record<string, Shape> = {
     const k = new Kit(), W = 0.21, D = 0.33, MARBLE = [0x7d4a39, 0x5a6a73, 0x9a7b4c];
     for (const m of [-1, 1]) {
       k.box(W + 0.006, 0.004, D + 0.008, 0x3d2a1e, [m * (W / 2 + 0.003), 0.002, 0]);
-      for (let i = 0; i < 10; i++) k.flat(0.02 + 0.03 * rnd(i * 3 + m), 0.006 + 0.012 * rnd(i * 5 + m), MARBLE[i % 3]!, [m * (W / 2 + 0.003) + (rnd(i + 40) - 0.5) * W * 0.9, 0.0001, (rnd(i + 90) - 0.5) * D * 0.9], [0, rnd(i) * 3, 0]);
+      for (let i = 0; i < 10; i++) k.flat(0.02 + 0.03 * rnd(i * 3 + m), 0.006 + 0.012 * rnd(i * 5 + m), MARBLE[i % 3]!, [m * (W / 2 + 0.003) + (rnd(i + 40) - 0.5) * W * 0.9, -0.0002, (rnd(i + 90) - 0.5) * D * 0.9], [Math.PI, rnd(i) * 3, 0]);
       k.box(W - 0.002, 0.006, D - 0.004, PAPER, [m * (W / 2 + 0.002), 0.007, 0], [0, 0, m * -0.01]);
     }
     k.box(0.02, 0.006, D + 0.008, 0x5a3624, [0, 0.003, 0]);

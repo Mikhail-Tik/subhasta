@@ -37,6 +37,15 @@ describe('groves: placement', () => {
     for (let i = 0; i < p.length; i++) for (let j = i + 1; j < p.length; j++) min = Math.min(min, Math.hypot(p[i]!.x - p[j]!.x, p[i]!.z - p[j]!.z));
     expect(min).toBeGreaterThan(3);
   });
+  it('stands the trees on the grove\'s ground level (a plain below a hill)', () => {
+    const g: Grove = { tree: 'olive', y: -66, at: [[0, 0]], area: { bounds: [0, 10, 0, 10], count: 3 }, note };
+    expect(placeGrove(g, 1).map((p) => p.y)).toEqual([-66, -66, -66, -66]);
+    expect(placeGrove({ ...g, y: undefined }, 1).every((p) => p.y === 0)).toBe(true);
+    const built = buildGroves([g], 's')!, m = new THREE.Matrix4(), p = new THREE.Vector3();
+    (built.group.children[0] as THREE.InstancedMesh).getMatrixAt(0, m);
+    expect(p.setFromMatrixPosition(m).y).toBe(-66);
+    built.dispose();
+  });
   it('an area seed of its own overrides the scene seed', () => {
     const g: Grove = { tree: 'oak', area: { bounds: [0, 10, 0, 10], count: 5, seed: 42 }, note };
     expect(placeGrove(g, 1)).toEqual(placeGrove(g, 2));
@@ -174,6 +183,15 @@ describe('streets: roads and smoke', () => {
     expect(rutted.position.length / 3).toBe(4 * 9);
     /* a narrow lane has no room for ruts */
     expect(roadColumns({ ...road, width: 1.5, ruts: true })).toHaveLength(3);
+  });
+  it('lies at the road\'s own level', () => {
+    const low = roadRibbon({ ...road, y: -66 }), flat = roadRibbon(road);
+    for (let i = 1; i < low.position.length; i += 3) expect(low.position[i]! - flat.position[i]!).toBeCloseTo(-66, 6);
+    const r = buildRoads([{ ...road, surface: 'timber', kerbs: true, y: -66 }])!;
+    r.mesh.geometry.computeBoundingBox();
+    expect(r.mesh.geometry.boundingBox!.min.y).toBeGreaterThan(-66.2);
+    expect(r.mesh.geometry.boundingBox!.max.y).toBeLessThan(-65.5);
+    r.dispose();
   });
   it('mitres its joins: the edges stay parallel round a corner', () => {
     const f = roadFrames([[0, 0], [10, 0], [10, 10]], 100);

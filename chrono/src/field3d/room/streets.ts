@@ -546,7 +546,7 @@ export function roadRibbon(road: Road): { position: number[]; uv: number[]; shad
   frames.forEach((f, r) => {
     for (const c of cols) {
       const edge = Math.abs(c.x) >= road.width / 2 - 1e-6;
-      position.push(f.x + f.nx * c.x, 0.03 + c.dip + (edge ? -0.02 : 0), f.z + f.nz * c.x);
+      position.push(f.x + f.nx * c.x, (road.y ?? 0) + 0.03 + c.dip + (edge ? -0.02 : 0), f.z + f.nz * c.x);
       uv.push(c.x / tile, f.s / tile);
       /* a dirt road's patches: darker where water stands, a low-frequency shade along it */
       const patch = dirt ? 0.82 + 0.18 * hash(Math.round(f.s / 3) * 7.1 + Math.round(c.x) * 1.9) : 1;
@@ -586,7 +586,7 @@ export function buildRoads(roads: Road[]): BuiltRoads | null {
     parts.push(g);
   };
   for (const road of usable) {
-    const kind = ROAD_SURFACE[road.surface], frames = roadFrames(road.line);
+    const kind = ROAD_SURFACE[road.surface], frames = roadFrames(road.line), y0 = road.y ?? 0;
     if (road.surface === 'timber') {
       /* a timber roadway: an earth bed, two sleepers along it, and the planks laid across, each a little uneven */
       const bed = roadRibbon({ ...road, surface: 'dirt', ruts: false });
@@ -595,7 +595,7 @@ export function buildRoads(roads: Road[]): BuiltRoads | null {
       for (const side of [-1, 1]) {
         for (let i = 0; i < frames.length - 1; i++) {
           const a = frames[i]!, b = frames[i + 1]!, o = side * (road.width / 2 - 0.35);
-          const g = log(new THREE.Vector3(a.x + a.nx * o, 0.06, a.z + a.nz * o), new THREE.Vector3(b.x + b.nx * o, 0.06, b.z + b.nz * o), 0.12);
+          const g = log(new THREE.Vector3(a.x + a.nx * o, y0 + 0.06, a.z + a.nz * o), new THREE.Vector3(b.x + b.nx * o, y0 + 0.06, b.z + b.nz * o), 0.12);
           tag(g, board, 0.6);
         }
       }
@@ -603,7 +603,7 @@ export function buildRoads(roads: Road[]): BuiltRoads | null {
         const j = hash(i * 3.1), g = new THREE.BoxGeometry(road.width + 0.3, 0.09, 0.25).toNonIndexed();
         plankUv(g, road.width + 0.3, i);
         g.rotateY(Math.atan2(p.tx, p.tz) + (j - 0.5) * 0.05);
-        g.translate(p.x, 0.17 + (hash(i * 7.7) - 0.5) * 0.03, p.z);
+        g.translate(p.x, y0 + 0.17 + (hash(i * 7.7) - 0.5) * 0.03, p.z);
         tag(g, board, 0.85 + 0.25 * j);
       });
     } else {
@@ -617,7 +617,7 @@ export function buildRoads(roads: Road[]): BuiltRoads | null {
         walk(edge, 0.92).forEach((p, i) => {
           const g = new THREE.BoxGeometry(0.3, 0.16, 0.89).toNonIndexed();
           g.rotateY(Math.atan2(p.tx, p.tz));
-          g.translate(p.x, 0.08, p.z);
+          g.translate(p.x, y0 + 0.08, p.z);
           boxUv(g, TILE.stone ?? 2);
           tag(g, stone, 0.82 + 0.2 * hash(i * 5.3 + side));
         });
