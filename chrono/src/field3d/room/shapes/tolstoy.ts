@@ -67,6 +67,11 @@ function hand(k: Kit, cx: number, y: number, cz: number, w: number, d: number, r
   }
 }
 
+/** a small low-poly knob (a nail head, a button, a dab of paint): 6 × 4 segments, not the Kit ball's 18 × 12 */
+function dot(k: Kit, r: number, color: number, at: [number, number, number], sy = 1) {
+  k.put(new THREE.SphereGeometry(r, 6, 4).scale(1, sy, 1), color, at);
+}
+
 /** a loose quarto sheet lying face up, its middle at (x, y, z), turned by `yaw` */
 function sheet(k: Kit, x: number, y: number, z: number, yaw: number, build: (s: Kit) => void, w = 0.178, d = 0.222, color = PAPER) {
   k.group((s) => {
@@ -241,7 +246,7 @@ export const SHAPES_TOLSTOY: Record<string, Shape> = {
     /* the palette and brushes on the ledge */
     k.put(new THREE.CylinderGeometry(0.13, 0.13, 0.006, 24).scale(1.4, 1, 0.75), 0xb08a5a, [0.22, 0.75, -0.06]);
     const DABS = [0xf2eee3, 0xd9b23a, 0xa03a22, 0x6e3a20, 0x2c3a52, 0x1d1a17, 0xc49a7c, 0x6a7a4a];
-    DABS.forEach((c, i) => k.ball(0.012, c, [0.12 + (i % 4) * 0.055, 0.756, -0.09 + Math.floor(i / 4) * 0.05], 0.35));
+    DABS.forEach((c, i) => dot(k, 0.012, c, [0.12 + (i % 4) * 0.055, 0.756, -0.09 + Math.floor(i / 4) * 0.05], 0.35));
     for (let i = 0; i < 4; i++) k.stick([-0.3 + i * 0.03, 0.75, -0.06], [-0.06 + i * 0.035, 0.76, -0.07], 0.004, 0.0025, i % 2 ? 0x2b2a28 : 0x7a5634, 6);
     if (s) k.group((c) => portrait(c, 2), [0.62, 0.02, -0.12], [-0.25, -0.15, 0]);
     return k.done();
@@ -253,7 +258,7 @@ export const SHAPES_TOLSTOY: Record<string, Shape> = {
     for (const x of [-0.95, 0, 0.95]) for (const z of [-0.33, 0.33]) k.lathe([[0.001, 0], [0.026, 0], [0.03, 0.03], [0.02, 0.06], [0.028, 0.09], [0.034, 0.11], [0.001, 0.11]], WALNUT, [x, 0, z], 0, 12);
     k.bevel(L, 0.13, D - 0.04, 0.012, WALNUT, [0, 0.175, 0]);
     k.box(L - 0.02, 0.012, 0.012, BRASS, [0, 0.2, -D / 2 + 0.014]);
-    for (let i = 0; i < 40; i++) k.ball(0.005, BRASS, [-L / 2 + 0.06 + i * ((L - 0.12) / 39), 0.2, -D / 2 + 0.015], 1);
+    for (let i = 0; i < 40; i++) dot(k, 0.005, BRASS, [-L / 2 + 0.06 + i * ((L - 0.12) / 39), 0.2, -D / 2 + 0.015]);
     /* the seat: a deep leather cushion, its welt */
     k.bevel(L - 0.32, 0.15, D - 0.14, 0.035, LEATHER, [0, 0.315, -0.04]);
     k.box(L - 0.34, 0.008, 0.008, LEATHER_SEAM, [0, 0.39, -D / 2 + 0.03]);
@@ -262,8 +267,8 @@ export const SHAPES_TOLSTOY: Record<string, Shape> = {
       b.bevel(L - 0.3, 0.6, 0.16, 0.04, LEATHER, [0, 0.3, 0]);
       for (let r = 0; r < 3; r++) for (let c = 0; c < 9 - (r % 2); c++) {
         const x = -0.72 + c * 0.18 + (r % 2) * 0.09, y = 0.14 + r * 0.16;
-        b.ball(0.011, LEATHER_SEAM, [x, y, -0.081], 0.6);
-        b.ball(0.035, LEATHER_HI, [x + 0.045, y + 0.04, -0.07], 0.35);
+        dot(b, 0.011, LEATHER_SEAM, [x, y, -0.081], 0.6);
+        dot(b, 0.035, LEATHER_HI, [x + 0.045, y + 0.04, -0.07], 0.35);
       }
       b.bevel(L - 0.2, 0.07, 0.09, 0.015, WALNUT, [0, 0.635, 0.03]);
       b.box(0.3, 0.05, 0.02, WALNUT_DARK, [0, 0.69, 0.03]);
@@ -273,7 +278,7 @@ export const SHAPES_TOLSTOY: Record<string, Shape> = {
       k.bevel(0.15, 0.42, D - 0.08, 0.03, LEATHER, [m * (L / 2 - 0.09), 0.45, 0]);
       k.cyl(0.11, 0.11, D - 0.06, LEATHER_HI, [m * (L / 2 - 0.1), 0.68, 0], [Math.PI / 2, 0, 0], 18);
       k.cyl(0.075, 0.075, 0.012, WALNUT, [m * (L / 2 - 0.1), 0.68, -D / 2 + 0.024], [Math.PI / 2, 0, 0], 18);
-      k.ball(0.014, BRASS, [m * (L / 2 - 0.1), 0.68, -D / 2 + 0.016], 0.6);
+      dot(k, 0.014, BRASS, [m * (L / 2 - 0.1), 0.68, -D / 2 + 0.016], 0.6);
     }
     return k.done();
   },
@@ -286,7 +291,7 @@ export const SHAPES_TOLSTOY: Record<string, Shape> = {
       g.cyl(r * 0.55, r * 0.55, 0.01, IRON, [0, 0.005, 0], undefined, 20);
       for (const m of [-1, 1]) g.cyl(r * 0.14, r * 0.18, r * 0.5, IRON, [m * r * 0.52, r * 1.8, 0], [0, 0, m * -0.35], 10);
       g.arc(r * 0.6, r * 0.13, IRON, [0, r * 2.0, 0], undefined, Math.PI, 8, 20);
-      for (let i = 0; i < 5; i++) g.ball(r * 0.12, IRON_RUST, [Math.cos(i * 1.7 + seed) * r * 0.9, r * (0.6 + rnd(seed + i) * 0.7), Math.sin(i * 1.7 + seed) * r * 0.9], 0.3);
+      for (let i = 0; i < 5; i++) dot(g, r * 0.12, IRON_RUST, [Math.cos(i * 1.7 + seed) * r * 0.9, r * (0.6 + rnd(seed + i) * 0.7), Math.sin(i * 1.7 + seed) * r * 0.9], 0.3);
       /* the mark on the side: a raised plate with strokes */
       g.box(r * 0.5, r * 0.32, r * 0.06, IRON, [0, r * 1.0, -r * 0.97]);
       for (let i = 0; i < 3; i++) g.box(r * 0.06, r * 0.2, r * 0.03, 0x3b3a37, [-r * 0.14 + i * r * 0.14, r * 1.0, -r * 1.01]);

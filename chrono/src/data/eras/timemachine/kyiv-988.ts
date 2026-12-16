@@ -126,7 +126,7 @@ export const kyiv988: RoomScene = {
       doors: [{ to: 'tent', at: [-16.8, 8], label: 'В шатёр князя' }] },
     { id: 'tent', name: 'Шатёр князя', kind: 'interior', bounds: [TENT.x0 + 0.4, TENT.x1 - 0.4, TENT.z0 + 0.4, TENT.z1 - 0.4], ceiling: 2.3,
       blocks: [[-24.2, -23.6, 6.45, 7.55], [-20.8, -19.2, 10.0, 10.4]],
-      eye: [-19.0, 1.6, 9.7], aim: [-24.2, 0.9, 6.6], fov: 62,
+      eye: [-19.0, 1.7, 9.7], aim: [-24.2, 0.9, 6.6], fov: 62,
       doors: [{ to: 'shore', at: [-18.9, 8], label: 'На берег' }] },
   ],
   fabric: {
