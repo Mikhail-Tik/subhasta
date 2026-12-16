@@ -26,7 +26,6 @@ const CN = 26, CS = 46;                       // the canal's granite walls (nort
 const H5 = 19, H4 = 15.5;                     // five and four storeys of a tenement: reconstruction
 const OCHRE = 0xd2a54c, STRAW = 0xdfc47e, PALE = 0xe6d6ae, GREY = 0xbcb19c, ROSE = 0xc99c80, CHURCH = 0xece4d2;
 
-type V3 = [number, number, number];
 /** a tenement: a box dressed with storeys of windows, a cornice and an iron roof */
 const house = (x0: number, x1: number, z0: number, z1: number, h: number, floors: number, tint: number, style: 'tenement' | 'plain' = 'tenement'): FabricPart =>
   ({ kind: 'box', at: [(x0 + x1) / 2, 0, (z0 + z1) / 2], size: [x1 - x0, h, z1 - z0], material: 'plaster', tint,

@@ -115,8 +115,8 @@ export const SHAPES_DOSTOEVSKY: Record<string, Shape> = {
       k.flat(0.05, 0.0018, BROWN_INK, [0.07, y + 0.0002, 0.025], [0, -0.1, 0]);
       return k.done();
     }
-    /* turned: the left leaf lifted in the turn, the right page of numbered short entries with a big flourish */
-    k.group((leaf) => { leaf.box(W - 0.004, 0.0008, D - 0.006, PAGE, [W / 2, 0, 0]); }, [0, y + 0.002, 0], [0, 0, -0.9]);
+    /* turned: a leaf of the right page lifted in its turn, the right page of numbered short entries with a big flourish */
+    k.group((leaf) => { leaf.box(W - 0.004, 0.0008, D - 0.006, PAGE, [W / 2, 0, 0]); }, [0, y + 0.002, 0], [0, 0, 0.9]);
     for (let e = 0; e < 7; e++) {
       const z = -D / 2 + 0.03 + e * 0.042;
       k.flat(0.006, 0.006, INK, [0.02, y, z]);
@@ -132,19 +132,19 @@ export const SHAPES_DOSTOEVSKY: Record<string, Shape> = {
     const k = new Kit(), L = 0.62;
     for (let i = 0; i < 150; i++) {
       const a = rnd(i) * Math.PI * 2, r = 0.11 * Math.sqrt(rnd(i + 500));
-      const y = 0.11 + r * Math.sin(a) * 0.8, z = r * Math.cos(a);
+      const y = 0.125 + r * Math.sin(a) * 0.8, z = r * Math.cos(a);
       const fan = 1 + 0.9 * rnd(i + 900);
       const len = L * (0.75 + 0.3 * rnd(i + 300)), off = (rnd(i + 700) - 0.5) * 0.08;
-      const p0: [number, number, number] = [-len / 2 + off, Math.max(0.006, 0.11 + (y - 0.11) * fan), z * fan];
-      const p1: [number, number, number] = [len / 2 + off, Math.max(0.006, 0.11 + (y - 0.11) * fan * (0.8 + 0.4 * rnd(i + 3))), z * fan + (rnd(i + 4) - 0.5) * 0.03];
+      const p0: [number, number, number] = [-len / 2 + off, Math.max(0.006, 0.125 + (y - 0.11) * fan), z * fan];
+      const p1: [number, number, number] = [len / 2 + off, Math.max(0.006, 0.125 + (y - 0.11) * fan * (0.8 + 0.4 * rnd(i + 3))), z * fan + (rnd(i + 4) - 0.5) * 0.03];
       const mid: [number, number, number] = [off, y, z];
       const c = HAY[i % HAY.length]!;
       k.stick(p0, mid, 0.0016, 0.0019, c, 4).stick(mid, p1, 0.0019, 0.0012, c, 4);
       if (i % 9 === 0) k.put(new THREE.SphereGeometry(1, 6, 4).scale(0.014, 0.0035, 0.0035), 0xb09a55, [p1[0] + 0.01, p1[1], p1[2]]);
     }
     /* the band: a twisted rope of hay round the middle */
-    for (let t = 0; t < 3; t++) k.arc(0.115 + t * 0.002, 0.007, 0xa88d48, [0.02 + t * 0.014, 0.11, 0], [0, Math.PI / 2, 0], Math.PI * 2, 5, 24);
-    k.stick([0.04, 0.0, -0.11], [0.09, 0.03, -0.15], 0.006, 0.004, 0xa88d48, 5);
+    for (let t = 0; t < 3; t++) k.arc(0.115 + t * 0.002, 0.007, 0xa88d48, [0.02 + t * 0.014, 0.125, 0], [0, Math.PI / 2, 0], Math.PI * 2, 5, 24);
+    k.stick([0.04, 0.008, -0.11], [0.09, 0.03, -0.15], 0.006, 0.004, 0xa88d48, 5);
     return k.done();
   },
 
