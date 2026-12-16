@@ -199,6 +199,35 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
   /* the thing in hand: its turn (a quaternion with an angular velocity that settles), its distance before the eye, how far it has
      come up from its place (0..1 on a spring) */
   let inHand = false, handK = 0, handDist = 0.62;
+  /* the soft focus behind the thing in hand: a texture of the room and a screen quad that blurs it (made on first use) */
+  let focus: { target: THREE.WebGLRenderTarget; scene: THREE.Scene; camera: THREE.OrthographicCamera; material: THREE.ShaderMaterial } | null = null;
+  const makeFocus = () => {
+    const material = new THREE.ShaderMaterial({
+      uniforms: { tMap: { value: null }, uTexel: { value: new THREE.Vector2() }, uK: { value: 0 } },
+      depthTest: false, depthWrite: false,
+      vertexShader: /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`,
+      fragmentShader: /* glsl */ `
+        uniform sampler2D tMap; uniform vec2 uTexel; uniform float uK; varying vec2 vUv;
+        void main(){
+          /* a golden-angle disc of 24 taps, its radius growing with the thing's rise; dimmed and a little desaturated */
+          vec3 sum = vec3(0.); float r = uK * 14.;
+          for (int i = 0; i < 24; i++) {
+            float f = float(i) + .5, a = f * 2.39996, d = sqrt(f / 24.) * r;
+            sum += texture2D(tMap, vUv + vec2(cos(a), sin(a)) * d * uTexel).rgb;
+          }
+          vec3 c = sum / 24.;
+          c = mix(c, vec3(dot(c, vec3(.299, .587, .114))), .3 * uK) * (1. - .55 * uK);
+          gl_FragColor = vec4(c, 1.);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }`,
+    });
+    const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+    quad.frustumCulled = false;
+    const sceneQ = new THREE.Scene();
+    sceneQ.add(quad);
+    return { target: new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }), scene: sceneQ, camera: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), material };
+  };
   const handVk = { v: 0 }, handSpin = new THREE.Vector2(), handQ = new THREE.Quaternion();
   const handHome = new THREE.Vector3(), handHomeQ = new THREE.Quaternion();
   let sound: ReturnType<typeof createRoomSound> | undefined, audible = false;
@@ -222,6 +251,12 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
   };
   const v3 = (a: [number, number, number]) => new THREE.Vector3(...a);
 
+  /* the scene's reach: its widest space and its water, metres */
+  const extent = Math.max(60, ...data.spaces.map((sp) => Math.max(sp.bounds[1] - sp.bounds[0], sp.bounds[3] - sp.bounds[2])),
+    ...(data.water ?? []).map((w) => Math.max(w.bounds[1] - w.bounds[0], w.bounds[3] - w.bounds[2])));
+  /* a wide scene is seen to its far bank: the lens reaches past the sky dome (drawn first, without depth) */
+  camera.far = Math.max(900, 3 * extent + 200);
+  camera.updateProjectionMatrix();
   function light() {
     const hour = state.hour ?? data.hour;
     const { dir, altitude } = sunLocal(data.date, hour, data.lat);
@@ -231,11 +266,15 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     /* the sky of the hour: a deeper blue overhead, the haze at the horizon, warm at dusk */
     const day = THREE.MathUtils.smoothstep(altitude, -6, 14);
     const top = new THREE.Color(0x0b1018).lerp(new THREE.Color(winter ? 0x6f8aa6 : 0x4f7fb8), day);
-    const horizon = l.sky.clone().lerp(new THREE.Color(0xd9dfe2), 0.35 * day);
+    /* the golden hour: a low sun turns warm and so does the haze it lights, its shadows long (outdoors) */
+    const golden = altitude > -1 ? 1 - THREE.MathUtils.smoothstep(altitude, 3, 24) : 0;
+    const horizon = l.sky.clone().lerp(new THREE.Color(0xd9dfe2), 0.35 * day).lerp(new THREE.Color(0xe9b98a), inside ? 0 : 0.32 * golden * day);
+    sun.color.set(0xfff1dc).lerp(new THREE.Color(0xffad62), 0.75 * golden);
     sky.set(top, horizon, winter ? new THREE.Color(0xc9d0d6).multiplyScalar(0.3 + 0.7 * day) : new THREE.Color(0x5c5348).multiplyScalar(0.3 + 0.7 * day), dir);
     fabric.setView(top, horizon, inside);
     fog.color.copy(horizon);
-    fog.near = inside ? 60 : 40; fog.far = inside ? 600 : 300 + 300 * l.window;
+    /* the haze of distance: the far side of a wide river or the hills beyond it fade into the horizon's colour */
+    fog.near = inside ? 60 : 40 + 0.1 * extent; fog.far = inside ? 600 : Math.max(300 + 300 * l.window, 2.6 * extent);
     skyline?.light(l.window);
     scene.environmentIntensity = inside ? 0.28 : 0.45;
     /* the shafts of sun through the panes, only seen from inside */
@@ -512,7 +551,19 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
       const held = holding && handK > 0.01 ? things.get(holding)?.mesh : undefined;
       if (held) {
         held.layers.set(1);
+        /* the room behind the thing goes soft as the thing comes up (a lens focused at half a metre): the room is drawn into a
+           texture, laid on the screen blurred and dimmed by how far the thing has come, then the thing itself, sharp */
+        const size = renderer.getDrawingBufferSize(new THREE.Vector2());
+        if (!focus) focus = makeFocus();
+        if (focus.target.width !== size.x || focus.target.height !== size.y) focus.target.setSize(size.x, size.y);
+        veil.visible = false;
+        renderer.setRenderTarget(focus.target);
         renderer.render(scene, camera);
+        renderer.setRenderTarget(null);
+        focus.material.uniforms.tMap!.value = focus.target.texture;
+        focus.material.uniforms.uTexel!.value.set(1 / size.x, 1 / size.y);
+        focus.material.uniforms.uK!.value = handK;
+        renderer.render(focus.scene, focus.camera);
         const autoClear = renderer.autoClear;
         renderer.autoClear = false;
         renderer.clearDepth();
@@ -553,6 +604,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     fabric.dispose();
     sky.dispose(); shafts.dispose(); skyline?.dispose(); people?.dispose();
     veil.geometry.dispose(); (veil.material as THREE.Material).dispose();
+    if (focus) { focus.target.dispose(); focus.material.dispose(); (focus.scene.children[0] as THREE.Mesh).geometry.dispose(); focus = null; }
     envMap.dispose();
     scene.environment = null;
     lamp.dispose(); handLight.dispose(); handRim.dispose();
