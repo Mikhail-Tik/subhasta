@@ -105,7 +105,7 @@ export const SHAPES_NOVGOROD: Record<string, Shape> = {
     k.group((c) => {
       c.put(new THREE.SphereGeometry(0.016, 28, 14).scale(1, 1, 0.3), LEAD, [0, 0, 0]);
       c.arc(0.0148, 0.0012, LEAD_DARK, [0, 0, -0.0042], undefined, Math.PI * 2, 4, 36).arc(0.0148, 0.0012, LEAD_DARK, [0, 0, 0.0042], undefined, Math.PI * 2, 4, 36);
-      for (let i = 0; i < 30; i++) { const a = (i / 30) * Math.PI * 2; c.ball(0.0007, LEAD_DARK, [0.0133 * Math.cos(a), 0.0133 * Math.sin(a), -0.0046]); }
+      for (let i = 0; i < 30; i++) { const a = (i / 30) * Math.PI * 2; c.put(new THREE.SphereGeometry(0.0007, 6, 4), LEAD_DARK, [0.0133 * Math.cos(a), 0.0133 * Math.sin(a), -0.0046]); }
       /* the obverse: a cross with flared ends on three steps */
       c.box(0.0022, 0.016, 0.0012, LEAD_DARK, [0, 0.002, -0.0048]).box(0.011, 0.0022, 0.0012, LEAD_DARK, [0, 0.0055, -0.0048]);
       for (const [x, y, w, h] of [[0, 0.0102, 0.004, 0.0012], [0, -0.006, 0.004, 0.0012], [-0.0058, 0.0055, 0.0012, 0.004], [0.0058, 0.0055, 0.0012, 0.004]] as const)
