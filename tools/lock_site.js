@@ -144,9 +144,11 @@ async function open(rec, buf) {
 const typeOf = (p) => TYPES[(p.split('/').pop().split('.').pop() || '').toLowerCase()] || 'application/octet-stream';
 /* each opened page answers the worker's call for the key from its own IndexedDB (the page's own reads do not hang) */
 const ANSWER = new TextEncoder().encode('\\n<script>(function(){var s=navigator.serviceWorker;if(!s)return;s.addEventListener("message",function(e){var p=e.ports&&e.ports[0];if(!e.data||e.data.sbh!=="key?"||!p)return;try{var o=indexedDB.open("' + DB + '",1);o.onerror=function(){p.postMessage(null);};o.onsuccess=function(){try{var q=o.result.transaction("k").objectStore("k").get("site");q.onsuccess=function(){p.postMessage(q.result||null);o.result.close();};q.onerror=function(){p.postMessage(null);};}catch(x){p.postMessage(null);}};}catch(x){p.postMessage(null);}});if(s.startMessages)s.startMessages();})();</script>\\n');
+/* the gate, fresh from the server: a gate kept in the browser's cache would be an old gate after the lock changes */
+const fresh = (req) => fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).catch(() => fetch(req));
 async function page(req, url) {
   const rec = await key();
-  if (!rec) return fetch(req);
+  if (!rec) return fresh(req);
   let p = url.pathname;
   if (p.endsWith('/')) p += 'site.bin';
   else if (/\\/index\\.html?$/i.test(p)) p = p.replace(/index\\.html?$/i, 'site.bin');
@@ -154,13 +156,13 @@ async function page(req, url) {
   else p += '/site.bin';
   try {
     const r = await fetch(p, { cache: 'no-cache' });
-    if (!r.ok) return fetch(req);
+    if (!r.ok) return fresh(req);
     const plain = await open(rec, await r.arrayBuffer());
-    if (!plain) return fetch(req);
+    if (!plain) return fresh(req);
     return new Response(new Blob([plain, ANSWER]), { headers: { 'Content-Type': TYPES.html, 'Cache-Control': 'no-store' } });
   } catch (e) {
     await forget();                     // a key from an old password: back to the gate
-    return fetch(req);
+    return fresh(req);
   }
 }
 const locked = () => new Response('Locked', { status: 401, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
@@ -247,12 +249,24 @@ function unwrap(r){var w=null;for(var i=0;i<WRAPS.length;i++)if(WRAPS[i].k===r.k
   return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(w.i),additionalData:te.encode('wrap|'+w.k)},r.key,b64(w.w)).then(function(raw){
   return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);}).then(function(key){return{key:key,kid:KID};});}
 /* the service worker opens every page and file once the key is in this browser; a reload hands the page to it */
+/* when the worker hands the gate back (iPhone Safari can refuse a worker's answer to a page's own load), the gate opens the page
+   itself: the sealed page is read, opened and written in place; its pictures and files still come through the worker, which holds
+   the key by message */
+function binPath(){var p=location.pathname;if(/\\/$/.test(p))return p+'site.bin';if(/\\/index\\.html?$/i.test(p))return p.replace(/index\\.html?$/i,'site.bin');
+  if(/\\.html?$/i.test(p))return p.replace(/\\.html?$/i,'.bin');return p+'/site.bin';}
+function inPage(rec){if(!rec){fail('Не удалось открыть сайт: обновите страницу. · Could not open: reload the page.');return;}
+  return fetch(binPath(),{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('bin '+r.status);return r.arrayBuffer();}).then(function(buf){var u=new Uint8Array(buf);
+    if(u.length<34||String.fromCharCode(u[0],u[1],u[2],u[3])!=='SBH2')throw new Error('not sealed');
+    return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(5,17)},rec.key,u.slice(17)).then(function(plain){
+      if(!(u[4]&1))return plain;return new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();});})
+  .then(function(plain){var html=new TextDecoder().decode(plain);sessionStorage.removeItem('sbh-reload');document.open();document.write(html);document.close();})
+  .catch(function(){fail('Не удалось открыть сайт: обновите страницу. · Could not open: reload the page.');});}
 /* the key goes to the worker by message (answered, or given up after 3 s), so the reload never waits on the worker's own storage */
 function hand(reg,rec){var w=reg&&(reg.active||reg.waiting||reg.installing);if(!w||!rec)return Promise.resolve();
   return new Promise(function(res){var ch=new MessageChannel(),t=setTimeout(res,3000);ch.port1.onmessage=function(){clearTimeout(t);res();};
   try{w.postMessage({sbh:'key',rec:rec},[ch.port2]);}catch(x){clearTimeout(t);res();}});}
 function go(rec){return navigator.serviceWorker.register(ROOT+'sw.js',{scope:ROOT||'./'}).then(function(){return navigator.serviceWorker.ready;}).then(function(reg){return hand(reg,rec);}).then(function(){
-  var last=+(sessionStorage.getItem('sbh-reload')||0);if(Date.now()-last<8000){fail('Не удалось открыть сайт: обновите страницу. · Could not open: reload the page.');return;}
+  var last=+(sessionStorage.getItem('sbh-reload')||0);if(Date.now()-last<8000){return inPage(rec);}
   sessionStorage.setItem('sbh-reload',String(Date.now()));location.reload();});}
 if(!(window.crypto&&crypto.subtle&&window.indexedDB&&('serviceWorker' in navigator)&&window.DecompressionStream)){$('e').textContent='Этот браузер не может открыть зашифрованный сайт (нужны WebCrypto и Service Worker по HTTPS; в приватном окне некоторых браузеров они отключены). · This browser cannot open the encrypted site.';$('b').disabled=true;return;}
 store('readonly',function(s){return s.get('site');}).then(function(rec){if(rec&&rec.kid===KID&&rec.exp>Date.now()){$('m').textContent='Открываем… · Opening…';$('b').disabled=true;return go(rec);}}).catch(function(){});
