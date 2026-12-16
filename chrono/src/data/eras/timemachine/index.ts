@@ -18,6 +18,7 @@ export const ROOM_SCENES: Readonly<Record<string, () => Promise<RoomScene>>> = {
   'kyiv-988': () => import('./kyiv-988').then((m) => m.kyiv988),
   'pushkin-mikhailovskoe-1825': () => import('./pushkin-1825').then((m) => m.pushkin1825),
   'yasnaya-polyana-1873': () => import('./yasnaya-polyana').then((m) => m.yasnayaPolyana),
+  'kronstadt-1803': () => import('./kronstadt-1803').then((m) => m.kronstadt1803),
   'vienna-belvedere-1759': () => import('./vienna-belvedere-1759').then((m) => m.viennaBelvedere1759),
 };
 

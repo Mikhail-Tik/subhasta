@@ -53,7 +53,7 @@ export const GROUND_BUNDLES: Record<string, GroundBundle[]> = {
     { id: 'literature', title: 'Золотой век русской литературы',
       routes: ['pushkin-mikhailovskoe-1825', 'dostoevsky-1866', 'yasnaya-polyana-1873'] },
     { id: 'revolutions', title: 'Век революций и экспедиций',
-      routes: ['bastille-1789', 'bastille', 'kronstadt-1819', 'senate-1825', 'marx-london', 'petrograd-1917'] },
+      routes: ['bastille-1789', 'bastille', 'kronstadt-1803', 'senate-1825', 'marx-london', 'petrograd-1917'] },
   ],
 };
 export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
@@ -95,6 +95,7 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
     { id: 'kyiv-988', title: 'Крещение Руси', year: 988, engine: 'room', secondary: true, place: 'Киев', at: [50.4592, 30.5253] },
     { id: 'pushkin-mikhailovskoe-1825', title: 'Пушкин в Михайловском', year: 1825, engine: 'room', secondary: true, place: 'Михайловское', at: [57.0603, 28.9207] },
     { id: 'yasnaya-polyana-1873', title: 'Ясная Поляна', year: 1873, engine: 'room', secondary: true, place: 'Ясная Поляна', at: [54.072993, 37.530206] },
+    { id: 'kronstadt-1803', title: 'Кронштадт: вокруг света', year: 1803, engine: 'room', secondary: true, place: 'Кронштадт', at: [59.98529, 29.77091] },
     { id: 'bastille', title: 'Бастилия · план', year: 1789, engine: 'field', secondary: true,
       eye: { x: 3014, z: 785, bearing: 62, tilt: 10 } },
     { id: 'paris', title: 'Париж', year: 1814, engine: 'field', secondary: true, place: 'Париж',
