@@ -3,10 +3,11 @@
   --hair:1px solid rgba(255,255,255,.14);--glass:rgba(7,9,13,.58);--gold:#d4af37;--cinnabar:#c83e2b;--lazurite:#7fa6c9;--parch:#f2ece1}
 .rm button,.rm select,.rm a,.rm input,.rm summary,.rm-sheet,.rm-mark{pointer-events:auto}
 .rm-mono,.rm-kick{font:500 11px/1.3 var(--mono,'JetBrains Mono',ui-monospace,monospace);letter-spacing:.12em;text-transform:uppercase;color:rgba(242,236,225,.7)}
-.rm-head{position:absolute;top:max(84px,calc(env(safe-area-inset-top) + 76px));left:max(22px,env(safe-area-inset-left));max-width:min(430px,62vw);isolation:isolate;text-shadow:0 1px 2px rgba(7,9,13,.55)}
+.rm-head{position:absolute;top:max(84px,calc(env(safe-area-inset-top) + 76px));left:max(22px,env(safe-area-inset-left));max-width:min(430px,62vw);isolation:isolate;text-shadow:0 1px 3px rgba(7,9,13,.75)}
 /* a soft dark wash under the white titles: legible over a lit wall or the snow, with no edge of a card */
-.rm-head::before{content:"";position:absolute;z-index:-1;top:-90px;bottom:-80px;left:-260px;right:-200px;pointer-events:none;
-  background:radial-gradient(farthest-side at 0% 50%,rgba(7,9,13,.54),rgba(7,9,13,.36) 40%,rgba(7,9,13,.14) 72%,rgba(7,9,13,0))}
+.rm-head::before{content:"";position:absolute;z-index:-1;top:-64px;bottom:-56px;left:-60px;right:-170px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(7,9,13,.74),rgba(7,9,13,.58) 45%,rgba(7,9,13,.24) 78%,rgba(7,9,13,0));
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
 .rm-title{margin:4px 0 6px;font:500 clamp(24px,3.1vw,38px)/1.02 var(--serif,'Cormorant Garamond',Georgia,serif);letter-spacing:.01em}
 .rm-lede{margin:0;max-width:40ch;color:rgba(242,236,225,.86)}
 .rm-person{margin:8px 0 0;font:italic 500 15px/1.3 var(--serif,Georgia,serif);color:rgba(242,236,225,.72)}
