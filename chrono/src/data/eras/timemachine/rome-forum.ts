@@ -51,7 +51,7 @@ const TURN: Record<Face, number> = { '+t': -35, '-t': 145, '+s': 55, '-s': -125 
 const UNIT: Record<Face, [number, number]> = { '+t': [0, 1], '-t': [0, -1], '+s': [1, 0], '-s': [-1, 0] };
 /** a 2.6 part (column, colonnade, arcade, stair, mound, a dressed box) on the plan, its front towards `face` */
 const on = (kind: FabricPart['kind'], s: number, y: number, t: number, size: [number, number, number], material: M, face: Face,
-  more: Partial<FabricPart> = {}): FabricPart => ({ kind, at: xyz(s, y, t), size, turn: TURN[face], material, ...more });
+  more: Partial<FabricPart> = {}): FabricPart => ({ kind, at: xyz(s, y, t), size: size.map(r1) as [number, number, number], turn: TURN[face], material, ...more });
 /** the walker's block: the axis-aligned box around a rectangle of the plan */
 const block = (s: number, t: number, ls: number, lt: number): [number, number, number, number] => {
   const pts = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => P(s + a! * ls / 2, t + b! * lt / 2));
@@ -365,7 +365,7 @@ export const romeForum: RoomScene = {
     { kind: 'stall', at: [spot(40, -9.6, '+t'), spot(75, -9.6, '+t'), spot(110, -9.6, '+t'), spot(145, -9.6, '+t'), spot(60, 9.6, '-t'), spot(100, 9.6, '-t'), spot(140, 9.6, '-t')],
       note: ours('Лотки торговцев у лавок Священной дороги.', 'После пожара 64 года Священная дорога — проспект с лавками ювелиров (Ричмонд и Паттерсон, OCD); лотки перед лавками, их число и вид — допущение.',
         at('richmond2016', 'статья «via Sacra», аннотация', 'S')) },
-    { kind: 'amphora', at: [spot(43, -10.7), spot(44.2, -10.9), spot(78, -10.5), spot(112.5, -10.8), spot(62.5, 10.7), spot(63.6, 10.4), spot(141.5, 10.6), spot(-118, 33.2), spot(-116.8, 33.4)],
+    { kind: 'amphora', at: [spot(43, -10.7), spot(44.2, -10.9), spot(78, -10.5), spot(112.5, -10.8), spot(62.5, 10.7), spot(63.6, 10.4), spot(141.5, 10.6), spot(-118, 30.4), spot(-116.8, 30.6)],
       note: ours('Амфоры у лавок и на ступенях базилики.', 'Торговля у лавок Священной дороги (Ричмонд и Паттерсон, OCD); амфоры, их форма и число — допущение.',
         at('richmond2016', 'статья «via Sacra», аннотация', 'S')) },
     { kind: 'stele', at: [spot(-122, -20), spot(-140, -26), spot(-95, -25), spot(-75, -22), spot(-130, 22), spot(-85, 20)],

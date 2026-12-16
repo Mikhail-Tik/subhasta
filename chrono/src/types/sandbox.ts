@@ -235,6 +235,8 @@ export interface Grove {
   area?: { bounds: [number, number, number, number]; count: number; seed?: number };
   /** height of a grown tree, metres (default by kind) */
   height?: number;
+  /** the ground the trees stand on, metres above the scene's floor (a plain below a citadel hill is negative); default 0 */
+  y?: number;
   note: Sourced;
 }
 
@@ -259,6 +261,8 @@ export interface Road {
   surface: 'paved' | 'cobble' | 'dirt' | 'timber' | 'flagstone';
   kerbs?: boolean;
   ruts?: boolean;
+  /** the level of the road, metres above the scene's floor (a road on the plain below a hill is negative); default 0 */
+  y?: number;
   note: Sourced;
 }
 

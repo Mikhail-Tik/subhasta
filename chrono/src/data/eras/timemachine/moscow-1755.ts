@@ -11,7 +11,12 @@
    университета они не открывались. Ломоносова в Москве не было: 26 апреля он произносил в Петербурге «Слово похвальное Петру
    Великому» (Летопись, с. 247). Ивановская площадь Кремля для 1755 года нами не подтверждена и в сцену не входит.
 
-   Мер здания Главной аптеки мы не нашли: зал, фасад, кровля и ворота — реконструкция, и сцена так её и называет. */
+   Мер здания Главной аптеки мы не нашли: зал, фасад, кровля и ворота — реконструкция, и сцена так её и называет.
+
+   Схема 2.6 (16 декабря 2026, заметка data/research/v67/streets-upgrade.md): верхний этаж одет фасадом (окна, карниз, вальмовая
+   кровля), ворота и стена Китай-города — с зубцами; стена теперь идёт поперёк проездов ворот (прежде она стояла у них на пути);
+   за площадью — каменный и два деревянных дома; деревянный настил проезда, телеги, бочки, лотки, поленницы, берёзы и липы, дым
+   из труб. Апрель — май: саней нет. Всё это — реконструкция с основанием в заметке каждой строки. */
 
 import type { FabricPart, RoomScene, Sourced } from '../../../types/sandbox';
 import type { Provenance } from '../../../types/chronoglobe';
@@ -70,13 +75,10 @@ const fabric: FabricPart[] = [
   ...wall('x', Z0 - T / 2, X0 - T, X1 + T, [[-4.2, 1.3, 'window'], [4.2, 1.3, 'window']]),
   ...wall('z', X0 - T / 2, Z0, Z1, [[-1.5, 1.3, 'window'], [2.0, 1.3, 'window']]),
   ...wall('z', X1 + T / 2, Z0, Z1, [[-1.5, 1.3, 'window'], [2.0, 1.3, 'window']]),
-  /* the ceiling of the hall; the upper storey and the roof (reconstruction) */
+  /* the ceiling of the hall; the upper storey, dressed (2.6): its windows, cornice and hipped roof (reconstruction) */
   { kind: 'box', at: [0, H, 0], size: [X1 - X0, 0.25, Z1 - Z0], material: 'plaster' },
-  { kind: 'box', at: [0, H, 0], size: [X1 - X0 + 2 * T, 4.2, Z1 - Z0 + 2 * T], material: 'plaster' },
-  { kind: 'box', at: [0, H + 4.2, 0], size: [X1 - X0 + 2 * T + 0.3, 0.3, Z1 - Z0 + 2 * T + 0.3], material: 'stone' },
-  { kind: 'gable', at: [0, H + 4.5, 0], size: [X1 - X0 + 2 * T + 0.6, 3.4, Z1 - Z0 + 2 * T + 0.6], material: 'roof' },
-  /* the upper windows on the square side, as flat panes in the plaster */
-  ...[-5.6, -2.8, 0, 2.8, 5.6].map((x) => ({ kind: 'box' as const, at: [x, H + 1.3, Z1 + T + 0.01] as [number, number, number], size: [1.2, 2.0, 0.06] as [number, number, number], material: 'glass' as const, glow: 0.6 })),
+  { kind: 'box', at: [0, H, 0], size: [X1 - X0 + 2 * T, 4.2, Z1 - Z0 + 2 * T], material: 'plaster',
+    dress: { style: 'rus-stone', floors: 1, bays: 5, roof: 'hip', roofMaterial: 'roof', plinth: 0 } },
   /* the long table of the act, under green cloth */
   { kind: 'box', at: [table.x, table.top - 0.05, table.z], size: [table.w, 0.05, table.d], material: 'oak' },
   { kind: 'box', at: [table.x, 0, table.z + 0.02], size: [table.w + 0.06, table.top - 0.05, table.d + 0.06], material: 'cloth' },
@@ -88,13 +90,19 @@ const fabric: FabricPart[] = [
   /* the apothecary's cupboard left by the west wall */
   { kind: 'box', at: [cabinet.x, 0, cabinet.z], size: [cabinet.w, cabinet.top, cabinet.d], material: 'oak' },
   { kind: 'box', at: [cabinet.x - 0.2, cabinet.top, cabinet.z], size: [0.45, 1.5, cabinet.d], material: 'oak' },
-  /* the Resurrection Gate of Kitay-gorod: two passages between three piers, two tent towers (reconstruction) */
+  /* the Resurrection Gate of Kitay-gorod: two passages between three piers, the gate's body with merlons, two tent towers
+     (reconstruction). The passages run along x. */
   ...[-1, 0, 1].map((k) => ({ kind: 'box' as const, at: [gate.x, 0, gate.z + k * 4.6] as [number, number, number], size: [gate.w, 6.5, 2.4] as [number, number, number], material: 'brick' as const })),
-  { kind: 'box', at: [gate.x, 6.5, gate.z], size: [gate.w, 3.2, gate.d], material: 'brick' },
-  ...[-1, 1].map((k) => ({ kind: 'box' as const, at: [gate.x, 9.7, gate.z + k * 4.2] as [number, number, number], size: [3.2, 5.0, 3.2] as [number, number, number], material: 'brick' as const })),
+  { kind: 'box', at: [gate.x, 6.5, gate.z], size: [gate.w, 3.2, gate.d], material: 'brick', dress: { style: 'rus-stone', floors: 0, roof: 'none', crenels: true } },
+  ...[-1, 1].map((k): FabricPart => ({ kind: 'box', at: [gate.x, 9.7, gate.z + k * 4.2], size: [3.2, 5.0, 3.2], material: 'brick', dress: { style: 'rus-stone', floors: 1, bays: 1, roof: 'none' } })),
   ...[-1, 1].map((k) => ({ kind: 'pyramid' as const, at: [gate.x, 14.7, gate.z + k * 4.2] as [number, number, number], size: [3.4, 6.5, 3.4] as [number, number, number], material: 'roof' as const })),
-  /* the wall of Kitay-gorod running from the gate, low and long */
-  { kind: 'box', at: [gate.x + 22, 0, gate.z], size: [36, 7.0, 4.5], material: 'brick' },
+  /* the wall of Kitay-gorod running from the gate both ways, across the passages (2.6: merlons along its top) */
+  { kind: 'box', at: [gate.x, 0, gate.z + gate.d / 2 + 20], size: [4.5, 7.0, 40], material: 'brick', dress: { style: 'rus-stone', floors: 0, roof: 'none', crenels: true } },
+  { kind: 'box', at: [gate.x, 0, gate.z - gate.d / 2 - 15], size: [4.5, 7.0, 30], material: 'brick', dress: { style: 'rus-stone', floors: 0, roof: 'none', crenels: true } },
+  /* houses beyond the square: a stone house and a wooden one (reconstruction) */
+  { kind: 'box', at: [-12, 0, 50], size: [20, 9, 11], material: 'plaster', tint: 0xe8d9b0, dress: { style: 'rus-stone', floors: 2, bays: 6, roof: 'hip', roofMaterial: 'roof' } },
+  { kind: 'box', at: [12, 0, 51], size: [13, 6.5, 9], material: 'log', dress: { style: 'rus-wood', floors: 1, bays: 4, roof: 'gable', roofMaterial: 'shingle' } },
+  { kind: 'box', at: [-34, 0, 30], size: [9, 6, 14], material: 'log', dress: { style: 'rus-wood', floors: 1, bays: 3, roof: 'gable', roofMaterial: 'shingle' } },
 ];
 
 export const moscow1755: RoomScene = {
@@ -117,7 +125,8 @@ export const moscow1755: RoomScene = {
         ...benches.flatMap((z) => [-1, 1].map((side) => [side * 3.6 - 2.1, side * 3.6 + 2.1, z - 0.2, z + 0.2] as [number, number, number, number]))],
       eye: [6.2, 1.7, 4.2], aim: [-1.0, 1.3, -3.9], fov: 60, doors: [{ to: 'square', at: [0, Z1 - 0.4], label: 'На площадь' }] },
     { id: 'square', name: 'У Воскресенских ворот', kind: 'street', bounds: [-30, 44, Z1 + T + 0.6, 40], ceiling: 120,
-      blocks: [[gate.x - gate.w / 2, gate.x + gate.w / 2, gate.z - gate.d / 2 - 0.2, gate.z + gate.d / 2 + 0.2], [gate.x + 4, gate.x + 40, gate.z - 2.3, gate.z + 2.3]],
+      blocks: [[gate.x - gate.w / 2, gate.x + gate.w / 2, gate.z - gate.d / 2 - 0.2, gate.z + gate.d / 2 + 0.2], [gate.x - 2.3, gate.x + 2.3, gate.z + gate.d / 2, 60],
+        [gate.x - 2.3, gate.x + 2.3, -30, gate.z - gate.d / 2], [-38.5, -29.5, 23, 37]],
       eye: [8, 1.7, 26], aim: [0, 4.5, 0], fov: 56, doors: [{ to: 'hall', at: [0, Z1 + T + 0.6], label: 'В здание' }] },
   ],
   fabric: {
@@ -129,8 +138,10 @@ export const moscow1755: RoomScene = {
       'Здание — двухэтажный каменный дом, зал 16 × 10 м высотой 5 м: размеры и число окон — допущение.',
       'Стол акта под сукном, стулья и скамьи для студентов и гимназистов — по смыслу торжественного акта, не по описанию.',
       'Аптечный шкаф у западной стены, ступка и склянки — память о Главной аптеке: аптечной утвари 1755 года в источниках нет.',
-      'Воскресенские ворота (два проезда, две шатровые башни) и стена Китай-города — по общему облику, без обмеров; их положение относительно аптеки приблизительно.',
-      'Земля вместо мостовой и пасмурный весенний свет — допущение: погода 26 апреля 1755 года по записи нами не найдена.',
+      'Воскресенские ворота (два проезда, две шатровые башни) и стена Китай-города, идущая от ворот в обе стороны поперёк проездов, с зубцами по верху, — по общему облику, без обмеров; их положение относительно аптеки приблизительно.',
+      'Наружный вид здания — каменный дом московской традиции: наличники, карниз, вальмовая кровля — допущение: изображений Главной аптеки 1755 года мы не нашли.',
+      'Земля площади, деревянный настил проезда через ворота и пасмурный весенний свет — допущение: чем была вымощена площадь в 1755 году, мы не нашли (общая история московского благоустройства — Е. В. и А. Беляевы, 2021, без подробностей по месту); погода 26 апреля 1755 года по записи не найдена.',
+      'Дома за площадью (каменный и два деревянных), телеги, бочки, лотки, липы и берёзы — допущение: плана площади 1755 года мы не читали. Поленницы — по регламенту гимназий: дрова велено получать с подмосковной деревни (ПСС, т. 9, с. 447).',
       'Час (11:00) выбран для света: час акта в прочитанных источниках не назван.',
     ],
   },
@@ -277,6 +288,33 @@ export const moscow1755: RoomScene = {
         at('pss9', 'т. 9, с. 447'), at('metleprince', '22.64.1(59)', 'S')) },
   ],
   view: 'city',
+  /* 2.6: the road through the gate, the trees, the things about the square, the smoke of the chimneys */
+  roads: [
+    { line: [[-30, gate.z], [gate.x + 40, gate.z]], width: 9, surface: 'timber',
+      note: ours('Проезд через Воскресенские ворота, мощённый брёвнами.', 'Деревянный настил — допущение по общей истории московского благоустройства XIV—XIX веков (Е. В. Беляева, А. Беляев, 2021); чем был вымощен этот проезд в 1755 году, мы не нашли.',
+        at('belyaev2021b', '№ 4, с. 99—109, аннотация', 'S')) },
+    { line: [[0, Z1 + T + 0.6], [0, gate.z]], width: 3, surface: 'timber',
+      note: ours('Мостки от дверей к проезду.', 'То же основание, что у проезда через ворота.', at('belyaev2021b', 'аннотация', 'S')) },
+  ],
+  groves: [
+    { tree: 'birch', at: [[-26, 18], [-22, 26], [38, 34]],
+      note: ours('Берёзы у площади.', 'Деревья у Воскресенских ворот в 1755 году нами не найдены ни на плане, ни в описании; берёза — допущение.') },
+    { tree: 'lime', at: [[-20, 43], [-4, 43.5], [6, 44]],
+      note: ours('Липы перед домами за площадью.', 'Как у берёз: вид и места деревьев — допущение.') },
+  ],
+  clutter: [
+    { kind: 'cart', at: [[-14, 11, 80], [18, 27, 200]],
+      note: ours('Телеги на площади.', 'Припасы, дрова и работников университету и гимназиям регламент велит получать с подмосковной деревни (ПСС, т. 9, с. 447); телеги, их вид и места — допущение.',
+        at('pss9', 'т. 9, с. 447')) },
+    { kind: 'barrel', at: [[-20, 8.5], [-19.2, 8.9], [-20.4, 9.6], [24, 24]],
+      note: ours('Бочки у стены и у ворот.', 'Бочки — допущение: убранство площади в день акта источниками не описано.') },
+    { kind: 'stall', at: [[-24, 36, 180], [-14, 37, 180], [-4, 37.5, 180]],
+      note: ours('Торговые лотки у ворот.', 'Торговля у Воскресенских ворот в 1755 году нами не подтверждена; лотки — допущение.') },
+    { kind: 'woodpile', at: [[-26, 8, 90], [10, 8.2, 0]],
+      note: ours('Поленницы у здания.', 'Дрова для университета и гимназий велено получать с подмосковной деревни (ПСС, т. 9, с. 447); поленницы и их места — допущение.',
+        at('pss9', 'т. 9, с. 447')) },
+  ],
+  smoke: [[-4, H + 7.5, 0], [4, H + 7.5, 0], [-12, 13, 50], [12, 9.5, 51], [-34, 9, 30]],
   sources: [
     { id: 'pss9', sourceType: 'archival_doc', host: 'academic_edition', authorOrInstitution: 'М. В. Ломоносов; примечания Н. М. Раскина и др.',
       title: 'Полное собрание сочинений. Т. 9: Служебные документы, 1742—1765. М.; Л.: Изд-во АН СССР', year: 1955,
@@ -290,6 +328,9 @@ export const moscow1755: RoomScene = {
     { id: 'kes', sourceType: 'academic_monograph', host: 'academic_edition', authorOrInstitution: 'Сост. Э. П. Карпеев',
       title: 'Ломоносов: Краткий энциклопедический словарь. СПб.: Наука. Статья «Московский университет»', year: 1999,
       url: 'https://feb-web.ru/feb/lomonos/kes-abc/kes/kes-1111.htm' },
+    { id: 'belyaev2021b', sourceType: 'academic_monograph', authorOrInstitution: 'Е. В. Беляева, А. Беляев',
+      title: 'Об истории городского благоустройства и инженерных сетей Москвы. Часть 2. Благоустройство и инженерные сети XVIII — начала XX веков // Academia. Архитектура и строительство. 2021. № 4. С. 99—109', year: 2021,
+      note: 'DOI 10.22337/2077-9038-2021-4-99-109; прочитана аннотация (OpenAlex), выходные данные — Crossref. Часть 1 (XIV—XVII вв.) — DOI 10.22337/2077-9038-2021-3-115-124, № 3, с. 115—124.' },
     { id: 'metsuit1760', sourceType: 'museum_catalog', host: 'museum', authorOrInstitution: 'The Metropolitan Museum of Art, Costume Institute',
       title: 'Suit, ca. 1760. British. Wool, gilt metal. Acc. no. 1996.117a–c', url: 'https://www.metmuseum.org/art/collection/search/79048' },
     { id: 'metcoat1750', sourceType: 'museum_catalog', host: 'museum', authorOrInstitution: 'The Metropolitan Museum of Art, Costume Institute',
@@ -307,6 +348,7 @@ export const moscow1755: RoomScene = {
     'Указ 12 января 1755 года показан свёрнутым листом условно: подлинника и его публикации (ПСЗ) мы не читали.',
     'Платье студентов, гимназистов и сторожей 1755 года по документу не сверено: фигуры одеты по европейским и русским предметам Метрополитен-музея.',
     'Погода 26 апреля 1755 года в Москве не найдена.',
+    'Неглинной у стен Кремля и моста через неё у Воскресенских ворот в сцене нет: источника о них для 1755 года мы не прочитали.',
     'Ломоносова в сцене нет: в день открытия он был в Петербурге.',
   ],
 };
