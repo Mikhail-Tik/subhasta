@@ -5,8 +5,8 @@
 .eu-city .cg-switch .cg-switch-toggle { display: flex!important; font-size: 13px; padding: 0 15px; gap: 18px; }
 .eu-city .cg-switch-toggle:after { content: ''; width: 6px; height: 6px; border: solid var(--gold); border-width: 0 1px 1px 0; transform: translateY(-2px) rotate(45deg); }
 .eu-city .cg-switch:not(.expanded) .cg-switch-links, .eu-city .cg-switch-more { display: none; }
-.eu-city .cg-switch.expanded .cg-switch-links { display: grid; grid-template-columns: repeat(3,1fr); margin-top: 6px; max-height: calc(100dvh - 140px); overflow: auto; }
-.eu-city .cg-switch.expanded .cg-switch-others { display: contents!important; }
+.eu-city .cg-switch.expanded .cg-switch-links { display: none; }
+.eu-city .cg-switch.expanded .cg-switch-others { left: 0; right: auto; transform: none; width: min(780px, calc(100vw - 2 * var(--margin))); }
 .eu-city .cg-switch.expanded .cg-switch-toggle { margin: 0; }
 .eu-city .cg-switch button { font-size: 12px; }
 .eu-modes, .eu-city .cg-switch button.cg-switch-toggle, .eu-card, .eu-immersive .eu-bar {

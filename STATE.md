@@ -18,6 +18,26 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **Time machine, step 3 (16 Dec 2026): schema 2.6 approved; architecture, water, trees, streets; seven new 1:1 scenes; bundles.**
+  The owner approved schema 2.6 (CLAUDE.md, «Решения автора проекта (16 декабря 2026 г.)»), additive over 2.5; every scene, Vienna
+  1759 included, names `'2.6'`.
+  - **Engine.** `room/architecture.ts`: a box with `dress` becomes a building (plinth, cornice, window surrounds, roof with ridge,
+    merlons, porch; nine styles), columns by order, colonnades, arcades, stairs, mounds, palisades — merged into the per-material
+    meshes (no draw a building). `room/nature.ts`, `streets.ts`: water with ripple, sky fresnel and shore foam; groves (instanced, wind
+    sway, seasons); 26 kinds of street things one draw a class; roads with kerbs and ruts; chimney smoke. Golden hour, haze by the
+    scene's extent; depth of field behind the thing in hand (H). `room/layers.ts`: coplanar overlapping tops (parquet on flagstones,
+    sills on walls) laid 4 mm apart, so floors no longer flicker (Mendeleev's parquet now shows); the near plane follows the height in
+    flight. Per-scene prop shapes in `room/shapes/`.
+  - **Scenes:** Крещение Руси (Киев, 988, ПВЛ under 6496), Новгород 1270 (Торг и Ярославово дворище, грамоты 349/351/377), Петербург
+    Достоевского (июль 1866), Пушкин в Михайловском (7 (19) ноября 1825, «Борис Годунов»), Ясная Поляна (23 сентября (5 октября)
+    1873), Кронштадтский рейд 1803 («Надежда» и «Нева»; 1819 had no primary source within reach); Рим, Эребуни, Москва 1755 upgraded.
+  - **Chronicle quotes:** the ИРЛИ web edition of БЛДР gives no printed pages and FEB has no ПВЛ, so the chronicle is paraphrased with
+    its annal year, not quoted (Kyiv, Novgorod).
+  - **Navigation:** `GROUND_BUNDLES` (data/eras/index.ts) — six historical bundles in the switcher's panel; in a 1:1 scene one pill
+    and the city's years, no second strip of cities. A soft edge vignette under the scene's white titles.
+  - **Preview:** 175/200 files (fonts' licences in one file; each field's plan, streams and life in one `<stem>-data.json`).
+  - **Open for the owner:** trusted hosts proposed by the scene work — pushkinland.ru, museumpushkin.ru, ypmuseum.ru, tretyakov.ru,
+    md.spb.ru (not added); «Двадцать копеек» 1876 not found in reachable sources; Kyakhta/Przhevalsky only as a «В это же время» line.
 - **Time machine: Vienna from the Upper Belvedere, 19 (8) August 1759 (16 Dec 2026), on the schema 2.5 engine.** First in the top
   switcher («Вена 1759»), a gold pin on the globe. Built in a parallel session and ported here onto the published engine (people,
   PBR surfaces in workers, flight, the hand): the parametric Baroque kit `chrono/src/field3d/room/baroque.ts` (`Fabric.features`:

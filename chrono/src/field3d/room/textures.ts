@@ -17,14 +17,14 @@ export interface Surface { kind: Material; size: number; albedo: Uint8Array; nor
 /** Metres one tile covers on a wall or a floor (UVs are projected in world metres: fabric.ts). */
 export const TILE: Partial<Record<Material, number>> = {
   plaster: 2.4, brick: 1, stone: 2, tuff: 1.8, mudbrick: 1.8, marble: 2.4, travertine: 2.4, wallpaper: 0.53, parquet: 0.84,
-  oak: 1.2, timber: 1.5, board: 2, fresco: 3, cobble: 1.2, earth: 3, grass: 3, snow: 4, roof: 1.8, tile: 1.2,
+  oak: 1.2, timber: 1.5, board: 2, fresco: 3, cobble: 1.2, earth: 3, grass: 5, snow: 4, roof: 1.8, tile: 1.2,
   copper: 1, bronze: 1, iron: 1, gilt: 1, paper: 0.6, cloth: 0.5, foliage: 1.2, gravel: 1.6,
   log: 1.56, shingle: 1.4, thatch: 2, limestone: 2.4, sand: 3,
 };
 /** How deep the relief reads (normal map scale). */
 export const RELIEF: Partial<Record<Material, number>> = {
   plaster: 0.7, brick: 1.1, stone: 0.9, tuff: 1.2, mudbrick: 1, marble: 0.35, travertine: 0.8, wallpaper: 0.45, parquet: 0.5,
-  oak: 1, timber: 0.8, board: 0.6, fresco: 0.5, cobble: 1.3, earth: 0.9, grass: 0.7, snow: 0.5, roof: 0.6, tile: 1.1,
+  oak: 1, timber: 0.8, board: 0.6, fresco: 0.5, cobble: 1.3, earth: 0.9, grass: 0.4, snow: 0.5, roof: 0.6, tile: 1.1,
   copper: 0.5, bronze: 0.6, iron: 0.6, gilt: 0.4, paper: 0.2, cloth: 0.6, foliage: 1.4, gravel: 1.2,
   log: 1.2, shingle: 1, thatch: 1.1, limestone: 0.7, sand: 0.6,
 };
@@ -280,7 +280,8 @@ const PAINTERS: Partial<Record<Material, Painter>> = {
   grass(u, v, o) {
     const n = fbm(u, v, 5, 5, 151), blade = fbm(u, v, 120, 2, 152), dry = smooth(0.5, 0.75, fbm(u, v, 3, 3, 153));
     const col = lerp3(lerp3([62, 84, 40], [92, 110, 52], n), [148, 132, 82], dry);
-    set(o, 0.4 + 0.2 * n + 0.3 * blade, col, 0.75 + 0.4 * blade, 0.95);
+    /* the blades kept low in contrast: from flight F a strong fine pattern beats against the tile's repeat (moiré) */
+    set(o, 0.4 + 0.25 * n + 0.14 * blade, col, 0.88 + 0.18 * blade, 0.95);
   },
   snow(u, v, o) {
     const n = fbm(u, v, 4, 5, 161), drift = fbm(u, v, 18, 3, 162), sparkle = hash(Math.floor(u * 512), Math.floor(v * 512), 163) > 0.995 ? 1 : 0;

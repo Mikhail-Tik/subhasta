@@ -81,7 +81,12 @@ for (const id of ids) {
   await page.keyboard.press('Escape'); await frames(20);
   await page.keyboard.press('Escape'); await frames(30);
   /* outdoors: a flight over the scene */
-  const yard = await page.evaluate(() => [...document.querySelectorAll('.rm-doors button')].find((b, i) => i > 0)?.dataset.space ?? '');
+  /* the space to fly from: YARD_<ID> names it; else one called a yard, a street or a bank; else the second */
+  const named = process.env[`YARD_${id.replace(/-/g, '_').toUpperCase()}`];
+  const yard = named ?? await page.evaluate(() => {
+    const doors = [...document.querySelectorAll('.rm-doors button')];
+    return (doors.find((b) => /yard|street|bank|court|pier|mole|square/.test(b.dataset.space ?? '')) ?? doors.find((b, i) => i > 0))?.dataset.space ?? '';
+  });
   const stay = process.env[`STAY_${id.replace(/-/g, '_').toUpperCase()}`];
   if (yard && !stay) { await page.evaluate((y) => document.querySelector(`.rm-doors button[data-space="${y}"]`)?.click(), yard); await frames(60); await page.waitForTimeout(1500); await frames(30); }
   await page.focus('.rm-host canvas');
