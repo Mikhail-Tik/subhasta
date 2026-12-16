@@ -1,8 +1,8 @@
 /* types/sandbox.ts — a scene at 1:1 as a sandbox: the time machine's stops beyond the 1812 cartridge.
 
-   Schema 2.6 (16 Dec 2026, built at the author's request for architecture, water, trees and streets; additive over 2.5 — every new
-   field is optional, a 2.5 scene reads as before once it names 2.6). Schema 2.5 — approved by the project's author on 16 Dec 2026 as
-   the standing standard of the time machine's 1:1 scenes: a module
+   Schema 2.6 — approved by the project's author on 16 Dec 2026 (the second decision of the day) as the standing standard of the time machine's 1:1 scenes: the
+   architecture's dressing and orders, water, groves, the streets' things, roads and smoke, the baroque garden's materials; additive
+   over 2.5 (approved earlier that day) — every new field is optional, a 2.5 scene reads as before once it names 2.6. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
    src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
@@ -13,7 +13,7 @@
 
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
-/** The schema of the time machine's scenes, approved 16 Dec 2026. A scene file names it; a scene of another version is refused. */
+/** The schema of the time machine's scenes: 2.6, approved 16 Dec 2026. A scene file names it; a scene of another version is refused. */
 export const ROOM_SCHEMA_VERSION = '2.6' as const;
 
 /** The four lenses of the scene's own bar. */
