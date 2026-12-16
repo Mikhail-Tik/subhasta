@@ -1,3 +1,4 @@
+import { readFieldData } from './fielddata';
 import { dressFigures } from './shared/finish';
 import { P as clothing } from './geometry';
 import { VisibleFaces } from './visibleFaces';
@@ -177,6 +178,8 @@ export class FieldView {
   private readonly minuteAt = (t: number) => this.film ? this.film.cut.minuteAt(t) : t / 60;
   private wind: [number, number] = [0, 0];
   private dead = false;
+  /** the streets' life read with the ground's companions (fielddata.ts), used when the town is up */
+  private lifeRaw: unknown = null;
   private last = performance.now();
   private minutes: number;
   private units: UnitAt[] = [];
@@ -298,11 +301,12 @@ export class FieldView {
     const farFile = f.ground.replace(/-ground\.(json|png)$/, '-far.$1');
     const body = (r: Response, file: string): Promise<unknown> => (file.endsWith('.png') ? r.arrayBuffer() : r.json());
     const farRaw = farFile !== f.ground ? fetch(base + farFile, options).then((r) => (r.ok ? body(r, farFile) : null)).catch(() => null) : Promise.resolve(null);
-    const [raw, s, planRaw] = await Promise.all([
+    const [raw, companions] = await Promise.all([
       fetch(base + f.ground, options).then((r) => { if (!r.ok) throw new Error(f.ground); return body(r, f.ground); }),
-      fetch(base + f.streams, options).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-      planFile !== f.ground ? fetch(base + planFile, options).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null),
+      readFieldData(base, f.ground, f, this.lifetime.signal),
     ]);
+    const s = companions.streams, planRaw = planFile !== f.ground ? companions.plan : null;
+    this.lifeRaw = companions.life;
     if (this.dead) return;
     const [{ heights, marks }, far] = await Promise.all([groundBytes(raw), farRaw.then(readFar)]);
     if (this.dead) return;
@@ -502,7 +506,7 @@ export class FieldView {
         this.owned.push(city);
         /* the streets' life: a file beside the page when the ground's manifest names one, read when the town is up (none — the
            streets stay as they are, and nothing is asked for) */
-        if (f.life) void fetch(this.o.textures + f.life, options).then((r) => (r.ok ? r.json() : null)).then((raw: unknown) => {
+        if (f.life) void Promise.resolve(this.lifeRaw).then((raw: unknown) => {
           if (!raw || this.dead || !this.plan?.city) return;
           const life = new Life(g, this.plan.city, raw as LifeFile, lightShared, this.o.battle.date.start, city.chimneys, (x, z) => city.solidAt(x, z), city.manors);
           this.life = life; this.scene.add(life.group); this.owned.push(life);

@@ -39,12 +39,14 @@ mkdirSync(join(root, 'licenses'), { recursive: true });
 for (const [name, from] of LICENCES) copyFileSync(join(modules, from), join(root, 'licenses', name));
 /* the parts of the page, the fonts with their licences (`assets/`), the cartridges (`era/`) and the world's own layers
    (`world/`: the rivers), beside a page */
+/* the three fonts' licences in one file beside them (the preview holds at most 200 files): each font's own text, in turn */
 const OFL = LICENCES.filter(([name]) => name.endsWith('-OFL.txt')).map(([name]) => name);
+writeFileSync(join(root, 'licenses', 'fonts-OFL.txt'), OFL.map((name) => `==== ${name.replace(/-OFL\.txt$/, '')} ====\n\n${readFileSync(join(root, 'licenses', name), 'utf8').trim()}\n`).join('\n'));
 const besides = (dir) => {
   rmSync(join(dir, 'assets'), { recursive: true, force: true });
   mkdirSync(join(dir, 'assets'), { recursive: true });
   for (const f of assets) copyFileSync(join(dist, 'assets', f), join(dir, 'assets', f));
-  for (const name of OFL) copyFileSync(join(root, 'licenses', name), join(dir, 'assets', name));
+  copyFileSync(join(root, 'licenses', 'fonts-OFL.txt'), join(dir, 'assets', 'fonts-OFL.txt'));
   for (const sub of ['era', 'world']) {
     rmSync(join(dir, sub), { recursive: true, force: true });
     cpSync(join(dist, sub), join(dir, sub), { recursive: true });
@@ -82,8 +84,18 @@ const moraviaPlan = join(relief,'field','austerlitz-plan1812.json');
 if (!existsSync(moraviaPlan)) writeFileSync(moraviaPlan, 'null');
 /* «Находки» (tools/gen_finds_1812.py): read by the page when the film is up (src/data/eras/page.ts, FINDS) */
 writeFileSync(join(relief, 'field', '1812-finds.json'), JSON.stringify(JSON.parse(readFileSync(join(eras, '1812', 'finds.generated.json'), 'utf8'))));
+/* a ground's plan of the time, its watercourses and its streets' life in one file, `<ground>-data.json` (field3d/fielddata.ts reads
+   it, and the separate files where it is missing): three files a town become one (the preview holds at most 200 files) */
+const MERGED = /^(.+)-(plan1812|streams|life)\.json$/;
+const grounds = {};
+for (const f of existsSync(join(relief, 'field')) ? readdirSync(join(relief, 'field')) : []) {
+  const m = MERGED.exec(f);
+  if (!m) continue;
+  (grounds[m[1]] ??= {})[m[2] === 'plan1812' ? 'plan' : m[2]] = JSON.parse(readFileSync(join(relief, 'field', f), 'utf8'));
+}
+for (const [stem, data] of Object.entries(grounds)) writeFileSync(join(relief, 'field', `${stem}-data.json`), JSON.stringify(data));
 /* the measured battlefields (tools/terrain_*.py): read only when a field is opened at 1:1 */
-const field = existsSync(join(relief, 'field')) ? readdirSync(join(relief, 'field')).sort().map((f) => `field/${f}`) : [];
+const field = existsSync(join(relief, 'field')) ? readdirSync(join(relief, 'field')).filter((f) => !MERGED.test(f)).sort().map((f) => `field/${f}`) : [];
 /* archive sheets beside the reconstructions (tools/gen_lessons_*.py): each with its item card and terms in the cartridge */
 const archive = existsSync(join(relief, 'archive')) ? readdirSync(join(relief, 'archive')).sort().map((f) => `archive/${f}`) : [];
 if (archive.length) mkdirSync(join(out, 'tex', 'archive'), { recursive: true });

@@ -14,6 +14,7 @@ import { fromHash, interior, pilotHash, type Place, type View } from './views';
 import { pilotCamera } from './camera';
 import { guide } from './guide';
 import './pilot.css';
+import { readFieldData } from '../fielddata';
 
 function quarter(place: Place, plan: unknown) {
   const root = new THREE.Group();
@@ -54,10 +55,9 @@ function quarter(place: Place, plan: unknown) {
 }
 
 export async function loadParisPlan() {
-  const file = (window.__CHRONO_TEX ?? 'tex/') + 'field/paris-plan1812.json';
-  const response = await fetch(file);
-  if (!response.ok) throw new Error(file);
-  return response.json() as Promise<unknown>;
+  const { plan } = await readFieldData(window.__CHRONO_TEX ?? 'tex/', 'field/paris-ground.png', {});
+  if (!plan) throw new Error('field/paris-data.json');
+  return plan;
 }
 
 export function mountParis(parent: HTMLElement, renderer: THREE.WebGLRenderer, plan: unknown, onFrame: (calls: number) => void) {

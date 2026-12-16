@@ -74,7 +74,7 @@ export class About {
       'Cormorant Garamond, Manrope и JetBrains Mono — SIL Open Font License 1.1; файлы шрифтов и тексты лицензии лежат рядом со страницей. three.js — лицензия MIT, её текст — в начале скрипта страницы. Во время показа страница не обращается в сеть.',
     ]);
     const row = el('p', 'cg-about-links');
-    for (const [name, file] of [['Cormorant Garamond', 'cormorant-garamond'], ['Manrope', 'manrope'], ['JetBrains Mono', 'jetbrains-mono']] as const) row.append(this.link(`${name} — OFL`, `assets/${file}-OFL.txt`));
+    row.append(this.link('Cormorant Garamond, Manrope, JetBrains Mono — OFL', 'assets/fonts-OFL.txt'));
     fonts.append(row);
   }
 

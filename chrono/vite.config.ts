@@ -103,7 +103,10 @@ export default defineConfig({
         codeSplitting: { groups: [{ name: 'index', tags: ['$initial'] },
           /* the time machine's 1:1 scenes: the engine (field3d/room) and every scene's data in one part, read when a scene opens;
              a new scene adds bytes, not a file (the preview artifact holds at most 200 files) */
-          { name: 'timemachine', test: /src[\\/](field3d[\\/]room|data[\\/]eras[\\/]timemachine[\\/](?!index))/ }] },
+          { name: 'timemachine', test: /src[\\/](field3d[\\/]room|data[\\/]eras[\\/]timemachine[\\/](?!index))/ },
+          /* the small parts read after the first frame (contents, finds, links, pauses, tactics, the scene card, the line of sight, the
+             field on the globe, «same day»): one part and one stylesheet instead of fourteen files and four (the preview's file limit) */
+          { name: 'parts', test: /src[\\/](ui[\\/](contents|finds|links|pause|tactics|scene)\.ts|ui[\\/]styles[\\/](finds|links|tactics|scene)\.css|core[\\/](finds|links|pauses|fieldpauses|battle|tactics)\.ts|globe[\\/](field|findmarks|tactics)\.ts|field3d[\\/]sight\.ts|data[\\/]eras[\\/]europe[\\/]sameday\.ts)$/ }] },
       },
     },
   },

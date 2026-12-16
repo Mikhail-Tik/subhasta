@@ -28,7 +28,8 @@ const here = dirname(fileURLToPath(import.meta.url));
 const docs = join(here, '..', '..', 'docs');
 const pageFile = join(docs, 'chrono', 'index.html');
 /* the first screen ≤ 1500 KB replaces the one page ≤ 2500 KB of before (CLAUDE.md, section 10: budgets only tighten) */
-const BUDGET = { calls: 115, firstKb: 1500, firstWithReliefKb: 1800, partKb: 1000, previewFiles: 200, titlesShare: 0.15 };
+/* the preview holds at most 200 files; 185 keeps fifteen in hand for new grounds (the scenes of the time machine add bytes, not files) */
+const BUDGET = { calls: 115, firstKb: 1500, firstWithReliefKb: 1800, partKb: 1000, previewFiles: 185, titlesShare: 0.15 };
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.mp4': 'audio/mp4', '.txt': 'text/plain; charset=utf-8' };
 
 function serve(root) {
