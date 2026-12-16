@@ -39,6 +39,23 @@ export interface GroundRoute {
   /** a 1:1 scene of the time machine: where it stands on the globe (latitude, longitude) */
   at?: [number, number];
 }
+/** The time machine's historical bundles: the stops of the switcher grouped by theme, in the order of the school course. A route id
+ *  that the era does not have is skipped; a route in no bundle stands under «Другие места». */
+export interface GroundBundle { id: string; title: string; routes: string[] }
+export const GROUND_BUNDLES: Record<string, GroundBundle[]> = {
+  'war-1812': [
+    { id: 'war-1812', title: 'Отечественная война 1812 года',
+      routes: ['austerlitz', 'smolensk', 'borodino', 'moscow', 'petersburg', 'paris-1812', 'paris'] },
+    { id: 'old-rus', title: 'Крещение Руси и Древняя Русь', routes: ['kyiv-988', 'novgorod-1270'] },
+    { id: 'antiquity', title: 'Античный мир', routes: ['erebuni-782bc', 'rome-forum'] },
+    { id: 'science', title: 'Рождение русской науки',
+      routes: ['lomonosov-lab-1752', 'moscow-university-1755', 'vienna-belvedere-1759', 'mendeleev-1869'] },
+    { id: 'literature', title: 'Золотой век русской литературы',
+      routes: ['pushkin-mikhailovskoe-1825', 'dostoevsky-1866', 'yasnaya-polyana-1873'] },
+    { id: 'revolutions', title: 'Век революций и экспедиций',
+      routes: ['bastille-1789', 'bastille', 'kronstadt-1819', 'senate-1825', 'marx-london', 'petrograd-1917'] },
+  ],
+};
 export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
   'war-1812': [
     { id: 'vienna-belvedere-1759', title: 'Вена', year: 1759, engine: 'room', place: 'Вена', at: [48.1915, 16.3809] },
@@ -77,6 +94,7 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
     { id: 'novgorod-1270', title: 'Новгород', year: 1270, engine: 'room', secondary: true, place: 'Великий Новгород', at: [58.51841, 31.284312] },
     { id: 'kyiv-988', title: 'Крещение Руси', year: 988, engine: 'room', secondary: true, place: 'Киев', at: [50.4592, 30.5253] },
     { id: 'pushkin-mikhailovskoe-1825', title: 'Пушкин в Михайловском', year: 1825, engine: 'room', secondary: true, place: 'Михайловское', at: [57.0603, 28.9207] },
+    { id: 'yasnaya-polyana-1873', title: 'Ясная Поляна', year: 1873, engine: 'room', secondary: true, place: 'Ясная Поляна', at: [54.072993, 37.530206] },
     { id: 'bastille', title: 'Бастилия · план', year: 1789, engine: 'field', secondary: true,
       eye: { x: 3014, z: 785, bearing: 62, tilt: 10 } },
     { id: 'paris', title: 'Париж', year: 1814, engine: 'field', secondary: true, place: 'Париж',

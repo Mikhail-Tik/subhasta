@@ -966,7 +966,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   const routeAt = (hash: string) => routes.find(r =>
     [r.id, ...(r.aliases ?? [])].some(id => hash.split('~')[0] === '#ground-' + id));
   let pending = '', started = 0, peak = 0, generation = 0;
-  const picker = groundSwitcher(host, routes, route => {
+  const picker = groundSwitcher(host, routes, ERAS.bundles?.[era] ?? [], route => {
     if (!route) { showGlobe(); return; }
     void switchTo(route, undefined, comparing && route.year === 1812 ? 'day' : undefined);
   });

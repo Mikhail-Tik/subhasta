@@ -51,7 +51,7 @@ function eras(): Plugin {
       const put = (name: string, data: unknown): string => named(`era/${id}/${name}`, JSON.stringify(data));
       eras[id] = { core: put('core', core), shelves: Object.fromEntries(Object.entries(parts).map(([n, s]) => [n, put(n, s)])) };
     }
-    return { files, manifest: JSON.stringify({ default: list.DEFAULT_CARTRIDGE, routes: list.GROUND_ROUTES, eras, world }) };
+    return { files, manifest: JSON.stringify({ default: list.DEFAULT_CARTRIDGE, routes: list.GROUND_ROUTES, bundles: list.GROUND_BUNDLES, eras, world }) };
   };
   const ready = (): Promise<Cut> => (cut ??= make());
   return {

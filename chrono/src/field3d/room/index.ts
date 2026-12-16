@@ -124,6 +124,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
   const shade = fabric.shadowBox, reach = shade ? Math.min(200, Math.max(40, Math.hypot(shade.max.x - shade.min.x, shade.max.z - shade.min.z) / 2 + 4)) : 40;
   const shadeCentre = shade ? shade.getCenter(new THREE.Vector3()) : new THREE.Vector3();
   const airScale = THREE.MathUtils.clamp(reach / 80, 1, 2.2);
+  let groundNear = 0.05;
   const shafts = buildShafts();
   scene.add(shafts.mesh, shafts.dust);
   const panes = panesOf(data.fabric.parts);
@@ -287,8 +288,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     /* the haze of distance: the far side of a wide river or the hills beyond it fade into the horizon's colour */
     fog.near = inside ? 60 : Math.max(40 * airScale, 40 + 0.1 * extent); fog.far = inside ? 600 : Math.max((300 + 300 * l.window) * airScale, 2.6 * extent);
     /* outdoors in a large scene the eye never comes nearer than a pace: a deeper near plane keeps the far garden's layers apart */
-    const near = inside || !shade ? 0.05 : 0.25;
-    if (camera.near !== near) { camera.near = near; camera.updateProjectionMatrix(); }
+    groundNear = inside || !shade ? 0.05 : 0.25;
     skyline?.light(l.window);
     scene.environmentIntensity = inside ? 0.28 : 0.45;
     /* the shafts of sun through the panes, only seen from inside */
@@ -550,6 +550,10 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
       dirty = true;
     }
     ui.altitude(eye.flying ? camera.position.y : null);
+    /* in flight the eye is high above the roofs: the near plane moves out with the height, so floors laid a few millimetres apart
+       (layers.ts) and the roofs' ridges keep their depth from a hundred metres up */
+    const near = eye.flying ? THREE.MathUtils.clamp(camera.position.y * 0.008, groundNear, 1.5) : groundNear;
+    if (Math.abs(camera.near - near) > 1e-3) { camera.near = near; camera.updateProjectionMatrix(); }
     if (sound && audible) {
       const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
       sound.listen(camera.position, fwd, { fire: fire.position });

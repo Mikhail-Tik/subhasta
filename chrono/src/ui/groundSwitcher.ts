@@ -1,12 +1,13 @@
-import type { GroundRoute } from '../data/eras';
+import type { GroundBundle, GroundRoute } from '../data/eras';
 import { epochsOf } from '../data/eras/timemachine';
 import './styles/groundSwitcher.css';
 
 const yearOf = (y: number) => (y < 0 ? `${-y} до н. э.` : String(y));
 
 /** Above both screens. The URL, menu selection and timing share one route id.
- * Changes of camera within Paris do not create a second city. */
-export function groundSwitcher(host: HTMLElement, routes: GroundRoute[], choose: (route?: GroundRoute) => void) {
+ * Changes of camera within Paris do not create a second city. The full list opens as the historical bundles (data/eras GROUND_BUNDLES):
+ * one panel of themed groups, wrapped to the screen's width, never a second strip of cities. */
+export function groundSwitcher(host: HTMLElement, routes: GroundRoute[], bundles: readonly GroundBundle[], choose: (route?: GroundRoute) => void) {
   const rail = document.createElement('div');
   rail.className = 'cg-switch';
   rail.setAttribute('role', 'group');
@@ -34,24 +35,46 @@ export function groundSwitcher(host: HTMLElement, routes: GroundRoute[], choose:
   globe.dataset.globe = '';
   const others = document.createElement('div');
   others.className = 'cg-switch-others';
-  const entries = routes.map(route => {
-    const b = button(route.secondary ? others : links, route.title, route.title + ' · ' + yearOf(route.year), () => {
-      fold(false);
-      choose(route);
-    });
+  others.setAttribute('role', 'group');
+  others.setAttribute('aria-label', 'Исторические подборки');
+  const home = button(others, 'К глобусу', 'К глобусу', () => { fold(false); choose(); });
+  home.className = 'cg-switch-home';
+  const entries: HTMLButtonElement[] = [];
+  const entry = (to: HTMLElement, route: GroundRoute) => {
+    const b = button(to, route.title, route.title + ' · ' + yearOf(route.year), () => { fold(false); choose(route); });
     const date = document.createElement('small');
     date.textContent = yearOf(route.year);
     b.append(date);
     b.dataset.ground = route.id;
+    entries.push(b);
     return b;
-  });
-  toggle.setAttribute('aria-expanded', 'false');
-  if (others.children.length) {
-    const more = button(links, '•••', 'Другие места', () => fold(!rail.classList.contains('expanded')));
-    more.className = 'cg-switch-more';
-    links.append(others);
+  };
+  /* the strip: the primary stops only */
+  for (const route of routes) if (!route.secondary) entry(links, route);
+  /* the panel: every stop under its bundle, the rest under «Другие места» */
+  const shelf = (title: string, list: GroundRoute[]) => {
+    if (!list.length) return;
+    const group = document.createElement('section');
+    const head = document.createElement('h3');
+    head.textContent = title;
+    const row = document.createElement('div');
+    list.sort((a, b) => a.year - b.year).forEach((r) => entry(row, r));
+    group.append(head, row);
+    others.append(group);
+  };
+  const placed = new Set<string>();
+  for (const b of bundles) {
+    const list = b.routes.map((id) => routes.find((r) => r.id === id)).filter((r): r is GroundRoute => !!r && !placed.has(r.id));
+    list.forEach((r) => placed.add(r.id));
+    shelf(b.title, list);
   }
-  rail.append(links);
+  shelf('Другие места', routes.filter((r) => !placed.has(r.id)));
+  toggle.setAttribute('aria-expanded', 'false');
+  if (others.querySelector('section')) {
+    const more = button(links, '•••', 'Исторические подборки', () => fold(!rail.classList.contains('expanded')));
+    more.className = 'cg-switch-more';
+  }
+  rail.append(links, others);
   /* the time machine: the years of the city one stands in, side by side — one click from 1748 to 1812 to 1825 */
   const epochs = document.createElement('div');
   epochs.className = 'cg-switch-epochs';

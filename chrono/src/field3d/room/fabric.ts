@@ -10,6 +10,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Fabric, FabricPart, Material, RoomScene } from '../../types/sandbox';
 import { RELIEF, TILE } from './textures';
 import { expandArchitecture, type Piece } from './architecture';
+import { separateTops } from './layers';
 import { requestSurface, texturesOf } from './surfaces';
 import { buildFeatures } from './baroque';
 
@@ -282,7 +283,7 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: RoomScene['v
   const group = new THREE.Group();
   group.name = 'Здание';
   const byMaterial = new Map<Material, THREE.BufferGeometry[]>();
-  for (const part of expandArchitecture(fabric.parts)) {
+  for (const part of expandArchitecture(separateTops(fabric.parts))) {
     const list = byMaterial.get(part.material) ?? [];
     list.push(partGeometry(part));
     byMaterial.set(part.material, list);
