@@ -270,6 +270,53 @@ export const SHAPES: Record<string, Shape> = {
     for (const [x, z] of [[-0.83, -0.38], [0.83, -0.38], [-0.83, 0.38], [0.83, 0.38]] as const) k.box(0.07, 0.6, 0.07, PINE, [x, 0.3, z]);
     return k.done();
   },
+  /** a painter's easel with a stretched canvas at a landscape's proportion; state 1: the view drawn in on it (lines of the skyline) */
+  easel: (s) => {
+    const k = new Kit(), W = 1.3, H = 0.83;
+    for (const x of [-0.42, 0.42]) k.box(0.04, 1.75, 0.04, OAK, [x, 0.87, 0.06], [-0.12, 0, 0]);
+    k.box(0.04, 1.6, 0.04, OAK, [0, 0.8, 0.45], [0.35, 0, 0]);
+    k.box(0.95, 0.04, 0.07, OAK, [0, 0.82, 0.0]);
+    k.box(W + 0.06, H + 0.06, 0.03, 0x6a5034, [0, 1.28, -0.01], [-0.12, 0, 0]);
+    k.box(W, H, 0.02, PAPER, [0, 1.28, -0.03], [-0.12, 0, 0]);
+    if (s) {
+      /* the horizon, the spire, a dome: lines in sepia on the canvas */
+      k.box(W * 0.92, 0.006, 0.004, INK, [0, 1.16, -0.05], [-0.12, 0, 0]);
+      k.box(0.008, 0.34, 0.004, INK, [0.2, 1.33, -0.07], [-0.12, 0, 0]);
+      k.ball(0.06, INK, [-0.3, 1.22, -0.05], 0.7);
+      for (let i = 0; i < 7; i++) k.box(0.05 + (i % 3) * 0.02, 0.03 + (i % 2) * 0.02, 0.004, 0x8a6a48, [-0.55 + i * 0.17, 1.18, -0.05], [-0.12, 0, 0]);
+    }
+    return k.done();
+  },
+  /** a brass post horn on its cord: the courier's signal */
+  posthorn: () => {
+    const k = new Kit();
+    k.ring(0.11, 0.012, BRASS, [0, 0.12, 0], [Math.PI / 2, 0, 0]).ring(0.075, 0.01, BRASS, [0, 0.12, 0], [Math.PI / 2, 0, 0]);
+    k.cyl(0.012, 0.055, 0.12, BRASS, [0.16, 0.12, 0], [0, 0, Math.PI / 2]);
+    k.cyl(0.006, 0.006, 0.08, BRASS, [-0.14, 0.12, 0], [0, 0, Math.PI / 2]);
+    k.box(0.3, 0.02, 0.2, 0x3a2a20, [0, 0.01, 0]);
+    return k.done();
+  },
+  /** a gold snuffbox enamelled on its lid, and a ring beside it */
+  snuffbox: (s) => {
+    const k = new Kit(), GOLD = 0xc9a04a;
+    k.box(0.08, 0.025, 0.055, GOLD, [0, 0.0125, 0]);
+    k.box(0.07, 0.004, 0.045, 0x2c4f7c, [0, s ? 0.05 : 0.027, s ? -0.02 : 0], s ? [-1.1, 0, 0] : undefined);
+    k.ring(0.011, 0.003, GOLD, [0.08, 0.004, 0.01], [Math.PI / 2, 0, 0]).ball(0.005, 0xe8f1f6, [0.08, 0.009, 0.0]);
+    k.box(0.25, 0.015, 0.16, 0x6a1e22, [0.02, -0.0075, 0]);
+    return k.done();
+  },
+  /** a bitter-orange tree in a painted tub, clipped to a ball */
+  orangetree: () => {
+    const k = new Kit();
+    k.box(0.7, 0.62, 0.7, 0x3d5a4a, [0, 0.31, 0]).box(0.78, 0.06, 0.78, 0xb8a77a, [0, 0.65, 0]);
+    k.cyl(0.05, 0.06, 0.9, 0x5a4330, [0, 1.1, 0]);
+    k.ball(0.62, 0x2e4a26, [0, 1.95, 0], 0.92);
+    for (let i = 0; i < 18; i++) {
+      const a = i * 2.39996, r = 0.52 + (i % 3) * 0.04, y = 1.7 + ((i * 7) % 9) / 16;
+      k.ball(0.05, 0xd98a2a, [Math.cos(a) * r, y, Math.sin(a) * r]);
+    }
+    return k.done();
+  },
   /** a desk with a slanted top: the scholar's place by the window */
   desk: () => {
     const k = new Kit();
@@ -923,5 +970,6 @@ export const FEEL: Record<string, Feel> = {
   coin: 'metal', lamp: 'clay', amphora: 'clay', waxtablet: 'wood', bust: 'stone', altar: 'stone', cards: 'paper', barometer: 'glass',
   books: 'paper', inkwell: 'glass', newspaper: 'paper', telephone: 'metal', typewriter: 'metal', map: 'paper', samovar: 'metal',
   chair: 'wood', globe: 'wood', candle: 'metal', clock: 'wood', banner: 'cloth', sword: 'metal',
+  easel: 'wood', posthorn: 'metal', snuffbox: 'metal', orangetree: 'wood',
   ...SCENE_FEEL,
 };

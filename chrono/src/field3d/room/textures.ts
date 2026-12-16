@@ -18,14 +18,14 @@ export interface Surface { kind: Material; size: number; albedo: Uint8Array; nor
 export const TILE: Partial<Record<Material, number>> = {
   plaster: 2.4, brick: 1, stone: 2, tuff: 1.8, mudbrick: 1.8, marble: 2.4, travertine: 2.4, wallpaper: 0.53, parquet: 0.84,
   oak: 1.2, timber: 1.5, board: 2, fresco: 3, cobble: 1.2, earth: 3, grass: 3, snow: 4, roof: 1.8, tile: 1.2,
-  copper: 1, bronze: 1, iron: 1, gilt: 1, paper: 0.6, cloth: 0.5,
+  copper: 1, bronze: 1, iron: 1, gilt: 1, paper: 0.6, cloth: 0.5, foliage: 1.2, gravel: 1.6,
   log: 1.56, shingle: 1.4, thatch: 2, limestone: 2.4, sand: 3,
 };
 /** How deep the relief reads (normal map scale). */
 export const RELIEF: Partial<Record<Material, number>> = {
   plaster: 0.7, brick: 1.1, stone: 0.9, tuff: 1.2, mudbrick: 1, marble: 0.35, travertine: 0.8, wallpaper: 0.45, parquet: 0.5,
   oak: 1, timber: 0.8, board: 0.6, fresco: 0.5, cobble: 1.3, earth: 0.9, grass: 0.7, snow: 0.5, roof: 0.6, tile: 1.1,
-  copper: 0.5, bronze: 0.6, iron: 0.6, gilt: 0.4, paper: 0.2, cloth: 0.6,
+  copper: 0.5, bronze: 0.6, iron: 0.6, gilt: 0.4, paper: 0.2, cloth: 0.6, foliage: 1.4, gravel: 1.2,
   log: 1.2, shingle: 1, thatch: 1.1, limestone: 0.7, sand: 0.6,
 };
 export const PAINTED: readonly Material[] = Object.keys(TILE) as Material[];
@@ -111,6 +111,25 @@ function courses(u: number, v: number, rows: number, perRow: number, joint: numb
 }
 
 const PAINTERS: Partial<Record<Material, Painter>> = {
+  /** clipped box and yew: small leaves in two greens, deep cavities between the clumps, a lighter fresh growth on top */
+  foliage(u, v, o) {
+    const [f1] = worley(u, v, 22, 71), clump = fbm(u, v, 6, 4, 72), leaf = fbm(u, v, 64, 2, 73);
+    const hole = smooth(0.55, 0.85, f1 * 1.4 + 0.25 * (1 - clump));
+    const light = 0.55 + 0.45 * clump + 0.25 * leaf;
+    o.h = (1 - hole) * (0.6 + 0.4 * leaf);
+    o.r = (0.16 + 0.06 * leaf) * light * (1 - 0.7 * hole); o.g = (0.27 + 0.08 * clump) * light * (1 - 0.7 * hole); o.b = 0.12 * light * (1 - 0.7 * hole);
+    o.rough = 0.92;
+  },
+  /** the raked gravel of a garden walk: pebbles of three sizes in ochre and grey, rake lines across */
+  gravel(u, v, o) {
+    const [a1, a2] = worley(u, v, 30, 81), [b1] = worley(u, v, 70, 82), rake = 0.5 + 0.5 * Math.sin((v + 0.03 * fbm(u, v, 3, 2, 83)) * Math.PI * 2 * 9);
+    const stone = 1 - smooth(0.0, 0.12, a2 - a1), small = 1 - smooth(0.25, 0.5, b1);
+    const tint = fbm(u, v, 16, 3, 84);
+    o.h = 0.45 * stone + 0.3 * small + 0.12 * rake;
+    const k = 0.62 + 0.22 * stone + 0.12 * small - 0.06 * (1 - rake);
+    o.r = (0.72 + 0.08 * tint) * k; o.g = (0.66 + 0.05 * tint) * k; o.b = (0.55 + 0.02 * tint) * k;
+    o.rough = 0.97;
+  },
   plaster(u, v, o) {
     const n = fbm(u, v, 4, 5, 11), fine = fbm(u, v, 48, 2, 12);
     const [f1, f2] = worley(u, v, 5, 13), crack = (1 - smooth(0, 0.01, f2 - f1)) * smooth(0.5, 0.7, fbm(u, v, 4, 3, 16));

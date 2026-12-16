@@ -11,6 +11,7 @@ import type { Fabric, FabricPart, Material, RoomScene } from '../../types/sandbo
 import { RELIEF, TILE } from './textures';
 import { expandArchitecture, type Piece } from './architecture';
 import { requestSurface, texturesOf } from './surfaces';
+import { buildFeatures } from './baroque';
 
 /** Colour, roughness and metalness of each material, read as 18th–19th-century surfaces: lime plaster, red brick, larch, iron. */
 export const MATERIALS: Record<Material, { color: number; rough: number; metal: number; grain: number }> = {
@@ -47,7 +48,27 @@ export const MATERIALS: Record<Material, { color: number; rough: number; metal: 
   thatch: { color: 0xa08a58, rough: 1, metal: 0, grain: 0.16 },
   limestone: { color: 0xe2d9c4, rough: 0.88, metal: 0, grain: 0.05 },
   sand: { color: 0xcdb78f, rough: 1, metal: 0, grain: 0.06 },
+  /* the Baroque garden: clipped box and yew, the raked gravel of the walks */
+  foliage: { color: 0x3c5230, rough: 0.92, metal: 0, grain: 0.16 },
+  gravel: { color: 0xb3a587, rough: 0.98, metal: 0, grain: 0.12 },
 };
+
+/** The kit's geometry carries its own tint in the vertex colour; here the material (its colour or its painted texture) carries the
+ *  hue, so the tint becomes a multiplier about the material's colour, and the surface gets UVs in world metres like every part. */
+function asPart(g: THREE.BufferGeometry, name: Material): THREE.BufferGeometry {
+  let geo = g.index ? g.toNonIndexed() : g;
+  if (geo !== g) g.dispose();
+  const c = geo.getAttribute('color') as THREE.BufferAttribute | undefined;
+  if (c) {
+    const base = new THREE.Color(MATERIALS[name].color);
+    const lift = (v: number, b: number) => Math.min(1.6, v / Math.max(0.04, b));
+    for (let i = 0; i < c.count; i++) c.setXYZ(i, lift(c.getX(i), base.r), lift(c.getY(i), base.g), lift(c.getZ(i), base.b));
+  } else geo.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(geo.getAttribute('position').count * 3).fill(1), 3));
+  if (!geo.getAttribute('glow')) geo.setAttribute('glow', new THREE.Float32BufferAttribute(new Float32Array(geo.getAttribute('position').count), 1));
+  if (!geo.getAttribute('uv')) boxUv(geo, TILE[name] ?? 1);
+  for (const k of Object.keys(geo.attributes)) if (!['position', 'normal', 'uv', 'color', 'glow'].includes(k)) geo.deleteAttribute(k);
+  return geo;
+}
 
 /** A hash of a point: the same grain on every run and every device. */
 const grain = (x: number, y: number, z: number): number => {
@@ -247,6 +268,12 @@ export interface BuiltFabric {
   paint(size: number): void;
   /** how many painted surfaces are on (for the checks that wait for the finished frame) */
   readonly painted: number;
+  /** each frame: the near/far detail by the eye's distance, the water's time (seconds), the haze of the skyline */
+  update(eye: THREE.Vector3, seconds: number, haze: THREE.Color): void;
+  /** moving water: the scene must be drawn every frame */
+  readonly animated: boolean;
+  /** what the sun's shadow has to cover (the buildings and the garden's tall things), or null for the default */
+  readonly shadowBox: THREE.Box3 | null;
   dispose(): void;
 }
 
@@ -260,25 +287,29 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: RoomScene['v
     list.push(partGeometry(part));
     byMaterial.set(part.material, list);
   }
+  /* the parametric features (a palace, its garden, the skyline): always-drawn geometry joins the parts of its material */
+  const built = fabric.features?.length ? buildFeatures(fabric.features) : null;
+  for (const [name, g] of built?.base ?? []) {
+    const list = byMaterial.get(name) ?? [];
+    list.push(asPart(g, name));
+    byMaterial.set(name, list);
+  }
   const uniforms = {
     uSky: { value: 1 }, uFire: { value: 0 }, uSkyTop: { value: new THREE.Color(0x9aa9b4) }, uSkyLow: { value: new THREE.Color(0xc9cdd0) },
-    uViewKind: { value: VIEW_KIND[view] ?? 0 }, uInside: { value: 1 },
+    uViewKind: { value: VIEW_KIND[view] ?? 0 }, uInside: { value: 1 }, uTime: { value: 0 }, uHaze: { value: new THREE.Color(0x9aa9b4) },
   };
   const materials = new Map<Material, THREE.MeshStandardMaterial>(), geometries: THREE.BufferGeometry[] = [], area = new Map<Material, number>();
   const textures: THREE.Texture[] = [];
   let painted = 0, disposed = false;
-  for (const [name, list] of byMaterial) {
-    const geometry = mergeGeometries(list, false)!;
-    list.forEach((g) => g.dispose());
-    geometries.push(geometry);
-    geometry.computeBoundingBox();
-    const size = geometry.boundingBox!.getSize(new THREE.Vector3());
-    area.set(name, size.x * size.z + size.y * (size.x + size.z));
+  /** the material of a name, once: its plain colour until its painted surface arrives; panes see the scene's view; water runs */
+  const materialOf = (name: Material): THREE.MeshStandardMaterial => {
+    const have = materials.get(name);
+    if (have) return have;
     const m = MATERIALS[name];
     const material = new THREE.MeshStandardMaterial({
       color: m.color, vertexColors: true, roughness: m.rough, metalness: m.metal,
       transparent: name === 'glass', opacity: name === 'glass' ? 0.9 : 1, depthWrite: name !== 'glass',
-      envMapIntensity: m.metal > 0.5 ? 1 : 0.35,
+      envMapIntensity: name === 'water' ? 0.45 : m.metal > 0.5 ? 1 : name === 'foliage' || name === 'grass' ? 0.2 : 0.35,
     });
     const glows = name === 'glass' || name === 'brick' || name === 'iron' || name === 'stone';
     material.onBeforeCompile = (shader) => {
@@ -300,14 +331,88 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: RoomScene['v
               /* a dressed window marked lit (architecture.ts LIT_GLOW) shows a lamp behind it from the street at dusk and at night */
               '\nfloat lamp = step(.27, vGlow) * step(vGlow, .33);\ntotalEmissiveRadiance += lamp * (1. - uInside) * (1. - smoothstep(.12, .55, uSky)) * vec3(1., .64, .3) * 1.1;'
             : '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vGlow * uFire * vec3(1.,.42,.12) * 2.4;');
+      } else if (name === 'water') {
+        /* water: the sky in it at a grazing look, a slow ripple; where it falls (glow = metres along the fall) bands of foam run down
+           with the time, and a jet is a screen-door spray — a function of the seconds only */
+        shader.vertexShader = shader.vertexShader
+          .replace('#include <common>', '#include <common>\nattribute float glow;\nvarying float vGlow;\nvarying vec3 vWorldP;')
+          .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGlow = glow;\nvWorldP = (modelMatrix * vec4(transformed, 1.)).xyz;');
+        shader.fragmentShader = shader.fragmentShader
+          .replace('#include <common>', '#include <common>\nuniform float uTime;\nuniform vec3 uHaze;\nvarying float vGlow;\nvarying vec3 vWorldP;')
+          .replace('#include <color_fragment>', `#include <color_fragment>
+            float flow = vGlow >= 1000. ? vGlow - 1000. : vGlow;
+            if (vGlow >= 1000. && (fract(flow * 2.1 - uTime * 2.6) < .22 || fract(sin(dot(floor(gl_FragCoord.xy), vec2(12.9898, 78.233))) * 43758.5453) < .25 + .25 * smoothstep(0., 4., flow))) discard;
+            float band = vGlow > 0. ? smoothstep(.55, 1., fract(flow * 1.7 - uTime * 1.9)) * .38 + .08 : 0.;
+            diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.8, .85, .87), band);`)
+          .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+            if (vGlow <= 0.) {
+              normal = normalize(normal + .035 * vec3(sin(vWorldP.x * 2.3 + uTime * 1.1) + sin(vWorldP.z * 1.7 - uTime * .8), 0., cos(vWorldP.z * 2.9 + uTime * .9)));
+              float fres = pow(1. - clamp(dot(normalize(vViewPosition), normal), 0., 1.), 3.);
+              totalEmissiveRadiance += uHaze * (.12 + .5 * fres);
+            }`);
       }
     };
     material.customProgramCacheKey = () => 'room-fabric-' + name + (glows ? '-glow' : '');
     materials.set(name, material);
-    const mesh = new THREE.Mesh(geometry, material);
-    mesh.name = name;
-    mesh.castShadow = shadows && name !== 'glass' && name !== 'snow' && name !== 'water' && name !== 'grass' && name !== 'earth' && name !== 'sand';
+    return material;
+  };
+  const meshOf = (name: Material, geometry: THREE.BufferGeometry, label: string): THREE.Mesh => {
+    geometries.push(geometry);
+    geometry.computeBoundingBox();
+    const size = geometry.boundingBox!.getSize(new THREE.Vector3());
+    area.set(name, (area.get(name) ?? 0) + size.x * size.z + size.y * (size.x + size.z));
+    const mesh = new THREE.Mesh(geometry, materialOf(name));
+    mesh.name = label;
+    mesh.castShadow = shadows && name !== 'glass' && name !== 'snow' && name !== 'water' && name !== 'grass' && name !== 'earth' && name !== 'gravel' && name !== 'sand';
     mesh.receiveShadow = shadows && name !== 'glass';
+    group.add(mesh);
+    return mesh;
+  };
+  for (const [name, list] of byMaterial) {
+    const geometry = mergeGeometries(list, false)!;
+    list.forEach((g) => g.dispose());
+    meshOf(name, geometry, name);
+  }
+  /* near and far detail: one mesh a material a group, shown by the eye's distance to the group's box */
+  const lods: { far: number; box: THREE.Box3; near: THREE.Object3D[]; farParts: THREE.Object3D[] }[] = [];
+  for (const g of built?.groups ?? []) {
+    lods.push({
+      far: g.far, box: g.box,
+      near: [...g.near].map(([name, geo]) => meshOf(name, asPart(geo, name), `${g.name}·${name}`)),
+      farParts: [...g.farParts].map(([name, geo]) => meshOf(name, asPart(geo, name), `${g.name}·${name}·far`)),
+    });
+  }
+  /* repeats: one instanced mesh a prototype (a baluster, a yew, a vase) */
+  const instanced: { mesh: THREE.InstancedMesh; far: number; box: THREE.Box3 }[] = [];
+  for (const e of built?.instanced ?? []) {
+    const geometry = asPart(e.geometry, e.material);
+    geometries.push(geometry);
+    const mesh = new THREE.InstancedMesh(geometry, materialOf(e.material), e.matrices.length);
+    e.matrices.forEach((m, i) => mesh.setMatrixAt(i, m));
+    if (e.tones.some((t) => t !== 1)) e.tones.forEach((t, i) => mesh.setColorAt(i, new THREE.Color(t, t, t * 0.96)));
+    mesh.computeBoundingSphere();
+    mesh.name = e.key;
+    mesh.castShadow = mesh.receiveShadow = shadows;
+    group.add(mesh);
+    instanced.push({ mesh, far: e.far, box: e.box });
+  }
+  /* the skyline: its own haze by its true distance, no fog (it stands at a proxy distance) */
+  const extra: THREE.Material[] = [];
+  if (built?.skyline) {
+    geometries.push(built.skyline);
+    const sky = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0, fog: false });
+    sky.onBeforeCompile = (shader) => {
+      shader.uniforms.uHaze = uniforms.uHaze;
+      shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute float glow;\nvarying float vHaze;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvHaze = glow;');
+      shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uHaze;\nvarying float vHaze;')
+        .replace('#include <fog_fragment>', 'gl_FragColor.rgb = mix(gl_FragColor.rgb, uHaze, vHaze);');
+    };
+    sky.customProgramCacheKey = () => 'room-skyline';
+    extra.push(sky);
+    const mesh = new THREE.Mesh(built.skyline, sky);
+    mesh.name = 'skyline';
+    mesh.frustumCulled = false;
     group.add(mesh);
   }
   return {
@@ -335,11 +440,25 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: RoomScene['v
       }
     },
     get painted() { return painted; },
+    animated: !!built?.animated,
+    shadowBox: built?.shadowBox ?? null,
+    update(eye, seconds, haze) {
+      uniforms.uTime.value = seconds;
+      uniforms.uHaze.value.copy(haze);
+      for (const l of lods) {
+        const near = l.box.distanceToPoint(eye) < l.far;
+        l.near.forEach((m) => { m.visible = near; });
+        l.farParts.forEach((m) => { m.visible = !near; });
+      }
+      for (const i of instanced) i.mesh.visible = i.box.distanceToPoint(eye) < i.far;
+    },
     dispose() {
       disposed = true;
       group.removeFromParent();
       geometries.forEach((g) => g.dispose());
       materials.forEach((m) => m.dispose());
+      extra.forEach((m) => m.dispose());
+      instanced.forEach((i) => i.mesh.dispose());
       textures.forEach((t) => t.dispose());
     },
   };

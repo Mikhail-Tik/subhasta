@@ -120,6 +120,10 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
   /* 2.6: water, trees, the streets' things, roads, smoke — one draw a class, seen from the yard and through the windows */
   const outdoors = buildOutdoors(data);
   if (outdoors) scene.add(outdoors.group);
+  /* a palace and its garden are larger than a yard: the sun's shadow covers what casts it, the air thins with the scene's size */
+  const shade = fabric.shadowBox, reach = shade ? Math.min(200, Math.max(40, Math.hypot(shade.max.x - shade.min.x, shade.max.z - shade.min.z) / 2 + 4)) : 40;
+  const shadeCentre = shade ? shade.getCenter(new THREE.Vector3()) : new THREE.Vector3();
+  const airScale = THREE.MathUtils.clamp(reach / 80, 1, 2.2);
   const shafts = buildShafts();
   scene.add(shafts.mesh, shafts.dust);
   const panes = panesOf(data.fabric.parts);
@@ -251,7 +255,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
   const boundsOf = (id: string): Bounds => {
     const s = spaceOf(id), outdoors = s.kind !== 'interior';
     return { minX: s.bounds[0], maxX: s.bounds[1], minZ: s.bounds[2], maxZ: s.bounds[3], ceiling: outdoors ? Math.max(s.ceiling, 120) : s.ceiling,
-      blocks: (s.blocks ?? []).map((b) => [...b, blockTop(b)]), margin: outdoors ? 30 : 0 };
+      blocks: (s.blocks ?? []).map((b) => [...b, blockTop(b)]), margin: outdoors ? 30 : 0, floor: s.floor ?? 0 };
   };
   const v3 = (a: [number, number, number]) => new THREE.Vector3(...a);
 
@@ -264,6 +268,8 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
   function light() {
     const hour = state.hour ?? data.hour;
     const { dir, altitude } = sunLocal(data.date, hour, data.lat);
+    /* the scene's axes turned from true north: a bearing β in the world is β − north in the scene */
+    if (data.north) dir.applyAxisAngle(new THREE.Vector3(0, 1, 0), (data.north * Math.PI) / 180);
     const l = lightOf(altitude);
     scene.background = l.sky;
     const inside = spaceOf(state.space).kind === 'interior';
@@ -279,13 +285,23 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     outdoors?.light({ top, horizon, sun: dir, sunK: altitude > -1 ? l.sun / 2.2 : 0, day });
     fog.color.copy(horizon);
     /* the haze of distance: the far side of a wide river or the hills beyond it fade into the horizon's colour */
-    fog.near = inside ? 60 : 40 + 0.1 * extent; fog.far = inside ? 600 : Math.max(300 + 300 * l.window, 2.6 * extent);
+    fog.near = inside ? 60 : Math.max(40 * airScale, 40 + 0.1 * extent); fog.far = inside ? 600 : Math.max((300 + 300 * l.window) * airScale, 2.6 * extent);
+    /* outdoors in a large scene the eye never comes nearer than a pace: a deeper near plane keeps the far garden's layers apart */
+    const near = inside || !shade ? 0.05 : 0.25;
+    if (camera.near !== near) { camera.near = near; camera.updateProjectionMatrix(); }
     skyline?.light(l.window);
     scene.environmentIntensity = inside ? 0.28 : 0.45;
     /* the shafts of sun through the panes, only seen from inside */
     const beams = shafts.set(panes, dir, inside && altitude > 1 ? 0.055 * THREE.MathUtils.smoothstep(altitude, 1, 10) : 0);
     host.dataset.shafts = String(beams);
-    sun.position.copy(dir).multiplyScalar(120);
+    sun.position.copy(dir).multiplyScalar(shade ? reach * 3 : 120).add(shadeCentre);
+    if (shade) {
+      sun.target.position.copy(shadeCentre);
+      sun.target.updateMatrixWorld();
+      sun.shadow.camera.left = sun.shadow.camera.bottom = -reach;
+      sun.shadow.camera.right = sun.shadow.camera.top = reach;
+      sun.shadow.camera.far = reach * 6;
+    }
     sun.intensity = altitude > -1 ? l.sun : 0;
     sun.shadow.camera.updateProjectionMatrix();
     hemi.intensity = l.ambient;
@@ -542,8 +558,10 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     if (snow) (snow.material as THREE.ShaderMaterial).uniforms.uT!.value = seconds;
     if (resolution.sample(dt * 1000)) resize();
     if (sound && audible) sound.update({ space: state.space, walking, fire: lit, seconds });
+    /* the kit's near and far detail by the eye, its water by the clock, the skyline's haze by the fog */
+    fabric.update(camera.position, seconds, fog.color);
     const outdoorsLive = outdoors?.update(seconds) ?? false;
-    if (!moving && !walking && !dirty && !lit && !snow && !people && !outdoorsLive && !litLamp() && !shafts.mesh.visible) { gate.submit(0); return; }
+    if (!moving && !walking && !dirty && !lit && !snow && !people && !outdoorsLive && !litLamp() && !shafts.mesh.visible && !(fabric.animated && !paused)) { gate.submit(0); return; }
     dirty = false;
     camera.updateMatrixWorld();
     project();

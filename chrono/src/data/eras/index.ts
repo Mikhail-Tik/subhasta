@@ -41,6 +41,7 @@ export interface GroundRoute {
 }
 export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
   'war-1812': [
+    { id: 'vienna-belvedere-1759', title: 'Вена', year: 1759, engine: 'room', place: 'Вена', at: [48.1915, 16.3809] },
     { id: 'bastille-1789', title: 'Париж', year: 1789, engine: 'paris', place: 'Париж', aliases: ['notre-dame-1789'] },
     { id: 'borodino', title: 'Бородино', year: 1812, engine: 'field', place: 'Бородино',
       arrival: { date: '1812-09-07', time: '0600' }, eye: { x: 951, z: 1594, bearing: 205, tilt: 2 } },

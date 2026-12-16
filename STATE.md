@@ -18,6 +18,28 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **Time machine: Vienna from the Upper Belvedere, 19 (8) August 1759 (16 Dec 2026), on the schema 2.5 engine.** First in the top
+  switcher («Вена 1759»), a gold pin on the globe. Built in a parallel session and ported here onto the published engine (people,
+  PBR surfaces in workers, flight, the hand): the parametric Baroque kit `chrono/src/field3d/room/baroque.ts` (`Fabric.features`:
+  facades with storeys, real window holes, risalits, giant order, cornices, balustrades with figures; hipped/mansard/bell/dome roofs
+  with lanterns; parterres de broderie, hedges, basins with jets, cascades with running water, stairs, terraces, sculpture, trees,
+  the skyline by true bearing), joined to `fabric.ts` (kit tints become multipliers, UVs in world metres, LOD, instancing, the
+  skyline's haze); `RoomSpace.floor` (walking levels: the camera lands on each), `RoomScene.north` (the garden's axis at 352.1°: the
+  sun and the skyline turn by it); two painted surfaces `foliage` and `gravel`; four props (easel, post horn, snuffbox, orange tree).
+  - Measures from Salomon Kleiner's engraved scale bars (BSB, Public Domain Mark; 1 Klafter = 1.8965 m): Upper Belvedere 122.8 m over
+    the pavilions, wings 22 m deep, cornice 22.5 m, ridge 28.5 m; garden 515 × 115 m with ≈ 23 m of fall (Wien Geschichte Wiki); St.
+    Stephen's 136.44 m, Karlskirche 72 m, the Salesianerinnen 48 m. The day from the papers of 1759 (BSB scans, V): Kinsky's ride
+    with 20 post-horns on 16 August; the Te Deum at St. Stephen's at 11 on 19 August with three volleys and the guns round the walls;
+    Lomonosov's ode on the same victory. 8 things, quest «Весть с Одера», 3 eggs, 7 lines of «В это же время», 4 spaces and
+    Bellotto's window in the north-west pavilion at 6.9 m.
+  - Not in the product (§9): Bellotto's «Wien, vom Belvedere aus gesehen» (KHM GG 1669, private use only — a KHM licence is needed);
+    Kleiner's sheets in the Belvedere's CC BY-SA collection (its site answers bots with a human check). Open: OSM footprints
+    (Overpass did not answer), Kleiner's cascade/parterre/Lower Belvedere sheets to measure, «Wiener Diarium» (ANNO behind a check),
+    window axes uncounted, sphinxes and statues unsourced. The research records are in the session's scratchpad, not in git.
+  - Not ported (the published engine covers them): the parallel session's own `materials.ts`/`atmosphere.ts` (branch
+    `claude/brave-hopper-ldre8v`, commit c3c3011, kept for reference).
+  - Checks: `npm run check` green — 296 tests; Vienna's heaviest frame 52 draw calls (≤ 115), all eight 1:1 scenes 21–52; preview
+    199/200 files; first screen 1435 KB; 0 errors, 0 requests outside.
 - **Time machine, step 2 (16 Dec 2026): schema 2.5 approved; people, PBR surfaces, free flight, the hand; six new 1:1 scenes.**
   The owner approved schema 2.5 (CLAUDE.md, «Решения автора проекта (16 декабря 2026 г.)»): `field3d/room/` + `types/sandbox.ts`
   (`ROOM_SCHEMA_VERSION = '2.5'`, `checkScene` warns in draft and stops a release without it). The 1812 cartridge is untouched.

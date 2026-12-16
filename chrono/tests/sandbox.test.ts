@@ -141,7 +141,7 @@ describe('the time machine’s scenes', async () => {
         expect(d.at[0] >= x0 - 1 && d.at[0] <= x1 + 1 && d.at[1] >= z0 - 1 && d.at[1] <= z1 + 1).toBe(true);
       }
       /* the eye height of every space's first pose is the walker's 1.7 m */
-      for (const s of scene.spaces) expect(s.eye[1]).toBe(1.7);
+      for (const s of scene.spaces) expect(s.eye[1] - (s.floor ?? 0)).toBeCloseTo(1.7, 6);
     });
   }
 });
