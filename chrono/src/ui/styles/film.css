@@ -210,6 +210,7 @@ body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(
 .cg-pin i{width:.4rem;height:.4rem;background:var(--parchment);transform:rotate(45deg)}
 .cg-pin b{font-weight:500;letter-spacing:.02em;color:var(--gold)}
 .cg-pin:hover,.cg-pin-active{border-color:var(--gold);color:var(--gold)}
+.cg-pin-time{border-color:rgba(212,175,55,.55)}.cg-pin-time i{background:var(--gold)}
 .cg-pin:hover i,.cg-pin-active i{background:var(--gold)}
 
 /* the scene's own words on the main stage: they come up word by word while the scene is held */

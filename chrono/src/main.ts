@@ -23,6 +23,7 @@ import { groundAddress, readGroundAddress } from './core/groundAddress';
 import { onComparisonDay, comparisonMinute } from './core/comparison';
 import { europe, isBattle } from './ui/europe';
 import { groundSwitcher } from './ui/groundSwitcher';
+import type { PinSpec } from './globe/pins';
 import type { GroundRoute } from './data/eras';
 import { ROOM_SCENES } from './data/eras/timemachine';
 import ERAS from 'virtual:chrono-eras';
@@ -94,7 +95,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   try {
     stage = new Stage(shell.canvas, ix, {
       textures: window.__CHRONO_TEX ?? 'tex/', rivers, labels: shell.labels,
-      pick: (regionId) => withRoom((r) => r.openAt(regionId)),
+      /* a pin of the time machine opens its 1:1 scene; a region's pin, the reading room */
+      pick: (regionId) => (regionId.startsWith('tm:') ? void (location.hash = '#ground-' + regionId.slice(3)) : withRoom((r) => r.openAt(regionId))),
       swipe: (dy) => scroll?.drag(dy),
       swipeEnd: (velocity) => scroll?.dragEnd(velocity),
       pickFigure: (p) => { if (p.kind === 'scene') { openScene(p.id); return; } if (p.kind === 'moment') { const e = ix.chronicle.find((x) => x.id === p.id); if (e) seekDay(dayOfDate(e.date)); return; } withRoom((r) => r.go(p.kind === 'person' ? { kind: 'person', id: p.id } : p.kind === 'unit' ? { kind: 'unit', id: p.id } : { kind: 'event', id: p.id })); },
@@ -675,6 +677,11 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   const preCount = document.createElement('b');
   dock.button('sync')?.append(preCount);
   let preChapter = -1, roomAsk: Promise<Room> | null = null;
+  /** the stops of the time machine on the globe: a gold diamond and the year, a touch opens the 1:1 scene */
+  function timePins(): PinSpec[] {
+    return (ERAS.routes[era] ?? []).filter((r) => r.engine === 'room' && r.at && ROOM_SCENES[r.id])
+      .map((r) => ({ id: 'tm:' + r.id, name: r.title, count: 0, lat: r.at![0], lng: r.at![1], kind: 'time' as const, badge: r.year < 0 ? `${-r.year} до н. э.` : String(r.year) }));
+  }
   function roomFollows(frame: Frame): void {
     if (room) { room.update(frame); return; }
     if (frame.chapterIndex === preChapter) return;
@@ -682,7 +689,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     const n = ix.gridOf(preChapter).length;
     preCount.textContent = n ? String(n) : '';
     dock.button('sync')?.classList.toggle('cg-dt-empty', n === 0);
-    stage.setPins(pinsOf(ix, preChapter), null); stage.measureLabels();
+    stage.setPins([...pinsOf(ix, preChapter), ...timePins()], null); stage.measureLabels();
   }
   function readyRoom(): Promise<Room> {
     return (roomAsk ??= import('./ui/room').then(({ Room }) => { preCount.remove(); return makeRoom(Room); }, (e: unknown) => { roomAsk = null; throw e; }));
@@ -709,7 +716,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   const r = new RoomClass(shell.element, dock.button('sync')!, ix, {
     glance: (lat, lng) => stage.glance(lat, lng),
     inset: () => remeasure(),
-    pins: (specs, active) => { stage.setPins(specs, active); stage.measureLabels(); },
+    pins: (specs, active) => { stage.setPins([...specs, ...timePins()], active); stage.measureLabels(); },
     touched,
     seekDay: (day) => { if (stage.battle) leaveField(); stage.release(); clock.flyTo(ix.tOfDay(day)); dirty = true; },
     follow: (t) => { if (stage.battle) leaveField(); stage.follow(t); altimeter.set(stage.currentLevel, stage.following); if (narrow.matches) dock.close(); dirty = true; },
@@ -1086,7 +1093,10 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         relink(hash);
         selection(id);
         if (paris) { paris.wait(false); paris.route(); }
-        else { paris = mountRoom(rail.parentElement!, stage.renderer, data, calls => shown(id, calls)); standaloneId = id; }
+        else {
+          const stops = routes.filter((r) => r.engine === 'room').map((r) => ({ id: r.id, title: r.title, year: r.year, place: r.place ?? '' }));
+          paris = mountRoom(rail.parentElement!, stage.renderer, data, calls => shown(id, calls), stops); standaloneId = id;
+        }
       } else if (route.engine === 'paris') {
         const pilot = await import('./field3d/pilot');
         plan ??= await pilot.loadParisPlan();

@@ -15,7 +15,7 @@ function fixture(): RoomScene {
     caption: said(`Подпись ${id}`), ...(action ? { action: { verb: 'Зажечь', done: 'Горит', states: 2 } } : {}),
   });
   return {
-    id: 'test-1748', place: 'Петербург', title: 'Тест', year: 1748, date: '1748-11-15', hour: 11, lat: 59.94, lng: 30.28,
+    schemaVersion: '2.5', id: 'test-1748', place: 'Петербург', title: 'Тест', year: 1748, date: '1748-11-15', hour: 11, lat: 59.94, lng: 30.28,
     calendar: 'julian', dateLine: '1748', lede: said('Вступление'),
     spaces: [
       { id: 'lab', name: 'Лаборатория', kind: 'interior', bounds: [-4, 4, -3, 3], ceiling: 4, eye: [0, 1.7, 2], aim: [0, 1.4, -2], fov: 55, doors: [{ to: 'yard', at: [0, 3], label: 'Во двор' }] },
@@ -140,4 +140,39 @@ describe('the time machine’s scenes', async () => {
       for (const s of scene.spaces) expect(s.eye[1]).toBe(1.7);
     });
   }
+});
+
+describe('people and the air of a 1:1 scene (schema 2.5)', async () => {
+  const { placeAt, DRESSES } = await import('../src/field3d/room/people');
+  const { shaftsOf, summitAngle } = await import('../src/field3d/room/atmosphere');
+  it('walks a figure round its loop and back, the same at the same second', () => {
+    const fig = { id: 'w', space: 'yard', dress: 'roman-tunic' as const, pose: 'walk' as const, at: [0, 0] as [number, number], path: [[10, 0]] as [number, number][],
+      note: made('прохожий') };
+    const a = placeAt(fig, 3.2), b = placeAt(fig, 3.2);
+    expect(a).toEqual(b);
+    for (let t = 0; t < 40; t += 0.37) { const p = placeAt(fig, t); expect(p.x).toBeGreaterThanOrEqual(-1e-9); expect(p.x).toBeLessThanOrEqual(10 + 1e-9); expect(p.z).toBe(0); }
+    const still = placeAt({ ...fig, pose: 'stand' }, 9);
+    expect(still).toMatchObject({ x: 0, z: 0, walking: 0 });
+    expect(Object.keys(DRESSES).length).toBeGreaterThanOrEqual(17);
+  });
+  it('throws shafts only through the panes that face the sun, and none at night', () => {
+    const pane = (out: number) => ({ centre: new Vector3(0, 2, 0), out: new Vector3(0, 0, out), along: new Vector3(1, 0, 0), width: 1, height: 1.6 });
+    const sun = new Vector3(0, 0.3, 1).normalize();
+    expect(shaftsOf([pane(1), pane(-1)], sun).corners).toHaveLength(1);
+    expect(shaftsOf([pane(1)], new Vector3(0, -0.1, 1)).corners).toHaveLength(0);
+    const [c] = shaftsOf([pane(1)], sun).corners;
+    expect(c![4]!.z).toBeLessThan(c![0]!.z);     // the light goes into the room, away from the sun
+  });
+  it('sees Ararat from Erebuni at about four degrees', () => {
+    expect(summitAngle(5137 - 1000, 53)).toBeGreaterThan(3.8);
+    expect(summitAngle(5137 - 1000, 53)).toBeLessThan(4.4);
+  });
+  it('refuses a figure outside its space and a scene of another schema in a release', () => {
+    const scene = fixture();
+    scene.people = [{ id: 'p', space: 'lab', dress: 'kaftan-18c', pose: 'stand', at: [40, 0], note: made('сторож') }];
+    delete scene.schemaVersion;
+    const messages = checkScene(scene, 'release').map(i => i.message).join(' | ');
+    expect(messages).toMatch(/вне своего пространства/);
+    expect(messages).toMatch(/схема сцены/);
+  });
 });

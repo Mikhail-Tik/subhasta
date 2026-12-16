@@ -2,6 +2,8 @@ import type { GroundRoute } from '../data/eras';
 import { epochsOf } from '../data/eras/timemachine';
 import './styles/groundSwitcher.css';
 
+const yearOf = (y: number) => (y < 0 ? `${-y} до н. э.` : String(y));
+
 /** Above both screens. The URL, menu selection and timing share one route id.
  * Changes of camera within Paris do not create a second city. */
 export function groundSwitcher(host: HTMLElement, routes: GroundRoute[], choose: (route?: GroundRoute) => void) {
@@ -33,12 +35,12 @@ export function groundSwitcher(host: HTMLElement, routes: GroundRoute[], choose:
   const others = document.createElement('div');
   others.className = 'cg-switch-others';
   const entries = routes.map(route => {
-    const b = button(route.secondary ? others : links, route.title, route.title + ' · ' + route.year, () => {
+    const b = button(route.secondary ? others : links, route.title, route.title + ' · ' + yearOf(route.year), () => {
       fold(false);
       choose(route);
     });
     const date = document.createElement('small');
-    date.textContent = String(route.year);
+    date.textContent = yearOf(route.year);
     b.append(date);
     b.dataset.ground = route.id;
     return b;
@@ -76,7 +78,7 @@ export function groundSwitcher(host: HTMLElement, routes: GroundRoute[], choose:
       name.textContent = place;
       epochs.append(name);
       for (const r of years) {
-        const b = button(epochs, String(r.year), `${place} · ${r.year} · ${r.title}`, () => { fold(false); choose(r); });
+        const b = button(epochs, yearOf(r.year), `${place} · ${yearOf(r.year)} · ${r.title}`, () => { fold(false); choose(r); });
         b.setAttribute('aria-pressed', String(r.id === id));
         b.dataset.ground = r.id;
       }

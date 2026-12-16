@@ -1,0 +1,285 @@
+/* Смольный, Петроград: ночь с 26 на 27 октября (с 8 на 9 ноября) 1917 года, второе заседание II Всероссийского съезда Советов
+   рабочих и солдатских депутатов. Рамка — Историко-культурный стандарт: «Великая российская революция 1917—1922 гг.»; факты, без
+   лозунгов; даты в двух стилях.
+
+   Источники, прочитанные 16 декабря 2026 года: Полное собрание сочинений В. В. Маяковского в 13 томах (ИМЛИ АН СССР; ФЭБ):
+   автобиография «Я сам» (т. 1), поэма «Хорошо!» и академические примечания к ней (т. 8), статья «Умер Александр Блок» (т. 12) —
+   по страницам издания; аннотации рецензируемых статей (OpenAlex, Crossref; DOI в записях библиотеки сцены). Президентская
+   библиотека, Библиотека Конгресса, Эрмитаж и РНБ в этой сессии не открылись, поэтому текст декретов по изданию 1917 года не сверен,
+   а меры зала взяты приблизительно (fabric.reconstructed, gaps).
+
+   Белоколонный актовый зал Смольного назван залом съезда по статье о музее Смольного (Вопросы музеологии, 2020). Где именно в
+   Смольном работал ВРК и как шли коридоры, мы не сверили: коридор — допущение. */
+
+import type { FabricPart, RoomScene, Sourced } from '../../../types/sandbox';
+import type { Provenance } from '../../../types/chronoglobe';
+
+const at = (sourceId: string, citationDetail: string, certainty: 'V' | 'S' = 'V'): Provenance => ({ sourceId, citationDetail, certainty });
+const yes = (text: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'confirmed' });
+const once = (text: string, basis: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'mentioned', basis });
+const ours = (text: string, basis: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'reconstruction', basis });
+
+/* ———— the hall and the corridor: measures are assumptions (fabric.reconstructed) ———— */
+const HX = 19, HZ = 9, HH = 9.5, T = 0.7;                  // the hall: half-length (x), half-width (z), height, wall
+const CZ0 = HZ + T, CZ1 = CZ0 + 4.6, CX = 32, CH = 5.2;      // the corridor south of the hall
+const COLS = [-15.6, -12.4, -9.2, -6, -2.8, 0.4, 3.6, 6.8, 10, 13.2];
+
+const box = (x: number, y: number, z: number, w: number, h: number, d: number, material: FabricPart['material'], glow?: number): FabricPart =>
+  ({ kind: 'box', at: [x, y, z], size: [w, h, d], material, ...(glow ? { glow } : {}) });
+
+/** a long wall along x at depth z, with windows or doors cut at the given centres */
+function wallX(z: number, x0: number, x1: number, height: number, thick: number, cuts: [number, number, 'window' | 'door'][], sill = 1.2, top = 6.8): FabricPart[] {
+  const out: FabricPart[] = [];
+  let cursor = x0;
+  for (const [c, w, kind] of cuts) {
+    const a = c - w / 2, b = c + w / 2;
+    if (a > cursor) out.push(box((cursor + a) / 2, 0, z, a - cursor, height, thick, 'plaster'));
+    if (kind === 'window') {
+      out.push(box(c, 0, z, w, sill, thick, 'plaster'), box(c, sill, z, w, top - sill, 0.08, 'glass', 1), box(c, top, z, w, height - top, thick, 'plaster'));
+    } else {
+      out.push(box(c, 2.7, z, w, height - 2.7, thick, 'plaster'), box(c, 0, z, w, 2.7, 0.1, 'oak'));
+    }
+    cursor = b;
+  }
+  if (x1 > cursor) out.push(box((cursor + x1) / 2, 0, z, x1 - cursor, height, thick, 'plaster'));
+  return out;
+}
+
+const fabric: FabricPart[] = [
+  /* the ground under all, and the floors */
+  box(0, -0.12, 4, 90, 0.06, 50, 'earth'),
+  box(0, -0.06, 0, 2 * HX, 0.06, 2 * HZ, 'parquet'),
+  box(0, -0.06, (CZ0 + CZ1) / 2, 2 * CX, 0.06, CZ1 - CZ0, 'parquet'),
+  /* the hall: windows to the north, doors to the corridor in the south wall, end walls */
+  ...wallX(-HZ - T / 2, -HX - T, HX + T, HH, T, [-15, -9, -3, 3, 9, 15].map((c) => [c, 2.2, 'window'] as [number, number, 'window'])),
+  ...wallX(HZ + T / 2, -HX - T, HX + T, HH, T, [[-12, 2.0, 'door'], [0, 2.4, 'door'], [12, 2.0, 'door']]),
+  box(-HX - T / 2, 0, 0, T, HH, 2 * HZ, 'plaster'), box(HX + T / 2, 0, 0, T, HH, 2 * HZ, 'plaster'),
+  box(0, HH, 0, 2 * HX + 2 * T, 0.4, 2 * HZ + 2 * T, 'plaster'),
+  /* the white columns in two rows and the entablature they carry */
+  ...COLS.flatMap((x) => [-6.4, 6.4].map((z) => ({ kind: 'cylinder' as const, at: [x, 0, z] as [number, number, number], size: [0.8, 7.9, 0.8] as [number, number, number], material: 'marble' as const }))),
+  ...[-6.4, 6.4].map((z) => box(-1.2, 7.9, z, 31, 0.9, 1.1, 'marble')),
+  /* the chandeliers: a gilt ring hung over the floor between the columns */
+  ...[-11, -1, 9].map((x) => ({ kind: 'cylinder' as const, at: [x, 6.6, 0] as [number, number, number], size: [2.2, 0.35, 2.2] as [number, number, number], material: 'gilt' as const })),
+  /* the presidium's stage at the east end, its table, and the delegates' benches in rows */
+  box(HX - 3.2, 0, 0, 6.4, 0.9, 2 * HZ - 1, 'board'),
+  box(HX - 3.4, 0.9, 0, 1.0, 0.78, 7, 'cloth'),
+  ...[-14, -12.4, -10.8, -9.2, -7.6, -6, -4.4, -2.8, -1.2, 0.4, 2, 3.6, 5.2, 6.8, 8.4, 10].flatMap((x) => [
+    box(x, 0, -2.9, 0.45, 0.45, 4.6, 'oak'), box(x - 0.2, 0.45, -2.9, 0.06, 0.5, 4.6, 'oak'),
+    box(x, 0, 2.9, 0.45, 0.45, 4.6, 'oak'), box(x - 0.2, 0.45, 2.9, 0.06, 0.5, 4.6, 'oak'),
+  ]),
+  /* the corridor: the hall's wall on the north, windows to the yard on the south, its ceiling, the rooms' doors */
+  ...wallX(CZ1 + T / 2, -CX, CX, CH, T, [-26, -18, -10, -2, 6, 14, 22].map((c) => [c, 1.8, 'window'] as [number, number, 'window']), 1.0, 4.2),
+  box(0, CH, (CZ0 + CZ1) / 2, 2 * CX, 0.3, CZ1 - CZ0 + 2 * T, 'plaster'),
+  box(-CX - T / 2, 0, (CZ0 + CZ1) / 2, T, CH, CZ1 - CZ0, 'plaster'), box(CX + T / 2, 0, (CZ0 + CZ1) / 2, T, CH, CZ1 - CZ0, 'plaster'),
+  ...wallX(CZ0 - 0.05, -CX, -HX - T, CH, 0.1, [[-26, 1.6, 'door']]),
+  ...wallX(CZ0 - 0.05, HX + T, CX, CH, 0.1, [[26, 1.6, 'door']]),
+  /* the table by the corridor's window where the telephone stands */
+  box(-22, 0, CZ1 - 0.9, 1.6, 0.76, 0.8, 'oak'),
+];
+
+export const petrograd1917: RoomScene = {
+  schemaVersion: '2.5',
+  id: 'petrograd-1917',
+  place: 'Петербург',
+  title: 'Смольный: ночь II съезда Советов',
+  year: 1917,
+  date: '1917-11-08',
+  hour: 23,
+  lat: 59.9464,
+  lng: 30.3964,
+  calendar: 'julian',
+  dateLine: 'ночь с 26 на 27 октября (с 8 на 9 ноября) 1917 года',
+  lede: yes('Великая российская революция. Петроград, Смольный: в белоколонном зале заседает II Всероссийский съезд Советов. Этой ночью он примет Декрет о земле.',
+    at('bogdanova', 'заглавие', 'S'), at('amosova', 'аннотация', 'S'), at('lutsky', 'начало статьи', 'S')),
+  spaces: [
+    { id: 'hall', name: 'Актовый зал', kind: 'interior', bounds: [-HX + 0.6, HX - 6.8, -HZ + 0.6, HZ - 0.6], ceiling: HH - 0.3,
+      blocks: [[-14.3, 10.3, -5.3, -0.5], [-14.3, 10.3, 0.5, 5.3]],
+      eye: [-17.4, 1.7, 0], aim: [8, 2.6, 0], fov: 60,
+      doors: [{ to: 'corridor', at: [0, HZ - 0.7], label: 'В коридор' }] },
+    { id: 'corridor', name: 'Коридор', kind: 'interior', bounds: [-CX + 0.6, CX - 0.6, CZ0 + 0.5, CZ1 - 0.5], ceiling: CH - 0.2,
+      eye: [-28, 1.7, (CZ0 + CZ1) / 2], aim: [6, 1.7, (CZ0 + CZ1) / 2], fov: 58,
+      doors: [{ to: 'hall', at: [0, CZ0 + 0.5], label: 'В зал' }] },
+  ],
+  fabric: {
+    parts: fabric,
+    measure: ours('Белоколонный актовый зал, где осенью 1917 года заседал II съезд Советов, и коридор при нём построены приблизительно: обмеров в этой сессии не прочитано.',
+      'Зал назван по статье о музее Смольного (Вопросы музеологии, 2020, аннотация). Размеры, число колонн, окна и коридор — допущение.',
+      at('amosova', 'аннотация', 'S')),
+    reconstructed: [
+      'Зал 38 × 18 м и высотой 9,5 м, два ряда по десять белых колонн, шесть окон на север — допущение; обмерный план Смольного не прочитан.',
+      'Сцена президиума у восточной стены, стол под сукном, скамьи рядами и три люстры — допущение.',
+      'Коридор вдоль южной стены зала (64 × 4,6 м), его окна и двери комнат — допущение; где в здании работал Военно-революционный комитет, не сверено.',
+      'Час (23:00 по петроградскому времени) выбран внутри «ночи с 26 на 27 октября», названной в источнике; точного часа принятия декретов прочитанные источники не дают.',
+      'Погода не показана: суточной записи за 26 октября (8 ноября) 1917 года не найдено. Ветер в звуке — по строке поэмы, без цифр.',
+      'Лист с декретами показан газетным листом; в какой газете и в какой день они напечатаны, не сверено.',
+    ],
+  },
+  items: [
+    {
+      id: 'decree-land', name: 'Декрет о земле', shape: 'manuscript', space: 'hall', at: [HX - 3.5, 1.68, -1.2], turn: 90, feel: 'paper', lenses: ['history', 'society'],
+      caption: yes('Декрет о земле принят на втором заседании съезда, в ночь с 26 на 27 октября 1917 года.', at('lutsky', 'начало статьи', 'S')),
+      detail: yes('Статья 1: «Помещичья собственность на землю отменяется немедленно без всякого выкупа». В статью 4 вошёл крестьянский наказ о земле. Составил декрет В. И. Ленин.',
+        at('lutsky', 'начало статьи (цитата декрета по статье)', 'S')),
+      action: { verb: 'Огласить', done: 'Декрет оглашён', states: 2 },
+    },
+    {
+      id: 'decrees', name: 'Первые декреты', shape: 'newspaper', space: 'hall', at: [HX - 3.5, 1.68, 1.4], turn: 90, feel: 'paper', lenses: ['history', 'society'],
+      caption: yes('Первые декреты II съезда Советов — о мире, о земле и о власти Советов.', at('kallin', 'аннотация', 'S')),
+      detail: yes('Декрет о мире по-разному восприняли и союзники: французская военная миссия в России отнеслась к новой власти с недоверием — так это видно по документам архивов Франции.',
+        at('babintsev', 'аннотация', 'S')),
+      action: { verb: 'Развернуть лист', done: 'Лист развёрнут', states: 2 },
+    },
+    {
+      id: 'presidium', name: 'Стол президиума', shape: 'table', space: 'hall', at: [HX - 5.2, 0.9, 0], turn: 90, feel: 'wood', lenses: ['society'],
+      caption: yes('Съезд создал новое правительство — Совет народных комиссаров.', at('kallin', 'аннотация', 'S')),
+      detail: yes('О составе первого советского правительства на съезде спорили большевики и лидеры других партий.', at('panin', 'аннотация', 'S')),
+    },
+    {
+      id: 'inkwell', name: 'Чернильница', shape: 'inkwell', space: 'hall', at: [HX - 3.3, 1.68, 0.2], feel: 'glass', lenses: ['history'],
+      caption: yes('Текст Декрета о земле составил В. И. Ленин; в него вошёл крестьянский наказ.', at('lutsky', 'начало статьи', 'S')),
+    },
+    {
+      id: 'chair', name: 'Скамья делегатов', shape: 'chair', space: 'hall', at: [-15.4, 0, 3.6], turn: 90, feel: 'wood', lenses: ['society', 'history'],
+      caption: yes('Съезд избрал ВЦИК. С ноября 1917 по июль 1918 года в его президиуме вместе работали большевики и левые эсеры.', at('kontsevoy', 'аннотация', 'S')),
+    },
+    {
+      id: 'telephone', name: 'Телефон', shape: 'telephone', space: 'corridor', at: [-22, 0.76, CZ1 - 0.9], feel: 'metal', lenses: ['science', 'history'],
+      caption: yes('Связь — первая цель: члену ВРК М. М. Лашевичу поручено с рабочими отрядами занять почту, телеграф и телефон.', at('mayak8n', 'т. 8, с. 443')),
+      action: { verb: 'Снять трубку', done: 'Трубка снята', states: 2 },
+    },
+    {
+      id: 'map', name: 'Карта Петрограда', shape: 'map', space: 'corridor', at: [-21.4, 0.76, CZ1 - 0.9], feel: 'paper', lenses: ['art', 'science'],
+      caption: once('«…да перед картой Антонов с Подвойским втыкают в места атак флажки» — так Смольный в ту ночь видит поэма «Хорошо!» (1927).',
+        'Поэма В. В. Маяковского; по примечаниям академического издания, о штурме он писал по воспоминаниям участников, прежде всего Н. И. Подвойского (ПСС, т. 8, с. 444).',
+        at('mayak8', 'т. 8, с. 255'), at('mayak8n', 'т. 8, с. 444')),
+      detail: yes('В. А. Антонов-Овсеенко и Н. И. Подвойский — члены Военно-революционного комитета Петроградского совета; они командовали отрядами, штурмовавшими Зимний дворец.',
+        at('mayak8n', 'т. 8, с. 444')),
+      action: { verb: 'Развернуть карту', done: 'Карта развёрнута', states: 2 },
+    },
+    {
+      id: 'notebook', name: 'Записная книжка поэта', shape: 'books', space: 'corridor', at: [-2, 0, CZ1 - 0.6], feel: 'paper', lenses: ['art'],
+      caption: once('«Моя революция. Пошел в Смольный. Работал. Все, что приходилось» — Маяковский об октябре 1917 года.',
+        'Автобиография «Я сам» (ПСС, т. 1, с. 25) — свидетельство самого поэта; другим документом его работа в Смольном нами не подтверждена.',
+        at('mayak1', 'т. 1, с. 25')),
+      action: { verb: 'Открыть книжку', done: 'Книжка открыта', states: 2 },
+    },
+  ],
+  quest: {
+    title: 'Ночь, когда меняется власть',
+    steps: [
+      { prompt: 'С чего начинают — с оружия или со связи? Найдите телефон в коридоре.', need: { looked: 'telephone' },
+        reveal: yes('Почта, телеграф и телефон: их занятие ВРК поручил М. М. Лашевичу во главе рабочих отрядов.', at('mayak8n', 'т. 8, с. 443')) },
+      { prompt: 'Разверните карту Петрограда рядом с телефоном.', need: { item: 'map', state: 1 },
+        reveal: yes('24 октября В. И. Ленин, переодетый и загримированный, пришёл в Смольный, где помещались Военно-революционный комитет и штаб восстания.', at('mayak8n', 'т. 8, с. 444')) },
+      { prompt: 'Вернитесь в зал и огласите Декрет о земле.', need: { item: 'decree-land', state: 1 },
+        reveal: yes('«Помещичья собственность на землю отменяется немедленно без всякого выкупа» — статья 1 декрета, принятого в ночь с 26 на 27 октября.', at('lutsky', 'начало статьи', 'S')) },
+    ],
+    finale: yes('За две ночи съезд принял декреты о мире, о земле и о власти Советов и образовал Совет народных комиссаров.', at('kallin', 'аннотация', 'S')),
+  },
+  eggs: [
+    { id: 'blok', item: 'notebook', title: '«Хорошо» и «сожгли»',
+      reveal: once('У костра перед Зимним Маяковский встретил Блока. «Нравится?» — «Хорошо», — сказал Блок и прибавил: «У меня в деревне библиотеку сожгли».',
+        'Статья В. В. Маяковского «Умер Александр Блок» (1921), ПСС, т. 12, с. 21; второго свидетеля разговора нет.',
+        at('mayak12', 'т. 12, с. 21')) },
+    { id: 'anthem', item: 'decrees', title: '«Это есть»',
+      reveal: once('«А в Смольном толпа… Впервые вместо: — и это будет… — пели: — и это есть наш последний…» — Маяковский, «Хорошо!».',
+        'Поэма 1927 года (ПСС, т. 8, с. 262) — художественный текст, не протокол.', at('mayak8', 'т. 8, с. 262')) },
+    { id: 'coats', item: 'map', title: 'Бушлаты, шинели, тулупы',
+      reveal: once('«А в двери — бушлаты, шинели, тулупы…» — так поэма одевает тех, кто в ту ночь вошёл в Зимний: матросы, солдаты, рабочие.',
+        '«Хорошо!», ПСС, т. 8, с. 261 — художественный текст; по нему одеты люди сцены.', at('mayak8', 'т. 8, с. 261')) },
+  ],
+  horizon: {
+    then: yes('До революции здесь Смольный институт благородных девиц; осенью 1917 года — Военно-революционный комитет и штаб восстания.',
+      at('amosova', 'аннотация', 'S'), at('mayak8n', 'т. 8, с. 444')),
+    today: {
+      ...yes('Сегодня в Смольном — администрация Санкт-Петербурга и музей: кабинет В. И. Ленина, белоколонный зал II съезда Советов, экспозиция о Смольном институте; с 2019 года — бункер под садом.',
+        at('amosova', 'аннотация', 'S')),
+      asof: '2020',
+    },
+  },
+  sametime: [
+    { id: 'winter-palace', date: '1917-10-25', place: 'Петроград, Зимний дворец',
+      line: yes('25 октября (7 ноября): Зимний взят, министры Временного правительства арестованы. Последнее заседание вёл министр А. И. Коновалов.',
+        at('kallin', 'аннотация', 'S'), at('mayak8n', 'т. 8, с. 444')) },
+    { id: 'aurora', date: '1917-10-24', place: 'Петроград, Нева',
+      line: yes('24 октября (6 ноября) по приказу ВРК команда крейсера «Аврора» привела корабль к Николаевскому мосту.', at('mayak8n', 'т. 8, с. 444')) },
+    { id: 'junkers', date: '1917-10-29', place: 'Петроград',
+      line: yes('29 октября (11 ноября) — восстание юнкеров в Петрограде.', at('plekhanov', 'заглавие', 'S')) },
+    { id: 'blok-commission', date: '1917', place: 'Петроград, Зимний дворец',
+      line: yes('Между Февралём и Октябрём в Зимнем работала Чрезвычайная следственная комиссия; среди тех, кто трудился здесь, — поэт Александр Блок.', at('konivets', 'аннотация', 'S')) },
+    { id: 'mayakovsky', date: '1917-10', place: 'Петроград, Смольный',
+      line: once('Маяковский: «Принимать или не принимать? Такого вопроса для меня… не было. Моя революция. Пошел в Смольный».', 'Автобиография «Я сам», ПСС, т. 1, с. 25.', at('mayak1', 'т. 1, с. 25')) },
+  ],
+  sound: [
+    { id: 'crowd', space: 'hall', gain: 0.55, note: ours('Гул переполненного зала, голоса с мест.', 'Съезд заседает ночью (Луцкий 1947); «А в Смольном толпа» — «Хорошо!», т. 8, с. 262. Звук синтезирован.') },
+    { id: 'steps', space: 'corridor', gain: 0.5, note: ours('Сапоги по паркету коридора.', 'Шинели и бушлаты — по «Хорошо!» (т. 8, с. 261); паркет — допущение. Звук синтезирован.') },
+    { id: 'wind', space: '*', gain: 0.3, note: ours('Ветер за окнами.', '«Дул, как всегда, октябрь ветрами» — «Хорошо!», т. 8, с. 254; суточной записи погоды нет. Звук синтезирован.') },
+  ],
+  people: [
+    { id: 'soldier', space: 'hall', dress: 'greatcoat-1917', pose: 'talk', at: [-16.2, -6.4], turn: 60, palette: [0x6b6a5c, 0x4d4a3c, 0x3a3328], height: 1.74,
+      note: ours('Делегат-солдат в шинели у колонны.', 'Одежда — по строке «бушлаты, шинели, тулупы» (Маяковский, «Хорошо!», ПСС, т. 8, с. 261); цвет серого сукна — допущение, снимков 1917 года мы не сверили.', at('mayak8', 'т. 8, с. 261')) },
+    { id: 'sailor', space: 'corridor', dress: 'sailor-1917', pose: 'walk', at: [-26, (CZ0 + CZ1) / 2], path: [[-26, (CZ0 + CZ1) / 2], [-4, (CZ0 + CZ1) / 2 - 0.6], [14, (CZ0 + CZ1) / 2]],
+      palette: [0x1b1e26, 0xe8e6df, 0x2a2f3c], height: 1.76,
+      note: ours('Матрос в бушлате идёт по коридору.', 'По строке «бушлаты, шинели, тулупы» («Хорошо!», т. 8, с. 261); команда «Авроры» — в примечаниях (т. 8, с. 444). Цвет — допущение.', at('mayak8', 'т. 8, с. 261'), at('mayak8n', 'т. 8, с. 444')) },
+    { id: 'worker', space: 'corridor', dress: 'worker-1917', pose: 'stand', at: [-20.6, CZ1 - 1.2], turn: 200, palette: [0x3a3128, 0x5a5048, 0x8a2a22], height: 1.7,
+      note: ours('Рабочий из отряда у стола с телефоном.', 'Рабочие отряды, посланные занять почту, телеграф и телефон (т. 8, с. 443); одежда — по строке о «тулупах» («Хорошо!», т. 8, с. 261), цвет — допущение.', at('mayak8n', 'т. 8, с. 443'), at('mayak8', 'т. 8, с. 261')) },
+    { id: 'delegate', space: 'hall', dress: 'suit-1917', pose: 'read', at: [HX - 6.4, 2.2], turn: 270, palette: [0x2a2a2c, 0xdedad0, 0x4a3a30], height: 1.72,
+      note: ours('Делегат у сцены читает текст декрета.', 'Делегаты в штатском — допущение; партийный состав съезда изучен (Панин 2014), но одежда по иконографии нами не сверена.', at('panin2', 'аннотация', 'S')) },
+    { id: 'delegate2', space: 'hall', dress: 'greatcoat-1917', pose: 'sit', at: [-6.8, -1.9], turn: 90, palette: [0x5f5e52, 0x4a4638, 0x30291f], height: 1.7,
+      note: ours('Солдат-делегат на скамье.', 'Как у первого солдата: «шинели» — «Хорошо!», т. 8, с. 261; цвет — допущение.', at('mayak8', 'т. 8, с. 261')) },
+  ],
+  view: 'city',
+  sources: [
+    { id: 'mayak1', sourceType: 'memoir', host: 'academic_edition', authorOrInstitution: 'В. В. Маяковский',
+      title: 'Я сам // Полное собрание сочинений: В 13 т. Т. 1. М.: Гос. изд-во худож. лит., 1955. Подготовка текста и примечания В. А. Катаняна',
+      year: 1955, url: 'https://feb-web.ru/feb/mayakovsky/texts/ms0/ms1/ms1-007-.htm' },
+    { id: 'mayak8', sourceType: 'literary_work', host: 'academic_edition', authorOrInstitution: 'В. В. Маяковский',
+      title: 'Хорошо! Октябрьская поэма (1927) // Полное собрание сочинений: В 13 т. Т. 8. М.: Гос. изд-во худож. лит., 1958',
+      year: 1958, url: 'https://feb-web.ru/feb/mayakovsky/texts/ms0/ms8/ms8-233-.htm' },
+    { id: 'mayak8n', sourceType: 'academic_monograph', host: 'academic_edition', authorOrInstitution: 'ИМЛИ АН СССР',
+      title: 'Примечания к поэме «Хорошо!» // В. В. Маяковский. Полное собрание сочинений: В 13 т. Т. 8. М.: Гос. изд-во худож. лит., 1958. С. 439—446',
+      year: 1958, url: 'https://feb-web.ru/feb/mayakovsky/texts/ms0/ms8/ms8-415-.htm' },
+    { id: 'mayak12', sourceType: 'memoir', host: 'academic_edition', authorOrInstitution: 'В. В. Маяковский',
+      title: 'Умер Александр Блок (1921) // Полное собрание сочинений: В 13 т. Т. 12. М.: Гос. изд-во худож. лит., 1959',
+      year: 1959, url: 'https://feb-web.ru/feb/mayakovsky/texts/ms0/msc/msc-021-.htm' },
+    { id: 'lutsky', sourceType: 'academic_monograph', authorOrInstitution: 'Е. Луцкий',
+      title: 'Борьба вокруг декрета «О земле» (ноябрь — декабрь 1917 г.) // Вопросы истории. 1947',
+      year: 1947, note: 'Прочитан начальный абзац статьи, приведённый как аннотация (OpenAlex), 16.12.2026; номер журнала не сверен. Оценочные формулы статьи 1947 года на экран не перенесены.' },
+    { id: 'kallin', sourceType: 'academic_monograph', authorOrInstitution: 'И. В. Каллин, В. И. Соколова',
+      title: 'How it was: results and lessons of the main events of 1917 in the history of Russia // Исторический поиск. 2022. Т. 3, № 2. С. 5—19',
+      year: 2022, note: 'DOI 10.47026/2712-9454-2022-3-2-5-19; прочитана английская аннотация (OpenAlex), 16.12.2026; перевод редакции.' },
+    { id: 'amosova', sourceType: 'academic_monograph', authorOrInstitution: 'А. А. Амосова, Т. М. Конышева',
+      title: '«Объект „Павильон“»: переэкспозиция в бункере в Смольном к 75-летию Победы // Вопросы музеологии. 2020. Т. 11, № 2. С. 219—238',
+      year: 2020, note: 'DOI 10.21638/11701/spbu27.2020.207; прочитана английская аннотация (OpenAlex), 16.12.2026; русское заглавие дано в переводе редакции.' },
+    { id: 'bogdanova', sourceType: 'academic_monograph', authorOrInstitution: 'A. Bogdanova',
+      title: 'The Study of the Great Russian Revolution in the Light of Historical and Cultural Standard and the Newest Educational Literature on History in Secondary School',
+      year: 2017, note: 'DOI 10.5281/zenodo.1116638; прочитаны заглавие и аннотация (OpenAlex), 16.12.2026.' },
+    { id: 'kontsevoy', sourceType: 'academic_monograph', authorOrInstitution: 'И. А. Концевой',
+      title: 'Опыт двухпартийности: большевики и левые эсеры в Президиуме ВЦИК II—IV созывов // Вестник Томского государственного университета. История. 2017. № 45',
+      year: 2017, note: 'DOI 10.17223/19988613/45/4; прочитана аннотация (OpenAlex), 16.12.2026.' },
+    { id: 'panin', sourceType: 'academic_monograph', authorOrInstitution: 'Е. В. Панин',
+      title: 'Discussions about creation of 1st Soviet government at II All-Russian Congress of Soviets // Известия МГТУ «МАМИ». 2014',
+      year: 2014, note: 'DOI 10.17816/2074-0530-67425; прочитана аннотация (OpenAlex), 16.12.2026; перевод редакции.' },
+    { id: 'panin2', sourceType: 'academic_monograph', authorOrInstitution: 'Е. В. Панин',
+      title: 'Party composition of the II Congress of Soviets // Известия МГТУ «МАМИ». 2014',
+      year: 2014, note: 'DOI 10.17816/2074-0530-67411; прочитана аннотация (OpenAlex), 16.12.2026.' },
+    { id: 'babintsev', sourceType: 'academic_monograph', authorOrInstitution: 'В. А. Бабинцев, Ю. М. Галкина, В. П. Бабинцев',
+      title: 'Декрет о мире и его последствия в восприятии сотрудников французской военной миссии в России. Электронный научный архив УрФУ',
+      year: 2016, note: 'Прочитана аннотация (OpenAlex), 16.12.2026.' },
+    { id: 'plekhanov', sourceType: 'academic_monograph', authorOrInstitution: 'А. А. Плеханов',
+      title: '«Господа юнкера, с кем вы были вчера?» (Восстание юнкеров в Петрограде 29 октября 1917 г. глазами участников и очевидцев) // Вопросы национальных и федеративных отношений. 2021',
+      year: 2021, note: 'DOI 10.35775/psi.2021.67.2.003; прочитано заглавие (OpenAlex), 16.12.2026.' },
+    { id: 'konivets', sourceType: 'academic_monograph', authorOrInstitution: 'А. В. Конивец',
+      title: 'The Winter Palace and the Hermitage from the Extraordinary Commission of Inquiry to the Bolshevik Assault // Известия Уральского федерального университета. Сер. 2. 2018. Т. 20, № 2 (175). С. 137—154',
+      year: 2018, note: 'DOI 10.15826/izv2.2018.20.2.031; прочитана английская аннотация (OpenAlex), 16.12.2026; перевод редакции.' },
+  ],
+  gaps: [
+    'Горки (1918—1922) не показаны: источник о доме и его комнатах в этой сессии не прочитан.',
+    'Текст декретов по изданию 1917 года (Президентская библиотека, «Известия») не сверен: сайт библиотеки не открылся. Статья 1 Декрета о земле приведена по статье Е. Луцкого (1947).',
+    'Точный час принятия Декрета о мире и Декрета о земле прочитанными источниками не установлен; на экране — «ночь с 26 на 27 октября».',
+    'Погода 25—27 октября 1917 года не дана: суточной записи не найдено.',
+    'Обмерный план Смольного не прочитан: зал и коридор построены приблизительно.',
+    'Люди одеты по строкам поэмы Маяковского, а не по снимкам: фотографии Петрограда 1917 года (Библиотека Конгресса) в этой сессии не открылись.',
+    'Зимний дворец, «Аврора» и улицы Петрограда в эту сцену не входят — они в синхронии.',
+  ],
+};

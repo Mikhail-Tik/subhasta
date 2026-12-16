@@ -85,6 +85,9 @@ export const TRUSTED_HOSTS: readonly string[] = [
   'rijksmuseum.nl',             // Rijksmuseum (Амстердам): открытый доступ
   'nga.gov',                    // National Gallery of Art (Вашингтон): открытый доступ
   'metmuseum.org',              // The Metropolitan Museum of Art: Open Access
+  'britishmuseum.org',          // The British Museum (Лондон): страницы собрания и истории музея
+  'spbu.ru',                    // Санкт-Петербургский государственный университет: Музей-архив Д. И. Менделеева
+  'doi.org',                    // DOI Foundation: постоянная ссылка на статью рецензируемого журнала у её издателя
   'culture.ru',                 // «Культура.РФ», портал Министерства культуры: музейные предметы
   /* maps and data named as such */
   'naturalearthdata.com', 'github.com', 'raw.githubusercontent.com', 'cran.r-project.org',

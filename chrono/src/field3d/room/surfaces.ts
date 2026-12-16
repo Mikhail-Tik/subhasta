@@ -1,0 +1,65 @@
+/* field3d/room/surfaces.ts — the painted surfaces delivered to the scene: a small pool of workers paints them one by one after the
+   first frame (field3d/room/textures.ts), the buffers are kept for the next visit (painting is the slow part; uploading is not),
+   and each visit makes its own textures from them and disposes of them when it leaves (CLAUDE.md §6). */
+
+import * as THREE from 'three';
+import type { Material } from '../../types/sandbox';
+import { paintSurface, type Surface } from './textures';
+import Painter from './texworker?worker&inline';
+
+const cache = new Map<string, Surface>();
+const pending = new Map<string, ((s: Surface | null) => void)[]>();
+let pool: Worker[] | null = null, next = 0;
+
+function workers(): Worker[] {
+  if (pool) return pool;
+  pool = [];
+  try {
+    const n = Math.max(1, Math.min(3, (navigator.hardwareConcurrency || 2) - 1));
+    for (let i = 0; i < n; i++) {
+      const w = new Painter();
+      w.onmessage = (e: MessageEvent<Surface & { none?: boolean }>) => settle(e.data.kind, e.data.size, e.data.none ? null : e.data);
+      pool.push(w);
+    }
+  } catch { pool = []; }
+  return pool;
+}
+function settle(kind: Material, size: number, s: Surface | null) {
+  const key = kind + '@' + size;
+  if (s) cache.set(key, s);
+  for (const f of pending.get(key) ?? []) f(s);
+  pending.delete(key);
+}
+
+/** The surface of a material at a size: at once from the cache, else painted in a worker (or, without workers, in an idle slice). */
+export function requestSurface(kind: Material, size: number): Promise<Surface | null> {
+  const key = kind + '@' + size, hit = cache.get(key);
+  if (hit) return Promise.resolve(hit);
+  return new Promise((resolve) => {
+    const list = pending.get(key);
+    if (list) { list.push(resolve); return; }
+    pending.set(key, [resolve]);
+    const pool = workers();
+    if (pool.length) pool[next++ % pool.length]!.postMessage({ kind, size });
+    else setTimeout(() => settle(kind, size, paintSurface(kind, size)), 0);
+  });
+}
+
+/** Textures of a painted surface: the albedo (sRGB; alpha = roughness) and the normal map, repeating, mip-mapped. */
+export function texturesOf(s: Surface): { map: THREE.DataTexture; normalMap: THREE.DataTexture } {
+  const make = (data: Uint8Array, srgb: boolean) => {
+    const t = new THREE.DataTexture(data, s.size, s.size, THREE.RGBAFormat);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.magFilter = THREE.LinearFilter;
+    t.minFilter = THREE.LinearMipmapLinearFilter;
+    t.generateMipmaps = true;
+    t.anisotropy = 4;
+    t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+    t.needsUpdate = true;
+    return t;
+  };
+  return { map: make(s.albedo, true), normalMap: make(s.normal, false) };
+}
+
+/** Pixels a side for the quality tier: 1024 at high, 512 balanced, 256 lite. */
+export const surfaceSize = (tier: string): number => (tier === 'high' ? 1024 : tier === 'low' ? 256 : 512);

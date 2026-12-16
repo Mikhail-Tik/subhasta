@@ -17,6 +17,10 @@ export interface RoomUiOps {
   take(id: string): void;
   act(id: string): void;
   drop(): void;
+  /** «Взять в руки» ↔ back to looking at it in its place */
+  hand(): void;
+  /** «Полёт» ↔ «Пешком» (F) */
+  fly(): void;
   sound(on: boolean): void;
   quality(q: string): void;
 }
@@ -36,6 +40,7 @@ const button = (cls: string, text: string, label: string, on: () => void): HTMLB
   return b;
 };
 const EVIDENCE: Record<Sourced['evidence'], string> = { confirmed: 'подтверждено', mentioned: 'упоминается', reconstruction: 'реконструкция' };
+const yearOf = (y: number) => (y < 0 ? `${-y} до н. э.` : String(y));
 const fmtHour = (h: number) => `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.round((h % 1) * 60)).padStart(2, '0')}`;
 
 /** The «Источник +» reading of a line: its evidence label, its places in the editions, and for a reconstruction its basis. */
@@ -59,7 +64,10 @@ function sourcesOf(scene: RoomScene, line: Sourced): HTMLElement {
   return box;
 }
 
-export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal, ops: RoomUiOps) {
+/** A stop of the time machine, for the line of epochs in «В это же время». */
+export interface Stop { id: string; title: string; year: number; place: string }
+
+export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal, ops: RoomUiOps, stops: Stop[] = []) {
   const root = el('div', 'rm');
   const style = el('style');
   style.textContent = css;
@@ -90,7 +98,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
   const horizon = el('div', 'rm-seg');
   horizon.setAttribute('role', 'group');
   horizon.setAttribute('aria-label', 'Горизонт времени');
-  const hz: [Horizon, string, string][] = [['then', 'Тогда', `${scene.year}: эпоха 1:1`], ['today', 'Сегодня', 'Этот же адрес сегодня (ON VIEW)'],
+  const hz: [Horizon, string, string][] = [['then', 'Тогда', `${yearOf(scene.year)}: эпоха 1:1`], ['today', 'Сегодня', 'Этот же адрес сегодня (ON VIEW)'],
     ['vector', 'Вектор', 'Прогноз, сделанный тогда, и что из него вышло']];
   const hzButtons = hz.filter(([h]) => h !== 'vector' || scene.horizon.vector).map(([h, text, label]) => {
     const b = button('', text, label, () => ops.horizon(h));
@@ -123,6 +131,13 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     doors.append(b);
     return b;
   });
+  /* the eye: walking at 1.7 m or flying over the roofs (F); the height shown while in the air */
+  const flyBox = el('div', 'rm-seg rm-fly');
+  const flyBtn = button('', 'Полёт · F', 'Полёт: взлететь над сценой (клавиша F)', () => ops.fly());
+  flyBtn.setAttribute('aria-pressed', 'false');
+  const alt = el('span', 'rm-mono rm-alt');
+  alt.hidden = true;
+  flyBox.append(flyBtn, alt);
   const tools = el('div', 'rm-seg rm-tools');
   let soundOn = false;
   const sound = button('', 'Звук', 'Звук эпохи', () => { soundOn = !soundOn; sound.setAttribute('aria-pressed', String(soundOn)); ops.sound(soundOn); });
@@ -134,7 +149,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
   for (const [v, t] of [['auto', 'Авто'], ['high', 'High'], ['mid', 'Balanced'], ['low', 'Lite']]) quality.add(new Option(t, v));
   quality.addEventListener('change', () => ops.quality(quality.value), { signal });
   tools.append(same, src, sound, quality);
-  bar.append(horizon, clock, lenses, doors, tools);
+  bar.append(horizon, clock, lenses, doors, flyBox, tools);
   /* the sheet: the thing in hand, the horizon, «В это же время», the sources — one at a time, on the right or from below */
   const sheet = el('aside', 'rm-sheet');
   sheet.hidden = true;
@@ -166,10 +181,24 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     sheet.replaceChildren();
     sheet.hidden = false;
     if (what === 'same') {
-      sheet.append(header(`В это же время · ${scene.year}`, close));
+      sheet.append(header(`В это же время · ${yearOf(scene.year)}`, close));
       for (const s of scene.sametime) {
         const row = el('div', 'rm-same');
-        row.append(el('p', 'rm-mono', `${s.date} · ${s.place}`), el('p', '', s.line.text), more(s.line));
+        row.append(el('p', 'rm-mono', `${s.date.replace(/^-0*(\d+).*/, '$1 до н. э.')} · ${s.place}`), el('p', '', s.line.text), more(s.line));
+        sheet.append(row);
+      }
+      /* the line of epochs: every stop of the time machine, oldest first, this one marked; a touch goes there */
+      const line = stops.filter((s) => s.id !== scene.id).sort((a, b) => a.year - b.year);
+      if (line.length) {
+        sheet.append(el('h3', '', 'Машина времени · строка эпох'));
+        const row = el('div', 'rm-epochs');
+        for (const s of [...line, { id: scene.id, title: scene.title, year: scene.year, place: scene.place }].sort((a, b) => a.year - b.year)) {
+          const a = el('a', s.id === scene.id ? 'rm-epoch rm-epoch-here' : 'rm-epoch');
+          a.href = '#ground-' + s.id;
+          a.append(el('b', 'rm-mono', yearOf(s.year)), el('span', '', `${s.place} · ${s.title}`));
+          if (s.id === scene.id) a.setAttribute('aria-current', 'page');
+          row.append(a);
+        }
         sheet.append(row);
       }
     } else {
@@ -198,19 +227,29 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       }
     }
   }
-  function showItem(item: RoomItem) {
+  function showItem(item: RoomItem, inHand: boolean) {
     showing = 'item';
     sheet.replaceChildren();
     sheet.hidden = false;
     sheet.append(header(item.name, () => ops.drop()));
-    sheet.append(el('p', 'rm-hint', 'Поворот — перетаскивание, ближе — колесо или щипок'));
-    sheet.append(el('p', 'rm-cap', item.caption.text));
+    /* the four steps of a thing: look at it where it lies, take it into the hand, turn it, use it */
+    const steps = el('div', 'rm-steps');
+    steps.setAttribute('role', 'group');
+    steps.setAttribute('aria-label', 'Что сделать с предметом');
+    const look = button('', 'Наблюдать', 'Рассмотреть на месте', () => { if (inHand) ops.hand(); });
+    look.setAttribute('aria-pressed', String(!inHand));
+    const take = button('', 'Взять в руки · H', 'Взять в руки и покрутить', () => { if (!inHand) ops.hand(); });
+    take.setAttribute('aria-pressed', String(inHand));
+    steps.append(look, take);
     if (item.action) {
       const on = (current.acts[item.id] ?? 0) > 0;
-      const b = button('rm-act', on ? item.action.done : item.action.verb, item.action.verb, () => ops.act(item.id));
+      const b = button('rm-act', on ? item.action.done : `Применить: ${item.action.verb.toLowerCase()}`, item.action.verb, () => ops.act(item.id));
       b.setAttribute('aria-pressed', String(on));
-      sheet.append(b);
+      steps.append(b);
     }
+    sheet.append(steps);
+    sheet.append(el('p', 'rm-hint', inHand ? 'Покрутите: перетаскивание во все стороны; ближе — колесо' : 'Обход — перетаскивание, ближе — колесо или щипок'));
+    sheet.append(el('p', 'rm-cap', item.caption.text));
     if (item.detail) sheet.append(el('p', 'rm-detail', item.detail.text));
     sheet.append(more(item.detail ?? item.caption));
     const egg = scene.eggs.find((e) => e.item === item.id);
@@ -264,7 +303,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
   let lastStep = -1;
   return {
     /** the state changed: the bar, the marks, the quest, the sheet follow */
-    show(state: SandboxState, holding: string) {
+    show(state: SandboxState, holding: string, inHand = false) {
       const prevLooked = current.looked;
       current = state;
       for (const b of hzButtons) b.setAttribute('aria-pressed', String(b.dataset.h === state.horizon));
@@ -281,7 +320,8 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       }
       held = holding;
       const item = scene.items.find((i) => i.id === holding);
-      if (item) showItem(item);
+      root.dataset.hand = String(inHand);
+      if (item) showItem(item, inHand);
       else if (showing === 'item') close();
       if (!holding) showHorizon(state.horizon);
     },
@@ -295,6 +335,16 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       }
     },
     setQuality(q: string) { quality.value = q; },
+    setFlying(up: boolean) {
+      flyBtn.textContent = up ? 'Пешком · F' : 'Полёт · F';
+      flyBtn.setAttribute('aria-pressed', String(up));
+      flyBtn.setAttribute('aria-label', up ? 'Спуститься и идти пешком, 1,7 м (клавиша F)' : 'Полёт: взлететь над сценой (клавиша F)');
+    },
+    /** the height of the eye in flight, metres; null on foot */
+    altitude(h: number | null) {
+      alt.hidden = h === null;
+      if (h !== null) { const t = `↑ ${Math.round(h)} м`; if (alt.textContent !== t) alt.textContent = t; }
+    },
     get open() { return !sheet.hidden; },
   };
 }

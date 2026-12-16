@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 type V3 = [number, number, number];
+const dist = (a: V3, b: V3) => Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
 class Kit {
   parts: THREE.BufferGeometry[] = [];
   private add(g: THREE.BufferGeometry, color: number, at: V3, turn: V3 = [0, 0, 0], glow = 0): this {
@@ -27,8 +28,41 @@ class Kit {
   ball(r: number, color: number, at: V3, sy = 1, glow = 0) { return this.add(new THREE.SphereGeometry(r, 18, 12).scale(1, sy, 1), color, at, undefined, glow); }
   ring(r: number, t: number, color: number, at: V3, turn?: V3) { return this.add(new THREE.TorusGeometry(r, t, 8, 24), color, at, turn); }
   /** a lathe profile: [radius, height] from the foot up */
-  lathe(profile: [number, number][], color: number, at: V3, glow = 0) {
-    return this.add(new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r, y)), 24), color, at, undefined, glow);
+  lathe(profile: [number, number][], color: number, at: V3, glow = 0, seg = 24) {
+    return this.add(new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r, y)), seg), color, at, undefined, glow);
+  }
+  /** any geometry made in place */
+  put(g: THREE.BufferGeometry, color: number, at: V3, turn?: V3, glow = 0) { return this.add(g, color, at, turn, glow); }
+  /** a torus or a part of one (a handle, a band, a rim), in the xy plane before its turn */
+  arc(r: number, t: number, color: number, at: V3, turn?: V3, arc = Math.PI * 2, radial = 6, tubular = 24, glow = 0) {
+    return this.add(new THREE.TorusGeometry(r, t, radial, tubular, arc), color, at, turn, glow);
+  }
+  /** a box with its edges eased: three boxes stacked crosswise, as a chamfer */
+  bevel(w: number, h: number, d: number, e: number, color: number, at: V3, turn?: V3, glow = 0) {
+    return this.box(w, h - 2 * e, d - 2 * e, color, at, turn, glow).box(w - 2 * e, h, d - 2 * e, color, at, turn, glow).box(w - 2 * e, h - 2 * e, d, color, at, turn, glow);
+  }
+  /** a flat mark lying face up (a line of text, a river on a map): two triangles */
+  flat(w: number, d: number, color: number, at: V3, turn?: V3, glow = 0) {
+    return this.add(new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2), color, at, turn, glow);
+  }
+  /** a geometry made along +y about its middle, set between two points */
+  span(g: THREE.BufferGeometry, a: V3, b: V3, color: number, glow = 0) {
+    const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize();
+    g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d));
+    return this.add(g, color, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], undefined, glow);
+  }
+  /** a square rod between two points */
+  rod(a: V3, b: V3, w: number, color: number, glow = 0) { return this.span(new THREE.BoxGeometry(w, dist(a, b), w), a, b, color, glow); }
+  /** a round rod between two points, r0 at a and r1 at b */
+  stick(a: V3, b: V3, r0: number, r1: number, color: number, seg = 10, glow = 0) {
+    return this.span(new THREE.CylinderGeometry(r1, r0, dist(a, b), seg, 1), a, b, color, glow);
+  }
+  /** a part built in its own frame, then turned and set in place */
+  group(build: (k: Kit) => void, at: V3, turn: V3 = [0, 0, 0]): this {
+    const sub = new Kit();
+    build(sub);
+    for (const g of sub.parts) { g.rotateX(turn[0]); g.rotateY(turn[1]); g.rotateZ(turn[2]); g.translate(at[0], at[1], at[2]); this.parts.push(g); }
+    return this;
   }
   done(): THREE.BufferGeometry {
     const g = mergeGeometries(this.parts, false)!;
@@ -43,6 +77,68 @@ const CLAY = 0xb08a66, BRASS = 0xb5934a, FIRE = 0xff8a3a;
 
 /** smalt: the opaque coloured glass of Lomonosov's mosaics, in the hues his experiments sought (the palette is a reconstruction) */
 const SMALT = [0x7b1f1f, 0xb5432a, 0xd09a2e, 0x3f6b3a, 0x2c4f7c, 0x5b3a6e, 0xc8b78f, 0x1f3a3a];
+
+/* the stuff of the later rooms: stone and clay of Urartu and Rome, bronze as found (its patina) and as it shone, the furniture of a
+   19th-century study */
+const BASALT = 0x4a4743, CUT = 0x1b1a18, GOLD = 0xd4af37, TERRA = 0xa65f3d, BRONZE = 0xb08445, PATINA = 0x617a66, SILVER = 0xc2bdb2;
+const MARBLE = 0xe9e4d9, LIMESTONE = 0xcfc5b2, WAX = 0x2a2119, BONE = 0xd9ccae, BLACK = 0x1b1a19, NICKEL = 0xb8b5ac, ENAMEL = 0xf1ede3;
+const MAHOGANY = 0x5b2d1d, WALNUT = 0x6b4226, LEATHER = 0x6b3b22, CRIMSON = 0x8c2222, PAPYRUS = 0xd8c595, PARCHMENT = 0xe6d8b8;
+const CARD = 0xf2eee3, STEEL = 0x8d9296, MERCURY = 0x9ea4a8, COBALT = 0x2c4f7c, WICK = 0x2b241d;
+
+/** a fixed scatter in [0, 1): the same numbers on every build (no Math.random) */
+function hash(n: number): number {
+  let x = Math.imul((n | 0) ^ 0x9e3779b9, 0x85ebca6b);
+  x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35); x ^= x >>> 16;
+  return (x >>> 0) / 4294967296;
+}
+/** a value along a polyline of [x, y] pairs sorted by x */
+function interp(pts: readonly (readonly [number, number])[], x: number): number {
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1]!, [x1, y1] = pts[i]!;
+    if (x <= x1) return y0 + (y1 - y0) * Math.max(0, Math.min(1, (x - x0) / (x1 - x0 || 1)));
+  }
+  return pts[pts.length - 1]![1];
+}
+/** n things round a vertical axis at radius r and height y, each built in its own frame: x along the round, z outwards */
+function around(k: Kit, n: number, r: number, y: number, build: (sub: Kit, i: number) => void, phase = 0) {
+  for (let i = 0; i < n; i++) {
+    const f = phase + (i / n) * Math.PI * 2;
+    k.group((sub) => build(sub, i), [r * Math.cos(f), y, r * Math.sin(f)], [0, Math.PI / 2 - f, 0]);
+  }
+}
+/** a flat strip from a to b on a level plane at height y (a road, a river, a fold of cloth seen from above) */
+function strip(k: Kit, a: [number, number], b: [number, number], w: number, y: number, color: number) {
+  const dx = b[0] - a[0], dz = b[1] - a[1];
+  k.flat(Math.hypot(dx, dz) + w * 0.5, w, color, [(a[0] + b[0]) / 2, y, (a[1] + b[1]) / 2], [0, Math.atan2(-dz, dx), 0]);
+}
+/** rows of cuneiform in a face's own frame: u runs with the writing, v up; each wedge given by its head, direction and length. The
+ *  signs are the common groups of wedges (a horizontal, a vertical, the Winkelhaken, pairs), a pattern of the script, not a text. */
+function cuneiform(rows: number, width: number, rowH: number, seed: number, put: (u: number, v: number, ang: number, len: number) => void) {
+  const L = rowH * 0.5, gap = L * 0.35, D = -Math.PI / 2;
+  for (let r = 0; r < rows; r++) {
+    const v = -r * rowH;
+    for (let n = 0, u = 0; u < width - L * 1.2; n++) {
+      const kind = Math.floor(hash(seed + r * 131 + n * 17) * 6);
+      if (kind === 0) { put(u, v, 0, L); u += L; }
+      else if (kind === 1) { put(u, v + L / 2, D, L); u += L * 0.3; }
+      else if (kind === 2) { put(u, v, 0, L * 0.8); put(u + L * 0.85, v + L / 2, D, L); u += L * 1.15; }
+      else if (kind === 3) { put(u, v + L / 2, D, L); put(u + L * 0.35, v + L / 2, D, L); u += L * 0.65; }
+      else if (kind === 4) { put(u, v + L * 0.3, -Math.PI / 4, L * 0.6); u += L * 0.5; }
+      else { put(u, v + L * 0.28, 0, L * 0.7); put(u, v - L * 0.28, 0, L * 0.7); u += L * 0.7; }
+      u += gap;
+    }
+  }
+}
+/** the land of a terrestrial globe as blocks of latitude and longitude, in the tints of an engraved globe's colouring:
+ *  [south, north, west, east, colour] in degrees */
+const LAND: [number, number, number, number, number][] = [
+  [36, 70, -10, 40, 0xd9b38c], [55, 71, 5, 30, 0xd9b38c],
+  [5, 35, -17, 34, 0xd8c27a], [-35, 5, 10, 42, 0xd8c27a], [-25, -12, 43, 50, 0xd8c27a],
+  [12, 30, 36, 58, 0xc98f7a], [35, 75, 40, 140, 0xc98f7a], [8, 35, 68, 122, 0xc98f7a], [-8, 6, 96, 140, 0xc98f7a],
+  [-38, -12, 114, 153, 0xb7c48a],
+  [30, 70, -165, -55, 0xa9c08f], [15, 30, -115, -80, 0xa9c08f], [60, 82, -55, -20, 0xe8e3d6],
+  [-55, 10, -80, -35, 0xd6a77a], [-90, -68, -180, 180, 0xece8de],
+];
 
 export const SHAPES: Record<string, (state: number) => THREE.BufferGeometry> = {
   /** a reverberatory furnace of brick, an iron door, a hood over it; lit: the mouth glows and the door stands open */

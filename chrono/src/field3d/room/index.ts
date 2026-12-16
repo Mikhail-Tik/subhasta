@@ -1,9 +1,17 @@
 /* field3d/room — the engine of the time machine's 1:1 scenes (a laboratory, a study, a reading room, a square): a building and its
    yard from the scene's data, the things one takes up, the quest, the lenses, the horizon of time, the sound. It knows no scene by
-   name (CLAUDE.md §7): it reads a RoomScene (types/sandbox.ts). It borrows the page's renderer the way the Paris pilot does and gives
-   it back whole on dispose (geometries, materials, shadow maps, audio). */
+   name (CLAUDE.md §7): it reads a RoomScene (types/sandbox.ts, schema 2.5). It borrows the page's renderer the way the Paris pilot
+   does and gives it back whole on dispose (geometries, materials, textures, shadow maps, audio, the environment map).
+
+   What a reader can do, as a 15-year-old would want it: walk at 1.7 m (keys, a drag, a click on the floor), fly (F: up over the
+   roofs on a spring, down again where one is), and take any thing through four steps — look at it where it lies (an orbit),
+   take it into the hand (it comes up before the eye in its own light, with its sound), turn it every way (a drag that spins and
+   settles), use it (its action, and it goes back to its place). The picture: painted PBR surfaces (textures.ts), an environment
+   map for metal and glass, the sky of the hour, shafts of sun with dust from the windows, the fire's and the candles' light,
+   people of the time at work (people.ts), the far mountains (atmosphere.ts). Budget: ≤ 115 draws, DPR ≤ 1.5. */
 
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import type { RoomScene } from '../../types/sandbox';
 import { act, look, readState, writeState, glow, type SandboxState } from '../../core/sandbox';
 import { declination } from '../../core/sun';
@@ -11,16 +19,28 @@ import { FrameGate, softwareRenderer } from '../shared/frameGate';
 import { preference, remember, Resolution, tiers, type Quality } from '../shared/quality';
 import { buildFabric } from './fabric';
 import { SHAPES } from './props';
-import { EYE, roomCamera } from './camera';
+import { EYE, roomCamera, spring, type Bounds } from './camera';
 import { createRoomSound } from './sound';
-import { roomUi } from './ui';
+import { roomUi, type Stop } from './ui';
+import { buildPeople } from './people';
+import { buildShafts, buildSky, buildSkyline, panesOf } from './atmosphere';
+import { surfaceSize } from './surfaces';
+import { FEEL } from './props';
+
+/** The month and day of a scene's ISO date, the year allowed to be negative and expanded ('-000781-09-15': 782 BC). */
+export function partsOfDate(iso: string): { year: number; month: number; day: number } {
+  const m = /^([+-]?\d+)-(\d\d)-(\d\d)/.exec(iso);
+  return m ? { year: Number(m[1]), month: Number(m[2]), day: Number(m[3]) } : { year: 2000, month: 6, day: 21 };
+}
+/** «782 до н. э.» for a year before the era, the year itself after it. */
+export const yearLabel = (year: number): string => (year < 0 ? `${-year} до н. э.` : String(year));
 
 const D2R = Math.PI / 180;
 
 /** The sun in the scene's own axes (x east, y up, z south) at a local solar hour; its height in degrees. */
 export function sunLocal(dateIso: string, hour: number, lat: number): { dir: THREE.Vector3; altitude: number } {
-  const d = new Date(dateIso + 'T00:00:00Z');
-  const day = Math.floor((d.getTime() - Date.UTC(d.getUTCFullYear(), 0, 0)) / 864e5);
+  const { month, day: dom } = partsOfDate(dateIso);
+  const day = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334][month - 1]! + dom;
   const dec = declination(day) * D2R, phi = lat * D2R, h = 15 * (hour - 12) * D2R;
   const east = -Math.cos(dec) * Math.sin(h);
   const north = Math.cos(phi) * Math.sin(dec) - Math.sin(phi) * Math.cos(dec) * Math.cos(h);
@@ -39,9 +59,9 @@ export function lightOf(altitude: number) {
 /** The fire's flicker: a function of time only, so a frame at a second is the same however it was reached. */
 export const flicker = (t: number): number => 0.82 + 0.1 * Math.sin(t * 9.1) * Math.sin(t * 3.7 + 1) + 0.08 * Math.sin(t * 23.3) * Math.sin(t * 5.9);
 
-export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomScene, onFrame: (calls: number) => void) {
+export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomScene, onFrame: (calls: number) => void, stops: Stop[] = []) {
   const title = document.title;
-  document.title = `${data.title} · ${data.year} | ChronoGlobe`;
+  document.title = `${data.title} · ${yearLabel(data.year)} | ChronoGlobe`;
   const host = document.createElement('section');
   host.className = 'cg rm-host';
   host.style.cssText = 'position:absolute;inset:0;background:#07090d';
@@ -65,7 +85,17 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
   const fog = new THREE.Fog(0x9aa9b4, 30, 420);
   scene.fog = fog;
   /* the ground's colour under the sky: snow throws light back up into a yard and through the windows */
-  const winter = Number(data.date.slice(5, 7)) <= 3 || Number(data.date.slice(5, 7)) >= 11;
+  const month = partsOfDate(data.date).month;
+  const winter = (month <= 3 || month >= 11) && data.lat > 45;
+  /* an environment for metal, glass and polish to reflect: a neutral room of light, made once, no picture loaded */
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const roomEnv = new RoomEnvironment();
+  const envMap = pmrem.fromScene(roomEnv, 0.04).texture;
+  roomEnv.dispose?.();
+  pmrem.dispose();
+  scene.environment = envMap;
+  const sky = buildSky();
+  scene.add(sky.mesh);
   const hemi = new THREE.HemisphereLight(0xdde5ec, winter ? 0xb9c2c8 : 0x4a4136, 0.5);
   const sun = new THREE.DirectionalLight(0xfff1dc, 2);
   sun.castShadow = true;
@@ -75,9 +105,26 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.03;
   const fire = new THREE.PointLight(0xff7a2e, 0, 9, 1.6);
-  scene.add(hemi, sun, sun.target, fire);
-  const fabric = buildFabric(data.fabric, true);
+  /* a candle or a lamp set alight lights its corner; the hand's light is the thing-in-hand's own studio */
+  const lamp = new THREE.PointLight(0xffb066, 0, 5, 1.8);
+  const handLight = new THREE.DirectionalLight(0xfff4e6, 0);
+  const handRim = new THREE.DirectionalLight(0xbcd0ff, 0);
+  scene.add(hemi, sun, sun.target, fire, lamp, handLight, handLight.target, handRim, handRim.target);
+  const fabric = buildFabric(data.fabric, true, data.view ?? 'city');
   scene.add(fabric.group);
+  const shafts = buildShafts();
+  scene.add(shafts.mesh, shafts.dust);
+  const panes = panesOf(data.fabric.parts);
+  const skyline = buildSkyline(data.skyline ?? []);
+  if (skyline) scene.add(skyline.mesh);
+  const people = buildPeople(data.people ?? []);
+  if (people) scene.add(people.mesh);
+  /* the dimmed world behind the thing in hand: one plane before the eye, shown only while a thing is held */
+  const veil = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), new THREE.MeshBasicMaterial({ color: 0x07090d, transparent: true, opacity: 0, depthWrite: false, fog: false }));
+  veil.name = 'Вуаль';
+  veil.renderOrder = 20;
+  veil.visible = false;
+  scene.add(veil);
 
   /* the things: one mesh each, a material each (its glow under a lens, its fire) */
   const propMaterial = (fireLit: { value: number }) => {
@@ -108,9 +155,8 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
   }
 
   /* winter: snow, a function of time (no simulation state); one draw */
-  const month = Number(data.date.slice(5, 7));
   let snow: THREE.Points | null = null;
-  if (month <= 3 || month >= 11) {
+  if (winter) {
     const n = 2600, pos = new Float32Array(n * 3), seedArr = new Float32Array(n);
     for (let i = 0; i < n; i++) {
       const a = Math.sin(i * 12.9898) * 43758.5453, b = Math.sin(i * 78.233) * 12543.123;
@@ -137,14 +183,29 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
   let resolution = new Resolution(preference(), software, touch);
   const gate = new FrameGate(renderer.getContext() as WebGL2RenderingContext, onFrame);
   let state: SandboxState = readState(data, location.hash), holding = '', hover = '';
+  /* the thing in hand: its turn (a quaternion with an angular velocity that settles), its distance before the eye, how far it has
+     come up from its place (0..1 on a spring) */
+  let inHand = false, handK = 0, handDist = 0.62;
+  const handVk = { v: 0 }, handSpin = new THREE.Vector2(), handQ = new THREE.Quaternion();
+  const handHome = new THREE.Vector3(), handHomeQ = new THREE.Quaternion();
   let sound: ReturnType<typeof createRoomSound> | undefined, audible = false;
   let switching = false, seconds = 0, previous = 0, frame = 0, maxCalls = 0, dirty = true, doorAt = 0;
   const paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const spaceOf = (id: string) => data.spaces.find((s) => s.id === id) ?? data.spaces[0]!;
-  const boundsOf = (id: string) => {
-    const s = spaceOf(id);
-    return { minX: s.bounds[0], maxX: s.bounds[1], minZ: s.bounds[2], maxZ: s.bounds[3], ceiling: s.ceiling, blocks: s.blocks };
+  /** an obstacle's height: the tallest part of the fabric standing over it (a flight passes over a house, not through it) */
+  const blockTop = (b: number[]) => {
+    let top = 0;
+    for (const p of data.fabric.parts) {
+      const [w, h, d] = p.size, hw = (p.turn ? Math.max(w, d) : w) / 2, hd = (p.turn ? Math.max(w, d) : d) / 2;
+      if (p.at[0] + hw > b[0]! && p.at[0] - hw < b[1]! && p.at[2] + hd > b[2]! && p.at[2] - hd < b[3]! && w < 60 && d < 60) top = Math.max(top, p.at[1] + h);
+    }
+    return top || 3;
+  };
+  const boundsOf = (id: string): Bounds => {
+    const s = spaceOf(id), outdoors = s.kind !== 'interior';
+    return { minX: s.bounds[0], maxX: s.bounds[1], minZ: s.bounds[2], maxZ: s.bounds[3], ceiling: outdoors ? Math.max(s.ceiling, 120) : s.ceiling,
+      blocks: (s.blocks ?? []).map((b) => [...b, blockTop(b)]), margin: outdoors ? 30 : 0 };
   };
   const v3 = (a: [number, number, number]) => new THREE.Vector3(...a);
 
@@ -153,9 +214,20 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     const { dir, altitude } = sunLocal(data.date, hour, data.lat);
     const l = lightOf(altitude);
     scene.background = l.sky;
-    fog.color.copy(l.sky);
     const inside = spaceOf(state.space).kind === 'interior';
-    fog.near = inside ? 60 : 30; fog.far = inside ? 600 : 260 + 260 * l.window;
+    /* the sky of the hour: a deeper blue overhead, the haze at the horizon, warm at dusk */
+    const day = THREE.MathUtils.smoothstep(altitude, -6, 14);
+    const top = new THREE.Color(0x0b1018).lerp(new THREE.Color(winter ? 0x6f8aa6 : 0x4f7fb8), day);
+    const horizon = l.sky.clone().lerp(new THREE.Color(0xd9dfe2), 0.35 * day);
+    sky.set(top, horizon, winter ? new THREE.Color(0xc9d0d6).multiplyScalar(0.3 + 0.7 * day) : new THREE.Color(0x5c5348).multiplyScalar(0.3 + 0.7 * day), dir);
+    fabric.setView(top, horizon, inside);
+    fog.color.copy(horizon);
+    fog.near = inside ? 60 : 40; fog.far = inside ? 600 : 300 + 300 * l.window;
+    skyline?.light(l.window);
+    scene.environmentIntensity = inside ? 0.28 : 0.45;
+    /* the shafts of sun through the panes, only seen from inside */
+    const beams = shafts.set(panes, dir, inside && altitude > 1 ? 0.055 * THREE.MathUtils.smoothstep(altitude, 1, 10) : 0);
+    host.dataset.shafts = String(beams);
     sun.position.copy(dir).multiplyScalar(120);
     sun.intensity = altitude > -1 ? l.sun : 0;
     sun.shadow.camera.updateProjectionMatrix();
@@ -166,9 +238,11 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
   }
   function fireLevel(): number {
     let on = 0;
-    for (const item of data.items) if ((item.shape === 'furnace' || item.shape === 'hearth') && (state.acts[item.id] ?? 0) > 0) on = 1;
+    for (const item of data.items) if ((item.shape === 'furnace' || item.shape === 'hearth' || item.shape === 'altar') && (state.acts[item.id] ?? 0) > 0) on = 1;
     return on;
   }
+  /** the first candle or lamp set alight, if any */
+  const litLamp = () => data.items.find((i) => (i.shape === 'candle' || i.shape === 'lamp') && (state.acts[i.id] ?? 0) > 0);
   function applyThings() {
     for (const item of data.items) {
       const t = things.get(item.id)!, s = state.acts[item.id] ?? 0;
@@ -182,17 +256,44 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
       const k = Math.min(1, 0.5 / Math.max(0.25, t.size));
       t.mesh.material.emissiveIntensity = item.id === holding ? 0 : k * (0.22 * glow(item, state.lens) + (item.id === hover ? 0.16 : 0));
     }
-    const furnace = data.items.find((i) => i.shape === 'furnace' || i.shape === 'hearth');
-    if (furnace) { const c = things.get(furnace.id)!.centre; fire.position.set(c.x, (furnace.shape === 'hearth' ? 1.3 : c.y + 0.1), c.z + (furnace.shape === 'hearth' ? 0 : -0.9)); }
+    const furnace = data.items.find((i) => i.shape === 'furnace' || i.shape === 'hearth' || i.shape === 'altar');
+    if (furnace) { const c = things.get(furnace.id)!.centre; fire.position.set(c.x, (furnace.shape === 'hearth' ? 1.3 : c.y + 0.35), c.z + (furnace.shape === 'furnace' ? -0.9 : 0)); }
+    const candle = litLamp();
+    if (candle) { const c = things.get(candle.id)!.centre; lamp.position.set(c.x, c.y + 0.25, c.z); }
     dirty = true;
   }
   function take(id: string) {
     const item = data.items.find((i) => i.id === id), t = things.get(id);
     if (!item || !t) return;
+    if (inHand) putBack();
     if (item.space !== state.space) commit({ ...state, space: item.space }, false);
     holding = id;
     eye.inspect(t.centre, t.size);
     commit(look(state, id), false);
+  }
+  /** «Взять в руки»: the thing comes up before the eye in its own light; the eye holds still and the drags turn the thing */
+  function toHand() {
+    const t = things.get(holding);
+    if (!t || inHand) return;
+    inHand = true;
+    handHome.copy(t.mesh.position); handHomeQ.copy(t.mesh.quaternion);
+    handQ.copy(camera.quaternion).invert().multiply(t.mesh.quaternion);
+    handSpin.set(0, 0.6);
+    handDist = 0.62;
+    t.mesh.castShadow = false;
+    renderer.shadowMap.needsUpdate = true;
+    eye.freeze(true);
+    const item = data.items.find((i) => i.id === holding)!;
+    sound?.touch(item.feel ?? FEEL[item.shape] ?? 'wood');
+    ui.show(state, holding, true);
+    dirty = true;
+  }
+  /** back to its place: the thing returns on the same spring and the eye is free again */
+  function putBack() {
+    if (!inHand) return;
+    inHand = false;
+    eye.freeze(false);
+    dirty = true;
   }
   /** a new state: the address, the things, the light, the bar; a space changed means a flight to it */
   function commit(next: SandboxState, fly = true) {
@@ -203,12 +304,12 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     if (location.hash !== hash) history.replaceState(null, '', hash);
     if (spaceChanged && fly) {
       const s = spaceOf(state.space);
-      if (holding) holding = '';
+      if (holding) { holding = ''; putBack(); }
       eye.enter(boundsOf(s.id), v3(s.eye), v3(s.aim), s.fov);
     }
     if (hourChanged || spaceChanged) light();
     applyThings();
-    ui.show(state, holding);
+    ui.show(state, holding, inHand);
   }
   const ui = roomUi(host, data, signal, {
     lens: (l) => commit({ ...state, lens: l }),
@@ -216,15 +317,23 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     hour: (h) => commit({ ...state, hour: h === data.hour ? null : h }),
     space: (id) => commit({ ...state, space: id }),
     take: (id) => take(id),
-    act: (id) => commit(act(data, state, id), false),
-    drop() { holding = ''; eye.release(); commit(state, false); },
+    act: (id) => {
+      /* «Применить»: the action, and the thing goes back to its place so the change is seen there */
+      const wasHand = inHand;
+      putBack();
+      commit(act(data, state, id), false);
+      if (wasHand) { const item = data.items.find((i) => i.id === id); if (item) sound?.touch(item.feel ?? FEEL[item.shape] ?? 'wood'); }
+    },
+    hand: () => (inHand ? putBack() : toHand(), ui.show(state, holding, inHand)),
+    fly: () => { const up = eye.toggleFly(); ui.setFlying(up); dirty = true; },
+    drop() { holding = ''; putBack(); eye.release(); commit(state, false); },
     sound(on) {
       if (on) sound ??= createRoomSound(data.sound);
       audible = on;
       if (sound) void (on ? sound.play() : sound.pause());
     },
-    quality(q) { remember(q as Quality); resolution = new Resolution(q as Quality, software, touch); setShadow(); resize(); },
-  });
+    quality(q) { remember(q as Quality); resolution = new Resolution(q as Quality, software, touch); setShadow(); resize(); fabric.paint(surfaceSize(resolution.tier)); },
+  }, stops);
   ui.setQuality(preference());
   function setShadow() {
     const size = tiers[resolution.tier].shadow;
@@ -245,11 +354,13 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
   setShadow();
   window.addEventListener('resize', resize, { signal });
   resize();
+  /* the painted surfaces come after the first frame, one by one, at the tier's size */
+  const paintTimer = setTimeout(() => fabric.paint(surfaceSize(resolution.tier)), 60);
   const first = spaceOf(state.space);
   eye.start(boundsOf(first.id), v3(first.eye), v3(first.aim), first.fov);
   light();
   applyThings();
-  ui.show(state, holding);
+  ui.show(state, holding, inHand);
 
   /* pointing and taking: a click (not a drag) on a thing takes it up; empty space puts it down */
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -266,13 +377,33 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     const id = pick(e);
     if (id !== hover) { hover = id; canvas.style.cursor = id ? 'pointer' : ''; applyThings(); }
   }, { signal });
+  const floorHit = (e: PointerEvent): THREE.Vector3 | null => {
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const hit = ray.intersectObjects(fabric.group.children, false).find((h) => (h.face?.normal.y ?? 0) > 0.7);
+    return hit && hit.point.y < camera.position.y - 0.4 && hit.distance < 60 ? hit.point : null;
+  };
+  canvas.addEventListener('pointermove', (e) => {
+    /* the thing in hand turns with the drag, every way; it keeps spinning a moment and settles */
+    if (!inHand || !e.buttons) return;
+    handSpin.x += e.movementY * 0.012; handSpin.y += e.movementX * 0.012;
+  }, { signal });
+  canvas.addEventListener('wheel', (e) => { if (inHand) handDist = THREE.MathUtils.clamp(handDist * (1 + e.deltaY * 0.001), 0.38, 1.1); }, { passive: true, signal });
   canvas.addEventListener('pointerup', (e) => {
-    if (eye.dragged > 6) return;
+    if (eye.dragged > 6 || inHand) return;
     const id = pick(e);
     if (id && id !== holding) take(id);
     else if (!id && holding) { holding = ''; eye.release(); commit(state, false); }
+    else if (!id && !holding) { const p = floorHit(e); if (p) eye.goTo(p.x, p.z); }
   }, { signal });
-  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && holding) { holding = ''; eye.release(); commit(state, false); } }, { signal });
+  window.addEventListener('keydown', (e) => {
+    if ((e.target as Element)?.closest?.('input,select,textarea,dialog,[contenteditable]')) return;
+    if (e.key === 'Escape' && inHand) { putBack(); ui.show(state, holding, inHand); return; }
+    if (e.key === 'Escape' && holding) { holding = ''; eye.release(); commit(state, false); }
+    if (e.code === 'KeyF' && !e.ctrlKey && !e.metaKey && !holding) { const up = eye.toggleFly(); ui.setFlying(up); dirty = true; }
+    if (e.code === 'KeyH' && holding) { if (inHand) putBack(); else toHand(); ui.show(state, holding, inHand); }
+  }, { signal });
 
   const points = new Map<string, { x: number; y: number; visible: boolean; glow: number }>();
   const p = new THREE.Vector3();
@@ -303,12 +434,53 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     }
     const lit = fireLevel(), f = lit * flicker(seconds);
     fire.intensity = 14 * f;
-    fireLit.value = f;
+    fireLit.value = Math.max(f, litLamp() ? flicker(seconds + 3) : 0);
+    lamp.intensity = litLamp() ? 3.2 * flicker(seconds * 1.3 + 7) : 0;
+    shafts.tick(seconds);
+    sky.follow(camera);
+    if (people) people.update(seconds, state.space, new Set(spaceOf(state.space).kind === 'interior' ? [] : data.spaces.filter((s) => s.kind !== 'interior').map((s) => s.id)));
+    /* the thing in hand: up from its place to before the eye on a spring, turned by the drag, lit by its own studio */
+    handK = spring(handK, handVk, inHand ? 1 : 0, 7, dt);
+    if (holding && (inHand || handK > 0.002)) {
+      const t = things.get(holding)!;
+      const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(handSpin.x * dt, handSpin.y * dt, 0));
+      handQ.premultiply(q);
+      handSpin.multiplyScalar(Math.exp(-dt * 3.2));
+      const fit = THREE.MathUtils.clamp(0.16 / Math.max(0.03, t.size), 0.35, 3);
+      const before = new THREE.Vector3(0, -0.03, -handDist).applyQuaternion(camera.quaternion).add(camera.position);
+      /* the mesh's origin is its foot: hold it by its centre */
+      const centreOff = new THREE.Vector3().subVectors(t.centre, handHome).applyQuaternion(handHomeQ.clone().invert());
+      const qWorld = camera.quaternion.clone().multiply(handQ);
+      const held = before.clone().sub(centreOff.clone().multiplyScalar(fit).applyQuaternion(qWorld));
+      t.mesh.position.lerpVectors(handHome, held, handK);
+      t.mesh.quaternion.slerpQuaternions(handHomeQ, qWorld, handK);
+      t.mesh.scale.setScalar(1 + (fit - 1) * handK);
+      handLight.intensity = 2.6 * handK; handRim.intensity = 1.6 * handK;
+      handLight.position.copy(camera.position).add(new THREE.Vector3(-1.2, 1.4, 0.6).applyQuaternion(camera.quaternion));
+      handLight.target.position.copy(before);
+      handRim.position.copy(camera.position).add(new THREE.Vector3(1.4, 0.4, -2.4).applyQuaternion(camera.quaternion));
+      handRim.target.position.copy(before);
+      veil.visible = handK > 0.01;
+      (veil.material as THREE.MeshBasicMaterial).opacity = 0.62 * handK;
+      veil.position.copy(camera.position).add(new THREE.Vector3(0, 0, -1.3).applyQuaternion(camera.quaternion));
+      veil.quaternion.copy(camera.quaternion);
+      if (!inHand && handK < 0.003) {
+        t.mesh.position.copy(handHome); t.mesh.quaternion.copy(handHomeQ); t.mesh.scale.setScalar(1);
+        t.mesh.castShadow = true; renderer.shadowMap.needsUpdate = true;
+        handLight.intensity = handRim.intensity = 0; veil.visible = false; handK = 0;
+      }
+      dirty = true;
+    }
+    ui.altitude(eye.flying ? camera.position.y : null);
+    if (sound && audible) {
+      const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
+      sound.listen(camera.position, fwd, { fire: fire.position });
+    }
     fabric.setLight(lightOf(sunLocal(data.date, state.hour ?? data.hour, data.lat).altitude).window, f);
     if (snow) (snow.material as THREE.ShaderMaterial).uniforms.uT!.value = seconds;
     if (resolution.sample(dt * 1000)) resize();
     if (sound && audible) sound.update({ space: state.space, walking, fire: lit, seconds });
-    if (!moving && !walking && !dirty && !lit && !snow) { gate.submit(0); return; }
+    if (!moving && !walking && !dirty && !lit && !snow && !people && !litLamp() && !shafts.mesh.visible) { gate.submit(0); return; }
     dirty = false;
     camera.updateMatrixWorld();
     project();
@@ -333,13 +505,22 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     ds.triangles = String(triangles);
     ds.view = state.space;
     ds.moving = String(moving || walking);
+    ds.flying = String(eye.flying);
+    ds.hand = String(inHand && handK > 0.98);
+    ds.painted = String(fabric.painted);
   }
   function dispose() {
     if (signal.aborted) return;
     lifetime.abort();
     gate.dispose();
+    clearTimeout(paintTimer);
     sound?.dispose();
     fabric.dispose();
+    sky.dispose(); shafts.dispose(); skyline?.dispose(); people?.dispose();
+    veil.geometry.dispose(); (veil.material as THREE.Material).dispose();
+    envMap.dispose();
+    scene.environment = null;
+    lamp.dispose(); handLight.dispose(); handRim.dispose();
     for (const t of things.values()) { t.mesh.geometry.dispose(); t.mesh.material.dispose(); }
     if (snow) { snow.geometry.dispose(); (snow.material as THREE.Material).dispose(); }
     sun.shadow.dispose();
@@ -353,7 +534,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     canvas.style.cssText = '';
     for (const [name, value] of [['aria-label', label], ['tabindex', tab]] as const)
       if (value === null) canvas.removeAttribute(name); else canvas.setAttribute(name, value);
-    for (const key of ['calls', 'maxCalls', 'triangles', 'frame', 'view', 'moving']) delete canvas.dataset[key];
+    for (const key of ['calls', 'maxCalls', 'triangles', 'frame', 'view', 'moving', 'flying', 'hand', 'painted']) delete canvas.dataset[key];
     canvas.style.cursor = '';
     home.prepend(canvas);
     home.hidden = home.inert = false;

@@ -17,12 +17,18 @@ export function createRoomSound(layers: SoundLayer[]) {
   let seed = 1748;
   for (let i = 0; i < wave.length; i++) { seed = Math.imul(seed, 1664525) + 1013904223 | 0; wave[i] = seed / 2147483648; }
   const loops: AudioScheduledSourceNode[] = [];
-  function bed(type: BiquadFilterType, freq: number, q: number): { gain: GainNode; filter: BiquadFilterNode } {
+  /* a source with a place in the room is heard from where it is: the fire from the hearth, the crowd from the square */
+  const panners = new Map<string, PannerNode>();
+  function bed(type: BiquadFilterType, freq: number, q: number, placed = ''): { gain: GainNode; filter: BiquadFilterNode } {
     const src = ctx.createBufferSource(), filter = ctx.createBiquadFilter(), gain = ctx.createGain();
     src.buffer = noise; src.loop = true;
     filter.type = type; filter.frequency.value = freq; filter.Q.value = q;
     gain.gain.value = 0;
-    src.connect(filter).connect(gain).connect(main);
+    if (placed) {
+      const p = new PannerNode(ctx, { panningModel: 'equalpower', distanceModel: 'inverse', refDistance: 2.5, rolloffFactor: 0.8 });
+      panners.set(placed, p);
+      src.connect(filter).connect(gain).connect(p).connect(main);
+    } else src.connect(filter).connect(gain).connect(main);
     src.start();
     loops.push(src);
     return { gain, filter };
@@ -48,9 +54,9 @@ export function createRoomSound(layers: SoundLayer[]) {
   }
   const beds = new Map<SoundLayer['id'], { gain: GainNode; filter: BiquadFilterNode }>();
   for (const l of layers) {
-    if (l.id === 'fire') beds.set('fire', bed('lowpass', 900, 0.7));
+    if (l.id === 'fire') beds.set('fire', bed('lowpass', 900, 0.7, 'fire'));
     else if (l.id === 'wind') beds.set('wind', bed('bandpass', 420, 0.6));
-    else if (l.id === 'bellows') beds.set('bellows', bed('lowpass', 300, 0.9));
+    else if (l.id === 'bellows') beds.set('bellows', bed('lowpass', 300, 0.9, 'fire'));
     else if (l.id === 'water') beds.set('water', bed('lowpass', 520, 0.4));
     else if (l.id === 'crowd') beds.set('crowd', bed('bandpass', 700, 0.5));
   }
@@ -58,6 +64,28 @@ export function createRoomSound(layers: SoundLayer[]) {
   const level = (l: SoundLayer, space: string) => (l.space === '*' || l.space === space ? l.gain : l.gain * 0.18);
   return {
     async play() { if (!disposed && ctx.state !== 'running') await ctx.resume(); },
+    /** where the listener stands and looks, and where the placed sources are (metres of the scene) */
+    listen(at: { x: number; y: number; z: number }, forward: { x: number; y: number; z: number }, sources: Record<string, { x: number; y: number; z: number }>) {
+      if (disposed) return;
+      const l = ctx.listener, t = ctx.currentTime;
+      if (l.positionX) {
+        l.positionX.setTargetAtTime(at.x, t, 0.05); l.positionY.setTargetAtTime(at.y, t, 0.05); l.positionZ.setTargetAtTime(at.z, t, 0.05);
+        l.forwardX.setTargetAtTime(forward.x, t, 0.05); l.forwardY.setTargetAtTime(forward.y, t, 0.05); l.forwardZ.setTargetAtTime(forward.z, t, 0.05);
+      }
+      for (const [id, p] of panners) { const s = sources[id]; if (s) { p.positionX.value = s.x; p.positionY.value = s.y; p.positionZ.value = s.z; } }
+    },
+    /** the sound of a thing taken into the hand, by what it is made of */
+    touch(feel: string) {
+      if (disposed || ctx.state !== 'running') return;
+      const now = ctx.currentTime;
+      if (feel === 'metal') { blip(880, 0.9, 0.18, 'sine'); blip(1320, 0.6, 0.08, 'sine', now + 0.005); blip(2093, 0.4, 0.04, 'sine', now + 0.01); }
+      else if (feel === 'glass') { blip(2600, 0.7, 0.12, 'sine'); blip(3900, 0.5, 0.06, 'sine', now + 0.01); }
+      else if (feel === 'paper') { for (let i = 0; i < 4; i++) burst(3800 + i * 400, 0.08, 0.12, now + i * 0.05); }
+      else if (feel === 'cloth') burst(900, 0.35, 0.14);
+      else if (feel === 'stone') { burst(220, 0.18, 0.5); blip(140, 0.2, 0.15, 'sine'); }
+      else if (feel === 'clay') { burst(600, 0.1, 0.35); blip(420, 0.12, 0.1, 'triangle'); }
+      else { burst(420, 0.12, 0.4); blip(260, 0.15, 0.1, 'triangle'); }
+    },
     async pause() { if (!disposed && ctx.state === 'running') await ctx.suspend(); },
     update(f: Listening) {
       if (disposed || ctx.state !== 'running') return;
@@ -93,6 +121,7 @@ export function createRoomSound(layers: SoundLayer[]) {
       disposed = true;
       for (const s of loops) { try { s.stop(); } catch { /* already stopped */ } s.disconnect(); }
       for (const b of beds.values()) { b.filter.disconnect(); b.gain.disconnect(); }
+      for (const p of panners.values()) p.disconnect();
       main.disconnect();
       void ctx.close();
     },

@@ -7,6 +7,12 @@ import type { RoomScene } from '../../../types/sandbox';
 
 export const ROOM_SCENES: Readonly<Record<string, () => Promise<RoomScene>>> = {
   'lomonosov-lab-1752': () => import('./lomonosov-1752').then((m) => m.lomonosov1752),
+  'erebuni-782bc': () => import('./erebuni-782bc').then((m) => m.erebuni782),
+  'rome-forum': () => import('./rome-forum').then((m) => m.romeForum),
+  'moscow-university-1755': () => import('./moscow-1755').then((m) => m.moscow1755),
+  'marx-london': () => import('./marx-london').then((m) => m.marxLondon),
+  'mendeleev-1869': () => import('./mendeleev-1869').then((m) => m.mendeleev1869),
+  'petrograd-1917': () => import('./petrograd-1917').then((m) => m.petrograd1917),
 };
 
 /** The stops of one city across the years, oldest first: the row of epochs under the switcher. One stop a year (the first). */

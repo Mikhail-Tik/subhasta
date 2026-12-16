@@ -1,0 +1,344 @@
+/* field3d/room/textures.ts — the surfaces of a 1:1 scene, painted by code: a tileable albedo (its alpha the roughness) and a normal map
+   for each material — lime plaster that has cracked, brick in running bond, tuff ashlar with its pores, sun-dried mud brick with
+   straw, marble with its veins, travertine, silk damask (штоф), square parquet, carved oak panels, a fresco frieze, cobbles, snow,
+   iron sheet, terracotta tile, hammered bronze, a page of handwriting.
+
+   Pure functions over pixel buffers: no DOM, no Three, nothing fetched (CLAUDE.md §9: the show makes no request outside). The same
+   material at the same size gives the same bytes on every device (a hash, never Math.random). Painted in a worker
+   (./texworker.ts) so the first frame does not wait; the engine shows the vertex-colour surface until the texture arrives.
+   Tested in tests/textures.test.ts. */
+
+import type { Material } from '../../types/sandbox';
+
+/** A painted surface: `albedo` RGBA (sRGB colour; alpha = roughness 0..1), `normal` RGBA (tangent space, +z out). */
+export interface Surface { kind: Material; size: number; albedo: Uint8Array; normal: Uint8Array }
+
+/** Metres one tile covers on a wall or a floor (UVs are projected in world metres: fabric.ts). */
+export const TILE: Partial<Record<Material, number>> = {
+  plaster: 2.4, brick: 1, stone: 2, tuff: 1.8, mudbrick: 1.8, marble: 2.4, travertine: 2.4, wallpaper: 0.53, parquet: 0.84,
+  oak: 1.2, timber: 1.5, board: 2, fresco: 3, cobble: 1.2, earth: 3, grass: 3, snow: 4, roof: 1.8, tile: 1.2,
+  copper: 1, bronze: 1, iron: 1, gilt: 1, paper: 0.6, cloth: 0.5,
+};
+/** How deep the relief reads (normal map scale). */
+export const RELIEF: Partial<Record<Material, number>> = {
+  plaster: 0.7, brick: 1.1, stone: 0.9, tuff: 1.2, mudbrick: 1, marble: 0.35, travertine: 0.8, wallpaper: 0.45, parquet: 0.5,
+  oak: 1, timber: 0.8, board: 0.6, fresco: 0.5, cobble: 1.3, earth: 0.9, grass: 0.7, snow: 0.5, roof: 0.6, tile: 1.1,
+  copper: 0.5, bronze: 0.6, iron: 0.6, gilt: 0.4, paper: 0.2, cloth: 0.6,
+};
+export const PAINTED: readonly Material[] = Object.keys(TILE) as Material[];
+
+/* ———— noise: periodic, so every tile meets its neighbours without a seam ———— */
+
+const mod = (a: number, n: number) => ((a % n) + n) % n;
+function hash(i: number, j: number, seed: number): number {
+  let h = Math.imul(i, 374761393) + Math.imul(j, 668265263) + Math.imul(seed, 1442695041);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+/* the lattice of one octave, hashed once: noise is read from it, not hashed again for every pixel */
+const lattices = new Map<number, Float32Array>();
+let lastKey = -1, lastLattice: Float32Array = new Float32Array(1);
+function lattice(p: number, seed: number): Float32Array {
+  const key = p * 65536 + seed;
+  if (key === lastKey) return lastLattice;
+  let l = lattices.get(key);
+  if (!l) {
+    l = new Float32Array(p * p);
+    for (let j = 0; j < p; j++) for (let i = 0; i < p; i++) l[j * p + i] = hash(i, j, seed);
+    if (lattices.size > 512) lattices.clear();
+    lattices.set(key, l);
+  }
+  lastKey = key; lastLattice = l;
+  return l;
+}
+/** value noise at (x, y) in cells, repeating every `p` cells */
+function vnoise(x: number, y: number, p: number, seed: number): number {
+  const l = lattice(p, seed);
+  const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi;
+  const u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
+  let x0 = xi % p; if (x0 < 0) x0 += p;
+  let y0 = yi % p; if (y0 < 0) y0 += p;
+  const x1 = x0 + 1 === p ? 0 : x0 + 1, y1 = y0 + 1 === p ? 0 : y0 + 1;
+  const a = l[y0 * p + x0]!, b = l[y0 * p + x1]!, c = l[y1 * p + x0]!, d = l[y1 * p + x1]!;
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+}
+/** fractal noise over the tile (u, v in 0..1): `base` cells across at the first octave; 0..1 */
+export function fbm(u: number, v: number, base: number, octaves: number, seed: number): number {
+  let sum = 0, amp = 0.5, norm = 0, f = Math.max(1, Math.round(base));
+  for (let o = 0; o < octaves; o++) {
+    sum += amp * vnoise(u * f, v * f, f, seed + o * 31);
+    norm += amp; amp *= 0.5; f *= 2;
+  }
+  return sum / norm;
+}
+/** Worley cells over the tile: distance to the nearest and second-nearest point, and the nearest cell's id (0..1) */
+export function worley(u: number, v: number, n: number, seed: number): [number, number, number] {
+  const jx = lattice(n, seed), jy = lattice(n, seed + 7), ids = lattice(n, seed + 13);
+  const x = u * n, y = v * n, xi = Math.floor(x), yi = Math.floor(y);
+  let f1 = 81, f2 = 81, id = 0;
+  for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
+    const cx = xi + i, cy = yi + j;
+    let wx = cx % n; if (wx < 0) wx += n;
+    let wy = cy % n; if (wy < 0) wy += n;
+    const k = wy * n + wx, dx = cx + jx[k]! - x, dy = cy + jy[k]! - y, d = dx * dx + dy * dy;
+    if (d < f1) { f2 = f1; f1 = d; id = ids[k]!; } else if (d < f2) f2 = d;
+  }
+  return [Math.sqrt(f1), Math.sqrt(f2), id];
+}
+const clamp = (x: number, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
+const smooth = (a: number, b: number, x: number) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+
+/** a pixel: height 0..1, colour 0..1, roughness 0..1 */
+interface Px { h: number; r: number; g: number; b: number; rough: number }
+type Painter = (u: number, v: number, out: Px) => void;
+const set = (o: Px, h: number, c: [number, number, number], k: number, rough: number) => {
+  o.h = h; o.r = (c[0] / 255) * k; o.g = (c[1] / 255) * k; o.b = (c[2] / 255) * k; o.rough = rough;
+};
+const lerp3 = (a: [number, number, number], b: [number, number, number], t: number): [number, number, number] =>
+  [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
+
+/** Courses of blocks: which block a point is in, how far from its joint (0 at the joint), and a hash of the block. */
+function courses(u: number, v: number, rows: number, perRow: number, joint: number, seed: number, stagger = 0.5) {
+  const y = v * rows, row = Math.floor(y), fy = y - row;
+  const x = u * perRow + (row % 2) * stagger, col = Math.floor(x), fx = x - col;
+  const jx = joint * perRow, jy = joint * rows;
+  const edge = Math.min(fx / jx, (1 - fx) / jx, fy / jy, (1 - fy) / jy);
+  return { row, col: mod(col, perRow), fx, fy, edge, id: hash(mod(col, perRow), row, seed) };
+}
+
+const PAINTERS: Partial<Record<Material, Painter>> = {
+  plaster(u, v, o) {
+    const n = fbm(u, v, 4, 5, 11), fine = fbm(u, v, 48, 2, 12);
+    const [f1, f2] = worley(u, v, 5, 13), crack = 1 - smooth(0, 0.018, f2 - f1);
+    const stain = smooth(0.58, 0.8, fbm(u, v, 3, 3, 14));
+    const k = (0.9 + 0.16 * n + 0.05 * fine) * (1 - 0.18 * stain) * (1 - 0.35 * crack * smooth(0.45, 0.6, fbm(u, v, 6, 2, 15)));
+    set(o, 0.55 + 0.25 * n + 0.08 * fine - 0.3 * crack, [222, 212, 194], k, 0.9 + 0.06 * fine);
+  },
+  brick(u, v, o) {
+    const c = courses(u, v, 15, 4, 0.012, 21);
+    const chip = fbm(u, v, 40, 3, 22), mortar = smooth(0.6, 1.4 + 0.6 * chip, c.edge);
+    const brick = lerp3([150, 72, 50], [118, 60, 44], c.id);
+    const burnt = smooth(0.75, 0.95, hash(c.col, c.row, 23)) * 0.35;
+    const col = lerp3([176, 166, 150], lerp3(brick, [70, 44, 36], burnt), mortar);
+    const k = 0.86 + 0.22 * fbm(u, v, 24, 3, 24);
+    set(o, 0.25 + 0.6 * mortar + 0.12 * chip, col, k, 0.88 + 0.08 * (1 - mortar));
+  },
+  stone(u, v, o) {
+    const c = courses(u, v, 4, 2, 0.006, 31, 0.37);
+    const joint = smooth(0.4, 1.2, c.edge), speck = fbm(u, v, 96, 2, 32), n = fbm(u, v, 6, 4, 33);
+    const col = lerp3([128, 126, 120], [150, 146, 138], c.id * 0.6 + 0.4 * n);
+    set(o, 0.3 + 0.55 * joint + 0.15 * n, col, (0.82 + 0.3 * speck) * (0.55 + 0.45 * joint), 0.9);
+  },
+  tuff(u, v, o) {
+    /* Armenian tuff: soft volcanic stone, rose to violet-brown, full of small pores; laid in courses of ashlar */
+    const c = courses(u, v, 3, 2, 0.008, 41, 0.42);
+    const joint = smooth(0.3, 1.1, c.edge), n = fbm(u, v, 5, 4, 42);
+    const [p1] = worley(u, v, 46, 43), pore = 1 - smooth(0.05, 0.2, p1);
+    const [q1] = worley(u, v, 13, 44), big = 1 - smooth(0.04, 0.12, q1);
+    const col = lerp3(lerp3([176, 112, 94], [150, 92, 90], c.id), [196, 146, 112], 0.35 * n);
+    const k = (0.84 + 0.25 * n) * (1 - 0.35 * pore - 0.45 * big) * (0.6 + 0.4 * joint);
+    set(o, 0.35 + 0.5 * joint + 0.15 * n - 0.25 * pore - 0.3 * big, col, k, 0.96);
+  },
+  mudbrick(u, v, o) {
+    /* sun-dried brick under a skin of mud plaster that has fallen away in places; straw in the clay */
+    const c = courses(u, v, 13, 4, 0.01, 51);
+    const skin = smooth(0.45, 0.55, fbm(u, v, 3, 4, 52)), n = fbm(u, v, 12, 3, 53);
+    const sx = Math.floor(u * 160), sy = Math.floor(v * 640);
+    const straw = hash(sx, sy >> 2, 54) > 0.985 ? 1 : 0;
+    const joint = smooth(0.5, 1.4, c.edge);
+    const bare = lerp3([150, 116, 82], [168, 132, 94], c.id), plaster = [182, 150, 112] as [number, number, number];
+    const col = lerp3(lerp3([120, 96, 70], bare, joint), plaster, skin);
+    const k = (0.85 + 0.25 * n) * (1 + 0.25 * straw);
+    set(o, 0.3 + 0.35 * joint * (1 - skin) + 0.35 * skin + 0.1 * n, col, k, 0.97);
+  },
+  marble(u, v, o) {
+    const c = courses(u, v, 3, 1, 0.003, 61, 0.5);
+    const t = fbm(u, v, 3, 5, 62), vein = Math.abs(Math.sin((u * 2 + v * 3 + 3.2 * t) * Math.PI * 2));
+    const line = 1 - smooth(0.0, 0.08, vein), soft = 1 - smooth(0.0, 0.35, vein);
+    const col = lerp3(lerp3([238, 234, 226], [226, 222, 214], c.id), [128, 130, 140], 0.65 * line + 0.12 * soft);
+    const joint = smooth(0.3, 1, c.edge);
+    set(o, 0.6 + 0.4 * joint - 0.05 * line, col, 0.75 + 0.25 * joint, 0.28 + 0.2 * fbm(u, v, 20, 3, 63));
+  },
+  travertine(u, v, o) {
+    const c = courses(u, v, 3, 2, 0.004, 71, 0.5);
+    const streak = fbm(u * 0.3, v * 4, 4, 4, 72), [p1] = worley(u * 2, v * 0.5, 24, 73);
+    const pit = 1 - smooth(0.04, 0.16, p1);
+    const col = lerp3([220, 205, 174], [196, 178, 140], streak);
+    const joint = smooth(0.3, 1, c.edge);
+    set(o, 0.5 + 0.4 * joint - 0.35 * pit, col, (0.9 + 0.1 * streak) * (1 - 0.35 * pit) * (0.7 + 0.3 * joint), 0.82);
+  },
+  wallpaper(u, v, o) {
+    /* silk damask: a matte ground and a glossy mirrored motif (штоф), two motifs a repeat, one dropped half a step */
+    const weave = 0.5 + 0.25 * Math.sin(u * 2 * Math.PI * 180) * Math.sin(v * 2 * Math.PI * 180);
+    const col2 = Math.floor(u * 2), cx0 = u * 2 - col2, row = v * 2 + (col2 % 2) * 0.5;
+    const cy0 = row - Math.floor(row);
+    const x = Math.abs(cx0 - 0.5) * 2, y = (cy0 - 0.5) * 2;
+    const r = Math.hypot(x, y * 0.8), a = Math.atan2(y, x);
+    let m = smooth(0.02, -0.02, r - (0.42 + 0.16 * Math.cos(4 * a) + 0.06 * Math.cos(10 * a)));
+    m = Math.max(m, smooth(0.02, -0.02, Math.hypot((x - 0.62) * 1.6, (y + 0.62) * 0.9) - 0.22));
+    m = Math.max(m, smooth(0.02, -0.02, Math.hypot((x - 0.55) * 1.4, (y - 0.7) * 1.2) - 0.18));
+    m = Math.max(m, smooth(0.015, -0.015, Math.abs(x - 0.9 + 0.25 * Math.sin(y * 3)) - 0.035));
+    const inner = smooth(0.02, -0.02, r - 0.16);
+    m = Math.max(0, m - 0.8 * inner * smooth(0.11, 0.13, r));
+    const col = lerp3([104, 24, 34], [156, 54, 56], m);
+    set(o, 0.45 + 0.25 * m + 0.05 * weave, col, 0.92 + 0.12 * weave, mix(0.8, 0.42, m));
+  },
+  parquet(u, v, o) {
+    /* squares of six oak staves, each square turned a quarter to its neighbours (набор «в шашку») */
+    const n = 2, sx = Math.floor(u * n), sy = Math.floor(v * n);
+    const fx = u * n - sx, fy = v * n - sy, turn = (sx + sy) % 2;
+    const along = turn ? fy : fx, across = turn ? fx : fy;
+    const stave = Math.floor(across * 6), fa = across * 6 - stave;
+    const id = hash(sx * 7 + stave, sy, 81);
+    const gap = Math.min(fa, 1 - fa, Math.min(fx, 1 - fx) * 6, Math.min(fy, 1 - fy) * 6);
+    const g = fbm(turn ? v * 0.4 + id : u * 0.4 + id, turn ? u * 9 : v * 9, 6, 4, 82);
+    const grain = 0.5 + 0.5 * Math.sin((along * 3 + g * 4 + id * 7) * Math.PI * 2);
+    const wear = fbm(u, v, 3, 3, 83);
+    const col = lerp3(lerp3([150, 102, 58], [176, 124, 72], id), [110, 72, 40], 0.3 * grain);
+    const line = smooth(0.0, 0.04, gap);
+    set(o, 0.4 + 0.5 * line + 0.05 * grain, col, (0.85 + 0.2 * wear) * (0.45 + 0.55 * line), mix(0.42, 0.72, wear));
+  },
+  oak(u, v, o) {
+    /* carved oak panelling: stiles and rails round a raised and fielded panel, the grain running up */
+    const fx = mod(u * 2, 1), fy = v;
+    const frame = 0.12 * 2, bevel = 0.07;
+    const d = Math.min(fx, 1 - fx, (fy) * 0.5, (1 - fy) * 0.5);
+    const panel = smooth(frame, frame + bevel, d), raised = smooth(frame + bevel, frame + bevel + 0.02, d);
+    const groove = 1 - smooth(0, 0.015, Math.abs(d - frame));
+    const g = fbm(u * 6, v * 0.5, 4, 4, 91), grain = 0.5 + 0.5 * Math.sin((u * 18 + g * 5) * Math.PI * 2);
+    const col = lerp3([104, 70, 42], [78, 50, 30], 0.45 * grain);
+    const h = 0.55 + 0.25 * (1 - panel) + 0.2 * raised - 0.35 * groove;
+    set(o, h, col, (0.9 + 0.15 * g) * (1 - 0.4 * groove), 0.55 + 0.15 * g);
+  },
+  timber(u, v, o) {
+    const row = Math.floor(v * 6), fy = v * 6 - row, id = hash(row, 0, 101);
+    const g = fbm(u * 0.5 + id, v * 6, 8, 4, 102), grain = 0.5 + 0.5 * Math.sin((v * 40 + g * 6) * Math.PI);
+    const seam = smooth(0, 0.06, Math.min(fy, 1 - fy));
+    const col = lerp3([116, 80, 50], [92, 62, 38], 0.5 * grain + 0.3 * id);
+    set(o, 0.3 + 0.6 * seam + 0.06 * grain, col, (0.85 + 0.2 * g) * (0.5 + 0.5 * seam), 0.8);
+  },
+  board(u, v, o) {
+    const row = Math.floor(v * 10), fy = v * 10 - row, off = hash(row, 1, 111);
+    const x = mod(u + off, 1), cut = Math.min(x, 1 - x) * 10, id = hash(row, Math.floor(u + off), 112);
+    const g = fbm(u * 0.5 + id, v * 10, 8, 4, 113), grain = 0.5 + 0.5 * Math.sin((v * 60 + g * 5) * Math.PI);
+    const seam = smooth(0, 0.06, Math.min(fy, 1 - fy, cut));
+    const col = lerp3([148, 114, 78], [120, 90, 60], 0.4 * grain + 0.4 * id);
+    set(o, 0.35 + 0.55 * seam + 0.05 * grain, col, (0.86 + 0.18 * fbm(u, v, 5, 3, 114)) * (0.5 + 0.5 * seam), 0.74);
+  },
+  fresco(u, v, o) {
+    /* a whitewashed wall with a painted frieze at eye height and a dark dado; palmettes and rosettes in blue, red, black, white */
+    const y = v * 3, base = fbm(u, v, 5, 4, 121);
+    const ivory: [number, number, number] = [226, 214, 190], red: [number, number, number] = [150, 52, 38],
+      blue: [number, number, number] = [44, 74, 120], black: [number, number, number] = [36, 30, 28];
+    let col = ivory;
+    if (y < 0.9) col = lerp3(red, [120, 40, 30], base);
+    else if (y < 0.94 || (y > 1.46 && y < 1.5)) col = black;
+    else if (y < 1.46) {
+      const fy = (y - 0.94) / 0.52, cx = mod(u * 8, 1) - 0.5;
+      const leaf = Math.abs(cx) < 0.42 * Math.sin(Math.PI * clamp(fy * 1.1)) && Math.abs(Math.sin(Math.atan2(fy - 0.15, cx) * 7)) > 0.25;
+      const ring = Math.abs(Math.hypot(cx, fy - 0.5) - 0.3) < 0.04;
+      col = ring ? ivory : leaf ? (Math.floor(u * 8) % 2 ? red : ivory) : blue;
+    } else if (y < 1.6) col = mod(u * 24 + (y - 1.5) * 10, 1) < 0.5 ? red : ivory;
+    const flake = smooth(0.7, 0.78, fbm(u, v, 9, 4, 122));
+    col = lerp3(col, [196, 178, 150], 0.8 * flake);
+    set(o, 0.55 + 0.2 * base - 0.2 * flake, col, 0.85 + 0.2 * base, 0.88);
+  },
+  cobble(u, v, o) {
+    const [f1, f2, id] = worley(u, v, 9, 131), edge = f2 - f1;
+    const dome = smooth(0.0, 0.35, edge), n = fbm(u, v, 30, 3, 132);
+    const col = lerp3(lerp3([108, 102, 94], [132, 122, 108], id), [84, 76, 64], 1 - smooth(0.02, 0.12, edge));
+    set(o, 0.2 + 0.7 * dome + 0.06 * n, col, 0.82 + 0.25 * n, mix(0.95, 0.75, dome));
+  },
+  earth(u, v, o) {
+    const n = fbm(u, v, 6, 5, 141), [p1, , id] = worley(u, v, 30, 142), peb = 1 - smooth(0.12, 0.22, p1);
+    const col = lerp3(lerp3([94, 78, 60], [118, 98, 74], n), [150, 140, 126], peb * (id > 0.6 ? 1 : 0));
+    set(o, 0.4 + 0.3 * n + 0.25 * peb * (id > 0.6 ? 1 : 0), col, 0.9 + 0.15 * n, 0.98);
+  },
+  grass(u, v, o) {
+    const n = fbm(u, v, 5, 5, 151), blade = fbm(u, v, 120, 2, 152), dry = smooth(0.5, 0.75, fbm(u, v, 3, 3, 153));
+    const col = lerp3(lerp3([62, 84, 40], [92, 110, 52], n), [148, 132, 82], dry);
+    set(o, 0.4 + 0.2 * n + 0.3 * blade, col, 0.75 + 0.4 * blade, 0.95);
+  },
+  snow(u, v, o) {
+    const n = fbm(u, v, 4, 5, 161), drift = fbm(u, v, 18, 3, 162), sparkle = hash(Math.floor(u * 512), Math.floor(v * 512), 163) > 0.995 ? 1 : 0;
+    set(o, 0.5 + 0.35 * n + 0.08 * drift, [238, 242, 246], 0.94 + 0.06 * n + 0.08 * sparkle, 0.88 - 0.4 * sparkle);
+  },
+  roof(u, v, o) {
+    /* iron sheet on standing seams, painted and weathered */
+    const x = mod(u * 3, 1), seam = 1 - smooth(0.0, 0.03, Math.min(x, 1 - x));
+    const cross = 1 - smooth(0.0, 0.01, Math.abs(mod(v * 2, 1) - 0.5));
+    const rust = smooth(0.62, 0.8, fbm(u, v, 6, 4, 171));
+    const col = lerp3([78, 92, 86], [120, 74, 48], rust);
+    set(o, 0.45 + 0.45 * seam + 0.06 * cross, col, 0.9 + 0.12 * fbm(u, v, 30, 2, 172), mix(0.55, 0.85, rust));
+  },
+  tile(u, v, o) {
+    /* terracotta tiles, each course over the one below */
+    const row = Math.floor(v * 8), fy = v * 8 - row, x = u * 6 + (row % 2) * 0.5, col0 = Math.floor(x), fx = x - col0;
+    const id = hash(mod(col0, 6), row, 181), round = Math.sin(Math.PI * fx);
+    const h = 0.25 + 0.5 * fy + 0.25 * round;
+    const shade = 0.75 + 0.25 * smooth(0, 0.2, fy);
+    const col = lerp3([170, 84, 52], [140, 70, 46], id);
+    set(o, h, col, shade * (0.9 + 0.15 * fbm(u, v, 20, 3, 182)), 0.8);
+  },
+  copper(u, v, o) { metal(u, v, o, [176, 104, 62], [72, 120, 98], 0.32, 191); },
+  bronze(u, v, o) { metal(u, v, o, [160, 120, 70], [70, 112, 92], 0.38, 201); },
+  iron(u, v, o) { metal(u, v, o, [64, 62, 60], [110, 66, 44], 0.5, 211); },
+  gilt(u, v, o) { metal(u, v, o, [212, 170, 80], [150, 112, 50], 0.25, 221); },
+  paper(u, v, o) {
+    /* a page in an iron-gall hand: lines of strokes, a margin, foxing */
+    const fibre = fbm(u * 3, v, 60, 2, 231), fox = smooth(0.66, 0.82, fbm(u, v, 5, 4, 232));
+    const line = Math.floor(v * 26), fy = v * 26 - line, inLine = fy > 0.35 && fy < 0.75 && u > 0.1 && u < 0.92;
+    const word = fbm(u * 8, line * 0.37, 7, 2, 233) > 0.42;
+    const stroke = inLine && word && Math.abs(Math.sin(u * 900 + fy * 6 + line)) > 0.55 && hash(Math.floor(u * 260), line, 234) > 0.2;
+    const col = stroke ? [52, 40, 30] as [number, number, number] : lerp3([236, 224, 196], [196, 160, 112], 0.5 * fox);
+    set(o, 0.5 + 0.05 * fibre, col, 0.94 + 0.08 * fibre, 0.9);
+  },
+  cloth(u, v, o) {
+    const warp = 0.5 + 0.5 * Math.sin(u * 2 * Math.PI * 64), weft = 0.5 + 0.5 * Math.sin(v * 2 * Math.PI * 64);
+    const over = (Math.floor(u * 64) + Math.floor(v * 64)) % 2 ? warp : weft;
+    const n = fbm(u, v, 8, 3, 241);
+    set(o, 0.4 + 0.4 * over, [96, 64, 54], 0.8 + 0.2 * over + 0.1 * n, 0.97);
+  },
+};
+
+function metal(u: number, v: number, o: Px, bright: [number, number, number], patina: [number, number, number], rough: number, seed: number) {
+  /* hammered metal: shallow dimples, a patina sitting in the low places */
+  const [f1] = worley(u, v, 14, seed), dimple = smooth(0, 0.5, f1);
+  const p = smooth(0.55, 0.75, fbm(u, v, 5, 4, seed + 1)) * (1 - dimple * 0.6);
+  const col = lerp3(bright, patina, p);
+  set(o, 0.5 + 0.3 * dimple, col, 0.9 + 0.12 * fbm(u, v, 40, 2, seed + 2), mix(rough, 0.9, p));
+}
+
+/** Paint a material at `size` × `size` pixels (a power of two). Null for a material without its own surface (glass, water, ice). */
+export function paintSurface(kind: Material, size: number): Surface | null {
+  const paint = PAINTERS[kind];
+  if (!paint) return null;
+  const n = size * size, height = new Float32Array(n), albedo = new Uint8Array(n * 4), normal = new Uint8Array(n * 4);
+  const px: Px = { h: 0, r: 0, g: 0, b: 0, rough: 1 };
+  for (let y = 0; y < size; y++) {
+    const v = (y + 0.5) / size;
+    for (let x = 0; x < size; x++) {
+      paint((x + 0.5) / size, v, px);
+      const i = y * size + x;
+      height[i] = px.h;
+      /* the painters work in display colour; the texture is read as sRGB */
+      albedo[i * 4] = clamp(px.r) * 255; albedo[i * 4 + 1] = clamp(px.g) * 255; albedo[i * 4 + 2] = clamp(px.b) * 255;
+      albedo[i * 4 + 3] = clamp(px.rough) * 255;
+    }
+  }
+  /* the normal from the height by a Sobel filter, wrapping at the edges (the tile repeats) */
+  const k = size / 256 * 2.2, m = size - 1;
+  for (let y = 0; y < size; y++) {
+    const up = ((y + m) & m) * size, row = y * size, dn = ((y + 1) & m) * size;
+    for (let x = 0; x < size; x++) {
+      const l = (x + m) & m, r = (x + 1) & m;
+      const gx = height[up + r]! + 2 * height[row + r]! + height[dn + r]! - height[up + l]! - 2 * height[row + l]! - height[dn + l]!;
+      const gy = height[dn + l]! + 2 * height[dn + x]! + height[dn + r]! - height[up + l]! - 2 * height[up + x]! - height[up + r]!;
+      const nx = -gx * k, ny = -gy * k, inv = 1 / Math.sqrt(nx * nx + ny * ny + 1);
+      const i = (row + x) * 4;
+      normal[i] = (nx * inv * 0.5 + 0.5) * 255; normal[i + 1] = (ny * inv * 0.5 + 0.5) * 255; normal[i + 2] = (inv * 0.5 + 0.5) * 255; normal[i + 3] = 255;
+    }
+  }
+  return { kind, size, albedo, normal };
+}

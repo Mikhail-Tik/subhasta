@@ -36,6 +36,8 @@ export interface GroundRoute {
   views?: { title: string; x: number; z: number; bearing: number; tilt: number; fov: number }[];
   view?: { landmark: string; bearing: number; pitch: number; distance: number };
   aliases?: string[];
+  /** a 1:1 scene of the time machine: where it stands on the globe (latitude, longitude) */
+  at?: [number, number];
 }
 export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
   'war-1812': [
@@ -63,7 +65,13 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
         { title: 'Сенат', x: -343, z: 42, bearing: 226, tilt: 5, fov: 42 },
         { title: 'Нева', x: -327, z: 29, bearing: 24, tilt: 2, fov: 50 },
       ] },
-    { id: 'lomonosov-lab-1752', title: 'Лаборатория Ломоносова', year: 1752, engine: 'room', secondary: true, place: 'Петербург' },
+    { id: 'lomonosov-lab-1752', title: 'Лаборатория Ломоносова', year: 1752, engine: 'room', secondary: true, place: 'Петербург', at: [59.941, 30.281] },
+    { id: 'erebuni-782bc', title: 'Эребуни', year: -782, engine: 'room', secondary: true, place: 'Ереван', at: [40.1395, 44.532] },
+    { id: 'rome-forum', title: 'Римский форум', year: 90, engine: 'room', secondary: true, place: 'Рим', at: [41.8925, 12.4853] },
+    { id: 'moscow-university-1755', title: 'Главная аптека', year: 1755, engine: 'room', secondary: true, place: 'Москва', at: [55.7553, 37.6189] },
+    { id: 'marx-london', title: 'Читальный зал', year: 1867, engine: 'room', secondary: true, place: 'Лондон', at: [51.5194, -0.127] },
+    { id: 'mendeleev-1869', title: 'Кабинет Менделеева', year: 1869, engine: 'room', secondary: true, place: 'Петербург', at: [59.9416, 30.2989] },
+    { id: 'petrograd-1917', title: 'Петроград', year: 1917, engine: 'room', secondary: true, place: 'Петербург', at: [59.9463, 30.3953] },
     { id: 'bastille', title: 'Бастилия · план', year: 1789, engine: 'field', secondary: true,
       eye: { x: 3014, z: 785, bearing: 62, tilt: 10 } },
     { id: 'paris', title: 'Париж', year: 1814, engine: 'field', secondary: true, place: 'Париж',

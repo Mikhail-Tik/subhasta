@@ -1,0 +1,345 @@
+/* field3d/room/people.ts — people of the time in a 1:1 scene: figures of rounded pieces in the dress of their age (a toga, a kaftan
+   with its skirts and a powdered wig, a frock coat, a crinoline, a soldier's greatcoat), each at its work. Not portraits: no named
+   face is drawn (types/sandbox.ts Figure).
+
+   Proportions: the head is 1/7.5 of the height, shoulders at .82, the hip joint at .52, the knee at .285 (the academic canon the
+   army figures of field3d use as well). Movement is a function of the scene's clock only (CLAUDE.md §10): a walk cycle along the
+   figure's loop, the breath, the weight passing from foot to foot, the head turning, the hands at their work — so a figure is never a
+   mannequin and a frame at a second is the same however it was reached. Every figure of a scene is one mesh and one draw: the limbs
+   are turned about their joints in the vertex shader (uniform arrays carry each figure's place and pose). */
+
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import type { Dress, Figure, Pose } from '../../types/sandbox';
+
+/** bones: a vertex follows one of these; limbs turn about their joints */
+const ROOT = 0, HEAD = 1, ARM_L = 2, FORE_L = 3, ARM_R = 4, FORE_R = 5, THIGH_L = 6, SHIN_L = 7, THIGH_R = 8, SHIN_R = 9, SKIRT = 10;
+export const MAX_FIGURES = 16;
+export const POSES: Record<Pose, number> = { stand: 0, walk: 1, talk: 2, work: 3, read: 4, sit: 5, carry: 6 };
+
+type Hat = 'none' | 'wig' | 'tricorne' | 'tophat' | 'cap' | 'peakcap' | 'papakha' | 'helmet' | 'bonnet' | 'kerchief' | 'hood' | 'bescozyrka' | 'band';
+type Hem = 'hip' | 'knee' | 'calf' | 'ankle' | 'none';
+interface DressSpec {
+  palette: [number, number, number];
+  hem: Hem; flare: number;            // the skirt of a coat or a dress and how far it opens at its hem
+  thigh: 'outer' | 'under' | 'accent' | 'skin' | 'dark';
+  shin: 'outer' | 'under' | 'accent' | 'skin' | 'dark' | 'light';
+  sleeve: 'outer' | 'under' | 'skin' | 'light';
+  forearm: 'outer' | 'under' | 'skin' | 'light';
+  hat: Hat; hair: number; beard?: boolean;
+  extras: ('toga' | 'sash' | 'belt' | 'shawl' | 'apron' | 'shield' | 'spear' | 'armband' | 'collar' | 'cravat' | 'fringe' | 'boots')[];
+}
+const SKIN = 0xc99b7c, DARK = 0x24211f, LIGHT = 0xe6e0d2;
+export const DRESSES: Record<Dress, DressSpec> = {
+  /* Urartu: short tunics, the conical crested helmet, round shield and spear of the bronze belts and the Karmir-Blur finds */
+  'urartian-warrior': { palette: [0x8a4b2e, 0x6b5a40, 0xb08a4a], hem: 'knee', flare: 0.05, thigh: 'skin', shin: 'skin', sleeve: 'outer', forearm: 'skin', hat: 'helmet', hair: 0x2a2018, beard: true, extras: ['belt', 'shield', 'spear', 'boots'] },
+  'urartian-court': { palette: [0x34466e, 0x8a6a3a, 0xc9a04a], hem: 'ankle', flare: 0.06, thigh: 'outer', shin: 'outer', sleeve: 'outer', forearm: 'outer', hat: 'band', hair: 0x231a14, beard: true, extras: ['fringe', 'belt'] },
+  'urartian-worker': { palette: [0xbfa77f, 0x8d7656, 0x6a4a30], hem: 'knee', flare: 0.04, thigh: 'skin', shin: 'skin', sleeve: 'skin', forearm: 'skin', hat: 'none', hair: 0x2a2018, beard: true, extras: ['belt'] },
+  /* Rome: the toga over the tunic, the belted tunic of a working man, the stola under the palla */
+  'roman-toga': { palette: [0xe9e3d3, 0xd9d0bd, 0x6a2c46], hem: 'ankle', flare: 0.08, thigh: 'under', shin: 'under', sleeve: 'outer', forearm: 'skin', hat: 'none', hair: 0x2b211a, extras: ['toga'] },
+  'roman-tunic': { palette: [0xa45c3c, 0x8a6a48, 0x5a4030], hem: 'knee', flare: 0.04, thigh: 'skin', shin: 'skin', sleeve: 'skin', forearm: 'skin', hat: 'none', hair: 0x2b211a, extras: ['belt'] },
+  'roman-stola': { palette: [0x6f7d9a, 0xd8cdb8, 0x9a6a3a], hem: 'ankle', flare: 0.1, thigh: 'outer', shin: 'outer', sleeve: 'under', forearm: 'skin', hat: 'hood', hair: 0x2b211a, extras: [] },
+  /* Russia, the 1750s: kaftan with its skirts, camisole, breeches, stockings, buckled shoes, a powdered wig; a student; a peasant */
+  'kaftan-18c': { palette: [0x5a3b2e, 0x8a6d3b, 0xeae6dc], hem: 'knee', flare: 0.13, thigh: 'under', shin: 'accent', sleeve: 'outer', forearm: 'outer', hat: 'wig', hair: 0xe4e0d6, extras: ['cravat'] },
+  'student-18c': { palette: [0x3d4b3a, 0x6b5a3a, 0xd8d2c4], hem: 'knee', flare: 0.11, thigh: 'under', shin: 'accent', sleeve: 'outer', forearm: 'outer', hat: 'none', hair: 0x4a3626, extras: ['cravat'] },
+  'peasant-18c': { palette: [0x6b5d4c, 0x8b7f6a, 0x9a3a2a], hem: 'calf', flare: 0.08, thigh: 'under', shin: 'light', sleeve: 'outer', forearm: 'outer', hat: 'cap', hair: 0x5a4030, beard: true, extras: ['sash'] },
+  /* the 1860s: frock coat, the crinoline, a workman in his shirtsleeves and apron */
+  'frockcoat-19c': { palette: [0x23252a, 0x3a3a3e, 0xe8e4da], hem: 'knee', flare: 0.07, thigh: 'under', shin: 'under', sleeve: 'outer', forearm: 'outer', hat: 'none', hair: 0x3a2a20, beard: true, extras: ['collar'] },
+  'gown-19c': { palette: [0x4a2f4a, 0x2a2228, 0xd9cfc0], hem: 'ankle', flare: 0.42, thigh: 'outer', shin: 'outer', sleeve: 'outer', forearm: 'outer', hat: 'bonnet', hair: 0x3a2a20, extras: ['shawl', 'collar'] },
+  'worker-19c': { palette: [0x3a3330, 0x4a4440, 0xd8d0c0], hem: 'none', flare: 0, thigh: 'under', shin: 'under', sleeve: 'light', forearm: 'light', hat: 'cap', hair: 0x3a2a20, beard: true, extras: ['apron'] },
+  /* Petrograd, 1917: a soldier's greatcoat, a workman with his armband, a sailor, a clerk's suit, a woman in a long skirt */
+  'greatcoat-1917': { palette: [0x6d6a5c, 0x4a4a40, 0x3a2a22], hem: 'calf', flare: 0.1, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'peakcap', hair: 0x3a2a20, extras: ['belt', 'boots'] },
+  'worker-1917': { palette: [0x2e2b28, 0x3e3a36, 0xa82a22], hem: 'hip', flare: 0.04, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'cap', hair: 0x3a2a20, extras: ['armband', 'boots'] },
+  'sailor-1917': { palette: [0x1c1f26, 0x1c1f26, 0xe8e4da], hem: 'hip', flare: 0.05, thigh: 'under', shin: 'under', sleeve: 'outer', forearm: 'outer', hat: 'bescozyrka', hair: 0x3a2a20, extras: ['belt', 'collar'] },
+  'suit-1917': { palette: [0x3a3c40, 0x2c2e32, 0xe8e4da], hem: 'hip', flare: 0.03, thigh: 'under', shin: 'under', sleeve: 'outer', forearm: 'outer', hat: 'none', hair: 0x3a2a20, extras: ['collar', 'cravat'] },
+  'dress-1917': { palette: [0x2c2a30, 0xd8d0c0, 0x6a3a3a], hem: 'ankle', flare: 0.12, thigh: 'outer', shin: 'outer', sleeve: 'outer', forearm: 'outer', hat: 'kerchief', hair: 0x3a2a20, extras: ['collar'] },
+};
+
+/* ———— the figure's geometry, in its own axes: feet at y = 0, facing −z ———— */
+
+interface Piece { g: THREE.BufferGeometry; color: number; bone: number; j1: THREE.Vector3; j2: THREE.Vector3 }
+
+function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
+  const d = DRESSES[fig.dress], H = THREE.MathUtils.clamp(fig.height ?? 1.68, 1.5, 1.9), s = H / 1.7;
+  const [outer, under, accent] = fig.palette ?? d.palette;
+  const tone = (k: string) => k === 'outer' ? outer : k === 'under' ? under : k === 'accent' ? accent : k === 'skin' ? SKIN : k === 'light' ? LIGHT : DARK;
+  /* a little variety between people of one dress: the skin, the hair, a lean */
+  const vary = (c: number, k: number) => new THREE.Color(c).multiplyScalar(0.9 + 0.2 * ((Math.sin(index * 12.9898 + k) * 43758.5453) % 1 + 1) % 1).getHex();
+  const skin = vary(SKIN, 3);
+  const pieces: Piece[] = [];
+  const V = (x: number, y: number, z: number) => new THREE.Vector3(x * s, y * s, z * s);
+  const zero = new THREE.Vector3();
+  const add = (g: THREE.BufferGeometry, color: number, bone: number, j1 = zero, j2 = zero) => pieces.push({ g, color, bone, j1, j2 });
+  /* key heights for a 1.7 m figure, scaled */
+  const hip = 0.885, knee = 0.485, ankle = 0.075, waist = 1.0, chest = 1.25, shoulder = 1.395, neck = 1.47, headY = 1.585;
+  const shoulderX = 0.19, hipX = 0.092;
+  const limb = (r0: number, r1: number, from: THREE.Vector3, to: THREE.Vector3, seg = 10) => {
+    const len = from.distanceTo(to), g = new THREE.CylinderGeometry(r1 * s, r0 * s, len, seg, 1);
+    g.translate(0, len / 2, 0);
+    const dir = new THREE.Vector3().subVectors(to, from).normalize();
+    g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir));
+    g.translate(from.x, from.y, from.z);
+    return g;
+  };
+  const ball = (r: number, at: THREE.Vector3, sx = 1, sy = 1, sz = 1, seg = 12) =>
+    new THREE.SphereGeometry(r * s, seg, Math.max(6, seg * 0.6)).scale(sx, sy, sz).translate(at.x, at.y, at.z);
+
+  /* legs: thigh from the hip joint to the knee, shin from the knee to the ankle, the shoe */
+  for (const side of [-1, 1]) {
+    const L = side < 0, th = L ? THIGH_L : THIGH_R, sh = L ? SHIN_L : SHIN_R;
+    const jh = V(side * hipX, hip, 0), jk = V(side * hipX * 0.92, knee, 0.005), ja = V(side * hipX * 0.85, ankle, 0.01);
+    const boots = d.extras.includes('boots');
+    add(limb(0.082, 0.06, jh, jk), tone(d.thigh === 'skin' ? 'skin' : d.thigh), th, jh);
+    add(limb(0.058, 0.04, jk, ja), boots ? DARK : d.shin === 'skin' ? skin : tone(d.shin), sh, jh, jk);
+    add(ball(0.05, V(side * hipX * 0.85, 0.045, -0.035), 0.95, 0.55, 2.1), d.shin === 'skin' && !boots ? 0x6a4a30 : DARK, sh, jh, jk);
+    if (boots) add(limb(0.06, 0.055, V(side * hipX * 0.88, 0.32, 0.008), ja), DARK, sh, jh, jk);
+  }
+  /* the body: pelvis, waist, chest, shoulders; the neck */
+  const body = new THREE.LatheGeometry([
+    [0.001, hip - 0.06], [0.13, hip - 0.04], [0.145, hip + 0.05], [0.13, waist], [0.15, chest - 0.08], [0.165, chest + 0.06], [0.15, shoulder - 0.03], [0.07, shoulder + 0.04], [0.001, shoulder + 0.05],
+  ].map(([r, y]) => new THREE.Vector2(r! * s, y! * s)), 16).scale(1, 1, 0.62);
+  const coat = d.hem === 'none' ? under : outer;
+  add(body, coat, ROOT);
+  add(limb(0.05, 0.045, V(0, shoulder, 0), V(0, neck + 0.03, 0.005), 8), skin, HEAD, V(0, neck - 0.02, 0));
+  if (d.hem === 'none' || d.extras.includes('apron')) add(new THREE.BoxGeometry(0.24 * s, 0.5 * s, 0.03 * s).translate(0, (hip + 0.02) * s, -0.105 * s), d.extras.includes('apron') ? LIGHT : under, ROOT);
+  /* the skirt of the coat or the dress: an open cone from the waist to its hem */
+  const hemY = { hip: 0.78, knee: 0.5, calf: 0.34, ankle: 0.07, none: 0 }[d.hem];
+  if (d.hem !== 'none') {
+    const top = d.hem === 'hip' ? waist : hip + 0.07, len = (top - hemY) * s;
+    const rTop = 0.15 * s, rBot = (0.15 + d.flare + (d.hem === 'ankle' ? 0.06 : 0.03)) * s;
+    const skirt = new THREE.CylinderGeometry(rTop, rBot, len, 20, 3, true).scale(1, 1, d.flare > 0.3 ? 0.9 : 0.78).translate(0, top * s - len / 2, 0.005 * s);
+    add(skirt, outer, SKIRT, V(0, top, 0));
+    if (d.extras.includes('fringe')) add(new THREE.CylinderGeometry(rBot * 1.01, rBot * 1.03, 0.05 * s, 20, 1, true).translate(0, hemY * s + 0.02 * s, 0.005 * s), accent, SKIRT, V(0, top, 0));
+  }
+  if (d.extras.includes('belt') || d.extras.includes('sash')) {
+    add(new THREE.TorusGeometry(0.142 * s, (d.extras.includes('sash') ? 0.022 : 0.014) * s, 6, 20).rotateX(Math.PI / 2).scale(1, 1, 0.64).translate(0, waist * s, 0), d.extras.includes('sash') ? accent : DARK, ROOT);
+  }
+  if (d.extras.includes('toga')) {
+    /* the toga: a heavy fold from the left shoulder across the chest to the right hip, and its fall down the left side */
+    const fold = new THREE.TorusGeometry(0.2 * s, 0.05 * s, 8, 20, Math.PI * 1.2).rotateY(Math.PI / 2).rotateX(0.5)
+      .scale(1, 1.45, 0.8).translate(0, (waist + 0.13) * s, -0.01 * s).rotateZ(-0.42);
+    add(fold, outer, ROOT);
+    add(limb(0.07, 0.09, V(-0.15, shoulder - 0.02, 0.02), V(-0.17, 0.5, 0.04), 10), outer, ROOT);
+  }
+  if (d.extras.includes('shawl')) add(new THREE.ConeGeometry(0.25 * s, 0.32 * s, 18, 1, true).translate(0, (shoulder - 0.1) * s, 0).scale(1, 1, 0.75), accent, ROOT);
+  if (d.extras.includes('collar') || d.extras.includes('cravat')) add(ball(0.06, V(0, neck - 0.07, -0.04), 1.2, 0.7, 0.8, 10), accent === LIGHT || d.extras.includes('cravat') ? 0xeeeae2 : LIGHT, ROOT);
+  /* arms: upper arm from the shoulder, forearm from the elbow, the hand */
+  for (const side of [-1, 1]) {
+    const L = side < 0, up = L ? ARM_L : ARM_R, fo = L ? FORE_L : FORE_R;
+    const js = V(side * shoulderX, shoulder - 0.02, 0), je = V(side * (shoulderX + 0.035), shoulder - 0.31, 0.01), jw = V(side * (shoulderX + 0.045), shoulder - 0.565, -0.005);
+    add(limb(0.055, 0.045, js, je), d.sleeve === 'skin' ? skin : tone(d.sleeve), up, js);
+    add(ball(0.06, js, 1, 1, 1, 10), d.sleeve === 'skin' ? skin : tone(d.sleeve), up, js);
+    add(limb(0.044, 0.034, je, jw), d.forearm === 'skin' ? skin : tone(d.forearm), fo, js, je);
+    add(ball(0.04, V(side * (shoulderX + 0.047), shoulder - 0.62, -0.005), 0.8, 1.35, 0.55, 8), skin, fo, js, je);
+    if (d.forearm !== 'skin' && d.forearm !== 'outer' && d.hem !== 'none') add(new THREE.TorusGeometry(0.038 * s, 0.01 * s, 5, 12).rotateX(Math.PI / 2).translate(jw.x, jw.y + 0.03 * s, jw.z), accent, fo, js, je);
+    if (L && d.extras.includes('armband')) add(new THREE.TorusGeometry(0.05 * s, 0.018 * s, 5, 14).rotateX(Math.PI / 2).translate(js.x * 1.08, js.y - 0.15 * s, js.z), accent, up, js);
+    if (L && d.extras.includes('shield')) add(new THREE.CylinderGeometry(0.33 * s, 0.33 * s, 0.03 * s, 24).rotateZ(Math.PI / 2).translate(jw.x - 0.07 * s, je.y - 0.08 * s, je.z), accent, fo, js, je);
+    if (!L && d.extras.includes('spear')) add(limb(0.014, 0.012, V(side * (shoulderX + 0.05), 0.02, -0.06), V(side * (shoulderX + 0.05), 2.35, -0.06), 6), 0x6a4a2e, fo, js, je);
+    if (!L && d.extras.includes('spear')) add(new THREE.ConeGeometry(0.03 * s, 0.24 * s, 6).translate(side * (shoulderX + 0.05) * s, 2.47 * s, -0.06 * s), accent, fo, js, je);
+  }
+  /* the head: skull, jaw, nose, ears; the hair; the hat */
+  const hc = V(0, headY, -0.005);
+  add(ball(0.1, hc, 0.88, 1.12, 0.98, 16), skin, HEAD, V(0, neck - 0.02, 0));
+  add(ball(0.018, V(0, headY - 0.01, -0.1), 0.8, 1.4, 1, 6), skin, HEAD, V(0, neck - 0.02, 0));
+  for (const side of [-1, 1]) add(ball(0.022, V(side * 0.09, headY, 0), 0.5, 1, 0.8, 6), skin, HEAD, V(0, neck - 0.02, 0));
+  const nk = V(0, neck - 0.02, 0);
+  const hair = vary(d.hair, 7);
+  if (d.hat !== 'helmet' && d.hat !== 'hood' && d.hat !== 'kerchief')
+    add(new THREE.SphereGeometry(0.105 * s, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.55).scale(0.92, 1.05, 1.02).translate(hc.x, hc.y + 0.005 * s, hc.z + 0.012 * s), hair, HEAD, nk);
+  if (d.beard) add(ball(0.065, V(0, headY - 0.085, -0.05), 1.05, 1, 0.9, 10), hair, HEAD, nk);
+  const hat = (g: THREE.BufferGeometry, c: number) => add(g, c, HEAD, nk);
+  switch (d.hat) {
+    case 'wig': for (const side of [-1, 1]) hat(new THREE.CylinderGeometry(0.03 * s, 0.03 * s, 0.09 * s, 8).rotateZ(Math.PI / 2).translate(side * 0.1 * s, (headY - 0.02) * s, 0.02 * s), hair);
+      hat(ball(0.03, V(0, headY - 0.1, 0.1), 1, 1.8, 1, 8), 0x1c1a18); break;
+    case 'tricorne': hat(new THREE.CylinderGeometry(0.2 * s, 0.2 * s, 0.07 * s, 3).translate(hc.x, (headY + 0.09) * s, hc.z), DARK); break;
+    case 'tophat': hat(new THREE.CylinderGeometry(0.095 * s, 0.1 * s, 0.17 * s, 16).translate(0, (headY + 0.15) * s, 0), DARK);
+      hat(new THREE.CylinderGeometry(0.15 * s, 0.15 * s, 0.012 * s, 18).translate(0, (headY + 0.07) * s, 0), DARK); break;
+    case 'cap': hat(new THREE.SphereGeometry(0.115 * s, 14, 6, 0, Math.PI * 2, 0, Math.PI * 0.45).scale(1.05, 0.7, 1.12).translate(0, (headY + 0.04) * s, 0), d.hem === 'calf' ? 0x4a3a2a : DARK);
+      hat(new THREE.BoxGeometry(0.16 * s, 0.01 * s, 0.07 * s).translate(0, (headY + 0.05) * s, -0.12 * s), DARK); break;
+    case 'peakcap': hat(new THREE.CylinderGeometry(0.115 * s, 0.1 * s, 0.07 * s, 16).translate(0, (headY + 0.09) * s, 0), outer);
+      hat(new THREE.BoxGeometry(0.15 * s, 0.01 * s, 0.06 * s).translate(0, (headY + 0.055) * s, -0.115 * s), DARK); break;
+    case 'papakha': hat(new THREE.CylinderGeometry(0.12 * s, 0.11 * s, 0.14 * s, 14).translate(0, (headY + 0.1) * s, 0), 0x3a3028); break;
+    case 'helmet': hat(new THREE.ConeGeometry(0.115 * s, 0.24 * s, 16).translate(0, (headY + 0.14) * s, 0), accent);
+      hat(new THREE.BoxGeometry(0.012 * s, 0.1 * s, 0.2 * s).translate(0, (headY + 0.2) * s, 0), accent); break;
+    case 'bonnet': hat(new THREE.SphereGeometry(0.125 * s, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.6).rotateX(-0.5).translate(0, (headY + 0.02) * s, 0.02 * s), accent); break;
+    case 'kerchief': hat(new THREE.SphereGeometry(0.115 * s, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.62).rotateX(-0.25).translate(0, (headY + 0.005) * s, 0.01 * s), accent); break;
+    case 'hood': hat(new THREE.SphereGeometry(0.125 * s, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.62).rotateX(-0.35).translate(0, headY * s, 0.015 * s), outer);
+      hat(new THREE.ConeGeometry(0.2 * s, 0.4 * s, 14, 1, true).translate(0, (shoulder - 0.08) * s, 0.02 * s).scale(1, 1, 0.7), outer); break;
+    case 'bescozyrka': hat(new THREE.CylinderGeometry(0.13 * s, 0.11 * s, 0.05 * s, 16).translate(0, (headY + 0.09) * s, 0), DARK);
+      for (const side of [-1, 1]) hat(new THREE.BoxGeometry(0.02 * s, 0.22 * s, 0.004 * s).translate(side * 0.03 * s, (headY - 0.03) * s, 0.12 * s), DARK); break;
+    case 'band': hat(new THREE.TorusGeometry(0.098 * s, 0.014 * s, 6, 18).rotateX(Math.PI / 2).translate(0, (headY + 0.04) * s, 0), accent); break;
+    default: break;
+  }
+
+  /* one geometry: the colour, the bone, the joints and the figure's index as attributes */
+  const parts = pieces.map((p) => {
+    let g = p.g.index ? p.g.toNonIndexed() : p.g;
+    for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
+    const n = g.getAttribute('position').count, c = new THREE.Color(p.color);
+    const col = new Float32Array(n * 3), bone = new Float32Array(n).fill(p.bone), fi = new Float32Array(n).fill(index);
+    const j1 = new Float32Array(n * 3), j2 = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { col.set([c.r, c.g, c.b], i * 3); j1.set([p.j1.x, p.j1.y, p.j1.z], i * 3); j2.set([p.j2.x, p.j2.y, p.j2.z], i * 3); }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    g.setAttribute('aBone', new THREE.Float32BufferAttribute(bone, 1));
+    g.setAttribute('aFig', new THREE.Float32BufferAttribute(fi, 1));
+    g.setAttribute('aJ1', new THREE.Float32BufferAttribute(j1, 3));
+    g.setAttribute('aJ2', new THREE.Float32BufferAttribute(j2, 3));
+    return g;
+  });
+  const merged = mergeGeometries(parts, false)!;
+  parts.forEach((g) => g.dispose());
+  pieces.forEach((p) => p.g.dispose());
+  return merged;
+}
+
+/* ———— where a figure is at a second: a pure function (tested) ———— */
+
+/** The place, heading and walking speed of a figure at `t` seconds: a walker goes round its loop and back at a pace of 1.25 m/s,
+ *  pausing a moment at each end; the others stand where they are, turned as the scene says. */
+export function placeAt(fig: Figure, t: number): { x: number; z: number; heading: number; walking: number } {
+  const turn = ((fig.turn ?? 0) * Math.PI) / 180;
+  if (!fig.path?.length || (fig.pose !== 'walk' && fig.pose !== 'carry')) return { x: fig.at[0], z: fig.at[1], heading: turn, walking: 0 };
+  const pts: [number, number][] = [fig.at, ...fig.path];
+  const legs: number[] = [];
+  let total = 0;
+  for (let i = 0; i < pts.length - 1; i++) { const l = Math.hypot(pts[i + 1]![0] - pts[i]![0], pts[i + 1]![1] - pts[i]![1]); legs.push(l); total += l; }
+  const pace = 1.25, pause = 1.6, one = total / pace + pause, period = 2 * one;
+  let u = ((t + (fig.id.length * 1.7) % period) % period + period) % period;
+  let forward = true;
+  if (u >= one) { u -= one; forward = false; }
+  if (u >= total / pace) {
+    const end = forward ? pts[pts.length - 1]! : pts[0]!, prev = forward ? pts[pts.length - 2]! : pts[1]!;
+    return { x: end[0], z: end[1], heading: Math.atan2(-(end[0] - prev[0]), -(end[1] - prev[1])), walking: 0 };
+  }
+  let dist = u * pace;
+  const order = forward ? legs.map((_, i) => i) : legs.map((_, i) => legs.length - 1 - i);
+  for (const i of order) {
+    const a = forward ? pts[i]! : pts[i + 1]!, b = forward ? pts[i + 1]! : pts[i]!;
+    if (dist <= legs[i]! || i === order[order.length - 1]) {
+      const k = legs[i]! > 0 ? Math.min(1, dist / legs[i]!) : 1;
+      return { x: a[0] + (b[0] - a[0]) * k, z: a[1] + (b[1] - a[1]) * k, heading: Math.atan2(-(b[0] - a[0]), -(b[1] - a[1])), walking: 1 };
+    }
+    dist -= legs[i]!;
+  }
+  return { x: fig.at[0], z: fig.at[1], heading: turn, walking: 0 };
+}
+
+/* ———— the shader: joints turned by the pose, as a function of the clock ———— */
+
+const POSE_GLSL = `
+uniform float uT;
+uniform vec4 uPlace[${MAX_FIGURES}];   // x, z, heading, visible
+uniform vec4 uMove[${MAX_FIGURES}];    // pose, phase, walking (0..1), height scale
+attribute float aBone; attribute float aFig; attribute vec3 aJ1; attribute vec3 aJ2;
+mat3 rx(float a){ float c=cos(a), s=sin(a); return mat3(1.,0.,0., 0.,c,s, 0.,-s,c); }
+mat3 ry(float a){ float c=cos(a), s=sin(a); return mat3(c,0.,-s, 0.,1.,0., s,0.,c); }
+mat3 rz(float a){ float c=cos(a), s=sin(a); return mat3(c,s,0., -s,c,0., 0.,0.,1.); }
+/* the joint angles of a pose at time t: [0] hip/shoulder swing, [1] knee/elbow bend; positive swings a limb forward */
+void poseOf(float pose, float t, float walk, float bone, out float a1, out float a2, out float yaw, out float side){
+  a1 = 0.; a2 = 0.; yaw = 0.; side = 0.;
+  float w = t * 5.4;                       // a stride a second and a little
+  float L = (bone == 2. || bone == 3. || bone == 6. || bone == 7.) ? 1. : -1.;
+  bool leg = bone >= 6. && bone <= 9.;
+  bool arm = bone >= 2. && bone <= 5.;
+  bool distal = bone == 3. || bone == 5. || bone == 7. || bone == 9.;
+  float breath = sin(t * 1.3), shift = sin(t * .31);
+  if (leg) {
+    float sw = .42 * sin(w + (L > 0. ? 0. : 3.1416)) * walk;
+    if (!distal) a1 = sw + .03 * shift * L;
+    else a1 = sw, a2 = -max(0., sin(w + (L > 0. ? -.9 : 2.24))) * .85 * walk - .05 * max(0., shift * L);
+    if (pose == 5.) { a1 = 1.45; if (distal) a2 = -1.5; }
+    side = .02 * L;
+  }
+  if (arm) {
+    float sw = -.32 * sin(w + (L > 0. ? 0. : 3.1416)) * walk;
+    float rest = .04 * breath;
+    a1 = sw + rest; if (distal) a2 = .18 + .12 * walk;
+    side = .1 * L + .02 * breath * L;
+    if (pose == 2. && L < 0.) { a1 = .55 + .25 * sin(t * 1.7) * sin(t * .53); if (distal) a2 = 1.1 + .3 * sin(t * 2.3); side = -.25; }
+    if (pose == 2. && L > 0.) { a1 = .1 + .05 * sin(t * .9); if (distal) a2 = .35; }
+    if (pose == 3.) { a1 = .85 + .14 * sin(t * 3.7 + L); if (distal) a2 = .75 + .2 * sin(t * 3.7 + L + 1.); side = .2 * L; }
+    if (pose == 4.) { a1 = .45 + .02 * sin(t * .7); if (distal) a2 = 1.55; side = .32 * L; }
+    if (pose == 5.) { a1 = .55; if (distal) a2 = .55; side = .12 * L; }
+    if (pose == 6.) { a1 = .65; if (distal) a2 = 1.15; side = .28 * L; }
+  }
+  if (bone == 1.) {
+    yaw = .55 * sin(t * .23 + 1.7) * sin(t * .11) * (1. - walk);
+    a1 = pose == 4. ? .38 : pose == 3. ? .3 : -.03 + .04 * sin(t * .4);
+    if (pose == 2.) a1 += .07 * sin(t * 2.1);
+  }
+  if (bone == 10.) a1 = .06 * sin(w) * walk;
+}
+vec3 deform(vec3 p, out mat3 turnN){
+  int f = int(aFig + .5);
+  vec4 place = uPlace[f]; vec4 mv = uMove[f];
+  float t = uT + mv.y;
+  float a1, a2, yaw, side;
+  poseOf(mv.x, t, mv.z, aBone, a1, a2, yaw, side);
+  mat3 m = mat3(1.);
+  if (aBone == 1.) { m = ry(yaw) * rx(a1); p = m * (p - aJ1) + aJ1; }
+  else if (aBone >= 2. && aBone <= 9.) {
+    bool distal = aBone == 3. || aBone == 5. || aBone == 7. || aBone == 9.;
+    mat3 m2 = rx(a2);
+    if (distal) { p = m2 * (p - aJ2) + aJ2; }
+    mat3 m1 = rz(-side) * rx(a1);
+    p = m1 * (p - aJ1) + aJ1;
+    m = distal ? m1 * m2 : m1;
+  } else if (aBone == 10.) { m = rx(a1); p = m * (p - aJ1) + aJ1; }
+  /* the whole body: the breath, the weight from foot to foot, the bob of a walk, a lean into the work; sitting lowers it */
+  float breath = sin(t * 1.3), bob = abs(sin(t * 5.4)) * .035 * mv.z;
+  float lean = mv.x == 3. ? .2 : mv.x == 4. ? .08 : 0.;
+  if (aBone != 6. && aBone != 7. && aBone != 8. && aBone != 9.) {
+    mat3 b = rz(.018 * sin(t * .31)) * rx(lean + .012 * breath);
+    p = b * (p - vec3(0., .88, 0.)) + vec3(0., .88, 0.);
+    m = b * m;
+    p.y += .004 * breath;
+  }
+  p.y += bob - (mv.x == 5. ? .43 : 0.);
+  p *= mv.w;
+  mat3 h = ry(place.z);
+  turnN = h * m;
+  return h * p + vec3(place.x, 0., place.y);
+}`;
+
+export interface BuiltPeople {
+  mesh: THREE.Mesh;
+  /** place the figures at the scene's second `t`, showing only those in the space `space` (and outdoor ones seen from a yard) */
+  update(t: number, space: string, visibleSpaces: Set<string>): void;
+  dispose(): void;
+}
+
+export function buildPeople(figures: Figure[]): BuiltPeople | null {
+  const list = figures.slice(0, MAX_FIGURES);
+  if (!list.length) return null;
+  const geometry = mergeGeometries(list.map((f, i) => buildFigure(f, i)), false)!;
+  geometry.computeBoundingSphere();
+  const place = Array.from({ length: MAX_FIGURES }, () => new THREE.Vector4(0, 0, 0, 0));
+  const move = Array.from({ length: MAX_FIGURES }, () => new THREE.Vector4(0, 0, 0, 1));
+  const uniforms = { uT: { value: 0 }, uPlace: { value: place }, uMove: { value: move } };
+  const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.86, metalness: 0, side: THREE.DoubleSide, envMapIntensity: 0.3 });
+  material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\n' + POSE_GLSL)
+      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nmat3 turnN; vec3 posed = deform(position, turnN); objectNormal = turnN * objectNormal;')
+      .replace('#include <begin_vertex>', 'vec3 transformed = posed;');
+  };
+  material.customProgramCacheKey = () => 'room-people';
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.name = 'Люди';
+  mesh.frustumCulled = false;
+  mesh.receiveShadow = true;
+  return {
+    mesh,
+    update(t, space, visibleSpaces) {
+      uniforms.uT.value = t;
+      list.forEach((f, i) => {
+        const p = placeAt(f, t), seen = f.space === space || visibleSpaces.has(f.space);
+        place[i]!.set(p.x, p.z, p.heading, seen ? 1 : 0);
+        const pose = p.walking ? POSES[f.pose === 'carry' ? 'carry' : 'walk'] : POSES[f.pose === 'walk' || f.pose === 'carry' ? 'stand' : f.pose];
+        move[i]!.set(pose, (i * 7.31) % 11, p.walking, seen ? 1 : 0);
+      });
+    },
+    dispose() { geometry.dispose(); material.dispose(); },
+  };
+}

@@ -6,7 +6,7 @@
    else. The time of day is the scene's own (`RoomScene.hour`) unless the address carries `h=`. */
 
 import type { Lens, RoomItem, RoomScene, Sourced } from '../types/sandbox';
-import { LENSES } from '../types/sandbox';
+import { LENSES, ROOM_SCHEMA_VERSION } from '../types/sandbox';
 import { judgeHost, namesBannedSource } from './whitelist';
 
 export type Horizon = 'then' | 'today' | 'vector';
@@ -114,6 +114,7 @@ export function checkScene(scene: RoomScene, mode: 'draft' | 'release'): Issue[]
   const err = (where: string, message: string) => out.push({ level: 'error', where, message });
   const warn = (where: string, message: string) => out.push({ level: mode === 'release' ? 'error' : 'warning', where, message });
   if (!ID.test(scene.id)) err(scene.id, 'id: только строчные латинские буквы, цифры и дефис');
+  if (scene.schemaVersion !== ROOM_SCHEMA_VERSION) warn('schemaVersion', `схема сцены ${scene.schemaVersion ?? '—'}, утверждена ${ROOM_SCHEMA_VERSION}`);
   const sources = new Map(scene.sources.map((s) => [s.id, s]));
   for (const s of scene.sources) {
     if (namesBannedSource(`${s.title} ${s.note ?? ''} ${s.authorOrInstitution}`)) err(s.id, 'запрещённый источник (Википедия и подобные)');
@@ -131,6 +132,8 @@ export function checkScene(scene: RoomScene, mode: 'draft' | 'release'): Issue[]
   for (const e of scene.eggs) lines.push([`egg.${e.id}`, e.reveal]);
   for (const s of scene.sametime) lines.push([`sametime.${s.id}`, s.line]);
   for (const s of scene.sound) lines.push([`sound.${s.id}`, s.note]);
+  for (const f of scene.people ?? []) lines.push([`people.${f.id}`, f.note]);
+  for (const k of scene.skyline ?? []) lines.push([`skyline.${k.label}`, k.note]);
   for (const [where, line] of lines) {
     if (!line.text.trim()) err(where, 'пустая строка');
     if (!line.provenance.length && line.evidence !== 'reconstruction') err(where, 'строка без источника');
@@ -172,6 +175,19 @@ export function checkScene(scene: RoomScene, mode: 'draft' | 'release'): Issue[]
     }
   });
   for (const e of scene.eggs) if (!items.has(e.item)) err(`egg.${e.id}`, `нет предмета ${e.item}`);
+  /* people: in a space of the scene, on its floor, a few at most (one draw for all of them) */
+  const people = scene.people ?? [];
+  if (people.length > 16) err('people', `людей ${people.length}: не больше 16`);
+  for (const f of people) {
+    const sp = scene.spaces.find((s) => s.id === f.space);
+    if (!sp) { err(`people.${f.id}`, `нет пространства ${f.space}`); continue; }
+    const [x0, x1, z0, z1] = sp.bounds;
+    for (const [x, z] of [f.at, ...(f.path ?? [])]) if (x < x0 - 2 || x > x1 + 2 || z < z0 - 2 || z > z1 + 2) err(`people.${f.id}`, 'фигура вне своего пространства');
+    if (f.note.evidence === 'confirmed' && !f.note.provenance.length) err(`people.${f.id}`, 'фигура без источника');
+  }
+  for (const k of scene.skyline ?? []) {
+    if (!(k.bearing >= 0 && k.bearing < 360) || k.distanceKm <= 0 || k.heightM <= 0 || k.spread <= 0) err(`skyline.${k.label}`, 'азимут 0–360°, расстояние, высота и ширина больше нуля');
+  }
   if (scene.horizon.today.venueId !== undefined && !/^[a-z0-9-]+$/.test(scene.horizon.today.venueId)) err('horizon.today', 'venueId ON VIEW');
   const lastYear = (d: string) => Number(d.slice(0, 4));
   for (const s of scene.sametime) if (lastYear(s.date) > 2022) err(`sametime.${s.id}`, 'после 2022 года — вне рамки проекта');

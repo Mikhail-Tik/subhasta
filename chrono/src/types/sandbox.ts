@@ -1,7 +1,8 @@
 /* types/sandbox.ts — a scene at 1:1 as a sandbox: the time machine's stops beyond the 1812 cartridge.
 
-   Schema 2.5 (proposal, a module beside the cartridge; the 1812 cartridge and its schemaVersion are untouched). One file of data per
-   scene under src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
+   Schema 2.5 — approved by the project's author on 16 Dec 2026 as the standing standard of the time machine's 1:1 scenes: a module
+   beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
+   src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
    The rules of the package hold here as everywhere (CLAUDE.md §8): every line a reader sees rests on a Provenance into the scene's own
    sources; a reconstruction says so (`evidence: 'reconstruction'` and a `basis`); V/S/U stays beside the evidence label; U never
@@ -9,6 +10,9 @@
    frame — there is no state a link cannot reach. */
 
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
+
+/** The schema of the time machine's scenes, approved 16 Dec 2026. A scene file names it; a scene of another version is refused. */
+export const ROOM_SCHEMA_VERSION = '2.5' as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -63,6 +67,8 @@ export interface RoomItem {
   caption: Sourced;
   /** what the «Источник +» sheet adds: the longer reading, the edition, the evidence */
   detail?: Sourced;
+  /** 2.5: what it is made of, for the sound of taking it up and the light of the hand view */
+  feel?: 'wood' | 'metal' | 'glass' | 'paper' | 'stone' | 'cloth' | 'clay';
   /** a state the reader can set: off → on (a burner lit, a crucible on the fire, a card in its row) */
   action?: { verb: string; done: string; states: number };
 }
@@ -110,7 +116,9 @@ export interface SoundLayer {
 /** The building and its ground, at 1:1: primitives in local metres, merged by material into a handful of draws. The measures rest on
  *  `fabric.measure`; a part whose shape no document gives says so in `fabric.reconstructed`. */
 export type Material = 'plaster' | 'brick' | 'timber' | 'board' | 'iron' | 'copper' | 'glass' | 'stone' | 'snow' | 'roof' | 'cobble'
-  | 'earth' | 'cloth' | 'paper' | 'water' | 'gilt' | 'ice';
+  | 'earth' | 'cloth' | 'paper' | 'water' | 'gilt' | 'ice'
+  /* 2.5: surfaces with their own procedural PBR texture (field3d/room/textures.ts) */
+  | 'tuff' | 'mudbrick' | 'marble' | 'travertine' | 'wallpaper' | 'parquet' | 'oak' | 'fresco' | 'bronze' | 'grass' | 'tile';
 export interface FabricPart {
   kind: 'box' | 'gable' | 'cylinder' | 'cone' | 'dome' | 'pyramid';
   at: [number, number, number];          // centre of the base
@@ -126,7 +134,52 @@ export interface Fabric {
   reconstructed: string[];
 }
 
+/** The dress of a figure, after the iconography of its time (field3d/room/people.ts builds each from rounded pieces). */
+export type Dress =
+  | 'urartian-warrior' | 'urartian-court' | 'urartian-worker'
+  | 'roman-toga' | 'roman-tunic' | 'roman-stola'
+  | 'kaftan-18c' | 'peasant-18c' | 'student-18c'
+  | 'frockcoat-19c' | 'gown-19c' | 'worker-19c'
+  | 'greatcoat-1917' | 'worker-1917' | 'sailor-1917' | 'suit-1917' | 'dress-1917';
+
+/** What a figure does. Each pose is a loop of a few seconds, a function of the scene's clock only (no state). */
+export type Pose = 'stand' | 'walk' | 'talk' | 'work' | 'read' | 'sit' | 'carry';
+
+/** A person in the scene: not a portrait (no face of a named person is drawn), a figure of the time in its dress, at its work.
+ *  `note` says what the dress and the work rest on: a figure is a reconstruction unless a document puts someone there. */
+export interface Figure {
+  id: Id;
+  space: Id;
+  dress: Dress;
+  pose: Pose;
+  /** feet on the floor of the space: x, z in metres; a walker walks the loop `path` from here and back */
+  at: [number, number];
+  turn?: number;
+  path?: [number, number][];
+  /** cloth colours [outer, under, accent], hex; the default is the dress's own */
+  palette?: [number, number, number];
+  /** height in metres (1.55–1.85); default 1.68 */
+  height?: number;
+  note: Sourced;
+}
+
+/** A distant landform on the horizon (a mountain seen from a hill): drawn on a ring at its true bearing and angular height. */
+export interface Skyline {
+  label: string;
+  /** degrees from north, clockwise, as seen from the scene */
+  bearing: number;
+  distanceKm: number;
+  /** height of the summit above the scene's ground, metres */
+  heightM: number;
+  /** half-width of the massif at its foot, degrees of the horizon */
+  spread: number;
+  snow?: boolean;
+  note: Sourced;
+}
+
 export interface RoomScene {
+  /** '2.5' — the approved schema of the time machine's scenes */
+  schemaVersion?: typeof ROOM_SCHEMA_VERSION;
   id: Id;
   /** the city the time machine groups the stop under; the switcher shows its years side by side */
   place: string;
@@ -151,6 +204,12 @@ export interface RoomScene {
   sametime: SameTime[];
   sound: SoundLayer[];
   sources: SourceRecord[];
+  /** 2.5: people of the time, at work in the scene */
+  people?: Figure[];
+  /** 2.5: distant mountains or a skyline at their true bearing */
+  skyline?: Skyline[];
+  /** 2.5: what a window shows: the view painted on the panes' texture */
+  view?: 'city' | 'steppe' | 'mountains' | 'garden' | 'river' | 'street';
   /** what the scene does not show and why: the honest edge of the reconstruction */
   gaps: string[];
 }

@@ -7,7 +7,9 @@ import * as THREE from 'three';
 import { llToVec } from '../core/math';
 import type { Box } from './labels';
 
-export interface PinSpec { id: string; name: string; count: number; lat: number; lng: number }
+export interface PinSpec { id: string; name: string; count: number; lat: number; lng: number;
+  /** a stop of the time machine (a 1:1 scene): its year in place of the count, a diamond in place of the dot */
+  badge?: string; kind?: 'time' }
 
 interface Pin { spec: PinSpec; el: HTMLButtonElement; v: THREE.Vector3; w: number; h: number; shown: boolean; lift: number }
 
@@ -21,16 +23,16 @@ export class Pins {
 
   /** The regions that speak in this chapter. Rebuilt only when the list changes. */
   set(specs: PinSpec[], active: string | null): void {
-    const key = specs.map((s) => `${s.id}:${s.count}:${s.lat.toFixed(3)}:${s.lng.toFixed(3)}`).join('|');
+    const key = specs.map((s) => `${s.id}:${s.badge ?? s.count}:${s.lat.toFixed(3)}:${s.lng.toFixed(3)}`).join('|');
     if (key !== this.key) {
       this.key = key;
       for (const pin of this.pins) pin.el.remove();
       this.pins = specs.map((spec) => {
         const el = document.createElement('button');
-        el.type = 'button'; el.className = 'cg-pin';
-        el.setAttribute('aria-label', `${spec.name}: в это же время, записей — ${spec.count}`);
+        el.type = 'button'; el.className = spec.kind === 'time' ? 'cg-pin cg-pin-time' : 'cg-pin';
+        el.setAttribute('aria-label', spec.kind === 'time' ? `Машина времени: ${spec.name}, ${spec.badge}` : `${spec.name}: в это же время, записей — ${spec.count}`);
         const name = document.createElement('span'); name.textContent = spec.name;
-        const count = document.createElement('b'); count.textContent = String(spec.count);
+        const count = document.createElement('b'); count.textContent = spec.badge ?? String(spec.count);
         el.append(document.createElement('i'), name, count);
         el.addEventListener('click', (e) => { e.stopPropagation(); this.pick(spec.id); });
         el.addEventListener('pointerdown', (e) => e.stopPropagation());

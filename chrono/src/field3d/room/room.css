@@ -84,3 +84,17 @@
   .rm-toast{top:auto;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 140px)}
 }
 @media (prefers-reduced-motion:reduce){.rm-mark{transition:none}}
+
+/* 2.5: the steps of a thing in hand, and the flight */
+.rm-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+.rm-steps button { min-height: 44px; padding: 0 12px; border: 1px solid rgba(255,255,255,.14); background: rgba(7,9,13,.35); color: #f2ece1;
+  font: 500 13px/1 Manrope, Inter, system-ui, sans-serif; cursor: pointer; }
+.rm-steps button[aria-pressed="true"] { border-color: #d4af37; color: #d4af37; }
+.rm-alt { padding: 0 8px; color: #d4af37; font-size: 12px; align-self: center; }
+.rm[data-hand="true"] .rm-quest, .rm[data-hand="true"] .rm-head { opacity: .25; transition: opacity .4s; }
+.rm-epochs { display: flex; flex-direction: column; gap: 2px; border-left: 1px solid rgba(255,255,255,.14); margin: 6px 0 0 4px; }
+.rm-epoch { display: flex; gap: 10px; align-items: baseline; min-height: 36px; padding: 6px 10px; color: #f2ece1; text-decoration: none; position: relative; }
+.rm-epoch::before { content: ""; position: absolute; left: -4px; top: 50%; width: 7px; height: 7px; background: rgba(242,236,225,.5); transform: translateY(-50%) rotate(45deg); }
+.rm-epoch b { color: #d4af37; font-weight: 500; min-width: 7.5em; font-size: 12px; }
+.rm-epoch:hover, .rm-epoch-here { color: #d4af37; }
+.rm-epoch-here::before { background: #d4af37; }

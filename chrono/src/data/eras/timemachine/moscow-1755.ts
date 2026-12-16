@@ -1,0 +1,312 @@
+/* Открытие Московского университета в здании Главной аптеки у Воскресенских ворот: 26 апреля (7 мая) 1755 года.
+
+   Источники — электронное научное издание «Ломоносов» ФЭБ (ИМЛИ РАН), прочитаны на страницах ФЭБ 16 декабря 2026 года (заметка
+   data/research/v66/moscow-university-1755.md): письмо Ломоносова И. И. Шувалову об учреждении университета (ПСС, т. 10, с. 508—514)
+   и примечания к нему (с. 832—834); «Проект регламента московских гимназий» (ПСС, т. 9, с. 443—461) и примечания (с. 853—855);
+   «Летопись жизни и творчества М. В. Ломоносова» (1961), записи 1754 и 1755 годов; статья «Московский университет» в
+   «Ломоносов: Краткий энциклопедический словарь» (1999, с. 111). Облик людей — по записям Метрополитен-музея.
+
+   Что поправлено в задании. Университет открыт 26 апреля 1755 года, и в тот же день — «инавгурация московских гимназий»: гимназии
+   к этому дню уже были укомплектованы учениками (ПСС, т. 9, с. 853—854, по «Санктпетербургским ведомостям» 1755 г., № 39) — раньше
+   университета они не открывались. Ломоносова в Москве не было: 26 апреля он произносил в Петербурге «Слово похвальное Петру
+   Великому» (Летопись, с. 247). Ивановская площадь Кремля для 1755 года нами не подтверждена и в сцену не входит.
+
+   Мер здания Главной аптеки мы не нашли: зал, фасад, кровля и ворота — реконструкция, и сцена так её и называет. */
+
+import type { FabricPart, RoomScene, Sourced } from '../../../types/sandbox';
+import type { Provenance } from '../../../types/chronoglobe';
+
+const at = (sourceId: string, citationDetail: string, certainty: 'V' | 'S' = 'V'): Provenance => ({ sourceId, citationDetail, certainty });
+const yes = (text: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'confirmed' });
+const ours = (text: string, basis: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'reconstruction', basis });
+
+/* ———— the building, reconstruction: a two-storey stone house, the hall of the act on the ground floor ———— */
+const T = 0.9, H = 5.0;                                   // wall and the hall's height
+const X0 = -8, X1 = 8, Z0 = -5, Z1 = 5;                  // inner faces of the hall
+const SILL = 1.1, WIN = 2.3;
+
+type Opening = [number, number, 'window' | 'door'];
+function wall(axis: 'x' | 'z', fixed: number, from: number, to: number, openings: Opening[]): FabricPart[] {
+  const parts: FabricPart[] = [];
+  const piece = (a: number, b: number, y0: number, y1: number, material: FabricPart['material'], th = T, glow?: number) => {
+    if (b - a < 0.01 || y1 - y0 < 0.01) return;
+    const c = (a + b) / 2, len = b - a;
+    parts.push(axis === 'x'
+      ? { kind: 'box', at: [c, y0, fixed], size: [len, y1 - y0, th], material, ...(glow ? { glow } : {}) }
+      : { kind: 'box', at: [fixed, y0, c], size: [th, y1 - y0, len], material, ...(glow ? { glow } : {}) });
+  };
+  let cursor = from;
+  for (const [c, w, kind] of [...openings].sort((a, b) => a[0] - b[0])) {
+    const a = c - w / 2, b = c + w / 2;
+    piece(cursor, a, 0, H, 'plaster');
+    if (kind === 'window') {
+      piece(a, b, 0, SILL, 'plaster');
+      piece(a, b, SILL + WIN, H, 'plaster');
+      piece(a, b, SILL, SILL + WIN, 'glass', 0.08, 1);
+      piece(a - 0.08, b + 0.08, SILL - 0.1, SILL, 'stone', T + 0.14);
+    } else {
+      piece(a, b, 2.9, H, 'plaster');
+      piece(a, a + 0.08, 0, 2.9, 'oak', T + 0.1);
+      piece(b - 0.08, b, 0, 2.9, 'oak', T + 0.1);
+    }
+    cursor = b;
+  }
+  piece(cursor, to, 0, H, 'plaster');
+  return parts;
+}
+
+const table = { x: 0, z: -3.9, w: 6.2, d: 1.0, top: 0.8 };
+const cabinet = { x: -7.45, z: -2.6, w: 0.9, d: 2.8, top: 0.9 };
+const benches = [-1.0, 1.4, 3.6];
+const gate = { x: 30, z: 14, w: 8, d: 12 };              // the Resurrection Gate: position and size, reconstruction
+
+const fabric: FabricPart[] = [
+  /* the ground before the building: April earth (reconstruction), and the stone plinth */
+  { kind: 'box', at: [10, -0.08, 12], size: [110, 0.06, 90], material: 'earth' },
+  { kind: 'box', at: [0, -0.4, 0], size: [X1 - X0 + 2 * T + 0.6, 0.4, Z1 - Z0 + 2 * T + 0.6], material: 'stone' },
+  { kind: 'box', at: [0, -0.02, 0], size: [X1 - X0, 0.02, Z1 - Z0], material: 'board' },
+  /* the walls of the hall: four windows and the door to the square in the south wall, two windows east and west */
+  ...wall('x', Z1 + T / 2, X0 - T, X1 + T, [[-5.6, 1.3, 'window'], [-2.8, 1.3, 'window'], [0, 1.8, 'door'], [2.8, 1.3, 'window'], [5.6, 1.3, 'window']]),
+  ...wall('x', Z0 - T / 2, X0 - T, X1 + T, [[-4.2, 1.3, 'window'], [4.2, 1.3, 'window']]),
+  ...wall('z', X0 - T / 2, Z0, Z1, [[-1.5, 1.3, 'window'], [2.0, 1.3, 'window']]),
+  ...wall('z', X1 + T / 2, Z0, Z1, [[-1.5, 1.3, 'window'], [2.0, 1.3, 'window']]),
+  /* the ceiling of the hall; the upper storey and the roof (reconstruction) */
+  { kind: 'box', at: [0, H, 0], size: [X1 - X0, 0.25, Z1 - Z0], material: 'plaster' },
+  { kind: 'box', at: [0, H, 0], size: [X1 - X0 + 2 * T, 4.2, Z1 - Z0 + 2 * T], material: 'plaster' },
+  { kind: 'box', at: [0, H + 4.2, 0], size: [X1 - X0 + 2 * T + 0.3, 0.3, Z1 - Z0 + 2 * T + 0.3], material: 'stone' },
+  { kind: 'gable', at: [0, H + 4.5, 0], size: [X1 - X0 + 2 * T + 0.6, 3.4, Z1 - Z0 + 2 * T + 0.6], material: 'roof' },
+  /* the upper windows on the square side, as flat panes in the plaster */
+  ...[-5.6, -2.8, 0, 2.8, 5.6].map((x) => ({ kind: 'box' as const, at: [x, H + 1.3, Z1 + T + 0.01] as [number, number, number], size: [1.2, 2.0, 0.06] as [number, number, number], material: 'glass' as const, glow: 0.6 })),
+  /* the long table of the act, under green cloth */
+  { kind: 'box', at: [table.x, table.top - 0.05, table.z], size: [table.w, 0.05, table.d], material: 'oak' },
+  { kind: 'box', at: [table.x, 0, table.z + 0.02], size: [table.w + 0.06, table.top - 0.05, table.d + 0.06], material: 'cloth' },
+  /* the chairs behind it */
+  ...[-2.4, -0.8, 0.8, 2.4].map((x) => ({ kind: 'box' as const, at: [x, 0, table.z - 0.85] as [number, number, number], size: [0.55, 1.15, 0.5] as [number, number, number], material: 'oak' as const })),
+  /* benches for the students and pupils */
+  ...benches.flatMap((z) => [-1, 1].map((side) => ({ kind: 'box' as const, at: [side * 3.6, 0.42, z] as [number, number, number], size: [4.2, 0.06, 0.4] as [number, number, number], material: 'board' as const }))),
+  ...benches.flatMap((z) => [-5.4, -1.8, 1.8, 5.4].map((x) => ({ kind: 'box' as const, at: [x, 0, z] as [number, number, number], size: [0.08, 0.42, 0.36] as [number, number, number], material: 'board' as const }))),
+  /* the apothecary's cupboard left by the west wall */
+  { kind: 'box', at: [cabinet.x, 0, cabinet.z], size: [cabinet.w, cabinet.top, cabinet.d], material: 'oak' },
+  { kind: 'box', at: [cabinet.x - 0.2, cabinet.top, cabinet.z], size: [0.45, 1.5, cabinet.d], material: 'oak' },
+  /* the Resurrection Gate of Kitay-gorod: two passages between three piers, two tent towers (reconstruction) */
+  ...[-1, 0, 1].map((k) => ({ kind: 'box' as const, at: [gate.x, 0, gate.z + k * 4.6] as [number, number, number], size: [gate.w, 6.5, 2.4] as [number, number, number], material: 'brick' as const })),
+  { kind: 'box', at: [gate.x, 6.5, gate.z], size: [gate.w, 3.2, gate.d], material: 'brick' },
+  ...[-1, 1].map((k) => ({ kind: 'box' as const, at: [gate.x, 9.7, gate.z + k * 4.2] as [number, number, number], size: [3.2, 5.0, 3.2] as [number, number, number], material: 'brick' as const })),
+  ...[-1, 1].map((k) => ({ kind: 'pyramid' as const, at: [gate.x, 14.7, gate.z + k * 4.2] as [number, number, number], size: [3.4, 6.5, 3.4] as [number, number, number], material: 'roof' as const })),
+  /* the wall of Kitay-gorod running from the gate, low and long */
+  { kind: 'box', at: [gate.x + 22, 0, gate.z], size: [36, 7.0, 4.5], material: 'brick' },
+];
+
+export const moscow1755: RoomScene = {
+  schemaVersion: '2.5',
+  id: 'moscow-university-1755',
+  place: 'Москва',
+  title: 'Главная аптека: открытие университета',
+  year: 1755,
+  date: '1755-05-07',
+  hour: 11,
+  lat: 55.7553,
+  lng: 37.6178,
+  calendar: 'julian',
+  dateLine: '26 апреля (7 мая) 1755 года',
+  lede: yes('26 апреля (7 мая) 1755 года в здании Главной аптеки у Воскресенских ворот открывается Московский университет. Ломоносов в этот день — в Петербурге.',
+    at('kes', 'с. 111', 'S'), at('letopis', 'с. 247')),
+  spaces: [
+    { id: 'hall', name: 'Зал акта', kind: 'interior', bounds: [X0 + 0.4, X1 - 0.4, Z0 + 0.4, Z1 - 0.4], ceiling: H,
+      blocks: [[table.x - table.w / 2, table.x + table.w / 2, table.z - 1.2, table.z + table.d / 2], [cabinet.x - cabinet.w / 2, X0 + 1.1, cabinet.z - cabinet.d / 2, cabinet.z + cabinet.d / 2],
+        ...benches.flatMap((z) => [-1, 1].map((side) => [side * 3.6 - 2.1, side * 3.6 + 2.1, z - 0.2, z + 0.2] as [number, number, number, number]))],
+      eye: [6.2, 1.7, 4.2], aim: [-1.0, 1.3, -3.9], fov: 60, doors: [{ to: 'square', at: [0, Z1 - 0.4], label: 'На площадь' }] },
+    { id: 'square', name: 'У Воскресенских ворот', kind: 'street', bounds: [-30, 44, Z1 + T + 0.6, 40], ceiling: 120,
+      blocks: [[gate.x - gate.w / 2, gate.x + gate.w / 2, gate.z - gate.d / 2 - 0.2, gate.z + gate.d / 2 + 0.2], [gate.x + 4, gate.x + 40, gate.z - 2.3, gate.z + 2.3]],
+      eye: [8, 1.7, 26], aim: [0, 4.5, 0], fov: 56, doors: [{ to: 'hall', at: [0, Z1 + T + 0.6], label: 'В здание' }] },
+  ],
+  fabric: {
+    parts: fabric,
+    measure: ours('Мер здания Главной аптеки мы не нашли. Достоверно место — у Воскресенских ворот, где теперь стоит Исторический музей; зал, фасад и кровля — реконструкция.',
+      'Место — по статье «Московский университет» (КЭС, с. 111); обмеров, планов и изображений здания 1755 года мы не читали.',
+      at('kes', 'с. 111', 'S')),
+    reconstructed: [
+      'Здание — двухэтажный каменный дом, зал 16 × 10 м высотой 5 м: размеры и число окон — допущение.',
+      'Стол акта под сукном, стулья и скамьи для студентов и гимназистов — по смыслу торжественного акта, не по описанию.',
+      'Аптечный шкаф у западной стены, ступка и склянки — память о Главной аптеке: аптечной утвари 1755 года в источниках нет.',
+      'Воскресенские ворота (два проезда, две шатровые башни) и стена Китай-города — по общему облику, без обмеров; их положение относительно аптеки приблизительно.',
+      'Земля вместо мостовой и пасмурный весенний свет — допущение: погода 26 апреля 1755 года по записи нами не найдена.',
+      'Час (11:00) выбран для света: час акта в прочитанных источниках не назван.',
+    ],
+  },
+  items: [
+    {
+      id: 'decree', name: 'Указ об учреждении университета', shape: 'scroll', space: 'hall', at: [-1.1, table.top, table.z], lenses: ['history', 'society'], feel: 'paper',
+      caption: yes('12 января 1755 года, в Татьянин день — именины матери И. И. Шувалова, — Елизавета Петровна подписала указ об учреждении университета.',
+        at('kes', 'с. 111', 'S')),
+      detail: yes('19 июля 1754 года Сенат рассмотрел и утвердил проект Шувалова. Ломоносов много беседовал с ним об университете и письмом изложил своё мнение о его устройстве.',
+        at('kes', 'с. 111', 'S'), at('letopis', 'с. 237')),
+      action: { verb: 'Развернуть указ', done: 'Указ развёрнут', states: 2 },
+    },
+    {
+      id: 'letter', name: 'Письмо Ломоносова Шувалову', shape: 'manuscript', space: 'hall', at: [1.0, table.top, table.z], lenses: ['history', 'art'], feel: 'paper',
+      caption: yes('«При Университете необходимо должна быть Гимназия, без которой Университет, как пашня без семян». — Ломоносов, 1754.',
+        at('pss10', 'т. 10, с. 514')),
+      detail: yes('В письме — не меньше двенадцати профессоров на трёх факультетах. В проекте, поданном в Сенат, их стало десять, а к предметам прибавилась геральдика.',
+        at('pss10', 'т. 10, с. 513—514; примечания, с. 833—834')),
+    },
+    {
+      id: 'books', name: 'Латинская грамматика', shape: 'books', space: 'hall', at: [-2.4, table.top, table.z + 0.1], turn: 20, lenses: ['art', 'society'], feel: 'paper',
+      caption: yes('В первом латинском классе — «Латинская грамматика» с российским переводом, напечатанная при Академии наук: так в регламенте Ломоносова.',
+        at('pss9', 'т. 9, с. 458')),
+      detail: yes('В августе 1755 года речь Н. Н. Поповского «в начатии философских лекций» напечатана в «Ежемесячных сочинениях» с поправками Ломоносова.',
+        at('letopis', 'с. 249, примеч. 7')),
+      action: { verb: 'Открыть книгу', done: 'Книга открыта', states: 2 },
+    },
+    {
+      id: 'candle', name: 'Свеча', shape: 'candle', space: 'hall', at: [2.5, table.top, table.z], lenses: ['society'], feel: 'metal',
+      caption: yes('На свечи, бумагу, перья, чернила и самые нужные книги — 3 руб. 60 коп. на школьника за два года, по регламенту Ломоносова.',
+        at('pss9', 'т. 9, с. 449')),
+      action: { verb: 'Зажечь свечу', done: 'Свеча горит', states: 2 },
+    },
+    {
+      id: 'inkwell', name: 'Чернильница', shape: 'inkwell', space: 'hall', at: [0.1, table.top, table.z - 0.15], lenses: ['art', 'society'], feel: 'glass',
+      caption: yes('«Науки благороднейшими человеческими упражнениями справедливо почитаются и не терпят порабощения» — первые слова регламента гимназий.',
+        at('pss9', 'т. 9, с. 443')),
+    },
+    {
+      id: 'desk', name: 'Школьный стол', shape: 'desk', space: 'hall', at: [-6.4, 0, 3.4], turn: 180, lenses: ['society'], feel: 'wood',
+      caption: yes('Урок отвечают наизусть в первый час, до прихода учителя: старший школьник отмечает, кто знает, и кладёт таблицу учителю на стол.',
+        at('pss9', 'т. 9, с. 452')),
+    },
+    {
+      id: 'mortar', name: 'Аптечная ступка', shape: 'mortar', space: 'hall', at: [cabinet.x + 0.1, cabinet.top, cabinet.z - 0.7], lenses: ['science', 'history'], feel: 'metal',
+      caption: ours('Аптеки здесь уже нет: здание отдали университету и отремонтировали. Ступка — память о Главной аптеке, не предмет описи.',
+        'КЭС, с. 111: здание «Главной аптеки» отведено университету, в нём произведён ремонт. Аптечной утвари 1755 года в прочитанных источниках нет — ступка наше допущение.',
+        at('kes', 'с. 111', 'S')),
+      action: { verb: 'Растолочь', done: 'Пестик в работе', states: 2 },
+    },
+    {
+      id: 'flasks', name: 'Склянки', shape: 'flasks', space: 'hall', at: [cabinet.x + 0.1, cabinet.top, cabinet.z + 0.6], turn: 90, lenses: ['science'], feel: 'glass',
+      caption: yes('В медицинском факультете — профессора химии, натуральной истории и анатомии: так предлагал Ломоносов в письме Шувалову.',
+        at('pss10', 'т. 10, с. 514')),
+    },
+  ],
+  quest: {
+    title: 'Пашня и семена',
+    steps: [
+      { prompt: 'Найдите на столе письмо Ломоносова Шувалову.', need: { looked: 'letter' },
+        reveal: yes('Письмо написано не позднее первой половины июля 1754 года: части его почти дословно вошли в проект, поданный в Сенат 19 июля.',
+          at('pss10', 'т. 10, примечания, с. 832—833')) },
+      { prompt: 'Разверните указ.', need: { item: 'decree', state: 1 },
+        reveal: yes('12 января 1755 года сумму на содержание университета и гимназий увеличили с 10 000 до 15 000 рублей.',
+          at('pss9', 'т. 9, примечания, с. 853')) },
+      { prompt: 'Включите линзу «Обществознание»: кого принимают в гимназии?', need: { lens: 'society' },
+        reveal: yes('Гимназий две: для дворян и для разночинцев. Крепостного примут, только если помещик даст ему вольную, — Ломоносов раздельному обучению не сочувствовал.',
+          at('pss9', 'т. 9, с. 443—444; примечания, с. 854')) },
+    ],
+    finale: yes('26 апреля (7 мая) 1755 года, в день открытия, гимназии уже были укомплектованы учениками, — писали «Санктпетербургские ведомости» 16 мая.',
+      at('pss9', 'т. 9, примечания, с. 853—854')),
+  },
+  eggs: [
+    { id: 'twenty', item: 'desk', title: 'Ученик двадцати лет',
+      reveal: yes('В черновике регламента Ломоносов разрешал принять ученика «лет около двадцати»: сам он поступил в Славяно-греко-латинскую академию на двадцатом году.',
+        at('pss9', 'т. 9, примечания, с. 854')) },
+    { id: 'plaque', item: 'mortar', title: 'Доска не на той стороне',
+      reveal: yes('Мемориальная доска об университете на Историческом музее обращена к Манежной площади, «что неверно», — отмечает словарь «Ломоносов» 1999 года.',
+        at('kes', 'с. 111', 'S')) },
+    { id: 'rewards', item: 'inkwell', title: 'Не только линейка',
+      reveal: yes('В регламенте Ломоносова не только наказания — линейка-ферула, хлеб и вода, — но и шкала наград: у других авторов того времени её нет.',
+        at('pss9', 'т. 9, с. 460; примечания, с. 854—855')) },
+  ],
+  horizon: {
+    then: yes('Под университет отвели здание Главной аптеки: ремонт, книги для библиотеки, набор студентов и гимназистов. Первыми профессорами стали ученики Ломоносова Поповский и Барсов.',
+      at('kes', 'с. 111', 'S')),
+    today: {
+      ...yes('На месте Главной аптеки стоит здание Исторического музея. С 1940 года университет носит имя М. В. Ломоносова.', at('kes', 'с. 111', 'S')),
+      asof: '1999',
+    },
+    vector: {
+      forecast: yes('«Сначала можно проняться теми, сколько найдутся. Со временем комплет наберется»: план университета, писал Ломоносов, должен служить «во все будущие роды».',
+        at('pss10', 'т. 10, с. 513')),
+      outcome: yes('Многие кафедры проекта долго оставались вакантными; а из университета XVIII века вышли Фонвизин, Новиков, Баженов, Аничков, Десницкий.',
+        at('pss10', 'т. 10, примечания, с. 833'), at('kes', 'с. 111', 'S')),
+    },
+  },
+  sametime: [
+    { id: 'peter-word', date: '1755-04-26', place: 'Петербург, Академия наук',
+      line: yes('В тот же день Ломоносов произносит в публичном собрании Академии «Слово похвальное Петру Великому».', at('letopis', 'с. 247')) },
+    { id: 'monthly', date: '1755-01-13', place: 'Петербург, Академия наук',
+      line: yes('Академическое собрание одобряет название нового журнала: «Ежемесячные сочинения к пользе и увеселению служащие».', at('letopis', 'с. 244')) },
+    { id: 'amsterdam', date: '1755-05', place: 'Амстердам',
+      line: yes('В журнале Формея «Nouvelle Bibliothèque Germanique» по-французски выходит статья Ломоносова об обязанностях журналистов.', at('letopis', 'с. 247')) },
+    { id: 'euler', date: '1755-05-18', place: 'Петербург — Берлин',
+      line: yes('Журнал «Le Caméléon Littéraire» печатает письмо Эйлера из Берлина к Ломоносову.', at('letopis', 'с. 248')) },
+    { id: 'popovsky', date: '1755-08', place: 'Москва — Петербург',
+      line: yes('Ломоносов правит речь Поповского «в начатии философских лекций» при Московском университете.', at('letopis', 'с. 249')) },
+  ],
+  sound: [
+    { id: 'crowd', space: 'hall', gain: 0.5, note: ours('Гул собравшихся перед актом.', 'Торжественное открытие 26 апреля 1755 года (КЭС, с. 111); число гостей неизвестно, звук синтезирован.') },
+    { id: 'steps', space: 'hall', gain: 0.35, note: ours('Шаги по дощатому полу.', 'Пол — допущение (см. «Реконструировано»); звук синтезирован.') },
+    { id: 'quill', space: 'hall', gain: 0.25, note: ours('Скрип пера за столом акта.', 'Перья и чернила названы в регламенте (ПСС, т. 9, с. 449); звук синтезирован.') },
+    { id: 'bells', space: 'square', gain: 0.45, note: ours('Далёкий колокольный звон над Китай-городом.', 'Звон в день акта источниками не описан; звук синтезирован.') },
+    { id: 'wind', space: 'square', gain: 0.3, note: ours('Весенний ветер на площади.', 'Погода дня не найдена; звук синтезирован.') },
+  ],
+  people: [
+    { id: 'professor', space: 'hall', dress: 'kaftan-18c', pose: 'talk', at: [0.2, -2.9], turn: 180, palette: [0x2f2a3a, 0xd6c58d, 0x957a43], height: 1.72,
+      note: ours('Профессор говорит речь у стола акта.',
+        'Кафтан, камзол и штаны — по британскому костюму ок. 1760 года (The Metropolitan Museum of Art, 1996.117a–c); цвет сукна приглушён. Кто говорил и в каком платье, мы не изображаем.',
+        at('metsuit1760', '1996.117a–c', 'S')) },
+    { id: 'curator', space: 'hall', dress: 'kaftan-18c', pose: 'stand', at: [-3.2, -3.0], turn: 160, palette: [0x9e8e6b, 0xb0a17e, 0x725b3a], height: 1.75,
+      note: ours('Знатный гость в шёлковом кафтане.',
+        'Покрой — по французскому кафтану ок. 1750 года (The Metropolitan Museum of Art, 11.51.2); лицо и имя не изображаются.',
+        at('metcoat1750', '11.51.2', 'S')) },
+    { id: 'student-a', space: 'hall', dress: 'student-18c', pose: 'read', at: [-3.4, 0.4], turn: 0, palette: [0x5a4a3a, 0xd9cfbd, 0x2b2420], height: 1.7,
+      note: ours('Студент слушает акт со своей тетрадью.',
+        'Простой суконный кафтан по крою кафтана ок. 1750 года (The Metropolitan Museum of Art, 11.51.2); платье студентов 1755 года по документу нами не сверено.',
+        at('metcoat1750', '11.51.2', 'S')) },
+    { id: 'student-b', space: 'hall', dress: 'student-18c', pose: 'stand', at: [3.6, 0.6], turn: 10, palette: [0x3d4a3a, 0xd9cfbd, 0x2b2420], height: 1.68,
+      note: ours('Второй студент стоит у скамьи.',
+        'То же основание, что у первого студента (The Metropolitan Museum of Art, 11.51.2).', at('metcoat1750', '11.51.2', 'S')) },
+    { id: 'pupil', space: 'hall', dress: 'student-18c', pose: 'sit', at: [-4.6, 3.9], turn: 0, palette: [0x6b5a48, 0xe3dbce, 0x2b2420], height: 1.55,
+      note: ours('Гимназист на скамье.',
+        'К 26 апреля гимназии были укомплектованы учениками (ПСС, т. 9, с. 853—854); платье — допущение по кафтану ок. 1750 года (The Metropolitan Museum of Art, 11.51.2).',
+        at('pss9', 'т. 9, примечания, с. 853—854'), at('metcoat1750', '11.51.2', 'S')) },
+    { id: 'watchman', space: 'square', dress: 'peasant-18c', pose: 'stand', at: [2.2, Z1 + T + 1.4], turn: 180, palette: [0xc79463, 0xe0b785, 0x7f4e2a], height: 1.7,
+      note: ours('Сторож у дверей.',
+        'Сторожа названы в регламенте гимназий (ПСС, т. 9, с. 447); одежда — по гравюре Ж.-Б. Лепренса «Русская пляска» (The Metropolitan Museum of Art, 22.64.1(59)) и русской кукле конца XVIII века (2009.300.1718).',
+        at('pss9', 'т. 9, с. 447'), at('metleprince', '22.64.1(59)', 'S'), at('metdoll', '2009.300.1718', 'S')) },
+    { id: 'carter', space: 'square', dress: 'peasant-18c', pose: 'carry', at: [-18, 20], path: [[-18, 20], [12, 20], [12, 30], [-18, 30]], palette: [0x7f4e2a, 0xe0b785, 0xc79463], height: 1.68,
+      note: ours('Работник несёт дрова через площадь.',
+        'Дрова для университета и гимназий регламент велит получать с подмосковной деревни (ПСС, т. 9, с. 447); одежда — по гравюре Ж.-Б. Лепренса (The Metropolitan Museum of Art, 22.64.1(59)).',
+        at('pss9', 'т. 9, с. 447'), at('metleprince', '22.64.1(59)', 'S')) },
+  ],
+  view: 'city',
+  sources: [
+    { id: 'pss9', sourceType: 'archival_doc', host: 'academic_edition', authorOrInstitution: 'М. В. Ломоносов; примечания Н. М. Раскина и др.',
+      title: 'Полное собрание сочинений. Т. 9: Служебные документы, 1742—1765. М.; Л.: Изд-во АН СССР', year: 1955,
+      url: 'https://feb-web.ru/feb/lomonos/texts/lo0/lo9/lo9-443-.htm', note: 'Документ 288 «Проект регламента московских гимназий» (с. 443—461); примечания — https://feb-web.ru/feb/lomonos/texts/lo0/lo9/lo9-651-.htm (с. 853—855).' },
+    { id: 'pss10', sourceType: 'archival_doc', host: 'academic_edition', authorOrInstitution: 'М. В. Ломоносов',
+      title: 'Полное собрание сочинений. Т. 10: Служебные документы. Письма, 1734—1765. М.; Л.: Изд-во АН СССР', year: 1957,
+      url: 'https://feb-web.ru/feb/lomonos/texts/lo0/loa/loa-508-.htm', note: 'Письмо 45 И. И. Шувалову, июнь — июль 1754 г. (с. 508—514); примечания — https://feb-web.ru/feb/lomonos/texts/lo0/loa/loa-607-.htm (с. 832—834). В заголовках ФЭБ год тома — 1952.' },
+    { id: 'letopis', sourceType: 'academic_monograph', host: 'academic_edition', authorOrInstitution: 'АН СССР, Институт истории естествознания и техники',
+      title: 'Летопись жизни и творчества М. В. Ломоносова. М.; Л.: Изд-во АН СССР', year: 1961,
+      url: 'https://feb-web.ru/feb/lomonos/lel-abc/lel-243-.htm', note: '1755 год — с. 243—252; 1754 год — https://feb-web.ru/feb/lomonos/lel-abc/lel-227-.htm.' },
+    { id: 'kes', sourceType: 'academic_monograph', host: 'academic_edition', authorOrInstitution: 'Сост. Э. П. Карпеев',
+      title: 'Ломоносов: Краткий энциклопедический словарь. СПб.: Наука. Статья «Московский университет»', year: 1999,
+      url: 'https://feb-web.ru/feb/lomonos/kes-abc/kes/kes-1111.htm' },
+    { id: 'metsuit1760', sourceType: 'museum_catalog', host: 'museum', authorOrInstitution: 'The Metropolitan Museum of Art, Costume Institute',
+      title: 'Suit, ca. 1760. British. Wool, gilt metal. Acc. no. 1996.117a–c', url: 'https://www.metmuseum.org/art/collection/search/79048' },
+    { id: 'metcoat1750', sourceType: 'museum_catalog', host: 'museum', authorOrInstitution: 'The Metropolitan Museum of Art, Costume Institute',
+      title: 'Coat, ca. 1750. French. Silk. Acc. no. 11.51.2', url: 'https://www.metmuseum.org/art/collection/search/98263' },
+    { id: 'metleprince', sourceType: 'museum_catalog', host: 'museum', authorOrInstitution: 'The Metropolitan Museum of Art',
+      title: 'Jean-Baptiste Le Prince. The Russian Dance (La Danse Russe), in Oeuvres de Jean-Baptiste Le Prince, 1782. Etching and aquatint. Acc. no. 22.64.1(59)',
+      url: 'https://www.metmuseum.org/art/collection/search/697983' },
+    { id: 'metdoll', sourceType: 'museum_catalog', host: 'museum', authorOrInstitution: 'The Metropolitan Museum of Art, Costume Institute',
+      title: 'Doll, late 18th century. Russian. Silk, linen, metal, pearls, cotton, wood. Acc. no. 2009.300.1718', url: 'https://www.metmuseum.org/art/collection/search/156463' },
+  ],
+  gaps: [
+    'Мер, планов и изображений здания Главной аптеки 1755 года мы не нашли: зал, фасад, кровля, Воскресенские ворота и стена Китай-города — реконструкция.',
+    'Ивановская площадь Кремля для 1755 года нами не подтверждена и в сцену не вошла.',
+    'Ход торжественного акта (кто и в каком порядке говорил, музыка, молебен) по документу дня не прочитан; КЭС называет латинскую речь Поповского «О содержании, важности и круге философии» — её текста мы не видели.',
+    'Указ 12 января 1755 года показан свёрнутым листом условно: подлинника и его публикации (ПСЗ) мы не читали.',
+    'Платье студентов, гимназистов и сторожей 1755 года по документу не сверено: фигуры одеты по европейским и русским предметам Метрополитен-музея.',
+    'Погода 26 апреля 1755 года в Москве не найдена.',
+    'Ломоносова в сцене нет: в день открытия он был в Петербурге.',
+  ],
+};

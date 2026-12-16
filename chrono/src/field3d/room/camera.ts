@@ -4,6 +4,9 @@
    Flights (to another space, to a thing taken up): a cubic Bézier from where the eye is to where it goes, its two middle points
    raised so that the path rises gently in its middle and comes down to the eye's height — indoors no higher than the ceiling allows.
    Looking at a thing: an orbit about it, turned by a drag, its radius by the wheel, every quantity eased by a spring.
+   Flight (F): the eye rises on a spring from 1.7 m to a bird's height over the roofs (outdoors up to 120 m, indoors to the
+   ceiling), flies where one looks (W/S, A/D, Space up, C down, the wheel for height), and F again brings it down on the same
+   spring to 1.7 m where it is. A click on the floor walks the eye there.
    The eye never jumps: its position is only ever integrated (CLAUDE.md §3). */
 
 import * as THREE from 'three';
@@ -36,11 +39,17 @@ export function flightPath(from: THREE.Vector3, to: THREE.Vector3, ceiling: numb
 
 const smoother = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
 
-export interface Bounds { minX: number; maxX: number; minZ: number; maxZ: number; ceiling: number; blocks?: [number, number, number, number][] }
+/** A space's limits: walls, ceiling (a flight's top), obstacles [minX, maxX, minZ, maxZ, height?]; outdoors a flight may leave
+ *  the walkable rectangle by `margin` metres. */
+export interface Bounds { minX: number; maxX: number; minZ: number; maxZ: number; ceiling: number; blocks?: number[][]; margin?: number }
+
+/** The height a flight rises to by default: over the roofs outdoors, under the ceiling within. */
+export const flightHeight = (b: Bounds): number => (b.ceiling > 20 ? Math.min(b.ceiling - 1, 34) : Math.max(EYE, b.ceiling - 0.45));
 
 /** Out of an obstacle by the shortest way, with a margin of a body's half-width. */
-export function pushOut(x: number, z: number, blocks: [number, number, number, number][] | undefined, margin = 0.3): [number, number] {
-  for (const [x0, x1, z0, z1] of blocks ?? []) {
+export function pushOut(x: number, z: number, blocks: number[][] | undefined, margin = 0.3, y = EYE): [number, number] {
+  for (const [x0 = 0, x1 = 0, z0 = 0, z1 = 0, top = 1e9] of blocks ?? []) {
+    if (y > top + 0.6) continue;
     if (x <= x0 - margin || x >= x1 + margin || z <= z0 - margin || z >= z1 + margin) continue;
     const d = [x - (x0 - margin), x1 + margin - x, z - (z0 - margin), z1 + margin - z];
     const k = d.indexOf(Math.min(...d));
@@ -70,6 +79,13 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
   const keys = new Set<string>(), pointers = new Map<number, [number, number]>();
   const tmp = new THREE.Vector3();
   let dragged = 0;
+  /* flight: the height the eye wants and its spring; landing is a flight towards 1.7 m that ends in a walk */
+  let flying = false, landing = false, wantAlt = EYE;
+  const vy = { v: 0 };
+  /* a walk to a point clicked on the floor */
+  let goal: THREE.Vector2 | null = null;
+  /* the thing in hand: the eye holds still and the drags turn the thing */
+  let frozen = false;
 
   const aimAt = (from: THREE.Vector3, at: THREE.Vector3): [number, number] => {
     const dx = at.x - from.x, dy = at.y - from.y, dz = at.z - from.z;
@@ -108,6 +124,8 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
     if (pointers.size > 1) {
       /* two fingers: forward and back, as a walk */
       speedZ = THREE.MathUtils.clamp(speedZ - dy * 0.05, -1, 1);
+    } else if (frozen) {
+      /* the thing in hand takes the drag (field3d/room/index.ts) */
     } else if (orbit) {
       orbit.wantAz -= dx * 0.008;
       orbit.wantEl = THREE.MathUtils.clamp(orbit.wantEl + dy * 0.006, -0.35, 1.25);
@@ -122,13 +140,16 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
   canvas.addEventListener('wheel', (e) => {
     if (e.ctrlKey) return;
     e.preventDefault();
+    if (frozen) return;
     if (orbit) orbit.wantR = THREE.MathUtils.clamp(orbit.wantR * (1 + e.deltaY * 0.0012), 0.25, 3);
+    else if (flying && !landing) wantAlt = THREE.MathUtils.clamp(wantAlt - e.deltaY * 0.02 * Math.max(1, pos.y / 8), 0.8, bounds.ceiling - 0.35);
     else wantFov = THREE.MathUtils.clamp(wantFov + e.deltaY * 0.03, 24, 75);
   }, { passive: false, signal });
   window.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || (e.target as Element)?.closest('input,select,textarea,dialog,[contenteditable]')) return;
-    if (/^(Key[WASDQE]|Arrow(Left|Right|Up|Down)|ShiftLeft|ShiftRight)$/.test(e.code)) {
+    if (/^(Key[WASDQEC]|Space|PageUp|PageDown|Arrow(Left|Right|Up|Down)|ShiftLeft|ShiftRight)$/.test(e.code)) {
       keys.add(e.code);
+      goal = null;
       if (!e.code.startsWith('Shift')) e.preventDefault();
     }
   }, { signal });
@@ -142,9 +163,26 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
     get dragged() { return dragged; },
     get orbiting() { return !!orbit; },
     get position() { return pos; },
+    get flying() { return flying; },
+    get altitude() { return pos.y; },
+    /** F: up into a flight, or down to the walker's eye where one is */
+    toggleFly(): boolean {
+      if (orbit || pendingOrbit || frozen) return flying;
+      if (!flying || landing) { flying = true; landing = false; wantAlt = flightHeight(bounds); path = null; goal = null; }
+      else { landing = true; wantAlt = EYE; }
+      return !landing;
+    },
+    /** walk to a point on the floor (a click): the eye goes there on the walking spring; a key takes over */
+    goTo(x: number, z: number) {
+      if (flying || orbit || frozen) return;
+      goal = new THREE.Vector2(THREE.MathUtils.clamp(x, bounds.minX, bounds.maxX), THREE.MathUtils.clamp(z, bounds.minZ, bounds.maxZ));
+    },
+    /** the thing in hand: the eye holds still while the drags turn the thing */
+    freeze(on: boolean) { frozen = on; if (on) { keys.clear(); goal = null; } },
     /** a new space: its walls, its ceiling; the eye flies to its first pose */
     enter(b: Bounds, eye: THREE.Vector3, aim: THREE.Vector3, lens: number) {
       bounds = b;
+      flying = landing = false; wantAlt = EYE; goal = null;
       holdingSince = false;
       wantFov = lens;
       fly(eye, aim);
@@ -162,6 +200,7 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
     },
     /** take a thing up: the eye comes to it along a raised curve and then orbits it */
     inspect(centre: THREE.Vector3, size: number) {
+      flying = landing = false; goal = null;
       if (!holdingSince) { before.copy(path ? path[3]! : pos); beforeAim.copy(centre); holdingSince = true; }
       const r = Math.max(0.35, size * 2.2);
       const dir = new THREE.Vector3().subVectors(pos, centre).setY(0);
@@ -204,23 +243,59 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
         yaw = spring(yaw, vYaw, wantYaw, 14, dt);
         pitch = spring(pitch, vPitch, wantPitch, 14, dt);
         moving = Math.abs(o.vAz.v) + Math.abs(o.vEl.v) + Math.abs(o.vR.v) > 1e-3;
-      } else {
-        yaw = spring(yaw, vYaw, wantYaw, 16, dt);
-        pitch = spring(pitch, vPitch, wantPitch, 16, dt);
+      } else if (!frozen) {
+        yaw = spring(yaw, vYaw, wantYaw, flying ? 10 : 16, dt);
+        pitch = spring(pitch, vPitch, wantPitch, flying ? 10 : 16, dt);
       }
       fov = spring(fov, vFov, wantFov, 10, dt);
       /* walking: a spring towards the speed the keys ask for — 1.4 m/s a pace, 3.2 with Shift */
       let walking = false;
-      if (!path && !orbit) {
+      if (!path && !orbit && flying && !frozen) {
+        /* a flight: where one looks, faster the higher one is; the height on its own spring */
+        wantYaw += (down('KeyQ', 'ArrowLeft') - down('KeyE', 'ArrowRight')) * 1.6 * dt;
+        const boost = keys.has('ShiftLeft') || keys.has('ShiftRight') ? 2.5 : 1;
+        const speed = Math.min(36, 3 + 0.4 * Math.max(0, pos.y - EYE)) * boost;
+        const fwd = down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown') + speedZ, side = down('KeyD') - down('KeyA');
+        if (!landing) wantAlt = THREE.MathUtils.clamp(wantAlt + (down('Space', 'PageUp') - down('KeyC', 'PageDown')) * Math.max(2.5, pos.y * 0.5) * dt
+          + fwd * Math.sin(pitch) * speed * dt, 0.8, bounds.ceiling - 0.35);
+        const c = Math.cos(yaw), s = Math.sin(yaw), cp = Math.cos(pitch);
+        const wx = (side * c - fwd * s * cp) * speed, wz = (-fwd * c * cp - side * s) * speed;
+        const k = 1 - Math.exp(-dt * 4);
+        vx.v += (wx - vx.v) * k; vz.v += (wz - vz.v) * k;
+        const m = bounds.margin ?? 0;
+        const nx = THREE.MathUtils.clamp(pos.x + vx.v * dt, bounds.minX - m, bounds.maxX + m), nz = THREE.MathUtils.clamp(pos.z + vz.v * dt, bounds.minZ - m, bounds.maxZ + m);
+        pos.y = spring(pos.y, vy, wantAlt, 2.6, dt);
+        const [bx, bz] = pushOut(nx, nz, bounds.blocks, 0.3, pos.y);
+        pos.x = bx; pos.z = bz;
+        if (landing) {
+          /* coming down: back into the walkable rectangle, out of the houses, and a walk again at 1.7 m */
+          pos.x += (THREE.MathUtils.clamp(pos.x, bounds.minX, bounds.maxX) - pos.x) * (1 - Math.exp(-dt * 3));
+          pos.z += (THREE.MathUtils.clamp(pos.z, bounds.minZ, bounds.maxZ) - pos.z) * (1 - Math.exp(-dt * 3));
+          if (Math.abs(pos.y - EYE) < 0.03 && Math.abs(vy.v) < 0.05) { flying = landing = false; pos.y = EYE; vy.v = 0; }
+        }
+        moving = true;
+        walking = Math.hypot(vx.v, vz.v) > 0.05;
+      } else if (!path && !orbit && !frozen) {
         wantYaw += (down('KeyQ', 'ArrowLeft') - down('KeyE', 'ArrowRight')) * 1.6 * dt;
         const run = keys.has('ShiftLeft') || keys.has('ShiftRight') ? 3.2 : 1.4;
         const fwd = down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown') + speedZ, side = down('KeyD') - down('KeyA');
         const c = Math.cos(yaw), s = Math.sin(yaw);
-        const wx = (side * c - fwd * s) * run, wz = (-fwd * c - side * s) * run;
+        let wx = (side * c - fwd * s) * run, wz = (-fwd * c - side * s) * run;
+        if (goal && !fwd && !side) {
+          /* a walk to the clicked point: an easy pace that slows as it arrives, the eye turning the way it goes */
+          const dx = goal.x - pos.x, dz = goal.y - pos.z, d = Math.hypot(dx, dz);
+          if (d < 0.08) goal = null;
+          else {
+            const v = Math.min(1.4, d * 1.2);
+            wx = (dx / d) * v; wz = (dz / d) * v;
+            if (d > 0.6) wantYaw = unwrap(yaw, Math.atan2(-dx, -dz));
+          }
+        }
         const k = 1 - Math.exp(-dt * 7);
         vx.v += (wx - vx.v) * k; vz.v += (wz - vz.v) * k;
         const nx = pos.x + vx.v * dt, nz = pos.z + vz.v * dt;
         const [bx, bz] = pushOut(THREE.MathUtils.clamp(nx, bounds.minX, bounds.maxX), THREE.MathUtils.clamp(nz, bounds.minZ, bounds.maxZ), bounds.blocks);
+        if (goal && (bx !== nx || bz !== nz)) goal = null;
         pos.x = bx; pos.z = bz;
         if (pos.x !== nx) vx.v = 0;
         if (pos.z !== nz) vz.v = 0;
