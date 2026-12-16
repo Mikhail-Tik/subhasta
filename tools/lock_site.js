@@ -89,6 +89,15 @@ let held = null;
 const plainKept = new Map();          // a few decrypted media files, for the range requests a player makes one after another
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+/* the gate hands the key over before it reloads: Safari's worker can hang on its own IndexedDB read, and the gate is gone by the time
+   the worker would ask it back. A message reaches a worker only from a page of its own origin; the key stays non-extractable. */
+self.addEventListener('message', (e) => {
+  const d = e.data, port = e.ports && e.ports[0];
+  if (!d || d.sbh !== 'key') return;
+  const rec = d.rec;
+  if (rec && rec.key && rec.kid && rec.exp > Date.now()) held = rec;
+  if (port) port.postMessage(!!held);
+});
 function store(mode, act) {
   return new Promise((resolve, reject) => {
     const open = indexedDB.open(DB, 1);
@@ -238,14 +247,19 @@ function unwrap(r){var w=null;for(var i=0;i<WRAPS.length;i++)if(WRAPS[i].k===r.k
   return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(w.i),additionalData:te.encode('wrap|'+w.k)},r.key,b64(w.w)).then(function(raw){
   return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);}).then(function(key){return{key:key,kid:KID};});}
 /* the service worker opens every page and file once the key is in this browser; a reload hands the page to it */
-function go(){return navigator.serviceWorker.register(ROOT+'sw.js',{scope:ROOT||'./'}).then(function(){return navigator.serviceWorker.ready;}).then(function(){
+/* the key goes to the worker by message (answered, or given up after 3 s), so the reload never waits on the worker's own storage */
+function hand(reg,rec){var w=reg&&(reg.active||reg.waiting||reg.installing);if(!w||!rec)return Promise.resolve();
+  return new Promise(function(res){var ch=new MessageChannel(),t=setTimeout(res,3000);ch.port1.onmessage=function(){clearTimeout(t);res();};
+  try{w.postMessage({sbh:'key',rec:rec},[ch.port2]);}catch(x){clearTimeout(t);res();}});}
+function go(rec){return navigator.serviceWorker.register(ROOT+'sw.js',{scope:ROOT||'./'}).then(function(){return navigator.serviceWorker.ready;}).then(function(reg){return hand(reg,rec);}).then(function(){
   var last=+(sessionStorage.getItem('sbh-reload')||0);if(Date.now()-last<8000){fail('Не удалось открыть сайт: обновите страницу. · Could not open: reload the page.');return;}
   sessionStorage.setItem('sbh-reload',String(Date.now()));location.reload();});}
 if(!(window.crypto&&crypto.subtle&&window.indexedDB&&('serviceWorker' in navigator)&&window.DecompressionStream)){$('e').textContent='Этот браузер не может открыть зашифрованный сайт (нужны WebCrypto и Service Worker по HTTPS; в приватном окне некоторых браузеров они отключены). · This browser cannot open the encrypted site.';$('b').disabled=true;return;}
-store('readonly',function(s){return s.get('site');}).then(function(rec){if(rec&&rec.kid===KID&&rec.exp>Date.now()){$('m').textContent='Открываем… · Opening…';$('b').disabled=true;return go();}}).catch(function(){});
+store('readonly',function(s){return s.get('site');}).then(function(rec){if(rec&&rec.kid===KID&&rec.exp>Date.now()){$('m').textContent='Открываем… · Opening…';$('b').disabled=true;return go(rec);}}).catch(function(){});
 $('f').addEventListener('submit',function(ev){ev.preventDefault();var pw=$('p').value;if(!pw)return;$('b').disabled=true;$('b').textContent='Открываем… · Opening…';$('e').textContent='';
   var keep=!!$('k').checked;derive(pw).then(function(r){return r.kid===KID?r:unwrap(r);}).then(function(r){if(!r||r.kid!==KID){fail('Неверный пароль. · Wrong password.');return;}
-    return store('readwrite',function(s){return s.put({kid:r.kid,key:r.key,exp:Date.now()+(keep?30*864e5:12*36e5)},'site');}).then(function(){sessionStorage.removeItem('sbh-reload');return go();});})
+    var rec={kid:r.kid,key:r.key,exp:Date.now()+(keep?30*864e5:12*36e5)};
+    return store('readwrite',function(s){return s.put(rec,'site');}).then(function(){sessionStorage.removeItem('sbh-reload');return go(rec);});})
   .catch(function(){fail('Не удалось открыть: попробуйте ещё раз. · Could not open: try again.');});});
 })();
 </script>`}
