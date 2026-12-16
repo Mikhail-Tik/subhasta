@@ -1,0 +1,180 @@
+/* core/sandbox.ts — the sandbox of a 1:1 scene as pure functions: its state in the address, the quest, the eggs, the lenses, and the
+   check of a scene against the package's rules. No DOM, no Three: tested in tests/sandbox.test.ts.
+
+   Determinism (CLAUDE.md §10). Everything a reader has done in the scene — the space they stand in, the lens, the things lit or set,
+   the things looked at — is written in the address after «~». A link gives the same scene in the same state; nothing lives anywhere
+   else. The time of day is the scene's own (`RoomScene.hour`) unless the address carries `h=`. */
+
+import type { Lens, RoomItem, RoomScene, Sourced } from '../types/sandbox';
+import { LENSES } from '../types/sandbox';
+import { judgeHost, namesBannedSource } from './whitelist';
+
+export type Horizon = 'then' | 'today' | 'vector';
+
+export interface SandboxState {
+  space: string;
+  lens: Lens | '';
+  horizon: Horizon;
+  hour: number | null;
+  /** item id → its state (0 = as found) */
+  acts: Record<string, number>;
+  /** items taken up and turned, in the order they were first looked at */
+  looked: string[];
+}
+
+export const emptyState = (scene: RoomScene): SandboxState =>
+  ({ space: scene.spaces[0]!.id, lens: '', horizon: 'then', hour: null, acts: {}, looked: [] });
+
+const ID = /^[a-z0-9-]+$/;
+
+/** `#ground-<id>~s=lab&l=science&a=furnace.1,flask.2&k=balance,smalt&h=14.5&z=today` → the scene's state. Anything unknown is
+ *  dropped, so an old or hand-made link opens the scene as close to its words as the scene allows. */
+export function readState(scene: RoomScene, hash: string): SandboxState {
+  const state = emptyState(scene);
+  const tail = hash.split('~')[1];
+  if (!tail) return state;
+  const items = new Map(scene.items.map((i) => [i.id, i]));
+  for (const part of tail.split('&')) {
+    const [key, raw = ''] = part.split('=');
+    const value = decodeURIComponent(raw);
+    if (key === 's' && scene.spaces.some((s) => s.id === value)) state.space = value;
+    else if (key === 'l' && (LENSES as readonly string[]).includes(value)) state.lens = value as Lens;
+    else if (key === 'z' && (value === 'today' || value === 'vector' || value === 'then')) state.horizon = value;
+    else if (key === 'h') { const h = Number(value); if (Number.isFinite(h) && h >= 0 && h < 24) state.hour = Math.round(h * 4) / 4; }
+    else if (key === 'a') {
+      for (const pair of value.split(',')) {
+        const [id = '', n = ''] = pair.split('.');
+        const item = items.get(id), k = Number(n);
+        if (item?.action && Number.isInteger(k) && k > 0 && k < item.action.states) state.acts[id] = k;
+      }
+    } else if (key === 'k') {
+      for (const id of value.split(',')) if (items.has(id) && !state.looked.includes(id)) state.looked.push(id);
+    }
+  }
+  return state;
+}
+
+/** The state written back, in a fixed order so that one state has one address. */
+export function writeState(scene: RoomScene, state: SandboxState): string {
+  const parts: string[] = [];
+  if (state.space !== scene.spaces[0]!.id) parts.push('s=' + state.space);
+  if (state.lens) parts.push('l=' + state.lens);
+  if (state.horizon !== 'then') parts.push('z=' + state.horizon);
+  if (state.hour !== null) parts.push('h=' + state.hour);
+  const acts = scene.items.filter((i) => state.acts[i.id]).map((i) => `${i.id}.${state.acts[i.id]}`);
+  if (acts.length) parts.push('a=' + acts.join(','));
+  if (state.looked.length) parts.push('k=' + state.looked.join(','));
+  return '#ground-' + scene.id + (parts.length ? '~' + parts.join('&') : '');
+}
+
+/** The next state of an item's action: off → on → … → off. */
+export function act(scene: RoomScene, state: SandboxState, id: string): SandboxState {
+  const item = scene.items.find((i) => i.id === id);
+  if (!item?.action) return state;
+  const next = ((state.acts[id] ?? 0) + 1) % item.action.states;
+  const acts = { ...state.acts };
+  if (next) acts[id] = next; else delete acts[id];
+  return { ...state, acts };
+}
+
+export function look(state: SandboxState, id: string): SandboxState {
+  return state.looked.includes(id) ? state : { ...state, looked: [...state.looked, id] };
+}
+
+/** How far the quest has gone: the steps are taken in order, each by its own need. */
+export function questStep(scene: RoomScene, state: SandboxState): number {
+  let n = 0;
+  for (const step of scene.quest.steps) {
+    const need = step.need;
+    const met = 'looked' in need ? state.looked.includes(need.looked)
+      : 'lens' in need ? state.lens === need.lens
+      : (state.acts[need.item] ?? 0) === (need.state ?? 1);
+    if (!met) break;
+    n++;
+  }
+  return n;
+}
+
+/** The eggs a reader has found: an egg shows once its item has been taken up and looked at. */
+export const eggsFound = (scene: RoomScene, state: SandboxState) => scene.eggs.filter((e) => state.looked.includes(e.item));
+
+/** How strongly an item glows under the lens: 1 its own lens, .25 another (still findable), 0 no lens chosen (the scene is clean). */
+export function glow(item: RoomItem, lens: Lens | ''): number {
+  if (!lens) return 0;
+  return item.lenses.includes(lens) ? 1 : 0.25;
+}
+
+/* ———— the check ———— */
+
+export interface Issue { level: 'error' | 'warning'; where: string; message: string }
+
+/** The scene against the package's rules. In a release every warning of a host and every U is an error (CLAUDE.md §8). */
+export function checkScene(scene: RoomScene, mode: 'draft' | 'release'): Issue[] {
+  const out: Issue[] = [];
+  const err = (where: string, message: string) => out.push({ level: 'error', where, message });
+  const warn = (where: string, message: string) => out.push({ level: mode === 'release' ? 'error' : 'warning', where, message });
+  if (!ID.test(scene.id)) err(scene.id, 'id: только строчные латинские буквы, цифры и дефис');
+  const sources = new Map(scene.sources.map((s) => [s.id, s]));
+  for (const s of scene.sources) {
+    if (namesBannedSource(`${s.title} ${s.note ?? ''} ${s.authorOrInstitution}`)) err(s.id, 'запрещённый источник (Википедия и подобные)');
+    if (s.url) {
+      const verdict = judgeHost(s.url);
+      if (verdict === 'banned') err(s.id, `запрещённый узел: ${s.url}`);
+      else if (verdict === 'unknown') warn(s.id, `узел не в белом списке: ${s.url}`);
+    }
+  }
+  const lines: [string, Sourced][] = [['lede', scene.lede], ['horizon.then', scene.horizon.then], ['horizon.today', scene.horizon.today],
+    ['quest.finale', scene.quest.finale], ['fabric.measure', scene.fabric.measure]];
+  if (scene.horizon.vector) lines.push(['horizon.vector.forecast', scene.horizon.vector.forecast], ['horizon.vector.outcome', scene.horizon.vector.outcome]);
+  for (const i of scene.items) { lines.push([`${i.id}.caption`, i.caption]); if (i.detail) lines.push([`${i.id}.detail`, i.detail]); }
+  scene.quest.steps.forEach((s, n) => lines.push([`quest.${n + 1}`, s.reveal]));
+  for (const e of scene.eggs) lines.push([`egg.${e.id}`, e.reveal]);
+  for (const s of scene.sametime) lines.push([`sametime.${s.id}`, s.line]);
+  for (const s of scene.sound) lines.push([`sound.${s.id}`, s.note]);
+  for (const [where, line] of lines) {
+    if (!line.text.trim()) err(where, 'пустая строка');
+    if (!line.provenance.length && line.evidence !== 'reconstruction') err(where, 'строка без источника');
+    if (line.evidence === 'reconstruction' && !line.basis) err(where, 'реконструкция без основания (basis)');
+    if (line.evidence === 'mentioned' && !line.basis) err(where, '«упоминается» без перечня, где именно (basis)');
+    for (const p of line.provenance) {
+      if (!sources.has(p.sourceId)) err(where, `нет источника ${p.sourceId} в библиотеке сцены`);
+      if (!p.citationDetail.trim()) err(where, `нет места в издании (${p.sourceId})`);
+      if (p.certainty === 'U') warn(where, `отметка U: не сверено (${p.sourceId})`);
+    }
+    if (/без объявления войны|коренн\w+ перелом/i.test(line.text)) err(where, 'формула, отклонённая автором проекта (§8)');
+  }
+  /* the screen: a caption read in five to eight seconds */
+  for (const i of scene.items) if (i.caption.text.length > 140) err(`${i.id}.caption`, `подпись ${i.caption.text.length} знаков (> 140)`);
+  if (scene.lede.text.length > 200) err('lede', `вступление ${scene.lede.text.length} знаков (> 200)`);
+  /* the sandbox's own shape */
+  if (scene.items.length < 6 || scene.items.length > 10) err('items', `предметов ${scene.items.length}: нужно от 6 до 10`);
+  if (scene.eggs.length < 2 || scene.eggs.length > 3) err('eggs', `пасхалок ${scene.eggs.length}: нужно 2–3`);
+  if (scene.quest.steps.length !== 3) err('quest', 'квест — ровно три шага');
+  const spaces = new Set(scene.spaces.map((s) => s.id)), items = new Set(scene.items.map((i) => i.id));
+  for (const i of scene.items) {
+    if (!spaces.has(i.space)) err(i.id, `нет пространства ${i.space}`);
+    if (!i.lenses.length) err(i.id, 'предмет вне линз');
+    const sp = scene.spaces.find((s) => s.id === i.space);
+    if (sp) {
+      const [x0, x1, z0, z1] = sp.bounds, [x, , z] = i.at;
+      if (x < x0 - 3 || x > x1 + 3 || z < z0 - 3 || z > z1 + 3) err(i.id, 'предмет вне досягаемости из своего пространства');
+    }
+  }
+  for (const lens of LENSES) if (!scene.items.some((i) => i.lenses.includes(lens))) warn('lenses', `линза «${lens}» ничего не подсвечивает`);
+  for (const s of scene.spaces) for (const d of s.doors) if (!spaces.has(d.to)) err(s.id, `дверь в несуществующее пространство ${d.to}`);
+  scene.quest.steps.forEach((step, n) => {
+    const need = step.need;
+    const id = 'looked' in need ? need.looked : 'item' in need ? need.item : '';
+    if (id && !items.has(id)) err(`quest.${n + 1}`, `нет предмета ${id}`);
+    if ('item' in need) {
+      const item = scene.items.find((i) => i.id === need.item);
+      if (item && (!item.action || (need.state ?? 1) >= item.action.states)) err(`quest.${n + 1}`, `у ${need.item} нет такого состояния`);
+    }
+  });
+  for (const e of scene.eggs) if (!items.has(e.item)) err(`egg.${e.id}`, `нет предмета ${e.item}`);
+  if (scene.horizon.today.venueId !== undefined && !/^[a-z0-9-]+$/.test(scene.horizon.today.venueId)) err('horizon.today', 'venueId ON VIEW');
+  const lastYear = (d: string) => Number(d.slice(0, 4));
+  for (const s of scene.sametime) if (lastYear(s.date) > 2022) err(`sametime.${s.id}`, 'после 2022 года — вне рамки проекта');
+  if (scene.year > 2022) err('year', 'после 2022 года — вне рамки проекта');
+  return out;
+}

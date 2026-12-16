@@ -24,8 +24,11 @@ export interface GroundRoute {
   id: string;
   title: string;
   year: number;
-  engine: 'field' | 'paris';
+  /** 'field' — a measured ground of the cartridge; 'paris' — the 1789 pilot; 'room' — a 1:1 scene of the time machine (field3d/room) */
+  engine: 'field' | 'paris' | 'room';
   secondary?: boolean;
+  /** the city the time machine groups the stop under: its years stand side by side under the switcher, a click apart */
+  place?: string;
   /** For multi-year and night-opening records, choose an existing phase. */
   arrival?: { date: string; time: string };
   /** Local metres. Bearing clockwise from north, tilt in degrees. */
@@ -36,33 +39,34 @@ export interface GroundRoute {
 }
 export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
   'war-1812': [
-    { id: 'bastille-1789', title: 'Париж', year: 1789, engine: 'paris', aliases: ['notre-dame-1789'] },
-    { id: 'borodino', title: 'Бородино', year: 1812, engine: 'field',
+    { id: 'bastille-1789', title: 'Париж', year: 1789, engine: 'paris', place: 'Париж', aliases: ['notre-dame-1789'] },
+    { id: 'borodino', title: 'Бородино', year: 1812, engine: 'field', place: 'Бородино',
       arrival: { date: '1812-09-07', time: '0600' }, eye: { x: 951, z: 1594, bearing: 205, tilt: 2 } },
-    { id: 'smolensk', title: 'Смоленск', year: 1812, engine: 'field',
+    { id: 'smolensk', title: 'Смоленск', year: 1812, engine: 'field', place: 'Смоленск',
       arrival: { date: '1812-08-16', time: '0930' }, eye: { x: 23, z: -965, bearing: 184, tilt: 6 } },
-    { id: 'moscow', title: 'Москва', year: 1812, engine: 'field',
+    { id: 'moscow', title: 'Москва', year: 1812, engine: 'field', place: 'Москва',
       arrival: { date: '1812-09-16', time: '1200' }, eye: { x: 177, z: -242, bearing: 166, tilt: 11 } },
-    { id: 'petersburg', title: 'Петербург', year: 1812, engine: 'field',
+    { id: 'petersburg', title: 'Петербург', year: 1812, engine: 'field', place: 'Петербург',
       arrival: { date: '1812-08-01', time: '1100' },
       eye: { x: 52, z: 110, bearing: 351, tilt: 14 },
       views: [
         { title: 'Нева', x: -327, z: 29, bearing: 11, tilt: -4, fov: 45 },
         { title: 'Собор', x: 111, z: -342, bearing: 20, tilt: 1, fov: 28 },
       ] },
-    { id: 'paris-1812', title: 'Париж', year: 1812, engine: 'field',
+    { id: 'paris-1812', title: 'Париж', year: 1812, engine: 'field', place: 'Париж',
       arrival: { date: '1812-09-07', time: '1200' }, eye: { x: 580, z: -174, bearing: 109, tilt: 6 } },
-    { id: 'austerlitz', title: 'Аустерлиц', year: 1805, engine: 'field', secondary: true,
+    { id: 'austerlitz', title: 'Аустерлиц', year: 1805, engine: 'field', secondary: true, place: 'Аустерлиц',
       arrival: { date: '1805-12-02', time: '0900' }, eye: { x: -873, z: -667, bearing: 245, tilt: 2 } },
-    { id: 'senate-1825', title: 'Сенатская площадь', year: 1825, engine: 'field', secondary: true,
+    { id: 'senate-1825', title: 'Сенатская площадь', year: 1825, engine: 'field', secondary: true, place: 'Петербург',
       arrival: { date: '1825-12-26', time: '1300' }, eye: { x: -334, z: 76, bearing: 78, tilt: 8 },
       views: [
         { title: 'Сенат', x: -343, z: 42, bearing: 226, tilt: 5, fov: 42 },
         { title: 'Нева', x: -327, z: 29, bearing: 24, tilt: 2, fov: 50 },
       ] },
+    { id: 'lomonosov-lab-1752', title: 'Лаборатория Ломоносова', year: 1752, engine: 'room', secondary: true, place: 'Петербург' },
     { id: 'bastille', title: 'Бастилия · план', year: 1789, engine: 'field', secondary: true,
       eye: { x: 3014, z: 785, bearing: 62, tilt: 10 } },
-    { id: 'paris', title: 'Париж', year: 1814, engine: 'field', secondary: true,
+    { id: 'paris', title: 'Париж', year: 1814, engine: 'field', secondary: true, place: 'Париж',
       eye: { x: 580, z: -174, bearing: 109, tilt: 6 } },
   ],
 };

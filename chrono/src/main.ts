@@ -24,6 +24,7 @@ import { onComparisonDay, comparisonMinute } from './core/comparison';
 import { europe, isBattle } from './ui/europe';
 import { groundSwitcher } from './ui/groundSwitcher';
 import type { GroundRoute } from './data/eras';
+import { ROOM_SCENES } from './data/eras/timemachine';
 import ERAS from 'virtual:chrono-eras';
 import type { See } from './core/fieldpauses';
 import type { FindsLayer } from './ui/finds';
@@ -113,7 +114,10 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   const key = ix.pkg.factions.filter((f) => onFields.has(f.id)).map((f) => ({ name: f.label, colour: `#${PALETTE[f.color].toString(16).padStart(6, '0')}` }));
   /* the ground at 1:1: the same strip of hours, the globe waits while it draws */
   let ground: FieldView | null = null;
-  let paris: ReturnType<typeof import('./field3d/pilot').mountParis> | null = null;
+  /* a scene that takes the whole stage with its own engine: the Paris pilot or a 1:1 scene of the time machine (field3d/room) */
+  type Standalone = (ReturnType<typeof import('./field3d/pilot').mountParis> & { kind?: undefined; address?: undefined })
+    | ReturnType<typeof import('./field3d/room').mountRoom>;
+  let paris: Standalone | null = null, standaloneId = '';
   /* the film of a battle or a town plays on the ground: one strip, the film's own (the hours and the view wait) */
   let filming = false;
   const hasGround = (id: string): boolean => grounds.some((g) => g.battleId === id);
@@ -949,8 +953,9 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   /* All player entry points resolve a ground before parsing the legacy HHMM
      suffix. The pilot lives on the same stage without shifting the 1812 clock. */
   const routes = (ERAS.routes[era] ?? []).filter(r => r.engine !== 'field' || hasGround(r.id) && ix.fields.has(r.id));
+  /* a 1:1 scene keeps its sandbox's state after «~» in the same address */
   const routeAt = (hash: string) => routes.find(r =>
-    [r.id, ...(r.aliases ?? [])].some(id => hash === '#ground-' + id));
+    [r.id, ...(r.aliases ?? [])].some(id => hash.split('~')[0] === '#ground-' + id));
   let pending = '', started = 0, peak = 0, generation = 0;
   const picker = groundSwitcher(host, routes, route => {
     if (!route) { showGlobe(); return; }
@@ -978,7 +983,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       else if (ground) {
         if (filming && stage.battle) relink('#film-' + stage.battle.id);
         else groundLink();
-      } else if (paris) relink('#ground-' + (['street','bread','moat','square','bridge'].includes(stage.renderer.domElement.dataset.view ?? '') ? 'bastille-1789' : 'notre-dame-1789'));
+      } else if (paris?.address) relink(paris.address());
+      else if (paris) relink('#ground-' + (['street','bread','moat','square','bridge'].includes(stage.renderer.domElement.dataset.view ?? '') ? 'bastille-1789' : 'notre-dame-1789'));
       else if (!pending && !stage.battle) relink('#' + ix.chapters[clock.frame.chapterIndex]!.id);
     },
     above: () => {
@@ -1014,6 +1020,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     if (!paris) return;
     paris.dispose();
     paris = null;
+    standaloneId = '';
     stage.resize();
     remeasure();
     selection('');
@@ -1066,10 +1073,25 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     clock.pause();
     wantPlay = false;
     try {
-      if (route.engine === 'paris') {
+      if (route.engine === 'room') {
+        const [{ mountRoom }, data] = await Promise.all([import('./field3d/room'), ROOM_SCENES[id]!()]);
+        if (token !== generation) return;
+        comparing = '';
+        if (stage.battle) leaveField();
+        closeScene();
+        closeSpot();
+        dock.close();
+        if (paris && standaloneId !== id) unmountParis();
+        stage.release();
+        relink(hash);
+        selection(id);
+        if (paris) { paris.wait(false); paris.route(); }
+        else { paris = mountRoom(rail.parentElement!, stage.renderer, data, calls => shown(id, calls)); standaloneId = id; }
+      } else if (route.engine === 'paris') {
         const pilot = await import('./field3d/pilot');
         plan ??= await pilot.loadParisPlan();
         if (token !== generation) return;
+        if (paris?.kind === 'room') unmountParis();
         comparing = '';
         if (stage.battle) leaveField();
         closeScene();
@@ -1079,7 +1101,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         relink(hash);
         selection(id);
         if (paris) { paris.wait(false); paris.route(); }
-        else paris = pilot.mountParis(rail.parentElement!, stage.renderer, plan, calls => shown(id, calls));
+        else { paris = pilot.mountParis(rail.parentElement!, stage.renderer, plan, calls => shown(id, calls)); standaloneId = 'bastille-1789'; }
       } else {
         await Promise.all([ix.need(...GROUND_SHELVES), readyTactics(), stage.readyField(),
           import('./field3d/atlasView').then(m => { fieldEngine = m; })]);

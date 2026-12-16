@@ -8,7 +8,8 @@ import { readings, portraits } from '../src/data/eras/europe/reading';
 import { sameDay } from '../src/data/eras/europe/sameday';
 
 const ix = loadEra(CARTRIDGES['war-1812']);
-const routes = GROUND_ROUTES['war-1812']!;
+/* the time machine's 1:1 scenes read from their own «Источник +» (tests/sandbox.test.ts), not from this room */
+const routes = GROUND_ROUTES['war-1812']!.filter(r => r.engine !== 'room');
 describe('The reading room on the ground', () => {
   it('round-trips multi-year and hyphenated ground addresses without confusing times with years', () => {
     for (const [id, time] of [['petersburg',579*1440+661],['moscow',2*1440+727],['paris',18*60+12],['senate-1825',780],['borodino',-2100]] as const) {

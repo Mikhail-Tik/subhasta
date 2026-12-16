@@ -28,7 +28,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const docs = join(here, '..', '..', 'docs');
 const pageFile = join(docs, 'chrono', 'index.html');
 /* the first screen ≤ 1500 KB replaces the one page ≤ 2500 KB of before (CLAUDE.md, section 10: budgets only tighten) */
-const BUDGET = { calls: 120, firstKb: 1500, firstWithReliefKb: 1800, partKb: 1000, previewFiles: 200, titlesShare: 0.15 };
+const BUDGET = { calls: 115, firstKb: 1500, firstWithReliefKb: 1800, partKb: 1000, previewFiles: 200, titlesShare: 0.15 };
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.mp4': 'audio/mp4', '.txt': 'text/plain; charset=utf-8' };
 
 function serve(root) {
@@ -256,6 +256,31 @@ if (!browser) {
   await view.waitForTimeout(1500);
   const viewKb = viewGot.reduce((n, g) => n + g.kb, 0);
   rows.push(['view: the ground of Moscow from its link', opened ? `${viewKb.toFixed(0)} KB (${viewGot.length} files)` : 'did not open', 'for the record', opened]);
+  /* the time machine's 1:1 scenes (field3d/room): each from its link, every space walked into, every thing taken up and set going;
+     the heaviest frame against the budget, and the page's errors */
+  const { readFileSync } = await import('node:fs');
+  const roomIds = [...readFileSync(new URL('../src/data/eras/index.ts', import.meta.url), 'utf8')
+    .matchAll(/id: '([a-z0-9-]+)'[^\n]*engine: 'room'/g)].map((m) => m[1]);
+  for (const id of roomIds) {
+    await view.goto('about:blank');
+    await view.goto(url + '#ground-' + id, { waitUntil: 'load' });
+    const ok = await view.waitForFunction(() => Number(document.querySelector('.rm-host canvas')?.dataset.frame || 0) > 5, null, { timeout: 120000 }).then(() => true, () => false);
+    const r = ok ? await view.evaluate(async () => {
+      const wait = (ms) => new Promise((res) => setTimeout(res, ms));
+      const canvas = document.querySelector('.rm-host canvas');
+      for (const door of document.querySelectorAll('.rm-doors button')) {
+        door.click(); await wait(2600);
+        for (const mark of document.querySelectorAll('.rm-mark')) {
+          mark.click(); await wait(1300);
+          const act = document.querySelector('.rm-sheet .rm-act');
+          if (act && act.tagName === 'BUTTON' && act.getAttribute('aria-pressed') === 'false') { act.click(); await wait(300); }
+          document.querySelector('.rm-sheet .rm-x')?.click(); await wait(1000);
+        }
+      }
+      return { calls: Number(canvas.dataset.maxCalls), triangles: Number(canvas.dataset.triangles), hash: location.hash.length };
+    }) : null;
+    rows.push([`draw calls, 1:1 scene ${id}`, r ? `${r.calls}` : 'did not open', `≤ ${BUDGET.calls}`, !!r && r.calls <= BUDGET.calls]);
+  }
   await browser.close();
   server?.close();
   rows.push(

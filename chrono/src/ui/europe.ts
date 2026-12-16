@@ -271,7 +271,8 @@ export function europe(host: HTMLElement, ix: EraIndex, routes: GroundRoute[], o
     audio = false; sound.setAttribute('aria-pressed','false');
     points.length = 0; marks.replaceChildren();
     const here = route(id);
-    bar.hidden = !here;
+    /* a 1:1 scene of the time machine carries its own titles and its own «Источник +» (field3d/room) */
+    bar.hidden = !here || here.engine === 'room';
     story.replaceChildren();
     modes.hidden = !here || !walking || aligned || !(streets[id] || here.engine === 'paris');
     host.classList.toggle('eu-city', !modes.hidden);

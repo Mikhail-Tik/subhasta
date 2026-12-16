@@ -1,0 +1,238 @@
+/* field3d/room/camera.ts — the eye of a 1:1 scene.
+
+   Walking: at 1.7 m, keys or a drag; the speed follows a critically damped spring (no start or stop in one frame).
+   Flights (to another space, to a thing taken up): a cubic Bézier from where the eye is to where it goes, its two middle points
+   raised so that the path rises gently in its middle and comes down to the eye's height — indoors no higher than the ceiling allows.
+   Looking at a thing: an orbit about it, turned by a drag, its radius by the wheel, every quantity eased by a spring.
+   The eye never jumps: its position is only ever integrated (CLAUDE.md §3). */
+
+import * as THREE from 'three';
+
+export const EYE = 1.7;
+
+/** One step of a critically damped spring towards `to`: returns the new value; `v` (velocity) is updated in place. */
+export function spring(x: number, v: { v: number }, to: number, omega: number, dt: number): number {
+  const f = 1 + 2 * dt * omega, oo = omega * omega, hoo = dt * oo, hhoo = dt * hoo;
+  const det = 1 / (f + hhoo);
+  const nx = det * (f * x + dt * v.v + hhoo * to);
+  v.v = det * (v.v + hoo * (to - x));
+  return nx;
+}
+
+/** The point at u (0..1) of the cubic Bézier through a, b, c, d. */
+export function bezier(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, d: THREE.Vector3, u: number, out: THREE.Vector3): THREE.Vector3 {
+  const s = 1 - u;
+  return out.set(0, 0, 0).addScaledVector(a, s * s * s).addScaledVector(b, 3 * s * s * u).addScaledVector(c, 3 * s * u * u).addScaledVector(d, u * u * u);
+}
+
+/** The control points of a flight: the middle raised by a share of the distance, held under the ceiling. */
+export function flightPath(from: THREE.Vector3, to: THREE.Vector3, ceiling: number): [THREE.Vector3, THREE.Vector3, THREE.Vector3, THREE.Vector3] {
+  const d = from.distanceTo(to), lift = Math.min(Math.max(0.25, d * 0.18), 6);
+  const top = Math.max(from.y, to.y) + lift, hold = Math.min(top, ceiling - 0.35);
+  const b = from.clone().lerp(to, 1 / 3), c = from.clone().lerp(to, 2 / 3);
+  b.y = Math.max(b.y, hold); c.y = Math.max(c.y, hold);
+  return [from.clone(), b, c, to.clone()];
+}
+
+const smoother = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
+
+export interface Bounds { minX: number; maxX: number; minZ: number; maxZ: number; ceiling: number; blocks?: [number, number, number, number][] }
+
+/** Out of an obstacle by the shortest way, with a margin of a body's half-width. */
+export function pushOut(x: number, z: number, blocks: [number, number, number, number][] | undefined, margin = 0.3): [number, number] {
+  for (const [x0, x1, z0, z1] of blocks ?? []) {
+    if (x <= x0 - margin || x >= x1 + margin || z <= z0 - margin || z >= z1 + margin) continue;
+    const d = [x - (x0 - margin), x1 + margin - x, z - (z0 - margin), z1 + margin - z];
+    const k = d.indexOf(Math.min(...d));
+    if (k === 0) x = x0 - margin; else if (k === 1) x = x1 + margin; else if (k === 2) z = z0 - margin; else z = z1 + margin;
+  }
+  return [x, z];
+}
+
+export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
+  const camera = new THREE.PerspectiveCamera(55, 1, 0.05, 900);
+  camera.rotation.order = 'YXZ';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const pos = new THREE.Vector3(0, EYE, 0);
+  let yaw = 0, pitch = 0, fov = 55, wantYaw = 0, wantPitch = 0, wantFov = 55;
+  const vYaw = { v: 0 }, vPitch = { v: 0 }, vFov = { v: 0 }, vx = { v: 0 }, vz = { v: 0 };
+  let speedZ = 0;
+  let bounds: Bounds = { minX: -5, maxX: 5, minZ: -5, maxZ: 5, ceiling: 3 };
+  /* a flight */
+  let path: THREE.Vector3[] | null = null, t0 = 0, span = 1, endYaw = 0, endPitch = 0, startYaw = 0, startPitch = 0;
+  /* looking at a thing */
+  type Orbit = { centre: THREE.Vector3; az: number; el: number; r: number; wantAz: number; wantEl: number; wantR: number;
+    vAz: { v: number }; vEl: { v: number }; vR: { v: number } };
+  let orbit: Orbit | null = null, pendingOrbit: Orbit | null = null;
+  /* where the walker stood when they took a thing up: putting it down brings them back there */
+  const before = new THREE.Vector3(), beforeAim = new THREE.Vector3();
+  let holdingSince = false;
+  const keys = new Set<string>(), pointers = new Map<number, [number, number]>();
+  const tmp = new THREE.Vector3();
+  let dragged = 0;
+
+  const aimAt = (from: THREE.Vector3, at: THREE.Vector3): [number, number] => {
+    const dx = at.x - from.x, dy = at.y - from.y, dz = at.z - from.z;
+    return [Math.atan2(-dx, -dz), Math.atan2(dy, Math.hypot(dx, dz))];
+  };
+  /** the shortest turn from a to b */
+  const unwrap = (a: number, b: number) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a));
+
+  function fly(to: THREE.Vector3, aim: THREE.Vector3, ms = 1500) {
+    orbit = null; pendingOrbit = null;
+    const [y, p] = aimAt(to, aim);
+    if (reduced.matches) {
+      /* a reduced-motion reader still travels, in a short straight glide */
+      path = [pos.clone(), pos.clone().lerp(to, 1 / 3), pos.clone().lerp(to, 2 / 3), to.clone()];
+      span = 380;
+    } else {
+      path = flightPath(pos, to, bounds.ceiling);
+      span = Math.min(2400, Math.max(ms * 0.6, 700 + pos.distanceTo(to) * 45));
+    }
+    t0 = performance.now();
+    startYaw = yaw; startPitch = pitch;
+    endYaw = unwrap(yaw, y); endPitch = p;
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, [e.clientX, e.clientY]);
+    dragged = 0;
+  }, { signal });
+  canvas.addEventListener('lostpointercapture', (e) => pointers.delete(e.pointerId), { signal });
+  canvas.addEventListener('pointermove', (e) => {
+    const old = pointers.get(e.pointerId);
+    if (!old) return;
+    const dx = e.clientX - old[0], dy = e.clientY - old[1];
+    dragged += Math.abs(dx) + Math.abs(dy);
+    if (pointers.size > 1) {
+      /* two fingers: forward and back, as a walk */
+      speedZ = THREE.MathUtils.clamp(speedZ - dy * 0.05, -1, 1);
+    } else if (orbit) {
+      orbit.wantAz -= dx * 0.008;
+      orbit.wantEl = THREE.MathUtils.clamp(orbit.wantEl + dy * 0.006, -0.35, 1.25);
+    } else {
+      const rate = 0.0028 * fov / 55;
+      wantYaw -= dx * rate;
+      wantPitch = THREE.MathUtils.clamp(wantPitch - dy * rate, -1.35, 1.35);
+    }
+    old[0] = e.clientX; old[1] = e.clientY;
+  }, { signal });
+  canvas.addEventListener('pointerup', () => { if (pointers.size <= 1) speedZ = 0; }, { signal });
+  canvas.addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    if (orbit) orbit.wantR = THREE.MathUtils.clamp(orbit.wantR * (1 + e.deltaY * 0.0012), 0.25, 3);
+    else wantFov = THREE.MathUtils.clamp(wantFov + e.deltaY * 0.03, 24, 75);
+  }, { passive: false, signal });
+  window.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || (e.target as Element)?.closest('input,select,textarea,dialog,[contenteditable]')) return;
+    if (/^(Key[WASDQE]|Arrow(Left|Right|Up|Down)|ShiftLeft|ShiftRight)$/.test(e.code)) {
+      keys.add(e.code);
+      if (!e.code.startsWith('Shift')) e.preventDefault();
+    }
+  }, { signal });
+  window.addEventListener('keyup', (e) => keys.delete(e.code), { signal });
+  window.addEventListener('blur', () => keys.clear(), { signal });
+  const down = (...codes: string[]) => Number(codes.some((c) => keys.has(c)));
+
+  return {
+    camera,
+    /** how far the last pointer moved since it went down: a click is a drag of a few pixels at most */
+    get dragged() { return dragged; },
+    get orbiting() { return !!orbit; },
+    get position() { return pos; },
+    /** a new space: its walls, its ceiling; the eye flies to its first pose */
+    enter(b: Bounds, eye: THREE.Vector3, aim: THREE.Vector3, lens: number) {
+      bounds = b;
+      holdingSince = false;
+      wantFov = lens;
+      fly(eye, aim);
+    },
+    /** the first frame of a visit: the eye starts a few metres back and comes forward (no cut into the scene) */
+    start(b: Bounds, eye: THREE.Vector3, aim: THREE.Vector3, lens: number) {
+      bounds = b;
+      fov = wantFov = lens;
+      const [y, p] = aimAt(eye, aim);
+      yaw = wantYaw = y; pitch = wantPitch = p;
+      const back = new THREE.Vector3(Math.sin(y), 0, Math.cos(y)).multiplyScalar(2.2);
+      pos.copy(eye).add(back);
+      pos.y = eye.y + 0.35;
+      fly(eye, aim, 1800);
+    },
+    /** take a thing up: the eye comes to it along a raised curve and then orbits it */
+    inspect(centre: THREE.Vector3, size: number) {
+      if (!holdingSince) { before.copy(path ? path[3]! : pos); beforeAim.copy(centre); holdingSince = true; }
+      const r = Math.max(0.35, size * 2.2);
+      const dir = new THREE.Vector3().subVectors(pos, centre).setY(0);
+      if (dir.lengthSq() < 1e-6) dir.set(0, 0, 1);
+      dir.normalize();
+      const az = Math.atan2(dir.x, dir.z), el = 0.42;
+      const to = new THREE.Vector3(centre.x + Math.sin(az) * Math.cos(el) * r, centre.y + Math.sin(el) * r, centre.z + Math.cos(az) * Math.cos(el) * r);
+      fly(to, centre, 1100);
+      pendingOrbit = { centre: centre.clone(), az, el, r, wantAz: az, wantEl: el, wantR: r, vAz: { v: 0 }, vEl: { v: 0 }, vR: { v: 0 } };
+    },
+    /** put the thing down: back to the walking eye, a step back from it */
+    release() {
+      if (!orbit && !pendingOrbit) return;
+      const centre = (orbit ?? pendingOrbit)!.centre;
+      orbit = null; pendingOrbit = null;
+      holdingSince = false;
+      const to = before.clone().setY(EYE);
+      to.x = THREE.MathUtils.clamp(to.x, bounds.minX, bounds.maxX);
+      to.z = THREE.MathUtils.clamp(to.z, bounds.minZ, bounds.maxZ);
+      fly(to, beforeAim.lengthSq() ? beforeAim : centre, 900);
+    },
+    update(now: number, dt: number): { walking: boolean; moving: boolean } {
+      let moving = false;
+      if (path) {
+        const u = Math.min(1, (now - t0) / span), e = smoother(u);
+        bezier(path[0]!, path[1]!, path[2]!, path[3]!, e, tmp);
+        pos.copy(tmp);
+        yaw = wantYaw = startYaw + (endYaw - startYaw) * e;
+        pitch = wantPitch = startPitch + (endPitch - startPitch) * e;
+        moving = true;
+        if (u >= 1) { path = null; if (pendingOrbit) { orbit = pendingOrbit; pendingOrbit = null; } }
+      } else if (orbit) {
+        const o = orbit;
+        o.az = spring(o.az, o.vAz, o.wantAz, 9, dt);
+        o.el = spring(o.el, o.vEl, o.wantEl, 9, dt);
+        o.r = spring(o.r, o.vR, o.wantR, 9, dt);
+        pos.set(o.centre.x + Math.sin(o.az) * Math.cos(o.el) * o.r, o.centre.y + Math.sin(o.el) * o.r, o.centre.z + Math.cos(o.az) * Math.cos(o.el) * o.r);
+        [wantYaw, wantPitch] = aimAt(pos, o.centre);
+        wantYaw = unwrap(yaw, wantYaw);
+        yaw = spring(yaw, vYaw, wantYaw, 14, dt);
+        pitch = spring(pitch, vPitch, wantPitch, 14, dt);
+        moving = Math.abs(o.vAz.v) + Math.abs(o.vEl.v) + Math.abs(o.vR.v) > 1e-3;
+      } else {
+        yaw = spring(yaw, vYaw, wantYaw, 16, dt);
+        pitch = spring(pitch, vPitch, wantPitch, 16, dt);
+      }
+      fov = spring(fov, vFov, wantFov, 10, dt);
+      /* walking: a spring towards the speed the keys ask for — 1.4 m/s a pace, 3.2 with Shift */
+      let walking = false;
+      if (!path && !orbit) {
+        wantYaw += (down('KeyQ', 'ArrowLeft') - down('KeyE', 'ArrowRight')) * 1.6 * dt;
+        const run = keys.has('ShiftLeft') || keys.has('ShiftRight') ? 3.2 : 1.4;
+        const fwd = down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown') + speedZ, side = down('KeyD') - down('KeyA');
+        const c = Math.cos(yaw), s = Math.sin(yaw);
+        const wx = (side * c - fwd * s) * run, wz = (-fwd * c - side * s) * run;
+        const k = 1 - Math.exp(-dt * 7);
+        vx.v += (wx - vx.v) * k; vz.v += (wz - vz.v) * k;
+        const nx = pos.x + vx.v * dt, nz = pos.z + vz.v * dt;
+        const [bx, bz] = pushOut(THREE.MathUtils.clamp(nx, bounds.minX, bounds.maxX), THREE.MathUtils.clamp(nz, bounds.minZ, bounds.maxZ), bounds.blocks);
+        pos.x = bx; pos.z = bz;
+        if (pos.x !== nx) vx.v = 0;
+        if (pos.z !== nz) vz.v = 0;
+        /* back to the eye's height after a flight, on the same spring */
+        pos.y += (EYE - pos.y) * (1 - Math.exp(-dt * 6));
+        walking = Math.hypot(vx.v, vz.v) > 0.05;
+        moving = moving || walking || Math.abs(vYaw.v) + Math.abs(vPitch.v) + Math.abs(vFov.v) > 1e-3;
+      }
+      camera.position.copy(pos);
+      camera.rotation.set(pitch, yaw, 0);
+      if (Math.abs(camera.fov - fov) > 1e-3) { camera.fov = fov; camera.updateProjectionMatrix(); }
+      return { walking, moving };
+    },
+  };
+}

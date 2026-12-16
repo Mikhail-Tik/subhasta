@@ -18,6 +18,34 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **Time machine, step 1 (16 Dec 2026): 1:1 scenes as sandboxes; Lomonosov's chemical laboratory, January third 1752.**
+  Engine `chrono/src/field3d/room/` (a third ground engine beside the field and the Paris pilot; knows no scene by name), pure
+  sandbox logic `chrono/src/core/sandbox.ts`, types `chrono/src/types/sandbox.ts` (**schema 2.5, a proposal**: a module beside the
+  cartridge; the 1812 cartridge and its `schemaVersion` are untouched — the owner's approval is still needed). A scene is one data
+  file in `chrono/src/data/eras/timemachine/` + one line in `ROOM_SCENES` + one route (`engine: 'room'`, `place`). What a reader
+  does (space, lens, horizon, hour, things set going, things looked at) lives in the address after `~`: a link gives the same frame.
+  - Switcher: a row of epochs of the city one stands in (`epochsOf`): Петербург **1752 · 1812 · 1825**, Париж 1789 · 1812 · 1814;
+    one click, both ways; the top row of six is unchanged. Timeline: **Тогда · Сегодня · Вектор** (today: a sourced line and,
+    where ON VIEW has the venue, `#onview/plan/<venueId>`; vector: a plan made then and what came of it, never past 2022).
+  - Sandbox: 10 things (hearth, assay balance, retort, crucible, mortar, thermometer, bellows, pine table, journal, smalt), each
+    taken up and turned (orbit), five set going; a 3-step quest («Огонь, который не гаснет»); 3 eggs; four lenses (История,
+    Общество, Наука, ИЗО); «Источник +» for every line (evidence label + V/S/U + volume and page). Eye 1.7 m, walk on a damped
+    spring, flights on a raised Bézier under the ceiling, doors walk through from the hall to the yard; procedural sound (fire,
+    bellows, quill, glass, wind, steps; no clock — the lab asked for an hourglass); light by the sun of the date and hour.
+  - Sources: ФЭБ «Ломоносов» (ИМЛИ РАН): ПСС т. 2, 8, 9, 10; Летопись 1961; КЭС 1999. Building 14.04 × 10.8 m (excavation 1988,
+    КЭС с. 215), plan and section of 1748 (ПСС т. 9, с. 41), hearth 2 × 1½ sazhens on four iron rods (т. 9, с. 16; re-read here).
+    Corrections to the brief: the lab had no opening day (laid 3 Aug, finished 12 Oct 1748; glassware 1749); smalt in a 1748/49
+    scene would be an anachronism, so the scene is the January third of 1752 (first mosaic icon, т. 9, с. 59); Moscow University
+    opened in 1755 in the Main Apothecary at the Resurrection Gate, not on Mokhovaya, and Lomonosov was in Petersburg that day
+    (Летопись с. 248); the fish caravan is known only from Lepekhin 1805 (label «упоминается»).
+  - Checks: chrono `npm run check` green — 224 tests, budget of draw calls tightened 120 → **115**, the scene's heaviest frame
+    39, preview 199 files of 200 (engine + scenes in one part `timemachine`), first screen 1431 KB; five switches lab ↔ 1825 hold
+    21 geometries / 4 textures, 0 errors, 0 requests outside.
+  - **Not done, and why** (no source reachable from this environment: НЭБ, Президентская библиотека, РНБ, HathiTrust, Gallica,
+    LoC refuse or drop the connection; ФЭБ answers): Mendeleev 1869 and the Chamber of Weights and Measures; Moscow coronation and
+    the Tretyakov; Nevsky 1860s; Petrograd 1917 and Gorki; Marx in London; Lomonosov's Moscow (1731, 1755); world events in «В это
+    же время» for 1751–1753. Each needs its sources first (owner's scans, or the network opened to the hosts above); the engine
+    takes a scene as data, so each is a data file once its record is verified. People in the lab are not shown (iconography).
 - **ON VIEW (15 Dec 2026)** covers 237 works across 85 auction records and 152 Russian museum objects.
   Start at `#onview/russia` or `#onview/events/moscow`. The calendar has 53 events in nine cities and 30 venues.
   The 75 Hammer sale IDs and ten consecutive lots of Christie’s sale 23171 are unchanged. The School workshops

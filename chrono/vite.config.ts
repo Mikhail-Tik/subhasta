@@ -100,7 +100,10 @@ export default defineConfig({
       output: {
         /* everything the first screen runs in one script; a part read later (the ground, «Связи», the questions…) imports from it
            and brings its own styles (cssCodeSplit) */
-        codeSplitting: { groups: [{ name: 'index', tags: ['$initial'] }] },
+        codeSplitting: { groups: [{ name: 'index', tags: ['$initial'] },
+          /* the time machine's 1:1 scenes: the engine (field3d/room) and every scene's data in one part, read when a scene opens;
+             a new scene adds bytes, not a file (the preview artifact holds at most 200 files) */
+          { name: 'timemachine', test: /src[\\/](field3d[\\/]room|data[\\/]eras[\\/]timemachine[\\/](?!index))/ }] },
       },
     },
   },

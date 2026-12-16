@@ -1,0 +1,300 @@
+/* field3d/room/ui.ts — the titles of a 1:1 scene: what is on the screen at once is the story (a title, a date, a line); every
+   source, edition, page and V/S/U is one touch away under «Источник +» (owner's rule of 8 Dec 2026). The bar is one thin line at
+   the foot; the scene keeps the screen. Every control is a button a finger can hit (44 px). */
+
+import type { Lens, RoomItem, RoomScene, Sourced } from '../../types/sandbox';
+import { LENSES, LENS_NAMES } from '../../types/sandbox';
+import type { Horizon, SandboxState } from '../../core/sandbox';
+import { eggsFound, questStep } from '../../core/sandbox';
+/* the styles travel inside the scene's script: one file fewer in the preview artifact */
+import css from './room.css?inline';
+
+export interface RoomUiOps {
+  lens(l: Lens | ''): void;
+  horizon(h: Horizon): void;
+  hour(h: number): void;
+  space(id: string): void;
+  take(id: string): void;
+  act(id: string): void;
+  drop(): void;
+  sound(on: boolean): void;
+  quality(q: string): void;
+}
+
+const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
+};
+const button = (cls: string, text: string, label: string, on: () => void): HTMLButtonElement => {
+  const b = el('button', cls, text);
+  b.type = 'button';
+  b.setAttribute('aria-label', label);
+  b.title = label;
+  b.onclick = on;
+  return b;
+};
+const EVIDENCE: Record<Sourced['evidence'], string> = { confirmed: 'подтверждено', mentioned: 'упоминается', reconstruction: 'реконструкция' };
+const fmtHour = (h: number) => `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.round((h % 1) * 60)).padStart(2, '0')}`;
+
+/** The «Источник +» reading of a line: its evidence label, its places in the editions, and for a reconstruction its basis. */
+function sourcesOf(scene: RoomScene, line: Sourced): HTMLElement {
+  const box = el('div', 'rm-src');
+  const tag = el('p', 'rm-src-tag', EVIDENCE[line.evidence]);
+  tag.dataset.evidence = line.evidence;
+  box.append(tag);
+  if (line.basis) box.append(el('p', 'rm-src-basis', (line.evidence === 'mentioned' ? 'Подтверждений нет, кроме: ' : 'Основание: ') + line.basis));
+  for (const p of line.provenance) {
+    const s = scene.sources.find((x) => x.id === p.sourceId);
+    if (!s) continue;
+    const row = el('p', 'rm-src-row');
+    const who = el('span', '', `${s.authorOrInstitution}. ${s.title}${s.year ? ', ' + s.year : ''}. ${p.citationDetail}`);
+    const mark = el('b', 'rm-src-mark', p.certainty);
+    mark.title = p.certainty === 'V' ? 'сверено по изданию первоисточника' : p.certainty === 'S' ? 'по надёжной вторичной литературе' : 'не проверено';
+    row.append(mark, who);
+    if (s.url) { const a = el('a', '', '→'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Открыть источник'); row.append(a); }
+    box.append(row);
+  }
+  return box;
+}
+
+export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal, ops: RoomUiOps) {
+  const root = el('div', 'rm');
+  const style = el('style');
+  style.textContent = css;
+  root.append(style);
+  /* the title: serif name, mono date, a lede of one breath */
+  const head = el('header', 'rm-head');
+  const kick = el('p', 'rm-kick', `${scene.place} · ${scene.dateLine}`);
+  const title = el('h1', 'rm-title', scene.title);
+  const lede = el('p', 'rm-lede', scene.lede.text);
+  head.append(kick, title, lede);
+  if (scene.person) head.append(el('p', 'rm-person', `${scene.person.name} · ${scene.person.life}`));
+  /* the item's mark: a small caption over the thing, shown under its lens or when pointed at */
+  const marks = el('div', 'rm-marks');
+  const markOf = new Map<string, HTMLButtonElement>();
+  for (const item of scene.items) {
+    const m = button('rm-mark', item.name, `${item.name}: взять в руки`, () => ops.take(item.id));
+    m.dataset.item = item.id;
+    m.hidden = true;
+    marks.append(m);
+    markOf.set(item.id, m);
+  }
+  /* the quest: one line, its step and what the step revealed */
+  const quest = el('section', 'rm-quest');
+  quest.setAttribute('aria-live', 'polite');
+  /* the bar */
+  const bar = el('nav', 'rm-bar');
+  bar.setAttribute('aria-label', 'Сцена 1:1');
+  const horizon = el('div', 'rm-seg');
+  horizon.setAttribute('role', 'group');
+  horizon.setAttribute('aria-label', 'Горизонт времени');
+  const hz: [Horizon, string, string][] = [['then', 'Тогда', `${scene.year}: эпоха 1:1`], ['today', 'Сегодня', 'Этот же адрес сегодня (ON VIEW)'],
+    ['vector', 'Вектор', 'Прогноз, сделанный тогда, и что из него вышло']];
+  const hzButtons = hz.filter(([h]) => h !== 'vector' || scene.horizon.vector).map(([h, text, label]) => {
+    const b = button('', text, label, () => ops.horizon(h));
+    b.dataset.h = h;
+    horizon.append(b);
+    return b;
+  });
+  const clock = el('label', 'rm-clock');
+  const clockText = el('span', 'rm-mono', fmtHour(scene.hour));
+  const slider = el('input');
+  slider.type = 'range'; slider.min = '0'; slider.max = '23.75'; slider.step = '0.25'; slider.value = String(scene.hour);
+  slider.setAttribute('aria-label', 'Час дня');
+  slider.addEventListener('input', () => ops.hour(Number(slider.value)), { signal });
+  clock.append(clockText, slider);
+  const lenses = el('div', 'rm-seg rm-lenses');
+  lenses.setAttribute('role', 'group');
+  lenses.setAttribute('aria-label', 'Линза знаний');
+  const lensButtons = LENSES.map((l) => {
+    const short: Record<Lens, string> = { history: 'История', society: 'Общество', science: 'Наука', art: 'ИЗО' };
+    const b = button('', short[l], `Линза: ${LENS_NAMES[l]}`, () => ops.lens(current.lens === l ? '' : l));
+    b.dataset.lens = l;
+    lenses.append(b);
+    return b;
+  });
+  const doors = el('div', 'rm-seg rm-doors');
+  doors.setAttribute('aria-label', 'Пространства сцены');
+  const doorButtons = scene.spaces.map((s) => {
+    const b = button('', s.name, `Перейти: ${s.name}`, () => ops.space(s.id));
+    b.dataset.space = s.id;
+    doors.append(b);
+    return b;
+  });
+  const tools = el('div', 'rm-seg rm-tools');
+  let soundOn = false;
+  const sound = button('', 'Звук', 'Звук эпохи', () => { soundOn = !soundOn; sound.setAttribute('aria-pressed', String(soundOn)); ops.sound(soundOn); });
+  sound.setAttribute('aria-pressed', 'false');
+  const same = button('', 'В это же время', 'В это же время', () => open('same'));
+  const src = button('', 'Источник +', 'Источники сцены', () => open('sources'));
+  const quality = el('select');
+  quality.setAttribute('aria-label', 'Качество картинки');
+  for (const [v, t] of [['auto', 'Авто'], ['high', 'High'], ['mid', 'Balanced'], ['low', 'Lite']]) quality.add(new Option(t, v));
+  quality.addEventListener('change', () => ops.quality(quality.value), { signal });
+  tools.append(same, src, sound, quality);
+  bar.append(horizon, clock, lenses, doors, tools);
+  /* the sheet: the thing in hand, the horizon, «В это же время», the sources — one at a time, on the right or from below */
+  const sheet = el('aside', 'rm-sheet');
+  sheet.hidden = true;
+  sheet.setAttribute('aria-live', 'polite');
+  const toast = el('p', 'rm-toast');
+  toast.hidden = true;
+  root.append(head, marks, quest, sheet, toast, bar);
+  host.append(root);
+
+  let current: SandboxState = { space: scene.spaces[0]!.id, lens: '', horizon: 'then', hour: null, acts: {}, looked: [] };
+  let held = '', showing: '' | 'item' | 'same' | 'sources' | 'horizon' = '';
+  const seenEggs = new Set<string>();
+
+  function close() { showing = ''; sheet.hidden = true; sheet.replaceChildren(); }
+  function header(text: string, onClose: () => void) {
+    const h = el('div', 'rm-sheet-head');
+    h.append(el('h2', '', text), button('rm-x', '×', 'Закрыть', onClose));
+    return h;
+  }
+  function more(line: Sourced): HTMLElement {
+    const d = el('details', 'rm-more');
+    d.append(el('summary', '', 'Источник +'), sourcesOf(scene, line));
+    return d;
+  }
+  function open(what: 'same' | 'sources') {
+    if (showing === what) { close(); return; }
+    if (held) ops.drop();
+    showing = what;
+    sheet.replaceChildren();
+    sheet.hidden = false;
+    if (what === 'same') {
+      sheet.append(header(`В это же время · ${scene.year}`, close));
+      for (const s of scene.sametime) {
+        const row = el('div', 'rm-same');
+        row.append(el('p', 'rm-mono', `${s.date} · ${s.place}`), el('p', '', s.line.text), more(s.line));
+        sheet.append(row);
+      }
+    } else {
+      sheet.append(header('Источники сцены', close));
+      sheet.append(el('p', 'rm-note', 'Что здесь подтверждено документом, что упоминается одним свидетелем и что реконструировано — у каждой строки сцены.'));
+      sheet.append(el('h3', '', 'Мера здания'), sourcesOf(scene, scene.fabric.measure));
+      if (scene.fabric.reconstructed.length) {
+        sheet.append(el('h3', '', 'Реконструировано'));
+        const ul = el('ul', 'rm-list');
+        for (const r of scene.fabric.reconstructed) ul.append(el('li', '', r));
+        sheet.append(ul);
+      }
+      const found = eggsFound(scene, current);
+      if (found.length) {
+        sheet.append(el('h3', '', 'Ваши находки'));
+        for (const e of found) { const row = el('div', 'rm-same'); row.append(el('p', '', `${e.title}. ${e.reveal.text}`), more(e.reveal)); sheet.append(row); }
+      }
+      sheet.append(el('h3', '', 'Чего сцена не показывает'));
+      const gaps = el('ul', 'rm-list');
+      for (const g of scene.gaps) gaps.append(el('li', '', g));
+      sheet.append(gaps, el('h3', '', 'Библиотека сцены'));
+      for (const s of scene.sources) {
+        const p = el('p', 'rm-src-row', `${s.authorOrInstitution}. ${s.title}${s.year ? ', ' + s.year : ''}.`);
+        if (s.url) { const a = el('a', '', ' →'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; p.append(a); }
+        sheet.append(p);
+      }
+    }
+  }
+  function showItem(item: RoomItem) {
+    showing = 'item';
+    sheet.replaceChildren();
+    sheet.hidden = false;
+    sheet.append(header(item.name, () => ops.drop()));
+    sheet.append(el('p', 'rm-hint', 'Поворот — перетаскивание, ближе — колесо или щипок'));
+    sheet.append(el('p', 'rm-cap', item.caption.text));
+    if (item.action) {
+      const on = (current.acts[item.id] ?? 0) > 0;
+      const b = button('rm-act', on ? item.action.done : item.action.verb, item.action.verb, () => ops.act(item.id));
+      b.setAttribute('aria-pressed', String(on));
+      sheet.append(b);
+    }
+    if (item.detail) sheet.append(el('p', 'rm-detail', item.detail.text));
+    sheet.append(more(item.detail ?? item.caption));
+    const egg = scene.eggs.find((e) => e.item === item.id);
+    if (egg) {
+      const box = el('div', 'rm-egg');
+      box.append(el('p', 'rm-kick', 'Для внимательных'), el('p', '', `${egg.title}. ${egg.reveal.text}`), more(egg.reveal));
+      sheet.append(box);
+    }
+  }
+  function showHorizon(h: Horizon) {
+    if (h === 'then') { if (showing === 'horizon') close(); return; }
+    showing = 'horizon';
+    sheet.replaceChildren();
+    sheet.hidden = false;
+    if (h === 'today') {
+      const t = scene.horizon.today;
+      sheet.append(header(`Этот же адрес · ${t.asof.slice(0, 4)}`, () => ops.horizon('then')), el('p', 'rm-cap', t.text));
+      if (t.venueId) {
+        const a = el('a', 'rm-act', 'Открыть в ON VIEW →');
+        a.href = `../#onview/plan/${t.venueId}`;
+        sheet.append(a);
+      }
+      sheet.append(more(t));
+    } else if (scene.horizon.vector) {
+      const v = scene.horizon.vector;
+      sheet.append(header('Вектор в будущее', () => ops.horizon('then')));
+      sheet.append(el('p', 'rm-kick', 'Тогда задумано'), el('p', 'rm-cap', v.forecast.text), more(v.forecast));
+      sheet.append(el('p', 'rm-kick', 'Что из этого вышло'), el('p', 'rm-cap', v.outcome.text), more(v.outcome));
+    }
+  }
+  function flash(text: string) {
+    toast.textContent = text;
+    toast.hidden = false;
+    toast.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'ease-out' });
+    setTimeout(() => { toast.hidden = true; }, 4200);
+  }
+  function renderQuest() {
+    const n = questStep(scene, current);
+    quest.replaceChildren();
+    const steps = scene.quest.steps;
+    const kick = el('p', 'rm-kick', `${scene.quest.title} · ${Math.min(n + 1, 3)}/3`);
+    if (n >= 3) {
+      kick.textContent = `${scene.quest.title} · разгадано`;
+      quest.append(kick, el('p', 'rm-quest-line', scene.quest.finale.text));
+    } else {
+      quest.append(kick, el('p', 'rm-quest-line', steps[n]!.prompt));
+      if (n > 0) quest.append(el('p', 'rm-quest-was', steps[n - 1]!.reveal.text));
+    }
+    quest.dataset.step = String(n);
+  }
+  let lastStep = -1;
+  return {
+    /** the state changed: the bar, the marks, the quest, the sheet follow */
+    show(state: SandboxState, holding: string) {
+      const prevLooked = current.looked;
+      current = state;
+      for (const b of hzButtons) b.setAttribute('aria-pressed', String(b.dataset.h === state.horizon));
+      for (const b of lensButtons) b.setAttribute('aria-pressed', String(b.dataset.lens === state.lens));
+      for (const b of doorButtons) b.setAttribute('aria-pressed', String(b.dataset.space === state.space));
+      const h = state.hour ?? scene.hour;
+      clockText.textContent = fmtHour(h);
+      if (Number(slider.value) !== h) slider.value = String(h);
+      root.dataset.lens = state.lens;
+      const n = questStep(scene, state);
+      if (n !== lastStep) { if (lastStep >= 0 && n > lastStep) flash(n >= 3 ? 'Расследование разгадано' : `Шаг ${n} из 3`); lastStep = n; renderQuest(); }
+      for (const e of eggsFound(scene, state)) {
+        if (!seenEggs.has(e.id)) { seenEggs.add(e.id); if (prevLooked.length < state.looked.length) flash(`Находка: ${e.title}`); }
+      }
+      held = holding;
+      const item = scene.items.find((i) => i.id === holding);
+      if (item) showItem(item);
+      else if (showing === 'item') close();
+      if (!holding) showHorizon(state.horizon);
+    },
+    /** the marks follow their things on the screen; under a lens only the lens's own, always the one pointed at */
+    project(points: Map<string, { x: number; y: number; visible: boolean; glow: number }>, hover: string) {
+      for (const [id, m] of markOf) {
+        const p = points.get(id);
+        const show = !!p?.visible && !held && (id === hover || (p?.glow ?? 0) >= 1);
+        m.hidden = !show;
+        if (show) m.style.transform = `translate(${p!.x.toFixed(1)}px,${p!.y.toFixed(1)}px)`;
+      }
+    },
+    setQuality(q: string) { quality.value = q; },
+    get open() { return !sheet.hidden; },
+  };
+}

@@ -1,4 +1,5 @@
 import type { GroundRoute } from '../data/eras';
+import { epochsOf } from '../data/eras/timemachine';
 import './styles/groundSwitcher.css';
 
 /** Above both screens. The URL, menu selection and timing share one route id.
@@ -49,6 +50,12 @@ export function groundSwitcher(host: HTMLElement, routes: GroundRoute[], choose:
     links.append(others);
   }
   rail.append(links);
+  /* the time machine: the years of the city one stands in, side by side — one click from 1748 to 1812 to 1825 */
+  const epochs = document.createElement('div');
+  epochs.className = 'cg-switch-epochs';
+  epochs.setAttribute('role', 'group');
+  epochs.hidden = true;
+  rail.append(epochs);
   rail.hidden = !entries.length;
   host.append(rail);
   document.addEventListener('pointerdown', e => { if (!rail.contains(e.target as Node)) fold(false); });
@@ -59,6 +66,21 @@ export function groundSwitcher(host: HTMLElement, routes: GroundRoute[], choose:
     const here = entries.find(b => b.dataset.ground === id);
     toggle.textContent = here && host.classList.contains('eu-city') ? here.title :
       here ? '1:1 · ' + here.title + '  ▾' : '1:1 · Города  ▾';
+    const years = epochsOf(routes, id);
+    epochs.replaceChildren();
+    epochs.hidden = years.length < 2;
+    if (years.length >= 2) {
+      const place = routes.find(r => r.id === id)!.place!;
+      epochs.setAttribute('aria-label', `${place}: эпохи`);
+      const name = document.createElement('span');
+      name.textContent = place;
+      epochs.append(name);
+      for (const r of years) {
+        const b = button(epochs, String(r.year), `${place} · ${r.year} · ${r.title}`, () => { fold(false); choose(r); });
+        b.setAttribute('aria-pressed', String(r.id === id));
+        b.dataset.ground = r.id;
+      }
+    }
   }
   active('');
   return { rail, active };
