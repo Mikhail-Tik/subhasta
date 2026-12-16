@@ -41,7 +41,9 @@ const smoother = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
 
 /** A space's limits: walls, ceiling (a flight's top), obstacles [minX, maxX, minZ, maxZ, height?]; outdoors a flight may leave
  *  the walkable rectangle by `margin` metres. */
-export interface Bounds { minX: number; maxX: number; minZ: number; maxZ: number; ceiling: number; blocks?: number[][]; margin?: number }
+export interface Bounds { minX: number; maxX: number; minZ: number; maxZ: number; ceiling: number; blocks?: number[][]; margin?: number;
+  /** the walking level of the space (a garden's lower parterre, a palace's main floor), metres; 0 if absent */
+  floor?: number }
 
 /** The height a flight rises to by default: over the roofs outdoors, under the ceiling within. */
 export const flightHeight = (b: Bounds): number => (b.ceiling > 20 ? Math.min(b.ceiling - 1, 34) : Math.max(EYE, b.ceiling - 0.45));
@@ -81,6 +83,8 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
   let dragged = 0;
   /* flight: the height the eye wants and its spring; landing is a flight towards 1.7 m that ends in a walk */
   let flying = false, landing = false, wantAlt = EYE;
+  /** the eye's height where one walks: the space's floor and 1.7 m */
+  const eyeY = () => (bounds.floor ?? 0) + EYE;
   const vy = { v: 0 };
   /* a walk to a point clicked on the floor */
   let goal: THREE.Vector2 | null = null;
@@ -170,7 +174,7 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
       if (orbit || pendingOrbit || frozen) return flying;
       /* taking off the eye tilts down to the scene below; coming down it looks ahead again */
       if (!flying || landing) { flying = true; landing = false; wantAlt = flightHeight(bounds); path = null; goal = null; wantPitch = bounds.ceiling > 20 ? -0.5 : -0.25; }
-      else { landing = true; wantAlt = EYE; wantPitch = 0; }
+      else { landing = true; wantAlt = eyeY(); wantPitch = 0; }
       return !landing;
     },
     /** walk to a point on the floor (a click): the eye goes there on the walking spring; a key takes over */
@@ -183,7 +187,7 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
     /** a new space: its walls, its ceiling; the eye flies to its first pose */
     enter(b: Bounds, eye: THREE.Vector3, aim: THREE.Vector3, lens: number) {
       bounds = b;
-      flying = landing = false; wantAlt = EYE; goal = null;
+      flying = landing = false; wantAlt = eyeY(); goal = null;
       holdingSince = false;
       wantFov = lens;
       fly(eye, aim);
@@ -218,7 +222,7 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
       const centre = (orbit ?? pendingOrbit)!.centre;
       orbit = null; pendingOrbit = null;
       holdingSince = false;
-      const to = before.clone().setY(EYE);
+      const to = before.clone().setY(eyeY());
       to.x = THREE.MathUtils.clamp(to.x, bounds.minX, bounds.maxX);
       to.z = THREE.MathUtils.clamp(to.z, bounds.minZ, bounds.maxZ);
       fly(to, beforeAim.lengthSq() ? beforeAim : centre, 900);
@@ -255,10 +259,10 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
         /* a flight: where one looks, faster the higher one is; the height on its own spring */
         wantYaw += (down('KeyQ', 'ArrowLeft') - down('KeyE', 'ArrowRight')) * 1.6 * dt;
         const boost = keys.has('ShiftLeft') || keys.has('ShiftRight') ? 2.5 : 1;
-        const speed = Math.min(36, 3 + 0.4 * Math.max(0, pos.y - EYE)) * boost;
+        const speed = Math.min(36, 3 + 0.4 * Math.max(0, pos.y - eyeY())) * boost;
         const fwd = down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown') + speedZ, side = down('KeyD') - down('KeyA');
         if (!landing) wantAlt = THREE.MathUtils.clamp(wantAlt + (down('Space', 'PageUp') - down('KeyC', 'PageDown')) * Math.max(2.5, pos.y * 0.5) * dt
-          + fwd * Math.sin(pitch) * speed * dt, 0.8, bounds.ceiling - 0.35);
+          + fwd * Math.sin(pitch) * speed * dt, (bounds.floor ?? 0) + 0.8, bounds.ceiling - 0.35);
         const c = Math.cos(yaw), s = Math.sin(yaw), cp = Math.cos(pitch);
         const wx = (side * c - fwd * s * cp) * speed, wz = (-fwd * c * cp - side * s) * speed;
         const k = 1 - Math.exp(-dt * 4);
@@ -272,7 +276,7 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
           /* coming down: back into the walkable rectangle, out of the houses, and a walk again at 1.7 m */
           pos.x += (THREE.MathUtils.clamp(pos.x, bounds.minX, bounds.maxX) - pos.x) * (1 - Math.exp(-dt * 3));
           pos.z += (THREE.MathUtils.clamp(pos.z, bounds.minZ, bounds.maxZ) - pos.z) * (1 - Math.exp(-dt * 3));
-          if (Math.abs(pos.y - EYE) < 0.03 && Math.abs(vy.v) < 0.05) { flying = landing = false; pos.y = EYE; vy.v = 0; }
+          if (Math.abs(pos.y - eyeY()) < 0.03 && Math.abs(vy.v) < 0.05) { flying = landing = false; pos.y = eyeY(); vy.v = 0; }
         }
         moving = true;
         walking = Math.hypot(vx.v, vz.v) > 0.05;
@@ -295,13 +299,13 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
         const k = 1 - Math.exp(-dt * 7);
         vx.v += (wx - vx.v) * k; vz.v += (wz - vz.v) * k;
         const nx = pos.x + vx.v * dt, nz = pos.z + vz.v * dt;
-        const [bx, bz] = pushOut(THREE.MathUtils.clamp(nx, bounds.minX, bounds.maxX), THREE.MathUtils.clamp(nz, bounds.minZ, bounds.maxZ), bounds.blocks);
+        const [bx, bz] = pushOut(THREE.MathUtils.clamp(nx, bounds.minX, bounds.maxX), THREE.MathUtils.clamp(nz, bounds.minZ, bounds.maxZ), bounds.blocks, 0.3, pos.y - (bounds.floor ?? 0));
         if (goal && (bx !== nx || bz !== nz)) goal = null;
         pos.x = bx; pos.z = bz;
         if (pos.x !== nx) vx.v = 0;
         if (pos.z !== nz) vz.v = 0;
         /* back to the eye's height after a flight, on the same spring */
-        pos.y += (EYE - pos.y) * (1 - Math.exp(-dt * 6));
+        pos.y += (eyeY() - pos.y) * (1 - Math.exp(-dt * 6));
         walking = Math.hypot(vx.v, vz.v) > 0.05;
         moving = moving || walking || Math.abs(vYaw.v) + Math.abs(vPitch.v) + Math.abs(vFov.v) > 1e-3;
       }

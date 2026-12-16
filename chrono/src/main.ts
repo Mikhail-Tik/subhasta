@@ -960,6 +960,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   /* All player entry points resolve a ground before parsing the legacy HHMM
      suffix. The pilot lives on the same stage without shifting the 1812 clock. */
   const routes = (ERAS.routes[era] ?? []).filter(r => r.engine !== 'field' || hasGround(r.id) && ix.fields.has(r.id));
+  /* the dev server only: `#ground-_sample`, the parametric kit's sample (field3d/room/baroque.ts); a production build drops it */
+  if (import.meta.env.DEV) routes.push({ id: '_sample', title: 'Образец: барокко', year: 1759, engine: 'room', secondary: true, place: 'Образец' });
   /* a 1:1 scene keeps its sandbox's state after «~» in the same address */
   const routeAt = (hash: string) => routes.find(r =>
     [r.id, ...(r.aliases ?? [])].some(id => hash.split('~')[0] === '#ground-' + id));
@@ -1081,7 +1083,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     wantPlay = false;
     try {
       if (route.engine === 'room') {
-        const [{ mountRoom }, data] = await Promise.all([import('./field3d/room'), ROOM_SCENES[id]!()]);
+        const scene = import.meta.env.DEV && id === '_sample' ? import('./data/eras/timemachine/_sample-baroque').then((m) => m.sampleBaroque) : ROOM_SCENES[id]!();
+        const [{ mountRoom }, data] = await Promise.all([import('./field3d/room'), scene]);
         if (token !== generation) return;
         comparing = '';
         if (stage.battle) leaveField();

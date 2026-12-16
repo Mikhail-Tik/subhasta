@@ -44,6 +44,8 @@ export interface RoomSpace {
   ceiling: number;
   /** what one cannot walk through inside the rectangle (a hearth, a house): [minX, maxX, minZ, maxZ] */
   blocks?: [number, number, number, number][];
+  /** the height of this space's walking level above the scene's zero (a garden's lower parterre, a palace's main floor); 0 if absent */
+  floor?: number;
   /** the camera's first pose in this space: eye, aim (metres) and lens (degrees of vertical field) */
   eye: [number, number, number];
   aim: [number, number, number];
@@ -118,7 +120,9 @@ export interface SoundLayer {
 export type Material = 'plaster' | 'brick' | 'timber' | 'board' | 'iron' | 'copper' | 'glass' | 'stone' | 'snow' | 'roof' | 'cobble'
   | 'earth' | 'cloth' | 'paper' | 'water' | 'gilt' | 'ice'
   /* 2.5: surfaces with their own procedural PBR texture (field3d/room/textures.ts) */
-  | 'tuff' | 'mudbrick' | 'marble' | 'travertine' | 'wallpaper' | 'parquet' | 'oak' | 'fresco' | 'bronze' | 'grass' | 'tile';
+  | 'tuff' | 'mudbrick' | 'marble' | 'travertine' | 'wallpaper' | 'parquet' | 'oak' | 'fresco' | 'bronze' | 'grass' | 'tile'
+  /* the Baroque garden (field3d/room/baroque.ts): clipped box and yew, the raked gravel of the walks */
+  | 'foliage' | 'gravel';
 export interface FabricPart {
   kind: 'box' | 'gable' | 'cylinder' | 'cone' | 'dome' | 'pyramid';
   at: [number, number, number];          // centre of the base
@@ -130,6 +134,8 @@ export interface FabricPart {
 }
 export interface Fabric {
   parts: FabricPart[];
+  /** the parametric features of a large building and its garden (field3d/room/baroque.ts), beside the primitives */
+  features?: Feature[];
   measure: Sourced;
   reconstructed: string[];
 }
@@ -177,6 +183,215 @@ export interface Skyline {
   note: Sourced;
 }
 
+export type V2 = [number, number];
+export type V3 = [number, number, number];
+
+/** Near/far detail: the feature's fine work (surrounds, mouldings, sculpture) is drawn only while the eye is nearer than `far` metres
+ *  to the feature's box; features of one `group` share their meshes and switch together. A pure function of the eye's position. */
+export interface Lod { far: number; group?: string }
+
+/** One opening of a storey: its clear width and height, the sill above the storey's floor. */
+export interface WindowSpec {
+  width: number;
+  height: number;
+  sill: number;
+  /** a round head (an arcade, a sala terrena) */
+  arch?: boolean;
+  /** the head over the surround; 'alternate' gives triangles and segments axis by axis */
+  pediment?: 'none' | 'triangle' | 'segment' | 'alternate';
+  /** the architrave's width; 0: no surround (a rusticated storey) */
+  surround?: number;
+  keystone?: boolean;
+  /** an open arch without glass (a passage) */
+  open?: boolean;
+}
+export interface StoreySpec {
+  height: number;
+  window: WindowSpec;
+  /** horizontal banded rustication over the storey's wall, the band's height in metres */
+  rustic?: number;
+}
+/** A projecting pavilion within a front (a risalit): its centre along the front (from the block's centre), width, projection. */
+export interface Risalit {
+  side: 'front' | 'back';
+  offset: number;
+  width: number;
+  project: number;
+  /** window axes on its face */
+  axes: number;
+  pediment?: 'none' | 'triangle' | 'segment';
+  /** the middle axis of the ground storey as an open arched portal of this width */
+  portal?: number;
+}
+export interface FacadeFeature {
+  kind: 'facade';
+  id?: string;
+  /** the centre of the block's footprint at the ground */
+  at: V3;
+  turn?: number;
+  length: number;
+  depth: number;
+  /** corners cut at 45° by this much along each side (an octagonal pavilion) */
+  chamfer?: number;
+  /** the base course's height (and the step from the ground to the first floor) */
+  plinth: number;
+  storeys: StoreySpec[];
+  /** the spacing of window axes along a plain front; a front shorter than 1.4 bays stays blind */
+  bay: number;
+  /** explicit window axes of the long fronts (front and back), when the bay should not decide */
+  axes?: number;
+  risalits?: Risalit[];
+  /** the order on the piers: pilasters with base and capital, plain lesenes, or none; from the storey `from` upward,
+   *  one storey each or one giant order to the cornice */
+  order?: { kind: 'pilaster' | 'lesene' | 'none'; width: number; from?: number; giant?: boolean };
+  /** the main cornice: its height and projection */
+  cornice: { height: number; project: number };
+  /** an attic storey above the cornice (metres; 0: none) and a balustrade on the parapet */
+  attic?: number;
+  balustrade?: boolean;
+  /** figures on the parapet's posts over the piers */
+  figures?: 'statue' | 'vase' | 'none';
+  wall?: Material;
+  trim?: Material;
+  wallThickness?: number;
+  lod?: Lod;
+}
+
+/** A roof on a footprint: a profile of [inset, height] pairs lifts the eaves ring to the ridge — a hip, a mansard's break, a bell's
+ *  curve, a dome. The named shapes give a profile; `profile` overrides it. */
+export interface RoofFeature {
+  kind: 'roof';
+  id?: string;
+  /** the centre of the footprint at the eaves */
+  at: V3;
+  turn?: number;
+  length: number;
+  depth: number;
+  chamfer?: number;
+  shape: 'hipped' | 'mansard' | 'pavilion' | 'bell' | 'dome' | 'ogee' | 'flat';
+  height: number;
+  overhang?: number;
+  profile?: V2[];
+  material?: Material;
+  /** the covering's own colour within its material (copper as weathered verdigris, as new metal, as lead) */
+  color?: number;
+  /** a lantern on the top: an octagonal drum with its own cap and a gilt finial */
+  lantern?: { width: number; height: number; cap: 'dome' | 'ogee'; capHeight: number };
+  /** oval dormers (oeils-de-bœuf) on the lower slope of the long sides */
+  dormers?: number;
+  /** chimney stacks: [x, z] in the roof's own axes, rising this far above the ridge's foot */
+  chimneys?: V2[];
+  chimneyHeight?: number;
+  /** a finial on the top (a ball and a spike of gilt), metres high */
+  finial?: number;
+  lod?: Lod;
+}
+
+export interface ParterreBed {
+  /** a polygon in the parterre's axes, or a rectangle [x0, z0, x1, z1] */
+  shape: V2[] | [number, number, number, number];
+  fill: 'grass' | 'gravel' | 'earth' | 'brick';
+  /** a box-hedge border around the bed */
+  border?: boolean;
+  /** box scrolls in the bed: a broderie drawn from a seed (deterministic), mirrored about the bed's axis */
+  broderie?: { seed: number; density?: number };
+}
+export interface ParterreFeature {
+  kind: 'parterre';
+  id?: string;
+  at: V3;
+  turn?: number;
+  /** the gravel ground the beds lie in, [width, depth] */
+  size: V2;
+  beds: ParterreBed[];
+  /** free box-hedge lines in the parterre's axes */
+  curves?: V2[][];
+  hedge?: { height: number; width: number };
+  lod?: Lod;
+}
+
+/** A hedge along a polyline: a low box border or a tall clipped palisade (instanced segments). */
+export interface HedgeFeature { kind: 'hedge'; id?: string; path: V3[]; height: number; width: number; lod?: Lod }
+
+export interface BasinFeature {
+  kind: 'basin';
+  id?: string;
+  at: V3;
+  turn?: number;
+  shape: 'circle' | 'oval' | 'rect' | 'quatrefoil';
+  /** the water's outline, [width, depth] */
+  size: V2;
+  rim: { width: number; height: number };
+  /** fountain jets: their height and count (one in the middle, or a ring) */
+  jets?: { height: number; count: number; ring?: number };
+  lod?: Lod;
+}
+/** Water falling down a flight of stone steps between two points, with side walls. */
+export interface CascadeFeature {
+  kind: 'cascade';
+  id?: string;
+  from: V3;
+  to: V3;
+  width: number;
+  steps: number;
+  wall?: { height: number; width: number };
+  lod?: Lod;
+}
+/** A flight of steps from `from` (the top step's front edge, centre) down to `to` (the foot), with cheek walls. */
+export interface StairFeature { kind: 'stair'; id?: string; from: V3; to: V3; width: number; riser?: number; cheeks?: boolean; balustrade?: boolean; lod?: Lod }
+/** A level platform on an outline, its retaining wall down to `bottom`; a batter turns the wall into a grass slope. */
+export interface TerraceFeature {
+  kind: 'terrace';
+  id?: string;
+  outline: V2[];
+  top: number;
+  bottom: number;
+  surface: Material;
+  wall: Material;
+  /** the slope's horizontal run (0: a vertical wall with a coping) */
+  batter?: number;
+  /** a vertical wall's piers at this spacing (metres), blind arched niches between them */
+  piers?: number;
+  /** edges (index i: outline[i] → outline[i+1]) that carry a balustrade */
+  balustrade?: number[];
+  lod?: Lod;
+}
+export interface BalustradeFeature { kind: 'balustrade'; id?: string; path: V3[]; height?: number; closed?: boolean; figures?: 'vase' | 'statue' | 'none'; lod?: Lod }
+export interface ObeliskFeature { kind: 'obelisk'; id?: string; at: V3; height: number; base: number; material?: Material; lod?: Lod }
+/** Sculpture: one stylised figure, instanced at every place; on a plinth of the given size. */
+export interface SculptureFeature {
+  kind: 'sculpture';
+  id?: string;
+  figure: 'statue' | 'sphinx' | 'vase' | 'putto';
+  places: { at: V3; turn?: number }[];
+  scale?: number;
+  plinth?: V3;
+  lod?: Lod;
+}
+export interface TreeFeature {
+  kind: 'tree';
+  id?: string;
+  form: 'cone' | 'ball' | 'column' | 'avenue';
+  places?: V3[];
+  /** a row of trees from → to */
+  rows?: { from: V3; to: V3; count: number }[];
+  height: number;
+  width: number;
+  lod?: Lod;
+}
+/** Distant silhouettes, placed by bearing (degrees from north, clockwise) and distance (metres) from the scene's origin, or at local
+ *  metres; drawn at a nearer proxy distance scaled to the same angle, hazed by their true distance. */
+export type SkylineItem =
+  | { type: 'gothic'; bearing: number; distance: number; base?: number; turn?: number; tower: number; nave: V3; northTower?: number }
+  | { type: 'baroque-church'; bearing: number; distance: number; base?: number; turn?: number; dome: number; drum: number; front: number; columns?: number }
+  | { type: 'dome-church'; bearing: number; distance: number; base?: number; turn?: number; dome: number; width: number }
+  | { type: 'blocks'; bearing: [number, number]; distance: [number, number]; base?: number; count: number; height: V2; seed: number }
+  | { type: 'hills'; bearing: [number, number]; distance: number; base?: number; height: V2; seed: number };
+export interface SkylineFeature { kind: 'skyline'; id?: string; items: SkylineItem[]; /** the nearest proxy distance, metres (default 700) */ proxy?: number; visibility?: number }
+
+export type Feature = FacadeFeature | RoofFeature | ParterreFeature | HedgeFeature | BasinFeature | CascadeFeature | StairFeature
+  | TerraceFeature | BalustradeFeature | ObeliskFeature | SculptureFeature | TreeFeature | SkylineFeature;
+
 export interface RoomScene {
   /** '2.5' — the approved schema of the time machine's scenes */
   schemaVersion?: typeof ROOM_SCHEMA_VERSION;
@@ -190,6 +405,8 @@ export interface RoomScene {
   hour: number;
   lat: number;
   lng: number;
+  /** the true bearing (degrees from north, clockwise) of the scene's −z axis; 0 when −z is north. The sun and the skyline turn by it */
+  north?: number;
   /** what the dates of the scene's own sources are in (Julian in Russia before 1918) */
   calendar: 'julian' | 'gregorian';
   dateLine: string;        // «1748 год, осень» as the screen shows it
