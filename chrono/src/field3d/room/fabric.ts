@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Fabric, FabricPart, Material, RoomScene } from '../../types/sandbox';
 import { RELIEF, TILE } from './textures';
+import { expandArchitecture, type Piece } from './architecture';
 import { requestSurface, texturesOf } from './surfaces';
 
 /** Colour, roughness and metalness of each material, read as 18th–19th-century surfaces: lime plaster, red brick, larch, iron. */
@@ -41,11 +42,11 @@ export const MATERIALS: Record<Material, { color: number; rough: number; metal: 
   bronze: { color: 0x9a7444, rough: 0.4, metal: 0.9, grain: 0.05 },
   grass: { color: 0x56683a, rough: 0.95, metal: 0, grain: 0.12 },
   tile: { color: 0xa25536, rough: 0.8, metal: 0, grain: 0.1 },
-  log: { color: 0x7a5a3a, rough: 0.9, metal: 0, grain: 0.14 },
-  shingle: { color: 0x6e5e4a, rough: 0.9, metal: 0, grain: 0.12 },
-  thatch: { color: 0x9a8456, rough: 1, metal: 0, grain: 0.14 },
-  limestone: { color: 0xe4dccb, rough: 0.9, metal: 0, grain: 0.06 },
-  sand: { color: 0xc9b48c, rough: 1, metal: 0, grain: 0.08 },
+  log: { color: 0x6f5638, rough: 0.88, metal: 0, grain: 0.16 },
+  shingle: { color: 0x7a6e5e, rough: 0.86, metal: 0, grain: 0.14 },
+  thatch: { color: 0xa08a58, rough: 1, metal: 0, grain: 0.16 },
+  limestone: { color: 0xe2d9c4, rough: 0.88, metal: 0, grain: 0.05 },
+  sand: { color: 0xcdb78f, rough: 1, metal: 0, grain: 0.06 },
 };
 
 /** A hash of a point: the same grain on every run and every device. */
@@ -54,67 +55,152 @@ const grain = (x: number, y: number, z: number): number => {
   return s - Math.floor(s);
 };
 
-function gableGeometry(w: number, h: number, d: number): THREE.BufferGeometry {
-  /* a pitched roof along z: ridge at the top, eaves at the two long sides */
-  const x = w / 2, z = d / 2;
-  const p = [
-    -x, 0, -z, x, 0, -z, 0, h, -z,  // front gable
-    x, 0, z, -x, 0, z, 0, h, z,     // back gable
-    -x, 0, z, -x, 0, -z, 0, h, -z, -x, 0, z, 0, h, -z, 0, h, z, // left slope
-    x, 0, -z, x, 0, z, 0, h, z, x, 0, -z, 0, h, z, 0, h, -z,     // right slope
-  ];
+/** Triangles turned to face out of a convex solid whose inside holds (cx, cy, cz); flat normals. */
+function convex(p: number[], cx: number, cy: number, cz: number): THREE.BufferGeometry {
+  for (let t = 0; t < p.length; t += 9) {
+    const ax = p[t + 3]! - p[t]!, ay = p[t + 4]! - p[t + 1]!, az = p[t + 5]! - p[t + 2]!;
+    const bx = p[t + 6]! - p[t]!, by = p[t + 7]! - p[t + 1]!, bz = p[t + 8]! - p[t + 2]!;
+    const nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
+    const mx = (p[t]! + p[t + 3]! + p[t + 6]!) / 3 - cx, my = (p[t + 1]! + p[t + 4]! + p[t + 7]!) / 3 - cy, mz = (p[t + 2]! + p[t + 5]! + p[t + 8]!) / 3 - cz;
+    if (nx * mx + ny * my + nz * mz < 0) for (let k = 0; k < 3; k++) { const a = p[t + 3 + k]!; p[t + 3 + k] = p[t + 6 + k]!; p[t + 6 + k] = a; }
+  }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
   g.computeVertexNormals();
   return g;
 }
 
-export function partGeometry(part: FabricPart): THREE.BufferGeometry {
-  const [w, h, d] = part.size;
+function gableGeometry(w: number, h: number, d: number): THREE.BufferGeometry {
+  /* a pitched roof along z: ridge at the top, eaves at the two long sides, closed below (the eaves seen from the street) */
+  const x = w / 2, z = d / 2;
+  return convex([
+    -x, 0, -z, x, 0, -z, 0, h, -z,  // front gable
+    x, 0, z, -x, 0, z, 0, h, z,     // back gable
+    -x, 0, z, -x, 0, -z, 0, h, -z, -x, 0, z, 0, h, -z, 0, h, z, // left slope
+    x, 0, -z, x, 0, z, 0, h, z, x, 0, -z, 0, h, z, 0, h, -z,     // right slope
+    -x, 0, -z, x, 0, -z, x, 0, z, -x, 0, -z, x, 0, z, -x, 0, z,  // soffit
+  ], 0, h / 3, 0);
+}
+
+function hipGeometry(w: number, h: number, d: number): THREE.BufferGeometry {
+  /* a hip roof: the ridge along z, shortened by half the span at each end (slopes at the same pitch all round) */
+  const x = w / 2, z = d / 2, r = Math.max(0, z - x);
+  return convex([
+    -x, 0, -z, x, 0, -z, 0, h, -r,
+    x, 0, z, -x, 0, z, 0, h, r,
+    -x, 0, z, -x, 0, -z, 0, h, -r, -x, 0, z, 0, h, -r, 0, h, r,
+    x, 0, -z, x, 0, z, 0, h, r, x, 0, -z, 0, h, r, 0, h, -r,
+    -x, 0, -z, x, 0, -z, x, 0, z, -x, 0, -z, x, 0, z, -x, 0, z,
+  ], 0, h / 3, 0);
+}
+
+/** A hill with a smooth crown: a disc of rings, its height a cosine of the distance from the centre, a gentle unevenness on it. */
+function moundGeometry(w: number, h: number, d: number): THREE.BufferGeometry {
+  const rings = 12, seg = 32, p: number[] = [0, h, 0], idx: number[] = [];
+  for (let i = 1; i <= rings; i++) {
+    const r = i / rings;
+    for (let j = 0; j < seg; j++) {
+      const a = (j / seg) * Math.PI * 2;
+      const lump = 1 + 0.07 * Math.sin(3 * a + 1.3) * Math.sin(Math.PI * r) + 0.04 * Math.sin(7 * a + 0.4) * Math.sin(Math.PI * r);
+      p.push((Math.cos(a) * r * w) / 2, h * lump * (0.5 + 0.5 * Math.cos(Math.PI * r)), (Math.sin(a) * r * d) / 2);
+    }
+  }
+  for (let j = 0; j < seg; j++) idx.push(0, 1 + ((j + 1) % seg), 1 + j);
+  for (let i = 1; i < rings; i++) for (let j = 0; j < seg; j++) {
+    const a = 1 + (i - 1) * seg + j, b = 1 + (i - 1) * seg + ((j + 1) % seg), c = a + seg, e = b + seg;
+    idx.push(a, b, c, b, e, c);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
+/** The shape of a primitive before its place: built about its centre, turned by its own pitch and roll, set on its base. Shapes
+ *  repeat (a colonnade's drums, a façade's windows), so each is built once and kept: positions and normals, non-indexed. */
+const shapes = new Map<string, { pos: Float32Array; nor: Float32Array }>();
+function shapeOf(part: FabricPart): { pos: Float32Array; nor: Float32Array } {
+  const pc = part as Piece, [w, h, d] = part.size;
+  const key = `${part.kind}|${w}|${h}|${d}|${pc.seg ?? ''}|${pc.taper ?? ''}|${pc.half ? 1 : ''}|${pc.open ? 1 : ''}|${pc.hip ? 1 : ''}|${pc.pitch ?? ''}|${pc.roll ?? ''}`;
+  const hit = shapes.get(key);
+  if (hit) return hit;
+  const seg = pc.seg ?? 20;
   let g: THREE.BufferGeometry;
   switch (part.kind) {
-    case 'gable': g = gableGeometry(w, h, d); break;
-    case 'cylinder': g = new THREE.CylinderGeometry(w / 2, w / 2, h, 20, 1).translate(0, h / 2, 0); break;
-    case 'cone': g = new THREE.ConeGeometry(w / 2, h, 20, 1).translate(0, h / 2, 0); break;
-    case 'pyramid': g = new THREE.ConeGeometry(Math.SQRT1_2, h, 4, 1).rotateY(Math.PI / 4).scale(w, 1, d).translate(0, h / 2, 0); break;
-    case 'dome': g = new THREE.SphereGeometry(w / 2, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, (2 * h) / w, d / w); break;
-    default: g = new THREE.BoxGeometry(w, h, d).translate(0, h / 2, 0);
+    case 'gable': g = (pc.hip ? hipGeometry(w, h, d) : gableGeometry(w, h, d)).translate(0, -h / 2, 0); break;
+    case 'cylinder': g = new THREE.CylinderGeometry((w / 2) * (pc.taper ?? 1), w / 2, h, seg, 1, !!pc.open, pc.half ? Math.PI / 2 : 0, pc.half ? Math.PI : Math.PI * 2); break;
+    case 'cone': g = new THREE.ConeGeometry(w / 2, h, seg, 1); break;
+    case 'pyramid': g = new THREE.ConeGeometry(Math.SQRT1_2, h, 4, 1).rotateY(Math.PI / 4).scale(w, 1, d); break;
+    case 'dome': g = new THREE.SphereGeometry(w / 2, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, (2 * h) / w, d / w).translate(0, -h / 2, 0); break;
+    case 'mound': g = moundGeometry(w, h, d).translate(0, -h / 2, 0); break;
+    default: g = new THREE.BoxGeometry(w, h, d);
   }
-  g = g.index ? g.toNonIndexed() : g;
-  if (part.turn) g.rotateY((part.turn * Math.PI) / 180);
-  g.translate(part.at[0], part.at[1], part.at[2]);
-  g.deleteAttribute('uv');
-  g.computeVertexNormals();
-  boxUv(g, TILE[part.material] ?? 1);
-  /* the grain: lime and brick are never one flat colour; a part's lower edge darker where the ground splashes it. The colour of the
-     material itself is the material's (its plain colour or its painted texture): the vertex carries only this modulation. */
-  const m = MATERIALS[part.material], pos = g.getAttribute('position');
-  const colors = new Float32Array(pos.count * 3);
-  const outdoorFoot = part.material !== 'snow' && part.material !== 'glass' && part.material !== 'grass' && part.material !== 'earth';
-  for (let i = 0; i < pos.count; i++) {
-    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+  const flat = g.index ? g.toNonIndexed() : g;
+  if (pc.pitch) flat.rotateX((pc.pitch * Math.PI) / 180);
+  if (pc.roll) flat.rotateZ((pc.roll * Math.PI) / 180);
+  flat.translate(0, h / 2, 0);
+  if (!flat.getAttribute('normal')) flat.computeVertexNormals();
+  const shape = { pos: flat.getAttribute('position').array as Float32Array, nor: flat.getAttribute('normal').array as Float32Array };
+  g.dispose(); flat.dispose();
+  if (shapes.size > 4096) shapes.clear();
+  shapes.set(key, shape);
+  return shape;
+}
+
+/** The geometry of one primitive in the scene: its shape turned about y and moved to its place, with UVs in metres, the vertex
+ *  colour and the glow. */
+export function partGeometry(part: FabricPart): THREE.BufferGeometry {
+  const shape = shapeOf(part), n = shape.pos.length / 3, h = part.size[1];
+  const a = ((part.turn ?? 0) * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), [ox, oy, oz] = part.at;
+  const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3);
+  for (let i = 0; i < n * 3; i += 3) {
+    const x = shape.pos[i]!, z = shape.pos[i + 2]!, nx = shape.nor[i]!, nz = shape.nor[i + 2]!;
+    pos[i] = ox + c * x + s * z; pos[i + 1] = oy + shape.pos[i + 1]!; pos[i + 2] = oz - s * x + c * z;
+    nor[i] = c * nx + s * nz; nor[i + 1] = shape.nor[i + 1]!; nor[i + 2] = -s * nx + c * nz;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+  boxUv(g, TILE[part.material] ?? 1, (part as Piece).vOff ?? 0);
+  /* the grain: lime and brick are never one flat colour; the wash of a painted wall; the foot of a wall that stands on the ground
+     darker where the earth meets it (a contact shadow and the splash of the ground). The colour of the material itself is the
+     material's (its plain colour or its painted texture): the vertex carries only this modulation. */
+  const m = MATERIALS[part.material], colors = new Float32Array(n * 3), wash = washOf(part);
+  const grounded = oy < 0.5 && part.kind !== 'mound' && h > 0.25 && !UNSHADED.has(part.material);
+  for (let i = 0; i < n * 3; i += 3) {
+    const x = pos[i]!, y = pos[i + 1]!, z = pos[i + 2]!;
     const k = 1 - m.grain * 0.6 * grain(Math.floor(x * 1.3), Math.floor(y * 1.3), Math.floor(z * 1.3));
-    const foot = outdoorFoot ? 0.8 + 0.2 * Math.min(1, Math.max(0, (y - part.at[1]) / 0.6)) : 1;
-    const c = k * foot;
-    colors[i * 3] = c; colors[i * 3 + 1] = c; colors[i * 3 + 2] = c;
+    const t = grounded ? Math.min(1, Math.max(0, (y - oy) / 0.6)) : 1;
+    const v = k * (grounded ? 0.7 + 0.3 * t * t * (3 - 2 * t) : 1);
+    colors[i] = v * wash[0]; colors[i + 1] = v * wash[1]; colors[i + 2] = v * wash[2];
   }
-  g.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-  const glow = new Float32Array(pos.count).fill(part.glow ?? 0);
-  g.setAttribute('glow', new THREE.Float32BufferAttribute(glow, 1));
+  g.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  g.setAttribute('glow', new THREE.BufferAttribute(new Float32Array(n).fill(part.glow ?? 0), 1));
   return g;
+}
+
+/** Materials whose foot is not darkened: they are the ground, or light itself. */
+const UNSHADED: ReadonlySet<Material> = new Set(['snow', 'glass', 'grass', 'earth', 'sand', 'water', 'ice']);
+/** The wash of a tinted part: the tint over the material's own colour (linear), so the surface reads as the tint, its texture kept. */
+function washOf(part: FabricPart): [number, number, number] {
+  if (part.tint === undefined) return [1, 1, 1];
+  const t = new THREE.Color(part.tint), m = new THREE.Color(MATERIALS[part.material].color);
+  const q = (a: number, b: number) => Math.min(4, a / Math.max(0.02, b));
+  return [q(t.r, m.r), q(t.g, m.g), q(t.b, m.b)];
 }
 
 /** UVs by the face's direction, in metres over the tile: walls read their courses level, floors and roofs from above; the sign
  *  follows the face so that the relief of the normal map is lit the same way on every side. */
-export function boxUv(g: THREE.BufferGeometry, tile: number) {
-  const pos = g.getAttribute('position'), nor = g.getAttribute('normal'), uv = new Float32Array(pos.count * 2);
-  for (let t = 0; t < pos.count; t += 3) {
+export function boxUv(g: THREE.BufferGeometry, tile: number, vOff = 0) {
+  const pos = g.getAttribute('position').array, nor = g.getAttribute('normal').array, n = pos.length / 3, uv = new Float32Array(n * 2);
+  for (let t = 0; t < n; t += 3) {
     /* one direction a triangle, from its mean normal */
-    let nx = 0, ny = 0, nz = 0;
-    for (let k = 0; k < 3; k++) { nx += nor.getX(t + k); ny += nor.getY(t + k); nz += nor.getZ(t + k); }
+    const j = t * 3;
+    const nx = nor[j]! + nor[j + 3]! + nor[j + 6]!, ny = nor[j + 1]! + nor[j + 4]! + nor[j + 7]!, nz = nor[j + 2]! + nor[j + 5]! + nor[j + 8]!;
     const ax = Math.abs(nx), ay = Math.abs(ny), az = Math.abs(nz);
     for (let k = 0; k < 3; k++) {
-      const x = pos.getX(t + k), y = pos.getY(t + k), z = pos.getZ(t + k);
+      const x = pos[j + k * 3]!, y = pos[j + k * 3 + 1]! + vOff, z = pos[j + k * 3 + 2]!;
       let u: number, v: number;
       if (ay >= ax && ay >= az) { u = x; v = ny > 0 ? -z : z; }
       else if (ax >= az) { u = nx > 0 ? -z : z; v = y; }
@@ -169,7 +255,7 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: RoomScene['v
   const group = new THREE.Group();
   group.name = 'Здание';
   const byMaterial = new Map<Material, THREE.BufferGeometry[]>();
-  for (const part of fabric.parts) {
+  for (const part of expandArchitecture(fabric.parts)) {
     const list = byMaterial.get(part.material) ?? [];
     list.push(partGeometry(part));
     byMaterial.set(part.material, list);
@@ -210,7 +296,9 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: RoomScene['v
           .replace('#include <common>', '#include <common>\nuniform float uSky;\nuniform float uFire;\nvarying float vGlow;\nvarying vec3 vWorldDir;\n' + (name === 'glass' ? VIEW_GLSL : ''))
           .replace('#include <emissivemap_fragment>', name === 'glass'
             /* inside: the view beyond the pane, by the sky's light; outside: the pane darkens and takes the sky's reflection */
-            ? '#include <emissivemap_fragment>\nvec3 seen = viewOf(normalize(vWorldDir));\ntotalEmissiveRadiance += vGlow * uSky * mix(seen * .25, seen * 1.15, uInside);\ndiffuseColor.rgb *= mix(.35, .08, uInside);'
+            ? '#include <emissivemap_fragment>\nvec3 seen = viewOf(normalize(vWorldDir));\ntotalEmissiveRadiance += vGlow * uSky * mix(seen * .25, seen * 1.15, uInside);\ndiffuseColor.rgb *= mix(.35, .08, uInside);' +
+              /* a dressed window marked lit (architecture.ts LIT_GLOW) shows a lamp behind it from the street at dusk and at night */
+              '\nfloat lamp = step(.27, vGlow) * step(vGlow, .33);\ntotalEmissiveRadiance += lamp * (1. - uInside) * (1. - smoothstep(.12, .55, uSky)) * vec3(1., .64, .3) * 1.1;'
             : '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vGlow * uFire * vec3(1.,.42,.12) * 2.4;');
       }
     };
@@ -218,7 +306,7 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: RoomScene['v
     materials.set(name, material);
     const mesh = new THREE.Mesh(geometry, material);
     mesh.name = name;
-    mesh.castShadow = shadows && name !== 'glass' && name !== 'snow' && name !== 'water' && name !== 'grass' && name !== 'earth';
+    mesh.castShadow = shadows && name !== 'glass' && name !== 'snow' && name !== 'water' && name !== 'grass' && name !== 'earth' && name !== 'sand';
     mesh.receiveShadow = shadows && name !== 'glass';
     group.add(mesh);
   }

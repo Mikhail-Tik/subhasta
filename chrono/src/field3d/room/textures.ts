@@ -1,7 +1,8 @@
 /* field3d/room/textures.ts — the surfaces of a 1:1 scene, painted by code: a tileable albedo (its alpha the roughness) and a normal map
    for each material — lime plaster that has cracked, brick in running bond, tuff ashlar with its pores, sun-dried mud brick with
    straw, marble with its veins, travertine, silk damask (штоф), square parquet, carved oak panels, a fresco frieze, cobbles, snow,
-   iron sheet, terracotta tile, hammered bronze, a page of handwriting.
+   iron sheet, terracotta tile, hammered bronze, a page of handwriting; the walls of a log house, split shingles (тёс), thatch, white
+   limestone (белый камень), river sand.
 
    Pure functions over pixel buffers: no DOM, no Three, nothing fetched (CLAUDE.md §9: the show makes no request outside). The same
    material at the same size gives the same bytes on every device (a hash, never Math.random). Painted in a worker
@@ -18,12 +19,14 @@ export const TILE: Partial<Record<Material, number>> = {
   plaster: 2.4, brick: 1, stone: 2, tuff: 1.8, mudbrick: 1.8, marble: 2.4, travertine: 2.4, wallpaper: 0.53, parquet: 0.84,
   oak: 1.2, timber: 1.5, board: 2, fresco: 3, cobble: 1.2, earth: 3, grass: 3, snow: 4, roof: 1.8, tile: 1.2,
   copper: 1, bronze: 1, iron: 1, gilt: 1, paper: 0.6, cloth: 0.5,
+  log: 1.56, shingle: 1.4, thatch: 2, limestone: 2.4, sand: 3,
 };
 /** How deep the relief reads (normal map scale). */
 export const RELIEF: Partial<Record<Material, number>> = {
   plaster: 0.7, brick: 1.1, stone: 0.9, tuff: 1.2, mudbrick: 1, marble: 0.35, travertine: 0.8, wallpaper: 0.45, parquet: 0.5,
   oak: 1, timber: 0.8, board: 0.6, fresco: 0.5, cobble: 1.3, earth: 0.9, grass: 0.7, snow: 0.5, roof: 0.6, tile: 1.1,
   copper: 0.5, bronze: 0.6, iron: 0.6, gilt: 0.4, paper: 0.2, cloth: 0.6,
+  log: 1.2, shingle: 1, thatch: 1.1, limestone: 0.7, sand: 0.6,
 };
 export const PAINTED: readonly Material[] = Object.keys(TILE) as Material[];
 
@@ -299,6 +302,64 @@ const PAINTERS: Partial<Record<Material, Painter>> = {
     const over = (Math.floor(u * 64) + Math.floor(v * 64)) % 2 ? warp : weft;
     const n = fbm(u, v, 8, 3, 241);
     set(o, 0.4 + 0.4 * over, [96, 64, 54], 0.8 + 0.2 * over + 0.1 * n, 0.97);
+  },
+  log(u, v, o) {
+    /* the wall of a log house (сруб): six round courses a tile (a log 26 cm through, architecture.ts LOG), hewn, silvered by the
+       weather, split along the grain; dark moss caulk (мох, пакля) in the joints; a knot here and there */
+    const y = v * 6, row = Math.floor(y), fy = y - row, id = hash(mod(row, 6), 0, 251);
+    const round = Math.sqrt(Math.max(0, 1 - (2 * fy - 1) * (2 * fy - 1)));
+    const caulk = 1 - smooth(0, 0.08, Math.min(fy, 1 - fy));
+    const n = fbm(u, v, 6, 4, 252);
+    const streak = 0.5 + 0.5 * Math.sin((fy * 9 + 2.5 * n + id * 7) * Math.PI);
+    const crack = (1 - smooth(0, 0.03, Math.abs(fy - 0.3 - 0.35 * id + 0.12 * (n - 0.5)))) * smooth(0.5, 0.62, fbm(u, v, 4, 2, 253));
+    const [k1] = worley(u, v, 7, 254), knot = (1 - smooth(0.03, 0.07, k1)) * (id > 0.4 ? 1 : 0);
+    const grey = smooth(0.4, 0.7, fbm(u, v, 3, 3, 255));
+    const wood = lerp3(lerp3([126, 96, 64], [104, 80, 56], id), [136, 128, 116], 0.6 * grey);
+    const col = lerp3(lerp3(wood, [70, 54, 38], 0.6 * knot + 0.25 * streak * round), [48, 42, 32], Math.max(caulk, 0.85 * crack));
+    set(o, 0.12 + 0.75 * round + 0.04 * streak - 0.25 * crack - 0.1 * knot, col, (0.55 + 0.45 * round) * (0.9 + 0.15 * n), 0.86 + 0.1 * caulk);
+  },
+  shingle(u, v, o) {
+    /* split boards (тёс), seven courses a tile, each course over the butts of the one below; the grain down the slope, grey with
+       weather, moss in the shade */
+    const y = v * 7, row = Math.floor(y), fy = y - row;
+    const x = u * 6 + hash(mod(row, 7), 1, 261) * 0.7 + (row % 2) * 0.5, col0 = Math.floor(x), fx = x - col0;
+    const id = hash(mod(col0, 6), mod(row, 7), 262), n = fbm(u, v, 5, 3, 263);
+    const gap = smooth(0, 0.05, Math.min(fx, 1 - fx)), butt = smooth(0, 0.12, fy);
+    const grain = 0.5 + 0.5 * Math.sin((fx * 11 + 3 * fbm(u, v, 9, 2, 264) + id * 5) * Math.PI);
+    const moss = smooth(0.62, 0.8, fbm(u, v, 4, 4, 265)) * (1 - fy);
+    const wood = lerp3(lerp3([132, 122, 106], [108, 96, 80], id), [94, 82, 66], 0.35 * grain);
+    const col = lerp3(lerp3(wood, [84, 98, 58], 0.7 * moss), [40, 36, 30], 1 - gap * butt);
+    set(o, 0.2 + 0.6 * (1 - fy) * butt + 0.06 * grain, col, (0.86 + 0.18 * n) * (0.55 + 0.45 * butt), 0.84 + 0.1 * moss);
+  },
+  thatch(u, v, o) {
+    /* straw laid in bundles, five courses a tile, the strands running down the slope; the sun has greyed the outer straw */
+    const y = v * 5, row = Math.floor(y), fy = y - row, n = fbm(u, v, 6, 3, 271);
+    const s1 = 0.5 + 0.5 * Math.sin((u * 160 + 1.5 * fbm(u, v, 10, 2, 272)) * Math.PI * 2);
+    const strand = hash(Math.floor(u * 320), mod(row, 5), 273);
+    const edge = smooth(0, 0.18, fy);
+    const grey = smooth(0.45, 0.75, fbm(u, v, 3, 3, 274));
+    const straw = lerp3(lerp3([182, 154, 98], [150, 124, 76], strand), [128, 118, 98], 0.7 * grey);
+    const col = lerp3(straw, [60, 50, 34], 0.55 * (1 - edge) + 0.25 * (1 - s1));
+    set(o, 0.25 + 0.45 * (1 - fy) * edge + 0.18 * s1 + 0.08 * strand, col, 0.85 + 0.2 * n, 1);
+  },
+  limestone(u, v, o) {
+    /* white limestone ashlar (белый камень): large blocks in courses, thin joints, soft pits and the grey of weather */
+    const c = courses(u, v, 4, 2, 0.005, 281, 0.43);
+    const joint = smooth(0.3, 1.1, c.edge), n = fbm(u, v, 6, 4, 282);
+    const [p1] = worley(u, v, 34, 283), pit = 1 - smooth(0.03, 0.12, p1);
+    const grey = smooth(0.5, 0.78, fbm(u, v, 3, 3, 284));
+    const col = lerp3(lerp3([232, 224, 206], [218, 208, 186], c.id), [176, 172, 160], 0.45 * grey);
+    set(o, 0.4 + 0.45 * joint + 0.12 * n - 0.22 * pit, col, (0.88 + 0.14 * n) * (1 - 0.25 * pit) * (0.72 + 0.28 * joint), 0.88);
+  },
+  sand(u, v, o) {
+    /* river sand: wind ripples, fine grains, a broken shell now and then */
+    const n = fbm(u, v, 3, 3, 291), ph = v * 14 + 1.8 * n;
+    const ripple = 0.5 + 0.5 * Math.sin(ph * Math.PI * 2 + 0.6 * Math.sin(ph * Math.PI * 2));
+    const g = hash(Math.floor(u * 1024), Math.floor(v * 1024), 292);
+    const [s1, , sid] = worley(u, v, 26, 293), shell = sid > 0.86 ? 1 - smooth(0.04, 0.07, s1) : 0;
+    const damp = smooth(0.55, 0.8, fbm(u, v, 4, 3, 294));
+    const col = lerp3(lerp3(lerp3([212, 192, 150], [186, 164, 122], damp), [168, 146, 108], 0.25 * (1 - ripple)), [236, 226, 214], shell);
+    set(o, 0.35 + 0.35 * ripple + 0.05 * g + 0.15 * shell, col, 0.9 + 0.12 * g, 0.97 - 0.2 * shell);
   },
 };
 

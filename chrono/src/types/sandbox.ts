@@ -125,7 +125,7 @@ export type Material = 'plaster' | 'brick' | 'timber' | 'board' | 'iron' | 'copp
   | 'log' | 'shingle' | 'thatch' | 'limestone' | 'sand';
 /** 2.6: how the engine dresses a box as a building (field3d/room/architecture.ts): the stepped plinth, the cornice, the windows with
  *  their surrounds, the roof with its ridge, merlons on a wall, pilasters, a porch. The box stays the building's mass (and its block
- *  for walking); the dressing is drawn around it, in a few instanced draws for the whole scene. */
+ *  for walking); the dressing is drawn around it, merged into the per-material meshes (no draw a building). */
 export interface Dressing {
   style: 'classical' | 'urartian' | 'rus-wood' | 'rus-stone' | 'baroque' | 'tenement' | 'manor' | 'hanseatic' | 'plain';
   /** storeys (the windows' rows); 0 — a blank wall */
