@@ -25,49 +25,56 @@ const ours = (text: string, basis: string, ...provenance: Provenance[]): Sourced
 const FOOT = 1.2;                                     // stone footing under the mud brick
 const WALL = 8;                                       // citadel wall
 const T0 = { x0: -7, x1: 7, z0: -36, z1: -16, t: 2, h: 7.5 };   // the temple of Haldi, outer
-const box = (x: number, y: number, z: number, w: number, h: number, d: number, material: FabricPart['material']): FabricPart =>
-  ({ kind: 'box', at: [x, y, z], size: [w, h, d], material });
+const GATE = { x: 30, z0: 7, z1: 15 };                // the gate in the east wall (reconstruction)
+type Mat = FabricPart['material'];
+const box = (x: number, y: number, z: number, w: number, h: number, d: number, material: Mat, more: Partial<FabricPart> = {}): FabricPart =>
+  ({ kind: 'box', at: [x, y, z], size: [w, h, d], material, ...more });
+/** 2.6: the dressing of an Urartian wall: a blank face with merlons along its top */
+const MERLONS: Partial<FabricPart> = { dress: { style: 'urartian', floors: 0, roof: 'none', crenels: true } };
 
-/** A citadel wall on a stone footing, with buttresses on its outer face every 6 m. */
+/** A citadel wall on a stone footing, with buttress-towers on its outer face every 6 m, merlons on the wall and on the towers. */
 function citadelWall(axis: 'x' | 'z', fixed: number, from: number, to: number, out: 1 | -1, base = -0.1): FabricPart[] {
   const len = to - from, mid = (from + to) / 2, parts: FabricPart[] = [];
-  const along = (c: number, w: number, h: number, d: number, y: number, m: FabricPart['material'], off = 0) =>
-    axis === 'x' ? box(c, y, fixed + off, w, h, d, m) : box(fixed + off, y, c, d, h, w, m);
+  const along = (c: number, w: number, h: number, d: number, y: number, m: Mat, off = 0, more: Partial<FabricPart> = {}) =>
+    axis === 'x' ? box(c, y, fixed + off, w, h, d, m, more) : box(fixed + off, y, c, d, h, w, m, more);
   parts.push(along(mid, len, FOOT - base, 3.4, base, 'stone'));
-  parts.push(along(mid, len, WALL - FOOT, 3, FOOT, 'mudbrick'));
-  for (let c = from + 3; c <= to - 2; c += 6) parts.push(along(c, 2, WALL + 0.6 - base, 1.4, base, 'mudbrick', out * 2.2));
+  parts.push(along(mid, len, WALL - FOOT, 3, FOOT, 'mudbrick', 0, MERLONS));
+  for (let c = from + 3; c <= to - 2; c += 6) parts.push(along(c, 2, WALL + 1.6 - base, 1.4, base, 'mudbrick', out * 2.2, MERLONS));
   return parts;
 }
 
 const columnsZ = [-10, -4.4, 1.2, 6.8, 12.4, 18];     // the portico's six posts (reconstruction)
 const fabric: FabricPart[] = [
-  /* the hill of Arin-Berd in three steps down to the Ararat plain, and the plain itself */
-  box(-1, -14, -12, 70, 13.9, 76, 'earth'),
-  box(0, -40, -8, 170, 26, 180, 'earth'),
-  box(0, -66, -8, 300, 26, 320, 'earth'),
+  /* the hill of Arin-Berd: a broad hill with a smooth crown and a lower spur over the Ararat plain; the citadel's terrace on its top */
+  { kind: 'mound', at: [-10, -66.2, -8], size: [300, 52.2, 320], material: 'earth' },
+  { kind: 'mound', at: [60, -66.2, 60], size: [180, 30, 160], material: 'earth' },
+  box(0, -24, -11, 72, 23.9, 78, 'earth'),
   box(0, -66.2, 0, 4000, 0.2, 4000, 'grass'),
-  /* the court: beaten earth */
+  /* the ramp: an earthen causeway of shallow steps from the plain to the gate in the east wall */
+  { kind: 'stair', at: [106, -66.2, (GATE.z0 + GATE.z1) / 2], size: [6, 66.1, 140], turn: 90, material: 'earth', count: 70 },
+  /* the court: beaten earth, and the passage to the gate */
   box(-2, -0.06, 4, 56, 0.06, 42, 'earth'),
-  /* the citadel walls: west and east outer walls, north wall behind the temple */
-  ...citadelWall('z', 30, -46, 26, 1),
+  box(29.5, -0.06, (GATE.z0 + GATE.z1) / 2, 9, 0.06, GATE.z1 - GATE.z0, 'earth'),
+  /* the citadel walls: the east wall with its gate between two towers, the north wall behind the temple, the west wall */
+  ...citadelWall('z', GATE.x, -46, GATE.z0, 1),
+  ...citadelWall('z', GATE.x, GATE.z1, 26, 1),
+  ...[GATE.z0 - 2.5, GATE.z1 + 2.5].map((z) => box(GATE.x + 1.2, -0.1, z, 6, WALL + 3.1, 5, 'mudbrick', MERLONS)),
   ...citadelWall('x', -46, -32, 30, -1),
-  box(-34, -0.1, -10, 3.4, FOOT + 0.1, 72, 'stone'), box(-34, FOOT, -10, 3, WALL - FOOT, 72, 'mudbrick'),
+  ...citadelWall('z', -34, -46, 26, -1),
   /* the south side: the terrace wall rises from the slope, a parapet at the court (the view to Ararat) */
-  box(-2, -14, 25.9, 66, 14, 2.6, 'stone'),
+  box(-2, -24, 25.9, 66, 24, 2.6, 'stone'),
   box(-2, 0, 25.5, 62, 1.1, 1.5, 'mudbrick'),
-  ...[-28, -22, -16, -10, -4, 2, 8, 14, 20, 26].map((x) => box(x, -14, 27.8, 2, 15, 1.4, 'mudbrick')),
-  /* the palace wing to the west, its face painted under the portico */
-  box(-29, -0.1, 4, 8.6, FOOT + 0.1, 41, 'stone'), box(-29, FOOT, 4, 8, 6, 40, 'mudbrick'),
+  ...[-28, -22, -16, -10, -4, 2, 8, 14, 20, 26].map((x) => box(x, -24, 27.8, 2, 25, 1.4, 'mudbrick')),
+  /* the palace wing to the west, its face painted under the portico; a flat roof behind merlons */
+  box(-29, -0.1, 4, 8.6, FOOT + 0.1, 41, 'stone'),
+  box(-29, FOOT, 4, 8, 6, 40, 'mudbrick', { dress: { style: 'urartian', floors: 0, roof: 'flat', crenels: true } }),
   box(-24.97, 1.2, 4, 0.06, 2.6, 30, 'fresco'),
-  /* the portico: six wooden posts on stone bases, a beam, a flat roof of earth on timber */
-  ...columnsZ.flatMap((z): FabricPart[] => [
-    { kind: 'cylinder', at: [-22, 0, z], size: [0.9, 0.4, 0.9], material: 'stone' },
-    { kind: 'cylinder', at: [-22, 0.4, z], size: [0.5, 4.6, 0.5], material: 'timber' },
-  ]),
-  box(-22, 5, 4, 0.5, 0.4, 32, 'timber'),
+  /* the portico: six wooden posts on stone bases under a beam (2.6: one colonnade of the Urartian order), a flat roof of earth on timber */
+  { kind: 'colonnade', at: [-22, 0, 4], size: [29, 5.4, 0.5], turn: 90, material: 'timber', order: 'urartian', count: columnsZ.length },
   box(-23.4, 5.4, 4, 3.8, 0.5, 32, 'earth'),
   /* the storeroom wing to the east (karases), with a dark doorway */
-  box(22.5, -0.1, -5, 9.4, FOOT + 0.1, 22.4, 'stone'), box(22.5, FOOT, -5, 9, 5, 22, 'mudbrick'),
+  box(22.5, -0.1, -5, 9.4, FOOT + 0.1, 22.4, 'stone'),
+  box(22.5, FOOT, -5, 9, 5, 22, 'mudbrick', { dress: { style: 'urartian', floors: 0, roof: 'flat' } }),
   box(17.95, 0, -6, 0.12, 2.2, 1.6, 'timber'),
   /* the temple of Haldi: footing of dressed tuff, walls of mud brick, a flat roof of earth on beams; painted inside */
   box(0, -0.1, -26, 14.6, FOOT + 0.1, 20.6, 'tuff'),
@@ -78,6 +85,9 @@ const fabric: FabricPart[] = [
   box(0, 0, -26, 10, 0.06, 16, 'tuff'),
   box(0, T0.h, -26, 14, 0.3, 20, 'timber'), box(0, T0.h + 0.3, -26, 14.4, 0.5, 20.4, 'earth'),
   box(-4.95, 1.2, -26, 0.1, 3, 15, 'fresco'), box(4.95, 1.2, -26, 0.1, 3, 15, 'fresco'), box(0, 1.2, -33.95, 9.8, 3, 0.1, 'fresco'),
+  /* the square tower behind the temple, on a tuff footing (reconstruction after the square plan of Urartian tower-temples) */
+  box(0, -0.1, -40.5, 8.6, FOOT + 0.1, 7.6, 'tuff'),
+  box(0, FOOT, -40.5, 8, 14, 7, 'mudbrick', MERLONS),
   /* the plinths of the two inscribed stones and the painter's step */
   box(3.6, 0, -14.6, 1.2, 0.9, 0.7, 'tuff'),
   box(16.2, 0, -8, 0.7, 0.9, 1.2, 'tuff'),
