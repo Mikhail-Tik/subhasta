@@ -32,6 +32,9 @@ jobs:
       - name: Lock the pages behind the password
         env:
           SITE_PASSWORD: ${{ secrets.SITE_PASSWORD || secrets.SITEPASSWORD || secrets.SITE_PASS || secrets.PASSWORD }}
+          # Guest access (tools/lock_site.js, v40): the guest password of Герман Тюрин, saved by the owner as the repository secret
+          # SITE_PASSWORD_GUEST (one password a line for several guests). The owner's SITE_PASSWORD is unchanged and keeps working.
+          SITE_PASSWORD_GUEST: ${{ secrets.SITE_PASSWORD_GUEST }}
           SITE_PASSWORD_SAVED_AS_VARIABLE: ${{ vars.SITE_PASSWORD != '' || vars.SITEPASSWORD != '' || vars.PASSWORD != '' }}
         run: node tools/lock_site.js docs
       - uses: actions/configure-pages@v5

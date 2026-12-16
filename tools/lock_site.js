@@ -20,7 +20,14 @@
    Text files are gzipped before encryption. A fresh random IV for every file and every deploy.
 
    Without SITE_PASSWORD the site is closed: every page becomes a gate that says so, and every other file is removed from the deployed
-   copy (fails closed). Nothing about the password is ever printed — not its length either: the log of a workflow may be public. */
+   copy (fails closed). Nothing about the password is ever printed — not its length either: the log of a workflow may be public.
+
+   A guest password (v40). SITE_PASSWORD_GUEST (a repository secret, never a value in this public repository) opens the same site
+   without changing the owner's password: the site's key is still derived from SITE_PASSWORD alone, so the owner's password and
+   every remembered device keep working. The gate carries the site's key wrapped (AES-256-GCM) under the key derived from the guest
+   password, with that key's public fingerprint; a reader who types the guest password unwraps the site's key in the browser and
+   stores it like the owner's. Several guests: one password a line. Removing the secret removes the guest's door at the next deploy;
+   a guest who kept the key stays in until SITE_PASSWORD changes. Current guest: Герман Тюрин (granted by the owner, 16 Dec 2026). */
 'use strict';
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const { webcrypto } = require('crypto');
@@ -30,6 +37,7 @@ const ROUNDS = 600000;
 const MAGIC = Buffer.from('SBH2');
 const TEXT = /\.(html?|js|mjs|css|json|geojson|svg|txt|xml|csv|md|map)$/i;
 const pw = process.env.SITE_PASSWORD || '';
+const guests = (process.env.SITE_PASSWORD_GUEST || '').split(/\r?\n/).map((x) => x.trim()).filter((x) => x && x !== pw);
 
 function walk(d) {
   const out = [];
@@ -51,7 +59,15 @@ async function keyOf(password) {
   const base = await subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
   const raw = new Uint8Array(await subtle.deriveBits({ name: 'PBKDF2', salt, iterations: ROUNDS, hash: 'SHA-256' }, base, 256));
   const kid = Buffer.from(await subtle.digest('SHA-256', Buffer.concat([Buffer.from('kid|'), Buffer.from(raw)]))).toString('hex').slice(0, 24);
-  return { key: await subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt']), kid };
+  return { key: await subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt']), kid, raw };
+}
+/* the site's key wrapped for a guest: {k: the guest key's fingerprint, i: IV, w: the site's raw key sealed under the guest key} */
+async function wrapFor(guest, siteRaw) {
+  const g = await keyOf(guest);
+  const wk = await subtle.importKey('raw', g.raw, 'AES-GCM', false, ['encrypt']);
+  const iv = webcrypto.getRandomValues(new Uint8Array(12));
+  const w = new Uint8Array(await subtle.encrypt({ name: 'AES-GCM', iv, additionalData: Buffer.from('wrap|' + g.kid) }, wk, siteRaw));
+  return { k: g.kid, i: Buffer.from(iv).toString('base64'), w: Buffer.from(w).toString('base64') };
 }
 async function seal(key, bytes, gzip) {
   const body = gzip ? zlib.gzipSync(bytes, { level: 9 }) : bytes;
@@ -206,7 +222,7 @@ ${closed ? '<p>Сайт закрыт, пока владелец не задас�
 <button id="b" type="submit">Войти · Enter</button><p class="e" id="e" role="alert"></p></form>
 <p class="n">Сайт зашифрован целиком (AES-256): страницы, изображения и данные открываются только в вашем браузере и только с паролем. Чтобы закрыть его на этом устройстве, добавьте к адресу <b>?lock</b>.</p>
 <script>
-(function(){var KID='${opts.kid}',ROOT='${opts.root}',ROUNDS=${ROUNDS},DB='subhasta-lock';
+(function(){var KID='${opts.kid}',ROOT='${opts.root}',ROUNDS=${ROUNDS},DB='subhasta-lock',WRAPS=${JSON.stringify(opts.wraps || [])};
 var $=function(i){return document.getElementById(i);},te=new TextEncoder();
 function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2);}).join('');}
 function fail(msg){$('b').disabled=false;$('b').textContent='Войти · Enter';$('e').textContent=msg;}
@@ -216,6 +232,11 @@ function derive(pw){return crypto.subtle.digest('SHA-256',te.encode('subhasta-si
   return crypto.subtle.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveBits']).then(function(k){return crypto.subtle.deriveBits({name:'PBKDF2',salt:salt,iterations:ROUNDS,hash:'SHA-256'},k,256);});})
   .then(function(raw){var tag=new Uint8Array(4+raw.byteLength);tag.set(te.encode('kid|'));tag.set(new Uint8Array(raw),4);
   return crypto.subtle.digest('SHA-256',tag).then(function(d){return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']).then(function(key){return{key:key,kid:hex(d).slice(0,24)};});});});}
+function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+/* a guest password: unwrap the site's key with it; the site's key is then kept like the owner's (non-extractable) */
+function unwrap(r){var w=null;for(var i=0;i<WRAPS.length;i++)if(WRAPS[i].k===r.kid)w=WRAPS[i];if(!w)return Promise.resolve(null);
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(w.i),additionalData:te.encode('wrap|'+w.k)},r.key,b64(w.w)).then(function(raw){
+  return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);}).then(function(key){return{key:key,kid:KID};});}
 /* the service worker opens every page and file once the key is in this browser; a reload hands the page to it */
 function go(){return navigator.serviceWorker.register(ROOT+'sw.js',{scope:ROOT||'./'}).then(function(){return navigator.serviceWorker.ready;}).then(function(){
   var last=+(sessionStorage.getItem('sbh-reload')||0);if(Date.now()-last<8000){fail('Не удалось открыть сайт: обновите страницу. · Could not open: reload the page.');return;}
@@ -223,7 +244,7 @@ function go(){return navigator.serviceWorker.register(ROOT+'sw.js',{scope:ROOT||
 if(!(window.crypto&&crypto.subtle&&window.indexedDB&&('serviceWorker' in navigator)&&window.DecompressionStream)){$('e').textContent='Этот браузер не может открыть зашифрованный сайт (нужны WebCrypto и Service Worker по HTTPS; в приватном окне некоторых браузеров они отключены). · This browser cannot open the encrypted site.';$('b').disabled=true;return;}
 store('readonly',function(s){return s.get('site');}).then(function(rec){if(rec&&rec.kid===KID&&rec.exp>Date.now()){$('m').textContent='Открываем… · Opening…';$('b').disabled=true;return go();}}).catch(function(){});
 $('f').addEventListener('submit',function(ev){ev.preventDefault();var pw=$('p').value;if(!pw)return;$('b').disabled=true;$('b').textContent='Открываем… · Opening…';$('e').textContent='';
-  var keep=!!$('k').checked;derive(pw).then(function(r){if(r.kid!==KID){fail('Неверный пароль. · Wrong password.');return;}
+  var keep=!!$('k').checked;derive(pw).then(function(r){return r.kid===KID?r:unwrap(r);}).then(function(r){if(!r||r.kid!==KID){fail('Неверный пароль. · Wrong password.');return;}
     return store('readwrite',function(s){return s.put({kid:r.kid,key:r.key,exp:Date.now()+(keep?30*864e5:12*36e5)},'site');}).then(function(){sessionStorage.removeItem('sbh-reload');return go();});})
   .catch(function(){fail('Не удалось открыть: попробуйте ещё раз. · Could not open: try again.');});});
 })();
@@ -242,7 +263,9 @@ $('f').addEventListener('submit',function(ev){ev.preventDefault();var pw=$('p').
     if (process.env.SITE_PASSWORD_SAVED_AS_VARIABLE === 'true') console.log('A repository VARIABLE with the password\'s name exists. A variable is not secret and is not read: delete it and save the same value under Settings → Secrets and variables → Actions → Secrets.');
     return;
   }
-  const { key, kid } = await keyOf(pw);
+  const { key, kid, raw } = await keyOf(pw);
+  const wraps = [];
+  for (const g of guests) wraps.push(await wrapFor(g, raw));
   let bytesIn = 0, bytesOut = 0;
   for (const f of other) {
     const plain = fs.readFileSync(f);
@@ -255,9 +278,9 @@ $('f').addEventListener('submit',function(ev){ev.preventDefault();var pw=$('p').
     const html = fs.readFileSync(f);
     const out = await seal(key, html, true);
     fs.writeFileSync(binOf(f), out);
-    fs.writeFileSync(f, gate({ kid, root: rootOf(f) }));
+    fs.writeFileSync(f, gate({ kid, root: rootOf(f), wraps }));
     console.log(`locked page: ${path.relative(dir, f)} — ${html.length >> 10} KB`);
   }
   fs.writeFileSync(path.join(dir, 'sw.js'), SW);
-  console.log(`locked files: ${other.length} (${(bytesIn / 1048576).toFixed(1)} MB → ${(bytesOut / 1048576).toFixed(1)} MB); sw.js written; ${ROUNDS} PBKDF2 rounds`);
+  console.log(`locked files: ${other.length} (${(bytesIn / 1048576).toFixed(1)} MB → ${(bytesOut / 1048576).toFixed(1)} MB); sw.js written; ${ROUNDS} PBKDF2 rounds; guest passwords: ${guests.length}`);
 })().catch((e) => { console.error(e); process.exit(1); });
