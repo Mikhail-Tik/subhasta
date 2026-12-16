@@ -67,7 +67,7 @@ function sourcesOf(scene: RoomScene, line: Sourced): HTMLElement {
 /** A stop of the time machine, for the line of epochs in «В это же время». */
 export interface Stop { id: string; title: string; year: number; place: string }
 
-export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal, ops: RoomUiOps, stops: Stop[] = []) {
+export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal, ops: RoomUiOps, stops: Stop[] = [], heavy = new Set<string>()) {
   const root = el('div', 'rm');
   const style = el('style');
   style.textContent = css;
@@ -240,7 +240,8 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     look.setAttribute('aria-pressed', String(!inHand));
     const take = button('', 'Взять в руки · H', 'Взять в руки и покрутить', () => { if (!inHand) ops.hand(); });
     take.setAttribute('aria-pressed', String(inHand));
-    steps.append(look, take);
+    steps.append(look);
+    if (!heavy.has(item.id)) steps.append(take);
     if (item.action) {
       const on = (current.acts[item.id] ?? 0) > 0;
       const b = button('rm-act', on ? item.action.done : `Применить: ${item.action.verb.toLowerCase()}`, item.action.verb, () => ops.act(item.id));

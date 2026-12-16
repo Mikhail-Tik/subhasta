@@ -110,9 +110,9 @@ function courses(u: number, v: number, rows: number, perRow: number, joint: numb
 const PAINTERS: Partial<Record<Material, Painter>> = {
   plaster(u, v, o) {
     const n = fbm(u, v, 4, 5, 11), fine = fbm(u, v, 48, 2, 12);
-    const [f1, f2] = worley(u, v, 5, 13), crack = 1 - smooth(0, 0.018, f2 - f1);
+    const [f1, f2] = worley(u, v, 5, 13), crack = (1 - smooth(0, 0.01, f2 - f1)) * smooth(0.5, 0.7, fbm(u, v, 4, 3, 16));
     const stain = smooth(0.58, 0.8, fbm(u, v, 3, 3, 14));
-    const k = (0.9 + 0.16 * n + 0.05 * fine) * (1 - 0.18 * stain) * (1 - 0.35 * crack * smooth(0.45, 0.6, fbm(u, v, 6, 2, 15)));
+    const k = (0.93 + 0.09 * n + 0.04 * fine) * (1 - 0.07 * stain) * (1 - 0.22 * crack);
     set(o, 0.55 + 0.25 * n + 0.08 * fine - 0.3 * crack, [222, 212, 194], k, 0.9 + 0.06 * fine);
   },
   brick(u, v, o) {
@@ -156,7 +156,7 @@ const PAINTERS: Partial<Record<Material, Painter>> = {
     const c = courses(u, v, 3, 1, 0.003, 61, 0.5);
     const t = fbm(u, v, 3, 5, 62), vein = Math.abs(Math.sin((u * 2 + v * 3 + 3.2 * t) * Math.PI * 2));
     const line = 1 - smooth(0.0, 0.08, vein), soft = 1 - smooth(0.0, 0.35, vein);
-    const col = lerp3(lerp3([238, 234, 226], [226, 222, 214], c.id), [128, 130, 140], 0.65 * line + 0.12 * soft);
+    const col = lerp3(lerp3([226, 222, 213], [214, 210, 201], c.id), [150, 150, 158], 0.38 * line + 0.1 * soft);
     const joint = smooth(0.3, 1, c.edge);
     set(o, 0.6 + 0.4 * joint - 0.05 * line, col, 0.75 + 0.25 * joint, 0.28 + 0.2 * fbm(u, v, 20, 3, 63));
   },

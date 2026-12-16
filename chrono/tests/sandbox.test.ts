@@ -129,6 +129,10 @@ describe('the time machine’s scenes', async () => {
       expect(checkScene(scene, 'release')).toEqual([]);
       const route = GROUND_ROUTES['war-1812']!.find(r => r.id === id)!;
       expect(route).toMatchObject({ engine: 'room', year: scene.year, place: scene.place });
+      /* the diamond on the globe stands where the scene does, and the scene is of the approved schema */
+      expect(route.at![0]).toBeCloseTo(scene.lat, 3);
+      expect(route.at![1]).toBeCloseTo(scene.lng, 3);
+      expect(scene.schemaVersion).toBe('2.5');
       for (const item of scene.items) expect(Object.keys(SHAPES)).toContain(item.shape);
       for (const n of [0, 1]) for (const item of scene.items) expect(SHAPES[item.shape]!(n).getAttribute('position').count).toBeGreaterThan(0);
       /* the doors lead to each other's spaces and stand within reach of where one walks */

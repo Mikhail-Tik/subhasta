@@ -252,7 +252,7 @@ export const mendeleev1869: RoomScene = {
     { id: 'steps', space: 'hall', gain: 0.4, note: ours('Шаги прислуги по паркету передней.', 'Прислуга в квартире профессора — допущение; звук синтезирован.') },
   ],
   people: [
-    { id: 'student', space: 'study', dress: 'frockcoat-19c', pose: 'read', at: [-1.4, 2.0], turn: 160, palette: [0x2b2b27, 0xe2dccd, 0x1a1a18], height: 1.74,
+    { id: 'student', space: 'study', dress: 'frockcoat-19c', pose: 'read', at: [-1.4, 2.0], turn: 160, palette: [0x2b2b27, 0x1a1a18, 0xe2dccd], height: 1.74,
       note: ours('Студент в сюртуке читает у окна.',
         'Покрой и цвет — по двубортному шерстяному костюму ок. 1863 года (The Metropolitan Museum of Art, 1983.7.1a–c); фотографии петербургских студентов 1860-х годов нами не сверены.',
         at('metsuit1863', '1983.7.1a–c')) },

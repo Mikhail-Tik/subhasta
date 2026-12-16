@@ -168,8 +168,9 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
     /** F: up into a flight, or down to the walker's eye where one is */
     toggleFly(): boolean {
       if (orbit || pendingOrbit || frozen) return flying;
-      if (!flying || landing) { flying = true; landing = false; wantAlt = flightHeight(bounds); path = null; goal = null; }
-      else { landing = true; wantAlt = EYE; }
+      /* taking off the eye tilts down to the scene below; coming down it looks ahead again */
+      if (!flying || landing) { flying = true; landing = false; wantAlt = flightHeight(bounds); path = null; goal = null; wantPitch = bounds.ceiling > 20 ? -0.5 : -0.25; }
+      else { landing = true; wantAlt = EYE; wantPitch = 0; }
       return !landing;
     },
     /** walk to a point on the floor (a click): the eye goes there on the walking spring; a key takes over */

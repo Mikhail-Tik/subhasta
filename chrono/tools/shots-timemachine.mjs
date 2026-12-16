@@ -30,7 +30,8 @@ const server = await new Promise((resolve) => {
 });
 const url = `http://127.0.0.1:${server.address().port}/chrono/index.html`;
 const { chromium } = createRequire(import.meta.url)('playwright');
-const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] });
+const exe = ['/opt/pw-browsers/chromium'].find((p) => existsSync(p));
+const browser = await chromium.launch({ ...(process.env.PW_DEFAULT ? {} : exe ? { executablePath: exe } : {}), args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] });
 const all = [...readFileSync(join(here, '..', 'src', 'data', 'eras', 'index.ts'), 'utf8').matchAll(/id: '([a-z0-9-]+)'[^\n]*engine: 'room'/g)].map((m) => m[1]);
 const ids = process.argv.slice(3).length ? process.argv.slice(3) : all;
 const errors = [];
@@ -68,7 +69,7 @@ for (const id of ids) {
   const pick = process.env[`HAND_${id.replace(/-/g, '_').toUpperCase()}`] ?? item;
   await page.evaluate((it) => document.querySelector(`.rm-mark[data-item="${it}"]`)?.click(), pick);
   await page.waitForTimeout(400); await frames(40);
-  await page.evaluate(() => [...document.querySelectorAll('.rm-steps button')][1]?.click());
+  await page.evaluate(() => [...document.querySelectorAll('.rm-steps button')].find((b) => b.textContent.startsWith('Взять'))?.click());
   await frames(30);
   const box = await page.locator('.rm-host canvas').boundingBox();
   await page.mouse.move(box.x + box.width * 0.4, box.y + box.height * 0.5);
@@ -81,12 +82,13 @@ for (const id of ids) {
   await page.keyboard.press('Escape'); await frames(30);
   /* outdoors: a flight over the scene */
   const yard = await page.evaluate(() => [...document.querySelectorAll('.rm-doors button')].find((b, i) => i > 0)?.dataset.space ?? '');
-  if (yard) { await page.evaluate((y) => document.querySelector(`.rm-doors button[data-space="${y}"]`)?.click(), yard); await frames(60); }
+  const stay = process.env[`STAY_${id.replace(/-/g, '_').toUpperCase()}`];
+  if (yard && !stay) { await page.evaluate((y) => document.querySelector(`.rm-doors button[data-space="${y}"]`)?.click(), yard); await frames(60); await page.waitForTimeout(1500); await frames(30); }
   await page.focus('.rm-host canvas');
   await page.keyboard.press('KeyF');
-  await frames(90);
-  await page.keyboard.down('KeyS'); await frames(25); await page.keyboard.up('KeyS');
-  await frames(40);
+  await frames(70);
+  await page.keyboard.down('KeyS'); await frames(30); await page.keyboard.up('KeyS');
+  await frames(60);
   const flight = await page.evaluate(() => ({ flying: document.querySelector('.rm-host canvas')?.dataset.flying, alt: document.querySelector('.rm-alt')?.textContent }));
   console.log(id, 'flight', JSON.stringify(flight));
   await shot(`${id}-3-flight`);

@@ -18,6 +18,37 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **Time machine, step 2 (16 Dec 2026): schema 2.5 approved; people, PBR surfaces, free flight, the hand; six new 1:1 scenes.**
+  The owner approved schema 2.5 (CLAUDE.md, «Решения автора проекта (16 декабря 2026 г.)»): `field3d/room/` + `types/sandbox.ts`
+  (`ROOM_SCHEMA_VERSION = '2.5'`, `checkScene` warns in draft and stops a release without it). The 1812 cartridge is untouched.
+  - **People** (`room/people.ts`): `people: Figure[]` (≤16 a scene, one draw): 17 dresses of the eras (`Dress`), 7 poses; breath,
+    weight from foot to foot, head turn, steps on a path, hands at work — all in the vertex shader as a function of time. No faces
+    of named persons; every figure is «реконструкция» with the iconography it follows.
+  - **Surfaces** (`room/textures.ts`, `surfaces.ts`, `texworker.ts`): 26 procedural PBR materials (plaster, brick, tuff, mud brick,
+    marble, travertine, damask wallpaper, parquet, oak, fresco frieze, copper, bronze, gilt, paper with a hand…), albedo + roughness
+    + normal, 1024 on the high tier (512 / 256 below), painted in 1–3 inline workers after the first frame and cached; box UVs in
+    metres. Sky dome by the hour, RoomEnvironment reflections, ACES tone mapping, shafts of sun with dust from the panes,
+    skyline of real summits (`skyline`, angle with curvature and refraction: Masis 202.7° / 52.8 km from Erebuni ≈ 4°),
+    window views by `view`. Snow is not drawn under a roof.
+  - **Player 15**: F — flight (takeoff on a spring to ~45–60 m outdoors, under the ceiling indoors; W/S/A/D, Space/C, wheel, Shift),
+    click on the floor — walk there; every portable thing: Наблюдать → Взять в руки (H; turned on a quaternion with inertia, wheel
+    brings it closer, the room veiled behind) → Применить; things heavier than the hand (`HAND_MAX`) cannot be taken. Touch sounds
+    by feel (`FEEL`), spatial fire and bellows. 29 new prop shapes.
+  - **Scenes** (each a route with `at`, a gold pin on the globe, a line in «В это же время · Машина времени»): Эребуни ок. 782 до
+    н. э. (court + temple of Haldi; Ararat on the horizon); Римский форум, 90 г. (Sacra Via to the Arch of Titus, Colosseum);
+    Главная аптека, Москва, 26 апреля (7 мая) 1755; Читальный зал Британского музея, 1867; кабинет Менделеева, 17 февраля
+    (1 марта) 1869; Смольный, ночь 26—27 октября 1917. Research notes: `data/research/v66/*.md`.
+  - **Corrections to the brief** (kept in the scenes' gaps): the «solitaire» of Mendeleev's cards is Kedrov's 1958 reconstruction
+    («упоминается») and the dream a legend (an egg); the gymnasium opened the same day in 1755; Ivanovskaya square in 1755 has no
+    source (gap); the Main Apothecary building is a reconstruction; Yerevan's 2750th anniversary was 1968, not 2018; the first
+    Argishti inscription was found in 1879, a «1950 discovery» is not confirmed; the columned hall of Erebuni is Achaemenid and is
+    not shown; the inscription's text is not quoted (corpora unreachable); no Suetonius / Dio / Martial quotes; Arch of Titus
+    dimensions and the Reading Room dome are reconstructions; Marx's Tribune years 1851–1862; Soho not built; Petrograd: no
+    «Известия», the decree on peace not quoted, Gorki only in gaps. Most citations are S (DOI abstracts, museum records).
+  - **Network**: open — Crossref, OpenAlex, Met Open Access (`/v1.1/search`), ФЭБ, ex.spbu.ru; closed or refusing — British
+    Museum, LoC (Cloudflare), Президентская библиотека, Эрмитаж, НЭБ, РНБ. One try each, 5 s, then the honest gap.
+  - Checks: chrono `npm run check` green — 38 files, 281 tests; draw calls of the scenes 21–42 (≤ 115), heaviest frame 91;
+    preview 199 files of 200; first screen 1434 KB; 0 requests outside, 0 page errors. Terminal `node test.js` — errors: none. Shots `chrono/tools/shots-timemachine.mjs <dir> [ids]` (arrival, in hand, flight) for every scene.
 - **Time machine, step 1 (16 Dec 2026): 1:1 scenes as sandboxes; Lomonosov's chemical laboratory, January third 1752.**
   Engine `chrono/src/field3d/room/` (a third ground engine beside the field and the Paris pilot; knows no scene by name), pure
   sandbox logic `chrono/src/core/sandbox.ts`, types `chrono/src/types/sandbox.ts` (**schema 2.5, a proposal**: a module beside the

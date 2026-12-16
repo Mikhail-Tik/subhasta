@@ -25,6 +25,8 @@ const ours = (text: string, basis: string, ...provenance: Provenance[]): Sourced
 const A = (35 * Math.PI) / 180, C = Math.cos(A), S = Math.sin(A);
 const r1 = (n: number) => Math.round(n * 100) / 100;
 const P = (s: number, t: number): [number, number] => [r1(s * C - t * S), r1(s * S + t * C)];
+/** a point of the plan at height y: [x, y, z] */
+const xyz = (s: number, y: number, t: number): [number, number, number] => { const [x, z] = P(s, t); return [x, y, z]; };
 type M = FabricPart['material'];
 /** a box aligned with the road: ls along it, lt across */
 const sbox = (s: number, y: number, t: number, ls: number, h: number, lt: number, material: M): FabricPart => {
@@ -83,7 +85,7 @@ const fabric: FabricPart[] = [
   /* the round Temple of Vesta */
   cyl(2, 0, 30, 15, 3, 'travertine'),
   ...range(0, 330, 30).map((deg) => { const a = (deg * Math.PI) / 180; return cyl(2 + 6.2 * Math.cos(a), 3, 30 + 6.2 * Math.sin(a), 0.6, 7, 'marble'); }),
-  cyl(2, 10, 30, 14, 0.8, 'marble'), { kind: 'cone', at: [...P(2, 30)].reduce<[number, number, number]>((_, __, i, p) => [p[0]!, 10.8, p[1]!], [0, 0, 0]), size: [15, 4, 15], material: 'bronze' },
+  cyl(2, 10, 30, 14, 0.8, 'marble'), { kind: 'cone', at: xyz(2, 10.8, 30), size: [15, 4, 15], material: 'bronze' },
   /* the shops and porticoes along the Via Sacra up to the Velia */
   sbox(95, 0, -19, 170, 7, 10, 'brick'), sbox(95, 7, -19, 172, 0.4, 11, 'roof'),
   sbox(110, 0, 19, 140, 7, 10, 'brick'), sbox(110, 7, 19, 142, 0.4, 11, 'roof'),
@@ -120,8 +122,7 @@ export const romeForum: RoomScene = {
     { id: 'forum', name: 'Форум и Священная дорога', kind: 'street', bounds: [-165, 177, -128, 136], ceiling: 120,
       blocks: [block(ROSTRA, 0, 12, 24), block(2, 30, 15, 15), block(ARCH, -4.71, 4.75, 4.07), block(ARCH, 4.71, 4.75, 4.07),
         block(-34, 57, 30, 40), block(-152, -35, 3.2, 0.8), block(ARCH - 6, 7.5, 1, 1)],
-      eye: [...P(-140, 6), 0].map((v, i) => (i === 1 ? 1.7 : i === 0 ? P(-140, 6)[0] : P(-140, 6)[1])) as [number, number, number],
-      aim: [P(200, 0)[0], 8, P(200, 0)[1]], fov: 55,
+      eye: xyz(-140, 1.7, 6), aim: xyz(200, 8, 0), fov: 55,
       doors: [] },
   ],
   fabric: {
@@ -141,7 +142,7 @@ export const romeForum: RoomScene = {
   },
   items: [
     {
-      id: 'coin-titus', name: 'Сестерций Тита', shape: 'coin', space: 'forum', at: [...P(-96, 31.8), 0].map((v, i, a) => (i === 1 ? 0.45 : i === 0 ? a[0]! : P(-96, 31.8)[1])) as [number, number, number],
+      id: 'coin-titus', name: 'Сестерций Тита', shape: 'coin', space: 'forum', at: xyz(-96, 0.45, 31.8),
       lenses: ['history', 'society'], feel: 'metal',
       caption: yes('Сестерций Тита, 80—81 годы: бронза, 3,4 см. На обороте — колесница и буквы S P Q R: «Сенат и народ римский».',
         at('met-titus', 'запись предмета 08.170.117 и фотография оборота')),
@@ -150,7 +151,7 @@ export const romeForum: RoomScene = {
       action: { verb: 'Перевернуть монету', done: 'Монета перевёрнута', states: 2 },
     },
     {
-      id: 'aureus', name: 'Ауреус Веспасиана', shape: 'coin', space: 'forum', at: [P(-80, -37.6)[0], 0.45, P(-80, -37.6)[1]], lenses: ['history'], feel: 'metal',
+      id: 'aureus', name: 'Ауреус Веспасиана', shape: 'coin', space: 'forum', at: xyz(-80, 0.45, -37.6), lenses: ['history'], feel: 'metal',
       caption: yes('Золотой ауреус Веспасиана, 77—78 годы, 2 см. Веспасиан правил в 69—79 годах; его сыновья — Тит и Домициан.',
         at('met-aureus', 'запись предмета 99.35.163'), at('schmidt2010', 'аннотация', 'S')),
       detail: yes('Амфитеатр Флавиев Веспасиан финансировал в 71—72 годах из богатств, взятых при завоевании Иерусалима; Домициан достроил квартал вокруг него.',
@@ -158,35 +159,35 @@ export const romeForum: RoomScene = {
       action: { verb: 'Перевернуть монету', done: 'Монета перевёрнута', states: 2 },
     },
     {
-      id: 'bust', name: 'Мраморный портрет', shape: 'bust', space: 'forum', at: [P(-120, -34.5)[0], 0, P(-120, -34.5)[1]], turn: 145, lenses: ['art'], feel: 'stone',
+      id: 'bust', name: 'Мраморный портрет', shape: 'bust', space: 'forum', at: xyz(-120, 0, -34.5), turn: 145, lenses: ['art'], feel: 'stone',
       caption: yes('Мраморный портрет мужчины, 81—96 годы — время Домициана; 41,9 см. Метрополитен-музей, 09.221.5.',
         at('met-bust', 'запись предмета 09.221.5')),
       detail: ours('Портрет поставлен у базилики Эмилия нами: где он стоял в древности, запись музея не говорит.', 'Запись Метрополитен-музея 09.221.5 (датировка 81—96 гг.); место — допущение.'),
     },
     {
-      id: 'lamp', name: 'Масляная лампа', shape: 'lamp', space: 'forum', at: [P(-104, 31.8)[0], 0.45, P(-104, 31.8)[1]], lenses: ['society', 'science'], feel: 'glass',
+      id: 'lamp', name: 'Масляная лампа', shape: 'lamp', space: 'forum', at: xyz(-104, 0.45, 31.8), lenses: ['society', 'science'], feel: 'glass',
       caption: yes('Стеклянная масляная лампа второй половины I века, 11,1 см. Метрополитен-музей, 74.51.286.',
         at('met-lamp', 'запись предмета 74.51.286')),
       detail: ours('Лампа на ступенях базилики — наша деталь: так торговцы могли светить себе в тёмной галерее.', 'Запись Метрополитен-музея 74.51.286; место и назначение — допущение.'),
       action: { verb: 'Зажечь лампу', done: 'Лампа горит', states: 2 },
     },
     {
-      id: 'inkwell', name: 'Чернильница и стиль', shape: 'inkwell', space: 'forum', at: [P(-153, -35)[0], 0.45, P(-153, -35)[1]], lenses: ['society'], feel: 'clay',
+      id: 'inkwell', name: 'Чернильница и стиль', shape: 'inkwell', space: 'forum', at: xyz(-153, 0.45, -35), lenses: ['society'], feel: 'clay',
       caption: yes('Глиняная чернильница и бронзовый стиль I—II веков. Рядом курия — дом, где заседает сенат.',
         at('met-inkwell', 'запись предмета 26.60.34'), at('thomas2001', 'аннотация диссертации', 'S')),
     },
     {
-      id: 'scroll', name: 'Свиток эпиграмм', shape: 'scroll', space: 'forum', at: [P(-151, -35)[0], 0.45, P(-151, -35)[1]], lenses: ['art', 'history'], feel: 'paper',
+      id: 'scroll', name: 'Свиток эпиграмм', shape: 'scroll', space: 'forum', at: xyz(-151, 0.45, -35), lenses: ['art', 'history'], feel: 'paper',
       caption: yes('Марциал приехал в Рим около 64 года. К открытию Колизея в 80-м он написал «Книгу зрелищ», потом — двенадцать книг эпиграмм.',
         at('roman2016', 'статья «Martial, Latin poet», аннотация', 'S')),
       detail: ours('Свиток — наш образ книги: в каком виде Марциал выпускал свои книги, прочитанные нами источники не говорят.', 'Статья словаря о Марциале (Oxford Classical Dictionary).'),
       action: { verb: 'Развернуть свиток', done: 'Свиток развёрнут', states: 2 },
     },
     {
-      id: 'marble', name: 'Пентелийский мрамор', shape: 'slab', space: 'forum', at: [P(ARCH - 6, 7.5)[0], 0.6, P(ARCH - 6, 7.5)[1]], lenses: ['science', 'history'], feel: 'stone',
+      id: 'marble', name: 'Пентелийский мрамор', shape: 'slab', space: 'forum', at: xyz(ARCH - 6, 0.6, 7.5), lenses: ['science', 'history'], feel: 'stone',
       caption: yes('Арка Тита почти целиком из белого мрамора горы Пентеликон под Афинами — так показали изотопные анализы проб.',
         at('gorgoni1993', 'аннотация', 'S'), at('romano2012', 'аннотация', 'S')),
-      detail: yes('Пентелийский мрамор Домициан брал и для восстановленного Капитолия, портика Октавии, своей арки: мрамор города Афины, его покровительницы Минервы.',
+      detail: yes('Пентелийский мрамор Домициан брал и для восстановленного Капитолия, портика Октавии, своей арки: так он связывал Рим с Афинами, городом своей покровительницы Афины-Минервы.',
         at('romano2012', 'аннотация', 'S')),
     },
   ],
@@ -203,7 +204,7 @@ export const romeForum: RoomScene = {
         reveal: yes('Марциал видел, как строили амфитеатр, и ставил его выше пирамид, чудес Вавилона и храма Артемиды Эфесской.',
           at('stekelenburg1990', 'аннотация', 'S')) },
     ],
-    finale: yes('В 66 году здесь, у ростр Августа, армянский царь Тиридат I склонился перед Нероном и получил корону на глазах у римского народа.',
+    finale: yes('В 66 году здесь, у ростр Августа, парфянский царевич Тиридат I склонился перед Нероном и получил корону Армении на глазах у римского народа.',
       at('clark2021', 'аннотация, с. 269—296', 'S'), at('nabel2020', 'аннотация', 'S')),
   },
   eggs: [

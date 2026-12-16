@@ -36,6 +36,8 @@ export function partsOfDate(iso: string): { year: number; month: number; day: nu
 export const yearLabel = (year: number): string => (year < 0 ? `${-year} до н. э.` : String(year));
 
 const D2R = Math.PI / 180;
+/** a thing larger than this (its half-diagonal, metres) is looked at where it stands, not taken into the hand: a hearth, a pithos */
+export const HAND_MAX = 0.9;
 
 /** The sun in the scene's own axes (x east, y up, z south) at a local solar hour; its height in degrees. */
 export function sunLocal(dateIso: string, hour: number, lat: number): { dir: THREE.Vector3; altitude: number } {
@@ -139,11 +141,14 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     m.customProgramCacheKey = () => 'room-prop';
     return m;
   };
-  const fireLit = { value: 0 };
+  /* each thing's own glow: the fire's for the things by the hearth, its own for a lamp, a candle, an altar lit, gilt wedges shown */
+  const glowOf = new Map<string, { value: number }>();
   const things = new Map<string, { mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>; state: number; centre: THREE.Vector3; size: number }>();
   for (const item of data.items) {
     const geometry = (SHAPES[item.shape] ?? SHAPES.desk!)(0);
-    const mesh = new THREE.Mesh(geometry, propMaterial(fireLit));
+    const lit = { value: 0 };
+    glowOf.set(item.id, lit);
+    const mesh = new THREE.Mesh(geometry, propMaterial(lit));
     mesh.position.set(...item.at);
     mesh.rotation.y = (item.turn ?? 0) * D2R;
     mesh.castShadow = mesh.receiveShadow = true;
@@ -163,12 +168,18 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
       pos.set([(a - Math.floor(a)) * 120 - 60, 0, (b - Math.floor(b)) * 120 - 60], i * 3);
       seedArr[i] = (Math.sin(i * 3.17) * 999) % 1;
     }
+    const rooms = Array.from({ length: 8 }, () => new THREE.Vector4(1e5, -1e5, 1e5, -1e5)), ceilings = new Array<number>(8).fill(0);
+    data.spaces.filter((sp) => sp.kind === 'interior').slice(0, 8).forEach((sp, i) => {
+      rooms[i]!.set(sp.bounds[0], sp.bounds[1], sp.bounds[2], sp.bounds[3]);
+      ceilings[i] = sp.ceiling;
+    });
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     g.setAttribute('seed', new THREE.Float32BufferAttribute(seedArr, 1));
     const material = new THREE.ShaderMaterial({
-      uniforms: { uT: { value: 0 } }, transparent: true, depthWrite: false,
-      vertexShader: 'attribute float seed;uniform float uT;void main(){vec3 p=position;float f=fract(seed*7.13-uT*(.045+.02*seed));p.y=f*24.;p.x+=sin(uT*.6+seed*40.)*.8;p.z+=cos(uT*.5+seed*31.)*.8;vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=clamp(42./-mv.z,1.,4.);gl_Position=projectionMatrix*mv;}',
+      uniforms: { uT: { value: 0 }, uRooms: { value: rooms }, uCeil: { value: ceilings } }, transparent: true, depthWrite: false,
+      /* no snow under a roof: a flake inside an interior's rectangle and below its ceiling is not drawn */
+      vertexShader: 'attribute float seed;uniform float uT;uniform vec4 uRooms[8];uniform float uCeil[8];void main(){vec3 p=position;float f=fract(seed*7.13-uT*(.045+.02*seed));p.y=f*24.;p.x+=sin(uT*.6+seed*40.)*.8;p.z+=cos(uT*.5+seed*31.)*.8;float roofed=0.;for(int i=0;i<8;i++){vec4 r=uRooms[i];if(p.x>r.x-.4&&p.x<r.y+.4&&p.z>r.z-.4&&p.z<r.w+.4&&p.y<uCeil[i]+.6)roofed=1.;}vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=roofed>.5?0.:clamp(42./-mv.z,1.,4.);gl_Position=roofed>.5?vec4(2.,2.,2.,1.):projectionMatrix*mv;}',
       fragmentShader: 'void main(){vec2 c=gl_PointCoord-.5;if(dot(c,c)>.25)discard;gl_FragColor=vec4(.95,.97,1.,.8);}',
     });
     snow = new THREE.Points(g, material);
@@ -274,7 +285,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
   /** «Взять в руки»: the thing comes up before the eye in its own light; the eye holds still and the drags turn the thing */
   function toHand() {
     const t = things.get(holding);
-    if (!t || inHand) return;
+    if (!t || inHand || t.size > HAND_MAX) return;
     inHand = true;
     handHome.copy(t.mesh.position); handHomeQ.copy(t.mesh.quaternion);
     handQ.copy(camera.quaternion).invert().multiply(t.mesh.quaternion);
@@ -311,6 +322,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     applyThings();
     ui.show(state, holding, inHand);
   }
+  const heavy = new Set([...things].filter(([, t]) => t.size > HAND_MAX).map(([id]) => id));
   const ui = roomUi(host, data, signal, {
     lens: (l) => commit({ ...state, lens: l }),
     horizon: (h) => commit({ ...state, horizon: h }),
@@ -333,7 +345,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
       if (sound) void (on ? sound.play() : sound.pause());
     },
     quality(q) { remember(q as Quality); resolution = new Resolution(q as Quality, software, touch); setShadow(); resize(); fabric.paint(surfaceSize(resolution.tier)); },
-  }, stops);
+  }, stops, heavy);
   ui.setQuality(preference());
   function setShadow() {
     const size = tiers[resolution.tier].shadow;
@@ -434,7 +446,11 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     }
     const lit = fireLevel(), f = lit * flicker(seconds);
     fire.intensity = 14 * f;
-    fireLit.value = Math.max(f, litLamp() ? flicker(seconds + 3) : 0);
+    data.items.forEach((item, i) => {
+      const own = (state.acts[item.id] ?? 0) > 0;
+      const flame = item.shape === 'candle' || item.shape === 'lamp' || item.shape === 'altar' || item.shape === 'samovar';
+      glowOf.get(item.id)!.value = own ? (flame ? flicker(seconds * 1.2 + i * 1.7) : 1) : f;
+    });
     lamp.intensity = litLamp() ? 3.2 * flicker(seconds * 1.3 + 7) : 0;
     shafts.tick(seconds);
     sky.follow(camera);
@@ -446,7 +462,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
       const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(handSpin.x * dt, handSpin.y * dt, 0));
       handQ.premultiply(q);
       handSpin.multiplyScalar(Math.exp(-dt * 3.2));
-      const fit = THREE.MathUtils.clamp(0.16 / Math.max(0.03, t.size), 0.35, 3);
+      const fit = THREE.MathUtils.clamp(0.16 / Math.max(0.03, t.size), 0.08, 3);
       const before = new THREE.Vector3(0, -0.03, -handDist).applyQuaternion(camera.quaternion).add(camera.position);
       /* the mesh's origin is its foot: hold it by its centre */
       const centreOff = new THREE.Vector3().subVectors(t.centre, handHome).applyQuaternion(handHomeQ.clone().invert());
@@ -461,8 +477,8 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
       handRim.position.copy(camera.position).add(new THREE.Vector3(1.4, 0.4, -2.4).applyQuaternion(camera.quaternion));
       handRim.target.position.copy(before);
       veil.visible = handK > 0.01;
-      (veil.material as THREE.MeshBasicMaterial).opacity = 0.62 * handK;
-      veil.position.copy(camera.position).add(new THREE.Vector3(0, 0, -1.3).applyQuaternion(camera.quaternion));
+      (veil.material as THREE.MeshBasicMaterial).opacity = 0.8 * handK;
+      veil.position.copy(camera.position).add(new THREE.Vector3(0, 0, -0.3).applyQuaternion(camera.quaternion));
       veil.quaternion.copy(camera.quaternion);
       if (!inHand && handK < 0.003) {
         t.mesh.position.copy(handHome); t.mesh.quaternion.copy(handHomeQ); t.mesh.scale.setScalar(1);
