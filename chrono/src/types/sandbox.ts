@@ -240,7 +240,8 @@ export interface Grove {
 
 /** 2.6: what lies about a street, a quay, a yard: drawn as one instanced draw per kind. Not things one takes into the hand. */
 export type Clutter = 'cart' | 'barrel' | 'amphora' | 'stele' | 'lantern' | 'torch' | 'crate' | 'sack' | 'haystack' | 'woodpile'
-  | 'boat' | 'longship' | 'cog' | 'cross' | 'bench' | 'well' | 'bollard' | 'fence' | 'tent' | 'bell';
+  | 'boat' | 'longship' | 'cog' | 'cross' | 'bench' | 'well' | 'bollard' | 'fence' | 'tent' | 'bell'
+  | 'ship' | 'anchor' | 'cannon' | 'jetty' | 'cartwheel' | 'stall';
 export interface Scatter {
   kind: Clutter;
   /** [x, z] or [x, z, turn°] or [x, z, turn°, y] (a thing on a terrace or afloat) */
