@@ -55,6 +55,11 @@ export const TRUSTED_HOSTS: readonly string[] = [
   'notredamedeparis.fr',        // Cathédrale Notre-Dame de Paris
   'www2.assemblee-nationale.fr', // Assemblée nationale, notices parlementaires
   'gallica.bnf.fr',             // Национальная библиотека Франции: факсимиле
+  'digitale-sammlungen.de',     // Баварская государственная библиотека (BSB, MDZ): факсимиле изданий и газет
+  'geschichtewiki.wien.gv.at',  // Wien Geschichte Wiki: справочник магистрата Вены и Венского городского архива (по Ф. Чайке)
+  'khm.at',                     // Музей истории искусств, Вена: записи собрания
+  'belvedere.at',               // Австрийская галерея Бельведер: музей во дворце
+  'europeana.eu',               // Europeana: записи европейских музеев и библиотек (сверять по самому держателю)
   'archive.org',                // факсимиле изданий
   'hathitrust.org',             // факсимиле изданий
   'books.google.com', 'books.google.ru',   // факсимиле изданий
