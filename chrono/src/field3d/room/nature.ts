@@ -552,7 +552,7 @@ export function treeGeometry(tree: Tree, season: Season, month = 6): THREE.Buffe
         const b: V3 = [Math.cos(a) * d, 0, Math.sin(a) * d];
         const t: V3 = [b[0] + Math.cos(a) * lean, h, b[2] + Math.sin(a) * lean];
         k.blade(b, t, 0.025, green, fall);
-        if (i % 4 === 0) k.clump([t[0], t[1] + 0.12, t[2]], 0.07, 0x6a5136, 0x6a5136, { detail: 0, sy: 3, jitter: 0 });
+        if (i % 6 === 0) k.clump([t[0], t[1] + 0.1, t[2]], 0.045, 0x7a6248, 0x7a6248, { detail: 0, sy: 3.2, jitter: 0 });
       }
       break;
     }

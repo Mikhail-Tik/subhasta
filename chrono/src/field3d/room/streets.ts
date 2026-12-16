@@ -577,12 +577,11 @@ export function buildRoads(roads: Road[]): BuiltRoads | null {
   const slots: Material[] = [];
   const slot = (m: Material) => { let i = slots.indexOf(m); if (i < 0) { i = slots.length; slots.push(m); } return i; };
   const parts: THREE.BufferGeometry[] = [];
-  const tag = (g: THREE.BufferGeometry, s: number, shade: number | number[]) => {
+  /* a piece's slot, and its shade unless it carries its own (a ribbon's ruts and patches) */
+  const tag = (g: THREE.BufferGeometry, s: number, shade?: number) => {
     const n = g.getAttribute('position').count;
     g.setAttribute('surf', new THREE.Float32BufferAttribute(new Float32Array(n).fill(s), 1));
-    const c = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) c.fill(Array.isArray(shade) ? shade[i]! : shade, i * 3, i * 3 + 3);
-    g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3));
+    if (shade !== undefined) g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(n * 3).fill(shade), 3));
     parts.push(g);
   };
   for (const road of usable) {
@@ -590,7 +589,7 @@ export function buildRoads(roads: Road[]): BuiltRoads | null {
     if (road.surface === 'timber') {
       /* a timber roadway: an earth bed, two sleepers along it, and the planks laid across, each a little uneven */
       const bed = roadRibbon({ ...road, surface: 'dirt', ruts: false });
-      tag(ribbonGeometry(bed), slot('earth'), bed.shade.map((s) => s * 0.45));
+      tag(ribbonGeometry(bed, 0.45), slot('earth'));
       const board = slot('board'), pts = walk(road.line, 0.27);
       for (const side of [-1, 1]) {
         for (let i = 0; i < frames.length - 1; i++) {
@@ -608,7 +607,7 @@ export function buildRoads(roads: Road[]): BuiltRoads | null {
       });
     } else {
       const ribbon = roadRibbon(road);
-      tag(ribbonGeometry(ribbon), slot(kind), ribbon.shade);
+      tag(ribbonGeometry(ribbon), slot(kind));
     }
     if (road.kerbs) {
       const stone = slot('stone');
@@ -689,11 +688,12 @@ export function buildRoads(roads: Road[]): BuiltRoads | null {
   };
 }
 
-/** a ribbon's arrays as a non-indexed geometry with its metre UVs in `ruv` */
-function ribbonGeometry(r: { position: number[]; uv: number[]; index: number[] }): THREE.BufferGeometry {
+/** a ribbon's arrays as a non-indexed geometry (its shade, times `k`, in the vertex colour) */
+function ribbonGeometry(r: { position: number[]; uv: number[]; shade: number[]; index: number[] }, k = 1): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(r.position, 3));
   g.setAttribute('uv', new THREE.Float32BufferAttribute(r.uv, 2));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(r.shade.flatMap((s) => [s * k, s * k, s * k]), 3));
   g.setIndex(r.index);
   const flat = g.toNonIndexed();
   g.dispose();

@@ -92,7 +92,7 @@ export const SHAPES_NOVGOROD: Record<string, Shape> = {
       for (const y of [0.074, 0.08, 0.086]) p.arc(0.0034, 0.0004, BONE_DARK, [0.005, y, 0], [Math.PI / 2, 0, 0], Math.PI * 2, 3, 14);
       p.arc(0.012, 0.0012, 0x5a3b22, [0.0085, 0.134, 0], undefined, Math.PI * 1.4, 4, 16);
     };
-    if (!s) return k.group(rod, [-0.065, 0.0042, 0], [0, 0, -Math.PI / 2]).done();
+    if (!s) return k.group(rod, [-0.07, 0.0046, 0], [Math.PI / 2, Math.PI / 2, 0]).done();
     k.box(0.06, 0.006, 0.04, 0x8a6a48, [0, 0.003, 0]);
     return k.group(rod, [0, 0.006, 0], [0.12, 0, 0]).done();
   },

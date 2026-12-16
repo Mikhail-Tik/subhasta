@@ -25,6 +25,7 @@ import { roomUi, type Stop } from './ui';
 import { buildPeople } from './people';
 import { buildShafts, buildSky, buildSkyline, panesOf } from './atmosphere';
 import { surfaceSize } from './surfaces';
+import { buildOutdoors } from './nature';
 import { FEEL } from './props';
 
 /** The month and day of a scene's ISO date, the year allowed to be negative and expanded ('-000781-09-15': 782 BC). */
@@ -116,6 +117,9 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
   scene.add(hemi, sun, sun.target, fire, lamp, handLight, handLight.target, handRim, handRim.target);
   const fabric = buildFabric(data.fabric, true, data.view ?? 'city');
   scene.add(fabric.group);
+  /* 2.6: water, trees, the streets' things, roads, smoke — one draw a class, seen from the yard and through the windows */
+  const outdoors = buildOutdoors(data);
+  if (outdoors) scene.add(outdoors.group);
   const shafts = buildShafts();
   scene.add(shafts.mesh, shafts.dust);
   const panes = panesOf(data.fabric.parts);
@@ -272,6 +276,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     sun.color.set(0xfff1dc).lerp(new THREE.Color(0xffad62), 0.75 * golden);
     sky.set(top, horizon, winter ? new THREE.Color(0xc9d0d6).multiplyScalar(0.3 + 0.7 * day) : new THREE.Color(0x5c5348).multiplyScalar(0.3 + 0.7 * day), dir);
     fabric.setView(top, horizon, inside);
+    outdoors?.light({ top, horizon, sun: dir, sunK: altitude > -1 ? l.sun / 2.2 : 0, day });
     fog.color.copy(horizon);
     /* the haze of distance: the far side of a wide river or the hills beyond it fade into the horizon's colour */
     fog.near = inside ? 60 : 40 + 0.1 * extent; fog.far = inside ? 600 : Math.max(300 + 300 * l.window, 2.6 * extent);
@@ -385,7 +390,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
       audible = on;
       if (sound) void (on ? sound.play() : sound.pause());
     },
-    quality(q) { remember(q as Quality); resolution = new Resolution(q as Quality, software, touch); setShadow(); resize(); fabric.paint(surfaceSize(resolution.tier)); },
+    quality(q) { remember(q as Quality); resolution = new Resolution(q as Quality, software, touch); setShadow(); resize(); fabric.paint(surfaceSize(resolution.tier)); outdoors?.paint(surfaceSize(resolution.tier)); },
   }, stops, heavy);
   ui.setQuality(preference());
   function setShadow() {
@@ -408,7 +413,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
   window.addEventListener('resize', resize, { signal });
   resize();
   /* the painted surfaces come after the first frame, one by one, at the tier's size */
-  const paintTimer = setTimeout(() => fabric.paint(surfaceSize(resolution.tier)), 60);
+  const paintTimer = setTimeout(() => { fabric.paint(surfaceSize(resolution.tier)); outdoors?.paint(surfaceSize(resolution.tier)); }, 60);
   const first = spaceOf(state.space);
   eye.start(boundsOf(first.id), v3(first.eye), v3(first.aim), first.fov);
   light();
@@ -537,7 +542,8 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     if (snow) (snow.material as THREE.ShaderMaterial).uniforms.uT!.value = seconds;
     if (resolution.sample(dt * 1000)) resize();
     if (sound && audible) sound.update({ space: state.space, walking, fire: lit, seconds });
-    if (!moving && !walking && !dirty && !lit && !snow && !people && !litLamp() && !shafts.mesh.visible) { gate.submit(0); return; }
+    const outdoorsLive = outdoors?.update(seconds) ?? false;
+    if (!moving && !walking && !dirty && !lit && !snow && !people && !outdoorsLive && !litLamp() && !shafts.mesh.visible) { gate.submit(0); return; }
     dirty = false;
     camera.updateMatrixWorld();
     project();
@@ -602,7 +608,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     clearTimeout(paintTimer);
     sound?.dispose();
     fabric.dispose();
-    sky.dispose(); shafts.dispose(); skyline?.dispose(); people?.dispose();
+    sky.dispose(); shafts.dispose(); skyline?.dispose(); people?.dispose(); outdoors?.dispose();
     veil.geometry.dispose(); (veil.material as THREE.Material).dispose();
     if (focus) { focus.target.dispose(); focus.material.dispose(); (focus.scene.children[0] as THREE.Mesh).geometry.dispose(); focus = null; }
     envMap.dispose();
