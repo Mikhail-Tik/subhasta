@@ -1,0 +1,446 @@
+{
+  "chromium": "156.0.8078.79",
+  "unit": "ms",
+  "rounds": 3,
+  "medians": {
+    "before-1440": {
+      "galleryFirst": 139,
+      "galleryNarrow": 80,
+      "galleryClear": 169,
+      "table": 308,
+      "tableFirst": 287,
+      "tableNarrow": 33,
+      "tableClear": 251,
+      "calendar": 217,
+      "calendarFirst": 265,
+      "calendarNarrow": 95,
+      "calendarClear": 141
+    },
+    "before-390": {
+      "galleryFirst": 101,
+      "galleryNarrow": 33,
+      "galleryClear": 83,
+      "table": 220,
+      "tableFirst": 348,
+      "tableNarrow": 36,
+      "tableClear": 222,
+      "calendar": 181,
+      "calendarFirst": 123,
+      "calendarNarrow": 59,
+      "calendarClear": 106
+    },
+    "current-1440": {
+      "galleryFirst": 104,
+      "galleryNarrow": 79,
+      "galleryClear": 86,
+      "table": 100,
+      "tableFirst": 33,
+      "tableNarrow": 50,
+      "tableClear": 50,
+      "calendar": 219,
+      "calendarFirst": 79,
+      "calendarNarrow": 67,
+      "calendarClear": 103
+    },
+    "current-390": {
+      "galleryFirst": 83,
+      "galleryNarrow": 50,
+      "galleryClear": 50,
+      "table": 67,
+      "tableFirst": 34,
+      "tableNarrow": 33,
+      "tableClear": 33,
+      "calendar": 122,
+      "calendarFirst": 50,
+      "calendarNarrow": 34,
+      "calendarClear": 50
+    }
+  },
+  "items": {
+    "galleryFirst": 685,
+    "galleryNarrow": 21,
+    "galleryClear": 692,
+    "table": 692,
+    "tableFirst": 685,
+    "tableNarrow": 21,
+    "tableClear": 692,
+    "calendar": 471,
+    "calendarFirst": 471,
+    "calendarNarrow": 30,
+    "calendarClear": 471
+  },
+  "runs": [
+    {
+      "build": "before",
+      "width": 1440,
+      "round": 0,
+      "timings": {
+        "galleryFirst": 139,
+        "galleryNarrow": 61,
+        "galleryClear": 117,
+        "table": 252,
+        "tableFirst": 287,
+        "tableNarrow": 30,
+        "tableClear": 230,
+        "calendar": 205,
+        "calendarFirst": 318,
+        "calendarNarrow": 95,
+        "calendarClear": 117
+      },
+      "items": {
+        "galleryFirst": 685,
+        "galleryNarrow": 21,
+        "galleryClear": 692,
+        "table": 692,
+        "tableFirst": 685,
+        "tableNarrow": 21,
+        "tableClear": 692,
+        "calendar": 471,
+        "calendarFirst": 471,
+        "calendarNarrow": 30,
+        "calendarClear": 471
+      }
+    },
+    {
+      "build": "current",
+      "width": 1440,
+      "round": 0,
+      "timings": {
+        "galleryFirst": 101,
+        "galleryNarrow": 99,
+        "galleryClear": 85,
+        "table": 99,
+        "tableFirst": 33,
+        "tableNarrow": 50,
+        "tableClear": 50,
+        "calendar": 224,
+        "calendarFirst": 79,
+        "calendarNarrow": 96,
+        "calendarClear": 103
+      },
+      "items": {
+        "galleryFirst": 685,
+        "galleryNarrow": 21,
+        "galleryClear": 692,
+        "table": 692,
+        "tableFirst": 685,
+        "tableNarrow": 21,
+        "tableClear": 692,
+        "calendar": 471,
+        "calendarFirst": 471,
+        "calendarNarrow": 30,
+        "calendarClear": 471
+      }
+    },
+    {
+      "build": "before",
+      "width": 390,
+      "round": 0,
+      "timings": {
+        "galleryFirst": 100,
+        "galleryNarrow": 33,
+        "galleryClear": 66,
+        "table": 218,
+        "tableFirst": 253,
+        "tableNarrow": 34,
+        "tableClear": 333,
+        "calendar": 181,
+        "calendarFirst": 114,
+        "calendarNarrow": 59,
+        "calendarClear": 108
+      },
+      "items": {
+        "galleryFirst": 685,
+        "galleryNarrow": 21,
+        "galleryClear": 692,
+        "table": 692,
+        "tableFirst": 685,
+        "tableNarrow": 21,
+        "tableClear": 692,
+        "calendar": 471,
+        "calendarFirst": 471,
+        "calendarNarrow": 30,
+        "calendarClear": 471
+      }
+    },
+    {
+      "build": "current",
+      "width": 390,
+      "round": 0,
+      "timings": {
+        "galleryFirst": 83,
+        "galleryNarrow": 50,
+        "galleryClear": 50,
+        "table": 67,
+        "tableFirst": 34,
+        "tableNarrow": 33,
+        "tableClear": 33,
+        "calendar": 117,
+        "calendarFirst": 49,
+        "calendarNarrow": 34,
+        "calendarClear": 50
+      },
+      "items": {
+        "galleryFirst": 685,
+        "galleryNarrow": 21,
+        "galleryClear": 692,
+        "table": 692,
+        "tableFirst": 685,
+        "tableNarrow": 21,
+        "tableClear": 692,
+        "calendar": 471,
+        "calendarFirst": 471,
+        "calendarNarrow": 30,
+        "calendarClear": 471
+      }
+    },
+    {
+      "build": "current",
+      "width": 1440,
+      "round": 1,
+      "timings": {
+        "galleryFirst": 104,
+        "galleryNarrow": 79,
+        "galleryClear": 86,
+        "table": 108,
+        "tableFirst": 27,
+        "tableNarrow": 28,
+        "tableClear": 33,
+        "calendar": 151,
+        "calendarFirst": 56,
+        "calendarNarrow": 44,
+        "calendarClear": 89
+      },
+      "items": {
+        "galleryFirst": 685,
+        "galleryNarrow": 21,
+        "galleryClear": 692,
+        "table": 692,
+        "tableFirst": 685,
+        "tableNarrow": 21,
+        "tableClear": 692,
+        "calendar": 471,
+        "calendarFirst": 471,
+        "calendarNarrow": 30,
+        "calendarClear": 471
+      }
+    },
+    {
+      "build": "before",
+      "width": 1440,
+      "round": 1,
+      "timings": {
+        "galleryFirst": 137,
+        "galleryNarrow": 80,
+        "galleryClear": 169,
+        "table": 308,
+        "tableFirst": 455,
+        "tableNarrow": 42,
+        "tableClear": 258,
+        "calendar": 217,
+        "calendarFirst": 174,
+        "calendarNarrow": 97,
+        "calendarClear": 145
+      },
+      "items": {
+        "galleryFirst": 685,
+        "galleryNarrow": 21,
+        "galleryClear": 692,
+        "table": 692,
+        "tableFirst": 685,
+        "tableNarrow": 21,
+        "tableClear": 692,
+        "calendar": 471,
+        "calendarFirst": 471,
+        "calendarNarrow": 30,
+        "calendarClear": 471
+      }
+    },
+    {
+      "build": "current",
+      "width": 390,
+      "round": 1,
+      "timings": {
+        "galleryFirst": 83,
+        "galleryNarrow": 50,
+        "galleryClear": 50,
+        "table": 67,
+        "tableFirst": 33,
+        "tableNarrow": 35,
+        "tableClear": 37,
+        "calendar": 213,
+        "calendarFirst": 57,
+        "calendarNarrow": 41,
+        "calendarClear": 67
+      },
+      "items": {
+        "galleryFirst": 685,
+        "galleryNarrow": 21,
+        "galleryClear": 692,
+        "table": 692,
+        "tableFirst": 685,
+        "tableNarrow": 21,
+        "tableClear": 692,
+        "calendar": 471,
+        "calendarFirst": 471,
+        "calendarNarrow": 30,
+        "calendarClear": 471
+      }
+    },
+    {
+      "build": "before",
+      "width": 390,
+      "round": 1,
+      "timings": {
+        "galleryFirst": 117,
+        "galleryNarrow": 33,
+        "galleryClear": 83,
+        "table": 233,
+        "tableFirst": 348,
+        "tableNarrow": 36,
+        "tableClear": 201,
+        "calendar": 182,
+        "calendarFirst": 181,
+        "calendarNarrow": 63,
+        "calendarClear": 106
+      },
+      "items": {
+        "galleryFirst": 685,
+        "galleryNarrow": 21,
+        "galleryClear": 692,
+        "table": 692,
+        "tableFirst": 685,
+        "tableNarrow": 21,
+        "tableClear": 692,
+        "calendar": 471,
+        "calendarFirst": 471,
+        "calendarNarrow": 30,
+        "calendarClear": 471
+      }
+    },
+    {
+      "build": "before",
+      "width": 1440,
+      "round": 2,
+      "timings": {
+        "galleryFirst": 179,
+        "galleryNarrow": 89,
+        "galleryClear": 185,
+        "table": 432,
+        "tableFirst": 264,
+        "tableNarrow": 33,
+        "tableClear": 251,
+        "calendar": 283,
+        "calendarFirst": 265,
+        "calendarNarrow": 92,
+        "calendarClear": 141
+      },
+      "items": {
+        "galleryFirst": 685,
+        "galleryNarrow": 21,
+        "galleryClear": 692,
+        "table": 692,
+        "tableFirst": 685,
+        "tableNarrow": 21,
+        "tableClear": 692,
+        "calendar": 471,
+        "calendarFirst": 471,
+        "calendarNarrow": 30,
+        "calendarClear": 471
+      }
+    },
+    {
+      "build": "current",
+      "width": 1440,
+      "round": 2,
+      "timings": {
+        "galleryFirst": 108,
+        "galleryNarrow": 75,
+        "galleryClear": 100,
+        "table": 100,
+        "tableFirst": 33,
+        "tableNarrow": 50,
+        "tableClear": 50,
+        "calendar": 219,
+        "calendarFirst": 97,
+        "calendarNarrow": 67,
+        "calendarClear": 141
+      },
+      "items": {
+        "galleryFirst": 685,
+        "galleryNarrow": 21,
+        "galleryClear": 692,
+        "table": 692,
+        "tableFirst": 685,
+        "tableNarrow": 21,
+        "tableClear": 692,
+        "calendar": 471,
+        "calendarFirst": 471,
+        "calendarNarrow": 30,
+        "calendarClear": 471
+      }
+    },
+    {
+      "build": "before",
+      "width": 390,
+      "round": 2,
+      "timings": {
+        "galleryFirst": 101,
+        "galleryNarrow": 32,
+        "galleryClear": 83,
+        "table": 220,
+        "tableFirst": 422,
+        "tableNarrow": 59,
+        "tableClear": 222,
+        "calendar": 180,
+        "calendarFirst": 123,
+        "calendarNarrow": 39,
+        "calendarClear": 102
+      },
+      "items": {
+        "galleryFirst": 685,
+        "galleryNarrow": 21,
+        "galleryClear": 692,
+        "table": 692,
+        "tableFirst": 685,
+        "tableNarrow": 21,
+        "tableClear": 692,
+        "calendar": 471,
+        "calendarFirst": 471,
+        "calendarNarrow": 30,
+        "calendarClear": 471
+      }
+    },
+    {
+      "build": "current",
+      "width": 390,
+      "round": 2,
+      "timings": {
+        "galleryFirst": 84,
+        "galleryNarrow": 50,
+        "galleryClear": 66,
+        "table": 67,
+        "tableFirst": 34,
+        "tableNarrow": 33,
+        "tableClear": 33,
+        "calendar": 122,
+        "calendarFirst": 50,
+        "calendarNarrow": 30,
+        "calendarClear": 49
+      },
+      "items": {
+        "galleryFirst": 685,
+        "galleryNarrow": 21,
+        "galleryClear": 692,
+        "table": 692,
+        "tableFirst": 685,
+        "tableNarrow": 21,
+        "tableClear": 692,
+        "calendar": 471,
+        "calendarFirst": 471,
+        "calendarNarrow": 30,
+        "calendarClear": 471
+      }
+    }
+  ]
+}

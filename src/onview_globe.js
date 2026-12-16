@@ -21,6 +21,10 @@ function ovTarget(work,city){
 let ovPlate;
 /** @type {Promise<ImageData>|undefined} */
 let ovSurface;
+// The unlabelled relief depends only on the camera. Reuse one stationary
+// projection across neighbouring cards, never cache their pins or routes.
+/** @type {{key:string,image:ImageData}|undefined} */
+let ovStillRelief;
 // Compose the land mask only once. Alpha stores the Natural Earth coast, red the relief.
 function ovTexture(){
   if(ovSurface)return ovSurface;
@@ -54,6 +58,29 @@ function ovTexture(){
   });
   return ovSurface;
 }
+// A collection, sale and display can share a city. Count the work once
+// there while retaining both roles for the marker in the current filter.
+/** @param {OnViewPin[]} works */
+function ovGlobeCounts(works,displaysOnly=false){
+  /** @type {Map<string,{count:number,sale:boolean,display:boolean}>} */
+  const cities=new Map();
+  /** @param {string} name @param {boolean} sale @param {boolean} display */
+  function add(name,sale,display){
+    if(!name)return;
+    const row=cities.get(name);
+    if(row){row.count++;row.sale||=sale;row.display||=display;}
+    else cities.set(name,{count:1,sale,display});
+  }
+  for(const item of works){
+    const end=ovDestination(item);
+    if(displaysOnly){add(end,false,true);continue;}
+    const from=ovOrigin(item),start=ovRouteStart(item);
+    add(from,true,from===end);
+    if(start!==from)add(start,true,start===end);
+    if(end!==from&&end!==start)add(end,false,true);
+  }
+  return cities;
+}
 /** @param {HTMLElement} host @param {OnViewPin[]} works @param {(name:string)=>void} [onCity] */
 function ovMakeGlobe(host,works,onCity){
   const cv=/** @type {HTMLCanvasElement} */($('canvas',host));
@@ -73,21 +100,13 @@ function ovMakeGlobe(host,works,onCity){
   let work;
   let city='',selectedCity='',pointer=-1,lon=-32,lat=24,zoom=1,cl=1,sl=0,cp=1,sp=0,w=0,h=0,r=0,cx=0,cy=0;
   let alive=true,raf=0,drag=false,sx=0,sy=0,baseLon=0,baseLat=0,moved=false,fly=false,started=false;
-  /** @type {Map<string, {count:number,sale:boolean,display:boolean}>} */
-  const cities=new Map();
-  for(const item of works){
-    for(const key of new Set([ovOrigin(item),ovRouteStart(item),ovDestination(item)].filter(Boolean))){
-      const record=cities.get(key)||{count:0,sale:false,display:false};
-      record.count++;record.sale||=ovOrigin(item)===key||ovRouteStart(item)===key;record.display||=ovDestination(item)===key;
-      cities.set(key,record);
-    }
-  }
-  const labels=$('.ov-pins',host);
+  const cities=ovGlobeCounts(works);
+  const labels=$('.ov-pins',host),touch=matchMedia('(max-width:800px),(pointer:coarse)');
   const pins=[...cities].map(([name,info])=>{
     const el=document.createElement(onCity?'button':'span');
     el.className='ov-city-pin';
     el.dataset.ovCity=name;
-    el.innerHTML=`${esc(ovCity(name))}${mini?'':` <b>${info.count}</b>`}`;
+    el.innerHTML=mini?esc(ovCity(name)):`<span class="ov-pin-key"><span>${esc(ovCity(name))}</span> <b>${info.count}</b></span>`;
     if(onCity){
       el.setAttribute('type','button');
       el.addEventListener('click',()=>onCity(name));
@@ -110,6 +129,11 @@ function ovMakeGlobe(host,works,onCity){
     if(key===lastRaster){c.drawImage(shade,cx-r,cy-r,2*r,2*r);return;}
     lastRaster=key;
     if(shade.width!==n||shade.height!==n)shade.width=shade.height=n;
+    if(ovStillRelief?.key===key){
+      surface.putImageData(ovStillRelief.image,0,0);
+      c.drawImage(shade,cx-r,cy-r,2*r,2*r);
+      return;
+    }
     const image=surface.createImageData(n,n),out=image.data,data=tex.data;
     for(let j=0;j<n;j++){
       const up=1-(2*j+1)/n,half=Math.sqrt(1-up*up);
@@ -131,6 +155,7 @@ function ovMakeGlobe(host,works,onCity){
         out[idx+3]=255;
       }
     }
+    if(!drag&&!fly)ovStillRelief={key,image};
     surface.putImageData(image,0,0);
     c.drawImage(shade,cx-r,cy-r,2*r,2*r);
   }
@@ -195,6 +220,25 @@ function ovMakeGlobe(host,works,onCity){
     const left=[];
     /** @type {typeof pins} */
     const right=[];
+    const large=!mini&&touch.matches;
+    /** @type {typeof pins} */
+    const featured=[];
+    /** @param {typeof pins[number]} pin */
+    function plot(pin){
+      const [x,y]=pin.p,selected=pin.name===selectedCity;
+      const active=pin.name===ovRouteStart(work)||pin.name===ovDestination(work);
+      const isShow=active?ovDestination(work)===pin.name:pin.display&&!pin.sale;
+      const color=isShow?'#b8e4cf':'#ffda8e';
+      c.save();c.fillStyle=color;
+      if(active||selected){
+        // The route and city filter remain legible over a dense group of pins.
+        circle(x,y,selected?10:9);
+        c.lineWidth=3.5;c.strokeStyle='#111b20';c.stroke();
+        c.lineWidth=1.6;c.strokeStyle=selected?'#fff6df':color;c.stroke();
+        circle(x,y,4.4);c.lineWidth=2.5;c.strokeStyle='#111b20';c.stroke();
+      }else circle(x,y,2.65);
+      c.fill();c.restore();
+    }
     for(const pin of pins){
       project(...pin.v,pin.p);
       const [x,y,d]=pin.p;
@@ -202,49 +246,68 @@ function ovMakeGlobe(host,works,onCity){
       const active=pin.name===ovRouteStart(work)||pin.name===ovDestination(work);
       const selected=pin.name===selectedCity;
       pin.score=(selected?500:0)+(active?250:0)+Math.min(120,pin.count*2)+d;
+      if(pin.el.classList.contains('active')!==active)pin.width=0;
       pin.el.classList.toggle('active',active);
       pin.el.classList.toggle('chosen',selected);
       if(onCity)pin.el.setAttribute('aria-pressed',String(selected));
       (x<cx-.5?left:right).push(pin);
-      const isShow=active?ovDestination(work)===pin.name:pin.display&&!pin.sale;
-      const color=isShow?'#b8e4cf':'#ffda8e';
-      c.save();c.strokeStyle=color;c.fillStyle=color;c.lineWidth=1.2;
-      if(active||selected){circle(x,y,9);c.stroke();c.shadowBlur=9;c.shadowColor=color;}
-      circle(x,y,active?4.4:2.9);c.fill();c.restore();
+      if(active||selected)featured.push(pin);
+      else plot(pin);
     }
     // Put the labels in two gutters. Stacking them leaves London and Paris independently clickable.
     const visible=new Set();
-    /** @type {Array<{pin:typeof pins[number],side:number,tx:number,ty:number}>} */
+    /** @type {Array<{pin:typeof pins[number],side:number,tx:number,ty:number,ceiling:number}>} */
     const leaders=[];
     for(const [side,group] of [left,right].entries()){
-      const narrow=w<480,step=narrow?30:33;
+      const narrow=w<480,step=large?41:narrow?30:33;
       const limit=Math.max(1,Math.min(mini?2:narrow?4:6,Math.floor((h-110)/step)));
       const sorted=group.sort((a,b)=>b.score-a.score).slice(0,limit).sort((a,b)=>a.p[1]-b.p[1]);
-      let prev=36;
+      let prev=large?15:36;
       sorted.forEach((pin,i)=>{
         const y=pin.p[1],el=pin.el;
-        const ty=ovLimit(y,prev+step,h-73-step*(sorted.length-i-1));
+        const ceiling=h-(large?78:73)-step*(sorted.length-i-1);
+        const ty=ovLimit(y,prev+step,ceiling);
         prev=ty;
         const tx=side?w-(narrow?10:23):(narrow?10:23);
         visible.add(pin);
         if(el.hidden)el.hidden=false;
         el.style.top=ty+'px';
         el.style.left=side?'auto':tx+'px';el.style.right=side?w-tx+'px':'auto';
-        leaders.push({pin,side,tx,ty});
+        leaders.push({pin,side,tx,ty,ceiling});
       });
     }
     for(const pin of pins)if(!visible.has(pin)&&!pin.el.hidden){
       pin.el.hidden=true;pin.el.classList.remove('chosen','active');
+      if(onCity)pin.el.setAttribute('aria-pressed','false');
     }
     // Measure after all the text and position updates, never between writes.
-    for(const {pin,side,tx,ty} of leaders){
+    for(const {pin} of leaders)pin.width||=pin.el.offsetWidth;
+    const floor=[56,56];
+    for(const lead of leaders){
+      const {pin,side,tx}=lead;
+      let {ty}=lead;
       const [x,y]=pin.p,el=pin.el;
-      const end=tx+(side?-1:1)*((pin.width||=el.offsetWidth)+5);
+      const end=tx+(side?-1:1)*(pin.width+5);
+      if(large){
+        const low=floor[side],high=lead.ceiling;
+        ty=ovLimit(ty,low,high);
+        for(const other of featured){
+          const [u,v]=other.p;
+          if((side?u>end-7:u<end+7)&&Math.abs(ty-v)<32){
+            if(v+32<=high)ty=v+32;
+            else if(v-32>=low)ty=v-32;
+          }
+        }
+        floor[side]=ty+41;
+        if(ty!==lead.ty)el.style.top=ty+'px';
+      }
       c.beginPath();c.moveTo(x,y);
       const turn=end+(side?-1:1)*Math.min(Math.abs(end-x)*.42,30);
       c.lineTo(turn,ty);c.lineTo(end,ty);
-      c.lineWidth=pin.score>=250?.95:.65;c.strokeStyle=pin.score>=250?'#fbe3adbb':'#d9d1bd77';c.stroke();
+      c.lineWidth=pin.score>=500?1.5:pin.score>=250?1.1:.65;
+      c.strokeStyle=pin.score>=500?'#fff6df':pin.score>=250?'#fbe3adcc':'#d9d1bd77';c.stroke();
     }
+    featured.sort((a,b)=>a.score-b.score).forEach(plot);
     $$('.ov-pulse',host).forEach((el,i)=>{
       const name=i?ovDestination(work):ovRouteStart(work);
       const pt=pins.find(p=>p.name===name&&p.count)?.p;
@@ -265,6 +328,7 @@ function ovMakeGlobe(host,works,onCity){
     cv.dataset.zoom=zoom.toFixed(2);
   }
   function resize(){
+    if(!alive)return;
     lastScene='';w=cv.clientWidth;h=cv.clientHeight;
     for(const pin of pins)pin.width=0;
     const dpr=Math.max(1.5,Math.min(2,window.devicePixelRatio||1));
@@ -277,11 +341,11 @@ function ovMakeGlobe(host,works,onCity){
     const [a,b]=ovTarget(work,city),x=lon,y=lat,dx=ovWrap(a-x),dy=b-y,t0=performance.now(),z=zoom;
     const targetZoom=city?1.32:1;
     const bounds=host.getBoundingClientRect();
-    const instant=reduce.matches||!started||bounds.bottom<=0||bounds.top>=innerHeight||
+    const instant=!started||bounds.bottom<=0||bounds.top>=innerHeight||
       (Math.abs(dx)+Math.abs(dy)+Math.abs(targetZoom-z)<.001);
     /** @param {number} t */
     function tick(t){
-      const u=instant?1:ovLimit((t-t0)/640,0,1),p=u*u*(3-2*u);
+      const u=instant||reduce.matches?1:ovLimit((t-t0)/640,0,1),p=u*u*(3-2*u);
       lon=ovWrap(x+dx*p);lat=y+dy*p;zoom=z+(targetZoom-z)*p;
       fly=u<1;draw();
       if(fly)raf=requestAnimationFrame(tick);
@@ -332,16 +396,38 @@ function ovMakeGlobe(host,works,onCity){
   return {
     /** @param {OnViewPin[]} records */
     filter(records,displaysOnly=false){
+      const current=ovGlobeCounts(records,displaysOnly);
       for(const p of pins){
-        const count=records.filter(w=>(!displaysOnly&&(ovOrigin(w)===p.name||ovRouteStart(w)===p.name))||ovDestination(w)===p.name).length;
+        const row=current.get(p.name),count=row?.count||0;
+        if(row&&(row.sale!==p.sale||row.display!==p.display)){
+          p.sale=row.sale;p.display=row.display;
+          lastScene=''; // Same count, different role and colour.
+        }
         if(count!==p.count){
           p.count=count;p.width=0;
-          $('b',p.el).textContent=String(count);
+          if(!mini)$('b',p.el).textContent=String(count);
         }
       }
     },
     /** @param {OnViewPin|undefined} next @param {string} [focus] @param {string} [selected] */
     set(next,focus='',selected=''){work=next;city=focus;selectedCity=selected;centre();},
-    destroy(){alive=false;observer.disconnect();stop();}
+    /** City Lens changes venues and filters without restarting a flight or
+     * discarding a manual camera adjustment within the same city.
+     * @param {string} name */
+    showCity(name){
+      if(city===name){draw();return;}
+      work=undefined;city=selectedCity=name;centre();
+    },
+    destroy(){
+      if(!alive)return;
+      alive=false;observer.disconnect();stop();
+      cv.onpointerdown=cv.onpointermove=cv.onpointerup=cv.onpointercancel=null;
+      cv.onkeydown=null;
+      // A page transition or an inspector can hold the detached element.
+      // Drop both backing stores now, without waiting for DOM collection.
+      cv.width=cv.height=0;
+      shade.width=shade.height=0;
+      tex=undefined;
+    }
   };
 }

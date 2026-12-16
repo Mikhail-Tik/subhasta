@@ -1,9 +1,17 @@
 'use strict';
 // Test the same HTTP build as Pages, including live files and the real Russian language pack.
 const {chromium} = require('playwright');
-const {ON_VIEW:lots, OV_COLLECTION, OV_VENUES} = require('./check_onview');
+const {ON_VIEW:lots, OV_COLLECTION, OV_COLLECTION_OWNERS, OV_VENUES} = require('./check_onview');
 const ON_VIEW=[...lots,...OV_COLLECTION];
-const ownerCity=w=>w.sale?.city||OV_VENUES.find(v=>v.venueId===w.collection.venueId).city;
+// The first document on a sale card is the object record, even when the
+// stored price was published separately in a press release or results index.
+const documentOf=w=>{
+  if(w.collection)return w.collection.url;
+  const s=w.sale;
+  if(s.house==='Sotheby’s')return [s.url,s.extraUrl].find(url=>url&&/\/en\/(buy\/auction|auctions)\//.test(url));
+  return w.id==='warhol-flowers'?s.extraUrl:s.url;
+};
+const ownerCity=w=>w.sale?.city||(w.collection.institutionId?OV_COLLECTION_OWNERS[w.collection.institutionId]:OV_VENUES.find(v=>v.venueId===w.collection.venueId)).city;
 const assert = require('node:assert/strict');
 const {createServer} = require('node:http');
 const fs = require('node:fs');
@@ -95,12 +103,21 @@ async function run() {
     assert.deepEqual(order,['world','floor','eye','school','ask','navigator','hammer','onview','walls']);
     // Exercise an actual camera flight before switching to reduced motion for the bulk checks.
     await page.emulateMedia({reducedMotion:'no-preference'});
-    const startingCentre=await find('.ov-map canvas').getAttribute('data-center');
+    // Record each frame in the page. A delayed browser round-trip can
+    // otherwise read the completed flight twice on a loaded test runner.
+    await page.waitForSelector('.ov-map canvas[data-center]');
+    await page.evaluate(()=>{
+      const map=document.querySelector('.ov-map canvas');
+      window.ovTestCentres=new Set([map.dataset.center]);
+      const observer=new MutationObserver(()=>{
+        window.ovTestCentres.add(map.dataset.center);
+        if(window.ovTestCentres.size>=3)observer.disconnect();
+      });
+      observer.observe(map,{attributes:true,attributeFilter:['data-center']});
+    });
     await page.click('[data-ov-step="1"]');
-    await page.waitForFunction(origin=>document.querySelector('.ov-map canvas').dataset.center!==origin,startingCentre);
-    const midway=await find('.ov-map canvas').getAttribute('data-center');
-    await page.waitForTimeout(750);
-    assert.notEqual(await find('.ov-map canvas').getAttribute('data-center'),midway);
+    await page.waitForFunction(()=>window.ovTestCentres.size>=3,null,{timeout:8000});
+    await page.waitForTimeout(700);
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.click('[data-ov-step="-1"]');
     for(const width of [1101,1280,1366,1440,1600]){
@@ -119,8 +136,13 @@ async function run() {
     const city=name=>find('.ov-city-pin[data-ov-city="'+name+'"]');
     const listed=()=>find('.ov-row').evaluateAll(rows=>rows.map(a=>a.dataset.ovWork));
     const routes=async(a,b)=>{
+      // The canvas first paints in ResizeObserver. A title may already be
+      // present while this new map still has no backing surface.
+      // Locator.waitFor owns its temporary remote handle. Holding even
+      // one canvas per check keeps the entire detached article alive.
+      await find('.ov-map[data-origin][data-destination] canvas[data-center]').waitFor({state:'visible',timeout:6000});
       const host=find('.ov-map');
-      assert.equal(await host.getAttribute('data-origin'),a);
+      assert.equal(await host.getAttribute('data-origin'),a,page.url());
       assert.equal(await host.getAttribute('data-destination'),b);
     };
     await page.waitForFunction(()=>document.querySelector('.ov-map canvas')?.width>250);
@@ -195,6 +217,8 @@ async function run() {
     await page.selectOption('#ov-house','Christie’s');
     assert(await find('[data-ov-work="hockney-pool"]').isVisible());
     await reset();
+    await pill('images');
+    assert.deepEqual(await listed(),ON_VIEW.filter(w=>w.image).map(w=>w.id));
     await pill('missing');
     assert.equal(await find('.ov-row').count(),ON_VIEW.filter(w=>!w.show).length);
     await page.fill('#ov-q','no results expected');
@@ -255,10 +279,11 @@ async function run() {
       await fit('catalogue '+width);
       for(const w of ON_VIEW){
         await nav('#onview/'+w.id);
-        await page.waitForFunction(title=>document.querySelector('#ov-record h1')?.textContent===title,w.titleRu||w.title);
+        await page.waitForFunction(([title,url])=>document.querySelector('#ov-record h1')?.textContent===title&&
+          document.querySelector('#ov-record .ov-docs section a')?.getAttribute('href')===url,[w.titleRu||w.title,documentOf(w)]);
         const sections=find('.ov-docs section');
         assert.equal(await sections.count(),2);
-        assert.equal(await sections.first().locator('a').first().getAttribute('href'),(w.sale||w.collection).url);
+        assert.equal(await sections.first().locator('a').first().getAttribute('href'),documentOf(w));
         if(w.show)assert.equal(await sections.last().locator('a').first().getAttribute('href'),w.show.url);
         else assert.equal(await sections.last().locator('a').count(),0);
         assert.equal(await find('.ov-point').count(),w.show?1:0);

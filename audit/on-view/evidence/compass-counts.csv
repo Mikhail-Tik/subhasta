@@ -1,0 +1,13 @@
+lang,sequence,frames,writes-before,writes-after,percent-saved,dial-before,dial-after
+ru,idle,20,320,0,100.0,20,0
+ru,fine,30,480,210,56.2,30,30
+ru,turn,72,1152,646,43.9,72,72
+ru,wrap,10,160,66,58.8,10,8
+ru,burst,8,408,80,80.4,24,6
+ru,sum,140,2520,1002,60.2,156,116
+en,idle,20,320,0,100.0,20,0
+en,fine,30,480,210,56.2,30,30
+en,turn,72,1152,646,43.9,72,72
+en,wrap,10,160,66,58.8,10,8
+en,burst,8,408,80,80.4,24,6
+en,sum,140,2520,1002,60.2,156,116

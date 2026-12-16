@@ -22,7 +22,9 @@ const ON_VIEW=[
       "price": 90312500,
       "currency": "USD",
       "url": "https://www.christies.com/en/lot/lot-6171867",
-      "extraUrl": "https://www.christies.com/presscenter/pdf/9218/Top%20Ten%20Price%20List%20Records_PWC%20Eve_15974_9218_1.pdf"
+      "extraUrl": "https://www.christies.com/presscenter/pdf/9218/Top%20Ten%20Price%20List%20Records_PWC%20Eve_15974_9218_1.pdf",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-15974-nyr"
     },
     "show": {
       "title": "David Hockney 25",
@@ -31,7 +33,9 @@ const ON_VIEW=[
       "from": "2025-04-09",
       "to": "2025-09-01",
       "url": "https://www.fondationlouisvuitton.fr/en/events/david-hockney-25",
-      "extraUrl": "https://presse.fondationlouisvuitton.fr/download/?n=press-release-david-hockney-19-02-2025&picid=28937"
+      "extraUrl": "https://presse.fondationlouisvuitton.fr/download/?n=press-release-david-hockney-19-02-2025&picid=28937",
+      "venueId": "paris-fondation-louis-vuitton",
+      "venueUrl": "https://www.fondationlouisvuitton.fr/en/events/david-hockney-25"
     },
     "note": [
       "У Christie’s и фонда совпадают автор, полное название, 1972 год, техника и размер в дюймах (84 × 120). Christie’s округляет его до 213,5 × 305 см. В той же экспозиции была другая картина Хокни с бассейном — A Bigger Splash, 1967. В феврале фонд анонсировал закрытие 31 августа. На странице выставки указано 1 сентября.",
@@ -115,7 +119,9 @@ const ON_VIEW=[
       "lot": "23C",
       "price": 53030000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6341139"
+      "url": "https://www.christies.com/en/lot/lot-6341139",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-20376-nyr"
     },
     "show": {
       "title": "Gustave Caillebotte: Painting Men",
@@ -155,7 +161,9 @@ const ON_VIEW=[
       "lot": "22",
       "price": 117180000,
       "currency": "USD",
-      "url": "https://www.christies.com/lot/lot-6397113"
+      "url": "https://www.christies.com/lot/lot-6397113",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-22010-nyr/browse-lots"
     },
     "show": {
       "title": "Van Gogh’s Cypresses",
@@ -164,7 +172,9 @@ const ON_VIEW=[
       "url": "https://www.metmuseum.org/exhibitions/van-gogh-cypresses/exhibition-objects",
       "from": "2023-05-22",
       "to": "2023-08-27",
-      "extraUrl": "https://www.metmuseum.org/exhibitions/van-gogh-cypresses"
+      "extraUrl": "https://www.metmuseum.org/exhibitions/van-gogh-cypresses",
+      "venueId": "new-york-met-fifth-avenue",
+      "venueUrl": "https://www.metmuseum.org/exhibitions/van-gogh-cypresses"
     },
     "note": [
       "В списке The Met это Orchard with Peach Trees and Cypresses (VGC.063). Совпадают изображение, апрель 1888 года, техника и размеры. У двух других садов с кипарисами в списке выставки размеры и композиция иные.",
@@ -239,7 +249,9 @@ const ON_VIEW=[
       "lot": "10C",
       "price": 75960000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6367902"
+      "url": "https://www.christies.com/en/lot/lot-6367902",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-21517-nyr/browse-lots"
     },
     "show": {
       "title": "Impressionism: Hasso Plattner Collection",
@@ -305,7 +317,11 @@ const ON_VIEW=[
       "license": "CC BY-SA 3.0",
       "url": "https://www.nga.gov/sites/default/files/migrate_images/content/dam/ngaweb/research/publications/pdfs/virtue-and-beauty.pdf#page=178",
       "rights": "https://commons.wikimedia.org/wiki/File:Sandro_botticelli,_ritratto_di_giovane_con_medaglione_01.JPG",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "caption": [
+        "На снимке видна рама. Размер дан для самой картины.",
+        "The photograph includes the frame. Measurements refer to the painting."
+      ]
     }
   },
   {
@@ -326,7 +342,9 @@ const ON_VIEW=[
       "lot": "10C",
       "price": 55320000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6341126"
+      "url": "https://www.christies.com/en/lot/lot-6341126",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-20376-nyr"
     },
     "show": {
       "title": "The EY Exhibition: Cezanne",
@@ -335,7 +353,9 @@ const ON_VIEW=[
       "from": "2022-10-05",
       "to": "2023-03-12",
       "url": "https://www.tate.org.uk/documents/1802/TM_EXH_0082_Cezanne_LargePrintGuide_V4_web_Katarzyna_Rakowska.pdf#page=73",
-      "extraUrl": "https://www.tate.org.uk/whats-on/tate-modern/ey-exhibition-cezanne"
+      "extraUrl": "https://www.tate.org.uk/whats-on/tate-modern/ey-exhibition-cezanne",
+      "venueId": "london-tate-modern",
+      "venueUrl": "https://www.tate.org.uk/whats-on/tate-modern/ey-exhibition-cezanne"
     },
     "note": [
       "В путеводителе Tate на с. 73 указана L’Estaque with Red Roofs (X76791). Совпадают название, годы и техника. У соседних видов Л’Эстака в зале 5 другие названия и датировки.",
@@ -378,7 +398,9 @@ const ON_VIEW=[
       "venue": "The National Museum of Western Art",
       "city": "Tokyo",
       "permanent": true,
-      "url": "https://collection.nmwa.go.jp/en/P.2024-0005.html"
+      "url": "https://collection.nmwa.go.jp/en/P.2024-0005.html",
+      "venueId": "tokyo-nmwa",
+      "venueUrl": "https://collection.nmwa.go.jp/en/P.2024-0005.html"
     },
     "note": [
       "Музей прямо называет лот 43. Совпадают размеры, техника и подпись FEDE GALITIA на шве мешка слева внизу. Датировки расходятся. Музей указывает около 1622 года, Dorotheum — около 1610–1615 годов. Цена включает комиссию и НДС.",
@@ -419,7 +441,9 @@ const ON_VIEW=[
       "price": 6220000,
       "currency": "USD",
       "url": "https://www.sothebys.com/en/buy/auction/2026/magnum-opus-evening-auction/venice-view-of-the-grand-canal-looking-east-with",
-      "extraUrl": "https://www.sothebys.com/en/buy/auction/2019/master-paintings-evening-sale/giovanni-antonio-canal-called-canaletto-venice-a"
+      "extraUrl": "https://www.sothebys.com/en/buy/auction/2019/master-paintings-evening-sale/giovanni-antonio-canal-called-canaletto-venice-a",
+      "priceUrl": "https://www.sothebys.com/en/search?query=Venice+View+of+the+Grand+Canal+Looking+East+with+Santa+Maria+della+Salute&pfilters.dateRange=past",
+      "previousLot": {"house": "Sotheby’s", "date": "2020-01-29", "lot": "64"}
     },
     "show": null,
     "comparisonUrl": "https://www.rct.uk/collection/400520/the-grand-canal-with-santa-maria-della-salute-towards-the-riva-degli-schiavoni",
@@ -482,8 +506,8 @@ const ON_VIEW=[
       "rights": "https://commons.wikimedia.org/wiki/File:Edvard_Munch-_The_Scream_(1895)_(8476629197).jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "caption": [
-        "Фото 2013 года",
-        "Photograph from 2013"
+        "Снимок зала 2013 года. Пастель в раме справа.",
+        "Gallery photograph from 2013. The framed pastel is on the right."
       ]
     }
   },
@@ -541,7 +565,9 @@ const ON_VIEW=[
       "lot": "14",
       "price": 137790000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6397105"
+      "url": "https://www.christies.com/en/lot/lot-6397105",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-22010-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -578,7 +604,9 @@ const ON_VIEW=[
       "lot": "36A",
       "price": 195040000,
       "currency": "USD",
-      "url": "https://www.christies.com/lot/lot-6369449"
+      "url": "https://www.christies.com/lot/lot-6369449",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-21508-nyr/browse-lots"
     },
     "show": {
       "title": "Pop Forever, Tom Wesselmann &…",
@@ -587,7 +615,9 @@ const ON_VIEW=[
       "from": "2024-10-17",
       "to": "2025-02-24",
       "url": "https://www.fondationlouisvuitton.fr/en/events/pop-forever-tom-wesselmann-and",
-      "extraUrl": "https://presse.fondationlouisvuitton.fr/download/?n=flv-dp-pop-forever-bd&picid=28106#page=51"
+      "extraUrl": "https://presse.fondationlouisvuitton.fr/download/?n=flv-dp-pop-forever-bd&picid=28106#page=51",
+      "venueId": "paris-fondation-louis-vuitton",
+      "venueUrl": "https://www.fondationlouisvuitton.fr/en/events/pop-forever-tom-wesselmann-and"
     },
     "note": [
       "В досье выставки на с. 51 приведено полное название с указанием оттенка фона — Sage Blue. Совпадают год, акрил и шелкография на льняном холсте и обе стороны квадрата по 101,6 см.",
@@ -614,7 +644,9 @@ const ON_VIEW=[
       "lot": "8",
       "price": 149240000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6397099"
+      "url": "https://www.christies.com/en/lot/lot-6397099",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-22010-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -774,7 +806,9 @@ const ON_VIEW=[
       "from": "2022-01-29",
       "to": "2022-04-17",
       "url": "https://www.royalacademy.org.uk/exhibition/francis-bacon",
-      "extraUrl": "https://www.royalacademy.org.uk/file/1649"
+      "extraUrl": "https://www.royalacademy.org.uk/file/1649",
+      "venueId": "london-royal-academy",
+      "venueUrl": "https://www.royalacademy.org.uk/exhibition/francis-bacon"
     },
     "note": [
       "В путеводителе Королевской академии (зал 8, № 55, с. 63) указан триптих по «Орестее» Эсхила. Совпадают название, год и техника. Рядом в каталоге — другой триптих Бэкона, 1988 года.",
@@ -801,7 +835,9 @@ const ON_VIEW=[
       "lot": "6",
       "price": 106482500,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-5313319"
+      "url": "https://www.christies.com/en/lot/lot-5313319",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-2410-nyr"
     },
     "show": {
       "title": "Picasso 1932 – Love, Fame, Tragedy",
@@ -810,7 +846,9 @@ const ON_VIEW=[
       "from": "2018-03-08",
       "to": "2018-09-09",
       "url": "https://www.tate.org.uk/whats-on/tate-modern/ey-exhibition-picasso-1932-love-fame-tragedy",
-      "extraUrl": "https://www.tate.org.uk/whats-on/tate-modern/ey-exhibition-picasso-1932-love-fame-tragedy/exhibition-guide"
+      "extraUrl": "https://www.tate.org.uk/whats-on/tate-modern/ey-exhibition-picasso-1932-love-fame-tragedy/exhibition-guide",
+      "venueId": "london-tate-modern",
+      "venueUrl": "https://www.tate.org.uk/whats-on/tate-modern/ey-exhibition-picasso-1932-love-fame-tragedy"
     },
     "note": [
       "Tate, Large Print Guide, зал 4, с. 65, X64218. Совпадают название, техника и точная дата — 8 марта 1932 года. Картину Nude in a Black Armchair художник написал на следующий день.",
@@ -837,7 +875,9 @@ const ON_VIEW=[
       "lot": "15",
       "price": 115000000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6134213"
+      "url": "https://www.christies.com/en/lot/lot-6134213",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-16718-nyr"
     },
     "show": {
       "title": "Picasso. Bleu et rose",
@@ -874,7 +914,9 @@ const ON_VIEW=[
       "price": 40000000,
       "currency": "USD",
       "url": "https://www.christies.com/en/lot/lot-6343225",
-      "extraUrl": "https://www.christies.com/en/stories/21st-century-20th-century-evening-sale-results-november-2021-0c9bdd6b2a514ebabafe790820d713e0"
+      "extraUrl": "https://www.christies.com/en/stories/21st-century-20th-century-evening-sale-results-november-2021-0c9bdd6b2a514ebabafe790820d713e0",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-20095-nyr/browse-lots"
     },
     "note": [
       "Christie’s приводит надпись автора с названием, местом и годом создания. В путеводителе фонда (зал 9, № 11) совпадают название, год и все три материала. В центре картины — фигура в чёрном цилиндре.",
@@ -920,7 +962,9 @@ const ON_VIEW=[
       "from": "2025-09-20",
       "to": "2026-01-18",
       "url": "https://www.royalacademy.org.uk/exhibition/kerry-james-marshall",
-      "extraUrl": "https://www.royalacademy.org.uk/file/2229#page=30"
+      "extraUrl": "https://www.royalacademy.org.uk/file/2229#page=30",
+      "venueId": "london-royal-academy",
+      "venueUrl": "https://www.royalacademy.org.uk/exhibition/kerry-james-marshall"
     },
     "note": [
       "На с. 26 путеводителя Академии указаны Past Times, 1997, акрил и коллаж на холсте. У Маршалла есть и Study for Past Times того же года. Этюд выполнен на бумаге и продан отдельно как лот 207.",
@@ -957,7 +1001,9 @@ const ON_VIEW=[
       "from": "2023-10-18",
       "to": "2024-04-02",
       "url": "https://www.fondationlouisvuitton.fr/en/events/mark-rothko",
-      "extraUrl": "https://presse.fondationlouisvuitton.fr/download/?n=dp-rothko-flv-en-pdf&picid=23489#page=32"
+      "extraUrl": "https://presse.fondationlouisvuitton.fr/download/?n=dp-rothko-flv-en-pdf&picid=23489#page=32",
+      "venueId": "paris-fondation-louis-vuitton",
+      "venueUrl": "https://www.fondationlouisvuitton.fr/en/events/mark-rothko"
     },
     "note": [
       "На с. 32 досье Fondation Louis Vuitton указан No. 7 за 1951 год. У Ротко номера повторяются, поэтому сверили также год с оборота холста, технику и размер вплоть до миллиметра.",
@@ -1248,7 +1294,9 @@ const ON_VIEW=[
       "from": "2026-03-29",
       "to": "2026-06-28",
       "url": "https://www.metmuseum.org/exhibitions/raphael-sublime-poetry",
-      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/f2224b9a5ca5be6b4397b9323231cbec58f688fb.pdf#page=108"
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/f2224b9a5ca5be6b4397b9323231cbec58f688fb.pdf#page=108",
+      "venueId": "new-york-met-fifth-avenue",
+      "venueUrl": "https://www.metmuseum.org/exhibitions/raphael-sublime-poetry"
     },
     "note": [
       "В путеводителе Метрополитен-музея на с. 108 муза названа Полигимнией. Это этюд к «Парнасу». В обоих описаниях указаны чёрный мел, следы припороха и штрихи стилуса. Музей датирует лист 1511–1512 годами, Hammer — примерно 1510 годом.",
@@ -1415,7 +1463,9 @@ const ON_VIEW=[
       "price": 91075000,
       "currency": "USD",
       "url": "https://www.christies.com/en/lot/lot-6205139",
-      "extraUrl": "https://www.christies.com/en/stories/new-york-post-war-results-may-2019-9800aae2fd4b4c95816b5bbe2ab5538c"
+      "extraUrl": "https://www.christies.com/en/stories/new-york-post-war-results-may-2019-9800aae2fd4b4c95816b5bbe2ab5538c",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/en/stories/new-york-post-war-results-may-2019-9800aae2fd4b4c95816b5bbe2ab5538c"
     },
     "show": null,
     "note": [
@@ -1445,7 +1495,9 @@ const ON_VIEW=[
       "price": 58405000,
       "currency": "USD",
       "url": "https://www.christies.com/en/lot/lot-5739099",
-      "extraUrl": "https://www.christies.com/en/stories/in-the-saleroom-jeff-koons-balloon-dog-orange-92e3e2ad2e2a4699b7117e33be3df0f8"
+      "extraUrl": "https://www.christies.com/en/stories/in-the-saleroom-jeff-koons-balloon-dog-orange-92e3e2ad2e2a4699b7117e33be3df0f8",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-2791-nyr"
     },
     "show": null,
     "note": [
@@ -1623,7 +1675,9 @@ const ON_VIEW=[
       "lot": "4C",
       "price": 71350000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6341120"
+      "url": "https://www.christies.com/en/lot/lot-6341120",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-20376-nyr"
     },
     "show": null,
     "note": [
@@ -1652,7 +1706,9 @@ const ON_VIEW=[
       "lot": "11",
       "price": 105730000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6397102"
+      "url": "https://www.christies.com/en/lot/lot-6397102",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-22010-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -1681,7 +1737,9 @@ const ON_VIEW=[
       "lot": "10",
       "price": 84687500,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6134208"
+      "url": "https://www.christies.com/en/lot/lot-6134208",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-16718-nyr"
     },
     "show": null,
     "note": [
@@ -1710,7 +1768,9 @@ const ON_VIEW=[
       "lot": "41",
       "price": 64510000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6397132"
+      "url": "https://www.christies.com/en/lot/lot-6397132",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-22010-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -1739,7 +1799,9 @@ const ON_VIEW=[
       "lot": "27",
       "price": 51915000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6397118"
+      "url": "https://www.christies.com/en/lot/lot-6397118",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-22010-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -1768,7 +1830,9 @@ const ON_VIEW=[
       "lot": "23A",
       "price": 28235000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6585786"
+      "url": "https://www.christies.com/en/lot/lot-6585786",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-24265-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -1860,7 +1924,9 @@ const ON_VIEW=[
       "lot": "13A",
       "price": 95365000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-5946119"
+      "url": "https://www.christies.com/en/lot/lot-5946119",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-3789-nyr"
     },
     "show": null,
     "note": [
@@ -1889,7 +1955,9 @@ const ON_VIEW=[
       "lot": "26A",
       "price": 68260000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6509401"
+      "url": "https://www.christies.com/en/lot/lot-6509401",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-23141-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -1918,7 +1986,9 @@ const ON_VIEW=[
       "lot": "39A",
       "price": 2970000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6316997"
+      "url": "https://www.christies.com/en/lot/lot-6316997",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-20000-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -2123,7 +2193,9 @@ const ON_VIEW=[
       "price": 450312500,
       "currency": "USD",
       "url": "https://www.christies.com/lot/lot-6110563",
-      "extraUrl": "https://www.christies.com/en/stories/leonardo-and-post-war-results-new-york-ad70dd5889e64989a76c94e4358c760d"
+      "extraUrl": "https://www.christies.com/en/stories/leonardo-and-post-war-results-new-york-ad70dd5889e64989a76c94e4358c760d",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/en/stories/leonardo-and-post-war-results-new-york-ad70dd5889e64989a76c94e4358c760d"
     },
     "show": null,
     "comparisonUrl": "https://www.nationalgallery.org.uk/exhibitions/past/leonardo-da-vinci-painter-at-the-court-of-milan",
@@ -2214,7 +2286,9 @@ const ON_VIEW=[
       "price": 5000000,
       "currency": "USD",
       "url": "https://www.sothebys.com/en/buy/auction/2026/magnum-opus-evening-auction/still-life-with-oranges-nuts-and-spices-boxes-of",
-      "extraUrl": "https://www.christies.com/en/lot/lot-5527619"
+      "extraUrl": "https://www.christies.com/en/lot/lot-5527619",
+      "priceUrl": "https://www.sothebys.com/en/search?query=Melendez+Oranges+Sweetmeats&pfilters.dateRange=past",
+      "previousLot": {"house": "Christie’s", "date": "2012-02-09", "lot": "642"}
     },
     "show": null,
     "comparisonUrl": "https://www.nationalgallery.org.uk/paintings/luis-melendez-still-life-with-oranges-and-walnuts",
@@ -2274,7 +2348,9 @@ const ON_VIEW=[
       "price": 121160000,
       "currency": "USD",
       "url": "https://www.christies.com/en/lot/lot-6508394",
-      "date": "2024-11-19"
+      "date": "2024-11-19",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-23870-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -2303,7 +2379,9 @@ const ON_VIEW=[
       "price": 170405000,
       "currency": "USD",
       "url": "https://www.christies.com/en/lot/lot-5946114",
-      "date": "2015-11-09"
+      "date": "2015-11-09",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-3789-nyr"
     },
     "show": null,
     "note": [
@@ -2333,7 +2411,9 @@ const ON_VIEW=[
       "price": 179365000,
       "currency": "USD",
       "url": "https://www.christies.com/en/lot/lot-5895962",
-      "date": "2015-05-11"
+      "date": "2015-05-11",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-3739-nyr"
     },
     "show": null,
     "note": [
@@ -2363,7 +2443,9 @@ const ON_VIEW=[
       "price": 104585000,
       "currency": "USD",
       "url": "https://www.christies.com/en/lot/lot-6397108",
-      "date": "2022-11-09"
+      "date": "2022-11-09",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-22010-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -2577,7 +2659,9 @@ const ON_VIEW=[
       "lot": "27A",
       "price": 73080,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6482275"
+      "url": "https://www.christies.com/en/lot/lot-6482275",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-23171-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -2606,7 +2690,9 @@ const ON_VIEW=[
       "lot": "28A",
       "price": 579600,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6482276"
+      "url": "https://www.christies.com/en/lot/lot-6482276",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-23171-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -2635,7 +2721,9 @@ const ON_VIEW=[
       "lot": "29A",
       "price": 504000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6482277"
+      "url": "https://www.christies.com/en/lot/lot-6482277",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-23171-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -2664,7 +2752,9 @@ const ON_VIEW=[
       "lot": "30A",
       "price": 2470000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6482278"
+      "url": "https://www.christies.com/en/lot/lot-6482278",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-23171-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -2693,7 +2783,9 @@ const ON_VIEW=[
       "lot": "31A",
       "price": 2228000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6482279"
+      "url": "https://www.christies.com/en/lot/lot-6482279",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-23171-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -2722,7 +2814,9 @@ const ON_VIEW=[
       "lot": "32A",
       "price": 5858000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6482280"
+      "url": "https://www.christies.com/en/lot/lot-6482280",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-23171-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -2751,7 +2845,9 @@ const ON_VIEW=[
       "lot": "33A",
       "price": 2954000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6482281"
+      "url": "https://www.christies.com/en/lot/lot-6482281",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-23171-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -2780,7 +2876,9 @@ const ON_VIEW=[
       "lot": "34A",
       "price": 882000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6482282"
+      "url": "https://www.christies.com/en/lot/lot-6482282",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-23171-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -2809,7 +2907,9 @@ const ON_VIEW=[
       "lot": "35A",
       "price": 1623000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6482283"
+      "url": "https://www.christies.com/en/lot/lot-6482283",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-23171-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -2838,7 +2938,9 @@ const ON_VIEW=[
       "lot": "36A",
       "price": 32035000,
       "currency": "USD",
-      "url": "https://www.christies.com/en/lot/lot-6482284"
+      "url": "https://www.christies.com/en/lot/lot-6482284",
+      "venueId": "new-york-christies",
+      "venueUrl": "https://www.christies.com/auction/auction-23171-nyr/browse-lots"
     },
     "show": null,
     "note": [
@@ -2858,6 +2960,7 @@ const ON_VIEW=[
 function ovStatusAt(show,day){
   if(!show)return 'missing';
   if(show.permanent)return 'permanent';
+  if(show.galleryAsOf!==undefined)return show.galleryAsOf===day?'current':'snapshot';
   if(day<show.from)return 'upcoming';
   return day>show.to?'ended':'current';
 }
@@ -2875,6 +2978,12 @@ const ON_VIEW_PLACES={
   Vienna:{ru:'Вена',ll:[16.36,48.2]}, Tokyo:{ru:'Токио',ll:[139.75,35.69]},
   Munich:{ru:'Мюнхен',ll:[11.58,48.14]}, Eugene:{ru:'Юджин',ll:[-123.09,44.05]},
   Taipei:{ru:'Тайбэй',ll:[121.56,25.04]},
+  'Nizhny Novgorod':{ru:'Нижний Новгород',ll:[44.0065,56.3281]},Kazan:{ru:'Казань',ll:[49.1233,55.7963]},
+  Yaroslavl:{ru:'Ярославль',ll:[39.896127,57.627852]},
+  Tula:{ru:'Тула',ll:[37.61701,54.197853]},
+  Yekaterinburg:{ru:'Екатеринбург',ll:[60.5975,56.8389]},Novosibirsk:{ru:'Новосибирск',ll:[82.920302,55.028706]},
+  Saransk:{ru:'Саранск',ll:[45.179702,54.185195]},
+  Perm:{ru:'Пермь',ll:[56.245056,58.013894]},
   Chelyabinsk:{ru:'Челябинск',ll:[61.4,55.16]}, Moscow:{ru:'Москва',ll:[37.6176,55.7558]}, 'Saint Petersburg':{ru:'Санкт-Петербург',ll:[30.3159,59.9391]},
   Venice:{ru:'Венеция',ll:[12.335,45.438]}, Sydney:{ru:'Сидней',ll:[151.21,-33.87]},
   Basel:{ru:'Базель',ll:[7.59,47.56]}, Oxford:{ru:'Оксфорд',ll:[-1.26,51.75]}
