@@ -29,7 +29,7 @@ for f in sorted(ru_dir.glob('*.json')):
         v = v.strip()
         if part == 'ui':
             eng = (en or {}).get(k, k)
-            if eng.count('#') != v.count('#'): dropped.append((f.name, k[:60])); continue
+            if v.count('#') not in (eng.count('#'), eng.count('#') - eng.count('##') if '##' in eng else -1): dropped.append((f.name, k[:60])); continue
             if v != k: pack['ui'][k] = v
         elif part == 'names':   # v36: the painters' names, as the globe and the cards write them (L10N.name)
             if v != k: pack['names'][k] = v

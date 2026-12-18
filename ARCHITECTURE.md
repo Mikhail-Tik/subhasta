@@ -1610,3 +1610,24 @@ its first screen that the page is a film.
   `#school/onview-russia` compares Serov’s accession 1535 with an auctioned drawing.
 - `npm run audit:onview:cities -- --shots` captures the [64 city screens](audit/on-view/cities/README.md)
   after the build. [Evidence](audit/on-view/collections.md) is maintained independently of the browser rendering.
+
+## 54. v67: one platform (18 December 2026)
+- **Registries, not files.** `src/data_platform.js` holds `PL_SCENES` (22 1:1 scenes: id, names, year, place, subject),
+  `PL_SUBJECTS` and `PL_CITIES` (eight cities: quarters and sights with coordinates). `src/data_school_subjects.js`,
+  `src/data_eye_more.js`, `src/data_city_streets.js` (generated) and `src/data_images.js` (`PL_IMG`, from `data/images_enrich.json`)
+  are the other registries. No new files under `docs/` and no new chrono files: the preview's file ceiling is untouched.
+- **Scopes.** Data files sit outside the app's wrapper: they reach the language through `document.documentElement.dataset.lang`
+  or `window.__L10N`, and the artifact test through `window.__plInArtifact` (set in `app.js`). Engines `pl_*.js` are pasted
+  inside the wrapper (build.py) and use `L10N`, `go`, `store` directly.
+- **One occupancy list.** Every label on the World canvas — the mode layer's, `drawCities`, `glbPlacesDraw` (`opts.avoid`) — asks
+  the same `boxes`; the network reserves its circles (and their vault and stone signs) after its own labels.
+- **Deep zoom.** `WD_ZMAX` stays 16; `wdZCap(anchor)` lifts it to `WD_ZDEEP` 4096 within 0.6° of a `PL_CITIES` centre. `drawPlan`
+  fades the ring (×150–230), quarters (×150–760) and points (from ×480); above ×60 the plate is parchment and the country layers
+  stop; scenes link to `chrono/#ground-<id>` (`plSceneHref`, none inside an artifact).
+- **Routes.** `#school/<subject>[/<module>]`, `#school/art-market`, `#eye/{art,geo,lit,sci}`, `#onview/navigator/<city>[/<id>]`.
+  Old lens addresses redirect to the navigator.
+- **Read also.** `ensureReadOn()` adds the block after a view has drawn, so a single document listener handles
+  `.readon [data-go]` and `.spread-nav [data-go]` unless the view already handled the click.
+- **Language.** Russian texts are whole-node entries keyed with `#` for numbers, filled in order; `navL()` reads the Navigator's
+  research by exact text. Polity names live in `pack.pol` and are read by `wdPol`; plain city names in `pack.ui` override them.
+

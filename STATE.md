@@ -18,6 +18,41 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v67 (18 Dec 2026): one platform — the World's labels and deep zoom, a city navigator in ON VIEW, a school of six subjects, the Eye
+  for school, living «Read also» links, a Russian pack of 13 000 texts.** Chrono untouched (schema 2.6, the 1:1 scenes, budgets).
+  - **World.** Network (СЕТЬ): proportional city circles that fold into a head with «+N» when they touch; money and corridor sums
+    only on a touch or from ×4; the map's own names keep off the market's circles and labels (one occupancy list for every layer);
+    no landmark engravings there. Then (ТОГДА): a historical label wins the click over a river or sea name. Cards: raw coordinates and
+    service notes behind «Источник +». **Deep zoom** to ×4096 over eight cities (`PL_CITIES` in `src/data_platform.js`: Moscow,
+    St Petersburg, Paris, London, Rome, Vienna, Yerevan, Kyiv): the city ring opens into quarters, then museums, theatres,
+    embankments and the 1:1 scenes (gold diamonds) with a scale bar; a point's card says what is on (ON VIEW), what is near on foot
+    and «Войти в 1:1». Frame ≈16 ms at ×16–×1500. RU leads for Now, Net and Shifts; the top lot through the names table.
+  - **ON VIEW.** The City Lens sonar is gone; «Навигатор по городу» (`src/pl_city_streets.js`, `#onview/navigator/<city>`) shows
+    district chips and a street plan with exact venue pins, clusters, «≈ N мин» on foot and a 1:1 door. Base geography from
+    OpenStreetMap (ODbL, credited): the Moskva river; St Petersburg's water, canals and main streets (`tools/gen_city_streets.py`).
+  - **School.** Six subjects — history, geography, literature, social studies, art and МХК, science — 26 modules, 105 tasks
+    (choice, order, match, typed), each with «Исследовать в 1:1», «На глобусе», «Проверить себя в Глазе»
+    (`src/data_school_subjects.js`, `src/pl_school_subjects.js`). The auction curriculum moved to «Арт-рынок и провенанс»
+    (`#school/art-market`).
+  - **Eye.** Four school games: Art (93 pictures), Geography (55 places: landmarks, view paintings, 1:1 scenes; pin or name),
+    Literature (29 RU / 25 EN lines in the original), Science (26 discoveries, dates in two styles). Every round ends with «Закрепить
+    тему в Школе →» and «Открыть улицу 1:1 →».
+  - **Links.** Every «Read also» card on the site was dead (the block is added after the views bind); one document listener in
+    `src/app.js` now opens them — 121 cards in 37 views, checked by click. The Navigator writes its Russian itself; long rules and
+    method sit in «Источник» / «Методология» drawers.
+  - **Images.** `tools/enrich_images.py` matches CC0 records of NGA (GitHub), Cleveland (Git LFS) and the Art Institute of Chicago
+    (S3 dump) by artist, title, year, holder and uniqueness: 2 exact matches (Seurat «La Grande Jatte», Dong Qichang) and 459
+    «other works by the artist» in open collections, shown as such (ON VIEW work pages, the Then year card, the Eye's Hand pool);
+    museum frames stay. The Met, Rijksmuseum and the museum APIs were not reachable from the build machine.
+  - **Russian.** `data/i18n/ru/ui-v67-*.json`: 1 444 place names, 4 852 Net research texts, 2 325 texts of Today, Walls,
+    Transformation, Playbooks and Lexicon, the Navigator's research for 34 jurisdictions, the School's market curriculum.
+    `gen_i18n.py` accepts a key whose literal «#» precedes a number («Radio #2» → «Radio №2»). The pack's polity names no longer
+    rename cities (Venice, Naples, Novgorod, Pskov, Ryazan…). Colophon bilingual.
+  - **Open:** the RU pack changed — upload it again to both artifacts (`data/i18n_assets.json`, `.sha`); the runtime audit's four
+    failures (a `classList` exception in its error pass, 320 px overflow on the Floor, the rail's end at 2022, axe contrast) were
+    already on the previous main; `audit:onview` counts the new artist strip inside `.ov-object`; Transformation still English-first
+    in RU; the owner's saved environment «subhasta» (with the museum hosts) could not be switched to from a session — its summary is
+    too long for the approval prompt.
 - **Time machine, step 3 (16 Dec 2026): schema 2.6 approved; architecture, water, trees, streets; seven new 1:1 scenes; bundles.**
   The owner approved schema 2.6 (CLAUDE.md, «Решения автора проекта (16 декабря 2026 г.)»), additive over 2.5; every scene, Vienna
   1759 included, names `'2.6'`.

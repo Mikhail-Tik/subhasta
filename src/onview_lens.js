@@ -1,4 +1,6 @@
-/* City Lens. A bearing is a line of sight, never a walking instruction.
+/* A walk's stop (formerly City Lens). v67: the bearing sonar (dial, azimuth, compass, camera) is retired from the screen; the stop shows
+   the venue, the way on foot (≈ minutes, straight line) and the tasks. The city at large is the navigator (pl_city_streets.js).
+   A bearing is a line of sight, never a walking instruction.
    Only public venue keys enter the address. Sensor state is scoped to this view. */
 /** @typedef {{lat:number,lon:number}} OvPosition */
 /** @param {OvPosition} from @param {OvPosition} to */
@@ -400,7 +402,7 @@ function ovFieldView(el){
   let target;
   el.innerHTML=ovHeader()+`<div class="ow ol">
     <div class="ow-bar">
-      <select id="ol-city" aria-label="${t('Город визира','Viewfinder city')}">${cities.map(c=>`<option value="${c}">${esc(ovCity(c))}</option>`).join('')}</select>
+      <select id="ol-city" aria-label="${t('Город','City')}">${cities.map(c=>`<option value="${c}">${esc(ovCity(c))}</option>`).join('')}</select>
       <div class="ow-lenses">${OV_LENSES.map(l=>`<button data-ol-lens="${l.lensId}">${t(...l.name)}</button>`).join('')}</div>
       <div class="ol-tabs"><button data-ol-layer="globe">${t('Глобус','Globe')}</button><button data-ol-layer="map">${t('План города','City map')}</button></div>
     </div>
@@ -408,10 +410,10 @@ function ovFieldView(el){
     <div id="ol-route"></div>
     <div class="ol-stage">
       <div class="ol-left">${ovMapShell(true)}<div id="ol-map" class="ow-chart" hidden></div></div>
-      <section class="ol-scope" aria-label="${t('Визир направления','Bearing viewfinder')}">
+      <section class="ol-scope" aria-label="${t('Остановка','Stop')}">
         <video id="ol-video" muted playsinline hidden></video>
         <div class="ol-reticle">
-          <div class="ow-row"><span>City Lens</span><span id="ol-mode"></span></div>
+          <div class="ow-row"><span>${t('Остановка прогулки','Walk stop')}</span><span id="ol-mode"></span></div>
           <div class="ol-radar">
             <svg viewBox="-150 -122 300 244" aria-hidden="true">
               <path d="M-142 0H142M0-113V113" stroke="currentColor" opacity=".22"/>
@@ -510,7 +512,7 @@ function ovFieldView(el){
       accuracy?t('В пределах точности','Within accuracy'):s.route&&s.target===s.route.stops[0]?t('Старт','Start'):t('У цели','At target');
     pointer.style.visibility=stationary?'hidden':'visible';
     write(angle,stationary?'':directions[Math.round(bearing/45)%8]+' '+degrees(bearing));
-    write(range,arrow?(accuracy?'≈ ':'')+ovLength(metres):'');
+    write(range,!arrow?'':metres<20?(stationary||t('У цели','At target')):ovxWalk(metres)+t(' пешком',' on foot')+' · '+ovLength(metres));
     cone.removeAttribute('d');caption.textContent='';
     if(target&&accuracy){
       if(metres<=Math.max(5,accuracy)){
@@ -532,7 +534,7 @@ function ovFieldView(el){
     const from=String(departure()+1).padStart(2,'0');
     $('#ol-reference',el).textContent=!target?'':accuracy?t('По прямой от вас · GPS ± ','Straight line from you · GPS ± ')+ovLength(accuracy):
       s.route?t('По прямой от точки ','Straight line from stop ')+from:t('По прямой от центра города','Straight line from city centre');
-    $('#ol-origin',el).textContent=accuracy?t('Моя позиция','My location')+' ± '+ovLength(accuracy)+'.':s.route?t('Симуляция от точки ','Simulated from stop ')+from+' · '+ovVenueName(ovVenue(s.route.stops[departure()]))+'.':t('Симуляция от точки','Simulation from')+' '+origin.lat.toFixed(4)+'°, '+origin.lon.toFixed(4)+'°. ';
+    $('#ol-origin',el).textContent=accuracy?t('Моя позиция','My location')+' ± '+ovLength(accuracy)+'.':s.route?t('Симуляция от точки ','Simulated from stop ')+from+' · '+ovVenueName(ovVenue(s.route.stops[departure()]))+'.':t('Расстояния — от центра города.','Distances from the city centre.')+' ';
     $$('[data-ol-id]',el).forEach(b=>{
       if(b.dataset.olId&&b.lastElementChild)b.lastElementChild.textContent=ovLength(distance(ovVenue(b.dataset.olId)).metres);
     });
@@ -713,15 +715,15 @@ function ovFieldView(el){
     // Keep the calendar day in this tab. A shared point has no visit date.
     const visit=arrival?.day||(!s.route&&!s.point&&event&&ovDiary.event===event?ovDiary.day||ovDays.get(v.city)||NOW:'');
     panel.innerHTML=`<article data-venue-id="${bridge.venueId}" data-route-id="${bridge.routeId}" data-lens-id="${bridge.lensId}" data-lat="${bridge.lat}" data-lon="${bridge.lon}">
-      <div class="ow-row"><span>${esc(ovCity(v.city))}</span><span>${bridge.lat.toFixed(5)}° · ${bridge.lon.toFixed(5)}°</span></div>
+      <div class="ow-row"><span>${esc(ovCity(v.city))}</span><span>${esc(ovxDistrictOf(v.venueId)?.name||ovxKind(v.venueId))}</span></div>
       <h2>${esc(ovVenueName(v))}</h2>${ovSource(v.url,t(...v.address)+' →')}
       ${s.point?'':ovVisitWarning(v,visit||p.when.slice(0,10)||ovDays.get(v.city)||NOW,s.eventId?ovEventIndex.get(s.eventId):ovStopProgramme(p,v.venueId))}
       ${ovWaitLine(bound,times)}
       ${arrival&&ovEntryRisk(arrival)?`<p class="ow-unconfirmed">${t('Пешком без остановок','Walking without stops')} · ${esc(ovArrivalClock(arrival,p.when.slice(0,10)))} · ${esc(ovArrivalLabel(arrival))}</p>`:''}
       ${v.outdoorStop&&!s.point?`<p>${esc(t(...v.outdoorStop))}</p>`:''}
       <div class="ol-links">${s.point?'':`<a href="#onview/${s.guest?'join':'walk'}/${ovEncode(p)}" >${s.route?t('К прогулке','Back to walk'):t('Собрать прогулку','Plan a walk')} →</a>`}
-        <button disabled>${t('На улицу 1:1 · Chrono · скоро','Street 1:1 · Chrono · soon')}</button>
-        <button disabled>${t('Виртуальный зал · скоро','Virtual gallery · soon')}</button></div>
+        <a href="${ovxHref(v)}">${t('Площадка на плане города','The venue on the city plan')} →</a>
+        ${ovxScene(v)?plSceneLink(ovxScene(v).id,L10N.lang==='ru'):''}</div>
       ${s.route||s.point?'':ovExtendWalk(v.venueId,s.eventId||s.workId)}${s.point&&!event?'':ovFieldNote(v,p,visit,!!s.point)}
     </article>`;
     if(!s.point)ovDuetEntry($('.ol-links',panel),ovDuetList([v.venueId],[event?.id||ovStopProgramme(p,v.venueId)?.id||'']));
@@ -802,7 +804,7 @@ function ovFieldView(el){
     bar.innerHTML=s.route?`<a href="#onview/${s.guest?'join':'walk'}/${ovEncode(s.route)}" >← ${esc(ovWalkTitle(s.route))}</a><button>${t('Показать весь город','Explore the city')}</button>`:'';
     if(s.route)$('button',bar).onclick=()=>{s.route=undefined;s.guest=false;changeLens(s.lensId);};
     if(local.length){
-      bar.insertAdjacentHTML('beforeend',`<button id="ol-jump">${t('К визиру','Viewfinder')} ↓</button>`);
+      bar.insertAdjacentHTML('beforeend',`<button id="ol-jump">${t('К остановке','To the stop')} ↓</button>`);
       $('#ol-jump',bar).onclick=()=>{focusEl(slider);scrollToEl($('.ol-scope',el));};
     }
     choose(s.target,false);

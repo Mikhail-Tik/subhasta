@@ -103,12 +103,119 @@ function ovRouteStart(w){
 }
 /** @param {OnViewPin|undefined} w */
 const ovDestination=w=>w&&'destination' in w?w.destination:w&&'show' in w?w.show?.city||'':'';
+/* v67 ON VIEW: Russian names for works and holders that carry no titleRu in the validated records (src/data_onview*.js stays as
+   validated). #v-onview is outside the page dictionary (data-l10n="no"), so the map is read here. Titles translated by the editors. */
+const OVX_RU=new Map(Object.entries({
+  "Portrait of an Artist (Pool with Two Figures)":"Портрет художника (Бассейн с двумя фигурами)",
+  "Meules":"Стога",
+  "Jeune homme à sa fenêtre":"Молодой человек у окна",
+  "Verger avec cyprès":"Фруктовый сад с кипарисами",
+  "Les Distractions de Dagobert":"Забавы Дагоберта",
+  "Le Parlement, soleil couchant":"Парламент. Заход солнца",
+  "Portrait of a Young Man Holding a Roundel":"Портрет молодого человека с медальоном",
+  "L’Estaque aux toits rouges":"Эстак с красными крышами",
+  "Judith with the Head of Holofernes":"Юдифь с головой Олоферна",
+  "Venice, View of the Grand Canal Looking East with Santa Maria della Salute":"Венеция. Вид на Большой канал к востоку и церковь Санта-Мария-делла-Салюте",
+  "The Scream":"Крик",
+  "Untitled":"Без названия",
+  "La Montagne Sainte-Victoire":"Гора Сент-Виктуар",
+  "Shot Sage Blue Marilyn":"Простреленная шалфейно-голубая Мэрилин",
+  "Les Poseuses, Ensemble (Petite version)":"Натурщицы. Общий вид (малый вариант)",
+  "Piles de romans parisiens et roses dans une verre (Romans parisiens)":"Стопки парижских романов и розы в стакане (Парижские романы)",
+  "Abstraktes Bild (649-2)":"Абстрактная картина (649-2)",
+  "Les canots amarrés":"Лодки у причала",
+  "Triptych Inspired by the Oresteia of Aeschylus":"Триптих по мотивам «Орестеи» Эсхила",
+  "Nude, Green Leaves and Bust":"Обнажённая, зелёные листья и бюст",
+  "Fillette à la corbeille fleurie":"Девочка с корзиной цветов",
+  "The Guilt of Gold Teeth":"Вина золотых зубов",
+  "Past Times":"Былые времена",
+  "Untitled (devil)":"Без названия (дьявол)",
+  "Christiane und Kerstin":"Кристиана и Керстин",
+  "Colmar (I–V)":"Кольмар (I–V)",
+  "Propped":"Подпёртая",
+  "Woman with Flowered Hat":"Женщина в шляпе с цветами",
+  "Love is in the Bin":"Любовь в мусорной корзине",
+  "Portrait of a Man with Arms Akimbo":"Портрет мужчины, подбоченившегося",
+  "Head of a Muse":"Голова музы",
+  "The Massacre of the Innocents":"Избиение младенцев",
+  "Le Nez":"Нос",
+  "Orange, Red, Yellow":"Оранжевый, красный, жёлтый",
+  "Infinity-Nets (RAZX)":"Сети бесконечности (RAZX)",
+  "Rabbit":"Кролик",
+  "Balloon Dog (Orange)":"Собака из воздушного шарика (оранжевая)",
+  "The Splash":"Всплеск",
+  "Portrait of George Dyer Talking":"Портрет Джорджа Дайера, говорящего",
+  "Flowers (10 sheets)":"Цветы (10 листов)",
+  "Herr Uecker":"Господин Юккер",
+  "Cabanes de bois parmi les oliviers et cyprès":"Деревянные хижины среди олив и кипарисов",
+  "Maternité II":"Материнство II",
+  "Nymphéas en fleur":"Цветущие кувшинки",
+  "Waterloo Bridge, soleil voilé":"Мост Ватерлоо. Солнце в тумане",
+  "Le Grand Canal à Venise":"Большой канал в Венеции",
+  "La femme aux lilas (portrait de Nini Lopez)":"Женщина с сиренью (портрет Нини Лопес)",
+  "La Moisson en Provence":"Жатва в Провансе",
+  "Game Changer":"Меняющий правила игры",
+  "Nurse":"Медсестра",
+  "Standard Station, Ten-Cent Western Being Torn in Half":"Заправка Standard и разорванный пополам десятицентовый вестерн",
+  "The Fishermen":"Рыбаки",
+  "Knife Behind Back":"Нож за спиной",
+  "05.06.80 – Triptyque":"05.06.80 — Триптих",
+  "There’ll be bluebirds":"Будут синие птицы",
+  "We Woke in Mourning Jus Tha Same":"Мы всё равно проснулись в трауре",
+  "Salvator Mundi":"Спаситель мира",
+  "Head of a Bear":"Голова медведя",
+  "Venice, the Return of the Bucintoro on Ascension Day":"Венеция. Возвращение Бучинторо в день Вознесения",
+  "Still Life with Oranges, Nuts and Spices, Boxes of Sweetmeats, a Jug, and a Cask":"Натюрморт с апельсинами, орехами и пряностями, коробками сладостей, кувшином и бочонком",
+  "Portrait of a gentleman, half-length, in black, his right hand resting on a book":"Поясной портрет господина в чёрном, правая рука на книге",
+  "L’empire des lumières":"Империя света",
+  "Nu couché":"Лежащая обнажённая",
+  "Les femmes d’Alger (Version “O”)":"Алжирские женщины (версия «O»)",
+  "Birch Forest":"Берёзовая роща",
+  "Léda et le cygne":"Леда и лебедь",
+  "La Clairière (Composition avec neuf figures)":"Поляна (Композиция с девятью фигурами)",
+  "Bildnis Elisabeth Lederer (Portrait of Elisabeth Lederer)":"Портрет Элизабет Ледерер",
+  "Dame mit Fächer":"Дама с веером",
+  "Femme à la montre":"Женщина с часами",
+  "Sankthansnatt (Midsummer Night)":"Иванова ночь",
+  "Untitled 4 (two windows)":"Без названия 4 (два окна)",
+  "Sally and Miu-Miu":"Салли и Мю-Мю",
+  "Flower Market":"Цветочный рынок",
+  "Matthew":"Мэттью",
+  "Lost Boys - AKA Black Tony":"Потерянные мальчики — он же Чёрный Тони",
+  "Mumbaphilia (J.E.)":"Мумбафилия (Дж. Э.)",
+  "Black Allegiance to the Cunning":"Чёрная преданность хитроумию",
+  "In the Service of Others":"На службе другим",
+  "Portrait of Mikey Piñero at Ridge Street and Stanton":"Портрет Майки Пиньеро на углу Ридж-стрит и Стэнтон",
+  "The Italian Version of Popeye has no Pork in his Diet":"В итальянской версии Попай не ест свинины",
+  "Public Domain":"Общественное достояние",
+  "The Met":"Метрополитен-музей",
+  "The Metropolitan Museum of Art":"Метрополитен-музей",
+  "Tate Modern":"Тейт Модерн",
+  "Musée d’Orsay":"Музей Орсе",
+  "Royal Academy of Arts":"Королевская академия художеств",
+  "National Portrait Gallery":"Национальная портретная галерея",
+  "Fondation Beyeler":"Фонд Бейелер",
+  "Fondation Louis Vuitton":"Фонд Louis Vuitton",
+  "Seattle Art Museum":"Художественный музей Сиэтла",
+  "J. Paul Getty Museum":"Музей Пола Гетти",
+  "Pola Museum of Art":"Художественный музей Пола",
+  "Jordan Schnitzer Museum of Art":"Художественный музей Джордана Шницера",
+  "Art Gallery of Ontario":"Художественная галерея Онтарио",
+  "Grand Palais":"Гран-Пале",
+  "Institut Giacometti":"Институт Джакометти",
+  "Museum of Contemporary Art, Taipei":"Музей современного искусства, Тайбэй",
+  "National Museum of Art, Japan · The National Museum of Western Art, Tokyo, P.2024-0005":"Национальный музей западного искусства, Токио, P.2024-0005",
+  "Museum Barberini":"Музей Барберини",
+  "National Museum of Art, Japan · The National Museum of Western Art, Tokyo":"Национальный музей западного искусства, Токио"
+}));
+/** @param {string} s */
+const ovxRu=s=>ovText(OVX_RU.get(s)||s,s);
 /** @param {OnViewItem} w */
-const ovTitle=w=>ovText(w.titleRu||w.title,w.title);
+const ovTitle=w=>ovText(w.titleRu||OVX_RU.get(w.title)||w.title,w.title);
 /** @param {OnViewShow} x */
 const ovShowName=x=>ovText(x.titleRu||x.title,x.title);
 /** @param {OnViewShow} x */
-const ovHall=x=>x.venueId?ovText(...ovVenue(x.venueId).name):ovText(x.venueRu||x.venue,x.venue);
+const ovHall=x=>x.venueId?ovText(...ovVenue(x.venueId).name):ovText(x.venueRu||OVX_RU.get(x.venue)||x.venue,x.venue);
 /** @param {OnViewEvent} event */
 function ovEventStatus(event){
   const day=ovDays.get(ovOrigin(event))||NOW;
@@ -237,6 +344,11 @@ function ovOpen(path=''){
     !ovTrip.invite&&ovTrip.plan?.subject===ovDayDraft.event.id;
   ovOpenPair(path);
   ovOpenPerson(path);
+  // v67: the city navigator (pl_city_streets.js) answers #onview/navigator/… and City Lens's old venue addresses
+  if(ovxOpen(path)){
+    ovField.active=false;ovTrip.plan=undefined;ovState.work=undefined;ovState.calendar=false;
+    return;
+  }
   if(ovFieldOpen(path))return;
   if(ovWalkOpen(path)){ovState.work=undefined;return;}
   const fromWork=!!ovState.work;
@@ -291,6 +403,7 @@ function ovHash(){
   if(ovPerson?.story)return 'onview/connections/'+ovPerson.person.id+'/'+ovPerson.story.to.id+'/'+(ovPerson.story.index+1);
   if(ovPerson)return 'onview/people/'+ovPerson.person.id+'/'+ovPerson.link.workId;
   if(ovPair)return 'onview/compare/'+ovPair.map(w=>w.id).join('/');
+  if(ovxNav.active)return ovxNavHash();
   if(ovField.active)return ovFieldHash();
   if(ovTrip.plan)return ovWalkHash();
   if(ovState.work)return 'onview/'+ovState.work.id;
@@ -311,17 +424,30 @@ function ovHeader(){
   const t=ovText,calendar=ovState.calendar;
   return `<header class="ov-head"><div><h1>ON VIEW</h1><p>${t('Собрания, торги и выставки','Collections, auctions and exhibitions')}</p></div>
     <div class="ov-modes">${[t('Маршруты работ','Artwork routes'),t('Афиша и события городов','City calendar')].map((name,i)=>
-      `<button aria-pressed="${!ovField.active&&!ovTrip.plan&&calendar===!!i}" data-ov-layer="${i}">${ovIcon(i?'calendar':'globe')} ${name}</button>`).join('')}<button data-ov-layer="2" aria-pressed="${!!ovTrip.plan}">${t('Прогулки','Walks')}</button><button data-ov-layer="3" aria-pressed="${ovField.active}">City Lens</button></div></header>`;
+      `<button aria-pressed="${!ovxNav.active&&!ovField.active&&!ovTrip.plan&&calendar===!!i}" data-ov-layer="${i}">${ovIcon(i?'calendar':'globe')} ${name}</button>`).join('')}<button data-ov-layer="2" aria-pressed="${!ovxNav.active&&(!!ovTrip.plan||ovField.active)}">${t('Прогулки','Walks')}</button><button data-ov-layer="3" aria-pressed="${ovxNav.active}">${t('Навигатор по городу','City navigator')}</button></div></header>`;
 }
 /** @param {HTMLElement} el */
 function ovBindLayers(el){
   $$('[data-ov-layer]',el).forEach(b=>b.onclick=()=>{
     const calendar=b.dataset.ovLayer==='1';
     if(b.dataset.ovLayer==='3'){
-      if(ovField.active)return;
-      const city=(ovState.calendar?ovDiary.city:ovState.city)||'Moscow';
-      if(!ovTrip.plan&&ovState.calendar&&ovDiary.event){location.hash=ovEventLens(ovDiary.event);return;}
-      location.hash=ovTrip.plan?ovFieldLink(ovTrip.plan):'onview/lens/'+(ovSlugs[city]||'moscow')+'/art';
+      // v67: the city navigator replaces City Lens's bearing finder
+      if(ovxNav.active)return;
+      const stop=ovField.active?ovVenues.get(ovField.target):ovTrip.plan?ovVenues.get(ovTrip.plan.stops[0]):undefined;
+      const event=!ovTrip.plan&&ovState.calendar?ovDiary.event:undefined;
+      const venue=stop||(event?ovVenues.get(event.venueId):undefined);
+      const city=venue?.city||(ovField.active?ovField.city:(ovState.calendar?ovDiary.city:ovState.city))||'Moscow';
+      location.hash='onview/navigator/'+ovxSlug(OV_VENUES.some(v=>v.city===city)?city:'Moscow')+(venue?'/'+venue.venueId:'');
+      return;
+    }
+    if(ovxNav.active){
+      const city=ovxNav.city,slug=ovxSlug(city),v=ovVenues.get(ovxNav.venue);
+      if(b.dataset.ovLayer==='2'){
+        const route=OV_WALKS.find(r=>ovVenue(r.stops[0]).city===city);
+        location.hash='onview/plan/'+(v?.venueId||route?.routeId||OV_VENUES.find(x=>x.city===city)?.venueId||'volkhonka');return;
+      }
+      if(calendar){location.hash=OV_EVENTS.some(e=>ovOrigin(e)===city)?'onview/events/'+slug:'onview/events';return;}
+      location.hash=ovRussia.includes(city)?'onview/russia/'+slug:ovAllCities.includes(city)?'onview/city/'+slug:'onview';
       return;
     }
     if(ovField.active){
@@ -388,9 +514,33 @@ function ovBuildings(city,records,selected,apply){
     counts.set(id,group);
   }
   el.hidden=!counts.size;
-  if(!counts.size){el.innerHTML='';return;}
+  if(!counts.size){el.innerHTML='';el.classList.toggle('ovx-street',false);return;}
   const groups=[...counts].sort((a,b)=>b[1].live-a[1].live||b[1].total-a[1].total);
   const active=groups.reduce((sum,[,v])=>sum+v.live,0);
+  // v67: Moscow and St Petersburg open on their street plan (pl_city_streets.js), above the globe
+  if(ovxStreetCity(city)&&groups.length>1){
+    const liveSet=new Set(groups.filter(([,g])=>g.live).map(([id])=>id));
+    el.classList.toggle('ovx-street',true);
+    if(!el.querySelector(':scope > .ovx-embed'))el.innerHTML='<div class="ovx-embed-head"></div><div class="ovx-embed"></div><div class="ov-venues ovx-embed-list"></div>';
+    $('.ovx-embed-head',el).innerHTML=`<h2>${esc(ovCity(city))}</h2><small>${t('Площадок','Venues')} · ${groups.length} <span>${t('Сейчас','On now')} · ${active}</span></small>
+      <a class="ovx-go" href="#onview/navigator/${ovxSlug(city)}${selected?'/'+selected:''}">${t('Навигатор по городу','City navigator')} →</a>`;
+    $('.ovx-embed-list',el).innerHTML=groups.map(([id,count])=>{
+      const v=ovVenue(id);
+      return `<button type="button" class="${count.live?'live':''}" data-ov-building="${id}" aria-pressed="${selected===id}" title="${esc(t(...v.address))}">
+        ${esc(ovVenueName(v))} <b>${count.total}</b>${count.live?`<small>${t('Сейчас','On now')} · ${count.live}</small>`:''}</button>`;
+    }).join('');
+    const atlas=el.parentElement?.querySelector(':scope > .ov-atlas');
+    if(atlas&&(atlas.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING))atlas.before(el);
+    ovxBuildingsPlan(el,city,groups.map(([id])=>id),selected,liveSet,apply);
+    $$('[data-ov-building]',el).forEach(b=>b.onclick=()=>{
+      const id=b.dataset.ovBuilding||'';
+      apply(id===selected?'':id);
+      const next=$('[data-ov-building="'+id+'"]',el);
+      if(next)focusEl(next);
+    });
+    return;
+  }
+  el.classList.toggle('ovx-street',false);
   const inset=ovInset(groups.map(([id])=>id),selected,new Set(groups.filter(([,g])=>g.live).map(([id])=>id)));
   el.innerHTML=`<div><h2>${esc(ovCity(city))}</h2><small>${t('Площадок','Venues')} · ${groups.length} <span>${t('Сейчас','On now')} · ${active}</span></small>${inset}</div>
     <div class="ov-venues">${groups.map(([id,count],i)=>{
@@ -716,7 +866,7 @@ function ovCalendar(el){
       ${ovProgrammeTerms(e,true,visit)}
       ${starts?ovDayPanel(e,diary.day,starts):''}
       ${ovCastList(e,diary.day)}
-      <a class="ov-event-lens" href="#${ovEventLens(e)}">City Lens · ${t('Показать площадку','Show venue')} →</a>
+      <a class="ov-event-lens" href="${ovxHref(ovVenue(e.venueId))}">${t('Площадка на плане города','The venue on the city plan')} →</a>
       ${ovExtendWalk(v.venueId,e.id)}
       ${ovDoor(e,diary.day)}
       ${e.description.map(par=>`<p class="ov-blurb">${esc(t(...par))}</p>`).join('')}
@@ -928,7 +1078,7 @@ function ovMuseumRecord(el,w){
       <h1>${esc(ovTitle(w))}</h1><p class="ov-medium">${esc(t(...w.medium))} · ${esc(ovSize(w))}${m.inventory?' · '+t('Инв. ','Inv. ')+esc(m.inventory):''}</p>
       ${ovSizeNote(w)}
       <div class="ow-entry-line">${ovWalkJump()}
-      ${site?`<a class="ov-work-lens" href="#${ovVenueLens(ovVenue(site))}/work/${w.id}">City Lens · ${exhibition?t('Адрес показа','Display venue'):t('Адрес собрания','Collection venue')} →</a>`:''}</div>
+      ${site?`<a class="ov-work-lens" href="${ovxHref(ovVenue(site))}">${exhibition?t('Место показа на плане города','The display venue on the city plan'):t('Собрание на плане города','The collection on the city plan')} →</a>`:''}</div>
     </header>
     <div class="ov-diptych">
       <div class="ov-object">${ovFrame(w)}${ovCredit(w,true)}</div>
@@ -1097,13 +1247,13 @@ function ovInset(ids,selected,live,route=false,indexed=false){
     ${leaders.join('')}${callout}
     <path fill="var(--ov-night)" d="M227 40h34v18h-34Z"/>
     <path d="M251 55v-12l-4 6m4-6 4 6" stroke="currentColor" fill="none"/>
-    <text x="237" y="54">N</text>
+    <text x="237" y="54">${ovText('С','N')}</text>
     <path fill="var(--ov-night)" d="M43 ${height-60}h${55+k*scale}v18H43Z"/>
     <path class="ov-ruler" d="M45 ${height-55}v5h${k*scale}v-5" stroke="currentColor" fill="none"/>
     <text class="ov-scale" x="${53+k*scale}" y="${height-47}">${ovLength(scale*1000)}</text>`:`
     <path class="ov-grid" d="M0 42.5H300M0 85H300M0 127.5H300M75 0V${height}M150 0V${height}M225 0V${height}"/>
     <path d="M283 29v-17l-4 6m4-6 4 6" stroke="currentColor" fill="none"/>
     <path class="ov-ruler" d="M12 ${height-21}v5h${k*scale}v-5" stroke="currentColor" fill="none"/>
-    <text x="283" y="41">N</text><text class="ov-scale" x="${21+k*scale}" y="${height-13}">${ovLength(scale*1000)}</text>
+    <text x="283" y="41">${ovText('С','N')}</text><text class="ov-scale" x="${21+k*scale}" y="${height-13}">${ovLength(scale*1000)}</text>
     ${trail}${leaders.join('')}`}${labels.join('')}</svg>`;
 }

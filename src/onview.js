@@ -258,17 +258,19 @@ function ovFrame(w,hideArtist=false){
 }
 /** @param {OnViewItem} w @param {boolean} [large] */
 function ovCredit(w,large=false){
+  /* v67 images: on a work's page, the museum's open image of the object or the artist's other works in open collections (src/data_images.js) */
+  if(large&&!ovCredit.pl&&typeof plImgOvPanel==='function'){ovCredit.pl=1;try{return ovCredit(w,true)+plImgOvPanel(w);}finally{ovCredit.pl=0;}}
   const t=ovText,img=w.image;
   if(img){
     const record=w.collection?.inventory?t('Музейная запись','Museum record')+' · '+w.collection.inventory:
       t('Источник о работе','Source for this work');
-    return `<small class="ov-credit">${ovSource(img.rights,img.credit)} · ${ovSource(img.licenseUrl,img.license)}${img.caption?' · '+esc(t(...img.caption)):''}${large?' · '+ovSource(img.url,record):''}</small>`;
+    return `<small class="ov-credit">${ovSource(img.rights,img.credit)} · ${ovSource(img.licenseUrl,ovxRu(img.license))}${img.caption?' · '+esc(t(...img.caption)):''}${large?' · '+ovSource(img.url,record):''}</small>`;
   }
   const model=t('Пропорции работы','Proportional model');
   if(w.collection)return `<small class="ov-credit">${model} · ${ovSource(w.collection.url,large?t('Музейный каталог','Museum catalogue'):ovVenueName(ovCollectionOwner(w.collection)))}</small>`;
   const source=w.show?.url;
   return `<small class="ov-credit">${model} · ${large?ovSource(source||ovSaleDocuments(w.sale).lot,
-      source?t('Работа у организатора','Organiser’s record'):t('Аукционный каталог','Auction catalogue')):source?ovSource(source,w.show?.venue||''):esc(ovSize(w))}</small>`;
+      source?t('Работа у организатора','Organiser’s record'):t('Аукционный каталог','Auction catalogue')):source?ovSource(source,ovxRu(w.show?.venue||'')):esc(ovSize(w))}</small>`;
 }
 /** @param {OnViewItem} w */
 function ovRow(w){
@@ -647,6 +649,7 @@ function renderOnView(){
   else if(ovPerson?.story)ovConnectionView(el,ovPerson.person,ovPerson.story.to,ovPerson.story.index);
   else if(ovPerson)ovPersonView(el,ovPerson.person,ovPerson.link);
   else if(ovPair)ovCompareView(el,ovPair);
+  else if(ovxNav.active)ovxNavView(el);
   else if(ovField.active)ovFieldView(el);
   else if(ovTrip.plan)ovWalkView(el,ovTrip.plan);
   else if(ovState.work?.collection)ovMuseumRecord(el,ovState.work);

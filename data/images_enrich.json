@@ -1,0 +1,5164 @@
+{
+ "asof": "2026-12-18",
+ "tool": "tools/enrich_images.py",
+ "datasets": {
+  "n": {
+   "museum": "National Gallery of Art, Washington",
+   "source": "https://github.com/NationalGalleryOfArt/opendata",
+   "licence": "CC0",
+   "objects_with_open_image": 63880,
+   "image_template": "https://api.nga.gov/iiif/{img}/full/!1200,1200/0/default.jpg",
+   "page_template": "https://www.nga.gov/collection/art-object-page.{id}.html"
+  },
+  "c": {
+   "museum": "Cleveland Museum of Art",
+   "source": "https://github.com/ClevelandMuseumArt/openaccess",
+   "licence": "CC0",
+   "objects_with_open_image": 41874,
+   "image_template": "https://openaccess-cdn.clevelandart.org/{img}/{img}_web.jpg",
+   "page_template": "https://clevelandart.org/art/{id}"
+  },
+  "a": {
+   "museum": "Art Institute of Chicago",
+   "source": "https://artic-api-data.s3.amazonaws.com/artic-api-data.tar.bz2",
+   "licence": "CC0",
+   "objects_with_open_image": 59179,
+   "image_template": "https://www.artic.edu/iiif/2/{img}/full/843,/0/default.jpg",
+   "page_template": "https://www.artic.edu/artworks/{id}"
+  }
+ },
+ "not_used": {
+  "The Met": "collectionapi.metmuseum.org refused by the network; MetObjects.csv has no image URLs",
+  "Rijksmuseum": "refused by the network",
+  "NGA / AIC APIs": "refused by the network; their open data files are used",
+  "Wikimedia Commons": "not a source (CLAUDE.md §8) and refused by the network"
+ },
+ "checked": "structural, 2026-12-18: object present in the dataset with its open-access flag; the museum’s documented URL template",
+ "rules": {
+  "record": "artist + title (or recorded variant) + year ±2 + holder + unique",
+  "gallery": "same artist, painting, made between birth + 8 and death + 1, at most four per painter and two per museum"
+ },
+ "summary": {
+  "record_matches": {
+   "onview": 0,
+   "movement": 2
+  },
+  "rejected": {
+   "holder differs (another version or another museum)": 19,
+   "sold lot, privately held: a museum object is another version": 3
+  },
+  "gallery_painters": 157,
+  "gallery_works": 459,
+  "hammer_lots_with_a_museum_namesake": 3
+ },
+ "matches": [
+  {
+   "section": "movement",
+   "key": "k:dong qichang|the qingbian mountains",
+   "ours": {
+    "artist": "Dong Qichang",
+    "title": "The Qingbian Mountains",
+    "year": "1617",
+    "holder": "Cleveland Museum of Art"
+   },
+   "museum": {
+    "dataset": "c",
+    "object": "1980.10",
+    "artist": "Dong Qichang (Chinese, 1555–1636), artist",
+    "title": "Mt. Qingbian",
+    "date": "1617",
+    "classification": "Painting"
+   },
+   "rule": [
+    "artist-exact",
+    "title-variant-recorded",
+    "year±2",
+    "holder",
+    "unique"
+   ],
+   "licence": "CC0",
+   "img": "1980.10",
+   "checked": "structural, 2026-12-18"
+  },
+  {
+   "section": "movement",
+   "key": "k:georges seurat|a sunday on la grande jatte",
+   "ours": {
+    "artist": "Georges Seurat",
+    "title": "A Sunday on La Grande Jatte",
+    "year": "1884–86",
+    "holder": "Art Institute of Chicago"
+   },
+   "museum": {
+    "dataset": "a",
+    "object": "27992",
+    "artist": "Georges Seurat (French, 1859–1891)",
+    "title": "A Sunday on La Grande Jatte — 1884",
+    "date": "1884–86, border added 1888–89",
+    "classification": "Painting"
+   },
+   "rule": [
+    "artist-exact",
+    "title-variant-museum-date-suffix",
+    "year±2",
+    "holder",
+    "unique"
+   ],
+   "licence": "CC0",
+   "img": "2d484387-2509-5e8e-2c43-22f9981972eb",
+   "checked": "structural, 2026-12-18"
+  }
+ ],
+ "gallery": {
+  "Aelbert Cuyp": [
+   {
+    "dataset": "a",
+    "object": "181702",
+    "artist": "Aelbert Cuyp (Dutch, 1621–1691)",
+    "title": "A View of Vianen with a Herdsman and Cattle by a River",
+    "date": "c. 1643–c. 1645",
+    "classification": "Painting",
+    "img": "571dac0d-3f2e-3463-814a-e56951bbe722"
+   },
+   {
+    "dataset": "c",
+    "object": "1942.637",
+    "artist": "Aelbert Cuyp (Dutch, 1620–1691), artist",
+    "title": "Travelers in Hilly Countryside",
+    "date": "c. 1650",
+    "classification": "Painting",
+    "img": "1942.637"
+   },
+   {
+    "dataset": "n",
+    "object": "100922",
+    "artist": "Aelbert Cuyp",
+    "title": "A Pier Overlooking Dordrecht",
+    "date": "early 1640s",
+    "classification": "Painting",
+    "img": "d7c0003d-0fb4-4412-a35c-9338fbe8c3b1"
+   },
+   {
+    "dataset": "n",
+    "object": "69390",
+    "artist": "Aelbert Cuyp",
+    "title": "River Landscape with Cows",
+    "date": "1645/1650",
+    "classification": "Painting",
+    "img": "6cbae31a-28c0-4c83-a195-121bf277ba20"
+   }
+  ],
+  "Agnolo Bronzino": [
+   {
+    "dataset": "c",
+    "object": "1972.121",
+    "artist": "Agnolo Bronzino (Italian, 1503–1572), artist",
+    "title": "Portrait of a Woman",
+    "date": "c. 1550",
+    "classification": "Painting",
+    "img": "1972.121"
+   },
+   {
+    "dataset": "n",
+    "object": "531",
+    "artist": "Agnolo Bronzino",
+    "title": "The Holy Family",
+    "date": "c. 1527/1528",
+    "classification": "Painting",
+    "img": "cb2fb43d-7057-4c8b-bcb7-66904ec64319"
+   },
+   {
+    "dataset": "n",
+    "object": "1143",
+    "artist": "Agnolo Bronzino",
+    "title": "A Young Woman and Her Little Boy",
+    "date": "c. 1540",
+    "classification": "Painting",
+    "img": "bb63dde5-923f-4f5a-a814-7a6d96642b8e"
+   }
+  ],
+  "Albrecht Dürer": [
+   {
+    "dataset": "n",
+    "object": "41598",
+    "artist": "Albrecht Dürer",
+    "title": "Madonna and Child [obverse]",
+    "date": "c. 1496/1499",
+    "classification": "Painting",
+    "img": "878db7e6-10ae-4cae-ba5d-6d6f5c413ae8"
+   },
+   {
+    "dataset": "n",
+    "object": "41600",
+    "artist": "Albrecht Dürer",
+    "title": "Portrait of a Clergyman (Johann Dorsch?)",
+    "date": "1516",
+    "classification": "Painting",
+    "img": "9931c64e-f49b-440b-9ca8-7eea19df3c1f"
+   }
+  ],
+  "Alexandre Cabanel": [
+   {
+    "dataset": "c",
+    "object": "2007.275",
+    "artist": "Alexandre Cabanel (French, 1823–1889), artist",
+    "title": "Aglaida and Boniface",
+    "date": "c. 1857",
+    "classification": "Painting",
+    "img": "2007.275"
+   }
+  ],
+  "Alfred Sisley": [
+   {
+    "dataset": "a",
+    "object": "16633",
+    "artist": "Alfred Sisley (British, active in France, 1839–1899)",
+    "title": "The Seine at Port-Marly, Piles of Sand",
+    "date": "1875",
+    "classification": "Painting",
+    "img": "c4425cb6-d8b5-6390-603d-7f802406d05d"
+   },
+   {
+    "dataset": "a",
+    "object": "37741",
+    "artist": "Alfred Sisley (British, active in France, 1839–1899)",
+    "title": "Watering Place at Marly",
+    "date": "1875",
+    "classification": "Painting",
+    "img": "ed7aa098-e5c9-04dd-b09c-3416d1c56854"
+   },
+   {
+    "dataset": "n",
+    "object": "52226",
+    "artist": "Alfred Sisley",
+    "title": "Boulevard Héloïse, Argenteuil",
+    "date": "1872",
+    "classification": "Painting",
+    "img": "0408957a-17a2-49d8-96dd-f3ee2acb77b3"
+   },
+   {
+    "dataset": "n",
+    "object": "66436",
+    "artist": "Alfred Sisley",
+    "title": "Flood at Port-Marly",
+    "date": "1872",
+    "classification": "Painting",
+    "img": "b74f7de3-fb66-406b-80b9-3a8381097bf6"
+   }
+  ],
+  "Amedeo Modigliani": [
+   {
+    "dataset": "a",
+    "object": "27987",
+    "artist": "Amedeo Modigliani",
+    "title": "Jacques and Berthe Lipchitz",
+    "date": "1916",
+    "classification": "Painting",
+    "img": "7e649536-b186-c3f5-3e6d-0d22d5d798ef"
+   },
+   {
+    "dataset": "a",
+    "object": "27281",
+    "artist": "Amedeo Modigliani",
+    "title": "Madam Pompadour",
+    "date": "1915",
+    "classification": "Painting",
+    "img": "fdc1a755-ff86-487d-f16b-f03c40a30bee"
+   },
+   {
+    "dataset": "c",
+    "object": "1951.358",
+    "artist": "Amedeo Modigliani (Italian, 1884–1920), artist",
+    "title": "Portrait of a Woman",
+    "date": "c. 1917–18",
+    "classification": "Painting",
+    "img": "1951.358"
+   },
+   {
+    "dataset": "n",
+    "object": "46551",
+    "artist": "Amedeo Modigliani",
+    "title": "Monsieur Deleu",
+    "date": "1916",
+    "classification": "Painting",
+    "img": "f56ffa9f-b1e2-419f-a2a6-f607c6c1402b"
+   }
+  ],
+  "Andrea Mantegna": [
+   {
+    "dataset": "n",
+    "object": "41682",
+    "artist": "Andrea Mantegna",
+    "title": "The Infant Savior",
+    "date": "c. 1460",
+    "classification": "Painting",
+    "img": "7cb3180e-1423-4bdf-acf3-640dc3f33964"
+   },
+   {
+    "dataset": "n",
+    "object": "41584",
+    "artist": "Andrea Mantegna",
+    "title": "Portrait of a Man",
+    "date": "c. 1470",
+    "classification": "Painting",
+    "img": "2540c5bf-5185-4c7e-b3f6-f0244ba1a0ec"
+   }
+  ],
+  "Andrea del Sarto": [
+   {
+    "dataset": "a",
+    "object": "154037",
+    "artist": "Andrea del Sarto (Italian, 1486–1530)",
+    "title": "Domenico da Gambassi",
+    "date": "1525–28",
+    "classification": "Painting",
+    "img": "d8c733d2-5132-d0e6-c7ba-2f9f35f1a191"
+   },
+   {
+    "dataset": "a",
+    "object": "22270",
+    "artist": "Andrea del Sarto (Italian, 1486–1530)",
+    "title": "Lucrezia di Lippo di Iacopo Guidi",
+    "date": "1525–28",
+    "classification": "Painting",
+    "img": "5d50e0e5-db32-4e02-eef7-6fbbae018d44"
+   },
+   {
+    "dataset": "c",
+    "object": "1937.577",
+    "artist": "Andrea del Sarto (Italian, 1486–1530), artist",
+    "title": "The Sacrifice of Isaac",
+    "date": "c. 1527",
+    "classification": "Painting",
+    "img": "1937.577"
+   },
+   {
+    "dataset": "n",
+    "object": "43724",
+    "artist": "Andrea del Sarto",
+    "title": "Charity",
+    "date": "before 1530",
+    "classification": "Painting",
+    "img": "9b5891d2-2cb5-48cb-a25d-8c07c6159be6"
+   }
+  ],
+  "Annibale Carracci": [
+   {
+    "dataset": "c",
+    "object": "1994.4",
+    "artist": "Annibale Carracci (Italian, c. 1560–1609), artist",
+    "title": "Boy Drinking",
+    "date": "1582–83",
+    "classification": "Painting",
+    "img": "1994.4"
+   },
+   {
+    "dataset": "n",
+    "object": "41673",
+    "artist": "Annibale Carracci",
+    "title": "River Landscape",
+    "date": "c. 1590",
+    "classification": "Painting",
+    "img": "0e373a5e-718d-40a2-bc6b-47be1812459b"
+   },
+   {
+    "dataset": "n",
+    "object": "46108",
+    "artist": "Annibale Carracci",
+    "title": "Venus Adorned by the Graces",
+    "date": "1590/1595",
+    "classification": "Painting",
+    "img": "9176a5e3-d5e4-4069-9fbc-627c7fef23b5"
+   }
+  ],
+  "Anthony van Dyck": [
+   {
+    "dataset": "c",
+    "object": "1954.392",
+    "artist": "Anthony van Dyck (Flemish, 1599–1641), artist",
+    "title": "A Genoese Lady with Her Child",
+    "date": "c. 1623–25",
+    "classification": "Painting",
+    "img": "1954.392"
+   },
+   {
+    "dataset": "n",
+    "object": "54",
+    "artist": "Sir Anthony van Dyck",
+    "title": "Isabella Brant",
+    "date": "1621",
+    "classification": "Painting",
+    "img": "d76578e1-a53e-4785-9e16-0425760984ba"
+   },
+   {
+    "dataset": "n",
+    "object": "55",
+    "artist": "Sir Anthony van Dyck",
+    "title": "Susanna Fourment and Her Daughter",
+    "date": "1621",
+    "classification": "Painting",
+    "img": "0aa028c4-c063-4612-bb57-5a8ca4601ca1"
+   }
+  ],
+  "Antoine Watteau": [
+   {
+    "dataset": "a",
+    "object": "12007",
+    "artist": "Jean Antoine Watteau (French, 1684–1721)",
+    "title": "The Dreamer (La Rêveuse)",
+    "date": "1712–14",
+    "classification": "Painting",
+    "img": "40bf35ab-2898-650e-9e27-d38c4cf39a30"
+   },
+   {
+    "dataset": "a",
+    "object": "107938",
+    "artist": "Jean Antoine Watteau (French, 1684–1721)",
+    "title": "Fête champêtre (Pastoral Gathering)",
+    "date": "1718–21",
+    "classification": "Painting",
+    "img": "f6eddea6-5789-b6f9-315c-50a08a7c4adc"
+   },
+   {
+    "dataset": "n",
+    "object": "46149",
+    "artist": "Antoine Watteau",
+    "title": "Ceres (Summer)",
+    "date": "c. 1717/1718",
+    "classification": "Painting",
+    "img": "768878fe-0382-42fb-a74e-536be63690e7"
+   },
+   {
+    "dataset": "n",
+    "object": "32687",
+    "artist": "Antoine Watteau",
+    "title": "The Italian Comedians",
+    "date": "probably 1720",
+    "classification": "Painting",
+    "img": "56de693a-9c4c-4777-aaa0-fc7052b836e1"
+   }
+  ],
+  "Anton Raphael Mengs": [
+   {
+    "dataset": "a",
+    "object": "30899",
+    "artist": "Anton Raphael Mengs (German, 1728–1779)",
+    "title": "Portrait of Cardinal Zelada",
+    "date": "1773",
+    "classification": "Painting",
+    "img": "e53b4972-30dc-5aed-1696-2b5778277d60"
+   },
+   {
+    "dataset": "c",
+    "object": "1966.14",
+    "artist": "Anton Raphael Mengs (German, 1728–1779), artist",
+    "title": "Portrait of Infante Don Luis de Borbon",
+    "date": "c. 1776",
+    "classification": "Painting",
+    "img": "1966.14"
+   },
+   {
+    "dataset": "n",
+    "object": "195461",
+    "artist": "Anton Raphael Mengs",
+    "title": "The Adoration of the Shepherds",
+    "date": "c. 1764/1765",
+    "classification": "Painting",
+    "img": "9eab2ffc-a0bb-4442-9826-e80ff5a4bb74"
+   },
+   {
+    "dataset": "a",
+    "object": "88372",
+    "artist": "Anton Raphael Mengs (German, 1728–1779)",
+    "title": "Portrait of the Artist's Father, Ismael Mengs",
+    "date": "1747–48",
+    "classification": "Painting",
+    "img": "707eaea7-b325-b93d-37c1-b79b1876384b"
+   }
+  ],
+  "Arnold Böcklin": [
+   {
+    "dataset": "a",
+    "object": "110507",
+    "artist": "Arnold Böcklin (Swiss, 1827–1901)",
+    "title": "In the Sea",
+    "date": "1883",
+    "classification": "Painting",
+    "img": "fa81bfb9-5a07-5e3c-33b4-4efde68981c8"
+   },
+   {
+    "dataset": "c",
+    "object": "1979.57",
+    "artist": "Arnold Böcklin (Swiss, 1827–1901), artist",
+    "title": "Ruin by the Sea",
+    "date": "1881",
+    "classification": "Painting",
+    "img": "1979.57"
+   },
+   {
+    "dataset": "n",
+    "object": "55818",
+    "artist": "Arnold Böcklin",
+    "title": "The Sanctuary of Hercules",
+    "date": "1884",
+    "classification": "Painting",
+    "img": "f5309c2c-13a0-41d9-89d6-9659ad0534ec"
+   }
+  ],
+  "Artemisia Gentileschi": [
+   {
+    "dataset": "n",
+    "object": "231465",
+    "artist": "Artemisia Gentileschi",
+    "title": "Mary Magdalene in Ecstasy",
+    "date": "c. 1625",
+    "classification": "Painting",
+    "img": "bcf98c18-d393-4c8e-8c6f-f21fdaf4dc38"
+   }
+  ],
+  "August Macke": [
+   {
+    "dataset": "n",
+    "object": "121344",
+    "artist": "August Macke",
+    "title": "People by the Blue Lake",
+    "date": "1913",
+    "classification": "Painting",
+    "img": "72f706d6-0de4-418d-87fa-95dd1c13578c"
+   }
+  ],
+  "Bartolomé Esteban Murillo": [
+   {
+    "dataset": "a",
+    "object": "11392",
+    "artist": "Bartolomé Esteban Murillo (Spanish, 1617–1682)",
+    "title": "Ecce Agnus Dei",
+    "date": "c. 1655",
+    "classification": "Painting",
+    "img": "666d318a-dc2a-0e58-f734-961ab7c2930a"
+   },
+   {
+    "dataset": "c",
+    "object": "1965.469",
+    "artist": "Bartolomé Esteban Murillo (Spanish, 1617–1682), artist",
+    "title": "Laban Searching for His Stolen Household Gods",
+    "date": "c. 1665–70",
+    "classification": "Painting",
+    "img": "1965.469"
+   },
+   {
+    "dataset": "c",
+    "object": "1959.189",
+    "artist": "Bartolomé Esteban Murillo (Spanish, 1617–1682), artist",
+    "title": "The Immaculate Conception",
+    "date": "c. 1680",
+    "classification": "Painting",
+    "img": "1959.189"
+   },
+   {
+    "dataset": "n",
+    "object": "1185",
+    "artist": "Bartolomé Esteban Murillo",
+    "title": "Two Women at a Window",
+    "date": "c. 1655/1660",
+    "classification": "Painting",
+    "img": "099e8599-3242-46f4-bf5d-1a2e6032eb13"
+   }
+  ],
+  "Berthe Morisot": [
+   {
+    "dataset": "a",
+    "object": "11723",
+    "artist": "Berthe Morisot (French, 1841–1895)",
+    "title": "Woman at Her Toilette",
+    "date": "1875–80",
+    "classification": "Painting",
+    "img": "78c80988-6524-cec7-c661-a4c0a706d06f"
+   },
+   {
+    "dataset": "a",
+    "object": "153798",
+    "artist": "Berthe Morisot (French, 1841–1895)",
+    "title": "Woman in a Garden",
+    "date": "1882–83",
+    "classification": "Painting",
+    "img": "5edb357d-2e8f-8673-d9e8-4b1150af3895"
+   },
+   {
+    "dataset": "n",
+    "object": "42285",
+    "artist": "Berthe Morisot",
+    "title": "The Sisters",
+    "date": "1869",
+    "classification": "Painting",
+    "img": "798b462e-a54f-4750-bc2a-e96172576fcb"
+   },
+   {
+    "dataset": "n",
+    "object": "46661",
+    "artist": "Berthe Morisot",
+    "title": "The Mother and Sister of the Artist",
+    "date": "1869/1870",
+    "classification": "Painting",
+    "img": "0eb31cfb-ddba-41c2-a0a5-b6b2e41efadf"
+   }
+  ],
+  "Camille Pissarro": [
+   {
+    "dataset": "a",
+    "object": "6005",
+    "artist": "Camille Pissarro (French, 1830–1903)",
+    "title": "The Banks of the Marne in Winter",
+    "date": "1866",
+    "classification": "Painting",
+    "img": "3d950ecc-73f4-c28a-f216-0940b23fa5e8"
+   },
+   {
+    "dataset": "a",
+    "object": "110541",
+    "artist": "Camille Pissarro (French, 1830–1903)",
+    "title": "The Crystal Palace",
+    "date": "1871",
+    "classification": "Painting",
+    "img": "4eb368b5-3b66-ae2c-bd4a-2643015e05fc"
+   },
+   {
+    "dataset": "c",
+    "object": "1951.356",
+    "artist": "Camille Pissarro (French, 1830–1903), artist",
+    "title": "Edge of the Woods Near L'Hermitage, Pontoise",
+    "date": "1879",
+    "classification": "Painting",
+    "img": "1951.356"
+   },
+   {
+    "dataset": "n",
+    "object": "66427",
+    "artist": "Camille Pissarro",
+    "title": "A Creek in St. Thomas (Virgin Islands)",
+    "date": "1856",
+    "classification": "Painting",
+    "img": "b1461d28-88d4-4aee-88dd-a78d368308ff"
+   }
+  ],
+  "Canaletto": [
+   {
+    "dataset": "n",
+    "object": "32588",
+    "artist": "Canaletto",
+    "title": "The Square of Saint Mark's, Venice",
+    "date": "1742/1744",
+    "classification": "Painting",
+    "img": "c25be5bf-4592-4102-a908-17082b19542d"
+   },
+   {
+    "dataset": "n",
+    "object": "32589",
+    "artist": "Canaletto",
+    "title": "Entrance to the Grand Canal from the Molo, Venice",
+    "date": "1742/1744",
+    "classification": "Painting",
+    "img": "619045a2-672b-4e41-bf0d-f87633686d3b"
+   },
+   {
+    "dataset": "n",
+    "object": "47179",
+    "artist": "Canaletto",
+    "title": "English Landscape Capriccio with a Column",
+    "date": "c. 1754",
+    "classification": "Painting",
+    "img": "3542c9aa-8375-4d5b-99da-1855010756dc"
+   },
+   {
+    "dataset": "n",
+    "object": "47180",
+    "artist": "Canaletto",
+    "title": "English Landscape Capriccio with a Palace",
+    "date": "c. 1754",
+    "classification": "Painting",
+    "img": "c240907b-20db-4450-9210-ec279a141c83"
+   }
+  ],
+  "Caravaggio": [
+   {
+    "dataset": "c",
+    "object": "1976.2",
+    "artist": "Caravaggio (Italian, 1571–1610), artist",
+    "title": "The Crucifixion of Saint Andrew",
+    "date": "1606–7",
+    "classification": "Painting",
+    "img": "1976.2"
+   }
+  ],
+  "Caspar David Friedrich": [
+   {
+    "dataset": "n",
+    "object": "130555",
+    "artist": "Caspar David Friedrich",
+    "title": "Northern Landscape, Spring",
+    "date": "c. 1825",
+    "classification": "Painting",
+    "img": "40bb6453-0326-4377-8ffd-872226a0e5d8"
+   }
+  ],
+  "Charles-François Daubigny": [
+   {
+    "dataset": "a",
+    "object": "81507",
+    "artist": "Charles François Daubigny (French, 1817–1878)",
+    "title": "House of Mère Bazot",
+    "date": "1874",
+    "classification": "Painting",
+    "img": "68e24e96-1f25-75cd-bb2c-232713f131a9"
+   },
+   {
+    "dataset": "c",
+    "object": "1951.323",
+    "artist": "Charles François Daubigny (French, 1817–1878), artist",
+    "title": "Villerville Seen from Le Ratier",
+    "date": "1855",
+    "classification": "Painting",
+    "img": "1951.323"
+   },
+   {
+    "dataset": "n",
+    "object": "35087",
+    "artist": "Charles-François Daubigny",
+    "title": "Washerwomen at the Oise River near Valmondois",
+    "date": "1865",
+    "classification": "Painting",
+    "img": "3a27c023-34bd-4171-aeea-1e243969c130"
+   },
+   {
+    "dataset": "a",
+    "object": "5355",
+    "artist": "Charles François Daubigny (French, 1817–1878)",
+    "title": "Village in Brittany",
+    "date": "1844",
+    "classification": "Painting",
+    "img": "43642ffb-2bd7-3f70-d6e6-3c0bee12d83c"
+   }
+  ],
+  "Clara Peeters": [
+   {
+    "dataset": "n",
+    "object": "217102",
+    "artist": "Clara Peeters",
+    "title": "Still Life with Flowers Surrounded by Insects and a Snail",
+    "date": "c. 1610",
+    "classification": "Painting",
+    "img": "27f9e698-03e7-4502-87dc-dfe5f3cf7619"
+   }
+  ],
+  "Claude Lorrain": [
+   {
+    "dataset": "a",
+    "object": "43145",
+    "artist": "Claude Lorrain (Claude Gellée; French, 1600-1682)",
+    "title": "View of Delphi with a Procession",
+    "date": "1673",
+    "classification": "Painting",
+    "img": "2e7e28aa-a77b-c7f8-852b-708c1171f928"
+   },
+   {
+    "dataset": "c",
+    "object": "1962.151",
+    "artist": "Claude Lorrain (French, 1604–1682), artist",
+    "title": "Rest on the Flight into Egypt",
+    "date": "early 1640s",
+    "classification": "Painting",
+    "img": "1962.151"
+   },
+   {
+    "dataset": "n",
+    "object": "41657",
+    "artist": "Claude Lorrain",
+    "title": "Landscape with Merchants",
+    "date": "c. 1629",
+    "classification": "Painting",
+    "img": "e7c96521-c176-435a-a019-3b9f012742ce"
+   },
+   {
+    "dataset": "n",
+    "object": "51095",
+    "artist": "Claude Lorrain",
+    "title": "The Judgment of Paris",
+    "date": "1645/1646",
+    "classification": "Painting",
+    "img": "6f7521dc-a2a8-4c9f-8206-f3db66eccb86"
+   }
+  ],
+  "Claude Monet": [
+   {
+    "dataset": "a",
+    "object": "14598",
+    "artist": "Claude Monet (French, 1840–1926)",
+    "title": "The Beach at Sainte-Adresse",
+    "date": "1867",
+    "classification": "Painting",
+    "img": "95be2572-b53d-8e7b-abc9-10eb48d4fa5d"
+   },
+   {
+    "dataset": "a",
+    "object": "64818",
+    "artist": "Claude Monet (French, 1840–1926)",
+    "title": "Stacks of Wheat (End of Summer)",
+    "date": "1890–91",
+    "classification": "Painting",
+    "img": "a38e2828-ec6f-ece1-a30f-70243449197b"
+   },
+   {
+    "dataset": "c",
+    "object": "1953.155",
+    "artist": "Claude Monet (French, 1840–1926), artist",
+    "title": "Spring Flowers",
+    "date": "1864",
+    "classification": "Painting",
+    "img": "1953.155"
+   },
+   {
+    "dataset": "c",
+    "object": "1958.39",
+    "artist": "Claude Monet (French, 1840–1926), artist",
+    "title": "The Red Kerchief",
+    "date": "c. 1868–73",
+    "classification": "Painting",
+    "img": "1958.39"
+   }
+  ],
+  "Dante Gabriel Rossetti": [
+   {
+    "dataset": "a",
+    "object": "16551",
+    "artist": "Dante Gabriel Rossetti (English, 1828–1882)",
+    "title": "Beata Beatrix",
+    "date": "1871–72",
+    "classification": "Painting",
+    "img": "194674a2-f451-65f7-ba46-6aac4d894f0b"
+   }
+  ],
+  "Diego Velázquez": [
+   {
+    "dataset": "a",
+    "object": "6831",
+    "artist": "Diego Velázquez (Spanish, 1599–1660)",
+    "title": "Saint John the Baptist in the Wilderness",
+    "date": "c. 1622",
+    "classification": "Painting",
+    "img": "da3e9da7-09ed-412c-16b0-8ceedd38571f"
+   },
+   {
+    "dataset": "a",
+    "object": "21934",
+    "artist": "Diego Velázquez (Spanish, 1599–1660)",
+    "title": "Kitchen Scene",
+    "date": "1618–20",
+    "classification": "Painting",
+    "img": "68452725-eba5-06e3-46d2-50c678a5d672"
+   },
+   {
+    "dataset": "c",
+    "object": "1965.15",
+    "artist": "Diego Velázquez (Spanish, 1599–1660), artist",
+    "title": "Portrait of the Jester Calabazas",
+    "date": "c. 1631–32",
+    "classification": "Painting",
+    "img": "1965.15"
+   },
+   {
+    "dataset": "n",
+    "object": "88",
+    "artist": "Diego Velázquez",
+    "title": "The Needlewoman",
+    "date": "c. 1640/1650",
+    "classification": "Painting",
+    "img": "9150722c-f34d-484b-aa58-4079c7e85850"
+   }
+  ],
+  "Dong Qichang": [
+   {
+    "dataset": "c",
+    "object": "1959.46",
+    "artist": "Dong Qichang (Chinese, 1555–1636), artist",
+    "title": "River and Mountains on a Clear Autumn Day",
+    "date": "c. 1624–27",
+    "classification": "Painting",
+    "img": "1959.46"
+   }
+  ],
+  "Duccio di Buoninsegna": [
+   {
+    "dataset": "n",
+    "object": "10",
+    "artist": "Duccio di Buoninsegna",
+    "title": "The Nativity with the Prophets Isaiah and Ezekiel",
+    "date": "1308-1311",
+    "classification": "Painting",
+    "img": "e66c8f60-ee91-46eb-9f70-a87ea34b76d4"
+   },
+   {
+    "dataset": "n",
+    "object": "282",
+    "artist": "Duccio di Buoninsegna",
+    "title": "The Calling of the Apostles Peter and Andrew",
+    "date": "1308-1311",
+    "classification": "Painting",
+    "img": "8c36f19a-c3c2-450f-b6b7-5217d1eafc82"
+   }
+  ],
+  "Edgar Degas": [
+   {
+    "dataset": "a",
+    "object": "14574",
+    "artist": "Edgar Degas (French, 1834–1917)",
+    "title": "Henri Degas and His Niece Lucie Degas (The Artist's Uncle and Cousin)",
+    "date": "1875–76",
+    "classification": "Painting",
+    "img": "ba4d7ead-bd10-e02d-6f5f-613050d7062e"
+   },
+   {
+    "dataset": "a",
+    "object": "14572",
+    "artist": "Edgar Degas (French, 1834–1917)",
+    "title": "The Millinery Shop",
+    "date": "1879-86",
+    "classification": "Painting",
+    "img": "6f513908-03cc-b974-633b-adfce56b7936"
+   },
+   {
+    "dataset": "c",
+    "object": "1958.25",
+    "artist": "Edgar Degas (French, 1834–1917), artist",
+    "title": "Paul Lafond and Alphonse Cherfils Examining a Painting",
+    "date": "c. 1878–80",
+    "classification": "Painting",
+    "img": "1958.25"
+   },
+   {
+    "dataset": "c",
+    "object": "1946.83",
+    "artist": "Edgar Degas (French, 1834–1917), artist",
+    "title": "Frieze of Dancers",
+    "date": "c. 1895",
+    "classification": "Painting",
+    "img": "1946.83"
+   }
+  ],
+  "Edvard Munch": [
+   {
+    "dataset": "a",
+    "object": "154235",
+    "artist": "Edvard Munch (Norwegian, 1863–1944)",
+    "title": "The Girl by the Window",
+    "date": "1893",
+    "classification": "Painting",
+    "img": "d7df2633-3b40-f570-c906-211503a37cde"
+   }
+  ],
+  "El Greco": [
+   {
+    "dataset": "c",
+    "object": "1926.247",
+    "artist": "El Greco (Spanish, 1541–1614), artist",
+    "title": "The Holy Family with Mary Magdalen",
+    "date": "c. 1590–95",
+    "classification": "Painting",
+    "img": "1926.247"
+   },
+   {
+    "dataset": "c",
+    "object": "1952.222",
+    "artist": "El Greco (Spanish, 1541–1614), artist",
+    "title": "Christ on the Cross",
+    "date": "c. 1600–1610",
+    "classification": "Painting",
+    "img": "1952.222"
+   }
+  ],
+  "El Greco (Domenikos Theotokopoulos)": [
+   {
+    "dataset": "n",
+    "object": "43723",
+    "artist": "El Greco (Domenikos Theotokopoulos)",
+    "title": "Christ Cleansing the Temple",
+    "date": "probably before 1570",
+    "classification": "Painting",
+    "img": "4c437ce8-3ca8-42e9-af5b-6331afcee1d0"
+   },
+   {
+    "dataset": "n",
+    "object": "1164",
+    "artist": "El Greco (Domenikos Theotokopoulos)",
+    "title": "Saint Martin and the Beggar",
+    "date": "1597/1599",
+    "classification": "Painting",
+    "img": "db862e1d-b007-4411-98bc-7460e9ea8dee"
+   },
+   {
+    "dataset": "n",
+    "object": "1165",
+    "artist": "El Greco (Domenikos Theotokopoulos)",
+    "title": "Madonna and Child with Saint Martina and Saint Agnes",
+    "date": "1597/1599",
+    "classification": "Painting",
+    "img": "ba5a6442-6fcd-40b3-a608-c023394f171b"
+   },
+   {
+    "dataset": "n",
+    "object": "90",
+    "artist": "El Greco (Domenikos Theotokopoulos)",
+    "title": "Saint Ildefonso",
+    "date": "c. 1603/1614",
+    "classification": "Painting",
+    "img": "a600b632-2bb6-4979-a750-85cee48c24b6"
+   }
+  ],
+  "Elisabeth Louise Vigée Le Brun": [
+   {
+    "dataset": "n",
+    "object": "50215",
+    "artist": "Élisabeth-Louise Vigée Le Brun",
+    "title": "The Marquise de Pezay, and the Marquise de Rougé with Her Sons Alexis and Adrien",
+    "date": "1787",
+    "classification": "Painting",
+    "img": "12aab9ab-9927-40a5-b2fe-9737d1a37f05"
+   },
+   {
+    "dataset": "n",
+    "object": "172073",
+    "artist": "Élisabeth Louise Vigée Le Brun",
+    "title": "Madame du Barry",
+    "date": "1782",
+    "classification": "Painting",
+    "img": "555e69b1-fcf2-420b-8f00-d856e04c188f"
+   },
+   {
+    "dataset": "n",
+    "object": "32694",
+    "artist": "Élisabeth-Louise Vigée Le Brun",
+    "title": "Madame d'Aguesseau de Fresnes",
+    "date": "1789",
+    "classification": "Painting",
+    "img": "f9d29509-2537-46c1-ad60-96ee67cece8b"
+   }
+  ],
+  "Ernest Meissonier": [
+   {
+    "dataset": "c",
+    "object": "1982.247",
+    "artist": "Ernest Meissonier (French, 1815–1891), artist",
+    "title": "A Painter",
+    "date": "1855",
+    "classification": "Painting",
+    "img": "1982.247"
+   },
+   {
+    "dataset": "c",
+    "object": "1986.68",
+    "artist": "Ernest Meissonier (French, 1815–1891), artist",
+    "title": "On a Terrace",
+    "date": "1867",
+    "classification": "Painting",
+    "img": "1986.68"
+   },
+   {
+    "dataset": "a",
+    "object": "133864",
+    "artist": "Jean Louis Ernest Meissonier (French, 1815–1891)",
+    "title": "The Defense of Paris",
+    "date": "1870–71",
+    "classification": "Painting",
+    "img": "f66e2513-20d7-f876-c880-858d585e57fb"
+   },
+   {
+    "dataset": "a",
+    "object": "39528",
+    "artist": "Jean-Louis-Ernest Meissonier (French, 1815–1891)",
+    "title": "The Out-Post",
+    "date": "c. 1880",
+    "classification": "Painting",
+    "img": "34d77a00-363a-a62f-429f-bd17808a15b9"
+   }
+  ],
+  "Ernst Ludwig Kirchner": [
+   {
+    "dataset": "c",
+    "object": "1966.49",
+    "artist": "Ernst Ludwig Kirchner (German, 1880–1938), artist",
+    "title": "Wrestlers in a Circus",
+    "date": "1909",
+    "classification": "Painting",
+    "img": "1966.49"
+   },
+   {
+    "dataset": "n",
+    "object": "71238",
+    "artist": "Ernst Ludwig Kirchner",
+    "title": "Dance Hall Bellevue [obverse]",
+    "date": "1909/1910",
+    "classification": "Painting",
+    "img": "634157b6-d0fd-4a63-b93b-0dc1eb6c03d3"
+   },
+   {
+    "dataset": "n",
+    "object": "76206",
+    "artist": "Ernst Ludwig Kirchner",
+    "title": "Two Girls under an Umbrella",
+    "date": "1910",
+    "classification": "Painting",
+    "img": "b52760ee-3f2a-4519-be6f-4bb83f89b4e2"
+   }
+  ],
+  "Eugène Delacroix": [
+   {
+    "dataset": "a",
+    "object": "110663",
+    "artist": "Eugène Delacroix (French, 1798–1863)",
+    "title": "The Combat of the Giaour and Hassan",
+    "date": "1826",
+    "classification": "Painting",
+    "img": "ae0793ac-8ace-6c4a-84d4-a33162ae6832"
+   },
+   {
+    "dataset": "a",
+    "object": "81503",
+    "artist": "Eugène Delacroix (French, 1798–1863)",
+    "title": "Arab Horseman Attacked by a Lion",
+    "date": "1849–50",
+    "classification": "Painting",
+    "img": "c4b0d9da-e89a-df7f-904a-9550697c11f5"
+   },
+   {
+    "dataset": "c",
+    "object": "1962.3",
+    "artist": "Eugène Delacroix (French, 1798–1863), artist",
+    "title": "Mlle. Alexandrine-Julie de la Boutraye",
+    "date": "c. 1832–34",
+    "classification": "Painting",
+    "img": "1962.3"
+   },
+   {
+    "dataset": "c",
+    "object": "1916.1032",
+    "artist": "Eugène Delacroix (French, 1798–1863), artist",
+    "title": "Greek Cavalry Men Resting in Forest",
+    "date": "1858",
+    "classification": "Painting",
+    "img": "1916.1032"
+   }
+  ],
+  "Fede Galizia": [
+   {
+    "dataset": "n",
+    "object": "226411",
+    "artist": "Fede Galizia",
+    "title": "Still Life with Apples, Pears, Cucumbers, Figs, Plums, and a Melon",
+    "date": "c. 1625 - 1630",
+    "classification": "Painting",
+    "img": "92f2f8c5-9fad-4664-bb1d-8cfe4e496079"
+   }
+  ],
+  "Filippino Lippi": [
+   {
+    "dataset": "c",
+    "object": "1932.227",
+    "artist": "Filippino Lippi (Italian, c. 1457–1504), artist",
+    "title": "The Holy Family with Saint John the Baptist and Saint Margaret",
+    "date": "c. 1488–93",
+    "classification": "Painting",
+    "img": "1932.227"
+   },
+   {
+    "dataset": "n",
+    "object": "12134",
+    "artist": "Filippino Lippi",
+    "title": "The Coronation of the Virgin",
+    "date": "c. 1475",
+    "classification": "Painting",
+    "img": "4f1c0f86-404b-41f3-81e3-75a35fea96eb"
+   },
+   {
+    "dataset": "n",
+    "object": "20",
+    "artist": "Filippino Lippi",
+    "title": "The Adoration of the Child",
+    "date": "c. 1475/1480",
+    "classification": "Painting",
+    "img": "d80a9e0f-0424-46ba-86f1-afd821e843b4"
+   }
+  ],
+  "Filippo Lippi": [
+   {
+    "dataset": "c",
+    "object": "1964.150",
+    "artist": "Fra Filippo Lippi (Italian, c. 1406–1469), artist",
+    "title": "Pair of Panels from a Triptych: The Archangel Michael and St. Anthony Abbot",
+    "date": "1458",
+    "classification": "Painting",
+    "img": "1964.150"
+   },
+   {
+    "dataset": "c",
+    "object": "1964.150.1",
+    "artist": "Fra Filippo Lippi (Italian, c. 1406–1469), artist",
+    "title": "Panel from a Triptych: The Archangel Michael",
+    "date": "1458",
+    "classification": "Painting",
+    "img": "1964.150.1"
+   },
+   {
+    "dataset": "n",
+    "object": "433",
+    "artist": "Fra Filippo Lippi",
+    "title": "Madonna and Child",
+    "date": "c. 1440",
+    "classification": "Painting",
+    "img": "2b5b0121-85d6-4c8e-9752-a83fb70d7995"
+   },
+   {
+    "dataset": "n",
+    "object": "41620",
+    "artist": "Fra Filippo Lippi",
+    "title": "Saint Benedict Orders Saint Maurus to the Rescue of Saint Placidus",
+    "date": "c. 1445/1450",
+    "classification": "Painting",
+    "img": "2782d749-73fa-477a-be42-ce1f155ae30d"
+   }
+  ],
+  "Ford Madox Brown": [
+   {
+    "dataset": "c",
+    "object": "2013.261",
+    "artist": "Ford Madox Brown (British, 1821–1893), artist",
+    "title": "Cordelia Parting from her Sisters",
+    "date": "1854",
+    "classification": "Painting",
+    "img": "2013.261"
+   }
+  ],
+  "Fra Angelico": [
+   {
+    "dataset": "a",
+    "object": "129756",
+    "artist": "Fra Angelico (Guido di Pietro; Italian, c. 1395/1400–1455)",
+    "title": "Saint Anthony Abbot",
+    "date": "1440–41",
+    "classification": "Painting",
+    "img": "3db93232-7c80-7663-f683-fe3bb672cf24"
+   },
+   {
+    "dataset": "c",
+    "object": "1944.79",
+    "artist": "Fra Angelico (Italian, 1400–1455), artist",
+    "title": "Coronation of the Virgin",
+    "date": "1420s",
+    "classification": "Painting",
+    "img": "1944.79"
+   },
+   {
+    "dataset": "n",
+    "object": "5",
+    "artist": "Fra Angelico",
+    "title": "The Madonna of Humility",
+    "date": "c. 1430",
+    "classification": "Painting",
+    "img": "e64daf38-38e8-4d0c-acb2-8ff370cc188c"
+   },
+   {
+    "dataset": "n",
+    "object": "41613",
+    "artist": "Fra Angelico",
+    "title": "The Healing of Palladia by Saint Cosmas and Saint Damian",
+    "date": "c. 1438/1440",
+    "classification": "Painting",
+    "img": "3d44d981-1d36-446d-a6ac-e755be3f7c5e"
+   }
+  ],
+  "Francesco Guardi": [
+   {
+    "dataset": "a",
+    "object": "111610",
+    "artist": "Francesco Guardi (Italian, 1712–1793)",
+    "title": "The Garden of Palazzo Contarini dal Zaffo",
+    "date": "Late 1770s",
+    "classification": "Painting",
+    "img": "b553d1fe-da1f-dd9e-ff0f-c36fc22aac0e"
+   },
+   {
+    "dataset": "a",
+    "object": "111074",
+    "artist": "Francesco Guardi (Italian, 1712–1793)",
+    "title": "The Grand Canal, Venice",
+    "date": "c. 1760",
+    "classification": "Painting",
+    "img": "f23f8a3b-66b8-9061-811c-c65dd0a32ebd"
+   },
+   {
+    "dataset": "c",
+    "object": "1952.235",
+    "artist": "Francesco Guardi (Italian, 1712–1793), artist",
+    "title": "The Sacrifice of Isaac, Tobias and the Angel, The Angels Appearing to Abraham, Abraham Welcoming the Three Angels (painting series)",
+    "date": "1750s",
+    "classification": "Painting",
+    "img": "1952.235"
+   },
+   {
+    "dataset": "c",
+    "object": "1952.235.1",
+    "artist": "Francesco Guardi (Italian, 1712–1793), artist",
+    "title": "The Sacrifice of Isaac",
+    "date": "1750s",
+    "classification": "Painting",
+    "img": "1952.235.1"
+   }
+  ],
+  "Francisco Goya": [
+   {
+    "dataset": "c",
+    "object": "1969.23",
+    "artist": "Francisco de Goya (Spanish, 1746–1828), artist",
+    "title": "Saint Ambrose",
+    "date": "c. 1796–99",
+    "classification": "Painting",
+    "img": "1969.23"
+   },
+   {
+    "dataset": "c",
+    "object": "1943.90",
+    "artist": "Francisco de Goya (Spanish, 1746–1828), artist",
+    "title": "Portrait of Don Juan Antonio Cuervo",
+    "date": "1819",
+    "classification": "Painting",
+    "img": "1943.90"
+   },
+   {
+    "dataset": "n",
+    "object": "52267",
+    "artist": "Francisco Goya",
+    "title": "María Teresa de Borbón y Vallabriga, later Condesa de Chinchón",
+    "date": "1783",
+    "classification": "Painting",
+    "img": "7f6da94c-914c-48e3-88ff-fbe75e4ed079"
+   },
+   {
+    "dataset": "n",
+    "object": "92",
+    "artist": "Francisco Goya",
+    "title": "The Marquesa de Pontejos",
+    "date": "c. 1786",
+    "classification": "Painting",
+    "img": "299ddaef-0a69-4a23-96dc-71d7f1ee6112"
+   }
+  ],
+  "Francisco de Zurbarán": [
+   {
+    "dataset": "a",
+    "object": "80084",
+    "artist": "Francisco de Zurbarán (Spanish, 1598–1664)",
+    "title": "The Crucifixion",
+    "date": "1627",
+    "classification": "Painting",
+    "img": "c8ee825f-bc8c-c76b-1f05-5d692d9a6b47"
+   },
+   {
+    "dataset": "n",
+    "object": "12209",
+    "artist": "Francisco de Zurbarán",
+    "title": "Saint Lucy",
+    "date": "c. 1625/1630",
+    "classification": "Painting",
+    "img": "5074f3fc-e181-4c76-9c36-247d7c0978fa"
+   },
+   {
+    "dataset": "a",
+    "object": "61665",
+    "artist": "Francisco de Zurbarán (Spanish, 1598–1664)",
+    "title": "Saint Romanus of Antioch and Saint Barulas",
+    "date": "1638",
+    "classification": "Painting",
+    "img": "5fa784d4-f5d4-cc88-2f8c-0d7bad4945c4"
+   },
+   {
+    "dataset": "c",
+    "object": "1960.117",
+    "artist": "Francisco de Zurbarán (Spanish, 1598–1664), artist",
+    "title": "Christ and the Virgin in the House at Nazareth",
+    "date": "c. 1640",
+    "classification": "Painting",
+    "img": "1960.117"
+   }
+  ],
+  "Frans Hals": [
+   {
+    "dataset": "a",
+    "object": "105945",
+    "artist": "Frans Hals (Dutch, 1582–1666)",
+    "title": "Portrait of a Lady",
+    "date": "1627",
+    "classification": "Painting",
+    "img": "730ab90f-45c3-ca32-77d0-a43858cdbbab"
+   },
+   {
+    "dataset": "c",
+    "object": "1999.173",
+    "artist": "Frans Hals (Dutch, c. 1581–1666), artist",
+    "title": "Portrait of Tieleman Roosterman",
+    "date": "1634",
+    "classification": "Painting",
+    "img": "1999.173"
+   },
+   {
+    "dataset": "n",
+    "object": "74",
+    "artist": "Frans Hals",
+    "title": "Portrait of a Woman Aged Sixty",
+    "date": "1633",
+    "classification": "Painting",
+    "img": "e54612e0-b093-41c7-ba14-cf92a4a6f976"
+   },
+   {
+    "dataset": "n",
+    "object": "76",
+    "artist": "Frans Hals",
+    "title": "Willem Coymans",
+    "date": "1645",
+    "classification": "Painting",
+    "img": "b82f01d7-de9a-4e6d-8b9a-9660e290d60d"
+   }
+  ],
+  "Frans Snyders": [
+   {
+    "dataset": "a",
+    "object": "62042",
+    "artist": "Frans Snyders (Flemish, 1579-1657)",
+    "title": "Still Life with Dead Game, Fruits, and Vegetables in a Market",
+    "date": "1614",
+    "classification": "Painting",
+    "img": "d9bde524-38b2-4262-3338-e4d06a50746d"
+   },
+   {
+    "dataset": "n",
+    "object": "134540",
+    "artist": "Frans Snyders",
+    "title": "Still Life with Grapes and Game",
+    "date": "c. 1630",
+    "classification": "Painting",
+    "img": "70878c44-5954-4aeb-961e-97d571f4d5ec"
+   },
+   {
+    "dataset": "n",
+    "object": "220337",
+    "artist": "Frans Snyders",
+    "title": "Still Life with Flowers, Grapes, and Small Game Birds",
+    "date": "c. 1615",
+    "classification": "Painting",
+    "img": "8d53492a-ce49-45bb-b4ac-6fd33ad36672"
+   }
+  ],
+  "Franz Marc": [
+   {
+    "dataset": "n",
+    "object": "121096",
+    "artist": "Franz Marc",
+    "title": "Weasels at Play",
+    "date": "1911",
+    "classification": "Painting",
+    "img": "726ce5a3-7af2-455e-a82b-21ab9cfddd31"
+   },
+   {
+    "dataset": "a",
+    "object": "9021",
+    "artist": "Franz Marc",
+    "title": "The Bewitched Mill",
+    "date": "1913",
+    "classification": "Painting",
+    "img": "6829aab0-8d0e-9438-aebf-a1a379572951"
+   },
+   {
+    "dataset": "n",
+    "object": "62640",
+    "artist": "Franz Marc",
+    "title": "Siberian Dogs in the Snow",
+    "date": "1909/1910",
+    "classification": "Painting",
+    "img": "bc95069a-43c7-4dc5-bbe4-8b34041203ed"
+   }
+  ],
+  "François Boucher": [
+   {
+    "dataset": "a",
+    "object": "44742",
+    "artist": "François Boucher (French, 1703–1770)",
+    "title": "Are They Thinking about the Grape? (Pensent-ils au raisin?)",
+    "date": "1747",
+    "classification": "Painting",
+    "img": "12662645-5164-4bb1-cfec-3517a4c9779c"
+   },
+   {
+    "dataset": "c",
+    "object": "1948.181",
+    "artist": "François Boucher (French, 1703–1770), artist",
+    "title": "Music and Dance and Cupids in Conspiracy ",
+    "date": "1740s",
+    "classification": "Painting",
+    "img": "1948.181"
+   },
+   {
+    "dataset": "c",
+    "object": "1948.181.1",
+    "artist": "François Boucher (French, 1703–1770), artist",
+    "title": "Music and Dance",
+    "date": "1740s",
+    "classification": "Painting",
+    "img": "1948.181.1"
+   },
+   {
+    "dataset": "n",
+    "object": "46027",
+    "artist": "François Boucher",
+    "title": "The Love Letter",
+    "date": "1750",
+    "classification": "Painting",
+    "img": "0b56a532-da7e-48bc-9152-5218f68790d4"
+   }
+  ],
+  "Frederic Leighton": [
+   {
+    "dataset": "c",
+    "object": "1986.74",
+    "artist": "Frederic Leighton (British, 1830–1896), artist",
+    "title": "David:  \"Oh, that I had wings like a Dove!  For then would I fly away, and be at rest.\" Psalm 55:6",
+    "date": "1865",
+    "classification": "Painting",
+    "img": "1986.74"
+   }
+  ],
+  "Félix-Hilaire Buhot": [
+   {
+    "dataset": "c",
+    "object": "1984.76",
+    "artist": "Félix Hilaire Buhot (French, 1847–1898), artist",
+    "title": "The Little Hunter",
+    "date": "1892",
+    "classification": "Painting",
+    "img": "1984.76"
+   }
+  ],
+  "Gabriel Metsu": [
+   {
+    "dataset": "n",
+    "object": "64",
+    "artist": "Gabriel Metsu",
+    "title": "The Intruder",
+    "date": "c. 1660",
+    "classification": "Painting",
+    "img": "2e7f0bed-7aa2-4170-be84-1417625ea010"
+   }
+  ],
+  "Gentile da Fabriano": [
+   {
+    "dataset": "n",
+    "object": "396",
+    "artist": "Gentile da Fabriano",
+    "title": "Madonna and Child Enthroned",
+    "date": "c. 1420",
+    "classification": "Painting",
+    "img": "ce4d7f93-8bcf-4f88-a9c1-bea5c5a9b425"
+   },
+   {
+    "dataset": "n",
+    "object": "411",
+    "artist": "Gentile da Fabriano",
+    "title": "The Crippled and Sick Cured at the Tomb of Saint Nicholas",
+    "date": "1425",
+    "classification": "Painting",
+    "img": "0d611df5-8ef3-4153-8df7-c6eb6a86bc38"
+   }
+  ],
+  "George Stubbs": [
+   {
+    "dataset": "n",
+    "object": "42287",
+    "artist": "George Stubbs",
+    "title": "Captain Samuel Sharpe Pocklington with His Wife, Pleasance, and possibly His Sister, Frances",
+    "date": "1769",
+    "classification": "Painting",
+    "img": "b82f9963-ce15-4834-bf83-6e72ad346c4b"
+   },
+   {
+    "dataset": "n",
+    "object": "110281",
+    "artist": "George Stubbs",
+    "title": "White Poodle in a Punt",
+    "date": "c. 1780",
+    "classification": "Painting",
+    "img": "440cee9a-23ea-4944-8b45-9e89acd52cc0"
+   }
+  ],
+  "Georges Seurat": [
+   {
+    "dataset": "a",
+    "object": "20199",
+    "artist": "Georges Seurat (French, 1859-1891)",
+    "title": "Final Study for \"Bathers at Asnières\"",
+    "date": "1883",
+    "classification": "Painting",
+    "img": "1db67905-d421-95bf-1e91-4b60dd776886"
+   },
+   {
+    "dataset": "a",
+    "object": "61616",
+    "artist": "Georges Seurat (French, 1859–1891)",
+    "title": "Oil Sketch for \"A Sunday on La Grande Jatte — 1884\"",
+    "date": "1884",
+    "classification": "Painting",
+    "img": "081be15c-8812-c174-eeb2-cf318a2e67cf"
+   },
+   {
+    "dataset": "n",
+    "object": "61383",
+    "artist": "Georges Seurat",
+    "title": "The Lighthouse at Honfleur",
+    "date": "1886",
+    "classification": "Painting",
+    "img": "68979753-2414-4f87-9111-8f7566d54077"
+   },
+   {
+    "dataset": "n",
+    "object": "53139",
+    "artist": "Georges Seurat",
+    "title": "Seascape at Port-en-Bessin, Normandy",
+    "date": "1888",
+    "classification": "Painting",
+    "img": "f395c5e5-6711-487e-8c1b-747c698d1ef9"
+   }
+  ],
+  "Georges de La Tour": [
+   {
+    "dataset": "c",
+    "object": "1951.454",
+    "artist": "Georges de La Tour (French, 1593–1652), artist",
+    "title": "Saint Peter Repentant",
+    "date": "1645",
+    "classification": "Painting",
+    "img": "1951.454"
+   },
+   {
+    "dataset": "n",
+    "object": "54386",
+    "artist": "Georges de La Tour",
+    "title": "The Repentant Magdalen",
+    "date": "c. 1635/1640",
+    "classification": "Painting",
+    "img": "e09726b3-80e9-4f7a-83fc-81a5122df494"
+   }
+  ],
+  "Gerard David": [
+   {
+    "dataset": "a",
+    "object": "16261",
+    "artist": "Gerard David (Netherlandish, c. 1460–1523)",
+    "title": "Lamentation over the Body of Christ",
+    "date": "c. 1500",
+    "classification": "Painting",
+    "img": "fd1a9c27-d95b-d8e7-209c-5492d9eb6e92"
+   },
+   {
+    "dataset": "c",
+    "object": "1958.320",
+    "artist": "Gerard David (Netherlandish, 1450/60–1523), artist",
+    "title": "The Nativity",
+    "date": "c. 1485–90",
+    "classification": "Painting",
+    "img": "1958.320"
+   },
+   {
+    "dataset": "n",
+    "object": "50",
+    "artist": "Gerard David",
+    "title": "The Rest on the Flight into Egypt",
+    "date": "c. 1510",
+    "classification": "Painting",
+    "img": "a4fca2ec-d54a-4508-9347-856d4bce46c3"
+   }
+  ],
+  "Gerard ter Borch": [
+   {
+    "dataset": "c",
+    "object": "1944.93",
+    "artist": "Gerard ter Borch (Dutch, 1617–1681), artist",
+    "title": "Portrait of a Woman",
+    "date": "c. 1665",
+    "classification": "Painting",
+    "img": "1944.93"
+   }
+  ],
+  "Gerrit van Honthorst": [
+   {
+    "dataset": "a",
+    "object": "243872",
+    "artist": "Gerrit van Honthorst (Dutch, 1592–1656)",
+    "title": "A Boy Blowing on a Firebrand",
+    "date": "1621–22",
+    "classification": "Painting",
+    "img": "a151afcd-71e5-2c5b-abc9-f7e3167dd237"
+   },
+   {
+    "dataset": "c",
+    "object": "1968.23",
+    "artist": "Gerrit van Honthorst (Dutch, 1592–1656), artist",
+    "title": "Samson and Delilah",
+    "date": "c. 1616",
+    "classification": "Painting",
+    "img": "1968.23"
+   },
+   {
+    "dataset": "n",
+    "object": "163184",
+    "artist": "Gerrit van Honthorst",
+    "title": "The Concert",
+    "date": "1623",
+    "classification": "Painting",
+    "img": "c66840d0-00b2-47d1-a4de-d157ad5712c2"
+   }
+  ],
+  "Giorgione": [
+   {
+    "dataset": "n",
+    "object": "41590",
+    "artist": "Giorgione",
+    "title": "The Holy Family",
+    "date": "probably c. 1500",
+    "classification": "Painting",
+    "img": "cb225bd2-9148-4095-886c-5a2687bcb9e8"
+   },
+   {
+    "dataset": "n",
+    "object": "432",
+    "artist": "Giorgione",
+    "title": "The Adoration of the Shepherds",
+    "date": "1505/1510",
+    "classification": "Painting",
+    "img": "77d22f22-777b-456f-adc6-baf1e010b832"
+   }
+  ],
+  "Giovanni Battista Tiepolo": [
+   {
+    "dataset": "a",
+    "object": "16488",
+    "artist": "Giovanni Battista Tiepolo (Italian, 1696–1770)",
+    "title": "Armida Encounters the Sleeping Rinaldo",
+    "date": "c. 1742–45",
+    "classification": "Painting",
+    "img": "633f464c-203f-f7b9-a251-7a2073f4b05d"
+   },
+   {
+    "dataset": "a",
+    "object": "16434",
+    "artist": "Giovanni Battista Tiepolo (Italian, 1696–1770)",
+    "title": "Virgin and Child with Saints Dominic and Hyacinth",
+    "date": "1730–35",
+    "classification": "Painting",
+    "img": "19f0e672-2924-b42b-70af-d28ff46f23cc"
+   },
+   {
+    "dataset": "c",
+    "object": "1946.277",
+    "artist": "Giovanni Battista Tiepolo (Italian, 1696–1770), artist",
+    "title": "Study for \"The Martyrdom of Saint Sebastian\" (for the Augustinian monastery at Diessen, Germany)",
+    "date": "1739",
+    "classification": "Painting",
+    "img": "1946.277"
+   },
+   {
+    "dataset": "n",
+    "object": "46141",
+    "artist": "Giovanni Battista Tiepolo",
+    "title": "Queen Zenobia Addressing Her Soldiers",
+    "date": "1725/1730",
+    "classification": "Painting",
+    "img": "b43cb1f3-cf38-4a59-ac3c-b8e8db2acb9b"
+   }
+  ],
+  "Giovanni Bellini": [
+   {
+    "dataset": "n",
+    "object": "33254",
+    "artist": "Giovanni Bellini",
+    "title": "Madonna and Child in a Landscape",
+    "date": "c. 1480/1485",
+    "classification": "Painting",
+    "img": "f297f282-edcc-4190-88ff-96de868ec881"
+   },
+   {
+    "dataset": "n",
+    "object": "36",
+    "artist": "Giovanni Bellini",
+    "title": "Portrait of a Young Man in Red",
+    "date": "c. 1480",
+    "classification": "Painting",
+    "img": "f38f8f22-620e-4ff3-a2bf-22b719002e17"
+   },
+   {
+    "dataset": "n",
+    "object": "496",
+    "artist": "Giovanni Bellini",
+    "title": "Madonna and Child",
+    "date": "c. 1480/1485",
+    "classification": "Painting",
+    "img": "2ea2d362-7c35-4819-860d-d3c7de2db4b8"
+   },
+   {
+    "dataset": "n",
+    "object": "323",
+    "artist": "Giovanni Bellini",
+    "title": "Portrait of a Young Man",
+    "date": "c. 1490",
+    "classification": "Painting",
+    "img": "cf1d1ebf-4149-4d9b-ab3c-bcbcc604893b"
+   }
+  ],
+  "Guido Reni": [
+   {
+    "dataset": "a",
+    "object": "11434",
+    "artist": "Guido Reni (Italian, 1575–1642)",
+    "title": "Salome with the Head of Saint John the Baptist",
+    "date": "c. 1639–42",
+    "classification": "Painting",
+    "img": "8eccb189-92f3-353a-3337-c0778c2680d9"
+   },
+   {
+    "dataset": "c",
+    "object": "1969.132",
+    "artist": "Guido Reni (Italian, 1575–1642), artist",
+    "title": "Adoration of the Magi",
+    "date": "1642",
+    "classification": "Painting",
+    "img": "1969.132"
+   }
+  ],
+  "Gustav Klimt": [
+   {
+    "dataset": "n",
+    "object": "56662",
+    "artist": "Gustav Klimt",
+    "title": "Baby (Cradle)",
+    "date": "1917/1918",
+    "classification": "Painting",
+    "img": "c9129cd8-4893-443a-ac43-8a64fdab5852"
+   }
+  ],
+  "Gustave Caillebotte": [
+   {
+    "dataset": "a",
+    "object": "20684",
+    "artist": "Gustave Caillebotte (French, 1848–1894)",
+    "title": "Paris Street; Rainy Day",
+    "date": "1877",
+    "classification": "Painting",
+    "img": "f8fd76e9-c396-5678-36ed-6a348c904d27"
+   },
+   {
+    "dataset": "a",
+    "object": "154121",
+    "artist": "Gustave Caillebotte (French, 1848–1894)",
+    "title": "Calf's Head and Ox Tongue",
+    "date": "c. 1882",
+    "classification": "Painting",
+    "img": "0274aa9e-95d1-2a8e-12e3-2b09d7749b4f"
+   },
+   {
+    "dataset": "c",
+    "object": "2009.157",
+    "artist": "Gustave Caillebotte (French, 1848–1894), artist",
+    "title": "Portrait of a Man",
+    "date": "1880",
+    "classification": "Painting",
+    "img": "2009.157"
+   },
+   {
+    "dataset": "n",
+    "object": "66404",
+    "artist": "Gustave Caillebotte",
+    "title": "Skiffs",
+    "date": "1877",
+    "classification": "Painting",
+    "img": "3313430c-1c8b-4b56-9563-7b20a070c6ef"
+   }
+  ],
+  "Gustave Courbet": [
+   {
+    "dataset": "a",
+    "object": "4428",
+    "artist": "Gustave Courbet (French, 1819–1877)",
+    "title": "Mère Grégoire",
+    "date": "1855, reworked 1857–59",
+    "classification": "Painting",
+    "img": "2e6d08c8-dac0-4f1c-3e56-de3539ceb905"
+   },
+   {
+    "dataset": "a",
+    "object": "93342",
+    "artist": "Gustave Courbet (French, 1819–1877)",
+    "title": "Rêverie (Portrait of Gabrielle Borreau)",
+    "date": "1862",
+    "classification": "Painting",
+    "img": "40d69445-feb4-d6d5-bcad-bb142856f0a6"
+   },
+   {
+    "dataset": "c",
+    "object": "1964.420",
+    "artist": "Gustave Courbet (French, 1819–1877), artist",
+    "title": "Panoramic View of the Alps, Les Dents du Midi",
+    "date": "1877",
+    "classification": "Painting",
+    "img": "1964.420"
+   },
+   {
+    "dataset": "n",
+    "object": "43681",
+    "artist": "Gustave Courbet",
+    "title": "La Grotte de la Loue",
+    "date": "1864",
+    "classification": "Painting",
+    "img": "d29a9fab-00cd-4f39-868c-69cbe2d61c72"
+   }
+  ],
+  "Gustave Moreau": [
+   {
+    "dataset": "a",
+    "object": "20579",
+    "artist": "Gustave Moreau (French, 1826-1898)",
+    "title": "Hercules and the Lernaean Hydra",
+    "date": "1875–76",
+    "classification": "Painting",
+    "img": "2ae64c8a-266d-470a-a25a-c83127564636"
+   }
+  ],
+  "Hans Holbein the Younger": [
+   {
+    "dataset": "c",
+    "object": "1971.166",
+    "artist": "Hans Holbein the Younger (German, active England and Switzerland, 1497/98–1543), artist",
+    "title": "Terminus, the Device of Erasmus",
+    "date": "c. 1532",
+    "classification": "Painting",
+    "img": "1971.166"
+   },
+   {
+    "dataset": "n",
+    "object": "72",
+    "artist": "Hans Holbein the Younger",
+    "title": "Sir Brian Tuke",
+    "date": "c. 1527/1528 or c. 1532/1534",
+    "classification": "Painting",
+    "img": "7c06df7a-06da-47fc-93e4-fc35ff83fc50"
+   },
+   {
+    "dataset": "n",
+    "object": "71",
+    "artist": "Hans Holbein the Younger",
+    "title": "Edward VI as a Child",
+    "date": "probably 1538",
+    "classification": "Painting",
+    "img": "1dc17d78-131c-4356-a589-bf467189f568"
+   }
+  ],
+  "Hans Memling": [
+   {
+    "dataset": "a",
+    "object": "16295",
+    "artist": "Hans Memling (Netherlandish, c. 1430–1494)",
+    "title": "Virgin and Child",
+    "date": "c. 1485",
+    "classification": "Painting",
+    "img": "72083f93-6fe2-bfa8-b9a0-82e50c123015"
+   },
+   {
+    "dataset": "a",
+    "object": "79777",
+    "artist": "Hans Memling (Netherlandish, c. 1430–1494)",
+    "title": "Portrait of a Donor (recto); Saint Anthony of Padua (verso)",
+    "date": "c. 1485",
+    "classification": "Painting",
+    "img": "0ce87c39-eb29-c888-95a8-e3394ed13c70"
+   },
+   {
+    "dataset": "n",
+    "object": "41659",
+    "artist": "Hans Memling",
+    "title": "Saint Veronica [obverse]",
+    "date": "c. 1470/1475",
+    "classification": "Painting",
+    "img": "8788f9a6-142d-40b7-953b-a9a208ff2eef"
+   },
+   {
+    "dataset": "n",
+    "object": "49",
+    "artist": "Hans Memling",
+    "title": "Portrait of a Man with an Arrow",
+    "date": "c. 1470/1475",
+    "classification": "Painting",
+    "img": "8835af10-db33-41e3-8684-4fc3117c2a15"
+   }
+  ],
+  "Hendrick ter Brugghen": [
+   {
+    "dataset": "n",
+    "object": "144298",
+    "artist": "Hendrick ter Brugghen",
+    "title": "Bagpipe Player",
+    "date": "1624",
+    "classification": "Painting",
+    "img": "1b9686e2-26d2-4aa7-9256-63c14efc0cb6"
+   },
+   {
+    "dataset": "c",
+    "object": "1977.2",
+    "artist": "Hendrick ter Brugghen (Dutch, 1588–1629), artist",
+    "title": "Saint Jerome",
+    "date": "c. 1621",
+    "classification": "Painting",
+    "img": "1977.2"
+   }
+  ],
+  "Henri Rousseau": [
+   {
+    "dataset": "a",
+    "object": "68433",
+    "artist": "Henri Rousseau",
+    "title": "Sawmill, Outskirts of Paris",
+    "date": "c. 1893/95",
+    "classification": "Painting",
+    "img": "3826e366-e82a-e853-12e4-b303a1618103"
+   },
+   {
+    "dataset": "c",
+    "object": "1929.951",
+    "artist": "Henri Rousseau (French, 1844–1910), artist",
+    "title": "Outskirts of Paris",
+    "date": "c. 1897–1905",
+    "classification": "Painting",
+    "img": "1929.951"
+   },
+   {
+    "dataset": "c",
+    "object": "1949.186",
+    "artist": "Henri Rousseau (French, 1844–1910), artist",
+    "title": "Fight Between a Tiger and a Buffalo",
+    "date": "1908",
+    "classification": "Painting",
+    "img": "1949.186"
+   },
+   {
+    "dataset": "n",
+    "object": "53138",
+    "artist": "Henri Rousseau",
+    "title": "Rendezvous in the Forest",
+    "date": "1889",
+    "classification": "Painting",
+    "img": "79264fe4-9f16-4e2a-9b93-b6d021eedc8e"
+   }
+  ],
+  "Henri de Toulouse-Lautrec": [
+   {
+    "dataset": "a",
+    "object": "16146",
+    "artist": "Henri de Toulouse-Lautrec (French, 1864–1901)",
+    "title": "Equestrienne (At the Cirque Fernando)",
+    "date": "1887–88",
+    "classification": "Painting",
+    "img": "65db9e21-83c3-1cc6-7240-1e1996d87f52"
+   },
+   {
+    "dataset": "a",
+    "object": "61128",
+    "artist": "Henri de Toulouse-Lautrec (French, 1864–1901)",
+    "title": "At the Moulin Rouge",
+    "date": "1892–95",
+    "classification": "Painting",
+    "img": "defb4004-b500-218d-3d9b-9a02423f097d"
+   },
+   {
+    "dataset": "n",
+    "object": "53140",
+    "artist": "Henri de Toulouse-Lautrec",
+    "title": "Lady with a Dog",
+    "date": "1891",
+    "classification": "Painting",
+    "img": "12fe2768-f444-4d16-a86b-1ddc5bd01423"
+   },
+   {
+    "dataset": "n",
+    "object": "46542",
+    "artist": "Henri de Toulouse-Lautrec",
+    "title": "A Corner of the Moulin de la Galette",
+    "date": "1892",
+    "classification": "Painting",
+    "img": "5f555497-c954-433e-b2b4-dd26a412c9ed"
+   }
+  ],
+  "Henry Fuseli": [
+   {
+    "dataset": "a",
+    "object": "116101",
+    "artist": "Henry Fuseli (Swiss, active in England, 1741–1825)",
+    "title": "Two Heads of Damned Souls from Dante's \"Inferno\" (recto and verso)",
+    "date": "1770–78",
+    "classification": "Painting",
+    "img": "e1e16ea4-4f55-e222-7f36-561eab6c68bd"
+   },
+   {
+    "dataset": "a",
+    "object": "59989",
+    "artist": "Henry Fuseli (Swiss, active in England, 1741–1825)",
+    "title": "Sketch for \"Oath on the Rütli\" (recto), Female Figure (verso)",
+    "date": "1779–81 (recto); 1785–90 (verso)",
+    "classification": "Painting",
+    "img": "2838cff5-9ea3-0101-3f34-193d49416101"
+   },
+   {
+    "dataset": "n",
+    "object": "61391",
+    "artist": "Henry Fuseli",
+    "title": "Oedipus Cursing His Son Polynices",
+    "date": "1786",
+    "classification": "Painting",
+    "img": "64f98f88-fb97-44a6-8ac1-2c57f4a2f10b"
+   }
+  ],
+  "Honoré Daumier": [
+   {
+    "dataset": "a",
+    "object": "6002",
+    "artist": "Honoré Victorin Daumier (French, 1808–1879)",
+    "title": "The Print Collector",
+    "date": "c. 1860",
+    "classification": "Painting",
+    "img": "f1dce916-58a3-db57-d5cd-be0994dc98c7"
+   },
+   {
+    "dataset": "c",
+    "object": "1958.23",
+    "artist": "Honoré Daumier (French, 1808–1879), artist",
+    "title": "The Troubadour",
+    "date": "1868–73",
+    "classification": "Painting",
+    "img": "1958.23"
+   },
+   {
+    "dataset": "n",
+    "object": "46489",
+    "artist": "Honoré Daumier",
+    "title": "Wandering Saltimbanques",
+    "date": "1847/1850",
+    "classification": "Painting",
+    "img": "2fc52267-c172-46c0-9498-e88e695bb354"
+   },
+   {
+    "dataset": "n",
+    "object": "46488",
+    "artist": "Honoré Daumier",
+    "title": "French Theater",
+    "date": "c. 1856",
+    "classification": "Painting",
+    "img": "38656470-8149-4393-9993-2bb2711e395c"
+   }
+  ],
+  "Jacob Jordaens": [
+   {
+    "dataset": "a",
+    "object": "111613",
+    "artist": "Jacob Jordaens (Flemish, 1593-1678)",
+    "title": "The Temptation of the Magdalene",
+    "date": "c. 1616",
+    "classification": "Painting",
+    "img": "f3ca80bd-48a0-8922-989f-6ba3c308d8cc"
+   },
+   {
+    "dataset": "c",
+    "object": "1970.32",
+    "artist": "Jacob Jordaens (Flemish, 1593–1678), artist",
+    "title": "The Betrayal of Christ",
+    "date": "late 1650s",
+    "classification": "Painting",
+    "img": "1970.32"
+   }
+  ],
+  "Jacob van Ruisdael": [
+   {
+    "dataset": "a",
+    "object": "60755",
+    "artist": "Jacob van Ruisdael (Dutch, 1628/29-1682)",
+    "title": "Landscape with the Ruins of the Castle of Egmond",
+    "date": "1650–55",
+    "classification": "Painting",
+    "img": "12086520-2e48-cc75-df86-916bb801e61f"
+   },
+   {
+    "dataset": "c",
+    "object": "1967.19",
+    "artist": "Jacob van Ruisdael (Dutch, 1628/29–1682), artist",
+    "title": "Landscape with a Windmill\r\n",
+    "date": "1646",
+    "classification": "Painting",
+    "img": "1967.19"
+   },
+   {
+    "dataset": "c",
+    "object": "1967.63",
+    "artist": "Jacob van Ruisdael (Dutch, 1628/29–1682), artist",
+    "title": "Low Waterfall in a Wooded Landscape with a Dead Beech Tree",
+    "date": "c. 1660–70",
+    "classification": "Painting",
+    "img": "1967.63"
+   },
+   {
+    "dataset": "n",
+    "object": "210038",
+    "artist": "Jacob van Ruisdael",
+    "title": "Dunes by the Sea",
+    "date": "1648",
+    "classification": "Painting",
+    "img": "325a5f6f-0f8d-42af-9710-297ef32df080"
+   }
+  ],
+  "Jacopo Pontormo": [
+   {
+    "dataset": "a",
+    "object": "110759",
+    "artist": "Jacopo da Pontormo (Jacopo Carrucci; Italian, 1494-1557)",
+    "title": "Alessandro de' Medici",
+    "date": "1534–35",
+    "classification": "Painting",
+    "img": "2b751a0e-a492-7fa9-749c-6667cdd1c928"
+   }
+  ],
+  "Jacques-André-Joseph Aved": [
+   {
+    "dataset": "c",
+    "object": "1964.89",
+    "artist": "Jacques André Joseph Aved (French, 1702–1766), artist",
+    "title": "Portrait of Jean-Gabriel du Theil at the Signing of the Treaty of Vienna",
+    "date": "1738–40",
+    "classification": "Painting",
+    "img": "1964.89"
+   }
+  ],
+  "Jacques-Louis David": [
+   {
+    "dataset": "a",
+    "object": "27307",
+    "artist": "Jacques-Louis David (French, 1748–1825)",
+    "title": "Madame de Pastoret and Her Son",
+    "date": "1791–92",
+    "classification": "Painting",
+    "img": "72227c9e-413c-8930-477d-5a90e0a2123c"
+   },
+   {
+    "dataset": "a",
+    "object": "88632",
+    "artist": "Jacques-Louis David (French, 1748–1825)",
+    "title": "Madame François Buron",
+    "date": "1769",
+    "classification": "Painting",
+    "img": "77f1c8e3-16c6-1147-f4aa-4cfc8bd3eb8b"
+   },
+   {
+    "dataset": "c",
+    "object": "1952.542",
+    "artist": "Jacques-Louis David (French, 1748–1825), artist",
+    "title": "Young Woman with a Turban",
+    "date": "c. 1780",
+    "classification": "Painting",
+    "img": "1952.542"
+   },
+   {
+    "dataset": "c",
+    "object": "1962.37",
+    "artist": "Jacques-Louis David (French, 1748–1825), artist",
+    "title": "Cupid and Psyche",
+    "date": "1817",
+    "classification": "Painting",
+    "img": "1962.37"
+   }
+  ],
+  "James Ensor": [
+   {
+    "dataset": "c",
+    "object": "1950.582",
+    "artist": "James Ensor (Belgian, 1860–1949), artist",
+    "title": "The Garden of the Rousseau Family",
+    "date": "1885",
+    "classification": "Painting",
+    "img": "1950.582"
+   }
+  ],
+  "James McNeill Whistler": [
+   {
+    "dataset": "a",
+    "object": "56905",
+    "artist": "James McNeill Whistler (American, 1834–1903)",
+    "title": "Nocturne: Blue and Gold—Southampton Water",
+    "date": "1872",
+    "classification": "Painting",
+    "img": "50034c7f-ce51-00f1-430e-a6f7efc233fc"
+   },
+   {
+    "dataset": "a",
+    "object": "8958",
+    "artist": "James McNeill Whistler (American, 1834–1903)",
+    "title": "Arrangement in Flesh Color and Brown: Portrait of Arthur Jerome Eddy",
+    "date": "1894",
+    "classification": "Painting",
+    "img": "43165650-0212-8897-0605-dc3fdda88c13"
+   },
+   {
+    "dataset": "n",
+    "object": "82416",
+    "artist": "James McNeill Whistler",
+    "title": "Battersea Reach",
+    "date": "c. 1863",
+    "classification": "Painting",
+    "img": "ac936d8c-9ae1-491f-8848-421016c51c9b"
+   },
+   {
+    "dataset": "n",
+    "object": "12198",
+    "artist": "James McNeill Whistler",
+    "title": "Symphony in White, No. 1: The White Girl",
+    "date": "1861-1863, 1872",
+    "classification": "Painting",
+    "img": "4133ddae-6de0-4e9f-8ded-a43b2ac6c8c1"
+   }
+  ],
+  "Jan Gossaert": [
+   {
+    "dataset": "n",
+    "object": "41652",
+    "artist": "Jan Gossaert",
+    "title": "Saint Jerome Penitent [left panel]",
+    "date": "c. 1509/1512",
+    "classification": "Painting",
+    "img": "eea01b49-e215-488c-83f9-916964067d45"
+   },
+   {
+    "dataset": "n",
+    "object": "41653",
+    "artist": "Jan Gossaert",
+    "title": "Saint Jerome Penitent [right panel]",
+    "date": "c. 1509/1512",
+    "classification": "Painting",
+    "img": "1a0bd5c7-54f0-49e9-b570-aaa680278896"
+   },
+   {
+    "dataset": "n",
+    "object": "50722",
+    "artist": "Jan Gossaert",
+    "title": "Portrait of a Man, possibly Jan Snoeck",
+    "date": "c. 1530",
+    "classification": "Painting",
+    "img": "302a176e-21d2-4c7c-b90b-d3d72f457211"
+   },
+   {
+    "dataset": "n",
+    "object": "61065",
+    "artist": "Jan Gossaert",
+    "title": "Madonna and Child",
+    "date": "c. 1532",
+    "classification": "Painting",
+    "img": "22c7a30d-5adc-48d3-955c-db3168543672"
+   }
+  ],
+  "Jan Steen": [
+   {
+    "dataset": "a",
+    "object": "561",
+    "artist": "Jan Steen (Dutch, 1626–1679)",
+    "title": "The Family Concert",
+    "date": "1666",
+    "classification": "Painting",
+    "img": "7f1ea423-7538-3bc7-3d4a-0766522ab62f"
+   },
+   {
+    "dataset": "n",
+    "object": "1220",
+    "artist": "Jan Steen",
+    "title": "The Dancing Couple",
+    "date": "1663",
+    "classification": "Painting",
+    "img": "0dd57cd1-91db-4e04-a709-6fb236d266d1"
+   },
+   {
+    "dataset": "n",
+    "object": "195366",
+    "artist": "Jan Steen",
+    "title": "Ascagnes and Lucelle (The Music Lesson)",
+    "date": "1667",
+    "classification": "Painting",
+    "img": "5d3dddf6-7279-421b-9e91-75e13ff15be8"
+   },
+   {
+    "dataset": "c",
+    "object": "1964.153",
+    "artist": "Jan Steen (Dutch, 1626–1679), artist",
+    "title": "Esther, Ahasuerus, and Haman",
+    "date": "c. 1668",
+    "classification": "Painting",
+    "img": "1964.153"
+   }
+  ],
+  "Jan van Eyck": [
+   {
+    "dataset": "n",
+    "object": "46",
+    "artist": "Jan van Eyck",
+    "title": "The Annunciation",
+    "date": "c. 1434/1436",
+    "classification": "Painting",
+    "img": "46633bd6-4834-40fb-8ce0-fb975c731dc1"
+   }
+  ],
+  "Jan van Goyen": [
+   {
+    "dataset": "a",
+    "object": "16370",
+    "artist": "Jan van Goyen (Dutch, 1596–1656)",
+    "title": "Fishing Boats off an Estuary",
+    "date": "1633",
+    "classification": "Painting",
+    "img": "fc76abe6-5252-a690-dd1c-6e2480c0ffbb"
+   },
+   {
+    "dataset": "c",
+    "object": "1959.351",
+    "artist": "Jan van Goyen (Dutch, 1596–1656), artist",
+    "title": "View of Emmerich",
+    "date": "1645",
+    "classification": "Painting",
+    "img": "1959.351"
+   },
+   {
+    "dataset": "n",
+    "object": "56597",
+    "artist": "Jan van Goyen",
+    "title": "View of Dordrecht from the Dordtse Kil",
+    "date": "1644",
+    "classification": "Painting",
+    "img": "8fc41b7d-58de-4d53-a86d-5d4d4ca12f48"
+   },
+   {
+    "dataset": "n",
+    "object": "139354",
+    "artist": "Jan van Goyen",
+    "title": "View of Rhenen",
+    "date": "1646",
+    "classification": "Painting",
+    "img": "914bf684-18c8-43a5-80ba-5ff509cb3ee4"
+   }
+  ],
+  "Jan van Huysum": [
+   {
+    "dataset": "n",
+    "object": "96655",
+    "artist": "Jan van Huysum",
+    "title": "Still Life with Flowers and Fruit",
+    "date": "c. 1715",
+    "classification": "Painting",
+    "img": "35db881d-fdfe-416d-bb2c-68907ec39b34"
+   },
+   {
+    "dataset": "n",
+    "object": "56255",
+    "artist": "Jan van Huysum",
+    "title": "Flowers in an Urn",
+    "date": "c. 1720/1722",
+    "classification": "Painting",
+    "img": "f3f169ed-f227-47a7-b90d-3edc68f36a7e"
+   }
+  ],
+  "Jean Siméon Chardin": [
+   {
+    "dataset": "a",
+    "object": "51577",
+    "artist": "Jean Siméon Chardin (French, 1699–1779)",
+    "title": "The White Tablecloth",
+    "date": "c. 1731–32",
+    "classification": "Painting",
+    "img": "7085f5ee-b5da-bd9f-e8f9-b692be466ea0"
+   },
+   {
+    "dataset": "c",
+    "object": "1980.37",
+    "artist": "Jean-Siméon Chardin (French, 1699–1779), artist",
+    "title": "Kitchen Utensils with Leeks, Fish, and Eggs",
+    "date": "c. 1734",
+    "classification": "Painting",
+    "img": "1980.37"
+   },
+   {
+    "dataset": "c",
+    "object": "1974.1",
+    "artist": "Jean-Siméon Chardin (French, 1699–1779), artist",
+    "title": "Still Life with Herrings",
+    "date": "c. 1735",
+    "classification": "Painting",
+    "img": "1974.1"
+   },
+   {
+    "dataset": "n",
+    "object": "12202",
+    "artist": "Jean Siméon Chardin",
+    "title": "Fruit, Jug, and a Glass",
+    "date": "c. 1726/1728",
+    "classification": "Painting",
+    "img": "cc9782fa-54f6-4963-96c9-da116a03450e"
+   }
+  ],
+  "Jean-Auguste-Dominique Ingres": [
+   {
+    "dataset": "a",
+    "object": "111317",
+    "artist": "Jean-Auguste-Dominique Ingres (French, 1780-1867)",
+    "title": "Amédée-David, the Comte de Pastoret",
+    "date": "1823–26",
+    "classification": "Painting",
+    "img": "8d119fd0-2f57-f20e-a3f5-a573904001e9"
+   },
+   {
+    "dataset": "c",
+    "object": "1966.13",
+    "artist": "Jean-Auguste-Dominique Ingres (French, 1780–1867), artist",
+    "title": "Antiochus and Stratonice",
+    "date": "c. 1838",
+    "classification": "Painting",
+    "img": "1966.13"
+   },
+   {
+    "dataset": "n",
+    "object": "41607",
+    "artist": "Jean-Auguste-Dominique Ingres",
+    "title": "Marcotte d'Argenteuil",
+    "date": "1810",
+    "classification": "Painting",
+    "img": "00929f5a-c00d-41ca-bb8d-3227a06ffd02"
+   },
+   {
+    "dataset": "n",
+    "object": "32696",
+    "artist": "Jean-Auguste-Dominique Ingres",
+    "title": "Madame Moitessier",
+    "date": "1851",
+    "classification": "Painting",
+    "img": "f28d9a62-6775-47e1-9d7d-28cc9ecb7fac"
+   }
+  ],
+  "Jean-Baptiste Greuze": [
+   {
+    "dataset": "n",
+    "object": "32686",
+    "artist": "Jean-Baptiste Greuze",
+    "title": "Ange Laurent de La Live de Jully",
+    "date": "probably 1759",
+    "classification": "Painting",
+    "img": "7b299251-e19d-4c7d-b80d-fcd9acb19799"
+   }
+  ],
+  "Jean-Baptiste-Camille Corot": [
+   {
+    "dataset": "a",
+    "object": "81512",
+    "artist": "Jean-Baptiste-Camille Corot (French, 1796–1875)",
+    "title": "Interrupted Reading",
+    "date": "c. 1870",
+    "classification": "Painting",
+    "img": "1c2d32a7-790c-501a-e124-00f28cf5052d"
+   },
+   {
+    "dataset": "a",
+    "object": "25806",
+    "artist": "Jean-Baptiste-Camille Corot (French, 1796–1875)",
+    "title": "View of Genoa",
+    "date": "1834",
+    "classification": "Painting",
+    "img": "bd8432e6-65f7-a32a-4e1a-85593633fa8f"
+   },
+   {
+    "dataset": "c",
+    "object": "1963.91",
+    "artist": "Jean Baptiste Camille Corot (French, 1796–1875), artist",
+    "title": "La Cervara, the Roman Campagna",
+    "date": "c. 1830–31",
+    "classification": "Painting",
+    "img": "1963.91"
+   },
+   {
+    "dataset": "c",
+    "object": "1944.80",
+    "artist": "Jean Baptiste Camille Corot (French, 1796–1875), artist",
+    "title": "Pond at Ville-d'Avray",
+    "date": "late 1860s",
+    "classification": "Painting",
+    "img": "1944.80"
+   }
+  ],
+  "Jean-François Millet": [
+   {
+    "dataset": "a",
+    "object": "81519",
+    "artist": "Jean-François Millet (French, 1814–1875)",
+    "title": "Young Woman",
+    "date": "1844–45",
+    "classification": "Painting",
+    "img": "681c9b51-6682-3f8c-dac8-ad250ed82240"
+   },
+   {
+    "dataset": "a",
+    "object": "111646",
+    "artist": "Jean-François Millet (French, 1814–1875)",
+    "title": "Woman Feeding Chickens",
+    "date": "1846-48",
+    "classification": "Painting",
+    "img": "82224b5e-42bd-cb6e-67c6-ff42e858cac9"
+   },
+   {
+    "dataset": "c",
+    "object": "1980.270",
+    "artist": "Jean-François Millet (French, 1814–1875), artist",
+    "title": "Monsieur Martin",
+    "date": "1840",
+    "classification": "Painting",
+    "img": "1980.270"
+   },
+   {
+    "dataset": "c",
+    "object": "1972.19",
+    "artist": "Jean-François Millet (French, 1814–1875), artist",
+    "title": "Return from the Fields",
+    "date": "c. 1846–47",
+    "classification": "Painting",
+    "img": "1972.19"
+   }
+  ],
+  "Jean-Honoré Fragonard": [
+   {
+    "dataset": "a",
+    "object": "93900",
+    "artist": "Jean-Honoré Fragonard (French, 1732–1806)",
+    "title": "Portrait of a Man in Costume",
+    "date": "c. 1767–68",
+    "classification": "Painting",
+    "img": "9b1c3d61-5f9b-c7a2-a5ea-f48248836160"
+   },
+   {
+    "dataset": "c",
+    "object": "1942.49",
+    "artist": "Jean-Honoré Fragonard (French, 1732–1806), artist",
+    "title": "A Boy in a Red-Lined Cloak",
+    "date": "1780s",
+    "classification": "Painting",
+    "img": "1942.49"
+   },
+   {
+    "dataset": "n",
+    "object": "46026",
+    "artist": "Jean Honoré Fragonard",
+    "title": "Diana and Endymion",
+    "date": "c. 1753/1756",
+    "classification": "Painting",
+    "img": "5314b9a2-96a3-4ef8-bb58-7fbb27d71232"
+   },
+   {
+    "dataset": "n",
+    "object": "46303",
+    "artist": "Jean Honoré Fragonard",
+    "title": "Young Girl Reading",
+    "date": "c. 1769",
+    "classification": "Painting",
+    "img": "2476ae10-777c-43af-b48c-a6bc141aecac"
+   }
+  ],
+  "Jean-Léon Gérôme": [
+   {
+    "dataset": "a",
+    "object": "20686",
+    "artist": "Jean Léon Gérôme (French, 1824–1904)",
+    "title": "Portrait of a Woman",
+    "date": "1851",
+    "classification": "Painting",
+    "img": "99c39143-a45c-5fa1-ddd3-0dae633fbb87"
+   },
+   {
+    "dataset": "a",
+    "object": "100350",
+    "artist": "Jean Léon Gérôme (French, 1824–1904)",
+    "title": "Chariot Race",
+    "date": "1876",
+    "classification": "Painting",
+    "img": "e728fa6d-c643-2b68-133d-74770ded12ef"
+   },
+   {
+    "dataset": "n",
+    "object": "162261",
+    "artist": "Jean-Léon Gérôme",
+    "title": "View of Medinet El-Fayoum",
+    "date": "c. 1868/1870",
+    "classification": "Painting",
+    "img": "45927cd3-b962-4cf4-b1ae-e85120baf240"
+   },
+   {
+    "dataset": "c",
+    "object": "1980.264",
+    "artist": "Jean-Léon Gérôme (French, 1824–1904), artist",
+    "title": "Head of an Italian Woman",
+    "date": "c. 1847",
+    "classification": "Painting",
+    "img": "1980.264"
+   }
+  ],
+  "Joachim Beuckelaer": [
+   {
+    "dataset": "a",
+    "object": "109487",
+    "artist": "Joachim Beuckelaer (Netherlandish, c. 1535-c. 1574)",
+    "title": "Portrait of a Young Woman",
+    "date": "1562",
+    "classification": "Painting",
+    "img": "11d1c6e6-f051-0a5e-5c7b-57f935b6d181"
+   }
+  ],
+  "Johannes Vermeer": [
+   {
+    "dataset": "n",
+    "object": "1236",
+    "artist": "Johannes Vermeer",
+    "title": "Woman Holding a Balance",
+    "date": "c. 1664",
+    "classification": "Painting",
+    "img": "c948cf32-e6c7-41a0-a053-0ad0562960c4"
+   },
+   {
+    "dataset": "n",
+    "object": "60",
+    "artist": "Johannes Vermeer",
+    "title": "Girl with the Red Hat",
+    "date": "c. 1669",
+    "classification": "Painting",
+    "img": "b705a403-3496-42e8-abf5-a37e34c32198"
+   },
+   {
+    "dataset": "n",
+    "object": "46437",
+    "artist": "Johannes Vermeer",
+    "title": "A Lady Writing",
+    "date": "c. 1665",
+    "classification": "Painting",
+    "img": "ea55879e-57f1-494d-9043-6dedb384bdc8"
+   }
+  ],
+  "John Constable": [
+   {
+    "dataset": "a",
+    "object": "4758",
+    "artist": "John Constable (English, 1776-1837)",
+    "title": "Stoke-by-Nayland",
+    "date": "1836",
+    "classification": "Painting",
+    "img": "400ce9e8-2f67-44e2-dd68-e6c98880d27f"
+   },
+   {
+    "dataset": "c",
+    "object": "1916.1027",
+    "artist": "John Constable (British, 1776–1837), artist",
+    "title": "Hampstead Heath, Looking Toward Harrow",
+    "date": "c. 1821",
+    "classification": "Painting",
+    "img": "1916.1027"
+   },
+   {
+    "dataset": "c",
+    "object": "1972.48",
+    "artist": "John Constable (British, 1776–1837), artist",
+    "title": "Branch Hill Pond, Hampstead",
+    "date": "1828",
+    "classification": "Painting",
+    "img": "1972.48"
+   },
+   {
+    "dataset": "n",
+    "object": "1147",
+    "artist": "John Constable",
+    "title": "Wivenhoe Park, Essex",
+    "date": "1816",
+    "classification": "Painting",
+    "img": "c49fa4a0-1e3a-4038-b7dd-ad9036146e73"
+   }
+  ],
+  "John Singer Sargent": [
+   {
+    "dataset": "a",
+    "object": "69780",
+    "artist": "John Singer Sargent (American, 1856–1925)",
+    "title": "The Fountain, Villa Torlonia, Frascati, Italy",
+    "date": "1907",
+    "classification": "Painting",
+    "img": "3f9aa9db-61e1-7060-fdb0-bfd7e41ddd08"
+   },
+   {
+    "dataset": "a",
+    "object": "121628",
+    "artist": "John Singer Sargent (American, 1856–1925)",
+    "title": "Rehearsal of the Pasdeloup Orchestra at the Cirque d'Hiver",
+    "date": "c. 1879",
+    "classification": "Painting",
+    "img": "f7ef1f0f-c5c9-6794-9283-2e7ebcde95cd"
+   },
+   {
+    "dataset": "c",
+    "object": "1998.168",
+    "artist": "John Singer Sargent (American, born Italy, 1856–1925), artist",
+    "title": "Portrait of Lisa Colt Curtis",
+    "date": "1898",
+    "classification": "Painting",
+    "img": "1998.168"
+   },
+   {
+    "dataset": "n",
+    "object": "166472",
+    "artist": "John Singer Sargent",
+    "title": "En route pour la pêche (Setting Out to Fish)",
+    "date": "1878",
+    "classification": "Painting",
+    "img": "104fd57e-cd5f-4fa5-a31c-440dcd256ed6"
+   }
+  ],
+  "Joseph Mallord William Turner": [
+   {
+    "dataset": "a",
+    "object": "4796",
+    "artist": "Joseph Mallord William Turner (English, 1775–1851)",
+    "title": "Fishing Boats with Hucksters Bargaining for Fish",
+    "date": "1837–38",
+    "classification": "Painting",
+    "img": "8641479e-c93e-f1a8-9925-19be061706da"
+   },
+   {
+    "dataset": "a",
+    "object": "109938",
+    "artist": "Joseph Mallord William Turner (English, 1775–1851)",
+    "title": "Valley of Aosta: Snowstorm, Avalanche, and Thunderstorm",
+    "date": "1836–37",
+    "classification": "Painting",
+    "img": "564e2e3f-eb93-88a7-d265-8fea006facff"
+   },
+   {
+    "dataset": "c",
+    "object": "1942.647",
+    "artist": "Joseph Mallord William Turner (British, 1775–1851), artist",
+    "title": "The Burning of the Houses of Lords and Commons, 16 October 1834",
+    "date": "1835",
+    "classification": "Painting",
+    "img": "1942.647"
+   },
+   {
+    "dataset": "n",
+    "object": "1226",
+    "artist": "Joseph Mallord William Turner",
+    "title": "The Junction of the Thames and the Medway",
+    "date": "1807",
+    "classification": "Painting",
+    "img": "4c91e476-adc9-4dbd-be17-0d81069af41b"
+   }
+  ],
+  "Juan Gris": [
+   {
+    "dataset": "n",
+    "object": "56101",
+    "artist": "Juan Gris",
+    "title": "Fantômas",
+    "date": "1915",
+    "classification": "Painting",
+    "img": "dd10b4c4-bc3b-430f-8c6f-918a3ef2cb3b"
+   },
+   {
+    "dataset": "n",
+    "object": "163527",
+    "artist": "Juan Gris",
+    "title": "Ace of Clubs and Four of Diamonds",
+    "date": "1915",
+    "classification": "Painting",
+    "img": "cceba27f-17c0-4f1c-9cd1-620519c09342"
+   },
+   {
+    "dataset": "n",
+    "object": "166491",
+    "artist": "Juan Gris",
+    "title": "Glass and Checkerboard",
+    "date": "c. 1917",
+    "classification": "Painting",
+    "img": "d4ca2b12-bdf1-4360-a3de-4fb2b1927481"
+   }
+  ],
+  "Jules Bastien-Lepage": [
+   {
+    "dataset": "c",
+    "object": "2010.25",
+    "artist": "Jules Bastien-Lepage (French, 1848–1884), artist",
+    "title": "Marie Samary of the Odéon Theater",
+    "date": "c. 1881",
+    "classification": "Painting",
+    "img": "2010.25"
+   },
+   {
+    "dataset": "c",
+    "object": "2010.22",
+    "artist": "Jules Bastien-Lepage (French, 1848–1884), artist",
+    "title": "Albert Wolff in His Study",
+    "date": "1881",
+    "classification": "Painting",
+    "img": "2010.22"
+   },
+   {
+    "dataset": "n",
+    "object": "46476",
+    "artist": "Jules Bastien-Lepage",
+    "title": "Simon Hayem",
+    "date": "1875",
+    "classification": "Painting",
+    "img": "374fda41-5b38-4cad-82e1-070612ae14f3"
+   }
+  ],
+  "Katsushika Hokusai": [
+   {
+    "dataset": "a",
+    "object": "23983",
+    "artist": "Katsushika Hokusai 葛飾 北斎",
+    "title": "Monk Selling Ceremonial Tea Whisks",
+    "date": "c. 1802",
+    "classification": "Painting",
+    "img": "3a019062-00ff-4efa-d433-5b93257fc31a"
+   },
+   {
+    "dataset": "a",
+    "object": "33296",
+    "artist": "Katsushika Hokusai 葛飾 北斎",
+    "title": "An Illustrated New Edition of the Water Margin (Shinpen Suikogaden)",
+    "date": "1823/25",
+    "classification": "Painting",
+    "img": "fc890674-a623-68c8-262e-1fc2eb00c44e"
+   },
+   {
+    "dataset": "c",
+    "object": "1987.150",
+    "artist": "Katsushika Hokusai (Japanese, 1760–1849), artist",
+    "title": "Beauty (Bijin)",
+    "date": "c. 1775–1849",
+    "classification": "Painting",
+    "img": "1987.150"
+   },
+   {
+    "dataset": "c",
+    "object": "1985.263",
+    "artist": "Katsushika Hokusai (Japanese, 1760–1849), artist",
+    "title": "Risshi by the Sea Watching Birds",
+    "date": "late 1700s–1849",
+    "classification": "Painting",
+    "img": "1985.263"
+   }
+  ],
+  "Kitagawa Utamaro": [
+   {
+    "dataset": "a",
+    "object": "202666",
+    "artist": "Kitagawa Utamaro 喜多川 歌麿",
+    "title": "Woman with Puppies",
+    "date": "1801/4",
+    "classification": "Painting",
+    "img": "34702e74-3239-52d9-b8df-c312654bb86d"
+   }
+  ],
+  "Lawrence Alma-Tadema": [
+   {
+    "dataset": "c",
+    "object": "1977.128",
+    "artist": "Lawrence Alma-Tadema (British, 1836–1912), artist",
+    "title": "Glaucus and Nydia",
+    "date": "1867",
+    "classification": "Painting",
+    "img": "1977.128"
+   },
+   {
+    "dataset": "n",
+    "object": "178256",
+    "artist": "Sir Lawrence Alma-Tadema",
+    "title": "A Difficult Line from Horace",
+    "date": "1881",
+    "classification": "Painting",
+    "img": "ab4bb440-1386-4f1c-89b3-b607f8bef9b3"
+   }
+  ],
+  "Leonardo da Vinci": [
+   {
+    "dataset": "n",
+    "object": "50724",
+    "artist": "Leonardo da Vinci",
+    "title": "Ginevra de' Benci [obverse]",
+    "date": "c. 1474/1478",
+    "classification": "Painting",
+    "img": "8f29e3c9-a289-4d53-abf0-31a66e9e98fa"
+   }
+  ],
+  "Lorenzo Lotto": [
+   {
+    "dataset": "c",
+    "object": "1950.250",
+    "artist": "Lorenzo Lotto (Italian, 1480–1556), artist",
+    "title": "Portrait of a Man, Possibly Girolamo Rosati",
+    "date": "1533–34",
+    "classification": "Painting",
+    "img": "1950.250"
+   },
+   {
+    "dataset": "n",
+    "object": "297",
+    "artist": "Lorenzo Lotto",
+    "title": "Allegory of Virtue and Vice",
+    "date": "1505",
+    "classification": "Painting",
+    "img": "f0b74955-f395-4fd2-b6c3-d85ea7213e58"
+   },
+   {
+    "dataset": "n",
+    "object": "258",
+    "artist": "Lorenzo Lotto",
+    "title": "Saint Catherine",
+    "date": "1522",
+    "classification": "Painting",
+    "img": "96c30b07-4c63-4cd8-84b3-92566494fe34"
+   }
+  ],
+  "Lorenzo Monaco": [
+   {
+    "dataset": "a",
+    "object": "16231",
+    "artist": "Lorenzo Monaco (Italian, 1370/75–1425)",
+    "title": "Processional Cross with Saint Mary Magdalene and a Blessed Hermit",
+    "date": "1392–95",
+    "classification": "Painting",
+    "img": "7bc86f37-02d8-10fb-ec06-7e2ce69d9238"
+   },
+   {
+    "dataset": "n",
+    "object": "12111",
+    "artist": "Lorenzo Monaco",
+    "title": "Madonna and Child",
+    "date": "1413",
+    "classification": "Painting",
+    "img": "02e91ca8-f02b-4ca7-bb23-49d640cc02f4"
+   }
+  ],
+  "Lucas Cranach the Elder": [
+   {
+    "dataset": "a",
+    "object": "87760",
+    "artist": "Lucas Cranach the Elder (German, 1472–1553)",
+    "title": "Portrait of Magdalena of Saxony, Wife of Elector Joachim II of Brandenburg",
+    "date": "c. 1529",
+    "classification": "Painting",
+    "img": "c210a649-8de9-866e-2a5f-0a506a02b19b"
+   },
+   {
+    "dataset": "a",
+    "object": "111718",
+    "artist": "Lucas Cranach the Elder (German, 1472–1553)",
+    "title": "Adam",
+    "date": "1533–37",
+    "classification": "Painting",
+    "img": "0356e981-edc5-56ad-1a64-9ebdae3c5aab"
+   },
+   {
+    "dataset": "c",
+    "object": "1953.143",
+    "artist": "Lucas Cranach the Elder (German, 1472–1553), artist",
+    "title": "The Baptism of Christ",
+    "date": "1530s",
+    "classification": "Painting",
+    "img": "1953.143"
+   },
+   {
+    "dataset": "c",
+    "object": "1958.425",
+    "artist": "Lucas Cranach the Elder (German, 1472–1553), artist",
+    "title": "Hunting near Hartenfels Castle",
+    "date": "1540",
+    "classification": "Painting",
+    "img": "1958.425"
+   }
+  ],
+  "Luis Meléndez": [
+   {
+    "dataset": "c",
+    "object": "1983.97",
+    "artist": "Luis Meléndez (Spanish, 1716–1780), artist",
+    "title": "Still Life with Fish, Bread, and Kettle",
+    "date": "c. 1772",
+    "classification": "Painting",
+    "img": "1983.97"
+   },
+   {
+    "dataset": "n",
+    "object": "111627",
+    "artist": "Luis Meléndez",
+    "title": "Still Life with Figs and Bread",
+    "date": "c. 1770",
+    "classification": "Painting",
+    "img": "ce3b93db-19f3-47c2-bbe8-2914619e86ee"
+   }
+  ],
+  "Mary Cassatt": [
+   {
+    "dataset": "a",
+    "object": "111442",
+    "artist": "Mary Cassatt (American, 1844–1926)",
+    "title": "The Child's Bath",
+    "date": "1893",
+    "classification": "Painting",
+    "img": "3b885ae0-4d46-5fe4-d70a-00474827f02c"
+   },
+   {
+    "dataset": "a",
+    "object": "31816",
+    "artist": "Mary Cassatt (American, 1844–1926)",
+    "title": "After the Bullfight",
+    "date": "1873",
+    "classification": "Painting",
+    "img": "7a314af6-336f-b6a4-809c-15659313a757"
+   },
+   {
+    "dataset": "n",
+    "object": "165887",
+    "artist": "Mary Cassatt",
+    "title": "Eddy Cassatt (Edward Buchanan Cassatt)",
+    "date": "1875",
+    "classification": "Painting",
+    "img": "3957d0b7-ae16-48b6-8046-dcf8bbd3ec1e"
+   },
+   {
+    "dataset": "n",
+    "object": "46570",
+    "artist": "Mary Cassatt",
+    "title": "Woman with a Fan",
+    "date": "c. 1878/1879",
+    "classification": "Painting",
+    "img": "1d276dec-659b-498d-a603-71c97aa3452e"
+   }
+  ],
+  "Masaccio": [
+   {
+    "dataset": "n",
+    "object": "9",
+    "artist": "Masaccio",
+    "title": "The Madonna of Humility",
+    "date": "c. 1423/1424",
+    "classification": "Painting",
+    "img": "955ee859-1172-48d6-b5b3-189857de82f0"
+   }
+  ],
+  "Michael Sweerts": [
+   {
+    "dataset": "n",
+    "object": "156940",
+    "artist": "Michael Sweerts",
+    "title": "Anthonij de Bordes and His Valet",
+    "date": "c. 1648",
+    "classification": "Painting",
+    "img": "47f94aed-a1ec-45b2-a4f0-511a1fc4df4c"
+   }
+  ],
+  "Nicolas Poussin": [
+   {
+    "dataset": "a",
+    "object": "5848",
+    "artist": "Nicolas Poussin (French, 1594–1665)",
+    "title": "Landscape with Saint John on Patmos",
+    "date": "1640",
+    "classification": "Painting",
+    "img": "aa870b0d-5a1b-660a-6dc6-56c12109cf6e"
+   },
+   {
+    "dataset": "c",
+    "object": "1953.156",
+    "artist": "Nicolas Poussin (French, 1594–1665), artist",
+    "title": "The Return of the Holy Family to Nazareth",
+    "date": "c. 1627",
+    "classification": "Painting",
+    "img": "1953.156"
+   },
+   {
+    "dataset": "c",
+    "object": "1926.26",
+    "artist": "Nicolas Poussin (French, 1594–1665), artist",
+    "title": "Nymphs and a Satyr (Amor Vincit Omnia)",
+    "date": "c. 1625–27",
+    "classification": "Painting",
+    "img": "1926.26"
+   },
+   {
+    "dataset": "n",
+    "object": "46470",
+    "artist": "Nicolas Poussin",
+    "title": "The Assumption of the Virgin",
+    "date": "c. 1630/1632",
+    "classification": "Painting",
+    "img": "c77f8b64-98a2-4b3c-b270-1863ece147c5"
+   }
+  ],
+  "Odilon Redon": [
+   {
+    "dataset": "a",
+    "object": "94240",
+    "artist": "Odilon Redon (French, 1840–1916)",
+    "title": "Flowers: Poppies and Daisies",
+    "date": "c. 1867",
+    "classification": "Painting",
+    "img": "d424c734-f5c1-5f89-3bb8-d83e4e0287e3"
+   },
+   {
+    "dataset": "a",
+    "object": "110982",
+    "artist": "Odilon Redon (French, 1840–1916)",
+    "title": "Still Life with Flowers",
+    "date": "1905",
+    "classification": "Painting",
+    "img": "bdb9f780-83be-dd12-191d-54a77c5444ab"
+   },
+   {
+    "dataset": "n",
+    "object": "157928",
+    "artist": "Odilon Redon",
+    "title": "Village by the Sea in Brittany",
+    "date": "c. 1880",
+    "classification": "Painting",
+    "img": "199a3f5f-4bb5-4aa9-a8cc-73dd2ee06ad0"
+   },
+   {
+    "dataset": "n",
+    "object": "89684",
+    "artist": "Odilon Redon",
+    "title": "Breton Village",
+    "date": "c. 1890",
+    "classification": "Painting",
+    "img": "17707775-8562-416f-a470-3761a4ba0414"
+   }
+  ],
+  "Paolo Veronese": [
+   {
+    "dataset": "c",
+    "object": "1928.16",
+    "artist": "Paolo Veronese (Italian, 1528–1588), artist",
+    "title": "Portrait of Agostino Barbarigo",
+    "date": "after c. 1571",
+    "classification": "Painting",
+    "img": "1928.16"
+   }
+  ],
+  "Paul Cézanne": [
+   {
+    "dataset": "a",
+    "object": "16487",
+    "artist": "Paul Cezanne (French, 1839–1906)",
+    "title": "The Bay of Marseille, Seen from L'Estaque",
+    "date": "c. 1885",
+    "classification": "Painting",
+    "img": "d4ca6321-8656-3d3f-a362-2ee297b2b813"
+   },
+   {
+    "dataset": "a",
+    "object": "111436",
+    "artist": "Paul Cezanne (French, 1839–1906)",
+    "title": "The Basket of Apples",
+    "date": "c. 1893",
+    "classification": "Painting",
+    "img": "52ac8996-3460-cf71-cb42-5c4d0aa29b74"
+   },
+   {
+    "dataset": "c",
+    "object": "1936.19",
+    "artist": "Paul Cezanne (French, 1839–1906), artist",
+    "title": "The Pigeon Tower at Bellevue",
+    "date": "1890",
+    "classification": "Painting",
+    "img": "1936.19"
+   },
+   {
+    "dataset": "c",
+    "object": "1958.20",
+    "artist": "Paul Cezanne (French, 1839–1906), artist",
+    "title": "The Brook",
+    "date": "c. 1895–1900",
+    "classification": "Painting",
+    "img": "1958.20"
+   }
+  ],
+  "Paul Gauguin": [
+   {
+    "dataset": "a",
+    "object": "19339",
+    "artist": "Paul Gauguin (French, 1848–1903)",
+    "title": "Arlésiennes (Mistral)",
+    "date": "1888",
+    "classification": "Painting",
+    "img": "ae6ac285-6887-dd76-4570-d379c786dfae"
+   },
+   {
+    "dataset": "a",
+    "object": "60812",
+    "artist": "Paul Gauguin (French, 1848–1903)",
+    "title": "Merahi metua no Tehamana (Tehamana Has Many Parents or The Ancestors of Tehamana)",
+    "date": "1893",
+    "classification": "Painting",
+    "img": "48268fc7-2eb4-ded6-1293-e91f27b66478"
+   },
+   {
+    "dataset": "c",
+    "object": "1943.392",
+    "artist": "Paul Gauguin (French, 1848–1903), artist",
+    "title": "The Call",
+    "date": "1902",
+    "classification": "Painting",
+    "img": "1943.392"
+   },
+   {
+    "dataset": "n",
+    "object": "46502",
+    "artist": "Paul Gauguin",
+    "title": "Madame Alexandre Kohler",
+    "date": "1887/1888",
+    "classification": "Painting",
+    "img": "659b932c-1ffb-4b6b-806e-c095d9ff10f4"
+   }
+  ],
+  "Paul Signac": [
+   {
+    "dataset": "a",
+    "object": "122130",
+    "artist": "Paul Signac (French, 1863-1935)",
+    "title": "Les Andelys, Côte d'Aval",
+    "date": "1886",
+    "classification": "Painting",
+    "img": "43fcfad0-8256-4923-9f9c-03ca90417907"
+   }
+  ],
+  "Paulus Potter": [
+   {
+    "dataset": "a",
+    "object": "146953",
+    "artist": "Paulus Potter (Dutch, 1625–1654)",
+    "title": "Two Cows and a Young Bull beside a Fence in a Meadow",
+    "date": "1647",
+    "classification": "Painting",
+    "img": "5de78980-17d7-8fb5-83de-7b2ae4e997f2"
+   },
+   {
+    "dataset": "n",
+    "object": "1191",
+    "artist": "Paulus Potter",
+    "title": "A Farrier's Shop",
+    "date": "1648",
+    "classification": "Painting",
+    "img": "fd006ab2-888f-485d-b909-eb2d56c4a4f5"
+   }
+  ],
+  "Peter Paul Rubens": [
+   {
+    "dataset": "a",
+    "object": "27310",
+    "artist": "Peter Paul Rubens (Flemish, 1577–1640)",
+    "title": "The Holy Family with Saints Elizabeth and John the Baptist",
+    "date": "c. 1615",
+    "classification": "Painting",
+    "img": "caac7478-b78f-a94d-a36c-fc5dde17e7c9"
+   },
+   {
+    "dataset": "a",
+    "object": "100342",
+    "artist": "Peter Paul Rubens (Flemish, 1577-1640)",
+    "title": "Saint Francis",
+    "date": "c. 1615",
+    "classification": "Painting",
+    "img": "fa4dd0f2-382c-076c-ff20-c59a2774400c"
+   },
+   {
+    "dataset": "c",
+    "object": "1947.207",
+    "artist": "Peter Paul Rubens (Flemish, 1577–1640), artist",
+    "title": "Portrait of Isabella Brant",
+    "date": "c. 1620–25",
+    "classification": "Painting",
+    "img": "1947.207"
+   },
+   {
+    "dataset": "c",
+    "object": "1983.69",
+    "artist": "Peter Paul Rubens (Flemish, 1577–1640), artist",
+    "title": "Study for \"The Bear Hunt\" (for the Alcázar, Madrid)",
+    "date": "c. 1639",
+    "classification": "Painting",
+    "img": "1983.69"
+   }
+  ],
+  "Petrus Christus": [
+   {
+    "dataset": "n",
+    "object": "47",
+    "artist": "Petrus Christus",
+    "title": "The Nativity",
+    "date": "c. 1450",
+    "classification": "Painting",
+    "img": "23e1898b-a329-460e-a791-c69663f7539d"
+   },
+   {
+    "dataset": "n",
+    "object": "46109",
+    "artist": "Petrus Christus",
+    "title": "Portrait of a Male Donor",
+    "date": "c. 1455",
+    "classification": "Painting",
+    "img": "7270e9fe-1183-4441-a661-cbd826c7e8ec"
+   },
+   {
+    "dataset": "n",
+    "object": "46110",
+    "artist": "Petrus Christus",
+    "title": "Portrait of a Female Donor",
+    "date": "c. 1455",
+    "classification": "Painting",
+    "img": "b07a2e6c-9a5e-44c0-93d6-8a0e83c2f2f3"
+   }
+  ],
+  "Pierre Puvis de Chavannes": [
+   {
+    "dataset": "a",
+    "object": "81566",
+    "artist": "Pierre Puvis de Chavannes (French, 1824–1898)",
+    "title": "The Sacred Grove, Beloved of the Arts and the Muses",
+    "date": "1884–89",
+    "classification": "Painting",
+    "img": "94bfb508-31cc-7c9f-63a9-5478c826129a"
+   },
+   {
+    "dataset": "a",
+    "object": "71191",
+    "artist": "Pierre Puvis de Chavannes (French, 1824–1898)",
+    "title": "The Fisherman's Family",
+    "date": "1887",
+    "classification": "Painting",
+    "img": "ce26526c-dcc1-8967-05f8-bf74fa8d7eb8"
+   },
+   {
+    "dataset": "c",
+    "object": "1916.1056",
+    "artist": "Pierre Puvis de Chavannes (French, 1824–1898), artist",
+    "title": "Summer",
+    "date": "1891",
+    "classification": "Painting",
+    "img": "1916.1056"
+   },
+   {
+    "dataset": "n",
+    "object": "1193",
+    "artist": "Pierre Puvis de Chavannes",
+    "title": "Rest",
+    "date": "c. 1863",
+    "classification": "Painting",
+    "img": "540136ab-88fa-429e-9996-26902dd06662"
+   }
+  ],
+  "Pierre-Auguste Renoir": [
+   {
+    "dataset": "a",
+    "object": "81558",
+    "artist": "Pierre-Auguste Renoir (French, 1841–1919)",
+    "title": "Acrobats at the Cirque Fernando (Francisca and Angelina Wartenberg)",
+    "date": "1879",
+    "classification": "Painting",
+    "img": "321c45f5-22a3-84a2-44cc-cf66642d4cf2"
+   },
+   {
+    "dataset": "a",
+    "object": "14655",
+    "artist": "Pierre-Auguste Renoir (French, 1841–1919)",
+    "title": "Two Sisters (On the Terrace)",
+    "date": "1881",
+    "classification": "Painting",
+    "img": "3a608f55-d76e-fa96-d0b1-0789fbc48f1e"
+   },
+   {
+    "dataset": "c",
+    "object": "1942.1065",
+    "artist": "Pierre-Auguste Renoir (French, 1841–1919), artist",
+    "title": "Romaine Lacaux",
+    "date": "1864",
+    "classification": "Painting",
+    "img": "1942.1065"
+   },
+   {
+    "dataset": "n",
+    "object": "46684",
+    "artist": "Auguste Renoir",
+    "title": "Mademoiselle Sicot",
+    "date": "1865",
+    "classification": "Painting",
+    "img": "29f42b08-4e31-4a50-9a5f-f0f2d31a7f90"
+   }
+  ],
+  "Piet Mondrian": [
+   {
+    "dataset": "a",
+    "object": "109819",
+    "artist": "Piet Mondrian",
+    "title": "Lozenge Composition with Yellow, Black, Blue, Red, and Gray",
+    "date": "1921",
+    "classification": "Painting",
+    "img": "25f660ee-f1db-d13b-42a5-56df97c98ba7"
+   },
+   {
+    "dataset": "a",
+    "object": "144467",
+    "artist": "Piet Mondrian",
+    "title": "Farm near Duivendrecht",
+    "date": "c. 1916",
+    "classification": "Painting",
+    "img": "b8ca5039-1d0c-648d-ad46-838ecea3e14c"
+   },
+   {
+    "dataset": "c",
+    "object": "1967.215",
+    "artist": "Piet Mondrian (Dutch, 1872–1944), artist",
+    "title": "Composition with Red, Yellow, and Blue",
+    "date": "1927",
+    "classification": "Painting",
+    "img": "1967.215"
+   },
+   {
+    "dataset": "c",
+    "object": "1971.220",
+    "artist": "Piet Mondrian (Dutch, 1872–1944), artist",
+    "title": "Field with Young Trees in the Foreground",
+    "date": "c. 1907",
+    "classification": "Painting",
+    "img": "1971.220"
+   }
+  ],
+  "Pieter de Hooch": [
+   {
+    "dataset": "c",
+    "object": "1951.355",
+    "artist": "Pieter de Hooch (Dutch, 1629–1684), artist",
+    "title": "Portrait of a Family Playing Music",
+    "date": "1663",
+    "classification": "Painting",
+    "img": "1951.355"
+   },
+   {
+    "dataset": "n",
+    "object": "1172",
+    "artist": "Pieter de Hooch",
+    "title": "The Bedroom",
+    "date": "1658/1660",
+    "classification": "Painting",
+    "img": "b75ae2ae-7836-4a96-8863-9f2e1e4eea21"
+   },
+   {
+    "dataset": "n",
+    "object": "63",
+    "artist": "Pieter de Hooch",
+    "title": "A Dutch Courtyard",
+    "date": "1658/1660",
+    "classification": "Painting",
+    "img": "1a1caf2d-5284-4849-9873-4560341a4b25"
+   }
+  ],
+  "Pietro Lorenzetti": [
+   {
+    "dataset": "n",
+    "object": "891",
+    "artist": "Pietro Lorenzetti",
+    "title": "Saint Mary Magdalene, with an Angel [left panel]",
+    "date": "probably 1340",
+    "classification": "Painting",
+    "img": "44354fc3-8c75-4ea8-89d0-c6715dfda5d1"
+   },
+   {
+    "dataset": "n",
+    "object": "892",
+    "artist": "Pietro Lorenzetti",
+    "title": "Madonna and Child, with the Blessing Christ [middle panel]",
+    "date": "probably 1340",
+    "classification": "Painting",
+    "img": "80e3e601-d1dc-48bf-9063-3f7f14143e04"
+   },
+   {
+    "dataset": "n",
+    "object": "893",
+    "artist": "Pietro Lorenzetti",
+    "title": "Saint Catherine of Alexandria, with an Angel [right panel]",
+    "date": "probably 1340",
+    "classification": "Painting",
+    "img": "ec0b342e-1f6f-421f-840d-1532eb529d6c"
+   }
+  ],
+  "Pompeo Batoni": [
+   {
+    "dataset": "a",
+    "object": "11575",
+    "artist": "Pompeo Girolamo Batoni (Italian, 1708–1787)",
+    "title": "Saint Andrew",
+    "date": "1740–43",
+    "classification": "Painting",
+    "img": "b309fd62-e317-7ec8-0623-41573e93b22c"
+   },
+   {
+    "dataset": "a",
+    "object": "149778",
+    "artist": "Pompeo Girolamo Batoni (Italian, 1708–1787)",
+    "title": "Allegory of Peace and War",
+    "date": "1776",
+    "classification": "Painting",
+    "img": "92ad2a28-eac9-e358-6e3c-1c1cf39efd91"
+   },
+   {
+    "dataset": "n",
+    "object": "129282",
+    "artist": "Pompeo Batoni",
+    "title": "Portrait of a Gentleman",
+    "date": "c. 1762",
+    "classification": "Painting",
+    "img": "b7030fec-6d28-45f7-a4f4-ed4884c7ce36"
+   },
+   {
+    "dataset": "c",
+    "object": "2008.69",
+    "artist": "Pompeo Batoni (Italian, 1708–1787), artist",
+    "title": "Study for \"Antiochus and Stratonice\"",
+    "date": "c. 1746",
+    "classification": "Painting",
+    "img": "2008.69"
+   }
+  ],
+  "Raphael": [
+   {
+    "dataset": "n",
+    "object": "1196",
+    "artist": "Raphael",
+    "title": "The Small Cowper Madonna",
+    "date": "c. 1505",
+    "classification": "Painting",
+    "img": "314c647b-d36f-430c-8450-1ec66c05037a"
+   },
+   {
+    "dataset": "n",
+    "object": "28",
+    "artist": "Raphael",
+    "title": "Saint George and the Dragon",
+    "date": "c. 1506",
+    "classification": "Painting",
+    "img": "a6a8ceef-d4ab-4318-a6d1-9d369737156e"
+   },
+   {
+    "dataset": "n",
+    "object": "27",
+    "artist": "Raphael",
+    "title": "The Niccolini-Cowper Madonna",
+    "date": "1508",
+    "classification": "Painting",
+    "img": "2ac0a514-b560-4a49-b533-9b4951d5bf2c"
+   },
+   {
+    "dataset": "n",
+    "object": "26",
+    "artist": "Raphael",
+    "title": "The Alba Madonna",
+    "date": "c. 1510",
+    "classification": "Painting",
+    "img": "f033a552-2901-4c21-95ed-93d13e598632"
+   }
+  ],
+  "Rembrandt van Rijn": [
+   {
+    "dataset": "a",
+    "object": "95998",
+    "artist": "Rembrandt van Rijn (Dutch, 1606–1669)",
+    "title": "Old Man with a Gold Chain",
+    "date": "1631",
+    "classification": "Painting",
+    "img": "3eaab3a3-2b47-9fdd-121c-050f6b8d9ccb"
+   },
+   {
+    "dataset": "n",
+    "object": "1210",
+    "artist": "Rembrandt van Rijn",
+    "title": "Saskia van Uylenburgh, the Wife of the Artist",
+    "date": "probably begun 1634/1635 and completed 1638/1640",
+    "classification": "Painting",
+    "img": "4567844d-7735-4f53-93af-e6f73a6095cf"
+   },
+   {
+    "dataset": "n",
+    "object": "85",
+    "artist": "Rembrandt van Rijn",
+    "title": "A Polish Nobleman",
+    "date": "1637",
+    "classification": "Painting",
+    "img": "b29d07fb-c785-41af-8c3f-a48045e4013c"
+   }
+  ],
+  "Richard Parkes Bonington": [
+   {
+    "dataset": "a",
+    "object": "185775",
+    "artist": "Richard Parkes Bonington (British, 1802–1828)",
+    "title": "View on the Grounds of a Villa near Florence",
+    "date": "1826",
+    "classification": "Painting",
+    "img": "26421d10-27fc-e656-613d-12f4f2a20381"
+   },
+   {
+    "dataset": "c",
+    "object": "1985.56",
+    "artist": "Richard Parkes Bonington (British, 1802–1828), artist",
+    "title": "The Doge's Palace, Venice",
+    "date": "1826",
+    "classification": "Painting",
+    "img": "1985.56"
+   },
+   {
+    "dataset": "n",
+    "object": "119184",
+    "artist": "Richard Parkes Bonington",
+    "title": "The Grand Canal",
+    "date": "1826/1827",
+    "classification": "Painting",
+    "img": "ad9dfdee-4bb5-4cc2-b968-04be6d00455d"
+   },
+   {
+    "dataset": "n",
+    "object": "61216",
+    "artist": "Richard Parkes Bonington",
+    "title": "Seapiece: Off the French Coast",
+    "date": "c. 1823/1824",
+    "classification": "Painting",
+    "img": "929536fc-a868-4379-882f-21e6f98865ae"
+   }
+  ],
+  "Robert Delaunay": [
+   {
+    "dataset": "n",
+    "object": "52397",
+    "artist": "Robert Delaunay",
+    "title": "Political Drama",
+    "date": "1914",
+    "classification": "Painting",
+    "img": "c7872b3a-6d88-4718-bac3-b52fa6278d73"
+   }
+  ],
+  "Rogier van der Weyden": [
+   {
+    "dataset": "a",
+    "object": "16298",
+    "artist": "Rogier van der Weyden (Netherlandish, c. 1399–1464)",
+    "title": "Portrait of Jean Gros (recto); Coat of Arms of Jean Gros (verso)",
+    "date": "1460–64",
+    "classification": "Painting",
+    "img": "108f44fc-d93b-abf0-c33c-2920d57844c3"
+   },
+   {
+    "dataset": "n",
+    "object": "50662",
+    "artist": "Rogier van der Weyden",
+    "title": "Saint George and the Dragon",
+    "date": "c. 1432/1435",
+    "classification": "Painting",
+    "img": "f7d5354b-f6bc-44a3-8403-07f609a4c743"
+   },
+   {
+    "dataset": "n",
+    "object": "51",
+    "artist": "Rogier van der Weyden",
+    "title": "Portrait of a Lady",
+    "date": "c. 1460",
+    "classification": "Painting",
+    "img": "513e34ae-b923-4aed-a85d-453d1a3b4fa3"
+   }
+  ],
+  "Rosa Bonheur": [
+   {
+    "dataset": "a",
+    "object": "39542",
+    "artist": "Rosa Bonheur (French, 1822–1899)",
+    "title": "Cattle at Rest on a Hillside in the Alps",
+    "date": "1885",
+    "classification": "Painting",
+    "img": "efdd5540-5579-8761-fd1d-af318f65a0a6"
+   },
+   {
+    "dataset": "c",
+    "object": "1978.73",
+    "artist": "Rosa Bonheur (French, 1822–1899), artist",
+    "title": "The Farm at the Entrance of the Wood",
+    "date": "1860–80",
+    "classification": "Painting",
+    "img": "1978.73"
+   },
+   {
+    "dataset": "a",
+    "object": "93781",
+    "artist": "Rosa Bonheur (French, 1822–1899)",
+    "title": "Study for The Horse Fair",
+    "date": "c. 1850",
+    "classification": "Painting",
+    "img": "f5c621e6-755e-c2e7-e087-d0dae0ed9ea0"
+   },
+   {
+    "dataset": "c",
+    "object": "1980.231",
+    "artist": "Rosa Bonheur (French, 1822–1899), artist",
+    "title": "Wild Boars in the Snow",
+    "date": "c. 1872–77",
+    "classification": "Painting",
+    "img": "1980.231"
+   }
+  ],
+  "Rosso Fiorentino": [
+   {
+    "dataset": "n",
+    "object": "46158",
+    "artist": "Rosso Fiorentino",
+    "title": "Portrait of a Man",
+    "date": "early 1520s",
+    "classification": "Painting",
+    "img": "ae84f12c-cd6a-43cb-9840-a432a7e86970"
+   }
+  ],
+  "Sandro Botticelli": [
+   {
+    "dataset": "a",
+    "object": "80530",
+    "artist": "Sandro Botticelli (Italian, 1444/45–1510)",
+    "title": "Virgin and Child with an Angel",
+    "date": "1475–85",
+    "classification": "Painting",
+    "img": "b59cc3e9-a7c0-5aa1-1a22-bb472bb2e6d4"
+   },
+   {
+    "dataset": "a",
+    "object": "80526",
+    "artist": "Sandro Botticelli (Italian, 1444/45–1510)",
+    "title": "Virgin and Child with Two Angels",
+    "date": "1485–95",
+    "classification": "Painting",
+    "img": "eb49ab17-f2d9-275a-ee71-e8f0016b34aa"
+   },
+   {
+    "dataset": "n",
+    "object": "23",
+    "artist": "Sandro Botticelli",
+    "title": "Madonna and Child",
+    "date": "c. 1470",
+    "classification": "Painting",
+    "img": "b648ebba-7bc6-45ab-a41d-7fd20b0918ea"
+   },
+   {
+    "dataset": "n",
+    "object": "24",
+    "artist": "Sandro Botticelli",
+    "title": "The Adoration of the Magi",
+    "date": "c. 1478/1482",
+    "classification": "Painting",
+    "img": "0fd27212-b70a-4a0b-9e7c-ed0d8bbe7ebf"
+   }
+  ],
+  "Shen Zhou": [
+   {
+    "dataset": "a",
+    "object": "13455",
+    "artist": "Shen Zhou 沈周 (Chinese, 1427-1509)",
+    "title": "Clouds over the River before Rain 溪雲欲雨圖",
+    "date": "Ming dynasty (1368–1644), dated 1504",
+    "classification": "Painting",
+    "img": "591b86ab-c0a9-77f7-c4bf-a330498b9c02"
+   },
+   {
+    "dataset": "a",
+    "object": "75320",
+    "artist": "Shen Zhou, 沈周",
+    "title": "Return to Stone Lake 石湖歸棹圖",
+    "date": "Ming dynasty (1368–1644), dated 1466",
+    "classification": "Painting",
+    "img": "4954c682-2179-be5d-88a3-bd53d5903d7c"
+   },
+   {
+    "dataset": "c",
+    "object": "1997.100",
+    "artist": "Shen Zhou (Chinese, 1427–1509), artist",
+    "title": "Yellow Chrysanthemums and Red Osmanthus in the Style of Wang Yuan",
+    "date": "1468",
+    "classification": "Painting",
+    "img": "1997.100"
+   },
+   {
+    "dataset": "c",
+    "object": "1964.371",
+    "artist": "Shen Zhou (Chinese, 1427–1509), artist",
+    "title": "Twelve Views of Tiger Hill",
+    "date": "after 1490",
+    "classification": "Painting",
+    "img": "1964.371"
+   }
+  ],
+  "Simone Martini": [
+   {
+    "dataset": "n",
+    "object": "41635",
+    "artist": "Simone Martini",
+    "title": "Saint James Major",
+    "date": "c. 1315/1320",
+    "classification": "Painting",
+    "img": "c05d6828-ce1c-4333-8ec6-b79ba3472fef"
+   },
+   {
+    "dataset": "n",
+    "object": "41636",
+    "artist": "Simone Martini",
+    "title": "Saint Judas Thaddeus",
+    "date": "c. 1315/1320",
+    "classification": "Painting",
+    "img": "ce6b3e55-a43c-4555-949d-f6bf60600bce"
+   },
+   {
+    "dataset": "n",
+    "object": "357",
+    "artist": "Simone Martini",
+    "title": "The Angel of the Annunciation",
+    "date": "c. 1330",
+    "classification": "Painting",
+    "img": "1b266771-5762-4ce0-8968-688cae2ba81e"
+   },
+   {
+    "dataset": "n",
+    "object": "41633",
+    "artist": "Simone Martini",
+    "title": "Saint Matthew",
+    "date": "c. 1315/1320",
+    "classification": "Painting",
+    "img": "7582d319-a8e3-461e-9386-9bbf0d1deb48"
+   }
+  ],
+  "Sir Joshua Reynolds": [
+   {
+    "dataset": "a",
+    "object": "4788",
+    "artist": "Sir Joshua Reynolds (English, 1723–1792)",
+    "title": "Lady Sarah Bunbury Sacrificing to the Graces",
+    "date": "1763–65",
+    "classification": "Painting",
+    "img": "5a047a1c-d36e-e88d-05e7-845d3936159b"
+   },
+   {
+    "dataset": "n",
+    "object": "102",
+    "artist": "Sir Joshua Reynolds",
+    "title": "Lady Elizabeth Delmé and Her Children",
+    "date": "1777-1779",
+    "classification": "Painting",
+    "img": "72f7cb60-a0e0-40e7-abc6-86f62d5f7b4e"
+   },
+   {
+    "dataset": "n",
+    "object": "46088",
+    "artist": "Sir Joshua Reynolds",
+    "title": "John Musters",
+    "date": "1777-c. 1780",
+    "classification": "Painting",
+    "img": "f7900072-fa44-4f8f-bbc2-b8d0cbcc09ad"
+   },
+   {
+    "dataset": "a",
+    "object": "251126",
+    "artist": "Joshua Reynolds (English, 1723–1792)",
+    "title": "Theophilia Gwatkin",
+    "date": "1776–81",
+    "classification": "Painting",
+    "img": "a8999177-8a2f-3030-fe9e-24bdea68c644"
+   }
+  ],
+  "Sir Thomas Lawrence": [
+   {
+    "dataset": "a",
+    "object": "4773",
+    "artist": "Sir Thomas Lawrence (English, 1769-1830)",
+    "title": "Isabella Wolff",
+    "date": "1803–15",
+    "classification": "Painting",
+    "img": "0052fc88-353e-db97-8741-b6b5ec6fb354"
+   },
+   {
+    "dataset": "a",
+    "object": "75374",
+    "artist": "Sir Thomas Lawrence (English, 1769-1830)",
+    "title": "Anna Maria Dashwood, later Marchioness of Ely",
+    "date": "c. 1805",
+    "classification": "Painting",
+    "img": "998550bc-1f55-c835-dc2f-50cafa9f9e71"
+   },
+   {
+    "dataset": "n",
+    "object": "103",
+    "artist": "Sir Thomas Lawrence",
+    "title": "Lady Mary Templetown and Her Eldest Son",
+    "date": "1802",
+    "classification": "Painting",
+    "img": "03d67dc2-0626-4dab-83a6-c93bb0026f29"
+   },
+   {
+    "dataset": "n",
+    "object": "1176",
+    "artist": "Sir Thomas Lawrence",
+    "title": "Mrs. Robert Blencowe",
+    "date": "c. 1792",
+    "classification": "Painting",
+    "img": "e064a5cd-ad93-48e1-bfab-b9edc6920baf"
+   }
+  ],
+  "Thomas Eakins": [
+   {
+    "dataset": "a",
+    "object": "31285",
+    "artist": "Thomas Eakins (American, 1844–1916)",
+    "title": "Portrait of Mary Adeline Williams",
+    "date": "1899",
+    "classification": "Painting",
+    "img": "8cb9f5ea-c955-96fd-c2d6-c720b0dbf7d4"
+   },
+   {
+    "dataset": "c",
+    "object": "1927.1984",
+    "artist": "Thomas Eakins (American, 1844–1916), artist",
+    "title": "The Biglin Brothers Turning the Stake",
+    "date": "1873",
+    "classification": "Painting",
+    "img": "1927.1984"
+   },
+   {
+    "dataset": "n",
+    "object": "42848",
+    "artist": "Thomas Eakins",
+    "title": "The Biglin Brothers Racing",
+    "date": "1872",
+    "classification": "Painting",
+    "img": "d3fd7cec-c658-469c-9db4-69522a38afcd"
+   },
+   {
+    "dataset": "n",
+    "object": "166446",
+    "artist": "Thomas Eakins",
+    "title": "Singing a Pathetic Song",
+    "date": "1881",
+    "classification": "Painting",
+    "img": "7797b2c1-a444-44d6-ad8b-714f0403a7d9"
+   }
+  ],
+  "Thomas Gainsborough": [
+   {
+    "dataset": "c",
+    "object": "1971.2",
+    "artist": "Thomas Gainsborough (British, 1727–1788), artist",
+    "title": "Portrait of George Pitt, First Baron Rivers",
+    "date": "1769",
+    "classification": "Painting",
+    "img": "1971.2"
+   },
+   {
+    "dataset": "c",
+    "object": "1944.82",
+    "artist": "Thomas Gainsborough (British, 1727–1788), artist",
+    "title": "Portrait of Mary Wise",
+    "date": "c. 1774",
+    "classification": "Painting",
+    "img": "1944.82"
+   },
+   {
+    "dataset": "n",
+    "object": "46087",
+    "artist": "Thomas Gainsborough",
+    "title": "Master John Heathcote",
+    "date": "c. 1771/1772",
+    "classification": "Painting",
+    "img": "d9b370b5-c90c-4e95-b974-8f52a70e42bf"
+   },
+   {
+    "dataset": "n",
+    "object": "1160",
+    "artist": "Thomas Gainsborough",
+    "title": "The Hon. Mrs. Thomas Graham",
+    "date": "c. 1775/1777",
+    "classification": "Painting",
+    "img": "360658c9-e588-4b72-933c-8d95ab53906a"
+   }
+  ],
+  "Théodore Géricault": [
+   {
+    "dataset": "a",
+    "object": "119264",
+    "artist": "Jean Louis André Théodore Géricault (French, 1791–1824)",
+    "title": "Head of a Guillotined Man",
+    "date": "1818–19",
+    "classification": "Painting",
+    "img": "2b1cba5a-f194-266b-5357-b437fada0b3b"
+   },
+   {
+    "dataset": "n",
+    "object": "53161",
+    "artist": "Théodore Gericault",
+    "title": "Mounted Trumpeters of Napoleon's Imperial Guard",
+    "date": "1813/1814",
+    "classification": "Painting",
+    "img": "a85ccd40-d8e0-46ee-b1ec-9ec665cf5d23"
+   },
+   {
+    "dataset": "n",
+    "object": "46504",
+    "artist": "Théodore Gericault",
+    "title": "Nude Warrior with a Spear",
+    "date": "c. 1816",
+    "classification": "Painting",
+    "img": "5c1ef162-331d-40b1-b477-8efe252fef04"
+   }
+  ],
+  "Théodore Rousseau": [
+   {
+    "dataset": "a",
+    "object": "193926",
+    "artist": "Théodore Rousseau (French, 1812–1867)",
+    "title": "View of Saleve, near Geneva",
+    "date": "1834",
+    "classification": "Painting",
+    "img": "b7e9650f-fe31-1206-ec54-8b2f019b8621"
+   },
+   {
+    "dataset": "a",
+    "object": "894",
+    "artist": "Théodore Rousseau (French, 1812–1867)",
+    "title": "Springtime",
+    "date": "c. 1860",
+    "classification": "Painting",
+    "img": "f5731565-80bd-6d4c-8790-d0c252d92bd4"
+   },
+   {
+    "dataset": "n",
+    "object": "127211",
+    "artist": "Théodore Rousseau",
+    "title": "Panoramic Landscape near the River Moselle",
+    "date": "c. 1830",
+    "classification": "Painting",
+    "img": "6912dd89-909b-4327-b118-201a29b3abc0"
+   },
+   {
+    "dataset": "n",
+    "object": "35094",
+    "artist": "Théodore Rousseau",
+    "title": "Landscape with Boatman",
+    "date": "c. 1860",
+    "classification": "Painting",
+    "img": "c0279003-c6f3-4eed-a8f9-56d841c45d85"
+   }
+  ],
+  "Titian": [
+   {
+    "dataset": "n",
+    "object": "354",
+    "artist": "Titian",
+    "title": "Cupid with the Wheel of Time",
+    "date": "c. 1515/1520",
+    "classification": "Painting",
+    "img": "65c3d1bf-46c0-439d-a489-d36e0471328d"
+   },
+   {
+    "dataset": "n",
+    "object": "41638",
+    "artist": "Titian",
+    "title": "Cardinal Pietro Bembo",
+    "date": "1539/1540",
+    "classification": "Painting",
+    "img": "bb7a8478-0dd2-4826-9c2b-6eccb60c60c2"
+   },
+   {
+    "dataset": "n",
+    "object": "41593",
+    "artist": "Titian",
+    "title": "Ranuccio Farnese",
+    "date": "1541-1542",
+    "classification": "Painting",
+    "img": "acf2ae83-872b-4aee-b927-22913c5d06c1"
+   },
+   {
+    "dataset": "n",
+    "object": "46144",
+    "artist": "Titian",
+    "title": "Doge Andrea Gritti",
+    "date": "c. 1546/1550",
+    "classification": "Painting",
+    "img": "63988a66-b4cb-44b5-9c07-4a28dfe9f426"
+   }
+  ],
+  "Utagawa Hiroshige": [
+   {
+    "dataset": "a",
+    "object": "35427",
+    "artist": "Utagawa Hiroshige 歌川 広重",
+    "title": "Matsuchiyama on the Sumida River",
+    "date": "Edo period, 1856",
+    "classification": "Painting",
+    "img": "d3898014-9a2d-7fb9-1eac-e76a8d25acdb"
+   },
+   {
+    "dataset": "c",
+    "object": "1985.259",
+    "artist": "Utagawa Hiroshige (Japanese, 1797–1858), artist",
+    "title": "Lake Suwa",
+    "date": "c. 1832–58",
+    "classification": "Painting",
+    "img": "1985.259"
+   }
+  ],
+  "Valentin de Boulogne": [
+   {
+    "dataset": "c",
+    "object": "1972.50",
+    "artist": "Valentin de Boulogne (French, 1591–1632), artist",
+    "title": "Samson",
+    "date": "1630–31",
+    "classification": "Painting",
+    "img": "1972.50"
+   },
+   {
+    "dataset": "n",
+    "object": "107315",
+    "artist": "Valentin de Boulogne",
+    "title": "Soldiers Playing Cards and Dice (The Cheats)",
+    "date": "c. 1618/1620",
+    "classification": "Painting",
+    "img": "cbcf2fc9-cd57-4132-a2f8-89ede31cfe1a"
+   }
+  ],
+  "Vilhelm Hammershøi": [
+   {
+    "dataset": "c",
+    "object": "2023.38",
+    "artist": "Vilhelm Hammershøi (Danish, 1864–1916), artist",
+    "title": "Strandgade, Sunshine",
+    "date": "c. 1906",
+    "classification": "Painting",
+    "img": "2023.38"
+   },
+   {
+    "dataset": "a",
+    "object": "270002",
+    "artist": "Vilhelm Hammershøi (Danish, 1864–1916)",
+    "title": "Interior. The Music Room, Strandgade 30",
+    "date": "1907",
+    "classification": "Painting",
+    "img": "15a0f792-0c21-406e-3e4d-ac8c2393c873"
+   }
+  ],
+  "Vincent van Gogh": [
+   {
+    "dataset": "a",
+    "object": "80607",
+    "artist": "Vincent van Gogh (Dutch, 1853–1890)",
+    "title": "Self-Portrait",
+    "date": "1887",
+    "classification": "Painting",
+    "img": "47c5bcb8-62ef-e5d7-55e7-f5121f409a30"
+   },
+   {
+    "dataset": "a",
+    "object": "28560",
+    "artist": "Vincent van Gogh (Dutch, 1853–1890)",
+    "title": "The Bedroom",
+    "date": "1889",
+    "classification": "Painting",
+    "img": "6644829f-f292-c5c4-a73c-0356a6fdbf0d"
+   },
+   {
+    "dataset": "c",
+    "object": "1958.32",
+    "artist": "Vincent van Gogh (Dutch, 1853–1890), artist",
+    "title": "Two Poplars in the Alpilles near Saint-Rémy",
+    "date": "1889",
+    "classification": "Painting",
+    "img": "1958.32"
+   },
+   {
+    "dataset": "c",
+    "object": "1958.31",
+    "artist": "Vincent van Gogh (Dutch, 1853–1890), artist",
+    "title": "Adeline Ravoux",
+    "date": "1890",
+    "classification": "Painting",
+    "img": "1958.31"
+   }
+  ],
+  "Vittore Carpaccio": [
+   {
+    "dataset": "n",
+    "object": "46107",
+    "artist": "Vittore Carpaccio",
+    "title": "Madonna and Child",
+    "date": "c. 1505/1510",
+    "classification": "Painting",
+    "img": "35e1b7b8-2ea3-4c92-a17b-bd7be02880e9"
+   },
+   {
+    "dataset": "n",
+    "object": "498",
+    "artist": "Vittore Carpaccio",
+    "title": "The Virgin Reading",
+    "date": "c. 1505",
+    "classification": "Painting",
+    "img": "49a3ba61-e989-48cd-acb6-b9319de27557"
+   },
+   {
+    "dataset": "n",
+    "object": "32",
+    "artist": "Vittore Carpaccio",
+    "title": "The Flight into Egypt",
+    "date": "c. 1515",
+    "classification": "Painting",
+    "img": "23f1a338-a614-4017-8381-23a7d6eff496"
+   }
+  ],
+  "Wang Hui": [
+   {
+    "dataset": "c",
+    "object": "1953.629",
+    "artist": "Wang Hui (Chinese, 1632–1717), artist",
+    "title": "Tall Bamboo and Distant Mountains, after Wang Meng",
+    "date": "1694",
+    "classification": "Painting",
+    "img": "1953.629"
+   },
+   {
+    "dataset": "c",
+    "object": "1997.106",
+    "artist": "Wang Hui (Chinese, 1632–1717), artist",
+    "title": "Hall of Lofty Pines",
+    "date": "1703",
+    "classification": "Painting",
+    "img": "1997.106"
+   }
+  ],
+  "Wen Zhengming": [
+   {
+    "dataset": "a",
+    "object": "62536",
+    "artist": "Wen Zhengming 文徵明 (Chinese, 1470-1559)",
+    "title": "Autumn Mountains 秋山圖",
+    "date": "Ming dynasty (1368–1644), early 16th century 明朝",
+    "classification": "Painting",
+    "img": "b73febc4-d31c-41e3-bd59-db48c387f59e"
+   },
+   {
+    "dataset": "c",
+    "object": "1964.43",
+    "artist": "Wen Zhengming (Chinese, 1470–1559), artist",
+    "title": "Old Pine Tree",
+    "date": "late 1530s",
+    "classification": "Painting",
+    "img": "1964.43"
+   },
+   {
+    "dataset": "c",
+    "object": "1997.102",
+    "artist": "Wen Zhengming (Chinese, 1470–1559), artist",
+    "title": "Old Trees by a Wintry Brook",
+    "date": "1551",
+    "classification": "Painting",
+    "img": "1997.102"
+   }
+  ],
+  "Willem Kalf": [
+   {
+    "dataset": "c",
+    "object": "1962.292",
+    "artist": "Willem Kalf (Dutch, 1619–1693), artist",
+    "title": "Wineglass and a Bowl of Fruit",
+    "date": "1663",
+    "classification": "Painting",
+    "img": "1962.292"
+   },
+   {
+    "dataset": "n",
+    "object": "12206",
+    "artist": "Willem Kalf",
+    "title": "Still Life",
+    "date": "c. 1660",
+    "classification": "Painting",
+    "img": "766c0a3f-cf18-404b-b1b0-374287112a43"
+   }
+  ],
+  "Willem van de Velde the Younger": [
+   {
+    "dataset": "n",
+    "object": "214374",
+    "artist": "Willem van de Velde the Younger",
+    "title": "An English Warship Firing a Salute",
+    "date": "1673",
+    "classification": "Painting",
+    "img": "9ff9bdd7-99fb-4997-a1b6-6a25e1dc7efa"
+   },
+   {
+    "dataset": "n",
+    "object": "112264",
+    "artist": "Willem van de Velde the Younger",
+    "title": "Ships in a Gale",
+    "date": "1660",
+    "classification": "Painting",
+    "img": "3e51ce09-d263-4840-a6b3-6186848f3cb2"
+   }
+  ],
+  "William Holman Hunt": [
+   {
+    "dataset": "a",
+    "object": "260424",
+    "artist": "William Holman Hunt (English, 1827-1910)",
+    "title": "The Shadow of Death",
+    "date": "1873-74",
+    "classification": "Painting",
+    "img": "8bf9b3a3-cb6f-3e13-f817-a3964dd5cb3c"
+   },
+   {
+    "dataset": "c",
+    "object": "1984.41",
+    "artist": "William Holman Hunt (British, 1827–1910), artist",
+    "title": "Mary Walker Waugh",
+    "date": "1868",
+    "classification": "Painting",
+    "img": "1984.41"
+   }
+  ],
+  "William-Adolphe Bouguereau": [
+   {
+    "dataset": "a",
+    "object": "39560",
+    "artist": "William Adolphe Bouguereau (French, 1825–1905)",
+    "title": "The Bathers",
+    "date": "1884",
+    "classification": "Painting",
+    "img": "31f0a9a3-8a0d-44ed-6de8-66142b75c4c0"
+   },
+   {
+    "dataset": "c",
+    "object": "1980.238",
+    "artist": "William Adolphe Bouguereau (French, 1825–1905), artist",
+    "title": "Arion on a Sea Horse and Bacchante on a Panther (pair)",
+    "date": "1855",
+    "classification": "Painting",
+    "img": "1980.238"
+   },
+   {
+    "dataset": "c",
+    "object": "1980.238.1",
+    "artist": "William Adolphe Bouguereau (French, 1825–1905), artist",
+    "title": "Arion on a Sea Horse",
+    "date": "1855",
+    "classification": "Painting",
+    "img": "1980.238.1"
+   }
+  ],
+  "Wu Bin": [
+   {
+    "dataset": "c",
+    "object": "1971.16",
+    "artist": "Wu Bin (Chinese, active c. 1591–1626), artist",
+    "title": "The Five Hundred Arhats",
+    "date": "1591–1626",
+    "classification": "Painting",
+    "img": "1971.16"
+   },
+   {
+    "dataset": "c",
+    "object": "1959.45",
+    "artist": "Wu Bin (Chinese, active c. 1591–1626), artist",
+    "title": "Greeting the Spring",
+    "date": "1600",
+    "classification": "Painting",
+    "img": "1959.45"
+   }
+  ],
+  "Zhao Mengfu": [
+   {
+    "dataset": "c",
+    "object": "1963.515",
+    "artist": "Zhao Mengfu (Chinese, 1254–1322), artist",
+    "title": "Bamboo, Rocks, and Lonely Orchids",
+    "date": "1271–1368",
+    "classification": "Painting",
+    "img": "1963.515"
+   },
+   {
+    "dataset": "c",
+    "object": "1978.66",
+    "artist": "Zhao Mengfu (Chinese, 1254–1322), artist",
+    "title": "River Village:  Fisherman's Joy",
+    "date": "c. 1302–3",
+    "classification": "Painting",
+    "img": "1978.66"
+   }
+  ],
+  "Édouard Manet": [
+   {
+    "dataset": "a",
+    "object": "44892",
+    "artist": "Édouard Manet (French, 1832–1883)",
+    "title": "Fish (Still Life)",
+    "date": "1864",
+    "classification": "Painting",
+    "img": "0cbe27e8-2fec-3445-bc48-ce40a8f2dc25"
+   },
+   {
+    "dataset": "a",
+    "object": "16499",
+    "artist": "Édouard Manet (French, 1832–1883)",
+    "title": "Jesus Mocked by the Soldiers",
+    "date": "1865",
+    "classification": "Painting",
+    "img": "4d03ba14-a01a-d003-404a-cf3f9fb40ede"
+   },
+   {
+    "dataset": "n",
+    "object": "46637",
+    "artist": "Edouard Manet",
+    "title": "The Old Musician",
+    "date": "1862",
+    "classification": "Painting",
+    "img": "8d7eff38-fff0-4f9b-9e36-9088b412864e"
+   },
+   {
+    "dataset": "n",
+    "object": "1179",
+    "artist": "Edouard Manet",
+    "title": "The Dead Toreador",
+    "date": "probably 1864",
+    "classification": "Painting",
+    "img": "5136b9e2-a5e9-406f-9c89-0a36c12a7f19"
+   }
+  ]
+ },
+ "rejected": [
+  {
+   "section": "onview",
+   "key": "ov:ru-gauguin-fayet-self-portrait",
+   "ours": {
+    "artist": "Paul Gauguin",
+    "title": "Self-Portrait",
+    "year": "1890 (?) / 1894 (?)",
+    "holder": "msk-pushkin-gallery msk-pushkin-gallery ГМИИ им. А.С. Пушкина · Галерея нового искусства Pushkin State Museum of Fine Arts · Gallery of Modern Art https://pushkinmuseum.art/museum/buildings/gallery/index.php https://collection.pushkinmuseum.art/entity/OBJECT/78111 msk-pushkin-gallery msk-pushkin-gallery ГМИИ им. А.С. Пушкина · Галерея нового искусства Pushkin State Museum of Fine Arts · Gallery of Modern Art https://pushkinmuseum.art/museum/buildings/gallery/index.php Pushkin State Museum of Fine Arts · Gallery of Modern Art https://pushkinmuseum.art/events/archive/2026/exhibitions/gustave_fayet/index.php"
+   },
+   "why": "holder differs (another version or another museum)",
+   "candidates": [
+    {
+     "dataset": "n",
+     "object": "46625",
+     "artist": "Paul Gauguin",
+     "title": "Self-Portrait",
+     "date": "1889",
+     "classification": "Painting"
+    }
+   ]
+  },
+  {
+   "section": "onview",
+   "key": "ov:ru-cezanne-bathers-pushkin",
+   "ours": {
+    "artist": "Paul Cézanne",
+    "title": "Bathers",
+    "year": "1890–1894",
+    "holder": "msk-pushkin-gallery msk-pushkin-gallery ГМИИ им. А.С. Пушкина · Галерея нового искусства Pushkin State Museum of Fine Arts · Gallery of Modern Art https://pushkinmuseum.art/museum/buildings/gallery/index.php https://collection.pushkinmuseum.art/entity/OBJECT/78274 msk-pushkin-gallery msk-pushkin-gallery ГМИИ им. А.С. Пушкина · Галерея нового искусства Pushkin State Museum of Fine Arts · Gallery of Modern Art https://pushkinmuseum.art/museum/buildings/gallery/index.php Pushkin State Museum of Fine Arts · Gallery of Modern Art https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php"
+   },
+   "why": "holder differs (another version or another museum)",
+   "candidates": [
+    {
+     "dataset": "n",
+     "object": "5946",
+     "artist": "Paul Cezanne",
+     "title": "The Bathers (Large Plate)",
+     "date": "1896-1897",
+     "classification": "Print"
+    },
+    {
+     "dataset": "n",
+     "object": "57432",
+     "artist": "Paul Cezanne",
+     "title": "The Bathers (Large Plate)",
+     "date": "1896-1897",
+     "classification": "Print"
+    },
+    {
+     "dataset": "c",
+     "object": "1926.298",
+     "artist": "Paul Cezanne (French, 1839–1906), artist",
+     "title": "The Bathers (Large Plate)",
+     "date": "1896–97",
+     "classification": "Print"
+    },
+    {
+     "dataset": "a",
+     "object": "13562",
+     "artist": "Paul Cézanne",
+     "title": "Bathers",
+     "date": "1890–1900",
+     "classification": "Print"
+    },
+    {
+     "dataset": "a",
+     "object": "109418",
+     "artist": "Paul Cezanne (French, 1839–1906)",
+     "title": "Bathers",
+     "date": "1890–94",
+     "classification": "Painting"
+    }
+   ]
+  },
+  {
+   "section": "onview",
+   "key": "ov:ru-monet-luncheon-pushkin",
+   "ours": {
+    "artist": "Claude Monet",
+    "title": "Luncheon on the Grass",
+    "year": "1866",
+    "holder": "msk-pushkin-gallery msk-pushkin-gallery ГМИИ им. А.С. Пушкина · Галерея нового искусства Pushkin State Museum of Fine Arts · Gallery of Modern Art https://pushkinmuseum.art/museum/buildings/gallery/index.php https://collection.pushkinmuseum.art/entity/OBJECT/78221 msk-pushkin-gallery msk-pushkin-gallery ГМИИ им. А.С. Пушкина · Галерея нового искусства Pushkin State Museum of Fine Arts · Gallery of Modern Art https://pushkinmuseum.art/museum/buildings/gallery/index.php Pushkin State Museum of Fine Arts · Gallery of Modern Art https://pushkinmuseum.art/events/archive/2026/exhibitions/art_about_food/index.php?lang=ru"
+   },
+   "why": "holder differs (another version or another museum)",
+   "candidates": [
+    {
+     "dataset": "n",
+     "object": "93067",
+     "artist": "Claude Monet",
+     "title": "The Luncheon on the Grass",
+     "date": "c. 1865",
+     "classification": "Drawing"
+    }
+   ]
+  },
+  {
+   "section": "onview",
+   "key": "ov:paris-gdut4008",
+   "ours": {
+    "artist": "Albrecht Dürer",
+    "title": "Melencolia I",
+    "year": "1514",
+    "holder": "paris-petit-palais paris-petit-palais Пти-Пале · Музей изящных искусств Парижа Petit Palais · Musée des Beaux-Arts de la Ville de Paris https://www.petitpalais.paris.fr/visiter/preparer-votre-visite https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/renaissance/melencolia-i "
+   },
+   "why": "holder differs (another version or another museum)",
+   "candidates": [
+    {
+     "dataset": "n",
+     "object": "6640",
+     "artist": "Albrecht Dürer",
+     "title": "Melencolia I",
+     "date": "1514",
+     "classification": "Print"
+    },
+    {
+     "dataset": "n",
+     "object": "6641",
+     "artist": "Albrecht Dürer",
+     "title": "Melencolia I",
+     "date": "1514",
+     "classification": "Print"
+    },
+    {
+     "dataset": "n",
+     "object": "35101",
+     "artist": "Albrecht Dürer",
+     "title": "Melencolia I",
+     "date": "1514",
+     "classification": "Print"
+    },
+    {
+     "dataset": "c",
+     "object": "1926.211",
+     "artist": "Albrecht Dürer (German, 1471–1528), artist",
+     "title": "Melencolia I",
+     "date": "1514",
+     "classification": "Print"
+    },
+    {
+     "dataset": "a",
+     "object": "4091",
+     "artist": "Albrecht Dürer",
+     "title": "Melencolia I",
+     "date": "1514",
+     "classification": "Print"
+    },
+    {
+     "dataset": "a",
+     "object": "14425",
+     "artist": "Albrecht Dürer",
+     "title": "Melencolia I",
+     "date": "1514",
+     "classification": "Print"
+    }
+   ]
+  },
+  {
+   "section": "onview",
+   "key": "ov:paris-gdut1720",
+   "ours": {
+    "artist": "Lucas Cranach the Elder",
+    "title": "The Penance of Saint John Chrysostom",
+    "year": "1509",
+    "holder": "paris-petit-palais paris-petit-palais Пти-Пале · Музей изящных искусств Парижа Petit Palais · Musée des Beaux-Arts de la Ville de Paris https://www.petitpalais.paris.fr/visiter/preparer-votre-visite https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/renaissance/la-penitence-de-saint-jean-chrysostome "
+   },
+   "why": "holder differs (another version or another museum)",
+   "candidates": [
+    {
+     "dataset": "n",
+     "object": "6062",
+     "artist": "Lucas Cranach the Elder",
+     "title": "The Penance of Saint John Chrysostom",
+     "date": "",
+     "classification": "Print"
+    }
+   ]
+  },
+  {
+   "section": "onview",
+   "key": "ov:paris-ppg2174",
+   "ours": {
+    "artist": "Henri de Toulouse-Lautrec",
+    "title": "Dress Rehearsal at the Folies Bergère (Émilienne d’Alençon and Mariquita)",
+    "year": "1893",
+    "holder": "paris-petit-palais paris-petit-palais Пти-Пале · Музей изящных искусств Парижа Petit Palais · Musée des Beaux-Arts de la Ville de Paris https://www.petitpalais.paris.fr/visiter/preparer-votre-visite https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/repetition-generale-aux-folies-bergere "
+   },
+   "why": "holder differs (another version or another museum)",
+   "candidates": [
+    {
+     "dataset": "n",
+     "object": "42077",
+     "artist": "Henri de Toulouse-Lautrec",
+     "title": "Dress Rehearsal at the Folies-Bergere (Répétition générale aux Folies-Bergère)",
+     "date": "1893",
+     "classification": "Print"
+    },
+    {
+     "dataset": "n",
+     "object": "42078",
+     "artist": "Henri de Toulouse-Lautrec",
+     "title": "Dress Rehearsal at the Folies-Bergere (Répétition générale aux Folies-Bergère)",
+     "date": "1893",
+     "classification": "Print"
+    }
+   ]
+  },
+  {
+   "section": "onview",
+   "key": "ov:paris-gdut1822",
+   "ours": {
+    "artist": "Eugène Delacroix",
+    "title": "Faust in His Study",
+    "year": "1827",
+    "holder": "paris-petit-palais paris-petit-palais Пти-Пале · Музей изящных искусств Парижа Petit Palais · Musée des Beaux-Arts de la Ville de Paris https://www.petitpalais.paris.fr/visiter/preparer-votre-visite https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/faust-dans-son-cabinet "
+   },
+   "why": "holder differs (another version or another museum)",
+   "candidates": [
+    {
+     "dataset": "a",
+     "object": "7493",
+     "artist": "Eugène Delacroix",
+     "title": "Faust in His Study",
+     "date": "1828",
+     "classification": "Print"
+    }
+   ]
+  },
+  {
+   "section": "onview",
+   "key": "ov:paris-ppg175",
+   "ours": {
+    "artist": "Félix Bracquemond",
+    "title": "Edmond de Goncourt",
+    "year": "1882",
+    "holder": "paris-petit-palais paris-petit-palais Пти-Пале · Музей изящных искусств Парижа Petit Palais · Musée des Beaux-Arts de la Ville de Paris https://www.petitpalais.paris.fr/visiter/preparer-votre-visite https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/edmond-de-goncourt "
+   },
+   "why": "holder differs (another version or another museum)",
+   "candidates": [
+    {
+     "dataset": "n",
+     "object": "69666",
+     "artist": "Félix Bracquemond",
+     "title": "Edmond de Goncourt",
+     "date": "1882",
+     "classification": "Print"
+    },
+    {
+     "dataset": "n",
+     "object": "93720",
+     "artist": "Félix Bracquemond",
+     "title": "Edmond de Goncourt",
+     "date": "1882",
+     "classification": "Print"
+    }
+   ]
+  },
+  {
+   "section": "onview",
+   "key": "ov:paris-ppp2279",
+   "ours": {
+    "artist": "Aristide Maillol",
+    "title": "The Wave",
+    "year": "c. 1898",
+    "holder": "paris-petit-palais paris-petit-palais Пти-Пале · Музей изящных искусств Парижа Petit Palais · Musée des Beaux-Arts de la Ville de Paris https://www.petitpalais.paris.fr/visiter/preparer-votre-visite https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/la-vague paris-petit-palais paris-petit-palais Пти-Пале · Музей изящных искусств Парижа Petit Palais · Musée des Beaux-Arts de la Ville de Paris https://www.petitpalais.paris.fr/visiter/preparer-votre-visite Petit Palais https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/la-vague"
+   },
+   "why": "holder differs (another version or another museum)",
+   "candidates": [
+    {
+     "dataset": "c",
+     "object": "1997.5",
+     "artist": "Aristide Maillol (French, 1861–1944), artist",
+     "title": "Wave",
+     "date": "1895–98",
+     "classification": "Print"
+    }
+   ]
+  },
+  {
+   "section": "onview",
+   "key": "ov:tate-n04724",
+   "ours": {
+    "artist": "Paul Cézanne",
+    "title": "The Gardener Vallier",
+    "year": "c. 1906",
+    "holder": "london-tate-modern london-tate-modern Тейт Модерн Tate Modern https://www.tate.org.uk/visit/tate-modern https://www.tate.org.uk/art/artworks/cezanne-the-gardener-vallier-n04724 "
+   },
+   "why": "holder differs (another version or another museum)",
+   "candidates": [
+    {
+     "dataset": "n",
+     "object": "45877",
+     "artist": "Paul Cezanne",
+     "title": "The Gardener Vallier",
+     "date": "1906",
+     "classification": "Painting"
+    }
+   ]
+  },
+  {
+   "section": "onview",
+   "key": "ov:ru-pushkin-gauguin-jealous",
+   "ours": {
+    "artist": "Paul Gauguin",
+    "title": "AHA OE FEII? (Are You Jealous?)",
+    "year": "1892",
+    "holder": "msk-pushkin-gallery msk-pushkin-gallery ГМИИ им. А.С. Пушкина · Галерея нового искусства Pushkin State Museum of Fine Arts · Gallery of Modern Art https://pushkinmuseum.art/museum/buildings/gallery/index.php https://collection.pushkinmuseum.art/entity/OBJECT/78109 msk-pushkin-gallery msk-pushkin-gallery ГМИИ им. А.С. Пушкина · Галерея нового искусства Pushkin State Museum of Fine Arts · Gallery of Modern Art https://pushkinmuseum.art/museum/buildings/gallery/index.php Pushkin State Museum of Fine Arts · Gallery of Modern Art https://pushkinmuseum.art/museum/buildings/gallery/eksponati.php"
+   },
+   "why": "holder differs (another version or another museum)",
+   "candidates": [
+    {
+     "dataset": "a",
+     "object": "159081",
+     "artist": "Paul Gauguin",
+     "title": "Aha oe feii? (What! Are You Jealous?)",
+     "date": "1894",
+     "classification": "Drawing and Watercolor"
+    }
+   ]
+  },
+  {
+   "section": "onview",
+   "key": "ov:ru-pushkin-gauguin-te-arii-vahine",
+   "ours": {
+    "artist": "Paul Gauguin",
+    "title": "TE ARII VAHINE (The King’s Wife)",
+    "year": "1896",
+    "holder": "  https://collection.pushkinmuseum.art/entity/OBJECT/78112 "
+   },
+   "why": "holder differs (another version or another museum)",
+   "candidates": [
+    {
+     "dataset": "n",
+     "object": "34763",
+     "artist": "Paul Gauguin",
+     "title": "Te Arii Vahine (Lady of Royal Blood)",
+     "date": "1898-1899",
+     "classification": "Print"
+    }
+   ]
+  },
+  {
+   "section": "onview",
+   "key": "ov:ru-monet-poppies",
+   "ours": {
+    "artist": "Claude Monet",
+    "title": "Poppy Field",
+    "year": "1890–1891",
+    "holder": "  https://www.newestmuseum.ru/data/authors/m/monet_claude/poppy_field.php "
+   },
+   "why": "holder differs (another version or another museum)",
+   "candidates": [
+    {
+     "dataset": "a",
+     "object": "4783",
+     "artist": "Claude Monet (French, 1840–1926)",
+     "title": "Poppy Field (Giverny)",
+     "date": "1890–91",
+     "classification": "Painting"
+    }
+   ]
+  },
+  {
+   "section": "onview",
+   "key": "ov:ru-gauguin-baby",
+   "ours": {
+    "artist": "Paul Gauguin",
+    "title": "The Baby (Nativity)",
+    "year": "1896",
+    "holder": "  https://www.newestmuseum.ru/data/authors/g/gauguin_paul/baby/index.php "
+   },
+   "why": "holder differs (another version or another museum)",
+   "candidates": [
+    {
+     "dataset": "a",
+     "object": "20172",
+     "artist": "Paul Gauguin",
+     "title": "Nativity (Mother and Child Surrounded by Five Figures)",
+     "date": "c. 1902",
+     "classification": "Print"
+    }
+   ]
+  },
+  {
+   "section": "movement",
+   "key": "k:jean francois millet|the gleaners",
+   "ours": {
+    "artist": "Jean-François Millet",
+    "title": "The Gleaners",
+    "year": "1857",
+    "holder": "Musée d’Orsay, Paris"
+   },
+   "why": "holder differs (another version or another museum)",
+   "candidates": [
+    {
+     "dataset": "n",
+     "object": "169702",
+     "artist": "Jean-François Millet",
+     "title": "The Gleaners (Les Glanenses)",
+     "date": "1855",
+     "classification": "Print"
+    },
+    {
+     "dataset": "c",
+     "object": "1918.112",
+     "artist": "Jean-François Millet (French, 1814–1875), artist; Auguste Delâtre, printer and publisher",
+     "title": "The Gleaners",
+     "date": "c. 1855–56",
+     "classification": "Print"
+    },
+    {
+     "dataset": "a",
+     "object": "7714",
+     "artist": "Jean François Millet (French, 1814-1875)",
+     "title": "The Gleaners",
+     "date": "1855–56",
+     "classification": "Print"
+    },
+    {
+     "dataset": "a",
+     "object": "47369",
+     "artist": "Jean François Millet (French, 1814-1875)",
+     "title": "The Gleaners",
+     "date": "1855–56",
+     "classification": "Print"
+    },
+    {
+     "dataset": "a",
+     "object": "49791",
+     "artist": "Jean François Millet (French, 1814-1875)",
+     "title": "The Gleaners",
+     "date": "1855–56",
+     "classification": "Print"
+    },
+    {
+     "dataset": "a",
+     "object": "49794",
+     "artist": "Jean François Millet (French, 1814-1875)",
+     "title": "The Gleaners",
+     "date": "1855–56",
+     "classification": "Print"
+    }
+   ]
+  },
+  {
+   "section": "movement",
+   "key": "k:edgar degas|the dance class",
+   "ours": {
+    "artist": "Edgar Degas",
+    "title": "The Dance Class",
+    "year": "1874",
+    "holder": "Metropolitan Museum of Art, New York"
+   },
+   "why": "holder differs (another version or another museum)",
+   "candidates": [
+    {
+     "dataset": "n",
+     "object": "165300",
+     "artist": "Edgar Degas",
+     "title": "The Dance Class",
+     "date": "c. 1873",
+     "classification": "Painting"
+    }
+   ]
+  },
+  {
+   "section": "movement",
+   "key": "k:edvard munch|the scream",
+   "ours": {
+    "artist": "Edvard Munch",
+    "title": "The Scream",
+    "year": "1893",
+    "holder": "National Museum, Oslo"
+   },
+   "why": "holder differs (another version or another museum)",
+   "candidates": [
+    {
+     "dataset": "n",
+     "object": "11546",
+     "artist": "Edvard Munch",
+     "title": "Geschrei (The Scream)",
+     "date": "1895",
+     "classification": "Print"
+    },
+    {
+     "dataset": "a",
+     "object": "17229",
+     "artist": "Edvard Munch",
+     "title": "The Scream",
+     "date": "1895",
+     "classification": "Print"
+    }
+   ]
+  },
+  {
+   "section": "movement",
+   "key": "k:william morris|strawberry thief furnishing textile",
+   "ours": {
+    "artist": "William Morris",
+    "title": "Strawberry Thief (furnishing textile)",
+    "year": "1883",
+    "holder": "Victoria and Albert Museum, London"
+   },
+   "why": "holder differs (another version or another museum)",
+   "candidates": [
+    {
+     "dataset": "a",
+     "object": "149052",
+     "artist": "Designed by William Morris (English, 1834–1896) ",
+     "title": "Strawberry Thief",
+     "date": "Design 1883, made 1883–1917",
+     "classification": "Textile"
+    }
+   ]
+  },
+  {
+   "section": "movement",
+   "key": "k:augusta savage|gamin",
+   "ours": {
+    "artist": "Augusta Savage",
+    "title": "Gamin",
+    "year": "c. 1929",
+    "holder": "Smithsonian American Art Museum, Washington"
+   },
+   "why": "holder differs (another version or another museum)",
+   "candidates": [
+    {
+     "dataset": "c",
+     "object": "2003.40",
+     "artist": "Augusta Savage (American, 1892–1962), artist",
+     "title": "Gamin",
+     "date": "c. 1929",
+     "classification": "Sculpture"
+    }
+   ]
+  },
+  {
+   "section": "hammer",
+   "key": "k:paul cezanne|la montagne sainte victoire",
+   "ours": {
+    "artist": "Paul Cézanne",
+    "title": "La Montagne Sainte-Victoire",
+    "year": "1888–90"
+   },
+   "why": "sold lot, privately held: a museum object is another version",
+   "candidates": [
+    {
+     "dataset": "a",
+     "object": "20529",
+     "artist": "Paul Cézanne",
+     "title": "Montagne Sainte-Victoire (The Arc Valley)",
+     "date": "c. 1885",
+     "classification": "Drawing and Watercolor"
+    }
+   ]
+  },
+  {
+   "section": "hammer",
+   "key": "k:edvard munch|the scream",
+   "ours": {
+    "artist": "Edvard Munch",
+    "title": "The Scream",
+    "year": "1895 (pastel)"
+   },
+   "why": "sold lot, privately held: a museum object is another version",
+   "candidates": [
+    {
+     "dataset": "n",
+     "object": "11546",
+     "artist": "Edvard Munch",
+     "title": "Geschrei (The Scream)",
+     "date": "1895",
+     "classification": "Print"
+    },
+    {
+     "dataset": "a",
+     "object": "17229",
+     "artist": "Edvard Munch",
+     "title": "The Scream",
+     "date": "1895",
+     "classification": "Print"
+    }
+   ]
+  },
+  {
+   "section": "hammer",
+   "key": "k:vincent van gogh|portrait of dr gachet",
+   "ours": {
+    "artist": "Vincent van Gogh",
+    "title": "Portrait of Dr Gachet",
+    "year": "1890"
+   },
+   "why": "sold lot, privately held: a museum object is another version",
+   "candidates": [
+    {
+     "dataset": "a",
+     "object": "88393",
+     "artist": "Vincent van Gogh",
+     "title": "Portrait of Dr. Gachet",
+     "date": "1890",
+     "classification": "Print"
+    }
+   ]
+  }
+ ]
+}

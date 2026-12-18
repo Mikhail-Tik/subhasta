@@ -47,13 +47,14 @@ function glbDecodeAll(list){return list.map(glbDecode);}
    largest cities from 2×, smaller ones as the view comes nearer; names from 2.6× where they do not collide. `skip` names places drawn already
    by the caller (the World's market cities), `font` the label face. */
 let GLB_PL=null;
+const GLB_PL_RU={'Syracuse':'Сиракьюс'};   /* v67: the map's Syracuse is the one in New York State; the bare word in the pack is the Sicilian city of the history cards */
 function glbPlacesDraw(c,T,G,projInto,opts){const zoom=G.zoom||1;if(zoom<2||typeof NE_PLACES!=='object'||!Array.isArray(NE_PLACES))return;const o=[0,0,0,0],k=G.k||1,W=G.w||G.size||0,HH=G.h||G.size||0;
-  if(!GLB_PL)GLB_PL=NE_PLACES.map(p=>({n:p[0],v:glbVec(p[1],p[2]),r:p[3],cap:p[4]}));const skip=(opts&&opts.skip)||null;const maxR=Math.min(10,Math.floor(2+(zoom-2)*2.2));const nameR=Math.min(10,Math.floor((zoom-2.6)*2.4));
+  if(!GLB_PL)GLB_PL=NE_PLACES.map(p=>({n:p[0],v:glbVec(p[1],p[2]),r:p[3],cap:p[4]}));const skip=(opts&&opts.skip)||null;const maxR=Math.min((opts&&opts.maxR)||10,Math.floor(2+(zoom-2)*2.2));const avoid=(opts&&opts.avoid)||null;const nameR=Math.min(10,Math.floor((zoom-2.6)*2.4));
   const fs=Math.max(10,Math.min(13,10+zoom*.5))*k;c.font=`${fs}px ${(opts&&opts.font)||'Instrument Sans, system-ui, sans-serif'}`;c.textBaseline='middle';c.textAlign='left';const taken=[];
   for(const p of GLB_PL){if(p.r>maxR||(skip&&skip.has(p.n)))continue;projInto(p.v[0],p.v[1],p.v[2],o);if(o[2]<=.05||o[0]<-20||o[0]>W+20||o[1]<-20||o[1]>HH+20)continue;
     const a=.45+.45*o[2],big=p.r<=2||p.cap;const rr=(big?2.2:1.5)*k;c.beginPath();c.arc(o[0],o[1],rr,0,GLB_TAU);c.fillStyle=glbCss(T.ink,.8*a);c.fill();if(p.cap){c.beginPath();c.arc(o[0],o[1],rr+2.2*k,0,GLB_TAU);c.lineWidth=.8*k;c.strokeStyle=glbCss(T.ink,.6*a);c.stroke();}
-    if(zoom>=2.6&&p.r<=nameR){const tw=c.measureText(p.n).width,x0=o[0]+rr+4*k,y0=o[1]-fs*.6,x1=x0+tw+2,y1=o[1]+fs*.6;if(taken.some(b=>!(x1<b[0]||x0>b[2]||y1<b[1]||y0>b[3])))continue;taken.push([x0,y0,x1,y1]);
-      c.fillStyle=glbCss(T.light?T.paper:T.ground,.55);c.fillRect(x0-1.5,y0,tw+3,fs*1.2);c.fillStyle=glbCss(T.ink,(big?.92:.78)*a);c.fillText(p.n,x0,o[1]);}}}
+    if(zoom>=2.6&&p.r<=nameR){const nm=typeof L10N==='object'&&L10N&&L10N.lang==='ru'&&L10N.t?(GLB_PL_RU[p.n]||L10N.t(p.n)):p.n;const tw=c.measureText(nm).width,x0=o[0]+rr+4*k,y0=o[1]-fs*.6,x1=x0+tw+2,y1=o[1]+fs*.6;if(taken.some(b=>!(x1<b[0]||x0>b[2]||y1<b[1]||y0>b[3]))||(avoid&&avoid.some(b=>x0<b[0]+b[2]&&x1>b[0]&&y0<b[1]+b[3]&&y1>b[1])))continue;taken.push([x0,y0,x1,y1]);if(avoid)avoid.push([x0,y0,x1-x0,y1-y0]);
+      c.fillStyle=glbCss(T.light?T.paper:T.ground,.55);c.fillRect(x0-1.5,y0,tw+3,fs*1.2);c.fillStyle=glbCss(T.ink,(big?.92:.78)*a);c.fillText(nm,x0,o[1]);}}}
 /* the close layers: drawn by both globes over the plate when the view is near enough; the regions from 2.2×, the water from 1.8× */
 function glbCloseDraw(c,T,G,P,projInto,opts){const zoom=G.zoom||1,o=[0,0,0,0];if(zoom<1.8)return;const noReg=!!(opts&&opts.regions===false),coast=!!(opts&&opts.coast);const W=G.w||G.size||0,HH=G.h||G.size||0,cull=W>0&&HH>0,m=4;
   const off=(x0,y0,x1,y1)=>cull&&((x0<-m&&x1<-m)||(x0>W+m&&x1>W+m)||(y0<-m&&y1<-m)||(y0>HH+m&&y1>HH+m));const outp=(x,y)=>cull&&(x<-m||x>W+m||y<-m||y>HH+m);

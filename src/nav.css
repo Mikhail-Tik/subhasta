@@ -69,6 +69,29 @@
 .navacts2{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
 .navacts2 .btn{white-space:normal;text-align:left}
 @media print{.navform,.navacts,.navacts2{display:none}.navsum{break-inside:avoid}.navgate{break-inside:avoid}}
+/* v67: the drawers — «Источник +» and «Методология», closed until asked; a hairline, a small-caps label, a plus that turns to a minus */
+.navdr{border-top:1px solid var(--rule);margin:6px 0 0}
+.navdr>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:7px 0 6px;font-family:var(--ui);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);user-select:none}
+.navdr>summary::-webkit-details-marker{display:none}
+.navdr>summary::after{content:'+';font-size:14px;line-height:1;color:var(--gilt);letter-spacing:0}
+.navdr[open]>summary::after{content:'−'}
+.navdr>summary:hover,.navdr>summary:focus-visible{color:var(--ink)}
+.navdr>summary:focus-visible{outline:1px solid var(--gilt);outline-offset:2px}
+.navdr-b{padding:2px 0 10px}
+.navdr-b>p,.navdr-b .navcrule p{font-size:13px;line-height:1.5;color:var(--ink2);margin:0 0 6px;max-width:760px}
+.navgate .navdr{margin-top:auto;padding-top:0}
+.navgate .navdr-b p{font-size:12.5px}
+#v-navigator>.navdr,.navlaw.navdr,.navledsrc{margin:4px 0 18px;border-bottom:1px solid var(--rule)}
+#v-navigator>.navdr>summary,.navlaw.navdr>summary,.navledsrc>summary{padding:10px 0;font-size:11.5px}
+.navlaw .navlawcols{margin-top:4px}
+.navlsrc{display:flex;flex-wrap:wrap;gap:2px 10px;padding:5px 0;border-top:1px solid var(--rule);font-size:11.5px;line-height:1.4}
+.navlsrc .label{flex:0 0 240px;max-width:100%}
+.navcrule{padding:8px 0;border-top:1px solid var(--rule)}.navcrule b{font-family:var(--ui);font-weight:600;font-size:13.5px;color:var(--ink)}
+.navcrule .src,.navlsrc .navsrc{font-size:11.5px;color:var(--ink3)}
+.navcase .navdr{margin-top:12px}
+ul.navflags{margin:4px 0 8px;padding-left:18px;font-size:13px;line-height:1.5;color:var(--ink2);max-width:760px}
+@media print{.navdr>.navdr-b{display:block}}
+@media (max-width:560px){.navledger{min-width:0}.navledger th[scope=row]{font-size:13px}.navledger th[scope=row] small{font-size:11px}.navledger td.n{font-size:12.5px;padding-left:6px}.navlsrc .label{flex-basis:100%}}
 /* the worked case */
 .navcase{border:1px solid var(--rule);border-radius:2px;padding:16px 18px 14px;margin:0 0 26px;background:var(--paper2)}
 .navq{font-family:var(--display);font-size:21px;line-height:1.3;margin:0 0 6px;color:var(--ink)}

@@ -471,7 +471,7 @@ function ovWalkMap(p){
   const t=ovText,first=ovVenue(p.stops[0]);
   const inset=ovInset(p.stops,first.venueId,new Set(p.stops),true);
   return `<div class="ow-chart">
-    <div class="ow-row"><span>${esc(ovCity(first.city))}</span><span>${first.lat.toFixed(4)}° · ${first.lon.toFixed(4)}°</span></div>
+    <div class="ow-row"><span>${esc(ovCity(first.city))}</span><span>${esc(ovxDistrictOf(first.venueId)?.name||'')}</span></div>
     ${inset}
     ${ovTrailKey(p)}
     <div class="ow-meet"><span>01 · ${first.outdoorStop?t('Встреча снаружи','Meet outside'):t('Встреча у входа','Meet at the entrance')}</span>
@@ -780,8 +780,8 @@ function ovShowBookmark(panel,p){
   const selector=old?.matches('.ow-continue')?'.ow-continue':old?.matches('.ow-restart')?'.ow-restart':'button';
   if(panel.dataset.index===String(resume))return;
   panel.dataset.index=String(resume);
-  panel.innerHTML=resume?`<nav class="ow-resume" aria-label="${t('Последний выбор в визире','Last choice in City Lens')}">
-      <a class="ow-continue" href="${ovFieldLink(p,resume)}"><small>City Lens · ${t('Продолжить с точки ','Continue from stop ')}${resume+1} / ${stops.length}</small>
+  panel.innerHTML=resume?`<nav class="ow-resume" aria-label="${t('Последняя остановка','Last stop')}">
+      <a class="ow-continue" href="${ovFieldLink(p,resume)}"><small>${t('Прогулка','Walk')} · ${t('Продолжить с точки ','Continue from stop ')}${resume+1} / ${stops.length}</small>
       ${esc(ovVenueName(ovVenue(stops[resume])))} →</a>
       <a class="ow-restart" href="${ovFieldLink(p)}">${t('С места встречи','From the meeting point')}</a>
       <button type="button" data-bookmark-remove>${t('Забыть выбор','Forget stop')}</button>
@@ -1092,7 +1092,7 @@ function ovWalkView(el,p){
           ${onRoute.map(e=>`<div><a href="#onview/events/${e.id}">${esc(t(...e.title))}</a><small>${ovSource(ovWalkDocument(p,e).url,ovVenueName(ovVenue(e.venueId))+' →')}</small>
             ${ovProgrammeTerms(e,false,arrivals[stops.indexOf(e.venueId)]?.day)}</div>`).join('')}</details>`:''}
       </section>
-      <div>${ovWalkMap(p)}<a class="ol-enter" href="${ovFieldLink(p)}">City Lens · ${t("Карта и визир","Map and viewfinder")} →</a>
+      <div>${ovWalkMap(p)}<a class="ol-enter" href="${ovFieldLink(p)}">${t("Остановки на карте","The stops on the map")} →</a>
         <div class="ow-ticket">
           ${join?'':`<div class="ow-controls"><label>${t('Время в городе встречи','Local meeting time')}<input id="ow-when" type="datetime-local" min="${day}T00:00" value="${p.when}"></label>
             <label>${t('Человек','Group size')}<select id="ow-size">${Array.from({length:9},(_,i)=>opt(String(i+2),String(i+2),String(p.capacity))).join('')}</select></label></div>`}
@@ -1120,7 +1120,7 @@ function ovWalkView(el,p){
       <h3 id="ow-round-title">${t('Партия с друзьями','Playing with friends')}</h3>
       <p>${t('Ответы и наблюдения остаются в этой вкладке, без записи в дневник. При смене плана партия начнётся заново. После перезагрузки вернутся личные результаты.',
         'Answers and observations stay in this tab, outside your journal. A different plan starts a new round. Reloading restores your personal results.')}</p>
-      <a class="ow-round-start" href="${ovFieldLink(p)}">City Lens · ${t('К первой остановке','Go to the first stop')} →</a>
+      <a class="ow-round-start" href="${ovFieldLink(p)}">${t('Прогулка','Walk')} · ${t('К первой остановке','Go to the first stop')} →</a>
       <div class="ow-actions">${btn('fresh',t('Новая партия','New round'))}${btn('finish',t('Вернуться к дневнику','Return to journal'))}</div>
     </section>`:''}
     <section class="ow-play" aria-labelledby="ow-play-title"><div class="ow-bar"><h3 id="ow-play-title">${t('Задания на внимательность','Look closer')}</h3><span role="status" id="ow-score"></span></div>

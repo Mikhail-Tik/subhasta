@@ -1,0 +1,22 @@
+/* v67: platform */
+/* the map's style row sits left of the zoom buttons, whatever the page's margin (the buttons moved to --wdx in polish.css) */
+.wd-mapctl{right:calc(var(--wdx) + 54px)}
+@media (max-width:760px){.wd-mapctl{right:auto}}
+/* the knowledge layer: a closed drawer under the story */
+details.pl-src{margin:14px 0 2px;border-top:1px solid var(--rule,rgba(0,0,0,.12));padding-top:8px}
+details.pl-src>summary{cursor:pointer;list-style:none;font:500 11.5px/1.4 var(--ui,system-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3,#777);display:inline-flex;gap:6px;align-items:center}
+details.pl-src>summary::-webkit-details-marker{display:none}
+details.pl-src[open]>summary{color:var(--ink2,#444)}
+details.pl-src>summary:focus-visible{outline:1px solid var(--gilt,#b8963e);outline-offset:3px}
+details.pl-src .wd-srcs{margin-top:8px}
+details.pl-src .pl-ll{font:12px/1.4 var(--mono,ui-monospace,monospace);color:var(--ink3,#777)}
+/* the bridge to a 1:1 scene */
+.pl-doors{display:flex;flex-direction:column;gap:6px}
+a.pl-1x1{display:grid;grid-template-columns:12px 1fr auto;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--rule,rgba(0,0,0,.12));color:var(--ink,#222);text-decoration:none}
+a.pl-1x1:first-of-type{border-top:0}
+a.pl-1x1 b{font-weight:500}a.pl-1x1 i{font-style:normal;color:var(--ink3,#777);font-variant-numeric:tabular-nums;margin-left:4px}
+a.pl-1x1 .pl-go{font:500 12px/1 var(--ui,system-ui);letter-spacing:.04em;color:var(--gilt,#9a7b2f);white-space:nowrap}
+a.pl-1x1:hover .pl-go,a.pl-1x1:focus-visible .pl-go{text-decoration:underline;text-underline-offset:3px}
+.pl-dia{width:9px;height:9px;transform:rotate(45deg);background:var(--gilt,#b8963e);display:inline-block}
+/* bilingual blocks written in both languages (the colophon): the reader's language shows */
+.pl-ru{display:none}html[data-lang="ru"] .pl-ru{display:inline}html[data-lang="ru"] .pl-en{display:none}

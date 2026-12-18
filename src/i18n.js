@@ -40,7 +40,7 @@ function l10nApplyData(on){const D=L10N.pack&&L10N.pack.data;if(!D)return 0;let 
   return n;}
 /* the interface: a text matched whole, its numbers written # */
 const L10N_NUM=/\d+(?:[.,]\d+)*/g;
-function l10nText(s){const U=L10N.pack&&L10N.pack.ui;if(!U)return null;const t=s.replace(/\s+/g,' ').trim();if(!t||t.length>260)return null;let r=U[t];
+function l10nText(s){const U=L10N.pack&&L10N.pack.ui;if(!U)return null;const t=s.replace(/\s+/g,' ').trim();if(!t||t.length>3000)return null;let r=U[t];
   if(r==null){const nums=t.match(L10N_NUM);if(!nums)return null;const k=t.replace(L10N_NUM,'#');r=U[k];if(r==null)return null;let i=0;r=r.replace(/#/g,()=>i<nums.length?nums[i++]:'#');}
   const lead=s.match(/^\s*/)[0],tail=s.match(/\s*$/)[0];return lead+r+tail;}
 function l10nNode(root){if(L10N.lang!=='ru'||!root)return;

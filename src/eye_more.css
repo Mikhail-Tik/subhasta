@@ -1,0 +1,42 @@
+/* ---- v67: the Eye's school games and bridges (src/pl_eye_more.js) ---- */
+.eyx-group{margin:0 0 14px}
+.eyx-group .eye-modes{margin:0}
+.eyx-glabel{margin:0 0 6px;font-size:11px;letter-spacing:.14em;color:var(--ink3)}
+#v-eye .eye-modes{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+/* the stage: an engraving, a quote, a discovery, a scene told in words */
+.eyx-plate{display:flex;flex-direction:column}
+.eyx-eng{display:block;width:100%;height:min(52vh,440px);color:var(--ink);background:var(--paper);padding:22px 0 6px}
+.eyx-card{display:flex;flex-direction:column;min-height:min(40vh,320px);background:var(--paper)}
+.eyx-card>blockquote{margin-top:auto;margin-bottom:auto}
+.eyx-card>.eyx-kick{margin-top:auto}.eyx-card>.eyx-kick+blockquote{margin-top:0}
+.eyx-quote,.eyx-clue{margin:0;padding:34px 36px 28px;font-family:var(--display);color:var(--ink);line-height:1.35}
+.eyx-quote{font-size:clamp(22px,2.4vw,31px);font-style:italic;quotes:none}
+.eyx-quote::before{content:'';display:block;width:42px;height:1px;background:var(--gilt);margin:0 0 18px}
+.eyx-clue{font-size:clamp(19px,1.9vw,25px)}
+.eyx-kick{margin:28px 36px 0;font-family:var(--ui);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gilt)}
+.eyx-kick+.eyx-clue{padding-top:10px}
+.eyx-q{margin:0;font-size:15px;line-height:1.45;color:var(--ink)}
+.eyx-q .faint{font-size:13.5px}
+.eyx-opts{grid-template-columns:1fr 1fr}
+.eyx-opts .eye-name{padding:9px 12px;line-height:1.3;font-size:14px}
+.eyx-places .eye-name{font-size:13.5px}
+.eye-name.right{border-color:var(--verd);color:var(--verd)}
+.eyx-grid .eye-hintn{margin:0}
+/* the bridges: two quiet text links after every round */
+.eyx-bridge{display:flex;flex-wrap:wrap;gap:6px 22px;padding:10px 0 2px;border-top:1px solid var(--rule)}
+.eyx-go{font-family:var(--ui);font-size:13.5px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule2,rgba(0,0,0,.25));text-underline-offset:3px;line-height:1.5}
+.eyx-go:hover,.eyx-go:focus-visible{color:var(--gilt);text-decoration-color:var(--gilt)}
+.eyx-scn{color:var(--ink3);font-size:12.5px;white-space:normal}
+.eye-sum .eyx-bridge{margin:4px 0 10px}
+/* the year rail: the first two marks sit close; the year 0 keeps its mark and loses its label on a narrow screen */
+.eye-ticks span.eyx-t0{transform:translateX(-50%)}
+@media (max-width:560px){.eye-ticks span.eyx-t0{display:none}}
+@media (max-width:860px){
+  #v-eye .eye-modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .eyx-eng{height:38vh;padding-top:14px}
+  .eyx-card{min-height:0}
+  .eyx-quote,.eyx-clue{padding:22px 18px 18px}
+  .eyx-kick{margin:20px 18px 0}
+  .eyx-opts{grid-template-columns:1fr}
+}
+@media (min-width:861px){.eyx-grid>figure{position:sticky;top:calc(var(--top,64px) + 14px)}}

@@ -17,6 +17,10 @@ const {createServer} = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.join(__dirname,'../docs');
+// v67: titles without a validated titleRu are shown in Russian from OVX_RU (src/onview_calendar.js), since #v-onview is outside the page dictionary.
+const OVX_RU=new Map(Object.entries(JSON.parse('{'+(fs.readFileSync(path.join(__dirname,'../src/onview_calendar.js'),'utf8').match(/const OVX_RU=new Map\(Object\.entries\(\{([\s\S]*?)\n\}\)\);/)||['',''])[1]+'}')));
+const ruTitle=w=>w.titleRu||OVX_RU.get(w.title)||w.title;
+
 const mime = {'.html':'text/html; charset=utf-8','.json':'application/json','.jpg':'image/jpeg','.png':'image/png'};
 const server = createServer((req,res)=>{
   const url = new URL(req.url,'http://localhost');
@@ -280,7 +284,7 @@ async function run() {
       for(const w of ON_VIEW){
         await nav('#onview/'+w.id);
         await page.waitForFunction(([title,url])=>document.querySelector('#ov-record h1')?.textContent===title&&
-          document.querySelector('#ov-record .ov-docs section a')?.getAttribute('href')===url,[w.titleRu||w.title,documentOf(w)]);
+          document.querySelector('#ov-record .ov-docs section a')?.getAttribute('href')===url,[ruTitle(w),documentOf(w)]);
         const sections=find('.ov-docs section');
         assert.equal(await sections.count(),2);
         assert.equal(await sections.first().locator('a').first().getAttribute('href'),documentOf(w));
@@ -290,7 +294,7 @@ async function run() {
         assert.equal(await find('.ov-foot time').getAttribute('datetime'),w.checked);
         await routes(w.collection?.historicSale?.city||ownerCity(w),w.show?.city||'');
         if(w.image){
-          const image=find('.ov-object img');
+          const image=find('.ov-object img:not(.pl-strip img)').first();
           await image.evaluate(img=>img.decode());
           assert(await image.evaluate(img=>img.naturalWidth>100));
         } else {
