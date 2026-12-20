@@ -18,6 +18,17 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v68 (20 Dec 2026): more pictures in every Russia card.** Under a card's picture (a story step, a ruler, a work, an author, a city,
+  a battle of 1812) a strip of further pictures from the same Wikipedia article: the REST media list (the Action API's file list if it
+  fails), each file's licence read from Commons in the reader's browser before it shows (Public Domain, CC0, CC BY, CC BY-SA; files kept
+  on Wikipedia as fair use are not on Commons and drop out; flags, arms, icons, logos, signatures, SVG and images under 400 px left out;
+  the card's own picture not repeated). A tap opens the lightbox with the credit; arrows, swipe, Escape. `wikiGallery`,
+  `hydrateWikiGallery`, `wgOpen` in app.js (hydrateWikiPics calls it, so every card that fills its picture fills its strip); `ruGal` in
+  russia.js; `.wg` in world.css. Tested in Chromium with mocked API answers (the cloud session cannot reach Wikimedia).
+  **The research desk's block:** the cloud environment's network allowlist refuses wikipedia.org, wikimedia.org and upload.wikimedia.org
+  (HTTP 403 at the proxy), and WebFetch cannot open Commons file pages, so the archive desk cannot read licences or download pictures.
+  The fix is the owner's: add those domains to the environment's allowed domains (claude.ai settings → Capabilities, or the org admin).
+  Until then pictures reach the reader only through the view-time gate; no route around the control is taken.
 - **v67 (18 Dec 2026): one platform — the World's labels and deep zoom, a city navigator in ON VIEW, a school of six subjects, the Eye
   for school, living «Read also» links, a Russian pack of 13 000 texts.** Chrono untouched (schema 2.6, the 1:1 scenes, budgets).
   - **World.** Network (СЕТЬ): proportional city circles that fold into a head with «+N» when they touch; money and corridor sums

@@ -22,8 +22,10 @@ const ruDyn=id=>RU.dynasties.find(d=>d.id===id);
 function ruHue(id){let h=0;const s=String(id||'');for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h%360;}
 /* a picture: a Commons file (hotlinked on the website, a link out in the artifact) or the lead picture of a Wikipedia article */
 function ruPic(p,cap,wikiTitle){const ia=typeof inArtifact==='function'&&inArtifact();if(p&&p.file){if(ia)return `<p class="pic-out">${ruTT('The picture is on','Картинка — на')} <a href="${esc(p.page)}" target="_blank" rel="noopener">Wikimedia Commons ↗</a>${p.cap||cap?`: ${esc(ruT(p.cap)||cap)}`:''}. ${ruTT('The website shows it here.','На сайте она показана здесь.')}</p>`;
-    return `<figure class="figure lotpic wp ru-fig" data-commons="${esc(p.file)}" data-cm-cap="${esc((ruT(p.cap)||cap||'')+(p.year?` (${p.year})`:''))}"></figure>`;}
-  if(wikiTitle&&typeof wikiFigPh==='function')return wikiFigPh(wikiTitle,cap||'',false,'ru-fig');return '';}
+    return `<figure class="figure lotpic wp ru-fig" data-commons="${esc(p.file)}" data-cm-cap="${esc((ruT(p.cap)||cap||'')+(p.year?` (${p.year})`:''))}"></figure>${ruGal(wikiTitle,p)}`;}
+  if(wikiTitle&&typeof wikiFigPh==='function')return wikiFigPh(wikiTitle,cap||'',false,'ru-fig')+ruGal(wikiTitle,null);return '';}
+/* v68: under the card's picture, more pictures from the same article (wikiGalleryPh in app.js: licence read from Commons first) */
+const ruGal=(wikiTitle,p)=>wikiTitle&&typeof wikiGalleryPh==='function'?wikiGalleryPh(wikiTitle,p&&p.file):'';
 const ruWikiLink=w=>w&&(w[ruL()]||w.en)?`<a class="lnk" href="https://${w[ruL()]?ruL():'en'}.wikipedia.org/wiki/${encodeURIComponent(String(w[ruL()]||w.en).replace(/ /g,'_'))}" target="_blank" rel="noopener">${ruTT('Wikipedia','Википедия')} ↗</a>`:'';
 const ruSrc=src=>Array.isArray(src)&&src.length?`<p class="faint wd-src">${ruTT('Sources','Источники')}: ${src.slice(0,6).map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join(' · ')}</p>`:'';
 const ruFlyBtn=(ll,z,y,label)=>ll?`<button class="ru-go" data-ru-fly="${ll[0]},${ll[1]},${z||3.2},${y==null?'':y}">${label}</button>`:`<span>${label}</span>`;
