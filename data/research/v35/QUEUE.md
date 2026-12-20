@@ -17,6 +17,7 @@ commits and pushes. Owners add items at the end or reorder; the desk never delet
   - Added: story russo-japanese-war-1904-1905 in stories_c.json, 14 steps (the lease of 1898 to Portsmouth, with the Second Pacific Squadron's route), no pictures.
 - [x] The Eastern Front, 1914–1917 (Tannenberg, the Brusilov offensive) — 2026-12-20
   - Added: story eastern-front-1914-1917 in stories_c.json, 12 steps (1 August 1914 to Brest-Litovsk), no pictures; Lemberg, Przemyśl and Riga dates still to be sourced.
+  - Pictures (20 Dec, second pass): 22 for the three stories above from the Art Institute of Chicago and the Library of Congress (tools/harvest_pics.py; CONTRACT.md, “Pictures from museums and libraries”).
 - [ ] The Civil War, 1918–1922 (the fronts, the emigration)
 - [ ] The Siege of Leningrad, 1941–1944 (the Road of Life, Tanya Savicheva's diary)
 - [ ] Stalingrad, 1942–1943

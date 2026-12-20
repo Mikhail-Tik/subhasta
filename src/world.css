@@ -372,3 +372,7 @@ html.tm-open{overflow:hidden}
 .tm-foot{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
 .tm-tag.tm-ground{border-color:currentColor;color:var(--ink);font-weight:600}
 @media (max-width:560px){.tm-item{grid-template-columns:1fr}.tm-acts{flex-direction:row;flex-wrap:wrap}}
+/* v68: a picture from a museum's or a library's open collection (ruPic with src): a tap opens it large */
+.ru-inst .ru-zoom{display:block;width:100%;padding:0;margin:0;border:0;background:none;cursor:zoom-in}
+.ru-inst .ru-zoom img{max-height:340px;width:auto;height:auto;max-width:100%;margin:0 auto;display:block}
+.ru-inst .ru-zoom:focus-visible{outline:2px solid currentColor;outline-offset:2px}

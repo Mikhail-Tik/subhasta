@@ -23,6 +23,13 @@ characters, guided stories (presentations on the globe), primary sources, cities
   | CC BY-SA 4.0 | ...", "year": 1890, "cap": {"en","ru"}}`. No auction-house or press photographs. No work whose maker died after
   1955 unless the file page shows a free licence. Paintings of events (Vereshchagin, Roubaud, Surikov, Repin, Vasnetsov, Kivshenko,
   David, Gros, Adam …), engravings, Prokudin-Gorsky, Karl Bulla and other photographs before 1917 are the core.
+- **Pictures from museums and libraries (v68, preferred).** A picture from an institution's open collection (the Art Institute of
+  Chicago, the Library of Congress, the Met, the Rijksmuseum, the National Gallery of Art, the Smithsonian …) is fetched with
+  `python3 -I tools/harvest_pics.py SPEC.json OUT.json`: it reads the institution's own record, keeps only what the institution marks
+  CC0, public domain or “No known restrictions on publication”, writes a web copy to `data/research/v35/pictures/<key>.jpg` and prints
+  `pic: {"key", "page" (the object's page there), "inst": {"en","ru"}, "author", "year", "lic" (the institution's words), "u" (its
+  full-resolution original, for the 1:1 work), "w", "h", "title" (the institution's title), "cap": {"en","ru"}}`. The generator copies
+  the file to `docs/img/v35/`; the website serves it itself and credits the institution. A caption says only what the record supports.
 - **Searches.** The whole team shares 200 web searches this turn. Keep to your cap (in your brief). Prefer opening a page you found
   and following its links: a Wikipedia list or article, a Commons category page (it lists file names), a Wikisource index, a
   curriculum PDF page. A category page of Commons can give fifty file names in one fetch.

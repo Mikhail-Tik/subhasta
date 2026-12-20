@@ -8,13 +8,14 @@ and the founding of the United States as the second model region.
 Reads data/research/v35/{rulers_*,literature,stories_*,sources_*,cities,us}.json (CONTRACT.md there; the archive desk adds files such as stories_c.json).
 Every place `ll` arrives as [lat, lon] and leaves as [lon, lat] (the app's order); routes likewise. Human-readable fields are {en, ru}
 (a plain string is taken as English). Sources keep only https links; pictures only Wikimedia Commons files under Public Domain, CC0,
-CC BY or CC BY-SA (the rest are dropped and listed). Writes `const RUSSIA = {...}` and prints what it kept and what it held back."""
+CC BY or CC BY-SA, or (v68) pictures from a museum's or library's open collection kept in data/research/v35/pictures/ and copied
+to docs/img/v35/ (the rest are dropped and listed). Writes `const RUSSIA = {...}` and prints what it kept and what it held back."""
 import json, pathlib, re
 root = pathlib.Path(__file__).resolve().parent.parent
 V = root / 'data' / 'research' / 'v35'
 V36 = root / 'data' / 'research' / 'v36'   # v36: 1812 in depth (war1812.json) and its stories (stories_1812.json)
 held = []
-LIC_OK = re.compile(r'public domain|\bpd\b|pd-|cc0|cc[- ]by(?![- ]?nc)(?![- ]?nd)|creative commons attribution(?! non)|no known restrictions', re.I)
+LIC_OK = re.compile(r'public domain|\bpd\b|pd-|cc0|cc[- ]by(?![- ]?nc)(?![- ]?nd)|creative commons attribution(?! non)|no known restrictions|unaware of any copyright or other restrictions', re.I)
 LIC_BAD = re.compile(r'\bnc\b|non-?commercial|\bnd\b|no-?deriv|fair use|all rights reserved', re.I)
 
 def load(name):
@@ -38,7 +39,31 @@ def latlon(p):
         lat, lon = float(p[0]), float(p[1])
         if -90 <= lat <= 90 and -180 <= lon <= 180: return [round(lon, 4), round(lat, 4)]
     return None
+PIC_DIR, PIC_OUT = V / 'pictures', root / 'docs' / 'img' / 'v35'
+def pic_inst(p, where):
+    """v68: a picture from a museum's or a library's open collection, kept in the repository (data/research/v35/pictures/<key>.jpg,
+    copied to docs/img/v35/): `key`, the object's page at the institution, the institution, the licence or rights statement as the
+    institution gives it (CC0, public domain, 'No known restrictions on publication'), the author, the year, the caption, and `u`,
+    the institution's full-resolution original (for the 1:1 work). Without the file, the page or a free licence it is held back."""
+    key = re.sub(r'[^a-z0-9-]+', '-', str(p.get('key')).lower()).strip('-')
+    f = next((PIC_DIR / f'{key}.{e}' for e in ('jpg', 'jpeg', 'png') if (PIC_DIR / f'{key}.{e}').exists()), None)
+    page, lic = p.get('page') or '', clean(p.get('lic'))
+    if not f or not ok_url(page) or not LIC_OK.search(lic) or LIC_BAD.search(lic):
+        held.append((where, f"picture {key} ({'no file' if not f else lic or 'no licence'})")); return None
+    PIC_OUT.mkdir(parents=True, exist_ok=True)
+    out_f = PIC_OUT / f.name
+    if not out_f.exists() or out_f.stat().st_size != f.stat().st_size: out_f.write_bytes(f.read_bytes())
+    o = {'src': f'img/v35/{f.name}', 'page': page, 'author': clean(p.get('author')), 'lic': lic}
+    inst = bi(p.get('inst'))
+    if inst: o['inst'] = inst
+    if ok_url(p.get('u') or ''): o['u'] = p['u'].strip()
+    for k in ('year', 'w', 'h'):
+        if isinstance(p.get(k), (int, float)): o[k] = int(p[k])
+    c = bi(p.get('cap'))
+    if c: o['cap'] = c
+    return o
 def pic(p, where):
+    if isinstance(p, dict) and p.get('key') and not p.get('file'): return pic_inst(p, where)
     if not isinstance(p, dict) or not p.get('file'): return None
     page = p.get('page') or ''
     lic = clean(p.get('lic'))

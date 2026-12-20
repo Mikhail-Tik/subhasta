@@ -25,10 +25,15 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   the card's own picture not repeated). A tap opens the lightbox with the credit; arrows, swipe, Escape. `wikiGallery`,
   `hydrateWikiGallery`, `wgOpen` in app.js (hydrateWikiPics calls it, so every card that fills its picture fills its strip); `ruGal` in
   russia.js; `.wg` in world.css. Tested in Chromium with mocked API answers (the cloud session cannot reach Wikimedia).
-  **The research desk's block:** the cloud environment's network allowlist refuses wikipedia.org, wikimedia.org and upload.wikimedia.org
-  (HTTP 403 at the proxy), and WebFetch cannot open Commons file pages, so the archive desk cannot read licences or download pictures.
-  The fix is the owner's: add those domains to the environment's allowed domains (claude.ai settings → Capabilities, or the org admin).
-  Until then pictures reach the reader only through the view-time gate; no route around the control is taken.
+  **Pictures from museums and libraries (same day, after the owner set the environment's domain allowlist to All domains).**
+  `tools/harvest_pics.py SPEC.json OUT.json` reads the institution's own record (Art Institute of Chicago API; Library of Congress JSON
+  API), keeps only CC0, public domain, "No known restrictions on publication" or LoC's "unaware of any copyright or other restrictions",
+  writes a 1600 px web copy to `data/research/v35/pictures/<key>.jpg` and the `pic` object with `key, page, inst, author, year, lic, u`
+  (`u` = the full-resolution original: IIIF full size or the TIFF master, for the 1:1 work). `gen_russia.py` (`pic_inst`) copies the file
+  to `docs/img/v35/`; `ruPic` shows it with the institution's credit and opens it large (`wgOpen`). First batch: 22 pictures for the
+  Crimean, Russo-Japanese and Eastern Front stories (6 AIC, 16 LoC). CONTRACT.md has the shape. Network notes: Wikimedia answers the
+  cloud's shared address with "too many requests" (we do not use it as a source anyway); gallica.bnf.fr and goskatalog.ru closed the
+  tunnel; LoC allows about 20 requests a minute (the tool paces and waits on 429); the Met's search endpoint answers 410.
 - **v67 (18 Dec 2026): one platform — the World's labels and deep zoom, a city navigator in ON VIEW, a school of six subjects, the Eye
   for school, living «Read also» links, a Russian pack of 13 000 texts.** Chrono untouched (schema 2.6, the 1:1 scenes, budgets).
   - **World.** Network (СЕТЬ): proportional city circles that fold into a head with «+N» when they touch; money and corridor sums
