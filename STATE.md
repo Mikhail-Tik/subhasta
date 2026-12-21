@@ -18,6 +18,19 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v70 (21 Dec 2026): ChronoGlobe — the epoch 1789–1815 as one whole, with passages «привело к».** The film grows from 41 to 73
+  scenes (1158 s): Corfu, Suvorov in Italy and the Alps, 1801, Enghien, Ulm, Trafalgar, Jena, the Berlin decree, war with Turkey,
+  Eylau, Madrid and Bailén, Wagram, Schönbrunn, the State Council, the Austrian marriage, Oldenburg, Karamzin's note, the Lyceum,
+  Slobodzeya, Speransky's fall, Smorgon, Tauroggen, Dresden, the Paris treaties, the Congress, Pushkin before Derzhavin, the
+  Hundred Days, Waterloo, the Polish charter. Register `data/research/v70/epoch_1789_1815.json` (each scene with the
+  institution's page — БРЭ, История.РФ, РИО, Президентская библиотека, Fondation Napoléon, ФЭБ, РВБ, Webster 1919 — and the words
+  it rests on; open questions in its `open`), read by `tools/gen_frame_1812.py` beside v54 (stable event ids `frame-*`, month
+  precision, `fgosMarker.causeEffect` from the passages). Beside the cartridge, like the grounds (schema untouched):
+  `chrono/src/data/eras/1812/epoch.generated.json` — 7 threads and 27 passages, `core/epoch.ts`, `EraIndex.epoch`,
+  `EraCore.epoch`. `core/links.ts`: relation `led-to` («привело к» / «выросло из»), arcs across years in gold; «Связи» opens on a
+  scene's own event; the reading room: «Выросло из / Привело к» on event and exam pages, «Причины и следствия», page
+  `#i-epoch` «Эпоха 1789–1815». Engine: `travelShare(hopKm)` — a long hop flies longer (0.46 → 0.62 by 2500 km), so the camera
+  keeps the never-jumps budget across Europe. Next: «В это же время» for the prologue and epilogue; 1812 scenes from the chronicle.
 - **v69 (20 Dec 2026): more institutions, and the 1812 reference pack.** `tools/harvest_pics.py` reads six collections: `aic:`,
   `loc:`, `met:` (Open Access; search moved to `/v1.1/search` on 1 Oct 2026), `rijks:` (Linked Art; the licence label on the digital
   object), `europeana:` (the public demo key; PDM, CC0, CC BY, CC BY-SA; falls back to Europeana's 400 px preview when the provider's
