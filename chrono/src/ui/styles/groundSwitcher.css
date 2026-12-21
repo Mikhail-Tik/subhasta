@@ -60,3 +60,5 @@
   .cg-switch[data-mode=globe] .cg-switch-links button,.cg-switch[data-mode=globe] .cg-switch-others section button{border-radius:7px;color:rgba(242,236,225,.86)}
   .cg-switch[data-mode=globe] .cg-switch-links button:hover,.cg-switch[data-mode=globe] .cg-switch-others section button:hover{background:rgba(212,175,55,.12);color:#D4AF37}
 }
+/* a picture or a sheet laid over the whole screen covers the cities' switch as well */
+body:has(.cg-pics:not([hidden])) .cg-switch{visibility:hidden}

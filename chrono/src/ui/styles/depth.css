@@ -12,7 +12,7 @@
 .cg-fig-person i{width:.78rem;height:.78rem;border-width:2px}
 .cg-fig-gold i{border-color:var(--gold);background:rgba(212,175,55,.35)}
 .cg-fig-vermilion i{border-color:var(--vermilion);background:rgba(200,62,43,.35)}
-.cg-fig-unit{font:500 max(.6rem,9px)/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(242,236,225,.86)}
+.cg-fig-unit{font:500 max(.72rem,10.5px)/1 var(--sans);letter-spacing:.01em;color:rgba(242,236,225,.84)}
 .cg-fig-unit i{border-radius:1px;width:.7rem;height:.42rem}
 .cg-fig-event{font:italic 500 max(.84rem,11.5px)/1 var(--serif);color:rgba(242,236,225,.82)}
 .cg-fig-event i{border:0;border-radius:0;background:none;width:.8rem;height:.8rem;position:relative}
