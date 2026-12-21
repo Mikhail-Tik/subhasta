@@ -213,6 +213,9 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   Then: the line of time lays its names out once more 650 ms after a resize (a sheet opened while another closes left names
   picked for the wide strip); a battle's entry line breaks after its dot; globe names keep clear of the projector's exit pill; in
   a field at 1281–1760 px «Что посмотреть» and «В это же время» take their short names so «Бородинское сражение» reads whole.
+  With «В это же время» open as a sheet its one-line echo at the foot steps out. On a phone (390 px): a town's two modes share the
+  place's pill row instead of covering its years; the field rail's «История» and a town's next-step button in gold hairline at
+  every width (no cream block left).
 - **v71.1 (21 Dec 2026): ChronoGlobe — reliability and desktop sharpness before the investor demo** (branch
   `claude/chrono-hardening`, merged when green). Failures now show: a failed relief read is retried after 2–30 s instead of
   every frame; a lost WebGL context (or a failure after the first frame) shows one sheet over the page with «Обновить
