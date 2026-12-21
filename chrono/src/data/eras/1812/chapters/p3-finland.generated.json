@@ -2,10 +2,10 @@
   "id": "finland",
   "order": 4,
   "title": "Эрфурт. Финляндия",
-  "subtitle": "Пролог. Союз с Наполеоном, война со Швецией",
-  "dateDisplay": "30 сентября (12 октября) 1808 г. — 5 (17) сентября 1809 г.",
-  "timelineStart": 0.169231,
-  "timelineEnd": 0.252308,
+  "subtitle": "Пролог. Союз в Эрфурте, Испания, Ваграм и война со Швецией",
+  "dateDisplay": "20 апреля (2 мая) 1808 г. — 2 (14) октября 1809 г.",
+  "timelineStart": 0.250432,
+  "timelineEnd": 0.351468,
   "mood": "northern-ice",
   "sensorySummary": {
     "weather": "",
@@ -18,18 +18,98 @@
   },
   "camera": {
     "target": {
-      "lat": 51.0,
-      "lng": 11.2
+      "lat": 40.42,
+      "lng": -3.7
     },
-    "distance": 760,
-    "pitch": 58,
-    "bearing": 60,
+    "distance": 420,
+    "pitch": 62,
+    "bearing": 30,
     "transitionMs": 3500
   },
   "vectors": [],
   "narrativeBeats": [
     {
       "timeOffset": 0.0,
+      "caption": "2 мая 1808 года, Мадрид. Горожане бросаются на французских мамелюков у Пуэрта-дель-Соль. Назавтра восставших расстреливают — и восстание охватывает Испанию.",
+      "what": "Второе мая в Мадриде",
+      "where": {
+        "name": "Пуэрта-дель-Соль, Мадрид",
+        "coord": {
+          "lat": 40.4169,
+          "lng": -3.7035
+        }
+      },
+      "date": {
+        "start": "1808-05-02",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 13,
+      "camera": {
+        "target": {
+          "lat": 40.42,
+          "lng": -3.7
+        },
+        "distance": 420,
+        "pitch": 62,
+        "bearing": 30,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "fn-dos-de-mayo",
+          "citationDetail": "«l’attaque des Mamelouks par les Madrilènes à la Puerta del Sol le 2 mai 1808»; «l’exécution des insurgés le lendemain sur la montagne Principe Pio»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fn-bayonne-baylen",
+          "citationDetail": "«la bataille de Madrid est surtout l’étincelle qui devait embraser la Péninsule»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.1111,
+      "caption": "19 июля 1808 года, Андалусия. Под Байленом, в зной, после девяти часов боя армия генерала Дюпона капитулирует. Война в Испании свяжет сотни тысяч солдат Наполеона.",
+      "what": "Байлен",
+      "where": {
+        "name": "Байлен",
+        "coord": {
+          "lat": 38.093,
+          "lng": -3.775
+        }
+      },
+      "date": {
+        "start": "1808-07-19",
+        "precision": "day",
+        "time": "15:00"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 38.1,
+          "lng": -3.8
+        },
+        "distance": 520,
+        "pitch": 60,
+        "bearing": 200,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "fn-bayonne-baylen",
+          "citationDetail": "«Les combats font rage, le 19 juillet, sous une chaleur torride, … après neuf heures de combat, elle capitule»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fn-bleeding-ulcer",
+          "citationDetail": "«tied down hundreds of thousands of French soldiers for nearly six years»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.265,
       "caption": "Эрфурт, осень 1808 года. Александр I и Наполеон встречаются снова: 30 сентября (12 октября) союз скреплён конвенцией.",
       "what": "Свидание в Эрфурте",
       "where": {
@@ -64,7 +144,7 @@
       ]
     },
     {
-      "timeOffset": 0.3704,
+      "timeOffset": 0.4359,
       "caption": "Зима 1809 года. 26 февраля (10 марта) корпус Багратиона выходит из окрестностей Або на лёд Ботнического залива — к Аландам, к шведскому берегу.",
       "what": "Ледовый поход",
       "where": {
@@ -99,7 +179,43 @@
       ]
     },
     {
-      "timeOffset": 0.6667,
+      "timeOffset": 0.5726,
+      "caption": "5–6 июля 1809 года, Ваграм под Веной. Наполеон снова бьёт Австрию: исход крупнейшей до той поры битвы решает «большая батарея» из 112 пушек.",
+      "what": "Ваграм",
+      "where": {
+        "name": "Ваграм",
+        "coord": {
+          "lat": 48.3,
+          "lng": 16.564
+        },
+        "modernName": "Дойч-Ваграм"
+      },
+      "date": {
+        "start": "1809-07-06",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 48.28,
+          "lng": 16.5
+        },
+        "distance": 520,
+        "pitch": 60,
+        "bearing": 70,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "fn-wagram",
+          "citationDetail": "«112 guns, drawn from the Guard, the Army of Italy and Wrede’s Bavarians»; «had been the largest battle in history at that time»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.7094,
       "caption": "Фридрихсгамский мир 1809 года завершает войну. Финляндия, объявленная российской ещё манифестом 1808 года, остаётся за Россией.",
       "what": "Фридрихсгамский мир",
       "where": {
@@ -135,6 +251,46 @@
         {
           "sourceId": "md-1841-finland",
           "citationDetail": "с. 66: манифест «о признании шведской Финляндии российскою областью»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.8632,
+      "caption": "14 октября 1809 года, Шёнбрунн. Австрия отдаёт герцогству Варшавскому Западную Галицию с Краковом. Герцогство Варшавское у границ России растёт.",
+      "what": "Шёнбруннский мир",
+      "where": {
+        "name": "дворец Шёнбрунн, Вена",
+        "coord": {
+          "lat": 48.185,
+          "lng": 16.312
+        }
+      },
+      "date": {
+        "start": "1809-10-14",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 48.5,
+          "lng": 18.5
+        },
+        "distance": 1300,
+        "pitch": 54,
+        "bearing": 60,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "fn-vienna-treaty-1809",
+          "citationDetail": "ст. 3, п. 4: Варшавскому герцогству — «toute la Galicie occidentale ou Nouvelle Galicie, un arrondissement autour de Cracovie»",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "fn-poland-ages",
+          "citationDetail": "«This aggrandizement angered Russia»",
           "certainty": "S"
         }
       ]
@@ -220,13 +376,23 @@
           "certainty": "V"
         }
       }
+    ],
+    "causeEffect": [
+      {
+        "cause": "Тильзитский мир (1807)",
+        "effect": "Герцогство Варшавское, созданное в Тильзите, в 1809 году прирастает Западной Галицией с Краковом."
+      },
+      {
+        "cause": "Второе мая в Мадриде (1808)",
+        "effect": "Мадридское восстание — искра, от которой вспыхивает весь полуостров."
+      }
     ]
   },
   "quizzes": [],
   "date": {
-    "start": "1808-10-12",
+    "start": "1808-05-02",
     "precision": "day",
-    "end": "1809-09-17"
+    "end": "1809-10-14"
   },
   "place": {
     "name": "Або",

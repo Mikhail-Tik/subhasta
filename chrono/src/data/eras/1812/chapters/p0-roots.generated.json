@@ -2,10 +2,10 @@
   "id": "roots",
   "order": 1,
   "title": "Корни",
-  "subtitle": "Пролог. Революция и восхождение Наполеона",
+  "subtitle": "Пролог. Революция, походы Суворова, восхождение Наполеона",
   "dateDisplay": "24 июля (4 августа) 1789 г. — 20 ноября (2 декабря) 1804 г.",
   "timelineStart": 0,
-  "timelineEnd": 0.052308,
+  "timelineEnd": 0.097582,
   "mood": "autumn-maneuver",
   "sensorySummary": {
     "weather": "",
@@ -44,7 +44,7 @@
         "precision": "day",
         "time": "12:00"
       },
-      "durationSec": 16,
+      "durationSec": 17,
       "camera": {
         "target": {
           "lat": 48.86,
@@ -64,7 +64,198 @@
       ]
     },
     {
-      "timeOffset": 0.4706,
+      "timeOffset": 0.1504,
+      "caption": "18 февраля (1 марта) 1799 года, Корфу. В 7 утра эскадра Ф. Ф. Ушакова открывает огонь по острову Видо. Крепость берут с моря — вопреки тактике того времени.",
+      "what": "Штурм Корфу",
+      "where": {
+        "name": "Корфу",
+        "coord": {
+          "lat": 39.624,
+          "lng": 19.921
+        },
+        "modernName": "Керкира"
+      },
+      "date": {
+        "start": "1799-03-01",
+        "precision": "day",
+        "time": "07:00"
+      },
+      "durationSec": 13,
+      "camera": {
+        "target": {
+          "lat": 39.62,
+          "lng": 19.92
+        },
+        "distance": 520,
+        "pitch": 60,
+        "bearing": 120,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bre-corfu-1799",
+          "citationDetail": "«18 февр. (1 марта) в 7 ч союзники открыли арт. огонь по укреплениям о. Видо»; план штурма Ушаков разработал «вопреки общепринятой в то время тактике»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "bre-corfu-1799",
+          "citationDetail": "капитуляция «была подписана 20 февр. (3 марта)»; трофеи — «16 кораблей и судов, ок. 630 орудий»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.2655,
+      "caption": "Лето 1799 года, Италия. Войска А. В. Суворова проходят 85 км за двое суток и 6–8 (17–19) июня бьют французов на Треббии; 4 (15) августа — победа при Нови.",
+      "what": "Итальянский поход Суворова",
+      "where": {
+        "name": "р. Треббия у Пьяченцы",
+        "coord": {
+          "lat": 45.04,
+          "lng": 9.61
+        }
+      },
+      "date": {
+        "start": "1799-06-19",
+        "precision": "day",
+        "time": "16:00"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 45.0,
+          "lng": 9.3
+        },
+        "distance": 760,
+        "pitch": 58,
+        "bearing": 80,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bre-italian-1799",
+          "citationDetail": "«преодолев за двое суток 85 км»; «6–8 (17–19) июня в сражении на р. Треббия нанесли поражение противнику»; «4(15) авг. в сражении при Нови одержал победу»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.3894,
+      "caption": "13 (24) сентября 1799 года. Армия Суворова, 21,5 тысячи человек, берёт перевал Сен-Готард и с боем проходит Чёртов мост. Через Альпы она уходит в Австрию, избежав разгрома.",
+      "what": "Швейцарский поход",
+      "where": {
+        "name": "Чёртов мост, ущелье Шёлленен",
+        "coord": {
+          "lat": 46.646,
+          "lng": 8.591
+        }
+      },
+      "date": {
+        "start": "1799-09-24",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 19,
+      "camera": {
+        "target": {
+          "lat": 46.62,
+          "lng": 8.6
+        },
+        "distance": 420,
+        "pitch": 64,
+        "bearing": 15,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bre-swiss-1799",
+          "citationDetail": "«13(24) сент. они овладели перевалом, затем с боем прошли через Чёртов мост»; «войска Суворова (21,5 тыс. чел., в т. ч. 4,5 тыс. австрийцев)»; «рос. армия ушла в Австрию, избежав разгрома»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.5575,
+      "caption": "В ночь с 11 (23) на 12 (24) марта 1801 года в Михайловском замке заговорщики убивают Павла I. На престол вступает его сын Александр I. Объявлено: отец умер от удара.",
+      "what": "Смерть Павла I",
+      "where": {
+        "name": "Михайловский замок, Санкт-Петербург",
+        "coord": {
+          "lat": 59.94,
+          "lng": 30.338
+        }
+      },
+      "date": {
+        "start": "1801-03-24",
+        "precision": "day",
+        "time": "01:00"
+      },
+      "durationSec": 19,
+      "camera": {
+        "target": {
+          "lat": 59.94,
+          "lng": 30.34
+        },
+        "distance": 360,
+        "pitch": 62,
+        "bearing": 300,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bre-paul-i",
+          "citationDetail": "«В ночь с 11(23) на 12(24) марта 1801 группа заговорщиков»; «имп. Александр I заявил, что П. I умер от апоплексич. удара»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.7257,
+      "caption": "21 марта 1804 года, три часа ночи, ров Венсенского замка. Расстрелян герцог Энгиенский, похищенный в Бадене. Петербургский двор надевает траур.",
+      "what": "Расстрел герцога Энгиенского",
+      "where": {
+        "name": "Венсенский замок",
+        "coord": {
+          "lat": 48.843,
+          "lng": 2.435
+        }
+      },
+      "date": {
+        "start": "1804-03-21",
+        "precision": "day",
+        "time": "03:00"
+      },
+      "durationSec": 13,
+      "camera": {
+        "target": {
+          "lat": 48.84,
+          "lng": 2.43
+        },
+        "distance": 380,
+        "pitch": 62,
+        "bearing": 60,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "fn-enghien",
+          "citationDetail": "«he had been kidnapped by French soldiers in Baden»; «executed by firing squad in the moat of the Château de Vincennes»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fn-enghien-mort",
+          "citationDetail": "«jugé et fusillé à 3 heures du matin»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fn-third-coalition",
+          "citationDetail": "в Петербурге «la cour avait pris le deuil et avait mis le représentant de Napoléon en quarantaine»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.8407,
       "caption": "9 ноября 1799 года переворот делает Бонапарта первым консулом. 2 декабря 1804 года он коронован в соборе Парижской Богоматери: император французов.",
       "what": "Коронация Наполеона",
       "where": {
@@ -108,15 +299,21 @@
     "datesToMemorize": [
       "1789 г. — начало революции во Франции",
       "1799 г. — Наполеон Бонапарт — первый консул",
+      "1799 г. — Итальянский и Швейцарский походы А. В. Суворова",
+      "1801 г. — начало царствования Александра I",
       "1804 г. — Наполеон — император французов"
     ],
     "keyFigures": [
-      "Наполеон I"
+      "Наполеон I",
+      "А. В. Суворов",
+      "Ф. Ф. Ушаков",
+      "Александр I"
     ],
     "terms": [
       "революция",
       "консульство",
-      "империя"
+      "империя",
+      "Швейцарский поход"
     ],
     "examTakeaway": "Революция 1789 года и приход Наполеона к власти (1799, 1804) открыли эпоху войн, в которые Россия вступила в составе антифранцузских коалиций.",
     "textbookRefs": [
@@ -130,6 +327,21 @@
       {
         "sourceId": "fondation-napoleon-timeline",
         "citationDetail": "хронология: 1789, 1799, 1804",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "bre-italian-1799",
+        "citationDetail": "статья целиком",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "bre-swiss-1799",
+        "citationDetail": "статья целиком",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "bre-paul-i",
+        "citationDetail": "о перевороте 11(23).3.1801",
         "certainty": "S"
       }
     ],

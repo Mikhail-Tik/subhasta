@@ -4,13 +4,13 @@
    so that its lines can be read; under a hand that would be dead travel — notch after notch with nothing moving. Here the hold is
    a short breath and the flight takes the rest: every notch moves the picture. The scroll position is counted in scenes: 3.4 is
    the flight from the fourth scene to the fifth, a little under half done. */
-import { type EraIndex, TRAVEL_SHARE } from './era';
+import type { EraIndex } from './era';
 import { clamp, lerp } from './math';
 
 /** The share of a scene's scroll that its hold takes. */
 export const HOLD_SCROLL = 0.16;
 
-const takeoff = (ix: EraIndex, i: number): number => { const a = ix.beats[i]!.t, b = ix.beats[i + 1]?.t ?? 1; return b - (b - a) * TRAVEL_SHARE; };
+const takeoff = (ix: EraIndex, i: number): number => { const a = ix.beats[i]!.t, b = ix.beats[i + 1]?.t ?? 1; return b - (b - a) * ix.beats[i]!.travel; };
 
 /** A scroll position in scenes to a place on the timeline. */
 export function tOfScroll(ix: EraIndex, u: number): number {

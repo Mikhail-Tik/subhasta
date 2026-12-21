@@ -1,0 +1,847 @@
+{
+ "threads": [
+  {
+   "id": "napoleon",
+   "title": "Взлёт и падение Наполеона",
+   "items": [
+    {
+     "kind": "event",
+     "id": "frame-roots-1"
+    },
+    {
+     "kind": "event",
+     "id": "frame-enghien-1804"
+    },
+    {
+     "kind": "event",
+     "id": "frame-roots-2"
+    },
+    {
+     "kind": "event",
+     "id": "frame-austerlitz-1"
+    },
+    {
+     "kind": "event",
+     "id": "frame-jena-1806"
+    },
+    {
+     "kind": "event",
+     "id": "frame-tilsit-3"
+    },
+    {
+     "kind": "event",
+     "id": "frame-madrid-1808"
+    },
+    {
+     "kind": "event",
+     "id": "frame-wagram-1809"
+    },
+    {
+     "kind": "event",
+     "id": "frame-marie-louise-1810"
+    },
+    {
+     "kind": "chapter",
+     "id": "neman"
+    },
+    {
+     "kind": "chapter",
+     "id": "borodino"
+    },
+    {
+     "kind": "event",
+     "id": "frame-smorgon-1812"
+    },
+    {
+     "kind": "event",
+     "id": "frame-leipzig-2"
+    },
+    {
+     "kind": "event",
+     "id": "frame-paris-2"
+    },
+    {
+     "kind": "event",
+     "id": "frame-golfe-juan-1815"
+    },
+    {
+     "kind": "event",
+     "id": "frame-waterloo-1815"
+    }
+   ]
+  },
+  {
+   "id": "coalitions",
+   "title": "Россия в войнах с Францией",
+   "items": [
+    {
+     "kind": "event",
+     "id": "frame-corfu-1799"
+    },
+    {
+     "kind": "event",
+     "id": "frame-italy-1799"
+    },
+    {
+     "kind": "event",
+     "id": "frame-swiss-1799"
+    },
+    {
+     "kind": "event",
+     "id": "frame-ulm-1805"
+    },
+    {
+     "kind": "event",
+     "id": "frame-austerlitz-1"
+    },
+    {
+     "kind": "event",
+     "id": "frame-eylau-1807"
+    },
+    {
+     "kind": "event",
+     "id": "frame-tilsit-1"
+    },
+    {
+     "kind": "event",
+     "id": "frame-tilsit-3"
+    },
+    {
+     "kind": "chapter",
+     "id": "neman"
+    },
+    {
+     "kind": "chapter",
+     "id": "smolensk"
+    },
+    {
+     "kind": "chapter",
+     "id": "borodino"
+    },
+    {
+     "kind": "chapter",
+     "id": "moscow"
+    },
+    {
+     "kind": "chapter",
+     "id": "tarutino"
+    },
+    {
+     "kind": "chapter",
+     "id": "maloyaroslavets"
+    },
+    {
+     "kind": "chapter",
+     "id": "berezina"
+    },
+    {
+     "kind": "event",
+     "id": "frame-tauroggen-1812"
+    },
+    {
+     "kind": "event",
+     "id": "frame-campaign-1813-2"
+    },
+    {
+     "kind": "event",
+     "id": "frame-dresden-1813"
+    },
+    {
+     "kind": "event",
+     "id": "frame-leipzig-1"
+    },
+    {
+     "kind": "event",
+     "id": "frame-leipzig-2"
+    },
+    {
+     "kind": "event",
+     "id": "frame-paris-1"
+    },
+    {
+     "kind": "event",
+     "id": "frame-vienna-1"
+    }
+   ]
+  },
+  {
+   "id": "blockade",
+   "title": "Блокада Англии и разрыв с Россией",
+   "items": [
+    {
+     "kind": "event",
+     "id": "frame-trafalgar-1805"
+    },
+    {
+     "kind": "event",
+     "id": "frame-jena-1806"
+    },
+    {
+     "kind": "event",
+     "id": "frame-berlin-decree-1806"
+    },
+    {
+     "kind": "event",
+     "id": "frame-tilsit-3"
+    },
+    {
+     "kind": "event",
+     "id": "frame-eve-1"
+    },
+    {
+     "kind": "event",
+     "id": "frame-marie-louise-1810"
+    },
+    {
+     "kind": "event",
+     "id": "frame-oldenburg-1811"
+    },
+    {
+     "kind": "chapter",
+     "id": "neman"
+    }
+   ]
+  },
+  {
+   "id": "poland",
+   "title": "Польский вопрос",
+   "items": [
+    {
+     "kind": "event",
+     "id": "frame-tilsit-3"
+    },
+    {
+     "kind": "event",
+     "id": "frame-schonbrunn-1809"
+    },
+    {
+     "kind": "chapter",
+     "id": "neman"
+    },
+    {
+     "kind": "event",
+     "id": "frame-vienna-1"
+    },
+    {
+     "kind": "event",
+     "id": "frame-poland-charter-1815"
+    }
+   ]
+  },
+  {
+   "id": "flanks",
+   "title": "Север и юг: Швеция и Турция",
+   "items": [
+    {
+     "kind": "event",
+     "id": "frame-turkey-1806"
+    },
+    {
+     "kind": "event",
+     "id": "frame-finland-2"
+    },
+    {
+     "kind": "event",
+     "id": "frame-finland-3"
+    },
+    {
+     "kind": "event",
+     "id": "frame-slobodzeya-1811"
+    },
+    {
+     "kind": "event",
+     "id": "frame-eve-2"
+    },
+    {
+     "kind": "event",
+     "id": "frame-eve-3"
+    },
+    {
+     "kind": "event",
+     "id": "frame-smolensk-3"
+    },
+    {
+     "kind": "chapter",
+     "id": "berezina"
+    }
+   ]
+  },
+  {
+   "id": "russia-inside",
+   "title": "Россия изнутри: реформы, общество, слово",
+   "items": [
+    {
+     "kind": "event",
+     "id": "frame-paul-1801"
+    },
+    {
+     "kind": "event",
+     "id": "frame-state-council-1810"
+    },
+    {
+     "kind": "event",
+     "id": "frame-karamzin-1811"
+    },
+    {
+     "kind": "event",
+     "id": "frame-lyceum-1811"
+    },
+    {
+     "kind": "event",
+     "id": "frame-speransky-fall-1812"
+    },
+    {
+     "kind": "chapter",
+     "id": "borodino"
+    },
+    {
+     "kind": "event",
+     "id": "frame-pushkin-derzhavin-1815"
+    }
+   ]
+  },
+  {
+   "id": "spain",
+   "title": "Испания: война, которая не кончалась",
+   "items": [
+    {
+     "kind": "event",
+     "id": "frame-madrid-1808"
+    },
+    {
+     "kind": "event",
+     "id": "frame-baylen-1808"
+    },
+    {
+     "kind": "chapter",
+     "id": "neman"
+    }
+   ]
+  }
+ ],
+ "causes": [
+  {
+   "id": "led-1",
+   "from": {
+    "kind": "event",
+    "id": "frame-enghien-1804"
+   },
+   "to": {
+    "kind": "chapter",
+    "id": "austerlitz"
+   },
+   "text": "Расстрел герцога: Петербург в трауре, а 11 апреля 1805 года Россия и Англия заключают союз — рождается Третья коалиция.",
+   "provenance": [
+    {
+     "sourceId": "fn-third-coalition",
+     "citationDetail": "«la cour avait pris le deuil»; союзный договор «fut signé le 11 avril 1805»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-2",
+   "from": {
+    "kind": "event",
+    "id": "frame-ulm-1805"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-austerlitz-1"
+   },
+   "text": "После Ульма путь на Вену открыт: Наполеон ставит свою квартиру в Шёнбрунне, а союзники собирают силы в Моравии.",
+   "provenance": [
+    {
+     "sourceId": "fn-austerlitz-timeline",
+     "citationDetail": "«Napoleon entered Vienna and established his headquarters at Schönbrunn»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-3",
+   "from": {
+    "kind": "event",
+    "id": "frame-trafalgar-1805"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-berlin-decree-1806"
+   },
+   "text": "Потеряв надежду на море, Наполеон переносит войну с Англией на сушу — против её торговли.",
+   "provenance": [
+    {
+     "sourceId": "fn-trafalgar-rose",
+     "citationDetail": "«he was, nevertheless, compelled henceforth to systematize his warfare against British commerce»; «revived his earlier plan of warring against it by the land»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-4",
+   "from": {
+    "kind": "event",
+    "id": "frame-jena-1806"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-berlin-decree-1806"
+   },
+   "text": "Пруссия разгромлена: 27 октября французы в Берлине, и декрет о блокаде подписан уже там.",
+   "provenance": [
+    {
+     "sourceId": "bre-war-1806-1807",
+     "citationDetail": "«27 октября французы заняли Берлин»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-5",
+   "from": {
+    "kind": "event",
+    "id": "frame-berlin-decree-1806"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-tilsit-3"
+   },
+   "text": "По Тильзитскому миру Россия вынуждена присоединиться к блокаде Англии.",
+   "provenance": [
+    {
+     "sourceId": "bre-continental-blockade",
+     "citationDetail": "«К континентальной блокаде по условиям Тильзитского мира 1807 г. вынуждены были присоединиться Россия и Пруссия»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-6",
+   "from": {
+    "kind": "event",
+    "id": "frame-eylau-1807"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-tilsit-1"
+   },
+   "text": "Отрезать русскую армию от России не удалось, и война идёт дальше — до Фридланда.",
+   "provenance": [
+    {
+     "sourceId": "bre-eylau",
+     "citationDetail": "«Цель Наполеона – отрезать рос. армию от коммуникаций с Рос. империей – не была достигнута»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-7",
+   "from": {
+    "kind": "event",
+    "id": "frame-tilsit-1"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-tilsit-3"
+   },
+   "text": "После Фридланда — мир: 25 июня (7 июля) 1807 года Тильзитский мир завершает войну.",
+   "provenance": [
+    {
+     "sourceId": "bre-war-1806-1807",
+     "citationDetail": "«25 июня (7 июля) Тильзитский мир завершил войну»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-8",
+   "from": {
+    "kind": "event",
+    "id": "frame-tilsit-3"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-eve-1"
+   },
+   "text": "Блокада бьёт по России, и она отходит от её условий: это ускоряет войну.",
+   "provenance": [
+    {
+     "sourceId": "bolshaya-rossiiskaya-entsikl-d5fd75",
+     "citationDetail": "«Важнейшим фактором, ускорившим начало войны, стал отход России от соблюдения условий континентальной блокады Великобритании, к которой она фактически была вынуждена присоединиться»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-9",
+   "from": {
+    "kind": "event",
+    "id": "frame-eve-1"
+   },
+   "to": {
+    "kind": "chapter",
+    "id": "neman"
+   },
+   "text": "Указ о пошлинах на французские товары — одна из причин разрыва 1812 года.",
+   "provenance": [
+    {
+     "sourceId": "fn-warclouds",
+     "citationDetail": "среди поводов войны — «the non-respect of the Blockade, the Ukase on French produce»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-10",
+   "from": {
+    "kind": "event",
+    "id": "frame-tilsit-3"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-schonbrunn-1809"
+   },
+   "text": "Герцогство Варшавское, созданное в Тильзите, в 1809 году прирастает Западной Галицией с Краковом.",
+   "provenance": [
+    {
+     "sourceId": "fn-vienna-treaty-1809",
+     "citationDetail": "ст. 3, п. 4: «toute la Galicie occidentale ou Nouvelle Galicie, un arrondissement autour de Cracovie»",
+     "certainty": "V"
+    }
+   ]
+  },
+  {
+   "id": "led-11",
+   "from": {
+    "kind": "event",
+    "id": "frame-schonbrunn-1809"
+   },
+   "to": {
+    "kind": "chapter",
+    "id": "neman"
+   },
+   "text": "Рост Польши у её границ тревожит Россию: польский вопрос становится сердцем франко-русской вражды.",
+   "provenance": [
+    {
+     "sourceId": "fn-poland-ages",
+     "citationDetail": "«This aggrandizement angered Russia»",
+     "certainty": "S"
+    },
+    {
+     "sourceId": "fn-rupture-1812",
+     "citationDetail": "«La question de Pologne reste désormais au coeur de l’antagonisme»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-12",
+   "from": {
+    "kind": "event",
+    "id": "frame-marie-louise-1810"
+   },
+   "to": {
+    "kind": "chapter",
+    "id": "neman"
+   },
+   "text": "Австрийский брак означает конец франко-русского союза.",
+   "provenance": [
+    {
+     "sourceId": "fn-rupture-1812",
+     "citationDetail": "«le mariage autrichien signifiait aussi la fin de l’alliance franco-russe»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-13",
+   "from": {
+    "kind": "event",
+    "id": "frame-oldenburg-1811"
+   },
+   "to": {
+    "kind": "chapter",
+    "id": "neman"
+   },
+   "text": "Захват Ольденбурга — ещё один повод к войне.",
+   "provenance": [
+    {
+     "sourceId": "fn-warclouds",
+     "citationDetail": "среди поводов — «the annexation of Oldenburg, the Czar’s refusal of the Russian marriage»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-14",
+   "from": {
+    "kind": "event",
+    "id": "frame-madrid-1808"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-baylen-1808"
+   },
+   "text": "Мадридское восстание — искра, от которой вспыхивает весь полуостров.",
+   "provenance": [
+    {
+     "sourceId": "fn-bayonne-baylen",
+     "citationDetail": "«la bataille de Madrid est surtout l’étincelle qui devait embraser la Péninsule»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-15",
+   "from": {
+    "kind": "event",
+    "id": "frame-baylen-1808"
+   },
+   "to": {
+    "kind": "chapter",
+    "id": "neman"
+   },
+   "text": "Пока Великая армия идёт на Россию, сотни тысяч французских солдат связаны войной в Испании.",
+   "provenance": [
+    {
+     "sourceId": "fn-bleeding-ulcer",
+     "citationDetail": "«The armed commitment to Iberia tied down hundreds of thousands of French soldiers for nearly six years»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-16",
+   "from": {
+    "kind": "event",
+    "id": "frame-slobodzeya-1811"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-eve-3"
+   },
+   "text": "Победы Кутузова при Рущуке и Слободзее решают исход войны с Турцией.",
+   "provenance": [
+    {
+     "sourceId": "bolshaya-rossiiskaya-entsikl-731fd9",
+     "citationDetail": "«Одержал победы в Рущукском и Слободзейском сражениях, оказавших решающее влияние на исход войны»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-17",
+   "from": {
+    "kind": "event",
+    "id": "frame-eve-3"
+   },
+   "to": {
+    "kind": "chapter",
+    "id": "berezina"
+   },
+   "text": "Мир с Турцией освобождает Дунайскую армию: её перебрасывают против Наполеона.",
+   "provenance": [
+    {
+     "sourceId": "hr-bucharest",
+     "citationDetail": "«Бухарестский мир обеспечил нейтралитет Османской империи во время войны 1812 г.»; «её Дунайская армия могла быть переброшена для усиления войск»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-18",
+   "from": {
+    "kind": "event",
+    "id": "frame-turkey-1806"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-eve-3"
+   },
+   "text": "Война, начатая при поддержке Наполеона, кончается миром — и накануне 1812 года он теряет союзника.",
+   "provenance": [
+    {
+     "sourceId": "bre-russo-turkish-wars",
+     "citationDetail": "«накануне Отеч. войны 1812 Наполеон лишился союзника в лице Османской империи»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-19",
+   "from": {
+    "kind": "event",
+    "id": "frame-state-council-1810"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-speransky-fall-1812"
+   },
+   "text": "План Сперанского вызывает резкое неприятие высшего общества.",
+   "provenance": [
+    {
+     "sourceId": "hr-speransky-bio",
+     "citationDetail": "«Этот «План государственного преобразования» 1809–1810 гг. вызвал резкое неприятие большей части высшего общества»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-20",
+   "from": {
+    "kind": "event",
+    "id": "frame-karamzin-1811"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-speransky-fall-1812"
+   },
+   "text": "Записка Карамзина направлена против начинаний Сперанского.",
+   "provenance": [
+    {
+     "sourceId": "hr-speransky-enc",
+     "citationDetail": "записка Карамзина, «направленную против инициатив С.»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-21",
+   "from": {
+    "kind": "event",
+    "id": "frame-lyceum-1811"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-pushkin-derzhavin-1815"
+   },
+   "text": "Лицеист первого набора — через три года его стихи слушает Державин.",
+   "provenance": [
+    {
+     "sourceId": "rio-lyceum",
+     "citationDetail": "в числе первых лицеистов — Пушкин",
+     "certainty": "S"
+    },
+    {
+     "sourceId": "feb-pushkin-pss-t1-notes",
+     "citationDetail": "с. 434: стихотворение «было прочитано на экзамене 8 января»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-22",
+   "from": {
+    "kind": "event",
+    "id": "frame-tauroggen-1812"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-campaign-1813-2"
+   },
+   "text": "Конвенция Йорка кладёт начало союзу России и Пруссии, оформленному в Калише.",
+   "provenance": [
+    {
+     "sourceId": "bre-tauroggen",
+     "citationDetail": "«положила начало союзу Российской империи и Пруссии, оформленному Калишским союзным договором 1813 г.»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-23",
+   "from": {
+    "kind": "event",
+    "id": "frame-dresden-1813"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-leipzig-1"
+   },
+   "text": "Разбитые под Дрезденом союзники отходят к Рудным горам — и под Кульмом происходит перелом кампании.",
+   "provenance": [
+    {
+     "sourceId": "rvio-campaigns-1813",
+     "citationDetail": "с. 791: «Разбитые под Дрезденом союзники несколькими дорогами отступали к Рудным горам»; с. 791–792: сражение под Кульмом «явилось переломным в кампании 1813 года»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-24",
+   "from": {
+    "kind": "event",
+    "id": "frame-paris-treaty-1814"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-congress-opens-1814"
+   },
+   "text": "Статья 32 Парижского мира созывает конгресс в Вене.",
+   "provenance": [
+    {
+     "sourceId": "fn-1814-paris-treaty",
+     "citationDetail": "«le traité de Paris préfigurait dans son article 32 la tenue d’un congrès, à Vienne»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-25",
+   "from": {
+    "kind": "event",
+    "id": "frame-golfe-juan-1815"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-waterloo-1815"
+   },
+   "text": "Против вернувшегося Наполеона 25 марта оформлена седьмая коалиция.",
+   "provenance": [
+    {
+     "sourceId": "hr-hundred-days",
+     "citationDetail": "«новую, седьмую, коалицию, сложившуюся против него и юридически оформленную 25 марта»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-26",
+   "from": {
+    "kind": "event",
+    "id": "frame-vienna-1"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-poland-charter-1815"
+   },
+   "text": "По решениям конгресса Россия получает значительную часть Польши с Варшавой — Царство Польское.",
+   "provenance": [
+    {
+     "sourceId": "hr-vienna-congress",
+     "citationDetail": "«Россия получила значит. часть Польши с Варшавой (Царство Польское)»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-27",
+   "from": {
+    "kind": "event",
+    "id": "frame-eve-2"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-smolensk-3"
+   },
+   "text": "Союз со Швецией, заключённый весной, Александр I скрепляет при личном свидании в Або.",
+   "provenance": [
+    {
+     "sourceId": "bogdanovich-alexander-t3",
+     "citationDetail": "с. 269–276: «Свидание государя с принцем в Або. Конвенция 18-го (30-го) августа»",
+     "certainty": "S"
+    }
+   ]
+  }
+ ]
+}

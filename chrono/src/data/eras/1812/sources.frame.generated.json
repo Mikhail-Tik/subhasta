@@ -50,6 +50,279 @@
   "note": "Постраничная копия Internet Archive; страницы — по счёту копии, с печатным экземпляром не сверены."
  },
  {
+  "id": "bre-continental-blockade",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Большая российская энциклопедия",
+  "title": "Континентальная блокада",
+  "url": "https://bigenc.ru/c/kontinental-naia-blokada-55a8d0",
+  "host": "academic_edition"
+ },
+ {
+  "id": "bre-corfu-1799",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Большая российская энциклопедия",
+  "title": "Корфу штурм 1799",
+  "url": "https://old.bigenc.ru/military_science/text/2100526",
+  "host": "academic_edition"
+ },
+ {
+  "id": "bre-eylau",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Большая российская энциклопедия",
+  "title": "Прёйсиш-Эйлауское сражение 1807",
+  "url": "https://old.bigenc.ru/military_science/text/3175667",
+  "host": "academic_edition"
+ },
+ {
+  "id": "bre-gorchakov",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Большая российская энциклопедия",
+  "title": "Горчаков Александр Михайлович",
+  "url": "https://bigenc.ru/c/gorchakov-aleksandr-mikhailovich-996022",
+  "host": "academic_edition"
+ },
+ {
+  "id": "bre-italian-1799",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Большая российская энциклопедия",
+  "title": "Итальянский поход 1799",
+  "url": "https://old.bigenc.ru/military_science/text/2027558",
+  "host": "academic_edition"
+ },
+ {
+  "id": "bre-paul-i",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Большая российская энциклопедия",
+  "title": "Павел I",
+  "url": "https://old.bigenc.ru/domestic_history/text/2311432",
+  "host": "academic_edition"
+ },
+ {
+  "id": "bre-russo-turkish-wars",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Большая российская энциклопедия",
+  "title": "Русско-турецкие войны",
+  "url": "https://old.bigenc.ru/military_science/text/3522580",
+  "host": "academic_edition"
+ },
+ {
+  "id": "bre-state-council",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Большая российская энциклопедия",
+  "title": "Государственный совет в России (1810–1917)",
+  "url": "https://bigenc.ru/c/gosudarstvennyi-sovet-1810-1917-29572c",
+  "host": "academic_edition"
+ },
+ {
+  "id": "bre-swiss-1799",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Большая российская энциклопедия",
+  "title": "Швейцарский поход 1799",
+  "url": "https://old.bigenc.ru/military_science/text/4692452",
+  "host": "academic_edition"
+ },
+ {
+  "id": "bre-tauroggen",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Большая российская энциклопедия",
+  "title": "Таурогенская конвенция 1812",
+  "url": "https://bigenc.ru/c/taurogenskaia-konventsiia-1812-9032ba",
+  "host": "academic_edition"
+ },
+ {
+  "id": "bre-war-1806-1807",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Большая российская энциклопедия",
+  "title": "Русско-прусско-французская война 1806–1807",
+  "url": "https://bigenc.ru/c/russko-prussko-frantsuzskaia-voina-1806-1807-13b6aa",
+  "host": "academic_edition"
+ },
+ {
+  "id": "feb-pushkin-pss-t1-notes",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "Б. В. Томашевский (примечания); ФЭБ, ИМЛИ РАН",
+  "title": "А. С. Пушкин. Полное собрание сочинений в 10 т. Т. 1. Л.: Наука, 1977. Примечания к «Воспоминаниям в Царском Селе»",
+  "year": 1977,
+  "url": "https://feb-web.ru/feb/pushkin/texts/push10/v01/d01-429.htm?cmd=p",
+  "host": "academic_edition"
+ },
+ {
+  "id": "fn-1813-timeline",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "1813 and the lead up to the Battle of Leipzig (timeline)",
+  "url": "https://www.napoleon.org/en/history-of-the-two-empires/timelines/1813-and-the-lead-up-to-the-battle-of-leipzig/",
+  "host": "official_site"
+ },
+ {
+  "id": "fn-1814-paris-treaty",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "Mars-avril-mai 1814 : de la capitulation au traité de Paris",
+  "url": "https://www.napoleon.org/histoire-des-2-empires/chronologies/mars-avril-mai-1814-de-la-capitulation-au-traite-de-paris/",
+  "host": "official_site"
+ },
+ {
+  "id": "fn-austerlitz-timeline",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "Austerlitz, 2 December, 1805: a timeline",
+  "url": "https://www.napoleon.org/en/history-of-the-two-empires/timelines/austerlitz-2-december-1805-a-timeline/",
+  "host": "official_site"
+ },
+ {
+  "id": "fn-bayonne-baylen",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "La guerre d’Espagne. De Bayonne à Baylen",
+  "url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-guerre-despagne-de-bayonne-a-baylen/",
+  "host": "official_site"
+ },
+ {
+  "id": "fn-bleeding-ulcer",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "Bleeding ulcer: the commencement and long-term consequences of guerilla warfare in Iberia",
+  "url": "https://www.napoleon.org/en/history-of-the-two-empires/articles/bleeding-ulcer-the-commencement-and-long-term-consequences-of-guerilla-warfare-in-iberia/",
+  "host": "official_site"
+ },
+ {
+  "id": "fn-continental-system",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "A close-up on: the «Continental system or Blockade»",
+  "url": "https://www.napoleon.org/en/history-of-the-two-empires/close-up/a-close-up-on-the-continental-system-or-blockade/",
+  "host": "official_site"
+ },
+ {
+  "id": "fn-dos-de-mayo",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "Dos de Mayo 1808 (La charge des Mamelouks)",
+  "url": "https://www.napoleon.org/histoire-des-2-empires/iconographie/dos-de-mayo-1808-la-charge-des-mamelouks/",
+  "host": "official_site"
+ },
+ {
+  "id": "fn-enghien",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "Bullet Point #19 — Why did Napoleon have the Duke of Enghien executed?",
+  "url": "https://www.napoleon.org/en/history-of-the-two-empires/articles/bullet-point-19-why-did-napoleon-have-the-duke-of-enghien-executed/",
+  "host": "official_site"
+ },
+ {
+  "id": "fn-enghien-mort",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "Autour de la mort du duc d’Enghien",
+  "url": "https://napoleon.org/histoire-des-2-empires/articles/autour-de-la-mort-du-duc-d-enghien/",
+  "host": "official_site"
+ },
+ {
+  "id": "fn-jena",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "Jena-Auerstedt, 14 October, 1806",
+  "url": "https://www.napoleon.org/en/magazine/itineraries/jena-auerstedt-14-october-1806/",
+  "host": "official_site"
+ },
+ {
+  "id": "fn-marie-louise",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "The marriage of Napoleon I and Marie-Louise of Austria (timeline)",
+  "url": "https://www.napoleon.org/en/history-of-the-two-empires/timelines/the-marriage-of-napoleon-i-and-marie-louise-of-austria/",
+  "host": "official_site"
+ },
+ {
+  "id": "fn-moreau",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "Moreau, Jean-Victor (1763–1813), général",
+  "url": "https://www.napoleon.org/histoire-des-2-empires/biographies/moreau-jean-victor-1763-1813-general",
+  "host": "official_site"
+ },
+ {
+  "id": "fn-paix",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "Napoléon et la paix",
+  "url": "https://www.napoleon.org/histoire-des-2-empires/articles/napoleon-et-la-paix/",
+  "host": "official_site"
+ },
+ {
+  "id": "fn-poland-ages",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "Poland through the ages",
+  "url": "https://www.napoleon.org/en/history-of-the-two-empires/articles/poland-through-the-ages/",
+  "host": "official_site"
+ },
+ {
+  "id": "fn-route-napoleon",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "The Route Napoléon",
+  "url": "https://www.napoleon.org/en/magazine/places/the-route-napoleon/",
+  "host": "official_site"
+ },
+ {
+  "id": "fn-rupture-1812",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "М. Керотре (M. Kerautret); Fondation Napoléon",
+  "title": "La rupture franco-russe de 1812. Chronique d’une guerre annoncée",
+  "url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-rupture-franco-russe-de-1812-chronique-dune-guerre-annoncee/",
+  "host": "official_site"
+ },
+ {
+  "id": "fn-third-coalition",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "La formation de la troisième coalition : un grand succès de la diplomatie anglaise",
+  "url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-formation-de-la-troisieme-coalition-un-grand-succes-de-la-diplomatie-anglaise/",
+  "host": "official_site"
+ },
+ {
+  "id": "fn-trafalgar-rose",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Дж. Холланд Роуз; Fondation Napoléon",
+  "title": "The true significance of Trafalgar",
+  "url": "https://www.napoleon.org/en/history-of-the-two-empires/articles/the-true-significance-of-trafalgar/",
+  "host": "official_site"
+ },
+ {
+  "id": "fn-vienna-treaty-1809",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Франция и Австрия; публикация Fondation Napoléon",
+  "title": "Traité de paix de Vienne (Schönbrunn), 14 octobre 1809",
+  "url": "https://www.napoleon.org/histoire-des-2-empires/articles/document-traite-de-paix-de-vienne-14-octobre-1809/",
+  "host": "official_site"
+ },
+ {
+  "id": "fn-wagram",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "The Battle of Wagram",
+  "url": "https://www.napoleon.org/en/reading_room/articles/files/474475.asp",
+  "host": "official_site"
+ },
+ {
+  "id": "fn-warclouds",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "Gathering warclouds",
+  "url": "https://www.napoleon.org/en/history-of-the-two-empires/articles/gathering-warclouds/",
+  "host": "official_site"
+ },
+ {
+  "id": "fn-waterloo-lentz",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Т. Ленц (T. Lentz); Fondation Napoléon",
+  "title": "Bullet Point #35 — How did Napoleon manage to lose the Battle of Waterloo?",
+  "url": "https://www.napoleon.org/en/history-of-the-two-empires/articles/bullet-point-35-how-did-napoleon-manage-to-lose-the-battle-of-waterloo/",
+  "host": "official_site"
+ },
+ {
   "id": "fondation-napoleon-timeline",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Fondation Napoléon (Париж)",
@@ -57,6 +330,102 @@
   "url": "https://www.napoleon.org/en/young-historians/napodoc/timeline-consulate1st-french-empire/",
   "host": "official_site",
   "note": "Прочитана 7 декабря 2026 г.; даты — по новому стилю."
+ },
+ {
+  "id": "hr-bucharest",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Портал «История.РФ»",
+  "title": "Бухарестский мир с Османской империей",
+  "url": "https://history.ru/read/articles/bukhariestskii-mir-s-osmanskoi-impieriiei-event",
+  "host": "official_site"
+ },
+ {
+  "id": "hr-hundred-days",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Портал «История.РФ»",
+  "title": "Сто дней Наполеона",
+  "url": "https://history.ru/read/articles/sto-dney-napoleona",
+  "host": "official_site"
+ },
+ {
+  "id": "hr-karamzin",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Портал «История.РФ»",
+  "title": "«Император уехал от него, не попрощавшись». Что мы не знали о Карамзине?",
+  "url": "https://history.ru/read/articles/chto-my-nie-znali-o-karamzinie",
+  "host": "official_site"
+ },
+ {
+  "id": "hr-ow1812",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Портал «История.РФ» (энциклопедия)",
+  "title": "Отечественная война 1812",
+  "url": "https://history.ru/encyclopedia/otechestvennaya-voyna-1812",
+  "host": "official_site"
+ },
+ {
+  "id": "hr-poland-in-russia",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Портал «История.РФ»",
+  "title": "Краткий курс истории. Польша в составе Российской империи",
+  "url": "https://history.ru/read/articles/kratkii-kurs-istorii-polsha-v-sostavie-rossiiskoi-impierii",
+  "host": "official_site"
+ },
+ {
+  "id": "hr-slobodzeya",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Портал «История.РФ»",
+  "title": "Слободзейская операция",
+  "url": "https://history.ru/read/articles/slobodzieiskaia-opieratsiia-event",
+  "host": "official_site"
+ },
+ {
+  "id": "hr-speransky-bio",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Российское военно-историческое общество, портал «История.РФ»",
+  "title": "Сперанский Михаил Михайлович (биография)",
+  "url": "https://histrf.ru/read/biographies/mihail-mihaylovich-speranskiy",
+  "host": "official_site"
+ },
+ {
+  "id": "hr-speransky-enc",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Портал «История.РФ» (энциклопедия)",
+  "title": "Сперанский, Михаил Михайлович",
+  "url": "https://history.ru/encyclopedia/speranskiy-mihail-mihaylovich-2",
+  "host": "official_site"
+ },
+ {
+  "id": "hr-speransky-made",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Портал «История.РФ»",
+  "title": "Сам себя сделал. Михаил Сперанский как государственный деятель и преобразователь",
+  "url": "https://history.ru/read/articles/sam-siebia-sdielal-mikhail-spieranskii-kak-ghosudarstviennyi-dieiatiel-i-prieobrazovatiel",
+  "host": "official_site"
+ },
+ {
+  "id": "hr-trafalgar",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "А. В. Чудинов; Российское историческое общество, портал «История.РФ»",
+  "title": "Трафальгар (энциклопедия)",
+  "url": "https://history.ru/encyclopedia/trafalgar",
+  "host": "official_site"
+ },
+ {
+  "id": "hr-vienna-congress",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "П. П. Черкасов; портал «История.РФ» (энциклопедия)",
+  "title": "Венский конгресс 1814–1815",
+  "url": "https://history.ru/encyclopedia/venskiy-kongress-1814-1815",
+  "host": "official_site"
+ },
+ {
+  "id": "hr-waterloo",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Портал «История.РФ»",
+  "title": "Краткий курс истории. Ватерлоо и конец славы Наполеона",
+  "url": "https://history.ru/read/articles/kratkii-kurs-istorii-vatierloo-koniets-slavy-napolieona",
+  "host": "official_site"
  },
  {
   "id": "md-1841-finland",
@@ -87,5 +456,71 @@
   "url": "https://archive.org/details/zapiski1814i1815godov29",
   "host": "facsimile",
   "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы, орфография осовременена."
+ },
+ {
+  "id": "mjp-poland-1815",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Александр I; Digithèque MJP (Université de Perpignan, J.-P. Maury)",
+  "title": "Charte constitutionnelle du Royaume de Pologne, 15/27 novembre 1815 (texte)",
+  "url": "https://mjp.univ-perp.fr/constit/pl1815.htm",
+  "host": "academic_edition"
+ },
+ {
+  "id": "prlib-eylau",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Президентская библиотека им. Б. Н. Ельцина",
+  "title": "Состоялось решающее сражение в битве при Прейсиш-Эйлау",
+  "url": "https://www.prlib.ru/history/619015",
+  "host": "library"
+ },
+ {
+  "id": "prlib-lyceum",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Президентская библиотека им. Б. Н. Ельцина",
+  "title": "Открыт Императорский Царскосельский лицей",
+  "url": "https://www.prlib.ru/history/619677",
+  "host": "library"
+ },
+ {
+  "id": "rio-lyceum",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Российское историческое общество",
+  "title": "19 октября 1811 года состоялось открытие Императорского Царскосельского лицея",
+  "url": "https://historyrussia.org/sobytiya/19-oktyabrya-otmechaetsya-den-tsarskoselskogo-litseya.html",
+  "host": "official_site"
+ },
+ {
+  "id": "rmg-trafalgar",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Royal Museums Greenwich (Национальный морской музей, Лондон)",
+  "title": "Battle of Trafalgar timeline",
+  "url": "https://www.rmg.co.uk/stories/maritime-history/battle-trafalgar-timeline",
+  "host": "museum"
+ },
+ {
+  "id": "rvb-pushkin-derzhavin",
+  "sourceType": "memoir",
+  "authorOrInstitution": "А. С. Пушкин; Русская виртуальная библиотека",
+  "title": "Державин (автобиографическая заметка). Собрание сочинений в 10 т. Т. 7. М.: ГИХЛ, 1959–1962",
+  "url": "https://rvb.ru/pushkin/01text/08history/03memoires/1145.htm",
+  "host": "academic_edition"
+ },
+ {
+  "id": "rvio-campaigns-1813",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Российское военно-историческое общество, портал «История.РФ»",
+  "title": "Глава 6. Заграничные походы русской армии 1813–1814 годов (PDF)",
+  "url": "https://histrf.ru/uploads/media/default/0001/21/8165996c2d0956fc7ffe91d5553ddfa684088a18.pdf",
+  "host": "official_site",
+  "note": "книга, частью которой является глава, на листах PDF не названа; страницы — по колонтитулам"
+ },
+ {
+  "id": "webster-congress-1919",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Ч. К. Вебстер (C. K. Webster)",
+  "title": "The Congress of Vienna, 1814–1815. London: Oxford University Press, for the Historical Section of the Foreign Office, 1919 (предисловие — декабрь 1918)",
+  "year": 1919,
+  "url": "https://archive.org/details/congressofvienna00webs",
+  "host": "facsimile"
  }
 ]

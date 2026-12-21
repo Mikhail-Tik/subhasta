@@ -3,9 +3,9 @@
   "order": 14,
   "title": "Лейпциг",
   "subtitle": "Эпилог. «Битва народов»",
-  "dateDisplay": "17 августа — 7 октября (29 августа — 19 октября) 1813 г.",
-  "timelineStart": 0.84,
-  "timelineEnd": 0.886154,
+  "dateDisplay": "15 августа — 7 октября (27 августа — 19 октября) 1813 г.",
+  "timelineStart": 0.807427,
+  "timelineEnd": 0.845423,
   "mood": "autumn-sleet",
   "sensorySummary": {
     "weather": "",
@@ -18,18 +18,63 @@
   },
   "camera": {
     "target": {
-      "lat": 50.75,
-      "lng": 13.9
+      "lat": 51.05,
+      "lng": 13.74
     },
-    "distance": 420,
+    "distance": 460,
     "pitch": 62,
-    "bearing": 200,
+    "bearing": 120,
     "transitionMs": 3500
   },
   "vectors": [],
   "narrativeBeats": [
     {
       "timeOffset": 0.0,
+      "caption": "14–15 (26–27) августа 1813 года, Дрезден. Союзники не могут взять город. Ядро, пущенное в свиту Александра I, раздробляет ноги генералу Моро: рана смертельна.",
+      "what": "Дрезден",
+      "where": {
+        "name": "Дрезден",
+        "coord": {
+          "lat": 51.05,
+          "lng": 13.738
+        }
+      },
+      "date": {
+        "start": "1813-08-27",
+        "precision": "day",
+        "time": "10:00"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 51.05,
+          "lng": 13.74
+        },
+        "distance": 460,
+        "pitch": 62,
+        "bearing": 120,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "fn-1813-timeline",
+          "citationDetail": "«The allies had attempted to storm Dresden on 26 but it had failed»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "rvio-campaigns-1813",
+          "citationDetail": "с. 791: «В центре этой группы оказался император Александр I, а рядом с ним — генерал Моро»; «одно из первых ядер … раздробило Моро обе ноги»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fn-moreau",
+          "citationDetail": "Моро «meurt à Lahn, (en Bohème) le 2 septembre 1813»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.3182,
       "caption": "17 (29) августа 1813 года у Кульма гвардия графа Остермана-Толстого с восьмого часа утра держит позицию против корпуса Вандама.",
       "what": "Сражение при Кульме",
       "where": {
@@ -65,7 +110,7 @@
       ]
     },
     {
-      "timeOffset": 0.4667,
+      "timeOffset": 0.6364,
       "caption": "Октябрь 1813 года, Лейпциг — «Битва народов». Союзники атакуют 4 (16) октября; 7 (19) октября город взят.",
       "what": "Битва народов",
       "where": {
@@ -183,11 +228,17 @@
           "certainty": "V"
         }
       }
+    ],
+    "causeEffect": [
+      {
+        "cause": "Дрезден (1813)",
+        "effect": "Разбитые под Дрезденом союзники отходят к Рудным горам — и под Кульмом происходит перелом кампании."
+      }
     ]
   },
   "quizzes": [],
   "date": {
-    "start": "1813-08-29",
+    "start": "1813-08-27",
     "precision": "day",
     "end": "1813-10-19"
   },

@@ -1,0 +1,2608 @@
+{
+ "asof": "2026-12-21",
+ "what": "Эпоха 1789–1815 как одно целое: новые сцены пролога, глав 1812 года и эпилога (каждая с изданием и местом в нём), линии эпохи и переходы «привело к» между событиями — каждый с выдержкой, на которой он стоит. Читает tools/gen_frame_1812.py вместе с v54.",
+ "method": "Тексты прочитаны 21 декабря 2026 г. на страницах учреждений (БРЭ, портал «История.РФ», Российское историческое общество, Президентская библиотека, Fondation Napoléon, ФЭБ, РВБ, Royal Museums Greenwich, Digithèque MJP) инструментом чтения веб-страниц; выдержки в полях cite — дословно, как их вернула страница. Отметка S: по надёжному изданию; V — только у текста самого документа (договор 1809 г., хартия 1815 г.).",
+ "editions": {
+  "bre-italian-1799": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Большая российская энциклопедия",
+   "title": "Итальянский поход 1799",
+   "url": "https://old.bigenc.ru/military_science/text/2027558",
+   "host": "academic_edition"
+  },
+  "bre-swiss-1799": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Большая российская энциклопедия",
+   "title": "Швейцарский поход 1799",
+   "url": "https://old.bigenc.ru/military_science/text/4692452",
+   "host": "academic_edition"
+  },
+  "bre-corfu-1799": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Большая российская энциклопедия",
+   "title": "Корфу штурм 1799",
+   "url": "https://old.bigenc.ru/military_science/text/2100526",
+   "host": "academic_edition"
+  },
+  "bre-paul-i": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Большая российская энциклопедия",
+   "title": "Павел I",
+   "url": "https://old.bigenc.ru/domestic_history/text/2311432",
+   "host": "academic_edition"
+  },
+  "fn-enghien": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "Bullet Point #19 — Why did Napoleon have the Duke of Enghien executed?",
+   "url": "https://www.napoleon.org/en/history-of-the-two-empires/articles/bullet-point-19-why-did-napoleon-have-the-duke-of-enghien-executed/",
+   "host": "official_site"
+  },
+  "fn-enghien-mort": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "Autour de la mort du duc d’Enghien",
+   "url": "https://napoleon.org/histoire-des-2-empires/articles/autour-de-la-mort-du-duc-d-enghien/",
+   "host": "official_site"
+  },
+  "fn-third-coalition": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "La formation de la troisième coalition : un grand succès de la diplomatie anglaise",
+   "url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-formation-de-la-troisieme-coalition-un-grand-succes-de-la-diplomatie-anglaise/",
+   "host": "official_site"
+  },
+  "fn-austerlitz-timeline": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "Austerlitz, 2 December, 1805: a timeline",
+   "url": "https://www.napoleon.org/en/history-of-the-two-empires/timelines/austerlitz-2-december-1805-a-timeline/",
+   "host": "official_site"
+  },
+  "hr-trafalgar": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "А. В. Чудинов; Российское историческое общество, портал «История.РФ»",
+   "title": "Трафальгар (энциклопедия)",
+   "url": "https://history.ru/encyclopedia/trafalgar",
+   "host": "official_site"
+  },
+  "rmg-trafalgar": {
+   "source_type": "museum_catalog",
+   "author_or_institution": "Royal Museums Greenwich (Национальный морской музей, Лондон)",
+   "title": "Battle of Trafalgar timeline",
+   "url": "https://www.rmg.co.uk/stories/maritime-history/battle-trafalgar-timeline",
+   "host": "museum"
+  },
+  "fn-trafalgar-rose": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Дж. Холланд Роуз; Fondation Napoléon",
+   "title": "The true significance of Trafalgar",
+   "url": "https://www.napoleon.org/en/history-of-the-two-empires/articles/the-true-significance-of-trafalgar/",
+   "host": "official_site"
+  },
+  "bre-war-1806-1807": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Большая российская энциклопедия",
+   "title": "Русско-прусско-французская война 1806–1807",
+   "url": "https://bigenc.ru/c/russko-prussko-frantsuzskaia-voina-1806-1807-13b6aa",
+   "host": "academic_edition"
+  },
+  "fn-jena": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "Jena-Auerstedt, 14 October, 1806",
+   "url": "https://www.napoleon.org/en/magazine/itineraries/jena-auerstedt-14-october-1806/",
+   "host": "official_site"
+  },
+  "bre-continental-blockade": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Большая российская энциклопедия",
+   "title": "Континентальная блокада",
+   "url": "https://bigenc.ru/c/kontinental-naia-blokada-55a8d0",
+   "host": "academic_edition"
+  },
+  "fn-continental-system": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "A close-up on: the «Continental system or Blockade»",
+   "url": "https://www.napoleon.org/en/history-of-the-two-empires/close-up/a-close-up-on-the-continental-system-or-blockade/",
+   "host": "official_site"
+  },
+  "bre-russo-turkish-wars": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Большая российская энциклопедия",
+   "title": "Русско-турецкие войны",
+   "url": "https://old.bigenc.ru/military_science/text/3522580",
+   "host": "academic_edition"
+  },
+  "bre-eylau": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Большая российская энциклопедия",
+   "title": "Прёйсиш-Эйлауское сражение 1807",
+   "url": "https://old.bigenc.ru/military_science/text/3175667",
+   "host": "academic_edition"
+  },
+  "prlib-eylau": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Президентская библиотека им. Б. Н. Ельцина",
+   "title": "Состоялось решающее сражение в битве при Прейсиш-Эйлау",
+   "url": "https://www.prlib.ru/history/619015",
+   "host": "library"
+  },
+  "fn-dos-de-mayo": {
+   "source_type": "museum_catalog",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "Dos de Mayo 1808 (La charge des Mamelouks)",
+   "url": "https://www.napoleon.org/histoire-des-2-empires/iconographie/dos-de-mayo-1808-la-charge-des-mamelouks/",
+   "host": "official_site"
+  },
+  "fn-bayonne-baylen": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "La guerre d’Espagne. De Bayonne à Baylen",
+   "url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-guerre-despagne-de-bayonne-a-baylen/",
+   "host": "official_site"
+  },
+  "fn-bleeding-ulcer": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "Bleeding ulcer: the commencement and long-term consequences of guerilla warfare in Iberia",
+   "url": "https://www.napoleon.org/en/history-of-the-two-empires/articles/bleeding-ulcer-the-commencement-and-long-term-consequences-of-guerilla-warfare-in-iberia/",
+   "host": "official_site"
+  },
+  "fn-wagram": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "The Battle of Wagram",
+   "url": "https://www.napoleon.org/en/reading_room/articles/files/474475.asp",
+   "host": "official_site"
+  },
+  "fn-vienna-treaty-1809": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Франция и Австрия; публикация Fondation Napoléon",
+   "title": "Traité de paix de Vienne (Schönbrunn), 14 octobre 1809",
+   "url": "https://www.napoleon.org/histoire-des-2-empires/articles/document-traite-de-paix-de-vienne-14-octobre-1809/",
+   "host": "official_site"
+  },
+  "fn-poland-ages": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "Poland through the ages",
+   "url": "https://www.napoleon.org/en/history-of-the-two-empires/articles/poland-through-the-ages/",
+   "host": "official_site"
+  },
+  "fn-rupture-1812": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "М. Керотре (M. Kerautret); Fondation Napoléon",
+   "title": "La rupture franco-russe de 1812. Chronique d’une guerre annoncée",
+   "url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-rupture-franco-russe-de-1812-chronique-dune-guerre-annoncee/",
+   "host": "official_site"
+  },
+  "fn-marie-louise": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "The marriage of Napoleon I and Marie-Louise of Austria (timeline)",
+   "url": "https://www.napoleon.org/en/history-of-the-two-empires/timelines/the-marriage-of-napoleon-i-and-marie-louise-of-austria/",
+   "host": "official_site"
+  },
+  "fn-warclouds": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "Gathering warclouds",
+   "url": "https://www.napoleon.org/en/history-of-the-two-empires/articles/gathering-warclouds/",
+   "host": "official_site"
+  },
+  "bre-state-council": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Большая российская энциклопедия",
+   "title": "Государственный совет в России (1810–1917)",
+   "url": "https://bigenc.ru/c/gosudarstvennyi-sovet-1810-1917-29572c",
+   "host": "academic_edition"
+  },
+  "hr-speransky-bio": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Российское военно-историческое общество, портал «История.РФ»",
+   "title": "Сперанский Михаил Михайлович (биография)",
+   "url": "https://histrf.ru/read/biographies/mihail-mihaylovich-speranskiy",
+   "host": "official_site"
+  },
+  "hr-speransky-enc": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Портал «История.РФ» (энциклопедия)",
+   "title": "Сперанский, Михаил Михайлович",
+   "url": "https://history.ru/encyclopedia/speranskiy-mihail-mihaylovich-2",
+   "host": "official_site"
+  },
+  "hr-speransky-made": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Портал «История.РФ»",
+   "title": "Сам себя сделал. Михаил Сперанский как государственный деятель и преобразователь",
+   "url": "https://history.ru/read/articles/sam-siebia-sdielal-mikhail-spieranskii-kak-ghosudarstviennyi-dieiatiel-i-prieobrazovatiel",
+   "host": "official_site"
+  },
+  "bre-ow1812-epoch": {
+   "same_as": "bolshaya-rossiiskaya-entsikl-d5fd75"
+  },
+  "bre-kutuzov-epoch": {
+   "same_as": "bolshaya-rossiiskaya-entsikl-731fd9"
+  },
+  "hr-slobodzeya": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Портал «История.РФ»",
+   "title": "Слободзейская операция",
+   "url": "https://history.ru/read/articles/slobodzieiskaia-opieratsiia-event",
+   "host": "official_site"
+  },
+  "hr-bucharest": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Портал «История.РФ»",
+   "title": "Бухарестский мир с Османской империей",
+   "url": "https://history.ru/read/articles/bukhariestskii-mir-s-osmanskoi-impieriiei-event",
+   "host": "official_site"
+  },
+  "rio-lyceum": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Российское историческое общество",
+   "title": "19 октября 1811 года состоялось открытие Императорского Царскосельского лицея",
+   "url": "https://historyrussia.org/sobytiya/19-oktyabrya-otmechaetsya-den-tsarskoselskogo-litseya.html",
+   "host": "official_site"
+  },
+  "prlib-lyceum": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Президентская библиотека им. Б. Н. Ельцина",
+   "title": "Открыт Императорский Царскосельский лицей",
+   "url": "https://www.prlib.ru/history/619677",
+   "host": "library"
+  },
+  "bre-gorchakov": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Большая российская энциклопедия",
+   "title": "Горчаков Александр Михайлович",
+   "url": "https://bigenc.ru/c/gorchakov-aleksandr-mikhailovich-996022",
+   "host": "academic_edition"
+  },
+  "hr-karamzin": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Портал «История.РФ»",
+   "title": "«Император уехал от него, не попрощавшись». Что мы не знали о Карамзине?",
+   "url": "https://history.ru/read/articles/chto-my-nie-znali-o-karamzinie",
+   "host": "official_site"
+  },
+  "hr-ow1812": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Портал «История.РФ» (энциклопедия)",
+   "title": "Отечественная война 1812",
+   "url": "https://history.ru/encyclopedia/otechestvennaya-voyna-1812",
+   "host": "official_site"
+  },
+  "fn-retreat-timeline": {
+   "same_as": "fondation-napol-on-napoleon-1460af"
+  },
+  "bre-tauroggen": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Большая российская энциклопедия",
+   "title": "Таурогенская конвенция 1812",
+   "url": "https://bigenc.ru/c/taurogenskaia-konventsiia-1812-9032ba",
+   "host": "academic_edition"
+  },
+  "rvio-campaigns-1813": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Российское военно-историческое общество, портал «История.РФ»",
+   "title": "Глава 6. Заграничные походы русской армии 1813–1814 годов (PDF)",
+   "url": "https://histrf.ru/uploads/media/default/0001/21/8165996c2d0956fc7ffe91d5553ddfa684088a18.pdf",
+   "host": "official_site",
+   "note": "книга, частью которой является глава, на листах PDF не названа; страницы — по колонтитулам"
+  },
+  "fn-moreau": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "Moreau, Jean-Victor (1763–1813), général",
+   "url": "https://www.napoleon.org/histoire-des-2-empires/biographies/moreau-jean-victor-1763-1813-general",
+   "host": "official_site"
+  },
+  "fn-1813-timeline": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "1813 and the lead up to the Battle of Leipzig (timeline)",
+   "url": "https://www.napoleon.org/en/history-of-the-two-empires/timelines/1813-and-the-lead-up-to-the-battle-of-leipzig/",
+   "host": "official_site"
+  },
+  "fn-1814-paris-treaty": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "Mars-avril-mai 1814 : de la capitulation au traité de Paris",
+   "url": "https://www.napoleon.org/histoire-des-2-empires/chronologies/mars-avril-mai-1814-de-la-capitulation-au-traite-de-paris/",
+   "host": "official_site"
+  },
+  "hr-vienna-congress": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "П. П. Черкасов; портал «История.РФ» (энциклопедия)",
+   "title": "Венский конгресс 1814–1815",
+   "url": "https://history.ru/encyclopedia/venskiy-kongress-1814-1815",
+   "host": "official_site"
+  },
+  "fn-route-napoleon": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "The Route Napoléon",
+   "url": "https://www.napoleon.org/en/magazine/places/the-route-napoleon/",
+   "host": "official_site"
+  },
+  "hr-hundred-days": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Портал «История.РФ»",
+   "title": "Сто дней Наполеона",
+   "url": "https://history.ru/read/articles/sto-dney-napoleona",
+   "host": "official_site"
+  },
+  "fn-waterloo-lentz": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Т. Ленц (T. Lentz); Fondation Napoléon",
+   "title": "Bullet Point #35 — How did Napoleon manage to lose the Battle of Waterloo?",
+   "url": "https://www.napoleon.org/en/history-of-the-two-empires/articles/bullet-point-35-how-did-napoleon-manage-to-lose-the-battle-of-waterloo/",
+   "host": "official_site"
+  },
+  "hr-waterloo": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Портал «История.РФ»",
+   "title": "Краткий курс истории. Ватерлоо и конец славы Наполеона",
+   "url": "https://history.ru/read/articles/kratkii-kurs-istorii-vatierloo-koniets-slavy-napolieona",
+   "host": "official_site"
+  },
+  "fn-paix": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "Napoléon et la paix",
+   "url": "https://www.napoleon.org/histoire-des-2-empires/articles/napoleon-et-la-paix/",
+   "host": "official_site"
+  },
+  "mjp-poland-1815": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Александр I; Digithèque MJP (Université de Perpignan, J.-P. Maury)",
+   "title": "Charte constitutionnelle du Royaume de Pologne, 15/27 novembre 1815 (texte)",
+   "url": "https://mjp.univ-perp.fr/constit/pl1815.htm",
+   "host": "academic_edition"
+  },
+  "hr-poland-in-russia": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Портал «История.РФ»",
+   "title": "Краткий курс истории. Польша в составе Российской империи",
+   "url": "https://history.ru/read/articles/kratkii-kurs-istorii-polsha-v-sostavie-rossiiskoi-impierii",
+   "host": "official_site"
+  },
+  "feb-pushkin-pss-t1-notes": {
+   "source_type": "literary_work",
+   "author_or_institution": "Б. В. Томашевский (примечания); ФЭБ, ИМЛИ РАН",
+   "title": "А. С. Пушкин. Полное собрание сочинений в 10 т. Т. 1. Л.: Наука, 1977. Примечания к «Воспоминаниям в Царском Селе»",
+   "url": "https://feb-web.ru/feb/pushkin/texts/push10/v01/d01-429.htm?cmd=p",
+   "host": "academic_edition",
+   "year": 1977
+  },
+  "rvb-pushkin-derzhavin": {
+   "source_type": "memoir",
+   "author_or_institution": "А. С. Пушкин; Русская виртуальная библиотека",
+   "title": "Державин (автобиографическая заметка). Собрание сочинений в 10 т. Т. 7. М.: ГИХЛ, 1959–1962",
+   "url": "https://rvb.ru/pushkin/01text/08history/03memoires/1145.htm",
+   "host": "academic_edition"
+  },
+  "webster-congress-1919": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Ч. К. Вебстер (C. K. Webster)",
+   "title": "The Congress of Vienna, 1814–1815. London: Oxford University Press, for the Historical Section of the Foreign Office, 1919 (предисловие — декабрь 1918)",
+   "url": "https://archive.org/details/congressofvienna00webs",
+   "host": "facsimile",
+   "year": 1919
+  }
+ },
+ "beats": [
+  {
+   "chapter": "roots",
+   "beat": {
+    "id": "frame-corfu-1799",
+    "caption": "18 февраля (1 марта) 1799 года, Корфу. В 7 утра эскадра Ф. Ф. Ушакова открывает огонь по острову Видо. Крепость берут с моря — вопреки тактике того времени.",
+    "what": "Штурм Корфу",
+    "where": {
+     "name": "Корфу",
+     "coord": {
+      "lat": 39.624,
+      "lng": 19.921
+     },
+     "modernName": "Керкира"
+    },
+    "date": "1799-03-01",
+    "time": "07:00",
+    "camera": {
+     "target": {
+      "lat": 39.62,
+      "lng": 19.92
+     },
+     "distance": 520,
+     "pitch": 60,
+     "bearing": 120,
+     "transitionMs": 3500
+    },
+    "durationSec": 13,
+    "sources": [
+     {
+      "edition": "bre-corfu-1799",
+      "cite": "«18 февр. (1 марта) в 7 ч союзники открыли арт. огонь по укреплениям о. Видо»; план штурма Ушаков разработал «вопреки общепринятой в то время тактике»",
+      "flag": "S"
+     },
+     {
+      "edition": "bre-corfu-1799",
+      "cite": "капитуляция «была подписана 20 февр. (3 марта)»; трофеи — «16 кораблей и судов, ок. 630 орудий»",
+      "flag": "S"
+     }
+    ],
+    "people": [],
+    "kind": "battle"
+   }
+  },
+  {
+   "chapter": "roots",
+   "beat": {
+    "id": "frame-italy-1799",
+    "caption": "Лето 1799 года, Италия. Войска А. В. Суворова проходят 85 км за двое суток и 6–8 (17–19) июня бьют французов на Треббии; 4 (15) августа — победа при Нови.",
+    "what": "Итальянский поход Суворова",
+    "where": {
+     "name": "р. Треббия у Пьяченцы",
+     "coord": {
+      "lat": 45.04,
+      "lng": 9.61
+     }
+    },
+    "date": "1799-06-19",
+    "time": "16:00",
+    "camera": {
+     "target": {
+      "lat": 45.0,
+      "lng": 9.3
+     },
+     "distance": 760,
+     "pitch": 58,
+     "bearing": 80,
+     "transitionMs": 3500
+    },
+    "durationSec": 14,
+    "sources": [
+     {
+      "edition": "bre-italian-1799",
+      "cite": "«преодолев за двое суток 85 км»; «6–8 (17–19) июня в сражении на р. Треббия нанесли поражение противнику»; «4(15) авг. в сражении при Нови одержал победу»",
+      "flag": "S"
+     }
+    ],
+    "people": [],
+    "kind": "battle"
+   }
+  },
+  {
+   "chapter": "roots",
+   "beat": {
+    "id": "frame-swiss-1799",
+    "caption": "13 (24) сентября 1799 года. Армия Суворова, 21,5 тысячи человек, берёт перевал Сен-Готард и с боем проходит Чёртов мост. Через Альпы она уходит в Австрию, избежав разгрома.",
+    "what": "Швейцарский поход",
+    "where": {
+     "name": "Чёртов мост, ущелье Шёлленен",
+     "coord": {
+      "lat": 46.646,
+      "lng": 8.591
+     }
+    },
+    "date": "1799-09-24",
+    "time": "12:00",
+    "camera": {
+     "target": {
+      "lat": 46.62,
+      "lng": 8.6
+     },
+     "distance": 420,
+     "pitch": 64,
+     "bearing": 15,
+     "transitionMs": 3500
+    },
+    "durationSec": 19,
+    "sources": [
+     {
+      "edition": "bre-swiss-1799",
+      "cite": "«13(24) сент. они овладели перевалом, затем с боем прошли через Чёртов мост»; «войска Суворова (21,5 тыс. чел., в т. ч. 4,5 тыс. австрийцев)»; «рос. армия ушла в Австрию, избежав разгрома»",
+      "flag": "S"
+     }
+    ],
+    "people": [],
+    "kind": "movement"
+   }
+  },
+  {
+   "chapter": "roots",
+   "beat": {
+    "id": "frame-paul-1801",
+    "caption": "В ночь с 11 (23) на 12 (24) марта 1801 года в Михайловском замке заговорщики убивают Павла I. На престол вступает его сын Александр I. Объявлено: отец умер от удара.",
+    "what": "Смерть Павла I",
+    "where": {
+     "name": "Михайловский замок, Санкт-Петербург",
+     "coord": {
+      "lat": 59.94,
+      "lng": 30.338
+     }
+    },
+    "date": "1801-03-24",
+    "time": "01:00",
+    "camera": {
+     "target": {
+      "lat": 59.94,
+      "lng": 30.34
+     },
+     "distance": 360,
+     "pitch": 62,
+     "bearing": 300,
+     "transitionMs": 3500
+    },
+    "durationSec": 19,
+    "sources": [
+     {
+      "edition": "bre-paul-i",
+      "cite": "«В ночь с 11(23) на 12(24) марта 1801 группа заговорщиков»; «имп. Александр I заявил, что П. I умер от апоплексич. удара»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "alexander-i"
+    ],
+    "kind": "decision"
+   }
+  },
+  {
+   "chapter": "roots",
+   "beat": {
+    "id": "frame-enghien-1804",
+    "caption": "21 марта 1804 года, три часа ночи, ров Венсенского замка. Расстрелян герцог Энгиенский, похищенный в Бадене. Петербургский двор надевает траур.",
+    "what": "Расстрел герцога Энгиенского",
+    "where": {
+     "name": "Венсенский замок",
+     "coord": {
+      "lat": 48.843,
+      "lng": 2.435
+     }
+    },
+    "date": "1804-03-21",
+    "time": "03:00",
+    "camera": {
+     "target": {
+      "lat": 48.84,
+      "lng": 2.43
+     },
+     "distance": 380,
+     "pitch": 62,
+     "bearing": 60,
+     "transitionMs": 3500
+    },
+    "durationSec": 13,
+    "sources": [
+     {
+      "edition": "fn-enghien",
+      "cite": "«he had been kidnapped by French soldiers in Baden»; «executed by firing squad in the moat of the Château de Vincennes»",
+      "flag": "S"
+     },
+     {
+      "edition": "fn-enghien-mort",
+      "cite": "«jugé et fusillé à 3 heures du matin»",
+      "flag": "S"
+     },
+     {
+      "edition": "fn-third-coalition",
+      "cite": "в Петербурге «la cour avait pris le deuil et avait mis le représentant de Napoléon en quarantaine»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "napoleon"
+    ],
+    "kind": "decision"
+   }
+  },
+  {
+   "chapter": "austerlitz",
+   "beat": {
+    "id": "frame-ulm-1805",
+    "caption": "19 октября 1805 года. Окружённая в Ульме австрийская армия генерала Мака капитулирует; назавтра 25 тысяч сдавшихся с 60 пушками проходят мимо Наполеона.",
+    "what": "Капитуляция под Ульмом",
+    "where": {
+     "name": "Ульм",
+     "coord": {
+      "lat": 48.398,
+      "lng": 9.993
+     }
+    },
+    "date": "1805-10-19",
+    "time": "12:00",
+    "camera": {
+     "target": {
+      "lat": 48.4,
+      "lng": 10.0
+     },
+     "distance": 560,
+     "pitch": 60,
+     "bearing": 90,
+     "transitionMs": 3500
+    },
+    "durationSec": 18,
+    "sources": [
+     {
+      "edition": "fn-austerlitz-timeline",
+      "cite": "13 октября: «Mack … found themselves totally surrounded in Ulm»; 19 октября: «Mack capitulated»; «surrendering Austrian troops (25 000 men with 60 cannon) filed before Napoleon»",
+      "flag": "S"
+     },
+     {
+      "edition": "fn-third-coalition",
+      "cite": "союзный договор Англии и России «fut signé le 11 avril 1805»; Австрия присоединилась 9 августа",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "napoleon"
+    ],
+    "kind": "battle"
+   }
+  },
+  {
+   "chapter": "austerlitz",
+   "beat": {
+    "id": "frame-trafalgar-1805",
+    "caption": "21 октября 1805 года, мыс Трафальгар. 27 британских кораблей против 33 французских и испанских. Нельсон убит, но 18 кораблей противника захвачены или уничтожены.",
+    "what": "Трафальгар",
+    "where": {
+     "name": "мыс Трафальгар",
+     "coord": {
+      "lat": 36.183,
+      "lng": -6.035
+     }
+    },
+    "date": "1805-10-21",
+    "time": "13:15",
+    "camera": {
+     "target": {
+      "lat": 36.2,
+      "lng": -6.3
+     },
+     "distance": 820,
+     "pitch": 56,
+     "bearing": 260,
+     "transitionMs": 3500
+    },
+    "durationSec": 20,
+    "sources": [
+     {
+      "edition": "hr-trafalgar",
+      "cite": "у франко-испанского флота «33 линейных корабля»; «Англичане захватили и уничтожили 18 кораблей противника»",
+      "flag": "S"
+     },
+     {
+      "edition": "rmg-trafalgar",
+      "cite": "британских линейных кораблей 27; Нельсон «was shot onboard Victory at 1.15pm and died at 4.30pm»",
+      "flag": "S"
+     }
+    ],
+    "people": [],
+    "kind": "battle"
+   }
+  },
+  {
+   "chapter": "tilsit",
+   "beat": {
+    "id": "frame-jena-1806",
+    "caption": "14 октября 1806 года, Тюрингия. В густом тумане Наполеон бьёт пруссаков при Йене, маршал Даву — при Ауэрштедте. Через тринадцать дней французы в Берлине.",
+    "what": "Йена и Ауэрштедт",
+    "where": {
+     "name": "Йена",
+     "coord": {
+      "lat": 50.927,
+      "lng": 11.589
+     }
+    },
+    "date": "1806-10-14",
+    "time": "06:00",
+    "camera": {
+     "target": {
+      "lat": 51.0,
+      "lng": 11.6
+     },
+     "distance": 620,
+     "pitch": 60,
+     "bearing": 80,
+     "transitionMs": 3500
+    },
+    "durationSec": 14,
+    "sources": [
+     {
+      "edition": "bre-war-1806-1807",
+      "cite": "«14 октября в Йена-Ауэрштедтском сражении французская армия разгромила прусско-саксонские войска»; «27 октября французы заняли Берлин»",
+      "flag": "S"
+     },
+     {
+      "edition": "fn-jena",
+      "cite": "«in thick fog that the first French assault at Jena began, at 6 am»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "napoleon",
+     "davout"
+    ],
+    "kind": "battle"
+   }
+  },
+  {
+   "chapter": "tilsit",
+   "beat": {
+    "id": "frame-berlin-decree-1806",
+    "caption": "21 ноября 1806 года, Берлин. Наполеон объявляет блокаду Британских островов: торговля с Англией запрещена по всей его империи. Это континентальная блокада.",
+    "what": "Берлинский декрет",
+    "where": {
+     "name": "Берлин",
+     "coord": {
+      "lat": 52.517,
+      "lng": 13.402
+     }
+    },
+    "date": "1806-11-21",
+    "time": "12:00",
+    "camera": {
+     "target": {
+      "lat": 52.5,
+      "lng": 13.4
+     },
+     "distance": 900,
+     "pitch": 56,
+     "bearing": 290,
+     "transitionMs": 3500
+    },
+    "durationSec": 16,
+    "sources": [
+     {
+      "edition": "bre-continental-blockade",
+      "cite": "«Установлена Берлинским декретом о «блокаде Британских островов», который Наполеон издал 21 ноября 1806 г.»; «всякая торговля и любые сношения с Великобританией запрещались по всей империи Наполеона»",
+      "flag": "S"
+     },
+     {
+      "edition": "fn-continental-system",
+      "cite": "«Napoleon hoped to asphyxiate the British economy»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "napoleon"
+    ],
+    "kind": "decision"
+   }
+  },
+  {
+   "chapter": "tilsit",
+   "beat": {
+    "id": "frame-turkey-1806",
+    "caption": "18 (30) декабря 1806 года Османская империя, при поддержке Наполеона, объявляет войну России. Война на Дунае затянется до 1812 года.",
+    "what": "Война с Турцией",
+    "where": {
+     "name": "Константинополь",
+     "coord": {
+      "lat": 41.008,
+      "lng": 28.978
+     },
+     "modernName": "Стамбул"
+    },
+    "date": "1806-12-30",
+    "time": "12:00",
+    "camera": {
+     "target": {
+      "lat": 43.5,
+      "lng": 27.5
+     },
+     "distance": 1100,
+     "pitch": 54,
+     "bearing": 20,
+     "transitionMs": 3500
+    },
+    "durationSec": 14,
+    "sources": [
+     {
+      "edition": "bre-russo-turkish-wars",
+      "cite": "война «была начата Османской империей при поддержке франц. имп. Наполеона I»; «18(30) дек. последовало объявление войны Османской империей»",
+      "flag": "S"
+     }
+    ],
+    "people": [],
+    "kind": "diplomacy"
+   }
+  },
+  {
+   "chapter": "tilsit",
+   "beat": {
+    "id": "frame-eylau-1807",
+    "caption": "26–27 января (7–8 февраля) 1807 года, Прейсиш-Эйлау. Армия Беннигсена держится; французов от разгрома спасает атака кавалерии Мюрата. Потери огромны, победителя нет.",
+    "what": "Прейсиш-Эйлау",
+    "where": {
+     "name": "Прейсиш-Эйлау",
+     "coord": {
+      "lat": 54.388,
+      "lng": 20.642
+     },
+     "modernName": "Багратионовск"
+    },
+    "date": "1807-02-08",
+    "time": "10:00",
+    "camera": {
+     "target": {
+      "lat": 54.39,
+      "lng": 20.64
+     },
+     "distance": 460,
+     "pitch": 62,
+     "bearing": 250,
+     "transitionMs": 3500
+    },
+    "durationSec": 15,
+    "sources": [
+     {
+      "edition": "bre-eylau",
+      "cite": "«Лишь ввод в сражение кавалерии И. Мюрата и имп. гвардии (маршал Ж. Бессьер) спас его от полного разгрома»; русские потеряли «до 26 тыс. чел.», французы «ок. 30 тыс. чел.»",
+      "flag": "S"
+     },
+     {
+      "edition": "prlib-eylau",
+      "cite": "«одно из тех немногих генеральных сражений, в которых Наполеону не удалось добиться решающей победы»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "bennigsen",
+     "murat",
+     "napoleon"
+    ],
+    "kind": "battle"
+   }
+  },
+  {
+   "chapter": "finland",
+   "beat": {
+    "id": "frame-madrid-1808",
+    "caption": "2 мая 1808 года, Мадрид. Горожане бросаются на французских мамелюков у Пуэрта-дель-Соль. Назавтра восставших расстреливают — и восстание охватывает Испанию.",
+    "what": "Второе мая в Мадриде",
+    "where": {
+     "name": "Пуэрта-дель-Соль, Мадрид",
+     "coord": {
+      "lat": 40.4169,
+      "lng": -3.7035
+     }
+    },
+    "date": "1808-05-02",
+    "time": "12:00",
+    "camera": {
+     "target": {
+      "lat": 40.42,
+      "lng": -3.7
+     },
+     "distance": 420,
+     "pitch": 62,
+     "bearing": 30,
+     "transitionMs": 3500
+    },
+    "durationSec": 13,
+    "sources": [
+     {
+      "edition": "fn-dos-de-mayo",
+      "cite": "«l’attaque des Mamelouks par les Madrilènes à la Puerta del Sol le 2 mai 1808»; «l’exécution des insurgés le lendemain sur la montagne Principe Pio»",
+      "flag": "S"
+     },
+     {
+      "edition": "fn-bayonne-baylen",
+      "cite": "«la bataille de Madrid est surtout l’étincelle qui devait embraser la Péninsule»",
+      "flag": "S"
+     }
+    ],
+    "people": [],
+    "kind": "people"
+   }
+  },
+  {
+   "chapter": "finland",
+   "beat": {
+    "id": "frame-baylen-1808",
+    "caption": "19 июля 1808 года, Андалусия. Под Байленом, в зной, после девяти часов боя армия генерала Дюпона капитулирует. Война в Испании свяжет сотни тысяч солдат Наполеона.",
+    "what": "Байлен",
+    "where": {
+     "name": "Байлен",
+     "coord": {
+      "lat": 38.093,
+      "lng": -3.775
+     }
+    },
+    "date": "1808-07-19",
+    "time": "15:00",
+    "camera": {
+     "target": {
+      "lat": 38.1,
+      "lng": -3.8
+     },
+     "distance": 520,
+     "pitch": 60,
+     "bearing": 200,
+     "transitionMs": 3500
+    },
+    "durationSec": 18,
+    "sources": [
+     {
+      "edition": "fn-bayonne-baylen",
+      "cite": "«Les combats font rage, le 19 juillet, sous une chaleur torride, … après neuf heures de combat, elle capitule»",
+      "flag": "S"
+     },
+     {
+      "edition": "fn-bleeding-ulcer",
+      "cite": "«tied down hundreds of thousands of French soldiers for nearly six years»",
+      "flag": "S"
+     }
+    ],
+    "people": [],
+    "kind": "battle"
+   }
+  },
+  {
+   "chapter": "finland",
+   "beat": {
+    "id": "frame-wagram-1809",
+    "caption": "5–6 июля 1809 года, Ваграм под Веной. Наполеон снова бьёт Австрию: исход крупнейшей до той поры битвы решает «большая батарея» из 112 пушек.",
+    "what": "Ваграм",
+    "where": {
+     "name": "Ваграм",
+     "coord": {
+      "lat": 48.3,
+      "lng": 16.564
+     },
+     "modernName": "Дойч-Ваграм"
+    },
+    "date": "1809-07-06",
+    "time": "12:00",
+    "camera": {
+     "target": {
+      "lat": 48.28,
+      "lng": 16.5
+     },
+     "distance": 520,
+     "pitch": 60,
+     "bearing": 70,
+     "transitionMs": 3500
+    },
+    "durationSec": 16,
+    "sources": [
+     {
+      "edition": "fn-wagram",
+      "cite": "«112 guns, drawn from the Guard, the Army of Italy and Wrede’s Bavarians»; «had been the largest battle in history at that time»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "napoleon"
+    ],
+    "kind": "battle"
+   }
+  },
+  {
+   "chapter": "finland",
+   "beat": {
+    "id": "frame-schonbrunn-1809",
+    "caption": "14 октября 1809 года, Шёнбрунн. Австрия отдаёт герцогству Варшавскому Западную Галицию с Краковом. Герцогство Варшавское у границ России растёт.",
+    "what": "Шёнбруннский мир",
+    "where": {
+     "name": "дворец Шёнбрунн, Вена",
+     "coord": {
+      "lat": 48.185,
+      "lng": 16.312
+     }
+    },
+    "date": "1809-10-14",
+    "time": "12:00",
+    "camera": {
+     "target": {
+      "lat": 48.5,
+      "lng": 18.5
+     },
+     "distance": 1300,
+     "pitch": 54,
+     "bearing": 60,
+     "transitionMs": 3500
+    },
+    "durationSec": 16,
+    "sources": [
+     {
+      "edition": "fn-vienna-treaty-1809",
+      "cite": "ст. 3, п. 4: Варшавскому герцогству — «toute la Galicie occidentale ou Nouvelle Galicie, un arrondissement autour de Cracovie»",
+      "flag": "V"
+     },
+     {
+      "edition": "fn-poland-ages",
+      "cite": "«This aggrandizement angered Russia»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "napoleon",
+     "francis-i"
+    ],
+    "kind": "diplomacy"
+   }
+  },
+  {
+   "chapter": "eve",
+   "beat": {
+    "id": "frame-state-council-1810",
+    "caption": "1 (13) января 1810 года по проекту М. М. Сперанского учреждён Государственный совет. Сын сельского священника задумал перестроить всё управление империей.",
+    "what": "Государственный совет",
+    "where": {
+     "name": "Санкт-Петербург",
+     "coord": {
+      "lat": 59.939,
+      "lng": 30.316
+     }
+    },
+    "date": "1810-01-13",
+    "time": "12:00",
+    "camera": {
+     "target": {
+      "lat": 59.94,
+      "lng": 30.31
+     },
+     "distance": 620,
+     "pitch": 60,
+     "bearing": 280,
+     "transitionMs": 3500
+    },
+    "durationSec": 19,
+    "sources": [
+     {
+      "edition": "bre-state-council",
+      "cite": "«Учреждён по проекту М. М. Сперанского манифестом императора Александра I от 1(13) января 1810 г.»",
+      "flag": "S"
+     },
+     {
+      "edition": "hr-speransky-enc",
+      "cite": "«В 1809 разработал масштабный план государственных преобразований («Введение к уложению государственных законов»)»",
+      "flag": "S"
+     },
+     {
+      "edition": "hr-speransky-made",
+      "cite": "родился «в бедной семье сельского священника»; представительство «от волостных дум до думы государственной»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "alexander-i"
+    ],
+    "kind": "decision"
+   }
+  },
+  {
+   "chapter": "eve",
+   "beat": {
+    "id": "frame-marie-louise-1810",
+    "caption": "2 апреля 1810 года, Лувр. Петербург тянет со сватовством к сестре Александра I, и Наполеон женится на дочери австрийского императора Марии-Луизе. Союз с Россией слабеет.",
+    "what": "Австрийский брак",
+    "where": {
+     "name": "Лувр, Париж",
+     "coord": {
+      "lat": 48.861,
+      "lng": 2.336
+     }
+    },
+    "date": "1810-04-02",
+    "time": "12:00",
+    "camera": {
+     "target": {
+      "lat": 48.86,
+      "lng": 2.34
+     },
+     "distance": 520,
+     "pitch": 60,
+     "bearing": 70,
+     "transitionMs": 3500
+    },
+    "durationSec": 19,
+    "sources": [
+     {
+      "edition": "fn-marie-louise",
+      "cite": "сватовство к великой княжне Анне Павловне: «would have been fifteen at the time»; брак по доверенности в Вене 11 марта, церковный брак 2 апреля 1810",
+      "flag": "S"
+     },
+     {
+      "edition": "fn-rupture-1812",
+      "cite": "«La partie russe fit traîner l’affaire»; «le mariage autrichien signifiait aussi la fin de l’alliance franco-russe»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "napoleon",
+     "francis-i"
+    ],
+    "kind": "diplomacy"
+   }
+  },
+  {
+   "chapter": "eve",
+   "beat": {
+    "id": "frame-oldenburg-1811",
+    "caption": "22 января 1811 года к Франции отходит побережье Северного моря и с ним Ольденбург — владение родни Александра I. Царь называет это нарушением Тильзитского договора.",
+    "what": "Захват Ольденбурга",
+    "where": {
+     "name": "Ольденбург",
+     "coord": {
+      "lat": 53.143,
+      "lng": 8.214
+     }
+    },
+    "date": "1811-01-22",
+    "time": "12:00",
+    "camera": {
+     "target": {
+      "lat": 53.3,
+      "lng": 8.5
+     },
+     "distance": 820,
+     "pitch": 58,
+     "bearing": 300,
+     "transitionMs": 3500
+    },
+    "durationSec": 18,
+    "sources": [
+     {
+      "edition": "fn-rupture-1812",
+      "cite": "сенатус-консульт «du 13 décembre 1810, applicable au 22 janvier 1811»; Ольденбург «appartenait à une branche cadette de la maison impériale de Russie»; Александр «dénonça même une violation expresse de l’article 12 du traité de Tilsit»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "alexander-i",
+     "napoleon"
+    ],
+    "kind": "diplomacy"
+   }
+  },
+  {
+   "chapter": "eve",
+   "beat": {
+    "id": "frame-karamzin-1811",
+    "caption": "Март 1811 года, Тверь. Н. М. Карамзин подаёт Александру I «Записку о древней и новой России» — против начинаний Сперанского. Царь уезжает, не попрощавшись.",
+    "what": "Записка Карамзина",
+    "where": {
+     "name": "Тверь",
+     "coord": {
+      "lat": 56.859,
+      "lng": 35.9
+     }
+    },
+    "date": "1811-03-27",
+    "time": "12:00",
+    "camera": {
+     "target": {
+      "lat": 56.86,
+      "lng": 35.9
+     },
+     "distance": 620,
+     "pitch": 60,
+     "bearing": 300,
+     "transitionMs": 3500
+    },
+    "durationSec": 13,
+    "sources": [
+     {
+      "edition": "hr-speransky-enc",
+      "cite": "«В марте 1811 великая княжна Екатерина Павловна представила императору записку «О древней и новой России» … Н. М. Карамзина, направленную против инициатив С.»",
+      "flag": "S"
+     },
+     {
+      "edition": "hr-karamzin",
+      "cite": "«Записка произвела на государя-императора очень сильное впечатление; такое, что государь быстро уехал и не попрощался»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "alexander-i"
+    ],
+    "kind": "people",
+    "precision": "month"
+   }
+  },
+  {
+   "chapter": "eve",
+   "beat": {
+    "id": "frame-lyceum-1811",
+    "caption": "19 (31) октября 1811 года в Царском Селе открыт Лицей. В первом наборе тридцать учеников: среди них Пушкин, Дельвиг, Кюхельбекер, Пущин и будущий канцлер Горчаков.",
+    "what": "Открытие Лицея",
+    "where": {
+     "name": "Лицей, Царское Село",
+     "coord": {
+      "lat": 59.718,
+      "lng": 30.396
+     },
+     "modernName": "г. Пушкин"
+    },
+    "date": "1811-10-31",
+    "time": "12:00",
+    "camera": {
+     "target": {
+      "lat": 59.72,
+      "lng": 30.4
+     },
+     "distance": 360,
+     "pitch": 62,
+     "bearing": 200,
+     "transitionMs": 3500
+    },
+    "durationSec": 18,
+    "sources": [
+     {
+      "edition": "rio-lyceum",
+      "cite": "«19 (31 по новому стилю) октября 1811 года состоялось торжественное открытие Императорского Царскосельского лицея»; «из 30 человек выпуска 1811 года»",
+      "flag": "S"
+     },
+     {
+      "edition": "prlib-lyceum",
+      "cite": "«А. А. Дельвиг, А. М. Горчаков, декабристы В. К. Кюхельбекер, И. И. Пущин»",
+      "flag": "S"
+     },
+     {
+      "edition": "bre-gorchakov",
+      "cite": "«Окончил Царскосельский лицей (1817; учился вместе с А. С. Пушкиным…)»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "alexander-i"
+    ],
+    "kind": "culture"
+   }
+  },
+  {
+   "chapter": "eve",
+   "beat": {
+    "id": "frame-slobodzeya-1811",
+    "caption": "23 ноября (5 декабря) 1811 года у Слободзеи на Дунае сдаются окружённые Кутузовым остатки армии Ахмет-паши, около 12 тысяч человек. Мир с Турцией близок.",
+    "what": "Слободзея",
+    "where": {
+     "name": "Слободзея, напротив Рущука",
+     "coord": {
+      "lat": 43.87,
+      "lng": 25.9
+     }
+    },
+    "date": "1811-12-05",
+    "time": "12:00",
+    "camera": {
+     "target": {
+      "lat": 43.9,
+      "lng": 25.9
+     },
+     "distance": 520,
+     "pitch": 60,
+     "bearing": 200,
+     "transitionMs": 3500
+    },
+    "durationSec": 18,
+    "sources": [
+     {
+      "edition": "hr-slobodzeya",
+      "cite": "«23 ноября 1811 г. Ахмет-паша подписал акт о капитуляции остатков своей армии в Слободзейском лагере. К тому времени она сократилась до 12 тыс. чел.»",
+      "flag": "S"
+     },
+     {
+      "edition": "bre-kutuzov-epoch",
+      "cite": "«Одержал победы в Рущукском и Слободзейском сражениях, оказавших решающее влияние на исход войны»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "kutuzov"
+    ],
+    "kind": "battle"
+   }
+  },
+  {
+   "chapter": "eve",
+   "beat": {
+    "id": "frame-speransky-fall-1812",
+    "caption": "17 (29) марта 1812 года, после двухчасовой беседы с Александром I, Сперанский получает отставку. Его ссылают в Нижний Новгород, а затем в Пермь.",
+    "what": "Отставка Сперанского",
+    "where": {
+     "name": "Санкт-Петербург",
+     "coord": {
+      "lat": 59.939,
+      "lng": 30.316
+     }
+    },
+    "date": "1812-03-29",
+    "time": "20:00",
+    "camera": {
+     "target": {
+      "lat": 59.94,
+      "lng": 30.32
+     },
+     "distance": 520,
+     "pitch": 60,
+     "bearing": 260,
+     "transitionMs": 3500
+    },
+    "durationSec": 13,
+    "sources": [
+     {
+      "edition": "hr-speransky-bio",
+      "cite": "«17 марта 1812 года после двухчасовой личной беседы Александр I объявил Сперанскому об отставке»; «отправили в ссылку в Нижний Новгород, а через несколько месяцев – в Пермь»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "alexander-i"
+    ],
+    "kind": "decision"
+   }
+  },
+  {
+   "chapter": "berezina",
+   "beat": {
+    "id": "frame-smorgon-1812",
+    "caption": "23 ноября (5 декабря) 1812 года, Сморгонь. Наполеон оставляет армию Мюрату и мчится в Париж — около 2500 км за тринадцать суток, сначала на санях.",
+    "what": "Наполеон оставляет армию",
+    "where": {
+     "name": "Сморгонь",
+     "coord": {
+      "lat": 54.48,
+      "lng": 26.4
+     },
+     "modernName": "Сморгонь, Гродненская обл."
+    },
+    "date": "1812-12-05",
+    "time": "22:00",
+    "camera": {
+     "target": {
+      "lat": 54.48,
+      "lng": 26.4
+     },
+     "distance": 520,
+     "pitch": 60,
+     "bearing": 250,
+     "transitionMs": 3500
+    },
+    "durationSec": 13,
+    "sources": [
+     {
+      "edition": "hr-ow1812",
+      "cite": "«Добравшись до Сморгони … 23 ноября (5 декабря) Наполеон I отбыл в Париж»",
+      "flag": "S"
+     },
+     {
+      "edition": "fn-retreat-timeline",
+      "cite": "«Murat (who had been left in charge of the Grande Armée)»; «some 2,500 km, over thirteen days and thirteen nights»; «at first on runners then on wheels»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "napoleon",
+     "murat"
+    ],
+    "kind": "movement"
+   }
+  },
+  {
+   "chapter": "berezina",
+   "beat": {
+    "id": "frame-tauroggen-1812",
+    "caption": "18 (30) декабря 1812 года, мельница под Таурогеном. Прусский генерал Йорк и русский генерал Дибич подписывают конвенцию: прусский корпус выходит из войны.",
+    "what": "Таурогенская конвенция",
+    "where": {
+     "name": "Пошерунская мельница близ Таурогена",
+     "coord": {
+      "lat": 55.25,
+      "lng": 22.29
+     },
+     "modernName": "Таураге"
+    },
+    "date": "1812-12-30",
+    "time": "12:00",
+    "camera": {
+     "target": {
+      "lat": 55.25,
+      "lng": 22.3
+     },
+     "distance": 1000,
+     "pitch": 62,
+     "bearing": 260,
+     "transitionMs": 3500
+    },
+    "durationSec": 15,
+    "sources": [
+     {
+      "edition": "bre-tauroggen",
+      "cite": "«Подписана 18(30) декабря на Пошерунской (Пажерунской) мельнице» генерал-майором И. И. Дибичем и генерал-лейтенантом Йорком; «без санкции прусского короля Фридриха Вильгельма III»",
+      "flag": "S"
+     }
+    ],
+    "people": [],
+    "kind": "diplomacy"
+   }
+  },
+  {
+   "chapter": "leipzig",
+   "beat": {
+    "id": "frame-dresden-1813",
+    "caption": "14–15 (26–27) августа 1813 года, Дрезден. Союзники не могут взять город. Ядро, пущенное в свиту Александра I, раздробляет ноги генералу Моро: рана смертельна.",
+    "what": "Дрезден",
+    "where": {
+     "name": "Дрезден",
+     "coord": {
+      "lat": 51.05,
+      "lng": 13.738
+     }
+    },
+    "date": "1813-08-27",
+    "time": "10:00",
+    "camera": {
+     "target": {
+      "lat": 51.05,
+      "lng": 13.74
+     },
+     "distance": 460,
+     "pitch": 62,
+     "bearing": 120,
+     "transitionMs": 3500
+    },
+    "durationSec": 14,
+    "sources": [
+     {
+      "edition": "fn-1813-timeline",
+      "cite": "«The allies had attempted to storm Dresden on 26 but it had failed»",
+      "flag": "S"
+     },
+     {
+      "edition": "rvio-campaigns-1813",
+      "cite": "с. 791: «В центре этой группы оказался император Александр I, а рядом с ним — генерал Моро»; «одно из первых ядер … раздробило Моро обе ноги»",
+      "flag": "S"
+     },
+     {
+      "edition": "fn-moreau",
+      "cite": "Моро «meurt à Lahn, (en Bohème) le 2 septembre 1813»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "alexander-i",
+     "napoleon"
+    ],
+    "kind": "battle"
+   }
+  },
+  {
+   "chapter": "paris",
+   "beat": {
+    "id": "frame-paris-treaty-1814",
+    "caption": "18 (30) мая 1814 года подписан Парижский мир. Франция возвращается примерно к границам 1792 года, а статья 32 назначает общий конгресс в Вене.",
+    "what": "Парижский мир",
+    "where": {
+     "name": "Париж",
+     "coord": {
+      "lat": 48.857,
+      "lng": 2.352
+     }
+    },
+    "date": "1814-05-30",
+    "time": "12:00",
+    "camera": {
+     "target": {
+      "lat": 48.86,
+      "lng": 2.35
+     },
+     "distance": 900,
+     "pitch": 56,
+     "bearing": 90,
+     "transitionMs": 3500
+    },
+    "durationSec": 13,
+    "sources": [
+     {
+      "edition": "rvio-campaigns-1813",
+      "cite": "с. 835: «18 (30) мая 1814 г. между союзниками и Францией был подписан Парижский мир, завершивший войну 1813 – 1814 годов»",
+      "flag": "S"
+     },
+     {
+      "edition": "fn-1814-paris-treaty",
+      "cite": "«La France rentrait, à peu près, dans ses frontières antérieures à 1792»; «le traité de Paris préfigurait dans son article 32 la tenue d’un congrès, à Vienne»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "alexander-i"
+    ],
+    "kind": "diplomacy"
+   }
+  },
+  {
+   "chapter": "vienna",
+   "beat": {
+    "id": "frame-congress-opens-1814",
+    "caption": "20 октября (1 ноября) 1814 года, Вена. Конгресс начинает проверку полномочий: съехались 216 представителей почти всех государств Европы. Вечерами — балы.",
+    "what": "Конгресс в Вене",
+    "where": {
+     "name": "Хофбург, Вена",
+     "coord": {
+      "lat": 48.206,
+      "lng": 16.365
+     }
+    },
+    "date": "1814-11-01",
+    "time": "20:00",
+    "camera": {
+     "target": {
+      "lat": 48.21,
+      "lng": 16.37
+     },
+     "distance": 420,
+     "pitch": 62,
+     "bearing": 100,
+     "transitionMs": 3500
+    },
+    "durationSec": 17,
+    "sources": [
+     {
+      "edition": "hr-vienna-congress",
+      "cite": "«Заседал в Вене в сент. 1814 – июне 1815»; «принимали участие 216 представителей всех европ. государств (кроме Турции)»; «организовывались многочисл. балы и др. светские увеселения»",
+      "flag": "S"
+     },
+     {
+      "edition": "webster-congress-1919",
+      "cite": "Chronological Table, p. xi: «November 1. Verification of the full-powers of the Plenipotentiaries begins»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "alexander-i",
+     "francis-i"
+    ],
+    "kind": "diplomacy"
+   }
+  },
+  {
+   "chapter": "vienna",
+   "beat": {
+    "id": "frame-pushkin-derzhavin-1815",
+    "caption": "8 (20) января 1815 года, Лицей. Пятнадцатилетний Пушкин на экзамене читает «Воспоминания в Царском Селе», стоя в двух шагах от Державина. Старик в восхищении.",
+    "what": "Пушкин и Державин",
+    "where": {
+     "name": "Лицей, Царское Село",
+     "coord": {
+      "lat": 59.718,
+      "lng": 30.396
+     },
+     "modernName": "г. Пушкин"
+    },
+    "date": "1815-01-20",
+    "time": "12:00",
+    "camera": {
+     "target": {
+      "lat": 59.72,
+      "lng": 30.4
+     },
+     "distance": 360,
+     "pitch": 62,
+     "bearing": 200,
+     "transitionMs": 3500
+    },
+    "durationSec": 20,
+    "sources": [
+     {
+      "edition": "feb-pushkin-pss-t1-notes",
+      "cite": "с. 434: «Стихотворение было прочитано на экзамене 8 января в присутствии многочисленных приглашенных гостей»",
+      "flag": "S"
+     },
+     {
+      "edition": "rvb-pushkin-derzhavin",
+      "cite": "«Я прочел мои «Воспоминания в Царском Селе», стоя в двух шагах от Державина»; «Державин был в восхищении»",
+      "flag": "S"
+     }
+    ],
+    "people": [],
+    "kind": "culture"
+   }
+  },
+  {
+   "chapter": "vienna",
+   "beat": {
+    "id": "frame-golfe-juan-1815",
+    "caption": "1 марта 1815 года, бухта Жуан. Бежавший с Эльбы Наполеон высаживается с 1100 солдатами: «Привет тебе, Франция, земля героев!» 20 марта он уже в Тюильри.",
+    "what": "Сто дней",
+    "where": {
+     "name": "Гольф-Жуан",
+     "coord": {
+      "lat": 43.566,
+      "lng": 7.076
+     }
+    },
+    "date": "1815-03-01",
+    "time": "15:00",
+    "camera": {
+     "target": {
+      "lat": 43.57,
+      "lng": 7.08
+     },
+     "distance": 520,
+     "pitch": 60,
+     "bearing": 330,
+     "transitionMs": 3500
+    },
+    "durationSec": 13,
+    "sources": [
+     {
+      "edition": "fn-route-napoleon",
+      "cite": "«On 1 March 1815 … Napoleon landed in Golfe-Juan with a small band of 1100 loyal soldiers»; «Napoleon exclaimed „Hail, France, land of heroes“» (перевод редакции)",
+      "flag": "S"
+     },
+     {
+      "edition": "hr-hundred-days",
+      "cite": "«20 марта 1815 г. Наполеон вступил в Тюильрийский дворец»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "napoleon"
+    ],
+    "kind": "movement"
+   }
+  },
+  {
+   "chapter": "vienna",
+   "beat": {
+    "id": "frame-waterloo-1815",
+    "caption": "18 июня 1815 года, Ватерлоо. После ночной грозы атаку ждут до 11 утра. Днём Наполеон видит вдали прусские колонны — к вечеру его армия разбита.",
+    "what": "Ватерлоо",
+    "where": {
+     "name": "плато Мон-Сен-Жан у Ватерлоо",
+     "coord": {
+      "lat": 50.68,
+      "lng": 4.412
+     }
+    },
+    "date": "1815-06-18",
+    "time": "13:00",
+    "camera": {
+     "target": {
+      "lat": 50.68,
+      "lng": 4.41
+     },
+     "distance": 460,
+     "pitch": 62,
+     "bearing": 180,
+     "transitionMs": 3500
+    },
+    "durationSec": 14,
+    "sources": [
+     {
+      "edition": "fn-waterloo-lentz",
+      "cite": "«they had to wait until 11am the following day for the rain-soaked ground to dry out»; «Early in the afternoon, Napoleon saw the Prussian troops in the distance»",
+      "flag": "S"
+     },
+     {
+      "edition": "hr-waterloo",
+      "cite": "«22 июня он отрекся вторично от престола в пользу своего маленького сына»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "napoleon"
+    ],
+    "kind": "battle"
+   }
+  },
+  {
+   "chapter": "vienna",
+   "beat": {
+    "id": "frame-paris-1815",
+    "caption": "8 (20) ноября 1815 года, второй Парижский мир. Франция отходит к границам 1790 года, платит 700 миллионов франков и содержит армию союзников.",
+    "what": "Второй Парижский мир",
+    "where": {
+     "name": "Париж",
+     "coord": {
+      "lat": 48.857,
+      "lng": 2.352
+     }
+    },
+    "date": "1815-11-20",
+    "time": "12:00",
+    "camera": {
+     "target": {
+      "lat": 48.86,
+      "lng": 2.35
+     },
+     "distance": 900,
+     "pitch": 56,
+     "bearing": 90,
+     "transitionMs": 3500
+    },
+    "durationSec": 15,
+    "sources": [
+     {
+      "edition": "fn-paix",
+      "cite": "«Le traité de paix de Paris, du 20 novembre 1815»; «le vaincu rentra dans ses frontières de 1790»; «une indemnité de guerre de sept cents millions de francs»; «entretenir une armée d’occupation»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "alexander-i"
+    ],
+    "kind": "diplomacy"
+   }
+  },
+  {
+   "chapter": "vienna",
+   "beat": {
+    "id": "frame-poland-charter-1815",
+    "caption": "15 (27) ноября 1815 года, Варшава. Александр I даёт Царству Польскому конституцию: оно «навсегда» соединено с Россией, но у него свой сейм и свобода печати.",
+    "what": "Хартия Царства Польского",
+    "where": {
+     "name": "Королевский замок, Варшава",
+     "coord": {
+      "lat": 52.248,
+      "lng": 21.014
+     }
+    },
+    "date": "1815-11-27",
+    "time": "12:00",
+    "camera": {
+     "target": {
+      "lat": 52.25,
+      "lng": 21.01
+     },
+     "distance": 520,
+     "pitch": 60,
+     "bearing": 240,
+     "transitionMs": 3500
+    },
+    "durationSec": 13,
+    "sources": [
+     {
+      "edition": "mjp-poland-1815",
+      "cite": "«Donné en notre château royal de Varsovie, le 15/27 novembre 1815»; ст. 1: «Le royaume de Pologne est à jamais réuni à l’empire de Russie»; ст. 16: «La liberté de la presse est garantie»; ст. 31 — сейм из короля и двух палат",
+      "flag": "V"
+     },
+     {
+      "edition": "hr-poland-in-russia",
+      "cite": "«Для своего времени конституция, дарованная Царству Польскому, была одной из самых либеральных»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "alexander-i"
+    ],
+    "kind": "decision"
+   }
+  }
+ ],
+ "threads": [
+  {
+   "id": "napoleon",
+   "title": "Взлёт и падение Наполеона",
+   "items": [
+    {
+     "kind": "event",
+     "id": "frame-roots-1"
+    },
+    {
+     "kind": "event",
+     "id": "frame-enghien-1804"
+    },
+    {
+     "kind": "event",
+     "id": "frame-roots-2"
+    },
+    {
+     "kind": "event",
+     "id": "frame-austerlitz-1"
+    },
+    {
+     "kind": "event",
+     "id": "frame-jena-1806"
+    },
+    {
+     "kind": "event",
+     "id": "frame-tilsit-3"
+    },
+    {
+     "kind": "event",
+     "id": "frame-madrid-1808"
+    },
+    {
+     "kind": "event",
+     "id": "frame-wagram-1809"
+    },
+    {
+     "kind": "event",
+     "id": "frame-marie-louise-1810"
+    },
+    {
+     "kind": "chapter",
+     "id": "neman"
+    },
+    {
+     "kind": "chapter",
+     "id": "borodino"
+    },
+    {
+     "kind": "event",
+     "id": "frame-smorgon-1812"
+    },
+    {
+     "kind": "event",
+     "id": "frame-leipzig-2"
+    },
+    {
+     "kind": "event",
+     "id": "frame-paris-2"
+    },
+    {
+     "kind": "event",
+     "id": "frame-golfe-juan-1815"
+    },
+    {
+     "kind": "event",
+     "id": "frame-waterloo-1815"
+    }
+   ]
+  },
+  {
+   "id": "coalitions",
+   "title": "Россия в войнах с Францией",
+   "items": [
+    {
+     "kind": "event",
+     "id": "frame-corfu-1799"
+    },
+    {
+     "kind": "event",
+     "id": "frame-italy-1799"
+    },
+    {
+     "kind": "event",
+     "id": "frame-swiss-1799"
+    },
+    {
+     "kind": "event",
+     "id": "frame-ulm-1805"
+    },
+    {
+     "kind": "event",
+     "id": "frame-austerlitz-1"
+    },
+    {
+     "kind": "event",
+     "id": "frame-eylau-1807"
+    },
+    {
+     "kind": "event",
+     "id": "frame-tilsit-1"
+    },
+    {
+     "kind": "event",
+     "id": "frame-tilsit-3"
+    },
+    {
+     "kind": "chapter",
+     "id": "neman"
+    },
+    {
+     "kind": "chapter",
+     "id": "smolensk"
+    },
+    {
+     "kind": "chapter",
+     "id": "borodino"
+    },
+    {
+     "kind": "chapter",
+     "id": "moscow"
+    },
+    {
+     "kind": "chapter",
+     "id": "tarutino"
+    },
+    {
+     "kind": "chapter",
+     "id": "maloyaroslavets"
+    },
+    {
+     "kind": "chapter",
+     "id": "berezina"
+    },
+    {
+     "kind": "event",
+     "id": "frame-tauroggen-1812"
+    },
+    {
+     "kind": "event",
+     "id": "frame-campaign-1813-2"
+    },
+    {
+     "kind": "event",
+     "id": "frame-dresden-1813"
+    },
+    {
+     "kind": "event",
+     "id": "frame-leipzig-1"
+    },
+    {
+     "kind": "event",
+     "id": "frame-leipzig-2"
+    },
+    {
+     "kind": "event",
+     "id": "frame-paris-1"
+    },
+    {
+     "kind": "event",
+     "id": "frame-vienna-1"
+    }
+   ]
+  },
+  {
+   "id": "blockade",
+   "title": "Блокада Англии и разрыв с Россией",
+   "items": [
+    {
+     "kind": "event",
+     "id": "frame-trafalgar-1805"
+    },
+    {
+     "kind": "event",
+     "id": "frame-jena-1806"
+    },
+    {
+     "kind": "event",
+     "id": "frame-berlin-decree-1806"
+    },
+    {
+     "kind": "event",
+     "id": "frame-tilsit-3"
+    },
+    {
+     "kind": "event",
+     "id": "frame-eve-1"
+    },
+    {
+     "kind": "event",
+     "id": "frame-marie-louise-1810"
+    },
+    {
+     "kind": "event",
+     "id": "frame-oldenburg-1811"
+    },
+    {
+     "kind": "chapter",
+     "id": "neman"
+    }
+   ]
+  },
+  {
+   "id": "poland",
+   "title": "Польский вопрос",
+   "items": [
+    {
+     "kind": "event",
+     "id": "frame-tilsit-3"
+    },
+    {
+     "kind": "event",
+     "id": "frame-schonbrunn-1809"
+    },
+    {
+     "kind": "chapter",
+     "id": "neman"
+    },
+    {
+     "kind": "event",
+     "id": "frame-vienna-1"
+    },
+    {
+     "kind": "event",
+     "id": "frame-poland-charter-1815"
+    }
+   ]
+  },
+  {
+   "id": "flanks",
+   "title": "Север и юг: Швеция и Турция",
+   "items": [
+    {
+     "kind": "event",
+     "id": "frame-turkey-1806"
+    },
+    {
+     "kind": "event",
+     "id": "frame-finland-2"
+    },
+    {
+     "kind": "event",
+     "id": "frame-finland-3"
+    },
+    {
+     "kind": "event",
+     "id": "frame-slobodzeya-1811"
+    },
+    {
+     "kind": "event",
+     "id": "frame-eve-2"
+    },
+    {
+     "kind": "event",
+     "id": "frame-eve-3"
+    },
+    {
+     "kind": "event",
+     "id": "frame-smolensk-3"
+    },
+    {
+     "kind": "chapter",
+     "id": "berezina"
+    }
+   ]
+  },
+  {
+   "id": "russia-inside",
+   "title": "Россия изнутри: реформы, общество, слово",
+   "items": [
+    {
+     "kind": "event",
+     "id": "frame-paul-1801"
+    },
+    {
+     "kind": "event",
+     "id": "frame-state-council-1810"
+    },
+    {
+     "kind": "event",
+     "id": "frame-karamzin-1811"
+    },
+    {
+     "kind": "event",
+     "id": "frame-lyceum-1811"
+    },
+    {
+     "kind": "event",
+     "id": "frame-speransky-fall-1812"
+    },
+    {
+     "kind": "chapter",
+     "id": "borodino"
+    },
+    {
+     "kind": "event",
+     "id": "frame-pushkin-derzhavin-1815"
+    }
+   ]
+  },
+  {
+   "id": "spain",
+   "title": "Испания: война, которая не кончалась",
+   "items": [
+    {
+     "kind": "event",
+     "id": "frame-madrid-1808"
+    },
+    {
+     "kind": "event",
+     "id": "frame-baylen-1808"
+    },
+    {
+     "kind": "chapter",
+     "id": "neman"
+    }
+   ]
+  }
+ ],
+ "causes": [
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-enghien-1804"
+   },
+   "to": {
+    "kind": "chapter",
+    "id": "austerlitz"
+   },
+   "text": "Расстрел герцога: Петербург в трауре, а 11 апреля 1805 года Россия и Англия заключают союз — рождается Третья коалиция.",
+   "sources": [
+    {
+     "edition": "fn-third-coalition",
+     "cite": "«la cour avait pris le deuil»; союзный договор «fut signé le 11 avril 1805»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-ulm-1805"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-austerlitz-1"
+   },
+   "text": "После Ульма путь на Вену открыт: Наполеон ставит свою квартиру в Шёнбрунне, а союзники собирают силы в Моравии.",
+   "sources": [
+    {
+     "edition": "fn-austerlitz-timeline",
+     "cite": "«Napoleon entered Vienna and established his headquarters at Schönbrunn»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-trafalgar-1805"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-berlin-decree-1806"
+   },
+   "text": "Потеряв надежду на море, Наполеон переносит войну с Англией на сушу — против её торговли.",
+   "sources": [
+    {
+     "edition": "fn-trafalgar-rose",
+     "cite": "«he was, nevertheless, compelled henceforth to systematize his warfare against British commerce»; «revived his earlier plan of warring against it by the land»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-jena-1806"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-berlin-decree-1806"
+   },
+   "text": "Пруссия разгромлена: 27 октября французы в Берлине, и декрет о блокаде подписан уже там.",
+   "sources": [
+    {
+     "edition": "bre-war-1806-1807",
+     "cite": "«27 октября французы заняли Берлин»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-berlin-decree-1806"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-tilsit-3"
+   },
+   "text": "По Тильзитскому миру Россия вынуждена присоединиться к блокаде Англии.",
+   "sources": [
+    {
+     "edition": "bre-continental-blockade",
+     "cite": "«К континентальной блокаде по условиям Тильзитского мира 1807 г. вынуждены были присоединиться Россия и Пруссия»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-eylau-1807"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-tilsit-1"
+   },
+   "text": "Отрезать русскую армию от России не удалось, и война идёт дальше — до Фридланда.",
+   "sources": [
+    {
+     "edition": "bre-eylau",
+     "cite": "«Цель Наполеона – отрезать рос. армию от коммуникаций с Рос. империей – не была достигнута»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-tilsit-1"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-tilsit-3"
+   },
+   "text": "После Фридланда — мир: 25 июня (7 июля) 1807 года Тильзитский мир завершает войну.",
+   "sources": [
+    {
+     "edition": "bre-war-1806-1807",
+     "cite": "«25 июня (7 июля) Тильзитский мир завершил войну»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-tilsit-3"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-eve-1"
+   },
+   "text": "Блокада бьёт по России, и она отходит от её условий: это ускоряет войну.",
+   "sources": [
+    {
+     "edition": "bre-ow1812-epoch",
+     "cite": "«Важнейшим фактором, ускорившим начало войны, стал отход России от соблюдения условий континентальной блокады Великобритании, к которой она фактически была вынуждена присоединиться»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-eve-1"
+   },
+   "to": {
+    "kind": "chapter",
+    "id": "neman"
+   },
+   "text": "Указ о пошлинах на французские товары — одна из причин разрыва 1812 года.",
+   "sources": [
+    {
+     "edition": "fn-warclouds",
+     "cite": "среди поводов войны — «the non-respect of the Blockade, the Ukase on French produce»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-tilsit-3"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-schonbrunn-1809"
+   },
+   "text": "Герцогство Варшавское, созданное в Тильзите, в 1809 году прирастает Западной Галицией с Краковом.",
+   "sources": [
+    {
+     "edition": "fn-vienna-treaty-1809",
+     "cite": "ст. 3, п. 4: «toute la Galicie occidentale ou Nouvelle Galicie, un arrondissement autour de Cracovie»",
+     "flag": "V"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-schonbrunn-1809"
+   },
+   "to": {
+    "kind": "chapter",
+    "id": "neman"
+   },
+   "text": "Рост Польши у её границ тревожит Россию: польский вопрос становится сердцем франко-русской вражды.",
+   "sources": [
+    {
+     "edition": "fn-poland-ages",
+     "cite": "«This aggrandizement angered Russia»",
+     "flag": "S"
+    },
+    {
+     "edition": "fn-rupture-1812",
+     "cite": "«La question de Pologne reste désormais au coeur de l’antagonisme»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-marie-louise-1810"
+   },
+   "to": {
+    "kind": "chapter",
+    "id": "neman"
+   },
+   "text": "Австрийский брак означает конец франко-русского союза.",
+   "sources": [
+    {
+     "edition": "fn-rupture-1812",
+     "cite": "«le mariage autrichien signifiait aussi la fin de l’alliance franco-russe»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-oldenburg-1811"
+   },
+   "to": {
+    "kind": "chapter",
+    "id": "neman"
+   },
+   "text": "Захват Ольденбурга — ещё один повод к войне.",
+   "sources": [
+    {
+     "edition": "fn-warclouds",
+     "cite": "среди поводов — «the annexation of Oldenburg, the Czar’s refusal of the Russian marriage»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-madrid-1808"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-baylen-1808"
+   },
+   "text": "Мадридское восстание — искра, от которой вспыхивает весь полуостров.",
+   "sources": [
+    {
+     "edition": "fn-bayonne-baylen",
+     "cite": "«la bataille de Madrid est surtout l’étincelle qui devait embraser la Péninsule»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-baylen-1808"
+   },
+   "to": {
+    "kind": "chapter",
+    "id": "neman"
+   },
+   "text": "Пока Великая армия идёт на Россию, сотни тысяч французских солдат связаны войной в Испании.",
+   "sources": [
+    {
+     "edition": "fn-bleeding-ulcer",
+     "cite": "«The armed commitment to Iberia tied down hundreds of thousands of French soldiers for nearly six years»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-slobodzeya-1811"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-eve-3"
+   },
+   "text": "Победы Кутузова при Рущуке и Слободзее решают исход войны с Турцией.",
+   "sources": [
+    {
+     "edition": "bre-kutuzov-epoch",
+     "cite": "«Одержал победы в Рущукском и Слободзейском сражениях, оказавших решающее влияние на исход войны»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-eve-3"
+   },
+   "to": {
+    "kind": "chapter",
+    "id": "berezina"
+   },
+   "text": "Мир с Турцией освобождает Дунайскую армию: её перебрасывают против Наполеона.",
+   "sources": [
+    {
+     "edition": "hr-bucharest",
+     "cite": "«Бухарестский мир обеспечил нейтралитет Османской империи во время войны 1812 г.»; «её Дунайская армия могла быть переброшена для усиления войск»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-turkey-1806"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-eve-3"
+   },
+   "text": "Война, начатая при поддержке Наполеона, кончается миром — и накануне 1812 года он теряет союзника.",
+   "sources": [
+    {
+     "edition": "bre-russo-turkish-wars",
+     "cite": "«накануне Отеч. войны 1812 Наполеон лишился союзника в лице Османской империи»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-state-council-1810"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-speransky-fall-1812"
+   },
+   "text": "План Сперанского вызывает резкое неприятие высшего общества.",
+   "sources": [
+    {
+     "edition": "hr-speransky-bio",
+     "cite": "«Этот «План государственного преобразования» 1809–1810 гг. вызвал резкое неприятие большей части высшего общества»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-karamzin-1811"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-speransky-fall-1812"
+   },
+   "text": "Записка Карамзина направлена против начинаний Сперанского.",
+   "sources": [
+    {
+     "edition": "hr-speransky-enc",
+     "cite": "записка Карамзина, «направленную против инициатив С.»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-lyceum-1811"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-pushkin-derzhavin-1815"
+   },
+   "text": "Лицеист первого набора — через три года его стихи слушает Державин.",
+   "sources": [
+    {
+     "edition": "rio-lyceum",
+     "cite": "в числе первых лицеистов — Пушкин",
+     "flag": "S"
+    },
+    {
+     "edition": "feb-pushkin-pss-t1-notes",
+     "cite": "с. 434: стихотворение «было прочитано на экзамене 8 января»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-tauroggen-1812"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-campaign-1813-2"
+   },
+   "text": "Конвенция Йорка кладёт начало союзу России и Пруссии, оформленному в Калише.",
+   "sources": [
+    {
+     "edition": "bre-tauroggen",
+     "cite": "«положила начало союзу Российской империи и Пруссии, оформленному Калишским союзным договором 1813 г.»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-dresden-1813"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-leipzig-1"
+   },
+   "text": "Разбитые под Дрезденом союзники отходят к Рудным горам — и под Кульмом происходит перелом кампании.",
+   "sources": [
+    {
+     "edition": "rvio-campaigns-1813",
+     "cite": "с. 791: «Разбитые под Дрезденом союзники несколькими дорогами отступали к Рудным горам»; с. 791–792: сражение под Кульмом «явилось переломным в кампании 1813 года»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-paris-treaty-1814"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-congress-opens-1814"
+   },
+   "text": "Статья 32 Парижского мира созывает конгресс в Вене.",
+   "sources": [
+    {
+     "edition": "fn-1814-paris-treaty",
+     "cite": "«le traité de Paris préfigurait dans son article 32 la tenue d’un congrès, à Vienne»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-golfe-juan-1815"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-waterloo-1815"
+   },
+   "text": "Против вернувшегося Наполеона 25 марта оформлена седьмая коалиция.",
+   "sources": [
+    {
+     "edition": "hr-hundred-days",
+     "cite": "«новую, седьмую, коалицию, сложившуюся против него и юридически оформленную 25 марта»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-vienna-1"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-poland-charter-1815"
+   },
+   "text": "По решениям конгресса Россия получает значительную часть Польши с Варшавой — Царство Польское.",
+   "sources": [
+    {
+     "edition": "hr-vienna-congress",
+     "cite": "«Россия получила значит. часть Польши с Варшавой (Царство Польское)»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "frame-eve-2"
+   },
+   "to": {
+    "kind": "event",
+    "id": "frame-smolensk-3"
+   },
+   "text": "Союз со Швецией, заключённый весной, Александр I скрепляет при личном свидании в Або.",
+   "sources": [
+    {
+     "edition": "bogdanovich-alexander-t3",
+     "cite": "с. 269–276: «Свидание государя с принцем в Або. Конвенция 18-го (30-го) августа»",
+     "flag": "S"
+    }
+   ]
+  }
+ ],
+ "open": [
+  "Протест России против расстрела герцога Энгиенского (нота, отзыв поверенного в августе 1804 г.) — найден только в учебном материале без автора; в сцене не назван. Сверить по Богдановичу, т. 1.",
+  "Старый стиль дат Дрездена (14–15 августа 1813) и второго Парижского мира (8 ноября 1815) — пересчёт, а не чтение источника.",
+  "Смотр при Вертю (август/сентябрь 1815): единственный найденный источник (Ильяшенко, 2025) не в белом списке; сцена не поставлена.",
+  "Бетховен, «Победа Веллингтона» (Вена, декабрь 1813): точный день не прочитан; пойдёт в синхронию после сверки.",
+  "Жуковский «Певец во стане русских воинов» и Крылов «Волк на псарне» (осень 1812): примечания академических изданий найдены (ФЭБ, РВБ) — пойдут узлами синхронии «Слово» с выдержкой из текста.",
+  "Численность при Рущуке расходится (история.рф: 15 тыс.; Президентская библиотека: 46 тыс.) — в сцене не названа."
+ ]
+}

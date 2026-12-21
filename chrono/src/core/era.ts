@@ -13,7 +13,7 @@ import type {
   Trajectory, TrajectoryStyle, UniformPlate,
 } from '../types/chronoglobe';
 import { hoursOf, isoToJdn } from './calendar';
-import { type LatLng, type Vec3, EARTH_KM, angleBetween, clamp, lerp, llToVec, normalize, slerp, vecToLl } from './math';
+import { type LatLng, type Vec3, EARTH_KM, angleBetween, clamp, distanceKm, lerp, llToVec, normalize, slerp, vecToLl } from './math';
 import { type BattleEntry, type EraCore, type EventEntry, type NodeEntry, type PersonEntry, type Shelf, type ShelfName, type StopEntry, SHELF_NAMES, inventoryOf, putShelf } from './shelves';
 
 /** A scene on the timeline. */
@@ -29,6 +29,7 @@ export interface BeatKey {
   hour: number;                 // local solar hour of the scene's light
   precision: HistoricalDate['precision'];
   seconds: number;              // how long the scene and the flight after it play
+  travel: number;               // the share of the way to the next scene that is flight (travelShare of the hop)
   what: string;
   where: PlaceRef;
   moodId: string;
@@ -120,6 +121,10 @@ export interface ShelfSupply { core: EraCore; read(name: ShelfName): Promise<She
 
 /** How much of the way from one scene to the next is flight; the rest is the scene itself, held. */
 export const TRAVEL_SHARE = 0.46;
+/** A long hop flies longer: up to 1500 km the flight takes TRAVEL_SHARE of the way, by 2500 km 0.62 of it, never more. The camera
+    then crosses Europe from Cadiz to Moravia no faster than it crosses a province, and a scene of 20 s is still held for 7.6 s —
+    long enough to read its title (CLAUDE.md, section 3). */
+export const travelShare = (hopKm: number): number => TRAVEL_SHARE + (0.62 - TRAVEL_SHARE) * clamp((hopKm - 1500) / 1000);
 const STEP = 0.0012;            // radians between points of a dense path: about 7.6 km
 const DEFAULT_SECONDS = 14;
 
@@ -143,10 +148,14 @@ function beatsOf(chapters: ChronoChapter[]): BeatKey[] {
       out.push({
         index: out.length, t: chapter.timelineStart + beat.timeOffset * span, chapterIndex, beatInChapter, chapter, beat, camera,
         day: dayOfDate(date), hour: hoursOf(date.time) ?? 12, precision: date.precision, seconds: beat.durationSec ?? DEFAULT_SECONDS,
-        what: beat.what ?? chapter.title, where: beat.where ?? chapter.place, moodId: chapter.mood,
+        what: beat.what ?? chapter.title, where: beat.where ?? chapter.place, moodId: chapter.mood, travel: TRAVEL_SHARE,
       });
     });
   });
+  for (let i = 0; i < out.length - 1; i++) {
+    const a = out[i]!.camera.target, b = out[i + 1]!.camera.target;
+    out[i]!.travel = travelShare(distanceKm({ lat: a.lat, lng: a.lng }, { lat: b.lat, lng: b.lng }));
+  }
   return out;
 }
 
@@ -157,7 +166,7 @@ function calendar(beats: BeatKey[]): (t: number) => number {
     while (i < beats.length - 1 && beats[i + 1]!.t <= t) i++;
     const a = beats[i]!, b = beats[i + 1];
     if (!b) return a.day;
-    const takeoff = b.t - (b.t - a.t) * TRAVEL_SHARE;
+    const takeoff = b.t - (b.t - a.t) * a.travel;
     return t < takeoff ? a.day : lerp(a.day, b.day, clamp((t - takeoff) / (b.t - takeoff)));
   };
 }
@@ -169,7 +178,7 @@ function calendarInverse(beats: BeatKey[]): (day: number) => number {
     for (let i = 0; i < beats.length - 1; i++) {
       const a = beats[i]!, b = beats[i + 1]!;
       if (day <= b.day) {
-        const flight = b.t - (b.t - a.t) * TRAVEL_SHARE;
+        const flight = b.t - (b.t - a.t) * a.travel;
         return b.day === a.day ? flight : lerp(flight, b.t, clamp((day - a.day) / (b.day - a.day)));
       }
     }

@@ -13,7 +13,7 @@
    the film has already shown (a day or a chapter not after the scene it follows). Nothing here knows of 1812. */
 import type { ChronicleEvent, GlobeQuizChallenge, PersonStop, Provenance, QuizOption, QuizType, SynchronyNode } from '../types/chronoglobe';
 import { formatDual, formatDualDay, isoToJdn, jdnToIso } from './calendar';
-import { type EraIndex, TRAVEL_SHARE } from './era';
+import type { EraIndex } from './era';
 import { type EntityRef, PLACE_KM, entityOf, fnv, linksOf } from './links';
 import { distanceKm } from './math';
 
@@ -203,7 +203,7 @@ export function pausesOf(ix: EraIndex): Pause[] {
       const kind = KINDS[(i + k) % KINDS.length]!;
       const made = make[kind]!(dice(fnv(`${pkg.eraId}:${id}:${kind}`)));
       if (!made) continue;
-      out.push({ id, mechanic: mechanic(made.quiz.type), afterBeat: i, chapterEnd: next.chapterIndex !== beat.chapterIndex, t: next.t - (next.t - beat.t) * TRAVEL_SHARE, ...made });
+      out.push({ id, mechanic: mechanic(made.quiz.type), afterBeat: i, chapterEnd: next.chapterIndex !== beat.chapterIndex, t: next.t - (next.t - beat.t) * beat.travel, ...made });
       break;
     }
   }

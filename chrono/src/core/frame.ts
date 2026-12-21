@@ -5,7 +5,7 @@
    keeps a state of its own between frames. */
 import type { PlaceRef, SynchronyNode } from '../types/chronoglobe';
 import { formatDualDay, formatHour, formatMonths, jdnToIso, dayOfYear } from './calendar';
-import { type BeatKey, type EraIndex, TRAVEL_SHARE, progressAt, strengthAt } from './era';
+import { type BeatKey, type EraIndex, progressAt, strengthAt } from './era';
 import { type Vec3, EARTH_KM, angleBetween, clamp, hexToRgb, lerp, lerpAngle, llToVec, mix3, smoother, smoothstep, slerp, vecToLl } from './math';
 
 export interface Pose { lat: number; lng: number; distance: number; pitch: number; bearing: number; fov: number }
@@ -92,7 +92,7 @@ export function sampleFrame(ix: EraIndex, time: number): Frame {
   const t = clamp(time);
   const i = keyAt(ix, t), a = ix.beats[i]!, b = ix.beats[i + 1] ?? null;
   const end = b ? b.t : 1;
-  const takeoff = b ? end - (end - a.t) * TRAVEL_SHARE : end;
+  const takeoff = b ? end - (end - a.t) * a.travel : end;
   const holding = t < takeoff || !b;
   const s = takeoff > a.t ? clamp((t - a.t) / (takeoff - a.t)) : 1;
   const linear = b && !holding ? clamp((t - takeoff) / (end - takeoff)) : 0;

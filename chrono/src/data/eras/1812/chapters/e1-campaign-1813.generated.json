@@ -4,8 +4,8 @@
   "title": "За Неман",
   "subtitle": "Эпилог. Заграничный поход: 1813 год",
   "dateDisplay": "1 января — 9 мая (13 января — 21 мая) 1813 г.",
-  "timelineStart": 0.769231,
-  "timelineEnd": 0.84,
+  "timelineStart": 0.767703,
+  "timelineEnd": 0.807427,
   "mood": "spring-light",
   "sensorySummary": {
     "weather": "",
@@ -213,6 +213,12 @@
           "citationDetail": "ИКС, «События/даты», раздел IV, с. 66 файла",
           "certainty": "V"
         }
+      }
+    ],
+    "causeEffect": [
+      {
+        "cause": "Таурогенская конвенция (1812)",
+        "effect": "Конвенция Йорка кладёт начало союзу России и Пруссии, оформленному в Калише."
       }
     ]
   },

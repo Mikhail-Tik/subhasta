@@ -4,15 +4,22 @@
     python3 -I tools/gen_frame_1812.py        then: python3 -I tools/gen_synchrony_1812.py
 
 Reads data/research/v54/frame_1812.json (every scene with the edition and the place it was read in; excerpts after a second
-reading on the page's image) and writes, into chrono/src/data/eras/1812/:
+reading on the page's image) and data/research/v70/epoch_1789_1815.json (the epoch as one whole: more scenes for the prologue, the
+chapters of 1812 and the epilogue, the epoch's threads and its passages «привело к», each with the words it rests on), and writes,
+into chrono/src/data/eras/1812/:
 
     chapters/p<n>-<id>.generated.json, chapters/e<n>-<id>.generated.json   the chapters before the Niemen and after the Berezina
     sources.frame.generated.json                                           the library records their scenes point into
     chronicle.frame.generated.json                                         one event of the chronicle a scene, with the people of
                                                                            the cartridge it names by id: the links between scenes
+    epoch.generated.json                                                   the threads of the epoch and its passages: from an event or
+                                                                           a chapter to the one it led to, with the passage's words and
+                                                                           provenance (beside the cartridge, like its grounds: the
+                                                                           schema of the cartridge is not touched)
 and, in the hand-written chapters, only what a wider frame changes: `order`, `timelineStart`, `timelineEnd` of each (the chapters
 tile the timeline by the seconds of their scenes) and the scenes the register inserts (`insert`: the meeting at Åbo in the
-chapter its day belongs to). Run again at will. The grid's nodes of the register are built by tools/gen_synchrony_1812.py.
+chapter its day belongs to); the epoch's scenes of 1812 the same way), and each chapter's `fgosMarker.causeEffect`:
+the passages that lead into it. Run again at will. The grid's nodes of the register are built by tools/gen_synchrony_1812.py.
 """
 import glob, json, os, sys
 
@@ -43,17 +50,28 @@ def dual(start, end):
     return '%s (%s) %d г.' % (span(o1, o2), span(n1, n2), n1[0])
 
 reg = json.load(open(REG, encoding='utf-8'))
+# the epoch (data/research/v70/epoch_1789_1815.json, 21 Dec 2026): more scenes for the prologue, the chapters of 1812 and the
+# epilogue, the threads of the epoch and its passages «привело к». Its editions join the register's; an edition the cartridge's
+# library already holds under another id is named `same_as` and points there.
+EPOCH = os.path.join(ROOT, 'data', 'research', 'v70', 'epoch_1789_1815.json')
+epoch = json.load(open(EPOCH, encoding='utf-8')) if os.path.exists(EPOCH) else {'editions': {}, 'beats': [], 'threads': [], 'causes': []}
+alias = {k: v['same_as'] for k, v in epoch['editions'].items() if 'same_as' in v}
+for k, v in epoch['editions'].items():
+    if 'same_as' in v: continue
+    if k in reg['editions']: sys.exit('edition %s is in both registers' % k)
+    reg['editions'][k] = v
 used = set()
 def prov(sources):
     out = []
     for s in sources:
-        if s['edition'] not in reg['editions'] and s['edition'] not in ('frp-history', 'iks-2014'): sys.exit('no edition %s' % s['edition'])
-        used.add(s['edition'])
-        out.append({'sourceId': s['edition'], 'citationDetail': s['cite'], 'certainty': s['flag']})
+        sid = alias.get(s['edition'], s['edition'])
+        if sid not in reg['editions'] and sid not in ('frp-history', 'iks-2014') and s['edition'] not in alias: sys.exit('no edition %s' % s['edition'])
+        if s['edition'] not in alias: used.add(sid)
+        out.append({'sourceId': sid, 'citationDetail': s['cite'], 'certainty': s['flag']})
     return out
 def scene(b, offset):
     out = {'timeOffset': offset, 'caption': b['caption'], 'what': b['what'], 'where': b['where'],
-           'date': {'start': b['date'], 'precision': 'day', 'time': b['time']}, 'durationSec': b['durationSec'], 'camera': b['camera'], 'provenance': prov(b['sources'])}
+           'date': {'start': b['date'], 'precision': b.get('precision', 'day'), 'time': b['time']}, 'durationSec': b['durationSec'], 'camera': b['camera'], 'provenance': prov(b['sources'])}
     if b.get('pullQuote'): out['pullQuoteNodeId'] = b['pullQuote']
     if len(b['caption']) > 180: sys.exit('caption over 180: %s' % b['what'])
     return out
@@ -63,18 +81,29 @@ def offsets(beats):
     return out
 chronicle = []
 def event(chapter, i, b):
-    e = {'id': 'frame-%s-%d' % (chapter, i), 'date': {'start': b['date'], 'precision': 'day'}, 'place': b['where'], 'kind': b['kind'], 'title': b['what'],
+    e = {'id': b.get('id') or 'frame-%s-%d' % (chapter, i), 'date': {'start': b['date'], 'precision': b.get('precision', 'day')}, 'place': b['where'], 'kind': b['kind'], 'title': b['what'],
          'text': b['caption'], 'provenance': prov(b['sources'][:1])[0]}
     if b['people']: e['personIds'] = b['people']
     chronicle.append(e)
 
 for old in glob.glob(os.path.join(ERA, 'chapters', '*.generated.json')): os.remove(old)
 made = {'prologue': [], 'epilogue': []}
+when = lambda b: (jdn(b['date']), b.get('time', '12:00'))
+framed = {c['id'] for c in reg['chapters']}
+for add in epoch['beats']:
+    if add['chapter'] in framed: next(c for c in reg['chapters'] if c['id'] == add['chapter'])['beats'].append(add['beat'])
+    else: reg.setdefault('insert', []).append(add)
+for c in reg['chapters']: c['beats'].sort(key=when)
+MONTH = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь']
+def shown(b):
+    # a scene dated by its month only is shown by its month: never a day the source did not give
+    if b.get('precision') != 'month': return None
+    y, m, _ = ymd(b['date']); return '%s %d г.' % (MONTH[m - 1], y)
 for c in reg['chapters']:
     beats, offs = c['beats'], offsets(c['beats'])
     x = c['exam']
     ch = {
-        'id': c['id'], 'order': 0, 'title': c['title'], 'subtitle': c['subtitle'], 'dateDisplay': dual(beats[0]['date'], beats[-1]['date']),
+        'id': c['id'], 'order': 0, 'title': c['title'], 'subtitle': c['subtitle'], 'dateDisplay': dual(beats[0]['date'], beats[-1]['date']) if not shown(beats[0]) else '%s — %s' % (shown(beats[0]), shown(beats[-1]) or dual_day(beats[-1]['date'])),
         'timelineStart': 0, 'timelineEnd': 0, 'mood': c['mood'],
         'sensorySummary': {'weather': '', 'smellAndSound': '', 'colorPaletteHex': ['#07090D', '#F2ECE1', '#D4AF37']},
         'camera': beats[0]['camera'], 'vectors': [], 'narrativeBeats': [scene(b, o) for b, o in zip(beats, offs)],
@@ -100,6 +129,7 @@ for ins in reg.get('insert', []):
     ch['narrativeBeats'].sort(key=lambda k: (jdn(k['date']['start']), k['date'].get('time', '12:00')))
     for k, o in zip(ch['narrativeBeats'], offsets(ch['narrativeBeats'])): k['timeOffset'] = o
     event(ins['chapter'], len(ch['narrativeBeats']), b)
+chronicle.sort(key=lambda e: e['date']['start'])
 
 # the chapters tile the timeline by the seconds of their scenes
 every = [(None, c) for c in made['prologue']] + middle + [(None, c) for c in made['epilogue']]
@@ -131,6 +161,41 @@ for part, letter in (('prologue', 'p'), ('epilogue', 'e')):
     for i, c in enumerate(made[part], 0 if part == 'prologue' else 1):
         name = '%s%d-%s.generated.json' % (letter, i, c['id']); names.append(name); save(os.path.join(ERA, 'chapters', name), c)
 for path, c in middle: save(path, c)
+# the epoch: its threads and passages, each end a chapter or an event of the chronicle (the frame's or the campaign's own)
+known = {('chapter', c['id']) for _, c in every} | {('event', e['id']) for e in chronicle}
+known |= {('event', e['id']) for e in json.load(open(os.path.join(ERA, 'chronicle.generated.json'), encoding='utf-8'))}
+def ref(r, where):
+    if (r['kind'], r['id']) not in known: sys.exit('%s: no %s «%s»' % (where, r['kind'], r['id']))
+    return {'kind': r['kind'], 'id': r['id']}
+threads = [{'id': t['id'], 'title': t['title'], 'items': [ref(r, 'thread %s' % t['id']) for r in t['items']]} for t in epoch['threads']]
+causes = []
+for i, k in enumerate(epoch['causes']):
+    if len(k['text']) > 160: sys.exit('passage %d over 160: %s' % (i, k['text']))
+    causes.append({'id': 'led-%d' % (i + 1), 'from': ref(k['from'], 'passage %d' % i), 'to': ref(k['to'], 'passage %d' % i), 'text': k['text'], 'provenance': prov(k['sources'])})
+# a passage also stands in the exam layer of the chapter it leads into: cause and effect, as the exam asks them
+title = {('chapter', c['id']): c['title'] for _, c in every}
+title.update({('event', e['id']): e['title'] for e in json.load(open(os.path.join(ERA, 'chronicle.generated.json'), encoding='utf-8'))})
+title.update({('event', e['id']): e['title'] for e in chronicle})
+year = {('event', e['id']): e['date']['start'][:4] for e in chronicle}
+year.update({('chapter', c['id']): c['date']['start'][:4] for _, c in every})
+year.update({('event', e['id']): e['date']['start'][:4] for e in json.load(open(os.path.join(ERA, 'chronicle.generated.json'), encoding='utf-8'))})
+chapter_of = {('chapter', c['id']): c['id'] for _, c in every}
+chapter_of.update({('event', e['id']): e['id'].split('-')[1] for e in chronicle if e['id'].startswith('frame-') and ('chapter', e['id'].split('-')[1]) in chapter_of})
+for add in epoch['beats']: chapter_of[('event', add['beat']['id'])] = add['chapter']
+for c in reg['chapters']:
+    for b in c['beats']: chapter_of[('event', b['id'])] = c['id']
+for ins in reg.get('insert', []): chapter_of[('event', ins['beat']['id'])] = ins['chapter']
+for _, c in every: c['fgosMarker'].pop('causeEffect', None)
+for k in causes:
+    cid = chapter_of.get((k['to']['kind'], k['to']['id']))
+    if not cid: sys.exit('passage %s: no chapter for its end' % k['id'])
+    c = next(c for _, c in every if c['id'] == cid)
+    f = (k['from']['kind'], k['from']['id'])
+    c['fgosMarker'].setdefault('causeEffect', []).append({'cause': '%s (%s)' % (title[f], year[f]), 'effect': k['text']})
+for n, (path, c) in enumerate(every):
+    if path: save(path, c)
+    else: save(os.path.join(ERA, 'chapters', names[[x['id'] for x in made['prologue'] + made['epilogue']].index(c['id'])]), c)
+save(os.path.join(ERA, 'epoch.generated.json'), {'threads': threads, 'causes': causes}, 1)
 lib = []
 for sid in sorted(used):
     if sid not in reg['editions']: continue

@@ -44,10 +44,10 @@ describe('the 1812 package', () => {
     expect(ids.slice(first, first + 7)).toEqual(['neman', 'smolensk', 'borodino', 'moscow', 'tarutino', 'maloyaroslavets', 'berezina']);
     expect(ids.slice(0, first)).toEqual(['roots', 'austerlitz', 'tilsit', 'finland', 'eve']);
     expect(ids.slice(first + 7)).toEqual(['campaign-1813', 'leipzig', 'paris', 'vienna']);
-    expect(ix.beats.length).toBe(41);
+    expect(ix.beats.length).toBe(73);
     /* every scene of the frame is an event of the chronicle that names the cartridge's people by id */
     const frame = ix.chronicle.filter((e) => e.id.startsWith('frame-'));
-    expect(frame.length).toBe(23);
+    expect(frame.length).toBe(55);
     for (const e of frame) for (const id of e.personIds ?? []) expect(ix.people.has(id), `${e.id}: ${id}`).toBe(true);
     expect(ix.seconds).toBeGreaterThan(200);
   });
@@ -70,7 +70,7 @@ describe('the 1812 package', () => {
     ix.beats.forEach((key, n) => {
       const next = ix.beats[n + 1];
       if (!next) return;
-      const takeoff = next.t - (next.t - key.t) * 0.46;
+      const takeoff = next.t - (next.t - key.t) * key.travel;
       const a = key.t + 1e-6, b = takeoff - 1e-6;
       expect(ix.dayOfT(a)).toBe(ix.dayOfT(b));
       for (const k of ix.tracks) expect(progressAt(k, ix.dayOfT(b))).toBe(progressAt(k, ix.dayOfT(a)));

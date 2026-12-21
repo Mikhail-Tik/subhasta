@@ -52,7 +52,7 @@ describe('a frame', () => {
   it('tells what, where and when at the first and the last second', () => {
     const a = sampleFrame(ix, 0), z = sampleFrame(ix, 1);
     expect(a.when).toBe('24 июля (4 августа) 1789'); expect(a.where.name).toBe('Париж'); expect(a.chapterIndex).toBe(0);
-    expect(z.when).toBe('14 (26) сентября 1815'); expect(z.chapterIndex).toBe(ix.chapters.length - 1);
+    expect(z.when).toBe('15 (27) ноября 1815'); expect(z.chapterIndex).toBe(ix.chapters.length - 1);
     const ch = (id: string) => ix.chapters.find((c) => c.id === id)!;
     const n = sampleFrame(ix, ch('neman').timelineStart), b = sampleFrame(ix, ix.beats.filter((k) => k.chapter.id === 'berezina').pop()!.t + 1e-6);
     expect(n.when).toBe('12 (24) июня 1812'); expect(n.where.name).toBe('Ковно');
@@ -67,7 +67,7 @@ describe('the clock', () => {
     const c = new Clock(ix);
     c.play();
     let seconds = 0;
-    while (c.playing && seconds < 1000) { c.update(1 / 30); seconds += 1 / 30; }
+    while (c.playing && seconds < 3000) { c.update(1 / 30); seconds += 1 / 30; }
     expect(c.t).toBe(1);
     expect(Math.abs(seconds - ix.seconds)).toBeLessThan(2);
   });

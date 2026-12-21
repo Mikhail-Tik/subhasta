@@ -3,9 +3,9 @@
   "order": 15,
   "title": "Париж",
   "subtitle": "Эпилог. Вступление союзников в Париж",
-  "dateDisplay": "19–25 марта (31 марта — 6 апреля) 1814 г.",
-  "timelineStart": 0.886154,
-  "timelineEnd": 0.941538,
+  "dateDisplay": "19 марта — 18 мая (31 марта — 30 мая) 1814 г.",
+  "timelineStart": 0.845423,
+  "timelineEnd": 0.887737,
   "mood": "spring-light",
   "sensorySummary": {
     "weather": "",
@@ -75,7 +75,7 @@
       "pullQuoteNodeId": "pushkin-v-parizhe-ross"
     },
     {
-      "timeOffset": 0.5,
+      "timeOffset": 0.3673,
       "caption": "Через шесть дней в Фонтенбло Наполеон отрекается от престола. Его ждёт остров Эльба.",
       "what": "Отречение Наполеона",
       "where": {
@@ -105,6 +105,46 @@
         {
           "sourceId": "fondation-napoleon-timeline",
           "citationDetail": "раздел «1814 – The French campaign»: отречение в Фонтенбло, безусловное к 6 апреля; ссылка на Эльбу",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.7347,
+      "caption": "18 (30) мая 1814 года подписан Парижский мир. Франция возвращается примерно к границам 1792 года, а статья 32 назначает общий конгресс в Вене.",
+      "what": "Парижский мир",
+      "where": {
+        "name": "Париж",
+        "coord": {
+          "lat": 48.857,
+          "lng": 2.352
+        }
+      },
+      "date": {
+        "start": "1814-05-30",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 13,
+      "camera": {
+        "target": {
+          "lat": 48.86,
+          "lng": 2.35
+        },
+        "distance": 900,
+        "pitch": 56,
+        "bearing": 90,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "rvio-campaigns-1813",
+          "citationDetail": "с. 835: «18 (30) мая 1814 г. между союзниками и Францией был подписан Парижский мир, завершивший войну 1813 – 1814 годов»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fn-1814-paris-treaty",
+          "citationDetail": "«La France rentrait, à peu près, dans ses frontières antérieures à 1792»; «le traité de Paris préfigurait dans son article 32 la tenue d’un congrès, à Vienne»",
           "certainty": "S"
         }
       ]
@@ -198,7 +238,7 @@
   "date": {
     "start": "1814-03-31",
     "precision": "day",
-    "end": "1814-04-06"
+    "end": "1814-05-30"
   },
   "place": {
     "name": "Париж",

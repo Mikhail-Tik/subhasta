@@ -2,9 +2,9 @@
   "id": "vienna",
   "order": 16,
   "title": "Вена",
-  "subtitle": "Эпилог. Венский конгресс и Священный союз",
-  "dateDisplay": "28 мая — 14 сентября (9 июня — 26 сентября) 1815 г.",
-  "timelineStart": 0.941538,
+  "subtitle": "Эпилог. Венский конгресс, Сто дней и новый порядок Европы",
+  "dateDisplay": "20 октября (1 ноября) 1814 г. — 15 (27) ноября 1815 г.",
+  "timelineStart": 0.887737,
   "timelineEnd": 1,
   "mood": "autumn-maneuver",
   "sensorySummary": {
@@ -18,18 +18,139 @@
   },
   "camera": {
     "target": {
-      "lat": 48.3,
-      "lng": 16.2
+      "lat": 48.21,
+      "lng": 16.37
     },
-    "distance": 820,
-    "pitch": 58,
-    "bearing": 80,
+    "distance": 420,
+    "pitch": 62,
+    "bearing": 100,
     "transitionMs": 3500
   },
   "vectors": [],
   "narrativeBeats": [
     {
       "timeOffset": 0.0,
+      "caption": "20 октября (1 ноября) 1814 года, Вена. Конгресс начинает проверку полномочий: съехались 216 представителей почти всех государств Европы. Вечерами — балы.",
+      "what": "Конгресс в Вене",
+      "where": {
+        "name": "Хофбург, Вена",
+        "coord": {
+          "lat": 48.206,
+          "lng": 16.365
+        }
+      },
+      "date": {
+        "start": "1814-11-01",
+        "precision": "day",
+        "time": "20:00"
+      },
+      "durationSec": 17,
+      "camera": {
+        "target": {
+          "lat": 48.21,
+          "lng": 16.37
+        },
+        "distance": 420,
+        "pitch": 62,
+        "bearing": 100,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "hr-vienna-congress",
+          "citationDetail": "«Заседал в Вене в сент. 1814 – июне 1815»; «принимали участие 216 представителей всех европ. государств (кроме Турции)»; «организовывались многочисл. балы и др. светские увеселения»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "webster-congress-1919",
+          "citationDetail": "Chronological Table, p. xi: «November 1. Verification of the full-powers of the Plenipotentiaries begins»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.1308,
+      "caption": "8 (20) января 1815 года, Лицей. Пятнадцатилетний Пушкин на экзамене читает «Воспоминания в Царском Селе», стоя в двух шагах от Державина. Старик в восхищении.",
+      "what": "Пушкин и Державин",
+      "where": {
+        "name": "Лицей, Царское Село",
+        "coord": {
+          "lat": 59.718,
+          "lng": 30.396
+        },
+        "modernName": "г. Пушкин"
+      },
+      "date": {
+        "start": "1815-01-20",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 20,
+      "camera": {
+        "target": {
+          "lat": 59.72,
+          "lng": 30.4
+        },
+        "distance": 360,
+        "pitch": 62,
+        "bearing": 200,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "feb-pushkin-pss-t1-notes",
+          "citationDetail": "с. 434: «Стихотворение было прочитано на экзамене 8 января в присутствии многочисленных приглашенных гостей»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "rvb-pushkin-derzhavin",
+          "citationDetail": "«Я прочел мои «Воспоминания в Царском Селе», стоя в двух шагах от Державина»; «Державин был в восхищении»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.2846,
+      "caption": "1 марта 1815 года, бухта Жуан. Бежавший с Эльбы Наполеон высаживается с 1100 солдатами: «Привет тебе, Франция, земля героев!» 20 марта он уже в Тюильри.",
+      "what": "Сто дней",
+      "where": {
+        "name": "Гольф-Жуан",
+        "coord": {
+          "lat": 43.566,
+          "lng": 7.076
+        }
+      },
+      "date": {
+        "start": "1815-03-01",
+        "precision": "day",
+        "time": "15:00"
+      },
+      "durationSec": 13,
+      "camera": {
+        "target": {
+          "lat": 43.57,
+          "lng": 7.08
+        },
+        "distance": 520,
+        "pitch": 60,
+        "bearing": 330,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "fn-route-napoleon",
+          "citationDetail": "«On 1 March 1815 … Napoleon landed in Golfe-Juan with a small band of 1100 loyal soldiers»; «Napoleon exclaimed „Hail, France, land of heroes“» (перевод редакции)",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "hr-hundred-days",
+          "citationDetail": "«20 марта 1815 г. Наполеон вступил в Тюильрийский дворец»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.3846,
       "caption": "Вена. Державы-победительницы делят Европу заново: 28 мая (9 июня) 1815 года подписан главный акт конгресса. Через девять дней — Ватерлоо.",
       "what": "Венский конгресс",
       "where": {
@@ -69,7 +190,47 @@
       ]
     },
     {
-      "timeOffset": 0.5263,
+      "timeOffset": 0.5385,
+      "caption": "18 июня 1815 года, Ватерлоо. После ночной грозы атаку ждут до 11 утра. Днём Наполеон видит вдали прусские колонны — к вечеру его армия разбита.",
+      "what": "Ватерлоо",
+      "where": {
+        "name": "плато Мон-Сен-Жан у Ватерлоо",
+        "coord": {
+          "lat": 50.68,
+          "lng": 4.412
+        }
+      },
+      "date": {
+        "start": "1815-06-18",
+        "precision": "day",
+        "time": "13:00"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 50.68,
+          "lng": 4.41
+        },
+        "distance": 460,
+        "pitch": 62,
+        "bearing": 180,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "fn-waterloo-lentz",
+          "citationDetail": "«they had to wait until 11am the following day for the rain-soaked ground to dry out»; «Early in the afternoon, Napoleon saw the Prussian troops in the distance»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "hr-waterloo",
+          "citationDetail": "«22 июня он отрекся вторично от престола в пользу своего маленького сына»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.6462,
       "caption": "Перед отъездом из Парижа, 14 (26) сентября 1815 года, Александр I, император австрийский и король прусский заключают акт Священного союза.",
       "what": "Священный союз",
       "where": {
@@ -102,19 +263,99 @@
           "certainty": "S"
         }
       ]
+    },
+    {
+      "timeOffset": 0.7846,
+      "caption": "8 (20) ноября 1815 года, второй Парижский мир. Франция отходит к границам 1790 года, платит 700 миллионов франков и содержит армию союзников.",
+      "what": "Второй Парижский мир",
+      "where": {
+        "name": "Париж",
+        "coord": {
+          "lat": 48.857,
+          "lng": 2.352
+        }
+      },
+      "date": {
+        "start": "1815-11-20",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 15,
+      "camera": {
+        "target": {
+          "lat": 48.86,
+          "lng": 2.35
+        },
+        "distance": 900,
+        "pitch": 56,
+        "bearing": 90,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "fn-paix",
+          "citationDetail": "«Le traité de paix de Paris, du 20 novembre 1815»; «le vaincu rentra dans ses frontières de 1790»; «une indemnité de guerre de sept cents millions de francs»; «entretenir une armée d’occupation»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.9,
+      "caption": "15 (27) ноября 1815 года, Варшава. Александр I даёт Царству Польскому конституцию: оно «навсегда» соединено с Россией, но у него свой сейм и свобода печати.",
+      "what": "Хартия Царства Польского",
+      "where": {
+        "name": "Королевский замок, Варшава",
+        "coord": {
+          "lat": 52.248,
+          "lng": 21.014
+        }
+      },
+      "date": {
+        "start": "1815-11-27",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 13,
+      "camera": {
+        "target": {
+          "lat": 52.25,
+          "lng": 21.01
+        },
+        "distance": 520,
+        "pitch": 60,
+        "bearing": 240,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "mjp-poland-1815",
+          "citationDetail": "«Donné en notre château royal de Varsovie, le 15/27 novembre 1815»; ст. 1: «Le royaume de Pologne est à jamais réuni à l’empire de Russie»; ст. 16: «La liberté de la presse est garantie»; ст. 31 — сейм из короля и двух палат",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "hr-poland-in-russia",
+          "citationDetail": "«Для своего времени конституция, дарованная Царству Польскому, была одной из самых либеральных»",
+          "certainty": "S"
+        }
+      ]
     }
   ],
   "fgosMarker": {
     "datesToMemorize": [
       "1814–1815 гг. — Венский конгресс",
-      "14 (26) сентября 1815 г. — акт Священного союза"
+      "1815 г. — «Сто дней» Наполеона, сражение при Ватерлоо",
+      "14 (26) сентября 1815 г. — акт Священного союза",
+      "15 (27) ноября 1815 г. — конституция Царства Польского"
     ],
     "keyFigures": [
-      "Александр I"
+      "Александр I",
+      "Наполеон I"
     ],
     "terms": [
       "Венский конгресс",
-      "Священный союз"
+      "Священный союз",
+      "«Сто дней»",
+      "Царство Польское"
     ],
     "examTakeaway": "Венский конгресс закрепил новый порядок в Европе; по почину Александра I монархи России, Австрии и Пруссии заключили Священный союз.",
     "textbookRefs": [
@@ -130,6 +371,21 @@
       {
         "sourceId": "bogdanovich-alexander-t5",
         "citationDetail": "по оглавлению тома",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "hr-vienna-congress",
+        "citationDetail": "статья целиком",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "fn-waterloo-lentz",
+        "citationDetail": "статья целиком",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "mjp-poland-1815",
+        "citationDetail": "текст хартии",
         "certainty": "S"
       }
     ],
@@ -217,13 +473,31 @@
           "certainty": "V"
         }
       }
+    ],
+    "causeEffect": [
+      {
+        "cause": "Открытие Лицея (1811)",
+        "effect": "Лицеист первого набора — через три года его стихи слушает Державин."
+      },
+      {
+        "cause": "Парижский мир (1814)",
+        "effect": "Статья 32 Парижского мира созывает конгресс в Вене."
+      },
+      {
+        "cause": "Сто дней (1815)",
+        "effect": "Против вернувшегося Наполеона 25 марта оформлена седьмая коалиция."
+      },
+      {
+        "cause": "Венский конгресс (1815)",
+        "effect": "По решениям конгресса Россия получает значительную часть Польши с Варшавой — Царство Польское."
+      }
     ]
   },
   "quizzes": [],
   "date": {
-    "start": "1815-06-09",
+    "start": "1814-11-01",
     "precision": "day",
-    "end": "1815-09-26"
+    "end": "1815-11-27"
   },
   "place": {
     "name": "Вена",
