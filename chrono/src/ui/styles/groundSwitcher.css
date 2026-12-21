@@ -62,3 +62,5 @@
 }
 /* a picture or a sheet laid over the whole screen covers the cities' switch as well */
 body:has(.cg-pics:not([hidden])) .cg-switch{visibility:hidden}
+/* the projector shows the picture, the time and one line: the cities' switch steps out with the tabs */
+body:has(.cg-lesson) .cg-switch[data-mode=globe]{visibility:hidden}

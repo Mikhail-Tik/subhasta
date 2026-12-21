@@ -19,7 +19,9 @@
 .cg-fig-event i::before,.cg-fig-event i::after{content:"";position:absolute;left:50%;top:-.05rem;width:1.5px;height:.9rem;background:currentColor;transform-origin:50% 50%}
 .cg-fig-event i::before{transform:rotate(45deg)}
 .cg-fig-event i::after{transform:rotate(-45deg)}
-.cg-fig-live{color:var(--vermilion)}
+.cg-fig-live{color:var(--parchment);font-weight:600}
+/* a fight under way: the cross in vermilion, the name in parchment — red type on the ochre land reads as a smudge */
+.cg-fig-live i{color:#E2563F}
 .cg-fig:hover span{color:var(--gold)}
 .cg-fig:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
 
