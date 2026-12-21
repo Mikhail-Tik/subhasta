@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v75 (21 Dec 2026): ChronoGlobe — every person of the cartridge has a road but one.** `tools/gen_stops_1812.py` re-run after
+  the epoch (Bennigsen and Miloradovich gain Eylau, Friedland, Austerlitz, Leipzig; an event known only to the month gives no
+  stop). Sourced stops for Karamzin (Tver, 15–19 March 1811 o. s., and leaving Moscow «въ тотъ день, когда наша армія предала ее
+  въ жертву непріятелю» — Pogodin 1866, pp. 78, 79, 102, read on the page images), Rostopchin (Ségur 1871), Macdonald (Rousset
+  1892; napoleon.org), A. A. Tuchkov (БРЭ) and Charles XIII at Örebro (Barton 1921); v71 takes `extra_stops`. 52 people, 136
+  stops; only the Prince Regent has none yet.
 - **v74 (21 Dec 2026): ChronoGlobe — a line of the epoch through its words.** `EpochRef` takes a third kind, `node` (a document
   of «В это же время»), so a thread may run through texts as well as events: «Русское слово эпохи» goes Karamzin in Paris (1790)
   → Radishchev → Derzhavin's «Снигирь» → Karamzin's note (1811) → the Lyceum → Zhukovsky at Tarutino → Krylov → Batyushkov on
