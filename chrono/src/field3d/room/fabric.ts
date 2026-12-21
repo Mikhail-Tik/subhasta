@@ -422,12 +422,15 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: RoomScene['v
     setView(top, low, inside) { uniforms.uSkyTop.value.copy(top); uniforms.uSkyLow.value.copy(low); uniforms.uInside.value = inside ? 1 : 0; },
     paint(size) {
       const order = [...materials.keys()].filter((k) => TILE[k]).sort((a, b) => (area.get(b) ?? 0) - (area.get(a) ?? 0));
-      for (const kind of order) {
-        void requestSurface(kind, size).then((surface) => {
+      /* the painted surfaces are laid on together: a material that gains its first map is compiled again (new defines), and
+         one stall when they are all in is better than a stall for every surface as it arrives while the viewer walks */
+      void Promise.all(order.map((kind) => requestSurface(kind, size).then((surface) => ({ kind, surface }), () => ({ kind, surface: null })))).then((all) => {
+        for (const { kind, surface } of all) {
           const material = materials.get(kind);
-          if (!surface || disposed || !material) return;
+          if (!surface || disposed || !material) continue;
           const t = texturesOf(surface);
           textures.push(t.map, t.normalMap);
+          const fresh = !material.map || !material.normalMap;
           material.map?.dispose(); material.normalMap?.dispose();
           material.map = t.map;
           material.normalMap = t.normalMap;
@@ -435,10 +438,10 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: RoomScene['v
           material.normalScale.set(r, r);
           material.color.set(0xffffff);
           material.roughness = 1;
-          material.needsUpdate = true;
+          if (fresh) material.needsUpdate = true;   /* a new size of the same maps keeps the program */
           painted++;
-        });
-      }
+        }
+      });
     },
     get painted() { return painted; },
     animated: !!built?.animated,

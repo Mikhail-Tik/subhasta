@@ -26,7 +26,8 @@ function workers(): Worker[] {
 }
 function settle(kind: Material, size: number, s: Surface | null) {
   const key = kind + '@' + size;
-  if (s) cache.set(key, s);
+  /* one size of a material is kept (8 MB at 1024): a change of tier replaces it, so a long show through every scene stays bounded */
+  if (s) { for (const k of cache.keys()) if (k.startsWith(kind + '@')) cache.delete(k); cache.set(key, s); }
   for (const f of pending.get(key) ?? []) f(s);
   pending.delete(key);
 }
