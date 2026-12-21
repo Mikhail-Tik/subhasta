@@ -1,5 +1,102 @@
 [
  {
+  "id": "karamzin-paris-1790",
+  "chapterId": "roots",
+  "date": {
+   "start": "1790-04-15",
+   "precision": "month"
+  },
+  "regionId": "paris",
+  "lens": "literature",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Карамзин в Париже: революция как театр",
+  "context": "Апрель 1790 года, Париж. Двадцатитрёхлетний Н. М. Карамзин смотрит на революцию из зрительного зала — так он запишет это в «Письмах русского путешественника».",
+  "excerpt": {
+   "text": "Не думайте однако же, чтобы вся нация участвовала в трагедии, которая играется нынче во Франции. Едва ли сотая часть действует; все другие смотрят, судят, спорят, плачут или смеются, бьют в ладоши или освистывают, как в театре.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "karamzin-letters-1984",
+   "citationDetail": "с. 226 (письма из Парижа, апрель 1790)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Париж",
+   "coord": {
+    "lat": 48.8566,
+    "lng": 2.3522
+   }
+  },
+  "people": [
+   "karamzin"
+  ]
+ },
+ {
+  "id": "derzhavin-snigir-1800",
+  "chapterId": "roots",
+  "date": {
+   "start": "1800-05-15",
+   "precision": "month"
+  },
+  "regionId": "petersburg",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "poem",
+  "headline": "Державин: «Снигирь» на смерть Суворова",
+  "context": "Май 1800 года, Петербург. Суворов умер 6 (18) мая. Ручной снегирь поэта насвистывает военный марш, и Державин пишет на смерть полководца. Впервые напечатано в 1805 г.",
+  "excerpt": {
+   "text": "Что ты заводишь песню военну\nФлейте подобно, милый снигирь?\nС кем мы пойдем войной на Гиену?\nКто теперь вождь наш? Кто богатырь?",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "derzhavin-poems-1957",
+   "citationDetail": "с. 283 (первая строфа; по указателю и примечаниям издания)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.94,
+    "lng": 30.31
+   }
+  },
+  "people": [
+   "suvorov"
+  ]
+ },
+ {
+  "id": "tolstoy-austerlitz-sky",
+  "chapterId": "austerlitz",
+  "date": {
+   "start": "1805-12-02",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Толстой: небо над Аустерлицем",
+  "context": "Праценские высоты, 20 ноября (2 декабря) 1805 года — глазами романа. Князь Андрей падает со знаменем в руках. Л. Н. Толстой написал эту сцену через шестьдесят лет.",
+  "excerpt": {
+   "text": "Над ним не было ничего уже, кроме неба, — высокого неба, не ясного, но все-таки неизмеримо высокого, с тихо ползущими по нему серыми облаками.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "tolstoy-war-peace-1968",
+   "citationDetail": "т. 1, ч. 3, гл. XVI, с. 348",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Праценские высоты",
+   "coord": {
+    "lat": 49.128,
+    "lng": 16.762
+   }
+  },
+  "later": true
+ },
+ {
   "id": "versailles-entrevue-austerlitz-1805",
   "chapterId": "austerlitz",
   "date": {
@@ -124,6 +221,45 @@
   "later": true,
   "people": [
    "napoleon"
+  ]
+ },
+ {
+  "id": "talleyrand-erfurt-1808",
+  "chapterId": "finland",
+  "date": {
+   "start": "1808-10-15",
+   "precision": "month"
+  },
+  "regionId": "europe",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Талейран в Эрфурте: против нового союза",
+  "context": "Октябрь 1808 года, Эрфурт. Наполеон и Александр I встречаются, чтобы продлить тильзитский союз. Министр Наполеона Талейран, по его собственным мемуарам, тайно работает против этого.",
+  "excerpt": {
+   "text": "J'avoue que j'étais effrayé pour l'Europe d'une alliance de plus entre la France et la Russie.",
+   "lang": "fr",
+   "translation": {
+    "text": "Признаюсь, я страшился для Европы ещё одного союза между Францией и Россией.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "talleyrand-memoires-1891",
+   "citationDetail": "т. 1, с. 450",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Эрфурт",
+   "coord": {
+    "lat": 50.978,
+    "lng": 11.029
+   }
+  },
+  "people": [
+   "talleyrand",
+   "napoleon",
+   "alexander-i"
   ]
  },
  {
@@ -3633,6 +3769,40 @@
    }
   },
   "later": true
+ },
+ {
+  "id": "glinka-bunzlau-1813",
+  "chapterId": "campaign-1813",
+  "date": {
+   "start": "1813-05-01",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Глинка о смерти Кутузова: «Его уже нет!»",
+  "context": "19 апреля (1 мая) 1813 года, Альтенбург. Офицер Ф. Н. Глинка узнаёт, что 16 (28) апреля в Бунцлау умер М. И. Кутузов.",
+  "excerpt": {
+   "text": "…неумолимой судьбе или непостижимому провидению угодно было лишить нас великого человека!.. Его уже нет!.. В Бунцлау прекратилась жизнь мужа знаменитого.",
+   "lang": "ru",
+   "speaker": "Ф. Н. Глинка"
+  },
+  "provenance": {
+   "sourceId": "glinka-letters-1990",
+   "citationDetail": "с. 164 (запись «19 Апреля поутру. Альтенбург»)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Альтенбург",
+   "coord": {
+    "lat": 50.985,
+    "lng": 12.434
+   }
+  },
+  "people": [
+   "kutuzov"
+  ]
  },
  {
   "id": "jqa-leipzig-news-2-nov-1813",

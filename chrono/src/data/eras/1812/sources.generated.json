@@ -77,6 +77,16 @@
   "note": "Прочитано в электронной копии издания с отметками его страниц; с печатным экземпляром не сверено. Записки обработаны автором после войны."
  },
  {
+  "id": "derzhavin-poems-1957",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "Г. Р. Державин",
+  "title": "Стихотворения. Л.: Советский писатель, 1957 (Библиотека поэта, Большая серия, 2-е изд.)",
+  "year": 1957,
+  "url": "https://archive.org/details/1957_20230122",
+  "host": "facsimile",
+  "note": "Орфография современная — так в издании."
+ },
+ {
   "id": "dnevniki-1990-volkonsky",
   "sourceType": "memoir",
   "authorOrInstitution": "Д. М. Волконский",
@@ -124,6 +134,16 @@
   "host": "academic_edition"
  },
  {
+  "id": "glinka-letters-1990",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Ф. Н. Глинка",
+  "title": "Письма русского офицера. М.: Правда, 1990",
+  "year": 1990,
+  "url": "https://archive.org/details/B-001-038-828-ALL",
+  "host": "facsimile",
+  "note": "Орфография современная — так в издании."
+ },
+ {
   "id": "hansard-23",
   "sourceType": "archival_doc",
   "authorOrInstitution": "Парламент Соединённого Королевства",
@@ -152,6 +172,16 @@
   "url": "https://archive.org/details/memoirsofjohnqui02adam",
   "host": "facsimile",
   "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение). Даты дневника — по новому стилю."
+ },
+ {
+  "id": "karamzin-letters-1984",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Н. М. Карамзин",
+  "title": "Письма русского путешественника / Изд. подг. Ю. М. Лотман, Н. А. Марченко, Б. А. Успенский. Л.: Наука, 1984 (Литературные памятники)",
+  "year": 1984,
+  "url": "https://archive.org/details/1984_20230116",
+  "host": "facsimile",
+  "note": "Орфография современная — так в издании."
  },
  {
   "id": "krylov-pss",
@@ -393,6 +423,15 @@
   "note": "Журнал прочитан в цитате академической «Истории русской литературы», а не в самом номере."
  },
  {
+  "id": "talleyrand-memoires-1891",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Ш.-М. Талейран",
+  "title": "Mémoires du prince de Talleyrand, publiés avec une préface et des notes par le duc de Broglie. T. I. Paris: Calmann-Lévy, 1891",
+  "year": 1891,
+  "url": "https://archive.org/details/mmoirespubli01talluoft",
+  "host": "facsimile"
+ },
+ {
   "id": "tilsit-treaty-1807",
   "sourceType": "archival_doc",
   "authorOrInstitution": "Россия и Франция",
@@ -401,6 +440,15 @@
   "url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand2",
   "host": "facsimile",
   "note": "Текст статьи приведён так, как его даёт Богданович; орфография осовременена."
+ },
+ {
+  "id": "tolstoy-war-peace-1968",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "Л. Н. Толстой",
+  "title": "Война и мир. Т. 1–2. М.: Художественная литература, 1968 (Библиотека всемирной литературы, сер. 2, т. 113)",
+  "year": 1968,
+  "url": "https://archive.org/details/bvl-tom-113",
+  "host": "facsimile"
  },
  {
   "id": "us-statutes-2-755",

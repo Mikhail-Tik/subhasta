@@ -410,6 +410,49 @@
   },
   "prezidentskaya-biblioteka-im-76e362": {
    "same_as": "prezidentskaya-biblioteka-im-76e362"
+  },
+  "karamzin-letters-1984": {
+   "source_type": "memoir",
+   "author_or_institution": "Н. М. Карамзин",
+   "title": "Письма русского путешественника / Изд. подг. Ю. М. Лотман, Н. А. Марченко, Б. А. Успенский. Л.: Наука, 1984 (Литературные памятники)",
+   "year": 1984,
+   "url": "https://archive.org/details/1984_20230116",
+   "host": "facsimile",
+   "note": "Орфография современная — так в издании."
+  },
+  "derzhavin-poems-1957": {
+   "source_type": "literary_work",
+   "author_or_institution": "Г. Р. Державин",
+   "title": "Стихотворения. Л.: Советский писатель, 1957 (Библиотека поэта, Большая серия, 2-е изд.)",
+   "year": 1957,
+   "url": "https://archive.org/details/1957_20230122",
+   "host": "facsimile",
+   "note": "Орфография современная — так в издании."
+  },
+  "tolstoy-war-peace-1968": {
+   "source_type": "literary_work",
+   "author_or_institution": "Л. Н. Толстой",
+   "title": "Война и мир. Т. 1–2. М.: Художественная литература, 1968 (Библиотека всемирной литературы, сер. 2, т. 113)",
+   "year": 1968,
+   "url": "https://archive.org/details/bvl-tom-113",
+   "host": "facsimile"
+  },
+  "talleyrand-memoires-1891": {
+   "source_type": "memoir",
+   "author_or_institution": "Ш.-М. Талейран",
+   "title": "Mémoires du prince de Talleyrand, publiés avec une préface et des notes par le duc de Broglie. T. I. Paris: Calmann-Lévy, 1891",
+   "year": 1891,
+   "url": "https://archive.org/details/mmoirespubli01talluoft",
+   "host": "facsimile"
+  },
+  "glinka-letters-1990": {
+   "source_type": "memoir",
+   "author_or_institution": "Ф. Н. Глинка",
+   "title": "Письма русского офицера. М.: Правда, 1990",
+   "year": 1990,
+   "url": "https://archive.org/details/B-001-038-828-ALL",
+   "host": "facsimile",
+   "note": "Орфография современная — так в издании."
   }
  },
  "beats": [
@@ -2991,5 +3034,173 @@
   "Бетховен, «Победа Веллингтона» (Вена, декабрь 1813): точный день не прочитан; пойдёт в синхронию после сверки.",
   "Жуковский «Певец во стане русских воинов» и Крылов «Волк на псарне» (осень 1812): примечания академических изданий найдены (ФЭБ, РВБ) — пойдут узлами синхронии «Слово» с выдержкой из текста.",
   "Численность при Рущуке расходится (история.рф: 15 тыс.; Президентская библиотека: 46 тыс.) — в сцене не названа."
+ ],
+ "nodes": [
+  {
+   "id": "karamzin-paris-1790",
+   "chapter": "roots",
+   "region": "paris",
+   "lens": "literature",
+   "kind": "witness",
+   "form": "letter",
+   "date_ns": "1790-04-15",
+   "date_precision": "month",
+   "headline": "Карамзин в Париже: революция как театр",
+   "context": "Апрель 1790 года, Париж. Двадцатитрёхлетний Н. М. Карамзин смотрит на революцию из зрительного зала — так он запишет это в «Письмах русского путешественника».",
+   "excerpt": {
+    "text": "Не думайте однако же, чтобы вся нация участвовала в трагедии, которая играется нынче во Франции. Едва ли сотая часть действует; все другие смотрят, судят, спорят, плачут или смеются, бьют в ладоши или освистывают, как в театре.",
+    "lang": "ru"
+   },
+   "source": "karamzin-letters-1984",
+   "citation_detail": "с. 226 (письма из Парижа, апрель 1790)",
+   "flag": "V",
+   "place": {
+    "name": "Париж",
+    "lat": 48.8566,
+    "lng": 2.3522
+   },
+   "people": [
+    "karamzin"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Поиск по тексту копии (лист 229, колонтитул «226»): обе выборки совпали слово в слово; «играется нынче» проверено отдельным поиском. Ближайшие даты писем: «Париж, 2 Апреля, 1790»."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "derzhavin-snigir-1800",
+   "chapter": "roots",
+   "region": "petersburg",
+   "lens": "literature",
+   "kind": "reflection",
+   "form": "poem",
+   "date_ns": "1800-05-15",
+   "date_precision": "month",
+   "headline": "Державин: «Снигирь» на смерть Суворова",
+   "context": "Май 1800 года, Петербург. Суворов умер 6 (18) мая. Ручной снегирь поэта насвистывает военный марш, и Державин пишет на смерть полководца. Впервые напечатано в 1805 г.",
+   "excerpt": {
+    "text": "Что ты заводишь песню военну\nФлейте подобно, милый снигирь?\nС кем мы пойдем войной на Гиену?\nКто теперь вождь наш? Кто богатырь?",
+    "lang": "ru"
+   },
+   "source": "derzhavin-poems-1957",
+   "citation_detail": "с. 283 (первая строфа; по указателю и примечаниям издания)",
+   "flag": "V",
+   "place": {
+    "name": "Санкт-Петербург",
+    "lat": 59.94,
+    "lng": 30.31
+   },
+   "people": [
+    "suvorov"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Поиск по тексту копии (лист 298): «военну» и «вождь» подтверждены точным поиском слова (одно чтение давало «военную», «вожди»); строка «С кем мы пойдем войной на Гиену?» найдена отдельно."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "tolstoy-austerlitz-sky",
+   "chapter": "austerlitz",
+   "region": "army",
+   "lens": "literature",
+   "kind": "reflection",
+   "form": "prose",
+   "date_ns": "1805-12-02",
+   "headline": "Толстой: небо над Аустерлицем",
+   "context": "Праценские высоты, 20 ноября (2 декабря) 1805 года — глазами романа. Князь Андрей падает со знаменем в руках. Л. Н. Толстой написал эту сцену через шестьдесят лет.",
+   "excerpt": {
+    "text": "Над ним не было ничего уже, кроме неба, — высокого неба, не ясного, но все-таки неизмеримо высокого, с тихо ползущими по нему серыми облаками.",
+    "lang": "ru"
+   },
+   "source": "tolstoy-war-peace-1968",
+   "citation_detail": "т. 1, ч. 3, гл. XVI, с. 348",
+   "flag": "V",
+   "place": {
+    "name": "Праценские высоты",
+    "lat": 49.128,
+    "lng": 16.762
+   },
+   "later": true,
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Поиск по тексту копии (лист 355, номер страницы 348): чтения совпали; «пеба» в распознанном тексте — опечатка распознавания вместо «неба»."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "talleyrand-erfurt-1808",
+   "chapter": "finland",
+   "region": "europe",
+   "lens": "geopolitics",
+   "kind": "witness",
+   "form": "memoir",
+   "date_ns": "1808-10-15",
+   "date_precision": "month",
+   "headline": "Талейран в Эрфурте: против нового союза",
+   "context": "Октябрь 1808 года, Эрфурт. Наполеон и Александр I встречаются, чтобы продлить тильзитский союз. Министр Наполеона Талейран, по его собственным мемуарам, тайно работает против этого.",
+   "excerpt": {
+    "text": "J'avoue que j'étais effrayé pour l'Europe d'une alliance de plus entre la France et la Russie.",
+    "lang": "fr",
+    "translation": "Признаюсь, я страшился для Европы ещё одного союза между Францией и Россией.",
+    "translator": "перевод редакции"
+   },
+   "source": "talleyrand-memoires-1891",
+   "citation_detail": "т. 1, с. 450",
+   "flag": "V",
+   "place": {
+    "name": "Эрфурт",
+    "lat": 50.978,
+    "lng": 11.029
+   },
+   "people": [
+    "talleyrand",
+    "napoleon",
+    "alexander-i"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Поиск по тексту копии (лист 506, колонтитул «450»): два чтения совпали; после «Russie» в распознанном тексте запятая и «A mon sens» с прописной — фраза оборвана на «Russie»."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "glinka-bunzlau-1813",
+   "chapter": "campaign-1813",
+   "region": "army",
+   "lens": "geopolitics",
+   "kind": "witness",
+   "form": "letter",
+   "date_ns": "1813-05-01",
+   "headline": "Глинка о смерти Кутузова: «Его уже нет!»",
+   "context": "19 апреля (1 мая) 1813 года, Альтенбург. Офицер Ф. Н. Глинка узнаёт, что 16 (28) апреля в Бунцлау умер М. И. Кутузов.",
+   "excerpt": {
+    "text": "…неумолимой судьбе или непостижимому провидению угодно было лишить нас великого человека!.. Его уже нет!.. В Бунцлау прекратилась жизнь мужа знаменитого.",
+    "lang": "ru",
+    "speaker": "Ф. Н. Глинка"
+   },
+   "source": "glinka-letters-1990",
+   "citation_detail": "с. 164 (запись «19 Апреля поутру. Альтенбург»)",
+   "flag": "V",
+   "place": {
+    "name": "Альтенбург",
+    "lat": 50.985,
+    "lng": 12.434
+   },
+   "people": [
+    "kutuzov"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Поиск по тексту копии (лист 165, номер страницы 164): два чтения совпали слово в слово."
+   },
+   "evidence": "documented"
+  }
  ]
 }

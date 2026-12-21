@@ -21,6 +21,7 @@
    "tarutino",
    "maloyaroslavets",
    "berezina",
+   "campaign-1813",
    "leipzig"
   ],
   "stands": [
@@ -128,6 +129,16 @@
     }
    },
    {
+    "chapterId": "campaign-1813",
+    "place": {
+     "name": "Калиш",
+     "coord": {
+      "lat": 51.762,
+      "lng": 18.091
+     }
+    }
+   },
+   {
     "chapterId": "leipzig",
     "place": {
      "name": "Лейпциг",
@@ -151,6 +162,7 @@
    }
   },
   "activeIn": [
+   "roots",
    "paris",
    "vienna"
   ]
@@ -288,6 +300,7 @@
    "modernName": "Санкт-Петербург"
   },
   "activeIn": [
+   "roots",
    "neman",
    "smolensk",
    "borodino",
@@ -371,6 +384,7 @@
    }
   },
   "activeIn": [
+   "finland",
    "smolensk",
    "moscow",
    "maloyaroslavets",
@@ -384,6 +398,16 @@
      "coord": {
       "lat": 54.31,
       "lng": 26.85
+     }
+    }
+   },
+   {
+    "chapterId": "finland",
+    "place": {
+     "name": "Эрфурт",
+     "coord": {
+      "lat": 50.978,
+      "lng": 11.029
      }
     }
    },
