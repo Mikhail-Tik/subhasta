@@ -157,6 +157,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   `makerOf`: «Campe, Friedrich, 1777-1846 (artist)» → «Friedrich Campe, 1777–1846», the hand before the publisher, «изд. …» only
   when no hand is named, no markup or «vermeld op object»; tests in `tests/picture-label.test.ts`) and a cut catalogue title loses
   its «…». The catalogue records themselves are unchanged.
+  After that: Paris's foot controls (sound, pause, the hour) in Moscow's glass; a 1:1 scene's bar, sheet and steps on a wide
+  screen in the film's glass with a gold tint for what is on (`field3d/room/room.css`, a desktop block at the end); the globe
+  shows the 1:1 doors of two generations either side of the chapter (`main.ts` `timePins`, `DOOR_YEARS` 60), every door still in
+  «1:1 · Города». Passed on, not mine: the Borodino battle film opens at 02:09 at night with ~10 s of a near-black frame.
 - **v71.1 (21 Dec 2026): ChronoGlobe — reliability and desktop sharpness before the investor demo** (branch
   `claude/chrono-hardening`, merged when green). Failures now show: a failed relief read is retried after 2–30 s instead of
   every frame; a lost WebGL context (or a failure after the first frame) shows one sheet over the page with «Обновить
