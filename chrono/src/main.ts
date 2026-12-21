@@ -20,6 +20,7 @@ import { openEra } from './core/load';
 import { type EraCore, SHELF_NAMES, type Shelf, type ShelfName } from './core/shelves';
 import { FINDS } from './data/eras/page';
 import { groundAddress, readGroundAddress } from './core/groundAddress';
+import { readAddress, readPlace } from './core/address';
 import { onComparisonDay, comparisonMinute } from './core/comparison';
 import { europe, isBattle } from './ui/europe';
 import { groundSwitcher } from './ui/groundSwitcher';
@@ -1193,9 +1194,9 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       void switchTo(aligned, undefined, 'day');
       return;
     }
-    const target = /^#(read|film)-([a-z][a-z0-9-]*)$/.exec(location.hash);
+    const target = readPlace(location.hash);
     if (target) {
-      const id = target[2]!, how = target[1] === 'film' ? 'film' : 'read';
+      const { id, how } = target;
       const dest = routes.find(r => r.id === id);
       if (dest) {
         if (!stage.ready) shell.ready();
@@ -1220,22 +1221,17 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     void ensureGlobe().then(() => {
       if (token !== generation) return;
       if (deep && hash === initialHash) withRoom((r) => r.go(deep));
-      /* `#links-<kind>-<id>`: «Связи» of a thing of the cartridge */
-      const wantLinks = /^#links-([a-z]+)-([a-z0-9-]+)$/.exec(hash);
-      if (wantLinks) showLinks({ kind: wantLinks[1], id: wantLinks[2] } as EntityRef);
-      /* `#film-<battle>` (or `#film`): straight into a battle's film on its measured ground, from its first phase */
-      const wantFilm = /^#film(?:-([a-z][a-z0-9]*))?$/.exec(hash);
-      const f = wantFilm ? grounds.find((x) => !wantFilm[1] || x.battleId === wantFilm[1]) : undefined;
-      if (f) enterField(f.battleId, undefined, { film: true });
-      /* `#ground` (or `#ground-<battle>-<HHMM>-<eyes>`): straight onto a measured battlefield; `#plan-<battle>`: onto its plan */
-      const wantGround = /^#ground(?:-([a-z][a-z0-9]*(?:-18(?:12|25))?))?(?:-(\d{4}))?(?:-([a-z]+))?$/.exec(hash);
-      const wantPlan = /^#plan-([a-z][a-z0-9]*(?:-18(?:12|25))?)(?:-(\d{4}))?$/.exec(hash);
-      const g = wantGround ? grounds.find((x) => !wantGround[1] || x.battleId === wantGround[1]) : undefined;
-      if (g) enterField(g.battleId, wantGround![2], { ground: true, eyes: wantGround![3] ?? '' });
-      /* `#scene-<id>`: a scene after a painting */
-      const wantScene = /^#scene-([a-z0-9-]+)$/.exec(hash);
-      if (wantScene) openScene(wantScene[1]!);
-      else if (wantPlan && ix.fields.has(wantPlan[1]!)) enterField(wantPlan[1]!, wantPlan[2]);
+      /* the forms of a link the globe opens (core/address.ts) */
+      const want = readAddress(hash);
+      if (want?.kind === 'links') showLinks(want.ref as EntityRef);
+      else if (want?.kind === 'film') {
+        const f = grounds.find((x) => !want.battle || x.battleId === want.battle);
+        if (f) enterField(f.battleId, undefined, { film: true });
+      } else if (want?.kind === 'ground') {
+        const g = grounds.find((x) => !want.battle || x.battleId === want.battle);
+        if (g) enterField(g.battleId, want.time, { ground: true, eyes: want.eyes });
+      } else if (want?.kind === 'scene') openScene(want.id);
+      else if (want?.kind === 'plan' && ix.fields.has(want.battle)) enterField(want.battle, want.time);
       dirty = true;
     });
   }

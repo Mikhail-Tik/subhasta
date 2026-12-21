@@ -11,6 +11,9 @@ import { formatDual, formatDualDay, formatHour, formatMonths, hoursOf } from '..
 import { award, newScore } from '../src/core/pauses';
 import { hashOf, pinsOf, routeOfHash, type Route } from '../src/ui/roomdoor';
 import { Resolution } from '../src/field3d/shared/quality';
+import { readAddress, readPlace } from '../src/core/address';
+import { GROUNDS } from '../src/data/eras';
+import { readGrounds } from '../src/field3d/manifest';
 
 const ix = loadEra(era1812);
 const copy = <T>(x: T): T => JSON.parse(JSON.stringify(x)) as T;
@@ -174,5 +177,31 @@ describe('the picture on a desktop', () => {
     expect(new Resolution('auto', false, true).ratio(1170, 2532, 3)).toBeCloseTo(Math.sqrt(800_000 / (1170 * 2532)), 6);
     expect(new Resolution('auto', true, false).ratio(1920, 1080, 1)).toBeCloseTo(Math.sqrt(220_000 / (1920 * 1080)), 6);
     expect(new Resolution('mid', false, false).ratio(1920, 1080, 1)).toBeCloseTo(Math.sqrt(1_350_000 / (1920 * 1080)), 6);
+  });
+});
+
+describe('the other forms of a link', () => {
+  const battles = readGrounds(GROUNDS['war-1812']).map((g) => g.battleId);
+  it('name every measured battlefield, the ones with a season in their id too', () => {
+    expect(battles).toEqual(expect.arrayContaining(['borodino', 'paris-1812', 'senate-1825']));
+    for (const id of battles) {
+      expect(readAddress(`#ground-${id}`)).toEqual({ kind: 'ground', battle: id, eyes: '' });
+      expect(readAddress(`#ground-${id}-1030-kutuzov`)).toEqual({ kind: 'ground', battle: id, time: '1030', eyes: 'kutuzov' });
+      expect(readAddress(`#plan-${id}`)).toEqual({ kind: 'plan', battle: id });
+      expect(readAddress(`#plan-${id}-0600`)).toEqual({ kind: 'plan', battle: id, time: '0600' });
+      expect(readPlace(`#film-${id}`)).toEqual({ kind: 'place', how: 'film', id });
+      expect(readPlace(`#read-${id}`)).toEqual({ kind: 'place', how: 'read', id });
+    }
+  });
+  it('read «Связи», a film, a scene, and nothing else', () => {
+    expect(readAddress('#links-person-kutuzov')).toEqual({ kind: 'links', ref: { kind: 'person', id: 'kutuzov' } });
+    expect(readAddress('#film')).toEqual({ kind: 'film' });
+    expect(readAddress('#film-borodino')).toEqual({ kind: 'film', battle: 'borodino' });
+    expect(readAddress('#ground')).toEqual({ kind: 'ground', eyes: '' });
+    expect(readAddress('#scene-raevsky-battery')).toEqual({ kind: 'scene', id: 'raevsky-battery' });
+    for (const h of ['', '#', '#borodino', '#p-kutuzov', '#plan-', '#ground-borodino-d1812-09-07-1030', '#scene-', '#links-person-', '#film-Borodino', '#plan-borodino-10:30'])
+      expect(readAddress(h)).toBeNull();
+    expect(readPlace('#read-')).toBeNull();
+    expect(readPlace('#film')).toBeNull();
   });
 });
