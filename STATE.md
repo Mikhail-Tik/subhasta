@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v73 (21 Dec 2026): ChronoGlobe — the epoch read on a real screen, and seven more voices.** The reading room's epoch pages
+  were looked at in headless Chromium at 1920 × 1080 (`@sparticuz/chromium` outside the repo): people, «Эпоха», «В это же
+  время» of the prologue read cleanly; stops no longer repeat their place, chapter rows of the epoch page date like events.
+  Seven voices checked against the page images, not only the OCR: Napoleon's proclamation after Austerlitz and the 30th
+  bulletin («des larmes de sang à Saint-Pétersbourg», Correspondance t. 11), Ermolov on the tsar after the rout (Записки, 1991),
+  Davydov at the Niemen and «1812 год стоял уже посреди нас» (Сочинения, 1962), Napoleon to Alexander, 6 April 1811 (t. 22),
+  Golfe-Juan (t. 28) — 147 nodes. The Enghien scene now names Russia's court mourning and two notes (Bogdanovich t. 1, p. 339).
 - **v72 (21 Dec 2026): ChronoGlobe — «В это же время» for the prologue and the epilogue.** Fourteen voices of 1789–1815, each
   copied from a scanned printed edition on archive.org and read twice through its full-text search (page from the running head
   or the page map): Karamzin in Paris (1790), the Rights of Man, art. 1 (Archives parlementaires), Radishchev's «Любани»,
