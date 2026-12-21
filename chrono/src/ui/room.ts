@@ -1170,7 +1170,7 @@ export class Room {
     if (r.kind === 'event') { const e = this.ix.chronicle.find((x) => x.id === r.id); if (e) return this.eventLine(e); }
     const c = this.ix.chapters.find((x) => x.id === r.id), row = el('p', 'cg-r-row');
     if (!c) return row;
-    row.append(el('span', 'cg-r-date', c.dateDisplay), this.action(`Глава «${c.title}»`, () => this.seekTo(c.narrativeBeats[0]?.date?.start ?? c.date.start), 'cg-a'));
+    row.append(el('span', 'cg-r-date', formatDual(c.date.start, c.date.end, '', this.ix.dual)), this.action(`Глава «${c.title}»`, () => this.seekTo(c.narrativeBeats[0]?.date?.start ?? c.date.start), 'cg-a'));
     return row;
   }
   /** What a thing grew from and what it led to, each passage in its own words with the source it rests on; and its lines. */
