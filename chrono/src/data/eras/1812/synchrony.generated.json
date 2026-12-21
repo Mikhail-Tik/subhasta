@@ -1,5 +1,39 @@
 [
  {
+  "id": "rights-of-man-art1-1789",
+  "chapterId": "roots",
+  "date": {
+   "start": "1789-08-20",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Декларация прав человека: статья 1",
+  "context": "20 августа 1789 года, Версаль. Национальное собрание принимает первую статью Декларации прав человека и гражданина. Вся Декларация будет готова через шесть дней.",
+  "excerpt": {
+   "text": "Art. 1er. Les hommes naissent et demeurent libres et égaux en droits. Les distinctions sociales ne peuvent être fondées que sur l'utilité commune.",
+   "lang": "fr",
+   "translation": {
+    "text": "Статья 1. Люди рождаются и остаются свободными и равными в правах. Общественные различия могут основываться лишь на общей пользе.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "archives-parlementaires-t8",
+   "citationDetail": "с. 463 (заседание 20 августа 1789 г.)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Версаль",
+   "coord": {
+    "lat": 48.805,
+    "lng": 2.12
+   }
+  }
+ },
+ {
   "id": "karamzin-paris-1790",
   "chapterId": "roots",
   "date": {
@@ -33,6 +67,37 @@
   ]
  },
  {
+  "id": "radishchev-lyubani-1790",
+  "chapterId": "roots",
+  "date": {
+   "start": "1790-05-15",
+   "precision": "month"
+  },
+  "regionId": "province",
+  "lens": "everyday",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Радищев: шесть дней барщины",
+  "context": "Май 1790 года, Петербург: в продажу выходит «Путешествие из Петербурга в Москву». В главе «Любани» пахарь работает на себя в воскресенье, потому что шесть дней в неделю отдаёт барину.",
+  "excerpt": {
+   "text": "— В неделе-то, барин, шесть дней, а мы шесть раз в неделю ходим на барщину; да под вечером возим оставшее в лесу сено на господский двор, коли погода хороша; а бабы и девки для прогулки ходят по праздникам в лес по грибы да по ягоды.",
+   "lang": "ru",
+   "speaker": "пахарь"
+  },
+  "provenance": {
+   "sourceId": "radishchev-1962",
+   "citationDetail": "с. 47 (глава «Любани»); о выходе книги в мае 1790 г. — вступительная статья, с. 3",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Любань",
+   "coord": {
+    "lat": 59.35,
+    "lng": 31.25
+   }
+  }
+ },
+ {
   "id": "derzhavin-snigir-1800",
   "chapterId": "roots",
   "date": {
@@ -63,6 +128,43 @@
   },
   "people": [
    "suvorov"
+  ]
+ },
+ {
+  "id": "remusat-coronation-1804",
+  "chapterId": "roots",
+  "date": {
+   "start": "1804-12-02",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Коронация глазами фрейлины: «как античная медаль»",
+  "context": "2 декабря 1804 года, Нотр-Дам. Фрейлина Жозефины г-жа де Ремюза видит, как император облачается к коронации.",
+  "excerpt": {
+   "text": "Arrivé à Notre-Dame, l'empereur demeura quelque temps à l'archevêché pour y revêtir ses grands habits, qui paraissaient l'écraser un peu. Sa petite taille se fondait sous cet énorme manteau d'hermine. Une simple couronne de laurier ceignait sa tête; il ressemblait à une médaille antique.",
+   "lang": "fr",
+   "translation": {
+    "text": "Прибыв в Нотр-Дам, император некоторое время оставался в архиепископском дворце, чтобы облачиться в парадные одежды, которые, казалось, его немного подавляли. Его небольшой рост терялся под огромной горностаевой мантией. Голову охватывал простой лавровый венок; он походил на античную медаль.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "remusat-memoires-t2",
+   "citationDetail": "т. 2, с. 71; дата — с. 68: «le 2 décembre, la cérémonie du couronnement eut lieu»",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Собор Парижской Богоматери",
+   "coord": {
+    "lat": 48.853,
+    "lng": 2.35
+   }
+  },
+  "people": [
+   "napoleon"
   ]
  },
  {
@@ -261,6 +363,74 @@
    "napoleon",
    "alexander-i"
   ]
+ },
+ {
+  "id": "rocca-spain-1808",
+  "chapterId": "finland",
+  "date": {
+   "start": "1808-11-15",
+   "precision": "month"
+  },
+  "regionId": "spain",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Французский гусар об испанцах: вера вместо дисциплины",
+  "context": "Ноябрь 1808 года, Арагон, дорога на Сарагосу. Гусарский офицер Рокка пишет, против кого воюет армия Наполеона в Испании.",
+  "excerpt": {
+   "text": "Les peuples de l'Espagne n'étaient généralement animés que par un sentiment de patriotisme religieux ; ils n'avaient aucune connaissance pratique de la discipline et des lois de la guerre.",
+   "lang": "fr",
+   "translation": {
+    "text": "Народы Испании были в целом одушевлены лишь чувством религиозного патриотизма; они не имели никакого практического понятия о дисциплине и законах войны.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "rocca-memoires-1814",
+   "citationDetail": "с. 36 (по отметкам страниц в распознанном тексте; конец ноября 1808 г. — по ходу рассказа о марше на Сарагосу)",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Алагон",
+   "coord": {
+    "lat": 41.77,
+    "lng": -1.12
+   }
+  }
+ },
+ {
+  "id": "marbot-saragossa-1809",
+  "chapterId": "finland",
+  "date": {
+   "start": "1809-02-15",
+   "precision": "month"
+  },
+  "regionId": "spain",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Сарагоса: каждый дом — крепость",
+  "context": "Начало 1809 года, вторая осада Сарагосы. Адъютант маршала Ланна Марбо объясняет, почему город берут не штурмом, а дом за домом.",
+  "excerpt": {
+   "text": "Attaquer de pareils hommes de vive force, dans une ville où chaque habitation était une forteresse, c'eût été renouveler la faute commise pendant le premier siège et s'exposer à de grandes pertes, sans aucune chance de succès.",
+   "lang": "fr",
+   "translation": {
+    "text": "Брать штурмом таких людей в городе, где каждый дом был крепостью, значило бы повторить ошибку первой осады и подвергнуться большим потерям без всякой надежды на успех.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "marbot-memoires-t2",
+   "citationDetail": "т. 2, с. 100 (глава «1809… Lannes est dirigé sur Saragosse», с. 94)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Сарагоса",
+   "coord": {
+    "lat": 41.656,
+    "lng": -0.877
+   }
+  }
  },
  {
   "id": "austro-french-alliance-14-march-1812",
@@ -3771,6 +3941,72 @@
   "later": true
  },
  {
+  "id": "batyushkov-neman-1813",
+  "chapterId": "campaign-1813",
+  "date": {
+   "start": "1813-01-13",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "poem",
+  "headline": "Батюшков: переход через Неман",
+  "context": "1 (13) января 1813 года русская армия переходит Неман — начинается заграничный поход. Неоконченное стихотворение К. Н. Батюшкова впервые напечатано в 1830 г.",
+  "excerpt": {
+   "text": "Снегами погребен, угрюмый Неман спал.\nРавнину льдистых вод, и берег опустелый,\nИ на берегу покинутые села\nТуманный месяц озарял.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "batyushkov-1955",
+   "citationDetail": "с. 187 («Переход русских войск через Неман 1 января 1813 года»); примечание: «Впервые — в «Славянине», 1830»",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Неман",
+   "coord": {
+    "lat": 54.9,
+    "lng": 23.9
+   }
+  }
+ },
+ {
+  "id": "kutuzov-dresden-1813",
+  "chapterId": "campaign-1813",
+  "date": {
+   "start": "1813-03-28",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "report",
+  "headline": "Кутузов царю: Дрезден взят",
+  "context": "16 (28) марта 1813 года. Кутузов доносит Александру I: русские войска очистили земли от Немана до Эльбы и накануне вошли в столицу Саксонии.",
+  "excerpt": {
+   "text": "Войска вашего императорского величества очистили от неприятеля все земли, между Неманом и Эльбою лежащие, вступили марта 15-го к неописанной радости жителей в Дрезден, столицу Саксонии.",
+   "lang": "ru",
+   "speaker": "М. И. Кутузов",
+   "addressee": "Александр I"
+  },
+  "provenance": {
+   "sourceId": "korobkov-kutuzov-1947",
+   "citationDetail": "док. № 508, с. 271; донесение от 16 [28] марта 1813 г.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Дрезден",
+   "coord": {
+    "lat": 51.0504,
+    "lng": 13.7373
+   }
+  },
+  "people": [
+   "kutuzov",
+   "alexander-i"
+  ]
+ },
+ {
   "id": "glinka-bunzlau-1813",
   "chapterId": "campaign-1813",
   "date": {
@@ -3802,6 +4038,76 @@
   },
   "people": [
    "kutuzov"
+  ]
+ },
+ {
+  "id": "glinka-lutzen-1813",
+  "chapterId": "campaign-1813",
+  "date": {
+   "start": "1813-05-02",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Глинка смотрит на Лютцен с замковой башни",
+  "context": "20 апреля (2 мая) 1813 года. Из замка в Цейце Ф. Н. Глинка следит за сражением при Лютцене, первым большим боем весенней кампании.",
+  "excerpt": {
+   "text": "С высоты древнего и величественного замка в Цейце смотрели мы на сражение, кипевшее на две отсюда мили. Долго гром рокотал на одном месте.",
+   "lang": "ru",
+   "speaker": "Ф. Н. Глинка"
+  },
+  "provenance": {
+   "sourceId": "glinka-letters-1990",
+   "citationDetail": "с. 166 (запись «20 Апреля, в 2 часа пополудни»)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Цейц",
+   "coord": {
+    "lat": 51.048,
+    "lng": 12.138
+   }
+  }
+ },
+ {
+  "id": "londonderry-leipzig-1813",
+  "chapterId": "leipzig",
+  "date": {
+   "start": "1813-10-19",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Лейпциг, 19 октября: государи на площади",
+  "context": "19 октября 1813 года. Британский генерал Чарльз Стюарт видит, как союзные государи входят в Лейпциг на следующий день после битвы.",
+  "excerpt": {
+   "text": "Their majesties, the Emperor of Russia and King of Prussia, and the Crown Prince of Sweden, each heading their respective troops, entered the town at different points, and met in the great square. The acclamations and rejoicings of the people are not to be described:",
+   "lang": "en",
+   "translation": {
+    "text": "Их величества император российский и король прусский, а также наследный принц шведский, каждый во главе своих войск, вступили в город с разных сторон и встретились на большой площади. Не описать восторженных кликов и ликования народа:",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "londonderry-narrative-1830",
+   "citationDetail": "с. 174 (между с. 173 и 175 копии); дата — с. 173: «On the 19th the town of Leipsic was attacked, and carried»",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лейпциг, Рыночная площадь",
+   "coord": {
+    "lat": 51.3406,
+    "lng": 12.3747
+   }
+  },
+  "people": [
+   "alexander-i",
+   "frederick-william-iii",
+   "karl-johan"
   ]
  },
  {

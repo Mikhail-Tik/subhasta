@@ -10,6 +10,25 @@
   "note": "Постраничная копия Google Books; выдержка сверена по изображению страницы."
  },
  {
+  "id": "archives-parlementaires-t8",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Национальное собрание Франции",
+  "title": "Archives parlementaires de 1787 à 1860, 1re série, t. VIII. Paris: Paul Dupont, 1875",
+  "year": 1875,
+  "url": "https://archive.org/details/archivesparlemen08pariuoft",
+  "host": "facsimile"
+ },
+ {
+  "id": "batyushkov-1955",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "К. Н. Батюшков",
+  "title": "Сочинения. М.: ГИХЛ, 1955",
+  "year": 1955,
+  "url": "https://archive.org/details/1955_20220404",
+  "host": "facsimile",
+  "note": "Орфография современная — так в издании."
+ },
+ {
   "id": "batyushkov-opyty",
   "sourceType": "literary_work",
   "authorOrInstitution": "К. Н. Батюшков",
@@ -184,6 +203,15 @@
   "note": "Орфография современная — так в издании."
  },
  {
+  "id": "korobkov-kutuzov-1947",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "М. И. Кутузов; под ред. Н. М. Коробкова",
+  "title": "Фельдмаршал Кутузов: Сборник документов и материалов. М.: Госполитиздат, 1947",
+  "year": 1947,
+  "url": "https://archive.org/details/feldmarshalkutuzov174518139",
+  "host": "facsimile"
+ },
+ {
   "id": "krylov-pss",
   "sourceType": "literary_work",
   "authorOrInstitution": "И. А. Крылов",
@@ -238,6 +266,15 @@
   "note": "Запись Библиотеки Конгресса; описание — по каталогу М. Д. Джордж (v. 9, no. 12228), помеченное библиотекой как непроверенное. Лист не оцифрован: изображения нет. «No known restrictions on publication»."
  },
  {
+  "id": "londonderry-narrative-1830",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Ч. Стюарт, маркиз Лондондерри (Charles William Vane), британский генерал",
+  "title": "Narrative of the War in Germany and France, in 1813 and 1814. London: H. Colburn and R. Bentley, 1830",
+  "year": 1830,
+  "url": "https://archive.org/details/narrativeofwarin00londuoft",
+  "host": "facsimile"
+ },
+ {
   "id": "madison-broadside-1812",
   "sourceType": "archival_doc",
   "authorOrInstitution": "Джеймс Мэдисон. Библиотека Конгресса США",
@@ -275,6 +312,15 @@
   "year": 1939,
   "url": "https://feb-web.ru/feb/pushkin/serial/v39/v39-125-.htm?cmd=p",
   "host": "academic_edition"
+ },
+ {
+  "id": "marbot-memoires-t2",
+  "sourceType": "memoir",
+  "authorOrInstitution": "М. де Марбо (M. de Marbot), адъютант маршала Ланна",
+  "title": "Mémoires du général baron de Marbot. T. II. Paris: E. Plon, Nourrit et Cie, 1891",
+  "year": 1891,
+  "url": "https://archive.org/details/mmoiresdugnralba02marb",
+  "host": "facsimile"
  },
  {
   "id": "metternich-papiere-1880-1",
@@ -353,6 +399,34 @@
   "year": 1959,
   "host": "academic_edition",
   "note": "Сверено по электронному изданию Русской виртуальной библиотеки (rvb.ru), которое воспроизводит печатное с его страницами."
+ },
+ {
+  "id": "radishchev-1962",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "А. Н. Радищев",
+  "title": "Путешествие из Петербурга в Москву. 2-е изд. М.: Детгиз, 1962 (Школьная библиотека)",
+  "year": 1962,
+  "url": "https://archive.org/details/B-001-037-679-ALL",
+  "host": "facsimile",
+  "note": "Орфография современная — так в издании."
+ },
+ {
+  "id": "remusat-memoires-t2",
+  "sourceType": "memoir",
+  "authorOrInstitution": "К. де Ремюза (Mme de Rémusat), фрейлина императрицы Жозефины",
+  "title": "Mémoires de Madame de Rémusat, 1802–1808, publiés par son petit-fils Paul de Rémusat. T. II. Paris: Calmann Lévy, 1880",
+  "year": 1880,
+  "url": "https://archive.org/details/memoiresdemadame0002paul",
+  "host": "facsimile"
+ },
+ {
+  "id": "rocca-memoires-1814",
+  "sourceType": "memoir",
+  "authorOrInstitution": "А.-Ж.-М. де Рокка (A.-J.-M. de Rocca), гусарский офицер",
+  "title": "Mémoires sur la guerre des Français en Espagne. Paris: Gide fils; H. Nicolle, 1814",
+  "year": 1814,
+  "url": "https://archive.org/details/mmoiressurlague00roccgoog",
+  "host": "facsimile"
  },
  {
   "id": "rostopchin-afishi-1889",
