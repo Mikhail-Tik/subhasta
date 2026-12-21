@@ -18,7 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
-<<<<<<< Updated upstream
+- **v74 (21 Dec 2026): ChronoGlobe — a line of the epoch through its words.** `EpochRef` takes a third kind, `node` (a document
+  of «В это же время»), so a thread may run through texts as well as events: «Русское слово эпохи» goes Karamzin in Paris (1790)
+  → Radishchev → Derzhavin's «Снигирь» → Karamzin's note (1811) → the Lyceum → Zhukovsky at Tarutino → Krylov → Batyushkov on
+  the Niemen → «В Париже росс!» → Pushkin before Derzhavin (1815). `tools/gen_frame_1812.py` checks node refs against the grid
+  and the epoch's confirmed voices; a document's page shows its lines; rows of an event known to the month read as a month.
+  The investor walk (`npm run walk`, Chromium from `@sparticuz/chromium`) is clean, 13 of 13 steps, at 1920 × 1080.
 - **Investor plan, stage 0 (21 Dec 2026) — the hand, the bar, the first seconds (1:1 scenes; no schema change).** The plan
   is the owner's doc «ChronoGlobe: план до показа инвесторам» (https://claude.ai/artifact/76a2s6aAjGMZSbMex9X14r): stages 0–4, the
   flagship «Петербург Достоевского 1866» proposed, six decisions asked (schema 2.7: weather, senses, economy, read, beats, sounds;
@@ -42,14 +47,6 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
     (`core.json` 313 → 414 KB and `index.js` 808 → 815 KB with the epoch 1789–1815 of v70–v71), **with the relief 1823 > 1800**,
     **titles over the globe 15.2 % > 15 %** (t = 0.25). Next: move the epoch's people and passages out of `core.json` into a part read
     on opening, then re-measure.
-=======
-- **v74 (21 Dec 2026): ChronoGlobe — a line of the epoch through its words.** `EpochRef` takes a third kind, `node` (a document
-  of «В это же время»), so a thread may run through texts as well as events: «Русское слово эпохи» goes Karamzin in Paris (1790)
-  → Radishchev → Derzhavin's «Снигирь» → Karamzin's note (1811) → the Lyceum → Zhukovsky at Tarutino → Krylov → Batyushkov on
-  the Niemen → «В Париже росс!» → Pushkin before Derzhavin (1815). `tools/gen_frame_1812.py` checks node refs against the grid
-  and the epoch's confirmed voices; a document's page shows its lines; rows of an event known to the month read as a month.
-  The investor walk (`npm run walk`, Chromium from `@sparticuz/chromium`) is clean, 13 of 13 steps, at 1920 × 1080.
->>>>>>> Stashed changes
 - **v73 (21 Dec 2026): ChronoGlobe — the epoch read on a real screen, and seven more voices.** The reading room's epoch pages
   were looked at in headless Chromium at 1920 × 1080 (`@sparticuz/chromium` outside the repo): people, «Эпоха», «В это же
   время» of the prologue read cleanly; stops no longer repeat their place, chapter rows of the epoch page date like events.
