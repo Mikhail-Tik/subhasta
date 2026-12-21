@@ -519,6 +519,54 @@
    "year": 1830,
    "url": "https://archive.org/details/narrativeofwarin00londuoft",
    "host": "facsimile"
+  },
+  "napoleon-corr-t11": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Наполеон I",
+   "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 11. Paris: H. Plon; J. Dumaine, 1863",
+   "year": 1863,
+   "url": "https://archive.org/details/correspondancede11napouoft",
+   "host": "facsimile"
+  },
+  "napoleon-corr-t22": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Наполеон I",
+   "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 22. Paris: H. Plon; J. Dumaine, 1867",
+   "year": 1867,
+   "url": "https://archive.org/details/correspondancede22napouoft",
+   "host": "facsimile"
+  },
+  "napoleon-corr-t28": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Наполеон I",
+   "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 28. Paris: H. Plon; J. Dumaine, 1869",
+   "year": 1869,
+   "url": "https://archive.org/details/correspondancede28napouoft",
+   "host": "facsimile"
+  },
+  "ermolov-1991": {
+   "source_type": "memoir",
+   "author_or_institution": "А. П. Ермолов",
+   "title": "Записки. 1798–1826 гг. М.: Высшая школа, 1991",
+   "year": 1991,
+   "url": "https://archive.org/details/1798-1826-..-1991",
+   "host": "facsimile"
+  },
+  "davydov-1962": {
+   "source_type": "memoir",
+   "author_or_institution": "Д. В. Давыдов",
+   "title": "Сочинения. М.: ГИХЛ, 1962 («Тильзит в 1807 году»)",
+   "year": 1962,
+   "url": "https://archive.org/details/1962_20220325",
+   "host": "facsimile"
+  },
+  "lagarde-1901": {
+   "source_type": "memoir",
+   "author_or_institution": "О. де Ла Гард-Шамбонас (A. de La Garde-Chambonas)",
+   "title": "Souvenirs du Congrès de Vienne 1814–1815, publiés avec introduction et notes par le comte Fleury. Paris: H. Vivien, 1901",
+   "year": 1901,
+   "url": "https://archive.org/details/souvenirsducong02gardgoog",
+   "host": "facsimile"
   }
  },
  "beats": [
@@ -688,7 +736,7 @@
    "chapter": "roots",
    "beat": {
     "id": "frame-enghien-1804",
-    "caption": "21 марта 1804 года, три часа ночи, ров Венсенского замка. Расстрелян герцог Энгиенский, похищенный в Бадене. Петербургский двор надевает траур.",
+    "caption": "21 марта 1804 года, три часа ночи, ров Венсенского замка. Расстрелян герцог Энгиенский, похищенный в Бадене. Петербургский двор надевает траур и шлёт две ноты протеста.",
     "what": "Расстрел герцога Энгиенского",
     "where": {
      "name": "Венсенский замок",
@@ -725,6 +773,11 @@
       "edition": "fn-third-coalition",
       "cite": "в Петербурге «la cour avait pris le deuil et avait mis le représentant de Napoléon en quarantaine»",
       "flag": "S"
+     },
+     {
+      "edition": "bogdanovich-alexander-t1",
+      "cite": "с. 339: «Государь наложилъ при дворѣ трауръ по герцогѣ ангіенскомъ и выразилъ свои чувства въ двухъ нотахъ»; первая — 7 мая н. ст., в Регенсбурге",
+      "flag": "V"
      }
     ],
     "people": [
@@ -3094,7 +3147,6 @@
   }
  ],
  "open": [
-  "Протест России против расстрела герцога Энгиенского (нота, отзыв поверенного в августе 1804 г.) — найден только в учебном материале без автора; в сцене не назван. Сверить по Богдановичу, т. 1.",
   "Старый стиль дат Дрездена (14–15 августа 1813) и второго Парижского мира (8 ноября 1815) — пересчёт, а не чтение источника.",
   "Смотр при Вертю (август/сентябрь 1815): единственный найденный источник (Ильяшенко, 2025) не в белом списке; сцена не поставлена.",
   "Бетховен, «Победа Веллингтона» (Вена, декабрь 1813): точный день не прочитан; пойдёт в синхронию после сверки.",
@@ -3555,6 +3607,251 @@
     "status": "confirmed",
     "by": "second reading",
     "note": "Поиск по тексту копии (лист 200): точный поиск фразы находит одно место; концовка подтверждена отдельно."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "napoleon-austerlitz-proclamation",
+   "chapter": "austerlitz",
+   "region": "army",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "order",
+   "date_ns": "1805-12-03",
+   "headline": "Наполеон армии: «Солдаты, я доволен вами»",
+   "context": "12 фримера XIV года (3 декабря 1805), Аустерлиц. Наутро после битвы Наполеон обращается к армии. Приказ печатает «Монитёр».",
+   "excerpt": {
+    "text": "Soldats, je suis content de vous. Vous avez, à la journée d'Austerlitz, justifié tout ce que j'attendais de votre intrépidité; vous avez décoré vos aigles d'une immortelle gloire.",
+    "lang": "fr",
+    "speaker": "Наполеон",
+    "translation": "Солдаты, я доволен вами. В день Аустерлица вы оправдали всё, чего я ждал от вашей неустрашимости; вы украсили своих орлов бессмертной славой.",
+    "translator": "перевод редакции"
+   },
+   "source": "napoleon-corr-t11",
+   "citation_detail": "№ 9537 «A l’armée», с. 443–444",
+   "flag": "V",
+   "place": {
+    "name": "Аустерлиц",
+    "lat": 49.153,
+    "lng": 16.876,
+    "modern": "Славков-у-Брна"
+   },
+   "people": [
+    "napoleon"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст копии и изображение страницы: с. 443–444 (листы 461–462): слова совпали; «ailles» в распознанном тексте — ошибка, на странице «aigles»."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "bulletin-30-austerlitz",
+   "chapter": "austerlitz",
+   "region": "army",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "bulletin",
+   "date_ns": "1805-12-03",
+   "headline": "30-й бюллетень: «кровавые слёзы» Петербургу",
+   "context": "3 декабря 1805 года, Аустерлиц. Официальный бюллетень Великой армии о победе — с угрозой в адрес русского двора.",
+   "excerpt": {
+    "text": "Cette journée coûtera des larmes de sang à Saint-Pétersbourg.",
+    "lang": "fr",
+    "translation": "Этот день будет стоить кровавых слёз Санкт-Петербургу.",
+    "translator": "перевод редакции"
+   },
+   "source": "napoleon-corr-t11",
+   "citation_detail": "№ 9541, 30e Bulletin de la Grande Armée, с. 452",
+   "flag": "V",
+   "place": {
+    "name": "Аустерлиц",
+    "lat": 49.153,
+    "lng": 16.876,
+    "modern": "Славков-у-Брна"
+   },
+   "people": [
+    "napoleon",
+    "alexander-i"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст копии и изображение страницы: с. 452: слова совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "ermolov-austerlitz-tsar",
+   "chapter": "austerlitz",
+   "region": "army",
+   "lens": "geopolitics",
+   "kind": "witness",
+   "form": "memoir",
+   "date_ns": "1805-12-02",
+   "headline": "Ермолов: царь на холме после разгрома",
+   "context": "20 ноября (2 декабря) 1805 года, поле Аустерлица. Артиллерист А. П. Ермолов видит Александра I после бегства союзной армии.",
+   "excerpt": {
+    "text": "При государе почти никого не было из приближенных, на лице его изображалась величайшая горесть, глаза были наполнены слезами. Здесь можно было видеть части почти всей армии, и если премудрая диспозиция нас разделила, то бегство соединило многих.",
+    "lang": "ru",
+    "speaker": "А. П. Ермолов"
+   },
+   "source": "ermolov-1991",
+   "citation_detail": "с. 57; дата — подпись к иллюстрации и примеч. 42 издания",
+   "flag": "V",
+   "place": {
+    "name": "Праценские высоты",
+    "lat": 49.128,
+    "lng": 16.762
+   },
+   "people": [
+    "alexander-i"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст копии и изображение страницы: с. 57: слова совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "davydov-tilsit-raft",
+   "chapter": "tilsit",
+   "region": "army",
+   "lens": "geopolitics",
+   "kind": "witness",
+   "form": "memoir",
+   "date_ns": "1807-06-25",
+   "headline": "Давыдов в подзорную трубку: свидание на Немане",
+   "context": "13 (25) июня 1807 года, берег Немана напротив Тильзита. Партизан будущего 1812 года Денис Давыдов смотрит, как Наполеон плывёт к павильону на плоту.",
+   "excerpt": {
+    "text": "Я глядел на него в подзорную трубку, хотя расстояние до противного берега было невелико и хотя оно, сверх того, уменьшалось по мере приближения барки к павильону.",
+    "lang": "ru",
+    "speaker": "Д. В. Давыдов"
+   },
+   "source": "davydov-1962",
+   "citation_detail": "с. 246; дата — с. 242: «Тринадцатого был этот торжественный и любопытный день» (июня, ст. ст.)",
+   "flag": "V",
+   "place": {
+    "name": "Неман у Тильзита",
+    "lat": 55.09,
+    "lng": 21.88,
+    "modern": "Советск"
+   },
+   "people": [
+    "napoleon",
+    "alexander-i"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст копии и изображение страницы: с. 246 (лист 274): слова совпали. Дата на подписи к иллюстрации («23 июня») расходится с текстом и не взята."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "davydov-1812-at-tilsit",
+   "chapter": "tilsit",
+   "region": "army",
+   "lens": "literature",
+   "kind": "witness",
+   "form": "memoir",
+   "date_ns": "1807-06-15",
+   "date_precision": "month",
+   "headline": "Давыдов: «1812 год стоял уже посреди нас»",
+   "context": "Июнь 1807 года, Тильзит. Французы любезны с русскими по приказу Наполеона. Давыдов, вспоминая эти дни, видит в них будущую войну.",
+   "excerpt": {
+    "text": "1812 год стоял уже посреди нас, русских, с своим штыком в крови по дуло, с своим ножом в крови по локоть.",
+    "lang": "ru",
+    "speaker": "Д. В. Давыдов"
+   },
+   "source": "davydov-1962",
+   "citation_detail": "с. 248",
+   "flag": "V",
+   "place": {
+    "name": "Тильзит",
+    "lat": 55.081,
+    "lng": 21.888,
+    "modern": "Советск"
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст копии и изображение страницы: с. 248 (лист 276): слова совпали; страница просмотрена ещё раз при сборке."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "napoleon-to-alexander-1811",
+   "chapter": "eve",
+   "region": "paris",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "letter",
+   "date_ns": "1811-04-06",
+   "headline": "Наполеон — Александру: «этот рок, что влечёт Европу»",
+   "context": "6 апреля 1811 года, Париж. Союз трещит, но Наполеон пишет царю, что останется его другом, даже если дойдёт до войны.",
+   "excerpt": {
+    "text": "Pour moi, je resterai l'ami de la personne de Votre Majesté, même quand cette fatalité qui entraîne l'Europe devrait un jour mettre les armes à la main à nos deux nations.",
+    "lang": "fr",
+    "speaker": "Наполеон",
+    "addressee": "Александр I",
+    "translation": "Что до меня, я останусь другом особы Вашего Величества, даже если тот рок, что влечёт Европу, однажды вложит оружие в руки обоих наших народов.",
+    "translator": "перевод редакции"
+   },
+   "source": "napoleon-corr-t22",
+   "citation_detail": "№ 17579, с. 41 (Paris, 6 avril 1811)",
+   "flag": "V",
+   "place": {
+    "name": "Париж",
+    "lat": 48.8566,
+    "lng": 2.3522
+   },
+   "people": [
+    "napoleon",
+    "alexander-i"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст копии и изображение страницы: с. 41 (лист 51): слова совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "golfe-juan-1815",
+   "chapter": "vienna",
+   "region": "paris",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "manifesto",
+   "date_ns": "1815-03-01",
+   "headline": "Бухта Жуан: «Победа двинется беглым шагом»",
+   "context": "1 марта 1815 года. Наполеон, бежавший с Эльбы, высаживается в бухте Жуан и обращается к армии. Начинаются Сто дней.",
+   "excerpt": {
+    "text": "La victoire marchera au pas de charge. L'aigle, avec les couleurs nationales, volera de clocher en clocher jusqu'aux tours de Notre-Dame.",
+    "lang": "fr",
+    "speaker": "Наполеон",
+    "translation": "Победа двинется беглым шагом. Орёл с национальными цветами полетит с колокольни на колокольню до самых башен Нотр-Дам.",
+    "translator": "перевод редакции"
+   },
+   "source": "napoleon-corr-t28",
+   "citation_detail": "№ 21682 «A l’armée», с. 4 (Golfe Jouan, 1er mars 1815; «D’après le placard primitif»)",
+   "flag": "V",
+   "place": {
+    "name": "Бухта Жуан",
+    "lat": 43.567,
+    "lng": 7.074,
+    "modern": "Гольф-Жуан"
+   },
+   "people": [
+    "napoleon"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст копии и изображение страницы: с. 3–4 (листы 13–14): слова и дата совпали."
    },
    "evidence": "documented"
   }

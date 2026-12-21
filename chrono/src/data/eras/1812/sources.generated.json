@@ -87,6 +87,15 @@
   "note": "Прочитан распознанный текст постраничной копии в Internet Archive."
  },
  {
+  "id": "davydov-1962",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Д. В. Давыдов",
+  "title": "Сочинения. М.: ГИХЛ, 1962 («Тильзит в 1807 году»)",
+  "year": 1962,
+  "url": "https://archive.org/details/1962_20220325",
+  "host": "facsimile"
+ },
+ {
   "id": "davydov-zapiski-1982",
   "sourceType": "memoir",
   "authorOrInstitution": "Д. В. Давыдов",
@@ -132,6 +141,15 @@
   "url": "https://www.booksite.ru/fulltext/182541/text.pdf",
   "host": "library",
   "note": "Сборник документов с архивными шифрами; прочитан в электронной библиотеке Вологодской областной научной библиотеки. Номера страниц взяты по текстовому слою копии."
+ },
+ {
+  "id": "ermolov-1991",
+  "sourceType": "memoir",
+  "authorOrInstitution": "А. П. Ермолов",
+  "title": "Записки. 1798–1826 гг. М.: Высшая школа, 1991",
+  "year": 1991,
+  "url": "https://archive.org/details/1798-1826-..-1991",
+  "host": "facsimile"
  },
  {
   "id": "gershenzon-batyushkov",
@@ -341,6 +359,33 @@
   "url": "https://archive.org/details/lettersjournalso01byro",
   "host": "facsimile",
   "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение)."
+ },
+ {
+  "id": "napoleon-corr-t11",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Наполеон I",
+  "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 11. Paris: H. Plon; J. Dumaine, 1863",
+  "year": 1863,
+  "url": "https://archive.org/details/correspondancede11napouoft",
+  "host": "facsimile"
+ },
+ {
+  "id": "napoleon-corr-t22",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Наполеон I",
+  "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 22. Paris: H. Plon; J. Dumaine, 1867",
+  "year": 1867,
+  "url": "https://archive.org/details/correspondancede22napouoft",
+  "host": "facsimile"
+ },
+ {
+  "id": "napoleon-corr-t28",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Наполеон I",
+  "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 28. Paris: H. Plon; J. Dumaine, 1869",
+  "year": 1869,
+  "url": "https://archive.org/details/correspondancede28napouoft",
+  "host": "facsimile"
  },
  {
   "id": "paris-capitulation-1814",

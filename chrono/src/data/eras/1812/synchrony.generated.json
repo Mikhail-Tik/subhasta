@@ -168,6 +168,40 @@
   ]
  },
  {
+  "id": "ermolov-austerlitz-tsar",
+  "chapterId": "austerlitz",
+  "date": {
+   "start": "1805-12-02",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Ермолов: царь на холме после разгрома",
+  "context": "20 ноября (2 декабря) 1805 года, поле Аустерлица. Артиллерист А. П. Ермолов видит Александра I после бегства союзной армии.",
+  "excerpt": {
+   "text": "При государе почти никого не было из приближенных, на лице его изображалась величайшая горесть, глаза были наполнены слезами. Здесь можно было видеть части почти всей армии, и если премудрая диспозиция нас разделила, то бегство соединило многих.",
+   "lang": "ru",
+   "speaker": "А. П. Ермолов"
+  },
+  "provenance": {
+   "sourceId": "ermolov-1991",
+   "citationDetail": "с. 57; дата — подпись к иллюстрации и примеч. 42 издания",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Праценские высоты",
+   "coord": {
+    "lat": 49.128,
+    "lng": 16.762
+   }
+  },
+  "people": [
+   "alexander-i"
+  ]
+ },
+ {
   "id": "tolstoy-austerlitz-sky",
   "chapterId": "austerlitz",
   "date": {
@@ -199,6 +233,84 @@
   "later": true
  },
  {
+  "id": "bulletin-30-austerlitz",
+  "chapterId": "austerlitz",
+  "date": {
+   "start": "1805-12-03",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "bulletin",
+  "headline": "30-й бюллетень: «кровавые слёзы» Петербургу",
+  "context": "3 декабря 1805 года, Аустерлиц. Официальный бюллетень Великой армии о победе — с угрозой в адрес русского двора.",
+  "excerpt": {
+   "text": "Cette journée coûtera des larmes de sang à Saint-Pétersbourg.",
+   "lang": "fr",
+   "translation": {
+    "text": "Этот день будет стоить кровавых слёз Санкт-Петербургу.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t11",
+   "citationDetail": "№ 9541, 30e Bulletin de la Grande Armée, с. 452",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Аустерлиц",
+   "coord": {
+    "lat": 49.153,
+    "lng": 16.876
+   },
+   "modernName": "Славков-у-Брна"
+  },
+  "people": [
+   "napoleon",
+   "alexander-i"
+  ]
+ },
+ {
+  "id": "napoleon-austerlitz-proclamation",
+  "chapterId": "austerlitz",
+  "date": {
+   "start": "1805-12-03",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "order",
+  "headline": "Наполеон армии: «Солдаты, я доволен вами»",
+  "context": "12 фримера XIV года (3 декабря 1805), Аустерлиц. Наутро после битвы Наполеон обращается к армии. Приказ печатает «Монитёр».",
+  "excerpt": {
+   "text": "Soldats, je suis content de vous. Vous avez, à la journée d'Austerlitz, justifié tout ce que j'attendais de votre intrépidité; vous avez décoré vos aigles d'une immortelle gloire.",
+   "lang": "fr",
+   "speaker": "Наполеон",
+   "translation": {
+    "text": "Солдаты, я доволен вами. В день Аустерлица вы оправдали всё, чего я ждал от вашей неустрашимости; вы украсили своих орлов бессмертной славой.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t11",
+   "citationDetail": "№ 9537 «A l’armée», с. 443–444",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Аустерлиц",
+   "coord": {
+    "lat": 49.153,
+    "lng": 16.876
+   },
+   "modernName": "Славков-у-Брна"
+  },
+  "people": [
+   "napoleon"
+  ]
+ },
+ {
   "id": "versailles-entrevue-austerlitz-1805",
   "chapterId": "austerlitz",
   "date": {
@@ -222,6 +334,74 @@
    "francis-i"
   ],
   "artworkId": "versailles-entrevue-austerlitz-1805"
+ },
+ {
+  "id": "davydov-1812-at-tilsit",
+  "chapterId": "tilsit",
+  "date": {
+   "start": "1807-06-15",
+   "precision": "month"
+  },
+  "regionId": "army",
+  "lens": "literature",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Давыдов: «1812 год стоял уже посреди нас»",
+  "context": "Июнь 1807 года, Тильзит. Французы любезны с русскими по приказу Наполеона. Давыдов, вспоминая эти дни, видит в них будущую войну.",
+  "excerpt": {
+   "text": "1812 год стоял уже посреди нас, русских, с своим штыком в крови по дуло, с своим ножом в крови по локоть.",
+   "lang": "ru",
+   "speaker": "Д. В. Давыдов"
+  },
+  "provenance": {
+   "sourceId": "davydov-1962",
+   "citationDetail": "с. 248",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Тильзит",
+   "coord": {
+    "lat": 55.081,
+    "lng": 21.888
+   },
+   "modernName": "Советск"
+  }
+ },
+ {
+  "id": "davydov-tilsit-raft",
+  "chapterId": "tilsit",
+  "date": {
+   "start": "1807-06-25",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Давыдов в подзорную трубку: свидание на Немане",
+  "context": "13 (25) июня 1807 года, берег Немана напротив Тильзита. Партизан будущего 1812 года Денис Давыдов смотрит, как Наполеон плывёт к павильону на плоту.",
+  "excerpt": {
+   "text": "Я глядел на него в подзорную трубку, хотя расстояние до противного берега было невелико и хотя оно, сверх того, уменьшалось по мере приближения барки к павильону.",
+   "lang": "ru",
+   "speaker": "Д. В. Давыдов"
+  },
+  "provenance": {
+   "sourceId": "davydov-1962",
+   "citationDetail": "с. 246; дата — с. 242: «Тринадцатого был этот торжественный и любопытный день» (июня, ст. ст.)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Неман у Тильзита",
+   "coord": {
+    "lat": 55.09,
+    "lng": 21.88
+   },
+   "modernName": "Советск"
+  },
+  "people": [
+   "napoleon",
+   "alexander-i"
+  ]
  },
  {
   "id": "tilsit-treaty-art-4",
@@ -431,6 +611,46 @@
     "lng": -0.877
    }
   }
+ },
+ {
+  "id": "napoleon-to-alexander-1811",
+  "chapterId": "eve",
+  "date": {
+   "start": "1811-04-06",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "letter",
+  "headline": "Наполеон — Александру: «этот рок, что влечёт Европу»",
+  "context": "6 апреля 1811 года, Париж. Союз трещит, но Наполеон пишет царю, что останется его другом, даже если дойдёт до войны.",
+  "excerpt": {
+   "text": "Pour moi, je resterai l'ami de la personne de Votre Majesté, même quand cette fatalité qui entraîne l'Europe devrait un jour mettre les armes à la main à nos deux nations.",
+   "lang": "fr",
+   "speaker": "Наполеон",
+   "addressee": "Александр I",
+   "translation": {
+    "text": "Что до меня, я останусь другом особы Вашего Величества, даже если тот рок, что влечёт Европу, однажды вложит оружие в руки обоих наших народов.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t22",
+   "citationDetail": "№ 17579, с. 41 (Paris, 6 avril 1811)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Париж",
+   "coord": {
+    "lat": 48.8566,
+    "lng": 2.3522
+   }
+  },
+  "people": [
+   "napoleon",
+   "alexander-i"
+  ]
  },
  {
   "id": "austro-french-alliance-14-march-1812",
@@ -4300,6 +4520,45 @@
   },
   "people": [
    "alexander-i"
+  ]
+ },
+ {
+  "id": "golfe-juan-1815",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1815-03-01",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "manifesto",
+  "headline": "Бухта Жуан: «Победа двинется беглым шагом»",
+  "context": "1 марта 1815 года. Наполеон, бежавший с Эльбы, высаживается в бухте Жуан и обращается к армии. Начинаются Сто дней.",
+  "excerpt": {
+   "text": "La victoire marchera au pas de charge. L'aigle, avec les couleurs nationales, volera de clocher en clocher jusqu'aux tours de Notre-Dame.",
+   "lang": "fr",
+   "speaker": "Наполеон",
+   "translation": {
+    "text": "Победа двинется беглым шагом. Орёл с национальными цветами полетит с колокольни на колокольню до самых башен Нотр-Дам.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t28",
+   "citationDetail": "№ 21682 «A l’armée», с. 4 (Golfe Jouan, 1er mars 1815; «D’après le placard primitif»)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Бухта Жуан",
+   "coord": {
+    "lat": 43.567,
+    "lng": 7.074
+   },
+   "modernName": "Гольф-Жуан"
+  },
+  "people": [
+   "napoleon"
   ]
  },
  {
