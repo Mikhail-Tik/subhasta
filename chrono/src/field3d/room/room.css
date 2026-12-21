@@ -121,3 +121,18 @@
 .rm-epoch b { color: #d4af37; font-weight: 500; min-width: 7.5em; font-size: 12px; }
 .rm-epoch:hover, .rm-epoch-here { color: #d4af37; }
 .rm-epoch-here::before { background: #d4af37; }
+
+/* a wide screen: the scene's bar, its sheet and its steps in the film's glass (ChronoGlobe's sheets): radius 10 outside, 7 inside,
+   what is on in a gold tint with gold type instead of a cream block, the hour in sans figures */
+@media (min-width:960px) and (min-height:551px){
+  .rm-bar{gap:2px;padding:4px 6px;border-radius:10px;background:rgba(9,12,18,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .rm-bar button{border-radius:7px;color:rgba(242,236,225,.86)}
+  .rm-bar button[aria-pressed=true],.rm-lenses button[aria-pressed=true]{color:var(--gold);background:rgba(212,175,55,.13)}
+  .rm-bar button:hover:not([aria-pressed=true]),.rm-bar button:focus-visible{color:var(--gold);background:rgba(212,175,55,.08)}
+  .rm-bar button:focus-visible{box-shadow:inset 0 0 0 1px rgba(212,175,55,.7)}
+  .rm-bar select{border-radius:6px;min-width:4.5rem}
+  .rm-clock .rm-mono{font:500 13px/1 var(--sans,system-ui);font-variant-numeric:tabular-nums;letter-spacing:.02em;color:rgba(242,236,225,.9)}
+  .rm-sheet{border-radius:10px;background:rgba(9,12,18,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .rm-steps button{border-radius:6px}
+  .rm-coach{border-radius:0 6px 6px 0}
+}
