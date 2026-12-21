@@ -18,6 +18,20 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v79 (21 Dec 2026): ChronoGlobe — the 1812 army in the 1:1 scenes: a general's coat and a grenadier; schema 2.7.**
+  Two dresses added to the scenes' schema (`types/sandbox.ts`, `ROOM_SCHEMA_VERSION = '2.7'`, additive over 2.6; all 15 scene files
+  renamed to 2.7) under the full autonomy the author gave on 21 Dec for the visual finish of 1812. `general-1812` after Viskovatov,
+  part 10, plate 1307 (generals of the grenadier regiments, 1807–1811): the dark-green coat on nine buttons cut away at the waist
+  with its tails, the red standing collar with gold, red cuffs, epaulettes with heavy bullion, the silver sash with tassels, white
+  breeches, jackboots, the sword (laid aside when seated). `grenadier-1812` after plate 1314 («Гренадер, 1809») and the decree of
+  1 Nov 1807 (p. 209): the grey greatcoat to the calf with red collar and straps, crossed white belts with their plate, knapsack,
+  pouch and side-arm, the kiver with the brass grenade «о трёх огнях» (1808, p. 211) and black plume, the musket with bayonet at
+  the order or on the shoulder, a moustache (`field3d/room/people.ts`: `dress1812`, a strap that follows the torso, `torsoRadius`).
+  Every figure's hair cap now tips back (brow open, nape covered). «Фили»: the ten generals in the new coat, each citing plate
+  1307; the naval officers outside replaced by a grenadier sentry at the porch, one walking the street with his musket shouldered
+  and two talking before the izba (reconstructions, say so); the gaps on uniforms and soldiers rewritten: the generals wear one
+  plate's coat (each had his own; some may have sat in frock coats; no orders), the kiver is the 1809 pattern (the 1812 pattern is
+  not yet read from a source). Checks: `npm run check` (499 tests), `npm run walk` clean at 1920×1080; screenshots at 1440 and 1920.
 - **v78 (21 Dec 2026): ChronoGlobe — the time machine flies in from the globe, and «Фили» as its flagship 1812 scene.**
   Arrival: choosing a 1:1 scene on the globe dives the globe camera down a great circle (`Stage.dive`, a smoothed log height with a
   lift in its middle) into a cloud driven by the dive's own progress; the scene then comes down from the sky through a haze in its
