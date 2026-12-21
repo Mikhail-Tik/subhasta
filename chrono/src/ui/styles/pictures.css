@@ -34,3 +34,6 @@
 @media (prefers-reduced-motion:reduce){.cg-pics-th{transition:none}}
 /* the room round the frame goes dark too: nothing of the globe's chrome reads through at the edges */
 .cg-pics:not([hidden]){box-shadow:0 0 0 100vmax rgba(7,9,13,.78)}
+/* the frame's corners and the arrows in the radius every sheet and panel uses */
+.cg-pics{border-radius:var(--r-box,10px)}
+.cg-pics-go{border-radius:6px}

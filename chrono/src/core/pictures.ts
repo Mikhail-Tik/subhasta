@@ -74,8 +74,44 @@ export function picturesOf(file: PictureFile | null, chapterId: string, beatIds:
   return out;
 }
 
-/** The caption on the screen: the Russian title, else the institution's own. */
-export const titleOf = (p: MuseumPicture): string => p.cap?.ru || p.title || p.cap?.en || '';
-/** «Автор · дата» as the record gives them; the date line of the harvest wins over the bare year. */
-export const makerOf = (p: MuseumPicture): string => [p.author?.split(';')[0]?.trim(), p.date || (p.year ? String(p.year) : '')].filter(Boolean).join(' · ');
+/** The caption on the screen: the Russian title, else the institution's own; a catalogue's «…» for a cut title stays with the record. */
+export const titleOf = (p: MuseumPicture): string => (p.cap?.ru || p.title || p.cap?.en || '').replace(/\s*(?:…|\.\.\.)$/, '');
+/* Roles a catalogue writes beside a name, in the languages of the nine collections; the hand that made the picture ranks first. */
+const MAKERS = /^(?:artist|painter|draughtsman|drawer|caricaturist|engraver|lithographer|etcher|printmaker|prentmaker|tekenaar|schilder|creator|cartographer|photographer|sculptor|medallist|author)$/i;
+const AGENTS = /^(?:publisher|uitgever|printer|drukker|vendor|verkoper|opgedragen aan|opgedragen door|dedicated to|dedicated by)$/i;
+
+/** One name of a catalogue record as a museum label writes it: «Campe, Friedrich, 1777-1846 (artist)» → «Friedrich Campe, 1777–1846»;
+ *  roles, «(vermeld op object)», places after the name and markup are left with the record. */
+export function labelName(raw: string): { name: string; role: string } {
+  let s = raw.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+  let role = '';
+  const lead = /^([a-zà-ÿ ]+):\s*/i.exec(s);
+  if (lead) { role = lead[1].trim(); s = s.slice(lead[0].length); }
+  s = s.replace(/\s*\((?:vermeld op object|mentioned on object)\)/gi, '');
+  const paren = /\s*\(([A-Za-z ]+)\)\s*$/.exec(s);
+  if (paren && (MAKERS.test(paren[1].trim()) || AGENTS.test(paren[1].trim()))) { role ||= paren[1].trim(); s = s.slice(0, paren.index); }
+  const tail = /[,.]?\s+(Artist|Author)\.?$|,\s*(creator|cartographer|photographer|engraver|publisher)$/i.exec(s);
+  if (tail) { role ||= (tail[1] || tail[2]); s = s.slice(0, tail.index); }
+  s = s.replace(/\s*,\s*(?:Parijs|Paris|London|Amsterdam|Turnhout|Harlingen|Engeland|Nederland|Russia)$/i, '');
+  s = s.replace(/^(\S+) \(([^()]*\1[^()]*)\)$/, '$2').replace(/^Francisco de Goya y Lucientes$/, 'Francisco de Goya');   // «Goya (Francisco de Goya y Lucientes)»
+  s = s.replace(/\s*\((?:[A-Z][a-z]+)\)\s*(?=,)/, '').replace(/\s+,/g, ',');                                               // «Williams, Charles (Ansell) , active»
+  s = s.replace(/\s*\(b\. (\d{4})\)$/, ', b. $1').replace(/^(.+), (Jr|Sr)\.$/, '$1 $2.');
+  /* «Last, First[, Sir], dates» → «First Last, dates» */
+  const m = /^([^,()]+),\s*([^,()0-9]+?)(?:,\s*(Sir))?(?:\s*,\s*((?:active |act\.\s?c?\.?\s?|b\. )?\d{3,4}[^,]*))?$/.exec(s);
+  if (m && !/\d/.test(m[2])) {
+    const first = m[2].trim(), last = m[1].trim();
+    s = `${m[3] ? m[3] + ' ' : ''}${first} ${last}${m[4] ? ', ' + m[4].trim() : ''}`;
+  }
+  s = s.replace(/(\d{4})\s*-\s*(\d{4}|after)/g, '$1–$2').replace(/, active /, ', работал ').replace(/, b\. (\d{4})$/, ', р. $1').replace(/ and /, ' и ');
+  s = s.replace(/\s*\((?:[A-Za-z]+,\s*)?(\d{4})[–-](\d{4})\)$/, ', $1–$2').replace(/\s+\(I\)$/, '');
+  return { name: s.trim(), role: role.toLowerCase() };
+}
+
+/** «Автор · дата» for the label: the maker's hand before the publisher's, the name in the order a reader says it; the date line of
+ *  the harvest wins over the bare year. An unnamed hand («anoniem», «Russian») gives no name. */
+export const makerOf = (p: MuseumPicture): string => {
+  const names = (p.author ?? '').split(';').map(labelName).filter((n) => n.name && !/^(?:anoniem|anonymous|onbekend|unknown|russian)$/i.test(n.name.split(',')[0]));
+  const hand = names.find((n) => !AGENTS.test(n.role)), house = names.find((n) => /^(?:publisher|uitgever|printer|drukker)$/i.test(n.role));
+  return [hand?.name ?? (house ? `изд. ${house.name}` : ''), p.date || (p.year ? String(p.year) : '')].filter(Boolean).join(' · ');
+};
 export const instOf = (p: MuseumPicture): string => p.inst.ru || p.inst.en || '';

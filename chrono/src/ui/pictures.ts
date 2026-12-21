@@ -107,7 +107,7 @@ export class PictureViewer {
     const k = ((i % n) + n) % n, p = this.list[k]!;
     this.shown = k;
     this.img.src = this.textures + p.src;
-    this.img.alt = `${titleOf(p)}${p.author ? `. ${p.author}` : ''}`;
+    this.img.alt = [titleOf(p), makerOf(p)].filter(Boolean).join('. ');
     if (p.w && p.h) { this.img.width = p.w; this.img.height = p.h; }
     this.count.textContent = `${this.chapterTitle()} · ${k + 1} из ${n}`;
     /* the museum label: what, who and when, where it is kept, on what terms; the rest under «Источник» */
