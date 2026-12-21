@@ -233,12 +233,20 @@ def make_tile(k, c, r):
     (a, b), *_ = np.linalg.lstsq(A, ink[sel], rcond=None)
     if not (0.2 < b < 3.0):          # a flat tile: no slope to fit by; the atlas's mean, and the usual contrast
         a, b = float(ink[sel].mean()) - 1.1 * float(hs_c[sel].mean()), 1.1
-    shade_c = np.clip(a + b * hs_c, 0.05, 1)
-    # the sharp hillshade keeps the level above's light and dark, and adds its own detail at 0.6 of its strength: at full strength
-    # the close tiles read as polished lumps beside the soft atlas
-    shade = np.clip(shade_c + 0.6 * b * (hs - hs_c), 0, 1)
+    # the light and dark at the atlas's scale are the atlas's own (its hillshade, blurred to that scale), so a tile meets its
+    # neighbours and the level under it with no step of brightness; the fit only sets how strong the sharp detail is
+    shade_c = np.clip(ndimage.gaussian_filter(ink, sigma), 0.05, 1)
+    # the sharp hillshade adds its own detail at 0.6 of its strength: at full strength the close tiles read as polished lumps
+    hp = 0.6 * b * (hs - hs_c)
+    # and no more contrast than the atlas's own, a little over: a sharper picture has more of it, and the bake's light reads
+    # every bit of it as polish
+    room = (1.15 * float(ink[sel].std())) ** 2 - float(shade_c[sel].var())
+    hs_sd = float(hp[sel].std())
+    if hs_sd > 0:
+        hp = hp * min(1.0, max(0.7, np.sqrt(max(room, 0.0)) / hs_sd))
+    shade = np.clip(shade_c + hp, 0, 1)
     # the relief's light and shade, carried down to the sharp pixels
-    lr = 0.4 * np.log(np.maximum(shade, 0.02) / shade_c)
+    lr = 0.3 * np.log(np.maximum(shade, 0.02) / shade_c)
     detail = np.exp(0.26 * np.tanh(lr / 0.26))      # a soft limit (≈ 0.77–1.30): no flat bands where the slope is steep
     out = np.clip(rgb * detail[..., None], 0, 1)
     # the coast where the elevations draw it. Natural Earth's coast is soft at this scale (a blend of sea and land a few kilometres
@@ -268,12 +276,20 @@ def make_tile(k, c, r):
         lw = ((wm < 0.02) & (d_out >= R)).astype(np.float32)
         if lw.sum() < 50:
             lw = (wm < 0.02).astype(np.float32)
-        lsum = ndimage.gaussian_filter(lw, big) + 1e-4
-        land_col = np.stack([ndimage.gaussian_filter(out[..., i] * lw, big) for i in range(3)], -1) / lsum[..., None]
+        near = max(3.0, R / 3)       # the land just inland, not the tile's whole land
+        lsum = ndimage.gaussian_filter(lw, near) + 1e-4
+        land_col = np.stack([ndimage.gaussian_filter(rgb[..., i] * lw, near) for i in range(3)], -1) / lsum[..., None]
+        far = ndimage.gaussian_filter(lw, big) + 1e-4
+        far_col = np.stack([ndimage.gaussian_filter(rgb[..., i] * lw, big) for i in range(3)], -1) / far[..., None]
+        wl = np.clip(lsum / 0.05, 0, 1)[..., None]     # where no land lies within reach of the near blur, the wider one
+        land_col = land_col * wl + far_col * (1 - wl)
         fix_sea = corridor & water & (wm < 0.9)     # where Natural Earth already paints clear sea, its own colour stays
         fix_land = corridor & ~water
         out[fix_sea] = sea_col[fix_sea]
-        out[fix_land] = (land_col * detail[..., None])[fix_land]
+        # land the elevations put where Natural Earth paints a blend of sea and land takes the nearby land's colour only as far as
+        # the blend is blue; a pixel already painted as land keeps its own colour and its own light (no flat band along the coast)
+        blue = np.maximum(np.clip(wm / 0.15, 0, 1), np.clip(1 - d_out / (0.6 * R), 0, 1))[..., None]   # and Natural Earth's pale halo along its coast
+        out[fix_land] = (out * (1 - blue) + land_col * detail[..., None] * blue)[fix_land]
         shade[water] = ink[water]
     return np.clip(out, 0, 1), shade
 

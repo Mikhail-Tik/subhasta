@@ -91,6 +91,7 @@ uniform sampler2D baked, bakedHigh, fadeHigh, fineAtlas;
 uniform vec4 fineRect[FINE_SLOTS];   /* levels 2–6: where each place's tile lies on the earth (u0, v0, u1, v1), coarse to fine */
 uniform vec4 fineAt[FINE_SLOTS];     /* and where it lies in the fine picture (x, y, w, h in its uv) */
 uniform float fineFade[FINE_SLOTS];
+uniform vec4 fineEdge[FINE_SLOTS];   /* 1 where a side has no tile of its level beside it: west, south, east, north */
 uniform float fineOn, highOn;
 uniform vec3 sun, camP, haze, tint;
 uniform float snow, saturation, exposure;
@@ -110,7 +111,10 @@ void main(){
     vec4 a = fineAt[i];
     /* half a pixel in from the place's edge: the neighbouring place is another tile */
     vec2 q = a.xy + clamp(p, vec2(.5 / 512.), vec2(1. - .5 / 512.)) * a.zw;
-    b = mix(b, texture2D(fineAtlas, q), f);
+    vec4 eg = fineEdge[i];
+    float e = mix(1., smoothstep(0., .08, p.x), eg.x) * mix(1., smoothstep(0., .08, p.y), eg.y)
+            * mix(1., smoothstep(1., .92, p.x), eg.z) * mix(1., smoothstep(1., .92, p.y), eg.w);
+    b = mix(b, texture2D(fineAtlas, q), f * e);
   }
   float water = b.a;
   float l = lum(b.rgb);

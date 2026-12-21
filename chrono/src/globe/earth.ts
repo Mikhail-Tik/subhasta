@@ -103,6 +103,7 @@ export class Earth {
         fineRect: { value: Array.from({ length: MAX_SLOTS }, () => new THREE.Vector4(0, 0, 0, 0)) },
         fineAt: { value: Array.from({ length: MAX_SLOTS }, () => new THREE.Vector4(0, 0, 0, 0)) },
         fineFade: { value: new Array<number>(MAX_SLOTS).fill(0) },
+        fineEdge: { value: Array.from({ length: MAX_SLOTS }, () => new THREE.Vector4(0, 0, 0, 0)) },
         sun: { value: new THREE.Vector3(1, 0, 0) }, camP: { value: new THREE.Vector3() },
         haze: { value: new THREE.Vector3(0.7, 0.6, 0.5) }, tint: { value: new THREE.Vector3(0.56, 0.52, 0.42) },
         snow: { value: 0 }, saturation: { value: 1 }, exposure: { value: 1 },
@@ -239,13 +240,21 @@ export class Earth {
   /** The uniforms of the fine places, coarse to fine, so that a finer tile is drawn over a coarser one. */
   private writeSlots(): void {
     const u = this.material.uniforms, rect = u.fineRect!.value as THREE.Vector4[], at = u.fineAt!.value as THREE.Vector4[], fade = u.fineFade!.value as number[];
+    const edge = u.fineEdge!.value as THREE.Vector4[];
     const placed = this.slots.filter((t): t is Tile => !!t && t.baked).sort((p, q) => p.level - q.level);
     const W = this.fineGrid.cols * FINE.px, H = this.fineGrid.rows * FINE.px;
+    /* a side with no tile of the same level beside it fades into the level under it, so the finer tile has no hard edge */
+    const shown = new Set(placed.filter((t) => t.fade > 0).map((t) => t.key));
+    const open = (t: Tile, dc: number, dr: number): number => {
+      const n = Math.round(360 / (45 / 2 ** t.level));
+      return shown.has(`${t.level}:${(t.c + dc + n) % n}_${t.r + dr}`) ? 0 : 1;
+    };
     for (let i = 0; i < MAX_SLOTS; i++) {
       const t = placed[i];
       if (!t) { fade[i] = 0; continue; }
       rect[i]!.set(...t.world);
       at[i]!.set(t.px.x / W, t.px.y / H, FINE.px / W, FINE.px / H);
+      edge[i]!.set(open(t, -1, 0), open(t, 0, 1), open(t, 1, 0), open(t, 0, -1));   /* west, south, east, north */
       fade[i] = t.fade;
     }
     this.changed = true;
