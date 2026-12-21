@@ -93,6 +93,8 @@ export class Stage {
   private cam: Pose | null = null;
   /* «Облёт»: the viewer's own pose (want) and the one drawn (now), brought together on a spring; `rise` for a flight to a place */
   private free: { want: Pose; now: Pose; tau: number; rise: boolean } | null = null;
+  /** the dive to a 1:1 scene (`dive`): a scripted flight from the pose drawn to a few kilometres over the place */
+  private diving: { from: Pose; to: Pose; t: number; span: number; done: () => void } | null = null;
   /** the pose of the last frame before the screen's own allowances (a tall screen's wider lens): where free flight starts */
   private lastRaw: Pose | null = null;
   private readonly probe = new THREE.PerspectiveCamera(35, 1, 0.004, 400);
@@ -275,6 +277,7 @@ export class Stage {
   /** «К фильму»: the film's camera comes back on the spring every flight takes, from where the viewer left it. */
   leaveFree(): void {
     if (!this.free) return;
+    if (this.diving) { const d = this.diving; this.diving = null; d.done(); }
     this.cam = { ...this.free.now };
     this.free = null; this.grab = null;
     this.hand.idle = 9;
@@ -289,6 +292,21 @@ export class Stage {
     f.want.pitch = Math.min(f.want.pitch, this.maxPitch(f.want.distance));
     f.tau = 0.55; f.rise = true;
   }
+  /** The dive into a 1:1 scene of the time machine: from wherever the camera is, one cinematic curve — eased at both ends, rising
+   *  over a long hop, the tilt coming down towards the horizon in its second half — to a few kilometres over the place. It ends in
+   *  free flight at rest there; the promise settles as it arrives (or at once, with nothing drawn, when there is no globe). */
+  dive(lat: number, lng: number, ms = 2800): Promise<void> {
+    if (this.battle) return Promise.resolve();
+    this.enterFree();
+    const f = this.free;
+    if (!f) return Promise.resolve();
+    const from: Pose = { ...f.now }, to: Pose = { lat, lng, distance: FREE_MIN_KM, pitch: 64, bearing: from.bearing, fov: from.fov };
+    this.diving?.done();
+    Object.assign(f.want, to);
+    return new Promise((done) => { this.diving = { from, to, t: 0, span: ms, done }; });
+  }
+  /** How far the dive has come, 0..1; 1 with no dive. */
+  get diveProgress(): number { return this.diving ? clamp(this.diving.t / this.diving.span) : 1; }
   /** Nearer or farther about a point of the screen: the point of the Earth under it stays under it. */
   zoomAt(x: number, y: number, factor: number, direct = true): void {
     this.enterFree();
@@ -308,6 +326,24 @@ export class Stage {
   /** The free camera on its spring: direct gestures set both poses at once, a flight eases. */
   private stepFree(dt: number): Pose {
     const f = this.free!, c = f.now, g = f.want;
+    const d = this.diving;
+    if (d) {
+      /* the dive: along the great circle on a smootherstep; the height in log space with a lift in the middle of a long hop (the
+         wider the hop against the height, the higher it rises); the tilt holds, then comes down to the horizon */
+      d.t += Math.min(0.1, dt) * 1000;
+      const u = clamp(d.t / d.span), e = smoother(u);
+      const a = llToVec(d.from.lat, d.from.lng), b = llToVec(d.to.lat, d.to.lng), gap = angleBetween(a, b) * EARTH_KM;
+      const at = vecToLl(slerp(a, b, e));
+      const top = Math.max(d.from.distance, d.to.distance);
+      const lift = Math.max(0, Math.log((gap * 0.7 + top) / top));
+      c.lat = at.lat; c.lng = at.lng;
+      c.distance = Math.exp(lerp(Math.log(d.from.distance), Math.log(d.to.distance), smoother(Math.min(1, u * 1.08))) + lift * Math.sin(Math.PI * Math.min(1, u * 1.15)) ** 1.5);
+      c.pitch = lerp(d.from.pitch, d.to.pitch, smoother((u - 0.35) / 0.65));
+      c.bearing = lerpAngle(d.from.bearing, d.to.bearing, e);
+      c.fov = d.from.fov;
+      if (u >= 1) { Object.assign(c, d.to); Object.assign(g, d.to); this.diving = null; d.done(); }
+      return c;
+    }
     /* at rest the pose is left exactly as it is: no drift, nothing eases back */
     if (!this.freeMoving) { f.rise = false; return c; }
     const k = 1 - Math.exp(-Math.min(0.1, dt) / f.tau);
@@ -323,6 +359,7 @@ export class Stage {
   private get freeMoving(): boolean {
     const f = this.free;
     if (!f) return false;
+    if (this.diving) return true;
     const c = f.now, g = f.want;
     return angleBetween(llToVec(c.lat, c.lng), llToVec(g.lat, g.lng)) * EARTH_KM > 0.001 || Math.abs(Math.log(c.distance / g.distance)) > 0.0005
       || Math.abs(c.pitch - g.pitch) > 0.01 || Math.abs(((c.bearing - g.bearing + 540) % 360) - 180) > 0.01;

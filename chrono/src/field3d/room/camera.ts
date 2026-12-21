@@ -92,6 +92,12 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
   let frozen = false;
   /* a pinch with the thing in hand goes to the hand (index.ts): k < 1 brings it nearer */
   let onPinch: ((k: number) => void) | null = null;
+  /* the arrival from the globe (field3d/room/arrival.ts): legs flown one after another, the look turning from the ground below to
+     where the space looks; a touch or a key hurries what is left of it */
+  type Glide = { path: THREE.Vector3[]; look: [THREE.Vector3, THREE.Vector3]; span: number; sky: boolean };
+  let glides: Glide[] = [], glideT = 0, glideIndex = 0, hurry = 1;
+  let onGlide: (index: number) => void = () => {};
+  const lookAt = new THREE.Vector3();
 
   const aimAt = (from: THREE.Vector3, at: THREE.Vector3): [number, number] => {
     const dx = at.x - from.x, dy = at.y - from.y, dz = at.z - from.z;
@@ -117,6 +123,7 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
   }
 
   canvas.addEventListener('pointerdown', (e) => {
+    if (glides.length) hurry = 5;
     canvas.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, [e.clientX, e.clientY]);
     dragged = 0;
@@ -162,6 +169,7 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
   }, { passive: false, signal });
   window.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || (e.target as Element)?.closest('input,select,textarea,dialog,[contenteditable]')) return;
+    if (glides.length) hurry = 5;
     if (/^(Key[WASDQEC]|Space|PageUp|PageDown|Arrow(Left|Right|Up|Down)|ShiftLeft|ShiftRight)$/.test(e.code)) {
       keys.add(e.code);
       goal = null;
@@ -184,7 +192,7 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
     get altitude() { return pos.y; },
     /** F: up into a flight, or down to the walker's eye where one is */
     toggleFly(): boolean {
-      if (orbit || pendingOrbit || frozen) return flying;
+      if (orbit || pendingOrbit || frozen || glides.length) return flying;
       /* taking off the eye tilts down to the scene below; coming down it looks ahead again */
       if (!flying || landing) { flying = true; landing = false; wantAlt = flightHeight(bounds); path = null; goal = null; wantPitch = bounds.ceiling > 20 ? -0.5 : -0.25; }
       else { landing = true; wantAlt = eyeY(); wantPitch = 0; }
@@ -192,7 +200,7 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
     },
     /** walk to a point on the floor (a click): the eye goes there on the walking spring; a key takes over */
     goTo(x: number, z: number) {
-      if (flying || orbit || frozen) return;
+      if (flying || orbit || frozen || glides.length) return;
       goal = new THREE.Vector2(THREE.MathUtils.clamp(x, bounds.minX, bounds.maxX), THREE.MathUtils.clamp(z, bounds.minZ, bounds.maxZ));
     },
     /** the thing in hand: the eye holds still while the drags turn the thing */
@@ -201,6 +209,7 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
     pinch(fn: ((k: number) => void) | null) { onPinch = fn; },
     /** a new space: its walls, its ceiling; the eye flies to its first pose */
     enter(b: Bounds, eye: THREE.Vector3, aim: THREE.Vector3, lens: number) {
+      glides = [];
       bounds = b;
       flying = landing = false; wantAlt = eyeY(); goal = null;
       holdingSince = false;
@@ -218,8 +227,34 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
       pos.y = eye.y + 0.35;
       fly(eye, aim, 1800);
     },
+    /** The arrival from the globe: the eye flies the plan's legs one after another (a descent out of the sky, and when the scene
+     *  opens in a room, across the yard and in at its door). `crossed(i)` is told as each leg ends. */
+    arrive(b: Bounds, legs: { path: [number, number, number][]; look: [[number, number, number], [number, number, number]]; ms: number }[], lens: number, crossed: (index: number) => void) {
+      bounds = b;
+      orbit = null; pendingOrbit = null; path = null; goal = null;
+      flying = landing = false; wantAlt = eyeY();
+      const v = (a: [number, number, number]) => new THREE.Vector3(a[0], a[1], a[2]);
+      glides = legs.map((l, i) => ({ path: l.path.map(v), look: [v(l.look[0]), v(l.look[1])], span: reduced.matches ? Math.min(l.ms, 700) : l.ms, sky: i === 0 }));
+      glideT = 0; glideIndex = 0; hurry = 1; onGlide = crossed;
+      const first = glides[0]!;
+      pos.copy(first.path[0]!);
+      [yaw, pitch] = aimAt(pos, first.look[0]);
+      wantYaw = yaw; wantPitch = pitch;
+      /* a little wider lens high up, the space's own on the ground */
+      fov = lens + 8; wantFov = lens;
+    },
+    /** How far the descent out of the sky has come, 0..1 (1 once it has landed or when there was none). */
+    get descended(): number {
+      if (!glides.length || glideIndex > 0 || !glides[0]!.sky) return 1;
+      return Math.min(1, glideT / glides[0]!.span);
+    },
+    /** True while the arrival is still flying its legs. */
+    get arriving(): boolean { return glides.length > 0; },
+    /** A space's limits without a flight: the eye has walked into it on its own (the arrival's threshold). */
+    setBounds(b: Bounds) { bounds = b; },
     /** take a thing up: the eye comes to it along a raised curve and then orbits it */
     inspect(centre: THREE.Vector3, size: number) {
+      glides = [];
       flying = landing = false; goal = null;
       if (!holdingSince) { before.copy(path ? path[3]! : pos); beforeAim.copy(centre); holdingSince = true; }
       const r = Math.max(0.35, size * 2.2);
@@ -244,7 +279,26 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
     },
     update(now: number, dt: number): { walking: boolean; moving: boolean } {
       let moving = false;
-      if (path) {
+      if (glides.length) {
+        /* the arrival: each leg a smooth curve; on the descent the look stays on the ground ahead and turns up to the space's own
+           view in the last two thirds; in the yard and at the door it turns all the way */
+        const g = glides[0]!;
+        glideT += dt * 1000 * hurry;
+        const u = Math.min(1, glideT / g.span), e = smoother(u);
+        bezier(g.path[0]!, g.path[1]!, g.path[2]!, g.path[3]!, e, tmp);
+        pos.copy(tmp);
+        const k = g.sky ? smoother(Math.max(0, (u - 0.3) / 0.7)) : smoother(u);
+        lookAt.lerpVectors(g.look[0], g.look[1], k);
+        const [y, p] = aimAt(pos, lookAt);
+        yaw = wantYaw = unwrap(yaw, y); pitch = wantPitch = p;
+        moving = true;
+        if (u >= 1) {
+          glides.shift(); glideT = 0; glideIndex++;
+          const done = glideIndex - 1;
+          try { onGlide(done); } catch (error) { console.error(error); }
+          if (!glides.length) { hurry = 1; vx.v = vz.v = 0; }
+        }
+      } else if (path) {
         const u = Math.min(1, (now - t0) / span), e = smoother(u);
         bezier(path[0]!, path[1]!, path[2]!, path[3]!, e, tmp);
         pos.copy(tmp);

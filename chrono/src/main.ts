@@ -970,7 +970,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       guide.project(ground.projection, filming || !!tactics?.open || !!pending || !!dock.current);
       return;
     }
-    if (pending) return;
+    /* a switch waits for its ground with the globe at rest, unless the globe is diving into a 1:1 scene */
+    if (pending && !diving) return;
     if (!stage.ready) { if (!globe) void ensureGlobe(); return; }
     /* «Смотреть фильм»: the flight back to the beginning first, then the film plays */
     if (wantPlay && !clock.busy) { wantPlay = false; clock.play(); dirty = true; }
@@ -1009,7 +1010,34 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   /* a 1:1 scene keeps its sandbox's state after «~» in the same address */
   const routeAt = (hash: string) => routes.find(r =>
     [r.id, ...(r.aliases ?? [])].some(id => hash.split('~')[0] === '#ground-' + id));
-  let pending = '', started = 0, peak = 0, generation = 0;
+  let pending = '', started = 0, peak = 0, generation = 0, diving = false;
+  /** The haze the globe dives into before a 1:1 scene opens under it: a cloud over the whole page, closing as the dive ends. */
+  let cloud: HTMLDivElement | null = null;
+  const cloudOff = (ms = 520) => {
+    const c = cloud;
+    cloud = null;
+    if (!c) return;
+    c.getAnimations().forEach((a) => a.cancel());
+    c.animate([{ opacity: getComputedStyle(c).opacity }, { opacity: 0 }], { duration: ms, easing: 'ease-out', fill: 'forwards' }).finished.then(() => c.remove(), () => c.remove());
+  };
+  /** From the globe into a 1:1 scene: the camera dives to the place on its cinematic curve and the haze closes over the picture in
+   *  the last part of it; the scene then opens under the haze and comes out of it (field3d/room/arrival.ts). */
+  function diveInto(route: GroundRoute, token: number): Promise<void> {
+    if (!route.at || paris || ground || stage.battle || !stage.ready || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
+    const span = 2800;
+    diving = true; dirty = true;
+    cloud?.remove();
+    const c = cloud = document.createElement('div');
+    c.className = 'cg-cloud';
+    c.style.cssText = 'position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;'
+      + 'background:radial-gradient(ellipse at 50% 46%,#f3f5f6 0%,#dfe5ea 46%,#b9c4cd 100%)';
+    document.body.append(c);
+    c.animate([{ opacity: 0 }, { opacity: 0.55, offset: 0.6 }, { opacity: 1 }], { delay: span * 0.52, duration: span * 0.46, easing: 'ease-in', fill: 'forwards' });
+    return stage.dive(route.at[0], route.at[1], span).finally(() => {
+      diving = false;
+      if (token !== generation) cloudOff(260);
+    });
+  }
   const picker = groundSwitcher(host, routes, ERAS.bundles?.[era] ?? [], route => {
     if (!route) { showGlobe(); return; }
     void switchTo(route, undefined, comparing && route.year === 1812 ? 'day' : undefined);
@@ -1092,7 +1120,10 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     cancelSwitch();
     shell.wait(null);
     comparing = '';
+    /* back out of a 1:1 scene the globe rises from where it dived: up from a few kilometres to see the region round the place */
+    const rise = paris?.kind === 'room' && stage.freeFlight && stage.distanceKm < 60 ? routes.find((r) => r.id === standaloneId)?.at : undefined;
     unmountParis();
+    if (rise) stage.flyFree(rise[0], rise[1], 900, 30);
     if (stage.battle) leaveField();
     else {
       closeScene();
@@ -1129,8 +1160,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     try {
       if (route.engine === 'room') {
         const scene = import.meta.env.DEV && id === '_sample' ? import('./data/eras/timemachine/_sample-baroque').then((m) => m.sampleBaroque) : ROOM_SCENES[id]!();
-        const [{ mountRoom }, data] = await Promise.all([import('./field3d/room'), scene]);
-        if (token !== generation) return;
+        const [[{ mountRoom }, data]] = await Promise.all([Promise.all([import('./field3d/room'), scene]), diveInto(route, token)]);
+        if (token !== generation) { cloudOff(260); return; }
         comparing = '';
         leaveOrCancel();
         closeScene();
@@ -1145,6 +1176,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
           const stops = routes.filter((r) => r.engine === 'room').map((r) => ({ id: r.id, title: r.title, year: r.year, place: r.place ?? '' }));
           paris = mountRoom(rail.parentElement!, stage.renderer, data, calls => shown(id, calls), stops); standaloneId = id;
         }
+        /* the scene is under its own haze now: the globe's cloud thins away over it */
+        cloudOff();
       } else if (route.engine === 'paris') {
         const pilot = await import('./field3d/pilot');
         plan ??= await pilot.loadParisPlan();
@@ -1173,6 +1206,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         relink('#' + action + '-' + id);
       }
     } catch (error) {
+      cloudOff(260);
       if (token !== generation) return;
       console.error(error);
       cancelSwitch();

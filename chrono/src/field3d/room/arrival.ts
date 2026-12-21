@@ -1,0 +1,207 @@
+/* field3d/room/arrival.ts — how the eye comes into a 1:1 scene from the globe: out of the haze at a bird's height, down a long
+   curve onto the place where one stands, and, when the scene opens in a room, across the yard and in through its door.
+
+   Pure functions of the scene's data (no renderer, no DOM): tested in tests/arrival.test.ts. The path never passes through a
+   building: it is chosen among bearings around the landing place by sampling it against the fabric's volumes (its parts and the
+   large features of a palace), and comes straight down only when no bearing is clear. The camera flies the legs
+   (field3d/room/camera.ts `arrive`); the engine switches the space when a leg crosses a threshold (field3d/room/index.ts). */
+
+import type { FabricPart, Feature, RoomScene, RoomSpace } from '../../types/sandbox';
+import { EYE } from './camera';
+
+export type P3 = [number, number, number];
+
+/** One leg of the arrival: a cubic Bézier for the eye, where the eye looks at its start and at its end, its length in ms. */
+export interface Leg { path: [P3, P3, P3, P3]; look: [P3, P3]; ms: number }
+
+export interface ArrivalPlan {
+  /** the outdoor space the eye comes down into */
+  land: string;
+  /** the room the eye then walks into (the scene's opening space), or null when it opens outdoors */
+  then: string | null;
+  legs: Leg[];
+  /** the threshold crossings: at the end of leg `at` the eye stands inside `space` */
+  crossings: { at: number; space: string }[];
+  /** the height the descent starts from, metres above the landing place */
+  height: number;
+}
+
+/** A volume the eye must not pass through: an oriented box (centre of its base, half sizes, turn in degrees, height). */
+export interface Volume { x: number; z: number; hw: number; hd: number; y0: number; y1: number; turn: number }
+
+const D2R = Math.PI / 180;
+
+/** The fabric's solid volumes: buildings, walls, towers, hills; not the ground's slabs or the water. */
+export function volumesOf(scene: RoomScene): Volume[] {
+  const out: Volume[] = [];
+  for (const p of scene.fabric.parts) {
+    const v = partVolume(p);
+    if (v) out.push(v);
+  }
+  for (const f of scene.fabric.features ?? []) {
+    const v = featureVolume(f);
+    if (v) out.push(v);
+  }
+  return out;
+}
+
+function partVolume(p: FabricPart): Volume | null {
+  const [w, h, d] = p.size;
+  if (p.material === 'water') return null;
+  /* a slab of ground, a floor, a road: thin and wide */
+  if (h <= 0.6 && Math.max(w, d) > 6) return null;
+  if (h <= 0.25) return null;
+  let top = p.at[1] + h;
+  const dress = p.dress;
+  if (dress && dress.roof && dress.roof !== 'none' && dress.roof !== 'flat') top += Math.min(w, d) * (dress.roof === 'tent' ? 0.9 : 0.55);
+  if (dress?.crenels) top += 1;
+  return { x: p.at[0], z: p.at[2], hw: w / 2, hd: d / 2, y0: p.at[1], y1: top, turn: p.turn ?? 0 };
+}
+
+function featureVolume(f: Feature): Volume | null {
+  if (f.kind === 'facade') {
+    const storeys = f.storeys.reduce((s, x) => s + x.height, 0);
+    const top = f.at[1] + f.plinth + storeys + f.cornice.height + (f.attic ?? 0) + (f.balustrade ? 1.2 : 0);
+    return { x: f.at[0], z: f.at[2], hw: f.length / 2 + 1, hd: f.depth / 2 + 1, y0: f.at[1], y1: top, turn: f.turn ?? 0 };
+  }
+  if (f.kind === 'roof') {
+    const lantern = f.lantern ? f.lantern.height + f.lantern.capHeight : 0;
+    return { x: f.at[0], z: f.at[2], hw: f.length / 2 + (f.overhang ?? 0.5), hd: f.depth / 2 + (f.overhang ?? 0.5), y0: f.at[1], y1: f.at[1] + f.height + lantern + (f.finial ?? 0), turn: f.turn ?? 0 };
+  }
+  if (f.kind === 'obelisk') return { x: f.at[0], z: f.at[2], hw: f.base / 2, hd: f.base / 2, y0: f.at[1], y1: f.at[1] + f.height, turn: 0 };
+  return null;
+}
+
+/** Is a point inside a volume, grown by a margin? */
+export function inside(v: Volume, x: number, y: number, z: number, margin = 1.2): boolean {
+  if (y < v.y0 - margin || y > v.y1 + margin) return false;
+  const t = -v.turn * D2R, dx = x - v.x, dz = z - v.z;
+  const lx = dx * Math.cos(t) + dz * Math.sin(t), lz = -dx * Math.sin(t) + dz * Math.cos(t);
+  return Math.abs(lx) < v.hw + margin && Math.abs(lz) < v.hd + margin;
+}
+
+/** The point at u (0..1) of a cubic Bézier, as plain numbers. */
+export function bez(p: [P3, P3, P3, P3], u: number): P3 {
+  const s = 1 - u, a = s * s * s, b = 3 * s * s * u, c = 3 * s * u * u, d = u * u * u;
+  return [0, 1, 2].map((i) => a * p[0][i]! + b * p[1][i]! + c * p[2][i]! + d * p[3][i]!) as P3;
+}
+
+/** Does a path keep clear of every volume? The last few metres before the landing are not checked: the eye stands there. */
+export function clear(path: [P3, P3, P3, P3], volumes: Volume[], samples = 48): boolean {
+  for (let i = 0; i < samples; i++) {
+    const u = (i / samples) * 0.96;
+    const [x, y, z] = bez(path, u);
+    for (const v of volumes) if (inside(v, x, y, z)) return false;
+  }
+  return true;
+}
+
+/** The descent onto a point: from `height` metres up and back along a bearing, falling steeply and levelling out at the eye.
+ *  `bearing` is the direction (radians, 0 = −z, clockwise as seen from above… in the scene's axes: x = sin, z = −cos) the eye
+ *  comes FROM, measured from the landing place. */
+export function descent(land: P3, bearing: number, height: number): [P3, P3, P3, P3] {
+  const bx = Math.sin(bearing), bz = -Math.cos(bearing), back = height * 0.95;
+  const at = (k: number, up: number): P3 => [land[0] + bx * back * k, land[1] + up, land[2] + bz * back * k];
+  return [at(1, height), at(0.52, height * 0.5), at(0.16, Math.min(height * 0.05, 3.2)), [...land]];
+}
+
+const outdoors = (s: RoomSpace) => s.kind !== 'interior';
+const centre = (s: RoomSpace): [number, number] => [(s.bounds[0] + s.bounds[1]) / 2, (s.bounds[2] + s.bounds[3]) / 2];
+const clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x));
+
+/** The height the descent starts from: a bird's height over a square, higher over a wide river bank, lower in a narrow yard. */
+export function arrivalHeight(space: RoomSpace): number {
+  const span = Math.max(space.bounds[1] - space.bounds[0], space.bounds[3] - space.bounds[2]);
+  return clamp(Math.min(space.ceiling * 0.8, 38 + span * 0.35), 36, 110);
+}
+
+/** The rooms one passes through from a yard or a street to `target`, by the scene's doors (the nearest outdoor space first). */
+export function doorway(scene: RoomScene, target: string): RoomSpace[] | null {
+  const by = new Map(scene.spaces.map((s) => [s.id, s]));
+  const from = new Map<string, string>();
+  const queue = [target], seen = new Set(queue);
+  /* backwards from the room: which space has a door into it */
+  while (queue.length) {
+    const id = queue.shift()!;
+    const here = by.get(id);
+    if (!here) continue;
+    if (outdoors(here)) {
+      const chain: RoomSpace[] = [here];
+      let at = id;
+      while (at !== target) { at = from.get(at)!; chain.push(by.get(at)!); }
+      return chain;
+    }
+    for (const s of scene.spaces) if (!seen.has(s.id) && s.doors.some((d) => d.to === id)) { seen.add(s.id); from.set(s.id, id); queue.push(s.id); }
+  }
+  return null;
+}
+
+/** The plan of an arrival into `target` (a space id of the scene), or null when the scene has no sky to come down from (rooms
+ *  only, with no yard or street that opens into them). `reduced`: a reader who asked for less motion gets short glides. */
+export function planArrival(scene: RoomScene, target: string, reduced = false): ArrivalPlan | null {
+  const S = scene.spaces.find((s) => s.id === target) ?? scene.spaces[0]!;
+  const chain = outdoors(S) ? [S] : doorway(scene, S.id);
+  if (!chain) return null;
+  const volumes = volumesOf(scene);
+  const land = chain[0]!;
+  const mid = (a: P3, b: P3, k: number): P3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+  let point: P3, aim: P3;
+  /* the hops after landing: to the door, across the threshold, on to the room's first pose */
+  const after: Leg[] = [];
+  const crossings: { at: number; space: string }[] = [];
+  if (chain.length === 1) {
+    point = [...S.eye]; aim = [...S.aim];
+  } else {
+    const firstRoom = chain[1]!, door = land.doors.find((d) => d.to === firstRoom.id)!;
+    /* the door's outward side: from the room's middle towards the door, along the nearer axis of the room's wall */
+    const [cx, cz] = centre(firstRoom), dx = door.at[0] - cx, dz = door.at[1] - cz;
+    const nearX = Math.min(Math.abs(door.at[0] - firstRoom.bounds[0]), Math.abs(door.at[0] - firstRoom.bounds[1]));
+    const nearZ = Math.min(Math.abs(door.at[1] - firstRoom.bounds[2]), Math.abs(door.at[1] - firstRoom.bounds[3]));
+    const n: [number, number] = nearX < nearZ ? [Math.sign(dx) || 1, 0] : [0, Math.sign(dz) || 1];
+    const y = (land.floor ?? 0) + EYE;
+    point = [clamp(door.at[0] + n[0] * 2.4, land.bounds[0], land.bounds[1]), y, clamp(door.at[1] + n[1] * 2.4, land.bounds[2], land.bounds[3])];
+    aim = [door.at[0], y - 0.1, door.at[1]];
+    let here: P3 = point, look: P3 = aim;
+    for (let i = 1; i < chain.length; i++) {
+      const prev = chain[i - 1]!, room = chain[i]!, d = prev.doors.find((x) => x.to === room.id)!;
+      const ry = (room.floor ?? 0) + EYE;
+      /* the door point on this side (after the first hop, walk up to it first) */
+      if (i > 1) {
+        const at: P3 = [d.at[0], (prev.floor ?? 0) + EYE, d.at[1]];
+        after.push({ path: [here, mid(here, at, 1 / 3), mid(here, at, 2 / 3), at], look: [look, [d.at[0], ry - 0.1, d.at[1]]], ms: reduced ? 400 : 1300 });
+        here = at; look = [d.at[0], ry - 0.1, d.at[1]];
+      }
+      /* where one stands just inside: the room's own door point back, or a step in from its wall */
+      const back = room.doors.find((x) => x.to === prev.id);
+      const [rx, rz] = centre(room), len = Math.hypot(rx - d.at[0], rz - d.at[1]) || 1;
+      const inside: P3 = back ? [back.at[0], ry, back.at[1]]
+        : [clamp(d.at[0] + ((rx - d.at[0]) / len) * 1.2, room.bounds[0] + 0.3, room.bounds[1] - 0.3), ry, clamp(d.at[1] + ((rz - d.at[1]) / len) * 1.2, room.bounds[2] + 0.3, room.bounds[3] - 0.3)];
+      const next: P3 = i === chain.length - 1 ? [...room.aim] : [rx, ry - 0.2, rz];
+      after.push({ path: [here, mid(here, inside, 1 / 3), mid(here, inside, 2 / 3), inside], look: [look, next], ms: reduced ? 400 : 1700 });
+      crossings.push({ at: after.length, space: room.id });
+      here = inside; look = next;
+    }
+    /* on to the room's own first pose, the path held under its ceiling */
+    const e = S.eye, lift = Math.min(S.ceiling - 0.4, Math.max(here[1], e[1]) + 0.2);
+    const b = mid(here, e, 1 / 3), c = mid(here, e, 2 / 3);
+    b[1] = c[1] = lift;
+    after.push({ path: [here, b, c, [...e]], look: [look, [...S.aim]], ms: reduced ? 400 : 1500 });
+  }
+  const height = arrivalHeight(land);
+  /* the eye comes from behind the place it lands on (the scene ahead of it as it comes down); if that way is blocked, the nearest
+     clear bearing round about; if none, straight down */
+  const ahead = Math.atan2(aim[0] - point[0], -(aim[2] - point[2]));
+  const offsets = [0, 30, -30, 60, -60, 95, -95, 135, -135, 180];
+  let path: [P3, P3, P3, P3] | null = null;
+  for (const o of offsets) {
+    const p = descent(point, ahead + Math.PI + o * D2R, height);
+    if (clear(p, volumes)) { path = p; break; }
+  }
+  if (!path) path = [[point[0], point[1] + height, point[2]], [point[0], point[1] + height * 0.5, point[2]], [point[0], point[1] + 2.5, point[2]], [...point]];
+  /* at the start the eye looks at the ground a little ahead of where it will land; at the end, where the space looks */
+  const fx = Math.sin(ahead), fz = -Math.cos(ahead);
+  const first: P3 = [point[0] + fx * height * 0.25, land.floor ?? 0, point[2] + fz * height * 0.25];
+  const legs: Leg[] = [{ path, look: [first, aim], ms: reduced ? 700 : Math.round(clamp(3800 + height * 22, 4400, 6200)) }, ...after];
+  /* a crossing ends the leg before it: indices count from the sky's leg */
+  return { land: land.id, then: chain.length > 1 ? S.id : null, legs, crossings: crossings.map((c) => ({ at: c.at, space: c.space })), height };
+}

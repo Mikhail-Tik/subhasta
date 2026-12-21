@@ -27,6 +27,7 @@ import { buildShafts, buildSky, buildSkyline, panesOf } from './atmosphere';
 import { surfaceSize } from './surfaces';
 import { buildOutdoors } from './nature';
 import { FEEL } from './props';
+import { planArrival } from './arrival';
 
 /** The month and day of a scene's ISO date, the year allowed to be negative and expanded ('-000781-09-15': 782 BC). */
 export function partsOfDate(iso: string): { year: number; month: number; day: number } {
@@ -445,11 +446,49 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
   resize();
   /* the painted surfaces come after the first frame, one by one, at the tier's size */
   const paintTimer = setTimeout(() => { fabric.paint(surfaceSize(resolution.tier)); outdoors?.paint(surfaceSize(resolution.tier)); }, 60);
-  const first = spaceOf(state.space);
-  eye.start(boundsOf(first.id), v3(first.eye), v3(first.aim), first.fov);
+  /* the arrival from the globe: out of the haze at a bird's height, down onto the place one stands on; a scene that opens in a room
+     comes down before its door and walks in (field3d/room/arrival.ts). The address keeps the space the scene opens in. */
+  const plan = planArrival(data, state.space, paused);
+  const haze = document.createElement('div');
+  haze.className = 'rm-haze';
+  host.append(haze);
+  host.dataset.arriving = 'true';
+  let hazeGone = false, hazeStart = 0;
+  if (plan) {
+    state = { ...state, space: plan.land };
+    eye.arrive(boundsOf(plan.land), plan.legs.map((l) => ({ path: l.path, look: l.look, ms: l.ms })), spaceOf(plan.then ?? plan.land).fov, (i) => {
+      /* across a threshold: the room's walls, its light, its things */
+      const crossing = plan.crossings.find((c) => c.at === i);
+      if (crossing && !holding) {
+        state = { ...state, space: crossing.space };
+        eye.setBounds(boundsOf(crossing.space));
+        light(); applyThings(); ui.show(state, holding, inHand);
+      }
+      if (i === plan.legs.length - 1) delete host.dataset.arriving;
+    });
+  } else {
+    const first = spaceOf(state.space);
+    eye.start(boundsOf(first.id), v3(first.eye), v3(first.aim), first.fov);
+  }
+  host.dataset.arrival = plan ? (plan.then ? 'door' : 'sky') : 'room';
   light();
   applyThings();
   ui.show(state, holding, inHand);
+  /* the haze takes the colour of the scene's own horizon at its hour: a day scene comes out of a white cloud, a night one out of the dark */
+  {
+    const c = fog.color, lift = (k: number) => `rgb(${Math.round(255 * Math.min(1, c.r * k))},${Math.round(255 * Math.min(1, c.g * k))},${Math.round(255 * Math.min(1, c.b * k))})`;
+    haze.style.background = `radial-gradient(ellipse at 50% 46%, ${lift(1.28)} 0%, ${lift(1.08)} 48%, ${lift(0.9)} 100%)`;
+  }
+  /** the haze clears as the eye comes down out of it; a scene without a sky clears it in under a second */
+  function clearHaze(now: number) {
+    if (hazeGone) return;
+    hazeStart ||= now;
+    const o = plan ? 1 - THREE.MathUtils.smoothstep(eye.descended, 0.04, 0.42) : 1 - THREE.MathUtils.smoothstep(now - hazeStart, 120, 1000);
+    haze.style.opacity = o.toFixed(3);
+    if (!plan && o < 0.5) delete host.dataset.arriving;
+    if (plan && eye.descended > 0.72 && !plan.then) delete host.dataset.arriving;
+    if (o <= 0.001) { hazeGone = true; haze.remove(); }
+  }
 
   /* pointing and taking: a click (not a drag) on a thing takes it up; empty space puts it down */
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -521,6 +560,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     previous = now;
     if (!paused) seconds += dt;
     const { walking, moving } = eye.update(now, dt);
+    clearHaze(now);
     /* doors: walking up to one passes into its space without a cut */
     if (walking && !holding && now - doorAt > 1500) {
       const here = spaceOf(state.space), c = camera.position;
@@ -575,7 +615,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     ui.altitude(eye.flying ? camera.position.y : null);
     /* in flight the eye is high above the roofs: the near plane moves out with the height, so floors laid a few millimetres apart
        (layers.ts) and the roofs' ridges keep their depth from a hundred metres up */
-    const near = eye.flying ? THREE.MathUtils.clamp(camera.position.y * 0.008, groundNear, 1.5) : groundNear;
+    const near = eye.flying || eye.arriving ? THREE.MathUtils.clamp(camera.position.y * 0.008, groundNear, 1.5) : groundNear;
     if (Math.abs(camera.near - near) > 1e-3) { camera.near = near; camera.updateProjectionMatrix(); }
     if (sound && audible) {
       const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
@@ -643,6 +683,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     ds.view = state.space;
     ds.moving = String(moving || walking);
     ds.flying = String(eye.flying);
+    ds.arriving = String(eye.arriving);
     ds.hand = String(inHand && handK > 0.98);
     ds.painted = String(fabric.painted);
   }
@@ -672,7 +713,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     canvas.style.cssText = '';
     for (const [name, value] of [['aria-label', label], ['tabindex', tab]] as const)
       if (value === null) canvas.removeAttribute(name); else canvas.setAttribute(name, value);
-    for (const key of ['calls', 'maxCalls', 'triangles', 'frame', 'view', 'moving', 'flying', 'hand', 'painted']) delete canvas.dataset[key];
+    for (const key of ['calls', 'maxCalls', 'triangles', 'frame', 'view', 'moving', 'flying', 'arriving', 'hand', 'painted']) delete canvas.dataset[key];
     canvas.style.cursor = '';
     home.prepend(canvas);
     home.hidden = home.inert = false;
