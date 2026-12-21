@@ -354,3 +354,5 @@ a.cg-crumb:hover,button.cg-crumb:hover{color:var(--gold)}
   .cg:has(.cg-person-card:not([hidden]):not(.cg-sheet .cg-person-card)) .cg-st-globe,
   .cg:has(.cg-g-inspect:not([hidden])) .cg-st-globe{visibility:hidden}
 }
+/* the free camera's hint reads in one line where the screen has room: a short caption, not a two-line pill */
+@media (min-width:1280px){.cg-free-hint{white-space:nowrap;max-width:none;color:rgba(242,236,225,.86)}}

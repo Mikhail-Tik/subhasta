@@ -89,3 +89,5 @@
 }
 @media (prefers-reduced-motion:reduce){.cg-pause{animation:none}}
 .cg-pause-done .cg-pause-hint{display:none}
+/* the row reads top to bottom: what the tie is, the name, then the note in full under it (two lines at most), not cut at the right */
+.cg-links-note{grid-row:3;grid-column:1/-1;white-space:normal;text-align:left;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:.12rem}

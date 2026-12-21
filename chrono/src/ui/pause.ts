@@ -7,6 +7,7 @@
    held hostage. The picture stays a function of the film's time; the card and the score are the viewer's, like a page's scroll.
    With the lesson on, two teams at one screen answer in turn (the same two teams as the lesson on the ground): no network. */
 import './styles/links.css';
+import { tie } from './format';
 import type { EraIndex } from '../core/era';
 import { type See, eyesPausesOf, fieldPausesOf } from '../core/fieldpauses';
 import type { BattleHq } from '../types/chronoglobe';
@@ -53,7 +54,7 @@ const AFTER_MS = 9000;
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
-  if (text) e.textContent = text;
+  if (text) e.textContent = tie(text);
   return e;
 }
 
