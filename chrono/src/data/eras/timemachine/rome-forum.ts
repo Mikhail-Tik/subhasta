@@ -177,7 +177,7 @@ const fabric: FabricPart[] = [
 ];
 
 export const romeForum: RoomScene = {
-  schemaVersion: '2.6',
+  schemaVersion: '2.7',
   id: 'rome-forum',
   place: 'Рим',
   title: 'Римский форум и Священная дорога',

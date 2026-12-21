@@ -2,7 +2,10 @@
 
    Schema 2.6 — approved by the project's author on 16 Dec 2026 (the second decision of the day) as the standing standard of the time machine's 1:1 scenes: the
    architecture's dressing and orders, water, groves, the streets' things, roads and smoke, the baroque garden's materials; additive
-   over 2.5 (approved earlier that day) — every new field is optional, a 2.5 scene reads as before once it names 2.6. A module
+   over 2.5 (approved earlier that day) — every new field is optional, a 2.5 scene reads as before once it names 2.6.
+   Schema 2.7 (21 Dec 2026, under the full autonomy the author gave that day for the visual finish of 1812): two dresses of the Russian
+   army of 1812 — a general's coat with epaulettes and a grenadier in greatcoat and kiver, after Viskovatov's plates; additive over
+   2.6 — a 2.6 scene reads as before once it names 2.7. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
    src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
@@ -13,8 +16,8 @@
 
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
-/** The schema of the time machine's scenes: 2.6, approved 16 Dec 2026. A scene file names it; a scene of another version is refused. */
-export const ROOM_SCHEMA_VERSION = '2.6' as const;
+/** The schema of the time machine's scenes: 2.7 (2.6 approved 16 Dec 2026, plus the dresses of 1812). A scene file names it; a scene of another version is refused. */
+export const ROOM_SCHEMA_VERSION = '2.7' as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -189,7 +192,9 @@ export type Dress =
   /* 2.6 */
   | 'rus-prince' | 'rus-warrior' | 'rus-man' | 'rus-woman' | 'byzantine-clergy'
   | 'novgorod-merchant' | 'hanse-merchant' | 'tailcoat-1820s' | 'gown-1820s' | 'peasant-19c' | 'navy-officer-19c' | 'sailor-19c'
-  | 'blouse-1880s';
+  | 'blouse-1880s'
+  /* 2.7: the Russian army of 1812 (Viskovatov, part 10, plates 1307 and 1314) */
+  | 'general-1812' | 'grenadier-1812';
 
 /** What a figure does. Each pose is a loop of a few seconds, a function of the scene's clock only (no state). */
 export type Pose = 'stand' | 'walk' | 'talk' | 'work' | 'read' | 'sit' | 'carry'

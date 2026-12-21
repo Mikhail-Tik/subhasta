@@ -18,7 +18,7 @@ export const MAX_FIGURES = 16;
 export const POSES: Record<Pose, number> = { stand: 0, walk: 1, talk: 2, work: 3, read: 4, sit: 5, carry: 6, pray: 7, row: 8, write: 9 };
 
 type Hat = 'none' | 'wig' | 'tricorne' | 'tophat' | 'cap' | 'peakcap' | 'papakha' | 'helmet' | 'bonnet' | 'kerchief' | 'hood' | 'bescozyrka' | 'band'
-  | 'furcap' | 'skufia' | 'bicorne';
+  | 'furcap' | 'skufia' | 'bicorne' | 'kiver';
 type Hem = 'hip' | 'knee' | 'calf' | 'ankle' | 'none';
 interface DressSpec {
   palette: [number, number, number];
@@ -29,9 +29,18 @@ interface DressSpec {
   forearm: 'outer' | 'under' | 'skin' | 'light';
   hat: Hat; hair: number; beard?: boolean;
   extras: ('toga' | 'sash' | 'belt' | 'shawl' | 'apron' | 'shield' | 'spear' | 'armband' | 'collar' | 'cravat' | 'fringe' | 'boots'
-    | 'cloak' | 'stole' | 'epaulettes' | 'tails')[];
+    | 'cloak' | 'stole' | 'epaulettes' | 'tails'
+    /* 1812: a row of buttons down the front, the standing collar, the bullion of a general's epaulettes, his silver sash and sword,
+       jackboots over the knee; a soldier's shoulder straps, crossed white belts, knapsack and pouch, his musket, a moustache */
+    | 'buttons' | 'standcollar' | 'bullion' | 'scarf' | 'sword' | 'jackboots' | 'straps' | 'crossbelts' | 'knapsack' | 'musket'
+    | 'moustache')[];
+  /** the colour of the collar and the cuffs (the regiment's facings), where it differs from the coat */
+  facing?: number;
+  /** how far round a tailed coat's skirt goes, as a part of the full turn (the front is open between its ends); default .7 */
+  tailSpan?: number;
 }
 const SKIN = 0xc99b7c, DARK = 0x24211f, LIGHT = 0xe6e0d2;
+const SILVER = 0xcfd0cc, STEEL = 0x8c8f94, WALNUT = 0x5a3a22, BRASS = 0xb89a4c, BLACK = 0x1c1a18;
 export const DRESSES: Record<Dress, DressSpec> = {
   /* Urartu: short tunics, the conical crested helmet, round shield and spear of the bronze belts and the Karmir-Blur finds */
   'urartian-warrior': { palette: [0x8a4b2e, 0x6b5a40, 0xb08a4a], hem: 'knee', flare: 0.05, thigh: 'skin', shin: 'skin', sleeve: 'outer', forearm: 'skin', hat: 'helmet', hair: 0x2a2018, beard: true, extras: ['belt', 'shield', 'spear', 'boots'] },
@@ -75,9 +84,125 @@ export const DRESSES: Record<Dress, DressSpec> = {
   /* the navy, 1800–1820s: an officer's dark-green coat with epaulettes and the bicorne; a sailor's jacket and round hat */
   'navy-officer-19c': { palette: [0x1f2e2a, 0xe6e0d2, 0xc9a24a], hem: 'knee', flare: 0.06, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'bicorne', hair: 0x3a2a20, extras: ['epaulettes', 'collar', 'boots'] },
   'sailor-19c': { palette: [0x232a36, 0xd8d0c0, 0x8a2a22], hem: 'hip', flare: 0.04, thigh: 'under', shin: 'under', sleeve: 'outer', forearm: 'outer', hat: 'peakcap', hair: 0x3a2a20, extras: ['belt'] },
+  /* the army of 1812 (Viskovatov, part 10): a general — the dark-green coat buttoned to the waist and cut away below it, the red
+     standing collar and cuffs with gold, epaulettes with heavy bullion, the silver sash, white breeches, jackboots, the sword
+     (plate 1307, generals of the grenadier regiments, 1807–1811); a grenadier — the grey greatcoat to the calf, red collar and
+     straps, the white crossed belts, the black knapsack and pouch, the kiver with its brass grenade and black plume, the musket
+     with its bayonet (plate 1314, 1809; the decree of 1 Nov 1807 on the red collars, p. 209) */
+  'general-1812': { palette: [0x1b2c23, 0xe9e5db, 0xc9a24a], facing: 0xa3302a, tailSpan: 0.5, hem: 'knee', flare: 0.03, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'none', hair: 0x4a3a2e, extras: ['tails', 'buttons', 'standcollar', 'epaulettes', 'bullion', 'scarf', 'sword', 'jackboots'] },
+  'grenadier-1812': { palette: [0x8e897c, 0xe6e0d2, 0xb89a4c], facing: 0xa3302a, hem: 'calf', flare: 0.07, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'kiver', hair: 0x4a3626, extras: ['buttons', 'standcollar', 'straps', 'crossbelts', 'knapsack', 'musket', 'boots', 'moustache'] },
 };
 
+/** the torso's radius at a height (the lathe below, before its depth is squeezed to .62): what lies on the body follows it */
+const TORSO: [number, number][] = [[0.13, 0.845], [0.145, 0.935], [0.13, 1.0], [0.15, 1.17], [0.165, 1.31], [0.15, 1.365], [0.07, 1.435]];
+export function torsoRadius(y: number): number {
+  if (y <= TORSO[0]![1]) return TORSO[0]![0];
+  for (let i = 1; i < TORSO.length; i++) {
+    const [r1, y1] = TORSO[i]!, [r0, y0] = TORSO[i - 1]!;
+    if (y <= y1) return r0 + ((r1 - r0) * (y - y0)) / (y1 - y0);
+  }
+  return TORSO[TORSO.length - 1]![0];
+}
+
 /* ———— the figure's geometry, in its own axes: feet at y = 0, facing −z ———— */
+
+interface Tools {
+  add: (g: THREE.BufferGeometry, color: number, bone: number, j1?: THREE.Vector3, j2?: THREE.Vector3) => void;
+  ball: (r: number, at: THREE.Vector3, sx?: number, sy?: number, sz?: number, seg?: number) => THREE.BufferGeometry;
+  limb: (r0: number, r1: number, from: THREE.Vector3, to: THREE.Vector3, seg?: number) => THREE.BufferGeometry;
+  V: (x: number, y: number, z: number) => THREE.Vector3;
+  s: number; outer: number; under: number; accent: number;
+  hip: number; knee: number; waist: number; shoulder: number; neck: number; headY: number; hipX: number;
+}
+
+/** a strap lying on the torso: the loop where a tilted plane cuts the body, high at `side` (±1: the right or left shoulder) and low
+ *  at the other hip, a flat ribbon `w` wide a hair off the cloth */
+function strap(side: number, w: number, s: number, yc = 1.15, tilt = 0.235): THREE.BufferGeometry {
+  const n = 48, pos: number[] = [], idx: number[] = [];
+  const at = (u: number) => {
+    const y = yc + tilt * Math.cos(u), r = torsoRadius(y) + 0.008;
+    return new THREE.Vector3(side * r * Math.cos(u), y, 0.62 * r * Math.sin(u) + (Math.sin(u) > 0 ? 0.004 : -0.004));
+  };
+  for (let i = 0; i <= n; i++) {
+    const u = (i / n) * Math.PI * 2, p = at(u), q = at(u + 0.02), m = at(u - 0.02);
+    const t = q.sub(m).normalize(), out = new THREE.Vector3(p.x, 0, p.z / 0.384).normalize();
+    const across = new THREE.Vector3().crossVectors(t, out).normalize().multiplyScalar(w / 2);
+    for (const k of [-1, 1]) pos.push((p.x + across.x * k) * s, (p.y + across.y * k) * s, (p.z + across.z * k) * s);
+    if (i < n) idx.push(2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
+/** the pieces of the dresses of 1812 (each only where the dress names it) */
+function dress1812(d: DressSpec, fig: Figure, k: Tools): void {
+  const { add, ball, limb, V, s, outer, accent, waist, shoulder, neck, headY } = k;
+  const facing = d.facing ?? outer, has = (e: DressSpec['extras'][number]) => d.extras.includes(e);
+  const front = (y: number, off = 0.004) => -(0.62 * torsoRadius(y) + off);
+  if (has('buttons')) {
+    /* the general's coat buttons to the waist; the greatcoat a little lower, under the belts */
+    const [y0, y1, n] = has('tails') ? [waist + 0.02, shoulder - 0.06, 9] : [waist - 0.04, shoulder - 0.07, 6];
+    for (let i = 0; i < n; i++) { const y = y0 + ((y1 - y0) * i) / (n - 1); add(ball(0.0085, V(0, y, front(y, 0.002)), 1, 1, 0.6, 6), accent, ROOT); }
+  }
+  if (has('standcollar')) {
+    /* the standing collar, closed in front; a general's with its gold */
+    add(new THREE.CylinderGeometry(0.066 * s, 0.071 * s, 0.078 * s, 16, 1, true).scale(1, 1, 0.92).translate(0, (neck - 0.035) * s, 0.004 * s), facing, ROOT);
+    add(new THREE.CylinderGeometry(0.0655 * s, 0.0655 * s, 0.004 * s, 16, 1, true).scale(1, 1, 0.92).translate(0, (neck + 0.003) * s, 0.004 * s), 0x111111, ROOT);
+    if (has('bullion')) add(new THREE.TorusGeometry(0.068 * s, 0.006 * s, 5, 18).rotateX(Math.PI / 2).scale(1, 1, 0.92).translate(0, (neck - 0.02) * s, 0.004 * s), accent, ROOT);
+  }
+  if (has('straps')) for (const side of [-1, 1]) add(new THREE.BoxGeometry(0.11 * s, 0.012 * s, 0.05 * s).rotateZ(-side * 0.42).translate(side * 0.125 * s, (shoulder + 0.02) * s, 0), facing, ROOT);
+  if (has('bullion')) for (const side of [-1, 1]) {
+    /* the epaulette: the strap from the collar, the crescent and the heavy gold fringe over the shoulder */
+    add(new THREE.BoxGeometry(0.1 * s, 0.01 * s, 0.045 * s).rotateZ(-side * 0.38).translate(side * 0.13 * s, (shoulder + 0.025) * s, 0), accent, ROOT);
+    add(new THREE.CylinderGeometry(0.064 * s, 0.07 * s, 0.065 * s, 18, 1, true).translate(side * 0.2 * s, (shoulder - 0.012) * s, 0), accent, ROOT);
+    add(new THREE.TorusGeometry(0.062 * s, 0.009 * s, 5, 18).rotateX(Math.PI / 2).translate(side * 0.2 * s, (shoulder + 0.02) * s, 0), accent, ROOT);
+  }
+  if (has('scarf')) {
+    /* the silver sash with its two tassels at the left hip */
+    add(new THREE.TorusGeometry(0.135 * s, 0.02 * s, 6, 22).rotateX(Math.PI / 2).scale(1, 1, 0.66).translate(0, (waist + 0.01) * s, 0), SILVER, ROOT);
+    for (const dz of [-0.025, 0.02]) {
+      add(limb(0.006, 0.006, V(-0.13, waist - 0.005, dz), V(-0.14, waist - 0.16, dz - 0.01), 5), SILVER, ROOT);
+      add(ball(0.018, V(-0.141, waist - 0.18, dz - 0.01), 1, 1.6, 1, 8), SILVER, ROOT);
+    }
+  }
+  if (has('sword') && fig.pose !== 'sit' && fig.pose !== 'write') {
+    /* the sword on the left hip, hanging back; laid aside by one who sits */
+    add(limb(0.013, 0.01, V(-0.165, waist - 0.07, 0.01), V(-0.205, 0.33, 0.2), 6), BLACK, ROOT);
+    add(limb(0.014, 0.014, V(-0.168, waist - 0.11, 0.02), V(-0.17, waist - 0.07, 0.01), 6), accent, ROOT);
+    add(limb(0.008, 0.006, V(-0.163, waist - 0.07, 0.01), V(-0.155, waist + 0.04, -0.035), 5), accent, ROOT);
+  }
+  if (has('crossbelts')) {
+    /* two white belts crossed on the chest and the back: the pouch belt over the left shoulder, the side-arm belt over the right */
+    for (const side of [-1, 1]) add(strap(side, 0.052, s), 0xe9e6de, ROOT);
+    add(new THREE.CylinderGeometry(0.02 * s, 0.02 * s, 0.006 * s, 12).rotateX(Math.PI / 2).translate(0, 1.15 * s, front(1.15, 0.018) * s), BRASS, ROOT);
+  }
+  if (has('knapsack')) {
+    /* the black calfskin knapsack high on the back, its straps; the cartridge pouch at the right hip; the side-arm at the left */
+    const zb = 0.62 * torsoRadius(1.25) + 0.055;
+    add(new THREE.BoxGeometry(0.3 * s, 0.33 * s, 0.1 * s).translate(0, 1.2 * s, zb * s), BLACK, ROOT);
+    add(new THREE.BoxGeometry(0.31 * s, 0.05 * s, 0.11 * s).translate(0, 1.355 * s, zb * s), 0x2a2420, ROOT);
+    add(new THREE.BoxGeometry(0.19 * s, 0.13 * s, 0.06 * s).rotateY(0.5).translate(0.17 * s, (waist - 0.05) * s, 0.09 * s), BLACK, ROOT);
+    add(ball(0.016, V(0.17, waist - 0.035, 0.055), 1, 1, 0.4, 8), BRASS, ROOT);
+    add(limb(0.014, 0.012, V(-0.19, waist - 0.04, 0.05), V(-0.21, 0.5, 0.15), 6), 0x2a1f18, ROOT);
+    add(limb(0.012, 0.012, V(-0.188, waist - 0.04, 0.05), V(-0.185, waist + 0.02, 0.035), 5), BRASS, ROOT);
+  }
+  if (has('musket')) {
+    /* the infantry musket of 1808 with its bayonet: at the order beside the right foot, or on the left shoulder on the march */
+    const walk = fig.pose === 'walk' || !!fig.path?.length;
+    const [b, m] = walk ? [V(-0.2, 0.84, -0.075), V(-0.15, 2.28, 0.1)] : [V(0.27, 0.02, -0.07), V(0.272, 1.47, -0.08)];
+    const dir = m.clone().sub(b).normalize(), along = (t: number) => b.clone().addScaledVector(dir, t * s);
+    const at = (t: number) => { const p = along(t); return V(p.x / s, p.y / s, p.z / s); };
+    add(new THREE.BoxGeometry(0.04 * s, 0.24 * s, 0.1 * s).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir)).translate(along(0.12).x, along(0.12).y, along(0.12).z), WALNUT, ROOT);
+    add(limb(0.018, 0.014, at(0.22), at(1.32), 8), WALNUT, ROOT);
+    add(limb(0.0095, 0.009, at(0.45), at(1.46), 8), STEEL, ROOT);
+    for (const t of [0.78, 1.04, 1.28]) add(limb(0.02, 0.02, at(t), at(t + 0.018), 8), BRASS, ROOT);
+    add(limb(0.006, 0.0015, at(1.44).add(V(0, 0, -0.018)), at(1.88).add(V(0, 0, -0.022)), 5), STEEL, ROOT);
+  }
+  if (has('moustache')) add(ball(0.022, V(0, headY - 0.045, -0.094), 1.9, 0.45, 0.7, 8), 0x3a2a1e, HEAD, V(0, neck - 0.02, 0));
+}
 
 interface Piece { g: THREE.BufferGeometry; color: number; bone: number; j1: THREE.Vector3; j2: THREE.Vector3 }
 
@@ -117,11 +242,16 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
     if (boots) add(limb(0.06, 0.055, V(side * hipX * 0.88, 0.32, 0.008), ja), DARK, sh, jh, jk);
   }
   /* the body: pelvis, waist, chest, shoulders; the neck */
-  const body = new THREE.LatheGeometry([
-    [0.001, hip - 0.06], [0.13, hip - 0.04], [0.145, hip + 0.05], [0.13, waist], [0.15, chest - 0.08], [0.165, chest + 0.06], [0.15, shoulder - 0.03], [0.07, shoulder + 0.04], [0.001, shoulder + 0.05],
-  ].map(([r, y]) => new THREE.Vector2(r! * s, y! * s)), 16).scale(1, 1, 0.62);
   const coat = d.hem === 'none' ? under : outer;
-  add(body, coat, ROOT);
+  const lathe = (pts: number[][]) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r! * s, y! * s)), 16).scale(1, 1, 0.62);
+  if (d.extras.includes('tails')) {
+    /* a coat cut away at the waist: the breeches show below it in front */
+    add(lathe([[0.001, hip - 0.06], [0.13, hip - 0.04], [0.145, hip + 0.05], [0.13, waist]]), under, ROOT);
+    add(lathe([[0.13, waist - 0.005], [0.15, chest - 0.08], [0.165, chest + 0.06], [0.15, shoulder - 0.03], [0.07, shoulder + 0.04], [0.001, shoulder + 0.05]]), coat, ROOT);
+    add(new THREE.TorusGeometry(0.131 * s, 0.009 * s, 5, 20).rotateX(Math.PI / 2).scale(1, 1, 0.64).translate(0, waist * s, 0), coat, ROOT);
+  } else {
+    add(lathe([[0.001, hip - 0.06], [0.13, hip - 0.04], [0.145, hip + 0.05], [0.13, waist], [0.15, chest - 0.08], [0.165, chest + 0.06], [0.15, shoulder - 0.03], [0.07, shoulder + 0.04], [0.001, shoulder + 0.05]]), coat, ROOT);
+  }
   add(limb(0.05, 0.045, V(0, shoulder, 0), V(0, neck + 0.03, 0.005), 8), skin, HEAD, V(0, neck - 0.02, 0));
   if (d.hem === 'none' || d.extras.includes('apron')) add(new THREE.BoxGeometry(0.24 * s, 0.5 * s, 0.03 * s).translate(0, (hip + 0.02) * s, -0.105 * s), d.extras.includes('apron') ? LIGHT : under, ROOT);
   /* the skirt of the coat or the dress: an open cone from the waist to its hem */
@@ -130,8 +260,8 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
     const top = d.hem === 'hip' ? waist : hip + 0.07, len = (top - hemY) * s;
     const rTop = 0.15 * s, rBot = (0.15 + d.flare + (d.hem === 'ankle' ? 0.06 : 0.03)) * s;
     /* a tailcoat's skirt is cut away in front: only its sides and tails hang (the breeches show between them) */
-    const tails = d.extras.includes('tails');
-    const skirt = new THREE.CylinderGeometry(rTop, rBot, len, 20, 3, true, tails ? -Math.PI * 0.7 : 0, tails ? Math.PI * 1.4 : Math.PI * 2).scale(1, 1, d.flare > 0.3 ? 0.9 : 0.78).translate(0, top * s - len / 2, 0.005 * s);
+    const tails = d.extras.includes('tails'), span = d.tailSpan ?? 0.7;
+    const skirt = new THREE.CylinderGeometry(rTop, rBot, len, 20, 3, true, tails ? -Math.PI * span : 0, tails ? Math.PI * 2 * span : Math.PI * 2).scale(1, 1, d.flare > 0.3 ? 0.9 : 0.78).translate(0, top * s - len / 2, 0.005 * s);
     add(skirt, outer, SKIRT, V(0, top, 0));
     if (d.extras.includes('fringe')) add(new THREE.CylinderGeometry(rBot * 1.01, rBot * 1.03, 0.05 * s, 20, 1, true).translate(0, hemY * s + 0.02 * s, 0.005 * s), accent, SKIRT, V(0, top, 0));
   }
@@ -150,6 +280,7 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
   if (d.extras.includes('epaulettes')) for (const side of [-1, 1]) add(ball(0.045, V(side * 0.19, shoulder + 0.01, 0), 1.2, 0.35, 1, 8), accent, ROOT);
   if (d.extras.includes('shawl')) add(new THREE.ConeGeometry(0.25 * s, 0.32 * s, 18, 1, true).translate(0, (shoulder - 0.1) * s, 0).scale(1, 1, 0.75), accent, ROOT);
   if (d.extras.includes('collar') || d.extras.includes('cravat')) add(ball(0.06, V(0, neck - 0.07, -0.04), 1.2, 0.7, 0.8, 10), accent === LIGHT || d.extras.includes('cravat') ? 0xeeeae2 : LIGHT, ROOT);
+  dress1812(d, fig, { add, ball, limb, V, s, outer, under, accent, hip, knee, waist, shoulder, neck, headY, hipX });
   /* arms: upper arm from the shoulder, forearm from the elbow, the hand */
   for (const side of [-1, 1]) {
     const L = side < 0, up = L ? ARM_L : ARM_R, fo = L ? FORE_L : FORE_R;
@@ -159,6 +290,8 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
     add(limb(0.044, 0.034, je, jw), d.forearm === 'skin' ? skin : tone(d.forearm), fo, js, je);
     add(ball(0.04, V(side * (shoulderX + 0.047), shoulder - 0.62, -0.005), 0.8, 1.35, 0.55, 8), skin, fo, js, je);
     if (d.forearm !== 'skin' && d.forearm !== 'outer' && d.hem !== 'none') add(new THREE.TorusGeometry(0.038 * s, 0.01 * s, 5, 12).rotateX(Math.PI / 2).translate(jw.x, jw.y + 0.03 * s, jw.z), accent, fo, js, je);
+    if (d.facing !== undefined) add(limb(0.039, 0.041, V(jw.x / s, jw.y / s + 0.012, jw.z / s), V(jw.x / s * 0.995, jw.y / s + 0.085, jw.z / s + 0.002), 10), d.facing, fo, js, je);
+    if (d.extras.includes('jackboots')) add(limb(0.07, 0.074, V(side * hipX * 0.925, knee - 0.035, 0.005), V(side * hipX * 0.94, knee + 0.075, 0.004), 12), DARK, L ? THIGH_L : THIGH_R, V(side * hipX, hip, 0));
     if (L && d.extras.includes('armband')) add(new THREE.TorusGeometry(0.05 * s, 0.018 * s, 5, 14).rotateX(Math.PI / 2).translate(js.x * 1.08, js.y - 0.15 * s, js.z), accent, up, js);
     if (L && d.extras.includes('shield')) add(new THREE.CylinderGeometry(0.33 * s, 0.33 * s, 0.03 * s, 24).rotateZ(Math.PI / 2).translate(jw.x - 0.07 * s, je.y - 0.08 * s, je.z), accent, fo, js, je);
     if (!L && d.extras.includes('spear')) add(limb(0.014, 0.012, V(side * (shoulderX + 0.05), 0.02, -0.06), V(side * (shoulderX + 0.05), 2.35, -0.06), 6), 0x6a4a2e, fo, js, je);
@@ -172,7 +305,8 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
   const nk = V(0, neck - 0.02, 0);
   const hair = vary(d.hair, 7);
   if (d.hat !== 'helmet' && d.hat !== 'hood' && d.hat !== 'kerchief')
-    add(new THREE.SphereGeometry(0.113 * s, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.55).scale(0.92, 1.05, 1.02).translate(hc.x, hc.y + 0.005 * s, hc.z + 0.012 * s), hair, HEAD, nk);
+    /* the hair: a cap tipped back, so the brow shows in front and the nape is covered behind */
+    add(new THREE.SphereGeometry(0.113 * s, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.55).rotateX(0.38).scale(0.92, 1.05, 1.02).translate(hc.x, hc.y + 0.008 * s, hc.z + 0.01 * s), hair, HEAD, nk);
   if (d.beard) add(ball(0.065, V(0, headY - 0.085, -0.05), 1.05, 1, 0.9, 10), hair, HEAD, nk);
   const hat = (g: THREE.BufferGeometry, c: number) => add(g, c, HEAD, nk);
   switch (d.hat) {
@@ -199,6 +333,19 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
     case 'skufia': hat(new THREE.CylinderGeometry(0.1 * s, 0.105 * s, 0.06 * s, 16).translate(0, (headY + 0.06) * s, 0), DARK); break;
     case 'bicorne': hat(new THREE.CylinderGeometry(0.17 * s, 0.17 * s, 0.11 * s, 3, 1).rotateZ(Math.PI / 2).scale(1.25, 0.9, 0.35).translate(0, (headY + 0.1) * s, 0), DARK); break;
     case 'band': hat(new THREE.TorusGeometry(0.098 * s, 0.014 * s, 6, 18).rotateX(Math.PI / 2).translate(0, (headY + 0.04) * s, 0), accent); break;
+    case 'kiver': {
+      /* the kiver of 1809 (Viskovatov, plate 1314): a tall black felt drum, a little wider at the top, the peak, the brass
+         grenade «о трёх огнях» in front (1808, p. 211) and the black hair plume of a grenadier company */
+      const y0 = headY + 0.025;
+      hat(new THREE.CylinderGeometry(0.112 * s, 0.103 * s, 0.205 * s, 18).scale(1, 1, 1.06).translate(0, (y0 + 0.1025) * s, 0.008 * s), BLACK);
+      hat(new THREE.CylinderGeometry(0.113 * s, 0.113 * s, 0.012 * s, 18).scale(1, 1, 1.06).translate(0, (y0 + 0.2) * s, 0.008 * s), 0x2a2622);
+      hat(new THREE.CylinderGeometry(0.105 * s, 0.105 * s, 0.01 * s, 14, 1, false, Math.PI * 0.62, Math.PI * 0.76).scale(1, 1, 1.2).rotateX(0.32).translate(0, (y0 + 0.012) * s, -0.02 * s), BLACK);
+      hat(ball(0.022, V(0, y0 + 0.085, -0.118), 1, 1, 0.5, 10), BRASS);
+      for (const k of [-1, 0, 1]) hat(new THREE.ConeGeometry(0.009 * s, 0.05 * s, 6).rotateZ(-k * 0.45).translate(k * 0.016 * s, (y0 + 0.125) * s, -0.117 * s), BRASS);
+      hat(ball(0.042, V(0, y0 + 0.37, -0.03), 0.75, 4.2, 0.75, 10), 0x141210);
+      hat(limb(0.012, 0.01, V(0, y0 + 0.19, -0.04), V(0, y0 + 0.24, -0.035), 6), 0x141210);
+      break;
+    }
     default: break;
   }
 
