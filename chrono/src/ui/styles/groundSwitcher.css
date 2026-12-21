@@ -65,3 +65,9 @@
 body:has(.cg-pics:not([hidden])) .cg-switch{visibility:hidden}
 /* the projector shows the picture, the time and one line: the cities' switch steps out with the tabs */
 body:has(.cg-lesson) .cg-switch[data-mode=globe]{visibility:hidden}
+/* on a battle's plan the strip's left holds the path (Subhasta › Глобус › the battle): the cities' switch steps out there, and over
+   «Тактика сверху» its sheet takes the right — the strip of cities waits for the ground */
+@media (min-width:961px) and (min-height:551px){
+  body:has(.cg-in-field) .cg-switch[data-mode=globe]{visibility:hidden}
+  .cg-tactics-on~.cg-switch.cg-switch[data-mode=field]{visibility:hidden}
+}
