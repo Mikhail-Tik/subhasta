@@ -44,7 +44,7 @@ describe('the 1812 package', () => {
     expect(ids.slice(first, first + 7)).toEqual(['neman', 'smolensk', 'borodino', 'moscow', 'tarutino', 'maloyaroslavets', 'berezina']);
     expect(ids.slice(0, first)).toEqual(['roots', 'austerlitz', 'tilsit', 'finland', 'eve']);
     expect(ids.slice(first + 7)).toEqual(['campaign-1813', 'leipzig', 'paris', 'vienna']);
-    expect(ix.beats.length).toBe(73);
+    expect(ix.beats.length).toBe(80);
     /* every scene of the frame is an event of the chronicle that names the cartridge's people by id */
     const frame = ix.chronicle.filter((e) => e.id.startsWith('frame-'));
     expect(frame.length).toBe(55);

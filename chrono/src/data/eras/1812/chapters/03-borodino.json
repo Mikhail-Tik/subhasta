@@ -4,8 +4,8 @@
   "title": "Бородино",
   "subtitle": "Генеральное сражение",
   "dateDisplay": "26 августа (7 сентября) 1812 г.",
-  "timelineStart": 0.570812,
-  "timelineEnd": 0.608808,
+  "timelineStart": 0.582006,
+  "timelineEnd": 0.628185,
   "mood": "heat-smoke",
   "sensorySummary": {
     "weather": "",
@@ -30,7 +30,7 @@
   "vectors": [],
   "narrativeBeats": [
     {
-      "timeOffset": 0,
+      "timeOffset": 0.0,
       "caption": "8 (20) августа главнокомандующим назначен М. И. Кутузов; 17 (29) августа он прибывает к армии. Отход к Москве продолжается.",
       "what": "Кутузов — главнокомандующий",
       "where": {
@@ -65,7 +65,48 @@
       ]
     },
     {
-      "timeOffset": 0.34,
+      "timeOffset": 0.2414,
+      "caption": "24 августа (5 сентября) 1812 года, Шевардино. Бой за передовой редут идёт до ночи. 2-я армия теряет около 4500 человек, французы — около 4000.",
+      "what": "Шевардинский бой",
+      "where": {
+        "name": "Шевардино",
+        "coord": {
+          "lat": 55.5097,
+          "lng": 35.8231
+        },
+        "modernName": "Можайский г. о."
+      },
+      "date": {
+        "start": "1812-09-05",
+        "precision": "day",
+        "time": "17:00"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 55.51,
+          "lng": 35.82
+        },
+        "distance": 420,
+        "pitch": 62,
+        "bearing": 250,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "d-g-tselorungo-gosudarstvenn-f98fa3",
+          "citationDetail": "с. 90: потери 2-й Западной армии 24 августа (5 сентября) — 4396 нижних чинов, «около 4500» с офицерами",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "fondation-napol-on-napoleon-addd33",
+          "citationDetail": "запись 5 сентября: «French losses totalled about 4,000»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.4828,
       "caption": "26 августа (7 сентября). На рассвете начинается Бородинское сражение — в 124 километрах от Москвы.",
       "what": "Бородинское сражение",
       "where": {
@@ -111,7 +152,7 @@
       "pullQuoteNodeId": "bulgakov-moscow-26-aug"
     },
     {
-      "timeOffset": 0.68,
+      "timeOffset": 0.7586,
       "caption": "К вечеру обе армии остаются на поле. Ночью Кутузов отводит войска. По счёту Минара, из 127 100 человек главных сил у Наполеона осталось 100 000.",
       "what": "Бородинское сражение",
       "where": {

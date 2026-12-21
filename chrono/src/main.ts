@@ -552,7 +552,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         const b = [...ix.fields.values()].find((x) => isoToJdn(x.date.start) <= day && day <= isoToJdn(x.date.end ?? x.date.start));
         if (b) return { kind: 'battle', id: b.id };
         /* a scene of the epoch is an event of the chronicle: its passages «привело к» start from it */
-        const scene = ix.chronicle.find((e) => e.id.startsWith('frame-') && e.title === f.key.what && e.date.start === f.key.beat.date?.start);
+        const scene = ix.chronicle.find((e) => e.title === f.key.what && e.date.start === f.key.beat.date?.start);
         if (scene) return { kind: 'event', id: scene.id };
         return { kind: 'chapter', id: f.key.chapter.id };
       },

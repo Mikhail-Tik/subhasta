@@ -111,8 +111,20 @@
      "id": "neman"
     },
     {
+     "kind": "event",
+     "id": "saltanovka"
+    },
+    {
+     "kind": "event",
+     "id": "krasnoe-aug"
+    },
+    {
      "kind": "chapter",
      "id": "smolensk"
+    },
+    {
+     "kind": "event",
+     "id": "shevardino"
     },
     {
      "kind": "chapter",
@@ -129,6 +141,10 @@
     {
      "kind": "chapter",
      "id": "maloyaroslavets"
+    },
+    {
+     "kind": "event",
+     "id": "vyazma"
     },
     {
      "kind": "chapter",
@@ -840,6 +856,44 @@
      "sourceId": "bogdanovich-alexander-t3",
      "citationDetail": "с. 269–276: «Свидание государя с принцем в Або. Конвенция 18-го (30-го) августа»",
      "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-28",
+   "from": {
+    "kind": "event",
+    "id": "saltanovka"
+   },
+   "to": {
+    "kind": "chapter",
+    "id": "smolensk"
+   },
+   "text": "Корпус Раевского держит Даву, и армия Багратиона уходит к Смоленску — на соединение с Барклаем.",
+   "provenance": [
+    {
+     "sourceId": "fondation-napol-on-napoleon-addd33",
+     "citationDetail": "запись «Battle of Saltanovka (23 July)»",
+     "certainty": "S"
+    }
+   ]
+  },
+  {
+   "id": "led-29",
+   "from": {
+    "kind": "event",
+    "id": "krasnoe-aug"
+   },
+   "to": {
+    "kind": "chapter",
+    "id": "smolensk"
+   },
+   "text": "Подвиг дивизии Неверовского спасает Смоленск и русские армии и срывает манёвр Наполеона.",
+   "provenance": [
+    {
+     "sourceId": "muzei-panorama-borodinskaya-182491",
+     "citationDetail": "раздел «Красный»: «Благодаря подвигу солдат Неверовского были спасены Смоленск и русские армии и сорван маневр Наполеона»",
+     "certainty": "V"
     }
    ]
   }

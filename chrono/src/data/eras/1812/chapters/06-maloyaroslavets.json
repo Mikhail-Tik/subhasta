@@ -4,8 +4,8 @@
   "title": "Малоярославец",
   "subtitle": "Путь на юг закрыт",
   "dateDisplay": "12 (24) октября 1812 г.",
-  "timelineStart": 0.658895,
-  "timelineEnd": 0.683074,
+  "timelineStart": 0.674363,
+  "timelineEnd": 0.707803,
   "mood": "autumn-sleet",
   "sensorySummary": {
     "weather": "На шкале температур Минара 24 октября — ноль градусов.",
@@ -40,7 +40,7 @@
   "vectors": [],
   "narrativeBeats": [
     {
-      "timeOffset": 0,
+      "timeOffset": 0.0,
       "caption": "12 (24) октября, Малоярославец. Город не меньше восьми раз переходит из рук в руки.",
       "what": "Сражение под Малоярославцем",
       "where": {
@@ -76,7 +76,7 @@
       "pullQuoteNodeId": "volkonsky-diary-maloyaroslavets-news-19-oct"
     },
     {
-      "timeOffset": 0.5,
+      "timeOffset": 0.3333,
       "caption": "Дорога на Калугу закрыта. Наполеон поворачивает на Можайск — на Смоленскую дорогу, по которой пришёл.",
       "what": "Поворот на Смоленскую дорогу",
       "where": {
@@ -120,6 +120,41 @@
         }
       ],
       "pullQuoteNodeId": "krylov-oboz"
+    },
+    {
+      "timeOffset": 0.6667,
+      "caption": "22 октября (3 ноября) 1812 года, Вязьма. Милорадович, Платов и партизаны бьют отступающих: французы теряют около 8 тысяч, русские — не больше двух.",
+      "what": "Вяземское сражение",
+      "where": {
+        "name": "Вязьма",
+        "coord": {
+          "lat": 55.2116,
+          "lng": 34.2958
+        }
+      },
+      "date": {
+        "start": "1812-11-03",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 55.21,
+          "lng": 34.3
+        },
+        "distance": 520,
+        "pitch": 60,
+        "bearing": 260,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "prezidentskaya-biblioteka-im-76e362",
+          "citationDetail": "«французская армия потеряла около 8 тыс. человек убитыми и пленными»; «потери русских войск не превышали 2 тыс. человек»; «Поражение под Вязьмой окончательно подорвало боевой дух французских войск»",
+          "certainty": "S"
+        }
+      ]
     }
   ],
   "fgosMarker": {

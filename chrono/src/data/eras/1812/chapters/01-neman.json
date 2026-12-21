@@ -4,8 +4,8 @@
   "title": "Неман",
   "subtitle": "Вторжение Великой армии",
   "dateDisplay": "12 (24) июня 1812 г.",
-  "timelineStart": 0.505181,
-  "timelineEnd": 0.529361,
+  "timelineStart": 0.465764,
+  "timelineEnd": 0.51035,
   "mood": "dawn-invasion",
   "sensorySummary": {
     "weather": "",
@@ -29,7 +29,7 @@
   "vectors": [],
   "narrativeBeats": [
     {
-      "timeOffset": 0,
+      "timeOffset": 0.0,
       "caption": "12 (24) июня 1812 года Великая армия переходит Неман у Ковно. По счёту Минара, в поход идут 422 000 человек.",
       "what": "Переправа через Неман",
       "where": {
@@ -71,7 +71,7 @@
       "pullQuoteNodeId": "vyazemsky-journal-war-22-june"
     },
     {
-      "timeOffset": 0.5,
+      "timeOffset": 0.25,
       "caption": "Через четыре дня Наполеон в Вильне. Русские армии разделены и отходят вглубь страны, уклоняясь от сражения на границе.",
       "what": "Отход русских армий",
       "where": {
@@ -111,6 +111,78 @@
         }
       ],
       "pullQuoteNodeId": "volkonsky-diary-news-neman-24-june"
+    },
+    {
+      "timeOffset": 0.5,
+      "caption": "11 (23) июля 1812 года, Салтановка под Могилёвом. Корпус Н. Н. Раевского сдерживает Даву так долго, что армия Багратиона успевает уйти к Смоленску.",
+      "what": "Бой у Салтановки (Могилёв)",
+      "where": {
+        "name": "Салтановка",
+        "coord": {
+          "lat": 53.79,
+          "lng": 30.3
+        },
+        "modernName": "Быховский р-н Могилёвской обл."
+      },
+      "date": {
+        "start": "1812-07-23",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 53.79,
+          "lng": 30.3
+        },
+        "distance": 480,
+        "pitch": 62,
+        "bearing": 250,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "fondation-napol-on-napoleon-addd33",
+          "citationDetail": "запись «Battle of Saltanovka (23 July)»: корпус Раевского задержал Даву, и армия Багратиона двинулась к Смоленску",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.75,
+      "caption": "13 (25) июля 1812 года, Островно под Витебском. Корпус Остермана-Толстого стоит против конницы Мюрата; назавтра французов задерживает Коновницын.",
+      "what": "Бои у Островно",
+      "where": {
+        "name": "Островно",
+        "coord": {
+          "lat": 55.15,
+          "lng": 29.8
+        },
+        "modernName": "Бешенковичский р-н Витебской обл."
+      },
+      "date": {
+        "start": "1812-07-25",
+        "precision": "day",
+        "time": "10:00"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 55.15,
+          "lng": 29.8
+        },
+        "distance": 480,
+        "pitch": 62,
+        "bearing": 260,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "fondation-napol-on-napoleon-addd33",
+          "citationDetail": "записи 25–27 июля: «On 25 July, Murat came across Ostermann-Tolstoy’s forces»; на следующий день — Коновницын; 27 июля Барклай оставил Витебск",
+          "certainty": "S"
+        }
+      ]
     }
   ],
   "fgosMarker": {

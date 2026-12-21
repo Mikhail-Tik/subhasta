@@ -392,6 +392,24 @@
    "url": "https://archive.org/details/congressofvienna00webs",
    "host": "facsimile",
    "year": 1919
+  },
+  "fondation-napol-on-napoleon-addd33": {
+   "same_as": "fondation-napol-on-napoleon-addd33"
+  },
+  "s-v-potrashkov-gosudarstvenn-9ca2f4": {
+   "same_as": "s-v-potrashkov-gosudarstvenn-9ca2f4"
+  },
+  "rossiiskoe-voenno-istoriches-474b6e": {
+   "same_as": "rossiiskoe-voenno-istoriches-474b6e"
+  },
+  "muzei-panorama-borodinskaya-182491": {
+   "same_as": "muzei-panorama-borodinskaya-182491"
+  },
+  "d-g-tselorungo-gosudarstvenn-f98fa3": {
+   "same_as": "d-g-tselorungo-gosudarstvenn-f98fa3"
+  },
+  "prezidentskaya-biblioteka-im-76e362": {
+   "same_as": "prezidentskaya-biblioteka-im-76e362"
   }
  },
  "beats": [
@@ -1777,6 +1795,303 @@
     ],
     "kind": "decision"
    }
+  },
+  {
+   "chapter": "neman",
+   "beat": {
+    "id": "frame-1812-saltanovka",
+    "chronicle": "saltanovka",
+    "what": "Бой у Салтановки (Могилёв)",
+    "date": "1812-07-23",
+    "time": "12:00",
+    "caption": "11 (23) июля 1812 года, Салтановка под Могилёвом. Корпус Н. Н. Раевского сдерживает Даву так долго, что армия Багратиона успевает уйти к Смоленску.",
+    "where": {
+     "name": "Салтановка",
+     "coord": {
+      "lat": 53.79,
+      "lng": 30.3
+     },
+     "modernName": "Быховский р-н Могилёвской обл."
+    },
+    "camera": {
+     "target": {
+      "lat": 53.79,
+      "lng": 30.3
+     },
+     "distance": 480,
+     "pitch": 62,
+     "bearing": 250,
+     "transitionMs": 3500
+    },
+    "durationSec": 14,
+    "sources": [
+     {
+      "edition": "fondation-napol-on-napoleon-addd33",
+      "cite": "запись «Battle of Saltanovka (23 July)»: корпус Раевского задержал Даву, и армия Багратиона двинулась к Смоленску",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "raevsky",
+     "davout",
+     "bagration"
+    ],
+    "kind": "combat"
+   }
+  },
+  {
+   "chapter": "neman",
+   "beat": {
+    "id": "frame-1812-ostrovno",
+    "chronicle": "ostrovno",
+    "what": "Бои у Островно",
+    "date": "1812-07-25",
+    "time": "10:00",
+    "caption": "13 (25) июля 1812 года, Островно под Витебском. Корпус Остермана-Толстого стоит против конницы Мюрата; назавтра французов задерживает Коновницын.",
+    "where": {
+     "name": "Островно",
+     "coord": {
+      "lat": 55.15,
+      "lng": 29.8
+     },
+     "modernName": "Бешенковичский р-н Витебской обл."
+    },
+    "camera": {
+     "target": {
+      "lat": 55.15,
+      "lng": 29.8
+     },
+     "distance": 480,
+     "pitch": 62,
+     "bearing": 260,
+     "transitionMs": 3500
+    },
+    "durationSec": 14,
+    "sources": [
+     {
+      "edition": "fondation-napol-on-napoleon-addd33",
+      "cite": "записи 25–27 июля: «On 25 July, Murat came across Ostermann-Tolstoy’s forces»; на следующий день — Коновницын; 27 июля Барклай оставил Витебск",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "osterman",
+     "murat",
+     "konovnitsyn"
+    ],
+    "kind": "combat"
+   }
+  },
+  {
+   "chapter": "smolensk",
+   "beat": {
+    "id": "frame-1812-kobrin",
+    "chronicle": "kobrin",
+    "what": "Кобринский бой",
+    "date": "1812-07-27",
+    "time": "17:00",
+    "caption": "15 (27) июля 1812 года, Кобрин. 3-я армия Тормасова окружает и разбивает саксонскую бригаду генерала Кленгеля. В русском лагере это полная победа.",
+    "where": {
+     "name": "Кобрин",
+     "coord": {
+      "lat": 52.2138,
+      "lng": 24.3564
+     },
+     "modernName": "Брестская обл."
+    },
+    "camera": {
+     "target": {
+      "lat": 52.21,
+      "lng": 24.36
+     },
+     "distance": 480,
+     "pitch": 62,
+     "bearing": 250,
+     "transitionMs": 3500
+    },
+    "durationSec": 14,
+    "sources": [
+     {
+      "edition": "s-v-potrashkov-gosudarstvenn-9ca2f4",
+      "cite": "с. 7–8: «окружена и разгромлена саксонская бригада генерала Кленгеля»; сноска 37, с. 16: бой расценён как полная победа",
+      "flag": "V"
+     }
+    ],
+    "people": [
+     "tormasov"
+    ],
+    "kind": "combat"
+   }
+  },
+  {
+   "chapter": "smolensk",
+   "beat": {
+    "id": "frame-1812-klyastitsy",
+    "chronicle": "klyastitsy",
+    "what": "Сражение под Клястицами",
+    "date": "1812-07-30",
+    "time": "12:00",
+    "caption": "18–20 июля (30 июля — 1 августа) 1812 года, Клястицы. Корпус Витгенштейна, 17 тысяч, отбрасывает к Полоцку Удино с 28 тысячами. Дорога на Петербург прикрыта.",
+    "where": {
+     "name": "Клястицы",
+     "coord": {
+      "lat": 55.87,
+      "lng": 28.6
+     },
+     "modernName": "Россонский р-н Витебской обл."
+    },
+    "camera": {
+     "target": {
+      "lat": 55.87,
+      "lng": 28.6
+     },
+     "distance": 480,
+     "pitch": 62,
+     "bearing": 240,
+     "transitionMs": 3500
+    },
+    "durationSec": 14,
+    "sources": [
+     {
+      "edition": "rossiiskoe-voenno-istoriches-474b6e",
+      "cite": "«Корпус Витгенштейна насчитывал 17 тысяч человек»; «у маршала Удино было 28 тысяч человек»; «С большими потерями французы отошли к Полоцку»; «первая бесспорная русская победа»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "wittgenstein",
+     "oudinot"
+    ],
+    "kind": "battle"
+   }
+  },
+  {
+   "chapter": "smolensk",
+   "beat": {
+    "id": "frame-1812-krasnoe-aug",
+    "chronicle": "krasnoe-aug",
+    "what": "Бой под Красным (отряд Неверовского)",
+    "date": "1812-08-14",
+    "time": "15:00",
+    "caption": "2 (14) августа 1812 года, Красный. Дивизия Д. П. Неверовского отходит под атаками конницы Мюрата и задерживает её: так спасены Смоленск и русские армии.",
+    "where": {
+     "name": "Красный",
+     "coord": {
+      "lat": 54.5606,
+      "lng": 31.4256
+     },
+     "modernName": "пгт Красный Смоленской обл."
+    },
+    "camera": {
+     "target": {
+      "lat": 54.56,
+      "lng": 31.43
+     },
+     "distance": 460,
+     "pitch": 62,
+     "bearing": 250,
+     "transitionMs": 3500
+    },
+    "durationSec": 14,
+    "sources": [
+     {
+      "edition": "muzei-panorama-borodinskaya-182491",
+      "cite": "раздел «Красный»: «Благодаря подвигу солдат Неверовского были спасены Смоленск и русские армии и сорван маневр Наполеона»",
+      "flag": "V"
+     }
+    ],
+    "people": [
+     "murat"
+    ],
+    "kind": "combat"
+   }
+  },
+  {
+   "chapter": "borodino",
+   "beat": {
+    "id": "frame-1812-shevardino",
+    "chronicle": "shevardino",
+    "what": "Шевардинский бой",
+    "date": "1812-09-05",
+    "time": "17:00",
+    "caption": "24 августа (5 сентября) 1812 года, Шевардино. Бой за передовой редут идёт до ночи. 2-я армия теряет около 4500 человек, французы — около 4000.",
+    "where": {
+     "name": "Шевардино",
+     "coord": {
+      "lat": 55.5097,
+      "lng": 35.8231
+     },
+     "modernName": "Можайский г. о."
+    },
+    "camera": {
+     "target": {
+      "lat": 55.51,
+      "lng": 35.82
+     },
+     "distance": 420,
+     "pitch": 62,
+     "bearing": 250,
+     "transitionMs": 3500
+    },
+    "durationSec": 14,
+    "sources": [
+     {
+      "edition": "d-g-tselorungo-gosudarstvenn-f98fa3",
+      "cite": "с. 90: потери 2-й Западной армии 24 августа (5 сентября) — 4396 нижних чинов, «около 4500» с офицерами",
+      "flag": "V"
+     },
+     {
+      "edition": "fondation-napol-on-napoleon-addd33",
+      "cite": "запись 5 сентября: «French losses totalled about 4,000»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "bagration"
+    ],
+    "kind": "combat"
+   }
+  },
+  {
+   "chapter": "maloyaroslavets",
+   "beat": {
+    "id": "frame-1812-vyazma",
+    "chronicle": "vyazma",
+    "what": "Вяземское сражение",
+    "date": "1812-11-03",
+    "time": "12:00",
+    "caption": "22 октября (3 ноября) 1812 года, Вязьма. Милорадович, Платов и партизаны бьют отступающих: французы теряют около 8 тысяч, русские — не больше двух.",
+    "where": {
+     "name": "Вязьма",
+     "coord": {
+      "lat": 55.2116,
+      "lng": 34.2958
+     }
+    },
+    "camera": {
+     "target": {
+      "lat": 55.21,
+      "lng": 34.3
+     },
+     "distance": 520,
+     "pitch": 60,
+     "bearing": 260,
+     "transitionMs": 3500
+    },
+    "durationSec": 14,
+    "sources": [
+     {
+      "edition": "prezidentskaya-biblioteka-im-76e362",
+      "cite": "«французская армия потеряла около 8 тыс. человек убитыми и пленными»; «потери русских войск не превышали 2 тыс. человек»; «Поражение под Вязьмой окончательно подорвало боевой дух французских войск»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "miloradovich",
+     "platov"
+    ],
+    "kind": "battle"
+   }
   }
  ],
  "threads": [
@@ -1891,8 +2206,20 @@
      "id": "neman"
     },
     {
+     "kind": "event",
+     "id": "saltanovka"
+    },
+    {
+     "kind": "event",
+     "id": "krasnoe-aug"
+    },
+    {
      "kind": "chapter",
      "id": "smolensk"
+    },
+    {
+     "kind": "event",
+     "id": "shevardino"
     },
     {
      "kind": "chapter",
@@ -1909,6 +2236,10 @@
     {
      "kind": "chapter",
      "id": "maloyaroslavets"
+    },
+    {
+     "kind": "event",
+     "id": "vyazma"
     },
     {
      "kind": "chapter",
@@ -2593,6 +2924,42 @@
      "edition": "bogdanovich-alexander-t3",
      "cite": "с. 269–276: «Свидание государя с принцем в Або. Конвенция 18-го (30-го) августа»",
      "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "saltanovka"
+   },
+   "to": {
+    "kind": "chapter",
+    "id": "smolensk"
+   },
+   "text": "Корпус Раевского держит Даву, и армия Багратиона уходит к Смоленску — на соединение с Барклаем.",
+   "sources": [
+    {
+     "edition": "fondation-napol-on-napoleon-addd33",
+     "cite": "запись «Battle of Saltanovka (23 July)»",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "from": {
+    "kind": "event",
+    "id": "krasnoe-aug"
+   },
+   "to": {
+    "kind": "chapter",
+    "id": "smolensk"
+   },
+   "text": "Подвиг дивизии Неверовского спасает Смоленск и русские армии и срывает манёвр Наполеона.",
+   "sources": [
+    {
+     "edition": "muzei-panorama-borodinskaya-182491",
+     "cite": "раздел «Красный»: «Благодаря подвигу солдат Неверовского были спасены Смоленск и русские армии и сорван маневр Наполеона»",
+     "flag": "V"
     }
    ]
   }

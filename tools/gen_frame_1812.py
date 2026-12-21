@@ -128,7 +128,8 @@ for ins in reg.get('insert', []):
     ch['narrativeBeats'] = [k for k in ch['narrativeBeats'] if k.get('what') != b['what']] + [scene(b, 0)]
     ch['narrativeBeats'].sort(key=lambda k: (jdn(k['date']['start']), k['date'].get('time', '12:00')))
     for k, o in zip(ch['narrativeBeats'], offsets(ch['narrativeBeats'])): k['timeOffset'] = o
-    event(ins['chapter'], len(ch['narrativeBeats']), b)
+    # a scene drawn from the campaign's own chronicle keeps that record as its event: no second event of the same day
+    if not b.get('chronicle'): event(ins['chapter'], len(ch['narrativeBeats']), b)
 chronicle.sort(key=lambda e: e['date']['start'])
 
 # the chapters tile the timeline by the seconds of their scenes
@@ -184,7 +185,9 @@ chapter_of.update({('event', e['id']): e['id'].split('-')[1] for e in chronicle 
 for add in epoch['beats']: chapter_of[('event', add['beat']['id'])] = add['chapter']
 for c in reg['chapters']:
     for b in c['beats']: chapter_of[('event', b['id'])] = c['id']
-for ins in reg.get('insert', []): chapter_of[('event', ins['beat']['id'])] = ins['chapter']
+for ins in reg.get('insert', []):
+    chapter_of[('event', ins['beat']['id'])] = ins['chapter']
+    if ins['beat'].get('chronicle'): chapter_of[('event', ins['beat']['chronicle'])] = ins['chapter']
 for _, c in every: c['fgosMarker'].pop('causeEffect', None)
 for k in causes:
     cid = chapter_of.get((k['to']['kind'], k['to']['id']))
