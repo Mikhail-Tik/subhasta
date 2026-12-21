@@ -866,7 +866,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   stage.onFree = (on) => {
     shell.element.classList.toggle('cg-free', on);
     labelFree(on);
-    if (on) { freeHint.classList.add('cg-on'); clearTimeout(hintTimer); hintTimer = window.setTimeout(() => freeHint.classList.remove('cg-on'), 7000); }
+    /* a dive into a 1:1 scene flies free but is not the viewer's flight: no hint over it */
+    if (on && !diving) { freeHint.classList.add('cg-on'); clearTimeout(hintTimer); hintTimer = window.setTimeout(() => freeHint.classList.remove('cg-on'), 7000); }
     else { closeSpot(); freeHint.classList.remove('cg-on'); }
     altimeter.set(stage.currentLevel, stage.following);
     shell.stale(); dirty = true;
@@ -988,6 +989,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     if (!pausesAsk && clock.playing) readyPauses().catch(() => {});
     timeline.update(frame, clock.playing);
     stage.draw(frame, dt, shell.keep());
+    if (diving && cloud) { const u = stage.diveProgress; cloud.style.opacity = (u <= 0.5 ? 0 : u >= 0.97 ? 1 : ((x) => x * x * (3 - 2 * x))((u - 0.5) / 0.47)).toFixed(3); }
     /* the first screen is drawn (tools/measure.mjs weighs what was asked for before it); the finds' rings come after it */
     if (!firstFrame) { firstFrame = Date.now(); loadFinds(); warm(); }
     showFollow();
@@ -1032,9 +1034,10 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     c.style.cssText = 'position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;'
       + 'background:radial-gradient(ellipse at 50% 46%,#f3f5f6 0%,#dfe5ea 46%,#b9c4cd 100%)';
     document.body.append(c);
-    c.animate([{ opacity: 0 }, { opacity: 0.55, offset: 0.6 }, { opacity: 1 }], { delay: span * 0.52, duration: span * 0.46, easing: 'ease-in', fill: 'forwards' });
+    /* the cloud follows the dive's own clock (drawn frame by frame in tick), so a slow machine never covers a globe still high up */
     return stage.dive(route.at[0], route.at[1], span).finally(() => {
       diving = false;
+      if (cloud === c) c.style.opacity = '1';
       if (token !== generation) cloudOff(260);
     });
   }
