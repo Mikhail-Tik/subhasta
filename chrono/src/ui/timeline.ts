@@ -83,7 +83,10 @@ export class Timeline {
       this.labels.push({ full: c.title, short: c.title.split(/[.:]/)[0]!.trim(), long, year: yearNew ? years[i]![0] : '' });
     });
     this.names = names;
-    new ResizeObserver(() => this.fit()).observe(names);
+    /* a resize mid-slide can report a width the strip does not keep (a sheet opened while another closes): look once more when
+       the slide has had time to end */
+    let settle = 0;
+    new ResizeObserver(() => { this.fit(); clearTimeout(settle); settle = window.setTimeout(() => this.fit(), 650); }).observe(names);
     host.addEventListener('transitionend', (e) => { if (e.target === host) this.fit(); });
     this.track.append(line);
     const main = document.createElement('div'); main.className = 'cg-tl-main';
