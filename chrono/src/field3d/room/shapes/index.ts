@@ -9,6 +9,7 @@ import { SHAPES_DOSTOEVSKY, FEEL_DOSTOEVSKY } from './dostoevsky';
 import { SHAPES_NOVGOROD, FEEL_NOVGOROD } from './novgorod';
 import { SHAPES_VOYAGES, FEEL_VOYAGES } from './voyages';
 import { SHAPES_STREETS, FEEL_STREETS } from './streets';
+import { SHAPES_FILI, FEEL_FILI } from './fili';
 
-export const SCENE_SHAPES: Record<string, Shape> = { ...SHAPES_KYIV, ...SHAPES_PUSHKIN, ...SHAPES_TOLSTOY, ...SHAPES_DOSTOEVSKY, ...SHAPES_NOVGOROD, ...SHAPES_VOYAGES, ...SHAPES_STREETS };
-export const SCENE_FEEL: Record<string, Feel> = { ...FEEL_KYIV, ...FEEL_PUSHKIN, ...FEEL_TOLSTOY, ...FEEL_DOSTOEVSKY, ...FEEL_NOVGOROD, ...FEEL_VOYAGES, ...FEEL_STREETS };
+export const SCENE_SHAPES: Record<string, Shape> = { ...SHAPES_KYIV, ...SHAPES_PUSHKIN, ...SHAPES_TOLSTOY, ...SHAPES_DOSTOEVSKY, ...SHAPES_NOVGOROD, ...SHAPES_VOYAGES, ...SHAPES_STREETS, ...SHAPES_FILI };
+export const SCENE_FEEL: Record<string, Feel> = { ...FEEL_KYIV, ...FEEL_PUSHKIN, ...FEEL_TOLSTOY, ...FEEL_DOSTOEVSKY, ...FEEL_NOVGOROD, ...FEEL_VOYAGES, ...FEEL_STREETS, ...FEEL_FILI };

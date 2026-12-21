@@ -29,7 +29,7 @@ interface DressSpec {
   forearm: 'outer' | 'under' | 'skin' | 'light';
   hat: Hat; hair: number; beard?: boolean;
   extras: ('toga' | 'sash' | 'belt' | 'shawl' | 'apron' | 'shield' | 'spear' | 'armband' | 'collar' | 'cravat' | 'fringe' | 'boots'
-    | 'cloak' | 'stole' | 'epaulettes')[];
+    | 'cloak' | 'stole' | 'epaulettes' | 'tails')[];
 }
 const SKIN = 0xc99b7c, DARK = 0x24211f, LIGHT = 0xe6e0d2;
 export const DRESSES: Record<Dress, DressSpec> = {
@@ -67,7 +67,7 @@ export const DRESSES: Record<Dress, DressSpec> = {
   'novgorod-merchant': { palette: [0x3e4f6a, 0x7a6a52, 0xb08a3a], hem: 'calf', flare: 0.1, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'furcap', hair: 0x5a4028, beard: true, extras: ['belt', 'boots'] },
   'hanse-merchant': { palette: [0x5a2a2a, 0x3a3530, 0x2a2a2a], hem: 'calf', flare: 0.1, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'hood', hair: 0x6a5030, beard: true, extras: ['belt', 'boots'] },
   /* the 1820s: a tailcoat over a waistcoat, the top hat; an empire gown */
-  'tailcoat-1820s': { palette: [0x2a2c34, 0x6a6458, 0xeae6dc], hem: 'knee', flare: 0.04, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'none', hair: 0x2a2018, extras: ['cravat', 'collar', 'boots'] },
+  'tailcoat-1820s': { palette: [0x2a2c34, 0x6a6458, 0xeae6dc], hem: 'knee', flare: 0.04, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'none', hair: 0x2a2018, extras: ['cravat', 'collar', 'boots', 'tails'] },
   'gown-1820s': { palette: [0xe0d8c8, 0xd0c4ae, 0x5a6a8a], hem: 'ankle', flare: 0.18, thigh: 'outer', shin: 'outer', sleeve: 'outer', forearm: 'skin', hat: 'none', hair: 0x3a2a20, extras: ['shawl'] },
   /* the 19th c. countryside: a peasant's shirt and belt, bast shoes' leg wraps; the 1880s: the long belted blouse of the country gentleman */
   'peasant-19c': { palette: [0xd8ccb0, 0x5a5048, 0xa03a2a], hem: 'hip', flare: 0.04, thigh: 'under', shin: 'light', sleeve: 'outer', forearm: 'outer', hat: 'cap', hair: 0x6a4a2a, beard: true, extras: ['sash'] },
@@ -129,7 +129,9 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
   if (d.hem !== 'none') {
     const top = d.hem === 'hip' ? waist : hip + 0.07, len = (top - hemY) * s;
     const rTop = 0.15 * s, rBot = (0.15 + d.flare + (d.hem === 'ankle' ? 0.06 : 0.03)) * s;
-    const skirt = new THREE.CylinderGeometry(rTop, rBot, len, 20, 3, true).scale(1, 1, d.flare > 0.3 ? 0.9 : 0.78).translate(0, top * s - len / 2, 0.005 * s);
+    /* a tailcoat's skirt is cut away in front: only its sides and tails hang (the breeches show between them) */
+    const tails = d.extras.includes('tails');
+    const skirt = new THREE.CylinderGeometry(rTop, rBot, len, 20, 3, true, tails ? -Math.PI * 0.7 : 0, tails ? Math.PI * 1.4 : Math.PI * 2).scale(1, 1, d.flare > 0.3 ? 0.9 : 0.78).translate(0, top * s - len / 2, 0.005 * s);
     add(skirt, outer, SKIRT, V(0, top, 0));
     if (d.extras.includes('fringe')) add(new THREE.CylinderGeometry(rBot * 1.01, rBot * 1.03, 0.05 * s, 20, 1, true).translate(0, hemY * s + 0.02 * s, 0.005 * s), accent, SKIRT, V(0, top, 0));
   }
@@ -170,7 +172,7 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
   const nk = V(0, neck - 0.02, 0);
   const hair = vary(d.hair, 7);
   if (d.hat !== 'helmet' && d.hat !== 'hood' && d.hat !== 'kerchief')
-    add(new THREE.SphereGeometry(0.105 * s, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.55).scale(0.92, 1.05, 1.02).translate(hc.x, hc.y + 0.005 * s, hc.z + 0.012 * s), hair, HEAD, nk);
+    add(new THREE.SphereGeometry(0.113 * s, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.55).scale(0.92, 1.05, 1.02).translate(hc.x, hc.y + 0.005 * s, hc.z + 0.012 * s), hair, HEAD, nk);
   if (d.beard) add(ball(0.065, V(0, headY - 0.085, -0.05), 1.05, 1, 0.9, 10), hair, HEAD, nk);
   const hat = (g: THREE.BufferGeometry, c: number) => add(g, c, HEAD, nk);
   switch (d.hat) {
