@@ -234,6 +234,58 @@
        "Русская Википедия: «Отечественная война 1812 года»",
        "https://ru.wikipedia.org/wiki/%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B2%D0%BE%D0%B9%D0%BD%D0%B0_1812_%D0%B3%D0%BE%D0%B4%D0%B0"
       ]
+     ],
+     "pic": {
+      "key": "met-283157-moscow-domes-of-churches-in-the-kremlin",
+      "page": "https://www.metmuseum.org/art/collection/search/283157",
+      "inst": {
+       "en": "The Metropolitan Museum of Art",
+       "ru": "Метрополитен-музей"
+      },
+      "author": "Roger Fenton",
+      "year": 1852,
+      "date": "1852",
+      "lic": "CC0 (The Met Open Access)",
+      "u": "https://images.metmuseum.org/CRDImages/ph/original/DP107955.jpg",
+      "w": 2000,
+      "h": 1674,
+      "w0": 3903,
+      "h0": 3267,
+      "title": "Moscow, Domes of Churches in the Kremlin",
+      "cap": {
+       "en": "Moscow, Domes of Churches in the Kremlin",
+       "ru": "Москва, купола кремлёвских соборов"
+      },
+      "medium": "Salted paper print from paper negative",
+      "id": "2005.100.66",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "met-341740-coronation-of-the-czar-alexander-i-mosco",
+       "page": "https://www.metmuseum.org/art/collection/search/341740",
+       "inst": {
+        "en": "The Metropolitan Museum of Art",
+        "ru": "Метрополитен-музей"
+       },
+       "author": "Lieutenant-Captain Cheleyev",
+       "year": 1801,
+       "date": "1801",
+       "lic": "CC0 (The Met Open Access)",
+       "u": "https://images.metmuseum.org/CRDImages/dp/original/DP819950.jpg",
+       "w": 2000,
+       "h": 1335,
+       "w0": 3752,
+       "h0": 2504,
+       "title": "Coronation of the Czar Alexander I, Moscow, September 1801",
+       "cap": {
+        "en": "Coronation of the Czar Alexander I, Moscow, September 1801",
+        "ru": "Коронация императора Александра I, Москва, сентябрь 1801 г."
+       },
+       "medium": "Watercolor, 33 x 50 cm",
+       "id": "62.647",
+       "auto": "v70"
+      }
      ]
     },
     {
@@ -493,6 +545,56 @@
        "Wikipedia (en): Battle of Shevardino",
        "https://en.wikipedia.org/wiki/Battle_of_Shevardino"
       ]
+     ],
+     "pic": {
+      "key": "loc-2018680022-chudotvornaia-ikona-bozhiei-materi-odigi",
+      "page": "https://www.loc.gov/item/2018680022/",
+      "inst": {
+       "en": "Library of Congress",
+       "ru": "Библиотека Конгресса США"
+      },
+      "author": "Prokudin-Gorski , Serge Mikha lovich, 1863-1944, photographer",
+      "year": 1912,
+      "date": "1912",
+      "lic": "No known restrictions on publication.",
+      "u": "https://tile.loc.gov/storage-services/master/pnp/ppmsc/03900/03982u.tif",
+      "w": 2000,
+      "h": 1747,
+      "w0": 3300,
+      "h0": 2883,
+      "title": "Chudotvornai︠a︡ ikona Bozhʹeĭ Materi-Odigitrīi v Bogomaterinskom khrami︠e︡. [Smolensk]",
+      "cap": {
+       "en": "Chudotvornaia ikona Bozhiei Materi-Odigitrii v Bogomaterinskom khrame. [Smolensk]",
+       "ru": "Чудотворная икона Божией Матери Одигитрии в Богоматеринском храме. [Смоленск]"
+      },
+      "medium": "1 photograph: digital color composite from glass negative",
+      "id": "LC-DIG-ppmsc-03982",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "loc-2003666852-bivouac-de-cavalerie-en-russie",
+       "page": "https://www.loc.gov/item/2003666852/",
+       "inst": {
+        "en": "Library of Congress",
+        "ru": "Библиотека Конгресса США"
+       },
+       "date": "[no date recorded; Engelmann press active 1816–1839]",
+       "lic": "No known restrictions on publication.",
+       "u": "https://tile.loc.gov/storage-services/master/pnp/pga/10500/10507u.tif",
+       "w": 2000,
+       "h": 1477,
+       "w0": 6974,
+       "h0": 5152,
+       "title": "Bivouac de cavalerie en russie",
+       "cap": {
+        "en": "Bivouac de cavalerie en russie",
+        "ru": "Бивак кавалерии в России"
+       },
+       "medium": "1 print: lithograph",
+       "id": "PGA - Engelmann--Bivouac de cavalerie... (A size); LC-DIG-pga-10507",
+       "auto": "v70"
+      }
      ]
     },
     {
@@ -557,7 +659,31 @@
        "Wikipedia (en): Battle of Borodino",
        "https://en.wikipedia.org/wiki/Battle_of_Borodino"
       ]
-     ]
+     ],
+     "pic": {
+      "key": "loc-2003672987-bataille-de-la-moscowa",
+      "page": "https://www.loc.gov/item/2003672987/",
+      "inst": {
+       "en": "Library of Congress",
+       "ru": "Библиотека Конгресса США"
+      },
+      "year": 1820,
+      "date": "[182-?]",
+      "lic": "No known restrictions on publication.",
+      "u": "https://tile.loc.gov/storage-services/master/pnp/pga/07700/07723u.tif",
+      "w": 2000,
+      "h": 1476,
+      "w0": 9320,
+      "h0": 6880,
+      "title": "Bataille de la moscowa",
+      "cap": {
+       "en": "Bataille de la moscowa",
+       "ru": "Сражение на Москве-реке (Бородино)"
+      },
+      "medium": "1 print: lithograph; 29.1 x 41 cm",
+      "id": "PGA - Motte--Bataille de la moscowa (B size); LC-DIG-pga-07723",
+      "auto": "v70"
+     }
     },
     {
      "y": 1812,
@@ -691,7 +817,31 @@
        "Рапорт М. И. Кутузова Александру I о сражении при Бородине, 27 августа 1812 г., hrono.ru",
        "https://www.hrono.ru/dokum/1800dok/18120827kut.html"
       ]
-     ]
+     ],
+     "pic": {
+      "key": "loc-2003672987-bataille-de-la-moscowa",
+      "page": "https://www.loc.gov/item/2003672987/",
+      "inst": {
+       "en": "Library of Congress",
+       "ru": "Библиотека Конгресса США"
+      },
+      "year": 1820,
+      "date": "[182-?]",
+      "lic": "No known restrictions on publication.",
+      "u": "https://tile.loc.gov/storage-services/master/pnp/pga/07700/07723u.tif",
+      "w": 2000,
+      "h": 1476,
+      "w0": 9320,
+      "h0": 6880,
+      "title": "Bataille de la moscowa",
+      "cap": {
+       "en": "Bataille de la moscowa",
+       "ru": "Сражение на Москве-реке (Бородино)"
+      },
+      "medium": "1 print: lithograph; 29.1 x 41 cm",
+      "id": "PGA - Motte--Bataille de la moscowa (B size); LC-DIG-pga-07723",
+      "auto": "v70"
+     }
     },
     {
      "y": 1812,
@@ -754,7 +904,32 @@
        "Wikipedia (en): Council at Fili",
        "https://en.wikipedia.org/wiki/Council_at_Fili"
       ]
-     ]
+     ],
+     "pic": {
+      "key": "loc-2018688654-general-naia-karta-moskovskoi-gubernii-s",
+      "page": "https://www.loc.gov/item/2018688654/",
+      "inst": {
+       "en": "Library of Congress",
+       "ru": "Библиотека Конгресса США"
+      },
+      "author": "Pi︠a︡dyshev, Vasiliĭ Petrovich, 1758-1835, creator",
+      "year": 1821,
+      "date": "[1821] (atlas SPb., 1820-1827)",
+      "lic": "The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collection.",
+      "u": "https://tile.loc.gov/storage-services/public/gdc/2018688654/natl0004_02101.jp2",
+      "w": 2000,
+      "h": 1680,
+      "w0": 2896,
+      "h0": 2432,
+      "title": "Generalʹnai︠a︡ Karta Moskovskoĭ Gubernii Sʺ pokazaniemʺ pochtovykhʺ i bolʹshikhʺ proi︠e︡zzhikhʺ dorogʺ, stant︠s︡iĭ i razstoi︠a︡nii︠a︡ mezhdu onymi verstʺ",
+      "cap": {
+       "en": "General'naia Karta Moskovskoi Gubernii S pokazaniem pochtovykh i bol'shikh proezzhikh dorog, stantsii i razstoianii mezhdu onymi verst",
+       "ru": "Генеральная карта Московской губернии с показанием почтовых и больших проезжих дорог, станций и расстояний между ними верст"
+      },
+      "medium": "1 map : engraved, hand col. ; 40 x 38 cm (sheet 19 of Piadyshev's Geographical Atlas of the Russian Empire)",
+      "id": "2018688654",
+      "auto": "v70"
+     }
     },
     {
      "y": 1812,
@@ -822,7 +997,32 @@
        "Wikipedia (en): French occupation of Moscow",
        "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"
       ]
-     ]
+     ],
+     "pic": {
+      "key": "nga-57620-cart-filled-with-wounded-soldiers-chario",
+      "page": "https://www.nga.gov/collection/art-object-page.57620.html",
+      "inst": {
+       "en": "National Gallery of Art, Washington",
+       "ru": "Национальная галерея искусства, Вашингтон"
+      },
+      "author": "Théodore Gericault",
+      "year": 1818,
+      "date": "1818",
+      "lic": "Public domain: this object's media is free and in the public domain (National Gallery of Art Open Access, openaccess = 1)",
+      "u": "https://api.nga.gov/iiif/942987ab-f66c-4197-bbd2-35b9869952d8/full/full/0/default.jpg",
+      "w": 2000,
+      "h": 1981,
+      "w0": 3488,
+      "h0": 3455,
+      "title": "Cart Filled with Wounded Soldiers (Chariot charge de soldats blesses)",
+      "cap": {
+       "en": "Cart Filled with Wounded Soldiers (Chariot chargé de soldats blessés)",
+       "ru": "Повозка с ранеными солдатами"
+      },
+      "medium": "Lithograph",
+      "id": "1980.35.2",
+      "auto": "v70"
+     }
     },
     {
      "y": 1812,
@@ -987,7 +1187,32 @@
        "Wikipedia (en): Fire of Moscow (1812)",
        "https://en.wikipedia.org/wiki/Fire_of_Moscow_(1812)"
       ]
-     ]
+     ],
+     "pic": {
+      "key": "loc-2018688654-general-naia-karta-moskovskoi-gubernii-s",
+      "page": "https://www.loc.gov/item/2018688654/",
+      "inst": {
+       "en": "Library of Congress",
+       "ru": "Библиотека Конгресса США"
+      },
+      "author": "Pi︠a︡dyshev, Vasiliĭ Petrovich, 1758-1835, creator",
+      "year": 1821,
+      "date": "[1821] (atlas SPb., 1820-1827)",
+      "lic": "The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collection.",
+      "u": "https://tile.loc.gov/storage-services/public/gdc/2018688654/natl0004_02101.jp2",
+      "w": 2000,
+      "h": 1680,
+      "w0": 2896,
+      "h0": 2432,
+      "title": "Generalʹnai︠a︡ Karta Moskovskoĭ Gubernii Sʺ pokazaniemʺ pochtovykhʺ i bolʹshikhʺ proi︠e︡zzhikhʺ dorogʺ, stant︠s︡iĭ i razstoi︠a︡nii︠a︡ mezhdu onymi verstʺ",
+      "cap": {
+       "en": "General'naia Karta Moskovskoi Gubernii S pokazaniem pochtovykh i bol'shikh proezzhikh dorog, stantsii i razstoianii mezhdu onymi verst",
+       "ru": "Генеральная карта Московской губернии с показанием почтовых и больших проезжих дорог, станций и расстояний между ними верст"
+      },
+      "medium": "1 map : engraved, hand col. ; 40 x 38 cm (sheet 19 of Piadyshev's Geographical Atlas of the Russian Empire)",
+      "id": "2018688654",
+      "auto": "v70"
+     }
     },
     {
      "y": 1812,
@@ -1961,7 +2186,32 @@
        "Fondation Napoléon: P. Ganière, «La retraite de Russie»",
        "https://www.napoleon.org/histoire-des-2-empires/articles/la-retraite-de-russie/"
       ]
-     ]
+     ],
+     "pic": {
+      "key": "met-283157-moscow-domes-of-churches-in-the-kremlin",
+      "page": "https://www.metmuseum.org/art/collection/search/283157",
+      "inst": {
+       "en": "The Metropolitan Museum of Art",
+       "ru": "Метрополитен-музей"
+      },
+      "author": "Roger Fenton",
+      "year": 1852,
+      "date": "1852",
+      "lic": "CC0 (The Met Open Access)",
+      "u": "https://images.metmuseum.org/CRDImages/ph/original/DP107955.jpg",
+      "w": 2000,
+      "h": 1674,
+      "w0": 3903,
+      "h0": 3267,
+      "title": "Moscow, Domes of Churches in the Kremlin",
+      "cap": {
+       "en": "Moscow, Domes of Churches in the Kremlin",
+       "ru": "Москва, купола кремлёвских соборов"
+      },
+      "medium": "Salted paper print from paper negative",
+      "id": "2005.100.66",
+      "auto": "v70"
+     }
     },
     {
      "y": 1812,
@@ -2046,6 +2296,80 @@
        "Fondation Napoléon: 29e Bulletin de la Grande Armée, Molodetchna, 3 décembre 1812",
        "https://www.napoleon.org/histoire-des-2-empires/articles/29e-bulletin-de-la-grande-armee-molodetchna-3-decembre-1812/"
       ]
+     ],
+     "pic": {
+      "key": "loc-2002715332-boney-hatching-a-bulletin-or-snug-winter",
+      "page": "https://www.loc.gov/item/2002715332/",
+      "inst": {
+       "en": "Library of Congress",
+       "ru": "Библиотека Конгресса США"
+      },
+      "year": 1812,
+      "date": "1812 Dec.",
+      "lic": "No known restrictions on publication.",
+      "u": "https://tile.loc.gov/storage-services/master/pnp/cph/3b40000/3b48000/3b48500/3b48529u.tif",
+      "w": 1536,
+      "h": 1044,
+      "w0": 1536,
+      "h0": 1044,
+      "title": "Boney hatching a bulletin or snug winter quarters!!!",
+      "cap": {
+       "en": "Boney hatching a bulletin or snug winter quarters!!!",
+       "ru": "Бони высиживает бюллетень, или Уютные зимние квартиры!!!"
+      },
+      "medium": "1 print: etching (colour slide copy LC-USZC2-628; b&w LC-USZ62-86544)",
+      "id": "PC 1 - 11920 [P&P]; LC-USZC2-628",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "nga-40248-retreat-from-russia-retour-de-russie",
+       "page": "https://www.nga.gov/collection/art-object-page.40248.html",
+       "inst": {
+        "en": "National Gallery of Art, Washington",
+        "ru": "Национальная галерея искусства, Вашингтон"
+       },
+       "author": "Théodore Gericault",
+       "year": 1818,
+       "date": "1818",
+       "lic": "Public domain: this object's media is free and in the public domain (National Gallery of Art Open Access, openaccess = 1)",
+       "u": "https://api.nga.gov/iiif/08ee9f08-48b6-41a4-96e3-8797c5ea0450/full/full/0/default.jpg",
+       "w": 1636,
+       "h": 2000,
+       "w0": 3555,
+       "h0": 4346,
+       "title": "Retreat from Russia (Retour de Russie)",
+       "cap": {
+        "en": "Retreat from Russia (Retour de Russie)",
+        "ru": "Возвращение из России"
+       },
+       "medium": "Lithograph (Delteil 13, state ii/ii)",
+       "id": "1951.10.450",
+       "auto": "v70"
+      },
+      {
+       "key": "loc-2003666852-bivouac-de-cavalerie-en-russie",
+       "page": "https://www.loc.gov/item/2003666852/",
+       "inst": {
+        "en": "Library of Congress",
+        "ru": "Библиотека Конгресса США"
+       },
+       "date": "[no date recorded; Engelmann press active 1816–1839]",
+       "lic": "No known restrictions on publication.",
+       "u": "https://tile.loc.gov/storage-services/master/pnp/pga/10500/10507u.tif",
+       "w": 2000,
+       "h": 1477,
+       "w0": 6974,
+       "h0": 5152,
+       "title": "Bivouac de cavalerie en russie",
+       "cap": {
+        "en": "Bivouac de cavalerie en russie",
+        "ru": "Бивак кавалерии в России"
+       },
+       "medium": "1 print: lithograph",
+       "id": "PGA - Engelmann--Bivouac de cavalerie... (A size); LC-DIG-pga-10507",
+       "auto": "v70"
+      }
      ]
     },
     {
@@ -2140,6 +2464,57 @@
        "Fondation Napoléon: P. Ganière, «La retraite de Russie»",
        "https://www.napoleon.org/histoire-des-2-empires/articles/la-retraite-de-russie/"
       ]
+     ],
+     "pic": {
+      "key": "loc-2002715332-boney-hatching-a-bulletin-or-snug-winter",
+      "page": "https://www.loc.gov/item/2002715332/",
+      "inst": {
+       "en": "Library of Congress",
+       "ru": "Библиотека Конгресса США"
+      },
+      "year": 1812,
+      "date": "1812 Dec.",
+      "lic": "No known restrictions on publication.",
+      "u": "https://tile.loc.gov/storage-services/master/pnp/cph/3b40000/3b48000/3b48500/3b48529u.tif",
+      "w": 1536,
+      "h": 1044,
+      "w0": 1536,
+      "h0": 1044,
+      "title": "Boney hatching a bulletin or snug winter quarters!!!",
+      "cap": {
+       "en": "Boney hatching a bulletin or snug winter quarters!!!",
+       "ru": "Бони высиживает бюллетень, или Уютные зимние квартиры!!!"
+      },
+      "medium": "1 print: etching (colour slide copy LC-USZC2-628; b&w LC-USZ62-86544)",
+      "id": "PC 1 - 11920 [P&P]; LC-USZC2-628",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "nga-40248-retreat-from-russia-retour-de-russie",
+       "page": "https://www.nga.gov/collection/art-object-page.40248.html",
+       "inst": {
+        "en": "National Gallery of Art, Washington",
+        "ru": "Национальная галерея искусства, Вашингтон"
+       },
+       "author": "Théodore Gericault",
+       "year": 1818,
+       "date": "1818",
+       "lic": "Public domain: this object's media is free and in the public domain (National Gallery of Art Open Access, openaccess = 1)",
+       "u": "https://api.nga.gov/iiif/08ee9f08-48b6-41a4-96e3-8797c5ea0450/full/full/0/default.jpg",
+       "w": 1636,
+       "h": 2000,
+       "w0": 3555,
+       "h0": 4346,
+       "title": "Retreat from Russia (Retour de Russie)",
+       "cap": {
+        "en": "Retreat from Russia (Retour de Russie)",
+        "ru": "Возвращение из России"
+       },
+       "medium": "Lithograph (Delteil 13, state ii/ii)",
+       "id": "1951.10.450",
+       "auto": "v70"
+      }
      ]
     },
     {
@@ -2192,7 +2567,32 @@
        "Большая российская энциклопедия: «Отечественная война 1812»",
        "https://bigenc.ru/c/otechestvennaia-voina-1812-30a318"
       ]
-     ]
+     ],
+     "pic": {
+      "key": "nga-40248-retreat-from-russia-retour-de-russie",
+      "page": "https://www.nga.gov/collection/art-object-page.40248.html",
+      "inst": {
+       "en": "National Gallery of Art, Washington",
+       "ru": "Национальная галерея искусства, Вашингтон"
+      },
+      "author": "Théodore Gericault",
+      "year": 1818,
+      "date": "1818",
+      "lic": "Public domain: this object's media is free and in the public domain (National Gallery of Art Open Access, openaccess = 1)",
+      "u": "https://api.nga.gov/iiif/08ee9f08-48b6-41a4-96e3-8797c5ea0450/full/full/0/default.jpg",
+      "w": 1636,
+      "h": 2000,
+      "w0": 3555,
+      "h0": 4346,
+      "title": "Retreat from Russia (Retour de Russie)",
+      "cap": {
+       "en": "Retreat from Russia (Retour de Russie)",
+       "ru": "Возвращение из России"
+      },
+      "medium": "Lithograph (Delteil 13, state ii/ii)",
+      "id": "1951.10.450",
+      "auto": "v70"
+     }
     },
     {
      "y": 1813,
@@ -2282,7 +2682,32 @@
        "Presidential Library: money sent to Rostopchin for ruined Muscovites (RGIA record)",
        "https://www.prlib.ru/en/node/330675"
       ]
-     ]
+     ],
+     "pic": {
+      "key": "met-283157-moscow-domes-of-churches-in-the-kremlin",
+      "page": "https://www.metmuseum.org/art/collection/search/283157",
+      "inst": {
+       "en": "The Metropolitan Museum of Art",
+       "ru": "Метрополитен-музей"
+      },
+      "author": "Roger Fenton",
+      "year": 1852,
+      "date": "1852",
+      "lic": "CC0 (The Met Open Access)",
+      "u": "https://images.metmuseum.org/CRDImages/ph/original/DP107955.jpg",
+      "w": 2000,
+      "h": 1674,
+      "w0": 3903,
+      "h0": 3267,
+      "title": "Moscow, Domes of Churches in the Kremlin",
+      "cap": {
+       "en": "Moscow, Domes of Churches in the Kremlin",
+       "ru": "Москва, купола кремлёвских соборов"
+      },
+      "medium": "Salted paper print from paper negative",
+      "id": "2005.100.66",
+      "auto": "v70"
+     }
     }
    ],
    "src": [

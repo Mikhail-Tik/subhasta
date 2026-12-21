@@ -1,0 +1,2152 @@
+{
+ "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
+ "summary": {
+  "pictures": 107,
+  "open": 107,
+  "to_check": 0,
+  "missing_file": 0,
+  "commons_to_replace": 17,
+  "at_least_2000px": 35,
+  "original_at_least_2000px": 35
+ },
+ "pictures": [
+  {
+   "key": "archive-faber-1812-08-16-smolensk",
+   "file": "docs/img/relief/archive/faber-1812-08-16-smolensk.jpg",
+   "used": [
+    "data/research/v60/scenes_1812.json (ChronoGlobe)"
+   ],
+   "inst": "Internet Archive: скан Google Books (библиотека-владелец в карточке не названа)",
+   "page": "https://archive.org/details/bub_gb_3-YAAAAAMAAJ",
+   "rights": "Public Domain Mark 1.0",
+   "original": "https://archive.org/details/bub_gb_3-YAAAAAMAAJ",
+   "title": "Devant Smolensk, le 16 août 1812 (Blätter…, лист XXXI)",
+   "author": "Христиан Вильгельм фон Фабер дю Фор (1780–1857)",
+   "year": "рисунок с натуры, 1812; литография 1831–1843; это воспроизведение — 1895",
+   "use": "chronoglobe",
+   "w": 1700,
+   "h": 930,
+   "kb": 288,
+   "status": "open"
+  },
+  {
+   "key": "archive-faber-1812-09-07-semenovskoye",
+   "file": "docs/img/relief/archive/faber-1812-09-07-semenovskoye.jpg",
+   "used": [
+    "data/research/v60/scenes_1812.json (ChronoGlobe)"
+   ],
+   "inst": "Internet Archive: скан Google Books (библиотека-владелец в карточке не названа)",
+   "page": "https://archive.org/details/bub_gb_3-YAAAAAMAAJ",
+   "rights": "Public Domain Mark 1.0",
+   "original": "https://archive.org/details/bub_gb_3-YAAAAAMAAJ",
+   "title": "Sur le champ de bataille de la Moskowa devant Séménowskoï, le 7 septembre 1812 (Blätter…, лист LIV)",
+   "author": "Христиан Вильгельм фон Фабер дю Фор (1780–1857)",
+   "year": "рисунок с натуры, 1812; литография 1831–1843; это воспроизведение — 1895",
+   "use": "chronoglobe",
+   "w": 1600,
+   "h": 944,
+   "kb": 281,
+   "status": "open"
+  },
+  {
+   "key": "archive-faber-1812-09-24-moscou",
+   "file": "docs/img/relief/archive/faber-1812-09-24-moscou.jpg",
+   "used": [
+    "data/research/v60/scenes_1812.json (ChronoGlobe)"
+   ],
+   "inst": "Internet Archive: скан Google Books (библиотека-владелец в карточке не названа)",
+   "page": "https://archive.org/details/bub_gb_3-YAAAAAMAAJ",
+   "rights": "Public Domain Mark 1.0",
+   "original": "https://archive.org/details/bub_gb_3-YAAAAAMAAJ",
+   "title": "Moscou, le 24 septembre 1812 (Blätter…, лист LXIV)",
+   "author": "Христиан Вильгельм фон Фабер дю Фор (1780–1857)",
+   "year": "рисунок с натуры, 1812; литография 1831–1843; это воспроизведение — 1895",
+   "use": "chronoglobe",
+   "w": 1600,
+   "h": 996,
+   "kb": 260,
+   "status": "open"
+  },
+  {
+   "key": "archive-faber-1812-11-28-berezina",
+   "file": "docs/img/relief/archive/faber-1812-11-28-berezina.jpg",
+   "used": [
+    "data/research/v60/scenes_1812.json (ChronoGlobe)"
+   ],
+   "inst": "Internet Archive: скан Google Books (библиотека-владелец в карточке не названа)",
+   "page": "https://archive.org/details/bub_gb_3-YAAAAAMAAJ",
+   "rights": "Public Domain Mark 1.0",
+   "original": "https://archive.org/details/bub_gb_3-YAAAAAMAAJ",
+   "title": "Passage de la Bérésina, le 28 novembre 1812 (Blätter…, лист LXXXIX)",
+   "author": "Христиан Вильгельм фон Фабер дю Фор (1780–1857)",
+   "year": "рисунок с натуры, 1812; литография 1831–1843; это воспроизведение — 1895",
+   "use": "chronoglobe",
+   "w": 1700,
+   "h": 1143,
+   "kb": 280,
+   "status": "open"
+  },
+  {
+   "key": "archive-loc-ilyinsky-square-1890s",
+   "file": "docs/img/relief/archive/loc-ppmsc-03848.jpg",
+   "used": [
+    "data/research/v56/archive_cities.json (ChronoGlobe)"
+   ],
+   "inst": "Library of Congress, Prints and Photographs Division, Photochrom Print Collection",
+   "page": "https://www.loc.gov/item/2001697456/",
+   "rights": "No known restrictions on reproduction.",
+   "original": "https://tile.loc.gov/storage-services/service/pnp/ppmsc/03800/03848v.jpg",
+   "title": "[The Place Iljinka, (i.e., Il'inka), Moscow, Russia]",
+   "author": "Detroit Publishing Co. (фотохром)",
+   "year": "между ок. 1890 и ок. 1900",
+   "use": "chronoglobe",
+   "w": 1000,
+   "h": 744,
+   "kb": 189,
+   "status": "open"
+  },
+  {
+   "key": "archive-loc-ivan-veliky-1890s",
+   "file": "docs/img/relief/archive/loc-ppmsca-52735.jpg",
+   "used": [
+    "data/research/v56/archive_cities.json (ChronoGlobe)"
+   ],
+   "inst": "Library of Congress, Prints and Photographs Division, Photochrom Print Collection",
+   "page": "https://www.loc.gov/item/2017660344/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/52700/52735v.jpg",
+   "title": "Moscou. Le Tour Iwan Weliky et la Cathédrale de l'Archange",
+   "author": "Photoglob Co., Цюрих (фотохром)",
+   "year": "ок. 1890–1906",
+   "use": "chronoglobe",
+   "w": 1000,
+   "h": 746,
+   "kb": 112,
+   "status": "open"
+  },
+  {
+   "key": "archive-loc-iversky-gate-1890s",
+   "file": "docs/img/relief/archive/loc-ppmsc-03846.jpg",
+   "used": [
+    "data/research/v56/archive_cities.json (ChronoGlobe)"
+   ],
+   "inst": "Library of Congress, Prints and Photographs Division, Photochrom Print Collection",
+   "page": "https://www.loc.gov/item/2001697454/",
+   "rights": "No known restrictions on reproduction.",
+   "original": "https://tile.loc.gov/storage-services/service/pnp/ppmsc/03800/03846v.jpg",
+   "title": "[The Gate of Notre Dame d'Iberia, Moscow, Russia]",
+   "author": "Detroit Publishing Co. (фотохром)",
+   "year": "между ок. 1890 и ок. 1900",
+   "use": "chronoglobe",
+   "w": 1000,
+   "h": 744,
+   "kb": 197,
+   "status": "open"
+  },
+  {
+   "key": "archive-loc-kremlin-moskvoretsky-1890s",
+   "file": "docs/img/relief/archive/loc-ppmsca-52725.jpg",
+   "used": [
+    "data/research/v56/archive_cities.json (ChronoGlobe)"
+   ],
+   "inst": "Library of Congress, Prints and Photographs Division, Photochrom Print Collection",
+   "page": "https://www.loc.gov/item/2017660312/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/52700/52725v.jpg",
+   "title": "Moscou. Le Kremlin",
+   "author": "Photoglob Co., Цюрих (фотохром)",
+   "year": "ок. 1890–1906",
+   "use": "chronoglobe",
+   "w": 1000,
+   "h": 743,
+   "kb": 155,
+   "status": "open"
+  },
+  {
+   "key": "archive-loc-kremlin-river-1890s",
+   "file": "docs/img/relief/archive/loc-ppmsc-03843.jpg",
+   "used": [
+    "data/research/v56/archive_cities.json (ChronoGlobe)"
+   ],
+   "inst": "Library of Congress, Prints and Photographs Division, Photochrom Print Collection",
+   "page": "https://www.loc.gov/item/2001697451/",
+   "rights": "No known restrictions on reproduction.",
+   "original": "https://tile.loc.gov/storage-services/service/pnp/ppmsc/03800/03843v.jpg",
+   "title": "Moscou. Le Kremlin",
+   "author": "Detroit Publishing Co. (фотохром)",
+   "year": "между ок. 1890 и ок. 1900",
+   "use": "chronoglobe",
+   "w": 1000,
+   "h": 744,
+   "kb": 170,
+   "status": "open"
+  },
+  {
+   "key": "archive-loc-pga-05874-tilsit",
+   "file": "docs/img/relief/archive/loc-pga-05874-tilsit.jpg",
+   "used": [
+    "data/research/v60/scenes_1812.json (ChronoGlobe)"
+   ],
+   "inst": "Library of Congress, Prints and Photographs Division (Popular Graphic Arts)",
+   "page": "https://www.loc.gov/pictures/item/2017648284/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://www.loc.gov/pictures/item/2017648284/",
+   "title": "Napoléon reçoit la reine de Prusse à Tilsitt 6 Juillet 1807",
+   "author": "Адриен-Шарль Дануа (Adrien Charles Danois, род. 1797), гравюра; рисунок Сандоза — по картине Исторической галереи Версаля",
+   "year": "1838–1841",
+   "use": "chronoglobe",
+   "w": 1024,
+   "h": 828,
+   "kb": 118,
+   "status": "open"
+  },
+  {
+   "key": "archive-loc-pga-08757-austerlitz",
+   "file": "docs/img/relief/archive/loc-pga-08757-austerlitz.jpg",
+   "used": [
+    "data/research/v60/scenes_1812.json (ChronoGlobe)"
+   ],
+   "inst": "Library of Congress, Prints and Photographs Division (Popular Graphic Arts)",
+   "page": "https://www.loc.gov/pictures/item/2003670733/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://www.loc.gov/pictures/item/2003670733/",
+   "title": "Napoléon donnant l'ordre avant la Bataille d'Austerlitz (2 décembre 1805)",
+   "author": "Самюэль Шоле (Samuel Cholet), гравюра; рисунок Сандоза — по картине Карла Верне (1758–1836) из Исторической галереи Версаля",
+   "year": "1838–1841",
+   "use": "chronoglobe",
+   "w": 1400,
+   "h": 967,
+   "kb": 270,
+   "status": "open"
+  },
+  {
+   "key": "archive-loc-smolensk-cathedral-1912",
+   "file": "docs/img/relief/archive/loc-ppem-01470.jpg",
+   "used": [
+    "data/research/v56/archive_cities.json (ChronoGlobe)"
+   ],
+   "inst": "Library of Congress, Prints and Photographs Division, Prokudin-Gorskii Collection",
+   "page": "https://www.loc.gov/item/2018680017/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/service/pnp/ppem/01400/01470v.jpg",
+   "title": "Kaḟedralʹnyĭ Uspenskīĭ sobor s Kazanskoĭ gory. Smolensk",
+   "author": "С. М. Прокудин-Горский",
+   "year": "1912",
+   "use": "chronoglobe",
+   "w": 1000,
+   "h": 887,
+   "kb": 170,
+   "status": "open"
+  },
+  {
+   "key": "archive-loc-smolensk-nikolsky-1912",
+   "file": "docs/img/relief/archive/loc-ppem-01278.jpg",
+   "used": [
+    "data/research/v56/archive_cities.json (ChronoGlobe)"
+   ],
+   "inst": "Library of Congress, Prints and Photographs Division, Prokudin-Gorskii Collection",
+   "page": "https://www.loc.gov/item/2018680024/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/service/pnp/ppem/01200/01278v.jpg",
+   "title": "Smolensk. Nikolʹskīi︠a︡ vorota",
+   "author": "С. М. Прокудин-Горский",
+   "year": "1912",
+   "use": "chronoglobe",
+   "w": 1000,
+   "h": 853,
+   "kb": 195,
+   "status": "open"
+  },
+  {
+   "key": "archive-loc-smolensk-north-1912",
+   "file": "docs/img/relief/archive/loc-ppem-02246.jpg",
+   "used": [
+    "data/research/v56/archive_cities.json (ChronoGlobe)"
+   ],
+   "inst": "Library of Congress, Prints and Photographs Division, Prokudin-Gorskii Collection",
+   "page": "https://www.loc.gov/item/2018680015/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/service/pnp/ppem/02200/02246v.jpg",
+   "title": "Obshchīĭ vid si︠e︡vernoĭ chasti s kolokolʹni Uspenskago sobora. g. Smolenska",
+   "author": "С. М. Прокудин-Горский",
+   "year": "1912",
+   "use": "chronoglobe",
+   "w": 1000,
+   "h": 846,
+   "kb": 189,
+   "status": "open"
+  },
+  {
+   "key": "archive-loc-spassky-gate-1890s",
+   "file": "docs/img/relief/archive/loc-ppmsca-52890.jpg",
+   "used": [
+    "data/research/v56/archive_cities.json (ChronoGlobe)"
+   ],
+   "inst": "Library of Congress, Prints and Photographs Division, Photochrom Print Collection",
+   "page": "https://www.loc.gov/item/2017660945/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/52800/52890v.jpg",
+   "title": "Sacred Gate of the Redeemer",
+   "author": "Photochrom Print Collection (издатель на карточке не назван)",
+   "year": "ок. 1890–1906",
+   "use": "chronoglobe",
+   "w": 756,
+   "h": 1000,
+   "kb": 134,
+   "status": "open"
+  },
+  {
+   "key": "archive-prieur-berthault-bastille",
+   "file": "docs/img/relief/archive/prieur-berthault-1789-07-14-bastille.jpg",
+   "used": [
+    "data/research/v60/scenes_1812.json (ChronoGlobe)"
+   ],
+   "inst": "Getty Research Institute (скан на Internet Archive)",
+   "page": "https://archive.org/details/gri_33125012239030",
+   "rights": "Not in copyright (карточка Internet Archive: NOT_IN_COPYRIGHT)",
+   "original": "https://archive.org/details/gri_33125012239030",
+   "title": "Prise de la Bastille, le 14 juillet 1789 (Tableaux historiques, № 16)",
+   "author": "Жан-Луи Приёр (Jean-Louis Prieur, 1759–1795), рисунок; Пьер-Габриэль Берто (Pierre-Gabriel Berthault, 1748–1819), офорт",
+   "year": "рисунок около 1789–1792; офорт; издание 1804",
+   "use": "chronoglobe",
+   "w": 1240,
+   "h": 933,
+   "kb": 277,
+   "status": "open"
+  },
+  {
+   "key": "cercovo-village-borodino",
+   "file": "data/research/refs/1812/borodino/cercovo-village-borodino.jpg",
+   "used": [
+    "data/research/refs/1812/manifest.json"
+   ],
+   "inst": "State Archives of Baden-Württemberg (via Europeana)",
+   "page": "https://www.landesarchiv-bw.de/plink/?f=1-823073",
+   "rights": "CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/)",
+   "original": "https://iiif.deutsche-digitale-bibliothek.de/image/2/12cb9840-db03-4a7d-a2c1-2ffdef664da2/full/!800,600/0/default.jpg",
+   "title": "'Cercovo' <Dorf bei Borodino>; Aquarell",
+   "use": "reference",
+   "w": 400,
+   "h": 247,
+   "kb": 32,
+   "status": "open"
+  },
+  {
+   "key": "faber-before-smolensk-16-august-1812",
+   "file": "data/research/refs/1812/borodino/faber-before-smolensk-16-august-1812.jpg",
+   "used": [
+    "data/research/refs/1812/manifest.json"
+   ],
+   "inst": "State Archives of Baden-Württemberg (via Europeana)",
+   "page": "https://www.landesarchiv-bw.de/plink/?f=4-1217213",
+   "rights": "CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/)",
+   "original": "https://www2.landesarchiv-bw.de/exporte/digitalisate/archiv_4/olf/bestand_0000002337/titlaufn_0001217213/04_0001217213_0001_4-1217213-1.jpg",
+   "title": "\"Vor Smolensk den 16. August 1812. - Devant Smolensk le 16. Aout 1812.\"",
+   "use": "reference",
+   "w": 400,
+   "h": 340,
+   "kb": 14,
+   "status": "open"
+  },
+  {
+   "key": "faber-kolocha-bridge-borodino",
+   "file": "data/research/refs/1812/borodino/faber-kolocha-bridge-borodino.jpg",
+   "used": [
+    "data/research/refs/1812/manifest.json"
+   ],
+   "inst": "State Archives of Baden-Württemberg (via Europeana)",
+   "page": "https://www.landesarchiv-bw.de/plink/?f=1-823077",
+   "rights": "CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/)",
+   "original": "https://iiif.deutsche-digitale-bibliothek.de/image/2/e94893c6-5c09-4866-98ae-c838da393ce6/full/!800,600/0/default.jpg",
+   "title": "'Brücke über die Kologa bei Borodino' Aquarell; Rückseitenvermerk: 'nach Faber'",
+   "use": "reference",
+   "w": 400,
+   "h": 246,
+   "kb": 29,
+   "status": "open"
+  },
+  {
+   "key": "faber-moscow-24-september-1812",
+   "file": "data/research/refs/1812/borodino/faber-moscow-24-september-1812.jpg",
+   "used": [
+    "data/research/refs/1812/manifest.json"
+   ],
+   "inst": "State Archives of Baden-Württemberg (via Europeana)",
+   "page": "https://www.landesarchiv-bw.de/plink/?f=4-1210188",
+   "rights": "CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/)",
+   "original": "https://www2.landesarchiv-bw.de/exporte/digitalisate/archiv_4/olf/bestand_0000002337/titlaufn_0001210188/04_0001210188_0001_4-1210188-1.jpg",
+   "title": "\"Moskwa [= Moskau] den 24. September 1812. - Moskou le 24. Septembre 1812.\"",
+   "use": "reference",
+   "w": 400,
+   "h": 355,
+   "kb": 21,
+   "status": "open"
+  },
+  {
+   "key": "faber-schanze-borodino",
+   "file": "data/research/refs/1812/borodino/faber-schanze-borodino.jpg",
+   "used": [
+    "data/research/refs/1812/manifest.json"
+   ],
+   "inst": "State Archives of Baden-Württemberg (via Europeana)",
+   "page": "https://www.landesarchiv-bw.de/plink/?f=1-823076",
+   "rights": "CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/)",
+   "original": "https://iiif.deutsche-digitale-bibliothek.de/image/2/8b372e77-b8f9-42d8-a57f-303d10982f0b/full/!800,600/0/default.jpg",
+   "title": "'Schanze bei Borodino' Aquarell; Rückseitenvermerk: 'nach Faber'",
+   "use": "reference",
+   "w": 400,
+   "h": 255,
+   "kb": 30,
+   "status": "open"
+  },
+  {
+   "key": "faber-schlachtfeld-borodino",
+   "file": "data/research/refs/1812/borodino/faber-schlachtfeld-borodino.jpg",
+   "used": [
+    "data/research/refs/1812/manifest.json"
+   ],
+   "inst": "State Archives of Baden-Württemberg (via Europeana)",
+   "page": "https://www.landesarchiv-bw.de/plink/?f=1-823075",
+   "rights": "CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/)",
+   "original": "https://iiif.deutsche-digitale-bibliothek.de/image/2/037c0904-74c6-49cd-81fc-499511d07006/full/!800,600/0/default.jpg",
+   "title": "'Schlachtfeld von Borodino' Aquarell; Rückseitenvermerk: 'nach Faber'",
+   "use": "reference",
+   "w": 400,
+   "h": 248,
+   "kb": 27,
+   "status": "open"
+  },
+  {
+   "key": "plan-borodino-1824",
+   "file": "data/research/refs/1812/borodino/plan-borodino-1824.jpg",
+   "used": [
+    "data/research/refs/1812/manifest.json"
+   ],
+   "inst": "Internet Archive",
+   "page": "https://archive.org/details/01005376166/page/n0/mode/1up",
+   "rights": "Public domain in the United States (published 1824); the item states no rights",
+   "original": "https://archive.org/download/01005376166/page/n0.jpg",
+   "title": "План битве при селе Бородине.  26-го августа 1812-го года — leaf n0",
+   "author": "BMK BRZ",
+   "year": 1824,
+   "use": "reference",
+   "w": 2381,
+   "h": 2128,
+   "kb": 1236,
+   "status": "open"
+  },
+  {
+   "key": "prokudin-borodino-from-utitsa-fleche-1911",
+   "file": "data/research/refs/1812/borodino/prokudin-borodino-from-utitsa-fleche-1911.jpg",
+   "used": [
+    "data/research/refs/1812/manifest.json"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2018679996/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/prok/00300/00390a.tif",
+   "title": "Vid na stant︠s︡īi︠u︡ Borodino ot Utit︠s︡koĭ fleshi. Borodino",
+   "author": "Prokudin-Gorskiĭ, Sergeĭ Mikhaĭlovich, 1863-1944, photographer",
+   "year": 1911,
+   "use": "reference",
+   "w": 1024,
+   "h": 1013,
+   "kb": 201,
+   "status": "open"
+  },
+  {
+   "key": "prokudin-borodino-palace-1911",
+   "file": "data/research/refs/1812/borodino/prokudin-borodino-palace-1911.jpg",
+   "used": [
+    "data/research/refs/1812/manifest.json"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2018679987/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/prok/00300/00380a.tif",
+   "title": "Dvoret︠s︡ v s. Borodino. Vid so storony sada. Borodino",
+   "author": "Prokudin-Gorskiĭ, Sergeĭ Mikhaĭlovich, 1863-1944, photographer",
+   "year": 1911,
+   "use": "reference",
+   "w": 1024,
+   "h": 1019,
+   "kb": 317,
+   "status": "open"
+  },
+  {
+   "key": "prokudin-shevardino-redoubt-1911",
+   "file": "data/research/refs/1812/borodino/prokudin-shevardino-redoubt-1911.jpg",
+   "used": [
+    "data/research/refs/1812/manifest.json"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2018679980/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/prok/00300/00375a.tif",
+   "title": "Shevardinskīĭ redut. Borodino",
+   "author": "Prokudin-Gorskiĭ, Sergeĭ Mikhaĭlovich, 1863-1944, photographer",
+   "year": 1911,
+   "use": "reference",
+   "w": 1024,
+   "h": 1024,
+   "kb": 236,
+   "status": "open"
+  },
+  {
+   "key": "visk-1307-grenadier-staff-officer-general-1807-1811",
+   "file": "data/research/refs/1812/plates/visk-1307-grenadier-staff-officer-general-1807-1811.jpg",
+   "used": [
+    "data/research/refs/1812/manifest.json"
+   ],
+   "inst": "Internet Archive (scan from www.prlib.ru)",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij12/page/n328/mode/1up",
+   "rights": "Public domain in the United States (published 1900); the item states no rights",
+   "original": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij12/page/n328.jpg",
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 10  — лист n328",
+   "author": "Висковатов Александр Васильевич",
+   "year": 1900,
+   "use": "reference",
+   "w": 1314,
+   "h": 1944,
+   "kb": 339,
+   "status": "open"
+  },
+  {
+   "key": "visk-1308-grenadiers-1807-1808",
+   "file": "data/research/refs/1812/plates/visk-1308-grenadiers-1807-1808.jpg",
+   "used": [
+    "data/research/refs/1812/manifest.json"
+   ],
+   "inst": "Internet Archive (scan from www.prlib.ru)",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij12/page/n329/mode/1up",
+   "rights": "Public domain in the United States (published 1900); the item states no rights",
+   "original": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij12/page/n329.jpg",
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 10  — лист n329",
+   "author": "Висковатов Александр Васильевич",
+   "year": 1900,
+   "use": "reference",
+   "w": 1314,
+   "h": 1944,
+   "kb": 323,
+   "status": "open"
+  },
+  {
+   "key": "visk-1309-grenadier-1808",
+   "file": "data/research/refs/1812/plates/visk-1309-grenadier-1808.jpg",
+   "used": [
+    "data/research/refs/1812/manifest.json"
+   ],
+   "inst": "Internet Archive (scan from www.prlib.ru)",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij12/page/n330/mode/1up",
+   "rights": "Public domain in the United States (published 1900); the item states no rights",
+   "original": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij12/page/n330.jpg",
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 10  — лист n330",
+   "author": "Висковатов Александр Васильевич",
+   "year": 1900,
+   "use": "reference",
+   "w": 1314,
+   "h": 1944,
+   "kb": 341,
+   "status": "open"
+  },
+  {
+   "key": "visk-1310-grenadiers-1808",
+   "file": "data/research/refs/1812/plates/visk-1310-grenadiers-1808.jpg",
+   "used": [
+    "data/research/refs/1812/manifest.json"
+   ],
+   "inst": "Internet Archive (scan from www.prlib.ru)",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij12/page/n331/mode/1up",
+   "rights": "Public domain in the United States (published 1900); the item states no rights",
+   "original": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij12/page/n331.jpg",
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 10  — лист n331",
+   "author": "Висковатов Александр Васильевич",
+   "year": 1900,
+   "use": "reference",
+   "w": 1314,
+   "h": 1944,
+   "kb": 351,
+   "status": "open"
+  },
+  {
+   "key": "visk-1314-grenadier-greatcoat-1809",
+   "file": "data/research/refs/1812/plates/visk-1314-grenadier-greatcoat-1809.jpg",
+   "used": [
+    "data/research/refs/1812/manifest.json"
+   ],
+   "inst": "Internet Archive (scan from www.prlib.ru)",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij12/page/n334/mode/1up",
+   "rights": "Public domain in the United States (published 1900); the item states no rights",
+   "original": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij12/page/n334.jpg",
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 10  — лист n334",
+   "author": "Висковатов Александр Васильевич",
+   "year": 1900,
+   "use": "reference",
+   "w": 1314,
+   "h": 1944,
+   "kb": 329,
+   "status": "open"
+  },
+  {
+   "key": "visk-1414-lb-cuirassier-his-majesty-nco-trumpeter-1803-1808",
+   "file": "data/research/refs/1812/plates/visk-1414-lb-cuirassier-his-majesty-nco-trumpeter-1803-1808.jpg",
+   "used": [
+    "data/research/refs/1812/manifest.json"
+   ],
+   "inst": "Internet Archive (scan from www.prlib.ru)",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij6/page/n120/mode/1up",
+   "rights": "Public domain in the United States (published 1900); the item states no rights",
+   "original": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij6/page/n120.jpg",
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 11  — лист n120",
+   "author": "Висковатов Александр Васильевич",
+   "year": 1900,
+   "use": "reference",
+   "w": 1338,
+   "h": 2008,
+   "kb": 416,
+   "status": "open"
+  },
+  {
+   "key": "visk-1418-lb-cuirassier-officers-1809-1811",
+   "file": "data/research/refs/1812/plates/visk-1418-lb-cuirassier-officers-1809-1811.jpg",
+   "used": [
+    "data/research/refs/1812/manifest.json"
+   ],
+   "inst": "Internet Archive (scan from www.prlib.ru)",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij6/page/n122/mode/1up",
+   "rights": "Public domain in the United States (published 1900); the item states no rights",
+   "original": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij6/page/n122.jpg",
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 11  — лист n122",
+   "author": "Висковатов Александр Васильевич",
+   "year": 1900,
+   "use": "reference",
+   "w": 1338,
+   "h": 2008,
+   "kb": 321,
+   "status": "open"
+  },
+  {
+   "key": "visk-1421-cuirass-1812",
+   "file": "data/research/refs/1812/plates/visk-1421-cuirass-1812.jpg",
+   "used": [
+    "data/research/refs/1812/manifest.json"
+   ],
+   "inst": "Internet Archive (scan from www.prlib.ru)",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij6/page/n124/mode/1up",
+   "rights": "Public domain in the United States (published 1900); the item states no rights",
+   "original": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij6/page/n124.jpg",
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 11  — лист n124",
+   "author": "Висковатов Александр Васильевич",
+   "year": 1900,
+   "use": "reference",
+   "w": 1338,
+   "h": 2008,
+   "kb": 177,
+   "status": "open"
+  },
+  {
+   "key": "visk-1423-starodub-cuirassier-1812-1814",
+   "file": "data/research/refs/1812/plates/visk-1423-starodub-cuirassier-1812-1814.jpg",
+   "used": [
+    "data/research/refs/1812/manifest.json"
+   ],
+   "inst": "Internet Archive (scan from www.prlib.ru)",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij6/page/n126/mode/1up",
+   "rights": "Public domain in the United States (published 1900); the item states no rights",
+   "original": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij6/page/n126.jpg",
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 11  — лист n126",
+   "author": "Висковатов Александр Васильевич",
+   "year": 1900,
+   "use": "reference",
+   "w": 1338,
+   "h": 2008,
+   "kb": 433,
+   "status": "open"
+  },
+  {
+   "key": "visk-2070-lg-hussar-private-staff-trumpeter-1810-1811",
+   "file": "data/research/refs/1812/plates/visk-2070-lg-hussar-private-staff-trumpeter-1810-1811.jpg",
+   "used": [
+    "data/research/refs/1812/manifest.json"
+   ],
+   "inst": "Internet Archive (scan from www.prlib.ru)",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij55/page/n125/mode/1up",
+   "rights": "Public domain in the United States (published 1901); the item states no rights",
+   "original": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij55/page/n125.jpg",
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 15  — лист n125",
+   "author": "Висковатов Александр Васильевич",
+   "year": 1901,
+   "use": "reference",
+   "w": 1354,
+   "h": 2031,
+   "kb": 370,
+   "status": "open"
+  },
+  {
+   "key": "visk-2071-lg-hussar-private-nco-1812-1816",
+   "file": "data/research/refs/1812/plates/visk-2071-lg-hussar-private-nco-1812-1816.jpg",
+   "used": [
+    "data/research/refs/1812/manifest.json"
+   ],
+   "inst": "Internet Archive (scan from www.prlib.ru)",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij55/page/n126/mode/1up",
+   "rights": "Public domain in the United States (published 1901); the item states no rights",
+   "original": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij55/page/n126.jpg",
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 15  — лист n126",
+   "author": "Висковатов Александр Васильевич",
+   "year": 1901,
+   "use": "reference",
+   "w": 1354,
+   "h": 2031,
+   "kb": 367,
+   "status": "open"
+  },
+  {
+   "key": "visk-2073-lg-hussar-officers-1814-1818",
+   "file": "data/research/refs/1812/plates/visk-2073-lg-hussar-officers-1814-1818.jpg",
+   "used": [
+    "data/research/refs/1812/manifest.json"
+   ],
+   "inst": "Internet Archive (scan from www.prlib.ru)",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij55/page/n127/mode/1up",
+   "rights": "Public domain in the United States (published 1901); the item states no rights",
+   "original": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij55/page/n127.jpg",
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 15  — лист n127",
+   "author": "Висковатов Александр Васильевич",
+   "year": 1901,
+   "use": "reference",
+   "w": 1354,
+   "h": 2031,
+   "kb": 375,
+   "status": "open"
+  },
+  {
+   "key": "visk-cuirassier-nco-private-1812-1814",
+   "file": "data/research/refs/1812/plates/visk-cuirassier-nco-private-1812-1814.jpg",
+   "used": [
+    "data/research/refs/1812/manifest.json"
+   ],
+   "inst": "Internet Archive (scan from www.prlib.ru)",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij6/page/n125/mode/1up",
+   "rights": "Public domain in the United States (published 1900); the item states no rights",
+   "original": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij6/page/n125.jpg",
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 11  — лист n125",
+   "author": "Висковатов Александр Васильевич",
+   "year": 1900,
+   "use": "reference",
+   "w": 1338,
+   "h": 2008,
+   "kb": 385,
+   "status": "open"
+  },
+  {
+   "key": "aic-140067-portrait-of-paul-i-emperor-of-russia",
+   "file": "data/research/v35/pictures/aic-140067-portrait-of-paul-i-emperor-of-russia.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-paul-1801"
+   ],
+   "inst": "Art Institute of Chicago",
+   "page": "https://www.artic.edu/artworks/140067",
+   "rights": "CC0 Public Domain Designation (Art Institute of Chicago open access)",
+   "original": "https://www.artic.edu/iiif/2/c05a926e-2f98-2e1a-ca03-2232b1582922/full/full/0/default.jpg",
+   "title": "Portrait of Paul I, Emperor of Russia",
+   "author": "Russian",
+   "year": 1801,
+   "w0": 1686,
+   "h0": 2829,
+   "use": "website",
+   "w": 1192,
+   "h": 2000,
+   "kb": 393,
+   "status": "open"
+  },
+  {
+   "key": "aic-15113-stage-of-europe-december-1812-handkerchi",
+   "file": "data/research/v35/pictures/aic-15113-stage-of-europe-december-1812-handkerchi.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → home-front-1812#13, home-front-1812#14, ch:07-berezina"
+   ],
+   "inst": "Art Institute of Chicago",
+   "page": "https://www.artic.edu/artworks/15113",
+   "rights": "CC0 Public Domain Designation (Art Institute of Chicago open access)",
+   "original": "https://www.artic.edu/iiif/2/d0847961-a39a-4ddc-9b97-3c9403a1ff1d/full/full/0/default.jpg",
+   "title": "Stage of Europe December 1812 (Handkerchief)",
+   "author": "England",
+   "year": 1815,
+   "w0": 843,
+   "h0": 701,
+   "use": "website",
+   "w": 843,
+   "h": 701,
+   "kb": 164,
+   "status": "open"
+  },
+  {
+   "key": "crimea-alma-20-september-1854",
+   "file": "data/research/v35/pictures/crimea-alma-20-september-1854.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "The British Library (via Europeana)",
+   "page": "https://flickr.com/photos/britishlibrary/11232796583",
+   "rights": "Public Domain Mark (Europeana: http://creativecommons.org/publicdomain/mark/1.0/)",
+   "original": "https://farm4.staticflickr.com/3773/11232796583_95c7d64f69_o.jpg",
+   "title": "20 September 1854 from \"The Crimea in 1854, and 1894 ... With plans and illustrations ... by Colonel the Hon. W. J. Colville\".",
+   "year": 1895,
+   "use": "website",
+   "w": 1024,
+   "h": 639,
+   "kb": 126,
+   "status": "open"
+  },
+  {
+   "key": "crimea-baxter-siege-1855",
+   "file": "data/research/v35/pictures/crimea-baxter-siege-1855.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Art Institute of Chicago",
+   "page": "https://www.artic.edu/artworks/54202",
+   "rights": "CC0 Public Domain Designation (Art Institute of Chicago open access)",
+   "original": "https://www.artic.edu/iiif/2/99edcc2f-f045-7ba5-7c09-b43cf399049d/full/full/0/default.jpg",
+   "title": "The Siege of Sebastopol",
+   "author": "George Baxter",
+   "year": 1855,
+   "use": "website",
+   "w": 1600,
+   "h": 1275,
+   "kb": 328,
+   "status": "open"
+  },
+  {
+   "key": "crimea-fenton-balaklava-guards-hill",
+   "file": "data/research/v35/pictures/crimea-fenton-balaklava-guards-hill.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Art Institute of Chicago",
+   "page": "https://www.artic.edu/artworks/146121",
+   "rights": "CC0 Public Domain Designation (Art Institute of Chicago open access)",
+   "original": "https://www.artic.edu/iiif/2/b4b4e7e2-a7a9-0b65-e9dc-7dbbddc1352a/full/full/0/default.jpg",
+   "title": "Balaklava, from Guard's Hill",
+   "author": "Roger Fenton",
+   "year": 1855,
+   "use": "website",
+   "w": 1600,
+   "h": 1185,
+   "kb": 237,
+   "status": "open"
+  },
+  {
+   "key": "crimea-fenton-mamelon-malakoff",
+   "file": "data/research/v35/pictures/crimea-fenton-mamelon-malakoff.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Art Institute of Chicago",
+   "page": "https://www.artic.edu/artworks/123438",
+   "rights": "CC0 Public Domain Designation (Art Institute of Chicago open access)",
+   "original": "https://www.artic.edu/iiif/2/8a95010a-a17a-e5ae-09c6-50aca21330fd/full/full/0/default.jpg",
+   "title": "The Mamelon and Malakoff, from the Mortar Battery",
+   "author": "Roger Fenton",
+   "year": 1855,
+   "use": "website",
+   "w": 1600,
+   "h": 1131,
+   "kb": 169,
+   "status": "open"
+  },
+  {
+   "key": "crimea-fenton-valley-shadow",
+   "file": "data/research/v35/pictures/crimea-fenton-valley-shadow.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Art Institute of Chicago",
+   "page": "https://www.artic.edu/artworks/146114",
+   "rights": "CC0 Public Domain Designation (Art Institute of Chicago open access)",
+   "original": "https://www.artic.edu/iiif/2/eaa6a13d-f3cd-1d8a-fd36-565a84759f05/full/full/0/default.jpg",
+   "title": "The Valley of the Shadow of Death",
+   "author": "Roger Fenton",
+   "year": 1855,
+   "use": "website",
+   "w": 1600,
+   "h": 1190,
+   "kb": 271,
+   "status": "open"
+  },
+  {
+   "key": "crimea-meryon-sinope-plan-1853",
+   "file": "data/research/v35/pictures/crimea-meryon-sinope-plan-1853.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "The Metropolitan Museum of Art",
+   "page": "https://www.metmuseum.org/art/collection/search/376820",
+   "rights": "CC0 (The Met Open Access)",
+   "original": "https://images.metmuseum.org/CRDImages/dp/original/DP813142.jpg",
+   "title": "Plan du Combat de Sinope (Plan of the Battle of Sinope)",
+   "author": "Charles Meryon",
+   "year": 1853,
+   "use": "website",
+   "w": 1600,
+   "h": 1156,
+   "kb": 238,
+   "status": "open"
+  },
+  {
+   "key": "crimea-robertson-malakoff-tower",
+   "file": "data/research/v35/pictures/crimea-robertson-malakoff-tower.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Art Institute of Chicago",
+   "page": "https://www.artic.edu/artworks/47865",
+   "rights": "CC0 Public Domain Designation (Art Institute of Chicago open access)",
+   "original": "https://www.artic.edu/iiif/2/ca532d08-2a41-4af9-8496-bc728716b066/full/full/0/default.jpg",
+   "title": "The Malakoff Tower",
+   "author": "James Robertson",
+   "year": 1855,
+   "use": "website",
+   "w": 1600,
+   "h": 1273,
+   "kb": 303,
+   "status": "open"
+  },
+  {
+   "key": "crimea-robertson-sebastopol-from-malakoff",
+   "file": "data/research/v35/pictures/crimea-robertson-sebastopol-from-malakoff.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Art Institute of Chicago",
+   "page": "https://www.artic.edu/artworks/47871",
+   "rights": "CC0 Public Domain Designation (Art Institute of Chicago open access)",
+   "original": "https://www.artic.edu/iiif/2/558589f0-9f38-ff14-a636-7e53fcd2a039/full/full/0/default.jpg",
+   "title": "View of Sebastopol taken from the Malakoff",
+   "author": "James Robertson",
+   "year": 1855,
+   "use": "website",
+   "w": 1600,
+   "h": 1291,
+   "kb": 308,
+   "status": "open"
+  },
+  {
+   "key": "crimea-tolstoy-1908-prokudin",
+   "file": "data/research/v35/pictures/crimea-tolstoy-1908-prokudin.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2018679016/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/cph/3b40000/3b46000/3b46000/3b46069u.tif",
+   "title": "L.N. Tolstoĭ. V I︠A︡snoĭ poli︠a︡ni︠e︡",
+   "author": "Prokudin-Gorskiĭ, Sergeĭ Mikhaĭlovich, 1863-1944, photographer",
+   "year": 1908,
+   "use": "website",
+   "w": 839,
+   "h": 1024,
+   "kb": 166,
+   "status": "open"
+  },
+  {
+   "key": "ef-lviv-lubok-1914",
+   "file": "data/research/v35/pictures/ef-lviv-lubok-1914.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2021669148/",
+   "rights": "The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collection.",
+   "original": "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:14:74:0:wdl_14740:vdc_100022522859_0x00002f/full/pct:50/0/default.jpg",
+   "title": "The Defeat of the Austrian Army Near L'viv.",
+   "year": 1914,
+   "use": "website",
+   "w": 1600,
+   "h": 1182,
+   "kb": 472,
+   "status": "open"
+  },
+  {
+   "key": "ef-petrograd-barricades-1917",
+   "file": "data/research/v35/pictures/ef-petrograd-barricades-1917.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2009631816/",
+   "rights": "No known restrictions on publication in the U.S.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/cph/3a30000/3a30000/3a30000/3a30098u.tif",
+   "title": "Days of revolution - barricades on the Liteinyi Prospect, Petrograd",
+   "year": 1917,
+   "use": "website",
+   "w": 640,
+   "h": 417,
+   "kb": 65,
+   "status": "open"
+  },
+  {
+   "key": "ef-rennenkampf",
+   "file": "data/research/v35/pictures/ef-rennenkampf.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2014697128/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/ggbain/16900/16974u.tif",
+   "title": "Gen. Rennenkamp",
+   "author": "Bain News Service, publisher",
+   "year": 1914,
+   "use": "website",
+   "w": 753,
+   "h": 1024,
+   "kb": 102,
+   "status": "open"
+  },
+  {
+   "key": "ef-russian-peace-1918",
+   "file": "data/research/v35/pictures/ef-russian-peace-1918.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2021670899/",
+   "rights": "The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collection.",
+   "original": "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:17:28:5:wdl_17285:5-BSM4729/full/pct:100/0/default.jpg",
+   "title": "The Russian Peace.",
+   "author": "Canevari, Silvio, 1893-1931 Artist.",
+   "year": 1918,
+   "use": "website",
+   "w": 1600,
+   "h": 1330,
+   "kb": 539,
+   "status": "open"
+  },
+  {
+   "key": "ef-warsaw-refugees-1915",
+   "file": "data/research/v35/pictures/ef-warsaw-refugees-1915.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Jewish Museum Vienna (via Europeana)",
+   "page": "https://sammlung.jmw.at/objekt/005029#Aggregation",
+   "rights": "CC0 (Europeana: http://creativecommons.org/publicdomain/zero/1.0/)",
+   "original": "https://sammlung.jmw.at/images/005029/005029-1-ultra.webp",
+   "title": "'Weltkrieg 1914/15. Aus Warschau geflüchtete Juden'",
+   "use": "website",
+   "w": 1600,
+   "h": 1042,
+   "kb": 442,
+   "status": "open"
+  },
+  {
+   "key": "europeana-2021009-166144185f0ee861fc77cdbf594ab41c-viaporin-pommitus-1808-tussipiirustus",
+   "file": "data/research/v35/pictures/europeana-2021009-166144185f0ee861fc77cdbf594ab41c-viaporin-pommitus-1808-tussipiirustus.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:p3-finland"
+   ],
+   "inst": "Finnish Heritage Agency (via Europeana)",
+   "page": "https://www.europeana.eu/item/2021009/_166144185F0EE861FC77CDBF594AB41C?utm_source=api&utm_medium=api&utm_campaign=api2demo",
+   "rights": "CC BY 4.0 (Europeana: http://creativecommons.org/licenses/by/4.0/)",
+   "original": "https://mpfinlandrepox.zetcom.app/imagehelper/download?id=844958&size=extra_large&org=43094",
+   "title": "Viaporin pommitus 1808, tussipiirustus",
+   "use": "website",
+   "w": 400,
+   "h": 241,
+   "kb": 24,
+   "status": "open"
+  },
+  {
+   "key": "europeana-2021009-5768f635fb219b86925e126ba6a8865c-suomen-sota-oravaisten-taistelu-1808",
+   "file": "data/research/v35/pictures/europeana-2021009-5768f635fb219b86925e126ba6a8865c-suomen-sota-oravaisten-taistelu-1808.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:p3-finland"
+   ],
+   "inst": "Finnish Heritage Agency (via Europeana)",
+   "page": "https://www.europeana.eu/item/2021009/_5768F635FB219B86925E126BA6A8865C?utm_source=api&utm_medium=api&utm_campaign=api2demo",
+   "rights": "CC BY 4.0 (Europeana: http://creativecommons.org/licenses/by/4.0/)",
+   "original": "https://mpfinlandrepox.zetcom.app/imagehelper/download?id=796800&size=extra_large&org=43094",
+   "title": "Suomen sota. Oravaisten taistelu 1808",
+   "year": 1808,
+   "use": "website",
+   "w": 400,
+   "h": 583,
+   "kb": 46,
+   "status": "open"
+  },
+  {
+   "key": "europeana-495-item-3dfr77y3hz76zlyrziucpvesgo2hnnaj-general-feldmarschall-f-rst-kutusow-sm",
+   "file": "data/research/v35/pictures/europeana-495-item-3dfr77y3hz76zlyrziucpvesgo2hnnaj-general-feldmarschall-f-rst-kutusow-sm.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → war-and-peace-1812#6, war-and-peace-1812#19, war-and-peace-1812#21"
+   ],
+   "inst": "University and State Library Darmstadt (via Europeana)",
+   "page": "https://www.europeana.eu/item/495/item_3DFR77Y3HZ76ZLYRZIUCPVESGO2HNNAJ?utm_source=api&utm_medium=api&utm_campaign=api2demo",
+   "rights": "CC0 (Europeana: http://creativecommons.org/publicdomain/zero/1.0/)",
+   "original": "http://tudigit.ulb.tu-darmstadt.de/image/his-Port-K-0102/3/his-Port-K-0102.jpg",
+   "title": "General Feldmarschall Fürst Kutusow-Smolenski",
+   "year": 1812,
+   "use": "website",
+   "w": 400,
+   "h": 486,
+   "kb": 21,
+   "status": "open"
+  },
+  {
+   "key": "europeana-495-item-qfw764ldvpgc5zfe3w2ionesfvzqn4ah-graf-rostopsin-von-woronowo-moscou-181",
+   "file": "data/research/v35/pictures/europeana-495-item-qfw764ldvpgc5zfe3w2ionesfvzqn4ah-graf-rostopsin-von-woronowo-moscou-181.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → war-and-peace-1812#14, home-front-1812#1"
+   ],
+   "inst": "University and State Library Darmstadt (via Europeana)",
+   "page": "https://www.europeana.eu/item/495/item_QFW764LDVPGC5ZFE3W2IONESFVZQN4AH?utm_source=api&utm_medium=api&utm_campaign=api2demo",
+   "rights": "CC0 (Europeana: http://creativecommons.org/publicdomain/zero/1.0/)",
+   "original": "http://tudigit.ulb.tu-darmstadt.de/image/his-Port-R-0119/3/his-Port-R-0119.jpg",
+   "title": "Graf Rostopsin von Woronowo : Kaiserlich Russischer General von der Infanterie : Moscou 1812 / Nach dem Leben gemalt, und zum Besten der Landwehr Witwen und Waisen herausgegeben von E. Gebauerbauer",
+   "author": "Gebauer, Ernst",
+   "year": 1815,
+   "use": "website",
+   "w": 400,
+   "h": 476,
+   "kb": 27,
+   "status": "open"
+  },
+  {
+   "key": "europeana-542-item-bjwl4foglpv2zqu2a5aeswb25kez7tre-auf-dem-r-ckzug-1812-selbstbildnis-chr",
+   "file": "data/research/v35/pictures/europeana-542-item-bjwl4foglpv2zqu2a5aeswb25kez7tre-auf-dem-r-ckzug-1812-selbstbildnis-chr.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → home-front-1812#11"
+   ],
+   "inst": "State Archives of Baden-Württemberg (via Europeana)",
+   "page": "https://www.landesarchiv-bw.de/plink/?f=1-823790",
+   "rights": "CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/)",
+   "original": "https://iiif.deutsche-digitale-bibliothek.de/image/2/de91d3e9-ee6a-4f4b-8f10-86b8fa76dadc/full/!800,600/0/default.jpg",
+   "title": "'Auf dem Rückzug' 1812, Selbstporträt Christian von Martens Aquarell",
+   "use": "website",
+   "w": 362,
+   "h": 600,
+   "kb": 57,
+   "status": "open"
+  },
+  {
+   "key": "europeana-542-item-k2j4h6qodctnvl2sntl3samysrr3pqba-schanze-bei-borodino-aquarell",
+   "file": "data/research/v35/pictures/europeana-542-item-k2j4h6qodctnvl2sntl3samysrr3pqba-schanze-bei-borodino-aquarell.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:03-borodino, war-and-peace-1812#8"
+   ],
+   "inst": "State Archives of Baden-Württemberg (via Europeana)",
+   "page": "https://www.landesarchiv-bw.de/plink/?f=1-823076",
+   "rights": "CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/)",
+   "original": "https://iiif.deutsche-digitale-bibliothek.de/image/2/8b372e77-b8f9-42d8-a57f-303d10982f0b/full/!800,600/0/default.jpg",
+   "title": "'Schanze bei Borodino' Aquarell; Rückseitenvermerk: 'nach Faber'",
+   "use": "website",
+   "w": 400,
+   "h": 255,
+   "kb": 29,
+   "status": "open"
+  },
+  {
+   "key": "europeana-542-item-k6b4xjolnq3ksn5lchr5jonxtrxvus7y-abzug-von-moskau-tor-von-kaluga-aquare",
+   "file": "data/research/v35/pictures/europeana-542-item-k6b4xjolnq3ksn5lchr5jonxtrxvus7y-abzug-von-moskau-tor-von-kaluga-aquare.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → home-front-1812#9, ch:06-maloyaroslavets"
+   ],
+   "inst": "State Archives of Baden-Württemberg (via Europeana)",
+   "page": "https://www.landesarchiv-bw.de/plink/?f=1-823816",
+   "rights": "CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/)",
+   "original": "https://iiif.deutsche-digitale-bibliothek.de/image/2/b585343b-896f-41cd-9b58-bccea0d96b32/full/!800,600/0/default.jpg",
+   "title": "'Abzug von Moskau' Tor von Kaluga; Aquarell; Rückseitenvermerk: 'nach Faber'",
+   "use": "website",
+   "w": 400,
+   "h": 256,
+   "kb": 28,
+   "status": "open"
+  },
+  {
+   "key": "europeana-542-item-m2u5pkaq5h7lgkm2bjr37ldz23eho44b-cercovo-dorf-bei-borodino-aquarell",
+   "file": "data/research/v35/pictures/europeana-542-item-m2u5pkaq5h7lgkm2bjr37ldz23eho44b-cercovo-dorf-bei-borodino-aquarell.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → war-and-peace-1812#7"
+   ],
+   "inst": "State Archives of Baden-Württemberg (via Europeana)",
+   "page": "https://www.landesarchiv-bw.de/plink/?f=1-823073",
+   "rights": "CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/)",
+   "original": "https://iiif.deutsche-digitale-bibliothek.de/image/2/12cb9840-db03-4a7d-a2c1-2ffdef664da2/full/!800,600/0/default.jpg",
+   "title": "'Cercovo' <Dorf bei Borodino>; Aquarell",
+   "use": "website",
+   "w": 400,
+   "h": 247,
+   "kb": 31,
+   "status": "open"
+  },
+  {
+   "key": "europeana-542-item-o7sr4a4pym5zmwwcmvq6zoepusrxkgks-in-moskau-gesamtansicht-der-brennenden",
+   "file": "data/research/v35/pictures/europeana-542-item-o7sr4a4pym5zmwwcmvq6zoepusrxkgks-in-moskau-gesamtansicht-der-brennenden.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → home-front-1812#6, war-and-peace-1812#16, war-and-peace-1812#15"
+   ],
+   "inst": "State Archives of Baden-Württemberg (via Europeana)",
+   "page": "https://www.landesarchiv-bw.de/plink/?f=1-823795",
+   "rights": "CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/)",
+   "original": "https://iiif.deutsche-digitale-bibliothek.de/image/2/e045fe00-e6df-4dde-a684-2b1650b21086/full/!800,600/0/default.jpg",
+   "title": "'In Moskau' Gesamtansicht der brennenden Stadt und Blick auf die Moskwa; Aquarell; Rückseitenvermerk: 'nach Faber'",
+   "use": "website",
+   "w": 400,
+   "h": 259,
+   "kb": 27,
+   "status": "open"
+  },
+  {
+   "key": "europeana-542-item-vae3qegn2iv7wxmrar6gvw5srttkskps-bivouac-acht-stunden-von-moskova-moska",
+   "file": "data/research/v35/pictures/europeana-542-item-vae3qegn2iv7wxmrar6gvw5srttkskps-bivouac-acht-stunden-von-moskova-moska.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:04-moscow, war-and-peace-1812#11"
+   ],
+   "inst": "State Archives of Baden-Württemberg (via Europeana)",
+   "page": "https://www.landesarchiv-bw.de/plink/?f=4-1210187",
+   "rights": "CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/)",
+   "original": "https://www2.landesarchiv-bw.de/exporte/digitalisate/archiv_4/olf/bestand_0000002337/titlaufn_0001210187/04_0001210187_0001_4-1210187-1.jpg",
+   "title": "\"Bivouac acht Stunden von Moskova [= Moskau] links der großen Straße, den 23 September 1812 - Bivouac à huit heurs de Moskou à gauche de la grande route, le 23 Septembre 1812.\"",
+   "use": "website",
+   "w": 400,
+   "h": 320,
+   "kb": 12,
+   "status": "open"
+  },
+  {
+   "key": "europeana-542-item-vpsvebmgcx5se2pne6mbosjprdkurxx6-barri-re-von-moskau-with-burning-city",
+   "file": "data/research/v35/pictures/europeana-542-item-vpsvebmgcx5se2pne6mbosjprdkurxx6-barri-re-von-moskau-with-burning-city.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → home-front-1812#6, war-and-peace-1812#15"
+   ],
+   "inst": "State Archives of Baden-Württemberg (via Europeana)",
+   "page": "https://www.landesarchiv-bw.de/plink/?f=1-823798",
+   "rights": "CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/)",
+   "original": "https://iiif.deutsche-digitale-bibliothek.de/image/2/2b06110c-84ad-434b-9284-54855bede64c/full/!800,600/0/default.jpg",
+   "title": "'Barrière von Moskau' Straße zwischen zwei Obelisken und Befestigung mit der Barriere, im Hintergrund die brennende Stadt; Aquarell",
+   "use": "website",
+   "w": 400,
+   "h": 253,
+   "kb": 27,
+   "status": "open"
+  },
+  {
+   "key": "europeana-542-item-zkdnssjsemmhcasvk5lmhn5ijsw64pdu-moskau-nach-dem-brande-aquarell",
+   "file": "data/research/v35/pictures/europeana-542-item-zkdnssjsemmhcasvk5lmhn5ijsw64pdu-moskau-nach-dem-brande-aquarell.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → home-front-1812#7, home-front-1812#16, war-and-peace-1812#17"
+   ],
+   "inst": "State Archives of Baden-Württemberg (via Europeana)",
+   "page": "https://www.landesarchiv-bw.de/plink/?f=1-823814",
+   "rights": "CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/)",
+   "original": "https://iiif.deutsche-digitale-bibliothek.de/image/2/f3b38aae-a76d-4a02-8667-764def843204/full/!800,600/0/default.jpg",
+   "title": "'Moskau nach dem Brande' Aquarell; Rückseitenvermerk: 'nach Faber'",
+   "use": "website",
+   "w": 400,
+   "h": 263,
+   "kb": 29,
+   "status": "open"
+  },
+  {
+   "key": "europeana-542-item-zqf2haskuiyebvwbqgheggxciru6tw2q-russisches-gef-hrt-1812-colored-pen-dr",
+   "file": "data/research/v35/pictures/europeana-542-item-zqf2haskuiyebvwbqgheggxciru6tw2q-russisches-gef-hrt-1812-colored-pen-dr.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → home-front-1812#5, war-and-peace-1812#12"
+   ],
+   "inst": "State Archives of Baden-Württemberg (via Europeana)",
+   "page": "https://www.landesarchiv-bw.de/plink/?f=1-823085",
+   "rights": "CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/)",
+   "original": "https://iiif.deutsche-digitale-bibliothek.de/image/2/b74678c3-a2b3-4ffb-8177-d1c39a25647c/full/!800,600/0/default.jpg",
+   "title": "'Russisches Gefährt 1812' colorierte Federzeichnung",
+   "use": "website",
+   "w": 400,
+   "h": 267,
+   "kb": 27,
+   "status": "open"
+  },
+  {
+   "key": "loc-2002715332-boney-hatching-a-bulletin-or-snug-winter",
+   "file": "data/research/v35/pictures/loc-2002715332-boney-hatching-a-bulletin-or-snug-winter.jpg",
+   "used": [
+    "data/research/v36/stories_1812.json",
+    "data/research/v70/harvest_1812.json → home-front-1812#13, home-front-1812#11, ch:07-berezina"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2002715332/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/cph/3b40000/3b48000/3b48500/3b48529u.tif",
+   "title": "Boney hatching a bulletin or snug winter quarters!!!",
+   "year": 1812,
+   "w0": 1536,
+   "h0": 1044,
+   "use": "website",
+   "w": 1536,
+   "h": 1044,
+   "kb": 295,
+   "status": "open"
+  },
+  {
+   "key": "loc-2003666852-bivouac-de-cavalerie-en-russie",
+   "file": "data/research/v35/pictures/loc-2003666852-bivouac-de-cavalerie-en-russie.jpg",
+   "used": [
+    "data/research/v36/stories_1812.json",
+    "data/research/v70/harvest_1812.json → home-front-1812#11, ch:07-berezina, war-and-peace-1812#7"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2003666852/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/pga/10500/10507u.tif",
+   "title": "Bivouac de cavalerie en russie",
+   "w0": 6974,
+   "h0": 5152,
+   "use": "website",
+   "w": 2000,
+   "h": 1477,
+   "kb": 303,
+   "status": "open"
+  },
+  {
+   "key": "loc-2003672987-bataille-de-la-moscowa",
+   "file": "data/research/v35/pictures/loc-2003672987-bataille-de-la-moscowa.jpg",
+   "used": [
+    "data/research/v36/stories_1812.json",
+    "data/research/v70/harvest_1812.json → ch:03-borodino, war-and-peace-1812#8, war-and-peace-1812#10"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2003672987/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/pga/07700/07723u.tif",
+   "title": "Bataille de la moscowa",
+   "year": 1820,
+   "w0": 9320,
+   "h0": 6880,
+   "use": "website",
+   "w": 2000,
+   "h": 1476,
+   "kb": 415,
+   "status": "open"
+  },
+  {
+   "key": "loc-2003680677-pursuit-of-the-french-through-leipsic-on",
+   "file": "data/research/v35/pictures/loc-2003680677-pursuit-of-the-french-through-leipsic-on.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:e2-leipzig"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2003680677/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/pga/05300/05389u.tif",
+   "title": "Pursuit of the French through Leipsic on the 19th October 1813",
+   "w0": 6860,
+   "h0": 4845,
+   "use": "website",
+   "w": 2000,
+   "h": 1413,
+   "kb": 433,
+   "status": "open"
+  },
+  {
+   "key": "loc-2015591084-advance-of-the-french-army-to-moscow",
+   "file": "data/research/v35/pictures/loc-2015591084-advance-of-the-french-army-to-moscow.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:03-borodino, ch:04-moscow, ch:01-neman"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2015591084/",
+   "rights": "The content of the Library of Congress Geography and Map Division digitized collections is free to use and reuse unless a Rights Advisory statement is present that indicates otherwise.",
+   "original": "https://tile.loc.gov/storage-services/master/gmd/gmd7/g7011/g7011s/fi000087a.tif",
+   "title": "Advance of the French Army to Moscow",
+   "author": "Porter, Robert Ker, Sir, 1777-1842, cartographer",
+   "year": 1813,
+   "w0": 5733,
+   "h0": 5204,
+   "use": "website",
+   "w": 2000,
+   "h": 1815,
+   "kb": 505,
+   "status": "open"
+  },
+  {
+   "key": "loc-2018680022-chudotvornaia-ikona-bozhiei-materi-odigi",
+   "file": "data/research/v35/pictures/loc-2018680022-chudotvornaia-ikona-bozhiei-materi-odigi.jpg",
+   "used": [
+    "data/research/v36/stories_1812.json",
+    "data/research/v70/harvest_1812.json → war-and-peace-1812#7, ch:02-smolensk, ch:03-borodino"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2018680022/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/ppmsc/03900/03982u.tif",
+   "title": "Chudotvornai︠a︡ ikona Bozhʹeĭ Materi-Odigitrīi v Bogomaterinskom khrami︠e︡. [Smolensk]",
+   "author": "Prokudin-Gorski , Serge Mikha lovich, 1863-1944, photographer",
+   "year": 1912,
+   "w0": 3300,
+   "h0": 2883,
+   "use": "website",
+   "w": 2000,
+   "h": 1747,
+   "kb": 714,
+   "status": "open"
+  },
+  {
+   "key": "loc-2018688654-general-naia-karta-moskovskoi-gubernii-s",
+   "file": "data/research/v35/pictures/loc-2018688654-general-naia-karta-moskovskoi-gubernii-s.jpg",
+   "used": [
+    "data/research/v36/stories_1812.json",
+    "data/research/v70/harvest_1812.json → ch:04-moscow, ch:05-tarutino, war-and-peace-1812#11, war-and-peace-1812#15"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2018688654/",
+   "rights": "The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collection.",
+   "original": "https://tile.loc.gov/storage-services/public/gdc/2018688654/natl0004_02101.jp2",
+   "title": "Generalʹnai︠a︡ Karta Moskovskoĭ Gubernii Sʺ pokazaniemʺ pochtovykhʺ i bolʹshikhʺ proi︠e︡zzhikhʺ dorogʺ, stant︠s︡iĭ i razstoi︠a︡nii︠a︡ mezhdu onymi verstʺ",
+   "author": "Pi︠a︡dyshev, Vasiliĭ Petrovich, 1758-1835, creator",
+   "year": 1821,
+   "w0": 2896,
+   "h0": 2432,
+   "use": "website",
+   "w": 2000,
+   "h": 1680,
+   "kb": 600,
+   "status": "open"
+  },
+  {
+   "key": "loc-2021666651-admiral-nelson-s-victory-over-the-combin",
+   "file": "data/research/v35/pictures/loc-2021666651-admiral-nelson-s-victory-over-the-combin.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-trafalgar-1805"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2021666651/",
+   "rights": "The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collection.",
+   "original": "https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/03/35/0/wdl_03350/r975M3418026_Page_8.jp2",
+   "title": "Admiral Nelson's Victory Over the Combin'd Fleet of France & Spain Off Trafalgar, October 21, 1805. With His Elegy. To Which are Added, the Ranting Highlandman; the Birds of Aberfeldy; and Lovely Johnnie..",
+   "author": "Burns, Robert, 1759-1796 Author.",
+   "year": 1805,
+   "w0": 1135,
+   "h0": 1903,
+   "use": "website",
+   "w": 1135,
+   "h": 1903,
+   "kb": 314,
+   "status": "open"
+  },
+  {
+   "key": "loc-2021669858-retreat-of-napoleon-from-leipzig-1813",
+   "file": "data/research/v35/pictures/loc-2021669858-retreat-of-napoleon-from-leipzig-1813.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:e2-leipzig"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2021669858/",
+   "rights": "The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collection.",
+   "original": "https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/02/94/2/wdl_02942/1153957985994792.jp2",
+   "title": "Retreat of Napoleon from Leipzig, 1813.",
+   "author": "Atkinson, John Augustus, 1775-1833? Artist.",
+   "year": 1813,
+   "w0": 3212,
+   "h0": 2215,
+   "use": "website",
+   "w": 2000,
+   "h": 1379,
+   "kb": 630,
+   "status": "open"
+  },
+  {
+   "key": "loc-2021669866-the-military-procession-le-d-fil",
+   "file": "data/research/v35/pictures/loc-2021669866-the-military-procession-le-d-fil.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:e3-paris"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2021669866/",
+   "rights": "The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collection.",
+   "original": "https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/02/95/0/wdl_02950/1184877097656250.jp2",
+   "title": "The Military Procession.",
+   "author": "Opitz, Georg Emanuel, 1775-1841 Artist.",
+   "year": 1815,
+   "w0": 1500,
+   "h0": 2020,
+   "use": "website",
+   "w": 1485,
+   "h": 2000,
+   "kb": 436,
+   "status": "open"
+  },
+  {
+   "key": "loc-90708647-ouverture-des-etats-g-n-raux-versailles",
+   "file": "data/research/v35/pictures/loc-90708647-ouverture-des-etats-g-n-raux-versailles.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:p0-roots"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/90708647/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/pga/07900/07927u.tif",
+   "title": "Ouverture des Etats-généraux á Versailles (5 Mai 1789) / peint par Couder ; gravé par Prudhomme ; dessiné par Sandoz ; diagraphe et pantographe-Gavard.",
+   "author": "Prudhomme, Hippolyte, 1793-1853, engraver",
+   "year": 1838,
+   "w0": 11668,
+   "h0": 8248,
+   "use": "website",
+   "w": 2000,
+   "h": 1414,
+   "kb": 342,
+   "status": "open"
+  },
+  {
+   "key": "met-210063-jugate-busts-of-czarevitch-paul-and-mari",
+   "file": "data/research/v35/pictures/met-210063-jugate-busts-of-czarevitch-paul-and-mari.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-paul-1801"
+   ],
+   "inst": "The Metropolitan Museum of Art",
+   "page": "https://www.metmuseum.org/art/collection/search/210063",
+   "rights": "CC0 (The Met Open Access)",
+   "original": "https://images.metmuseum.org/CRDImages/es/original/DP-15822-199.jpg",
+   "title": "Jugate busts of Czarevitch Paul and Maria Feodorovna of Russia",
+   "author": "James Tassie",
+   "year": 1791,
+   "w0": 3201,
+   "h0": 4000,
+   "use": "website",
+   "w": 1600,
+   "h": 2000,
+   "kb": 166,
+   "status": "open"
+  },
+  {
+   "key": "met-283157-moscow-domes-of-churches-in-the-kremlin",
+   "file": "data/research/v35/pictures/met-283157-moscow-domes-of-churches-in-the-kremlin.jpg",
+   "used": [
+    "data/research/v36/stories_1812.json",
+    "data/research/v70/harvest_1812.json → war-and-peace-1812#3, home-front-1812#16, home-front-1812#9"
+   ],
+   "inst": "The Metropolitan Museum of Art",
+   "page": "https://www.metmuseum.org/art/collection/search/283157",
+   "rights": "CC0 (The Met Open Access)",
+   "original": "https://images.metmuseum.org/CRDImages/ph/original/DP107955.jpg",
+   "title": "Moscow, Domes of Churches in the Kremlin",
+   "author": "Roger Fenton",
+   "year": 1852,
+   "w0": 3903,
+   "h0": 3267,
+   "use": "website",
+   "w": 2000,
+   "h": 1674,
+   "kb": 355,
+   "status": "open"
+  },
+  {
+   "key": "met-333964-plate-44-from-the-disasters-of-war-i-saw",
+   "file": "data/research/v35/pictures/met-333964-plate-44-from-the-disasters-of-war-i-saw.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-madrid-1808, frame-baylen-1808"
+   ],
+   "inst": "The Metropolitan Museum of Art",
+   "page": "https://www.metmuseum.org/art/collection/search/333964",
+   "rights": "CC0 (The Met Open Access)",
+   "original": "https://images.metmuseum.org/CRDImages/dp/original/DP817400.jpg",
+   "title": "Plate 44 from \"The Disasters of War\" (Los Desastres de la Guerra): 'I saw it' (Yo lo vi)",
+   "author": "Goya (Francisco de Goya y Lucientes)",
+   "year": 1810,
+   "w0": 3755,
+   "h0": 2705,
+   "use": "website",
+   "w": 2000,
+   "h": 1441,
+   "kb": 319,
+   "status": "open"
+  },
+  {
+   "key": "met-341740-coronation-of-the-czar-alexander-i-mosco",
+   "file": "data/research/v35/pictures/met-341740-coronation-of-the-czar-alexander-i-mosco.jpg",
+   "used": [
+    "data/research/v36/stories_1812.json",
+    "data/research/v70/harvest_1812.json → ch:p0-roots, ch:p4-eve, war-and-peace-1812#3"
+   ],
+   "inst": "The Metropolitan Museum of Art",
+   "page": "https://www.metmuseum.org/art/collection/search/341740",
+   "rights": "CC0 (The Met Open Access)",
+   "original": "https://images.metmuseum.org/CRDImages/dp/original/DP819950.jpg",
+   "title": "Coronation of the Czar Alexander I, Moscow, September 1801",
+   "author": "Lieutenant-Captain Cheleyev",
+   "year": 1801,
+   "w0": 3752,
+   "h0": 2504,
+   "use": "website",
+   "w": 2000,
+   "h": 1335,
+   "kb": 586,
+   "status": "open"
+  },
+  {
+   "key": "met-343511-crowd-in-front-of-the-tuileries-palace-d",
+   "file": "data/research/v35/pictures/met-343511-crowd-in-front-of-the-tuileries-palace-d.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-marie-louise-1810, ch:p4-eve"
+   ],
+   "inst": "The Metropolitan Museum of Art",
+   "page": "https://www.metmuseum.org/art/collection/search/343511",
+   "rights": "CC0 (The Met Open Access)",
+   "original": "https://images.metmuseum.org/CRDImages/dp/original/DP810357.jpg",
+   "title": "Crowd in Front of the Tuileries Palace During the Wedding of Napoleon to Marie-Louise of Austria",
+   "author": "Charles Percier",
+   "year": 1810,
+   "w0": 2799,
+   "h0": 3809,
+   "use": "website",
+   "w": 1470,
+   "h": 2000,
+   "kb": 522,
+   "status": "open"
+  },
+  {
+   "key": "met-361851-plate-26-from-the-disasters-of-war-one-c",
+   "file": "data/research/v35/pictures/met-361851-plate-26-from-the-disasters-of-war-one-c.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-madrid-1808"
+   ],
+   "inst": "The Metropolitan Museum of Art",
+   "page": "https://www.metmuseum.org/art/collection/search/361851",
+   "rights": "CC0 (The Met Open Access)",
+   "original": "https://images.metmuseum.org/CRDImages/dp/original/DP818134.jpg",
+   "title": "Plate 26  from \"The Disasters of War\" (Los Desastres de la Guerra): 'One can't look' (No se puede mirar)",
+   "author": "Goya (Francisco de Goya y Lucientes)",
+   "year": 1810,
+   "w0": 3750,
+   "h0": 2757,
+   "use": "website",
+   "w": 2000,
+   "h": 1470,
+   "kb": 306,
+   "status": "open"
+  },
+  {
+   "key": "met-363422-exhibition-at-bullock-s-museum-of-bonapa",
+   "file": "data/research/v35/pictures/met-363422-exhibition-at-bullock-s-museum-of-bonapa.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-waterloo-1815, frame-paris-1815"
+   ],
+   "inst": "The Metropolitan Museum of Art",
+   "page": "https://www.metmuseum.org/art/collection/search/363422",
+   "rights": "CC0 (The Met Open Access)",
+   "original": "https://images.metmuseum.org/CRDImages/dp/original/DP885256.jpg",
+   "title": "Exhibition at Bullock's Museum of Bonaparte's Carriage Taken at Waterloo",
+   "author": "Thomas Rowlandson",
+   "year": 1816,
+   "w0": 3632,
+   "h0": 2604,
+   "use": "website",
+   "w": 2000,
+   "h": 1434,
+   "kb": 680,
+   "status": "open"
+  },
+  {
+   "key": "met-371641-devil-s-bridge-toward-the-gothard-mounta",
+   "file": "data/research/v35/pictures/met-371641-devil-s-bridge-toward-the-gothard-mounta.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-swiss-1799"
+   ],
+   "inst": "The Metropolitan Museum of Art",
+   "page": "https://www.metmuseum.org/art/collection/search/371641",
+   "rights": "CC0 (The Met Open Access)",
+   "original": "https://images.metmuseum.org/CRDImages/dp/original/DP819918.jpg",
+   "title": "Devil's Bridge toward the Gothard Mountain in Switzerland",
+   "author": "Franz Xaver Triner",
+   "year": 1824,
+   "w0": 2903,
+   "h0": 3740,
+   "use": "website",
+   "w": 1552,
+   "h": 2000,
+   "kb": 482,
+   "status": "open"
+  },
+  {
+   "key": "met-391797-tiddy-doll-the-great-french-gingerbread",
+   "file": "data/research/v35/pictures/met-391797-tiddy-doll-the-great-french-gingerbread.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:p1-austerlitz, ch:p0-roots"
+   ],
+   "inst": "The Metropolitan Museum of Art",
+   "page": "https://www.metmuseum.org/art/collection/search/391797",
+   "rights": "CC0 (The Met Open Access)",
+   "original": "https://images.metmuseum.org/CRDImages/dp/original/DP809034.jpg",
+   "title": "Tiddy-Doll, the Great French-Gingerbread-Baker; Drawing Out a New Batch of Kings, His Man Hopping Talley, Mixing Up the Dough",
+   "author": "James Gillray",
+   "year": 1806,
+   "w0": 3841,
+   "h0": 2599,
+   "use": "website",
+   "w": 2000,
+   "h": 1353,
+   "kb": 837,
+   "status": "open"
+  },
+  {
+   "key": "met-391837-spanish-patriots-attacking-the-french-ba",
+   "file": "data/research/v35/pictures/met-391837-spanish-patriots-attacking-the-french-ba.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-baylen-1808"
+   ],
+   "inst": "The Metropolitan Museum of Art",
+   "page": "https://www.metmuseum.org/art/collection/search/391837",
+   "rights": "CC0 (The Met Open Access)",
+   "original": "https://images.metmuseum.org/CRDImages/dp/original/DP854870.jpg",
+   "title": "Spanish-Patriots Attacking the French-Banditti– Loyal Britons Lending a Lift",
+   "author": "James Gillray",
+   "year": 1808,
+   "w0": 3684,
+   "h0": 2625,
+   "use": "website",
+   "w": 2000,
+   "h": 1425,
+   "kb": 877,
+   "status": "open"
+  },
+  {
+   "key": "met-786821-the-arch-duchess-maria-louisa-going-to-t",
+   "file": "data/research/v35/pictures/met-786821-the-arch-duchess-maria-louisa-going-to-t.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-marie-louise-1810"
+   ],
+   "inst": "The Metropolitan Museum of Art",
+   "page": "https://www.metmuseum.org/art/collection/search/786821",
+   "rights": "CC0 (The Met Open Access)",
+   "original": "https://images.metmuseum.org/CRDImages/dp/original/DP883726.jpg",
+   "title": "The Arch Duchess Maria Louisa Going to Take Her Nap",
+   "author": "Thomas Rowlandson",
+   "year": 1810,
+   "w0": 2449,
+   "h0": 3779,
+   "use": "website",
+   "w": 1296,
+   "h": 2000,
+   "kb": 597,
+   "status": "open"
+  },
+  {
+   "key": "nga-10160-retreat-at-waterloo",
+   "file": "data/research/v35/pictures/nga-10160-retreat-at-waterloo.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-waterloo-1815"
+   ],
+   "inst": "National Gallery of Art, Washington",
+   "page": "https://www.nga.gov/collection/art-object-page.10160.html",
+   "rights": "Public domain: this object's media is free and in the public domain (National Gallery of Art Open Access, openaccess = 1)",
+   "original": "https://api.nga.gov/iiif/0684e066-e77f-4947-a92f-bc2ebd23cc5f/full/full/0/default.jpg",
+   "title": "Retreat at Waterloo",
+   "author": "Auguste Raffet",
+   "year": 1835,
+   "w0": 4736,
+   "h0": 3555,
+   "use": "website",
+   "w": 2000,
+   "h": 1501,
+   "kb": 915,
+   "status": "open"
+  },
+  {
+   "key": "nga-103354-peace-of-1814-reverse",
+   "file": "data/research/v35/pictures/nga-103354-peace-of-1814-reverse.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-paris-treaty-1814"
+   ],
+   "inst": "National Gallery of Art, Washington",
+   "page": "https://www.nga.gov/collection/art-object-page.103354.html",
+   "rights": "Public domain: this object's media is free and in the public domain (National Gallery of Art Open Access, openaccess = 1)",
+   "original": "https://api.nga.gov/iiif/1244fee8-cf33-4155-b07f-ffc5aba83315/full/full/0/default.jpg",
+   "title": "Peace of 1814 [reverse]",
+   "author": "Thomas Wyon, Jr.",
+   "year": 1814,
+   "w0": 4493,
+   "h0": 4474,
+   "use": "website",
+   "w": 2000,
+   "h": 1991,
+   "kb": 583,
+   "status": "open"
+  },
+  {
+   "key": "nga-40248-retreat-from-russia-retour-de-russie",
+   "file": "data/research/v35/pictures/nga-40248-retreat-from-russia-retour-de-russie.jpg",
+   "used": [
+    "data/research/v36/stories_1812.json",
+    "data/research/v70/harvest_1812.json → ch:07-berezina, home-front-1812#11, home-front-1812#14, home-front-1812#13"
+   ],
+   "inst": "National Gallery of Art, Washington",
+   "page": "https://www.nga.gov/collection/art-object-page.40248.html",
+   "rights": "Public domain: this object's media is free and in the public domain (National Gallery of Art Open Access, openaccess = 1)",
+   "original": "https://api.nga.gov/iiif/08ee9f08-48b6-41a4-96e3-8797c5ea0450/full/full/0/default.jpg",
+   "title": "Retreat from Russia (Retour de Russie)",
+   "author": "Théodore Gericault",
+   "year": 1818,
+   "w0": 3555,
+   "h0": 4346,
+   "use": "website",
+   "w": 1636,
+   "h": 2000,
+   "kb": 687,
+   "status": "open"
+  },
+  {
+   "key": "nga-46114-the-emperor-napoleon-in-his-study-at-the",
+   "file": "data/research/v35/pictures/nga-46114-the-emperor-napoleon-in-his-study-at-the.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:p4-eve, frame-speransky-fall-1812"
+   ],
+   "inst": "National Gallery of Art, Washington",
+   "page": "https://www.nga.gov/collection/art-object-page.46114.html",
+   "rights": "Public domain: this object's media is free and in the public domain (National Gallery of Art Open Access, openaccess = 1)",
+   "original": "https://api.nga.gov/iiif/9d8f80cf-7d2c-455a-9fb9-73e5ce2012b2/full/full/0/default.jpg",
+   "title": "The Emperor Napoleon in His Study at the Tuileries",
+   "author": "Jacques-Louis David",
+   "year": 1812,
+   "w0": 16304,
+   "h0": 26731,
+   "use": "website",
+   "w": 1220,
+   "h": 2000,
+   "kb": 295,
+   "status": "open"
+  },
+  {
+   "key": "nga-57620-cart-filled-with-wounded-soldiers-chario",
+   "file": "data/research/v35/pictures/nga-57620-cart-filled-with-wounded-soldiers-chario.jpg",
+   "used": [
+    "data/research/v36/stories_1812.json",
+    "data/research/v70/harvest_1812.json → war-and-peace-1812#12, ch:07-berezina"
+   ],
+   "inst": "National Gallery of Art, Washington",
+   "page": "https://www.nga.gov/collection/art-object-page.57620.html",
+   "rights": "Public domain: this object's media is free and in the public domain (National Gallery of Art Open Access, openaccess = 1)",
+   "original": "https://api.nga.gov/iiif/942987ab-f66c-4197-bbd2-35b9869952d8/full/full/0/default.jpg",
+   "title": "Cart Filled with Wounded Soldiers (Chariot charge de soldats blesses)",
+   "author": "Théodore Gericault",
+   "year": 1818,
+   "w0": 3488,
+   "h0": 3455,
+   "use": "website",
+   "w": 2000,
+   "h": 1981,
+   "kb": 1312,
+   "status": "open"
+  },
+  {
+   "key": "rjw-chemulpo-landing-1904",
+   "file": "data/research/v35/pictures/rjw-chemulpo-landing-1904.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2005679333/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/ppmsca/08100/08162u.tif",
+   "title": "[Japanese troops landed at Chemulpo after naval battle on Feb. 9th]",
+   "author": "Dunn, Robert Lee, photographer",
+   "year": 1904,
+   "use": "website",
+   "w": 1024,
+   "h": 793,
+   "kb": 87,
+   "status": "open"
+  },
+  {
+   "key": "rjw-liaoyang-tower",
+   "file": "data/research/v35/pictures/rjw-liaoyang-tower.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2019633930/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/stereo/1s10000/1s19000/1s19200/1s19245u.tif",
+   "title": "Ancient Liaoyang Tower, Manchuria",
+   "year": 1905,
+   "use": "website",
+   "w": 1400,
+   "h": 1347,
+   "kb": 226,
+   "status": "open"
+  },
+  {
+   "key": "rjw-mukden-gates",
+   "file": "data/research/v35/pictures/rjw-mukden-gates.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/91784483/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/cph/3c00000/3c03000/3c03600/3c03623u.tif",
+   "title": "Soldiers of the Russian empire passing through the gates of Mukden, Manchuria",
+   "author": "B.W. Kilburn Company.",
+   "year": 1905,
+   "use": "website",
+   "w": 1024,
+   "h": 822,
+   "kb": 182,
+   "status": "open"
+  },
+  {
+   "key": "rjw-pallada-struck",
+   "file": "data/research/v35/pictures/rjw-pallada-struck.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2005678345/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/cph/3b10000/3b16000/3b16200/3b16272u.tif",
+   "title": "[Destroying a fleet -- battleship Pallada struck by a 500 lb. Japanese shell -- Port Arthur harbor]",
+   "author": "Underwood & Underwood, publisher",
+   "year": 1905,
+   "use": "website",
+   "w": 1400,
+   "h": 1356,
+   "kb": 210,
+   "status": "open"
+  },
+  {
+   "key": "rjw-port-arthur-attack-print",
+   "file": "data/research/v35/pictures/rjw-port-arthur-attack-print.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2008660557/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/jpd/01900/01932u.tif",
+   "title": "Nihon kaigun ryojunkō daigekisen",
+   "author": "Ariyama, Sadajirō, publisher",
+   "year": 1904,
+   "use": "website",
+   "w": 1024,
+   "h": 791,
+   "kb": 225,
+   "status": "open"
+  },
+  {
+   "key": "rjw-port-arthur-harbour",
+   "file": "data/research/v35/pictures/rjw-port-arthur-harbour.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/200629136",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/Tejcq/full/max/0/default.jpg",
+   "title": "Gezicht op de haven van Port Arthur",
+   "year": 1898,
+   "use": "website",
+   "w": 1600,
+   "h": 1188,
+   "kb": 247,
+   "status": "open"
+  },
+  {
+   "key": "rjw-port-arthur-surrender-sentinels",
+   "file": "data/research/v35/pictures/rjw-port-arthur-surrender-sentinels.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2005678631/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/ppmsca/08000/08053u.tif",
+   "title": "[The surrender -- Japanese sentinels relieving Russian sentinels in an outer fort -- Port Arthur]",
+   "author": "Underwood & Underwood, publisher",
+   "year": 1905,
+   "use": "website",
+   "w": 1400,
+   "h": 1317,
+   "kb": 195,
+   "status": "open"
+  },
+  {
+   "key": "rjw-portsmouth-envoys",
+   "file": "data/research/v35/pictures/rjw-portsmouth-envoys.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2005680017/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/ppmsca/08100/08196u.tif",
+   "title": "Russia and Japanese peace envoys in session. Portsmouth Navy Yard, 1905",
+   "author": "Noble, Edmund, 1853-1937, correspondent",
+   "year": 1905,
+   "use": "website",
+   "w": 1024,
+   "h": 677,
+   "kb": 156,
+   "status": "open"
+  },
+  {
+   "key": "rjw-russian-fleet-defeat-print",
+   "file": "data/research/v35/pictures/rjw-russian-fleet-defeat-print.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2008660556/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/jpd/01900/01931u.tif",
+   "title": "Ryojunkō gai daikaisen shinzu sononi rokoku kantai no haisen",
+   "year": 1904,
+   "use": "website",
+   "w": 1024,
+   "h": 795,
+   "kb": 215,
+   "status": "open"
+  },
+  {
+   "key": "rjw-russian-ship-sunk-print",
+   "file": "data/research/v35/pictures/rjw-russian-ship-sunk-print.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2008660560/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/jpd/01900/01935u.tif",
+   "title": "Ryojun daikaisen rokan gōchin no zu",
+   "year": 1904,
+   "use": "website",
+   "w": 1024,
+   "h": 753,
+   "kb": 151,
+   "status": "open"
+  },
+  {
+   "key": "rjw-winter-palace-1905",
+   "file": "data/research/v35/pictures/rjw-winter-palace-1905.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2021641523/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/stereo/1s30000/1s36000/1s36200/1s36227u.tif",
+   "title": "The Imperial Winter Palace, St. Petersburg, Russia",
+   "author": "Keystone View Company, publisher",
+   "year": 1905,
+   "use": "website",
+   "w": 1400,
+   "h": 1357,
+   "kb": 228,
+   "status": "open"
+  },
+  {
+   "key": "rjw-yalu-kiulien-cheng",
+   "file": "data/research/v35/pictures/rjw-yalu-kiulien-cheng.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2018647569/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/ppmsca/55800/55811u.tif",
+   "title": "Battle of Kiu-lien-cheng (near the Yalu River). Russians repulsed with heavy loss. May 1st 1904",
+   "author": "Ôkura Kôtô, -1910, artist",
+   "year": 1905,
+   "use": "website",
+   "w": 1024,
+   "h": 750,
+   "kb": 161,
+   "status": "open"
+  }
+ ],
+ "commons_to_replace": [
+  {
+   "where": "data/research/v35/stories_a.json/stories[0]/steps[1]",
+   "file": "Rykonty. Рыконты (A. Adam, 3.07.1812).jpg",
+   "lic": "Public domain"
+  },
+  {
+   "where": "data/research/v35/stories_a.json/stories[0]/steps[4]",
+   "file": "Smolensk by hess.jpg",
+   "lic": "Public domain"
+  },
+  {
+   "where": "data/research/v35/stories_a.json/stories[0]/steps[6]",
+   "file": "Battle of Borodino on 26 August (7 September) 1812 (by Peter von Hess).jpg",
+   "lic": "Public domain"
+  },
+  {
+   "where": "data/research/v35/stories_a.json/stories[0]/steps[7]",
+   "file": "Vereshchagin Napoleon near Borodino.jpg",
+   "lic": "Public domain"
+  },
+  {
+   "where": "data/research/v35/stories_a.json/stories[0]/steps[11]",
+   "file": "В покоренной Москве.jpg",
+   "lic": "Public domain"
+  },
+  {
+   "where": "data/research/v35/stories_a.json/stories[0]/steps[12]",
+   "file": "Napoleon in burning Moscow - Adam Albrecht (1841).jpg",
+   "lic": "Public domain"
+  },
+  {
+   "where": "data/research/v35/stories_a.json/stories[0]/steps[13]",
+   "file": "Through the fire (Vereschagin).jpg",
+   "lic": "Public domain"
+  },
+  {
+   "where": "data/research/v35/stories_a.json/stories[0]/steps[14]",
+   "file": "In Petrovsky palace (Waiting for peace) by V.Vereschagin.jpg",
+   "lic": "Public domain"
+  },
+  {
+   "where": "data/research/v35/stories_a.json/stories[0]/steps[19]",
+   "file": "Crossing the Berezina River on 17 (29) November 1812, (by Peter von Hess).jpg",
+   "lic": "Public domain"
+  },
+  {
+   "where": "data/research/v35/stories_a.json/stories[0]/steps[20]",
+   "file": "Night Bivouac of Great Army.jpg",
+   "lic": "Public domain"
+  },
+  {
+   "where": "data/research/v35/stories_a.json/stories[1]/steps[3]",
+   "file": "Kolman decembrists.jpg",
+   "lic": "Public domain"
+  },
+  {
+   "where": "data/research/v35/stories_a.json/stories[1]/steps[4]",
+   "file": "Timm decembrists.jpg",
+   "lic": "Public domain"
+  },
+  {
+   "where": "data/research/v35/stories_a.json/stories[1]/steps[11]",
+   "file": "Jakubovich by Bestuzhev.jpg",
+   "lic": "Public domain"
+  },
+  {
+   "where": "data/research/v35/stories_a.json/stories[2]/steps[1]",
+   "file": "Grigoriy Myasoyedov Reading of the 1861 Manifesto 1873.jpg",
+   "lic": "Public domain"
+  },
+  {
+   "where": "data/research/v35/stories_a.json/stories[2]/steps[2]",
+   "file": "Reading of the Manifest (Liberation of peasants) - Kustodiev, 1907.jpg",
+   "lic": "Public domain"
+  },
+  {
+   "where": "data/research/v35/stories_b.json/stories[0]/steps[3]",
+   "file": "Siege of Kiev (1240).png",
+   "lic": "Public domain"
+  },
+  {
+   "where": "data/research/v35/stories_b.json/stories[1]/steps[9]",
+   "file": "REPIN Ivan Terrible&Ivan.jpg",
+   "lic": "Public domain"
+  }
+ ]
+}

@@ -1,0 +1,526 @@
+{
+ "asof": "2026-12-21",
+ "what": "Candidates for the beats of the epoch 1789–1815 (data/research/v70/epoch_1789_1815.json) and a few more for 1812, found with tools/harvest_pics.py --search in the open collections; titles as the institutions give them.",
+ "candidates": [
+  {
+   "inst": "The Metropolitan Museum of Art",
+   "src": "met:371641",
+   "page": null,
+   "title": "Devil's Bridge toward the Gothard Mountain in Switzerland",
+   "title_ru": "Чёртов мост на дороге к Сен-Готарду",
+   "author": "Franz Xaver Triner",
+   "year": "1785–1824",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "frame-swiss-1799"
+   ],
+   "why": "The very bridge in the Schöllenen gorge that Suvorov's army stormed on 14 (25) Sept 1799, drawn by a Swiss contemporary.",
+   "score": 5
+  },
+  {
+   "inst": "Library of Congress",
+   "src": "loc:2021666651",
+   "page": null,
+   "title": "Admiral Nelson's Victory Over the Combin'd Fleet of France & Spain Off Trafalgar, October 21, 1805",
+   "title_ru": "Победа адмирала Нельсона над соединённым флотом Франции и Испании у Трафальгара, 21 октября 1805 г.",
+   "author": "",
+   "year": "1805",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "frame-trafalgar-1805"
+   ],
+   "why": "Print published in the year of the battle.",
+   "score": 5
+  },
+  {
+   "inst": "Rijksmuseum",
+   "src": "rijks:200176302",
+   "page": null,
+   "title": "Slag bij Trafalgar met de dood van Horatio Nelson",
+   "title_ru": "Трафальгарское сражение и смерть Горацио Нельсона",
+   "author": "",
+   "year": "",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "frame-trafalgar-1805"
+   ],
+   "why": "Rijksmuseum print of the battle and Nelson's death.",
+   "score": 4
+  },
+  {
+   "inst": "National Gallery of Art, Washington",
+   "src": "nga:10160",
+   "page": null,
+   "title": "Retreat at Waterloo",
+   "title_ru": "Отступление при Ватерлоо",
+   "author": "Auguste Raffet",
+   "year": "1835",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "frame-waterloo-1815"
+   ],
+   "why": "Raffet's lithograph of the Guard's last square: the evening of 18 June 1815.",
+   "score": 5
+  },
+  {
+   "inst": "Rijksmuseum",
+   "src": "rijks:200307633",
+   "page": null,
+   "title": "Terugtocht van een bataljon bij Waterloo, 18 juni 1815",
+   "title_ru": "Отход батальона при Ватерлоо, 18 июня 1815 г.",
+   "author": "",
+   "year": "",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "frame-waterloo-1815"
+   ],
+   "why": "Period print of the battle.",
+   "score": 4
+  },
+  {
+   "inst": "Rijksmuseum",
+   "src": "rijks:200428393",
+   "page": null,
+   "title": "Veldslag bij Waterloo, den 18 Juny 1815",
+   "title_ru": "Сражение при Ватерлоо 18 июня 1815 г.",
+   "author": "",
+   "year": "1815",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "frame-waterloo-1815"
+   ],
+   "why": "Dutch print of 1815: the Prince of Orange wounded.",
+   "score": 4
+  },
+  {
+   "inst": "The Metropolitan Museum of Art",
+   "src": "met:363422",
+   "page": null,
+   "title": "Exhibition at Bullock's Museum of Bonaparte's Carriage Taken at Waterloo",
+   "title_ru": "Карета Бонапарта, взятая при Ватерлоо, на выставке в музее Буллока",
+   "author": "Thomas Rowlandson",
+   "year": "1816",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "frame-waterloo-1815",
+    "frame-paris-1815"
+   ],
+   "why": "London crowds after Waterloo: the captured carriage, January 1816.",
+   "score": 3
+  },
+  {
+   "inst": "Rijksmuseum",
+   "src": "rijks:200499112",
+   "page": null,
+   "title": "Moord op Spaanse patriotten door Franse troepen bij het Prado in Madrid op 2 mei 1808",
+   "title_ru": "Расстрел испанских патриотов французскими войсками у Прадо в Мадриде 2 мая 1808 г.",
+   "author": "",
+   "year": "",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "frame-madrid-1808"
+   ],
+   "why": "Period print of the executions after the Dos de Mayo.",
+   "score": 5
+  },
+  {
+   "inst": "Rijksmuseum",
+   "src": "rijks:200499113",
+   "page": null,
+   "title": "Dia Dos de Mayo de 1808. En Madrid",
+   "title_ru": "День 2 мая 1808 года в Мадриде",
+   "author": "",
+   "year": "",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "frame-madrid-1808"
+   ],
+   "why": "Spanish print of the rising in Madrid.",
+   "score": 4
+  },
+  {
+   "inst": "The Metropolitan Museum of Art",
+   "src": "met:333964",
+   "page": null,
+   "title": "Plate 44 from \"The Disasters of War\": 'I saw it' (Yo lo vi)",
+   "title_ru": "Лист 44 «Бедствий войны»: «Я это видел»",
+   "author": "Francisco de Goya",
+   "year": "1810",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "frame-madrid-1808",
+    "frame-baylen-1808"
+   ],
+   "why": "Goya's eyewitness etching of the war in Spain, begun 1810.",
+   "score": 4
+  },
+  {
+   "inst": "The Metropolitan Museum of Art",
+   "src": "met:361851",
+   "page": null,
+   "title": "Plate 26 from \"The Disasters of War\": 'One can't look' (No se puede mirar)",
+   "title_ru": "Лист 26 «Бедствий войны»: «На это нельзя смотреть»",
+   "author": "Francisco de Goya",
+   "year": "1810",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "frame-madrid-1808"
+   ],
+   "why": "Execution of civilians: Goya's etching of the Peninsular War.",
+   "score": 4
+  },
+  {
+   "inst": "The Metropolitan Museum of Art",
+   "src": "met:391837",
+   "page": null,
+   "title": "Spanish-Patriots Attacking the French-Banditti – Loyal Britons Lending a Lift",
+   "title_ru": "Испанские патриоты бьют французских разбойников, верные британцы помогают",
+   "author": "James Gillray",
+   "year": "1808",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "frame-baylen-1808"
+   ],
+   "why": "Gillray, 15 August 1808: the British answer to the news of Bailén.",
+   "score": 4
+  },
+  {
+   "inst": "The Metropolitan Museum of Art",
+   "src": "met:343511",
+   "page": null,
+   "title": "Crowd in Front of the Tuileries Palace During the Wedding of Napoleon to Marie-Louise of Austria",
+   "title_ru": "Толпа перед дворцом Тюильри во время свадьбы Наполеона и Марии-Луизы Австрийской",
+   "author": "Charles Percier",
+   "year": "ca. 1810",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "frame-marie-louise-1810",
+    "ch:p4-eve"
+   ],
+   "why": "Drawing by the court architect who staged the wedding of 1–2 April 1810.",
+   "score": 5
+  },
+  {
+   "inst": "The Metropolitan Museum of Art",
+   "src": "met:786821",
+   "page": null,
+   "title": "The Arch Duchess Maria Louisa Going to Take Her Nap",
+   "title_ru": "Эрцгерцогиня Мария-Луиза идёт вздремнуть",
+   "author": "Thomas Rowlandson",
+   "year": "April 12, 1810",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "frame-marie-louise-1810"
+   ],
+   "why": "British caricature of the wedding, ten days after it.",
+   "score": 3
+  },
+  {
+   "inst": "Art Institute of Chicago",
+   "src": "aic:140067",
+   "page": null,
+   "title": "Portrait of Paul I, Emperor of Russia",
+   "title_ru": "Портрет Павла I, императора России",
+   "author": "Russian",
+   "year": "c. 1796",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "frame-paul-1801"
+   ],
+   "why": "Russian portrait of Paul I from his reign.",
+   "score": 5
+  },
+  {
+   "inst": "The Metropolitan Museum of Art",
+   "src": "met:210063",
+   "page": null,
+   "title": "Jugate busts of Czarevitch Paul and Maria Feodorovna of Russia",
+   "title_ru": "Цесаревич Павел и Мария Фёдоровна",
+   "author": "James Tassie",
+   "year": "1791",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "frame-paul-1801"
+   ],
+   "why": "Tassie's paste medallion of the heir and his wife.",
+   "score": 3
+  },
+  {
+   "inst": "The Metropolitan Museum of Art",
+   "src": "met:186702",
+   "page": null,
+   "title": "Napoleon at Schönbrun",
+   "title_ru": "Наполеон в Шёнбрунне",
+   "author": "Joseph-Francis Domard",
+   "year": "1809",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "frame-schonbrunn-1809"
+   ],
+   "why": "Medal of the stay at Schönbrunn, 1809.",
+   "score": 3
+  },
+  {
+   "inst": "The Metropolitan Museum of Art",
+   "src": "met:186786",
+   "page": null,
+   "title": "The Battle of the Jena. 1806.",
+   "title_ru": "Сражение при Йене, 1806 г.",
+   "author": "Luigi Manfredini",
+   "year": "19th century",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "frame-jena-1806"
+   ],
+   "why": "Napoleonic medal series.",
+   "score": 3
+  },
+  {
+   "inst": "The Metropolitan Museum of Art",
+   "src": "met:186793",
+   "page": null,
+   "title": "Battle of Eylau. 1807.",
+   "title_ru": "Сражение при Эйлау, 1807 г.",
+   "author": "Bertrand Andrieu",
+   "year": "19th century",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "frame-eylau-1807"
+   ],
+   "why": "Napoleonic medal series.",
+   "score": 3
+  },
+  {
+   "inst": "The Metropolitan Museum of Art",
+   "src": "met:186707",
+   "page": null,
+   "title": "Battle of Wagram",
+   "title_ru": "Сражение при Ваграме",
+   "author": "Bertrand Andrieu",
+   "year": "1809",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "frame-wagram-1809"
+   ],
+   "why": "Medal struck in the year of the battle.",
+   "score": 3
+  },
+  {
+   "inst": "Rijksmuseum",
+   "src": "rijks:200560661",
+   "page": null,
+   "title": "Slag van Wagram / Bataille de Wagram",
+   "title_ru": "Сражение при Ваграме",
+   "author": "",
+   "year": "",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "frame-wagram-1809"
+   ],
+   "why": "Period print of the battle.",
+   "score": 4
+  },
+  {
+   "inst": "Art Institute of Chicago",
+   "src": "aic:15113",
+   "page": null,
+   "title": "Stage of Europe December 1812 (Handkerchief)",
+   "title_ru": "«Сцена Европы, декабрь 1812 г.» (платок)",
+   "author": "",
+   "year": "c. 1813",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "home-front-1812#13",
+    "home-front-1812#14",
+    "ch:07-berezina"
+   ],
+   "why": "A printed British handkerchief of the news of December 1812: the war as daily object.",
+   "score": 5
+  },
+  {
+   "inst": "National Gallery of Art, Washington",
+   "src": "nga:46114",
+   "page": null,
+   "title": "The Emperor Napoleon in His Study at the Tuileries",
+   "title_ru": "Император Наполеон в своём кабинете в Тюильри",
+   "author": "Jacques-Louis David",
+   "year": "1812",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "ch:p4-eve",
+    "frame-speransky-fall-1812"
+   ],
+   "why": "David's full-length portrait of 1812, the year of the invasion.",
+   "score": 5
+  },
+  {
+   "inst": "National Gallery of Art, Washington",
+   "src": "nga:57505",
+   "page": null,
+   "title": "Russian Porter Carrying Wood on a Cart",
+   "title_ru": "Русский извозчик везёт дрова",
+   "author": "Aleksandr Osipovich Orlovskii",
+   "year": "1820",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "home-front-1812#16"
+   ],
+   "why": "Orlovsky's lithograph of Russian daily life just after the war.",
+   "score": 4
+  },
+  {
+   "inst": "National Gallery of Art, Washington",
+   "src": "nga:124702",
+   "page": null,
+   "title": "Russian Soldiers with a Barber",
+   "title_ru": "Русские солдаты у цирюльника",
+   "author": "Johann Adam Klein",
+   "year": "1816",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "ch:e1-campaign-1813",
+    "home-front-1812#11"
+   ],
+   "why": "Klein drew Russian soldiers in Germany in 1813–15.",
+   "score": 4
+  },
+  {
+   "inst": "National Gallery of Art, Washington",
+   "src": "nga:58189",
+   "page": null,
+   "title": "Death of a Russian General (Le Mort d'un general russe)",
+   "title_ru": "Смерть русского генерала",
+   "author": "Gerhardus Emaus de Micault",
+   "year": "1814",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "ch:e1-campaign-1813"
+   ],
+   "why": "Dutch etching of 1814.",
+   "score": 3
+  },
+  {
+   "inst": "National Gallery of Art, Washington",
+   "src": "nga:53161",
+   "page": null,
+   "title": "Mounted Trumpeters of Napoleon's Imperial Guard",
+   "title_ru": "Конные трубачи императорской гвардии Наполеона",
+   "author": "Théodore Gericault",
+   "year": "1813/1814",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "ch:e1-campaign-1813"
+   ],
+   "why": "Oil sketch of the Guard in the years of 1813–14.",
+   "score": 4
+  },
+  {
+   "inst": "National Gallery of Art, Washington",
+   "src": "nga:98141",
+   "page": null,
+   "title": "The Waterloo Medallion: The Victorious Generals Wellington and Blücher",
+   "title_ru": "Медальон Ватерлоо: победители Веллингтон и Блюхер",
+   "author": "Benedetto Pistrucci",
+   "year": "designed 1817–1850",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "frame-waterloo-1815"
+   ],
+   "why": "The great Waterloo medal.",
+   "score": 3
+  },
+  {
+   "inst": "National Gallery of Art, Washington",
+   "src": "nga:103354",
+   "page": null,
+   "title": "Peace of 1814 [reverse]",
+   "title_ru": "Мир 1814 года (реверс медали)",
+   "author": "Thomas Wyon, Jr.",
+   "year": "1814",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "frame-paris-treaty-1814"
+   ],
+   "why": "Medal of the Peace of Paris, 1814.",
+   "score": 3
+  },
+  {
+   "inst": "National Gallery of Art, Washington",
+   "src": "nga:132374",
+   "page": null,
+   "title": "Moscow, Domes of Churches in the Kremlin",
+   "title_ru": "Москва, главы кремлёвских соборов",
+   "author": "Roger Fenton",
+   "year": "1852",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "home-front-1812#16",
+    "war-and-peace-1812#3"
+   ],
+   "why": "Kremlin forty years after the fire.",
+   "score": 3
+  },
+  {
+   "inst": "National Gallery of Art, Washington",
+   "src": "nga:210522",
+   "page": null,
+   "title": "View of Moscow",
+   "title_ru": "Вид Москвы",
+   "author": "Ferdinand Bureau",
+   "year": "1850s",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "home-front-1812#16"
+   ],
+   "why": "Moscow rebuilt after 1812, 1850s photograph.",
+   "score": 3
+  },
+  {
+   "inst": "National Gallery of Art, Washington",
+   "src": "nga:90186",
+   "page": null,
+   "title": "Passage du Mont St. Bernard (Napoleon's Army Crossing the St. Bernard Pass)",
+   "title_ru": "Переход армии Наполеона через Сен-Бернар",
+   "author": "Théodore Gericault",
+   "year": "1822",
+   "medium": null,
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "for": [
+    "ch:p0-roots"
+   ],
+   "why": "The Alps campaign of 1800.",
+   "score": 3
+  }
+ ]
+}

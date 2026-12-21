@@ -61,6 +61,8 @@ def pic_inst(p, where):
         if isinstance(p.get(k), (int, float)): o[k] = int(p[k])
     c = bi(p.get('cap'))
     if c: o['cap'] = c
+    if (PIC_OUT / 't' / f.name).exists(): o['th'] = f'img/v35/t/{f.name}'   # v70: the strip's thumbnail (tools/wire_pics_1812.py)
+    if isinstance(p.get('date'), str) and clean(p['date']): o['date'] = clean(p['date'])[:80]
     return o
 def pic(p, where):
     if isinstance(p, dict) and p.get('key') and not p.get('file'): return pic_inst(p, where)
