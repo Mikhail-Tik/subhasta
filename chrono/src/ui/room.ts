@@ -479,6 +479,7 @@ export class Room {
     /* the people behind the text */
     const people = this.peopleOf(n);
     if (people.length) { const s = this.section('Люди'); for (const p of people) s.append(this.personLine(p)); }
+    this.passages({ kind: 'node', id: n.id });
     const acts = el('div', 'cg-r-acts');
     const place = n.place ?? this.ix.regionPlace(n.regionId, this.ix.chapters.findIndex((c) => c.id === n.chapterId));
     if (place) acts.append(this.action(`Показать на глобусе: ${place.name}`, () => this.act.glance(place.coord.lat, place.coord.lng)));
@@ -1168,6 +1169,11 @@ export class Room {
   /** A chapter or an event of the epoch, as one row: its date and its name, opening its page or the film at it. */
   private epochRow(r: EpochRef): HTMLElement {
     if (r.kind === 'event') { const e = this.ix.chronicle.find((x) => x.id === r.id); if (e) return this.eventLine(e); }
+    if (r.kind === 'node') {
+      const n = this.ix.nodes.get(r.id), row = el('p', 'cg-r-row');
+      if (n) row.append(el('span', 'cg-r-date', this.whenOf(n)), this.link(n.headline, { kind: 'doc', id: n.id }));
+      return row;
+    }
     const c = this.ix.chapters.find((x) => x.id === r.id), row = el('p', 'cg-r-row');
     if (!c) return row;
     row.append(el('span', 'cg-r-date', formatDual(c.date.start, c.date.end, '', this.ix.dual)), this.action(`Глава «${c.title}»`, () => this.seekTo(c.narrativeBeats[0]?.date?.start ?? c.date.start), 'cg-a'));
@@ -1196,7 +1202,8 @@ export class Room {
   }
   private eventLine(e: ChronicleEvent): HTMLElement {
     const row = el('p', 'cg-r-row');
-    row.append(el('span', 'cg-r-date', formatDual(e.date.start, e.date.end, '', this.ix.dual)), this.link(e.title, { kind: 'event', id: e.id }));
+    const d = e.date, when = d.precision === 'year' ? d.start.slice(0, 4) : d.precision === 'month' || d.precision === 'season' ? formatMonths(d.start, d.end, '', this.ix.dual) : formatDual(d.start, d.end, '', this.ix.dual);
+    row.append(el('span', 'cg-r-date', when), this.link(e.title, { kind: 'event', id: e.id }));
     return row;
   }
   private references(): Map<string, number> {

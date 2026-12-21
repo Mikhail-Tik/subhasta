@@ -2610,6 +2610,56 @@
      "id": "neman"
     }
    ]
+  },
+  {
+   "id": "word",
+   "title": "Русское слово эпохи",
+   "items": [
+    {
+     "kind": "node",
+     "id": "karamzin-paris-1790"
+    },
+    {
+     "kind": "node",
+     "id": "radishchev-lyubani-1790"
+    },
+    {
+     "kind": "node",
+     "id": "derzhavin-snigir-1800"
+    },
+    {
+     "kind": "event",
+     "id": "frame-karamzin-1811"
+    },
+    {
+     "kind": "event",
+     "id": "frame-lyceum-1811"
+    },
+    {
+     "kind": "node",
+     "id": "zhukovsky-pevets"
+    },
+    {
+     "kind": "node",
+     "id": "krylov-volk-na-psarne"
+    },
+    {
+     "kind": "node",
+     "id": "krylov-vorona-i-kuritsa"
+    },
+    {
+     "kind": "node",
+     "id": "batyushkov-neman-1813"
+    },
+    {
+     "kind": "node",
+     "id": "pushkin-v-parizhe-ross"
+    },
+    {
+     "kind": "event",
+     "id": "frame-pushkin-derzhavin-1815"
+    }
+   ]
   }
  ],
  "causes": [

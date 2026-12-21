@@ -165,6 +165,10 @@ for path, c in middle: save(path, c)
 # the epoch: its threads and passages, each end a chapter or an event of the chronicle (the frame's or the campaign's own)
 known = {('chapter', c['id']) for _, c in every} | {('event', e['id']) for e in chronicle}
 known |= {('event', e['id']) for e in json.load(open(os.path.join(ERA, 'chronicle.generated.json'), encoding='utf-8'))}
+# a line may run through a document of «В это же время» too: the grid written by tools/gen_synchrony_1812.py, and the epoch's own voices
+SYNC = os.path.join(ERA, 'synchrony.generated.json')
+known |= {('node', n['id']) for n in (json.load(open(SYNC, encoding='utf-8')) if os.path.exists(SYNC) else [])}
+known |= {('node', n['id']) for n in epoch.get('nodes', []) if n.get('check', {}).get('status') == 'confirmed'}
 def ref(r, where):
     if (r['kind'], r['id']) not in known: sys.exit('%s: no %s «%s»' % (where, r['kind'], r['id']))
     return {'kind': r['kind'], 'id': r['id']}

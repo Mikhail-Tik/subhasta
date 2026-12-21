@@ -158,7 +158,8 @@ describe('the epoch beside the cartridge', () => {
     expect(linksOf(loadEra(era1812), { kind: 'event', id: 'frame-tilsit-3' }, { only: ['led-to'] })).toEqual([]);
     /* every thread names things the cartridge has, in the order of their dates */
     for (const t of ix.epoch!.threads) {
-      const days = t.items.map((r) => (r.kind === 'event' ? isoToJdn(ix.chronicle.find((x) => x.id === r.id)!.date.start) : isoToJdn(ix.chapters.find((c) => c.id === r.id)!.date.start)));
+      const days = t.items.map((r) => isoToJdn(r.kind === 'event' ? ix.chronicle.find((x) => x.id === r.id)!.date.start
+        : r.kind === 'node' ? ix.nodes.get(r.id)!.date.start : ix.chapters.find((c) => c.id === r.id)!.date.start));
       days.forEach((d, i) => { if (i) expect(d, `${t.id} #${i}`).toBeGreaterThanOrEqual(days[i - 1]!); });
     }
   });

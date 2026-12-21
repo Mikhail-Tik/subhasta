@@ -7,12 +7,14 @@
    provenance: a passage without a provenance the library knows is not drawn (core/links.ts). Nothing here knows of 1812. */
 import type { Provenance } from '../types/chronoglobe';
 
-export interface EpochRef { kind: 'chapter' | 'event'; id: string }
+/** A chapter, an event of the chronicle, or a document of «В это же время» (a node of the synchrony): a line of the epoch may
+    run through the words of its time — Karamzin in Paris, Derzhavin on Suvorov — as well as through its events. */
+export interface EpochRef { kind: 'chapter' | 'event' | 'node'; id: string }
 export interface EpochThread { id: string; title: string; items: EpochRef[] }
 export interface EpochPassage { id: string; from: EpochRef; to: EpochRef; text: string; provenance: Provenance[] }
 export interface Epoch { threads: EpochThread[]; causes: EpochPassage[] }
 
-const isRef = (x: unknown): x is EpochRef => !!x && typeof x === 'object' && ((x as EpochRef).kind === 'chapter' || (x as EpochRef).kind === 'event') && typeof (x as EpochRef).id === 'string';
+const isRef = (x: unknown): x is EpochRef => !!x && typeof x === 'object' && ((x as EpochRef).kind === 'chapter' || (x as EpochRef).kind === 'event' || (x as EpochRef).kind === 'node') && typeof (x as EpochRef).id === 'string';
 const isProv = (x: unknown): x is Provenance => !!x && typeof x === 'object' && typeof (x as Provenance).sourceId === 'string' && typeof (x as Provenance).citationDetail === 'string';
 
 /** The epoch as the page was handed it; anything not of its shape is left out, never guessed. */
