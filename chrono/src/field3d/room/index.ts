@@ -39,7 +39,7 @@ export const yearLabel = (year: number): string => (year < 0 ? `${-year} до н
 
 const D2R = Math.PI / 180;
 /** a thing larger than this (its half-diagonal, metres) is looked at where it stands, not taken into the hand: a hearth, a pithos */
-export const HAND_MAX = 0.9;
+export const HAND_MAX = 1.0;
 
 
 /** The sun in the scene's own axes (x east, y up, z south) at a local solar hour; its height in degrees. */
@@ -156,7 +156,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
   };
   /* each thing's own glow: the fire's for the things by the hearth, its own for a lamp, a candle, an altar lit, gilt wedges shown */
   const glowOf = new Map<string, { value: number }>();
-  const things = new Map<string, { mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>; state: number; centre: THREE.Vector3; size: number }>();
+  const things = new Map<string, { mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>; state: number; centre: THREE.Vector3; size: number; flat: boolean }>();
   for (const item of data.items) {
     const geometry = (SHAPES[item.shape] ?? SHAPES.desk!)(0);
     const lit = { value: 0 };
@@ -168,8 +168,9 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     mesh.name = item.id;
     mesh.userData.item = item.id;
     scene.add(mesh);
-    const box = new THREE.Box3().setFromObject(mesh), centre = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3()).length() / 2;
-    things.set(item.id, { mesh, state: 0, centre, size });
+    const box = new THREE.Box3().setFromObject(mesh), centre = box.getCenter(new THREE.Vector3()), dims = box.getSize(new THREE.Vector3()), size = dims.length() / 2;
+    /* a sheet, a map, a letter lying flat: taken into the hand it is turned to face the eye, and held larger, to be read */
+    things.set(item.id, { mesh, state: 0, centre, size, flat: dims.y < 0.12 * Math.max(dims.x, dims.z) });
   }
 
   /* winter: snow, a function of time (no simulation state); one draw */
@@ -210,6 +211,8 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
   /* the thing in hand: its turn (a quaternion with an angular velocity that settles), its distance before the eye, how far it has
      come up from its place (0..1 on a spring) */
   let inHand = false, handK = 0, handDist = 0.62;
+  /** the thing the hand's spring moves: it stays set while the thing goes back to its place, after `holding` may have moved on */
+  let handId = '';
   /* the soft focus behind the thing in hand: a texture of the room and a screen quad that blurs it (made on first use) */
   let focus: { target: THREE.WebGLRenderTarget; scene: THREE.Scene; camera: THREE.OrthographicCamera; material: THREE.ShaderMaterial } | null = null;
   const makeFocus = () => {
@@ -344,6 +347,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     const item = data.items.find((i) => i.id === id), t = things.get(id);
     if (!item || !t) return;
     if (inHand) putBack();
+    if (handId && handId !== id) settle();
     if (item.space !== state.space) commit({ ...state, space: item.space }, false);
     holding = id;
     eye.inspect(t.centre, t.size);
@@ -353,19 +357,30 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
   function toHand() {
     const t = things.get(holding);
     if (!t || inHand || t.size > HAND_MAX) return;
+    if (handId && handId !== holding) settle();
     inHand = true;
+    handId = holding;
     handHome.copy(t.mesh.position); handHomeQ.copy(t.mesh.quaternion);
-    handQ.copy(camera.quaternion).invert().multiply(t.mesh.quaternion);
     handSpin.set(0, 0.6);
     handDist = 0.62;
     handFace = 0;
     const face = readingFace(t.mesh.geometry);
-    if (face) {
+    const lean = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.22, 0.18, 0));
+    if (t.flat || (face && face.thin.y !== 0)) {
+      /* a thing lying flat (a sheet, a map, a musket on its side) comes up the right way round: the face that was up towards the
+         eye, its head (every shape's head is its −z) at the top, whichever way its long side runs, with the page's lean */
+      handQ.setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2).premultiply(lean);
+      handSpin.set(0, 0);
+      if (face) handFace = face.length;
+    } else if (face) {
       /* rows of the turn = the thing's own axes: its thin side towards the eye, its long side up, a slight lean for depth */
       handQ.setFromRotationMatrix(new THREE.Matrix4().makeBasis(face.across, face.long, face.thin).transpose())
         .premultiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.22, 0.18, 0)));
       handSpin.set(0, 0);
       handFace = face.length;
+    } else {
+      /* anything else turns its front (its −z) to the eye, tipped so its top shows */
+      handQ.setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI).premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), 0.3));
     }
     const sheetBox = host.querySelector<HTMLElement>('.rm-sheet:not([hidden])')?.getBoundingClientRect();
     handShiftPx = sheetBox && host.clientWidth >= 960 ? (host.getBoundingClientRect().right - sheetBox.left) / 2 : 0;
@@ -378,6 +393,17 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     dirty = true;
   }
   /** back to its place: the thing returns on the same spring and the eye is free again */
+  /** the thing that was in the hand straight back in its place, at once (another thing is taken up before it got there) */
+  function settle() {
+    const t = things.get(handId);
+    if (t) {
+      t.mesh.position.copy(handHome); t.mesh.quaternion.copy(handHomeQ); t.mesh.scale.setScalar(1);
+      t.mesh.castShadow = true; renderer.shadowMap.needsUpdate = true;
+    }
+    handLight.intensity = handRim.intensity = 0; veil.visible = false;
+    handK = 0; handVk.v = 0; handId = ''; inHand = false;
+    dirty = true;
+  }
   function putBack() {
     if (!inHand) return;
     inHand = false;
@@ -579,14 +605,14 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     if (people) people.update(seconds, state.space, new Set(spaceOf(state.space).kind === 'interior' ? [] : data.spaces.filter((s) => s.kind !== 'interior').map((s) => s.id)));
     /* the thing in hand: up from its place to before the eye on a spring, turned by the drag, lit by its own studio */
     handK = spring(handK, handVk, inHand ? 1 : 0, 7, dt);
-    if (holding && (inHand || handK > 0.002)) {
-      const t = things.get(holding)!;
+    if (handId && (inHand || handK > 0.002)) {
+      const t = things.get(handId)!;
       const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(handSpin.x * dt, handSpin.y * dt, 0));
       handQ.premultiply(q);
       handSpin.multiplyScalar(Math.exp(-dt * 3.2));
       /* the height the eye sees at the hand's distance: a flat thing's long side takes half of it */
       const seen = 2 * handDist * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
-      const fit = THREE.MathUtils.clamp(handFace ? (0.5 * seen) / handFace : 0.16 / Math.max(0.03, t.size), 0.08, 3);
+      const fit = THREE.MathUtils.clamp(handFace ? (0.5 * seen) / handFace : (t.flat ? 0.24 : 0.16) / Math.max(0.03, t.size), 0.08, 3);
       const shift = -handShiftPx * (seen / Math.max(1, host.clientHeight));
       const before = new THREE.Vector3(shift, -0.03, -handDist).applyQuaternion(camera.quaternion).add(camera.position);
       /* the mesh's origin is its foot: hold it by its centre */
@@ -608,7 +634,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
       if (!inHand && handK < 0.003) {
         t.mesh.position.copy(handHome); t.mesh.quaternion.copy(handHomeQ); t.mesh.scale.setScalar(1);
         t.mesh.castShadow = true; renderer.shadowMap.needsUpdate = true;
-        handLight.intensity = handRim.intensity = 0; veil.visible = false; handK = 0;
+        handLight.intensity = handRim.intensity = 0; veil.visible = false; handK = 0; handId = '';
       }
       dirty = true;
     }
@@ -728,6 +754,9 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     /** the address changed under the scene (a link, the back button): its state is read again */
     route: () => { const next = readState(data, location.hash); if (writeState(data, next) !== writeState(data, state)) commit(next); },
     address: () => writeState(data, state),
+    /** take a thing up by its id, as a click on it does; then (`hand`) bring it before the eye, as the «В руки» button does */
+    take: (id: string) => take(id),
+    hand: () => { if (holding) toHand(); },
     get eyeHeight() { return EYE; },
   };
 }

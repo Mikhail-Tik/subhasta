@@ -1304,7 +1304,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   requestAnimationFrame(tick);
 
   /* for the measuring tools and for a curious console */
-  window.__chrono = { ix, clock, stage, get room() { return room; }, readyRoom, dock, openSpot, closeSpot, seek: (t: number): void => { clock.scrubTo(t); for (let i = 0; i < 200; i++) clock.update(0.05); dirty = true; }, field: enterField, leaveField,
+  window.__chrono = { ix, clock, stage, get room() { return room; }, get standalone() { return paris; }, readyRoom, dock, openSpot, closeSpot, seek: (t: number): void => { clock.scrubTo(t); for (let i = 0; i < 200; i++) clock.update(0.05); dirty = true; }, field: enterField, leaveField,
     get links() { return links; }, get pauses() { return pauses; }, get tactics() { return tactics; }, get firstFrame() { return firstFrame; }, readyLinks, readyPauses, need: ix.need,
     arcs, finds: () => finds, ask, sameTime: openSameTime, ground: () => ground, openGround, closeGround, minutes: (m: number) => fieldBar.setMinutes(m), openScene, get scene() { return sceneNow; }, sceneAt: (u: number) => { if (shot) { shot.target = u; shotAt(u); } }, get shot() { return shot ? { u: shot.u, target: shot.target } : null; } };
 }
