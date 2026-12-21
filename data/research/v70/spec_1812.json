@@ -1,0 +1,2106 @@
+[
+ {
+  "key": "aic-140067-portrait-of-paul-i-emperor-of-russia",
+  "src": "aic:140067",
+  "for": [
+   "frame-paul-1801"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Portrait of Paul I, Emperor of Russia",
+   "ru": "Портрет Павла I, императора России"
+  },
+  "date": "c. 1796",
+  "medium": null,
+  "id": null,
+  "why": "Russian portrait of Paul I from his reign.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "aic-15113-stage-of-europe-december-1812-handkerchi",
+  "src": "aic:15113",
+  "for": [
+   "home-front-1812#13",
+   "home-front-1812#14",
+   "ch:07-berezina"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Stage of Europe December 1812 (Handkerchief)",
+   "ru": "«Сцена Европы, декабрь 1812 г.» (платок)"
+  },
+  "date": "c. 1813",
+  "medium": null,
+  "id": null,
+  "why": "A printed British handkerchief of the news of December 1812: the war as daily object.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "brown-226195-grosse-wiener-friedens-congres-zur-welde",
+  "src": "brown:bdr:226195",
+  "for": [
+   "ch:e4-vienna"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "grosse Wiener Friedens-Congres zur Welderherstellung von Freiheit und Recht in Europa",
+   "ru": "Великий Венский мирный конгресс для восстановления свободы и права в Европе"
+  },
+  "date": "1815",
+  "medium": "engraving, hand-coloured",
+  "id": "bdr:226195",
+  "why": "Contemporary Viennese hand-coloured print of the Congress delegates around the conference table.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-226402-zusammenkunft-des-kaisers-von-frankreich",
+  "src": "brown:bdr:226402",
+  "for": [
+   "ch:p2-tilsit"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Zusammenkunft des Kaisers von Frankreich Napoleon mit dem Kaiser von Russland Alexander den 25ten Juny auf dem Flusse Niemen",
+   "ru": "Свидание императора Франции Наполеона с императором России Александром 25 июня на реке Неман"
+  },
+  "date": "1807",
+  "medium": "engraving, hand-coloured",
+  "id": "bdr:226402",
+  "why": "Contemporary hand-coloured print of the Tilsit raft meeting, 25 June 1807, with the two pavilions.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-228007-einnahme-von-smolensk-den-18-august-1812",
+  "src": "brown:bdr:228007",
+  "for": [
+   "ch:02-smolensk",
+   "war-and-peace-1812#4",
+   "home-front-1812#2"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Einnahme von Smolensk den 18. August 1812",
+   "ru": "Взятие Смоленска 18 августа 1812 г."
+  },
+  "date": "c. 1812",
+  "medium": "etching, hand-coloured",
+  "id": "bdr:228007",
+  "why": "Period hand-coloured etching: troops and guns fighting through a Smolensk street with the town burning behind — exactly 'Smolensk, the first burned city'.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-228172-auf-dem-schlachtfelde-an-der-moskowa-vor",
+  "src": "brown:bdr:228172",
+  "for": [
+   "ch:03-borodino",
+   "war-and-peace-1812#8",
+   "war-and-peace-1812#9"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Auf dem Schlachtfelde an der Moskowa, vor Semenowski den 7. September 1812",
+   "ru": "На поле сражения на Москве-реке, перед Семёновским, 7 сентября 1812 г."
+  },
+  "date": "1831-1843",
+  "medium": "lithograph, coloured (plate 54 of 'Blätter aus meinem Portefeuille')",
+  "id": "bdr:228172",
+  "why": "COLOUR plate LIV of Faber du Faur's Blätter — the plate the repo has only in monochrome 1895 reproduction: cavalry and infantry lines at the Semenovskoe flèches. Eyewitness.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-232062-russian-peasants-teach-boney-how-to-danc",
+  "src": "brown:bdr:232062",
+  "for": [
+   "home-front-1812#1",
+   "home-front-1812#8",
+   "home-front-1812#10",
+   "home-front-1812#16"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Russian peasants teach Boney how to dance",
+   "ru": "Русские крестьяне учат Бони плясать"
+  },
+  "date": "1812-1813",
+  "medium": "etching (Russian caricature)",
+  "id": "bdr:232062",
+  "why": "Russian-made caricature by Terebenev: two peasants make Napoleon dance — the patriotic 'lubok' humour of 1812.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-232178-general-frost-shaveing-little-boney",
+  "src": "brown:bdr:232178",
+  "for": [
+   "home-front-1812#11",
+   "home-front-1812#13",
+   "war-and-peace-1812#16"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "General frost shaveing little Boney",
+   "ru": "Генерал Мороз бреет маленького Бони"
+  },
+  "date": "1812",
+  "medium": "etching (caricature)",
+  "id": "bdr:232178",
+  "why": "British caricature (Dec 1812): giant General Frost shaves Napoleon while Moscow burns — 'General Frost' myth.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-232202-boney-returning-from-russia-covered-with",
+  "src": "brown:bdr:232202",
+  "for": [
+   "home-front-1812#13",
+   "war-and-peace-1812#21",
+   "home-front-1812#14"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Boney returning from Russia covered with glory--leaving his army in comfortable winter quarters",
+   "ru": "Бони возвращается из России, покрытый славой, оставив армию на удобных зимних квартирах"
+  },
+  "date": "1812-1813",
+  "medium": "etching (caricature)",
+  "id": "bdr:232202",
+  "why": "Napoleon flees by sleigh while his soldiers starve and Russian cavalry attack — the flight to Paris after the 29th Bulletin.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-232387-imperial-embrace-on-the-raft-or-boneys-n",
+  "src": "brown:bdr:232387",
+  "for": [
+   "ch:p2-tilsit"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Imperial embrace on the raft or Boneys new drop",
+   "ru": "Императорские объятия на плоту, или новая ловушка Бони"
+  },
+  "date": "1807",
+  "medium": "etching (caricature)",
+  "id": "bdr:232387",
+  "why": "British 1807 caricature of the Tilsit raft meeting: Napoleon and Alexander embrace while the Prussian king flounders in the Neman.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-232405-russian-boor-returning-from-his-field-sp",
+  "src": "brown:bdr:232405",
+  "for": [
+   "home-front-1812#8",
+   "home-front-1812#10",
+   "war-and-peace-1812#20"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "RUSSIAN BOOR returning from his FIELD sports",
+   "ru": "Русский мужик возвращается с полевой охоты"
+  },
+  "date": "1813",
+  "medium": "etching (copy of a Russian print)",
+  "id": "bdr:232405",
+  "why": "British copy of a Russian caricature: a peasant carries French soldiers skewered on his pitchfork/musket — peasant war, Kurin, Kozhina.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-238183-entrance-of-the-allied-sovereigns-into-p",
+  "src": "brown:bdr:238183",
+  "for": [
+   "ch:e3-paris"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Entrance of the allied sovereigns into Paris",
+   "ru": "Вступление союзных монархов в Париж"
+  },
+  "date": "c. 1814",
+  "medium": "aquatint, colour (proof)",
+  "id": "bdr:238183",
+  "why": "Colour aquatint proof: allied monarchs and troops at a Paris gate, citizens cheering — the 31 March 1814 entry.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-238188-marktplatz-von-leipzig-am-19ten-october",
+  "src": "brown:bdr:238188",
+  "for": [
+   "ch:e2-leipzig"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Marktplatz von Leipzig am 19ten October 1813",
+   "ru": "Рыночная площадь Лейпцига 19 октября 1813"
+  },
+  "date": "1813",
+  "medium": "ink and watercolour drawing (design for aquatint)",
+  "id": "bdr:238188",
+  "why": "Original watercolour by Alexander Sauerweid (later Russian court battle painter): the allied sovereigns entering Leipzig market square on 19 Oct 1813. Eyewitness-era, colour, Russian link.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-239364-bivuac-of-cossacks-at-champs-elys-es-at",
+  "src": "brown:bdr:239364",
+  "for": [
+   "ch:e3-paris"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Bivuac of Cossacks, at Champs-Elysées at Paris, March 31st 1814",
+   "ru": "Бивак казаков на Елисейских полях в Париже, 31 марта 1814"
+  },
+  "date": "c. 1814-1815",
+  "medium": "aquatint (2nd of pair)",
+  "id": "bdr:239364",
+  "why": "After Sauerweid: Cossack campfire and tents on the Champs-Élysées with Parisian women promenading — iconic image of Russians in Paris.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-239898-treffen-von-ostrowna-vor-wittepsk-den-25",
+  "src": "brown:bdr:239898",
+  "for": [
+   "war-and-peace-1812#2"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Treffen von Ostrowna, vor Wittepsk, den 25t July 1812 ...",
+   "ru": "Бой при Островне под Витебском 25 июля 1812 г. …"
+  },
+  "date": "1812",
+  "medium": "engraving, hand-coloured",
+  "id": "bdr:239898",
+  "why": "Contemporary hand-coloured news print of Ostrovno (25 July N.S.) — the action where Nikolai Rostov makes his first charge.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-239913-er-ffnung-des-franz-sisch-russischen-kri",
+  "src": "brown:bdr:239913",
+  "for": [
+   "ch:01-neman",
+   "war-and-peace-1812#0"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Eröffnung des Französisch-Russischen Kriegs In der Nacht vom 23 auf den 24 Juny 1812 ...",
+   "ru": "Начало франко-русской войны в ночь с 23 на 24 июня 1812 г. …"
+  },
+  "date": "1812",
+  "medium": "engraving, hand-coloured (Campe series)",
+  "id": "bdr:239913",
+  "why": "Contemporary 1812 hand-coloured news print of the night crossing of the Neman, 23/24 June N.S. — exact event and date.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-239940-heilige-augenblick-nach-der-schlacht-von",
+  "src": "brown:bdr:239940",
+  "for": [
+   "ch:e2-leipzig",
+   "home-front-1812#15",
+   "ch:e4-vienna"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "heilige Augenblick nach der Schlacht von Leipzig, den 18n October 1813",
+   "ru": "Священная минута после Лейпцигской битвы 18 октября 1813"
+  },
+  "date": "1813",
+  "medium": "engraving, hand-coloured (48 of 102)",
+  "id": "bdr:239940",
+  "why": "Contemporary hand-coloured print of Alexander I, Francis I and Friedrich Wilhelm III kneeling in thanksgiving — seed of the Holy Alliance.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-240925-colonel-denis-davidoff-surnamed-the-blac",
+  "src": "brown:bdr:240925",
+  "for": [
+   "home-front-1812#4",
+   "ch:05-tarutino",
+   "war-and-peace-1812#20",
+   "home-front-1812#12"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Colonel Denis Davidoff, surnamed the Black Captain…",
+   "ru": "Полковник Денис Давыдов, прозванный «Чёрным капитаном»"
+  },
+  "date": "1814 (published 20 Jan 1814)",
+  "medium": "aquatint, colour (proof)",
+  "id": "bdr:240925",
+  "why": "Colour aquatint after Orlovsky, published in London in 1814: Davydov on horseback with his hussars and partisan camp — the canonical image of the partisan leader.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-246557-retreat-of-the-french-grand-army-from-mo",
+  "src": "brown:bdr:246557",
+  "for": [
+   "home-front-1812#11",
+   "home-front-1812#12",
+   "war-and-peace-1812#20",
+   "ch:06-maloyaroslavets"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Retreat of the French Grand Army from Moscow, intercepted by the Russian Cossacks, 1812",
+   "ru": "Отступление французской Великой армии из Москвы, перехваченной русскими казаками, 1812"
+  },
+  "date": "1813",
+  "medium": "aquatint, colour",
+  "id": "bdr:246557",
+  "why": "Colour aquatint published 1813: Cossacks attack the ruined French columns in winter — retreat, frost, partisans.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-246561-barbarous-inhuman-conduct-of-bonaparte-i",
+  "src": "brown:bdr:246561",
+  "for": [
+   "ch:07-berezina",
+   "home-front-1812#13"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "barbarous & inhuman conduct of Bonaparte, in sacrificing his sick & wounded by burning the Bridge over the Beresina at Stoudenza",
+   "ru": "Варварский и бесчеловечный поступок Бонапарта, пожертвовавшего больными и ранеными, сжёгши мост через Березину у Студёнки"
+  },
+  "date": "1813",
+  "medium": "aquatint, coloured (2nd of 4)",
+  "id": "bdr:246561",
+  "why": "Coloured British aquatint published 1813: Napoleon orders the Studianka bridge burned as men fall into the river — Berezina as seen by allied propaganda.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-246563-halt-of-cossacks-peasantry-at-the-door-o",
+  "src": "brown:bdr:246563",
+  "for": [
+   "home-front-1812#0",
+   "home-front-1812#11",
+   "war-and-peace-1812#20"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "halt of Cossacks & peasantry at the door of a Kabac, or inn, on their road to join the army in pursuit of the French",
+   "ru": "Привал казаков и крестьян у дверей кабака по дороге в армию, преследующую французов"
+  },
+  "date": "1814 (published 24 Feb 1814)",
+  "medium": "aquatint, colour",
+  "id": "bdr:246563",
+  "why": "Colour aquatint: winter scene of Cossacks and peasant volunteers at a Russian kabak on their way to the front — 'a people in arms'.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "cma-1931-48-return-from-russia",
+  "src": "cma:1931.48",
+  "for": [
+   "ch:07-berezina",
+   "home-front-1812#11",
+   "home-front-1812#14",
+   "home-front-1812#13"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Return from Russia",
+   "ru": "Возвращение из России"
+  },
+  "date": "c. 1818",
+  "medium": "Lithograph printed in black and ochre with watercolor added by hand",
+  "id": "1931.48",
+  "why": "Colour-touched impression (black + ochre stones, white watercolour snow) of Géricault's Retreat from Russia; 5018×6088 TIFF — best-resolution version found.",
+  "rights_read": "CC0 (API share_license_status: \"CC0\")"
+ },
+ {
+  "key": "cma-1943-645-portrait-of-a-man-possibly-alexander-i-e",
+  "src": "cma:1943.645",
+  "for": [
+   "ch:e4-vienna",
+   "ch:e3-paris"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Portrait of a Man, possibly Alexander I, Emperor of Russia",
+   "ru": "Портрет мужчины, возможно, императора Александра I"
+  },
+  "date": "1814",
+  "medium": "Watercolor on paper in a gilt metal mount and burr wood frame",
+  "id": "1943.645",
+  "why": "Isabey miniature inscribed 'Isabey à Vienne', believed painted at the Congress of Vienna: colour, from life, private likeness of Alexander I.",
+  "rights_read": "CC0 (API share_license_status: \"CC0\")"
+ },
+ {
+  "key": "europeana-542-item-bjwl4foglpv2zqu2a5aeswb25kez7tre-auf-dem-r-ckzug-1812-selbstbildnis-chr",
+  "src": "europeana:/542/item_BJWL4FOGLPV2ZQU2A5AESWB25KEZ7TRE",
+  "for": [
+   "home-front-1812#11"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "'Auf dem Rückzug' 1812 — Selbstbildnis Christian von Martens; Aquarell",
+   "ru": "«На отступлении» 1812 — автопортрет Кристиана фон Мартенса; акварель"
+  },
+  "date": "1812",
+  "medium": "watercolour, album leaf (c. 8.6 x 14.1 cm)",
+  "id": "Hauptstaatsarchiv Stuttgart, J 56 Bü 4/5 (von Martens album, Bd. 1 'Vom Ausmarsch bis Moskau' / Bd. 2 'Moskau und der Rückzug')",
+  "why": "Self-portrait of the officer-artist himself on the retreat, wrapped against the frost — a human face for 'the soldiers' winter'.",
+  "rights_read": "CC BY 3.0 (edmRights http://creativecommons.org/licenses/by/3.0/ — Landesarchiv Baden-Württemberg, via DDB/Europeana)"
+ },
+ {
+  "key": "europeana-542-item-k2j4h6qodctnvl2sntl3samysrr3pqba-schanze-bei-borodino-aquarell",
+  "src": "europeana:/542/item_K2J4H6QODCTNVL2SNTL3SAMYSRR3PQBA",
+  "for": [
+   "ch:03-borodino",
+   "war-and-peace-1812#8"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "'Schanze bei Borodino' Aquarell",
+   "ru": "«Редут у Бородина», акварель"
+  },
+  "date": "1812",
+  "medium": "watercolour, album leaf",
+  "id": "Hauptstaatsarchiv Stuttgart, J 56 Bü 4",
+  "why": "Von Martens album: a redoubt at Borodino — Pierre's battery.",
+  "rights_read": "CC BY 3.0 (edmRights http://creativecommons.org/licenses/by/3.0/ — Landesarchiv Baden-Württemberg, via DDB/Europeana)"
+ },
+ {
+  "key": "loc-2002715332-boney-hatching-a-bulletin-or-snug-winter",
+  "src": "loc:2002715332",
+  "for": [
+   "home-front-1812#13",
+   "home-front-1812#11",
+   "ch:07-berezina"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Boney hatching a bulletin or snug winter quarters!!!",
+   "ru": "Бони высиживает бюллетень, или Уютные зимние квартиры!!!"
+  },
+  "date": "1812 Dec.",
+  "medium": "1 print: etching (colour slide copy LC-USZC2-628; b&w LC-USZ62-86544)",
+  "id": "PC 1 - 11920 [P&P]; LC-USZC2-628",
+  "why": "Cruikshank, Dec 1812: Napoleon's head sticking out of the snow 'in winter quarters' — direct satire of the 29th Bulletin; period, colour copy",
+  "rights_read": "No known restrictions on publication."
+ },
+ {
+  "key": "loc-2003672987-bataille-de-la-moscowa",
+  "src": "loc:2003672987",
+  "for": [
+   "ch:03-borodino",
+   "war-and-peace-1812#8",
+   "war-and-peace-1812#10"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Bataille de la moscowa",
+   "ru": "Сражение на Москве-реке (Бородино)"
+  },
+  "date": "[182-?]",
+  "medium": "1 print: lithograph; 29.1 x 41 cm",
+  "id": "PGA - Motte--Bataille de la moscowa (B size); LC-DIG-pga-07723",
+  "why": "French lithograph of Borodino from the 1820s, within ~10 years of the battle; master TIFF 192 MB (~8000 px wide)",
+  "rights_read": "No known restrictions on publication."
+ },
+ {
+  "key": "loc-2003680677-pursuit-of-the-french-through-leipsic-on",
+  "src": "loc:2003680677",
+  "for": [
+   "ch:e2-leipzig"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Pursuit of the French through Leipsic on the 19th October 1813",
+   "ru": "Преследование французов через Лейпциг 19 октября 1813 года"
+  },
+  "date": "[no date recorded; c. 1814–1816]",
+  "medium": "1 print (likely aquatint, coloured — not verified)",
+  "id": "LC-DIG-pga-05389",
+  "why": "Period British print of the last day of the Battle of the Nations — the allies storm Leipzig, 19 Oct 1813",
+  "rights_read": "No known restrictions on publication."
+ },
+ {
+  "key": "loc-2018588067-tableau-des-op-rations-de-la-grande-arm",
+  "src": "loc:2018588067",
+  "for": [
+   "ch:01-neman",
+   "ch:02-smolensk",
+   "war-and-peace-1812#0",
+   "war-and-peace-1812#2"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Tableau des opérations de la Grande Armée depuis l'ouverture de la campagne jusqu'au 21 aout 1812 : [Eastern Europe]",
+   "ru": "Таблица операций Великой армии от начала кампании до 21 августа 1812 г."
+  },
+  "date": "1812",
+  "medium": "1 map : color, mounted on cloth backing ; 30 x 41 cm",
+  "id": "G6966.S5 1812 .T3",
+  "why": "French campaign map of 1812: Grande Armée movements Danzig–Smolensk to 21 Aug 1812, with distances to Moscow; period, colour; IIIF 25% = 1342x1000 so full ≈5368x4000",
+  "rights_read": "Library of Congress, Geography and Map Division — rights field: \"…free to use and reuse unless a Rights Advisory statement is present that indicates otherwise.\" (no rights_advisory present)"
+ },
+ {
+  "key": "loc-2021666651-admiral-nelson-s-victory-over-the-combin",
+  "src": "loc:2021666651",
+  "for": [
+   "frame-trafalgar-1805"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Admiral Nelson's Victory Over the Combin'd Fleet of France & Spain Off Trafalgar, October 21, 1805",
+   "ru": "Победа адмирала Нельсона над соединённым флотом Франции и Испании у Трафальгара, 21 октября 1805 г."
+  },
+  "date": "1805",
+  "medium": null,
+  "id": null,
+  "why": "Print published in the year of the battle.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "loc-2021669858-retreat-of-napoleon-from-leipzig-1813",
+  "src": "loc:2021669858",
+  "for": [
+   "ch:e2-leipzig"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Retreat of Napoleon from Leipzig, 1813.",
+   "ru": "Отступление Наполеона из Лейпцига, 1813"
+  },
+  "date": "1813",
+  "medium": "watercolour/drawing (Anne S.K. Brown Military Collection, Brown University Library, via World Digital Library)",
+  "id": "wdl.2942",
+  "why": "Period image by Atkinson (who had worked in Russia) of the retreat from Leipzig; colour; 3212x2215",
+  "rights_read": "The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collection."
+ },
+ {
+  "key": "loc-2021669866-the-military-procession-le-d-fil",
+  "src": "loc:2021669866",
+  "for": [
+   "ch:e3-paris"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "The Military Procession. (Le Défilé)",
+   "ru": "Военное шествие (Дефиле): казаки в Париже"
+  },
+  "date": "1815 (depicts the 1814 occupation)",
+  "medium": "1 watercolor, 37.1 x 47 cm (Anne S.K. Brown Military Collection, Brown University Library, via World Digital Library)",
+  "id": "wdl.2950",
+  "why": "Eyewitness watercolour: Cossacks marching through Paris in 1814; colour; 6000x8080",
+  "rights_read": "The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collection."
+ },
+ {
+  "key": "met-343511-crowd-in-front-of-the-tuileries-palace-d",
+  "src": "met:343511",
+  "for": [
+   "frame-marie-louise-1810",
+   "ch:p4-eve"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Crowd in Front of the Tuileries Palace During the Wedding of Napoleon to Marie-Louise of Austria",
+   "ru": "Толпа перед дворцом Тюильри во время свадьбы Наполеона и Марии-Луизы Австрийской"
+  },
+  "date": "ca. 1810",
+  "medium": null,
+  "id": null,
+  "why": "Drawing by the court architect who staged the wedding of 1–2 April 1810.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "met-371641-devil-s-bridge-toward-the-gothard-mounta",
+  "src": "met:371641",
+  "for": [
+   "frame-swiss-1799"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Devil's Bridge toward the Gothard Mountain in Switzerland",
+   "ru": "Чёртов мост на дороге к Сен-Готарду"
+  },
+  "date": "1785–1824",
+  "medium": null,
+  "id": null,
+  "why": "The very bridge in the Schöllenen gorge that Suvorov's army stormed on 14 (25) Sept 1799, drawn by a Swiss contemporary.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "met-391797-tiddy-doll-the-great-french-gingerbread",
+  "src": "met:391797",
+  "for": [
+   "ch:p1-austerlitz"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Tiddy-Doll, the Great French-Gingerbread-Baker; Drawing Out a New Batch of Kings, His Man Hopping Talley, Mixing Up the Dough",
+   "ru": "Тидди-Долл, великий французский пряничник, вынимает из печи новую партию королей"
+  },
+  "date": "January 23, 1806",
+  "medium": "Hand-colored etching",
+  "id": "42.121(95)",
+  "why": "Gillray's famous colour satire of Jan 1806, made in direct response to Austerlitz: Napoleon baking new kings to replace those beaten in Dec 1805.",
+  "rights_read": "Public Domain"
+ },
+ {
+  "key": "nga-10160-retreat-at-waterloo",
+  "src": "nga:10160",
+  "for": [
+   "frame-waterloo-1815"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Retreat at Waterloo",
+   "ru": "Отступление при Ватерлоо"
+  },
+  "date": "1835",
+  "medium": null,
+  "id": null,
+  "why": "Raffet's lithograph of the Guard's last square: the evening of 18 June 1815.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "nga-40248-retreat-from-russia-retour-de-russie",
+  "src": "nga:40248",
+  "for": [
+   "ch:07-berezina",
+   "home-front-1812#11",
+   "home-front-1812#14",
+   "home-front-1812#13"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Retreat from Russia (Retour de Russie)",
+   "ru": "Возвращение из России"
+  },
+  "date": "1818",
+  "medium": "Lithograph (Delteil 13, state ii/ii)",
+  "id": "1951.10.450",
+  "why": "Géricault's famous 1818 lithograph: a blinded cuirassier and a wounded grenadier trudging through snow — the definitive early image of the retreat. Full download ≥3555 px wide.",
+  "rights_read": "This object’s media is free and in the public domain."
+ },
+ {
+  "key": "nga-46114-the-emperor-napoleon-in-his-study-at-the",
+  "src": "nga:46114",
+  "for": [
+   "ch:p4-eve",
+   "frame-speransky-fall-1812"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "The Emperor Napoleon in His Study at the Tuileries",
+   "ru": "Император Наполеон в своём кабинете в Тюильри"
+  },
+  "date": "1812",
+  "medium": null,
+  "id": null,
+  "why": "David's full-length portrait of 1812, the year of the invasion.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "nypl-510d47df-8351-a3d9-e040-e00a18064a99-pobeda-pri-tarutine-6-oktiabria-1812-god",
+  "src": "nypl:510d47df-8351-a3d9-e040-e00a18064a99#1225396",
+  "for": [
+   "ch:05-tarutino",
+   "war-and-peace-1812#19"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Pobeda pri Tarutine 6 Oktiabria 1812 goda",
+   "ru": "Победа при Тарутине 6 октября 1812 года"
+  },
+  "date": "1883",
+  "medium": "lithograph (album plate, leaf 61 x 76 cm), from 'Vospominanie ob Otechestvennoi voinie 1812 g.' (presentation copy to Alexander III)",
+  "id": "*QDZ+++ (Scotti. Vospominanie ob Otechestvennoi voinie 1812 g.); image id 1225396",
+  "why": "Exactly the Tarutino battle of 6 (18) Oct; one of very few Tarutino pictures with open rights",
+  "rights_read": "The New York Public Library believes that this item is in the public domain under the laws of the United States, but did not make a determination as to its copyright status under the copyright laws of other countries."
+ },
+ {
+  "key": "nypl-510d47df-8354-a3d9-e040-e00a18064a99-pobeda-pri-malom-iaroslavtse-12-oktiabri",
+  "src": "nypl:510d47df-8354-a3d9-e040-e00a18064a99#1225399",
+  "for": [
+   "ch:06-maloyaroslavets"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Pobeda pri Malom Iaroslavtse 12 Oktiabria 1812 goda",
+   "ru": "Победа при Малом Ярославце 12 октября 1812 года"
+  },
+  "date": "1883",
+  "medium": "lithograph (album plate, leaf 61 x 76 cm), from 'Vospominanie ob Otechestvennoi voinie 1812 g.' (presentation copy to Alexander III)",
+  "id": "*QDZ+++ (Scotti. Vospominanie ob Otechestvennoi voinie 1812 g.); image id 1225399",
+  "why": "Exactly Maloyaroslavets 12 (24) Oct 1812; large scan",
+  "rights_read": "The New York Public Library believes that this item is in the public domain under the laws of the United States, but did not make a determination as to its copyright status under the copyright laws of other countries."
+ },
+ {
+  "key": "nypl-510d47df-835b-a3d9-e040-e00a18064a99-razbitie-napoleona-pri-pereprave-cherez",
+  "src": "nypl:510d47df-835b-a3d9-e040-e00a18064a99#1225406",
+  "for": [
+   "ch:07-berezina"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Razbitie Napoleona pri pereprave cherez Berezinu 16 I 17 Noiabria 1812 goda",
+   "ru": "Разбитие Наполеона при переправе через Березину 16 и 17 ноября 1812 года"
+  },
+  "date": "1883",
+  "medium": "lithograph (album plate, leaf 61 x 76 cm), from 'Vospominanie ob Otechestvennoi voinie 1812 g.' (presentation copy to Alexander III)",
+  "id": "*QDZ+++ (Scotti. Vospominanie ob Otechestvennoi voinie 1812 g.); image id 1225406",
+  "why": "Exactly the Berezina crossing; Russian commemorative view; large scan",
+  "rights_read": "The New York Public Library believes that this item is in the public domain under the laws of the United States, but did not make a determination as to its copyright status under the copyright laws of other countries."
+ },
+ {
+  "key": "pm-160024308-le-congr-s-de-vienne",
+  "src": "pm:160024308",
+  "for": [
+   "ch:e4-vienna"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Le congrès de Vienne",
+   "ru": "Венский конгресс"
+  },
+  "date": "Entre 1800 et 1825 (Isabey's design 1815, engraving publ. 1819)",
+  "medium": "burin sur papier vélin; feuille 70.5 x 106 cm",
+  "id": "WGDUT3",
+  "why": "THE canonical image of the Congress: Isabey's group portrait of the plenipotentiaries (Metternich, Castlereagh, Talleyrand, Nesselrode, Razumovsky…), engraved by Godefroy. CC0, 3000 px.",
+  "rights_read": "CC0 — 'CC0 Paris Musées / Petit Palais, Musée des Beaux-Arts de la Ville de Paris'"
+ },
+ {
+  "key": "pm-320028397-prise-de-la-bastille-le-14-juillet-1789",
+  "src": "pm:320028397",
+  "for": [
+   "ch:p0-roots"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Prise de la Bastille, le 14 juillet 1789",
+   "ru": "Взятие Бастилии 14 июля 1789"
+  },
+  "date": "Vers 1793",
+  "medium": "huile sur toile, 41 x 58.5 cm",
+  "id": "P572",
+  "why": "Near-contemporary oil painting (c. 1793) of the storming of the Bastille — colour, CC0. (Other Carnavalet Bastille prints exist: slugs …-1789-0/-1/-5/-6/-8, prise-de-la-bastille-14-juillet-1789.)",
+  "rights_read": "CC0 (page shows 'CC0' linked to https://creativecommons.org/publicdomain/zero/1.0/; credit 'CC0 Paris Musées / Musée Carnavalet - Histoire de Paris')"
+ },
+ {
+  "key": "rijks-200130639-retour-de-russie-terugkeer-uit-rusland",
+  "src": "rijks:200130639",
+  "for": [
+   "home-front-1812#11",
+   "ch:07-berezina",
+   "war-and-peace-1812#21",
+   "home-front-1812#14"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Retour de Russie / Terugkeer uit Rusland",
+   "ru": "Возвращение из России"
+  },
+  "date": "1818",
+  "medium": "lithograph, colour printing (kleurendruk), 445 × 362 mm",
+  "id": "RP-P-1956-16",
+  "why": "Géricault's famous 1818 lithograph: a blinded grenadier leads a horse carrying a wounded cuirassier back from Russia — the iconic image of the retreat; large, tinted.",
+  "rights_read": "Public domain — Linked Art record subject_to: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ (image: Public Domain Mark 1.0 https://creativecommons.org/publicdomain/mark/1.0/)"
+ },
+ {
+  "key": "rijks-20025769-cossack-bivouac-1813-kozakkennachtleger",
+  "src": "rijks:20025769",
+  "for": [
+   "ch:05-tarutino",
+   "home-front-1812#4",
+   "home-front-1812#12",
+   "war-and-peace-1812#20",
+   "ch:e1-campaign-1813"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Cossack Bivouac, 1813 / Kozakkennachtleger, 1813",
+   "ru": "Ночной бивак казаков, 1813"
+  },
+  "date": "1813–1814",
+  "medium": "oil on canvas, 67.8 × 84.5 cm",
+  "id": "SK-A-1370",
+  "why": "Colour oil painting made in 1813–14: a Cossack camp at night with campfires, horses and a kneeling woman pleading — the most atmospheric period image of Cossack irregulars (Denisov/Dolokhov's camp, Petya's night).",
+  "rights_read": "Public domain — image: Public Domain Mark 1.0 https://creativecommons.org/publicdomain/mark/1.0/ (Linked Art record); metadata CC0 1.0"
+ },
+ {
+  "key": "rijks-20025949-cossacks-on-a-country-road-near-bergen-i",
+  "src": "rijks:20025949",
+  "for": [
+   "ch:e1-campaign-1813",
+   "ch:05-tarutino",
+   "home-front-1812#4"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Cossacks on a country Road near Bergen in North Holland, 1813 / Kozakken op een landweg bij Bergen in Noord-Holland, 1813",
+   "ru": "Казаки на просёлочной дороге у Бергена в Северной Голландии, 1813"
+  },
+  "date": "1813–1815",
+  "medium": "oil on panel, 22.4 × 29.7 cm",
+  "id": "SK-A-4067",
+  "why": "Eyewitness colour oil painting: a column of Cossacks on a sandy road in Holland, winter 1813 — the Russian 'liberators' in Western Europe; the best Rijksmuseum painting of Russian troops.",
+  "rights_read": "Public domain — image: Public Domain Mark 1.0 https://creativecommons.org/publicdomain/mark/1.0/; metadata CC0 1.0"
+ },
+ {
+  "key": "rijks-20028005-bivouac-at-molodechno-3-4-december-1812",
+  "src": "rijks:20028005",
+  "for": [
+   "ch:07-berezina",
+   "home-front-1812#11",
+   "home-front-1812#13",
+   "war-and-peace-1812#21"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Bivouac at Molodechno, 3-4 December 1812: an episode from Napoleon's Retreat from Russia / Nachtkwartier te Molodetschno, 3-4 december 1812",
+   "ru": "Бивак в Молодечно 3–4 декабря 1812 г.: эпизод отступления Наполеона из России"
+  },
+  "date": "1816",
+  "medium": "oil on panel, 48.5 × 64.4 cm",
+  "id": "SK-A-1043",
+  "why": "Colour oil painting 4 years after the event: Napoleon's last night with the army at Molodechno (where the 29th Bulletin was issued, 3 Dec 1812) — frost, bivouac fire; 7083×5331 px.",
+  "rights_read": "Public domain (object page; linked to Creative Commons Public Domain Mark 1.0); Linked Art subject_to: CC0 1.0"
+ },
+ {
+  "key": "rijks-200435467-bleeding-warm-water-or-the-allied-doctor",
+  "src": "rijks:200435467",
+  "for": [
+   "ch:e2-leipzig",
+   "home-front-1812#13",
+   "ch:e1-campaign-1813"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Bleeding & Warm Water! or, The Allied Doctors bringing Boney to his Sense's / Napoleon in bad, 1813",
+   "ru": "«Кровопускание и тёплая вода! или Союзные доктора приводят Бони в чувство», 1813"
+  },
+  "date": "1813-12-12",
+  "medium": "etching, hand-coloured, 245 × 352 mm",
+  "id": "RP-P-1908-2214",
+  "why": "Colour British caricature Dec 1813: allies bathe Napoleon in water heated by the flames of Moscow, a Cossack bleeds him, Alexander I present — Moscow fire → Leipzig link.",
+  "rights_read": "Public domain — Linked Art record subject_to: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ (image: Public Domain Mark 1.0 https://creativecommons.org/publicdomain/mark/1.0/)"
+ },
+ {
+  "key": "rijks-200437414-kaart-van-oorlogs-tooneel-in-1805-kaart",
+  "src": "rijks:200437414",
+  "for": [
+   "ch:p1-austerlitz"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Kaart van Oorlogs-tooneel in 1805 / Kaart van het oorlogstoneel in 1805",
+   "ru": "Карта театра войны 1805 года (с врезкой плана Аустерлицкого сражения)"
+  },
+  "date": "1806",
+  "medium": "etching and engraving, partly hand-coloured, 310 × 360 mm",
+  "id": "RP-P-1911-3557",
+  "why": "Contemporary (1806) hand-coloured map of the 1805 campaign with French, Austrian and Russian routes and an inset of the battle lines at Austerlitz, 2 Dec 1805 — ideal opening map for the chapter.",
+  "rights_read": "Public domain — image: Public Domain Mark 1.0 https://creativecommons.org/publicdomain/mark/1.0/ (Linked Art record); metadata CC0 1.0"
+ },
+ {
+  "key": "rijks-200466187-de-inneming-en-verbranding-van-moscou-la",
+  "src": "rijks:200466187",
+  "for": [
+   "home-front-1812#6",
+   "war-and-peace-1812#16",
+   "ch:04-moscow",
+   "home-front-1812#5"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "De inneming en verbranding van Moscou / La prise et l'incendie de Moscou",
+   "ru": "Взятие и сожжение Москвы (лубочный лист)"
+  },
+  "date": "1800–1833",
+  "medium": "woodcut, hand-coloured, letterpress, 390 × 340 mm",
+  "id": "RP-P-1985-132",
+  "why": "Colour popular picture sheet (Flemish 'centsprent') telling the capture and burning of Moscow in a strip of scenes with Dutch/French verses — period folk view, colour.",
+  "rights_read": "Public domain — Linked Art record subject_to: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ (image: Public Domain Mark 1.0 https://creativecommons.org/publicdomain/mark/1.0/)"
+ },
+ {
+  "key": "rijks-200499112-moord-op-spaanse-patriotten-door-franse",
+  "src": "rijks:200499112",
+  "for": [
+   "frame-madrid-1808"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "Moord op Spaanse patriotten door Franse troepen bij het Prado in Madrid op 2 mei 1808",
+   "ru": "Расстрел испанских патриотов французскими войсками у Прадо в Мадриде 2 мая 1808 г."
+  },
+  "date": "",
+  "medium": null,
+  "id": null,
+  "why": "Period print of the executions after the Dos de Mayo.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "rijks-200549164-de-vlucht-uit-moskouw-napoleon-vlucht-ui",
+  "src": "rijks:200549164",
+  "for": [
+   "home-front-1812#13",
+   "home-front-1812#14",
+   "ch:07-berezina",
+   "war-and-peace-1812#21"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "De Vlucht uit Moskouw / Napoleon vlucht uit Rusland, 1812",
+   "ru": "Бегство из Москвы — Наполеон бежит из России, 1812"
+  },
+  "date": "1812",
+  "medium": "etching, hand-coloured, 230 × 383 mm",
+  "id": "RP-P-OB-87.022",
+  "why": "Colour Dutch caricature of 1812 itself: Napoleon flees Russia in a dog-drawn sleigh while Russian horsemen pursue the French past burning houses — ideal for the 29th Bulletin / flight to Paris.",
+  "rights_read": "Public domain — Linked Art record subject_to: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ (image: Public Domain Mark 1.0 https://creativecommons.org/publicdomain/mark/1.0/)"
+ },
+ {
+  "key": "yuag-169132-the-retreat-of-napoleon-s-army-from-russ",
+  "src": "yuag:169132",
+  "for": [
+   "ch:07-berezina",
+   "home-front-1812#11",
+   "home-front-1812#14",
+   "war-and-peace-1812#21"
+  ],
+  "score": 5,
+  "cap": {
+   "en": "The Retreat of Napoleon's Army from Russia in 1812",
+   "ru": "Отступление армии Наполеона из России в 1812 году"
+  },
+  "date": "1826",
+  "medium": "Oil on canvas, 127.6 × 162.6 cm",
+  "id": "2011.136.1",
+  "why": "Colour oil painted 14 years after the event from eyewitness accounts: Ney leading the frozen remnants (YUAG/YCBA texts tie it to the Berezina). 7911×6203 px, CC0 — the strongest colour image of the retreat found.",
+  "rights_read": "Manifest rights: https://creativecommons.org/publicdomain/zero/1.0/ ; Copyright Statement: \"Public domain\"; Image Use Rights: \"No Copyright - United States\""
+ },
+ {
+  "key": "brown-224467-entr-e-fran-aise-dans-la-ville-de-moscou",
+  "src": "brown:bdr:224467",
+  "for": [
+   "ch:04-moscow",
+   "home-front-1812#5"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Entrée française dans la ville de Moscou le 14 Septembre 1812",
+   "ru": "Вступление французов в город Москву 14 сентября 1812"
+  },
+  "date": "1812",
+  "medium": "engraving",
+  "id": "bdr:224467",
+  "why": "Contemporary Paris print of the French entry into Moscow on 14 Sept 1812 (N.S.).",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-226181-kaiserlich-russisch-kriegsgefangene",
+  "src": "brown:bdr:226181",
+  "for": [
+   "ch:p1-austerlitz"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Kaiserlich Russisch Kriegsgefangene...",
+   "ru": "Императорские российские военнопленные…"
+  },
+  "date": "1805",
+  "medium": "aquatint, coloured (2nd of pair)",
+  "id": "bdr:226181",
+  "why": "Coloured 1805 aquatint: Russian prisoners of war being marched off after Austerlitz — Russia's defeat seen on the road.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-231437-alexander-i-kaiser-von-russland",
+  "src": "brown:bdr:231437",
+  "for": [
+   "ch:p2-tilsit",
+   "ch:p1-austerlitz"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Alexander I. Kaiser von Russland",
+   "ru": "Александр I, император России"
+  },
+  "date": "1807",
+  "medium": "aquatint, hand-coloured (1st of pair)",
+  "id": "bdr:231437",
+  "why": "Hand-coloured 1807 full-length portrait of Alexander I outdoors — the Tsar of the Tilsit year.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-231441-rostopschin",
+  "src": "brown:bdr:231441",
+  "for": [
+   "war-and-peace-1812#14",
+   "home-front-1812#1",
+   "war-and-peace-1812#3"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Rostopschin",
+   "ru": "Ростопчин"
+  },
+  "date": "1812",
+  "medium": "engraving, hand-coloured",
+  "id": "bdr:231441",
+  "why": "Contemporary hand-coloured equestrian portrait of Count Rostopchin, governor of Moscow.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-232136-cossack-extinguisher",
+  "src": "brown:bdr:232136",
+  "for": [
+   "ch:e2-leipzig",
+   "home-front-1812#15"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Cossack extinguisher",
+   "ru": "Казак-гаситель"
+  },
+  "date": "1813",
+  "medium": "etching, hand-coloured (caricature)",
+  "id": "bdr:232136",
+  "why": "British caricature: a grinning Cossack drops his cap over tiny Napoleon, Leipzig in the background.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-232406-russian-peasant-loading-a-dung-cart",
+  "src": "brown:bdr:232406",
+  "for": [
+   "home-front-1812#8",
+   "home-front-1812#10"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Russian peasant loading a dung cart",
+   "ru": "Русский крестьянин грузит навозную телегу"
+  },
+  "date": "1813",
+  "medium": "etching (caricature)",
+  "id": "bdr:232406",
+  "why": "Cruikshank after a Russian print: a peasant spears French soldiers and loads them on a dung cart.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-232412-warm-winter-quarters-or-moscow-well-aire",
+  "src": "brown:bdr:232412",
+  "for": [
+   "home-front-1812#6",
+   "war-and-peace-1812#13"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Warm winter quarters or Moscow well aired for Nap and his Grand Army, Russian campaign plate 5",
+   "ru": "Тёплые зимние квартиры, или хорошо проветренная Москва для Напа и его Великой армии (русская кампания, лист 5)"
+  },
+  "date": "1812",
+  "medium": "etching (caricature, series 'Russian campaign')",
+  "id": "bdr:232412",
+  "why": "British caricature (Tegg's Russian-campaign series, 1812): Moscow 'well aired' by fire for Napoleon's winter quarters — Rostopchin's scorched earth seen from London.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-232415-russians-teaching-boney-to-dance",
+  "src": "brown:bdr:232415",
+  "for": [
+   "home-front-1812#1",
+   "home-front-1812#8"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Russians teaching Boney to dance",
+   "ru": "Русские учат Бони плясать"
+  },
+  "date": "1813",
+  "medium": "etching (caricature)",
+  "id": "bdr:232415",
+  "why": "Cruikshank's London copy of Terebenev's Russian design — shows the Russian caricatures circulating in Europe.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-239911-triumphzug-napoleons-in-moscau-d-14-sept",
+  "src": "brown:bdr:239911",
+  "for": [
+   "ch:04-moscow",
+   "home-front-1812#5"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Triumphzug Napoleons in Moscau d. 14 Septbr. 1812",
+   "ru": "Триумфальное вступление Наполеона в Москву 14 сентября 1812"
+  },
+  "date": "1812",
+  "medium": "engraving, hand-coloured",
+  "id": "bdr:239911",
+  "why": "Contemporary hand-coloured news print of Napoleon's 'triumphal' entry into Moscow.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-240901-russian-cavalry-attacking-french-infantr",
+  "src": "brown:bdr:240901",
+  "for": [
+   "ch:03-borodino",
+   "war-and-peace-1812#10"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Russian cavalry attacking French infantry at Borodino, 1812",
+   "ru": "Русская кавалерия атакует французскую пехоту при Бородине, 1812"
+  },
+  "date": "c. 1812-1815",
+  "medium": "original watercolour, signed",
+  "id": "bdr:240901",
+  "why": "Signed colour watercolour by the Prince Regent's military painter: Russian officers directing a cavalry attack on French squares.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-240913-his-excellency-count-wittgenstein-with-m",
+  "src": "brown:bdr:240913",
+  "for": [
+   "home-front-1812#0"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "His Excellency Count Wittgenstein with militia soldiers in 1812",
+   "ru": "Его сиятельство граф Витгенштейн с ополченцами в 1812 году"
+  },
+  "date": "1851",
+  "medium": "engraving, hand-coloured (lubok style)",
+  "id": "bdr:240913",
+  "why": "Russian lubok-style hand-coloured print: Wittgenstein leading opolchenie militia infantry into battle.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-242019-kutusoff",
+  "src": "brown:bdr:242019",
+  "for": [
+   "war-and-peace-1812#6",
+   "ch:05-tarutino",
+   "war-and-peace-1812#19",
+   "war-and-peace-1812#21"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Kutusoff",
+   "ru": "Кутузов"
+  },
+  "date": "1814 (published 12 Sept 1814)",
+  "medium": "etching, hand-coloured",
+  "id": "bdr:242019",
+  "why": "Hand-coloured full-length portrait of Kutuzov in green coat, published in London 1814 — colour period likeness for 'Kutuzov takes command'.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-242082-alexander",
+  "src": "brown:bdr:242082",
+  "for": [
+   "ch:e3-paris",
+   "ch:e4-vienna",
+   "home-front-1812#15"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Alexander",
+   "ru": "Александр"
+  },
+  "date": "1814 (published 31 Aug 1814)",
+  "medium": "etching, hand-coloured",
+  "id": "bdr:242082",
+  "why": "Hand-coloured full-length portrait of Alexander I in green coat, published during his 1814 London visit.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-246565-gen-platow-his-cossacks-pursuing-the-ene",
+  "src": "brown:bdr:246565",
+  "for": [
+   "ch:06-maloyaroslavets",
+   "home-front-1812#11",
+   "home-front-1812#12"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Gen. Platow & his Cossacks pursuing the enemy",
+   "ru": "Генерал Платов и его казаки преследуют неприятеля"
+  },
+  "date": "1813",
+  "medium": "aquatint, colour",
+  "id": "bdr:246565",
+  "why": "Colour aquatint: Platov's Cossacks pursue the French through a wintry forest.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-247818-entree-de-la-division-polonais-a-smolens",
+  "src": "brown:bdr:247818",
+  "for": [
+   "ch:02-smolensk",
+   "war-and-peace-1812#4"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Entree de la Division Polonais a Smolensk...1812",
+   "ru": "Вступление польской дивизии в Смоленск, 1812"
+  },
+  "date": "1812",
+  "medium": "original watercolour (one of five)",
+  "id": "bdr:247818",
+  "why": "Original colour watercolour of street fighting at a Smolensk gateway by Poniatowski's Poles.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-248744-incendie-de-moscau",
+  "src": "brown:bdr:248744",
+  "for": [
+   "home-front-1812#6",
+   "war-and-peace-1812#15",
+   "war-and-peace-1812#16"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Incendie de Moscau",
+   "ru": "Пожар Москвы"
+  },
+  "date": "1820",
+  "medium": "aquatint",
+  "id": "bdr:248744",
+  "why": "Aquatint of Moscow burning.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-264548-cavalier-et-fantassin-russe-de-la-nouvel",
+  "src": "brown:bdr:264548",
+  "for": [
+   "home-front-1812#0"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Cavalier et fantassin russe de la nouvelle levée",
+   "ru": "Русский конник и пехотинец нового набора"
+  },
+  "date": "1812",
+  "medium": "engraving, hand-coloured (costume plate)",
+  "id": "bdr:264548",
+  "why": "1812 Paris costume plate of the newly raised Russian militia (opolchenie) horse and foot.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-9s4evktb-moskwa-25-sept",
+  "src": "brown:bdr:9s4evktb",
+  "for": [
+   "home-front-1812#7",
+   "war-and-peace-1812#17"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Moskwa, 25 Sept",
+   "ru": "Москва, 25 сентября"
+  },
+  "date": "1812",
+  "medium": "ink and watercolour, album leaf",
+  "id": "bdr:9s4evktb",
+  "why": "Eyewitness sketch in occupied Moscow: group of civilians; vignette for a lithograph.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-m5kt3tdv-auf-dem-schlachtenfeld-von-ostrown",
+  "src": "brown:bdr:m5kt3tdv",
+  "for": [
+   "war-and-peace-1812#2"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Auf dem Schlachtenfeld von Ostrown",
+   "ru": "На поле сражения при Островне"
+  },
+  "date": "1812",
+  "medium": "watercolour, album sketch, 16 x 10 cm",
+  "id": "b61658765",
+  "why": "Eyewitness watercolour by Faber du Faur on the Ostrovno battlefield: dead soldier, bivouac, cooking; sketch for the lithograph 'Bei Ostrowno, den 1. August 1812'. Colour, small sheet.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-mvujkhc9-vor-sharvardino-bei-mojaisk-17-sept-1812",
+  "src": "brown:bdr:mvujkhc9",
+  "for": [
+   "ch:03-borodino",
+   "war-and-peace-1812#9",
+   "war-and-peace-1812#10"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "vor Sharvardino. bei Mojaisk 17. Sept. 1812",
+   "ru": "Перед Шевардином, у Можайска, 17 сент. 1812"
+  },
+  "date": "1812",
+  "medium": "ink and watercolour, album leaf",
+  "id": "bdr:mvujkhc9",
+  "why": "Eyewitness sketch: dead and wounded on the Shevardino/Borodino field, landscape below; preparatory for lithographs. Colour.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-ufvcjhjd-smolensk-18-aug",
+  "src": "brown:bdr:ufvcjhjd",
+  "for": [
+   "ch:02-smolensk",
+   "war-and-peace-1812#4",
+   "home-front-1812#2"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Smolensk, 18 Aug",
+   "ru": "Смоленск, 18 августа"
+  },
+  "date": "1812 (album sketch)",
+  "medium": "ink and watercolour, album leaf",
+  "id": "bdr:ufvcjhjd",
+  "why": "Eyewitness sketch made at Smolensk on the day of the assault: girl carrying water, town vignette; vignettes for two Smolensk lithographs. Colour.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "europeana-2021009-166144185f0ee861fc77cdbf594ab41c-viaporin-pommitus-1808-tussipiirustus",
+  "src": "europeana:/2021009/_166144185F0EE861FC77CDBF594AB41C",
+  "for": [
+   "ch:p3-finland"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Viaporin pommitus 1808, tussipiirustus",
+   "ru": "Бомбардировка Свеаборга 1808, рисунок тушью"
+  },
+  "date": "see record",
+  "medium": "ink drawing",
+  "id": "166144185F0EE861FC77CDBF594AB41C",
+  "why": "Ink drawing of the Russian bombardment of Sveaborg (Viapori) in 1808 — the fortress that surrendered to Russia.",
+  "rights_read": "CC BY 4.0 (edmRights http://creativecommons.org/licenses/by/4.0/, via Europeana) — verify on finna.fi"
+ },
+ {
+  "key": "europeana-542-item-k6b4xjolnq3ksn5lchr5jonxtrxvus7y-abzug-von-moskau-tor-von-kaluga-aquare",
+  "src": "europeana:/542/item_K6B4XJOLNQ3KSN5LCHR5JONXTRXVUS7Y",
+  "for": [
+   "home-front-1812#9",
+   "ch:06-maloyaroslavets"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "'Abzug von Moskau' Tor von Kaluga; Aquarell",
+   "ru": "«Уход из Москвы»: Калужская застава; акварель"
+  },
+  "date": "1812",
+  "medium": "watercolour, album leaf (c. 8.6 x 14.1 cm)",
+  "id": "Hauptstaatsarchiv Stuttgart, J 56 Bü 4/5 (von Martens album, Bd. 1 'Vom Ausmarsch bis Moskau' / Bd. 2 'Moskau und der Rückzug')",
+  "why": "Martens album: the army leaving Moscow through the Kaluga gate (19 Oct N.S.) — road to Maloyaroslavets.",
+  "rights_read": "CC BY 3.0 (edmRights http://creativecommons.org/licenses/by/3.0/ — Landesarchiv Baden-Württemberg, via DDB/Europeana)"
+ },
+ {
+  "key": "europeana-542-item-o7sr4a4pym5zmwwcmvq6zoepusrxkgks-in-moskau-gesamtansicht-der-brennenden",
+  "src": "europeana:/542/item_O7SR4A4PYM5ZMWWCMVQ6ZOEPUSRXKGKS",
+  "for": [
+   "home-front-1812#6",
+   "war-and-peace-1812#16",
+   "war-and-peace-1812#15"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "'In Moskau' Gesamtansicht der brennenden Stadt und Blick auf die Moskwa; Aquarell; Rückseitenvermerk: 'nach Faber'",
+   "ru": "«В Москве»: общий вид горящего города и Москвы-реки; акварель; на обороте «по Фаберу»"
+  },
+  "date": "1812-09-18",
+  "medium": "watercolour, album leaf (c. 8.6 x 14.1 cm)",
+  "id": "Hauptstaatsarchiv Stuttgart, J 56 Bü 4/5 (von Martens album, Bd. 1 'Vom Ausmarsch bis Moskau' / Bd. 2 'Moskau und der Rückzug')",
+  "why": "Von Martens album watercolour: Moscow burning seen over the Moskva, dated 18 Sept 1812 (N.S.). Eyewitness officer's album (this leaf after Faber). Europeana preview 800 px; DDB IIIF original larger. Small sheet.",
+  "rights_read": "CC BY 3.0 (edmRights http://creativecommons.org/licenses/by/3.0/ — Landesarchiv Baden-Württemberg, via DDB/Europeana)"
+ },
+ {
+  "key": "europeana-542-item-vpsvebmgcx5se2pne6mbosjprdkurxx6-barri-re-von-moskau-with-burning-city-",
+  "src": "europeana:/542/item_VPSVEBMGCX5SE2PNE6MBOSJPRDKURXX6",
+  "for": [
+   "home-front-1812#6",
+   "war-and-peace-1812#15"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "'Barrière von Moskau' with burning city behind; Aquarell",
+   "ru": "«Застава Москвы» на фоне горящего города; акварель"
+  },
+  "date": "1812",
+  "medium": "watercolour, album leaf (c. 8.6 x 14.1 cm)",
+  "id": "Hauptstaatsarchiv Stuttgart, J 56 Bü 4/5 (von Martens album, Bd. 1 'Vom Ausmarsch bis Moskau' / Bd. 2 'Moskau und der Rückzug')",
+  "why": "Martens album: Moscow toll-gate with the city burning behind — the glow seen from outside.",
+  "rights_read": "CC BY 3.0 (edmRights http://creativecommons.org/licenses/by/3.0/ — Landesarchiv Baden-Württemberg, via DDB/Europeana)"
+ },
+ {
+  "key": "europeana-542-item-zkdnssjsemmhcasvk5lmhn5ijsw64pdu-moskau-nach-dem-brande-aquarell",
+  "src": "europeana:/542/item_ZKDNSSJSEMMHCASVK5LMHN5IJSW64PDU",
+  "for": [
+   "home-front-1812#7",
+   "home-front-1812#16",
+   "war-and-peace-1812#17"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "'Moskau nach dem Brande'; Aquarell",
+   "ru": "«Москва после пожара»; акварель"
+  },
+  "date": "1812",
+  "medium": "watercolour, album leaf (c. 8.6 x 14.1 cm)",
+  "id": "Hauptstaatsarchiv Stuttgart, J 56 Bü 4/5 (von Martens album, Bd. 1 'Vom Ausmarsch bis Moskau' / Bd. 2 'Moskau und der Rückzug')",
+  "why": "Martens album: Moscow in ruins after the fire — life under occupation / rebuilding.",
+  "rights_read": "CC BY 3.0 (edmRights http://creativecommons.org/licenses/by/3.0/ — Landesarchiv Baden-Württemberg, via DDB/Europeana)"
+ },
+ {
+  "key": "loc-2015591084-advance-of-the-french-army-to-moscow",
+  "src": "loc:2015591084",
+  "for": [
+   "ch:03-borodino",
+   "ch:04-moscow",
+   "ch:01-neman"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Advance of the French Army to Moscow",
+   "ru": "Наступление французской армии на Москву"
+  },
+  "date": "1813 (pub. June 4, 1813)",
+  "medium": "1 map : hand col. (troop positions), mounted on cloth ; 42 x 47 cm",
+  "id": "G7011.S5 1813 .P6",
+  "why": "Ker Porter's 1813 map (from his 'Narrative of the campaign in Russia'): colour-coded French corps routes from the Vistula to Moscow/Borodino; period; full ≈5732x5204",
+  "rights_read": "Library of Congress, Geography and Map Division — rights field: \"…free to use and reuse unless a Rights Advisory statement is present that indicates otherwise.\" (no rights_advisory present)"
+ },
+ {
+  "key": "loc-2018680022-chudotvornaia-ikona-bozhiei-materi-odigi",
+  "src": "loc:2018680022",
+  "for": [
+   "war-and-peace-1812#7"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Chudotvornaia ikona Bozhiei Materi-Odigitrii v Bogomaterinskom khrame. [Smolensk]",
+   "ru": "Чудотворная икона Божией Матери Одигитрии в Богоматеринском храме. [Смоленск]"
+  },
+  "date": "1912",
+  "medium": "1 photograph: digital color composite from glass negative",
+  "id": "LC-DIG-ppmsc-03982",
+  "why": "Colour photo of the Smolensk Hodegetria icon (the copy taken from Smolensk and carried along the lines on the eve of Borodino — W&P 'the day before Borodino')",
+  "rights_read": "No known restrictions on publication. For additional information on commercial use, see \"Prokudin-Gorskii Collection - Rights and Restrictions Information\" (https://hdl.loc.gov/loc.pnp/res.237.prok)"
+ },
+ {
+  "key": "loc-90708647-ouverture-des-etats-g-n-raux-versailles",
+  "src": "loc:90708647",
+  "for": [
+   "ch:p0-roots"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Ouverture des Etats-généraux à Versailles (5 Mai 1789)",
+   "ru": "Открытие Генеральных штатов в Версале (5 мая 1789)"
+  },
+  "date": "1838",
+  "medium": "1 print: engraving (Diagraph-Gavard), from Charles Gavard, Galeries historiques de Versailles (Paris, 1838–41)",
+  "id": "LC-DIG-pga-07927",
+  "why": "The opening of the Estates-General, 5 May 1789 — the start of the Revolution; 1838 engraving after the Versailles painting",
+  "rights_read": "No known restrictions on publication."
+ },
+ {
+  "key": "met-283157-moscow-domes-of-churches-in-the-kremlin",
+  "src": "met:283157",
+  "for": [
+   "war-and-peace-1812#3",
+   "home-front-1812#16",
+   "home-front-1812#9"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Moscow, Domes of Churches in the Kremlin",
+   "ru": "Москва, купола кремлёвских соборов"
+  },
+  "date": "1852",
+  "medium": "Salted paper print from paper negative",
+  "id": "2005.100.66",
+  "why": "Early photograph (1852) of the Kremlin cathedrals with the Assumption Cathedral in focus — the Kremlin the French mined in 1812, forty years on.",
+  "rights_read": "Public Domain"
+ },
+ {
+  "key": "met-333964-plate-44-from-the-disasters-of-war-i-saw",
+  "src": "met:333964",
+  "for": [
+   "frame-madrid-1808",
+   "frame-baylen-1808"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Plate 44 from \"The Disasters of War\": 'I saw it' (Yo lo vi)",
+   "ru": "Лист 44 «Бедствий войны»: «Я это видел»"
+  },
+  "date": "1810",
+  "medium": null,
+  "id": null,
+  "why": "Goya's eyewitness etching of the war in Spain, begun 1810.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "met-341740-coronation-of-the-czar-alexander-i-mosco",
+  "src": "met:341740",
+  "for": [
+   "ch:p0-roots",
+   "ch:p4-eve",
+   "war-and-peace-1812#3"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Coronation of the Czar Alexander I, Moscow, September 1801",
+   "ru": "Коронация императора Александра I, Москва, сентябрь 1801 г."
+  },
+  "date": "1801",
+  "medium": "Watercolor, 33 x 50 cm",
+  "id": "62.647",
+  "why": "Eyewitness colour watercolour of Alexander I's coronation in the Kremlin — the start of the reign; Kremlin setting also works for 'Moscow rises'.",
+  "rights_read": "Public Domain"
+ },
+ {
+  "key": "met-361851-plate-26-from-the-disasters-of-war-one-c",
+  "src": "met:361851",
+  "for": [
+   "frame-madrid-1808"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Plate 26 from \"The Disasters of War\": 'One can't look' (No se puede mirar)",
+   "ru": "Лист 26 «Бедствий войны»: «На это нельзя смотреть»"
+  },
+  "date": "1810",
+  "medium": null,
+  "id": null,
+  "why": "Execution of civilians: Goya's etching of the Peninsular War.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "met-391837-spanish-patriots-attacking-the-french-ba",
+  "src": "met:391837",
+  "for": [
+   "frame-baylen-1808"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Spanish-Patriots Attacking the French-Banditti – Loyal Britons Lending a Lift",
+   "ru": "Испанские патриоты бьют французских разбойников, верные британцы помогают"
+  },
+  "date": "1808",
+  "medium": null,
+  "id": null,
+  "why": "Gillray, 15 August 1808: the British answer to the news of Bailén.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "nga-57620-cart-filled-with-wounded-soldiers-chario",
+  "src": "nga:57620",
+  "for": [
+   "war-and-peace-1812#12",
+   "ch:07-berezina"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Cart Filled with Wounded Soldiers (Chariot chargé de soldats blessés)",
+   "ru": "Повозка с ранеными солдатами"
+  },
+  "date": "1818",
+  "medium": "Lithograph",
+  "id": "1980.35.2",
+  "why": "Géricault 1818: a cart loaded with wounded soldiers — matches 'Carts for the wounded' (Rostovs give their carts).",
+  "rights_read": "This object’s media is free and in the public domain."
+ },
+ {
+  "key": "nypl-510d47df-8353-a3d9-e040-e00a18064a99-begstvo-frantsuzov-iz-moskvy-v-1812-godu",
+  "src": "nypl:510d47df-8353-a3d9-e040-e00a18064a99#1225398",
+  "for": [
+   "home-front-1812#9",
+   "ch:06-maloyaroslavets"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Begstvo frantsuzov iz Moskvy v 1812 godu 12 Oktiabria",
+   "ru": "Бегство французов из Москвы в 1812 году 12 октября"
+  },
+  "date": "1883",
+  "medium": "lithograph (album plate, leaf 61 x 76 cm), from 'Vospominanie ob Otechestvennoi voinie 1812 g.' (presentation copy to Alexander III)",
+  "id": "*QDZ+++ (Scotti. Vospominanie ob Otechestvennoi voinie 1812 g.); image id 1225398",
+  "why": "The French leaving Moscow, Oct 1812 — fits 'The French leave; the Kremlin is mined'",
+  "rights_read": "The New York Public Library believes that this item is in the public domain under the laws of the United States, but did not make a determination as to its copyright status under the copyright laws of other countries."
+ },
+ {
+  "key": "rijks-200176302-slag-bij-trafalgar-met-de-dood-van-horat",
+  "src": "rijks:200176302",
+  "for": [
+   "frame-trafalgar-1805"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Slag bij Trafalgar met de dood van Horatio Nelson",
+   "ru": "Трафальгарское сражение и смерть Горацио Нельсона"
+  },
+  "date": "",
+  "medium": null,
+  "id": null,
+  "why": "Rijksmuseum print of the battle and Nelson's death.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "rijks-200197151-portret-van-alexander-i-tsaar-van-ruslan",
+  "src": "rijks:200197151",
+  "for": [
+   "ch:e3-paris",
+   "ch:e4-vienna",
+   "ch:p4-eve",
+   "war-and-peace-1812#0"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Portret van Alexander I, tsaar van Rusland (English and Russian text in lower margin)",
+   "ru": "Портрет Александра I, императора России (с английской и русской подписью)"
+  },
+  "date": "1814-07-20",
+  "medium": "stipple engraving, 300 × 215 mm",
+  "id": "RP-P-1920-921",
+  "why": "London 1814 stipple after the Russian painter R. M. Volkov, bilingual English/Russian caption — the tsar at the height of his fame (London visit, June 1814).",
+  "rights_read": "Public domain — Linked Art record subject_to: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ (image: Public Domain Mark 1.0 https://creativecommons.org/publicdomain/mark/1.0/)"
+ },
+ {
+  "key": "rijks-200266295-portret-van-alexander-i-tsaar-van-ruslan",
+  "src": "rijks:200266295",
+  "for": [
+   "ch:p4-eve",
+   "war-and-peace-1812#6",
+   "ch:e1-campaign-1813"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Portret van Alexander I, tsaar van Rusland (dedicated to Maria Feodorovna)",
+   "ru": "Портрет Александра I (посвящён императрице Марии Фёдоровне)"
+  },
+  "date": "1813",
+  "medium": "engraving, stipple, roulette, 290 × 228 mm",
+  "id": "RP-P-1905-4089",
+  "why": "Vendramini (Italian engraver working in St Petersburg) 1813 portrait of Alexander dedicated to the Dowager Empress — a Russian-made period portrait.",
+  "rights_read": "Public domain — Linked Art record subject_to: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ (image: Public Domain Mark 1.0 https://creativecommons.org/publicdomain/mark/1.0/)"
+ },
+ {
+  "key": "rijks-200307633-terugtocht-van-een-bataljon-bij-waterloo",
+  "src": "rijks:200307633",
+  "for": [
+   "frame-waterloo-1815"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Terugtocht van een bataljon bij Waterloo, 18 juni 1815",
+   "ru": "Отход батальона при Ватерлоо, 18 июня 1815 г."
+  },
+  "date": "",
+  "medium": null,
+  "id": null,
+  "why": "Period print of the battle.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "rijks-200428393-veldslag-bij-waterloo-den-18-juny-1815",
+  "src": "rijks:200428393",
+  "for": [
+   "frame-waterloo-1815"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Veldslag bij Waterloo, den 18 Juny 1815",
+   "ru": "Сражение при Ватерлоо 18 июня 1815 г."
+  },
+  "date": "1815",
+  "medium": null,
+  "id": null,
+  "why": "Dutch print of 1815: the Prince of Orange wounded.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "rijks-200560661-slag-van-wagram-bataille-de-wagram",
+  "src": "rijks:200560661",
+  "for": [
+   "frame-wagram-1809"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Slag van Wagram / Bataille de Wagram",
+   "ru": "Сражение при Ваграме"
+  },
+  "date": "",
+  "medium": null,
+  "id": null,
+  "why": "Period print of the battle.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "brown-224488-devant-smolensk-le-20-ao-t",
+  "src": "brown:bdr:224488",
+  "for": [
+   "ch:02-smolensk",
+   "home-front-1812#2"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Devant Smolensk le 20 août",
+   "ru": "Под Смоленском 20 августа"
+  },
+  "date": "1830",
+  "medium": "lithograph",
+  "id": "bdr:224488",
+  "why": "French officers at a bivouac fire above the burnt suburbs of walled Smolensk (after an eyewitness view).",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-231450-feld-mar-chal-koutousoff",
+  "src": "brown:bdr:231450",
+  "for": [
+   "war-and-peace-1812#6",
+   "war-and-peace-1812#21"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Feld Maréchal Koutousoff",
+   "ru": "Фельдмаршал Кутузов"
+  },
+  "date": "1813",
+  "medium": "stipple engraving (1st of 4)",
+  "id": "bdr:231450",
+  "why": "1813 London stipple bust portrait of Field Marshal Kutuzov.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-239899-berfall-der-russen-aus-dem-verschantzen",
+  "src": "brown:bdr:239899",
+  "for": [
+   "war-and-peace-1812#1",
+   "ch:01-neman"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Überfall der Russen aus dem Verschantzen Lager bei Dryssa den 15 July 1812",
+   "ru": "Нападение русских из укреплённого лагеря при Дриссе 15 июля 1812"
+  },
+  "date": "1812",
+  "medium": "engraving, hand-coloured",
+  "id": "bdr:239899",
+  "why": "Contemporary news print of the Drissa camp — the first weeks of the campaign, Alexander at the army.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-240601-franz-sen-im-kreml-zu-moscau-1812",
+  "src": "brown:bdr:240601",
+  "for": [
+   "home-front-1812#7",
+   "home-front-1812#9"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Französen im Kreml zu Moscau, 1812",
+   "ru": "Французы в московском Кремле, 1812"
+  },
+  "date": "1840",
+  "medium": "lithograph",
+  "id": "bdr:240601",
+  "why": "Franz Adam lithograph: French soldiers in the Kremlin in 1812 — occupation.",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "brown-242094-prince-bagredion",
+  "src": "brown:bdr:242094",
+  "for": [
+   "ch:03-borodino",
+   "war-and-peace-1812#9"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Prince Bagredion",
+   "ru": "Князь Багратион"
+  },
+  "date": "1814 (published 14 Nov 1814)",
+  "medium": "etching, hand-coloured",
+  "id": "bdr:242094",
+  "why": "Hand-coloured full-length portrait of Bagration (mortally wounded at Borodino).",
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+ },
+ {
+  "key": "cma-1925-968-review-at-night-la-revue-nocturne",
+  "src": "cma:1925.968",
+  "for": [
+   "war-and-peace-1812#22",
+   "home-front-1812#13"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Review at Night (La Revue nocturne)",
+   "ru": "Ночной смотр"
+  },
+  "date": "1836 (record says 1816; Raffet b. 1804, the print is of 1836)",
+  "medium": "Lithograph",
+  "id": "1925.968",
+  "why": "Raffet's ghostly review of the dead Grande Armée by Napoleon's shade — the legend after the catastrophe; fits Nikolenka's dream of glory.",
+  "rights_read": "CC0 (API share_license_status: \"CC0\")"
+ },
+ {
+  "key": "europeana-15508-88176-studie-zur-figur-napoleons-treffen-mit-z",
+  "src": "europeana:/15508/88176",
+  "for": [
+   "ch:p3-finland"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Studie zur Figur Napoleons … Treffen mit Zar Alexander in Erfurt",
+   "ru": "Этюд фигуры Наполеона … встреча с царём Александром в Эрфурте"
+  },
+  "date": "see record",
+  "medium": "drawing (study)",
+  "id": "/15508/88176",
+  "why": "Study for a painting of the Erfurt meeting with Alexander (Albertina). Europeana id truncated — verify.",
+  "rights_read": "Public Domain Mark 1.0 (edmRights via Europeana — verify on institution page)"
+ },
+ {
+  "key": "europeana-2021009-5768f635fb219b86925e126ba6a8865c-suomen-sota-oravaisten-taistelu-1808",
+  "src": "europeana:/2021009/_5768F635FB219B86925E126BA6A8865C",
+  "for": [
+   "ch:p3-finland"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Suomen sota. Oravaisten taistelu 1808",
+   "ru": "Финляндская война. Сражение при Оравайсе 1808"
+  },
+  "date": "see record",
+  "medium": "battle plan / map (series 'Suomen sota')",
+  "id": "5768F635FB219B86925E126BA6A8865C",
+  "why": "Plan of the battle of Oravais (14 Sept 1808), decisive Russian victory.",
+  "rights_read": "CC BY 4.0 (edmRights http://creativecommons.org/licenses/by/4.0/, via Europeana) — verify on finna.fi"
+ },
+ {
+  "key": "europeana-495-item-3dfr77y3hz76zlyrziucpvesgo2hnnaj-general-feldmarschall-f-rst-kutusow-sm",
+  "src": "europeana:/495/item_3DFR77Y3HZ76ZLYRZIUCPVESGO2HNNAJ",
+  "for": [
+   "war-and-peace-1812#6",
+   "war-and-peace-1812#19",
+   "war-and-peace-1812#21"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "General Feldmarschall Fürst Kutusow-Smolenski",
+   "ru": "Генерал-фельдмаршал князь Кутузов-Смоленский"
+  },
+  "date": "1812",
+  "medium": "portrait print",
+  "id": "/495/item_3DFR77Y3HZ76ZLYRZIUCPVESGO2HNNAJ",
+  "why": "German portrait print of Kutuzov dated 1812 — 'Smolensky' title granted Dec 1812.",
+  "rights_read": "CC0 1.0 (edmRights via Europeana — verify on institution page)"
+ },
+ {
+  "key": "europeana-495-item-qfw764ldvpgc5zfe3w2ionesfvzqn4ah-graf-rostopsin-von-woronowo-moscou-181",
+  "src": "europeana:/495/item_QFW764LDVPGC5ZFE3W2IONESFVZQN4AH",
+  "for": [
+   "war-and-peace-1812#14",
+   "home-front-1812#1"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Graf Rostopsin von Woronowo, Moscou 1812",
+   "ru": "Граф Ростопчин из Вороново, Москва 1812"
+  },
+  "date": "c. 1812-1815",
+  "medium": "portrait print",
+  "id": "his-Port-R-0119",
+  "why": "Portrait of Rostopchin captioned 'Moscou 1812'.",
+  "rights_read": "CC0 1.0 (edmRights, via Europeana) — verify on tudigit"
+ },
+ {
+  "key": "europeana-542-item-m2u5pkaq5h7lgkm2bjr37ldz23eho44b-cercovo-dorf-bei-borodino-aquarell",
+  "src": "europeana:/542/item_M2U5PKAQ5H7LGKM2BJR37LDZ23EHO44B",
+  "for": [
+   "war-and-peace-1812#7"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "'Cercovo' <Dorf bei Borodino>; Aquarell",
+   "ru": "«Церковь/Царёво» — деревня у Бородина; акварель"
+  },
+  "date": "1812",
+  "medium": "watercolour, album leaf",
+  "id": "Hauptstaatsarchiv Stuttgart, J 56 Bü 4",
+  "why": "Von Martens album: village near Borodino on the eve of battle.",
+  "rights_read": "CC BY 3.0 (edmRights http://creativecommons.org/licenses/by/3.0/ — Landesarchiv Baden-Württemberg, via DDB/Europeana)"
+ },
+ {
+  "key": "europeana-542-item-zqf2haskuiyebvwbqgheggxciru6tw2q-russisches-gef-hrt-1812-colored-pen-dr",
+  "src": "europeana:/542/item_ZQF2HASKUIYEBVWBQGHEGGXCIRU6TW2Q",
+  "for": [
+   "home-front-1812#5",
+   "war-and-peace-1812#12"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "'Russisches Gefährt 1812'; colored pen drawing",
+   "ru": "«Русская повозка 1812»; раскрашенный рисунок пером"
+  },
+  "date": "1812",
+  "medium": "watercolour, album leaf (c. 8.6 x 14.1 cm)",
+  "id": "Hauptstaatsarchiv Stuttgart, J 56 Bü 4/5 (von Martens album, Bd. 1 'Vom Ausmarsch bis Moskau' / Bd. 2 'Moskau und der Rückzug')",
+  "why": "Martens: a Russian cart of 1812 — carts for the wounded / the city empties.",
+  "rights_read": "CC BY 3.0 (edmRights http://creativecommons.org/licenses/by/3.0/ — Landesarchiv Baden-Württemberg, via DDB/Europeana)"
+ },
+ {
+  "key": "loc-2003666852-bivouac-de-cavalerie-en-russie",
+  "src": "loc:2003666852",
+  "for": [
+   "home-front-1812#11",
+   "ch:07-berezina",
+   "war-and-peace-1812#7"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Bivouac de cavalerie en russie",
+   "ru": "Бивак кавалерии в России"
+  },
+  "date": "[no date recorded; Engelmann press active 1816–1839]",
+  "medium": "1 print: lithograph",
+  "id": "PGA - Engelmann--Bivouac de cavalerie... (A size); LC-DIG-pga-10507",
+  "why": "French (Engelmann) lithograph of a cavalry bivouac in Russia, 1820s–30s; period genre scene for the soldiers' winter / bivouacs",
+  "rights_read": "No known restrictions on publication."
+ },
+ {
+  "key": "loc-2018688654-general-naia-karta-moskovskoi-gubernii-s",
+  "src": "loc:2018688654",
+  "for": [
+   "ch:04-moscow",
+   "ch:05-tarutino",
+   "war-and-peace-1812#11",
+   "war-and-peace-1812#15"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "General'naia Karta Moskovskoi Gubernii S pokazaniem pochtovykh i bol'shikh proezzhikh dorog, stantsii i razstoianii mezhdu onymi verst",
+   "ru": "Генеральная карта Московской губернии с показанием почтовых и больших проезжих дорог, станций и расстояний между ними верст"
+  },
+  "date": "[1821] (atlas SPb., 1820-1827)",
+  "medium": "1 map : engraved, hand col. ; 40 x 38 cm (sheet 19 of Piadyshev's Geographical Atlas of the Russian Empire)",
+  "id": "2018688654",
+  "why": "Russian engraved map of Moscow province (Mozhaisk–Borodino–Fili–Podolsk roads) from 1821; near-contemporary; 5792x4864",
+  "rights_read": "The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collection. (original: National Library of Russia)"
+ },
+ {
+  "key": "met-210063-jugate-busts-of-czarevitch-paul-and-mari",
+  "src": "met:210063",
+  "for": [
+   "frame-paul-1801"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Jugate busts of Czarevitch Paul and Maria Feodorovna of Russia",
+   "ru": "Цесаревич Павел и Мария Фёдоровна"
+  },
+  "date": "1791",
+  "medium": null,
+  "id": null,
+  "why": "Tassie's paste medallion of the heir and his wife.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "met-363422-exhibition-at-bullock-s-museum-of-bonapa",
+  "src": "met:363422",
+  "for": [
+   "frame-waterloo-1815",
+   "frame-paris-1815"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Exhibition at Bullock's Museum of Bonaparte's Carriage Taken at Waterloo",
+   "ru": "Карета Бонапарта, взятая при Ватерлоо, на выставке в музее Буллока"
+  },
+  "date": "1816",
+  "medium": null,
+  "id": null,
+  "why": "London crowds after Waterloo: the captured carriage, January 1816.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "met-786821-the-arch-duchess-maria-louisa-going-to-t",
+  "src": "met:786821",
+  "for": [
+   "frame-marie-louise-1810"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "The Arch Duchess Maria Louisa Going to Take Her Nap",
+   "ru": "Эрцгерцогиня Мария-Луиза идёт вздремнуть"
+  },
+  "date": "April 12, 1810",
+  "medium": null,
+  "id": null,
+  "why": "British caricature of the wedding, ten days after it.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "nga-103354-peace-of-1814-reverse",
+  "src": "nga:103354",
+  "for": [
+   "frame-paris-treaty-1814"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Peace of 1814 [reverse]",
+   "ru": "Мир 1814 года (реверс медали)"
+  },
+  "date": "1814",
+  "medium": null,
+  "id": null,
+  "why": "Medal of the Peace of Paris, 1814.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "europeana-542-item-vae3qegn2iv7wxmrar6gvw5srttkskps-bivouac-acht-stunden-von-moskova-moska",
+  "src": "europeana:/542/item_VAE3QEGN2IV7WXMRAR6GVW5SRTTKSKPS",
+  "for": [
+   "ch:04-moscow",
+   "war-and-peace-1812#11"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "Bivouac acht Stunden von Moskova [= Moskau]…",
+   "ru": "Бивак в восьми часах от Москвы…"
+  },
+  "date": "see record",
+  "medium": "see record",
+  "id": "GLA Karlsruhe J-E S (series bestand 2337)",
+  "why": "Faber plate: bivouac eight hours from Moscow, the eve of the entry. Low-res.",
+  "rights_read": "CC BY 3.0 (edmRights http://creativecommons.org/licenses/by/3.0/, via Europeana/DDB) — credit 'Landesarchiv Baden-Württemberg'"
+ },
+ {
+  "key": "loc-2021641558-from-sparrow-hills-napoleon-s-first-view",
+  "src": "loc:2021641558",
+  "for": [
+   "ch:04-moscow",
+   "war-and-peace-1812#13"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "From sparrow hills, Napoleon's first view of Moscow, Russia",
+   "ru": "С Воробьёвых гор — первый вид Наполеона на Москву"
+  },
+  "date": "1898",
+  "medium": "1 photographic print on stereo card",
+  "id": "LC-DIG-stereo-1s36315",
+  "why": "Moscow panorama from the Sparrow/Poklonnaya side where Napoleon waited for the keys; later photograph",
+  "rights_read": "No known restrictions on publication."
+ },
+ {
+  "key": "rijks-200621016-tu-vois-austerlitz-au-moment-du-tremblem",
+  "src": "rijks:200621016",
+  "for": [
+   "ch:p1-austerlitz",
+   "war-and-peace-1812#22"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "Tu vois Austerlitz au moment du tremblement! / Soldaten voor een prentenkraam",
+   "ru": "«Видишь Аустерлиц, в самый момент дрожи!» — солдаты у лотка с эстампами"
+  },
+  "date": "1827",
+  "medium": "lithograph, 333 × 256 mm",
+  "id": "RP-P-2015-26-89",
+  "why": "Charlet 1827: an old grenadier shows a young soldier a print of Austerlitz — memory of the Napoleonic legend (fits Nikolenka's dream of 1820 too).",
+  "rights_read": "Linked Art record: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/"
+ }
+]

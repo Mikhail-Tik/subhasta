@@ -45,6 +45,8 @@ import { Altimeter } from './ui/altimeter';
 import { About } from './ui/about';
 import type { Contents } from './ui/contents';
 import { loadScenes, type SceneRecord } from './core/scenes';
+import { loadPictures, picturesOf } from './core/pictures';
+import type { PictureViewer } from './ui/pictures';
 import { SHOT, artistPose, lensFor, orbitPose, poseAt, sheetAt, sheetRect, type Pose } from './field3d/sceneshot';
 import type { SceneStage } from './field3d/scene';
 import type { ScenePanel } from './ui/scene';
@@ -716,7 +718,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     /* the browser's rest, but no later than three seconds: a page that draws without pause has no rest to give */
     const idle = (f: () => void): number => (window.requestIdleCallback ? window.requestIdleCallback(f, { timeout: 3000 }) : window.setTimeout(f, 1500));
     /* and the synchrony grid's shelf: the ribbon «В это же время» reads its headlines */
-    idle(() => { import('./ui/contents').catch(() => {}); import('./ui/room').catch(() => {}); ix.need('synchrony').catch(() => {}); void loadScenes(tex, ix.pkg.eraId).then(() => { dirty = true; }); });   /* the scenes' marks come after the first frame */
+    idle(() => { import('./ui/contents').catch(() => {}); import('./ui/room').catch(() => {}); ix.need('synchrony').catch(() => {}); void loadScenes(tex, ix.pkg.eraId).then(() => { dirty = true; }); warmPictures(); });   /* the scenes' marks and the chapters' pictures come after the first frame */
   };
   /** Something asks the room for a page: at once when it is in, when it comes otherwise. */
   function withRoom(fn: (r: Room) => void): void {
@@ -789,6 +791,24 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   labelFree(false);
   freeButton.addEventListener('click', () => { if (stage.freeFlight) stage.leaveFree(); else stage.enterFree(); touched(); });
   shell.tools.prepend(freeButton);
+
+  /* ───────── «Картины»: the chapter's pictures from museums and libraries (v70, core/pictures.ts), read after the first frame ───────── */
+  let pictureViewer: PictureViewer | null = null;
+  const showPictures = (): void => {
+    if (!pictureViewer) return;
+    const c = ix.chapters[clock.frame.chapterIndex];
+    void loadPictures(tex, ix.pkg.eraId).then((file) => pictureViewer?.set(c ? picturesOf(file, c.id) : []));
+  };
+  const warmPictures = (): void => {
+    void loadPictures(tex, ix.pkg.eraId).then((file) => {
+      if (!file || pictureViewer) return;
+      return import('./ui/pictures').then(({ PictureViewer: V }) => {
+        pictureViewer = new V(shell.element, tex, () => ix.chapters[clock.frame.chapterIndex]?.title ?? '');
+        shell.tools.prepend(pictureViewer.button);
+        showPictures();
+      });
+    }).catch(() => {});
+  };
   const freeHint = document.createElement('p');
   freeHint.className = 'cg-free-hint'; freeHint.setAttribute('aria-live', 'polite');
   freeHint.textContent = coarse ? 'Облёт: ведите — вращать Землю · щипок — ближе · двумя пальцами — повернуть и наклонить · двойное касание — перелёт'
@@ -975,6 +995,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     finds?.frame();
     if (frame.chapterIndex !== chapter) {
       chapter = frame.chapterIndex;
+      showPictures();
       if (!room?.open && !stage.battle && !fieldWaiting && !guide.reading) relink(`#${ix.chapters[chapter]!.id}`);
     }
     drawing = false;

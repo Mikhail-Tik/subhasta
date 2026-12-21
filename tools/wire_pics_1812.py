@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""tools/wire_pics_1812.py — the museum pictures of 1812 into the website and ChronoGlobe (v70).
+
+    python3 -I tools/wire_pics_1812.py
+
+Reads what tools/harvest_pics.py kept (data/research/v70/harvest_1812.json: each picture with its institution, object page,
+rights line and the scenes it fits) and the ranking of data/research/v70/spec_1812.json, then:
+  1. the story steps of data/research/v36/stories_1812.json get `pic` (the picture that opens the step) and `pics` (up to five
+     more, for the strip under it). A picture set by hand (no `auto` mark) is never replaced;
+  2. ChronoGlobe: docs/img/relief/field/pictures-war-1812.json — for each chapter and each beat of the epoch, its pictures, best
+     first (read beside the page, like the scenes);
+  3. every picture used is copied to docs/img/v35/<key>.jpg with a 360 px thumbnail in docs/img/v35/t/<key>.jpg.
+What may open a scene: a picture for the website (not a reference plate, not a 400 px preview), at least 1000 px on its longer
+side. A scene's own picture comes first; a picture shared by many scenes is used where it fits best (its first `for`)."""
+import json, pathlib, re, shutil
+from PIL import Image
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+V70 = ROOT / 'data' / 'research' / 'v70'
+PIC_DIR = ROOT / 'data' / 'research' / 'v35' / 'pictures'
+WEB = ROOT / 'docs' / 'img' / 'v35'
+STORIES = ROOT / 'data' / 'research' / 'v36' / 'stories_1812.json'
+CHRONO_OUT = ROOT / 'docs' / 'img' / 'relief' / 'field' / 'pictures-war-1812.json'
+MORE = 5
+KEEP = ('key', 'page', 'inst', 'author', 'year', 'date', 'lic', 'u', 'w', 'h', 'w0', 'h0', 'title', 'cap', 'medium', 'id')
+
+def main():
+    harvest = json.load(open(V70 / 'harvest_1812.json', encoding='utf-8'))
+    spec = json.load(open(V70 / 'spec_1812.json', encoding='utf-8'))
+    rank = {re.sub(r'[^a-z0-9-]+', '-', r['key'].lower()).strip('-'): (i, r) for i, r in enumerate(spec)}
+    by_scene = {}
+    for h in harvest:
+        p = h['pic']
+        if p.get('use') == 'reference' or p.get('preview_only') or max(p.get('w') or 0, p.get('h') or 0) < 1000: continue
+        if not (PIC_DIR / f"{p['key']}.jpg").exists(): continue
+        i, row = rank.get(p['key'], (9999, {}))
+        for n, s in enumerate(row.get('for') or h.get('for') or []):
+            # order: the spec's score, then whether this scene is the picture's first (own) scene, then the spec's order
+            by_scene.setdefault(s, []).append(((-(row.get('score') or 0), n > 0, i), p))
+    for s in by_scene: by_scene[s] = [p for _, p in sorted(by_scene[s], key=lambda t: t[0])]
+    used = set()
+    def pic_of(p):
+        used.add(p['key'])
+        return {k: p[k] for k in KEEP if p.get(k) not in (None, '')}
+
+    # 1. the stories
+    d = json.load(open(STORIES, encoding='utf-8'))
+    n_pic = n_more = 0
+    for s in d['stories']:
+        for i, st in enumerate(s['steps']):
+            ps = by_scene.get(f"{s['id']}#{i}") or []
+            if not ps: continue
+            hand = isinstance(st.get('pic'), dict) and st['pic'].get('key') and not st['pic'].get('auto')
+            if not hand:
+                st['pic'] = {**pic_of(ps[0]), 'auto': 'v70'}; n_pic += 1
+            lead = st['pic'].get('key')
+            more = [pic_of(p) for p in ps if p['key'] != lead][:MORE]
+            if more: st['pics'] = [{**m, 'auto': 'v70'} for m in more]; n_more += len(more)
+            elif isinstance(st.get('pics'), list) and all(x.get('auto') for x in st['pics']): st.pop('pics')
+    json.dump(d, open(STORIES, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+    # 2. ChronoGlobe
+    out = {'about': 'Pictures of 1812 and of the epoch 1789–1815 from museums and libraries (tools/wire_pics_1812.py): for each '
+                    'chapter and beat, best first. `src` and `th` are relative to the page\'s textures folder (img/relief/).',
+           'chapters': {}, 'beats': {}}
+    for s, ps in sorted(by_scene.items()):
+        if s.startswith('ch:'): out['chapters'][re.sub(r'^ch:[a-z]?\d*-', '', s)] = [{**pic_of(p), 'src': f"../v35/{p['key']}.jpg", 'th': f"../v35/t/{p['key']}.jpg"} for p in ps]
+        elif s.startswith('frame-'): out['beats'][s] = [{**pic_of(p), 'src': f"../v35/{p['key']}.jpg", 'th': f"../v35/t/{p['key']}.jpg"} for p in ps]
+    # a chapter also shows the pictures of the epoch's events it holds (data/research/v70/epoch_1789_1815.json), after its own
+    ep = V70 / 'epoch_1789_1815.json'
+    if ep.exists():
+        for b in json.load(open(ep, encoding='utf-8')).get('beats', []):
+            bid, ch = b['beat']['id'], b['chapter']
+            have = {p['key'] for p in out['chapters'].get(ch, [])}
+            for p in out['beats'].get(bid, []):
+                if p['key'] not in have:
+                    out['chapters'].setdefault(ch, []).append({**p, 'beat': bid, 'event': b['beat'].get('what')}); have.add(p['key'])
+    CHRONO_OUT.parent.mkdir(parents=True, exist_ok=True)
+    json.dump(out, open(CHRONO_OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+
+    # 3. the files beside the website
+    (WEB / 't').mkdir(parents=True, exist_ok=True)
+    for k in sorted(used):
+        f, w, t = PIC_DIR / f'{k}.jpg', WEB / f'{k}.jpg', WEB / 't' / f'{k}.jpg'
+        if not w.exists() or w.stat().st_size != f.stat().st_size: shutil.copyfile(f, w)
+        if not t.exists() or t.stat().st_mtime < f.stat().st_mtime:
+            with Image.open(f) as im:
+                im = im.convert('RGB'); im.thumbnail((360, 360), Image.LANCZOS); im.save(t, 'JPEG', quality=78, optimize=True, progressive=True)
+    print(f"wire_pics_1812: {n_pic} story steps opened by a museum picture, {n_more} more in their strips; ChronoGlobe: "
+          f"{len(out['chapters'])} chapters, {len(out['beats'])} beats; {len(used)} files beside the website")
+
+if __name__ == '__main__':
+    main()

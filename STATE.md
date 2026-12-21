@@ -47,6 +47,28 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   v71 the v70 editions by key. Twelve epoch scenes now name their people, so Yorck and Neverovsky also become the commanders
   of their forces. A person outside the war reads «Современники эпохи» in the room. Open: the dates napoleon.org gives
   for Möckern, Wartenburg and Metternich's Dresden talk are kept out of the stops until checked.
+- **v71 (21 Dec 2026): museum pictures for 1812 and the epoch, a rights register, «Картины главы».** The candidates:
+  `data/research/v70/candidates_1812.json` (481 rows from 14 collections, each rights line quoted from the institution's own page:
+  Rijksmuseum 115, Brown's Anne S. K. Brown collection 146, LoC 51, the Met 20, Yale Art Gallery 17, NYPL 14, Paris Musées 27,
+  Landesarchiv BW 35, Cleveland, NGA, Smithsonian…) and `candidates_epoch.json` (32 for the epoch's beats: the Devil's Bridge,
+  Trafalgar, Waterloo, Madrid, the Austrian marriage, Paul I…). `build_pics_spec.py` → `spec_1812.json` (116 to harvest, best per
+  scene; curator's overrides and exclusions in the script). `tools/harvest_pics.py` gains `nga:` (the Gallery's open data on GitHub,
+  `openaccess` = 1), `si:`, `yuag:`, `cma:`, `nypl:`, `brown:` (NoC-US, kept for works made before 1900), `pm:`; LoC master TIFF when
+  the service JPEG is under 2000 px; the Rijksmuseum's VisualItem; `--force`, `--quality`; reruns merge. **Harvested here: 33**
+  (Met, NGA, AIC, LoC; web copies 2000 px, q82) → `data/research/v70/harvest_1812.json`. `tools/wire_pics_1812.py` puts them into
+  the 1812 stories (`pic` + `pics`, marked `auto`; a hand-set picture is never replaced; 12 steps opened) and writes ChronoGlobe's
+  `docs/img/relief/field/pictures-war-1812.json` (12 chapters, 10 beats; a chapter also lists its epoch events' pictures) with
+  360 px thumbnails in `docs/img/v35/t/`. Site: a card with museum pictures shows «Ещё картины из музеев» (`ruMuseumGal`) instead of
+  the Wikipedia strip. ChronoGlobe: `core/pictures.ts` + lazy `ui/pictures.ts` — the tool «Картины · N» on the top strip opens the
+  chapter's pictures large with the museum label, «Источник» (object page, original, call number), arrows, swipe, thumbnails
+  (tests/pictures.test.ts). **Rights register:** `tools/rights_registry.py` → `data/research/rights/registry.json` + `REGISTRY.md`
+  (107 pictures, all open; 35 at 2000 px; 17 older story pictures still from Commons, to replace).
+  **Next (needs the network):** this session reached only *.loc.gov, *.metmuseum.org, *.nga.gov, *.si.edu, *.artic.edu,
+  data/id.rijksmuseum.nl, api.europeana.eu, raw.githubusercontent.com. The rest of the spec — Rijksmuseum images (iiif.micr.io),
+  Brown (Faber du Faur's 1812 watercolours), Yale, Cleveland, NYPL (Scotti's 1883 album), Paris Musées, Landesarchiv BW full sheets,
+  archive.org — runs as is where they are allowed:
+  `python3 -I tools/harvest_pics.py data/research/v70/spec_1812.json data/research/v70/harvest_1812.json --max 2000 --quality 82`
+  then `python3 -I tools/wire_pics_1812.py && python3 -I tools/gen_russia.py && python3 -I tools/rights_registry.py`, build, pack.
 - **v70 (21 Dec 2026): ChronoGlobe — the epoch 1789–1815 as one whole, with passages «привело к».** The film grows from 41 to 73
   scenes (1158 s): Corfu, Suvorov in Italy and the Alps, 1801, Enghien, Ulm, Trafalgar, Jena, the Berlin decree, war with Turkey,
   Eylau, Madrid and Bailén, Wagram, Schönbrunn, the State Council, the Austrian marriage, Oldenburg, Karamzin's note, the Lyceum,

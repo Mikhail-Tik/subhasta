@@ -21,18 +21,25 @@ function ruCapitalAt(r,y){const cs=(r&&r.capitals)||[];return cs.find(c=>c.ll&&(
 const ruDyn=id=>RU.dynasties.find(d=>d.id===id);
 function ruHue(id){let h=0;const s=String(id||'');for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h%360;}
 /* a picture: a Commons file (hotlinked on the website, a link out in the artifact) or the lead picture of a Wikipedia article */
-function ruPic(p,cap,wikiTitle){const ia=typeof inArtifact==='function'&&inArtifact();
+function ruPic(p,cap,wikiTitle,more){const ia=typeof inArtifact==='function'&&inArtifact();
   /* v68: a picture from a museum's or a library's open collection, kept with the website (img/v35/): the credit names the institution
      and links the object's page; a tap opens it large */
   if(p&&p.src){const capT=ruT(p.cap)||cap||'';const inst=ruT(p.inst)||'';
     if(ia)return `<p class="pic-out">${ruTT('The picture is in the collection of','Изображение — в собрании:')} <a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(inst||p.page)} ↗</a>${capT?`: ${esc(capT)}`:''}. ${ruTT('The website shows it here.','На сайте оно показано здесь.')}</p>`;
     const dot=t=>String(t||'').replace(/[.;,\s]+$/,'');const a0=String(p.author||'').split(/[,\s]/)[0];const who=a0&&capT.includes(a0)?'':[dot(p.author),p.year].filter(Boolean).join(', ');
-    return `<figure class="figure lotpic ru-fig ru-inst" style="margin:0"><button type="button" class="ru-zoom" data-ru-zoom data-src="${esc(p.src)}" data-cap="${esc(capT)}" data-author="${esc(p.author||'')}" data-year="${esc(p.year||'')}" data-lic="${esc(p.lic)}" data-page="${esc(p.page)}" data-via="${esc(inst||ruTT('The object','Объект'))}" aria-label="${esc(ruTT('Open large: ','Открыть крупно: ')+capT)}"><img src="${esc(p.src)}" alt="${esc(capT)}" loading="lazy" decoding="async"${p.w&&p.h?` width="${p.w}" height="${p.h}"`:''}></button><figcaption class="cap">${capT?`<b>${esc(capT)}</b> `:''}${who?esc(who)+'. ':''}${inst?esc(inst)+'; ':''}${esc(dot(p.lic))}; <a href="${esc(p.page)}" target="_blank" rel="noopener">${ruTT('the object','объект')} ↗</a></figcaption></figure>${ruGal(wikiTitle,null)}`;}
+    return `<figure class="figure lotpic ru-fig ru-inst" style="margin:0"><button type="button" class="ru-zoom" data-ru-zoom data-src="${esc(p.src)}" data-cap="${esc(capT)}" data-author="${esc(p.author||'')}" data-year="${esc(p.year||'')}" data-lic="${esc(p.lic)}" data-page="${esc(p.page)}" data-via="${esc(inst||ruTT('The object','Объект'))}" aria-label="${esc(ruTT('Open large: ','Открыть крупно: ')+capT)}"><img src="${esc(p.src)}" alt="${esc(capT)}" loading="lazy" decoding="async"${p.w&&p.h?` width="${p.w}" height="${p.h}"`:''}></button><figcaption class="cap">${capT?`<b>${esc(capT)}</b> `:''}${who?esc(who)+'. ':''}${inst?esc(inst)+'; ':''}${esc(dot(p.lic))}; <a href="${esc(p.page)}" target="_blank" rel="noopener">${ruTT('the object','объект')} ↗</a></figcaption></figure>${more&&more.length?ruMuseumGal(p,more):ruGal(wikiTitle,null)}`;}
   if(p&&p.file){if(ia)return `<p class="pic-out">${ruTT('The picture is on','Картинка — на')} <a href="${esc(p.page)}" target="_blank" rel="noopener">Wikimedia Commons ↗</a>${p.cap||cap?`: ${esc(ruT(p.cap)||cap)}`:''}. ${ruTT('The website shows it here.','На сайте она показана здесь.')}</p>`;
     return `<figure class="figure lotpic wp ru-fig" data-commons="${esc(p.file)}" data-cm-cap="${esc((ruT(p.cap)||cap||'')+(p.year?` (${p.year})`:''))}"></figure>${ruGal(wikiTitle,p)}`;}
   if(wikiTitle&&typeof wikiFigPh==='function')return wikiFigPh(wikiTitle,cap||'',false,'ru-fig')+ruGal(wikiTitle,null);return '';}
 /* v68: under the card's picture, more pictures from the same article (wikiGalleryPh in app.js: licence read from Commons first) */
 const ruGal=(wikiTitle,p)=>wikiTitle&&typeof wikiGalleryPh==='function'?wikiGalleryPh(wikiTitle,p&&p.file):'';
+/* v70: a card with pictures from museums and libraries shows them, not Wikipedia's: the lead picture and the strip of the rest
+   (img/v35/, thumbnails in img/v35/t/), each opening large with its institution, rights line and the object's page */
+function ruMuseumGal(lead,more){const all=[lead,...(more||[])].filter(p=>p&&p.src);if(all.length<2||(typeof inArtifact==='function'&&inArtifact()))return '';const ru=ruL()==='ru';
+  const id='rmg'+(ruMuseumGal.n=(ruMuseumGal.n||0)+1);RU_MG.set(id,all.map(p=>({src:p.src,cap:ruT(p.cap)||p.title||'',author:p.author||'',date:p.date||p.year||'',lic:p.lic,page:p.page,via:ruT(p.inst)||''})));
+  return `<div class="wg" data-ru-mg="${id}"><span class="label sub">${ru?'Ещё картины из музеев':'More from museums'} · ${all.length-1}</span><div class="wg-row">${all.slice(1).map((p,i)=>`<button type="button" class="wg-th" data-ru-mg-i="${i+1}" title="${esc(ruT(p.cap)||p.title||'')}" aria-label="${esc((ru?'Открыть: ':'Open: ')+(ruT(p.cap)||p.title||''))}"><img src="${esc(p.th||p.src)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div></div>`;}
+const RU_MG=new Map();
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ru-mg-i]');if(!b)return;const g=b.closest('[data-ru-mg]');const pics=g&&RU_MG.get(g.getAttribute('data-ru-mg'));if(!pics||typeof wgOpen!=='function')return;e.preventDefault();e.stopPropagation();wgOpen(pics,+b.getAttribute('data-ru-mg-i'));},true);
 const ruWikiLink=w=>w&&(w[ruL()]||w.en)?`<a class="lnk" href="https://${w[ruL()]?ruL():'en'}.wikipedia.org/wiki/${encodeURIComponent(String(w[ruL()]||w.en).replace(/ /g,'_'))}" target="_blank" rel="noopener">${ruTT('Wikipedia','Википедия')} ↗</a>`:'';
 const ruSrc=src=>Array.isArray(src)&&src.length?`<p class="faint wd-src">${ruTT('Sources','Источники')}: ${src.slice(0,6).map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join(' · ')}</p>`:'';
 const ruFlyBtn=(ll,z,y,label)=>ll?`<button class="ru-go" data-ru-fly="${ll[0]},${ll[1]},${z||3.2},${y==null?'':y}">${label}</button>`:`<span>${label}</span>`;
@@ -137,7 +144,7 @@ function ruShowStep(){const s=RUX.story,A=RUX.api;if(!s||!A)return;const st=s.st
   const ppl=(st.people||[]).map(pid=>RU.rulers.find(r=>r.id===pid)||RU.authors.find(a=>a.id===pid)).filter(Boolean);
   const q=st.quote;
   const html=`<div class="ru-steps" aria-label="${ruTT('Steps','Шаги')}">${s.steps.map((x,i)=>`<button class="ru-sd${i===RUX.step?' on':''}" data-ru-step="${i}" aria-label="${i+1}"></button>`).join('')}</div>
-    ${ruPic(st.pic,ruT(st.h),st.wiki&&st.wiki.en)}
+    ${ruPic(st.pic,ruT(st.h),st.wiki&&st.wiki.en,st.pics)}
     <p class="ru-t">${esc(ruT(st.t))}</p>
     ${s.compareSteps&&st.note?`<div class="wd-sec"><span class="label sub">${ruTT('Source note','Об источнике')}${st.vf?` · ${esc(st.vf)}`:''}</span><p>${esc(ruT(st.note))}</p></div>`:''}
     ${peers.length?`<div class="wd-sec"><span class="label sub">${ruTT('Elsewhere in the same year','В том же году')}</span>${peers.map(({step,i})=>`<p><button class="lk" data-ru-step="${i}">${esc(ruD(step))} · ${esc(ruT(step.place))} →</button></p>`).join('')}</div>`:''}
