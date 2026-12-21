@@ -54,11 +54,12 @@
     background:rgba(9,12,18,.58);box-shadow:none;font:500 max(.8rem,12px)/1 var(--sans);color:rgba(242,236,225,.84);letter-spacing:0;transition:color .2s,background .2s}
   .cg-switch[data-mode=globe] button.cg-switch-toggle:hover{color:#D4AF37;background:rgba(212,175,55,.1)}
   .cg-switch[data-mode=globe].expanded .cg-switch-others{left:0;transform:none}
-  /* open, the strip of cities and the panel of bundles wear the sheets' glass: one look for everything that opens over the globe */
-  .cg-switch[data-mode=globe] .cg-switch-links,.cg-switch[data-mode=globe] .cg-switch-others{border-color:rgba(255,255,255,.14);border-radius:10px;
+  /* open, the strip of cities and the panel of bundles wear the sheets' glass: one look for everything that opens over the globe
+     and over a field */
+  .cg-switch .cg-switch-links,.cg-switch .cg-switch-others{border-color:rgba(255,255,255,.14);border-radius:10px;
     background:rgba(9,12,18,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:none}
-  .cg-switch[data-mode=globe] .cg-switch-links button,.cg-switch[data-mode=globe] .cg-switch-others section button{border-radius:7px;color:rgba(242,236,225,.86)}
-  .cg-switch[data-mode=globe] .cg-switch-links button:hover,.cg-switch[data-mode=globe] .cg-switch-others section button:hover{background:rgba(212,175,55,.12);color:#D4AF37}
+  .cg-switch .cg-switch-links button,.cg-switch .cg-switch-others section button{border-radius:7px;color:rgba(242,236,225,.86)}
+  .cg-switch .cg-switch-links button:hover,.cg-switch .cg-switch-others section button:hover,.cg-switch .cg-switch-links [aria-pressed=true]{background:rgba(212,175,55,.12);color:#D4AF37}
 }
 /* a picture or a sheet laid over the whole screen covers the cities' switch as well */
 body:has(.cg-pics:not([hidden])) .cg-switch{visibility:hidden}

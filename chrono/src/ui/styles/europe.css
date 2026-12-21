@@ -56,3 +56,19 @@
   .cg-filming~.eu-bar{left:auto;right:16px;top:105px}
   .cg-filming~.cg-switch.cg-switch[data-mode=field],.cg-tactics-on~.cg-switch.cg-switch[data-mode=field]{left:auto;right:16px;transform:none}
 }
+
+/* One language with the strip of tabs on a wide screen (CLAUDE.md §4: hairlines and matte glass): the reader's rail, its panel and
+   the place marks wear the sheets' glass, the strip's type and the strip's gold for what is on — no cream pill, no warm shadow */
+@media(min-width:960px) and (min-height:551px){
+  .eu-bar,.eu-panel{border-color:rgba(255,255,255,.14);background:rgba(9,12,18,.9);border-radius:10px;box-shadow:none;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+  .eu-bar{padding:3px;gap:2px;left:max(5rem,env(safe-area-inset-left,0px));top:calc(3.9rem + env(safe-area-inset-top,0px))}
+  .eu-bar button{font:500 max(.8rem,12px)/1.2 var(--sans);color:rgba(242,236,225,.84);padding:.6rem .9rem;border-radius:7px;text-align:left}
+  .eu-bar button:hover,.eu-panel button:hover{color:var(--parchment);background:rgba(242,236,225,.05)}
+  .eu-bar [aria-pressed=true],.eu-bar [data-eu=read]{color:var(--gold);background:rgba(212,175,55,.12)}
+  .eu-bar small{font:500 max(.6rem,9px)/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);text-align:left;max-width:none;padding:.55rem .9rem .35rem}
+  .eu-panel small{color:var(--gold)}
+  .eu-marks button{border-color:rgba(212,175,55,.5);background:rgba(9,12,18,.72);box-shadow:none;font:500 max(.78rem,12px)/1.2 var(--sans);padding:.3rem .7rem .3rem .35rem}
+  .eu-marks button:before{background:var(--gold);color:var(--obsidian)}
+  /* the cities' strip over a field leaves a breath under the strip of tabs */
+  .cg-switch.cg-switch[data-mode=field]{top:calc(3.9rem + env(safe-area-inset-top,0px))}
+}
