@@ -18,6 +18,26 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v78 (21 Dec 2026): ChronoGlobe — the time machine flies in from the globe, and «Фили» as its flagship 1812 scene.**
+  Arrival: choosing a 1:1 scene on the globe dives the globe camera down a great circle (`Stage.dive`, a smoothed log height with a
+  lift in its middle) into a cloud driven by the dive's own progress; the scene then comes down from the sky through a haze in its
+  own fog colour (`field3d/room/arrival.ts`: a pure planner — landing at the yard's eye or 2.4 m outside the door into the first
+  room, a descent from behind the eye on the first clear bearing, then legs across each threshold to the room's first pose;
+  `camera.arrive`, tested for every scene in `tests/arrival.test.ts`). Leaving a scene rises to 900 km. Ground: grass and earth
+  read without a repeating tile from the air (world-space macro tint, the mip mean far off); crowns break up their silhouettes.
+  **«Фили: оставить Москву, сберечь армию», 1 (13) сентября 1812** (`data/eras/timemachine/fili-1812.ts`, route `fili-1812`,
+  bundle «Отечественная война 1812 года» after Borodino): the Frolov izba with its сени and porch on a village street, the
+  council of the 1 September journal (eight names; Раевский and Уваров from the memoirs), Kutuzov in an armchair by the stove
+  facing the viewer as in Kivshenko; eight things in hand (`shapes/fili.ts`): a map of the environs with the way out through
+  Moscow to the Ryazan road, the journal, candles, the red corner, the stove's mouth, the 1808 musket with its bayonet, an
+  officer's bicorne (the Reade hat, Smolensk), Rostopchin's broadsheet № XVI. Quest «Решение в Филях», three eggs (Malasha as
+  Tolstoy's character), the vector from the report of 4 (16) Sept to 7 (19) Oct. Research `data/research/fili-1812/research.md`
+  (every fact S; archive.org and imwerden refused in that session). Hand (merged with the stage-0 reading face): the spring
+  drives its own thing (no more jumping to the last thing's place); a thing lying flat — a sheet, a map, a musket on its side —
+  comes up head (−z) at the top whichever way its long side runs; a standing sheet as `readingFace` gives it; anything else
+  face-first; HAND_MAX 1.0; `take(id)`, `hand()` and `__chrono.standalone` for scripted checks. Figures: the tailcoat open in
+  front, hair clear of the skull. Open: 1812 army dress for the figures (a schema change, the owner's decision); generals wear a
+  dark-green tailcoat for now.
 - **v77 (21 Dec 2026): the rest of the 1812 museum pictures, and the places of 1812 a century on.** The network now reaches
   Brown, the Rijksmuseum (iiif.micr.io), Yale, Cleveland, NYPL and archive.org: the v70 spec ran through. Kept **+105** (149 in
   `harvest_1812.json`), each rights line read again from the institution's own record: Brown's Anne S. K. Brown collection 39
