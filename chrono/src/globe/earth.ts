@@ -1,21 +1,39 @@
 /* globe/earth.ts — the earth itself: relief baked into the map's look, then lit by the sun of the scene.
 
-   The relief comes as a pyramid of pictures beside the page (tools/globe_tiles.py → img/relief/globe/): level 0, the whole earth in
-   one light picture, read before the first frame; level 1, the whole earth four times sharper in 32 tiles of 45°; level 2, the era's
-   theatre sixteen times sharper in tiles of 22.5°. A tile of levels 1 and 2 is read when it is in the frame and the camera is near
-   enough for its detail to tell; it is baked alone into its level's picture (its margins give the very pixels a bake of the whole
-   would) and fades in. A tile no longer wanted fades out, and its place is cleared. Which tiles are shown is a function of the
-   camera alone: once a frame's tiles are in, the frame is the same however the film came to it. */
+   The relief comes as a pyramid of pictures beside the page. Level 0 (tools/globe_tiles.py → img/relief/globe/0.jpg), the whole
+   earth in one light picture, is read before the first frame; level 1, the whole earth four times sharper in 32 tiles of 45°, as
+   the camera comes nearer. Levels 2 to 6 (tools/globe_fine.py → img/relief/globe/fine/<k>/<c>_<r>.jpg, listed in fine.json) are
+   tiles of 45° / 2^k in 512 px, from ≈ 2.4 km a pixel over all the land down to ≈ 150 m round the places of the epoch: each
+   frame asks, for points across the screen, how much ground a pixel of the screen covers there, and wants the finest tile that
+   is not finer than that (or the finest the list has there). Wanted tiles are baked, one each, into the places of one picture
+   (`fine`, 8 × 4 places of 512 px; 4 × 2 on a light device) and drawn over the coarser levels, coarse to fine, each fading in;
+   a tile no longer wanted fades out and gives its place to the next. Which tiles are shown is a function of the camera alone:
+   once a frame's tiles are in, the frame is the same however the film came to it. */
 import * as THREE from 'three';
 import { llToVec, vecToLl } from '../core/math';
 import { BAKE_FRAG, CLEAR_FRAG, EARTH_FRAG, EARTH_VERT, QUAD_VERT } from './shaders';
 
-const TILE_DEG = 22.5;          // level 2: the atlas's close tiles, 16 columns by 8 rows, 1024 px each
 const L1 = { cols: 8, rows: 4, px: 512 };   // level 1: 45° tiles of the 4096 × 2048 earth
-const MARGIN = 16;              // px of a tile's own level round each tile of levels 1 and 2
+const MARGIN = 16;              // px of a tile's own level round each tile of levels 1 to 6
 const FADE_S = 0.45;
-/** Under this distance of the camera (km) a level's detail tells on the screen. */
-const NEAR_KM = { high: 20000, near: 7000 };
+/** Under this distance of the camera (km) level 1's detail tells on the screen. */
+const NEAR_KM = { high: 20000 };
+/** Levels 2–6: 45° / 2^k a tile, 512 px; the places for them in one picture (desktop, light device). */
+const FINE = { px: 512, levels: [2, 3, 4, 5, 6], slots: { cols: 8, rows: 4 }, lightSlots: { cols: 4, rows: 2 } };
+export const MAX_SLOTS = 32;
+/** km of ground a pixel of a level-k tile covers north–south */
+export const kmPerPx = (k: number): number => ((k === 1 ? 45 : 45 / 2 ** k) / FINE.px) * 111.32;   /* level 1: 45° in 512 px */
+/** The finest level not finer than the screen needs, where a pixel of the screen covers `footprintKm`: a tile may be drawn at up
+ *  to 1.5 times its size before it is the blur it was meant to cure. */
+export function levelFor(footprintKm: number): number {
+  for (const k of [1, ...FINE.levels]) if (kmPerPx(k) <= footprintKm * 1.5) return k;
+  return FINE.levels[FINE.levels.length - 1]!;
+}
+/** The tile of level k under a point: its column from 180° W and its row from the north pole. */
+export function tileAt(k: number, lat: number, lng: number): { c: number; r: number } {
+  const d = 45 / 2 ** k, n = Math.round(360 / d), m = Math.round(180 / d);
+  return { c: Math.min(n - 1, Math.max(0, Math.floor((lng + 180) / d))), r: Math.min(m - 1, Math.max(0, Math.floor((90 - lat) / d))) };
+}
 
 export interface Theatre { west: number; east: number; south: number; north: number }
 
@@ -36,7 +54,7 @@ function load(url: string): Promise<THREE.Texture> {
 /** A rectangle in uv (u0, v0, u1, v1), v from the south. */
 type Rect = [number, number, number, number];
 interface Tile {
-  key: string; level: 1 | 2; c: number; r: number;
+  key: string; level: number; c: number; r: number;
   /** where it lies on the whole earth's uv, and in its level's picture (px, from the picture's lower left) */
   world: Rect; px: { x: number; y: number; w: number; h: number };
   /** its picture: not asked for, on its way, in (until baked, or kept as the hillshade of the theatre's tiles) */
@@ -44,6 +62,8 @@ interface Tile {
   /** its place in its level's picture: empty, or baked from its picture */
   baked: boolean;
   want: boolean; fade: number;
+  /** levels 2–6: its place in the fine picture, and how much the frame wants it (the more points of the screen, the more) */
+  slot?: number; weight?: number;
 }
 
 export class Earth {
@@ -57,10 +77,14 @@ export class Earth {
   private renderer: THREE.WebGLRenderer | null = null;
   private base = '';
   private high: THREE.WebGLRenderTarget | null = null;
-  private near: THREE.WebGLRenderTarget | null = null;
-  private nearBlock = { c0: 0, r0: 0, cols: 0, rows: 0 };
+  private fine: THREE.WebGLRenderTarget | null = null;
+  private fineGrid = FINE.slots;
+  private slots: (Tile | null)[] = [];
+  /** the tiles of levels 2–6 the list has: `k:c_r` → present; null until the list is read */
+  private fineList: Set<string> | null = null;
+  private fineAsked = false;
   private readonly fadeHigh = new THREE.DataTexture(new Uint8Array(L1.cols * L1.rows * 4), L1.cols, L1.rows);
-  private fadeNear = new THREE.DataTexture(new Uint8Array(4), 1, 1);
+  private readonly buffer = new THREE.Vector2();
   private readonly tiles = new Map<string, Tile>();
   private last = 0;
   private changed = false;
@@ -70,12 +94,15 @@ export class Earth {
   constructor() {
     const blank = new THREE.DataTexture(new Uint8Array(4), 1, 1);
     blank.needsUpdate = true;
-    for (const t of [this.fadeHigh, this.fadeNear]) { t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.needsUpdate = true; }
+    for (const t of [this.fadeHigh]) { t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.needsUpdate = true; }
     this.material = new THREE.ShaderMaterial({
       vertexShader: EARTH_VERT, fragmentShader: EARTH_FRAG,
       uniforms: {
         baked: { value: null }, bakedHigh: { value: blank }, fadeHigh: { value: this.fadeHigh }, highOn: { value: 0 },
-        bakedNear: { value: blank }, fadeNear: { value: this.fadeNear }, nearRect: { value: new THREE.Vector4(0, 0, 1, 1) }, nearOn: { value: 0 },
+        fineAtlas: { value: blank }, fineOn: { value: 0 },
+        fineRect: { value: Array.from({ length: MAX_SLOTS }, () => new THREE.Vector4(0, 0, 0, 0)) },
+        fineAt: { value: Array.from({ length: MAX_SLOTS }, () => new THREE.Vector4(0, 0, 0, 0)) },
+        fineFade: { value: new Array<number>(MAX_SLOTS).fill(0) },
         sun: { value: new THREE.Vector3(1, 0, 0) }, camP: { value: new THREE.Vector3() },
         haze: { value: new THREE.Vector3(0.7, 0.6, 0.5) }, tint: { value: new THREE.Vector3(0.56, 0.52, 0.42) },
         snow: { value: 0 }, saturation: { value: 1 }, exposure: { value: 1 },
@@ -85,7 +112,8 @@ export class Earth {
     const v4 = (): { value: THREE.Vector4 } => ({ value: new THREE.Vector4(0, 0, 1, 1) });
     this.bakeMat = new THREE.ShaderMaterial({
       vertexShader: QUAD_VERT, fragmentShader: BAKE_FRAG, depthTest: false, depthWrite: false,
-      uniforms: { map: { value: null }, shade: { value: null }, texel: { value: new THREE.Vector2() }, spread: { value: 2.2 }, rect: v4(), mapRect: v4(), shadeWorld: v4(), shadeTex: v4() },
+      uniforms: { map: { value: null }, shade: { value: null }, texel: { value: new THREE.Vector2() }, spread: { value: 2.2 }, rect: v4(), mapRect: v4(), shadeWorld: v4(), shadeTex: v4(),
+        shadeStep: { value: new THREE.Vector2(1 / 4096, 1 / 2048) } },
     });
     this.clearMat = new THREE.ShaderMaterial({ vertexShader: QUAD_VERT, fragmentShader: CLEAR_FRAG, depthTest: false, depthWrite: false });
     this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.bakeMat);
@@ -95,8 +123,17 @@ export class Earth {
 
   get uniforms(): THREE.ShaderMaterial['uniforms'] { return this.material.uniforms; }
   /** A tile the frame wants is still on its way, or one is fading: the page keeps drawing (or, a test, keeps waiting). */
-  get pending(): boolean { for (const t of this.tiles.values()) if (t.want && !t.baked && !t.failed) return true; return false; }
-  get fading(): boolean { for (const t of this.tiles.values()) if (t.px.w && (t.fade !== (t.want && t.baked ? 1 : 0) || (t.fade === 0 && t.baked && !t.want))) return true; return false; }
+  get pending(): boolean {
+    for (const t of this.tiles.values()) if (t.want && !t.baked && !t.failed && (t.level === 1 ? t.px.w > 0 : t.slot !== undefined)) return true;
+    return !!this.fine && this.fineAsked && !this.fineList;
+  }
+  get fading(): boolean {
+    for (const t of this.tiles.values()) {
+      if (t.level === 1) { if (t.px.w && (t.fade !== (t.want && t.baked ? 1 : 0) || (t.fade === 0 && t.baked && !t.want))) return true; }
+      else if (t.slot !== undefined && t.fade !== (t.want && t.baked ? 1 : 0)) return true;
+    }
+    return false;
+  }
   /** Something came in since the last frame: draw again. */
   get refining(): boolean { return this.changed || this.fading; }
 
@@ -122,29 +159,15 @@ export class Earth {
           px: { x: c * L1.px, y: (L1.rows - 1 - r) * L1.px, w: L1.px, h: L1.px }, src: null, reading: false, failed: false, baked: false, want: false, fade: 0 });
       }
     }
-    /* level 2: the theatre's tiles, at most two by two, in one picture over it */
-    if (theatre && max >= 2048) {
-      const col = (lng: number): number => Math.min(15, Math.max(0, Math.floor((lng + 180) / TILE_DEG)));
-      const row = (lat: number): number => Math.min(7, Math.max(0, Math.floor((90 - lat) / TILE_DEG)));
-      const [c0, c1] = closeTiles(col(theatre.west), col(theatre.east), theatre.west, theatre.east, (k) => [k * TILE_DEG - 180, (k + 1) * TILE_DEG - 180]);
-      const [r0, r1] = closeTiles(row(theatre.north), row(theatre.south), theatre.south, theatre.north, (k) => [90 - (k + 1) * TILE_DEG, 90 - k * TILE_DEG]);
-      const cols = c1 - c0 + 1, rows = r1 - r0 + 1;
-      this.nearBlock = { c0, r0, cols, rows };
-      this.near = this.target(cols * 1024, rows * 1024, false);
-      this.fadeNear.dispose();
-      this.fadeNear = new THREE.DataTexture(new Uint8Array(cols * rows * 4), cols, rows);
-      this.fadeNear.magFilter = THREE.NearestFilter; this.fadeNear.minFilter = THREE.NearestFilter; this.fadeNear.needsUpdate = true;
-      this.material.uniforms.fadeNear!.value = this.fadeNear;
-      this.material.uniforms.bakedNear!.value = this.near.texture;
-      (this.material.uniforms.nearRect!.value as THREE.Vector4).set((c0 * TILE_DEG) / 360, 1 - (r1 + 1) / 8, ((c1 + 1) * TILE_DEG) / 360, 1 - r0 / 8);
-      this.material.uniforms.nearOn!.value = 1;
-      for (let c = c0; c <= c1; c++) for (let r = r0; r <= r1; r++) {
-        this.tiles.set(`2:${c}_${r}`, { key: `2:${c}_${r}`, level: 2, c, r, world: [c / 16, 1 - (r + 1) / 8, (c + 1) / 16, 1 - r / 8],
-          px: { x: (c - c0) * 1024, y: (r1 - r) * 1024, w: 1024, h: 1024 }, src: null, reading: false, failed: false, baked: false, want: false, fade: 0 });
-      }
-      /* the level-1 tiles the theatre lies on carry its hillshade */
-      for (const t of [...this.tiles.values()]) if (t.level === 2) this.parentOf(t);
+    /* levels 2–6: one picture of places for the tiles the camera wants, empty until they come */
+    if (max >= 2048) {
+      this.fineGrid = !light && max >= 4096 ? FINE.slots : FINE.lightSlots;
+      this.fine = this.target(this.fineGrid.cols * FINE.px, this.fineGrid.rows * FINE.px, false, false);
+      this.slots = new Array<Tile | null>(this.fineGrid.cols * this.fineGrid.rows).fill(null);
+      this.material.uniforms.fineAtlas!.value = this.fine.texture;
+      this.material.uniforms.fineOn!.value = 1;
     }
+    void theatre;
     this.last = performance.now() / 1000;
     onStep(1);
   }
@@ -154,38 +177,92 @@ export class Earth {
     const now = performance.now() / 1000, dt = Math.min(0.1, Math.max(0, now - this.last));
     this.last = now;
     this.changed = false;
-    if (!this.tiles.size) return;
-    const seen = this.inView(camera);
-    let high = false, near = false;
+    if (!this.tiles.size && !this.fine) return;
+    const { seen, fine } = this.inView(camera, distanceKm);
+    let high = false, slotsMoved = false;
     for (const t of this.tiles.values()) {
-      if (t.px.w === 0) continue;                 /* a hillshade only (a device without level 1) */
-      t.want = seen.has(t.key) && (t.level === 1 ? distanceKm < NEAR_KM.high : distanceKm < NEAR_KM.near);
+      if (t.level !== 1 || t.px.w === 0) continue;   /* the fine tiles below; a hillshade-only tile is never drawn */
+      t.want = seen.has(t.key) && distanceKm < NEAR_KM.high;
       if (t.want && !t.baked && !t.failed) this.read(t);
       const goal = t.want && t.baked ? 1 : 0;
       if (t.fade !== goal) {
         t.fade = goal > t.fade ? Math.min(goal, t.fade + dt / FADE_S) : Math.max(goal, t.fade - dt / FADE_S);
-        if (t.level === 1) high = true; else near = true;
-      } else if (goal === 0 && t.baked && !t.want) {
-        /* faded out: its place goes back to empty, so that the picture holds only what a frame wants */
-        this.clear(t);
-      }
+        high = true;
+      } else if (goal === 0 && t.baked && !t.want) this.clear(t);
     }
-    if (high) this.writeFades(1);
-    if (near) this.writeFades(2);
+    if (this.fine) slotsMoved = this.updateFine(fine, dt);
+    if (high) this.writeFades();
+    if (slotsMoved) this.writeSlots();
   }
 
-  /** The tiles a camera sees: those its rays through a grid of the screen meet, and those with a point in the frame. */
-  private inView(camera: THREE.PerspectiveCamera): Set<string> {
-    const seen = new Set<string>();
-    const add = (lat: number, lng: number): void => {
-      const c1 = Math.min(L1.cols - 1, Math.max(0, Math.floor((lng + 180) / 45))), r1 = Math.min(L1.rows - 1, Math.max(0, Math.floor((90 - lat) / 45)));
-      seen.add(`1:${c1}_${r1}`);
-      const c2 = Math.min(15, Math.max(0, Math.floor((lng + 180) / TILE_DEG))), r2 = Math.min(7, Math.max(0, Math.floor((90 - lat) / TILE_DEG)));
-      seen.add(`2:${c2}_${r2}`);
-    };
+  /** Levels 2–6: the wanted tiles get places (the most wanted first), are read and baked, fade in; the others fade out and give
+   *  their places back. True when a place's tile or fading changed (the uniforms are written again). */
+  private updateFine(want: Map<string, number>, dt: number): boolean {
+    let moved = false;
+    for (const t of this.tiles.values()) if (t.level >= 2) { t.want = want.has(t.key); t.weight = want.get(t.key) ?? 0; }
+    /* a new wanted tile is known by its key; the list says whether it exists at all */
+    for (const [key, weight] of want) {
+      if (this.tiles.has(key)) continue;
+      const [k, cr] = key.split(':'), [c, r] = cr!.split('_').map(Number) as [number, number], level = Number(k), d = 45 / 2 ** level;
+      const u0 = (c * d) / 360, u1 = ((c + 1) * d) / 360, v1 = 1 - (r * d) / 180, v0 = 1 - ((r + 1) * d) / 180;
+      this.tiles.set(key, { key, level, c, r, world: [u0, v0, u1, v1], px: { x: 0, y: 0, w: FINE.px, h: FINE.px }, src: null, reading: false, failed: false, baked: false, want: true, fade: 0, weight });
+    }
+    /* places: the tiles already in one keep it; the most wanted of the rest take the free ones, or those of tiles faded out */
+    const wanted = [...this.tiles.values()].filter((t) => t.level >= 2 && t.want && !t.failed).sort((p, q) => (q.weight ?? 0) - (p.weight ?? 0) || p.level - q.level);
+    for (const t of wanted.slice(0, this.slots.length)) {
+      if (t.slot !== undefined) continue;
+      let free = this.slots.findIndex((x) => x === null);
+      if (free < 0) free = this.slots.findIndex((x) => !!x && !x.want && x.fade === 0);
+      if (free < 0) break;
+      const old = this.slots[free];
+      if (old) { old.slot = undefined; old.baked = false; this.drop(old); }
+      this.slots[free] = t; t.slot = free;
+      const sc = free % this.fineGrid.cols, sr = Math.floor(free / this.fineGrid.cols);
+      t.px = { x: sc * FINE.px, y: sr * FINE.px, w: FINE.px, h: FINE.px };
+      moved = true;
+    }
+    for (const t of this.slots) {
+      if (!t) continue;
+      if (t.want && !t.baked && !t.failed) this.read(t);
+      const goal = t.want && t.baked ? 1 : 0;
+      if (t.fade !== goal) {
+        t.fade = goal > t.fade ? Math.min(goal, t.fade + dt / FADE_S) : Math.max(goal, t.fade - dt / FADE_S);
+        moved = true;
+      }
+    }
+    /* tiles neither wanted nor placed are forgotten (their pictures were let go once baked) */
+    for (const t of [...this.tiles.values()]) if (t.level >= 2 && !t.want && t.slot === undefined && !t.reading) { this.drop(t); this.tiles.delete(t.key); }
+    return moved;
+  }
+  private drop(t: Tile): void { t.src?.dispose(); t.src = null; }
+
+  /** The uniforms of the fine places, coarse to fine, so that a finer tile is drawn over a coarser one. */
+  private writeSlots(): void {
+    const u = this.material.uniforms, rect = u.fineRect!.value as THREE.Vector4[], at = u.fineAt!.value as THREE.Vector4[], fade = u.fineFade!.value as number[];
+    const placed = this.slots.filter((t): t is Tile => !!t && t.baked).sort((p, q) => p.level - q.level);
+    const W = this.fineGrid.cols * FINE.px, H = this.fineGrid.rows * FINE.px;
+    for (let i = 0; i < MAX_SLOTS; i++) {
+      const t = placed[i];
+      if (!t) { fade[i] = 0; continue; }
+      rect[i]!.set(...t.world);
+      at[i]!.set(t.px.x / W, t.px.y / H, FINE.px / W, FINE.px / H);
+      fade[i] = t.fade;
+    }
+    this.changed = true;
+  }
+
+  /** The tiles a camera sees: level 1's, those its rays through a grid of the screen meet, and those with a point in the frame;
+   *  levels 2–6, for each ray, the tile the ground there needs, weighted by the rays that want it (the middle of the screen more). */
+  private inView(camera: THREE.PerspectiveCamera, distanceKm: number): { seen: Set<string>; fine: Map<string, number> } {
+    const seen = new Set<string>(), fine = new Map<string, number>();
     const o = camera.position;
-    for (let i = 0; i <= 12; i++) for (let j = 0; j <= 8; j++) {
-      this.v.set(i / 6 - 1, j / 4 - 1, 0.5).unproject(camera);
+    const rows = this.renderer ? this.renderer.getDrawingBufferSize(this.buffer).y : 1080;
+    const perPx = (2 * Math.tan((camera.fov * Math.PI) / 360)) / Math.max(1, rows) / camera.zoom;
+    const list = this.fineList;
+    if (this.fine && !this.fineAsked && distanceKm < 9000) this.askList();
+    const GX = 16, GY = 10;
+    for (let i = 0; i <= GX; i++) for (let j = 0; j <= GY; j++) {
+      this.v.set((2 * i) / GX - 1, (2 * j) / GY - 1, 0.5).unproject(camera);
       this.d.copy(this.v).sub(o).normalize();
       const b = o.dot(this.d), disc = b * b - (o.lengthSq() - 1);
       if (disc < 0) continue;
@@ -193,11 +270,23 @@ export class Earth {
       if (t <= 0) continue;
       this.v.copy(o).addScaledVector(this.d, t);
       const at = vecToLl([this.v.x, this.v.y, this.v.z]);
-      add(at.lat, at.lng);
+      const c1 = Math.min(L1.cols - 1, Math.max(0, Math.floor((at.lng + 180) / 45))), r1 = Math.min(L1.rows - 1, Math.max(0, Math.floor((90 - at.lat) / 45)));
+      seen.add(`1:${c1}_${r1}`);
+      if (!list) continue;
+      /* the ground a pixel covers here: the distance along the ray, times a pixel's angle, widened by the slant of the ground */
+      const slant = Math.max(0.2, -this.d.dot(this.v));
+      const km = (t * 6371 * perPx) / Math.sqrt(slant);
+      for (let k = levelFor(km); k >= 2; k--) {
+        const { c, r } = tileAt(k, at.lat, at.lng), key = `${k}:${c}_${r}`;
+        if (!list.has(key)) continue;
+        const middle = 1 + 2 * (1 - Math.hypot((2 * i) / GX - 1, (2 * j) / GY - 1) / Math.SQRT2);
+        fine.set(key, (fine.get(key) ?? 0) + middle);
+        break;
+      }
     }
-    /* a tile smaller than the grid's step, or seen only at the limb: a point of it on the near side (p · eye > 1) inside the frame */
+    /* a level-1 tile smaller than the grid's step, or seen only at the limb: a point of it on the near side inside the frame */
     for (const t of this.tiles.values()) {
-      if (t.px.w === 0 || seen.has(t.key)) continue;
+      if (t.level !== 1 || t.px.w === 0 || seen.has(t.key)) continue;
       const [u0, v0, u1, v1] = t.world;
       for (let i = 0; i <= 4 && !seen.has(t.key); i++) for (let j = 0; j <= 4; j++) {
         const p = llToVec((v0 + (v1 - v0) * j / 4) * 180 - 90, (u0 + (u1 - u0) * i / 4) * 360 - 180);
@@ -207,87 +296,71 @@ export class Earth {
         if (Math.abs(this.v.x) <= 1.02 && Math.abs(this.v.y) <= 1.02 && this.v.z < 1) { seen.add(t.key); break; }
       }
     }
-    return seen;
+    return { seen, fine };
+  }
+  /** The list of the fine tiles, read once the camera first comes near enough to want one; a page without it has levels 0–1. */
+  private askList(): void {
+    this.fineAsked = true;
+    void fetch(`${this.base}globe/fine.json`).then((r) => (r.ok ? r.json() : null)).then((m: { tiles?: Record<string, string[]> } | null) => {
+      const set = new Set<string>();
+      for (const [k, list] of Object.entries(m?.tiles ?? {})) for (const cr of list) set.add(`${k}:${cr}`);
+      this.fineList = set;
+      this.changed = true;
+    }, () => { this.fineList = new Set(); });
   }
 
-  /** A wanted tile's picture is asked for (and, for level 2, the level-1 tile under it, whose hillshade it is baked with), after the
-   *  frame that wanted it is drawn (the first screen is weighed up to its first frame); it is baked when all of it is in. */
+  /** A wanted tile's picture is asked for, after the frame that wanted it is drawn (the first screen is weighed up to its first
+   *  frame); it is baked when it is in. */
   private read(t: Tile): void {
-    const parent = t.level === 2 ? this.parentOf(t) : null;
-    if (t.src && (!parent || parent.src)) { this.tryBake(t); return; }
-    for (const k of [t, parent]) {
-      if (!k || k.src || k.reading || k.failed) continue;
-      k.reading = true;
-      void Promise.resolve().then(() => load(`${this.base}globe/${k.level}/${k.c}_${k.r}.jpg`)).then((tex) => {
-        k.reading = false; k.src = tex;
-        /* the tiles waiting for this picture: itself, and the theatre's tiles on it */
-        for (const w of this.tiles.values()) if (w.want && !w.baked && (w === k || (w.level === 2 && this.parentOf(w) === k))) this.tryBake(w);
-        if (!k.baked) this.release(k);
-        this.changed = true;
-      }, (e: unknown) => { k.reading = false; k.failed = true; console.warn(`Плитка рельефа ${k.key} не загрузилась.`, e); });
-    }
-  }
-  /** The level-1 tile a level-2 tile lies on: its hillshade. */
-  private parentOf(t: Tile): Tile | null {
-    if (t.level === 1) return null;
-    const c = Math.floor(t.c / 2), r = Math.floor(t.r / 2);
-    let p = this.tiles.get(`1:${c}_${r}`) ?? this.tiles.get(`h:${c}_${r}`);
-    if (!p) {
-      /* a device without level 1 still reads the theatre's hillshade from level 1's tiles */
-      p = { key: `h:${c}_${r}`, level: 1, c, r, world: [c / 8, 1 - (r + 1) / 4, (c + 1) / 8, 1 - r / 4], px: { x: 0, y: 0, w: 0, h: 0 },
-        src: null, reading: false, failed: false, baked: false, want: false, fade: 0 };
-      this.tiles.set(p.key, p);
-    }
-    return p;
-  }
-  /** A level-1 tile under the theatre keeps its picture once read: its hillshade is the theatre tiles'. */
-  private keeps(t: Tile): boolean {
-    if (t.level !== 1) return false;
-    for (const k of this.tiles.values()) if (k.level === 2 && this.parentOf(k) === t) return true;
-    return false;
+    if (t.src) { this.tryBake(t); return; }
+    if (t.reading || t.failed) return;
+    t.reading = true;
+    const url = t.level === 1 ? `${this.base}globe/1/${t.c}_${t.r}.jpg` : `${this.base}globe/fine/${t.level}/${t.c}_${t.r}.jpg`;
+    void Promise.resolve().then(() => load(url)).then((tex) => {
+      t.reading = false;
+      if (t.level >= 2 && !this.tiles.has(t.key)) { tex.dispose(); return; }   /* forgotten on the way */
+      t.src = tex;
+      if (t.want && !t.baked) this.tryBake(t);
+      if (!t.baked) this.release(t);
+      this.changed = true;
+    }, (e: unknown) => { t.reading = false; t.failed = true; console.warn(`Плитка рельефа ${t.key} не загрузилась.`, e); });
   }
   private tryBake(t: Tile): void {
-    const target = t.level === 1 ? this.high : this.near;
-    if (!this.renderer || !target || !t.src || t.baked || t.px.w === 0) return;
-    const ext = (w: Rect): Rect => [w[0] - MARGIN / 4096, w[1] - MARGIN / 2048, w[2] + MARGIN / 4096, w[3] + MARGIN / 2048];
-    if (t.level === 1) {
-      /* the relief's 512 px and its margins over its hillshade's: 544 × 1088 */
-      const w = L1.px + 2 * MARGIN, h = 2 * w, m = MARGIN / w, mh = MARGIN / h;
-      this.bake(target, t.px, t.src, t.src, [m, 0.5 + mh, 1 - m, 1 - mh], t.world, ext(t.world), [0, 0, 1, 0.5], [1 / w, 1 / h]);
-    } else {
-      const p = this.parentOf(t)!;
-      if (!p.src) return;                        /* its hillshade is still on its way: baked when that comes */
-      const w = 1024 + 2 * MARGIN, m = MARGIN / w;
-      this.bake(target, t.px, t.src, p.src, [m, m, 1 - m, 1 - m], t.world, ext(p.world), [0, 0, 1, 0.5], [1 / w, 1 / w]);
-    }
+    const target = t.level === 1 ? this.high : this.fine;
+    if (!this.renderer || !target || !t.src || t.baked || t.px.w === 0 || (t.level >= 2 && t.slot === undefined)) return;
+    const cols = t.level === 1 ? 4096 : 360 / (45 / 2 ** t.level) * FINE.px, rows = cols / 2;
+    const ext = (w: Rect): Rect => [w[0] - MARGIN / cols, w[1] - MARGIN / rows, w[2] + MARGIN / cols, w[3] + MARGIN / rows];
+    /* the relief's 512 px and its margins over its hillshade's: 544 × 1088 */
+    const w = FINE.px + 2 * MARGIN, h = 2 * w, m = MARGIN / w, mh = MARGIN / h;
+    const step: [number, number] = t.level === 1 ? [1 / 4096, 1 / 2048] : [1 / cols, 1 / rows];
+    this.bake(target, t.px, t.src, t.src, [m, 0.5 + mh, 1 - m, 1 - mh], t.world, ext(t.world), [0, 0, 1, 0.5], [1 / w, 1 / h], 2.2, step);
     t.baked = true;
     this.release(t);
     this.changed = true;
+    if (t.level >= 2) this.writeSlots();
   }
   private release(t: Tile): void {
-    if (t.src && !this.keeps(t)) { t.src.dispose(); t.src = null; }
+    if (t.src) { t.src.dispose(); t.src = null; }
   }
   private clear(t: Tile): void {
-    const target = t.level === 1 ? this.high : this.near;
-    if (target) this.draw(target, t.px, this.clearMat);
+    if (this.high) this.draw(this.high, t.px, this.clearMat);
     t.baked = false;
     this.changed = true;
   }
-  private writeFades(level: 1 | 2): void {
-    const tex = level === 1 ? this.fadeHigh : this.fadeNear, data = tex.image.data as Uint8Array;
+  private writeFades(): void {
+    const tex = this.fadeHigh, data = tex.image.data as Uint8Array;
     for (const t of this.tiles.values()) {
-      if (t.level !== level || t.px.w === 0) continue;
-      const x = level === 1 ? t.c : t.c - this.nearBlock.c0;
-      const y = level === 1 ? L1.rows - 1 - t.r : this.nearBlock.rows - 1 - (t.r - this.nearBlock.r0);
-      const k = (y * tex.image.width + x) * 4;
+      if (t.level !== 1 || t.px.w === 0) continue;
+      const k = ((L1.rows - 1 - t.r) * tex.image.width + t.c) * 4;
       data[k] = data[k + 1] = data[k + 2] = data[k + 3] = Math.round(t.fade * 255);
     }
     tex.needsUpdate = true;
   }
 
-  private target(w: number, h: number, wrap: boolean): THREE.WebGLRenderTarget {
+  private target(w: number, h: number, wrap: boolean, mips = true): THREE.WebGLRenderTarget {
     const target = new THREE.WebGLRenderTarget(w, h, {
-      minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: true, depthBuffer: false,
+      /* the fine picture has no mipmaps: its places are separate tiles (a mip would mix neighbours), each drawn near its own size */
+      minFilter: mips ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: mips, depthBuffer: false,
       wrapS: wrap ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping, wrapT: THREE.ClampToEdgeWrapping,
     });
     target.texture.anisotropy = Math.min(8, this.renderer?.capabilities.getMaxAnisotropy() ?? 1);
@@ -296,8 +369,9 @@ export class Earth {
   }
   /** One bake: `mapRect` of the relief's picture onto `px` of the target, which is `rect` of the earth; the hillshade is `shadeTex` of
    *  its picture and covers `shadeWorld` of the earth; `texel` is a pixel of the relief's picture in its uv. */
-  private bake(target: THREE.WebGLRenderTarget, px: Tile['px'], map: THREE.Texture, shade: THREE.Texture, mapRect: Rect, rect: Rect, shadeWorld: Rect, shadeTex: Rect, texel: [number, number], spread = 2.2): void {
+  private bake(target: THREE.WebGLRenderTarget, px: Tile['px'], map: THREE.Texture, shade: THREE.Texture, mapRect: Rect, rect: Rect, shadeWorld: Rect, shadeTex: Rect, texel: [number, number], spread = 2.2, shadeStep: [number, number] = [1 / 4096, 1 / 2048]): void {
     const u = this.bakeMat.uniforms;
+    (u.shadeStep!.value as THREE.Vector2).set(shadeStep[0], shadeStep[1]);
     u.map!.value = map; u.shade!.value = shade;
     (u.texel!.value as THREE.Vector2).set(texel[0], texel[1]);
     u.spread!.value = spread;
@@ -330,7 +404,8 @@ export class Earth {
     this.targets = [];
     for (const t of this.tiles.values()) t.src?.dispose();
     this.tiles.clear();
-    this.fadeHigh.dispose(); this.fadeNear.dispose();
+    this.fadeHigh.dispose();
+    this.slots = [];
     this.bakeMat.dispose(); this.clearMat.dispose(); this.quad.geometry.dispose();
     this.mesh.geometry.dispose();
     this.material.dispose();

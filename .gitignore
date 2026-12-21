@@ -9,3 +9,4 @@ data/nga_subset_raw.json
 shots*/
 __pycache__/
 *.log
+data/raw_dem/

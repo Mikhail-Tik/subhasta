@@ -19,6 +19,7 @@ uniform vec2 texel;           /* a pixel of the relief's picture, in its uv */
 uniform float spread;         /* the step of the water's and the rivers' look-round, in those pixels: 2.2 at 4096 px the earth, as many 4k pixels at any level */
 uniform vec4 rect;            /* where this piece lies on the whole earth: u0, v0, u1, v1 */
 uniform vec4 mapRect, shadeWorld, shadeTex;
+uniform vec2 shadeStep;      /* a pixel of the hillshade's own level in the earth's uv: (1/4096, 1/2048) for levels 0–1, finer below */
 varying vec2 vUv;
 float lum(vec3 c){ return dot(c, vec3(.299, .587, .114)); }
 float wm(vec2 u){ vec3 c = texture2D(map, u).rgb; return smoothstep(.012, .075, c.b - max(c.r, c.g)); }
@@ -33,7 +34,7 @@ void main(){
   vec2 sk = (shadeTex.zw - shadeTex.xy) / (shadeWorld.zw - shadeWorld.xy);
   vec2 sp = shadeTex.xy + (su - shadeWorld.xy) * sk;
   float sr = 0.0;
-  for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) sr += texture2D(shade, sp + vec2(float(i) / 4096.0, float(j) / 2048.0) * 1.3 * sk).r;
+  for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) sr += texture2D(shade, sp + vec2(float(i), float(j)) * shadeStep * 1.3 * sk).r;
   sr /= 9.0;
   float wa = 0.0;
   vec3 avg = vec3(0.0);
@@ -85,9 +86,12 @@ void main(){ vUv = uv; vP = position; gl_Position = projectionMatrix * modelView
    read on every pixel, so that the screen's derivatives — the pictures' sharpness — are the same wherever a tile ends */
 export const EARTH_FRAG = /* glsl */ `
 precision highp float;
-uniform sampler2D baked, bakedHigh, fadeHigh, bakedNear, fadeNear;
-uniform vec4 nearRect;        /* the theatre of the era, kept sharper: u0, v0, u1, v1 */
-uniform float nearOn, highOn;
+uniform sampler2D baked, bakedHigh, fadeHigh, fineAtlas;
+#define FINE_SLOTS 32
+uniform vec4 fineRect[FINE_SLOTS];   /* levels 2–6: where each place's tile lies on the earth (u0, v0, u1, v1), coarse to fine */
+uniform vec4 fineAt[FINE_SLOTS];     /* and where it lies in the fine picture (x, y, w, h in its uv) */
+uniform float fineFade[FINE_SLOTS];
+uniform float fineOn, highOn;
 uniform vec3 sun, camP, haze, tint;
 uniform float snow, saturation, exposure;
 varying vec2 vUv; varying vec3 vP;
@@ -96,11 +100,18 @@ void main(){
   vec3 n = normalize(vP);
   vec4 b = texture2D(baked, vUv);
   b = mix(b, texture2D(bakedHigh, vUv), highOn * texture2D(fadeHigh, vUv).r);
-  vec2 p = (vUv - nearRect.xy) / (nearRect.zw - nearRect.xy);
-  vec2 pc = clamp(p, 0., 1.);
-  float inside = step(0., p.x) * step(p.x, 1.) * step(0., p.y) * step(p.y, 1.);
-  float e = smoothstep(0., .04, p.x) * smoothstep(1., .96, p.x) * smoothstep(0., .04, p.y) * smoothstep(1., .96, p.y);
-  b = mix(b, texture2D(bakedNear, pc), nearOn * inside * e * texture2D(fadeNear, pc).r);
+  if (fineOn > .5) for (int i = 0; i < FINE_SLOTS; i++) {
+    float f = fineFade[i];
+    if (f <= 0.) continue;
+    vec4 r = fineRect[i];
+    vec2 p = (vUv - r.xy) / (r.zw - r.xy);
+    /* half a pixel of overlap: a pixel on the line between two tiles belongs to both, never to neither */
+    if (p.x < -.001 || p.x > 1.001 || p.y < -.001 || p.y > 1.001) continue;
+    vec4 a = fineAt[i];
+    /* half a pixel in from the place's edge: the neighbouring place is another tile */
+    vec2 q = a.xy + clamp(p, vec2(.5 / 512.), vec2(1. - .5 / 512.)) * a.zw;
+    b = mix(b, texture2D(fineAtlas, q), f);
+  }
   float water = b.a;
   float l = lum(b.rgb);
   vec3 land = mix(vec3(l), b.rgb, saturation) * mix(vec3(1.0), tint / vec3(.56, .52, .42), .5);

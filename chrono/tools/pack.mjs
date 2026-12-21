@@ -74,8 +74,11 @@ writeFileSync(join(out, 'index.html'), `<title>${title}</title>\n<meta name="cla
 /* the relief of the globe as its pyramid (tools/globe_tiles.py: level 0 for the first frame, level 1's 45° tiles of the whole earth,
    level 2's tiles of the cartridges' theatre), read by globe/earth.ts as the camera wants them */
 const eras = join(root, 'src', 'data', 'eras');
-const globe = readdirSync(join(relief, 'globe'), { recursive: true }).map(String).filter((f) => f.endsWith('.jpg')).sort().map((f) => `globe/${f}`);
+/* levels 2–6 (tools/globe_fine.py, globe/fine/) stay on the website: a preview artifact holds at most 200 files, so its globe
+   stops at level 1, and its list of fine tiles is empty (the page asks for none) */
+const globe = readdirSync(join(relief, 'globe'), { recursive: true }).map(String).filter((f) => f.endsWith('.jpg') && !f.startsWith('fine')).sort().map((f) => `globe/${f}`);
 for (const sub of ['1', '2']) mkdirSync(join(out, 'tex', 'globe', sub), { recursive: true });
+writeFileSync(join(out, 'tex', 'globe', 'fine.json'), JSON.stringify({ tiles: {} }));
 mkdirSync(join(relief, 'field'), { recursive: true });
 /* Austerlitz has a relief survey but no registered historical plan.
    Explicit JSON null lets the common optional plan loader use the relief

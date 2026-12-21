@@ -48,6 +48,7 @@ export class About {
 
     const map = this.section('Карта и рельеф', [
       'Глобус: рельеф и вода — Natural Earth II и серый рельеф Natural Earth; реки и берега — векторные данные Natural Earth. Общественное достояние.',
+      'Рельеф крупным планом (до ≈150 м на пиксель у мест эпохи): высоты ETOPO1 (NOAA), SRTM и GMTED2010 (U.S. Geological Survey) — общественное достояние; в Европе EU-DEM: produced using Copernicus data and information funded by the European Union — EU-DEM layers. Высоты прочитаны из AWS Terrain Tiles (Tilezen); цвет — Natural Earth.',
     ]);
     /* the relief of the fields, by its source: the notice and the disclaimer its licence asks for, word for word */
     const bySource = new Map<string, GroundManifest[]>();
