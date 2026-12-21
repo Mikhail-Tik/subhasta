@@ -179,3 +179,11 @@
 .cg-r-body .cg-card-src .cg-mark,.cg-r-body .cg-src .cg-mark{display:inline-block}
 /* a passage of the epoch «привело к»: under the row it leads from, a hairline in gold (ui/room.ts: passages, the epoch page) */
 .cg-r-passage{margin:.1rem 0 .7rem;padding-left:.7rem;border-left:1px solid rgba(212,175,55,.45);color:rgba(242,236,225,.72)}
+/* the textbook's paragraphs: one row each — the paragraph, its pages, the chapters of the film that lean on it */
+.cg-r-paras{list-style:none;margin:.9rem 0 .6rem;padding:0;display:grid}
+.cg-r-paras li{display:grid;grid-template-columns:1fr auto;column-gap:1.2rem;row-gap:.25rem;padding:.7rem 0;border-top:1px solid var(--hair)}
+.cg-r-paras li:last-child{border-bottom:1px solid var(--hair)}
+.cg-r-para-name{font:500 max(1.02rem,14px)/1.3 var(--serif);color:var(--parchment)}
+.cg-r-para-pages{font:400 max(.7rem,10.5px)/1.6 var(--mono);letter-spacing:.04em;color:var(--gold);white-space:nowrap}
+.cg-r-para-ch{grid-column:1/-1;font:400 max(.74rem,11px)/1.45 var(--sans);color:rgba(242,236,225,.56)}
+.cg-r-note.cg-r-muted{color:rgba(242,236,225,.5);font-size:max(.76rem,11px)}

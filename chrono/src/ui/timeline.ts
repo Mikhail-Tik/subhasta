@@ -20,6 +20,9 @@ export class Timeline {
   private readonly now = document.createElement('div');
   private readonly spans: HTMLElement[] = [];
   private chapter = -1; private playing: boolean | null = null; private lastT = -1;
+  private names: HTMLElement | null = null;
+  private readonly labels: { full: string; short: string; long: string; year: string }[] = [];
+  private fitW = -1; private fitCh = -2; private oneYear = false;
 
   constructor(host: HTMLElement, private readonly ix: EraIndex, private readonly act: TimelineActions) {
     this.play.type = 'button'; this.play.className = 'cg-play'; this.play.append(document.createElement('i'));
@@ -51,20 +54,34 @@ export class Timeline {
       });
     }
     const names = document.createElement('div'); names.className = 'cg-spans';
-    /* a cartridge that runs through several years names the year where it changes: «1807 · 2–25 июня (14 июня — 7 июля)» */
+    /* A cartridge that runs through several years names the year where it changes. The chapters' names stand at their own
+       ticks; where a span is too narrow for its name the name gives way (fit()), and the span shows it on a hover card. */
     const years = ix.chapters.map((c) => [c.date.start.slice(0, 4), (c.date.end ?? c.date.start).slice(0, 4)] as const);
-    const oneYear = new Set(years.flat()).size === 1;
+    const oneYear = new Set(years.flat()).size === 1; this.oneYear = oneYear;
     ix.chapters.forEach((c, i) => {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'cg-span'; b.style.flex = `${(c.timelineEnd - c.timelineStart).toFixed(4)} 1 0`;
+      b.type = 'button'; b.className = c.timelineStart > 0.78 ? 'cg-span cg-span-end' : 'cg-span';
+      b.style.left = `${(c.timelineStart * 100).toFixed(3)}%`; b.style.width = `${((c.timelineEnd - c.timelineStart) * 100).toFixed(3)}%`;
       const name = document.createElement('b'); name.textContent = c.title;
-      const date = document.createElement('small'); const bare = c.dateDisplay.replace(/\s*\d{4}\s*г\.$/, '');
-      date.textContent = oneYear || (i > 0 && years[i - 1]![1] === years[i]![0]) || bare === c.dateDisplay ? bare : `${years[i]![0]} · ${bare}`;
-      b.append(name, date);
+      const bare = c.dateDisplay.replace(/\s*\d{4}\s*г\.$/, '');
+      const yearNew = !oneYear && (i === 0 || years[i - 1]![0] !== years[i]![0]);
+      const date = document.createElement('small');
+      const long = oneYear || bare === c.dateDisplay ? bare : `${years[i]![0]} · ${bare}`;
+      date.textContent = long;
+      const card = document.createElement('span'); card.className = 'cg-span-card';
+      const cn = document.createElement('em'); cn.textContent = `${roman(c.order)} · ${c.title}`;
+      const cd = document.createElement('span'); cd.textContent = c.dateDisplay;
+      card.append(cn, cd);
+      b.append(name, date, card);
+      b.setAttribute('aria-label', `Глава ${c.order}. ${c.title}. ${c.dateDisplay}`);
       b.addEventListener('pointerdown', (e) => e.stopPropagation());
       b.addEventListener('click', () => { act.touched(); act.fly(c.timelineStart); });
       names.append(b); this.spans.push(b);
+      this.labels.push({ full: c.title, short: c.title.split(/[.:]/)[0]!.trim(), long, year: yearNew ? years[i]![0] : '' });
     });
+    this.names = names;
+    new ResizeObserver(() => this.fit()).observe(names);
+    host.addEventListener('transitionend', (e) => { if (e.target === host) this.fit(); });
     this.track.append(line, names);
     this.now.className = 'cg-now';
     host.append(this.play, this.track, this.now);
@@ -110,7 +127,60 @@ export class Timeline {
     addEventListener('keydown', keys);
   }
 
+  /** Lay the names out along the line: each stands at its chapter's tick, in full where it has the room, in short (the part
+      before a full stop: «Фили. Москва» → «Фили») where that fits, else it gives way. The chapter on the screen always shows
+      its name; the names it covers give way to it. A date shows under a name where it fits before the next name; otherwise
+      only the year where it changes. Pure layout: it reads the widths, never the frame. */
+  private fit(): void {
+    const host = this.names; if (!host) return;
+    const W = host.clientWidth; if (W <= 0) return;
+    if (W === this.fitW && this.chapter === this.fitCh) return;
+    this.fitW = W; this.fitCh = this.chapter;
+    const GAP = 14;
+    const probe = document.createElement('b'); probe.className = 'cg-span-probe'; host.append(probe);
+    const width = (t: string): number => { probe.textContent = t; return probe.getBoundingClientRect().width; };
+    const sprobe = document.createElement('small'); sprobe.className = 'cg-span-probe'; host.append(sprobe);
+    const swidth = (t: string): number => { sprobe.textContent = t; return sprobe.getBoundingClientRect().width; };
+    const n = this.spans.length;
+    const x = this.ix.chapters.map((c) => c.timelineStart * W);
+    const pick: (string | null)[] = new Array(n).fill(null);
+    const box: [number, number][] = [];
+    const free = (a: number, z: number): boolean => box.every(([p, q]) => z + GAP <= p || a >= q + GAP) && z <= W + 2;
+    const order = [...Array(n).keys()];
+    if (this.chapter >= 0) { order.splice(order.indexOf(this.chapter), 1); order.unshift(this.chapter); }
+    /* first every name in short, the chapter on the screen in full; then each name grows to its full form where it has room */
+    const at = (i: number, t: string): [number, number] => { const w = width(t), a = Math.min(x[i]!, W - w); return [a, a + w]; };
+    const slot: ([number, number] | null)[] = new Array(n).fill(null);
+    for (const i of order) {
+      const L = this.labels[i]!, t = i === this.chapter ? L.full : L.short, [a, z] = at(i, t);
+      if (i === this.chapter || free(a, z)) { pick[i] = t; slot[i] = [a, z]; box.push([a, z]); }
+    }
+    for (const i of order) {
+      const L = this.labels[i]!; if (!pick[i] || pick[i] === L.full) continue;
+      const k = box.indexOf(slot[i]!); box.splice(k, 1);
+      const [a, z] = at(i, L.full);
+      if (free(a, z)) { pick[i] = L.full; slot[i] = [a, z]; }
+      box.push(slot[i]!);
+    }
+    const starts = pick.map((p, i) => (p ? Math.min(x[i]!, W - width(p)) : null));
+    this.spans.forEach((s, i) => {
+      const L = this.labels[i]!, b = s.firstElementChild as HTMLElement, sm = b.nextElementSibling as HTMLElement;
+      s.classList.toggle('cg-mute', !pick[i]);
+      if (pick[i]) b.textContent = pick[i];
+      const a = starts[i] ?? x[i]!;
+      b.style.translate = pick[i] && a < x[i]! ? `${(a - x[i]!).toFixed(1)}px 0` : '';
+      /* the room for a date: to the next name that shows */
+      let next = W; for (let j = i + 1; j < n; j++) if (starts[j] !== null) { next = starts[j]!; break; }
+      const room = next - x[i]! - GAP;
+      const t = !pick[i] ? '' : this.oneYear ? (swidth(L.long) <= room ? L.long : '') : L.year && swidth(L.year) <= room ? L.year : '';
+      sm.textContent = t; sm.style.translate = b.style.translate;
+    });
+    probe.remove(); sprobe.remove();
+  }
+
   update(frame: Frame, playing: boolean): void {
+    /* a panel sliding in narrows the line: the names are laid out again at the width it settles on */
+    if (this.names && this.names.clientWidth !== this.fitW) this.fit();
     if (frame.t !== this.lastT) {
       this.lastT = frame.t;
       const pct = `${(frame.t * 100).toFixed(3)}%`;
@@ -123,6 +193,7 @@ export class Timeline {
       const c = this.ix.chapters[this.chapter]!;
       this.now.textContent = `${roman(c.order)} · ${c.title}`;
       this.track.setAttribute('aria-valuetext', `Глава ${c.order}. ${c.title}. ${c.dateDisplay}`);
+      this.fit();
     }
     if (playing !== this.playing) {
       this.playing = playing;

@@ -108,16 +108,24 @@ export function mountFinds(host: HTMLElement, ix: EraIndex, finds: Find[], act: 
     rings.style.setProperty('--find-size', `${(9 + 11 * near).toFixed(1)}px`);
     rings.style.setProperty('--find-ink', (0.22 + 0.73 * near).toFixed(2));
     act.camera.getWorldPosition(eye);
-    for (const f of shown) {
+    /* rings that fall on one another on the screen stand as one: the first not yet opened leads, with a second hair ring for the
+       others; opening it hands the lead to the next — a cluster never draws as a scribble of circles */
+    const size = 9 + 11 * near, leaders: { x: number; y: number; b: HTMLButtonElement; n: number }[] = [];
+    const order = [...shown].sort((a, b) => Number(found.has(a.id)) - Number(found.has(b.id)));
+    for (const f of order) {
       const b = ringOf.get(f.id);
       if (!b) continue;
       const p = llToVec(f.at.lat, f.at.lng);
       const front = p[0] * eye.x + p[1] * eye.y + p[2] * eye.z > 1;
       v.set(p[0], p[1], p[2]).project(act.camera);
       const on = front && v.z > -1 && v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1;
-      b.hidden = !on;
-      if (on) b.style.transform = `translate(${((v.x * 0.5 + 0.5) * rect.width).toFixed(1)}px,${((-v.y * 0.5 + 0.5) * rect.height).toFixed(1)}px)`;
+      const x = (v.x * 0.5 + 0.5) * rect.width, y = (-v.y * 0.5 + 0.5) * rect.height;
+      const lead = on ? leaders.find((l) => Math.hypot(l.x - x, l.y - y) < size + 6) : undefined;
+      if (lead) lead.n++;
+      b.hidden = !on || !!lead;
+      if (on && !lead) { b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; leaders.push({ x, y, b, n: 0 }); }
     }
+    for (const l of leaders) l.b.classList.toggle('cg-find-ring-many', l.n > 0);
   }
   function close(): void { if (card.hidden) return; card.hidden = true; card.replaceChildren(); openId = null; host.classList.remove('cg-find-on'); }
   function open(id: string): void {

@@ -38,3 +38,6 @@
 .cg-in-field .cg-find-ring::before{background:rgba(120,84,12,.9)}
 .cg-in-field .cg-find-ring-seen{border-color:rgba(60,52,40,.5)}
 .cg-on-ground .cg-find-rings,.cg-lesson .cg-find-rings,.cg-pause-on .cg-find-rings{display:none}
+/* several finds on one spot: one ring with a second hair ring round it */
+.cg-find-ring-many{box-shadow:0 0 0 2.5px rgba(7,9,13,.0),0 0 0 3.5px rgba(212,175,55,calc(var(--find-ink) * .6))}
+.cg-find-ring-many:hover,.cg-find-ring-many:focus-visible{box-shadow:0 0 0 2.5px rgba(212,175,55,.14),0 0 0 3.5px var(--gold)}

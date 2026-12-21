@@ -344,3 +344,13 @@ a.cg-crumb:hover,button.cg-crumb:hover{color:var(--gold)}
     top:min(0px,calc((100% - 44px) / 2));bottom:min(0px,calc((100% - 44px) / 2));left:min(0px,calc((100% - 44px) / 2));right:min(0px,calc((100% - 44px) / 2))}
   .cg-chip-left{min-height:44px}
 }
+/* a card standing at the right (a person, a figure on the pause) takes its width from the line of time as a sheet does: the line
+   and the captions end where the card begins, and «В это же время» waits under it */
+@media (min-width:761px) and (min-aspect-ratio:4/5){
+  .cg:has(.cg-person-card:not([hidden]):not(.cg-sheet .cg-person-card)) .cg-tl,
+  .cg:has(.cg-person-card:not([hidden]):not(.cg-sheet .cg-person-card)) .cg-film,
+  .cg:has(.cg-g-inspect:not([hidden])) .cg-tl,
+  .cg:has(.cg-g-inspect:not([hidden])) .cg-film{right:calc(var(--sheet-w) + 2rem)}
+  .cg:has(.cg-person-card:not([hidden]):not(.cg-sheet .cg-person-card)) .cg-st-globe,
+  .cg:has(.cg-g-inspect:not([hidden])) .cg-st-globe{visibility:hidden}
+}

@@ -846,12 +846,17 @@ export class Room {
       case 'textbook': {
         this.head('Учебник и программа', 'Что из этого проходят в школе', 'Номер класса, учебник из федерального перечня, пункты программы и кодификаторов ФИПИ. Формулировки учебника — только после сверки со страницей.');
         /* the textbooks the chapters name, once each, with the chapters that lean on them */
-        const books = new Map<string, { grade: number; verified: boolean; where: string[]; chapters: string[] }>();
+        const books = new Map<string, { grade: number; verified: boolean; where: Map<string, { paragraph: string; pages: string; chapters: string[] }>; chapters: string[] }>();
         for (const ch of this.ix.chapters) for (const r of ch.fgosMarker.textbookRefs) {
-          const b = books.get(r.textbook) ?? { grade: r.grade, verified: true, where: [], chapters: [] };
+          const b = books.get(r.textbook) ?? { grade: r.grade, verified: true, where: new Map(), chapters: [] as string[] };
           b.verified &&= r.verified;
-          const w = [r.paragraph, r.pages].filter(Boolean).join(', ');
-          if (w) b.where.push(`${ch.title}: ${w}`);
+          /* one row per paragraph, with the chapters that lean on it: a reader looks up a paragraph, not a run-on line */
+          if (r.paragraph || r.pages) {
+            const k = `${r.paragraph ?? ''}|${r.pages ?? ''}`;
+            const w = b.where.get(k) ?? { paragraph: r.paragraph ?? '', pages: r.pages ?? '', chapters: [] as string[] };
+            if (!w.chapters.includes(ch.title)) w.chapters.push(ch.title);
+            b.where.set(k, w);
+          }
           if (!b.chapters.includes(ch.title)) b.chapters.push(ch.title);
           books.set(r.textbook, b);
         }
@@ -859,8 +864,18 @@ export class Room {
           const s = this.section('Учебник');
           for (const [title, b] of books) {
             s.append(el('p', 'cg-r-kick', `${b.grade} класс`), el('p', 'cg-r-text cg-r-book', title));
-            if (b.where.length) s.append(el('p', 'cg-r-note', b.where.join(' · ')));
-            s.append(el('p', 'cg-r-note', `${b.verified ? 'Сверено со страницами учебника.' : 'Со страницами учебника ещё не сверено: параграфы и формулировки появятся после сверки по законному экземпляру.'} Главы фильма: ${b.chapters.join(', ')}.`));
+            if (b.where.size) {
+              const list = el('ul', 'cg-r-paras');
+              for (const w of b.where.values()) {
+                const li = el('li', '');
+                li.append(el('span', 'cg-r-para-name', w.paragraph), el('span', 'cg-r-para-pages', w.pages), el('span', 'cg-r-para-ch', w.chapters.join(' · ')));
+                list.append(li);
+              }
+              s.append(list);
+            }
+            s.append(el('p', 'cg-r-note cg-r-muted', b.verified ? 'Сверено со страницами учебника.' : b.where.size
+              ? 'Параграфы — по оглавлению; формулировки учебника появятся после сверки со страницами законного экземпляра.'
+              : `Со страницами учебника ещё не сверено: параграфы и формулировки появятся после сверки по законному экземпляру. Главы фильма: ${b.chapters.join(', ')}.`));
           }
         }
         const c = this.ix.chapters[this.chapter];

@@ -18,6 +18,19 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v71.2 (21 Dec 2026): ChronoGlobe — the desktop look, first pass** (branch `chrono/desktop-polish-2`, merged when green;
+  checked at 1440 × 900 and 1920 × 1080 in headless Chromium with swiftshader). Line of time (`ui/timeline.ts` `fit()`): every
+  chapter's name stands at its own tick, in full where it has room, in short («Фили. Москва» → «Фили») where that fits, else it
+  gives way; the chapter on the screen always shows; the year under a name where it changes; a hover card (name and dual date)
+  for every chapter; laid out again on resize and after a panel slides in; a soft floor (`.cg-tl::before`) under it so ribbons
+  go quiet before the names. Russian ties (`ui/format.ts` `tie`, used by the shell's titles): a dash never opens a line, a
+  one-letter word never ends one. Battle marks on the globe drop «(ныне …)» (the cards keep it). The cities' switch stands in
+  the strip's row at the left on a wide screen, in the sheets' glass; the controls hint goes by itself after 15 s. Region pins
+  (synchrony) are frameless and quieter; 1:1 doors keep the gold frame. Finds on one spot draw as one ring with a second hair
+  ring (no scribble of circles at Borodino). Library → Учебник: one row per paragraph (§, pages, the chapters that lean on it)
+  instead of a gold run-on line. A person's card takes its width from the line of time. «В это же время» reads in two lines
+  from 1440 × 820. Titles over the globe at their largest 14.7 % (budget 15 %). Measure note: on a 4-core cloud box the 1:1
+  scenes in `measure.mjs` time out if anything else renders at the same time; alone each opens in ≈ 11 s.
 - **v71.1 (21 Dec 2026): ChronoGlobe — reliability and desktop sharpness before the investor demo** (branch
   `claude/chrono-hardening`, merged when green). Failures now show: a failed relief read is retried after 2–30 s instead of
   every frame; a lost WebGL context (or a failure after the first frame) shows one sheet over the page with «Обновить

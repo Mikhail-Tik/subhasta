@@ -90,3 +90,11 @@
   .cg-st-film{margin-top:.55rem}
 }
 .cg-st-when{font:500 max(.6rem,9px)/1 var(--mono);font-style:normal;letter-spacing:.06em;color:var(--gold);margin-right:.5em;opacity:.9}
+/* on a wide screen a line of «В это же время» reads whole: two lines at most, never cut mid-word */
+@media (min-width:1440px) and (min-height:820px){
+  .cg-st-globe{width:min(30rem,32vw)}
+  .cg-st-globe .cg-st-line{align-items:flex-start}
+  .cg-st-globe .cg-st-words{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.35;text-wrap:pretty}
+  .cg-st-globe .cg-st-medal{margin-top:.05rem}
+  .cg-st-globe .cg-st-list{gap:.45rem}
+}
