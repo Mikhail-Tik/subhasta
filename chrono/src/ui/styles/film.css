@@ -7,7 +7,7 @@
   --mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace}
 html{font-size:max(11px,calc(.52vw + .52vh));background:var(--obsidian)}
 html,body{height:100%;overflow:hidden}
-body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(--sans);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(--sans);word-spacing:.05em;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 .cg{position:fixed;inset:0;overflow:hidden;background:var(--obsidian);color:var(--parchment);user-select:none;-webkit-user-select:none;
   --side:max(5rem,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
   --top:max(4.2rem,env(safe-area-inset-top,0px));
@@ -45,7 +45,7 @@ body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(
 
 /* the chapter's title */
 .cg-title{position:absolute;left:var(--side);top:var(--top);max-width:min(46rem,calc(100% - 2*var(--side)));pointer-events:none;translate:0 calc((1 - var(--cg-in,1)) * .45rem)}
-.cg-kick{font:500 max(.72rem,9.5px)/1.4 var(--mono);letter-spacing:.26em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:1rem}
+.cg-kick{text-wrap:balance;font:500 max(.72rem,9.5px)/1.4 var(--mono);letter-spacing:.26em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:1rem}
 .cg-title .cg-kick::after{content:"";flex:0 0 5rem;height:1px;background:var(--hair)}
 .cg-h1{font:500 min(6.6rem,11.5vw)/.94 var(--serif);letter-spacing:-.01em;margin:1.2rem 0 1.1rem;color:var(--parchment)}
 .cg-sub{font:400 max(1.06rem,12.5px)/1.5 var(--sans);color:rgba(242,236,225,.78);margin:0}
@@ -79,7 +79,10 @@ body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(
 
 /* the line of time */
 .cg-tl{position:absolute;left:var(--side);right:var(--side);bottom:var(--bottom);display:flex;align-items:flex-start;gap:1.5rem}
-.cg-play{flex:0 0 auto;width:max(2.8rem,44px);height:max(2.8rem,44px);margin-top:calc(.9rem - max(1.4rem,22px));display:grid;place-items:center;border:1px solid var(--hair);border-radius:50%;background:rgba(7,9,13,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--parchment);cursor:pointer;padding:0;transition:border-color .2s,color .2s}
+/* a soft floor under the line of time: what the globe draws there (a ribbon, a coast) goes quiet before the names */
+.cg-tl::before{content:"";position:absolute;left:calc(-1 * var(--side));right:calc(-1 * var(--side));bottom:calc(-1 * var(--bottom));height:calc(100% + var(--bottom) + 3.2rem);
+  background:linear-gradient(to top,rgba(7,9,13,.82),rgba(7,9,13,.55) 45%,rgba(7,9,13,0));pointer-events:none}
+.cg-play{position:relative;flex:0 0 auto;width:max(2.8rem,44px);height:max(2.8rem,44px);margin-top:calc(.9rem - max(1.4rem,22px));display:grid;place-items:center;border:1px solid var(--hair);border-radius:50%;background:rgba(7,9,13,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--parchment);cursor:pointer;padding:0;transition:border-color .2s,color .2s}
 .cg-play:hover{border-color:var(--gold);color:var(--gold)}
 .cg-play i{display:block;width:0;height:0;margin-left:.18rem;border-style:solid;border-width:.42rem 0 .42rem .72rem;border-color:transparent transparent transparent currentColor}
 .cg-playing i{width:.66rem;height:.8rem;margin:0;border:0;border-left:.2rem solid currentColor;border-right:.2rem solid currentColor}
@@ -92,13 +95,25 @@ body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(
 .cg-head{position:absolute;top:.1rem;bottom:.1rem;width:1px;margin-left:-.5px;background:var(--gold)}
 .cg-head::before{content:"";position:absolute;left:50%;top:50%;width:.58rem;height:.58rem;margin:-.29rem 0 0 -.29rem;background:var(--gold);transform:rotate(45deg);transition:transform .2s ease}
 .cg-held .cg-head::before{transform:rotate(45deg) scale(1.55)}
-.cg-spans{display:flex}
-.cg-span{appearance:none;background:none;border:0;margin:0;padding:.35rem .6rem 0 0;min-width:0;text-align:left;color:inherit;cursor:pointer;overflow:hidden}
-.cg-span b{display:block;font:600 max(.66rem,9px)/1.15 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(242,236,225,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
-.cg-span small{display:block;margin-top:.42rem;font:400 max(.58rem,8.5px)/1 var(--mono);letter-spacing:.04em;color:rgba(242,236,225,.42);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cg-spans{position:relative;height:2.6rem}
+.cg-span{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;appearance:none;background:none;border:0;margin:0;padding:.35rem 0 0;min-width:0;text-align:left;color:inherit;cursor:pointer}
+.cg-span b,.cg-span-probe{display:block;width:max-content;font:600 max(.66rem,9px)/1.15 var(--sans);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.cg-span b{color:rgba(242,236,225,.6);transition:color .3s,opacity .3s}
+.cg-span small,small.cg-span-probe{display:block;width:max-content;margin-top:.42rem;font:400 max(.58rem,8.5px)/1 var(--mono);letter-spacing:.04em;color:rgba(242,236,225,.42);white-space:nowrap}
+.cg-span-probe{position:absolute;visibility:hidden;pointer-events:none}
 .cg-span:hover b{color:var(--parchment)}
 .cg-past b{color:rgba(242,236,225,.82)}
 .cg-here b,.cg-here:hover b{color:var(--gold)}
+.cg-mute b{opacity:0}
+/* a span's card: its full name and date, above the line, on a hover or the keyboard's focus */
+.cg-span-card{position:absolute;left:-.9rem;bottom:calc(100% + max(1.8rem,28px) + .4rem);display:grid;gap:.3rem;padding:.6rem .9rem;width:max-content;max-width:22rem;
+  background:rgba(9,12,18,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--hair);border-radius:var(--r-box,2px);
+  opacity:0;translate:0 .25rem;pointer-events:none;transition:opacity .18s ease,translate .18s ease}
+.cg-span-end .cg-span-card{left:auto;right:-.9rem}
+.cg-span-card em{font:600 max(.66rem,9px)/1.2 var(--sans);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.cg-span-card span{font:400 max(.8rem,11px)/1.3 var(--sans);color:rgba(242,236,225,.86)}
+.cg-span:hover .cg-span-card,.cg-span:focus-visible .cg-span-card{opacity:1;translate:0 0}
+.cg-held .cg-span-card{opacity:0}
 .cg-now{display:none}
 
 /* the opening */

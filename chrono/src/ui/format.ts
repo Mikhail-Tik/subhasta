@@ -10,3 +10,8 @@ export function coords(lat: number, lng: number): string {
 }
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
 export const roman = (n: number): string => ROMAN[n] ?? String(n);
+
+/** A line set as a Russian page sets it: a dash never opens a line («сражение — в» keeps the dash with the word before it),
+    and a one-letter word («в», «к», «с», «и»…) never ends one. */
+export const tie = (s: string): string =>
+  s.replace(/ ([—–])/g, `${NBSP}$1`).replace(/(?<=^|[\s(«„"])([вВкКсСуУоОиИаАяЯ]) /g, `$1${NBSP}`);

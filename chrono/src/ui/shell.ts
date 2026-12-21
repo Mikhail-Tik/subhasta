@@ -8,7 +8,7 @@ import type { Frame } from '../core/frame';
 import { clamp } from '../core/math';
 import type { Box } from '../globe/labels';
 import type { SynchronyNode } from '../types/chronoglobe';
-import { coords, men, roman } from './format';
+import { coords, men, roman, tie } from './format';
 import { workOf } from './source';
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text?: string): HTMLElementTagNameMap[K] => {
@@ -115,6 +115,8 @@ export class Shell {
     loadTitle.append(h('div', 'cg-kick', PRODUCT_NAME), h('div', 'cg-load-name', ix.pkg.title), track, this.loadNote);
     this.loader.append(loadTitle);
     /* the hand on the globe: a turn of the camera (it comes back to the film when let go) and the film itself */
+    /* the hint is a first-minute courtesy: it goes after the first touch, or by itself after a quarter of a minute */
+    setTimeout(() => this.touched(), 15000);
     this.hint.textContent = matchMedia('(pointer: coarse)').matches ? 'Вбок — облёт · вверх — по фильму' : 'Тяните глобус — облёт · колесо — по фильму · пробел — пуск';
 
     this.waitLine.hidden = true; this.waitLine.setAttribute('role', 'status');
@@ -139,7 +141,7 @@ export class Shell {
 
   private set(el: HTMLElement, text: string): void {
     if (this.cache.get(el) === text) return;
-    this.cache.set(el, text); el.textContent = text;
+    this.cache.set(el, text); el.textContent = tie(text);
   }
 
   update(frame: Frame): void {

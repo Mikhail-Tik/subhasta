@@ -46,3 +46,12 @@
 .cg-switch.expanded .cg-switch-toggle{margin-left:auto}
 }
 @media(prefers-reduced-motion:reduce){.cg-switch[aria-busy=true]:after{animation:none}}
+/* on a wide screen the cities' switch stands in the strip's row at the left, in the strip's own glass and type: the destinations on the
+   left, the tabs on the right, nothing floating over the middle of the globe */
+@media (min-width:961px) and (min-height:551px){
+  .cg-switch[data-mode=globe]{top:max(.75rem,calc(env(safe-area-inset-top,0px) + 6px));left:max(5rem,env(safe-area-inset-left,0px));transform:none}
+  .cg-switch[data-mode=globe] button.cg-switch-toggle{height:2.35rem;min-height:0;padding:0 1rem;gap:.5rem;border:1px solid rgba(255,255,255,.14);border-radius:10px;
+    background:rgba(9,12,18,.58);box-shadow:none;font:500 max(.8rem,12px)/1 var(--sans);color:rgba(242,236,225,.84);letter-spacing:0;transition:color .2s,background .2s}
+  .cg-switch[data-mode=globe] button.cg-switch-toggle:hover{color:#D4AF37;background:rgba(212,175,55,.1)}
+  .cg-switch[data-mode=globe].expanded .cg-switch-others{left:0;transform:none}
+}

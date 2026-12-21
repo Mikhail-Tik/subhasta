@@ -117,7 +117,7 @@ export class Figures {
         if (day < from) continue;
         /* a fight stays on the map once fought; from far, only while it is being fought */
         if (!ground && !(day <= to + 2)) continue;
-        const m = this.mark(`e:${e.id}`, { kind: 'event', id: e.id }, `cg-fig-event${day <= to ? ' cg-fig-live' : ''}`, e.place.name, day <= to ? 1 : 4);
+        const m = this.mark(`e:${e.id}`, { kind: 'event', id: e.id }, `cg-fig-event${day <= to ? ' cg-fig-live' : ''}`, e.place.name.replace(/\s*\((?:ныне|сейчас)[^)]*\)/, ''), day <= to ? 1 : 4);
         m.el.classList.toggle('cg-fig-live', day <= to);
         want.push({ m, lat: e.place.coord.lat, lng: e.place.coord.lng });
       }
