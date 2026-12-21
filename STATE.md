@@ -136,6 +136,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   the cities' strip over a field wear the sheets' glass (rgba(9,12,18,.9), hairline, 10 px), the strip's type and gold for what
   is on (no cream pill); rail and strip sit at 3.9rem, a breath under the tabs. Not mine and passed on: the globe's relief is soft
   when the camera is low and outside the 2 × 2 theatre tiles (Trafalgar, Italy, Golfe-Juan) — level 2 of `globe/earth.ts`.
+  Next passes: the battle film without clutter; a town on the ground (`street.css`, `.eu-city`) and a room's pill and years
+  (`groundSwitcher.css`, `.cg-switch-epochs`) in the same glass with a gold call to action; on a laptop (1281–1680 px) the path in
+  a field drops «← Subhasta» and the tabs tighten so the battle's name reads whole (checked at 1366 and 1440); the field rail's
+  «7 сентября» reads «Синхронно · 7 сентября»; «Картины» label the maker as a museum does (`core/pictures.ts` `labelName`,
+  `makerOf`: «Campe, Friedrich, 1777-1846 (artist)» → «Friedrich Campe, 1777–1846», the hand before the publisher, «изд. …» only
+  when no hand is named, no markup or «vermeld op object»; tests in `tests/picture-label.test.ts`) and a cut catalogue title loses
+  its «…». The catalogue records themselves are unchanged.
 - **v71.1 (21 Dec 2026): ChronoGlobe — reliability and desktop sharpness before the investor demo** (branch
   `claude/chrono-hardening`, merged when green). Failures now show: a failed relief read is retried after 2–30 s instead of
   every frame; a lost WebGL context (or a failure after the first frame) shows one sheet over the page with «Обновить
