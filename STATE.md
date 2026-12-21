@@ -18,6 +18,25 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v71.1 (21 Dec 2026): ChronoGlobe — reliability and desktop sharpness before the investor demo** (branch
+  `claude/chrono-hardening`, merged when green). Failures now show: a failed relief read is retried after 2–30 s instead of
+  every frame; a lost WebGL context (or a failure after the first frame) shows one sheet over the page with «Обновить
+  страницу», and a restored context reloads; a 1:1 ground or a painting scene that fails says so. No stale loads: a plan
+  still being read is dropped by any move elsewhere, switching places clears the status line, late clicks and late parts
+  no longer open an old scene or reopen the reading room, the questions' part is retried after a failure. Input: the
+  globe's pointer handlers ignore the canvas while a 1:1 scene holds it (a drag in the scene no longer flew the globe), and
+  the scene's walking keys no longer reach the reading room (S) or the timeline (arrows). «Next» in the last scene goes to
+  the end. Room addresses keep comparisons (`w-a--b`), decode ids, refuse an unknown index. Desktop «auto» draws the
+  ground, the Paris pilot and the 1:1 scenes at the screen's own size (≤ 3.7 Mpx, ratio ≤ 1.25; Balanced effects; the
+  adaptive scale falls back to the old 1.35 Mpx on a slow GPU). Ground labels test occlusion 24 a frame in turn; 1:1
+  painted surfaces are laid on together (one relink) and one size per material is cached. `tests/hardening.test.ts`: 18
+  tests of the 1812 path (addresses, clock ends, seek = play, every chapter, ground links, dates, cartridge refusal, score
+  caps, desktop resolution). Checks: `tsc`, vitest 457 green. Measured here with headless Chromium (npm
+  `@sparticuz/chromium`, software GL): all 14 1:1 scenes open from their links in 4–11 s with no page errors; Borodino's
+  ground and Moscow's open in ≈3 s; main-thread JS per globe frame is small — the GPU is the cost, so frame time must be
+  measured on the demo machine. `tools/measure.mjs` takes ≈ 40 min in software GL here and was cut off; run it on a machine
+  with a GPU. Not done: an idle gate for the ground (would freeze wind and drill while paused), shader pre-compile on
+  ground open, moving the inline address regexes of `main.ts` into a pure, tested `core/address.ts`.
 - **v71 (21 Dec 2026): ChronoGlobe — the people of the epoch and seven more scenes of 1812.** Seven campaign scenes drawn
   from the 1812 chronicle (Saltanovka, Ostrovno, Kobrin, Klyastitsy, Krasnoe, Shevardino, Vyazma): the film is 80 scenes,
   1256 s. Fifteen people of 1789–1815 join the reading room with sourced lives, roles and dated stops on the globe —
