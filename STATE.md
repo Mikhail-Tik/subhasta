@@ -38,8 +38,9 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   a near one), hazed by true distance. Moscow from the hill: the Kremlin 7,2 km at 73° (Ivan the Great, the cathedrals, the walls as a
   scheme), Novodevichy 3,2 km at 101°, ≈120 parish churches and ≈1800 houses as types, fields to 30 km. The check refuses a glass
   with no action or a field outside 2–20°. Fili's Labaume page corrected to p. 178. `npm run check` (515 tests) and `npm run walk`
-  clean; checked at 1440 and 1920, all seven things in the hand. The timemachine chunk is 985 KB of its 1000 KB budget: the next
-  scene's shapes want their own chunk.
+  clean; checked at 1440 and 1920, all seven things in the hand. Later the same day the time machine's part was split in two
+  (`vite.config.ts`): the engine with the scenes' shapes (`timemachine`, 360 KB) and the scenes' data (`timescenes`, 623 KB); the
+  preview holds 180 files of 185, and each new scene has room again under the 1000 KB a part.
 - **v80.1 (21 Dec 2026): ChronoGlobe — sharp relief low over every place of 1789–1815** (branch `claude/relief-lod`). The globe's
   close relief is now a pyramid of levels 2–6 (`globe/earth.ts`): tiles of 45°/2^k at 512 px with a 16 px margin, relief on top and
   hillshade under it (544 × 1088 JPEG), fetched as the camera comes down and baked into a 32-slot atlas (16 on light devices). The
