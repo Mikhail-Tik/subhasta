@@ -5,7 +5,8 @@ import type { EraIndex } from '../core/era';
 import type { PinSpec } from '../globe/pins';
 import type { Lens } from '../types/chronoglobe';
 
-export type IndexKind = 'home' | 'people' | 'forces' | 'weapons' | 'uniforms' | 'docs' | 'battles' | 'chronicle' | 'sources' | 'textbook' | 'articles' | 'archive' | 'lessons' | 'epoch';
+export const INDEX_KINDS = ['home', 'people', 'forces', 'weapons', 'uniforms', 'docs', 'battles', 'chronicle', 'sources', 'textbook', 'articles', 'archive', 'lessons', 'epoch'] as const;
+export type IndexKind = typeof INDEX_KINDS[number];
 export type Route =
   | { kind: 'day'; region?: string; lens?: Lens | 'all' } | { kind: 'doc'; id: string } | { kind: 'person'; id: string } | { kind: 'unit'; id: string }
   | { kind: 'weapon'; id: string; with?: string } | { kind: 'uniform'; id: string; with?: string } | { kind: 'battle'; id: string }
@@ -15,7 +16,8 @@ export type Route =
 export function hashOf(r: Route): string {
   switch (r.kind) {
     case 'day': return 'v'; case 'exam': return 'x'; case 'doc': return `n-${r.id}`; case 'person': return `p-${r.id}`; case 'unit': return `u-${r.id}`;
-    case 'weapon': return `w-${r.id}`; case 'uniform': return `f-${r.id}`; case 'battle': return `b-${r.id}`; case 'event': return `e-${r.id}`;
+    /* two things side by side: the second after a double hyphen (no id of the cartridges holds one) */
+    case 'weapon': return `w-${r.id}${r.with ? `--${r.with}` : ''}`; case 'uniform': return `f-${r.id}${r.with ? `--${r.with}` : ''}`; case 'battle': return `b-${r.id}`; case 'event': return `e-${r.id}`;
     case 'index': return `i-${r.what}`;
   }
 }
@@ -25,11 +27,16 @@ export function routeOfHash(hash: string): Route | null {
   if (h === 'x') return { kind: 'exam' };
   const m = /^([nupwfbei])-(.+)$/.exec(h);
   if (!m) return null;
-  const id = m[2]!;
+  let id = m[2]!;
+  try { id = decodeURIComponent(id); } catch { return null; }   /* a link pasted from a messenger may come encoded, or cut */
+  const pair = (kind: 'weapon' | 'uniform'): Route => {
+    const [one, other] = id.split('--');
+    return other ? { kind, id: one!, with: other } : { kind, id };
+  };
   switch (m[1]) {
-    case 'n': return { kind: 'doc', id }; case 'p': return { kind: 'person', id }; case 'u': return { kind: 'unit', id }; case 'w': return { kind: 'weapon', id };
-    case 'f': return { kind: 'uniform', id }; case 'b': return { kind: 'battle', id }; case 'e': return { kind: 'event', id };
-    case 'i': return { kind: 'index', what: id as IndexKind };
+    case 'n': return { kind: 'doc', id }; case 'p': return { kind: 'person', id }; case 'u': return { kind: 'unit', id }; case 'w': return pair('weapon');
+    case 'f': return pair('uniform'); case 'b': return { kind: 'battle', id }; case 'e': return { kind: 'event', id };
+    case 'i': return (INDEX_KINDS as readonly string[]).includes(id) ? { kind: 'index', what: id as IndexKind } : { kind: 'index', what: 'home' };
   }
   return null;
 }

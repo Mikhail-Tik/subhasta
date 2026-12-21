@@ -47,9 +47,13 @@ const read = new Promise<{ eraId: string; file: SceneFile | null }>((r) => { tol
 export function loadScenes(textures: string, eraId: string): Promise<SceneFile | null> {
   if (asked && askedFor === eraId) return asked;
   askedFor = eraId;
-  asked = fetch(`${textures}field/scenes-${eraId}.json`).then((r) => (r.ok ? (r.json() as Promise<SceneFile>) : null)).catch(() => null);
-  void asked.then((file) => told({ eraId, file }));
-  return asked;
+  /* a file the server says it has not (404) is remembered as none; a read that broke (no connection, a cut file) is not, so the
+     next scene asked for tries again */
+  const ask: Promise<SceneFile | null> = fetch(`${textures}field/scenes-${eraId}.json`).then((r) => (r.ok ? (r.json() as Promise<SceneFile>) : null))
+    .catch(() => { if (asked === ask) asked = null; return null; });
+  asked = ask;
+  void ask.then((file) => told({ eraId, file }));
+  return ask;
 }
 /** The scenes once the page has read them (after its first frame, or when a scene is opened): the marks on the globe and on the
     line of time and the person's card wait for this and never ask themselves, so the first screen does not carry the file. */

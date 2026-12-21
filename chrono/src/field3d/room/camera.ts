@@ -154,9 +154,11 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
     if (/^(Key[WASDQEC]|Space|PageUp|PageDown|Arrow(Left|Right|Up|Down)|ShiftLeft|ShiftRight)$/.test(e.code)) {
       keys.add(e.code);
       goal = null;
-      if (!e.code.startsWith('Shift')) e.preventDefault();
+      /* the walking keys are the scene's alone (as in the Paris pilot): S must not open the reading room under it, nor the
+         arrows step the film behind it */
+      if (!e.code.startsWith('Shift')) { e.preventDefault(); e.stopImmediatePropagation(); }
     }
-  }, { signal });
+  }, { capture: true, signal });
   window.addEventListener('keyup', (e) => keys.delete(e.code), { signal });
   window.addEventListener('blur', () => keys.clear(), { signal });
   const down = (...codes: string[]) => Number(codes.some((c) => keys.has(c)));

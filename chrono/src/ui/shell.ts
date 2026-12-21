@@ -129,7 +129,29 @@ export class Shell {
 
   progress(done: number): void { this.bar.style.transform = `scaleX(${Math.min(1, Math.max(0.04, done)).toFixed(3)})`; }
   ready(): void { this.root.classList.add('cg-ready'); setTimeout(() => this.loader.remove(), 900); this.rectsStale = true; }
-  fail(message: string): void { this.loader.classList.add('cg-failed'); this.loadNote.textContent = message; }
+  /** A failure the viewer must see. Before the first frame it is written under the loading bar; after it the loader is gone (and
+   *  a 1:1 scene hides the shell's root), so it becomes one sheet over the whole page, with a button that reloads it when asked. */
+  fail(message: string, reload = false): void {
+    let note = this.loadNote, at = this.loader;
+    if (!this.loader.isConnected || this.root.classList.contains('cg-ready')) {
+      at = document.querySelector<HTMLElement>('.cg-fatal') ?? h('div', 'cg-load cg-fatal');
+      note = at.querySelector('p') ?? at.appendChild(h('p', ''));
+      if (!at.isConnected) document.body.append(at);
+    }
+    at.classList.add('cg-failed');
+    note.textContent = message;
+    if (reload && !at.querySelector('.cg-reload')) {
+      const b = h('button', 'cg-reload', 'Обновить страницу');
+      b.type = 'button';
+      b.addEventListener('click', () => location.reload());
+      note.after(b);
+    }
+  }
+  /** The failure has passed (a retry succeeded): the note under the bar is cleared. */
+  recovered(): void {
+    this.loader.classList.remove('cg-failed'); this.loadNote.textContent = 'Загрузка рельефа';
+    document.querySelector('.cg-fatal')?.remove();
+  }
   /** One line over the scene while a part of the world is read (a shelf of the cartridge, the engine of the ground); null clears it. */
   wait(text: string | null): void {
     this.waitLine.textContent = text ?? '';

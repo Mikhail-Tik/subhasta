@@ -63,7 +63,9 @@ export class Clock {
   step(dir: 1 | -1): void {
     const b = this.ix.beats, i = keyAt(this.ix, this.target + 1e-9);
     const here = b[i]!.t;
-    const j = dir > 0 ? Math.min(b.length - 1, i + 1) : this.target - here > 0.004 ? i : Math.max(0, i - 1);
+    /* «next» in the last scene goes to the film's end, never back to that scene's start */
+    if (dir > 0 && i >= b.length - 1) { this.flyTo(1); return; }
+    const j = dir > 0 ? i + 1 : this.target - here > 0.004 ? i : Math.max(0, i - 1);
     this.flyTo(b[j]!.t);
   }
 

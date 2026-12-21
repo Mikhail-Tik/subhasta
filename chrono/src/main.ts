@@ -305,7 +305,11 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       else if (film && isBattle(b.id)) playBattle();
       else if (film) g.setFilm(true, 'start');
       if (sceneWant && sceneWant.ground === stage.battle?.id) startScene();   /* a scene after a painting asked for this ground */
-    }).catch((e: unknown) => { if (g !== ground) return; console.error(e); cancelSwitch(); closeGround(); shell.stale(); });
+    }).catch((e: unknown) => {
+      if (g !== ground) return;
+      console.error(e); cancelSwitch(); closeGround(); sceneWant = null; shell.stale();
+      shell.wait('Земля 1:1 не загрузилась: проверьте соединение');
+    });
   };
   /* ───────── scenes after paintings (core/scenes.ts, field3d/scene.ts, ui/scene.ts): the painting set up on its ground ───────── */
   const tex = window.__CHRONO_TEX ?? 'tex/';
@@ -386,10 +390,13 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     }, (e: unknown) => { console.error(e); });
   };
   /** A scene: onto its ground, the clock at its minute, the eye where the artist stood; without a ground, its painting over the globe. */
+  let sceneAsk = 0;
   const openScene = (id: string): void => {
+    const want = ++sceneAsk;   /* a later click (or a later scene) wins over a file or a part still on its way */
     void loadScenes(tex, ix.pkg.eraId).then((file) => {
+      if (want !== sceneAsk) return;
       const rec = file?.scenes.find((x) => x.id === id);
-      if (!rec) return;
+      if (!rec) { shell.wait(file ? null : 'Сцена не загрузилась: проверьте соединение'); return; }
       closeScene();
       try { history.replaceState(null, '', `#scene-${id}`); } catch { /* a frame that refuses keeps its link */ }
       if (rec.ground && grounds.some((x) => x.battleId === rec.ground) && ix.fields.has(rec.ground)) {
@@ -398,16 +405,17 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         else enterField(rec.ground, undefined, { ground: true });
         return;
       }
-      if (stage.battle) leaveField();
+      leaveOrCancel();
       /* the film's day goes to the scene's day where the film reaches it; the free camera flies to its place, high enough to read
          the country round it */
       const d = isoToJdn(rec.date) + 0.5;
       if (d >= ix.dayOfT(0) && d <= ix.dayOfT(1) && Math.floor(d) !== Math.floor(clock.frame.day)) { stage.release(); clock.flyTo(ix.tOfDay(d)); }
       stage.flyFree(rec.place.lat, rec.place.lng, 900, 35);
       void import('./ui/scene').then(({ ScenePanel: Panel }) => {
+        if (want !== sceneAsk || ground || paris) return;
         sceneNow = { rec, stage: null, panel: new Panel(shell.element, rec, tex, ix.dual, { artist: () => undefined, orbit: () => undefined, sheet: () => false, close: closeScene, person: scenePerson }, { onGround: false, notes: [], live: false }) };
         sceneNow.panel.showPainting(); dirty = true;
-      });
+      }, (e: unknown) => { console.error(e); if (want === sceneAsk) shell.wait('Сцена не загрузилась: проверьте соединение'); });
     });
   };
   const closeGround = (): void => {
@@ -495,7 +503,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     dirty = true;
   };
   const leaveField = (): void => {
-    fieldAsk++; fieldWaiting = false; shell.wait(null);
+    fieldAsk++; fieldWaiting = false; shell.wait(null); sceneWant = null;
     comparing = ''; tactics?.set(null); roomDay = Number.NaN;
     closeGround(); stage.setBattle(null); fieldBar.hide(); shell.element.classList.remove('cg-in-field');
     const c = ix.chapters[clock.frame.chapterIndex];
@@ -503,10 +511,14 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     if (links?.current) links.show(links.current, true);   /* back on the globe: the arcs of «Связи» come back */
     refresh(); dirty = true;
   };
+  const leaveOrCancel = (): void => {
+    if (stage.battle) leaveField();
+    else if (fieldWaiting) { fieldAsk++; fieldWaiting = false; shell.wait(null); }
+  };
 
   const altimeter = new Altimeter(shell.element, ix, {
-    level: (l) => { if (stage.battle) leaveField(); stage.setLevel(l); altimeter.set(l, stage.following); dirty = true; },
-    follow: (t) => { if (stage.battle) leaveField(); stage.follow(t); altimeter.set(stage.currentLevel, stage.following); dirty = true; },
+    level: (l) => { leaveOrCancel(); stage.setLevel(l); altimeter.set(l, stage.following); dirty = true; },
+    follow: (t) => { leaveOrCancel(); stage.follow(t); altimeter.set(stage.currentLevel, stage.following); dirty = true; },
     touched,
     ...(grounds.length ? { ground: () => enterField(grounds[0]!.battleId, undefined, { ground: true }) } : {}),
   });
@@ -519,7 +531,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   /* to the other end of a tie, by the page's own transitions; `false`: the page took the screen, the panel closes */
   const seekDay = (day: number | undefined): void => {
     if (day === undefined || !Number.isFinite(day) || Math.floor(day) === Math.floor(clock.frame.day)) return;
-    if (stage.battle) leaveField();
+    leaveOrCancel();
     stage.release(); clock.flyTo(ix.tOfDay(Math.floor(day) + 0.5)); dirty = true;
   };
   /* «Связи» reads every shelf — its ties run through everything the cartridge knows — and is put together on its first opening */
@@ -531,7 +543,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       go: (to, link, e) => {
         const day = link.basis.from !== undefined && Number.isFinite(link.basis.from) ? link.basis.from : e.from;
         switch (to.kind) {
-          case 'chapter': { const c = ix.chapters.find((x) => x.id === to.id); if (c) { if (stage.battle) leaveField(); stage.release(); clock.flyTo(c.timelineStart); dirty = true; } return true; }
+          case 'chapter': { const c = ix.chapters.find((x) => x.id === to.id); if (c) { leaveOrCancel(); stage.release(); clock.flyTo(c.timelineStart); dirty = true; } return true; }
           case 'battle': if (stage.battle?.id !== to.id) enterField(to.id); return true;
           case 'line': { const b = link.relation === 'line-of' ? ix.battles.get(link.basis.record.split('/')[1] ?? '') : undefined; if (b) { if (stage.battle?.id === b.id) fieldBar.setMinutes(Number(link.basis.note!.slice(0, 2)) * 60 + Number(link.basis.note!.slice(3, 5))); else enterField(b.id, link.basis.note?.slice(0, 5)); } return true; }
           case 'lesson': { const l = ix.pkg.lessons?.find((x) => x.id === to.id); if (l?.kind === 'ground' && l.battleId && grounds.some((g) => g.battleId === l.battleId)) { if (stage.battle?.id !== l.battleId) enterField(l.battleId, l.minute, { ground: true }); else openGround(); } return true; }
@@ -621,7 +633,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     links: (ref) => showLinks(ref),
     lesson: () => lesson,
     touched,
-  }))));
+  })), (e: unknown) => { pausesAsk = null; throw e; }));
 
   /* ───────── the tabs of the main window ───────── */
   /* «Что посмотреть» (ui/contents.ts) and the reading room (ui/room.ts) are parts of the page read when first opened: until then
@@ -635,13 +647,13 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     if (finds) c.element.append(finds.counter);
   };
   const readyContents = (): Promise<Contents> => (contentsAsk ??= import('./ui/contents').then(({ Contents }) => (contents = new Contents(ix, grounds.map((g) => ({ battleId: g.battleId, name: g.name })), {
-    chapter: (i) => { dock.close(); if (stage.battle) leaveField(); stage.release(); clock.flyTo(ix.chapters[i]!.timelineStart); touched(); },
+    chapter: (i) => { dock.close(); leaveOrCancel(); stage.release(); clock.flyTo(ix.chapters[i]!.timelineStart); touched(); },
     plan: (id) => { enterField(id); touched(); },
     ground: (id, who, time) => { enterField(id, time, { ground: true, eyes: who ?? '' }); touched(); },
     lessons: () => dock.open('lessons'),
-    follow: (id) => { if (stage.battle) leaveField(); if (narrow.matches) dock.close(); stage.follow({ kind: 'person', id }); altimeter.set(stage.currentLevel, stage.following); touched(); },
+    follow: (id) => { leaveOrCancel(); if (narrow.matches) dock.close(); stage.follow({ kind: 'person', id }); altimeter.set(stage.currentLevel, stage.following); touched(); },
     person: (id) => withRoom((r) => r.go({ kind: 'person', id })),
-    place: (lat, lng) => { if (stage.battle) leaveField(); if (narrow.matches) dock.close(); stage.flyFree(lat, lng, 220, 38); touched(); },
+    place: (lat, lng) => { leaveOrCancel(); if (narrow.matches) dock.close(); stage.flyFree(lat, lng, 220, 38); touched(); },
     scene: (id) => { dock.close(); openScene(id); touched(); },
   })), (e: unknown) => { contentsAsk = null; throw e; }));
   dock.add({ id: 'contents', label: 'Что посмотреть', short: 'Обзор', order: 10, more: () => !!stage.battle, panel: () => contents?.element ?? contentsWait, hint: 'Главы фильма, поля по часам, земля 1:1, уроки — и как управлять камерой',
@@ -663,7 +675,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   dock.add({ id: 'about', label: 'О проекте', title: 'О проекте и источниках', order: 99, more: () => true, panel: about.element,
     hint: 'Как читать источники, как сделан фильм, откуда карта и рельеф, лицензии', open: () => about.draw() });
   const roomWait = waitLine();
-  const roomSheet = (id: string, route: Route): (() => void) => () => withRoom((r) => { if (dock.current === id) dock.renew(id); r.toggle(true, dock.button(id) ?? undefined, route); });
+  /* the room's part may come after the viewer has closed its tab or opened another: then it does not open by itself */
+  const roomSheet = (id: string, route: Route): (() => void) => () => withRoom((r) => { if (dock.current !== id) return; dock.renew(id); r.toggle(true, dock.button(id) ?? undefined, route); });
   dock.add({ id: 'lessons', label: 'Урок', order: 20, panel: () => room?.element ?? roomWait, room: true, shown: () => !ground?.panels.lesson,
     hint: 'Уроки за три минуты: вид с земли, другой взгляд в тот же час, оригинал, вывод учеников',
     open: roomSheet('lessons', { kind: 'index', what: 'lessons' }), close: () => room?.toggle(false) });
@@ -721,8 +734,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     inset: () => remeasure(),
     pins: (specs, active) => { stage.setPins([...specs, ...timePins()], active); stage.measureLabels(); },
     touched,
-    seekDay: (day) => { if (stage.battle) leaveField(); stage.release(); clock.flyTo(ix.tOfDay(day)); dirty = true; },
-    follow: (t) => { if (stage.battle) leaveField(); stage.follow(t); altimeter.set(stage.currentLevel, stage.following); if (narrow.matches) dock.close(); dirty = true; },
+    seekDay: (day) => { leaveOrCancel(); stage.release(); clock.flyTo(ix.tOfDay(day)); dirty = true; },
+    follow: (t) => { leaveOrCancel(); stage.follow(t); altimeter.set(stage.currentLevel, stage.following); if (narrow.matches) dock.close(); dirty = true; },
     route: (pts) => { stage.setRoute(pts); dirty = true; },
     battle: (id, time) => enterField(id, time),
     /* 2.3 — a lesson on the ground: the battle at its hour, through the chosen eyes (the room closes, the ground opens) */
@@ -901,7 +914,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   let wantPlay = false;
   const entry = new FilmEntry(shell.element, ix, new Set(grounds.filter((g) => g.door !== false).map((g) => g.battleId)), {
     watch: () => {
-      if (stage.battle) leaveField();
+      leaveOrCancel();
       room?.toggle(false);
       stage.release();
       wantPlay = true;
@@ -916,7 +929,10 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   });
   shell.canvas.addEventListener('pointerdown', touched);
   addEventListener('resize', () => { if (paris) return; stage.resize(); remeasure(); dirty = true; });
-  shell.canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); shell.fail('Графика была сброшена системой. Обновите страницу.'); });
+  /* a lost context draws nothing again: the baked relief and the ground's shadows live only on the GPU. The page says so over
+     everything (even a 1:1 scene) and, if the browser hands the context back, reloads itself — the address keeps the place. */
+  shell.canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); shell.fail('Графика была сброшена системой. Обновите страницу.', true); });
+  shell.canvas.addEventListener('webglcontextrestored', () => location.reload());
 
   let chapter = -1, last = performance.now(), firstFrame = 0;
   const tick = (now: number): void => {
@@ -1049,6 +1065,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   }
   function showGlobe() {
     cancelSwitch();
+    shell.wait(null);
     comparing = '';
     unmountParis();
     if (stage.battle) leaveField();
@@ -1080,7 +1097,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     started = performance.now();
     rail.setAttribute('aria-busy', 'true');
     ++fieldAsk; ++groundAsk;
-    fieldWaiting = false;
+    fieldWaiting = false; shell.wait(null);
     sceneWant = null;
     clock.pause();
     wantPlay = false;
@@ -1090,7 +1107,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         const [{ mountRoom }, data] = await Promise.all([import('./field3d/room'), scene]);
         if (token !== generation) return;
         comparing = '';
-        if (stage.battle) leaveField();
+        leaveOrCancel();
         closeScene();
         closeSpot();
         dock.close();
@@ -1109,7 +1126,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         if (token !== generation) return;
         if (paris?.kind === 'room') unmountParis();
         comparing = '';
-        if (stage.battle) leaveField();
+        leaveOrCancel();
         closeScene();
         closeSpot();
         dock.close();
@@ -1137,9 +1154,12 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       shell.wait('Земля не загрузилась. Проверьте соединение.');
     }
   }
-  let globe: Promise<void> | undefined;
+  /* the globe's relief is read once; a failed read is tried again after a pause that doubles (2 s … 30 s), never once a frame */
+  let globe: Promise<void> | undefined, globeTries = 0;
   function ensureGlobe() {
     return globe ??= stage.load(done => shell.progress(done)).then(() => {
+      if (globeTries) shell.recovered();
+      globeTries = 0;
       if (!paris && !ground) {
         shell.update(clock.frame);
         roomFollows(clock.frame);
@@ -1149,9 +1169,10 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       shell.ready();
       dirty = true;
     }).catch((e: unknown) => {
-      globe = undefined;
       console.error(e);
-      shell.fail('Рельеф не загрузился. Проверьте соединение и обновите страницу.');
+      const wait = Math.min(30, 2 ** ++globeTries);
+      shell.fail(`Рельеф не загрузился. Проверьте соединение — новая попытка через ${wait} с.`, true);
+      setTimeout(() => { globe = undefined; dirty = true; }, wait * 1000);
     });
   }
   setPath();

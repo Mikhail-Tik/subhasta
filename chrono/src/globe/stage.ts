@@ -481,7 +481,8 @@ export class Stage {
     let lastTap = { t: -1e9, x: 0, y: 0 };
     const pair = (): [{ x: number; y: number }, { x: number; y: number }] => [...touches.values()] as [{ x: number; y: number }, { x: number; y: number }];
     el.addEventListener('pointerdown', (e) => {
-      if (el.closest('.pg')) return;
+      /* the canvas lent to the Paris pilot or to a 1:1 scene of the time machine answers their hands, not the globe's */
+      if (el.closest('.pg,.rm-host')) return;
       touches.set(e.pointerId, { x: e.clientX, y: e.clientY }); el.setPointerCapture(e.pointerId);
       this.hand.held = true; pinch = 0;
       if (touches.size === 1) {
