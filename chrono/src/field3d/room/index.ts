@@ -93,7 +93,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
   /* an environment for metal, glass and polish to reflect: a neutral room of light, made once, no picture loaded */
   const pmrem = new THREE.PMREMGenerator(renderer);
   const roomEnv = new RoomEnvironment();
-  const envMap = pmrem.fromScene(roomEnv, 0.04).texture;
+  const envTarget = pmrem.fromScene(roomEnv, 0.04), envMap = envTarget.texture;   /* the target is disposed whole on leaving */
   roomEnv.dispose?.();
   pmrem.dispose();
   scene.environment = envMap;
@@ -633,7 +633,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     sky.dispose(); shafts.dispose(); skyline?.dispose(); people?.dispose(); outdoors?.dispose();
     veil.geometry.dispose(); (veil.material as THREE.Material).dispose();
     if (focus) { focus.target.dispose(); focus.material.dispose(); (focus.scene.children[0] as THREE.Mesh).geometry.dispose(); focus = null; }
-    envMap.dispose();
+    envTarget.dispose();
     scene.environment = null;
     lamp.dispose(); handLight.dispose(); handRim.dispose();
     for (const t of things.values()) { t.mesh.geometry.dispose(); t.mesh.material.dispose(); }
