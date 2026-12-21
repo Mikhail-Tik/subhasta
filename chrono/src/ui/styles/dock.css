@@ -193,6 +193,13 @@ a.cg-crumb:hover,button.cg-crumb:hover{color:var(--gold)}
 .cg-c-keys dt{font:500 max(.74rem,11px)/1.4 var(--sans);color:var(--gold)}
 .cg-c-keys dd{margin:0;font:400 max(.78rem,11.5px)/1.45 var(--sans);color:rgba(242,236,225,.78)}
 
+/* a laptop's width in a field: the way back to Subhasta steps out of the path so the battle's own name is read whole */
+@media (min-width:1281px) and (max-width:1680px){
+  .cg-in-field .cg-path .cg-home,.cg-in-field .cg-path .cg-home+.cg-crumb-sep{display:none}
+  .cg-in-field .cg-top{gap:.7rem}
+  .cg-in-field .cg-dt{padding:0 .72rem}
+  .cg-in-field .cg-tool{padding:0 .75rem}
+}
 /* ───────── a laptop or a tablet on its side: the path keeps the way back and the switch; a strip too long slides sideways ───────── */
 @media (max-width:1280px) and (min-aspect-ratio:4/5){
   .cg-in-field .cg-path .cg-home,.cg-in-field .cg-path .cg-home+.cg-crumb-sep,.cg-in-field .cg-path .cg-crumb-here,.cg-in-field .cg-path .cg-crumb-here+.cg-crumb-sep{display:none}

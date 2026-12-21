@@ -220,7 +220,7 @@ export function europe(host: HTMLElement, ix: EraIndex, routes: GroundRoute[], o
   }
   const caption = el('small',bar);
   const read = button(bar,'История', () => void open(active,'read'), 'read');
-  const moment = button(bar, '7 сентября', () => ground(active, aligned ? undefined : 'day'), 'moment');
+  const moment = button(bar, 'Синхронно · 7 сентября', () => ground(active, aligned ? undefined : 'day'), 'moment');
   const movie = button(bar,'', () => { if (aligned) void open(active, 'day'); else if (isBattle(active)) { close(); ops.film(); } else void open(active,'film'); }, 'film');
   const top = button(bar,'Тактика', () => { close(); ops.above(); }, 'above');
   button(bar,'XIX век', () => void open(active,'century'), 'century');
@@ -280,7 +280,7 @@ export function europe(host: HTMLElement, ix: EraIndex, routes: GroundRoute[], o
     if (here && !modes.hidden) showStreet(here);
     caption.textContent = here ? here.title + ' · ' + (comparison ? '07.09.1812' : here.year) : '';
     moment.hidden = here?.year !== 1812;
-    moment.textContent = aligned ? 'К событию' : '7 сентября';
+    moment.textContent = aligned ? 'К событию' : 'Синхронно · 7 сентября';
     moment.title = aligned ? 'К дате местной сцены' : 'Сравнить пять мест в один момент · 7 сентября 1812';
     moment.setAttribute('aria-pressed',String(aligned));
     bar.querySelectorAll('[data-eu=vista]').forEach(b => b.remove());

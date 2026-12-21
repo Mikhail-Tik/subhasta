@@ -71,3 +71,16 @@ body:has(.cg-lesson) .cg-switch[data-mode=globe]{visibility:hidden}
   body:has(.cg-in-field) .cg-switch[data-mode=globe]{visibility:hidden}
   .cg-tactics-on~.cg-switch.cg-switch[data-mode=field]{visibility:hidden}
 }
+/* in a town or a room on a wide screen the place's pill and its years wear the same glass as everything else that opens over a
+   scene: hairline, radius 10, gold for the year you stand in; the years' label is the strip's small gold kicker */
+@media (min-width:961px) and (min-height:551px){
+  .cg-switch[data-mode=room] button.cg-switch-toggle{border-color:rgba(255,255,255,.14);border-radius:10px;background:rgba(9,12,18,.72);box-shadow:none;
+    color:rgba(242,236,225,.9);font:500 max(.8rem,12px)/1 var(--sans)}
+  .cg-switch[data-mode=room] button.cg-switch-toggle:hover{color:#D4AF37;background:rgba(212,175,55,.1)}
+  .cg-switch-epochs{margin-top:6px;padding:3px;gap:2px;border-color:rgba(255,255,255,.14);border-radius:10px;background:rgba(9,12,18,.72);
+    -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+  .cg-switch-epochs span{padding:0 .55rem 0 .5rem;font:600 max(.6rem,9px)/1 var(--sans);letter-spacing:.16em;color:#D4AF37;opacity:.85}
+  .cg-switch .cg-switch-epochs button{min-height:28px;padding:0 .7rem;border-radius:7px;font:500 max(.74rem,11px)/1 var(--sans);letter-spacing:.02em;
+    color:rgba(242,236,225,.82);font-variant-numeric:tabular-nums}
+  .cg-switch .cg-switch-epochs button:hover,.cg-switch .cg-switch-epochs [aria-pressed=true]{background:rgba(212,175,55,.12);color:#D4AF37}
+}
