@@ -47,6 +47,7 @@ for p in people:
     for e in chronicle:
         hit = p['id'] in (e.get('personIds') or []) or any(names(c, short) for s in e.get('sides') or [] for c in s.get('commanders') or [])
         if not hit or not e.get('place'): continue
+        if e['date'].get('precision', 'day') != 'day': continue      # a stop names a day: an event known to the month gives none
         if e.get('battleId') and ('b', e['battleId']) in found: continue
         stop = {'from': e['date']['start'], 'place': {'name': e['place']['name'], 'coord': e['place']['coord']}, 'what': e['title'][:120], 'provenance': e['provenance']}
         if e['date'].get('end') and e['date']['end'] != e['date']['start']: stop['to'] = e['date']['end']
