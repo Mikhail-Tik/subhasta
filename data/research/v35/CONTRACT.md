@@ -30,6 +30,9 @@ characters, guided stories (presentations on the globe), primary sources, cities
   `pic: {"key", "page" (the object's page there), "inst": {"en","ru"}, "author", "year", "lic" (the institution's words), "u" (its
   full-resolution original, for the 1:1 work), "w", "h", "title" (the institution's title), "cap": {"en","ru"}}`. The generator copies
   the file to `docs/img/v35/`; the website serves it itself and credits the institution. A caption says only what the record supports.
+  Sources (v69): `aic:`, `loc:`, `met:`, `rijks:`, `europeana:` (the demo key; rights PDM, CC0, CC BY, CC BY-SA) and `ia:ID#nLEAF`
+  (a leaf of a scanned book). `--search "…" --in aic,loc,met,rijks,europeana,ia` lists candidates; `--find ia:ID "text"` finds the
+  leaf of a book whose recognised text holds a caption. A row with `use: "reference"` or `preview_only` never goes to the website.
 - **Searches.** The whole team shares 200 web searches this turn. Keep to your cap (in your brief). Prefer opening a page you found
   and following its links: a Wikipedia list or article, a Commons category page (it lists file names), a Wikisource index, a
   curriculum PDF page. A category page of Commons can give fifty file names in one fetch.

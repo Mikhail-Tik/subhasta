@@ -18,6 +18,17 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v69 (20 Dec 2026): more institutions, and the 1812 reference pack.** `tools/harvest_pics.py` reads six collections: `aic:`,
+  `loc:`, `met:` (Open Access; search moved to `/v1.1/search` on 1 Oct 2026), `rijks:` (Linked Art; the licence label on the digital
+  object), `europeana:` (the public demo key; PDM, CC0, CC BY, CC BY-SA; falls back to Europeana's 400 px preview when the provider's
+  server is gone) and `ia:ID#nLEAF` (a leaf of a scanned book; `by_age` keeps a pre-1929 book that states no rights as a modelling
+  reference only). `--search "…" --in …` lists candidates across them; `--find ia:ID "text"` finds a plate by its recognised caption.
+  Stories: 4 more pictures (Meryon's plan of Sinop, the Alma plan, Port Arthur 1898, Warsaw refugees); 26 of the 38 steps of the three
+  new stories illustrated. **`data/research/refs/1812/`** (not served): 13 Viskovatov plates (2nd ed., 1899–1902, lithographs by
+  A. I. Wilborg) mapped to the ChronoGlobe uniforms `ru-cuirassier-his-majesty`, `ru-guard-hussar`, `ru-grenadier-1807`; the field
+  of Borodino in 1911 (Prokudin-Gorsky ×3) and the battle plan of 1824; six watercolours from the von Martens album (Landesarchiv
+  Baden-Württemberg, CC BY 3.0) as previews only (the archive's servers refuse the cloud). `manifest.json` and `README.md` there.
+  Next: French uniform plates (fr-*), the full-size von Martens sheets, the 1839 plan of the field, Novitsky's guide (1902).
 - **v68 (20 Dec 2026): more pictures in every Russia card.** Under a card's picture (a story step, a ruler, a work, an author, a city,
   a battle of 1812) a strip of further pictures from the same Wikipedia article: the REST media list (the Action API's file list if it
   fails), each file's licence read from Commons in the reader's browser before it shows (Public Domain, CC0, CC BY, CC BY-SA; files kept

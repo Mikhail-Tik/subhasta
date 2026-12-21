@@ -18,6 +18,7 @@ commits and pushes. Owners add items at the end or reorder; the desk never delet
 - [x] The Eastern Front, 1914–1917 (Tannenberg, the Brusilov offensive) — 2026-12-20
   - Added: story eastern-front-1914-1917 in stories_c.json, 12 steps (1 August 1914 to Brest-Litovsk), no pictures; Lemberg, Przemyśl and Riga dates still to be sourced.
   - Pictures (20 Dec, second pass): 22 for the three stories above from the Art Institute of Chicago and the Library of Congress (tools/harvest_pics.py; CONTRACT.md, “Pictures from museums and libraries”).
+  - Pictures (20 Dec, third pass): 4 more from the Met, the Rijksmuseum and Europeana; 26 of 38 steps illustrated.
 - [ ] The Civil War, 1918–1922 (the fronts, the emigration)
 - [ ] The Siege of Leningrad, 1941–1944 (the Road of Life, Tanya Savicheva's diary)
 - [ ] Stalingrad, 1942–1943

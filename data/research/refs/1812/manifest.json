@@ -1,0 +1,602 @@
+{
+ "asof": "2026-12-20",
+ "about": {
+  "en": "Reference pack for the 1:1 reconstruction of 1812: uniform plates (Viskovatov, 2nd edition, 1899–1902, lithographs by A. I. Wilborg), the field of Borodino (Prokudin-Gorsky, 1911; the plan of 1824) and eyewitness watercolours of the campaign (the von Martens album, State Archives of Baden-Württemberg). Fetched with tools/harvest_pics.py from each institution's own record. `u` is the full-resolution original. Rows with use: reference are for modelling only, not for display: the item states no rights and the book was published before 1929. Rows with preview_only hold Europeana's 400 px preview: the archive's image server could not be reached from the cloud; `at` is the archive's own page.",
+  "ru": "Справочный пакет для реконструкции 1812 года в масштабе 1:1: листы мундиров (Висковатов, 2-е издание, 1899–1902, литографии А. И. Вильборга), Бородинское поле (Прокудин-Горский, 1911; план 1824 года) и акварели очевидцев похода (альбом фон Мартенса, Государственный архив Баден-Вюртемберга). Получены через tools/harvest_pics.py из собственных записей учреждений. `u` — оригинал полного разрешения. Строки с use: reference — только для моделирования, не для показа: у записи нет указания прав, книга издана до 1929 года. Строки с preview_only — превью Европеаны 400 px: сервер архива из облака недоступен; `at` — страница самого архива."
+ },
+ "uniforms": {
+  "ru-cuirassier-his-majesty": [
+   "visk-1414-lb-cuirassier-his-majesty-nco-trumpeter-1803-1808",
+   "visk-1418-lb-cuirassier-officers-1809-1811",
+   "visk-1421-cuirass-1812",
+   "visk-cuirassier-nco-private-1812-1814",
+   "visk-1423-starodub-cuirassier-1812-1814"
+  ],
+  "ru-guard-hussar": [
+   "visk-2070-lg-hussar-private-staff-trumpeter-1810-1811",
+   "visk-2071-lg-hussar-private-nco-1812-1816",
+   "visk-2073-lg-hussar-officers-1814-1818"
+  ],
+  "ru-grenadier-1807": [
+   "visk-1307-grenadier-staff-officer-general-1807-1811",
+   "visk-1308-grenadiers-1807-1808",
+   "visk-1309-grenadier-1808",
+   "visk-1310-grenadiers-1808",
+   "visk-1314-grenadier-greatcoat-1809"
+  ]
+ },
+ "items": [
+  {
+   "key": "visk-1414-lb-cuirassier-his-majesty-nco-trumpeter-1803-1808",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij6/page/n120/mode/1up",
+   "inst": {
+    "en": "Internet Archive (scan from www.prlib.ru)",
+    "ru": "Internet Archive (скан: www.prlib.ru)"
+   },
+   "author": "Висковатов Александр Васильевич",
+   "year": 1900,
+   "lic": "Public domain in the United States (published 1900); the item states no rights",
+   "u": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij6/page/n120.jpg",
+   "w": 1338,
+   "h": 2008,
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 11  — лист n120",
+   "cap": {
+    "en": "Viskovatov, plate 1414: NCO and trumpeter of the Life Cuirassier Regiment of His Majesty, 1803–1808",
+    "ru": "Висковатов, рис. 1414: унтер-офицер и трубач Лейб-Кирасирского Его Величества полка, 1803–1808"
+   },
+   "use": "reference",
+   "source": "https://www.prlib.ru/item/416660",
+   "file": "plates/visk-1414-lb-cuirassier-his-majesty-nco-trumpeter-1803-1808.jpg",
+   "for": {
+    "uniform": "ru-cuirassier-his-majesty"
+   }
+  },
+  {
+   "key": "visk-1418-lb-cuirassier-officers-1809-1811",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij6/page/n122/mode/1up",
+   "inst": {
+    "en": "Internet Archive (scan from www.prlib.ru)",
+    "ru": "Internet Archive (скан: www.prlib.ru)"
+   },
+   "author": "Висковатов Александр Васильевич",
+   "year": 1900,
+   "lic": "Public domain in the United States (published 1900); the item states no rights",
+   "u": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij6/page/n122.jpg",
+   "w": 1338,
+   "h": 2008,
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 11  — лист n122",
+   "cap": {
+    "en": "Viskovatov, plate 1418: officers of the Life Cuirassier Regiments of His Majesty and Her Majesty, 1809–1811, in surtouts",
+    "ru": "Висковатов, рис. 1418: обер-офицеры Лейб-Кирасирских полков Его Величества и Её Величества, 1809–1811, в сюртуках"
+   },
+   "use": "reference",
+   "source": "https://www.prlib.ru/item/416660",
+   "file": "plates/visk-1418-lb-cuirassier-officers-1809-1811.jpg",
+   "for": {
+    "uniform": "ru-cuirassier-his-majesty"
+   }
+  },
+  {
+   "key": "visk-1421-cuirass-1812",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij6/page/n124/mode/1up",
+   "inst": {
+    "en": "Internet Archive (scan from www.prlib.ru)",
+    "ru": "Internet Archive (скан: www.prlib.ru)"
+   },
+   "author": "Висковатов Александр Васильевич",
+   "year": 1900,
+   "lic": "Public domain in the United States (published 1900); the item states no rights",
+   "u": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij6/page/n124.jpg",
+   "w": 1338,
+   "h": 2008,
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 11  — лист n124",
+   "cap": {
+    "en": "Viskovatov, plate 1421: the cuirass introduced in 1812, with the carbines of the cavalry",
+    "ru": "Висковатов, рис. 1421: кираса образца 1812 года и кавалерийские ружья"
+   },
+   "use": "reference",
+   "source": "https://www.prlib.ru/item/416660",
+   "file": "plates/visk-1421-cuirass-1812.jpg",
+   "for": {
+    "uniform": "ru-cuirassier-his-majesty"
+   }
+  },
+  {
+   "key": "visk-cuirassier-nco-private-1812-1814",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij6/page/n125/mode/1up",
+   "inst": {
+    "en": "Internet Archive (scan from www.prlib.ru)",
+    "ru": "Internet Archive (скан: www.prlib.ru)"
+   },
+   "author": "Висковатов Александр Васильевич",
+   "year": 1900,
+   "lic": "Public domain in the United States (published 1900); the item states no rights",
+   "u": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij6/page/n125.jpg",
+   "w": 1338,
+   "h": 2008,
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 11  — лист n125",
+   "cap": {
+    "en": "Viskovatov: NCO and private of an army cuirassier regiment, 1812–1814",
+    "ru": "Висковатов: унтер-офицер и рядовой армейского кирасирского полка, 1812–1814"
+   },
+   "use": "reference",
+   "source": "https://www.prlib.ru/item/416660",
+   "file": "plates/visk-cuirassier-nco-private-1812-1814.jpg",
+   "for": {
+    "uniform": "ru-cuirassier-his-majesty"
+   }
+  },
+  {
+   "key": "visk-1423-starodub-cuirassier-1812-1814",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij6/page/n126/mode/1up",
+   "inst": {
+    "en": "Internet Archive (scan from www.prlib.ru)",
+    "ru": "Internet Archive (скан: www.prlib.ru)"
+   },
+   "author": "Висковатов Александр Васильевич",
+   "year": 1900,
+   "lic": "Public domain in the United States (published 1900); the item states no rights",
+   "u": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij6/page/n126.jpg",
+   "w": 1338,
+   "h": 2008,
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 11  — лист n126",
+   "cap": {
+    "en": "Viskovatov, plate 1423: private of the Starodub Cuirassier Regiment, 1812–1814",
+    "ru": "Висковатов, рис. 1423: рядовой Стародубовского кирасирского полка, 1812–1814"
+   },
+   "use": "reference",
+   "source": "https://www.prlib.ru/item/416660",
+   "file": "plates/visk-1423-starodub-cuirassier-1812-1814.jpg",
+   "for": {
+    "uniform": "ru-cuirassier-his-majesty"
+   }
+  },
+  {
+   "key": "visk-2070-lg-hussar-private-staff-trumpeter-1810-1811",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij55/page/n125/mode/1up",
+   "inst": {
+    "en": "Internet Archive (scan from www.prlib.ru)",
+    "ru": "Internet Archive (скан: www.prlib.ru)"
+   },
+   "author": "Висковатов Александр Васильевич",
+   "year": 1901,
+   "lic": "Public domain in the United States (published 1901); the item states no rights",
+   "u": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij55/page/n125.jpg",
+   "w": 1354,
+   "h": 2031,
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 15  — лист n125",
+   "cap": {
+    "en": "Viskovatov, plate 2070: private and staff trumpeter of the Life Guard Hussar Regiment, 1810–1811",
+    "ru": "Висковатов, рис. 2070: рядовой и штаб-трубач Лейб-гвардии Гусарского полка, 1810–1811"
+   },
+   "use": "reference",
+   "source": "https://www.prlib.ru/item/416664",
+   "file": "plates/visk-2070-lg-hussar-private-staff-trumpeter-1810-1811.jpg",
+   "for": {
+    "uniform": "ru-guard-hussar"
+   }
+  },
+  {
+   "key": "visk-2071-lg-hussar-private-nco-1812-1816",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij55/page/n126/mode/1up",
+   "inst": {
+    "en": "Internet Archive (scan from www.prlib.ru)",
+    "ru": "Internet Archive (скан: www.prlib.ru)"
+   },
+   "author": "Висковатов Александр Васильевич",
+   "year": 1901,
+   "lic": "Public domain in the United States (published 1901); the item states no rights",
+   "u": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij55/page/n126.jpg",
+   "w": 1354,
+   "h": 2031,
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 15  — лист n126",
+   "cap": {
+    "en": "Viskovatov, plate 2071: private and NCO of the Life Guard Hussar Regiment, 1812–1816",
+    "ru": "Висковатов, рис. 2071: рядовой и унтер-офицер Лейб-гвардии Гусарского полка, 1812–1816"
+   },
+   "use": "reference",
+   "source": "https://www.prlib.ru/item/416664",
+   "file": "plates/visk-2071-lg-hussar-private-nco-1812-1816.jpg",
+   "for": {
+    "uniform": "ru-guard-hussar"
+   }
+  },
+  {
+   "key": "visk-2073-lg-hussar-officers-1814-1818",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij55/page/n127/mode/1up",
+   "inst": {
+    "en": "Internet Archive (scan from www.prlib.ru)",
+    "ru": "Internet Archive (скан: www.prlib.ru)"
+   },
+   "author": "Висковатов Александр Васильевич",
+   "year": 1901,
+   "lic": "Public domain in the United States (published 1901); the item states no rights",
+   "u": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij55/page/n127.jpg",
+   "w": 1354,
+   "h": 2031,
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 15  — лист n127",
+   "cap": {
+    "en": "Viskovatov, plate 2073: officers of the Life Guard Hussar Regiment, 1814–1818",
+    "ru": "Висковатов, рис. 2073: обер-офицеры Лейб-гвардии Гусарского полка, 1814–1818"
+   },
+   "use": "reference",
+   "source": "https://www.prlib.ru/item/416664",
+   "file": "plates/visk-2073-lg-hussar-officers-1814-1818.jpg",
+   "for": {
+    "uniform": "ru-guard-hussar"
+   }
+  },
+  {
+   "key": "visk-1307-grenadier-staff-officer-general-1807-1811",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij12/page/n328/mode/1up",
+   "inst": {
+    "en": "Internet Archive (scan from www.prlib.ru)",
+    "ru": "Internet Archive (скан: www.prlib.ru)"
+   },
+   "author": "Висковатов Александр Васильевич",
+   "year": 1900,
+   "lic": "Public domain in the United States (published 1900); the item states no rights",
+   "u": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij12/page/n328.jpg",
+   "w": 1314,
+   "h": 1944,
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 10  — лист n328",
+   "cap": {
+    "en": "Viskovatov, plate 1307: staff officer and general of the grenadier regiments, 1807–1811",
+    "ru": "Висковатов, рис. 1307: штаб-офицер и генерал гренадерских полков, 1807–1811"
+   },
+   "use": "reference",
+   "source": "https://www.prlib.ru/item/416659",
+   "file": "plates/visk-1307-grenadier-staff-officer-general-1807-1811.jpg",
+   "for": {
+    "uniform": "ru-grenadier-1807"
+   }
+  },
+  {
+   "key": "visk-1308-grenadiers-1807-1808",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij12/page/n329/mode/1up",
+   "inst": {
+    "en": "Internet Archive (scan from www.prlib.ru)",
+    "ru": "Internet Archive (скан: www.prlib.ru)"
+   },
+   "author": "Висковатов Александр Васильевич",
+   "year": 1900,
+   "lic": "Public domain in the United States (published 1900); the item states no rights",
+   "u": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij12/page/n329.jpg",
+   "w": 1314,
+   "h": 1944,
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 10  — лист n329",
+   "cap": {
+    "en": "Viskovatov, plate 1308: grenadiers, 1807–1808",
+    "ru": "Висковатов, рис. 1308: гренадеры, 1807–1808"
+   },
+   "use": "reference",
+   "source": "https://www.prlib.ru/item/416659",
+   "file": "plates/visk-1308-grenadiers-1807-1808.jpg",
+   "for": {
+    "uniform": "ru-grenadier-1807"
+   }
+  },
+  {
+   "key": "visk-1309-grenadier-1808",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij12/page/n330/mode/1up",
+   "inst": {
+    "en": "Internet Archive (scan from www.prlib.ru)",
+    "ru": "Internet Archive (скан: www.prlib.ru)"
+   },
+   "author": "Висковатов Александр Васильевич",
+   "year": 1900,
+   "lic": "Public domain in the United States (published 1900); the item states no rights",
+   "u": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij12/page/n330.jpg",
+   "w": 1314,
+   "h": 1944,
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 10  — лист n330",
+   "cap": {
+    "en": "Viskovatov, plate 1309: grenadier, 1808",
+    "ru": "Висковатов, рис. 1309: гренадер, 1808"
+   },
+   "use": "reference",
+   "source": "https://www.prlib.ru/item/416659",
+   "file": "plates/visk-1309-grenadier-1808.jpg",
+   "for": {
+    "uniform": "ru-grenadier-1807"
+   }
+  },
+  {
+   "key": "visk-1310-grenadiers-1808",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij12/page/n331/mode/1up",
+   "inst": {
+    "en": "Internet Archive (scan from www.prlib.ru)",
+    "ru": "Internet Archive (скан: www.prlib.ru)"
+   },
+   "author": "Висковатов Александр Васильевич",
+   "year": 1900,
+   "lic": "Public domain in the United States (published 1900); the item states no rights",
+   "u": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij12/page/n331.jpg",
+   "w": 1314,
+   "h": 1944,
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 10  — лист n331",
+   "cap": {
+    "en": "Viskovatov, plate 1310: grenadiers, 1808",
+    "ru": "Висковатов, рис. 1310: гренадеры, 1808"
+   },
+   "use": "reference",
+   "source": "https://www.prlib.ru/item/416659",
+   "file": "plates/visk-1310-grenadiers-1808.jpg",
+   "for": {
+    "uniform": "ru-grenadier-1807"
+   }
+  },
+  {
+   "key": "visk-1314-grenadier-greatcoat-1809",
+   "page": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij12/page/n334/mode/1up",
+   "inst": {
+    "en": "Internet Archive (scan from www.prlib.ru)",
+    "ru": "Internet Archive (скан: www.prlib.ru)"
+   },
+   "author": "Висковатов Александр Васильевич",
+   "year": 1900,
+   "lic": "Public domain in the United States (published 1900); the item states no rights",
+   "u": "https://archive.org/download/istoricheskoeopisanieodezhdyivooruzhenij12/page/n334.jpg",
+   "w": 1314,
+   "h": 1944,
+   "title": "Историческое описание одежды и вооружения Российских войск. Ч. 10  — лист n334",
+   "cap": {
+    "en": "Viskovatov, plate 1314: grenadier in greatcoat, 1809",
+    "ru": "Висковатов, рис. 1314: гренадер в шинели, 1809"
+   },
+   "use": "reference",
+   "source": "https://www.prlib.ru/item/416659",
+   "file": "plates/visk-1314-grenadier-greatcoat-1809.jpg",
+   "for": {
+    "uniform": "ru-grenadier-1807"
+   }
+  },
+  {
+   "key": "prokudin-borodino-from-utitsa-fleche-1911",
+   "page": "https://www.loc.gov/item/2018679996/",
+   "inst": {
+    "en": "Library of Congress",
+    "ru": "Библиотека Конгресса США"
+   },
+   "author": "Prokudin-Gorskiĭ, Sergeĭ Mikhaĭlovich, 1863-1944, photographer",
+   "year": 1911,
+   "lic": "No known restrictions on publication.",
+   "u": "https://tile.loc.gov/storage-services/master/pnp/prok/00300/00390a.tif",
+   "w": 1024,
+   "h": 1013,
+   "title": "Vid na stant︠s︡īi︠u︡ Borodino ot Utit︠s︡koĭ fleshi. Borodino",
+   "cap": {
+    "en": "Borodino station seen from the Utitsa flèche, 1911. Colour photograph by Sergei Prokudin-Gorsky",
+    "ru": "Вид на станцию Бородино от Утицкой флеши, 1911. Цветная фотография С. М. Прокудина-Горского"
+   },
+   "file": "borodino/prokudin-borodino-from-utitsa-fleche-1911.jpg",
+   "for": {
+    "place": "borodino"
+   }
+  },
+  {
+   "key": "prokudin-shevardino-redoubt-1911",
+   "page": "https://www.loc.gov/item/2018679980/",
+   "inst": {
+    "en": "Library of Congress",
+    "ru": "Библиотека Конгресса США"
+   },
+   "author": "Prokudin-Gorskiĭ, Sergeĭ Mikhaĭlovich, 1863-1944, photographer",
+   "year": 1911,
+   "lic": "No known restrictions on publication.",
+   "u": "https://tile.loc.gov/storage-services/master/pnp/prok/00300/00375a.tif",
+   "w": 1024,
+   "h": 1024,
+   "title": "Shevardinskīĭ redut. Borodino",
+   "cap": {
+    "en": "The Shevardino redoubt, 1911. Photograph by Sergei Prokudin-Gorsky",
+    "ru": "Шевардинский редут, 1911. Фото С. М. Прокудина-Горского"
+   },
+   "file": "borodino/prokudin-shevardino-redoubt-1911.jpg",
+   "for": {
+    "place": "borodino"
+   }
+  },
+  {
+   "key": "prokudin-borodino-palace-1911",
+   "page": "https://www.loc.gov/item/2018679987/",
+   "inst": {
+    "en": "Library of Congress",
+    "ru": "Библиотека Конгресса США"
+   },
+   "author": "Prokudin-Gorskiĭ, Sergeĭ Mikhaĭlovich, 1863-1944, photographer",
+   "year": 1911,
+   "lic": "No known restrictions on publication.",
+   "u": "https://tile.loc.gov/storage-services/master/pnp/prok/00300/00380a.tif",
+   "w": 1024,
+   "h": 1019,
+   "title": "Dvoret︠s︡ v s. Borodino. Vid so storony sada. Borodino",
+   "cap": {
+    "en": "The palace at Borodino, from the garden, 1911. Photograph by Sergei Prokudin-Gorsky",
+    "ru": "Дворец в селе Бородино, вид из сада, 1911. Фото С. М. Прокудина-Горского"
+   },
+   "file": "borodino/prokudin-borodino-palace-1911.jpg",
+   "for": {
+    "place": "borodino"
+   }
+  },
+  {
+   "key": "plan-borodino-1824",
+   "page": "https://archive.org/details/01005376166/page/n0/mode/1up",
+   "inst": {
+    "en": "Internet Archive",
+    "ru": "Internet Archive"
+   },
+   "author": "BMK BRZ",
+   "year": 1824,
+   "lic": "Public domain in the United States (published 1824); the item states no rights",
+   "u": "https://archive.org/download/01005376166/page/n0.jpg",
+   "w": 2381,
+   "h": 2128,
+   "title": "План битве при селе Бородине.  26-го августа 1812-го года — leaf n0",
+   "cap": {
+    "en": "“Plan of the battle at the village of Borodino, 26 August 1812”, published 1824",
+    "ru": "«План битве при селе Бородине. 26-го августа 1812-го года», издание 1824 года"
+   },
+   "use": "reference",
+   "file": "borodino/plan-borodino-1824.jpg",
+   "for": {
+    "place": "borodino"
+   }
+  },
+  {
+   "key": "faber-schlachtfeld-borodino",
+   "page": "https://www.landesarchiv-bw.de/plink/?f=1-823075",
+   "inst": {
+    "en": "State Archives of Baden-Württemberg (via Europeana)",
+    "ru": "State Archives of Baden-Württemberg (через Европеану)"
+   },
+   "lic": "CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/)",
+   "u": "https://iiif.deutsche-digitale-bibliothek.de/image/2/037c0904-74c6-49cd-81fc-499511d07006/full/!800,600/0/default.jpg",
+   "w": 400,
+   "h": 248,
+   "title": "'Schlachtfeld von Borodino' Aquarell; Rückseitenvermerk: 'nach Faber'",
+   "cap": {
+    "en": "“The battlefield of Borodino”, watercolour; note on the back: “after Faber”",
+    "ru": "«Поле Бородинского сражения», акварель; надпись на обороте: «по Фаберу»"
+   },
+   "use": "reference",
+   "europeana": "https://www.europeana.eu/item/542/item_OH6XEKBD4A7CT3CCZ2I6OBS43KCNXUS5?utm_source=api&utm_medium=api&utm_campaign=api2demo",
+   "preview_only": true,
+   "at": "https://www.landesarchiv-bw.de/plink/?f=1-823075",
+   "file": "borodino/faber-schlachtfeld-borodino.jpg",
+   "for": {
+    "place": "borodino"
+   }
+  },
+  {
+   "key": "faber-schanze-borodino",
+   "page": "https://www.landesarchiv-bw.de/plink/?f=1-823076",
+   "inst": {
+    "en": "State Archives of Baden-Württemberg (via Europeana)",
+    "ru": "State Archives of Baden-Württemberg (через Европеану)"
+   },
+   "lic": "CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/)",
+   "u": "https://iiif.deutsche-digitale-bibliothek.de/image/2/8b372e77-b8f9-42d8-a57f-303d10982f0b/full/!800,600/0/default.jpg",
+   "w": 400,
+   "h": 255,
+   "title": "'Schanze bei Borodino' Aquarell; Rückseitenvermerk: 'nach Faber'",
+   "cap": {
+    "en": "“A redoubt at Borodino”, watercolour; note on the back: “after Faber”",
+    "ru": "«Укрепление у Бородина», акварель; надпись на обороте: «по Фаберу»"
+   },
+   "use": "reference",
+   "europeana": "https://www.europeana.eu/item/542/item_K2J4H6QODCTNVL2SNTL3SAMYSRR3PQBA?utm_source=api&utm_medium=api&utm_campaign=api2demo",
+   "preview_only": true,
+   "at": "https://www.landesarchiv-bw.de/plink/?f=1-823076",
+   "file": "borodino/faber-schanze-borodino.jpg",
+   "for": {
+    "place": "borodino"
+   }
+  },
+  {
+   "key": "faber-kolocha-bridge-borodino",
+   "page": "https://www.landesarchiv-bw.de/plink/?f=1-823077",
+   "inst": {
+    "en": "State Archives of Baden-Württemberg (via Europeana)",
+    "ru": "State Archives of Baden-Württemberg (через Европеану)"
+   },
+   "lic": "CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/)",
+   "u": "https://iiif.deutsche-digitale-bibliothek.de/image/2/e94893c6-5c09-4866-98ae-c838da393ce6/full/!800,600/0/default.jpg",
+   "w": 400,
+   "h": 246,
+   "title": "'Brücke über die Kologa bei Borodino' Aquarell; Rückseitenvermerk: 'nach Faber'",
+   "cap": {
+    "en": "“The bridge over the Kolocha at Borodino”, watercolour; note on the back: “after Faber”",
+    "ru": "«Мост через Колочу у Бородина», акварель; надпись на обороте: «по Фаберу»"
+   },
+   "use": "reference",
+   "europeana": "https://www.europeana.eu/item/542/item_M7AA7UGOBJF645LA74QFEHKXBZDCWLG6?utm_source=api&utm_medium=api&utm_campaign=api2demo",
+   "preview_only": true,
+   "at": "https://www.landesarchiv-bw.de/plink/?f=1-823077",
+   "file": "borodino/faber-kolocha-bridge-borodino.jpg",
+   "for": {
+    "place": "borodino"
+   }
+  },
+  {
+   "key": "cercovo-village-borodino",
+   "page": "https://www.landesarchiv-bw.de/plink/?f=1-823073",
+   "inst": {
+    "en": "State Archives of Baden-Württemberg (via Europeana)",
+    "ru": "State Archives of Baden-Württemberg (через Европеану)"
+   },
+   "lic": "CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/)",
+   "u": "https://iiif.deutsche-digitale-bibliothek.de/image/2/12cb9840-db03-4a7d-a2c1-2ffdef664da2/full/!800,600/0/default.jpg",
+   "w": 400,
+   "h": 247,
+   "title": "'Cercovo' <Dorf bei Borodino>; Aquarell",
+   "cap": {
+    "en": "“Cercovo”, a village near Borodino, watercolour",
+    "ru": "«Cercovo», деревня у Бородина, акварель"
+   },
+   "use": "reference",
+   "europeana": "https://www.europeana.eu/item/542/item_M2U5PKAQ5H7LGKM2BJR37LDZ23EHO44B?utm_source=api&utm_medium=api&utm_campaign=api2demo",
+   "preview_only": true,
+   "at": "https://www.landesarchiv-bw.de/plink/?f=1-823073",
+   "file": "borodino/cercovo-village-borodino.jpg",
+   "for": {
+    "place": "borodino"
+   }
+  },
+  {
+   "key": "faber-moscow-24-september-1812",
+   "page": "https://www.landesarchiv-bw.de/plink/?f=4-1210188",
+   "inst": {
+    "en": "State Archives of Baden-Württemberg (via Europeana)",
+    "ru": "State Archives of Baden-Württemberg (через Европеану)"
+   },
+   "lic": "CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/)",
+   "u": "https://www2.landesarchiv-bw.de/exporte/digitalisate/archiv_4/olf/bestand_0000002337/titlaufn_0001210188/04_0001210188_0001_4-1210188-1.jpg",
+   "w": 400,
+   "h": 355,
+   "title": "\"Moskwa [= Moskau] den 24. September 1812. - Moskou le 24. Septembre 1812.\"",
+   "cap": {
+    "en": "“Moscow, 24 September 1812”",
+    "ru": "«Москва, 24 сентября 1812 года»"
+   },
+   "use": "reference",
+   "europeana": "https://www.europeana.eu/item/542/item_BMAECNVKZZHAZ3DKE2CRSHELURSKSCMW?utm_source=api&utm_medium=api&utm_campaign=api2demo",
+   "preview_only": true,
+   "at": "https://www.landesarchiv-bw.de/plink/?f=4-1210188",
+   "file": "borodino/faber-moscow-24-september-1812.jpg",
+   "for": {
+    "place": "moscow"
+   }
+  },
+  {
+   "key": "faber-before-smolensk-16-august-1812",
+   "page": "https://www.landesarchiv-bw.de/plink/?f=4-1217213",
+   "inst": {
+    "en": "State Archives of Baden-Württemberg (via Europeana)",
+    "ru": "State Archives of Baden-Württemberg (через Европеану)"
+   },
+   "lic": "CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/)",
+   "u": "https://www2.landesarchiv-bw.de/exporte/digitalisate/archiv_4/olf/bestand_0000002337/titlaufn_0001217213/04_0001217213_0001_4-1217213-1.jpg",
+   "w": 400,
+   "h": 340,
+   "title": "\"Vor Smolensk den 16. August 1812. - Devant Smolensk le 16. Aout 1812.\"",
+   "cap": {
+    "en": "“Before Smolensk, 16 August 1812”",
+    "ru": "«Под Смоленском, 16 августа 1812 года»"
+   },
+   "use": "reference",
+   "europeana": "https://www.europeana.eu/item/542/item_SVREZN2IET43AX6VFAEU24CFCMVNEGHI?utm_source=api&utm_medium=api&utm_campaign=api2demo",
+   "preview_only": true,
+   "at": "https://www.landesarchiv-bw.de/plink/?f=4-1217213",
+   "file": "borodino/faber-before-smolensk-16-august-1812.jpg",
+   "for": {
+    "place": "smolensk"
+   }
+  }
+ ],
+ "notes": {
+  "en": "Wanted next: the French uniforms (fr-*) from open plates (the Anne S. K. Brown collection, NYPL Vinkhuijzen, Musée de l'Armée), the full-size von Martens watercolours from the Landesarchiv, the plan of the field from the Military-Topographical Depot (1839), Novitsky's guide to the field (1902, archive.org borodinskoepolesrazhenija62).",
+  "ru": "Дальше: французские мундиры (fr-*) по открытым листам (коллекция Энн Браун, NYPL Vinkhuijzen, Музей армии), акварели фон Мартенса в полном размере из архива земли, план поля Военно-топографического депо (1839), путеводитель Новицкого по полю (1902, archive.org borodinskoepolesrazhenija62)."
+ }
+}

@@ -1640,7 +1640,26 @@
        "Wikipedia (en): Crimean War",
        "https://en.wikipedia.org/wiki/Crimean_War"
       ]
-     ]
+     ],
+     "pic": {
+      "key": "crimea-meryon-sinope-plan-1853",
+      "page": "https://www.metmuseum.org/art/collection/search/376820",
+      "inst": {
+       "en": "The Metropolitan Museum of Art",
+       "ru": "Метрополитен-музей"
+      },
+      "author": "Charles Meryon",
+      "year": 1853,
+      "lic": "CC0 (The Met Open Access)",
+      "u": "https://images.metmuseum.org/CRDImages/dp/original/DP813142.jpg",
+      "w": 1600,
+      "h": 1156,
+      "title": "Plan du Combat de Sinope (Plan of the Battle of Sinope)",
+      "cap": {
+       "en": "Plan of the battle of Sinop: an etching by Charles Meryon, 1853",
+       "ru": "План Синопского сражения: офорт Шарля Мериона, 1853"
+      }
+     }
     },
     {
      "y": 1854,
@@ -1698,7 +1717,26 @@
        "Wikipedia (en): Siege of Sevastopol (1854–1855)",
        "https://en.wikipedia.org/wiki/Siege_of_Sevastopol_(1854%E2%80%931855)"
       ]
-     ]
+     ],
+     "pic": {
+      "key": "crimea-alma-20-september-1854",
+      "page": "https://flickr.com/photos/britishlibrary/11232796583",
+      "inst": {
+       "en": "The British Library (via Europeana)",
+       "ru": "The British Library (через Европеану)"
+      },
+      "year": 1895,
+      "lic": "Public Domain Mark (Europeana: http://creativecommons.org/publicdomain/mark/1.0/)",
+      "u": "https://farm4.staticflickr.com/3773/11232796583_95c7d64f69_o.jpg",
+      "w": 1024,
+      "h": 639,
+      "title": "20 September 1854 from \"The Crimea in 1854, and 1894 ... With plans and illustrations ... by Colonel the Hon. W. J. Colville\".",
+      "cap": {
+       "en": "Plan of the battle of the Alma, 20 September 1854, from W. J. Colville’s “The Crimea in 1854, and 1894”",
+       "ru": "План сражения на Альме 20 сентября 1854 года из книги У. Колвилла «Крым в 1854 и 1894 годах»"
+      },
+      "europeana": "https://www.europeana.eu/item/2059209/3773_11232796583_95c7d64f69_o_jpg?utm_source=api&utm_medium=api&utm_campaign=api2demo"
+     }
     },
     {
      "y": 1854,
@@ -2169,7 +2207,29 @@
        "Charles T. Evans, Northern Virginia Community College: The Russo-Japanese War (course notes)",
        "https://novaonline.nvcc.edu/eli/evans/HIS242/Notes/Russo-JapaneseWar.html"
       ]
-     ]
+     ],
+     "pic": {
+      "key": "rjw-port-arthur-harbour",
+      "page": "https://id.rijksmuseum.nl/200629136",
+      "inst": {
+       "en": "Rijksmuseum, Amsterdam",
+       "ru": "Рейксмузеум, Амстердам"
+      },
+      "year": 1898,
+      "lic": "Public Domain (Rijksmuseum)",
+      "u": "https://iiif.micr.io/Tejcq/full/max/0/default.jpg",
+      "w": 1600,
+      "h": 1188,
+      "title": "Gezicht op de haven van Port Arthur",
+      "cap": {
+       "en": "The harbour of Port Arthur in 1898, the year of the Russian lease",
+       "ru": "Гавань Порт-Артура в 1898 году, в год русской аренды"
+      },
+      "crop": {
+       "en": "the photograph, cut from the album page",
+       "ru": "снимок, вырезанный со страницы альбома"
+      }
+     }
     },
     {
      "y": 1904,
@@ -3121,7 +3181,25 @@
        "Wikipedia (en): Great Retreat (Russia)",
        "https://en.wikipedia.org/wiki/Great_Retreat_(Russian)"
       ]
-     ]
+     ],
+     "pic": {
+      "key": "ef-warsaw-refugees-1915",
+      "page": "https://sammlung.jmw.at/objekt/005029#Aggregation",
+      "inst": {
+       "en": "Jewish Museum Vienna (via Europeana)",
+       "ru": "Jewish Museum Vienna (через Европеану)"
+      },
+      "lic": "CC0 (Europeana: http://creativecommons.org/publicdomain/zero/1.0/)",
+      "u": "https://sammlung.jmw.at/images/005029/005029-1-ultra.webp",
+      "w": 1600,
+      "h": 1042,
+      "title": "'Weltkrieg 1914/15. Aus Warschau geflüchtete Juden'",
+      "cap": {
+       "en": "“World War 1914/15: Jews who fled Warsaw wait at a border station to be taken to Germany”, a German postcard",
+       "ru": "«Мировая война 1914/15: евреи, бежавшие из Варшавы, ждут на пограничной станции отправки в Германию» — немецкая открытка"
+      },
+      "europeana": "https://www.europeana.eu/item/1669/https___id_kulturpool_at_65297588_470a_4d78_8bb9_2b94fe05e5ef_cho?utm_source=api&utm_medium=api&utm_campaign=api2demo"
+     }
     },
     {
      "y": 1915,
@@ -3356,7 +3434,7 @@
   }
  ],
  "notes": {
-  "en": "Archive desk, 30 November 2026: three stories from QUEUE.md (Kulikovo; the Time of Troubles; Pugachev). Searches 16 of 40; fetches about 30 of 60. Pages opened: en Wikipedia Battle of Kulikovo, Kulikovo Field, Dmitry Donskoy, Alexander Peresvet, Time of Troubles, False Dmitry I, Boris Godunov, Vasili IV (address Vasily_Shuysky), Battle of Klushino, Uglich, Pugachev’s Rebellion, Yemelyan Pugachev, The Captain’s Daughter; Britannica (Battle of Kulikovo; Pushkin, Return from exile); the Granat encyclopaedia article on the Troubles (Russian Wikisource); Krugosvet; Harvard Imperiia. PICTURES: none. commons.wikimedia.org could not be opened from this session (the category page and every file page refused), so no licence could be read and no pic object was written; steps carry `wiki` titles for the lead picture instead. Wanted when Commons opens: Yvon’s Battle of Kulikovo (1850), Vasnetsov’s Duel of Peresvet and Chelubey (1914), Makovsky’s murder of Feodor Godunov (1862), Perov’s Pugachev’s Judgement (1875), the 1774 Simbirsk portrait. NOT OPENED: the Zadonshchina text (azbyka.ru refused; no quotation from it), Russian Wikisource pages of “The Captain’s Daughter” and Belinsky’s review, culture.ru, the Gutenberg text of the 1877 translation (only its catalogue page), Russian Wikipedia. So Pushkin’s “senseless and merciless” sentence is not quoted; the one Pushkin quotation is as quoted by Krugosvet, English by the compiler. THIN: Pushkin’s journey of 1833 (Kazan, Simbirsk, Orenburg, Berda, Uralsk) and the tsar’s change of the title to “History of the Pugachev Rebellion” were not found on any opened page and are not stated; Zadonshchina and the road of Dmitry’s return; Skopin-Shuysky’s death; the Sejm of 1611; synchrony rows (none written). `wiki.ru` titles are the Russian names given in the English articles’ text, not opened. Dates: `date_os` as the sources give; `date` Gregorian computed (+8 days in the 14th century, +10 in the 17th, +11 in the 18th). Unlabelled days in Russian events are taken as old style and mostly left in the text only; Klushino’s 4 July 1610 is new style (Granat gives 24 June). Sources disagree and the text follows: Dobrynichi 20 January 1605 (Granat); Shuysky deposed 17 July 1610 (two sources; his article says 19 July); Kazan “July 1774” (23 July in the English article, calendar unlabelled); Tsaritsyn 21–24 August (Krugosvet; the English article gives 5 September); Pugachev’s birth about 1742 (Harvard gives 1740); the Deulino truce is left undated (the opened page says 1619, the usual date is 1618). Coordinates are standard points for the named places, not read from a page; approximate (±15 km) for Lopasnya, the points on Kulikovo Field, Red Hill, Monastyrshchino, Zimoveyskaya (the old site), Tatishcheva and Berda; the Dobrynichi step’s route ends at Sevsk; the Horde step stands on the lower Volga. people ids: dmitry-donskoy, feodor-i, boris-godunov, feodor-ii, false-dmitry-i, vasily-iv, seven-boyars, michael-i, catherine-ii, pushkin. Archive desk, 20 December 2026: three stories from QUEUE.md (the Crimean War; the Russo-Japanese War; the Eastern Front 1914–1917). Searches 20 of 40; fetches about 35 of 60. Pages opened: en Wikipedia Crimean War, Siege of Sevastopol (1854–1855), Sevastopol Sketches, Siege of Sevastopol (panorama), Franz Roubaud, Battle of Malakoff, Russo-Japanese War, Siege of Port Arthur, Treaty of Portsmouth, Timeline of the Russo-Japanese War, Battle of the Yellow Sea, Battle of Tsushima, Zinovy Rozhestvensky, Eastern Front (World War I), Battle of Tannenberg, Brusilov offensive, Great Retreat (Russia), Kerensky offensive, Russian invasion of East Prussia (1914); Harvard Imperiia; NAM; Evans (NVCC). PICTURES: none again: every Commons file page refused (url_not_found), so no licence was read. Wanted: Roubaud’s panorama, Fenton’s Valley of the Shadow of Death, Aivazovsky’s Battle of Sinop, 203 Metre Hill and Port Arthur harbour photographs of 1904, Russian prisoners at Tannenberg, Brusilov in 1916. NO QUOTATIONS: Tolstoy’s Russian text was not opened. Long Wikipedia pages were read only in part; S marks steps whose details rest on summaries (Sinop date, Chemulpo, Bloody Sunday, Masurian Lakes, Galicia, Gorlice). Not verified: the day Lemberg fell, Przemyśl’s surrender, the Brest-Litovsk losses in figures, the 1914 dates in old style (left out). Crimea: the 1854–1856 casualty totals conflict between sources and are left out. Pictures, 20 December 2026 (second pass, after the network opened): 22 pictures from the institutions’ own records with tools/harvest_pics.py, none from Wikimedia: 6 from the Art Institute of Chicago (Fenton and Robertson in the Crimea, 1855; Baxter’s print; CC0) and 16 from the Library of Congress (Prokudin-Gorsky’s Tolstoy, Japanese woodblock prints of 1904, Underwood and Keystone stereographs, Bain’s Rennenkampf, Petrograd 1917, a Russian lubok of 1914, Canevari’s poster of 1918; “No known restrictions on publication” or “unaware of any copyright or other restrictions”). Stereographs are shown as one frame, cut from the TIFF master. Each pic keeps the institution’s title and the full-resolution original (u). Held back: Brusilov with officers (LoC: rights not evaluated). Still without a picture of their own: Sinop, Eupatoria, the Alma, the panorama, Port Arthur in 1898, the squadron’s voyage, Tsushima, Tannenberg, the Masurian Lakes, Gorlice, Warsaw 1915, the Stavka, the Kerensky offensive (the article’s lead picture shows there).",
-  "ru": "Архивный стол, 30 ноября 2026 года: три рассказа из очереди (Куликовская битва, Смутное время, восстание Пугачёва). Иллюстраций нет: Викисклад из этой сессии не открывался, лицензии прочитать не удалось, поэтому шаги используют заглавные иллюстрации статей Википедии. Не открылись: текст «Задонщины», страницы «Капитанской дочки» в Викитеке, русская Википедия. Не найдено на открытых страницах и потому не утверждается: поездка Пушкина 1833 года и перемена заглавия «Истории Пугачёва». Даты: date_os — как в источниках, date — пересчёт на григорианский календарь. Координаты — стандартные точки мест; для Лопасни, точек Куликова поля, Зимовейской, Татищевой и Берды — приблизительные. Архивный стол, 20 декабря 2026 года: три сюжета из QUEUE.md (Крымская война; Русско-японская война; Восточный фронт 1914–1917). Поисков 20 из 40, загрузок около 35 из 60. Открыты статьи английской Википедии о Крымской войне, обороне Севастополя, «Севастопольских рассказах», панораме Рубо, Франце Рубо, штурме Малахова кургана, Русско-японской войне, осаде Порт-Артура, Портсмутском мире, хронологии войны, бою в Жёлтом море, Цусиме, Рожественском, Восточном фронте, Танненберге, Брусиловском прорыве, Великом отступлении, наступлении Керенского, Восточно-Прусской операции; Harvard Imperiia; Национальный армейский музей; конспект Эванса. Иллюстраций нет: страницы файлов Викисклада не открылись, лицензии не прочитаны. Цитат нет: русский текст Толстого не открывался. Длинные статьи прочитаны частично; отметка S стоит там, где подробности опираются на пересказ. Не проверены: день взятия Львова, сдача Перемышля, потери по Брестскому миру в цифрах; старый стиль для дат 1914 года не приводится. Итоговые потери Крымской войны в источниках расходятся и не приводятся. Иллюстрации, 20 декабря 2026 года (второй проход, после открытия сети): 22 изображения из собственных записей учреждений через tools/harvest_pics.py, ни одного из Викисклада: 6 из Художественного института Чикаго (Фентон и Робертсон в Крыму, 1855; гравюра Бакстера; CC0) и 16 из Библиотеки Конгресса (Толстой Прокудина-Горского, японские гравюры 1904 года, стереоснимки Underwood и Keystone, Ренненкампф из архива Bain, Петроград 1917 года, русский лубок 1914 года, плакат Каневари 1918 года; «No known restrictions on publication» или «unaware of any copyright or other restrictions»). Стереоснимки показаны одним кадром, вырезанным из TIFF-оригинала. У каждого изображения сохранены название учреждения и ссылка на оригинал полного разрешения (u). Отложено: Брусилов с офицерами (в Библиотеке Конгресса права не оценены). Пока без своей картинки: Синоп, Евпатория, Альма, панорама, Порт-Артур в 1898 году, переход эскадры, Цусима, Танненберг, Мазурские озёра, Горлице, Варшава 1915 года, Ставка, наступление Керенского (там показана заглавная иллюстрация статьи)."
+  "en": "Archive desk, 30 November 2026: three stories from QUEUE.md (Kulikovo; the Time of Troubles; Pugachev). Searches 16 of 40; fetches about 30 of 60. Pages opened: en Wikipedia Battle of Kulikovo, Kulikovo Field, Dmitry Donskoy, Alexander Peresvet, Time of Troubles, False Dmitry I, Boris Godunov, Vasili IV (address Vasily_Shuysky), Battle of Klushino, Uglich, Pugachev’s Rebellion, Yemelyan Pugachev, The Captain’s Daughter; Britannica (Battle of Kulikovo; Pushkin, Return from exile); the Granat encyclopaedia article on the Troubles (Russian Wikisource); Krugosvet; Harvard Imperiia. PICTURES: none. commons.wikimedia.org could not be opened from this session (the category page and every file page refused), so no licence could be read and no pic object was written; steps carry `wiki` titles for the lead picture instead. Wanted when Commons opens: Yvon’s Battle of Kulikovo (1850), Vasnetsov’s Duel of Peresvet and Chelubey (1914), Makovsky’s murder of Feodor Godunov (1862), Perov’s Pugachev’s Judgement (1875), the 1774 Simbirsk portrait. NOT OPENED: the Zadonshchina text (azbyka.ru refused; no quotation from it), Russian Wikisource pages of “The Captain’s Daughter” and Belinsky’s review, culture.ru, the Gutenberg text of the 1877 translation (only its catalogue page), Russian Wikipedia. So Pushkin’s “senseless and merciless” sentence is not quoted; the one Pushkin quotation is as quoted by Krugosvet, English by the compiler. THIN: Pushkin’s journey of 1833 (Kazan, Simbirsk, Orenburg, Berda, Uralsk) and the tsar’s change of the title to “History of the Pugachev Rebellion” were not found on any opened page and are not stated; Zadonshchina and the road of Dmitry’s return; Skopin-Shuysky’s death; the Sejm of 1611; synchrony rows (none written). `wiki.ru` titles are the Russian names given in the English articles’ text, not opened. Dates: `date_os` as the sources give; `date` Gregorian computed (+8 days in the 14th century, +10 in the 17th, +11 in the 18th). Unlabelled days in Russian events are taken as old style and mostly left in the text only; Klushino’s 4 July 1610 is new style (Granat gives 24 June). Sources disagree and the text follows: Dobrynichi 20 January 1605 (Granat); Shuysky deposed 17 July 1610 (two sources; his article says 19 July); Kazan “July 1774” (23 July in the English article, calendar unlabelled); Tsaritsyn 21–24 August (Krugosvet; the English article gives 5 September); Pugachev’s birth about 1742 (Harvard gives 1740); the Deulino truce is left undated (the opened page says 1619, the usual date is 1618). Coordinates are standard points for the named places, not read from a page; approximate (±15 km) for Lopasnya, the points on Kulikovo Field, Red Hill, Monastyrshchino, Zimoveyskaya (the old site), Tatishcheva and Berda; the Dobrynichi step’s route ends at Sevsk; the Horde step stands on the lower Volga. people ids: dmitry-donskoy, feodor-i, boris-godunov, feodor-ii, false-dmitry-i, vasily-iv, seven-boyars, michael-i, catherine-ii, pushkin. Archive desk, 20 December 2026: three stories from QUEUE.md (the Crimean War; the Russo-Japanese War; the Eastern Front 1914–1917). Searches 20 of 40; fetches about 35 of 60. Pages opened: en Wikipedia Crimean War, Siege of Sevastopol (1854–1855), Sevastopol Sketches, Siege of Sevastopol (panorama), Franz Roubaud, Battle of Malakoff, Russo-Japanese War, Siege of Port Arthur, Treaty of Portsmouth, Timeline of the Russo-Japanese War, Battle of the Yellow Sea, Battle of Tsushima, Zinovy Rozhestvensky, Eastern Front (World War I), Battle of Tannenberg, Brusilov offensive, Great Retreat (Russia), Kerensky offensive, Russian invasion of East Prussia (1914); Harvard Imperiia; NAM; Evans (NVCC). PICTURES: none again: every Commons file page refused (url_not_found), so no licence was read. Wanted: Roubaud’s panorama, Fenton’s Valley of the Shadow of Death, Aivazovsky’s Battle of Sinop, 203 Metre Hill and Port Arthur harbour photographs of 1904, Russian prisoners at Tannenberg, Brusilov in 1916. NO QUOTATIONS: Tolstoy’s Russian text was not opened. Long Wikipedia pages were read only in part; S marks steps whose details rest on summaries (Sinop date, Chemulpo, Bloody Sunday, Masurian Lakes, Galicia, Gorlice). Not verified: the day Lemberg fell, Przemyśl’s surrender, the Brest-Litovsk losses in figures, the 1914 dates in old style (left out). Crimea: the 1854–1856 casualty totals conflict between sources and are left out. Pictures, 20 December 2026 (second pass, after the network opened): 22 pictures from the institutions’ own records with tools/harvest_pics.py, none from Wikimedia: 6 from the Art Institute of Chicago (Fenton and Robertson in the Crimea, 1855; Baxter’s print; CC0) and 16 from the Library of Congress (Prokudin-Gorsky’s Tolstoy, Japanese woodblock prints of 1904, Underwood and Keystone stereographs, Bain’s Rennenkampf, Petrograd 1917, a Russian lubok of 1914, Canevari’s poster of 1918; “No known restrictions on publication” or “unaware of any copyright or other restrictions”). Stereographs are shown as one frame, cut from the TIFF master. Each pic keeps the institution’s title and the full-resolution original (u). Held back: Brusilov with officers (LoC: rights not evaluated). Still without a picture of their own: Sinop, Eupatoria, the Alma, the panorama, Port Arthur in 1898, the squadron’s voyage, Tsushima, Tannenberg, the Masurian Lakes, Gorlice, Warsaw 1915, the Stavka, the Kerensky offensive (the article’s lead picture shows there). Third pass (v69, same day): four more from new sources — Meryon’s plan of Sinop (the Met, CC0), the plan of the Alma from Colville’s book (the British Library via Europeana, Public Domain Mark), Port Arthur’s harbour in 1898 (Rijksmuseum, public domain; the photograph cut from the album page) and Jews who fled Warsaw, a German postcard of 1914/15 (Jewish Museum Vienna via Europeana, CC0). 26 of the 38 steps now carry a picture of their own.",
+  "ru": "Архивный стол, 30 ноября 2026 года: три рассказа из очереди (Куликовская битва, Смутное время, восстание Пугачёва). Иллюстраций нет: Викисклад из этой сессии не открывался, лицензии прочитать не удалось, поэтому шаги используют заглавные иллюстрации статей Википедии. Не открылись: текст «Задонщины», страницы «Капитанской дочки» в Викитеке, русская Википедия. Не найдено на открытых страницах и потому не утверждается: поездка Пушкина 1833 года и перемена заглавия «Истории Пугачёва». Даты: date_os — как в источниках, date — пересчёт на григорианский календарь. Координаты — стандартные точки мест; для Лопасни, точек Куликова поля, Зимовейской, Татищевой и Берды — приблизительные. Архивный стол, 20 декабря 2026 года: три сюжета из QUEUE.md (Крымская война; Русско-японская война; Восточный фронт 1914–1917). Поисков 20 из 40, загрузок около 35 из 60. Открыты статьи английской Википедии о Крымской войне, обороне Севастополя, «Севастопольских рассказах», панораме Рубо, Франце Рубо, штурме Малахова кургана, Русско-японской войне, осаде Порт-Артура, Портсмутском мире, хронологии войны, бою в Жёлтом море, Цусиме, Рожественском, Восточном фронте, Танненберге, Брусиловском прорыве, Великом отступлении, наступлении Керенского, Восточно-Прусской операции; Harvard Imperiia; Национальный армейский музей; конспект Эванса. Иллюстраций нет: страницы файлов Викисклада не открылись, лицензии не прочитаны. Цитат нет: русский текст Толстого не открывался. Длинные статьи прочитаны частично; отметка S стоит там, где подробности опираются на пересказ. Не проверены: день взятия Львова, сдача Перемышля, потери по Брестскому миру в цифрах; старый стиль для дат 1914 года не приводится. Итоговые потери Крымской войны в источниках расходятся и не приводятся. Иллюстрации, 20 декабря 2026 года (второй проход, после открытия сети): 22 изображения из собственных записей учреждений через tools/harvest_pics.py, ни одного из Викисклада: 6 из Художественного института Чикаго (Фентон и Робертсон в Крыму, 1855; гравюра Бакстера; CC0) и 16 из Библиотеки Конгресса (Толстой Прокудина-Горского, японские гравюры 1904 года, стереоснимки Underwood и Keystone, Ренненкампф из архива Bain, Петроград 1917 года, русский лубок 1914 года, плакат Каневари 1918 года; «No known restrictions on publication» или «unaware of any copyright or other restrictions»). Стереоснимки показаны одним кадром, вырезанным из TIFF-оригинала. У каждого изображения сохранены название учреждения и ссылка на оригинал полного разрешения (u). Отложено: Брусилов с офицерами (в Библиотеке Конгресса права не оценены). Пока без своей картинки: Синоп, Евпатория, Альма, панорама, Порт-Артур в 1898 году, переход эскадры, Цусима, Танненберг, Мазурские озёра, Горлице, Варшава 1915 года, Ставка, наступление Керенского (там показана заглавная иллюстрация статьи). Третий проход (v69, в тот же день): ещё четыре из новых источников — план Синопского боя Мериона (Метрополитен-музей, CC0), план сражения на Альме из книги Колвилла (Британская библиотека через Европеану, Public Domain Mark), гавань Порт-Артура в 1898 году (Рейксмузеум, общественное достояние; снимок вырезан со страницы альбома) и евреи, бежавшие из Варшавы, — немецкая открытка 1914/15 (Еврейский музей Вены через Европеану, CC0). Теперь у 26 из 38 шагов есть своя картинка."
  }
 }
