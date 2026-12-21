@@ -295,7 +295,7 @@ class TreeKit {
       if (crown) {
         /* foliage normals turned out from the crown's middle: a soft mass, not facets; the underside and the inside darker */
         r.subVectors(v, crown).normalize();
-        m.lerp(r, 0.6).normalize();
+        m.lerp(r, 0.9).normalize();
         shade = 0.66 + 0.34 * (0.5 + 0.5 * r.y);
       }
       if (leaf && m.y < -0.5) shade *= 0.7;
@@ -636,6 +636,7 @@ export function buildGroves(groves: Grove[], seedScene: string, at: { date?: str
         .replace('#include <common>', `#include <common>
           attribute vec3 fall; attribute float sway; attribute float leaf; attribute float aFall;
           uniform float uT, uSway, uFlutter; uniform vec2 uWind;
+          varying vec3 vLeafP; varying float vLeaf;
           ${GUST_GLSL}`)
         .replace('#include <color_vertex>', `#include <color_vertex>
           vec3 fallC = fall;
@@ -644,6 +645,7 @@ export function buildGroves(groves: Grove[], seedScene: string, at: { date?: str
           #endif
           vColor.rgb = mix(vColor.rgb, fallC, leaf * aFall);`)
         .replace('#include <begin_vertex>', `#include <begin_vertex>
+          vLeafP = position; vLeaf = leaf;
           /* the wind, turned into the instance's own frame: a lean down the wind with the gust, a slower swing across it, the
              leaves' flutter; the gust reaches a tree later the farther downwind it stands */
           vec3 ip = instanceMatrix[3].xyz;
@@ -657,6 +659,24 @@ export function buildGroves(groves: Grove[], seedScene: string, at: { date?: str
           transformed += wl * bend + sl * sway * uSway * .25 * sin(tl * 1.1 + ph * 2.3);
           transformed.y -= sway * sway * uSway * g * .1;
           transformed += normal * leaf * uFlutter * (.6 + .4 * g) * sin(uT * 6.3 + dot(position, vec3(3.1, 1.7, 2.3)) + ph);`);
+      /* the foliage as leaves, not a cut stone: clusters of light and shade inside the crown from a noise on the tree's own points
+         (it moves with the tree), and the crown's edge broken into gaps where the eye grazes it, so no straight facet outlines it */
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', `#include <common>
+          varying vec3 vLeafP; varying float vLeaf;
+          float lHash(vec3 p) { p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+          float lNoise(vec3 x) {
+            vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f);
+            return mix(mix(mix(lHash(i), lHash(i + vec3(1, 0, 0)), f.x), mix(lHash(i + vec3(0, 1, 0)), lHash(i + vec3(1, 1, 0)), f.x), f.y),
+                       mix(mix(lHash(i + vec3(0, 0, 1)), lHash(i + vec3(1, 0, 1)), f.x), mix(lHash(i + vec3(0, 1, 1)), lHash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+          }`)
+        .replace('#include <color_fragment>', `#include <color_fragment>
+          if (vLeaf > .5) {
+            float ln = .62 * lNoise(vLeafP * 2.6) + .38 * lNoise(vLeafP * 7.3 + 11.);
+            float rim = 1. - abs(dot(normalize(vNormal), normalize(vViewPosition)));
+            if (ln < smoothstep(.3, 1., rim) * .82 - .04) discard;
+            diffuseColor.rgb *= .6 + .66 * ln;
+          }`);
     };
     material.customProgramCacheKey = () => 'room-tree';
     const mesh = new THREE.InstancedMesh(geometry, material, placed.length);

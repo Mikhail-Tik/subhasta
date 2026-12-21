@@ -208,7 +208,9 @@ const UNSHADED: ReadonlySet<Material> = new Set(['snow', 'glass', 'grass', 'eart
 function washOf(part: FabricPart): [number, number, number] {
   if (part.tint === undefined) return [1, 1, 1];
   const t = new THREE.Color(part.tint), m = new THREE.Color(MATERIALS[part.material].color);
-  const q = (a: number, b: number) => Math.min(4, a / Math.max(0.02, b));
+  /* a light tint over a dark material (a cream tent over the cloth's madder, a pale board) needs a large lift: held at 4 it came out
+     pink or grey; the vertex colour is a float and carries the whole ratio */
+  const q = (a: number, b: number) => Math.min(32, a / Math.max(0.02, b));
   return [q(t.r, m.r), q(t.g, m.g), q(t.b, m.b)];
 }
 
@@ -278,6 +280,30 @@ export interface BuiltFabric {
   dispose(): void;
 }
 
+/** The materials a wide scene lies on: read so that no tile repeats from the air (see GROUND_MAP). */
+const GROUND = new Set<Material>(['grass', 'earth', 'sand', 'snow', 'gravel']);
+const GROUND_NOISE = /* glsl */ `
+float gHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float gNoise(vec2 p) {
+  vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(gHash(i), gHash(i + vec2(1., 0.)), f.x), mix(gHash(i + vec2(0., 1.)), gHash(i + vec2(1., 1.)), f.x), f.y);
+}`;
+const GROUND_MAP = /* glsl */ `
+#ifdef USE_MAP
+  vec4 g1 = texture2D(map, vMapUv);
+  vec4 g2 = texture2D(map, vMapUv * .29 + vec2(.43, .17));
+  vec3 gMean = texture2D(map, vMapUv, 14.).rgb;
+  float gFar = smoothstep(10., 110., length(vGroundP - cameraPosition));
+  vec3 gTex = mix(mix(g1.rgb, g2.rgb, .4), gMean, .85 * gFar);
+  float gMacro = .55 * gNoise(vGroundP.xz * .017) + .3 * gNoise(vGroundP.xz * .052 + 7.3) + .15 * gNoise(vGroundP.xz * .19 + 3.1);
+  gTex *= .82 + .34 * gMacro;
+  #ifdef GROUND_GRASS
+    /* drier, yellower ground in broad patches; a deeper green in the hollows */
+    gTex *= mix(vec3(.9, 1.02, .9), vec3(1.14, 1.06, .78), smoothstep(.42, .78, gMacro));
+  #endif
+  diffuseColor.rgb *= gTex;
+#endif`;
+
 /** One mesh a material. The glow attribute lifts the emissive of a pane by the sky's light and of a furnace's mouth by its fire. */
 export function buildFabric(fabric: Fabric, shadows: boolean, view: RoomScene['view'] = 'city'): BuiltFabric {
   const group = new THREE.Group();
@@ -313,13 +339,24 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: RoomScene['v
       envMapIntensity: name === 'water' ? 0.45 : m.metal > 0.5 ? 1 : name === 'foliage' || name === 'grass' ? 0.2 : 0.35,
     });
     const glows = name === 'glass' || name === 'brick' || name === 'iron' || name === 'stone';
+    const ground = GROUND.has(name);
     material.onBeforeCompile = (shader) => {
       Object.assign(shader.uniforms, uniforms);
       /* the painted roughness rides in the albedo's alpha */
       shader.fragmentShader = shader.fragmentShader.replace('#include <roughnessmap_fragment>',
         '#include <roughnessmap_fragment>\n#ifdef USE_MAP\nroughnessFactor *= texture2D( map, vMapUv ).a * 1.15;\n#endif')
-        .replace('#include <map_fragment>', '#ifdef USE_MAP\nvec4 sampledDiffuseColor = texture2D( map, vMapUv );\ndiffuseColor.rgb *= sampledDiffuseColor.rgb;\n#endif');
-      if (glows) {
+        .replace('#include <map_fragment>', ground ? GROUND_MAP : '#ifdef USE_MAP\nvec4 sampledDiffuseColor = texture2D( map, vMapUv );\ndiffuseColor.rgb *= sampledDiffuseColor.rgb;\n#endif');
+      if (ground) {
+        /* the ground of a wide scene: no tile may show from the air — a second, larger reading of the same surface, the fine grain
+           fading to its own mean with distance, and broad patches in world space (a meadow drier here, a field darker there) */
+        shader.vertexShader = shader.vertexShader
+          .replace('#include <common>', '#include <common>\nvarying vec3 vGroundP;')
+          .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGroundP = (modelMatrix * vec4(transformed, 1.)).xyz;');
+        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vGroundP;
+${name === 'grass' ? '#define GROUND_GRASS' : ''}
+${GROUND_NOISE}`);
+      } else if (glows) {
         shader.vertexShader = shader.vertexShader
           .replace('#include <common>', '#include <common>\nattribute float glow;\nvarying float vGlow;\nvarying vec3 vWorldDir;')
           .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGlow = glow;')
@@ -353,7 +390,7 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: RoomScene['v
             }`);
       }
     };
-    material.customProgramCacheKey = () => 'room-fabric-' + name + (glows ? '-glow' : '');
+    material.customProgramCacheKey = () => 'room-fabric-' + name + (glows ? '-glow' : ground ? '-ground' : '');
     materials.set(name, material);
     return material;
   };

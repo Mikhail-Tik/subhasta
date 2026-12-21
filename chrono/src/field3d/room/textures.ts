@@ -278,7 +278,9 @@ const PAINTERS: Partial<Record<Material, Painter>> = {
     set(o, 0.4 + 0.3 * n + 0.25 * peb * (id > 0.6 ? 1 : 0), col, 0.9 + 0.15 * n, 0.98);
   },
   grass(u, v, o) {
-    const n = fbm(u, v, 5, 5, 151), blade = fbm(u, v, 120, 2, 152), dry = smooth(0.5, 0.75, fbm(u, v, 3, 3, 153));
+    /* the dry patches are small and soft within a tile: the broad ones are laid in world space by the shader (fabric.ts GROUND_MAP),
+       so the tile's own repeat never draws a pattern across a meadow seen from the air */
+    const n = fbm(u, v, 5, 5, 151), blade = fbm(u, v, 120, 2, 152), dry = 0.55 * smooth(0.58, 0.82, fbm(u, v, 7, 3, 153));
     const col = lerp3(lerp3([62, 84, 40], [92, 110, 52], n), [148, 132, 82], dry);
     /* the blades kept low in contrast: from flight F a strong fine pattern beats against the tile's repeat (moiré) */
     set(o, 0.4 + 0.25 * n + 0.14 * blade, col, 0.88 + 0.18 * blade, 0.95);

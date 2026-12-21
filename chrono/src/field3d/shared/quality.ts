@@ -19,6 +19,10 @@ export function remember(q: Quality): void {
   try { localStorage.setItem('cg-ground-quality', q); } catch { /* session only */ }
 }
 
+/** A developer's switch for screenshots in a software renderer: `localStorage['cg-fixed-resolution'] = '1'` holds the drawing at
+ *  its tier's full resolution however slow the frames come (the picture is judged, not the pace). Never set by the page itself. */
+const fixed = (() => { try { return localStorage.getItem('cg-fixed-resolution') === '1'; } catch { return false; } })();
+
 /** A profile caps detail and fill cost. Adapt below it without oscillating
  * on a single expensive frame or interpreting a 60 Hz tick as overload. */
 /** «Auto» on a desktop with a real GPU: the effects stay Balanced, but the picture is drawn at the screen's own size up to a
@@ -49,7 +53,7 @@ export class Resolution {
   /** Sample intervals between submitted frames, including GPU back pressure.
    * Recover slowly at vsync, even on panels that cannot tick faster than 60 Hz. */
   sample(ms: number): boolean {
-    if (ms <= 0) return false;
+    if (ms <= 0 || fixed) return false;
     this.slow = ms > 18 ? this.slow + 1 : Math.max(0, this.slow - 1);
     this.fast = ms <= 17 ? this.fast + 1 : 0;
     const previous = this.scale;
