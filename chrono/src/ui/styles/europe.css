@@ -6,7 +6,7 @@
 .eu-bar button,.eu-panel button,.eu-marks button{cursor:pointer;background:none;color:inherit;border:0;padding:7px 9px;font:600 12px/1.5 var(--sans);border-radius:8px;white-space:nowrap}
 .eu-bar button:hover,.eu-panel button:hover,.eu-bar [aria-pressed=true],.eu-panel [aria-pressed=true],.eu-panel article button{color:#ffda96;background:#ebc4861a}
 .eu-bar button:focus-visible,.eu-panel button:focus-visible,.eu-marks button:focus-visible{outline:2px solid #ffcf83}
-.eu-bar [data-eu=read]{background:#e9c386;color:#14171b}
+.eu-bar [data-eu=read]{background:rgba(212,175,55,.13);color:#D4AF37}
 .eu-marks{z-index:39;inset:0;pointer-events:none}
 .eu-marks button{pointer-events:auto;position:absolute;left:0;top:0;border:1px solid #f7d8a069;background:#151920ca;box-shadow:0 4px 10px #14151132;padding:4px 10px 4px 6px;border-radius:20px;display:flex;align-items:center;gap:6px}
 .eu-marks button:before{content:"+";border-radius:50%;display:grid;place-items:center;font:16px/1 var(--sans);width:18px;height:18px;background:#f5d59b;color:#1a1e22}

@@ -56,9 +56,9 @@
 .eu-card p { margin: 0 0 10px; color: #e7e5df; font-size: 14px; line-height: 1.52; }
 .eu-links { display: flex; gap: 8px; align-items: center; margin: 16px 0; }
 .eu-story .eu-links button { display: inline-block; padding: 0 12px; color: #f2ece1; font-size: 13px; }
-.eu-story .eu-links button:first-child { color: #161919; background: #e7cb9b; border-radius: 3px; }
+.eu-story .eu-links button:first-child { color: #D4AF37; background: rgba(212,175,55,.1); border: 1px solid rgba(212,175,55,.7); border-radius: 6px; }
 .eu-story .eu-links button:first-child:after { content: ''; display: inline-block; width: 6px; height: 6px; border-top: 1px solid; border-right: 1px solid; transform: rotate(45deg); vertical-align: 2px; margin-left: 9px; }
-.eu-story .eu-links button:first-child:hover { background: #ffe3b5; }
+.eu-story .eu-links button:first-child:hover { background: rgba(212,175,55,.18); color: #E6C560; }
 .eu-story .eu-links button+button:hover { color: #ffde9e; text-decoration: underline; }
 .eu-source { border-top: 1px solid #fff2db29; overflow-wrap: anywhere; }
 .eu-source summary { font: 600 12px/1.4 var(--sans); min-height: 42px; color: #dec59c; }
@@ -84,7 +84,8 @@
   .eu-city .cg-switch.expanded .cg-switch-links { position: absolute; left: 0; top: 100%; }
 }
 @media(max-width: 475px) {
-  .eu-city .eu-modes { top: calc(60px + env(safe-area-inset-top)); }
+  /* on a phone the two modes share the place's pill row (right of it), clear of the years strip under the pill */
+  .eu-city .eu-modes { top: calc(12px + env(safe-area-inset-top)); }
   .eu-city:not(.eu-immersive) .cg-switch { top: calc(46px + env(safe-area-inset-top)); }
   .eu-city:not(.eu-immersive) .eu-modes { top: calc(98px + env(safe-area-inset-top)); }
   .eu-city:not(.eu-immersive) .eu-bar { top: calc(144px + env(safe-area-inset-top)); right: 12px; }
