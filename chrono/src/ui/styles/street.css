@@ -95,3 +95,17 @@
   .eu-card { max-height: calc(100dvh - 100px); }
   .eu-immersive .pg-bar input { width: 80px; }
 }
+
+/* A town on the ground speaks the film's language on a wide screen (CLAUDE.md §4): the sheets' glass and hairline, the project's
+   gold, the call to go on a gold hairline (as «Смотреть фильм» on the globe) in place of a cream block */
+@media (min-width: 960px) and (min-height: 551px) {
+  .eu-city { --ink: rgba(9,12,18,.9); --gold: #D4AF37; }
+  .eu-modes, .eu-city .cg-switch button.cg-switch-toggle, .eu-card, .eu-immersive .eu-bar { border-color: rgba(255,255,255,.14); border-radius: 10px; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+  .eu-modes button[aria-pressed=true] { background: rgba(212,175,55,.12); border-radius: 7px; }
+  .eu-modes button:hover, .eu-story summary:hover, .eu-links button:hover { color: var(--gold); }
+  .eu-story .eu-links button:first-child { color: var(--gold); background: rgba(212,175,55,.1); border: 1px solid rgba(212,175,55,.7); border-radius: 6px; }
+  .eu-story .eu-links button:first-child:hover { background: rgba(212,175,55,.18); color: #E6C560; }
+  .eu-source summary { color: rgba(212,175,55,.9); }
+  .eu-card>details>summary:after { border-color: rgba(212,175,55,.7); }
+  .eu-immersive .eu-marks button:before { border-color: rgba(212,175,55,.7); color: var(--gold); }
+}
