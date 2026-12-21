@@ -64,7 +64,7 @@ export class FilmEntry {
         this.go.title = 'Главы войны одна за другой: карта, люди, слова очевидцев';
       } else if (mode === 'ground' && field) {
         const n = field.phases;
-        this.kick.textContent = `${field.name} · ${n}\u00a0${plural(n, 'фаза', 'фазы', 'фаз')}\u00a0по\u00a0источникам`;
+        this.kick.textContent = `${field.name}\u00a0· ${n}\u00a0${plural(n, 'фаза', 'фазы', 'фаз')}\u00a0по\u00a0источникам`;
         this.label.textContent = 'На землю 1:1 — фильм боя';
         this.how.textContent = 'Общий план, глазами частей, за колонной, со ставки';
         this.go.title = 'Рельеф поля в натуральную величину; бой идёт по часам источников';

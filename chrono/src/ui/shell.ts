@@ -261,7 +261,7 @@ export class Shell {
     /* on a narrow screen the scene's words stand under the chapter's title, however many lines the title takes */
     this.quote.style.top = this.narrow.matches ? `${Math.round(this.title.getBoundingClientRect().bottom + 12)}px` : '';
     const out: Box[] = [];
-    for (const el of [this.kick, this.h1, this.sub, this.cap, this.air, this.film.lastElementChild as HTMLElement, this.timeline, this.top, this.quote]) {
+    for (const el of [this.kick, this.h1, this.sub, this.cap, this.air, this.film.lastElementChild as HTMLElement, this.timeline, this.top, this.quote, this.lessonExit]) {
       /* a block the open room has put away keeps nothing: the globe has that room back */
       if (!el || (el as HTMLElement).hidden || getComputedStyle(el).visibility === 'hidden') continue;
       const r = el.getBoundingClientRect();
