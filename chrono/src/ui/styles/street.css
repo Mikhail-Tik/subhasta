@@ -108,4 +108,14 @@
   .eu-source summary { color: rgba(212,175,55,.9); }
   .eu-card>details>summary:after { border-color: rgba(212,175,55,.7); }
   .eu-immersive .eu-marks button:before { border-color: rgba(212,175,55,.7); color: var(--gold); }
+  /* Paris's own controls at the foot (sound, pause, the hour) in the same glass as Moscow's «Звук»: rounded squares, not rings;
+     the hour in the strip's sans figures; the slider's thumb in the project's gold */
+  .eu-city .pg-tools button, .eu-city .pg-bar button { border-color: rgba(255,255,255,.14); border-radius: 10px; background: rgba(9,12,18,.72);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); color: rgba(242,236,225,.88); }
+  .eu-city .pg-tools button:hover, .eu-city .pg-bar button:hover { color: var(--gold); background: rgba(212,175,55,.1); }
+  .eu-city .pg-bar output { font: 500 18px/1 var(--sans); letter-spacing: .01em; font-variant-numeric: tabular-nums; color: rgba(242,236,225,.92);
+    text-shadow: 0 0 .5rem rgba(7,9,13,.8); }
+  .eu-city .pg-bar input::-webkit-slider-runnable-track { background: rgba(242,236,225,.34); }
+  .eu-city .pg-bar input::-webkit-slider-thumb { background: var(--gold); box-shadow: 0 0 0 4px rgba(212,175,55,.18); }
+  .eu-city .pg-bar input::-moz-range-thumb { background: var(--gold); }
 }
