@@ -47,6 +47,8 @@ export interface EraCore {
   library: [string, ShelfName | ''][];
   /** what lies beside the cartridge and is not of its schema: the measured grounds (relief files, how they were made) */
   grounds?: unknown;
+  /** the epoch beside the cartridge: its threads and its passages «привело к» (core/epoch.ts) */
+  epoch?: unknown;
 }
 export type Shelf = Record<string, unknown> & { sources?: SourceRecord[] };
 

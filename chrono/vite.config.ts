@@ -48,6 +48,7 @@ function eras(): Plugin {
     for (const [id, whole] of Object.entries(list.CARTRIDGES)) {
       const { core, shelves: parts } = shelves.cutCartridge(whole as Record<string, unknown>);
       core.grounds = list.GROUNDS[id];
+      core.epoch = list.EPOCHS[id];
       const put = (name: string, data: unknown): string => named(`era/${id}/${name}`, JSON.stringify(data));
       eras[id] = { core: put('core', core), shelves: Object.fromEntries(Object.entries(parts).map(([n, s]) => [n, put(n, s)])) };
     }

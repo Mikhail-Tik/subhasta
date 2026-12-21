@@ -127,3 +127,39 @@ describe('links: the graph of a cartridge', () => {
     expect(placeNear(ix, { lat: 55.5293, lng: 35.83786 })?.id).toBe('borodino');
   });
 });
+
+describe('the epoch beside the cartridge', () => {
+  it('ties what came first to what it led to, in the words of the authority, both ways, and draws it across the years', async () => {
+    const { era1812 } = await import('../src/data/eras/1812');
+    const { loadEra } = await import('../src/core/load');
+    const { EPOCHS } = await import('../src/data/eras');
+    const { readEpoch, passagesOf } = await import('../src/core/epoch');
+    const ix = loadEra(era1812, EPOCHS['war-1812']);
+    expect(ix.epoch).not.toBeNull();
+    expect(readEpoch(EPOCHS['war-1812'])!.causes.length).toBe(ix.epoch!.causes.length);
+    /* every passage stands as a link, both ends known to the cartridge, its provenance in the library */
+    for (const k of ix.epoch!.causes) {
+      const out = linksOf(ix, k.from, { only: ['led-to'] });
+      const l = out.find((x) => x.to.kind === k.to.kind && x.to.id === k.to.id);
+      expect(l, k.id).toBeDefined();
+      expect(l!.label).toBe('привело к');
+      expect(l!.basis.note).toBe(k.text);
+      expect(linksOf(ix, k.to, { only: ['led-to'] }).some((x) => x.to.id === k.from.id && x.label === 'выросло из')).toBe(true);
+    }
+    /* Tilsit: from the blockade, to the tariff of 1810 and the duchy's growth in 1809 */
+    const tilsit = passagesOf(ix.epoch, { kind: 'event', id: 'frame-tilsit-3' });
+    expect(tilsit.in.map((p) => p.from.id)).toContain('frame-berlin-decree-1806');
+    expect(tilsit.out.map((p) => p.to.id)).toEqual(expect.arrayContaining(['frame-eve-1', 'frame-schonbrunn-1809']));
+    /* the arcs reach across years: on the day of Tilsit the map shows where it led, five years on */
+    const e = ix.chronicle.find((x) => x.id === 'frame-tilsit-3')!;
+    const arcs = arcsOf(ix, { kind: 'event', id: e.id }, e.place!.coord, { day: isoToJdn(e.date.start) });
+    expect(arcs.some((a) => a.relation === 'led-to')).toBe(true);
+    /* without the epoch there is no such link: nothing is made up */
+    expect(linksOf(loadEra(era1812), { kind: 'event', id: 'frame-tilsit-3' }, { only: ['led-to'] })).toEqual([]);
+    /* every thread names things the cartridge has, in the order of their dates */
+    for (const t of ix.epoch!.threads) {
+      const days = t.items.map((r) => (r.kind === 'event' ? isoToJdn(ix.chronicle.find((x) => x.id === r.id)!.date.start) : isoToJdn(ix.chapters.find((c) => c.id === r.id)!.date.start)));
+      days.forEach((d, i) => { if (i) expect(d, `${t.id} #${i}`).toBeGreaterThanOrEqual(days[i - 1]!); });
+    }
+  });
+});

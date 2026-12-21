@@ -13,6 +13,7 @@ import type {
   Trajectory, TrajectoryStyle, UniformPlate,
 } from '../types/chronoglobe';
 import { hoursOf, isoToJdn } from './calendar';
+import { type Epoch, readEpoch } from './epoch';
 import { type LatLng, type Vec3, EARTH_KM, angleBetween, clamp, distanceKm, lerp, llToVec, normalize, slerp, vecToLl } from './math';
 import { type BattleEntry, type EraCore, type EventEntry, type NodeEntry, type PersonEntry, type Shelf, type ShelfName, type StopEntry, SHELF_NAMES, inventoryOf, putShelf } from './shelves';
 
@@ -56,6 +57,8 @@ export interface Track {
 
 export interface EraIndex {
   pkg: HistoricalEraPackage;
+  /** the epoch beside the cartridge: its threads and its passages «привело к»; null where the cartridge has none */
+  epoch: Epoch | null;
   chapters: ChronoChapter[];
   beats: BeatKey[];
   tracks: Track[];
@@ -304,7 +307,7 @@ export const styleWidthKm = (style: TrajectoryStyle): number => STYLE_WIDTH[styl
 const gridOrder = (a: NodeEntry, b: NodeEntry): number =>
   Number(a.later ?? false) - Number(b.later ?? false) || isoToJdn(a.date.start) - isoToJdn(b.date.start) || a.id.localeCompare(b.id);
 
-export function indexEra(pkg: HistoricalEraPackage, supply?: ShelfSupply): EraIndex {
+export function indexEra(pkg: HistoricalEraPackage, supply?: ShelfSupply, epochRaw?: unknown): EraIndex {
   const chapters = [...pkg.chapters].sort((a, b) => a.order - b.order);
   const beats = beatsOf(chapters);
   const tOfDay = calendarInverse(beats), dayOfT = calendar(beats);
@@ -407,7 +410,7 @@ export function indexEra(pkg: HistoricalEraPackage, supply?: ShelfSupply): EraIn
     return day < last.b + 3 ? { at: { lat: last.s.place.coord.lat, lng: last.s.place.coord.lng }, stop: last.s, next: null, moving: false } : null;
   };
   return {
-    pkg, chapters, beats, tracks, places, placeChapter, seconds: beats.reduce((s, b) => s + b.seconds, 0), moods, tOfDay, dayOfT,
+    pkg, epoch: readEpoch(epochRaw ?? supply?.core.epoch), chapters, beats, tracks, places, placeChapter, seconds: beats.reduce((s, b) => s + b.seconds, 0), moods, tOfDay, dayOfT,
     dual: pkg.calendar === 'julian-gregorian', regions: pkg.regions, nodes,
     nodesOf: (i) => grid[i] ?? [], regionPlace, source: (id) => sources.get(id), provenance,
     people, forces, equipment, uniforms, battles, chronicle,

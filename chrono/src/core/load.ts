@@ -18,9 +18,9 @@ function checked(input: unknown): SynchronyCartridge {
   return pkg;
 }
 
-/** A whole cartridge: every shelf in from the start. */
-export function loadEra(input: unknown): EraIndex {
-  return indexEra(checked(input));
+/** A whole cartridge: every shelf in from the start; `epoch` — what lies beside it (core/epoch.ts), if the caller has it. */
+export function loadEra(input: unknown, epoch?: unknown): EraIndex {
+  return indexEra(checked(input), undefined, epoch);
 }
 
 /** A cartridge by its core; `read` brings a shelf (a file beside the page) when something first asks for it. */

@@ -5,7 +5,7 @@ import type { EraIndex } from '../core/era';
 import type { PinSpec } from '../globe/pins';
 import type { Lens } from '../types/chronoglobe';
 
-export type IndexKind = 'home' | 'people' | 'forces' | 'weapons' | 'uniforms' | 'docs' | 'battles' | 'chronicle' | 'sources' | 'textbook' | 'articles' | 'archive' | 'lessons';
+export type IndexKind = 'home' | 'people' | 'forces' | 'weapons' | 'uniforms' | 'docs' | 'battles' | 'chronicle' | 'sources' | 'textbook' | 'articles' | 'archive' | 'lessons' | 'epoch';
 export type Route =
   | { kind: 'day'; region?: string; lens?: Lens | 'all' } | { kind: 'doc'; id: string } | { kind: 'person'; id: string } | { kind: 'unit'; id: string }
   | { kind: 'weapon'; id: string; with?: string } | { kind: 'uniform'; id: string; with?: string } | { kind: 'battle'; id: string }

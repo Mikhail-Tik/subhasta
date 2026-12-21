@@ -12,11 +12,14 @@
      date   two records of one chapter stand on the same day.
 
    Links «by sense» are not made: an idea is linked only where the cartridge already holds something to point at (a line of the
-   programme, of the ИКС or of a FIPI codifier in a chapter's exam layer). Nothing here knows of 1812. */
+   programme, of the ИКС or of a FIPI codifier in a chapter's exam layer). One exception, and it is still a record: a passage of the
+   epoch beside the cartridge (core/epoch.ts) — «привело к», from a chapter or an event to the one it led to, in the words of the
+   authority it rests on. Nothing here knows of 1812. */
 import type {
   ChronoChapter, GeoCoordinate, HistoricalDate, Person, PlaceRef, Provenance, SynchronyCartridge, TacticalBattle,
 } from '../types/chronoglobe';
 import { isoToJdn } from './calendar';
+import type { Epoch } from './epoch';
 import { type LatLng, distanceKm } from './math';
 
 export type EntityKind =
@@ -38,7 +41,7 @@ export type Relation =
   | 'stayed' | 'headquarters' | 'commanded-in' | 'commands' | 'wrote' | 'addressed' | 'named-in' | 'took-part' | 'key-figure' | 'same-place' | 'eyes'
   | 'fought-at' | 'in-chapter' | 'unit-in-battle' | 'event-of-battle' | 'lesson-of' | 'line-of' | 'same-day'
   | 'in-region' | 'written-at' | 'shows' | 'quoted-in-scene' | 'lesson-step' | 'happened-at' | 'unit-in-event' | 'part-of'
-  | 'burned' | 'seen-from' | 'sheet-of' | 'curriculum' | 'region-stands' | 'cites';
+  | 'burned' | 'seen-from' | 'sheet-of' | 'curriculum' | 'region-stands' | 'cites' | 'led-to';
 
 /** How each relation reads from either end: [from the first entity, from the second]. */
 export const RELATION_TEXT: Record<Relation, [string, string]> = {
@@ -74,6 +77,7 @@ export const RELATION_TEXT: Record<Relation, [string, string]> = {
   curriculum: ['программа и экзамен', 'глава'],
   'region-stands': ['стоит здесь', 'здесь регион'],
   cites: ['источник', 'на него ссылается'],
+  'led-to': ['привело к', 'выросло из'],
 };
 
 /** How much a relation tells: the order of the short list. A date near the day on the screen adds to it. */
@@ -81,7 +85,7 @@ const WEIGHT: Record<Relation, number> = {
   headquarters: 10, stayed: 9, 'commanded-in': 8, wrote: 8, 'fought-at': 8, 'same-day': 7, 'line-of': 7, 'lesson-of': 7, eyes: 6, 'same-place': 6,
   addressed: 6, commands: 6, 'event-of-battle': 6, 'quoted-in-scene': 6, shows: 6, 'in-chapter': 5, 'took-part': 5, 'lesson-step': 5, 'happened-at': 5,
   burned: 5, 'seen-from': 5, 'written-at': 5, 'sheet-of': 5, 'unit-in-battle': 4, 'key-figure': 4, 'named-in': 4, curriculum: 4, 'in-region': 3,
-  'unit-in-event': 3, 'part-of': 3, 'region-stands': 3, cites: 1,
+  'unit-in-event': 3, 'part-of': 3, 'region-stands': 3, cites: 1, 'led-to': 9,
 };
 
 export interface Basis {
@@ -147,12 +151,12 @@ export function fnv(s: string): number { let h = 2166136261; for (let i = 0; i <
 /** The first sentence of a record's text: it ends after a whole word, a figure or a closing quote — not after an initial or «г.». */
 const firstSentence = (s: string, max = 150): string => { const m = /^.*?(?:(?:\p{Ll}{3}|[\d»)])\.|[!?…])(?=\s+[\p{Lu}«]|\s*$)/u.exec(s); const t = (m ? m[0] : s).trim(); return t.length > max ? `${t.slice(0, max - 1).trimEnd()}…` : t; };
 
-const cache = new WeakMap<object, LinkGraph>();
+const cache = new WeakMap<object, { epoch: Epoch | null; g: LinkGraph }>();
 
 /** The whole graph of a cartridge. Pure: the same cartridge gives the same graph, in the same order. */
-export function graphOf(pkg: SynchronyCartridge): LinkGraph {
+export function graphOf(pkg: SynchronyCartridge, epoch: Epoch | null = null): LinkGraph {
   const hit = cache.get(pkg);
-  if (hit) return hit;
+  if (hit && hit.epoch === epoch) return hit.g;
   const entities = new Map<string, Entity>();
   const links = new Map<string, Link[]>();
   const counts: Partial<Record<Relation, number>> = {};
@@ -394,16 +398,24 @@ export function graphOf(pkg: SynchronyCartridge): LinkGraph {
   for (const f of pkg.fires ?? []) cite({ kind: 'fire', id: f.id }, `fires/${f.id}`, f);
   for (const a of pkg.archive ?? []) cite({ kind: 'sheet', id: a.id }, `archive/${a.id}`, a);
 
+  /* ───── the epoch: a passage from what came first to what it led to, in the words it rests on ───── */
+  for (const k of epoch?.causes ?? []) {
+    const a = entities.get(keyOf(k.from)), b = entities.get(keyOf(k.to));
+    if (!a || !b) continue;
+    tie(k.from, k.to, 'led-to', { record: `epoch/causes/${k.id}`, how: 'id', provenance: k.provenance, note: k.text });
+  }
+
   /* a place says how many records stand on it */
   for (const p of placeList) { const n = (links.get(keyOf(p)) ?? []).length; p.summary = n ? `записей о месте: ${n}` : ''; }
   for (const b of battles) { const e = entities.get(`battle:${b.id}`)!; const c = chapters.find((x) => x.id === b.chapterId); e.summary = c ? `глава «${c.title}»` : ''; }
 
   const g: LinkGraph = { entities, links, counts, total };
-  cache.set(pkg, g);
+  cache.set(pkg, { epoch, g });
   return g;
 }
 
-const pkgOf = (era: SynchronyCartridge | { pkg: SynchronyCartridge }): SynchronyCartridge => ('pkg' in era ? era.pkg : era);
+type Era = SynchronyCartridge | { pkg: SynchronyCartridge; epoch?: Epoch | null };
+const graph = (era: Era): LinkGraph => ('pkg' in era ? graphOf(era.pkg, era.epoch ?? null) : graphOf(era));
 
 /** How far a basis stands from a day: 0 inside its dates, the days between otherwise; undated — null. */
 function away(b: { from?: number; to?: number }, day: number): number | null {
@@ -423,8 +435,8 @@ export interface LinksQuery {
  * Everything a thing of the cartridge is tied to: the other end, how the tie reads from this end, and the record it was read from.
  * The most telling first; with a day given, what stands on that day before the rest. An unknown thing has no links.
  */
-export function linksOf(era: SynchronyCartridge | { pkg: SynchronyCartridge }, ref: EntityRef, query: LinksQuery = {}): Link[] {
-  const g = graphOf(pkgOf(era));
+export function linksOf(era: Era, ref: EntityRef, query: LinksQuery = {}): Link[] {
+  const g = graph(era);
   let list = g.links.get(keyOf(ref)) ?? [];
   if (query.only) list = list.filter((l) => query.only!.includes(l.relation));
   const { day } = query;
@@ -458,12 +470,12 @@ export function shortList(links: Link[], n = 8, perRelation = 2): Link[] {
   return out;
 }
 
-export const entityOf = (era: SynchronyCartridge | { pkg: SynchronyCartridge }, ref: EntityRef): Entity | undefined => graphOf(pkgOf(era)).entities.get(keyOf(ref));
+export const entityOf = (era: Era, ref: EntityRef): Entity | undefined => graph(era).entities.get(keyOf(ref));
 
 /** The place of the map two coordinates share, if the cartridge names one there. */
-export function placeNear(era: SynchronyCartridge | { pkg: SynchronyCartridge }, at: LatLng): Entity | undefined {
+export function placeNear(era: Era, at: LatLng): Entity | undefined {
   let best: Entity | undefined, bestKm = PLACE_KM;
-  for (const e of graphOf(pkgOf(era)).entities.values()) if (e.kind === 'place' && e.at) { const km = distanceKm(e.at, at); if (km <= bestKm) { best = e; bestKm = km; } }
+  for (const e of graph(era).entities.values()) if (e.kind === 'place' && e.at) { const km = distanceKm(e.at, at); if (km <= bestKm) { best = e; bestKm = km; } }
   return best;
 }
 
@@ -473,15 +485,16 @@ export interface Arc { to: EntityRef; at: LatLng; title: string; relation: Relat
  * most telling first; a place closer than `minKm` to the thing itself draws no line. With a day, a dated link further than
  * `withinDays` from it is left out: the map shows that day's ties, not the whole war's.
  */
-export function arcsOf(era: SynchronyCartridge | { pkg: SynchronyCartridge }, ref: EntityRef, from: LatLng, query: LinksQuery & { max?: number; minKm?: number; withinDays?: number } = {}): Arc[] {
-  const g = graphOf(pkgOf(era)), out: Arc[] = [];
+export function arcsOf(era: Era, ref: EntityRef, from: LatLng, query: LinksQuery & { max?: number; minKm?: number; withinDays?: number } = {}): Arc[] {
+  const g = graph(era), out: Arc[] = [];
   const max = Math.min(8, query.max ?? 8), minKm = query.minKm ?? 12, within = query.withinDays ?? 45;
   for (const l of linksOf(era, ref, query)) {
     if (out.length >= max) break;
     if (l.relation === 'cites') continue;
     const e = g.entities.get(keyOf(l.to));
     if (!e?.at) continue;
-    if (query.day !== undefined) { const a = away(l.basis, query.day) ?? away(e, query.day); if (a !== null && a > within) continue; }
+    /* a passage of the epoch reaches across years: what led here and what came of it stand on the map whatever the day */
+    if (query.day !== undefined && l.relation !== 'led-to') { const a = away(l.basis, query.day) ?? away(e, query.day); if (a !== null && a > within) continue; }
     if (distanceKm(e.at, from) < minKm || out.some((o) => distanceKm(o.at, e.at!) < minKm)) continue;
     out.push({ to: l.to, at: e.at, title: e.title, relation: l.relation, ...(e.side ? { side: e.side } : {}) });
   }

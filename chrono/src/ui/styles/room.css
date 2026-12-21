@@ -177,3 +177,5 @@
 /* the reading's mark (V/S/U) stays in the page's «Источники» and behind «Источник»: not beside each line (решение автора проекта 8 декабря 2026 г.) */
 .cg-r-body .cg-mark{display:none}
 .cg-r-body .cg-card-src .cg-mark,.cg-r-body .cg-src .cg-mark{display:inline-block}
+/* a passage of the epoch «привело к»: under the row it leads from, a hairline in gold (ui/room.ts: passages, the epoch page) */
+.cg-r-passage{margin:.1rem 0 .7rem;padding-left:.7rem;border-left:1px solid rgba(212,175,55,.45);color:rgba(242,236,225,.72)}

@@ -540,7 +540,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
           default: return true;
         }
       },
-      arcs: (from, list) => { arcs.set(stage.battle ? null : from, list.map((a) => ({ lat: a.at.lat, lng: a.at.lng, color: a.to.kind === 'person' || a.to.kind === 'unit' ? sideColour(a.side) : a.to.kind === 'place' ? 'gold' : 'parchment' }))); dirty = true; },
+      arcs: (from, list) => { arcs.set(stage.battle ? null : from, list.map((a) => ({ lat: a.at.lat, lng: a.at.lng, color: a.relation === 'led-to' ? 'gold' : a.to.kind === 'person' || a.to.kind === 'unit' ? sideColour(a.side) : a.to.kind === 'place' ? 'gold' : 'parchment' }))); dirty = true; },
       read: (ref) => { const r = ref.kind === 'node' ? { kind: 'doc' as const, id: ref.id } : ref.kind === 'person' || ref.kind === 'unit' || ref.kind === 'battle' || ref.kind === 'event' ? { kind: ref.kind, id: ref.id } : null; if (r) withRoom((room) => room.go(r)); },
       touched,
     }, {
@@ -551,6 +551,9 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         if (stage.following?.kind === 'person') return { kind: 'person', id: stage.following.id };
         const b = [...ix.fields.values()].find((x) => isoToJdn(x.date.start) <= day && day <= isoToJdn(x.date.end ?? x.date.start));
         if (b) return { kind: 'battle', id: b.id };
+        /* a scene of the epoch is an event of the chronicle: its passages «привело к» start from it */
+        const scene = ix.chronicle.find((e) => e.id.startsWith('frame-') && e.title === f.key.what && e.date.start === f.key.beat.date?.start);
+        if (scene) return { kind: 'event', id: scene.id };
         return { kind: 'chapter', id: f.key.chapter.id };
       },
       launcher: false,

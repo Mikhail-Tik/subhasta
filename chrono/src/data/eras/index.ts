@@ -2,6 +2,7 @@
    one line here. */
 import { era1812 } from './1812';
 import grounds1812 from './1812/grounds.generated.json';
+import epoch1812 from './1812/epoch.generated.json';
 
 export const CARTRIDGES: Readonly<Record<string, unknown>> = { 'war-1812': era1812 };
 /** The measured ground of a cartridge's battlefields (relief files and how they were made), beside the cartridge: the schema
@@ -16,6 +17,8 @@ const campaign = { ...grounds1812, grounds: [...grounds1812.grounds,
 ] };
 export const GROUNDS: Readonly<Record<string, unknown>> = { 'war-1812': campaign };
 export const DEFAULT_CARTRIDGE = 'war-1812';
+/** The epoch beside a cartridge: its threads and its passages «привело к» (core/epoch.ts), like the grounds not of its schema. */
+export const EPOCHS: Readonly<Record<string, unknown>> = { 'war-1812': epoch1812 };
 
 /** Ground addresses are independent of the film's calendar. Vite ships only
  * this small directory with the shell. A new location needs a real ground and

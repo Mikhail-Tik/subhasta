@@ -12,6 +12,7 @@
    address and the pins before it comes). */
 import { formatDual, formatMonths, isoToJdn, jdnToIso } from '../core/calendar';
 import type { EraIndex } from '../core/era';
+import { type EpochRef, passagesOf, threadsOf } from '../core/epoch';
 import { SHELF_NAMES, type ShelfName } from '../core/shelves';
 import type { Frame } from '../core/frame';
 import type { PinSpec } from '../globe/pins';
@@ -88,7 +89,7 @@ const SECTIONS: [IndexKind | 'day', string][] = [
 ];
 const SHELF_NAME: Partial<Record<IndexKind, string>> = {
   home: 'Атлас', people: 'Люди', forces: 'Войска', weapons: 'Оружие', uniforms: 'Мундиры', battles: 'Сражения', chronicle: 'Хроника',
-  docs: 'Документы', sources: 'Источники', textbook: 'Учебник', articles: 'Статьи', archive: 'Архив', lessons: 'Уроки',
+  docs: 'Документы', sources: 'Источники', textbook: 'Учебник', articles: 'Статьи', archive: 'Архив', lessons: 'Уроки', epoch: 'Эпоха',
 };
 const MAX_TABS = 6;
 const TABS_KEY = 'cg-room-tabs';
@@ -792,6 +793,7 @@ export class Room {
     links.append(this.action('Фильм — к этому дню', () => this.seekTo(e.date.start)));
     if (e.battleId) links.append(this.action('Спуститься на поле', () => this.act.battle(e.battleId!), 'cg-r-cta'));
     this.body.append(links);
+    this.passages({ kind: 'event', id: e.id });
     const people = (e.personIds ?? []).map((x) => this.ix.people.get(x)).filter((x): x is Person => !!x);
     if (people.length) { const s = this.section('Люди'); for (const p of people) s.append(this.personLine(p)); }
     const units = (e.unitIds ?? []).map((x) => this.ix.forces.get(x)).filter((x): x is ForceUnit => !!x);
@@ -814,6 +816,11 @@ export class Room {
       s.append(ul);
     };
     block('Даты', g.datesToMemorize); block('Имена', g.keyFigures); block('Понятия', g.terms);
+    if (g.causeEffect?.length) {
+      const s = this.section('Причины и следствия');
+      for (const x of g.causeEffect) { const p = el('p', 'cg-r-text'); p.append(el('b', '', `${x.cause} → `), document.createTextNode(x.effect)); s.append(p); }
+    }
+    this.passages({ kind: 'chapter', id: c.id });
     const out = this.section('Вывод');
     out.append(el('p', 'cg-r-text', g.examTakeaway));
     for (const p of g.provenance ?? []) out.append(this.source(p));
@@ -946,6 +953,7 @@ export class Room {
         tile('Оружие', this.ix.equipment.size, { kind: 'index', what: 'weapons' }, 'чертежи и характеристики');
         tile('Мундиры', this.ix.uniforms.size, { kind: 'index', what: 'uniforms' }, 'кто во что был одет');
         tile('Сражения', this.ix.battles.size, { kind: 'index', what: 'battles' }, 'поле по часам');
+        tile('Эпоха', this.ix.epoch?.threads.length ?? 0, { kind: 'index', what: 'epoch' }, 'линии и переходы «привело к»');
         tile('Хроника', this.ix.chronicle.length, { kind: 'index', what: 'chronicle' }, 'день за днём');
         tile('Документы', pkg.synchrony.length, { kind: 'index', what: 'docs' }, 'дословно, с изданием и страницей');
         tile('Источники', pkg.sources.length, { kind: 'index', what: 'sources' }, 'по чему всё это сверено');
@@ -1006,6 +1014,21 @@ export class Room {
         const fights = this.ix.chronicle.filter((e) => e.kind === 'battle' || e.kind === 'combat' || e.kind === 'siege');
         if (fights.length) { const s = this.section('Все бои кампании'); for (const e of fights) s.append(this.eventLine(e)); }
         return this.emptyIf(this.ix.battles.size + fights.length);
+      }
+      case 'epoch': {
+        const ep = this.ix.epoch;
+        this.head('Атлас эпохи', 'Эпоха 1789–1815', 'Линии через всю эпоху — от революции до Священного союза. Каждый переход «привело к» стоит на словах источника.');
+        for (const t of ep?.threads ?? []) {
+          const s = this.section(t.title);
+          t.items.forEach((r, i) => {
+            s.append(this.epochRow(r));
+            /* the passage to the next step of the same line, where the epoch has one */
+            const next = t.items[i + 1];
+            const k = next ? passagesOf(ep, r).out.find((p) => p.to.kind === next.kind && p.to.id === next.id) : undefined;
+            if (k) { const p = el('p', 'cg-r-note cg-r-passage'); p.append(document.createTextNode(`↓ ${k.text} `), sourceButton(this.ix, { provenance: k.provenance })); s.append(p); }
+          });
+        }
+        return this.emptyIf(ep?.threads.length ?? 0);
       }
       case 'chronicle': {
         this.head('Атлас эпохи', 'Хроника', 'День за днём: бои, решения, люди.');
@@ -1126,6 +1149,35 @@ export class Room {
     p.append(el('b', '', x.authorOrInstitution), document.createTextNode(` ${sentences(x.title)}${refs ? ` Ссылок на экране: ${refs}.` : ''}`));
     if (x.url) { const a = el('a', 'cg-a cg-r-out', 'Открыть'); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; p.append(a); }
     return p;
+  }
+  /** A chapter or an event of the epoch, as one row: its date and its name, opening its page or the film at it. */
+  private epochRow(r: EpochRef): HTMLElement {
+    if (r.kind === 'event') { const e = this.ix.chronicle.find((x) => x.id === r.id); if (e) return this.eventLine(e); }
+    const c = this.ix.chapters.find((x) => x.id === r.id), row = el('p', 'cg-r-row');
+    if (!c) return row;
+    row.append(el('span', 'cg-r-date', c.dateDisplay), this.action(`Глава «${c.title}»`, () => this.seekTo(c.narrativeBeats[0]?.date?.start ?? c.date.start), 'cg-a'));
+    return row;
+  }
+  /** What a thing grew from and what it led to, each passage in its own words with the source it rests on; and its lines. */
+  private passages(ref: EpochRef): void {
+    const ep = this.ix.epoch, { in: from, out: to } = passagesOf(ep, ref);
+    const block = (title: string, list: typeof from, end: 'from' | 'to'): void => {
+      if (!list.length) return;
+      const s = this.section(title);
+      for (const k of list) {
+        s.append(this.epochRow(k[end]));
+        const p = el('p', 'cg-r-note cg-r-passage'); p.append(document.createTextNode(`${k.text} `), sourceButton(this.ix, { provenance: k.provenance })); s.append(p);
+      }
+    };
+    block('Выросло из', from, 'from');
+    block('Привело к', to, 'to');
+    const lines = threadsOf(ep, ref);
+    if (lines.length) {
+      const s = this.section('Линии эпохи');
+      const acts = el('div', 'cg-r-acts');
+      for (const t of lines) acts.append(this.link(t.title, { kind: 'index', what: 'epoch' }, 'cg-a'));
+      s.append(acts);
+    }
   }
   private eventLine(e: ChronicleEvent): HTMLElement {
     const row = el('p', 'cg-r-row');
