@@ -69,6 +69,9 @@
   .eu-panel small{color:var(--gold)}
   .eu-marks button{border-color:rgba(212,175,55,.5);background:rgba(9,12,18,.72);box-shadow:none;font:500 max(.78rem,12px)/1.2 var(--sans);padding:.3rem .7rem .3rem .35rem}
   .eu-marks button:before{background:var(--gold);color:var(--obsidian)}
+  /* a battle's film is a film: between its bars only the picture, its clock and its caption; the reader's rail and the cities'
+     strip wait until «Выйти из фильма» */
+  .cg-filming~.eu-bar,.cg-filming~.cg-switch.cg-switch[data-mode=field]{visibility:hidden}
   /* the cities' strip over a field leaves a breath under the strip of tabs */
   .cg-switch.cg-switch[data-mode=field]{top:calc(3.9rem + env(safe-area-inset-top,0px))}
 }
