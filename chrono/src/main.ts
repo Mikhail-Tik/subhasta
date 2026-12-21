@@ -12,7 +12,7 @@
 import './ui/styles/fonts.css';
 import './ui/styles/film.css';
 import './ui/styles/depth.css';
-import { formatDual, isoToJdn } from './core/calendar';
+import { formatDual, isoToJdn, jdnToGregorian } from './core/calendar';
 import { Clock } from './core/clock';
 import { type Frame, sampleFrame } from './core/frame';
 import { dayOfDate, type EraIndex } from './core/era';
@@ -696,9 +696,15 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   const preCount = document.createElement('b');
   dock.button('sync')?.append(preCount);
   let preChapter = -1, roomAsk: Promise<Room> | null = null;
-  /** the stops of the time machine on the globe: a gold diamond and the year, a touch opens the 1:1 scene */
-  function timePins(): PinSpec[] {
-    return (ERAS.routes[era] ?? []).filter((r) => r.engine === 'room' && r.at && ROOM_SCENES[r.id])
+  /** the stops of the time machine on the globe: a gold diamond and the year, a touch opens the 1:1 scene. The globe shows the doors
+   *  of two generations either side of the chapter (1812: Lomonosov's laboratory 1752 to Mendeleev's study 1869; not the Forum of
+   *  AD 90, Kyiv 988 or Petrograd 1917); every door stays in «1:1 · Города». */
+  const DOOR_YEARS = 60;
+  function timePins(chapterIndex = clock.frame.chapterIndex): PinSpec[] {
+    const c = ix.chapters[chapterIndex];
+    const y0 = c ? jdnToGregorian(Math.floor(ix.dayOfT(c.timelineStart))).y - DOOR_YEARS : -Infinity;
+    const y1 = c ? jdnToGregorian(Math.floor(ix.dayOfT(c.timelineEnd))).y + DOOR_YEARS : Infinity;
+    return (ERAS.routes[era] ?? []).filter((r) => r.engine === 'room' && r.at && ROOM_SCENES[r.id] && r.year >= y0 && r.year <= y1)
       .map((r) => ({ id: 'tm:' + r.id, name: r.title, count: 0, lat: r.at![0], lng: r.at![1], kind: 'time' as const, badge: r.year < 0 ? `${-r.year} до н. э.` : String(r.year) }));
   }
   function roomFollows(frame: Frame): void {
@@ -708,7 +714,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     const n = ix.gridOf(preChapter).length;
     preCount.textContent = n ? String(n) : '';
     dock.button('sync')?.classList.toggle('cg-dt-empty', n === 0);
-    stage.setPins([...pinsOf(ix, preChapter), ...timePins()], null); stage.measureLabels();
+    stage.setPins([...pinsOf(ix, preChapter), ...timePins(preChapter)], null); stage.measureLabels();
   }
   function readyRoom(): Promise<Room> {
     return (roomAsk ??= import('./ui/room').then(({ Room }) => { preCount.remove(); return makeRoom(Room); }, (e: unknown) => { roomAsk = null; throw e; }));
