@@ -18,6 +18,19 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v80 (21 Dec 2026): ChronoGlobe — the 1:1 scenes come alive: what people carry, the baptism in view, the building of Erebuni.**
+  Schema 2.8 (additive over 2.7, the same day, under the author's full autonomy of 21 Dec): `Figure.holds` — a bundle, a sack, an
+  infant, bricks, a jar, a basket, firewood, or buckets on a yoke; in the pose `carry` the thing lies where the shader brings the two
+  hands together at the chest (0.41 m out, 0.56 m apart), so nobody carries air (a bundle where nothing is named); the yoke on the
+  shoulders whatever the pose (`field3d/room/people.ts`: `carried`). All 15 scenes name 2.8. Up to 32 figures a scene (`MAX_PEOPLE`,
+  one draw; the check and the engine share it). Kyiv 988: the landing eye stands in the Dnieper behind the people and looks to the
+  shore — the priests, the prince, the tents, the town on its hill (it used to look past them); nine more Kyivans after the chronicle
+  (to the neck, to the chest, a mother with her infant, a boy at the edge, two hurrying to the river). Erebuni: the yard is a building
+  site — masons at the wall, porters with sacks to the store-rooms, a man with bricks and one with a water jar, a painter under the
+  portico, an overseer, two guards at the way to the gate; stacks of drying mud brick and sacks in the foreground (all named as
+  reconstructions). Fili: the woman carries water on a yoke. Trodden earth: fewer pebbles, of mixed size and tone, in patches (no sheet
+  of white dots). A gold point waits while its thing sits under the title, the quest, the hint or the bar. Items in the hand checked
+  in Kyiv (5) and Erebuni (4): each comes up face to the eye. `npm run check` (499 tests) and `npm run walk` clean.
 - **v79 (21 Dec 2026): ChronoGlobe — the 1812 army in the 1:1 scenes: a general's coat and a grenadier; schema 2.7.**
   Two dresses added to the scenes' schema (`types/sandbox.ts`, `ROOM_SCHEMA_VERSION = '2.7'`, additive over 2.6; all 15 scene files
   renamed to 2.7) under the full autonomy the author gave on 21 Dec for the visual finish of 1812. `general-1812` after Viskovatov,
