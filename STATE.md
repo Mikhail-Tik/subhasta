@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v72 (21 Dec 2026): ChronoGlobe — «В это же время» for the prologue and the epilogue.** Fourteen voices of 1789–1815, each
+  copied from a scanned printed edition on archive.org and read twice through its full-text search (page from the running head
+  or the page map): Karamzin in Paris (1790), the Rights of Man, art. 1 (Archives parlementaires), Radishchev's «Любани»,
+  Derzhavin's «Снигирь» on Suvorov, Mme de Rémusat at the coronation, Tolstoy's sky over Austerlitz (marked later), Talleyrand
+  at Erfurt, Rocca and Marbot in Spain, Batyushkov on the Niemen, Kutuzov's report on Dresden, Glinka at Lützen and on Kutuzov's
+  death, Stewart (Londonderry) in Leipzig. They live as `nodes` of the epoch register v70; `tools/gen_synchrony_1812.py` reads
+  them beside v39 and v54 (140 nodes). Not found yet: Goethe's talk with Napoleon at Erfurt (Fraktur OCR), Alexander I at
+  Borgå, the Kalisz proclamation, the «Sire, que venez-vous faire ici?» line (not in Talleyrand's own memoirs).
 - **v71.2 (21 Dec 2026): ChronoGlobe — the desktop look, first pass** (branch `chrono/desktop-polish-2`, merged when green;
   checked at 1440 × 900 and 1920 × 1080 in headless Chromium with swiftshader). Line of time (`ui/timeline.ts` `fit()`): every
   chapter's name stands at its own tick, in full where it has room, in short («Фили. Москва» → «Фили») where that fits, else it
