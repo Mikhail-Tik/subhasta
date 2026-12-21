@@ -1087,7 +1087,8 @@
      "sourceId": "paul-gani-re-fondation-napol-42b756",
      "citationDetail": "«les 20 000 Prussiens placés sous les ordres du général York»",
      "certainty": "S"
-    }
+    },
+    "personId": "yorck"
    }
   ],
   "composition": "«composé essentiellement de Prussiens et de Polonais» (П. Ганьер).",
@@ -1683,7 +1684,8 @@
      "sourceId": "muzei-panorama-borodinskaya-182491",
      "citationDetail": "страница раздела «Красный» (август 1812 г.); даты по новому стилю",
      "certainty": "V"
-    }
+    },
+    "personId": "neverovsky"
    }
   ],
   "composition": "«27-я пехотная дивизия, усиленная 4-мя эскадронами драгун, 3-мя казачьими полками и артиллерийской ротой»; дивизия «почти целиком состояла из рекрут, лишь весной 1812 года призванных в армию».",

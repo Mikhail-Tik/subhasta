@@ -181,13 +181,28 @@ for it in P.get('itineraries', []):
 # stops by the day, and further stops of people already here. Every line keeps its edition, page and flag.
 V53 = os.path.join(ROOT, 'data', 'research', 'v53', 'persons_figures.json')
 R53 = json.load(open(V53, encoding='utf-8')) if os.path.exists(V53) else {}
+# data/research/v71/persons_epoch.json: the people of the epoch 1789–1815 beyond the 1812 chronicle (Suvorov, Nelson, Speransky…),
+# in the same form; its sources may name an edition of the epoch register v70 by its key.
+V70 = os.path.join(ROOT, 'data', 'research', 'v70', 'epoch_1789_1815.json')
+V71 = os.path.join(ROOT, 'data', 'research', 'v71', 'persons_epoch.json')
+R71 = json.load(open(V71, encoding='utf-8')) if os.path.exists(V71) else {}
+EDS = {}
+if os.path.exists(V70):
+    e70 = json.load(open(V70, encoding='utf-8'))['editions']
+    EDS.update({k: e for k, e in e70.items() if 'same_as' not in e})   # an alias names a record of the library, not an edition
+EDS.update(R71.get('editions', {})); EDS.update(R53.get('editions', {}))
+def at53(page):
+    if not page: return ''
+    return 'с. %s' % page if re.match(r'^[\d*–-]+$', page) else page
 def cite53(sources):
     """the first source is the record's; the others are named in its citation"""
-    eds, first, rest = R53['editions'], sources[0], sources[1:]
-    e = eds[first['edition']]
-    detail = ('с. %s' % first['page'] if re.match(r'^[\d*–-]+$', first['page']) else first['page']) + (': «%s»' % first['quote'] if first.get('quote') else '') + ('; %s' % first['note'] if first.get('note') else '')
-    if rest: detail += '; также: ' + '; '.join('%s, %s' % (eds[r['edition']]['author_or_institution'].split(' (')[0], ('с. %s' % r['page']) if re.match(r'^[\d*–-]+$', r['page']) else r['page']) for r in rest)
-    return cite({'source_type': e['source_type'], 'author_or_institution': e['author_or_institution'], 'title': e['title'], 'read_url': e.get('read_url', ''),
+    first, rest = sources[0], sources[1:]
+    e = EDS[first['edition']]
+    q = first.get('quote')
+    detail = (at53(first['page']) + (': «%s»' % q if q else '')) if first['page'] else ('«%s»' % q.strip('«»') if q else '')
+    if first.get('note'): detail += '; %s' % first['note']
+    if rest: detail += '; также: ' + '; '.join(filter(None, ['%s%s' % (EDS[r['edition']]['author_or_institution'].split(' (')[0], (', ' + at53(r['page'])) if at53(r['page']) else '') for r in rest]))
+    return cite({'source_type': e['source_type'], 'author_or_institution': e['author_or_institution'], 'title': e['title'], 'read_url': e.get('read_url') or e.get('url', ''),
                  'citation_detail': cut(detail, 420), 'flag': first.get('flag', 'S')})
 def stops53(lst):
     out = []
@@ -197,11 +212,16 @@ def stops53(lst):
         if iso(q.get('to_ns')): st['to'] = q['to_ns']
         out.append(st)
     return out
-for x in R53.get('persons', []):
-    if x['id'] in ids: log.append('v53 person already here: %s' % x['id']); continue
+for x in R53.get('persons', []) + R71.get('persons', []):
+    if x['id'] in ids: log.append('v53/v71 person already here: %s' % x['id']); continue
     rp = cite53(x['role_sources'])
     rec = {'id': x['id'], 'name': x['name_ru'], 'short': x['short_ru'], 'side': x['side'] if x['side'] == 'civil' else SIDE.get(x['side'], 'civil'), 'nameOriginal': x['name_orig'],
            'rank': x['rank_ru'], 'role': cut(x['role_ru'], 450), 'roleProvenance': rp, 'provenance': [rp]}
+    if not rec['nameOriginal']: del rec['nameOriginal']
+    if x.get('born'): rec['born'] = cut(x['born'], 140)
+    if x.get('died'): rec['died'] = cut(x['died'], 140)
+    if 'life_sources' in x:      # v71: every line of the role and of the life keeps its own quote, so each claim can be checked
+        rec['provenance'] += [cite53([q]) for q in x['role_sources'][1:] + x['life_sources']]
     people.append(rec); ids.add(rec['id'])
     if x.get('stops'): stops_of[x['id']] = stops53(x['stops'])
 for x in R53.get('extra_stops', []):

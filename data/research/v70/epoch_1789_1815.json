@@ -452,7 +452,9 @@
       "flag": "S"
      }
     ],
-    "people": [],
+    "people": [
+     "ushakov"
+    ],
     "kind": "battle"
    }
   },
@@ -489,7 +491,9 @@
       "flag": "S"
      }
     ],
-    "people": [],
+    "people": [
+     "suvorov"
+    ],
     "kind": "battle"
    }
   },
@@ -526,7 +530,9 @@
       "flag": "S"
      }
     ],
-    "people": [],
+    "people": [
+     "suvorov"
+    ],
     "kind": "movement"
    }
   },
@@ -700,7 +706,9 @@
       "flag": "S"
      }
     ],
-    "people": [],
+    "people": [
+     "nelson"
+    ],
     "kind": "battle"
    }
   },
@@ -1091,7 +1099,8 @@
      }
     ],
     "people": [
-     "alexander-i"
+     "alexander-i",
+     "speransky"
     ],
     "kind": "decision"
    }
@@ -1220,7 +1229,9 @@
      }
     ],
     "people": [
-     "alexander-i"
+     "alexander-i",
+     "karamzin",
+     "speransky"
     ],
     "kind": "people",
     "precision": "month"
@@ -1271,7 +1282,8 @@
      }
     ],
     "people": [
-     "alexander-i"
+     "alexander-i",
+     "pushkin"
     ],
     "kind": "culture"
    }
@@ -1354,7 +1366,8 @@
      }
     ],
     "people": [
-     "alexander-i"
+     "alexander-i",
+     "speransky"
     ],
     "kind": "decision"
    }
@@ -1439,7 +1452,10 @@
       "flag": "S"
      }
     ],
-    "people": [],
+    "people": [
+     "yorck",
+     "diebitsch"
+    ],
     "kind": "diplomacy"
    }
   },
@@ -1488,7 +1504,8 @@
     ],
     "people": [
      "alexander-i",
-     "napoleon"
+     "napoleon",
+     "moreau"
     ],
     "kind": "battle"
    }
@@ -1621,7 +1638,9 @@
       "flag": "S"
      }
     ],
-    "people": [],
+    "people": [
+     "pushkin"
+    ],
     "kind": "culture"
    }
   },
@@ -2001,7 +2020,8 @@
      }
     ],
     "people": [
-     "murat"
+     "murat",
+     "neverovsky"
     ],
     "kind": "combat"
    }

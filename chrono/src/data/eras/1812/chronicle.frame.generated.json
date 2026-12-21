@@ -42,7 +42,10 @@
    "sourceId": "bre-corfu-1799",
    "citationDetail": "«18 февр. (1 марта) в 7 ч союзники открыли арт. огонь по укреплениям о. Видо»; план штурма Ушаков разработал «вопреки общепринятой в то время тактике»",
    "certainty": "S"
-  }
+  },
+  "personIds": [
+   "ushakov"
+  ]
  },
  {
   "id": "frame-italy-1799",
@@ -64,7 +67,10 @@
    "sourceId": "bre-italian-1799",
    "citationDetail": "«преодолев за двое суток 85 км»; «6–8 (17–19) июня в сражении на р. Треббия нанесли поражение противнику»; «4(15) авг. в сражении при Нови одержал победу»",
    "certainty": "S"
-  }
+  },
+  "personIds": [
+   "suvorov"
+  ]
  },
  {
   "id": "frame-swiss-1799",
@@ -86,7 +92,10 @@
    "sourceId": "bre-swiss-1799",
    "citationDetail": "«13(24) сент. они овладели перевалом, затем с боем прошли через Чёртов мост»; «войска Суворова (21,5 тыс. чел., в т. ч. 4,5 тыс. австрийцев)»; «рос. армия ушла в Австрию, избежав разгрома»",
    "certainty": "S"
-  }
+  },
+  "personIds": [
+   "suvorov"
+  ]
  },
  {
   "id": "frame-paul-1801",
@@ -208,7 +217,10 @@
    "sourceId": "hr-trafalgar",
    "citationDetail": "у франко-испанского флота «33 линейных корабля»; «Англичане захватили и уничтожили 18 кораблей противника»",
    "certainty": "S"
-  }
+  },
+  "personIds": [
+   "nelson"
+  ]
  },
  {
   "id": "frame-austerlitz-1",
@@ -637,7 +649,8 @@
    "certainty": "S"
   },
   "personIds": [
-   "alexander-i"
+   "alexander-i",
+   "speransky"
   ]
  },
  {
@@ -740,7 +753,9 @@
    "certainty": "S"
   },
   "personIds": [
-   "alexander-i"
+   "alexander-i",
+   "karamzin",
+   "speransky"
   ]
  },
  {
@@ -766,7 +781,8 @@
    "certainty": "S"
   },
   "personIds": [
-   "alexander-i"
+   "alexander-i",
+   "pushkin"
   ]
  },
  {
@@ -816,7 +832,8 @@
    "certainty": "S"
   },
   "personIds": [
-   "alexander-i"
+   "alexander-i",
+   "speransky"
   ]
  },
  {
@@ -945,7 +962,11 @@
    "sourceId": "bre-tauroggen",
    "citationDetail": "«Подписана 18(30) декабря на Пошерунской (Пажерунской) мельнице» генерал-майором И. И. Дибичем и генерал-лейтенантом Йорком; «без санкции прусского короля Фридриха Вильгельма III»",
    "certainty": "S"
-  }
+  },
+  "personIds": [
+   "yorck",
+   "diebitsch"
+  ]
  },
  {
   "id": "frame-campaign-1813-1",
@@ -1050,7 +1071,8 @@
   },
   "personIds": [
    "alexander-i",
-   "napoleon"
+   "napoleon",
+   "moreau"
   ]
  },
  {
@@ -1232,7 +1254,10 @@
    "sourceId": "feb-pushkin-pss-t1-notes",
    "citationDetail": "с. 434: «Стихотворение было прочитано на экзамене 8 января в присутствии многочисленных приглашенных гостей»",
    "certainty": "S"
-  }
+  },
+  "personIds": [
+   "pushkin"
+  ]
  },
  {
   "id": "frame-golfe-juan-1815",

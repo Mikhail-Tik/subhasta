@@ -507,7 +507,7 @@ export class Room {
   private pagePerson(id: string): void {
     const p = this.ix.people.get(id);
     if (!p) return this.missing();
-    this.head(this.side(p.side), p.name, [p.nameOriginal, p.rank].filter(Boolean).join(' · ') || undefined);
+    this.head(p.side === 'civil' ? 'Современники эпохи' : this.side(p.side), p.name, [p.nameOriginal, p.rank].filter(Boolean).join(' · ') || undefined);
     const life = [p.born && `род. ${lifeText(p.born)}`, p.died && `ум. ${lifeText(p.died)}`].filter(Boolean).join(' — ');
     if (life) {
       const row = el('p', 'cg-r-life', life);

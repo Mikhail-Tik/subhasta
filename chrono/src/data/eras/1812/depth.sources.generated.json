@@ -45,6 +45,15 @@
   "host": "facsimile"
  },
  {
+  "id": "a-s-pushkin-russkaya-virtual-79ecd7",
+  "sourceType": "memoir",
+  "authorOrInstitution": "А. С. Пушкин; Русская виртуальная библиотека",
+  "title": "Державин (автобиографическая заметка). Собрание сочинений в 10 т. Т. 7. М.: ГИХЛ, 1959–1962",
+  "year": 1962,
+  "url": "https://rvb.ru/pushkin/01text/08history/03memoires/1145.htm",
+  "host": "academic_edition"
+ },
+ {
   "id": "a-v-viskovatov-e1832d",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "А. В. Висковатов",
@@ -52,6 +61,32 @@
   "year": 1900,
   "url": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij12",
   "host": "facsimile"
+ },
+ {
+  "id": "b-v-tomashevskii-primechaniy-34a75f",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "Б. В. Томашевский (примечания); ФЭБ, ИМЛИ РАН",
+  "title": "А. С. Пушкин. Полное собрание сочинений в 10 т. Т. 1. Л.: Наука, 1977. Примечания к «Воспоминаниям в Царском Селе»",
+  "year": 1977,
+  "url": "https://feb-web.ru/feb/pushkin/texts/push10/v01/d01-429.htm?cmd=p",
+  "host": "academic_edition"
+ },
+ {
+  "id": "bolshaya-rossiiskaya-entsikl-12f3ff",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Большая российская энциклопедия",
+  "title": "Жуковский Василий Андреевич",
+  "url": "https://bigenc.ru/c/zhukovskii-vasilii-andreevich-e7a29c",
+  "host": "official_site"
+ },
+ {
+  "id": "bolshaya-rossiiskaya-entsikl-1fc00a",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Большая российская энциклопедия",
+  "title": "Таурогенская конвенция 1812",
+  "year": 1812,
+  "url": "https://bigenc.ru/c/taurogenskaia-konventsiia-1812-9032ba",
+  "host": "official_site"
  },
  {
   "id": "bolshaya-rossiiskaya-entsikl-2fb8d1",
@@ -115,12 +150,30 @@
   "host": "official_site"
  },
  {
+  "id": "bolshaya-rossiiskaya-entsikl-c324e0",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Большая российская энциклопедия",
+  "title": "Корфу штурм 1799",
+  "year": 1799,
+  "url": "https://old.bigenc.ru/military_science/text/2100526",
+  "host": "official_site"
+ },
+ {
   "id": "bolshaya-rossiiskaya-entsikl-d5fd75",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Большая российская энциклопедия",
   "title": "«Отечественная война 1812», электронная версия БРЭ (bigenc.ru); автор и дата на странице не показаны",
   "year": 1812,
   "url": "https://bigenc.ru/c/otechestvennaia-voina-1812-30a318",
+  "host": "official_site"
+ },
+ {
+  "id": "bolshaya-rossiiskaya-entsikl-e0e733",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Большая российская энциклопедия",
+  "title": "Освободительная война 1813",
+  "year": 1813,
+  "url": "https://bigenc.ru/c/osvoboditel-naia-voina-1813-1c2cf1",
   "host": "official_site"
  },
  {
@@ -303,6 +356,76 @@
   "title": "Napoleon's Russian campaign: From the Niemen to Moscow (хроника, napoleon.org, © Fondation Napoléon 2026)",
   "year": 2026,
   "url": "https://www.napoleon.org/en/history-of-the-two-empires/timelines/napoleons-russian-campaign/",
+  "host": "academic_edition"
+ },
+ {
+  "id": "fondation-napol-on-parizh-00cb6f",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "Wellington, Arthur Wellesley, lord (1769–1852), général anglais",
+  "year": 1852,
+  "url": "https://www.napoleon.org/histoire-des-2-empires/biographies/wellington-arthur-wellesley-lord-1769-1852-general-anglais/",
+  "host": "academic_edition"
+ },
+ {
+  "id": "fondation-napol-on-parizh-06e389",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "Yorck von Wartenburg, Johan David Ludwig, comte (1759–1830), général",
+  "year": 1830,
+  "url": "https://www.napoleon.org/histoire-des-2-empires/biographies/yorck-von-wartenburg-johan-david-ludwig-comte-1759-1830-general/",
+  "host": "academic_edition"
+ },
+ {
+  "id": "fondation-napol-on-parizh-2d25ed",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "Metternich-Winneburg, Clément-Wenceslas-Lothaire, prince de (1773–1859), diplomate et homme politique autrichien",
+  "year": 1859,
+  "url": "https://www.napoleon.org/histoire-des-2-empires/biographies/metternich-winneburg-clement-wenceslas-lothaire-prince-de-1773-1859-diplomate-homme-politique-autrichien/",
+  "host": "academic_edition"
+ },
+ {
+  "id": "fondation-napol-on-parizh-2f22b5",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "Talleyrand-Périgord, Charles-Maurice de",
+  "url": "https://www.napoleon.org/en/history-of-the-two-empires/biographies/talleyrand-perigord-charles-maurice-de/",
+  "host": "academic_edition"
+ },
+ {
+  "id": "fondation-napol-on-parizh-7fb618",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "Moreau, Jean-Victor (1763–1813), général",
+  "year": 1813,
+  "url": "https://www.napoleon.org/histoire-des-2-empires/biographies/moreau-jean-victor-1763-1813-general",
+  "host": "academic_edition"
+ },
+ {
+  "id": "fondation-napol-on-parizh-98b9a2",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "Metternich-Winneburg-zu Beilstein, Clemens Wenzel Lothar, Graf von (1773–1859)",
+  "year": 1859,
+  "url": "https://www.napoleon.org/en/history-of-the-two-empires/biographies/metternich-winneburg-zu-beilstein-clemens-wenzel-lothar-graf-von-1773-1859/",
+  "host": "academic_edition"
+ },
+ {
+  "id": "fondation-napol-on-parizh-be471e",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "Talleyrand-Périgord, Charles-Maurice de, prince de Bénévent, homme d’État",
+  "url": "https://www.napoleon.org/histoire-des-2-empires/biographies/talleyrand-perigord-charles-maurice-de-1757-1838-prince-de-benevent-homme-detat/",
+  "host": "academic_edition"
+ },
+ {
+  "id": "fondation-napol-on-parizh-ff1b7f",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "Yorck von Wartenburg, Johann David Ludwig, Count (1759–1830), Prussian general",
+  "year": 1830,
+  "url": "https://www.napoleon.org/en/history-of-the-two-empires/biographies/yorck-von-wartenburg-johann-david-ludwig-count-1759-1830-prussian-general/",
   "host": "academic_edition"
  },
  {
@@ -1034,6 +1157,14 @@
   "host": "museum"
  },
  {
+  "id": "national-army-museum-london-b46f0b",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "National Army Museum (Лондон)",
+  "title": "Wellington: The Iron Duke",
+  "url": "https://www.nam.ac.uk/explore/duke-wellington",
+  "host": "academic_edition"
+ },
+ {
   "id": "national-geospatial-intellig-cd3de5",
   "sourceType": "map_dataset",
   "authorOrInstitution": "National Geospatial-Intelligence Agency (США), GEOnet Names Server (GNS)",
@@ -1060,6 +1191,88 @@
   "host": "academic_edition"
  },
  {
+  "id": "portal-istoriya-rf-4c523b",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Портал «История.РФ»",
+  "title": "Жуковский Василий Андреевич (биография)",
+  "url": "https://history.ru/read/biographies/vasiliy-andreevich-zhukovskiy",
+  "host": "academic_edition"
+ },
+ {
+  "id": "portal-istoriya-rf-647911",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Портал «История.РФ»",
+  "title": "Пушкин Александр Сергеевич (биография)",
+  "url": "https://history.ru/read/biographies/pushkin-alieksandr-sierghieievich",
+  "host": "academic_edition"
+ },
+ {
+  "id": "portal-istoriya-rf-d6cc3a",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Портал «История.РФ»",
+  "title": "Суворов Александр Васильевич (биография)",
+  "url": "https://histrf.ru/lichnosti/biografii/p/suvorov-alieksandr-vasil-ievich",
+  "host": "academic_edition"
+ },
+ {
+  "id": "portal-istoriya-rf-dd9996",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Портал «История.РФ»",
+  "title": "Как генерал Витгенштейн не пустил Наполеона в Санкт-Петербург",
+  "url": "https://history.ru/read/articles/kak-general-vitgenshteyn-ne-pustil-napoleona-v-sankt-peterburg",
+  "host": "academic_edition"
+ },
+ {
+  "id": "prezidentskaya-biblioteka-im-0ed80b",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Президентская библиотека им. Б. Н. Ельцина",
+  "title": "Родился выдающийся флотоводец, адмирал Фёдор Фёдорович Ушаков",
+  "url": "https://www.prlib.ru/history/619054",
+  "host": "facsimile"
+ },
+ {
+  "id": "prezidentskaya-biblioteka-im-18beab",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Президентская библиотека им. Б. Н. Ельцина",
+  "title": "Портрет Якова Петровича Кульнева (1763–1812)",
+  "year": 1812,
+  "url": "https://www.prlib.ru/item/359141",
+  "host": "facsimile"
+ },
+ {
+  "id": "prezidentskaya-biblioteka-im-1f89e4",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Президентская библиотека им. Б. Н. Ельцина",
+  "title": "Родился великий русский поэт и писатель Александр Сергеевич Пушкин",
+  "url": "https://www.prlib.ru/history/619292",
+  "host": "facsimile"
+ },
+ {
+  "id": "prezidentskaya-biblioteka-im-24e025",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Президентская библиотека им. Б. Н. Ельцина",
+  "title": "День рождения великого русского полководца Александра Васильевича Суворова",
+  "url": "https://www.prlib.ru/history/619751",
+  "host": "facsimile"
+ },
+ {
+  "id": "prezidentskaya-biblioteka-im-31c51a",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Президентская библиотека им. Б. Н. Ельцина",
+  "title": "Во время Отечественной войны 1812 г. произошло второе сражение у села Красное",
+  "year": 1812,
+  "url": "https://www.prlib.ru/history/619723",
+  "host": "facsimile"
+ },
+ {
+  "id": "prezidentskaya-biblioteka-im-350b8b",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Президентская библиотека им. Б. Н. Ельцина",
+  "title": "В битве при Рымнике русско-австрийские войска разгромили турецкую армию",
+  "url": "https://www.prlib.ru/history/619561",
+  "host": "facsimile"
+ },
+ {
   "id": "prezidentskaya-biblioteka-im-3d5895",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Президентская библиотека имени Б. Н. Ельцина",
@@ -1077,12 +1290,61 @@
   "host": "facsimile"
  },
  {
+  "id": "prezidentskaya-biblioteka-im-7af016",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Президентская библиотека им. Б. Н. Ельцина",
+  "title": "Родился российский генерал-фельдмаршал Иван Иванович Дибич-Забалканский",
+  "url": "https://www.prlib.ru/history/619238",
+  "host": "facsimile"
+ },
+ {
+  "id": "prezidentskaya-biblioteka-im-7e0d30",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Президентская библиотека им. Б. Н. Ельцина",
+  "title": "Родился русский писатель и историк Николай Михайлович Карамзин",
+  "url": "https://www.prlib.ru/history/2106488",
+  "host": "facsimile"
+ },
+ {
+  "id": "prezidentskaya-biblioteka-im-8733de",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Президентская библиотека им. Б. Н. Ельцина",
+  "title": "Русскими войсками взята турецкая крепость Измаил",
+  "url": "https://www.prlib.ru/history/619832",
+  "host": "facsimile"
+ },
+ {
+  "id": "prezidentskaya-biblioteka-im-a12a3b",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Президентская библиотека им. Б. Н. Ельцина",
+  "title": "Начался знаменитый переход русской армии под командованием А. В. Суворова через Альпы",
+  "url": "https://www.prlib.ru/history/619557",
+  "host": "facsimile"
+ },
+ {
+  "id": "prezidentskaya-biblioteka-im-b3464e",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Президентская библиотека им. Б. Н. Ельцина",
+  "title": "Портрет Дмитрия Петровича Неверовского (1771–1813)",
+  "year": 1813,
+  "url": "https://www.prlib.ru/item/358907",
+  "host": "facsimile"
+ },
+ {
   "id": "prezidentskaya-biblioteka-im-c43327",
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Президентская библиотека имени Б. Н. Ельцина",
   "title": "Battle of Maloyaroslavets – one of the major battles of the Patriotic War of 1812 – took place (рубрика «Этот день в истории», англоязычная версия)",
   "year": 1812,
   "url": "https://prlib.ru/en/node/619658",
+  "host": "facsimile"
+ },
+ {
+  "id": "prezidentskaya-biblioteka-im-cb51bd",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Президентская библиотека им. Б. Н. Ельцина",
+  "title": "Родился крупнейший государственный и общественный деятель, реформатор Михаил Михайлович Сперанский",
+  "url": "https://www.prlib.ru/history/618936",
   "host": "facsimile"
  },
  {
@@ -1130,11 +1392,28 @@
   "host": "academic_edition"
  },
  {
+  "id": "rossiiskoe-istoricheskoe-obs-228d99",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Российское историческое общество",
+  "title": "19 октября 1811 года состоялось открытие Императорского Царскосельского лицея",
+  "year": 1811,
+  "url": "https://historyrussia.org/sobytiya/19-oktyabrya-otmechaetsya-den-tsarskoselskogo-litseya.html",
+  "host": "academic_edition"
+ },
+ {
   "id": "rossiiskoe-voenno-istoriches-474b6e",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Российское военно-историческое общество, портал «История.РФ» (histrf.ru)",
   "title": "Битва при Клястицах: как французы свернули с дороги на Санкт-Петербург (статья портала; автор и дата не указаны)",
   "url": "https://histrf.ru/read/articles/bitva-pri-kliastitsakh-kak-frantsuzy-sviernuli-s-doroghi-na-sankt-pietierburgh",
+  "host": "academic_edition"
+ },
+ {
+  "id": "rossiiskoe-voenno-istoriches-95dc18",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Российское военно-историческое общество, портал «История.РФ»",
+  "title": "Сперанский Михаил Михайлович (биография)",
+  "url": "https://histrf.ru/read/biographies/mihail-mihaylovich-speranskiy",
   "host": "academic_edition"
  },
  {
@@ -1151,6 +1430,14 @@
   "authorOrInstitution": "Российское военно-историческое общество, портал «История.РФ» (history.ru)",
   "title": "Тарутинский маневр (статья портала; автор и дата не указаны)",
   "url": "https://history.ru/read/articles/tarutinskii-manievr",
+  "host": "academic_edition"
+ },
+ {
+  "id": "royal-museums-greenwich-nats-b992de",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Royal Museums Greenwich (Национальный морской музей, Лондон)",
+  "title": "Research guide N1: Horatio Nelson",
+  "url": "https://www.rmg.co.uk/collections/research-guides/research-guide-n1-horatio-nelson",
   "host": "academic_edition"
  },
  {

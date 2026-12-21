@@ -94,6 +94,7 @@ export const TRUSTED_HOSTS: readonly string[] = [
   'britishmuseum.org',          // The British Museum (Лондон): страницы собрания и истории музея
   'rmg.co.uk',                  // Royal Museums Greenwich (Национальный морской музей, Лондон): хроники и записи собрания
   'mjp.univ-perp.fr',           // Digithèque MJP (Université de Perpignan, J.-P. Maury): тексты конституций и хартий
+  'nam.ac.uk',                  // National Army Museum (Лондон): биографии и статьи музея
   'spbu.ru',                    // Санкт-Петербургский государственный университет: Музей-архив Д. И. Менделеева
   'doi.org',                    // DOI Foundation: постоянная ссылка на статью рецензируемого журнала у её издателя
   'culture.ru',                 // «Культура.РФ», портал Министерства культуры: музейные предметы

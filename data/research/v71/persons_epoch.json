@@ -1,0 +1,1474 @@
+{
+ "asof": "2026-12-21",
+ "what": "Люди эпохи 1789–1815 вне хроники 1812 года: биографии, даты жизни и дни, когда человек стоял в известном месте. Формат — как v53/persons_figures.json; издания v70 доступны по своим ключам.",
+ "rules": "Каждая роль, дата и остановка опираются на дословную цитату со страницы (выдержки короче 125 знаков — как их вернул инструмент чтения). Даты нового стиля для 1789–1799 — +11 дней, для XIX в. — +12, где источник даёт только старый стиль. Координаты — приближённые.",
+ "editions": {
+  "prlib-suvorov-born": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Президентская библиотека им. Б. Н. Ельцина",
+   "title": "День рождения великого русского полководца Александра Васильевича Суворова",
+   "read_url": "https://www.prlib.ru/history/619751"
+  },
+  "prlib-alps-1799": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Президентская библиотека им. Б. Н. Ельцина",
+   "title": "Начался знаменитый переход русской армии под командованием А. В. Суворова через Альпы",
+   "read_url": "https://www.prlib.ru/history/619557"
+  },
+  "prlib-rymnik-1789": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Президентская библиотека им. Б. Н. Ельцина",
+   "title": "В битве при Рымнике русско-австрийские войска разгромили турецкую армию",
+   "read_url": "https://www.prlib.ru/history/619561"
+  },
+  "prlib-izmail-1790": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Президентская библиотека им. Б. Н. Ельцина",
+   "title": "Русскими войсками взята турецкая крепость Измаил",
+   "read_url": "https://www.prlib.ru/history/619832"
+  },
+  "hr-suvorov": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Портал «История.РФ»",
+   "title": "Суворов Александр Васильевич (биография)",
+   "read_url": "https://histrf.ru/lichnosti/biografii/p/suvorov-alieksandr-vasil-ievich"
+  },
+  "prlib-ushakov": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Президентская библиотека им. Б. Н. Ельцина",
+   "title": "Родился выдающийся флотоводец, адмирал Фёдор Фёдорович Ушаков",
+   "read_url": "https://www.prlib.ru/history/619054"
+  },
+  "prlib-speransky": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Президентская библиотека им. Б. Н. Ельцина",
+   "title": "Родился крупнейший государственный и общественный деятель, реформатор Михаил Михайлович Сперанский",
+   "read_url": "https://www.prlib.ru/history/618936"
+  },
+  "prlib-karamzin": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Президентская библиотека им. Б. Н. Ельцина",
+   "title": "Родился русский писатель и историк Николай Михайлович Карамзин",
+   "read_url": "https://www.prlib.ru/history/2106488"
+  },
+  "prlib-pushkin": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Президентская библиотека им. Б. Н. Ельцина",
+   "title": "Родился великий русский поэт и писатель Александр Сергеевич Пушкин",
+   "read_url": "https://www.prlib.ru/history/619292"
+  },
+  "hr-pushkin": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Портал «История.РФ»",
+   "title": "Пушкин Александр Сергеевич (биография)",
+   "read_url": "https://history.ru/read/biographies/pushkin-alieksandr-sierghieievich"
+  },
+  "bre-zhukovsky": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Большая российская энциклопедия",
+   "title": "Жуковский Василий Андреевич",
+   "read_url": "https://bigenc.ru/c/zhukovskii-vasilii-andreevich-e7a29c"
+  },
+  "hr-zhukovsky": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Портал «История.РФ»",
+   "title": "Жуковский Василий Андреевич (биография)",
+   "read_url": "https://history.ru/read/biographies/vasiliy-andreevich-zhukovskiy"
+  },
+  "prlib-borodino-date": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Президентская библиотека им. Б. Н. Ельцина",
+   "title": "Бородинское сражение (календарь «Этот день в истории»)",
+   "read_url": "https://www.prlib.ru/history/619518"
+  },
+  "prlib-neverovsky-portrait": {
+   "source_type": "museum_catalog",
+   "author_or_institution": "Президентская библиотека им. Б. Н. Ельцина",
+   "title": "Портрет Дмитрия Петровича Неверовского (1771–1813)",
+   "read_url": "https://www.prlib.ru/item/358907"
+  },
+  "prlib-krasnoe-1812": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Президентская библиотека им. Б. Н. Ельцина",
+   "title": "Во время Отечественной войны 1812 г. произошло второе сражение у села Красное",
+   "read_url": "https://www.prlib.ru/history/619723"
+  },
+  "prlib-kulnev-portrait": {
+   "source_type": "museum_catalog",
+   "author_or_institution": "Президентская библиотека им. Б. Н. Ельцина",
+   "title": "Портрет Якова Петровича Кульнева (1763–1812)",
+   "read_url": "https://www.prlib.ru/item/359141"
+  },
+  "hr-wittgenstein-1812": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Портал «История.РФ»",
+   "title": "Как генерал Витгенштейн не пустил Наполеона в Санкт-Петербург",
+   "read_url": "https://history.ru/read/articles/kak-general-vitgenshteyn-ne-pustil-napoleona-v-sankt-peterburg"
+  },
+  "rmg-nelson": {
+   "source_type": "museum_catalog",
+   "author_or_institution": "Royal Museums Greenwich (Национальный морской музей, Лондон)",
+   "title": "Research guide N1: Horatio Nelson",
+   "read_url": "https://www.rmg.co.uk/collections/research-guides/research-guide-n1-horatio-nelson"
+  },
+  "nam-wellington": {
+   "source_type": "museum_catalog",
+   "author_or_institution": "National Army Museum (Лондон)",
+   "title": "Wellington: The Iron Duke",
+   "read_url": "https://www.nam.ac.uk/explore/duke-wellington"
+  },
+  "fn-wellington": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "Wellington, Arthur Wellesley, lord (1769–1852), général anglais",
+   "read_url": "https://www.napoleon.org/histoire-des-2-empires/biographies/wellington-arthur-wellesley-lord-1769-1852-general-anglais/"
+  },
+  "fn-yorck-en": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "Yorck von Wartenburg, Johann David Ludwig, Count (1759–1830), Prussian general",
+   "read_url": "https://www.napoleon.org/en/history-of-the-two-empires/biographies/yorck-von-wartenburg-johann-david-ludwig-count-1759-1830-prussian-general/"
+  },
+  "fn-yorck-fr": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "Yorck von Wartenburg, Johan David Ludwig, comte (1759–1830), général",
+   "read_url": "https://www.napoleon.org/histoire-des-2-empires/biographies/yorck-von-wartenburg-johan-david-ludwig-comte-1759-1830-general/"
+  },
+  "bre-liberation-1813": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Большая российская энциклопедия",
+   "title": "Освободительная война 1813",
+   "read_url": "https://bigenc.ru/c/osvoboditel-naia-voina-1813-1c2cf1"
+  },
+  "prlib-diebitsch": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Президентская библиотека им. Б. Н. Ельцина",
+   "title": "Родился российский генерал-фельдмаршал Иван Иванович Дибич-Забалканский",
+   "read_url": "https://www.prlib.ru/history/619238"
+  },
+  "fn-talleyrand-en": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "Talleyrand-Périgord, Charles-Maurice de",
+   "read_url": "https://www.napoleon.org/en/history-of-the-two-empires/biographies/talleyrand-perigord-charles-maurice-de/"
+  },
+  "fn-talleyrand-fr": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "Talleyrand-Périgord, Charles-Maurice de, prince de Bénévent, homme d’État",
+   "read_url": "https://www.napoleon.org/histoire-des-2-empires/biographies/talleyrand-perigord-charles-maurice-de-1757-1838-prince-de-benevent-homme-detat/"
+  },
+  "fn-metternich-en": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "Metternich-Winneburg-zu Beilstein, Clemens Wenzel Lothar, Graf von (1773–1859)",
+   "read_url": "https://www.napoleon.org/en/history-of-the-two-empires/biographies/metternich-winneburg-zu-beilstein-clemens-wenzel-lothar-graf-von-1773-1859/"
+  },
+  "fn-metternich-fr": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "Metternich-Winneburg, Clément-Wenceslas-Lothaire, prince de (1773–1859), diplomate et homme politique autrichien",
+   "read_url": "https://www.napoleon.org/histoire-des-2-empires/biographies/metternich-winneburg-clement-wenceslas-lothaire-prince-de-1773-1859-diplomate-homme-politique-autrichien/"
+  }
+ },
+ "persons": [
+  {
+   "id": "suvorov",
+   "name_ru": "Александр Васильевич Суворов",
+   "short_ru": "А. В. Суворов",
+   "name_orig": null,
+   "side": "ru",
+   "rank_ru": "граф Рымникский (1789), генерал-фельдмаршал; генералиссимус (1799)",
+   "born": "13 (24) ноября 1729 (по другим сведениям — 1730)",
+   "died": "6 (18) мая 1800, Санкт-Петербург",
+   "role_ru": "Победил турок при Фокшанах и Рымнике (1789) и получил титул графа Рымникского; 11 (22) декабря 1790 г. его войска взяли Измаил. За подавление польского восстания 1794–1795 гг. стал фельдмаршалом, при Павле I был отставлен и сослан в Кончанское. В 1799 г. провёл Итальянский и Швейцарский походы и за переход через Альпы возведён в генералиссимусы.",
+   "role_sources": [
+    {
+     "edition": "hr-suvorov",
+     "page": "",
+     "flag": "S",
+     "quote": "За победу при Фокшанах и Рымнике (1789) Суворов был пожалован бриллиантовыми знаками ордена Святого Андрея Первозванного"
+    },
+    {
+     "edition": "hr-suvorov",
+     "page": "",
+     "flag": "S",
+     "quote": "графским титулом с наименованием Рымникского и орденом Святого Георгия 1-й степени."
+    },
+    {
+     "edition": "prlib-izmail-1790",
+     "page": "",
+     "flag": "S",
+     "quote": "войсками А. В. Суворова была взята неприступная крепость Измаил."
+    },
+    {
+     "edition": "hr-suvorov",
+     "page": "",
+     "flag": "S",
+     "quote": "За подавление польского восстания 1794-1795 гг. получил звание фельдмаршала."
+    },
+    {
+     "edition": "hr-suvorov",
+     "page": "",
+     "flag": "S",
+     "quote": "был отставлен от службы императором Павлом I и сослан в глухое имение Кончанское"
+    },
+    {
+     "edition": "prlib-alps-1799",
+     "page": "",
+     "flag": "S",
+     "quote": "За Швейцарский поход Александр Васильевич Суворов 28 октября (8 ноября) 1799 года был возведён в звание генералиссимуса."
+    }
+   ],
+   "life_sources": [
+    {
+     "edition": "prlib-suvorov-born",
+     "page": "",
+     "flag": "S",
+     "quote": "13 (24) ноября 1729 года (по другим сведения в 1730 году) родился выдающийся русский полководец"
+    },
+    {
+     "edition": "hr-suvorov",
+     "page": "",
+     "flag": "S",
+     "quote": "Умер А.В. Суворов в Санкт-Петербурге 6 мая 1800 г."
+    }
+   ],
+   "stops": [
+    {
+     "from_ns": "1789-09-22",
+     "place_ru": "Рымник (Валахия)",
+     "lat": 45.43,
+     "lng": 27.17,
+     "what_ru": "русско-австрийские войска разбивают турецкую армию при Рымнике",
+     "sources": [
+      {
+       "edition": "prlib-rymnik-1789",
+       "page": "",
+       "flag": "S",
+       "quote": "11 (22) сентября 1789 года состоялось сражение при Рымнике"
+      }
+     ]
+    },
+    {
+     "from_ns": "1790-12-22",
+     "place_ru": "Измаил",
+     "lat": 45.35,
+     "lng": 28.84,
+     "what_ru": "штурм и взятие турецкой крепости Измаил",
+     "sources": [
+      {
+       "edition": "prlib-izmail-1790",
+       "page": "",
+       "flag": "S",
+       "quote": "войсками А. В. Суворова была взята неприступная крепость Измаил.",
+       "note": "дата на странице события: 11 (22) декабря 1790 г."
+      }
+     ]
+    },
+    {
+     "from_ns": "1799-09-21",
+     "place_ru": "перевал Сен-Готард",
+     "lat": 46.56,
+     "lng": 8.57,
+     "what_ru": "начинает бой за Сен-Готард — переход через Альпы",
+     "sources": [
+      {
+       "edition": "prlib-alps-1799",
+       "page": "",
+       "flag": "S",
+       "quote": "10 (21) сентября 1799 года русские войска под командованием А. В. Суворова начали операцию по захвату перевала Сен-Готард"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ushakov",
+   "name_ru": "Фёдор Фёдорович Ушаков",
+   "short_ru": "Ф. Ф. Ушаков",
+   "name_orig": null,
+   "side": "ru",
+   "rank_ru": "контр-адмирал (1789), вице-адмирал (1793), адмирал (1799)",
+   "born": "13 (24) февраля 1745, село Бурнаково Романовского уезда Ярославской губернии",
+   "died": "2 (14) октября 1817, в своём имении; похоронен в Синаксарском монастыре близ Темникова",
+   "role_ru": "С 1790 г. руководил Черноморским флотом: разбил турецкую эскадру в Керченском проливе (1790) и у мыса Калиакрия (1791). В Средиземноморском походе взял считавшуюся неприступной крепость Корфу (1799); на Ионических островах было создано Свободное государство семи островов. В январе 1807 г. подал в отставку.",
+   "role_sources": [
+    {
+     "edition": "prlib-ushakov",
+     "page": "",
+     "flag": "S",
+     "quote": "а в марте 1790 г. принял на себя руководство Черноморским флотом."
+    },
+    {
+     "edition": "prlib-ushakov",
+     "page": "",
+     "flag": "S",
+     "quote": "8 (19) июля 1790 г. Фёдор Фёдорович нанёс поражение турецкой эскадре в Керченском проливе"
+    },
+    {
+     "edition": "prlib-ushakov",
+     "page": "",
+     "flag": "S",
+     "quote": "взяла считавшуюся непреступной остров-крепость Корфу (1799)."
+    },
+    {
+     "edition": "prlib-ushakov",
+     "page": "",
+     "flag": "S",
+     "quote": "На Ионических островах было создано Свободное государство семи островов"
+    },
+    {
+     "edition": "prlib-ushakov",
+     "page": "",
+     "flag": "S",
+     "quote": "Спустя пять лет, в январе 1807 г., Фёдор Фёдорович подал в отставку"
+    }
+   ],
+   "life_sources": [
+    {
+     "edition": "prlib-ushakov",
+     "page": "",
+     "flag": "S",
+     "quote": "13 (24) февраля 1745 г. в селе Бурнаково Романовского уезда Ярославской губернии"
+    },
+    {
+     "edition": "prlib-ushakov",
+     "page": "",
+     "flag": "S",
+     "quote": "скончался в своём имении и был похоронен в основанном его дедом Синаксарском монастыре близ города Темников."
+    }
+   ],
+   "stops": [
+    {
+     "from_ns": "1790-07-19",
+     "place_ru": "Керченский пролив",
+     "lat": 45.2,
+     "lng": 36.55,
+     "what_ru": "бой с турецкой эскадрой в Керченском проливе",
+     "sources": [
+      {
+       "edition": "prlib-ushakov",
+       "page": "",
+       "flag": "S",
+       "quote": "8 (19) июля 1790 г. Фёдор Фёдорович нанёс поражение турецкой эскадре в Керченском проливе"
+      }
+     ]
+    },
+    {
+     "from_ns": "1791-08-11",
+     "place_ru": "мыс Калиакрия",
+     "lat": 43.36,
+     "lng": 28.47,
+     "what_ru": "сражение у мыса Калиакрия",
+     "sources": [
+      {
+       "edition": "prlib-ushakov",
+       "page": "",
+       "flag": "S",
+       "quote": "31 июля (11 августа) 1791 г. у мыса Калиакрия (Северная Болгария) состоялось легендарное сражение"
+      }
+     ]
+    },
+    {
+     "from_ns": "1799-03-01",
+     "place_ru": "остров Видо у Корфу",
+     "lat": 39.64,
+     "lng": 19.92,
+     "what_ru": "эскадра открывает огонь по укреплениям Видо — начало штурма Корфу",
+     "sources": [
+      {
+       "edition": "bre-corfu-1799",
+       "page": "",
+       "flag": "S",
+       "quote": "«18 февр. (1 марта) в 7 ч союзники открыли арт. огонь по укреплениям о. Видо»"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "speransky",
+   "name_ru": "Михаил Михайлович Сперанский",
+   "short_ru": "М. М. Сперанский",
+   "name_orig": null,
+   "side": "civil",
+   "rank_ru": "статс-секретарь императора (с 1807)",
+   "born": "1 (12) января 1772, село Черкутино Владимирской губернии",
+   "died": "11 (23) февраля 1839",
+   "role_ru": "Статс-секретарь Александра I; в 1808 г. сопровождал его в Эрфурт на встречу с Наполеоном. В 1809 г. составил план государственных преобразований на принципе разделения властей; 1 (13) января 1810 г. учреждён Государственный совет. В 1812 г. сослан в Нижний Новгород под надзор полиции, затем в Пермь.",
+   "role_sources": [
+    {
+     "edition": "prlib-speransky",
+     "page": "",
+     "flag": "S",
+     "quote": "в 1808 г. сопровождал Александра I в Эрфурт для встречи с Наполеоном Бонапартом"
+    },
+    {
+     "edition": "prlib-speransky",
+     "page": "",
+     "flag": "S",
+     "quote": "В 1809 г. по поручению Александра I Сперанский составил план государственных преобразований"
+    },
+    {
+     "edition": "prlib-speransky",
+     "page": "",
+     "flag": "S",
+     "quote": "основанная на принципе разделения властей — законодательной, исполнительной и судебной."
+    },
+    {
+     "edition": "prlib-speransky",
+     "page": "",
+     "flag": "S",
+     "quote": "1 (13) января 1810 г. был учреждён Государственный совет,"
+    },
+    {
+     "edition": "prlib-speransky",
+     "page": "",
+     "flag": "S",
+     "quote": "сослан в Нижний Новгород под строгий надзор полиции, а затем переведён в Пермь."
+    }
+   ],
+   "life_sources": [
+    {
+     "edition": "prlib-speransky",
+     "page": "",
+     "flag": "S",
+     "quote": "1 (12) января 1772 г."
+    },
+    {
+     "edition": "prlib-speransky",
+     "page": "",
+     "flag": "S",
+     "quote": "спустя всего 41 день, 11 (23) февраля, граф-реформатор скончался от простуды"
+    }
+   ],
+   "stops": [
+    {
+     "from_ns": "1812-03-29",
+     "place_ru": "Санкт-Петербург",
+     "lat": 59.94,
+     "lng": 30.31,
+     "what_ru": "после беседы с Александром I получает отставку и едет в ссылку",
+     "sources": [
+      {
+       "edition": "hr-speransky-bio",
+       "page": "",
+       "flag": "S",
+       "quote": "«17 марта 1812 года после двухчасовой личной беседы Александр I объявил Сперанскому об отставке»"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "karamzin",
+   "name_ru": "Николай Михайлович Карамзин",
+   "short_ru": "Н. М. Карамзин",
+   "name_orig": null,
+   "side": "civil",
+   "rank_ru": "историограф (с 1803)",
+   "born": "1 (12) декабря 1766, родовое село около Симбирска (по другой версии — в Оренбургской губернии)",
+   "died": "22 мая (3 июня) 1826, Таврический дворец, Санкт-Петербург",
+   "role_ru": "В 1789–1790 гг. путешествовал по Европе, затем выпустил «Письма русского путешественника» и повесть «Бедная Лиза» (1792). В 1803 г. указом Александра I назначен историографом «для сочинения полной Истории Отечества». В 1811 г. подал императору записку «О древней и новой России» — голос консервативных кругов против реформ.",
+   "role_sources": [
+    {
+     "edition": "prlib-karamzin",
+     "page": "",
+     "flag": "S",
+     "quote": "С целью окончательно порвать с ним в 1789–1790-х годах он совершил путешествие по Европе."
+    },
+    {
+     "edition": "prlib-karamzin",
+     "page": "",
+     "flag": "S",
+     "quote": "Вслед за «Письмами» в 1792 году на страницах «Московского журнала» Н. М. Карамзин опубликовал повесть «Бедная Лиза»"
+    },
+    {
+     "edition": "prlib-karamzin",
+     "page": "",
+     "flag": "S",
+     "quote": "именным императорским указом Александра I Н. М. Карамзину было присвоено звание историографа «для сочинения полной Истории Отечества»."
+    },
+    {
+     "edition": "prlib-karamzin",
+     "page": "",
+     "flag": "S",
+     "quote": "Эту же идею Н. М. Карамзин изложил в записке «О древней и новой России», поданной в 1811 году Александру I от лица консервативных слоёв общества"
+    }
+   ],
+   "life_sources": [
+    {
+     "edition": "prlib-karamzin",
+     "page": "",
+     "flag": "S",
+     "quote": "1 (12) декабря 1766 года в родовом селе около Симбирска (по другой версии – в Оренбургской губернии) родился Николай Михайлович Карамзин"
+    },
+    {
+     "edition": "prlib-karamzin",
+     "page": "",
+     "flag": "S",
+     "quote": "Скончался 22 мая (3 июня) 1826 года в Таврическом дворце в Санкт-Петербурге."
+    }
+   ],
+   "stops": []
+  },
+  {
+   "id": "pushkin",
+   "name_ru": "Александр Сергеевич Пушкин",
+   "short_ru": "А. С. Пушкин",
+   "name_orig": null,
+   "side": "civil",
+   "rank_ru": "воспитанник Царскосельского лицея (1811–1817)",
+   "born": "26 мая (6 июня) 1799, Москва, Немецкая слобода",
+   "died": "29 января (10 февраля) 1837, Санкт-Петербург",
+   "role_ru": "В 1811 г. двенадцатилетним поступил в только что открытый Царскосельский лицей. В 1814 г. «Вестник Европы» напечатал его первое стихотворение «К другу стихотворцу». 8 (20) января 1815 г. на лицейском экзамене прочёл «Воспоминания в Царском Селе» перед Г. Р. Державиным; в том же году «Российский музеум» опубликовал 18 его стихотворений.",
+   "role_sources": [
+    {
+     "edition": "hr-pushkin",
+     "page": "",
+     "flag": "S",
+     "quote": "В 1811 году после создания Царскосельского лицея 12-летний Пушкин оказывается включенным в список его воспитанников."
+    },
+    {
+     "edition": "prlib-pushkin",
+     "page": "",
+     "flag": "S",
+     "quote": "Уже в 1814 г. в московском журнале «Вестник Европы» было опубликовано первое стихотворение Пушкина «К другу стихотворцу»,"
+    },
+    {
+     "edition": "feb-pushkin-pss-t1-notes",
+     "page": "434",
+     "flag": "V",
+     "quote": "Стихотворение было прочитано на экзамене 8 января"
+    },
+    {
+     "edition": "prlib-pushkin",
+     "page": "",
+     "flag": "S",
+     "quote": "а в 1815 г. журнал «Российский Музеум» опубликовал в общей сложности 18 стихотворений юного поэта."
+    }
+   ],
+   "life_sources": [
+    {
+     "edition": "prlib-pushkin",
+     "page": "",
+     "flag": "S",
+     "quote": "26 мая (6 июня) 1799 г. в Москве, в Немецкой слободе родился великий русский поэт"
+    },
+    {
+     "edition": "prlib-pushkin",
+     "page": "",
+     "flag": "S",
+     "quote": "29 января (10 февраля) 1837 г. скончался."
+    }
+   ],
+   "stops": [
+    {
+     "from_ns": "1811-10-31",
+     "place_ru": "Царскосельский лицей",
+     "lat": 59.718,
+     "lng": 30.396,
+     "what_ru": "открытие Лицея: Пушкин — в первом наборе",
+     "sources": [
+      {
+       "edition": "rio-lyceum",
+       "page": "",
+       "flag": "S",
+       "quote": "«19 (31 по новому стилю) октября 1811 года состоялось торжественное открытие Императорского Царскосельского лицея»"
+      }
+     ]
+    },
+    {
+     "from_ns": "1815-01-20",
+     "place_ru": "Царскосельский лицей",
+     "lat": 59.718,
+     "lng": 30.396,
+     "what_ru": "читает на экзамене «Воспоминания в Царском Селе» перед Державиным",
+     "sources": [
+      {
+       "edition": "rvb-pushkin-derzhavin",
+       "page": "",
+       "flag": "V",
+       "quote": "«Я прочел мои «Воспоминания в Царском Селе», стоя в двух шагах от Державина»"
+      },
+      {
+       "edition": "feb-pushkin-pss-t1-notes",
+       "page": "434",
+       "flag": "V",
+       "quote": "Стихотворение было прочитано на экзамене 8 января"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zhukovsky",
+   "name_ru": "Василий Андреевич Жуковский",
+   "short_ru": "В. А. Жуковский",
+   "name_orig": null,
+   "side": "ru",
+   "rank_ru": "поэт; доброволец Московского ополчения (1812)",
+   "born": "29 января (9 февраля) 1783, село Мишенское Белёвского уезда Тульской губернии",
+   "died": "12 (24) апреля 1852, Баден (ныне Баден-Баден); похоронен в Санкт-Петербурге",
+   "role_ru": "Поэт, создатель русской психологической лирики. В 1812 г. добровольно вступил в Московское ополчение и написал гимн «Певец во стане русских воинов», где поимённо прославлены участники войны. В 1815 г. вокруг него сплотились литераторы-карамзинисты общества «Арзамас».",
+   "role_sources": [
+    {
+     "edition": "bre-zhukovsky",
+     "page": "",
+     "flag": "S",
+     "quote": "Во время Отечественной войны 1812 г. добровольно вступил в Московское ополчение,"
+    },
+    {
+     "edition": "bre-zhukovsky",
+     "page": "",
+     "flag": "S",
+     "quote": "написал гимн «Певец во стане русских воинов», пользовавшийся популярностью"
+    },
+    {
+     "edition": "bre-zhukovsky",
+     "page": "",
+     "flag": "S",
+     "quote": "благодаря множеству поимённо прославленных в нём участников войны."
+    },
+    {
+     "edition": "bre-zhukovsky",
+     "page": "",
+     "flag": "S",
+     "quote": "В 1815 г. вокруг Жуковского сплотились литераторы-карамзинисты, составившие общество «Арзамас»."
+    }
+   ],
+   "life_sources": [
+    {
+     "edition": "bre-zhukovsky",
+     "page": "",
+     "flag": "S",
+     "quote": "29.1(9.2).1783, село Мишенское Белёвского уезда Тульской губернии"
+    },
+    {
+     "edition": "bre-zhukovsky",
+     "page": "",
+     "flag": "S",
+     "quote": "12(24).4.1852, Баден, ныне Баден-Баден, Германия; похоронен в Санкт-Петербурге"
+    }
+   ],
+   "stops": [
+    {
+     "from_ns": "1812-09-07",
+     "place_ru": "Бородино",
+     "lat": 55.52,
+     "lng": 35.82,
+     "what_ru": "в рядах ополчения на Бородинском поле",
+     "sources": [
+      {
+       "edition": "hr-zhukovsky",
+       "page": "",
+       "flag": "S",
+       "quote": "В 1812 году поэт вступил в ополчение, принял участие в Бородинском сражении."
+      },
+      {
+       "edition": "prlib-borodino-date",
+       "page": "",
+       "flag": "S",
+       "quote": "26 августа (7 сентября) 1812 года"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "neverovsky",
+   "name_ru": "Дмитрий Петрович Неверовский",
+   "short_ru": "Д. П. Неверовский",
+   "name_orig": null,
+   "side": "ru",
+   "rank_ru": "генерал-майор, командир 27-й пехотной дивизии 2-й Западной армии (1812)",
+   "born": "1771",
+   "died": "1813",
+   "role_ru": "Генерал-майор, шеф Павловского гренадерского полка, в 1812 г. командир 27-й пехотной дивизии 2-й Западной армии. 2 (14) августа под Красным его дивизия отразила за день 45 атак и задержала французов, дав стянуть силы к Смоленску. Отличился при Смоленске, в Шевардинском бою, при Бородине и Малоярославце.",
+   "role_sources": [
+    {
+     "edition": "prlib-krasnoe-1812",
+     "page": "",
+     "flag": "S",
+     "quote": "Здесь путь французам преграждала 27-я пехотная дивизия под командованием генерала Д. П. Неверовского."
+    },
+    {
+     "edition": "prlib-krasnoe-1812",
+     "page": "",
+     "flag": "S",
+     "quote": "Отразив за день 45 атак, дивизия остановила продвижение неприятельских войск, что дало возможность русскому командованию стянуть силы к Смоленску и прикрыть дорогу на Москву."
+    },
+    {
+     "edition": "prlib-neverovsky-portrait",
+     "page": "",
+     "flag": "S",
+     "quote": "В 1812 г. генерал-майор, шеф Павловского гренадерского полка, командир 27-й пехотной дивизии 2-й Западной армии."
+    },
+    {
+     "edition": "prlib-neverovsky-portrait",
+     "page": "",
+     "flag": "S",
+     "quote": "Отличился в бою под Красным, в сражении при Смоленске, Шевардинском бою, при Бородине и Малоярославце."
+    }
+   ],
+   "life_sources": [
+    {
+     "edition": "prlib-neverovsky-portrait",
+     "page": "",
+     "flag": "S",
+     "quote": "Портрет Дмитрия Петровича Неверовского (1771-1813)"
+    }
+   ],
+   "stops": [
+    {
+     "from_ns": "1812-08-14",
+     "place_ru": "Красный (Смоленская губерния)",
+     "lat": 54.56,
+     "lng": 31.43,
+     "what_ru": "дивизия отражает 45 атак и задерживает наступление на Смоленск",
+     "sources": [
+      {
+       "edition": "prlib-krasnoe-1812",
+       "page": "",
+       "flag": "S",
+       "quote": "Первое из них произошло 2 (14) августа, накануне Смоленского сражения, когда Наполеон наступал на Смоленск по старой дороге."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kulnev",
+   "name_ru": "Яков Петрович Кульнев",
+   "short_ru": "Я. П. Кульнев",
+   "name_orig": null,
+   "side": "ru",
+   "rank_ru": "генерал-майор, шеф Гродненского гусарского полка (1812)",
+   "born": "1763",
+   "died": "20 июля (1 августа) 1812, при переправе через реку Дриссу",
+   "role_ru": "Генерал-майор, шеф Гродненского гусарского полка в 1-м корпусе П. Х. Витгенштейна, прикрывавшем дорогу на Петербург. Его гусары первыми ударили по французам перед боем у Клястиц. Утром 20 июля при переправе через Дриссу ядром ему оторвало ноги: он стал первым русским генералом, убитым в войне 1812 года.",
+   "role_sources": [
+    {
+     "edition": "prlib-kulnev-portrait",
+     "page": "",
+     "flag": "S",
+     "quote": "Генерал-майор, в 1812 году назначен шефом Гродненского гусарского полка в составе 1-го корпуса"
+    },
+    {
+     "edition": "hr-wittgenstein-1812",
+     "page": "",
+     "flag": "S",
+     "quote": "Как и полмесяца назад, первый удар нанесли гусары генерал-майора Якова Кульнева, которые 16 (28 по н. ст.) июля"
+    },
+    {
+     "edition": "hr-wittgenstein-1812",
+     "page": "",
+     "flag": "S",
+     "quote": "Ядром Якову Кульневу оторвало ноги выше колена."
+    },
+    {
+     "edition": "hr-wittgenstein-1812",
+     "page": "",
+     "flag": "S",
+     "quote": "Во время него и погиб генерал-майор Яков Кульнев, став первым русским генералом, убитым в Отечественной войне 1812 года."
+    }
+   ],
+   "life_sources": [
+    {
+     "edition": "prlib-kulnev-portrait",
+     "page": "",
+     "flag": "S",
+     "quote": "Генерал-майор, в 1812 году назначен шефом Гродненского гусарского полка в составе 1-го корпуса"
+    }
+   ],
+   "stops": [
+    {
+     "from_ns": "1812-07-28",
+     "place_ru": "у Клястиц (Витебская губерния)",
+     "lat": 55.87,
+     "lng": 28.6,
+     "what_ru": "гусары Кульнева первыми атакуют корпус Удино",
+     "sources": [
+      {
+       "edition": "hr-wittgenstein-1812",
+       "page": "",
+       "flag": "S",
+       "quote": "Как и полмесяца назад, первый удар нанесли гусары генерал-майора Якова Кульнева, которые 16 (28 по н. ст.) июля"
+      }
+     ]
+    },
+    {
+     "from_ns": "1812-08-01",
+     "place_ru": "переправа через Дриссу",
+     "lat": 55.95,
+     "lng": 28.45,
+     "what_ru": "попадает в засаду на переправе и гибнет от ядра",
+     "sources": [
+      {
+       "edition": "hr-wittgenstein-1812",
+       "page": "",
+       "flag": "S",
+       "quote": "Утром 20 июля его соединение попало в засаду во время переправы через реку Дрисса",
+       "note": "дата по старому стилю; по новому — 1 августа"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nelson",
+   "name_ru": "Горацио Нельсон",
+   "short_ru": "Г. Нельсон",
+   "name_orig": "Horatio Nelson, 1st Viscount Nelson",
+   "side": "civil",
+   "rank_ru": "британский вице-адмирал (1801), виконт",
+   "born": "29 сентября 1758, Бёрнем-Торп (Норфолк, Англия)",
+   "died": "21 октября 1805, на борту «Виктори» в Трафальгарском сражении",
+   "role_ru": "Британский флотоводец. В 1797 г. отличился при мысе Сан-Висенти и потерял правую руку при атаке на Тенерифе. 1 августа 1798 г. разгромил французский флот в Абукирском заливе, 2 апреля 1801 г. — датский при Копенгагене. Погиб от пули снайпера в Трафальгарском сражении 21 октября 1805 г.",
+   "role_sources": [
+    {
+     "edition": "rmg-nelson",
+     "page": "",
+     "flag": "S",
+     "quote": "14 February 1797: Battle of Cape St Vincent – captures the San Jose and San Nicholas."
+    },
+    {
+     "edition": "rmg-nelson",
+     "page": "",
+     "flag": "S",
+     "quote": "Loses right arm above the elbow."
+    },
+    {
+     "edition": "rmg-nelson",
+     "page": "",
+     "flag": "S",
+     "quote": "1 August 1798: Battle of Aboukir Bay (also known as Battle of the Nile)."
+    },
+    {
+     "edition": "rmg-nelson",
+     "page": "",
+     "flag": "S",
+     "quote": "2 April 1801: Battle of Copenhagen."
+    },
+    {
+     "edition": "rmg-nelson",
+     "page": "",
+     "flag": "S",
+     "quote": "13.35: Shot by a sniper from Redoubtable's mizzen top."
+    }
+   ],
+   "life_sources": [
+    {
+     "edition": "rmg-nelson",
+     "page": "",
+     "flag": "S",
+     "quote": "29 September 1758: Born at Burnham Thorpe rectory, third surviving son of Rev. Edmund Nelson and Catherine Suckling."
+    },
+    {
+     "edition": "rmg-nelson",
+     "page": "",
+     "flag": "S",
+     "quote": "16.30: Nelson dies in the cockpit."
+    }
+   ],
+   "stops": [
+    {
+     "from_ns": "1798-08-01",
+     "place_ru": "Абукирский залив (Египет)",
+     "lat": 31.35,
+     "lng": 30.08,
+     "what_ru": "битва при Ниле: французский флот уничтожен",
+     "sources": [
+      {
+       "edition": "rmg-nelson",
+       "page": "",
+       "flag": "S",
+       "quote": "1 August 1798: Battle of Aboukir Bay (also known as Battle of the Nile)."
+      }
+     ]
+    },
+    {
+     "from_ns": "1801-04-02",
+     "place_ru": "Копенгаген",
+     "lat": 55.69,
+     "lng": 12.62,
+     "what_ru": "бой с датским флотом у Копенгагена",
+     "sources": [
+      {
+       "edition": "rmg-nelson",
+       "page": "",
+       "flag": "S",
+       "quote": "2 April 1801: Battle of Copenhagen."
+      }
+     ]
+    },
+    {
+     "from_ns": "1805-10-21",
+     "place_ru": "у мыса Трафальгар",
+     "lat": 36.2,
+     "lng": -6.25,
+     "what_ru": "Трафальгарское сражение; смертельно ранен",
+     "sources": [
+      {
+       "edition": "rmg-nelson",
+       "page": "",
+       "flag": "S",
+       "quote": "21 October 1805: Battle of Trafalgar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wellington",
+   "name_ru": "Артур Уэлсли, герцог Веллингтон",
+   "short_ru": "Веллингтон",
+   "name_orig": "Arthur Wellesley, 1st Duke of Wellington",
+   "side": "civil",
+   "rank_ru": "британский генерал-лейтенант (1808); герцог Веллингтон (1814)",
+   "born": "1769, Дублин (29 апреля или 2 мая)",
+   "died": "14 сентября 1852",
+   "role_ru": "Британский полководец. Первую крупную победу одержал в Индии при Ассаи (1803). С 1808 г. воевал с французами в Португалии и Испании, 22 июля 1812 г. разбил их при Саламанке. Получил титул герцога и участвовал в Венском конгрессе; 18 июня 1815 г. с помощью пруссаков победил Наполеона при Ватерлоо.",
+   "role_sources": [
+    {
+     "edition": "nam-wellington",
+     "page": "",
+     "flag": "S",
+     "quote": "At Assaye on 23 September 1803, he won his first major victory."
+    },
+    {
+     "edition": "nam-wellington",
+     "page": "",
+     "flag": "S",
+     "quote": "In 1808, Wellesley was made lieutenant-general and sent to Portugal, where he defeated the French at Roliça and Vimeiro."
+    },
+    {
+     "edition": "nam-wellington",
+     "page": "",
+     "flag": "S",
+     "quote": "On 22 July 1812, he won a great victory at Salamanca."
+    },
+    {
+     "edition": "nam-wellington",
+     "page": "",
+     "flag": "S",
+     "quote": "He was raised to the highest rank of the peerage, becoming the Duke of Wellington."
+    },
+    {
+     "edition": "nam-wellington",
+     "page": "",
+     "flag": "S",
+     "quote": "He attended the Congress of Vienna to agree a peace plan for Europe."
+    },
+    {
+     "edition": "nam-wellington",
+     "page": "",
+     "flag": "S",
+     "quote": "But with Prussian help, Wellington emerged victorious."
+    }
+   ],
+   "life_sources": [
+    {
+     "edition": "nam-wellington",
+     "page": "",
+     "flag": "S",
+     "quote": "Arthur Wellesley (1769-1852) was born in Dublin in 1769 to an aristocratic Anglo-Irish family."
+    },
+    {
+     "edition": "fn-wellington",
+     "page": "",
+     "flag": "S",
+     "quote": "né le 29 avril (ou le 2 mai) 1769"
+    },
+    {
+     "edition": "nam-wellington",
+     "page": "",
+     "flag": "S",
+     "quote": "Wellington died from a stroke on 14 September 1852."
+    }
+   ],
+   "stops": [
+    {
+     "from_ns": "1803-09-23",
+     "place_ru": "Ассаи (Индия)",
+     "lat": 20.26,
+     "lng": 75.88,
+     "what_ru": "первая крупная победа — в Индии",
+     "sources": [
+      {
+       "edition": "nam-wellington",
+       "page": "",
+       "flag": "S",
+       "quote": "At Assaye on 23 September 1803, he won his first major victory."
+      }
+     ]
+    },
+    {
+     "from_ns": "1812-07-22",
+     "place_ru": "Саламанка (Испания)",
+     "lat": 40.9,
+     "lng": -5.62,
+     "what_ru": "разбивает французов при Саламанке",
+     "sources": [
+      {
+       "edition": "nam-wellington",
+       "page": "",
+       "flag": "S",
+       "quote": "On 22 July 1812, he won a great victory at Salamanca."
+      }
+     ]
+    },
+    {
+     "from_ns": "1815-06-18",
+     "place_ru": "Ватерлоо (Бельгия)",
+     "lat": 50.68,
+     "lng": 4.41,
+     "what_ru": "с помощью пруссаков побеждает Наполеона",
+     "sources": [
+      {
+       "edition": "nam-wellington",
+       "page": "",
+       "flag": "S",
+       "quote": "The Battle of Waterloo, on 18 June 1815, was fierce and bloody."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "moreau",
+   "name_ru": "Жан-Виктор Моро",
+   "short_ru": "Ж.-В. Моро",
+   "name_orig": "Jean-Victor Moreau",
+   "side": "civil",
+   "rank_ru": "французский дивизионный генерал",
+   "born": "14 февраля 1763, Морле (Бретань)",
+   "died": "2 сентября 1813, Лаун (Богемия)",
+   "role_ru": "Французский генерал: в 1796 г. сменил Пишегрю во главе Рейнско-Мозельской армии, 3 декабря 1800 г. победил австрийцев при Гогенлиндене. В 1804 г. арестован вместе с Кадудалем и Пишегрю и уехал в изгнание в Америку. В 1813 г. по зову царя вернулся в Европу к союзникам; 27 августа под Дрезденом ядро оторвало ему ногу.",
+   "role_sources": [
+    {
+     "edition": "fn-moreau",
+     "page": "",
+     "flag": "S",
+     "quote": "Quitte l'Armée du Nord pour remplacer Pichegru à la tête de l'Armée du Rhin-et-Moselle, le 14 mars 1796"
+    },
+    {
+     "edition": "fn-moreau",
+     "page": "",
+     "flag": "S",
+     "quote": "Victoire à Hohenlinden […], le 3 décembre 1800"
+    },
+    {
+     "edition": "fn-moreau",
+     "page": "",
+     "flag": "S",
+     "quote": "Arrêté le 15 février 1804 avec Cadoudal et Pichegru, et emprisonné au Temple"
+    },
+    {
+     "edition": "fn-moreau",
+     "page": "",
+     "flag": "S",
+     "quote": "Rappelé en Europe par le Tsar, il débarque à Gothenburg (en Suède) le 26 juillet 1813"
+    },
+    {
+     "edition": "fn-moreau",
+     "page": "",
+     "flag": "S",
+     "quote": "Un boulet de canon emporte sa jambe droite à la bataille de Dresde le 27 août 1813"
+    }
+   ],
+   "life_sources": [
+    {
+     "edition": "fn-moreau",
+     "page": "",
+     "flag": "S",
+     "quote": "Né à Morlaix (en Bretagne) le 14 février 1763"
+    },
+    {
+     "edition": "fn-moreau",
+     "page": "",
+     "flag": "S",
+     "quote": "il meurt à Lahn, (en Bohème) le 2 septembre 1813"
+    }
+   ],
+   "stops": [
+    {
+     "from_ns": "1800-12-03",
+     "place_ru": "Гогенлинден (Бавария)",
+     "lat": 48.16,
+     "lng": 12.0,
+     "what_ru": "побеждает австрийскую армию",
+     "sources": [
+      {
+       "edition": "fn-moreau",
+       "page": "",
+       "flag": "S",
+       "quote": "Victoire à Hohenlinden […], le 3 décembre 1800"
+      }
+     ]
+    },
+    {
+     "from_ns": "1813-07-26",
+     "place_ru": "Гётеборг (Швеция)",
+     "lat": 57.71,
+     "lng": 11.97,
+     "what_ru": "высаживается, вернувшись из изгнания по зову царя",
+     "sources": [
+      {
+       "edition": "fn-moreau",
+       "page": "",
+       "flag": "S",
+       "quote": "Rappelé en Europe par le Tsar, il débarque à Gothenburg (en Suède) le 26 juillet 1813"
+      }
+     ]
+    },
+    {
+     "from_ns": "1813-08-27",
+     "place_ru": "Дрезден",
+     "lat": 51.05,
+     "lng": 13.74,
+     "what_ru": "смертельно ранен ядром рядом с Александром I",
+     "sources": [
+      {
+       "edition": "fn-moreau",
+       "page": "",
+       "flag": "S",
+       "quote": "Un boulet de canon emporte sa jambe droite à la bataille de Dresde le 27 août 1813"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yorck",
+   "name_ru": "Людвиг Йорк фон Вартенбург",
+   "short_ru": "Л. Йорк",
+   "name_orig": "Johann (Hans) David Ludwig Yorck (von Wartenburg)",
+   "side": "fr",
+   "rank_ru": "прусский генерал-лейтенант; граф фон Вартенбург (1814)",
+   "born": "1759, Кёнигсберг",
+   "died": "1830",
+   "role_ru": "Прусский генерал. В 1812 г. сменил Граверта во главе прусского корпуса Великой армии. 18 (30) декабря 1812 г. подписал с И. И. Дибичем Таурогенскую конвенцию: корпус отводился в Пруссию и выходил из войны с Россией. В 1813–1814 гг. бился при Кацбахе, Мёккерне, Вартенбурге и Лаоне, с 1814 г. — граф фон Вартенбург.",
+   "role_sources": [
+    {
+     "edition": "fn-yorck-en",
+     "page": "",
+     "flag": "S",
+     "quote": "In 1812, he succeeded General Grawert as head of the Prussian “corps”"
+    },
+    {
+     "edition": "bre-liberation-1813",
+     "page": "",
+     "flag": "S",
+     "quote": "прусский генерал-лейтенант Л. Йорк фон Вартенбург и российский генерал И. И. Дибич подписали Таурогенскую конвенцию"
+    },
+    {
+     "edition": "bre-tauroggen",
+     "page": "",
+     "flag": "S",
+     "quote": "Прусский корпус расположится в Королевстве Пруссия на территории, ограниченной побережьем Куршского залива"
+    },
+    {
+     "edition": "fn-yorck-fr",
+     "page": "",
+     "flag": "S",
+     "quote": "Lakatzbach (26 août 1813), Möckern (15 octobre), Wartenburg (30 octobre) et Laon (9-10 mars 1814)",
+     "note": "даты Мёккерна и Вартенбурга на этой странице сомнительны; в фильм не взяты"
+    },
+    {
+     "edition": "bre-tauroggen",
+     "page": "",
+     "flag": "S",
+     "quote": "с прусской – генерал-лейтенантом И. (Г.) Д. Л. Йорком (с 1814 граф фон Вартенбург)."
+    }
+   ],
+   "life_sources": [
+    {
+     "edition": "fn-yorck-en",
+     "page": "",
+     "flag": "S",
+     "quote": "Born in Königsberg"
+    },
+    {
+     "edition": "fn-yorck-en",
+     "page": "",
+     "flag": "S",
+     "quote": "YORCK VON WARTENBURG (Johann-David-Ludwig, Count), 1759-1830, Prussian General"
+    }
+   ],
+   "stops": [
+    {
+     "from_ns": "1806-11-07",
+     "place_ru": "Любек",
+     "lat": 53.87,
+     "lng": 10.69,
+     "what_ru": "попадает в плен вместе с отрядом Блюхера",
+     "sources": [
+      {
+       "edition": "fn-yorck-en",
+       "page": "",
+       "flag": "S",
+       "quote": "He was a lieutenant of Blücher's, and he was made prisoner in Lübeck (7 November).",
+       "note": "год 1806 — по контексту страницы"
+      }
+     ]
+    },
+    {
+     "from_ns": "1812-12-30",
+     "place_ru": "Пошерунская мельница близ Таурогена",
+     "lat": 55.25,
+     "lng": 22.3,
+     "what_ru": "подписывает с Дибичем Таурогенскую конвенцию",
+     "sources": [
+      {
+       "edition": "bre-tauroggen",
+       "page": "",
+       "flag": "S",
+       "quote": "Подписана 18(30) декабря на Пошерунской (Пажерунской) мельнице"
+      }
+     ]
+    },
+    {
+     "from_ns": "1814-03-09",
+     "place_ru": "Лаон (Франция)",
+     "lat": 49.56,
+     "lng": 3.62,
+     "what_ru": "сражение при Лаоне",
+     "sources": [
+      {
+       "edition": "fn-yorck-en",
+       "page": "",
+       "flag": "S",
+       "quote": "Laon (9-10 March, 1814)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "diebitsch",
+   "name_ru": "Иван Иванович Дибич",
+   "short_ru": "И. И. Дибич",
+   "name_orig": "Johann Carl Friedrich Anton von Diebitsch",
+   "side": "ru",
+   "rank_ru": "генерал-квартирмейстер армии П. Х. Витгенштейна; генерал-майор (1812)",
+   "born": "2 (13) мая 1785, Гросс-Лейпе (Силезия)",
+   "died": "29 мая (10 июня) 1831",
+   "role_ru": "Уроженец Силезии, с 1801 г. на русской службе. В 1812 г. обер-квартирмейстер 1-го пехотного корпуса и генерал-квартирмейстер армии П. Х. Витгенштейна. В декабре 1812 г. подписал с прусским генералом Йорком Таурогенскую конвенцию; за Лейпцигское сражение (1813) произведён в генерал-лейтенанты.",
+   "role_sources": [
+    {
+     "edition": "prlib-diebitsch",
+     "page": "",
+     "flag": "S",
+     "quote": "В 1801 г., по приглашению русского императора Павла I он прибыл в Россию и был зачислен прапорщиком в гвардию."
+    },
+    {
+     "edition": "prlib-diebitsch",
+     "page": "",
+     "flag": "S",
+     "quote": "Дибич состоял обер-квартирмейстером 1-го пехотного корпуса и генерал-квартирмейстером армии П. Х. Витгенштейна,"
+    },
+    {
+     "edition": "prlib-diebitsch",
+     "page": "",
+     "flag": "S",
+     "quote": "В декабре 1812 г. он подписал Таурогенскую конвенцию"
+    },
+    {
+     "edition": "prlib-diebitsch",
+     "page": "",
+     "flag": "S",
+     "quote": "За Лейпцигское сражение (1813) военный дипломат был произведён Александром I в генерал-лейтенанты."
+    }
+   ],
+   "life_sources": [
+    {
+     "edition": "prlib-diebitsch",
+     "page": "",
+     "flag": "S",
+     "quote": "2 (13) мая 1785 г. в Грослейпе (Силезия) родился Иван Иванович Дибич"
+    },
+    {
+     "edition": "prlib-diebitsch",
+     "page": "",
+     "flag": "S",
+     "quote": "Иван Иванович Дибич скончался 29 мая (10 июня) 1831 г."
+    }
+   ],
+   "stops": [
+    {
+     "from_ns": "1812-12-30",
+     "place_ru": "Пошерунская мельница близ Таурогена",
+     "lat": 55.25,
+     "lng": 22.3,
+     "what_ru": "подписывает с Йорком Таурогенскую конвенцию",
+     "sources": [
+      {
+       "edition": "bre-tauroggen",
+       "page": "",
+       "flag": "S",
+       "quote": "Подписана 18(30) декабря на Пошерунской (Пажерунской) мельнице"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "talleyrand",
+   "name_ru": "Шарль-Морис де Талейран-Перигор",
+   "short_ru": "Ш.-М. Талейран",
+   "name_orig": "Charles-Maurice de Talleyrand-Périgord",
+   "side": "civil",
+   "rank_ru": "министр внешних сношений Франции; князь Беневентский (1806)",
+   "born": "2 февраля 1754, Париж",
+   "died": "17 мая 1838, Париж",
+   "role_ru": "Депутат Генеральных штатов, предлагал передать церковные имущества нации. Министр внешних сношений Директории и Наполеона (1797–1799, 1799–1807), с 1806 г. князь Беневентский. После Эрфурта (1808) окончательно отошёл от императора; 1 апреля 1814 г. возглавил Временное правительство, затем представлял Францию на Венском конгрессе.",
+   "role_sources": [
+    {
+     "edition": "fn-talleyrand-fr",
+     "page": "",
+     "flag": "S",
+     "quote": "Elu aux Etats généraux, il défend l'idée de céder les biens du clergé à la nation"
+    },
+    {
+     "edition": "fn-talleyrand-en",
+     "page": "",
+     "flag": "S",
+     "quote": "from 22 November 1799 (1 Frimaire, An VIII) to 9 August 1807"
+    },
+    {
+     "edition": "fn-talleyrand-en",
+     "page": "",
+     "flag": "S",
+     "quote": "Ennobled to Prince of Benevento on 5 June 1806"
+    },
+    {
+     "edition": "fn-talleyrand-fr",
+     "page": "",
+     "flag": "S",
+     "quote": "Talleyrand bascule définitivement après l'entrevue d'Erfurt (1808)"
+    },
+    {
+     "edition": "fn-talleyrand-fr",
+     "page": "",
+     "flag": "S",
+     "quote": "Le Roi l'envoie alors représenter la France au congrès de Vienne (novembre 1814-juin 1815)"
+    }
+   ],
+   "life_sources": [
+    {
+     "edition": "fn-talleyrand-en",
+     "page": "",
+     "flag": "S",
+     "quote": "Born Paris, 2 February 1754 – died Paris, 17 May 1838."
+    }
+   ],
+   "stops": [
+    {
+     "from_ns": "1814-04-01",
+     "place_ru": "Париж",
+     "lat": 48.86,
+     "lng": 2.33,
+     "what_ru": "возглавляет Временное правительство, созданное Сенатом",
+     "sources": [
+      {
+       "edition": "fn-talleyrand-en",
+       "page": "",
+       "flag": "S",
+       "quote": "Named head of the provisional government (drawn up by the Senate in agreement with Prussia and Austria) on 1 April",
+       "note": "год 1814 — по контексту страницы"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metternich",
+   "name_ru": "Клеменс фон Меттерних",
+   "short_ru": "К. фон Меттерних",
+   "name_orig": "Klemens Wenzel Lothar von Metternich-Winneburg",
+   "side": "civil",
+   "rank_ru": "министр иностранных дел Австрии (с 1809); князь (1813)",
+   "born": "15 мая 1773, Кобленц",
+   "died": "11 июня 1859, Вена",
+   "role_ru": "Австрийский дипломат: посланник в Дрездене (1801), с 1806 г. посол в Париже. С 1809 г. министр иностранных дел; помог устроить брак Наполеона с Марией-Луизой (1810). В 1813 г. последний раз говорил с Наполеоном в Дрездене и был посредником между ним и коалицией; после Лейпцига стал князем. Венский конгресс 1814–1815 гг. заседал в его столице.",
+   "role_sources": [
+    {
+     "edition": "fn-metternich-en",
+     "page": "",
+     "flag": "S",
+     "quote": "In February 1801 he became the Austrian emperor's minister plenipotentiary to Saxony in Dresden"
+    },
+    {
+     "edition": "fn-metternich-en",
+     "page": "",
+     "flag": "S",
+     "quote": "he was appointed to replace the 'hawk' Stadion as foreign minister."
+    },
+    {
+     "edition": "fn-metternich-en",
+     "page": "",
+     "flag": "S",
+     "quote": "Metternich helped arrange Napoleon's marriage to the emperor's daughter, Marie-Louise"
+    },
+    {
+     "edition": "bre-liberation-1813",
+     "page": "",
+     "flag": "S",
+     "quote": "австрийский министр К. фон Меттерних выступил посредником между коалицией и Наполеоном"
+    },
+    {
+     "edition": "fn-metternich-en",
+     "page": "",
+     "flag": "S",
+     "quote": "After the battle, Metternich was elevated to the rank of Prince."
+    },
+    {
+     "edition": "fn-metternich-fr",
+     "page": "",
+     "flag": "S",
+     "quote": "Congrès dit de Vienne (23 septembre 1814-9 juin 1815)"
+    }
+   ],
+   "life_sources": [
+    {
+     "edition": "fn-metternich-fr",
+     "page": "",
+     "flag": "S",
+     "quote": "Né à Coblence, le 15 mai 1773"
+    },
+    {
+     "edition": "fn-metternich-fr",
+     "page": "",
+     "flag": "S",
+     "quote": "meurt à Vienne, le 11 juin 1859"
+    }
+   ],
+   "stops": [
+    {
+     "from_ns": "1806-08-04",
+     "place_ru": "Париж",
+     "lat": 48.86,
+     "lng": 2.35,
+     "what_ru": "прибывает в Париж послом Австрии",
+     "sources": [
+      {
+       "edition": "fn-metternich-en",
+       "page": "",
+       "flag": "S",
+       "quote": "He arrived in Paris on 4 August, 1806."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "open": [
+  "Место рождения Суворова, Веллингтона и Йорка не найдено в разрешённых источниках",
+  "Даты рождения Неверовского и Кульнева, дата и место смерти Неверовского не найдены",
+  "napoleon.org: Мёккерн «15 octobre», Вартенбург «30 octobre», Гогенлинден «sur l’Archiduc Charles», встреча Меттерниха с Наполеоном «23 juin 1813» — расходятся с общепринятым; не взяты как остановки",
+  "Карамзин: дни и места внутри эпохи не найдены (Тверь 1811 — только месяц)"
+ ]
+}
