@@ -18,6 +18,19 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v79.1 (21 Dec 2026): ChronoGlobe — sharp relief low over every place of 1789–1815** (branch `claude/relief-lod`). The globe's
+  close relief is now a pyramid of levels 2–6 (`globe/earth.ts`): tiles of 45°/2^k at 512 px with a 16 px margin, relief on top and
+  hillshade under it (544 × 1088 JPEG), fetched as the camera comes down and baked into a 32-slot atlas (16 on light devices). The
+  level is the coarsest that gives ≤ 1.5 screen pixels a texel at the centre of the view (`levelFor`, `kmPerPx`, `tileAt`, tested in
+  `tests/relief.test.ts`); tiles fade in, a side with no tile of its own level beside it feathers into the level under it (no
+  rectangular seams). Coverage (`tools/globe_fine.py`, manifest `docs/img/relief/globe/fine.json`): L2 ≈ 2.4 km/px over all land
+  (320), L3 ≈ 1.2 km and L4 ≈ 0.6 km over Europe and the Mediterranean (60 + 220), L5 ≈ 0.3 km 5 × 5 and L6 ≈ 0.15 km 3 × 3 around
+  the 77 places of `data/globe/places-epoch.json` (film beats and battlefields; 386 + 334); ≈ 60 MB. Elevations: AWS Terrain Tiles
+  (Terrarium; SRTM, EU-DEM, ETOPO1, GMTED; open, credited in About and LICENSES.md), cached in `data/raw_dem/` (ignored). The colour is
+  the Natural Earth atlas, its painted rivers taken out, with the elevations' sharp light laid on it; the light and dark at the atlas's
+  scale stay the atlas's own, so tiles meet with no step of brightness; the coast within 8 km is drawn where the elevations put it
+  (sea at 0 m, a lake at its own level). The artifact (single file) keeps none of it (`pack.mjs` writes an empty `fine.json`).
+  Before/after at Trafalgar, Golfe-Juan, the Devil's Bridge, the Alps: blur → coves, capes, ridges and valleys.
 - **v79 (21 Dec 2026): ChronoGlobe — the 1812 army in the 1:1 scenes: a general's coat and a grenadier; schema 2.7.**
   Two dresses added to the scenes' schema (`types/sandbox.ts`, `ROOM_SCHEMA_VERSION = '2.7'`, additive over 2.6; all 15 scene files
   renamed to 2.7) under the full autonomy the author gave on 21 Dec for the visual finish of 1812. `general-1812` after Viskovatov,
