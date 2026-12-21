@@ -160,7 +160,16 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
   const coach = el('p', 'rm-coach', coarse ? 'Коснитесь золотой точки — вещь можно взять в руки' : 'Нажмите на золотую точку — вещь можно взять в руки');
   coach.setAttribute('aria-live', 'polite');
   toast.hidden = true;
-  root.append(head, marks, quest, sheet, toast, coach, bar);
+  /* 2.9: a field glass raised to the eye: the round field of the lens, what it is laid on, and the hand that lowers it */
+  const sight = el('div', 'rm-sight');
+  sight.hidden = true;
+  const sightLabel = el('p', 'rm-sight-label');
+  let sightId = '';
+  const lower = button('rm-sight-lower', 'Опустить трубу', 'Опустить подзорную трубу', () => { if (sightId) ops.act(sightId); });
+  const sightRow = el('div', 'rm-sight-row');
+  sightRow.append(sightLabel, lower);
+  sight.append(sightRow);
+  root.append(sight, head, marks, quest, sheet, toast, coach, bar);
   let shields: { l: number; t: number; r: number; b: number }[] = [], shieldAge = 0;
   /* the bar's height (one row or two) keeps the line of the first seconds just above it */
   if (typeof ResizeObserver === 'function') new ResizeObserver(() => root.style.setProperty('--bar-h', `${bar.offsetHeight}px`)).observe(bar);
@@ -355,6 +364,14 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
         if (dot) m.dataset.dot = ''; else delete m.dataset.dot;
         if (label || dot) m.style.transform = `translate(${p!.x.toFixed(1)}px,${p!.y.toFixed(1)}px)`;
       }
+    },
+    /** 2.9: the glass raised (what it shows) or lowered (null) */
+    sight(glass: { id: string; label: string } | null) {
+      sightId = glass?.id ?? '';
+      sight.hidden = !glass;
+      sightLabel.textContent = glass?.label ?? '';
+      if (glass) { root.dataset.sight = ''; sight.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 650, easing: 'ease-out' }); }
+      else delete root.dataset.sight;
     },
     setQuality(q: string) { quality.value = q; },
     setFlying(up: boolean) {

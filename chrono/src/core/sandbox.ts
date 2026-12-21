@@ -150,6 +150,7 @@ export function checkScene(scene: RoomScene, mode: 'draft' | 'release'): Issue[]
   for (const i of scene.items) if (i.caption.text.length > 140) err(`${i.id}.caption`, `подпись ${i.caption.text.length} знаков (> 140)`);
   if (scene.lede.text.length > 200) err('lede', `вступление ${scene.lede.text.length} знаков (> 200)`);
   /* the sandbox's own shape */
+  for (const i of scene.items) if (i.sight && (!i.action || i.sight.fov < 2 || i.sight.fov > 20)) err(i.id, 'подзорная труба без действия или с полем зрения вне 2–20°');
   if (scene.items.length < 6 || scene.items.length > 10) err('items', `предметов ${scene.items.length}: нужно от 6 до 10`);
   if (scene.eggs.length < 2 || scene.eggs.length > 3) err('eggs', `пасхалок ${scene.eggs.length}: нужно 2–3`);
   if (scene.quest.steps.length !== 3) err('quest', 'квест — ровно три шага');

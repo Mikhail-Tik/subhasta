@@ -66,6 +66,10 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const pos = new THREE.Vector3(0, EYE, 0);
   let yaw = 0, pitch = 0, fov = 55, wantYaw = 0, wantPitch = 0, wantFov = 55;
+  /** the narrowest lens the wheel and a pinch may reach: 24°, or less while a glass is raised (2.9) */
+  let minFov = 24;
+  /** 2.9: where a raised glass looks: the eye keeps it in view while it steps to its place */
+  let peerAt: THREE.Vector3 | null = null;
   const vYaw = { v: 0 }, vPitch = { v: 0 }, vFov = { v: 0 }, vx = { v: 0 }, vz = { v: 0 };
   let speedZ = 0;
   let bounds: Bounds = { minX: -5, maxX: 5, minZ: -5, maxZ: 5, ceiling: 3 };
@@ -144,7 +148,7 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
         const k = THREE.MathUtils.clamp(was / Math.max(1, now), 0.8, 1.25);
         if (frozen) onPinch?.(k);
         else if (orbit) orbit.wantR = THREE.MathUtils.clamp(orbit.wantR * k, 0.25, 3);
-        else if (!flying) wantFov = THREE.MathUtils.clamp(wantFov * k, 24, 75);
+        else if (!flying) wantFov = THREE.MathUtils.clamp(wantFov * k, minFov, 75);
       } else speedZ = THREE.MathUtils.clamp(speedZ - dy * 0.05, -1, 1);
     } else if (frozen) {
       /* the thing in hand takes the drag (field3d/room/index.ts) */
@@ -165,7 +169,7 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
     if (frozen) return;
     if (orbit) orbit.wantR = THREE.MathUtils.clamp(orbit.wantR * (1 + e.deltaY * 0.0012), 0.25, 3);
     else if (flying && !landing) wantAlt = THREE.MathUtils.clamp(wantAlt - e.deltaY * 0.02 * Math.max(1, pos.y / 8), 0.8, bounds.ceiling - 0.35);
-    else wantFov = THREE.MathUtils.clamp(wantFov + e.deltaY * 0.03, 24, 75);
+    else wantFov = THREE.MathUtils.clamp(wantFov + e.deltaY * 0.03 * Math.max(0.2, wantFov / 55), minFov, 75);
   }, { passive: false, signal });
   window.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || (e.target as Element)?.closest('input,select,textarea,dialog,[contenteditable]')) return;
@@ -202,6 +206,19 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
     goTo(x: number, z: number) {
       if (flying || orbit || frozen || glides.length) return;
       goal = new THREE.Vector2(THREE.MathUtils.clamp(x, bounds.minX, bounds.maxX), THREE.MathUtils.clamp(z, bounds.minZ, bounds.maxZ));
+    },
+    /** 2.9: a glass raised to the eye: whatever the eye was looking at is let go, it steps to `from` (if given), turns to `at` and the
+     *  lens narrows to `lens`; `at` null lowers the glass to `lens` */
+    peer(at: THREE.Vector3 | null, lens: number, from?: [number, number]) {
+      if (at) {
+        orbit = null; pendingOrbit = null; path = null; glides = []; holdingSince = false; frozen = false;
+        if (from) goal = new THREE.Vector2(THREE.MathUtils.clamp(from[0], bounds.minX, bounds.maxX), THREE.MathUtils.clamp(from[1], bounds.minZ, bounds.maxZ));
+        const [y, p] = aimAt(from ? new THREE.Vector3(from[0], pos.y, from[1]) : pos, at);
+        wantYaw = unwrap(yaw, y); wantPitch = p;
+        minFov = Math.min(24, lens * 0.5);
+        peerAt = at.clone();
+      } else { minFov = 24; peerAt = null; }
+      wantFov = lens;
     },
     /** the thing in hand: the eye holds still while the drags turn the thing */
     freeze(on: boolean) { frozen = on; if (on) { keys.clear(); goal = null; } },
@@ -362,7 +379,8 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
           else {
             const v = Math.min(1.4, d * 1.2);
             wx = (dx / d) * v; wz = (dz / d) * v;
-            if (d > 0.6) wantYaw = unwrap(yaw, Math.atan2(-dx, -dz));
+            if (peerAt) { const [py, pp] = aimAt(pos, peerAt); wantYaw = unwrap(yaw, py); wantPitch = pp; }
+            else if (d > 0.6) wantYaw = unwrap(yaw, Math.atan2(-dx, -dz));
           }
         }
         const k = 1 - Math.exp(-dt * 7);

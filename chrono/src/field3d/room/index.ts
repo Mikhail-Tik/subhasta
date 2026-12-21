@@ -424,7 +424,23 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     }
     if (hourChanged || spaceChanged) light();
     applyThings();
+    peer();
     ui.show(state, holding, inHand);
+  }
+  /* 2.9: a glass raised: the item with a `sight` whose action stands at 1 in the eye's space turns the eye and narrows the lens */
+  let sighted = '';
+  function peer() {
+    const glass = data.items.find((i) => i.sight && i.space === state.space && (state.acts[i.id] ?? 0) === 1);
+    if ((glass?.id ?? '') === sighted) return;
+    sighted = glass?.id ?? '';
+    if (glass?.sight) {
+      /* the glass is raised from the hand or from its place: nothing is held while one looks through it */
+      if (holding) { holding = ''; putBack(); }
+      eye.peer(v3(glass.sight.at), glass.sight.fov, glass.sight.from);
+    }
+    else eye.peer(null, spaceOf(state.space).fov);
+    ui.sight(glass?.sight ? { id: glass.id, label: glass.sight.label } : null);
+    dirty = true;
   }
   const heavy = new Set([...things].filter(([, t]) => t.size > HAND_MAX).map(([id]) => id));
   const ui = roomUi(host, data, signal, {

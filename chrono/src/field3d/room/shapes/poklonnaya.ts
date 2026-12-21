@@ -1,0 +1,267 @@
+/* field3d/room/shapes/poklonnaya.ts — things one takes into the hand for the scene: Поклонная гора, 2 (14) сентября 1812 года, два
+   часа дня. Built with the Kit of props.ts (vertex colour, one draw an item; base at y = 0, front towards −z). Registered in SHAPES
+   by shapes/index.ts. What each shape follows (the scene's data says the same with its sources, data/eras/timemachine/poklonnaya-1812.ts):
+
+   - pokl-spyglass: a field spyglass lying on its side: a barrel covered in leather, brass draws, the eyepiece and the object glass;
+     (0) closed, (1) drawn out to its length. Napoleon on the hill «въ зрительную трубу глядѣлъ на окрестности» (Михайловский-
+     Данилевский, ч. 2, с. 523); the make of his glass is not known: this one follows the type.
+   - pokl-plan: a plan of Moscow lying north up: the Moskva with its loops, the Kremlin, Kitay-gorod, the ring of the boulevards, the
+     Earth Rampart, the Kamer-Kollezhsky rampart round the town with its gates, the Smolensk road from the west through Dorogomilovo,
+     the hill marked by hachures; (1) the way from the hill through the Dorogomilovo gate to the Kremlin drawn in red. Napoleon
+     «разсматривалъ карту» (там же); which map, is not known: this is our scheme, not a copy of a sheet.
+   - pokl-gun: a 6-pounder of the year XI system on its field carriage, two wheels and the trail; (1) fired, smoke at the muzzle. «Онъ
+     приказалъ сдѣлать сигнальный выстрѣлъ» (там же, с. 523). The measures of the gun and its carriage: the type, ours.
+   - pokl-musket: the infantry musket of 1777 lying on its left side, lock up: 1,52 m, the barrel 1,14 m, iron bands, a white sling;
+     (1) the socket bayonet fixed, 1,92 m in all (Musée de l'Armée, Inv. M 459, as the 1812 cartridge records it).
+   - pokl-bearskin: the fur cap of a grenadier of the Imperial Guard standing on its rim, the red plume at its left side (J.-F. Brun,
+     as recorded); no front plate (Brun: plate, crown patch and peak vary).
+   - pokl-sketchbook: an officer's sketchbook bound in marbled boards; (1) open on a pencil sketch of the town's skyline from a hill:
+     domes and bell towers, the river. Officers of the army drew Moscow (Faber du Faur's sheet of 24 September 1812 is in the research
+     base); this sketch is ours.
+   - pokl-watch: a gold pocket watch with its chain; (1) the lid open on a white dial. Murat «prit les montres de ses officiers et les
+     distribua» to the Cossacks at the edge of the town (Ségur, t. II, p. 35); this watch is ours. */
+
+import * as THREE from 'three';
+import { Kit } from '../props';
+import type { Shape, Feel } from '../props';
+
+const PAPER = 0xece3cc, INK = 0x2e2a24, PENCIL = 0x5e5a54, RIVER = 0x6a8494, RAMPART = 0x8a6a48, TOWN = 0xd2c19e, RED = 0xa8302a;
+const BRASS = 0xc2a052, BRASS_DARK = 0x8a6e34, LEATHER = 0x4a2c1a, GLASS = 0x1e2c3a, STEEL = 0x8d9296, STEEL_DARK = 0x4a4c4e;
+const WALNUT = 0x6a4428, BUFF = 0xe2dccc, BRONZE = 0xb08445, OLIVE = 0x56603e, IRON = 0x2c2a28, SMOKE = 0xd8d4cc, FLASH = 0xffc070;
+const FUR = 0x15120f, PLUME = 0xb3262a, BOARD = 0x5a4a3c, MARBLE = 0x7d6c58, GOLD = 0xd4af37, ENAMEL = 0xf1ede3;
+
+/** a line drawn on a sheet lying face up: short flat strips through the points [x, z]; every other strip left out when dashed */
+function line(k: Kit, pts: [number, number][], y: number, w: number, color: number, dashed = false) {
+  for (let i = 1; i < pts.length; i++) {
+    const [ax, az] = pts[i - 1]!, [bx, bz] = pts[i]!;
+    const len = Math.hypot(bx - ax, bz - az), n = dashed ? Math.max(1, Math.round(len / 0.01)) : 1;
+    for (let j = 0; j < n; j++) {
+      if (dashed && j % 2) continue;
+      const a = j / n, b = (j + 1) / n, x0 = ax + (bx - ax) * a, z0 = az + (bz - az) * a, x1 = ax + (bx - ax) * b, z1 = az + (bz - az) * b;
+      k.flat(Math.hypot(x1 - x0, z1 - z0) + w * 0.6, w, color, [(x0 + x1) / 2, y, (z0 + z1) / 2], [0, Math.atan2(-(z1 - z0), x1 - x0), 0]);
+    }
+  }
+}
+/** an ellipse drawn on a sheet lying face up, from the angle a0 to a1 (radians, 0 towards +x, π/2 towards +z) */
+function ring(k: Kit, cx: number, cz: number, rx: number, rz: number, y: number, w: number, color: number, dashed = false, a0 = 0, a1 = Math.PI * 2) {
+  const pts: [number, number][] = [];
+  for (let i = 0; i <= 48; i++) { const a = a0 + ((a1 - a0) * i) / 48; pts.push([cx + rx * Math.cos(a), cz + rz * Math.sin(a)]); }
+  line(k, pts, y, w, color, dashed);
+}
+/** a filled outline lying face up, from points [x, z] */
+function patch(pts: [number, number][]): THREE.BufferGeometry {
+  return new THREE.ShapeGeometry(new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z)))).rotateX(-Math.PI / 2);
+}
+/** a spoked wheel standing in the xy plane about its axle along z */
+function wheel(k: Kit, x: number, y: number, z: number, r: number) {
+  k.arc(r - 0.04, 0.035, WALNUT, [x, y, z], [0, 0, 0], Math.PI * 2, 6, 32);
+  k.arc(r - 0.004, 0.014, IRON, [x, y, z], [0, 0, 0], Math.PI * 2, 4, 32);
+  k.cyl(0.075, 0.075, 0.2, WALNUT, [x, y, z], [Math.PI / 2, 0, 0], 14);
+  k.cyl(0.08, 0.08, 0.03, IRON, [x, y, z - 0.09], [Math.PI / 2, 0, 0], 14);
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    k.rod([x + 0.07 * Math.cos(a), y + 0.07 * Math.sin(a), z], [x + (r - 0.07) * Math.cos(a), y + (r - 0.07) * Math.sin(a), z], 0.032, WALNUT);
+  }
+}
+
+export const SHAPES_POKLONNAYA: Record<string, Shape> = {
+  /** a field spyglass lying on its side, closed or drawn out */
+  'pokl-spyglass': (s) => {
+    const k = new Kit(), r = 0.026, y = r;
+    const draws = s ? [0.2, 0.17, 0.14] : [0, 0, 0];
+    /* the barrel: leather over wood between two brass rings; the object glass at its wide end */
+    k.stick([-0.15, y, 0], [0.15, y, 0], r * 0.92, r, LEATHER, 18);
+    for (const x of [-0.15, 0.15]) k.cyl(r + 0.003, r + 0.003, 0.018, BRASS, [x, y, 0], [0, 0, Math.PI / 2], 18);
+    k.put(new THREE.CircleGeometry(r * 0.8, 18).rotateY(Math.PI / 2), GLASS, [0.16, y, 0]);
+    /* the brass draws, each a little narrower, out of the barrel's narrow end towards −x */
+    let x = -0.15, rr = r * 0.82;
+    for (let i = 0; i < 3; i++) {
+      const len = Math.max(0.012, draws[i]!);
+      k.stick([x - len, y, 0], [x, y, 0], rr, rr, BRASS, 16);
+      k.cyl(rr + 0.002, rr + 0.002, 0.008, BRASS_DARK, [x - len, y, 0], [0, 0, Math.PI / 2], 16);
+      x -= len; rr *= 0.86;
+    }
+    /* the eyepiece and its cap */
+    k.cyl(rr * 0.9, rr * 1.1, 0.025, BRASS, [x - 0.012, y, 0], [0, 0, Math.PI / 2], 14);
+    k.put(new THREE.CircleGeometry(rr * 0.5, 12).rotateY(-Math.PI / 2), GLASS, [x - 0.026, y, 0]);
+    return k.done();
+  },
+
+  /** a plan of Moscow lying north up (−z); (1) the way from the hill to the Kremlin in red */
+  'pokl-plan': (s) => {
+    const k = new Kit(), W = 0.62, D = 0.48, y = 0.003, top = y + 0.0012;
+    k.box(W, 0.003, D, PAPER, [0, 0.0015, 0]);
+    k.box(W - 0.02, 0.0005, 0.002, INK, [0, top, -D / 2 + 0.012]).box(W - 0.02, 0.0005, 0.002, INK, [0, top, D / 2 - 0.012]);
+    k.box(0.002, 0.0005, D - 0.02, INK, [-W / 2 + 0.012, top, 0]).box(0.002, 0.0005, D - 0.02, INK, [W / 2 - 0.012, top, 0]);
+    const K: [number, number] = [0.05, -0.04];   // the Kremlin
+    /* the built town inside the Kamer-Kollezhsky rampart, a pale field; the Earth Rampart and the boulevards; the rampart */
+    const town: [number, number][] = [];
+    for (let i = 0; i < 40; i++) { const a = (i / 40) * Math.PI * 2; town.push([K[0] + 0.225 * Math.cos(a), K[1] + 0.185 * Math.sin(a)]); }
+    k.put(patch(town), TOWN, [0, top, 0]);
+    ring(k, K[0], K[1], 0.23, 0.19, top + 0.0002, 0.0035, RAMPART, true);
+    ring(k, K[0], K[1], 0.13, 0.11, top + 0.0002, 0.003, INK);
+    ring(k, K[0], K[1], 0.07, 0.06, top + 0.0002, 0.0024, INK, false, Math.PI * 0.95, Math.PI * 2.05);
+    /* the Moskva: from the west past the hill, its loops to the south, under the Kremlin, away to the south-east */
+    const river: [number, number][] = [[-0.31, 0.0], [-0.24, -0.06], [-0.17, -0.02], [-0.15, 0.05], [-0.09, 0.11], [-0.03, 0.12], [0.0, 0.06], [0.02, 0.0], [0.06, -0.01], [0.1, 0.02], [0.16, 0.07], [0.22, 0.12], [0.31, 0.15]];
+    line(k, river, top + 0.0004, 0.009, RIVER);
+    /* the Kremlin, Kitay-gorod; the convents as small squares */
+    k.put(patch([[-0.018, 0.014], [0.016, 0.016], [0.006, -0.02]]), RED, [K[0], top + 0.0006, K[1]]);
+    k.box(0.03, 0.0005, 0.02, 0xc07850, [K[0] + 0.032, top + 0.0005, K[1] - 0.004]);
+    for (const [cx, cz] of [[-0.06, 0.09], [0.12, 0.12], [0.16, -0.1], [-0.05, -0.14]] as const) k.box(0.012, 0.0005, 0.012, RED, [cx, top + 0.0005, cz]);
+    /* roads from the gates: the Smolensk road from the west, and the others out of the town */
+    const gateW: [number, number] = [K[0] - 0.235, K[1] + 0.03];
+    line(k, [[-0.3, -0.02], [-0.26, -0.02], gateW, [K[0] - 0.13, K[1] + 0.01], [K[0] - 0.02, K[1]]], top + 0.0003, 0.003, INK);
+    for (const a of [-1.3, -0.7, 0.1, 0.8, 1.5, 2.3]) line(k, [[K[0] + 0.2 * Math.cos(a), K[1] + 0.17 * Math.sin(a)], [K[0] + 0.3 * Math.cos(a), K[1] + 0.25 * Math.sin(a)]], top + 0.0003, 0.0022, INK);
+    /* the hill in the west, hachured; the gate marked */
+    for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; line(k, [[-0.265 + 0.012 * Math.cos(a), -0.06 + 0.01 * Math.sin(a)], [-0.265 + 0.022 * Math.cos(a), -0.06 + 0.018 * Math.sin(a)]], top + 0.0003, 0.0016, INK); }
+    k.box(0.008, 0.0006, 0.008, INK, [gateW[0], top + 0.0006, gateW[1]]);
+    /* the cartouche and the north arrow */
+    k.box(0.15, 0.0005, 0.05, 0xd8ccb0, [-0.2, top + 0.0002, 0.19]);
+    for (let i = 0; i < 3; i++) k.box(0.11 - i * 0.02, 0.0004, 0.004, INK, [-0.2, top + 0.0005, 0.176 + i * 0.012]);
+    k.box(0.003, 0.0005, 0.04, INK, [0.26, top + 0.0005, -0.17]);
+    k.put(patch([[-0.008, 0], [0.008, 0], [0, -0.016]]), INK, [0.26, top + 0.0006, -0.19]);
+    if (s) {
+      /* the way of 2 September: from the hill down the road, through the gate, to the Kremlin; flags at the gate and the Kremlin */
+      line(k, [[-0.265, -0.05], [-0.24, -0.02], gateW, [K[0] - 0.13, K[1] + 0.01], [K[0] - 0.02, K[1]]], top + 0.0009, 0.005, RED, true);
+      for (const [fx, fz] of [gateW, [K[0] - 0.005, K[1] - 0.005]] as [number, number][]) {
+        k.stick([fx, 0.003, fz], [fx, 0.05, fz], 0.0012, 0.0012, INK, 5);
+        k.box(0.022, 0.014, 0.0015, RED, [fx + 0.011, 0.043, fz]);
+      }
+    }
+    return k.done();
+  },
+
+  /** a 6-pounder on its field carriage, the muzzle towards +x; (1) fired */
+  'pokl-gun': (s) => {
+    const k = new Kit(), R = 0.66, ay = R;
+    for (const z of [-0.6, 0.6]) wheel(k, 0, ay, z, R);
+    k.stick([0, ay, -0.72], [0, ay, 0.72], 0.05, 0.05, IRON, 10);
+    /* the two cheeks of the trail, from over the axle down to the ground behind, and their transoms */
+    const topE = (x: number) => 0.22 + ((x + 0.1) / -1.45) * -0.8, botE = (x: number) => -0.02 + ((x + 0.05) / -1.4) * -0.64;
+    for (const z of [-0.13, 0.13]) {
+      const g = new THREE.Shape();
+      g.moveTo(0.35, 0.08); g.lineTo(0.35, 0.3); g.lineTo(-0.1, 0.22); g.lineTo(-1.55, -0.58); g.lineTo(-1.6, -0.66); g.lineTo(-1.45, -0.66); g.lineTo(-0.05, -0.02); g.lineTo(0.35, 0.08);
+      k.put(new THREE.ExtrudeGeometry(g, { depth: 0.07, bevelEnabled: false }).translate(0, 0, -0.035), OLIVE, [0, ay, z]);
+    }
+    for (const x of [-0.45, -0.95, -1.35]) k.box(0.08, 0.1, 0.26, OLIVE, [x, ay + (topE(x) + botE(x)) / 2, 0]);
+    k.box(0.1, 0.05, 0.34, IRON, [-1.55, 0.025, 0]);
+    /* the bronze barrel on its trunnions: the breech and its button, the muzzle swell; laid a little up */
+    const barrel = new THREE.LatheGeometry(([[0.001, 0], [0.1, 0], [0.13, 0.036], [0.135, 0.108], [0.12, 0.18], [0.112, 0.5], [0.1, 1.08], [0.092, 1.35], [0.1, 1.4], [0.105, 1.46], [0.08, 1.476], [0.06, 1.476], [0.06, 1.4], [0.001, 1.4]] as [number, number][]).map(([r, y]) => new THREE.Vector2(r, y)), 24)
+      .rotateZ(-Math.PI / 2 + 0.04);
+    k.put(barrel, BRONZE, [-0.42, ay + 0.3, 0]);
+    k.ball(0.05, BRONZE, [-0.46, ay + 0.3, 0]);
+    k.stick([0.14, ay + 0.3, -0.17], [0.14, ay + 0.3, 0.17], 0.045, 0.045, BRONZE, 12);
+    k.box(0.2, 0.06, 0.2, OLIVE, [-0.22, ay + 0.18, 0]);
+    if (s) {
+      /* the shot: a flash at the muzzle and the white smoke rolling out */
+      k.ball(0.08, FLASH, [1.1, ay + 0.36, 0], 0.7, 1);
+      ([[1.15, 0.4, 0, 0.14], [1.2, 0.48, 0.08, 0.15], [1.18, 0.63, -0.06, 0.14], [1.05, 0.74, 0.05, 0.12]] as const)
+        .forEach(([x, dy, z, r]) => k.ball(r, SMOKE, [x, ay + dy, z]));
+    }
+    return k.done();
+  },
+
+  /** the musket of 1777 lying on its left side, lock up; (1) the bayonet fixed */
+  'pokl-musket': (s) => {
+    const k = new Kit(), T = 0.044, mid = T / 2;
+    const p = new THREE.Shape();
+    const prof: [number, number][] = [[-0.76, 0.0], [-0.46, 0.03], [-0.32, 0.012], [0.66, 0.01], [0.66, 0.032], [-0.19, 0.042], [-0.34, 0.062], [-0.46, 0.07], [-0.76, 0.14]];
+    p.moveTo(prof[0]![0], prof[0]![1]);
+    for (const [x, z] of prof.slice(1)) p.lineTo(x, z);
+    p.lineTo(prof[0]![0], prof[0]![1]);
+    k.put(new THREE.ExtrudeGeometry(p, { depth: T - 0.008, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 1 }).rotateX(Math.PI / 2), WALNUT, [0, T - 0.004, 0]);
+    /* the barrel, 1,14 m; three iron bands; the ramrod; the butt plate */
+    k.stick([-0.38, mid, 0.004], [0.76, mid, 0.004], 0.0158, 0.0125, STEEL, 14);
+    for (const x of [0.06, 0.36, 0.64]) k.box(0.018, T + 0.008, 0.046, STEEL_DARK, [x, mid, 0.016]);
+    k.stick([-0.22, mid, 0.026], [0.75, mid, 0.02], 0.0042, 0.0042, STEEL_DARK, 6);
+    k.box(0.006, T + 0.004, 0.142, STEEL_DARK, [-0.763, mid, 0.069]);
+    /* the lock facing up: plate, cock, frizzen; the guard and trigger; the white sling */
+    k.box(0.16, 0.005, 0.032, STEEL_DARK, [-0.38, T + 0.002, 0.022]);
+    k.box(0.014, 0.034, 0.012, STEEL_DARK, [-0.43, T + 0.018, 0.012], [0, 0, 0.5]);
+    k.box(0.022, 0.028, 0.008, STEEL, [-0.355, T + 0.016, 0.004]);
+    k.arc(0.036, 0.0032, STEEL_DARK, [-0.31, mid, 0.06], [Math.PI / 2, 0, 0], Math.PI, 5, 14);
+    k.rod([0.36, mid, 0.04], [-0.1, mid, 0.108], 0.009, BUFF).rod([-0.1, mid, 0.108], [-0.58, mid, 0.1], 0.009, BUFF);
+    if (s) {
+      /* the socket bayonet: 1,92 m with it */
+      k.cyl(0.0175, 0.0175, 0.075, STEEL, [0.745, mid, 0.004], [0, 0, Math.PI / 2], 12);
+      k.rod([0.78, mid, 0.004], [0.8, mid, -0.03], 0.008, STEEL);
+      k.stick([0.8, mid, -0.03], [1.16, mid, -0.03], 0.0125, 0.0008, STEEL, 3);
+    } else {
+      k.stick([0.05, 0.012, 0.19], [0.47, 0.012, 0.19], 0.014, 0.008, LEATHER, 6);
+      k.cyl(0.0175, 0.0175, 0.07, STEEL, [0.015, 0.018, 0.19], [0, 0, Math.PI / 2], 12);
+    }
+    return k.done();
+  },
+
+  /** the fur cap of a grenadier of the Guard standing on its rim, the red plume at its left */
+  'pokl-bearskin': () => {
+    const k = new Kit();
+    /* the fur: a drum fuller at the top, its crown rounded; a ruffle of tufts round it so it does not read as a pot */
+    k.lathe([[0.001, 0], [0.105, 0], [0.11, 0.04], [0.125, 0.16], [0.138, 0.27], [0.13, 0.32], [0.1, 0.36], [0.05, 0.38], [0.001, 0.385]], FUR, [0, 0, 0], 0, 28);
+    for (let i = 0; i < 36; i++) {
+      const a = (i / 36) * Math.PI * 2, h = 0.06 + (i % 5) * 0.06, r = 0.112 + h * 0.08;
+      k.box(0.03, 0.05, 0.012, 0x221d18, [r * Math.cos(a), h, r * Math.sin(a)], [0, -a, 0.2 * ((i % 3) - 1)]);
+    }
+    /* the leather band at the rim and the chin scales hanging folded */
+    k.cyl(0.107, 0.107, 0.02, 0x2a2420, [0, 0.012, 0], undefined, 28);
+    for (const side of [-1, 1]) k.box(0.012, 0.09, 0.02, BRASS, [side * 0.108, 0.05, 0.0]);
+    /* the red plume rising at the left side */
+    k.stick([-0.13, 0.2, 0.0], [-0.135, 0.44, 0.0], 0.022, 0.012, PLUME, 10).ball(0.024, PLUME, [-0.133, 0.2, 0.0], 1.4);
+    return k.done();
+  },
+
+  /** an officer's sketchbook; (1) open on a pencil sketch of the town from a hill */
+  'pokl-sketchbook': (s) => {
+    const k = new Kit(), W = 0.3, D = 0.22;
+    if (!s) {
+      k.box(W, 0.018, D, PAPER, [0, 0.009, 0]).box(W + 0.004, 0.003, D + 0.004, BOARD, [0, 0.0185, 0]).box(W + 0.004, 0.003, D + 0.004, BOARD, [0, 0.0015, 0]);
+      for (let i = 0; i < 14; i++) k.flat(0.03 + (i % 4) * 0.01, 0.006, MARBLE, [-0.12 + (i * 0.019) % 0.25, 0.0202, -0.09 + ((i * 37) % 17) * 0.011], [0, (i % 5) * 0.7, 0]);
+      k.box(0.03, 0.02, D + 0.006, LEATHER, [-W / 2 + 0.012, 0.01, 0]);
+      return k.done();
+    }
+    /* open: two pages side by side on the boards */
+    k.box(2 * W + 0.01, 0.004, D + 0.006, BOARD, [0, 0.002, 0]);
+    for (const side of [-1, 1]) k.box(W - 0.006, 0.006, D - 0.004, PAPER, [side * W / 2, 0.007, 0]);
+    const y = 0.0105;
+    /* the right page: the horizon, the domes and bell towers, the river below; the left page: two lines of a note */
+    line(k, [[0.02, 0.03], [0.28, 0.035]], y, 0.0015, PENCIL);
+    const domes: [number, number, number][] = [[0.05, 0.03, 0.035], [0.08, 0.025, 0.05], [0.11, 0.03, 0.03], [0.14, 0.02, 0.075], [0.17, 0.03, 0.04], [0.2, 0.025, 0.055], [0.24, 0.03, 0.03]];
+    for (const [x, w, h] of domes) {
+      line(k, [[x - w / 4, 0.032], [x - w / 4, 0.032 - h], [x + w / 4, 0.032 - h], [x + w / 4, 0.032]], y, 0.0012, PENCIL);
+      ring(k, x, 0.032 - h, w / 4, w / 4, y, 0.0012, PENCIL, false, Math.PI, Math.PI * 2);
+      line(k, [[x, 0.032 - h - w / 4], [x, 0.032 - h - w / 4 - 0.012]], y, 0.0012, PENCIL);
+    }
+    line(k, [[0.02, 0.07], [0.09, 0.062], [0.16, 0.075], [0.28, 0.068]], y, 0.002, PENCIL);
+    for (let i = 0; i < 3; i++) k.box(0.18 - i * 0.04, 0.0004, 0.0035, INK, [-0.16, y, -0.06 + i * 0.014]);
+    k.box(0.06, 0.0004, 0.0035, INK, [-0.2, y, 0.07]);
+    return k.done();
+  },
+
+  /** a gold pocket watch with its chain; (1) the lid open on the dial */
+  'pokl-watch': (s) => {
+    const k = new Kit(), r = 0.026, t = 0.011;
+    k.cyl(r, r, t, GOLD, [0, t / 2, 0], undefined, 28);
+    k.cyl(0.004, 0.004, 0.008, GOLD, [0, t / 2, -r - 0.003], [Math.PI / 2, 0, 0], 10);
+    k.arc(0.007, 0.0012, GOLD, [0, t / 2, -r - 0.012], [0, 0, 0], Math.PI * 2, 5, 14);
+    /* the chain in loose links over the cloth, ending in a key */
+    for (let i = 0; i < 14; i++) k.arc(0.0035, 0.0009, GOLD, [-0.004 * i + 0.002, 0.002, -r - 0.02 - i * 0.0055], [Math.PI / 2, 0, (i % 2) * Math.PI / 2], Math.PI * 2, 4, 10);
+    k.box(0.006, 0.003, 0.018, GOLD, [-0.06, 0.0015, -0.11]);
+    if (s) {
+      /* the dial: white enamel, the hours as marks, the two hands at two o'clock */
+      k.put(new THREE.CircleGeometry(r * 0.86, 28).rotateX(-Math.PI / 2), ENAMEL, [0, t + 0.0006, 0]);
+      for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; k.flat(0.0015, 0.004, INK, [0.019 * Math.sin(a), t + 0.0009, -0.019 * Math.cos(a)], [0, -a, 0]); }
+      k.flat(0.0016, 0.011, INK, [0.0045, t + 0.0011, -0.0028], [0, -Math.PI / 3, 0]).flat(0.0012, 0.017, INK, [0, t + 0.0012, -0.0085]);
+      /* the lid standing open behind */
+      k.cyl(r, r, 0.002, GOLD, [0, t + r * 0.9, r + 0.004], [Math.PI / 2 - 0.25, 0, 0], 28);
+    } else {
+      k.cyl(r * 0.96, r * 0.96, 0.002, 0xe0c060, [0, t + 0.001, 0], undefined, 28);
+      for (let i = 0; i < 3; i++) k.arc(r * (0.3 + i * 0.22), 0.0008, 0xb8962e, [0, t + 0.0022, 0], [Math.PI / 2, 0, 0], Math.PI * 2, 3, 28);
+    }
+    return k.done();
+  },
+};
+
+export const FEEL_POKLONNAYA: Record<string, Feel> = {
+  'pokl-spyglass': 'metal', 'pokl-plan': 'paper', 'pokl-gun': 'metal', 'pokl-musket': 'wood', 'pokl-bearskin': 'cloth',
+  'pokl-sketchbook': 'paper', 'pokl-watch': 'metal',
+};

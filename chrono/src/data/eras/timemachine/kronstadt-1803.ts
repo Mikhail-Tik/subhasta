@@ -105,7 +105,7 @@ const fabric: FabricPart[] = [
 const CABIN = 'cabin', DECK = 'deck', QUAY = 'quay';
 
 export const kronstadt1803: RoomScene = {
-  schemaVersion: '2.8',
+  schemaVersion: '2.9',
   id: 'kronstadt-1803',
   place: 'Кронштадт',
   title: 'Кронштадтский рейд: «Надежда» и «Нева» уходят вокруг света',

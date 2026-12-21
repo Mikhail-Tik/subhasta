@@ -6,7 +6,11 @@
    Schema 2.7 (21 Dec 2026, under the full autonomy the author gave that day for the visual finish of 1812): two dresses of the Russian
    army of 1812 — a general's coat with epaulettes and a grenadier in greatcoat and kiver, after Viskovatov's plates; additive over
    2.6 — a 2.6 scene reads as before once it names 2.7. Schema 2.8 (the same day): what a figure carries in its hands (`holds`),
-   so that nobody in a scene carries air; optional, additive over 2.7. A module
+   so that nobody in a scene carries air; optional, additive over 2.7. Schema 2.9 (the same day): three French dresses of 1812 for
+   «Поклонная гора» — a foot grenadier of the Imperial Guard, the green coat of a colonel of the Guard's mounted chasseurs with the
+   plain hat, a general's blue coat with scarlet collar and gold oak leaves (Musée de l'Armée records in the 1812 cartridge); a field glass to
+   look through (`sight`); a Russian city on the skyline: onion churches, a tiered bell tower, walls with towers, flat ground far
+   off (`onion-church`, `bell-tower`, `walls`, `town`, `ground`); additive. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
    src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
@@ -17,8 +21,8 @@
 
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
-/** The schema of the time machine's scenes: 2.8 (2.6 approved 16 Dec 2026, plus the dresses of 1812 and what a figure carries). A scene file names it; a scene of another version is refused. */
-export const ROOM_SCHEMA_VERSION = '2.8' as const;
+/** The schema of the time machine's scenes: 2.9 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
+export const ROOM_SCHEMA_VERSION = '2.9' as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -79,6 +83,10 @@ export interface RoomItem {
   feel?: 'wood' | 'metal' | 'glass' | 'paper' | 'stone' | 'cloth' | 'clay';
   /** a state the reader can set: off → on (a burner lit, a crucible on the fire, a card in its row) */
   action?: { verb: string; done: string; states: number };
+  /** 2.9: a glass to look through (a field spyglass): while its action stands in state 1, the eye turns to `at` (scene metres; may lie
+   *  far beyond the spaces) and its lens narrows to `fov` degrees, in a round mask; `label` names what the glass is laid on; `from` is
+   *  where one steps to look (x, z on the space's floor), clear of the people about */
+  sight?: { at: [number, number, number]; fov: number; label: string; from?: [number, number] };
 }
 
 /** A step of the scene's short investigation. `need` is met by a state of the sandbox (core/sandbox.ts questStep). */
@@ -195,7 +203,9 @@ export type Dress =
   | 'novgorod-merchant' | 'hanse-merchant' | 'tailcoat-1820s' | 'gown-1820s' | 'peasant-19c' | 'navy-officer-19c' | 'sailor-19c'
   | 'blouse-1880s'
   /* 2.7: the Russian army of 1812 (Viskovatov, part 10, plates 1307 and 1314) */
-  | 'general-1812' | 'grenadier-1812';
+  | 'general-1812' | 'grenadier-1812'
+  /* 2.9: the Grande Armée of 1812 (Musée de l'Armée; J.-F. Brun, Fondation Napoléon) */
+  | 'fr-guard-grenadier' | 'fr-guard-chasseur' | 'fr-general';
 
 /** 2.8: the things a figure can carry. */
 export type Holds = 'bundle' | 'sack' | 'infant' | 'bricks' | 'jar' | 'basket' | 'firewood' | 'buckets';
@@ -505,7 +515,19 @@ export type SkylineItem =
   | { type: 'baroque-church'; bearing: number; distance: number; base?: number; turn?: number; dome: number; drum: number; front: number; columns?: number }
   | { type: 'dome-church'; bearing: number; distance: number; base?: number; turn?: number; dome: number; width: number }
   | { type: 'blocks'; bearing: [number, number]; distance: [number, number]; base?: number; count: number; height: V2; seed: number }
-  | { type: 'hills'; bearing: [number, number]; distance: number; base?: number; height: V2; seed: number };
+  | { type: 'hills'; bearing: [number, number]; distance: number; base?: number; height: V2; seed: number }
+  /* 2.9: a Russian city seen from a hill (Moscow from the Poklonnaya Gora, 1812; field3d/room/russian.ts) */
+  /** a parish church or a cathedral: a cubic body, one or five drums under onion domes (gilt or green), and a bell tower to the west */
+  | { type: 'onion-church'; bearing: number; distance: number; base?: number; turn?: number; height: number; width: number; heads: 1 | 5; gilt?: boolean; belfry?: number }
+  /** a free-standing tiered bell tower (the Ivan the Great kind): octagons stepping in, a drum, a gilt onion */
+  | { type: 'bell-tower'; bearing: number; distance: number; base?: number; turn?: number; height: number; width: number }
+  /** a walled precinct: the wall along `outline` (local metres about the placed point, x east, z south) with towers at its corners;
+   *  `towers` are [index into outline, height] for the tall tented towers */
+  | { type: 'walls'; bearing: number; distance: number; base?: number; outline: V2[]; height: number; towers?: [number, number][] }
+  /** low houses of a town scattered over a sector (wooden and stone, one or two storeys), with their yards and gardens */
+  | { type: 'town'; bearing: [number, number]; distance: [number, number]; base?: number; count: number; seed: number; height?: V2 }
+  /** flat ground between two distances: fields, meadows or a river's glint, laid ring by ring so that it keeps its true angle */
+  | { type: 'ground'; bearing: [number, number]; distance: [number, number]; base?: number; tint: number };
 export interface SkylineFeature { kind: 'skyline'; id?: string; items: SkylineItem[]; /** the nearest proxy distance, metres (default 700) */ proxy?: number; visibility?: number }
 
 export type Feature = FacadeFeature | RoofFeature | ParterreFeature | HedgeFeature | BasinFeature | CascadeFeature | StairFeature

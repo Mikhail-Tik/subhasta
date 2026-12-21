@@ -19,6 +19,7 @@ import type {
   ParterreFeature, Risalit, RoofFeature, SculptureFeature, SkylineFeature, SkylineItem, StairFeature, TerraceFeature, TreeFeature, V2, V3,
 } from '../../types/sandbox';
 import { MATERIALS } from './fabric';
+import { isRussian, russianItem } from './russian';
 
 const D2R = Math.PI / 180;
 const UP = new THREE.Vector3(0, 1, 0);
@@ -1333,7 +1334,11 @@ function skyline(k: Kit, f: SkylineFeature) {
     build(w);
     w.frame(null);
   };
-  for (const it of f.items) skylineItem(it, place);
+  for (const it of f.items) {
+    /* 2.9: a Russian city's churches, walls and fields keep their order in depth (field3d/room/russian.ts) */
+    if (isRussian(it)) russianItem(w, it, Math.min(300, proxy), (proxy * 1.2 - Math.min(300, proxy)) / 30000, vis);
+    else skylineItem(it, place);
+  }
 }
 
 /** A bearing range clockwise from its first to its second bearing (through north when the second is smaller). */

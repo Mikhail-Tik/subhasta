@@ -166,7 +166,7 @@ const SOLDIER = () => [at('viskovatov-10', 'рис. 1314 «Гренадер, 180
 const VILLAGE = 'Допущение по облику подмосковной деревни: описания Филей 1812 года и плана деревни мы не нашли.';
 
 export const fili1812: RoomScene = {
-  schemaVersion: '2.8',
+  schemaVersion: '2.9',
   id: 'fili-1812',
   place: 'Фили',
   title: 'Фили: оставить Москву, сберечь армию',
@@ -341,7 +341,7 @@ export const fili1812: RoomScene = {
         at('volkonsky', 'запись о 2 сентября, с. 143')) },
     { id: 'hill', date: '1812-09-14', place: 'Поклонная гора',
       line: once('2 (14) сентября около двух часов дня французы видят с холма Москву «par un temps superbe, un millier de clochers dorés» — в ясный день, тысячу золотых колоколен.',
-        'Э. Лабом, «Relation circonstanciée de la campagne de Russie» (1814), один очевидец.', at('labaume', 'p. 180')) },
+        'Э. Лабом, «Relation circonstanciée de la campagne de Russie» (1814), один очевидец.', at('labaume', 'p. 178')) },
   ],
   sound: [
     { id: 'wind', space: '*', gain: 0.35, note: ours('Тихий вечерний ветер над деревней, глуше за стенами.', 'Ясный тихий вечер — по записям следующего дня (Лабом); суточной записи погоды на 1 (13) сентября нет, звук синтезирован.') },

@@ -20,7 +20,7 @@ export const MAX_FIGURES = MAX_PEOPLE;
 export const POSES: Record<Pose, number> = { stand: 0, walk: 1, talk: 2, work: 3, read: 4, sit: 5, carry: 6, pray: 7, row: 8, write: 9 };
 
 type Hat = 'none' | 'wig' | 'tricorne' | 'tophat' | 'cap' | 'peakcap' | 'papakha' | 'helmet' | 'bonnet' | 'kerchief' | 'hood' | 'bescozyrka' | 'band'
-  | 'furcap' | 'skufia' | 'bicorne' | 'kiver';
+  | 'furcap' | 'skufia' | 'bicorne' | 'kiver' | 'bearskin';
 type Hem = 'hip' | 'knee' | 'calf' | 'ankle' | 'none';
 interface DressSpec {
   palette: [number, number, number];
@@ -35,7 +35,10 @@ interface DressSpec {
     /* 1812: a row of buttons down the front, the standing collar, the bullion of a general's epaulettes, his silver sash and sword,
        jackboots over the knee; a soldier's shoulder straps, crossed white belts, knapsack and pouch, his musket, a moustache */
     | 'buttons' | 'standcollar' | 'bullion' | 'scarf' | 'sword' | 'jackboots' | 'straps' | 'crossbelts' | 'knapsack' | 'musket'
-    | 'moustache')[];
+    | 'moustache'
+    /* the Grande Armée: white lapels on a coat's breast, gold oak leaves on a collar and cuffs, an epaulette's fringe in the dress's
+       own accent (the red wool of a grenadier, the gold of an officer) */
+    | 'lapels' | 'embroidery' | 'fringe-epaulettes')[];
   /** the colour of the collar and the cuffs (the regiment's facings), where it differs from the coat */
   facing?: number;
   /** how far round a tailed coat's skirt goes, as a part of the full turn (the front is open between its ends); default .7 */
@@ -93,6 +96,14 @@ export const DRESSES: Record<Dress, DressSpec> = {
      with its bayonet (plate 1314, 1809; the decree of 1 Nov 1807 on the red collars, p. 209) */
   'general-1812': { palette: [0x1b2c23, 0xe9e5db, 0xc9a24a], facing: 0xa3302a, tailSpan: 0.5, hem: 'knee', flare: 0.03, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'none', hair: 0x4a3a2e, extras: ['tails', 'buttons', 'standcollar', 'epaulettes', 'bullion', 'scarf', 'sword', 'jackboots'] },
   'grenadier-1812': { palette: [0x8e897c, 0xe6e0d2, 0xb89a4c], facing: 0xa3302a, hem: 'calf', flare: 0.07, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'kiver', hair: 0x4a3626, extras: ['buttons', 'standcollar', 'straps', 'crossbelts', 'knapsack', 'musket', 'boots', 'moustache'] },
+  /* the Grande Armée of 1812 (the 1812 cartridge's uniform records): a foot grenadier of the Old Guard — the blue coat with white
+     lapels, red epaulettes, the bearskin, white breeches and gaiters to the knee, crossed white belts, the musket of 1777 (Musée de
+     l'Armée; J.-F. Brun); the green coat of a colonel of the Guard's mounted chasseurs with gold epaulettes and the plain hat without
+     braid, worn across (Musée de l'Armée, Inv. 4893 DEP and 2809 PO); a general's «national» blue coat cut away over the thighs,
+     the white waistcoat, the scarlet collar and cuffs with gold oak leaves (Musée de l'Armée, Inv. Ca 14 — the coat of 1800) */
+  'fr-guard-grenadier': { palette: [0x232f5c, 0xe9e6de, 0xb3262a], facing: 0x232f5c, tailSpan: 0.55, hem: 'knee', flare: 0.04, thigh: 'under', shin: 'light', sleeve: 'outer', forearm: 'outer', hat: 'bearskin', hair: 0x3a2a1e, extras: ['tails', 'lapels', 'standcollar', 'epaulettes', 'fringe-epaulettes', 'crossbelts', 'knapsack', 'musket', 'moustache'] },
+  'fr-guard-chasseur': { palette: [0x1f3a2a, 0xe9e5db, 0xc9a24a], facing: 0x1f3a2a, tailSpan: 0.5, hem: 'knee', flare: 0.03, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'bicorne', hair: 0x2e241c, extras: ['tails', 'buttons', 'standcollar', 'epaulettes', 'bullion', 'jackboots'] },
+  'fr-general': { palette: [0x26386e, 0xe9e5db, 0xc9a24a], facing: 0xb02a20, tailSpan: 0.5, hem: 'knee', flare: 0.03, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'bicorne', hair: 0x4a3a2e, extras: ['tails', 'buttons', 'standcollar', 'embroidery', 'sword', 'jackboots'] },
 };
 
 /** the torso's radius at a height (the lathe below, before its depth is squeezed to .62): what lies on the body follows it */
@@ -179,7 +190,7 @@ function carried(fig: Figure, k: Tools): void {
 
 /** the pieces of the dresses of 1812 (each only where the dress names it) */
 function dress1812(d: DressSpec, fig: Figure, k: Tools): void {
-  const { add, ball, limb, V, s, outer, accent, waist, shoulder, neck, headY } = k;
+  const { add, ball, limb, V, s, outer, under, accent, waist, shoulder, neck, headY } = k;
   const facing = d.facing ?? outer, has = (e: DressSpec['extras'][number]) => d.extras.includes(e);
   const front = (y: number, off = 0.004) => -(0.62 * torsoRadius(y) + off);
   if (has('buttons')) {
@@ -194,6 +205,27 @@ function dress1812(d: DressSpec, fig: Figure, k: Tools): void {
     if (has('bullion')) add(new THREE.TorusGeometry(0.068 * s, 0.006 * s, 5, 18).rotateX(Math.PI / 2).scale(1, 1, 0.92).translate(0, (neck - 0.02) * s, 0.004 * s), accent, ROOT);
   }
   if (has('straps')) for (const side of [-1, 1]) add(new THREE.BoxGeometry(0.11 * s, 0.012 * s, 0.05 * s).rotateZ(-side * 0.42).translate(side * 0.125 * s, (shoulder + 0.02) * s, 0), facing, ROOT);
+  if (has('lapels')) {
+    /* white lapels on the breast of the coat, from the collar to the waist, their edge buttoned */
+    const g = new THREE.CylinderGeometry(0.17 * s, 0.14 * s, (shoulder - 0.06 - (waist + 0.04)) * s, 12, 1, true, Math.PI - 0.42, 0.84)
+      .scale(1, 1, 0.645).translate(0, ((shoulder - 0.06 + waist + 0.04) / 2) * s, 0);
+    add(g, under, ROOT);
+    for (let i = 0; i < 6; i++) for (const side of [-1, 1]) {
+      const y = waist + 0.07 + i * 0.055;
+      add(ball(0.007, V(side * 0.055, y, front(y, 0.004)), 1, 1, 0.6, 6), 0xc9a24a, ROOT);
+    }
+  }
+  if (has('embroidery')) {
+    /* gold oak leaves on the scarlet collar and cuffs */
+    add(new THREE.TorusGeometry(0.068 * s, 0.007 * s, 5, 18).rotateX(Math.PI / 2).scale(1, 1, 0.92).translate(0, (neck - 0.02) * s, 0.004 * s), accent, ROOT);
+    add(new THREE.TorusGeometry(0.068 * s, 0.005 * s, 5, 18).rotateX(Math.PI / 2).scale(1, 1, 0.92).translate(0, (neck - 0.055) * s, 0.004 * s), accent, ROOT);
+    for (let i = 0; i < 5; i++) { const y = waist + 0.05 + i * 0.07; add(new THREE.BoxGeometry(0.05 * s, 0.012 * s, 0.006 * s).translate(-0.055 * s, y * s, front(y, 0.003) * s), accent, ROOT); }
+  }
+  if (has('fringe-epaulettes')) for (const side of [-1, 1]) {
+    /* a soldier's epaulettes of red wool: the strap and a fringe over the shoulder */
+    add(new THREE.BoxGeometry(0.1 * s, 0.01 * s, 0.045 * s).rotateZ(-side * 0.38).translate(side * 0.13 * s, (shoulder + 0.025) * s, 0), accent, ROOT);
+    add(new THREE.CylinderGeometry(0.062 * s, 0.068 * s, 0.055 * s, 16, 1, true).translate(side * 0.2 * s, (shoulder - 0.008) * s, 0), accent, ROOT);
+  }
   if (has('bullion')) for (const side of [-1, 1]) {
     /* the epaulette: the strap from the collar, the crescent and the heavy gold fringe over the shoulder */
     add(new THREE.BoxGeometry(0.1 * s, 0.01 * s, 0.045 * s).rotateZ(-side * 0.38).translate(side * 0.13 * s, (shoulder + 0.025) * s, 0), accent, ROOT);
@@ -385,6 +417,15 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
       for (const k of [-1, 0, 1]) hat(new THREE.ConeGeometry(0.009 * s, 0.05 * s, 6).rotateZ(-k * 0.45).translate(k * 0.016 * s, (y0 + 0.125) * s, -0.117 * s), BRASS);
       hat(ball(0.042, V(0, y0 + 0.37, -0.03), 0.75, 4.2, 0.75, 10), 0x141210);
       hat(limb(0.012, 0.01, V(0, y0 + 0.19, -0.04), V(0, y0 + 0.24, -0.035), 6), 0x141210);
+      break;
+    }
+    case 'bearskin': {
+      /* the bonnet à poil of a grenadier of the Guard: a tall cap of black fur, fuller towards its rounded crown (J.-F. Brun:
+         «théoriquement en poil d'ourson»); the red plume of the grenadiers at its left side (Brun: «grenadiers (rouge)») */
+      const y0 = headY + 0.02;
+      hat(new THREE.CylinderGeometry(0.135 * s, 0.112 * s, 0.3 * s, 16).translate(0, (y0 + 0.15) * s, 0.005 * s), 0x15120f);
+      hat(ball(0.137, V(0, y0 + 0.3, 0.005), 1, 0.55, 1, 16), 0x15120f);
+      hat(ball(0.03, V(-0.13, y0 + 0.27, -0.01), 0.7, 2.6, 0.7, 8), accent);
       break;
     }
     default: break;
