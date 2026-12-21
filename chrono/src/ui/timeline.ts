@@ -38,6 +38,9 @@ export class Timeline {
     const end = document.createElement('i'); end.className = 'cg-tick cg-tick-ch'; end.style.left = '100%'; line.append(end);
     line.append(this.head);
     /* scenes after paintings: a small diamond at the scene's day, where the film's days reach it */
+    /* the scene diamonds are buttons of their own: they stand on a layer over the line, beside the slider and not inside it
+       (a slider holds no other control) */
+    const marks = document.createElement('div'); marks.className = 'cg-marks';
     if (act.scene) {
       void scenesRead(ix.pkg.eraId).then((f) => {
         for (const sc of f?.scenes ?? []) {
@@ -49,7 +52,7 @@ export class Timeline {
           b.title = `Сцена по картине: ${sc.title}${out === null ? '' : ` — ${formatDualDay(sc.date, ' г.', ix.dual)}, ${out === 0 ? 'до начала' : 'после конца'} фильма`}`; b.setAttribute('aria-label', b.title);
           b.addEventListener('pointerdown', (e) => e.stopPropagation());
           b.addEventListener('click', () => { act.touched(); act.scene?.(sc.id); });
-          line.append(b);
+          marks.append(b);
         }
       });
     }
@@ -82,9 +85,11 @@ export class Timeline {
     this.names = names;
     new ResizeObserver(() => this.fit()).observe(names);
     host.addEventListener('transitionend', (e) => { if (e.target === host) this.fit(); });
-    this.track.append(line, names);
+    this.track.append(line);
+    const main = document.createElement('div'); main.className = 'cg-tl-main';
+    main.append(this.track, marks, names);
     this.now.className = 'cg-now';
-    host.append(this.play, this.track, this.now);
+    host.append(this.play, main, this.now);
     this.bind(line);
   }
 

@@ -31,6 +31,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   instead of a gold run-on line. A person's card takes its width from the line of time. «В это же время» reads in two lines
   from 1440 × 820. Titles over the globe at their largest 14.7 % (budget 15 %). Measure note: on a 4-core cloud box the 1:1
   scenes in `measure.mjs` time out if anything else renders at the same time; alone each opens in ≈ 11 s.
+  Later the same day: unit labels on the globe in sentence case (sans), a fight under way named in parchment beside a vermilion
+  cross, «Картины главы» darkens the whole room and covers the cities' switch, the projector hides that switch, and the scene
+  diamonds on the line of time stand on a layer beside the slider (`.cg-tl-main` › `.cg-track` + `.cg-marks` + `.cg-spans`), so
+  the slider holds no other control (axe: no WCAG A/AA violations on the film's screen).
 - **v71.1 (21 Dec 2026): ChronoGlobe — reliability and desktop sharpness before the investor demo** (branch
   `claude/chrono-hardening`, merged when green). Failures now show: a failed relief read is retried after 2–30 s instead of
   every frame; a lost WebGL context (or a failure after the first frame) shows one sheet over the page with «Обновить

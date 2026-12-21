@@ -86,7 +86,10 @@ body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(
 .cg-play:hover{border-color:var(--gold);color:var(--gold)}
 .cg-play i{display:block;width:0;height:0;margin-left:.18rem;border-style:solid;border-width:.42rem 0 .42rem .72rem;border-color:transparent transparent transparent currentColor}
 .cg-playing i{width:.66rem;height:.8rem;margin:0;border:0;border-left:.2rem solid currentColor;border-right:.2rem solid currentColor}
-.cg-track{flex:1 1 auto;min-width:0;position:relative;cursor:pointer;touch-action:none;outline:none}
+.cg-tl-main{flex:1 1 auto;min-width:0;position:relative}
+.cg-track{position:relative;cursor:pointer;touch-action:none;outline:none}
+.cg-marks{position:absolute;left:0;right:0;top:0;height:max(1.8rem,28px);pointer-events:none}
+.cg-marks>*{pointer-events:auto}
 .cg-line{position:relative;height:max(1.8rem,28px)}
 .cg-line::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--hair)}
 .cg-done{position:absolute;left:0;top:50%;height:1px;background:rgba(212,175,55,.8)}
