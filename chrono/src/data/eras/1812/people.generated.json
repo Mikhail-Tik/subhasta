@@ -1272,6 +1272,40 @@
     "citationDetail": "по странице источника",
     "certainty": "S"
    }
+  ],
+  "stops": [
+   {
+    "from": "1812-12-31",
+    "place": {
+     "name": "Тильзит",
+     "coord": {
+      "lat": 55.081,
+      "lng": 21.887
+     }
+    },
+    "what": "узнаёт, что прусский корпус Йорка ушёл от него",
+    "provenance": {
+     "sourceId": "zh-e-makdonald-izd-k-russe-c-9a750a",
+     "citationDetail": "«it was the 31st of December — Marion, Colonel of Engineers, came to the Marshal»; вступительная статья издателя, с. 61–62",
+     "certainty": "S"
+    }
+   },
+   {
+    "from": "1813-10-19",
+    "place": {
+     "name": "Лейпциг, река Эльстер",
+     "coord": {
+      "lat": 51.343,
+      "lng": 12.36
+     }
+    },
+    "what": "после взрыва моста спасается вплавь",
+    "provenance": {
+     "sourceId": "fondation-napol-on-parizh-c4ea94",
+     "citationDetail": "«Escaped by swimming the Elster, 19 October, 1813»",
+     "certainty": "S"
+    }
+   }
   ]
  },
  {
@@ -1931,6 +1965,24 @@
     "citationDetail": "по странице источника",
     "certainty": "S"
    }
+  ],
+  "stops": [
+   {
+    "from": "1812-09-07",
+    "place": {
+     "name": "средняя Семёновская флешь",
+     "coord": {
+      "lat": 55.516,
+      "lng": 35.836
+     }
+    },
+    "what": "погибает в Бородинском сражении",
+    "provenance": {
+     "sourceId": "bolshaya-rossiiskaya-entsikl-6808dd",
+     "citationDetail": "«погиб в Бородинском сражении 1812 у средней Семёновской флеши»; в статье: «26.8(7.9).1812»",
+     "certainty": "S"
+    }
+   }
   ]
  },
  {
@@ -2142,6 +2194,24 @@
     "sourceId": "fondation-napol-on-8e3e8d",
     "citationDetail": "по странице источника",
     "certainty": "S"
+   }
+  ],
+  "stops": [
+   {
+    "from": "1812-09-14",
+    "place": {
+     "name": "Москва, Рязанская застава",
+     "coord": {
+      "lat": 55.727,
+      "lng": 37.692
+     }
+    },
+    "what": "покидает Москву при вступлении французов",
+    "provenance": {
+     "sourceId": "a-de-segyur-a-de-s-gur-a10c18",
+     "citationDetail": "«c'était le 14 septembre 1812, vers onze heures de la matinée»; с. 213–215; дата у автора по новому стилю",
+     "certainty": "S"
+    }
    }
   ]
  },
@@ -3241,6 +3311,24 @@
     "certainty": "V"
    }
   ],
+  "stops": [
+   {
+    "from": "1810-07-21",
+    "place": {
+     "name": "Эребру",
+     "coord": {
+      "lat": 59.274,
+      "lng": 15.215
+     }
+    },
+    "what": "приезжает на риксдаг, который выберет наследником Бернадота",
+    "provenance": {
+     "sourceId": "d-planket-barton-d-plunket-b-32f513",
+     "citationDetail": "«The King, Charles XIII, arrived at Orebro on the 21st July ; and on the 25th July the Diet assembled.»; гл. XLV «The Election at Orebro»",
+     "certainty": "S"
+    }
+   }
+  ],
   "realm": {
    "title": "король шведский",
    "realm": "Королевство Швеция",
@@ -3785,7 +3873,43 @@
    }
   ],
   "born": "1 (12) декабря 1766, родовое село около Симбирска (по другой версии — в Оренбургской губернии)",
-  "died": "22 мая (3 июня) 1826, Таврический дворец, Санкт-Петербург"
+  "died": "22 мая (3 июня) 1826, Таврический дворец, Санкт-Петербург",
+  "stops": [
+   {
+    "from": "1811-03-27",
+    "place": {
+     "name": "Тверь",
+     "coord": {
+      "lat": 56.8603,
+      "lng": 35.9035
+     }
+    },
+    "what": "пять дней при Александре I; накануне отъезда государя, 18 (30) марта, читает ему «Историю»",
+    "provenance": {
+     "sourceId": "m-p-pogodin-e41673",
+     "citationDetail": "с. 78: «Государь пробылъ въ Твери пять дней, отъ 15 до 19, включительно.»; ст. ст.; с. 79: «Наканунѣ отъѣзда Государева, 18 Марта»",
+     "certainty": "V"
+    },
+    "to": "1811-03-31"
+   },
+   {
+    "from": "1812-09-13",
+    "place": {
+     "name": "Москва",
+     "coord": {
+      "lat": 55.752,
+      "lng": 37.6175
+     }
+    },
+    "what": "уезжает из Москвы, когда её оставляет армия",
+    "provenance": {
+     "sourceId": "m-p-pogodin-e41673",
+     "citationDetail": "с. 102: «Выѣхалъ изъ Москвы въ тотъ день, когда наша армія предала ее въ жертву непріятелю»; письмо к Дмитриеву от 11 октября 1812; там же: «Я жилъ тамъ до 1-го Сентября»",
+     "certainty": "V"
+    },
+    "to": "1812-09-14"
+   }
+  ]
  },
  {
   "id": "pushkin",

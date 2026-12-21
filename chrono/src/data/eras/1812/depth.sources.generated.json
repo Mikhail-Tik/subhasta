@@ -9,6 +9,15 @@
   "host": "facsimile"
  },
  {
+  "id": "a-de-segyur-a-de-s-gur-a10c18",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "А. де Сегюр (A. de Ségur)",
+  "title": "Vie du comte Rostopchine, gouverneur de Moscou en 1812. Paris: Bray et Retaux, 1871",
+  "year": 1871,
+  "url": "https://archive.org/details/vieducomterosto00rostgoog",
+  "host": "facsimile"
+ },
+ {
   "id": "a-i-mikhailovskii-danilevski-6d665c",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "А. И. Михайловский-Данилевский",
@@ -124,6 +133,14 @@
   "host": "official_site"
  },
  {
+  "id": "bolshaya-rossiiskaya-entsikl-6808dd",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Большая российская энциклопедия",
+  "title": "Тучковы",
+  "url": "https://old.bigenc.ru/domestic_history/text/4212155",
+  "host": "official_site"
+ },
+ {
   "id": "bolshaya-rossiiskaya-entsikl-731fd9",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Большая российская энциклопедия",
@@ -227,6 +244,15 @@
   "title": "История нашествия императора Наполеона на Россию в 1812 году. Ч. 1. СПб., 1837",
   "year": 1837,
   "url": "https://archive.org/details/IstorijanashestvijaimperatoraNapoleonana71",
+  "host": "facsimile"
+ },
+ {
+  "id": "d-planket-barton-d-plunket-b-32f513",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Д. Планкет Бартон (D. Plunket Barton)",
+  "title": "Bernadotte and Napoleon, 1763–1810. London: J. Murray, 1921",
+  "year": 1921,
+  "url": "https://archive.org/details/cu31924028418527",
   "host": "facsimile"
  },
  {
@@ -417,6 +443,14 @@
   "authorOrInstitution": "Fondation Napoléon (Париж)",
   "title": "Talleyrand-Périgord, Charles-Maurice de, prince de Bénévent, homme d’État",
   "url": "https://www.napoleon.org/histoire-des-2-empires/biographies/talleyrand-perigord-charles-maurice-de-1757-1838-prince-de-benevent-homme-detat/",
+  "host": "academic_edition"
+ },
+ {
+  "id": "fondation-napol-on-parizh-c4ea94",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "Macdonald, Etienne-Jacques-Joseph-Alexandre",
+  "url": "https://www.napoleon.org/en/history-of-the-two-empires/biographies/macdonald-etienne-jacques-joseph-alexandre/",
   "host": "academic_edition"
  },
  {
@@ -691,6 +725,15 @@
   "title": "История царствования императора Александра I и России в его время. Т. 4. СПб., 1869",
   "year": 1869,
   "url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand60",
+  "host": "facsimile"
+ },
+ {
+  "id": "m-p-pogodin-e41673",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "М. П. Погодин",
+  "title": "Николай Михайлович Карамзин, по его сочинениям, письмам и отзывам современников. Ч. 2. М., 1866",
+  "year": 1866,
+  "url": "https://archive.org/details/nikolajmihajlovichkaramzinpoegosochinen81",
   "host": "facsimile"
  },
  {
@@ -1599,6 +1642,15 @@
   "year": 1812,
   "url": "https://www.borodino.ru/wp-content/uploads/2017/08/10_zhmodikov.pdf",
   "host": "museum"
+ },
+ {
+  "id": "zh-e-makdonald-izd-k-russe-c-9a750a",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Ж.-Э. Макдональд; изд. К. Руссе (C. Rousset)",
+  "title": "Recollections of Marshal Macdonald, Duke of Tarentum. Vol. I. New York: Scribner, 1892",
+  "year": 1892,
+  "url": "https://archive.org/details/recollectionsma04unkngoog",
+  "host": "facsimile"
  },
  {
   "id": "zhermena-de-stal-25ce28",

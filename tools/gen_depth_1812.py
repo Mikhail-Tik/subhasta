@@ -224,7 +224,7 @@ for x in R53.get('persons', []) + R71.get('persons', []):
         rec['provenance'] += [cite53([q]) for q in x['role_sources'][1:] + x['life_sources']]
     people.append(rec); ids.add(rec['id'])
     if x.get('stops'): stops_of[x['id']] = stops53(x['stops'])
-for x in R53.get('extra_stops', []):
+for x in R53.get('extra_stops', []) + R71.get('extra_stops', []):
     stops_of[x['person_id']] = sorted(stops_of.get(x['person_id'], []) + stops53(x['stops']), key=lambda q: q['from'])
 for rec in people:
     if stops_of.get(rec['id']): rec['stops'] = stops_of[rec['id']]

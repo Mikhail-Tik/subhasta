@@ -170,6 +170,42 @@
    "author_or_institution": "Fondation Napoléon (Париж)",
    "title": "Metternich-Winneburg, Clément-Wenceslas-Lothaire, prince de (1773–1859), diplomate et homme politique autrichien",
    "read_url": "https://www.napoleon.org/histoire-des-2-empires/biographies/metternich-winneburg-clement-wenceslas-lothaire-prince-de-1773-1859-diplomate-homme-politique-autrichien/"
+  },
+  "pogodin-karamzin-t2": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "М. П. Погодин",
+   "title": "Николай Михайлович Карамзин, по его сочинениям, письмам и отзывам современников. Ч. 2. М., 1866",
+   "read_url": "https://archive.org/details/nikolajmihajlovichkaramzinpoegosochinen81"
+  },
+  "segur-rostopchine-1871": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "А. де Сегюр (A. de Ségur)",
+   "title": "Vie du comte Rostopchine, gouverneur de Moscou en 1812. Paris: Bray et Retaux, 1871",
+   "read_url": "https://archive.org/details/vieducomterosto00rostgoog"
+  },
+  "macdonald-recollections-1892": {
+   "source_type": "memoir",
+   "author_or_institution": "Ж.-Э. Макдональд; изд. К. Руссе (C. Rousset)",
+   "title": "Recollections of Marshal Macdonald, Duke of Tarentum. Vol. I. New York: Scribner, 1892",
+   "read_url": "https://archive.org/details/recollectionsma04unkngoog"
+  },
+  "fn-macdonald": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "Macdonald, Etienne-Jacques-Joseph-Alexandre",
+   "read_url": "https://www.napoleon.org/en/history-of-the-two-empires/biographies/macdonald-etienne-jacques-joseph-alexandre/"
+  },
+  "bre-tuchkovy": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Большая российская энциклопедия",
+   "title": "Тучковы",
+   "read_url": "https://old.bigenc.ru/domestic_history/text/4212155"
+  },
+  "barton-bernadotte-1921": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Д. Планкет Бартон (D. Plunket Barton)",
+   "title": "Bernadotte and Napoleon, 1763–1810. London: J. Murray, 1921",
+   "read_url": "https://archive.org/details/cu31924028418527"
   }
  },
  "persons": [
@@ -512,7 +548,42 @@
      "quote": "Скончался 22 мая (3 июня) 1826 года в Таврическом дворце в Санкт-Петербурге."
     }
    ],
-   "stops": []
+   "stops": [
+    {
+     "from_ns": "1811-03-27",
+     "to_ns": "1811-03-31",
+     "place_ru": "Тверь",
+     "lat": 56.8603,
+     "lng": 35.9035,
+     "what_ru": "пять дней при Александре I; накануне отъезда государя, 18 (30) марта, читает ему «Историю»",
+     "sources": [
+      {
+       "edition": "pogodin-karamzin-t2",
+       "page": "78",
+       "flag": "V",
+       "quote": "Государь пробылъ въ Твери пять дней, отъ 15 до 19, включительно.",
+       "note": "ст. ст.; с. 79: «Наканунѣ отъѣзда Государева, 18 Марта»"
+      }
+     ]
+    },
+    {
+     "from_ns": "1812-09-13",
+     "to_ns": "1812-09-14",
+     "place_ru": "Москва",
+     "lat": 55.752,
+     "lng": 37.6175,
+     "what_ru": "уезжает из Москвы, когда её оставляет армия",
+     "sources": [
+      {
+       "edition": "pogodin-karamzin-t2",
+       "page": "102",
+       "flag": "V",
+       "quote": "Выѣхалъ изъ Москвы въ тотъ день, когда наша армія предала ее въ жертву непріятелю",
+       "note": "письмо к Дмитриеву от 11 октября 1812; там же: «Я жилъ тамъ до 1-го Сентября»"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "pushkin",
@@ -1459,6 +1530,107 @@
        "page": "",
        "flag": "S",
        "quote": "He arrived in Paris on 4 August, 1806."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "extra_stops": [
+  {
+   "person_id": "rostopchin",
+   "stops": [
+    {
+     "from_ns": "1812-09-14",
+     "place_ru": "Москва, Рязанская застава",
+     "lat": 55.727,
+     "lng": 37.692,
+     "what_ru": "покидает Москву при вступлении французов",
+     "sources": [
+      {
+       "edition": "segur-rostopchine-1871",
+       "page": "",
+       "flag": "S",
+       "quote": "c'était le 14 septembre 1812, vers onze heures de la matinée",
+       "note": "с. 213–215; дата у автора по новому стилю"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "person_id": "macdonald",
+   "stops": [
+    {
+     "from_ns": "1812-12-31",
+     "place_ru": "Тильзит",
+     "lat": 55.081,
+     "lng": 21.887,
+     "what_ru": "узнаёт, что прусский корпус Йорка ушёл от него",
+     "sources": [
+      {
+       "edition": "macdonald-recollections-1892",
+       "page": "",
+       "flag": "S",
+       "quote": "it was the 31st of December — Marion, Colonel of Engineers, came to the Marshal",
+       "note": "вступительная статья издателя, с. 61–62"
+      }
+     ]
+    },
+    {
+     "from_ns": "1813-10-19",
+     "place_ru": "Лейпциг, река Эльстер",
+     "lat": 51.343,
+     "lng": 12.36,
+     "what_ru": "после взрыва моста спасается вплавь",
+     "sources": [
+      {
+       "edition": "fn-macdonald",
+       "page": "",
+       "flag": "S",
+       "quote": "Escaped by swimming the Elster, 19 October, 1813"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "person_id": "a-tuchkov",
+   "stops": [
+    {
+     "from_ns": "1812-09-07",
+     "place_ru": "средняя Семёновская флешь",
+     "lat": 55.516,
+     "lng": 35.836,
+     "what_ru": "погибает в Бородинском сражении",
+     "sources": [
+      {
+       "edition": "bre-tuchkovy",
+       "page": "",
+       "flag": "S",
+       "quote": "погиб в Бородинском сражении 1812 у средней Семёновской флеши",
+       "note": "в статье: «26.8(7.9).1812»"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "person_id": "charles-xiii",
+   "stops": [
+    {
+     "from_ns": "1810-07-21",
+     "place_ru": "Эребру",
+     "lat": 59.274,
+     "lng": 15.215,
+     "what_ru": "приезжает на риксдаг, который выберет наследником Бернадота",
+     "sources": [
+      {
+       "edition": "barton-bernadotte-1921",
+       "page": "",
+       "flag": "S",
+       "quote": "The King, Charles XIII, arrived at Orebro on the 21st July ; and on the 25th July the Diet assembled.",
+       "note": "гл. XLV «The Election at Orebro»"
       }
      ]
     }
