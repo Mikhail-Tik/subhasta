@@ -90,6 +90,8 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
   let goal: THREE.Vector2 | null = null;
   /* the thing in hand: the eye holds still and the drags turn the thing */
   let frozen = false;
+  /* a pinch with the thing in hand goes to the hand (index.ts): k < 1 brings it nearer */
+  let onPinch: ((k: number) => void) | null = null;
 
   const aimAt = (from: THREE.Vector3, at: THREE.Vector3): [number, number] => {
     const dx = at.x - from.x, dy = at.y - from.y, dz = at.z - from.z;
@@ -126,8 +128,17 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
     const dx = e.clientX - old[0], dy = e.clientY - old[1];
     dragged += Math.abs(dx) + Math.abs(dy);
     if (pointers.size > 1) {
-      /* two fingers: forward and back, as a walk */
-      speedZ = THREE.MathUtils.clamp(speedZ - dy * 0.05, -1, 1);
+      /* two fingers: a pinch (their spread changes more than they move together) zooms — the thing in hand, the orbit, or the
+         lens; otherwise forward and back, as a walk */
+      const other = [...pointers].find(([id]) => id !== e.pointerId)?.[1];
+      const was = other ? Math.hypot(old[0] - other[0], old[1] - other[1]) : 0;
+      const now = other ? Math.hypot(e.clientX - other[0], e.clientY - other[1]) : 0;
+      if (other && was > 24 && Math.abs(now - was) > 0.6 * Math.abs(dy)) {
+        const k = THREE.MathUtils.clamp(was / Math.max(1, now), 0.8, 1.25);
+        if (frozen) onPinch?.(k);
+        else if (orbit) orbit.wantR = THREE.MathUtils.clamp(orbit.wantR * k, 0.25, 3);
+        else if (!flying) wantFov = THREE.MathUtils.clamp(wantFov * k, 24, 75);
+      } else speedZ = THREE.MathUtils.clamp(speedZ - dy * 0.05, -1, 1);
     } else if (frozen) {
       /* the thing in hand takes the drag (field3d/room/index.ts) */
     } else if (orbit) {
@@ -186,6 +197,8 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal) {
     },
     /** the thing in hand: the eye holds still while the drags turn the thing */
     freeze(on: boolean) { frozen = on; if (on) { keys.clear(); goal = null; } },
+    /** where a pinch goes while the eye is frozen (the thing in hand) */
+    pinch(fn: ((k: number) => void) | null) { onPinch = fn; },
     /** a new space: its walls, its ceiling; the eye flies to its first pose */
     enter(b: Bounds, eye: THREE.Vector3, aim: THREE.Vector3, lens: number) {
       bounds = b;

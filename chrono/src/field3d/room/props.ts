@@ -973,3 +973,19 @@ export const FEEL: Record<string, Feel> = {
   easel: 'wood', posthorn: 'metal', snuffbox: 'metal', orangetree: 'wood',
   ...SCENE_FEEL,
 };
+
+/** a flat thing's axes in its own frame (a page, a letter, a book, a slate): its thin side, its long side, the side across, and the
+    long side's length in metres; null for a thing that is not flat (its thinnest side is over 30 % of the middle one) */
+export function readingFace(geometry: THREE.BufferGeometry): { thin: THREE.Vector3; long: THREE.Vector3; across: THREE.Vector3; length: number } | null {
+  geometry.computeBoundingBox();
+  const size = geometry.boundingBox!.getSize(new THREE.Vector3());
+  const axes = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)];
+  const order = [0, 1, 2].sort((a, b) => size.getComponent(a) - size.getComponent(b));
+  const [i0, i1, i2] = order as [number, number, number];
+  if (size.getComponent(i0) > 0.3 * size.getComponent(i1) || size.getComponent(i2) <= 0) return null;
+  const thin = axes[i0]!.clone(), long = axes[i2]!.clone();
+  /* the face that was up (a page lying on a desk) or towards the room (a letter on a wall) turns to the eye */
+  if (i0 === 2) thin.negate();
+  const across = new THREE.Vector3().crossVectors(long, thin);
+  return { thin, long, across, length: size.getComponent(i2) };
+}

@@ -18,6 +18,29 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **Investor plan, stage 0 (21 Dec 2026) — the hand, the bar, the first seconds (1:1 scenes; no schema change).** The plan
+  is the owner's doc «ChronoGlobe: план до показа инвесторам» (https://claude.ai/artifact/76a2s6aAjGMZSbMex9X14r): stages 0–4, the
+  flagship «Петербург Достоевского 1866» proposed, six decisions asked (schema 2.7: weather, senses, economy, read, beats, sounds;
+  the flagship; CC0 recorded sound; a sources-only «ask the thing»; Wien Geschichte Wiki; a pilot). Done here:
+  - **The hand.** A flat thing (its thinnest side under 30 % of the middle one: a letter, a page, a book, a sheet of bark) comes up
+    with its face to the eye, its long side upright, a slight lean, no spin, its long side half the screen's height
+    (`readingFace` in `room/props.ts`, tested); the hand sits in the free part of the screen, left of the open sheet on a wide one.
+    Before, the fair copy of «Борис Годунов» and the «Русский вестник» came up edge-on.
+  - **Pinch.** Two fingers apart/together zoom the thing in hand, the orbit or the lens (`camera.ts`); the hint promised it.
+  - **The bar** is centred in the free width (left of the open sheet from 960 px), as wide as its buttons; it no longer caps at half
+    the screen and runs into the sheet. On a phone a fade at its right edge says it scrolls. Still two rows at 1280 px: one row
+    needs the spaces in a menu (stage 3, one design language).
+  - **The first seconds.** Every thing not yet looked at keeps a small breathing gold point over it, seen from across a square
+    (48 m in its space); pointed at, it opens into its caption; the points left say what is still to find. One line above the bar
+    («Нажмите на золотую точку — вещь можно взять в руки») until the first thing is taken.
+  - Found by the four analyses and not yet fixed (the plan's stages 1–3): snow drawn by month without a weather record (Pushkin
+    1825, Petrograd, Mendeleev, Lomonosov — against §8), props all one material, ceremonies with 2–5 figures, no world edge,
+    Borodino at 10:00 grey slabs in software rendering (check on a GPU), `timemachine` part 864/1000 KB.
+  - Checks: `tsc`; vitest 469 green; `npm run check`'s measure ran to the end here (≈ 40 min, alone): every row ok but three that
+    were already red on main before this change (the first screen's parts are untouched by it): **first screen 1557 KB > 1500**
+    (`core.json` 313 → 414 KB and `index.js` 808 → 815 KB with the epoch 1789–1815 of v70–v71), **with the relief 1823 > 1800**,
+    **titles over the globe 15.2 % > 15 %** (t = 0.25). Next: move the epoch's people and passages out of `core.json` into a part read
+    on opening, then re-measure.
 - **v73 (21 Dec 2026): ChronoGlobe — the epoch read on a real screen, and seven more voices.** The reading room's epoch pages
   were looked at in headless Chromium at 1920 × 1080 (`@sparticuz/chromium` outside the repo): people, «Эпоха», «В это же
   время» of the prologue read cleanly; stops no longer repeat their place, chapter rows of the epoch page date like events.

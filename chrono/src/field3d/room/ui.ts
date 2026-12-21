@@ -155,8 +155,14 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
   sheet.hidden = true;
   sheet.setAttribute('aria-live', 'polite');
   const toast = el('p', 'rm-toast');
+  /* the first seconds: one line that says what to do; it goes once the first thing is taken */
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const coach = el('p', 'rm-coach', coarse ? 'Коснитесь золотой точки — вещь можно взять в руки' : 'Нажмите на золотую точку — вещь можно взять в руки');
+  coach.setAttribute('aria-live', 'polite');
   toast.hidden = true;
-  root.append(head, marks, quest, sheet, toast, bar);
+  root.append(head, marks, quest, sheet, toast, coach, bar);
+  /* the bar's height (one row or two) keeps the line of the first seconds just above it */
+  if (typeof ResizeObserver === 'function') new ResizeObserver(() => root.style.setProperty('--bar-h', `${bar.offsetHeight}px`)).observe(bar);
   host.append(root);
 
   let current: SandboxState = { space: scene.spaces[0]!.id, lens: '', horizon: 'then', hour: null, acts: {}, looked: [] };
@@ -320,6 +326,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
         if (!seenEggs.has(e.id)) { seenEggs.add(e.id); if (prevLooked.length < state.looked.length) flash(`Находка: ${e.title}`); }
       }
       held = holding;
+      coach.hidden = state.looked.length > 0 || !!holding;
       const item = scene.items.find((i) => i.id === holding);
       root.dataset.hand = String(inHand);
       if (item) showItem(item, inHand);
@@ -327,12 +334,16 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       if (!holding) showHorizon(state.horizon);
     },
     /** the marks follow their things on the screen; under a lens only the lens's own, always the one pointed at */
-    project(points: Map<string, { x: number; y: number; visible: boolean; glow: number }>, hover: string) {
+    project(points: Map<string, { x: number; y: number; visible: boolean; seen?: boolean; glow: number }>, hover: string) {
       for (const [id, m] of markOf) {
         const p = points.get(id);
-        const show = !!p?.visible && !held && (id === hover || (p?.glow ?? 0) >= 1);
-        m.hidden = !show;
-        if (show) m.style.transform = `translate(${p!.x.toFixed(1)}px,${p!.y.toFixed(1)}px)`;
+        const label = !!p?.visible && !held && (id === hover || (p?.glow ?? 0) >= 1);
+        /* a thing not yet looked at keeps a small gold point over it: what can be taken is seen at once, and the points that are
+           left say what is still to find */
+        const dot = !label && !!(p?.seen ?? p?.visible) && !held && !current.looked.includes(id);
+        m.hidden = !label && !dot;
+        if (dot) m.dataset.dot = ''; else delete m.dataset.dot;
+        if (label || dot) m.style.transform = `translate(${p!.x.toFixed(1)}px,${p!.y.toFixed(1)}px)`;
       }
     },
     setQuality(q: string) { quality.value = q; },

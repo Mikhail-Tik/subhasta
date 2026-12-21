@@ -18,7 +18,7 @@ import { declination } from '../../core/sun';
 import { FrameGate, softwareRenderer } from '../shared/frameGate';
 import { preference, remember, Resolution, tiers, type Quality } from '../shared/quality';
 import { buildFabric } from './fabric';
-import { SHAPES } from './props';
+import { SHAPES, readingFace } from './props';
 import { EYE, roomCamera, spring, type Bounds } from './camera';
 import { createRoomSound } from './sound';
 import { roomUi, type Stop } from './ui';
@@ -39,6 +39,7 @@ export const yearLabel = (year: number): string => (year < 0 ? `${-year} до н
 const D2R = Math.PI / 180;
 /** a thing larger than this (its half-diagonal, metres) is looked at where it stands, not taken into the hand: a hearth, a pithos */
 export const HAND_MAX = 0.9;
+
 
 /** The sun in the scene's own axes (x east, y up, z south) at a local solar hour; its height in degrees. */
 export function sunLocal(dateIso: string, hour: number, lat: number): { dir: THREE.Vector3; altitude: number } {
@@ -239,6 +240,9 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
   };
   const handVk = { v: 0 }, handSpin = new THREE.Vector2(), handQ = new THREE.Quaternion();
   const handHome = new THREE.Vector3(), handHomeQ = new THREE.Quaternion();
+  /* a flat thing (a letter, a page, a book, a birch-bark sheet) comes up with its face to the eye and its long side upright, sized
+     to half the screen's height; the hand sits in the free part of the screen, left of the open sheet on a wide screen */
+  let handFace = 0, handShiftPx = 0;
   let sound: ReturnType<typeof createRoomSound> | undefined, audible = false;
   let switching = false, seconds = 0, previous = 0, frame = 0, maxCalls = 0, dirty = true, doorAt = 0;
   const paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -353,6 +357,17 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     handQ.copy(camera.quaternion).invert().multiply(t.mesh.quaternion);
     handSpin.set(0, 0.6);
     handDist = 0.62;
+    handFace = 0;
+    const face = readingFace(t.mesh.geometry);
+    if (face) {
+      /* rows of the turn = the thing's own axes: its thin side towards the eye, its long side up, a slight lean for depth */
+      handQ.setFromRotationMatrix(new THREE.Matrix4().makeBasis(face.across, face.long, face.thin).transpose())
+        .premultiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.22, 0.18, 0)));
+      handSpin.set(0, 0);
+      handFace = face.length;
+    }
+    const sheetBox = host.querySelector<HTMLElement>('.rm-sheet:not([hidden])')?.getBoundingClientRect();
+    handShiftPx = sheetBox && host.clientWidth >= 960 ? (host.getBoundingClientRect().right - sheetBox.left) / 2 : 0;
     t.mesh.castShadow = false;
     renderer.shadowMap.needsUpdate = true;
     eye.freeze(true);
@@ -464,6 +479,8 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     handSpin.x += e.movementY * 0.012; handSpin.y += e.movementX * 0.012;
   }, { signal });
   canvas.addEventListener('wheel', (e) => { if (inHand) handDist = THREE.MathUtils.clamp(handDist * (1 + e.deltaY * 0.001), 0.38, 1.1); }, { passive: true, signal });
+  /* two fingers apart bring the thing in hand nearer; together, further */
+  eye.pinch((k) => { if (inHand) { handDist = THREE.MathUtils.clamp(handDist * k, 0.38, 1.1); dirty = true; } });
   canvas.addEventListener('pointerup', (e) => {
     if (eye.dragged > 6 || inHand) return;
     const id = pick(e);
@@ -479,7 +496,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
     if (e.code === 'KeyH' && holding) { if (inHand) putBack(); else toHand(); ui.show(state, holding, inHand); }
   }, { signal });
 
-  const points = new Map<string, { x: number; y: number; visible: boolean; glow: number }>();
+  const points = new Map<string, { x: number; y: number; visible: boolean; seen: boolean; glow: number }>();
   const p = new THREE.Vector3();
   function project() {
     const w = host.clientWidth, h = host.clientHeight;
@@ -488,8 +505,11 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
       p.copy(t.centre); p.y += t.size * 0.9;
       const d = p.distanceTo(camera.position);
       p.project(camera);
-      const visible = p.z < 1 && Math.abs(p.x) < 1.05 && Math.abs(p.y) < 1.05 && d < 14 && (item.space === state.space || d < 6);
-      points.set(item.id, { x: (p.x * 0.5 + 0.5) * w, y: (-p.y * 0.5 + 0.5) * h, visible, glow: glow(item, state.lens) });
+      const onScreen = p.z < 1 && Math.abs(p.x) < 1.05 && Math.abs(p.y) < 1.05;
+      const visible = onScreen && d < 14 && (item.space === state.space || d < 6);
+      /* the gold point of a thing still to find is seen from further: across a square, not only at arm's length */
+      const seen = onScreen && (item.space === state.space ? d < 48 : d < 6);
+      points.set(item.id, { x: (p.x * 0.5 + 0.5) * w, y: (-p.y * 0.5 + 0.5) * h, visible, seen, glow: glow(item, state.lens) });
     }
     ui.project(points, hover);
   }
@@ -524,8 +544,11 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
       const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(handSpin.x * dt, handSpin.y * dt, 0));
       handQ.premultiply(q);
       handSpin.multiplyScalar(Math.exp(-dt * 3.2));
-      const fit = THREE.MathUtils.clamp(0.16 / Math.max(0.03, t.size), 0.08, 3);
-      const before = new THREE.Vector3(0, -0.03, -handDist).applyQuaternion(camera.quaternion).add(camera.position);
+      /* the height the eye sees at the hand's distance: a flat thing's long side takes half of it */
+      const seen = 2 * handDist * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+      const fit = THREE.MathUtils.clamp(handFace ? (0.5 * seen) / handFace : 0.16 / Math.max(0.03, t.size), 0.08, 3);
+      const shift = -handShiftPx * (seen / Math.max(1, host.clientHeight));
+      const before = new THREE.Vector3(shift, -0.03, -handDist).applyQuaternion(camera.quaternion).add(camera.position);
       /* the mesh's origin is its foot: hold it by its centre */
       const centreOff = new THREE.Vector3().subVectors(t.centre, handHome).applyQuaternion(handHomeQ.clone().invert());
       const qWorld = camera.quaternion.clone().multiply(handQ);
