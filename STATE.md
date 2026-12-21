@@ -18,6 +18,16 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v71 (21 Dec 2026): ChronoGlobe — the people of the epoch and seven more scenes of 1812.** Seven campaign scenes drawn
+  from the 1812 chronicle (Saltanovka, Ostrovno, Kobrin, Klyastitsy, Krasnoe, Shevardino, Vyazma): the film is 80 scenes,
+  1256 s. Fifteen people of 1789–1815 join the reading room with sourced lives, roles and dated stops on the globe —
+  Suvorov, Ushakov, Speransky, Karamzin, Pushkin, Zhukovsky, Neverovsky, Kulnev, Nelson, Wellington, Moreau, Yorck,
+  Diebitsch, Talleyrand, Metternich (52 people, 129 stops). Register `data/research/v71/persons_epoch.json` (the v53 form;
+  every role line and both life dates keep their own quote: Президентская библиотека, История.РФ, БРЭ, Fondation Napoléon,
+  RMG, National Army Museum — `nam.ac.uk` added to the whitelist); `tools/gen_depth_1812.py` reads v53 and v71 and lends
+  v71 the v70 editions by key. Twelve epoch scenes now name their people, so Yorck and Neverovsky also become the commanders
+  of their forces. A person outside the war reads «Современники эпохи» in the room. Open: the dates napoleon.org gives
+  for Möckern, Wartenburg and Metternich's Dresden talk are kept out of the stops until checked.
 - **v70 (21 Dec 2026): ChronoGlobe — the epoch 1789–1815 as one whole, with passages «привело к».** The film grows from 41 to 73
   scenes (1158 s): Corfu, Suvorov in Italy and the Alps, 1801, Enghien, Ulm, Trafalgar, Jena, the Berlin decree, war with Turkey,
   Eylau, Madrid and Bailén, Wagram, Schönbrunn, the State Council, the Austrian marriage, Oldenburg, Karamzin's note, the Lyceum,
