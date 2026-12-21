@@ -705,7 +705,14 @@
   "medium": "lithograph (album plate, leaf 61 x 76 cm), from 'Vospominanie ob Otechestvennoi voinie 1812 g.' (presentation copy to Alexander III)",
   "id": "*QDZ+++ (Scotti. Vospominanie ob Otechestvennoi voinie 1812 g.); image id 1225396",
   "why": "Exactly the Tarutino battle of 6 (18) Oct; one of very few Tarutino pictures with open rights",
-  "rights_read": "The New York Public Library believes that this item is in the public domain under the laws of the United States, but did not make a determination as to its copyright status under the copyright laws of other countries."
+  "rights_read": "The New York Public Library believes that this item is in the public domain under the laws of the United States, but did not make a determination as to its copyright status under the copyright laws of other countries.",
+  "crop": [
+   0.07,
+   0,
+   1,
+   1
+  ],
+  "rotate": 90
  },
  {
   "key": "nypl-510d47df-8354-a3d9-e040-e00a18064a99-pobeda-pri-malom-iaroslavtse-12-oktiabri",
@@ -722,7 +729,14 @@
   "medium": "lithograph (album plate, leaf 61 x 76 cm), from 'Vospominanie ob Otechestvennoi voinie 1812 g.' (presentation copy to Alexander III)",
   "id": "*QDZ+++ (Scotti. Vospominanie ob Otechestvennoi voinie 1812 g.); image id 1225399",
   "why": "Exactly Maloyaroslavets 12 (24) Oct 1812; large scan",
-  "rights_read": "The New York Public Library believes that this item is in the public domain under the laws of the United States, but did not make a determination as to its copyright status under the copyright laws of other countries."
+  "rights_read": "The New York Public Library believes that this item is in the public domain under the laws of the United States, but did not make a determination as to its copyright status under the copyright laws of other countries.",
+  "crop": [
+   0.07,
+   0,
+   1,
+   1
+  ],
+  "rotate": 90
  },
  {
   "key": "nypl-510d47df-835b-a3d9-e040-e00a18064a99-razbitie-napoleona-pri-pereprave-cherez",
@@ -739,7 +753,13 @@
   "medium": "lithograph (album plate, leaf 61 x 76 cm), from 'Vospominanie ob Otechestvennoi voinie 1812 g.' (presentation copy to Alexander III)",
   "id": "*QDZ+++ (Scotti. Vospominanie ob Otechestvennoi voinie 1812 g.); image id 1225406",
   "why": "Exactly the Berezina crossing; Russian commemorative view; large scan",
-  "rights_read": "The New York Public Library believes that this item is in the public domain under the laws of the United States, but did not make a determination as to its copyright status under the copyright laws of other countries."
+  "rights_read": "The New York Public Library believes that this item is in the public domain under the laws of the United States, but did not make a determination as to its copyright status under the copyright laws of other countries.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.925
+  ]
  },
  {
   "key": "pm-160024308-le-congr-s-de-vienne",
@@ -872,7 +892,13 @@
   "medium": "etching, hand-coloured, 245 × 352 mm",
   "id": "RP-P-1908-2214",
   "why": "Colour British caricature Dec 1813: allies bathe Napoleon in water heated by the flames of Moscow, a Cossack bleeds him, Alexander I present — Moscow fire → Leipzig link.",
-  "rights_read": "Public domain — Linked Art record subject_to: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ (image: Public Domain Mark 1.0 https://creativecommons.org/publicdomain/mark/1.0/)"
+  "rights_read": "Public domain — Linked Art record subject_to: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ (image: Public Domain Mark 1.0 https://creativecommons.org/publicdomain/mark/1.0/)",
+  "crop": [
+   0,
+   0,
+   1,
+   0.875
+  ]
  },
  {
   "key": "rijks-200437414-kaart-van-oorlogs-tooneel-in-1805-kaart",
@@ -889,7 +915,13 @@
   "medium": "etching and engraving, partly hand-coloured, 310 × 360 mm",
   "id": "RP-P-1911-3557",
   "why": "Contemporary (1806) hand-coloured map of the 1805 campaign with French, Austrian and Russian routes and an inset of the battle lines at Austerlitz, 2 Dec 1805 — ideal opening map for the chapter.",
-  "rights_read": "Public domain — image: Public Domain Mark 1.0 https://creativecommons.org/publicdomain/mark/1.0/ (Linked Art record); metadata CC0 1.0"
+  "rights_read": "Public domain — image: Public Domain Mark 1.0 https://creativecommons.org/publicdomain/mark/1.0/ (Linked Art record); metadata CC0 1.0",
+  "crop": [
+   0,
+   0,
+   1,
+   0.895
+  ]
  },
  {
   "key": "rijks-200466187-de-inneming-en-verbranding-van-moscou-la",
@@ -967,6 +999,44 @@
   "id": "2011.136.1",
   "why": "Colour oil painted 14 years after the event from eyewitness accounts: Ney leading the frozen remnants (YUAG/YCBA texts tie it to the Berezina). 7911×6203 px, CC0 — the strongest colour image of the retreat found.",
   "rights_read": "Manifest rights: https://creativecommons.org/publicdomain/zero/1.0/ ; Copyright Statement: \"Public domain\"; Image Use Rights: \"No Copyright - United States\""
+ },
+ {
+  "key": "aic-117961-army-march-on-the-vyazma-plain-on-28-aug",
+  "src": "aic:117961",
+  "for": [
+   "ch:03-borodino",
+   "war-and-peace-1812#6"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Army march on the Vyazma plain on 28 August, from Albrecht Adam's Picturesque and military journey from Willenberg to Moscow",
+   "ru": "Марш армии по Вяземской равнине 28 августа (Альбрехт Адам, «Живописное и военное путешествие от Виленберга до Москвы»)"
+  },
+  "date": "1827",
+  "medium": "lithograph",
+  "id": null,
+  "why": "Albrecht Adam rode with Eugène's IV Corps in 1812 and drew on the march: an eyewitness.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
+ },
+ {
+  "key": "aic-118017-general-view-of-moscow-from-the-sparrow",
+  "src": "aic:118017",
+  "for": [
+   "ch:04-moscow",
+   "home-front-1812#16"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "General view of Moscow from the Sparrow Hills, from Views of Moscow",
+   "ru": "Общий вид Москвы с Воробьёвых гор (из альбома «Виды Москвы»)"
+  },
+  "date": "1833",
+  "medium": "lithograph",
+  "id": null,
+  "why": "Moscow rebuilt after 1812, seen from where Napoleon first saw it.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
  },
  {
   "key": "brown-224467-entr-e-fran-aise-dans-la-ville-de-moscou",
@@ -1293,7 +1363,13 @@
   "medium": "ink and watercolour, album leaf",
   "id": "bdr:9s4evktb",
   "why": "Eyewitness sketch in occupied Moscow: group of civilians; vignette for a lithograph.",
-  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'",
+  "crop": [
+   0.258,
+   0.16,
+   0.793,
+   0.78
+  ]
  },
  {
   "key": "brown-m5kt3tdv-auf-dem-schlachtenfeld-von-ostrown",
@@ -1310,7 +1386,13 @@
   "medium": "watercolour, album sketch, 16 x 10 cm",
   "id": "b61658765",
   "why": "Eyewitness watercolour by Faber du Faur on the Ostrovno battlefield: dead soldier, bivouac, cooking; sketch for the lithograph 'Bei Ostrowno, den 1. August 1812'. Colour, small sheet.",
-  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'",
+  "crop": [
+   0.195,
+   0.195,
+   0.67,
+   0.825
+  ]
  },
  {
   "key": "brown-mvujkhc9-vor-sharvardino-bei-mojaisk-17-sept-1812",
@@ -1329,7 +1411,13 @@
   "medium": "ink and watercolour, album leaf",
   "id": "bdr:mvujkhc9",
   "why": "Eyewitness sketch: dead and wounded on the Shevardino/Borodino field, landscape below; preparatory for lithographs. Colour.",
-  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'",
+  "crop": [
+   0.155,
+   0.272,
+   0.818,
+   0.805
+  ]
  },
  {
   "key": "brown-ufvcjhjd-smolensk-18-aug",
@@ -1348,7 +1436,13 @@
   "medium": "ink and watercolour, album leaf",
   "id": "bdr:ufvcjhjd",
   "why": "Eyewitness sketch made at Smolensk on the day of the assault: girl carrying water, town vignette; vignettes for two Smolensk lithographs. Colour.",
-  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'",
+  "crop": [
+   0.308,
+   0.205,
+   0.765,
+   0.772
+  ]
  },
  {
   "key": "europeana-2021009-166144185f0ee861fc77cdbf594ab41c-viaporin-pommitus-1808-tussipiirustus",
@@ -1461,6 +1555,102 @@
   "rights_read": "Library of Congress, Geography and Map Division — rights field: \"…free to use and reuse unless a Rights Advisory statement is present that indicates otherwise.\" (no rights_advisory present)"
  },
  {
+  "key": "loc-2018679973-the-shevardino-redoubt-seen-from-the-bel",
+  "src": "loc:2018679973",
+  "for": [
+   "ch:03-borodino",
+   "war-and-peace-1812#7"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "The Shevardino redoubt, seen from the bell tower of the Spaso-Borodino convent",
+   "ru": "Шевардинский редут. Общий вид с колокольни Спасо-Бородинского монастыря"
+  },
+  "date": "1911",
+  "medium": "colour photograph",
+  "id": null,
+  "why": "The redoubt fought for on 24 August (5 September), the day before the eve of Borodino.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
+ },
+ {
+  "key": "loc-2018679974-gorki-village-the-place-from-which-kutuz",
+  "src": "loc:2018679974",
+  "for": [
+   "ch:03-borodino",
+   "war-and-peace-1812#8"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Gorki village: the place from which Kutuzov watched the battle",
+   "ru": "Деревня Горки: место, откуда Кутузов наблюдал за сражением"
+  },
+  "date": "1911",
+  "medium": "colour photograph",
+  "id": null,
+  "why": "Kutuzov's command post on the Gorki rise; Pierre watches the field from here in Tolstoy. The place 99 years on, for landing on the field.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
+ },
+ {
+  "key": "loc-2018679975-tatarinovo-village-where-the-dressing-st",
+  "src": "loc:2018679975",
+  "for": [
+   "ch:03-borodino",
+   "war-and-peace-1812#9"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Tatarinovo village, where the dressing station stood",
+   "ru": "Деревня Татариново, где находился перевязочный пункт"
+  },
+  "date": "1911",
+  "medium": "colour photograph",
+  "id": null,
+  "why": "The Russian dressing station behind the lines, where the wounded were carried.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
+ },
+ {
+  "key": "loc-2018679981-from-the-convent-bell-tower-the-ground-o",
+  "src": "loc:2018679981",
+  "for": [
+   "ch:03-borodino",
+   "war-and-peace-1812#9"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "From the convent bell tower: the ground over which Marshal Ney attacked Bagration's flèches",
+   "ru": "С колокольни монастыря: местность, где маршал Ней вёл атаку на Багратионовы флеши"
+  },
+  "date": "1911",
+  "medium": "colour photograph",
+  "id": null,
+  "why": "The flèches' ground; Prince Andrei's regiment stood in reserve behind Semenovskoe.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
+ },
+ {
+  "key": "loc-2018679982-from-the-bell-tower-of-the-spaso-borodin",
+  "src": "loc:2018679982",
+  "for": [
+   "ch:03-borodino",
+   "war-and-peace-1812#8",
+   "war-and-peace-1812#10"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "From the bell tower of the Spaso-Borodino convent: the Raevsky kurgan and the Semenovsky ravine",
+   "ru": "С колокольни Спасо-Бородинского монастыря: курган Раевского и Семёновский овраг"
+  },
+  "date": "1911",
+  "medium": "colour photograph",
+  "id": null,
+  "why": "The battery's hill and the ravine seen from the flèches; the ground of the central battery.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
+ },
+ {
   "key": "loc-2018680022-chudotvornaia-ikona-bozhiei-materi-odigi",
   "src": "loc:2018680022",
   "for": [
@@ -1476,6 +1666,117 @@
   "id": "LC-DIG-ppmsc-03982",
   "why": "Colour photo of the Smolensk Hodegetria icon (the copy taken from Smolensk and carried along the lines on the eve of Borodino — W&P 'the day before Borodino')",
   "rights_read": "No known restrictions on publication. For additional information on commercial use, see \"Prokudin-Gorskii Collection - Rights and Restrictions Information\" (https://hdl.loc.gov/loc.pnp/res.237.prok)"
+ },
+ {
+  "key": "loc-2018680026-krepostnaya-stena-s-bashnei-veselukha-sm",
+  "src": "loc:2018680026",
+  "for": [
+   "ch:02-smolensk",
+   "war-and-peace-1812#4",
+   "home-front-1812#2"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Krepostnaya stena s bashnei Veselukha. Smolensk",
+   "ru": "Крепостная стена с башней Веселуха. Смоленск"
+  },
+  "date": "1912",
+  "medium": "1 photograph: digital color composite from glass negative",
+  "id": "LC-DIG-ppem-01472",
+  "why": "Colour view of the Smolensk fortress wall defended in Aug 1812",
+  "rights_read": "No known restrictions on publication. For additional information on commercial use, see \"Prokudin-Gorskii Collection - Rights and Restrictions Information\" (https://hdl.loc.gov/loc.pnp/res.237.prok)",
+  "curated": true
+ },
+ {
+  "key": "loc-2018680074-kovno-dom-v-kotorom-zhil-napoleon-na-pra",
+  "src": "loc:2018680074",
+  "for": [
+   "ch:01-neman",
+   "war-and-peace-1812#0"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Kovno. Dom, v kotorom zhil Napoleon, na pravom beregu Niemana okolo plovuch. mosta",
+   "ru": "Ковно. Дом, в котором жил Наполеон, на правом берегу Немана около плавучего моста"
+  },
+  "date": "1912",
+  "medium": "1 photographic print (mounted in album); 8 x 8 cm. In album: Views of the Napoleonic campaign area, Russian Empire, LOT 10337",
+  "id": "LC-DIG-prok-02232",
+  "why": "The Neman at Kovno with the house Napoleon used and a pontoon bridge, photographed for the 1812 centenary; monochrome album print",
+  "rights_read": "No known restrictions on publication. For additional information on commercial use, see \"Prokudin-Gorskii Collection - Rights and Restrictions Information\" (https://hdl.loc.gov/loc.pnp/res.237.prok)",
+  "curated": true
+ },
+ {
+  "key": "loc-2018680081-der-studenka-v-20-v-ot-g-borisova-miesto",
+  "src": "loc:2018680081",
+  "for": [
+   "ch:07-berezina"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "der. Studenka v 20 v. ot g. Borisova. Miesto perepravy Napoleona i boia pri r. Berezine",
+   "ru": "Деревня Студёнка в 20 верстах от г. Борисова. Место переправы Наполеона и боя при р. Березине"
+  },
+  "date": "1912",
+  "medium": "1 photographic print (mounted in album); 8 x 8 cm; LOT 10337, no. 124",
+  "id": "LOT 10337, no. 124; LC-DIG-prok-02238",
+  "why": "The exact crossing place at Studianka, 1912 centenary photograph; monochrome album print",
+  "rights_read": "No known restrictions on publication. For additional information on commercial use, see \"Prokudin-Gorskii Collection - Rights and Restrictions Information\" (https://hdl.loc.gov/loc.pnp/res.237.prok)",
+  "curated": true
+ },
+ {
+  "key": "loc-2018680083-general-view-of-the-site-of-the-battle-a",
+  "src": "loc:2018680083",
+  "for": [
+   "ch:07-berezina"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "General view of the site of the battle and the crossing of the Berezina at Studenka",
+   "ru": "Общий вид места боя и переправы через р. Березину при деревне Студенке"
+  },
+  "date": "1912",
+  "medium": "colour photograph",
+  "id": null,
+  "why": "The crossing of 14–17 (26–29) November 1812, a century on.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
+ },
+ {
+  "key": "loc-2018680096-g-malo-iaroslavets-obshchii-vid-polia-bi",
+  "src": "loc:2018680096",
+  "for": [
+   "ch:06-maloyaroslavets"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "g. Malo-Iaroslavets. Obshchii vid polia bitvy s kolokolni Kazanskago sobora. Reka Luzha",
+   "ru": "г. Малоярославец. Общий вид поля битвы с колокольни Казанского собора. Река Лужа"
+  },
+  "date": "1912",
+  "medium": "1 photographic print (mounted in album); 8 x 8 cm; LOT 10337",
+  "id": "LC-DIG-prok-02253",
+  "why": "General view of the Maloyaroslavets battlefield and the Luzha river, 1912; monochrome album print",
+  "rights_read": "No known restrictions on publication. For additional information on commercial use, see \"Prokudin-Gorskii Collection - Rights and Restrictions Information\" (https://hdl.loc.gov/loc.pnp/res.237.prok)",
+  "curated": true
+ },
+ {
+  "key": "loc-2018680100-muzhsk-chernoostrovskii-monastyr-vkhodny",
+  "src": "loc:2018680100",
+  "for": [
+   "ch:06-maloyaroslavets"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Muzhsk. Chernoostrovskii monastyr. Vkhodnyia vrata, izbityia frantsuzskimi pulami. [Malo-Iaroslavets]",
+   "ru": "Мужской Черноостровский монастырь. Входные врата, избитые французскими пулями. [Малоярославец]"
+  },
+  "date": "1912",
+  "medium": "1 photographic print (mounted in album); 8 x 8 cm; LOT 10337, no. 143",
+  "id": "LOT 10337, no. 143; LC-DIG-prok-02257",
+  "why": "Monastery gate still riddled by French bullets of 1812 — a tangible trace of the battle",
+  "rights_read": "No known restrictions on publication. For additional information on commercial use, see \"Prokudin-Gorskii Collection - Rights and Restrictions Information\" (https://hdl.loc.gov/loc.pnp/res.237.prok)",
+  "curated": true
  },
  {
   "key": "loc-90708647-ouverture-des-etats-g-n-raux-versailles",
@@ -1532,6 +1833,26 @@
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
  },
  {
+  "key": "met-337191-drummer-boy-attacked-by-a-cossack",
+  "src": "met:337191",
+  "for": [
+   "ch:05-tarutino",
+   "war-and-peace-1812#20",
+   "home-front-1812#12"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Drummer Boy Attacked by a Cossack",
+   "ru": "Казак нападает на мальчика-барабанщика"
+  },
+  "date": "ca. 1817",
+  "medium": "Brush and brown wash, heightened with white, over black chalk",
+  "id": "1976.201.6",
+  "why": "Post-1815 French drawing that the Met says refers to the 1812 invasion: a Cossack rider cutting down a French drummer — partisan war, Petya's world.",
+  "rights_read": "Public Domain",
+  "curated": true
+ },
+ {
   "key": "met-341740-coronation-of-the-czar-alexander-i-mosco",
   "src": "met:341740",
   "for": [
@@ -1585,6 +1906,45 @@
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
  },
  {
+  "key": "nga-124702-russian-soldiers-with-a-barber",
+  "src": "nga:124702",
+  "for": [
+   "ch:e1-campaign-1813",
+   "home-front-1812#11",
+   "ch:e3-paris"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Russian Soldiers with a Barber",
+   "ru": "Русские солдаты у цирюльника"
+  },
+  "date": "1816",
+  "medium": null,
+  "id": null,
+  "why": "Klein drew Russian soldiers in Germany in 1813–15.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
+ },
+ {
+  "key": "nga-57505-russian-porter-carrying-wood-on-a-cart",
+  "src": "nga:57505",
+  "for": [
+   "home-front-1812#16",
+   "home-front-1812#5"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Russian Porter Carrying Wood on a Cart",
+   "ru": "Русский извозчик везёт дрова"
+  },
+  "date": "1820",
+  "medium": null,
+  "id": null,
+  "why": "Orlovsky's lithograph of Russian daily life just after the war.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
+ },
+ {
   "key": "nga-57620-cart-filled-with-wounded-soldiers-chario",
   "src": "nga:57620",
   "for": [
@@ -1618,7 +1978,14 @@
   "medium": "lithograph (album plate, leaf 61 x 76 cm), from 'Vospominanie ob Otechestvennoi voinie 1812 g.' (presentation copy to Alexander III)",
   "id": "*QDZ+++ (Scotti. Vospominanie ob Otechestvennoi voinie 1812 g.); image id 1225398",
   "why": "The French leaving Moscow, Oct 1812 — fits 'The French leave; the Kremlin is mined'",
-  "rights_read": "The New York Public Library believes that this item is in the public domain under the laws of the United States, but did not make a determination as to its copyright status under the copyright laws of other countries."
+  "rights_read": "The New York Public Library believes that this item is in the public domain under the laws of the United States, but did not make a determination as to its copyright status under the copyright laws of other countries.",
+  "crop": [
+   0.07,
+   0,
+   1,
+   1
+  ],
+  "rotate": 90
  },
  {
   "key": "rijks-200176302-slag-bij-trafalgar-met-de-dood-van-horat",
@@ -1636,26 +2003,6 @@
   "id": null,
   "why": "Rijksmuseum print of the battle and Nelson's death.",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
- },
- {
-  "key": "rijks-200197151-portret-van-alexander-i-tsaar-van-ruslan",
-  "src": "rijks:200197151",
-  "for": [
-   "ch:e3-paris",
-   "ch:e4-vienna",
-   "ch:p4-eve",
-   "war-and-peace-1812#0"
-  ],
-  "score": 4,
-  "cap": {
-   "en": "Portret van Alexander I, tsaar van Rusland (English and Russian text in lower margin)",
-   "ru": "Портрет Александра I, императора России (с английской и русской подписью)"
-  },
-  "date": "1814-07-20",
-  "medium": "stipple engraving, 300 × 215 mm",
-  "id": "RP-P-1920-921",
-  "why": "London 1814 stipple after the Russian painter R. M. Volkov, bilingual English/Russian caption — the tsar at the height of his fame (London visit, June 1814).",
-  "rights_read": "Public domain — Linked Art record subject_to: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ (image: Public Domain Mark 1.0 https://creativecommons.org/publicdomain/mark/1.0/)"
  },
  {
   "key": "rijks-200266295-portret-van-alexander-i-tsaar-van-ruslan",
@@ -1728,40 +2075,78 @@
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
  },
  {
-  "key": "brown-224488-devant-smolensk-le-20-ao-t",
-  "src": "brown:bdr:224488",
+  "key": "aic-117971-bivouac-of-the-italian-guard-dragoons-ne",
+  "src": "aic:117971",
   "for": [
-   "ch:02-smolensk",
-   "home-front-1812#2"
+   "ch:01-neman"
   ],
   "score": 3,
   "cap": {
-   "en": "Devant Smolensk le 20 août",
-   "ru": "Под Смоленском 20 августа"
+   "en": "Bivouac of the Italian Guard dragoons near Willenberg on 10 June (Albrecht Adam)",
+   "ru": "Бивак драгун Итальянской гвардии у Виленберга 10 июня (Альбрехт Адам)"
   },
-  "date": "1830",
+  "date": "1827",
   "medium": "lithograph",
-  "id": "bdr:224488",
-  "why": "French officers at a bivouac fire above the burnt suburbs of walled Smolensk (after an eyewitness view).",
-  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+  "id": null,
+  "why": "The Grande Armée on its way to the Neman, drawn by an eyewitness.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
  },
  {
-  "key": "brown-231450-feld-mar-chal-koutousoff",
-  "src": "brown:bdr:231450",
+  "key": "aic-118016-the-merchants-square-from-views-of-mosco",
+  "src": "aic:118016",
   "for": [
-   "war-and-peace-1812#6",
-   "war-and-peace-1812#21"
+   "home-front-1812#16"
   ],
   "score": 3,
   "cap": {
-   "en": "Feld Maréchal Koutousoff",
-   "ru": "Фельдмаршал Кутузов"
+   "en": "The merchants' square, from Views of Moscow",
+   "ru": "Купеческая площадь (из альбома «Виды Москвы»)"
   },
-  "date": "1813",
-  "medium": "stipple engraving (1st of 4)",
-  "id": "bdr:231450",
-  "why": "1813 London stipple bust portrait of Field Marshal Kutuzov.",
-  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
+  "date": "1833",
+  "medium": "lithograph",
+  "id": null,
+  "why": "Moscow's trade back after the fire.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
+ },
+ {
+  "key": "aic-118018-the-kremlin-from-the-stone-bridge-from-v",
+  "src": "aic:118018",
+  "for": [
+   "home-front-1812#16",
+   "ch:04-moscow"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "The Kremlin from the Stone Bridge, from Views of Moscow",
+   "ru": "Кремль с Каменного моста (из альбома «Виды Москвы»)"
+  },
+  "date": "1833",
+  "medium": "lithograph",
+  "id": null,
+  "why": "The Kremlin after its rebuilding.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
+ },
+ {
+  "key": "aic-118020-the-view-from-the-foundling-house-from-v",
+  "src": "aic:118020",
+  "for": [
+   "home-front-1812#7",
+   "ch:04-moscow"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "The view from the Foundling House, from Views of Moscow",
+   "ru": "Вид от Воспитательного дома (из альбома «Виды Москвы»)"
+  },
+  "date": "1833",
+  "medium": "lithograph",
+  "id": null,
+  "why": "The Foundling House stood through the occupation and the fire.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
  },
  {
   "key": "brown-239899-berfall-der-russen-aus-dem-verschantzen",
@@ -1779,42 +2164,6 @@
   "medium": "engraving, hand-coloured",
   "id": "bdr:239899",
   "why": "Contemporary news print of the Drissa camp — the first weeks of the campaign, Alexander at the army.",
-  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
- },
- {
-  "key": "brown-240601-franz-sen-im-kreml-zu-moscau-1812",
-  "src": "brown:bdr:240601",
-  "for": [
-   "home-front-1812#7",
-   "home-front-1812#9"
-  ],
-  "score": 3,
-  "cap": {
-   "en": "Französen im Kreml zu Moscau, 1812",
-   "ru": "Французы в московском Кремле, 1812"
-  },
-  "date": "1840",
-  "medium": "lithograph",
-  "id": "bdr:240601",
-  "why": "Franz Adam lithograph: French soldiers in the Kremlin in 1812 — occupation.",
-  "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
- },
- {
-  "key": "brown-242094-prince-bagredion",
-  "src": "brown:bdr:242094",
-  "for": [
-   "ch:03-borodino",
-   "war-and-peace-1812#9"
-  ],
-  "score": 3,
-  "cap": {
-   "en": "Prince Bagredion",
-   "ru": "Князь Багратион"
-  },
-  "date": "1814 (published 14 Nov 1814)",
-  "medium": "etching, hand-coloured",
-  "id": "bdr:242094",
-  "why": "Hand-coloured full-length portrait of Bagration (mortally wounded at Borodino).",
   "rights_read": "No Copyright - United States (http://rightsstatements.org/vocab/NoC-US/1.0/); 'Collection is open for research.'"
  },
  {
@@ -1942,23 +2291,223 @@
   "rights_read": "CC BY 3.0 (edmRights http://creativecommons.org/licenses/by/3.0/ — Landesarchiv Baden-Württemberg, via DDB/Europeana)"
  },
  {
-  "key": "loc-2003666852-bivouac-de-cavalerie-en-russie",
-  "src": "loc:2003666852",
+  "key": "loc-2018679972-bagration-s-grave-beside-the-monument-on",
+  "src": "loc:2018679972",
   "for": [
-   "home-front-1812#11",
-   "ch:07-berezina",
-   "war-and-peace-1812#7"
+   "ch:03-borodino",
+   "war-and-peace-1812#10"
   ],
   "score": 3,
   "cap": {
-   "en": "Bivouac de cavalerie en russie",
-   "ru": "Бивак кавалерии в России"
+   "en": "Bagration's grave beside the monument on the Raevsky redoubt",
+   "ru": "Могила Багратиона у памятника на редуте Раевского"
   },
-  "date": "[no date recorded; Engelmann press active 1816–1839]",
-  "medium": "1 print: lithograph",
-  "id": "PGA - Engelmann--Bivouac de cavalerie... (A size); LC-DIG-pga-10507",
-  "why": "French (Engelmann) lithograph of a cavalry bivouac in Russia, 1820s–30s; period genre scene for the soldiers' winter / bivouacs",
-  "rights_read": "No known restrictions on publication."
+  "date": "1911",
+  "medium": "colour photograph",
+  "id": null,
+  "why": "Bagration's remains were moved to the field in 1839.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
+ },
+ {
+  "key": "loc-2018679977-remains-of-the-piles-of-the-french-bridg",
+  "src": "loc:2018679977",
+  "for": [
+   "ch:03-borodino"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Remains of the piles of the French bridge over the Kolocha near Gorki",
+   "ru": "Остатки свай французского моста через р. Колочь у деревни Горки"
+  },
+  "date": "1911",
+  "medium": "colour photograph",
+  "id": null,
+  "why": "A trace of the battle in the river itself.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
+ },
+ {
+  "key": "loc-2018679993-a-piece-of-iron-with-a-shot-hole-kept-in",
+  "src": "loc:2018679993",
+  "for": [
+   "ch:03-borodino"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "A piece of iron with a shot hole, kept in the Borodino church",
+   "ru": "Кусок железа с пробоиной. Хранится в Бородинской церкви"
+  },
+  "date": "1911",
+  "medium": "colour photograph",
+  "id": null,
+  "why": "An object of the battle: the church dome's iron, holed by a shot.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
+ },
+ {
+  "key": "loc-2018679997-the-utitsa-fl-che-where-a-monument-is-to",
+  "src": "loc:2018679997",
+  "for": [
+   "ch:03-borodino"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "The Utitsa flèche, where a monument is to stand",
+   "ru": "Утицкая флешь, где будет памятник"
+  },
+  "date": "1911",
+  "medium": "colour photograph",
+  "id": null,
+  "why": "The left flank, the Old Smolensk road.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true,
+  "crop": [
+   0.052,
+   0.0772,
+   0.948,
+   0.8954
+  ]
+ },
+ {
+  "key": "loc-2018680025-smolensk-the-fortress-wall",
+  "src": "loc:2018680025",
+  "for": [
+   "ch:02-smolensk"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Smolensk: the fortress wall",
+   "ru": "Смоленск. Крепостная стена"
+  },
+  "date": "1912",
+  "medium": "colour photograph",
+  "id": null,
+  "why": "The Godunov wall.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true,
+  "crop": [
+   0.0495,
+   0.0834,
+   0.9375,
+   0.8927
+  ]
+ },
+ {
+  "key": "loc-2018680029-the-dnieper-from-the-veselukha-tower-smo",
+  "src": "loc:2018680029",
+  "for": [
+   "ch:02-smolensk",
+   "home-front-1812#2"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "The Dnieper from the Veselukha tower, Smolensk",
+   "ru": "Вид на Днепр с башни Веселуха. Смоленск"
+  },
+  "date": "1912",
+  "medium": "colour photograph",
+  "id": null,
+  "why": "The river line behind the city; the Petersburg suburb across it.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true,
+  "crop": [
+   0.042,
+   0.0822,
+   0.9305,
+   0.8901
+  ]
+ },
+ {
+  "key": "loc-2018680036-vitebsk-part-of-the-town-with-the-wester",
+  "src": "loc:2018680036",
+  "for": [
+   "ch:02-smolensk",
+   "war-and-peace-1812#2"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Vitebsk: part of the town with the Western Dvina",
+   "ru": "Витебск. Часть города с Западной Двиной"
+  },
+  "date": "1912",
+  "medium": "colour photograph",
+  "id": null,
+  "why": "Vitebsk, near Ostrovno; Napoleon's halt in July 1812.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
+ },
+ {
+  "key": "loc-2018680080-the-bridge-over-the-berezina-at-borisov",
+  "src": "loc:2018680080",
+  "for": [
+   "ch:07-berezina"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "The bridge over the Berezina at Borisov",
+   "ru": "Мост через р. Березину у г. Борисова"
+  },
+  "date": "1912",
+  "medium": "colour photograph",
+  "id": null,
+  "why": "Borisov, where Chichagov held the bridge.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
+ },
+ {
+  "key": "loc-2018680082-the-berezina-at-studenka",
+  "src": "loc:2018680082",
+  "for": [
+   "ch:07-berezina"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "The Berezina at Studenka",
+   "ru": "Река Березина у деревни Студенки"
+  },
+  "date": "1912",
+  "medium": "colour photograph",
+  "id": null,
+  "why": "The river's width and banks where the pontoon bridges stood.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
+ },
+ {
+  "key": "loc-2018680088-krasny-general-view-from-the-east-the-sv",
+  "src": "loc:2018680088",
+  "for": [
+   "ch:07-berezina"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Krasny: general view from the east; the Svinaya river, 49 versts from Smolensk",
+   "ru": "Г. Красный. Общий вид с востока. Река Свиная, в 49 верстах от Смоленска"
+  },
+  "date": "1912",
+  "medium": "colour photograph",
+  "id": null,
+  "why": "Krasnoe, the battles of 3–6 (15–18) November 1812.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
+ },
+ {
+  "key": "loc-2018680092-vyazma-the-town-from-the-west-from-the-c",
+  "src": "loc:2018680092",
+  "for": [
+   "ch:06-maloyaroslavets"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Vyazma: the town from the west, from the cathedral bell tower",
+   "ru": "Вязьма. Общий вид города с запада с колокольни собора"
+  },
+  "date": "1912",
+  "medium": "colour photograph",
+  "id": null,
+  "why": "Vyazma, the battle of 22 October (3 November) 1812.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
  },
  {
   "key": "loc-2018688654-general-naia-karta-moskovskoi-gubernii-s",
@@ -2033,6 +2582,25 @@
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
  },
  {
+  "key": "nga-10161-nocturnal-review",
+  "src": "nga:10161",
+  "for": [
+   "war-and-peace-1812#22",
+   "home-front-1812#13"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Nocturnal review",
+   "ru": "Ночной смотр"
+  },
+  "date": "1836",
+  "medium": "lithograph",
+  "id": null,
+  "why": "Raffet's ghostly review of the Grande Armée.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
+ },
+ {
   "key": "nga-103354-peace-of-1814-reverse",
   "src": "nga:103354",
   "for": [
@@ -2048,6 +2616,120 @@
   "id": null,
   "why": "Medal of the Peace of Paris, 1814.",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "nga-107481-cossack-horses-in-a-courtyard",
+  "src": "nga:107481",
+  "for": [
+   "ch:e1-campaign-1813",
+   "home-front-1812#14"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Cossack Horses in a Courtyard",
+   "ru": "Казачьи лошади во дворе"
+  },
+  "date": "1818",
+  "medium": "Etching on wove paper [proof]",
+  "id": "1999.14.2",
+  "why": "Klein drew Cossacks from life in Nuremberg/Vienna 1813–15: eyewitness record of the Cossacks who followed the army west.",
+  "rights_read": "This object’s media is free and in the public domain.",
+  "curated": true
+ },
+ {
+  "key": "nga-48961-infantry-ambush-against-the-cosacks",
+  "src": "nga:48961",
+  "for": [
+   "ch:05-tarutino",
+   "war-and-peace-1812#2",
+   "home-front-1812#12",
+   "war-and-peace-1812#20"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Infantry Ambush against the Cosacks",
+   "ru": "Засада пехоты против казаков"
+  },
+  "date": "1818",
+  "medium": "Lithograph (Beraldi 44)",
+  "id": "1964.8.1706",
+  "why": "Horace Vernet 1818: French infantry crouching in ambush as Cossack horsemen appear on the horizon — skirmish war of 1812.",
+  "rights_read": "This object’s media is free and in the public domain.",
+  "curated": true
+ },
+ {
+  "key": "nga-58189-death-of-a-russian-general-le-mort-d-un",
+  "src": "nga:58189",
+  "for": [
+   "ch:e1-campaign-1813"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Death of a Russian General (Le Mort d'un general russe)",
+   "ru": "Смерть русского генерала"
+  },
+  "date": "1814",
+  "medium": null,
+  "id": null,
+  "why": "Dutch etching of 1814.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
+ },
+ {
+  "key": "nga-58192-cossacks-before-a-fireplace-les-cosaques",
+  "src": "nga:58192",
+  "for": [
+   "ch:e1-campaign-1813",
+   "home-front-1812#11"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Cossacks before a Fireplace (Les cosaques devant la cheminée de la ferme en Hollande) [recto]",
+   "ru": "Казаки у очага (на голландской ферме)"
+  },
+  "date": "1815",
+  "medium": "Etching",
+  "id": "1980.45.485.a",
+  "why": "Dutch eyewitness etching of Cossacks billeted in a Holland farmhouse (1813–14 liberation) — the Russian army abroad.",
+  "rights_read": "This object’s media is free and in the public domain.",
+  "curated": true
+ },
+ {
+  "key": "nga-59174-wounded-french-soldier-attacked-by-a-cos",
+  "src": "nga:59174",
+  "for": [
+   "home-front-1812#11",
+   "ch:07-berezina"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Wounded French soldier attacked by a Cossack",
+   "ru": "Раненый француз и казак"
+  },
+  "date": "1817",
+  "medium": "lithograph",
+  "id": null,
+  "why": "Vernet: the retreat's road.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
+ },
+ {
+  "key": "aic-118019-the-former-palace-of-the-tsars-from-view",
+  "src": "aic:118019",
+  "for": [
+   "ch:04-moscow"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "The former palace of the tsars, from Views of Moscow",
+   "ru": "Бывший дворец царей (из альбома «Виды Москвы»)"
+  },
+  "date": "1833",
+  "medium": "lithograph",
+  "id": null,
+  "why": "The Kremlin palace after 1812.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
  },
  {
   "key": "europeana-542-item-vae3qegn2iv7wxmrar6gvw5srttkskps-bivouac-acht-stunden-von-moskova-moska",
@@ -2084,6 +2766,61 @@
   "id": "LC-DIG-stereo-1s36315",
   "why": "Moscow panorama from the Sparrow/Poklonnaya side where Napoleon waited for the keys; later photograph",
   "rights_read": "No known restrictions on publication."
+ },
+ {
+  "key": "nga-39194-the-gun-in-action",
+  "src": "nga:39194",
+  "for": [
+   "ch:03-borodino"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "The gun in action",
+   "ru": "Орудие в действии"
+  },
+  "date": "1817",
+  "medium": "lithograph",
+  "id": null,
+  "why": "Horace Vernet: a field gun served by its crew.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
+ },
+ {
+  "key": "nga-57504-a-hired-coachman-in-winter",
+  "src": "nga:57504",
+  "for": [
+   "home-front-1812#16",
+   "ch:04-moscow"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "A hired coachman in winter",
+   "ru": "Извозчик зимой"
+  },
+  "date": "1820",
+  "medium": "lithograph",
+  "id": null,
+  "why": "Aleksandr Orlovsky: Russian street life of the decade, for the people of the scenes.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
+ },
+ {
+  "key": "nga-57506-sled-loaded-with-flour-led-by-an-izvozch",
+  "src": "nga:57506",
+  "for": [
+   "home-front-1812#16"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "Sled loaded with flour led by an izvozchik",
+   "ru": "Сани с мукой и извозчик"
+  },
+  "date": "1820",
+  "medium": "lithograph",
+  "id": null,
+  "why": "Orlovsky: carting in winter.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "curated": true
  },
  {
   "key": "rijks-200621016-tu-vois-austerlitz-au-moment-du-tremblem",

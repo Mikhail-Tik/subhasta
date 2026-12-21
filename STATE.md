@@ -18,6 +18,24 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v77 (21 Dec 2026): the rest of the 1812 museum pictures, and the places of 1812 a century on.** The network now reaches
+  Brown, the Rijksmuseum (iiif.micr.io), Yale, Cleveland, NYPL and archive.org: the v70 spec ran through. Kept **+105** (149 in
+  `harvest_1812.json`), each rights line read again from the institution's own record: Brown's Anne S. K. Brown collection 39
+  (Faber du Faur's own 1812 sketchbook, Campe, Terebenev, Orlovsky's Davydov, Cruikshank; NoC-US, all made before 1900), Rijksmuseum 15,
+  NYPL's four Russian sheets of 1812 (Tarutino, Maloyaroslavets, the flight from Moscow, the Berezina), Cleveland 3, Yale's Scheffer.
+  New candidates `data/research/v72/candidates_open.json` (41, picked one by one, all kept by `build_pics_spec.py`): **Prokudin-Gorsky's
+  colour photographs of the 1812 sites, 1911–1912** (LoC, no known restrictions) — Gorki (Kutuzov's post), Shevardino, the flèches'
+  ground, the Raevsky kurgan, Tatarinovo's dressing station, Bagration's grave, the French bridge's piles in the Kolocha, a holed plate of
+  the Borodino church, Utitsa; the Berezina at Studenka and Borisov; Maloyaroslavets from the bell tower and the gate pitted by bullets;
+  Vyazma, Krasny, Kovno (Napoleon's house by the Neman), Smolensk's walls and the Dnieper, Vitebsk — the ground for landing and the 1:1
+  scenes; Albrecht Adam's eyewitness lithographs (the Vyazma plain, 28 Aug; Willenberg), «Виды Москвы» 1833 (AIC, Moscow rebuilt),
+  Schnetz's drummer boy and a Cossack (the Met), Vernet, Raffet, Klein, Orlovsky (NGA). The harvester now takes a row's `crop`
+  (fractions) and `rotate`: colour cards and plate frames cut, NYPL's sheets turned upright, Faber du Faur's sheets out of the album's
+  board (curator's overrides in `build_pics_spec.py`). Wired: ChronoGlobe «Картины» in 16 chapters (Borodino 16, Berezina 17, Moscow 11,
+  Smolensk 8, Maloyaroslavets 7…) and 20 epoch beats; 37 story steps open on a museum picture, 90 more in their strips. `gen_russia.py`
+  accepts NoC-US and LoC's "free to use and reuse". Register: 214 pictures, all open, 131 at ≥ 2000 px. Still out of reach: Paris
+  Musées (Bastille 1789, the Congress of Vienna; host refused), Tübingen and Landesarchiv BW (no answer; Faber du Faur's full sheets stay
+  as 400 px Europeana previews, reference only). No picture yet for Fili.
 - **v76 (21 Dec 2026): ChronoGlobe — the spine of 1812 joined by «привело к».** Seven more passages (36 in all), each on the
   words of its source: Smolensk → the post of commander-in-chief (История.РФ, «Отечественная война 1812»), Borodino's 44,000
   → the retreat to Moscow, partisans → Lauriston at Tarutino, Maloyaroslavets → the ruined Old Smolensk road, the Berezina →

@@ -86,6 +86,82 @@
        "Wikipedia (en): French invasion of Russia",
        "https://en.wikipedia.org/wiki/French_invasion_of_Russia"
       ]
+     ],
+     "pic": {
+      "key": "brown-239913-er-ffnung-des-franz-sisch-russischen-kri",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:239913/",
+      "inst": {
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+      },
+      "author": "Campe, Friedrich, 1777-1846 (artist)",
+      "year": 1812,
+      "date": "1812",
+      "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:239913/full/full/0/default.jpg",
+      "w": 2000,
+      "h": 1597,
+      "w0": 3000,
+      "h0": 2396,
+      "title": "Eröffnung des Französisch-Russischen Kriegs In der Nacht vom 23 auf den 24 Juny 1812 ...",
+      "cap": {
+       "en": "Eröffnung des Französisch-Russischen Kriegs In der Nacht vom 23 auf den 24 Juny 1812 ...",
+       "ru": "Начало франко-русской войны в ночь с 23 на 24 июня 1812 г. …"
+      },
+      "medium": "engraving, hand-coloured (Campe series)",
+      "id": "bdr:239913",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "loc-2018588067-tableau-des-op-rations-de-la-grande-arm",
+       "page": "https://www.loc.gov/item/2018588067/",
+       "inst": {
+        "en": "Library of Congress",
+        "ru": "Библиотека Конгресса США"
+       },
+       "year": 1812,
+       "date": "1812",
+       "lic": "The content of the Library of Congress Geography and Map Division digitized collections is free to use and reuse unless a Rights Advisory statement is present that indicates otherwise.",
+       "u": "https://tile.loc.gov/storage-services/master/gmd/gmd6/g6966/g6966s/fi000240.tif",
+       "w": 2000,
+       "h": 1490,
+       "w0": 5371,
+       "h0": 4001,
+       "title": "Tableau des opérations de la Grande Armée depuis l'ouverture de la campagne jusqu'au 21 aout 1812 : [Eastern Europe]",
+       "cap": {
+        "en": "Tableau des opérations de la Grande Armée depuis l'ouverture de la campagne jusqu'au 21 aout 1812 : [Eastern Europe]",
+        "ru": "Таблица операций Великой армии от начала кампании до 21 августа 1812 г."
+       },
+       "medium": "1 map : color, mounted on cloth backing ; 30 x 41 cm",
+       "id": "G6966.S5 1812 .T3",
+       "auto": "v70"
+      },
+      {
+       "key": "loc-2018680074-kovno-dom-v-kotorom-zhil-napoleon-na-pra",
+       "page": "https://www.loc.gov/item/2018680074/",
+       "inst": {
+        "en": "Library of Congress",
+        "ru": "Библиотека Конгресса США"
+       },
+       "author": "Prokudin-Gorskiĭ, Sergeĭ Mikhaĭlovich, 1863-1944, photographer",
+       "year": 1912,
+       "date": "1912",
+       "lic": "No known restrictions on publication.",
+       "u": "https://tile.loc.gov/storage-services/master/pnp/prok/02200/02232u.tif",
+       "w": 2000,
+       "h": 1783,
+       "w0": 3072,
+       "h0": 2739,
+       "title": "Kovno. Dom, v kotorom zhil Napoleon, na pravom beregu Ni︠e︡mana okolo plovuch. mosta",
+       "cap": {
+        "en": "Kovno. Dom, v kotorom zhil Napoleon, na pravom beregu Niemana okolo plovuch. mosta",
+        "ru": "Ковно. Дом, в котором жил Наполеон, на правом берегу Немана около плавучего моста"
+       },
+       "medium": "1 photographic print (mounted in album); 8 x 8 cm. In album: Views of the Napoleonic campaign area, Russian Empire, LOT 10337",
+       "id": "LC-DIG-prok-02232",
+       "auto": "v70"
+      }
      ]
     },
     {
@@ -153,7 +229,32 @@
        "Wikipedia (en): 1812 French declaration of war on Russia",
        "https://en.wikipedia.org/wiki/1812_French_declaration_of_war_on_Russia"
       ]
-     ]
+     ],
+     "pic": {
+      "key": "brown-239899-berfall-der-russen-aus-dem-verschantzen",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:239899/",
+      "inst": {
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+      },
+      "author": "Campe, Friedrich, 1777-1846 (artist)",
+      "year": 1812,
+      "date": "1812",
+      "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:239899/full/full/0/default.jpg",
+      "w": 2000,
+      "h": 1411,
+      "w0": 3000,
+      "h0": 2116,
+      "title": "Überfall der Russen aus dem Verschantzen Lager bei Dryssa den 15 July 1812",
+      "cap": {
+       "en": "Überfall der Russen aus dem Verschantzen Lager bei Dryssa den 15 July 1812",
+       "ru": "Нападение русских из укреплённого лагеря при Дриссе 15 июля 1812"
+      },
+      "medium": "engraving, hand-coloured",
+      "id": "bdr:239899",
+      "auto": "v70"
+     }
     },
     {
      "y": 1812,
@@ -193,6 +294,130 @@
        "Wikipedia (en): Battle of Ostrovno",
        "https://en.wikipedia.org/wiki/Battle_of_Ostrovno"
       ]
+     ],
+     "pic": {
+      "key": "brown-239898-treffen-von-ostrowna-vor-wittepsk-den-25",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:239898/",
+      "inst": {
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+      },
+      "author": "Campe, Friedrich, 1777-1846 (artist)",
+      "year": 1812,
+      "date": "1812",
+      "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:239898/full/full/0/default.jpg",
+      "w": 2000,
+      "h": 1283,
+      "w0": 3000,
+      "h0": 1925,
+      "title": "Treffen von Ostrowna, vor Wittepsk, den 25t July 1812 ...",
+      "cap": {
+       "en": "Treffen von Ostrowna, vor Wittepsk, den 25t July 1812 ...",
+       "ru": "Бой при Островне под Витебском 25 июля 1812 г. …"
+      },
+      "medium": "engraving, hand-coloured",
+      "id": "bdr:239898",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "loc-2018588067-tableau-des-op-rations-de-la-grande-arm",
+       "page": "https://www.loc.gov/item/2018588067/",
+       "inst": {
+        "en": "Library of Congress",
+        "ru": "Библиотека Конгресса США"
+       },
+       "year": 1812,
+       "date": "1812",
+       "lic": "The content of the Library of Congress Geography and Map Division digitized collections is free to use and reuse unless a Rights Advisory statement is present that indicates otherwise.",
+       "u": "https://tile.loc.gov/storage-services/master/gmd/gmd6/g6966/g6966s/fi000240.tif",
+       "w": 2000,
+       "h": 1490,
+       "w0": 5371,
+       "h0": 4001,
+       "title": "Tableau des opérations de la Grande Armée depuis l'ouverture de la campagne jusqu'au 21 aout 1812 : [Eastern Europe]",
+       "cap": {
+        "en": "Tableau des opérations de la Grande Armée depuis l'ouverture de la campagne jusqu'au 21 aout 1812 : [Eastern Europe]",
+        "ru": "Таблица операций Великой армии от начала кампании до 21 августа 1812 г."
+       },
+       "medium": "1 map : color, mounted on cloth backing ; 30 x 41 cm",
+       "id": "G6966.S5 1812 .T3",
+       "auto": "v70"
+      },
+      {
+       "key": "brown-m5kt3tdv-auf-dem-schlachtenfeld-von-ostrown",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:m5kt3tdv/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Faber du Faur, Christian Wilhelm, 1780-1857 (artist)",
+       "date": "1812",
+       "lic": "No Copyright - United States https://rightsstatements.org/page/NoC-US/1.0/?language=en (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:m5kt3tdv/full/full/0/default.jpg",
+       "w": 1014,
+       "h": 1890,
+       "w0": 2134,
+       "h0": 3000,
+       "title": "Auf dem Schlachtenfeld von Ostrown",
+       "cap": {
+        "en": "Auf dem Schlachtenfeld von Ostrown",
+        "ru": "На поле сражения при Островне"
+       },
+       "medium": "watercolour, album sketch, 16 x 10 cm",
+       "id": "b61658765",
+       "auto": "v70"
+      },
+      {
+       "key": "loc-2018680036-vitebsk-part-of-the-town-with-the-wester",
+       "page": "https://www.loc.gov/item/2018680036/",
+       "inst": {
+        "en": "Library of Congress",
+        "ru": "Библиотека Конгресса США"
+       },
+       "author": "Prokudin-Gorskiĭ, Sergeĭ Mikhaĭlovich, 1863-1944, photographer",
+       "year": 1912,
+       "date": "1912",
+       "lic": "No known restrictions on publication.",
+       "u": "https://tile.loc.gov/storage-services/master/pnp/ppem/01400/01475u.tif",
+       "w": 2000,
+       "h": 1706,
+       "w0": 3323,
+       "h0": 2834,
+       "title": "Vitebsk. Chastʹ goroda s Zapadnoĭ Dvinoĭ",
+       "cap": {
+        "en": "Vitebsk: part of the town with the Western Dvina",
+        "ru": "Витебск. Часть города с Западной Двиной"
+       },
+       "medium": "colour photograph",
+       "auto": "v70"
+      },
+      {
+       "key": "nga-48961-infantry-ambush-against-the-cosacks",
+       "page": "https://www.nga.gov/collection/art-object-page.48961.html",
+       "inst": {
+        "en": "National Gallery of Art, Washington",
+        "ru": "Национальная галерея искусства, Вашингтон"
+       },
+       "author": "Horace Vernet",
+       "year": 1818,
+       "date": "1818",
+       "lic": "Public domain: this object's media is free and in the public domain (National Gallery of Art Open Access, openaccess = 1)",
+       "u": "https://api.nga.gov/iiif/2e63c204-a719-4cbb-8aa4-01a9acafc825/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1180,
+       "w0": 4835,
+       "h0": 2852,
+       "title": "Infantry Ambush against the Cosacks",
+       "cap": {
+        "en": "Infantry Ambush against the Cosacks",
+        "ru": "Засада пехоты против казаков"
+       },
+       "medium": "Lithograph (Beraldi 44)",
+       "id": "1964.8.1706",
+       "auto": "v70"
+      }
      ]
     },
     {
@@ -261,6 +486,30 @@
       "auto": "v70"
      },
      "pics": [
+      {
+       "key": "brown-231441-rostopschin",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:231441/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "year": 1812,
+       "date": "1812",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:231441/full/full/0/default.jpg",
+       "w": 1567,
+       "h": 2000,
+       "w0": 2351,
+       "h0": 3000,
+       "title": "Rostopschin",
+       "cap": {
+        "en": "Rostopschin",
+        "ru": "Ростопчин"
+       },
+       "medium": "engraving, hand-coloured",
+       "id": "bdr:231441",
+       "auto": "v70"
+      },
       {
        "key": "met-341740-coronation-of-the-czar-alexander-i-mosco",
        "page": "https://www.metmuseum.org/art/collection/search/341740",
@@ -355,6 +604,104 @@
        "Wikipedia (en): Battle of Smolensk (1812)",
        "https://en.wikipedia.org/wiki/Battle_of_Smolensk_(1812)"
       ]
+     ],
+     "pic": {
+      "key": "brown-228007-einnahme-von-smolensk-den-18-august-1812",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:228007/",
+      "inst": {
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+      },
+      "date": "c. 1812",
+      "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:228007/full/full/0/default.jpg",
+      "w": 2000,
+      "h": 1591,
+      "w0": 3000,
+      "h0": 2386,
+      "title": "Einnahme von Smolensk den 18. August 1812",
+      "cap": {
+       "en": "Einnahme von Smolensk den 18. August 1812",
+       "ru": "Взятие Смоленска 18 августа 1812 г."
+      },
+      "medium": "etching, hand-coloured",
+      "id": "bdr:228007",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "brown-247818-entree-de-la-division-polonais-a-smolens",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:247818/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Habermann, Franz von, 1788-1866 (artist)",
+       "date": "1812",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:247818/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1455,
+       "w0": 3000,
+       "h0": 2182,
+       "title": "Entree de la Division Polonais a Smolensk...1812",
+       "cap": {
+        "en": "Entree de la Division Polonais a Smolensk...1812",
+        "ru": "Вступление польской дивизии в Смоленск, 1812"
+       },
+       "medium": "original watercolour (one of five)",
+       "id": "bdr:247818",
+       "auto": "v70"
+      },
+      {
+       "key": "brown-ufvcjhjd-smolensk-18-aug",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:ufvcjhjd/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Faber du Faur, Christian Wilhelm, 1780-1857 (artist)",
+       "date": "1812 (album sketch)",
+       "lic": "No Copyright - United States https://rightsstatements.org/page/NoC-US/1.0/?language=en (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:ufvcjhjd/full/full/0/default.jpg",
+       "w": 1015,
+       "h": 1701,
+       "w0": 2219,
+       "h0": 3000,
+       "title": "Smolensk, 18 Aug",
+       "cap": {
+        "en": "Smolensk, 18 Aug",
+        "ru": "Смоленск, 18 августа"
+       },
+       "medium": "ink and watercolour, album leaf",
+       "id": "bdr:ufvcjhjd",
+       "auto": "v70"
+      },
+      {
+       "key": "loc-2018680026-krepostnaya-stena-s-bashnei-veselukha-sm",
+       "page": "https://www.loc.gov/item/2018680026/",
+       "inst": {
+        "en": "Library of Congress",
+        "ru": "Библиотека Конгресса США"
+       },
+       "author": "Prokudin-Gorskiĭ, Sergeĭ Mikhaĭlovich, 1863-1944, photographer",
+       "year": 1912,
+       "date": "1912",
+       "lic": "No known restrictions on publication.",
+       "u": "https://tile.loc.gov/storage-services/master/pnp/ppem/01400/01472u.tif",
+       "w": 2000,
+       "h": 1751,
+       "w0": 3299,
+       "h0": 2889,
+       "title": "Kri︠e︡postnai︠a︡ sti︠e︡na s bashneĭ Veselukha. Smolensk",
+       "cap": {
+        "en": "Krepostnaya stena s bashnei Veselukha. Smolensk",
+        "ru": "Крепостная стена с башней Веселуха. Смоленск"
+       },
+       "medium": "1 photograph: digital color composite from glass negative",
+       "id": "LC-DIG-ppem-01472",
+       "auto": "v70"
+      }
      ]
     },
     {
@@ -478,6 +825,82 @@
        "Wikipedia (en): French invasion of Russia",
        "https://en.wikipedia.org/wiki/French_invasion_of_Russia"
       ]
+     ],
+     "pic": {
+      "key": "brown-242019-kutusoff",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:242019/",
+      "inst": {
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+      },
+      "author": "Dighton, Denis, 1792-1827 (artist); Palser, Thomas, active 1803-1843 (publisher)",
+      "year": 1814,
+      "date": "1814 (published 12 Sept 1814)",
+      "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:242019/full/full/0/default.jpg",
+      "w": 1455,
+      "h": 2000,
+      "w0": 2183,
+      "h0": 3000,
+      "title": "Kutusoff",
+      "cap": {
+       "en": "Kutusoff",
+       "ru": "Кутузов"
+      },
+      "medium": "etching, hand-coloured",
+      "id": "bdr:242019",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "aic-117961-army-march-on-the-vyazma-plain-on-28-aug",
+       "page": "https://www.artic.edu/artworks/117961",
+       "inst": {
+        "en": "Art Institute of Chicago",
+        "ru": "Художественный институт Чикаго"
+       },
+       "author": "Albrecht Adam",
+       "year": 1827,
+       "date": "1827",
+       "lic": "CC0 Public Domain Designation (Art Institute of Chicago open access)",
+       "u": "https://www.artic.edu/iiif/2/90da2b7d-5cd8-1ca2-4c38-4a85c1fb0e39/full/full/0/default.jpg",
+       "w": 1686,
+       "h": 1354,
+       "w0": 1686,
+       "h0": 1354,
+       "title": "Army march on the Wiazma plain on August 28th, from Picturesque and military journey from Willenberg in Prussia to Moscow",
+       "cap": {
+        "en": "Army march on the Vyazma plain on 28 August, from Albrecht Adam's Picturesque and military journey from Willenberg to Moscow",
+        "ru": "Марш армии по Вяземской равнине 28 августа (Альбрехт Адам, «Живописное и военное путешествие от Виленберга до Москвы»)"
+       },
+       "medium": "lithograph",
+       "auto": "v70"
+      },
+      {
+       "key": "rijks-200266295-portret-van-alexander-i-tsaar-van-ruslan",
+       "page": "https://id.rijksmuseum.nl/200266295",
+       "inst": {
+        "en": "Rijksmuseum, Amsterdam",
+        "ru": "Рейксмузеум, Амстердам"
+       },
+       "author": "opgedragen door: Francesco Vendramini (mentioned on object), Russia",
+       "year": 1813,
+       "date": "1813",
+       "lic": "Public Domain (Rijksmuseum)",
+       "u": "https://iiif.micr.io/VHcpd/full/max/0/default.jpg",
+       "w": 1430,
+       "h": 2000,
+       "w0": 2145,
+       "h0": 3000,
+       "title": "Portret van Alexander I, tsaar van Rusland",
+       "cap": {
+        "en": "Portret van Alexander I, tsaar van Rusland (dedicated to Maria Feodorovna)",
+        "ru": "Портрет Александра I (посвящён императрице Марии Фёдоровне)"
+       },
+       "medium": "engraving, stipple, roulette, 290 × 228 mm",
+       "id": "RP-P-1905-4089",
+       "auto": "v70"
+      }
      ]
     },
     {
@@ -573,6 +996,30 @@
      },
      "pics": [
       {
+       "key": "loc-2018679973-the-shevardino-redoubt-seen-from-the-bel",
+       "page": "https://www.loc.gov/item/2018679973/",
+       "inst": {
+        "en": "Library of Congress",
+        "ru": "Библиотека Конгресса США"
+       },
+       "author": "Prokudin-Gorskiĭ, Sergeĭ Mikhaĭlovich, 1863-1944, photographer",
+       "year": 1911,
+       "date": "1911",
+       "lic": "No known restrictions on publication.",
+       "u": "https://tile.loc.gov/storage-services/master/pnp/ppem/02200/02235u.tif",
+       "w": 2000,
+       "h": 1637,
+       "w0": 3290,
+       "h0": 2693,
+       "title": "Shevardinskīĭ redut. Obshchīĭ vid s kolokolʹni Spaso-Borodinskago mon. Borodino",
+       "cap": {
+        "en": "The Shevardino redoubt, seen from the bell tower of the Spaso-Borodino convent",
+        "ru": "Шевардинский редут. Общий вид с колокольни Спасо-Бородинского монастыря"
+       },
+       "medium": "colour photograph",
+       "auto": "v70"
+      },
+      {
        "key": "loc-2003666852-bivouac-de-cavalerie-en-russie",
        "page": "https://www.loc.gov/item/2003666852/",
        "inst": {
@@ -661,29 +1108,103 @@
       ]
      ],
      "pic": {
-      "key": "loc-2003672987-bataille-de-la-moscowa",
-      "page": "https://www.loc.gov/item/2003672987/",
+      "key": "brown-228172-auf-dem-schlachtfelde-an-der-moskowa-vor",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:228172/",
       "inst": {
-       "en": "Library of Congress",
-       "ru": "Библиотека Конгресса США"
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
       },
-      "year": 1820,
-      "date": "[182-?]",
-      "lic": "No known restrictions on publication.",
-      "u": "https://tile.loc.gov/storage-services/master/pnp/pga/07700/07723u.tif",
+      "author": "Faber du Faur, Christian Wilhelm von, 1780-1857 (artist); Emminger, Eberhard, 1808-1885 (lithographer); Küstner, G. (printer); C.F. Autenreith (publisher)",
+      "date": "1831-1843",
+      "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:228172/full/full/0/default.jpg",
       "w": 2000,
-      "h": 1476,
-      "w0": 9320,
-      "h0": 6880,
-      "title": "Bataille de la moscowa",
+      "h": 1358,
+      "w0": 3000,
+      "h0": 2037,
+      "title": "Auf dem Schlachtfelde an der Moskowa, vor Semenowski den 7. September 1812",
       "cap": {
-       "en": "Bataille de la moscowa",
-       "ru": "Сражение на Москве-реке (Бородино)"
+       "en": "Auf dem Schlachtfelde an der Moskowa, vor Semenowski den 7. September 1812",
+       "ru": "На поле сражения на Москве-реке, перед Семёновским, 7 сентября 1812 г."
       },
-      "medium": "1 print: lithograph; 29.1 x 41 cm",
-      "id": "PGA - Motte--Bataille de la moscowa (B size); LC-DIG-pga-07723",
+      "medium": "lithograph, coloured (plate 54 of 'Blätter aus meinem Portefeuille')",
+      "id": "bdr:228172",
       "auto": "v70"
-     }
+     },
+     "pics": [
+      {
+       "key": "loc-2003672987-bataille-de-la-moscowa",
+       "page": "https://www.loc.gov/item/2003672987/",
+       "inst": {
+        "en": "Library of Congress",
+        "ru": "Библиотека Конгресса США"
+       },
+       "year": 1820,
+       "date": "[182-?]",
+       "lic": "No known restrictions on publication.",
+       "u": "https://tile.loc.gov/storage-services/master/pnp/pga/07700/07723u.tif",
+       "w": 2000,
+       "h": 1476,
+       "w0": 9320,
+       "h0": 6880,
+       "title": "Bataille de la moscowa",
+       "cap": {
+        "en": "Bataille de la moscowa",
+        "ru": "Сражение на Москве-реке (Бородино)"
+       },
+       "medium": "1 print: lithograph; 29.1 x 41 cm",
+       "id": "PGA - Motte--Bataille de la moscowa (B size); LC-DIG-pga-07723",
+       "auto": "v70"
+      },
+      {
+       "key": "loc-2018679974-gorki-village-the-place-from-which-kutuz",
+       "page": "https://www.loc.gov/item/2018679974/",
+       "inst": {
+        "en": "Library of Congress",
+        "ru": "Библиотека Конгресса США"
+       },
+       "author": "Prokudin-Gorskiĭ, Sergeĭ Mikhaĭlovich, 1863-1944, photographer",
+       "year": 1911,
+       "date": "1911",
+       "lic": "No known restrictions on publication.",
+       "u": "https://tile.loc.gov/storage-services/master/pnp/prok/02200/02208u.tif",
+       "w": 2000,
+       "h": 1796,
+       "w0": 3072,
+       "h0": 2759,
+       "title": "Derevni︠a︡ Gorki. Mi︠e︡sto, otkuda nabli︠u︡dal za srazhenīem Kutuzov. Borodino",
+       "cap": {
+        "en": "Gorki village: the place from which Kutuzov watched the battle",
+        "ru": "Деревня Горки: место, откуда Кутузов наблюдал за сражением"
+       },
+       "medium": "colour photograph",
+       "auto": "v70"
+      },
+      {
+       "key": "loc-2018679982-from-the-bell-tower-of-the-spaso-borodin",
+       "page": "https://www.loc.gov/item/2018679982/",
+       "inst": {
+        "en": "Library of Congress",
+        "ru": "Библиотека Конгресса США"
+       },
+       "author": "Prokudin-Gorskiĭ, Sergeĭ Mikhaĭlovich, 1863-1944, photographer",
+       "year": 1911,
+       "date": "1911",
+       "lic": "No known restrictions on publication.",
+       "u": "https://tile.loc.gov/storage-services/master/pnp/prok/02200/02211u.tif",
+       "w": 2000,
+       "h": 1765,
+       "w0": 3072,
+       "h0": 2711,
+       "title": "Vid s kol. Spaso-Borodinsk. monast. na kurgan Raevskago i Semenovskiĭ ovrag. Borodino",
+       "cap": {
+        "en": "From the bell tower of the Spaso-Borodino convent: the Raevsky kurgan and the Semenovsky ravine",
+        "ru": "С колокольни Спасо-Бородинского монастыря: курган Раевского и Семёновский овраг"
+       },
+       "medium": "colour photograph",
+       "auto": "v70"
+      }
+     ]
     },
     {
      "y": 1812,
@@ -750,6 +1271,104 @@
        "Fondation Napoléon: 1812, la campagne de Russie (2): de Borodino à Moscou",
        "https://www.napoleon.org/histoire-des-2-empires/chronologies/1812-la-campagne-de-russie-2-de-borodino-a-moscou/"
       ]
+     ],
+     "pic": {
+      "key": "brown-228172-auf-dem-schlachtfelde-an-der-moskowa-vor",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:228172/",
+      "inst": {
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+      },
+      "author": "Faber du Faur, Christian Wilhelm von, 1780-1857 (artist); Emminger, Eberhard, 1808-1885 (lithographer); Küstner, G. (printer); C.F. Autenreith (publisher)",
+      "date": "1831-1843",
+      "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:228172/full/full/0/default.jpg",
+      "w": 2000,
+      "h": 1358,
+      "w0": 3000,
+      "h0": 2037,
+      "title": "Auf dem Schlachtfelde an der Moskowa, vor Semenowski den 7. September 1812",
+      "cap": {
+       "en": "Auf dem Schlachtfelde an der Moskowa, vor Semenowski den 7. September 1812",
+       "ru": "На поле сражения на Москве-реке, перед Семёновским, 7 сентября 1812 г."
+      },
+      "medium": "lithograph, coloured (plate 54 of 'Blätter aus meinem Portefeuille')",
+      "id": "bdr:228172",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "brown-mvujkhc9-vor-sharvardino-bei-mojaisk-17-sept-1812",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:mvujkhc9/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Faber du Faur, Christian Wilhelm, 1780-1857 (artist)",
+       "date": "1812",
+       "lic": "No Copyright - United States https://rightsstatements.org/page/NoC-US/1.0/?language=en (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:mvujkhc9/full/full/0/default.jpg",
+       "w": 1989,
+       "h": 1179,
+       "w0": 3000,
+       "h0": 2213,
+       "title": "vor Sharvardino. bei Mojaisk 17. Sept. 1812",
+       "cap": {
+        "en": "vor Sharvardino. bei Mojaisk 17. Sept. 1812",
+        "ru": "Перед Шевардином, у Можайска, 17 сент. 1812"
+       },
+       "medium": "ink and watercolour, album leaf",
+       "id": "bdr:mvujkhc9",
+       "auto": "v70"
+      },
+      {
+       "key": "loc-2018679975-tatarinovo-village-where-the-dressing-st",
+       "page": "https://www.loc.gov/item/2018679975/",
+       "inst": {
+        "en": "Library of Congress",
+        "ru": "Библиотека Конгресса США"
+       },
+       "author": "Prokudin-Gorskiĭ, Sergeĭ Mikhaĭlovich, 1863-1944, photographer",
+       "year": 1911,
+       "date": "1911",
+       "lic": "No known restrictions on publication.",
+       "u": "https://tile.loc.gov/storage-services/master/pnp/prok/02200/02209u.tif",
+       "w": 2000,
+       "h": 1724,
+       "w0": 3072,
+       "h0": 2648,
+       "title": "Derevni︠a︡ Tatarinovo, gdi︠e︡ nakhodilsi︠a︡ perevi︠a︡zochnyĭ punkt. Borodino",
+       "cap": {
+        "en": "Tatarinovo village, where the dressing station stood",
+        "ru": "Деревня Татариново, где находился перевязочный пункт"
+       },
+       "medium": "colour photograph",
+       "auto": "v70"
+      },
+      {
+       "key": "loc-2018679981-from-the-convent-bell-tower-the-ground-o",
+       "page": "https://www.loc.gov/item/2018679981/",
+       "inst": {
+        "en": "Library of Congress",
+        "ru": "Библиотека Конгресса США"
+       },
+       "author": "Prokudin-Gorskiĭ, Sergeĭ Mikhaĭlovich, 1863-1944, photographer",
+       "year": 1911,
+       "date": "1911",
+       "lic": "No known restrictions on publication.",
+       "u": "https://tile.loc.gov/storage-services/master/pnp/ppem/02200/02238u.tif",
+       "w": 2000,
+       "h": 1747,
+       "w0": 3336,
+       "h0": 2914,
+       "title": "Vid s kolokolʹni Spaso-Borodinskago mon. na mi︠e︡stnostʹ, gdi︠e︡ marsh. Neĭ vel ataku na fleshi Bagratīona. Borodino",
+       "cap": {
+        "en": "From the convent bell tower: the ground over which Marshal Ney attacked Bagration's flèches",
+        "ru": "С колокольни монастыря: местность, где маршал Ней вёл атаку на Багратионовы флеши"
+       },
+       "medium": "colour photograph",
+       "auto": "v70"
+      }
      ]
     },
     {
@@ -841,7 +1460,105 @@
       "medium": "1 print: lithograph; 29.1 x 41 cm",
       "id": "PGA - Motte--Bataille de la moscowa (B size); LC-DIG-pga-07723",
       "auto": "v70"
-     }
+     },
+     "pics": [
+      {
+       "key": "brown-240901-russian-cavalry-attacking-french-infantr",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:240901/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Dighton, Denis, 1792-1827 (artist)",
+       "date": "c. 1812-1815",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:240901/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1496,
+       "w0": 3000,
+       "h0": 2244,
+       "title": "Russian cavalry attacking French infantry at Borodino, 1812",
+       "cap": {
+        "en": "Russian cavalry attacking French infantry at Borodino, 1812",
+        "ru": "Русская кавалерия атакует французскую пехоту при Бородине, 1812"
+       },
+       "medium": "original watercolour, signed",
+       "id": "bdr:240901",
+       "auto": "v70"
+      },
+      {
+       "key": "brown-mvujkhc9-vor-sharvardino-bei-mojaisk-17-sept-1812",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:mvujkhc9/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Faber du Faur, Christian Wilhelm, 1780-1857 (artist)",
+       "date": "1812",
+       "lic": "No Copyright - United States https://rightsstatements.org/page/NoC-US/1.0/?language=en (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:mvujkhc9/full/full/0/default.jpg",
+       "w": 1989,
+       "h": 1179,
+       "w0": 3000,
+       "h0": 2213,
+       "title": "vor Sharvardino. bei Mojaisk 17. Sept. 1812",
+       "cap": {
+        "en": "vor Sharvardino. bei Mojaisk 17. Sept. 1812",
+        "ru": "Перед Шевардином, у Можайска, 17 сент. 1812"
+       },
+       "medium": "ink and watercolour, album leaf",
+       "id": "bdr:mvujkhc9",
+       "auto": "v70"
+      },
+      {
+       "key": "loc-2018679982-from-the-bell-tower-of-the-spaso-borodin",
+       "page": "https://www.loc.gov/item/2018679982/",
+       "inst": {
+        "en": "Library of Congress",
+        "ru": "Библиотека Конгресса США"
+       },
+       "author": "Prokudin-Gorskiĭ, Sergeĭ Mikhaĭlovich, 1863-1944, photographer",
+       "year": 1911,
+       "date": "1911",
+       "lic": "No known restrictions on publication.",
+       "u": "https://tile.loc.gov/storage-services/master/pnp/prok/02200/02211u.tif",
+       "w": 2000,
+       "h": 1765,
+       "w0": 3072,
+       "h0": 2711,
+       "title": "Vid s kol. Spaso-Borodinsk. monast. na kurgan Raevskago i Semenovskiĭ ovrag. Borodino",
+       "cap": {
+        "en": "From the bell tower of the Spaso-Borodino convent: the Raevsky kurgan and the Semenovsky ravine",
+        "ru": "С колокольни Спасо-Бородинского монастыря: курган Раевского и Семёновский овраг"
+       },
+       "medium": "colour photograph",
+       "auto": "v70"
+      },
+      {
+       "key": "loc-2018679972-bagration-s-grave-beside-the-monument-on",
+       "page": "https://www.loc.gov/item/2018679972/",
+       "inst": {
+        "en": "Library of Congress",
+        "ru": "Библиотека Конгресса США"
+       },
+       "author": "Prokudin-Gorskiĭ, Sergeĭ Mikhaĭlovich, 1863-1944, photographer",
+       "year": 1911,
+       "date": "1911",
+       "lic": "No known restrictions on publication.",
+       "u": "https://tile.loc.gov/storage-services/master/pnp/ppem/01400/01454u.tif",
+       "w": 2000,
+       "h": 1731,
+       "w0": 3342,
+       "h0": 2892,
+       "title": "Mogila Bagratīona u pami︠a︡tnika na reduti︠e︡ Raevskago. Borodino",
+       "cap": {
+        "en": "Bagration's grave beside the monument on the Raevsky redoubt",
+        "ru": "Могила Багратиона у памятника на редуте Раевского"
+       },
+       "medium": "colour photograph",
+       "auto": "v70"
+      }
+     ]
     },
     {
      "y": 1812,
@@ -1085,6 +1802,57 @@
        "Wikipedia (en): French occupation of Moscow",
        "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"
       ]
+     ],
+     "pic": {
+      "key": "brown-232412-warm-winter-quarters-or-moscow-well-aire",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:232412/",
+      "inst": {
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+      },
+      "author": "Williams, Charles (Ansell), active 1797-1850 (caricaturist); Tegg, Thomas, 1776-1845 (publisher)",
+      "date": "1812",
+      "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:232412/full/full/0/default.jpg",
+      "w": 2000,
+      "h": 1397,
+      "w0": 3000,
+      "h0": 2095,
+      "title": "Warm winter quarters or Moscow well aired for Nap and his Grand Army, Russian campaign plate 5",
+      "cap": {
+       "en": "Warm winter quarters or Moscow well aired for Nap and his Grand Army, Russian campaign plate 5",
+       "ru": "Тёплые зимние квартиры, или хорошо проветренная Москва для Напа и его Великой армии (русская кампания, лист 5)"
+      },
+      "medium": "etching (caricature, series 'Russian campaign')",
+      "id": "bdr:232412",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "loc-2021641558-from-sparrow-hills-napoleon-s-first-view",
+       "page": "https://www.loc.gov/item/2021641558/",
+       "inst": {
+        "en": "Library of Congress",
+        "ru": "Библиотека Конгресса США"
+       },
+       "author": "J.F. Jarvis, publisher",
+       "year": 1898,
+       "date": "1898",
+       "lic": "No known restrictions on publication.",
+       "u": "https://tile.loc.gov/storage-services/master/pnp/stereo/1s30000/1s36000/1s36300/1s36315u.tif",
+       "w": 2000,
+       "h": 1040,
+       "w0": 5893,
+       "h0": 3064,
+       "title": "From sparrow hills, Napoleon's first view of Moscow, Russia",
+       "cap": {
+        "en": "From sparrow hills, Napoleon's first view of Moscow, Russia",
+        "ru": "С Воробьёвых гор — первый вид Наполеона на Москву"
+       },
+       "medium": "1 photographic print on stereo card",
+       "id": "LC-DIG-stereo-1s36315",
+       "auto": "v70"
+      }
      ]
     },
     {
@@ -1124,7 +1892,31 @@
        "Академик (копия статьи Википедии): «Ростопчин, Фёдор Васильевич»",
        "https://dic.academic.ru/dic.nsf/ruwiki/131177"
       ]
-     ]
+     ],
+     "pic": {
+      "key": "brown-231441-rostopschin",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:231441/",
+      "inst": {
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+      },
+      "year": 1812,
+      "date": "1812",
+      "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:231441/full/full/0/default.jpg",
+      "w": 1567,
+      "h": 2000,
+      "w0": 2351,
+      "h0": 3000,
+      "title": "Rostopschin",
+      "cap": {
+       "en": "Rostopschin",
+       "ru": "Ростопчин"
+      },
+      "medium": "engraving, hand-coloured",
+      "id": "bdr:231441",
+      "auto": "v70"
+     }
     },
     {
      "y": 1812,
@@ -1189,30 +1981,57 @@
       ]
      ],
      "pic": {
-      "key": "loc-2018688654-general-naia-karta-moskovskoi-gubernii-s",
-      "page": "https://www.loc.gov/item/2018688654/",
+      "key": "brown-248744-incendie-de-moscau",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:248744/",
       "inst": {
-       "en": "Library of Congress",
-       "ru": "Библиотека Конгресса США"
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
       },
-      "author": "Pi︠a︡dyshev, Vasiliĭ Petrovich, 1758-1835, creator",
-      "year": 1821,
-      "date": "[1821] (atlas SPb., 1820-1827)",
-      "lic": "The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collection.",
-      "u": "https://tile.loc.gov/storage-services/public/gdc/2018688654/natl0004_02101.jp2",
+      "author": "Rugendas, Johan Lorenz, II, 1775-1826 (artist)",
+      "year": 1820,
+      "date": "1820",
+      "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:248744/full/full/0/default.jpg",
       "w": 2000,
-      "h": 1680,
-      "w0": 2896,
-      "h0": 2432,
-      "title": "Generalʹnai︠a︡ Karta Moskovskoĭ Gubernii Sʺ pokazaniemʺ pochtovykhʺ i bolʹshikhʺ proi︠e︡zzhikhʺ dorogʺ, stant︠s︡iĭ i razstoi︠a︡nii︠a︡ mezhdu onymi verstʺ",
+      "h": 1522,
+      "w0": 3000,
+      "h0": 2283,
+      "title": "Incendie de Moscau",
       "cap": {
-       "en": "General'naia Karta Moskovskoi Gubernii S pokazaniem pochtovykh i bol'shikh proezzhikh dorog, stantsii i razstoianii mezhdu onymi verst",
-       "ru": "Генеральная карта Московской губернии с показанием почтовых и больших проезжих дорог, станций и расстояний между ними верст"
+       "en": "Incendie de Moscau",
+       "ru": "Пожар Москвы"
       },
-      "medium": "1 map : engraved, hand col. ; 40 x 38 cm (sheet 19 of Piadyshev's Geographical Atlas of the Russian Empire)",
-      "id": "2018688654",
+      "medium": "aquatint",
+      "id": "bdr:248744",
       "auto": "v70"
-     }
+     },
+     "pics": [
+      {
+       "key": "loc-2018688654-general-naia-karta-moskovskoi-gubernii-s",
+       "page": "https://www.loc.gov/item/2018688654/",
+       "inst": {
+        "en": "Library of Congress",
+        "ru": "Библиотека Конгресса США"
+       },
+       "author": "Pi︠a︡dyshev, Vasiliĭ Petrovich, 1758-1835, creator",
+       "year": 1821,
+       "date": "[1821] (atlas SPb., 1820-1827)",
+       "lic": "The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collection.",
+       "u": "https://tile.loc.gov/storage-services/public/gdc/2018688654/natl0004_02101.jp2",
+       "w": 2000,
+       "h": 1680,
+       "w0": 2896,
+       "h0": 2432,
+       "title": "Generalʹnai︠a︡ Karta Moskovskoĭ Gubernii Sʺ pokazaniemʺ pochtovykhʺ i bolʹshikhʺ proi︠e︡zzhikhʺ dorogʺ, stant︠s︡iĭ i razstoi︠a︡nii︠a︡ mezhdu onymi verstʺ",
+       "cap": {
+        "en": "General'naia Karta Moskovskoi Gubernii S pokazaniem pochtovykh i bol'shikh proezzhikh dorog, stantsii i razstoianii mezhdu onymi verst",
+        "ru": "Генеральная карта Московской губернии с показанием почтовых и больших проезжих дорог, станций и расстояний между ними верст"
+       },
+       "medium": "1 map : engraved, hand col. ; 40 x 38 cm (sheet 19 of Piadyshev's Geographical Atlas of the Russian Empire)",
+       "id": "2018688654",
+       "auto": "v70"
+      }
+     ]
     },
     {
      "y": 1812,
@@ -1280,6 +2099,82 @@
        "Wikipedia (en): Fire of Moscow (1812)",
        "https://en.wikipedia.org/wiki/Fire_of_Moscow_(1812)"
       ]
+     ],
+     "pic": {
+      "key": "brown-232178-general-frost-shaveing-little-boney",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:232178/",
+      "inst": {
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+      },
+      "author": "Elmes, William, active 1797-1814 (engraver); Tegg, Thomas, 1776-1845 (publisher)",
+      "date": "1812",
+      "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:232178/full/full/0/default.jpg",
+      "w": 1249,
+      "h": 2000,
+      "w0": 1873,
+      "h0": 3000,
+      "title": "General frost shaveing little Boney",
+      "cap": {
+       "en": "General frost shaveing little Boney",
+       "ru": "Генерал Мороз бреет маленького Бони"
+      },
+      "medium": "etching (caricature)",
+      "id": "bdr:232178",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "rijks-200466187-de-inneming-en-verbranding-van-moscou-la",
+       "page": "https://id.rijksmuseum.nl/200466187",
+       "inst": {
+        "en": "Rijksmuseum, Amsterdam",
+        "ru": "Рейксмузеум, Амстердам"
+       },
+       "author": "vendor: A.F. de Ruiter (mentioned on object), Harlingen",
+       "year": 1800,
+       "date": "1800–1833",
+       "lic": "Public Domain (Rijksmuseum)",
+       "u": "https://iiif.micr.io/AsRDw/full/max/0/default.jpg",
+       "w": 1713,
+       "h": 2000,
+       "w0": 2569,
+       "h0": 3000,
+       "title": "De inneming en verbranding van Moscou / La prise et l'incendie de Moscou",
+       "cap": {
+        "en": "De inneming en verbranding van Moscou / La prise et l'incendie de Moscou",
+        "ru": "Взятие и сожжение Москвы (лубочный лист)"
+       },
+       "medium": "woodcut, hand-coloured, letterpress, 390 × 340 mm",
+       "id": "RP-P-1985-132",
+       "auto": "v70"
+      },
+      {
+       "key": "brown-248744-incendie-de-moscau",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:248744/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Rugendas, Johan Lorenz, II, 1775-1826 (artist)",
+       "year": 1820,
+       "date": "1820",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:248744/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1522,
+       "w0": 3000,
+       "h0": 2283,
+       "title": "Incendie de Moscau",
+       "cap": {
+        "en": "Incendie de Moscau",
+        "ru": "Пожар Москвы"
+       },
+       "medium": "aquatint",
+       "id": "bdr:248744",
+       "auto": "v70"
+      }
      ]
     },
     {
@@ -1346,7 +2241,31 @@
        "Wikipedia (en): French occupation of Moscow",
        "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"
       ]
-     ]
+     ],
+     "pic": {
+      "key": "brown-9s4evktb-moskwa-25-sept",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:9s4evktb/",
+      "inst": {
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+      },
+      "author": "Faber du Faur, Christian Wilhelm, 1780-1857 (artist)",
+      "date": "1812",
+      "lic": "No Copyright - United States https://rightsstatements.org/page/NoC-US/1.0/?language=en (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:9s4evktb/full/full/0/default.jpg",
+      "w": 1134,
+      "h": 1860,
+      "w0": 2120,
+      "h0": 3000,
+      "title": "Moskwa, 25 Sept",
+      "cap": {
+       "en": "Moskwa, 25 Sept",
+       "ru": "Москва, 25 сентября"
+      },
+      "medium": "ink and watercolour, album leaf",
+      "id": "bdr:9s4evktb",
+      "auto": "v70"
+     }
     },
     {
      "y": 1812,
@@ -1469,6 +2388,57 @@
        "Wikipedia (en): French invasion of Russia",
        "https://en.wikipedia.org/wiki/French_invasion_of_Russia"
       ]
+     ],
+     "pic": {
+      "key": "nypl-510d47df-8351-a3d9-e040-e00a18064a99-pobeda-pri-tarutine-6-oktiabria-1812-god",
+      "page": "https://digitalcollections.nypl.org/items/510d47df-8351-a3d9-e040-e00a18064a99",
+      "inst": {
+       "en": "The New York Public Library",
+       "ru": "Нью-Йоркская публичная библиотека"
+      },
+      "author": "<span><a href='https://digitalcollections.nypl.org/search/index?filters=%5Bname%3DScotti%2C+Domenico+%28b.+1780%29%5D'>Scotti, Domenico (b. 1780)</a> (Artist)</span>",
+      "date": "1883",
+      "lic": "The New York Public Library believes that this item is in the public domain under the laws of the United States, but did not make a determination as to its copyright status under the copyright laws of",
+      "u": "https://iiif.nypl.org/iiif/3/1225396/full/max/0/default.jpg",
+      "w": 2000,
+      "h": 1573,
+      "w0": 2538,
+      "h0": 3000,
+      "title": "Pobeda pri Tarutine 6 Oktiabria 1812 goda",
+      "cap": {
+       "en": "Pobeda pri Tarutine 6 Oktiabria 1812 goda",
+       "ru": "Победа при Тарутине 6 октября 1812 года"
+      },
+      "medium": "lithograph (album plate, leaf 61 x 76 cm), from 'Vospominanie ob Otechestvennoi voinie 1812 g.' (presentation copy to Alexander III)",
+      "id": "*QDZ+++ (Scotti. Vospominanie ob Otechestvennoi voinie 1812 g.); image id 1225396",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "brown-242019-kutusoff",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:242019/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Dighton, Denis, 1792-1827 (artist); Palser, Thomas, active 1803-1843 (publisher)",
+       "year": 1814,
+       "date": "1814 (published 12 Sept 1814)",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:242019/full/full/0/default.jpg",
+       "w": 1455,
+       "h": 2000,
+       "w0": 2183,
+       "h0": 3000,
+       "title": "Kutusoff",
+       "cap": {
+        "en": "Kutusoff",
+        "ru": "Кутузов"
+       },
+       "medium": "etching, hand-coloured",
+       "id": "bdr:242019",
+       "auto": "v70"
+      }
      ]
     },
     {
@@ -1542,6 +2512,157 @@
        "Русская Википедия: «Список персонажей романа „Война и мир“»",
        "https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B8%D1%81%D0%BE%D0%BA_%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%B6%D0%B5%D0%B9_%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D0%B0_%C2%AB%D0%92%D0%BE%D0%B9%D0%BD%D0%B0_%D0%B8_%D0%BC%D0%B8%D1%80%C2%BB"
       ]
+     ],
+     "pic": {
+      "key": "brown-232405-russian-boor-returning-from-his-field-sp",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:232405/",
+      "inst": {
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+      },
+      "author": "Cruikshank, George, 1792-1878 (caricaturist); Humphrey, Hannah, fl. 1774-1817 (publisher)",
+      "date": "1813",
+      "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:232405/full/full/0/default.jpg",
+      "w": 2000,
+      "h": 1547,
+      "w0": 3000,
+      "h0": 2321,
+      "title": "RUSSIAN BOOR returning from his FIELD sports, copied from an original Russian print",
+      "cap": {
+       "en": "RUSSIAN BOOR returning from his FIELD sports",
+       "ru": "Русский мужик возвращается с полевой охоты"
+      },
+      "medium": "etching (copy of a Russian print)",
+      "id": "bdr:232405",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "brown-240925-colonel-denis-davidoff-surnamed-the-blac",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:240925/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Orlovsky, Aleksandr, 1777-1832 (artist); Dubourg, Matthew, active 1786-1838 (engraver); Orme, Edward, 1775-1848 (publisher)",
+       "year": 1814,
+       "date": "1814 (published 20 Jan 1814)",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:240925/full/full/0/default.jpg",
+       "w": 1488,
+       "h": 2000,
+       "w0": 2232,
+       "h0": 3000,
+       "title": "Colonel Denis Davidoff, surnamed the Black Captain, Colonel of the Russian Aghtir Hussars",
+       "cap": {
+        "en": "Colonel Denis Davidoff, surnamed the Black Captain…",
+        "ru": "Полковник Денис Давыдов, прозванный «Чёрным капитаном»"
+       },
+       "medium": "aquatint, colour (proof)",
+       "id": "bdr:240925",
+       "auto": "v70"
+      },
+      {
+       "key": "brown-246557-retreat-of-the-french-grand-army-from-mo",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:246557/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Atkinson, James, 1780-1852 (artist); Dubourg, Matthew, active 1786-1838 (engraver); Orme, Edward, 1775-1848 (publisher)",
+       "year": 1813,
+       "date": "1813",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:246557/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1473,
+       "w0": 3000,
+       "h0": 2210,
+       "title": "Retreat of the French Grand Army from Moscow, intercepted by the Russian Cossacks, 1812",
+       "cap": {
+        "en": "Retreat of the French Grand Army from Moscow, intercepted by the Russian Cossacks, 1812",
+        "ru": "Отступление французской Великой армии из Москвы, перехваченной русскими казаками, 1812"
+       },
+       "medium": "aquatint, colour",
+       "id": "bdr:246557",
+       "auto": "v70"
+      },
+      {
+       "key": "brown-246563-halt-of-cossacks-peasantry-at-the-door-o",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:246563/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Schadow, Gregorius von (artist)",
+       "year": 1813,
+       "date": "1814 (published 24 Feb 1814)",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:246563/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1495,
+       "w0": 3000,
+       "h0": 2243,
+       "title": "halt of Cossacks & peasantry at the door of a Kabac, or inn, on their road to join the army in pursuit of the French",
+       "cap": {
+        "en": "halt of Cossacks & peasantry at the door of a Kabac, or inn, on their road to join the army in pursuit of the French",
+        "ru": "Привал казаков и крестьян у дверей кабака по дороге в армию, преследующую французов"
+       },
+       "medium": "aquatint, colour",
+       "id": "bdr:246563",
+       "auto": "v70"
+      },
+      {
+       "key": "rijks-20025769-cossack-bivouac-1813-kozakkennachtleger",
+       "page": "https://id.rijksmuseum.nl/20025769",
+       "inst": {
+        "en": "Rijksmuseum, Amsterdam",
+        "ru": "Рейксмузеум, Амстердам"
+       },
+       "author": "painter: Louis Moritz",
+       "year": 1813,
+       "date": "1813–1814",
+       "lic": "Public Domain (Rijksmuseum)",
+       "u": "https://iiif.micr.io/pRfDq/full/max/0/default.jpg",
+       "w": 2000,
+       "h": 1565,
+       "w0": 3000,
+       "h0": 2347,
+       "title": "Cossack Bivouac, 1813",
+       "cap": {
+        "en": "Cossack Bivouac, 1813 / Kozakkennachtleger, 1813",
+        "ru": "Ночной бивак казаков, 1813"
+       },
+       "medium": "oil on canvas, 67.8 × 84.5 cm",
+       "id": "SK-A-1370",
+       "auto": "v70"
+      },
+      {
+       "key": "met-337191-drummer-boy-attacked-by-a-cossack",
+       "page": "https://www.metmuseum.org/art/collection/search/337191",
+       "inst": {
+        "en": "The Metropolitan Museum of Art",
+        "ru": "Метрополитен-музей"
+       },
+       "author": "Jean Victor Schnetz",
+       "year": 1822,
+       "date": "ca. 1817",
+       "lic": "CC0 (The Met Open Access)",
+       "u": "https://images.metmuseum.org/CRDImages/dp/original/DP808353.jpg",
+       "w": 1479,
+       "h": 2000,
+       "w0": 2780,
+       "h0": 3760,
+       "title": "Drummer Boy Attacked by a Cossack",
+       "cap": {
+        "en": "Drummer Boy Attacked by a Cossack",
+        "ru": "Казак нападает на мальчика-барабанщика"
+       },
+       "medium": "Brush and brown wash, heightened with white, over black chalk",
+       "id": "1976.201.6",
+       "auto": "v70"
+      }
      ]
     },
     {
@@ -1610,6 +2731,156 @@
        "Wikipedia (en): French invasion of Russia",
        "https://en.wikipedia.org/wiki/French_invasion_of_Russia"
       ]
+     ],
+     "pic": {
+      "key": "brown-232202-boney-returning-from-russia-covered-with",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:232202/",
+      "inst": {
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+      },
+      "author": "Williams, Charles (Ansell) , active 1797-1850 (caricaturist); Fores, Samuel William, 1761-1838 (publisher)",
+      "date": "1812-1813",
+      "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:232202/full/full/0/default.jpg",
+      "w": 2000,
+      "h": 1290,
+      "w0": 3000,
+      "h0": 1935,
+      "title": "Boney returning from Russia covered with glory--leaving his army in comfortable winter quarters",
+      "cap": {
+       "en": "Boney returning from Russia covered with glory--leaving his army in comfortable winter quarters",
+       "ru": "Бони возвращается из России, покрытый славой, оставив армию на удобных зимних квартирах"
+      },
+      "medium": "etching (caricature)",
+      "id": "bdr:232202",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "rijks-200130639-retour-de-russie-terugkeer-uit-rusland",
+       "page": "https://id.rijksmuseum.nl/200130639",
+       "inst": {
+        "en": "Rijksmuseum, Amsterdam",
+        "ru": "Рейксмузеум, Амстердам"
+       },
+       "author": "drukker: Charles Etienne Pierre Motte (vermeld op object), Parijs",
+       "year": 1818,
+       "date": "1818",
+       "lic": "Public Domain (Rijksmuseum)",
+       "u": "https://iiif.micr.io/gdOxF/full/max/0/default.jpg",
+       "w": 1633,
+       "h": 2000,
+       "w0": 2449,
+       "h0": 3000,
+       "title": "Retour de Russie",
+       "cap": {
+        "en": "Retour de Russie / Terugkeer uit Rusland",
+        "ru": "Возвращение из России"
+       },
+       "medium": "lithograph, colour printing (kleurendruk), 445 × 362 mm",
+       "id": "RP-P-1956-16",
+       "auto": "v70"
+      },
+      {
+       "key": "rijks-20028005-bivouac-at-molodechno-3-4-december-1812",
+       "page": "https://id.rijksmuseum.nl/20028005",
+       "inst": {
+        "en": "Rijksmuseum, Amsterdam",
+        "ru": "Рейксмузеум, Амстердам"
+       },
+       "author": "painter: Johannes Hari (I)",
+       "year": 1816,
+       "date": "1816",
+       "lic": "Public Domain (Rijksmuseum)",
+       "u": "https://iiif.micr.io/dCKph/full/max/0/default.jpg",
+       "w": 2000,
+       "h": 1505,
+       "w0": 3000,
+       "h0": 2258,
+       "title": "Bivouac at Molodechno, 3-4 December 1812: an episode from Napoleon's Retreat from Russia",
+       "cap": {
+        "en": "Bivouac at Molodechno, 3-4 December 1812: an episode from Napoleon's Retreat from Russia / Nachtkwartier te Molodetschno, 3-4 december 1812",
+        "ru": "Бивак в Молодечно 3–4 декабря 1812 г.: эпизод отступления Наполеона из России"
+       },
+       "medium": "oil on panel, 48.5 × 64.4 cm",
+       "id": "SK-A-1043",
+       "auto": "v70"
+      },
+      {
+       "key": "rijks-200549164-de-vlucht-uit-moskouw-napoleon-vlucht-ui",
+       "page": "https://id.rijksmuseum.nl/200549164",
+       "inst": {
+        "en": "Rijksmuseum, Amsterdam",
+        "ru": "Рейксмузеум, Амстердам"
+       },
+       "author": "prentmaker: anoniem, Nederland",
+       "year": 1812,
+       "date": "1812",
+       "lic": "Public Domain (Rijksmuseum)",
+       "u": "https://iiif.micr.io/FthUQ/full/max/0/default.jpg",
+       "w": 2000,
+       "h": 1248,
+       "w0": 3000,
+       "h0": 1872,
+       "title": "Napoleon vlucht uit Rusland, 1812",
+       "cap": {
+        "en": "De Vlucht uit Moskouw / Napoleon vlucht uit Rusland, 1812",
+        "ru": "Бегство из Москвы — Наполеон бежит из России, 1812"
+       },
+       "medium": "etching, hand-coloured, 230 × 383 mm",
+       "id": "RP-P-OB-87.022",
+       "auto": "v70"
+      },
+      {
+       "key": "yuag-169132-the-retreat-of-napoleon-s-army-from-russ",
+       "page": "https://artgallery.yale.edu/collections/objects/169132",
+       "inst": {
+        "en": "Yale University Art Gallery",
+        "ru": "Художественная галерея Йельского университета"
+       },
+       "year": 1826,
+       "date": "1826",
+       "lic": "CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); Public domain",
+       "u": "https://images.collections.yale.edu/iiif/2/yuag:7c1ee257-0b53-4aad-af25-da1ddaaeec01/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1568,
+       "w0": 7911,
+       "h0": 6203,
+       "title": "Ary Scheffer, The Retreat of Napoleon’s Army from Russia in 1812, 1826",
+       "cap": {
+        "en": "The Retreat of Napoleon's Army from Russia in 1812",
+        "ru": "Отступление армии Наполеона из России в 1812 году"
+       },
+       "medium": "Oil on canvas, 127.6 × 162.6 cm",
+       "id": "2011.136.1",
+       "auto": "v70"
+      },
+      {
+       "key": "brown-242019-kutusoff",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:242019/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Dighton, Denis, 1792-1827 (artist); Palser, Thomas, active 1803-1843 (publisher)",
+       "year": 1814,
+       "date": "1814 (published 12 Sept 1814)",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:242019/full/full/0/default.jpg",
+       "w": 1455,
+       "h": 2000,
+       "w0": 2183,
+       "h0": 3000,
+       "title": "Kutusoff",
+       "cap": {
+        "en": "Kutusoff",
+        "ru": "Кутузов"
+       },
+       "medium": "etching, hand-coloured",
+       "id": "bdr:242019",
+       "auto": "v70"
+      }
      ]
     },
     {
@@ -1673,6 +2944,83 @@
        "Русская Википедия: «Война и мир»",
        "https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%B9%D0%BD%D0%B0_%D0%B8_%D0%BC%D0%B8%D1%80"
       ]
+     ],
+     "pic": {
+      "key": "cma-1925-968-review-at-night-la-revue-nocturne",
+      "page": "https://clevelandart.org/art/1925.968",
+      "inst": {
+       "en": "Cleveland Museum of Art",
+       "ru": "Кливлендский музей искусства"
+      },
+      "author": "Auguste Raffet (French, 1804–1860)",
+      "year": 1816,
+      "date": "1836 (record says 1816; Raffet b. 1804, the print is of 1836)",
+      "lic": "CC0 (Cleveland Museum of Art Open Access)",
+      "u": "https://openaccess-cdn.clevelandart.org/1925.968/1925.968_full.tif",
+      "w": 2000,
+      "h": 1482,
+      "w0": 3400,
+      "h0": 2520,
+      "title": "Review at Night",
+      "cap": {
+       "en": "Review at Night (La Revue nocturne)",
+       "ru": "Ночной смотр"
+      },
+      "medium": "Lithograph",
+      "id": "1925.968",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "nga-10161-nocturnal-review",
+       "page": "https://www.nga.gov/collection/art-object-page.10161.html",
+       "inst": {
+        "en": "National Gallery of Art, Washington",
+        "ru": "Национальная галерея искусства, Вашингтон"
+       },
+       "author": "Auguste Raffet",
+       "year": 1836,
+       "date": "1836",
+       "lic": "Public domain: this object's media is free and in the public domain (National Gallery of Art Open Access, openaccess = 1)",
+       "u": "https://api.nga.gov/iiif/5849e307-69e3-43ce-9f0a-18f97dff34ad/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1593,
+       "w0": 4500,
+       "h0": 3584,
+       "title": "Nocturnal Review",
+       "cap": {
+        "en": "Nocturnal review",
+        "ru": "Ночной смотр"
+       },
+       "medium": "lithograph",
+       "id": "1943.3.7365",
+       "auto": "v70"
+      },
+      {
+       "key": "rijks-200621016-tu-vois-austerlitz-au-moment-du-tremblem",
+       "page": "https://id.rijksmuseum.nl/200621016",
+       "inst": {
+        "en": "Rijksmuseum, Amsterdam",
+        "ru": "Рейксмузеум, Амстердам"
+       },
+       "author": "publisher: Gihaut frères (mentioned on object), Paris",
+       "year": 1827,
+       "date": "1827",
+       "lic": "Public Domain (Rijksmuseum)",
+       "u": "https://iiif.micr.io/ChBzR/full/max/0/default.jpg",
+       "w": 1555,
+       "h": 2000,
+       "w0": 2333,
+       "h0": 3000,
+       "title": "Soldaten voor een prentenkraam",
+       "cap": {
+        "en": "Tu vois Austerlitz au moment du tremblement! / Soldaten voor een prentenkraam",
+        "ru": "«Видишь Аустерлиц, в самый момент дрожи!» — солдаты у лотка с эстампами"
+       },
+       "medium": "lithograph, 333 × 256 mm",
+       "id": "RP-P-2015-26-89",
+       "auto": "v70"
+      }
      ]
     }
    ],
@@ -1762,6 +3110,83 @@
        "Presidential Library: the case of the militia of Moscow province (RGIA record)",
        "https://prlib.ru/en/node/330748"
       ]
+     ],
+     "pic": {
+      "key": "brown-246563-halt-of-cossacks-peasantry-at-the-door-o",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:246563/",
+      "inst": {
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+      },
+      "author": "Schadow, Gregorius von (artist)",
+      "year": 1813,
+      "date": "1814 (published 24 Feb 1814)",
+      "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:246563/full/full/0/default.jpg",
+      "w": 2000,
+      "h": 1495,
+      "w0": 3000,
+      "h0": 2243,
+      "title": "halt of Cossacks & peasantry at the door of a Kabac, or inn, on their road to join the army in pursuit of the French",
+      "cap": {
+       "en": "halt of Cossacks & peasantry at the door of a Kabac, or inn, on their road to join the army in pursuit of the French",
+       "ru": "Привал казаков и крестьян у дверей кабака по дороге в армию, преследующую французов"
+      },
+      "medium": "aquatint, colour",
+      "id": "bdr:246563",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "brown-240913-his-excellency-count-wittgenstein-with-m",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:240913/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Yakovlev, Efim (publisher)",
+       "year": 1851,
+       "date": "1851",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:240913/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1629,
+       "w0": 3000,
+       "h0": 2444,
+       "title": "His Excellency Count Wittgenstein with militia soldiers in 1812",
+       "cap": {
+        "en": "His Excellency Count Wittgenstein with militia soldiers in 1812",
+        "ru": "Его сиятельство граф Витгенштейн с ополченцами в 1812 году"
+       },
+       "medium": "engraving, hand-coloured (lubok style)",
+       "id": "bdr:240913",
+       "auto": "v70"
+      },
+      {
+       "key": "brown-264548-cavalier-et-fantassin-russe-de-la-nouvel",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:264548/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Dubois (engraver); Basset, Paul-André, active 1785-1819 (publisher)",
+       "year": 1812,
+       "date": "1812",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:264548/full/full/0/default.jpg",
+       "w": 1441,
+       "h": 2000,
+       "w0": 2162,
+       "h0": 3000,
+       "title": "Cavalier et fantassin russe de la nouvelle levée",
+       "cap": {
+        "en": "Cavalier et fantassin russe de la nouvelle levée",
+        "ru": "Русский конник и пехотинец нового набора"
+       },
+       "medium": "engraving, hand-coloured (costume plate)",
+       "id": "bdr:264548",
+       "auto": "v70"
+      }
      ]
     },
     {
@@ -1818,6 +3243,80 @@
        "ilibrary.ru: Л. Н. Толстой, «Война и мир», т. III, ч. 2, гл. XVIII",
        "https://ilibrary.ru/text/11/p.204/index.html"
       ]
+     ],
+     "pic": {
+      "key": "brown-232062-russian-peasants-teach-boney-how-to-danc",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:232062/",
+      "inst": {
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+      },
+      "author": "Terebenev, Ivan Ivanovic , 1780-1815 (caricaturist)",
+      "date": "1812-1813",
+      "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:232062/full/full/0/default.jpg",
+      "w": 2000,
+      "h": 1701,
+      "w0": 3000,
+      "h0": 2551,
+      "title": "Russian peasants teach Boney how to dance",
+      "cap": {
+       "en": "Russian peasants teach Boney how to dance",
+       "ru": "Русские крестьяне учат Бони плясать"
+      },
+      "medium": "etching (Russian caricature)",
+      "id": "bdr:232062",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "brown-232415-russians-teaching-boney-to-dance",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:232415/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Cruikshank, George, 1792-1878 (caricaturist); Terebenev, Ivan Ivanovic , 1780-1815 (designer); Humphrey, Hannah, fl. 1774-1817 (publisher)",
+       "date": "1813",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:232415/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1442,
+       "w0": 3000,
+       "h0": 2163,
+       "title": "Russians teaching Boney to dance",
+       "cap": {
+        "en": "Russians teaching Boney to dance",
+        "ru": "Русские учат Бони плясать"
+       },
+       "medium": "etching (caricature)",
+       "id": "bdr:232415",
+       "auto": "v70"
+      },
+      {
+       "key": "brown-231441-rostopschin",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:231441/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "year": 1812,
+       "date": "1812",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:231441/full/full/0/default.jpg",
+       "w": 1567,
+       "h": 2000,
+       "w0": 2351,
+       "h0": 3000,
+       "title": "Rostopschin",
+       "cap": {
+        "en": "Rostopschin",
+        "ru": "Ростопчин"
+       },
+       "medium": "engraving, hand-coloured",
+       "id": "bdr:231441",
+       "auto": "v70"
+      }
      ]
     },
     {
@@ -1857,6 +3356,104 @@
        "Wikipedia (en): Attrition warfare against Napoleon",
        "https://en.wikipedia.org/wiki/Attrition_warfare_against_Napoleon"
       ]
+     ],
+     "pic": {
+      "key": "brown-228007-einnahme-von-smolensk-den-18-august-1812",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:228007/",
+      "inst": {
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+      },
+      "date": "c. 1812",
+      "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:228007/full/full/0/default.jpg",
+      "w": 2000,
+      "h": 1591,
+      "w0": 3000,
+      "h0": 2386,
+      "title": "Einnahme von Smolensk den 18. August 1812",
+      "cap": {
+       "en": "Einnahme von Smolensk den 18. August 1812",
+       "ru": "Взятие Смоленска 18 августа 1812 г."
+      },
+      "medium": "etching, hand-coloured",
+      "id": "bdr:228007",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "brown-ufvcjhjd-smolensk-18-aug",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:ufvcjhjd/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Faber du Faur, Christian Wilhelm, 1780-1857 (artist)",
+       "date": "1812 (album sketch)",
+       "lic": "No Copyright - United States https://rightsstatements.org/page/NoC-US/1.0/?language=en (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:ufvcjhjd/full/full/0/default.jpg",
+       "w": 1015,
+       "h": 1701,
+       "w0": 2219,
+       "h0": 3000,
+       "title": "Smolensk, 18 Aug",
+       "cap": {
+        "en": "Smolensk, 18 Aug",
+        "ru": "Смоленск, 18 августа"
+       },
+       "medium": "ink and watercolour, album leaf",
+       "id": "bdr:ufvcjhjd",
+       "auto": "v70"
+      },
+      {
+       "key": "loc-2018680026-krepostnaya-stena-s-bashnei-veselukha-sm",
+       "page": "https://www.loc.gov/item/2018680026/",
+       "inst": {
+        "en": "Library of Congress",
+        "ru": "Библиотека Конгресса США"
+       },
+       "author": "Prokudin-Gorskiĭ, Sergeĭ Mikhaĭlovich, 1863-1944, photographer",
+       "year": 1912,
+       "date": "1912",
+       "lic": "No known restrictions on publication.",
+       "u": "https://tile.loc.gov/storage-services/master/pnp/ppem/01400/01472u.tif",
+       "w": 2000,
+       "h": 1751,
+       "w0": 3299,
+       "h0": 2889,
+       "title": "Kri︠e︡postnai︠a︡ sti︠e︡na s bashneĭ Veselukha. Smolensk",
+       "cap": {
+        "en": "Krepostnaya stena s bashnei Veselukha. Smolensk",
+        "ru": "Крепостная стена с башней Веселуха. Смоленск"
+       },
+       "medium": "1 photograph: digital color composite from glass negative",
+       "id": "LC-DIG-ppem-01472",
+       "auto": "v70"
+      },
+      {
+       "key": "loc-2018680029-the-dnieper-from-the-veselukha-tower-smo",
+       "page": "https://www.loc.gov/item/2018680029/",
+       "inst": {
+        "en": "Library of Congress",
+        "ru": "Библиотека Конгресса США"
+       },
+       "author": "Prokudin-Gorskiĭ, Sergeĭ Mikhaĭlovich, 1863-1944, photographer",
+       "year": 1912,
+       "date": "1912",
+       "lic": "No known restrictions on publication.",
+       "u": "https://tile.loc.gov/storage-services/master/pnp/prokc/20400/20420u.tif",
+       "w": 2000,
+       "h": 1803,
+       "w0": 3776,
+       "h0": 3744,
+       "title": "Vid na Dni︠e︡pr s bashni Veselukha. Smolensk",
+       "cap": {
+        "en": "The Dnieper from the Veselukha tower, Smolensk",
+        "ru": "Вид на Днепр с башни Веселуха. Смоленск"
+       },
+       "medium": "colour photograph",
+       "auto": "v70"
+      }
      ]
     },
     {
@@ -1948,6 +3545,83 @@
        "Большая российская энциклопедия: «Отечественная война 1812»",
        "https://bigenc.ru/c/otechestvennaia-voina-1812-30a318"
       ]
+     ],
+     "pic": {
+      "key": "brown-240925-colonel-denis-davidoff-surnamed-the-blac",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:240925/",
+      "inst": {
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+      },
+      "author": "Orlovsky, Aleksandr, 1777-1832 (artist); Dubourg, Matthew, active 1786-1838 (engraver); Orme, Edward, 1775-1848 (publisher)",
+      "year": 1814,
+      "date": "1814 (published 20 Jan 1814)",
+      "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:240925/full/full/0/default.jpg",
+      "w": 1488,
+      "h": 2000,
+      "w0": 2232,
+      "h0": 3000,
+      "title": "Colonel Denis Davidoff, surnamed the Black Captain, Colonel of the Russian Aghtir Hussars",
+      "cap": {
+       "en": "Colonel Denis Davidoff, surnamed the Black Captain…",
+       "ru": "Полковник Денис Давыдов, прозванный «Чёрным капитаном»"
+      },
+      "medium": "aquatint, colour (proof)",
+      "id": "bdr:240925",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "rijks-20025769-cossack-bivouac-1813-kozakkennachtleger",
+       "page": "https://id.rijksmuseum.nl/20025769",
+       "inst": {
+        "en": "Rijksmuseum, Amsterdam",
+        "ru": "Рейксмузеум, Амстердам"
+       },
+       "author": "painter: Louis Moritz",
+       "year": 1813,
+       "date": "1813–1814",
+       "lic": "Public Domain (Rijksmuseum)",
+       "u": "https://iiif.micr.io/pRfDq/full/max/0/default.jpg",
+       "w": 2000,
+       "h": 1565,
+       "w0": 3000,
+       "h0": 2347,
+       "title": "Cossack Bivouac, 1813",
+       "cap": {
+        "en": "Cossack Bivouac, 1813 / Kozakkennachtleger, 1813",
+        "ru": "Ночной бивак казаков, 1813"
+       },
+       "medium": "oil on canvas, 67.8 × 84.5 cm",
+       "id": "SK-A-1370",
+       "auto": "v70"
+      },
+      {
+       "key": "rijks-20025949-cossacks-on-a-country-road-near-bergen-i",
+       "page": "https://id.rijksmuseum.nl/20025949",
+       "inst": {
+        "en": "Rijksmuseum, Amsterdam",
+        "ru": "Рейксмузеум, Амстердам"
+       },
+       "author": "painter: Pieter Gerardus van Os",
+       "year": 1813,
+       "date": "1813–1815",
+       "lic": "Public Domain (Rijksmuseum)",
+       "u": "https://iiif.micr.io/WyvcM/full/max/0/default.jpg",
+       "w": 2000,
+       "h": 1491,
+       "w0": 3000,
+       "h0": 2236,
+       "title": "Cossacks on a country Road near Bergen in North Holland, 1813",
+       "cap": {
+        "en": "Cossacks on a country Road near Bergen in North Holland, 1813 / Kozakken op een landweg bij Bergen in Noord-Holland, 1813",
+        "ru": "Казаки на просёлочной дороге у Бергена в Северной Голландии, 1813"
+       },
+       "medium": "oil on panel, 22.4 × 29.7 cm",
+       "id": "SK-A-4067",
+       "auto": "v70"
+      }
      ]
     },
     {
@@ -1989,6 +3663,108 @@
        "Wikipedia (en): Fire of Moscow (1812)",
        "https://en.wikipedia.org/wiki/Fire_of_Moscow_(1812)"
       ]
+     ],
+     "pic": {
+      "key": "rijks-200466187-de-inneming-en-verbranding-van-moscou-la",
+      "page": "https://id.rijksmuseum.nl/200466187",
+      "inst": {
+       "en": "Rijksmuseum, Amsterdam",
+       "ru": "Рейксмузеум, Амстердам"
+      },
+      "author": "vendor: A.F. de Ruiter (mentioned on object), Harlingen",
+      "year": 1800,
+      "date": "1800–1833",
+      "lic": "Public Domain (Rijksmuseum)",
+      "u": "https://iiif.micr.io/AsRDw/full/max/0/default.jpg",
+      "w": 1713,
+      "h": 2000,
+      "w0": 2569,
+      "h0": 3000,
+      "title": "De inneming en verbranding van Moscou / La prise et l'incendie de Moscou",
+      "cap": {
+       "en": "De inneming en verbranding van Moscou / La prise et l'incendie de Moscou",
+       "ru": "Взятие и сожжение Москвы (лубочный лист)"
+      },
+      "medium": "woodcut, hand-coloured, letterpress, 390 × 340 mm",
+      "id": "RP-P-1985-132",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "brown-224467-entr-e-fran-aise-dans-la-ville-de-moscou",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:224467/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Basset, Paul-André, active 1785-1830 (publisher)",
+       "year": 1812,
+       "date": "1812",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:224467/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1639,
+       "w0": 3000,
+       "h0": 2459,
+       "title": "Entrée française dans la ville de Moscou le 14 Septembre 1812",
+       "cap": {
+        "en": "Entrée française dans la ville de Moscou le 14 Septembre 1812",
+        "ru": "Вступление французов в город Москву 14 сентября 1812"
+       },
+       "medium": "engraving",
+       "id": "bdr:224467",
+       "auto": "v70"
+      },
+      {
+       "key": "brown-239911-triumphzug-napoleons-in-moscau-d-14-sept",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:239911/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Campe, Friedrich, 1777-1846 (artist)",
+       "year": 1812,
+       "date": "1812",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:239911/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1618,
+       "w0": 3000,
+       "h0": 2427,
+       "title": "Triumphzug Napoleons in Moscau d. 14 Septbr. 1812",
+       "cap": {
+        "en": "Triumphzug Napoleons in Moscau d. 14 Septbr. 1812",
+        "ru": "Триумфальное вступление Наполеона в Москву 14 сентября 1812"
+       },
+       "medium": "engraving, hand-coloured",
+       "id": "bdr:239911",
+       "auto": "v70"
+      },
+      {
+       "key": "nga-57505-russian-porter-carrying-wood-on-a-cart",
+       "page": "https://www.nga.gov/collection/art-object-page.57505.html",
+       "inst": {
+        "en": "National Gallery of Art, Washington",
+        "ru": "Национальная галерея искусства, Вашингтон"
+       },
+       "author": "Aleksandr Osipovich Orlovskii",
+       "year": 1820,
+       "date": "1820",
+       "lic": "Public domain: this object's media is free and in the public domain (National Gallery of Art Open Access, openaccess = 1)",
+       "u": "https://api.nga.gov/iiif/6c49ca1d-7f9c-42fe-a10a-3130d1a7f8fd/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1377,
+       "w0": 5227,
+       "h0": 3600,
+       "title": "Russian Porter Carrying Wood on a Cart",
+       "cap": {
+        "en": "Russian Porter Carrying Wood on a Cart",
+        "ru": "Русский извозчик везёт дрова"
+       },
+       "medium": "lithograph",
+       "id": "1980.3.5",
+       "auto": "v70"
+      }
      ]
     },
     {
@@ -2058,6 +3834,82 @@
        "Fondation Napoléon: 1812, la campagne de Russie (2): de Borodino à Moscou",
        "https://www.napoleon.org/histoire-des-2-empires/chronologies/1812-la-campagne-de-russie-2-de-borodino-a-moscou/"
       ]
+     ],
+     "pic": {
+      "key": "rijks-200466187-de-inneming-en-verbranding-van-moscou-la",
+      "page": "https://id.rijksmuseum.nl/200466187",
+      "inst": {
+       "en": "Rijksmuseum, Amsterdam",
+       "ru": "Рейксмузеум, Амстердам"
+      },
+      "author": "vendor: A.F. de Ruiter (mentioned on object), Harlingen",
+      "year": 1800,
+      "date": "1800–1833",
+      "lic": "Public Domain (Rijksmuseum)",
+      "u": "https://iiif.micr.io/AsRDw/full/max/0/default.jpg",
+      "w": 1713,
+      "h": 2000,
+      "w0": 2569,
+      "h0": 3000,
+      "title": "De inneming en verbranding van Moscou / La prise et l'incendie de Moscou",
+      "cap": {
+       "en": "De inneming en verbranding van Moscou / La prise et l'incendie de Moscou",
+       "ru": "Взятие и сожжение Москвы (лубочный лист)"
+      },
+      "medium": "woodcut, hand-coloured, letterpress, 390 × 340 mm",
+      "id": "RP-P-1985-132",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "brown-232412-warm-winter-quarters-or-moscow-well-aire",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:232412/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Williams, Charles (Ansell), active 1797-1850 (caricaturist); Tegg, Thomas, 1776-1845 (publisher)",
+       "date": "1812",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:232412/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1397,
+       "w0": 3000,
+       "h0": 2095,
+       "title": "Warm winter quarters or Moscow well aired for Nap and his Grand Army, Russian campaign plate 5",
+       "cap": {
+        "en": "Warm winter quarters or Moscow well aired for Nap and his Grand Army, Russian campaign plate 5",
+        "ru": "Тёплые зимние квартиры, или хорошо проветренная Москва для Напа и его Великой армии (русская кампания, лист 5)"
+       },
+       "medium": "etching (caricature, series 'Russian campaign')",
+       "id": "bdr:232412",
+       "auto": "v70"
+      },
+      {
+       "key": "brown-248744-incendie-de-moscau",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:248744/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Rugendas, Johan Lorenz, II, 1775-1826 (artist)",
+       "year": 1820,
+       "date": "1820",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:248744/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1522,
+       "w0": 3000,
+       "h0": 2283,
+       "title": "Incendie de Moscau",
+       "cap": {
+        "en": "Incendie de Moscau",
+        "ru": "Пожар Москвы"
+       },
+       "medium": "aquatint",
+       "id": "bdr:248744",
+       "auto": "v70"
+      }
      ]
     },
     {
@@ -2114,6 +3966,56 @@
        "Project Gutenberg: Memoirs of Sergeant Bourgogne, 1812–1813 (1899)",
        "https://www.gutenberg.org/cache/epub/59489/pg59489-images.html"
       ]
+     ],
+     "pic": {
+      "key": "brown-9s4evktb-moskwa-25-sept",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:9s4evktb/",
+      "inst": {
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+      },
+      "author": "Faber du Faur, Christian Wilhelm, 1780-1857 (artist)",
+      "date": "1812",
+      "lic": "No Copyright - United States https://rightsstatements.org/page/NoC-US/1.0/?language=en (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:9s4evktb/full/full/0/default.jpg",
+      "w": 1134,
+      "h": 1860,
+      "w0": 2120,
+      "h0": 3000,
+      "title": "Moskwa, 25 Sept",
+      "cap": {
+       "en": "Moskwa, 25 Sept",
+       "ru": "Москва, 25 сентября"
+      },
+      "medium": "ink and watercolour, album leaf",
+      "id": "bdr:9s4evktb",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "aic-118020-the-view-from-the-foundling-house-from-v",
+       "page": "https://www.artic.edu/artworks/118020",
+       "inst": {
+        "en": "Art Institute of Chicago",
+        "ru": "Художественный институт Чикаго"
+       },
+       "author": "François Joseph Dupressoir",
+       "year": 1833,
+       "date": "1833",
+       "lic": "CC0 Public Domain Designation (Art Institute of Chicago open access)",
+       "u": "https://www.artic.edu/iiif/2/f2a7fdf7-3ea8-70f8-0c37-218cd76c7f4d/full/full/0/default.jpg",
+       "w": 1686,
+       "h": 1304,
+       "w0": 1686,
+       "h0": 1304,
+       "title": "View from the Foundling House, from Views of Moscow",
+       "cap": {
+        "en": "The view from the Foundling House, from Views of Moscow",
+        "ru": "Вид от Воспитательного дома (из альбома «Виды Москвы»)"
+       },
+       "medium": "lithograph",
+       "auto": "v70"
+      }
      ]
     },
     {
@@ -2153,6 +4055,104 @@
        "Русская Википедия: «Отечественная война 1812 года»",
        "https://ru.wikipedia.org/wiki/%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B2%D0%BE%D0%B9%D0%BD%D0%B0_1812_%D0%B3%D0%BE%D0%B4%D0%B0"
       ]
+     ],
+     "pic": {
+      "key": "brown-232405-russian-boor-returning-from-his-field-sp",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:232405/",
+      "inst": {
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+      },
+      "author": "Cruikshank, George, 1792-1878 (caricaturist); Humphrey, Hannah, fl. 1774-1817 (publisher)",
+      "date": "1813",
+      "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:232405/full/full/0/default.jpg",
+      "w": 2000,
+      "h": 1547,
+      "w0": 3000,
+      "h0": 2321,
+      "title": "RUSSIAN BOOR returning from his FIELD sports, copied from an original Russian print",
+      "cap": {
+       "en": "RUSSIAN BOOR returning from his FIELD sports",
+       "ru": "Русский мужик возвращается с полевой охоты"
+      },
+      "medium": "etching (copy of a Russian print)",
+      "id": "bdr:232405",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "brown-232062-russian-peasants-teach-boney-how-to-danc",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:232062/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Terebenev, Ivan Ivanovic , 1780-1815 (caricaturist)",
+       "date": "1812-1813",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:232062/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1701,
+       "w0": 3000,
+       "h0": 2551,
+       "title": "Russian peasants teach Boney how to dance",
+       "cap": {
+        "en": "Russian peasants teach Boney how to dance",
+        "ru": "Русские крестьяне учат Бони плясать"
+       },
+       "medium": "etching (Russian caricature)",
+       "id": "bdr:232062",
+       "auto": "v70"
+      },
+      {
+       "key": "brown-232406-russian-peasant-loading-a-dung-cart",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:232406/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Cruikshank, George, 1792-1878 (caricaturist); Humphrey, Hannah, ca. 1745-1818 (publisher)",
+       "date": "1813",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:232406/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1458,
+       "w0": 3000,
+       "h0": 2187,
+       "title": "Russian peasant loading a dung cart",
+       "cap": {
+        "en": "Russian peasant loading a dung cart",
+        "ru": "Русский крестьянин грузит навозную телегу"
+       },
+       "medium": "etching (caricature)",
+       "id": "bdr:232406",
+       "auto": "v70"
+      },
+      {
+       "key": "brown-232415-russians-teaching-boney-to-dance",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:232415/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Cruikshank, George, 1792-1878 (caricaturist); Terebenev, Ivan Ivanovic , 1780-1815 (designer); Humphrey, Hannah, fl. 1774-1817 (publisher)",
+       "date": "1813",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:232415/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1442,
+       "w0": 3000,
+       "h0": 2163,
+       "title": "Russians teaching Boney to dance",
+       "cap": {
+        "en": "Russians teaching Boney to dance",
+        "ru": "Русские учат Бони плясать"
+       },
+       "medium": "etching (caricature)",
+       "id": "bdr:232415",
+       "auto": "v70"
+      }
      ]
     },
     {
@@ -2188,30 +4188,56 @@
       ]
      ],
      "pic": {
-      "key": "met-283157-moscow-domes-of-churches-in-the-kremlin",
-      "page": "https://www.metmuseum.org/art/collection/search/283157",
+      "key": "nypl-510d47df-8353-a3d9-e040-e00a18064a99-begstvo-frantsuzov-iz-moskvy-v-1812-godu",
+      "page": "https://digitalcollections.nypl.org/items/510d47df-8353-a3d9-e040-e00a18064a99",
       "inst": {
-       "en": "The Metropolitan Museum of Art",
-       "ru": "Метрополитен-музей"
+       "en": "The New York Public Library",
+       "ru": "Нью-Йоркская публичная библиотека"
       },
-      "author": "Roger Fenton",
-      "year": 1852,
-      "date": "1852",
-      "lic": "CC0 (The Met Open Access)",
-      "u": "https://images.metmuseum.org/CRDImages/ph/original/DP107955.jpg",
+      "author": "<span><a href='https://digitalcollections.nypl.org/search/index?filters=%5Bname%3DScotti%2C+Domenico+%28b.+1780%29%5D'>Scotti, Domenico (b. 1780)</a> (Artist)</span>",
+      "date": "1883",
+      "lic": "The New York Public Library believes that this item is in the public domain under the laws of the United States, but did not make a determination as to its copyright status under the copyright laws of",
+      "u": "https://iiif.nypl.org/iiif/3/1225398/full/max/0/default.jpg",
       "w": 2000,
-      "h": 1674,
-      "w0": 3903,
-      "h0": 3267,
-      "title": "Moscow, Domes of Churches in the Kremlin",
+      "h": 1581,
+      "w0": 2549,
+      "h0": 3000,
+      "title": "Begstvo frantsuzov iz Moskvy v 1812 godu 12 Oktiabria",
       "cap": {
-       "en": "Moscow, Domes of Churches in the Kremlin",
-       "ru": "Москва, купола кремлёвских соборов"
+       "en": "Begstvo frantsuzov iz Moskvy v 1812 godu 12 Oktiabria",
+       "ru": "Бегство французов из Москвы в 1812 году 12 октября"
       },
-      "medium": "Salted paper print from paper negative",
-      "id": "2005.100.66",
+      "medium": "lithograph (album plate, leaf 61 x 76 cm), from 'Vospominanie ob Otechestvennoi voinie 1812 g.' (presentation copy to Alexander III)",
+      "id": "*QDZ+++ (Scotti. Vospominanie ob Otechestvennoi voinie 1812 g.); image id 1225398",
       "auto": "v70"
-     }
+     },
+     "pics": [
+      {
+       "key": "met-283157-moscow-domes-of-churches-in-the-kremlin",
+       "page": "https://www.metmuseum.org/art/collection/search/283157",
+       "inst": {
+        "en": "The Metropolitan Museum of Art",
+        "ru": "Метрополитен-музей"
+       },
+       "author": "Roger Fenton",
+       "year": 1852,
+       "date": "1852",
+       "lic": "CC0 (The Met Open Access)",
+       "u": "https://images.metmuseum.org/CRDImages/ph/original/DP107955.jpg",
+       "w": 2000,
+       "h": 1674,
+       "w0": 3903,
+       "h0": 3267,
+       "title": "Moscow, Domes of Churches in the Kremlin",
+       "cap": {
+        "en": "Moscow, Domes of Churches in the Kremlin",
+        "ru": "Москва, купола кремлёвских соборов"
+       },
+       "medium": "Salted paper print from paper negative",
+       "id": "2005.100.66",
+       "auto": "v70"
+      }
+     ]
     },
     {
      "y": 1812,
@@ -2255,6 +4281,80 @@
        "Русская Википедия: «Отечественная война 1812 года»",
        "https://ru.wikipedia.org/wiki/%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B2%D0%BE%D0%B9%D0%BD%D0%B0_1812_%D0%B3%D0%BE%D0%B4%D0%B0"
       ]
+     ],
+     "pic": {
+      "key": "brown-232062-russian-peasants-teach-boney-how-to-danc",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:232062/",
+      "inst": {
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+      },
+      "author": "Terebenev, Ivan Ivanovic , 1780-1815 (caricaturist)",
+      "date": "1812-1813",
+      "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:232062/full/full/0/default.jpg",
+      "w": 2000,
+      "h": 1701,
+      "w0": 3000,
+      "h0": 2551,
+      "title": "Russian peasants teach Boney how to dance",
+      "cap": {
+       "en": "Russian peasants teach Boney how to dance",
+       "ru": "Русские крестьяне учат Бони плясать"
+      },
+      "medium": "etching (Russian caricature)",
+      "id": "bdr:232062",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "brown-232405-russian-boor-returning-from-his-field-sp",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:232405/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Cruikshank, George, 1792-1878 (caricaturist); Humphrey, Hannah, fl. 1774-1817 (publisher)",
+       "date": "1813",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:232405/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1547,
+       "w0": 3000,
+       "h0": 2321,
+       "title": "RUSSIAN BOOR returning from his FIELD sports, copied from an original Russian print",
+       "cap": {
+        "en": "RUSSIAN BOOR returning from his FIELD sports",
+        "ru": "Русский мужик возвращается с полевой охоты"
+       },
+       "medium": "etching (copy of a Russian print)",
+       "id": "bdr:232405",
+       "auto": "v70"
+      },
+      {
+       "key": "brown-232406-russian-peasant-loading-a-dung-cart",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:232406/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Cruikshank, George, 1792-1878 (caricaturist); Humphrey, Hannah, ca. 1745-1818 (publisher)",
+       "date": "1813",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:232406/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1458,
+       "w0": 3000,
+       "h0": 2187,
+       "title": "Russian peasant loading a dung cart",
+       "cap": {
+        "en": "Russian peasant loading a dung cart",
+        "ru": "Русский крестьянин грузит навозную телегу"
+       },
+       "medium": "etching (caricature)",
+       "id": "bdr:232406",
+       "auto": "v70"
+      }
      ]
     },
     {
@@ -2298,76 +4398,152 @@
       ]
      ],
      "pic": {
-      "key": "loc-2002715332-boney-hatching-a-bulletin-or-snug-winter",
-      "page": "https://www.loc.gov/item/2002715332/",
+      "key": "brown-232178-general-frost-shaveing-little-boney",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:232178/",
       "inst": {
-       "en": "Library of Congress",
-       "ru": "Библиотека Конгресса США"
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
       },
-      "year": 1812,
-      "date": "1812 Dec.",
-      "lic": "No known restrictions on publication.",
-      "u": "https://tile.loc.gov/storage-services/master/pnp/cph/3b40000/3b48000/3b48500/3b48529u.tif",
-      "w": 1536,
-      "h": 1044,
-      "w0": 1536,
-      "h0": 1044,
-      "title": "Boney hatching a bulletin or snug winter quarters!!!",
+      "author": "Elmes, William, active 1797-1814 (engraver); Tegg, Thomas, 1776-1845 (publisher)",
+      "date": "1812",
+      "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:232178/full/full/0/default.jpg",
+      "w": 1249,
+      "h": 2000,
+      "w0": 1873,
+      "h0": 3000,
+      "title": "General frost shaveing little Boney",
       "cap": {
-       "en": "Boney hatching a bulletin or snug winter quarters!!!",
-       "ru": "Бони высиживает бюллетень, или Уютные зимние квартиры!!!"
+       "en": "General frost shaveing little Boney",
+       "ru": "Генерал Мороз бреет маленького Бони"
       },
-      "medium": "1 print: etching (colour slide copy LC-USZC2-628; b&w LC-USZ62-86544)",
-      "id": "PC 1 - 11920 [P&P]; LC-USZC2-628",
+      "medium": "etching (caricature)",
+      "id": "bdr:232178",
       "auto": "v70"
      },
      "pics": [
       {
-       "key": "nga-40248-retreat-from-russia-retour-de-russie",
-       "page": "https://www.nga.gov/collection/art-object-page.40248.html",
+       "key": "brown-246557-retreat-of-the-french-grand-army-from-mo",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:246557/",
        "inst": {
-        "en": "National Gallery of Art, Washington",
-        "ru": "Национальная галерея искусства, Вашингтон"
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
        },
-       "author": "Théodore Gericault",
-       "year": 1818,
-       "date": "1818",
-       "lic": "Public domain: this object's media is free and in the public domain (National Gallery of Art Open Access, openaccess = 1)",
-       "u": "https://api.nga.gov/iiif/08ee9f08-48b6-41a4-96e3-8797c5ea0450/full/full/0/default.jpg",
-       "w": 1636,
-       "h": 2000,
-       "w0": 3555,
-       "h0": 4346,
-       "title": "Retreat from Russia (Retour de Russie)",
+       "author": "Atkinson, James, 1780-1852 (artist); Dubourg, Matthew, active 1786-1838 (engraver); Orme, Edward, 1775-1848 (publisher)",
+       "year": 1813,
+       "date": "1813",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:246557/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1473,
+       "w0": 3000,
+       "h0": 2210,
+       "title": "Retreat of the French Grand Army from Moscow, intercepted by the Russian Cossacks, 1812",
        "cap": {
-        "en": "Retreat from Russia (Retour de Russie)",
-        "ru": "Возвращение из России"
+        "en": "Retreat of the French Grand Army from Moscow, intercepted by the Russian Cossacks, 1812",
+        "ru": "Отступление французской Великой армии из Москвы, перехваченной русскими казаками, 1812"
        },
-       "medium": "Lithograph (Delteil 13, state ii/ii)",
-       "id": "1951.10.450",
+       "medium": "aquatint, colour",
+       "id": "bdr:246557",
        "auto": "v70"
       },
       {
-       "key": "loc-2003666852-bivouac-de-cavalerie-en-russie",
-       "page": "https://www.loc.gov/item/2003666852/",
+       "key": "rijks-200130639-retour-de-russie-terugkeer-uit-rusland",
+       "page": "https://id.rijksmuseum.nl/200130639",
+       "inst": {
+        "en": "Rijksmuseum, Amsterdam",
+        "ru": "Рейксмузеум, Амстердам"
+       },
+       "author": "drukker: Charles Etienne Pierre Motte (vermeld op object), Parijs",
+       "year": 1818,
+       "date": "1818",
+       "lic": "Public Domain (Rijksmuseum)",
+       "u": "https://iiif.micr.io/gdOxF/full/max/0/default.jpg",
+       "w": 1633,
+       "h": 2000,
+       "w0": 2449,
+       "h0": 3000,
+       "title": "Retour de Russie",
+       "cap": {
+        "en": "Retour de Russie / Terugkeer uit Rusland",
+        "ru": "Возвращение из России"
+       },
+       "medium": "lithograph, colour printing (kleurendruk), 445 × 362 mm",
+       "id": "RP-P-1956-16",
+       "auto": "v70"
+      },
+      {
+       "key": "brown-246563-halt-of-cossacks-peasantry-at-the-door-o",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:246563/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Schadow, Gregorius von (artist)",
+       "year": 1813,
+       "date": "1814 (published 24 Feb 1814)",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:246563/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1495,
+       "w0": 3000,
+       "h0": 2243,
+       "title": "halt of Cossacks & peasantry at the door of a Kabac, or inn, on their road to join the army in pursuit of the French",
+       "cap": {
+        "en": "halt of Cossacks & peasantry at the door of a Kabac, or inn, on their road to join the army in pursuit of the French",
+        "ru": "Привал казаков и крестьян у дверей кабака по дороге в армию, преследующую французов"
+       },
+       "medium": "aquatint, colour",
+       "id": "bdr:246563",
+       "auto": "v70"
+      },
+      {
+       "key": "cma-1931-48-return-from-russia",
+       "page": "https://clevelandart.org/art/1931.48",
+       "inst": {
+        "en": "Cleveland Museum of Art",
+        "ru": "Кливлендский музей искусства"
+       },
+       "author": "Théodore Géricault (French, 1791–1824)",
+       "year": 1818,
+       "date": "c. 1818",
+       "lic": "CC0 (Cleveland Museum of Art Open Access)",
+       "u": "https://openaccess-cdn.clevelandart.org/1931.48/1931.48_full.tif",
+       "w": 1648,
+       "h": 2000,
+       "w0": 2802,
+       "h0": 3400,
+       "title": "Return from Russia",
+       "cap": {
+        "en": "Return from Russia",
+        "ru": "Возвращение из России"
+       },
+       "medium": "Lithograph printed in black and ochre with watercolor added by hand",
+       "id": "1931.48",
+       "auto": "v70"
+      },
+      {
+       "key": "loc-2002715332-boney-hatching-a-bulletin-or-snug-winter",
+       "page": "https://www.loc.gov/item/2002715332/",
        "inst": {
         "en": "Library of Congress",
         "ru": "Библиотека Конгресса США"
        },
-       "date": "[no date recorded; Engelmann press active 1816–1839]",
+       "year": 1812,
+       "date": "1812 Dec.",
        "lic": "No known restrictions on publication.",
-       "u": "https://tile.loc.gov/storage-services/master/pnp/pga/10500/10507u.tif",
-       "w": 2000,
-       "h": 1477,
-       "w0": 6974,
-       "h0": 5152,
-       "title": "Bivouac de cavalerie en russie",
+       "u": "https://tile.loc.gov/storage-services/master/pnp/cph/3b40000/3b48000/3b48500/3b48529u.tif",
+       "w": 1536,
+       "h": 1044,
+       "w0": 1536,
+       "h0": 1044,
+       "title": "Boney hatching a bulletin or snug winter quarters!!!",
        "cap": {
-        "en": "Bivouac de cavalerie en russie",
-        "ru": "Бивак кавалерии в России"
+        "en": "Boney hatching a bulletin or snug winter quarters!!!",
+        "ru": "Бони высиживает бюллетень, или Уютные зимние квартиры!!!"
        },
-       "medium": "1 print: lithograph",
-       "id": "PGA - Engelmann--Bivouac de cavalerie... (A size); LC-DIG-pga-10507",
+       "medium": "1 print: etching (colour slide copy LC-USZC2-628; b&w LC-USZ62-86544)",
+       "id": "PC 1 - 11920 [P&P]; LC-USZC2-628",
        "auto": "v70"
       }
      ]
@@ -2407,6 +4583,158 @@
        "Wikipedia (en): Aleksandr Figner",
        "https://en.wikipedia.org/wiki/Aleksandr_Figner"
       ]
+     ],
+     "pic": {
+      "key": "brown-240925-colonel-denis-davidoff-surnamed-the-blac",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:240925/",
+      "inst": {
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+      },
+      "author": "Orlovsky, Aleksandr, 1777-1832 (artist); Dubourg, Matthew, active 1786-1838 (engraver); Orme, Edward, 1775-1848 (publisher)",
+      "year": 1814,
+      "date": "1814 (published 20 Jan 1814)",
+      "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:240925/full/full/0/default.jpg",
+      "w": 1488,
+      "h": 2000,
+      "w0": 2232,
+      "h0": 3000,
+      "title": "Colonel Denis Davidoff, surnamed the Black Captain, Colonel of the Russian Aghtir Hussars",
+      "cap": {
+       "en": "Colonel Denis Davidoff, surnamed the Black Captain…",
+       "ru": "Полковник Денис Давыдов, прозванный «Чёрным капитаном»"
+      },
+      "medium": "aquatint, colour (proof)",
+      "id": "bdr:240925",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "brown-246557-retreat-of-the-french-grand-army-from-mo",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:246557/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Atkinson, James, 1780-1852 (artist); Dubourg, Matthew, active 1786-1838 (engraver); Orme, Edward, 1775-1848 (publisher)",
+       "year": 1813,
+       "date": "1813",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:246557/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1473,
+       "w0": 3000,
+       "h0": 2210,
+       "title": "Retreat of the French Grand Army from Moscow, intercepted by the Russian Cossacks, 1812",
+       "cap": {
+        "en": "Retreat of the French Grand Army from Moscow, intercepted by the Russian Cossacks, 1812",
+        "ru": "Отступление французской Великой армии из Москвы, перехваченной русскими казаками, 1812"
+       },
+       "medium": "aquatint, colour",
+       "id": "bdr:246557",
+       "auto": "v70"
+      },
+      {
+       "key": "rijks-20025769-cossack-bivouac-1813-kozakkennachtleger",
+       "page": "https://id.rijksmuseum.nl/20025769",
+       "inst": {
+        "en": "Rijksmuseum, Amsterdam",
+        "ru": "Рейксмузеум, Амстердам"
+       },
+       "author": "painter: Louis Moritz",
+       "year": 1813,
+       "date": "1813–1814",
+       "lic": "Public Domain (Rijksmuseum)",
+       "u": "https://iiif.micr.io/pRfDq/full/max/0/default.jpg",
+       "w": 2000,
+       "h": 1565,
+       "w0": 3000,
+       "h0": 2347,
+       "title": "Cossack Bivouac, 1813",
+       "cap": {
+        "en": "Cossack Bivouac, 1813 / Kozakkennachtleger, 1813",
+        "ru": "Ночной бивак казаков, 1813"
+       },
+       "medium": "oil on canvas, 67.8 × 84.5 cm",
+       "id": "SK-A-1370",
+       "auto": "v70"
+      },
+      {
+       "key": "brown-246565-gen-platow-his-cossacks-pursuing-the-ene",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:246565/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Schadow, Gregorius von (artist)",
+       "year": 1813,
+       "date": "1813",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:246565/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1481,
+       "w0": 3000,
+       "h0": 2221,
+       "title": "Gen. Platow & his Cossacks pursuing the enemy",
+       "cap": {
+        "en": "Gen. Platow & his Cossacks pursuing the enemy",
+        "ru": "Генерал Платов и его казаки преследуют неприятеля"
+       },
+       "medium": "aquatint, colour",
+       "id": "bdr:246565",
+       "auto": "v70"
+      },
+      {
+       "key": "met-337191-drummer-boy-attacked-by-a-cossack",
+       "page": "https://www.metmuseum.org/art/collection/search/337191",
+       "inst": {
+        "en": "The Metropolitan Museum of Art",
+        "ru": "Метрополитен-музей"
+       },
+       "author": "Jean Victor Schnetz",
+       "year": 1822,
+       "date": "ca. 1817",
+       "lic": "CC0 (The Met Open Access)",
+       "u": "https://images.metmuseum.org/CRDImages/dp/original/DP808353.jpg",
+       "w": 1479,
+       "h": 2000,
+       "w0": 2780,
+       "h0": 3760,
+       "title": "Drummer Boy Attacked by a Cossack",
+       "cap": {
+        "en": "Drummer Boy Attacked by a Cossack",
+        "ru": "Казак нападает на мальчика-барабанщика"
+       },
+       "medium": "Brush and brown wash, heightened with white, over black chalk",
+       "id": "1976.201.6",
+       "auto": "v70"
+      },
+      {
+       "key": "nga-48961-infantry-ambush-against-the-cosacks",
+       "page": "https://www.nga.gov/collection/art-object-page.48961.html",
+       "inst": {
+        "en": "National Gallery of Art, Washington",
+        "ru": "Национальная галерея искусства, Вашингтон"
+       },
+       "author": "Horace Vernet",
+       "year": 1818,
+       "date": "1818",
+       "lic": "Public domain: this object's media is free and in the public domain (National Gallery of Art Open Access, openaccess = 1)",
+       "u": "https://api.nga.gov/iiif/2e63c204-a719-4cbb-8aa4-01a9acafc825/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1180,
+       "w0": 4835,
+       "h0": 2852,
+       "title": "Infantry Ambush against the Cosacks",
+       "cap": {
+        "en": "Infantry Ambush against the Cosacks",
+        "ru": "Засада пехоты против казаков"
+       },
+       "medium": "Lithograph (Beraldi 44)",
+       "id": "1964.8.1706",
+       "auto": "v70"
+      }
      ]
     },
     {
@@ -2466,53 +4794,151 @@
       ]
      ],
      "pic": {
-      "key": "loc-2002715332-boney-hatching-a-bulletin-or-snug-winter",
-      "page": "https://www.loc.gov/item/2002715332/",
+      "key": "brown-232202-boney-returning-from-russia-covered-with",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:232202/",
       "inst": {
-       "en": "Library of Congress",
-       "ru": "Библиотека Конгресса США"
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
       },
-      "year": 1812,
-      "date": "1812 Dec.",
-      "lic": "No known restrictions on publication.",
-      "u": "https://tile.loc.gov/storage-services/master/pnp/cph/3b40000/3b48000/3b48500/3b48529u.tif",
-      "w": 1536,
-      "h": 1044,
-      "w0": 1536,
-      "h0": 1044,
-      "title": "Boney hatching a bulletin or snug winter quarters!!!",
+      "author": "Williams, Charles (Ansell) , active 1797-1850 (caricaturist); Fores, Samuel William, 1761-1838 (publisher)",
+      "date": "1812-1813",
+      "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:232202/full/full/0/default.jpg",
+      "w": 2000,
+      "h": 1290,
+      "w0": 3000,
+      "h0": 1935,
+      "title": "Boney returning from Russia covered with glory--leaving his army in comfortable winter quarters",
       "cap": {
-       "en": "Boney hatching a bulletin or snug winter quarters!!!",
-       "ru": "Бони высиживает бюллетень, или Уютные зимние квартиры!!!"
+       "en": "Boney returning from Russia covered with glory--leaving his army in comfortable winter quarters",
+       "ru": "Бони возвращается из России, покрытый славой, оставив армию на удобных зимних квартирах"
       },
-      "medium": "1 print: etching (colour slide copy LC-USZC2-628; b&w LC-USZ62-86544)",
-      "id": "PC 1 - 11920 [P&P]; LC-USZC2-628",
+      "medium": "etching (caricature)",
+      "id": "bdr:232202",
       "auto": "v70"
      },
      "pics": [
       {
-       "key": "nga-40248-retreat-from-russia-retour-de-russie",
-       "page": "https://www.nga.gov/collection/art-object-page.40248.html",
+       "key": "loc-2002715332-boney-hatching-a-bulletin-or-snug-winter",
+       "page": "https://www.loc.gov/item/2002715332/",
        "inst": {
-        "en": "National Gallery of Art, Washington",
-        "ru": "Национальная галерея искусства, Вашингтон"
+        "en": "Library of Congress",
+        "ru": "Библиотека Конгресса США"
        },
-       "author": "Théodore Gericault",
-       "year": 1818,
-       "date": "1818",
-       "lic": "Public domain: this object's media is free and in the public domain (National Gallery of Art Open Access, openaccess = 1)",
-       "u": "https://api.nga.gov/iiif/08ee9f08-48b6-41a4-96e3-8797c5ea0450/full/full/0/default.jpg",
-       "w": 1636,
-       "h": 2000,
-       "w0": 3555,
-       "h0": 4346,
-       "title": "Retreat from Russia (Retour de Russie)",
+       "year": 1812,
+       "date": "1812 Dec.",
+       "lic": "No known restrictions on publication.",
+       "u": "https://tile.loc.gov/storage-services/master/pnp/cph/3b40000/3b48000/3b48500/3b48529u.tif",
+       "w": 1536,
+       "h": 1044,
+       "w0": 1536,
+       "h0": 1044,
+       "title": "Boney hatching a bulletin or snug winter quarters!!!",
        "cap": {
-        "en": "Retreat from Russia (Retour de Russie)",
+        "en": "Boney hatching a bulletin or snug winter quarters!!!",
+        "ru": "Бони высиживает бюллетень, или Уютные зимние квартиры!!!"
+       },
+       "medium": "1 print: etching (colour slide copy LC-USZC2-628; b&w LC-USZ62-86544)",
+       "id": "PC 1 - 11920 [P&P]; LC-USZC2-628",
+       "auto": "v70"
+      },
+      {
+       "key": "rijks-200549164-de-vlucht-uit-moskouw-napoleon-vlucht-ui",
+       "page": "https://id.rijksmuseum.nl/200549164",
+       "inst": {
+        "en": "Rijksmuseum, Amsterdam",
+        "ru": "Рейксмузеум, Амстердам"
+       },
+       "author": "prentmaker: anoniem, Nederland",
+       "year": 1812,
+       "date": "1812",
+       "lic": "Public Domain (Rijksmuseum)",
+       "u": "https://iiif.micr.io/FthUQ/full/max/0/default.jpg",
+       "w": 2000,
+       "h": 1248,
+       "w0": 3000,
+       "h0": 1872,
+       "title": "Napoleon vlucht uit Rusland, 1812",
+       "cap": {
+        "en": "De Vlucht uit Moskouw / Napoleon vlucht uit Rusland, 1812",
+        "ru": "Бегство из Москвы — Наполеон бежит из России, 1812"
+       },
+       "medium": "etching, hand-coloured, 230 × 383 mm",
+       "id": "RP-P-OB-87.022",
+       "auto": "v70"
+      },
+      {
+       "key": "brown-232178-general-frost-shaveing-little-boney",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:232178/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Elmes, William, active 1797-1814 (engraver); Tegg, Thomas, 1776-1845 (publisher)",
+       "date": "1812",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:232178/full/full/0/default.jpg",
+       "w": 1249,
+       "h": 2000,
+       "w0": 1873,
+       "h0": 3000,
+       "title": "General frost shaveing little Boney",
+       "cap": {
+        "en": "General frost shaveing little Boney",
+        "ru": "Генерал Мороз бреет маленького Бони"
+       },
+       "medium": "etching (caricature)",
+       "id": "bdr:232178",
+       "auto": "v70"
+      },
+      {
+       "key": "brown-246561-barbarous-inhuman-conduct-of-bonaparte-i",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:246561/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Wright, John Massey, 1777-1866 (artist); Hassell, John, 1767-1825 (engraver)",
+       "year": 1813,
+       "date": "1813",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:246561/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1533,
+       "w0": 3000,
+       "h0": 2300,
+       "title": "barbarous & inhuman conduct of Bonaparte, in sacrificing his sick & wounded by burning the Bridge over the Beresina at Stoudenza",
+       "cap": {
+        "en": "barbarous & inhuman conduct of Bonaparte, in sacrificing his sick & wounded by burning the Bridge over the Beresina at Stoudenza",
+        "ru": "Варварский и бесчеловечный поступок Бонапарта, пожертвовавшего больными и ранеными, сжёгши мост через Березину у Студёнки"
+       },
+       "medium": "aquatint, coloured (2nd of 4)",
+       "id": "bdr:246561",
+       "auto": "v70"
+      },
+      {
+       "key": "cma-1931-48-return-from-russia",
+       "page": "https://clevelandart.org/art/1931.48",
+       "inst": {
+        "en": "Cleveland Museum of Art",
+        "ru": "Кливлендский музей искусства"
+       },
+       "author": "Théodore Géricault (French, 1791–1824)",
+       "year": 1818,
+       "date": "c. 1818",
+       "lic": "CC0 (Cleveland Museum of Art Open Access)",
+       "u": "https://openaccess-cdn.clevelandart.org/1931.48/1931.48_full.tif",
+       "w": 1648,
+       "h": 2000,
+       "w0": 2802,
+       "h0": 3400,
+       "title": "Return from Russia",
+       "cap": {
+        "en": "Return from Russia",
         "ru": "Возвращение из России"
        },
-       "medium": "Lithograph (Delteil 13, state ii/ii)",
-       "id": "1951.10.450",
+       "medium": "Lithograph printed in black and ochre with watercolor added by hand",
+       "id": "1931.48",
        "auto": "v70"
       }
      ]
@@ -2569,30 +4995,155 @@
       ]
      ],
      "pic": {
-      "key": "nga-40248-retreat-from-russia-retour-de-russie",
-      "page": "https://www.nga.gov/collection/art-object-page.40248.html",
+      "key": "brown-232202-boney-returning-from-russia-covered-with",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:232202/",
       "inst": {
-       "en": "National Gallery of Art, Washington",
-       "ru": "Национальная галерея искусства, Вашингтон"
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
       },
-      "author": "Théodore Gericault",
-      "year": 1818,
-      "date": "1818",
-      "lic": "Public domain: this object's media is free and in the public domain (National Gallery of Art Open Access, openaccess = 1)",
-      "u": "https://api.nga.gov/iiif/08ee9f08-48b6-41a4-96e3-8797c5ea0450/full/full/0/default.jpg",
-      "w": 1636,
-      "h": 2000,
-      "w0": 3555,
-      "h0": 4346,
-      "title": "Retreat from Russia (Retour de Russie)",
+      "author": "Williams, Charles (Ansell) , active 1797-1850 (caricaturist); Fores, Samuel William, 1761-1838 (publisher)",
+      "date": "1812-1813",
+      "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:232202/full/full/0/default.jpg",
+      "w": 2000,
+      "h": 1290,
+      "w0": 3000,
+      "h0": 1935,
+      "title": "Boney returning from Russia covered with glory--leaving his army in comfortable winter quarters",
       "cap": {
-       "en": "Retreat from Russia (Retour de Russie)",
-       "ru": "Возвращение из России"
+       "en": "Boney returning from Russia covered with glory--leaving his army in comfortable winter quarters",
+       "ru": "Бони возвращается из России, покрытый славой, оставив армию на удобных зимних квартирах"
       },
-      "medium": "Lithograph (Delteil 13, state ii/ii)",
-      "id": "1951.10.450",
+      "medium": "etching (caricature)",
+      "id": "bdr:232202",
       "auto": "v70"
-     }
+     },
+     "pics": [
+      {
+       "key": "cma-1931-48-return-from-russia",
+       "page": "https://clevelandart.org/art/1931.48",
+       "inst": {
+        "en": "Cleveland Museum of Art",
+        "ru": "Кливлендский музей искусства"
+       },
+       "author": "Théodore Géricault (French, 1791–1824)",
+       "year": 1818,
+       "date": "c. 1818",
+       "lic": "CC0 (Cleveland Museum of Art Open Access)",
+       "u": "https://openaccess-cdn.clevelandart.org/1931.48/1931.48_full.tif",
+       "w": 1648,
+       "h": 2000,
+       "w0": 2802,
+       "h0": 3400,
+       "title": "Return from Russia",
+       "cap": {
+        "en": "Return from Russia",
+        "ru": "Возвращение из России"
+       },
+       "medium": "Lithograph printed in black and ochre with watercolor added by hand",
+       "id": "1931.48",
+       "auto": "v70"
+      },
+      {
+       "key": "nga-40248-retreat-from-russia-retour-de-russie",
+       "page": "https://www.nga.gov/collection/art-object-page.40248.html",
+       "inst": {
+        "en": "National Gallery of Art, Washington",
+        "ru": "Национальная галерея искусства, Вашингтон"
+       },
+       "author": "Théodore Gericault",
+       "year": 1818,
+       "date": "1818",
+       "lic": "Public domain: this object's media is free and in the public domain (National Gallery of Art Open Access, openaccess = 1)",
+       "u": "https://api.nga.gov/iiif/08ee9f08-48b6-41a4-96e3-8797c5ea0450/full/full/0/default.jpg",
+       "w": 1636,
+       "h": 2000,
+       "w0": 3555,
+       "h0": 4346,
+       "title": "Retreat from Russia (Retour de Russie)",
+       "cap": {
+        "en": "Retreat from Russia (Retour de Russie)",
+        "ru": "Возвращение из России"
+       },
+       "medium": "Lithograph (Delteil 13, state ii/ii)",
+       "id": "1951.10.450",
+       "auto": "v70"
+      },
+      {
+       "key": "rijks-200130639-retour-de-russie-terugkeer-uit-rusland",
+       "page": "https://id.rijksmuseum.nl/200130639",
+       "inst": {
+        "en": "Rijksmuseum, Amsterdam",
+        "ru": "Рейксмузеум, Амстердам"
+       },
+       "author": "drukker: Charles Etienne Pierre Motte (vermeld op object), Parijs",
+       "year": 1818,
+       "date": "1818",
+       "lic": "Public Domain (Rijksmuseum)",
+       "u": "https://iiif.micr.io/gdOxF/full/max/0/default.jpg",
+       "w": 1633,
+       "h": 2000,
+       "w0": 2449,
+       "h0": 3000,
+       "title": "Retour de Russie",
+       "cap": {
+        "en": "Retour de Russie / Terugkeer uit Rusland",
+        "ru": "Возвращение из России"
+       },
+       "medium": "lithograph, colour printing (kleurendruk), 445 × 362 mm",
+       "id": "RP-P-1956-16",
+       "auto": "v70"
+      },
+      {
+       "key": "rijks-200549164-de-vlucht-uit-moskouw-napoleon-vlucht-ui",
+       "page": "https://id.rijksmuseum.nl/200549164",
+       "inst": {
+        "en": "Rijksmuseum, Amsterdam",
+        "ru": "Рейксмузеум, Амстердам"
+       },
+       "author": "prentmaker: anoniem, Nederland",
+       "year": 1812,
+       "date": "1812",
+       "lic": "Public Domain (Rijksmuseum)",
+       "u": "https://iiif.micr.io/FthUQ/full/max/0/default.jpg",
+       "w": 2000,
+       "h": 1248,
+       "w0": 3000,
+       "h0": 1872,
+       "title": "Napoleon vlucht uit Rusland, 1812",
+       "cap": {
+        "en": "De Vlucht uit Moskouw / Napoleon vlucht uit Rusland, 1812",
+        "ru": "Бегство из Москвы — Наполеон бежит из России, 1812"
+       },
+       "medium": "etching, hand-coloured, 230 × 383 mm",
+       "id": "RP-P-OB-87.022",
+       "auto": "v70"
+      },
+      {
+       "key": "yuag-169132-the-retreat-of-napoleon-s-army-from-russ",
+       "page": "https://artgallery.yale.edu/collections/objects/169132",
+       "inst": {
+        "en": "Yale University Art Gallery",
+        "ru": "Художественная галерея Йельского университета"
+       },
+       "year": 1826,
+       "date": "1826",
+       "lic": "CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); Public domain",
+       "u": "https://images.collections.yale.edu/iiif/2/yuag:7c1ee257-0b53-4aad-af25-da1ddaaeec01/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1568,
+       "w0": 7911,
+       "h0": 6203,
+       "title": "Ary Scheffer, The Retreat of Napoleon’s Army from Russia in 1812, 1826",
+       "cap": {
+        "en": "The Retreat of Napoleon's Army from Russia in 1812",
+        "ru": "Отступление армии Наполеона из России в 1812 году"
+       },
+       "medium": "Oil on canvas, 127.6 × 162.6 cm",
+       "id": "2011.136.1",
+       "auto": "v70"
+      }
+     ]
     },
     {
      "y": 1813,
@@ -2646,6 +5197,82 @@
        "Presidential Library: the manifesto of Alexander I announcing the end of the Patriotic War",
        "https://prlib.ru/en/history/618922"
       ]
+     ],
+     "pic": {
+      "key": "brown-239940-heilige-augenblick-nach-der-schlacht-von",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:239940/",
+      "inst": {
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+      },
+      "author": "Campe, Friedrich, 1777-1846 (artist)",
+      "year": 1813,
+      "date": "1813",
+      "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:239940/full/full/0/default.jpg",
+      "w": 2000,
+      "h": 1573,
+      "w0": 3000,
+      "h0": 2360,
+      "title": "heilige Augenblick nach der Schlacht von Leipzig, den 18n October 1813",
+      "cap": {
+       "en": "heilige Augenblick nach der Schlacht von Leipzig, den 18n October 1813",
+       "ru": "Священная минута после Лейпцигской битвы 18 октября 1813"
+      },
+      "medium": "engraving, hand-coloured (48 of 102)",
+      "id": "bdr:239940",
+      "auto": "v70"
+     },
+     "pics": [
+      {
+       "key": "brown-232136-cossack-extinguisher",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:232136/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Elmes, William, active 1797-1814 (caricaturist); Tegg, Thomas, 1776-1845 (publisher)",
+       "date": "1813",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:232136/full/full/0/default.jpg",
+       "w": 1271,
+       "h": 2000,
+       "w0": 1906,
+       "h0": 3000,
+       "title": "Cossack extinguisher",
+       "cap": {
+        "en": "Cossack extinguisher",
+        "ru": "Казак-гаситель"
+       },
+       "medium": "etching, hand-coloured (caricature)",
+       "id": "bdr:232136",
+       "auto": "v70"
+      },
+      {
+       "key": "brown-242082-alexander",
+       "page": "https://repository.library.brown.edu/studio/item/bdr:242082/",
+       "inst": {
+        "en": "Anne S. K. Brown Military Collection, Brown University Library",
+        "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+       },
+       "author": "Dighton, Denis, 1792-1827 (artist); Palser, Thomas, active 1803-1843 (publisher)",
+       "year": 1814,
+       "date": "1814 (published 31 Aug 1814)",
+       "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+       "u": "https://repository.library.brown.edu/iiif/image/bdr:242082/full/full/0/default.jpg",
+       "w": 1418,
+       "h": 2000,
+       "w0": 2127,
+       "h0": 3000,
+       "title": "Alexander",
+       "cap": {
+        "en": "Alexander",
+        "ru": "Александр"
+       },
+       "medium": "etching, hand-coloured",
+       "id": "bdr:242082",
+       "auto": "v70"
+      }
      ]
     },
     {
@@ -2684,30 +5311,153 @@
       ]
      ],
      "pic": {
-      "key": "met-283157-moscow-domes-of-churches-in-the-kremlin",
-      "page": "https://www.metmuseum.org/art/collection/search/283157",
+      "key": "brown-232062-russian-peasants-teach-boney-how-to-danc",
+      "page": "https://repository.library.brown.edu/studio/item/bdr:232062/",
       "inst": {
-       "en": "The Metropolitan Museum of Art",
-       "ru": "Метрополитен-музей"
+       "en": "Anne S. K. Brown Military Collection, Brown University Library",
+       "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
       },
-      "author": "Roger Fenton",
-      "year": 1852,
-      "date": "1852",
-      "lic": "CC0 (The Met Open Access)",
-      "u": "https://images.metmuseum.org/CRDImages/ph/original/DP107955.jpg",
+      "author": "Terebenev, Ivan Ivanovic , 1780-1815 (caricaturist)",
+      "date": "1812-1813",
+      "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+      "u": "https://repository.library.brown.edu/iiif/image/bdr:232062/full/full/0/default.jpg",
       "w": 2000,
-      "h": 1674,
-      "w0": 3903,
-      "h0": 3267,
-      "title": "Moscow, Domes of Churches in the Kremlin",
+      "h": 1701,
+      "w0": 3000,
+      "h0": 2551,
+      "title": "Russian peasants teach Boney how to dance",
       "cap": {
-       "en": "Moscow, Domes of Churches in the Kremlin",
-       "ru": "Москва, купола кремлёвских соборов"
+       "en": "Russian peasants teach Boney how to dance",
+       "ru": "Русские крестьяне учат Бони плясать"
       },
-      "medium": "Salted paper print from paper negative",
-      "id": "2005.100.66",
+      "medium": "etching (Russian caricature)",
+      "id": "bdr:232062",
       "auto": "v70"
-     }
+     },
+     "pics": [
+      {
+       "key": "nga-57505-russian-porter-carrying-wood-on-a-cart",
+       "page": "https://www.nga.gov/collection/art-object-page.57505.html",
+       "inst": {
+        "en": "National Gallery of Art, Washington",
+        "ru": "Национальная галерея искусства, Вашингтон"
+       },
+       "author": "Aleksandr Osipovich Orlovskii",
+       "year": 1820,
+       "date": "1820",
+       "lic": "Public domain: this object's media is free and in the public domain (National Gallery of Art Open Access, openaccess = 1)",
+       "u": "https://api.nga.gov/iiif/6c49ca1d-7f9c-42fe-a10a-3130d1a7f8fd/full/full/0/default.jpg",
+       "w": 2000,
+       "h": 1377,
+       "w0": 5227,
+       "h0": 3600,
+       "title": "Russian Porter Carrying Wood on a Cart",
+       "cap": {
+        "en": "Russian Porter Carrying Wood on a Cart",
+        "ru": "Русский извозчик везёт дрова"
+       },
+       "medium": "lithograph",
+       "id": "1980.3.5",
+       "auto": "v70"
+      },
+      {
+       "key": "aic-118017-general-view-of-moscow-from-the-sparrow",
+       "page": "https://www.artic.edu/artworks/118017",
+       "inst": {
+        "en": "Art Institute of Chicago",
+        "ru": "Художественный институт Чикаго"
+       },
+       "author": "Isidore Laurent Deroy",
+       "year": 1833,
+       "date": "1833",
+       "lic": "CC0 Public Domain Designation (Art Institute of Chicago open access)",
+       "u": "https://www.artic.edu/iiif/2/67df0349-dd97-e78a-1b79-dd6066114002/full/full/0/default.jpg",
+       "w": 1686,
+       "h": 1301,
+       "w0": 1686,
+       "h0": 1301,
+       "title": "General View of the City of Moscow taken from the So-called Sparrow Mountain, from Views of Moscow",
+       "cap": {
+        "en": "General view of Moscow from the Sparrow Hills, from Views of Moscow",
+        "ru": "Общий вид Москвы с Воробьёвых гор (из альбома «Виды Москвы»)"
+       },
+       "medium": "lithograph",
+       "auto": "v70"
+      },
+      {
+       "key": "met-283157-moscow-domes-of-churches-in-the-kremlin",
+       "page": "https://www.metmuseum.org/art/collection/search/283157",
+       "inst": {
+        "en": "The Metropolitan Museum of Art",
+        "ru": "Метрополитен-музей"
+       },
+       "author": "Roger Fenton",
+       "year": 1852,
+       "date": "1852",
+       "lic": "CC0 (The Met Open Access)",
+       "u": "https://images.metmuseum.org/CRDImages/ph/original/DP107955.jpg",
+       "w": 2000,
+       "h": 1674,
+       "w0": 3903,
+       "h0": 3267,
+       "title": "Moscow, Domes of Churches in the Kremlin",
+       "cap": {
+        "en": "Moscow, Domes of Churches in the Kremlin",
+        "ru": "Москва, купола кремлёвских соборов"
+       },
+       "medium": "Salted paper print from paper negative",
+       "id": "2005.100.66",
+       "auto": "v70"
+      },
+      {
+       "key": "aic-118016-the-merchants-square-from-views-of-mosco",
+       "page": "https://www.artic.edu/artworks/118016",
+       "inst": {
+        "en": "Art Institute of Chicago",
+        "ru": "Художественный институт Чикаго"
+       },
+       "author": "Isidore Laurent Deroy",
+       "year": 1833,
+       "date": "1833",
+       "lic": "CC0 Public Domain Designation (Art Institute of Chicago open access)",
+       "u": "https://www.artic.edu/iiif/2/d02b133d-ae7f-d684-12e0-0865d03a56e3/full/full/0/default.jpg",
+       "w": 1686,
+       "h": 1302,
+       "w0": 1686,
+       "h0": 1302,
+       "title": "View of the Square of the Merchants, from Views of Moscow",
+       "cap": {
+        "en": "The merchants' square, from Views of Moscow",
+        "ru": "Купеческая площадь (из альбома «Виды Москвы»)"
+       },
+       "medium": "lithograph",
+       "auto": "v70"
+      },
+      {
+       "key": "aic-118018-the-kremlin-from-the-stone-bridge-from-v",
+       "page": "https://www.artic.edu/artworks/118018",
+       "inst": {
+        "en": "Art Institute of Chicago",
+        "ru": "Художественный институт Чикаго"
+       },
+       "author": "Alexandre Évariste Fragonard",
+       "year": 1833,
+       "date": "1833",
+       "lic": "CC0 Public Domain Designation (Art Institute of Chicago open access)",
+       "u": "https://www.artic.edu/iiif/2/305e4b8d-9b19-39c2-fe5e-69758dfedff9/full/full/0/default.jpg",
+       "w": 1686,
+       "h": 1300,
+       "w0": 1686,
+       "h0": 1300,
+       "title": "View of the Kremlin from the Stone Bridge, from Views of Moscow",
+       "cap": {
+        "en": "The Kremlin from the Stone Bridge, from Views of Moscow",
+        "ru": "Кремль с Каменного моста (из альбома «Виды Москвы»)"
+       },
+       "medium": "lithograph",
+       "auto": "v70"
+      }
+     ]
     }
    ],
    "src": [

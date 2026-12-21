@@ -1,0 +1,619 @@
+{
+ "about": "v72 (21 Dec 2026): pictures for 1812 from the collections this network reaches (LoC, AIC, the Met, NGA) while Rijksmuseum, Brown, Yale, Cleveland, NYPL, Paris Musées and Landesarchiv BW are out of reach. Prokudin-Gorsky's colour photographs of the 1812 sites (1911–1912, made for the centenary) give the ground of the 1:1 scenes.",
+ "candidates": [
+  {
+   "src": "loc:2018679974",
+   "for": [
+    "ch:03-borodino",
+    "war-and-peace-1812#8"
+   ],
+   "score": 4,
+   "title": "Gorki village: the place from which Kutuzov watched the battle",
+   "title_ru": "Деревня Горки: место, откуда Кутузов наблюдал за сражением",
+   "year": "1911",
+   "medium": "colour photograph",
+   "why": "Kutuzov's command post on the Gorki rise; Pierre watches the field from here in Tolstoy. The place 99 years on, for landing on the field.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Library of Congress"
+  },
+  {
+   "src": "loc:2018679982",
+   "for": [
+    "ch:03-borodino",
+    "war-and-peace-1812#8",
+    "war-and-peace-1812#10"
+   ],
+   "score": 4,
+   "title": "From the bell tower of the Spaso-Borodino convent: the Raevsky kurgan and the Semenovsky ravine",
+   "title_ru": "С колокольни Спасо-Бородинского монастыря: курган Раевского и Семёновский овраг",
+   "year": "1911",
+   "medium": "colour photograph",
+   "why": "The battery's hill and the ravine seen from the flèches; the ground of the central battery.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Library of Congress"
+  },
+  {
+   "src": "loc:2018679981",
+   "for": [
+    "ch:03-borodino",
+    "war-and-peace-1812#9"
+   ],
+   "score": 4,
+   "title": "From the convent bell tower: the ground over which Marshal Ney attacked Bagration's flèches",
+   "title_ru": "С колокольни монастыря: местность, где маршал Ней вёл атаку на Багратионовы флеши",
+   "year": "1911",
+   "medium": "colour photograph",
+   "why": "The flèches' ground; Prince Andrei's regiment stood in reserve behind Semenovskoe.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Library of Congress"
+  },
+  {
+   "src": "loc:2018679973",
+   "for": [
+    "ch:03-borodino",
+    "war-and-peace-1812#7"
+   ],
+   "score": 4,
+   "title": "The Shevardino redoubt, seen from the bell tower of the Spaso-Borodino convent",
+   "title_ru": "Шевардинский редут. Общий вид с колокольни Спасо-Бородинского монастыря",
+   "year": "1911",
+   "medium": "colour photograph",
+   "why": "The redoubt fought for on 24 August (5 September), the day before the eve of Borodino.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Library of Congress"
+  },
+  {
+   "src": "loc:2018679975",
+   "for": [
+    "ch:03-borodino",
+    "war-and-peace-1812#9"
+   ],
+   "score": 4,
+   "title": "Tatarinovo village, where the dressing station stood",
+   "title_ru": "Деревня Татариново, где находился перевязочный пункт",
+   "year": "1911",
+   "medium": "colour photograph",
+   "why": "The Russian dressing station behind the lines, where the wounded were carried.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Library of Congress"
+  },
+  {
+   "src": "loc:2018679972",
+   "for": [
+    "ch:03-borodino",
+    "war-and-peace-1812#10"
+   ],
+   "score": 3,
+   "title": "Bagration's grave beside the monument on the Raevsky redoubt",
+   "title_ru": "Могила Багратиона у памятника на редуте Раевского",
+   "year": "1911",
+   "medium": "colour photograph",
+   "why": "Bagration's remains were moved to the field in 1839.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Library of Congress"
+  },
+  {
+   "src": "loc:2018679977",
+   "for": [
+    "ch:03-borodino"
+   ],
+   "score": 3,
+   "title": "Remains of the piles of the French bridge over the Kolocha near Gorki",
+   "title_ru": "Остатки свай французского моста через р. Колочь у деревни Горки",
+   "year": "1911",
+   "medium": "colour photograph",
+   "why": "A trace of the battle in the river itself.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Library of Congress"
+  },
+  {
+   "src": "loc:2018679993",
+   "for": [
+    "ch:03-borodino"
+   ],
+   "score": 3,
+   "title": "A piece of iron with a shot hole, kept in the Borodino church",
+   "title_ru": "Кусок железа с пробоиной. Хранится в Бородинской церкви",
+   "year": "1911",
+   "medium": "colour photograph",
+   "why": "An object of the battle: the church dome's iron, holed by a shot.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Library of Congress"
+  },
+  {
+   "src": "loc:2018679997",
+   "for": [
+    "ch:03-borodino"
+   ],
+   "score": 3,
+   "title": "The Utitsa flèche, where a monument is to stand",
+   "title_ru": "Утицкая флешь, где будет памятник",
+   "year": "1911",
+   "medium": "colour photograph",
+   "why": "The left flank, the Old Smolensk road.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Library of Congress",
+   "crop": [
+    0.052,
+    0.0772,
+    0.948,
+    0.8954
+   ]
+  },
+  {
+   "src": "loc:2018680083",
+   "for": [
+    "ch:07-berezina"
+   ],
+   "score": 4,
+   "title": "General view of the site of the battle and the crossing of the Berezina at Studenka",
+   "title_ru": "Общий вид места боя и переправы через р. Березину при деревне Студенке",
+   "year": "1912",
+   "medium": "colour photograph",
+   "why": "The crossing of 14–17 (26–29) November 1812, a century on.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Library of Congress"
+  },
+  {
+   "src": "loc:2018680081",
+   "for": [
+    "ch:07-berezina"
+   ],
+   "score": 4,
+   "title": "Studenka village, 20 versts from Borisov: the place of Napoleon's crossing and the battle on the Berezina",
+   "title_ru": "Деревня Студенка в 20 вёрстах от Борисова. Место переправы Наполеона и боя при р. Березине",
+   "year": "1912",
+   "medium": "colour photograph",
+   "why": "The crossing village.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Library of Congress"
+  },
+  {
+   "src": "loc:2018680082",
+   "for": [
+    "ch:07-berezina"
+   ],
+   "score": 3,
+   "title": "The Berezina at Studenka",
+   "title_ru": "Река Березина у деревни Студенки",
+   "year": "1912",
+   "medium": "colour photograph",
+   "why": "The river's width and banks where the pontoon bridges stood.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Library of Congress"
+  },
+  {
+   "src": "loc:2018680080",
+   "for": [
+    "ch:07-berezina"
+   ],
+   "score": 3,
+   "title": "The bridge over the Berezina at Borisov",
+   "title_ru": "Мост через р. Березину у г. Борисова",
+   "year": "1912",
+   "medium": "colour photograph",
+   "why": "Borisov, where Chichagov held the bridge.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Library of Congress"
+  },
+  {
+   "src": "loc:2018680096",
+   "for": [
+    "ch:06-maloyaroslavets"
+   ],
+   "score": 4,
+   "title": "Maloyaroslavets: the battlefield seen from the bell tower of the Kazan cathedral; the Luzha river",
+   "title_ru": "Малоярославец. Общий вид поля битвы с колокольни Казанского собора. Река Лужа",
+   "year": "1911",
+   "medium": "colour photograph",
+   "why": "The town that changed hands eight times on 12 (24) October 1812.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Library of Congress"
+  },
+  {
+   "src": "loc:2018680100",
+   "for": [
+    "ch:06-maloyaroslavets"
+   ],
+   "score": 4,
+   "title": "The Chernoostrovsky monastery: the entrance gate, pitted by French bullets",
+   "title_ru": "Мужской Черноостровский монастырь. Входные врата, избитые французскими пулями",
+   "year": "1911",
+   "medium": "colour photograph",
+   "why": "Bullet marks of the fight of 12 October still in the gate.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Library of Congress"
+  },
+  {
+   "src": "loc:2018680092",
+   "for": [
+    "ch:06-maloyaroslavets"
+   ],
+   "score": 3,
+   "title": "Vyazma: the town from the west, from the cathedral bell tower",
+   "title_ru": "Вязьма. Общий вид города с запада с колокольни собора",
+   "year": "1912",
+   "medium": "colour photograph",
+   "why": "Vyazma, the battle of 22 October (3 November) 1812.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Library of Congress"
+  },
+  {
+   "src": "loc:2018680088",
+   "for": [
+    "ch:07-berezina"
+   ],
+   "score": 3,
+   "title": "Krasny: general view from the east; the Svinaya river, 49 versts from Smolensk",
+   "title_ru": "Г. Красный. Общий вид с востока. Река Свиная, в 49 верстах от Смоленска",
+   "year": "1912",
+   "medium": "colour photograph",
+   "why": "Krasnoe, the battles of 3–6 (15–18) November 1812.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Library of Congress"
+  },
+  {
+   "src": "loc:2018680026",
+   "for": [
+    "ch:02-smolensk",
+    "war-and-peace-1812#4",
+    "home-front-1812#2"
+   ],
+   "score": 4,
+   "title": "The fortress wall with the Veselukha tower, Smolensk",
+   "title_ru": "Крепостная стена с башней Веселуха. Смоленск",
+   "year": "1912",
+   "medium": "colour photograph",
+   "why": "The walls the city held on 4–5 (16–17) August 1812.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Library of Congress"
+  },
+  {
+   "src": "loc:2018680029",
+   "for": [
+    "ch:02-smolensk",
+    "home-front-1812#2"
+   ],
+   "score": 3,
+   "title": "The Dnieper from the Veselukha tower, Smolensk",
+   "title_ru": "Вид на Днепр с башни Веселуха. Смоленск",
+   "year": "1912",
+   "medium": "colour photograph",
+   "why": "The river line behind the city; the Petersburg suburb across it.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Library of Congress",
+   "crop": [
+    0.042,
+    0.0822,
+    0.9305,
+    0.8901
+   ]
+  },
+  {
+   "src": "loc:2018680025",
+   "for": [
+    "ch:02-smolensk"
+   ],
+   "score": 3,
+   "title": "Smolensk: the fortress wall",
+   "title_ru": "Смоленск. Крепостная стена",
+   "year": "1912",
+   "medium": "colour photograph",
+   "why": "The Godunov wall.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Library of Congress",
+   "crop": [
+    0.0495,
+    0.0834,
+    0.9375,
+    0.8927
+   ]
+  },
+  {
+   "src": "loc:2018680074",
+   "for": [
+    "ch:01-neman",
+    "war-and-peace-1812#0"
+   ],
+   "score": 4,
+   "title": "Kovno: the house on the right bank of the Neman by the pontoon bridge where Napoleon stayed",
+   "title_ru": "Ковно. Дом, в котором жил Наполеон, на правом берегу Немана около плавучего моста",
+   "year": "1912",
+   "medium": "colour photograph",
+   "why": "The crossing of 12 (24) June 1812.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Library of Congress"
+  },
+  {
+   "src": "loc:2018680036",
+   "for": [
+    "ch:02-smolensk",
+    "war-and-peace-1812#2"
+   ],
+   "score": 3,
+   "title": "Vitebsk: part of the town with the Western Dvina",
+   "title_ru": "Витебск. Часть города с Западной Двиной",
+   "year": "1912",
+   "medium": "colour photograph",
+   "why": "Vitebsk, near Ostrovno; Napoleon's halt in July 1812.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Library of Congress"
+  },
+  {
+   "src": "aic:117961",
+   "for": [
+    "ch:03-borodino",
+    "war-and-peace-1812#6"
+   ],
+   "score": 4,
+   "title": "Army march on the Vyazma plain on 28 August, from Albrecht Adam's Picturesque and military journey from Willenberg to Moscow",
+   "title_ru": "Марш армии по Вяземской равнине 28 августа (Альбрехт Адам, «Живописное и военное путешествие от Виленберга до Москвы»)",
+   "year": "1827",
+   "medium": "lithograph",
+   "why": "Albrecht Adam rode with Eugène's IV Corps in 1812 and drew on the march: an eyewitness.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Art Institute of Chicago"
+  },
+  {
+   "src": "aic:117971",
+   "for": [
+    "ch:01-neman"
+   ],
+   "score": 3,
+   "title": "Bivouac of the Italian Guard dragoons near Willenberg on 10 June (Albrecht Adam)",
+   "title_ru": "Бивак драгун Итальянской гвардии у Виленберга 10 июня (Альбрехт Адам)",
+   "year": "1827",
+   "medium": "lithograph",
+   "why": "The Grande Armée on its way to the Neman, drawn by an eyewitness.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Art Institute of Chicago"
+  },
+  {
+   "src": "aic:118017",
+   "for": [
+    "ch:04-moscow",
+    "home-front-1812#16"
+   ],
+   "score": 4,
+   "title": "General view of Moscow from the Sparrow Hills, from Views of Moscow",
+   "title_ru": "Общий вид Москвы с Воробьёвых гор (из альбома «Виды Москвы»)",
+   "year": "1833",
+   "medium": "lithograph",
+   "why": "Moscow rebuilt after 1812, seen from where Napoleon first saw it.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Art Institute of Chicago"
+  },
+  {
+   "src": "aic:118018",
+   "for": [
+    "home-front-1812#16",
+    "ch:04-moscow"
+   ],
+   "score": 3,
+   "title": "The Kremlin from the Stone Bridge, from Views of Moscow",
+   "title_ru": "Кремль с Каменного моста (из альбома «Виды Москвы»)",
+   "year": "1833",
+   "medium": "lithograph",
+   "why": "The Kremlin after its rebuilding.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Art Institute of Chicago"
+  },
+  {
+   "src": "aic:118016",
+   "for": [
+    "home-front-1812#16"
+   ],
+   "score": 3,
+   "title": "The merchants' square, from Views of Moscow",
+   "title_ru": "Купеческая площадь (из альбома «Виды Москвы»)",
+   "year": "1833",
+   "medium": "lithograph",
+   "why": "Moscow's trade back after the fire.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Art Institute of Chicago"
+  },
+  {
+   "src": "aic:118020",
+   "for": [
+    "home-front-1812#7",
+    "ch:04-moscow"
+   ],
+   "score": 3,
+   "title": "The view from the Foundling House, from Views of Moscow",
+   "title_ru": "Вид от Воспитательного дома (из альбома «Виды Москвы»)",
+   "year": "1833",
+   "medium": "lithograph",
+   "why": "The Foundling House stood through the occupation and the fire.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Art Institute of Chicago"
+  },
+  {
+   "src": "aic:118019",
+   "for": [
+    "ch:04-moscow"
+   ],
+   "score": 2,
+   "title": "The former palace of the tsars, from Views of Moscow",
+   "title_ru": "Бывший дворец царей (из альбома «Виды Москвы»)",
+   "year": "1833",
+   "medium": "lithograph",
+   "why": "The Kremlin palace after 1812.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "Art Institute of Chicago"
+  },
+  {
+   "src": "met:337191",
+   "for": [
+    "war-and-peace-1812#20",
+    "home-front-1812#12"
+   ],
+   "score": 4,
+   "title": "Drummer boy attacked by a Cossack",
+   "title_ru": "Барабанщик, на которого нападает казак",
+   "year": "ca. 1817",
+   "medium": "oil on canvas",
+   "why": "Schnetz; the French drummer boy captured by the partisans is in Tolstoy's chapter.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "The Metropolitan Museum of Art"
+  },
+  {
+   "src": "nga:48961",
+   "for": [
+    "home-front-1812#12",
+    "war-and-peace-1812#20"
+   ],
+   "score": 3,
+   "title": "Infantry ambush against the Cossacks",
+   "title_ru": "Пехотная засада против казаков",
+   "year": "1818",
+   "medium": "lithograph",
+   "why": "Horace Vernet, 1818: the war of ambushes.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "National Gallery of Art"
+  },
+  {
+   "src": "nga:59174",
+   "for": [
+    "home-front-1812#11",
+    "ch:07-berezina"
+   ],
+   "score": 3,
+   "title": "Wounded French soldier attacked by a Cossack",
+   "title_ru": "Раненый француз и казак",
+   "year": "1817",
+   "medium": "lithograph",
+   "why": "Vernet: the retreat's road.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "National Gallery of Art"
+  },
+  {
+   "src": "nga:10161",
+   "for": [
+    "war-and-peace-1812#22",
+    "home-front-1812#13"
+   ],
+   "score": 3,
+   "title": "Nocturnal review",
+   "title_ru": "Ночной смотр",
+   "year": "1836",
+   "medium": "lithograph",
+   "why": "Raffet's ghostly review of the Grande Armée.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "National Gallery of Art"
+  },
+  {
+   "src": "nga:124702",
+   "for": [
+    "ch:e3-paris",
+    "home-front-1812#11"
+   ],
+   "score": 3,
+   "title": "Russian soldiers with a barber",
+   "title_ru": "Русские солдаты у цирюльника",
+   "year": "1816",
+   "medium": "etching",
+   "why": "Johann Adam Klein drew Russian soldiers in Germany in 1815: their dress and bearing.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "National Gallery of Art"
+  },
+  {
+   "src": "nga:107481",
+   "for": [
+    "ch:e1-campaign-1813"
+   ],
+   "score": 2,
+   "title": "Cossack horses in a courtyard",
+   "title_ru": "Казачьи лошади во дворе",
+   "year": "1818",
+   "medium": "etching",
+   "why": "Klein; Cossack horses and tack.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "National Gallery of Art"
+  },
+  {
+   "src": "nga:58192",
+   "for": [
+    "ch:e1-campaign-1813"
+   ],
+   "score": 3,
+   "title": "Cossacks before the fireplace of a farm in Holland",
+   "title_ru": "Казаки у очага на голландской ферме",
+   "year": "1815",
+   "medium": "etching",
+   "why": "Cossacks in Holland, 1813–1814.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "National Gallery of Art"
+  },
+  {
+   "src": "nga:58189",
+   "for": [
+    "ch:e1-campaign-1813"
+   ],
+   "score": 2,
+   "title": "Death of a Russian general",
+   "title_ru": "Смерть русского генерала",
+   "year": "1814",
+   "medium": "etching",
+   "why": "Emaus de Micault, 1814.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "National Gallery of Art"
+  },
+  {
+   "src": "nga:57504",
+   "for": [
+    "home-front-1812#16",
+    "ch:04-moscow"
+   ],
+   "score": 2,
+   "title": "A hired coachman in winter",
+   "title_ru": "Извозчик зимой",
+   "year": "1820",
+   "medium": "lithograph",
+   "why": "Aleksandr Orlovsky: Russian street life of the decade, for the people of the scenes.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "National Gallery of Art"
+  },
+  {
+   "src": "nga:57506",
+   "for": [
+    "home-front-1812#16"
+   ],
+   "score": 2,
+   "title": "Sled loaded with flour led by an izvozchik",
+   "title_ru": "Сани с мукой и извозчик",
+   "year": "1820",
+   "medium": "lithograph",
+   "why": "Orlovsky: carting in winter.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "National Gallery of Art"
+  },
+  {
+   "src": "nga:57505",
+   "for": [
+    "home-front-1812#5"
+   ],
+   "score": 2,
+   "title": "Russian porter carrying wood on a cart",
+   "title_ru": "Русский носильщик везёт дрова на тележке",
+   "year": "1820",
+   "medium": "lithograph",
+   "why": "Orlovsky: everyday carting.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "National Gallery of Art"
+  },
+  {
+   "src": "nga:39194",
+   "for": [
+    "ch:03-borodino"
+   ],
+   "score": 2,
+   "title": "The gun in action",
+   "title_ru": "Орудие в действии",
+   "year": "1817",
+   "medium": "lithograph",
+   "why": "Horace Vernet: a field gun served by its crew.",
+   "rights": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+   "inst": "National Gallery of Art"
+  }
+ ]
+}

@@ -15,7 +15,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 V = root / 'data' / 'research' / 'v35'
 V36 = root / 'data' / 'research' / 'v36'   # v36: 1812 in depth (war1812.json) and its stories (stories_1812.json)
 held = []
-LIC_OK = re.compile(r'public domain|\bpd\b|pd-|cc0|cc[- ]by(?![- ]?nc)(?![- ]?nd)|creative commons attribution(?! non)|no known restrictions|unaware of any copyright or other restrictions', re.I)
+LIC_OK = re.compile(r'public domain|\bpd\b|pd-|cc0|cc[- ]by(?![- ]?nc)(?![- ]?nd)|creative commons attribution(?! non)|no known restrictions|unaware of any copyright or other restrictions|no copyright - united states|free to use and reuse', re.I)   # v72: NoC-US (Brown) — tools/harvest_pics.py keeps it only for works made before 1900
 LIC_BAD = re.compile(r'\bnc\b|non-?commercial|\bnd\b|no-?deriv|fair use|all rights reserved', re.I)
 
 def load(name):

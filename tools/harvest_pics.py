@@ -396,6 +396,9 @@ def harvest(spec_path, out_json, out_dir, max_px):
               im = Image.open(io.BytesIO(raw)); im.load()
               rec.setdefault('w0', im.width); rec.setdefault('h0', im.height)
               if im.mode not in ('RGB', 'L'): im = im.convert('RGB')
+              if row.get('crop'):   # v72: [left, top, right, bottom] as fractions — the glass plate's frame and colour fringes of a raw scan
+                  l, t, r, b = row['crop']; im = im.crop((round(l * im.width), round(t * im.height), round(r * im.width), round(b * im.height)))
+              if row.get('rotate'): im = im.rotate(row['rotate'], expand=True)   # v72: a sheet scanned on its side (degrees, counter-clockwise)
               im.thumbnail((max_px, max_px), Image.LANCZOS)
               im.save(f, 'JPEG', quality=QUALITY, optimize=True, progressive=True)
             pic = {'key': key, 'page': rec['page'], 'inst': rec['inst'], 'author': re.sub(r'\s+', ' ', str(rec.get('author') or '')).strip(),
