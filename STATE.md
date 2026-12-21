@@ -187,6 +187,9 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   screen in the film's glass with a gold tint for what is on (`field3d/room/room.css`, a desktop block at the end); the globe
   shows the 1:1 doors of two generations either side of the chapter (`main.ts` `timePins`, `DOOR_YEARS` 60), every door still in
   «1:1 · Города». Passed on, not mine: the Borodino battle film opens at 02:09 at night with ~10 s of a near-black frame.
+  Then: the line of time lays its names out once more 650 ms after a resize (a sheet opened while another closes left names
+  picked for the wide strip); a battle's entry line breaks after its dot; globe names keep clear of the projector's exit pill; in
+  a field at 1281–1760 px «Что посмотреть» and «В это же время» take their short names so «Бородинское сражение» reads whole.
 - **v71.1 (21 Dec 2026): ChronoGlobe — reliability and desktop sharpness before the investor demo** (branch
   `claude/chrono-hardening`, merged when green). Failures now show: a failed relief read is retried after 2–30 s instead of
   every frame; a lost WebGL context (or a failure after the first frame) shows one sheet over the page with «Обновить
