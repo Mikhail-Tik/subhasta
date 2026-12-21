@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v76 (21 Dec 2026): ChronoGlobe — the spine of 1812 joined by «привело к».** Seven more passages (36 in all), each on the
+  words of its source: Smolensk → the post of commander-in-chief (История.РФ, «Отечественная война 1812»), Borodino's 44,000
+  → the retreat to Moscow, partisans → Lauriston at Tarutino, Maloyaroslavets → the ruined Old Smolensk road, the Berezina →
+  the foreign campaign (РВИО, «Заграничные походы», pp. 761, 764), Leipzig → the invasion of France (pp. 804, 808), the
+  abdication → Elba → Golfe-Juan (История.РФ, «Сто дней»). The chapters' exams gain these causes.
 - **v75 (21 Dec 2026): ChronoGlobe — every person of the cartridge has a road but one.** `tools/gen_stops_1812.py` re-run after
   the epoch (Bennigsen and Miloradovich gain Eylau, Friedland, Austerlitz, Leipzig; an event known only to the month gives no
   stop). Sourced stops for Karamzin (Tver, 15–19 March 1811 o. s., and leaving Moscow «въ тотъ день, когда наша армія предала ее
