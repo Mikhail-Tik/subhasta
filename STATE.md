@@ -79,6 +79,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   cross, «Картины главы» darkens the whole room and covers the cities' switch, the projector hides that switch, and the scene
   diamonds on the line of time stand on a layer beside the slider (`.cg-tl-main` › `.cg-track` + `.cg-marks` + `.cg-spans`), so
   the slider holds no other control (axe: no WCAG A/AA violations on the film's screen).
+  Then: names and marks never cut by the screen's edge (16 px) and clear of the cities' switch; initials stay with their names
+  (`tie`, also in the questions between scenes); «Связи» rows: kind, name, then the note in two lines; «Что посмотреть» opens with
+  three figures (chapters, battles by the hour, grounds at 1:1) in place of a run-on paragraph; a chapter's card on the line of
+  time is opaque and «В это же время» hides under a hover; the free camera's hint in one line from 1280 px. **The field's menus
+  in one language on a wide screen** (investor plan, stage 3 item): the reader's rail (`.eu-bar`), its panel, the place marks and
+  the cities' strip over a field wear the sheets' glass (rgba(9,12,18,.9), hairline, 10 px), the strip's type and gold for what
+  is on (no cream pill); rail and strip sit at 3.9rem, a breath under the tabs. Not mine and passed on: the globe's relief is soft
+  when the camera is low and outside the 2 × 2 theatre tiles (Trafalgar, Italy, Golfe-Juan) — level 2 of `globe/earth.ts`.
 - **v71.1 (21 Dec 2026): ChronoGlobe — reliability and desktop sharpness before the investor demo** (branch
   `claude/chrono-hardening`, merged when green). Failures now show: a failed relief read is retried after 2–30 s instead of
   every frame; a lost WebGL context (or a failure after the first frame) shows one sheet over the page with «Обновить
