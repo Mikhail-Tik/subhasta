@@ -18,6 +18,28 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v81 (21 Dec 2026): ChronoGlobe — «Поклонная гора, 2 (14) сентября 1812»: Moscow through Napoleon's glass; schema 2.9.**
+  A second 1812 scene at 1:1 (`data/eras/timemachine/poklonnaya-1812.ts`, route under «Отечественная война 1812 года», place
+  «Москва» beside 1755): the summit at about two in the afternoon, clear (Ségur and Labaume, two eyewitnesses on different heights),
+  Napoleon at a field table over the map in the green coat of a colonel of the Guard's mounted chasseurs and the plain hat (Musée de
+  l'Armée, Inv. 4893 DEP and 2809 PO), four generals in the 1800 general's coat, two ranks of foot grenadiers of the Old Guard in
+  bearskins, white gaiters and the 1777 musket; the view opens over the Guard's shoulders. Seven things: the spyglass, the plan of
+  Moscow, the signal gun, the musket of 1777 (Musée de l'Armée M 459: 1,52 m, 4,6 kg, 1,92 m with bayonet), the bearskin, an officer's
+  album (Labaume's «millier de clochers dorés»), a pocket watch. Quest «Ключи от Москвы»: the glass («Moscou! Moscou!»), the plan
+  (Napoleon's «Il était temps!»), the signal shot (Mikhailovsky-Danilevsky, p. 523); finale «Moscou déserte!» (Ségur, p. 36). Eggs:
+  Pushkin's «Напрасно ждал Наполеон…» (Onegin VII, XXXVII, 1874, p. 197), Murat's watches for the Cossacks (Ségur, p. 35), Tolstoy's
+  «10 часов утра» against the eyewitnesses' two o'clock. Vector: Kutuzov the same morning at the Dorogomilovo gate «Головою ручаюсь…»
+  (M.-D., p. 514) → Napoleon leaves Moscow 7 (19) Oct. Research: `data/research/poklonnaya-1812/research.md` (archive.org scans, V).
+  Schema 2.9 (additive, the author's autonomy of 21 Dec): three French dresses (`fr-guard-grenadier`, `fr-guard-chasseur`,
+  `fr-general`); `RoomItem.sight` — a glass one looks through: applied, the thing is let go, the eye steps to `from`, turns to the
+  target and the lens narrows to 4,5° in a round field with «Опустить трубу» (wheel down to half of it); skyline items of a Russian town
+  (`field3d/room/russian.ts`): onion churches with gilt or lead domes (Labaume, p. 179), a tiered bell tower, walls with tented towers,
+  low wooden and stone houses, flat ground — placed at true bearing and angle, their distances pressed in order (no far church cuts
+  a near one), hazed by true distance. Moscow from the hill: the Kremlin 7,2 km at 73° (Ivan the Great, the cathedrals, the walls as a
+  scheme), Novodevichy 3,2 km at 101°, ≈120 parish churches and ≈1800 houses as types, fields to 30 km. The check refuses a glass
+  with no action or a field outside 2–20°. Fili's Labaume page corrected to p. 178. `npm run check` (515 tests) and `npm run walk`
+  clean; checked at 1440 and 1920, all seven things in the hand. The timemachine chunk is 985 KB of its 1000 KB budget: the next
+  scene's shapes want their own chunk.
 - **v80.1 (21 Dec 2026): ChronoGlobe — sharp relief low over every place of 1789–1815** (branch `claude/relief-lod`). The globe's
   close relief is now a pyramid of levels 2–6 (`globe/earth.ts`): tiles of 45°/2^k at 512 px with a 16 px margin, relief on top and
   hillshade under it (544 × 1088 JPEG), fetched as the camera comes down and baked into a 32-slot atlas (16 on light devices). The
