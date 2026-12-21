@@ -49,7 +49,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   ground and Moscow's open in ≈3 s; main-thread JS per globe frame is small — the GPU is the cost, so frame time must be
   measured on the demo machine. `tools/measure.mjs` takes ≈ 40 min in software GL here and was cut off; run it on a machine
   with a GPU. Not done: an idle gate for the ground (would freeze wind and drill while paused), shader pre-compile on
-  ground open, moving the inline address regexes of `main.ts` into a pure, tested `core/address.ts`.
+  ground open. Later the same day: the link forms `main.ts` opens are read by `core/address.ts` (tested for every measured
+  battlefield); a 1:1 scene no longer leaves its environment's render target on the GPU (1 texture per visit before; Borodino's
+  ground and the Paris pilot leave none; JS heap flat over four rounds globe → Borodino → lab → globe). **Before a show:**
+  `npm run pack && npm run walk` in `chrono/` (`tools/demo-walk.mjs`, `--size 2560x1440` for another screen) walks every
+  chapter, the film, «В это же время», the library, «Связи», a question, a painting's scene, Borodino's plan and ground, the
+  laboratory 1752 walked and flown, the Paris pilot, and back — and fails on any page error, console error, failed read or
+  request outside. 21 Dec: 13 of 13 steps clean at 1920×1080.
 - **v71 (21 Dec 2026): ChronoGlobe — the people of the epoch and seven more scenes of 1812.** Seven campaign scenes drawn
   from the 1812 chronicle (Saltanovka, Ostrovno, Kobrin, Klyastitsy, Krasnoe, Shevardino, Vyazma): the film is 80 scenes,
   1256 s. Fifteen people of 1789–1815 join the reading room with sourced lives, roles and dated stops on the globe —

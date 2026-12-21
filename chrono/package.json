@@ -14,7 +14,8 @@
     "build": "vite build",
     "pack": "vite build && node tools/pack.mjs",
     "measure": "node tools/measure.mjs",
-    "check": "tsc --noEmit && vitest run && npm run pack && node tools/measure.mjs"
+    "check": "tsc --noEmit && vitest run && npm run pack && node tools/measure.mjs",
+    "walk": "node tools/demo-walk.mjs"
   },
   "dependencies": {
     "three": "0.187.0"
