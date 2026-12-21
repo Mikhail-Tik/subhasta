@@ -53,9 +53,14 @@ export class Contents {
     root.replaceChildren();
     const head = el('header', 'cg-c-head');
     const onGround = this.grounds.filter((g) => ix.fields.has(g.battleId)).map((g) => g.name);
-    head.append(el('h2', '', ix.pkg.title),
-      el('p', 'cg-c-sum', `Фильм на глобусе — ${plural(ix.chapters.length, 'глава', 'главы', 'глав')}. Поле по часам — ${plural(battles.length, 'сражение', 'сражения', 'сражений')}; `
-        + `${onGround.length ? `по земле 1:1 можно пройти — ${onGround.join(', ')}` : 'земли 1:1 пока нет'}${battles.length > onGround.length ? '; у остальных земля 1:1 в работе' : ''}.`));
+    /* the film in three figures, as a catalogue opens: the numbers large, their words small (the grounds themselves are listed below) */
+    const figs = el('dl', 'cg-c-figs');
+    const fig = (n: number, words: string): void => { const d = el('div', ''); d.append(el('dt', '', String(n)), el('dd', '', words)); figs.append(d); };
+    const word = (n: number, one: string, few: string, many: string): string => plural(n, one, few, many).replace(/^\d+\s/, '');
+    fig(ix.chapters.length, word(ix.chapters.length, 'глава фильма', 'главы фильма', 'глав фильма'));
+    fig(battles.length, word(battles.length, 'сражение по часам', 'сражения по часам', 'сражений по часам'));
+    if (onGround.length) fig(onGround.length, word(onGround.length, 'место на земле 1:1', 'места на земле 1:1', 'мест на земле 1:1'));
+    head.append(el('h2', '', ix.pkg.title), figs);
     root.append(head);
     /* the navigator: one step to any part of the sheet, and from there one step to the thing itself */
     const nav = el('nav', 'cg-c-nav');

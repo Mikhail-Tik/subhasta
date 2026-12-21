@@ -110,7 +110,7 @@ body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(
 .cg-mute b{opacity:0}
 /* a span's card: its full name and date, above the line, on a hover or the keyboard's focus */
 .cg-span-card{position:absolute;left:-.9rem;bottom:calc(100% + max(1.8rem,28px) + .4rem);display:grid;gap:.3rem;padding:.6rem .9rem;width:max-content;max-width:22rem;
-  background:rgba(9,12,18,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--hair);border-radius:var(--r-box,2px);
+  background:rgba(9,12,18,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--hair);border-radius:var(--r-box,2px);
   opacity:0;translate:0 .25rem;pointer-events:none;transition:opacity .18s ease,translate .18s ease}
 .cg-span-end .cg-span-card{left:auto;right:-.9rem}
 .cg-span-card em{font:600 max(.66rem,9px)/1.2 var(--sans);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}

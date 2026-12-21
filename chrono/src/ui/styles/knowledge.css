@@ -98,3 +98,5 @@
   .cg-st-globe .cg-st-medal{margin-top:.05rem}
   .cg-st-globe .cg-st-list{gap:.45rem}
 }
+/* a hand on the line of time reads one card at a time: «В это же время» steps back while a chapter's card is up */
+.cg:has(.cg-span:hover,.cg-span:focus-visible) .cg-st-globe{visibility:hidden}

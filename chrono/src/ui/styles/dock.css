@@ -356,3 +356,10 @@ a.cg-crumb:hover,button.cg-crumb:hover{color:var(--gold)}
 }
 /* the free camera's hint reads in one line where the screen has room: a short caption, not a two-line pill */
 @media (min-width:1280px){.cg-free-hint{white-space:nowrap;max-width:none;color:rgba(242,236,225,.86)}}
+/* «Что посмотреть»: the film in three figures */
+.cg-c-figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:.9rem 0 1rem;padding:0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.cg-c-figs>div{padding:.75rem .8rem .7rem 0}
+.cg-c-figs>div+div{padding-left:.9rem;border-left:1px solid var(--hair)}
+.cg-c-figs dt{font:500 max(2rem,24px)/1 var(--serif);color:var(--parchment)}
+.cg-c-figs dd{margin:.35rem 0 0;font:500 max(.6rem,9px)/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(212,175,55,.85)}
+.cg-c-figs+.cg-c-sum{font-size:max(.82rem,12px);color:rgba(242,236,225,.62)}
