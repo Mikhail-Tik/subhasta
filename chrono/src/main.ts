@@ -934,7 +934,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   shell.canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); shell.fail('Графика была сброшена системой. Обновите страницу.', true); });
   shell.canvas.addEventListener('webglcontextrestored', () => location.reload());
 
-  let chapter = -1, last = performance.now(), firstFrame = 0;
+  let chapter = -1, last = performance.now(), firstFrame = 0, drawing = false;
   const tick = (now: number): void => {
     requestAnimationFrame(tick);
     const dt = Math.min(0.1, (now - last) / 1000);
@@ -953,8 +953,10 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     if (!stage.ready) { if (!globe) void ensureGlobe(); return; }
     /* «Смотреть фильм»: the flight back to the beginning first, then the film plays */
     if (wantPlay && !clock.busy) { wantPlay = false; clock.play(); dirty = true; }
+    /* a frame that threw half-way (drawing still set) is drawn again: one bad frame must not freeze a still globe */
+    if (drawing) dirty = true;
     if (!dirty && !clock.busy && !stage.handActive && !stage.steering && !stage.refining) return;
-    dirty = false;
+    dirty = false; drawing = true;
     const frame = clock.update(dt);
     shell.update(frame);
     globeSame(frame);
@@ -974,6 +976,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       chapter = frame.chapterIndex;
       if (!room?.open && !stage.battle && !fieldWaiting && !guide.reading) relink(`#${ix.chapters[chapter]!.id}`);
     }
+    drawing = false;
   };
 
   /* All player entry points resolve a ground before parsing the legacy HHMM

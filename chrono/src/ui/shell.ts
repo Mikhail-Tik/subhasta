@@ -132,7 +132,7 @@ export class Shell {
   /** A failure the viewer must see. Before the first frame it is written under the loading bar; after it the loader is gone (and
    *  a 1:1 scene hides the shell's root), so it becomes one sheet over the whole page, with a button that reloads it when asked. */
   fail(message: string, reload = false): void {
-    let note = this.loadNote, at = this.loader;
+    let note: HTMLElement = this.loadNote, at: HTMLElement = this.loader;
     if (!this.loader.isConnected || this.root.classList.contains('cg-ready')) {
       at = document.querySelector<HTMLElement>('.cg-fatal') ?? h('div', 'cg-load cg-fatal');
       note = at.querySelector('p') ?? at.appendChild(h('p', ''));

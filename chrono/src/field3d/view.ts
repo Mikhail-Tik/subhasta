@@ -175,6 +175,10 @@ export class FieldView {
   private markup = '';
   private readonly labelPoint = new THREE.Vector3();
   private readonly sightLine = new THREE.Vector3();
+  /* whether a sign is behind the relief: each test walks the ground along the line of sight, so a frame tests a few signs and the
+     rest keep their last answer (a sign comes out from behind a hill a few frames late, not the frame rate) */
+  private readonly behind = new Map<string, boolean>();
+  private behindTurn = 0;
   private readonly minuteAt = (t: number) => this.film ? this.film.cut.minuteAt(t) : t / 60;
   private wind: [number, number] = [0, 0];
   private dead = false;
@@ -1267,11 +1271,20 @@ export class FieldView {
       return [(v.x * 0.5 + 0.5) * w, (-v.y * 0.5 + 0.5) * h];
     };
     const low = above < 450;
-    const hidden = (x: number, y: number, z: number): boolean => {
+    if (!low) this.behind.clear();
+    let tests = 0;
+    const turn = this.behindTurn++, budget = 24;
+    const hidden = (x: number, y: number, z: number, key: string): boolean => {
       if (!low) return false;
+      const known = this.behind.get(key);
+      /* a sign never tested is tested now; the others in turn, `budget` a frame */
+      if (known !== undefined && (tests >= budget || (turn + key.length + key.charCodeAt(key.length - 1)) % 4 !== 0)) return known;
+      tests++;
       const to = this.sightLine.set(x, y + 3, z).sub(cam.position), d = to.length();
       const hit = g.pick(cam.position, to.normalize(), d);
-      return !!hit && hit.distanceTo(cam.position) < d - 25;
+      const v = !!hit && hit.distanceTo(cam.position) < d - 25;
+      this.behind.set(key, v);
+      return v;
     };
     const taken: { x: number; y: number; w: number; h: number }[] = [...keep];
     const free = (r: { x: number; y: number; w: number; h: number }): boolean => {
@@ -1298,7 +1311,7 @@ export class FieldView {
       const s = project(q.x, y, q.z);
       if (!s) continue;
       const work = f.kind === 'fleche' || f.kind === 'battery' || f.kind === 'redoubt';
-      const behind = hidden(q.x, y, q.z), on = pickedId === f.id;
+      const behind = hidden(q.x, y, q.z, 'p:' + f.id), on = pickedId === f.id;
       /* in a town at the height of the eye the houses stand between the eye and a far place (the relief's own test does not see
          them): a place more than 700 m off is not signed over the street unless it is picked */
       if (!on && this.plan?.city && above < 60 && Math.hypot(q.x - cam.position.x, q.z - cam.position.z) > 700) continue;
@@ -1318,7 +1331,7 @@ export class FieldView {
       const q = g.toLocal(x.lat, x.lng), y = g.heightAt(q.x, q.z);
       const s = project(q.x, y, q.z);
       if (!s) continue;
-      const on = pickedId === x.u.id, behind = hidden(q.x, y, q.z);
+      const on = pickedId === x.u.id, behind = hidden(q.x, y, q.z, 'u:' + x.u.id);
       const tall = 30 + (6 - RANK[x.u.level]) * 3, top = s[1] - tall;
       const col = this.colourOf(x.u.side);
       const sign = x.u.arm === 'cavalry' || x.u.arm === 'cossacks' ? `<path d="M${s[0] - 11} ${top + 6} L${s[0] + 11} ${top - 6}"/>`

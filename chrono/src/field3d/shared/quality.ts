@@ -21,20 +21,27 @@ export function remember(q: Quality): void {
 
 /** A profile caps detail and fill cost. Adapt below it without oscillating
  * on a single expensive frame or interpreting a 60 Hz tick as overload. */
+/** «Auto» on a desktop with a real GPU: the effects stay Balanced, but the picture is drawn at the screen's own size up to a
+ *  1440p panel (a 1080p screen at 1.25 of its CSS pixels), not at 0.6–0.8 of it; the adaptive scale below takes it down to
+ *  Balanced's old budget on a GPU that cannot keep up, so a slow machine is no worse than before and a fast one is sharp. */
+export const DESKTOP_SHARP = { ratio: 1.25, pixels: 3_700_000 };
+
 export class Resolution {
   readonly tier: Tier;
   readonly cpu: boolean;
+  readonly sharp: boolean;
   scale = 1;
   private slow = 0;
   private fast = 0;
 
   constructor(q: Quality, software: boolean, touch: boolean) {
     this.cpu = q === 'auto' && software;
+    this.sharp = q === 'auto' && !software && !touch;
     this.tier = q === 'auto' ? (software || touch ? 'low' : 'mid') : q;
   }
 
   ratio(width: number, height: number, dpr: number): number {
-    const profile = tiers[this.tier];
+    const profile = this.sharp ? DESKTOP_SHARP : tiers[this.tier];
     const pixels = this.cpu ? 220_000 : profile.pixels;
     return Math.min(dpr, profile.ratio, Math.sqrt(pixels / (width * height)));
   }
