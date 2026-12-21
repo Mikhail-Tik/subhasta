@@ -83,7 +83,8 @@ export class Labels {
         const river = it.place.kind === 'river';
         const right: Box = river ? { x: x - it.w / 2, y: y - it.h / 2, w: it.w, h: it.h } : { x: x - 6, y: y - it.h / 2 - pad, w: it.w + 6, h: it.h + pad * 2 };
         const left: Box = { x: x - it.w + 6, y: y - it.h / 2 - pad, w: it.w, h: it.h + pad * 2 };
-        const free = (b: Box): boolean => !taken.some((t) => hit(b, t));
+        /* a name is set whole or not at all: never cut by the screen's edge */
+        const free = (b: Box): boolean => b.x >= 16 && b.x + b.w <= width - 16 && b.y >= 8 && b.y + b.h <= height - 8 && !taken.some((t) => hit(b, t));
         const box = free(right) ? right : !river && free(left) ? left : null;
         if (box) {
           it.left = box === left;

@@ -137,7 +137,7 @@ export class Figures {
       if (p.z > 1 || x < 8 || x > width - 8 || y < 8 || y > height - 8) continue;
       const k = m.scale, box: Box = { x: x - 6, y: y - (m.h * k) / 2, w: m.w + 10 + (k - 1) * 26, h: m.h * k };
       const hit = (k: Box): boolean => box.x < k.x + k.w && box.x + box.w > k.x && box.y < k.y + k.h && box.y + box.h > k.y;
-      if (keep.some(hit) || taken.some(hit)) continue;
+      if (box.x < 16 || box.x + box.w > width - 16 || keep.some(hit) || taken.some(hit)) continue;
       taken.push(box); on.add(m.key); m.x = x; m.y = y;
       m.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
     }

@@ -272,6 +272,9 @@ export class Shell {
       const tl = this.timeline.getBoundingClientRect();
       out.push({ x: 0, y: tl.top - 10, w: innerWidth, h: innerHeight - tl.top + 10 });
     }
+    /* the cities' switch at the strip's left (ui/groundSwitcher.ts) stands outside the shell, but names keep clear of it too */
+    const sw = document.querySelector('.cg-switch[data-mode=globe] .cg-switch-toggle');
+    if (sw && getComputedStyle(sw).display !== 'none') { const r = sw.getBoundingClientRect(); if (r.width && r.height) out.push({ x: r.left - 8, y: r.top - 6, w: r.width + 16, h: r.height + 12 }); }
     out.push(...this.extraKeep());
     return (this.rects = out);
   }
