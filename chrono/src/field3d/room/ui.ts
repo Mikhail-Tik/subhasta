@@ -161,6 +161,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
   coach.setAttribute('aria-live', 'polite');
   toast.hidden = true;
   root.append(head, marks, quest, sheet, toast, coach, bar);
+  let shields: { l: number; t: number; r: number; b: number }[] = [], shieldAge = 0;
   /* the bar's height (one row or two) keeps the line of the first seconds just above it */
   if (typeof ResizeObserver === 'function') new ResizeObserver(() => root.style.setProperty('--bar-h', `${bar.offsetHeight}px`)).observe(bar);
   host.append(root);
@@ -335,12 +336,21 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     },
     /** the marks follow their things on the screen; under a lens only the lens's own, always the one pointed at */
     project(points: Map<string, { x: number; y: number; visible: boolean; seen?: boolean; glow: number }>, hover: string) {
+      /* the panels of text over the picture, measured every so many frames: a point that falls under the title, the quest, the
+         hint or the bar would read as a stain on the words, so it waits until the thing comes out from under them */
+      if (shieldAge-- <= 0) {
+        const o = marks.getBoundingClientRect();
+        shields = [head, quest, coach, bar].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0 && r.height > 0)
+          .map((r) => ({ l: r.left - o.left - 8, t: r.top - o.top - 8, r: r.right - o.left + 8, b: r.bottom - o.top + 8 }));
+        shieldAge = 15;
+      }
+      const under = (x: number, y: number) => shields.some((r) => x >= r.l && x <= r.r && y >= r.t && y <= r.b);
       for (const [id, m] of markOf) {
         const p = points.get(id);
         const label = !!p?.visible && !held && (id === hover || (p?.glow ?? 0) >= 1);
         /* a thing not yet looked at keeps a small gold point over it: what can be taken is seen at once, and the points that are
            left say what is still to find */
-        const dot = !label && !!(p?.seen ?? p?.visible) && !held && !current.looked.includes(id);
+        const dot = !label && !!(p?.seen ?? p?.visible) && !held && !current.looked.includes(id) && !under(p!.x, p!.y);
         m.hidden = !label && !dot;
         if (dot) m.dataset.dot = ''; else delete m.dataset.dot;
         if (label || dot) m.style.transform = `translate(${p!.x.toFixed(1)}px,${p!.y.toFixed(1)}px)`;

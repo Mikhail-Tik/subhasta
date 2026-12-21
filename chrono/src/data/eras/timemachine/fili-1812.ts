@@ -166,7 +166,7 @@ const SOLDIER = () => [at('viskovatov-10', 'рис. 1314 «Гренадер, 180
 const VILLAGE = 'Допущение по облику подмосковной деревни: описания Филей 1812 года и плана деревни мы не нашли.';
 
 export const fili1812: RoomScene = {
-  schemaVersion: '2.7',
+  schemaVersion: '2.8',
   id: 'fili-1812',
   place: 'Фили',
   title: 'Фили: оставить Москву, сберечь армию',
@@ -472,7 +472,7 @@ export const fili1812: RoomScene = {
     { id: 'host', space: 'street', dress: 'peasant-19c', pose: 'stand', at: [9.6, 2.6], turn: 40, palette: [0xd8ccb0, 0x5a5048, 0xa03a2a], height: 1.72,
       note: ours('Хозяин избы у ворот.', 'Фигура эпохи, не портрет. Имя хозяина — Михаил Савостьянов Фролов — дают музей-панорама и статья Безотосного; документа 1812 года мы не видели. Что он стоял у ворот, — допущение.',
         at('panorama-history', 'история музея'), at('bezotosny', 'с. 141')) },
-    { id: 'woman', space: 'street', dress: 'rus-woman', pose: 'carry', at: [-12, 12.9], path: [[-12, 12.9], [1.5, 6.6], [8.2, 2.4]], palette: [0x8a3a2a, 0xe2d8c0, 0xd8cfb8], height: 1.6,
+    { id: 'woman', space: 'street', dress: 'rus-woman', pose: 'walk', holds: 'buckets', at: [-12, 12.9], path: [[-12, 12.9], [1.5, 6.6], [8.2, 2.4]], palette: [0x8a3a2a, 0xe2d8c0, 0xd8cfb8], height: 1.6,
       note: ours('Женщина несёт воду от колодца.', 'Фигура эпохи, не портрет. «К 1812 году семья Михаила Фролова была самой большой в деревне» — так говорит музейное занятие; сама сцена — допущение.', at('panorama-class', 'занятие «Всякий дом хозяином держится»')) },
   ],
   gaps: [

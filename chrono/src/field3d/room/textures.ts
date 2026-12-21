@@ -273,9 +273,15 @@ const PAINTERS: Partial<Record<Material, Painter>> = {
     set(o, 0.2 + 0.7 * dome + 0.06 * n, col, 0.82 + 0.25 * n, mix(0.95, 0.75, dome));
   },
   earth(u, v, o) {
-    const n = fbm(u, v, 6, 5, 141), [p1, , id] = worley(u, v, 30, 142), peb = 1 - smooth(0.12, 0.22, p1);
-    const col = lerp3(lerp3([94, 78, 60], [118, 98, 74], n), [150, 140, 126], peb * (id > 0.6 ? 1 : 0));
-    set(o, 0.4 + 0.3 * n + 0.25 * peb * (id > 0.6 ? 1 : 0), col, 0.9 + 0.15 * n, 0.98);
+    /* trodden earth with a few pebbles: sparse, of mixed size and tone, gathered in patches — a pebble in every other cell of
+       one size and one pale tone read from eye height as a sheet of white dots */
+    const n = fbm(u, v, 6, 5, 141), patch = fbm(u, v, 3, 3, 143), [p1, , id] = worley(u, v, 30, 142);
+    const keep = id > 0.84 - 0.26 * smooth(0.45, 0.75, patch) ? 1 : 0;
+    const size = 0.07 + 0.11 * ((id * 7.31) % 1);
+    const peb = (1 - smooth(size, size + 0.07, p1)) * keep;
+    const tone = lerp3([116, 104, 88], [142, 132, 118], (id * 13.7) % 1);
+    const col = lerp3(lerp3([94, 78, 60], [118, 98, 74], n), tone, 0.75 * peb);
+    set(o, 0.4 + 0.3 * n + 0.16 * peb, col, 0.9 + 0.15 * n, 0.98);
   },
   grass(u, v, o) {
     /* the dry patches are small and soft within a tile: the broad ones are laid in world space by the shader (fabric.ts GROUND_MAP),

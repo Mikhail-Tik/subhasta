@@ -66,7 +66,7 @@ const fabric: FabricPart[] = [
 const ROW = 0.76;
 
 export const marxLondon: RoomScene = {
-  schemaVersion: '2.7',
+  schemaVersion: '2.8',
   id: 'marx-london',
   place: 'Лондон',
   title: 'Читальный зал Британского музея',

@@ -5,7 +5,8 @@
    over 2.5 (approved earlier that day) — every new field is optional, a 2.5 scene reads as before once it names 2.6.
    Schema 2.7 (21 Dec 2026, under the full autonomy the author gave that day for the visual finish of 1812): two dresses of the Russian
    army of 1812 — a general's coat with epaulettes and a grenadier in greatcoat and kiver, after Viskovatov's plates; additive over
-   2.6 — a 2.6 scene reads as before once it names 2.7. A module
+   2.6 — a 2.6 scene reads as before once it names 2.7. Schema 2.8 (the same day): what a figure carries in its hands (`holds`),
+   so that nobody in a scene carries air; optional, additive over 2.7. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
    src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
@@ -16,8 +17,8 @@
 
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
-/** The schema of the time machine's scenes: 2.7 (2.6 approved 16 Dec 2026, plus the dresses of 1812). A scene file names it; a scene of another version is refused. */
-export const ROOM_SCHEMA_VERSION = '2.7' as const;
+/** The schema of the time machine's scenes: 2.8 (2.6 approved 16 Dec 2026, plus the dresses of 1812 and what a figure carries). A scene file names it; a scene of another version is refused. */
+export const ROOM_SCHEMA_VERSION = '2.8' as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -196,6 +197,13 @@ export type Dress =
   /* 2.7: the Russian army of 1812 (Viskovatov, part 10, plates 1307 and 1314) */
   | 'general-1812' | 'grenadier-1812';
 
+/** 2.8: the things a figure can carry. */
+export type Holds = 'bundle' | 'sack' | 'infant' | 'bricks' | 'jar' | 'basket' | 'firewood' | 'buckets';
+
+/** The most figures a scene may hold: the engine draws them in one call with their places in uniform arrays of this length
+ *  (raised from 16 on 21 Dec 2026, a limit of the engine, not of the schema). */
+export const MAX_PEOPLE = 32;
+
 /** What a figure does. Each pose is a loop of a few seconds, a function of the scene's clock only (no state). */
 export type Pose = 'stand' | 'walk' | 'talk' | 'work' | 'read' | 'sit' | 'carry'
   /* 2.6 */ | 'pray' | 'row' | 'write';
@@ -217,6 +225,9 @@ export interface Figure {
   height?: number;
   /** 2.6: standing in water this deep (metres): the feet go down below the floor of the space */
   depth?: number;
+  /** 2.8: what the figure carries: in its arms when it carries (pose `carry`; a cloth bundle if none is named), or the buckets on a
+   *  yoke over its shoulders whatever its pose */
+  holds?: Holds;
   note: Sourced;
 }
 

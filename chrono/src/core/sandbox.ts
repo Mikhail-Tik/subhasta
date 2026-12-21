@@ -6,7 +6,7 @@
    else. The time of day is the scene's own (`RoomScene.hour`) unless the address carries `h=`. */
 
 import type { Lens, RoomItem, RoomScene, Sourced } from '../types/sandbox';
-import { LENSES, ROOM_SCHEMA_VERSION } from '../types/sandbox';
+import { LENSES, MAX_PEOPLE, ROOM_SCHEMA_VERSION } from '../types/sandbox';
 import { judgeHost, namesBannedSource } from './whitelist';
 
 export type Horizon = 'then' | 'today' | 'vector';
@@ -177,7 +177,7 @@ export function checkScene(scene: RoomScene, mode: 'draft' | 'release'): Issue[]
   for (const e of scene.eggs) if (!items.has(e.item)) err(`egg.${e.id}`, `нет предмета ${e.item}`);
   /* people: in a space of the scene, on its floor, a few at most (one draw for all of them) */
   const people = scene.people ?? [];
-  if (people.length > 16) err('people', `людей ${people.length}: не больше 16`);
+  if (people.length > MAX_PEOPLE) err('people', `людей ${people.length}: не больше ${MAX_PEOPLE}`);
   for (const f of people) {
     const sp = scene.spaces.find((s) => s.id === f.space);
     if (!sp) { err(`people.${f.id}`, `нет пространства ${f.space}`); continue; }

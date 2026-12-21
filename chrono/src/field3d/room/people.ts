@@ -10,11 +10,13 @@
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import type { Dress, Figure, Pose } from '../../types/sandbox';
+import type { Dress, Figure, Holds, Pose } from '../../types/sandbox';
+import { MAX_PEOPLE } from '../../types/sandbox';
 
 /** bones: a vertex follows one of these; limbs turn about their joints */
 const ROOT = 0, HEAD = 1, ARM_L = 2, FORE_L = 3, ARM_R = 4, FORE_R = 5, THIGH_L = 6, SHIN_L = 7, THIGH_R = 8, SHIN_R = 9, SKIRT = 10;
-export const MAX_FIGURES = 16;
+/** figures in one scene: one draw, their places and poses in two uniform arrays of this length (64 vectors, well under WebGL's 256) */
+export const MAX_FIGURES = MAX_PEOPLE;
 export const POSES: Record<Pose, number> = { stand: 0, walk: 1, talk: 2, work: 3, read: 4, sit: 5, carry: 6, pray: 7, row: 8, write: 9 };
 
 type Hat = 'none' | 'wig' | 'tricorne' | 'tophat' | 'cap' | 'peakcap' | 'papakha' | 'helmet' | 'bonnet' | 'kerchief' | 'hood' | 'bescozyrka' | 'band'
@@ -135,6 +137,44 @@ function strap(side: number, w: number, s: number, yc = 1.15, tilt = 0.235): THR
   g.setIndex(idx);
   g.computeVertexNormals();
   return g;
+}
+
+/** what a figure carries (2.8). In the pose `carry` both hands meet at the chest, 0.41 m in front and 0.56 m apart (the pose's
+ *  angles in the shader: the shoulder .65 forward and .28 out, the elbow 1.15): the thing sits there on the body's own bone, so it
+ *  breathes and leans with the figure and stays between the hands. The yoke with its buckets lies on the shoulders whatever the pose. */
+function carried(fig: Figure, k: Tools): void {
+  const what: Holds | undefined = fig.holds ?? (fig.pose === 'carry' ? 'bundle' : undefined);
+  if (!what) return;
+  const { add, ball, limb, V, s, shoulder } = k;
+  if (what === 'buckets') {
+    /* the yoke (коромысло) across the shoulders, a bucket on a rope at each end */
+    const yoke = new THREE.TorusGeometry(0.9 * s, 0.017 * s, 6, 24, 1.62).rotateZ(Math.PI / 2 - 0.81).scale(1, 0.32, 1).translate(0, (shoulder - 0.25) * s, 0.06 * s);
+    add(yoke, 0x7a5a36, ROOT);
+    for (const side of [-1, 1]) {
+      add(limb(0.005, 0.005, V(side * 0.655, shoulder - 0.06, 0.06), V(side * 0.66, 0.78, 0.06), 4), 0x8a7a5a, ROOT);
+      add(new THREE.CylinderGeometry(0.13 * s, 0.11 * s, 0.25 * s, 14).translate(side * 0.66 * s, 0.66 * s, 0.06 * s), 0x8a6a42, ROOT);
+      add(new THREE.CylinderGeometry(0.115 * s, 0.115 * s, 0.01 * s, 14).translate(side * 0.66 * s, 0.775 * s, 0.06 * s), 0x3e5a5c, ROOT);
+    }
+    return;
+  }
+  const c = V(0, 1.2, -0.39);
+  const box = (w: number, h: number, d: number, at: THREE.Vector3, color: number, turn = 0) =>
+    add(new THREE.BoxGeometry(w * s, h * s, d * s).rotateY(turn).translate(at.x, at.y, at.z), color, ROOT);
+  switch (what) {
+    case 'sack': add(ball(0.2, c.clone().add(V(0, 0.04, 0)), 1.35, 1.1, 0.9, 12), 0xcbb88e, ROOT);
+      add(ball(0.06, c.clone().add(V(0.2, 0.22, 0.02)), 1, 0.7, 1, 8), 0xb8a47a, ROOT); break;
+    case 'infant': add(ball(0.11, c.clone().add(V(-0.04, 0.02, 0.05)), 2.1, 0.75, 0.8, 12), 0xece6d8, ROOT);
+      add(ball(0.055, c.clone().add(V(0.21, 0.05, 0.05)), 1, 1, 1, 10), 0xd9ad8c, ROOT);
+      add(ball(0.06, c.clone().add(V(0.22, 0.08, 0.055)), 1.05, 0.8, 1.05, 10), 0xe2dccc, ROOT); break;
+    case 'bricks': for (let i = 0; i < 4; i++) box(0.36, 0.075, 0.2, c.clone().add(V(0, -0.06 + i * 0.078, 0)), [0xb07c52, 0xa87450, 0xb88660, 0xa06c48][i]!, (i % 2 ? 0.05 : -0.04)); break;
+    case 'jar': add(new THREE.LatheGeometry([[0.001, 0], [0.09, 0.02], [0.15, 0.14], [0.14, 0.25], [0.07, 0.33], [0.06, 0.38], [0.075, 0.4], [0.001, 0.4]].map(([r, y]) => new THREE.Vector2(r! * s, y! * s)), 14).translate(c.x, c.y - 0.2 * s, c.z), 0xa8643e, ROOT); break;
+    case 'basket': add(new THREE.CylinderGeometry(0.2 * s, 0.15 * s, 0.2 * s, 16, 1, true).translate(c.x, c.y, c.z), 0xb08a52, ROOT);
+      add(new THREE.CylinderGeometry(0.15 * s, 0.15 * s, 0.01 * s, 16).translate(c.x, c.y - 0.1 * s, c.z), 0x9a7442, ROOT);
+      add(new THREE.TorusGeometry(0.17 * s, 0.01 * s, 5, 16, Math.PI).translate(c.x, c.y + 0.1 * s, c.z), 0x8a6a3a, ROOT); break;
+    case 'firewood': for (let i = 0; i < 5; i++) add(limb(0.045, 0.04, c.clone().add(V(-0.3, -0.05 + (i % 3) * 0.07, -0.05 + Math.floor(i / 3) * 0.08)), c.clone().add(V(0.3, -0.03 + (i % 3) * 0.07, -0.04 + Math.floor(i / 3) * 0.08)), 7), [0x7a5a3a, 0x8a6a44, 0x6a4e32][i % 3]!, ROOT); break;
+    default: add(ball(0.17, c, 1.4, 0.95, 0.9, 12), 0xd8ccb0, ROOT);
+      add(ball(0.05, c.clone().add(V(0, 0.15, -0.04)), 1.3, 0.8, 1, 8), 0xc8bca0, ROOT);
+  }
 }
 
 /** the pieces of the dresses of 1812 (each only where the dress names it) */
@@ -281,6 +321,7 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
   if (d.extras.includes('shawl')) add(new THREE.ConeGeometry(0.25 * s, 0.32 * s, 18, 1, true).translate(0, (shoulder - 0.1) * s, 0).scale(1, 1, 0.75), accent, ROOT);
   if (d.extras.includes('collar') || d.extras.includes('cravat')) add(ball(0.06, V(0, neck - 0.07, -0.04), 1.2, 0.7, 0.8, 10), accent === LIGHT || d.extras.includes('cravat') ? 0xeeeae2 : LIGHT, ROOT);
   dress1812(d, fig, { add, ball, limb, V, s, outer, under, accent, hip, knee, waist, shoulder, neck, headY, hipX });
+  carried(fig, { add, ball, limb, V, s, outer, under, accent, hip, knee, waist, shoulder, neck, headY, hipX });
   /* arms: upper arm from the shoulder, forearm from the elbow, the hand */
   for (const side of [-1, 1]) {
     const L = side < 0, up = L ? ARM_L : ARM_R, fo = L ? FORE_L : FORE_R;
