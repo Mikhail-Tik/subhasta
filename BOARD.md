@@ -207,7 +207,7 @@
   вызовов отрисовки не больше прежнего плюс один.
 
 ### B-5 P2 Старый дым и сплошное пламя костра в `streets.ts` (после L-2)
-- status: claimed
+- status: done · `28c930b4` (сборка `d3500ce6`); STATE v97
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
 - branch: `claude/B-5-campfire`
 - files: `field3d/room/streets.ts`; в `field3d/room/smoke.ts` (L-2 закрыта) — только снятие вырезания из `buildOpenFires`

@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v97 (22 Dec 2026): ChronoGlobe — B-5, the bivouac fire's kit without its old flames** (Claude, thread «Погружение в сцены
+  1812 года»; code `28c930b4`, docs `d3500ce6`). `field3d/room/streets.ts`: the `campfire` among the streets' things is now only the
+  ring of ash, the logs laid like a star and the glowing embers; its three solid lathes of flame and its 2.4 m disc of light are gone,
+  so `buildOpenFires` (`smoke.ts`) no longer cuts them out of the mesh at build time (its second argument is kept for the caller,
+  unused). The dead `buildSmoke`/`BuiltSmoke` left in `streets.ts` after L-2 are removed (the chimneys' smoke is `smoke.ts`).
+  The torch alone keeps a wavering flame in the kit (`FLAME_BASE`). Checks: tsc, vitest 1038, pack, walk clean on the branch; a
+  shot of Tarutino at 18:20 with its fires (1440, no page errors).
 - **v96 (22 Dec 2026): ChronoGlobe — L-16, the threads of synchrony** (codex-opus; code `ebce496f`, docs `67d87e2b`). `globe/threads.ts`:
   from the place of the scene a hair of parchment light goes to the places of the two lines of «В это же время» (the same
   `sameTimeOf`), with the place's name at its end where there is room. `threadAt(frame, k, open)` is a function of the frame: it runs
