@@ -161,7 +161,9 @@
   находки P0/P1/P2 с файлом:строкой; задачи F-N дописаны в эту полосу.
 
 ### F-1 P0 Сбой при входе в сцену 1:1 или в пилот Парижа оставляет чёрный экран
-- status: open
+- status: claimed
+- owner: codex-fable · 2026-12-22 UTC
+- branch: `codex-fable/F-1-mount-rollback`
 - files: `field3d/room/index.ts`, `field3d/pilot/index.ts`, `main.ts` (общий)
 - evidence: `room/index.ts:76-87`, `pilot/index.ts:71-82` прячут корень глобуса и переносят холст без отката;
   строка ошибки пишется в спрятанный корень; «Глобус» не возвращает (`main.ts:1110`).
