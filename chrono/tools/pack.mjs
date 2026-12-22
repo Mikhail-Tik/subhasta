@@ -83,8 +83,18 @@ const style = `<link rel="stylesheet" href="assets/${css}">`;
 /* the build's mark: the first screen's script (its name carries the content's hash) and the source's commit. The website writes it to
    build.json, and the page looks there when its tab comes back into view (and every ten minutes while it is in view): a newer
    build gets a quiet line offering to reload; the open film goes on with the parts it has (kept beside the page, above). */
-let commit = '';
-try { commit = execSync('git rev-parse --short=12 HEAD', { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { /* no git */ }
+/* what the website is made of (tools/fresh.mjs keeps the same list) */
+const MADE_OF = ['chrono/src', 'chrono/index.html', 'chrono/vite.config.ts', 'chrono/tools/pack.mjs', 'chrono/package.json', 'chrono/package-lock.json'];
+let commit = '', dirty = false;
+const source = {};
+try {
+  const git = (cmd) => execSync(`git ${cmd}`, { cwd: join(root, '..'), stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+  commit = git('rev-parse --short=12 HEAD');
+  /* what the build is made of, by content (git's own hashes of each tree and file: they outlive a rebase, which a commit does not),
+     and whether any of it had changes not yet committed when it was built (tools/fresh.mjs reads both) */
+  for (const p of MADE_OF) { try { source[p] = git(`rev-parse HEAD:${p}`); } catch { /* not in this checkout */ } }
+  dirty = git(`status --porcelain -- ${MADE_OF.join(' ')}`).length > 0;
+} catch { /* no git */ }
 const build = entry.replace(/\.js$/, '');
 const watch = `<script>(function(){var me=${JSON.stringify(build)},shown=0,last=0;function look(){if(shown||document.hidden||Date.now()-last<6e4)return;last=Date.now();`
   + `fetch('build.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(b){if(!b||!b.build||b.build===me||shown)return;shown=1;`
@@ -103,7 +113,7 @@ const site = `<!doctype html>\n<html lang="ru">\n<head>\n<meta charset="utf-8">\
 mkdirSync(join(root, '..', 'docs', 'chrono'), { recursive: true });
 writeFileSync(join(root, '..', 'docs', 'chrono', 'index.html'), site);
 const keptOld = besides(join(root, '..', 'docs', 'chrono'), true);
-writeFileSync(join(root, '..', 'docs', 'chrono', 'build.json'), JSON.stringify({ build, commit }) + '\n');
+writeFileSync(join(root, '..', 'docs', 'chrono', 'build.json'), JSON.stringify({ build, commit, dirty, source }) + '\n');
 
 /* the artifact: its page and the relief beside it */
 const out = join(root, 'dist-artifact');
