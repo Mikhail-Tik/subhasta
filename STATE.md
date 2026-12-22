@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **A-4 (22 Dec 2026): small things of the look** (8bd6e051, docs 3f1c1ae7). «Связи» open over the left column hides the scene's
+  caption under it (`links.css`); a find's ring never sits on the title, caption, strip or line of time (`ui/finds.ts`); no globe
+  name in the strip's row (`ui/shell.ts` keep); in a 1:1 scene the titles stand over the things' gold points and their wash is a
+  soft round shadow, not a grey band over a white sky (`room.css`, end); S opens «В это же время» (checked at 1920). tsc and walk
+  clean; vitest: 4 red in `era`, `quizzes`, `voices` came with `70776423` (N-4, missing source records) — noted under N-4.
 - **v88 (22 Dec 2026): ChronoGlobe — the Moscow militia of 1812 in the figures (BOARD B-3; Claude, thread «Погружение в сцены 1812
   года»).** `a797123`, docs `2c3b305`. Schema 2.12 (additive, under the author's autonomy of 21 Dec, as 2.9–2.11): dress `militia-1812` —
   the grey kaftan of peasant cloth to the knee, a sash, long trousers into boots, the cloth cap with its brass cross, the sheepskin rolled

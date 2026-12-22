@@ -60,7 +60,7 @@
 - accept: на каждом снимке главы видно, где север.
 
 ### A-4 P2 Мелочи вида (AUDIT.md §5, «Мелочи вида»)
-- status: claimed
+- status: done · 8bd6e051 (docs 3f1c1ae7)
 - owner: Claude · поток «Вид ChronoGlobe на большом экране» · 2026-12-22 UTC
 - branch: `claude/A-4-small`
 - files: файлы полосы A
@@ -626,6 +626,9 @@
   `tools/gen_frame_1812.py` (лента времени), `chrono/tests/core1812.test.ts`, `chrono/tests/era.test.ts` (число сцен)
 - evidence: «Фили. Москва» — 2 сцены, «Тарутино» — 2, «Малоярославец» — 3, «Неман» — 4.
 - accept: в каждой главе 1812 года не меньше пяти сцен фильма с источником V или S.
+- note: 22 дек 2026 (поток «Вид»): после `70776423` в `main` четыре теста красные — `tests/era.test.ts` (2), `tests/quizzes.test.ts`,
+  `tests/voices.test.ts`: титры глав 6, 9 и 11 ссылаются на записи `rossiiskoe-voenno-istoriches-d5cf70`, `e-labom-eug-ne-labaume-kapit-c190df`,
+  `m-i-bogdanovich-7425f1`, которых нет в библиотеке.
 
 ---
 
