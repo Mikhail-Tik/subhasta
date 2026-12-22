@@ -132,7 +132,7 @@
 - accept: оговорка снята или исправлена; снимок аллеи в октябре.
 
 ### B-2 P1 Люди во всех сценах 1:1: в Вене 1759 — ни одного (AUDIT.md §6)
-- status: claimed
+- status: done · `5f53336`, docs `e3d3c62`; кабинет Менделеева оставлен с тремя людьми: восемь в частном кабинете были бы неправдой
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
 - branch: `claude/B-2-people`
 - files: `chrono/src/data/eras/timemachine/vienna-belvedere-1759.ts`, `mendeleev-1869.ts`, `lomonosov-1752.ts`, `marx-london.ts`,

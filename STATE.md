@@ -18,6 +18,16 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v89 (22 Dec 2026): ChronoGlobe — people at their business in six 1:1 scenes (BOARD B-2; Claude, thread «Погружение в сцены
+  1812 года»).** `5f53336`, docs `e3d3c62`. Vienna 1759 0 → 8 (a footman laying out the post at the stone table, seven gardeners at dawn on
+  the three levels; the court is not shown: the news went to Schönbrunn, and the court drives to St Stephen's about 11), the Reading Room
+  5 → 11 (readers at the radial rows, a lady, a second attendant; `seat()` puts a reader beside a row), Smolny 5 → 11 (delegates on the
+  benches, a sailor by the wall), the Forum 6 → 11 (two citizens at the rostra, a servant with a jar, a reader of a scroll by the curia, a
+  woman bargaining at the Basilica Julia), the Main Pharmacy 7 → 10, Lomonosov's laboratory 5 → 9 (two more students of the 1752–53
+  course, the watchman of 1748, a man unloading coal). Every new figure is a reconstruction whose basis cites a source the scene already
+  had (the Met's costume records, Mayakovsky, the Chronicle, the KES); Vienna gains the Met's French coat of c. 1750 (11.51.2). Left at 3
+  on purpose: Mendeleev's private study (eight people there would be untrue). Gardeners wear the plain coat: there is no shirt-sleeve
+  dress yet. Checks: tsc, vitest (936 passed), pack, walk clean; Vienna, the Reading Room and Smolny looked at in the browser.
 - **v89 (22 Dec 2026): ChronoGlobe — one water in every engine (BOARD L-1; codex-opus).** `c742e2b5`. New `field3d/room/water.ts` and
   `room/wind.ts` (taken out of `nature.ts`): the 1:1 scenes use the ripples, the Fresnel mirror and the glint of `shared/surfaces.ts`,
   as the fields, the towns' rivers and the Paris pilot do; over them wind patches, the sea's chop, the moon's way at night, wet silt at
