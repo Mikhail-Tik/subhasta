@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v91.7 (22 Dec 2026): ChronoGlobe — D-4, the GPU's memory counted** (Claude, «Скорость и код»; code `603ca7e1`, docs `18d4482d`).
+  `walk` now counts what the page hands to the GPU (each texture level and renderbuffer by size and format, the canvases' own
+  buffers by size and attributes) and prints the most in each place and what stays. Software, quality «high» held: Borodino's ground
+  ≈ 150 MB (scene targets 103, canvas 87, textures 46; ≈ 236 at its entry), the globe 140 MB (172 with its close relief); on a GPU
+  «auto» draws up to 3.7 Mpx: ≈ 420–450 MB with the globe. The largest waste is the canvas's own 4× antialiasing on a field, where
+  `post.ts` draws into its own antialiased target (≈ 67–118 MB): opened as D-23 (`globe/stage.ts`, lane F). Walks at 2560×1440 and
+  1366×768 clean; measure green in all three parts on main.
 - **v103 (22 Dec 2026): ChronoGlobe — L-20, the villages of the field** (codex-opus; code `cc2c6914`, docs `440dcd74`).
   New `field3d/village.ts`: izbas gable-end to the street (crossed log ends, casings, porch, covered yard, gate, wattle-fenced garden, barn,
   hayrick), wells with a sweep, a two-tiered church with apse, onion dome, belfry and a white churchyard wall. `settle(village, height)`
