@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { createEye, EYE, flightHeight, type EyeHost, type Terrain } from '../src/field3d/shared/eye';
 import { pushOut, spaceTerrain, type Bounds } from '../src/field3d/room/camera';
+import { quarterLand } from '../src/field3d/pilot/camera';
+import { details, views } from '../src/field3d/pilot/views';
 
 type Handler = (e: unknown) => void;
 /* The page as the eye needs it: something that hears keys, a canvas that hears the pointer, a clock (the tests run without a browser). */
@@ -31,7 +33,13 @@ function stand(terrain: Terrain, reduced = false) {
     eye.start(terrain, new THREE.Vector3(x, terrain.ground(x, z) + EYE, z), new THREE.Vector3(lookX, terrain.ground(lookX, lookZ) + EYE, lookZ), 55);
     run(4);
   };
-  return { eye, pos, run, place, key: (code: string, down: boolean) => fire(down ? 'keydown' : 'keyup', { code }) };
+  /* a drag of the pointer over the picture: the eye turns and tilts */
+  const drag = (dx: number, dy: number) => {
+    fire('canvas:pointerdown', { pointerId: 1, clientX: 500, clientY: 500 });
+    fire('canvas:pointermove', { pointerId: 1, clientX: 500 + dx, clientY: 500 + dy });
+    fire('canvas:pointerup', { pointerId: 1 }); fire('canvas:lostpointercapture', { pointerId: 1 });
+  };
+  return { eye, pos, run, place, drag, key: (code: string, down: boolean) => fire(down ? 'keydown' : 'keyup', { code }) };
 }
 
 /* a hillside rising to the north (−z), a long wall across it at z = −20, open sky to 120 m */
@@ -121,6 +129,67 @@ describe('the shared eye on open ground (field3d/shared/eye.ts)', () => {
   });
 });
 
+/* open country two hundred metres above the sea, rising to the north, with a ridge across the way at z = −300 */
+const country: Terrain = {
+  aboveGround: true,
+  ground: (_x, z) => 200 - 0.05 * z + 40 * Math.exp(-((z + 300) ** 2) / 5000),
+  ceiling: 400,
+  hold: (x, z) => [Math.max(-4000, Math.min(4000, x)), Math.max(-4000, Math.min(4000, z))],
+};
+
+describe('the shared eye over open country (Terrain.aboveGround)', () => {
+  it('takes off to a bird\'s height over the ground it stands on, and keeps that height as the land rises', () => {
+    const s = stand(country);
+    s.place(0, 0);
+    expect(s.pos.y).toBeCloseTo(country.ground(0, 0) + EYE, 1);
+    s.eye.toggleFly();
+    s.run(8);
+    expect(s.pos.y - country.ground(s.pos.x, s.pos.z)).toBeCloseTo(flightHeight(country), 0);     /* 34 m over the land, not over the sea */
+    /* taking off the eye looks down at the land; a drag levels the look, so that flying on keeps the height */
+    while (s.eye.pitch < -0.02) { s.drag(0, -20); s.run(0.3); }
+    s.key('KeyW', true); s.key('ShiftLeft', true);
+    let lowest = Infinity;
+    for (let i = 0; i < 40; i++) { s.run(0.25); lowest = Math.min(lowest, s.pos.y - country.ground(s.pos.x, s.pos.z)); }
+    s.key('KeyW', false); s.key('ShiftLeft', false);
+    expect(s.pos.z).toBeLessThan(-200);                              /* it has flown up to the ridge and over it */
+    expect(lowest).toBeGreaterThan(8);                               /* and never came near the ground on the way */
+    s.eye.toggleFly();
+    s.run(25);
+    expect(s.eye.flying).toBe(false);
+    expect(s.pos.y - country.ground(s.pos.x, s.pos.z)).toBeCloseTo(EYE, 1);
+  });
+
+  it('takes the picture over from another camera without a move, then flies a long way on a curve that clears the land', () => {
+    const s = stand(country);
+    const from = new THREE.Vector3(0, country.ground(0, 600) + 300, 600), look = new THREE.Vector3(0, country.ground(0, 0), 0);
+    s.eye.place(country, from, look, 45);
+    expect(s.run(0.5)).toBeLessThan(1e-6);                           /* placed: nothing moves until something is asked */
+    expect(s.eye.camera.fov).toBeCloseTo(45, 5);
+    const to = new THREE.Vector3(0, country.ground(0, -600) + EYE, -600);
+    s.eye.enter(country, to, new THREE.Vector3(0, to.y, -700), 45);
+    let frames = 0, under = 0, longest = 0;
+    const before = new THREE.Vector3();
+    while (s.pos.distanceTo(to) > 0.05 && frames < 2000) {
+      before.copy(s.pos); longest = Math.max(longest, s.run(1 / 60)); frames++;
+      if (s.pos.y < country.ground(s.pos.x, s.pos.z) + 1.1) under++;
+    }
+    const seconds = frames / 60;
+    expect(under).toBe(0);                                           /* over the ridge, never through it */
+    expect(seconds).toBeGreaterThan(2.4);                            /* a kilometre and a half is not crossed in a blink… */
+    expect(seconds).toBeLessThan(6);                                 /* …nor does the viewer wait for it */
+    expect(longest).toBeLessThan(1500 / 60);
+  });
+
+  it('stands where the place says a man\'s eye is', () => {
+    const low: Terrain = { ...country, eye: 1.2 };
+    const s = stand(low);
+    s.eye.start(low, new THREE.Vector3(0, low.ground(0, 0) + 1.2, 0), new THREE.Vector3(0, low.ground(0, -10) + 1.2, -10), 55);
+    s.run(4);
+    s.key('KeyW', true); s.run(3); s.key('KeyW', false); s.run(1);
+    expect(s.pos.y - low.ground(s.pos.x, s.pos.z)).toBeCloseTo(1.2, 1);
+  });
+});
+
 describe('a scene\'s space as the eye knows a place (field3d/room/camera.ts)', () => {
   const yard: Bounds = { minX: -10, maxX: 10, minZ: -15, maxZ: 5, ceiling: 60, margin: 8, floor: 0.6, blocks: [[-2, 2, -9, -6, 4]] };
   const t = spaceTerrain(yard);
@@ -136,5 +205,56 @@ describe('a scene\'s space as the eye knows a place (field3d/room/camera.ts)', (
     expect(t.hold(0, -7.5, EYE, 'walk')).not.toEqual([0, -7.5]);
     expect(t.hold(0, -7.5, 12, 'fly')).toEqual([0, -7.5]);          /* over the roof: nothing in the way */
     expect(t.hold(0, -7.5, EYE, 'walk', false)).toEqual([0, -7.5]);   /* the limits only: what stands there is left out */
+  });
+});
+
+describe('a look-out in the air, and a picture stopped on its view', () => {
+  it('a flight to a look-out ends hovering there; F then brings the eye down to walk', () => {
+    const s = stand(hill);
+    s.place(0, 0);
+    s.eye.enter(hill, new THREE.Vector3(20, 50, 10), new THREE.Vector3(0, 0, -30), 50, true);
+    s.run(6);
+    expect(s.eye.flying).toBe(true);
+    expect(s.pos.y).toBeCloseTo(50, 1);
+    expect(s.run(2)).toBeLessThan(1e-3);                             /* it stays: no sinking to the ground */
+    s.eye.toggleFly();
+    s.run(25);
+    expect(s.eye.flying).toBe(false);
+    expect(s.pos.y - hill.ground(s.pos.x, s.pos.z)).toBeCloseTo(EYE, 1);
+  });
+  it('settle ends a flight where it leads, at once, and does nothing when the eye is at rest', () => {
+    const s = stand(hill);
+    s.place(0, 0);
+    const to = new THREE.Vector3(12, hill.ground(12, -8) + EYE, -8);
+    s.eye.enter(hill, to, new THREE.Vector3(12, 2, -40), 40);
+    s.run(0.2);
+    expect(s.pos.distanceTo(to)).toBeGreaterThan(1);
+    s.eye.settle();
+    expect(s.pos.distanceTo(to)).toBeLessThan(1e-6);
+    expect(s.eye.camera.fov).toBeCloseTo(40, 5);
+    const before = s.pos.clone();
+    s.eye.settle(); s.run(1);
+    expect(s.pos.distanceTo(before)).toBeLessThan(0.02);
+  });
+});
+
+describe('the Paris pilot\'s views as the eye knows a place (field3d/pilot/camera.ts)', () => {
+  const of = (id: string) => [...views, ...details].find((v) => v.id === id)!;
+  it('stands each view on its own level: the street, the organ loft, the tower\'s platform', () => {
+    expect(quarterLand(of('street')).ground(0, 30)).toBeCloseTo(0, 6);
+    expect(quarterLand(of('organ')).ground(0, -39)).toBeCloseTo(5.3, 6);
+    expect(quarterLand(of('launay')).ground(5, -16)).toBeCloseTo(25.31 - EYE, 6);
+    expect(quarterLand(of('air')).ground(0, 0)).toBe(0);              /* the look-out is in the air over the street's level */
+  });
+  it('keeps a walker on the bridge, in the street and in the nave, and lets a flight out over the roofs', () => {
+    const street = quarterLand(of('street')), nave = quarterLand(of('nave'));
+    expect(street.hold(8, 5, EYE, 'walk')).toEqual([1.45, 5]);          /* on the bridge: no step over the ditch */
+    expect(street.hold(40, 30, EYE, 'walk')).toEqual([13, 30]);         /* the street's width */
+    expect(street.hold(40, 30, 30, 'fly')).toEqual([40, 30]);           /* a flight goes over the houses */
+    expect(street.hold(400, -400, 30, 'fly')).toEqual([65, -64]);       /* but not out of the quarter */
+    expect(nave.hold(40, 30, EYE, 'walk')).toEqual([4.7, -6]);
+    expect(nave.hold(40, 30, 10, 'fly')).toEqual([4.7, -6]);            /* indoors a flight keeps within the walls */
+    expect(nave.ceiling).toBeLessThan(30);
+    expect(street.ceiling).toBe(60);
   });
 });

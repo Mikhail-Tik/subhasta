@@ -48,6 +48,7 @@ import { City, type CityCard, FRINGE } from './city';
 import { Life, type LifeCard, type LifeFile } from './life';
 import { buildLandmarks, landmarkNote } from './landmarks';
 import { CASTS, contactTexture, SunShadow } from './sunshadow';
+import { createEye, type EyeHost, type Terrain } from './shared/eye';
 import { Horizon, readFar } from './horizon';
 import { readPlan, type CityView, type PlanLayer } from './plan1812';
 import { evidenceRu, Persons } from './persons';
@@ -232,6 +233,13 @@ export class FieldView {
   private readonly pos = new THREE.Vector3(0, 4000, 6000);
   private readonly look = new THREE.Vector3();
   private readonly keys = new Set<string>();
+  /* the walker: at a man's height the shared eye of the 1:1 scenes has the camera (field3d/shared/eye.ts) — the same walk, the
+     same flight F, the same walk to a touch. It hears the keys and the pointer through this view (`tell`), never by itself. */
+  private walker: ReturnType<typeof createEye> | null = null;
+  private walkerOn = false;
+  private readonly walkerHeard: Record<string, ((e: unknown) => void)[]> = {};
+  /* where the rig stood when the walker last read it: another hand moving the rig (a button, a double tap, a lesson) is seen by this */
+  private readonly walkerAt = { wx: 0, wz: 0, wb: 0, wt: 0, eye: 0 };
   private drag: { x: number; y: number; pan: boolean; moved: number } | null = null;
   private readonly pointers = new Map<number, { x: number; y: number }>();
   /* the scale battalion */
@@ -862,6 +870,11 @@ export class FieldView {
 
   /* ───────── the camera ───────── */
   private steer(dt: number): void {
+    /* the walker has the camera only while one stands at a man's height; whenever another hand takes it (the film, a painting's
+       shot, the view from above) the walker lets go, and takes the picture over afresh — from where the camera then is — next time */
+    if (!this.steerNow(dt)) this.walkerOn = false;
+  }
+  private steerNow(dt: number): boolean {
     const g = this.ground!, rig = this.rig;
     const want = this.want, at = this.at;
     /* a scene after a painting opening: the shot's pose is the camera, exactly (it is already a smooth curve of its clock) */
@@ -869,7 +882,7 @@ export class FieldView {
     if (sp) {
       this.pos.set(sp.x, sp.y, sp.z); this.look.set(sp.lx, sp.ly, sp.lz);
       this.camera.position.copy(this.pos); this.camera.lookAt(this.look);
-      return;
+      return false;
     }
     /* the film: the director's camera over the rig and its pace over the clock, while it holds the camera */
     if (this.film) {
@@ -878,10 +891,12 @@ export class FieldView {
         if (this.rate > 0) this.rate = this.film.rate(this.sec / 60);
         this.film.place(this.camera, this.sec, dt);
         this.pos.copy(this.camera.position); this.look.copy(this.film.look);
-        return;
+        return false;
       }
     }
     if (this.tactics) Object.assign(rig, { mode: 'orbit', pitch: 89.6, bearing: 0 });
+    /* at a man's height (not on a belfry or at a painter's raised eye): the shared eye walks, flies and goes to a touch */
+    if (rig.mode === 'walk' && rig.eye <= WALKER_TOP) { this.stride(dt); return true; }
     if (rig.mode === 'walk') {
       for (const k of this.keys) {
         const run = this.keys.has('shift') ? 5 : 1.6, b = rig.wb * D2R;
@@ -911,7 +926,64 @@ export class FieldView {
     if (this.pos.y < floor) this.pos.y = floor;
     this.camera.position.copy(this.pos);
     this.camera.lookAt(this.look);
+    return false;
   }
+
+  /** At a man's height the shared eye has the camera (field3d/shared/eye.ts): the same walk, flight F and walk to a touch as in a
+   *  1:1 scene. The rig says where to stand (a button, a double tap, a lesson's eyes): the eye flies there on its curve from where
+   *  the camera is; the rig then reads back what the eye did, so that the rest of the view (the way up, the lesson's line of
+   *  sight, the address) goes on from it. */
+  private stride(dt: number): void {
+    const g = this.ground!, rig = this.rig, was = this.walkerAt;
+    const eye = (this.walker ??= this.makeWalker());
+    if (!this.walkerOn || was.wx !== rig.wx || was.wz !== rig.wz || was.wb !== rig.wb || was.wt !== rig.wt || was.eye !== rig.eye) {
+      const land = this.walkerLand(rig.eye);
+      const b = rig.wb * D2R, t = rig.wt * D2R;
+      const to = this.want.set(rig.wx, g.heightAt(rig.wx, rig.wz) + rig.eye, rig.wz);
+      const aim = this.at.set(to.x + Math.sin(b) * Math.cos(t) * 60, to.y + Math.sin(t) * 60, to.z - Math.cos(b) * Math.cos(t) * 60);
+      /* the view sets a picture at once by steering ten seconds in one call (the ground's opening, a lesson's first eyes): the
+         walker then stands there; otherwise it flies there on its curve from where the camera is */
+      if (dt >= SNAP) eye.place(land, to, aim, this.camera.fov);
+      else {
+        if (!this.walkerOn) eye.place(land, this.pos, this.look, this.camera.fov);
+        eye.enter(land, to, aim, this.camera.fov);
+      }
+      this.walkerOn = true;
+    }
+    eye.update(performance.now(), Math.min(dt, 0.1));
+    const c = eye.camera;
+    this.pos.copy(c.position);
+    this.look.set(0, 0, -60).applyQuaternion(c.quaternion).add(this.pos);
+    this.camera.position.copy(this.pos); this.camera.quaternion.copy(c.quaternion);
+    if (Math.abs(this.camera.fov - c.fov) > 1e-3) { this.camera.fov = c.fov; this.camera.updateProjectionMatrix(); }
+    rig.wx = this.pos.x; rig.wz = this.pos.z;
+    rig.wb = (((-eye.yaw / D2R) % 360) + 360) % 360; rig.wt = eye.pitch / D2R;
+    Object.assign(was, { wx: rig.wx, wz: rig.wz, wb: rig.wb, wt: rig.wt, eye: rig.eye });
+  }
+  /** What the shared eye knows of this ground: the measured relief under a point, the town's houses and walls a walker does not
+   *  pass (a flight goes over them), the field's edge, and four hundred metres of air over the land. */
+  private walkerLand(eye: number): Terrain {
+    const g = this.ground!, [w0, n0, e0, s0] = g.bounds, city = this.city;
+    return {
+      aboveGround: true, eye, ceiling: 400,
+      ground: (x, z) => g.heightAt(x, z),
+      hold: (x, z, _height, reach, solid = true) => {
+        let hx = Math.min(e0, Math.max(w0, x)), hz = Math.min(s0, Math.max(n0, z));
+        if (solid && reach === 'walk' && city) { const q = city.collide(hx, hz, 0.45); hx = q.x; hz = q.z; }
+        return [hx, hz];
+      },
+    };
+  }
+  private makeWalker(): ReturnType<typeof createEye> {
+    const heard = this.walkerHeard;
+    const hear = (prefix: string) => (type: string, f: (e: unknown) => void): void => { (heard[prefix + type] ??= []).push(f); };
+    const less = matchMedia('(prefers-reduced-motion: reduce)');
+    const pad = { addEventListener: hear('pad:'), setPointerCapture: (): void => {} };
+    return createEye(pad as unknown as HTMLCanvasElement, new AbortController().signal,
+      { keys: { addEventListener: hear('key:') } as EyeHost['keys'], reduced: () => less.matches, now: () => performance.now() });
+  }
+  /** The walker hears a key or the pointer only through this (it has no listeners of its own on the page). */
+  private tell(type: string, e: unknown): void { for (const f of this.walkerHeard[type] ?? []) f(e); }
 
   /** 2.3 — the lesson on the ground: whose eyes, what they see at this hour, the archive beside the reconstruction. */
   private openLesson(): void {
@@ -1069,17 +1141,19 @@ export class FieldView {
     if (!f.isConnected) this.layer.append(f);
   }
   /** A touch on the town: the house, the plan's building, the street or the square under it — its card, or nothing. */
-  private cityPick(cx: number, cy: number): void {
+  /** Returns what was under the touch: a thing (a house, a figure, a cart), the ground (a street, a square) or nothing. */
+  private cityPick(cx: number, cy: number): '' | 'thing' | 'ground' {
     const box = this.inspectBox;
-    if (!this.city || (!box.hidden && box.dataset.kind === 'figure')) return;
+    if (!this.city || (!box.hidden && box.dataset.kind === 'figure')) return '';
     const r = this.layer.getBoundingClientRect(), ray = new THREE.Raycaster();
     ray.setFromCamera(new THREE.Vector2(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1), this.camera);
     /* a figure or a cart of the street's life first, then the town itself */
     const lc = this.life?.pick(ray.ray.origin, ray.ray.direction);
-    if (lc) { this.showLifeCard(lc); return; }
+    if (lc) { this.showLifeCard(lc); return 'thing'; }
     const card = this.city.pick(ray.ray.origin, ray.ray.direction);
-    if (!card) return;
+    if (!card) return '';
     this.showCityCard(card);
+    return /^(Площадь|Улица)/.test(card.kick) ? 'ground' : 'thing';
   }
   private showCityCard(c: CityCard): void {
     const box = this.inspectBox;
@@ -1866,7 +1940,7 @@ export class FieldView {
     long.textContent = walk ? 'Подняться' : 'Встать на землю';
     short.textContent = walk ? 'Вверх' : 'Встать';
     b.append(long, short);
-    b.title = walk ? 'Подняться над полем (или колесо назад, щипок)' : 'Встать на землю на высоте глаз там, куда смотрит камера (или двойное касание по земле)';
+    b.title = walk ? 'Подняться над полем. На земле: шаг — WASD или стрелки, касание земли — идти туда, F — полёт' : 'Встать на землю на высоте глаз там, куда смотрит камера (клавиша F или двойное касание по земле)';
     b.classList.toggle('cg-ts-stand-up', walk);
   }
   /** Down to a man's height where the camera looks, keeping the direction of the look; or up over the same spot. */
@@ -1900,6 +1974,16 @@ export class FieldView {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key.toLowerCase();
     const control = (e.target as HTMLElement)?.closest?.('input,textarea,select,button,summary');
+    const typing = !!(e.target as HTMLElement)?.closest?.('input,textarea,select');
+    /* F, as in a 1:1 scene: at a man's height up into a flight and down again; from over the field down to the ground */
+    if (!typing && e.code === 'KeyF') {
+      if (this.walkerOn) { this.walker!.toggleFly(); e.stopPropagation(); e.preventDefault(); return; }
+      if (this.rig.mode === 'orbit' && !this.tactics && !this.shotPose && !this.film?.directing) { this.stand(); e.stopPropagation(); e.preventDefault(); return; }
+    }
+    /* the walker's keys (field3d/shared/eye.ts): steps, turns, Shift to run; in a flight Space and C for height */
+    if (!typing && this.walkerOn && (/^(Key[WASDQEC]|Arrow(Left|Right|Up|Down)|ShiftLeft|ShiftRight)$/.test(e.code) || (e.code === 'Space' && this.walker!.flying))) {
+      e.stopPropagation(); this.tell('key:keydown', e); return;
+    }
     /* the film's own keys (space, Home, End: play and jump the film) wait while the ground is open; a focused control keeps
        its own use of them */
     if (k === ' ' && !control) { e.stopPropagation(); e.preventDefault(); this.setRate(this.rate > 0 ? 0 : this.lastRate); return; }
@@ -1922,8 +2006,8 @@ export class FieldView {
     else if (k === 'q') rig.bearing -= 10; else if (k === 'e') rig.bearing += 10;
     e.preventDefault();
   };
-  private readonly onKeyUp = (e: KeyboardEvent): void => { this.keys.delete(e.key.toLowerCase()); };
-  private readonly onBlur = (): void => { this.keys.clear(); };
+  private readonly onKeyUp = (e: KeyboardEvent): void => { this.keys.delete(e.key.toLowerCase()); this.tell('key:keyup', e); };
+  private readonly onBlur = (): void => { this.keys.clear(); this.tell('key:blur', {}); };
 
   private listen(): void {
     const L = this.layer;
@@ -1936,11 +2020,20 @@ export class FieldView {
       L.setPointerCapture(e.pointerId);
       this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       this.drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey || !!this.tactics, moved: 0 };
+      if (this.walkerOn) this.tell('pad:pointerdown', e);
     });
     L.addEventListener('pointermove', (e) => {
       const d = this.drag;
       if (!d || !this.pointers.has(e.pointerId)) return;
       const was = this.pointers.get(e.pointerId)!;
+      if (this.walkerOn) {
+        /* the walker's own hand: a drag looks about; two fingers walk, or bring the lens nearer (field3d/shared/eye.ts) */
+        d.moved += Math.abs(e.clientX - was.x) + Math.abs(e.clientY - was.y) + (this.pointers.size > 1 ? 10 : 0);
+        d.x = e.clientX; d.y = e.clientY;
+        this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        this.tell('pad:pointermove', e);
+        return;
+      }
       if (this.pointers.size === 2) {
         /* two fingers: apart or together = nearer or farther; moved together over the field = the field slides (from above) */
         const other = [...this.pointers.entries()].find(([id]) => id !== e.pointerId)![1];
@@ -1969,6 +2062,7 @@ export class FieldView {
     const end = (e: PointerEvent): void => {
       const d = this.drag;
       this.pointers.delete(e.pointerId);
+      this.tell('pad:pointerup', e); this.tell('pad:lostpointercapture', e);
       if (this.pointers.size) {
         /* one finger of two lifted: the other goes on from where it is, not from where the second came down */
         const [rest] = [...this.pointers.values()];
@@ -1984,7 +2078,7 @@ export class FieldView {
         return;
       }
       /* the clock held: a touch looks at the figure under it (field3d/army.ts) */
-      if (this.rate === 0) this.inspect(e);
+      const carded = this.rate === 0 && this.inspect(e);
       /* a double tap (or a double click) on the ground: stand there at the eye's height */
       if (d.pan) return;
       const t = this.lastTap;
@@ -1995,8 +2089,15 @@ export class FieldView {
         if (hit) this.standAt(hit);
       } else {
         this.lastTap = { t: e.timeStamp, x: e.clientX, y: e.clientY };
-        /* one touch on the town (not two): what is there */
-        if (this.city) { const cx = e.clientX, cy = e.clientY; clearTimeout(this.tapTimer); this.tapTimer = window.setTimeout(() => this.cityPick(cx, cy), 330); }
+        /* one touch (not two): in a town, what is there; at a man's height the walker goes to the spot of the ground touched — as
+           a click on the floor does in a 1:1 scene */
+        const cx = e.clientX, cy = e.clientY, spot = this.walkerOn && !carded ? this.hit(e) : null;
+        clearTimeout(this.tapTimer);
+        if (this.city || spot) this.tapTimer = window.setTimeout(() => {
+          /* a house or a figure under the touch: its card, and the walker stays; a street or a square: its name, and he goes */
+          if (this.city && this.cityPick(cx, cy) === 'thing') return;
+          if (spot && this.walkerOn && Math.hypot(spot.x - this.pos.x, spot.z - this.pos.z) < WALK_REACH) this.walker!.goTo(spot.x, spot.z);
+        }, 330);
       }
     };
     L.addEventListener('pointerup', end); L.addEventListener('pointercancel', end);
@@ -2007,6 +2108,8 @@ export class FieldView {
       e.stopPropagation();                       /* the film's scroll does not see a wheel over the ground */
       if ((e.target as Element).closest('.cg-g-card,.cg-g-pick,.cg-g-inspect,.cg-person-card')) return;
       e.preventDefault();
+      /* the walker's wheel, as in a 1:1 scene: the lens on foot, the height in a flight */
+      if (this.walkerOn) { this.tell('pad:wheel', e); return; }
       if (this.rig.mode === 'walk') {
         if (e.deltaY > 0 && this.rig.wt > -50) { this.leaveWalk(); return; }
         const b = this.rig.wb * D2R, s = -Math.sign(e.deltaY) * 6;
@@ -2038,14 +2141,14 @@ export class FieldView {
     this.rig.tx = Math.min(e0, Math.max(w0, this.rig.tx)); this.rig.tz = Math.min(s0, Math.max(n0, this.rig.tz));
   }
   /* the figure under the pointer on the paused field: a card with what the package says of it (or nothing, and the card goes) */
-  private inspect(e: MouseEvent): void {
+  private inspect(e: MouseEvent): boolean {
     const r = this.layer.getBoundingClientRect(), ray = new THREE.Raycaster();
     ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), this.camera);
     const card = this.army?.inspect(ray.ray.origin, ray.ray.direction, this.sec) ?? null, box = this.inspectBox;
-    if (!card && box.dataset.kind === 'city') return;
+    if (!card && box.dataset.kind === 'city') return false;
     box.hidden = !card;
     box.replaceChildren();
-    if (!card) return;
+    if (!card) return false;
     box.dataset.kind = 'figure';
     const h = document.createElement('h4'), x = document.createElement('button');
     h.textContent = card.title; x.type = 'button'; x.className = 'cg-g-x'; x.textContent = '×'; x.setAttribute('aria-label', 'Закрыть');
@@ -2056,6 +2159,7 @@ export class FieldView {
     const src = document.createElement('p'); src.className = 'cg-g-src';
     src.append(sourceButton(this.o.ix, { about: card.title, provenance: card.provenance, note: card.note }));
     box.append(x, h, dl, src);
+    return true;
   }
   private hit(e: MouseEvent): THREE.Vector3 | null {
     const g = this.ground;
@@ -2106,6 +2210,12 @@ const EMPTY: never[] = [];
 const unitOrder = (a: UnitAt, b: UnitAt) => RANK[a.u.level] - RANK[b.u.level];
 /* the speeds of the battle's clock on the strip */
 const RATES = [0.25, 1, 10, 60];
+/** the tallest eye the walker carries: above it (a belfry, a painter's raised stand) the view keeps its fixed look-out */
+const WALKER_TOP = 2.2;
+/** a steer of this many seconds or more in one call sets the picture at once (the view's own way of saying «no flight») */
+const SNAP = 5;
+/** how far a single touch on the ground sends the walker, metres: farther, a double touch flies there */
+const WALK_REACH = 80;
 const RATE_NAME: Record<number, string> = { 0.25: '×¼', 1: '×1', 10: '×10', 60: '×60' };
 const RATE_HINT: Record<number, string> = { 0.25: 'замедленно: виден полёт ядра и рикошеты', 1: 'как на самом деле: минута боя за минуту', 10: 'минута боя за шесть секунд', 60: 'час боя за минуту' };
 /* the evidence labels as the screen says them (схема 2.2, решение автора проекта 2 декабря 2026 г.) */

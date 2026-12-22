@@ -55,6 +55,12 @@ export interface Terrain {
    *  a house); `reach` — 'walk': on the walkable ground, 'fly': within a flight's wider limits; `solid` false asks for the limits
    *  only, leaving out what stands on the ground. */
   hold(x: number, z: number, height: number, reach: 'walk' | 'fly', solid?: boolean): [number, number];
+  /** Open country (a battlefield, a town on its relief): the heights of a flight — where a take-off rises to, the ceiling — are
+   *  counted from the ground under the eye, and a flight keeps its height over the land as the land rises and falls. Absent or
+   *  false (a room's space, a yard): they are counted from the place's own zero. */
+  aboveGround?: boolean;
+  /** the height of the walker's eye over the ground here, metres; 1.7 if absent */
+  eye?: number;
 }
 
 /** A level ground with no limits: what the eye stands on until a place is given. */
@@ -101,12 +107,18 @@ export function createEye(canvas: HTMLCanvasElement, signal: AbortSignal, host: 
   /* flight: the height the eye wants and its spring; landing is a flight towards 1.7 m that ends in a walk */
   let flying = false, landing = false, wantAlt = EYE;
   /** the eye's height where one walks: the ground under it and 1.7 m */
-  const eyeY = () => land.ground(pos.x, pos.z) + EYE;
+  const eyeY = () => land.ground(pos.x, pos.z) + (land.eye ?? EYE);
+  /** what a flight's heights are counted from: the ground under the eye over open country, the place's zero in a room */
+  const base = () => (land.aboveGround ? land.ground(pos.x, pos.z) : 0);
+  /* over open country a flight keeps its height over the land: the ground under the eye a frame ago */
+  let groundWas = 0;
   /** a point of the walkable ground nearest to (x, z): its limits only */
   const within = (x: number, z: number): [number, number] => land.hold(x, z, EYE, 'walk', false);
   const vy = { v: 0 };
   /* a walk to a point clicked on the floor */
   let goal: THREE.Vector2 | null = null;
+  /* a flight that ends in the air (a look-out over the roofs): the eye hovers there as in a flight, instead of coming down to walk */
+  let hoverAtEnd = false;
   /* the thing in hand: the eye holds still and the drags turn the thing */
   let frozen = false;
   /* a pinch with the thing in hand goes to the hand (index.ts): k < 1 brings it nearer */
@@ -126,15 +138,18 @@ export function createEye(canvas: HTMLCanvasElement, signal: AbortSignal, host: 
   const unwrap = (a: number, b: number) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a));
 
   function fly(to: THREE.Vector3, aim: THREE.Vector3, ms = 1500) {
-    orbit = null; pendingOrbit = null;
+    orbit = null; pendingOrbit = null; hoverAtEnd = false;
     const [y, p] = aimAt(to, aim);
     if (host.reduced()) {
       /* a reduced-motion reader still travels, in a short straight glide */
       path = [pos.clone(), pos.clone().lerp(to, 1 / 3), pos.clone().lerp(to, 2 / 3), to.clone()];
       span = 380;
     } else {
-      path = flightPath(pos, to, land.ceiling);
-      span = Math.min(2400, Math.max(ms * 0.6, 700 + pos.distanceTo(to) * 45));
+      path = flightPath(pos, to, base() + land.ceiling);
+      const d = pos.distanceTo(to);
+      span = Math.min(2400, Math.max(ms * 0.6, 700 + d * 45));
+      /* over open country a hop may be kilometres long: it takes a little longer the farther it goes (6 km — about four seconds) */
+      if (land.aboveGround && d > 38) span = Math.max(span, 2400 + 900 * Math.log10(d / 38));
     }
     t0 = host.now();
     startYaw = yaw; startPitch = pitch;
@@ -183,7 +198,7 @@ export function createEye(canvas: HTMLCanvasElement, signal: AbortSignal, host: 
     e.preventDefault();
     if (frozen) return;
     if (orbit) orbit.wantR = THREE.MathUtils.clamp(orbit.wantR * (1 + e.deltaY * 0.0012), 0.25, 3);
-    else if (flying && !landing) wantAlt = THREE.MathUtils.clamp(wantAlt - e.deltaY * 0.02 * Math.max(1, pos.y / 8), 0.8, land.ceiling - 0.35);
+    else if (flying && !landing) wantAlt = THREE.MathUtils.clamp(wantAlt - e.deltaY * 0.02 * Math.max(1, (pos.y - base()) / 8), base() + 0.8, base() + land.ceiling - 0.35);
     else wantFov = THREE.MathUtils.clamp(wantFov + e.deltaY * 0.03 * Math.max(0.2, wantFov / 55), minFov, 75);
   }, { passive: false, signal });
   host.keys.addEventListener('keydown', (e: KeyboardEvent) => {
@@ -209,11 +224,35 @@ export function createEye(canvas: HTMLCanvasElement, signal: AbortSignal, host: 
     get position() { return pos; },
     get flying() { return flying; },
     get altitude() { return pos.y; },
+    /** where the eye looks: the turn about the vertical (0 — along −z, growing to the left) and the tilt (up positive), radians */
+    get yaw() { return yaw; },
+    get pitch() { return pitch; },
+    /** the lens as the eye holds it, degrees (a place may open it wider for a tall screen and set the camera's own) */
+    get lens() { return fov; },
+    /** The eye is put where another camera stood, looking where it looked, with its lens: the picture does not change (a place
+     *  hands its view over to the eye). Whatever the eye was doing is let go. */
+    place(t: Terrain, at: THREE.Vector3, look: THREE.Vector3, lens: number) {
+      land = t;
+      orbit = null; pendingOrbit = null; path = null; glides = []; goal = null; holdingSince = false; frozen = false;
+      flying = landing = false; peerAt = null; minFov = 24;
+      pos.copy(at);
+      [yaw, pitch] = aimAt(at, look);
+      wantYaw = yaw; wantPitch = pitch; fov = wantFov = lens;
+      vYaw.v = vPitch.v = vFov.v = vx.v = vz.v = vy.v = 0; speedZ = 0;
+      keys.clear();
+      /* put in the air, it hovers there as in a flight until it is asked to go somewhere; put at a man's height, it stands */
+      flying = at.y - eyeY() > 0.5;
+      wantAlt = flying ? at.y : eyeY();
+      groundWas = land.ground(pos.x, pos.z);
+      camera.position.copy(pos);
+      camera.rotation.set(pitch, yaw, 0);
+      if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix(); }
+    },
     /** F: up into a flight, or down to the walker's eye where one is */
     toggleFly(): boolean {
       if (orbit || pendingOrbit || frozen || glides.length) return flying;
       /* taking off the eye tilts down to the scene below; coming down it looks ahead again */
-      if (!flying || landing) { flying = true; landing = false; wantAlt = flightHeight(land); path = null; goal = null; wantPitch = land.ceiling > 20 ? -0.5 : -0.25; }
+      if (!flying || landing) { flying = true; landing = false; wantAlt = base() + flightHeight(land); groundWas = land.ground(pos.x, pos.z); path = null; goal = null; wantPitch = land.ceiling > 20 ? -0.5 : -0.25; }
       else { landing = true; wantAlt = eyeY(); wantPitch = 0; }
       return !landing;
     },
@@ -239,14 +278,30 @@ export function createEye(canvas: HTMLCanvasElement, signal: AbortSignal, host: 
     freeze(on: boolean) { frozen = on; if (on) { keys.clear(); goal = null; } },
     /** where a pinch goes while the eye is frozen (the thing in hand) */
     pinch(fn: ((k: number) => void) | null) { onPinch = fn; },
-    /** a new place (a room's space, a yard): the eye flies to its first pose there */
-    enter(t: Terrain, eye: THREE.Vector3, aim: THREE.Vector3, lens: number) {
+    /** a new place (a room's space, a yard): the eye flies to its first pose there. `hover` — the pose is a look-out in the air:
+     *  arrived, the eye stays at that height as in a flight (F brings it down) instead of coming down to walk. */
+    enter(t: Terrain, eye: THREE.Vector3, aim: THREE.Vector3, lens: number, hover = false) {
       glides = [];
       land = t;
       flying = landing = false; wantAlt = eyeY(); goal = null;
       holdingSince = false;
       wantFov = lens;
       fly(eye, aim);
+      hoverAtEnd = hover;
+    },
+    /** The flight under way is ended where it leads, at once: for a place that stops its picture (a pause, a reader who asked for
+     *  no motion) and must stop it on the view, not half-way to it. Nothing is done when no flight is under way. */
+    settle() {
+      if (!path) return;
+      pos.copy(path[3]!);
+      yaw = wantYaw = endYaw; pitch = wantPitch = endPitch;
+      fov = wantFov; vFov.v = 0;
+      path = null;
+      if (pendingOrbit) { orbit = pendingOrbit; pendingOrbit = null; }
+      if (hoverAtEnd) { flying = true; landing = false; wantAlt = pos.y; groundWas = land.ground(pos.x, pos.z); vy.v = 0; hoverAtEnd = false; }
+      camera.position.copy(pos);
+      camera.rotation.set(pitch, yaw, 0);
+      if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix(); }
     },
     /** the first frame of a visit: the eye starts a few metres back and comes forward (no cut into the scene) */
     start(t: Terrain, eye: THREE.Vector3, aim: THREE.Vector3, lens: number) {
@@ -333,10 +388,16 @@ export function createEye(canvas: HTMLCanvasElement, signal: AbortSignal, host: 
         const u = Math.min(1, (now - t0) / span), e = smoother(u);
         bezier(path[0]!, path[1]!, path[2]!, path[3]!, e, tmp);
         pos.copy(tmp);
+        /* over open country the curve never goes into a hill between its ends */
+        if (land.aboveGround) pos.y = Math.max(pos.y, land.ground(pos.x, pos.z) + 1.2);
         yaw = wantYaw = startYaw + (endYaw - startYaw) * e;
         pitch = wantPitch = startPitch + (endPitch - startPitch) * e;
         moving = true;
-        if (u >= 1) { path = null; if (pendingOrbit) { orbit = pendingOrbit; pendingOrbit = null; } }
+        if (u >= 1) {
+          path = null;
+          if (pendingOrbit) { orbit = pendingOrbit; pendingOrbit = null; }
+          if (hoverAtEnd) { flying = true; landing = false; wantAlt = pos.y; groundWas = land.ground(pos.x, pos.z); vy.v = 0; hoverAtEnd = false; }
+        }
       } else if (orbit) {
         const o = orbit;
         o.az = spring(o.az, o.vAz, o.wantAz, 9, dt);
@@ -361,8 +422,9 @@ export function createEye(canvas: HTMLCanvasElement, signal: AbortSignal, host: 
         const boost = keys.has('ShiftLeft') || keys.has('ShiftRight') ? 2.5 : 1;
         const speed = Math.min(36, 3 + 0.4 * Math.max(0, pos.y - eyeY())) * boost;
         const fwd = down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown') + speedZ, side = down('KeyD') - down('KeyA');
+        if (land.aboveGround) { const g = land.ground(pos.x, pos.z); if (!landing) wantAlt += g - groundWas; groundWas = g; }
         if (!landing) wantAlt = THREE.MathUtils.clamp(wantAlt + (down('Space', 'PageUp') - down('KeyC', 'PageDown')) * Math.max(2.5, pos.y * 0.5) * dt
-          + fwd * Math.sin(pitch) * speed * dt, land.ground(pos.x, pos.z) + 0.8, land.ceiling - 0.35);
+          + fwd * Math.sin(pitch) * speed * dt, land.ground(pos.x, pos.z) + 0.8, base() + land.ceiling - 0.35);
         const c = Math.cos(yaw), s = Math.sin(yaw), cp = Math.cos(pitch);
         const wx = (side * c - fwd * s * cp) * speed, wz = (-fwd * c * cp - side * s) * speed;
         const k = 1 - Math.exp(-dt * 4);
