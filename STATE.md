@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v120 (22 Dec 2026): ChronoGlobe — L-28, the dawn of Borodino is read, not black** (codex-opus; code `28281c21`, docs `25416be5`).
+  The film of the battle opens at 4:50–5:25, when the sky was bright and the field under it lay at 30–38 of 255. `field3d/view.ts openTwilight`
+  lifts the light from above and from the ground while the sun is a few degrees under the horizon, in the blue hour's colour, and lets go by
+  6.5°, before the sun takes over (a longer lift made 6:20 darker than 6:00: measured, corrected). Night and day are untouched; the morning fog
+  takes the grey-blue of the sky until sunrise. Smolensk and Moscow at dusk gain the same. `tests/twilight.test.ts`; picture
+  `audit/2026-12-22/img/l28-twilight.jpg`. Checks: tsc, vitest, pack, walk clean; frame time on a real GPU not measured (D-11).
 - **v91.9 (22 Dec 2026): ChronoGlobe — D-26, the close relief round Sima** (Claude, «Скорость и код»; `2aba350b`, docs `09645568`).
   For N-18's «Смерть Багратиона» (12 (24) September 1812): Sima (56.61, 39.42) joins `data/globe/places-epoch.json`, and its tiles of
   levels 5 and 6 are cut by the tool's own rule (11 + 9 new, 0.5 MB). `tools/globe_fine.py --missing` builds only the plan's tiles
