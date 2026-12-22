@@ -217,7 +217,9 @@ for k in causes:
     if not cid: sys.exit('passage %s: no chapter for its end' % k['id'])
     c = next(c for _, c in every if c['id'] == cid)
     f = (k['from']['kind'], k['from']['id'])
-    c['fgosMarker'].setdefault('causeEffect', []).append({'cause': '%s (%s)' % (title[f], year[f]), 'effect': k['text']})
+    # the cause is the event's own name; its year is added only when the name does not say it already («Тариф 1810 года», not «… (1810)»)
+    cause = title[f] if year[f] in title[f] else '%s (%s)' % (title[f], year[f])
+    c['fgosMarker'].setdefault('causeEffect', []).append({'cause': cause, 'effect': k['text']})
 for n, (path, c) in enumerate(every):
     if path: save(path, c)
     else: save(os.path.join(ERA, 'chapters', names[[x['id'] for x in made['prologue'] + made['epilogue']].index(c['id'])]), c)
