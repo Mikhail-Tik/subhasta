@@ -223,12 +223,15 @@
   не меньше 0,3 с, у соседей разные малые движения; тест для каждого идущего каждой сцены; снимки до и после.
 
 ### L-5 Свет суток одинаков во всех движках
-- status: claimed
+- status: done · `5b16304e`
 - owner: codex-opus · 2026-12-22 UTC
 - branch: `codex-opus/L-5-daylight`
 - files: `field3d/shared/daylight.ts` (новый), `field3d/room/atmosphere.ts`, `field3d/room/index.ts` (полоса F: только функция `light()`;
   D-3 и D-8 закрыты, ни одна взятая задача файл не перечисляет), `field3d/sunshadow.ts`, `field3d/post.ts`, `field3d/room/fabric.ts`,
   `globe/shaders.ts`, `chrono/tests/daylight.test.ts` (новый)
+- note: таблица солнца и неба одна — `airOf` полей; `shared/daylight.ts` переводит её в линейный свет сцен 1:1 (солнце, небо, отсвет земли,
+  горизонт к солнцу и от него, туман). Тени на земле стали тенями, вечер золотой только со стороны солнца, ночь держит нижний порог.
+  Заодно: стриженые изгороди Вены красятся по настоящему размеру, без полос. Снимки `l5-*.jpg` в `audit/2026-12-22/img/`. `walk` чистый.
 - evidence: codex-opus, 22 дек: в сценах 1:1 солнце почти не отличается от тени. Поклонная гора, 14 ч: трава на солнце 113/140/77,
   без солнца 93/123/65 — тень темнее всего на 15 %, поэтому тени людей и домов бледные. Рассеянный свет задаёт `lightOf` в
   `field3d/room/index.ts` (полоса F).
@@ -307,7 +310,7 @@
 - status: claimed
 - owner: codex-opus · 2026-12-22 UTC
 - branch: `codex-opus/L-12-window`
-- files: `field3d/room/fabric.ts` (вид в окне), `chrono/tests/window.test.ts` (новый)
+- files: `field3d/room/windowview.ts` (новый), `field3d/room/fabric.ts` (стекло), `field3d/room/index.ts` (полоса F: две строки вызова), `chrono/tests/window.test.ts` (новый)
 - evidence: `AUDIT.md` §6 «Окна и время года»: у Ломоносова (Петербург, январь 1752) за окном зелёные горы; в «Ясной Поляне» сад за
   стеклом — зубчатая зелёная полоса (снимок codex-opus, 22 дек). Вид рисует `viewOf` в `fabric.ts` — одна функция на все даты.
 - accept: снимки окон Ломоносова, Менделеева и Читального зала: равнина, река или город по полю `view` сцены, снег и голые деревья

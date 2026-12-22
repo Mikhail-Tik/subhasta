@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v91 (22 Dec 2026): ChronoGlobe — L-5, one light of the hour** (codex-opus; code `5b16304e`, docs `d2f41bcb`).
+  `field3d/shared/daylight.ts` reads the fields' own table of the sun and the sky (`airOf`) and gives it to the scenes on foot in
+  linear light: sun, sky, bounce off the ground (or snow), the horizon on the sun's side and away from it, the fog. Shadows in a
+  1:1 scene are as deep as in the open, a low sun is gold on its own side only, clouds take it, night keeps a floor. Interiors
+  keep their lamps. Clipped hedges (Vienna) are painted by their true size. Pictures `audit/2026-12-22/img/l5-*.jpg`. Checks:
+  tsc, vitest 964, pack, walk clean. Frame time on a real GPU is not measured (D-11).
 - **22 Dec 2026: ChronoGlobe — the rule of three in the chapters of 1789–1815 (board C-10, lane C, Claude).**
   `234f770`, `38e04c2`, `8bd6aa8` (docs `fdbcf57`). 70 new documents, witnesses and responses
   (`data/research/v76/rule_of_three_1812.json`, read by `tools/gen_synchrony_1812.py` beside the epoch's voices): Petersburg's
