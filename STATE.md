@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **23 Dec 2026, night: ChronoGlobe — heads of state by year (board C-15 P0, lane C, Claude).**
+  `e24c5ed`, `7c104a0` (docs `60c64ec`). `data/research/v78/reigns_1789_1815.json`: every head of state holds his realm's title for the days
+  a page gives (ПСЗ т. 16 and 26, Annual Register 1774–1815, Richardson's Messages and Papers, ADB, РБС, Correspondance de Napoléon),
+  as `posts[].from/to` with that title; twelve rulers of 1789–1811 get a card (Catherine II, Paul I, Louis XVI, Frederick William II,
+  George III, Washington, John Adams, Jefferson, Gustav III, Gustav IV Adolf, Selim III, Mustafa IV). `core/shelves.ts` keeps the reign
+  in the inventory (`reignOf`, `rulesOn`); `globe/figures.ts` and `core/sametime.ts` show a head only on the days he ruled: 1789 —
+  Catherine II, Louis XVI, Washington; 1805 — Alexander I, Napoleon, Francis, Jefferson; Napoleon off the stage on Elba. The core's
+  inventory holds documents and roads as rows (−19 KB in all). Test `heads-of-state`. vitest 1047, walk clean (first screen 1495 KB).
 - **22 Dec 2026: ChronoGlobe — army lines long done step back (board A-7, lane A, Claude; code `f87fd048`, docs `602e4a3b`).**
   `globe/ribbons.ts` `ageFade()`: a line is whole to its last day, then about a quarter after a month and a tenth after a year; a terminal
   line's arrowhead and front go after a month. «Березина»: the July advance and the road to Moscow go dim, November's moves read
