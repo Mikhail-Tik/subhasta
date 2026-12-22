@@ -18,6 +18,18 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — every chapter asks its own question, «Ставка главнокомандующего» (board N-2 = C-13, lane N,
+  Claude).** `2e7ede27` (docs `9bd9bf5a`). 19 questions in the 16 chapters of 1789–1815 (Neman, Borodino and Berezina two each):
+  a decision the chapter's scenes record — Ushakov at Corfu, Pratzen, the raft at Tilsit, the ice of the Gulf of Bothnia, Sweden and
+  Bucharest, the retreat from the border, Saltanovka, Neverovsky, Uvarov and Platov's raid, the night after Borodino, Fili, the
+  Tarutino march, the turn at Maloyaroslavets, the parallel pursuit, Smorgon, across the Niemen, Kulm, Paris, Golfe-Juan. The right
+  answer is what was decided; every wrong one shows the real course (`consequenceCaption` = explanation); provenance is the scenes'
+  own records (V or S), nothing new. Source: `data/research/v74/quizzes_1789_1815.json`; `tools/gen_frame_1812.py` writes them into
+  `chapters[].quizzes` (right answer's place a function of the id). `core/pauses.ts`: a chapter's own questions take its last gaps,
+  the last at the chapter's end (new kind `commander`, «Ваше решение»): with the lesson off the film now stops at each chapter's end
+  on its own question instead of a generated one. Tests: `quizzes.test.ts` (new: 1–3 a chapter, one right answer, the real course,
+  each question only after the scenes it rests on), `pauses.test.ts` 6 kinds, `fieldpauses.test.ts` 8 kinds. Checks: tsc, vitest 885,
+  pack, walk clean. Look: `shots/core1812/quiz-borodino-1920-ask.png` in the project folder.
 - **v87 (22 Dec 2026): ChronoGlobe — 1:1 scene «Малоярославец: у Калужской заставы», 12 (24) Oct 1812, dusk (BOARD B-0; Claude,
   thread «Погружение в сцены 1812 года»).** `304ec4a`, docs `794983c`. The town burns; Colonel Kozen's four guns of the guard horse
   artillery stand at the Kaluga gate «до конца сражения» (M.-D. part 3, p. 287); Kutuzov and his staff on the Kaluga road under fire
