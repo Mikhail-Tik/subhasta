@@ -18,6 +18,18 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v111 (22 Dec 2026): ChronoGlobe — the 1812 film filled in at night: eight new scenes, a question, three fixes** (board N-11…N-18,
+  lane N, Claude, thread «Ядро 1812 и параллели»). New scenes, each from a page read on the scan: Dorogobuzh 7 Nov, Lyakhovo and
+  Napoleon in Smolensk 9 Nov, Smoliantsy 14 Nov (Bogdanovich t. 3, pp. 89–96, 200–202; N-12 `e1d2b39a`), Ney leaves Smolensk 17 Nov
+  at 2 a.m. (p. 133; N-13 `1c80983a`), Balashov at Napoleon's in Vilna 1 Jul and the armies joined at Smolensk 3 Aug (t. 1,
+  pp. 141–144, 220–221; N-15 `adc761ac`), the Kremlin blown up at midnight on 11 (23) Oct (Mikhailovsky-Danilevsky 1840, pt 3,
+  pp. 247–252, Bogdanovich's later day named in the record; N-16 `63a586c1`), the fight at Dubrovitsy 25 Sep (N-18 `e530c712`).
+  A commander's question at Lyakhovo (N-17 `63116256`). Fixes (N-14 `8b9ec7dd`, `cef19978`): the turn to the Smolensk road now
+  at Borovsk on 26 Oct; Smorgon's «at first on runners» dropped from scene, quiz and chronicle (no source carried it); the evening
+  Borodino scene has its own name. Pictures (N-11 `60f3c984`): David's 1812 portrait for Napoleon's proclamation (the clock past
+  four and the burnt candles checked on the painting), the Studyonka photograph for the Berezina. Open: Bagration's death at Sima
+  is written but waits for level-6 relief there (`tools/globe_fine.py` needs scipy); Ney's ice crossing has no verified point for
+  Syrokorenye. First screen 1461 KB of 1500; tsc, vitest, pack, measure, walk clean at each merge.
 - **v110 (22 Dec 2026): ChronoGlobe — B-16, the barrier at Maloyaroslavets** (Claude, thread «Погружение в сцены 1812 года»; code
   `91de946c`, docs `458a8778`). In the first frame at the Kaluga gate the barrier pole thrown down across the road was a plain white
   board 6.8 m long and read as a white line, a glitch. It is now fourteen bands of black and white along the same pole, with its forked
