@@ -1,1 +1,1 @@
-{"build":"index-D96bw9NU","commit":"9e6f644268ae"}
+{"build":"index-D96bw9NU","commit":"7c536b7bb70a","dirty":false,"source":{"chrono/src":"7fb28cc297bcb9a1f39e5517d21a1486ba350588","chrono/index.html":"c25a4ea406f5effb9250d34a61a173730c2cc7a5","chrono/vite.config.ts":"88fa40a42014186916d9eba2a0db66ca613f31d7","chrono/tools/pack.mjs":"82cb6ca8a3c247b2cf4336a1e99dd0e9d206be72","chrono/package.json":"08a5a51c87d098a8fecae84a1ec50e1f17a27823","chrono/package-lock.json":"4ac0efe7c34453ec90a3ea491614c48d0cdd967f"}}
