@@ -68,6 +68,7 @@ import { Timeline } from './ui/timeline';
 import './ui/styles/dock.css';
 import './ui/styles/knowledge.css';
 import { fetchRetry } from './core/retry';
+import { drawNow } from './field3d/shared/quality';
 
 declare global { interface Window { __CHRONO_TEX?: string; __CHRONO_AUDIO?: string; __CHRONO_ERA?: string; __chrono?: unknown } }
 
@@ -970,8 +971,14 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   shell.canvas.addEventListener('webglcontextrestored', () => location.reload());
 
   let chapter = -1, last = performance.now(), firstFrame = 0, drawing = false;
+  let drawnAt = 0;
   const tick = (now: number): void => {
     requestAnimationFrame(tick);
+    /* no more than about 60 frames a second, whatever the panel: a 120 or 144 Hz laptop draws every second refresh (twice the
+       frames would only heat the GPU and halve what each frame can spend); 60, 75 and 90 Hz draw every one. The time skipped
+       goes into the next frame's step (`last` is not moved), and every engine borrows this loop: globe, field, town, pilot, scene */
+    if (!drawNow(now, drawnAt)) return;
+    drawnAt = now;
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     // The globe and both ground engines borrow this single animation loop.

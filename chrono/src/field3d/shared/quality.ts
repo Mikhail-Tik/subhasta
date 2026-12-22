@@ -39,6 +39,12 @@ export const DESKTOP_SHARP = { ratio: 1.25, pixels: 3_700_000 };
     they keep is the display's own: the steps are given back and that interval is learned. So a steady 30 Hz panel costs about
     1.6 s of a softer picture once, a 60 Hz panel that draws every second frame comes down until it draws every frame, and after a
     dip the picture climbs back once the frames come on time again. Pure: it is told each interval and answers the scale. */
+/** The shortest gap between two drawn frames: 1000/90 ms, so 60, 75 and 90 Hz panels draw every refresh and a 120 or 144 Hz
+ *  panel every second one (about 60 and 72 frames a second). 2 ms of slack for a refresh that comes a little early. */
+export const FRAME_FLOOR_MS = 1000 / 90;
+/** whether a refresh at `now` (ms) is drawn, the last drawn at `drawnAt` (0: none yet) */
+export const drawNow = (now: number, drawnAt: number): boolean => !drawnAt || now - drawnAt >= FRAME_FLOOR_MS - 2;
+
 export class Pace {
   scale = 1;
   interval = 1000 / 60;

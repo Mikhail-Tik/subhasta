@@ -3,7 +3,7 @@
    it is done. Steady 24, 30, 50 and 60 Hz keep the whole picture; a 60 Hz display that gets every second frame comes down until it
    gets every frame; after a dip the picture comes back; a 120 Hz display is learned. */
 import { describe, expect, it } from 'vitest';
-import { Pace } from '../src/field3d/shared/quality';
+import { Pace, drawNow } from '../src/field3d/shared/quality';
 
 const run = (pace: Pace, hz: number, cost: (t: number) => number, seconds: number, fixed = 0): number[] => {
   const tick = 1000 / hz, scales: number[] = [];
@@ -59,4 +59,23 @@ describe('the pace follows the display, not 60 Hz', () => {
     const s = run(p, 120, () => 14, 10);   // every second refresh at 120 Hz: late there
     expect(s.at(-1)).toBeLessThan(1);
   });
+});
+
+describe('no more than about 60 frames a second, whatever the panel (main.ts draws through drawNow)', () => {
+  const drawn = (hz: number, jitter = 0.4): number => {
+    let at = 0, n = 0;
+    for (let k = 1; k <= hz * 10; k++) {
+      const now = 1000 + k * (1000 / hz) + Math.sin(k * 7.1) * jitter;
+      if (drawNow(now, at)) { at = now; n++; }
+    }
+    return n / 10;
+  };
+  it('draws every refresh at 50, 60, 75 and 90 Hz', () => {
+    for (const hz of [50, 60, 75, 90]) expect(drawn(hz)).toBeGreaterThan(hz - 1);
+  });
+  it('draws every second refresh at 120 and 144 Hz', () => {
+    expect(drawn(120)).toBeCloseTo(60, 0);
+    expect(drawn(144)).toBeCloseTo(72, 0);
+  });
+  it('a refresh that comes a little early is still drawn at 60 Hz', () => expect(drawn(60, 1.5)).toBeGreaterThan(59));
 });
