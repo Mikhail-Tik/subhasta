@@ -534,9 +534,11 @@ export const CLUTTER: Record<Clutter, () => THREE.BufferGeometry> = {
     for (const [x, z, h] of [[-1, -0.5, 2.1], [1, -0.5, 2.1], [-1, 0.5, 2.45], [1, 0.5, 2.45]] as const) k.stick([x, 0, z], [x, h, z], 0.04, 0.035, OAK, 5);
     for (let i = 0; i < 6; i++) k.box(0.4, 0.03, 1.4, i % 2 ? 0xc8b48a : 0x8a3a2a, [-1.0 + i * 0.4, 2.3, -0.1], [-0.26, 0, 0]);
     for (let i = 0; i < 12; i++) k.put(new THREE.ConeGeometry(0.1, 0.16, 3).rotateX(Math.PI), i % 2 ? 0xc8b48a : 0x8a3a2a, [-1.1 + i * 0.2, 2.06, -0.82]);
-    for (const [x, c] of [[-0.6, 0xb0402a], [0, 0xc9a23a], [0.6, 0x6a7a3a]] as const) {
+    /* B-25: what lies in the baskets reads as goods of any age in these lands — red apples, onions, cabbages — not as tomatoes and
+       lemons */
+    for (const [x, c, r] of [[-0.6, 0x8e2a1e, 0.065], [0, 0xa8803e, 0.06], [0.6, 0x9aae72, 0.085]] as const) {
       k.cyl(0.2, 0.24, 0.16, 0x9a7a4a, [x, 1.02, -0.1], undefined, 10);
-      for (let j = 0; j < 4; j++) k.put(new THREE.IcosahedronGeometry(0.07, 1), c, [x + (j % 2 ? 0.07 : -0.07), 1.14, -0.1 + (j < 2 ? 0.06 : -0.06)]);
+      for (let j = 0; j < 4; j++) k.put(new THREE.IcosahedronGeometry(r, 1).scale(1, r === 0.06 ? 0.85 : 1, 1), c, [x + (j % 2 ? 0.07 : -0.07), 1.12 + r, -0.1 + (j < 2 ? 0.06 : -0.06)]);
     }
     return k.done();
   },
