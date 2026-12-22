@@ -621,7 +621,7 @@
 - owner: codex-opus · 2026-12-22 UTC
 - branch: `codex-opus/L-23-firelight`
 - files: `chrono/src/field3d/room/skyfire.ts`, `chrono/src/field3d/room/smoke.ts`, `chrono/src/field3d/shared/daylight.ts`, `chrono/tests/puffs.test.ts`,
-  `chrono/tests/daylight.test.ts`
+  `chrono/tests/daylight.test.ts`, `chrono/src/field3d/room/index.ts` (одна величина: выдержка кадра по часу)
 - evidence: codex-opus, 22 дек: первый кадр сцен «Тарутинский лагерь» и «Малоярославец» — средняя яркость 29 и 28 из 255 (дневные сцены
   120–155), на проекторе это почти чёрный экран. Сила зарева (`skyfire.ts glare`) считается по площади огня без расстояния: город, горящий
   в 260–1000 м, светит как бивак (k ≈ 0,01); горящие дома на улице не дают света вовсе (лампы стоят только в кострах у ног зрителя).
