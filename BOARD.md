@@ -232,7 +232,7 @@
 - accept: набережная по берегу `Ground.river` (`field3d/river.ts`, L-18) с меткой достоверности и источником; вызовов отрисовки не прибавилось.
 
 ### B-12 P1 «Петровский дворец» по акварели Мартенса (7 октября 1812)
-- status: claimed
+- status: done · `9cf22241`, `1ffc331e` (сборка `3d99ed0a`); STATE v101; снимок — `shots/immersion/petrovsky-palace-martens-1920.png`
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
 - branch: `claude/B-12-petrovsky-palace`
 - files: `chrono/src/data/eras/timemachine/petrovsky-1812.ts`, `data/research/petrovsky-1812/research.md`

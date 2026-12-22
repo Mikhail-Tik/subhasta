@@ -18,6 +18,15 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v101 (22 Dec 2026): ChronoGlobe — B-12, the Petrovsky palace after Martens's watercolour** (Claude, thread «Погружение в
+  сцены 1812 года»; code `9cf22241`, `1ffc331e`, docs `3d99ed0a`). The watercolour of Christian von Martens, 7 October 1812
+  (HStA Stuttgart J 56 Bü 5, CC BY 3.0), seen in Europeana's 400 px thumbnail (the full image's host is closed to our network): its
+  inscription «Petrowskoi Palast bei Moskau in welchem Napoleon während des Brandes wohnte», «1812», «7 Octbr» read on the sheet (V).
+  `petrovsky-1812.ts`: the palace's outline follows it — the long body with a white cornice, a drum with ten windows and a broad green
+  dome with a lantern and spire over the middle, two square towers with drums and small green domes at its sides, round end towers
+  with corbels and twelve merlons instead of cones, two storeys of windows in white surrounds and three tall entrance arches on the
+  front, two gate pillars before it (measures, windows and colours of the walls ours). Reconstructed lines and the gap rewritten.
+  Checks: tsc, vitest 1068, pack, walk clean on the branch. Shot: `shots/immersion/petrovsky-palace-martens-1920.png`.
 - **v100 (22 Dec 2026): ChronoGlobe — B-9, «Фили» checked on the page** (Claude, thread «Погружение в сцены 1812 года»; code
   `a57f5480`, docs `a29dd11d`). Two printed sources read on archive.org page images and added to the scene's library (V):
   Михайловский-Данилевский, «Описание Отечественной войны 1812 года», ч. 2 (1840), pp. 285—290 (the summons «часу в пятом», the
