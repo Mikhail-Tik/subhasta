@@ -15,6 +15,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import type { RoomScene } from '../../types/sandbox';
 import { act, look, readState, writeState, glow, type SandboxState } from '../../core/sandbox';
 import { declination } from '../../core/sun';
+import { openAir } from '../shared/daylight';
 import { FrameGate, softwareRenderer } from '../shared/frameGate';
 import { preference, remember, Resolution, tiers, type Quality } from '../shared/quality';
 import { buildFabric } from './fabric';
@@ -112,6 +113,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   const sky = buildSky();
   scene.add(sky.mesh);
   const hemi = new THREE.HemisphereLight(0xdde5ec, winter ? 0xb9c2c8 : 0x4a4136, 0.5);
+  const floorLight = hemi.groundColor.clone();
   const sun = new THREE.DirectionalLight(0xfff1dc, 2);
   sun.castShadow = true;
   sun.shadow.camera.left = sun.shadow.camera.bottom = -40;
@@ -292,27 +294,17 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     const l = lightOf(altitude);
     scene.background = l.sky;
     const inside = spaceOf(state.space).kind === 'interior';
-    /* the sky of the hour: a deeper blue overhead, the haze at the horizon, warm at dusk */
-    const day = THREE.MathUtils.smoothstep(altitude, -6, 14);
-    /* the twilight: from sunset until the sun is 12° below the horizon the sky keeps a deep blue, the horizon a paler one */
-    const twilight = altitude < 0.5 ? THREE.MathUtils.smoothstep(altitude, -13, -1.5) : 0;
-    const top = new THREE.Color(0x0b1018).lerp(new THREE.Color(0x1a2a46), twilight).lerp(new THREE.Color(winter ? 0x6f8aa6 : 0x4f7fb8), day);
-    /* the golden hour: a low sun turns warm and so does the haze it lights, its shadows long (outdoors) */
-    const golden = altitude > -1 ? 1 - THREE.MathUtils.smoothstep(altitude, 3, 24) : 0;
-    const horizon = l.sky.clone().lerp(new THREE.Color(0x4a5672), 0.8 * twilight).lerp(new THREE.Color(0xd9dfe2), 0.35 * day).lerp(new THREE.Color(0xe9b98a), inside ? 0 : 0.32 * golden * day);
-    sun.color.set(0xfff1dc).lerp(new THREE.Color(0xffad62), 0.75 * golden);
-    sky.set(top, horizon, winter ? new THREE.Color(0xc9d0d6).multiplyScalar(0.3 + 0.7 * day) : new THREE.Color(0x5c5348).multiplyScalar(0.3 + 0.7 * day), dir);
+    /* the open air: one table of light with the fields (shared/daylight.ts) — the sun, the sky, the haze and the depth of a shadow */
+    const day = THREE.MathUtils.smoothstep(altitude, -6, 14), air = openAir(dir, winter), top = air.top, horizon = air.horizon;
+    sky.set(top, horizon, air.ground, dir, air.anti);
     fabric.setView(top, horizon, inside);
     outdoors?.light({ top, horizon, sun: dir, sunK: altitude > -1 ? l.sun / 2.2 : 0, day });
-    fog.color.copy(horizon);
+    fog.color.copy(air.fog);
     /* the haze of distance: the far side of a wide river or the hills beyond it fade into the horizon's colour */
     fog.near = inside ? 60 : Math.max(40 * airScale, 40 + 0.1 * extent); fog.far = inside ? 600 : Math.max((300 + 300 * l.window) * airScale, 2.6 * extent);
     /* outdoors in a large scene the eye never comes nearer than a pace: a deeper near plane keeps the far garden's layers apart */
     groundNear = inside || !shade ? 0.05 : 0.25;
     skyline?.light(l.window);
-    /* outdoors after sunset the sky's reflected light fades with the day: the night is dark, a blue dusk before it */
-    scene.environmentIntensity = inside ? 0.28 : 0.45 * (0.16 + 0.84 * day);
-    hemi.color.set(0xdde5ec).lerp(new THREE.Color(0x52638a), inside ? 0 : 1 - day);
     /* the shafts of sun through the panes, only seen from inside */
     const beams = shafts.set(panes, dir, inside && altitude > 1 ? 0.055 * THREE.MathUtils.smoothstep(altitude, 1, 10) : 0);
     host.dataset.shafts = String(beams);
@@ -324,9 +316,18 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
       sun.shadow.camera.right = sun.shadow.camera.top = reach;
       sun.shadow.camera.far = reach * 6;
     }
-    sun.intensity = altitude > -1 ? l.sun : 0;
+    if (inside) {
+      /* a room: the sky's light comes in soft from every pane, the sun falls through them; golden when it is low */
+      sun.color.set(0xfff1dc).lerp(new THREE.Color(0xffad62), 0.75 * (1 - THREE.MathUtils.smoothstep(altitude, 3, 24)));
+      sun.intensity = altitude > -1 ? l.sun : 0;
+      hemi.color.set(0xdde5ec); hemi.groundColor.copy(floorLight); hemi.intensity = l.ambient;
+      scene.environmentIntensity = 0.28;
+    } else {
+      sun.color.copy(air.sun); hemi.color.copy(air.sky); hemi.groundColor.copy(air.ground);
+      sun.intensity = hemi.intensity = 1;
+      scene.environmentIntensity = air.shine;
+    }
     sun.shadow.camera.updateProjectionMatrix();
-    hemi.intensity = l.ambient;
     fabric.setLight(l.window, 0);
     renderer.shadowMap.needsUpdate = true;
     dirty = true;

@@ -39,7 +39,7 @@ export function buildSmoke(mouths: [number, number, number][], wind: [number, nu
     uniforms, transparent: true, depthWrite: false, fog: true, side: THREE.DoubleSide,
     vertexShader: /* glsl */ `
       uniform float uT; uniform vec2 uWind; uniform vec3 uSun; attribute vec3 aMouth; attribute vec2 aOwn;
-      varying vec2 vQ; varying float vA, vK, vSeed; varying vec3 vSunV;
+      varying vec2 vQ; varying float vA, vK, vSeed, vWarm; varying vec3 vSunV;
       #include <fog_pars_vertex>
       ${GUST_GLSL}
       void main(){
@@ -56,12 +56,15 @@ export function buildSmoke(mouths: [number, number, number][], wind: [number, nu
         vA = smoothstep(0., .015, k) * (1. + .7 * exp(-k * 14.)) * (1. - smoothstep(.35, 1., k)) * smoothstep(1., 4., -mvPosition.z);
         mvPosition.xy += position.xy * size;
         gl_Position = projectionMatrix * mvPosition;
-        vQ = position.xy; vK = k; vSeed = seed; vSunV = normalize((viewMatrix * vec4(uSun, 0.)).xyz);
+        vQ = position.xy; vK = k; vSeed = seed;
+        /* a fire on the ground lights its own smoke; a chimney's comes out of the dark with a breath of it */
+        vWarm = aMouth.y < 2.5 ? .26 : .05;
+        vSunV = normalize((viewMatrix * vec4(uSun, 0.)).xyz);
         #include <fog_vertex>
       }`,
     fragmentShader: /* glsl */ `
       ${PUFF_GLSL}
-      uniform float uT, uDay, uSunK; uniform vec3 uTop, uHorizon, uSun; varying vec2 vQ; varying float vA, vK, vSeed; varying vec3 vSunV;
+      uniform float uT, uDay, uSunK; uniform vec3 uTop, uHorizon, uSun; varying vec2 vQ; varying float vA, vK, vSeed, vWarm; varying vec3 vSunV;
       #include <fog_pars_fragment>
       void main(){
         vec4 b = puffBody(vQ, vSeed, vK * .8, uT * .12 * (vSeed - .5), uT * .5);
@@ -70,7 +73,7 @@ export function buildSmoke(mouths: [number, number, number][], wind: [number, nu
         /* wood smoke: bluish against the dark, whiter where the sun is in it; at night dark, warm near the fire it rises from */
         vec3 sky = mix(uHorizon, uTop, .35), sun = mix(vec3(1., .62, .34), vec3(1., .95, .87), smoothstep(0., .35, uSun.y)) * uSunK * smoothstep(-.03, .06, uSun.y);
         vec3 col = puffLight(mix(vec3(.6, .64, .71), vec3(.74, .76, .79), vK), b, vSunV, sun * .85, sky * .8, sky * .42);
-        col += vec3(1., .42, .13) * (1. - uDay) * exp(-vK * 9.) * .4;
+        col += vec3(1., .42, .13) * (1. - uDay) * exp(-vK * 9.) * vWarm;
         gl_FragColor = vec4(col, a);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>

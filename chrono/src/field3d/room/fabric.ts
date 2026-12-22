@@ -387,6 +387,19 @@ ${GROUND_NOISE}`);
         if (name === 'grass' || name === 'earth') shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
 { vec2 q = vGroundP.xz * .06; float e = .35, h0 = gNoise(q);
   normal = normalize(normal - ${name === 'grass' ? '.34' : '.2'} * (viewMatrix * vec4(gNoise(q + vec2(e, 0.)) - h0, 0., gNoise(q + vec2(0., e)) - h0, 0.)).xyz); }`);
+      } else if (name === 'foliage') {
+        /* clipped box and yew: a repeated piece is stretched to its length, so its leaves are laid on by its true size, each piece from
+           another corner of the surface; light comes through the leaves, and the depth between them is green, not black */
+        shader.vertexShader = shader.vertexShader.replace('#include <uv_vertex>', `#include <uv_vertex>
+#if defined( USE_MAP ) && defined( USE_INSTANCING )
+{ vec3 lp = position * vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz)), ln = abs(normal);
+  vMapUv = (ln.y >= ln.x && ln.y >= ln.z ? lp.xz : ln.x >= ln.z ? lp.zy : lp.xy) / ${(TILE.foliage ?? 1).toFixed(2)} + fract(instanceMatrix[3].xz * .37);
+  #ifdef USE_NORMALMAP
+    vNormalMapUv = vMapUv;
+  #endif
+}
+#endif`);
+        shader.fragmentShader = shader.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = diffuseColor.rgb * 1.12 + vec3(.021, .036, .011);');
       } else if (glows) {
         shader.vertexShader = shader.vertexShader
           .replace('#include <common>', '#include <common>\nattribute float glow;\nvarying float vGlow;\nvarying vec3 vWorldDir;')
@@ -511,7 +524,8 @@ ${GROUND_NOISE}`);
           material.map?.dispose(); material.normalMap?.dispose();
           material.map = t.map;
           material.normalMap = t.normalMap;
-          const r = RELIEF[kind] ?? 0.6;
+          /* a true sun rakes the ground: its grain is drawn a little shallower than a wall's */
+          const r = (RELIEF[kind] ?? 0.6) * (GROUND.has(kind) ? 0.65 : 1);
           material.normalScale.set(r, r);
           material.color.set(0xffffff);
           material.roughness = 1;

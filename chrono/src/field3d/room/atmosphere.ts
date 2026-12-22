@@ -21,22 +21,24 @@ export const burn = { value: new THREE.Vector4(0, -1, 1, 0) };
 
 export function buildSky() {
   const uniforms = {
-    uTop: { value: new THREE.Color(0x5d7fa6) }, uHorizon: { value: new THREE.Color(0xc9d2d8) }, uGround: { value: new THREE.Color(0x6a655e) },
+    uTop: { value: new THREE.Color(0x5d7fa6) }, uHorizon: { value: new THREE.Color(0xc9d2d8) }, uAnti: { value: new THREE.Color(0xc9d2d8) }, uGround: { value: new THREE.Color(0x6a655e) },
     uSun: { value: new THREE.Vector3(0, 1, 0) }, uSunColor: { value: new THREE.Color(0xfff1dc) }, uTime: clock, uCover: { value: FAIR }, uBurn: burn,
   };
   const material = new THREE.ShaderMaterial({
     uniforms, side: THREE.BackSide, depthWrite: false, fog: false,
     vertexShader: 'varying vec3 vDir; void main(){ vDir = normalize(position); vec4 p = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * p; gl_Position.z = gl_Position.w; }',
-    fragmentShader: `uniform vec3 uTop, uHorizon, uGround, uSun, uSunColor; uniform float uTime, uCover; uniform vec4 uBurn; varying vec3 vDir;
+    fragmentShader: `uniform vec3 uTop, uHorizon, uAnti, uGround, uSun, uSunColor; uniform float uTime, uCover; uniform vec4 uBurn; varying vec3 vDir;
       ${CLOUDS_GLSL}
       void main(){
         vec3 d = normalize(vDir); float h = d.y;
-        vec3 c = h > 0. ? mix(uHorizon, uTop, pow(smoothstep(0., .7, h), .6)) : mix(uHorizon, uGround, smoothstep(0., .08, -h));
+        /* the horizon: gold or haze on the sun's side, the earth's cool shadow on the other */
+        vec3 hor = mix(uAnti, uHorizon, smoothstep(-.6, .9, dot(normalize(d.xz + 1e-5), normalize(uSun.xz + 1e-5))));
+        vec3 c = h > 0. ? mix(hor, uTop, pow(smoothstep(0., .7, h), .6)) : mix(hor, uGround, smoothstep(0., .08, -h));
         float s = max(0., dot(d, normalize(uSun)));
         float up = smoothstep(-.05, .05, uSun.y + .02), low = 1. - smoothstep(.04, .38, uSun.y);
-        /* the clouds: their crowns take the sun, golden when it is low, their bases the colour of the air under them */
+        /* the clouds: their crowns take the sun, golden when it is low, on whichever side of the sky they stand, their bases the colour of the air under them */
         vec3 cl = clouds(d, normalize(uSun), uTime, uCover), warm = mix(uSunColor, vec3(1., .58, .32), low * .8);
-        vec3 base = mix(uHorizon, uTop, .34) * .66, crown = uHorizon * .98 + warm * up * mix(.27, .2, low);
+        vec3 base = mix(hor, uTop, .34) * .66, crown = mix(hor, uHorizon, .6 * up) * .98 + warm * up * mix(.27, .2, low);
         c = mix(c, mix(base, crown, cl.y), cl.x);
         c += uSunColor * (pow(s, 900.) * 6. * (1. - .97 * cl.x) + (pow(s, 24.) * .35 + pow(s, 4.) * .08) * (1. - .6 * cl.x) + pow(s, 14.) * .5 * cl.z) * up;
         if (uBurn.w > 0.) {
@@ -56,7 +58,8 @@ export function buildSky() {
   mesh.renderOrder = 100;
   return {
     mesh,
-    set(top: THREE.Color, horizon: THREE.Color, ground: THREE.Color, sun: THREE.Vector3) {
+    set(top: THREE.Color, horizon: THREE.Color, ground: THREE.Color, sun: THREE.Vector3, anti: THREE.Color = horizon) {
+      uniforms.uAnti.value.copy(anti);
       uniforms.uTop.value.copy(top); uniforms.uHorizon.value.copy(horizon); uniforms.uGround.value.copy(ground); uniforms.uSun.value.copy(sun);
     },
     follow(camera: THREE.Camera) { mesh.position.copy(camera.position); },
