@@ -82,16 +82,30 @@ export const CONTROLS: readonly Control[] = [
   { id: 'projector', what: 'Проектор', fine: 'H — крупно, для класса', coarse: 'кнопка «Проектор» — крупно, для класса', codes: ['KeyH'], where: ['globe', 'field'] },
 ];
 
+/** How a row is done in a place: with a mouse and keys, or with a finger; '' when the place or the hand has nothing for it. */
+function howOf(c: Control, place: Place, coarse: boolean): string {
+  if (!c.where.includes(place)) return '';
+  const words = coarse ? c.coarse : c.fine;
+  return typeof words === 'string' ? words : words[place] ?? '';
+}
+
 /** The rows of «Управление» for a place, in the table's order: what the hand does and how — with a mouse and keys, or with a
  *  finger (a row a finger has nothing for is left out). */
 export function controlsOf(place: Place, coarse: boolean): [what: string, how: string][] {
   const out: [string, string][] = [];
-  for (const c of CONTROLS) {
-    if (!c.where.includes(place)) continue;
-    const words = coarse ? c.coarse : c.fine, how = typeof words === 'string' ? words : words[place] ?? '';
-    if (how) out.push([c.what, how]);
-  }
+  for (const c of CONTROLS) { const how = howOf(c, place, coarse); if (how) out.push([c.what, how]); }
   return out;
+}
+
+/** A hint in one line for a button's title: the named rows of a place as «What: how.», in the order asked for (a row the place
+ *  or the hand has nothing for is left out). */
+export function say(place: Place, coarse: boolean, ...ids: string[]): string {
+  const out: string[] = [];
+  for (const id of ids) {
+    const c = CONTROLS.find((x) => x.id === id), how = c ? howOf(c, place, coarse) : '';
+    if (c && how) out.push(`${c.what}: ${how}.`);
+  }
+  return out.join(' ');
 }
 
 /** What a key does in a place for someone standing so: the ids of the rows it stands on (one at most, by the table's test). */

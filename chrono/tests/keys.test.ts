@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { EYE_CODES } from '../src/field3d/shared/eye';
-import { CONTROLS, controlsOf, meaning, stancesOf, type Place, type Stance } from '../src/field3d/shared/keys';
+import { CONTROLS, controlsOf, meaning, say, stancesOf, type Place, type Stance } from '../src/field3d/shared/keys';
 
 const PLACES: Place[] = ['globe', 'field', 'pilot', 'scene'], AT_1TO1: Place[] = ['field', 'pilot', 'scene'];
 const CODES = [...new Set(CONTROLS.flatMap((c) => c.codes))];
@@ -104,6 +104,20 @@ describe('the hints built from the table', () => {
     expect(src('field3d/room/ui.ts')).toContain("controlsOf('scene', coarse)");
     expect(src('field3d/pilot/guide.ts')).toContain("controlsOf('pilot'");
     expect(src('field3d/pilot/guide.ts')).not.toContain('Стрелки и WASD');
+  });
+
+  it('a field\'s buttons speak the table\'s words too (F-17)', () => {
+    const view = src('field3d/view.ts');
+    expect(view).toContain("say('field', coarse, 'walk', 'run', 'fly')");
+    expect(view).toContain("say('field', coarse, 'stand')");
+    expect(view).not.toMatch(/шаг — WASD/);
+    /* and the field hands the eye exactly the eye's own keys */
+    expect(view).toContain('EYE_CODES.includes(e.code)');
+    /* a title is the rows asked for, in that order; with a finger no key is named and a row with nothing for a finger is left out */
+    expect(say('field', false, 'stand')).toMatch(/^Встать на землю: F или кнопка «Встать на землю»;.*\.$/);
+    expect(say('field', false, 'walk', 'run', 'fly')).toMatch(/^Идти: .*\. Бегом: Shift — .*\. Лететь: F — .*\.$/);
+    expect(say('field', true, 'walk', 'run', 'fly')).toBe('Идти: коснитесь земли — пойдёте туда шагом.');
+    expect(say('scene', false, 'phase', 'nothing')).toBe('');
   });
 
   it('the ids are one each and every row is for some place', () => {

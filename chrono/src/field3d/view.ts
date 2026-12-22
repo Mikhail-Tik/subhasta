@@ -48,7 +48,8 @@ import { City, type CityCard, FRINGE } from './city';
 import { Life, type LifeCard, type LifeFile } from './life';
 import { buildLandmarks, landmarkNote } from './landmarks';
 import { CASTS, contactTexture, SunShadow } from './sunshadow';
-import { bezier, createEye, easeFlight, hopOver, spring, type EyeHost, type Terrain } from './shared/eye';
+import { EYE_CODES, bezier, createEye, easeFlight, hopOver, spring, type EyeHost, type Terrain } from './shared/eye';
+import { say } from './shared/keys';
 import { Horizon, readFar } from './horizon';
 import { readPlan, type CityView, type PlanLayer } from './plan1812';
 import { evidenceRu, Persons } from './persons';
@@ -2005,7 +2006,9 @@ export class FieldView {
     long.textContent = walk ? 'Подняться' : 'Встать на землю';
     short.textContent = walk ? 'Вверх' : 'Встать';
     b.append(long, short);
-    b.title = walk ? 'Подняться над полем. На земле: шаг — WASD или стрелки, касание земли — идти туда, F — полёт' : 'Встать на землю на высоте глаз там, куда смотрит камера (клавиша F или двойное касание по земле)';
+    /* what the hand does here, in the words of the page's one table of keys (field3d/shared/keys.ts) */
+    const coarse = matchMedia('(pointer: coarse)').matches;
+    b.title = walk ? `Подняться над полем. ${say('field', coarse, 'walk', 'run', 'fly')}` : say('field', coarse, 'stand');
     b.classList.toggle('cg-ts-stand-up', walk);
   }
   /** Down to a man's height where the camera looks, keeping the direction of the look; or up over the same spot. */
@@ -2047,7 +2050,7 @@ export class FieldView {
       if (this.rig.mode === 'orbit' && !this.tactics && !this.shotPose && !this.film?.directing) { this.stand(); e.stopPropagation(); e.preventDefault(); return; }
     }
     /* the walker's keys (field3d/shared/eye.ts): steps, turns, Shift to run; in a flight Space and C for height */
-    if (!typing && this.walkerOn && (/^(Key[WASDC]|Arrow(Left|Right|Up|Down)|ShiftLeft|ShiftRight)$/.test(e.code) || (e.code === 'Space' && this.walker!.flying))) {
+    if (!typing && this.walkerOn && EYE_CODES.includes(e.code) && (e.code !== 'Space' || this.walker!.flying)) {
       e.stopPropagation(); this.tell('key:keydown', e); return;
     }
     /* the film's own keys (space, Home, End: play and jump the film) wait while the ground is open; a focused control keeps
