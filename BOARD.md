@@ -508,11 +508,12 @@
 - note: в главах полосы ядра (`chapters/03-borodino.json`, `data/research/v74/quizzes_1789_1815.json`) ещё четыре ссылки вида «участок текста … знаков PDF» — их файлы не полосы C; две записи сайта Фонда Наполеона на один адрес остаются, на обе ссылаются главы и эпоха. Вид источника для веб-статей (сейчас `academic_monograph`) — вопрос схемы, к автору.
 
 ### C-9 P1 Реестр прав и `LICENSES.md` (находки codex-fable F-15)
-- status: claimed
+- status: done · 38e17cb (docs 7c6080c)
 - owner: claude (поток «Тексты, источники и права») · 2026-12-22 UTC
 - branch: `chrono/texts-sources`
 - files: `tools/rights_registry.py`, `data/research/rights/**`, `chrono/LICENSES.md`, новый тест `chrono/tests/rights-registry.test.ts`
 - accept: реестр покрывает все изображения сборки (сейчас не хватает восьми); `LICENSES.md` называет картины.
+- note: проверка — тест `chrono/tests/rights-registry.test.ts` (vitest), а не `npm run pack`: сборка принадлежит полосе скорости. NGA для портрета Наполеона — по `published_images.csv` галереи (openaccess = 1), страница nga.gov отсюда закрыта.
 
 ### C-10 P1 Правило трёх в главах 1812 года (находки codex-fable F-13)
 - status: open

@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — the rights register covers every picture of the build (board C-9, lane C, Claude).**
+  `38e17cb` (docs `7c6080c`). `tools/rights_registry.py` now reads the two Prokudin-Gorsky views of Borodino
+  (`data/research/v51/archive_loc.json`) and the six portraits of the reading shelf (`data/research/rights/reading_portraits.json`:
+  four plates of Voronovsky's 1912 Smolensk volume on Internet Archive — the item has no rights line, public domain by age; David's
+  Napoleon, NGA Open Access per the gallery's published_images.csv; Alexander I from WDL 17158, LoC's own «unaware of any copyright»
+  line). 222 rows, all open. `chrono/LICENSES.md` names the museum pictures (161 files), the 18 archive sheets and the six portraits
+  with institutions and rights lines, the C-11 decision to keep the «No Copyright – United States» sheets, and points to REGISTRY.md.
+  Test `rights-registry`: every image under chrono/src, docs/img/relief/archive and docs/img/v35 has a row. vitest 898, walk clean.
 - **22 Dec 2026: ChronoGlobe — every chapter of 1812 has five film scenes and more (board N-4, second part of C-16, lane N, Claude).**
   `70776423` + fix `dd0b0c7f` (docs `05877349`). 15 new scenes from records the cartridge held (V or S): Neman 4 → 6 (Vilkomir, Mir);
   Fili-Moscow 2 → 8 (the Grande Armée enters, Napoleon in the Kremlin, leaves the burning Kremlin for the Petrovsky palace, returns —
