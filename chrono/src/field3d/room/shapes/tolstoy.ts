@@ -18,7 +18,7 @@ const WALNUT = 0x5a3a22, WALNUT_DARK = 0x3a2518, PINE = 0xa88458, GILT = 0xc9a24
 const LEATHER = 0x2f1f17, LEATHER_HI = 0x46301f, LEATHER_SEAM = 0x1d130e, IRON = 0x2d2c2a, IRON_RUST = 0x4a3b30;
 const CANVAS_BACK = 0xcdbf9c, UMBER = 0x332a20, UMBER_LIGHT = 0x5b4a36, BLOUSE = 0x2f3640, BLOUSE_FOLD = 0x232930;
 const SKIN = 0xc49a7c, SKIN_SHADE = 0x9a7258, HAIR = 0x3a2a20, BEARD = 0x4a3526, MARBLE_A = 0x6b5948, MARBLE_B = 0x8c7358, MARBLE_C = 0x3f3329;
-const RIBBON = 0x8c2a22, LABEL = 0x5c1f1a, WAX = 0x9a2a1e, GREY_HATCH = 0x5e5a54, WHITE_HAIR = 0xe9e5dc, COAT = 0x25221f;
+const RIBBON = 0x8c2a22, LABEL = 0x5c1f1a, WAX = 0x9a2a1e, COAT = 0x25221f;
 
 /** a fixed scatter in [0, 1): the same numbers on every build */
 function rnd(n: number): number {
@@ -309,18 +309,26 @@ export const SHAPES_TOLSTOY: Record<string, Shape> = {
     k.box(W - 0.05, H - 0.05, 0.004, GILT, [0, H / 2, F - 0.004]);
     k.box(W - 0.07, H - 0.07, 0.004, PAPER_OLD, [0, H / 2, F - 0.006]);
     const z = F - 0.0085, cy = H / 2 + 0.03;
-    k.put(new THREE.CircleGeometry(0.11, 32).scale(1, 1.3, 1).rotateY(Math.PI), 0xd8d0bd, [0, cy, z]);
-    /* the hatching of the ground inside the oval */
-    for (let i = 0; i < 26; i++) {
-      const y = -0.135 + i * 0.0105, half = 0.11 * Math.sqrt(Math.max(0, 1 - (y / 0.143) ** 2));
-      if (half > 0.01) k.box(half * 2, 0.0016, 0.0005, GREY_HATCH, [0, cy + y, z - 0.0005]);
+    /* B-20: an engraved bust in an oval — the ground hatched to a middle grey, the shoulders in a dark coat cut by the oval, the neck,
+       the neckcloth and the head in half-tone with its shade, grey locks at the temples. No face is drawn (a named person); the head
+       is lighter than the ground and the locks keep to its sides, so nothing reads as eyes or a mouth */
+    const OVAL = 0.11, TALL = 1.3, ovalHalf = (y: number) => OVAL * Math.sqrt(Math.max(0, 1 - (y / (OVAL * TALL)) ** 2));
+    k.put(new THREE.CircleGeometry(OVAL, 32).scale(1, TALL, 1).rotateY(Math.PI), 0xcdc4b0, [0, cy, z]);
+    k.put(new THREE.RingGeometry(OVAL, OVAL + 0.004, 40).scale(1, TALL, 1).rotateY(Math.PI), RULE, [0, cy, z - 0.0004]);
+    for (let i = 0; i < 44; i++) {
+      const y = -0.138 + i * 0.0064, half = ovalHalf(y);
+      if (half > 0.008) k.box(half * 2 - 0.004, 0.0024, 0.0005, 0x8a857b, [0, cy + y, z - 0.0005]);
     }
-    /* the bust: coat, neckcloth, the head's oval and its shade, the white hair at the sides */
-    k.put(new THREE.CircleGeometry(0.1, 24, Math.PI, Math.PI).scale(1, 0.7, 1).rotateY(Math.PI), COAT, [0, cy - 0.085, z - 0.001]);
-    k.box(0.04, 0.04, 0.0005, 0xf1ede3, [0, cy - 0.075, z - 0.0016]);
-    k.put(new THREE.CircleGeometry(0.042, 20).scale(1, 1.25, 1).rotateY(Math.PI), 0xcfc3ad, [0, cy - 0.005, z - 0.0016]);
-    k.put(new THREE.CircleGeometry(0.03, 14).scale(0.6, 1.4, 1).rotateY(Math.PI), 0xa69a86, [0.022, cy - 0.01, z - 0.0018]);
-    for (const m of [-1, 1]) k.put(new THREE.CircleGeometry(0.022, 14).scale(1.2, 0.9, 1).rotateY(Math.PI), WHITE_HAIR, [m * 0.045, cy + 0.012, z - 0.0018]);
+    /* the coat: strips clipped by the oval, rounded at the shoulders */
+    for (let y = -0.141; y < -0.072; y += 0.002) {
+      const half = Math.min(ovalHalf(y) - 0.002, 0.1 * Math.sqrt(Math.max(0, 1 - ((y + 0.141) / 0.07) ** 2)));
+      if (half > 0.004) k.box(half * 2, 0.0024, 0.0005, COAT, [0, cy + y, z - 0.0011]);
+    }
+    k.box(0.03, 0.026, 0.0005, 0xa89b84, [0, cy - 0.066, z - 0.0012]);
+    k.box(0.036, 0.014, 0.0005, 0xe6e0d3, [0, cy - 0.08, z - 0.0016]);
+    k.put(new THREE.CircleGeometry(0.04, 24).scale(1, 1.22, 1).rotateY(Math.PI), 0xd8cdb6, [0, cy - 0.016, z - 0.0016]);
+    k.put(new THREE.CircleGeometry(0.03, 18).scale(0.38, 1.3, 1).rotateY(Math.PI), 0xc4b8a0, [0.024, cy - 0.022, z - 0.0018]);
+    for (const m of [-1, 1]) k.put(new THREE.CircleGeometry(0.014, 12).scale(0.85, 1.7, 1).rotateY(Math.PI), 0xcfc9bc, [m * 0.036, cy - 0.004, z - 0.0013]);
     /* the lettering beneath the oval */
     k.box(0.12, 0.006, 0.0005, INK, [0, H / 2 - 0.165, F - 0.0085]).box(0.07, 0.004, 0.0005, RULE, [0, H / 2 - 0.178, F - 0.0085]);
     /* the cord and the nail */
