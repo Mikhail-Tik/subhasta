@@ -901,7 +901,7 @@
 ---
 
 ### D-19 P1 Запас первого экрана: после D-18 он ≈ 1 КБ
-- status: done · ``
+- status: done · `e9cec96`
 - owner: Claude · поток «Скорость и код» · 2026-12-22 UTC
 - branch: `claude/D-19-headroom`
 - files: `chrono/vite.config.ts`
