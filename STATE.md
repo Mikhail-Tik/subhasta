@@ -18,6 +18,17 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — the field's flights on a curve, its lens on a spring, held keys over the field (board task F-8,
+  P1, codex-fable).** `field3d/view.ts`: a view chosen by a command (a preset, «Подняться», the view from above, an orbit by a
+  painting, a raised look-out) and more than a hundred metres away is flown to on a curve whose middle is raised (`hopOver` in
+  `field3d/shared/eye.ts`: 0.9 s for a hundred metres, about 3.5 s for six kilometres); what the hand does (a drag, the wheel, a
+  key) is followed as before and ends a hop under way; a steer of ten seconds in one call still sets the picture at once.
+  `lens(fov)` now says the lens wanted and the camera comes to it on a spring; a painting's shot still sets its own lens exactly.
+  Over the field WASD and the arrows move the target for as long as they are held (half the distance to the target a second, one
+  and a half with Shift), Q and E turn — before, each press was a step of 6 % of the distance.
+  Measured in a browser at 1920 on Borodino, before → after: a 3.9 km hop — the longest step of a frame 1002 m → 300 m, the
+  path's top 0 → 270 m over its end; the lens 57° → 24° — 2 values → 13. No screen recording: this environment draws in software
+  at about 7 frames a second. Checks: `tsc`, `vitest` (818 passed), `npm run pack`, `npm run walk` clean.
 - **22 Dec 2026: ChronoGlobe — the Russian armies' golden lines rest on pages, no U left (board task C-4, P0, Claude, lane «Тексты,
   источники и права»).** `22dc8a9`. All eight lines of `vectors.json` cite M. I. Bogdanovich, *История Отечественной войны 1812 года*
   (vols 1–2, 1859; vol. 3, 1860 — new library record `bogdanovich-1859-t3` in `sources.json`), with the old- and new-style date and the page of
