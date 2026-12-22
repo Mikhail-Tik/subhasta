@@ -237,7 +237,7 @@ export const petrovsky1812: RoomScene = {
       action: { verb: 'Провести путь из Кремля', done: 'Путь через Хорошево', states: 2 },
     },
     {
-      id: 'letter', name: 'Письмо к Александру I', shape: 'fili-afisha', space: 'court', at: [TABLE.x - 0.05, TABLE.h + 0.004, TABLE.z - 0.32], turn: 52,
+      id: 'letter', name: 'Письмо к Александру I', shape: 'petr-letter', space: 'court', at: [TABLE.x - 0.05, TABLE.h + 0.004, TABLE.z - 0.32], turn: 52,
       lenses: ['history', 'society'], feel: 'paper',
       caption: once('Наполеон ждёт мира: его письмо к Александру только что прошло русские аванпосты, и через восемь дней может прийти ответ.',
         'Ф.-П. де Сегюр, т. II, с. 58, перевод редакции; текст письма в сцене не приводится, лист на столе — наш.', at('segur-1826', 't. II, p. 58')),

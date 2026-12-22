@@ -11,16 +11,22 @@
      bonnet des Persans, des Baskirs ou des Kalmouks» (Labaume, p. 222); (1) turned over, its red lining. Its cut is ours.
    - petr-bundle: a refugee's bundle: a big kerchief knotted over what was saved, a pot and a pair of boots tied on top; (1) the
      knot undone, the kerchief open. Labaume saw the inhabitants «traîner sur de mauvaises voitures tout ce qu'ils avaient pu
-     sauver de leurs maisons incendiées» (p. 214). What lies in it is ours. */
+     sauver de leurs maisons incendiées» (p. 214). What lies in it is ours.
+   - petr-letter (B-24): Napoleon's letter to Alexander I, written by hand (Ségur, t. II, p. 58): the sheet open with its lines;
+     (1) folded in three and sealed with red wax. The same sheet and seal as Napoleon's letter to Kutuzov at Tarutino (tar-letter),
+     its states the other way round. The hand, the sheet and the seal are ours. */
 
 import * as THREE from 'three';
 import { Kit } from '../props';
 import type { Shape, Feel } from '../props';
+import { SHAPES_TARUTINO } from './tarutino';
 
 const PORCELAIN = 0xf1eee6, GILT = 0xc9a24a, COBALT = 0x2c4a8c, SILVER = 0xc9cbc8, BOARD = 0x8a6a45, DRUM = 0x6a4a2e;
 const LAMB = 0x1e1b19, CLOTH = 0x7a2a26, LINING = 0xa63a2e, KERCHIEF = 0xb8483a, KERCHIEF2 = 0x2f3a6a, IRON = 0x2c2a28, LEATHER = 0x3a2a1e;
 
 export const SHAPES_PETROVSKY: Record<string, Shape> = {
+  /** B-24: a letter written by hand, open; (1) folded in three and sealed */
+  'petr-letter': (s) => SHAPES_TARUTINO['tar-letter']!(s ? 0 : 1),
   /** a porcelain plate and a silver beaker on a board over a drum; (1) the beaker tipped into the plate */
   'petr-plate': (s) => {
     const k = new Kit();
@@ -94,4 +100,4 @@ export const SHAPES_PETROVSKY: Record<string, Shape> = {
   },
 };
 
-export const FEEL_PETROVSKY: Record<string, Feel> = { 'petr-plate': 'clay', 'petr-tallcap': 'cloth', 'petr-bundle': 'cloth' };
+export const FEEL_PETROVSKY: Record<string, Feel> = { 'petr-letter': 'paper', 'petr-plate': 'clay', 'petr-tallcap': 'cloth', 'petr-bundle': 'cloth' };
