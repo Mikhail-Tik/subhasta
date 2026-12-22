@@ -47,8 +47,9 @@ import { Altimeter } from './ui/altimeter';
 import { About } from './ui/about';
 import type { Contents } from './ui/contents';
 import { loadScenes, type SceneRecord } from './core/scenes';
-import { loadPictures, picturesOf } from './core/pictures';
+import { loadPictures, picturesOf, titleOf } from './core/pictures';
 import type { PictureViewer } from './ui/pictures';
+import { sceneArtIndex, sceneIdOf } from './ui/sceneart';
 import { SHOT, artistPose, lensFor, orbitPose, poseAt, sheetAt, sheetRect, type Pose } from './field3d/sceneshot';
 import type { SceneStage } from './field3d/scene';
 import type { ScenePanel } from './ui/scene';
@@ -843,7 +844,20 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   const showPictures = (): void => {
     if (!pictureViewer) return;
     const c = ix.chapters[clock.frame.chapterIndex];
-    void loadPictures(tex, ix.pkg.eraId).then((file) => pictureViewer?.set(c ? picturesOf(file, c.id) : []));
+    void loadPictures(tex, ix.pkg.eraId).then((file) => { pictureViewer?.set(c ? picturesOf(file, c.id) : []); sceneArtShown = '-'; sceneArt(clock.frame.key); });
+  };
+  /* the scene's own picture of the epoch (board A-8): a thumbnail beside «Подробнее» opens «Картины» on it */
+  let sceneArtShown = '';
+  const sceneArt = (key: { chapter: { id: string }; beat: { date?: { start: string; time?: string } } }): void => {
+    const id = sceneIdOf(key.chapter.id, key.beat.date) ?? '';
+    if (id === sceneArtShown || !pictureViewer) return;
+    sceneArtShown = id;
+    const list = pictureViewer.pictures, i = sceneArtIndex(list, id), p = list[i];
+    shell.sceneArt(p ? { thumb: tex + (p.th ?? p.src), title: titleOf(p) } : null);
+  };
+  shell.onSceneArt = () => {
+    const i = pictureViewer ? sceneArtIndex(pictureViewer.pictures, sceneArtShown) : -1;
+    if (i >= 0) pictureViewer!.open(i);
   };
   const warmPictures = (): void => {
     void loadPictures(tex, ix.pkg.eraId).then((file) => {
@@ -1049,6 +1063,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     placeCard();
     altimeter.height(stage.distanceKm);
     finds?.frame();
+    sceneArt(frame.key);
     if (frame.chapterIndex !== chapter) {
       chapter = frame.chapterIndex;
       showPictures();

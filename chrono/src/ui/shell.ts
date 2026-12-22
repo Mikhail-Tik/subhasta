@@ -34,6 +34,9 @@ export class Shell {
   readonly lessonExit = h('button', 'cg-lesson-exit', 'Проектор · H — выйти');
   /** «Источники»: the third step of depth — the moment's documents. */
   onSources: () => void = () => {};
+  /** The scene's own picture of the epoch (board A-8): a touch opens «Картины» on it. */
+  onSceneArt: () => void = () => {};
+  private readonly art = h('button', 'cg-depth-btn cg-depth-art');
   /** The words on the main stage were touched: the reading room opens at their document. */
   onQuote: (nodeId: string) => void = () => {};
   /** Other boxes the names on the globe must keep clear of (an open panel). */
@@ -106,7 +109,9 @@ export class Shell {
       this.rectsStale = true; this.touched();
     });
     src.addEventListener('click', () => this.onSources());
-    depth.append(more, src);
+    this.art.type = 'button'; this.art.hidden = true;
+    this.art.addEventListener('click', (e) => { e.stopPropagation(); this.onSceneArt(); this.touched(); });
+    depth.append(more, src, this.art);
     this.root.classList.add('cg-brief');
     this.film.append(this.cap, depth, this.air, triad);
 
@@ -159,6 +164,20 @@ export class Shell {
     this.waitLine.textContent = text ?? '';
     this.waitLine.hidden = !text;
   }
+  /** The scene's picture beside «Подробнее» and «Источники»: its thumbnail and «Картина сцены»; none where the scene has none. */
+  sceneArt(pic: { thumb: string; title: string } | null): void {
+    const key = pic ? pic.thumb : '';
+    if (this.art.dataset.key === key) return;
+    this.art.dataset.key = key;
+    this.art.hidden = !pic;
+    if (!pic) { this.art.replaceChildren(); return; }
+    const im = document.createElement('img'); im.src = pic.thumb; im.alt = ''; im.decoding = 'async'; im.loading = 'lazy';
+    this.art.replaceChildren(im, document.createTextNode('Картина к сцене'));
+    this.art.title = `${pic.title} — открыть крупно`;
+    this.art.setAttribute('aria-label', `Картина к сцене: ${pic.title}`);
+    this.rectsStale = true;
+  }
+
   touched(): void { this.hint.classList.add('cg-off'); }
 
   private set(el: HTMLElement, text: string): void {
