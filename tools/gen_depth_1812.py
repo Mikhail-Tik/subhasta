@@ -22,7 +22,7 @@ What the editor changes is only the form: Russian quotation marks, a researcher'
 shown on the screen, a summary cut at a word to the field's length. Words, numbers and dates are the researchers', as read;
 every record keeps its provenance. Never edit the outputs by hand.
 """
-import hashlib, json, os, re, runpy, sys
+import glob, hashlib, json, os, re, runpy, sys
 from urllib.parse import urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -859,6 +859,21 @@ for ev in chronicle:
 # the screen's own words (data/research/v72/screen_ru.json, tools/screen_1812.py): history in Russian, the reading notes off the screen
 _spec = __import__('importlib.util').util.spec_from_file_location('screen_1812', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'screen_1812.py'))
 SCREEN = __import__('importlib.util').util.module_from_spec(_spec); _spec.loader.exec_module(SCREEN)
+# data/research/v75: a battle's phases read anew in a Russian edition replace the phases the first rounds put together (Maloyaroslavets:
+# Bogdanovich vol. 3 in place of a back-translation from an English page). Every phase keeps its page.
+for _f in sorted(glob.glob(os.path.join(ROOT, 'data', 'research', 'v75', '*.json'))):
+    _r = json.load(open(_f, encoding='utf-8'))
+    EDS.update(_r.get('editions', {}))
+    for _bid, _b in _r.get('battles', {}).items():
+        _rec = next((x for x in battles if x['id'] == _bid), None)
+        if _rec is None: raise SystemExit('v75: no battle %s' % _bid)
+        _ph = []
+        for q in _b['phases']:
+            ph = {'time': q['time'], 'title': q['title'], 'text': cut(q['text'], 600), 'provenance': cite53(q['sources']), 'timeLabel': q['timeLabel']}
+            if q.get('date'): ph['date'] = q['date']
+            _ph.append(ph)
+        _rec['phases'] = _ph
+        log.append('v75 %s: %d phases from %s' % (_bid, len(_ph), os.path.basename(_f)))
 for _kind, _list in (('chronicle', chronicle), ('people', people), ('equipment', equipment), ('uniforms', uniforms), ('arms', arms), ('battles', battles), ('forces', forces)):
     log.append('screen words over %s: %d' % (_kind, SCREEN.apply(_kind, _list)))
 

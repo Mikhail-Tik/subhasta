@@ -9,7 +9,8 @@ a quotation moved off the screen goes into the provenance beside the field (its 
 
 kind is the generated file's name without `.generated.json` (chronicle, people, equipment, uniforms, arms, battles, forces,
 lessons), or a list inside the lessons file (fires, archive). `"ru": null` takes an optional field off the screen: a note that was
-only about how the source was read (its words, if any, go into `cite`).
+only about how the source was read (its words, if any, go into `cite`); on a list item («phases/7») it takes the whole
+item off, after every other edit of the record, so all paths name the places as the research has them.
 A path names dict keys and list positions («parts/0/text», «posts/4/post»). An entry whose record or path is gone stops the
 generator: the screen never keeps words for a record that changed under it. The generators call `apply` just before they save.
 """
@@ -48,7 +49,7 @@ def apply(kind, records, key='id'):
     """Lay the screen's words for `kind` over `records` (a list of dicts with `key`); returns how many fields changed."""
     want = _all.get(kind, {})
     by = {r.get(key): r for r in records}
-    n = 0
+    n, drop = 0, []
     for rid, fields in want.items():
         if rid not in by: raise SystemExit('screen_ru.json: %s has no record «%s»' % (kind, rid))
         for path, w in fields.items():
@@ -58,6 +59,10 @@ def apply(kind, records, key='id'):
                 node = node[int(p)] if isinstance(node, list) else node.get(p)
                 if node is None: raise SystemExit('screen_ru.json: %s/%s has no «%s»' % (kind, rid, path))
             last = parts[-1]
+            if isinstance(node, list) and last.isdigit() and w['ru'] is None:   # a whole item off the screen: a phase told twice
+                if int(last) >= len(node): raise SystemExit('screen_ru.json: %s/%s has no «%s»' % (kind, rid, path))
+                drop.append((node, int(last))); n += 1
+                continue
             if not isinstance(node, dict) or not isinstance(node.get(last), str):
                 raise SystemExit('screen_ru.json: %s/%s has no text at «%s»' % (kind, rid, path))
             if w['ru'] is None: del node[last]
@@ -69,4 +74,5 @@ def apply(kind, records, key='id'):
                     detail = prov.get('citationDetail', '')
                     if w['cite'] not in detail: prov['citationDetail'] = '; '.join(filter(None, [detail, w['cite']]))
             n += 1
+    for lst, i in sorted(drop, key=lambda d: -d[1]): del lst[i]      # after every edit: the edits name the places as read
     return n + spaced(records)
