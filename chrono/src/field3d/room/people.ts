@@ -3,19 +3,23 @@
    face is drawn (types/sandbox.ts Figure).
 
    Proportions: the head is 1/7.5 of the height, shoulders at .82, the hip joint at .52, the knee at .285 (the academic canon the
-   army figures of field3d use as well). Movement is a function of the scene's clock only (CLAUDE.md §10): a walk cycle along the
-   figure's loop, the breath, the weight passing from foot to foot, the head turning, the hands at their work — so a figure is never a
-   mannequin and a frame at a second is the same however it was reached. Every figure of a scene is one mesh and one draw: the limbs
-   are turned about their joints in the vertex shader (uniform arrays carry each figure's place and pose). */
+   army figures of field3d use as well). Movement is a function of the scene's clock only (CLAUDE.md §10): the footfalls along the
+   figure's loop (gait.ts), the breath, the weight passing from foot to foot, the head turning, the hands at their work — so a figure
+   is never a mannequin and a frame at a second is the same however it was reached. Every figure of a scene is one mesh and one draw:
+   the vertex shader finds the knees from the planted feet and turns the other limbs about their joints (uniform arrays carry each
+   figure's place, pose and feet). */
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Dress, Figure, Holds, Pose } from '../../types/sandbox';
 import { MAX_PEOPLE } from '../../types/sandbox';
+import { gaitAt, LEG } from './gait';
+
+export { placeAt } from './gait';
 
 /** bones: a vertex follows one of these; limbs turn about their joints */
-const ROOT = 0, HEAD = 1, ARM_L = 2, FORE_L = 3, ARM_R = 4, FORE_R = 5, THIGH_L = 6, SHIN_L = 7, THIGH_R = 8, SHIN_R = 9, SKIRT = 10;
-/** figures in one scene: one draw, their places and poses in two uniform arrays of this length (64 vectors, well under WebGL's 256) */
+const ROOT = 0, HEAD = 1, ARM_L = 2, FORE_L = 3, ARM_R = 4, FORE_R = 5, THIGH_L = 6, SHIN_L = 7, THIGH_R = 8, SHIN_R = 9, SKIRT = 10, FOOT_L = 11, FOOT_R = 12;
+/** figures in one scene: one draw, their places, poses and feet in uniform arrays of this length (five vectors a figure: 160 of WebGL's 256) */
 export const MAX_FIGURES = MAX_PEOPLE;
 export const POSES: Record<Pose, number> = { stand: 0, walk: 1, talk: 2, work: 3, read: 4, sit: 5, carry: 6, pray: 7, row: 8, write: 9 };
 
@@ -290,8 +294,8 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
   const zero = new THREE.Vector3();
   const add = (g: THREE.BufferGeometry, color: number, bone: number, j1 = zero, j2 = zero) => pieces.push({ g, color, bone, j1, j2 });
   /* key heights for a 1.7 m figure, scaled */
-  const hip = 0.885, knee = 0.485, ankle = 0.075, waist = 1.0, chest = 1.25, shoulder = 1.395, neck = 1.47, headY = 1.585;
-  const shoulderX = 0.19, hipX = 0.092;
+  const { hip, knee, ankle, hipX } = LEG, waist = 1.0, chest = 1.25, shoulder = 1.395, neck = 1.47, headY = 1.585;
+  const shoulderX = 0.19;
   const limb = (r0: number, r1: number, from: THREE.Vector3, to: THREE.Vector3, seg = 10) => {
     const len = from.distanceTo(to), g = new THREE.CylinderGeometry(r1 * s, r0 * s, len, seg, 1);
     g.translate(0, len / 2, 0);
@@ -305,12 +309,13 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
 
   /* legs: thigh from the hip joint to the knee, shin from the knee to the ankle, the shoe */
   for (const side of [-1, 1]) {
-    const L = side < 0, th = L ? THIGH_L : THIGH_R, sh = L ? SHIN_L : SHIN_R;
+    const L = side < 0, th = L ? THIGH_L : THIGH_R, sh = L ? SHIN_L : SHIN_R, foot = L ? FOOT_L : FOOT_R;
     const jh = V(side * hipX, hip, 0), jk = V(side * hipX * 0.92, knee, 0.005), ja = V(side * hipX * 0.85, ankle, 0.01);
     const boots = d.extras.includes('boots');
-    add(limb(0.082, 0.06, jh, jk), tone(d.thigh === 'skin' ? 'skin' : d.thigh), th, jh);
+    add(limb(d.hem === 'none' ? 0.082 : 0.07, 0.06, jh, jk), tone(d.thigh === 'skin' ? 'skin' : d.thigh), th, jh, jk);
+    add(ball(0.0595, jk, 1, 1, 1, 10), d.thigh === 'skin' ? skin : tone(d.thigh), th, jh, jk);
     add(limb(0.058, 0.04, jk, ja), boots ? DARK : d.shin === 'skin' ? skin : tone(d.shin), sh, jh, jk);
-    add(ball(0.05, V(side * hipX * 0.85, 0.045, -0.035), 0.95, 0.55, 2.1), d.shin === 'skin' && !boots ? 0x6a4a30 : DARK, sh, jh, jk);
+    add(ball(0.05, V(side * hipX * 0.85, 0.045, -0.035), 0.95, 0.55, 2.1), d.shin === 'skin' && !boots ? 0x6a4a30 : DARK, foot, jh, jk);
     if (boots) add(limb(0.06, 0.055, V(side * hipX * 0.88, 0.32, 0.008), ja), DARK, sh, jh, jk);
   }
   /* the body: pelvis, waist, chest, shoulders; the neck */
@@ -330,12 +335,12 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
   const hemY = { hip: 0.78, knee: 0.5, calf: 0.34, ankle: 0.07, none: 0 }[d.hem];
   if (d.hem !== 'none') {
     const top = d.hem === 'hip' ? waist : hip + 0.07, len = (top - hemY) * s;
-    const rTop = 0.15 * s, rBot = (0.15 + d.flare + (d.hem === 'ankle' ? 0.06 : 0.03)) * s;
+    const rTop = 0.155 * s, rBot = (0.15 + d.flare + (d.hem === 'ankle' ? 0.06 : 0.03)) * s;
     /* a tailcoat's skirt is cut away in front: only its sides and tails hang (the breeches show between them) */
     const tails = d.extras.includes('tails'), span = d.tailSpan ?? 0.7;
-    const skirt = new THREE.CylinderGeometry(rTop, rBot, len, 20, 3, true, tails ? -Math.PI * span : 0, tails ? Math.PI * 2 * span : Math.PI * 2).scale(1, 1, d.flare > 0.3 ? 0.9 : 0.78).translate(0, top * s - len / 2, 0.005 * s);
-    add(skirt, outer, SKIRT, V(0, top, 0));
-    if (d.extras.includes('fringe')) add(new THREE.CylinderGeometry(rBot * 1.01, rBot * 1.03, 0.05 * s, 20, 1, true).translate(0, hemY * s + 0.02 * s, 0.005 * s), accent, SKIRT, V(0, top, 0));
+    const skirt = new THREE.CylinderGeometry(rTop, rBot, len, 24, 6, true, tails ? -Math.PI * span : 0, tails ? Math.PI * 2 * span : Math.PI * 2).scale(1, 1, d.flare > 0.3 ? 0.9 : 0.78).translate(0, top * s - len / 2, 0.005 * s);
+    add(skirt, outer, SKIRT, V(0, top, 0), V(hipX, hip, 0));
+    if (d.extras.includes('fringe')) add(new THREE.CylinderGeometry(rBot * 1.01, rBot * 1.03, 0.05 * s, 20, 1, true).translate(0, hemY * s + 0.02 * s, 0.005 * s), accent, SKIRT, V(0, top, 0), V(hipX, hip, 0));
   }
   if (d.extras.includes('belt') || d.extras.includes('sash')) {
     add(new THREE.TorusGeometry(0.142 * s, (d.extras.includes('sash') ? 0.022 : 0.014) * s, 6, 20).rotateX(Math.PI / 2).scale(1, 1, 0.64).translate(0, waist * s, 0), d.extras.includes('sash') ? accent : DARK, ROOT);
@@ -364,7 +369,7 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
     add(ball(0.04, V(side * (shoulderX + 0.047), shoulder - 0.62, -0.005), 0.8, 1.35, 0.55, 8), skin, fo, js, je);
     if (d.forearm !== 'skin' && d.forearm !== 'outer' && d.hem !== 'none') add(new THREE.TorusGeometry(0.038 * s, 0.01 * s, 5, 12).rotateX(Math.PI / 2).translate(jw.x, jw.y + 0.03 * s, jw.z), accent, fo, js, je);
     if (d.facing !== undefined) add(limb(0.039, 0.041, V(jw.x / s, jw.y / s + 0.012, jw.z / s), V(jw.x / s * 0.995, jw.y / s + 0.085, jw.z / s + 0.002), 10), d.facing, fo, js, je);
-    if (d.extras.includes('jackboots')) add(limb(0.07, 0.074, V(side * hipX * 0.925, knee - 0.035, 0.005), V(side * hipX * 0.94, knee + 0.075, 0.004), 12), DARK, L ? THIGH_L : THIGH_R, V(side * hipX, hip, 0));
+    if (d.extras.includes('jackboots')) add(limb(0.07, 0.074, V(side * hipX * 0.925, knee - 0.035, 0.005), V(side * hipX * 0.94, knee + 0.075, 0.004), 12), DARK, L ? THIGH_L : THIGH_R, V(side * hipX, hip, 0), V(side * hipX * 0.92, knee, 0.005));
     if (L && d.extras.includes('armband')) add(new THREE.TorusGeometry(0.05 * s, 0.018 * s, 5, 14).rotateX(Math.PI / 2).translate(js.x * 1.08, js.y - 0.15 * s, js.z), accent, up, js);
     if (L && d.extras.includes('shield')) add(new THREE.CylinderGeometry(0.33 * s, 0.33 * s, 0.03 * s, 24).rotateZ(Math.PI / 2).translate(jw.x - 0.07 * s, je.y - 0.08 * s, je.z), accent, fo, js, je);
     if (!L && d.extras.includes('spear')) add(limb(0.014, 0.012, V(side * (shoulderX + 0.05), 0.02, -0.06), V(side * (shoulderX + 0.05), 2.35, -0.06), 6), 0x6a4a2e, fo, js, je);
@@ -452,69 +457,38 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
   return merged;
 }
 
-/* ———— where a figure is at a second: a pure function (tested) ———— */
-
-/** The place, heading and walking speed of a figure at `t` seconds: a walker goes round its loop and back at a pace of 1.25 m/s,
- *  pausing a moment at each end; the others stand where they are, turned as the scene says. */
-export function placeAt(fig: Figure, t: number): { x: number; z: number; heading: number; walking: number } {
-  const turn = ((fig.turn ?? 0) * Math.PI) / 180;
-  if (!fig.path?.length || (fig.pose !== 'walk' && fig.pose !== 'carry')) return { x: fig.at[0], z: fig.at[1], heading: turn, walking: 0 };
-  const pts: [number, number][] = [fig.at, ...fig.path];
-  const legs: number[] = [];
-  let total = 0;
-  for (let i = 0; i < pts.length - 1; i++) { const l = Math.hypot(pts[i + 1]![0] - pts[i]![0], pts[i + 1]![1] - pts[i]![1]); legs.push(l); total += l; }
-  const pace = 1.25, pause = 1.6, one = total / pace + pause, period = 2 * one;
-  let u = ((t + (fig.id.length * 1.7) % period) % period + period) % period;
-  let forward = true;
-  if (u >= one) { u -= one; forward = false; }
-  if (u >= total / pace) {
-    const end = forward ? pts[pts.length - 1]! : pts[0]!, prev = forward ? pts[pts.length - 2]! : pts[1]!;
-    return { x: end[0], z: end[1], heading: Math.atan2(-(end[0] - prev[0]), -(end[1] - prev[1])), walking: 0 };
-  }
-  let dist = u * pace;
-  const order = forward ? legs.map((_, i) => i) : legs.map((_, i) => legs.length - 1 - i);
-  for (const i of order) {
-    const a = forward ? pts[i]! : pts[i + 1]!, b = forward ? pts[i + 1]! : pts[i]!;
-    if (dist <= legs[i]! || i === order[order.length - 1]) {
-      const k = legs[i]! > 0 ? Math.min(1, dist / legs[i]!) : 1;
-      return { x: a[0] + (b[0] - a[0]) * k, z: a[1] + (b[1] - a[1]) * k, heading: Math.atan2(-(b[0] - a[0]), -(b[1] - a[1])), walking: 1 };
-    }
-    dist -= legs[i]!;
-  }
-  return { x: fig.at[0], z: fig.at[1], heading: turn, walking: 0 };
-}
-
 /* ———— the shader: joints turned by the pose, as a function of the clock ———— */
 
-const POSE_GLSL = `
+/** poses of the shader beyond the scene's own: a man with his musket at the order, and on the march with it on his shoulder */
+const AT_ORDER = 10, SHOULDERED = 11;
+const POSE_GLSL = /* glsl */ `
 uniform float uT;
 uniform vec4 uPlace[${MAX_FIGURES}];   // x, z, heading, depth in water (m)
-uniform vec4 uMove[${MAX_FIGURES}];    // pose, phase, walking (0..1), height scale
+uniform vec4 uMove[${MAX_FIGURES}];    // pose, phase, walking (0..1), shown (0 or 1)
+uniform vec4 uAnkle[${2 * MAX_FIGURES}];   // left, right: the ankle in the figure's axes (m), the pitch of the foot
+uniform vec4 uGait[${MAX_FIGURES}];    // how far the pelvis sinks (m), the yaw of the left and the right foot, the arms' swing
 attribute float aBone; attribute float aFig; attribute vec3 aJ1; attribute vec3 aJ2;
 mat3 rx(float a){ float c=cos(a), s=sin(a); return mat3(1.,0.,0., 0.,c,s, 0.,-s,c); }
 mat3 ry(float a){ float c=cos(a), s=sin(a); return mat3(c,0.,-s, 0.,1.,0., s,0.,c); }
 mat3 rz(float a){ float c=cos(a), s=sin(a); return mat3(c,s,0., -s,c,0., 0.,0.,1.); }
-/* the joint angles of a pose at time t: [0] hip/shoulder swing, [1] knee/elbow bend; positive swings a limb forward */
-void poseOf(float pose, float t, float walk, float bone, out float a1, out float a2, out float yaw, out float side){
+float own(float x){ return fract(sin(x * 12.9898) * 43758.5453); }
+/* the joint angles of an arm or the head in a pose at time t: a1 the shoulder's (or the nod), a2 the elbow's bend; positive swings a
+   limb forward; swing: 1 when the right foot is a step ahead, so the left arm is */
+void poseOf(float pose, float t, float me, float walk, float swing, float bone, out float a1, out float a2, out float yaw, out float side){
   a1 = 0.; a2 = 0.; yaw = 0.; side = 0.;
-  float w = t * 5.4;                       // a stride a second and a little
-  float L = (bone == 2. || bone == 3. || bone == 6. || bone == 7.) ? 1. : -1.;
-  bool leg = bone >= 6. && bone <= 9.;
-  bool arm = bone >= 2. && bone <= 5.;
-  bool distal = bone == 3. || bone == 5. || bone == 7. || bone == 9.;
-  float breath = sin(t * 1.3), shift = sin(t * .31);
-  if (leg) {
-    float sw = .42 * sin(w + (L > 0. ? 0. : 3.1416)) * walk;
-    if (!distal) a1 = sw + .03 * shift * L;
-    else a1 = sw, a2 = -max(0., sin(w + (L > 0. ? -.9 : 2.24))) * .85 * walk - .05 * max(0., shift * L);
-    if (pose == 5. || pose == 8.) { a1 = 1.45; if (distal) a2 = -1.5; }
-    side = .02 * L;
-  }
+  float L = (bone == 2. || bone == 3.) ? 1. : -1.;
+  bool arm = bone >= 2. && bone <= 5., distal = bone == 3. || bone == 5.;
+  float breath = sin(t * 1.3);
+  /* once in a while someone who stands at leisure does some small thing with the hands: the thumb in the belt, the hands clasped
+     before one, the arms behind the back — each at a time and in an order of their own */
+  float P = 8. + 7. * own(me + .7), k = floor(t / P), u = fract(t / P), what = floor(own(me + k * 3.1) * 4.);
+  float act = pose == 0. ? smoothstep(.08, .16, u) * (1. - smoothstep(.62, .72, u)) * (1. - walk) : 0.;
   if (arm) {
-    float sw = -.32 * sin(w + (L > 0. ? 0. : 3.1416)) * walk;
-    float rest = .04 * breath;
-    a1 = sw + rest; if (distal) a2 = .18 + .12 * walk;
+    a1 = .36 * swing * L * (swing * L < 0. ? .8 : 1.) + .04 * breath; if (distal) a2 = .18 + .16 * walk + .22 * max(0., swing * L);
     side = .1 * L + .02 * breath * L;
+    if (what == 1. && L > 0.) { a1 = mix(a1, -.12, act); if (distal) a2 = mix(a2, 1.25, act); side = mix(side, .42, act); }
+    if (what == 2.) { a1 = mix(a1, .3, act); if (distal) a2 = mix(a2, .78, act); side = mix(side, -.16 * L, act); }
+    if (what == 3.) { a1 = mix(a1, -.42, act); if (distal) a2 = mix(a2, .3, act); side = mix(side, -.12 * L, act); }
     if (pose == 2. && L < 0.) { a1 = .55 + .25 * sin(t * 1.7) * sin(t * .53); if (distal) a2 = 1.1 + .3 * sin(t * 2.3); side = -.25; }
     if (pose == 2. && L > 0.) { a1 = .1 + .05 * sin(t * .9); if (distal) a2 = .35; }
     if (pose == 3.) { a1 = .85 + .14 * sin(t * 3.7 + L); if (distal) a2 = .75 + .2 * sin(t * 3.7 + L + 1.); side = .2 * L; }
@@ -525,40 +499,93 @@ void poseOf(float pose, float t, float walk, float bone, out float a1, out float
     if (pose == 8.) { float r = sin(t * 2.2); a1 = .95 + .45 * r; if (distal) a2 = .35 + .45 * (1. - r); side = .16 * L; }
     if (pose == 9. && L < 0.) { a1 = .78 + .02 * sin(t * 1.1); if (distal) a2 = 1.32 + .05 * sin(t * 7.3) * sin(t * .9); side = -.12; }
     if (pose == 9. && L > 0.) { a1 = .55; if (distal) a2 = 1.45; side = .18; }
+    /* the musket: at the order the right hand is by its barrel; shouldered, the left holds its butt */
+    if (pose == 10.) { a1 = .04 + .02 * breath; a2 = distal ? .18 : 0.; side = .1 * L; }
+    if (pose == 11. && L > 0.) { a1 = .1 + .02 * swing; a2 = distal ? .12 : 0.; side = .08; }
   }
   if (bone == 1.) {
-    yaw = .55 * sin(t * .23 + 1.7) * sin(t * .11) * (1. - walk);
-    a1 = pose == 4. || pose == 9. ? .38 : pose == 3. || pose == 7. ? .3 : -.03 + .04 * sin(t * .4);
+    yaw = (pose == 10. ? .3 : .55) * sin(t * .23 + 1.7) * sin(t * .11 + me) * (1. - walk);
+    a1 = pose == 4. || pose == 9. ? -.34 : pose == 3. || pose == 7. ? -.26 : -.03 + .04 * sin(t * .4);      // down to the work, the book
     if (pose == 2.) a1 += .07 * sin(t * 2.1);
   }
-  if (bone == 10.) a1 = .06 * sin(w) * walk;
+}
+/* a leg from the hip to a planted or swinging ankle: the knee is found by the lengths of the thigh and the shin, bent forward */
+void legOf(vec3 hip, vec3 knee, vec3 ankle, vec3 at, float dip, float yaw, out vec3 H, out vec3 K, out vec3 fwd){
+  H = hip - vec3(0., dip, 0.);
+  float l1 = distance(hip, knee), l2 = distance(knee, ankle);
+  vec3 d = at - H; float D = clamp(length(d), abs(l1 - l2) + 1e-3, .99995 * (l1 + l2)); vec3 u = normalize(d);
+  float c = clamp((l1 * l1 + D * D - l2 * l2) / (2. * l1 * D), -1., 1.);
+  vec3 f = vec3(-sin(yaw * .6), 0., -cos(yaw * .6));
+  fwd = normalize(f - u * dot(f, u));
+  K = H + u * l1 * c + fwd * l1 * sqrt(1. - c * c);
+}
+/* the turn that lays a bone's rest direction a on b, its front on fwd */
+mat3 lay(vec3 a, vec3 b, vec3 fwd){
+  vec3 f0 = normalize(vec3(0., 0., -1.) + a * a.z), f1 = normalize(fwd - b * dot(fwd, b));
+  return mat3(b, f1, cross(b, f1)) * transpose(mat3(a, f0, cross(a, f0)));
+}
+/* the cloth of a skirt gives way to the leg inside it: where a leg comes through, the front is carried forward, the back drawn after */
+float drape(vec3 p, float z, vec3 H, vec3 K, vec3 A, float s){
+  vec3 c = p.y > K.y ? mix(H, K, clamp((H.y - p.y) / max(H.y - K.y, .01), 0., 1.)) : mix(K, A, clamp((K.y - p.y) / max(K.y - A.y, .01), 0., 1.));
+  float r = mix(.075, .095, smoothstep(A.y, K.y, p.y)) * s, w = (p.x - c.x) / (.115 * s), g = exp(-w * w * w * w) * smoothstep(H.y + .12 * s, H.y - .06 * s, p.y);
+  return z < 0. ? mix(p.z, min(p.z, c.z - r), g) : mix(p.z, max(p.z, c.z + r), g);
 }
 vec3 deform(vec3 p, out mat3 turnN){
   int f = int(aFig + .5);
-  vec4 place = uPlace[f]; vec4 mv = uMove[f];
-  float t = uT + mv.y;
-  float a1, a2, yaw, side;
-  poseOf(mv.x, t, mv.z, aBone, a1, a2, yaw, side);
+  vec4 place = uPlace[f], mv = uMove[f], gait = uGait[f];
+  float pose = mv.x, me = mv.y, t = uT * (.9 + .2 * own(me + .3)) + me;
+  bool low = pose == 5. || pose == 8.;                      // sitting, or at the oar: the legs are the seat's
+  bool legs = aBone >= 6. && aBone <= 9. || aBone >= 11.;
+  float s = legs ? aJ1.y / ${LEG.hip} : aBone == 10. ? aJ2.y / ${LEG.hip} : 1.;
   mat3 m = mat3(1.);
-  if (aBone == 1.) { m = ry(yaw) * rx(a1); p = m * (p - aJ1) + aJ1; }
-  else if (aBone >= 2. && aBone <= 9.) {
-    bool distal = aBone == 3. || aBone == 5. || aBone == 7. || aBone == 9.;
-    mat3 m2 = rx(a2);
-    if (distal) { p = m2 * (p - aJ2) + aJ2; }
-    mat3 m1 = rz(-side) * rx(a1);
+  if (legs && !low) {
+    bool left = aJ1.x < 0.; vec4 at = uAnkle[2 * f + (left ? 0 : 1)]; float yaw = left ? gait.y : gait.z;
+    vec3 rest = vec3(aJ1.x * ${LEG.ankleX / LEG.hipX}, ${LEG.ankle} * s, .01 * s), H, K, fwd;
+    legOf(aJ1, aJ2, rest, at.xyz, gait.x, yaw, H, K, fwd);
+    if (aBone >= 11.) { m = ry(yaw) * rx(-at.w); p = m * (p - rest) + at.xyz; }
+    else if (aBone == 6. || aBone == 8.) { m = lay(normalize(aJ2 - aJ1), normalize(K - H), fwd); p = m * (p - aJ1) + H; }
+    else { m = lay(normalize(rest - aJ2), normalize(at.xyz - K), fwd); p = m * (p - aJ2) + K; }
+  } else if (legs) {
+    float side = aJ1.x < 0. ? .02 : -.02;
+    mat3 m1 = rz(-side) * rx(1.45), m2 = rx(-1.5);
+    bool distal = aBone != 6. && aBone != 8.;
+    if (distal) p = m2 * (p - aJ2) + aJ2;
     p = m1 * (p - aJ1) + aJ1;
     m = distal ? m1 * m2 : m1;
-  } else if (aBone == 10.) { m = rx(a1); p = m * (p - aJ1) + aJ1; }
-  /* the whole body: the breath, the weight from foot to foot, the bob of a walk, a lean into the work; sitting lowers it */
-  float breath = sin(t * 1.3), bob = abs(sin(t * 5.4)) * .035 * mv.z;
-  float lean = mv.x == 3. ? .2 : mv.x == 4. ? .08 : mv.x == 9. ? .14 : mv.x == 7. ? .06 : mv.x == 8. ? .18 * sin(t * 2.2) : 0.;
-  if (aBone != 6. && aBone != 7. && aBone != 8. && aBone != 9.) {
-    mat3 b = rz(.018 * sin(t * .31)) * rx(lean + .012 * breath);
+  } else {
+    float swing = pose == 6. || pose == 3. ? 0. : gait.w;
+    if (aBone == 10. && !low) {
+      float z = p.z;
+      p.y -= gait.x;
+      vec3 hl = vec3(-aJ2.x, aJ2.yz), kl = vec3(-aJ2.x * .92, ${LEG.knee} * s, .005 * s), al = vec3(-aJ2.x * ${LEG.ankleX / LEG.hipX}, ${LEG.ankle} * s, .01 * s);
+      vec3 mir = vec3(-1., 1., 1.), H, K, fwd;
+      vec3 at = uAnkle[2 * f].xyz; legOf(hl, kl, al, at, gait.x, gait.y, H, K, fwd); p.z = drape(p, z, H, K, at, s);
+      at = uAnkle[2 * f + 1].xyz; legOf(hl * mir, kl * mir, al * mir, at, gait.x, gait.z, H, K, fwd); p.z = drape(p, z, H, K, at, s);
+      p.y += gait.x;
+    } else if (aBone >= 1. && aBone <= 5.) {
+      float a1, a2, yaw, side;
+      poseOf(pose, t, me, mv.z, swing, aBone, a1, a2, yaw, side);
+      if (aBone == 1.) { m = ry(yaw) * rx(a1); p = m * (p - aJ1) + aJ1; }
+      else {
+        bool distal = aBone == 3. || aBone == 5.;
+        mat3 m1 = rz(-side) * rx(a1), m2 = rx(a2);
+        if (distal) p = m2 * (p - aJ2) + aJ2;
+        p = m1 * (p - aJ1) + aJ1;
+        m = distal ? m1 * m2 : m1;
+      }
+    }
+    /* the whole body over the hips: the breath, the hip turned with the leg and the chest against it, a lean into the work; someone
+       at leisure turns a little to a neighbour now and then */
+    float breath = sin(t * 1.3), high = aBone >= 2. && aBone <= 5. ? 1. : smoothstep(.95, 1.25, p.y);
+    float turn = (pose == 11. ? .35 : 1.) * swing * mix(.05, -.11, high) + (pose == 0. ? .13 * sin(t * .17 + me) * sin(t * .071) * (1. - mv.z) * high : 0.);
+    float lean = pose == 3. ? .17 : pose == 4. ? .05 : pose == 9. ? .14 : pose == 7. ? .06 : pose == 8. ? .18 * sin(t * 2.2) : .035 * mv.z;
+    mat3 b = rz(.014 * sin(t * .31)) * rx(.012 * breath - lean);
+    if (aBone != 1.) { mat3 w = ry(turn); p = w * p; m = w * m; }
     p = b * (p - vec3(0., .88, 0.)) + vec3(0., .88, 0.);
     m = b * m;
-    p.y += .004 * breath;
+    p.y += .004 * breath - (low ? 0. : gait.x);
   }
-  p.y += bob - (mv.x == 5. || mv.x == 8. ? .43 : 0.) - place.w;
+  p.y -= (low ? .43 : 0.) + place.w;
   p *= mv.w;
   mat3 h = ry(place.z);
   turnN = h * m;
@@ -579,7 +606,10 @@ export function buildPeople(figures: Figure[]): BuiltPeople | null {
   geometry.computeBoundingSphere();
   const place = Array.from({ length: MAX_FIGURES }, () => new THREE.Vector4(0, 0, 0, 0));
   const move = Array.from({ length: MAX_FIGURES }, () => new THREE.Vector4(0, 0, 0, 1));
-  const uniforms = { uT: { value: 0 }, uPlace: { value: place }, uMove: { value: move } };
+  const ankle = Array.from({ length: 2 * MAX_FIGURES }, () => new THREE.Vector4()), gait = Array.from({ length: MAX_FIGURES }, () => new THREE.Vector4());
+  const uniforms = { uT: { value: 0 }, uPlace: { value: place }, uMove: { value: move }, uAnkle: { value: ankle }, uGait: { value: gait } };
+  /* a pose is the figure's for the whole scene: one who carries holds on at a stop, so no limb ever jumps */
+  const pose = list.map((f) => f.pose === 'walk' || f.pose === 'stand' ? (DRESSES[f.dress].extras.includes('musket') ? (f.pose === 'walk' ? SHOULDERED : AT_ORDER) : POSES.stand) : POSES[f.pose]);
   const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.86, metalness: 0, side: THREE.DoubleSide, envMapIntensity: 0.3 });
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
@@ -598,10 +628,11 @@ export function buildPeople(figures: Figure[]): BuiltPeople | null {
     update(t, space, visibleSpaces) {
       uniforms.uT.value = t;
       list.forEach((f, i) => {
-        const p = placeAt(f, t), seen = f.space === space || visibleSpaces.has(f.space);
+        const p = gaitAt(f, t), seen = f.space === space || visibleSpaces.has(f.space);
         place[i]!.set(p.x, p.z, p.heading, f.depth ?? 0);
-        const pose = p.walking ? POSES[f.pose === 'carry' ? 'carry' : 'walk'] : POSES[f.pose === 'walk' || f.pose === 'carry' ? 'stand' : f.pose];
-        move[i]!.set(pose, (i * 7.31) % 11, p.walking, seen ? 1 : 0);
+        move[i]!.set(pose[i]!, (i * 7.31) % 11, p.walking, seen ? 1 : 0);
+        ankle[2 * i]!.set(...p.ankles[0]); ankle[2 * i + 1]!.set(...p.ankles[1]);
+        gait[i]!.set(p.dip, p.yaws[0], p.yaws[1], p.swing);
       });
     },
     dispose() { geometry.dispose(); material.dispose(); },
