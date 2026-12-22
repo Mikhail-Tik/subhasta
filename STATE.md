@@ -18,6 +18,25 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **F-11 (22 Dec 2026): the doors of a ground — the 1:1 scenes that stand on a town are entered from its ground (BOARD F-11;
+  codex-fable).** `29c4e0a`, docs `28c839d`. On an open ground the page marks every 1:1 scene of the time machine that stands
+  inside the ground's square in the ground's own year: on Moscow of 1812 — «Совет в Филях», «Поклонная гора», «Петровский
+  дворец», each on its place (the route's `at`), with the globe's own mark of a place with something to see (`.cg-spot`), the
+  scene's name and how far it is («6,4 км»). A touch goes into the scene with no way back through the list: the haze of F-5
+  closes over the ground with the scene's name, the scene opens under it and comes down its own arrival curve. A scene of
+  another year on the same ground (the apothecary of 1755) is not a door; a field with no scene on it (Borodino) has none.
+  The marks follow the ground's camera each frame (`FieldView.projection`, as the marks of the streets do), hide under a film,
+  an open sheet, the projector, a comparison and «Только поле», and go with the ground. No file of the field's engine changed.
+  **Code:** `field3d/shared/doors.ts` — `doorsOf(routes, land, year)`, `clipOf` (a point through the camera's two matrices, no
+  three.js needed), `doorAt` (where a mark may stand: not behind the eye, not under the page's strips), `doorDistance`; the
+  marks and `placeDoors` in `main.ts`. `tests/doors.test.ts` (7): Moscow's three doors and their sides of the Kremlin, the other
+  year, the other fields, the edge of the square, the projection against three.js, the signpost's words.
+  **To add a door:** nothing — a `room` route with `at` inside a ground's square and the ground's year gets its mark.
+  **Checked:** tsc; vitest 995 (1005 on the merge base); pack; walk clean (14 steps, first screen 1487 KB). In a browser at
+  1920×1080 over Moscow looking west: three marks on, 10,3 / 10,9 / 9,3 km; a touch on «Совет в Филях» — haze with «Совет в
+  Филях · 1812» for 0,3 s over the ground, the scene ready, no marks and no haze left; Borodino — no marks; no page errors.
+  **Left:** no way back from the scene to the town's ground but the switcher; a mark may stand over a street's mark when both
+  are near (three doors only so far).
 - **22 Dec 2026: ChronoGlobe — picture labels and quotes with their edition (board C-12, lane C, Claude).**
   `7dd8abb`, fixes `232ed1a`, `0d6c836`. `tools/wire_pics_1812.py`: the curator's word over a record (Burns, d. 1796, is no longer
   the maker of the 1805 Trafalgar chapbook; Brown 239364 dated 1814) and the 21 English date labels in Russian; two Rijksmuseum
