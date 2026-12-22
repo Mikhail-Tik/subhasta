@@ -104,7 +104,7 @@
   так же, как для сцены и пилота.
 
 ### A-7 P1 Линии армий: давно пройденные уходят в тень, клубок «Березины» распутан (AUDIT.md §5)
-- status: claimed
+- status: done · f87fd048 (docs 602e4a3b)
 - owner: Claude · поток «Вид ChronoGlobe на большом экране» · 2026-12-22 UTC
 - branch: `claude/A-7-old-lines`
 - files: `chrono/src/globe/ribbons.ts` (ни одна взятая задача его не перечисляет), новый тест `chrono/tests/ribbons-age.test.ts`

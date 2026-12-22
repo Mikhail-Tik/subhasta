@@ -18,6 +18,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — army lines long done step back (board A-7, lane A, Claude; code `f87fd048`, docs `602e4a3b`).**
+  `globe/ribbons.ts` `ageFade()`: a line is whole to its last day, then about a quarter after a month and a tenth after a year; a terminal
+  line's arrowhead and front go after a month. «Березина»: the July advance and the road to Moscow go dim, November's moves read
+  (`/mnt/project-files/chronoglobe-look/night-a0/a7-before-after.png`). `tests/ribbons-age.test.ts`.
 - **v97 (22 Dec 2026): ChronoGlobe — B-5, the bivouac fire's kit without its old flames** (Claude, thread «Погружение в сцены
   1812 года»; code `28c930b4`, docs `d3500ce6`). `field3d/room/streets.ts`: the `campfire` among the streets' things is now only the
   ring of ash, the logs laid like a star and the glowing embers; its three solid lathes of flame and its 2.4 m disc of light are gone,
