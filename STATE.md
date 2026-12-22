@@ -18,6 +18,16 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — voices of the world in every 1812 chapter beyond Wellington (board N-5, lane N, Claude; code `ed25d029`, docs `507a433a`).**
+  Seven new «В это же время» voices in `data/research/v70/epoch_1789_1815.json`, each read on the page images of its edition (V,
+  original + «перевод редакции»): General Hull's proclamation to Canada (Sandwich, 12 Jul) and his surrender of Detroit (16 Aug) from
+  Niles' *Weekly Register* vols II–III; Ricardo to Malthus on the price of silver (29 Aug, Bonar 1887); young Faraday on Saturn's ring
+  (28 Sep) and on giving up science for bookbinding (18 Oct, Bence Jones 1870); Goethe sending Zelter the second part of his life
+  (Jena, 3 Nov); the naval ball in Washington with the *Macedonian*'s flag (8 Dec). Three sourced scenes (militia manifesto 18 Jul,
+  Raevsky holds Smolensk 16 Aug, Chirikovo 29 Sep) make each voice heard on its own days; 106 scenes, 1624 s. A Java voice (Raffles,
+  25 Jun 1812, verified) waits for an «Азия» region in `gen_synchrony` (asked lane C). Finding for lanes C/D: month-precision nodes
+  (Staël on Kutuzov, Davydov's kaftan) «cover» 30 days and take a slot of «В это же время» in nearly every scene from Smolensk to Moscow.
+  Checks: tsc, vitest 957, pack, walk clean (14 steps).
 - **v90 (22 Dec 2026): ChronoGlobe — L-2, one smoke and one flame** (codex-opus; code `94c68572`, docs `e59603b4`).
   `field3d/shared/puffs.ts` bakes one tiling field of billows and gives every fire of the globe the same puff (rolling, sunlit,
   fraying at the edge) and the same torn tongue: volleys (`smoke.ts`), the burning town (`blaze.ts`, instanced cards, one draw),
