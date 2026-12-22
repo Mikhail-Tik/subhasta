@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — the fire of Moscow moves on the Petrovsky palace's horizon (board task L-7, codex-opus).** New
+  `field3d/room/skyfire.ts`: `fabric.ts` takes the `blaze` items out of the still skyline before it is built and draws them live — plumes that
+  rise, bend with the wind, roll and thin, lit red from below, by the sky and by the sun; tongues of flame and their glow. Two draws for all
+  49 fires, a function of the scene's second; places, sizes and wind stay the scene's data (`russian.ts`, `index.ts` untouched). New
+  test `skyfire.test.ts`. Checks: tsc, vitest 761 passed, pack; walk clean on the branch build.
 - **22 Dec 2026: ChronoGlobe — the 1812 screen speaks Russian, with no research notes (board task C-2, P0, Claude, lane «Тексты, источники
   и права»).** Two merges (`7bc6ecf`, `4efdc54`). A screen layer, `tools/screen_1812.py` + `data/research/v72/screen_ru.json`, gives for a
   record and a field the words the screen shows; the quotation in its own language moves into the citation beside it, so nothing read is lost;

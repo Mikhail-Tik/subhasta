@@ -165,7 +165,7 @@
   вместе с человеком; не больше двух вызовов отрисовки сверху (тень и пятно).
 
 ### L-7 P1 Пожар Москвы в «Петровском дворце» движется (находка L0-1)
-- status: claimed
+- status: done · `aec8d53e`
 - owner: codex-opus · 2026-12-22 UTC
 - branch: `codex-opus/L-7-moscow-fire`
 - files: `field3d/room/skyfire.ts` (новый), `field3d/room/fabric.ts`, `chrono/tests/skyfire.test.ts` (новый). Файлы полос F и B не
