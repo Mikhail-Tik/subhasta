@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v91.4 (22 Dec 2026): ChronoGlobe — D-17, the globe's frame no longer depends on how the film came** (Claude, «Скорость и код»; code `83c79435`, docs `5547028e`).
+  `measure` found the globe's picture at a moment different when the clock jumped to it and when it played up to it (0 of 5
+  frames alike; 500-odd pixels along straight lines, up to 26 of 255). The lines were the seams of the fine relief tiles: two tiles
+  of a level meet on one pixel, the later in the list wins it, and the list went by each tile's place in the picture, which
+  depends on the order the film asked for them. `globe/earth.ts` `writeSlots` now orders a level by row and column: 5 of 5 alike.
+  The other D-17 rows were already within budget on main (first screen 1488–1491 KB, titles 14.8 %). Checks: tsc, vitest 1018,
+  pack, measure 1/3 clean, walk 1/3 clean.
 - **23 Dec 2026, night: ChronoGlobe — heads of state by year (board C-15 P0, lane C, Claude).**
   `e24c5ed`, `7c104a0` (docs `60c64ec`). `data/research/v78/reigns_1789_1815.json`: every head of state holds his realm's title for the days
   a page gives (ПСЗ т. 16 and 26, Annual Register 1774–1815, Richardson's Messages and Papers, ADB, РБС, Correspondance de Napoléon),
