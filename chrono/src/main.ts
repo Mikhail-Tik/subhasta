@@ -719,7 +719,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   dock.add({ id: 'hours', label: 'Часы боя', short: 'Часы', order: 30, panel: fieldBar.element, shown: () => fieldBar.active && !filming, hint: 'Фаза этого часа, все фазы по часам, ключ плана',
     open: () => requestAnimationFrame(() => fieldBar.reveal()) });
   dock.add({ id: 'sync', shown: () => !['bastille','senate-1825'].includes(stage.battle?.id ?? ''), label: 'В это же время', short: 'Сейчас', order: 50, more: () => !!stage.battle, panel: () => room?.element ?? roomWait, room: true,
-    hint: 'Что ещё происходило в этот момент: документы, свидетели, отклики со всех мест (клавиша S)',
+    /* S opens it over the globe only: on the ground S is a step back (field3d/shared/keys.ts) */
+    hint: 'Что ещё происходило в этот момент: документы, свидетели, отклики со всех мест (на глобусе — клавиша S)',
     open: roomSheet('sync', { kind: 'day' }), close: () => room?.toggle(false) });
   dock.add({ id: 'library', label: 'Библиотека', order: 60, more: () => true, panel: () => room?.element ?? roomWait, room: true,
     hint: 'Читальный зал: учебник, статьи, архив, атлас эпохи',

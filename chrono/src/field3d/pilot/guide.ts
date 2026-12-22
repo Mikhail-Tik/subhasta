@@ -5,6 +5,7 @@ import { judgeHost } from '../../core/whitelist';
 import { notes, sources } from './evidence';
 import { maxMarkers, worldMarkers } from './markers';
 import { details, views, type View } from './views';
+import { controlsOf } from '../shared/keys';
 
 interface Actions {
   go(view: View): void;
@@ -121,7 +122,6 @@ export function guide(host: HTMLElement, signal: AbortSignal, actions: Actions) 
       line('small', 'Париж · от плана к улице');
       line('h2', 'Что мы знаем');
       line('p', 'V — сверено по документу. S — сведения из публикации или косвенная оценка. U — реконструкция. Метка указывает на сюжет. Точные места людей, звуки, погода и ход дня условны.',sourceDrawer(article));
-      line('p', 'Поверните камеру пальцем или мышью. Сведите пальцы или прокрутите колесо для смены масштаба. Стрелки и WASD — шаг. Капля переключает влажный и сухой варианты.');
       const painting = line('a', 'Сравнить с гравюрой Приёра и Берто →') as HTMLAnchorElement;
       painting.href = '#scene-bastille-1789';
       for (const category of new Set(notes.map(n => n.category))) {
@@ -129,6 +129,10 @@ export function guide(host: HTMLElement, signal: AbortSignal, actions: Actions) 
         for (const n of notes.filter(n => n.category === category))
           line('button', n.title).dataset.note = n.id;
       }
+      /* «Управление»: the keys and the gestures of this place, from the page's one table (field3d/shared/keys.ts) */
+      line('h3', 'Управление');
+      for (const [what, how] of controlsOf('pilot', matchMedia('(pointer: coarse)').matches)) line('p', `${what}: ${how}.`);
+      line('p', 'Капля переключает влажный и сухой варианты.');
     }
     if (!sheet.open) sheet.showModal();
     article.scrollTop = 0;

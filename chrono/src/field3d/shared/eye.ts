@@ -18,6 +18,11 @@
 import * as THREE from 'three';
 
 export const EYE = 1.7;
+/** The keys the eye takes for itself (KeyboardEvent.code): steps, turns, a run, the height of a flight. Each is a row of the one
+ *  table of keys (field3d/shared/keys.ts; tests/keys.test.ts holds the two together). PageUp and PageDown are not among them:
+ *  they step the phases of a battle, in every place that has a battle. */
+export const EYE_CODES: readonly string[] = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyC', 'Space', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'ShiftLeft', 'ShiftRight'];
+const EYE_KEYS = new Set(EYE_CODES);
 
 /** One step of a critically damped spring towards `to`: returns the new value; `v` (velocity) is updated in place. */
 export function spring(x: number, v: { v: number }, to: number, omega: number, dt: number): number {
@@ -217,7 +222,7 @@ export function createEye(canvas: HTMLCanvasElement, signal: AbortSignal, host: 
     if (e.ctrlKey || e.metaKey || e.altKey || (e.target as Element)?.closest('input,select,textarea,dialog,[contenteditable]')) return;
     if (glides.length) hurry = 5;
     /* E is the hand's key in every place (a thing taken up): the eye leaves it alone; the arrows and a drag turn */
-    if (/^(Key[WASDC]|Space|PageUp|PageDown|Arrow(Left|Right|Up|Down)|ShiftLeft|ShiftRight)$/.test(e.code)) {
+    if (EYE_KEYS.has(e.code)) {
       keys.add(e.code);
       goal = null;
       /* the walking keys are the scene's alone (as in the Paris pilot): S must not open the reading room under it, nor the
@@ -436,7 +441,7 @@ export function createEye(canvas: HTMLCanvasElement, signal: AbortSignal, host: 
         const speed = Math.min(36, 3 + 0.4 * Math.max(0, pos.y - eyeY())) * boost;
         const fwd = down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown') + speedZ, side = down('KeyD') - down('KeyA');
         if (land.aboveGround) { const g = land.ground(pos.x, pos.z); if (!landing) wantAlt += g - groundWas; groundWas = g; }
-        if (!landing) wantAlt = THREE.MathUtils.clamp(wantAlt + (down('Space', 'PageUp') - down('KeyC', 'PageDown')) * Math.max(2.5, pos.y * 0.5) * dt
+        if (!landing) wantAlt = THREE.MathUtils.clamp(wantAlt + (down('Space') - down('KeyC')) * Math.max(2.5, pos.y * 0.5) * dt
           + fwd * Math.sin(pitch) * speed * dt, land.ground(pos.x, pos.z) + 0.8, base() + land.ceiling - 0.35);
         const c = Math.cos(yaw), s = Math.sin(yaw), cp = Math.cos(pitch);
         const wx = (side * c - fwd * s * cp) * speed, wz = (-fwd * c * cp - side * s) * speed;
