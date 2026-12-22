@@ -55,6 +55,8 @@ import { evidenceRu, Persons } from './persons';
 import { sourceButton } from '../ui/source';
 import { buildRoads, buildWorks, castleCut, roadMaterial, type Village, worksMaterial, type Work } from './works';
 import './view.css';
+/** a macrotask's pause: the page draws and answers between the stages of a long build (D-8) */
+const breathe = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
 
 export interface FieldViewOptions {
   renderer: THREE.WebGLRenderer;
@@ -351,6 +353,7 @@ export class FieldView {
       const trace = f.line && f.line.length >= 2 ? f.line.map((p) => g.toLocal(p.lat, p.lng)) : undefined;
       return { kind: f.kind === 'fleche' ? 'fleche' : f.kind === 'battery' ? 'lunette' : 'redoubt', x: q.x, z: q.z, yaw: this.facing(q.x, q.z), trace, palisade: /палисад/i.test(f.placed) };
     });
+    await breathe(); if (this.dead) return;   // D-8: the page moves between the stages of the build
     /* the armies of the records, and the smoke of their fire */
     this.army = new Army(this.o.battle, g, crowd, this.o.ix, 1, works);
     for (const t of this.army.ledgerNotes()) { const p = document.createElement('p'); p.textContent = t; this.card.querySelector('.cg-g-how')?.append(p); }
@@ -362,6 +365,7 @@ export class FieldView {
     this.scene.add(this.fire.group);
     this.owned.push(this.fire);
 
+    await breathe(); if (this.dead) return;   // D-8: the page moves between the stages of the build
     /* what grew on it: the reconstruction (cover.ts), cleared at the works and round the villages */
     const local = (f: FieldFeature): { x: number; z: number } => g.toLocal(f.point!.lat, f.point!.lng);
     const placed = this.o.battle.features.filter((f) => f.point);
@@ -371,6 +375,7 @@ export class FieldView {
     const drift = plan?.blazes.find(q => q.drift[0] || q.drift[1])?.drift;
     if (drift) this.wind = [drift[0], drift[1]];
     if (plan?.blazes.length) { this.blaze = new Blaze(g, plan.blazes); this.scene.add(this.blaze.mesh); this.owned.push(this.blaze); }
+    await breathe(); if (this.dead) return;   // D-8: the page moves between the stages of the build
     /* villages: where the plan puts them, else where the cartridge does */
     const villagePts = [
       ...(plan?.villages ?? []).map((v) => ({ x: v.x, z: v.z, r: 200 })),
@@ -416,6 +421,7 @@ export class FieldView {
       }
     }
 
+    await breathe(); if (this.dead) return;   // D-8: the page moves between the stages of the build
     /* the land */
     const u = crowd.uniforms;
     /* the air lies on the field's own valleys: the fog's floor (core/air.ts) on the grid of the heights */
@@ -440,6 +446,7 @@ export class FieldView {
     this.terrainMat = new THREE.ShaderMaterial({ uniforms: terrainUniforms, vertexShader: TERRAIN_VS, fragmentShader: TERRAIN_FS });
     const sideMat = new THREE.ShaderMaterial({ uniforms: { ...terrainUniforms, uSide: { value: 1 } }, vertexShader: TERRAIN_VS, fragmentShader: TERRAIN_FS, side: THREE.DoubleSide });
     const land = new THREE.Mesh(g.surface(), this.terrainMat);
+    await breathe(); if (this.dead) return;   // D-8: the page moves between the stages of the build
     /* the land to the horizon round the square; where there is none, the square's cut sides, as on a museum's relief model */
     if (far) {
       const hz = new Horizon(g, far, terrainUniforms);
@@ -452,6 +459,7 @@ export class FieldView {
       this.scene.add(land, sides);
       this.owned.push(land.geometry, sides.geometry, this.terrainMat, sideMat);
     }
+    await breathe(); if (this.dead) return;   // D-8: the page moves between the stages of the build
     /* the woods near the eye, tree by tree, and the grass at its feet */
     const lightShared = {
       uHeight: u.uHeight!, uHRect: u.uHRect!, uCurve: u.uCurve!, uSun: u.uSun!, uSunColour: u.uSunColour!, uSky: u.uSky!, uGround: u.uGround!,
@@ -581,6 +589,7 @@ export class FieldView {
       if (ct) { tu.uContact!.value = ct.tex; (tu.uContactRect!.value as THREE.Vector4).copy(ct.rect); tu.uContactK!.value = 0.32; this.owned.push(ct.tex); }
     }
 
+    await breathe(); if (this.dead) return;   // D-8: the page moves between the stages of the build
     /* the watercourses the land gathers water in; the roads and arrows of the units (rebuilt with the hour) */
     const lineMat = this.lineMaterial();
     this.owned.push(lineMat);
@@ -623,6 +632,10 @@ export class FieldView {
       this.o.onPerspective?.('');
       this.steer(10);
     }
+    /* D-8: the shaders compiled before the first frame, off the page's thread where the GPU allows it (KHR_parallel_shader_compile):
+       the first frame no longer stops the page while every program of the field is linked */
+    try { await this.o.renderer.compileAsync(this.scene, this.camera); } catch { /* compiled on the first frame instead */ }
+    if (this.dead) return;
     this.layer.classList.add('cg-g-ready');
     this.projection.relief = g;
     this.ready = true;
