@@ -58,8 +58,8 @@ describe('the shadows of people', () => {
     expect(Object.hasOwn(s.sun.shadow, 'updateMatrices')).toBe(false);
   });
   it('puts a spot under every figure, one draw for all', () => {
-    const { people } = stage(), spots = people.mesh.children[0] as THREE.Mesh<THREE.InstancedBufferGeometry>;
-    expect(people.mesh.children.length).toBe(1);
+    const { people } = stage(), laid = people.mesh.children.filter((c) => (c as THREE.Mesh<THREE.InstancedBufferGeometry>).geometry.isInstancedBufferGeometry), spots = laid[0] as THREE.Mesh<THREE.InstancedBufferGeometry>;
+    expect(laid.length).toBe(1);
     expect(spots.geometry.instanceCount).toBe(2);
   });
 });
