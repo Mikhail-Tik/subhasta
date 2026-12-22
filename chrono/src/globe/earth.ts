@@ -77,6 +77,7 @@ export class Earth {
   /** the tiles of levels 2–6 the list has: `k:c_r` → present; null until the list is read */
   private fineList: Set<string> | null = null;
   private fineAsked = false;
+  private looks = 0;
   private readonly listLater = new Later();
   /** may a tile be read: never failed, or its pause after a failure is over */
   private open(t: Tile): boolean { return !t.failed || !!t.later?.ready(performance.now()); }
@@ -265,7 +266,8 @@ export class Earth {
     const rows = this.renderer ? this.renderer.getDrawingBufferSize(this.buffer).y : 1080;
     const perPx = (2 * Math.tan((camera.fov * Math.PI) / 360)) / Math.max(1, rows) / camera.zoom;
     const list = this.fineList;
-    if (this.fine && !this.fineAsked && distanceKm < 9000 && this.listLater.ready(performance.now())) this.askList();
+    /* the list is asked for after the first frames (the first screen does not carry it: the close levels are never wanted that soon) */
+    if (this.fine && !this.fineAsked && distanceKm < 9000 && ++this.looks > 3 && this.listLater.ready(performance.now())) this.askList();
     const GX = 16, GY = 10;
     for (let i = 0; i <= GX; i++) for (let j = 0; j <= GY; j++) {
       this.v.set((2 * i) / GX - 1, (2 * j) / GY - 1, 0.5).unproject(camera);

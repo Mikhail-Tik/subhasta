@@ -23,7 +23,31 @@ export type ShelfName = keyof typeof SHELVES;
  *  on a shelf, not in the first screen's core (≈ 115 KB of 1812's core), and are put back into each chapter, in its own order, when the
  *  shelf comes in. The film, the titles and the strip read none of them. */
 export const CHAPTER_SHELVES = { lessons: ['fgosMarker', 'quizzes'] } as const satisfies Partial<Record<ShelfName, readonly string[]>>;
-type ChapterParts = Record<string, { order: string[]; fields: Record<string, unknown> }>;
+/** Fields of every scene (narrative beat) that only a later view reads: the records behind a scene (its provenance, ≈ 40 KB, and the
+ *  sources only they name) are read by «Связи» and the reading room, which wait for every shelf; the titles show the scene's words. */
+export const BEAT_SHELVES = { synchrony: ['provenance'] } as const satisfies Partial<Record<ShelfName, readonly string[]>>;
+type Part = { order: string[]; fields: Record<string, unknown> };
+type ChapterParts = Record<string, Part & { beats?: (Part | null)[] }>;
+/** a record without the fields a shelf carries; what it gave up goes to `put(shelf, part)` */
+const strip = (x: Record<string, unknown>, table: Partial<Record<ShelfName, readonly string[]>>, put: (shelf: ShelfName, part: Part) => void): Record<string, unknown> => {
+  const kept: Record<string, unknown> = {}, given = new Map<ShelfName, Part>();
+  for (const [k, v] of Object.entries(x)) {
+    const shelf = (Object.entries(table) as [ShelfName, readonly string[]][]).find(([, fields]) => fields.includes(k))?.[0];
+    if (!shelf || v === undefined) { kept[k] = v; continue; }
+    let part = given.get(shelf);
+    if (!part) { part = { order: Object.keys(x), fields: {} }; given.set(shelf, part); }
+    part.fields[k] = v;
+  }
+  for (const [shelf, part] of given) put(shelf, part);
+  return kept;
+};
+/** a record given back its fields, in place and in its own order */
+const restore = (x: Record<string, unknown>, part: Part): void => {
+  const was = { ...x };
+  for (const k of Object.keys(x)) delete x[k];
+  for (const k of part.order) { const v = k in part.fields ? part.fields[k] : was[k]; if (v !== undefined) x[k] = v; }
+  for (const k of Object.keys(was)) if (!(k in x)) x[k] = was[k];
+};
 export const SHELF_NAMES = Object.keys(SHELVES) as ShelfName[];
 
 type Place = Pick<PlaceRef, 'name' | 'coord'>;
@@ -100,12 +124,12 @@ export function cutCartridge(whole: Record<string, unknown>): { core: EraCore; s
   const parts = {} as Record<ShelfName, ChapterParts>;
   if (Array.isArray(whole.chapters)) {
     cartridge.chapters = (whole.chapters as Record<string, unknown>[]).map((c) => {
-      const kept: Record<string, unknown> = {};
-      for (const [k, v] of Object.entries(c)) {
-        const shelf = (Object.entries(CHAPTER_SHELVES) as [ShelfName, readonly string[]][]).find(([, fields]) => fields.includes(k))?.[0];
-        if (!shelf || v === undefined) { kept[k] = v; continue; }
-        const at = ((parts[shelf] ??= {})[String(c.id)] ??= { order: Object.keys(c), fields: {} });
-        at.fields[k] = v;
+      const id = String(c.id);
+      const slot = (shelf: ShelfName) => ((parts[shelf] ??= {})[id] ??= { order: Object.keys(c), fields: {} });
+      const kept = strip(c, CHAPTER_SHELVES, (shelf, part) => { slot(shelf).fields = part.fields; });
+      if (Array.isArray(kept.narrativeBeats)) {
+        const beats = kept.narrativeBeats as Record<string, unknown>[];
+        kept.narrativeBeats = beats.map((b, i) => strip(b, BEAT_SHELVES, (shelf, part) => { const at = slot(shelf); (at.beats ??= new Array(beats.length).fill(null))[i] = part; }));
       }
       return kept;
     });
@@ -149,10 +173,9 @@ export function putShelf(pkg: Record<string, unknown>, shelf: Shelf, order: Read
   if (chapterParts) for (const c of (pkg.chapters ?? []) as Record<string, unknown>[]) {
     const part = chapterParts[String(c.id)];
     if (!part) continue;
-    const was = { ...c };
-    for (const k of Object.keys(c)) delete c[k];
-    for (const k of part.order) { const v = k in part.fields ? part.fields[k] : was[k]; if (v !== undefined) c[k] = v; }
-    for (const k of Object.keys(was)) if (!(k in c)) c[k] = was[k];
+    if (Object.keys(part.fields).length) restore(c, part);
+    const beats = c.narrativeBeats as Record<string, unknown>[] | undefined;
+    part.beats?.forEach((b, i) => { if (b && beats?.[i]) restore(beats[i]!, b); });
   }
   const by = new Map(((pkg.sources ?? []) as SourceRecord[]).map((s) => [s.id, s]));
   for (const s of shelf.sources ?? []) if (!by.has(s.id)) by.set(s.id, s);

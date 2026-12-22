@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { indexEra } from '../src/core/era';
 import { loadEra, openEra } from '../src/core/load';
-import { type Shelf, type ShelfName, CHAPTER_SHELVES, SHELF_NAMES, SHELVES, cutCartridge, putShelf } from '../src/core/shelves';
+import { type Shelf, type ShelfName, BEAT_SHELVES, CHAPTER_SHELVES, SHELF_NAMES, SHELVES, cutCartridge, putShelf } from '../src/core/shelves';
 import { CARTRIDGES } from '../src/data/eras';
 import type { SynchronyCartridge } from '../src/types/chronoglobe';
 
@@ -21,11 +21,15 @@ describe.each(Object.entries(CARTRIDGES))('the cut of %s', (_, raw) => {
     /* each chapter's keys in its own order too, its later fields put back where they stood */
     const keys = (x: Record<string, unknown>) => ((x.chapters ?? []) as Record<string, unknown>[]).map((c) => Object.keys(c).join(','));
     expect(keys(pkg)).toEqual(keys(whole));
+    const beatKeys = (x: Record<string, unknown>) => ((x.chapters ?? []) as { narrativeBeats?: Record<string, unknown>[] }[]).flatMap((c) => (c.narrativeBeats ?? []).map((b) => Object.keys(b).join(',')));
+    expect(beatKeys(pkg)).toEqual(beatKeys(whole));
   });
 
   it('keeps the chapters\' later fields (the exam, the questions) out of the core: the first screen does not carry them', () => {
     for (const [, fields] of Object.entries(CHAPTER_SHELVES)) for (const c of (core.cartridge.chapters ?? []) as Record<string, unknown>[])
       for (const f of fields) expect(c[f], `${String(c.id)}.${f}`).toBeUndefined();
+    for (const [, fields] of Object.entries(BEAT_SHELVES)) for (const c of (core.cartridge.chapters ?? []) as { narrativeBeats?: Record<string, unknown>[] }[])
+      for (const b of c.narrativeBeats ?? []) for (const f of fields) expect(b[f]).toBeUndefined();
   });
 
   it('keeps the shelves\' fields out of the core, but for the documents its scenes quote', () => {
