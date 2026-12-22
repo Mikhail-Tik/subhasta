@@ -1284,7 +1284,7 @@
   в свои части.
 
 ### D-22 P1 `measure` 2/3 красный: четыре сцены 1:1 «не открылись»
-- status: claimed
+- status: done · `ff81d29d` (сборка — `254bbe76`): `measure` 2/3 — every budget holds
 - owner: Claude · поток «Скорость и код» · 2026-12-22 UTC
 - branch: `claude/D-22-measure`
 - files: `chrono/tools/measure.mjs`

@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v91.6 (22 Dec 2026): ChronoGlobe — D-22, `measure` 2/3 green again** (Claude, «Скорость и код»; code `ff81d29d`, docs `254bbe76`).
+  Four 1:1 scenes (Lomonosov, the Main Apothecary, Petrograd, Kyiv) «did not open» in `measure` 2/3, though each opens from its
+  link in 9–11 s: the first page stayed on Borodino's ground at 1:1 and went on drawing it, and with the processor drawing (as
+  here) the views opened after it never got their first frames in 120 s. `tools/measure.mjs` now leaves the ground once its rows
+  are taken. The site itself was not at fault. Checks: measure 2/3 every budget holds (1/3 clean earlier with D-17).
 - **v101 (22 Dec 2026): ChronoGlobe — B-12, the Petrovsky palace after Martens's watercolour** (Claude, thread «Погружение в
   сцены 1812 года»; code `9cf22241`, `1ffc331e`, docs `3d99ed0a`). The watercolour of Christian von Martens, 7 October 1812
   (HStA Stuttgart J 56 Bü 5, CC BY 3.0), seen in Europeana's 400 px thumbnail (the full image's host is closed to our network): its
