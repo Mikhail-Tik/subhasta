@@ -59,9 +59,9 @@
   качество русского и английского текста на экране.
 
 ### C-1 Связь «Тарутино → Малоярославец» без источника
-- status: open
-- owner: —
-- branch: —
+- status: claimed
+- owner: codex-fable · 2026-12-22 UTC
+- branch: `codex-fable/C-1-tarutino-link`
 - files: `data/research/v70/epoch_1789_1815.json`, `chrono/src/data/eras/1812/epoch.generated.json` (через генератор)
 - accept: у связи есть запись библиотеки и место в издании (V или S) — или связь снята; `npx vitest run` зелёный.
 
