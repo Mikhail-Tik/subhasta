@@ -475,7 +475,7 @@
 - accept: полки «Оружие», «Мундиры», «Рода войск» показывают обе стороны и говорят по-русски.
 
 ### C-7 P1 Фазы Бородина и Малоярославца (находки codex-fable F-10, F-11)
-- status: claimed
+- status: done · `b8028d3` (сборка — `0bb42b3`)
 - owner: claude (поток «Тексты, источники и права») · 2026-12-22 UTC
 - branch: `claude/C-7-phases`
 - files: `tools/gen_depth_1812.py`, `tools/screen_1812.py`, `data/research/v72/**`, `data/research/v75/**`, сгенерированные

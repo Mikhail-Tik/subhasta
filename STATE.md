@@ -18,6 +18,18 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — Borodino told once, Maloyaroslavets from the Russian edition (board task C-7, P1, Claude, lane «Тексты,
+  источники и права»); correction to C-4.** `b8028d3` (docs `0bb42b3`). Borodino 32 → 25 phases: Shevardino, the village of Borodino, the
+  flèches and the Uvarov–Platov raid each told once; where sources differ on the hour the phase says so in words, the second source's own words
+  go into its citation; no source names in titles. `screen_1812.apply` can now take a whole list item off («phases/7»: null), after every other
+  edit, so paths keep naming the research's places. Maloyaroslavets: 8 new phases from Bogdanovich vol. 3 (1860), pp. 11–37 (Dorokhov and
+  Fominskoe, Seslavin sees Napoleon, Dokhturov turns through Spasskoe, the main army leaves Tarutino, the battle of 12 (24) Oct till dark),
+  replacing the back-translation from an English page; new layer `data/research/v75/*.json` replaces a battle's phases whole. New test
+  `phases-1812.test.ts`. Known: the Borodino narration (`docs/audio/borodino`, 29 phases) already did not match the 32 phases and now needs a
+  new recording with `tools/narrate.py`. Correction to the C-4 entry below (`4002694`): archive.org's `_page_numbers.json` for Bogdanovich's
+  three volumes is off by one leaf in either direction; every page of the eight lines was re-read from the printed page number on the image
+  (e.g. Tarutino camp p. 360 not 361, 1st Army at Smolensk p. 206 not 205). Rule for this lane: take the page from the image's running head,
+  never from `_page_numbers.json`. Checks: tsc, vitest 885 passed, pack, walk clean.
 - **22 Dec 2026: ChronoGlobe — every chapter asks its own question, «Ставка главнокомандующего» (board N-2 = C-13, lane N,
   Claude).** `2e7ede27` (docs `9bd9bf5a`). 19 questions in the 16 chapters of 1789–1815 (Neman, Borodino and Berezina two each):
   a decision the chapter's scenes record — Ushakov at Corfu, Pratzen, the raft at Tilsit, the ice of the Gulf of Bothnia, Sweden and
