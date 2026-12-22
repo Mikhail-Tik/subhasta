@@ -18,6 +18,20 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v91 (22 Dec 2026): ChronoGlobe — horses in the 1812 scenes; the camp at the Petrovsky palace after Labaume (BOARD B-6, B-7;
+  Claude, thread «Погружение в сцены 1812 года»).** Code `ede4e140`, `5b868f68`, `bc591bf7` (schema 2.14), docs `bbe12f25`.
+  `field3d/room/streets.ts`: a `horse` among the streets' things — standing at rest in a halter, ~1.55 m at the withers, under 8 000
+  triangles, coat from the instance (bay, dark bay, chestnut, black, grey, dun by place), dark mane, tail and lower legs; the head nods
+  and the tail swishes in the vertex shader; one draw for all the horses of a scene. «Петровский дворец»: Labaume 1814 read on the scan
+  (pp. 190, 214, 217, 221–223 checked; the S marks become V): the Petersburg road, twelve bivouac fires, nine horses on a line under
+  seven limes (left of the way to the town, which stays open), five more horses and five wagons in the field, the refugees' cart on
+  the road pulled by men (the soldiers took their horses), one with his bundle and a guardsman selling to him, three soldiers at a drum
+  laid as a table; new things in hand `petr-plate` (porcelain and silver), `petr-tallcap` (the «carnival» of looted dresses),
+  `petr-bundle`; a third egg (a masquerade that ended in a funeral); four camp tents removed (Labaume: a bivouac). Horses also in
+  «Малоярославец» (two teams behind Kozen's guns, M.-D. p. 287), «Тарутино» (Lauriston came «на дрожкахъ», M.-D. part 3 p. 76,
+  checked), «Поклонная гора» (Napoleon «сошелъ съ лошади», M.-D. part 2 p. 523) and «Фили» (ours). Gaps rewritten: no rain yet though
+  Labaume has four days of it; guardsmen stand in for line infantry. Checks: tsc, vitest 1018, pack, walk clean on the branch (first
+  screen 1488 KB). Shots: `shots/immersion/petrovsky-camp-1920.png`, `tarutino-horses-1440.png`, `poklonnaya-horse-1440.png`.
 - **v94 (22 Dec 2026): ChronoGlobe — L-14, ground, stone and metal of the 1:1 scenes** (codex-opus; code `c2ba3059`, docs `211cc333`).
   `field3d/room/textures.ts`: travertine lies in beds with pores along some of them (the Forum was a white sheet of equal dots), trodden
   earth has a rare half-sunk stone, cobbles are rounded and set in sand, marble veins swell and break off, hand-worked metal has no

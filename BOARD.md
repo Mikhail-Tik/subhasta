@@ -166,7 +166,7 @@
 - accept: в каждой сцене не меньше 8 человек за делом по иконографии, с отметкой «реконструкция» и основанием.
 
 ### B-6 P1 Лошади в сценах 1812 года (схема 2.14)
-- status: claimed
+- status: done · `ede4e140`, `5b868f68`, `bc591bf7` (сборка `bbe12f25`); STATE v91; ещё тронут список вещей в `chrono/tests/nature.test.ts`
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
 - branch: `claude/B-6-horses`
 - files: `field3d/room/streets.ts` (вещь набора `horse`, её цвет и движение), `chrono/src/types/sandbox.ts` (тип `Clutter`, схема 2.14), строка `schemaVersion` во всех сценах `data/eras/timemachine/*.ts`, `chrono/tests/sandbox.test.ts`, сцены 1812 года (`fili`, `poklonnaya`, `petrovsky`, `tarutino`, `maloyaroslavets`), их `data/research/*-1812/`
@@ -174,7 +174,7 @@
 - accept: лошадь у коновязи (масть по месту, голова и хвост движутся) одним вызовом отрисовки; лошади у телег, штабов и орудий в пяти сценах 1812 года с основанием; снимки.
 
 ### B-7 P1 «Петровский дворец»: лагерь IV корпуса и беженцы по Лабому
-- status: claimed
+- status: done · `ede4e140` (сборка `bbe12f25`); STATE v91; снимок — `shots/immersion/petrovsky-camp-1920.png`
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
 - branch: `claude/B-6-horses` (вместе с B-6)
 - files: `data/eras/timemachine/petrovsky-1812.ts`, `field3d/room/shapes/**` (новые вещи сцены), `data/research/petrovsky-1812/research.md`
