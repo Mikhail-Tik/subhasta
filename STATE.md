@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v88 (22 Dec 2026): ChronoGlobe — the Moscow militia of 1812 in the figures (BOARD B-3; Claude, thread «Погружение в сцены 1812
+  года»).** `a797123`, docs `2c3b305`. Schema 2.12 (additive, under the author's autonomy of 21 Dec, as 2.9–2.11): dress `militia-1812` —
+  the grey kaftan of peasant cloth to the knee, a sash, long trousers into boots, the cloth cap with its brass cross, the sheepskin rolled
+  on top of a bag on the back, a pike (Viskovatov part 18, the Statute of 15 July 1812, plates 2527–2528). `people.ts` (after L-9): the
+  dress, hat `militiacap`, extra `roll`; a militia pike is carried only standing or on the march and laid down to sit, talk or work. The
+  militia of «Тарутино» wear it (16 figures). All scene files name 2.12. Checks: tsc, vitest (895 passed), pack, walk clean; Tarutino by
+  the kettle at 1920. Not done: the cipher under the cross; an artillery dress for the gunners of «Малоярославец» (still grenadier dress).
 - **22 Dec 2026: ChronoGlobe — places in the edition and one library of sources (board C-8, lane C, Claude).**
   `718f6ef` (docs `138d875`). `tools/gen_depth_1812.py`: no citation says «по странице источника» or gives an offset in a PDF's
   characters any more — a web article is «статья целиком (у веб-страницы нет страниц)», a dictionary is «статья словаря о самом лице»,
