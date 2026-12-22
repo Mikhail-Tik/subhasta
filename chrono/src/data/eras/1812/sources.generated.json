@@ -152,6 +152,16 @@
   "host": "facsimile"
  },
  {
+  "id": "faraday-life-letters-1870-v1",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Г. Бенс Джонс",
+  "title": "Bence Jones H. The Life and Letters of Faraday. Vol. I. Second edition, revised. London: Longmans, Green, and Co., 1870",
+  "year": 1870,
+  "url": "https://archive.org/details/lifelettersoffar01joneiala",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. Письма Фарадея напечатаны по подлинникам, с сокращениями издателя (отточия)."
+ },
+ {
   "id": "gershenzon-batyushkov",
   "sourceType": "memoir",
   "authorOrInstitution": "К. Н. Батюшков",
@@ -475,6 +485,16 @@
   "host": "facsimile"
  },
  {
+  "id": "ricardo-malthus-1887",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Д. Рикардо; изд. Дж. Бонар",
+  "title": "Letters of David Ricardo to Thomas Robert Malthus, 1810–1823. Edited by James Bonar. Oxford: Clarendon Press, 1887",
+  "year": 1887,
+  "url": "https://archive.org/details/lettersofdavidri00ricaiala",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive."
+ },
+ {
   "id": "rocca-memoires-1814",
   "sourceType": "memoir",
   "authorOrInstitution": "А.-Ж.-М. де Рокка (A.-J.-M. de Rocca), гусарский офицер",
@@ -587,6 +607,26 @@
   "url": "https://tile.loc.gov/storage-services/service/ll/llsl/llsl-c12/llsl-c12.pdf#page=89",
   "host": "facsimile",
   "note": "На печатной с. 755 тома II отдельный заголовок главы CII и строка утверждения под её текстом. Постраничный скан того же закона на GovInfo: https://www.govinfo.gov/content/pkg/STATUTE-2/pdf/STATUTE-2-Pg755.pdf"
+ },
+ {
+  "id": "weekly-register-v2-1812",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Х. Найлс (издатель)",
+  "title": "The Weekly Register, containing political, historical, geographical, scientifical, astronomical, statistical, and biographical documents… H. Niles, editor. Vol. II: From March to September 1812. Baltimore: printed and published by the editor, 1812",
+  "year": 1812,
+  "url": "https://archive.org/details/weeklyregister2181balt",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. Балтиморский еженедельник печатал документы войны целиком. Номера страниц в распознанном тексте Internet Archive не совпадают с напечатанными; в записи — напечатанные колонтитулы."
+ },
+ {
+  "id": "weekly-register-v3-1812",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Х. Найлс (издатель)",
+  "title": "The Weekly Register… H. Niles, editor. Vol. III: From September 1812, to March 1813. Baltimore: printed and published by the editor, 1813",
+  "year": 1813,
+  "url": "https://archive.org/details/weeklyregister3181balt",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. В записи — напечатанные колонтитулы страниц."
  },
  {
   "id": "wellington-dispatches-v9",

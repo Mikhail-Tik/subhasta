@@ -587,6 +587,42 @@
    "url": "https://archive.org/details/10621138bsb",
    "host": "facsimile",
    "note": "Постраничная копия экземпляра Баварской государственной библиотеки в Internet Archive. Орфография издания; длинное s передано как s."
+  },
+  "weekly-register-v2-1812": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Х. Найлс (издатель)",
+   "title": "The Weekly Register, containing political, historical, geographical, scientifical, astronomical, statistical, and biographical documents… H. Niles, editor. Vol. II: From March to September 1812. Baltimore: printed and published by the editor, 1812",
+   "year": 1812,
+   "url": "https://archive.org/details/weeklyregister2181balt",
+   "host": "facsimile",
+   "note": "Постраничная копия в Internet Archive. Балтиморский еженедельник печатал документы войны целиком. Номера страниц в распознанном тексте Internet Archive не совпадают с напечатанными; в записи — напечатанные колонтитулы."
+  },
+  "weekly-register-v3-1812": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Х. Найлс (издатель)",
+   "title": "The Weekly Register… H. Niles, editor. Vol. III: From September 1812, to March 1813. Baltimore: printed and published by the editor, 1813",
+   "year": 1813,
+   "url": "https://archive.org/details/weeklyregister3181balt",
+   "host": "facsimile",
+   "note": "Постраничная копия в Internet Archive. В записи — напечатанные колонтитулы страниц."
+  },
+  "ricardo-malthus-1887": {
+   "source_type": "memoir",
+   "author_or_institution": "Д. Рикардо; изд. Дж. Бонар",
+   "title": "Letters of David Ricardo to Thomas Robert Malthus, 1810–1823. Edited by James Bonar. Oxford: Clarendon Press, 1887",
+   "year": 1887,
+   "url": "https://archive.org/details/lettersofdavidri00ricaiala",
+   "host": "facsimile",
+   "note": "Постраничная копия в Internet Archive."
+  },
+  "faraday-life-letters-1870-v1": {
+   "source_type": "memoir",
+   "author_or_institution": "Г. Бенс Джонс",
+   "title": "Bence Jones H. The Life and Letters of Faraday. Vol. I. Second edition, revised. London: Longmans, Green, and Co., 1870",
+   "year": 1870,
+   "url": "https://archive.org/details/lifelettersoffar01joneiala",
+   "host": "facsimile",
+   "note": "Постраничная копия в Internet Archive. Письма Фарадея напечатаны по подлинникам, с сокращениями издателя (отточия)."
   }
  },
  "beats": [
@@ -4248,6 +4284,251 @@
     "status": "confirmed",
     "by": "page image",
     "note": "Сверено по изображениям страниц (листы n504 и n511, колонтитулы «497» и «504»): заголовки и выдержка совпали слово в слово."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "hull-proclamation-sandwich-1812",
+   "chapter": "neman",
+   "region": "washington",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "manifesto",
+   "date_ns": "1812-07-12",
+   "date_precision": "day",
+   "headline": "Генерал Халл — жителям Канады: «Я пришёл защищать, а не вредить»",
+   "context": "12 июля 1812 года, Сэндвич в Верхней Канаде. США воюют с Британией; армия генерала Уильяма Халла вошла в Канаду. Нью-йоркская Evening Post назвала Халла «американским Наполеоном»: его прокламация — «близкая копия» воззваний императора французов.",
+   "excerpt": {
+    "text": "The army under my command has invaded your country, and the standard of Union now waves over the territory of Canada. To the peaceable, unoffending inhabitant, it brings neither danger or difficulty. I come to find enemies, not to make them; I come to protect, not to injure you.",
+    "lang": "en",
+    "speaker": "У. Халл, бригадный генерал",
+    "addressee": "жители Канады",
+    "translation": "Армия под моим командованием вступила в вашу страну, и знамя Союза уже реет над землёй Канады. Мирному, никого не задевающему жителю оно не несёт ни опасности, ни тягот. Я пришёл найти врагов, а не нажить их; я пришёл защищать вас, а не вредить вам.",
+    "translator": "перевод редакции"
+   },
+   "source": "weekly-register-v2-1812",
+   "citation_detail": "Vol. II, p. 357–358: «By William Hull… A Proclamation. Inhabitants of Canada!», под текстом «Head quarters, Sandwich, July 12, 1812»; там же, p. 357 — заметка «Zanesville, July 22, 1812»: армия Халла высадилась в Канаде и заняла Сэндвич; p. 397 — отзыв New-York Evening Post («a proclamation from the American Napoleon… a close copy of the gasconading proclamations… by the emperor of France»).",
+   "flag": "V",
+   "place": {
+    "name": "Сэндвич",
+    "lat": 42.3083,
+    "lng": -83.0717,
+    "modern": "Уинсор (Онтарио, Канада)"
+   },
+   "people": [],
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (листы n364, n365, n404; колонтитулы «357», «358», «397»): выдержка совпала слово в слово («neither danger or difficulty» — так в издании); дата и место — строка под подписью адъютанта на с. 358."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "hull-detroit-capitulation-1812",
+   "chapter": "smolensk",
+   "region": "washington",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "order",
+   "date_ns": "1812-08-16",
+   "date_precision": "day",
+   "headline": "Детройт сдан без боя: приказ генерала Халла",
+   "context": "16 августа 1812 года, Детройт, в дни боёв за Смоленск. Через пять недель после прокламации канадцам Халл сдаёт крепость генерал-майору Броку. Издатель Weekly Register: армия в 2500 человек с 25 орудиями сдалась «без боя».",
+   "excerpt": {
+    "text": "It is with pain and anxiety that brigadier general Hull announces to the north-western army, that he has been compelled from a sense of duty to agree to the following articles of capitulation. Art. I. Fort Detroit, with all the troops, regulars as well as militia, will be immediately surrendered to the British forces…",
+    "lang": "en",
+    "speaker": "У. Халл, бригадный генерал",
+    "addressee": "Северо-Западная армия США",
+    "translation": "С болью и тревогой бригадный генерал Халл объявляет Северо-Западной армии, что чувство долга вынудило его согласиться на следующие статьи капитуляции. Ст. I. Форт Детройт со всеми войсками, регулярными и ополчением, будет немедленно сдан британским силам…",
+    "translator": "перевод редакции"
+   },
+   "source": "weekly-register-v3-1812",
+   "citation_detail": "Vol. III, p. 13: «Head-Quarters, Detroit, Aug. 16, 1812. General Orders», ст. I; там же, в начале страницы — слова издателя: армия «consisting of 2500 men, with 25 pieces of cannon, has surrendered to the British and Indians… without a battle».",
+   "flag": "V",
+   "place": {
+    "name": "Детройт",
+    "lat": 42.3314,
+    "lng": -83.0458
+   },
+   "people": [],
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (лист n20, колонтитул «13»): выдержка и слова издателя совпали слово в слово."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "ricardo-silver-29-aug-1812",
+   "chapter": "borodino",
+   "region": "london",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "letter",
+   "date_ns": "1812-08-29",
+   "date_precision": "day",
+   "headline": "Рикардо — Мальтусу: серебро дороже, чем когда-либо",
+   "context": "29 августа 1812 года, Лондон, — Кутузов принимает армию. Экономист Давид Рикардо пишет экономисту Томасу Мальтусу, просит отвечать на Фондовую биржу и даёт таблицу: унция дублонов подорожала с 4 ф. 15 ш. (ноябрь 1811) до 5 фунтов.",
+   "excerpt": {
+    "text": "The price of dollars yesterday was 6/3½ per oz., higher by one penny than any price ever yet quoted. I should think that a very trifling rise more will send the tokens out of circulation.",
+    "lang": "en",
+    "speaker": "Д. Рикардо",
+    "addressee": "Т. Р. Мальтус",
+    "translation": "Цена долларов вчера была 6 шиллингов 3½ пенса за унцию — на пенни выше, чем когда-либо прежде. Думаю, ещё самый малый подъём — и жетоны уйдут из обращения.",
+    "translator": "перевод редакции"
+   },
+   "source": "ricardo-malthus-1887",
+   "citation_detail": "Письмо XI, «London, 29th August, 1812», p. 23–25: просьба писать на Фондовую биржу и таблица цен золота — p. 24, выдержка — p. 24–25.",
+   "flag": "V",
+   "place": {
+    "name": "Лондон",
+    "lat": 51.5074,
+    "lng": -0.1278
+   },
+   "people": [],
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (листы n50–n52, колонтитулы «23», «24», «25»): выдержка, дата и цифры таблицы совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "faraday-saturn-28-sept-1812",
+   "chapter": "moscow",
+   "region": "london",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "letter",
+   "date_ns": "1812-09-28",
+   "date_precision": "day",
+   "headline": "Фарадей, 21 год: «кольцо Сатурна я видел очень отчётливо»",
+   "context": "28 сентября 1812 года, Лондон; Москва две недели как занята французами. Ученик переплётчика Майкл Фарадей пишет другу Эбботу об опыте с электрической искрой и о Сатурне. Весной он записывал лекции химика Гемфри Дэви.",
+   "excerpt": {
+    "text": "I had a very pleasing view of the planet Saturn last week through a refractor with a power of ninety. I saw his ring very distinctly; 'tis a singular appendage to a planet, to a revolving globe, and I should think caused some peculiar phenomena to the planet within it.",
+    "lang": "en",
+    "speaker": "М. Фарадей",
+    "addressee": "Б. Эббот",
+    "translation": "На прошлой неделе я с большим удовольствием рассматривал планету Сатурн в рефрактор с увеличением в девяносто раз. Его кольцо я видел очень отчётливо; это странный придаток для планеты, для вращающегося шара, и, думаю, он вызывает какие-то особые явления на планете внутри него.",
+    "translator": "перевод редакции"
+   },
+   "source": "faraday-life-letters-1870-v1",
+   "citation_detail": "Vol. I, p. 35–36: седьмое письмо Эбботу, «September 28, 1812» (дата — p. 35, выдержка — p. 36, на полях «Æt. 21»); примечание на p. 35 — записи лекций Дэви, сделанные «весной этого года».",
+   "flag": "V",
+   "place": {
+    "name": "Лондон",
+    "lat": 51.5074,
+    "lng": -0.1278
+   },
+   "people": [],
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (листы n52–n53, колонтитулы «35», «36»): выдержка совпала слово в слово."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "faraday-bookbinder-18-oct-1812",
+   "chapter": "tarutino",
+   "region": "london",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "letter",
+   "date_ns": "1812-10-18",
+   "date_precision": "day",
+   "headline": "Фарадей: «придётся оставить науку тем, у кого есть время и средства»",
+   "context": "18 октября 1812 года, Лондон, — день Тарутинского боя. Ученичество Фарадея кончилось 7 октября; места, на которое он надеялся, он не получил и снова работает переплётчиком. Химик Дэви тем временем выпускает «Начала химической философии».",
+   "excerpt": {
+    "text": "With respect to the progress of the sciences I know but little, and am now likely to know still less; indeed, as long as I stop in my present situation (and I see no chance of getting out of it just yet), I must resign philosophy entirely to those who are more fortunate in the possession of time and means.",
+    "lang": "en",
+    "speaker": "М. Фарадей",
+    "addressee": "Хакстебл",
+    "translation": "О развитии наук я знаю мало, а теперь, видно, буду знать ещё меньше; право, пока я остаюсь в нынешнем положении (а выбраться из него я пока не вижу случая), мне придётся всецело оставить философию [естественные науки] тем, кому больше повезло со временем и средствами.",
+    "translator": "перевод редакции"
+   },
+   "source": "faraday-life-letters-1870-v1",
+   "citation_detail": "Vol. I, p. 44–45: письмо Хакстеблу, «London, October 18, 1812» (дата — p. 44, выдержка, конец ученичества 7 октября и книга Дэви — p. 45).",
+   "flag": "V",
+   "place": {
+    "name": "Лондон",
+    "lat": 51.5074,
+    "lng": -0.1278
+   },
+   "people": [],
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (листы n61–n62, колонтитулы «44», «45»): выдержка совпала слово в слово."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "goethe-zelter-3-nov-1812",
+   "chapter": "maloyaroslavets",
+   "region": "europe",
+   "lens": "literature",
+   "kind": "witness",
+   "form": "letter",
+   "date_ns": "1812-11-03",
+   "date_precision": "day",
+   "headline": "Гёте посылает Цельтеру вторую часть книги о своей жизни",
+   "context": "3 ноября 1812 года, Йена, — день Вяземского сражения. Гёте посылает берлинскому другу, композитору К. Ф. Цельтеру, вторую часть книги о своей жизни. Цельтер ответит 10 ноября: «Ваша книга меня ободрила и наставила».",
+   "excerpt": {
+    "text": "Hier kommt denn auch der zweyte Theil meines wieder aufgefrischten oder aufgewärmten Lebens, wie man es nennen will. Möge er Sie im Ganzen an mich erinnern und im Einzelnen aufregend seyn.",
+    "lang": "de",
+    "speaker": "И. В. Гёте",
+    "addressee": "К. Ф. Цельтер",
+    "translation": "Вот и вторая часть моей заново освежённой — или разогретой, как кому угодно, — жизни. Пусть она в целом напомнит вам обо мне, а в частностях взволнует.",
+    "translator": "перевод редакции"
+   },
+   "source": "goethe-zelter-1833-t2",
+   "citation_detail": "Th. 2, № 183, S. 31: «Jena, den 3. November 1812»; ответ Цельтера — № 184, «Berlin, den 10. November 1812», S. 32 («Ihr Buch hat mich aufgerichtet und erbaut»).",
+   "flag": "V",
+   "place": {
+    "name": "Йена",
+    "lat": 50.9271,
+    "lng": 11.5892
+   },
+   "people": [],
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (листы n36, n37, колонтитулы «31», «32»): выдержка, дата и ответ Цельтера совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "naval-ball-washington-dec-1812",
+   "chapter": "berezina",
+   "region": "washington",
+   "lens": "everyday",
+   "kind": "reflection",
+   "form": "newspaper",
+   "date_ns": "1812-12-08",
+   "date_precision": "day",
+   "headline": "Вашингтон: на бал вносят флаг британского фрегата",
+   "context": "8 декабря 1812 года, Вашингтон, через три дня после того, как Наполеон оставил армию. На балу в честь флота узнают: 25 октября фрегат коммодора Декейтера взял британский «Македониан». Его флаг вносят в зал капитаны Халл и Стюарт.",
+   "excerpt": {
+    "text": "About 9 o’clock a rumor was spread through the assembly, that lieutenant Hamilton, the son of the secretary of the navy, had reached the house, the bearer of the colors of the Macedonian, and dispatches from com. Decatur. The gentlemen crowded down to meet him.",
+    "lang": "en",
+    "speaker": "вашингтонская газета (перепечатка Weekly Register)",
+    "translation": "Около девяти часов по собранию разнёсся слух, что лейтенант Гамильтон, сын морского министра, прибыл в дом с флагом «Македониана» и депешами коммодора Декейтера. Мужчины толпой бросились вниз ему навстречу.",
+    "translator": "перевод редакции"
+   },
+   "source": "weekly-register-v3-1812",
+   "citation_detail": "Vol. III, p. 238: заметка из Вашингтона («was received in this city… on the evening of Tuesday last») о «naval ball»; «Tuesday last» в номере после «Washington, Dec. 10» (четверг) — 8 декабря 1812 года; флаг вносят «capts. Hull and Stewart». P. 237 — бой 25 октября: «the frigate United States, com. Decatur… the British frigate Macedonian, capt. Carden».",
+   "flag": "V",
+   "place": {
+    "name": "Вашингтон",
+    "lat": 38.8899,
+    "lng": -77.009
+   },
+   "people": [],
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (лист n245, колонтитул «238»): выдержка совпала слово в слово; дата бала выведена из «Tuesday last» в заметке после «Washington, Dec. 10» (10 декабря 1812 года — четверг)."
    },
    "evidence": "documented"
   }
