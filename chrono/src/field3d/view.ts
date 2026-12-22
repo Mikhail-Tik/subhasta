@@ -692,6 +692,7 @@ export class FieldView {
     this.airNow = airAt(b, m);
     this.fireNow = fireGlow(this.plan?.blazes ?? [], m);
     const air = airOf(this.sunNow, { smoke: this.airNow.smoke, haze: this.airNow.haze, rain: this.airNow.rain, fire: this.fireNow.k });
+    openTwilight(air);
     if (this.terrainMat) this.terrainMat.uniforms.uRainFilm!.value = Math.min(1, Math.max(0, this.airNow.rain));
     this.lightNow = air;
     // Distances are metres. The shorter urban sightlines need more separation
@@ -713,7 +714,7 @@ export class FieldView {
     const cu = crowd.uniforms, up = Math.max(0, this.sunNow.y), dawn = Math.min(1, Math.max(0, (this.sunNow.y + 0.12) / 0.3));
     (cu.uMist!.value as THREE.Vector4).z = this.airNow.fog;
     (cu.uHaze!.value as THREE.Vector4).z = Math.max(this.airNow.haze, this.airNow.smoke * 0.55);
-    (cu.uMistColour!.value as THREE.Color).copy(air.horizon).lerp(PALE_MIST, 0.5).multiplyScalar(0.72 + 0.38 * dawn);
+    (cu.uMistColour!.value as THREE.Color).copy(air.anti).lerp(air.horizon, THREE.MathUtils.smoothstep(this.sunNow.y, -0.05, 0.06)).lerp(PALE_MIST, 0.5).multiplyScalar(0.72 + 0.38 * dawn);
     /* the haze and the smoke take the cool side of the sky (the warm side comes in as the glow towards the sun, uMistGlow) */
     (cu.uHazeColour!.value as THREE.Color).copy(air.anti).lerp(air.horizon, 0.3).lerp(SMOKE, 0.35).multiplyScalar(0.72 + 0.3 * dawn);
     (cu.uMistGlow!.value as THREE.Color).copy(air.sunColour).multiplyScalar(0.6 * Math.min(1, up * 10));
@@ -2292,6 +2293,19 @@ export class FieldView {
 
 }
 
+/** Twilight as the eye has it: while the sun is a few degrees under the horizon, and in its first minutes over it, the whole bright sky
+ *  lights the ground without a shadow, and men on it see the field — a print lit by the numbers alone keeps the sky and sinks the land
+ *  in black (the dawn of Borodino, BOARD L-28). The light from above and from the ground is lifted then, and only then: nothing in
+ *  the night (the sun under −10°), nothing once it stands at 6.5°: gone
+ *  no later than the sun takes over, or the ground would darken as the morning goes on. */
+export function openTwilight(air: Air): Air {
+  const elev = THREE.MathUtils.radToDeg(Math.asin(THREE.MathUtils.clamp(air.sun.y, -1, 1)));
+  const k = THREE.MathUtils.smoothstep(elev, -10, -3.5) * (1 - THREE.MathUtils.smoothstep(elev, -0.5, 6.5));
+  /* and that light is the blue hour's (the ozone high up takes the yellow out of it): grass does not glow green at dusk */
+  const lift = 1 + 1.12 * k;
+  for (const c of [air.sky, air.bounce]) { c.r *= lift * (1 - 0.02 * k); c.g *= lift * (1 - 0.03 * k); c.b *= lift * (1 + 0.06 * k); }
+  return air;
+}
 /** The print's exposure by the light of the hour, as a cinematographer opens the lens at dusk: the less light falls from the sky
  *  and the sun, the more the print is opened — by a fixed curve of the hour's light, so a frame is the same however it was reached.
  *  The light itself stays the hour's (its colour and the ratio of sky to sun are untouched): the street at 18:30 in September reads
