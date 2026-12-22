@@ -54,7 +54,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   buffers by size and attributes) and prints the most in each place and what stays. Software, quality «high» held: Borodino's ground
   ≈ 150 MB (scene targets 103, canvas 87, textures 46; ≈ 236 at its entry), the globe 140 MB (172 with its close relief); on a GPU
   «auto» draws up to 3.7 Mpx: ≈ 420–450 MB with the globe. The largest waste is the canvas's own 4× antialiasing on a field, where
-  `post.ts` draws into its own antialiased target (≈ 67–118 MB): opened as D-23 (`globe/stage.ts`, lane F). Walks at 2560×1440 and
+  `post.ts` draws into its own antialiased target (≈ 67–118 MB): opened as D-25 (`globe/stage.ts`, lane F; first written as a second D-23). Walks at 2560×1440 and
   1366×768 clean; measure green in all three parts on main.
 - **v103 (22 Dec 2026): ChronoGlobe — L-20, the villages of the field** (codex-opus; code `cc2c6914`, docs `440dcd74`).
   New `field3d/village.ts`: izbas gable-end to the street (crossed log ends, casings, porch, covered yard, gate, wattle-fenced garden, barn,
@@ -76,7 +76,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   Chronicle: Russian-theatre days in both styles. Epoch atlas: Borodino → Moscow and Maloyaroslavets → Berezina passages start at the
   chapters the line steps through; cause/effect lines without repeats (`gen_frame_1812.py`; test `exam-days`). C-17: «в этой сессии» →
   «при проверке» in 12 scenes' source notes; Vienna 1759 «8 (19) августа». vitest 1070, walk clean (first screen 1449 KB).
-- **v91.6 (22 Dec 2026): ChronoGlobe — D-22, `measure` 2/3 green again** (Claude, «Скорость и код»; code `ff81d29d`, docs `254bbe76`).
+- **v91.6 (22 Dec 2026): ChronoGlobe — D-24 (first written as a second D-22), `measure` 2/3 green again** (Claude, «Скорость и код»; code `ff81d29d`, docs `254bbe76`).
   Four 1:1 scenes (Lomonosov, the Main Apothecary, Petrograd, Kyiv) «did not open» in `measure` 2/3, though each opens from its
   link in 9–11 s: the first page stayed on Borodino's ground at 1:1 and went on drawing it, and with the processor drawing (as
   here) the views opened after it never got their first frames in 120 s. `tools/measure.mjs` now leaves the ground once its rows
