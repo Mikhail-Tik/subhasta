@@ -141,7 +141,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   const shade = fabric.shadowBox, reach = shade ? Math.min(200, Math.max(40, Math.hypot(shade.max.x - shade.min.x, shade.max.z - shade.min.z) / 2 + 4)) : 40;
   const shadeCentre = shade ? shade.getCenter(new THREE.Vector3()) : new THREE.Vector3();
   const airScale = THREE.MathUtils.clamp(reach / 80, 1, 2.2);
-  let groundNear = 0.05;
+  /* the exposure of the hour (shared/daylight.ts eye) */
+  let groundNear = 0.05, opened = 1;
   const shafts = buildShafts();
   scene.add(shafts.mesh, shafts.dust);
   const panes = panesOf(data.fabric.parts);
@@ -324,11 +325,11 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
       sun.color.set(0xfff1dc).lerp(new THREE.Color(0xffad62), 0.75 * (1 - THREE.MathUtils.smoothstep(altitude, 3, 24)));
       sun.intensity = altitude > -1 ? l.sun : 0;
       hemi.color.set(0xdde5ec); hemi.groundColor.copy(floorLight); hemi.intensity = l.ambient;
-      scene.environmentIntensity = 0.28;
+      scene.environmentIntensity = 0.28; opened = 1;
     } else {
       sun.color.copy(air.sun); hemi.color.copy(air.sky); hemi.groundColor.copy(air.ground);
       sun.intensity = hemi.intensity = 1;
-      scene.environmentIntensity = air.shine;
+      scene.environmentIntensity = air.shine; opened = air.eye;
     }
     sun.shadow.camera.updateProjectionMatrix();
     fabric.setLight(l.window, 0);
@@ -700,7 +701,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     const { toneMapping, toneMappingExposure } = renderer;
     try {
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.2;
+      /* the thing in hand has its own studio light: the eye closes to it as the thing comes up */
+      renderer.toneMappingExposure = 1.2 * (1 + (opened - 1) * (1 - handK));
       /* the thing in hand is drawn last over a cleared depth: a wall or a table nearer than the hand never cuts it */
       const held = holding && handK > 0.01 ? things.get(holding)?.mesh : undefined;
       if (held) {

@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { Blaze } from '../src/field3d/blaze';
 import type { Ground } from '../src/field3d/ground';
 import { burn } from '../src/field3d/room/atmosphere';
-import { buildOpenFires, buildSmoke } from '../src/field3d/room/smoke';
+import { buildOpenFires, buildSmoke, houseLight, housesAfire } from '../src/field3d/room/smoke';
 import { buildSkyfire, glare, type Stand } from '../src/field3d/room/skyfire';
 import type { OutdoorLight } from '../src/field3d/room/nature';
 import { billow, PUFF_GLSL, puffTile, TILE } from '../src/field3d/shared/puffs';
@@ -73,11 +73,23 @@ describe('a town on fire', () => {
 });
 
 describe('fire lights what is about it', () => {
-  const city = Array.from({ length: 18 }, (_, i) => stand(150 + i * 5, 6000, 230, i)), camp = Array.from({ length: 300 }, (_, i) => stand(100 + i / 2, 1500, 11, i));
+  const city = Array.from({ length: 18 }, (_, i) => stand(150 + i * 5, 6000, 230, i)), camp = Array.from({ length: 300 }, (_, i) => { const s = stand(100 + i / 2, 1500, 11, i); return { ...s, fire: { ...s.fire, height: 9 } }; });   // the low flames of bivouacs, drawn large
   it('a city reddens the night over its own side of the horizon; a camp only blushes', () => {
     const g = glare(city);
     expect(Math.atan2(g.x, -g.z) * 180 / Math.PI).toBeCloseTo(-167.5, 0) ;
     expect(g.k).toBeGreaterThan(0.85); expect(glare(camp).k).toBeLessThan(0.12); expect(glare([]).k).toBe(0);
+  });
+  it('a small town that burns close by lights the night too, and from its own side, whatever camps lie behind the viewer', () => {
+    const g = glare([...Array.from({ length: 36 }, (_, i) => stand(350 + i * 2.4, 280 + i * 20, 10, i)), ...camp]);
+    expect(g.k).toBeGreaterThan(0.5); expect(g.spread).toBeLessThan(1.1);
+    expect(Math.atan2(g.x, -g.z) * 180 / Math.PI).toBeGreaterThan(0); expect(Math.atan2(g.x, -g.z) * 180 / Math.PI).toBeLessThan(60);
+  });
+  it('houses on fire in the street light a man from their side, a bivouac does not count for one', () => {
+    const house = [[-12, -60], [-10, -61], [-13, -58], [-11, -59]].map(([x, z]) => ({ x: x!, z: z!, k: 1.6 })), camp1 = [{ x: 0, z: 0, k: 1 }, { x: 1, z: 1, k: 1 }, { x: 2, z: 0, k: 1 }];
+    const h = housesAfire([...house, ...camp1]);
+    expect(h).toHaveLength(1); expect(h[0]!.x).toBeCloseTo(-11.5); expect(housesAfire(camp1)).toEqual([]);
+    const far = houseLight(h, -11.5, 200), near = houseLight(h, -11.5, -20);
+    expect(near.z).toBeCloseTo(-1); expect(near.k).toBeGreaterThan(0.3); expect(near.k).toBeLessThanOrEqual(1.1); expect(far.k).toBeLessThan(0.02);
   });
   it('by night and not by day; and the sky is dark again when the scene is left', () => {
     const scene = new THREE.Scene(), sun = new THREE.DirectionalLight(0xffffff, 1), s = buildSkyfire(city, { uTime: { value: 3 }, uHaze: { value: new THREE.Color() }, uSkyTop: { value: new THREE.Color() } })!;

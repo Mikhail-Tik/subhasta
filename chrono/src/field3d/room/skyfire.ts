@@ -115,15 +115,20 @@ void main() {
   #include <colorspace_fragment>
 }`;
 
+/** The ground in flames of a fire of the skyline, square metres. A bivouac's fire is drawn larger than it was, so that it is seen from
+ *  afar (the scene's data says so); it is known by its low flame, and gives the light of a couple of metres of burning wood. */
+const flaming = (f: Fire): number => 2 + f.size * f.size * smooth(10, 20, f.height);
 /** How a skyline on fire lights the country about it: the bearing of its middle and how wide it spreads (radians), and how strong it
- *  is — by the ground in flames: 1 for a city, a faint blush for the fires of a camp. */
+ *  is where the viewer stands: the ground in flames over the square of its distance — near 1 for a city burning on the horizon, not much
+ *  less for a small town that burns across the river, a faint blush for the fires of a camp. */
 export function glare(stands: readonly Stand[]): { x: number; z: number; spread: number; k: number } {
-  let X = 0, Z = 0, W = 0, area = 0;
-  for (const { fire } of stands) { const w = fire.size / fire.distance, b = fire.bearing * D2R; X += w * Math.sin(b); Z -= w * Math.cos(b); W += w; area += fire.size * fire.size; }
+  let X = 0, Z = 0, light = 0;
+  const lit = stands.map(({ fire }) => ({ b: fire.bearing * D2R, w: flaming(fire) / fire.distance ** 2 }));
+  for (const { b, w } of lit) { X += w * Math.sin(b); Z -= w * Math.cos(b); light += w; }
   const l = Math.hypot(X, Z) || 1;
   let S = 0;
-  for (const { fire } of stands) { const b = fire.bearing * D2R, off = Math.acos(Math.max(-1, Math.min(1, (X * Math.sin(b) - Z * Math.cos(b)) / l))); S += (fire.size / fire.distance) * off * off; }
-  return { x: X / l, z: Z / l, spread: 0.3 + Math.sqrt(S / (W || 1)), k: Math.min(1, (Math.sqrt(area) / 1000) ** 1.6) };
+  for (const { b, w } of lit) { const off = Math.acos(Math.max(-1, Math.min(1, (X * Math.sin(b) - Z * Math.cos(b)) / l))); S += w * off * off; }
+  return { x: X / l, z: Z / l, spread: 0.3 + Math.sqrt(S / (light || 1)), k: 1 - Math.exp(-light / 0.009) };
 }
 
 export interface Skyfire { group: THREE.Group; dispose(): void }

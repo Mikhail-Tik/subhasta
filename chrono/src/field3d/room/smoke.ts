@@ -106,6 +106,25 @@ export interface OpenFires {
 }
 /** tongues of a bivouac fire; how far its light reaches on the ground, metres; how many of the nearest fires light men and walls too */
 const TONGUES = 6, REACH = 7.5, LAMPS = 2;
+/** A house on fire is laid out as three or more fires within a few paces of one another: the middle of each. */
+export function housesAfire(fires: readonly { x: number; z: number; k: number }[]): { x: number; z: number }[] {
+  const out: { x: number; z: number }[] = [], left = new Set(fires.filter((f) => f.k > 1.2 && f.k < 3));
+  for (const f of left) {
+    const own = [...left].filter((q) => Math.hypot(q.x - f.x, q.z - f.z) < 5);
+    if (own.length < 3) continue;
+    out.push({ x: own.reduce((s, q) => s + q.x, 0) / own.length, z: own.reduce((s, q) => s + q.z, 0) / own.length });
+    own.forEach((q) => left.delete(q));
+  }
+  return out;
+}
+/** The light of the houses on fire where the eye is: the way to them (weighed by nearness) and how strong, by the square of the distance:
+ *  one house fifty metres off lights a face as a bivouac fire does at three paces. Never more than a low sun's. */
+export function houseLight(houses: readonly { x: number; z: number }[], x: number, z: number): { x: number; z: number; k: number } {
+  let X = 0, Z = 0, k = 0;
+  for (const h of houses) { const d = Math.max(12, Math.hypot(h.x - x, h.z - z)), w = 1 / (d * d); X += ((h.x - x) / d) * w; Z += ((h.z - z) / d) * w; k += w; }
+  const l = Math.hypot(X, Z) || 1;
+  return { x: X / l, z: Z / l, k: 1.1 * (1 - Math.exp(-k * 700)) };
+}
 
 /** The living flames of a scene's bivouac fires, and their light: a pool on the ground about each (one draw for all), and two lamps
  *  that stand in the fires nearest the eye, so that the men about them are lit from the fire's side. The streets' kit draws only the
@@ -171,11 +190,17 @@ export function buildOpenFires(clutter: readonly Scatter[], _street: THREE.Objec
   const pools = new THREE.Mesh(disc, pool);
   pools.name = 'Свет костров'; pools.frustumCulled = false; pools.renderOrder = 1;
   const lamps = Array.from({ length: Math.min(LAMPS, fires.filter((f) => f.k < 3).length) }, () => new THREE.PointLight(0xff8a3c, 0, 13, 1.7));
+  const houses = housesAfire(fires), glow = houses.length ? new THREE.DirectionalLight(0xff8540, 0) : null;
   const at = new THREE.Vector3(), lit = fires.filter((f) => f.k < 3);
   /* the nearest fires take the lamps; a lamp fades with the way to its fire, so the change of hands is not seen */
   flames.onBeforeRender = (_r, _s, camera) => {
     at.setFromMatrixPosition(camera.matrixWorld);
     const near = lit.map((f, i) => ({ f, i, d: Math.hypot(f.x - at.x, f.z - at.z) })).sort((a, b) => a.d - b.d), next = near[lamps.length]?.d ?? Infinity;
+    if (glow) {
+      const h = houseLight(houses, at.x, at.z), t = uT.value;
+      glow.target.position.copy(at); glow.position.set(at.x + h.x * 100, at.y + 26, at.z + h.z * 100); glow.target.updateMatrixWorld();
+      glow.intensity = h.k * uNight.value * (0.88 + 0.07 * Math.sin(t * 2.9) * Math.sin(t * 1.3 + 1) + 0.05 * Math.sin(t * 7.7));
+    }
     lamps.forEach((l, i) => {
       const { f, d } = near[i]!, ph = f.x * 1.7 + f.z * 2.3, t = uT.value;
       l.position.set(f.x + 0.05 * Math.sin(t * 7 + ph), f.y + 0.75 * f.k, f.z + 0.05 * Math.cos(t * 6.1 + ph));
@@ -183,10 +208,11 @@ export function buildOpenFires(clutter: readonly Scatter[], _street: THREE.Objec
     });
   };
   group.add(flames, pools, ...lamps);
+  if (glow) group.add(glow, glow.target);
   return {
     group, draws: 2,
     light(l) { uNight.value = 1 - Math.min(1, Math.max(0, (l.day - 0.1) / 0.6)); pools.visible = uNight.value > 0.01; },
     update(t) { uT.value = t; },
-    dispose() { group.removeFromParent(); cards.dispose(); disc.dispose(); flat.dispose(); flame.dispose(); pool.dispose(); lamps.forEach((l) => l.dispose()); puffTile().dispose(); },
+    dispose() { group.removeFromParent(); cards.dispose(); disc.dispose(); flat.dispose(); flame.dispose(); pool.dispose(); lamps.forEach((l) => l.dispose()); glow?.dispose(); puffTile().dispose(); },
   };
 }

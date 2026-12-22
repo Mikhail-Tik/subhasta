@@ -23,7 +23,11 @@ export interface OpenAir {
   top: THREE.Color; horizon: THREE.Color; anti: THREE.Color; fog: THREE.Color;
   /** how strong the painted surroundings show in polish and metal */
   shine: number;
+  /** how far the eye has opened to the dark: the picture's exposure against the day's (1 by day, OPEN once the dusk has gone) — a face and a
+   *  coat are then read across a square, on a projector too, and what a fire lights stands out against what it does not (L-23) */
+  eye: number;
 }
+const OPEN = 1.68;
 
 /** The light in the open with the sun at `dir` (unit, y up). Snow gives the sky's light back from below. */
 export function openAir(dir: THREE.Vector3, snow = false): OpenAir {
@@ -39,5 +43,5 @@ export function openAir(dir: THREE.Vector3, snow = false): OpenAir {
   const shade = muted(linear(air.sky, gain)), ground = linear(air.bounce, gain).lerp(shade, snow ? 0.7 : 0);
   const least = NIGHT.clone().lerp(DUSK, smoothstep(dir.y, -0.23, -0.1));
   for (const k of ['r', 'g', 'b'] as const) { shade[k] = Math.max(shade[k], least[k]); ground[k] = Math.max(ground[k], least[k] * 0.35); }
-  return { sun, sky: shade, ground, top: linear(air.top), horizon: linear(air.horizon), anti: linear(air.anti), fog: linear(air.horizon.clone().lerp(air.anti, 0.6)), shine: 0.07 + 0.18 * (1 - air.night) };
+  return { sun, sky: shade, ground, top: linear(air.top), horizon: linear(air.horizon), anti: linear(air.anti), fog: linear(air.horizon.clone().lerp(air.anti, 0.6)), shine: 0.07 + 0.18 * (1 - air.night), eye: 1 + (OPEN - 1) * (1 - smoothstep(dir.y, -0.12, 0.03)) };
 }

@@ -46,6 +46,11 @@ describe('one light', () => {
     for (let deg = 59.5; deg >= -20; deg -= 0.5) { const now = scene(deg).lit; expect(Math.abs(now - last), `${deg}°`).toBeLessThan(0.12); expect(now).toBeLessThan(last + 0.02); last = now; }
     expect(last).toBeGreaterThan(0.02); expect(last).toBeLessThan(0.05);
   });
+  it('the eye opens to the dark: the day keeps its exposure, the night is read half as light again, without a jump', () => {
+    for (const deg of [60, 30, 10, 3]) expect(openAir(up(deg)).eye).toBe(1);
+    expect(openAir(up(-10)).eye).toBeGreaterThan(1.5); expect(openAir(up(-40)).eye).toBeLessThan(2);
+    let last = 1; for (let deg = 5; deg >= -20; deg -= 0.25) { const e = openAir(up(deg)).eye; expect(e).toBeGreaterThanOrEqual(last); expect(e - last).toBeLessThan(0.08); last = e; }
+  });
   it('the horizon is gold on the sun’s side and cool away from it; snow gives the light back', () => {
     const a = openAir(up(3)), warm = (c: THREE.Color): number => c.r / c.b;
     expect(warm(a.horizon)).toBeGreaterThan(3); expect(warm(a.anti)).toBeLessThan(1);
