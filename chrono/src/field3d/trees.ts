@@ -207,6 +207,7 @@ export class Trees {
         else if (t < nWood + nBush + nYoung) { kind = r3 < 0.65 ? 2 : 3; height = 6 + 5 * r3; }
         else if (t >= total - nGarden) { if (!c.inOrchard(x, z)) continue; kind = 4; height = 5 + 3 * r3; }
         else { kind = r3 < 0.6 ? 2 : 5; height = kind === 2 ? 12 + 8 * r3 : 5 + 4 * r3; }
+        if (g.waterAt(x, z) > 0.4) continue;   /* a town's river (field3d/river.ts) */
         out.push(x, z, height, kind + 0.01 + hash(k * 3.3, t) * 0.98);
       }
     }

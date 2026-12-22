@@ -46,7 +46,7 @@ class Mesh {
   quad(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, d: THREE.Vector3, rgb: [number, number, number], k: number): void { this.tri(a, b, c, rgb, k); this.tri(a, c, d, rgb, k); }
 }
 
-export function buildWorks(g: Pick<Ground, 'heightAt'>, works: Work[], villages: Village[], masonry: Masonry | null = null): THREE.BufferGeometry {
+export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'waterAt'>>, works: Work[], villages: Village[], masonry: Masonry | null = null): THREE.BufferGeometry {
   const m = new Mesh();
   const V = (x: number, y: number, z: number): THREE.Vector3 => new THREE.Vector3(x, y, z);
   /* a rampart along a polyline: a trapezoid in section, its outer side to the front, the ditch a dark band before it */
@@ -396,11 +396,27 @@ export function buildWorks(g: Pick<Ground, 'heightAt'>, works: Work[], villages:
         /* trading rows with an arcade: field3d/city.ts draws them with the town */
       } else if (b.kind === 'bridge' && b.to) {
         /* a deck from bank to bank on piers every ≈ 28 m (the number of spans is a scheme) */
-        const dxx = b.to.x - b.x, dzz = b.to.z - b.z, len = Math.hypot(dxx, dzz) || 1, yaw = Math.atan2(dzz, dxx), n = Math.max(2, Math.round(len / 28));
-        const top = Math.max(g.heightAt(b.x, b.z), g.heightAt(b.to.x, b.to.z)) + 1.5, low = Math.min(g.heightAt(b.x + dxx / 2, b.z + dzz / 2), top - 6) - 2;
+        const L0 = Math.hypot(b.to.x - b.x, b.to.z - b.z) || 1, ux = (b.to.x - b.x) / L0, uz = (b.to.z - b.z) / L0;
+        /* the plan's bridge over the survey's river: where an end of it falls in the water, the deck goes on to the bank */
+        const shore = (e: { x: number; z: number }, s: number): { x: number; z: number } => {
+          let d = 0;
+          while (d < 120 && (g.waterAt?.(e.x + ux * s * d, e.z + uz * s * d) ?? 0) > 0.36) d += 3;
+          return { x: e.x + ux * s * d, z: e.z + uz * s * d };
+        };
+        const e0 = shore(b, -1), e1 = shore(b.to, 1), dxx = e1.x - e0.x, dzz = e1.z - e0.z, len = Math.hypot(dxx, dzz), yaw = Math.atan2(dzz, dxx), n = Math.max(2, Math.round(len / 28));
+        const top = Math.max(g.heightAt(e0.x, e0.z), g.heightAt(e1.x, e1.z)) + 1.5, low = Math.min(g.heightAt(e0.x + dxx / 2, e0.z + dzz / 2), top - 6) - 2;
         const stone = b.h > 0;
-        boxOn(b.x + dxx / 2, b.z + dzz / 2, yaw, -len / 2, len / 2, -b.w / 2, b.w / 2, 0, top - 1.6, top, stone ? WHITE : PLANK, stone ? 3 : 1);
-        for (let i = 1; i < n; i++) boxOn(b.x + (dxx * i) / n, b.z + (dzz * i) / n, yaw, -2.2, 2.2, -b.w / 2 - 1.5, b.w / 2 + 1.5, 0, low, top - 1.6, stone ? WHITE : LOGS, stone ? 3 : 1);
+        boxOn(e0.x + dxx / 2, e0.z + dzz / 2, yaw, -len / 2, len / 2, -b.w / 2, b.w / 2, 0, top - 1.6, top, stone ? WHITE : PLANK, stone ? 3 : 1);
+        for (let i = 1; i < n; i++) boxOn(e0.x + (dxx * i) / n, e0.z + (dzz * i) / n, yaw, -2.2, 2.2, -b.w / 2 - 1.5, b.w / 2 + 1.5, 0, low, top - 1.6, stone ? WHITE : LOGS, stone ? 3 : 1);
+        /* the way up at either end: a filled ramp to the deck, so that no bridge ends in the air (a scheme, as the spans are) */
+        for (const [e, s] of [[e0, -1], [e1, 1]] as const) {
+          const rise = top - g.heightAt(e.x, e.z), run = Math.min(40, Math.max(8, rise * 7)), hw = b.w / 2, rgb = stone ? WHITE : LOGS;
+          const Q = (d: number, side: number, y: number): THREE.Vector3 => V(e.x + ux * s * d - uz * side * hw, y, e.z + uz * s * d + ux * side * hw);
+          const foot = (side: number): number => g.heightAt(e.x + ux * s * run - uz * side * hw, e.z + uz * s * run + ux * side * hw) - 0.1;
+          const a = Q(0, -1, top), c = Q(0, 1, top), p = Q(run, -1, foot(-1)), q = Q(run, 1, foot(1)), a1 = Q(0, -1, low), c1 = Q(0, 1, low);
+          m.quad(a, c, q, p, PLANK, 1); m.quad(p, q, c, a, PLANK, 1);
+          for (const [u, v, w] of [[a, p, a1], [c, q, c1]] as const) { m.tri(u, v, w, rgb, stone ? 3 : 1); m.tri(w, v, u, rgb, stone ? 3 : 1); }
+        }
       } else if (b.poly && b.poly.length >= 3) {
         /* a hall on the plan's own footprint: plastered walls, an iron roof gathered to the middle */
         const n = b.poly.length;

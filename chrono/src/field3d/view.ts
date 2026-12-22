@@ -339,6 +339,7 @@ export class FieldView {
     const [{ heights, marks }, far] = await Promise.all([groundBytes(raw), farRaw.then(readFar)]);
     if (this.dead) return;
     const g = new Ground(this.o.ground, heights, marks);
+    if ((planRaw as { city?: unknown } | null)?.city) g.fitRiver();   // a town's river and its banks, before anything stands on them
     this.ground = g;
     this.owned.push(g);
     this.shadow = new ShadowMap(g);

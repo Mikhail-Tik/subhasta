@@ -22,6 +22,7 @@ import { SURFACE_GLSL as PILOT_SURFACES } from './shared/surfaces';
 import { cityVisits } from './cityVisit';
 import type { Ground } from './ground';
 import type { BlazeSeat, CityLayer, Masonry } from './plan1812';
+import { EDGE, LIFT, riverOf } from './river';
 
 export interface CityCard { kick: string; title: string; lines: { head: string; text: string }[]; evidence: Evidence; evidenceText: string }
 type RGB = [number, number, number];
@@ -126,6 +127,9 @@ const CELL = 24;
 export const FRINGE = 420;
 /* the near detail: tiles of 120 m, shown within 150 m of the eye */
 const TILE = 120, NEAR = 150;
+
+/** the river's share a building may stand at: some eight metres from the water's edge */
+const DRY = 0.38;
 
 export class City {
   readonly group = new THREE.Group();
@@ -628,6 +632,7 @@ export class City {
     const L = t1 - t0;
     if (L < 1.5) return;
     const ox = A.x + ux * t0 + nx * 0.4, oz = A.z + uz * t0 + nz * 0.4;
+    if (this.wet([ox, oz, ox + ux * L, oz + uz * L], ox + ux * L / 2, oz + uz * L / 2)) return;
     const F = new Frame(ox, oz, ux, uz, nx, nz, this.floor(ox + ux * L / 2, oz + uz * L / 2, L / 2));
     const hgt = 2.1 + rnd(seed, t0) * 0.3;
     const keep = geo.ctx;
@@ -968,8 +973,17 @@ export class City {
     }
     return out;
   }
-  /** whether a footprint (x, z pairs) overlaps anything already standing */
+  /** a footprint in the river or at its very edge: the plan's quarters and the survey's river do not agree to the metre, and no house
+   *  of the reconstruction is built in the water (field3d/river.ts) */
+  private wet(foot: number[], x: number, z: number): boolean {
+    if (!this.g.river) return false;
+    if (this.g.waterAt(x, z) > DRY) return true;
+    for (let i = 0; i < foot.length; i += 2) if (this.g.waterAt(foot[i]!, foot[i + 1]!) > DRY) return true;
+    return false;
+  }
+  /** whether a footprint (x, z pairs) overlaps anything already standing, or the river */
   private hits(foot: number[], x: number, z: number): boolean {
+    if (this.wet(foot, x, z)) return true;
     /* Most candidates on a block do not even share a bounding box. Reserve
        polygon tests for neighbours which could actually touch this footprint. */
     let x0 = x, x1 = x, z0 = z, z1 = z;
@@ -1587,10 +1601,6 @@ function polysTouch(A: number[], B: number[]): boolean {
   return false;
 }
 
-/* ───────── the river: one smooth sheet over the measured water ───────── */
-/** The relief's water (marks bit 4) is stepped by its 30-m grid. The sheet: a mesh (S × S per cell of the grid) where
-    the water's blurred share is over a third, its level the local median of the water's own heights (so the river's slope stays,
-    the steps go), lifted 0.3 m; the edge fades by the share. */
 /** The town's material: the works' surfaces and light (field3d/materials.ts), and the fire of the records by the minute — a wooden
     house chars and sags as it burns and glows at night while it burns; a stone house keeps its walls, sooted, and loses its roof.
     Everything is a function of the minute (uMinute) and of the house's own minute of catching (aBurn.x). */
@@ -1708,35 +1718,13 @@ function cityMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMater
   });
 }
 
+/* ───────── the river: one smooth sheet over the measured water ───────── */
+/** The sheet over a town's river as field3d/river.ts reads it: a mesh (S × S per cell of the grid) where the water's share is about
+    a third and more, at the river's level, lifted a little; its edge fades by the share, and the banks rise through it there. */
 export function buildWater(g: Ground, shared: Record<string, THREE.IUniform>, S = 5): THREE.Mesh | null {
-  const { cols, rows } = g, n = cols * rows, wet = new Float32Array(n), lev = new Float32Array(n).fill(NaN);
-  let any = 0;
-  for (let k = 0; k < n; k++) if (g.marks[k]! & 4) { wet[k] = 1; any++; }
-  if (!any) return null;
-  /* the share of water round each point (a 5 × 5 box, twice) and the level: the median of the water's heights within 7 × 7 */
-  const blur = (src: Float32Array): Float32Array => {
-    const out = new Float32Array(n);
-    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-      let s = 0, c = 0;
-      for (let dj = -2; dj <= 2; dj++) for (let di = -2; di <= 2; di++) { const ii = i + di, jj = j + dj; if (ii < 0 || jj < 0 || ii >= cols || jj >= rows) continue; s += src[jj * cols + ii]!; c++; }
-      out[j * cols + i] = s / c;
-    }
-    return out;
-  };
-  const share = blur(blur(wet));
-  const buf: number[] = [];
-  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-    const k = j * cols + i;
-    if (share[k]! < 0.05) continue;
-    buf.length = 0;
-    for (let dj = -3; dj <= 3; dj++) for (let di = -3; di <= 3; di++) {
-      const ii = i + di, jj = j + dj;
-      if (ii < 0 || jj < 0 || ii >= cols || jj >= rows) continue;
-      const q = jj * cols + ii;
-      if (wet[q]) buf.push(g.h[q]!);
-    }
-    if (buf.length) { buf.sort((a, b) => a - b); lev[k] = buf[buf.length >> 1]!; }
-  }
+  const { cols, rows } = g, river = g.river ?? riverOf(g);
+  if (!river) return null;
+  const { share, level: lev } = river;
   const at = (arr: Float32Array, gx: number, gz: number): number => {
     const i = Math.min(cols - 2, Math.max(0, Math.floor(gx))), j = Math.min(rows - 2, Math.max(0, Math.floor(gz))), fx = gx - i, fz = gz - j;
     /* the four corners in a fixed order, without an array a call (this runs for every vertex of the water) */
@@ -1756,7 +1744,7 @@ export function buildWater(g: Ground, shared: Record<string, THREE.IUniform>, S 
     const had = vid.get(key);
     if (had !== undefined) return had;
     const x = g.x0 + gx * g.dx, z = g.z0 + gz * g.dz, L = at(lev, gx, gz);
-    const y = (Number.isNaN(L) ? g.heightAt(x, z) : L) + 0.3 - g.curve * (x * x + z * z);
+    const y = (Number.isNaN(L) ? g.heightAt(x, z) - LIFT : L) + LIFT - g.curve * (x * x + z * z);
     const id = pos.length / 3;
     pos.push(x, y, z); shr.push(at(share, gx, gz));
     vid.set(key, id);
@@ -1792,7 +1780,9 @@ export function buildWater(g: Ground, shared: Record<string, THREE.IUniform>, S 
         vec2 p = vW.xz;
         vec2 grad = riverNormal(p, uTime) * (1.0 - smoothstep(40.0, 700.0, d));
         // Broad swells remain visible beyond the fine, filtered capillary waves.
-        float swell = surfNoise(p * vec2(.094,.32) - vec2(.06,.18)*uTime)-.5;
+        vec2 q = p + 11. * vec2(surfNoise(p * .037 + 3.), surfNoise(p * .037 + 17.));   // no lattice of the noise seen from above
+        float swell = .6 * surfNoise(vec2(q.x*.94 + q.y*.34, q.y*.94 - q.x*.34) * vec2(.094,.32) - vec2(.06,.18)*uTime)
+                    + .4 * surfNoise(vec2(q.x*.64 - q.y*.77, q.y*.64 + q.x*.77) * vec2(.13,.41) + vec2(.11,.07)*uTime) - .5;
         grad += vec2(.037,.081)*swell*(1.-smoothstep(1.,22.,length(fwidth(p))));
         vec3 n = normalize(vec3(grad.x, 1.0, grad.y));
         vec3 v = normalize(uEye - vW);
@@ -1816,8 +1806,9 @@ export function buildWater(g: Ground, shared: Record<string, THREE.IUniform>, S 
         /* Shoreline inferred from the blurred river mask. Approximate its width in
            metres from the local coverage gradient; no extra geometry or surveyed edge. */
         float rate = length(vec2(dFdx(vS), dFdy(vS))) / max(0.001, length(fwidth(p)));
-        float bank = abs(vS - 0.48) / max(rate, 0.002);
-        float foam = foamEdge(bank, surfNoise(p * 1.15 - vec2(uTime * 0.1, 0.0)));
+        float bank = max(0., vS - ${EDGE.toFixed(2)}) / max(rate, 0.002);   // from the bank's own line (field3d/river.ts)
+        float lap = surfNoise(p * .31 + 5.) * .6 + surfNoise(p * 1.15 - vec2(uTime * 0.1, 0.0)) * .4;
+        float foam = foamEdge(bank, lap) * smoothstep(.42, .7, surfNoise(p * .11 + 2.));   // here and there, not a seam all along
         col *= .69 + .31*smoothstep(.1,2.9,bank);
         col = mix(col, sky * 0.90 + uSunColour * 0.24, .42 * foam * (1.0 - smoothstep(25.0, 170.0, d)));
         float a = smoothstep(0.3, 0.55, vS);

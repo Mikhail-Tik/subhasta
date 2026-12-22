@@ -16,6 +16,7 @@ import { AIR_GLSL } from './common';
 import { isGridFile, readGridFile } from './gridfile';
 import { LAND_GLSL, STRIP_GLSL } from './cover';
 import { LAND_MATERIAL_GLSL } from './materials';
+import { fitBanks, riverOf, type River } from './river';
 
 const R_EARTH = 6371008.8;
 
@@ -223,6 +224,23 @@ export class Ground {
       out.push({ cls: l.c, pts: dense });
     }
     return out;
+  }
+
+  /** the river of a town, once its banks are fitted to it (field3d/river.ts) */
+  river: River | null = null;
+  /** Reads the river out of the marks and fits the banks to it: before anything takes a height from this ground. */
+  fitRiver(): void {
+    this.river = riverOf(this);
+    if (this.river && fitBanks(this.h, this.river)) this.heightTex.needsUpdate = true;
+  }
+
+  /** how much of a point is the town's river, 0..1: its edge is at EDGE (field3d/river.ts); 0 where no river is fitted */
+  waterAt(x: number, z: number): number {
+    const s = this.river?.share, c = this.cols;
+    const gx = (x - this.x0) / this.dx, gz = (z - this.z0) / this.dz, i = Math.floor(gx), j = Math.floor(gz), fx = gx - i, fz = gz - j;
+    if (!s || i < 0 || j < 0 || i >= c - 1 || j >= this.rows - 1) return 0;
+    const k = j * c + i, a = s[k]! + (s[k + 1]! - s[k]!) * fx, b = s[k + c]! + (s[k + c + 1]! - s[k + c]!) * fx;
+    return a + (b - a) * fz;
   }
 
   /** A town that draws its own river (field3d/city.ts, buildWater): the relief's water is not hatched as a reservoir.

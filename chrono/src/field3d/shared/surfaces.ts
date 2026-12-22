@@ -63,8 +63,11 @@ export const SURFACE_GLSL = /* glsl */ `
     // Crossing wave trains travel at different phase speeds. The slope of
     // each long wave persists after the short capillary pattern filters out.
     vec2 slope=vec2(wave*.14+curl*.05, wave*.17*coarse+curl*.26+.028*rip)*coarse;
-    float a=cos(dot(worldXZ,vec2(.85,.37))-seconds*1.24);
-    float b=cos(dot(worldXZ,vec2(-.67,.58))-seconds*.83);
+    // Bent and in patches: two even trains would weave a waffle over the
+    // whole river when it is seen from above.
+    float bend=surfNoise(worldXZ*.043+vec2(.02,.05)*seconds), gust=surfNoise(worldXZ*.019-vec2(.03,.01)*seconds+9.);
+    float a=cos(dot(worldXZ,vec2(.85,.37))-seconds*1.24+9.*bend)*(.25+1.1*gust);
+    float b=cos(dot(worldXZ,vec2(-.67,.58))-seconds*.83-7.*bend)*(1.25-gust);
     slope-=(a*vec2(.044,.019)+b*vec2(-.021,.018))*(1.-smoothstep(.6,4.5,span));
     return slope;
   }
