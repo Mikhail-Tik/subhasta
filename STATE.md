@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v92 (22 Dec 2026): ChronoGlobe — L-12, the view through a window** (codex-opus; code `3cf6f8a7`, docs `515f6ac4`).
+  `field3d/room/windowview.ts` (new) draws what stands beyond a pane by the scene's `view`, date and latitude: snow, bare boughs and
+  a paling at Lomonosov's (green hills before), the river under ice and lamps lit after sunset at Mendeleev's, the roofs of a town
+  from the reading room; autumn leaves turn. Panes are clear where the scene has a country of its own (Mikhailovskoe, Yasnaya
+  Polyana, Fili) and mirrors from the street. The scene schema is unchanged. The country is a reconstruction, the houses are not
+  portraits. Pictures `audit/2026-12-22/img/l12-*.jpg`. Checks: tsc, vitest 972, pack, walk clean. B-8 opened: Lomonosov's hearth.
 - **F-7 (22 Dec 2026): one table of keys and gestures; «Управление» in a 1:1 scene and in the pilot (BOARD F-7; codex-fable).**
   `27197f5`, docs `c4eb4b9`. `field3d/shared/keys.ts`: every key and gesture of the page as rows of one table — what the hand
   does (`what`), how with a mouse and keys (`fine`), how with a finger (`coarse`; '' — nothing a finger can do), the key codes,
