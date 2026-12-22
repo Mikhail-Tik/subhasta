@@ -111,6 +111,13 @@ export function mountFinds(host: HTMLElement, ix: EraIndex, finds: Find[], act: 
     /* rings that fall on one another on the screen stand as one: the first not yet opened leads, with a second hair ring for the
        others; opening it hands the lead to the next — a cluster never draws as a scribble of circles */
     const size = 9 + 11 * near, leaders: { x: number; y: number; b: HTMLButtonElement; n: number }[] = [];
+    /* a ring never sits on the words: the chapter's title, the scene's caption, the strip and the line of time keep their room */
+    const words: DOMRect[] = [];
+    for (const w of host.querySelectorAll<HTMLElement>('.cg-title > *, .cg-film > *, .cg-top, .cg-tl')) {
+      const r = w.getBoundingClientRect();
+      if (r.width && r.height && getComputedStyle(w).visibility !== 'hidden') words.push(r);
+    }
+    const onWords = (x: number, y: number): boolean => words.some((r) => x > r.left - rect.left - size && x < r.right - rect.left + size && y > r.top - rect.top - size && y < r.bottom - rect.top + size);
     const order = [...shown].sort((a, b) => Number(found.has(a.id)) - Number(found.has(b.id)));
     for (const f of order) {
       const b = ringOf.get(f.id);
@@ -118,8 +125,8 @@ export function mountFinds(host: HTMLElement, ix: EraIndex, finds: Find[], act: 
       const p = llToVec(f.at.lat, f.at.lng);
       const front = p[0] * eye.x + p[1] * eye.y + p[2] * eye.z > 1;
       v.set(p[0], p[1], p[2]).project(act.camera);
-      const on = front && v.z > -1 && v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1;
       const x = (v.x * 0.5 + 0.5) * rect.width, y = (-v.y * 0.5 + 0.5) * rect.height;
+      const on = front && v.z > -1 && v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1 && !onWords(x, y);
       const lead = on ? leaders.find((l) => Math.hypot(l.x - x, l.y - y) < size + 6) : undefined;
       if (lead) lead.n++;
       b.hidden = !on || !!lead;

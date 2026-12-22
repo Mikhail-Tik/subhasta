@@ -147,3 +147,10 @@
   .rm-steps button{border-radius:6px}
   .rm-coach{border-radius:0 6px 6px 0}
 }
+
+/* A-4: the wash under a scene's titles is a soft round shadow, not a band — over a white sky (Петровский дворец) a band read as a
+   grey smudge; and the titles stand over the things' gold points, so no point sits on the words (Фили) */
+.rm-head{z-index:2}
+.rm-marks{z-index:1}
+.rm-head::before{top:-80px;bottom:-70px;left:-130px;right:-130px;-webkit-mask-image:none;mask-image:none;
+  background:radial-gradient(farthest-side at 50% 50%,rgba(7,9,13,.6),rgba(7,9,13,.46) 40%,rgba(7,9,13,.16) 74%,rgba(7,9,13,0) 100%)}

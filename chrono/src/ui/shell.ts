@@ -267,6 +267,11 @@ export class Shell {
       const r = el.getBoundingClientRect();
       if (r.width && r.height) out.push({ x: r.left - 8, y: r.top - 6, w: r.width + 16, h: r.height + 12 });
     }
+    /* nor in the strip's row at the top, from edge to edge: a town's name level with the tabs reads as one more tab */
+    if (getComputedStyle(this.top).visibility !== 'hidden') {
+      const t = this.top.getBoundingClientRect();
+      if (t.height) out.push({ x: 0, y: 0, w: innerWidth, h: t.bottom + 8 });
+    }
     /* and nothing below the line of time */
     if (getComputedStyle(this.timeline).visibility !== 'hidden') {
       const tl = this.timeline.getBoundingClientRect();
