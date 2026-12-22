@@ -154,10 +154,11 @@ const GENERAL = FIGURE + 'Генеральский мундир — по лис�
 const GENERAL_AT = () => at('viskovatov-10', 'рис. 1307 «Штаб-офицер и генерал гренадерских полков, 1807–1811»');
 const SOLDIER = FIGURE + 'Шинель, кивер, перевязи, ранец и ружьё — по листу Висковатова «Гренадер, 1809» (ч. 10, рис. 1314). ';
 const SOLDIER_AT = () => at('viskovatov-10', 'рис. 1314 «Гренадер, 1809»');
-const GUNNER = FIGURE + 'Мундира артиллериста у фигур пока нет: канонир одет по листу гренадера (Висковатов, ч. 10, рис. 1314) — приближение. ';
+const GUNNER = FIGURE + 'Мундир, кивер с белым султаном, чакчиры с красными лампасами, перевязь и сабля — по листу Висковатова «Канонир Гвардейской Конной Артиллерии, 1812–1814» (ч. 16, рис. 2189; с. 19). ';
+const GUNNER_AT = () => at('viskovatov-16', 'с. 19; рис. 2189 «Канонир Гвардейской Конной Артиллерии, 1812–1814»');
 
 export const maloyaroslavets1812: RoomScene = {
-  schemaVersion: '2.12',
+  schemaVersion: '2.13',
   id: 'maloyaroslavets-1812',
   place: 'Малоярославец',
   title: 'Малоярославец: у Калужской заставы',
@@ -345,6 +346,8 @@ export const maloyaroslavets1812: RoomScene = {
       title: '1812 год на карте Российской Империи: виртуальная выставка. Раздел «Где остановилось завоевание мира» (© 2011)', url: 'https://www.1812panorama.ru/virtual/maloiarosl.html' },
     { id: 'viskovatov-10', sourceType: 'academic_monograph', host: 'facsimile', authorOrInstitution: 'А. В. Висковатов', year: 1900,
       title: 'Историческое описание одежды и вооружения российских войск. Изд. 2-е. Ч. 10. СПб., 1900', url: 'https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij12' },
+    { id: 'viskovatov-16', sourceType: 'academic_monograph', host: 'facsimile', authorOrInstitution: 'А. В. Висковатов', year: 1901,
+      title: 'Историческое описание одежды и вооружения российских войск. Изд. 2-е. Ч. 16. СПб., 1901 (отд. XLII «Гвардейская Конная Артиллерия», с. 15–21)', url: 'https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij16' },
   ],
   view: 'street',
   roads: [
@@ -393,14 +396,14 @@ export const maloyaroslavets1812: RoomScene = {
       id: `staff-${i + 1}`, space: 'gate', dress: 'general-1812' as const, pose, at: [x, z] as [number, number],
       turn: i === 0 ? facing([x, z], [-4.4, -6.6]) : facing([x, z], [-2, -60]), height: 1.72 + i * 0.03,
       note: ours('Генералы и офицеры при Кутузове.', GENERAL + '«Тщетно упрашивали его удалиться из-под выстрелов» (с. 288); кто был рядом вечером, не записано.', GENERAL_AT(), MD('288')) })),
-    { id: 'kozen', space: 'gate', dress: 'general-1812', pose: 'talk', at: [-2.4, -11.6], turn: facing([-2.4, -11.6], [0, -54]), height: 1.76,
-      note: once('Полковник Козен у своих орудий.', FIGURE + 'Офицер в общем мундире по листу Висковатова (ч. 10, рис. 1307): мундира гвардейской конной артиллерии у фигур нет. Козен у заставы — Михайловский-Данилевский, ч. 3, с. 287; его место наше.', GENERAL_AT(), MD('287')) },
+    { id: 'kozen', space: 'gate', dress: 'guard-horse-officer-1812', pose: 'talk', at: [-2.4, -11.6], turn: facing([-2.4, -11.6], [0, -54]), height: 1.76,
+      note: once('Полковник Козен у своих орудий.', FIGURE + 'Мундир офицера гвардейской конной артиллерии — по листу Висковатова «Обер-офицер Гвардейской Конной Артиллерии, 1812–1824» (ч. 16, рис. 2190); полковничьих отличий на этом листе нет. Козен у заставы — Михайловский-Данилевский, ч. 3, с. 287; его место наше.', at('viskovatov-16', 'с. 18–19; рис. 2190 «Обер-офицер Гвардейской Конной Артиллерии, 1812–1824»'), MD('287')) },
     /* the gunners: two at each gun */
     ...([[-10, -13], [-5, -14], [4.6, -14], [9.8, -13]] as [number, number][]).flatMap(([gx, gz], g) => [0, 1].map((k) => {
       const x = gx + (k ? 0.95 : -0.95), z = gz + (k ? 1.6 : 0.4);
-      return { id: `gunner-${g + 1}-${k + 1}`, space: 'gate', dress: 'grenadier-1812' as const, pose: (k ? 'work' : 'stand') as 'work' | 'stand',
+      return { id: `gunner-${g + 1}-${k + 1}`, space: 'gate', dress: 'guard-horse-gunner-1812' as const, pose: (k ? 'work' : 'stand') as 'work' | 'stand',
         at: [x, z] as [number, number], turn: k ? facing([x, z], [gx, gz]) : facing([x, z], [gx, -54]), height: 1.7 + ((g + k) % 3) * 0.04,
-        note: ours('Канонир у орудия.', GUNNER + 'Орудия у заставы — Михайловский-Данилевский, ч. 3, с. 287.', SOLDIER_AT(), MD('287')) };
+        note: ours('Канонир у орудия.', GUNNER + 'Орудия у заставы — Михайловский-Данилевский, ч. 3, с. 287; что при них стояли канониры гвардейской конной артиллерии, которой командовал Козен, — наше допущение.', GUNNER_AT(), MD('287')) };
     })),
     /* Borozdin's corps goes into the town to relieve the tired troops; men come back out of it */
     ...[0, 1, 2, 3, 4, 5, 6, 7].map((k) => {
@@ -418,15 +421,15 @@ export const maloyaroslavets1812: RoomScene = {
     }),
     /* two men carry rounds from the carts to the guns */
     ...([[7.4, 8.4, -8.8], [-5.4, 7.6, -9.4]] as [number, number, number][]).map(([x, z, z1], k) => ({
-      id: `carrier-${k + 1}`, space: 'gate', dress: 'grenadier-1812' as const, pose: 'walk' as const, at: [x, z] as [number, number],
+      id: `carrier-${k + 1}`, space: 'gate', dress: 'guard-horse-gunner-1812' as const, pose: 'walk' as const, at: [x, z] as [number, number],
       path: [[x, z1]] as [number, number][], turn: 0, height: 1.72,
-      note: ours('Подносят заряды к орудиям.', GUNNER + 'Наше допущение.', SOLDIER_AT()) })),
+      note: ours('Подносят заряды к орудиям.', GUNNER + 'Наше допущение.', GUNNER_AT()) })),
   ],
   gaps: [
     'Лица не изображены: Кутузов, генералы, Козен, канониры и солдаты — фигуры эпохи, не портреты.',
     'Облик Малоярославца 1812 года, Калужской заставы, улиц, домов и церквей по источнику не установлен; всё это — допущение по типу уездного города.',
     'Мёртвых и раненых, лежавших у заставы «грудами» (с. 287), сцена не показывает.',
-    'Мундира конной артиллерии у фигур нет: канониры одеты по листу гренадера.',
+    'Канониры и Козен одеты по листам Висковатова (ч. 16, рис. 2189, 2190); как они были одеты в походе вечером 12 октября, источники сцены не говорят.',
     'Орудие, картечный заряд, пальник и штык — по типу эпохи: их устройство в прочитанных источниках не описано.',
     'План № 61 мы видели в скане, но на ящике лежит наша упрощённая схема, не копия плана.',
     'Сколько раз за день город переходил из рук в руки, источники считают по-разному: у Михайловского-Данилевского — пять раз до 11 часов утра и «в 6-й раз» днём (с. 284, 286), в энциклопедии — 8 раз по официальным данным.',

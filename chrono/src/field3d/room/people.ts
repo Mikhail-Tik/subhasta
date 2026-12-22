@@ -28,7 +28,9 @@ export const POSES: Record<Pose, number> = { stand: 0, walk: 1, talk: 2, work: 3
 type Hat = 'none' | 'wig' | 'tricorne' | 'tophat' | 'cap' | 'peakcap' | 'papakha' | 'helmet' | 'bonnet' | 'kerchief' | 'hood' | 'bescozyrka' | 'band'
   | 'furcap' | 'skufia' | 'bicorne' | 'kiver' | 'bearskin'
   /* 2.12: the cloth cap of the militia of 1812 with its brass cross in front */
-  | 'militiacap';
+  | 'militiacap'
+  /* 2.13: the kiver of 1812, flaring to its top, with the eagle on crossed guns, cords and a tall plume */
+  | 'kiver1812';
 type Hem = 'hip' | 'knee' | 'calf' | 'ankle' | 'none';
 interface DressSpec {
   palette: [number, number, number];
@@ -48,11 +50,16 @@ interface DressSpec {
        own accent (the red wool of a grenadier, the gold of an officer) */
     | 'lapels' | 'embroidery' | 'fringe-epaulettes'
     /* 2.12: the militia's sheepskin rolled on top of a canvas bag on the back */
-    | 'roll')[];
+    | 'roll'
+    /* 2.13: a coat buttoned in two rows; braid loops on the collar and cuffs (in the dress's accent); red stripes down the trousers;
+       one white belt over the left shoulder to the pouch behind the right hip; the waist belt and the sabre */
+    | 'doublebreast' | 'loops' | 'lampas' | 'pouchbelt' | 'sabre')[];
   /** the colour of the collar and the cuffs (the regiment's facings), where it differs from the coat */
   facing?: number;
   /** how far round a tailed coat's skirt goes, as a part of the full turn (the front is open between its ends); default .7 */
   tailSpan?: number;
+  /** the colour of the shoulder straps, where it differs from the facings */
+  strap?: number;
 }
 const SKIN = 0xc99b7c, DARK = 0x24211f, LIGHT = 0xe6e0d2;
 const SILVER = 0xcfd0cc, STEEL = 0x8c8f94, WALNUT = 0x5a3a22, BRASS = 0xb89a4c, BLACK = 0x1c1a18;
@@ -112,6 +119,16 @@ export const DRESSES: Record<Dress, DressSpec> = {
      rolled on top of the bag on the back; a pike (the foot Cossacks of the militia had pikes; Viskovatov). The pike is left out when
      the warrior sits or works with his hands */
   'militia-1812': { palette: [0x7d786a, 0x6e695e, 0x8a3a2a], hem: 'knee', flare: 0.09, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'militiacap', hair: 0x5a4030, beard: true, extras: ['sash', 'boots', 'roll', 'spear'] },
+  /* 2.13: the Guard horse artillery of 1812 (Viskovatov, part 16, «Гвардейская Конная Артиллерия»). Since 2 Feb 1811 the kiver of the
+     Guard foot artillery with a white hair plume, black and orange at its root, dark-green trousers (chakchiry) with red stripes and
+     the uhlans' boots, the uhlans' sabre; from January 1812 the low collar hooked in front with red piping round it and the cuffs,
+     the new braid of the lower ranks (p. 19). The coat dark green and double-breasted (single-breasted only from June 1814, p. 20), its
+     collar and cuffs black (1801: «съ воротникомъ и обшлагами изъ чернаго трипа или чернаго плиса», p. 5), red straps on both
+     shoulders (1808–1809, p. 18). A gunner — plate 2189 «Канониръ Гвардейской Конной Артиллерiи, 1812–1814»: the white pouch belt
+     over the left shoulder, the white waist belt and the sabre. An officer — plate 2190 «Оберъ-офицеръ …, 1812–1824»: the gold
+     epaulettes and embroidery, the silver sash, the sabre */
+  'guard-horse-gunner-1812': { palette: [0x1e3126, 0x1b2b22, 0xc19a45], facing: 0x18181a, strap: 0xa3302a, tailSpan: 0.32, hem: 'knee', flare: 0.03, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'kiver1812', hair: 0x4a3626, extras: ['tails', 'doublebreast', 'standcollar', 'straps', 'loops', 'pouchbelt', 'sabre', 'lampas', 'boots', 'moustache'] },
+  'guard-horse-officer-1812': { palette: [0x1e3126, 0x1b2b22, 0xc9a24a], facing: 0x18181a, tailSpan: 0.32, hem: 'knee', flare: 0.03, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'kiver1812', hair: 0x4a3a2e, extras: ['tails', 'doublebreast', 'standcollar', 'loops', 'epaulettes', 'scarf', 'sabre', 'lampas', 'boots'] },
   /* the Grande Armée of 1812 (the 1812 cartridge's uniform records): a foot grenadier of the Old Guard — the blue coat with white
      lapels, red epaulettes, the bearskin, white breeches and gaiters to the knee, crossed white belts, the musket of 1777 (Musée de
      l'Armée; J.-F. Brun); the green coat of a colonel of the Guard's mounted chasseurs with gold epaulettes and the plain hat without
@@ -190,7 +207,18 @@ function dress1812(d: DressSpec, fig: Figure, k: Tools): void {
     add(new THREE.CylinderGeometry(0.0655 * s, 0.0655 * s, 0.004 * s, 16, 1, true).scale(1, 1, 0.92).translate(0, (neck + 0.003) * s, 0.004 * s), 0x111111, ROOT);
     if (has('bullion')) add(new THREE.TorusGeometry(0.068 * s, 0.006 * s, 5, 18).rotateX(Math.PI / 2).scale(1, 1, 0.92).translate(0, (neck - 0.02) * s, 0.004 * s), accent, ROOT);
   }
-  if (has('straps')) for (const side of [-1, 1]) add(new THREE.BoxGeometry(0.11 * s, 0.012 * s, 0.05 * s).rotateZ(-side * 0.42).translate(side * 0.125 * s, (shoulder + 0.02) * s, 0), facing, ROOT);
+  if (has('straps')) for (const side of [-1, 1]) add(new THREE.BoxGeometry(0.11 * s, 0.012 * s, 0.05 * s).rotateZ(-side * 0.42).translate(side * 0.125 * s, (shoulder + 0.02) * s, 0), d.strap ?? facing, ROOT);
+  if (has('doublebreast')) {
+    /* the coat buttoned in two rows from the waist to the breast, the rows a little wider apart at the top */
+    for (let i = 0; i < 6; i++) for (const side of [-1, 1]) {
+      const y = waist + 0.04 + i * 0.057, x = side * (0.047 + 0.006 * i);
+      add(ball(0.0085, V(x, y, front(y, -0.006)), 1, 1, 0.6, 6), accent, ROOT);
+    }
+  }
+  if (has('loops') && has('standcollar')) for (const side of [-1, 1]) {
+    /* two loops of braid on each side of the collar's front (gold embroidery on an officer's) */
+    for (const dy of [-0.024, -0.05]) add(new THREE.BoxGeometry(0.03 * s, 0.008 * s, 0.006 * s).rotateY(side * 0.62).translate(side * 0.038 * s, (neck + dy) * s, -0.05 * s), accent, ROOT);
+  }
   if (has('lapels')) {
     /* white lapels on the breast of the coat, from the collar to the waist, their edge buttoned */
     const g = new THREE.CylinderGeometry(0.17 * s, 0.14 * s, (shoulder - 0.06 - (waist + 0.04)) * s, 12, 1, true, Math.PI - 0.42, 0.84)
@@ -248,6 +276,24 @@ function dress1812(d: DressSpec, fig: Figure, k: Tools): void {
     add(ball(0.016, V(0.17, waist - 0.035, 0.055), 1, 1, 0.4, 8), BRASS, ROOT);
     add(limb(0.014, 0.012, V(-0.19, waist - 0.04, 0.05), V(-0.21, 0.5, 0.15), 6), 0x2a1f18, ROOT);
     add(limb(0.012, 0.012, V(-0.188, waist - 0.04, 0.05), V(-0.185, waist + 0.02, 0.035), 5), BRASS, ROOT);
+  }
+  if (has('pouchbelt')) {
+    /* the white pouch belt over the left shoulder to the black pouch behind the right hip, its brass plate */
+    add(put(strapOn(-1, 0.05)), 0xe9e6de, ROOT);
+    add(put(softBox(0.17, 0.12, 0.055).rotateY(-0.5).translate(0.16, waist - 0.035, 0.1)), BLACK, ROOT);
+    add(ball(0.018, V(0.192, waist - 0.03, 0.135), 1, 1, 0.4, 8), BRASS, ROOT);
+  }
+  if (has('sabre')) {
+    /* the white waist belt with its brass clasp; the curved sabre in its steel scabbard at the left hip, hanging back (laid aside by
+       one who sits) */
+    add(put(band(waist + 0.005, 0.038, 0.012, fig.at[0] + fig.at[1])), 0xe9e6de, ROOT);
+    add(ball(0.016, V(0, waist + 0.005, front(waist, 0.012)), 1.3, 0.8, 0.5, 8), BRASS, ROOT);
+    if (fig.pose !== 'sit' && fig.pose !== 'write') {
+      add(limb(0.012, 0.011, V(-0.168, waist - 0.07, 0.02), V(-0.19, 0.62, 0.1), 6), STEEL, ROOT);
+      add(limb(0.011, 0.008, V(-0.19, 0.62, 0.1), V(-0.2, 0.3, 0.24), 6), STEEL, ROOT);
+      add(limb(0.008, 0.006, V(-0.163, waist - 0.07, 0.01), V(-0.15, waist + 0.05, -0.045), 5), BRASS, ROOT);
+      add(limb(0.006, 0.006, V(-0.152, waist + 0.03, -0.04), V(-0.168, waist - 0.075, -0.005), 4), BRASS, ROOT);
+    }
   }
   if (has('roll')) {
     /* a canvas bag high on the back, the sheepskin rolled across its top: «полушубки овчинные носить скатанные сверху ранца» */
@@ -318,6 +364,8 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
     /* the top of a boot stands off the leg */
     if (has('boots')) add(put(limbOf([side * hipX * 0.9, 0.4, 0.009], [side * hipX * 0.88, 0.33, 0.012], [[0, 0.0655, 0.0705, 0], [1, 0.059, 0.065, 0]], { rings: 3 })), DARK, sh, jh, jk);
     if (has('jackboots')) add(put(bootTop(side * hipX * 0.93, 0.004, knee)), DARK, sh, jh, jk);
+    /* the red stripe down the outer seam of the trousers, to the top of the boot */
+    if (has('lampas')) add(put(limbOf([side * (hipX + 0.066), hip - 0.04, 0], [side * (hipX * 0.92 + 0.049), knee - 0.02, 0.005], [[0, 0.011, 0.012, 0], [1, 0.0095, 0.011, 0]], { rings: 4, seg: 6 })), 0xa3302a, th, jh, jk);
     /* breeches are buttoned below the knee, over the stocking */
     else if (close && d.shin !== 'skin' && !boots) add(put(limbOf([side * hipX * 0.92, knee + 0.012, 0.005], [side * hipX * 0.91, knee - 0.062, 0.007], [[0, 0.056, 0.059, 0], [0.7, 0.0565, 0.0605, 0.003], [1, 0.0545, 0.06, 0.004]], { rings: 5 })), tone(d.thigh), sh, jh, jk);
   }
@@ -382,6 +430,8 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
     for (const g of hand([w[0], w[1] + 0.008, w[2]], side, grips ? 1 : fig.pose === 'carry' || fig.holds ? 0.45 : fig.pose === 'write' && !L ? 0.7 : 0.12 + 0.2 * ((index * 0.37 + side * 0.21) % 1 + 1) % 1)) add(put(woman ? g.translate(-w[0], -w[1], -w[2]).scale(0.88, 0.94, 0.88).translate(w[0], w[1], w[2]) : g), skin, fo, js, je);
     if (d.forearm !== 'skin' && d.forearm !== 'outer' && d.hem !== 'none') add(new THREE.TorusGeometry(0.038 * s, 0.01 * s, 5, 12).rotateX(Math.PI / 2).translate(jw.x, jw.y + 0.03 * s, jw.z), accent, fo, js, je);
     if (d.facing !== undefined) add(put(limbOf([w[0] * 0.995, w[1] + 0.088, w[2] + 0.002], [w[0], w[1] + 0.006, w[2]], [[0, 0.0445, 0.0465, 0], [0.12, 0.0455, 0.0475, 0], [1, 0.0425, 0.0445, 0]], { rings: 4 })), d.facing, fo, js, je);
+    /* two loops of braid on the outer side of each cuff */
+    if (d.facing !== undefined && has('loops')) for (const dz of [-0.016, 0.016]) add(new THREE.BoxGeometry(0.006 * s, 0.05 * s, 0.009 * s).translate((w[0] + side * 0.046) * s, (w[1] + 0.047) * s, (w[2] + dz) * s), accent, fo, js, je);
     if (L && d.extras.includes('armband')) add(put(limbOf([side * (shoulderX + 0.012), shoulder - 0.12, 0.004], [side * (shoulderX + 0.02), shoulder - 0.2, 0.006], [[0, 0.057, 0.061, 0], [1, 0.0545, 0.058, 0]], { rings: 3 })), accent, up, js);
     if (L && d.extras.includes('shield')) {
       /* a round shield, a little domed, its rim and its boss */
@@ -449,6 +499,31 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
       for (const k of [-1, 0, 1]) hat(new THREE.ConeGeometry(0.009 * s, 0.05 * s, 6).rotateZ(-k * 0.45).translate(k * 0.016 * s, (y0 + 0.125) * s, -0.117 * s), BRASS);
       hat(ball(0.042, V(0, y0 + 0.37, -0.03), 0.75, 4.2, 0.75, 10), 0x141210);
       hat(limb(0.012, 0.01, V(0, y0 + 0.19, -0.04), V(0, y0 + 0.24, -0.035), 6), 0x141210);
+      break;
+    }
+    case 'kiver1812': {
+      /* the kiver of 1812 (Viskovatov, part 16, p. 11: «съ большимъ разваломъ или расширенiемъ къ верху»; plate 2189): a black drum
+         flaring to its flat top, the peak, the brass eagle on crossed guns in front, the cords across it, the brass chin scales; the
+         white hair plume of the Guard horse artillery, black and orange at its root (2 Feb 1811, p. 19) */
+      const y0 = headY + 0.025, H = 0.19;
+      const prof = [0, 0.25, 0.5, 0.75, 1].map((u) => new THREE.Vector2((0.103 + 0.026 * u ** 1.7) * s, u * H * s));
+      hat(new THREE.LatheGeometry(prof, 20).scale(1, 1, 1.06).translate(0, y0 * s, 0.008 * s), BLACK);
+      hat(new THREE.CylinderGeometry(0.129 * s, 0.129 * s, 0.01 * s, 20).scale(1, 1, 1.06).translate(0, (y0 + H) * s, 0.008 * s), 0x2a2622);
+      hat(new THREE.CylinderGeometry(0.105 * s, 0.105 * s, 0.01 * s, 14, 1, false, Math.PI * 0.62, Math.PI * 0.76).scale(1, 1, 1.2).rotateX(0.32).translate(0, (y0 + 0.012) * s, -0.02 * s), BLACK);
+      /* the eagle: its body and spread wings above two crossed barrels */
+      const fz = -0.118;
+      hat(ball(0.017, V(0, y0 + 0.1, fz), 1, 1.2, 0.45, 8), BRASS);
+      for (const side of [-1, 1]) hat(new THREE.BoxGeometry(0.034 * s, 0.022 * s, 0.004 * s).rotateZ(side * 0.5).translate(side * 0.024 * s, (y0 + 0.108) * s, (fz + 0.001) * s), BRASS);
+      for (const side of [-1, 1]) hat(limb(0.004, 0.004, V(-side * 0.04, y0 + 0.05, fz + 0.004), V(side * 0.04, y0 + 0.088, fz - 0.002), 5), 0x9c8038);
+      /* the cords hung across the front (red for the lower ranks, 11 Jun 1809, p. 10; silver for officers, 10 Feb 1810, p. 11), the plume's
+         black-and-orange root and the white plume */
+      const cords = has('epaulettes') ? SILVER : 0xa3302a;
+      hat(limb(0.004, 0.004, V(-0.105, y0 + 0.16, -0.06), V(0.02, y0 + 0.06, -0.118), 4), cords);
+      hat(limb(0.004, 0.004, V(0.02, y0 + 0.06, -0.118), V(0.112, y0 + 0.14, -0.05), 4), cords);
+      for (const side of [-1, 1]) hat(limb(0.006, 0.005, V(side * 0.104, y0 + 0.03, 0.005), V(side * 0.06, y0 - 0.115, -0.045), 4), BRASS);
+      hat(ball(0.026, V(0, y0 + H + 0.035, -0.035), 0.8, 1.6, 0.8, 8), 0x1c1a18);
+      hat(ball(0.022, V(0, y0 + H + 0.075, -0.035), 0.85, 0.9, 0.85, 8), 0xc8742a);
+      hat(ball(0.03, V(0, y0 + H + 0.285, -0.035), 0.8, 6.7, 0.8, 10), 0xe8e4da);
       break;
     }
     case 'militiacap': {
