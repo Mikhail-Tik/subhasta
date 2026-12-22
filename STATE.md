@@ -18,7 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
-- **v101 (22 Dec 2026): ChronoGlobe — L-19, the fields' brooks, roads and villages** (codex-opus; code `a5b0f82d`, docs `bad2ea38`).
+- **v102 (22 Dec 2026): ChronoGlobe — L-19, the fields' brooks, roads and villages** (codex-opus; code `a5b0f82d`, docs `bad2ea38`).
   `field3d/brook.ts`: the relief's courses join into brooks that end in the greater ones (`courses`), one mesh of water, wet bank and sedge
   (`brookGeometry`, `brookMaterial`); `BrookMap.near(x, z)` tells how far the water is (`Ground.brooks`, and `Ground.lanes` the same for the
   plan's roads), so trees, grass and town houses keep off; `BrookWindow` hands both to the grass; `townBrooks` leaves a town only the

@@ -542,7 +542,7 @@
   дома и люди на прежних местах; число вызовов отрисовки не растёт; тест: вдоль русла вода нигде не рвётся.
 
 ### L-19 P1 Ручьи и речки полей: Колоча — вода с берегами, а не тёмная нить
-- status: done · code `a5b0f82d`, docs `bad2ea38`; STATE v101
+- status: done · code `a5b0f82d`, docs `bad2ea38`; STATE v102
 - owner: codex-opus · 2026-12-22 UTC
 - branch: `codex-opus/L-19-brooks`
 - files: новый `chrono/src/field3d/brook.ts`, `chrono/src/field3d/trees.ts` (осока, деревья вне воды), `chrono/src/field3d/city.ts` и
