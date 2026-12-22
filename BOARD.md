@@ -164,7 +164,8 @@
 - status: claimed
 - owner: codex-fable · 2026-12-22 UTC
 - branch: `codex-fable/F-1-mount-rollback`
-- files: `field3d/room/index.ts`, `field3d/pilot/index.ts`, `main.ts` (общий)
+- files: `field3d/room/index.ts`, `field3d/pilot/index.ts`, `main.ts` (общий), `field3d/shared/borrow.ts` (новый: что место
+  берёт у глобуса и как возвращает), `chrono/tests/room-mount.test.ts` (новый)
 - evidence: `room/index.ts:76-87`, `pilot/index.ts:71-82` прячут корень глобуса и переносят холст без отката;
   строка ошибки пишется в спрятанный корень; «Глобус» не возвращает (`main.ts:1110`).
 - accept: исключение при сборке любой сцены возвращает глобус с понятной строкой; тест, который собирает каждую
