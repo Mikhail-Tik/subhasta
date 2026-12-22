@@ -48,7 +48,7 @@ export interface GroundBundle { id: string; title: string; routes: string[] }
 export const GROUND_BUNDLES: Record<string, GroundBundle[]> = {
   'war-1812': [
     { id: 'war-1812', title: 'Отечественная война 1812 года',
-      routes: ['austerlitz', 'smolensk', 'borodino', 'fili-1812', 'poklonnaya-1812', 'petrovsky-1812', 'moscow', 'tarutino-1812', 'petersburg', 'paris-1812', 'paris'] },
+      routes: ['austerlitz', 'smolensk', 'borodino', 'fili-1812', 'poklonnaya-1812', 'petrovsky-1812', 'moscow', 'tarutino-1812', 'maloyaroslavets-1812', 'petersburg', 'paris-1812', 'paris'] },
     { id: 'old-rus', title: 'Крещение Руси и Древняя Русь', routes: ['kyiv-988', 'novgorod-1270'] },
     { id: 'antiquity', title: 'Античный мир', routes: ['erebuni-782bc', 'rome-forum'] },
     { id: 'science', title: 'Рождение русской науки',
@@ -102,6 +102,7 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
     { id: 'poklonnaya-1812', title: 'Поклонная гора', year: 1812, engine: 'room', secondary: true, place: 'Москва', at: [55.7317, 37.5067] },
     { id: 'petrovsky-1812', title: 'Петровский дворец', year: 1812, engine: 'room', secondary: true, place: 'Москва', at: [55.7943, 37.5441] },
     { id: 'tarutino-1812', title: 'Тарутинский лагерь', year: 1812, engine: 'room', secondary: true, place: 'Тарутино', at: [55.1636, 36.9686] },
+    { id: 'maloyaroslavets-1812', title: 'Малоярославец', year: 1812, engine: 'room', secondary: true, place: 'Малоярославец', at: [55.006, 36.455] },
     { id: 'kronstadt-1803', title: 'Кронштадт: вокруг света', year: 1803, engine: 'room', secondary: true, place: 'Кронштадт', at: [59.98529, 29.77091] },
     { id: 'bastille', title: 'Бастилия · план', year: 1789, engine: 'field', secondary: true,
       eye: { x: 3014, z: 785, bearing: 62, tilt: 10 } },

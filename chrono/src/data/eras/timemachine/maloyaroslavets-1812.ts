@@ -1,0 +1,434 @@
+/* Малоярославец, вечер 12 (24) октября 1812 года: город горит, у Калужской заставы бьют пушки Козена, на Калужской дороге стоит
+   русская армия — путь Наполеона на Калугу закрыт.
+
+   Что держит сцену. Михайловский-Данилевский, «Описание Отечественной войны 1812 года», ч. 3 (1840), гл. XV «Сражение при
+   Малоярославце» (с. 279–293) и план № 61: марш Дохтурова и записка карандашом из Спасского (с. 280–281), утро — город пять раз
+   переходит из рук в руки (с. 284), полдень — Наполеон на берегу Лужи видит штыки армии Кутузова (с. 285), после полудня — орудия
+   Козена у Калужской заставы (с. 287), Кутузов под ядрами (с. 288), вечер — «вокруг обгорелых труб, посреди пламени» (с. 290),
+   тёплая ночь и донесение Государю (с. 292–293). Свидетели с другой стороны: капитан Лабом из штаба IV корпуса (1814, p. 249–253)
+   и адъютант Наполеона Сегюр (1826, t. II, p. 121–127). Литературный отклик — Толстой о Дохтурове («Война и мир», т. IV, с. 107).
+
+   Исследование — data/research/maloyaroslavets-1812/research.md (22 декабря 2026 года). Облик заставы, улицы и домов по источнику
+   не установлен: застава, дома, кладбище и церкви — допущение по типу уездного города; где стояли орудия Козена и где был Кутузов
+   вечером, не записано. Час — 17 ч 30 мин (наш расчёт: солнце садится около 16 ч 35 мин); Луна взойдёт около 20 ч (наш расчёт). */
+
+import type { FabricPart, RoomScene, Sourced, SkylineItem } from '../../../types/sandbox';
+import type { Provenance } from '../../../types/chronoglobe';
+
+const at = (sourceId: string, citationDetail: string, certainty: 'V' | 'S' = 'V'): Provenance => ({ sourceId, citationDetail, certainty });
+const yes = (text: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'confirmed' });
+const once = (text: string, basis: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'mentioned', basis });
+const ours = (text: string, basis: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'reconstruction', basis });
+
+const MD = (pages: string) => at('md-1840-3', `ч. 3, с. ${pages}`);
+const PLAN = () => at('md-1840-3', 'ч. 3, план № 61 «План сражения при Малоярославце» (вклейка после с. 287)');
+const LAB = (pages: string) => at('labaume-1814', `p. ${pages}`);
+const TOWN = 'Облик Малоярославца 1812 года, его заставы, улиц и домов по источнику не установлен: дома, застава и кладбище — наше допущение по типу уездного города; что город горел, — Михайловский-Данилевский, ч. 3, с. 287, 290.';
+
+/* ———— the ground (x east of the road, z south: −z runs up the Kaluga road into the town, true bearing 30°) ———— */
+const D2R = Math.PI / 180;
+const GATE = -34;                                         // the Kaluga gate, where the road enters the town
+const CHEST = { x: 3.4, z: -5.4, h: 0.62 };                // an ammunition chest behind the guns: the things on its lid
+const CRATE = { x: -6.9, z: -9.0, h: 0.7 };               // a crate by the road where Kutuzov stands
+const BIVOUAC = { x: -9.2, z: 27.8 };                     // the fire of his bivouac
+const facing = (from: [number, number], to: [number, number]) => (Math.atan2(-(to[0] - from[0]), -(to[1] - from[1])) * 180) / Math.PI;
+
+function stream(seed: number): () => number {
+  let a = seed;
+  return () => { a = (a * 16807) % 2147483647; return (a - 1) / 2147483646; };
+}
+
+/* the street beyond the gate: what stands, what burns, what has burned down to its stove (ours: which house is which is not recorded) */
+type Lot = 'whole' | 'burning' | 'burnt';
+const ROWS: [number, Lot[]][] = [
+  [-12.5, ['burnt', 'burning', 'whole', 'burnt', 'burning', 'whole', 'burning', 'whole']],
+  [11, ['burning', 'burnt', 'burnt', 'whole', 'burning', 'burnt', 'whole', 'burning']],
+];
+const LOTS: { x: number; z: number; lot: Lot }[] = ROWS.flatMap(([x, lots]) => lots.map((lot, i) => ({ x, z: -48 - i * 15, lot })));
+
+const SOOT = 0x241e1a, BRICK = 0x6a4a3c;
+function house(x: number, z: number, lot: Lot, i: number): FabricPart[] {
+  const sx = x < 0 ? 1 : -1;                                 // the stove stands on the street side
+  const stove: FabricPart[] = [
+    { kind: 'box', at: [x + sx * 1.4, 0, z + 0.8], size: [1.7, 1.8, 1.6], material: 'brick', tint: lot === 'whole' ? 0x8a6a58 : BRICK },
+    { kind: 'box', at: [x + sx * 1.4, 1.8, z + 0.8], size: [0.6, lot === 'burnt' ? 3.1 : 2.2, 0.6], material: 'brick', tint: 0x4a3630 },
+  ];
+  if (lot === 'whole') return [{ kind: 'box', at: [x, 0, z], size: [7, 2.7, 8], material: 'log',
+    dress: { style: 'rus-wood', floors: 1, bays: 2, roof: 'gable', roofMaterial: i % 2 ? 'thatch' : 'shingle', porch: false } }];
+  if (lot === 'burnt') return [
+    ...stove,
+    { kind: 'box', at: [x, -0.01, z], size: [7.6, 0.04, 8.6], material: 'earth', tint: 0x2a2622 },
+    { kind: 'box', at: [x, 0, z + 4], size: [7, 0.5, 0.3], material: 'log', tint: SOOT },
+    { kind: 'box', at: [x - sx * 3.5, 0, z], size: [0.3, 0.35, 8], material: 'log', tint: SOOT },
+    { kind: 'box', at: [x + sx * 0.5, 0, z - 4], size: [3.5, 0.7, 0.3], material: 'log', tint: SOOT },
+  ];
+  return [
+    ...stove,
+    { kind: 'box', at: [x, 0, z - 4], size: [7, 1.0, 0.3], material: 'log', tint: 0x3a2a1e },
+    { kind: 'box', at: [x, 0, z + 4], size: [4.5, 0.8, 0.3], material: 'log', tint: 0x3a2a1e },
+    { kind: 'box', at: [x - sx * 3.5, 0, z], size: [0.3, 0.6, 8], material: 'log', tint: 0x3a2a1e },
+  ];
+}
+
+const fabric: FabricPart[] = [
+  { kind: 'box', at: [0, -0.06, 0], size: [900, 0.05, 900], material: 'grass', tint: 0x5d5a44 },
+  /* the trodden ground about the battery */
+  { kind: 'box', at: [0, -0.02, -6], size: [34, 0.03, 40], material: 'earth', tint: 0x4a4034 },
+  ...LOTS.flatMap((l, i) => house(l.x, l.z, l.lot, i)),
+  /* the Kaluga gate: two whitewashed pillars; the barrier pole thrown down; the guard's box */
+  ...[-5.4, 5.4].flatMap((x): FabricPart[] => [
+    { kind: 'box', at: [x, 0, GATE], size: [0.9, 3.4, 0.9], material: 'plaster', tint: 0xa8a294 },
+    { kind: 'box', at: [x, 3.4, GATE], size: [1.1, 0.22, 1.1], material: 'plaster', tint: 0x98927f },
+    { kind: 'box', at: [x, 3.62, GATE], size: [0.55, 0.5, 0.55], material: 'plaster', tint: 0x98927f },
+  ]),
+  { kind: 'box', at: [1.6, 0, GATE + 2.2], size: [6.8, 0.14, 0.14], turn: 14, material: 'board', tint: 0xd8d0c0 },
+  { kind: 'box', at: [7.8, 0, GATE - 1.6], size: [1.3, 2.4, 1.3], material: 'board', tint: 0x7a6a54 },
+  { kind: 'box', at: [7.8, 2.4, GATE - 1.6], size: [1.6, 0.16, 1.6], material: 'board', tint: 0x5a4a3a },
+  /* the churchyard wall west of the gate (Labaume: riflemen behind the wall of a cemetery; where it stood, ours) */
+  ...([[[-40, -64], [-19, -64]], [[-40, -30], [-32, -30]], [[-27, -30], [-19, -30]], [[-19, -64], [-19, -47]], [[-19, -42], [-19, -30]], [[-40, -64], [-40, -30]]] as [[number, number], [number, number]][])
+    .map(([[ax, az], [bx, bz]]): FabricPart => ({ kind: 'box', at: [(ax + bx) / 2, 0, (az + bz) / 2], size: [Math.max(0.5, Math.abs(bx - ax)), 1.3, Math.max(0.5, Math.abs(bz - az))], material: 'plaster', tint: 0x7e786a })),
+  /* the ammunition chest behind the guns, a crate by Kutuzov */
+  { kind: 'box', at: [CHEST.x, 0, CHEST.z], size: [1.5, CHEST.h, 0.72], material: 'board', tint: 0x3f4b33 },
+  { kind: 'box', at: [CHEST.x, CHEST.h - 0.03, CHEST.z], size: [1.56, 0.04, 0.78], material: 'board', tint: 0x36412c },
+  { kind: 'box', at: [CRATE.x, 0, CRATE.z], size: [0.8, CRATE.h, 0.6], material: 'board', tint: 0x6a5a44 },
+  /* logs about the bivouac fire */
+  { kind: 'box', at: [BIVOUAC.x + 2.1, 0, BIVOUAC.z + 0.2], size: [0.34, 0.4, 2.0], material: 'log', tint: 0x6e5a42 },
+];
+
+/* ———— the town afire beyond the near street, the French on the heights over the Luzha, the Russian army behind (bearings true) ———— */
+const BASE = -1;
+const townFires: SkylineItem[] = [], frenchFires: SkylineItem[] = [], russianFires: SkylineItem[] = [];
+{
+  const R = stream(1210);
+  for (let i = 0; i < 36; i++) {
+    const d = 260 + Math.pow(R(), 0.8) * 760;
+    townFires.push({ type: 'blaze', bearing: 350 + 85 * R(), distance: d, base: BASE + 3 + 5 * R(), size: 6 + 7 * R() + d * 0.004, height: 12 + 16 * R(), wind: 30, lean: 16, seed: i + 1 });
+  }
+  for (let i = 0; i < 80; i++) {
+    const d = 1500 + 1100 * R();
+    frenchFires.push({ type: 'blaze', bearing: 318 + 110 * R(), distance: d, base: BASE + (d - 1400) * 0.025, size: 3 + d * 0.002 + 2 * R(), height: 4 + 3 * R(), wind: 30, lean: 8, seed: 200 + i });
+  }
+  for (let i = 0; i < 90; i++) {
+    const d = 480 + Math.pow(R(), 0.7) * 2200;
+    russianFires.push({ type: 'blaze', bearing: 135 + 150 * R(), distance: d, base: BASE + d * 0.004, size: 3 + d * 0.003 + 2 * R(), height: 4 + 3 * R(), wind: 30, lean: 8, seed: 400 + i });
+  }
+}
+const SKY: SkylineItem[] = [
+  { type: 'ground', bearing: [0, 359.9], distance: [300, 30000], base: BASE, tint: 0x4a4a3a },
+  { type: 'town', bearing: [345, 80], distance: [260, 1050], base: BASE, count: 150, seed: 5, height: [4, 8] },
+  { type: 'onion-church', bearing: 22, distance: 560, base: BASE + 3, height: 24, width: 10, heads: 5, belfry: 30 },
+  { type: 'onion-church', bearing: 58, distance: 900, base: BASE + 5, height: 20, width: 8, heads: 1 },
+  ...townFires,
+  /* the high left bank of the Luzha over the town, where Napoleon stood his guard and Davout's divisions */
+  { type: 'hills', bearing: [305, 95], distance: 2700, base: BASE, height: [30, 48], seed: 3 },
+  ...frenchFires,
+  /* the plain and the woods about the Russian position */
+  { type: 'hills', bearing: [95, 305], distance: 4200, base: BASE, height: [12, 24], seed: 9 },
+  ...russianFires,
+];
+
+/* the fires of the Russian bivouacs in the fields behind the battery (places ours) */
+const NEAR: [number, number, number][] = [], MID: [number, number, number][] = [], FAR: [number, number, number][] = [];
+{
+  const R = stream(24);
+  while (NEAR.length < 40) {
+    const x = -190 + 380 * R(), z = 32 + 200 * Math.pow(R(), 0.9);
+    if (Math.abs(x) < 9) continue;
+    NEAR.push([Math.round(x * 10) / 10, Math.round(z * 10) / 10, Math.round(360 * R())]);
+  }
+  while (MID.length < 60) {
+    const a = (105 + 150 * R()) * D2R, r = 175 + 125 * R();
+    MID.push([Math.round(Math.sin(a) * r), Math.round(-Math.cos(a) * r), Math.round(360 * R())]);
+  }
+  while (FAR.length < 80) {
+    const a = (100 + 160 * R()) * D2R, r = 305 + 130 * R();
+    FAR.push([Math.round(Math.sin(a) * r), Math.round(-Math.cos(a) * r), Math.round(360 * R())]);
+  }
+}
+const BURNING = LOTS.filter((l) => l.lot === 'burning'), BURNT = LOTS.filter((l) => l.lot === 'burnt');
+/* the spyglass looks at the heights of the left bank: true bearing 0°, about 2 km (the scene's −z is 30° true) */
+const HEIGHTS: [number, number, number] = [Math.sin(-30 * D2R) * 2100, 30, -Math.cos(-30 * D2R) * 2100];
+
+const FIGURE = 'Фигура эпохи, не портрет: лица не изображены. ';
+const GENERAL = FIGURE + 'Генеральский мундир — по листу Висковатова (ч. 10, рис. 1307). ';
+const GENERAL_AT = () => at('viskovatov-10', 'рис. 1307 «Штаб-офицер и генерал гренадерских полков, 1807–1811»');
+const SOLDIER = FIGURE + 'Шинель, кивер, перевязи, ранец и ружьё — по листу Висковатова «Гренадер, 1809» (ч. 10, рис. 1314). ';
+const SOLDIER_AT = () => at('viskovatov-10', 'рис. 1314 «Гренадер, 1809»');
+const GUNNER = FIGURE + 'Мундира артиллериста у фигур пока нет: канонир одет по листу гренадера (Висковатов, ч. 10, рис. 1314) — приближение. ';
+
+export const maloyaroslavets1812: RoomScene = {
+  schemaVersion: '2.11',
+  id: 'maloyaroslavets-1812',
+  place: 'Малоярославец',
+  title: 'Малоярославец: у Калужской заставы',
+  year: 1812,
+  date: '1812-10-24',
+  hour: 17.5,
+  lat: 55.006,
+  lng: 36.455,
+  north: 30,
+  calendar: 'julian',
+  dateLine: '12 (24) октября 1812 года, вечер',
+  person: { name: 'Д. С. Дохтуров', life: 'генерал от инфантерии, командир 6-го пехотного корпуса' },
+  lede: yes('12 (24) октября 1812 года. С рассвета Малоярославец переходит из рук в руки, к вечеру город горит. Русская армия стоит на Калужской дороге: путь Наполеону на Калугу закрыт.',
+    MD('284–290'), LAB('249–251')),
+  spaces: [
+    { id: 'gate', name: 'У Калужской заставы', kind: 'street', bounds: [-40, 40, -100, 60], ceiling: 30,
+      blocks: [
+        [CHEST.x - 0.8, CHEST.x + 0.8, CHEST.z - 0.45, CHEST.z + 0.45],
+        [CRATE.x - 0.45, CRATE.x + 0.45, CRATE.z - 0.35, CRATE.z + 0.35],
+        [BIVOUAC.x - 0.9, BIVOUAC.x + 0.9, BIVOUAC.z - 0.9, BIVOUAC.z + 0.9],
+        ...([[-10, -13], [-5, -14], [4.6, -14], [9.8, -13]] as [number, number][]).map(([x, z]): [number, number, number, number] => [x - 0.95, x + 0.95, z - 1.0, z + 2.8]),
+        ...[-5.4, 5.4].map((x): [number, number, number, number] => [x - 0.5, x + 0.5, GATE - 0.5, GATE + 0.5]),
+        [7.1, 8.5, GATE - 2.3, GATE - 0.9],
+        ...LOTS.filter((l) => l.z > -96).map((l): [number, number, number, number] => [l.x - 3.7, l.x + 3.7, l.z - 4.2, l.z + 4.2]),
+        [-40, -18.5, -64.5, -63.5], [-40, -31.5, -30.5, -29.5], [-27.5, -18.5, -30.5, -29.5], [-19.5, -18.5, -64.5, -46.5], [-19.5, -18.5, -42.5, -29.5],
+      ],
+      eye: [1.4, 1.7, 1.5], aim: [-1.2, 3.0, -110], fov: 58, doors: [] },
+  ],
+  fabric: {
+    parts: fabric,
+    features: [{ kind: 'skyline', id: 'maloyaroslavets-1812', proxy: 720, visibility: 4500, items: SKY }],
+    measure: yes('Малоярославец — небольшой уездный город Калужской губернии на правом берегу реки Лужи; Лужа обходит его с севера.', MD('279'), PLAN()),
+    reconstructed: [
+      TOWN,
+      'Какие дома стоят, какие горят и от каких остались одни печи, — наше распределение: «перестрелка… длилась вокруг обгорелых труб, посреди пламени, пожиравшего уцелевшие домы» (с. 290).',
+      'Пожар города вдали, церкви, кладбище у заставы — наши: стена кладбища, из-за которой стреляли по генералу Дельзону, — у Лабома (p. 249), где она стояла, не сказано.',
+      'Орудия Козена у Калужской заставы — по Михайловскому-Данилевскому (с. 287); их места и наводка наши. Зарядный ящик и ящик у Кутузова — наши.',
+      'Огни французских биваков на высотах левого берега и русских — в полях за батареей расставлены нами по плану № 61.',
+      'Час — 17 ч 30 мин: наш расчёт по солнцу 24 октября на широте города (закат около 16 ч 35 мин). Луна взойдёт около 20 ч над городом — тоже наш расчёт.',
+    ],
+  },
+  items: [
+    {
+      id: 'canister', name: 'Картечный заряд', shape: 'mal-canister', space: 'gate', at: [CHEST.x - 0.45, CHEST.h + 0.004, CHEST.z - 0.08], turn: 0,
+      lenses: ['science', 'history'], feel: 'metal',
+      caption: yes('Полковник Козен велел зарядить 4 орудия картечью и подскакал с ними к Калужской заставе. До конца боя враг не мог из неё показаться.', MD('287')),
+      detail: ours('Картечь — жестяной стакан с чугунными пулями на деревянном поддоне: выстрел в упор разлетается, как огромная дробь.',
+        'Устройство картечного заряда в прочитанных источниках не описано: стакан, пули и поддон — по типу полевой артиллерии начала XIX века, наше допущение.'),
+      action: { verb: 'Снять крышку', done: 'Картечь внутри', states: 2 },
+    },
+    {
+      id: 'linstock', name: 'Пальник', shape: 'mal-linstock', space: 'gate', at: [CHEST.x + 0.05, CHEST.h + 0.004, CHEST.z + 0.22], turn: 4,
+      lenses: ['science', 'history'], feel: 'wood',
+      caption: ours('Пальник — древко с железной головкой, в ней тлеет фитиль. Им поджигали порох в запале орудия.',
+        'Пальник и фитиль — по типу полевой артиллерии эпохи; в прочитанных источниках сцены не описаны.'),
+      detail: yes('Наши батареи, особенно стоявшие влево от города, сильно поражали неприятеля, когда он переходил мост через Лужу.', MD('284–285')),
+      action: { verb: 'Зажечь фитиль', done: 'Фитиль тлеет', states: 2 },
+    },
+    {
+      id: 'spyglass', name: 'Подзорная труба', shape: 'pokl-spyglass', space: 'gate', at: [CHEST.x + 0.48, CHEST.h + 0.004, CHEST.z - 0.12], turn: 70,
+      lenses: ['history', 'science'], feel: 'metal',
+      caption: yes('Кутузов не уходил из-под выстрелов: хотел своими глазами понять намерения Наполеона — «дело шло об обороте всего похода».', MD('288')),
+      detail: yes('На высотах левого берега Лужи Наполеон расставил гвардию, конницу и дивизии Даву; одна батарея била под его личным распоряжением.', MD('288–289')),
+      action: { verb: 'Посмотреть в трубу', done: 'Левый берег в трубе', states: 2 },
+      sight: { at: HEIGHTS, fov: 6, label: 'Высоты левого берега Лужи · около 2 км', from: [2.6, 0.4] },
+    },
+    {
+      id: 'note', name: 'Записка карандашом', shape: 'mal-note', space: 'gate', at: [CHEST.x - 0.1, CHEST.h + 0.004, CHEST.z - 0.14], turn: -14,
+      lenses: ['history', 'art'], feel: 'paper',
+      caption: yes('Дохтуров писал Кутузову карандашом из Спасского: обыватели разрушили плотины на Протве, войскам не перейти без моста.', MD('280–281')),
+      detail: yes('Толстой о нём: «тот самый скромный, маленький Дохтуров»; о нём «почти ни слова», и это умолчание «доказывает его достоинства».',
+        at('tolstoy-1912-4', 'т. IV, ч. 2, гл. XV, с. 107')),
+      action: { verb: 'Развернуть записку', done: 'Записка прочитана', states: 2 },
+    },
+    {
+      id: 'ball', name: 'Ядро', shape: 'mal-ball', space: 'gate', at: [-1.6, 0, -3.0], turn: 0,
+      lenses: ['history', 'science'], feel: 'metal',
+      caption: yes('Корпуса строились на Калужской дороге под ядрами, перелетавшими через Кутузова; вокруг него свистели пули.', MD('288')),
+      detail: yes('Милорадович прошёл за день больше 50 вёрст. Кутузов обнял его: «Ты ходишь скорее, чем летают Ангелы».', MD('288–289')),
+    },
+    {
+      id: 'bayonet', name: 'Штык', shape: 'mal-bayonet', space: 'gate', at: [-1.2, 0, -8.4], turn: 32,
+      lenses: ['history', 'society'], feel: 'metal',
+      caption: yes('Софийский и Либавский полки несколько раз без выстрелов кидались в штыки. До 11 часов утра город пять раз переходил из рук в руки.', MD('284')),
+      detail: once('Француз Лабом пишет: генерал Дельзон, защищая заставу города, упал с пулей во лбу — стрелки били из-за стены кладбища.',
+        'Э. Лабом, капитан штаба IV корпуса, участник боя: Relation circonstanciée… (1814), p. 249, перевод редакции. Гибель Дельзона — и у Михайловского-Данилевского (ч. 3, с. 284); про стену кладбища — только у Лабома.',
+        LAB('249'), MD('284')),
+    },
+    {
+      id: 'plan', name: 'План сражения', shape: 'mal-plan', space: 'gate', at: [CRATE.x + 0.02, CRATE.h + 0.004, CRATE.z - 0.04], turn: -8,
+      lenses: ['science', 'history'], feel: 'paper',
+      caption: yes('Город стоит на высоком правом берегу Лужи. Отсюда новая дорога ведёт в Калугу — туда и шёл Наполеон из Москвы.', MD('279, 288'), PLAN()),
+      detail: ours('Лист — наша упрощённая схема по плану № 61 из атласа к «Описанию» Михайловского-Данилевского: Лужа, город, мост, дороги, две армии.',
+        'План № 61 «План сражения при Малоярославце» — вклейка в скане ч. 3; схема на ящике наша, не копия.', PLAN()),
+      action: { verb: 'Провести путь', done: 'Назад, на Смоленскую дорогу', states: 2 },
+    },
+    {
+      id: 'report', name: 'Донесение Государю', shape: 'tar-letter', space: 'gate', at: [CRATE.x - 0.18, CRATE.h + 0.006, CRATE.z + 0.16], turn: 12,
+      lenses: ['history', 'society'], feel: 'paper',
+      caption: yes('Кутузов — Государю: «Завтра, полагаю, должно быть генеральное сражение, без которого я ни под каким видом Наполеона в Калугу не пущу».', MD('293')),
+      detail: yes('А в Калуге, за 58 вёрст, жители от старца до младенца стояли у огней на высоких берегах Оки, готовые бежать и ничего не оставить врагу.', MD('293')),
+      action: { verb: 'Развернуть донесение', done: 'Донесение прочитано', states: 2 },
+    },
+    {
+      id: 'bench', name: 'Скамейка', shape: 'mal-bench', space: 'gate', at: [BIVOUAC.x, 0, BIVOUAC.z - 2.3], turn: 0,
+      lenses: ['society', 'science'], feel: 'wood',
+      caption: yes('Утром на привале, в 5 верстах от города, Кутузов «сел посреди колонн на скамейку». Армия шла всю ночь из Тарутина.', MD('286')),
+      detail: yes('Солдатам казалось, что их ведут назад. На рассвете они услышали гул выстрелов и, к неизъяснимой радости, поняли: идут к бою.', MD('286')),
+    },
+  ],
+  quest: {
+    title: 'Путь на Калугу',
+    steps: [
+      { prompt: 'Ночью Дохтуров спешит к городу. Разверните его записку: что его задержало?', need: { item: 'note', state: 1 },
+        reveal: yes('У Спасского плотины на Протве были разрушены. Мосты строили больше 6 часов; в 2 часа ночи корпус переправился и до рассвета был у города.', MD('280–281')) },
+      { prompt: 'Полдень. Наполеон стоит на берегу Лужи. Посмотрите в трубу на левый берег: что он увидел?', need: { item: 'spyglass', state: 1 },
+        reveal: yes('«Из-за пыльных облаков… блеснули штыки и ружейные стволы»: Кутузов подоспел заградить Наполеону путь в Калугу.', MD('285')) },
+      { prompt: 'Вечер, город в огне. Проведите на плане путь, который остаётся Наполеону.', need: { item: 'plan', state: 1 },
+        reveal: yes('Назад, к Можайску: 14 (26) октября Наполеон приказал отступать, и армии пришлось идти по разорённой ею же старой Смоленской дороге.',
+          at('bre-gordienko', 'с. 670', 'S'), at('md-1840-3', 'ч. 3, гл. XVI, с. 294 (заглавие главы)')) },
+    ],
+    finale: once('Ночью в Городне Наполеон сказал маршалам: «Прибытие Кутузова на Калужскую дорогу совсем переменило положение дел».',
+      'Михайловский-Данилевский, ч. 3, с. 291, по истории Шамбре (сноска); слова Наполеона в пересказе.', MD('291')),
+  },
+  eggs: [
+    { id: 'gear', item: 'note', title: '«Маленькая шестерня»',
+      reveal: yes('Толстой сравнил Дохтурова с той «маленькой передаточной шестернёй, которая неслышно вертится» и есть «одна из существеннейших частей машины».',
+        at('tolstoy-1912-4', 'т. IV, ч. 2, гл. XV, с. 107')) },
+    { id: 'scythe', item: 'spyglass', title: '«Старик, скиф»',
+      reveal: once('Сегюр пишет: узнав, что позиция русских неприступна, Наполеон опустил голову. «Кутузов, старик, скиф, его опередил!»',
+        'Ф.-П. де Сегюр, адъютант Наполеона: Histoire de Napoléon… (1826), t. II, p. 121, перевод редакции; Сегюр передаёт мысли императора.', at('segur-1826', 't. II, p. 121')) },
+    { id: 'warm', item: 'bench', title: '«Ночь была тёплая»',
+      reveal: yes('«Ночь была тёплая», — подчёркивает Михайловский-Данилевский: победы над врагом начались задолго до стужи, а не благодаря одним морозам.', MD('292')) },
+  ],
+  horizon: {
+    then: yes('11 (23) октября армия выступила из Тарутина, и «совсем опустел Тарутинский лагерь». Наполеон, вышедший из Москвы 7-го, был только в Боровске.',
+      MD('274–275, 282')),
+    today: {
+      ...once('Раздел о Малоярославце музей-панорама «Бородинская битва» назвал «Где остановилось завоевание мира» — почти словами Сегюра.',
+        'Название раздела — виртуальная выставка музея-панорамы (© 2011), по записи исследовательской базы от 30 ноября 2026 года; страница в этой сессии не перечитывалась. Созвучие с Сегюром (t. II, p. 127) — наше наблюдение.',
+        at('panorama-malo', 'раздел «Где остановилось завоевание мира»', 'S'), at('segur-1826', 't. II, p. 127')),
+      asof: '2026-12-22',
+    },
+    vector: {
+      forecast: once('Сегюр запомнит это поле как то, «где остановилось завоевание мира, где разбились двадцать лет побед».',
+        'Ф.-П. де Сегюр, адъютант Наполеона: Histoire de Napoléon… (1826), t. II, p. 127, перевод редакции.', at('segur-1826', 't. II, p. 127')),
+      outcome: yes('14 (26) октября Наполеон приказал отступать к Можайску: армии пришлось идти по разорённой ею же старой Смоленской дороге.',
+        at('bre-gordienko', 'с. 670', 'S'), at('md-1840-3', 'ч. 3, гл. XVI, с. 294 (заглавие главы)')),
+    },
+  },
+  sametime: [
+    { id: 'kaluga', date: '1812-10-24', place: 'Калуга',
+      line: yes('Калужане от старца до младенца стоят у огней на высоких берегах Оки; казённые запасы перевозят за реку, раненых отправили в Белёв и Одоев.', MD('293')) },
+    { id: 'gorodnya', date: '1812-10-24', place: 'Городня',
+      line: once('Поздно вечером Наполеон вернулся в Городню, в 10 верстах. Ночью он молча смотрел в карту, взявшись руками за голову.',
+        'Михайловский-Данилевский, ч. 3, с. 291, по истории Шамбре (сноска).', MD('291')) },
+    { id: 'moscow', date: '1812-10-23', place: 'Москва',
+      line: yes('Адъютант Милорадовича Киселёв с казаками вошёл в Москву вскоре после ухода Мортье: связь армии со столицей восстановлена после шести недель.', MD('274–275')) },
+  ],
+  sound: [
+    { id: 'fire', space: '*', gain: 0.35, note: once('Треск пожара.', 'Город горит — Михайловский-Данилевский, ч. 3, с. 287, 290; звук синтезирован.', MD('287, 290')) },
+    { id: 'crowd', space: '*', gain: 0.22, note: ours('Голоса у батареи и у биваков.', 'Наше допущение; звук синтезирован.') },
+    { id: 'wind', space: '*', gain: 0.12, note: ours('Слабый ветер.', '«Ночь была тёплая» (с. 292); ветер в источниках не записан; звук синтезирован.', MD('292')) },
+  ],
+  sources: [
+    { id: 'md-1840-3', sourceType: 'academic_monograph', host: 'facsimile', authorOrInstitution: 'А. И. Михайловский-Данилевский', year: 1840,
+      title: 'Описание Отечественной войны 1812 года, по высочайшему повелению сочиненное. Ч. 3. СПб., 1840 (гл. XIV–XVI; план № 61)',
+      url: 'https://archive.org/details/opisanieotechestvennojvojny1812godapovy97',
+      note: 'Страницы сверены по колонтитулам на изображениях листов скана. Цитаты — в современной орфографии.' },
+    { id: 'labaume-1814', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'Eugène Labaume', year: 1814,
+      title: 'Relation circonstanciée de la campagne de Russie. Paris: C. L. F. Panckoucke, 1814 (кн. VI «Malo-Jaroslavetz»)',
+      url: 'https://archive.org/details/relationcircons00laba',
+      note: 'Лабом — капитан-географ штаба IV корпуса, который бился в Малоярославце. Цитаты — в переводе редакции.' },
+    { id: 'segur-1826', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'Philippe-Paul de Ségur', year: 1826,
+      title: 'Histoire de Napoléon et de la grande-armée pendant l\'année 1812. T. II. Paris: Baudouin frères, 1826 (кн. IX, гл. III–IV)',
+      url: 'https://archive.org/details/histoiredenapo02sg',
+      note: 'Сегюр — адъютант Наполеона в походе; книга написана после войны. Цитаты — в переводе редакции.' },
+    { id: 'tolstoy-1912-4', sourceType: 'literary_work', host: 'facsimile', authorOrInstitution: 'Л. Н. Толстой', year: 1912,
+      title: 'Война и мир. Т. IV. М.: изд. Т-ва И. Д. Сытина, под ред. П. И. Бирюкова, 1912 (ч. 2, гл. XV)',
+      url: 'https://archive.org/details/tolstoi_lev_voina_i_mir_tom_4', note: 'Цитаты — в современной орфографии.' },
+    { id: 'bre-gordienko', sourceType: 'academic_monograph', host: 'academic_edition', authorOrInstitution: 'Д. В. Гордиенко; Большая российская энциклопедия',
+      title: 'Малоярославецкое сражение 1812. БРЭ, т. 18. М., 2011, с. 670 (электронная версия)', url: 'https://old.bigenc.ru/military_science/text/2169946',
+      note: 'По записи исследовательской базы (прочитано 30 ноября 2026 года); в этой сессии не перечитывалось.' },
+    { id: 'panorama-malo', sourceType: 'museum_catalog', host: 'museum', authorOrInstitution: 'Музей-панорама «Бородинская битва»; тексты выставки — Л. В. Митрошенкова',
+      title: '1812 год на карте Российской Империи: виртуальная выставка. Раздел «Где остановилось завоевание мира» (© 2011)', url: 'https://www.1812panorama.ru/virtual/maloiarosl.html' },
+    { id: 'viskovatov-10', sourceType: 'academic_monograph', host: 'facsimile', authorOrInstitution: 'А. В. Висковатов', year: 1900,
+      title: 'Историческое описание одежды и вооружения российских войск. Изд. 2-е. Ч. 10. СПб., 1900', url: 'https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij12' },
+  ],
+  view: 'street',
+  roads: [
+    { line: [[0, 420], [0, 120], [0.4, 0], [0, -50], [-1, -120], [-2, -200]], width: 9, surface: 'dirt', ruts: true,
+      note: yes('Новая Калужская дорога: на ней выстроились пришедшие из Тарутина корпуса.', MD('288'), PLAN()) },
+  ],
+  groves: [
+    { tree: 'pine', area: { bounds: [-520, -220, 60, 520], count: 120, seed: 51 }, height: 22,
+      note: ours('Лес к западу от дороги.', 'Леса вокруг поля показаны на плане № 61; деревья и места наши.', PLAN()) },
+    { tree: 'spruce', area: { bounds: [220, 560, 80, 520], count: 110, seed: 53 }, height: 22,
+      note: ours('Лес к востоку.', 'Леса вокруг поля показаны на плане № 61; деревья и места наши.', PLAN()) },
+  ],
+  clutter: [
+    { kind: 'cannon', at: [[-10, -13, 2], [-5, -14, -2], [4.6, -14, 1], [9.8, -13, -3]],
+      note: once('Четыре орудия у Калужской заставы.', 'Козен «приказал… зарядить на месте 4 орудия картечами, подскакал с ними к Калужской заставе» — Михайловский-Данилевский, ч. 3, с. 287. Их места и вид — наши.', MD('287')) },
+    { kind: 'cartwheel', at: [[-3.4, -23, 70], [6.2, -27.5, 20], [-12, -5, 110]],
+      note: ours('Разбитые колёса на дороге у заставы.', 'Наше допущение: у заставы шёл бой весь день (Михайловский-Данилевский, ч. 3, с. 284–290).', MD('284–290')) },
+    { kind: 'crate', at: [[-7.4, -10.6, 15], [7.2, -10.2, -10], [-12.6, -10.8, 40]],
+      note: ours('Ящики с зарядами у орудий.', 'Наше допущение.') },
+    { kind: 'cart', at: [[-8.5, 10, 182], [8.2, 11, 176]],
+      note: ours('Повозки с зарядами за батареей.', 'Наше допущение; зарядные ящики конной артиллерии в источниках сцены не описаны.') },
+    { kind: 'campfire', at: BURNING.flatMap((l, i) => [[l.x - 1.8, l.z - 1.2, (i * 53) % 360], [l.x + 1.5, l.z - 1.8, (i * 97) % 360], [l.x - 0.3, l.z + 1.9, (i * 31) % 360], [l.x + 0.9, l.z + 0.4, (i * 71) % 360]]), scale: 1.6,
+      note: once('Горящие дома.', '«…посреди пламени, пожиравшего уцелевшие домы» — Михайловский-Данилевский, ч. 3, с. 290; «среди разлившегося по всем улицам пламени» — с. 287. Какие дома горят, — наше.', MD('287, 290')) },
+    { kind: 'campfire', at: BURNT.map((l, i) => [l.x - (l.x < 0 ? -0.8 : 0.8), l.z - 0.6, (i * 71) % 360]), scale: 1.4,
+      note: once('Тлеющие пепелища.', '«…вокруг обгорелых труб» — Михайловский-Данилевский, ч. 3, с. 290. Какие дома сгорели, — наше.', MD('290')) },
+    { kind: 'campfire', at: [[BIVOUAC.x, BIVOUAC.z, 20], ...NEAR],
+      note: once('Огни биваков.', 'Кутузов «расположился на бивакахъ в ружейном выстреле от Малоярославца» — Михайловский-Данилевский, ч. 3, с. 292. Места огней наши.', MD('292')) },
+    { kind: 'campfire', at: MID, scale: 2,
+      note: ours('Огни биваков в полях.', 'Армия стояла на новой Калужской дороге (с. 288); места огней наши, дальние нарисованы крупнее, чтобы читались издали.', MD('288')) },
+    { kind: 'campfire', at: FAR, scale: 3.4,
+      note: ours('Дальние огни армии.', 'Места огней наши; нарисованы крупнее, чтобы читались издали.', MD('288')) },
+    { kind: 'cross', at: [[-26, -38, 0], [-32, -40, 0], [-35, -46, 0], [-28, -50, 0], [-24, -55, 0], [-33, -58, 0], [-37, -36, 0]], scale: 0.55,
+      note: ours('Кресты кладбища.', 'Стена кладбища у заставы — у Лабома (p. 249); само кладбище, кресты и их места наши.', LAB('249')) },
+    { kind: 'fence', at: [[-12.5, -55.5, 90], [-12.5, -70.5, 90], [11, -55.5, 90], [11, -85.5, 90], [-17, -78, 0], [15, -100, 0]],
+      note: ours('Плетни между дворами.', TOWN) },
+  ],
+  smoke: [
+    ...BURNING.map((l): [number, number, number] => [l.x, 2.6, l.z]),
+    ...BURNT.map((l): [number, number, number] => [l.x, 1.0, l.z]),
+    [-10, 1.4, -15.5], [4.6, 1.4, -16.5],
+  ],
+  people: [
+    { id: 'kutuzov', space: 'gate', dress: 'general-1812', pose: 'stand', at: [-4.4, -6.6], turn: facing([-4.4, -6.6], [-2, -60]), height: 1.68,
+      note: once('Кутузов на Калужской дороге смотрит на город.', GENERAL + '«Ни в одном из сражений… Князь Кутузов не оставался так долго под выстрелами неприятельскими, как в Малоярославце» — Михайловский-Данилевский, ч. 3, с. 288; где он стоял вечером, не записано.', GENERAL_AT(), MD('288')) },
+    ...([[-6.0, -5.4, 'talk'], [-3.0, -5.0, 'stand'], [-7.6, -7.2, 'stand']] as [number, number, 'talk' | 'stand'][]).map(([x, z, pose], i) => ({
+      id: `staff-${i + 1}`, space: 'gate', dress: 'general-1812' as const, pose, at: [x, z] as [number, number],
+      turn: i === 0 ? facing([x, z], [-4.4, -6.6]) : facing([x, z], [-2, -60]), height: 1.72 + i * 0.03,
+      note: ours('Генералы и офицеры при Кутузове.', GENERAL + '«Тщетно упрашивали его удалиться из-под выстрелов» (с. 288); кто был рядом вечером, не записано.', GENERAL_AT(), MD('288')) })),
+    { id: 'kozen', space: 'gate', dress: 'general-1812', pose: 'talk', at: [-2.4, -11.6], turn: facing([-2.4, -11.6], [0, -54]), height: 1.76,
+      note: once('Полковник Козен у своих орудий.', FIGURE + 'Офицер в общем мундире по листу Висковатова (ч. 10, рис. 1307): мундира гвардейской конной артиллерии у фигур нет. Козен у заставы — Михайловский-Данилевский, ч. 3, с. 287; его место наше.', GENERAL_AT(), MD('287')) },
+    /* the gunners: two at each gun */
+    ...([[-10, -13], [-5, -14], [4.6, -14], [9.8, -13]] as [number, number][]).flatMap(([gx, gz], g) => [0, 1].map((k) => {
+      const x = gx + (k ? 0.95 : -0.95), z = gz + (k ? 1.6 : 0.4);
+      return { id: `gunner-${g + 1}-${k + 1}`, space: 'gate', dress: 'grenadier-1812' as const, pose: (k ? 'work' : 'stand') as 'work' | 'stand',
+        at: [x, z] as [number, number], turn: k ? facing([x, z], [gx, gz]) : facing([x, z], [gx, -54]), height: 1.7 + ((g + k) % 3) * 0.04,
+        note: ours('Канонир у орудия.', GUNNER + 'Орудия у заставы — Михайловский-Данилевский, ч. 3, с. 287.', SOLDIER_AT(), MD('287')) };
+    })),
+    /* Borozdin's corps goes into the town to relieve the tired troops; men come back out of it */
+    ...[0, 1, 2, 3, 4, 5, 6, 7].map((k) => {
+      const x = (k % 2 ? -0.5 : -2.3) + (k % 4 < 2 ? 0 : -0.4), z0 = 36 + k * 2.6;
+      return { id: `column-${k + 1}`, space: 'gate', dress: 'grenadier-1812' as const, pose: 'walk' as const, at: [x, z0] as [number, number],
+        path: [[x, -70]] as [number, number][], turn: 0, height: 1.68 + (k % 3) * 0.04,
+        note: once('Солдаты 8-го корпуса идут в город.', SOLDIER + '8-й корпус Бороздина пошёл «с поручением сменить утомленные сражением войски и остаться на ночь в городе» — Михайловский-Данилевский, ч. 3, с. 290. Их путь наш.', SOLDIER_AT(), MD('290')) };
+    }),
+    /* soldiers at the bivouac fire */
+    ...[0, 1, 2, 3].map((k) => {
+      const a = (k / 4) * Math.PI * 2 + 0.6, x = BIVOUAC.x + Math.cos(a) * 1.5, z = BIVOUAC.z + Math.sin(a) * 1.5;
+      return { id: `bivouac-${k + 1}`, space: 'gate', dress: 'grenadier-1812' as const, pose: (k === 3 ? 'stand' : 'sit') as 'stand' | 'sit',
+        at: [x, z] as [number, number], turn: facing([x, z], [BIVOUAC.x, BIVOUAC.z]), height: 1.66 + k * 0.03,
+        note: ours('Солдаты у бивачного огня.', SOLDIER + 'Биваки «в ружейном выстреле от Малоярославца» — Михайловский-Данилевский, ч. 3, с. 292; эти люди и их огонь — наши.', SOLDIER_AT(), MD('292')) };
+    }),
+    /* two men carry rounds from the carts to the guns */
+    ...([[7.4, 8.4, -8.8], [-5.4, 7.6, -9.4]] as [number, number, number][]).map(([x, z, z1], k) => ({
+      id: `carrier-${k + 1}`, space: 'gate', dress: 'grenadier-1812' as const, pose: 'walk' as const, at: [x, z] as [number, number],
+      path: [[x, z1]] as [number, number][], turn: 0, height: 1.72,
+      note: ours('Подносят заряды к орудиям.', GUNNER + 'Наше допущение.', SOLDIER_AT()) })),
+  ],
+  gaps: [
+    'Лица не изображены: Кутузов, генералы, Козен, канониры и солдаты — фигуры эпохи, не портреты.',
+    'Облик Малоярославца 1812 года, Калужской заставы, улиц, домов и церквей по источнику не установлен; всё это — допущение по типу уездного города.',
+    'Мёртвых и раненых, лежавших у заставы «грудами» (с. 287), сцена не показывает.',
+    'Мундира конной артиллерии у фигур нет: канониры одеты по листу гренадера.',
+    'Орудие, картечный заряд, пальник и штык — по типу эпохи: их устройство в прочитанных источниках не описано.',
+    'План № 61 мы видели в скане, но на ящике лежит наша упрощённая схема, не копия плана.',
+    'Сколько раз за день город переходил из рук в руки, источники считают по-разному: у Михайловского-Данилевского — пять раз до 11 часов утра и «в 6-й раз» днём (с. 284, 286), в энциклопедии — 8 раз по официальным данным.',
+  ],
+};
