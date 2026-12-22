@@ -75,6 +75,12 @@ export class Stage {
   private owed = false;
   /* the viewer's hand on the globe */
   private hand = { bearing: 0, pitch: 0, zoom: 1, held: false, idle: 0 };
+  /* A-1, the cold open: on a fresh visit (no address of a moment), until anyone touches anything, the camera comes in from far
+     out over 16 s and then breathes — a slow sway of a few degrees — for the first minute. It is the page's, not the film's: the
+     film's pose is unchanged, the first touch, play or seek hands what is left of it to the hand, which eases it back. */
+  private intro = { on: false, t: 0, t0: Number.NaN };
+  private static readonly INTRO_IN = 16;
+  private static readonly INTRO_ALL = 60;
   /* a glance at another place of the same moment, and the room an open panel takes from the picture */
   private look = { lat: 0, lng: 0, on: false, w: 0 };
   private inset = { right: 0, bottom: 0, top: 0, toRight: 0, toBottom: 0, toTop: 0 };
@@ -138,6 +144,12 @@ export class Stage {
     this.scene.add(this.earth.mesh, this.air.group, this.rivers.group, this.glow.sprite, this.ribbons.group);
     this.resize();
     this.bindHand();
+    {
+      const asked = /[?&]intro\b/.test(location.search);
+      const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      /* a test drives the page from the first frame: the cold open stays out of its way unless it asks for it */
+      this.intro.on = (asked || (!location.hash && !navigator.webdriver)) && !calm;
+    }
   }
 
   get currentLevel(): Level { return this.level; }
@@ -414,12 +426,14 @@ export class Stage {
   get handActive(): boolean {
     const h = this.hand, i = this.inset;
     return h.held || Math.abs(h.bearing) > 0.02 || Math.abs(h.pitch) > 0.02 || Math.abs(h.zoom - 1) > 0.002 || this.look.on !== (this.look.w > 0.999)
-      || (this.look.w > 0.001 && this.look.w < 0.999) || Math.abs(i.right - i.toRight) > 0.5 || Math.abs(i.bottom - i.toBottom) > 0.5 || this.freeMoving || this.owed;
+      || (this.look.w > 0.001 && this.look.w < 0.999) || Math.abs(i.right - i.toRight) > 0.5 || Math.abs(i.bottom - i.toBottom) > 0.5 || this.freeMoving || this.owed
+      || this.intro.on;
   }
 
   draw(frame: Frame, dt: number, keep: Box[]): void {
     this.owed = false;
     this.easeHand(dt);
+    this.stepIntro(frame, dt);
     const pose = this.place(this.free && !this.battle ? this.stepFree(dt) : this.steer(frame, dt));
     this.distanceKm = pose.distance;
     /* the relief's tiles this camera wants: read, faded in, the others faded out (globe/earth.ts) */
@@ -478,7 +492,8 @@ export class Stage {
         back = 1 + 0.75 * w * clamp(angleBetween(from, to) * EARTH_KM / Math.max(300, p.distance * 1.6));
       }
       const near = this.cam !== null || this.battle !== null;
-      raw = { lat, lng, fov: p.fov, distance: p.distance * h.zoom * back, pitch: clamp(p.pitch + h.pitch, 4, near ? 80 : 76), bearing: p.bearing + h.bearing };
+      const o = this.introOffset();
+      raw = { lat, lng, fov: p.fov, distance: p.distance * h.zoom * back * o.zoom, pitch: clamp(p.pitch + h.pitch + o.pitch, 4, near ? 80 : 76), bearing: p.bearing + h.bearing + o.bearing };
     }
     this.lastRaw = raw;
     return this.aim(this.camera, raw).pose;
@@ -624,6 +639,29 @@ export class Stage {
     f.want.bearing -= (now.x - was.x) * 0.25;
     f.want.pitch = clamp(f.want.pitch - (now.y - was.y) * 0.2, 0, this.maxPitch(f.want.distance));
     Object.assign(f.now, f.want);
+  }
+  /** The cold open's offset at its time: from 2.4 × as far, turned 24° and tilted 10° flatter, onto the film's pose; then the breath. */
+  private introOffset(): { zoom: number; bearing: number; pitch: number } {
+    if (!this.intro.on) return { zoom: 1, bearing: 0, pitch: 0 };
+    const t = this.intro.t, u = smoother(clamp(t / Stage.INTRO_IN));
+    const breath = t > Stage.INTRO_IN ? 2.4 * Math.sin((t - Stage.INTRO_IN) * 2 * Math.PI / 38) * smoothstep(Stage.INTRO_IN, Stage.INTRO_IN + 6, t)
+      * (1 - smoothstep(Stage.INTRO_ALL - 8, Stage.INTRO_ALL, t)) : 0;
+    return { zoom: lerp(2.4, 1, u), bearing: lerp(-24, 0, u) + breath, pitch: lerp(-10, 0, u) };
+  }
+  /** The cold open runs while the film stands at its first moment and nobody has touched the globe; any other camera (free, a
+   *  battle, a dive) or a play or a seek ends it, and what is left of it is handed to the hand, which eases it back. */
+  private stepIntro(frame: Frame, dt: number): void {
+    const i = this.intro;
+    if (!i.on) return;
+    if (Number.isNaN(i.t0)) i.t0 = frame.t;
+    const over = frame.t !== i.t0 || this.free !== null || this.battle !== null || this.cam !== null || this.hand.held || this.look.on || i.t >= Stage.INTRO_ALL;
+    if (over) {
+      const o = this.introOffset();
+      i.on = false;
+      Object.assign(this.hand, { zoom: this.hand.zoom * o.zoom, bearing: this.hand.bearing + o.bearing, pitch: this.hand.pitch + o.pitch, idle: Math.max(this.hand.idle, 1.6) });
+      return;
+    }
+    i.t += Math.min(dt, 0.1);
   }
   /** Lets go of a turned or zoomed camera and of a glance: after a breath it eases back to the film's line. */
   release(): void { this.hand.idle = 9; this.look.on = false; }
