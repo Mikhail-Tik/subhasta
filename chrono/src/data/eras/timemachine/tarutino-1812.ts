@@ -381,7 +381,8 @@ export const tarutino1812: RoomScene = {
     { kind: 'well', at: [[-6.5, -26, 30]], note: ours('Колодец с журавлём.', VILLAGE) },
     { kind: 'barrel', at: [[TABLE.x - 1.2, TABLE.z - 1.6, 0], [-7.6, 16.4, 0]], note: ours('Бочонки.', 'Наше допущение; вино везли в лагерь обозами (Михайловский-Данилевский, ч. 3, с. 125).', MD('125')) },
   ],
-  smoke: [[FIRE.x, 1.0, FIRE.z], ...NEAR.slice(0, 14).map(([x, z]): [number, number, number] => [x, 0.9, z]), [-11.5, 4.6, 16], [11.5, 4.6, -20]],
+  /* B-27: no smoke over the cold kettle — the first step of the quest is to lay its fire (the smoke by the item's state is lane L's) */
+  smoke: [...NEAR.slice(0, 14).map(([x, z]): [number, number, number] => [x, 0.9, z]), [-11.5, 4.6, 16], [11.5, 4.6, -20]],
   people: [
     { id: 'kutuzov', space: 'street', dress: 'general-1812', pose: 'talk', at: [5.3, 11.6], turn: facing([5.3, 11.6], [3.2, 13.6]), height: 1.68,
       note: once('Кутузов в мундире на улице: «прошу вас ни о чём другом не говорить с ними, кроме о дожде и погоде».',
