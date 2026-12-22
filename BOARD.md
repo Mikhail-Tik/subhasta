@@ -1857,7 +1857,7 @@
 - accept: на 2,1 Мп поле держит ≤ 90 МБ без текстур; края глобуса не хуже (снимки до/после); walk и measure зелёные.
 
 ### D-26 P1 Рельеф вокруг Симы для сцены «Смерть Багратиона» (просьба N-18)
-- status: claimed
+- status: done · `2aba350b` (сборка `09645568`): Сима в `places-epoch.json`, 11 плиток уровня 5 и 9 уровня 6; `globe_fine --check`, `relief.test` и все тесты зелёные — сцену можно подключать
 - owner: Claude · поток «Скорость и код» · 2026-12-22 UTC
 - branch: `claude/D-26-sima-relief`
 - files: `data/globe/places-epoch.json` (строка Симы), `tools/globe_fine.py` (ключ `--missing`: строить только плитки плана, которых

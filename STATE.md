@@ -18,6 +18,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v91.9 (22 Dec 2026): ChronoGlobe — D-26, the close relief round Sima** (Claude, «Скорость и код»; `2aba350b`, docs `09645568`).
+  For N-18's «Смерть Багратиона» (12 (24) September 1812): Sima (56.61, 39.42) joins `data/globe/places-epoch.json`, and its tiles of
+  levels 5 and 6 are cut by the tool's own rule (11 + 9 new, 0.5 MB). `tools/globe_fine.py --missing` builds only the plan's tiles
+  not yet on disk, so a new place leaves the others byte for byte. `globe_fine --check`, `relief.test`, vitest 1108 green.
 - **v119 (22–23 Dec 2026): ChronoGlobe — B-20…B-24: a found plan, a ghost mask gone, a made bed, two source fixes** (Claude, thread
   «Погружение в сцены 1812 года»; code `fa84311f`, `b65bfc7c`, `6f28f8c8`, `6ca41f80`, `da4611d2`, `b5e207d6`, docs `9a5f0164`).
   - **B-22 Tarutino.** Plan No. 48 «План лагеря при Тарутине» found in the scan of M.-D. part 3 (archive.org
