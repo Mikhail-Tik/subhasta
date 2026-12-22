@@ -453,7 +453,7 @@ export class Stage {
     (eu.haze!.value as THREE.Vector3).set(...frame.air.haze);
     (eu.tint!.value as THREE.Vector3).set(...frame.air.tint);
     (au.rim!.value as THREE.Vector3).set(...frame.air.rim);
-    eu.snow!.value = frame.air.snow; eu.saturation!.value = frame.air.saturation;
+    eu.snowLine!.value = frame.air.snowLine; eu.saturation!.value = frame.air.saturation;
     /* close to the ground the relief's dark print is lifted: the same texture, more light on it (no new data) */
     eu.exposure!.value = frame.air.exposure * (1 + 1.05 * smoothstep(900, 60, pose.distance));
     this.rivers.update(pose.distance, frame.air.snow);

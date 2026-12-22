@@ -7,10 +7,11 @@ import type { PlaceRef, SynchronyNode } from '../types/chronoglobe';
 import { formatDualDay, formatHour, formatMonths, jdnToIso, dayOfYear } from './calendar';
 import { type BeatKey, type EraIndex, progressAt, strengthAt } from './era';
 import { type Vec3, EARTH_KM, angleBetween, clamp, hexToRgb, lerp, lerpAngle, llToVec, mix3, smoother, smoothstep, slerp, vecToLl } from './math';
+import { WHITE, sceneSnow } from './season';
 
 export interface Pose { lat: number; lng: number; distance: number; pitch: number; bearing: number; fov: number }
 
-export interface Air { haze: Vec3; rim: Vec3; exposure: number; tint: Vec3; snow: number; saturation: number; embers: number }
+export interface Air { haze: Vec3; rim: Vec3; exposure: number; tint: Vec3; snow: number; snowLine: number; saturation: number; embers: number }
 
 export interface Frame {
   t: number;
@@ -36,7 +37,9 @@ export interface Frame {
 }
 
 const DEFAULT_FOV = 35;
-const NEUTRAL: Air = { haze: [0.72, 0.62, 0.5], rim: [1, 0.8, 0.55], exposure: 1, tint: [0.56, 0.52, 0.42], snow: 0, saturation: 1, embers: 0 };
+const NEUTRAL: Air = { haze: [0.72, 0.62, 0.5], rim: [1, 0.8, 0.55], exposure: 1, tint: [0.56, 0.52, 0.42], snow: 0, snowLine: 90, saturation: 1, embers: 0 };
+/** the air of deep winter, for a scene whose date and place are under snow while its chapter's mood says nothing of it */
+const WINTER: Air = { haze: [0.62, 0.72, 0.84], rim: [0.62, 0.78, 1], exposure: 1, tint: [0.65, 0.7, 0.76], snow: 0, snowLine: 90, saturation: 0.65, embers: 0 };
 
 export function poseOf(key: BeatKey): Pose {
   const c = key.camera;
@@ -67,12 +70,27 @@ export function flyPose(a: Pose, b: Pose, e: number): Pose {
 function airOf(ix: EraIndex, moodId: string): Air {
   const m = ix.moods.get(moodId);
   if (!m) return NEUTRAL;
-  return { haze: hexToRgb(m.air.haze), rim: hexToRgb(m.air.rim), exposure: m.air.exposure, tint: hexToRgb(m.ground.tint), snow: m.ground.snow, saturation: m.ground.saturation, embers: m.particles.embers };
+  return { haze: hexToRgb(m.air.haze), rim: hexToRgb(m.air.rim), exposure: m.air.exposure, tint: hexToRgb(m.ground.tint), snow: m.ground.snow, snowLine: 90, saturation: m.ground.saturation, embers: m.particles.embers };
 }
 const mixAir = (a: Air, b: Air, e: number): Air => ({
   haze: mix3(a.haze, b.haze, e), rim: mix3(a.rim, b.rim, e), exposure: lerp(a.exposure, b.exposure, e),
-  tint: mix3(a.tint, b.tint, e), snow: lerp(a.snow, b.snow, e), saturation: lerp(a.saturation, b.saturation, e), embers: lerp(a.embers, b.embers, e),
+  tint: mix3(a.tint, b.tint, e), snow: lerp(a.snow, b.snow, e), snowLine: lerp(a.snowLine, b.snowLine, e), saturation: lerp(a.saturation, b.saturation, e), embers: lerp(a.embers, b.embers, e),
 });
+
+/** The air of a scene: its chapter's mood, with the snow — and the ice in the colours — that its own date and place allow. */
+function airOfBeat(ix: EraIndex, k: BeatKey): Air {
+  const mood = airOf(ix, k.moodId), { target } = k.camera;
+  const { line, cover } = sceneSnow(dayOfYear(jdnToIso(Math.floor(k.day))), target.lat, target.lng, mood.snow);
+  const says = clamp(mood.snow / WHITE), icy = mood.snow >= 0.3;
+  const air = icy ? mixAir(NEUTRAL, mood, clamp(cover / says)) : mixAir(mood, WINTER, 0.75 * clamp(cover - says));
+  return { ...air, embers: mood.embers, snow: WHITE * cover, snowLine: line };
+}
+const airs = new WeakMap<EraIndex, Air[]>();
+function airAt(ix: EraIndex, i: number): Air {
+  let list = airs.get(ix);
+  if (!list) airs.set(ix, (list = ix.beats.map((k) => airOfBeat(ix, k))));
+  return list[i]!;
+}
 
 function whenOf(day: number, key: BeatKey, exact: boolean, dual: boolean): string {
   const iso = jdnToIso(Math.floor(day));
@@ -108,7 +126,7 @@ export function sampleFrame(ix: EraIndex, time: number): Frame {
   const titles = holding ? 1 : e < 0.5 ? 1 - smoothstep(0.02, 0.3, e) : smoothstep(0.7, 0.98, e);
   const sameDay = b !== null && Math.floor(a.day) === Math.floor(b.day);
   const exact = holding || e > 0.92;
-  const air = b && a.moodId !== b.moodId ? mixAir(airOf(ix, a.moodId), airOf(ix, b.moodId), e) : airOf(ix, a.moodId);
+  const air = b ? mixAir(airAt(ix, i), airAt(ix, i + 1), e) : airAt(ix, i);
   /* a name on the screen always stands with its own coordinates; between two names the figures run with the camera */
   const place = front.where.coord;
   const at = titles >= 1 ? { lat: place.lat, lng: place.lng } : vecToLl(slerp(llToVec(pose.lat, pose.lng), llToVec(place.lat, place.lng), titles));

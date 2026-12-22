@@ -2,7 +2,9 @@
 
    The earth is drawn in two steps. Once, at load, the relief is turned into the map's own look (a dark museum grade of the land,
    a deep sea, a soft lit coast) and kept as a texture: that pass is heavy, so it runs once and not sixty times a second. Then
-   every frame only lights that texture by the sun, lays snow by the air's mood and veils the limb in haze. */
+   every frame only lights that texture by the sun, lays snow by the date and the place (core/season.ts) and veils the limb in haze. */
+
+import { SNOW_GLSL, WHITE } from '../core/season';
 
 export const QUAD_VERT = /* glsl */ `
 varying vec2 vUv;
@@ -94,8 +96,9 @@ uniform float fineFade[FINE_SLOTS];
 uniform vec4 fineEdge[FINE_SLOTS];   /* 1 where a side has no tile of its level beside it: west, south, east, north */
 uniform float fineOn, highOn;
 uniform vec3 sun, camP, haze, tint;
-uniform float snow, saturation, exposure;
+uniform float snowLine, saturation, exposure;
 varying vec2 vUv; varying vec3 vP;
+${SNOW_GLSL}
 float lum(vec3 c){ return dot(c, vec3(.299, .587, .114)); }
 float seaHash(vec3 p) { p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float seaNoise(vec3 x) {
@@ -125,8 +128,14 @@ void main(){
   float water = b.a;
   float l = lum(b.rgb);
   vec3 land = mix(vec3(l), b.rgb, saturation) * mix(vec3(1.0), tint / vec3(.56, .52, .42), .5);
-  vec3 snowc = mix(vec3(.16, .2, .27), vec3(.80, .86, .94), smoothstep(.03, .4, l));
-  land = mix(land, snowc, snow);
+  /* snow lies where the date and the place let it (core/season.ts), its edge torn by valleys, its field darkened by woods */
+  float snow = 0.;
+  if (snowLine < 86.) {
+    float broad = seaNoise(n * 70.), near = seaNoise(n * 260.);
+    snow = ${WHITE} * snowCover(vUv.y * 180. - 90. + (broad - .5) * 4. + (near - .5) * 2.6, vUv.x * 360. - 180., snowLine);
+    vec3 snowc = mix(vec3(.2, .25, .335), vec3(.8, .86, .94), smoothstep(.03, .42, l)) * (.8 + .2 * broad + .2 * near);
+    land = mix(land, snowc, snow);
+  }
   vec3 col = mix(land, b.rgb, water);
   float nd = dot(n, sun);
   /* a soft terminator: the dusk band wide, warm towards the day and lazurite into the night */

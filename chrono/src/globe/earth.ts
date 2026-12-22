@@ -104,7 +104,7 @@ export class Earth {
         fineEdge: { value: Array.from({ length: MAX_SLOTS }, () => new THREE.Vector4(0, 0, 0, 0)) },
         sun: { value: new THREE.Vector3(1, 0, 0) }, camP: { value: new THREE.Vector3() },
         haze: { value: new THREE.Vector3(0.7, 0.6, 0.5) }, tint: { value: new THREE.Vector3(0.56, 0.52, 0.42) },
-        snow: { value: 0 }, saturation: { value: 1 }, exposure: { value: 1 },
+        snowLine: { value: 90 }, saturation: { value: 1 }, exposure: { value: 1 },
       },
     });
     this.mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 256, 128), this.material);

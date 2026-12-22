@@ -1,0 +1,64 @@
+/* core/season.ts — where snow lies on the globe on a date (BOARD L-15). A chapter has one mood for all its scenes, and a chapter may
+   run from Madrid in May to the ice of the Gulf of Bothnia in March; so the snow is not the mood's alone. The date gives the line
+   of snow, the place is over it or under it, and the mood — what the chapter's sources say of its weather — may bring the line
+   down to the scene's place, but only in a season when snow can lie there.
+
+   The line itself is an assumption of ours (a reconstruction): the usual run of the snow cover over the northern half of the world,
+   rounded to degrees; no single winter is claimed by it. */
+import { clamp, lerp, smoothstep } from './math';
+
+/** The latitude, deep in the continent, north of which snow lies on a day of the year (day, degrees). */
+const LINE: readonly (readonly [number, number])[] = [
+  [1, 49], [25, 47], [51, 47], [69, 50], [84, 53.5], [100, 58], [121, 65], [140, 70], [161, 76], [196, 88], [244, 82], [263, 74], [283, 68],
+  [298, 63], [314, 58], [329, 54], [344, 51.5],
+];
+/** The mild air of the Atlantic: how many degrees it takes from the cold of a place, and about which meridian. */
+export const MILD = { by: 14, lng: -8, width: 24 } as const;
+/** Mountains hold snow as if they lay further north: where, half-widths in latitude and longitude, by how many degrees. */
+export const HEIGHTS: readonly (readonly [lat: number, lng: number, dLat: number, dLng: number, by: number])[] = [
+  [45.3, 6.9, 0.9, 0.9, 36], [46.5, 9.4, 0.6, 1.8, 36], [47.0, 12.6, 0.55, 1.8, 34],        // the Alps, west to east
+  [42.7, 0.6, 0.35, 1.3, 30],                                                             // the Pyrenees
+  [43.3, 42.2, 0.5, 1.3, 36], [42.5, 45.2, 0.5, 1.3, 36], [39.8, 42.8, 1.2, 2.4, 18],        // the Caucasus, the Armenian highland
+  [49.2, 20.0, 0.35, 0.9, 20], [47.7, 24.7, 0.5, 0.9, 14], [45.5, 24.6, 0.3, 1.5, 20],       // the Carpathians
+  [61.3, 8.2, 1.2, 1.3, 18], [67.0, 16.0, 1.8, 2.2, 14],                                   // the Scandinavian mountains
+  [61.0, 59.2, 4.0, 1.2, 6],                                                              // the Urals
+];
+/** Half the breadth of the belt over which the cover thins out, in degrees. */
+export const BELT = 3.5;
+/** How white the ground is where snow lies whole. */
+export const WHITE = 0.8;
+
+export function snowLine(dayOfYear: number): number {
+  const d = ((((dayOfYear - 1) % 365) + 365) % 365) + 1;
+  let i = LINE.length - 1;
+  while (i > 0 && LINE[i]![0] > d) i--;
+  const a = LINE[i]!, b = LINE[(i + 1) % LINE.length]!, to = b[0] > a[0] ? b[0] : b[0] + 365;
+  return lerp(a[1], b[1], smoothstep(0, 1, (d - a[0]) / (to - a[0])));
+}
+/** The latitude a place is as cold as, deep in the continent and by the sea's level. */
+export function coldOf(lat: number, lng: number): number {
+  let c = lat - MILD.by * Math.exp(-(((lng - MILD.lng) / MILD.width) ** 2));
+  for (const [y, x, dy, dx, by] of HEIGHTS) c += by * Math.exp(-(((lat - y) / dy) ** 2) - ((lng - x) / dx) ** 2);
+  return c;
+}
+/** How much of the ground is under snow: 0..1. */
+export const coverAt = (lat: number, lng: number, line: number): number => smoothstep(line - BELT, line + BELT, coldOf(lat, lng));
+
+/** The line of a scene: the season's own, brought down to the scene's place as far as its mood asks for snow and the season allows. */
+export function sceneSnow(dayOfYear: number, lat: number, lng: number, wish: number): { line: number; cover: number } {
+  const line = snowLine(dayOfYear), cold = coldOf(lat, lng), own = coverAt(lat, lng, line);
+  const want = clamp(wish / WHITE) * (1 - smoothstep(6, 11, line - cold));
+  if (want <= own) return { line, cover: own };
+  const x = 0.5 - Math.sin(Math.asin(1 - 2 * want) / 3);       // smoothstep undone
+  return { line: cold + BELT - 2 * BELT * x, cover: want };
+}
+
+const f = (x: number): string => (Number.isInteger(x) ? `${x}.` : `${x}`);
+/** The same for the globe's shader: `snowCover(lat, lng, line)`, from the same numbers. */
+export const SNOW_GLSL = /* glsl */ `
+float snowCover(float lat, float lng, float line){
+  vec2 e = vec2((lng - ${f(MILD.lng)}) / ${f(MILD.width)}, 0.);
+  float c = lat - ${f(MILD.by)} * exp(-e.x * e.x);
+${HEIGHTS.map(([y, x, dy, dx, by]) => `  e = vec2((lat - ${f(y)}) / ${f(dy)}, (lng - ${f(x)}) / ${f(dx)}); c += ${f(by)} * exp(-dot(e, e));`).join('\n')}
+  return smoothstep(line - ${f(BELT)}, line + ${f(BELT)}, c);
+}`;
