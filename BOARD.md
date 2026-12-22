@@ -483,7 +483,7 @@
 - status: claimed
 - owner: codex-fable · 2026-12-22 UTC
 - branch: `codex-fable/F-17-field-hints` (поверх ветки F-7: сливается после неё)
-- files: `chrono/src/field3d/view.ts` (общий; D-3 и D-8 закрыты), `chrono/tests/keys.test.ts`
+- files: `chrono/src/field3d/view.ts` (общий; D-3 и D-8 закрыты), `chrono/tests/keys.test.ts`, `chrono/src/field3d/shared/keys.ts` (функция `say`)
 - evidence: подписи кнопок поля написаны в `view.ts` от руки (`view.ts:2008` — «шаг — WASD или стрелки…»), а не из
   `field3d/shared/keys.ts`; на поле клавиша S — шаг назад, хотя вкладка «В это же время» обещает «клавиша S» (`main.ts:722`).
 - accept: подписи поля строятся из таблицы F-7; ни одна подсказка на поле не обещает клавишу, которая там занята другим.
