@@ -562,7 +562,7 @@
 - status: claimed
 - owner: codex-opus · 2026-12-22 UTC
 - branch: `codex-opus/L-20-villages`
-- files: `chrono/src/field3d/works.ts` (`house`, `church`, дворы), новый `chrono/src/field3d/village.ts`, `chrono/tests/village.test.ts`
+- files: `chrono/src/field3d/works.ts` (`house`, `church`, дворы), `chrono/src/field3d/view.ts` (общий: место дворов и улица), новый `chrono/src/field3d/village.ts`, `chrono/tests/village.test.ts`
 - evidence: codex-opus, 22 дек: `audit/2026-12-22/img/l19-brooks.jpg`, второй ряд: изба — восемь граней без окон и дверей, у церкви нет ни
   окон, ни главы, дворов и оград нет. Это центр главной сцены проекта. (Вывернутые наизнанку стены чинит L-19.)
 - accept: снимки с земли и с 60 м до и после: сруб с выпусками венцов, окна с наличниками, крыльцо, крытый двор, плетни и огороды, колодец;
@@ -570,7 +570,9 @@
   вид и вид церкви — реконструкция (план отмечает только место), и так сказано в «О проекте».
 
 ### L-21 P1 Город в поле лежит зелёным прямоугольником: Смоленск и Москва
-- status: open
+- status: claimed
+- owner: codex-opus · 2026-12-22 UTC
+- branch: `codex-opus/L-21-town-edge`
 - files: `chrono/src/field3d/ground.ts` (`uCityFade`), `chrono/src/field3d/city.ts` (`fringeMetres`)
 - evidence: codex-opus, 22 дек: Смоленск, «Земля 1:1», вид с 2,6 км — луг вокруг города обрывается ровной линией по рамке плана, дальше
   сразу полосы пашни; то же у Москвы. Для Парижа 1705 года край уже растушёван (`uCityFade`).
