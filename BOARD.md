@@ -371,10 +371,11 @@
 - accept: тест-сторож ищет служебные слова и латиницу в экранных полях и падает; ни одной такой строки.
 
 ### C-3 P0 Подписи рамки эпохи (находки codex-fable F-03, F-05, F-12 — текст)
-- status: claimed
+- status: done · `9d42180` (сборка — `7fd2a3a`, `ea98178`)
 - owner: claude (поток «Тексты, источники и права») · 2026-12-22 UTC
 - branch: `claude/C-3-epoch-captions`
-- files: `data/research/v54/**`, `data/research/v70/epoch_1789_1815.json`, `tools/gen_frame_1812.py`
+- files: `data/research/v54/**`, `data/research/v70/epoch_1789_1815.json`, `tools/gen_frame_1812.py`; по ходу пересобраны `people.stops` и `finds`
+  (генераторы, без правки кода)
 - evidence: «Год спустя» открывает Аустерлиц после Ульма и Трафальгара (`p1-austerlitz.generated.json:113`);
   Чёртов мост датирован днём взятия Сен-Готарда; грамматика в переходах «привело к».
 - accept: подписи верны при любом порядке показа; переходы читаются без ошибок.

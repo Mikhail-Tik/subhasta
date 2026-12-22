@@ -18,6 +18,15 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — the epoch's captions read true in any order (board task C-3, P0, Claude, lane «Тексты, источники и права»).**
+  `9d42180`. Austerlitz opens «Ровно через год после коронации Наполеона» (no more «Год спустя» after Ulm and Trafalgar); the abdication at
+  Fontainebleau is dated 6 April 1814 in its own words. The Swiss campaign: St Gotthard 13 (24) September, «а наутро» the Devil's Bridge, the
+  point's day 1799-09-25, from D. A. Milyutin, *История войны 1799 года*, vol. 4 (1853), pp. 52 and 57, read on the page images
+  (archive.org `miljutindaistorijavojnyrossiisfrantsie41`; page n = leaf − 1, plates shift the leaves). «Привело к»: «её получает Кутузов»;
+  the Borodino passage keeps its source's 44 thousand as what Kutuzov was told. Left: `chapters/01-neman.json` (a hand chapter, not this
+  lane) opens «Через четыре дня Наполеон в Вильне»; chapters without an incoming passage of their own (F-12) still link through their events.
+  Lesson for every lane: never stash and pop `docs/` across a rebase — `ea98178` had to take conflict markers out of `docs/chrono/build.json`
+  and `kept.json` (restored from `6741752`, rebuilt by `npm run pack`). Checks: tsc, vitest 756 passed, pack, walk clean.
 - **v80.3 (22 Dec 2026): ChronoGlobe — lane D, second batch: reads survive a dropped connection, lighter scenes and reading room**
   (Claude, thread «Скорость и код»; BOARD D-2, D-15, D-5 part 1). D-2 `core/retry.ts` (`fetchRetry`: a broken connection, 5xx,
   429 or 408 tried again after 1, 2, 4 s; a 404 is an answer; `Later`: 2 s doubling to a minute) used by the cartridge's core,
