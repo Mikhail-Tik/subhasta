@@ -542,7 +542,10 @@
 - accept: повтор с паузой; тест с отказом и последующим успехом.
 
 ### D-3 P1 Рисование без остановки и подписи, пересобираемые каждый кадр
-- status: open
+- status: claimed
+- owner: Claude · поток «Скорость и код» · 2026-12-22 UTC
+- branch: `claude/D-3-pace-cap`
+- note: `field3d/room/index.ts` сейчас в B-0, поэтому сцены 1:1 — через общий цикл в `main.ts` (потолок 60 кадров), их покой — позже; файлы: `main.ts` (общий), `field3d/view.ts` (общий), `globe/field.ts`
 - files: `field3d/view.ts` (общий), `globe/field.ts`, `field3d/room/index.ts`
 - evidence: `view.ts:715` и `room/index.ts:673` рисуют всегда, нет потолка для экранов 120 Гц; SVG подписей через
   `innerHTML` каждый кадр движения (`view.ts:1374`, `globe/field.ts:252`).
@@ -574,7 +577,10 @@
   (`lock_site.js:74`), и посетитель скачивает всё снова. Менять — только по слову автора проекта.
 
 ### D-8 P1 Вход на поле и в сцену замораживает страницу
-- status: open
+- status: claimed
+- owner: Claude · поток «Скорость и код» · 2026-12-22 UTC
+- branch: `claude/D-8-no-freeze`
+- note: `field3d/room/index.ts` сейчас в B-0: сначала поле (`view.ts`) и пилот Парижа, сцены 1:1 — после B-0
 - files: `field3d/view.ts` (общий), `field3d/room/index.ts`, `field3d/pilot/index.ts`
 - evidence: `audit/codex-opus.md` п. 2 — самая долгая задача главного потока: Бородино 7,7 с, Москва 5,1 с, «Петровский дворец» 3,4 с
   (облако без видеокарты). Шейдеры собираются на первом кадре, `compileAsync` не вызывается; `load()` (`view.ts:299`) — 2,3 с одним куском.
