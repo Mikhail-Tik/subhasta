@@ -49,50 +49,73 @@
    "record": "synchrony/ermolov-austerlitz-tsar"
   },
   {
-   "id": "w-davydov-tilsit-raft",
-   "kind": "words",
-   "label": "Слово очевидца",
-   "text": "«Я глядел на него в подзорную трубку, хотя расстояние до противного берега было невелико и хотя оно, сверх того, уменьшалось по мере приближения барки к павильону.» — Д. В. Давыдов",
-   "at": {
-    "lat": 55.09,
-    "lng": 21.88
-   },
-   "chapterId": "tilsit",
-   "day": "1807-06-25",
-   "evidence": "mentioned",
-   "provenance": {
-    "sourceId": "davydov-1962",
-    "citationDetail": "с. 246; дата — с. 242: «Тринадцатого был этот торжественный и любопытный день» (июня, ст. ст.)",
-    "certainty": "V"
-   },
-   "about": {
-    "kind": "node",
-    "id": "davydov-tilsit-raft"
-   },
-   "record": "synchrony/davydov-tilsit-raft"
-  },
-  {
-   "id": "w-napoleon-to-alexander-1811",
+   "id": "w-c10-order-in-council-1807-01-07",
    "kind": "words",
    "label": "Документ",
-   "text": "«Что до меня, я останусь другом особы Вашего Величества, даже если тот рок, что влечёт Европу, однажды вложит оружие в руки обоих наших народов.» — Наполеон (перевод с французского)",
+   "text": "«Поскольку французское правительство издало некие приказы, которые вопреки обычаям войны притязают запретить торговлю всех нейтральных народов с владениями его…» — Георг III в Тайном совете (перевод с английского)",
    "at": {
-    "lat": 48.8566,
-    "lng": 2.3522
+    "lat": 51.5014,
+    "lng": -0.1419
    },
-   "chapterId": "eve",
-   "day": "1811-04-06",
+   "chapterId": "tilsit",
+   "day": "1807-01-07",
    "evidence": "documented",
    "provenance": {
-    "sourceId": "napoleon-corr-t22",
-    "citationDetail": "№ 17579, с. 41 (Paris, 6 avril 1811)",
+    "sourceId": "c10-ar-1807",
+    "citationDetail": "раздел «State Papers», с. *267 (Order of Council … at the Queen's Palace, the 7th of January, 1807)",
     "certainty": "V"
    },
    "about": {
     "kind": "node",
-    "id": "napoleon-to-alexander-1811"
+    "id": "c10-order-in-council-1807-01-07"
    },
-   "record": "synchrony/napoleon-to-alexander-1811"
+   "record": "synchrony/c10-order-in-council-1807-01-07"
+  },
+  {
+   "id": "w-c10-seville-junta-declares-war-1808",
+   "kind": "words",
+   "label": "Документ",
+   "text": "«Посему именем нашего короля Фердинанда VII и всей испанской нации мы объявляем войну на суше и на море императору Наполеону I и Франции; […] Сверх того мы заявляем, что…» — Верховная хунта Севильи (перевод с английского)",
+   "at": {
+    "lat": 37.3891,
+    "lng": -5.9845
+   },
+   "chapterId": "finland",
+   "day": "1808-06-06",
+   "evidence": "documented",
+   "provenance": {
+    "sourceId": "annual-register-1808-v50",
+    "citationDetail": "т. 50, «State Papers», с. 321 (декларация начинается на с. 320)",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "node",
+    "id": "c10-seville-junta-declares-war-1808"
+   },
+   "record": "synchrony/c10-seville-junta-declares-war-1808"
+  },
+  {
+   "id": "w-c10-bausset-roi-de-rome-1811",
+   "kind": "words",
+   "label": "Слово очевидца",
+   "text": "«…закончились в восемь часов, и сто один пушечный выстрел возвестил столице и всей Франции, что родился принц… […] я увидел его: госпожа де Монтескью несла его на подушке…» — Л.-Ф.-Ж. де Боссе (перевод с французского)",
+   "at": {
+    "lat": 48.8634,
+    "lng": 2.3275
+   },
+   "chapterId": "eve",
+   "day": "1811-03-20",
+   "evidence": "mentioned",
+   "provenance": {
+    "sourceId": "c10-bausset-memoires-t2-1827",
+    "citationDetail": "т. 2, с. 41",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "node",
+    "id": "c10-bausset-roi-de-rome-1811"
+   },
+   "record": "synchrony/c10-bausset-roi-de-rome-1811"
   },
   {
    "id": "w-us-congress-war-act-1812",
@@ -542,6 +565,52 @@
    "toMin": 1140
   },
   {
+   "id": "w-ricardo-silver-29-aug-1812",
+   "kind": "words",
+   "label": "Слово очевидца",
+   "text": "«Цена долларов вчера была 6 шиллингов 3½ пенса за унцию — на пенни выше, чем когда-либо прежде. Думаю, ещё самый малый подъём — и жетоны уйдут из обращения.» — Д. Рикардо (перевод с английского)",
+   "at": {
+    "lat": 51.5074,
+    "lng": -0.1278
+   },
+   "chapterId": "borodino",
+   "day": "1812-08-29",
+   "evidence": "mentioned",
+   "provenance": {
+    "sourceId": "ricardo-malthus-1887",
+    "citationDetail": "Письмо XI, «London, 29th August, 1812», p. 23–25: просьба писать на Фондовую биржу и таблица цен золота — p. 24, выдержка — p. 24–25.",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "node",
+    "id": "ricardo-silver-29-aug-1812"
+   },
+   "record": "synchrony/ricardo-silver-29-aug-1812"
+  },
+  {
+   "id": "w-c10-tolstoy-pierre-afishi",
+   "kind": "words",
+   "label": "Отклик · записано позже",
+   "text": "«„Меньше страху, меньше новостей“, говорилось в афише, „но я жизнью отвечаю, что злодей в Москве не будет“. Эти слова в первый раз ясно показали Пьеру, что французы будут…» — Л. Н. Толстой",
+   "at": {
+    "lat": 55.7558,
+    "lng": 37.6176
+   },
+   "chapterId": "borodino",
+   "day": "1812-08-30",
+   "evidence": "mentioned",
+   "provenance": {
+    "sourceId": "c10-tolstoy-vim-t4-1868",
+    "citationDetail": "т. IV, ч. 2, гл. XVIII, с. 228",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "node",
+    "id": "c10-tolstoy-pierre-afishi"
+   },
+   "record": "synchrony/c10-tolstoy-pierre-afishi"
+  },
+  {
    "id": "w-davydov-borodino-rodnoe-selo",
    "kind": "words",
    "label": "Слово очевидца · записано позже",
@@ -563,6 +632,29 @@
     "id": "davydov-borodino-rodnoe-selo"
    },
    "record": "synchrony/davydov-borodino-rodnoe-selo"
+  },
+  {
+   "id": "w-goethe-beethoven-1812",
+   "kind": "words",
+   "label": "Слово очевидца",
+   "text": "«С Бетховеном я познакомился в Теплице. Его талант меня поразил; но, к сожалению, это совершенно необузданная личность: она вовсе не так уж неправа, находя мир…» — И. В. Гёте (перевод с немецкого)",
+   "at": {
+    "lat": 50.2306,
+    "lng": 12.8711
+   },
+   "chapterId": "borodino",
+   "day": "1812-09-02",
+   "evidence": "mentioned",
+   "provenance": {
+    "sourceId": "goethe-zelter-1833-t2",
+    "citationDetail": "Th. 2, № 181, S. 28; ответ Цельтера — № 182, «Berlin, den 14. September 1812», S. 29–30 («Was Sie von Beethoven sagen…»). Под письмом Гёте напечатано «Karlsbad, den 2. September 1811» — опечатка года: том охватывает 1812–1818 годы (титульный лист), и Цельтер отвечает на это письмо 14 сентября 1812 года.",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "node",
+    "id": "goethe-beethoven-1812"
+   },
+   "record": "synchrony/goethe-beethoven-1812"
   },
   {
    "id": "a-rain-night-24-25",
@@ -937,30 +1029,6 @@
    "toMin": 1260
   },
   {
-   "id": "w-kutuzov-report-borodino",
-   "kind": "words",
-   "label": "Документ",
-   "text": "«Сражение было общее и продолжалось до самой ночи; потеря с обеих сторон велика. […] батареи переходили из рук в руки, и кончилось тем, [что] неприятель нигде не выиграл…» — М. И. Кутузов",
-   "at": {
-    "lat": 55.5292,
-    "lng": 35.8208
-   },
-   "chapterId": "borodino",
-   "day": "1812-09-08",
-   "evidence": "documented",
-   "provenance": {
-    "sourceId": "doblest-1944",
-    "citationDetail": "док. № 37, с. 78; архив: ф. ВУА, д. 3470, л. 1655–1657",
-    "certainty": "V"
-   },
-   "about": {
-    "kind": "node",
-    "id": "kutuzov-report-borodino"
-   },
-   "record": "synchrony/kutuzov-report-borodino",
-   "battleId": "borodino"
-  },
-  {
    "id": "w-rostopchin-afisha-16-31-aug-1812",
    "kind": "words",
    "label": "Документ",
@@ -1205,6 +1273,29 @@
    "battleId": "moscow"
   },
   {
+   "id": "w-c10-williams-wellington-welcome-madrid",
+   "kind": "words",
+   "label": "Отклик",
+   "text": "«Лишь храбрый достоин красавицы. Мадрид встречает Веллингтона.» — надпись на листе (перевод с английского)",
+   "at": {
+    "lat": 51.5074,
+    "lng": -0.1278
+   },
+   "chapterId": "moscow",
+   "day": "1812-09-14",
+   "evidence": "mentioned",
+   "provenance": {
+    "sourceId": "loc-2006689081",
+    "citationDetail": "PC 1 - 13484 (A size)",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "node",
+    "id": "c10-williams-wellington-welcome-madrid"
+   },
+   "record": "synchrony/c10-williams-wellington-welcome-madrid"
+  },
+  {
    "id": "w-volkonsky-diary-moscow-2-sept",
    "kind": "words",
    "label": "Слово очевидца",
@@ -1303,27 +1394,28 @@
    "battleId": "moscow"
   },
   {
-   "id": "w-kutuzov-order-1812-09-03",
+   "id": "w-c10-napoleon-order-kremlin-1812",
    "kind": "words",
    "label": "Документ",
-   "text": "«...Казанского драгунского полка поручик Лазовский, будучи послан с командою, состоящею из 60 человек из отряда генерал-майора Винценгероде, встречен был двумя…» — М. И. Кутузов",
+   "text": "«Кузен, прикажите герцогу Данцигскому отправиться со Старой гвардией в Кремль, где он один будет отвечать за порядок в этой части города. Генерал Дюроснель будет…» — Наполеон I (перевод с французского)",
    "at": {
-    "lat": 55.677,
-    "lng": 37.893
+    "lat": 55.752,
+    "lng": 37.6175
    },
    "chapterId": "moscow",
    "day": "1812-09-15",
    "evidence": "documented",
    "provenance": {
-    "sourceId": "doblest-1944",
-    "citationDetail": "док. № 45, с. 90; архив: ф. ВУА, д. 3524, л. 14",
+    "sourceId": "c10-correspondance-napoleon-t24-1868",
+    "citationDetail": "т. 24, № 19207, с. 218",
     "certainty": "V"
    },
    "about": {
     "kind": "node",
-    "id": "kutuzov-order-1812-09-03"
+    "id": "c10-napoleon-order-kremlin-1812"
    },
-   "record": "synchrony/kutuzov-order-1812-09-03"
+   "record": "synchrony/c10-napoleon-order-kremlin-1812",
+   "battleId": "moscow"
   },
   {
    "id": "a-moscow-smoke-15",
@@ -1521,29 +1613,6 @@
     "id": "volkonsky-glow-4-sept"
    },
    "record": "fires/volkonsky-glow-4-sept"
-  },
-  {
-   "id": "w-kutuzov-report-moscow-1812-09-04",
-   "kind": "words",
-   "label": "Документ",
-   "text": "«В таком крайне сумнительном положении, по совещании с первенствующими нашими генералами, из которых некоторые были противного мнения, должен был я решиться попустить…» — М. И. Кутузов",
-   "at": {
-    "lat": 55.634,
-    "lng": 37.96
-   },
-   "chapterId": "moscow",
-   "day": "1812-09-16",
-   "evidence": "documented",
-   "provenance": {
-    "sourceId": "kutuzov-donesenie-1812-09-04",
-    "citationDetail": "по статье: с. 144, сноска 22",
-    "certainty": "S"
-   },
-   "about": {
-    "kind": "node",
-    "id": "kutuzov-report-moscow-1812-09-04"
-   },
-   "record": "synchrony/kutuzov-report-moscow-1812-09-04"
   },
   {
    "id": "a-moscow-smoke-16",
@@ -1749,27 +1818,27 @@
    "toMin": 6570
   },
   {
-   "id": "w-malet-pismo-iz-parizha",
+   "id": "w-c10-constantinople-plague-report-10-oct-1812",
    "kind": "words",
-   "label": "Слово очевидца",
-   "text": "«Монсеньор, в Париже только что произошло невообразимое событие; хочу дать вам о нём отчёт. […] Я хотел войти в Тюильри через решётку против улицы Наполеона. Туда не…» — автор неизвестен (перевод с французского)",
+   "label": "Документ",
+   "text": "«Статья из Константинополя от 10 октября, напечатанная в „Мониторе“, сообщает о распространении чумы в этом городе и его окрестностях. Многие стали её жертвами. […] Флот…» — газета «Александрия газетт» (перевод с английского)",
    "at": {
-    "lat": 48.8566,
-    "lng": 2.3522
+    "lat": 41.0082,
+    "lng": 28.9784
    },
    "chapterId": "maloyaroslavets",
-   "day": "1812-10-23",
-   "evidence": "mentioned",
+   "day": "1812-10-10",
+   "evidence": "documented",
    "provenance": {
-    "sourceId": "chuquet-malet",
-    "citationDetail": "№ 16, с. 47–48",
+    "sourceId": "alexandria-gazette-1813-01-20",
+    "citationDetail": "20 января 1813 г., с. 2",
     "certainty": "V"
    },
    "about": {
     "kind": "node",
-    "id": "malet-pismo-iz-parizha"
+    "id": "c10-constantinople-plague-report-10-oct-1812"
    },
-   "record": "synchrony/malet-pismo-iz-parizha"
+   "record": "synchrony/c10-constantinople-plague-report-10-oct-1812"
   },
   {
    "id": "c-maloyaroslavets",
@@ -1864,27 +1933,27 @@
    "record": "synchrony/batyushkov-neman-1813"
   },
   {
-   "id": "w-londonderry-leipzig-1813",
+   "id": "w-c10-izvestiya-kulm-1813",
    "kind": "words",
-   "label": "Слово очевидца",
-   "text": "«Их величества император российский и король прусский, а также наследный принц шведский, каждый во главе своих войск, вступили в город с разных сторон и встретились на…» (перевод с английского)",
+   "label": "Документ",
+   "text": "«17 числа неприятельский корпус Вандама с частию корпуса Виктора атаковал наш арриергард на Теплицкой дороге, под командою Генерал-Лейтенанта Графа Остермана; на…» — Главная квартира русской армии",
    "at": {
-    "lat": 51.3406,
-    "lng": 12.3747
+    "lat": 50.6404,
+    "lng": 13.8245
    },
    "chapterId": "leipzig",
-   "day": "1813-10-19",
-   "evidence": "mentioned",
+   "day": "1813-08-31",
+   "evidence": "documented",
    "provenance": {
-    "sourceId": "londonderry-narrative-1830",
-    "citationDetail": "с. 174 (между с. 173 и 175 копии); дата — с. 173: «On the 19th the town of Leipsic was attacked, and carried»",
+    "sourceId": "c10-izvestiya-1813-1814",
+    "citationDetail": "«Известия из армии. Главная квартира город Теплиц, 19 августа 1813», с. 2",
     "certainty": "V"
    },
    "about": {
     "kind": "node",
-    "id": "londonderry-leipzig-1813"
+    "id": "c10-izvestiya-kulm-1813"
    },
-   "record": "synchrony/londonderry-leipzig-1813"
+   "record": "synchrony/c10-izvestiya-kulm-1813"
   },
   {
    "id": "w-md-paris-19-march-1814",

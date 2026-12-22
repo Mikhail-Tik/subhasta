@@ -25,6 +25,20 @@ _GLUED = re.compile(r'(\d)\((\d)')
 _KEEP = {'provenance', 'roleProvenance', 'excerpt', 'nameOriginal', 'titleOriginal', 'museumObject', 'url'}
 
 
+# One spelling for one name on the screen (C-14, audit F-18): the majority's and the textbook's. Quotes keep their own spelling.
+_NAMES = [
+    (re.compile(r'Барклай де Толли'), 'Барклай-де-Толли'), (re.compile(r'Барклая де Толли'), 'Барклая-де-Толли'),
+    (re.compile(r'Барклаю де Толли'), 'Барклаю-де-Толли'), (re.compile(r'Барклаем де Толли'), 'Барклаем-де-Толли'),
+    (re.compile(r'Студёнк(а|и|е|у|ой)\b'), r'Студянк\1'),
+    (re.compile(r'Фридрих-Вильгельм'), 'Фридрих Вильгельм'),
+    (re.compile(r'Тарутинское сражение'), 'Тарутинский бой'), (re.compile(r'Тарутинского сражения'), 'Тарутинского боя'),
+    (re.compile(r'Тарутинском сражении'), 'Тарутинском бою'), (re.compile(r'Тарутинскому сражению'), 'Тарутинскому бою'),
+]
+def _fix(v):
+    w = _GLUED.sub(r'\1 (\2', v)
+    for rx, to in _NAMES: w = rx.sub(to, w)
+    return w
+
 def spaced(x):
     """A double date is written «8 (20) октября»: put the space before the bracket wherever the research glued it («8(20)»),
     outside the citations, which keep the source's own words. Returns how many strings changed."""
@@ -32,14 +46,14 @@ def spaced(x):
     if isinstance(x, list):
         for i, v in enumerate(x):
             if isinstance(v, str):
-                w = _GLUED.sub(r'\1 (\2', v)
+                w = _fix(v)
                 if w != v: x[i] = w; n += 1
             else: n += spaced(v)
     elif isinstance(x, dict):
         for k, v in list(x.items()):
             if k in _KEEP: continue
             if isinstance(v, str):
-                w = _GLUED.sub(r'\1 (\2', v)
+                w = _fix(v)
                 if w != v: x[k] = w; n += 1
             else: n += spaced(v)
     return n

@@ -909,6 +909,7 @@ for _f in sorted(glob.glob(os.path.join(ROOT, 'data', 'research', 'v75', '*.json
         log.append('v75 %s: %d phases from %s' % (_bid, len(_ph), os.path.basename(_f)))
 for _kind, _list in (('chronicle', chronicle), ('people', people), ('equipment', equipment), ('uniforms', uniforms), ('arms', arms), ('battles', battles), ('forces', forces)):
     log.append('screen words over %s: %d' % (_kind, SCREEN.apply(_kind, _list)))
+log.append('screen spelling over columns: %d' % SCREEN.spaced(columns))
 
 def save(name, value):
     with open(os.path.join(ERA, name), 'w', encoding='utf-8') as f:

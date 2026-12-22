@@ -812,7 +812,7 @@
    "date_ns": "1812-08-01",
    "date_precision": "month",
    "headline": "Кутузов молится в Казанском соборе",
-   "context": "Тот же рассказ госпожи де Сталь: перед отъездом к армии Кутузов идёт молиться в Казанский собор, и народ, идущий следом, кричит ему, чтобы он спас Россию.",
+   "context": "Госпожа де Сталь, бывшая тогда в Петербурге, рассказывает: перед отъездом к армии Кутузов идёт молиться в Казанский собор, и народ, идущий следом, кричит ему, чтобы он спас Россию.",
    "excerpt": {
     "text": "Avant de partir, le général Kutusow alla faire sa prière dans l’église de Notre-Dame de Kazan, et tout le peuple, qui suivait ses pas, lui cria de sauver la Russie. Quel moment pour un être mortel !",
     "lang": "fr",
@@ -2803,6 +2803,7 @@
     "lat": 59.9386,
     "lng": 30.3141
    },
+   "later": true,
    "check": {
     "status": "confirmed",
     "by": "second reading",

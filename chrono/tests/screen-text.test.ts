@@ -79,6 +79,12 @@ describe('экранный текст эпохи 1812', () => {
     expect(bad.map(show)).toEqual([]);
   });
 
+  it('одно имя — одно написание (Барклай-де-Толли, Студянка, Фридрих Вильгельм, Тарутинский бой)', () => {
+    const SECOND = [/Баркла[йяюе]м? де Толли/, /Студёнк/, /Фридрих-Вильгельм/, /Тарутинск\S+ сражени/];
+    const bad = strings.filter((h) => SECOND.some((rx) => rx.test(h.text)));
+    expect(bad.map(show)).toEqual([]);
+  });
+
   it('сторож действительно ловит нарушение', () => {
     const probe: Hit[] = [];
     scan('probe', 'x', { text: 'Пересказ по БРЭ', role: 'général', provenance: { citationDetail: 'Not in text' } }, '', probe);
