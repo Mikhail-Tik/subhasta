@@ -13,6 +13,7 @@ import { expandArchitecture, type Piece } from './architecture';
 import { separateTops } from './layers';
 import { requestSurface, texturesOf } from './surfaces';
 import { buildFeatures } from './baroque';
+import { buildSkyfire, takeFires } from './skyfire';
 
 /** Colour, roughness and metalness of each material, read as 18th–19th-century surfaces: lime plaster, red brick, larch, iron. */
 export const MATERIALS: Record<Material, { color: number; rough: number; metal: number; grain: number }> = {
@@ -315,7 +316,8 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: RoomScene['v
     byMaterial.set(part.material, list);
   }
   /* the parametric features (a palace, its garden, the skyline): always-drawn geometry joins the parts of its material */
-  const built = fabric.features?.length ? buildFeatures(fabric.features) : null;
+  const { features, stands } = takeFires(fabric.features);
+  const built = features?.length ? buildFeatures(features) : null;
   for (const [name, g] of built?.base ?? []) {
     const list = byMaterial.get(name) ?? [];
     list.push(asPart(g, name));
@@ -455,6 +457,9 @@ ${GROUND_NOISE}`);
     mesh.frustumCulled = false;
     group.add(mesh);
   }
+  /* a city on fire on that skyline: its smoke and flames move by the clock (skyfire.ts) */
+  const skyfire = buildSkyfire(stands, uniforms);
+  if (skyfire) group.add(skyfire.group);
   return {
     group,
     setLight(sky, fire) { uniforms.uSky.value = sky; uniforms.uFire.value = fire; },
@@ -483,7 +488,7 @@ ${GROUND_NOISE}`);
       });
     },
     get painted() { return painted; },
-    animated: !!built?.animated,
+    animated: !!built?.animated || !!skyfire,
     shadowBox: built?.shadowBox ?? null,
     update(eye, seconds, haze) {
       uniforms.uTime.value = seconds;
@@ -497,6 +502,7 @@ ${GROUND_NOISE}`);
     },
     dispose() {
       disposed = true;
+      skyfire?.dispose();
       group.removeFromParent();
       geometries.forEach((g) => g.dispose());
       materials.forEach((m) => m.dispose());
