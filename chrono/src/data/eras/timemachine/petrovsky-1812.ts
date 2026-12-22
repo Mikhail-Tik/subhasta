@@ -8,8 +8,9 @@
    люди, лошади и повозки стоят биваком в поле, лошади привязаны под деревьями, солдаты наряжены в московскую добычу, лагерь —
    «ярмарка», едят с фарфора, пьют из серебра (с. 221—223). Страницы сверены по сканy 22 декабря 2026 года.
 
-   Исследование — data/research/petrovsky-1812/research.md (22 декабря 2026 года). Облик дворца в 1812 году мы по источнику не
-   сверили: дворец — схема. Какие кварталы горели в то утро, не установлено: очаги — тип, а не карта пожара; Кремль стоит, его сберёг
+   Исследование — data/research/petrovsky-1812/research.md (22 декабря 2026 года). Силуэт дворца — по акварели вюртембергского
+   офицера Х. фон Мартенса, 7 октября 1812 года (Штутгарт, CC BY 3.0; просмотрена в миниатюре Europeana): широкий купол с фонарём над
+   серединой, две башни с главами по сторонам, круглые зубчатые башни по краям, два столба ворот впереди. Размеры — наши. Какие кварталы горели в то утро, не установлено: очаги — тип, а не карта пожара; Кремль стоит, его сберёг
    батальон гвардии (Сегюр, с. 58). Москва поставлена по пеленгу и расстоянию от дворца (наш расчёт по справочной точке пакета). */
 
 import type { FabricPart, RoomScene, Sourced, SkylineItem, V2 } from '../../../types/sandbox';
@@ -81,7 +82,7 @@ const MOSCOW: SkylineItem[] = [
   { type: 'hills', bearing: [160, 192], distance: 9800, base: BASE, height: [30, 56], seed: 12 },
 ];
 
-/* ———— before the palace (a scheme: its look in 1812 is not checked against a source) ———— */
+/* ———— the palace after Martens's watercolour of 7 October 1812 (its outline; the measures are ours) ———— */
 const TABLE = { x: 3.4, z: 2.6, h: 0.74 };
 const facing = (from: [number, number], to: [number, number]) => (Math.atan2(-(to[0] - from[0]), -(to[1] - from[1])) * 180) / Math.PI;
 const TOWN: [number, number] = [70, 75];
@@ -106,16 +107,60 @@ const HORSES: [number, number, number][] = Array.from({ length: 9 }, (_, i) => {
 const FIRES: V2[] = [[24, 34], [36, 27], [49, 40], [31, 50], [62, 31], [45, 60], [74, 54], [18, 63], [-4, 52], [58, 72], [86, 40], [30, 78]];
 const MESS = { x: 7.6, z: 8.4 };
 const BUNDLE = ahead(-3.6, 1.9);
+/** a point of the palace in its own axes: u along its front (south-west to north-east), n out of its front towards the camp */
+const PAL = (u: number, n: number, y: number): [number, number, number] => [-38 + (u + n) * Math.SQRT1_2, y, -38 + (n - u) * Math.SQRT1_2];
+/** the domes are green on Martens's sheet */
+const DOME = 0x6f8a6a;
+/** a window's dark panes */
+const WINDOW = 0x2c3034;
 const fabric: FabricPart[] = [
   { kind: 'box', at: [0, -0.06, 0], size: [500, 0.05, 500], material: 'grass' },
-  /* the palace behind, north-west: a long body, a drum and dome over its middle, a round tower at either end (a scheme) */
+  /* the palace behind, north-west, its front to the camp: a long body; over its middle a drum and a broad dome with a lantern; at
+     either side of it a square tower crowned by a drum and a small dome; at either end a round tower with corbels and merlons
+     instead of a roof; two tall gate pillars before it. The outline is Martens's (7 October 1812), the measures are ours */
   { kind: 'box', at: [-38, 0, -38], size: [44, 13, 16], turn: 45, material: 'brick' },
+  { kind: 'box', at: [...PAL(0, 0, 13.1)], size: [44.4, 0.5, 16.4], turn: 45, material: 'stone', tint: 0xe8e1d2 },
   { kind: 'cylinder', at: [-38, 13, -38], size: [13, 6, 13], material: 'brick' },
-  { kind: 'dome', at: [-38, 19, -38], size: [13.4, 7, 13.4], material: 'roof' },
-  { kind: 'cylinder', at: [-53.6, 0, -22.4], size: [7, 17, 7], material: 'brick' },
-  { kind: 'cone', at: [-53.6, 17, -22.4], size: [7.6, 6, 7.6], material: 'roof' },
-  { kind: 'cylinder', at: [-22.4, 0, -53.6], size: [7, 17, 7], material: 'brick' },
-  { kind: 'cone', at: [-22.4, 17, -53.6], size: [7.6, 6, 7.6], material: 'roof' },
+  { kind: 'cylinder', at: [-38, 18.6, -38], size: [13.8, 0.5, 13.8], material: 'stone', tint: 0xe8e1d2 },
+  { kind: 'dome', at: [-38, 19, -38], size: [13.4, 7, 13.4], material: 'roof', tint: DOME },
+  { kind: 'cylinder', at: [-38, 25.4, -38], size: [2.6, 2.6, 2.6], material: 'brick' },
+  { kind: 'dome', at: [-38, 28, -38], size: [2.9, 1.5, 2.9], material: 'roof', tint: DOME },
+  { kind: 'cone', at: [-38, 29.4, -38], size: [0.4, 2.6, 0.4], material: 'iron' },
+  /* the front's two rows of windows in white surrounds, the three tall arches of the entrance under the dome, the drum's windows
+     (their number and size ours; Martens shows two storeys of arched openings) */
+  ...[-18, -15.5, -13, -10.5, -8, -5.5, 5.5, 8, 10.5, 13, 15.5, 18].flatMap((u) => [3.4, 8.6].flatMap((y): FabricPart[] => [
+    { kind: 'box', at: PAL(u, 8, y - 1.4), size: [1.7, 2.8, 0.1], turn: 45, material: 'stone', tint: 0xe8e1d2 },
+    { kind: 'box', at: PAL(u, 8.04, y - 1.2), size: [1.2, 2.4, 0.1], turn: 45, material: 'stone', tint: WINDOW },
+  ])),
+  ...[-2.7, 0, 2.7].flatMap((u): FabricPart[] => [
+    { kind: 'box', at: PAL(u, 8, 0), size: [2.3, 5.6, 0.1], turn: 45, material: 'stone', tint: 0xe8e1d2 },
+    { kind: 'box', at: PAL(u, 8.04, 0), size: [1.8, 5.2, 0.1], turn: 45, material: 'stone', tint: WINDOW },
+    { kind: 'box', at: PAL(u, 8, 7.2), size: [1.7, 2.8, 0.1], turn: 45, material: 'stone', tint: 0xe8e1d2 },
+    { kind: 'box', at: PAL(u, 8.04, 7.4), size: [1.2, 2.4, 0.1], turn: 45, material: 'stone', tint: WINDOW },
+  ]),
+  ...Array.from({ length: 10 }, (_, i): FabricPart => {
+    const a = (i / 10) * Math.PI * 2;
+    return { kind: 'box', at: [-38 + Math.sin(a) * 6.45, 14.3, -38 + Math.cos(a) * 6.45], size: [1.2, 3, 0.3], turn: (a * 180) / Math.PI, material: 'stone', tint: WINDOW };
+  }),
+  ...[-10, 10].flatMap((u): FabricPart[] => [
+    { kind: 'box', at: PAL(u, 5.6, 0), size: [4.4, 18, 4.4], turn: 45, material: 'brick' },
+    { kind: 'cylinder', at: PAL(u, 5.6, 18), size: [3.7, 2.4, 3.7], material: 'brick' },
+    { kind: 'dome', at: PAL(u, 5.6, 20.4), size: [3.9, 2.6, 3.9], material: 'roof', tint: DOME },
+    { kind: 'cone', at: PAL(u, 5.6, 22.9), size: [0.5, 2.2, 0.5], material: 'iron' },
+  ]),
+  ...[-22, 22].flatMap((u): FabricPart[] => [
+    { kind: 'cylinder', at: PAL(u, 0, 0), size: [7, 16.4, 7], material: 'brick' },
+    { kind: 'cylinder', at: PAL(u, 0, 16.2), size: [8, 1.1, 8], material: 'brick' },
+    ...Array.from({ length: 12 }, (_, i): FabricPart => {
+      const a = (i / 12) * Math.PI * 2, [x, , z] = PAL(u, 0, 0);
+      return { kind: 'box', at: [x + Math.sin(a) * 3.65, 17.3, z + Math.cos(a) * 3.65], size: [1.05, 1.3, 0.6], turn: (a * 180) / Math.PI, material: 'brick' };
+    }),
+  ]),
+  ...[-7, 7].flatMap((u): FabricPart[] => [
+    { kind: 'box', at: PAL(u, 36, 0), size: [1.5, 8.5, 1.5], turn: 45, material: 'brick' },
+    { kind: 'box', at: PAL(u, 36, 8.5), size: [1.9, 0.4, 1.9], turn: 45, material: 'stone', tint: 0xe8e1d2 },
+    { kind: 'cone', at: PAL(u, 36, 8.9), size: [1.3, 2.6, 1.3], material: 'brick' },
+  ]),
   /* the field table */
   { kind: 'box', at: [TABLE.x, TABLE.h - 0.04, TABLE.z], size: [1.1, 0.04, 0.75], turn: 40, material: 'timber' },
   ...([[-1, -1], [1, -1], [1, 1], [-1, 1]] as const).map(([sx, sz]): FabricPart => {
@@ -158,7 +203,7 @@ export const petrovsky1812: RoomScene = {
     measure: yes('«Вот, окружён своей дубравой, / Петровский замок» — так Пушкин видит дворец, где Наполеон пережидал пожар.',
       at('pushkin-onegin-1874', 'гл. VII, строфа XXXVII, с. 197')),
     reconstructed: [
-      'Дворец — схема: его облик и размеры в 1812 году мы по источнику не сверили. Акварель вюртембергского офицера Х. фон Мартенса (7 октября 1812 года) мы не видели.',
+      'Силуэт дворца — по акварели Х. фон Мартенса (7 октября 1812 года): купол с фонарём, две башни с главами, зубчатые круглые башни по краям, столбы ворот. Размеры, кирпичный цвет стен и белые карнизы — наши: на миниатюре цвета стен не различить, зелёные главы — по ней.',
       'Где стоял Наполеон, когда смотрел на город, не записано: Сегюр говорит лишь, что он «обратил первые взгляды на Москву». Стол, караул и место — наши.',
       'Москва поставлена по пеленгу и расстоянию от дворца: Кремль — в 6,7 км (137°); точка дворца — справочная, до километра.',
       'Какие кварталы горели утром 17 сентября, по часам не установлено: очаги огня — тип, а не карта пожара. Кремль стоит: его сберёг батальон гвардии (Сегюр, с. 58).',
@@ -288,7 +333,7 @@ export const petrovsky1812: RoomScene = {
       at('bezotosny', 'с. 140—144', 'S'), at('md-1840', 'ч. 2, с. 537')),
     today: {
       ...yes('Вюртембергский офицер Христиан фон Мартенс нарисовал этот дворец 7 октября 1812 года: «в котором Наполеон жил во время пожара». Акварель хранится в архиве Штутгарта.',
-        at('europeana-martens', 'Hauptstaatsarchiv Stuttgart, J 56 Bü 5', 'S')),
+        at('europeana-martens', 'Hauptstaatsarchiv Stuttgart, J 56 Bü 5; надпись на листе', 'V')),
       asof: '2026-12-22',
     },
     vector: {
@@ -332,7 +377,7 @@ export const petrovsky1812: RoomScene = {
       note: 'Лабом — капитан-географ штаба IV корпуса. Страницы 190, 214, 217, 221—223 сверены по сканy. Цитаты — в переводе редакции.' },
     { id: 'europeana-martens', sourceType: 'archival_doc', host: 'library', authorOrInstitution: 'Landesarchiv Baden-Württemberg, Hauptstaatsarchiv Stuttgart; Europeana',
       title: 'Christian von Martens. «Petrowskoi Palast bei Moskau, in welchem Napoleon während des Brandes wohnte», Vorderansicht; Aquarell, 7.10.1812. J 56 Bü 5 (CC BY 3.0)',
-      url: 'https://www.europeana.eu/item/542/item_COSZ3N5QPGFHLI5N3RXLCS6F52Z5TMWE', note: 'Прочитана запись Europeana; само изображение не открывалось.' },
+      url: 'https://www.europeana.eu/item/542/item_COSZ3N5QPGFHLI5N3RXLCS6F52Z5TMWE', note: 'Прочитана запись Europeana; изображение просмотрено в миниатюре Europeana (400 × 250 пикселей) 22 декабря 2026 года: надпись «Petrowskoi Palast bei Moskau in welchem Napoleon während des Brandes wohnte», «1812», «7 Octbr» читается на листе.' },
     { id: 'musee-fusil', sourceType: 'museum_catalog', host: 'museum', authorOrInstitution: 'Musée de l\'Armée (Paris)', year: 1777,
       title: 'Fiche objet «Le fusil d\'infanterie modèle 1777», Inv. M 459',
       url: 'https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_fusil-1777.pdf' },
@@ -433,7 +478,7 @@ export const petrovsky1812: RoomScene = {
   ],
   gaps: [
     'Лица не изображены: Наполеон, генералы и гренадеры — фигуры эпохи, не портреты.',
-    'Дворец — схема: его облика 1812 года мы по источнику не сверили; акварель Х. фон Мартенса (Штутгарт) в открытой лицензии есть, но мы её ещё не видели.',
+    'Дворец поставлен по акварели Х. фон Мартенса (7 октября 1812 года), которую мы видели только в миниатюре 400 пикселей: силуэт по ней, размеры, окна и кладка — наши. Двора с полукруглой оградой и служб в сцене нет.',
     'Очаги пожара — тип, а не карта: какие кварталы горели утром 17 сентября, не установлено. Кремль цел: его сберёг батальон гвардии.',
     'Кто поджигал Москву, в сцене не решается: Сегюр пишет о поджигателях по приказу русских начальников, Михайловский-Данилевский — о пожаре, «возжённом Русскими», и о грабеже армии Наполеона. Мы приводим их слова как их слова.',
     'Направление ветра и наклон дыма — наше допущение.',
