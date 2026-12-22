@@ -18,6 +18,16 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v100 (22 Dec 2026): ChronoGlobe — B-9, «Фили» checked on the page** (Claude, thread «Погружение в сцены 1812 года»; code
+  `a57f5480`, docs `a29dd11d`). Two printed sources read on archive.org page images and added to the scene's library (V):
+  Михайловский-Данилевский, «Описание Отечественной войны 1812 года», ч. 2 (1840), pp. 285—290 (the summons «часу в пятом», the
+  members, no protocol, the dispute, Barclay «В ночной темноте трудно различать войска…», Osterman, Raevsky, Kutuzov's closing words
+  and «Приказываю отступать», the doors opening «во мраке вечера») and pp. 374—375 (the report to Alexander I); Ермолов, «Записки»,
+  ч. 1 (1865), pp. 210—211 (summoned «к восьми часам вечера», the members). In the scene: the candles rest on p. 290; their detail is
+  Barclay on the dark; the map's detail is the night march; the quest ends with Kutuzov's closing words, marked «упоминается»; Raevsky
+  and Uvarov cite both books; the report's quote is V; the gap that said «Приказываю отступать» had no source is corrected (it stands
+  in the official history of 1840, not in a document). `data/research/fili-1812/research.md` updated. Checks: tsc, vitest 1068, pack,
+  walk clean on the branch.
 - **23 Dec 2026, night: ChronoGlobe — texts polished, second batch (board C-14 P2, lane C, Claude).**
   `723f578`, `ca1e0cd`, `6dcb503`, `e30fba3`, `fc393a7`, `786a938`, `efab375` (docs `4d5ff48`). Napoleon's and Alexander I's life dates to
   the day (Thomas 1873, pp. 389, 394, 87, on the page images; `amend` in v78); the militia medallion in centimetres; Bagration's portrait

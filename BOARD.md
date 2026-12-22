@@ -231,8 +231,21 @@
 - evidence: codex-opus, 22 дек: у Лувра к воде спускается голый склон; у Невы набережная есть (`capitals/streets.ts embankment`).
 - accept: набережная по берегу `Ground.river` (`field3d/river.ts`, L-18) с меткой достоверности и источником; вызовов отрисовки не прибавилось.
 
-### B-9 P1 «Фили»: сверка по первоисточникам на странице (S → V)
+### B-12 P1 «Петровский дворец» по акварели Мартенса (7 октября 1812)
 - status: claimed
+- owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
+- branch: `claude/B-12-petrovsky-palace`
+- files: `chrono/src/data/eras/timemachine/petrovsky-1812.ts`, `data/research/petrovsky-1812/research.md`
+- evidence: дворец в сцене — «схема»: длинный корпус, барабан с куполом и две круглые башни под конусами; оговорка: «акварель Х. фон
+  Мартенса (Штутгарт) в открытой лицензии есть, но мы её ещё не видели».
+- source: Christian von Martens, «Petrowskoi Palast bei Moskau…», Vorderansicht, 7.10.1812, Landesarchiv Baden-Württemberg, HStA Stuttgart
+  J 56 Bü 5 (CC BY 3.0), просмотрена через Europeana (миниатюра 400 px): широкий купол с фонарём над серединой, по бокам две башни
+  с главками, по краям круглые башни с зубцами без шатров, два высоких столба ворот впереди.
+- accept: силуэт дворца по акварели (купол с фонарём, башни с главками, зубчатые угловые башни, столбы ворот), оговорки переписаны;
+  снимок дворца со стороны лагеря; проверки и walk чистые.
+
+### B-9 P1 «Фили»: сверка по первоисточникам на странице (S → V)
+- status: done · `a57f5480` (сборка `a29dd11d`); STATE v100; прочитаны М.-Д. ч. 2, с. 285—290 и 374—375, Ермолов ч. 1, с. 210—211
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
 - branch: `claude/B-9-fili-sources`
 - files: `chrono/src/data/eras/timemachine/fili-1812.ts`, `data/research/fili-1812/research.md`
