@@ -18,6 +18,27 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **F-7 (22 Dec 2026): one table of keys and gestures; «Управление» in a 1:1 scene and in the pilot (BOARD F-7; codex-fable).**
+  `27197f5`, docs `c4eb4b9`. `field3d/shared/keys.ts`: every key and gesture of the page as rows of one table — what the hand
+  does (`what`), how with a mouse and keys (`fine`), how with a finger (`coarse`; '' — nothing a finger can do), the key codes,
+  the places (`globe`, `field`, `pilot`, `scene`) and, where it matters, the stance (`foot`, `air`, `above` a field). Words that
+  differ by place are a record by place (the flight: a button in a scene, the view «С высоты» in the pilot, nothing on a field
+  with a finger). `controlsOf(place, coarse)` gives the rows of a place; `say(place, coarse, ...ids)` one line for a title;
+  `meaning(code, place, stance)` what a key does. A 1:1 scene has «Управление» in its bar (`room/ui.ts`, the table's rows as a
+  sheet); the pilot's guide lists the same rows for the pilot (`pilot/guide.ts`) in place of a paragraph written by hand.
+  **Keys made one:** PageUp and PageDown are the phases of a battle everywhere — the shared eye no longer takes them for the
+  height of a flight (space and C do; `EYE_CODES` is the eye's own list). The tab «В это же время» says its key S works over
+  the globe (on the ground S is a step back). Two keys still differ between the globe and a place, and the hints say so: S and
+  space (the film's play; the battle's clock; the height of a flight).
+  **To add a key:** write its handler, add a row with its codes — the hints follow, and `tests/keys.test.ts` (11 tests) fails if
+  a key gets two meanings in one stance, differs between a field, the pilot and a scene, is taken by the eye without a row, or
+  if a finger is told to press a key.
+  **Checked:** tsc; vitest 986; pack; walk clean before the merge (four runs on four bases) and on the merged `main` (14 steps,
+  first screen 1485 KB). In a browser at 1920×1080: «Управление» opens and closes in «Фили» with eight rows; in a flight over
+  Poklonnaya PageUp leaves the height at 34 m, space lifts it to 53 m, C brings it to 38 m; the pilot's guide ends with the
+  table's seven rows; no page errors.
+  **Left:** the field's own titles — F-17 (in work); the page's «Как смотреть» still written by hand — A-6; no «Управление»
+  sheet on a field (its hints are the page's «Как смотреть» and the buttons' titles).
 - **22 Dec 2026: ChronoGlobe — a picture of the epoch for every scene of 1812 (board N-6, second half of C-16, lane N, Claude; code `5ff07d81`, docs `b83bec59`).**
   `data/research/v77/scene_pics_1812.json` gives each of the 54 scenes of «Неман» … «Березина» its pictures from the existing harvest
   (`harvest_1812.json`: 149 museum pictures and the Brown / Library of Congress sheets; no new picture, rights as recorded), the main one
