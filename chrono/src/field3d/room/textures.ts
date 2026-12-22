@@ -1,5 +1,5 @@
 /* field3d/room/textures.ts — the surfaces of a 1:1 scene, painted by code: a tileable albedo (its alpha the roughness) and a normal map
-   for each material — lime plaster that has cracked, brick in running bond, tuff ashlar with its pores, sun-dried mud brick with
+   for each material — limewashed plaster with a hairline crack, brick in running bond, tuff ashlar with its pores, sun-dried mud brick with
    straw, marble with its veins, travertine, silk damask (штоф), square parquet, carved oak panels, a fresco frieze, cobbles, snow,
    iron sheet, terracotta tile, hammered bronze, a page of handwriting; the walls of a log house, split shingles (тёс), thatch, white
    limestone (белый камень), river sand.
@@ -91,6 +91,7 @@ export function worley(u: number, v: number, n: number, seed: number): [number, 
 const clamp = (x: number, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
 const smooth = (a: number, b: number, x: number) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+const len = (x: number, y: number) => Math.sqrt(x * x + y * y);
 
 /** a pixel: height 0..1, colour 0..1, roughness 0..1 */
 interface Px { h: number; r: number; g: number; b: number; rough: number }
@@ -131,11 +132,16 @@ const PAINTERS: Partial<Record<Material, Painter>> = {
     o.rough = 0.97;
   },
   plaster(u, v, o) {
-    const n = fbm(u, v, 4, 5, 11), fine = fbm(u, v, 48, 2, 12);
-    const [f1, f2] = worley(u, v, 5, 13), crack = (1 - smooth(0, 0.01, f2 - f1)) * smooth(0.5, 0.7, fbm(u, v, 4, 3, 16));
-    const stain = smooth(0.58, 0.8, fbm(u, v, 3, 3, 14));
-    const k = (0.93 + 0.09 * n + 0.04 * fine) * (1 - 0.07 * stain) * (1 - 0.22 * crack);
-    set(o, 0.55 + 0.25 * n + 0.08 * fine - 0.3 * crack, [222, 212, 194], k, 0.9 + 0.06 * fine);
+    /* lime plaster under limewash: the wall's own slow swell, the marks of a wide brush crossing each other, and a hairline crack
+       here and there that wanders (the cells it follows are bent by noise) and dies out; soft enough to hold at any size of tile */
+    const n = fbm(u, v, 3, 4, 11), fine = fbm(u, v, 40, 2, 12), wx = fbm(u, v, 5, 4, 17) - 0.5, wy = fbm(u, v, 5, 4, 18) - 0.5;
+    const over = smooth(0.4, 0.6, fbm(u, v, 5, 2, 19));
+    const brush = mix(Math.sin((v * 58 + u * 7 + 3 * wx) * Math.PI * 2), Math.sin((v * 47 - u * 12 + 3.5 * wy) * Math.PI * 2), over);
+    const [f1, f2] = worley(u + 0.16 * wx, v + 0.16 * wy, 3, 13);
+    const crack = (1 - smooth(0.003, 0.022, f2 - f1)) * smooth(0.61, 0.75, fbm(u, v, 3, 3, 16));
+    const stain = smooth(0.55, 0.85, fbm(u, v, 3, 4, 14));
+    const k = (0.94 + 0.08 * n + 0.03 * fine + 0.006 * brush) * (1 - 0.04 * stain) * (1 - 0.12 * crack);
+    set(o, 0.45 + 0.3 * n + 0.03 * fine + 0.0022 * brush * (0.3 + fine) - 0.035 * crack, [222, 212, 194], k, 0.9 + 0.06 * fine);
   },
   brick(u, v, o) {
     const c = courses(u, v, 15, 4, 0.012, 21);
@@ -191,20 +197,39 @@ const PAINTERS: Partial<Record<Material, Painter>> = {
     set(o, 0.5 + 0.4 * joint - 0.35 * pit, col, (0.9 + 0.1 * streak) * (1 - 0.35 * pit) * (0.7 + 0.3 * joint), 0.82);
   },
   wallpaper(u, v, o) {
-    /* silk damask: a matte ground and a glossy mirrored motif (штоф), two motifs a repeat, one dropped half a step */
-    const weave = 0.5 + 0.25 * Math.sin(u * 2 * Math.PI * 180) * Math.sin(v * 2 * Math.PI * 180);
-    const col2 = Math.floor(u * 2), cx0 = u * 2 - col2, row = v * 2 + (col2 % 2) * 0.5;
-    const cy0 = row - Math.floor(row);
-    const x = Math.abs(cx0 - 0.5) * 2, y = (cy0 - 0.5) * 2;
-    const r = Math.hypot(x, y * 0.8), a = Math.atan2(y, x);
-    let m = smooth(0.02, -0.02, r - (0.42 + 0.16 * Math.cos(4 * a) + 0.06 * Math.cos(10 * a)));
-    m = Math.max(m, smooth(0.02, -0.02, Math.hypot((x - 0.62) * 1.6, (y + 0.62) * 0.9) - 0.22));
-    m = Math.max(m, smooth(0.02, -0.02, Math.hypot((x - 0.55) * 1.4, (y - 0.7) * 1.2) - 0.18));
-    m = Math.max(m, smooth(0.015, -0.015, Math.abs(x - 0.9 + 0.25 * Math.sin(y * 3)) - 0.035));
-    const inner = smooth(0.02, -0.02, r - 0.16);
-    m = Math.max(0, m - 0.8 * inner * smooth(0.11, 0.13, r));
-    const col = lerp3([104, 24, 34], [156, 54, 56], m);
-    set(o, 0.45 + 0.25 * m + 0.05 * weave, col, 0.92 + 0.12 * weave, mix(0.8, 0.42, m));
+    /* silk damask (штоф), one tone on another: an ogival trellis of leafy ribs, and in every cell a palmette about a pomegranate; the
+       cells of one column stand half a step below those of the next, so the pattern has no seam. The figure is satin, the ground matte */
+    const T = Math.PI * 2, field = Math.cos(u * T) + 1.105 * Math.cos(v * T) - 0.105 * Math.cos(v * 3 * T);
+    const near = field > 0 ? 0 : 0.5, wrap = (a: number) => a - Math.round(a);
+    const x = Math.abs(wrap(u - near)), y = wrap(v - near), e = 0.004;
+    /* how far the rib is, in tiles: the field over its slope (which falls to nothing where two ribs cross) */
+    const slope = len(len(Math.sin(u * T), 1.105 * Math.sin(v * T) - 0.315 * Math.sin(v * 3 * T)), 0.2) * T, rib = Math.abs(field) / slope;
+    const inside = (d: number) => smooth(e, -e, d);      // d: a distance to an outline, negative within
+    const oval = (cx: number, cy: number, rx: number, ry: number, turn: number) => {
+      const c = Math.cos(turn), s = Math.sin(turn), px = (x - cx) * c + (y - cy) * s, py = (y - cy) * c - (x - cx) * s;
+      return (len(px / rx, py / ry) - 1) * Math.min(rx, ry);
+    };
+    /* the ribs: a cord between two rows of small leaves */
+    const leaf = 0.017 + 0.012 * Math.abs(Math.sin(v * 9 * T));
+    let m = inside(rib - leaf) * (1 - inside(Math.abs(rib - 0.0085) - 0.0025));
+    /* the palmette: nine lobes fanned from its foot, a vein down each */
+    const a = Math.atan2(x, y + 0.15), r = len(x, y + 0.15), lobe = Math.abs(Math.cos(a * 7));
+    const reach = 0.36 * (1 - 0.42 * smooth(0.1, 1.9, a)) * (0.84 + 0.16 * Math.sqrt(lobe));
+    const fan = inside(r - reach) * smooth(2.03, 1.99, a) * smooth(0.05, 0.05 + 0.05 / Math.max(r, 0.1), lobe);
+    const vein = smooth(0.965, 0.995, lobe) * smooth(0.17, 0.2, r) * smooth(reach - 0.02, reach - 0.05, r);
+    m = Math.max(m, fan * (1 - 0.9 * vein));
+    /* the pomegranate on it: a dark ring, a scaled skin, a crown of three points */
+    const fruit = oval(0, 0.005, 0.074, 0.092, 0), seeds = Math.sin((x + y) * T * 21) * Math.sin((x - y) * T * 21);
+    m = mix(m, 0, inside(fruit - 0.016)); m = Math.max(m, inside(fruit) * (1 - 0.85 * smooth(0.2, 0.5, seeds) * inside(fruit + 0.016)));
+    m = Math.max(m, inside(oval(0, 0.112, 0.012, 0.03, 0)), inside(oval(0.021, 0.104, 0.009, 0.026, -0.5)));
+    /* the foot: two leaves turned out, a bud below; a sprig at the head */
+    m = Math.max(m, inside(oval(0.088, -0.205, 0.02, 0.066, -1.15)), inside(oval(0, -0.225, 0.02, 0.05, 0)), inside(oval(0.04, -0.262, 0.012, 0.038, 0.55)));
+    m = Math.max(m, inside(oval(0, 0.292, 0.016, 0.05, 0)), inside(oval(0.036, 0.262, 0.011, 0.036, -0.7)), inside(oval(0, -0.33, 0.009, 0.05, 0)));
+    /* a tendril curled in each shoulder of the cell */
+    const cx = x - 0.215, cy = y + 0.175, cr = len(cx, cy), ca = Math.atan2(cy, cx) / T + 0.5;
+    m = Math.max(m, inside(Math.abs(cr - 0.018 - 0.03 * ca) - 0.0055) * smooth(0.02, 0.06, ca), inside(cr - 0.012));
+    const weave = Math.sin(u * T * 128) * Math.sin(v * T * 128), worn = fbm(u, v, 3, 3, 191);
+    set(o, 0.5 + 0.055 * m + 0.012 * weave, lerp3([100, 22, 32], [146, 46, 50], m), 0.95 + 0.05 * weave + 0.08 * (worn - 0.5), mix(0.86, 0.46, m));
   },
   parquet(u, v, o) {
     /* squares of six oak staves, each square turned a quarter to its neighbours (набор «в шашку») */

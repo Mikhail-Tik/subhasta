@@ -22,6 +22,19 @@ describe('the painted surfaces of a 1:1 scene', () => {
     }
     expect(paintSurface('glass', 32)).toBeNull();
   });
+  it('the walls have no dotted cracks and no torn vine (L-13)', () => {
+    /* a crack thinner than a pixel flips the normal from one pixel to the next (it was 244 of 255): a hairline here is wide enough to hold */
+    const n = 512, p = paintSurface('plaster', n)!; let jump = 0;
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      const i = (y * n + x) * 4, r = (y * n + ((x + 1) % n)) * 4, d = (((y + 1) % n) * n + x) * 4;
+      jump = Math.max(jump, Math.abs(p.normal[i]! - p.normal[r]!), Math.abs(p.normal[i + 1]! - p.normal[d + 1]!));
+    }
+    expect(jump).toBeLessThan(130);
+    /* the damask is one trellis: half a repeat across and half a repeat up stands the same figure (read from the gloss) */
+    const w = paintSurface('wallpaper', 128)!; let off = 0;
+    for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++) off = Math.max(off, Math.abs(w.albedo[(y * 128 + x) * 4 + 3]! - w.albedo[(((y + 64) % 128) * 128 + ((x + 64) % 128)) * 4 + 3]!));
+    expect(off).toBeLessThanOrEqual(1);
+  });
   it('paints a 1024 tile quickly (the worker paints them one by one after the first frame)', () => {
     /* about 5 reference works here (tests/pace.ts); 15 holds on a loaded machine and fails a code four times slower */
     const u = ratio(() => paintSurface('tuff', 1024));
