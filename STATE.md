@@ -18,6 +18,36 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **F-5 (22 Dec 2026): ways in and out — every place at 1:1 is entered by the globe's dive into a haze and left by a rise out of it
+  (BOARD F-5; codex-fable).** `e7b7b4a`, docs `4c4c4cd`. Before: only the 1:1 scenes had the dive; a field, a town and the Paris
+  pilot opened by a change of frame over a frozen globe, and leaving a ground cut to the film's camera.
+  **In:** `main.ts` `descend(at, label)` — from the globe the camera dives to the place (`stage.dive`, 2.8 s: eased at both ends,
+  lifted in the middle of a long hop) while the place's parts load; the haze closes over the last part of the dive; the place is
+  built under it and its first frame thins it (`shown`). Used by the switcher for all three engines (`diveInto(route)`; the place
+  of a field or of the pilot is its field's `centre`, no data changed) and by `enterField(…, { ground | film })` — the film's own
+  door «На землю 1:1» dives too. From another place or from a battle's plan the haze alone closes (`cloudOn`). A page opened at a
+  place's own address shows no globe first and does not dive.
+  **Between and out:** `under(change, opens?, label?)` makes any change of place under the haze (plan ↔ ground in the path strip,
+  «Глобус», «К глобусу»). `showGlobe()` is the one way out: the haze closes, the place is closed under it, and the globe comes out
+  low over the same point and rises (`stage.riseFrom`, from 24 km, or from under a battle's plan): in free flight to 900 km over a
+  scene or the pilot, back to the film's line after a field, to the plan after its ground. A place given up while the globe dives
+  turns the dive back to where it began (`stage.undive`); one that fails to load does the same or rises.
+  **The haze** is one element with one owner (`cloudAsk`): a slow place shows its name and year in it (serif, hairline, mono — after
+  half a second); a cancelled switch, a dead end or 20 s without a frame thin it, so the page is never left under it.
+  `prefers-reduced-motion` or a hidden page: no haze and no flight, the changes are made at once.
+  **How to build on it:** a new way into a place calls `descend` (or `diveInto` for a route) and lets the place's first frame call
+  `shown`; a new way between or out wraps the change in `under`. The curves are pure functions in `globe/flight.ts` (`diveAt`,
+  `springStep`, `lowOver`), taken out of `stage.ts` unchanged and tested (`tests/globe-flight.test.ts`, 9 tests: ends, lift, easing,
+  no step, determinism, the rise).
+  **Checked:** tsc; vitest 945; pack; walk clean (14 steps). In a browser at 1920×1080, sampled every frame (software drawing, about
+  a frame a second — no screen recording, see F-16): globe → Borodino 1500 → 3 km with a top of 1645 km, haze closed, name shown,
+  thinned by the ground's first frame; ground → plan a rise 5 → 16 km; plan → ground and Borodino → Moscow under the haze with the
+  name; Moscow → globe from 24 km up to the film's line; globe → Paris 1789 313 → 3 km (top 648) and back up in free flight; globe →
+  Fili and back; the film's door 835 → 3 km; a dive given up half-way — back on the film's line, no haze left; reduced motion — no
+  haze. No page errors.
+  **Left:** on a field the eye stands at its arrival view when the haze thins — its own descent is F-15 (`field3d/view.ts` is held
+  by D-3 and D-8); the rise starts at full speed under the thinning haze (a first-order spring, as every flight of the globe);
+  leaving by other ways than «Глобус» (a chapter chosen on the timeline, a level) rises without the haze.
 - **A-3 (22 Dec 2026): a north arrow on the globe** (4c298eab, docs 43e7f5c9). `globe/labels.ts` `pointNorth`: the pole's way along
   the ground from the point the middle of the screen looks at, projected; a gold needle on a hair ring above the «Камера» chip,
   «С» upright (`film.css` `.cg-north`); hidden on the field, on the ground, in the projector, with the camera's panel open and on a
