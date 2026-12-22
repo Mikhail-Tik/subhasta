@@ -1,0 +1,419 @@
+/* Тарутино, вечер 23 сентября (5 октября) 1812 года: Кутузов ждёт посла Наполеона, и армии велено разложить множество огней.
+
+   Что держит сцену. Михайловский-Данилевский, «Описание Отечественной войны 1812 года», ч. 3 (1840): лагерь на правом берегу Нары
+   (с. 19–21); день 23 сентября — «Который теперь час?», огни, каша с мясом и песни, Кутузов впервые в мундире, Лористон в 10½ часов
+   вечера (гл. IV, с. 74–80, со слов князя Волконского); жизнь лагеря — полушубки, винная порция, шалаши, музыка по вечерам (гл. VII,
+   с. 124–132). Ополчение — по Положению 15 июля 1812 года у Висковатова (ч. 18). «Огни между шатрами» — Жуковский, писавший «Певца во
+   стане» «перед сражением при Тарутине, находясь в Московском Ополчении» (Стихотворения, т. 1, 1835, с. 221, 289).
+
+   Исследование — data/research/tarutino-1812/research.md (22 декабря 2026 года). Облик села, его улица и изба Кутузова по источнику
+   не установлены: деревня — допущение; где горели огни и сколько их было, не записано: их расстановка наша. Сумерки — 18 ч 20 мин
+   (наш расчёт: солнце 5 октября на 55° с. ш. садится около половины шестого); ночь безлунная — новолуние (наш расчёт). */
+
+import type { FabricPart, RoomScene, Sourced, SkylineItem } from '../../../types/sandbox';
+import type { Provenance } from '../../../types/chronoglobe';
+
+const at = (sourceId: string, citationDetail: string, certainty: 'V' | 'S' = 'V'): Provenance => ({ sourceId, citationDetail, certainty });
+const yes = (text: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'confirmed' });
+const once = (text: string, basis: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'mentioned', basis });
+const ours = (text: string, basis: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'reconstruction', basis });
+
+const MD = (pages: string) => at('md-1840-3', `ч. 3, с. ${pages}`);
+const VOLKONSKY = 'Михайловский-Данилевский, ч. 3, гл. IV — со слов князя П. М. Волконского, бывшего при Кутузове; орфография осовременена.';
+const VILLAGE = 'Облик Тарутина 1812 года, его улица и изба Кутузова по источнику не установлены: деревня — наше допущение по облику калужской деревни.';
+
+/* ———— the village street (x east, z south, −z north: the Nara behind, the camp's fields ahead) ———— */
+const D2R = Math.PI / 180;
+const SQ = { x: 11, z: 6, w: 8, d: 7 };                 // Kutuzov's izba, its front to the street (−x)
+const TABLE = { x: 6.2, z: 8.6, h: 0.74 };
+const FIRE = { x: -4.2, z: 10.2 };                        // the fire with the kettle, on the street's west verge
+const facing = (from: [number, number], to: [number, number]) => (Math.atan2(-(to[0] - from[0]), -(to[1] - from[1])) * 180) / Math.PI;
+
+function stream(seed: number): () => number {
+  let a = seed;
+  return () => { a = (a * 16807) % 2147483647; return (a - 1) / 2147483646; };
+}
+
+/* the izbas on both sides of the old Kaluga road (Kutuzov's the last on the east side, facing the camp) */
+/* the village lies along the river behind the eye (north); south of it the camp's fields open (ours) */
+const WEST = [-92, -74, -56, -38, -20, -2, 16];
+const EAST = [-92, -74, -56, -38, -20];
+const izba = (x: number, z: number, roof: 'thatch' | 'shingle', w = 7, d = 8): FabricPart => ({ kind: 'box', at: [x, 0, z], size: [w, 2.7, d], material: 'log',
+  dress: { style: 'rus-wood', floors: 1, bays: 2, roof: 'gable', roofMaterial: roof, porch: false } });
+
+const logBench = (x: number, z: number, turn: number): FabricPart => ({ kind: 'box', at: [x, 0, z], size: [2.2, 0.42, 0.34], turn, material: 'log', tint: 0x6e5a42 });
+
+const fabric: FabricPart[] = [
+  { kind: 'box', at: [0, -0.06, 0], size: [900, 0.05, 900], material: 'grass', tint: 0x6f7552 },
+  ...WEST.map((z, i) => izba(-11.5, z, i % 3 ? 'thatch' : 'shingle')),
+  ...EAST.map((z, i) => izba(11.5, z, i % 2 ? 'thatch' : 'shingle')),
+  /* the izba where Kutuzov waits for the envoy: a little larger, its steps to the street */
+  { kind: 'box', at: [SQ.x, 0, SQ.z], size: [SQ.w, 2.9, SQ.d], material: 'log',
+    dress: { style: 'rus-wood', floors: 1, bays: 3, roof: 'gable', roofMaterial: 'shingle', porch: false } },
+  { kind: 'box', at: [SQ.x - SQ.w / 2 - 0.6, 0, SQ.z + 1.6], size: [1.2, 0.22, 1.4], material: 'board', tint: 0x7a6248 },
+  { kind: 'box', at: [SQ.x - SQ.w / 2 - 0.35, 0.22, SQ.z + 1.6], size: [0.7, 0.2, 1.3], material: 'board', tint: 0x7a6248 },
+  /* a table brought out to the street, and a bench */
+  { kind: 'box', at: [TABLE.x, TABLE.h - 0.04, TABLE.z], size: [1.2, 0.04, 0.75], turn: 8, material: 'timber' },
+  ...([[-1, -1], [1, -1], [1, 1], [-1, 1]] as const).map(([sx, sz]): FabricPart => {
+    const c = Math.cos(8 * D2R), s = Math.sin(8 * D2R), lx = sx * 0.54, lz = sz * 0.33;
+    return { kind: 'box', at: [TABLE.x + lx * c + lz * s, 0, TABLE.z - lx * s + lz * c], size: [0.05, TABLE.h - 0.04, 0.05], material: 'timber' };
+  }),
+  { kind: 'box', at: [TABLE.x + 0.15, 0.4, TABLE.z + 0.75], size: [1.4, 0.05, 0.3], turn: 8, material: 'board', tint: 0x7a6248 },
+  ...[-0.55, 0.55].map((x): FabricPart => ({ kind: 'box', at: [TABLE.x + 0.15 + x, 0, TABLE.z + 0.75], size: [0.06, 0.4, 0.26], material: 'board', tint: 0x6a5238 })),
+  /* logs to sit on about the fire */
+  logBench(FIRE.x, FIRE.z + 2.0, 0),
+  logBench(FIRE.x - 2.2, FIRE.z - 0.2, 90),
+];
+
+/* ———— the camp about the village: fires by the hundred, a few to the north across the Nara (ours: where they burned is not recorded) ———— */
+const BASE = -2;
+const fires: SkylineItem[] = [];
+{
+  const R = stream(1812);
+  for (let i = 0; i < 300; i++) {
+    /* most of the camp lies south of the village in four lines (с. 20); a little east and west along the river */
+    const south = R() < 0.82;
+    const b = south ? 105 + 150 * R() : (R() < 0.5 ? 60 + 40 * R() : 262 + 40 * R());
+    const d = 320 + Math.pow(R(), 0.7) * (south ? 2600 : 1400);
+    /* a fire far off is a point of light: its size grows with the distance so that it still reads (ours) */
+    fires.push({ type: 'blaze', bearing: b, distance: d, base: BASE + d * 0.004, size: 4 + d * 0.004 + 2 * R(), height: 5 + d * 0.002 + 3 * R(), wind: 290, lean: 12, seed: i + 1 });
+  }
+}
+const CAMP: SkylineItem[] = [
+  { type: 'ground', bearing: [0, 359.9], distance: [300, 30000], base: BASE, tint: 0x5c6146 },
+  ...fires,
+  /* the forest edge far off: low, the country is a plain of fields and woods */
+  { type: 'hills', bearing: [300, 70], distance: 3200, base: BASE, height: [14, 22], seed: 7 },
+  { type: 'hills', bearing: [150, 230], distance: 5200, base: BASE, height: [12, 20], seed: 11 },
+  { type: 'hills', bearing: [70, 150], distance: 4200, base: BASE, height: [12, 20], seed: 13 },
+  { type: 'hills', bearing: [230, 300], distance: 4600, base: BASE, height: [12, 22], seed: 17 },
+];
+
+/* the near fires, the shelters by them, carts and hay (the places ours) */
+const NEAR: [number, number][] = [];
+{
+  const R = stream(23);
+  while (NEAR.length < 46) {
+    const x = -160 + 320 * R(), z = 30 + 220 * Math.pow(R(), 0.9);
+    if (Math.abs(x) < 7 && z < 90) continue;
+    if (Math.abs(x + 24) < 5 && Math.abs(z - 40) < 5) continue;
+    if (Math.abs(x - 26) < 5 && Math.abs(z - 46) < 5) continue;
+    NEAR.push([Math.round(x * 10) / 10, Math.round(z * 10) / 10]);
+  }
+  for (const [x, z] of [[-30, -8], [-36, 26], [-46, -40], [32, -14], [40, 14], [48, -44], [-24, 40], [26, 46]] as const) NEAR.push([x, z]);
+}
+/* the fires farther off in the fields, drawn larger so that they read at a distance (ours) */
+const MID: [number, number, number][] = [], FAR: [number, number, number][] = [];
+{
+  const R = stream(31);
+  while (MID.length < 70) {
+    const a = (100 + 160 * R()) * D2R, r = 170 + 130 * R();
+    if (Math.abs(Math.sin(a) * r) > 232) continue;
+    MID.push([Math.round(Math.sin(a) * r), Math.round(-Math.cos(a) * r), Math.round(360 * R())]);
+  }
+  while (FAR.length < 110) {
+    const a = (95 + 170 * R()) * D2R, r = 300 + 135 * R();
+    if (Math.abs(Math.sin(a) * r) > 232) continue;
+    FAR.push([Math.round(Math.sin(a) * r), Math.round(-Math.cos(a) * r), Math.round(360 * R())]);
+  }
+}
+const SHELTERS = NEAR.map(([x, z], i): [number, number, number] => [x + 4.2 * Math.cos(i * 1.7), z + 4.2 * Math.sin(i * 1.7), (i * 67) % 360]);
+
+const FIGURE = 'Фигура эпохи, не портрет: лица не изображены. ';
+const GENERAL = FIGURE + 'Генеральский мундир — по листу Висковатова (ч. 10, рис. 1307). ';
+const GENERAL_AT = () => at('viskovatov-10', 'рис. 1307 «Штаб-офицер и генерал гренадерских полков, 1807–1811»');
+const SOLDIER = FIGURE + 'Шинель, кивер, перевязи, ранец и ружьё — по листу Висковатова «Гренадер, 1809» (ч. 10, рис. 1314). ';
+const SOLDIER_AT = () => at('viskovatov-10', 'рис. 1314 «Гренадер, 1809»');
+const MILITIA = FIGURE + 'Серый кафтан из крестьянского сукна до колен, кушак, суконная шапка — по Положению о Московской военной силе 15 июля 1812 года и листам 2527–2528 у Висковатова (ч. 18). Медного креста на шапке и пики у фигуры пока нет: фигура собрана из одежды крестьянина. Что эти ополченцы были у этого огня, — наше допущение. ';
+const MILITIA_AT = () => at('viskovatov-18', 'отд. «Временное внутреннее ополчение 1812 года», а) Московское ополчение; рис. 2527, 2528');
+/* the militia «были одеты… весьма разнообразно»: grey kaftans, armyaks, sheepskins (Viskovatov, part 18) */
+const KAFTAN: [number, number, number] = [0x7d786a, 0x6e695e, 0x8a3a2a];
+const ARMYAK: [number, number, number] = [0x6a5a48, 0x5e5448, 0x7a3a2a];
+const TULUP: [number, number, number] = [0x9a8466, 0x6e695e, 0x6a4a2a];
+
+export const tarutino1812: RoomScene = {
+  schemaVersion: '2.11',
+  id: 'tarutino-1812',
+  place: 'Тарутино',
+  title: 'Тарутино: огни для посла',
+  year: 1812,
+  date: '1812-10-05',
+  hour: 18.33,
+  lat: 55.1636,
+  lng: 36.9686,
+  north: 0,
+  calendar: 'julian',
+  dateLine: '23 сентября (5 октября) 1812 года, вечер',
+  person: { name: 'М. И. Кутузов', life: 'главнокомандующий русскими армиями' },
+  lede: once('23 сентября (5 октября) 1812 года. Наполеон прислал к Кутузову генерала Лористона. Армии велено разложить множество огней: пусть посол увидит её силу.',
+    VOLKONSKY, MD('74–77')),
+  spaces: [
+    { id: 'street', name: 'Улица Тарутина', kind: 'street', bounds: [-30, 30, -40, 50], ceiling: 30,
+      blocks: [
+        [SQ.x - SQ.w / 2 - 1.2, SQ.x + SQ.w / 2, SQ.z - SQ.d / 2, SQ.z + SQ.d / 2],
+        [TABLE.x - 0.75, TABLE.x + 0.95, TABLE.z - 0.55, TABLE.z + 1.0],
+        [FIRE.x - 0.9, FIRE.x + 0.9, FIRE.z - 0.9, FIRE.z + 0.9],
+        ...WEST.filter((z) => z > -45 && z < 50).map((z): [number, number, number, number] => [-15.5, -7.5, z - 4.5, z + 4.5]),
+        ...EAST.filter((z) => z > -45 && z < 50).map((z): [number, number, number, number] => [7.5, 15.5, z - 4.5, z + 4.5]),
+      ],
+      eye: [0.9, 1.7, 0.5], aim: [2.4, 1.25, 30], fov: 56, doors: [] },
+  ],
+  fabric: {
+    parts: fabric,
+    features: [{ kind: 'skyline', id: 'tarutino-camp-1812', proxy: 720, visibility: 5200, items: CAMP }],
+    measure: yes('Глубина Нары у Тарутина — один аршин, ширина — 20 сажен; крутые берега обороняют фронт армии.', MD('19')),
+    reconstructed: [
+      VILLAGE,
+      'Стол на улице, скамьи и бревна у огня — наши. Кутузов «вышел на улицу» к окружавшим его — так у Михайловского-Данилевского (с. 77); где он стоял, не записано.',
+      'Огни биваков расставлены нами: источник говорит «множество огней» и что «казалось, в лагере стояло 200 или более тысяч человек» (с. 76); число и места огней не записаны.',
+      'Час — 18 ч 20 мин, «когда совсем смерклось» (с. 76): наш расчёт по солнцу 5 октября на широте Тарутина. Ночь безлунная — новолуние, по нашему расчёту.',
+      'Нара за спиной — в 150 м; её крутые берега не вылеплены.',
+    ],
+  },
+  items: [
+    {
+      id: 'watch', name: 'Карманные часы', shape: 'pokl-watch', space: 'street', at: [TABLE.x - 0.35, TABLE.h + 0.004, TABLE.z - 0.12], turn: -20,
+      lenses: ['history', 'science'], feel: 'metal',
+      caption: once('Утром Кутузов спросил: «Который теперь час?» — «10 часов». — «Я спросил об этом для того, что должно выиграть время».',
+        VOLKONSKY, MD('74–75')),
+      detail: once('«…и сколько можно долее держать французов в бездействии. Обыкновенно атакуют они не ранее полудня, когда отобедают».',
+        VOLKONSKY + ' Часы на столе — наши.', MD('75')),
+      action: { verb: 'Открыть крышку', done: 'Выиграть время', states: 2 },
+    },
+    {
+      id: 'kettle', name: 'Костёр с котлом', shape: 'tar-campfire', space: 'street', at: [FIRE.x, 0, FIRE.z], turn: 0,
+      lenses: ['society', 'science'], feel: 'metal',
+      caption: once('«Людям велено было варить кашу с мясом и петь песни, сопровождаемые музыкою». Солдаты догадывались: враг просит мира.',
+        VOLKONSKY, MD('77')),
+      detail: once('Винную порцию давали три раза в неделю, а в дурную погоду — ежедневно; вино, овощи, плоды везли обозами купцы.',
+        'Михайловский-Данилевский, ч. 3, гл. VII, с. 125. Котёл, треногу и костёр мы построили по типу.', MD('125')),
+      action: { verb: 'Разложить огонь', done: 'Огонь горит', states: 2 },
+    },
+    {
+      id: 'nagaika', name: 'Нагайка', shape: 'tar-nagaika', space: 'street', at: [TABLE.x + 0.4, TABLE.h + 0.004, TABLE.z + 0.18], turn: 15,
+      lenses: ['history', 'society'], feel: 'cloth',
+      caption: once('Обыкновенно на Кутузове был сюртук и через плечо нагайка и портупея. Готовясь принять посла, он впервые надел мундир.',
+        VOLKONSKY, MD('77')),
+      detail: once('В Леташевке, куда через три дня перешла главная квартира, дети 10—12 лет звали его «дедушкою» и просили пистолетов.',
+        'Михайловский-Данилевский, ч. 3, с. 21 (переезд в Леташевку) и с. 128.', MD('21, 128')),
+    },
+    {
+      id: 'plan', name: 'План лагеря при Тарутине', shape: 'tar-plan', space: 'street', at: [TABLE.x + 0.05, TABLE.h + 0.004, TABLE.z + 0.02], turn: 8,
+      lenses: ['science', 'history'], feel: 'paper',
+      caption: yes('Лагерь стоит на правом берегу Нары. Отсюда армия закрывает дороги на Тулу с её оружейным заводом и на Калугу.', MD('19')),
+      detail: ours('Аршин — 0,71 м, сажень — 2,13 м: Нара здесь глубиной по пояс и шириной около 43 м. Вдоль фронта — укрепления, в лесу — засеки.',
+        'Глубина, ширина и укрепления — Михайловский-Данилевский, ч. 3, с. 19; перевод мер наш (1 сажень = 3 аршина = 2,1336 м). Лист плана — наша схема, не копия плана № 48.',
+        MD('19')),
+      action: { verb: 'Провести дороги', done: 'Тула и Калуга закрыты', states: 2 },
+    },
+    {
+      id: 'dividers', name: 'Циркуль', shape: 'tar-dividers', space: 'street', at: [TABLE.x + 0.12, TABLE.h + 0.012, TABLE.z - 0.18], turn: 60,
+      lenses: ['science'], feel: 'metal',
+      caption: yes('«Дорога к Можайску, Вязьме и Дорогобужу ближе от Тарутина, нежели от Москвы»: армия грозит пути Наполеона.', MD('20')),
+      detail: yes('Пойди Наполеон из Москвы на Тулу, он открыл бы своё правое крыло, а путь к Москве отдал бы во власть Кутузова.', MD('19–20')),
+      action: { verb: 'Развести ножки', done: 'Измерено', states: 2 },
+    },
+    {
+      id: 'letter', name: 'Письмо Наполеона', shape: 'tar-letter', space: 'street', at: [TABLE.x - 0.3, TABLE.h + 0.004, TABLE.z + 0.2], turn: -12,
+      lenses: ['history', 'society'], feel: 'paper',
+      caption: yes('«Посылаю к вам одного из моих генерал-адъютантов для переговоров с вами о многих важных предметах». Москва, 3 октября 1812 года.',
+        MD('79')),
+      detail: once('Лористон спросит Кутузова: «Эта необычайная, неслыханная война — неужели ей длиться вечно?»',
+        'Слова Лористона — в донесении Кутузова Государю, приведены по-французски; Михайловский-Данилевский, ч. 3, с. 78; перевод редакции.', MD('78')),
+      action: { verb: 'Распечатать', done: 'Письмо прочитано', states: 2 },
+    },
+    {
+      id: 'polushubok', name: 'Полушубок', shape: 'tar-polushubok', space: 'street', at: [FIRE.x - 0.7, 0.42, FIRE.z + 2.0], turn: 0,
+      lenses: ['society', 'science'], feel: 'cloth',
+      caption: yes('В Тарутине людей снабдили сапогами, валенками, полушубками: овчины с августа заготовляли в пяти южных губерниях.', MD('125')),
+      detail: yes('Кафтан ополченца шили так широко, чтобы под него надеть овчинный полушубок, а полушубок носили скатанным поверх ранца.',
+        at('viskovatov-18', 'отд. «Временное внутреннее ополчение 1812 года», Положение 15 июля 1812 г.')),
+      action: { verb: 'Развернуть', done: 'Полушубок развёрнут', states: 2 },
+    },
+    {
+      id: 'cap', name: 'Шапка ополченца', shape: 'tar-cap', space: 'street', at: [FIRE.x + 0.75, 0.42, FIRE.z + 2.0], turn: 180,
+      lenses: ['art', 'history'], feel: 'cloth',
+      caption: yes('На шапке ополченца — медный крест и вензель государя, «во знамение: „За Веру и Царя“».',
+        at('viskovatov-18', 'отд. «Временное внутреннее ополчение 1812 года», Положение 15 июля 1812 г.; рис. 2527, 2528')),
+      detail: yes('На деле ополченцы были одеты «весьма разнообразно»: в серые кафтаны, армяки, тулупы; пешим казакам дали пики, иным — топоры.',
+        at('viskovatov-18', 'отд. «Временное внутреннее ополчение 1812 года», а) Московское ополчение')),
+    },
+    {
+      id: 'verses', name: 'Лист со стихами', shape: 'tar-verses', space: 'street', at: [FIRE.x - 2.2, 0.42, FIRE.z - 0.6], turn: 90,
+      lenses: ['art'], feel: 'paper',
+      caption: yes('«На поле бранном тишина; / Огни между шатрами» — так начинается «Певец во стане русских воинов» В. А. Жуковского.',
+        at('zhukovsky-1835', 'т. 1, с. 221')),
+      detail: yes('Жуковский писал эти стихи «после отдачи Москвы, перед сражением при Тарутине, находясь в Московском Ополчении».',
+        at('zhukovsky-1835', 'т. 1, примечания, с. 289')),
+      action: { verb: 'Развернуть лист', done: 'Певец во стане', states: 2 },
+    },
+  ],
+  quest: {
+    title: 'Посол Наполеона',
+    steps: [
+      { prompt: 'Утром Кутузову принесли письмо о после. Откройте часы: зачем он спросил время?', need: { item: 'watch', state: 1 },
+        reveal: once('Чтобы выиграть время: пусть французы ждут, а день пройдёт. Князь Волконский поехал к аванпостам навстречу Лористону.',
+          VOLKONSKY, MD('75')) },
+      { prompt: 'Посла звали к ночи. Разложите огонь.', need: { item: 'kettle', state: 1 },
+        reveal: once('«Армии велено было разложить множество огней. Казалось, что в лагере стояло 200 или более тысяч человек». Полки переводили с места на место.',
+          VOLKONSKY, MD('76–77')) },
+      { prompt: 'Что везёт Лористон? Распечатайте письмо Наполеона.', need: { item: 'letter', state: 1 },
+        reveal: once('Наполеон хочет мира. Кутузов отвечает: «Государь запретил мне даже произносить слова: мир и перемирие».',
+          'Михайловский-Данилевский, ч. 3, с. 79—80; слова Кутузова — в его донесении Государю, писанном рукою князя Волконского.', MD('79–80')) },
+    ],
+    finale: once('В 10½ часов вечера Лористон приехал один. Кутузов сказал ему: «Может быть, вас ожидают ещё большие несчастья со стороны народа».',
+      VOLKONSKY, MD('77, 80')),
+  },
+  eggs: [
+    { id: 'weather', item: 'nagaika', title: '«О дожде и погоде»',
+      reveal: once('Кутузов вышел на улицу: «Господа! может быть, с Лористоном приедут французские офицеры; прошу вас ни о чём другом не говорить с ними, кроме о дожде и погоде».',
+        VOLKONSKY, MD('77')) },
+    { id: 'climate', item: 'polushubok', title: '«Ваш климат суров»',
+      reveal: once('На аванпостах Мюрат спросил: «Долго ли длиться войне?» — «Не мы начинали войну», — ответил Милорадович. — «Я нахожу, что ваш климат суров».',
+        VOLKONSKY, MD('76')) },
+    { id: 'moon', item: 'verses', title: '«Здесь светит нам луна»',
+      reveal: ours('В стихах Жуковского над станом светит луна. А в вечер 23 сентября (5 октября) было новолуние: лагерь освещали только огни.',
+        'Строка — «Певец во стане», 1835, с. 221; фаза Луны — наш расчёт по среднему синодическому месяцу (возраст ≈ 29 суток).',
+        at('zhukovsky-1835', 'т. 1, с. 221')) },
+  ],
+  horizon: {
+    then: yes('Оставив Москву, армия свернула с Рязанской дороги на Калужскую и 21 сентября (3 октября) вступила в Тарутинский лагерь.',
+      at('md-1840-3', 'ч. 3, с. 21–22 (гл. VI «…движения с Рязанской дороги на Калужскую»), с. 74 («Только два дня минуло…»)')),
+    today: {
+      ...once('Тарутино и Винково, где 6 (18) октября 1812 года был разбит авангард Мюрата, сегодня — сёла Жуковского района Калужской области.',
+        'Административная принадлежность — по записям исследовательской базы о Тарутинском марш-манёвре (В. Н. Земцов; портал «История.РФ»); страницы в этой сессии не перечитывались.',
+        at('zemtsov-tarutino', 'с. 18–19', 'S'), at('histrf-tarutino', 'статья «Тарутинский маневр»', 'S')),
+      asof: '2026-12-22',
+    },
+    vector: {
+      forecast: once('«Разбить может меня Наполеон, но обмануть — никогда!» — говорил Кутузов в Тарутине.',
+        'Михайловский-Данилевский, ч. 3, с. 129: «это его собственные слова».', MD('129')),
+      outcome: yes('6 (18) октября на рассвете Кутузов напал на авангард Мюрата. Узнав об этом, Наполеон велел войскам тотчас выступать из Москвы.',
+        MD('217')),
+    },
+  },
+  sametime: [
+    { id: 'moscow', date: '1812-10-05', place: 'Москва',
+      line: once('Наполеон ждёт: Лористон предложит перемирие и попросит согласия ехать в Петербург; ответ должен прийти от государя.',
+        'Михайловский-Данилевский, ч. 3, с. 80, по донесению Кутузова.', MD('80')) },
+    { id: 'don', date: '1812-10-11', place: 'Дон — Тарутино',
+      line: yes('26 донских полков, 15 002 человека, идут на помощь армии по 60 вёрст в сутки; первые пять придут в Тарутино 29 сентября (11 октября).',
+        MD('131–132')) },
+    { id: 'daughter', date: '1812-10-13', place: 'Тарутино',
+      line: yes('Через неделю Кутузов напишет дочери: «Мы стоим на одном месте и с Наполеоном смотрим друг на друга; каждый выжидает время».',
+        at('md-1840-3', 'ч. 3, с. 129–130 (письмо П. М. Толстой, 1 октября)')) },
+  ],
+  sound: [
+    { id: 'crowd', space: '*', gain: 0.3, note: once('Голоса лагеря, песни.', '«…петь песни, сопровождаемые музыкою» — Михайловский-Данилевский, ч. 3, с. 77; звук синтезирован.', MD('77')) },
+    { id: 'fire', space: 'street', gain: 0.25, note: ours('Треск костра.', 'Огни — Михайловский-Данилевский, ч. 3, с. 76; звук синтезирован.', MD('76')) },
+    { id: 'wind', space: '*', gain: 0.2, note: ours('Слабый ветер.', 'Погода вечера 23 сентября в прочитанных источниках не записана; звук синтезирован.') },
+  ],
+  sources: [
+    { id: 'md-1840-3', sourceType: 'academic_monograph', host: 'facsimile', authorOrInstitution: 'А. И. Михайловский-Данилевский', year: 1840,
+      title: 'Описание Отечественной войны 1812 года, по высочайшему повелению сочиненное. Ч. 3. СПб., 1840 (гл. I, IV, VII, XII)',
+      url: 'https://archive.org/details/opisanieotechestvennojvojny1812godapovy97',
+      note: 'Страницы сверены по колонтитулам на изображениях листов скана. Цитаты — в современной орфографии. Рассказ о 23 сентября — со слов князя Волконского.' },
+    { id: 'viskovatov-18', sourceType: 'academic_monograph', host: 'facsimile', authorOrInstitution: 'А. В. Висковатов', year: 1901,
+      title: 'Историческое описание одежды и вооружения российских войск. Изд. 2-е. Ч. 18. СПб., 1901 (отд. «Временное внутреннее ополчение 1812 года»)',
+      url: 'https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij31',
+      note: 'Номера страниц текста в скане не распознаются: места указаны по отделу и номерам рисунков.' },
+    { id: 'viskovatov-10', sourceType: 'academic_monograph', host: 'facsimile', authorOrInstitution: 'А. В. Висковатов', year: 1900,
+      title: 'Историческое описание одежды и вооружения российских войск. Изд. 2-е. Ч. 10. СПб., 1900', url: 'https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij12' },
+    { id: 'zhukovsky-1835', sourceType: 'literary_work', host: 'facsimile', authorOrInstitution: 'В. А. Жуковский', year: 1835,
+      title: 'Стихотворения В. Жуковского. Т. 1. СПб., 1835: «Певец во стане русских воинов»; примечания к первому тому',
+      url: 'https://archive.org/details/StihotvorenijaVZhukovskogoT1Orleansk67', note: 'Строки даны в современной орфографии.' },
+    { id: 'zemtsov-tarutino', sourceType: 'academic_monograph', host: 'museum', authorOrInstitution: 'В. Н. Земцов; Государственный Бородинский военно-исторический музей-заповедник',
+      title: 'Тарутинский марш-маневр М. И. Кутузова (по французским документам) (доклад; выходные данные сборника в файле не показаны)',
+      url: 'https://www.borodino.ru/wp-content/uploads/2017/08/13_Zemtsov.pdf' },
+    { id: 'histrf-tarutino', sourceType: 'academic_monograph', host: 'academic_edition', authorOrInstitution: 'Российское военно-историческое общество, портал «История.РФ»',
+      title: 'Тарутинский маневр (статья портала; автор и дата не указаны)', url: 'https://history.ru/read/articles/tarutinskii-manievr' },
+  ],
+  view: 'garden',
+  water: [
+    { id: 'nara', kind: 'river', bounds: [-700, 700, -196, -153], level: -0.04, flow: [100, 0.25], shores: ['n', 's'],
+      note: yes('Нара: глубина у Тарутина — аршин, ширина — 20 сажен; лагерь на её правом берегу.', MD('19')) },
+  ],
+  roads: [
+    { line: [[1.5, -150], [0.6, -60], [0, 0], [0.8, 60], [3, 140], [8, 260]], width: 7, surface: 'dirt', ruts: true,
+      note: yes('Старая Калужская дорога: село на ней в равном расстоянии от Москвы и Калуги.', MD('19')) },
+  ],
+  groves: [
+    { tree: 'pine', area: { bounds: [-560, -240, -140, 320], count: 140, seed: 41 }, height: 24,
+      note: once('Лес на левом крыле лагеря.', 'Левое крыло «упиравшееся в лес» и засеки — Михайловский-Данилевский, ч. 3, с. 19; Кутузов: позиция «окружена большею частию обширнейшими лесами» (с. 129). Деревья и места наши.', MD('19, 129')) },
+    { tree: 'birch', area: { bounds: [240, 560, -140, 300], count: 120, seed: 43 }, height: 19,
+      note: once('Лес на правом крыле.', 'Позиция «окружена большею частию обширнейшими лесами» — Михайловский-Данилевский, ч. 3, с. 129; деревья и места наши.', MD('129')) },
+    { tree: 'spruce', area: { bounds: [-520, 520, -480, -230], count: 160, seed: 47 }, height: 22,
+      note: ours('Лес за Нарой.', 'Наше допущение; в лесах — неприятельские пути, которые велено было подслушивать ночью (Михайловский-Данилевский, ч. 3, с. 129).', MD('129')) },
+    { tree: 'birch', at: [[-18, -12], [18, 20], [-19, 30], [20, -30], [-6, -48]], height: 15, note: ours('Берёзы у изб.', VILLAGE) },
+  ],
+  clutter: [
+    { kind: 'campfire', at: NEAR.map(([x, z], i) => [x, z, (i * 41) % 360]),
+      note: once('Огни биваков.', '«Армии велено было разложить множество огней» (Михайловский-Данилевский, ч. 3, с. 76); «по вечерам… зажигались огни биваков» (с. 126). Места огней наши.', MD('76, 126')) },
+    { kind: 'campfire', at: MID, scale: 2,
+      note: once('Огни биваков в полях.', '«Армии велено было разложить множество огней» — Михайловский-Данилевский, ч. 3, с. 76. Места наши; дальние огни нарисованы крупнее, чтобы читались издали.', MD('76')) },
+    { kind: 'campfire', at: FAR, scale: 3.4,
+      note: once('Дальние огни лагеря.', '«Казалось, что в лагере стояло 200 или более тысяч человек» — Михайловский-Данилевский, ч. 3, с. 76. Места наши; огни нарисованы крупнее, чтобы читались издали.', MD('76')) },
+    { kind: 'shalash', at: SHELTERS,
+      note: once('Шалаши.', '«Простые шалаши, сначала наметанные наскоро, становились обширнее» — Михайловский-Данилевский, ч. 3, с. 126; шалаш — и на листе 2528 у Висковатова (ч. 18). Места наши.',
+        MD('126'), at('viskovatov-18', 'рис. 2528')) },
+    { kind: 'cart', at: [[-9, 30, 20], [7, 34, 160], [-22, 58, 80], [30, 70, 200], [5, -30, 10]], note: ours('Обозные телеги.', 'Наше допущение; обозы купцов с вином, овощами, плодами — Михайловский-Данилевский, ч. 3, с. 125.', MD('125')) },
+    { kind: 'haystack', at: [[-26, 20], [27, -6], [-34, -30]], note: ours('Стога.', VILLAGE) },
+    { kind: 'woodpile', at: [[-8.2, 21, 90], [7.8, -13, 90], [-8.2, -14, 90]], note: ours('Поленницы у изб.', VILLAGE) },
+    { kind: 'fence', at: [[-15.2, 6, 90], [-15.2, 9, 90], [-15.2, 12, 90], [15.2, -10, 90], [15.2, -7, 90], [-15.2, -26, 90], [15.2, -26, 90]], note: ours('Плетни.', VILLAGE) },
+    { kind: 'well', at: [[-6.5, -26, 30]], note: ours('Колодец с журавлём.', VILLAGE) },
+    { kind: 'barrel', at: [[TABLE.x - 1.2, TABLE.z - 1.6, 0], [-7.6, 16.4, 0]], note: ours('Бочонки.', 'Наше допущение; вино везли в лагерь обозами (Михайловский-Данилевский, ч. 3, с. 125).', MD('125')) },
+  ],
+  smoke: [[FIRE.x, 1.0, FIRE.z], ...NEAR.slice(0, 14).map(([x, z]): [number, number, number] => [x, 0.9, z]), [-11.5, 4.6, 16], [11.5, 4.6, -20]],
+  people: [
+    { id: 'kutuzov', space: 'street', dress: 'general-1812', pose: 'talk', at: [5.3, 11.6], turn: facing([5.3, 11.6], [3.2, 13.6]), height: 1.68,
+      note: once('Кутузов в мундире на улице: «прошу вас ни о чём другом не говорить с ними, кроме о дожде и погоде».',
+        GENERAL + 'Что он «впервые надел мундир» и «вышел на улицу», — Михайловский-Данилевский, ч. 3, с. 77, со слов князя Волконского; где он стоял, не записано.', GENERAL_AT(), MD('77')) },
+    ...([[3.2, 13.6], [2.4, 12.0], [4.0, 14.6]] as [number, number][]).map(([x, z], i) => ({
+      id: `officer-${i + 1}`, space: 'street', dress: 'general-1812' as const, pose: (i === 1 ? 'talk' : 'stand') as 'talk' | 'stand', at: [x, z] as [number, number],
+      turn: facing([x, z], [5.3, 11.6]), height: 1.72 + i * 0.04,
+      note: ours('Генералы и офицеры главной квартиры слушают Кутузова.', GENERAL + 'Кто был среди «окружавших его», источник не называет.', GENERAL_AT(), MD('77')) })),
+    ...([[6.4, 3.2], [6.4, 13.4]] as [number, number][]).map(([x, z], i) => ({
+      id: `sentry-${i + 1}`, space: 'street', dress: 'grenadier-1812' as const, pose: 'stand' as const, at: [x, z] as [number, number], turn: 270 + (i ? 6 : -4), height: 1.76,
+      note: ours('Часовые у избы главнокомандующего.', SOLDIER + 'Часовые у дверей фельдмаршала — у Михайловского-Данилевского (ч. 3, с. 127); их места наши.', SOLDIER_AT(), MD('127')) })),
+    /* the militia at the fire with the kettle */
+    { id: 'cook', space: 'street', dress: 'peasant-18c', pose: 'work', at: [FIRE.x + 1.0, FIRE.z - 0.5], turn: facing([FIRE.x + 1.0, FIRE.z - 0.5], [FIRE.x, FIRE.z]), height: 1.7, palette: KAFTAN,
+      note: ours('Ополченец мешает кашу.', MILITIA, MILITIA_AT(), MD('77')) },
+    { id: 'militia-1', space: 'street', dress: 'peasant-18c', pose: 'sit', at: [FIRE.x - 0.4, FIRE.z + 2.0], turn: 180, height: 1.68, palette: ARMYAK,
+      note: ours('Ополченец в армяке у огня.', MILITIA, MILITIA_AT()) },
+    { id: 'militia-2', space: 'street', dress: 'peasant-18c', pose: 'sit', at: [FIRE.x + 0.4, FIRE.z + 2.0], turn: 185, height: 1.74, palette: KAFTAN,
+      note: ours('Ополченец у огня.', MILITIA, MILITIA_AT()) },
+    { id: 'militia-3', space: 'street', dress: 'peasant-18c', pose: 'sit', at: [FIRE.x - 2.2, FIRE.z + 0.4], turn: 90, height: 1.7, palette: TULUP,
+      note: ours('Ополченец в тулупе у огня.', MILITIA, MILITIA_AT()) },
+    { id: 'militia-4', space: 'street', dress: 'peasant-18c', pose: 'talk', at: [FIRE.x - 1.6, FIRE.z - 1.6], turn: facing([FIRE.x - 1.6, FIRE.z - 1.6], [FIRE.x, FIRE.z]), height: 1.66, palette: KAFTAN,
+      note: ours('Ополченец рассказывает у огня.', MILITIA, MILITIA_AT()) },
+    { id: 'militia-5', space: 'street', dress: 'peasant-18c', pose: 'stand', at: [FIRE.x + 1.8, FIRE.z + 1.2], turn: facing([FIRE.x + 1.8, FIRE.z + 1.2], [FIRE.x, FIRE.z]), height: 1.78, palette: ARMYAK,
+      note: ours('Ополченец греется у огня.', MILITIA, MILITIA_AT()) },
+    /* soldiers about the street: firewood and water for the kettles */
+    { id: 'wood', space: 'street', dress: 'grenadier-1812', pose: 'carry', holds: 'firewood', at: [2.2, -30], path: [[2.2, -30], [2.0, 34]], height: 1.72,
+      note: ours('Солдат несёт дрова к огням.', SOLDIER + 'Огни велено было разложить к ночи (с. 76); кто носил дрова, не записано.', SOLDIER_AT(), MD('76')) },
+    { id: 'water', space: 'street', dress: 'grenadier-1812', pose: 'walk', holds: 'buckets', at: [-1.2, -36], path: [[-1.2, -36], [-1.0, 30]], height: 1.7,
+      note: ours('Солдат несёт воду с Нары.', SOLDIER + 'Наше допущение.', SOLDIER_AT()) },
+    /* peasants come to ask after their kin */
+    { id: 'peasant-1', space: 'street', dress: 'peasant-19c', pose: 'talk', at: [1.2, 24.5], turn: facing([1.2, 24.5], [2.6, 23.4]), height: 1.7, palette: [0x8a7a62, 0x5a5048, 0xa03a2a],
+      note: once('Крестьянин из соседней губернии спрашивает об участи своих.', FIGURE + '«Из соседних губерний приезжали крестьяне в лагерь, узнавать об участи своих родственников» — Михайловский-Данилевский, ч. 3, с. 126. Этот вечер и место — наши.', MD('126')) },
+    { id: 'militia-6', space: 'street', dress: 'peasant-18c', pose: 'talk', at: [2.6, 23.4], turn: facing([2.6, 23.4], [1.2, 24.5]), height: 1.74, palette: KAFTAN,
+      note: ours('Ополченец отвечает крестьянину.', MILITIA, MILITIA_AT()) },
+    /* the far fires: militia and soldiers about them */
+    ...([[-24, 40], [26, 46]] as [number, number][]).flatMap(([cx, cz], g) => [0, 1, 2, 3].map((k) => {
+      const a = (k / 4) * Math.PI * 2 + g, x = cx + Math.cos(a) * 1.5, z = cz + Math.sin(a) * 1.5;
+      return { id: `camp-${g + 1}-${k + 1}`, space: 'street', dress: (g ? 'grenadier-1812' : 'peasant-18c') as 'grenadier-1812' | 'peasant-18c',
+        pose: (k % 2 ? 'sit' : 'stand') as 'sit' | 'stand', at: [x, z] as [number, number], turn: facing([x, z], [cx, cz]), height: 1.66 + k * 0.03,
+        ...(g === 0 ? { palette: k === 2 ? TULUP : KAFTAN } : {}),
+        note: ours(g ? 'Солдаты у бивачного огня.' : 'Ополченцы у бивачного огня.', g ? SOLDIER : MILITIA, g ? SOLDIER_AT() : MILITIA_AT()) };
+    })),
+  ],
+  gaps: [
+    'Лица не изображены: Кутузов, генералы, солдаты, ополченцы и крестьяне — фигуры эпохи, не портреты.',
+    'Облик Тарутина 1812 года, его улица и изба Кутузова по источнику не установлены; Лористона Кутузов принимал «в избе» (с. 77), а через три дня главная квартира перешла в Леташевку (с. 21).',
+    'Огни биваков и шалаши расставлены нами: число и места не записаны.',
+    'Пешего воина Московского ополчения (рис. 2526) в скане нет. Фигура ополченца пока собрана из одежды крестьянина по тексту Положения 15 июля 1812 года и листам 2527–2528: медного креста на шапке и пики у неё нет.',
+    'План лагеря (№ 48 атласа к ч. 3) мы не открывали: лист на столе — наша схема по тексту.',
+    'Сколько длился разговор Кутузова с Лористоном, в скане читается неуверенно — в сцену не вынесено.',
+    'Лошадей и дрожек, на которых Волконский вёз Лористона мимо биваков (с. 77), нет: движок их пока не строит.',
+  ],
+};

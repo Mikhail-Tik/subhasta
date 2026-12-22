@@ -411,9 +411,51 @@ export const CLUTTER: Record<Clutter, () => THREE.BufferGeometry> = {
     }
     return k.done();
   },
+  campfire() {
+    /* 2.11: a bivouac fire on the ground: a ring of earth and ash, logs laid like a star with their ends in the fire, the embers,
+       three tongues of flame of uneven height (they burn by day and night, as a torch) */
+    const k = new Kit();
+    /* the pool of firelight on the ground about it: a faint glow, so that a fire far off reads at night */
+    k.put(new THREE.CircleGeometry(2.4, 24).rotateX(-H), 0x3a2618, [0, 0.008, 0], undefined, 0.14);
+    k.put(new THREE.CircleGeometry(0.85, 18).rotateX(-H), 0x2a2420, [0, 0.012, 0]);
+    k.put(new THREE.CircleGeometry(0.42, 14).rotateX(-H), 0x5a3a26, [0, 0.016, 0]);
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * TAU + 0.3, r0 = 0.12, r1 = 0.78 + 0.12 * hash(i + 3);
+      k.stick([Math.cos(a) * r1, 0.07, Math.sin(a) * r1], [Math.cos(a) * r0, 0.17, Math.sin(a) * r0], 0.055, 0.045, i % 2 ? 0x5a3e26 : 0x3e2c1e, 6);
+    }
+    for (let i = 0; i < 7; i++) k.ball(0.07 + 0.03 * hash(i), 0xc2401a, [Math.cos(i * 2.4) * 0.16, 0.06, Math.sin(i * 2.4) * 0.16], 0.6, 1);
+    k.lathe([[0, 0], [0.26, 0.05], [0.24, 0.2], [0.15, 0.45], [0.06, 0.72], [0, 0.86]], FLAME, [0, 0.1, 0], 1, 9);
+    k.lathe([[0, 0], [0.13, 0.05], [0.12, 0.18], [0.07, 0.4], [0, 0.56]], 0xffe08a, [0.06, 0.11, -0.04], 1, 7);
+    k.lathe([[0, 0], [0.12, 0.04], [0.1, 0.18], [0.04, 0.38], [0, 0.48]], FLAME, [-0.13, 0.1, 0.08], 1, 7);
+    return k.done();
+  },
+  shalash() {
+    /* 2.11: a soldiers' shelter (шалаш): poles leaning together on a ridge pole between two forked stakes, thatched with boughs
+       and straw, open at the front (−z); after the shelter behind the warrior of Viskovatov's plate 2528 */
+    const k = new Kit(), L = 3.2, h = 1.9, w = 1.55;
+    for (const z of [-L / 2, L / 2]) k.stick([0, 0, z], [0, h + 0.15, z], 0.05, 0.04, 0x5a4632, 5);
+    k.stick([0, h, -L / 2 - 0.2], [0, h, L / 2 + 0.15], 0.045, 0.04, 0x5a4632, 5);
+    for (const side of [-1, 1]) {
+      /* the slope: a sheet of straw and boughs from the ridge to the ground, a little ragged at its foot */
+      const g = new THREE.PlaneGeometry(L + 0.3, Math.hypot(w, h), 6, 4);
+      const pos = g.getAttribute('position');
+      for (let i = 0; i < pos.count; i++) pos.setZ(i, pos.getZ(i) + 0.06 * Math.sin(i * 1.7) * (pos.getY(i) < 0 ? 1 : 0.4));
+      g.computeVertexNormals();
+      const tilt = Math.atan2(w, h);
+      k.put(g.rotateY(H).rotateZ(side * tilt), side < 0 ? 0x8a7a4e : 0x7a6c46, [side * w / 2, h / 2, 0.05]);
+      for (let i = 0; i < 9; i++) {
+        const z = -L / 2 + (i + 0.5) * (L / 9);
+        k.stick([side * (w + 0.12), 0, z + 0.05 * hash(i)], [side * 0.05, h + 0.12, z], 0.02, 0.016, 0x5e4a34, 4);
+      }
+    }
+    /* the back closed with boughs, the front open; straw on the floor */
+    k.put(new THREE.ConeGeometry(w * 1.05, h, 3, 1, true, -H, Math.PI).rotateX(H).scale(1, 1, 0.12).translate(0, h / 2, L / 2), 0x6e6440, [0, 0, 0]);
+    k.flat(w * 1.6, L, 0xb19a5c, [0, 0.02, 0]);
+    return k.done();
+  },
 };
 /** where a flame starts (its tongue wavers above), by kind; the lantern's pane only glows */
-const FLAME_BASE: Partial<Record<Clutter, number>> = { torch: 2.16 };
+const FLAME_BASE: Partial<Record<Clutter, number>> = { torch: 2.16, campfire: 0.12 };
 
 export interface BuiltClutter {
   group: THREE.Group;
@@ -443,12 +485,12 @@ export function buildClutter(scatter: Scatter[]): BuiltClutter | null {
   for (const [kind, list] of byKind) {
     if (!list.length) continue;
     const geometry = CLUTTER[kind]();
-    const glows = kind === 'lantern' || kind === 'torch';
+    const glows = kind === 'lantern' || kind === 'torch' || kind === 'campfire';
     animated ||= glows;
     const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82, metalness: 0.05, side: THREE.DoubleSide, envMapIntensity: 0.3 });
     if (glows) {
       /* a lantern's pane lights at dusk; a torch burns by day and night, its tongue wavering, each on its own beat */
-      const own = { uFlame: { value: FLAME_BASE[kind] ?? -1 }, uTorch: { value: kind === 'torch' ? 1 : 0 } };
+      const own = { uFlame: { value: FLAME_BASE[kind] ?? -1 }, uTorch: { value: kind === 'lantern' ? 0 : 1 } };
       material.onBeforeCompile = (shader) => {
         Object.assign(shader.uniforms, own, { uT, uNight });
         shader.vertexShader = shader.vertexShader
@@ -468,7 +510,7 @@ export function buildClutter(scatter: Scatter[]): BuiltClutter | null {
           .replace('#include <common>', '#include <common>\nvarying float vGlow;\nvarying float vFlick;\nuniform float uNight, uTorch;')
           .replace('#include <emissivemap_fragment>', /* glsl */ `#include <emissivemap_fragment>
             float on = mix(uNight, 1., uTorch);
-            totalEmissiveRadiance += vGlow * vFlick * mix(vec3(1., .72, .38) * 2.2 * on, vec3(1., .55, .18) * (1.3 + 1.6 * uNight), uTorch);`);
+            totalEmissiveRadiance += vGlow * vFlick * mix(vec3(1., .72, .38) * 2.2 * on, vec3(1., .44, .12) * (1.2 + .4 * uNight), uTorch);`);
       };
       material.customProgramCacheKey = () => 'room-clutter-glow';
     }

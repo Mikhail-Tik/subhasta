@@ -12,7 +12,8 @@
    look through (`sight`); a Russian city on the skyline: onion churches, a tiered bell tower, walls with towers, flat ground far
    off (`onion-church`, `bell-tower`, `walls`, `town`, `ground`); additive. Schema 2.10 (22 Dec 2026): a quarter on fire on the
    skyline (`blaze`: flames that give their own light, smoke leaning with the wind), for Moscow burning seen from the Petrovsky
-   palace; additive. A module
+   palace; additive. Schema 2.11 (22 Dec 2026): a bivouac fire that burns by day and night and a soldiers' shelter of boughs and
+   straw on the streets' things (`campfire`, `shalash`), for the Tarutino camp; additive. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
    src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
@@ -23,8 +24,8 @@
 
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
-/** The schema of the time machine's scenes: 2.10 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
-export const ROOM_SCHEMA_VERSION = '2.10' as const;
+/** The schema of the time machine's scenes: 2.11 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
+export const ROOM_SCHEMA_VERSION = '2.11' as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -277,7 +278,9 @@ export interface Grove {
 /** 2.6: what lies about a street, a quay, a yard: drawn as one instanced draw per kind. Not things one takes into the hand. */
 export type Clutter = 'cart' | 'barrel' | 'amphora' | 'stele' | 'lantern' | 'torch' | 'crate' | 'sack' | 'haystack' | 'woodpile'
   | 'boat' | 'longship' | 'cog' | 'cross' | 'bench' | 'well' | 'bollard' | 'fence' | 'tent' | 'bell'
-  | 'ship' | 'anchor' | 'cannon' | 'jetty' | 'cartwheel' | 'stall';
+  | 'ship' | 'anchor' | 'cannon' | 'jetty' | 'cartwheel' | 'stall'
+  /* 2.11: a bivouac fire (its flames burn by day and night) and a soldiers' shelter of boughs and straw */
+  | 'campfire' | 'shalash';
 export interface Scatter {
   kind: Clutter;
   /** [x, z] or [x, z, turn°] or [x, z, turn°, y] (a thing on a terrace or afloat) */

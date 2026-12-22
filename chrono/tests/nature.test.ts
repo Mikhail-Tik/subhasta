@@ -9,7 +9,8 @@ import { buildClutter, buildRoads, buildSmoke, CLUTTER, roadColumns, roadFrames,
 const note = { text: 'test', provenance: [], evidence: 'reconstruction' as const, basis: 'test' };
 const TREES: Tree[] = ['oak', 'birch', 'pine', 'spruce', 'lime', 'apple', 'willow', 'poplar', 'cypress', 'stone-pine', 'olive', 'shrub', 'reed'];
 const KINDS: Clutter[] = ['cart', 'barrel', 'amphora', 'stele', 'lantern', 'torch', 'crate', 'sack', 'haystack', 'woodpile', 'boat', 'longship',
-  'cog', 'cross', 'bench', 'well', 'bollard', 'fence', 'tent', 'bell', 'ship', 'anchor', 'cannon', 'jetty', 'cartwheel', 'stall'];
+  'cog', 'cross', 'bench', 'well', 'bollard', 'fence', 'tent', 'bell', 'ship', 'anchor', 'cannon', 'jetty', 'cartwheel', 'stall',
+  /* 2.11 */ 'campfire', 'shalash'];
 const tris = (g: THREE.BufferGeometry) => (g.index ? g.index.count : g.getAttribute('position').count) / 3;
 const finite = (g: THREE.BufferGeometry) => Array.from(g.getAttribute('position').array).every(Number.isFinite);
 
@@ -145,10 +146,10 @@ describe('streets: clutter', () => {
     expect(tris(g)).toBeLessThan(8000);
     g.dispose();
   });
-  it('only the lantern and the torch give light', () => {
+  it('only the lantern, the torch and the bivouac fire give light', () => {
     for (const kind of KINDS) {
       const g = CLUTTER[kind](), glow = Array.from(g.getAttribute('glow').array).some((v) => v > 0.5);
-      expect(glow).toBe(kind === 'lantern' || kind === 'torch');
+      expect(glow).toBe(kind === 'lantern' || kind === 'torch' || kind === 'campfire');
       g.dispose();
     }
   });

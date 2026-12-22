@@ -105,7 +105,7 @@ const fabric: FabricPart[] = [
 ];
 
 export const kyiv988: RoomScene = {
-  schemaVersion: '2.10',
+  schemaVersion: '2.11',
   id: 'kyiv-988',
   place: 'Киев',
   title: 'Крещение киевлян',

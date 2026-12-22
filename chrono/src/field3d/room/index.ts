@@ -294,10 +294,12 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     const inside = spaceOf(state.space).kind === 'interior';
     /* the sky of the hour: a deeper blue overhead, the haze at the horizon, warm at dusk */
     const day = THREE.MathUtils.smoothstep(altitude, -6, 14);
-    const top = new THREE.Color(0x0b1018).lerp(new THREE.Color(winter ? 0x6f8aa6 : 0x4f7fb8), day);
+    /* the twilight: from sunset until the sun is 12° below the horizon the sky keeps a deep blue, the horizon a paler one */
+    const twilight = altitude < 0.5 ? THREE.MathUtils.smoothstep(altitude, -13, -1.5) : 0;
+    const top = new THREE.Color(0x0b1018).lerp(new THREE.Color(0x1a2a46), twilight).lerp(new THREE.Color(winter ? 0x6f8aa6 : 0x4f7fb8), day);
     /* the golden hour: a low sun turns warm and so does the haze it lights, its shadows long (outdoors) */
     const golden = altitude > -1 ? 1 - THREE.MathUtils.smoothstep(altitude, 3, 24) : 0;
-    const horizon = l.sky.clone().lerp(new THREE.Color(0xd9dfe2), 0.35 * day).lerp(new THREE.Color(0xe9b98a), inside ? 0 : 0.32 * golden * day);
+    const horizon = l.sky.clone().lerp(new THREE.Color(0x4a5672), 0.8 * twilight).lerp(new THREE.Color(0xd9dfe2), 0.35 * day).lerp(new THREE.Color(0xe9b98a), inside ? 0 : 0.32 * golden * day);
     sun.color.set(0xfff1dc).lerp(new THREE.Color(0xffad62), 0.75 * golden);
     sky.set(top, horizon, winter ? new THREE.Color(0xc9d0d6).multiplyScalar(0.3 + 0.7 * day) : new THREE.Color(0x5c5348).multiplyScalar(0.3 + 0.7 * day), dir);
     fabric.setView(top, horizon, inside);
@@ -308,7 +310,9 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     /* outdoors in a large scene the eye never comes nearer than a pace: a deeper near plane keeps the far garden's layers apart */
     groundNear = inside || !shade ? 0.05 : 0.25;
     skyline?.light(l.window);
-    scene.environmentIntensity = inside ? 0.28 : 0.45;
+    /* outdoors after sunset the sky's reflected light fades with the day: the night is dark, a blue dusk before it */
+    scene.environmentIntensity = inside ? 0.28 : 0.45 * (0.16 + 0.84 * day);
+    hemi.color.set(0xdde5ec).lerp(new THREE.Color(0x52638a), inside ? 0 : 1 - day);
     /* the shafts of sun through the panes, only seen from inside */
     const beams = shafts.set(panes, dir, inside && altitude > 1 ? 0.055 * THREE.MathUtils.smoothstep(altitude, 1, 10) : 0);
     host.dataset.shafts = String(beams);
@@ -329,7 +333,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   }
   function fireLevel(): number {
     let on = 0;
-    for (const item of data.items) if ((item.shape === 'furnace' || item.shape === 'hearth' || item.shape === 'altar') && (state.acts[item.id] ?? 0) > 0) on = 1;
+    for (const item of data.items) if ((item.shape === 'furnace' || item.shape === 'hearth' || item.shape === 'altar' || item.shape === 'tar-campfire') && (state.acts[item.id] ?? 0) > 0) on = 1;
     return on;
   }
   /** the first candle or lamp set alight, if any */
@@ -347,7 +351,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
       const k = Math.min(1, 0.5 / Math.max(0.25, t.size));
       t.mesh.material.emissiveIntensity = item.id === holding ? 0 : k * (0.22 * glow(item, state.lens) + (item.id === hover ? 0.16 : 0));
     }
-    const furnace = data.items.find((i) => i.shape === 'furnace' || i.shape === 'hearth' || i.shape === 'altar');
+    const furnace = data.items.find((i) => i.shape === 'furnace' || i.shape === 'hearth' || i.shape === 'altar' || i.shape === 'tar-campfire');
     if (furnace) { const c = things.get(furnace.id)!.centre; fire.position.set(c.x, (furnace.shape === 'hearth' ? 1.3 : c.y + 0.35), c.z + (furnace.shape === 'furnace' ? -0.9 : 0)); }
     const candle = litLamp();
     if (candle) { const c = things.get(candle.id)!.centre; lamp.position.set(c.x, c.y + 0.25, c.z); }
@@ -623,7 +627,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     fire.intensity = 14 * f;
     data.items.forEach((item, i) => {
       const own = (state.acts[item.id] ?? 0) > 0;
-      const flame = item.shape === 'candle' || item.shape === 'lamp' || item.shape === 'altar' || item.shape === 'samovar';
+      const flame = item.shape === 'candle' || item.shape === 'lamp' || item.shape === 'altar' || item.shape === 'samovar' || item.shape === 'tar-campfire';
       glowOf.get(item.id)!.value = own ? (flame ? flicker(seconds * 1.2 + i * 1.7) : 1) : f;
     });
     lamp.intensity = litLamp() ? 3.2 * flicker(seconds * 1.3 + 7) : 0;

@@ -106,7 +106,7 @@ const GUARD_AT = () => [at('musee-grenadier', 'текст о манекене', 
 const STAFF = FIGURE + 'Мундир генерала — по мундиру дивизионного генерала 1800 года из Музея армии; кто стоял с Наполеоном в то утро, источники не перечисляют. ';
 
 export const petrovsky1812: RoomScene = {
-  schemaVersion: '2.10',
+  schemaVersion: '2.11',
   id: 'petrovsky-1812',
   place: 'Москва',
   title: 'Петровский дворец: Москва в огне',
