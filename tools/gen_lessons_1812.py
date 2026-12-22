@@ -91,7 +91,7 @@ for l in lessons:
 # the screen's own words (data/research/v72/screen_ru.json, tools/screen_1812.py)
 _spec = __import__('importlib.util').util.spec_from_file_location('screen_1812', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'screen_1812.py'))
 _screen = __import__('importlib.util').util.module_from_spec(_spec); _spec.loader.exec_module(_screen)
-_screen.apply('lessons', lessons)
+_screen.apply('lessons', lessons); _screen.apply('fires', fires); _screen.apply('archive', archive)
 with open(os.path.join(ERA, 'lessons.generated.json'), 'w', encoding='utf-8') as fh:
     json.dump({'lessons': lessons, 'fires': fires, 'archive': archive}, fh, ensure_ascii=False, indent=1); fh.write('\n')
 with open(os.path.join(ERA, 'lessons.sources.generated.json'), 'w', encoding='utf-8') as fh:

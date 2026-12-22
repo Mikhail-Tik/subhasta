@@ -602,8 +602,8 @@
   "army": "Великая армия (Франция)",
   "arm": "heavy-cavalry",
   "rank": "рядовой",
-  "name": "Кирасиры (кираса «2e modèle 1810»)",
-  "year": "по полю даты записи — «vers 1807»; в названии — «2e modèle 1810»",
+  "name": "Кирасиры (кираса второго образца 1810 года)",
+  "year": "в дате музейной записи — около 1807 г., в её названии — второй образец 1810 года",
   "parts": [
    {
     "part": "other",
@@ -657,7 +657,7 @@
   },
   "provenance": {
    "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-25de98",
-   "citationDetail": "Inventaire: 21098",
+   "citationDetail": "Inventaire: 21098; «2e modèle 1810»; «vers 1807»; «2e modèle 1810»",
    "certainty": "V"
   }
  },

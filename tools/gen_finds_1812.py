@@ -87,7 +87,8 @@ for n in sorted(nodes, key=lambda n: (n['date']['start'], n['id'])):
     shown = ex['translation']['text'] if ex['lang'] != 'ru' and ex.get('translation') else ex['text']
     who = re.sub(r'\s*[,(].*$', '', ex.get('speaker') or '')
     text = '«%s»%s' % (cut(shown, 170).replace('«', '„').replace('»', '“'), ' — ' + who if who else '')
-    if ex['lang'] != 'ru' and ex.get('translation'): text += ' (%s)' % ex['translation']['translator']
+    if ex['lang'] != 'ru' and ex.get('translation'):   # say from which language; who translated stays in the record the find points to
+        text += ' (%s)' % {'fr': 'перевод с французского', 'en': 'перевод с английского', 'de': 'перевод с немецкого'}.get(ex['lang'], 'перевод')
     evidence = 'documented' if n['kind'] == 'official' and not n.get('later') else 'mentioned'
     add('words', 'w-' + n['id'], LABEL[n['kind']] + (' · записано позже' if n.get('later') else ''), text, n['place']['coord'], n['chapterId'], n['date']['start'], evidence, n['provenance'],
         {'kind': 'node', 'id': n['id']}, 'synchrony/' + n['id'], battle_at(n['place']['coord'], n['date']['start'], n['date'].get('end')), n['date'].get('end'))
@@ -104,7 +105,7 @@ for b in battles:
     kept = 0
     for f in b['features']:
         if not f.get('point') or not f.get('evidence') or f['kind'] in ('river', 'stream', 'road', 'wood', 'ravine'): continue
-        if re.match(r'^(План |По рис|справочное)', f['placed']): continue   # only how a point was tied to the ground: a note for the method, not a detail to find
+        if re.match(r'^(План |Новой план |По рис|справочное)', f['placed']) or re.search(r'Library of Congress|по рельефу', f['placed']): continue   # only how a point was tied to the ground: a note for the method, not a detail to find
         if kept >= (5 if main else 1): break
         kept += 1
         add('place', 'p-%s-%s' % (b['id'], f['id']), 'Место · ' + f['name'], first_sentence(f['placed'], 200), f['point'], b['chapterId'], b['date']['start'], f['evidence'], f['provenance'],

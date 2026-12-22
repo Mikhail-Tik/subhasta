@@ -7,7 +7,9 @@ a quotation moved off the screen goes into the provenance beside the field (its 
 
     {kind: {record id: {"path/inside/the/record": {"ru": "…", "cite": "«…»"}}}}
 
-kind is the generated file's name without `.generated.json` (chronicle, people, equipment, uniforms, arms, battles, lessons).
+kind is the generated file's name without `.generated.json` (chronicle, people, equipment, uniforms, arms, battles, forces,
+lessons), or a list inside the lessons file (fires, archive). `"ru": null` takes an optional field off the screen: a note that was
+only about how the source was read (its words, if any, go into `cite`).
 A path names dict keys and list positions («parts/0/text», «posts/4/post»). An entry whose record or path is gone stops the
 generator: the screen never keeps words for a record that changed under it. The generators call `apply` just before they save.
 """
@@ -34,7 +36,8 @@ def apply(kind, records, key='id'):
             last = parts[-1]
             if not isinstance(node, dict) or not isinstance(node.get(last), str):
                 raise SystemExit('screen_ru.json: %s/%s has no text at «%s»' % (kind, rid, path))
-            node[last] = w['ru']
+            if w['ru'] is None: del node[last]
+            else: node[last] = w['ru']
             if w.get('cite'):
                 prov = node.get('provenance') or (by[rid].get('provenance') if len(parts) == 1 else None)
                 if isinstance(prov, list): prov = prov[0] if prov else None

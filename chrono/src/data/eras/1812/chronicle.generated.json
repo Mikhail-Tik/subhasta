@@ -263,10 +263,10 @@
     "losses": [
      {
       "men": 11000,
-      "what": "«About 11,000 Russians died defending the city»",
+      "what": "около 11 тысяч русских погибли, защищая город",
       "provenance": {
        "sourceId": "fondation-napol-on-napoleon-addd33",
-       "citationDetail": "записи 15–17 августа",
+       "citationDetail": "записи 15–17 августа; на языке источника: «About 11,000 Russians died defending the city»",
        "certainty": "S"
       }
      }
@@ -395,10 +395,10 @@
     "losses": [
      {
       "men": 5000,
-      "what": "«the Russians lost between 5,000 and 6,000 men»",
+      "what": "русские потеряли от 5 до 6 тысяч человек",
       "provenance": {
        "sourceId": "fondation-napol-on-napoleon-addd33",
-       "citationDetail": "запись 5 сентября",
+       "citationDetail": "запись 5 сентября; на языке источника: «the Russians lost between 5,000 and 6,000 men»",
        "certainty": "S"
       }
      },
@@ -418,10 +418,10 @@
     "losses": [
      {
       "men": 4000,
-      "what": "«French losses totalled about 4,000»",
+      "what": "французские потери — около 4 тысяч человек",
       "provenance": {
        "sourceId": "fondation-napol-on-napoleon-addd33",
-       "citationDetail": "запись 5 сентября",
+       "citationDetail": "запись 5 сентября; на языке источника: «French losses totalled about 4,000»",
        "certainty": "S"
       }
      }
@@ -486,10 +486,10 @@
      },
      {
       "men": 127000,
-      "what": "«Koutousov dispose de 127 000 hommes et de 600 canons»",
+      "what": "у Кутузова 127 тысяч человек и 600 орудий",
       "provenance": {
        "sourceId": "paul-gani-re-fondation-napol-42b756",
-       "citationDetail": "текст статьи (страницы журнала в веб-версии не размечены)",
+       "citationDetail": "текст статьи (страницы журнала в веб-версии не размечены); на языке источника: «Koutousov dispose de 127 000 hommes et de 600 canons»",
        "certainty": "S"
       }
      }
@@ -497,10 +497,10 @@
     "losses": [
      {
       "men": 45000,
-      "what": "«the Russians had 45,000 dead, wounded or missing»",
+      "what": "русские потеряли 45 тысяч убитыми, ранеными и пропавшими без вести",
       "provenance": {
        "sourceId": "fondation-napol-on-napoleon-addd33",
-       "citationDetail": "раздел о Бородинском сражении",
+       "citationDetail": "раздел о Бородинском сражении; на языке источника: «the Russians had 45,000 dead, wounded or missing»",
        "certainty": "S"
       }
      },
@@ -550,10 +550,10 @@
      },
      {
       "men": 135000,
-      "what": "«Il dispose de 135 000 hommes et de 587 pièces d'artillerie»",
+      "what": "у Наполеона 135 тысяч человек и 587 орудий",
       "provenance": {
        "sourceId": "paul-gani-re-fondation-napol-42b756",
-       "citationDetail": "текст статьи (страницы журнала в веб-версии не размечены)",
+       "citationDetail": "текст статьи (страницы журнала в веб-версии не размечены); на языке источника: «Il dispose de 135 000 hommes et de 587 pièces d'artillerie»",
        "certainty": "S"
       }
      }
@@ -561,10 +561,10 @@
     "losses": [
      {
       "men": 28000,
-      "what": "«Napoleon's losses totalled between 28,000 and 35,000»",
+      "what": "потери Наполеона — от 28 до 35 тысяч человек",
       "provenance": {
        "sourceId": "fondation-napol-on-napoleon-addd33",
-       "citationDetail": "раздел о Бородинском сражении",
+       "citationDetail": "раздел о Бородинском сражении; на языке источника: «Napoleon's losses totalled between 28,000 and 35,000»",
        "certainty": "S"
       }
      },
@@ -1021,10 +1021,10 @@
     "forces": [
      {
       "men": 32000,
-      "what": "«24,000 Italians against 32,000 Russians»",
+      "what": "24 тысячи итальянцев против 32 тысяч русских",
       "provenance": {
        "sourceId": "fondation-napol-on-napoleon-1460af",
-       "citationDetail": "запись 24 октября",
+       "citationDetail": "запись 24 октября; на языке источника: «24,000 Italians against 32,000 Russians»",
        "certainty": "S"
       }
      }
@@ -1041,10 +1041,10 @@
      },
      {
       "men": 7000,
-      "what": "«Each side lost about 7,000 men»",
+      "what": "каждая сторона потеряла около 7 тысяч человек",
       "provenance": {
        "sourceId": "fondation-napol-on-napoleon-1460af",
-       "citationDetail": "запись 24 октября",
+       "citationDetail": "запись 24 октября; на языке источника: «Each side lost about 7,000 men»",
        "certainty": "S"
       }
      }
@@ -1060,10 +1060,10 @@
     "forces": [
      {
       "men": 24000,
-      "what": "«24,000 Italians»",
+      "what": "24 тысячи итальянцев корпуса Евгения Богарне",
       "provenance": {
        "sourceId": "fondation-napol-on-napoleon-1460af",
-       "citationDetail": "запись 24 октября",
+       "citationDetail": "запись 24 октября; на языке источника: «24,000 Italians»",
        "certainty": "S"
       }
      }
@@ -1080,10 +1080,10 @@
      },
      {
       "men": 7000,
-      "what": "«Each side lost about 7,000 men»",
+      "what": "каждая сторона потеряла около 7 тысяч человек",
       "provenance": {
        "sourceId": "fondation-napol-on-napoleon-1460af",
-       "citationDetail": "запись 24 октября",
+       "citationDetail": "запись 24 октября; на языке источника: «Each side lost about 7,000 men»",
        "certainty": "S"
       }
      }
@@ -1328,10 +1328,10 @@
     "forces": [
      {
       "men": 50000,
-      "what": "перешли Березину 27 ноября: «50,000 men led by Ney, Oudinot and Victor crossed»",
+      "what": "перешли Березину 27 ноября: 50 тысяч человек под началом Нея, Удино и Виктора",
       "provenance": {
        "sourceId": "fondation-napol-on-napoleon-1460af",
-       "citationDetail": "запись 27 ноября",
+       "citationDetail": "запись 27 ноября; на языке источника: перешли Березину 27 ноября: «50,000 men led by Ney, Oudinot and Victor crossed»",
        "certainty": "S"
       }
      },
@@ -1348,10 +1348,10 @@
     "losses": [
      {
       "men": 25000,
-      "what": "«the loss of between 25,000 and 40,000 men»",
+      "what": "потери — от 25 до 40 тысяч человек",
       "provenance": {
        "sourceId": "fondation-napol-on-napoleon-1460af",
-       "citationDetail": "запись 26–28 ноября",
+       "citationDetail": "запись 26–28 ноября; на языке источника: «the loss of between 25,000 and 40,000 men»",
        "certainty": "S"
       }
      },

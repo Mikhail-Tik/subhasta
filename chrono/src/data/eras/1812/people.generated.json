@@ -368,11 +368,11 @@
   ],
   "portrait": {
    "maker": "George Dawe (Джордж Доу)",
-   "title": "Portrait of General Pyotr Bagration (1765-1812)",
+   "title": "Портрет генерала Петра Багратиона (1765–1812)",
    "collection": "Государственный Эрмитаж (The State Hermitage Museum)",
    "provenance": {
     "sourceId": "gosudarstvennyi-ermitazh-zap-111e9f",
-    "citationDetail": "oil on canvas, w700 x h625 mm; инвентарный номер в записи не указан",
+    "citationDetail": "oil on canvas, w700 x h625 mm; инвентарный номер в записи не указан; название в записи музея: «Portrait of General Pyotr Bagration (1765-1812)»",
     "certainty": "S"
    },
    "date": "No later than 1825",
@@ -2461,7 +2461,7 @@
       "lng": 33.3
      }
     },
-    "what": "25 августа — у Дорогобужа (FN_TL_EN); 26 августа — в Дорогобуже (FN_CG12)",
+    "what": "25 августа — у Дорогобужа, 26-го — в самом Дорогобуже (по двум хронологиям Фонда Наполеона)",
     "provenance": {
      "sourceId": "fondation-napol-on-sost-ir-n-07180b",
      "citationDetail": "26 août: «Napoléon est à Dorogobouje, le lendemain à Slavkovo, puis le 29 à Viazma.» FN_TL_EN: «Napoleon – based near Dorogobuzh» (25 August)",
@@ -2521,13 +2521,13 @@
    {
     "from": "1812-09-06",
     "place": {
-     "name": "Можайск, близ Бородина (по FN_CG12)",
+     "name": "Можайск, близ Бородина",
      "coord": {
       "lat": 55.5,
       "lng": 36.0333
      }
     },
-    "what": "по хронологии Correspondance générale — «в Можайске, близ Бородина»",
+    "what": "в Можайске, близ Бородина (по хронологии к переписке Наполеона)",
     "provenance": {
      "sourceId": "fondation-napol-on-sost-ir-n-07180b",
      "citationDetail": "6 septembre: «Napoléon est à Mojaïsk, près de Borodino.»",
@@ -2543,7 +2543,7 @@
       "lng": 37.6175
      }
     },
-    "what": "вступление в Москву (по FN_CG12 — 14 сентября)",
+    "what": "вступление в Москву (по хронологии к переписке Наполеона — 14 сентября)",
     "provenance": {
      "sourceId": "fondation-napol-on-sost-ir-n-07180b",
      "citationDetail": "14 septembre: «Napoléon entre dans Moscou.»",
@@ -2559,7 +2559,7 @@
       "lng": 37.6175
      }
     },
-    "what": "ставка в Кремле (по FN_TL_EN — с 15 сентября)",
+    "what": "ставка в Кремле (по хронологии Фонда Наполеона — с 15 сентября)",
     "provenance": {
      "sourceId": "fondation-napol-on-7e4d92",
      "citationDetail": "«he had set up his headquarters in the Kremlin» (by midday, 15 September)",
@@ -2576,7 +2576,7 @@
       "lng": 37.5441
      }
     },
-    "what": "из-за пожара покинул Кремль; вернулся «через день» (FN_CG12); по FN_TL_EN — 20 сентября",
+    "what": "из-за пожара покинул Кремль; вернулся «через день» или 20 сентября — хронологии Фонда Наполеона расходятся",
     "provenance": {
      "sourceId": "fondation-napol-on-sost-ir-n-07180b",
      "citationDetail": "16 septembre: «Napoléon doit quitter le Kremlin pour s'installer dans les faubourgs, au palais de Petrovskoïe.» «Il ne regagne le palais des Tsars que le surlendemain.»",
@@ -3065,7 +3065,7 @@
       "lng": 28.7856
      }
     },
-    "what": "в Полоцке покидает 1-ю армию (FN — 18 июля, БРЭ — 7(19) июля)",
+    "what": "в Полоцке покидает 1-ю армию (по хронологии Фонда Наполеона — 18 июля, по Большой российской энциклопедии — 7 (19) июля)",
     "provenance": {
      "sourceId": "bolshaya-rossiiskaya-entsikl-631d86",
      "citationDetail": "«В Полоцке 7(19) июля Александр I покинул 1-ю армию»",

@@ -144,7 +144,7 @@
      "citationDetail": "Inv. O 83 ; O 106; «un canon de 4 ... tirant un boulet de 4 livres»; «une livre équivaut à environ 489,5 gr»",
      "certainty": "V"
     },
-    "unit": "французских фунта (livres); 1 livre ≈ 489,5 г"
+    "unit": "французских фунта (ливра); 1 ливр ≈ 489,5 г"
    },
    {
     "what": "калибр",
@@ -239,11 +239,11 @@
   ],
   "provenance": {
    "sourceId": "mus-e-de-l-arm-e-paris-9bfc37",
-   "citationDetail": "Inv. O 83 ; O 106; «Une fois dételée de son avant-train, la pièce est mise en batterie et chargée par ses servants»",
+   "citationDetail": "Inv. O 83 ; O 106; «Une fois dételée de son avant-train, la pièce est mise en batterie et chargée par ses servants»; «Le matériel défini par Gribeauval reste quasiment inchangé sous la Révolution et le Premier Empire» (лист Музея армии)",
    "certainty": "V"
   },
   "nameOriginal": "pièce de campagne de 4, modèle 1764, système Gribeauval",
-  "system": "Система Грибоваля: по листу Музея армии, Грибоваль совместно с техником Марицем завершил работу в 1765 г.; впервые применена в Войне за независимость США (1776–1783); «Le matériel défini par Gribeauval reste quasiment inchangé sous la Révolution et le Premier Empire»",
+  "system": "Система Грибоваля: Грибоваль вместе с мастером Марицем завершил её в 1765 г.; впервые она применена в Войне за независимость США (1776–1783), а при Революции и Первой империи почти не менялась",
   "year": "1764",
   "usedBy": "Французская полевая артиллерия эпохи Революции и Империи (лист Музея армии); точнее — не указано.",
   "museumObject": {
@@ -273,7 +273,7 @@
      "citationDetail": "Inv. 08129 I; поле «Dimensions»: «Caliber: 12 pounds / 1,50 (h) x 2,30 (l) m»",
      "certainty": "V"
     },
-    "unit": "фунтов (pounds)"
+    "unit": "фунтов"
    },
    {
     "what": "габариты орудия на лафете: высота × длина",
@@ -292,8 +292,8 @@
    "certainty": "V"
   },
   "nameOriginal": "canon de campagne de 12, système Gribeauval («Le Drôle»)",
-  "system": "Система Грибоваля (см. fr-4pdr)",
-  "year": "отливка: по полю даты — 21 сентября 1811 г.; по тексту описания — 1813 г.",
+  "system": "Система Грибоваля (как у 4-фунтовой пушки)",
+  "year": "отливка: в дате музейной записи — 21 сентября 1811 г., в её описании — 1813 г.",
   "usedBy": "Французская артиллерия; именно это орудие, по надписи на нём, взято 12-й прусской бригадой принца Августа Прусского у Императорской гвардии под Лейпцигом 18 октября 1813 г. (н. ст.; 6 октября ст. ст.).",
   "museumObject": {
    "museum": "Musée de l'Armée – Hôtel des Invalides (Paris)",
@@ -357,7 +357,7 @@
    "coalition"
   ],
   "kind": "howitzer",
-  "name": "Гаубица «Millezimo» (ствол), Турин, 1804 г. (трофей 1812 г., Московский Кремль)",
+  "name": "Гаубица «Миллезимо» (ствол), Турин, 1804 г. (трофей 1812 г., Московский Кремль)",
   "description": "Бронзовый гаубичный ствол с собственным именем «Миллезимо», отлит в Турине в 1804 г.",
   "specs": [
    {
@@ -383,7 +383,7 @@
   ],
   "provenance": {
    "sourceId": "muzei-moskovskogo-kremlya-8618db",
-   "citationDetail": "Арт-544; «Millezimo»",
+   "citationDetail": "Арт-544; «Millezimo»; надпись на стволе: «Millezimo»",
    "certainty": "V"
   },
   "nameOriginal": "Howitzer «Millezimo» (tube). 1804 (Italy, Turin)",
@@ -436,7 +436,7 @@
    "certainty": "V"
   },
   "nameOriginal": "Cannon (barrel). 1800 (Wurttemberg)",
-  "system": "Система в записи не названа",
+  "system": "Система в музейном описании не названа",
   "year": "1800",
   "usedBy": "Вюртембергская артиллерия (союзник Наполеона); запись ссылается на книгу В. Р. Новосёлова о трофеях 1812 г.",
   "museumObject": {
@@ -510,11 +510,11 @@
   ],
   "provenance": {
    "sourceId": "christophe-pommier-mus-e-de-e98940",
-   "citationDetail": "разделы «Une mise au point rapide et réussie», «Le système en question», «À l'épreuve du feu», «Le système de l'an XI : la modernisation manquée»; «de petits calibres»; «Les canons (de 8, 12 et 16 livres de calibre) sont placés sur des affûts spécifiquement conçus»",
+   "citationDetail": "разделы «Une mise au point rapide et réussie», «Le système en question», «À l'épreuve du feu», «Le système de l'an XI : la modernisation manquée»; «de petits calibres»; «Les canons (de 8, 12 et 16 livres de calibre) sont placés sur des affûts spécifiquement conçus»; «trois canons courts de 4, 8 et 12 livres et un obusier léger de 6 pouces pour le service de campagne»",
    "certainty": "S"
   },
   "nameOriginal": "canon de 8 (système Gribeauval, service de campagne)",
-  "system": "Система Грибоваля, полевая служба: «trois canons courts de 4, 8 et 12 livres et un obusier léger de 6 pouces pour le service de campagne»; «ce service est composé d'un obusier (6 pouces) et de canons courts de petits calibres (4, 8 et 12 livres)». Перевод редакции: три короткие пушки 4, 8 и 12 фунтов и лёгкая 6-дюймовая гаубица для полевой службы.",
+  "system": "Система Грибоваля, полевая служба: три короткие пушки — 4, 8 и 12 фунтов — и лёгкая 6-дюймовая гаубица",
   "usedBy": "Полевая артиллерия системы Грибоваля."
  },
  {
@@ -534,16 +534,16 @@
      "citationDetail": "«ce service est composé d'un obusier (6 pouces) et de canons courts de petits calibres (4, 8 et 12 livres)»",
      "certainty": "S"
     },
-    "unit": "дюймов (pouces)"
+    "unit": "дюймов"
    }
   ],
   "provenance": {
    "sourceId": "christophe-pommier-mus-e-de-e98940",
-   "citationDetail": "о полевой службе и о возврате к системе Грибоваля (ordonnance royale du 30 janvier 1815); «excepté les obusiers de 6 et 8 pouces, remplacés par l'obusier de 24»; «l'ordonnance royale du 30 janvier 1815»",
+   "citationDetail": "о полевой службе и о возврате к системе Грибоваля (ordonnance royale du 30 janvier 1815); «excepté les obusiers de 6 et 8 pouces, remplacés par l'obusier de 24»; «l'ordonnance royale du 30 janvier 1815»; «un obusier léger de 6 pouces pour le service de campagne»",
    "certainty": "S"
   },
   "nameOriginal": "obusier de 6 pouces (système Gribeauval)",
-  "system": "Система Грибоваля, полевая служба: «un obusier léger de 6 pouces pour le service de campagne» — лёгкая гаубица для полевой службы.",
+  "system": "Система Грибоваля, полевая служба: лёгкая 6-дюймовая гаубица для полевой артиллерии",
   "usedBy": "Полевая артиллерия системы Грибоваля. После Империи, по королевскому ордонансу 30 января 1815 г., 6- и 8-дюймовые гаубицы заменили 24-фунтовой."
  },
  {
@@ -568,11 +568,11 @@
   ],
   "provenance": {
    "sourceId": "christophe-pommier-mus-e-de-e98940",
-   "citationDetail": "раздел «Le système de l'an XI : la modernisation manquée»; «Seuls l'obusier et le canon de 6 livres (auquel Napoléon Ier est attaché)»",
+   "citationDetail": "раздел «Le système de l'an XI : la modernisation manquée»; «Seuls l'obusier et le canon de 6 livres (auquel Napoléon Ier est attaché)»; «l'arrêté du 12 floréal an XI (2 mai 1803)»; «le seul emploi des calibres de 6 et 12 livres pour l'artillerie de campagne»; «Le système de l'an XI : la modernisation manquée»",
    "certainty": "S"
   },
   "nameOriginal": "canon de 6 livres (système de l'an XI)",
-  "system": "Система XI года: материальная часть принята «l'arrêté du 12 floréal an XI (2 mai 1803)»; Мармон предлагал «le seul emploi des calibres de 6 et 12 livres pour l'artillerie de campagne». Название раздела статьи: «Le système de l'an XI : la modernisation manquée» («несостоявшаяся модернизация»).",
+  "system": "Система XI года: принята постановлением 12 флореаля XI года (2 мая 1803 г.); Мармон предлагал оставить в полевой артиллерии только 6- и 12-фунтовые калибры. Статья Музея армии называет её «несостоявшейся модернизацией»",
   "year": "1803 (an XI)",
   "usedBy": "В 1810 г. артиллерийский комитет частично вернулся к системе Грибоваля, но сохранил из системы XI года гаубицу и 6-фунтовую пушку, к которой был привязан Наполеон."
  },
@@ -593,16 +593,16 @@
      "citationDetail": "раздел «Le système de l'an XI : la modernisation manquée»; «un obusier de 5 pouces 6 lignes (plus communément nommé obusier de 24)»",
      "certainty": "S"
     },
-    "unit": "pouces, lignes"
+    "unit": "дюймов и линий"
    }
   ],
   "provenance": {
    "sourceId": "christophe-pommier-mus-e-de-e98940",
-   "citationDetail": "раздел «Le système de l'an XI : la modernisation manquée»; «Seuls l'obusier et le canon de 6 livres»; «excepté les obusiers de 6 et 8 pouces, remplacés par l'obusier de 24»",
+   "citationDetail": "раздел «Le système de l'an XI : la modernisation manquée»; «Seuls l'obusier et le canon de 6 livres»; «excepté les obusiers de 6 et 8 pouces, remplacés par l'obusier de 24»; «un obusier de 5 pouces 6 lignes (plus communément nommé obusier de 24)»",
    "certainty": "S"
   },
   "nameOriginal": "obusier de 5 pouces 6 lignes, dit obusier de 24 (système de l'an XI)",
-  "system": "Система XI года (arrêté du 12 floréal an XI — 2 мая 1803 г.): «un obusier de 5 pouces 6 lignes (plus communément nommé obusier de 24)».",
+  "system": "Система XI года (постановление 12 флореаля XI года — 2 мая 1803 г.): гаубица калибра 5 дюймов 6 линий, которую обычно называли 24-фунтовой",
   "year": "1803 (an XI)",
   "usedBy": "Сохранена комитетом в 1810 г. вместе с 6-фунтовой пушкой; после 1815 г. заменила 6- и 8-дюймовые гаубицы Грибоваля."
  },

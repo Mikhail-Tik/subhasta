@@ -5,12 +5,16 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const ERA = join(__dirname, '..', 'src', 'data', 'eras', '1812');
-const FILES = ['chronicle', 'people', 'equipment', 'uniforms', 'arms', 'battles', 'lessons', 'forces'] as const;
+const FILES = ['chronicle', 'people', 'people.stops', 'equipment', 'uniforms', 'arms', 'battles', 'lessons', 'forces', 'finds'] as const;
 
 /** Поля, которые выводятся на экран как текст. */
-const SCREEN = new Set(['text', 'role', 'rank', 'post', 'born', 'died', 'timeLabel', 'description', 'usedBy', 'status']);
-/** Ветки, где чужой язык и заметки о чтении законны: подлинное имя, выдержка, ссылка на источник. */
-const SKIP = new Set(['provenance', 'roleProvenance', 'excerpt', 'nameOriginal']);
+const SCREEN = new Set([
+  'text', 'role', 'rank', 'post', 'born', 'died', 'timeLabel', 'description', 'usedBy', 'status', 'what', 'name', 'composition', 'note',
+  'timing', 'method', 'system', 'unit', 'year', 'numbers', 'observed', 'shot', 'title', 'label', 'middle', 'senior', 'junior',
+]);
+/** Ветки, где чужой язык и заметки о чтении законны: подлинное имя, выдержка, ссылка на источник, запись музея о предмете,
+ *  строка о том, как точку привязали к плану (`placed`: заглавие плана на его языке — это ссылка, а не рассказ). */
+const SKIP = new Set(['provenance', 'roleProvenance', 'excerpt', 'nameOriginal', 'titleOriginal', 'museumObject', 'placed']);
 
 /** Служебные слова: следы того, как источник читали, а не то, что в нём сказано. */
 const SERVICE = [
@@ -19,7 +23,9 @@ const SERVICE = [
 ];
 const FN = /\bFN\b/;
 const ROMAN = /^[IVXLCDM]+$/;
-const service = (s: string): boolean => SERVICE.some((w) => s.toLowerCase().includes(w.toLowerCase())) || FN.test(s);
+/** «Пересказ» — служебное слово всюду, кроме уроков и находок о пожаре Москвы: там отличать очевидца от пересказа — само задание. */
+const service = (s: string, file = ''): boolean =>
+  SERVICE.some((w) => (w !== 'пересказ' || !['lessons', 'finds'].includes(file)) && s.toLowerCase().includes(w.toLowerCase())) || FN.test(s);
 
 function latin(s: string): string[] {
   return (s.match(/[A-Za-zÀ-ÿ]{3,}/g) ?? []).filter((w) => !ROMAN.test(w));
@@ -28,7 +34,10 @@ function latin(s: string): string[] {
 function load(name: string): Array<Record<string, unknown>> {
   const d: unknown = JSON.parse(readFileSync(join(ERA, `${name}.generated.json`), 'utf8'));
   if (Array.isArray(d)) return d as Array<Record<string, unknown>>;
-  return ((d as { lessons: unknown[] }).lessons ?? []) as Array<Record<string, unknown>>;
+  const o = d as Record<string, unknown>;
+  if (Array.isArray(o.lessons)) return [...o.lessons, ...(o.fires as unknown[] ?? []), ...(o.archive as unknown[] ?? [])] as Array<Record<string, unknown>>;
+  if (Array.isArray(o.finds)) return o.finds as Array<Record<string, unknown>>;
+  return Object.entries(o).map(([id, stops]) => ({ id, stops }));   // people.stops: {person: [stop, …]}
 }
 
 interface Hit { file: string; id: string; path: string; text: string }
@@ -48,13 +57,13 @@ for (const f of FILES) for (const r of load(f)) scan(f, String(r.id), r, '', str
 const show = (h: Hit): string => `${h.file}/${h.id}/${h.path}: ${h.text}`;
 
 describe('экранный текст эпохи 1812', () => {
-  it('сторож видит поля всех восьми полок', () => {
-    expect(new Set(strings.map((h) => h.file)).size).toBeGreaterThanOrEqual(7);
+  it('сторож видит поля всех полок', () => {
+    expect(new Set(strings.map((h) => h.file)).size).toBeGreaterThanOrEqual(9);
     expect(strings.length).toBeGreaterThan(300);
   });
 
   it('нет служебных заметок о чтении источника', () => {
-    const bad = strings.filter((h) => service(h.text));
+    const bad = strings.filter((h) => service(h.text, h.file));
     expect(bad.map(show)).toEqual([]);
   });
 

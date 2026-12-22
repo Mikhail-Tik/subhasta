@@ -51,7 +51,7 @@
    "certainty": "S"
   },
   "nameOriginal": "artillerie à pied, artillerie à cheval",
-  "numbers": "Армия вторжения — «около 2,8 тыс. орудий» (БРЭ); при Бородине у Наполеона — «587 орудиями» (БРЭ). Гвардейская артиллерия — см. fr-guard."
+  "numbers": "Армия вторжения — около 2,8 тыс. орудий; при Бородине у Наполеона — 587 орудий (оба числа — по Большой российской энциклопедии). Гвардейская артиллерия — в разделе гвардии."
  },
  {
   "id": "fr-guard",
@@ -61,11 +61,11 @@
   "role": "До 1808 г. гвардия — общевойсковой резерв, который вводят лишь в крайнем случае. Затем Старая гвардия остаётся последним резервом, а Молодая воюет наравне с линейными полками. Большинство сражений, по Ж.-Ф. Брюну, решает артиллерия гвардии.",
   "provenance": {
    "sourceId": "jean-fran-ois-brun-universit-e0f030",
-   "citationDetail": "разделы об употреблении гвардии и таблицы численности; «L'emploi de la Garde obéit en effet à trois modes successifs»; «une réserve interarmes appelée à « donner » seulement en dernier recours»; «La Jeune Garde en revanche est constamment employée, au même titre que la Ligne»; «c'est l'Artillerie de la Garde qui décide la plupart des batailles»",
+   "citationDetail": "разделы об употреблении гвардии и таблицы численности; «L'emploi de la Garde obéit en effet à trois modes successifs»; «une réserve interarmes appelée à « donner » seulement en dernier recours»; «La Jeune Garde en revanche est constamment employée, au même titre que la Ligne»; «c'est l'Artillerie de la Garde qui décide la plupart des batailles»; «56 169 hommes»; «1 division d'infanterie (Vieille Garde)», «2 divisions d'infanterie (Jeune Garde)», «1 division polonaise (légion du grand-duché de Varsovie) « à la suite »», «1 division de cavalerie»; «en 1812, les 212 canons et obusiers de la Garde représentent 26% du total détenu par la Grande Armée»; «seulement 7,98% des combattants»",
    "certainty": "S"
   },
   "nameOriginal": "Garde impériale",
-  "numbers": "1812 г.: «56 169 hommes» (таблица численности). Боевой состав на 15 июня 1812 г.: «1 division d'infanterie (Vieille Garde)», «2 divisions d'infanterie (Jeune Garde)», «1 division polonaise (légion du grand-duché de Varsovie) « à la suite »», «1 division de cavalerie». Артиллерия: «en 1812, les 212…"
+  "numbers": "В 1812 г. — 56 169 человек. Боевой состав на 15 июня 1812 г.: дивизия Старой гвардии, две дивизии Молодой гвардии, польская дивизия (легион Великого герцогства Варшавского), кавалерийская дивизия. 212 пушек и гаубиц гвардии — 26 % всей артиллерии Великой армии, а людей в гвардии — менее 8 %."
  },
  {
   "id": "fr-pontonniers",
@@ -75,11 +75,11 @@
   "role": "Наводили переправы. На Березине голландские понтонёры генерала Эбле, работая в ледяной воде 14–16 (26–28) ноября, устроили два пункта переправы. Мосты сожгли по приказу Наполеона около 9 часов.",
   "provenance": {
    "sourceId": "lieutenant-colonel-r-mi-scar-e5a826",
-   "citationDetail": "с. 17–18; «Les pontonniers néerlandais du général Eblé, travaillant dans l'eau glacée pendant les journées du 26 au 28 novembre»; «sur l'ordre de Napoléon vers 9 heures»",
+   "citationDetail": "с. 17–18; «Les pontonniers néerlandais du général Eblé, travaillant dans l'eau glacée pendant les journées du 26 au 28 novembre»; «sur l'ordre de Napoléon vers 9 heures»; «Parmi les 400 hommes qui ont construit les ponts, seuls le capitaine Benthien, commandant des pontonniers, le sergent-major Schroder et six de leurs hommes survivront à la bataille»",
    "certainty": "S"
   },
   "nameOriginal": "pontonniers",
-  "numbers": "«Parmi les 400 hommes qui ont construit les ponts, seuls le capitaine Benthien, commandant des pontonniers, le sergent-major Schroder et six de leurs hommes survivront à la bataille» — из 400 строителей мостов выжили лишь капитан Бентьен, старший сержант Шрёдер и шестеро их людей. Мостов — два."
+  "numbers": "Из 400 строителей мостов выжили лишь капитан Бентьен, командир понтонёров, старший сержант Шрёдер и шестеро их людей. Мостов было два."
  },
  {
   "id": "ru-militia",
@@ -102,10 +102,10 @@
   "role": "Инженерная часть гвардии. Батальон ведёт историю с декабря 1812 г.: его составили из лучших нижних чинов и офицеров инженерных частей. Шефом с 1817 г. стал великий князь Николай Павлович.",
   "provenance": {
    "sourceId": "gosudarstvennyi-istoricheski-be951c",
-   "citationDetail": "страница экспоната 1356; инвентарный номер не указан; «begins back in December of 1812»; «formed from the best recruits and officers of engineer units»",
+   "citationDetail": "страница экспоната 1356; инвентарный номер не указан; «begins back in December of 1812»; «formed from the best recruits and officers of engineer units»; «around 1000 people in total», «2 engineer and 2 mining companies»",
    "certainty": "S"
   },
   "nameOriginal": "Life Guards Sapper (Engineer) Battalion",
-  "numbers": "«around 1000 people in total», «2 engineer and 2 mining companies» — около 1000 человек: 2 сапёрные (инженерные) и 2 минёрные роты."
+  "numbers": "Около 1000 человек: 2 сапёрные (инженерные) и 2 минёрные роты."
  }
 ]
