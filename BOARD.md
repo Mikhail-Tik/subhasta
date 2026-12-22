@@ -1025,10 +1025,10 @@
   записано в `STATE.md`.
 
 ### D-20 P1 Долгая сессия: закрытое поле остаётся в памяти
-- status: claimed
+- status: done · `d9f51177` (сборка — `90f6cb0c`)
 - owner: Claude · поток «Скорость и код» · 2026-12-22 UTC
 - branch: `claude/D-20-heap`
-- files: `chrono/field3d/director.ts` (только `dispose`), `chrono/tools/demo-walk.mjs` (`--heap`)
+- files: `chrono/src/field3d/director.ts` (только `dispose`), `chrono/tools/demo-walk.mjs` (`--heap`)
 - evidence: после обхода куча JS 55–60 МБ против 11 МБ у глобуса (бюджет 60 МБ сверху); снимок кучи: лента «В это же время»
   фильма (один объект на страницу) остаётся внутри снятого корня режиссёра, а его обработчики держат землю, её вид, деревья и
   рельеф (≈ 26 МБ буферов).

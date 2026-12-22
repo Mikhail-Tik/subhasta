@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v91.3 (22 Dec 2026): ChronoGlobe — D-20, a closed field no longer stays in memory** (Claude, «Скорость и код»; code `d9f51177`, docs `90f6cb0c`).
+  A heap snapshot after the walk showed the whole field of the last film (its view, trees, relief: ≈ 26 MB of buffers) still
+  reachable: the film's ribbon «В это же время» (one for the page, `main.ts` `filmRibbon`) stayed inside the film titles' taken-down
+  tree, whose handlers hold the ground. `field3d/director.ts` `dispose()` now lets the ribbon go. The JS heap after the walk:
+  55–60 MB → 37 MB (the globe alone 11–12). `walk --heap` prints what fills the heap by kind (`HEAP_FILE=` also writes the
+  snapshot for DevTools), and the walk's heap budget is 40 MB over the globe's (was 60), so a field left behind fails it. Checks:
+  tsc, vitest 1018, pack, walk clean (full, then 1/3 after the rebase).
 - **v91 (22 Dec 2026): ChronoGlobe — horses in the 1812 scenes; the camp at the Petrovsky palace after Labaume (BOARD B-6, B-7;
   Claude, thread «Погружение в сцены 1812 года»).** Code `ede4e140`, `5b868f68`, `bc591bf7` (schema 2.14), docs `bbe12f25`.
   `field3d/room/streets.ts`: a `horse` among the streets' things — standing at rest in a halter, ~1.55 m at the withers, under 8 000
