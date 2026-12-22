@@ -18,6 +18,17 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — people and troops walk on the ground (board task L-4, codex-opus).** Two merges. (1) The 1:1 scenes: new
+  `field3d/room/gait.ts` plans each walker's round once — planted feet, corners rounded or turned on the spot, starts and stops eased, people
+  who stand shift their feet and hands each at a tempo of their own; `people.ts` finds the knee from the planted foot, skirts give way to the leg.
+  (2) The battlefields: `army.ts` gives every battalion a straight way of its own from its place at one record to its place at the next and
+  counts its step along it; changes of formation, of front and the turning of batteries are walked, not cut; `crowd.ts` turns a gun, its limber and
+  its team as one body. Correction to the L-0 audit: the fields did slip (up to 0.5 m/s), which reading the code had not shown. New tests:
+  `people-walk.test.ts` (every figure of every 1:1 scene), `army-walk.test.ts` (every battle with troops). Checks: tsc, vitest 727 passed,
+  pack, walk clean on the branch before the last rebase; frame time on a real GPU not measured (no GPU here).
+- **22 Dec 2026: ChronoGlobe — audit of speed and code closed (board task D-0, codex-opus).** `audit/codex-opus.md`, 13 findings (1 P0). The last
+  one: `measure.mjs`, run in parts, is red on four thresholds (first screen 1594 KB of 1500, with relief 1860 of 1800, titles 15.2 % of 15, the
+  globe's frame after a jump differs from the played one by up to 672 faint pixels) → new task D-17. Read-only: no code changed.
 - **22 Dec 2026: ChronoGlobe — a scene asked for twice is built once; an address that may not be written no longer breaks a scene
   (board task F-2, P1, codex-fable).** `field3d/shared/latest.ts` («the last request wins»: a ticket for every load): `main.ts`
   takes one in `startScene` and builds nothing if another request came while the scene's parts were on their way — before, a second
