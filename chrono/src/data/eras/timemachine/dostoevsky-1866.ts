@@ -139,6 +139,11 @@ const fabric: FabricPart[] = [
 ];
 
 /* the Met's records of W. Carrick's photographs, ca. 1870 (dress and trades of Petersburg street people) */
+/* B-28: an izvozchik's droshky by the railing near the eye, facing east along the embankment; its horse in the shafts 2.05 m ahead */
+const IZV: [number, number, number] = [-3.0, 22.6, -90];
+const inShafts = ([x, z, t]: [number, number, number]): [number, number, number] =>
+  [x - Math.sin((t * Math.PI) / 180) * 2.05, z - Math.cos((t * Math.PI) / 180) * 2.05, t];
+const facing = (from: [number, number], to: [number, number]) => (Math.atan2(-(to[0] - from[0]), -(to[1] - from[1])) * 180) / Math.PI;
 const CARRICK = 'Уильям Каррик, фотопортреты уличных торговцев и работников, около 1870 года (The Metropolitan Museum of Art)';
 
 export const dostoevsky1866: RoomScene = {
@@ -330,6 +335,28 @@ export const dostoevsky1866: RoomScene = {
       note: ours('Посетитель пьёт чай у самовара.', 'Двое за чаем с самоваром — У. Каррик (The Met, 2018.316).', at('metsamovar', '2018.316')) },
     { id: 'coachman', space: 'street', dress: 'peasant-19c', pose: 'sit', at: [48, 10], turn: 90, palette: [0x1f2a3a, 0x3a3a38, 0xb08a3a], height: 1.72,
       note: ours('Извозчик дремлет на козлах.', 'Кучер и спящий извозчик — У. Каррик (The Met, 2018.339, 2018.321).', at('metcoachman', '2018.339')) },
+    /* B-28: the embankment by the eye in the July noon — «духота, толкотня» (the novel, part I, ch. I): the izvozchik at his horse,
+       people going to and from Sennaya, a water-carrier, a porter, two men talking at the lane's mouth, a milkmaid, one at the railing */
+    { id: 'izvozchik', space: 'street', dress: 'peasant-19c', pose: 'stand', at: [0.15, 21.7], turn: facing([0.15, 21.7], [-0.4, 22.6]), palette: [0x1f2a3a, 0x3a3a38, 0xb08a3a], height: 1.72,
+      note: ours('Извозчик у лошади ждёт седока.', CARRICK + ': «Russian Coachman» (2018.339) — кафтан и шапка кучера; место — допущение.', at('metcoachman', '2018.339')) },
+    { id: 'clerk', space: 'street', dress: 'frockcoat-19c', pose: 'walk', at: [-9, 16.4], path: [[26, 14.2]], palette: [0x2a2c30, 0x4a4440, 0xd8d0c0], height: 1.74,
+      note: ours('Чиновник идёт к Сенной.', 'На улице «духота, толкотня» — Ф. М. Достоевский, «Преступление и наказание», ч. I, гл. I; фигура и одежда — допущение.', at('crime', 'ч. I, гл. I', 'S')) },
+    { id: 'lady', space: 'street', dress: 'gown-19c', pose: 'walk', at: [20, 18.6], path: [[-30, 19.2]], palette: [0x5a4a3a, 0xd9cfc0, 0x7a3a3a], height: 1.6,
+      note: ours('Горожанка возвращается с рынка.', 'Роман, ч. I, гл. I («толкотня» у Сенной); фигура и одежда — допущение.', at('crime', 'ч. I, гл. I', 'S')) },
+    { id: 'peddler', space: 'street', dress: 'peasant-19c', pose: 'carry', holds: 'basket', at: [8, 23.4], path: [[-26, 23.8]], palette: [0x6a5a44, 0xd2c6a6, 0x9a3a2a], height: 1.68,
+      note: ours('Разносчик с корзиной.', CARRICK + ': уличные торговцы с товаром (2018.297, 2018.349); товар и путь — допущение.', at('metherring', '2018.297'), at('metbread', '2018.349')) },
+    { id: 'water-carrier', space: 'street', dress: 'worker-19c', pose: 'walk', holds: 'buckets', at: [-22, 17], path: [[12, 17.4]], palette: [0x4a4438, 0x6a5e4e, 0x3a2e24], height: 1.7,
+      note: ours('Водонос с вёдрами на коромысле.', CARRICK + ': «Russian Yard Man Carrying Water» (2018.311); путь — допущение.', at('metyardman', '2018.311')) },
+    { id: 'porter-2', space: 'street', dress: 'worker-19c', pose: 'carry', holds: 'sack', at: [15, 20.4], path: [[-16, 17.2]], palette: [0x5a5044, 0x7a6e5c, 0x3a3028], height: 1.76,
+      note: ours('Носильщик несёт мешок.', CARRICK + ': носильщики (2018.295); груз и путь — допущение.', at('metporters', '2018.295')) },
+    { id: 'talker-1', space: 'street', dress: 'worker-19c', pose: 'talk', at: [-14.2, 14.6], turn: facing([-14.2, 14.6], [-12.9, 15.4]), palette: [0x3e3a36, 0x5a5048, 0x8a2a22], height: 1.72,
+      note: ours('Двое разговаривают у входа в переулок.', 'Роман, ч. I, гл. I: у Сенной «толкотня»; фигуры — допущение.', at('crime', 'ч. I, гл. I', 'S')) },
+    { id: 'talker-2', space: 'street', dress: 'peasant-19c', pose: 'talk', at: [-12.9, 15.4], turn: facing([-12.9, 15.4], [-14.2, 14.6]), palette: [0x7a6a50, 0xd0c4a2, 0x6a3020], height: 1.7,
+      note: ours('Мастеровой у входа в переулок.', 'Фигура и одежда — допущение по снимкам У. Каррика (The Met).', at('metcart', '2018.308')) },
+    { id: 'milkmaid', space: 'street', dress: 'rus-woman', pose: 'stand', holds: 'jar', at: [6.4, 24.6], turn: facing([6.4, 24.6], [2, 18]), palette: [0xe0d6c0, 0x8a3a2a, 0xd8cfb8], height: 1.6,
+      note: ours('Молочница с кувшином у решётки.', CARRICK + ': «Russian Milkmaid» (2018.299); место — допущение.', at('metmilkmaid', '2018.299')) },
+    { id: 'at-railing', space: 'street', dress: 'frockcoat-19c', pose: 'stand', at: [12.5, 25.1], turn: 180, palette: [0x3a3632, 0x5a524a, 0xcfc8b8], height: 1.76,
+      note: ours('Прохожий смотрит на воду канала.', 'Фигура, одежда и место — допущение.') },
     { id: 'mother', space: 'street', dress: 'gown-19c', pose: 'walk', at: [90, -10], path: [[90, -10], [60, 0], [36, 12], [0, 21.5], [-40, 22]], palette: [0x3e3a44, 0xcfc4ae, 0x5a2a2a], height: 1.62,
       note: ours('Мать идёт с базара.', 'По снимку У. Каррика «Мать с двумя детьми» (The Met, 2018.309).', at('metmother', '2018.309')) },
     { id: 'yard-man', space: 'yard', dress: 'worker-19c', pose: 'carry', at: [-38.6, 10.5], path: [[-38.6, 10.5], [-43, 4], [-43, -8], [-39.5, -12]], palette: [0x5b5144, 0xe0d7c4, 0x2e2a26], height: 1.72,
@@ -343,6 +370,11 @@ export const dostoevsky1866: RoomScene = {
         at('anisimov', 'аннотация', 'S'), at('museumprint', 'описание снимка', 'S')) },
   ],
   clutter: [
+    /* B-28 */
+    { kind: 'droshky', at: [IZV],
+      note: ours('Извозчичьи дрожки ждут седока у набережной.', 'Извозчичьи дрожки — общий тип открытых дрожек, наше допущение; кучер — по снимку У. Каррика (The Met, 2018.339); место — допущение.', at('metcoachman', '2018.339')) },
+    { kind: 'horse', at: [inShafts(IZV)],
+      note: ours('Лошадь извозчика в оглоблях.', 'Масть и место — допущение; извозчик — по снимкам У. Каррика (The Met, 2018.339).', at('metcoachman', '2018.339')) },
     { kind: 'stall', at: [[22, -2, 0], [30, -2, 0], [38, -2, 0], [46, -2, 0], [22, -16, 180], [30, -16, 180], [38, -16, 180], [80, -6, 90], [80, 4, 90], [56, 8, 0]],
       note: ours('Лавки и навесы торговцев на площади.', 'Снимок «Сенной рынок в Санкт-Петербурге» (РГИА, каталожная дата 1879 — позже года сцены) и уличные торговцы У. Каррика (The Met); расстановка — допущение.',
         at('market1879', 'РГИА, ф. 1293, оп. 169, д. 1343', 'S')) },
