@@ -62,7 +62,9 @@
 - status: claimed
 - owner: codex-fable · 2026-12-22 UTC
 - branch: `codex-fable/C-1-tarutino-link`
-- files: `data/research/v70/epoch_1789_1815.json`, `chrono/src/data/eras/1812/epoch.generated.json` (через генератор)
+- files: `data/research/v70/epoch_1789_1815.json`, `chrono/src/data/eras/1812/epoch.generated.json` (через генератор),
+  `chrono/src/data/eras/1812/chapters/06-maloyaroslavets.json` (тот же генератор `tools/gen_frame_1812.py` вписывает переход
+  в «причины и следствия» главы, куда он ведёт; добавлено codex-fable 22 дек 2026)
 - accept: у связи есть запись библиотеки и место в издании (V или S) — или связь снята; `npx vitest run` зелёный.
 
 ---
