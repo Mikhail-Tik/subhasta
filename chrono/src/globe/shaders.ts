@@ -38,6 +38,25 @@ void main(){
   float sr = 0.0;
   for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) sr += texture2D(shade, sp + vec2(float(i), float(j)) * shadeStep * 1.3 * sk).r;
   sr /= 9.0;
+  /* the plains: the hillshade of the Moscow country differs by two or three steps of 255, and lit by it the land close by was one
+     smooth stain. On the close levels (2–6) the shade is read against its own neighbourhood — as far as the tile's margin lets every
+     tile see the same — and what is there, the true valleys and rises, is brought out; the mountains, strong enough, stay as they are. */
+  float relief = 0.0;
+  if (shadeStep.x < 1. / 9000.) {
+    float m = 0.0, m2 = 0.0, soft = 0.0, sw = 0.0;
+    for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) {
+      float q = texture2D(shade, sp + vec2(float(i), float(j)) * shadeStep * 5.6 * sk).r;
+      m += q; m2 += q * q;
+      /* a valley is wider than a pixel: what is read is smoothed first, or the picture's own compression shows as a weave */
+      float w = exp(-float(i * i + j * j) * .35);
+      soft += w * texture2D(shade, sp + vec2(float(i), float(j)) * shadeStep * 1.7 * sk).r; sw += w;
+    }
+    m /= 25.0; m2 /= 25.0;
+    float dev = sqrt(max(m2 - m * m, 0.0));
+    relief = clamp((mix(soft / sw, sr, .25) - m) / (dev * .8 + .003), -2.2, 2.2) * smoothstep(.075, .02, dev)
+      /* from high up (level 2) a hint of it, close by (level 4 and on) the whole */
+      * clamp(.35 - .325 * log2(shadeStep.x * 16384.), .35, 1.);
+  }
   float wa = 0.0;
   vec3 avg = vec3(0.0);
   for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) {
@@ -66,7 +85,7 @@ void main(){
   float water = smoothstep(.34, .66, wa);
   vec3 land = mix(vec3(.034, .044, .060), vec3(.56, .52, .42), pow(l, 1.5));
   land += (c - l) * .34;
-  land *= mix(.56, 1.28, smoothstep(.25, .95, sr));
+  land *= mix(.56, 1.28, smoothstep(.25, .95, sr)) * (1.0 + .17 * relief);
   vec3 sea = mix(vec3(.012, .022, .040), vec3(.03, .05, .085), sr);
   vec3 col = mix(land, sea, water);
   float coast = smoothstep(.36, .5, wa) * (1.0 - smoothstep(.5, .78, wa));
