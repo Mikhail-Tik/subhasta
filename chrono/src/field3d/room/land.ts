@@ -4,9 +4,34 @@
    eye: walk away and come back, the same grass is there. The wind that bends it is the scene's. */
 
 import * as THREE from 'three';
+import { dryness } from '../../core/season';
 import type { Fabric, FabricPart, Material, Road, RoomScene } from '../../types/sandbox';
 
 type V3 = [number, number, number];
+
+/** how dry the scene's meadow is (core/season.ts dryness), set with the scene's outdoors and read by the ground and by the standing
+ *  grass: one scene is open at a time */
+export const straw = { value: 0 };
+/** GLSL: what grows at a place of a meadow — one rule for the painted ground (fabric.ts) and for the blades that stand on it. `near`
+ *  0..1: how finely the ground is seen; what is smaller than a pixel melts into its mean. x: how rank the sward is (0 cropped or trodden,
+ *  1 a thick clump), y: how dry, z: how bare. Its places are ours, by a fixed noise of the ground. */
+export const SWARD_GLSL = /* glsl */ `
+uniform float uStraw;
+float swH(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float swN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(swH(i), swH(i + vec2(1., 0.)), f.x), mix(swH(i + vec2(0., 1.)), swH(i + vec2(1., 1.)), f.x), f.y); }
+vec3 sward(vec2 p, float near) {
+  float broad = swN(p * .021 + 2.), mid = swN(p * .12 + 8.), small = mix(.5, swN(p * .46 + 5.), near);
+  float rank = smoothstep(.5, .62, broad * .16 + mid * .46 + small * .38), bare = smoothstep(.62, .7, swN(p * .058 + 31.) * .66 + small * .34);
+  float at = swN(p * .029 + 21.) * .3 + swN(p * .14 + 40.) * .42 + mix(.5, swN(p * .61 + 13.), near) * .28, line = .7 - .24 * uStraw;
+  return vec3(rank * (1. - bare), smoothstep(line - .05, line + .08, at) * (.55 + .45 * uStraw), bare);
+}
+/* what it does to the green of the turf */
+vec3 swardTint(vec3 s) {
+  vec3 c = mix(vec3(1.12, 1.03, .92), vec3(.6, .76, .5), s.x);
+  c = mix(c, vec3(3., 1.72, 2.5) * mix(1., .8, s.x), s.y * .82);
+  return mix(c, vec3(1.8, .95, 1.8), s.z * .85);
+}`;
 
 /** The plan of a scene's turf: cells `cell` metres wide from (x0, z0); a cell holds the turf's height (NaN: none) and its colour. */
 export interface Plan { x0: number; z0: number; cell: number; nx: number; nz: number; top: Float32Array; tint: Float32Array; turf: number }
@@ -78,6 +103,8 @@ export interface Turf { mesh: THREE.Mesh; draws: number; update(t: number): void
 
 /** The standing grass of a scene, one draw; null where there is no turf to speak of. `dry` 0..1: the season's straw among the green. */
 export function buildTurf(data: RoomScene, wind: [number, number], dry: number, gust: string): Turf | null {
+  const [, month = 6, day = 21] = (/-(\d\d)-(\d\d)$/.exec(data.date) ?? []).map(Number);
+  straw.value = dryness(month * 30.4 - 30 + day);
   const geometries = built.get(data.fabric), plan = geometries ? planOf(data, geometries) : null;
   built.delete(data.fabric);
   if (!plan || plan.turf < 30) return null;
@@ -91,7 +118,7 @@ export function buildTurf(data: RoomScene, wind: [number, number], dry: number, 
   g.setAttribute('normal', new THREE.Float32BufferAttribute(pos.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3));
   g.setAttribute('aBlade', new THREE.Float32BufferAttribute(blade, 1));
   g.instanceCount = SIDE * SIDE;
-  const uniforms = { uT: { value: 0 }, uPlan: { value: map }, uRect: { value: new THREE.Vector3(plan.x0, plan.z0, plan.cell) }, uWind: { value: new THREE.Vector2(...wind) }, uDry: { value: dry } };
+  const uniforms = { uT: { value: 0 }, uPlan: { value: map }, uRect: { value: new THREE.Vector3(plan.x0, plan.z0, plan.cell) }, uWind: { value: new THREE.Vector2(...wind) }, uDry: { value: dry }, uStraw: straw };
   const material = new THREE.MeshStandardMaterial({ roughness: 0.95, metalness: 0, side: THREE.DoubleSide, envMapIntensity: 0.2 });
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
@@ -99,6 +126,7 @@ export function buildTurf(data: RoomScene, wind: [number, number], dry: number, 
       .replace('#include <common>', `#include <common>
         attribute float aBlade; uniform float uT, uDry; uniform sampler2D uPlan; uniform vec3 uRect; uniform vec2 uWind; varying vec3 vTurf;
         ${gust}
+        ${SWARD_GLSL}
         float tHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
         float tNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
           return mix(mix(tHash(i), tHash(i + vec2(1., 0.)), f.x), mix(tHash(i + vec2(0., 1.)), tHash(i + vec2(1., 1.)), f.x), f.y); }`)
@@ -112,19 +140,24 @@ export function buildTurf(data: RoomScene, wind: [number, number], dry: number, 
         float far = distance(at, cameraPosition.xz), above = cameraPosition.y - here.x;
         float keep = here.x < -9e3 ? 0. : smoothstep(${(SIDE * STEP * 0.5).toFixed(2)}, ${(SIDE * STEP * 0.28).toFixed(2)}, far) * smoothstep(14., 5., above);
         float lush = tNoise(at * .55) * .65 + tNoise(at * 2.3 + 9.) * .35, b1 = tHash(cellId + aBlade * 3.7 + 5.), b2 = tHash(cellId - aBlade * 5.1 + 2.);
-        float a = b1 * 6.2832, tall = (.045 + .15 * lush * lush + .05 * b2) * keep, lean = (.25 + .6 * b2) * tall;
+        float a = b1 * 6.2832;
+        /* cropped and trodden short in one place, a thick clump to the knee in another; now and then a stalk gone to seed over the rest */
+        vec3 sw = sward(at, 1.);
+        float grew = (.035 + .1 * lush * lush + .04 * b2) * (1. - .75 * sw.z) + .24 * sw.x * (.45 + .55 * b1);
+        float stalk = step(.955, tHash(cellId * 1.7 + aBlade)) * (.35 + .65 * max(sw.x, sw.y)) * (1. - sw.z);
+        float tall = mix(grew, .24 + .3 * b1, stalk) * keep, lean = (.25 + .6 * b2) * tall * (1. - .7 * stalk);
         vec2 dir = vec2(cos(a), sin(a)), root = at + dir * .1 * sqrt(b2);
         /* a blade turns its breadth to the eye, wider afar so that it is not lost between the pixels */
-        vec2 look = normalize(root - cameraPosition.xz + 1e-4), across = vec2(-look.y, look.x) * (.003 + .0009 * far) * keep;
+        vec2 look = normalize(root - cameraPosition.xz + 1e-4), across = vec2(-look.y, look.x) * (.003 + .0009 * far) * (1. - .45 * stalk) * keep;
         vec2 xz = root + across * position.x + dir * lean * position.y;
         float tl = uT - dot(at, uWind) * .12;
         xz += uWind * position.y * tall * (.35 * gust(tl) + .22 * sin(tl * 2.1 + h2.x * 6.3));
         vec3 transformed = keep > 0. ? vec3(xz.x, here.x + tall * position.y, xz.y) : vec3(0., -1e3, 0.);
         /* the colour of the turf below, darker at the root, paler and drier at the tip; now and then a straw */
         float macro = .55 * tNoise(at * .017) + .3 * tNoise(at * .052 + 7.3) + .15 * tNoise(at * .19 + 3.1);
-        vec3 green = vec3(.086, .128, .032) * here.yzw * (.82 + .34 * macro) * mix(vec3(.9, 1.02, .9), vec3(1.14, 1.06, .78), smoothstep(.42, .78, macro));
-        vec3 straw = mix(green * 1.6, vec3(.2, .175, .08), .6);
-        vTurf = mix(green * mix(.62, 1.5, position.y) * (.85 + .3 * b1), straw * mix(.5, 1., position.y), step(1. - .05 - .3 * uDry, b2) * .75);`);
+        vec3 green = vec3(.086, .128, .032) * here.yzw * (.82 + .34 * macro) * mix(vec3(.9, 1.02, .9), vec3(1.14, 1.06, .78), smoothstep(.42, .78, macro)) * swardTint(sw);
+        vec3 hay = mix(green * 1.6, vec3(.2, .175, .08), .6);
+        vTurf = mix(green * mix(.62, 1.5, position.y) * (.85 + .3 * b1), hay * mix(.5, 1., position.y), max(stalk, step(1. - .05 - .3 * uDry - .22 * sw.y, b2)) * .8);`);
     shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vTurf;')
       .replace('#include <color_fragment>', 'diffuseColor.rgb = vTurf;')
       /* grass is lit as the ground it stands on */

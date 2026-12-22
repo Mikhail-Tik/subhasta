@@ -62,3 +62,15 @@ float snowCover(float lat, float lng, float line){
 ${HEIGHTS.map(([y, x, dy, dx, by]) => `  e = vec2((lat - ${f(y)}) / ${f(dy)}, (lng - ${f(x)}) / ${f(dx)}); c += ${f(by)} * exp(-dot(e, e));`).join('\n')}
   return smoothstep(line - ${f(BELT)}, line + ${f(BELT)}, c);
 }`;
+
+/** How burnt and gone to straw the grass of the open country is on a day of the year, 0..1, in the middle latitudes of the north: green
+ *  from the spring, dry from the hay harvest on, driest before the snow, and last year's straw until the new grass covers it. A
+ *  reconstruction: the usual run of a meadow's year, no single summer is claimed by it. */
+const STRAW: readonly (readonly [number, number])[] = [[1, 0.9], [95, 0.8], [128, 0.12], [160, 0], [186, 0.12], [222, 0.45], [257, 0.62], [288, 0.8], [320, 0.92]];
+export function dryness(dayOfYear: number): number {
+  const d = ((((dayOfYear - 1) % 365) + 365) % 365) + 1;
+  let i = STRAW.length - 1;
+  while (i > 0 && STRAW[i]![0] > d) i--;
+  const a = STRAW[i]!, b = STRAW[(i + 1) % STRAW.length]!, to = b[0] > a[0] ? b[0] : b[0] + 365;
+  return lerp(a[1], b[1], smoothstep(0, 1, (d - a[0]) / (to - a[0])));
+}

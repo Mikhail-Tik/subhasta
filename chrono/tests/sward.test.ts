@@ -1,0 +1,23 @@
+/* BOARD L-25: the open ground of the 1:1 scenes is a meadow of its season, not a lawn (field3d/room/land.ts, core/season.ts). */
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { dryness } from '../src/core/season';
+import { SWARD_GLSL } from '../src/field3d/room/land';
+
+const day = (m: number, d: number): number => m * 30.4 - 30 + d;
+
+describe('the meadow of a scene', () => {
+  it('is green in June, burnt by the autumn of 1812, straw before the snow — and turns without a jump', () => {
+    expect(dryness(day(6, 9))).toBeLessThan(0.05);
+    expect(dryness(day(9, 14))).toBeGreaterThan(0.5); expect(dryness(day(10, 24))).toBeGreaterThan(dryness(day(9, 14)));
+    expect(dryness(day(7, 20))).toBeLessThan(0.35); expect(dryness(day(1, 15))).toBeGreaterThan(0.8);
+    let last = dryness(1);
+    for (let d = 2; d <= 366; d++) { const k = dryness(d); expect(k).toBeGreaterThanOrEqual(0); expect(k).toBeLessThanOrEqual(1); expect(Math.abs(k - last), String(d)).toBeLessThan(0.05); last = k; }
+  });
+  it('is one rule for the ground and for the blades that stand on it, and leaves a palace’s lawns alone', () => {
+    expect(SWARD_GLSL).toMatch(/vec3 sward\(vec2 p, float near\)/);
+    const ground = readFileSync('src/field3d/room/fabric.ts', 'utf8'), blades = readFileSync('src/field3d/room/land.ts', 'utf8');
+    expect(ground).toMatch(/wild \? '\\n#define GROUND_SWARD\\n' \+ SWARD_GLSL : ''/); expect(ground).toMatch(/const wild = !built\?\.groups\.length;/);
+    expect(blades).toMatch(/vec3 sw = sward\(at, 1\.\);/);
+  });
+});

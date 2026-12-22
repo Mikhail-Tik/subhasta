@@ -16,7 +16,7 @@ import { buildFeatures } from './baroque';
 import { buildSkyfire, takeFires } from './skyfire';
 import { FAIR } from './atmosphere';
 import { VIEW_GLSL, VIEW_KIND, viewSeason, type ViewKind, type ViewSeason } from './windowview';
-import { apronOf, notePlan, plateauGeometry } from './land';
+import { apronOf, notePlan, plateauGeometry, straw, SWARD_GLSL } from './land';
 
 /** Colour, roughness and metalness of each material, read as 18th–19th-century surfaces: lime plaster, red brick, larch, iron. */
 export const MATERIALS: Record<Material, { color: number; rough: number; metal: number; grain: number }> = {
@@ -281,6 +281,13 @@ const GROUND_MAP = /* glsl */ `
   #ifdef GROUND_GRASS
     /* drier, yellower ground in broad patches; a deeper green in the hollows */
     gTex *= mix(vec3(.9, 1.02, .9), vec3(1.14, 1.06, .78), smoothstep(.42, .78, gMacro));
+    #ifdef GROUND_SWARD
+      /* open country is a meadow, not a lawn: rank and cropped, dry and bare by places and by the season (land.ts) */
+      float gEye = length(vGroundP - cameraPosition);
+      /* from afar the patches run together into the colour of the country */
+      vec3 gSward = sward(vGroundP.xz, 1. - smoothstep(25., 90., gEye));
+      gTex *= mix(swardTint(gSward), swardTint(vec3(.4, .12 + .55 * uStraw, .06)), .82 * smoothstep(45., 170., gEye));
+    #endif
     /* the country beyond the scene (from a hundred metres out, on the level): strips of field, each its own — meadow, stubble, fallow —
        with uneven edges, instead of one green to the horizon; ours, no survey behind it */
     float gOut = smoothstep(90., 190., length(vGroundP.xz)) * smoothstep(4., 1., abs(vGroundP.y));
@@ -345,7 +352,7 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: ViewKind = '
     const glows = name === 'glass' || name === 'brick' || name === 'iron' || name === 'stone';
     const ground = GROUND.has(name);
     material.onBeforeCompile = (shader) => {
-      Object.assign(shader.uniforms, uniforms);
+      Object.assign(shader.uniforms, uniforms, { uStraw: straw });
       /* the painted roughness rides in the albedo's alpha */
       shader.fragmentShader = shader.fragmentShader.replace('#include <roughnessmap_fragment>',
         '#include <roughnessmap_fragment>\n#ifdef USE_MAP\nroughnessFactor *= texture2D( map, vMapUv ).a * 1.15;\n#endif')
@@ -358,7 +365,7 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: ViewKind = '
           .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGroundP = (modelMatrix * vec4(transformed, 1.)).xyz;');
         shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>
 varying vec3 vGroundP;
-${name === 'grass' ? '#define GROUND_GRASS' : wild && name === 'earth' ? '#define GROUND_WILD' : ''}
+${name === 'grass' ? '#define GROUND_GRASS' + (wild ? '\n#define GROUND_SWARD\n' + SWARD_GLSL : '') : wild && name === 'earth' ? '#define GROUND_WILD' : ''}
 ${GROUND_NOISE}`);
         /* the ground is not a table: the light falls on it as on soft swells, seen from near and from far */
         if (name === 'grass' || name === 'earth') shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
