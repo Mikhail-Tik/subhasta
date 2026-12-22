@@ -576,6 +576,47 @@
       "difficulty": 2
     },
     {
+      "id": "quiz-smolensk-valutina",
+      "type": "commander-choice",
+      "timeLimitSec": 25,
+      "question": "7 (19) августа 1812 года. 1-я армия уходит от Смоленска на Московскую дорогу, французы идут за ней. Что делает отряд П. А. Тучкова 3-го?",
+      "options": [
+        {
+          "id": "quiz-smolensk-valutina-1",
+          "text": "Отходит вслед за армией и оставляет перекрёсток",
+          "isCorrect": false,
+          "consequenceCaption": "Отряд Тучкова 3-го весь день держит перекрёсток у Лубина, пока армия выходит на Московскую дорогу. Ночью Тучков ранен и взят в плен."
+        },
+        {
+          "id": "quiz-smolensk-valutina-2",
+          "text": "Возвращается к Смоленску на помощь арьергарду",
+          "isCorrect": false,
+          "consequenceCaption": "Отряд Тучкова 3-го весь день держит перекрёсток у Лубина, пока армия выходит на Московскую дорогу. Ночью Тучков ранен и взят в плен."
+        },
+        {
+          "id": "quiz-smolensk-valutina-3",
+          "text": "Весь день держит перекрёсток у Лубина, пока армия выходит на дорогу",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Отряд Тучкова 3-го весь день держит перекрёсток у Лубина, пока армия выходит на Московскую дорогу. Ночью Тучков ранен и взят в плен.",
+      "curiosityFact": "Бой у Валутиной Горы шёл до ночи; в темноте раненого Тучкова 3-го взяли в плен.",
+      "provenance": [
+        {
+          "sourceId": "m-i-bogdanovich-8a2ec2",
+          "citationDetail": "с. 292; 302",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "m-i-bogdanovich-8a2ec2",
+          "citationDetail": "с. 300",
+          "certainty": "S"
+        }
+      ],
+      "points": 1000,
+      "difficulty": 2
+    },
+    {
       "id": "quiz-smolensk-neverovsky",
       "type": "commander-choice",
       "timeLimitSec": 25,
