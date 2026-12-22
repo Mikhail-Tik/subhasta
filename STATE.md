@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v99 (22 Dec 2026): ChronoGlobe — L-18 and B-10, the towns' rivers** (codex-opus; code `f631ef79`, docs `eb77cb81`). `field3d/river.ts`
+  reads a town's river once out of the relief's marks: a broad river is its marks blurred, one that is a cell or three across runs as a
+  band along its smoothed axis (`riverOf`), and the heights by the water are fitted to it (`fitBanks`, called by `Ground.fitRiver` in towns
+  only), so the bank is a line and the Dnieper no longer ends west of Smolensk's bridge. `Ground.waterAt(x, z)` gives the river's share at a
+  point: `City` builds no house or fence and `Trees` plants nothing where it is over 0.38–0.4; `works.ts` carries a bridge's end on to
+  the bank and gives it ramps. `riverNormal` (shared with the pilot and the 1:1 scenes) lost its lattice. `tests/river.test.ts` (9). Picture
+  `audit/2026-12-22/img/l18-rivers.jpg`. Checks: tsc, vitest 1064, pack, walk clean; first screen 1471 KB of 1500.
 - **v91.5 (22 Dec 2026): ChronoGlobe — D-21, room on the first screen: 1496 → 1448 KB** (Claude, «Скорость и код»; code `89eccbb2`, `84c068ed`; docs `0383d8fd`, `868a0ffd`).
   Two things the first frame never reads left the cartridge's core for shelves (core 317 → 267 KB): the epoch (threads and
   passages «привело к») rides on the grid's shelf `synchrony` — «Связи», the pauses and the reading room already wait for it, and
