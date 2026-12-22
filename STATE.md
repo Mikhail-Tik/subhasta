@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v94 (22 Dec 2026): ChronoGlobe — L-14, ground, stone and metal of the 1:1 scenes** (codex-opus; code `c2ba3059`, docs `211cc333`).
+  `field3d/room/textures.ts`: travertine lies in beds with pores along some of them (the Forum was a white sheet of equal dots), trodden
+  earth has a rare half-sunk stone, cobbles are rounded and set in sand, marble veins swell and break off, hand-worked metal has no
+  dimples and its rust or verdigris spreads softly; `drawn()` is the new noise stretched along one axis. The stains of L-13's limewash
+  are calmer (they showed as a grid on the Smolny ceiling). `people.ts`: the sailor's cap of 1917 has a band, a soft crown and ribbons.
+  A test measures the lean of the surface and the bedding, and fails on the old drawings. Pictures `audit/2026-12-22/img/l14-*.jpg`
+  (their left side is the build before L-2). Checks: tsc, vitest 1008, pack, walk clean (first screen 1488 KB).
 - **F-12 (22 Dec 2026): the product's name comes from one line (BOARD F-12; codex-fable).** `211549a`, docs `47fd523`. The titles of a
   1:1 scene and of the Paris pilot are written with `PRODUCT_NAME` (`brand.ts`); an error text in `field3d/gridfile.ts` and a
   comment in `room.css` that spelt the name are reworded. `tests/brand.test.ts`: the name is spelt in `brand.ts` and in no other
@@ -54,7 +61,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   `ui/contents.ts` `howTo()`: the globe's rows are `controlsOf('globe')` plus the camera's chip; at 1:1 a field's rows, then what only a
   scene has («в сценах 1:1 — E или щелчок по золотой точке…»), and «Только поле». No hand-written key lines remain; `tests/howto.test.ts`.
   Night look pass (A-0) at 1920 and 1366 over all 16 chapters: layout clean; found the globe's weather is one per chapter (snow over Madrid
-  in May 1808) — opened as L-14; anachronistic heads of state are C-15.
+  in May 1808) — opened as L-14 (now L-15); anachronistic heads of state are C-15.
 - **v91.2 (22 Dec 2026): ChronoGlobe — D-12, no empty page before the script** (Claude, «Скорость и код»; code `65025dc`, docs `b1be897`).
   `tools/pack.mjs` writes the product's name, the cartridge's title and the loading line into the website's page itself, in the
   loader's own dress (`.cg-load`), so the reader sees the loader while the 830 KB script comes; it goes when the page writes into
