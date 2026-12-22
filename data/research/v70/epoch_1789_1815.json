@@ -1599,7 +1599,7 @@
    "chapter": "berezina",
    "beat": {
     "id": "frame-smorgon-1812",
-    "caption": "23 ноября (5 декабря) 1812 года, Сморгонь. Наполеон оставляет армию Мюрату и мчится в Париж — около 2500 км за тринадцать суток, сначала на санях.",
+    "caption": "23 ноября (5 декабря) 1812 года, Сморгонь. Наполеон оставляет армию Мюрату и мчится в Париж — около 2500 км за тринадцать суток.",
     "what": "Наполеон оставляет армию",
     "where": {
      "name": "Сморгонь",
@@ -1630,7 +1630,7 @@
      },
      {
       "edition": "fn-retreat-timeline",
-      "cite": "«Murat (who had been left in charge of the Grande Armée)»; «some 2,500 km, over thirteen days and thirteen nights»; «at first on runners then on wheels»",
+      "cite": "«Murat (who had been left in charge of the Grande Armée)»; «some 2,500 km, over thirteen days and thirteen nights»",
       "flag": "S"
      }
     ],

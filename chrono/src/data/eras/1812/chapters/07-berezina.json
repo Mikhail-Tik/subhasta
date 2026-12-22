@@ -279,7 +279,7 @@
     },
     {
       "timeOffset": 0.5455,
-      "caption": "23 ноября (5 декабря) 1812 года, Сморгонь. Наполеон оставляет армию Мюрату и мчится в Париж — около 2500 км за тринадцать суток, сначала на санях.",
+      "caption": "23 ноября (5 декабря) 1812 года, Сморгонь. Наполеон оставляет армию Мюрату и мчится в Париж — около 2500 км за тринадцать суток.",
       "what": "Наполеон оставляет армию",
       "where": {
         "name": "Сморгонь",
@@ -313,7 +313,7 @@
         },
         {
           "sourceId": "fondation-napol-on-napoleon-1460af",
-          "citationDetail": "«Murat (who had been left in charge of the Grande Armée)»; «some 2,500 km, over thirteen days and thirteen nights»; «at first on runners then on wheels»",
+          "citationDetail": "«Murat (who had been left in charge of the Grande Armée)»; «some 2,500 km, over thirteen days and thirteen nights»",
           "certainty": "S"
         }
       ]
@@ -719,13 +719,13 @@
           "id": "quiz-berezina-smorgon-1",
           "text": "Остаётся с армией до самого Немана",
           "isCorrect": false,
-          "consequenceCaption": "В Сморгони Наполеон оставляет армию Мюрату и мчится в Париж — около 2500 км за тринадцать суток, сначала на санях. В декабре остатки Великой армии уходят за Неман: из 422 000 Минар насчитал 10 000 вернувшихся."
+          "consequenceCaption": "В Сморгони Наполеон оставляет армию Мюрату и мчится в Париж — около 2500 км за тринадцать суток. В декабре остатки Великой армии уходят за Неман: из 422 000 Минар насчитал 10 000 вернувшихся."
         },
         {
           "id": "quiz-berezina-smorgon-2",
           "text": "Зимует с армией в Вильне",
           "isCorrect": false,
-          "consequenceCaption": "В Сморгони Наполеон оставляет армию Мюрату и мчится в Париж — около 2500 км за тринадцать суток, сначала на санях. В декабре остатки Великой армии уходят за Неман: из 422 000 Минар насчитал 10 000 вернувшихся."
+          "consequenceCaption": "В Сморгони Наполеон оставляет армию Мюрату и мчится в Париж — около 2500 км за тринадцать суток. В декабре остатки Великой армии уходят за Неман: из 422 000 Минар насчитал 10 000 вернувшихся."
         },
         {
           "id": "quiz-berezina-smorgon-3",
@@ -733,7 +733,7 @@
           "isCorrect": true
         }
       ],
-      "explanation": "В Сморгони Наполеон оставляет армию Мюрату и мчится в Париж — около 2500 км за тринадцать суток, сначала на санях. В декабре остатки Великой армии уходят за Неман: из 422 000 Минар насчитал 10 000 вернувшихся.",
+      "explanation": "В Сморгони Наполеон оставляет армию Мюрату и мчится в Париж — около 2500 км за тринадцать суток. В декабре остатки Великой армии уходят за Неман: из 422 000 Минар насчитал 10 000 вернувшихся.",
       "curiosityFact": "18 (30) декабря у Тауроггена прусский корпус Йорка выходит из войны.",
       "provenance": [
         {
@@ -743,7 +743,7 @@
         },
         {
           "sourceId": "fondation-napol-on-napoleon-1460af",
-          "citationDetail": "«Murat (who had been left in charge of the Grande Armée)»; «some 2,500 km, over thirteen days and thirteen nights»; «at first on runners then on wheels»",
+          "citationDetail": "«Murat (who had been left in charge of the Grande Armée)»; «some 2,500 km, over thirteen days and thirteen nights»",
           "certainty": "S"
         },
         {
