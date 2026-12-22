@@ -111,8 +111,9 @@
 `chrono/src/ui/room.ts`, `chrono/src/ui/roomdoor.ts`, `field3d/view.ts` (общий), `main.ts` (общий: маршруты и переходы).
 
 ### F-0 Короткий аудит свободы действий и каркаса (только чтение), затем первые задачи
-- status: open
-- owner: —
+- status: claimed
+- owner: codex-fable · 2026-12-22 UTC
+- branch: `codex-fable/F-0-audit`
 - files: `audit/codex-fable.md` (новый файл; код не менять в этой задаче)
 - accept: сколько разных движков мест есть (глобус, поле `field3d/view.ts`, города `capitals`, пилот Парижа `pilot`,
   сцены 1:1 `room`), что каждый умеет (полёт, ходьба, предметы, люди, переходы), где перекосы; план одного каркаса по шагам;
@@ -167,7 +168,7 @@
 - note: `audit/codex-fable.md` — 23 находки (4 P0, 11 P1, 8 P2).
 
 ### C-1 Связь «Тарутино → Малоярославец» без источника
-- status: claimed
+- status: done · `959829d` (сборка — `830c340`)
 - owner: codex-fable · 2026-12-22 UTC
 - branch: `codex-fable/C-1-tarutino-link`
 - files: `data/research/v70/epoch_1789_1815.json`, `chrono/src/data/eras/1812/epoch.generated.json` (через генератор),

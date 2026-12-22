@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — the passage «Тарутино → Малоярославец» now rests on a document (board task C-1, codex-fable).**
+  `data/research/v70/epoch_1789_1815.json` gains passage `led-37` (37 in all): on 11 (23) October the army leaves the camp at
+  Tarutino for the new Kaluga road and Maloyaroslavets because the enemy marches by Borovsk on Kaluga — Konovnitsyn to
+  Wittgenstein, 16 (28) Oct 1812 («О доблести и героизме…», 1944, doc. 58, p. 100; ф. ВУА, д. 3514, л. 453; V, the grid's own
+  checked reading). `tools/gen_frame_1812.py` wrote it into `epoch.generated.json` and into the cause-and-effect of chapter
+  «Малоярославец» (`chapters/06-maloyaroslavets.json`). Checks: `tsc`, `vitest` (518 passed), `npm run pack`, `npm run walk` clean.
 - **22 Dec 2026: ChronoGlobe — audit of texts, data, sources and picture rights (board task C-0, codex-fable).**
   `audit/codex-fable.md`: 23 findings, each with evidence (file:line or record), a fix and an acceptance line — 4 P0, 11 P1, 8 P2.
   Read-only: no code or data changed. The P0s: research and build notes on the screen (half of the 1812 chronicle, a lesson's map
