@@ -14,7 +14,7 @@ docs/img/relief/field/smolensk-plan1812.json — the file field3d/plan1812.ts re
   todayCover 'city': what the radar finds on this ground today is mostly a city, so it is not drawn as shrub or wood inside the frame.
 No woods are read: the plan's base is a map of about 1912, and its woods are not those of 1812.
 """
-import json, math, os
+import json, math, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 reg = json.load(open(os.path.join(ROOT, 'data', 'research', 'v52', 'smolensk_1812.json'), encoding='utf-8'))
@@ -95,15 +95,16 @@ for v in range(int(min(ys)) + 30, int(max(ys)), 50):
 # v56: the town one walks in — the quarters inside the wall and its streets as lines, read off the same scan (tools/blocks_smolensk.py);
 # the lattice above stays only as the yards' places (no houses of its own)
 for q in quarters: q['houses'] = 0
-import numpy as np, base64
+import numpy as np
 from PIL import Image, ImageDraw
 V56 = os.path.join(ROOT, 'data', 'research', 'v56')
 BS = json.load(open(os.path.join(V56, 'smolensk_blocks.json'), encoding='utf-8'))
 AR = json.load(open(os.path.join(V56, 'archive_cities.json'), encoding='utf-8'))
 gr, o = man['grid'], man['origin']
 kx, kz = R * math.cos(math.radians(o['lat'])), R
-gj = json.load(open(os.path.join(ROOT, 'docs', 'img', 'relief', man['files']['ground']), encoding='utf-8'))
-hgt = np.frombuffer(base64.b64decode(gj['heights']), '<u2').reshape(gr['rows'], gr['cols']) * man['heights']['unit'] + man['heights']['base']
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import gridfile
+hgt = gridfile.read(os.path.join(ROOT, 'docs', 'img', 'relief', man['files']['ground']))[1]['heights'] * man['heights']['unit'] + man['heights']['base']
 def local(la_ln): return ((la_ln[1] - o['lng']) * kx, (o['lat'] - la_ln[0]) * kz)
 x0g, z0g = (gr['west'] - o['lng']) * kx, (o['lat'] - gr['north']) * kz
 dxg, dzg = gr['stepLng'] * kx, gr['stepLat'] * kz
@@ -164,6 +165,20 @@ city = {
     'streets': [], 'squares': [], 'views': views, 'editions': {}, 'planDate': '1912', 'stone': [0.2, 0.2],
     'planName': 'плану Вороновского (1912, с. 125; основа — карта около 1912 г., привязка ±59 м)',
 }
+# the fire of the night of 5–6 (17–18) August: the seats the records place, and the town's own spread over its quarters (the register's
+# `blazes` says what is read and what is assumed); minutes run from the first day of the battle
+import datetime
+T0 = datetime.datetime(1812, 8, 16)
+mins = lambda iso: int((datetime.datetime.fromisoformat(iso) - T0).total_seconds() // 60)
+FB, BB = reg['blazes'], {b['name']: b for b in reg.get('buildings', [])}
+def seat_px(b):
+    if 'feature' in b: return F[b['feature']]['px']
+    q = BB[b['building']]; return [(q['px'][0] + q['to_px'][0]) / 2, (q['px'][1] + q['to_px'][1]) / 2]
+blazes = [{'at': ll(seat_px(b)), 'r': b['r'], 'from': mins(b['from']), 'to': mins(b['to']), 'strength': b['strength'], 'drift': b['drift'], 'record': b['id']} for b in FB['seats']]
+cb = FB['city']
+for i, q in enumerate(quarters):
+    # each quarter takes fire at its own hour, by its number and not by a source
+    blazes.append({'at': q['at'], 'r': cb['r'], 'from': mins(cb['from']) + (i * 97) % cb['spreadMinutes'], 'to': mins(cb['to']) - (i * 53) % 180, 'strength': cb['strength'], 'drift': cb['drift'], 'record': cb['record'], 'spread': True})
 W = reg['wall']
 out = {
     'format': 'chronoglobe plan of the time on the ground grid, v1', 'battle': 'smolensk', 'plan': T['plan'],
@@ -178,6 +193,7 @@ out = {
     'roads': [{'id': f['id'], 'name': f['name'], 'line': [ll(q) for q in f['line_px']]} for f in reg['battle']['features'] if f['kind'] == 'road'],
     'villages': [{'id': f['id'], 'name': f['name'], 'at': ll(f['px']), 'church': False, 'houses': 26} for f in reg['battle']['features']
                  if f['kind'] == 'village' and f['id'].endswith('suburb')] + quarters,
+    'blazes': blazes,
     'evidence': 'mentioned', 'certainty': 'S',
     'note': ('Документ: «%s», %s (скан archive.org, лист %d). План привязан к рельефу по руслу Днепра: %d точек, расхождение русел — СКО %d м, 90 %% точек ближе %d м; '
              'масштаб %s м в пикселе при %s по линейке плана. Проверка по штрихам склонов ничего не подтвердила и не опровергла (город сгладил склоны). '
@@ -185,7 +201,8 @@ out = {
              'Стена нарисована высотой 12 м и толщиной 5 м: источники расходятся — до 7 саженей и до 3 в толщину (Орловский, 1902, с. 16), '
              '25–40 и 10–18 футов (Богданович, 1859, т. 1, с. 251), 49 и 14 футов (Бартенев, 1912, с. 41). Башен на земле %d из 38 перечня Орловского '
              '(утраченные до 1812 г. не стоят); место башни между названными воротами — равные доли трассы, это реконструкция. '
-             'Кварталы и улицы в стенах — с того же плана, прочитаны машинно (tools/blocks_smolensk.py); дома вдоль них — реконструкция: тип, этажность, облик и число; дома в предместьях — схема (число условное): из 2250 обывательских домов после пожара уцелело 350 (Богданович, т. 1, с. 272).')
+             'Кварталы и улицы в стенах — с того же плана, прочитаны машинно (tools/blocks_smolensk.py); дома вдоль них — реконструкция: тип, этажность, облик и число; дома в предместьях — схема (число условное): из 2250 обывательских домов после пожара уцелело 350 (Богданович, т. 1, с. 272). '
+             'Пожар: записи называют Рачевку и мост, о прочем говорят «город горит» (Богданович, с. 264–268); очаги внутри стены разложены по кварталам, их места и часы — реконструкция.')
             % (P['title'], P['in'], P['scan']['leaf'], T['river_fit']['points'], round(T['river_fit']['rms_m']), round(T['river_fit']['p90_m']),
                ('%.2f' % T['scale_m_per_px']).replace('.', ','), ('%.2f' % T['scale_bar_m_per_px']).replace('.', ','), len(towers)),
     'city': city,
