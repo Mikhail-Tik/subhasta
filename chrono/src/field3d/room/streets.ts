@@ -459,11 +459,9 @@ export const CLUTTER: Record<Clutter, () => THREE.BufferGeometry> = {
     return k.done();
   },
   campfire() {
-    /* 2.11: a bivouac fire on the ground: a ring of earth and ash, logs laid like a star with their ends in the fire, the embers,
-       three tongues of flame of uneven height (they burn by day and night, as a torch) */
+    /* 2.11: a bivouac fire on the ground: a ring of earth and ash, logs laid like a star with their ends in the fire, the embers
+       glowing among them. Its flames and the pool of its light are drawn by buildOpenFires (smoke.ts), one draw for all fires */
     const k = new Kit();
-    /* the pool of firelight on the ground about it: a faint glow, so that a fire far off reads at night */
-    k.put(new THREE.CircleGeometry(2.4, 24).rotateX(-H), 0x3a2618, [0, 0.008, 0], undefined, 0.14);
     k.put(new THREE.CircleGeometry(0.85, 18).rotateX(-H), 0x2a2420, [0, 0.012, 0]);
     k.put(new THREE.CircleGeometry(0.42, 14).rotateX(-H), 0x5a3a26, [0, 0.016, 0]);
     for (let i = 0; i < 6; i++) {
@@ -471,9 +469,6 @@ export const CLUTTER: Record<Clutter, () => THREE.BufferGeometry> = {
       k.stick([Math.cos(a) * r1, 0.07, Math.sin(a) * r1], [Math.cos(a) * r0, 0.17, Math.sin(a) * r0], 0.055, 0.045, i % 2 ? 0x5a3e26 : 0x3e2c1e, 6);
     }
     for (let i = 0; i < 7; i++) k.ball(0.07 + 0.03 * hash(i), 0xc2401a, [Math.cos(i * 2.4) * 0.16, 0.06, Math.sin(i * 2.4) * 0.16], 0.6, 1);
-    k.lathe([[0, 0], [0.26, 0.05], [0.24, 0.2], [0.15, 0.45], [0.06, 0.72], [0, 0.86]], FLAME, [0, 0.1, 0], 1, 9);
-    k.lathe([[0, 0], [0.13, 0.05], [0.12, 0.18], [0.07, 0.4], [0, 0.56]], 0xffe08a, [0.06, 0.11, -0.04], 1, 7);
-    k.lathe([[0, 0], [0.12, 0.04], [0.1, 0.18], [0.04, 0.38], [0, 0.48]], FLAME, [-0.13, 0.1, 0.08], 1, 7);
     return k.done();
   },
   shalash() {
@@ -501,8 +496,8 @@ export const CLUTTER: Record<Clutter, () => THREE.BufferGeometry> = {
     return k.done();
   },
 };
-/** where a flame starts (its tongue wavers above), by kind; the lantern's pane only glows */
-const FLAME_BASE: Partial<Record<Clutter, number>> = { torch: 2.16, campfire: 0.12 };
+/** where a flame starts (its tongue wavers above), by kind; the lantern's pane and a bivouac fire's embers only glow */
+const FLAME_BASE: Partial<Record<Clutter, number>> = { torch: 2.16 };
 
 export interface BuiltClutter {
   group: THREE.Group;
@@ -854,84 +849,4 @@ function mergeAll(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
   const out = new THREE.BufferGeometry();
   keys.forEach((k, j) => out.setAttribute(k === 'uv' ? 'ruv' : k, new THREE.Float32BufferAttribute(arrays[j]!, size[j]!)));
   return out;
-}
-
-/* ———— smoke ———— */
-
-export interface BuiltSmoke {
-  points: THREE.Points;
-  light(l: OutdoorLight): void;
-  update(t: number): void;
-  dispose(): void;
-}
-
-/** Smoke from each mouth ([x, y, z]): puffs that rise, widen, drift down the wind and fade with height, each on its own cycle (a
- *  function of the clock); bluish grey by day, warm from the fire below at night. One draw for all the mouths. */
-export function buildSmoke(mouths: [number, number, number][], wind: [number, number] = [1, 0], perMouth = 56): BuiltSmoke | null {
-  if (!mouths.length) return null;
-  const n = mouths.length * perMouth, pos = new Float32Array(n * 3), seed = new Float32Array(n);
-  mouths.forEach((m, j) => {
-    for (let i = 0; i < perMouth; i++) { pos.set(m, (j * perMouth + i) * 3); seed[j * perMouth + i] = (i + 0.37 * hash(j * 31 + i)) / perMouth; }
-  });
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute('aSeed', new THREE.Float32BufferAttribute(seed, 1));
-  const uniforms = THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {
-    uT: { value: 0 }, uPx: { value: 400 }, uWind: { value: new THREE.Vector2(...wind) }, uDay: { value: 1 },
-    uSun: { value: new THREE.Vector3(0, 1, 0) },
-  }]);
-  const material = new THREE.ShaderMaterial({
-    uniforms, transparent: true, depthWrite: false, fog: true,
-    vertexShader: /* glsl */ `
-      uniform float uT, uPx; uniform vec2 uWind; attribute float aSeed; varying float vA; varying float vK; varying float vSeed;
-      #include <fog_pars_vertex>
-      float gust(float t){ return .75 + .15 * sin(t * .21) + .1 * sin(t * .53 + 1.3); }
-      void main(){
-        /* each puff is born at the mouth and lives 9..14 s; its age k runs 0..1 and starts over */
-        float life = 9. + 5. * fract(aSeed * 7.31 + .17);
-        float k = fract(aSeed + uT / life);
-        float g = gust(uT);
-        vec3 p = position;
-        p.y += .3 + 13. * pow(k, .8);
-        p.xz += uWind * (9. * k * k + 2. * k) * g;
-        float tt = uT * .35 + aSeed * 40.;
-        p.x += sin(tt + k * 5.) * (.15 + 1.1 * k);
-        p.z += cos(tt * 1.3 + k * 4.) * (.15 + 1.1 * k);
-        vec4 mvPosition = viewMatrix * modelMatrix * vec4(p, 1.);
-        float size = .5 + 4.5 * k;
-        gl_PointSize = min(size * uPx * projectionMatrix[1][1] / max(.5, -mvPosition.z), 600.);
-        gl_Position = projectionMatrix * mvPosition;
-        vA = smoothstep(0., .08, k) * (1. - smoothstep(.4, 1., k)) * .5 * smoothstep(1., 4., -mvPosition.z);
-        vK = k; vSeed = aSeed;
-        #include <fog_vertex>
-      }`,
-    fragmentShader: /* glsl */ `
-      uniform float uDay; uniform vec3 uSun; varying float vA; varying float vK; varying float vSeed;
-      #include <fog_pars_fragment>
-      void main(){
-        vec2 c = gl_PointCoord - .5; float r = dot(c, c) * 4.;
-        if (r > 1.) discard;
-        float soft = exp(-r * 3.) * (.75 + .25 * sin(c.x * 9. + vSeed * 30.) * sin(c.y * 7. + vSeed * 17.));
-        /* by day a bluish grey, lighter on top where the sky lights it; at night dark, warm near the fire it rises from */
-        vec3 col = mix(vec3(.6, .64, .7), vec3(.78, .8, .84), vK) * (.04 + .96 * uDay * uDay) * (.85 + .3 * (.5 - c.y));
-        col += vec3(1., .45, .15) * (1. - uDay) * exp(-vK * 9.) * .45;
-        gl_FragColor = vec4(col, vA * soft);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
-        #include <fog_fragment>
-      }`,
-  });
-  const points = new THREE.Points(g, material);
-  points.name = 'Дым';
-  points.frustumCulled = false;
-  points.renderOrder = 6;
-  const px = new THREE.Vector2();
-  /* the size of a puff in pixels needs the drawing buffer's height: read where it is drawn */
-  points.onBeforeRender = (renderer) => { uniforms.uPx!.value = renderer.getDrawingBufferSize(px).y * 0.5; };
-  return {
-    points,
-    light(l) { uniforms.uDay!.value = l.day; uniforms.uSun!.value.copy(l.sun); },
-    update(t) { uniforms.uT!.value = t; },
-    dispose() { points.removeFromParent(); g.dispose(); material.dispose(); },
-  };
 }

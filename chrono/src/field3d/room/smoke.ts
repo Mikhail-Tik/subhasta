@@ -108,19 +108,11 @@ export interface OpenFires {
 const TONGUES = 6, REACH = 7.5, LAMPS = 2;
 
 /** The living flames of a scene's bivouac fires, and their light: a pool on the ground about each (one draw for all), and two lamps
- *  that stand in the fires nearest the eye, so that the men about them are lit from the fire's side. `street` is the streets' own
- *  group: the solid tongues of its kit and its plain disc of light give way to these. */
-export function buildOpenFires(clutter: readonly Scatter[], street: THREE.Object3D | null): OpenFires | null {
+ *  that stand in the fires nearest the eye, so that the men about them are lit from the fire's side. The streets' kit draws only the
+ *  logs, the embers and the ring of ash (2.14), so nothing of it is cut away here; the second argument is kept for the caller. */
+export function buildOpenFires(clutter: readonly Scatter[], _street: THREE.Object3D | null): OpenFires | null {
   const fires = clutter.filter((c) => c.kind === 'campfire').flatMap((c) => c.at.map((a) => ({ x: a[0], z: a[1], y: a[3] ?? 0, k: c.scale ?? 1 })));
   if (!fires.length) return null;
-  street?.traverse((o) => {
-    const mesh = o as THREE.InstancedMesh;
-    if (mesh.name !== 'Улица: campfire') return;
-    const p = mesh.geometry.getAttribute('position'), glow = mesh.geometry.getAttribute('glow');
-    const wide = (i: number): boolean => Math.hypot(p.getX(i), p.getZ(i)) > 1.5;
-    if (glow) for (let i = 0; i + 2 < p.count; i += 3) if (glow.getX(i) > 0.9 || wide(i) || wide(i + 1) || wide(i + 2)) for (let j = 0; j < 3; j++) p.setXYZ(i + j, 0, 0.02, 0);
-    p.needsUpdate = true;
-  });
   const group = new THREE.Group(), uT = { value: 0 }, uNight = { value: 0 };
   group.name = 'Костры';
   const cards = new THREE.InstancedBufferGeometry(), root: number[] = [], own: number[] = [];
