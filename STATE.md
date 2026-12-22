@@ -18,6 +18,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v80.6 (22 Dec 2026): ChronoGlobe — D-19, headroom of the first screen** (Claude, «Скорость и код»). `vite.config.ts`
+  `slimGrounds`: the core's list of grounds leaves out each survey's tie points (`anchors`) and the files' checksums (`sha256`),
+  read only by the tools and tests (field3d/manifest.ts never reads them) — first screen 1499 → 1486 KB under 1500 (D-18 had left
+  ≈ 1 KB). Checks: tsc, vitest 964, pack, walk clean.
 - **22 Dec 2026: ChronoGlobe — the walk green again: first screen 1502 → 1499 KB (board D-18, taken by lane N, Claude; code `0c1e4c61`, docs `2d3de661`).**
   N-5 put 3.2 KB into the core (three scenes, seven voices in the inventory) and was pushed after a rebase with tsc and vitest only;
   the walk's new first-screen check (D-13) went red on main and held every code merge. Fix, as codex-opus measured: a `pre` plugin in
