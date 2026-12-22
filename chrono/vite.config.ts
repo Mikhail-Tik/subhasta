@@ -93,7 +93,9 @@ export default defineConfig({
     target: 'es2022',
     outDir: 'dist',
     emptyOutDir: true,
-    assetsInlineLimit: (file: string) => !file.endsWith('.woff2'),
+    /* small assets in the script (the preview's file limit); the fonts and the pictures (the reading room's portraits) beside it,
+       read when shown, never as text inside a part */
+    assetsInlineLimit: (file: string) => !file.endsWith('.woff2') && !file.endsWith('.webp'),
     cssCodeSplit: true,
     modulePreload: false,
     chunkSizeWarningLimit: 4000,

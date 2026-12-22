@@ -116,8 +116,8 @@ writeFileSync(join(out, 'index.html'), `<title>${title}</title>\n<meta name="cla
 const eras = join(root, 'src', 'data', 'eras');
 /* levels 2–6 (tools/globe_fine.py, globe/fine/) stay on the website: a preview artifact holds at most 200 files, so its globe
    stops at level 1, and its list of fine tiles is empty (the page asks for none) */
-const globe = readdirSync(join(relief, 'globe'), { recursive: true }).map(String).filter((f) => f.endsWith('.jpg') && !f.startsWith('fine')).sort().map((f) => `globe/${f}`);
-for (const sub of ['1', '2']) mkdirSync(join(out, 'tex', 'globe', sub), { recursive: true });
+const globe = readdirSync(join(relief, 'globe'), { recursive: true }).map(String).filter((f) => f.endsWith('.jpg') && !f.startsWith('fine') && !f.startsWith('2/')).sort().map((f) => `globe/${f}`);
+mkdirSync(join(out, 'tex', 'globe', '1'), { recursive: true });
 writeFileSync(join(out, 'tex', 'globe', 'fine.json'), JSON.stringify({ tiles: {} }));
 mkdirSync(join(relief, 'field'), { recursive: true });
 /* Austerlitz has a relief survey but no registered historical plan.

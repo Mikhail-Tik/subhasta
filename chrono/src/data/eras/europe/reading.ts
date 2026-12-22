@@ -2,11 +2,11 @@
  * V follows the checked passages in 1812/synchrony.generated and research/v59/moscow_life.
  * A bibliographic record or a passage reported by another author remains S. */
 import alexander from './reading-alexander.webp?url';
-import bagration from './reading-bagration.webp?inline';
-import barclay from './reading-barclay.webp?inline';
+import bagration from './reading-bagration.webp?url';
+import barclay from './reading-barclay.webp?url';
 import davydov from './reading-davydov.webp?url';
 import kutuzov from './reading-kutuzov.webp?url';
-import napoleon from './reading-napoleon.webp?inline';
+import napoleon from './reading-napoleon.webp?url';
 
 export type Reading = {
   title: string;

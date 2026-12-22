@@ -38,15 +38,6 @@ export function tileAt(k: number, lat: number, lng: number): { c: number; r: num
 
 export interface Theatre { west: number; east: number; south: number; north: number }
 
-/** Of the tiles `from`–`to` that a theatre's span `a`–`b` (degrees) touches, the run of at most two that covers most of it (the
-    first such run on a tie). tools/globe_tiles.py cuts the same tiles. */
-export function closeTiles(from: number, to: number, a: number, b: number, span: (k: number) => [number, number]): [number, number] {
-  if (to - from <= 1) return [from, to];
-  const cover = (k: number): number => { const [x0, x1] = span(k); return Math.max(0, Math.min(x1, b) - Math.max(x0, a)); };
-  let best = from;
-  for (let i = from + 1; i < to; i++) if (cover(i) + cover(i + 1) > cover(best) + cover(best + 1) + 1e-9) best = i;
-  return [best, best + 1];
-}
 
 function load(url: string): Promise<THREE.Texture> {
   return new THREE.TextureLoader().loadAsync(url).then((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; });
