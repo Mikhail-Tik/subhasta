@@ -798,8 +798,10 @@
 - accept: каждая сцена — своя часть; первый экран ≤ 1200 КБ; бюджет проверяется в `npm run check`.
 
 ### D-6 P1 Сайт собран вручную и не связан с исходником
-- status: open
-- files: `chrono/tools/pack.mjs`, новый файл версии сборки
+- status: claimed
+- owner: Claude · поток «Скорость и код» · 2026-12-22 UTC
+- branch: `claude/D-6-fresh`
+- files: `chrono/tools/pack.mjs`, новый файл версии сборки (`docs/chrono/build.json`, D-1), новый `chrono/tools/fresh.mjs`, `chrono/package.json` (скрипт `fresh`)
 - accept: в сборке записан коммит исходника; проверка, что `docs/chrono` собран из текущего `chrono/src`.
 
 ### D-7 Решение автора: пароль на сайте не прячет содержание
