@@ -274,6 +274,9 @@ if (!browser) {
     ['draw calls, the ground at 1:1', `${ground.calls} (${ground.views} views)`, `≤ ${BUDGET.calls}`, ground.calls <= BUDGET.calls],
     ['triangles, the ground at 1:1', ground.triangles, '—', true],
   );
+  /* the first page is done: off the ground, which would go on drawing at 1:1 beside the views below and (drawn by the processor,
+     as here) leave them too little of it to show their first frames in time */
+  await page.goto('about:blank');
   /* a view, for the record: what opening the ground of Moscow from its link reads, from a page of its own */
   const view = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   view.setDefaultTimeout(240000);
