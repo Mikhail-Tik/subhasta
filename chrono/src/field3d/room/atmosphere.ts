@@ -1,30 +1,41 @@
 /* field3d/room/atmosphere.ts — the air of a 1:1 scene: the sky with its sun, the slanting shafts of sunlight through the windows with
-   the dust turning in them, and the far mountains at their true bearing and height (Ararat from Erebuni).
+   the dust turning in them, the clouds, and the far mountains at their true bearing and height (Ararat from Erebuni).
 
    All of it is a function of the scene's date, hour and clock: the shafts are rebuilt when the hour changes (the sun of the date,
-   index.ts sunLocal), the dust drifts by the clock, the sky is the hour's. Four draws at most: sky, shafts, dust, skyline. */
+   index.ts sunLocal), the dust and the clouds drift by the clock, the sky is the hour's. Four draws at most: sky, shafts, dust, skyline. */
 
 import * as THREE from 'three';
 import type { FabricPart, Skyline } from '../../types/sandbox';
+import { CLOUDS_GLSL } from '../shared/clouds';
 
 const D2R = Math.PI / 180;
+/** the scene's second, set with the dust (shafts.tick) and read by the clouds: one scene is open at a time */
+const clock = { value: 0 };
+/** the clouds of a scene whose weather is not in its data: a fair day with a third of the sky clouded (ours) */
+const FAIR = 0.34;
 
-/* ———— the sky: a dome with the hour's gradient and a glow about the sun ———— */
+/* ———— the sky: a dome with the hour's gradient, its clouds and a glow about the sun ———— */
 
 export function buildSky() {
   const uniforms = {
     uTop: { value: new THREE.Color(0x5d7fa6) }, uHorizon: { value: new THREE.Color(0xc9d2d8) }, uGround: { value: new THREE.Color(0x6a655e) },
-    uSun: { value: new THREE.Vector3(0, 1, 0) }, uSunColor: { value: new THREE.Color(0xfff1dc) },
+    uSun: { value: new THREE.Vector3(0, 1, 0) }, uSunColor: { value: new THREE.Color(0xfff1dc) }, uTime: clock, uCover: { value: FAIR },
   };
   const material = new THREE.ShaderMaterial({
     uniforms, side: THREE.BackSide, depthWrite: false, fog: false,
     vertexShader: 'varying vec3 vDir; void main(){ vDir = normalize(position); vec4 p = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * p; gl_Position.z = gl_Position.w; }',
-    fragmentShader: `uniform vec3 uTop, uHorizon, uGround, uSun, uSunColor; varying vec3 vDir;
+    fragmentShader: `uniform vec3 uTop, uHorizon, uGround, uSun, uSunColor; uniform float uTime, uCover; varying vec3 vDir;
+      ${CLOUDS_GLSL}
       void main(){
         vec3 d = normalize(vDir); float h = d.y;
         vec3 c = h > 0. ? mix(uHorizon, uTop, pow(smoothstep(0., .7, h), .6)) : mix(uHorizon, uGround, smoothstep(0., .08, -h));
         float s = max(0., dot(d, normalize(uSun)));
-        c += uSunColor * (pow(s, 900.) * 6. + pow(s, 24.) * .35 + pow(s, 4.) * .08) * smoothstep(-.05, .05, uSun.y + .02);
+        float up = smoothstep(-.05, .05, uSun.y + .02), low = 1. - smoothstep(.04, .38, uSun.y);
+        /* the clouds: their crowns take the sun, golden when it is low, their bases the colour of the air under them */
+        vec3 cl = clouds(d, normalize(uSun), uTime, uCover), warm = mix(uSunColor, vec3(1., .58, .32), low * .8);
+        vec3 base = mix(uHorizon, uTop, .34) * .66, crown = uHorizon * .98 + warm * up * mix(.27, .2, low);
+        c = mix(c, mix(base, crown, cl.y), cl.x);
+        c += uSunColor * (pow(s, 900.) * 6. * (1. - .97 * cl.x) + (pow(s, 24.) * .35 + pow(s, 4.) * .08) * (1. - .6 * cl.x) + pow(s, 14.) * .5 * cl.z) * up;
         gl_FragColor = vec4(c, 1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -33,7 +44,8 @@ export function buildSky() {
   const mesh = new THREE.Mesh(new THREE.SphereGeometry(850, 32, 16), material);
   mesh.name = 'Небо';
   mesh.frustumCulled = false;
-  mesh.renderOrder = -10;
+  /* drawn after everything solid, at the farthest depth: only where the sky is seen (the glass, the smoke and the snow follow) */
+  mesh.renderOrder = 100;
   return {
     mesh,
     set(top: THREE.Color, horizon: THREE.Color, ground: THREE.Color, sun: THREE.Vector3) {
@@ -168,7 +180,7 @@ export function buildShafts() {
       mesh.visible = dust.visible = corners.length > 0 && strength > 0.001;
       return corners.length;
     },
-    tick(t: number) { uniforms.uT.value = t; dustUniforms.uT.value = t; },
+    tick(t: number) { clock.value = t; uniforms.uT.value = t; dustUniforms.uT.value = t; },
     dispose() { mesh.geometry.dispose(); material.dispose(); dust.geometry.dispose(); dustMaterial.dispose(); },
   };
 }
