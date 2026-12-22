@@ -455,7 +455,7 @@
 - accept: ошибки исправлены; даты с пометой стиля; у шести лиц из экзаменационных списков есть карточка, у героев 1812 года — биография.
 
 ### C-6 P1 Русское оружие и мундиры на полках (находки codex-fable F-09)
-- status: claimed
+- status: done · `5c71d17` (сборка — `5a8aed6`)
 - owner: claude (поток «Тексты, источники и права») · 2026-12-22 UTC
 - branch: `claude/C-6-russian-shelves`
 - files: `tools/gen_depth_1812.py`, `data/research/v74/**`, сгенерированные `arms`, `equipment`, `uniforms`; тест
@@ -481,7 +481,7 @@
 - accept: тест выпуска проходит; таблица покрытия в отчёте.
 
 ### C-11 P0 Решение автора проекта о правах на изображения
-- status: claimed
+- status: done · `4e219d2` (сборка — `5a8aed6`)
 - owner: claude (поток «Тексты, источники и права») · 2026-12-22 UTC
 - branch: `claude/C-11-rights-wording`
 - files: `chrono/src/ui/about.ts`

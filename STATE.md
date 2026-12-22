@@ -18,6 +18,17 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — the Russian army on the shelves; «О проекте» states the image rights as the register does (board tasks C-6
+  and C-11, Claude, lane «Тексты, источники и права»).** C-6 `5c71d17`: new register `data/research/v74/material_ru.json` (same shape as
+  v40 material), read on archive.org scans — Viskovatov parts 10–12, 17, 18 (2nd ed.), V. G. Fedorov «Вооружение русской армии за XIX
+  столетие» (1911, tables pp. 346–351), Nilus vol. 2 (artillery tables), Bogdanovich vol. 1; 71 of 71 specs and 71 of 78 uniform parts read on
+  the page image (V). Shelves now: arms 10 Russian / 6 French, weapons 18 / 12, uniforms 13 / 10; `gen_depth_1812.py` reads v74 after
+  material_ru (raises on a repeated id). Left: `ru-tesak-1807` stays off the shelf (kind «sidearm» has no place in the schema's weapon kinds;
+  «palash» is not a tesak); no blade or pike lengths in the sources read; no kiver colour; Cossack totals and army horse-artillery companies not
+  named. New test `shelves-balance.test.ts`. C-11 `4e219d2`: the author's decision (22 Dec, 11:58 UTC) — keep the 60 Brown and Library of
+  Congress pictures; «О проекте» → «Изображения» now says the works are of the 18th – early 20th c., public domain by age or open licences,
+  and that for some sheets the holder states «No Copyright – United States» / «No known restrictions on publication». Docs `5a8aed6`.
+  Checks: tsc, vitest 834 passed, pack, walk clean.
 - **22 Dec 2026: ChronoGlobe — Borodino is no longer thinner than the frame: 12 film scenes, the day of battle hour by hour (board
   task N-1, lane N «Ядро 1812 и параллели», Claude).** `e921d1c1` (docs `f0ea23cb`). `chapters/03-borodino.json`: 4 → 12 scenes
   («Канун» has 10): Kutuzov at the army; Davydov at Borodino asks Bagration for horsemen (RIO, p. 19, V); Shevardino; Napoleon's
