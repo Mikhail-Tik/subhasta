@@ -231,8 +231,16 @@
 - evidence: codex-opus, 22 дек: у Лувра к воде спускается голый склон; у Невы набережная есть (`capitals/streets.ts embankment`).
 - accept: набережная по берегу `Ground.river` (`field3d/river.ts`, L-18) с меткой достоверности и источником; вызовов отрисовки не прибавилось.
 
-### B-14 P1 «Поклонная гора»: первый кадр без стены спин (AUDIT.md §3: «тяжёлый левый передний план»)
+### B-15 P2 «Кронштадт 1803»: первый кадр на треть закрыт фок-мачтой (AUDIT.md §3, П2)
 - status: claimed
+- owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
+- branch: `claude/B-15-kronstadt`
+- files: `chrono/src/data/eras/timemachine/kronstadt-1803.ts`
+- evidence: глаз палубы стоит в метре за фок-мачтой (z 10,5 при мачте на z 9,5): мачта закрывает левую треть кадра (`audit/2026-12-22/img/51-room-kronstadt-1803-b-landed.jpg`).
+- accept: глаз палубы за фок-мачтой и чуть в стороне от диаметральной плоскости; грот-мачта не в середине кадра; снимок на 1920.
+
+### B-14 P1 «Поклонная гора»: первый кадр без стены спин (AUDIT.md §3: «тяжёлый левый передний план»)
+- status: done · `a0e1dd5d` (сборка `f6067eec`); STATE v107; снимки — `shots/immersion/poklonnaya-first-1440.png`, `poklonnaya-first-1920.png`
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
 - branch: `claude/B-14-poklonnaya`
 - files: `chrono/src/data/eras/timemachine/poklonnaya-1812.ts`

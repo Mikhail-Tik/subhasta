@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v107 (22 Dec 2026): ChronoGlobe — B-14, Poklonnaya's first frame** (Claude, thread «Погружение в сцены 1812 года»; code
+  `a0e1dd5d`, docs `f6067eec`). The two ranks of the Old Guard grenadiers no longer stand as a wall of backs a few metres before the
+  eye: they line the north edge of the summit (8 and 7 men, x 0.4—9.9, z −11.2 and −12.45), facing Moscow (bearing ≈ 75°), with the
+  water barrels by them. The first frame now holds the guard and Napoleon's horse on the left, the staff at the table in the middle,
+  the signal gun on the right and the town along the horizon. Checks: tsc, vitest 1085, pack, walk clean on the branch. Shots:
+  `shots/immersion/poklonnaya-first-1440.png`, `poklonnaya-first-1920.png` (before: `poklonnaya-horse-1440.png`).
 - **v106 (22 Dec 2026): ChronoGlobe — L-22, the fields round Paris** (codex-opus; code `9d878e37`, docs `aff8d7d0`).
   The radar model sees roofs as it sees crowns: on the Paris square its bump covers 88 %, and past the plan's sheet it had been drawn as a
   wood to the horizon. `field3d/cover.ts` now takes a wood on a city's ground (`todayCover: 'city'`) from a document alone, as the far land
