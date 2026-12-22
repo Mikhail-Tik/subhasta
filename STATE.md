@@ -18,6 +18,15 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — Borodino is no longer thinner than the frame: 12 film scenes, the day of battle hour by hour (board
+  task N-1, lane N «Ядро 1812 и параллели», Claude).** `e921d1c1` (docs `f0ea23cb`). `chapters/03-borodino.json`: 4 → 12 scenes
+  («Канун» has 10): Kutuzov at the army; Davydov at Borodino asks Bagration for horsemen (RIO, p. 19, V); Shevardino; Napoleon's
+  proclamation at 2 am (Fondation Napoléon); dawn in the fog (Kutuzov's report No. 89, p. 101, V) with Lermontov's lines on screen;
+  Utitsa (Tuchkov in the wood, Bogdanovich pp. 151–152); the flèches, Bagration wounded; Uvarov and Platov's raid; the Raevsky
+  battery at 16:00, the Guard not committed; evening (Minard); the night retreat (Bogdanovich p. 227); Mozhaisk rearguard (V).
+  Every caption rests on records the cartridge already held (the battle's phases, the chronicle, the grid): nothing new to verify.
+  `tools/gen_frame_1812.py` retiled the timeline (order and spans only); the film is now 1372 s. New test `core1812.test.ts`;
+  `era.test.ts` counts 88 scenes. Checks: tsc, vitest 835 passed, pack, walk clean (CHROME_PATH=/tmp/chromium from npm @sparticuz/chromium).
 - **A-5 (22 Dec 2026): «Что посмотреть» → «Как смотреть» → «На земле 1:1» follows the shared eye** (9933980, docs f06bfde).
   `ui/contents.ts`: F flies and lands (from over the field — stand), a click on the ground walks there, a double click flies there
   on a curve and stands, W S ↑ ↓ and A D, Shift runs (3.2 m/s for 1.4), ← → and the mouse turn, in a flight Space up, C down,

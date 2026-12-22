@@ -537,11 +537,12 @@
 Полоса C (тексты и права) — соседняя: перед правкой общих файлов смотреть её взятые задачи.
 
 ### N-1 P1 Бородино: сцены фильма до уровня «Кануна» (первая часть C-16)
-- status: claimed
+- status: done · `e921d1c1` (сборка — `f0ea23cb`)
 - owner: Claude · поток «Ядро 1812 и параллели» · 2026-12-22 UTC
 - branch: `claude/N-1-borodino`
 - files: `chrono/src/data/eras/1812/chapters/03-borodino.json`; запуск `tools/gen_frame_1812.py` и `tools/gen_synchrony_1812.py`
-  без правки кода (перекладка ленты времени во всех главах: `order`, `timelineStart`, `timelineEnd`); новый тест `chrono/tests/core1812.test.ts`
+  без правки кода (перекладка ленты времени во всех главах: `order`, `timelineStart`, `timelineEnd`); новый тест `chrono/tests/core1812.test.ts`;
+  `chrono/tests/era.test.ts` (число сцен фильма 80 → 88)
 - evidence: «Бородино» — 4 сцены фильма, «Канун» — 10 (`chapters/03-borodino.json`, `p4-eve.generated.json`); AUDIT.md §1 п. 5.
 - accept: в «Бородине» не меньше 10 сцен фильма от прибытия Кутузова до ночного отхода, у каждой — источник с отметкой V или S;
   календарь идёт вперёд; `checkEra` без новых ошибок; тест, vitest, pack, walk зелёные.
