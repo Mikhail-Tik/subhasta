@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v103 (22 Dec 2026): ChronoGlobe — L-20, the villages of the field** (codex-opus; code `cc2c6914`, docs `440dcd74`).
+  New `field3d/village.ts`: izbas gable-end to the street (crossed log ends, casings, porch, covered yard, gate, wattle-fenced garden, barn,
+  hayrick), wells with a sweep, a two-tiered church with apse, onion dome, belfry and a white churchyard wall. `settle(village, height)`
+  gives every place once: `works.ts` builds from it, `view.ts` lays the street's road from it and hands the houses' and the churchyard's
+  axes to `Ground.lanes`, so trees and grass keep off. All of it is reconstruction on the plan's marks (said in the ground's card).
+  `tests/village.test.ts` (3). Picture `audit/2026-12-22/img/l20-villages.jpg`. Checks: tsc, vitest, pack, walk clean.
 - **v102 (22 Dec 2026): ChronoGlobe — L-19, the fields' brooks, roads and villages** (codex-opus; code `a5b0f82d`, docs `bad2ea38`).
   `field3d/brook.ts`: the relief's courses join into brooks that end in the greater ones (`courses`), one mesh of water, wet bank and sedge
   (`brookGeometry`, `brookMaterial`); `BrookMap.near(x, z)` tells how far the water is (`Ground.brooks`, and `Ground.lanes` the same for the
