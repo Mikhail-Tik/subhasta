@@ -1,0 +1,83 @@
+{
+ "asof": "2026-12-22",
+ "what": "Портреты полки чтения ChronoGlobe (chrono/src/data/eras/europe/reading-*.webp): откуда лист и условия, словами учреждения, где они есть; у листа издания 1912 г. на archive.org своей строки прав нет — указан возраст.",
+ "items": [
+  {
+   "key": "reading-kutuzov",
+   "file": "chrono/src/data/eras/europe/reading-kutuzov.webp",
+   "title": "Михаил Кутузов (по изданию Н. К. Шильдера; художник в описи не назван)",
+   "inst": "Internet Archive (В. М. Вороновский, «Отечественная война 1812 г. в пределах Смоленской губернии», СПб., 1912, ил. 28 к с. 168)",
+   "page": "https://archive.org/details/otechestvennajavojna1812gvpredelahsmole96",
+   "original": "https://archive.org/download/otechestvennajavojna1812gvpredelahsmole96/otechestvennajavojna1812gvpredelahsmole96.pdf#page=245",
+   "year": "1912",
+   "rights": "archive.org, item otechestvennajavojna1812gvpredelahsmole96 (collection russian-online-libraries): the item carries no rights statement; a plate printed in St Petersburg in 1912 after a portrait of the 1810s–1820s — public domain by age",
+   "used": "chrono/src/data/eras/europe/reading.ts (ChronoGlobe, полка чтения)",
+   "read": "2026-12-22"
+  },
+  {
+   "key": "reading-barclay",
+   "file": "chrono/src/data/eras/europe/reading-barclay.webp",
+   "title": "Михаил Барклай-де-Толли (по портрету Дж. Доу, Эрмитаж, ГЭ-7809)",
+   "author": "Джордж Доу",
+   "inst": "Internet Archive (Вороновский, 1912, ил. 4 к с. 76)",
+   "page": "https://archive.org/details/otechestvennajavojna1812gvpredelahsmole96",
+   "original": "https://archive.org/download/otechestvennajavojna1812gvpredelahsmole96/otechestvennajavojna1812gvpredelahsmole96.pdf#page=97",
+   "year": "1912",
+   "rights": "archive.org, item otechestvennajavojna1812gvpredelahsmole96 (collection russian-online-libraries): the item carries no rights statement; a plate printed in St Petersburg in 1912 after a portrait of the 1810s–1820s — public domain by age",
+   "used": "chrono/src/data/eras/europe/reading.ts (ChronoGlobe, полка чтения)",
+   "read": "2026-12-22"
+  },
+  {
+   "key": "reading-bagration",
+   "file": "chrono/src/data/eras/europe/reading-bagration.webp",
+   "title": "Пётр Багратион (по портрету Дж. Доу и мастерской, Эрмитаж, ГЭ-7818)",
+   "author": "Джордж Доу и мастерская",
+   "inst": "Internet Archive (Вороновский, 1912, ил. 5 к с. 80)",
+   "page": "https://archive.org/details/otechestvennajavojna1812gvpredelahsmole96",
+   "original": "https://archive.org/download/otechestvennajavojna1812gvpredelahsmole96/otechestvennajavojna1812gvpredelahsmole96.pdf#page=103",
+   "year": "1912",
+   "rights": "archive.org, item otechestvennajavojna1812gvpredelahsmole96 (collection russian-online-libraries): the item carries no rights statement; a plate printed in St Petersburg in 1912 after a portrait of the 1810s–1820s — public domain by age",
+   "used": "chrono/src/data/eras/europe/reading.ts (ChronoGlobe, полка чтения)",
+   "read": "2026-12-22"
+  },
+  {
+   "key": "reading-davydov",
+   "file": "chrono/src/data/eras/europe/reading-davydov.webp",
+   "title": "Денис Давыдов (по портрету Дж. Доу и мастерской, Эрмитаж, ГЭ-8130)",
+   "author": "Джордж Доу и мастерская",
+   "inst": "Internet Archive (Вороновский, 1912, ил. 36 к с. 204, справа внизу)",
+   "page": "https://archive.org/details/otechestvennajavojna1812gvpredelahsmole96",
+   "original": "https://archive.org/download/otechestvennajavojna1812gvpredelahsmole96/otechestvennajavojna1812gvpredelahsmole96.pdf#page=297",
+   "year": "1912",
+   "rights": "archive.org, item otechestvennajavojna1812gvpredelahsmole96 (collection russian-online-libraries): the item carries no rights statement; a plate printed in St Petersburg in 1912 after a portrait of the 1810s–1820s — public domain by age",
+   "used": "chrono/src/data/eras/europe/reading.ts (ChronoGlobe, полка чтения)",
+   "read": "2026-12-22"
+  },
+  {
+   "key": "reading-napoleon",
+   "file": "chrono/src/data/eras/europe/reading-napoleon.webp",
+   "title": "The Emperor Napoleon in His Study at the Tuileries",
+   "author": "Jacques-Louis David",
+   "year": "1812",
+   "inst": "National Gallery of Art, Washington, Samuel H. Kress Collection, 1961.9.15",
+   "page": "https://www.nga.gov/artworks/46114-emperor-napoleon-his-study-tuileries",
+   "original": "https://api.nga.gov/iiif/9d8f80cf-7d2c-455a-9fb9-73e5ce2012b2/full/!800,800/0/default.jpg",
+   "rights": "NGA Open Access image: openaccess = 1 for object 46114, image 9d8f80cf-7d2c-455a-9fb9-73e5ce2012b2, in the gallery's published_images.csv (record modified 2026-10-13); a painting of 1812 — public domain by age",
+   "used": "chrono/src/data/eras/europe/reading.ts (ChronoGlobe, полка чтения)",
+   "read": "2026-12-22"
+  },
+  {
+   "key": "reading-alexander",
+   "file": "chrono/src/data/eras/europe/reading-alexander.webp",
+   "title": "Александр I (с портрета Дж. Доу) — «Александр I и двенадцатый год», М., 1911, т. 1, кадр 5",
+   "author": "Джордж Доу",
+   "year": "1911",
+   "inst": "Library of Congress, World Digital Library, WDL 17158",
+   "page": "https://www.loc.gov/item/2021666639/",
+   "original": "https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/17/15/8_/00/1/wdl_17158_001/wdl_17158_001.pdf#page=5",
+   "rights": "The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collection. Absent any such restrictions, these materials are free to use and reuse.",
+   "used": "chrono/src/data/eras/europe/reading.ts (ChronoGlobe, полка чтения)",
+   "read": "2026-12-22"
+  }
+ ]
+}

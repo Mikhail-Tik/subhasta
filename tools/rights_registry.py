@@ -5,7 +5,8 @@
 
 It reads the records the harvesters and editors already keep, and checks each file on disk:
   - museum and library pictures (`pic` objects with a `key`) in data/research/v35 and v36 stories and in the v70 harvests;
-  - the archive sheets of ChronoGlobe (data/research/v56/archive_cities.json, data/research/v60/scenes_1812.json);
+  - the archive sheets of ChronoGlobe (data/research/v56/archive_cities.json, data/research/v60/scenes_1812.json, v51/archive_loc.json);
+  - the portraits of ChronoGlobe's reading shelf (data/research/rights/reading_portraits.json);
   - the 1812 reference pack (data/research/refs/1812/manifest.json; never shown on the website).
 For each picture: where it is used, the file, its size in pixels and kilobytes, the institution, the object's page, the rights line
 as the institution gives it, the full-resolution original, the year, and the day it was read. A picture whose rights line is not
@@ -56,13 +57,20 @@ def main():
                     title=q.get('title') or text(q.get('cap')), author=q.get('author'), year=q.get('year'), w0=q.get('w0'), h0=q.get('h0'),
                     use=q.get('use') or 'website')
     # 2. ChronoGlobe archive sheets
-    for f, key in ((R / 'v56' / 'archive_cities.json', 'items'), (R / 'v60' / 'scenes_1812.json', 'sheets')):
+    for f, key in ((R / 'v56' / 'archive_cities.json', 'items'), (R / 'v60' / 'scenes_1812.json', 'sheets'), (R / 'v51' / 'archive_loc.json', 'items')):
         if not f.exists(): continue
         for s in json.load(open(f, encoding='utf-8')).get(key, []):
             img = ROOT / 'docs' / 'img' / 'relief' / 'archive' / s['file'] if s.get('file') else None
             add(f'archive-{s.get("id") or s.get("file")}', img if img and img.exists() else None, f'{f.relative_to(ROOT)} (ChronoGlobe)',
                 inst=s.get('institution'), page=s.get('itemUrl'), rights=s.get('rights'), original=s.get('src') or s.get('itemUrl'),
                 title=s.get('titleOriginal') or s.get('title'), author=s.get('creator'), year=s.get('date'), use='chronoglobe')
+    # 2b. the portraits of ChronoGlobe's reading shelf (files beside chrono/src/data/eras/europe/reading.ts)
+    rp = OUT / 'reading_portraits.json'
+    if rp.exists():
+        for q in json.load(open(rp, encoding='utf-8')).get('items', []):
+            img = ROOT / q['file']
+            add(q['key'], img if img.exists() else None, q['used'], inst=q.get('inst'), page=q.get('page'), rights=q.get('rights'),
+                original=q.get('original'), title=q.get('title'), author=q.get('author'), year=q.get('year'), use='chronoglobe')
     # 3. the 1812 reference pack
     m = R / 'refs' / '1812' / 'manifest.json'
     if m.exists():

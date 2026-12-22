@@ -1,8 +1,8 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 214,
-  "open": 214,
+  "pictures": 222,
+  "open": 222,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
@@ -84,6 +84,25 @@
    "w": 1700,
    "h": 1143,
    "kb": 280,
+   "status": "open"
+  },
+  {
+   "key": "archive-loc-gorki-1911",
+   "file": "docs/img/relief/archive/loc-ppem-01456.jpg",
+   "used": [
+    "data/research/v51/archive_loc.json (ChronoGlobe)"
+   ],
+   "inst": "Library of Congress, Prints and Photographs Division, Prokudin-Gorskii Collection",
+   "page": "https://www.loc.gov/pictures/item/2018679979/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://www.loc.gov/pictures/item/2018679979/",
+   "title": "Osenʹ. Ėti︠u︡d u der. Gorki. Borodino",
+   "author": "С. М. Прокудин-Горский",
+   "year": "1911",
+   "use": "chronoglobe",
+   "w": 960,
+   "h": 881,
+   "kb": 160,
    "status": "open"
   },
   {
@@ -220,6 +239,25 @@
    "status": "open"
   },
   {
+   "key": "archive-loc-shevardino-1911",
+   "file": "docs/img/relief/archive/loc-ppem-02237.jpg",
+   "used": [
+    "data/research/v51/archive_loc.json (ChronoGlobe)"
+   ],
+   "inst": "Library of Congress, Prints and Photographs Division, Prokudin-Gorskii Collection",
+   "page": "https://www.loc.gov/item/2018679980/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://www.loc.gov/item/2018679980/",
+   "title": "Shevardinskīĭ redut. Borodino",
+   "author": "С. М. Прокудин-Горский",
+   "year": "1911",
+   "use": "chronoglobe",
+   "w": 960,
+   "h": 822,
+   "kb": 155,
+   "status": "open"
+  },
+  {
    "key": "archive-loc-smolensk-cathedral-1912",
    "file": "docs/img/relief/archive/loc-ppem-01470.jpg",
    "used": [
@@ -312,6 +350,119 @@
    "w": 1240,
    "h": 933,
    "kb": 277,
+   "status": "open"
+  },
+  {
+   "key": "reading-alexander",
+   "file": "chrono/src/data/eras/europe/reading-alexander.webp",
+   "used": [
+    "chrono/src/data/eras/europe/reading.ts (ChronoGlobe, полка чтения)"
+   ],
+   "inst": "Library of Congress, World Digital Library, WDL 17158",
+   "page": "https://www.loc.gov/item/2021666639/",
+   "rights": "The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collection. Absent any such restrictions, these materials are free to use and reuse.",
+   "original": "https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/17/15/8_/00/1/wdl_17158_001/wdl_17158_001.pdf#page=5",
+   "title": "Александр I (с портрета Дж. Доу) — «Александр I и двенадцатый год», М., 1911, т. 1, кадр 5",
+   "author": "Джордж Доу",
+   "year": "1911",
+   "use": "chronoglobe",
+   "w": 444,
+   "h": 680,
+   "kb": 59,
+   "status": "open"
+  },
+  {
+   "key": "reading-bagration",
+   "file": "chrono/src/data/eras/europe/reading-bagration.webp",
+   "used": [
+    "chrono/src/data/eras/europe/reading.ts (ChronoGlobe, полка чтения)"
+   ],
+   "inst": "Internet Archive (Вороновский, 1912, ил. 5 к с. 80)",
+   "page": "https://archive.org/details/otechestvennajavojna1812gvpredelahsmole96",
+   "rights": "archive.org, item otechestvennajavojna1812gvpredelahsmole96 (collection russian-online-libraries): the item carries no rights statement; a plate printed in St Petersburg in 1912 after a portrait of the 1810s–1820s — public domain by age",
+   "original": "https://archive.org/download/otechestvennajavojna1812gvpredelahsmole96/otechestvennajavojna1812gvpredelahsmole96.pdf#page=103",
+   "title": "Пётр Багратион (по портрету Дж. Доу и мастерской, Эрмитаж, ГЭ-7818)",
+   "author": "Джордж Доу и мастерская",
+   "year": "1912",
+   "use": "chronoglobe",
+   "w": 480,
+   "h": 584,
+   "kb": 50,
+   "status": "open"
+  },
+  {
+   "key": "reading-barclay",
+   "file": "chrono/src/data/eras/europe/reading-barclay.webp",
+   "used": [
+    "chrono/src/data/eras/europe/reading.ts (ChronoGlobe, полка чтения)"
+   ],
+   "inst": "Internet Archive (Вороновский, 1912, ил. 4 к с. 76)",
+   "page": "https://archive.org/details/otechestvennajavojna1812gvpredelahsmole96",
+   "rights": "archive.org, item otechestvennajavojna1812gvpredelahsmole96 (collection russian-online-libraries): the item carries no rights statement; a plate printed in St Petersburg in 1912 after a portrait of the 1810s–1820s — public domain by age",
+   "original": "https://archive.org/download/otechestvennajavojna1812gvpredelahsmole96/otechestvennajavojna1812gvpredelahsmole96.pdf#page=97",
+   "title": "Михаил Барклай-де-Толли (по портрету Дж. Доу, Эрмитаж, ГЭ-7809)",
+   "author": "Джордж Доу",
+   "year": "1912",
+   "use": "chronoglobe",
+   "w": 434,
+   "h": 680,
+   "kb": 41,
+   "status": "open"
+  },
+  {
+   "key": "reading-davydov",
+   "file": "chrono/src/data/eras/europe/reading-davydov.webp",
+   "used": [
+    "chrono/src/data/eras/europe/reading.ts (ChronoGlobe, полка чтения)"
+   ],
+   "inst": "Internet Archive (Вороновский, 1912, ил. 36 к с. 204, справа внизу)",
+   "page": "https://archive.org/details/otechestvennajavojna1812gvpredelahsmole96",
+   "rights": "archive.org, item otechestvennajavojna1812gvpredelahsmole96 (collection russian-online-libraries): the item carries no rights statement; a plate printed in St Petersburg in 1912 after a portrait of the 1810s–1820s — public domain by age",
+   "original": "https://archive.org/download/otechestvennajavojna1812gvpredelahsmole96/otechestvennajavojna1812gvpredelahsmole96.pdf#page=297",
+   "title": "Денис Давыдов (по портрету Дж. Доу и мастерской, Эрмитаж, ГЭ-8130)",
+   "author": "Джордж Доу и мастерская",
+   "year": "1912",
+   "use": "chronoglobe",
+   "w": 440,
+   "h": 537,
+   "kb": 50,
+   "status": "open"
+  },
+  {
+   "key": "reading-kutuzov",
+   "file": "chrono/src/data/eras/europe/reading-kutuzov.webp",
+   "used": [
+    "chrono/src/data/eras/europe/reading.ts (ChronoGlobe, полка чтения)"
+   ],
+   "inst": "Internet Archive (В. М. Вороновский, «Отечественная война 1812 г. в пределах Смоленской губернии», СПб., 1912, ил. 28 к с. 168)",
+   "page": "https://archive.org/details/otechestvennajavojna1812gvpredelahsmole96",
+   "rights": "archive.org, item otechestvennajavojna1812gvpredelahsmole96 (collection russian-online-libraries): the item carries no rights statement; a plate printed in St Petersburg in 1912 after a portrait of the 1810s–1820s — public domain by age",
+   "original": "https://archive.org/download/otechestvennajavojna1812gvpredelahsmole96/otechestvennajavojna1812gvpredelahsmole96.pdf#page=245",
+   "title": "Михаил Кутузов (по изданию Н. К. Шильдера; художник в описи не назван)",
+   "year": "1912",
+   "use": "chronoglobe",
+   "w": 480,
+   "h": 459,
+   "kb": 54,
+   "status": "open"
+  },
+  {
+   "key": "reading-napoleon",
+   "file": "chrono/src/data/eras/europe/reading-napoleon.webp",
+   "used": [
+    "chrono/src/data/eras/europe/reading.ts (ChronoGlobe, полка чтения)"
+   ],
+   "inst": "National Gallery of Art, Washington, Samuel H. Kress Collection, 1961.9.15",
+   "page": "https://www.nga.gov/artworks/46114-emperor-napoleon-his-study-tuileries",
+   "rights": "NGA Open Access image: openaccess = 1 for object 46114, image 9d8f80cf-7d2c-455a-9fb9-73e5ce2012b2, in the gallery's published_images.csv (record modified 2026-10-13); a painting of 1812 — public domain by age",
+   "original": "https://api.nga.gov/iiif/9d8f80cf-7d2c-455a-9fb9-73e5ce2012b2/full/!800,800/0/default.jpg",
+   "title": "The Emperor Napoleon in His Study at the Tuileries",
+   "author": "Jacques-Louis David",
+   "year": "1812",
+   "use": "chronoglobe",
+   "w": 415,
+   "h": 680,
+   "kb": 38,
    "status": "open"
   },
   {
