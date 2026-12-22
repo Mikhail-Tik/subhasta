@@ -119,8 +119,11 @@
 - accept: тип `militia-1812` (шапка с крестом, пика), им одеты ополченцы «Тарутина»; снимок у костра.
 
 ### B-4 P2 Мундир артиллериста 1812 года для канониров «Малоярославца»
-- status: open
-- files: `field3d/room/people.ts` (общий: только запись одежды), `chrono/src/types/sandbox.ts` (тип `Dress`, схема), `data/eras/timemachine/maloyaroslavets-1812.ts`
+- status: claimed
+- owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
+- branch: `claude/B-4-gunners`
+- files: `field3d/room/people.ts` (общий: только запись одежды и кивер), `chrono/src/types/sandbox.ts` (тип `Dress`, схема 2.13), `data/eras/timemachine/maloyaroslavets-1812.ts`, строка `schemaVersion` во всех сценах `data/eras/timemachine/*.ts`, `chrono/tests/sandbox.test.ts`, `data/research/maloyaroslavets-1812/research.md`
+- source: Висковатов, ч. 16 (1901), с. 19 — кивер с белым султаном, тёмно-зелёные чакчиры с красными лампасами (2 февр. 1811), низкий воротник с красной выпушкой (январь 1812); лист «Канонир Гвардейской Конной Артиллерии, 1812–1814», рис. 2189.
 - note: добавил Claude, поток «Погружение в сцены 1812 года», 22 дек. Канониры гвардейской конной артиллерии Козена одеты пока по листу гренадера.
 - evidence: `maloyaroslavets-1812.ts`, `GUNNER`; нужен лист Висковатова (ч. 10 или 11) об артиллерии 1807–1812 гг. со сверкой страницы.
 - accept: тип одежды артиллериста по листу Висковатова, им одеты канониры у Калужской заставы; снимок у орудий.
