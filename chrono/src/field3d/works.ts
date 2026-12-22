@@ -18,6 +18,7 @@ import { SURFACE_GLSL } from './materials';
 import { isLandmark } from './landmarks';
 import type { Ground } from './ground';
 import type { Masonry } from './plan1812';
+import { church, lot, settle, type Village, well } from './village';
 
 export interface Work {
   kind: 'fleche' | 'lunette' | 'redoubt'; x: number; z: number; yaw: number;
@@ -26,11 +27,10 @@ export interface Work {
   /** the record says the gorge was closed by a palisade */
   palisade?: boolean;
 }
-export interface Village { x: number; z: number; houses: number; church: boolean; /** the share of stone houses (0..1) and a town's plank roofs instead of thatch */ stone?: number; town?: boolean; /** the street's direction (radians from north), when a road gives it */ yaw?: number }
+export type { Village } from './village';
 
 const EARTH: [number, number, number] = [0.52, 0.42, 0.3], DITCH: [number, number, number] = [0.3, 0.25, 0.19];
-const LOGS: [number, number, number] = [0.4, 0.34, 0.27], THATCH: [number, number, number] = [0.5, 0.44, 0.31];
-const PLASTER: [number, number, number] = [0.86, 0.85, 0.8], ROOF: [number, number, number] = [0.28, 0.36, 0.3];
+const LOGS: [number, number, number] = [0.4, 0.34, 0.27];
 const BRICK: [number, number, number] = [0.58, 0.33, 0.25], PLANK: [number, number, number] = [0.33, 0.27, 0.21];
 /* the project's palette on stone: parchment plaster, leaf gold, cinnabar, lazurite; green-glazed tiles and iron roofs */
 const WHITE: [number, number, number] = [0.9, 0.87, 0.8], GOLD: [number, number, number] = [0.83, 0.69, 0.22], RED: [number, number, number] = [0.72, 0.26, 0.19];
@@ -148,22 +148,6 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
       rampart(pts, true, w.x, w.z, w.yaw);
     }
   }
-  /* a house: walls of logs, a gable roof of thatch, the ridge along its long side */
-  const house = (x: number, z: number, yaw: number, L: number, Wd: number, H: number, town = false): void => {
-    const ROOF_ = town ? PLANK : THATCH, tk = town ? 1 : 2;
-    const c = Math.cos(yaw), s = Math.sin(yaw);
-    const y0 = Math.min(g.heightAt(x - c * L / 2, z - s * L / 2), g.heightAt(x + c * L / 2, z + s * L / 2), g.heightAt(x, z)) - 0.2;
-    const P = (a: number, b: number, h: number): THREE.Vector3 => V(x + c * a - s * b, y0 + h, z + s * a + c * b);
-    const l = L / 2, w = Wd / 2, R = H + Wd * 0.55;
-    const [a, b, cc, d] = [P(-l, -w, 0), P(l, -w, 0), P(l, w, 0), P(-l, w, 0)];
-    const [A, B, C, D] = [P(-l, -w, H), P(l, -w, H), P(l, w, H), P(-l, w, H)];
-    m.quad(a, b, B, A, LOGS, 1); m.quad(b, cc, C, B, LOGS, 1); m.quad(cc, d, D, C, LOGS, 1); m.quad(d, a, A, D, LOGS, 1);
-    const r0 = P(-l - 0.4, 0, R), r1 = P(l + 0.4, 0, R);
-    const e = (q: THREE.Vector3, dx: number, dz: number): THREE.Vector3 => V(q.x + c * dx - s * dz, q.y - 0.35, q.z + s * dx + c * dz);
-    m.quad(e(A, -0.4, -0.5), e(B, 0.4, -0.5), r1, r0, ROOF_, tk);
-    m.quad(e(C, 0.4, 0.5), e(D, -0.4, 0.5), r0, r1, ROOF_, tk);
-    m.tri(A, D, P(-l, 0, R - 0.3), LOGS, 1); m.tri(C, B, P(l, 0, R - 0.3), LOGS, 1);
-  };
   /* a town's stone house: plastered walls under a hipped iron roof, one or two storeys (a scheme, not a surveyed house) */
   const stoneHouse = (x: number, z: number, yaw: number, l: number, w: number, h: number): void => {
     const c = Math.cos(yaw), sn = Math.sin(yaw), y0 = g.heightAt(x, z) - 0.4;
@@ -175,51 +159,14 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
     if (along) { m.quad(Q[0]!, Q[1]!, r1, r0, IRON, 4); m.quad(Q[2]!, Q[3]!, r0, r1, IRON, 4); m.tri(Q[1]!, Q[2]!, r1, IRON, 4); m.tri(Q[3]!, Q[0]!, r0, IRON, 4); }
     else { m.quad(Q[1]!, Q[2]!, r1, r0, IRON, 4); m.quad(Q[3]!, Q[0]!, r0, r1, IRON, 4); m.tri(Q[0]!, Q[1]!, r0, IRON, 4); m.tri(Q[2]!, Q[3]!, r1, IRON, 4); }
   };
-  /* a stone church: nave, apse, a bell tower with its spire, a dome on a drum */
-  const church = (x: number, z: number, yaw: number): void => {
-    const c = Math.cos(yaw), s = Math.sin(yaw);
-    const y0 = g.heightAt(x, z) - 0.3;
-    const P = (a: number, b: number, h: number): THREE.Vector3 => V(x + c * a - s * b, y0 + h, z + s * a + c * b);
-    const block = (a0: number, a1: number, b0: number, b1: number, h0: number, h1: number, rgb: [number, number, number], k: number): void => {
-      const q = [P(a0, b0, h0), P(a1, b0, h0), P(a1, b1, h0), P(a0, b1, h0)], Q = [P(a0, b0, h1), P(a1, b0, h1), P(a1, b1, h1), P(a0, b1, h1)];
-      for (let i = 0; i < 4; i++) m.quad(q[i]!, q[(i + 1) % 4]!, Q[(i + 1) % 4]!, Q[i]!, rgb, k);
-      m.quad(Q[0]!, Q[1]!, Q[2]!, Q[3]!, rgb, k);
-    };
-    const spire = (a: number, b: number, r: number, h0: number, h1: number, rgb: [number, number, number]): void => {
-      for (let i = 0; i < 8; i++) {
-        const t0 = (i / 8) * Math.PI * 2, t1 = ((i + 1) / 8) * Math.PI * 2;
-        m.tri(P(a + Math.cos(t0) * r, b + Math.sin(t0) * r, h0), P(a + Math.cos(t1) * r, b + Math.sin(t1) * r, h0), P(a, b, h1), rgb, 4);
-      }
-    };
-    block(-9, 9, -6, 6, 0, 9, PLASTER, 3);           /* the nave */
-    block(9, 13, -4, 4, 0, 7, PLASTER, 3);           /* the apse */
-    block(-17, -9, -4, 4, 0, 8, PLASTER, 3);         /* the refectory */
-    block(-23, -17, -3, 3, 0, 18, PLASTER, 3);       /* the bell tower */
-    spire(-20, 0, 3.2, 18, 27, ROOF);
-    block(-3, 3, -3, 3, 9, 13, PLASTER, 3);          /* the drum */
-    spire(0, 0, 3.6, 13, 19, ROOF);
-    spire(0, 0, 0.3, 19, 22, [0.75, 0.62, 0.3]);     /* the cross's post, gilt */
-  };
+  const height = (x: number, z: number): number => g.heightAt(x, z);
   for (const v of villages) {
-    /* the street follows the contour: across the slope's fall */
-    const e = 12, gx = g.heightAt(v.x + e, v.z) - g.heightAt(v.x - e, v.z), gz = g.heightAt(v.x, v.z + e) - g.heightAt(v.x, v.z - e);
-    /* the street runs along the road through the village when there is one, else along the slope's contour */
-    const yaw = v.yaw ?? (Math.hypot(gx, gz) > 1e-3 ? Math.atan2(gx, -gz) : 0.3) + Math.PI / 2;
-    const sx = Math.sin(yaw), sz = -Math.cos(yaw);
-    const per = Math.ceil(v.houses / 2);
-    for (let k = 0; k < v.houses; k++) {
-      const side = k < per ? -1 : 1, i = k < per ? k : k - per;
-      const h1 = Math.sin(k * 12.9898 + v.x) * 43758.5453, r = h1 - Math.floor(h1);
-      /* the houses start beyond the church's ground, when the village has one */
-      const along = (i - (per - 1) / 2) * 24 + (r - 0.5) * 6 + (v.church ? Math.sign(i - (per - 1) / 2 || 1) * 45 : 0);
-      const across = side * (13 + r * 3);
-      const x = v.x + sx * along - sz * across, z = v.z + sz * along + sx * across;
-      const h2 = Math.sin(k * 78.233 + v.z) * 43758.5453, r2 = h2 - Math.floor(h2);
-      if (r2 < (v.stone ?? 0)) stoneHouse(x, z, yaw + Math.PI / 2 + (r - 0.5) * 0.06, 13 + r * 7, 9 + r2 * 20, r > 0.45 ? 8.5 : 5.2);
-      else house(x, z, yaw + Math.PI / 2 + (r - 0.5) * 0.12, 7 + r * 1.5, 5.4, 2.6, v.town);
-    }
+    const at = settle(v, height);
+    /* an izba stands gable-end to the street, its yard and garden behind it (field3d/village.ts) */
+    for (const q of at.lots) if (q.stone) stoneHouse(q.x, q.z, q.yaw, q.stone.l, q.stone.w, q.stone.h); else lot(m, height, q.x, q.z, q.yaw, q.seed, { planks: v.town, garden: v.houses <= 20 });
     /* an Orthodox church stands with its altar (the apse) to the east */
-    if (v.church) church(v.x, v.z, 0);
+    if (v.church) church(m, height, v.x, v.z);
+    for (const q of at.wells) well(m, height, q.x, q.z, q.yaw);
   }
   /* stone: a fortress wall along its trace and the towers on it (the plan's file: field3d/plan1812.ts). The wall stands on the
      measured ground point by point, its top stepping with the slope; a walk behind the teeth, the teeth every 2.4 m (a scheme);

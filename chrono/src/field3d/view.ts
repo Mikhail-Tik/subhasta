@@ -56,7 +56,8 @@ import { Horizon, readFar } from './horizon';
 import { readPlan, type CityView, type PlanLayer } from './plan1812';
 import { evidenceRu, Persons } from './persons';
 import { sourceButton } from '../ui/source';
-import { buildRoads, buildWorks, castleCut, roadMaterial, type Village, worksMaterial, type Work } from './works';
+import { settle, type Village } from './village';
+import { buildRoads, buildWorks, castleCut, roadMaterial, worksMaterial, type Work } from './works';
 import './view.css';
 /** a macrotask's pause: the page draws and answers between the stages of a long build (D-8) */
 const breathe = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
@@ -414,7 +415,7 @@ export class FieldView {
           + `С плана взяты лес (знаки крон), Новая и Старая Смоленские дороги, места сёл Бородино (с церковью), Горки, Утица. `
           + `На земле, которую покрывает план: строевой лес ${pc(ps.wood)}, кустарник и подрост ${pc(ps.shrub)}, луга ${pc(ps.meadow)}, дворы ${pc(ps.yard)}. `
           + 'Для сверки — французская съёмка 1812 г. по разбору А. А. Парамоновой и А. Л. Александровского (2023, с. 97–98): строевой лес 5,5 %, прочий лес и кустарник 35,4 %, луга 15,7 %, сёла с огородами 1,6 %, пашня 41,7 %. '
-          + 'Кустарник и подрост — реконструкция: где сегодня полог, а на плане леса нет. Дома — схема (число дворов не сверено), церковь — по знаку плана, облик условный.';
+          + 'Кустарник и подрост — реконструкция: где сегодня полог, а на плане леса нет. Дома — схема (число дворов не сверено); вид изб, дворов, улицы и храма с оградой, ширина и излучины ручьёв, мосты на дорогах — реконструкция. Церковь — по знаку плана, облик условный.';
         how?.append(q);
         const ev = this.cover.woodEvidence, sm = plan.survey?.meta;
         if (ev && sm) {
@@ -476,8 +477,23 @@ export class FieldView {
     this.light = lightShared;
     const run = s ? courses(g.streams(s)) : [], brooks = this.plan?.city ? townBrooks(run, this.plan.city.blocks) : run;
     const roads = (this.plan?.roads ?? []).map((r) => ({ pts: r.pts, width: r.id.startsWith('new') ? 12 : 8 }));
+    /* the villages the plan draws: the church where it marks one; the houses in two rows along the road (their number a scheme) */
+    const roadsNear = (x: number, z: number): number | undefined => {
+      let best = 300, yaw: number | undefined;
+      for (const r of this.plan?.roads ?? []) for (let k = 0; k < r.pts.length - 1; k++) {
+        const a = r.pts[k]!, b = r.pts[k + 1]!, vx = b.x - a.x, vz = b.z - a.z, L2 = vx * vx + vz * vz || 1;
+        const t = Math.max(0, Math.min(1, ((x - a.x) * vx + (z - a.z) * vz) / L2)), d = Math.hypot(a.x + vx * t - x, a.z + vz * t - z);
+        if (d < best) { best = d; yaw = Math.atan2(vx, -vz); }
+      }
+      return yaw;
+    };
+    const villages: Village[] = (this.plan?.villages ?? []).map((v) => ({ x: v.x, z: v.z, houses: v.houses ?? 14, church: v.church, stone: v.stone, town: v.town, yaw: roadsNear(v.x, v.z) }));
+    this.villages = villages;
+    const settled = villages.map((v) => settle(v, (x, z) => g.heightAt(x, z)));
+    const ways = [...roads, ...settled.flatMap((q) => q.streets.map((pts) => ({ pts, width: 5 })))];
     g.brooks = new BrookMap(brooks);
-    g.lanes = roads.length ? new BrookMap(roads.map((r) => ({ pts: r.pts, half: r.pts.map(() => r.width / 2) }))) : null;
+    /* no tree and no grass on a road, in a street, in a house */
+    g.lanes = new BrookMap([...ways.map((r) => ({ pts: r.pts, half: r.pts.map(() => r.width / 2) })), ...settled.flatMap((q) => q.shells)]);
     this.trees = new Trees(g, cover, lightShared, 1100);
     this.grass = new Grass(lightShared, cover.tex, g.grid, terrainUniforms, undefined, undefined, g.brooks, g.lanes);
     this.scene.add(this.trees.mesh, this.grass.mesh);
@@ -488,18 +504,6 @@ export class FieldView {
     this.setQuality(preference());
     if (this.compact) this.cull.push(new VisibleFaces(land.geometry, 64, g));
     {
-      /* the villages the plan draws: the church where it marks one; the houses in two rows along the road (their number a scheme) */
-      const roadsNear = (x: number, z: number): number | undefined => {
-        let best = 300, yaw: number | undefined;
-        for (const r of this.plan?.roads ?? []) for (let k = 0; k < r.pts.length - 1; k++) {
-          const a = r.pts[k]!, b = r.pts[k + 1]!, vx = b.x - a.x, vz = b.z - a.z, L2 = vx * vx + vz * vz || 1;
-          const t = Math.max(0, Math.min(1, ((x - a.x) * vx + (z - a.z) * vz) / L2)), d = Math.hypot(a.x + vx * t - x, a.z + vz * t - z);
-          if (d < best) { best = d; yaw = Math.atan2(vx, -vz); }
-        }
-        return yaw;
-      };
-      const villages: Village[] = (this.plan?.villages ?? []).map((v) => ({ x: v.x, z: v.z, houses: v.houses ?? 14, church: v.church, stone: v.stone, town: v.town, yaw: roadsNear(v.x, v.z) }));
-      this.villages = villages;
       /* a fortress wall and its towers, where the plan's file lays them on this ground (Smolensk, the Kremlin) */
       const wg = buildWorks(g, works, villages, this.plan?.masonry ?? null, crossings(brooks, roads)), wm = worksMaterial(lightShared);
       this.worksGeo = wg;
@@ -572,8 +576,8 @@ export class FieldView {
           this.trees?.setRadius(this.trees.radius);
         }
       }
-      if (roads.length) {
-        const rg = buildRoads(g, roads), rm = roadMaterial({ ...lightShared, uRainFilm: terrainUniforms.uRainFilm });
+      if (ways.length) {
+        const rg = buildRoads(g, ways), rm = roadMaterial({ ...lightShared, uRainFilm: terrainUniforms.uRainFilm });
         const road = new THREE.Mesh(rg, rm);
         road.renderOrder = 1;
         this.scene.add(road);
