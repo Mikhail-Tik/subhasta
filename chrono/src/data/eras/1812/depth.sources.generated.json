@@ -4,7 +4,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "А. А. Нилус",
   "title": "История материальной части артиллерии. Т. 2: История материальной части полевой артиллерии XIX века. СПб., 1904 (по скану на archive.org)",
-  "year": 1904,
   "url": "https://archive.org/details/nilusaaistorijamaterialnojchastiartil76",
   "host": "facsimile"
  },
@@ -31,7 +30,7 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "А. И. Михайловский-Данилевский",
   "title": "Император Александр I и его сподвижники в 1812, 1813, 1814, 1815 годах: Военная галерея Зимнего дворца. Т. 2. СПб., 1845 (каждое жизнеописание пагинировано отдельно)",
-  "year": 1845,
+  "year": 1814,
   "url": "https://archive.org/details/mihajlovskijdanilevskijaiimperatorale6",
   "host": "facsimile"
  },
@@ -49,7 +48,7 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "А. И. Михайловский-Данилевский",
   "title": "Император Александр I и его сподвижники в 1812, 1813, 1814, 1815 годах: Военная галерея Зимнего дворца. Т. 4. СПб., 1846 (каждое жизнеописание пагинировано отдельно)",
-  "year": 1846,
+  "year": 1814,
   "url": "https://archive.org/details/mihajlovskijdanilevskijaiimperatorale39",
   "host": "facsimile"
  },
@@ -63,15 +62,6 @@
   "host": "facsimile"
  },
  {
-  "id": "a-i-mikhailovskii-danilevski-d31933",
-  "sourceType": "memoir",
-  "authorOrInstitution": "А. И. Михайловский-Данилевский",
-  "title": "Записки 1814 и 1815 годов. СПб., 1832",
-  "year": 1832,
-  "url": "https://archive.org/details/zapiski1814i1815godov29",
-  "host": "facsimile"
- },
- {
   "id": "a-maze-sencier-6ddac4",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "A. Maze-Sencier",
@@ -81,20 +71,10 @@
   "host": "facsimile"
  },
  {
-  "id": "a-s-pushkin-russkaya-virtual-79ecd7",
-  "sourceType": "memoir",
-  "authorOrInstitution": "А. С. Пушкин; Русская виртуальная библиотека",
-  "title": "Державин (автобиографическая заметка). Собрание сочинений в 10 т. Т. 7. М.: ГИХЛ, 1959–1962",
-  "year": 1962,
-  "url": "https://rvb.ru/pushkin/01text/08history/03memoires/1145.htm",
-  "host": "academic_edition"
- },
- {
   "id": "a-v-viskovatov-122be2",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "А. В. Висковатов",
   "title": "Историческое описание одежды и вооружения российских войск. Изд. 2-е. Ч. 18. СПб.: тип. В. С. Балашева, 1901 (по скану на archive.org)",
-  "year": 1901,
   "url": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij31",
   "host": "facsimile"
  },
@@ -103,7 +83,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "А. В. Висковатов",
   "title": "Историческое описание одежды и вооружения российских войск. Изд. 2-е. Ч. 17. СПб.: тип. В. С. Балашева, 1901 (по скану на archive.org)",
-  "year": 1901,
   "url": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij22",
   "host": "facsimile"
  },
@@ -112,7 +91,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "А. В. Висковатов",
   "title": "Историческое описание одежды и вооружения российских войск. Изд. 2-е. Ч. 11. СПб.: тип. В. С. Балашева, 1900 (по скану на archive.org)",
-  "year": 1900,
   "url": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij6",
   "host": "facsimile"
  },
@@ -121,7 +99,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "А. В. Висковатов",
   "title": "Историческое описание одежды и вооружения российских войск. Изд. 2-е. Ч. 12. СПб.: тип. В. С. Балашева, 1900 (по скану на archive.org)",
-  "year": 1900,
   "url": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij2",
   "host": "facsimile"
  },
@@ -130,18 +107,8 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "А. В. Висковатов",
   "title": "Историческое описание одежды и вооружения российских войск. Изд. 2-е. Ч. 10. СПб.: тип. В. С. Балашева, 1900 (по скану на archive.org)",
-  "year": 1900,
   "url": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij12",
   "host": "facsimile"
- },
- {
-  "id": "b-v-tomashevskii-primechaniy-34a75f",
-  "sourceType": "literary_work",
-  "authorOrInstitution": "Б. В. Томашевский (примечания); ФЭБ, ИМЛИ РАН",
-  "title": "А. С. Пушкин. Полное собрание сочинений в 10 т. Т. 1. Л.: Наука, 1977. Примечания к «Воспоминаниям в Царском Селе»",
-  "year": 1977,
-  "url": "https://feb-web.ru/feb/pushkin/texts/push10/v01/d01-429.htm?cmd=p",
-  "host": "academic_edition"
  },
  {
   "id": "bolshaya-rossiiskaya-entsikl-12f3ff",
@@ -152,20 +119,10 @@
   "host": "official_site"
  },
  {
-  "id": "bolshaya-rossiiskaya-entsikl-1fc00a",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "Большая российская энциклопедия",
-  "title": "Таурогенская конвенция 1812",
-  "year": 1812,
-  "url": "https://bigenc.ru/c/taurogenskaia-konventsiia-1812-9032ba",
-  "host": "official_site"
- },
- {
   "id": "bolshaya-rossiiskaya-entsikl-2fb8d1",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Большая российская энциклопедия (научное издательство «Большая российская энциклопедия»)",
   "title": "Бородинское сражение 1812 // Большая российская энциклопедия: научно-образовательный портал (bigenc.ru)",
-  "year": 1812,
   "url": "https://bigenc.ru/c/borodinskoe-srazhenie-1812-f96ce2",
   "host": "official_site"
  },
@@ -175,24 +132,6 @@
   "authorOrInstitution": "Большая российская энциклопедия",
   "title": "Багратион Пётр Иванович — Большая российская энциклопедия (электронная версия, bigenc.ru)",
   "url": "https://bigenc.ru/c/bagration-piotr-ivanovich-086489",
-  "host": "official_site"
- },
- {
-  "id": "bolshaya-rossiiskaya-entsikl-4cc12c",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "Большая российская энциклопедия",
-  "title": "Отечественная война 1812 // Большая российская энциклопедия: научно-образовательный портал (bigenc.ru)",
-  "year": 1812,
-  "url": "https://bigenc.ru/c/otechestvennaia-voina-1812-30a318",
-  "host": "official_site"
- },
- {
-  "id": "bolshaya-rossiiskaya-entsikl-631d86",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "Большая российская энциклопедия",
-  "title": "Отечественная война 1812 — Большая российская энциклопедия (электронная версия, bigenc.ru)",
-  "year": 1812,
-  "url": "https://bigenc.ru/c/otechestvennaia-voina-1812-30a318",
   "host": "official_site"
  },
  {
@@ -212,38 +151,10 @@
   "host": "official_site"
  },
  {
-  "id": "bolshaya-rossiiskaya-entsikl-99a870",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "Большая российская энциклопедия",
-  "title": "Бородинское сражение 1812 — Большая российская энциклопедия (электронная версия, bigenc.ru)",
-  "year": 1812,
-  "url": "https://bigenc.ru/c/borodinskoe-srazhenie-1812-f96ce2",
-  "host": "official_site"
- },
- {
-  "id": "bolshaya-rossiiskaya-entsikl-badaae",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "Большая российская энциклопедия",
-  "title": "«Отечественная война 1812», электронная версия БРЭ (bigenc.ru)",
-  "year": 1812,
-  "url": "https://bigenc.ru/c/otechestvennaia-voina-1812-30a318",
-  "host": "official_site"
- },
- {
-  "id": "bolshaya-rossiiskaya-entsikl-c324e0",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "Большая российская энциклопедия",
-  "title": "Корфу штурм 1799",
-  "year": 1799,
-  "url": "https://old.bigenc.ru/military_science/text/2100526",
-  "host": "official_site"
- },
- {
   "id": "bolshaya-rossiiskaya-entsikl-d5fd75",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Большая российская энциклопедия",
   "title": "«Отечественная война 1812», электронная версия БРЭ (bigenc.ru); автор и дата на странице не показаны",
-  "year": 1812,
   "url": "https://bigenc.ru/c/otechestvennaia-voina-1812-30a318",
   "host": "official_site"
  },
@@ -252,7 +163,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Большая российская энциклопедия",
   "title": "Освободительная война 1813",
-  "year": 1813,
   "url": "https://bigenc.ru/c/osvoboditel-naia-voina-1813-1c2cf1",
   "host": "official_site"
  },
@@ -261,7 +171,6 @@
   "sourceType": "archival_doc",
   "authorOrInstitution": "Brossais Du Perray",
   "title": "Remarques et anecdotes sur le château de la Bastille, suivies d’un détail historique du siège, de la prise & de la démolition de cette forteresse. Paris: Grange, 1789 (экземпляр Newberry Library, копия Internet Archive)",
-  "year": 1789,
   "url": "https://archive.org/details/case_frc_15445",
   "host": "facsimile"
  },
@@ -270,15 +179,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Christophe Pommier, docteur en histoire, conservateur-adjoint, département Artillerie, Musée de l'Armée (Fondation Napoléon, napoleon.org)",
   "title": "«Le système Gribeauval», napoleon.org, Histoire des deux Empires (по метаданным страницы — изменена 11 сентября 2025)",
-  "year": 2025,
-  "url": "https://www.napoleon.org/histoire-des-2-empires/articles/le-systeme-gribeauval/",
-  "host": "academic_edition"
- },
- {
-  "id": "christophe-pommier-mus-e-de-e98940",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "Christophe Pommier (Musée de l'Armée) — napoleon.org",
-  "title": "«Le système Gribeauval», napoleon.org, Histoire des deux Empires",
   "url": "https://www.napoleon.org/histoire-des-2-empires/articles/le-systeme-gribeauval/",
   "host": "academic_edition"
  },
@@ -287,7 +187,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Д. Г. Целорунго; Государственный Бородинский военно-исторический музей-заповедник (borodino.ru)",
   "title": "Численность и потери соединений и воинских частей 2-й Западной армии в Бородинском сражении 24–26 августа 1812 г. (PDF статьи на сайте музея-заповедника, загружен 2023; выходные данные сборника в файле не показаны)",
-  "year": 2023,
   "url": "https://www.borodino.ru/wp-content/uploads/2023/09/3.-TSelorungo.pdf",
   "host": "museum"
  },
@@ -319,30 +218,12 @@
   "host": "facsimile"
  },
  {
-  "id": "d-p-buturlin-be46f6",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "Д. П. Бутурлин",
-  "title": "История нашествия императора Наполеона на Россию в 1812 году. Ч. 1. СПб., 1837",
-  "year": 1837,
-  "url": "https://archive.org/details/IstorijanashestvijaimperatoraNapoleonana71",
-  "host": "facsimile"
- },
- {
   "id": "d-planket-barton-d-plunket-b-32f513",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Д. Планкет Бартон (D. Plunket Barton)",
   "title": "Bernadotte and Napoleon, 1763–1810. London: J. Murray, 1921",
   "year": 1921,
   "url": "https://archive.org/details/cu31924028418527",
-  "host": "facsimile"
- },
- {
-  "id": "e-labom-eug-ne-labaume-kapit-c190df",
-  "sourceType": "memoir",
-  "authorOrInstitution": "Э. Лабом (Eugène Labaume), капитан-географ штаба 4-го корпуса",
-  "title": "Relation circonstanciée de la campagne de Russie. Paris: Panckoucke, 1814",
-  "year": 1814,
-  "url": "https://archive.org/details/relationcircons00laba",
   "host": "facsimile"
  },
  {
@@ -368,7 +249,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Fernand Beaucour (Revue du Souvenir Napoléonien, n° 257, janvier 1971, p. 41-42; napoleon.org)",
   "title": "BEAUHARNAIS, Eugène de, (1781-1824), vice-roi d'Italie",
-  "year": 1824,
   "url": "https://www.napoleon.org/histoire-des-2-empires/biographies/beauharnais-eugene-de-1783-1824-vice-roi-ditalie/",
   "host": "academic_edition"
  },
@@ -377,16 +257,7 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Fondation Napoléon",
   "title": "TORMASOV, Alexander Petrovich, comte (1752-1819), général russe (napoleon.org)",
-  "year": 1819,
   "url": "https://www.napoleon.org/histoire-des-2-empires/biographies/tormasov-alexander-petrovich-comte-1752-1819-general-russe/",
-  "host": "academic_edition"
- },
- {
-  "id": "fondation-napol-on-7e4d92",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "Fondation Napoléon",
-  "title": "Napoleon's Russian campaign: From the Niemen to Moscow (napoleon.org, раздел Timelines)",
-  "url": "https://www.napoleon.org/en/history-of-the-two-empires/timelines/napoleons-russian-campaign/",
   "host": "academic_edition"
  },
  {
@@ -394,7 +265,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Fondation Napoléon",
   "title": "1812 La Campagne de Russie : 2 : De Borodino à Moscou (napoleon.org, раздел Chronologies)",
-  "year": 1812,
   "url": "https://www.napoleon.org/histoire-des-2-empires/chronologies/1812-la-campagne-de-russie-2-de-borodino-a-moscou/",
   "host": "academic_edition"
  },
@@ -419,8 +289,7 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Fondation Napoléon (автор не указан; обновлено в июне 2025)",
   "title": "MURAT, Joachim, (1767-1815), maréchal, roi de Naples — биография (napoleon.org)",
-  "year": 1815,
-  "url": "https://www.napoleon.org/histoire-des-2-empires/biographies/murat-joachim-1767-1815-marechal-roi-de-naples/.",
+  "url": "https://www.napoleon.org/histoire-des-2-empires/biographies/murat-joachim-1767-1815-marechal-roi-de-naples/",
   "host": "academic_edition"
  },
  {
@@ -444,7 +313,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Fondation Napoléon (napoleon.org)",
   "title": "Napoleon's Russian Campaign: The Retreat (хронология на сайте фонда; подпись «ES, January 2015»)",
-  "year": 2015,
   "url": "https://www.napoleon.org/en/history-of-the-two-empires/timelines/napoleons-russian-campaign-the-retreat/",
   "host": "academic_edition"
  },
@@ -461,7 +329,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Fondation Napoléon (napoleon.org); автор хроники не назван",
   "title": "Napoleon's Russian campaign: From the Niemen to Moscow (хроника, napoleon.org, © Fondation Napoléon 2026)",
-  "year": 2026,
   "url": "https://www.napoleon.org/en/history-of-the-two-empires/timelines/napoleons-russian-campaign/",
   "host": "academic_edition"
  },
@@ -470,7 +337,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Fondation Napoléon (Париж)",
   "title": "Wellington, Arthur Wellesley, lord (1769–1852), général anglais",
-  "year": 1852,
   "url": "https://www.napoleon.org/histoire-des-2-empires/biographies/wellington-arthur-wellesley-lord-1769-1852-general-anglais/",
   "host": "academic_edition"
  },
@@ -479,7 +345,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Fondation Napoléon (Париж)",
   "title": "Yorck von Wartenburg, Johan David Ludwig, comte (1759–1830), général",
-  "year": 1830,
   "url": "https://www.napoleon.org/histoire-des-2-empires/biographies/yorck-von-wartenburg-johan-david-ludwig-comte-1759-1830-general/",
   "host": "academic_edition"
  },
@@ -488,7 +353,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Fondation Napoléon (Париж)",
   "title": "Metternich-Winneburg, Clément-Wenceslas-Lothaire, prince de (1773–1859), diplomate et homme politique autrichien",
-  "year": 1859,
   "url": "https://www.napoleon.org/histoire-des-2-empires/biographies/metternich-winneburg-clement-wenceslas-lothaire-prince-de-1773-1859-diplomate-homme-politique-autrichien/",
   "host": "academic_edition"
  },
@@ -501,20 +365,10 @@
   "host": "academic_edition"
  },
  {
-  "id": "fondation-napol-on-parizh-7fb618",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "Fondation Napoléon (Париж)",
-  "title": "Moreau, Jean-Victor (1763–1813), général",
-  "year": 1813,
-  "url": "https://www.napoleon.org/histoire-des-2-empires/biographies/moreau-jean-victor-1763-1813-general",
-  "host": "academic_edition"
- },
- {
   "id": "fondation-napol-on-parizh-98b9a2",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Fondation Napoléon (Париж)",
   "title": "Metternich-Winneburg-zu Beilstein, Clemens Wenzel Lothar, Graf von (1773–1859)",
-  "year": 1859,
   "url": "https://www.napoleon.org/en/history-of-the-two-empires/biographies/metternich-winneburg-zu-beilstein-clemens-wenzel-lothar-graf-von-1773-1859/",
   "host": "academic_edition"
  },
@@ -527,19 +381,10 @@
   "host": "academic_edition"
  },
  {
-  "id": "fondation-napol-on-parizh-c4ea94",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "Fondation Napoléon (Париж)",
-  "title": "Macdonald, Etienne-Jacques-Joseph-Alexandre",
-  "url": "https://www.napoleon.org/en/history-of-the-two-empires/biographies/macdonald-etienne-jacques-joseph-alexandre/",
-  "host": "academic_edition"
- },
- {
   "id": "fondation-napol-on-parizh-ff1b7f",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Fondation Napoléon (Париж)",
   "title": "Yorck von Wartenburg, Johann David Ludwig, Count (1759–1830), Prussian general",
-  "year": 1830,
   "url": "https://www.napoleon.org/en/history-of-the-two-empires/biographies/yorck-von-wartenburg-johann-david-ludwig-count-1759-1830-prussian-general/",
   "host": "academic_edition"
  },
@@ -548,7 +393,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Fondation Napoléon (по: Dictionary of the Napoleonic Wars, ed. S. Pope, London: Collins, 1999)",
   "title": "DAVOUT, Louis Nicolas (10 May 1770 – 1 June 1823) — биография (napoleon.org)",
-  "year": 1823,
   "url": "https://www.napoleon.org/en/history-of-the-two-empires/biographies/davout-louis-nicolas/",
   "host": "academic_edition"
  },
@@ -566,7 +410,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "François-Guy Hourtoulle (Fondation Napoléon, napoleon.org)",
   "title": "NEY (Michel, duc d'Elchingen, prince de la Moskowa), 1769-1815, maréchal — notice du Dictionnaire Napoléon, sous la dir. de J. Tulard (Paris, Fayard)",
-  "year": 1815,
   "url": "https://www.napoleon.org/histoire-des-2-empires/biographies/ney-michel-duc-delchingen-prince-de-la-moskowa-1769-1815-marechal/",
   "host": "academic_edition"
  },
@@ -579,20 +422,10 @@
   "host": "academic_edition"
  },
  {
-  "id": "fran-ois-houdecek-fondation-eb4fff",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "François Houdecek (Fondation Napoléon)",
-  "title": "«Le paquetage du fantassin napoléonien», napoleon.org, Histoire des deux Empires (страница изменена 1 сентября 2023)",
-  "year": 2023,
-  "url": "https://www.napoleon.org/histoire-des-2-empires/articles/le-paquetage-du-fantassin-napoleonien",
-  "host": "academic_edition"
- },
- {
   "id": "francis-ley-trans-l-s-fondat-b1975b",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Francis Ley (trans. L.S.), Fondation Napoléon",
   "title": "Alexander I (1777-1825), Russian Tsar 1801-1825 — биография (napoleon.org)",
-  "year": 1825,
   "url": "https://www.napoleon.org/en/history-of-the-two-empires/biographies/alexander-i/",
   "host": "academic_edition"
  },
@@ -601,7 +434,6 @@
   "sourceType": "archival_doc",
   "authorOrInstitution": "Главная квартира Великой армии (официальный бюллетень)",
   "title": "18e Bulletin de la Grande Armée (Можайск, сентябрь 1812) — печатный экземпляр, цифровая библиотека Словении dLib.si (URN:NBN:SI:doc-FYXFOUQG)",
-  "year": 1812,
   "url": "https://www.dlib.si/stream/URN:NBN:SI:doc-FYXFOUQG/5a74bc42-c57c-460b-87dc-abfb95c0c2cf/PDF",
   "host": "academic_edition"
  },
@@ -617,7 +449,6 @@
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Государственный Эрмитаж (запись музея на платформе Google Arts & Culture)",
   "title": "Portrait of General Pyotr Bagration (1765-1812)",
-  "year": 1812,
   "url": "https://artsandculture.google.com/asset/ygHN86tiCCQx4g",
   "host": "academic_edition"
  },
@@ -634,7 +465,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Hamish Davey-Wright (trad. E. Papot, I. Delage); Fondation Napoléon (napoleon.org)",
   "title": "1812 La Campagne de Russie : 1 : De la diplomatie au passage du Niémen (chronologie, juin 2012)",
-  "year": 2012,
   "url": "https://www.napoleon.org/histoire-des-2-empires/chronologies/1812-la-campagne-de-russie-1-de-la-diplomatie-au-passage-du-niemen/",
   "host": "academic_edition"
  },
@@ -706,7 +536,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Jérémie Benoît; Fondation Napoléon (napoleon.org)",
   "title": "« La bataille de la Moskowa par le général baron Lejeune » // Revue du Souvenir Napoléonien, n° 455–456, décembre 2004, p. 45–54 (перепечатка на napoleon.org)",
-  "year": 2004,
   "url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-bataille-de-la-moskowa-par-le-general-baron-lejeune/",
   "host": "academic_edition"
  },
@@ -715,7 +544,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Jacques Garnier (notice du Dictionnaire Napoléon, sous la dir. de J. Tulard, 1989; napoleon.org)",
   "title": "MACDONALD, Etienne-Jacques-Joseph-Alexandre (1765-1840). Duc de Tarente, maréchal",
-  "year": 1840,
   "url": "https://www.napoleon.org/histoire-des-2-empires/biographies/macdonald-etienne-jacques-joseph-alexandre-1765-1840-duc-de-tarente-marechal",
   "host": "academic_edition"
  },
@@ -728,47 +556,10 @@
   "host": "academic_edition"
  },
  {
-  "id": "jean-fran-ois-brun-fondation-fc6a8d",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "Jean-François Brun, Fondation Napoléon",
-  "title": "«La Garde impériale : la gloire jusqu'au tombeau (4/4)», napoleon.org, сентябрь 2025",
-  "year": 2025,
-  "url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-garde-imperiale-lorgueil-du-bonnet-a-poil-4-5/",
-  "host": "academic_edition"
- },
- {
-  "id": "jean-fran-ois-brun-universit-02c666",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "Jean-François Brun (Université de Saint-Étienne), Fondation Napoléon",
-  "title": "«La Garde impériale : la gloire jusqu'au tombeau (4/4)», napoleon.org, Histoire des deux Empires, сентябрь 2025",
-  "year": 2025,
-  "url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-garde-imperiale-lorgueil-du-bonnet-a-poil-4-5/",
-  "host": "academic_edition"
- },
- {
-  "id": "jean-fran-ois-brun-universit-494143",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "Jean-François Brun (Université de Saint-Étienne), Fondation Napoléon",
-  "title": "«La Garde impériale : la gloire jusqu'au tombeau (4/4)», napoleon.org, сентябрь 2025",
-  "year": 2025,
-  "url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-garde-imperiale-lorgueil-du-bonnet-a-poil-4-5/",
-  "host": "academic_edition"
- },
- {
-  "id": "jean-fran-ois-brun-universit-d7494c",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "Jean-François Brun (Université de Saint-Étienne), Fondation Napoléon",
-  "title": "«La Garde impériale : la gloire jusqu'au tombeau (4/4)», napoleon.org, Histoire des deux Empires, опубликовано в сентябре 2025",
-  "year": 2025,
-  "url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-garde-imperiale-lorgueil-du-bonnet-a-poil-4-5/",
-  "host": "academic_edition"
- },
- {
   "id": "jean-fran-ois-brun-universit-e0f030",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Jean-François Brun (Université de Saint-Étienne), Fondation Napoléon",
   "title": "«La Garde impériale : un outil de guerre (2/4)», napoleon.org, Histoire des deux Empires, mise en ligne juin 2025",
-  "year": 2025,
   "url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-garde-imperiale-un-outil-de-guerre-2/",
   "host": "academic_edition"
  },
@@ -777,7 +568,6 @@
   "sourceType": "map_dataset",
   "authorOrInstitution": "Х. М. Рот (Christoph Melchior Roth); экземпляр Библиотеки Конгресса",
   "title": "Новой план столичнаго города и крепости Санктпетербурга. Nouveau plan de la ville et de la forteresse de St. Pétersbourg. 1776 (LOC 77695833)",
-  "year": 1776,
   "url": "https://www.loc.gov/item/77695833/",
   "host": "academic_edition"
  },
@@ -804,7 +594,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Lieutenant-colonel Rémi Scarpa; сайт «Chemins de mémoire» Министерства вооружённых сил Франции",
   "title": "«Bérézina 1812, victoire sur le drapeau du 126e RI», рубрика «Tradition», с. 17–18 (PDF на cheminsdememoire.gouv.fr; название и дата издания на страницах не указаны, позже июня 2013 г.)",
-  "year": 2013,
   "url": "https://www.cheminsdememoire.gouv.fr/sites/default/files/2022-08/Berezina.pdf",
   "host": "academic_edition"
  },
@@ -822,7 +611,7 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "М. Белан (Оксфордский университет); И. Ю. Лапина (РГПУ им. А. И. Герцена); Большая российская энциклопедия",
   "title": "М. Белан. Сбор ополчений 1806–1812 годов в контексте социальных отношений (Санкт-Петербургская и Московская губернии) // Quaestio Rossica. 2022. Т. 10, № 3. С. 884–902 (DOI 10.15826/qr.2022.3.707); И. Ю. Лапина. Социально-классовый состав земского ополчения России 1812–1814 годов (на примере ополчений 3-го округа) // Известия РГПУ им. А. И. Герцена (серия «История, социология»), с. 214–220; БРЭ, «Отечественная война 1812»",
-  "year": 1812,
+  "year": 2022,
   "url": "https://publications.hse.ru/pubs/share/direct/861500288.pdf",
   "host": "academic_edition"
  },
@@ -845,46 +634,10 @@
   "host": "facsimile"
  },
  {
-  "id": "m-i-bogdanovich-6643dd",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "М. И. Богданович",
-  "title": "История царствования императора Александра I и России в его время. Т. 3. СПб., 1869",
-  "year": 1869,
-  "url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand75",
-  "host": "facsimile"
- },
- {
-  "id": "m-i-bogdanovich-7425f1",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "М. И. Богданович",
-  "title": "История Отечественной войны 1812 года, по достоверным источникам. Т. 3. СПб., 1860",
-  "year": 1860,
-  "url": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo58",
-  "host": "facsimile"
- },
- {
   "id": "m-i-bogdanovich-8a2ec2",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "М. И. Богданович",
   "title": "История Отечественной войны 1812 года, по достоверным источникам. Т. 1. СПб., 1859",
-  "year": 1859,
-  "url": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo66",
-  "host": "facsimile"
- },
- {
-  "id": "m-i-bogdanovich-cd90f2",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "М. И. Богданович",
-  "title": "История царствования императора Александра I и России в его время. Т. 4. СПб., 1869",
-  "year": 1869,
-  "url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand60",
-  "host": "facsimile"
- },
- {
-  "id": "m-i-bogdanovich-d2f0ce",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "М. И. Богданович",
-  "title": "История Отечественной войны 1812 года, по достоверным источникам. Т. 1. СПб., 1859 (по скану на archive.org)",
   "year": 1859,
   "url": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo66",
   "host": "facsimile"
@@ -903,7 +656,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Marc Allégret (Fondation Napoléon, napoleon.org)",
   "title": "SCHWARZENBERG (1771-1820), Karl Philip von, prince",
-  "year": 1820,
   "url": "https://www.napoleon.org/histoire-des-2-empires/biographies/schwarzenberg-1771-1820-karl-philip-von-prince/",
   "host": "academic_edition"
  },
@@ -912,7 +664,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Marc Oudinot (notice du Dictionnaire Napoléon, Paris, Fayard, 1999; napoleon.org)",
   "title": "OUDINOT, Nicolas-Charles, duc de Reggio, (1767-1847), maréchal",
-  "year": 1847,
   "url": "https://www.napoleon.org/histoire-des-2-empires/biographies/oudinot-nicolas-charles-duc-de-reggio-1767-1847-marechal/",
   "host": "academic_edition"
  },
@@ -921,7 +672,7 @@
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Musée de l'Armée – Hôtel des Invalides (запись музея на Google Arts & Culture)",
   "title": "«Shako d'officier de fusilier du 114e régiment d'infanterie», Au désir de plaire (Bordeaux), 1813; покупка 12 февраля 1952 г.",
-  "year": 1952,
+  "year": 1813,
   "url": "https://artsandculture.google.com/asset/shako-d-officier-de-fusilier-du-114e-régiment-d-infanterie-au-désir-de-plaire-manufacturer/xAFZm8RqCg-Nmw",
   "host": "academic_edition"
  },
@@ -930,17 +681,7 @@
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Musée de l'Armée – Hôtel des Invalides (запись музея на Google Arts & Culture)",
   "title": "«Cuirasse de cuirassier 2e modèle 1810», Zuderell (fourbisseur), Paris; поступление 4 апреля 1973 г. (публичные торги)",
-  "year": 1973,
   "url": "https://artsandculture.google.com/asset/cuirasse-de-cuirassier-2e-mod%C3%A8le-1810-zuderell-furbisher/GQFH-SLepFq-9w?hl=fr",
-  "host": "academic_edition"
- },
- {
-  "id": "mus-e-de-l-arm-e-h-tel-des-i-2d5d71",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Musée de l'Armée – Hôtel des Invalides (Google Arts & Culture)",
-  "title": "«Shako d'officier de fusilier du 114e régiment d'infanterie», 1813",
-  "year": 1813,
-  "url": "https://artsandculture.google.com/asset/shako-d-officier-de-fusilier-du-114e-régiment-d-infanterie-au-désir-de-plaire-manufacturer/xAFZm8RqCg-Nmw",
   "host": "academic_edition"
  },
  {
@@ -948,40 +689,6 @@
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Musée de l'Armée – Hôtel des Invalides (Google Arts & Culture)",
   "title": "«Le Drôle, 12-pound campaign cannon, Gribeauval system»",
-  "url": "https://artsandculture.google.com/asset/le-drôle-12-pound-campaign-cannon-gribeauval-system-crucy-smelter/EwHKKkCzffuUhg",
-  "host": "academic_edition"
- },
- {
-  "id": "mus-e-de-l-arm-e-h-tel-des-i-3bde4d",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Musée de l'Armée – Hôtel des Invalides (запись музея на Google Arts & Culture)",
-  "title": "«Le Drôle, 12-pound campaign cannon, Gribeauval system», fondeur Crucy, Strasbourg",
-  "url": "https://artsandculture.google.com/asset/le-drôle-12-pound-campaign-cannon-gribeauval-system-crucy-smelter/EwHKKkCzffuUhg",
-  "host": "academic_edition"
- },
- {
-  "id": "mus-e-de-l-arm-e-h-tel-des-i-705d66",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Musée de l'Armée – Hôtel des Invalides (Google Arts & Culture)",
-  "title": "«Cuirasse de cuirassier 2e modèle 1810»",
-  "year": 1810,
-  "url": "https://artsandculture.google.com/asset/cuirasse-de-cuirassier-2e-mod%C3%A8le-1810-zuderell-furbisher/GQFH-SLepFq-9w?hl=fr",
-  "host": "academic_edition"
- },
- {
-  "id": "mus-e-de-l-arm-e-h-tel-des-i-d46ac3",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Musée de l'Armée – Hôtel des Invalides (запись музея на Google Arts & Culture)",
-  "title": "«Cuirasse de cuirassier 2e modèle 1810», Zuderell (fourbisseur), Paris",
-  "year": 1810,
-  "url": "https://artsandculture.google.com/asset/cuirasse-de-cuirassier-2e-mod%C3%A8le-1810-zuderell-furbisher/GQFH-SLepFq-9w?hl=fr",
-  "host": "academic_edition"
- },
- {
-  "id": "mus-e-de-l-arm-e-h-tel-des-i-e3e7e7",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Musée de l'Armée – Hôtel des Invalides (запись музея на Google Arts & Culture)",
-  "title": "«Le Drôle, 12-pound campaign cannon, Gribeauval system», Crucy (Smelter), Strasbourg",
   "url": "https://artsandculture.google.com/asset/le-drôle-12-pound-campaign-cannon-gribeauval-system-crucy-smelter/EwHKKkCzffuUhg",
   "host": "academic_edition"
  },
@@ -998,7 +705,6 @@
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Musée de l'Armée (Paris)",
   "title": "Fiche objet «Le fusil d'infanterie modèle 1777» (support de visite, parcours Louis XIV – Napoléon Bonaparte)",
-  "year": 1777,
   "url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_fusil-1777.pdf",
   "host": "museum"
  },
@@ -1007,16 +713,7 @@
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Musée de l'Armée (Paris)",
   "title": "Fiche objet «Habit de général de division porté par Bonaparte à la bataille de Marengo, 14 juin 1800» (fabriqué entre 1798 et 1800), ressources pédagogiques 2026",
-  "year": 2026,
   "url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Habit_General_DivisionVF26.pdf",
-  "host": "museum"
- },
- {
-  "id": "mus-e-de-l-arm-e-paris-1fcbe9",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Musée de l'Armée (Paris)",
-  "title": "Livret de l'exposition «Napoléon stratège» (Paris, Musée de l'Armée), glossaire et notice «Wagram»",
-  "url": "https://www.musee-armee.fr/expoNapoleonStratege/docs/MA-livret-napoleon-strategeFR.pdf",
   "host": "museum"
  },
  {
@@ -1024,16 +721,7 @@
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Musée de l'Armée (Paris)",
   "title": "Fiche objet «Habit, cuirasse» — cuirasse du 2e régiment des carabiniers (Antoine Fauveau), ressources pédagogiques 2026",
-  "year": 2026,
   "url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Habit_Cuirasse_FauveauVF26.pdf",
-  "host": "museum"
- },
- {
-  "id": "mus-e-de-l-arm-e-paris-61c553",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Musée de l'Armée (Paris)",
-  "title": "Livret de l'exposition «Napoléon stratège» (Paris, Musée de l'Armée), glossaire et notices des batailles",
-  "url": "https://www.musee-armee.fr/expoNapoleonStratege/docs/MA-livret-napoleon-strategeFR.pdf",
   "host": "museum"
  },
  {
@@ -1041,16 +729,7 @@
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Musée de l'Armée (Paris)",
   "title": "Fiche objet «Chapeau, habit, veste» de Napoléon Ier, ressources pédagogiques 2026",
-  "year": 2026,
   "url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Chapeau_Habit_veste.pdf",
-  "host": "museum"
- },
- {
-  "id": "mus-e-de-l-arm-e-paris-7afe4f",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Musée de l'Armée (Paris)",
-  "title": "Fiche objet «Habit de général de division»",
-  "url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Habit_General_DivisionVF26.pdf",
   "host": "museum"
  },
  {
@@ -1058,43 +737,7 @@
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Musée de l'Armée (Paris)",
   "title": "Fiche objet: modèle réduit de voiture-pièce de campagne de 4, modèle 1764, du système Gribeauval, à l'échelle 1/4 (support de visite, parcours Louis XIV – Napoléon Bonaparte)",
-  "year": 1764,
   "url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_artill-gribeauval.pdf",
-  "host": "museum"
- },
- {
-  "id": "mus-e-de-l-arm-e-paris-9e0288",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Musée de l'Armée (Paris)",
-  "title": "Fiche objet «Habit de général de division» (porté par Bonaparte à la bataille de Marengo), ressources pédagogiques 2026",
-  "year": 2026,
-  "url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Habit_General_DivisionVF26.pdf",
-  "host": "museum"
- },
- {
-  "id": "mus-e-de-l-arm-e-paris-9ee1e3",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Musée de l'Armée (Paris)",
-  "title": "Fiche objet «Chapeau, habit, veste» de Napoléon Ier",
-  "url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Chapeau_Habit_veste.pdf",
-  "host": "museum"
- },
- {
-  "id": "mus-e-de-l-arm-e-paris-a6029a",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Musée de l'Armée (Paris)",
-  "title": "Fiche objet: modèle réduit de voiture-pièce de campagne de 4, modèle 1764, du système Gribeauval, à l'échelle 1/4 (support de visite)",
-  "year": 1764,
-  "url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_artill-gribeauval.pdf",
-  "host": "museum"
- },
- {
-  "id": "mus-e-de-l-arm-e-paris-ae0453",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Musée de l'Armée (Paris)",
-  "title": "Fiche objet «Le fusil d'infanterie modèle 1777»",
-  "year": 1777,
-  "url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_fusil-1777.pdf",
   "host": "museum"
  },
  {
@@ -1106,60 +749,10 @@
   "host": "museum"
  },
  {
-  "id": "mus-e-de-l-arm-e-paris-e690bd",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Musée de l'Armée (Paris)",
-  "title": "Fiche objet: modèle réduit de voiture-pièce de campagne de 4, système Gribeauval",
-  "url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_artill-gribeauval.pdf",
-  "host": "museum"
- },
- {
-  "id": "mus-e-de-l-arm-e-paris-f1ad54",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Musée de l'Armée (Paris)",
-  "title": "Livret de l'exposition «Napoléon stratège» (Paris, Musée de l'Armée), glossaire et notice «Moskowa»",
-  "url": "https://www.musee-armee.fr/expoNapoleonStratege/docs/MA-livret-napoleon-strategeFR.pdf",
-  "host": "museum"
- },
- {
-  "id": "mus-e-de-l-arm-e-paris-f786d4",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Musée de l'Armée (Paris)",
-  "title": "Fiche objet «Habit, cuirasse» (Antoine Fauveau)",
-  "url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Habit_Cuirasse_FauveauVF26.pdf",
-  "host": "museum"
- },
- {
-  "id": "mus-e-de-l-arm-e-paris-ff4378",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Musée de l'Armée (Paris)",
-  "title": "Livret-jeux «Grenadier» (activité jeune public) — о манекене «grenadier à pied de la Garde impériale sous le règne de Napoléon Ier»",
-  "url": "https://www.musee-armee.fr/fileadmin/user_upload/Livrets_Jeux/activite-jeux-Grenadier.pdf",
-  "host": "museum"
- },
- {
-  "id": "mus-e-de-l-arm-e-paris-fonda-bfd8dd",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Musée de l'Armée (Paris); Fondation Napoléon",
-  "title": "Livret-jeux «Grenadier»; J.-F. Brun, «La Garde impériale : la gloire jusqu'au tombeau (4/4)»",
-  "url": "https://www.musee-armee.fr/fileadmin/user_upload/Livrets_Jeux/activite-jeux-Grenadier.pdf",
-  "host": "museum"
- },
- {
-  "id": "mus-e-de-l-arm-e-paris-jean-cc0309",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Musée de l'Armée (Paris); Jean-François Brun (Fondation Napoléon)",
-  "title": "Livret-jeux «Grenadier»; J.-F. Brun, «La Garde impériale : la gloire jusqu'au tombeau (4/4)», napoleon.org, сентябрь 2025",
-  "year": 2025,
-  "url": "https://www.musee-armee.fr/fileadmin/user_upload/Livrets_Jeux/activite-jeux-Grenadier.pdf",
-  "host": "museum"
- },
- {
   "id": "muzei-moskovskogo-kremlya-082db2",
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Музеи Московского Кремля",
   "title": "Collection online: «Howitzer ‘Millezimo’ (tube). 1804»",
-  "year": 1804,
   "url": "https://collectiononline.kreml.ru/en/entity/OBJECT/24998",
   "host": "museum"
  },
@@ -1168,16 +761,6 @@
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Музеи Московского Кремля",
   "title": "Collection online, запись «Cannon (barrel). 1800»",
-  "year": 1800,
-  "url": "https://collectiononline.kreml.ru/en/entity/OBJECT/24676",
-  "host": "museum"
- },
- {
-  "id": "muzei-moskovskogo-kremlya-52cc29",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Музеи Московского Кремля",
-  "title": "Collection online: «Cannon (barrel). 1800»",
-  "year": 1800,
   "url": "https://collectiononline.kreml.ru/en/entity/OBJECT/24676",
   "host": "museum"
  },
@@ -1186,7 +769,6 @@
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Музеи Московского Кремля",
   "title": "Collection online: «Cannon. 1792»",
-  "year": 1792,
   "url": "https://collectiononline.kreml.ru/en/entity/OBJECT/25220",
   "host": "museum"
  },
@@ -1195,62 +777,7 @@
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Музеи Московского Кремля",
   "title": "Collection online, запись «Sabre and scabbard. 1810-s; blade - 1812»",
-  "year": 1812,
   "url": "https://collectiononline.kreml.ru/en/entity/OBJECT/1105",
-  "host": "museum"
- },
- {
-  "id": "muzei-moskovskogo-kremlya-795a3a",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Музеи Московского Кремля",
-  "title": "Collection online: «Sabre and scabbard. 1810-s; blade - 1812»",
-  "year": 1812,
-  "url": "https://collectiononline.kreml.ru/en/entity/OBJECT/1105",
-  "host": "museum"
- },
- {
-  "id": "muzei-moskovskogo-kremlya-8618db",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Музеи Московского Кремля",
-  "title": "Collection online, запись «Howitzer ‘Millezimo’ (tube). 1804»",
-  "year": 1804,
-  "url": "https://collectiononline.kreml.ru/en/entity/OBJECT/24998",
-  "host": "museum"
- },
- {
-  "id": "muzei-moskovskogo-kremlya-a742b4",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Музеи Московского Кремля",
-  "title": "Collection online: «Howitzer ‘Millezimo’ (tube). 1804», Italy, Turin; bronze",
-  "year": 1804,
-  "url": "https://collectiononline.kreml.ru/en/entity/OBJECT/24998",
-  "host": "museum"
- },
- {
-  "id": "muzei-moskovskogo-kremlya-afbbf6",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Музеи Московского Кремля",
-  "title": "Collection online, запись «Cannon. 1792»",
-  "year": 1792,
-  "url": "https://collectiononline.kreml.ru/en/entity/OBJECT/25220",
-  "host": "museum"
- },
- {
-  "id": "muzei-moskovskogo-kremlya-d75740",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Музеи Московского Кремля",
-  "title": "Collection online: «Cannon. 1792», France, Paris; bronze, iron",
-  "year": 1792,
-  "url": "https://collectiononline.kreml.ru/en/entity/OBJECT/25220",
-  "host": "museum"
- },
- {
-  "id": "muzei-moskovskogo-kremlya-f5d210",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Музеи Московского Кремля",
-  "title": "Collection online: «Cannon (barrel). 1800», Wurttemberg; bronze",
-  "year": 1800,
-  "url": "https://collectiononline.kreml.ru/en/entity/OBJECT/24676",
   "host": "museum"
  },
  {
@@ -1258,7 +785,6 @@
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Музей-панорама «Бородинская битва» (Москва)",
   "title": "1812 год на карте Российской Империи: виртуальная выставка (© 2011). Раздел «В лучах бессмертия» (Красный)",
-  "year": 2011,
   "url": "https://www.1812panorama.ru/virtual/krasny.html",
   "host": "museum"
  },
@@ -1267,7 +793,6 @@
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Музей-панорама «Бородинская битва» (Москва)",
   "title": "1812 год на карте Российской Империи: виртуальная выставка (© 2011). Раздел «…Где остановилось завоевание мира…» (Малоярославец)",
-  "year": 2011,
   "url": "https://www.1812panorama.ru/virtual/maloiarosl.html",
   "host": "museum"
  },
@@ -1276,7 +801,6 @@
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Музей-панорама «Бородинская битва» (Москва)",
   "title": "1812 год на карте Российской Империи: виртуальная выставка (© 2011). Раздел «…Самый ужасный эпизод…» (Березина)",
-  "year": 2011,
   "url": "https://www.1812panorama.ru/virtual/berezina.html",
   "host": "museum"
  },
@@ -1285,7 +809,6 @@
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Музей-панорама «Бородинская битва» (Москва)",
   "title": "1812 год на карте Российской Империи: виртуальная выставка (© 2011). Раздел «Погибель войск его...» (Неман)",
-  "year": 2011,
   "url": "https://www.1812panorama.ru/virtual/neman-fin.html",
   "host": "museum"
  },
@@ -1294,7 +817,6 @@
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Музей-панорама «Бородинская битва» (Москва)",
   "title": "1812 год на карте Российской Империи: виртуальная выставка (© 2011). Раздел «…Уже нет ни единого врага на лице земли нашей…» (Вильна)",
-  "year": 2011,
   "url": "https://www.1812panorama.ru/virtual/vilna-fin.html",
   "host": "museum"
  },
@@ -1303,7 +825,6 @@
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Музей-панорама «Бородинская битва» (Москва)",
   "title": "1812 год на карте Российской Империи: виртуальная выставка (© 2011). Раздел «Врата Москвы» (Смоленск)",
-  "year": 2011,
   "url": "https://www.1812panorama.ru/virtual/smolensk.html",
   "host": "museum"
  },
@@ -1312,7 +833,6 @@
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Музей-панорама «Бородинская битва» (Москва)",
   "title": "1812 год на карте Российской Империи: виртуальная выставка. Раздел «Победно шли его полки» (Неман)",
-  "year": 1812,
   "url": "https://www.1812panorama.ru/virtual/neman.html",
   "host": "museum"
  },
@@ -1321,7 +841,6 @@
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Музей-панорама «Бородинская битва» (Москва)",
   "title": "1812 год на карте Российской Империи: виртуальная выставка (© 2011). Раздел «…В этом слове целая поэма» (Бородино)",
-  "year": 2011,
   "url": "https://www.1812panorama.ru/virtual/borodino1812.html",
   "host": "museum"
  },
@@ -1339,7 +858,6 @@
   "sourceType": "map_dataset",
   "authorOrInstitution": "Н. де Фер (Nicolas de Fer); экземпляр Библиотеки Конгресса",
   "title": "Huitième plan de Paris divisé en ses vingt quartiers. Paris: J.-B. Cot, 1705 (LOC 2001620493)",
-  "year": 1705,
   "url": "https://www.loc.gov/item/2001620493/",
   "host": "academic_edition"
  },
@@ -1348,7 +866,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Н. Н. Трошин; Государственный Бородинский военно-исторический музей-заповедник (borodino.ru)",
   "title": "К вопросу о численности русской армии в 1812 г. (PDF статьи на сайте музея-заповедника)",
-  "year": 1812,
   "url": "https://www.borodino.ru/wp-content/uploads/2020/12/28_Troshin_N.N.pdf",
   "host": "museum"
  },
@@ -1382,7 +899,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Paul Ganière; Fondation Napoléon (napoleon.org)",
   "title": "La marche vers Moscou (Revue du Souvenir Napoléonien, n° 353, juin 1987, p. 6–23; публикация на napoleon.org)",
-  "year": 1987,
   "url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-marche-vers-moscou/",
   "host": "academic_edition"
  },
@@ -1391,7 +907,6 @@
   "sourceType": "archival_doc",
   "authorOrInstitution": "Полное собрание законов Российской империи (Собрание первое). Книга чертежей и рисунков. Планы городов; экземпляр Библиотеки Конгресса",
   "title": "План столичному городу Москве (подлинный доставлен 4 января 1830 г.; LOC 2018759395)",
-  "year": 1830,
   "url": "https://www.loc.gov/item/2018759395/",
   "host": "academic_edition"
  },
@@ -1440,7 +955,6 @@
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Президентская библиотека им. Б. Н. Ельцина",
   "title": "Портрет Якова Петровича Кульнева (1763–1812)",
-  "year": 1812,
   "url": "https://www.prlib.ru/item/359141",
   "host": "facsimile"
  },
@@ -1465,7 +979,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Президентская библиотека им. Б. Н. Ельцина",
   "title": "Во время Отечественной войны 1812 г. произошло второе сражение у села Красное",
-  "year": 1812,
   "url": "https://www.prlib.ru/history/619723",
   "host": "facsimile"
  },
@@ -1482,7 +995,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Президентская библиотека имени Б. Н. Ельцина",
   "title": "Состоялось сражение на Березине — последнее крупное сражение во время Отечественной войны 1812 г. (раздел «День в истории»)",
-  "year": 1812,
   "url": "https://www.prlib.ru/history/619764",
   "host": "facsimile"
  },
@@ -1531,7 +1043,6 @@
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Президентская библиотека им. Б. Н. Ельцина",
   "title": "Портрет Дмитрия Петровича Неверовского (1771–1813)",
-  "year": 1813,
   "url": "https://www.prlib.ru/item/358907",
   "host": "facsimile"
  },
@@ -1540,7 +1051,6 @@
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Президентская библиотека имени Б. Н. Ельцина",
   "title": "Battle of Maloyaroslavets – one of the major battles of the Patriotic War of 1812 – took place (рубрика «Этот день в истории», англоязычная версия)",
-  "year": 1812,
   "url": "https://prlib.ru/en/node/619658",
   "host": "facsimile"
  },
@@ -1557,7 +1067,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Президентская библиотека имени Б. Н. Ельцина",
   "title": "Началось Смоленское сражение (раздел «День в истории», 16 августа 1812)",
-  "year": 1812,
   "url": "https://www.prlib.ru/history/619464",
   "host": "facsimile"
  },
@@ -1566,17 +1075,7 @@
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Президентская библиотека имени Б. Н. Ельцина",
   "title": "During the Patriotic War of 1812 the second battle by Krasnoye village was fought (рубрика «Этот день в истории», англоязычная версия)",
-  "year": 1812,
   "url": "https://www.prlib.ru/en/history/619723",
-  "host": "facsimile"
- },
- {
-  "id": "prezidentskaya-biblioteka-im-e873f6",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "Президентская библиотека имени Б. Н. Ельцина",
-  "title": "Во время Отечественной войны 1812 г. произошло второе сражение у села Красное (раздел «День в истории»)",
-  "year": 1812,
-  "url": "https://www.prlib.ru/history/619723",
   "host": "facsimile"
  },
  {
@@ -1586,15 +1085,6 @@
   "title": "Сравнительный анализ численности и потерь среди генералитета и солдат наполеоновской армии (PDF статьи на сайте музея-заповедника)",
   "url": "https://www.borodino.ru/wp-content/uploads/2020/12/36_Iliashenko.pdf",
   "host": "museum"
- },
- {
-  "id": "r-mi-scarpa-lieutenant-colon-2a7afa",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "Rémi Scarpa (lieutenant-colonel); портал «Chemins de mémoire» Министерства вооружённых сил Франции",
-  "title": "« Bérézina 1812, victoire sur le drapeau du 126e RI » (рубрика « Tradition », с. 17–18; PDF на cheminsdememoire.gouv.fr)",
-  "year": 1812,
-  "url": "https://www.cheminsdememoire.gouv.fr/sites/default/files/2022-08/Berezina.pdf",
-  "host": "academic_edition"
  },
  {
   "id": "red-a-k-dzhivelegov-i-dr-v-p-4739b3",
@@ -1615,36 +1105,11 @@
   "host": "facsimile"
  },
  {
-  "id": "rossiiskoe-istoricheskoe-obs-228d99",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "Российское историческое общество",
-  "title": "19 октября 1811 года состоялось открытие Императорского Царскосельского лицея",
-  "year": 1811,
-  "url": "https://historyrussia.org/sobytiya/19-oktyabrya-otmechaetsya-den-tsarskoselskogo-litseya.html",
-  "host": "academic_edition"
- },
- {
   "id": "rossiiskoe-voenno-istoriches-474b6e",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Российское военно-историческое общество, портал «История.РФ» (histrf.ru)",
   "title": "Битва при Клястицах: как французы свернули с дороги на Санкт-Петербург (статья портала; автор и дата не указаны)",
   "url": "https://histrf.ru/read/articles/bitva-pri-kliastitsakh-kak-frantsuzy-sviernuli-s-doroghi-na-sankt-pietierburgh",
-  "host": "academic_edition"
- },
- {
-  "id": "rossiiskoe-voenno-istoriches-95dc18",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "Российское военно-историческое общество, портал «История.РФ»",
-  "title": "Сперанский Михаил Михайлович (биография)",
-  "url": "https://histrf.ru/read/biographies/mihail-mihaylovich-speranskiy",
-  "host": "academic_edition"
- },
- {
-  "id": "rossiiskoe-voenno-istoriches-d5cf70",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "Российское военно-историческое общество, портал «История.РФ» (history.ru)",
-  "title": "Как генерал Витгенштейн не пустил Наполеона в Санкт-Петербург (статья портала; автор и дата не указаны)",
-  "url": "https://history.ru/read/articles/kak-general-vitgenshteyn-ne-pustil-napoleona-v-sankt-peterburg",
   "host": "academic_edition"
  },
  {
@@ -1686,24 +1151,6 @@
   "host": "museum"
  },
  {
-  "id": "s-d-lunyashin-muzei-moskovsk-46d4e0",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "С. Д. Луняшин (Музеи Московского Кремля)",
-  "title": "«Саксонские пушки и «пушки корабельные» конца 1760-х годов из собрания Музеев Московского Кремля»",
-  "year": 1760,
-  "url": "https://kreml.ru/storage/mediafiles/files/newsletters/2617/lunyashin.pdf",
-  "host": "museum"
- },
- {
-  "id": "s-d-lunyashin-muzei-moskovsk-6bc361",
-  "sourceType": "academic_monograph",
-  "authorOrInstitution": "С. Д. Луняшин (Музеи Московского Кремля)",
-  "title": "«Саксонские пушки и «пушки корабельные» конца 1760-х годов из собрания Музеев Московского Кремля. К вопросу об атрибуции» (© 2022; поступила 21.01.2022), с. 50–61; название журнала в тексте не указано",
-  "year": 2022,
-  "url": "https://kreml.ru/storage/mediafiles/files/newsletters/2617/lunyashin.pdf",
-  "host": "museum"
- },
- {
   "id": "s-i-ushakov-d5a62f",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "С. И. Ушаков",
@@ -1726,7 +1173,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "С. В. Потрашков; Государственный Бородинский военно-исторический музей-заповедник (borodino.ru)",
   "title": "Генерал А. П. Тормасов во главе 3-й Резервной обсервационной армии (май – сентябрь 1812 г.) (PDF доклада на сайте музея-заповедника; выходные данные сборника в файле не показаны)",
-  "year": 1812,
   "url": "https://www.borodino.ru/wp-content/uploads/2017/08/19_Potrashkov.pdf",
   "host": "museum"
  },
@@ -1752,7 +1198,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "В. А. Бессонов; Государственный Бородинский военно-исторический музей-заповедник (borodino.ru)",
   "title": "От Красной Пахры к Тарутино: арьергардные бои русской армии в сентябре 1812 г. (PDF доклада на сайте музея-заповедника; выходные данные сборника в файле не показаны)",
-  "year": 1812,
   "url": "https://www.borodino.ru/wp-content/uploads/2017/08/9_Bessonov.pdf",
   "host": "museum"
  },
@@ -1779,7 +1224,7 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "В. Н. Земцов, А. И. Попов",
   "title": "Бородино. Южный фланг (М., 2009, 104 с.; серия «200-летие Отечественной войны 1812 г.»; издательство на титуле в OCR читается «Киига», вероятно «Квадрига»)",
-  "year": 1812
+  "year": 2009
  },
  {
   "id": "v-n-zemtsov-gosudarstvennyi-f765f6",
@@ -1794,7 +1239,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "В. В. Ададуров; Государственный Бородинский военно-исторический музей-заповедник (borodino.ru)",
   "title": "Наступательная операция 7-го корпуса Великой армии и австрийского вспомогательного корпуса на Волыни в стратегических планах французского командования (август – сентябрь 1812 г.) (PDF доклада на сайте музея-заповедника)",
-  "year": 1812,
   "url": "https://www.borodino.ru/wp-content/uploads/2017/08/15_Adadurov.pdf",
   "host": "museum"
  },
@@ -1803,15 +1247,6 @@
   "sourceType": "museum_catalog",
   "authorOrInstitution": "В. В. Кольцов, И. В. Крамарева (сост.); СОИКМ им. П. В. Алабина",
   "title": "«Рисунки обмундирования полков Лейб-гвардии Гусарского, Уланского и Кирасирского Его Величества» (Самара, 2011)",
-  "year": 2011,
-  "url": "https://alabin.ru/biblioteka/gusary.pdf",
-  "host": "academic_edition"
- },
- {
-  "id": "v-v-koltsov-i-v-kramareva-so-efe993",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "В. В. Кольцов, И. В. Крамарева (сост.); Самарский областной историко-краеведческий музей им. П. В. Алабина (СОИКМ)",
-  "title": "«Рисунки обмундирования полков Лейб-гвардии Гусарского, Уланского и Кирасирского Его Величества: Литографические альбомы из собрания СОИКМ им. П. В. Алабина» (Самара, 2011; 128 с.)",
   "year": 2011,
   "url": "https://alabin.ru/biblioteka/gusary.pdf",
   "host": "academic_edition"
@@ -1837,7 +1272,6 @@
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Ю. Л. Жмодиков; Государственный Бородинский военно-исторический музей-заповедник (borodino.ru)",
   "title": "Петербургское ополчение в сражениях 1812 года (к критике надписей на памятных досках в храме Христа Спасителя) (PDF доклада на сайте музея-заповедника)",
-  "year": 1812,
   "url": "https://www.borodino.ru/wp-content/uploads/2017/08/10_zhmodikov.pdf",
   "host": "museum"
  },
@@ -1849,13 +1283,5 @@
   "year": 1892,
   "url": "https://archive.org/details/recollectionsma04unkngoog",
   "host": "facsimile"
- },
- {
-  "id": "zhermena-de-stal-25ce28",
-  "sourceType": "memoir",
-  "authorOrInstitution": "Жермена де Сталь",
-  "title": "Dix années d’exil. Seconde partie, chap. XX. Электронное издание Institut Coppet (Париж)",
-  "url": "https://editions.institutcoppet.org/EL/Stael-Dix-annees.pdf",
-  "host": "academic_edition"
  }
 ]

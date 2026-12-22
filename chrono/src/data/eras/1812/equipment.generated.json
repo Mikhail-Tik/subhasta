@@ -22,7 +22,7 @@
     "what": "длина ружья без штыка",
     "value": "1,52",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-ae0453",
+     "sourceId": "mus-e-de-l-arm-e-paris-0b5a51",
      "citationDetail": "Inv. M 459; «Il mesure 1,52 m (1,14 m pour le canon)»",
      "certainty": "V"
     },
@@ -32,7 +32,7 @@
     "what": "длина ружья без штыка",
     "value": "1,515",
     "provenance": {
-     "sourceId": "fran-ois-houdecek-fondation-eb4fff",
+     "sourceId": "fran-ois-houdecek-fondation-bfa7c3",
      "citationDetail": "раздел о ружье: «Sans la baïonnette, il mesure 1,515 m»",
      "certainty": "S"
     },
@@ -42,7 +42,7 @@
     "what": "длина ствола",
     "value": "1,14",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-ae0453",
+     "sourceId": "mus-e-de-l-arm-e-paris-0b5a51",
      "citationDetail": "Inv. M 459; «1,14 m pour le canon»",
      "certainty": "V"
     },
@@ -52,7 +52,7 @@
     "what": "масса",
     "value": "4,6",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-ae0453",
+     "sourceId": "mus-e-de-l-arm-e-paris-0b5a51",
      "citationDetail": "Inv. M 459; «pèse 4,6 kg»",
      "certainty": "V"
     },
@@ -62,7 +62,7 @@
     "what": "длина с примкнутым трёхгранным (втульчатым) штыком",
     "value": "1,92",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-ae0453",
+     "sourceId": "mus-e-de-l-arm-e-paris-0b5a51",
      "citationDetail": "Inv. M 459; «Prolongé de sa baïonnette à douille, il atteint la longueur impressionnante de 1,92 m»",
      "certainty": "V"
     },
@@ -72,7 +72,7 @@
     "what": "дальность точного огня",
     "value": "до 150",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-ae0453",
+     "sourceId": "mus-e-de-l-arm-e-paris-0b5a51",
      "citationDetail": "Inv. M 459; «le tir est juste jusqu'à 150 m, efficace jusqu'à 200 ou 250 m et très imprécis au-delà»",
      "certainty": "V"
     },
@@ -82,7 +82,7 @@
     "what": "действительная дальность огня",
     "value": "200–250",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-ae0453",
+     "sourceId": "mus-e-de-l-arm-e-paris-0b5a51",
      "citationDetail": "Inv. M 459; «efficace jusqu'à 200 ou 250 m»",
      "certainty": "V"
     },
@@ -92,7 +92,7 @@
     "what": "осечки замка",
     "value": "в среднем 1 выстрел из 15",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-ae0453",
+     "sourceId": "mus-e-de-l-arm-e-paris-0b5a51",
      "citationDetail": "Inv. M 459; «sujette aux ratés (1 coup sur quinze en moyenne)»",
      "certainty": "V"
     }
@@ -140,7 +140,7 @@
     "what": "калибр (вес ядра)",
     "value": "4",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-a6029a",
+     "sourceId": "mus-e-de-l-arm-e-paris-9bfc37",
      "citationDetail": "Inv. O 83 ; O 106; «un canon de 4 ... tirant un boulet de 4 livres»; «une livre équivaut à environ 489,5 gr»",
      "certainty": "V"
     },
@@ -150,7 +150,7 @@
     "what": "калибр",
     "value": "около 84",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-e690bd",
+     "sourceId": "mus-e-de-l-arm-e-paris-9bfc37",
      "citationDetail": "Inv. O 83 ; O 106; «le calibre du canon de 4 est d'environ 84 mm»",
      "certainty": "V"
     },
@@ -160,7 +160,7 @@
     "what": "длина орудия (натурального)",
     "value": "1,46",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-e690bd",
+     "sourceId": "mus-e-de-l-arm-e-paris-9bfc37",
      "citationDetail": "Inv. O 83 ; O 106; «long de 1,46 m pour une masse de 290 kg»",
      "certainty": "V"
     },
@@ -170,7 +170,7 @@
     "what": "масса (ствола)",
     "value": "290",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-e690bd",
+     "sourceId": "mus-e-de-l-arm-e-paris-9bfc37",
      "citationDetail": "Inv. O 83 ; O 106; «pour une masse de 290 kg»",
      "certainty": "V"
     },
@@ -180,7 +180,7 @@
     "what": "длина лафета",
     "value": "2,36",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-e690bd",
+     "sourceId": "mus-e-de-l-arm-e-paris-9bfc37",
      "citationDetail": "Inv. O 83 ; O 106; «L'affût est long de 2,36 m»",
      "certainty": "V"
     },
@@ -190,7 +190,7 @@
     "what": "масса в походе (с передком)",
     "value": "немного более 1000",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-e690bd",
+     "sourceId": "mus-e-de-l-arm-e-paris-9bfc37",
      "citationDetail": "Inv. O 83 ; O 106; «en situation attelée, la masse de l'ensemble atteint un peu plus de 1 000 kg»",
      "certainty": "V"
     },
@@ -200,7 +200,7 @@
     "what": "запряжка",
     "value": "4",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-e690bd",
+     "sourceId": "mus-e-de-l-arm-e-paris-9bfc37",
      "citationDetail": "Inv. O 83 ; O 106; «un avant-train à timon tiré par quatre chevaux»",
      "certainty": "V"
     },
@@ -210,7 +210,7 @@
     "what": "возимый боекомплект при орудии",
     "value": "18",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-e690bd",
+     "sourceId": "mus-e-de-l-arm-e-paris-9bfc37",
      "citationDetail": "Inv. O 83 ; O 106; «18 coups prêts à l'emploi sous forme de cartouches à boulets et de boîtes à mitraille»",
      "certainty": "V"
     },
@@ -220,7 +220,7 @@
     "what": "действительная дальность (ядром)",
     "value": "около 1000",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-e690bd",
+     "sourceId": "mus-e-de-l-arm-e-paris-9bfc37",
      "citationDetail": "Inv. O 83 ; O 106; «Vers 1760, la portée utile est de 1 000 m environ»",
      "certainty": "V"
     },
@@ -230,7 +230,7 @@
     "what": "скорострельность",
     "value": "1–2",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-e690bd",
+     "sourceId": "mus-e-de-l-arm-e-paris-9bfc37",
      "citationDetail": "Inv. O 83 ; O 106; «La cadence de tir est de un à deux coups par minute»",
      "certainty": "V"
     },
@@ -269,7 +269,7 @@
     "what": "калибр (вес ядра)",
     "value": "12",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-3bde4d",
+     "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-3665a2",
      "citationDetail": "Inv. 08129 I; поле «Dimensions»: «Caliber: 12 pounds / 1,50 (h) x 2,30 (l) m»",
      "certainty": "V"
     },
@@ -287,7 +287,7 @@
    }
   ],
   "provenance": {
-   "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-e3e7e7",
+   "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-3665a2",
    "citationDetail": "Inv. 08129 I; «manufactured in 1813»; «restitution»",
    "certainty": "V"
   },
@@ -315,7 +315,7 @@
     "what": "калибр",
     "value": "120",
     "provenance": {
-     "sourceId": "muzei-moskovskogo-kremlya-d75740",
+     "sourceId": "muzei-moskovskogo-kremlya-5b4ffb",
      "citationDetail": "Арт-75; «Calibre: 120 mm; Total length: 226,0 cm»",
      "certainty": "V"
     },
@@ -333,7 +333,7 @@
    }
   ],
   "provenance": {
-   "sourceId": "muzei-moskovskogo-kremlya-afbbf6",
+   "sourceId": "muzei-moskovskogo-kremlya-5b4ffb",
    "citationDetail": "Арт-75",
    "certainty": "V"
   },
@@ -364,7 +364,7 @@
     "what": "калибр",
     "value": "152",
     "provenance": {
-     "sourceId": "muzei-moskovskogo-kremlya-a742b4",
+     "sourceId": "muzei-moskovskogo-kremlya-082db2",
      "citationDetail": "Арт-544; «Total length: 115, cm; calibre: 152 mm»",
      "certainty": "V"
     },
@@ -382,7 +382,7 @@
    }
   ],
   "provenance": {
-   "sourceId": "muzei-moskovskogo-kremlya-8618db",
+   "sourceId": "muzei-moskovskogo-kremlya-082db2",
    "citationDetail": "Арт-544; «Millezimo»; надпись на стволе: «Millezimo»",
    "certainty": "V"
   },
@@ -413,7 +413,7 @@
     "what": "калибр",
     "value": "95",
     "provenance": {
-     "sourceId": "muzei-moskovskogo-kremlya-f5d210",
+     "sourceId": "muzei-moskovskogo-kremlya-1c6f69",
      "citationDetail": "Арт-246; «Total length: 157,0 cm; calibre: 95 mm»",
      "certainty": "V"
     },
@@ -423,7 +423,7 @@
     "what": "общая длина ствола",
     "value": "157,0",
     "provenance": {
-     "sourceId": "muzei-moskovskogo-kremlya-52cc29",
+     "sourceId": "muzei-moskovskogo-kremlya-1c6f69",
      "citationDetail": "Арт-246",
      "certainty": "V"
     },
@@ -462,7 +462,7 @@
     "what": "общая длина ствола",
     "value": "133–136",
     "provenance": {
-     "sourceId": "s-d-lunyashin-muzei-moskovsk-6bc361",
+     "sourceId": "s-d-lunyashin-muzei-moskovsk-3b48c7",
      "citationDetail": "с. 53: «общая длина колеблется от 133 до 136 сантиметров»",
      "certainty": "S"
     },
@@ -472,7 +472,7 @@
     "what": "масса ствола",
     "value": "около 308",
     "provenance": {
-     "sourceId": "s-d-lunyashin-muzei-moskovsk-46d4e0",
+     "sourceId": "s-d-lunyashin-muzei-moskovsk-3b48c7",
      "citationDetail": "с. 53: «Вес составляет около 308 килограммов»",
      "certainty": "S"
     },
@@ -509,7 +509,7 @@
    }
   ],
   "provenance": {
-   "sourceId": "christophe-pommier-mus-e-de-e98940",
+   "sourceId": "christophe-pommier-docteur-e-86b05d",
    "citationDetail": "разделы «Une mise au point rapide et réussie», «Le système en question», «À l'épreuve du feu», «Le système de l'an XI : la modernisation manquée»; «de petits calibres»; «Les canons (de 8, 12 et 16 livres de calibre) sont placés sur des affûts spécifiquement conçus»; «trois canons courts de 4, 8 et 12 livres et un obusier léger de 6 pouces pour le service de campagne»",
    "certainty": "S"
   },
@@ -530,7 +530,7 @@
     "what": "калибр",
     "value": "6",
     "provenance": {
-     "sourceId": "christophe-pommier-mus-e-de-e98940",
+     "sourceId": "christophe-pommier-docteur-e-86b05d",
      "citationDetail": "«ce service est composé d'un obusier (6 pouces) et de canons courts de petits calibres (4, 8 et 12 livres)»",
      "certainty": "S"
     },
@@ -538,7 +538,7 @@
    }
   ],
   "provenance": {
-   "sourceId": "christophe-pommier-mus-e-de-e98940",
+   "sourceId": "christophe-pommier-docteur-e-86b05d",
    "citationDetail": "о полевой службе и о возврате к системе Грибоваля (ordonnance royale du 30 janvier 1815); «excepté les obusiers de 6 et 8 pouces, remplacés par l'obusier de 24»; «l'ordonnance royale du 30 janvier 1815»; «un obusier léger de 6 pouces pour le service de campagne»",
    "certainty": "S"
   },
@@ -559,7 +559,7 @@
     "what": "калибр (по весу ядра)",
     "value": "6",
     "provenance": {
-     "sourceId": "christophe-pommier-mus-e-de-e98940",
+     "sourceId": "christophe-pommier-docteur-e-86b05d",
      "citationDetail": "раздел «Le système de l'an XI : la modernisation manquée»; «le seul emploi des calibres de 6 et 12 livres pour l'artillerie de campagne»",
      "certainty": "S"
     },
@@ -567,7 +567,7 @@
    }
   ],
   "provenance": {
-   "sourceId": "christophe-pommier-mus-e-de-e98940",
+   "sourceId": "christophe-pommier-docteur-e-86b05d",
    "citationDetail": "раздел «Le système de l'an XI : la modernisation manquée»; «Seuls l'obusier et le canon de 6 livres (auquel Napoléon Ier est attaché)»; «l'arrêté du 12 floréal an XI (2 mai 1803)»; «le seul emploi des calibres de 6 et 12 livres pour l'artillerie de campagne»; «Le système de l'an XI : la modernisation manquée»",
    "certainty": "S"
   },
@@ -589,7 +589,7 @@
     "what": "калибр",
     "value": "5 дюймов 6 линий",
     "provenance": {
-     "sourceId": "christophe-pommier-mus-e-de-e98940",
+     "sourceId": "christophe-pommier-docteur-e-86b05d",
      "citationDetail": "раздел «Le système de l'an XI : la modernisation manquée»; «un obusier de 5 pouces 6 lignes (plus communément nommé obusier de 24)»",
      "certainty": "S"
     },
@@ -597,7 +597,7 @@
    }
   ],
   "provenance": {
-   "sourceId": "christophe-pommier-mus-e-de-e98940",
+   "sourceId": "christophe-pommier-docteur-e-86b05d",
    "citationDetail": "раздел «Le système de l'an XI : la modernisation manquée»; «Seuls l'obusier et le canon de 6 livres»; «excepté les obusiers de 6 et 8 pouces, remplacés par l'obusier de 24»; «un obusier de 5 pouces 6 lignes (plus communément nommé obusier de 24)»",
    "certainty": "S"
   },
@@ -619,7 +619,7 @@
     "what": "общая длина",
     "value": "102,0",
     "provenance": {
-     "sourceId": "muzei-moskovskogo-kremlya-795a3a",
+     "sourceId": "muzei-moskovskogo-kremlya-70cbae",
      "citationDetail": "Ор-4539; «Total length: 102,0 cm»",
      "certainty": "V"
     },
@@ -629,7 +629,7 @@
     "what": "общая длина в ножнах",
     "value": "105,0",
     "provenance": {
-     "sourceId": "muzei-moskovskogo-kremlya-795a3a",
+     "sourceId": "muzei-moskovskogo-kremlya-70cbae",
      "citationDetail": "Ор-4539; «Total length of the sword in a scabbard: 105,0 cm»",
      "certainty": "V"
     },
@@ -639,7 +639,7 @@
     "what": "длина клинка",
     "value": "88,0",
     "provenance": {
-     "sourceId": "muzei-moskovskogo-kremlya-795a3a",
+     "sourceId": "muzei-moskovskogo-kremlya-70cbae",
      "citationDetail": "Ор-4539; «length of the sword-blade: 88,0 cm»",
      "certainty": "V"
     },
@@ -649,7 +649,7 @@
     "what": "ширина клинка у основания",
     "value": "3,5",
     "provenance": {
-     "sourceId": "muzei-moskovskogo-kremlya-795a3a",
+     "sourceId": "muzei-moskovskogo-kremlya-70cbae",
      "citationDetail": "Ор-4539; «width of the sword-blade base: 3,5 cm»",
      "certainty": "V"
     },
@@ -659,7 +659,7 @@
     "what": "длина ножен",
     "value": "92,0",
     "provenance": {
-     "sourceId": "muzei-moskovskogo-kremlya-795a3a",
+     "sourceId": "muzei-moskovskogo-kremlya-70cbae",
      "citationDetail": "Ор-4539; «Length of the scabbard: 92,0 cm»",
      "certainty": "V"
     },

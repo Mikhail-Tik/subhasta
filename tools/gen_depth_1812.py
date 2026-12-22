@@ -99,27 +99,52 @@ def slug(s):
 def host_of(url):
     try: return urlparse(url).netloc.lower().removeprefix('www.')
     except Exception: return ''
+# One address, one record: an edition already in the hand library or in the libraries of the frame and the lessons keeps its id here.
+KNOWN = {}
+for _lib in ('sources.json', 'sources.frame.generated.json', 'lessons.sources.generated.json', 'sources.authorities.generated.json', 'sources.generated.json'):
+    _p = os.path.join(ERA, _lib)
+    if not os.path.exists(_p): continue
+    _d = json.load(open(_p, encoding='utf-8')); _d = _d if isinstance(_d, list) else _d.get('sources', [])
+    for _r in _d:
+        if _r.get('url'): KNOWN.setdefault(_r['url'].rstrip('/'), _r['id'])
+by_url = {}
+def pub_year(title):
+    """The year of the edition: the one after the imprint («СПб., 1859»), never a year inside the title («Отечественная война 1812»)."""
+    t = re.sub(r'«[^»]*»', '', title)
+    m = re.findall(r'[,.]\s*(1[6-9]\d\d|20[0-2]\d)(?=\s*(?:[.;)\]]|$|,))', t)
+    return int(m[-1]) if m else None
+def place_in(p, url, title):
+    """Where in the edition, when the research gave no place: a web page has no pages; a dictionary entry is the article itself."""
+    d = screen(p.get('citation_detail') or '')
+    m = re.match(r'участок текста [\d\s–-]+знаков PDF(?: \(([^)]*)\))?[:,]?\s*', d)
+    if m:                                                    # an offset in a PDF's characters means nothing to a reader: keep the part it names
+        rest = d[m.end():]
+        d = rest if rest else ('раздел «%s»' % m.group(1) if m.group(1) else '')
+    if d: return d
+    if url and not any(x in host_of(url) for x in FACSIMILE): return 'статья целиком (у веб-страницы нет страниц)'
+    if re.search(r'словар|энциклопед', title, re.I): return 'статья словаря о самом лице'
+    return ''
 def cite(p, fallback=''):
     """A researcher's provenance → a record of the library and a place in it."""
     if not isinstance(p, dict) or not p.get('title'): return None
     st = p.get('source_type') if p.get('source_type') in SOURCE_TYPES else ('memoir' if p.get('source_type') == 'diary' else 'academic_monograph')
     who, title = screen(p.get('author_or_institution') or '—'), quotes(p['title'])
     key = (who, title)
-    url = p.get('read_url') or ''
+    url = (p.get('read_url') or '').rstrip('.,;')            # a sentence's full stop is not part of the address
     if url and any(b in url for b in BANNED): log.append('banned address dropped: %s' % url); url = ''
     if url and any(m in host_of(url) for m in ('remotevs.com', 'azbyka.ru')): url = ''      # a reading copy on a site that is not the edition's: the edition is the address
     if key not in keyed:
         sid = '%s-%s' % (slug(who), hashlib.sha1(('%s|%s' % key).encode()).hexdigest()[:6])
         rec = {'id': sid, 'sourceType': st, 'authorOrInstitution': who, 'title': title}
-        years = re.findall(r'\b(1[6-9]\d\d|20[0-2]\d)\b', title)
-        if years: rec['year'] = int(years[-1])
+        y = p.get('year') if isinstance(p.get('year'), int) else pub_year(title)
+        if y: rec['year'] = y
         if url.startswith('https://'):
             rec['url'] = url
             h = host_of(url)
             rec['host'] = 'facsimile' if any(x in h for x in FACSIMILE) else 'museum' if any(x in h for x in MUSEUM) else 'library' if any(x in h for x in LIBRARY) else 'official_site' if h.endswith('bigenc.ru') or h.endswith('fipi.ru') else 'academic_edition'
         keyed[key] = sid; library[sid] = rec
     flag = p.get('flag') if p.get('flag') in ('V', 'S') else 'S'
-    return {'sourceId': keyed[key], 'citationDetail': screen(p.get('citation_detail')) or fallback or 'по странице источника', 'certainty': flag}
+    return {'sourceId': keyed[key], 'citationDetail': place_in(p, url, title) or fallback or 'место в издании не указано', 'certainty': flag}
 
 def place(name, lat, lng):
     if lat is None or lng is None: return None
@@ -206,7 +231,15 @@ def cite53(sources):
     q = first.get('quote')
     detail = (at53(first['page']) + (': «%s»' % q if q else '')) if first['page'] else ('«%s»' % q.strip('«»') if q else '')
     if first.get('note'): detail += '; %s' % first['note']
-    if rest: detail += '; также: ' + '; '.join(filter(None, ['%s%s' % (EDS[r['edition']]['author_or_institution'].split(' (')[0], (', ' + at53(r['page'])) if at53(r['page']) else '') for r in rest]))
+    if rest:
+        also = []
+        for r in rest:      # each other edition once, with its pages
+            name = EDS[r['edition']]['author_or_institution'].split(' (')[0]
+            pg = at53(r['page'])
+            got = next((a for a in also if a[0] == name), None)
+            if got is None: also.append([name, [pg] if pg else []])
+            elif pg and pg not in got[1]: got[1].append(pg)
+        detail += '; также: ' + '; '.join('%s%s' % (n, (', ' + ', '.join(ps)) if ps else '') for n, ps in also)
     return cite({'source_type': e['source_type'], 'author_or_institution': e['author_or_institution'], 'title': e['title'], 'read_url': e.get('read_url') or e.get('url', ''),
                  'citation_detail': cut(detail, 420), 'flag': first.get('flag', 'S')})
 def stops53(lst):
@@ -880,6 +913,39 @@ for _kind, _list in (('chronicle', chronicle), ('people', people), ('equipment',
 def save(name, value):
     with open(os.path.join(ERA, name), 'w', encoding='utf-8') as f:
         json.dump(value, f, ensure_ascii=False, indent=1); f.write('\n')
+# One address, one record (C-8). The rounds of research named the same edition in different words and so made several records for one
+# address; here they become one. A record another file of the cartridge cites by id keeps its id; one of the hand, frame or lessons
+# libraries is used instead of a copy here.
+OWN = {'depth.sources.generated.json', 'people.generated.json', 'forces.generated.json', 'arms.generated.json', 'equipment.generated.json',
+       'uniforms.generated.json', 'battles.generated.json', 'chronicle.generated.json', 'columns.generated.json', 'people.stops.generated.json',
+       'finds.generated.json'}
+EXT = set()
+for _p in glob.glob(os.path.join(ERA, '*.json')) + glob.glob(os.path.join(ERA, 'chapters', '*.json')):
+    if os.path.basename(_p) in OWN: continue
+    EXT.update(re.findall(r'"sourceId":\s*"([^"]+)"', open(_p, encoding='utf-8').read()))
+canon, merged = {}, {}
+for sid in sorted(library):
+    u = (library[sid].get('url') or '').rstrip('/')
+    if not u: continue
+    if u in KNOWN and sid not in EXT: merged[sid] = KNOWN[u]; continue
+    first = canon.get(u)
+    if first is None or (first not in EXT and sid in EXT): canon[u] = sid
+for sid in sorted(library):
+    u = (library[sid].get('url') or '').rstrip('/')
+    if sid in merged or not u: continue
+    if canon[u] != sid and sid not in EXT: merged[sid] = canon[u]
+def remap(x):
+    if isinstance(x, dict):
+        if isinstance(x.get('sourceId'), str) and x['sourceId'] in merged: x['sourceId'] = merged[x['sourceId']]
+        for v in x.values(): remap(v)
+    elif isinstance(x, list):
+        for v in x: remap(v)
+for _v in (people, forces, arms, equipment, uniforms, battles, chronicle, columns): remap(_v)
+for sid in merged:
+    keep = library.get(merged[sid])
+    if keep is not None and 'year' not in keep and 'year' in library[sid]: keep['year'] = library[sid]['year']
+    del library[sid]
+log.append('one address, one record: %d copies merged' % len(merged))
 save('depth.sources.generated.json', sorted(library.values(), key=lambda s: s['id']))
 save('people.generated.json', people); save('forces.generated.json', forces); save('arms.generated.json', arms)
 save('equipment.generated.json', equipment); save('uniforms.generated.json', uniforms); save('battles.generated.json', battles)

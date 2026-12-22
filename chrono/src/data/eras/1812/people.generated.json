@@ -10,7 +10,7 @@
   "role": "Противник поиска решающей битвы, Кутузов рассчитывал на манёвр и череду сражений: Бородинское, Тарутинское, Малоярославецкое, Вяземское, Красненское и Березинская переправа. На совете в Филях вопреки большинству решил оставить Москву, чтобы сохранить армию. За осень 1812 г. получил приставку «Смоленский», в декабре — орден Св. Георгия 1-й степени.",
   "roleProvenance": {
    "sourceId": "bolshaya-rossiiskaya-entsikl-731fd9",
-   "citationDetail": "по странице источника; «died, on 28 April, 1813»",
+   "citationDetail": "статья целиком (у веб-страницы нет страниц); «died, on 28 April, 1813»",
    "certainty": "S"
   },
   "posts": [
@@ -18,7 +18,7 @@
     "post": "командир Нарвского корпуса",
     "provenance": {
      "sourceId": "bolshaya-rossiiskaya-entsikl-731fd9",
-     "citationDetail": "по странице источника",
+     "citationDetail": "статья целиком (у веб-страницы нет страниц)",
      "certainty": "S"
     }
    },
@@ -26,7 +26,7 @@
     "post": "начальник Московского и Санкт-Петербургского ополчений",
     "provenance": {
      "sourceId": "bolshaya-rossiiskaya-entsikl-731fd9",
-     "citationDetail": "по странице источника",
+     "citationDetail": "статья целиком (у веб-страницы нет страниц)",
      "certainty": "S"
     }
    },
@@ -34,7 +34,7 @@
     "post": "избран главнокомандующим 5 (17) августа (Чрезвычайный комитет); утверждён Александром I 8 (20) августа",
     "provenance": {
      "sourceId": "bolshaya-rossiiskaya-entsikl-731fd9",
-     "citationDetail": "по странице источника",
+     "citationDetail": "статья целиком (у веб-страницы нет страниц)",
      "certainty": "S"
     },
     "from": "1812-08-17"
@@ -43,7 +43,7 @@
     "post": "прибыл в штаб-квартиру соединённых 1-й и 2-й армий в селе Царёво-Займище 17 (29) августа",
     "provenance": {
      "sourceId": "bolshaya-rossiiskaya-entsikl-731fd9",
-     "citationDetail": "по странице источника",
+     "citationDetail": "статья целиком (у веб-страницы нет страниц)",
      "certainty": "S"
     },
     "from": "1812-08-29"
@@ -52,7 +52,7 @@
     "post": "произведён в генерал-фельдмаршалы — 30 августа (11 сентября) 1812",
     "provenance": {
      "sourceId": "fondation-napol-on-istochnik-5159e0",
-     "citationDetail": "по странице источника; «on 11 September 1812»",
+     "citationDetail": "статья целиком (у веб-страницы нет страниц); «on 11 September 1812»",
      "certainty": "S"
     }
    },
@@ -60,7 +60,7 @@
     "post": "орден Св. Георгия 1-й степени — 12 (24) декабря 1812",
     "provenance": {
      "sourceId": "bolshaya-rossiiskaya-entsikl-731fd9",
-     "citationDetail": "по странице источника; «on 24 December, 1812»",
+     "citationDetail": "статья целиком (у веб-страницы нет страниц); «on 24 December, 1812»",
      "certainty": "S"
     }
    },
@@ -68,15 +68,15 @@
     "post": "июнь 1812: Нарвский корпус",
     "provenance": {
      "sourceId": "bolshaya-rossiiskaya-entsikl-731fd9",
-     "citationDetail": "по странице источника",
+     "citationDetail": "статья целиком (у веб-страницы нет страниц)",
      "certainty": "S"
     }
    },
    {
     "post": "Бородино: главнокомандующий русской армией",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
-     "citationDetail": "по странице источника",
+     "sourceId": "bre-borodino",
+     "citationDetail": "статья целиком (у веб-страницы нет страниц)",
      "certainty": "S"
     }
    }
@@ -84,7 +84,7 @@
   "provenance": [
    {
     "sourceId": "bolshaya-rossiiskaya-entsikl-731fd9",
-    "citationDetail": "по странице источника; «died, on 28 April, 1813»",
+    "citationDetail": "статья целиком (у веб-страницы нет страниц); «died, on 28 April, 1813»",
     "certainty": "S"
    }
   ],
@@ -100,7 +100,7 @@
     },
     "what": "Бородинское сражение; вечером главнокомандующий отходит к Можайску",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«Napoleon to Shevardino, Kutuzov to Moshaysk» (около 18 ч, 7 September)",
      "certainty": "S"
     }
@@ -116,7 +116,7 @@
     },
     "what": "армия пришла в Фили 12 сентября; военный совет 13 сентября в 16 ч: решение оставить Москву",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«At 4pm on 13 September, the day after the Russian army had arrived in Fili»; FN_TL_FR: «À 16 heures, le 13 septembre … « J'ordonne la retraite. »»",
      "certainty": "S"
     },
@@ -133,7 +133,7 @@
     },
     "what": "армия прошла через Люберцы",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«they had passed through Lyubertsy on 16 September»",
      "certainty": "S"
     }
@@ -149,7 +149,7 @@
     },
     "what": "Кутузов в Подольске",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«On 18 September Kutuzov was in Podolsk» / «Le 18 septembre, Koutouzov était à Podolsk»",
      "certainty": "S"
     }
@@ -165,7 +165,7 @@
     },
     "what": "армия сосредоточилась у Тарутина 21 сентября (3 октября); 6 (18) октября — удар на р. Чернишне",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-631d86",
+     "sourceId": "bre-1812",
      "citationDetail": "«21 сентября (3 октября) сосредоточились у села Тарутино Боровского уезда Калужской губернии»; «Первый удар был нанесён 6(18) октября по авангарду французской армии на реке Чернишня»",
      "certainty": "S"
     },
@@ -300,7 +300,7 @@
      "evidence": "documented",
      "provenance": {
       "sourceId": "a-i-mikhailovskii-danilevski-ac86e4",
-      "citationDetail": "с. 45: «нося через плечо нагайку и портупею»; также: М. А. Булатов, Н. М. Коробков, с. 25; М. А. Булатов, Н. М. Коробков, с. 20",
+      "citationDetail": "с. 45: «нося через плечо нагайку и портупею»; также: М. А. Булатов, Н. М. Коробков, с. 25, с. 20",
       "certainty": "V"
      }
     },
@@ -335,7 +335,7 @@
   "role": "Совершил марш-манёвр от Волковыска до Смоленска с боями при Мире, Романове и Салтановке и 22 июля (3 августа) соединился с 1-й Западной армией. В первый день Смоленского сражения его войска отразили все атаки. При Бородине командовал левым крылом, руководил обороной Семёновских флешей, был тяжело ранен и умер от гангрены в имении князя Б. А. Голицына.",
   "roleProvenance": {
    "sourceId": "bolshaya-rossiiskaya-entsikl-49e10e",
-   "citationDetail": "по странице источника",
+   "citationDetail": "статья целиком (у веб-страницы нет страниц)",
    "certainty": "S"
   },
   "posts": [
@@ -343,7 +343,7 @@
     "post": "главнокомандующий 2-й Западной армией (с 16 (28) марта 1812 г.)",
     "provenance": {
      "sourceId": "bolshaya-rossiiskaya-entsikl-49e10e",
-     "citationDetail": "по странице источника",
+     "citationDetail": "статья целиком (у веб-страницы нет страниц)",
      "certainty": "S"
     },
     "from": "1812-03-28",
@@ -353,7 +353,7 @@
     "post": "июнь 1812: 2-я Западная армия",
     "provenance": {
      "sourceId": "bolshaya-rossiiskaya-entsikl-49e10e",
-     "citationDetail": "по странице источника",
+     "citationDetail": "статья целиком (у веб-страницы нет страниц)",
      "certainty": "S"
     }
    },
@@ -361,7 +361,7 @@
     "post": "Бородино: 2-я армия, левое крыло российских войск; оборона Семёновских флешей; тяжело ранен",
     "provenance": {
      "sourceId": "bolshaya-rossiiskaya-entsikl-49e10e",
-     "citationDetail": "по странице источника",
+     "citationDetail": "статья целиком (у веб-страницы нет страниц)",
      "certainty": "S"
     }
    }
@@ -381,7 +381,7 @@
   "provenance": [
    {
     "sourceId": "bolshaya-rossiiskaya-entsikl-49e10e",
-    "citationDetail": "по странице источника",
+    "citationDetail": "статья целиком (у веб-страницы нет страниц)",
     "certainty": "S"
    }
   ],
@@ -397,7 +397,7 @@
     },
     "what": "получив приказ, выступает из Волковыска",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«he left Volkovysk on 28 June» / «quitta Volkovysk le 28»",
      "certainty": "S"
     }
@@ -430,7 +430,7 @@
     },
     "what": "2-я армия достигла Слуцка",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«Bagration had reached Slutsk by 13 July»",
      "certainty": "S"
     }
@@ -446,7 +446,7 @@
     },
     "what": "сражение при Салтановке с корпусом Даву",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«Bagration eventually met Davout later that month, at the Battle of Saltanovka» (23 July)",
      "certainty": "S"
     }
@@ -520,7 +520,7 @@
    {
     "post": "Бородино: авангард 24 августа (5 сентября); в сражении — резервная кавалерия",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
+     "sourceId": "bre-borodino",
      "citationDetail": "«авангард французских войск во главе с маршалом И. Мюратом»",
      "certainty": "S"
     }
@@ -545,7 +545,7 @@
     },
     "what": "положение кавалерии Мюрата на 4 августа",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«Murat at Rudnya» / «Murat à Rudnya»",
      "certainty": "S"
     }
@@ -561,7 +561,7 @@
     },
     "what": "войска Мюрата и Нея выходят к западной окраине Смоленска",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«troops under Murat and Ney arrived at the western edge of Smolensk» / «L'après-midi du 15 août, les troupes de Murat et de Ney arrivèrent»",
      "certainty": "S"
     }
@@ -577,7 +577,7 @@
     },
     "what": "авангард Мюрата выходит к русскому левому крылу у Шевардина",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«the French advance guard under Murat appeared on the Russian left-wing near Shevardino»",
      "certainty": "S"
     }
@@ -593,7 +593,7 @@
     },
     "what": "командует резервной кавалерией в Бородинском сражении",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
+     "sourceId": "bre-borodino",
      "citationDetail": "«авангард французских войск во главе с маршалом И. Мюратом» (24 августа (5 сентября)); роль в бою — резервная кавалерия (по чтению статьи)",
      "certainty": "S"
     }
@@ -629,7 +629,7 @@
   "role": "Вёл 1-й корпус через всю кампанию 1812 г.; в июле принял южное крыло армии вместо Жерома Бонапарта. Одержал небольшую победу под Могилёвом, сражался под Смоленском. В ноябре, после тяжёлого поражения у Фёдоровского под Вязьмой, его корпус сменили в арьергарде отступавшей армии.",
   "roleProvenance": {
    "sourceId": "fondation-napol-on-po-dictio-62db07",
-   "citationDetail": "по странице источника; «10 May 1770»; «1 June 1823»; «Fiodoroivskoy»",
+   "citationDetail": "статья целиком (у веб-страницы нет страниц); «10 May 1770»; «1 June 1823»; «Fiodoroivskoy»",
    "certainty": "S"
   },
   "posts": [
@@ -652,7 +652,7 @@
    {
     "post": "Бородино: 1-й корпус (атака Семёновских флешей)",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
+     "sourceId": "bre-borodino",
      "citationDetail": "«1-й корпус под командованием маршала Л. Н. Даву»",
      "certainty": "S"
     }
@@ -661,7 +661,7 @@
   "provenance": [
    {
     "sourceId": "fondation-napol-on-po-dictio-62db07",
-    "citationDetail": "по странице источника; «10 May 1770»; «1 June 1823»; «Fiodoroivskoy»",
+    "citationDetail": "статья целиком (у веб-страницы нет страниц); «10 May 1770»; «1 June 1823»; «Fiodoroivskoy»",
     "certainty": "S"
    }
   ],
@@ -677,7 +677,7 @@
     },
     "what": "1-й корпус занимает Минск",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«Davout and his 1st Corps occupied Minsk» / «Le 8 juillet Davout et son 1er corps occupaient Minsk»",
      "certainty": "S"
     }
@@ -693,7 +693,7 @@
     },
     "what": "в Несвиже у Жерома Бонапарта, сообщает о переходе командования",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«It was there that, on 16 July, he received Davout» / «le 16 juillet, Jérôme reçut Davout»",
      "certainty": "S"
     }
@@ -725,7 +725,7 @@
     },
     "what": "1-й корпус атакует Семёновские флеши",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
+     "sourceId": "bre-borodino",
      "citationDetail": "«1-й корпус под командованием маршала Л. Н. Даву»",
      "certainty": "S"
     }
@@ -760,7 +760,7 @@
   "role": "Командовал 3-м корпусом; дрался при Валутиной горе 19 августа и при Бородине 7 сентября. 3 ноября под Вязьмой сменил Даву в арьергарде, 18 ноября опоздал к Красному и перешёл Днепр по тающему льду. На Березине 27 ноября подкрепил Удино; Неман перешёл последним.",
   "roleProvenance": {
    "sourceId": "fran-ois-guy-hourtoulle-fond-b2fb5e",
-   "citationDetail": "по странице источника; «10 janvier 1769»; «près de l'observatoire»",
+   "citationDetail": "статья целиком (у веб-страницы нет страниц); «10 janvier 1769»; «près de l'observatoire»",
    "certainty": "S"
   },
   "posts": [
@@ -775,7 +775,7 @@
    {
     "post": "Бородино: 3-й корпус (атака Семёновских флешей)",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
+     "sourceId": "bre-borodino",
      "citationDetail": "«3-й корпус маршала М. Нея»",
      "certainty": "S"
     }
@@ -784,7 +784,7 @@
   "provenance": [
    {
     "sourceId": "fran-ois-guy-hourtoulle-fond-b2fb5e",
-    "citationDetail": "по странице источника; «10 janvier 1769»; «près de l'observatoire»",
+    "citationDetail": "статья целиком (у веб-страницы нет страниц); «10 janvier 1769»; «près de l'observatoire»",
     "certainty": "S"
    }
   ],
@@ -800,7 +800,7 @@
     },
     "what": "3-й корпус юго-восточнее Витебска, у Лиозно",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«Ney south-east of Vitebsk, at Liozna» / «Ney au sud-est de Vitbesk, à Liozna»",
      "certainty": "S"
     }
@@ -816,7 +816,7 @@
     },
     "what": "15 августа выходит к западной окраине Смоленска; бои 16–17 августа",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«troops under Murat and Ney arrived at the western edge of Smolensk»; FN_TL_FR: «Les 16 et 17 août, Ney et les troupes de Murat…»",
      "certainty": "S"
     },
@@ -833,7 +833,7 @@
     },
     "what": "3-й корпус атакует Семёновские флеши",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
+     "sourceId": "bre-borodino",
      "citationDetail": "«3-й корпус маршала М. Нея»",
      "certainty": "S"
     }
@@ -900,7 +900,7 @@
   "role": "Его 4-й корпус отличился под Смоленском и особенно при Бородине, где Евгений руководил атакой на село Бородино и Большой редут. При отступлении 12 (24) октября у Малоярославца его корпус целый день бился с 6-м и 7-м русскими корпусами. После отъезда Наполеона и Мюрата принял командование и удерживал рубежи на Одере, у Берлина и за Эльбой.",
   "roleProvenance": {
    "sourceId": "fernand-beaucour-revue-du-so-6863b6",
-   "citationDetail": "по странице источника; Малоярославец: Богданович, т. 3 (1860), с. 31 и далее — Дохтуров (6-й корпус), затем Раевский (7-й)",
+   "citationDetail": "статья целиком (у веб-страницы нет страниц); Малоярославец: Богданович, т. 3 (1860), с. 31 и далее — Дохтуров (6-й корпус), затем Раевский (7-й)",
    "certainty": "S"
   },
   "posts": [
@@ -923,7 +923,7 @@
    {
     "post": "Бородино: 4-й корпус; атака на Бородино и Большой редут",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
+     "sourceId": "bre-borodino",
      "citationDetail": "«4-го корпуса под командованием дивизионного генерала Э. де Богарне»",
      "certainty": "S"
     }
@@ -932,7 +932,7 @@
   "provenance": [
    {
     "sourceId": "fernand-beaucour-revue-du-so-6863b6",
-    "citationDetail": "по странице источника; Малоярославец: Богданович, т. 3 (1860), с. 31 и далее — Дохтуров (6-й корпус), затем Раевский (7-й)",
+    "citationDetail": "статья целиком (у веб-страницы нет страниц); Малоярославец: Богданович, т. 3 (1860), с. 31 и далее — Дохтуров (6-й корпус), затем Раевский (7-й)",
     "certainty": "S"
    }
   ],
@@ -948,7 +948,7 @@
     },
     "what": "вице-король выступает из Новых Трок",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«The viceroy left Novo Troki» (7 July)",
      "certainty": "S"
     }
@@ -964,7 +964,7 @@
     },
     "what": "4-й корпус у Суража",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«Eugene in Surazh» / «Eugène à Surazh»",
      "certainty": "S"
     }
@@ -980,7 +980,7 @@
     },
     "what": "4-й корпус занимает село Бородино (атака в 6.30 утра, дивизия Дельзона)",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
+     "sourceId": "bre-borodino",
      "citationDetail": "«4-го корпуса под командованием дивизионного генерала Э. де Богарне»; FN_TL_EN: «Troops commanded by Eugène and led by General Delzons» (6.30am)",
      "certainty": "S"
     }
@@ -1015,7 +1015,7 @@
   "role": "Командовал польскими войсками 5-го корпуса, затем всем правым крылом. Искусно вёл войска под Смоленском и Бородином, неся огромные потери; 14 сентября вступил в Москву. С 19 октября его войска шли в арьергарде; под Вязьмой, упав с лошадью на льду, был ранен и сдал командование генералу Зайончеку.",
   "roleProvenance": {
    "sourceId": "fondation-napol-on-avtor-ne-05731e",
-   "citationDetail": "по странице источника; «19 October [1813]»",
+   "citationDetail": "статья целиком (у веб-страницы нет страниц); «19 October [1813]»",
    "certainty": "S"
   },
   "posts": [
@@ -1023,7 +1023,7 @@
     "post": "после ухода Жерома Бонапарта — командование всем правым крылом",
     "provenance": {
      "sourceId": "fondation-napol-on-avtor-ne-05731e",
-     "citationDetail": "по странице источника",
+     "citationDetail": "статья целиком (у веб-страницы нет страниц)",
      "certainty": "S"
     }
    },
@@ -1031,14 +1031,14 @@
     "post": "июнь 1812: 5-й (польский) корпус",
     "provenance": {
      "sourceId": "fondation-napol-on-avtor-ne-05731e",
-     "citationDetail": "по странице источника",
+     "citationDetail": "статья целиком (у веб-страницы нет страниц)",
      "certainty": "S"
     }
    },
    {
     "post": "Бородино: 5-й корпус (занял Утицу, пытался обойти левый фланг)",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
+     "sourceId": "bre-borodino",
      "citationDetail": "«5-й корпус под командованием дивизионного генерала князя Ю. А. Понятовского»",
      "certainty": "S"
     }
@@ -1047,7 +1047,7 @@
   "provenance": [
    {
     "sourceId": "fondation-napol-on-avtor-ne-05731e",
-    "citationDetail": "по странице источника; «19 October [1813]»",
+    "citationDetail": "статья целиком (у веб-страницы нет страниц); «19 October [1813]»",
     "certainty": "S"
    }
   ],
@@ -1063,7 +1063,7 @@
     },
     "what": "5-й (польский) корпус в Могилёве",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«Poniatowski in Mogilev» / «Poniatowski à Mogilev»",
      "certainty": "S"
     }
@@ -1079,7 +1079,7 @@
     },
     "what": "5-й корпус занимает Утицу, пытается обойти левый фланг",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
+     "sourceId": "bre-borodino",
      "citationDetail": "«5-й корпус под командованием дивизионного генерала князя Ю. А. Понятовского»",
      "certainty": "S"
     }
@@ -1111,7 +1111,7 @@
     },
     "what": "польский корпус выходит к Подольску",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«Poniatowski and his force reached Podolsk on 24 September»",
      "certainty": "S"
     }
@@ -1194,7 +1194,7 @@
     },
     "what": "2-й корпус стоит ниже Дрисского лагеря",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«Oudinot was by now just below the Drissa camp»",
      "certainty": "S"
     }
@@ -1210,7 +1210,7 @@
     },
     "what": "корпус Удино у Дисны",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«Oudinot was based near Dzisna»",
      "certainty": "S"
     }
@@ -1226,7 +1226,7 @@
     },
     "what": "корпус Удино перед Полоцком",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«Oudinot before Polotsk»",
      "certainty": "S"
     }
@@ -1245,7 +1245,7 @@
   "role": "Командовал 10-м корпусом на левом фланге; французская дивизия стояла под Ригой. В конце года, оставленный пруссаками генерала Йорка после Таурогенской конвенции, с корпусом, сократившимся до немногих тысяч, отступил к Кёнигсбергу.",
   "roleProvenance": {
    "sourceId": "jacques-garnier-notice-du-di-c50ce2",
-   "citationDetail": "по странице источника; «17 novembre 1765»; «25 September, 1840»; «7 septembre 1840»",
+   "citationDetail": "статья целиком (у веб-страницы нет страниц); «17 novembre 1765»; «25 September, 1840»; «7 septembre 1840»",
    "certainty": "S"
   },
   "posts": [
@@ -1269,7 +1269,7 @@
   "provenance": [
    {
     "sourceId": "jacques-garnier-notice-du-di-c50ce2",
-    "citationDetail": "по странице источника; «17 novembre 1765»; «25 September, 1840»; «7 septembre 1840»",
+    "citationDetail": "статья целиком (у веб-страницы нет страниц); «17 novembre 1765»; «25 September, 1840»; «7 septembre 1840»",
     "certainty": "S"
    }
   ],
@@ -1301,7 +1301,7 @@
     },
     "what": "после взрыва моста спасается вплавь",
     "provenance": {
-     "sourceId": "fondation-napol-on-parizh-c4ea94",
+     "sourceId": "fondation-napol-on-avtor-ne-1c130a",
      "citationDetail": "«Escaped by swimming the Elster, 19 October, 1813»",
      "certainty": "S"
     }
@@ -1320,7 +1320,7 @@
   "role": "Командовал австрийским корпусом на правом крыле армии вторжения; взял Слуцк и Пинск и искусно маневрировал против армии Чичагова. После переправы через Березину сдерживал русских Ланжерона, прикрывая отход.",
   "roleProvenance": {
    "sourceId": "marc-all-gret-fondation-napo-b76106",
-   "citationDetail": "по странице источника; «Sloutsch», «Prinsk»",
+   "citationDetail": "статья целиком (у веб-страницы нет страниц); «Sloutsch», «Prinsk»",
    "certainty": "S"
   },
   "posts": [
@@ -1328,7 +1328,7 @@
     "post": "произведён императором Австрии в фельдмаршалы",
     "provenance": {
      "sourceId": "marc-all-gret-fondation-napo-b76106",
-     "citationDetail": "по странице источника",
+     "citationDetail": "статья целиком (у веб-страницы нет страниц)",
      "certainty": "S"
     }
    },
@@ -1344,7 +1344,7 @@
   "provenance": [
    {
     "sourceId": "marc-all-gret-fondation-napo-b76106",
-    "citationDetail": "по странице источника; «Sloutsch», «Prinsk»",
+    "citationDetail": "статья целиком (у веб-страницы нет страниц); «Sloutsch», «Prinsk»",
     "certainty": "S"
    }
   ],
@@ -1360,7 +1360,7 @@
     },
     "what": "австрийский корпус в Пружанах",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«was by now in Pruzhany» (4 July)",
      "certainty": "S"
     }
@@ -1376,7 +1376,7 @@
     },
     "what": "Шварценберг в Слониме",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«Schwarzenberg in Slonim»",
      "certainty": "S"
     }
@@ -1394,15 +1394,15 @@
   "rank": "генерал-лейтенант",
   "role": "Корпус Витгенштейна в июле — августе 1812 г. самостоятельно действовал против правофланговой группировки французов. 8 (20) октября после упорного боя с корпусом Сен-Сира овладел Полоцком. Сражался при Клястицах, Чашниках, Смолянах и на Березине, где, по оценке Фонда Наполеона, допустил ошибки.",
   "roleProvenance": {
-   "sourceId": "bolshaya-rossiiskaya-entsikl-631d86",
-   "citationDetail": "по странице источника; «5 January, 1769»; «11 June 1843»",
+   "sourceId": "bre-1812",
+   "citationDetail": "статья целиком (у веб-страницы нет страниц); «5 January, 1769»; «11 June 1843»",
    "certainty": "S"
   },
   "posts": [
    {
     "post": "июнь 1812: 1-й отдельный пехотный корпус (прикрытие петербургского направления)",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-631d86",
+     "sourceId": "bre-1812",
      "citationDetail": "«Первый отдельный пехотный корпус под командованием графа П. Х. Витгенштейна»; FN: «He commanded the First Russian Corps whose function was to block the route to St Petersburg»",
      "certainty": "S"
     }
@@ -1410,8 +1410,8 @@
   ],
   "provenance": [
    {
-    "sourceId": "bolshaya-rossiiskaya-entsikl-631d86",
-    "citationDetail": "по странице источника; «5 January, 1769»; «11 June 1843»",
+    "sourceId": "bre-1812",
+    "citationDetail": "статья целиком (у веб-страницы нет страниц); «5 January, 1769»; «11 June 1843»",
     "certainty": "S"
    }
   ],
@@ -1427,7 +1427,7 @@
     },
     "what": "первое сражение под Полоцком с корпусами Удино и Сен-Сира",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«Wittgenstein's reinforced 1st Corps of about 22,000 men» (17 and 18 August)",
      "certainty": "S"
     },
@@ -1444,7 +1444,7 @@
     },
     "what": "после упорного боя с корпусом Сен-Сира овладел Полоцком",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-631d86",
+     "sourceId": "bre-1812",
      "citationDetail": "«после упорного боя с французским корпусом маршала Л. Сен-Сира 8(20) октября овладел Полоцком»",
      "certainty": "S"
     }
@@ -1463,7 +1463,7 @@
   "role": "Главнокомандующий 1-й Западной армией и военный министр; отводил армию от Вильны через Дрисский лагерь и Витебск к Смоленску, где 22 июля (3 августа) соединился с Багратионом. При Бородине командовал 1-й армией, участвовал в совете в Филях; затем по болезни оставил армию.",
   "roleProvenance": {
    "sourceId": "russkii-biograficheskii-slov-2b0994",
-   "citationDetail": "по странице источника",
+   "citationDetail": "статья словаря о самом лице",
    "certainty": "S"
   },
   "posts": [
@@ -1495,7 +1495,7 @@
    {
     "post": "июнь 1812: 1-я Западная армия",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-631d86",
+     "sourceId": "bre-1812",
      "citationDetail": "«1-я Западная армия (главнокомандующий – М. Б. Барклай де Толли;»",
      "certainty": "S"
     }
@@ -1503,7 +1503,7 @@
    {
     "post": "Бородино: 1-я армия, правый фланг (и центр)",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
+     "sourceId": "bre-borodino",
      "citationDetail": "«1-я армия (командующий – генерал от инфантерии М. Б. Барклай де Толли)»",
      "certainty": "S"
     }
@@ -1512,7 +1512,7 @@
   "provenance": [
    {
     "sourceId": "russkii-biograficheskii-slov-2b0994",
-    "citationDetail": "по странице источника",
+    "citationDetail": "статья словаря о самом лице",
     "certainty": "S"
    }
   ],
@@ -1528,7 +1528,7 @@
     },
     "what": "рано утром 28 июня оставил Вильну; 1-я армия отходит к Дрисскому лагерю",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«Barclay de Tolly left the city early on 28 June» / «Barclay de Tolly avait quitté tôt le 28»; БРЭ: «1-я армия оставила Вильну и отступила к Дрисскому лагерю»",
      "certainty": "S"
     }
@@ -1544,7 +1544,7 @@
     },
     "what": "с главными силами пришёл в Дрисский лагерь «двумя днями позже» 9 июля",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«followed two days later by Barclay de Tolly with the main body» (после 9 July)",
      "certainty": "S"
     }
@@ -1576,7 +1576,7 @@
     },
     "what": "соединение 1-й и 2-й армий под Смоленском",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-631d86",
+     "sourceId": "bre-1812",
      "citationDetail": "«В результате 22 июля (3 августа) обе российские армии соединились под Смоленском.»",
      "certainty": "S"
     }
@@ -1592,7 +1592,7 @@
     },
     "what": "командует 1-й армией на правом фланге в Бородинском сражении",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
+     "sourceId": "bre-borodino",
      "citationDetail": "«1-я армия (командующий – генерал от инфантерии М. Б. Барклай де Толли)»",
      "certainty": "S"
     }
@@ -1642,7 +1642,7 @@
   "role": "Казаки Платова выиграли арьергардные бои при Мире 28 июня (10 июля) и Романове 2 (14) июля, при Бородине ходили в обход левого фланга противника. В октябре нанесли французам тяжёлое поражение близ Колоцкого монастыря; 15 (27) ноября Платов занял Борисов, 3 (15) декабря въехал в Ковно. За кампанию возведён в графское достоинство.",
   "roleProvenance": {
    "sourceId": "russkii-biograficheskii-slov-e8ca64",
-   "citationDetail": "по странице источника",
+   "citationDetail": "статья словаря о самом лице",
    "certainty": "S"
   },
   "posts": [
@@ -1657,7 +1657,7 @@
    {
     "post": "Бородино: казаки в обходном рейде вместе с 1-м кавалерийским корпусом Уварова",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
+     "sourceId": "bre-borodino",
      "citationDetail": "«казаков под началом генерала от кавалерии М. И. Платова»",
      "certainty": "S"
     }
@@ -1666,7 +1666,7 @@
   "provenance": [
    {
     "sourceId": "russkii-biograficheskii-slov-e8ca64",
-    "citationDetail": "по странице источника",
+    "citationDetail": "статья словаря о самом лице",
     "certainty": "S"
    },
    {
@@ -1687,7 +1687,7 @@
     },
     "what": "казаки Платова в засаде громят польских улан Жерома",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«Platov's cossacks ambushed Jerome's advanced Polish lancers» (8, 9 and 10 July)",
      "certainty": "S"
     },
@@ -1753,7 +1753,7 @@
   "role": "Командуя Дунайской, затем 3-й Западной армией, 9 (21) ноября подошёл к Борисову и пытался преградить Наполеону отход у Березины, но потерпел неудачу и подвергся резкой критике; Фонд Наполеона считает, что часть вины лежит на Кутузове и Витгенштейне.",
   "roleProvenance": {
    "sourceId": "fondation-napol-on-ed-am-ph-44a6e8",
-   "citationDetail": "по странице источника",
+   "citationDetail": "статья целиком (у веб-страницы нет страниц)",
    "certainty": "S"
   },
   "posts": [
@@ -1761,14 +1761,14 @@
     "post": "главнокомандующий Дунайской армией; соединил её с 3-й Резервной обсервационной армией, затем командовал 3-й Западной армией",
     "provenance": {
      "sourceId": "fondation-napol-on-ed-am-ph-44a6e8",
-     "citationDetail": "по странице источника",
+     "citationDetail": "статья целиком (у веб-страницы нет страниц)",
      "certainty": "S"
     }
    },
    {
     "post": "июнь 1812: Дунайская армия",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-631d86",
+     "sourceId": "bre-1812",
      "citationDetail": "«Дунайская армия (около 30 тыс. человек) под командованием адмирала П. В. Чичагова»",
      "certainty": "S"
     }
@@ -1777,7 +1777,7 @@
   "provenance": [
    {
     "sourceId": "fondation-napol-on-ed-am-ph-44a6e8",
-    "citationDetail": "по странице источника",
+    "citationDetail": "статья целиком (у веб-страницы нет страниц)",
     "certainty": "S"
    }
   ],
@@ -1793,7 +1793,7 @@
     },
     "what": "Дунайская армия подходит к Борисову на Березине",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-631d86",
+     "sourceId": "bre-1812",
      "citationDetail": "«9(21) ноября армия П. В. Чичагова подошла к Борисову»",
      "certainty": "S"
     }
@@ -1827,7 +1827,7 @@
   "role": "Командовал 3-й Резервной обсервационной армией, собранной на Волыни; сражался с саксонцами, австрийцами и французами под Брест-Литовском, Кобрином и Городечной, в июле 1812 г. совершил конный рейд в Польшу. В конце сентября принял 2-ю армию после смерти Багратиона, затем сражался при Малоярославце и Красном.",
   "roleProvenance": {
    "sourceId": "fondation-napol-on-07f594",
-   "citationDetail": "по странице источника",
+   "citationDetail": "статья целиком (у веб-страницы нет страниц)",
    "certainty": "S"
   },
   "posts": [
@@ -1835,7 +1835,7 @@
     "post": "главнокомандующий 3-й Резервной обсервационной армией на Волыни",
     "provenance": {
      "sourceId": "fondation-napol-on-07f594",
-     "citationDetail": "по странице источника",
+     "citationDetail": "статья целиком (у веб-страницы нет страниц)",
      "certainty": "S"
     }
    },
@@ -1850,7 +1850,7 @@
    {
     "post": "июнь 1812: 3-я Резервная обсервационная армия",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-631d86",
+     "sourceId": "bre-1812",
      "citationDetail": "«3-я Западная Обсервационная армия (главнокомандующий – генерал от кавалерии А. П. Тормасов;»",
      "certainty": "S"
     }
@@ -1859,7 +1859,7 @@
   "provenance": [
    {
     "sourceId": "fondation-napol-on-07f594",
-    "citationDetail": "по странице источника",
+    "citationDetail": "статья целиком (у веб-страницы нет страниц)",
     "certainty": "S"
    }
   ],
@@ -1892,7 +1892,7 @@
   "role": "В начале кампании командовал 7-м пехотным корпусом 2-й Западной армии Багратиона. Под Дашковкой (Салтановкой) он со слабым корпусом сам атаковал Даву, чтобы остановить его движение, пока 2-я армия переправлялась через Днепр. Под Смоленском, подкрепив Неверовского, его корпус держался у предместий с 6 часов утра до 9 вечера и сохранил позицию. При Бородине он защищал центральный редут, сохранивший в истории имя редута (батареи) Раевского.",
   "roleProvenance": {
    "sourceId": "m-f-orlov-avtor-ustanovlen-p-ce872a",
-   "citationDetail": "с. 4: «Николай Николаевичъ Раевскій былъ назначенъ Командиромъ 7-го Пѣхотнаго Корпуса, вступившаго въ составъ 2-й Западной Арміи, подъ главнымъ начальствомъ Князя Багратіона.»; также: М. И. Богданович, с. 119; М. Ф. Орлов, с. 4; М. Ф. Орлов, с. 4; М. Ф. Орлов, с. 4; М. Ф. Орлов, с. 5; М. Ф. Орлов, с. 6; М. Ф. Орлов, с. 6",
+   "citationDetail": "с. 4: «Николай Николаевичъ Раевскій былъ назначенъ Командиромъ 7-го Пѣхотнаго Корпуса, вступившаго въ составъ 2-й Западной Арміи, подъ главнымъ начальствомъ Князя Багратіона.»; также: М. И. Богданович, с. 119; М. Ф. Орлов, с. 4, с. 5, с. 6",
    "certainty": "V"
   },
   "posts": [
@@ -1907,7 +1907,7 @@
    {
     "post": "Бородино: 7-й пехотный корпус на Курганной высоте",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
+     "sourceId": "bre-borodino",
      "citationDetail": "«командовавшего защищавшим высоту 7-м пехотным корпусом»",
      "certainty": "S"
     }
@@ -1916,7 +1916,7 @@
   "provenance": [
    {
     "sourceId": "m-f-orlov-avtor-ustanovlen-p-ce872a",
-    "citationDetail": "с. 4: «Николай Николаевичъ Раевскій былъ назначенъ Командиромъ 7-го Пѣхотнаго Корпуса, вступившаго въ составъ 2-й Западной Арміи, подъ главнымъ начальствомъ Князя Багратіона.»; также: М. И. Богданович, с. 119; М. Ф. Орлов, с. 4; М. Ф. Орлов, с. 4; М. Ф. Орлов, с. 4; М. Ф. Орлов, с. 5; М. Ф. Орлов, с. 6; М. Ф. Орлов, с. 6",
+    "citationDetail": "с. 4: «Николай Николаевичъ Раевскій былъ назначенъ Командиромъ 7-го Пѣхотнаго Корпуса, вступившаго въ составъ 2-й Западной Арміи, подъ главнымъ начальствомъ Князя Багратіона.»; также: М. И. Богданович, с. 119; М. Ф. Орлов, с. 4, с. 5, с. 6",
     "certainty": "V"
    },
    {
@@ -1955,8 +1955,8 @@
     "certainty": "V"
    },
    {
-    "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
-    "citationDetail": "по странице источника",
+    "sourceId": "bre-borodino",
+    "citationDetail": "статья целиком (у веб-страницы нет страниц)",
     "certainty": "S"
    },
    {
@@ -1982,14 +1982,14 @@
   "role": "В 1812 году командовал 3-м пехотным корпусом 1-й Западной армии. При Бородине корпус стоял у деревни Утицы; когда Понятовский овладел высотой за Утицей, Тучков повёл Павловский гренадерский полк в штыки и отбил высоту. Пуля пробила ему грудь; его отвезли через Можайск в Ярославль, где после трёх недель страданий он умер.",
   "roleProvenance": {
    "sourceId": "a-i-mikhailovskii-danilevski-7bcbc3",
-   "citationDetail": "с. 8 (жизнеописание «Н. А. Тучковъ 1-й»): «Тучковъ былъ назначенъ въ Первую Западную Армію, Командиромъ 3-го Пѣхотнаго Корпуса»; также: М. И. Богданович, с. 119; А. И. Михайловский-Данилевский, с. 9 (жизнеописание «Н. А. Тучковъ 1-й»); А. И. Михайловский-Данилевский, с. 9 (жизнеописание «Н. А. Тучковъ 1-й»); А. И. Михайловский-Данилевский, с. 9 (жизнеописание «Н. А. Тучковъ 1-й»); Императорское Русское историческое…",
+   "citationDetail": "с. 8 (жизнеописание «Н. А. Тучковъ 1-й»): «Тучковъ былъ назначенъ въ Первую Западную Армію, Командиромъ 3-го Пѣхотнаго Корпуса»; также: М. И. Богданович, с. 119; А. И. Михайловский-Данилевский, с. 9 (жизнеописание «Н. А. Тучковъ 1-й»); Императорское Русское историческое общество, с. 110",
    "certainty": "S"
   },
   "posts": [
    {
     "post": "Бородино: 3-й пехотный корпус (крайний левый фланг, у Утицы)",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
+     "sourceId": "bre-borodino",
      "citationDetail": "«3-й пехотный корпус под командованием генерал-лейтенанта Н. А. Тучкова»",
      "certainty": "S"
     }
@@ -1998,7 +1998,7 @@
   "provenance": [
    {
     "sourceId": "a-i-mikhailovskii-danilevski-7bcbc3",
-    "citationDetail": "с. 8 (жизнеописание «Н. А. Тучковъ 1-й»): «Тучковъ былъ назначенъ въ Первую Западную Армію, Командиромъ 3-го Пѣхотнаго Корпуса»; также: М. И. Богданович, с. 119; А. И. Михайловский-Данилевский, с. 9 (жизнеописание «Н. А. Тучковъ 1-й»); А. И. Михайловский-Данилевский, с. 9 (жизнеописание «Н. А. Тучковъ 1-й»); А. И. Михайловский-Данилевский, с. 9 (жизнеописание «Н. А. Тучковъ 1-й»); Императорское Русское историческое…",
+    "citationDetail": "с. 8 (жизнеописание «Н. А. Тучковъ 1-й»): «Тучковъ былъ назначенъ въ Первую Западную Армію, Командиромъ 3-го Пѣхотнаго Корпуса»; также: М. И. Богданович, с. 119; А. И. Михайловский-Данилевский, с. 9 (жизнеописание «Н. А. Тучковъ 1-й»); Императорское Русское историческое общество, с. 110",
     "certainty": "S"
    },
    {
@@ -2027,8 +2027,8 @@
     "certainty": "V"
    },
    {
-    "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
-    "citationDetail": "по странице источника",
+    "sourceId": "bre-borodino",
+    "citationDetail": "статья целиком (у веб-страницы нет страниц)",
     "certainty": "S"
    },
    {
@@ -2059,14 +2059,14 @@
   "rank": "генерал-майор",
   "role": "Генерал-майор, погиб в Бородинском сражении; на месте его гибели вдова, впоследствии игуменья М. И. Тучкова, возвела церковь.",
   "roleProvenance": {
-   "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
-   "citationDetail": "по странице источника",
+   "sourceId": "bre-borodino",
+   "citationDetail": "статья целиком (у веб-страницы нет страниц)",
    "certainty": "S"
   },
   "provenance": [
    {
-    "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
-    "citationDetail": "по странице источника",
+    "sourceId": "bre-borodino",
+    "citationDetail": "статья целиком (у веб-страницы нет страниц)",
     "certainty": "S"
    }
   ],
@@ -2099,14 +2099,14 @@
   "role": "В Отечественную войну командовал 2-м пехотным корпусом 1-й армии Барклая-де-Толли и впервые вступил в бой под Смоленском 7 (19) августа. При Бородине его перебросили с правого крыла на левое, где он сменил Тучкова и вёл упорный бой с Понятовским, отступив лишь к вершинам Семёновского ручья. 6 (18) октября в Тарутинском бою он пал первой жертвой: его сразило неприятельское ядро.",
   "roleProvenance": {
    "sourceId": "imperatorskoe-russkoe-istori-8ff816",
-   "citationDetail": "с. 392: «Въ Отечественную войну, Багговутъ получилъ начальство надъ 2-мъ пѣхотнымъ корпусомъ, входившимъ въ составъ 1-й Западной арміи Барклая-де-Толли»; также: Императорское Русское историческое общество, с. 392; Императорское Русское историческое общество, с. 392; Императорское Русское историческое общество, с. 392; Императорское Русское историческое общество, с. 392",
+   "citationDetail": "с. 392: «Въ Отечественную войну, Багговутъ получилъ начальство надъ 2-мъ пѣхотнымъ корпусомъ, входившимъ въ составъ 1-й Западной арміи Барклая-де-Толли»; также: Императорское Русское историческое общество, с. 392",
    "certainty": "V"
   },
   "posts": [
    {
     "post": "Бородино: 2-й пехотный корпус (переброшен на усиление левого фланга)",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
+     "sourceId": "bre-borodino",
      "citationDetail": "«частей 2-го пехотного корпуса под началом генерал-лейтенанта К. Ф. Багговута»",
      "certainty": "S"
     }
@@ -2115,7 +2115,7 @@
   "provenance": [
    {
     "sourceId": "imperatorskoe-russkoe-istori-8ff816",
-    "citationDetail": "с. 392: «Въ Отечественную войну, Багговутъ получилъ начальство надъ 2-мъ пѣхотнымъ корпусомъ, входившимъ въ составъ 1-й Западной арміи Барклая-де-Толли»; также: Императорское Русское историческое общество, с. 392; Императорское Русское историческое общество, с. 392; Императорское Русское историческое общество, с. 392; Императорское Русское историческое общество, с. 392",
+    "citationDetail": "с. 392: «Въ Отечественную войну, Багговутъ получилъ начальство надъ 2-мъ пѣхотнымъ корпусомъ, входившимъ въ составъ 1-й Западной арміи Барклая-де-Толли»; также: Императорское Русское историческое общество, с. 392",
     "certainty": "V"
    },
    {
@@ -2139,8 +2139,8 @@
     "certainty": "V"
    },
    {
-    "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
-    "citationDetail": "по странице источника",
+    "sourceId": "bre-borodino",
+    "citationDetail": "статья целиком (у веб-страницы нет страниц)",
     "certainty": "S"
    },
    {
@@ -2161,14 +2161,14 @@
   "role": "Командовал 1-м кавалерийским корпусом 1-й Западной армии, стоявшим в начале войны у Вилькомира. При Бородине 26 августа (7 сентября) он перешёл речку Колочу с кавалерией правого фланга, атаковал левое крыло неприятеля и привёл его в расстройство. Затем при отходе армий к Москве прикрывал арьергард и служил при изгнании Наполеона из России.",
   "roleProvenance": {
    "sourceId": "m-i-bogdanovich-8a2ec2",
-   "citationDetail": "с. 119: «1-й резервный кавалерійскій корпусъ, генералъ-адъютанта Уварова, въ Вилькомирѣ»; также: М. И. Богданович, с. 147; Д. Н. Бантыш-Каменский, с. 176; Д. Н. Бантыш-Каменский, с. 176",
+   "citationDetail": "с. 119: «1-й резервный кавалерійскій корпусъ, генералъ-адъютанта Уварова, въ Вилькомирѣ»; также: М. И. Богданович, с. 147; Д. Н. Бантыш-Каменский, с. 176",
    "certainty": "V"
   },
   "posts": [
    {
     "post": "Бородино: 1-й кавалерийский корпус (обходной рейд с казаками Платова)",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
+     "sourceId": "bre-borodino",
      "citationDetail": "«1-й кавалерийский корпус под командованием генерал-лейтенанта Ф. П. Уварова»",
      "certainty": "S"
     }
@@ -2177,7 +2177,7 @@
   "provenance": [
    {
     "sourceId": "m-i-bogdanovich-8a2ec2",
-    "citationDetail": "с. 119: «1-й резервный кавалерійскій корпусъ, генералъ-адъютанта Уварова, въ Вилькомирѣ»; также: М. И. Богданович, с. 147; Д. Н. Бантыш-Каменский, с. 176; Д. Н. Бантыш-Каменский, с. 176",
+    "citationDetail": "с. 119: «1-й резервный кавалерійскій корпусъ, генералъ-адъютанта Уварова, въ Вилькомирѣ»; также: М. И. Богданович, с. 147; Д. Н. Бантыш-Каменский, с. 176",
     "certainty": "V"
    },
    {
@@ -2196,8 +2196,8 @@
     "certainty": "V"
    },
    {
-    "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
-    "citationDetail": "по странице источника",
+    "sourceId": "bre-borodino",
+    "citationDetail": "статья целиком (у веб-страницы нет страниц)",
     "certainty": "S"
    },
    {
@@ -2223,14 +2223,14 @@
   "role": "Командир 3-й пехотной дивизии, 14 (26) июля он целый день держался у Какувячина, за Островно, против Мюрата, Богарне и самого Наполеона. 5 (17) августа его дивизия выдерживала натиск французов в Смоленске у Малаховских ворот, а с 16 (28) августа он был начальником арьергарда. При Бородине после ранения Багратиона принял командование 2-й армией и отвёл её за Семёновский овраг; на другой день получил корпус смертельно раненого Н. А. Тучкова, а 6…",
   "roleProvenance": {
    "sourceId": "imperatorskoe-russkoe-istori-a50496",
-   "citationDetail": "с. 109: «къ концу войны онъ былъ назначенъ командиромъ третьей пѣхотной дивизіи.»; также: Императорское Русское историческое общество, с. 110; Императорское Русское историческое общество, с. 110; Императорское Русское историческое общество, с. 110; Императорское Русское историческое общество, с. 110; Императорское Русское историческое общество, с. 110; Императорское Русское историческое общество, с. 110",
+   "citationDetail": "с. 109: «къ концу войны онъ былъ назначенъ командиромъ третьей пѣхотной дивизіи.»; также: Императорское Русское историческое общество, с. 110",
    "certainty": "V"
   },
   "posts": [
    {
     "post": "Бородино: арьергард 24 августа (5 сентября); после ранения Багратиона — войска 2-й армии",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
+     "sourceId": "bre-borodino",
      "citationDetail": "«генерал-лейтенант П. П. Коновницын отвёл поредевшие части 2-й армии за деревню Семёновское»",
      "certainty": "S"
     }
@@ -2239,7 +2239,7 @@
   "provenance": [
    {
     "sourceId": "imperatorskoe-russkoe-istori-a50496",
-    "citationDetail": "с. 109: «къ концу войны онъ былъ назначенъ командиромъ третьей пѣхотной дивизіи.»; также: Императорское Русское историческое общество, с. 110; Императорское Русское историческое общество, с. 110; Императорское Русское историческое общество, с. 110; Императорское Русское историческое общество, с. 110; Императорское Русское историческое общество, с. 110; Императорское Русское историческое общество, с. 110",
+    "citationDetail": "с. 109: «къ концу войны онъ былъ назначенъ командиромъ третьей пѣхотной дивизіи.»; также: Императорское Русское историческое общество, с. 110",
     "certainty": "V"
    },
    {
@@ -2273,8 +2273,8 @@
     "certainty": "V"
    },
    {
-    "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
-    "citationDetail": "по странице источника",
+    "sourceId": "bre-borodino",
+    "citationDetail": "статья целиком (у веб-страницы нет страниц)",
     "certainty": "S"
    },
    {
@@ -2304,13 +2304,13 @@
   "role": "В войну получил 4-й армейский корпус 1-й Западной армии Барклая-де-Толли и первым дал французам серьёзный отпор: у Островны под Витебском он до 10 часов вечера держался против Мюрата, ответив на вопрос, что делать под картечью: «ничего не делать — стоять и умирать». При Бородине сменил в центре наполовину уничтоженный корпус Раевского и оставил поле лишь сильно контуженным. На совете в Филях присоединился к мнению Барклая об оставлении Москвы.",
   "roleProvenance": {
    "sourceId": "imperatorskoe-russkoe-istori-e83104",
-   "citationDetail": "с. 421: «а затѣмъ получилъ въ командованіе 4-й армейскій корпусъ, входившій въ составъ 1-й, западной арміи Барклая-де-Толли.»; также: Императорское Русское историческое общество, с. 421; Императорское Русское историческое общество, с. 421; Императорское Русское историческое общество, с. 421; Императорское Русское историческое общество, с. 421; Императорское Русское историческое общество, с. 421; Императорское…",
+   "citationDetail": "с. 421: «а затѣмъ получилъ въ командованіе 4-й армейскій корпусъ, входившій въ составъ 1-й, западной арміи Барклая-де-Толли.»; также: Императорское Русское историческое общество, с. 421",
    "certainty": "V"
   },
   "provenance": [
    {
     "sourceId": "imperatorskoe-russkoe-istori-e83104",
-    "citationDetail": "с. 421: «а затѣмъ получилъ въ командованіе 4-й армейскій корпусъ, входившій въ составъ 1-й, западной арміи Барклая-де-Толли.»; также: Императорское Русское историческое общество, с. 421; Императорское Русское историческое общество, с. 421; Императорское Русское историческое общество, с. 421; Императорское Русское историческое общество, с. 421; Императорское Русское историческое общество, с. 421; Императорское…",
+    "citationDetail": "с. 421: «а затѣмъ получилъ въ командованіе 4-й армейскій корпусъ, входившій въ составъ 1-й, западной арміи Барклая-де-Толли.»; также: Императорское Русское историческое общество, с. 421",
     "certainty": "V"
    },
    {
@@ -2344,7 +2344,7 @@
     "certainty": "V"
    },
    {
-    "sourceId": "fondation-napol-on-7e4d92",
+    "sourceId": "fondation-napol-on-napoleon-addd33",
     "citationDetail": "«Murat came across Ostermann-Tolstoy's forces»",
     "certainty": "S"
    },
@@ -2398,15 +2398,15 @@
   "rank": "генерал (маршал — после первого Полоцкого сражения)",
   "role": "В первом сражении под Полоцком 17–18 августа принял командование после ранения Удино. 8 (20) октября после упорного боя Витгенштейн овладел Полоцком у его корпуса.",
   "roleProvenance": {
-   "sourceId": "bolshaya-rossiiskaya-entsikl-631d86",
-   "citationDetail": "по странице источника",
+   "sourceId": "bre-1812",
+   "citationDetail": "статья целиком (у веб-страницы нет страниц)",
    "certainty": "S"
   },
   "posts": [
    {
     "post": "июнь 1812: баварский корпус (у Полоцка с 7 августа)",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«the Bavarian corps reached Polotsk on 7 August»; «Gouvion-St-Cyr took over the command» (17–18 August)",
      "certainty": "S"
     }
@@ -2414,8 +2414,8 @@
   ],
   "provenance": [
    {
-    "sourceId": "bolshaya-rossiiskaya-entsikl-631d86",
-    "citationDetail": "по странице источника",
+    "sourceId": "bre-1812",
+    "citationDetail": "статья целиком (у веб-страницы нет страниц)",
     "certainty": "S"
    }
   ]
@@ -2429,13 +2429,13 @@
   "rank": "дивизионный генерал",
   "role": "12 августа 1812 г. вместе со Шварценбергом нанёс поражение войскам Тормасова у Городечны.",
   "roleProvenance": {
-   "sourceId": "fondation-napol-on-7e4d92",
+   "sourceId": "fondation-napol-on-napoleon-addd33",
    "citationDetail": "«troops under Schwarzenberg and Reynier defeated a Russian force commanded by Tormassov»",
    "certainty": "S"
   },
   "provenance": [
    {
-    "sourceId": "fondation-napol-on-7e4d92",
+    "sourceId": "fondation-napol-on-napoleon-addd33",
     "citationDetail": "«troops under Schwarzenberg and Reynier defeated a Russian force commanded by Tormassov»",
     "certainty": "S"
    }
@@ -2449,7 +2449,7 @@
   "role": "Высочайшим приказом, данным в Вильне 29 мая (10 июня) 1812 года, переименован в генералы от инфантерии и назначен главнокомандующим в Москву. С 1 (13) июля выпускал для москвичей печатные «афишки», а 30 августа (11 сентября) обнародовал воззвание к жителям, призывая их вооружиться. Перед оставлением Москвы из неё было вывезено одного казённого имущества на 63 000 подвод.",
   "roleProvenance": {
    "sourceId": "d-n-bantysh-kamenskii-1b02e6",
-   "citationDetail": "с. 124: «Высочайшимъ приказомъ, даннымъ въ городѣ Вильнѣ 29 мая 1812 года, онъ переименованъ въ Генералъ отъ Инфантеріи и назначенъ Главнокомандующимъ въ Москву.»; также: Д. Н. Бантыш-Каменский, с. 128; Д. Н. Бантыш-Каменский, с. 142; Д. Н. Бантыш-Каменский, с. 142",
+   "citationDetail": "с. 124: «Высочайшимъ приказомъ, даннымъ въ городѣ Вильнѣ 29 мая 1812 года, онъ переименованъ въ Генералъ отъ Инфантеріи и назначенъ Главнокомандующимъ въ Москву.»; также: Д. Н. Бантыш-Каменский, с. 128, с. 142",
    "certainty": "V"
   },
   "posts": [
@@ -2465,7 +2465,7 @@
   "provenance": [
    {
     "sourceId": "d-n-bantysh-kamenskii-1b02e6",
-    "citationDetail": "с. 124: «Высочайшимъ приказомъ, даннымъ въ городѣ Вильнѣ 29 мая 1812 года, онъ переименованъ въ Генералъ отъ Инфантеріи и назначенъ Главнокомандующимъ въ Москву.»; также: Д. Н. Бантыш-Каменский, с. 128; Д. Н. Бантыш-Каменский, с. 142; Д. Н. Бантыш-Каменский, с. 142",
+    "citationDetail": "с. 124: «Высочайшимъ приказомъ, даннымъ въ городѣ Вильнѣ 29 мая 1812 года, онъ переименованъ въ Генералъ отъ Инфантеріи и назначенъ Главнокомандующимъ въ Москву.»; также: Д. Н. Бантыш-Каменский, с. 128, с. 142",
     "certainty": "V"
    },
    {
@@ -2485,7 +2485,7 @@
    },
    {
     "sourceId": "fondation-napol-on-8e3e8d",
-    "citationDetail": "по странице источника",
+    "citationDetail": "статья целиком (у веб-страницы нет страниц)",
     "certainty": "S"
    },
    {
@@ -2538,14 +2538,14 @@
   "role": "Во главе Великой армии 12–13 (24) июня перешёл Неман, 28 июня вошёл в Вильну, стоял в Витебске и Смоленске; 7 сентября дал сражение при Бородине и 14 сентября вступил в Москву. 19 октября выступил из Москвы; после переправы через Березину 23 ноября (5 декабря) оставил армию в Сморгони и 18 декабря прибыл в Париж.",
   "roleProvenance": {
    "sourceId": "fondation-napol-on-sost-ir-n-07180b",
-   "citationDetail": "по странице источника",
+   "citationDetail": "статья целиком (у веб-страницы нет страниц)",
    "certainty": "S"
   },
   "posts": [
    {
     "post": "Бородино: Великая армия",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-99a870",
+     "sourceId": "bre-borodino",
      "citationDetail": "«Наполеон I сосредоточил против Курганной высоты до 45 тыс. человек»",
      "certainty": "S"
     }
@@ -2553,7 +2553,7 @@
    {
     "post": "июнь 1812: Великая армия; «левая группировка» при переправе через Неман",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-631d86",
+     "sourceId": "bre-1812",
      "citationDetail": "«12–13(24) июня левая группировка французских войск под командованием Наполеона по 3 понтонным мостам»",
      "certainty": "S"
     }
@@ -2562,7 +2562,7 @@
   "provenance": [
    {
     "sourceId": "fondation-napol-on-sost-ir-n-07180b",
-    "citationDetail": "по странице источника",
+    "citationDetail": "статья целиком (у веб-страницы нет страниц)",
     "certainty": "S"
    }
   ],
@@ -2758,7 +2758,7 @@
     },
     "what": "ставка у Смоленска с 16 августа; сражение 16–18 августа",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«installed in Smolensk since 16 August» / «installé à Smolensk depuis le 16 août»",
      "certainty": "S"
     }
@@ -2823,7 +2823,7 @@
     },
     "what": "5 сентября — у Шевардина; 7 сентября — Бородинское сражение; вечером ставка у Шевардина",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«Napoleon to Shevardino, Kutuzov to Moshaysk» (около 18 ч, 7 September)",
      "certainty": "S"
     },
@@ -2872,7 +2872,7 @@
     },
     "what": "ставка в Кремле (по хронологии Фонда Наполеона — с 15 сентября)",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«he had set up his headquarters in the Kremlin» (by midday, 15 September)",
      "certainty": "S"
     },
@@ -3052,7 +3052,7 @@
     },
     "what": "оставляет армию и отбывает в Париж",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-631d86",
+     "sourceId": "bre-1812",
      "citationDetail": "«Добравшись до местечка Сморгонь … 23 ноября (5 декабря) Наполеон I отбыл в Париж»",
      "certainty": "S"
     }
@@ -3149,7 +3149,7 @@
      "evidence": "mentioned",
      "provenance": {
       "sourceId": "f-p-de-segyur-philippe-paul-07d0ec",
-      "citationDetail": "с. 380: «Il était cinq heures et demie du matin quand Napoléon arriva près de la redoute conquise le 5 septembre. Là il attendit les premières lueurs du jour»; также: Ф.-П. де Сегюр, с. 392; Ф.-П. де Сегюр, с. 401",
+      "citationDetail": "с. 380: «Il était cinq heures et demie du matin quand Napoléon arriva près de la redoute conquise le 5 septembre. Là il attendit les premières lueurs du jour»; также: Ф.-П. де Сегюр, с. 392, с. 401",
       "certainty": "V"
      }
     },
@@ -3259,7 +3259,7 @@
      "evidence": "reconstruction",
      "provenance": {
       "sourceId": "a-maze-sencier-6ddac4",
-      "citationDetail": "с. 23: «L'Empereur ne la mettait que par les temps froids ou pluvieux. Les entournures en étaient fort larges parce qu'il gardait toujours ses épaulettes»; также: Констан, с. 90; Констан, с. 90; Ф.-П. де Сегюр, с. 378",
+      "citationDetail": "с. 23: «L'Empereur ne la mettait que par les temps froids ou pluvieux. Les entournures en étaient fort larges parce qu'il gardait toujours ses épaulettes»; также: Констан, с. 90; Ф.-П. де Сегюр, с. 378",
       "certainty": "V"
      }
     },
@@ -3340,13 +3340,13 @@
   "role": "В мае 1812 г. заключил мир с Турцией. Был при 1-й армии в Дрисском лагере и в Полоцке 7 (19) июля покинул её; 8 (20) августа утвердил М. И. Кутузова главнокомандующим. Проявил непреклонную решимость перед лицом вторжения; 23 декабря (н. ст.) въехал в Вильну.",
   "roleProvenance": {
    "sourceId": "francis-ley-trans-l-s-fondat-b1975b",
-   "citationDetail": "по странице источника; «23 December, 1777»",
+   "citationDetail": "статья целиком (у веб-страницы нет страниц); «23 December, 1777»",
    "certainty": "S"
   },
   "provenance": [
    {
     "sourceId": "francis-ley-trans-l-s-fondat-b1975b",
-    "citationDetail": "по странице источника; «23 December, 1777»",
+    "citationDetail": "статья целиком (у веб-страницы нет страниц); «23 December, 1777»",
     "certainty": "S"
    }
   ],
@@ -3362,7 +3362,7 @@
     },
     "what": "вместе с 1-й армией прибыл в укреплённый лагерь у Дриссы",
     "provenance": {
-     "sourceId": "fondation-napol-on-7e4d92",
+     "sourceId": "fondation-napol-on-napoleon-addd33",
      "citationDetail": "«with Alexander, arrived at the fortified camp in Drissa on 9 July» / «arriva, avec Alexandre, au camp fortifié de Drissa le 9 juillet»",
      "certainty": "S"
     }
@@ -3378,7 +3378,7 @@
     },
     "what": "в Полоцке покидает 1-ю армию (по хронологии Фонда Наполеона — 18 июля, по Большой российской энциклопедии — 7 (19) июля)",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-631d86",
+     "sourceId": "bre-1812",
      "citationDetail": "«В Полоцке 7(19) июля Александр I покинул 1-ю армию»",
      "certainty": "S"
     },
@@ -3480,13 +3480,13 @@
   "role": "После ухода от армии он встретил в Торжке Кутузова и по высочайшему повелению стал начальником главного штаба армии, хотя Кутузов этого не желал. При Бородине в самые горячие часы находился на батарее Раевского, а после боя выбрал позицию между Филями и Воробьёвыми горами и упорно отстаивал её на военном совете. 6 (18) октября по его настоянию и плану у Тарутина был атакован Мюрат; в сражении Беннигсен был контужен в ногу.",
   "roleProvenance": {
    "sourceId": "imperatorskoe-russkoe-istori-8ff816",
-   "citationDetail": "с. 710: «но по дорогѣ, въ Торжкѣ, онъ встрѣтился съ новымъ главнокомандующимъ, Кутузовымъ, который объявилъ ему Высочайшее повелѣніе ѣхать обратно въ армію на постъ начальника главнаго штаба.»; также: Императорское Русское историческое общество, с. 710; Императорское Русское историческое общество, с. 710; Императорское Русское историческое общество, с. 710; Императорское Русское историческое общество, с. 710…",
+   "citationDetail": "с. 710: «но по дорогѣ, въ Торжкѣ, онъ встрѣтился съ новымъ главнокомандующимъ, Кутузовымъ, который объявилъ ему Высочайшее повелѣніе ѣхать обратно въ армію на постъ начальника главнаго штаба.»; также: Императорское Русское историческое общество, с. 710",
    "certainty": "V"
   },
   "provenance": [
    {
     "sourceId": "imperatorskoe-russkoe-istori-8ff816",
-    "citationDetail": "с. 710: «но по дорогѣ, въ Торжкѣ, онъ встрѣтился съ новымъ главнокомандующимъ, Кутузовымъ, который объявилъ ему Высочайшее повелѣніе ѣхать обратно въ армію на постъ начальника главнаго штаба.»; также: Императорское Русское историческое общество, с. 710; Императорское Русское историческое общество, с. 710; Императорское Русское историческое общество, с. 710; Императорское Русское историческое общество, с. 710…",
+    "citationDetail": "с. 710: «но по дорогѣ, въ Торжкѣ, онъ встрѣтился съ новымъ главнокомандующимъ, Кутузовымъ, который объявилъ ему Высочайшее повелѣніе ѣхать обратно въ армію на постъ начальника главнаго штаба.»; также: Императорское Русское историческое общество, с. 710",
     "certainty": "V"
    },
    {
@@ -3542,13 +3542,13 @@
   "role": "Привёл к армии резервы и в боях 24 и 26 августа (5 и 7 сентября) при Бородине командовал правым крылом; при отступлении к Москве принял начальство над арьергардом. Под Вязьмой он ворвался с кавалерией в объятый пламенем город, и русские войска освободили Вязьму. В бою под Красным решил отрезать корпус маршала Нея от остальной армии и окружил его.",
   "roleProvenance": {
    "sourceId": "s-i-ushakov-d5a62f",
-   "citationDetail": "с. 166: «онъ получилъ въ командованіе свое резервы, долженствовавшіе соединиться съ главною арміею»; также: С. И. Ушаков, с. 166; С. И. Ушаков, с. 166; С. И. Ушаков, с. 182; С. И. Ушаков, с. 182; С. И. Ушаков, с. 186; С. И. Ушаков, с. 186",
+   "citationDetail": "с. 166: «онъ получилъ въ командованіе свое резервы, долженствовавшіе соединиться съ главною арміею»; также: С. И. Ушаков, с. 166, с. 182, с. 186",
    "certainty": "V"
   },
   "provenance": [
    {
     "sourceId": "s-i-ushakov-d5a62f",
-    "citationDetail": "с. 166: «онъ получилъ въ командованіе свое резервы, долженствовавшіе соединиться съ главною арміею»; также: С. И. Ушаков, с. 166; С. И. Ушаков, с. 166; С. И. Ушаков, с. 182; С. И. Ушаков, с. 182; С. И. Ушаков, с. 186; С. И. Ушаков, с. 186",
+    "citationDetail": "с. 166: «онъ получилъ въ командованіе свое резервы, долженствовавшіе соединиться съ главною арміею»; также: С. И. Ушаков, с. 166, с. 182, с. 186",
     "certainty": "V"
    },
    {
@@ -3959,13 +3959,13 @@
   "role": "Победил турок при Фокшанах и Рымнике (1789) и получил титул графа Рымникского; 11 (22) декабря 1790 г. его войска взяли Измаил. За подавление восстания в Польше стал фельдмаршалом, при Павле I был отставлен и сослан в Кончанское. В 1799 г. провёл Итальянский и Швейцарский походы и за переход через Альпы возведён в генералиссимусы.",
   "roleProvenance": {
    "sourceId": "portal-istoriya-rf-d6cc3a",
-   "citationDetail": "«За победу при Фокшанах и Рымнике (1789) Суворов был пожалован бриллиантовыми знаками ордена Святого Андрея Первозванного»; также: Портал «История.РФ»; Президентская библиотека им. Б. Н. Ельцина; Портал «История.РФ»; Портал «История.РФ»; Президентская библиотека им. Б. Н. Ельцина",
+   "citationDetail": "«За победу при Фокшанах и Рымнике (1789) Суворов был пожалован бриллиантовыми знаками ордена Святого Андрея Первозванного»; также: Портал «История.РФ»; Президентская библиотека им. Б. Н. Ельцина",
    "certainty": "S"
   },
   "provenance": [
    {
     "sourceId": "portal-istoriya-rf-d6cc3a",
-    "citationDetail": "«За победу при Фокшанах и Рымнике (1789) Суворов был пожалован бриллиантовыми знаками ордена Святого Андрея Первозванного»; также: Портал «История.РФ»; Президентская библиотека им. Б. Н. Ельцина; Портал «История.РФ»; Портал «История.РФ»; Президентская библиотека им. Б. Н. Ельцина",
+    "citationDetail": "«За победу при Фокшанах и Рымнике (1789) Суворов был пожалован бриллиантовыми знаками ордена Святого Андрея Первозванного»; также: Портал «История.РФ»; Президентская библиотека им. Б. Н. Ельцина",
     "certainty": "S"
    },
    {
@@ -4066,13 +4066,13 @@
   "role": "С 1790 г. руководил Черноморским флотом: разбил турецкую эскадру в Керченском проливе (1790) и у мыса Калиакрия (1791). В Средиземноморском походе взял считавшуюся неприступной крепость Корфу (1799); на Ионических островах была создана Республика Семи Островов. В январе 1807 г. подал в отставку.",
   "roleProvenance": {
    "sourceId": "prezidentskaya-biblioteka-im-0ed80b",
-   "citationDetail": "«а в марте 1790 г. принял на себя руководство Черноморским флотом.»; также: Президентская библиотека им. Б. Н. Ельцина; Президентская библиотека им. Б. Н. Ельцина; Президентская библиотека им. Б. Н. Ельцина; Президентская библиотека им. Б. Н. Ельцина",
+   "citationDetail": "«а в марте 1790 г. принял на себя руководство Черноморским флотом.»; также: Президентская библиотека им. Б. Н. Ельцина",
    "certainty": "S"
   },
   "provenance": [
    {
     "sourceId": "prezidentskaya-biblioteka-im-0ed80b",
-    "citationDetail": "«а в марте 1790 г. принял на себя руководство Черноморским флотом.»; также: Президентская библиотека им. Б. Н. Ельцина; Президентская библиотека им. Б. Н. Ельцина; Президентская библиотека им. Б. Н. Ельцина; Президентская библиотека им. Б. Н. Ельцина",
+    "citationDetail": "«а в марте 1790 г. принял на себя руководство Черноморским флотом.»; также: Президентская библиотека им. Б. Н. Ельцина",
     "certainty": "S"
    },
    {
@@ -4152,7 +4152,7 @@
     },
     "what": "эскадра открывает огонь по укреплениям Видо — начало штурма Корфу",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-c324e0",
+     "sourceId": "bre-corfu-1799",
      "citationDetail": "«18 февр. (1 марта) в 7 ч союзники открыли арт. огонь по укреплениям о. Видо»",
      "certainty": "S"
     }
@@ -4168,13 +4168,13 @@
   "role": "Статс-секретарь Александра I; в 1808 г. сопровождал его в Эрфурт на встречу с Наполеоном. В 1809 г. составил план государственных преобразований на принципе разделения властей; 1 (13) января 1810 г. учреждён Государственный совет. В 1812 г. сослан в Нижний Новгород под надзор полиции, затем в Пермь.",
   "roleProvenance": {
    "sourceId": "prezidentskaya-biblioteka-im-cb51bd",
-   "citationDetail": "«в 1808 г. сопровождал Александра I в Эрфурт для встречи с Наполеоном Бонапартом»; также: Президентская библиотека им. Б. Н. Ельцина; Президентская библиотека им. Б. Н. Ельцина; Президентская библиотека им. Б. Н. Ельцина; Президентская библиотека им. Б. Н. Ельцина",
+   "citationDetail": "«в 1808 г. сопровождал Александра I в Эрфурт для встречи с Наполеоном Бонапартом»; также: Президентская библиотека им. Б. Н. Ельцина",
    "certainty": "S"
   },
   "provenance": [
    {
     "sourceId": "prezidentskaya-biblioteka-im-cb51bd",
-    "citationDetail": "«в 1808 г. сопровождал Александра I в Эрфурт для встречи с Наполеоном Бонапартом»; также: Президентская библиотека им. Б. Н. Ельцина; Президентская библиотека им. Б. Н. Ельцина; Президентская библиотека им. Б. Н. Ельцина; Президентская библиотека им. Б. Н. Ельцина",
+    "citationDetail": "«в 1808 г. сопровождал Александра I в Эрфурт для встречи с Наполеоном Бонапартом»; также: Президентская библиотека им. Б. Н. Ельцина",
     "certainty": "S"
    },
    {
@@ -4222,7 +4222,7 @@
     },
     "what": "после беседы с Александром I получает отставку и едет в ссылку",
     "provenance": {
-     "sourceId": "rossiiskoe-voenno-istoriches-95dc18",
+     "sourceId": "hr-speransky-bio",
      "citationDetail": "«17 марта 1812 года после двухчасовой личной беседы Александр I объявил Сперанскому об отставке»",
      "certainty": "S"
     }
@@ -4238,13 +4238,13 @@
   "role": "В 1789–1790 гг. путешествовал по Европе, затем выпустил «Письма русского путешественника» и повесть «Бедная Лиза» (1792). В 1803 г. указом Александра I назначен историографом «для сочинения полной Истории Отечества». В 1811 г. подал императору записку «О древней и новой России» — голос консервативных кругов против реформ.",
   "roleProvenance": {
    "sourceId": "prezidentskaya-biblioteka-im-7e0d30",
-   "citationDetail": "«С целью окончательно порвать с ним в 1789–1790-х годах он совершил путешествие по Европе.»; также: Президентская библиотека им. Б. Н. Ельцина; Президентская библиотека им. Б. Н. Ельцина; Президентская библиотека им. Б. Н. Ельцина",
+   "citationDetail": "«С целью окончательно порвать с ним в 1789–1790-х годах он совершил путешествие по Европе.»; также: Президентская библиотека им. Б. Н. Ельцина",
    "certainty": "S"
   },
   "provenance": [
    {
     "sourceId": "prezidentskaya-biblioteka-im-7e0d30",
-    "citationDetail": "«С целью окончательно порвать с ним в 1789–1790-х годах он совершил путешествие по Европе.»; также: Президентская библиотека им. Б. Н. Ельцина; Президентская библиотека им. Б. Н. Ельцина; Президентская библиотека им. Б. Н. Ельцина",
+    "citationDetail": "«С целью окончательно порвать с ним в 1789–1790-х годах он совершил путешествие по Европе.»; также: Президентская библиотека им. Б. Н. Ельцина",
     "certainty": "S"
    },
    {
@@ -4321,13 +4321,13 @@
   "role": "В 1811 г. двенадцатилетним поступил в только что открытый Царскосельский лицей. В 1814 г. «Вестник Европы» напечатал его первое стихотворение «К другу стихотворцу». 8 (20) января 1815 г. на лицейском экзамене прочёл «Воспоминания в Царском Селе» перед Г. Р. Державиным; в том же году «Российский музеум» опубликовал 18 его стихотворений.",
   "roleProvenance": {
    "sourceId": "portal-istoriya-rf-647911",
-   "citationDetail": "«В 1811 году после создания Царскосельского лицея 12-летний Пушкин оказывается включенным в список его воспитанников.»; также: Президентская библиотека им. Б. Н. Ельцина; Б. В. Томашевский, с. 434; Президентская библиотека им. Б. Н. Ельцина",
+   "citationDetail": "«В 1811 году после создания Царскосельского лицея 12-летний Пушкин оказывается включенным в список его воспитанников.»; также: Президентская библиотека им. Б. Н. Ельцина; Б. В. Томашевский, с. 434",
    "certainty": "S"
   },
   "provenance": [
    {
     "sourceId": "portal-istoriya-rf-647911",
-    "citationDetail": "«В 1811 году после создания Царскосельского лицея 12-летний Пушкин оказывается включенным в список его воспитанников.»; также: Президентская библиотека им. Б. Н. Ельцина; Б. В. Томашевский, с. 434; Президентская библиотека им. Б. Н. Ельцина",
+    "citationDetail": "«В 1811 году после создания Царскосельского лицея 12-летний Пушкин оказывается включенным в список его воспитанников.»; также: Президентская библиотека им. Б. Н. Ельцина; Б. В. Томашевский, с. 434",
     "certainty": "S"
    },
    {
@@ -4336,7 +4336,7 @@
     "certainty": "S"
    },
    {
-    "sourceId": "b-v-tomashevskii-primechaniy-34a75f",
+    "sourceId": "feb-pushkin-pss-t1-notes",
     "citationDetail": "с. 434: «Стихотворение было прочитано на экзамене 8 января»",
     "certainty": "V"
    },
@@ -4370,7 +4370,7 @@
     },
     "what": "открытие Лицея: Пушкин — в первом наборе",
     "provenance": {
-     "sourceId": "rossiiskoe-istoricheskoe-obs-228d99",
+     "sourceId": "rio-lyceum",
      "citationDetail": "«19 (31 по новому стилю) октября 1811 года состоялось торжественное открытие Императорского Царскосельского лицея»",
      "certainty": "S"
     }
@@ -4386,7 +4386,7 @@
     },
     "what": "читает на экзамене «Воспоминания в Царском Селе» перед Державиным",
     "provenance": {
-     "sourceId": "a-s-pushkin-russkaya-virtual-79ecd7",
+     "sourceId": "rvb-pushkin-derzhavin",
      "citationDetail": "«Я прочел мои «Воспоминания в Царском Селе», стоя в двух шагах от Державина»; также: Б. В. Томашевский, с. 434",
      "certainty": "V"
     }
@@ -4402,13 +4402,13 @@
   "role": "Поэт, создатель русской психологической лирики. В 1812 г. добровольно вступил в Московское ополчение и написал гимн «Певец во стане русских воинов», где поимённо прославлены участники войны. В 1815 г. вокруг него сплотились литераторы-карамзинисты общества «Арзамас».",
   "roleProvenance": {
    "sourceId": "bolshaya-rossiiskaya-entsikl-12f3ff",
-   "citationDetail": "«Во время Отечественной войны 1812 г. добровольно вступил в Московское ополчение,»; также: Большая российская энциклопедия; Большая российская энциклопедия; Большая российская энциклопедия",
+   "citationDetail": "«Во время Отечественной войны 1812 г. добровольно вступил в Московское ополчение,»; также: Большая российская энциклопедия",
    "certainty": "S"
   },
   "provenance": [
    {
     "sourceId": "bolshaya-rossiiskaya-entsikl-12f3ff",
-    "citationDetail": "«Во время Отечественной войны 1812 г. добровольно вступил в Московское ополчение,»; также: Большая российская энциклопедия; Большая российская энциклопедия; Большая российская энциклопедия",
+    "citationDetail": "«Во время Отечественной войны 1812 г. добровольно вступил в Московское ополчение,»; также: Большая российская энциклопедия",
     "certainty": "S"
    },
    {
@@ -4467,13 +4467,13 @@
   "role": "Генерал-майор, шеф Павловского гренадерского полка, в 1812 г. командир 27-й пехотной дивизии 2-й Западной армии. 2 (14) августа под Красным его дивизия отразила за день 45 атак и задержала французов, дав стянуть силы к Смоленску. Отличился при Смоленске, в Шевардинском бою, при Бородине и Малоярославце.",
   "roleProvenance": {
    "sourceId": "prezidentskaya-biblioteka-im-31c51a",
-   "citationDetail": "«Здесь путь французам преграждала 27-я пехотная дивизия под командованием генерала Д. П. Неверовского.»; также: Президентская библиотека им. Б. Н. Ельцина; Президентская библиотека им. Б. Н. Ельцина; Президентская библиотека им. Б. Н. Ельцина",
+   "citationDetail": "«Здесь путь французам преграждала 27-я пехотная дивизия под командованием генерала Д. П. Неверовского.»; также: Президентская библиотека им. Б. Н. Ельцина",
    "certainty": "S"
   },
   "provenance": [
    {
     "sourceId": "prezidentskaya-biblioteka-im-31c51a",
-    "citationDetail": "«Здесь путь французам преграждала 27-я пехотная дивизия под командованием генерала Д. П. Неверовского.»; также: Президентская библиотека им. Б. Н. Ельцина; Президентская библиотека им. Б. Н. Ельцина; Президентская библиотека им. Б. Н. Ельцина",
+    "citationDetail": "«Здесь путь французам преграждала 27-я пехотная дивизия под командованием генерала Д. П. Неверовского.»; также: Президентская библиотека им. Б. Н. Ельцина",
     "certainty": "S"
    },
    {
@@ -4527,13 +4527,13 @@
   "role": "Генерал-майор, шеф Гродненского гусарского полка в 1-м корпусе П. Х. Витгенштейна, прикрывавшем дорогу на Петербург. Его гусары первыми ударили по французам перед боем у Клястиц. Утром 20 июля при переправе через Дриссу ядром ему оторвало ноги: он стал первым русским генералом, убитым в войне 1812 года.",
   "roleProvenance": {
    "sourceId": "prezidentskaya-biblioteka-im-18beab",
-   "citationDetail": "«Генерал-майор, в 1812 году назначен шефом Гродненского гусарского полка в составе 1-го корпуса»; также: Портал «История.РФ»; Портал «История.РФ»; Портал «История.РФ»",
+   "citationDetail": "«Генерал-майор, в 1812 году назначен шефом Гродненского гусарского полка в составе 1-го корпуса»; также: Портал «История.РФ»",
    "certainty": "S"
   },
   "provenance": [
    {
     "sourceId": "prezidentskaya-biblioteka-im-18beab",
-    "citationDetail": "«Генерал-майор, в 1812 году назначен шефом Гродненского гусарского полка в составе 1-го корпуса»; также: Портал «История.РФ»; Портал «История.РФ»; Портал «История.РФ»",
+    "citationDetail": "«Генерал-майор, в 1812 году назначен шефом Гродненского гусарского полка в составе 1-го корпуса»; также: Портал «История.РФ»",
     "certainty": "S"
    },
    {
@@ -4604,13 +4604,13 @@
   "role": "Британский флотоводец. В 1797 г. отличился при мысе Сан-Висенти и потерял правую руку при атаке на Тенерифе. 1 августа 1798 г. разгромил французский флот в Абукирском заливе, 2 апреля 1801 г. — датский при Копенгагене. Погиб от пули снайпера в Трафальгарском сражении 21 октября 1805 г.",
   "roleProvenance": {
    "sourceId": "royal-museums-greenwich-nats-b992de",
-   "citationDetail": "«14 February 1797: Battle of Cape St Vincent – captures the San Jose and San Nicholas.»; также: Royal Museums Greenwich; Royal Museums Greenwich; Royal Museums Greenwich; Royal Museums Greenwich",
+   "citationDetail": "«14 February 1797: Battle of Cape St Vincent – captures the San Jose and San Nicholas.»; также: Royal Museums Greenwich",
    "certainty": "S"
   },
   "provenance": [
    {
     "sourceId": "royal-museums-greenwich-nats-b992de",
-    "citationDetail": "«14 February 1797: Battle of Cape St Vincent – captures the San Jose and San Nicholas.»; также: Royal Museums Greenwich; Royal Museums Greenwich; Royal Museums Greenwich; Royal Museums Greenwich",
+    "citationDetail": "«14 February 1797: Battle of Cape St Vincent – captures the San Jose and San Nicholas.»; также: Royal Museums Greenwich",
     "certainty": "S"
    },
    {
@@ -4707,13 +4707,13 @@
   "role": "Британский полководец. Первую крупную победу одержал в Индии при Ассаи (1803). С 1808 г. воевал с французами в Португалии и Испании, 22 июля 1812 г. разбил их при Саламанке. Получил титул герцога и участвовал в Венском конгрессе; 18 июня 1815 г. с помощью пруссаков победил Наполеона при Ватерлоо.",
   "roleProvenance": {
    "sourceId": "national-army-museum-london-b46f0b",
-   "citationDetail": "«At Assaye on 23 September 1803, he won his first major victory.»; также: National Army Museum; National Army Museum; National Army Museum; National Army Museum; National Army Museum",
+   "citationDetail": "«At Assaye on 23 September 1803, he won his first major victory.»; также: National Army Museum",
    "certainty": "S"
   },
   "provenance": [
    {
     "sourceId": "national-army-museum-london-b46f0b",
-    "citationDetail": "«At Assaye on 23 September 1803, he won his first major victory.»; также: National Army Museum; National Army Museum; National Army Museum; National Army Museum; National Army Museum",
+    "citationDetail": "«At Assaye on 23 September 1803, he won his first major victory.»; также: National Army Museum",
     "certainty": "S"
    },
    {
@@ -4819,43 +4819,43 @@
   "rank": "французский дивизионный генерал",
   "role": "Французский генерал: в 1796 г. сменил Пишегрю во главе Рейнско-Мозельской армии, 3 декабря 1800 г. победил австрийцев при Гогенлиндене. В 1804 г. арестован вместе с Кадудалем и Пишегрю и уехал в изгнание в Америку. В 1813 г. по зову царя вернулся в Европу к союзникам; 27 августа под Дрезденом ядро раздробило ему ноги.",
   "roleProvenance": {
-   "sourceId": "fondation-napol-on-parizh-7fb618",
-   "citationDetail": "«Quitte l'Armée du Nord pour remplacer Pichegru à la tête de l'Armée du Rhin-et-Moselle, le 14 mars 1796»; также: Fondation Napoléon; Fondation Napoléon; Fondation Napoléon; Fondation Napoléon",
+   "sourceId": "fn-moreau",
+   "citationDetail": "«Quitte l'Armée du Nord pour remplacer Pichegru à la tête de l'Armée du Rhin-et-Moselle, le 14 mars 1796»; также: Fondation Napoléon",
    "certainty": "S"
   },
   "provenance": [
    {
-    "sourceId": "fondation-napol-on-parizh-7fb618",
-    "citationDetail": "«Quitte l'Armée du Nord pour remplacer Pichegru à la tête de l'Armée du Rhin-et-Moselle, le 14 mars 1796»; также: Fondation Napoléon; Fondation Napoléon; Fondation Napoléon; Fondation Napoléon",
+    "sourceId": "fn-moreau",
+    "citationDetail": "«Quitte l'Armée du Nord pour remplacer Pichegru à la tête de l'Armée du Rhin-et-Moselle, le 14 mars 1796»; также: Fondation Napoléon",
     "certainty": "S"
    },
    {
-    "sourceId": "fondation-napol-on-parizh-7fb618",
+    "sourceId": "fn-moreau",
     "citationDetail": "«Victoire à Hohenlinden […], le 3 décembre 1800»",
     "certainty": "S"
    },
    {
-    "sourceId": "fondation-napol-on-parizh-7fb618",
+    "sourceId": "fn-moreau",
     "citationDetail": "«Arrêté le 15 février 1804 avec Cadoudal et Pichegru, et emprisonné au Temple»",
     "certainty": "S"
    },
    {
-    "sourceId": "fondation-napol-on-parizh-7fb618",
+    "sourceId": "fn-moreau",
     "citationDetail": "«Rappelé en Europe par le Tsar, il débarque à Gothenburg (en Suède) le 26 juillet 1813»",
     "certainty": "S"
    },
    {
-    "sourceId": "fondation-napol-on-parizh-7fb618",
+    "sourceId": "fn-moreau",
     "citationDetail": "«Un boulet de canon emporte sa jambe droite à la bataille de Dresde le 27 août 1813»",
     "certainty": "S"
    },
    {
-    "sourceId": "fondation-napol-on-parizh-7fb618",
+    "sourceId": "fn-moreau",
     "citationDetail": "«Né à Morlaix (en Bretagne) le 14 février 1763»",
     "certainty": "S"
    },
    {
-    "sourceId": "fondation-napol-on-parizh-7fb618",
+    "sourceId": "fn-moreau",
     "citationDetail": "«il meurt à Lahn, (en Bohème) le 2 septembre 1813»",
     "certainty": "S"
    }
@@ -4874,7 +4874,7 @@
     },
     "what": "побеждает австрийскую армию",
     "provenance": {
-     "sourceId": "fondation-napol-on-parizh-7fb618",
+     "sourceId": "fn-moreau",
      "citationDetail": "«Victoire à Hohenlinden […], le 3 décembre 1800»",
      "certainty": "S"
     }
@@ -4890,7 +4890,7 @@
     },
     "what": "высаживается, вернувшись из изгнания по зову царя",
     "provenance": {
-     "sourceId": "fondation-napol-on-parizh-7fb618",
+     "sourceId": "fn-moreau",
      "citationDetail": "«Rappelé en Europe par le Tsar, il débarque à Gothenburg (en Suède) le 26 juillet 1813»",
      "certainty": "S"
     }
@@ -4906,7 +4906,7 @@
     },
     "what": "смертельно ранен ядром рядом с Александром I",
     "provenance": {
-     "sourceId": "fondation-napol-on-parizh-7fb618",
+     "sourceId": "fn-moreau",
      "citationDetail": "«Un boulet de canon emporte sa jambe droite à la bataille de Dresde le 27 août 1813»",
      "certainty": "S"
     }
@@ -4923,13 +4923,13 @@
   "role": "Прусский генерал. В 1812 г. сменил Граверта во главе прусского корпуса Великой армии. 18 (30) декабря 1812 г. подписал с И. И. Дибичем Таурогенскую конвенцию: корпус отводился в Пруссию и выходил из войны с Россией. В 1813–1814 гг. бился при Кацбахе, Мёккерне, Вартенбурге и Лаоне, с 1814 г. — граф фон Вартенбург.",
   "roleProvenance": {
    "sourceId": "fondation-napol-on-parizh-ff1b7f",
-   "citationDetail": "«In 1812, he succeeded General Grawert as head of the Prussian “corps”»; также: Большая российская энциклопедия; Большая российская энциклопедия; Fondation Napoléon; Большая российская энциклопедия",
+   "citationDetail": "«In 1812, he succeeded General Grawert as head of the Prussian “corps”»; также: Большая российская энциклопедия; Fondation Napoléon",
    "certainty": "S"
   },
   "provenance": [
    {
     "sourceId": "fondation-napol-on-parizh-ff1b7f",
-    "citationDetail": "«In 1812, he succeeded General Grawert as head of the Prussian “corps”»; также: Большая российская энциклопедия; Большая российская энциклопедия; Fondation Napoléon; Большая российская энциклопедия",
+    "citationDetail": "«In 1812, he succeeded General Grawert as head of the Prussian “corps”»; также: Большая российская энциклопедия; Fondation Napoléon",
     "certainty": "S"
    },
    {
@@ -4938,7 +4938,7 @@
     "certainty": "S"
    },
    {
-    "sourceId": "bolshaya-rossiiskaya-entsikl-1fc00a",
+    "sourceId": "bre-tauroggen",
     "citationDetail": "«Прусский корпус расположится в Королевстве Пруссия на территории, ограниченной побережьем Куршского залива»",
     "certainty": "S"
    },
@@ -4948,7 +4948,7 @@
     "certainty": "S"
    },
    {
-    "sourceId": "bolshaya-rossiiskaya-entsikl-1fc00a",
+    "sourceId": "bre-tauroggen",
     "citationDetail": "«с прусской – генерал-лейтенантом И. (Г.) Д. Л. Йорком (с 1814 граф фон Вартенбург).»",
     "certainty": "S"
    },
@@ -4998,7 +4998,7 @@
     },
     "what": "подписывает с Дибичем Таурогенскую конвенцию",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-1fc00a",
+     "sourceId": "bre-tauroggen",
      "citationDetail": "«Подписана 18(30) декабря на Пошерунской (Пажерунской) мельнице»",
      "certainty": "S"
     }
@@ -5031,13 +5031,13 @@
   "role": "Уроженец Силезии, с 1801 г. на русской службе. В 1812 г. обер-квартирмейстер 1-го пехотного корпуса и генерал-квартирмейстер армии П. Х. Витгенштейна. В декабре 1812 г. подписал с прусским генералом Йорком Таурогенскую конвенцию; за Лейпцигское сражение (1813) произведён в генерал-лейтенанты.",
   "roleProvenance": {
    "sourceId": "prezidentskaya-biblioteka-im-7af016",
-   "citationDetail": "«В 1801 г., по приглашению русского императора Павла I он прибыл в Россию и был зачислен прапорщиком в гвардию.»; также: Президентская библиотека им. Б. Н. Ельцина; Президентская библиотека им. Б. Н. Ельцина; Президентская библиотека им. Б. Н. Ельцина",
+   "citationDetail": "«В 1801 г., по приглашению русского императора Павла I он прибыл в Россию и был зачислен прапорщиком в гвардию.»; также: Президентская библиотека им. Б. Н. Ельцина",
    "certainty": "S"
   },
   "provenance": [
    {
     "sourceId": "prezidentskaya-biblioteka-im-7af016",
-    "citationDetail": "«В 1801 г., по приглашению русского императора Павла I он прибыл в Россию и был зачислен прапорщиком в гвардию.»; также: Президентская библиотека им. Б. Н. Ельцина; Президентская библиотека им. Б. Н. Ельцина; Президентская библиотека им. Б. Н. Ельцина",
+    "citationDetail": "«В 1801 г., по приглашению русского императора Павла I он прибыл в Россию и был зачислен прапорщиком в гвардию.»; также: Президентская библиотека им. Б. Н. Ельцина",
     "certainty": "S"
    },
    {
@@ -5080,7 +5080,7 @@
     },
     "what": "подписывает с Йорком Таурогенскую конвенцию",
     "provenance": {
-     "sourceId": "bolshaya-rossiiskaya-entsikl-1fc00a",
+     "sourceId": "bre-tauroggen",
      "citationDetail": "«Подписана 18(30) декабря на Пошерунской (Пажерунской) мельнице»",
      "certainty": "S"
     }
@@ -5097,13 +5097,13 @@
   "role": "Депутат Генеральных штатов, предлагал передать церковные имущества нации. Министр внешних сношений Директории и Наполеона (1797–1799, 1799–1807), с 1806 г. князь Беневентский. После Эрфурта (1808) окончательно отошёл от императора; 1 апреля 1814 г. возглавил Временное правительство, затем представлял Францию на Венском конгрессе.",
   "roleProvenance": {
    "sourceId": "fondation-napol-on-parizh-be471e",
-   "citationDetail": "«Elu aux Etats généraux, il défend l'idée de céder les biens du clergé à la nation»; также: Fondation Napoléon; Fondation Napoléon; Fondation Napoléon; Fondation Napoléon",
+   "citationDetail": "«Elu aux Etats généraux, il défend l'idée de céder les biens du clergé à la nation»; также: Fondation Napoléon",
    "certainty": "S"
   },
   "provenance": [
    {
     "sourceId": "fondation-napol-on-parizh-be471e",
-    "citationDetail": "«Elu aux Etats généraux, il défend l'idée de céder les biens du clergé à la nation»; также: Fondation Napoléon; Fondation Napoléon; Fondation Napoléon; Fondation Napoléon",
+    "citationDetail": "«Elu aux Etats généraux, il défend l'idée de céder les biens du clergé à la nation»; также: Fondation Napoléon",
     "certainty": "S"
    },
    {
@@ -5163,13 +5163,13 @@
   "role": "Австрийский дипломат: посланник в Дрездене (1801), с 1806 г. посол в Париже. С 1809 г. министр иностранных дел; помог устроить брак Наполеона с Марией-Луизой (1810). В 1813 г. последний раз говорил с Наполеоном в Дрездене и был посредником между ним и коалицией; после Лейпцига стал князем. Венский конгресс 1814–1815 гг. заседал в Вене, столице его государства.",
   "roleProvenance": {
    "sourceId": "fondation-napol-on-parizh-98b9a2",
-   "citationDetail": "«In February 1801 he became the Austrian emperor's minister plenipotentiary to Saxony in Dresden»; также: Fondation Napoléon; Fondation Napoléon; Большая российская энциклопедия; Fondation Napoléon; Fondation Napoléon",
+   "citationDetail": "«In February 1801 he became the Austrian emperor's minister plenipotentiary to Saxony in Dresden»; также: Fondation Napoléon; Большая российская энциклопедия",
    "certainty": "S"
   },
   "provenance": [
    {
     "sourceId": "fondation-napol-on-parizh-98b9a2",
-    "citationDetail": "«In February 1801 he became the Austrian emperor's minister plenipotentiary to Saxony in Dresden»; также: Fondation Napoléon; Fondation Napoléon; Большая российская энциклопедия; Fondation Napoléon; Fondation Napoléon",
+    "citationDetail": "«In February 1801 he became the Austrian emperor's minister plenipotentiary to Saxony in Dresden»; также: Fondation Napoléon; Большая российская энциклопедия",
     "certainty": "S"
    },
    {
@@ -5238,13 +5238,13 @@
   "role": "Встретил войну командиром 6-го корпуса 1-й армии Барклая-де-Толли. Под Смоленском 5 (17) августа, ещё не оправившись от горячки, вёл бой до 10 часов вечера, и все атаки французов были отбиты. При Бородине после ранения Багратиона Кутузов поручил ему командовать левым крылом. Получив от Сеславина известие о движении Наполеона к Малоярославцу, двинулся наперерез и на рассвете 12 (24) октября пришёл к городу; бой задержал Наполеона и заставил его…",
   "roleProvenance": {
    "sourceId": "imperatorskoe-russkoe-istori-1dee3b",
-   "citationDetail": "с. 673: «Кампанія 1812 года застала генерала-отъ-инфантеріи Дохтурова командиромъ 6-го корпуса въ 1-й арміи Барклая-де-Толли.»; также: Императорское Русское историческое общество, с. 673; Императорское Русское историческое общество, с. 673; Императорское Русское историческое общество, с. 673; Императорское Русское историческое общество, с. 674; Императорское Русское историческое общество, с. 674; Императорское…",
+   "citationDetail": "с. 673: «Кампанія 1812 года застала генерала-отъ-инфантеріи Дохтурова командиромъ 6-го корпуса въ 1-й арміи Барклая-де-Толли.»; также: Императорское Русское историческое общество, с. 673, с. 674",
    "certainty": "V"
   },
   "provenance": [
    {
     "sourceId": "imperatorskoe-russkoe-istori-1dee3b",
-    "citationDetail": "с. 673: «Кампанія 1812 года застала генерала-отъ-инфантеріи Дохтурова командиромъ 6-го корпуса въ 1-й арміи Барклая-де-Толли.»; также: Императорское Русское историческое общество, с. 673; Императорское Русское историческое общество, с. 673; Императорское Русское историческое общество, с. 673; Императорское Русское историческое общество, с. 674; Императорское Русское историческое общество, с. 674; Императорское…",
+    "citationDetail": "с. 673: «Кампанія 1812 года застала генерала-отъ-инфантеріи Дохтурова командиромъ 6-го корпуса въ 1-й арміи Барклая-де-Толли.»; также: Императорское Русское историческое общество, с. 673, с. 674",
     "certainty": "V"
    },
    {
@@ -5315,13 +5315,13 @@
   "role": "Видя, что тыл и транспорты французов почти не охраняются, подполковник Давыдов попросил команду конников для поисков в тылу неприятеля и 21 августа (2 сентября) изложил эту мысль Багратиону; Кутузов разрешил, но дал лишь 50 гусар и 80 казаков. Ему принадлежат и сама мысль, и первое применение партизанских действий 1812 года против путей сообщения противника. Его партия отбивала обозы и транспорты (у Царева-Займища — 2 офицера и 119 рядовых в…",
   "roleProvenance": {
    "sourceId": "imperatorskoe-russkoe-istori-1dee3b",
-   "citationDetail": "с. 19: «внушили подполковнику Давыдову мысль просить въ свое распоряженіе особую команду доброконныхъ кавалеристовъ, для поисковъ на тылъ французскихъ войскъ»; также: Императорское Русское историческое общество, с. 19; Императорское Русское историческое общество, с. 19; Императорское Русское историческое общество, с. 19; Императорское Русское историческое общество, с. 19; Императорское Русское историческое…",
+   "citationDetail": "с. 19: «внушили подполковнику Давыдову мысль просить въ свое распоряженіе особую команду доброконныхъ кавалеристовъ, для поисковъ на тылъ французскихъ войскъ»; также: Императорское Русское историческое общество, с. 19, с. 20",
    "certainty": "V"
   },
   "provenance": [
    {
     "sourceId": "imperatorskoe-russkoe-istori-1dee3b",
-    "citationDetail": "с. 19: «внушили подполковнику Давыдову мысль просить въ свое распоряженіе особую команду доброконныхъ кавалеристовъ, для поисковъ на тылъ французскихъ войскъ»; также: Императорское Русское историческое общество, с. 19; Императорское Русское историческое общество, с. 19; Императорское Русское историческое общество, с. 19; Императорское Русское историческое общество, с. 19; Императорское Русское историческое…",
+    "citationDetail": "с. 19: «внушили подполковнику Давыдову мысль просить въ свое распоряженіе особую команду доброконныхъ кавалеристовъ, для поисковъ на тылъ французскихъ войскъ»; также: Императорское Русское историческое общество, с. 19, с. 20",
     "certainty": "V"
    },
    {
@@ -5402,13 +5402,13 @@
   "role": "В начале войны был в передовых войсках армии Барклая-де-Толли и участвовал почти во всех делах до Бородина, затем получил отдельный лёгкий отряд и действовал между Боровском и Москвой. Укрывшись в лесу у Фоминского, он увидел самого Наполеона со свитой и гвардией, захватил пленных и донёс Дохтурову, что армия идёт на Малоярославец. Эта весть позволила войскам Дохтурова не атаковать Фоминское напрасно и вовремя перекрыть Наполеону путь к Калуге.",
   "roleProvenance": {
    "sourceId": "red-zhurnala-russkaya-starin-9d2681",
-   "citationDetail": "с. 25: «Въ началѣ войны 1812 г. мы видимъ его въ передовыхъ войскахъ арміи Барклая де-Толли, съ которыми онъ принималъ участіе почти во всѣхъ дѣлахъ до Бородинскаго сраженія»; также: Ред. журнала «Русская старина», с. 25; М. И. Богданович, с. 378; М. И. Богданович, с. 12; М. И. Богданович, с. 12; М. И. Богданович, с. 13; М. И. Богданович, с. 13; Императорское Русское историческое общество, с. 674",
+   "citationDetail": "с. 25: «Въ началѣ войны 1812 г. мы видимъ его въ передовыхъ войскахъ арміи Барклая де-Толли, съ которыми онъ принималъ участіе почти во всѣхъ дѣлахъ до Бородинскаго сраженія»; также: Ред. журнала «Русская старина», с. 25; М. И. Богданович, с. 378, с. 12, с. 13; Императорское Русское историческое общество, с. 674",
    "certainty": "V"
   },
   "provenance": [
    {
     "sourceId": "red-zhurnala-russkaya-starin-9d2681",
-    "citationDetail": "с. 25: «Въ началѣ войны 1812 г. мы видимъ его въ передовыхъ войскахъ арміи Барклая де-Толли, съ которыми онъ принималъ участіе почти во всѣхъ дѣлахъ до Бородинскаго сраженія»; также: Ред. журнала «Русская старина», с. 25; М. И. Богданович, с. 378; М. И. Богданович, с. 12; М. И. Богданович, с. 12; М. И. Богданович, с. 13; М. И. Богданович, с. 13; Императорское Русское историческое общество, с. 674",
+    "citationDetail": "с. 25: «Въ началѣ войны 1812 г. мы видимъ его въ передовыхъ войскахъ арміи Барклая де-Толли, съ которыми онъ принималъ участіе почти во всѣхъ дѣлахъ до Бородинскаго сраженія»; также: Ред. журнала «Русская старина», с. 25; М. И. Богданович, с. 378, с. 12, с. 13; Императорское Русское историческое общество, с. 674",
     "certainty": "V"
    },
    {
@@ -5422,22 +5422,22 @@
     "certainty": "V"
    },
    {
-    "sourceId": "m-i-bogdanovich-7425f1",
+    "sourceId": "bogdanovich-1859-t3",
     "citationDetail": "с. 12: «партизанъ Сеславинъ, прискакавъ къ авангарду Дохтурова, донесъ, что онъ, укрывшись въ лѣсу, не доходя Фоминскаго около четырехъ верстъ, видѣлъ Наполеона со всею его свитою»",
     "certainty": "V"
    },
    {
-    "sourceId": "m-i-bogdanovich-7425f1",
+    "sourceId": "bogdanovich-1859-t3",
     "citationDetail": "с. 12: «Сеславинъ захватилъ нѣсколько отсталыхъ гвардейцевъ»",
     "certainty": "V"
    },
    {
-    "sourceId": "m-i-bogdanovich-7425f1",
+    "sourceId": "bogdanovich-1859-t3",
     "citationDetail": "с. 13: «Дальнѣйшее направленіе нашей арміи—на Малоярославецъ.»",
     "certainty": "V"
    },
    {
-    "sourceId": "m-i-bogdanovich-7425f1",
+    "sourceId": "bogdanovich-1859-t3",
     "citationDetail": "с. 13: «то войска Дохтурова, при атакѣ села Фоминскаго, понесли бы несомнѣнное пораженіе, и непріятель, занявъ безъ препятствія Малоярославецъ, могъ бы предупредить князя Кутузова въ Калугѣ»",
     "certainty": "V"
    },
@@ -5464,13 +5464,13 @@
   "role": "Ненавидя Наполеона, Фигнер задумал убить его и не раз пробирался в горящую Москву, но замысла не осуществил. Одним из первых он был послан с отрядом кавалерии на Можайскую дорогу и вместе с другими партизанами не давал французам покоя ни днём, ни ночью. Переодетый польским офицером, он объезжал неприятельские аванпосты, высматривал расположение противника и ночью нападал врасплох. За эти действия Кутузов передал ему благодарность, а за…",
   "roleProvenance": {
    "sourceId": "red-zhurnala-russkaya-starin-9d2681",
-   "citationDetail": "с. 19: «Фигнеръ задумалъ убить его и съ этою цѣлью не разъ пробирался въ пылавшую столицу, но не успѣлъ осуществить своего замысла.»; также: Ред. журнала «Русская старина», с. 19; М. И. Богданович, с. 378; Ред. журнала «Русская старина», с. 20; Ред. журнала «Русская старина», с. 20; Ред. журнала «Русская старина», с. 20; Ред. журнала «Русская старина», с. 20",
+   "citationDetail": "с. 19: «Фигнеръ задумалъ убить его и съ этою цѣлью не разъ пробирался въ пылавшую столицу, но не успѣлъ осуществить своего замысла.»; также: Ред. журнала «Русская старина», с. 19, с. 20; М. И. Богданович, с. 378",
    "certainty": "V"
   },
   "provenance": [
    {
     "sourceId": "red-zhurnala-russkaya-starin-9d2681",
-    "citationDetail": "с. 19: «Фигнеръ задумалъ убить его и съ этою цѣлью не разъ пробирался въ пылавшую столицу, но не успѣлъ осуществить своего замысла.»; также: Ред. журнала «Русская старина», с. 19; М. И. Богданович, с. 378; Ред. журнала «Русская старина», с. 20; Ред. журнала «Русская старина», с. 20; Ред. журнала «Русская старина», с. 20; Ред. журнала «Русская старина», с. 20",
+    "citationDetail": "с. 19: «Фигнеръ задумалъ убить его и съ этою цѣлью не разъ пробирался въ пылавшую столицу, но не успѣлъ осуществить своего замысла.»; также: Ред. журнала «Русская старина», с. 19, с. 20; М. И. Богданович, с. 378",
     "certainty": "V"
    },
    {
@@ -5556,13 +5556,13 @@
   "role": "Когда в конце сентября войска Нея заняли Богородск, крестьяне Вохненской волости села Павлова решили сражаться и выбрали начальником дружины поселянина Герасима Курина. Он велел своим воинам купить ружья или сделать пики и 25 сентября (7 октября) у Большого Двора повёл их против французской партии. 1 (13) октября у Павлова собралось до 5800 ополченцев; Курин разделил их на три части, поставил засады у Меленок и Юдинского оврага и разбил…",
   "roleProvenance": {
    "sourceId": "m-i-bogdanovich-3cb636",
-   "citationDetail": "с. 405: «Въ концѣ сентября, войска Нея заняли городъ Богородскъ. Крестьяне Вохненской волости, села Павлова, узнавъ о томъ, отправили всѣхъ стариковъ и дѣтей въ лѣса»; также: М. И. Богданович, с. 405; М. И. Богданович, с. 405; М. И. Богданович, с. 407; М. И. Богданович, с. 407; Ред. А. К. Дживелегов и др.; В. П. Алексеев, с. 232",
+   "citationDetail": "с. 405: «Въ концѣ сентября, войска Нея заняли городъ Богородскъ. Крестьяне Вохненской волости, села Павлова, узнавъ о томъ, отправили всѣхъ стариковъ и дѣтей въ лѣса»; также: М. И. Богданович, с. 405, с. 407; Ред. А. К. Дживелегов и др.; В. П. Алексеев, с. 232",
    "certainty": "V"
   },
   "provenance": [
    {
     "sourceId": "m-i-bogdanovich-3cb636",
-    "citationDetail": "с. 405: «Въ концѣ сентября, войска Нея заняли городъ Богородскъ. Крестьяне Вохненской волости, села Павлова, узнавъ о томъ, отправили всѣхъ стариковъ и дѣтей въ лѣса»; также: М. И. Богданович, с. 405; М. И. Богданович, с. 405; М. И. Богданович, с. 407; М. И. Богданович, с. 407; Ред. А. К. Дживелегов и др.; В. П. Алексеев, с. 232",
+    "citationDetail": "с. 405: «Въ концѣ сентября, войска Нея заняли городъ Богородскъ. Крестьяне Вохненской волости, села Павлова, узнавъ о томъ, отправили всѣхъ стариковъ и дѣтей въ лѣса»; также: М. И. Богданович, с. 405, с. 407; Ред. А. К. Дживелегов и др.; В. П. Алексеев, с. 232",
     "certainty": "V"
    },
    {

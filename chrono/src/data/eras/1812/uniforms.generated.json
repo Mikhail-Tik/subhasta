@@ -12,7 +12,7 @@
     "part": "headgear",
     "text": "Кивер с 1806 г. заменил войлочную двух- или треугольную шляпу. Подбородные ремни кожаные, обшиты медной чешуёй.",
     "provenance": {
-     "sourceId": "fran-ois-houdecek-fondation-eb4fff",
+     "sourceId": "fran-ois-houdecek-fondation-bfa7c3",
      "citationDetail": "раздел о кивере; «En 1806, le shako est adopté pour remplacer le traditionnel chapeau de feutre à deux ou trois cornes»; «des jugulaires de cuir cousues d'écailles de cuivre»",
      "certainty": "S"
     }
@@ -112,7 +112,7 @@
    "weapon": "musket"
   },
   "provenance": {
-   "sourceId": "fran-ois-houdecek-fondation-eb4fff",
+   "sourceId": "fran-ois-houdecek-fondation-bfa7c3",
    "citationDetail": "вся статья",
    "certainty": "S"
   }
@@ -130,7 +130,7 @@
     "part": "coat",
     "text": "В мундире преобладают белый и синий цвета.",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-ff4378",
+     "sourceId": "mus-e-de-l-arm-e-paris-d2dbbd",
      "citationDetail": "текст о манекене; «Sur cet uniforme les couleurs blanche et bleue dominent»",
      "certainty": "S"
     }
@@ -139,7 +139,7 @@
     "part": "epaulettes",
     "text": "Эполеты красные. Эполеты и султан отличают гренадер (красные) от егерей (красно-зелёные).",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-jean-cc0309",
+     "sourceId": "mus-e-de-l-arm-e-paris-d2dbbd",
      "citationDetail": "текст о манекене; статья Брюна, раздел об униформе; «Ses épaulettes rouges»; «Épaulettes et plumet de bonnet permettent de leur côté de distinguer les grenadiers (rouge) des chasseurs (rouge et vert)»",
      "certainty": "S"
     }
@@ -148,7 +148,7 @@
     "part": "headgear",
     "text": "Медвежья шапка — её носили гренадеры со времён Революции. Положено из медвежьего меха, но к концу Империи её шили и из козьего; бывали варианты с налобной бляхой или без, с донцем, с козырьком.",
     "provenance": {
-     "sourceId": "jean-fran-ois-brun-universit-d7494c",
+     "sourceId": "jean-fran-ois-brun-fondation-75143c",
      "citationDetail": "раздел о медвежьей шапке; «bonnet (= dit ourson)»; «Dit aussi « ourson » ou « bonnet d'oursin », il équipait à partir de la Révolution les grenadiers»; «Théoriquement en poil d'ourson, il est parfois confectionné en poils de chèvre à la fin de l'Empire»; «présence ou absence de plaque frontale, de calotte au sommet ou de visière»",
      "certainty": "S"
     }
@@ -216,7 +216,7 @@
    "epaulettesColour": "#b22b2b"
   },
   "provenance": {
-   "sourceId": "mus-e-de-l-arm-e-paris-fonda-bfd8dd",
+   "sourceId": "mus-e-de-l-arm-e-paris-d2dbbd",
    "citationDetail": "см. части",
    "certainty": "S"
   }
@@ -234,7 +234,7 @@
     "part": "epaulettes",
     "text": "Эполеты и султан на шапке — красно-зелёные: так егерей отличают от гренадер с их красными.",
     "provenance": {
-     "sourceId": "jean-fran-ois-brun-universit-494143",
+     "sourceId": "jean-fran-ois-brun-fondation-75143c",
      "citationDetail": "раздел об униформе; «Épaulettes et plumet de bonnet permettent ... de distinguer les grenadiers (rouge) des chasseurs (rouge et vert)»",
      "certainty": "S"
     }
@@ -283,7 +283,7 @@
    "epaulettesColour": "#b22b2b/#2c5a3a"
   },
   "provenance": {
-   "sourceId": "jean-fran-ois-brun-universit-02c666",
+   "sourceId": "jean-fran-ois-brun-fondation-75143c",
    "citationDetail": "раздел об униформе",
    "certainty": "S"
   }
@@ -310,7 +310,7 @@
     "part": "lapels",
     "text": "До 1810 г. — алые лацканы.",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-f786d4",
+     "sourceId": "mus-e-de-l-arm-e-paris-3e813d",
      "citationDetail": "Inv. 5077I; Cc206; G276-1; «revers d'écarlate»",
      "certainty": "V"
     }
@@ -319,7 +319,7 @@
     "part": "headgear",
     "text": "До 1810 г. — шапка из чёрного медвежьего меха. С 1810 г. император, желая лучше защитить своих элитных всадников, дал им кирасу и каску рыжевато-жёлтой кожи; красный гребень на каске отличает карабинеров от кирасир.",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-f786d4",
+     "sourceId": "mus-e-de-l-arm-e-paris-3e813d",
      "citationDetail": "Inv. 5077I; Cc206; G276-1; «le bonnet en peau d'ours noir»; «le port de la cuirasse et du casque en cuir fauve»; «chenille rouge»",
      "certainty": "V"
     }
@@ -328,7 +328,7 @@
     "part": "other",
     "text": "Кираса — стальной нагрудник, обтянутый листовой латунью: латунь и отличает карабинеров от кирасир. Внутри — подкладка, пришитая к заклёпкам; сохранился кожаный пояс, оплечья утрачены. Высота кирасы 38 см, ширина 34,5 см, масса 6,96 кг.",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-f786d4",
+     "sourceId": "mus-e-de-l-arm-e-paris-3e813d",
      "citationDetail": "Inv. 5077I; Cc206; G276-1; «Hauteur : 38 cm, Largeur : 34,5 cm, Poids : 6,96 kg»; «le plastron est fabriqué en acier»; «La feuille de laiton qui recouvre le plastron distingue»",
      "certainty": "V"
     }
@@ -366,7 +366,7 @@
     "part": "coat",
     "text": "Роскошная форма гусарского образца.",
     "provenance": {
-     "sourceId": "jean-fran-ois-brun-fondation-fc6a8d",
+     "sourceId": "jean-fran-ois-brun-fondation-75143c",
      "citationDetail": "раздел об униформе; «la luxueuse tenue à la hussarde des chasseurs»",
      "certainty": "S"
     }
@@ -421,7 +421,7 @@
     "part": "coat",
     "text": "Польский покрой, изящный и очень современный; у 1-го полка преобладает синий цвет, у 2-го — красный.",
     "provenance": {
-     "sourceId": "jean-fran-ois-brun-fondation-fc6a8d",
+     "sourceId": "jean-fran-ois-brun-fondation-75143c",
      "citationDetail": "раздел об униформе; «la coupe polonaise, élégante et très moderne, des chevau-légers»; «avec une dominante bleue pour le 1er régiment, rouge pour le 2e»",
      "certainty": "S"
     }
@@ -458,7 +458,7 @@
     "part": "coat",
     "text": "Мундир из шерстяного сукна «национального» синего цвета, сильно открытый на бёдрах, так что видна белая жилетка.",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-9e0288",
+     "sourceId": "mus-e-de-l-arm-e-paris-1e28e9",
      "citationDetail": "Inv. Ca 14 ; P 601.1; «L'habit en drap de laine bleu « national » a une coupe très dégagée sur les cuisses, laissant voir la veste blanche portée en dessous»",
      "certainty": "V"
     }
@@ -467,7 +467,7 @@
     "part": "lapels",
     "text": "Борт глубоко запахнут, но три верхние пуговицы расстёгнуты, и видны широкие лацканы, отвёрнутые на груди.",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-7afe4f",
+     "sourceId": "mus-e-de-l-arm-e-paris-1e28e9",
      "citationDetail": "Inv. Ca 14 ; P 601.1; «Le devant de l'habit est largement croisé mais se porte les trois premiers boutons dégrafés»; «dégageant ainsi les larges revers repliés sur la poitrine»",
      "certainty": "V"
     }
@@ -476,7 +476,7 @@
     "part": "collar",
     "text": "Высокий отложной воротник — алый.",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-7afe4f",
+     "sourceId": "mus-e-de-l-arm-e-paris-1e28e9",
      "citationDetail": "Inv. Ca 14 ; P 601.1; «Le haut collet renversé et les parements de poches fermés en bottes sont de couleur écarlate»",
      "certainty": "V"
     }
@@ -485,7 +485,7 @@
     "part": "cuffs",
     "text": "Обшлага «сапожком» — алые.",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-7afe4f",
+     "sourceId": "mus-e-de-l-arm-e-paris-1e28e9",
      "citationDetail": "Inv. Ca 14 ; P 601.1; «parements ... fermés en bottes ... de couleur écarlate»",
      "certainty": "V"
     }
@@ -494,7 +494,7 @@
     "part": "other",
     "text": "Богатое шитьё — дубовые листья золочёного серебра на воротнике, обшлагах, плечах и бортах, по краю фалд и вокруг карманов.",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-7afe4f",
+     "sourceId": "mus-e-de-l-arm-e-paris-1e28e9",
      "citationDetail": "Inv. Ca 14 ; P 601.1; «richement brodé d'une frise de feuilles de chêne en argent doré sur le collet, les parements, les épaules et les devants»; «Les broderies suivent le bord des basques, le pourtour des poches ainsi que leurs pattes»",
      "certainty": "V"
     }
@@ -503,7 +503,7 @@
     "part": "rank-marks",
     "text": "Чин виден по воротнику и обшлагам: у бригадного генерала один ряд дубовых листьев, у дивизионного — два.",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-7afe4f",
+     "sourceId": "mus-e-de-l-arm-e-paris-1e28e9",
      "citationDetail": "Inv. Ca 14 ; P 601.1; «Le grade d'officier général s'identifie au niveau du collet et des parements par une rangée de feuilles de chêne pour le général de brigade et deux rangées pour le général de division»",
      "certainty": "V"
     }
@@ -512,7 +512,7 @@
     "part": "waistcoat",
     "text": "Под мундиром — белый камзол.",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-7afe4f",
+     "sourceId": "mus-e-de-l-arm-e-paris-1e28e9",
      "citationDetail": "Inv. Ca 14 ; P 601.1; «la veste blanche»",
      "certainty": "V"
     }
@@ -562,7 +562,7 @@
     "part": "coat",
     "text": "Мундир конного егеря гвардии, принадлежавший Наполеону I: изначально зелёный, со временем он выцвел и посинел. Шерстяное сукно, шёлк, серебрёная латунь, шитьё серебряной нитью.",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-9ee1e3",
+     "sourceId": "mus-e-de-l-arm-e-paris-6b6667",
      "citationDetail": "Inv. 4893 DEP (habit); «Habit de chasseur à cheval de la Garde Impériale ayant appartenu à Napoléon Ier» (Inv. 4893 DEP); «A l'origine, celle-ci était verte – les couleurs ont passé avec le temps»; «Celle-ci a en effet bleui»; «drap de laine, soie, laiton argenté, broderie de fils d'argent, argent estampé»",
      "certainty": "V"
     }
@@ -571,7 +571,7 @@
     "part": "epaulettes",
     "text": "С этим мундиром император носил эполеты, шитые золотом, — так и в последней своей кампании.",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-paris-9ee1e3",
+     "sourceId": "mus-e-de-l-arm-e-paris-6b6667",
      "citationDetail": "Inv. 4893 DEP; «Avec cette tenue, l'empereur porte des épaulettes brodées d'or, notamment lors de sa dernière campagne»",
      "certainty": "V"
     }
@@ -609,7 +609,7 @@
     "part": "other",
     "text": "Кираса из двух половин: нагрудник 29,5 × 43 см, наспинник 30 × 39 см, в обхвате 1,065 м; по краю — 28 круглых латунных заклёпок. Шерстяное сукно, кожа, листовое железо, латунь, хлопок. Половины стягиваются ремнём с пряжкой.",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-d46ac3",
+     "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-25de98",
      "citationDetail": "Inventaire: 21098; «0,295 (l) x 0,43 (h) m»; «0,30 (l) x 0,39 (h) m»; «Circonférence : 1,065 m»; «28 rivets en laiton arrondis»",
      "certainty": "V"
     }
@@ -618,7 +618,7 @@
     "part": "shoulder-straps",
     "text": "Оплечья — из толстой буйволовой кожи, покрытой алой тканью и латунной чешуёй.",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-705d66",
+     "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-25de98",
      "citationDetail": "Inventaire: 21098; «bufle épais»; «textile écarlate»; «écailles de laiton»",
      "certainty": "V"
     }
@@ -627,7 +627,7 @@
     "part": "piping",
     "text": "По краю кирасы — оторочка из алого сукна с белой тесьмой, по полосе на каждую половину.",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-705d66",
+     "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-25de98",
      "citationDetail": "Inventaire: 21098; «Sur le bord de la cuirasse figure une fraise»; «drap écarlate»; «une tresse blanche»",
      "certainty": "V"
     }
@@ -636,7 +636,7 @@
     "part": "other",
     "text": "Стёганая подкладка из холста, набита конским волосом и шерстью.",
     "provenance": {
-     "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-705d66",
+     "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-25de98",
      "citationDetail": "Inventaire: 21098; «matelassure»; «en toile»; «crin et de laine»",
      "certainty": "V"
     }
@@ -693,7 +693,7 @@
    "weapon": "sword"
   },
   "provenance": {
-   "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-2d5d71",
+   "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-0cf887",
    "citationDetail": "Inv. 9721",
    "certainty": "V"
   }
@@ -711,7 +711,7 @@
     "part": "headgear",
     "text": "Кивер образца 1812 г. Великий князь Михаил Павлович изображён на гравюре в кивере образца 1812 г., но в доломане образца 1809 г. и ментике образца 1801 г.",
     "provenance": {
-     "sourceId": "v-v-koltsov-i-v-kramareva-so-efe993",
+     "sourceId": "v-v-koltsov-i-v-kramareva-so-94216d",
      "citationDetail": "альбом Л.-гв. Гусарского полка, лист 11 (1812–1816), комментарий, с. 19",
      "certainty": "S"
     }
@@ -776,7 +776,7 @@
    "plume": "#1b1a18"
   },
   "provenance": {
-   "sourceId": "v-v-koltsov-i-v-kramareva-so-efe993",
+   "sourceId": "v-v-koltsov-i-v-kramareva-so-94216d",
    "citationDetail": "альбом Л.-гв. Гусарского полка, лист 11 (1812–1816), с. 17–19; лист в собрании — КП-20213/9, л. 11 (по одному чтению, с. 39)",
    "certainty": "S"
   }
@@ -869,7 +869,7 @@
    "armour": "cuirass-black"
   },
   "provenance": {
-   "sourceId": "v-v-koltsov-i-v-kramareva-so-efe993",
+   "sourceId": "v-v-koltsov-i-v-kramareva-so-94216d",
    "citationDetail": "альбом Кирасирского Его Величества полка, листы 12–13, с. 87–88",
    "certainty": "S"
   }

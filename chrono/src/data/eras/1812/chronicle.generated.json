@@ -974,7 +974,7 @@
       "men": 20000,
       "what": "подкрепление Витгенштейну: «20 тысяч ополченцев»",
       "provenance": {
-       "sourceId": "rossiiskoe-voenno-istoriches-d5cf70",
+       "sourceId": "portal-istoriya-rf-dd9996",
        "citationDetail": "статья портала; даты по старому стилю с новым в скобках, напр. «16 (28 по н. ст.) июня 1812 года»",
        "certainty": "S"
       }
@@ -1448,7 +1448,7 @@
   "title": "Сражение под Красным (второе)",
   "text": "«Битва закончилась убедительной победой армии Кутузова»; «Практически были уничтожены 4-й итальянский корпус Богарне и корпус маршала Нея».",
   "provenance": {
-   "sourceId": "prezidentskaya-biblioteka-im-e873f6",
+   "sourceId": "prezidentskaya-biblioteka-im-31c51a",
    "citationDetail": "страница раздела «День в истории»; даты двойные: «3 (15) — 6 (18) ноября 1812 г.»",
    "certainty": "S"
   },
@@ -1480,7 +1480,7 @@
       "men": 2000,
       "what": "3 (15) ноября отряд Милорадовича «захватил в плен 2 тыс. человек и 11 орудий»",
       "provenance": {
-       "sourceId": "prezidentskaya-biblioteka-im-e873f6",
+       "sourceId": "prezidentskaya-biblioteka-im-31c51a",
        "citationDetail": "страница раздела «День в истории»; даты двойные: «3 (15) — 6 (18) ноября 1812 г.»",
        "certainty": "S"
       }
@@ -1489,7 +1489,7 @@
       "men": 6000,
       "what": "«Всего от Смоленска до Красного французы потеряли более 6 тыс. убитыми и 26 тыс. пленными» — убитыми",
       "provenance": {
-       "sourceId": "prezidentskaya-biblioteka-im-e873f6",
+       "sourceId": "prezidentskaya-biblioteka-im-31c51a",
        "citationDetail": "страница раздела «День в истории»; даты двойные: «3 (15) — 6 (18) ноября 1812 г.»",
        "certainty": "S"
       }
@@ -1498,7 +1498,7 @@
       "men": 26000,
       "what": "пленными (там же)",
       "provenance": {
-       "sourceId": "prezidentskaya-biblioteka-im-e873f6",
+       "sourceId": "prezidentskaya-biblioteka-im-31c51a",
        "citationDetail": "страница раздела «День в истории»; даты двойные: «3 (15) — 6 (18) ноября 1812 г.»",
        "certainty": "S"
       }
@@ -1517,7 +1517,7 @@
   "title": "Арьергардный бой у Вилькомира",
   "text": "Арьергард Кульнева двенадцать часов сражался с наступавшими войсками Удино.",
   "provenance": {
-   "sourceId": "rossiiskoe-voenno-istoriches-d5cf70",
+   "sourceId": "portal-istoriya-rf-dd9996",
    "citationDetail": "статья портала; даты по старому стилю с новым в скобках, напр. «16 (28 по н. ст.) июня 1812 года»",
    "certainty": "S"
   },
