@@ -18,6 +18,9 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — a phone sets the chapter's title beside the cities' chip (board A-0, lane A, Claude; code `c0a7fb84`, docs `416059e0`).**
+  At 390 px «Малоярославец» was cut by «1:1 · Города»: the title keeps 104 px clear at its right and its size follows its longest word
+  (`--h1-len` set in `ui/shell.ts`). Night look pass over 16 chapters at 1920, 1366, 2560 and 390: no other overlaps or cut lines.
 - **F-15 (22 Dec 2026): the way down — a field and a town are come down to out of the sky, as a 1:1 scene is (BOARD F-15;
   codex-fable).** `d2c8d40`, docs `e188e2b`. Before: after F-5 the globe dived into the haze, but when the haze thinned the
   ground's camera already stood at its opening view (traced: Moscow — no movement at all after the first frame). Now the eye
