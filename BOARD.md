@@ -1540,7 +1540,7 @@
 - accept: после выхода с поля ни вид поля, ни его рельеф не достижимы из страницы; `walk --heap` печатает, чем занята куча.
 
 ### D-23 P1 Глобус мигает чёрным при каждой смене разрешения (была первым D-21)
-- status: claimed
+- status: done · `4bdcdaf6` (сборка `ddf22402`): тест в `frame-pace.test.ts`; walk 1/3 и measure 1/3 зелёные («прыжок = проигрыш» 5 из 5)
 - owner: Claude · поток «Скорость и код» · 2026-12-22 UTC
 - branch: `claude/D-23-resize-first`
 - files: `chrono/src/globe/stage.ts` (`draw`, `pace`; полоса F), тест рядом с `chrono/tests/frame-pace.test.ts`

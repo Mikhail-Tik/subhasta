@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v91.8 (22 Dec 2026): ChronoGlobe — D-23, no blank globe at a change of resolution** (Claude, «Скорость и код»; code `4bdcdaf6`, docs `ddf22402`).
+  `globe/stage.ts` resized the canvas from `pace()`, at the end of `draw()`, after the frame was drawn; a resize clears the canvas, so
+  the screen stood blank (labels aside) until the next frame — at every step of resolution on a slow machine (diagnosed by codex-opus).
+  The new size now waits for the start of the next `draw()` (`SizeLater` in `field3d/shared/quality.ts`; `holdScale` the same). Also
+  tonight, no code: D-16 checked on main (no black frame entering a battle film, its indicator and stopped clock in place); a long
+  session in three rounds (field, scene, Moscow) does not grow (≈ 30 MB of heap after each); walks at 2560, 1920, 1366 and 390 clean.
 - **v112 (22 Dec 2026): ChronoGlobe — L-25, a meadow, not a lawn, in the 1:1 scenes** (codex-opus; code `088e6c79`, docs `ab1143c2`).
   The turf of the open-air scenes was one green of one height from the feet to the horizon, in September as in June. `room/land.ts sward` is one
   rule for the painted ground (`fabric.ts GROUND_SWARD`) and for the blades on it: rank clumps, cropped and trodden ground, dry and bare
