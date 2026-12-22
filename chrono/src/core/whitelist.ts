@@ -88,6 +88,7 @@ export const TRUSTED_HOSTS: readonly string[] = [
   'alabin.ru',                  // Самарский областной историко-краеведческий музей им. П. В. Алабина: издания музея
   /* open collections (решение автора проекта 6 декабря 2026 г.): each image keeps its item card, call number and the terms of its copy */
   'loc.gov',                    // Library of Congress (США): Prints and Photographs, Geography and Map Division
+  'repository.library.brown.edu', // Brown University Library: Anne S. K. Brown Military Collection, записи предметов (Brown Digital Repository)
   'rijksmuseum.nl',             // Rijksmuseum (Амстердам): открытый доступ
   'nga.gov',                    // National Gallery of Art (Вашингтон): открытый доступ
   'metmuseum.org',              // The Metropolitan Museum of Art: Open Access

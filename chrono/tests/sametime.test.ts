@@ -75,8 +75,8 @@ describe('the same day elsewhere', () => {
     const nov = at('1812-11-05').find((l) => l.key === 'n:andreossy-plague-constantinople-1812');
     expect(nov?.when).toBeTruthy();
     expect(nov?.day).toBe(isoToJdn('1812-11-05'));
-    /* a document of another day takes the film to that day */
-    const near = at('1812-05-20').find((l) => l.when);
+    /* a document of another day takes the film to that day (a record known to its month stands on the scene's own day) */
+    const near = at('1812-05-20').find((l) => l.when && l.open.kind === 'doc' && ix.nodes.get(l.open.id)!.date.precision === 'day');
     if (near) expect(near.day).not.toBe(isoToJdn('1812-05-20'));
   });
 });

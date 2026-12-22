@@ -79,7 +79,12 @@ epoch = json.load(open(EPOCH, encoding='utf-8')) if os.path.exists(EPOCH) else {
 for r in epoch.get('nodes', []):
     # an epoch voice may cite an edition the frame's register already holds (Wellington's dispatches, vol. IX): one record, one id
     if isinstance(r['source'], str): r['source'] = dict(epoch['editions'].get(r['source']) or frame['editions'][r['source']], id=r['source'])
-for r in data['records'] + frame['nodes'] + epoch.get('nodes', []):
+# the rule of three (v76, board C-10): a document, a witness and a response where a region lacked one in a chapter
+THREE = os.path.join(ROOT, 'data', 'research', 'v76', 'rule_of_three_1812.json')
+three = json.load(open(THREE, encoding='utf-8')) if os.path.exists(THREE) else {'nodes': [], 'editions': {}}
+for r in three['nodes']:
+    if isinstance(r['source'], str): r['source'] = dict(three['editions'][r['source']], id=r['source'])
+for r in data['records'] + frame['nodes'] + epoch.get('nodes', []) + three['nodes']:
     if r.get('check', {}).get('status') != 'confirmed':
         skipped.append((r['id'], r.get('check', {}).get('status', 'unchecked'))); continue
     s = r['source']

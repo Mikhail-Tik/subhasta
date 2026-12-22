@@ -353,5 +353,329 @@
    "citationDetail": "шифр PGA - Delannoy (F.)--Entrevue de Napoleon ... (B size); LC-DIG-pga-08760; надписи листа «Galrie. histque. de Versailles», «Dessiné par Girardet» — по записи",
    "certainty": "S"
   }
+ },
+ {
+  "id": "c10-faber-moskwa-25-sept",
+  "kind": "drawing",
+  "label": {
+   "maker": "Х. В. Фабер дю Фор",
+   "title": "Moskwa, 25 Sept («Москва, 25 сентября»)",
+   "dateLabel": "1812",
+   "medium": "Перо, тушь, акварель; лист в альбоме, 10 × 17 см",
+   "collection": "Brown University Library, Anne S. K. Brown Military Collection",
+   "inventory": "bdr:9s4evktb",
+   "city": "Провиденс"
+  },
+  "provenance": {
+   "sourceId": "c10-brown-askb",
+   "citationDetail": "bdr:9s4evktb (запись b61658765)",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "c10-terebenev-peasants-dance",
+  "kind": "print",
+  "label": {
+   "maker": "И. И. Теребенёв (атрибуция библиотеки)",
+   "title": "«Не удалось тебе нас переладить на свою погудку…» (Russian peasants teach Boney how to dance)",
+   "dateLabel": "1812 (по каталогу Бродли, приблизительно)",
+   "medium": "Офорт, раскрашенный от руки, на голубоватой бумаге; 28,5 × 33,8 см",
+   "collection": "Brown University Library, Anne S. K. Brown Military Collection",
+   "inventory": "bdr:232062",
+   "city": "Провиденс"
+  },
+  "provenance": {
+   "sourceId": "c10-brown-askb",
+   "citationDetail": "bdr:232062",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "c10-chereau-federation-1790",
+  "kind": "print",
+  "label": {
+   "maker": "Издатель Ж.-Ф. Шеро (художник не указан)",
+   "title": "Cérémonie de la Conféderation Nationale au Champ de Mars le 14 Juillet 1790",
+   "dateLabel": "ок. 1790",
+   "medium": "Офорт (сепия)",
+   "collection": "Brown University Library, Anne S. K. Brown Military Collection",
+   "inventory": "bdr:228272",
+   "city": "Провиденс"
+  },
+  "provenance": {
+   "sourceId": "c10-brown-askb",
+   "citationDetail": "Brown, Anne S. K. Brown Military Collection, bdr:228272; лист № 257 издателя",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "c10-percier-tuileries-wedding-1810",
+  "kind": "drawing",
+  "label": {
+   "maker": "Шарль Персье (1764–1838)",
+   "title": "Crowd in Front of the Tuileries Palace During the Wedding of Napoleon to Marie-Louise of Austria",
+   "dateLabel": "ок. 1810",
+   "medium": "Перо, серая тушь, кисть, серая размывка поверх итальянского карандаша; 41,6 × 30,8 см",
+   "collection": "The Metropolitan Museum of Art, Department of Drawings and Prints",
+   "inventory": "1971.513.25",
+   "city": "Нью-Йорк"
+  },
+  "provenance": {
+   "sourceId": "c10-met",
+   "citationDetail": "Met, инв. 1971.513.25",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "c10-martinet-champ-de-mai-1815",
+  "kind": "print",
+  "label": {
+   "maker": "Пьер Мартине (рисунок); Ж.-П.-М. Жазе и Алликс (гравюра); изд. Остервальд-старший и Буальдьё",
+   "title": "Vue intérieure de l'assemblée du Champ-de-Mai au moment de la présentation des drapeaux",
+   "dateLabel": "1815",
+   "medium": "Акватинта, раскрашенная; 31,6 × 42,9 см",
+   "collection": "Brown University Library, Anne S. K. Brown Military Collection",
+   "inventory": "FrP1815f-2",
+   "city": "Провиденс"
+  },
+  "provenance": {
+   "sourceId": "c10-brown-askb",
+   "citationDetail": "Brown, шифр FrP1815f-2 (bdr:226409)",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "c10-brepols-wagram-1809",
+  "kind": "print",
+  "label": {
+   "maker": "Ф. Я. Бреполс (печатник, Тюрнхаут); резчик неизвестен",
+   "title": "Slag van Wagram / Bataille de Wagram",
+   "dateLabel": "1809–1810",
+   "medium": "Ксилография, текст высокой печатью, раскрашена; 400 × 325 мм",
+   "collection": "Rijksmuseum, Amsterdam",
+   "inventory": "RP-P-OB-88.060",
+   "city": "Амстердам"
+  },
+  "provenance": {
+   "sourceId": "c10-rijksmuseum",
+   "citationDetail": "Rijksmuseum, инв. RP-P-OB-88.060; № 35 на листе",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "c10-faber-smolensk-sketch-1812",
+  "kind": "drawing",
+  "label": {
+   "maker": "Христиан Вильгельм фон Фабер дю Фор (1780–1857)",
+   "title": "Smolensk, 18 Aug",
+   "dateLabel": "1812",
+   "medium": "Тушь и акварель, наклеено в альбом; 10 × 17 см",
+   "collection": "Brown University Library, Anne S. K. Brown Military Collection",
+   "inventory": "bdr:ru563696",
+   "city": "Провиденс"
+  },
+  "provenance": {
+   "sourceId": "c10-brown-askb",
+   "citationDetail": "Brown, bdr:ru563696 (альбом зарисовок)",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "c10-adam-eugene-moskova",
+  "kind": "print",
+  "label": {
+   "maker": "Альбрехт Адам (1786–1862), рисунок; изд. К. Ф. Целлер",
+   "title": "Prince Eugène à la Bataille de la Moscawa",
+   "dateLabel": "1812 (так в записи)",
+   "medium": "Литография, раскрашенная; 64,3 × 46,6 см",
+   "collection": "Brown University Library, Anne S. K. Brown Military Collection",
+   "inventory": "Fr-MP 1812 lf-1",
+   "city": "Провиденс"
+  },
+  "provenance": {
+   "sourceId": "c10-brown-askb",
+   "citationDetail": "Brown, шифр Fr-MP 1812 lf-1 (bdr:248709)",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "c10-campe-triumphzug-moskau-1812",
+  "kind": "print",
+  "label": {
+   "maker": "Фридрих Кампе (1777–1846)",
+   "title": "Triumphzug Napoleons in Moscau d. 14 Septbr. 1812",
+   "dateLabel": "1812",
+   "medium": "Гравюра, раскрашенная от руки; 25,7 × 21 см",
+   "collection": "Brown University Library, Anne S. K. Brown Military Collection",
+   "inventory": "Eu (1805-1821) Europe",
+   "city": "Провиденс"
+  },
+  "provenance": {
+   "sourceId": "c10-brown-askb",
+   "citationDetail": "Brown, серия Кампе, лист 28 (bdr:239911)",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "c10-grenier-motte-malojaroslawez",
+  "kind": "print",
+  "label": {
+   "maker": "Франсуа Гренье (1793–1867), рисунок; Шарль-Этьен-Пьер Мотт (1785–1836), литография",
+   "title": "Schlacht bei Malojaroslawez",
+   "dateLabel": "1812/1836 (так в записи)",
+   "medium": "Литография на бумаге; 304 × 363 мм",
+   "collection": "Staatliche Kunstsammlungen Dresden, Kupferstich-Kabinett",
+   "inventory": "A 2010-94",
+   "city": "Дрезден"
+  },
+  "provenance": {
+   "sourceId": "c10-skd-via-europeana",
+   "citationDetail": "SKD Dresden, Kupferstich-Kabinett, инв. A 2010-94",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "c10-charlet-nil-beresina",
+  "kind": "print",
+  "label": {
+   "maker": "Николя-Туссен Шарле (1792–1845); литограф Вийен; изд. Жио-братья",
+   "title": "J'ai vu le Nil et la Bérésina",
+   "dateLabel": "1823–1836",
+   "medium": "Литография; 25,3 × 32,8 см",
+   "collection": "Brown University Library, Anne S. K. Brown Military Collection",
+   "inventory": "F-H (c.1823-1836) France",
+   "city": "Провиденс"
+  },
+  "provenance": {
+   "sourceId": "c10-brown-askb",
+   "citationDetail": "Brown, серия литографий Шарле, лист 12 (bdr:242374)",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "c10-general-frost-1812-12-01",
+  "kind": "print",
+  "label": {
+   "maker": "Элмс (подпись «E—»)",
+   "title": "General Frost shaveing Little Boney",
+   "dateLabel": "1 декабря 1812",
+   "medium": "Гравюра, раскрашенная («Price One Shilling Coloured»); изд. Томас Тегг, Чипсайд, 111",
+   "collection": "Библиотека Конгресса, отдел эстампов и фотографий (British Cartoon Prints Collection)",
+   "inventory": "PC 1 - 11917 (A size)",
+   "city": "Лондон"
+  },
+  "provenance": {
+   "sourceId": "c10-loc-cartoon-prints",
+   "citationDetail": "шифр PC 1 - 11917 (A size) [P&P]; каталог Джордж, т. 9, № 11917",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "c10-cruikshank-madison-1812",
+  "kind": "print",
+  "label": {
+   "maker": "Джордж Крукшенк («G. Cruikshank fet.»)",
+   "title": "A sketch for the regents speech on Mad-ass-son's insanity",
+   "dateLabel": "1812",
+   "medium": "Офорт, раскрашенный от руки; изд. Walker & Knight",
+   "collection": "Библиотека Конгресса, отдел эстампов и фотографий (British Cartoon Prints Collection)",
+   "inventory": "PC 3 - 1812 - A sketch for the regents ... (A size)",
+   "city": "Лондон (?)"
+  },
+  "provenance": {
+   "sourceId": "c10-loc-cartoon-prints",
+   "citationDetail": "шифр PC 3 - 1812 - A sketch for the regents ... (A size) [P&P]; негатив LC-USZC4-5917",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "c10-schmidt-marie-louise-1810",
+  "kind": "print",
+  "label": {
+   "maker": "Д. Шмидт (гравёр и издатель, Вена), по рисунку Штиндельмайра",
+   "title": "Portret van Marie Louise van Oostenrijk, keizerin der Fransen",
+   "dateLabel": "1810",
+   "medium": "Пунктирная гравюра; доска 230 × 152 мм",
+   "collection": "Рейксмузеум, Амстердам",
+   "inventory": "RP-P-1920-1809",
+   "city": "Вена"
+  },
+  "provenance": {
+   "sourceId": "c10-rijksmuseum",
+   "citationDetail": "инв. RP-P-1920-1809",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "c10-lauer-congress-jeton-1814",
+  "kind": "object",
+  "label": {
+   "maker": "Иоганн Якоб Лауэр и Эрнст Людвиг Зигмунд Лауэр (Нюрнберг)",
+   "title": "Begin van het Congres van Wenen, ter herordening van Europa",
+   "dateLabel": "1814",
+   "medium": "Медь, чеканка; диаметр 3,3 см, вес 12,8 г",
+   "collection": "Рейксмузеум, Амстердам",
+   "inventory": "NG-VG-1-3260",
+   "city": "Нюрнберг"
+  },
+  "provenance": {
+   "sourceId": "c10-rijksmuseum",
+   "citationDetail": "инв. NG-VG-1-3260",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "c10-goya-que-valor",
+  "kind": "print",
+  "label": {
+   "maker": "Франсиско Гойя",
+   "title": "Лист 7 из серии «Бедствия войны»: «Какое мужество!» (Que valor!)",
+   "dateLabel": "1810 (напечатан в 1863)",
+   "medium": "Офорт, акватинта, сухая игла, резец",
+   "collection": "Метрополитен-музей",
+   "inventory": "22.60.25(7)",
+   "city": "Нью-Йорк"
+  },
+  "provenance": {
+   "sourceId": "met-goya-desastres-7",
+   "citationDetail": "инв. 22.60.25(7)",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "c10-williams-wellington-welcome-madrid",
+  "kind": "print",
+  "label": {
+   "maker": "Чарлз Уильямс (атрибуция в записи библиотеки)",
+   "title": "See the conquering hero comes, sound your trumpets, beat your drums («Вот идёт герой-победитель…»)",
+   "dateLabel": "опубликован 14 сентября 1812",
+   "medium": "Гравюра, раскрашенная",
+   "collection": "Библиотека Конгресса, отдел эстампов и фотографий (собрание британских карикатур)",
+   "inventory": "PC 1 - 13484 (A size)",
+   "city": "Вашингтон"
+  },
+  "provenance": {
+   "sourceId": "loc-2006689081",
+   "citationDetail": "PC 1 - 13484 (A size)",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "c10-williams-josephs-flight",
+  "kind": "print",
+  "label": {
+   "maker": "Чарлз Уильямс (атрибуция в записи библиотеки)",
+   "title": "Josephs flight («Бегство Жозефа»)",
+   "dateLabel": "опубликован 1 октября 1812",
+   "medium": "Гравюра, раскрашенная",
+   "collection": "Библиотека Конгресса, отдел эстампов и фотографий (собрание британских карикатур)",
+   "inventory": "PC 1 - 11903 (A size)",
+   "city": "Вашингтон"
+  },
+  "provenance": {
+   "sourceId": "loc-2006686668",
+   "citationDetail": "PC 1 - 11903 (A size)",
+   "certainty": "V"
+  }
  }
 ]

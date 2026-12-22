@@ -1,5 +1,15 @@
 [
  {
+  "id": "alexandria-gazette-1813-01-20",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Alexandria Gazette, Commercial and Political",
+  "title": "Alexandria Gazette, Commercial and Political (Alexandria, D.C.), 20 January 1813, p. 2",
+  "year": 1813,
+  "url": "https://www.loc.gov/resource/sn84024014/1813-01-20/ed-1/?sp=2",
+  "host": "facsimile",
+  "note": "Chronicling America, Library of Congress; страница газеты, изображение через IIIF библиотеки."
+ },
+ {
   "id": "andreossy-constantinople-1828",
   "sourceType": "memoir",
   "authorOrInstitution": "А.-Ф. Андреосси, посол Франции в Константинополе",
@@ -8,6 +18,26 @@
   "url": "https://books.google.com/books?id=S2IOAAAAQAAJ",
   "host": "facsimile",
   "note": "Постраничная копия Google Books; выдержка сверена по изображению страницы."
+ },
+ {
+  "id": "annual-register-1808-v50",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Annual Register",
+  "title": "The Annual Register, or a View of the History, Politics, and Literature, for the Year 1808. Vol. L. London",
+  "year": 1808,
+  "url": "https://archive.org/details/s25id13211810",
+  "host": "facsimile",
+  "note": "Скан без титульного листа; издатель по метаданным архива — J. Dodsley. Год — год тома (вышел позже). Раздел «State Papers», английский перевод испанских документов."
+ },
+ {
+  "id": "annual-register-1812-v54",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Annual Register",
+  "title": "The Annual Register, or a View of the History, Politics, and Literature, for the Year 1812. A new edition. London: Baldwin, Cradock and Joy [et al.], без года",
+  "year": 1812,
+  "url": "https://archive.org/details/annualregisteror54lond",
+  "host": "facsimile",
+  "note": "«Новое издание» тома за 1812 год; год перепечатки на титуле не указан. Раздел «General History»."
  },
  {
   "id": "archives-parlementaires-t8",
@@ -65,6 +95,426 @@
   "url": "https://www.napoleon.org/histoire-des-2-empires/articles/29e-bulletin-de-la-grande-armee-molodetchna-3-decembre-1812/",
   "host": "official_site",
   "note": "Сайт фонда не называет издания, по которому дан текст; с «Монитёром» и с «Correspondance de Napoléon Ier» не сверено."
+ },
+ {
+  "id": "c10-adams-memoirs-v2-1874",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Джон Куинси Адамс",
+  "title": "Memoirs of John Quincy Adams, comprising portions of his diary from 1795 to 1848 / Ed. Charles Francis Adams. Vol. 2. Philadelphia: J. B. Lippincott, 1874",
+  "year": 1874,
+  "url": "https://archive.org/details/memoirsofjohnqui02adamuoft",
+  "host": "academic_edition",
+  "note": "Дневник американского посланника в Петербурге; даты по новому стилю."
+ },
+ {
+  "id": "c10-alexandria-gazette-1812",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Alexandria Daily Gazette, Commercial & Political (Alexandria, D.C.)",
+  "title": "Alexandria Daily Gazette, Commercial & Political, 8 July 1812 (Chronicling America, Library of Congress; оригинал — Library of Virginia)",
+  "year": 1812,
+  "url": "https://www.loc.gov/item/sn84024013/1812-07-08/ed-1/",
+  "host": "facsimile",
+  "note": "Газета округа Колумбия (Александрия входила в округ до 1846 г.). Дата номера и номер страницы — по описанию Библиотеки Конгресса; на полосе колонтитула с датой нет."
+ },
+ {
+  "id": "c10-ar-1807",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Annual Register",
+  "title": "The Annual Register, or a View of the History, Politicks, and Literature, for the Year 1807. Vol. 49. London: J. Dodsley",
+  "year": 1807,
+  "url": "https://archive.org/details/s25id13211800",
+  "host": "facsimile",
+  "note": "Ежегодник; раздел «State Papers» с отдельной пагинацией со звёздочкой (*267). Длинное «ſ» в цитате заменено на «s». Год — год тома по описанию копии."
+ },
+ {
+  "id": "c10-ar-1814",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Annual Register",
+  "title": "The Annual Register, or a View of the History, Politics, and Literature, for the Year 1814. Vol. 56. London",
+  "year": 1814,
+  "url": "https://archive.org/details/annualregisteror56lond",
+  "host": "facsimile",
+  "note": "Раздел «Chronicle» (хроника года) с собственной пагинацией. Речь принца-регента дана хроникой «to the following effect» — в изложении, близком к тексту."
+ },
+ {
+  "id": "c10-barbauld-works-1825",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "Anna Laetitia Barbauld; ed. Lucy Aikin",
+  "title": "The Works of Anna Laetitia Barbauld, with a Memoir by Lucy Aikin. Vol. I. London: Longman, Hurst, Rees, Orme, Brown and Green, 1825",
+  "year": 1825,
+  "url": "https://archive.org/details/worksofannlaetit01barbuoft",
+  "host": "facsimile",
+  "note": "Посмертное собрание сочинений; поэма «Eighteen Hundred and Eleven» на с. 232–250."
+ },
+ {
+  "id": "c10-bausset-memoires-t2-1827",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Л.-Ф.-Ж. де Боссе, префект императорского дворца",
+  "title": "Mémoires anecdotiques sur l'intérieur du palais et sur quelques événemens de l'empire… / Par L.-F.-J. de Bausset. T. 2. Paris: Baudouin frères, 1827",
+  "year": 1827,
+  "url": "https://archive.org/details/mmoiresanecdot02bausuoft",
+  "host": "facsimile",
+  "note": "Скан Университета Торонто на Internet Archive; орфография оригинала («appartemens»)."
+ },
+ {
+  "id": "c10-bogdanovich-t2-1859-doc",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "М. И. Богданович",
+  "title": "История Отечественной войны 1812 года, по достоверным источникам. Т. 2. СПб., 1859",
+  "year": 1859,
+  "url": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo72",
+  "host": "facsimile",
+  "note": "Богданович приводит рапорт Кутузова по подлиннику из архива Военно-топографического депо и указывает курсивом строки, выпущенные при печати в «Северной почте» № 70 от 31 августа 1812 г. Орфография осовременена. Документ напечатан в этом издании; род записи — документ."
+ },
+ {
+  "id": "c10-bolotov-t4-1873",
+  "sourceType": "memoir",
+  "authorOrInstitution": "А. Т. Болотов",
+  "title": "Жизнь и приключения Андрея Болотова, описанные самим им для своих потомков. Т. 4 (ч. 22–29, 1785–1795). СПб., 1873 (приложение к «Русской старине»)",
+  "year": 1873,
+  "url": "https://archive.org/details/zhizniprikljuchenijaandrejabolotovaopis9",
+  "host": "facsimile",
+  "note": "Издание нумерует столбцы, а не страницы. Орфография модернизирована."
+ },
+ {
+  "id": "c10-brown-askb",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Brown University Library, Anne S. K. Brown Military Collection",
+  "title": "Prints, Drawings and Watercolors from the Anne S.K. Brown Military Collection (Brown Digital Repository)",
+  "year": 2024,
+  "url": "https://repository.library.brown.edu/studio/",
+  "host": "museum",
+  "note": "Записи предметов самой библиотеки; права: «No Copyright - United States»."
+ },
+ {
+  "id": "c10-correspondance-napoleon-t17-1865",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Франция и Россия (полномочные Шампаньи и Румянцев)",
+  "title": "Correspondance de Napoléon Ier, publiée par ordre de l'empereur Napoléon III. T. 17. Paris: Henri Plon; J. Dumaine, 1865",
+  "year": 1865,
+  "url": "https://archive.org/details/correspondancede17napouoft",
+  "host": "facsimile",
+  "note": "Скан Университета Торонто на Internet Archive; год MDCCCLXV прочитан на титульном листе (лист n8). Эрфуртская конвенция напечатана в томе под № 14372."
+ },
+ {
+  "id": "c10-correspondance-napoleon-t24-1868",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Наполеон I",
+  "title": "Correspondance de Napoléon Ier, publiée par ordre de l'empereur Napoléon III. T. 24. Paris: Henri Plon; J. Dumaine, 1868",
+  "year": 1868,
+  "url": "https://archive.org/details/correspondancede24napouoft",
+  "host": "facsimile",
+  "note": "Скан Университета Торонто на Internet Archive. Документы печатаются «d'après l'original. Dépôt de la guerre»."
+ },
+ {
+  "id": "c10-darblay-diary-6",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Frances Burney (Madame d'Arblay); ed. Charlotte Barrett, notes by Austin Dobson",
+  "title": "Diary and Letters of Madame d'Arblay (1778–1840). Vol. VI. London: Macmillan and Co., 1905",
+  "year": 1905,
+  "url": "https://archive.org/details/diaryandletterso028907mbp",
+  "host": "facsimile",
+  "note": "Записки Фанни Бёрни; рассказ о представлении Людовику XVIII в 1814 г. — дневниковая запись-повествование, составленная вскоре после событий."
+ },
+ {
+  "id": "c10-derzhavin-soch-t3-1866",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "Г. Р. Державин",
+  "title": "Сочинения Державина с объяснительными примечаниями Я. Грота. Т. 3: Стихотворения. СПб.: Императорская Академия наук, 1866",
+  "year": 1866,
+  "url": "https://archive.org/details/sochinenijaderzhavinat3stihotvorenija58",
+  "host": "academic_edition",
+  "note": "Примечание Грота: впервые напечатано в «Сыне отечества», 1813, ч. 10, № XLVI, с. 47. Орфография осовременена."
+ },
+ {
+  "id": "c10-dubrovin-1882",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Н. Ф. Дубровин (сост.)",
+  "title": "Отечественная война в письмах современников (1812–1815 гг.). СПб., 1882 (Записки Имп. Академии наук, т. XLIII, прил.)",
+  "year": 1882,
+  "url": "https://archive.org/details/dubrovinnfotechestvennajavojnavpismah75",
+  "host": "academic_edition",
+  "note": "Документы из архивов, напечатанные с подлинников, с нумерацией; печатная страница = лист скана минус 27. Орфография в цитатах модернизирована."
+ },
+ {
+  "id": "c10-dubrovin-1882-letters",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Н. Ф. Дубровин (сост.)",
+  "title": "Отечественная война в письмах современников (1812–1815 гг.). СПб., 1882 (Записки Имп. Академии наук, т. XLIII, прил.)",
+  "year": 1882,
+  "url": "https://archive.org/details/dubrovinnfotechestvennajavojnavpismah75",
+  "host": "academic_edition",
+  "note": "Документы из архивов, напечатанные с подлинников, с нумерацией; печатная страница = лист скана минус 27. Орфография в цитатах модернизирована. Письмо или дневник напечатаны в этом издании; род записи — свидетельство."
+ },
+ {
+  "id": "c10-eugene-memoires-t8-1859",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Эжен де Богарне (вице-король Италии); изд. А. Дю Касс",
+  "title": "Mémoires et correspondance politique et militaire du prince Eugène / publiés par A. Du Casse. T. 8. Paris: Michel Lévy frères, 1859",
+  "year": 1859,
+  "url": "https://archive.org/details/mmoiresetcorre08beauuoft",
+  "host": "facsimile",
+  "note": "Скан Университета Торонто на Internet Archive. Рапорт принца Евгения императору от 26 октября 1812 г. приведён издателем полностью."
+ },
+ {
+  "id": "c10-farington-diary-7",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Joseph Farington; ed. James Greig",
+  "title": "The Farington Diary. Vol. VII (June 10, 1811, to December 18, 1814). London: Hutchinson & Co., [1923]",
+  "year": 1923,
+  "url": "https://archive.org/details/faringtondiary0007fari",
+  "host": "facsimile",
+  "note": "Дневник художника Джозефа Фарингтона в издании Дж. Грейга; на титуле год не указан, 1923 — по описанию копии. Сокращения дневника (even'g, &) сохранены."
+ },
+ {
+  "id": "c10-glinka-izbrannoe-1957",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "Ф. Н. Глинка",
+  "title": "Избранные произведения / Вступ. ст., подгот. текста и примеч. В. Г. Базанова. Л.: Советский писатель, 1957 (Библиотека поэта, малая серия)",
+  "year": 1957,
+  "url": "https://archive.org/details/1957_20220321",
+  "host": "academic_edition",
+  "note": "Примечания издания (с. 455): впервые — сб. «Подарок русскому солдату», СПб., 1818, с. 65. Орфография современная — так в издании."
+ },
+ {
+  "id": "c10-glinka-pisma-1870",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Ф. Н. Глинка",
+  "title": "Письма русского офицера о Польше, австрийских владениях, Пруссии и Франции, с подробным описанием Отечественной и заграничной войны с 1812 по 1815 год. В пяти частях. М., 1870",
+  "year": 1870,
+  "url": "https://archive.org/details/1870_20260123",
+  "host": "facsimile",
+  "note": "Письма 1812 г. впервые изданы в 1815–1816 гг.; здесь — переиздание 1870 г. Орфография модернизирована."
+ },
+ {
+  "id": "c10-granville-corr-1916-letters",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Castalia, Countess Granville (ed.)",
+  "title": "Lord Granville Leveson Gower (First Earl Granville): Private Correspondence, 1781 to 1821. Vol. II. New York: E. P. Dutton, 1916",
+  "year": 1916,
+  "url": "https://archive.org/details/lordgranvillelev0002gran",
+  "host": "facsimile",
+  "note": "Издание писем, подготовленное невесткой адресата; орфография писем леди Бессборо сохранена (din'd, &c). Издатель — по описанию копии. Письмо или дневник напечатаны в этом издании; род записи — свидетельство."
+ },
+ {
+  "id": "c10-hobhouse-letters-1816-v1",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Джон Кэм Хобхауз (в издании — «англичанин, живущий в Париже»)",
+  "title": "The Substance of Some Letters Written by an Englishman Resident at Paris during the Last Reign of the Emperor Napoleon. Vol. 1. London: Ridgways, 1816",
+  "year": 1816,
+  "url": "https://archive.org/details/10719914bsb",
+  "host": "facsimile",
+  "note": "Скан Баварской государственной библиотеки на Internet Archive. Книга вышла анонимно; автор — Дж. К. Хобхауз, друг Байрона. «Mr. B—» в письме — его спутник."
+ },
+ {
+  "id": "c10-izvestiya-1813-1814",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Главная квартира русской армии (официальные «Известия из армии»)",
+  "title": "Известия о военных действиях российской армии против французов. Второй половины 1813 и до окончания войны 1814 года. СПб.: Медицинская типография, 1814",
+  "year": 1814,
+  "url": "https://archive.org/details/Izvestijaovoennyhdejstvijahrossijskojarm96",
+  "host": "facsimile",
+  "note": "Собрание официальных известий из армии, обнародованных в Петербурге. Орфография осовременена, окончания сохранены."
+ },
+ {
+  "id": "c10-kermoysan-recueil-1857-t2",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Кермуазан (сост.); бюллетени Великой армии",
+  "title": "Napoléon, recueil par ordre chronologique de ses lettres, proclamations, bulletins… / Par M. Kermoysan. T. 2. Paris: Firmin Didot frères, fils et Cie, 1857",
+  "year": 1857,
+  "url": "https://archive.org/details/napolonrecueilp01kermgoog",
+  "host": "facsimile",
+  "note": "Скан Google Books на Internet Archive. Тексты бюллетеней 1812 г. по изданию 1857 г.; орфография оригинала. Комиссия «Correspondance de Napoléon» (т. 23, с. 520–521, примечание) считает бюллетени без правки императора работой штаба, а не самого Наполеона."
+ },
+ {
+  "id": "c10-loc-cartoon-prints",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Library of Congress, Prints and Photographs Division",
+  "title": "Каталожные записи собрания британских карикатур (British Cartoon Prints Collection), Библиотека Конгресса, Вашингтон",
+  "year": 2006,
+  "url": "https://www.loc.gov/pictures/collection/cpbr/",
+  "host": "museum",
+  "note": "Записи самой библиотеки (часть данных — по каталогу М. Д. Джордж, Catalogue of Political and Personal Satires, British Museum). Изображения листов в записях не оцифрованы или доступны отдельно; приведены только титры."
+ },
+ {
+  "id": "c10-maistre-correspondance-t1-1860-letters",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Жозеф де Местр",
+  "title": "Correspondance diplomatique de Joseph de Maistre, 1811–1817 / Recueillie et publiée par Albert Blanc. T. 1. Paris: Michel Lévy frères, 1860",
+  "year": 1860,
+  "url": "https://archive.org/details/correspondanced02maisgoog",
+  "host": "academic_edition",
+  "note": "Скан Google, том первый. Де Местр в этих письмах пользуется новым стилем. Письмо или дневник напечатаны в этом издании; род записи — свидетельство."
+ },
+ {
+  "id": "c10-maistre-memoires-1858-letters",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Жозеф де Местр",
+  "title": "Mémoires politiques et correspondance diplomatique de J. de Maistre / Éd. Albert Blanc. Paris: Librairie nouvelle, 1858",
+  "year": 1858,
+  "url": "https://archive.org/details/mmoirespolitiq00mais",
+  "host": "academic_edition",
+  "note": "Донесения сардинского посланника в Петербурге; публикация А. Блана. Французский текст по изданию. Письмо или дневник напечатаны в этом издании; род записи — свидетельство."
+ },
+ {
+  "id": "c10-met",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "The Metropolitan Museum of Art",
+  "title": "The Met Collection — запись предмета (Collection API)",
+  "year": 2026,
+  "url": "https://www.metmuseum.org/art/collection/search/343511",
+  "host": "museum",
+  "note": "Запись прочитана через официальный Collection API музея (objects/343511); сама веб-страница отвечала 429 (ограничение частоты). Public Domain."
+ },
+ {
+  "id": "c10-psz-t26",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Полное собрание законов Российской империи (Собрание 1-е)",
+  "title": "Полное собрание законов Российской империи, с 1649 года. Т. 26: 1800–1801. СПб.: Тип. II отделения Собственной Е. И. В. канцелярии, 1830",
+  "year": 1830,
+  "url": "https://archive.org/details/polnoesobraniezakonovrossijskojimperiis58",
+  "host": "facsimile",
+  "note": "Орфография осовременена, окончания сохранены."
+ },
+ {
+  "id": "c10-psz-t32",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Полное собрание законов Российской империи (Собрание 1-е)",
+  "title": "Полное собрание законов Российской империи, с 1649 года. Т. 32: 1812–1814. СПб.: Тип. II отделения Собственной Е. И. В. канцелярии, 1830",
+  "year": 1830,
+  "url": "https://archive.org/details/polnoesobraniezakonovrossijskojimperiis40",
+  "host": "facsimile",
+  "note": "Орфография осовременена, окончания сохранены."
+ },
+ {
+  "id": "c10-quincy-life-1869-letters",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Edmund Quincy",
+  "title": "Life of Josiah Quincy of Massachusetts. Boston: Fields, Osgood, & Co., 1869",
+  "year": 1869,
+  "url": "https://archive.org/details/lifeofjosiahquin00quinuoft",
+  "host": "facsimile",
+  "note": "Биография, написанная сыном Куинси; письма Джона Рэндольфа к Куинси напечатаны в ней целиком или с пропусками (отточия издателя). Письмо или дневник напечатаны в этом издании; род записи — свидетельство."
+ },
+ {
+  "id": "c10-rijksmuseum",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Rijksmuseum, Amsterdam",
+  "title": "Карточки предметов на сайте Рейксмузеума (Collectie Online) и их записи по постоянным адресам id.rijksmuseum.nl",
+  "year": 2025,
+  "url": "https://www.rijksmuseum.nl/en/collection",
+  "host": "museum",
+  "note": "Сведения — записи самого музея; изображения в общественном достоянии."
+ },
+ {
+  "id": "c10-saitov-afishi-1889",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Ф. В. Ростопчин; изд. подг. В. И. Саитов",
+  "title": "Ростопчинские афиши 1812 года. Библиографическое издание в 300 экземплярах. СПб.: Издание А. С. Суворина, 1889",
+  "year": 1889,
+  "url": "https://archive.org/details/rostopchinskieafishi1812goda66",
+  "host": "facsimile",
+  "note": "Тексты афиш по первоисточникам (листкам и «Московским ведомостям» 1812 г.); старая орфография в цитатах модернизирована."
+ },
+ {
+  "id": "c10-semevsky-1888-doc",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "В. И. Семевский",
+  "title": "Крестьянский вопрос в России в XVIII и первой половине XIX века. Т. 1. СПб., 1888",
+  "year": 1888,
+  "url": "https://archive.org/details/semevskijvikrestjanskijvoprosvrossiiv32",
+  "host": "academic_edition",
+  "note": "Манифест 5 апреля 1797 г. цитирован дословно со ссылкой на ПСЗ, т. XXIV, № 17909. Орфография модернизирована. Документ напечатан в этом издании; род записи — документ."
+ },
+ {
+  "id": "c10-shishkov-kratkie-zapiski-1832-doc",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "А. С. Шишков",
+  "title": "Краткие записки адмирала А. Шишкова, веденные им во время пребывания его при блаженной памяти государе императоре Александре Первом в бывшую с французами в 1812 и последующих годах войну. СПб., 1832",
+  "year": 1832,
+  "url": "https://archive.org/details/kratkiezapiskiadmiralaashishkovavedenn62",
+  "host": "facsimile",
+  "note": "Шишков, государственный секретарь, сам составлял эти бумаги и приводит их полный текст. Орфография осовременена, окончания сохранены. Документ напечатан в этом издании; род записи — документ."
+ },
+ {
+  "id": "c10-skd-via-europeana",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Staatliche Kunstsammlungen Dresden, Kupferstich-Kabinett (через Europeana)",
+  "title": "Запись SKD Dresden, переданная в Europeana (record 669/item_5MCF4XTROTTDMFCJXUJJEWL67LIPO6OI)",
+  "year": 2026,
+  "url": "https://www.europeana.eu/item/669/item_5MCF4XTROTTDMFCJXUJJEWL67LIPO6OI",
+  "host": "museum",
+  "note": "Собственная страница SKD (skd-online-collection.skd.museum/Details/Index/1148988) из этой сети недоступна (403); данные музея прочитаны через Europeana Record API. Изображение: In Copyright (rightsstatements InC) — показывать только титры."
+ },
+ {
+  "id": "c10-tolstoy-vim-t4-1868",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "Л. Н. Толстой",
+  "title": "Война и мир. Сочинение графа Л. Н. Толстого. Т. IV. М.: тип. Т. Рис, 1868 (первое издание)",
+  "year": 1868,
+  "url": "https://archive.org/details/bub_gb_XPkXT_uV5JsC",
+  "host": "facsimile",
+  "note": "Скан Google Books; орфография в цитатах модернизирована."
+ },
+ {
+  "id": "c10-tolstoy-voina-i-mir-t4-1868",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "Л. Н. Толстой",
+  "title": "Война и мир. Сочинение графа Л. Н. Толстого. Т. 4. М.: Тип. Т. Рис, 1868 (первое издание)",
+  "year": 1868,
+  "url": "https://archive.org/details/bub_gb_XPkXT_uV5JsC",
+  "host": "facsimile",
+  "note": "Скан Google. Орфография в выдержке осовременена."
+ },
+ {
+  "id": "c10-tolstoy-voina-i-mir-t5-1869",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "Л. Н. Толстой",
+  "title": "Война и мир. Сочинение графа Л. Н. Толстого. Т. 5. М.: Тип. Т. Рис, 1869 (первое издание)",
+  "year": 1869,
+  "url": "https://archive.org/details/bub_gb_ZbH5Gcv0XY0C",
+  "host": "facsimile",
+  "note": "Скан Google. Орфография в выдержке осовременена; французские реплики опущены."
+ },
+ {
+  "id": "c10-tolycheva-1912",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Т. Толычова (Е. В. Новосильцова), сост.",
+  "title": "Рассказы очевидцев о двенадцатом годе. Изд. 2-е. М.: тип. Г. Лисснера и Д. Собко, 1912 (1-е изд. 1873)",
+  "year": 1912,
+  "url": "https://archive.org/details/rasskazyochevidtsevodvenadtsatomgodesob68",
+  "host": "facsimile",
+  "note": "Устные рассказы москвичей, переживших занятие Москвы, записанные в 1860–1870-х гг. Орфография модернизирована."
+ },
+ {
+  "id": "c10-turgenev-zapiski-1876",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "И. С. Тургенев",
+  "title": "Записки охотника. Часть первая. Лейпциг: Вольфганг Гергард, 1876",
+  "year": 1876,
+  "url": "https://archive.org/details/Zapiski-ohotnika-Turgenev",
+  "host": "facsimile",
+  "note": "Рассказ «Однодворец Овсяников» (1847). Скан Google Books; орфография модернизирована."
+ },
+ {
+  "id": "c10-volkonsky-zapiski-1901",
+  "sourceType": "memoir",
+  "authorOrInstitution": "С. Г. Волконский",
+  "title": "Записки Сергия Григорьевича Волконского (декабриста). СПб.: Синодальная типография, 1901",
+  "year": 1901,
+  "url": "https://archive.org/details/zapiskisergijagrigorevichavolkonskogod90",
+  "host": "facsimile",
+  "note": "Записки написаны автором в старости, изданы сыном. Орфография в выдержке осовременена (ъ, ѣ, і), окончания сохранены."
+ },
+ {
+  "id": "c10-zhukovsky-stikhotvoreniya-t1-1835",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "В. А. Жуковский",
+  "title": "Стихотворения В. Жуковского. Т. 1. Изд. 4-е, испр. и умнож. СПб.: Тип. Экспедиции заготовления государственных бумаг, 1835",
+  "year": 1835,
+  "url": "https://archive.org/details/StihotvorenijaVZhukovskogoT1Orleansk67",
+  "host": "facsimile",
+  "note": "Прижизненное издание; в «Примечаниях к первому тому» авторская помета о времени написания «Певца во стане русских воинов». Орфография осовременена."
  },
  {
   "id": "chuquet-berthier",
@@ -241,6 +691,16 @@
   "note": "Орфография современная — так в издании."
  },
  {
+  "id": "kincaid-adventures-1830",
+  "sourceType": "memoir",
+  "authorOrInstitution": "John Kincaid",
+  "title": "Adventures in the Rifle Brigade, in the Peninsula, France, and the Netherlands, from 1809 to 1815. London: T. and W. Boone, 1830",
+  "year": 1830,
+  "url": "https://archive.org/details/adventuresinrif00kincgoog",
+  "host": "facsimile",
+  "note": "Первое издание."
+ },
+ {
   "id": "korobkov-kutuzov-1947",
   "sourceType": "archival_doc",
   "authorOrInstitution": "М. И. Кутузов; под ред. Н. М. Коробкова",
@@ -295,6 +755,16 @@
   "note": "Запись Библиотеки Конгресса; описание — по каталогу М. Д. Джордж (British Museum, Catalogue of Political and Personal Satires, v. 8, no. 10751), сама библиотека помечает его как непроверенное. Лист не оцифрован: изображения нет. «No known restrictions on publication»."
  },
  {
+  "id": "loc-2006686668",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Library of Congress, Prints and Photographs Division",
+  "title": "«Josephs flight» / [Williams] — British Cartoon Prints Collection, PC 1 - 11903 (A size)",
+  "year": 1812,
+  "url": "https://www.loc.gov/pictures/item/2006686668/",
+  "host": "museum",
+  "note": "Запись библиотеки (JSON той же записи); данные частично по каталогу М. Д. Джордж, т. 9, № 11903."
+ },
+ {
   "id": "loc-2006687884",
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Library of Congress, Prints and Photographs Division",
@@ -302,6 +772,16 @@
   "url": "https://www.loc.gov/pictures/item/2006687884/",
   "host": "museum",
   "note": "Запись Библиотеки Конгресса; описание — по каталогу М. Д. Джордж (v. 9, no. 12228), помеченное библиотекой как непроверенное. Лист не оцифрован: изображения нет. «No known restrictions on publication»."
+ },
+ {
+  "id": "loc-2006689081",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Library of Congress, Prints and Photographs Division",
+  "title": "«See the conquering hero comes, sound your trumpets, beat your drums» — British Cartoon Prints Collection, PC 1 - 13484 (A size)",
+  "year": 1812,
+  "url": "https://www.loc.gov/pictures/item/2006689081/",
+  "host": "museum",
+  "note": "Запись библиотеки (JSON той же записи); в ней отмечено, что часть данных взята из каталога М. Д. Джордж, т. 9, № 13484."
  },
  {
   "id": "londonderry-narrative-1830",
@@ -359,6 +839,16 @@
   "year": 1891,
   "url": "https://archive.org/details/mmoiresdugnralba02marb",
   "host": "facsimile"
+ },
+ {
+  "id": "met-goya-desastres-7",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "The Metropolitan Museum of Art",
+  "title": "Goya, Plate 7 from «The Disasters of War»: 'What courage!' (Que valor!), acc. 22.60.25(7)",
+  "year": 2026,
+  "url": "https://www.metmuseum.org/art/collection/search/380642",
+  "host": "museum",
+  "note": "Запись прочитана через открытый API музея (тот же объект 380642): страница сайта ответила 429 (лимит запросов)."
  },
  {
   "id": "metternich-papiere-1880-1",
@@ -598,6 +1088,16 @@
   "year": 1968,
   "url": "https://archive.org/details/bvl-tom-113",
   "host": "facsimile"
+ },
+ {
+  "id": "tomkinson-diary-1894",
+  "sourceType": "memoir",
+  "authorOrInstitution": "William Tomkinson; ed. James Tomkinson",
+  "title": "The Diary of a Cavalry Officer in the Peninsular and Waterloo Campaigns, 1809–1815. London: Swan Sonnenschein, 1894",
+  "year": 1894,
+  "url": "https://archive.org/details/diaryofcavalryof00tomk",
+  "host": "facsimile",
+  "note": "Дневниковые записи с датами; издание 1894 г."
  },
  {
   "id": "us-statutes-2-755",

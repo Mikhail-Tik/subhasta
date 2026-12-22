@@ -53,10 +53,17 @@ function covers(d: HistoricalDate, day: number): boolean {
   const a = isoToJdn(d.start), z = d.end ? isoToJdn(d.end) : a;
   return day >= a && day <= z;
 }
+/** A record's span in days: a month is the whole month of its start (the cartridge puts a month's date in its middle). */
+function span(d: HistoricalDate): [number, number] {
+  if (d.precision !== 'month') { const a = isoToJdn(d.start); return [a, d.end ? isoToJdn(d.end) : a]; }
+  const a = isoToJdn(d.start.slice(0, 8) + '01'), last = d.end ?? d.start;
+  const next = Number(last.slice(5, 7)) === 12 ? `${Number(last.slice(0, 4)) + 1}-01-01` : `${last.slice(0, 5)}${String(Number(last.slice(5, 7)) + 1).padStart(2, '0')}-01`;
+  return [a, isoToJdn(next) - 1];
+}
 /** How many days a record stands from the day: 0 when it covers it; a month counts from its whole span; a year is too far. */
 function apart(d: HistoricalDate, day: number): number {
   if (d.precision === 'year' || d.precision === 'season') return Infinity;
-  const a = isoToJdn(d.start), z = d.end ? isoToJdn(d.end) : d.precision === 'month' ? a + 30 : a;
+  const [a, z] = span(d);
   return day < a ? a - day : day > z ? day - z : 0;
 }
 /** A record's day as the ribbon says it beside its words: the day in both styles without the year (the scene's own year), a month by name. */
@@ -87,7 +94,7 @@ export function sameTimeOf(ix: EraIndex, day: number, here: LatLng | null, chapt
   const grid = ix.has('synchrony') ? order.flatMap((i) => ix.gridOf(i)).map((e) => ix.nodes.get(e.id)).filter((n) => !!n) : [];
   /* the nearest day of a record's span to the scene's day: where a touch sends the film */
   const dayOf = (h: HistoricalDate): number => {
-    const a = isoToJdn(h.start), z = h.end ? isoToJdn(h.end) : h.precision === 'month' ? a + 30 : a;
+    const [a, z] = span(h);
     return d < a ? a : d > z ? z : d;
   };
   const node = (n: (typeof grid)[number], when?: string): SameLine => {
@@ -102,8 +109,17 @@ export function sameTimeOf(ix: EraIndex, day: number, here: LatLng | null, chapt
     push({ key: `e:${e.id}`, place: short(e.place.name), text: e.title, at: e.place.coord, day: d, open: { kind: 'event', id: e.id } });
   }
   /* then the chapter's grid of these days, nearest first, each with its own date: what the other places wrote and said then */
-  const near = grid.map((n, i) => ({ n, i, k: apart(n.date, d) })).filter((x) => x.k <= NEAR_DAYS && !covers(x.n.date, d)).sort((a, b) => a.k - b.k || a.i - b.i);
-  for (const { n } of near) push(node(n, dayLabel(n.date, ix.dual, year)));
+  const near = grid.map((n, i) => ({ n, i, k: apart(n.date, d) })).filter((x) => x.k <= NEAR_DAYS && !covers(x.n.date, d))
+    .sort((a, b) => a.k - b.k || a.i - b.i);
+  /* a ribbon holds at most one record known only to its month: the other lines speak of a day of their own */
+  let months = 0;
+  for (const { n } of near) {
+    const loose = n.date.precision !== 'day' && n.date.precision !== 'hour';
+    if (loose && months >= 1) continue;
+    const before = out.length;
+    push(node(n, dayLabel(n.date, ix.dual, year)));
+    if (loose && out.length > before) months++;
+  }
   /* where the grid has a voice of these days, its place is spoken for: a head of state is not put in by his capital beside it */
   const voiced = grid.filter((n) => apart(n.date, d) <= NEAR_DAYS)
     .map((n) => n.place?.coord ?? ix.regionPlace(n.regionId, chapterIndex)?.coord).filter((p): p is LatLng => !!p);

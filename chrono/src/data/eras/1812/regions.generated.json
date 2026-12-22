@@ -182,18 +182,6 @@
   "activeIn": [
    "eve",
    "vienna"
-  ],
-  "stands": [
-   {
-    "chapterId": "eve",
-    "place": {
-     "name": "Дрезден",
-     "coord": {
-      "lat": 51.0504,
-      "lng": 13.7373
-     }
-    }
-   }
   ]
  },
  {
@@ -275,32 +263,22 @@
     }
    },
    {
-    "chapterId": "finland",
-    "place": {
-     "name": "Алагон",
-     "coord": {
-      "lat": 41.77,
-      "lng": -1.12
-     }
-    }
-   },
-   {
     "chapterId": "moscow",
     "place": {
-     "name": "Бургос",
+     "name": "Лондон",
      "coord": {
-      "lat": 42.3439,
-      "lng": -3.6969
+      "lat": 51.5074,
+      "lng": -0.1278
      }
     }
    },
    {
     "chapterId": "tarutino",
     "place": {
-     "name": "Бургос",
+     "name": "Лондон",
      "coord": {
-      "lat": 42.3439,
-      "lng": -3.6969
+      "lat": 51.5074,
+      "lng": -0.1278
      }
     }
    }
@@ -421,16 +399,6 @@
       "lng": 33.25
      }
     }
-   },
-   {
-    "chapterId": "roots",
-    "place": {
-     "name": "Любань",
-     "coord": {
-      "lat": 59.35,
-      "lng": 31.25
-     }
-    }
    }
   ]
  },
@@ -469,8 +437,8 @@
     "place": {
      "name": "Эрфурт",
      "coord": {
-      "lat": 50.978,
-      "lng": 11.029
+      "lat": 50.9787,
+      "lng": 11.0328
      }
     }
    },
@@ -500,8 +468,8 @@
     "place": {
      "name": "Москва",
      "coord": {
-      "lat": 55.7522,
-      "lng": 37.6156
+      "lat": 55.7558,
+      "lng": 37.6173
      }
     }
    }

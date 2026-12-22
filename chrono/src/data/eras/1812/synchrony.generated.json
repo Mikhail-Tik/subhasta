@@ -98,6 +98,104 @@
   }
  },
  {
+  "id": "c10-chereau-federation-1790",
+  "chapterId": "roots",
+  "date": {
+   "start": "1790-07-14",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Праздник Федерации: «мы подали Вселенной знак свободы»",
+  "context": "Париж, 14 июля 1790 года: на Марсовом поле сотни тысяч человек клянутся в верности нации, закону и королю. Лист из лавки Шеро на улице Сен-Жак продавали сразу, с подписью-восторгом под картинкой.",
+  "excerpt": {
+   "text": "S'il s'etoit trouvé parmi nous un seul homme de chaque nation, au moment ou la famille des Français à juré la liberté, et que cet homme, quel qu'il fût, retournat chez ses compatriotes, bientot tous les tyrans auroient disparue, nous avons donné à l'Univers le signal de la liberté.",
+   "lang": "fr",
+   "speaker": "подпись под гравюрой (издатель Ж. Шеро)",
+   "translation": {
+    "text": "Если бы среди нас оказалось хотя бы по одному человеку от каждого народа в ту минуту, когда семья французов поклялась в свободе, и если бы этот человек, кем бы он ни был, вернулся к соотечественникам, скоро исчезли бы все тираны: мы подали Вселенной знак свободы.",
+    "translator": "ред. перевод"
+   }
+  },
+  "provenance": {
+   "sourceId": "c10-brown-askb",
+   "citationDetail": "Brown, Anne S. K. Brown Military Collection, bdr:228272; лист № 257 издателя",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Марсово поле, Париж",
+   "coord": {
+    "lat": 48.8556,
+    "lng": 2.2986
+   }
+  },
+  "artworkId": "c10-chereau-federation-1790"
+ },
+ {
+  "id": "c10-bolotov-louis-xvi-news",
+  "chapterId": "roots",
+  "date": {
+   "start": "1793-02-15",
+   "precision": "month"
+  },
+  "regionId": "province",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Болотов в Богородицке узнаёт о казни Людовика Шестнадцатого",
+  "context": "Управляющий Богородицкой волостью Тульской губернии А. Т. Болотов в феврале 1793 г. читает в гамбургских газетах о казни французского короля и переводит все статьи о ней для соседей.",
+  "excerpt": {
+   "text": "Впрочем, достопамятно, что около самого сего времени возгремел повсюду у нас слух и поразительное для всей Европы известие о бешенстве французских революционистов и казнении ими своего доброго и невинного короля Людвига XVI. Мы не могли без содрагания читать обстоятельного описания о сем страшном происшествии, сообщенного свету в гамбургских газетах.",
+   "lang": "ru",
+   "speaker": "А. Т. Болотов"
+  },
+  "provenance": {
+   "sourceId": "c10-bolotov-t4-1873",
+   "citationDetail": "т. 4, стб. 1077",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Богородицк",
+   "coord": {
+    "lat": 53.7703,
+    "lng": 38.1252
+   }
+  }
+ },
+ {
+  "id": "c10-paul-manifesto-barshchina",
+  "chapterId": "roots",
+  "date": {
+   "start": "1797-04-16",
+   "precision": "day"
+  },
+  "regionId": "province",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "manifesto",
+  "headline": "Манифест Павла Первого: в воскресенье крестьян к работам не принуждать",
+  "context": "В день коронации в Москве, 5 (16) апреля 1797 г., Павел Первый запрещает гнать крепостных на барщину по воскресеньям и советует делить остальные шесть дней поровну. Радищев заметил, что это лишь совет, а не закон.",
+  "excerpt": {
+   "text": "…дабы никто и ни под каким видом не дерзал в воскресные дни принуждать крестьян к работам, тем более, что для сельских издельев остающиеся в неделе 6 дней, по равному числу оных вообще разделяемые, как для крестьян собственно, так и для работ их в пользу помещиков следующих, […] достаточны будут на удовлетворение всяким хозяйственным надобностям.",
+   "lang": "ru",
+   "speaker": "Павел I (манифест)"
+  },
+  "provenance": {
+   "sourceId": "c10-semevsky-1888-doc",
+   "citationDetail": "т. 1, с. 232 (по ПСЗ, т. XXIV, № 17909)",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Москва (коронация)",
+   "coord": {
+    "lat": 55.752,
+    "lng": 37.6175
+   }
+  }
+ },
+ {
   "id": "derzhavin-snigir-1800",
   "chapterId": "roots",
   "date": {
@@ -129,6 +227,72 @@
   "people": [
    "suvorov"
   ]
+ },
+ {
+  "id": "c10-psz-manifest-12-marta-1801",
+  "chapterId": "roots",
+  "date": {
+   "start": "1801-03-24",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "manifesto",
+  "headline": "Манифест 12 марта 1801 г.: Павел умер, править «по сердцу» Екатерины",
+  "context": "Утро после убийства Павла I в Михайловском замке, 12 (24) марта 1801 г. Манифест Александра I объявляет о смерти отца «апоплексическим ударом» и обещает править по законам бабки — Екатерины II.",
+  "excerpt": {
+   "text": "Судьбам Вышняго угодно было прекратить жизнь любезнаго Родителя Нашего Государя Императора Павла Петровича, скончавшагося скоропостижно апоплексическим ударом в ночь с 11 на 12 число сего месяца. […] управлять Богом Нам врученный народ по законам и по сердцу в Бозе почивающей Августейшей Бабки Нашей",
+   "lang": "ru",
+   "speaker": "Александр I"
+  },
+  "provenance": {
+   "sourceId": "c10-psz-t26",
+   "citationDetail": "т. 26, № 19779, с. 583",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  }
+ },
+ {
+  "id": "c10-maistre-traur-enghien-1804",
+  "chapterId": "roots",
+  "date": {
+   "start": "1804-04-30",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Де Местр: Петербург надел траур по герцогу Энгиенскому",
+  "context": "Сардинский посланник Жозеф де Местр пишет из Петербурга 30 апреля 1804 г.: весть о расстреле герцога Энгиенского по приказу Бонапарта вызвала при дворе гнев, слезы императриц и семидневный траур — шаг к разрыву России с Францией.",
+  "excerpt": {
+   "text": "L'indignation est au comble. Les bonnes impératrices ont pleuré. Le grand-duc est furieux, et Sa Majesté Impériale n'est pas moins profondément affectée. On ne reçoit plus la légation de France, et même on ne lui parle plus. […] L'empereur a pris le deuil",
+   "lang": "fr",
+   "speaker": "Жозеф де Местр",
+   "translation": {
+    "text": "Негодование дошло до предела. Добрые императрицы плакали. Великий князь в ярости, и Его Императорское Величество задет не менее глубоко. Французскую миссию больше не принимают и даже не разговаривают с ней. […] Император надел траур",
+    "translator": "редакционный перевод"
+   }
+  },
+  "provenance": {
+   "sourceId": "c10-maistre-memoires-1858-letters",
+   "citationDetail": "письмо из Санкт-Петербурга, 18 (30) апреля 1804 г., с. 110–111",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  }
  },
  {
   "id": "remusat-coronation-1804",
@@ -336,6 +500,77 @@
   "artworkId": "versailles-entrevue-austerlitz-1805"
  },
  {
+  "id": "c10-order-in-council-1807-01-07",
+  "chapterId": "tilsit",
+  "date": {
+   "start": "1807-01-07",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "order",
+  "headline": "Лондон отвечает на блокаду: приказ короля в Совете",
+  "context": "7 января 1807 г. король Георг в Совете запрещает нейтральным судам ходить между портами Франции и её союзников — ответ на Берлинский декрет Наполеона о блокаде Британии. Через полгода в Тильзите к этой войне торговли примкнёт Россия.",
+  "excerpt": {
+   "text": "Whereas the French government has issued certain orders, which, in violation of the usages of war, purport to prohibit the commerce of all neutral nations with his Majesty's dominions; […] and whereas such attempts on the part of the enemy would give to his Majesty an unquestionable right of retaliation",
+   "lang": "en",
+   "speaker": "Георг III в Тайном совете (подписал секретарь совета У. Фокнер)",
+   "translation": {
+    "text": "Поскольку французское правительство издало некие приказы, которые вопреки обычаям войны притязают запретить торговлю всех нейтральных народов с владениями его величества; […] и поскольку такие попытки неприятеля дают его величеству неоспоримое право на возмездие",
+    "translator": "редакционный перевод"
+   }
+  },
+  "provenance": {
+   "sourceId": "c10-ar-1807",
+   "citationDetail": "раздел «State Papers», с. *267 (Order of Council … at the Queen's Palace, the 7th of January, 1807)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон, Королевский (Букингемский) дворец",
+   "coord": {
+    "lat": 51.5014,
+    "lng": -0.1419
+   }
+  }
+ },
+ {
+  "id": "c10-bessborough-letter-1807-02-06",
+  "chapterId": "tilsit",
+  "date": {
+   "start": "1807-02-06",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Леди Бессборо: по какому праву мы жжём дом соседа?",
+  "context": "Лондон, февраль 1807 г. Леди Бессборо пишет Грэнвиллу Левесону-Гоуэру о прениях в парламенте: Англия мстит Франции за блокаду, перекрывая торговлю нейтральных стран. Весной он вновь поедет послом в Россию и застанет там Тильзитский мир.",
+  "excerpt": {
+   "text": "The Neutral question is so difficult I hardly attempt to understand it. […] do tell me how we have the right to retaliate the injuries of the French upon an innocent Nation. If a man who is fighting with me sets fire to one wing of my Neighbour's house, does it give me a right to set fire to the other? If so, my poor Neighbour is in a bad way between us.",
+   "lang": "en",
+   "speaker": "Генриетта, леди Бессборо",
+   "addressee": "лорд Грэнвилл Левесон-Гоуэр",
+   "translation": {
+    "text": "Вопрос о нейтральных так труден, что я почти не пытаюсь его понять. […] но скажите мне, по какому праву мы вымещаем обиды, нанесённые французами, на невинном народе? Если человек, который со мной дерётся, поджигает одно крыло дома моего соседа, даёт ли это мне право поджечь другое? Если так, то бедному соседу между нами худо.",
+    "translator": "редакционный перевод"
+   }
+  },
+  "provenance": {
+   "sourceId": "c10-granville-corr-1916-letters",
+   "citationDetail": "т. 2, с. 236–237 (письмо «Friday (Postmark, 6th February)» 1807 г.)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон",
+   "coord": {
+    "lat": 51.5074,
+    "lng": -0.1278
+   }
+  }
+ },
+ {
   "id": "davydov-1812-at-tilsit",
   "chapterId": "tilsit",
   "date": {
@@ -506,6 +741,76 @@
   ]
  },
  {
+  "id": "c10-seville-junta-declares-war-1808",
+  "chapterId": "finland",
+  "date": {
+   "start": "1808-06-06",
+   "precision": "day"
+  },
+  "regionId": "spain",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "manifesto",
+  "headline": "Севилья объявляет войну Наполеону",
+  "context": "6 июня 1808 года Верховная хунта в Севилье от имени Фердинанда VII, увезённого в Байонну, объявляет войну Франции. Текст — по английскому переводу в лондонском ежегоднике «Годовой регистр» за 1808 год.",
+  "excerpt": {
+   "text": "In the name, therefore, of our king Ferdinand the seventh, and of all the Spanish nation, we declare war by land and sea against the emperor Napoleon the first, and against France; […] Moreover we protest, we will not lay down our arms till the emperor Napoleon the first has restored to Spain our king Ferdinand the seventh, and the rest of the royal family",
+   "lang": "en",
+   "speaker": "Верховная хунта Севильи",
+   "translation": {
+    "text": "Посему именем нашего короля Фердинанда VII и всей испанской нации мы объявляем войну на суше и на море императору Наполеону I и Франции; […] Сверх того мы заявляем, что не сложим оружия, пока император Наполеон I не вернёт Испании нашего короля Фердинанда VII и прочих членов королевской семьи",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "annual-register-1808-v50",
+   "citationDetail": "т. 50, «State Papers», с. 321 (декларация начинается на с. 320)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Севилья",
+   "coord": {
+    "lat": 37.3891,
+    "lng": -5.9845
+   }
+  }
+ },
+ {
+  "id": "c10-erfurt-convention-art5-1808",
+  "chapterId": "finland",
+  "date": {
+   "start": "1808-10-12",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Эрфуртская конвенция: Финляндия — часть Российской империи",
+  "context": "Эрфурт, 12 октября 1808 года. Наполеон и Александр Первый тайно подтверждают тильзитский союз. Пока в Финляндии идёт русско-шведская война, Франция обязуется требовать от Англии признать Финляндию русской.",
+  "excerpt": {
+   "text": "Art. 5. — Les hautes parties contractantes s'engagent à regarder comme condition absolue de la paix avec l'Angleterre qu'elle reconnaîtra la Finlande, la Valachie et la Moldavie comme faisant partie de l'empire de Russie.",
+   "lang": "fr",
+   "speaker": "конвенция, подписанная Шампаньи и Румянцевым",
+   "translation": {
+    "text": "Статья 5. Высокие договаривающиеся стороны обязуются считать непременным условием мира с Англией, чтобы она признала Финляндию, Валахию и Молдавию частью Российской империи.",
+    "translator": "ред. перевод"
+   }
+  },
+  "provenance": {
+   "sourceId": "c10-correspondance-napoleon-t17-1865",
+   "citationDetail": "т. 17, № 14372, с. 545",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Эрфурт",
+   "coord": {
+    "lat": 50.9787,
+    "lng": 11.0328
+   }
+  }
+ },
+ {
   "id": "talleyrand-erfurt-1808",
   "chapterId": "finland",
   "date": {
@@ -613,6 +918,150 @@
   }
  },
  {
+  "id": "c10-brepols-wagram-1809",
+  "chapterId": "finland",
+  "date": {
+   "start": "1809-07-06",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "everyday",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Лубок из Тюрнхаута: битва при Ваграме в двенадцати картинках",
+  "context": "Ваграм, 5–6 июля 1809 года: Наполеон разбивает Австрию, война закончится Шёнбруннским миром 14 октября. В Тюрнхауте (тогда французский департамент) Бреполс печатает дешёвый лист с двуязычными стишками — новость для ярмарки.",
+  "provenance": {
+   "sourceId": "c10-rijksmuseum",
+   "citationDetail": "Rijksmuseum, инв. RP-P-OB-88.060; № 35 на листе",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Ваграм",
+   "coord": {
+    "lat": 48.2997,
+    "lng": 16.5656
+   }
+  },
+  "artworkId": "c10-brepols-wagram-1809"
+ },
+ {
+  "id": "c10-goya-que-valor",
+  "chapterId": "finland",
+  "date": {
+   "start": "1810-07-01",
+   "precision": "year"
+  },
+  "regionId": "spain",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Гойя, «Какое мужество!»: женщина у пушки среди убитых",
+  "context": "Лист 7 серии «Бедствия войны». Гойя гравирует его около 1810 года, по следам войны, начатой восстанием 1808 года; серию напечатают лишь в 1863-м. В описи музея: пушка, убитые, женщина.",
+  "provenance": {
+   "sourceId": "met-goya-desastres-7",
+   "citationDetail": "инв. 22.60.25(7)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Мадрид",
+   "coord": {
+    "lat": 40.4168,
+    "lng": -3.7038
+   }
+  },
+  "later": true,
+  "artworkId": "c10-goya-que-valor"
+ },
+ {
+  "id": "c10-percier-tuileries-wedding-1810",
+  "chapterId": "eve",
+  "date": {
+   "start": "1810-04-02",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "drawing",
+  "headline": "Персье: толпа у Тюильри в день свадьбы Наполеона",
+  "context": "2 апреля 1810 года Наполеон венчается с Марией-Луизой Австрийской. Придворный архитектор Шарль Персье, оформлявший праздник, рисует не императора, а толпу парижан перед дворцом. Брак скрепил союз с Австрией — и отдалил Россию.",
+  "provenance": {
+   "sourceId": "c10-met",
+   "citationDetail": "Met, инв. 1971.513.25",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Дворец Тюильри, Париж",
+   "coord": {
+    "lat": 48.8634,
+    "lng": 2.3275
+   }
+  },
+  "artworkId": "c10-percier-tuileries-wedding-1810"
+ },
+ {
+  "id": "c10-schmidt-marie-louise-1810",
+  "chapterId": "eve",
+  "date": {
+   "start": "1810-07-01",
+   "precision": "year"
+  },
+  "regionId": "vienna",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Вена гравирует свою эрцгерцогиню императрицей французов",
+  "context": "1810 г.: Наполеон берёт в жёны дочь императора Франца. Венский гравёр и издатель Д. Шмидт выпускает её портрет; подпись под овалом называет Марию-Луизу императрицей Франции, королевой Италии и эрцгерцогиней Австрийской.",
+  "provenance": {
+   "sourceId": "c10-rijksmuseum",
+   "citationDetail": "инв. RP-P-1920-1809",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Вена",
+   "coord": {
+    "lat": 48.2082,
+    "lng": 16.3738
+   }
+  },
+  "artworkId": "c10-schmidt-marie-louise-1810"
+ },
+ {
+  "id": "c10-bausset-roi-de-rome-1811",
+  "chapterId": "eve",
+  "date": {
+   "start": "1811-03-20",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Сто один выстрел: в Тюильри родился король Римский",
+  "context": "20 марта 1811 года, дворец Тюильри. Префект дворца Боссе ждёт в соседнем салоне и первым видит наследника империи. Париж узнаёт новость по счёту пушечных выстрелов: сто один — значит мальчик.",
+  "excerpt": {
+   "text": "…se terminèrent à huit heures, et cent-un coups de canon apprirent à la capitale et à toute la France qu'un prince venait de naître… […] je le vis, porté sur un carreau, par madame de Montesquiou […] Les petites plaintes qu'il poussait encore nous firent un plaisir extrême, puisqu'elles annonçaient la force et la vie.",
+   "lang": "fr",
+   "speaker": "Л.-Ф.-Ж. де Боссе",
+   "translation": {
+    "text": "…закончились в восемь часов, и сто один пушечный выстрел возвестил столице и всей Франции, что родился принц… […] я увидел его: госпожа де Монтескью несла его на подушке […] Его тихий плач доставил нам огромную радость: он говорил о силе и жизни.",
+    "translator": "ред. перевод"
+   }
+  },
+  "provenance": {
+   "sourceId": "c10-bausset-memoires-t2-1827",
+   "citationDetail": "т. 2, с. 41",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Дворец Тюильри, Париж",
+   "coord": {
+    "lat": 48.8634,
+    "lng": 2.3275
+   }
+  }
+ },
+ {
   "id": "napoleon-to-alexander-1811",
   "chapterId": "eve",
   "date": {
@@ -651,6 +1100,41 @@
    "napoleon",
    "alexander-i"
   ]
+ },
+ {
+  "id": "c10-barbauld-1811",
+  "chapterId": "eve",
+  "date": {
+   "start": "1811-07-01",
+   "precision": "year"
+  },
+  "regionId": "london",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "poem",
+  "headline": "Барбо: «Британия, ты разделишь горе»",
+  "context": "Поэма Анны Летиции Барбо названа по году: 1811-й, разгар континентальной блокады. Поэтесса видит, как война и закрытые рынки разоряют английских купцов, и пророчит, что слава и свет империи уйдут на запад, за океан.",
+  "excerpt": {
+   "text": "So sing thy flatterers;—but, Britain, know, / Thou who hast shared the guilt must share the woe. […] Yes, thou must droop; thy Midas dream is o'er; / The golden tide of Commerce leaves thy shore",
+   "lang": "en",
+   "speaker": "Анна Летиция Барбо",
+   "translation": {
+    "text": "Так поют тебе льстецы; но знай, Британия: ты, что делила вину, разделишь и горе. […] Да, тебе суждено поникнуть; твой сон Мидаса кончен; золотой прилив Торговли покидает твои берега",
+    "translator": "редакционный перевод"
+   }
+  },
+  "provenance": {
+   "sourceId": "c10-barbauld-works-1825",
+   "citationDetail": "т. 1, с. 234–235 («Eighteen Hundred and Eleven»)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон",
+   "coord": {
+    "lat": 51.5074,
+    "lng": -0.1278
+   }
+  }
  },
  {
   "id": "austro-french-alliance-14-march-1812",
@@ -715,6 +1199,69 @@
    "coord": {
     "lat": 51.4995,
     "lng": -0.1248
+   }
+  }
+ },
+ {
+  "id": "c10-tolstoy-vilna-smotry",
+  "chapterId": "eve",
+  "date": {
+   "start": "1812-05-15",
+   "precision": "month"
+  },
+  "regionId": "army",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Толстой: «Ничто не было готово для войны»",
+  "context": "«Война и мир», т. 4 первого издания (1868): Александр I больше месяца живет в Вильне среди смотров и балов, а армия так и не получает общего плана. Толстой смотрит на канун войны с полувековой дистанции.",
+  "excerpt": {
+   "text": "Русский император между тем более месяца уже жил в Вильне, делая смотры и маневры. Ничто не было готово для войны, которой все ожидали и для приготовления к которой император приехал из Петербурга. […] Чем дольше жил император в Вильне, тем менее готовились к войне, уставши ожидать ее.",
+   "lang": "ru",
+   "speaker": "Л. Н. Толстой"
+  },
+  "provenance": {
+   "sourceId": "c10-tolstoy-voina-i-mir-t4-1868",
+   "citationDetail": "т. 4, ч. 1, гл. III, с. 11–12",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Вильна",
+   "coord": {
+    "lat": 54.6872,
+    "lng": 25.2797
+   }
+  },
+  "later": true
+ },
+ {
+  "id": "c10-volkonsky-vilna-spring-1812",
+  "chapterId": "eve",
+  "date": {
+   "start": "1812-05-15",
+   "precision": "month"
+  },
+  "regionId": "army",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Волконский: в Вильне весной 1812-го все ждут войны",
+  "context": "Весна 1812 года, Вильна — главная квартира 1-й армии и ставка Александра I. Флигель-адъютант С. Г. Волконский вспоминает смотры, столичную жизнь и нетерпение войск; Пасху 21 апреля (3 мая) 1812 г. встретили там же.",
+  "excerpt": {
+   "text": "Жизнь общая в Вильне, до начала военных действий, была просто столичная по наружности, а сосредоточение около Вильны многих корпусов войск было поводом многих смотров. Армия была в отличном строевом положении, и в войсках от генерала до солдата всякий ждал с нетерпением начала военных действий.",
+   "lang": "ru",
+   "speaker": "С. Г. Волконский"
+  },
+  "provenance": {
+   "sourceId": "c10-volkonsky-zapiski-1901",
+   "citationDetail": "с. 153",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Вильна",
+   "coord": {
+    "lat": 54.6872,
+    "lng": 25.2797
    }
   }
  },
@@ -936,6 +1483,38 @@
   ]
  },
  {
+  "id": "c10-reskript-saltykovu-1812",
+  "chapterId": "neman",
+  "date": {
+   "start": "1812-06-25",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "order",
+  "headline": "Рескрипт Салтыкову: «Я не положу оружия…»",
+  "context": "Ночью после перехода французов через Неман Александр I подписал в Вильне рескрипт графу Н. И. Салтыкову, главе правительства в Петербурге, 13 (25) июня 1812 г. Его текст составил А. С. Шишков; столица узнала из него о начале войны.",
+  "excerpt": {
+   "text": "Граф Николай Иванович! Французския войска вошли в пределы Нашей Империи. […] Я не положу оружия доколе ни единаго неприятельскаго воина не останется в Царстве Моем.",
+   "lang": "ru",
+   "speaker": "Александр I",
+   "addressee": "Н. И. Салтыков"
+  },
+  "provenance": {
+   "sourceId": "c10-shishkov-kratkie-zapiski-1832-doc",
+   "citationDetail": "«Фельдмаршалу Графу Салтыкову», с. 9–10",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  }
+ },
+ {
   "id": "jqa-niemen-news-28-june-1812",
   "chapterId": "neman",
   "date": {
@@ -972,6 +1551,34 @@
   "people": [
    "napoleon"
   ]
+ },
+ {
+  "id": "c10-cruikshank-madison-1812",
+  "chapterId": "neman",
+  "date": {
+   "start": "1812-07-01",
+   "precision": "year"
+  },
+  "regionId": "washington",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Крукшенк: Мэдисон между Наполеоном и дьяволом",
+  "context": "Лондонский ответ на объявление войны Вашингтоном: на листе Джорджа Крукшенка 1812 г. архангел трубит президенту Мэдисону «плохие вести», а тот стоит между Наполеоном и дьяволом; на сцену смотрят Британия, Америка и британские солдаты.",
+  "provenance": {
+   "sourceId": "c10-loc-cartoon-prints",
+   "citationDetail": "шифр PC 3 - 1812 - A sketch for the regents ... (A size) [P&P]; негатив LC-USZC4-5917",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон",
+   "coord": {
+    "lat": 51.5074,
+    "lng": -0.1278
+   }
+  },
+  "later": true,
+  "artworkId": "c10-cruikshank-madison-1812"
  },
  {
   "id": "pushchin-litsey-provody-gvardii",
@@ -1067,6 +1674,77 @@
   }
  },
  {
+  "id": "c10-ode-fourth-of-july-1812",
+  "chapterId": "neman",
+  "date": {
+   "start": "1812-07-08",
+   "precision": "day"
+  },
+  "regionId": "washington",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "poem",
+  "headline": "Ода к Четвёртому июля в газете округа Колумбия",
+  "context": "8 июля 1812 г. «Александрийская ежедневная газета» (Александрия тогда входила в округ Колумбия) перепечатывает из филадельфийской газеты оду к первому Дню независимости после объявления войны Британии: орёл, что «едва мог летать», взмывает к звёздам.",
+  "excerpt": {
+   "text": "Columbia once an eagle found, / So faint he scarce could fly; / And all impatient on the ground, / Could only view the sky. […] And freedom still with smiling air, / When doubts and fears prevail, / Points to the constellation fair, / And still repeats the tale.",
+   "lang": "en",
+   "speaker": "аноним (перепечатка из филадельфийской «United States Gazette»)",
+   "translation": {
+    "text": "Колумбия нашла однажды орла, столь слабого, что он едва мог летать; в нетерпении на земле он мог лишь смотреть в небо. […] И свобода с улыбкой, когда одолевают сомнения и страхи, всё так же указывает на прекрасное созвездие и вновь повторяет этот рассказ.",
+    "translator": "редакционный перевод"
+   }
+  },
+  "provenance": {
+   "sourceId": "c10-alexandria-gazette-1812",
+   "citationDetail": "№ от 8 июля 1812 г., с. 3",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Александрия (округ Колумбия)",
+   "coord": {
+    "lat": 38.8048,
+    "lng": -77.0469
+   }
+  }
+ },
+ {
+  "id": "c10-randolph-to-quincy-1812-07-08",
+  "chapterId": "neman",
+  "date": {
+   "start": "1812-07-08",
+   "precision": "day"
+  },
+  "regionId": "washington",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Джон Рэндольф: «государь» гневается на «еретиков» мира",
+  "context": "Джорджтаун у Вашингтона, 8 июля 1812 г. Через три недели после объявления войны Британии виргинец Джон Рэндольф, противник войны, пишет Джосайе Куинси: власть в ярости от обращения меньшинства Конгресса к избирателям. Две недели назад Наполеон перешёл Неман.",
+  "excerpt": {
+   "text": "'T is said our sovereign lord the P—— is exceeding wroth at the address of certain heretics to their constituents; that he has pronounced that (except the overt act) it is treason; that he could have borne anything else; but this is proof of division, etc., etc.",
+   "lang": "en",
+   "speaker": "Джон Рэндольф из Роанока",
+   "addressee": "Джосайя Куинси",
+   "translation": {
+    "text": "Говорят, наш государь и повелитель П—— чрезвычайно разгневан обращением неких еретиков к их избирателям; что он объявил это (за исключением открытого деяния) изменой; что он стерпел бы что угодно другое, но это — доказательство раскола, и т. д., и т. д.",
+    "translator": "редакционный перевод"
+   }
+  },
+  "provenance": {
+   "sourceId": "c10-quincy-life-1869-letters",
+   "citationDetail": "с. 268 (письмо «Georgetown, July 8, 1812»)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Джорджтаун (округ Колумбия)",
+   "coord": {
+    "lat": 38.9097,
+    "lng": -77.0654
+   }
+  }
+ },
+ {
   "id": "hull-proclamation-sandwich-1812",
   "chapterId": "neman",
   "date": {
@@ -1102,6 +1780,69 @@
    },
    "modernName": "Уинсор (Онтарио, Канада)"
   }
+ },
+ {
+  "id": "c10-rostopchin-afisha-chikhirin",
+  "chapterId": "neman",
+  "date": {
+   "start": "1812-07-13",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "broadsheet",
+  "headline": "Первая афиша Ростопчина: Карнюшка Чихирин грозит Бонапарту",
+  "context": "Через три недели после перехода Наполеона через Неман главнокомандующий в Москве Ф. В. Ростопчин выпускает первую афишу — 1 (13) июля 1812 г.: о войне говорит подвыпивший московский мещанин, бывший ратник.",
+  "excerpt": {
+   "text": "Московский мещанин, бывший в ратниках, Карнюшка Чихирин, выпив лишний крючок на Тычке, услышал, что будто Бонапарт хочет идти в Москву, рассердился и, разругав скверными словами всех французов, вышед из питейного дома, заговорил под орлом так: „Как! К нам? Милости просим, хоть на святках, хоть на масляницу…“",
+   "lang": "ru",
+   "speaker": "Ф. В. Ростопчин (афиша)"
+  },
+  "provenance": {
+   "sourceId": "c10-saitov-afishi-1889",
+   "citationDetail": "афиша № I, с. 19–21 (дата «1-го июля» — с. 21)",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7558,
+    "lng": 37.6176
+   }
+  }
+ },
+ {
+  "id": "c10-tolstoy-karpushka-afishi",
+  "chapterId": "neman",
+  "date": {
+   "start": "1812-07-15",
+   "precision": "month"
+  },
+  "regionId": "moscow",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Толстой: афишки про Карпушку читают наравне с буриме",
+  "context": "«Война и мир» (т. 4, 1868): московское общество читает первые ростопчинские афишки, начатые 1 (13) июля 1812 г., как светскую забаву. Толстой пишет через полвека и меняет фамилию героя на «Чигирин».",
+  "excerpt": {
+   "text": "Ростопчинские афишки с изображением вверху питейного дома, целовальника и московского мещанина Карпушки Чигирина […] читались и обсуживались наравне с последним буриме Василия Львовича Пушкина. В клубе, в угловой комнате, собирались читать эти афиши, и некоторым нравилось, как Карпушка подтрунивал над французами…",
+   "lang": "ru",
+   "speaker": "Л. Н. Толстой"
+  },
+  "provenance": {
+   "sourceId": "c10-tolstoy-vim-t4-1868",
+   "citationDetail": "т. IV, ч. 2 (гл. XVII), с. 224",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7558,
+    "lng": 37.6176
+   }
+  },
+  "later": true
  },
  {
   "id": "orebro-sweden-britain-18-july-1812",
@@ -1546,6 +2287,37 @@
   }
  },
  {
+  "id": "c10-glinka-soldatskaya-pesn-smolensk",
+  "chapterId": "smolensk",
+  "date": {
+   "start": "1812-08-15",
+   "precision": "month"
+  },
+  "regionId": "army",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "song",
+  "headline": "Глинка: «Под смоленскими стенами… не пропустим злых зверей!»",
+  "context": "Песня, по заглавию «сочиненная и петая во время соединения войск у города Смоленска в июле 1812 года»: армии Барклая и Багратиона сошлись у Смоленска 22 июля (3 августа). Автор — офицер Ф. Н. Глинка, участник войны.",
+  "excerpt": {
+   "text": "Под смоленскими стенами,\nЗдесь, России у дверей,\nСтать и биться нам с врагами!..\nНе пропустим злых зверей!\n[…]\nМы вперед, вперед, ребята,\nС богом, верой и штыком!\nВера нам и верность свята:\nПобедим или умрем!",
+   "lang": "ru",
+   "speaker": "Ф. Н. Глинка"
+  },
+  "provenance": {
+   "sourceId": "c10-glinka-izbrannoe-1957",
+   "citationDetail": "«Солдатская песнь, сочиненная и петая во время соединения войск у города Смоленска в июле 1812 года», с. 118–119; примеч. с. 455",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Смоленск",
+   "coord": {
+    "lat": 54.7826,
+    "lng": 32.0453
+   }
+  }
+ },
+ {
   "id": "hull-detroit-capitulation-1812",
   "chapterId": "smolensk",
   "date": {
@@ -1621,6 +2393,100 @@
   ]
  },
  {
+  "id": "c10-charles-xiii-closes-orebro-diet",
+  "chapterId": "smolensk",
+  "date": {
+   "start": "1812-08-18",
+   "precision": "day"
+  },
+  "regionId": "stockholm",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Эребру, 18 августа: король Карл XIII закрывает риксдаг",
+  "context": "18 августа 1812 года — 6 (18) августа, последний день боёв за Смоленск. Карл XIII закрывает риксдаг в Эребру и говорит о единстве короля, наследника и народа. Речь — в изложении с цитатами лондонского «Годового регистра».",
+  "excerpt": {
+   "text": "You have shown (he says) that a king with upright intentions, and an open candour, need not fear, even under foreign circumstances of great import, to rely on the deputies of his people; and that no foreign power can loosen or break those bonds of union, which bind together the heir to Sweden's throne, and the free-born heirs to Sweden's soil.",
+   "lang": "en",
+   "speaker": "Карл XIII, король Швеции",
+   "translation": {
+    "text": "Вы показали, — говорит он, — что королю с честными намерениями и открытым чистосердечием нечего бояться, даже при важных внешних обстоятельствах, опираться на депутатов своего народа; и что никакая чужая держава не может ослабить или разорвать узы, связующие наследника шведского трона и свободнорождённых наследников шведской земли.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "annual-register-1812-v54",
+   "citationDetail": "т. 54, «General History», с. [187]",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Эребру",
+   "coord": {
+    "lat": 59.2753,
+    "lng": 15.2134
+   }
+  }
+ },
+ {
+  "id": "c10-faber-smolensk-sketch-1812",
+  "chapterId": "smolensk",
+  "date": {
+   "start": "1812-08-18",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "drawing",
+  "headline": "Фабер дю Фор рисует башню смоленской стены",
+  "context": "Вюртембергский артиллерийский офицер Фабер дю Фор шёл с корпусом Нея и рисовал на ходу. Набросок башни крепостной стены помечен «Смоленск, 18 авг.» — 6 (18) августа 1812 г.; позже он лёг в литографию «У стен Смоленска».",
+  "provenance": {
+   "sourceId": "c10-brown-askb",
+   "citationDetail": "Brown, bdr:ru563696 (альбом зарисовок)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Смоленск",
+   "coord": {
+    "lat": 54.7826,
+    "lng": 32.0453
+   }
+  },
+  "artworkId": "c10-faber-smolensk-sketch-1812"
+ },
+ {
+  "id": "c10-voronenko-smolensk-report",
+  "chapterId": "smolensk",
+  "date": {
+   "start": "1812-08-19",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "report",
+  "headline": "Донесение в Москву: Смоленск оставлен, неприятелю — одни развалины",
+  "context": "Московский квартальный надзиратель П. Вороненко, посланный Ростопчиным к армии, доносит из Дорогобужа 7 (19) августа 1812 г.: после двухдневного боя Смоленск оставлен в пять утра накануне.",
+  "excerpt": {
+   "text": "С крайним прискорбием я должен донести вашему сиятельству, что город Смоленск, после ужасного сражения, почти 48 часов продолжавшегося, оставлен неприятелю в пять часов утра вчерашнего числа. […] и таким образом неприятелю достались одне развалины за многочисленную потерю его армии.",
+   "lang": "ru",
+   "speaker": "П. Вороненко",
+   "addressee": "гр. Ф. В. Ростопчин"
+  },
+  "provenance": {
+   "sourceId": "c10-dubrovin-1882",
+   "citationDetail": "№ 77, с. 83–84",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Дорогобуж",
+   "coord": {
+    "lat": 54.9147,
+    "lng": 33.3036
+   }
+  }
+ },
+ {
   "id": "stendhal-smolensk-pozhar",
   "chapterId": "smolensk",
   "date": {
@@ -1657,6 +2523,37 @@
   }
  },
  {
+  "id": "c10-glinka-tsurikovo-smolensk",
+  "chapterId": "smolensk",
+  "date": {
+   "start": "1812-08-20",
+   "precision": "day"
+  },
+  "regionId": "province",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Фёдор Глинка: «я был свидетелем гибели Смоленска»",
+  "context": "Отставной офицер Ф. Н. Глинка, смоленский помещик, покинув имение Сутоки, 8 (20) августа 1812 г. пишет из села Цуриково под Смоленском о пожаре и оставлении губернского города.",
+  "excerpt": {
+   "text": "Я видел ужаснейшую картину — я был свидетелем гибели Смоленска. Погубление Лиссабона не могло быть ужаснее. […] И домы, церкви и башни обнялись пламенем — и все, что может гореть — запылало!..",
+   "lang": "ru",
+   "speaker": "Ф. Н. Глинка"
+  },
+  "provenance": {
+   "sourceId": "c10-glinka-pisma-1870",
+   "citationDetail": "письмо «Августа 8. Село Цуриково», с. 10",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Село Цуриково, Смоленский уезд (координаты приблизительны)",
+   "coord": {
+    "lat": 54.82,
+    "lng": 32.45
+   }
+  }
+ },
+ {
   "id": "barclay-report-smolensk-1812-08-09",
   "chapterId": "smolensk",
   "date": {
@@ -1678,6 +2575,41 @@
   "provenance": {
    "sourceId": "doblest-1944",
    "citationDetail": "док. № 36, с. 75–77; архив: ф. ВУА, д. 3502, л. 136 об.–137, 138–138 об.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Смоленск",
+   "coord": {
+    "lat": 54.7826,
+    "lng": 32.0453
+   }
+  }
+ },
+ {
+  "id": "c10-bulletin13-smolensk-1812",
+  "chapterId": "smolensk",
+  "date": {
+   "start": "1812-08-21",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "bulletin",
+  "headline": "13-й бюллетень: горящий Смоленск «как извержение Везувия»",
+  "context": "Бюллетень Великой армии из Смоленска от 9 (21) августа 1812 г. рассказывает Франции о штурме 5 (17) августа. Ночной пожар города подан как зрелище — так же, как его видел Стендаль.",
+  "excerpt": {
+   "text": "Cependant la ville était en feu. Au milieu d'une belle nuit d'août Smolensk offrait aux Français le spectacle qu'offre aux habitants de Naples une éruption du Vésuve.",
+   "lang": "fr",
+   "speaker": "13-й бюллетень Великой армии",
+   "translation": {
+    "text": "Между тем город горел. Посреди прекрасной августовской ночи Смоленск являл французам зрелище, какое являет жителям Неаполя извержение Везувия.",
+    "translator": "ред. перевод"
+   }
+  },
+  "provenance": {
+   "sourceId": "c10-kermoysan-recueil-1857-t2",
+   "citationDetail": "т. 2, с. 541 (бюллетень начинается на с. 537)",
    "certainty": "V"
   },
   "place": {
@@ -1917,6 +2849,38 @@
   }
  },
  {
+  "id": "c10-tolstoy-pierre-afishi",
+  "chapterId": "borodino",
+  "date": {
+   "start": "1812-08-30",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Толстой: Пьер читает афишу и понимает, что французы будут в Москве",
+  "context": "«Война и мир» (т. 4, 1868): за неделю до Бородина, 18 (30) августа 1812 г., Пьеру приносят афиши Ростопчина; вскоре он поедет к армии и увидит сражение.",
+  "excerpt": {
+   "text": "«Меньше страху, меньше новостей», говорилось в афише, «но я жизнью отвечаю, что злодей в Москве не будет». Эти слова в первый раз ясно показали Пьеру, что французы будут в Москве.",
+   "lang": "ru",
+   "speaker": "Л. Н. Толстой"
+  },
+  "provenance": {
+   "sourceId": "c10-tolstoy-vim-t4-1868",
+   "citationDetail": "т. IV, ч. 2, гл. XVIII, с. 228",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7558,
+    "lng": 37.6176
+   }
+  },
+  "later": true
+ },
+ {
   "id": "davydov-borodino-rodnoe-selo",
   "chapterId": "borodino",
   "date": {
@@ -2018,6 +2982,33 @@
   "later": true
  },
  {
+  "id": "c10-adam-eugene-moskova",
+  "chapterId": "borodino",
+  "date": {
+   "start": "1812-09-07",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Альбрехт Адам: принц Евгений в битве на Москве-реке",
+  "context": "Баварский художник Адам шёл в 1812 году в штабе Евгения Богарне и видел Бородино. Конный портрет вице-короля с подзорной трубой на фоне битвы 26 августа (7 сентября) издан литографией по его рисунку.",
+  "provenance": {
+   "sourceId": "c10-brown-askb",
+   "citationDetail": "Brown, шифр Fr-MP 1812 lf-1 (bdr:248709)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Бородинское поле",
+   "coord": {
+    "lat": 55.5167,
+    "lng": 35.8167
+   }
+  },
+  "artworkId": "c10-adam-eugene-moskova"
+ },
+ {
   "id": "volkonsky-diary-moscow-26-aug",
   "chapterId": "borodino",
   "date": {
@@ -2045,6 +3036,37 @@
    "coord": {
     "lat": 55.7558,
     "lng": 37.6173
+   }
+  }
+ },
+ {
+  "id": "c10-rostopchin-afisha-borodino",
+  "chapterId": "borodino",
+  "date": {
+   "start": "1812-09-08",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "broadsheet",
+  "headline": "Афиша Ростопчина о Бородине: «Православные, будьте спокойны!»",
+  "context": "Наутро после Бородинского сражения, 27 августа (8 сентября) 1812 г., Ростопчин передаёт москвичам донесение Кутузова и обещает подкрепить армию московскими ратниками.",
+  "excerpt": {
+   "text": "Вчерашний день, 26-го, было весьма жаркое и кровопролитное сражение. С помощию Божиею русское войско не уступило в нем ни шагу, хотя неприятель с отчаянием действовал против его. […] Православные, будьте спокойны! Кровь наших проливается за спасение отечества.",
+   "lang": "ru",
+   "speaker": "Ф. В. Ростопчин (афиша)"
+  },
+  "provenance": {
+   "sourceId": "c10-saitov-afishi-1889",
+   "citationDetail": "афиша № XIII, с. 43–44",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7558,
+    "lng": 37.6176
    }
   }
  },
@@ -2077,6 +3099,73 @@
    "coord": {
     "lat": 55.5292,
     "lng": 35.8208
+   }
+  }
+ },
+ {
+  "id": "c10-bulletin18-moskova-1812",
+  "chapterId": "borodino",
+  "date": {
+   "start": "1812-09-10",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "bulletin",
+  "headline": "18-й бюллетень: «Никогда не видели подобного поля битвы»",
+  "context": "Можайск, 29 августа (10 сентября) 1812 г. Бюллетень о битве 26 августа (7 сентября) — так о Бородине впервые узнала Европа. Цифры потерь в нём занижены для своих и завышены для противника.",
+  "excerpt": {
+   "text": "Il est deux heures après midi ; toute espérance abandonne l'ennemi. La bataille est finie ; la canonnade continue encore […] Jamais on n'a vu pareil champ de bataille.",
+   "lang": "fr",
+   "speaker": "18-й бюллетень Великой армии",
+   "translation": {
+    "text": "Два часа пополудни; всякая надежда покидает неприятеля. Битва окончена; канонада ещё продолжается […] Никогда ещё не видели подобного поля битвы.",
+    "translator": "ред. перевод"
+   }
+  },
+  "provenance": {
+   "sourceId": "c10-kermoysan-recueil-1857-t2",
+   "citationDetail": "т. 2, с. 555 (бюллетень начинается на с. 551)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Бородинское поле",
+   "coord": {
+    "lat": 55.5167,
+    "lng": 35.8167
+   }
+  }
+ },
+ {
+  "id": "c10-severnaya-pochta-borodino",
+  "chapterId": "borodino",
+  "date": {
+   "start": "1812-09-12",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "newspaper",
+  "headline": "«Северная почта» печатает рапорт Кутузова о Бородине",
+  "context": "Рапорт Кутузова о Бородинском сражении был прочитан в Невском монастыре 30 августа (11 сентября) и напечатан в «Северной почте» № 70 от 31 августа (12 сентября) 1812 г. — без строк об отступлении за Можайск. Петербург праздновал победу.",
+  "excerpt": {
+   "text": "Сражение было общее и продолжалось до самой ночи; потеря с обеих сторон велика; урон неприятельский, судя по упорным его атакам на нашу укрепленную позицию, должен весьма наш превосходить. Войска Вашего Императорскаго Величества сражались с неимоверною храбростию: батареи переходили из рук в руки",
+   "lang": "ru",
+   "speaker": "М. И. Кутузов",
+   "addressee": "Александр I"
+  },
+  "provenance": {
+   "sourceId": "c10-bogdanovich-t2-1859-doc",
+   "citationDetail": "т. 2, с. 229–230 (рапорт от 27 августа 1812 г.; «Северная почта», 1812, № 70)",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
    }
   }
  },
@@ -2264,6 +3353,69 @@
   "later": true
  },
  {
+  "id": "c10-campe-triumphzug-moskau-1812",
+  "chapterId": "moscow",
+  "date": {
+   "start": "1812-09-14",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Нюрнбергская гравюра: «Триумфальное шествие Наполеона в Москву»",
+  "context": "Нюрнбергский издатель Фридрих Кампе выпускал листы о войне почти вслед за газетами. На этом — вход армии в Москву 2 (14) сентября 1812 г.: зеваки и раненые на переднем плане, а справа уже горит город.",
+  "provenance": {
+   "sourceId": "c10-brown-askb",
+   "citationDetail": "Brown, серия Кампе, лист 28 (bdr:239911)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7558,
+    "lng": 37.6173
+   }
+  },
+  "artworkId": "c10-campe-triumphzug-moskau-1812"
+ },
+ {
+  "id": "c10-williams-wellington-welcome-madrid",
+  "chapterId": "moscow",
+  "date": {
+   "start": "1812-09-14",
+   "precision": "day"
+  },
+  "regionId": "spain",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Лондонская карикатура: Веллингтона встречают в Мадриде",
+  "context": "Лист издан в Лондоне 14 сентября 1812 года — в тот самый день, 2 (14) сентября, когда французы входят в Москву. Мадридские женщины целуют Веллингтону руку и сапоги. Автор, по записи библиотеки, — Ч. Уильямс.",
+  "excerpt": {
+   "text": "None but the Brave deserve the Fair Wellington's welcome to Madrid.",
+   "lang": "en",
+   "speaker": "надпись на листе (по записи библиотеки)",
+   "translation": {
+    "text": "Лишь храбрый достоин красавицы. Мадрид встречает Веллингтона.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "loc-2006689081",
+   "citationDetail": "PC 1 - 13484 (A size)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон",
+   "coord": {
+    "lat": 51.5074,
+    "lng": -0.1278
+   }
+  },
+  "artworkId": "c10-williams-wellington-welcome-madrid"
+ },
+ {
   "id": "volkonsky-diary-moscow-2-sept",
   "chapterId": "moscow",
   "date": {
@@ -2293,6 +3445,175 @@
     "lng": 37.6173
    }
   }
+ },
+ {
+  "id": "c10-izveshchenie-o-moskve-1812",
+  "chapterId": "moscow",
+  "date": {
+   "start": "1812-09-15",
+   "precision": "month"
+  },
+  "regionId": "petersburg",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "broadsheet",
+  "headline": "«С крайнею… печалию сим возвещается»: Петербургу объявлено о Москве",
+  "context": "Получив донесение о сдаче Москвы, Александр I велел Шишкову написать «бумагу во всенародное извещение». Объявление вышло в Петербурге в сентябре 1812 г., спустя дни слухов: враг в Москве, но Россия не покорена.",
+  "excerpt": {
+   "text": "С крайнею и сокрушающею сердце каждаго сына Отечества печалию сим возвещается, что неприятель Сентября 3 числа вступил в Москву. Но да не унывает от сего великий народ Российский. […] Неприятель занял Москву не от того, чтоб преодолел силы наши или ослабил их.",
+   "lang": "ru",
+   "speaker": "А. С. Шишков (по высочайшему повелению)"
+  },
+  "provenance": {
+   "sourceId": "c10-shishkov-kratkie-zapiski-1832-doc",
+   "citationDetail": "«Во всенародное известие, по Высочайшему повелению», с. 39–40",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  }
+ },
+ {
+  "id": "c10-kincaid-madrid-autumn-1812",
+  "chapterId": "moscow",
+  "date": {
+   "start": "1812-09-15",
+   "precision": "month"
+  },
+  "regionId": "spain",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Мадрид, осень 1812-го: стрелки продают серебряные ложки",
+  "context": "Пока французы входят в Москву 2 (14) сентября, британские стрелки три месяца стоят в Мадриде. Дж. Кинкейд вспоминает эту пору как счастливейшую — если бы не пустая армейская касса. Мемуары изданы в 1830 году.",
+  "excerpt": {
+   "text": "The only bar to our perfect felicity was the want of money, as […] the military chest continued so very poor that it could not afford to give us more than a fortnight's pay during these three months; […] we were obliged to sell silver spoons, watches, and every thing of value that we stood possessed of, to purchase the common necessaries of life.",
+   "lang": "en",
+   "speaker": "Джон Кинкейд",
+   "translation": {
+    "text": "Единственной помехой нашему полному блаженству было безденежье: […] армейская касса оставалась так бедна, что за эти три месяца смогла выдать нам жалованье лишь за две недели; […] нам пришлось продавать серебряные ложки, часы и всё ценное, что у нас было, чтобы покупать самое необходимое.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "kincaid-adventures-1830",
+   "citationDetail": "с. 175",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Мадрид",
+   "coord": {
+    "lat": 40.4168,
+    "lng": -3.7038
+   }
+  }
+ },
+ {
+  "id": "c10-napoleon-order-kremlin-1812",
+  "chapterId": "moscow",
+  "date": {
+   "start": "1812-09-15",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "order",
+  "headline": "Приказ из Москвы: Старая гвардия — в Кремль, Дюроснель — губернатор",
+  "context": "3 (15) сентября 1812 г., на следующий день после вступления в Москву. Наполеон велит Бертье разместить Старую гвардию в Кремле и назначает генерала Дюроснеля губернатором города. В ту же ночь пожар охватит Москву.",
+  "excerpt": {
+   "text": "Mon Cousin, donnez ordre au duc de Danzig de se rendre avec la vieille Garde au Kremlin, où il sera exclusivement chargé de la police de ce quartier. Le général Durosnel fera les fonctions de gouverneur de la ville.",
+   "lang": "fr",
+   "speaker": "Наполеон I",
+   "addressee": "маршал Бертье, начальник штаба",
+   "translation": {
+    "text": "Кузен, прикажите герцогу Данцигскому отправиться со Старой гвардией в Кремль, где он один будет отвечать за порядок в этой части города. Генерал Дюроснель будет исполнять обязанности губернатора города.",
+    "translator": "ред. перевод"
+   }
+  },
+  "provenance": {
+   "sourceId": "c10-correspondance-napoleon-t24-1868",
+   "citationDetail": "т. 24, № 19207, с. 218",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Московский Кремль",
+   "coord": {
+    "lat": 55.752,
+    "lng": 37.6175
+   }
+  },
+  "people": [
+   "napoleon"
+  ]
+ },
+ {
+  "id": "c10-tolstoy-misho-kamenny-ostrov",
+  "chapterId": "moscow",
+  "date": {
+   "start": "1812-09-15",
+   "precision": "month"
+  },
+  "regionId": "petersburg",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Толстой: Мишо приносит царю весть о сдаче Москвы",
+  "context": "«Война и мир», т. 5 первого издания (1869): полковник Мишо привозит в Каменноостровский дворец официальное известие об оставлении Москвы, и Александр I не может сдержать слез. Петербургская сторона катастрофы глазами романиста.",
+  "excerpt": {
+   "text": "Девять дней после оставления Москвы, в Петербург приехал посланный от Кутузова с официальным известием об оставлении Москвы. […] Государь тяжело и часто стал дышать, нижняя губа его задрожала, и прекрасные голубые глаза мгновенно увлажились слезами.",
+   "lang": "ru",
+   "speaker": "Л. Н. Толстой"
+  },
+  "provenance": {
+   "sourceId": "c10-tolstoy-voina-i-mir-t5-1869",
+   "citationDetail": "т. 5, ч. 1, гл. III, с. 183–184",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Каменноостровский дворец, Санкт-Петербург",
+   "coord": {
+    "lat": 59.9786,
+    "lng": 30.2995
+   }
+  },
+  "later": true
+ },
+ {
+  "id": "c10-zhukovsky-pevets-moskva",
+  "chapterId": "moscow",
+  "date": {
+   "start": "1812-09-15",
+   "precision": "month"
+  },
+  "regionId": "army",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "poem",
+  "headline": "Жуковский в ополчении: «Подвигло мщенье Москву»",
+  "context": "«Певец во стане русских воинов» Жуковский, по собственной помете, писал «после отдачи Москвы, перед сражением при Тарутине, находясь в Московском ополчении» — то есть в армейском лагере в сентябре 1812 г. Здесь — строфа о Москве.",
+  "excerpt": {
+   "text": "Злодей! он лестью приманил\nК Москве свои дружины;\nОн низким миром нам грозил\nС Кремлевския вершины.\n[…]\nПодвигло мщение Москву:\nВспылала пред врагами,\nИ грянулась на их главу\nГубящими стенами.",
+   "lang": "ru",
+   "speaker": "В. А. Жуковский"
+  },
+  "provenance": {
+   "sourceId": "c10-zhukovsky-stikhotvoreniya-t1-1835",
+   "citationDetail": "т. 1, с. 238; «Примечания к первому тому», первая страница",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лагерь русской армии у Тарутина",
+   "coord": {
+    "lat": 55.17,
+    "lng": 36.97
+   }
+  },
+  "later": true
  },
  {
   "id": "kutuzov-order-1812-09-03",
@@ -2907,6 +4228,92 @@
   }
  },
  {
+  "id": "c10-psz-pochtovye-trakty-1812",
+  "chapterId": "tarutino",
+  "date": {
+   "start": "1812-09-22",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "order",
+  "headline": "Указ: почта из Петербурга пойдет в обход Москвы через Ярославль",
+  "context": "Москва в руках неприятеля, и 10 (22) сентября 1812 г. Александр I велит министру внутренних дел усилить почтовые тракты из Петербурга через Тихвин и Новгород на Ярославль и дальше — к Владимиру, Рязани, Тамбову, Казани.",
+  "excerpt": {
+   "text": "По нынешним обстоятельствам, находя за нужное иметь верное и скорое сообщение между здешнею Столицею и некоторыми Губернскими городами, для возки почт, эстафет, курьеров и посылаемых по воинским надобностям чиновников, повелеваю вам учредить и усилить почтовыя сношения по следующим трактам: 1) От Санктпетербурга чрез Тихвин, Устюжну и Мологу до Ярославля.",
+   "lang": "ru",
+   "speaker": "Александр I",
+   "addressee": "министр внутренних дел"
+  },
+  "provenance": {
+   "sourceId": "c10-psz-t32",
+   "citationDetail": "т. 32, № 25221, с. 420",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  }
+ },
+ {
+  "id": "c10-faber-moskwa-25-sept",
+  "chapterId": "tarutino",
+  "date": {
+   "start": "1812-09-25",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "drawing",
+  "headline": "Фабер дю Фор рисует москвичей в занятой Москве",
+  "context": "Вюртембергский офицер Х. В. Фабер дю Фор зарисовал с натуры жителей Москвы — женщин в салопах, мужиков в тулупах — 13 (25) сентября 1812 г., через день после начала пожара. Позже лист стал виньеткой к его литографии.",
+  "provenance": {
+   "sourceId": "c10-brown-askb",
+   "citationDetail": "bdr:9s4evktb (запись b61658765)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7558,
+    "lng": 37.6176
+   }
+  },
+  "artworkId": "c10-faber-moskwa-25-sept"
+ },
+ {
+  "id": "c10-williams-josephs-flight",
+  "chapterId": "tarutino",
+  "date": {
+   "start": "1812-10-01",
+   "precision": "day"
+  },
+  "regionId": "spain",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Карикатура «Бегство Жозефа»: король покидает Мадрид",
+  "context": "Лист издан в Лондоне 1 октября 1812 года: король Жозеф Бонапарт в короне стоит в крестьянской повозке, полной монахинь, а испанцы радуются его отъезду. В эти дни Кутузов стоит в Тарутинском лагере.",
+  "provenance": {
+   "sourceId": "loc-2006686668",
+   "citationDetail": "PC 1 - 11903 (A size)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон",
+   "coord": {
+    "lat": 51.5074,
+    "lng": -0.1278
+   }
+  },
+  "artworkId": "c10-williams-josephs-flight"
+ },
+ {
   "id": "kutuzov-order-1812-09-20",
   "chapterId": "tarutino",
   "date": {
@@ -3033,6 +4440,41 @@
   }
  },
  {
+  "id": "c10-tomkinson-death-of-cocks-burgos",
+  "chapterId": "tarutino",
+  "date": {
+   "start": "1812-10-08",
+   "precision": "day"
+  },
+  "regionId": "spain",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Под Бургосом убит майор Кокс: запись друга",
+  "context": "8 октября 1812 года, за десять дней до Тарутинского боя 6 (18) октября. При осаде замка Бургос гибнет майор Кокс. Кавалерист У. Томкинсон записывает в дневник о смерти друга.",
+  "excerpt": {
+   "text": "A letter from Colonel Ponsonby, 12th Light Dragoons, came to me at 4 p.m. to inform me of the death of Major Cocks, who was killed that morning between 3 and 4 a.m. […] In Cocks the army has lost one of its best officers, society a worthy member, and I a sincere friend.",
+   "lang": "en",
+   "speaker": "Уильям Томкинсон",
+   "translation": {
+    "text": "В 4 часа пополудни пришло письмо от полковника Понсонби из 12-го лёгкого драгунского полка с известием о смерти майора Кокса, убитого тем утром между 3 и 4 часами. […] В лице Кокса армия потеряла одного из лучших офицеров, общество — достойного члена, а я — искреннего друга.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "tomkinson-diary-1894",
+   "citationDetail": "с. 209 (записи 8 и 9 октября 1812 г.)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Бургос",
+   "coord": {
+    "lat": 42.3439,
+    "lng": -3.6969
+   }
+  }
+ },
+ {
   "id": "journal-hq-1812-09-29-figner",
   "chapterId": "tarutino",
   "date": {
@@ -3060,6 +4502,37 @@
    "coord": {
     "lat": 55.1806,
     "lng": 37.0083
+   }
+  }
+ },
+ {
+  "id": "c10-tolycheva-napoleon-novodevichy",
+  "chapterId": "tarutino",
+  "date": {
+   "start": "1812-10-15",
+   "precision": "month"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Послушница Новодевичьего: «вдруг въезжает на серой лошади военный…»",
+  "context": "Мать Антонина, в 1812 г. шестнадцатилетняя крепостная послушница Новодевичьего монастыря, пережила занятие Москвы в обители и рассказала, как туда приезжал Наполеон. День визита в рассказе не назван.",
+  "excerpt": {
+   "text": "А тут еще сам Наполеон к нам приезжал. […] Вдруг, вижу, в ворота въезжает на серой лошади военный, толстоватый и важный такой из себя, в треугольной шляпе; уж мы после-то узнали, что это сам Бонапарт, а за ним целая свита, должно быть, все генералы.",
+   "lang": "ru",
+   "speaker": "мать Антонина (в миру Аграфена), послушница Новодевичьего монастыря"
+  },
+  "provenance": {
+   "sourceId": "c10-tolycheva-1912",
+   "citationDetail": "рассказ I «Занятие французами Девичьего монастыря», с. 16",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Новодевичий монастырь, Москва",
+   "coord": {
+    "lat": 55.7262,
+    "lng": 37.556
    }
   }
  },
@@ -3295,6 +4768,73 @@
   }
  },
  {
+  "id": "c10-adams-pushki-krepost-tarutino",
+  "chapterId": "tarutino",
+  "date": {
+   "start": "1812-10-27",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Адамс: пушки Петропавловской крепости — победа над Мюратом",
+  "context": "Американский посланник Дж. К. Адамс 27 октября 1812 г. слышит салют крепости: пришла весть о Тарутинском бое 6 (18) октября и об уходе французов из Москвы. Вечером город иллюминован, назавтра — молебен в Казанском соборе.",
+  "excerpt": {
+   "text": "About noon this day the report of cannon from the fortress announced that important and pleasing intelligence from the armies had been received; […] The news was a great victory of Marshal Koutouzof over the King of Naples (Murat), and the retaking of Moscow by General Wintzingerode's corps […] The city was illuminated by night.",
+   "lang": "en",
+   "speaker": "Джон Куинси Адамс",
+   "translation": {
+    "text": "Около полудня пушечные выстрелы с крепости возвестили, что получено важное и радостное известие из армий; […] Новость — великая победа фельдмаршала Кутузова над королем Неаполитанским (Мюратом) и обратное взятие Москвы корпусом генерала Винценгероде […] Ночью город был иллюминован.",
+    "translator": "редакционный перевод"
+   }
+  },
+  "provenance": {
+   "sourceId": "c10-adams-memoirs-v2-1874",
+   "citationDetail": "vol. 2, с. 418 (запись от 27 октября 1812 г.)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  }
+ },
+ {
+  "id": "c10-terebenev-peasants-dance",
+  "chapterId": "maloyaroslavets",
+  "date": {
+   "start": "1812-07-01",
+   "precision": "year"
+  },
+  "regionId": "province",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Русская карикатура: мужики заставляют Наполеона плясать",
+  "context": "Русская карикатура 1812 г.: один мужик играет на дудке, другой кнутом учит Наполеона плясать. После Малоярославца, 12 (24) октября, Наполеону пришлось уходить по разорённой Смоленской дороге — «под нашу дудку».",
+  "excerpt": {
+   "text": "Не удалось тебе нас переладить на свою погудку / Попляши же босурман под нашу дудку",
+   "lang": "ru",
+   "speaker": "подпись на листе"
+  },
+  "provenance": {
+   "sourceId": "c10-brown-askb",
+   "citationDetail": "bdr:232062",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Малоярославец (Калужская губерния)",
+   "coord": {
+    "lat": 55.0128,
+    "lng": 36.4645
+   }
+  },
+  "artworkId": "c10-terebenev-peasants-dance"
+ },
+ {
   "id": "krylov-oboz",
   "chapterId": "maloyaroslavets",
   "date": {
@@ -3322,6 +4862,41 @@
    "coord": {
     "lat": 59.9386,
     "lng": 30.3141
+   }
+  }
+ },
+ {
+  "id": "c10-constantinople-plague-report-10-oct-1812",
+  "chapterId": "maloyaroslavets",
+  "date": {
+   "start": "1812-10-10",
+   "precision": "day"
+  },
+  "regionId": "constantinople",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "newspaper",
+  "headline": "Сводка из Константинополя, 10 октября: чума косит флот",
+  "context": "Сообщение из Константинополя от 10 октября 1812 года, напечатанное в парижском «Мониторе», пересказывает американская газета 20 января 1813 года — в той же колонке, где 27-й бюллетень о бое при Малоярославце 12 (24) октября.",
+  "excerpt": {
+   "text": "An article from Constantinople, of the 10th October, published in the Moniteur, mentions the prevalence of the plague in that city and its vicinity. A number have fallen victims to it. […] The fleet which had left the port of Bujukdere to be laid up and paid off, had suffered considerably; a great part of their crews had been swept off in the barracks.",
+   "lang": "en",
+   "speaker": "газета «Александрия газетт» (пересказ «Монитора»)",
+   "translation": {
+    "text": "Статья из Константинополя от 10 октября, напечатанная в «Мониторе», сообщает о распространении чумы в этом городе и его окрестностях. Многие стали её жертвами. […] Флот, ушедший из гавани Буюкдере, чтобы разоружиться и рассчитать команды, сильно пострадал: бо́льшая часть экипажей вымерла в казармах.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "alexandria-gazette-1813-01-20",
+   "citationDetail": "20 января 1813 г., с. 2",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Константинополь",
+   "coord": {
+    "lat": 41.0082,
+    "lng": 28.9784
    }
   }
  },
@@ -3434,6 +5009,73 @@
   }
  },
  {
+  "id": "c10-grenier-motte-malojaroslawez",
+  "chapterId": "maloyaroslavets",
+  "date": {
+   "start": "1812-10-24",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Литография Гренье и Мотта: битва при Малоярославце",
+  "context": "Парижский литограф Шарль Мотт по рисунку Франсуа Гренье выпустил лист о бое 12 (24) октября 1812 г. Для французов это была победа; для истории — день, когда армия повернула назад.",
+  "provenance": {
+   "sourceId": "c10-skd-via-europeana",
+   "citationDetail": "SKD Dresden, Kupferstich-Kabinett, инв. A 2010-94",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Малоярославец",
+   "coord": {
+    "lat": 55.0117,
+    "lng": 36.465
+   }
+  },
+  "later": true,
+  "artworkId": "c10-grenier-motte-malojaroslawez"
+ },
+ {
+  "id": "c10-eugene-report-maloyaroslavets-1812",
+  "chapterId": "maloyaroslavets",
+  "date": {
+   "start": "1812-10-26",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "report",
+  "headline": "Рапорт Евгения: «трижды русские отбрасывали нас к реке»",
+  "context": "Рапорт принца Евгения Наполеону от 14 (26) октября о бое за Малоярославец 12 (24) октября. Французы и итальянцы удержали город, но Кутузов закрыл дорогу на Калугу — армия повернула на разорённую Смоленскую.",
+  "excerpt": {
+   "text": "Cependant trois fois les Russes parviennent à nous ramener jusqu'à la rivière, et trois fois nos troupes sont ralliées en avant du pont […] Elles repoussent toutes ces attaques à la baïonnette, et les Russes couvrent de leurs morts toute la partie supérieure de la ville.",
+   "lang": "fr",
+   "speaker": "Эжен де Богарне, вице-король Италии",
+   "addressee": "Наполеон I",
+   "translation": {
+    "text": "Однако трижды русским удаётся отбросить нас к самой реке, и трижды наши войска собираются вновь перед мостом […] Они отражают все атаки штыками, и русские покрывают своими телами всю верхнюю часть города.",
+    "translator": "ред. перевод"
+   }
+  },
+  "provenance": {
+   "sourceId": "c10-eugene-memoires-t8-1859",
+   "citationDetail": "т. 8, кн. XXI, с. 19–20 (рапорт начинается на с. 17)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Малоярославец",
+   "coord": {
+    "lat": 55.0117,
+    "lng": 36.465
+   }
+  },
+  "people": [
+   "eugene"
+  ]
+ },
+ {
   "id": "davydov-uznal-ot-plennyh-16-oct",
   "chapterId": "maloyaroslavets",
   "date": {
@@ -3529,6 +5171,38 @@
   }
  },
  {
+  "id": "c10-odental-letter-moscow-ruins",
+  "chapterId": "maloyaroslavets",
+  "date": {
+   "start": "1812-11-01",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "«Из 9000 домов осталось только 2655»: возвращение в Москву",
+  "context": "Неизвестный спутник Ростопчина пишет из Москвы 20 октября (1 ноября) 1812 г., через неделю после Малоярославца и ухода французов: он въехал в город вместе с графом и считает уцелевшие дома.",
+  "excerpt": {
+   "text": "Я в Москве или лучше сказать среди развалин ее, гласно мщения требующих. Трудно было сюда въезжать. Мы оба с графом (Ростопчиным), сидя в дормезе, давали свободно течение горьким слезам. Из 9,000 слишком домов осталось только 2,655 […] Теперь вижу я, что Москва не город был, а мать, которая нас кормила, тешила, покоила, обогощала.",
+   "lang": "ru",
+   "speaker": "неизвестный (из окружения Ф. В. Ростопчина)",
+   "addressee": "И. П. Оденталь"
+  },
+  "provenance": {
+   "sourceId": "c10-dubrovin-1882-letters",
+   "citationDetail": "№ 193, с. 265–268 (цитата — с. 265)",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7558,
+    "lng": 37.6176
+   }
+  }
+ },
+ {
   "id": "davydov-smolenskaya-doroga-21-oct",
   "chapterId": "maloyaroslavets",
   "date": {
@@ -3597,6 +5271,73 @@
   }
  },
  {
+  "id": "c10-levashev-kremlin-explosion",
+  "chapterId": "maloyaroslavets",
+  "date": {
+   "start": "1812-11-05",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "report",
+  "headline": "Рапорт Синоду: от взрыва Кремля в типографии вылетели стёкла",
+  "context": "Чиновник Синодальной типографии П. Левашев 24 октября (5 ноября) 1812 г. доносит Синоду о Москве после ухода французов: взрыв арсенала и кремлёвских стен 11 (23) октября, накануне Малоярославца, выбил стёкла и рамы.",
+  "excerpt": {
+   "text": "…во время подорвания арсенала и части Кремлевских стен, во всем доме в рамах стекла переломались, а в некоторых окнах разбиты и самые рамы, стены же и кровли все целы, кроме того что в некоторых местах железная кровля пробита железными связями, летевшими из Кремля.",
+   "lang": "ru",
+   "speaker": "П. Левашев, директорский товарищ Московской Синодальной типографии",
+   "addressee": "Святейший Синод"
+  },
+  "provenance": {
+   "sourceId": "c10-dubrovin-1882",
+   "citationDetail": "№ 202, с. 279–285 (цитата — с. 284–285)",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7558,
+    "lng": 37.6176
+   }
+  }
+ },
+ {
+  "id": "c10-adams-maloyaroslavets-izvestie",
+  "chapterId": "maloyaroslavets",
+  "date": {
+   "start": "1812-11-06",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Адамс: Кутузов «как обычно» объявляет победу при Малоярославце",
+  "context": "6 ноября 1812 г. в Петербурге опубликован официальный отчет о бое при Малоярославце 12 (24) октября. Скептичный американский посланник замечает, что армия снова отступила, но французы явно не вернутся в Москву.",
+  "excerpt": {
+   "text": "The official account of the battle of Malo Yaroslawetz, 24th October, is now published. Koutouzof, as usual, claims the victory; but his army again retreated after it. […] That they do not expect or intend to return to Moscow appears certain.",
+   "lang": "en",
+   "speaker": "Джон Куинси Адамс",
+   "translation": {
+    "text": "Опубликован официальный отчет о сражении при Малоярославце 24 октября. Кутузов, как обычно, объявляет о победе; но его армия после него снова отступила. […] Что они не ждут и не намерены вернуться в Москву, кажется несомненным.",
+    "translator": "редакционный перевод"
+   }
+  },
+  "provenance": {
+   "sourceId": "c10-adams-memoirs-v2-1874",
+   "citationDetail": "vol. 2, с. 420 (запись от 6 ноября 1812 г.)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  }
+ },
+ {
   "id": "kutuzov-order-1812-10-29",
   "chapterId": "maloyaroslavets",
   "date": {
@@ -3625,6 +5366,37 @@
    "coord": {
     "lat": 55.195,
     "lng": 32.412
+   }
+  }
+ },
+ {
+  "id": "c10-psz-manifest-3-noyabrya-1812",
+  "chapterId": "maloyaroslavets",
+  "date": {
+   "start": "1812-11-15",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "manifesto",
+  "headline": "Манифест 3 ноября 1812 г.: враг «бежит от Москвы»",
+  "context": "После Малоярославца Наполеон повернул на разоренную Смоленскую дорогу. Манифест, подписанный в Петербурге 3 (15) ноября 1812 г., благодарит народ за спасение Отечества и описывает бегство неприятеля.",
+  "excerpt": {
+   "text": "Бежит от Москвы с таким уничижением и страхом, с каким тщеславием и гордостию приближался к ней. Бежит, оставляя пушки, бросая обозы, подрывая снаряды свои, и предавая в жертву все то, что за скорыми пятами его последовать не успевает.",
+   "lang": "ru",
+   "speaker": "Александр I"
+  },
+  "provenance": {
+   "sourceId": "c10-psz-t32",
+   "citationDetail": "т. 32, № 25257, с. 450",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
    }
   }
  },
@@ -3817,6 +5589,70 @@
   }
  },
  {
+  "id": "c10-kaverin-vyazma-report",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1812-11-15",
+   "precision": "month"
+  },
+  "regionId": "province",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "report",
+  "headline": "Калужский губернатор в Вязьме: город очищают от трупов",
+  "context": "Калужский губернатор П. Н. Каверин, посланный восстанавливать освобождённые смоленские города, пишет епископу Евлампию из Вязьмы в начале ноября 1812 г. (копия без даты, между 22 октября (3 ноября) и 6 (18) ноября).",
+  "excerpt": {
+   "text": "В Вязьме нашел я одни следы варварства их, все предано огню. Повсюду зрятся развалины и запустение. […] Я занимаюсь ныне очищением города от трупов врагов наших, дабы они не были вредны и по смерти для жителей здешних и не оскверняли поверхности земли.",
+   "lang": "ru",
+   "speaker": "П. Н. Каверин, калужский губернатор",
+   "addressee": "Евлампий, епископ Калужский"
+  },
+  "provenance": {
+   "sourceId": "c10-dubrovin-1882",
+   "citationDetail": "№ 231, с. 320–321",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Вязьма",
+   "coord": {
+    "lat": 55.2106,
+    "lng": 34.2953
+   }
+  }
+ },
+ {
+  "id": "c10-turgenev-lejeune-smolensk-peasants",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1812-11-15",
+   "precision": "month"
+  },
+  "regionId": "province",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Тургенев: смоленские мужички ведут барабанщика к проруби",
+  "context": "В «Однодворце Овсяникове» (1847) Тургенев рассказывает о соседе-французе: барабанщик Великой армии на обратном пути из Москвы, в ноябре 1812 г., попал в руки смоленских крестьян. Его спас проезжий помещик.",
+  "excerpt": {
+   "text": "Но на возвратном пути бедный […] полузамерзший и без барабана, попался в руки смоленским мужичкам. Смоленские мужички заперли его на ночь в пустую сукновальню, а на другое утро привели к проруби, возле плотины, и начали просить барабанщика […] уважить их, т. е. нырнуть под лед.",
+   "lang": "ru",
+   "speaker": "И. С. Тургенев"
+  },
+  "provenance": {
+   "sourceId": "c10-turgenev-zapiski-1876",
+   "citationDetail": "ч. 1, «Однодворец Овсяников», с. 130–131",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Смоленская губерния",
+   "coord": {
+    "lat": 54.7826,
+    "lng": 32.0453
+   }
+  },
+  "later": true
+ },
+ {
   "id": "davydov-krasny-gvardiya",
   "chapterId": "berezina",
   "date": {
@@ -3908,6 +5744,38 @@
    "coord": {
     "lat": 54.5606,
     "lng": 31.435
+   }
+  }
+ },
+ {
+  "id": "c10-augustin-report-monasteries",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1812-11-24",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "report",
+  "headline": "Рапорт Синоду: монастыри Москвы разграблены, в соборах нет стёкол",
+  "context": "Викарий Московской митрополии епископ Августин 12 (24) ноября 1812 г., когда армия Наполеона подходит к Березине, доносит Синоду о состоянии московских святынь после ухода неприятеля.",
+  "excerpt": {
+   "text": "В соборах прежде всего надобно сделать окончины, которые от подкопов все вышибины. Ищу мастеров и стекол, но и того и другого еще мало в Москве. […] Монастыри мужские: Чудов ограблен, но не сожжен, Новоспасский разграблен и сожжен, Симоновский и Донской только разграблены…",
+   "lang": "ru",
+   "speaker": "Августин, епископ Дмитровский, викарий Московской митрополии",
+   "addressee": "Святейший Синод"
+  },
+  "provenance": {
+   "sourceId": "c10-dubrovin-1882",
+   "citationDetail": "№ 242, с. 333–336 (цитата — с. 335–336)",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7558,
+    "lng": 37.6176
    }
   }
  },
@@ -4077,6 +5945,33 @@
   }
  },
  {
+  "id": "c10-general-frost-1812-12-01",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1812-12-01",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Лондонский лист: Генерал Мороз бреет маленького Бони",
+  "context": "1 декабря 1812 г. издатель Томас Тегг выпускает в Чипсайде раскрашенный лист: огромный Генерал Мороз держит Наполеона за нос и заносит бритву «из русской стали». Лондон ещё не знает, что двумя днями раньше остатки армии ушли за Березину.",
+  "provenance": {
+   "sourceId": "c10-loc-cartoon-prints",
+   "citationDetail": "шифр PC 1 - 11917 (A size) [P&P]; каталог Джордж, т. 9, № 11917",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон, Чипсайд",
+   "coord": {
+    "lat": 51.5139,
+    "lng": -0.0925
+   }
+  },
+  "artworkId": "c10-general-frost-1812-12-01"
+ },
+ {
   "id": "bulletin-29",
   "chapterId": "berezina",
   "date": {
@@ -4108,6 +6003,41 @@
    "coord": {
     "lat": 54.3107,
     "lng": 26.8388
+   }
+  }
+ },
+ {
+  "id": "c10-maistre-berezina-molebstvie",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1812-12-06",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Де Местр: молебен за Студянку и вопросы о Чичагове",
+  "context": "Письмо из Петербурга 24 ноября (6 декабря) 1812 г.: столица служит благодарственный молебен за бой у Студянки на Березине, но Наполеон ушел за реку, и в городе снова насмехаются над адмиралом Чичаговым.",
+  "excerpt": {
+   "text": "Mais enfin voilà Napoléon au delà de la Bérésina : il l'a passée le 29 novembre. Aujourd'hui 6 décembre, nous avons chanté le Te Deum pour la victoire de Studianka. — M. le comte de Wittgenstein écrit […] dans une lettre du 29 : j'entends le canon de l'autre côté de la Bérésina. Qu'est-il donc arrivé de ce côté ?",
+   "lang": "fr",
+   "speaker": "Жозеф де Местр",
+   "translation": {
+    "text": "И вот наконец Наполеон за Березиной: он перешел ее 29 ноября. Сегодня, 6 декабря, мы пели благодарственный молебен за победу при Студянке. — Граф Витгенштейн пишет […] в письме от 29-го: «я слышу пушки на том берегу Березины». Что же там случилось?",
+    "translator": "редакционный перевод"
+   }
+  },
+  "provenance": {
+   "sourceId": "c10-maistre-correspondance-t1-1860-letters",
+   "citationDetail": "т. 1, письмо из Санкт-Петербурга от 24 ноября (6 декабря) 1812 г., с. 266",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
    }
   }
  },
@@ -4246,6 +6176,41 @@
    "coord": {
     "lat": 54.6872,
     "lng": 25.2797
+   }
+  }
+ },
+ {
+  "id": "c10-farington-1812-12-11",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1812-12-11",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Фарингтон: в Лондоне спорят, верить ли бюллетеням Наполеона",
+  "context": "Лондон, 11 декабря 1812 г. Вести о гибели Великой армии ещё идут кружным путём — через Гарвич и Гётеборг. За обедом у художника Фарингтона один гость не верит победам русских, а портретист Лоуренс приходит с поздравлениями.",
+  "excerpt": {
+   "text": "Smirke & C. Offley dined with me.—We had much conversation respecting the War in Russia. C. Offley, as usual was cold upon the victories of the Russians, & was much inclined to give credit to the Bulletins of Buonaparte.—Lawrence came in the even'g, full of congratulation on the victories of the Russians.—",
+   "lang": "en",
+   "speaker": "Джозеф Фарингтон",
+   "translation": {
+    "text": "Смёрк и Ч. Оффли обедали у меня. Много говорили о войне в России. Ч. Оффли, как обычно, был холоден к победам русских и весьма склонен верить бюллетеням Бонапарта. Вечером пришёл Лоуренс, полный поздравлений по случаю побед русских.",
+    "translator": "редакционный перевод"
+   }
+  },
+  "provenance": {
+   "sourceId": "c10-farington-diary-7",
+   "citationDetail": "т. 7, с. 137 (запись 11 декабря 1812 г.)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон, Шарлотт-стрит у Фицрой-сквер",
+   "coord": {
+    "lat": 51.5203,
+    "lng": -0.1365
    }
   }
  },
@@ -4448,6 +6413,43 @@
   },
   "later": true,
   "artworkId": "tolstoy-begstvo-napoleona-za-neman"
+ },
+ {
+  "id": "c10-charlet-nil-beresina",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1823-07-01",
+   "precision": "year"
+  },
+  "regionId": "europe",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Шарле: «Я видел Нил и Березину»",
+  "context": "Через десять лет после переправы 14–17 (26–29) ноября 1812 г. старый солдат, ставший кузнецом, рассказывает двум новобранцам. Литографии Шарле сделали из ветеранов Великой армии героев народной памяти.",
+  "excerpt": {
+   "text": "J'ai vu le Nil et la Bérésina",
+   "lang": "fr",
+   "speaker": "подпись к литографии Н.-Т. Шарле",
+   "translation": {
+    "text": "Я видел Нил и Березину",
+    "translator": "ред. перевод"
+   }
+  },
+  "provenance": {
+   "sourceId": "c10-brown-askb",
+   "citationDetail": "Brown, серия литографий Шарле, лист 12 (bdr:242374)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Студянка, переправа через Березину",
+   "coord": {
+    "lat": 54.3256,
+    "lng": 28.3539
+   }
+  },
+  "later": true,
+  "artworkId": "c10-charlet-nil-beresina"
  },
  {
   "id": "dawe-voennaya-galereya",
@@ -4698,6 +6700,37 @@
   }
  },
  {
+  "id": "c10-izvestiya-kulm-1813",
+  "chapterId": "leipzig",
+  "date": {
+   "start": "1813-08-31",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "bulletin",
+  "headline": "Известие из армии: под Кульмом гвардия «покрыла себя вечною славою»",
+  "context": "Официальное «Известие из армии», главная квартира в Теплице, 19 (31) августа 1813 г.: о бое 17–18 (29–30) августа под Кульмом: гвардия Остермана задержала корпус Вандама, затем союзники взяли его в плен. Начало осенней кампании, ведущей к Лейпцигу.",
+  "excerpt": {
+   "text": "17 числа неприятельский корпус Вандама с частию корпуса Виктора атаковал наш арриергард на Теплицкой дороге, под командою Генерал-Лейтенанта Графа Остермана; на подкрепление онаго отряжена была 1я гвардейская дивизия. В сей день гвардия покрыла себя вечною славою, поражая везде превосходнаго в числе неприятеля.",
+   "lang": "ru",
+   "speaker": "Главная квартира русской армии"
+  },
+  "provenance": {
+   "sourceId": "c10-izvestiya-1813-1814",
+   "citationDetail": "«Известия из армии. Главная квартира город Теплиц, 19 августа 1813», с. 2",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Теплиц (Теплице)",
+   "coord": {
+    "lat": 50.6404,
+    "lng": 13.8245
+   }
+  }
+ },
+ {
   "id": "londonderry-leipzig-1813",
   "chapterId": "leipzig",
   "date": {
@@ -4773,6 +6806,70 @@
   "people": [
    "napoleon"
   ]
+ },
+ {
+  "id": "c10-izvestiya-leipzig-v-peterburge",
+  "chapterId": "leipzig",
+  "date": {
+   "start": "1813-11-03",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "bulletin",
+  "headline": "Петербург узнает о Лейпциге: «Мгновение сие было единственное»",
+  "context": "Генерал-адъютант П. В. Голенищев-Кутузов, посланный царем из Лейпцига 9 (21) октября, привез в Петербург известие о победе вечером 22 октября (3 ноября) 1813 г. Реляцию обнародовали в столице; здесь — ее начало и итог.",
+  "excerpt": {
+   "text": "Отправленный от Государя Императора, 9 числа сего Октября, из главной квартиры в г. Лейпциге, Его Императорскаго Величества Генерал-Адъютант Голенищев-Кутузов привез вчера ввечеру (22 Октября) следующия известия: […] Мгновение сие было единственное. Никогда подобнаго торжества не существовало",
+   "lang": "ru",
+   "speaker": "Главная квартира русской армии"
+  },
+  "provenance": {
+   "sourceId": "c10-izvestiya-1813-1814",
+   "citationDetail": "с. 45, 51",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  }
+ },
+ {
+  "id": "c10-derzhavin-na-pobedu-pri-leiptsige",
+  "chapterId": "leipzig",
+  "date": {
+   "start": "1813-11-15",
+   "precision": "month"
+  },
+  "regionId": "petersburg",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "poem",
+  "headline": "Державин: «Надменный запада Денница… за Рейн путь кровью уливает»",
+  "context": "Семидесятилетний Державин отвечает на Лейпцигскую битву 4–7 (16–19) октября 1813 г. одой Александру I; ее напечатал петербургский «Сын отечества» в ноябре 1813 г. Наполеон — раненый змей, уползающий за Рейн.",
+  "excerpt": {
+   "text": "Твоя победная десница\nВысоко славой вознеслась!\nНадменный запада Денница,\nТобой змей раненый, виясь\nВ ужасных кольцах, пресмыкает,\nЗа Рейн путь кровью уливает\nИ зевом мир еще страшит.",
+   "lang": "ru",
+   "speaker": "Г. Р. Державин",
+   "addressee": "Александр I"
+  },
+  "provenance": {
+   "sourceId": "c10-derzhavin-soch-t3-1866",
+   "citationDetail": "т. 3, № XLVI «На победу при Лейпциге», с. 179",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  },
+  "later": true
  },
  {
   "id": "batyushkov-perekhod-cherez-rein",
@@ -4865,6 +6962,42 @@
   }
  },
  {
+  "id": "c10-prince-regent-to-louis-1814-04-20",
+  "chapterId": "paris",
+  "date": {
+   "start": "1814-04-20",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Принц-регент поздравляет Людовика Восемнадцатого в Лондоне",
+  "context": "20 апреля 1814 г. Людовик Восемнадцатый торжественно въезжает в Лондон из изгнания в Хартвелле. В гостинице Гриллона на Албемарл-стрит принц-регент поздравляет его с возвращением на трон — через три недели после вступления союзников в Париж.",
+  "excerpt": {
+   "text": "[…] my own sentiments and feelings are in unison with those of the universal British nation, and that the triumph and transport with which your Majesty will be received in your own capital, can scarcely exceed the joy and satisfaction which your Majesty's restoration to the throne of your ancestors has created in the capital of the British empire.",
+   "lang": "en",
+   "speaker": "Принц-регент Георг",
+   "addressee": "Людовик XVIII",
+   "translation": {
+    "text": "[…] мои собственные чувства в согласии с чувствами всего британского народа и что торжество и восторг, с которыми ваше величество будут встречены в вашей столице, едва ли превзойдут ту радость и удовлетворение, какие восстановление вашего величества на престоле предков вызвало в столице Британской империи.",
+    "translator": "редакционный перевод"
+   }
+  },
+  "provenance": {
+   "sourceId": "c10-ar-1814",
+   "citationDetail": "раздел «Chronicle», с. 34 (запись от 20 апреля 1814 г., с. 32–35)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон, гостиница Гриллона на Албемарл-стрит",
+   "coord": {
+    "lat": 51.5089,
+    "lng": -0.1415
+   }
+  }
+ },
+ {
   "id": "london-allies-entering-paris-1814",
   "chapterId": "paris",
   "date": {
@@ -4893,6 +7026,41 @@
    "alexander-i"
   ],
   "artworkId": "london-allies-entering-paris-1814"
+ },
+ {
+  "id": "c10-burney-grillons-1814-04-22",
+  "chapterId": "paris",
+  "date": {
+   "start": "1814-04-22",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Фанни Бёрни: лондонская толпа провожает короля Франции",
+  "context": "Лондон, апрель 1814 г. Писательница Фанни Бёрни, жена французского генерала д’Арбле, приезжает к гостинице Гриллона представиться герцогине Ангулемской и с балкона смотрит, как город чествует Людовика Восемнадцатого накануне его отъезда в Париж.",
+  "excerpt": {
+   "text": "John Bull has seldom appeared to me to greater advantage. I never saw him en masse behave with such impulsive propriety. Enchanted to behold a King of France in his capital; conscious that le grand Monarque was fully in his power; […] He took care, therefore, that his delight should not amount to exultation; it was quiet and placid",
+   "lang": "en",
+   "speaker": "Фанни Бёрни (мадам д’Арбле)",
+   "translation": {
+    "text": "Джон Булль редко представал передо мной в лучшем свете. Никогда не видела, чтобы он всей массой вёл себя с таким безотчётным приличием. Очарованный видом короля Франции в своей столице, сознавая, что великий монарх всецело в его власти, […] он позаботился о том, чтобы его восторг не перешёл в ликование: радость была тихой и спокойной",
+    "translator": "редакционный перевод"
+   }
+  },
+  "provenance": {
+   "sourceId": "c10-darblay-diary-6",
+   "citationDetail": "т. 6, с. 106 (рассказ «Presentation to Louis XVIII», 1814)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон, гостиница Гриллона на Албемарл-стрит",
+   "coord": {
+    "lat": 51.5089,
+    "lng": -0.1415
+   }
+  }
  },
  {
   "id": "pushkin-v-parizhe-ross",
@@ -4927,6 +7095,33 @@
   "people": [
    "alexander-i"
   ]
+ },
+ {
+  "id": "c10-lauer-congress-jeton-1814",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1814-11-15",
+   "precision": "month"
+  },
+  "regionId": "vienna",
+  "lens": "geopolitics",
+  "kind": "reflection",
+  "form": "medal",
+  "headline": "Жетон Лауэров: в Вене садятся переустраивать Европу",
+  "context": "Ноябрь 1814 г.: в Вене открывается конгресс. Нюрнбергская мастерская Лауэров чеканит медный жетон «начало конгресса»: восемь мужчин у стола с бумагами, на обороте — Правосудие с мечом и весами, коленопреклонённая женщина и парящая над городом Фортуна.",
+  "provenance": {
+   "sourceId": "c10-rijksmuseum",
+   "citationDetail": "инв. NG-VG-1-3260",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Нюрнберг",
+   "coord": {
+    "lat": 49.4521,
+    "lng": 11.0767
+   }
+  },
+  "artworkId": "c10-lauer-congress-jeton-1814"
  },
  {
   "id": "golfe-juan-1815",
@@ -4966,6 +7161,68 @@
   "people": [
    "napoleon"
   ]
+ },
+ {
+  "id": "c10-martinet-champ-de-mai-1815",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1815-06-01",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Акватинта Мартине: Майское поле, вручение орлов",
+  "context": "Парижская гравюра того же 1815 года: Наполеон с трона на помосте обращается к войскам, полкам раздают знамёна с орлами. Через семнадцать дней — Ватерлоо, и Майское поле станет последним праздником империи.",
+  "provenance": {
+   "sourceId": "c10-brown-askb",
+   "citationDetail": "Brown, шифр FrP1815f-2 (bdr:226409)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Марсово поле, Париж",
+   "coord": {
+    "lat": 48.8556,
+    "lng": 2.2986
+   }
+  },
+  "artworkId": "c10-martinet-champ-de-mai-1815"
+ },
+ {
+  "id": "c10-hobhouse-champ-de-mai-1815",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1815-06-02",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Хобхауз на Майском поле: трон делает тот, кто на нём сидит",
+  "context": "«Сто дней». 1 июня 1815 года на Марсовом поле Наполеон присягает новой конституции перед выборщиками и армией. Англичанин Хобхауз, друг Байрона, сидит среди «выборщиков» и на следующий день пишет об этом письмо.",
+  "excerpt": {
+   "text": "Mr. B— and myself were present yesterday at the assembly of the Champ de Mai […] on which was placed a plain arm-chair, open and uncovered: one of those pieces of wood, which, as Napoleon said, is not made a throne by the carpenter, but by the man who sits in it.",
+   "lang": "en",
+   "speaker": "Дж. К. Хобхауз",
+   "translation": {
+    "text": "Мы с мистером Б. были вчера на собрании Майского поля […] там стояло простое кресло, открытое, без балдахина: один из тех кусков дерева, которые, как говорил Наполеон, делает троном не плотник, а тот, кто в нём сидит.",
+    "translator": "ред. перевод"
+   }
+  },
+  "provenance": {
+   "sourceId": "c10-hobhouse-letters-1816-v1",
+   "citationDetail": "т. 1, письмо XIX (2 июня), с. 400–402",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Марсово поле, Париж",
+   "coord": {
+    "lat": 48.8556,
+    "lng": 2.2986
+   }
+  }
  },
  {
   "id": "md-vienna-etiquette",
