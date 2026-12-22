@@ -282,6 +282,15 @@ export const lomonosov1752: RoomScene = {
       note: ours('Второй студент спрашивает о пробе.', 'Курс физической химии студентам в лаборатории, 1752—1753 (КЭС, с. 215). ' + PEOPLE_BASIS, at('kes', 'с. 215', 'S')) },
     { id: 'carrier', space: 'yard', dress: 'peasant-18c', pose: 'carry', at: [-20, 9.4], path: [[-6.5, 9.4], [-3.9, 7.0]], palette: [0x5e5244, 0x7d705c, 0x8a3a2a],
       note: ours('Во двор несут уголь к лаборатории.', '«Сто четвертей» угля получено 31 мая 1749 года (Летопись, с. 144). ' + PEOPLE_BASIS, at('letopis', 'с. 144')) },
+    /* B-2: the rest of the class, the watchman and the cart in the yard (how many students came is not recorded: ours) */
+    { id: 'student-3', space: 'hall', dress: 'student-18c', pose: 'write', at: [-0.2, 3.3], turn: 160, palette: [0x3f4a3a, 0x6b5a3a, 0xd8d2c4], height: 1.68,
+      note: ours('Студент записывает за профессором.', 'Курс физической химии студентам в лаборатории, 1752—1753 (КЭС, с. 215); сколько их было, мы не нашли. ' + PEOPLE_BASIS, at('kes', 'с. 215', 'S')) },
+    { id: 'student-4', space: 'hall', dress: 'student-18c', pose: 'stand', at: [2.3, 3.4], turn: 200, palette: [0x55463a, 0x6b5a3a, 0xd8d2c4], height: 1.71,
+      note: ours('Студент смотрит на пробу.', 'Курс физической химии студентам в лаборатории, 1752—1753 (КЭС, с. 215). ' + PEOPLE_BASIS, at('kes', 'с. 215', 'S')) },
+    { id: 'watchman', space: 'yard', dress: 'peasant-18c', pose: 'stand', at: [-9.2, 6.8], turn: 120, palette: [0x6a5a48, 0x7d705c, 0x8a3a2a], height: 1.72,
+      note: ours('Сторож у входа во двор.', 'Сторожа для лаборатории Ломоносов затребовал 6 октября 1748 года (Летопись, с. 129); его место — допущение. ' + PEOPLE_BASIS, at('letopis', 'с. 129')) },
+    { id: 'carter', space: 'yard', dress: 'peasant-18c', pose: 'work', at: [-14.6, 10.4], turn: 90, palette: [0x5a4c3e, 0x7a6c58, 0x8a3a2a], height: 1.7,
+      note: ours('Работник разгружает воз с углём.', '«Сто четвертей» угля получено 31 мая 1749 года (Летопись, с. 144); воз и работник — допущение. ' + PEOPLE_BASIS, at('letopis', 'с. 144')) },
   ],
   gaps: [
     'Лица не изображены: облик Ломоносова и его помощников в 1752 году по иконографии не сверен; фигуры в зале — люди эпохи, не портреты.',

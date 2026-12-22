@@ -142,6 +142,8 @@ const skyline: Feature = {
   ],
 };
 
+const GARDENERS = 'Садовники на рассвете — допущение: большой барочный сад требовал ухода, но кто работал в нём утром 19 августа 1759 года, не записано. Платье — простой суконный кафтан по крою кафтана ок. 1750 года (The Metropolitan Museum of Art, 11.51.2), без парика; рубахи и камзола без кафтана у фигур пока нет — это приближение.';
+
 export const viennaBelvedere1759: RoomScene = {
   schemaVersion: '2.12',
   id: 'vienna-belvedere-1759',
@@ -294,6 +296,8 @@ export const viennaBelvedere1759: RoomScene = {
     { id: 'crowd', space: '*', gain: 0.12, note: ours('Гул просыпающегося города за садом.', 'Допущение; звук синтезирован.') },
   ],
   sources: [
+    { id: 'metcoat1750', sourceType: 'museum_catalog', host: 'museum', authorOrInstitution: 'The Metropolitan Museum of Art, Costume Institute',
+      title: 'Coat, ca. 1750. French. Silk. Acc. no. 11.51.2', url: 'https://www.metmuseum.org/art/collection/search/98263' },
     { id: 'aug1759b', sourceType: 'archival_doc', host: 'facsimile', authorOrInstitution: 'Augspurgische Ordinari-Post-Zeitung (Augsburg); цифровая копия: Баварская государственная библиотека',
       title: 'Augspurgische Ordinari-Post-Zeitung, 1759, 6–9, с «Augspurgische Extra-Zeitung», BSB bsb10505126', year: 1759,
       url: 'https://www.digitale-sammlungen.de/de/view/bsb10505126?page=297' },
@@ -338,8 +342,26 @@ export const viennaBelvedere1759: RoomScene = {
       title: 'Полное собрание сочинений. Т. 8: Поэзия, ораторская проза, надписи. М.; Л.: Изд-во АН СССР', year: 1959,
       url: 'https://feb-web.ru/feb/lomonos/texts/lo0/lo8/lo8-648-.htm' },
   ],
+  people: [
+    { id: 'lackey', space: 'terrace', dress: 'kaftan-18c', pose: 'work', at: [-12.4, -22.3], turn: 180, palette: [0x7a2a2a, 0xd8c38a, 0xeae6dc], height: 1.74,
+      note: ours('Лакей раскладывает на столе утреннюю почту.', 'Слуга и его ливрея — допущение; покрой кафтана — по кафтану ок. 1750 года (The Metropolitan Museum of Art, 11.51.2). Газеты на столе — те, что в предметах сцены.', at('metcoat1750', '11.51.2')) },
+    { id: 'gardener-1', space: 'terrace', dress: 'student-18c', pose: 'work', at: [-27, -38], turn: 30, palette: [0x5a5a42, 0xd8cdb4, 0x3a3226], height: 1.7,
+      note: ours('Садовник ровняет гравий дорожки.', GARDENERS, at('metcoat1750', '11.51.2')) },
+    { id: 'gardener-2', space: 'terrace', dress: 'student-18c', pose: 'work', at: [24, -52], turn: -60, palette: [0x4a5040, 0xd8cdb4, 0x3a3226], height: 1.68,
+      note: ours('Садовник подстригает бордюр партера.', GARDENERS, at('metcoat1750', '11.51.2')) },
+    { id: 'gardener-3', space: 'terrace', dress: 'student-18c', pose: 'walk', holds: 'buckets', at: [-33, -30], path: [[-33, -90]], palette: [0x6a5a44, 0xd8cdb4, 0x3a3226], height: 1.72,
+      note: ours('Садовник несёт вёдра с водой.', GARDENERS, at('metcoat1750', '11.51.2')) },
+    { id: 'gardener-4', space: 'middle', dress: 'student-18c', pose: 'work', at: [-22, GREAT - 40], turn: 90, palette: [0x55503e, 0xd8cdb4, 0x3a3226], height: 1.71,
+      note: ours('Садовник у большого каскада.', GARDENERS, at('metcoat1750', '11.51.2')) },
+    { id: 'gardener-5', space: 'middle', dress: 'student-18c', pose: 'walk', at: [20, GREAT - 30], path: [[20, GREAT - 90]], palette: [0x4e4a3a, 0xd8cdb4, 0x3a3226], height: 1.69,
+      note: ours('Садовник идёт вниз по саду.', GARDENERS, at('metcoat1750', '11.51.2')) },
+    { id: 'gardener-6', space: 'lower', dress: 'student-18c', pose: 'work', at: [-27.2, LOWER_FRONT + 25.2], turn: 220, palette: [0x5a5a42, 0xd8cdb4, 0x3a3226], height: 1.7,
+      note: ours('Садовник поливает померанцы в кадках.', GARDENERS + ' Что кадки стояли здесь в августе 1759 года, документом не подтверждено (см. «Померанец в кадке»).', at('metcoat1750', '11.51.2')) },
+    { id: 'gardener-7', space: 'lower', dress: 'student-18c', pose: 'walk', holds: 'buckets', at: [-36, LOWER_FRONT + 60], path: [[-36, LOWER_FRONT + 30]], palette: [0x6a5a44, 0xd8cdb4, 0x3a3226], height: 1.66,
+      note: ours('Садовник несёт воду к оранжерее.', GARDENERS, at('metcoat1750', '11.51.2')) },
+  ],
   gaps: [
-    'Люди не показаны: облик Марии Терезии, двора и садовников в 1759 году по иконографии не сверен.',
+    'Двора и Марии Терезии в сцене нет: весть о победе 16 августа гонец вёз в Шёнбрунн (Münchner-Zeitungen, 1759), а около 11 часов этого дня двор едет к Святому Стефану (Augspurgische Extra-Zeitung, Num. 202). Садовники и лакей — допущение; их платье по иконографии Вены 1759 года не сверено, рубахи и камзола без кафтана у фигур пока нет.',
     'Картина Беллотто в сцену не вставлена: музей разрешает изображение только для частного использования. Нужна лицензия Музея истории искусств.',
     'Контуры зданий по OpenStreetMap и высоты над уровнем моря не получены: сервис не ответил.',
     'Листы Кляйнера с каскадами, Камергартеном, Нижним Бельведером и зверинцем ещё не измерены — партеры и каскады пока наши.',

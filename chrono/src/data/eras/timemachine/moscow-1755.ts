@@ -286,6 +286,14 @@ export const moscow1755: RoomScene = {
       note: ours('Работник несёт дрова через площадь.',
         'Дрова для университета и гимназий регламент велит получать с подмосковной деревни (ПСС, т. 9, с. 447); одежда — по гравюре Ж.-Б. Лепренса (The Metropolitan Museum of Art, 22.64.1(59)).',
         at('pss9', 'т. 9, с. 447'), at('metleprince', '22.64.1(59)', 'S')) },
+    /* B-2: more of the act's listeners and a passer-by (places ours) */
+    { id: 'student-c', space: 'hall', dress: 'student-18c', pose: 'sit', at: [4.8, 3.9], turn: 0, palette: [0x4a4234, 0xe3dbce, 0x2b2420], height: 1.68,
+      note: ours('Студент на скамье слушает речь.', 'То же основание, что у первых студентов: простой суконный кафтан по крою кафтана ок. 1750 года (The Metropolitan Museum of Art, 11.51.2); кто сидел на скамьях, не записано.', at('metcoat1750', '11.51.2', 'S')) },
+    { id: 'pupil-b', space: 'hall', dress: 'student-18c', pose: 'sit', at: [-2.4, 3.9], turn: 0, palette: [0x5e4e3e, 0xe3dbce, 0x2b2420], height: 1.52,
+      note: ours('Второй гимназист.', 'К 26 апреля гимназии были укомплектованы учениками (ПСС, т. 9, с. 853—854); платье — допущение по кафтану ок. 1750 года (The Met, 11.51.2).',
+        at('pss9', 'т. 9, примечания, с. 853—854'), at('metcoat1750', '11.51.2', 'S')) },
+    { id: 'guest-b', space: 'hall', dress: 'kaftan-18c', pose: 'stand', at: [3.4, -3.1], turn: 200, palette: [0x3a4a5a, 0xcfc3a0, 0x957a43], height: 1.7,
+      note: ours('Гость акта в суконном кафтане.', 'Покрой — по британскому костюму ок. 1760 года (The Metropolitan Museum of Art, 1996.117a–c); кто из гостей стоял у стола, не записано.', at('metsuit1760', '1996.117a–c', 'S')) },
   ],
   view: 'city',
   /* 2.6: the road through the gate, the trees, the things about the square, the smoke of the chimneys */

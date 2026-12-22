@@ -226,6 +226,14 @@ export const petrograd1917: RoomScene = {
       note: ours('Делегат у сцены читает текст декрета.', 'Делегаты в штатском — допущение; партийный состав съезда изучен (Панин 2014), но одежда по иконографии нами не сверена.', at('panin2', 'аннотация', 'S')) },
     { id: 'delegate2', space: 'hall', dress: 'greatcoat-1917', pose: 'sit', at: [-5.95, -1.9], turn: 90, palette: [0x5f5e52, 0x4a4638, 0x30291f], height: 1.7,
       note: ours('Солдат-делегат на скамье.', 'Как у первого солдата: «шинели» — «Хорошо!», т. 8, с. 261; цвет — допущение.', at('mayak8', 'т. 8, с. 261')) },
+    /* B-2: more delegates on the benches and people along the walls (all ours: who sat where is not recorded) */
+    ...([[-4.35, 2.2, 'greatcoat-1917'], [-1.15, -3.4, 'worker-1917'], [2.05, 3.6, 'suit-1917'], [3.65, -2.2, 'greatcoat-1917'], [8.45, 1.6, 'worker-1917']] as [number, number, 'greatcoat-1917' | 'worker-1917' | 'suit-1917'][])
+      .map(([x, z, dress], i) => ({ id: `bench-${i + 1}`, space: 'hall', dress, pose: (i === 2 ? 'read' : 'sit') as 'read' | 'sit', at: [x, z] as [number, number], turn: 90, height: 1.68 + (i % 3) * 0.04,
+        palette: (dress === 'greatcoat-1917' ? [0x66655a, 0x4a4638, 0x30291f] : dress === 'worker-1917' ? [0x332c25, 0x554b42, 0x8a2a22] : [0x2a2a2c, 0x4a3a30, 0xdedad0]) as [number, number, number],
+        note: ours('Делегат на скамье.', 'Одежда — по строке «бушлаты, шинели, тулупы» (Маяковский, «Хорошо!», ПСС, т. 8, с. 261); делегаты в штатском — допущение (Панин 2014 изучил партийный состав съезда, не одежду). Места и цвета — допущение.',
+          at('mayak8', 'т. 8, с. 261')) })),
+    { id: 'sailor2', space: 'hall', dress: 'sailor-1917', pose: 'stand', at: [-9.2, 7.6], turn: 180, palette: [0x1b1e26, 0xe8e6df, 0x2a2f3c], height: 1.78,
+      note: ours('Матрос у стены зала.', 'По строке «бушлаты, шинели, тулупы» («Хорошо!», т. 8, с. 261); цвет и место — допущение.', at('mayak8', 'т. 8, с. 261')) },
   ],
   view: 'city',
   sources: [

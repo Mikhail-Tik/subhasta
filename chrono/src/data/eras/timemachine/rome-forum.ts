@@ -345,6 +345,17 @@ export const romeForum: RoomScene = {
       note: ours('Носильщик с поклажей поднимается к Велии.', 'Туника — по статуе Метрополитен-музея 04.15; работа и цвета — допущение.') },
     { id: 'vendor', space: 'forum', dress: 'roman-tunic', pose: 'work', at: P(-110, 29.5), turn: 55, palette: [0x7f6a4a, 0xd5c6a2, 0x8a3b2b],
       note: ours('Торговец на ступенях базилики Юлия.', 'Ступени и галерея базилики (Томас, 2001); торговля на ступенях и облик торговца — допущение.') },
+    /* B-2: more people of the Forum at their business (all ours: who stood here on 15 April 90 is not recorded) */
+    { id: 'pair-1', space: 'forum', dress: 'roman-toga', pose: 'talk', at: P(-142, -6), turn: 140, palette: [0xe6dfcc, 0xd6cbb2, 0x6b2737], height: 1.72,
+      note: ours('Двое граждан в тогах беседуют у ростр.', 'Тога — по мраморной статуе тогата I века (Метрополитен-музей, 04.15); беседа и цвета — допущение.') },
+    { id: 'pair-2', space: 'forum', dress: 'roman-toga', pose: 'talk', at: P(-139, -8), turn: -40, palette: [0xe2dac6, 0xd0c4aa, 0x7b6a4c], height: 1.68,
+      note: ours('Его собеседник.', 'Тога — по статуе 04.15 (Метрополитен-музей); цвета — допущение.') },
+    { id: 'water', space: 'forum', dress: 'roman-tunic', pose: 'carry', holds: 'jar', at: P(-60, 12), path: [P(-60, 12), P(-20, 10), P(30, 8)], palette: [0xa58a60, 0xcfbf98, 0x5a4a32], height: 1.66,
+      note: ours('Слуга несёт кувшин.', 'Туника — по статуе 04.15 (Метрополитен-музей), где она видна под тогой; ноша и путь — допущение.') },
+    { id: 'reader', space: 'forum', dress: 'roman-toga', pose: 'read', at: P(-128, -24), turn: 160, palette: [0xe9e2d0, 0xd8cdb6, 0x7b6a4c], height: 1.7,
+      note: ours('Гражданин читает свиток у курии.', 'Лавки книготорговцев в Аргилете, между базиликой Эмилия и курией, — у Марциала (см. пасхалку «Книжные лавки Марциала»); человек со свитком и его место — допущение. Тога — по статуе 04.15 (Метрополитен-музей).') },
+    { id: 'buyer', space: 'forum', dress: 'roman-stola', pose: 'talk', at: P(-112, 27.5), turn: -125, palette: [0x5a6a7a, 0xe0d4bb, 0xb89a5a], height: 1.6,
+      note: ours('Горожанка торгуется у ступеней базилики Юлия.', 'Причёска и драпировка — по портрету Коминии Тихе (Метрополитен-музей, 38.27); торговля на ступенях — допущение, как и у торговца рядом.') },
   ],
   view: 'city',
   /* 2.6: the trees, the things about the street, the road and the smoke */

@@ -64,6 +64,12 @@ const fabric: FabricPart[] = [
 
 /* where the things stand: the row due south (bearing 180°) runs along +z at x = 0, its top at 0.76 m */
 const ROW = 0.76;
+/** a reader's place beside the row at bearing θ (degrees), r metres out from the centre, on its left (−1) or right (+1) side, facing it */
+const seat = (theta: number, r: number, side: -1 | 1): { at: [number, number]; turn: number } => {
+  const c = Math.cos(theta * deg), s = Math.sin(theta * deg);
+  return { at: [Math.round((r * s + side * 1.05 * c) * 100) / 100, Math.round((-r * c + side * 1.05 * s) * 100) / 100], turn: Math.round((Math.atan2(side * c, side * s) * 180) / Math.PI) };
+};
+const READERS = 'Читатели в зале — допущение: зал был полон читателей, но кто сидел в нём 15 октября 1867 года, не записано. Сюртук — по мужскому костюму 1867—1868 годов (The Met, C.I.51.114a–c) и гравюре «Безымянная и одинокая» (The Met, 2013.609.7).';
 
 export const marxLondon: RoomScene = {
   schemaVersion: '2.12',
@@ -218,6 +224,21 @@ export const marxLondon: RoomScene = {
         at('library1905', 'с. 304', 'S'), at('metosborn', '2013.609.7')) },
     { id: 'superintendent', space: 'room', dress: 'frockcoat-19c', pose: 'stand', at: [0, 3.9], turn: 180, palette: [0x1d1b19, 0x2b2622, 0xece6d8], height: 1.72,
       note: ours('Дежурный у кафедры в центре зала.', 'Кафедра — допущение по общему описанию зала; костюм — по C.I.51.114a–c (The Met).', at('metsuit', 'C.I.51.114a–c')) },
+    /* B-2: more readers at the rows, a lady, a second attendant (the places ours) */
+    { id: 'reader3', space: 'room', dress: 'frockcoat-19c', pose: 'write', ...seat(67.5, 12.6, 1), palette: [0x262220, 0x3a3029, 0xe6e0d2], height: 1.74,
+      note: ours('Читатель пишет выписки.', READERS, at('metsuit', 'C.I.51.114a–c'), at('metosborn', '2013.609.7')) },
+    { id: 'reader4', space: 'room', dress: 'frockcoat-19c', pose: 'read', ...seat(67.5, 15.4, -1), palette: [0x2f2a24, 0x1e1b18, 0xe2dccd], height: 1.7,
+      note: ours('Читатель с книгой у того же ряда.', READERS, at('metsuit', 'C.I.51.114a–c'), at('metosborn', '2013.609.7')) },
+    { id: 'reader5', space: 'room', dress: 'frockcoat-19c', pose: 'write', ...seat(135, 11.2, -1), palette: [0x1f1d1b, 0x2e2925, 0xece6d8], height: 1.78,
+      note: ours('Читатель за дальним рядом.', READERS, at('metsuit', 'C.I.51.114a–c'), at('metosborn', '2013.609.7')) },
+    { id: 'reader6', space: 'room', dress: 'frockcoat-19c', pose: 'read', ...seat(292.5, 13.8, 1), palette: [0x3a3128, 0x24201c, 0xe6e0d2], height: 1.69,
+      note: ours('Пожилой читатель листает том.', READERS, at('metsuit', 'C.I.51.114a–c'), at('metosborn', '2013.609.7')) },
+    { id: 'lady2', space: 'room', dress: 'gown-19c', pose: 'write', ...seat(337.5, 12.2, -1), palette: [0x34283a, 0xd6cbb0, 0x5a2a34], height: 1.62,
+      note: ours('Читательница делает выписки.', 'Женщины получали билеты в зал (реестр 14 ноября 1861 г.: Мэриан Эванс Льюис, Date 1994); кто сидел в зале в этот день, не записано. Платье — по гравюре «Безымянная и одинокая» (The Met, 2013.609.7) и платью C.I.37.46.33a–d (The Met).',
+        at('date1994', 'аннотация', 'S'), at('metosborn', '2013.609.7'), at('metdress', 'C.I.37.46.33a–d')) },
+    { id: 'attendant2', space: 'room', dress: 'worker-19c', pose: 'carry', at: [9.2, -4.4], path: [[9.2, -4.4], [11.6, -6.2], [7.6, -7.4]], palette: [0x2b2724, 0x463a30, 0xd9d2c2], height: 1.73,
+      note: ours('Второй служитель с книгами.', 'Книги приносят в зал из хранилища (The Library, 1905); форма служителей не сверена — тёмная куртка по фигуре приказчика на гравюре «Безымянная и одинокая» (The Met, 2013.609.7).',
+        at('library1905', 'с. 304', 'S'), at('metosborn', '2013.609.7')) },
   ],
   view: 'city',
   sources: [
