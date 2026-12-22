@@ -18,6 +18,19 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — voices of the world in the chapters of 1812, read on the page image (board N-3, lane N, Claude).**
+  `d640b316` (docs `e9268114`). Four new voices of «В это же время», each excerpt checked word for word on the scan (V), original beside
+  an editorial translation: Borodino — Goethe to Zelter on Beethoven, Karlsbad, 2 Sept 1812 (Briefwechsel Goethe–Zelter, Th. 2, Berlin
+  1833, S. 28; the edition prints «1811», a misprint: the volume is «die Jahre 1812 bis 1818» and Zelter answers on 14 Sept 1812,
+  S. 29–30); Smolensk — Wellington from Madrid, 16 Aug 1812, the first day of Smolensk (Dispatches IX, p. 357); Moscow — before
+  Burgos, 20 Sept 1812, the last day of the fire (pp. 428–430); Tarutino — the assault on Burgos's second line ordered on 18 Oct 1812,
+  the day of Tarutino (p. 497; guns withdrawn 20 Oct, p. 504). Borodino and Tarutino had no voice from outside Russia before; now every
+  chapter of 1812 has one. Data: `data/research/v70/epoch_1789_1815.json` (nodes 21 → 25, edition goethe-zelter-1833-t2);
+  `tools/gen_synchrony_1812.py` lets an epoch voice cite an edition of the frame register (Wellington IX is there). Grid 147 → 151.
+  New test `voices.test.ts` (each new voice heard in a scene of its chapter). Rule of three: «Европа» in Borodino and «Испания» in
+  Moscow and Tarutino are new regions of those chapters (draft warnings, lane C-10). Method that works: archive.org `advancedsearch`
+  → `<id>_djvu.xml` + `_page_numbers.json` → page image `/page/n<object>_w1000.jpg`. Not found on archive.org: the 1812 first edition
+  of Grimm's Kinder- und Hausmärchen (its preface is dated Kassel, 18 Oct 1812, the day of Tarutino). Checks: tsc, vitest 892, pack, walk clean.
 - **A-2 (22 Dec 2026): the scene's own place named on the globe, flags uncrowded** (5ec1a103, docs 86ff2d6c). `globe/figures.ts`:
   the scene's place (frame.where) is marked in gold before any other mark — the fight fought there takes the gold, else a mark of
   its own (Эрфурт, Константинополь, Тарутино, Шевардино…; 15 of 16 chapters at 30 %, Ольденбург off frame, Фонтенбло by its
