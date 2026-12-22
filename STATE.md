@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — «Как смотреть» speaks the shared table of keys (board A-6, lane A, Claude; code `4a1ced17`, docs `3294dfa6`).**
+  `ui/contents.ts` `howTo()`: the globe's rows are `controlsOf('globe')` plus the camera's chip; at 1:1 a field's rows, then what only a
+  scene has («в сценах 1:1 — E или щелчок по золотой точке…»), and «Только поле». No hand-written key lines remain; `tests/howto.test.ts`.
+  Night look pass (A-0) at 1920 and 1366 over all 16 chapters: layout clean; found the globe's weather is one per chapter (snow over Madrid
+  in May 1808) — opened as L-14; anachronistic heads of state are C-15.
 - **v91.2 (22 Dec 2026): ChronoGlobe — D-12, no empty page before the script** (Claude, «Скорость и код»; code `65025dc`, docs `b1be897`).
   `tools/pack.mjs` writes the product's name, the cartridge's title and the loading line into the website's page itself, in the
   loader's own dress (`.cg-load`), so the reader sees the loader while the 830 KB script comes; it goes when the page writes into
