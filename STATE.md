@@ -18,6 +18,22 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v82 (22 Dec 2026): ChronoGlobe — «Петровский дворец, 5 (17) сентября 1812»: Moscow on fire; schema 2.10; a Poklonnaya quote set right.**
+  A third 1812 scene at 1:1 (`data/eras/timemachine/petrovsky-1812.ts`, after «Поклонная гора» in the 1812 bundle): the morning after
+  Napoleon fled the burning Kremlin, before the palace «окружён своей дубравой» (Pushkin, Onegin VII, XXXVII, 1874, p. 197); Moscow
+  6,7 km off at 137° with ≈ 50 quarters on fire and the Kremlin standing among them (kept by a battalion of the Guard: Ségur, p. 58;
+  M.-D., p. 543). Six things (the spyglass on the Kremlin, the plan with the way out of the fire — Arbat, the Dorogomilovo yamskaya
+  sloboda, the floating bridge at Khoroshevo, past Vagankovo, M.-D., pp. 543–544 —, the letter to Alexander I, the watch, the 1777
+  musket, the bearskin). Quest «Пожар Москвы»: the glass («Ceci nous présage de grands malheurs!», Ségur, p. 55), the plan, the
+  letter (pp. 56–58); finale M.-D., p. 565. Eggs: Pushkin's «Глядел на грозный пламень он», «Ce sont des Scythes!» (p. 50). Today:
+  Christian von Martens' watercolour of the palace «in welchem Napoleon während des Brandes wohnte», 7 Oct 1812, Hauptstaatsarchiv
+  Stuttgart J 56 Bü 5 (Europeana record; the image itself not yet seen — its host is closed to this network). The palace is a scheme;
+  the fires are a type, not a map; the wind's direction is ours. Research: `data/research/petrovsky-1812/research.md`; M.-D.'s pages
+  now checked against the scan's hOCR leaf index. Schema 2.10 (additive): skyline `blaze` — flames with their own light (a glow
+  below zero in the skyline shader, `fabric.ts`) and billowing smoke leaning with the wind (`russian.ts`); all 17 scenes name 2.10.
+  **Correction in «Поклонная гора»:** «Головою ручаюсь…» on M.-D. p. 509 is Rostopchin's report («…что Бонапарте найдет Москву столь
+  же опустевшею, как Смоленск»), not Kutuzov's words, and the page is 509, not 514; the vector and the «same time» line now say so,
+  and Kutuzov stands at the Kolomna gate (p. 533). `npm run check` (518 tests) and `npm run walk` clean; checked at 1920.
 - **v81 (21 Dec 2026): ChronoGlobe — «Поклонная гора, 2 (14) сентября 1812»: Moscow through Napoleon's glass; schema 2.9.**
   A second 1812 scene at 1:1 (`data/eras/timemachine/poklonnaya-1812.ts`, route under «Отечественная война 1812 года», place
   «Москва» beside 1755): the summit at about two in the afternoon, clear (Ségur and Labaume, two eyewitnesses on different heights),
@@ -28,8 +44,8 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   album (Labaume's «millier de clochers dorés»), a pocket watch. Quest «Ключи от Москвы»: the glass («Moscou! Moscou!»), the plan
   (Napoleon's «Il était temps!»), the signal shot (Mikhailovsky-Danilevsky, p. 523); finale «Moscou déserte!» (Ségur, p. 36). Eggs:
   Pushkin's «Напрасно ждал Наполеон…» (Onegin VII, XXXVII, 1874, p. 197), Murat's watches for the Cossacks (Ségur, p. 35), Tolstoy's
-  «10 часов утра» against the eyewitnesses' two o'clock. Vector: Kutuzov the same morning at the Dorogomilovo gate «Головою ручаюсь…»
-  (M.-D., p. 514) → Napoleon leaves Moscow 7 (19) Oct. Research: `data/research/poklonnaya-1812/research.md` (archive.org scans, V).
+  «10 часов утра» against the eyewitnesses' two o'clock. Vector: Rostopchin's report «Головою ручаюсь, что Бонапарте найдет Москву
+  …опустевшею» (M.-D., p. 509; corrected 22 Dec: first given as Kutuzov's, p. 514) → «Moscou déserte!». Research: `data/research/poklonnaya-1812/research.md` (archive.org scans, V).
   Schema 2.9 (additive, the author's autonomy of 21 Dec): three French dresses (`fr-guard-grenadier`, `fr-guard-chasseur`,
   `fr-general`); `RoomItem.sight` — a glass one looks through: applied, the thing is let go, the eye steps to `from`, turns to the
   target and the lens narrows to 4,5° in a round field with «Опустить трубу» (wheel down to half of it); skyline items of a Russian town
