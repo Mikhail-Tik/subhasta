@@ -18,6 +18,16 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v80.4 (22 Dec 2026): ChronoGlobe — lane D, third batch: about 60 frames a second on any panel, the field built in stages**
+  (Claude, thread «Скорость и код»; BOARD D-3 and D-8, first parts). D-3: the page's one loop (`main.ts` `tick`, which the globe,
+  field, towns, Paris pilot and 1:1 scenes all borrow) draws a refresh only if 1000/90 − 2 ms have passed since the last drawn one
+  (`drawNow` in `field3d/shared/quality.ts`): 50–90 Hz panels draw every refresh, 120 and 144 Hz every second (≈ 60 and 72 fps), and
+  the skipped time goes into the next frame's step; `tests/frame-pace.test.ts` +3. D-8: `field3d/view.ts` `load()` pauses for a
+  macrotask between its seven stages (armies, cover, villages, land, horizon, woods, watercourses) and compiles the field's shaders
+  with `renderer.compileAsync` before the first frame (parallel where the GPU offers KHR_parallel_shader_compile). In the cloud's
+  software drawing the build now shows as many short tasks (≈ 60–600 ms) between the long software frames; the 200 ms budget needs
+  a GPU. Still open: the 1:1 scenes' own entry (room/index.ts is in B-0), the field's labels rebuilt as markup each frame of
+  movement, a field at rest that keeps drawing (its soldiers' drill moves). Checks: tsc, vitest 831, pack, walk clean.
 - **22 Dec 2026: ChronoGlobe — the heroes of 1812 have cards, the generals have lives (board task C-5, P1, Claude, lane «Тексты,
   источники и права»).** `6e848d4` (docs `4326e10`). New register `data/research/v73/persons_1812.json` (v71 form plus `amend`), read on
   archive.org scans of the Russian Biographical Dictionary (vols 2, 6, 9, 12, 14), Bogdanovich, «Отечественная война и русское общество»,

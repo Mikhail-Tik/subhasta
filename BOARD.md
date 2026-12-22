@@ -553,7 +553,7 @@
 - status: claimed
 - owner: Claude · поток «Скорость и код» · 2026-12-22 UTC
 - branch: `claude/D-3-pace-cap`
-- note: `field3d/room/index.ts` сейчас в B-0, поэтому сцены 1:1 — через общий цикл в `main.ts` (потолок 60 кадров), их покой — позже; файлы: `main.ts` (общий), `field3d/view.ts` (общий), `globe/field.ts`
+- note: часть 1 в `main` (`1083038`): потолок около 60 кадров в секунду на любом экране — общий цикл `main.ts` для глобуса, поля, города, пилота и сцен 1:1 (`drawNow` в `shared/quality.ts`, тесты в `frame-pace.test.ts`). Открыто: покой без перерисовки и подписи поля по месту (`view.ts:1492`, `globe/field.ts:252`); сцены 1:1 — после B-0.
 - files: `field3d/view.ts` (общий), `globe/field.ts`, `field3d/room/index.ts`
 - evidence: `view.ts:715` и `room/index.ts:673` рисуют всегда, нет потолка для экранов 120 Гц; SVG подписей через
   `innerHTML` каждый кадр движения (`view.ts:1374`, `globe/field.ts:252`).
@@ -588,7 +588,7 @@
 - status: claimed
 - owner: Claude · поток «Скорость и код» · 2026-12-22 UTC
 - branch: `claude/D-8-no-freeze`
-- note: `field3d/room/index.ts` сейчас в B-0: сначала поле (`view.ts`) и пилот Парижа, сцены 1:1 — после B-0
+- note: часть 1 в `main` (`7382675`): поле и города строятся с паузами между стадиями (`load()` в `view.ts`), шейдеры собираются `compileAsync` до первого кадра. В облаке без видеокарты каждый кадр сам по себе долгая задача, поэтому порог 200 мс проверяется только на машине с видеокартой. Открыто: сцены 1:1 и пилот (после B-0).
 - files: `field3d/view.ts` (общий), `field3d/room/index.ts`, `field3d/pilot/index.ts`
 - evidence: `audit/codex-opus.md` п. 2 — самая долгая задача главного потока: Бородино 7,7 с, Москва 5,1 с, «Петровский дворец» 3,4 с
   (облако без видеокарты). Шейдеры собираются на первом кадре, `compileAsync` не вызывается; `load()` (`view.ts:299`) — 2,3 с одним куском.
