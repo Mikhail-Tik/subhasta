@@ -37,6 +37,12 @@ const threeShaderIndent = {
 /** `virtual:chrono-eras`: the cartridges the page can open and the files of each, and the world's own layers (the rivers); the
  *  files themselves are written beside the page, named by their content (a file that changes changes its name: a server may keep
  *  them for ever). The cartridges and the cut are read through Vite's own module runner, as the tests read them: one definition. */
+/** a cartridge's grounds without what only the tools read (see the core's cut below) */
+const slimGrounds = (raw: unknown): unknown => {
+  const g = raw as { grounds?: Record<string, unknown>[] } | undefined;
+  if (!g || !Array.isArray(g.grounds)) return raw;
+  return { ...g, grounds: g.grounds.map(({ anchors: _a, sha256: _s, ...rest }) => rest) };
+};
 function eras(): Plugin {
   type Cut = { files: Map<string, string>; manifest: string };
   let cut: Promise<Cut> | null = null;
@@ -59,7 +65,9 @@ function eras(): Plugin {
     const world = { rivers: named('world/rivers', JSON.stringify(pack.packRivers(rivers.default))) };
     for (const [id, whole] of Object.entries(list.CARTRIDGES)) {
       const { core, shelves: parts } = shelves.cutCartridge(whole as Record<string, unknown>);
-      core.grounds = list.GROUNDS[id];
+      /* the grounds' list as the page reads it (field3d/manifest.ts): the tie points of each survey (anchors) and the files' checksums
+         are for the tools and the tests, never read by the page — they stay out of the first screen (≈ 11 KB) */
+      core.grounds = slimGrounds(list.GROUNDS[id]);
       core.epoch = list.EPOCHS[id];
       const put = (name: string, data: unknown): string => named(`era/${id}/${name}`, JSON.stringify(data));
       eras[id] = { core: put('core', core), shelves: Object.fromEntries(Object.entries(parts).map(([n, s]) => [n, put(n, s)])) };
