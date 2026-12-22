@@ -442,6 +442,16 @@ for e in F.get('engagements', []):
         sides.append(s)
     if sides: ev['sides'] = sides
     chronicle.append(ev)
+# v79 (board C-14, F-20): the days the exam asks for that were not in the chronicle — the armies join at Smolensk, Bagration dies
+_V79 = os.path.join(ROOT, 'data', 'research', 'v79', 'chronicle_more_1812.json')
+for e in (json.load(open(_V79, encoding='utf-8'))['events'] if os.path.exists(_V79) else []):
+    pv = cite(e['provenance'])
+    ev = {'id': e['id'], 'date': {'start': e['date_ns'], 'precision': 'day'}, 'kind': e['kind'], 'title': cut(e['title_ru'], 90),
+          'text': cut(e['text_ru'], 400), 'provenance': pv}
+    pl = place(e['place_ru'], e['lat'], e['lng'])
+    if pl: ev['place'] = pl
+    if e.get('person_ids'): ev['personIds'] = e['person_ids']
+    chronicle.append(ev)
 
 # ───────── material ─────────
 M = load('material.json')
