@@ -18,6 +18,29 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **F-15 (22 Dec 2026): the way down — a field and a town are come down to out of the sky, as a 1:1 scene is (BOARD F-15;
+  codex-fable).** `d2c8d40`, docs `e188e2b`. Before: after F-5 the globe dived into the haze, but when the haze thinned the
+  ground's camera already stood at its opening view (traced: Moscow — no movement at all after the first frame). Now the eye
+  comes down to that view on one curve from a bird's height behind and above the place — on foot from 150 m up and 240 m back,
+  looking at the place where one will stand; over a field higher and farther by the measure of the view itself (nine tenths of
+  its height, eight tenths of its distance, no more than 900 m up and 1500 m back), looking at what the view looks at — level
+  at first, then down and in along the line of the look, ending exactly on the view; 4.2–5.6 s.
+  **Code:** `field3d/shared/descent.ts` `descentTo(eye, aim, ground)` — the path as a pure function, clear of the land all the
+  way (`tests/descent.test.ts`, 7). `field3d/view.ts`: `FieldViewOptions.descent`, `beginDescent()` at the first frame drawn
+  (by then the page has chosen the view): on foot the shared eye flies it (`arrive`, as into a scene), over the field the
+  view's own hop; the rig keeps the view itself while the eye is on its way. `main.ts` asks for it unless the film or a
+  painting's scene takes the picture at once, or less motion is asked for. A view set at once (`steer` of ten seconds: the
+  tools, a lesson's first eyes) ends the descent, so `measure.mjs` and the determinism checks see what they saw.
+  **A fault of the shared eye found and mended** (`shared/eye.ts`, from the old scene camera): on an arrival's leg the walk's
+  pull back to a man's height ran every frame on top of the curve — a tenth of the height at 60 frames a second, 45 % at ten —
+  so every way down, into the 1:1 scenes too, was lower than planned and lower still on a slow machine (a descent planned from
+  150 m began at 82 m here). The leg is now flown on its curve at any frame rate (`tests/eye.test.ts`, +3: at 10, 30 and 60
+  frames a second; lands and walks; a key hurries it). The eye's camera stands at the start of the way as soon as it is set.
+  **Checked:** tsc; vitest 1018 (1034 on the merge base); pack; walk clean (14 steps, first screen 1490 KB). In a browser at
+  1920×1080, sampled every frame: Borodino — from (1052, 184.5, 1376) down the curve 184 → 180 → 146 → 84 … to the eye's place,
+  no step; Moscow — from 150 m over Red Square down to the square; no page errors.
+  **Left:** the way down passes through a roof if one stands right behind the place (a flight does not know the town's houses);
+  the scene after a painting and the film open as before, without a descent.
 - **v95 (22 Dec 2026): ChronoGlobe — L-15, snow on the globe by the date and the place** (codex-opus; code `b2339b99`, docs `d6b1b798`).
   A chapter's one mood had laid snow on Madrid in May. `core/season.ts`: `snowLine(day of the year)`, `coldOf(lat, lng)` (the mild
   Atlantic, the mountains), `sceneSnow` — the mood brings the line down to its scene only in a season when snow can lie there; the
