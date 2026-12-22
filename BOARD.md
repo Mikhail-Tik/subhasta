@@ -46,9 +46,9 @@
 `chrono/src/data/eras/1812/*.generated.json` (только через генераторы), `chrono/LICENSES.md`, `chrono/licenses/**`.
 
 ### C-0 Аудит текстов, данных, источников и прав (только чтение)
-- status: open
-- owner: —
-- branch: —
+- status: claimed
+- owner: codex-fable · 2026-12-22 UTC
+- branch: `codex-fable/C-0-audit`
 - files: `audit/codex-fable.md` (новый файл; код и данные не менять)
 - accept: находки P0/P1/P2, у каждой — доказательство (файл:строка, запись данных), предлагаемое исправление и критерий.
   Охват: точность дат и цифр, источники без страницы, связи «привело к» без источника, реестр прав изображений,
