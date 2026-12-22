@@ -149,12 +149,14 @@
 - status: claimed
 - owner: codex-opus · 2026-12-22 UTC
 - branch: `codex-opus/L-1-water`
-- files: `field3d/shared/water.ts` (новый), `chrono/tests/water.test.ts` (новый), `field3d/room/nature.ts`, `globe/shaders.ts`, `field3d/horizon.ts`
+- files: `field3d/room/water.ts` (новый), `field3d/room/wind.ts` (новый), `chrono/tests/water.test.ts` (новый), `field3d/room/{nature,land}.ts`, `globe/shaders.ts`
 - accept: реки и море в сценах 1:1 (Днепр в Киеве, Москва-река), на полях и на глобусе — с движением и отражением неба;
   одинаковая модель воды во всех движках; детерминизм по `t`; бюджет кадра не превышен.
 
 ### L-2 Огонь и дым одной системой
-- status: open
+- status: claimed
+- owner: codex-opus · 2026-12-22 UTC
+- branch: `codex-opus/L-2-fire`
 - files: `field3d/blaze.ts`, `field3d/fire.ts`, `field3d/smoke.ts`, `field3d/room/atmosphere.ts`
 - accept: пожар Москвы (сцена «Петровский дворец»), пороховой дым на полях и печной дым в деревнях — одна система частиц
   с ветром; дым не «картонный», огонь светит на окружение; детерминизм по `t`.
