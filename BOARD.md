@@ -578,8 +578,8 @@
 - status: claimed
 - owner: Claude · поток «Ядро 1812 и параллели» · 2026-12-22 UTC
 - branch: `claude/N-3-voices`
-- files: `data/research/v70/epoch_1789_1815.json` (только `nodes` и `editions`), запуск `tools/gen_synchrony_1812.py`
-  (сгенерированные `synchrony`, `sources`, `regions`), новый тест `chrono/tests/voices.test.ts`
+- files: `data/research/v70/epoch_1789_1815.json` (только `nodes` и `editions`), `tools/gen_synchrony_1812.py` (одна строка: голос эпохи
+  может ссылаться на издание регистра рамки v54) и его запуск (сгенерированные `synchrony`, `sources`, `regions`), новый тест `chrono/tests/voices.test.ts`
 - evidence: 21 голос эпохи (`v70` `nodes`) — только пролог и эпилог; в главах «Бородино» и «Тарутино» нет ни одного голоса не из России.
 - accept: в каждой главе 1812 года — хотя бы один новый голос из другой страны того же дня или тех же дней, выдержка сверена по
   изданию и странице (V), `check.status: confirmed`; «В это же время» показывает его в сцене главы.
