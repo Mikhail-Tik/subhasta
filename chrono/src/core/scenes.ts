@@ -4,6 +4,7 @@
    tools/gen_scenes_1812.py from data/research/v60/scenes_1812.json); the cartridge itself holds each painting as an archive sheet
    (schema 2.3) and is not changed. The page reads the file once, when the globe first draws its marks, and asks it: which scenes
    fall on this day, which belong to a person (his «главные сцены»), where a scene stands. The engine knows no era by name. */
+import { fetchRetry } from './retry';
 
 export interface SceneRef { who: string; work: string; place: string; mark: string; url?: string; record?: string }
 export interface SceneGroup {
@@ -49,7 +50,7 @@ export function loadScenes(textures: string, eraId: string): Promise<SceneFile |
   askedFor = eraId;
   /* a file the server says it has not (404) is remembered as none; a read that broke (no connection, a cut file) is not, so the
      next scene asked for tries again */
-  const ask: Promise<SceneFile | null> = fetch(`${textures}field/scenes-${eraId}.json`).then((r) => (r.ok ? (r.json() as Promise<SceneFile>) : null))
+  const ask: Promise<SceneFile | null> = fetchRetry(`${textures}field/scenes-${eraId}.json`).then((r) => (r.ok ? (r.json() as Promise<SceneFile>) : null))
     .catch(() => { if (asked === ask) asked = null; return null; });
   asked = ask;
   void ask.then((file) => told({ eraId, file }));

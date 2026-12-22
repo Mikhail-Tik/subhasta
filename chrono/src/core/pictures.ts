@@ -5,6 +5,8 @@
    line as the institution gives it and the address of its full-resolution original. Nothing is shown that the file does not hold;
    a page without the file has no pictures, and nothing else changes. */
 
+import { fetchRetry } from './retry';
+
 /** One picture, as the harvest recorded it. `src` and `th` are relative to the textures folder. */
 export interface MuseumPicture {
   key: string;
@@ -35,7 +37,10 @@ const asked = new Map<string, Promise<PictureFile | null>>();
 export function loadPictures(textures: string, eraId: string): Promise<PictureFile | null> {
   let p = asked.get(eraId);
   if (!p) {
-    p = fetch(`${textures}field/pictures-${eraId}.json`).then((r) => (r.ok ? (r.json() as Promise<unknown>) : null)).then(sane).catch(() => null);
+    /* a broken read is tried again (core/retry.ts), and one that still fails is not remembered: the next ask reads again */
+    const ask: Promise<PictureFile | null> = fetchRetry(`${textures}field/pictures-${eraId}.json`).then((r) => (r.ok ? (r.json() as Promise<unknown>) : null)).then(sane)
+      .catch(() => { if (asked.get(eraId) === ask) asked.delete(eraId); return null; });
+    p = ask;
     asked.set(eraId, p);
   }
   return p;

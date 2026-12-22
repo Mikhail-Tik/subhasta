@@ -12,6 +12,7 @@
 import * as THREE from 'three';
 import { llToVec, vecToLl } from '../core/math';
 import { BAKE_FRAG, CLEAR_FRAG, EARTH_FRAG, EARTH_VERT, QUAD_VERT } from './shaders';
+import { Later, fetchRetry } from '../core/retry';
 
 const L1 = { cols: 8, rows: 4, px: 512 };   // level 1: 45° tiles of the 4096 × 2048 earth
 const MARGIN = 16;              // px of a tile's own level round each tile of levels 1 to 6
@@ -59,6 +60,8 @@ interface Tile {
   world: Rect; px: { x: number; y: number; w: number; h: number };
   /** its picture: not asked for, on its way, in (until baked, or kept as the hillshade of the theatre's tiles) */
   src: THREE.Texture | null; reading: boolean; failed: boolean;
+  /** after a failed read, when it may be tried again (core/retry.ts: 2 s, doubling to a minute) */
+  later?: Later;
   /** its place in its level's picture: empty, or baked from its picture */
   baked: boolean;
   want: boolean; fade: number;
@@ -83,6 +86,9 @@ export class Earth {
   /** the tiles of levels 2–6 the list has: `k:c_r` → present; null until the list is read */
   private fineList: Set<string> | null = null;
   private fineAsked = false;
+  private readonly listLater = new Later();
+  /** may a tile be read: never failed, or its pause after a failure is over */
+  private open(t: Tile): boolean { return !t.failed || !!t.later?.ready(performance.now()); }
   private readonly fadeHigh = new THREE.DataTexture(new Uint8Array(L1.cols * L1.rows * 4), L1.cols, L1.rows);
   private readonly buffer = new THREE.Vector2();
   private readonly tiles = new Map<string, Tile>();
@@ -184,7 +190,7 @@ export class Earth {
     for (const t of this.tiles.values()) {
       if (t.level !== 1 || t.px.w === 0) continue;   /* the fine tiles below; a hillshade-only tile is never drawn */
       t.want = seen.has(t.key) && distanceKm < NEAR_KM.high;
-      if (t.want && !t.baked && !t.failed) this.read(t);
+      if (t.want && !t.baked && this.open(t)) this.read(t);
       const goal = t.want && t.baked ? 1 : 0;
       if (t.fade !== goal) {
         t.fade = goal > t.fade ? Math.min(goal, t.fade + dt / FADE_S) : Math.max(goal, t.fade - dt / FADE_S);
@@ -209,7 +215,7 @@ export class Earth {
       this.tiles.set(key, { key, level, c, r, world: [u0, v0, u1, v1], px: { x: 0, y: 0, w: FINE.px, h: FINE.px }, src: null, reading: false, failed: false, baked: false, want: true, fade: 0, weight });
     }
     /* places: the tiles already in one keep it; the most wanted of the rest take the free ones, or those of tiles faded out */
-    const wanted = [...this.tiles.values()].filter((t) => t.level >= 2 && t.want && !t.failed).sort((p, q) => (q.weight ?? 0) - (p.weight ?? 0) || p.level - q.level);
+    const wanted = [...this.tiles.values()].filter((t) => t.level >= 2 && t.want && this.open(t)).sort((p, q) => (q.weight ?? 0) - (p.weight ?? 0) || p.level - q.level);
     for (const t of wanted.slice(0, this.slots.length)) {
       if (t.slot !== undefined) continue;
       let free = this.slots.findIndex((x) => x === null);
@@ -224,7 +230,7 @@ export class Earth {
     }
     for (const t of this.slots) {
       if (!t) continue;
-      if (t.want && !t.baked && !t.failed) this.read(t);
+      if (t.want && !t.baked && this.open(t)) this.read(t);
       const goal = t.want && t.baked ? 1 : 0;
       if (t.fade !== goal) {
         t.fade = goal > t.fade ? Math.min(goal, t.fade + dt / FADE_S) : Math.max(goal, t.fade - dt / FADE_S);
@@ -268,7 +274,7 @@ export class Earth {
     const rows = this.renderer ? this.renderer.getDrawingBufferSize(this.buffer).y : 1080;
     const perPx = (2 * Math.tan((camera.fov * Math.PI) / 360)) / Math.max(1, rows) / camera.zoom;
     const list = this.fineList;
-    if (this.fine && !this.fineAsked && distanceKm < 9000) this.askList();
+    if (this.fine && !this.fineAsked && distanceKm < 9000 && this.listLater.ready(performance.now())) this.askList();
     const GX = 16, GY = 10;
     for (let i = 0; i <= GX; i++) for (let j = 0; j <= GY; j++) {
       this.v.set((2 * i) / GX - 1, (2 * j) / GY - 1, 0.5).unproject(camera);
@@ -310,19 +316,20 @@ export class Earth {
   /** The list of the fine tiles, read once the camera first comes near enough to want one; a page without it has levels 0–1. */
   private askList(): void {
     this.fineAsked = true;
-    void fetch(`${this.base}globe/fine.json`).then((r) => (r.ok ? r.json() : null)).then((m: { tiles?: Record<string, string[]> } | null) => {
+    void fetchRetry(`${this.base}globe/fine.json`).then((r) => (r.ok ? r.json() : null)).then((m: { tiles?: Record<string, string[]> } | null) => {
       const set = new Set<string>();
       for (const [k, list] of Object.entries(m?.tiles ?? {})) for (const cr of list) set.add(`${k}:${cr}`);
       this.fineList = set;
       this.changed = true;
-    }, () => { this.fineList = new Set(); });
+    }, () => { this.fineAsked = false; this.listLater.failed(performance.now()); });   /* asked again later, not left at levels 0–1 */
   }
 
   /** A wanted tile's picture is asked for, after the frame that wanted it is drawn (the first screen is weighed up to its first
    *  frame); it is baked when it is in. */
   private read(t: Tile): void {
     if (t.src) { this.tryBake(t); return; }
-    if (t.reading || t.failed) return;
+    if (t.reading || !this.open(t)) return;
+    t.failed = false;
     t.reading = true;
     const url = t.level === 1 ? `${this.base}globe/1/${t.c}_${t.r}.jpg` : `${this.base}globe/fine/${t.level}/${t.c}_${t.r}.jpg`;
     void Promise.resolve().then(() => load(url)).then((tex) => {
@@ -332,7 +339,12 @@ export class Earth {
       if (t.want && !t.baked) this.tryBake(t);
       if (!t.baked) this.release(t);
       this.changed = true;
-    }, (e: unknown) => { t.reading = false; t.failed = true; console.warn(`Плитка рельефа ${t.key} не загрузилась.`, e); });
+      t.later?.done();
+    }, (e: unknown) => {
+      t.reading = false; t.failed = true;
+      (t.later ??= new Later()).failed(performance.now());   /* a dropped connection: tried again later, never given up for the session */
+      if (t.later.tries === 1) console.warn(`Плитка рельефа ${t.key} не загрузилась, пробую ещё раз.`, e);
+    });
   }
   private tryBake(t: Tile): void {
     const target = t.level === 1 ? this.high : this.fine;

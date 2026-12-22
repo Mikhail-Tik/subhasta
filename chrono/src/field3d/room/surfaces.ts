@@ -10,6 +10,7 @@ import Painter from './texworker?worker&inline';
 const cache = new Map<string, Surface>();
 const pending = new Map<string, ((s: Surface | null) => void)[]>();
 let pool: Worker[] | null = null, next = 0;
+const busy = new Map<Worker, Set<string>>();   // what each painter has been asked for and not yet answered
 
 function workers(): Worker[] {
   if (pool) return pool;
@@ -18,7 +19,21 @@ function workers(): Worker[] {
     const n = Math.max(1, Math.min(3, (navigator.hardwareConcurrency || 2) - 1));
     for (let i = 0; i < n; i++) {
       const w = new Painter();
-      w.onmessage = (e: MessageEvent<Surface & { none?: boolean }>) => settle(e.data.kind, e.data.size, e.data.none ? null : e.data);
+      w.onmessage = (e: MessageEvent<Surface & { none?: boolean }>) => { busy.get(w)?.delete(e.data.kind + '@' + e.data.size); settle(e.data.kind, e.data.size, e.data.none ? null : e.data); };
+      /* a painter that broke (its script not read, a crash) leaves the pool, and what it was painting is painted here instead,
+         in an idle slice: a surface asked for is always answered */
+      w.onerror = (e) => {
+        e.preventDefault?.();
+        pool = pool!.filter((x) => x !== w);
+        const left = busy.get(w) ?? new Set<string>();
+        busy.delete(w);
+        for (const key of left) {
+          const [kind, size] = key.split('@') as [Material, string];
+          setTimeout(() => settle(kind, Number(size), paintSurface(kind, Number(size))), 0);
+        }
+        try { w.terminate(); } catch { /* gone already */ }
+      };
+      busy.set(w, new Set());
       pool.push(w);
     }
   } catch { pool = []; }
@@ -41,7 +56,7 @@ export function requestSurface(kind: Material, size: number): Promise<Surface | 
     if (list) { list.push(resolve); return; }
     pending.set(key, [resolve]);
     const pool = workers();
-    if (pool.length) pool[next++ % pool.length]!.postMessage({ kind, size });
+    if (pool.length) { const w = pool[next++ % pool.length]!; busy.get(w)?.add(key); w.postMessage({ kind, size }); }
     else setTimeout(() => settle(kind, size, paintSurface(kind, size)), 0);
   });
 }

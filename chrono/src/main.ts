@@ -67,6 +67,7 @@ import type { TacticsPanel } from './ui/tactics';
 import { Timeline } from './ui/timeline';
 import './ui/styles/dock.css';
 import './ui/styles/knowledge.css';
+import { fetchRetry } from './core/retry';
 
 declare global { interface Window { __CHRONO_TEX?: string; __CHRONO_AUDIO?: string; __CHRONO_ERA?: string; __chrono?: unknown } }
 
@@ -591,7 +592,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   /* read once the first frame is drawn: the rings are not part of it */
   const loadFinds = (): void => {
     if (!FINDS[era]) return;
-    Promise.all([fetch((window.__CHRONO_TEX ?? 'tex/') + FINDS[era]).then((r) => (r.ok ? r.json() : null)), import('./core/finds'), import('./ui/finds')]).then(([raw, { readFinds }, { mountFinds }]) => {
+    Promise.all([fetchRetry((window.__CHRONO_TEX ?? 'tex/') + FINDS[era]).then((r) => (r.ok ? r.json() : null)), import('./core/finds'), import('./ui/finds')]).then(([raw, { readFinds }, { mountFinds }]) => {
       const list = readFinds(raw);
       if (!list.length) return;
       finds = mountFinds(shell.element, ix, list, {
@@ -1334,7 +1335,8 @@ if (host) {
   /* the cartridge: its core first — the film is drawn from it — and its shelves when something asks for them, files beside the page */
   const era = window.__CHRONO_ERA && ERAS.eras[window.__CHRONO_ERA] ? window.__CHRONO_ERA : ERAS.default;
   const files = ERAS.eras[era]!;
-  const json = <T>(path: string): Promise<T> => fetch(path).then((r) => { if (!r.ok) throw new Error(path); return r.json() as Promise<T>; });
+  /* a broken read is tried again (core/retry.ts): the core, the rivers and every shelf; a shelf that still fails may be asked for again */
+  const json = <T>(path: string): Promise<T> => fetchRetry(path).then((r) => { if (!r.ok) throw new Error(path); return r.json() as Promise<T>; });
   /* …and the world's own layers the first frame draws (the rivers), in the same breath */
   Promise.all([json<EraCore>(files.core), json<unknown>(ERAS.world.rivers)]).then(([core, rivers]) => {
     const ix = openEra(core, (name) => { const f = files.shelves[name]; return f ? json<Shelf>(f) : Promise.resolve({}); });
