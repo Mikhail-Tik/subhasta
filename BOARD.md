@@ -725,7 +725,10 @@
   неверного выбора (`CLAUDE.md` §8), с источником.
 
 ### C-14 P2 Шлифовка текстов (находки codex-fable F-16 … F-21, F-23)
-- status: open
+- status: claimed
+- owner: claude (поток «Тексты, источники и права») · 2026-12-22 UTC
+- branch: `chrono/texts-sources`
+- files: `tools/screen_1812.py` (одно написание имён на экране), `tools/gen_depth_1812.py`, `data/research/v39/editorial_1812.json`, `data/research/v54/frame_1812.json` (подписи, зачины), `data/research/v70/epoch_1789_1815.json` (только тексты узлов и событий, не их состав), выходы генераторов, `chrono/tests/screen-text.test.ts`
 - accept: одна задача после P0 и P1.
 
 ### C-15 P0 Главы государств по годам, а не ростер 1812 года (AUDIT.md §5)
