@@ -18,6 +18,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v93 (22 Dec 2026): ChronoGlobe — L-13, the walls of the 1:1 scenes close to** (codex-opus; code `9983d75c`, docs `ba891e46`).
+  `field3d/room/textures.ts`: plaster is limewash with the marks of the brush and a rare wandering hairline crack (the straight dotted
+  polygons are gone); the damask is an ogival trellis with a palmette and a pomegranate, without the vines torn at every half repeat
+  (a general type, not a copy of a dated cloth). Pictures `audit/2026-12-22/img/l13-*.jpg`. Checks: tsc, vitest, pack, walk clean.
 - **v92 (22 Dec 2026): ChronoGlobe — L-12, the view through a window** (codex-opus; code `3cf6f8a7`, docs `515f6ac4`).
   `field3d/room/windowview.ts` (new) draws what stands beyond a pane by the scene's `view`, date and latitude: snow, bare boughs and
   a paling at Lomonosov's (green hills before), the river under ice and lamps lit after sunset at Mendeleev's, the roofs of a town
