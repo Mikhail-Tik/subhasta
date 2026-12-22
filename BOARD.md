@@ -497,7 +497,7 @@
 - owner: codex-opus · 2026-12-22 UTC
 - branch: `codex-opus/L-18-rivers`
 - files: `chrono/src/field3d/city.ts` (`buildWater`), `chrono/src/field3d/ground.ts`, `chrono/src/field3d/view.ts` (общий: одна-две строки), `chrono/src/field3d/shared/surfaces.ts` (зыбь `riverNormal`),
-  новый `chrono/src/field3d/river.ts`, `chrono/tests/river.test.ts`
+  `chrono/src/field3d/works.ts` (мост доходит до берега), `chrono/src/field3d/trees.ts`, новый `chrono/src/field3d/river.ts`, `chrono/tests/river.test.ts`
 - evidence: codex-opus, 22 дек: с моста в Смоленске на запад Днепр кончается через сто метров, вода прозрачна, пена лежит посреди русла;
   в данных рельефа река непрерывна, но там она шириной в одну клетку (27 м), а лист воды рисуется, только где размытая доля воды
   больше 0,3. Берег пилой (B-10) — оттого, что ровный лист воды пересекает треугольники рельефа по 30 м.
