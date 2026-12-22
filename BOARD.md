@@ -277,7 +277,9 @@
 - accept: у связи есть запись библиотеки и место в издании (V или S) — или связь снята; `npx vitest run` зелёный.
 
 ### C-2 P0 Служебные заметки и латиница на экране (находки codex-fable F-01, F-02)
-- status: open
+- status: claimed
+- owner: claude (поток «Тексты, источники и права») · 2026-12-22 UTC
+- branch: `claude/C-2-screen-text`
 - files: `tools/gen_depth_1812.py`, `tools/gen_lessons_1812.py`, `data/research/v40/**`, сгенерированные `chronicle`,
   `people`, `equipment`, `battles`, `lessons`; новый тест-сторож `chrono/tests/screen-text.test.ts`
 - evidence: `chronicle.generated.json:440` «Формула продукта — … (решение автора проекта)»; коды FN_CG12, FN_TL_EN;
@@ -285,14 +287,18 @@
 - accept: тест-сторож ищет служебные слова и латиницу в экранных полях и падает; ни одной такой строки.
 
 ### C-3 P0 Подписи рамки эпохи (находки codex-fable F-03, F-05, F-12 — текст)
-- status: open
+- status: claimed
+- owner: claude (поток «Тексты, источники и права») · 2026-12-22 UTC
+- branch: `claude/C-3-epoch-captions`
 - files: `data/research/v54/**`, `data/research/v70/epoch_1789_1815.json`, `tools/gen_frame_1812.py`
 - evidence: «Год спустя» открывает Аустерлиц после Ульма и Трафальгара (`p1-austerlitz.generated.json:113`);
   Чёртов мост датирован днём взятия Сен-Готарда; грамматика в переходах «привело к».
 - accept: подписи верны при любом порядке показа; переходы читаются без ошибок.
 
 ### C-4 P0 Золотые линии русских армий: отметка U и неверные дни (находки codex-fable F-04)
-- status: open
+- status: claimed
+- owner: claude (поток «Тексты, источники и права») · 2026-12-22 UTC
+- branch: `claude/C-4-vectors`
 - files: `chrono/src/data/eras/1812/vectors.json`
 - evidence: восемь линий с U («ждёт сверки», `vectors.json:222` и др.); Чичагов в Минске 26 октября; обе армии у Смоленска 16 августа.
 - accept: каждая линия — с изданием и страницей (V или S), дни по источнику; `checkEra` в режиме выпуска без ошибок по линиям.
