@@ -9,7 +9,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Fabric, FabricPart, Material } from '../../types/sandbox';
 import { RELIEF, TILE } from './textures';
-import { expandArchitecture, type Piece } from './architecture';
+import { expandArchitecture, LIT_GLOW, type Piece } from './architecture';
 import { separateTops } from './layers';
 import { requestSurface, texturesOf } from './surfaces';
 import { buildFeatures } from './baroque';
@@ -204,7 +204,13 @@ export function partGeometry(part: FabricPart): THREE.BufferGeometry {
     colors[i] = v * wash[0]; colors[i + 1] = v * wash[1]; colors[i + 2] = v * wash[2];
   }
   g.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-  g.setAttribute('glow', new THREE.BufferAttribute(new Float32Array(n).fill(part.glow ?? 0), 1));
+  const glow = new Float32Array(n).fill(part.glow ?? 0);
+  /* a lit pane: the candle stands low behind it, so the light goes down from the sill to the head */
+  if (part.material === 'glass' && part.glow === LIT_GLOW) {
+    const y = g.getAttribute('position'); g.computeBoundingBox(); const { min, max } = g.boundingBox!;
+    for (let i = 0; i < n; i++) glow[i] = LIT_GLOW + 0.025 - 0.05 * ((y.getY(i) - min.y) / Math.max(1e-3, max.y - min.y));
+  }
+  g.setAttribute('glow', new THREE.BufferAttribute(glow, 1));
   return g;
 }
 
@@ -390,12 +396,13 @@ ${GROUND_NOISE}`);
           .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGlow = glow;')
           .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvWorldDir = (modelMatrix * vec4(transformed, 1.)).xyz - cameraPosition;');
         shader.fragmentShader = shader.fragmentShader
-          .replace('#include <common>', '#include <common>\nuniform float uSky;\nuniform float uFire;\nuniform float uClear;\nvarying float vGlow;\nvarying vec3 vWorldDir;\n' + (name === 'glass' ? VIEW_GLSL : ''))
+          .replace('#include <common>', '#include <common>\nuniform float uSky;\nuniform float uFire;\nuniform float uClear;\nuniform float uTime;\nvarying float vGlow;\nvarying vec3 vWorldDir;\n' + (name === 'glass' ? VIEW_GLSL : ''))
           .replace('#include <emissivemap_fragment>', name === 'glass'
             /* inside: the view beyond the pane, by the sky's light; outside: the pane darkens and takes the sky's reflection */
             ? '#include <emissivemap_fragment>\n/* from the street the pane is a mirror: it shows what stands across the way */\nvec3 pane = inverseTransformDirection(normal, viewMatrix), way = normalize(vWorldDir);\nif (uInside < .5) way = reflect(way, dot(pane, way) > 0. ? -pane : pane);\nvec3 seen = uClear * uInside > .5 ? uSkyLow : viewOf(way);\nfloat graze = pow(1. - min(1., abs(dot(pane, normalize(vWorldDir)))), 4.);\ntotalEmissiveRadiance += vGlow * seen * mix(.16 + .6 * graze, mix(1.1, .5, uClear), uInside);\ndiffuseColor.rgb *= mix(.35, .0, uInside);\ndiffuseColor.a = mix(diffuseColor.a, mix(1., .06, uClear), uInside);' +
-              /* a dressed window marked lit (architecture.ts LIT_GLOW) shows a lamp behind it from the street at dusk and at night */
-              '\nfloat lamp = step(.27, vGlow) * step(vGlow, .33);\ntotalEmissiveRadiance += lamp * (1. - uInside) * (1. - smoothstep(.12, .55, uSky)) * vec3(1., .64, .3) * 1.1;'
+              /* a dressed window marked lit (architecture.ts LIT_GLOW) shows a candle behind it from the street at dusk and at night: amber,
+                 weaker than an open fire, low in the pane, a little alive */
+              '\nfloat lamp = step(.27, vGlow) * step(vGlow, .33) * (1. - uInside) * (1. - smoothstep(.12, .55, uSky)), low = clamp((vGlow - .275) / .05, 0., 1.);\ndiffuseColor.rgb *= 1. - .8 * lamp; totalEmissiveRadiance = totalEmissiveRadiance * (1. - .75 * lamp) + lamp * mix(vec3(.035, .012, .002), vec3(.15, .056, .009), low) * (1. + .05 * sin(uTime * 6.1) + .04 * sin(uTime * 9.7 + 1.));'
             : '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vGlow * uFire * vec3(1.,.42,.12) * 2.4;');
       } else if (name === 'water') {
         /* water: the sky in it at a grazing look, a slow ripple; where it falls (glow = metres along the fall) bands of foam run down
