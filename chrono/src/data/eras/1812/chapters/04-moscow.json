@@ -4,8 +4,8 @@
   "title": "Фили. Москва",
   "subtitle": "Военный совет и оставление Москвы",
   "dateDisplay": "1–2 (13–14) сентября 1812 г.",
-  "timelineStart": 0.659621,
-  "timelineEnd": 0.681487,
+  "timelineStart": 0.58976,
+  "timelineEnd": 0.66182,
   "mood": "fire-ash",
   "sensorySummary": {
     "weather": "",
@@ -29,7 +29,7 @@
   "vectors": [],
   "narrativeBeats": [
     {
-      "timeOffset": 0,
+      "timeOffset": 0.0,
       "caption": "1 (13) сентября, Фили. Военный совет: Кутузов приказывает оставить Москву, чтобы сохранить армию.",
       "what": "Военный совет в Филях",
       "where": {
@@ -64,7 +64,42 @@
       ]
     },
     {
-      "timeOffset": 0.52,
+      "timeOffset": 0.1404,
+      "caption": "2 (14) сентября, около полудня. Головные войска Великой армии входят в оставленную Москву. Наполеон ночует в Дорогомиловском предместье.",
+      "what": "Великая армия входит в Москву",
+      "where": {
+        "name": "Москва, Дорогомилово",
+        "coord": {
+          "lat": 55.745,
+          "lng": 37.55
+        }
+      },
+      "date": {
+        "start": "1812-09-14",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 55.745,
+          "lng": 37.56
+        },
+        "distance": 360,
+        "pitch": 63,
+        "bearing": 80,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "e-labom-eug-ne-labaume-kapit-c190df",
+          "citationDetail": "с. 182; также: Э. Лабом (Eugène Labaume), капитан-географ штаба 4-го корпуса, с. 193; М. И. Богданович, с. 304",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.2632,
       "caption": "2 (14) сентября армия уходит через Москву. Вечером в городе начинаются пожары; они идут до 8 (20) сентября и уничтожают больше двух третей строений.",
       "what": "Оставление Москвы. Пожар",
       "where": {
@@ -108,6 +143,190 @@
         }
       ],
       "pullQuoteNodeId": "pushkin-onegin-napoleon"
+    },
+    {
+      "timeOffset": 0.386,
+      "caption": "3 (15) сентября. Наполеон переносит главную квартиру в Кремль, в покои дворца окнами на Москву-реку. Пожар разгорается.",
+      "what": "Наполеон в Кремле",
+      "where": {
+        "name": "Кремль",
+        "coord": {
+          "lat": 55.7517,
+          "lng": 37.6175
+        }
+      },
+      "date": {
+        "start": "1812-09-15",
+        "precision": "day",
+        "time": "06:00"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 55.7517,
+          "lng": 37.6175
+        },
+        "distance": 340,
+        "pitch": 64,
+        "bearing": 200,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "m-i-bogdanovich-3cb636",
+          "citationDetail": "с. 304",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.5088,
+      "caption": "4 (16) сентября. Горят конюшни у дворца и Арсенальная башня. Наполеон пешком выходит из Кремля к реке и через горящий город уезжает в Петровский дворец.",
+      "what": "Наполеон уходит из горящего Кремля",
+      "where": {
+        "name": "Петровский дворец",
+        "coord": {
+          "lat": 55.7928,
+          "lng": 37.5583
+        }
+      },
+      "date": {
+        "start": "1812-09-16",
+        "precision": "day",
+        "time": "18:00"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 55.78,
+          "lng": 37.58
+        },
+        "distance": 360,
+        "pitch": 62,
+        "bearing": 330,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "m-i-bogdanovich-3cb636",
+          "citationDetail": "с. 305",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "m-i-bogdanovich-3cb636",
+          "citationDetail": "с. 306; также: Э. Лабом (Eugène Labaume), капитан-географ штаба 4-го корпуса, с. 206",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.6316,
+      "caption": "5 (17) сентября. Армия Кутузова сворачивает с Рязанской дороги к Подольску: начинается фланговый марш на Калужскую дорогу.",
+      "what": "Фланговый марш",
+      "where": {
+        "name": "Подольск",
+        "coord": {
+          "lat": 55.4311,
+          "lng": 37.5456
+        }
+      },
+      "date": {
+        "start": "1812-09-17",
+        "precision": "day"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 55.43,
+          "lng": 37.55
+        },
+        "distance": 420,
+        "pitch": 61,
+        "bearing": 250,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "dnevniki-1990-volkonsky",
+          "citationDetail": "запись 5 сентября, с. 145",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.7544,
+      "caption": "6 (18) сентября. Огонь стихает — от проливного дождя и оттого, что гореть больше нечему. Кремль уцелел, Наполеон возвращается в него.",
+      "what": "Возвращение в Кремль",
+      "where": {
+        "name": "Кремль",
+        "coord": {
+          "lat": 55.7517,
+          "lng": 37.6175
+        }
+      },
+      "date": {
+        "start": "1812-09-18",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 55.7517,
+          "lng": 37.6175
+        },
+        "distance": 360,
+        "pitch": 63,
+        "bearing": 40,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "m-i-bogdanovich-3cb636",
+          "citationDetail": "с. 307",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.8772,
+      "caption": "21–22 сентября (3–4 октября). Арьергард Милорадовича бьётся с Мюратом у Спас-Купли и Винкова и даёт главным силам закрепиться в Тарутинском лагере.",
+      "what": "Арьергард у Спас-Купли и Винкова",
+      "where": {
+        "name": "Винково",
+        "coord": {
+          "lat": 55.24,
+          "lng": 37.02
+        },
+        "modernName": "Жуковский р-н Калужской обл."
+      },
+      "date": {
+        "start": "1812-10-04",
+        "precision": "day"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 55.24,
+          "lng": 37.03
+        },
+        "distance": 420,
+        "pitch": 62,
+        "bearing": 150,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "v-n-zemtsov-gosudarstvennyi-f765f6",
+          "citationDetail": "с. 18",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "v-n-zemtsov-gosudarstvennyi-f765f6",
+          "citationDetail": "с. 18–19",
+          "certainty": "V"
+        }
+      ]
     }
   ],
   "fgosMarker": {

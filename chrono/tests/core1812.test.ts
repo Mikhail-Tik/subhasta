@@ -30,9 +30,16 @@ describe('the core of 1812 in the film', () => {
     expect(day.length).toBeGreaterThanOrEqual(6);
     expect([...day].sort()).toEqual(day);
   });
+  it('gives every chapter of 1812 at least five scenes, each on a checked source (BOARD N-4, second part of C-16)', () => {
+    for (const id of ['neman', 'smolensk', 'borodino', 'moscow', 'tarutino', 'maloyaroslavets', 'berezina']) {
+      const beats = chapter(id).narrativeBeats;
+      expect(beats.length, id).toBeGreaterThanOrEqual(5);
+      for (const b of beats) expect(b.provenance.every((p) => p.certainty === 'V' || p.certainty === 'S'), `${id}: ${b.what}`).toBe(true);
+    }
+  });
   it('quotes on the screen only nodes of the grid that carry an excerpt short enough for a caption', () => {
     const nodes = new Map(verdict.pkg!.synchrony.map((n) => [n.id, n]));
-    for (const b of chapter('borodino').narrativeBeats.filter((x) => x.pullQuoteNodeId)) {
+    for (const b of ix.chapters.flatMap((c) => c.narrativeBeats).filter((x) => x.pullQuoteNodeId)) {
       const n = nodes.get(b.pullQuoteNodeId!)!;
       expect(n.excerpt).toBeTruthy();
       expect((n.excerpt!.translation?.text ?? n.excerpt!.text).length).toBeLessThanOrEqual(170);

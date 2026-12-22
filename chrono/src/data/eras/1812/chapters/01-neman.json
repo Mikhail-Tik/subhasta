@@ -4,8 +4,8 @@
   "title": "Неман",
   "subtitle": "Вторжение Великой армии",
   "dateDisplay": "12 (24) июня 1812 г.",
-  "timelineStart": 0.426385,
-  "timelineEnd": 0.467201,
+  "timelineStart": 0.369785,
+  "timelineEnd": 0.422882,
   "mood": "dawn-invasion",
   "sensorySummary": {
     "weather": "",
@@ -71,7 +71,42 @@
       "pullQuoteNodeId": "vyazemsky-journal-war-22-june"
     },
     {
-      "timeOffset": 0.25,
+      "timeOffset": 0.1667,
+      "caption": "16 (28) июня 1812 года, Вилькомир. Арьергард Я. П. Кульнева двенадцать часов отбивается от войск маршала Удино и уходит вслед за армией.",
+      "what": "Арьергардный бой у Вилькомира",
+      "where": {
+        "name": "Вилькомир",
+        "coord": {
+          "lat": 55.25,
+          "lng": 24.75
+        },
+        "modernName": "Укмерге, Литва"
+      },
+      "date": {
+        "start": "1812-06-28",
+        "precision": "day"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 55.25,
+          "lng": 24.75
+        },
+        "distance": 520,
+        "pitch": 60,
+        "bearing": 330,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "rossiiskoe-voenno-istoriches-d5cf70",
+          "citationDetail": "статья портала; даты по старому стилю с новым в скобках, напр. «16 (28 по н. ст.) июня 1812 года»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.3333,
       "caption": "Через четыре дня Наполеон в Вильне. Русские армии разделены и отходят вглубь страны, уклоняясь от сражения на границе.",
       "what": "Отход русских армий",
       "where": {
@@ -114,6 +149,41 @@
     },
     {
       "timeOffset": 0.5,
+      "caption": "26–28 июня (8–10 июля) 1812 года, Мир и Кореличи. Казаки М. И. Платова раз за разом устраивают засады передовым польским уланам короля Жерома.",
+      "what": "Бои у Кореличей и Мира",
+      "where": {
+        "name": "Мир",
+        "coord": {
+          "lat": 53.4537,
+          "lng": 26.4729
+        },
+        "modernName": "Гродненская обл., Беларусь"
+      },
+      "date": {
+        "start": "1812-07-08",
+        "precision": "day"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 53.45,
+          "lng": 26.47
+        },
+        "distance": 500,
+        "pitch": 61,
+        "bearing": 20,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "fondation-napol-on-napoleon-addd33",
+          "citationDetail": "записи 8–10 июля; «Platov's cossacks ambushed Jerome's advanced Polish lancers on 8, 9 and 10 July»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.6667,
       "caption": "11 (23) июля 1812 года, Салтановка под Могилёвом. Корпус Н. Н. Раевского сдерживает Даву так долго, что армия Багратиона успевает уйти к Смоленску.",
       "what": "Бой у Салтановки (Могилёв)",
       "where": {
@@ -149,7 +219,7 @@
       ]
     },
     {
-      "timeOffset": 0.75,
+      "timeOffset": 0.8333,
       "caption": "13 (25) июля 1812 года, Островно под Витебском. Корпус Остермана-Толстого стоит против конницы Мюрата; назавтра французов задерживает Коновницын.",
       "what": "Бои у Островно",
       "where": {

@@ -4,8 +4,8 @@
   "title": "Тарутино",
   "subtitle": "Марш-манёвр и народная война",
   "dateDisplay": "сентябрь — октябрь 1812 г.",
-  "timelineStart": 0.681487,
-  "timelineEnd": 0.701895,
+  "timelineStart": 0.66182,
+  "timelineEnd": 0.714918,
   "mood": "autumn-maneuver",
   "sensorySummary": {
     "weather": "",
@@ -29,7 +29,7 @@
   "vectors": [],
   "narrativeBeats": [
     {
-      "timeOffset": 0,
+      "timeOffset": 0.0,
       "caption": "Армия сворачивает с Рязанской дороги на Калужскую и встаёт лагерем у Тарутина. Наполеон из Москвы предлагает переговоры — ответа нет.",
       "what": "Тарутинский лагерь",
       "where": {
@@ -63,6 +63,74 @@
         }
       ],
       "pullQuoteNodeId": "davydov-vorota-zaperty"
+    },
+    {
+      "timeOffset": 0.1667,
+      "caption": "24 сентября (6 октября). Штабной журнал Кутузова: в Боровском уезде крестьяне вооружены, в одном селе Каменском — до тысячи человек, конных и пеших.",
+      "what": "Крестьяне Боровского уезда",
+      "where": {
+        "name": "Боровский уезд",
+        "coord": {
+          "lat": 55.2064,
+          "lng": 36.4861
+        }
+      },
+      "date": {
+        "start": "1812-10-06",
+        "precision": "day"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 55.2,
+          "lng": 36.5
+        },
+        "distance": 440,
+        "pitch": 61,
+        "bearing": 290,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "doblest-1944",
+          "citationDetail": "док. № 50, с. 92–94; архив: ф. ВУА, д. 3484, л. 8 об.–9 об., 11 об.–12",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.3333,
+      "caption": "29 сентября (11 октября). Партия капитана А. С. Фигнера ходит между армией Наполеона и её авангардом: за два дня — до двухсот пленных.",
+      "what": "Партизаны Фигнера",
+      "where": {
+        "name": "Тарутинский лагерь",
+        "coord": {
+          "lat": 55.1806,
+          "lng": 37.0083
+        }
+      },
+      "date": {
+        "start": "1812-10-11",
+        "precision": "day"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 55.3,
+          "lng": 37.15
+        },
+        "distance": 460,
+        "pitch": 62,
+        "bearing": 20,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "doblest-1944",
+          "citationDetail": "док. № 52, с. 95; архив: ф. ВУА, д. 3484, л. 12–13, 13 об., 15–16, 17",
+          "certainty": "V"
+        }
+      ]
     },
     {
       "timeOffset": 0.5,
@@ -109,6 +177,80 @@
         }
       ],
       "pullQuoteNodeId": "zhukovsky-pevets"
+    },
+    {
+      "timeOffset": 0.6667,
+      "caption": "7 (19) октября, на другой день после Тарутинского боя, Наполеон выходит из Москвы. В Петербурге читают новую басню Крылова «Волк на псарне».",
+      "what": "Наполеон выходит из Москвы",
+      "where": {
+        "name": "Москва",
+        "coord": {
+          "lat": 55.752,
+          "lng": 37.6175
+        }
+      },
+      "date": {
+        "start": "1812-10-19",
+        "precision": "day"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 55.7,
+          "lng": 37.45
+        },
+        "distance": 440,
+        "pitch": 62,
+        "bearing": 210,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bre-1812",
+          "citationDetail": "статья «Отечественная война 1812»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "krylov-pss",
+          "citationDetail": "т. 3, с. 41–42; комментарий Н. Л. Степанова — с. 422–424",
+          "certainty": "V"
+        }
+      ],
+      "pullQuoteNodeId": "krylov-volk-na-psarne"
+    },
+    {
+      "timeOffset": 0.8333,
+      "caption": "8 (20) октября. Кутузов сообщает Витгенштейну: на рассвете 6 (18) октября армия ударила на корпус Мюрата и за четыре часа его разбила.",
+      "what": "Кутузов о Тарутинском бое",
+      "where": {
+        "name": "Тарутино",
+        "coord": {
+          "lat": 55.1806,
+          "lng": 37.0083
+        }
+      },
+      "date": {
+        "start": "1812-10-20",
+        "precision": "day"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 55.18,
+          "lng": 37.01
+        },
+        "distance": 420,
+        "pitch": 63,
+        "bearing": 100,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "doblest-1944",
+          "citationDetail": "док. № 55, с. 98; архив: ф. ВУА, д. 3514, л. 368",
+          "certainty": "V"
+        }
+      ]
     }
   ],
   "fgosMarker": {
