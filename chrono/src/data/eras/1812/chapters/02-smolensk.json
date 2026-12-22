@@ -4,8 +4,8 @@
   "title": "Смоленск",
   "subtitle": "Соединение армий и сражение за город",
   "dateDisplay": "4–6 (16–18) августа 1812 г.",
-  "timelineStart": 0.420567,
-  "timelineEnd": 0.484606,
+  "timelineStart": 0.393433,
+  "timelineEnd": 0.477535,
   "mood": "heat-smoke",
   "sensorySummary": {
     "weather": "",
@@ -60,7 +60,7 @@
       "pullQuoteNodeId": "shishkov-manifest-opolchenie"
     },
     {
-      "timeOffset": 0.1346,
+      "timeOffset": 0.0959,
       "caption": "15 (27) июля 1812 года, Кобрин. 3-я армия Тормасова окружает и разбивает саксонскую бригаду генерала Кленгеля. В русском лагере это полная победа.",
       "what": "Кобринский бой",
       "where": {
@@ -96,7 +96,7 @@
       ]
     },
     {
-      "timeOffset": 0.2692,
+      "timeOffset": 0.1918,
       "caption": "18–20 июля (30 июля — 1 августа) 1812 года, Клястицы. Корпус Витгенштейна, 17 тысяч, отбрасывает к Полоцку Удино с 28 тысячами. Дорога на Петербург прикрыта.",
       "what": "Сражение под Клястицами",
       "where": {
@@ -132,7 +132,42 @@
       ]
     },
     {
-      "timeOffset": 0.4038,
+      "timeOffset": 0.2877,
+      "caption": "31 июля (12 августа), Городечна. 3-я армия Тормасова, «вдвое слабее противника», бьётся с саксонцами и австрийцами с 9 до 22 часов и ночью отходит к Кобрину.",
+      "what": "Сражение при Городечне",
+      "where": {
+        "name": "Городечна",
+        "coord": {
+          "lat": 52.37,
+          "lng": 24.5
+        },
+        "modernName": "Брестская обл., Беларусь"
+      },
+      "date": {
+        "start": "1812-08-12",
+        "precision": "day"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 52.37,
+          "lng": 24.5
+        },
+        "distance": 460,
+        "pitch": 61,
+        "bearing": 30,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "s-v-potrashkov-gosudarstvenn-9ca2f4",
+          "citationDetail": "с. 9–11",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.3836,
       "caption": "2 (14) августа 1812 года, Красный. Дивизия Д. П. Неверовского отходит под атаками конницы Мюрата и задерживает её: так спасены Смоленск и русские армии.",
       "what": "Бой под Красным (отряд Неверовского)",
       "where": {
@@ -168,7 +203,7 @@
       ]
     },
     {
-      "timeOffset": 0.5385,
+      "timeOffset": 0.4795,
       "caption": "4 (16) августа. Ней и Мюрат подходят к Смоленску, город держат 13 тысяч солдат Раевского. Багратион пишет ему: «Я не иду, а бегу… Держись. Бог тебе помощник!»",
       "what": "Раевский держит Смоленск",
       "where": {
@@ -208,7 +243,7 @@
       ]
     },
     {
-      "timeOffset": 0.6731,
+      "timeOffset": 0.5753,
       "caption": "4–6 (16–18) августа — сражение за Смоленск. Город горит. Армия отходит по Московской дороге.",
       "what": "Смоленское сражение",
       "where": {
@@ -254,7 +289,83 @@
       "pullQuoteNodeId": "volkonsky-diary-smolensk-news-11-aug"
     },
     {
-      "timeOffset": 0.8077,
+      "timeOffset": 0.6712,
+      "caption": "5–6 (17–18) августа, Полоцк. Первое сражение под Полоцком: Витгенштейн бьётся с корпусом Удино и баварцами Сен-Сира и отходит.",
+      "what": "Первое сражение под Полоцком",
+      "where": {
+        "name": "Полоцк",
+        "coord": {
+          "lat": 55.4879,
+          "lng": 28.7856
+        },
+        "modernName": "Витебская обл., Беларусь"
+      },
+      "date": {
+        "start": "1812-08-18",
+        "precision": "day"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 55.4879,
+          "lng": 28.7856
+        },
+        "distance": 440,
+        "pitch": 62,
+        "bearing": 200,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "fondation-napol-on-napoleon-addd33",
+          "citationDetail": "«the First Battle of Polotsk took place between 17 and 18 August»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.7671,
+      "caption": "7 (19) августа, Валутина Гора. Отряд Тучкова 3-го весь день держит перекрёсток у Лубина, пока армия выходит на Московскую дорогу. Ночью Тучков ранен и взят в плен.",
+      "what": "Бой у Валутиной Горы",
+      "where": {
+        "name": "Валутина Гора",
+        "coord": {
+          "lat": 54.85,
+          "lng": 32.3
+        },
+        "modernName": "Смоленский р-н"
+      },
+      "date": {
+        "start": "1812-08-19",
+        "precision": "day",
+        "time": "21:00"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 54.85,
+          "lng": 32.3
+        },
+        "distance": 400,
+        "pitch": 63,
+        "bearing": 250,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "m-i-bogdanovich-8a2ec2",
+          "citationDetail": "с. 292; 302",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "m-i-bogdanovich-8a2ec2",
+          "citationDetail": "с. 300",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.863,
       "caption": "Пока армии отходят от Смоленска к Вязьме, 15–18 (27–30) августа 1812 года, Александр I в Або встречается с наследным принцем Швеции. Союз подтверждён конвенцией 18 (30) августа.",
       "what": "Свидание в Або",
       "where": {
@@ -538,6 +649,68 @@
       },
       "kind": "river",
       "rank": 2
+    },
+    {
+      "id": "kobrin",
+      "name": "Кобрин",
+      "coord": {
+        "lat": 52.2138,
+        "lng": 24.3564
+      },
+      "kind": "city",
+      "rank": 3
+    },
+    {
+      "id": "klyastitsy",
+      "name": "Клястицы",
+      "coord": {
+        "lat": 55.87,
+        "lng": 28.6
+      },
+      "kind": "village",
+      "rank": 3
+    },
+    {
+      "id": "gorodechna",
+      "name": "Городечна",
+      "coord": {
+        "lat": 52.37,
+        "lng": 24.5
+      },
+      "kind": "village",
+      "rank": 3
+    },
+    {
+      "id": "krasny",
+      "name": "Красный",
+      "coord": {
+        "lat": 54.56,
+        "lng": 31.43
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "valutina",
+      "name": "Валутина Гора",
+      "coord": {
+        "lat": 54.85,
+        "lng": 32.3
+      },
+      "kind": "village",
+      "rank": 3
+    },
+    {
+      "id": "abo",
+      "name": "Або",
+      "coord": {
+        "lat": 60.4518,
+        "lng": 22.2666
+      },
+      "kind": "city",
+      "rank": 1,
+      "modernName": "Турку",
+      "emphasis": true
     }
   ]
 }

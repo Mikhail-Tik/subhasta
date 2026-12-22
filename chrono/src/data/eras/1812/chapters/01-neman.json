@@ -4,8 +4,8 @@
   "title": "Неман",
   "subtitle": "Вторжение Великой армии",
   "dateDisplay": "12 (24) июня 1812 г.",
-  "timelineStart": 0.360222,
-  "timelineEnd": 0.420567,
+  "timelineStart": 0.336982,
+  "timelineEnd": 0.393433,
   "mood": "dawn-invasion",
   "sensorySummary": {
     "weather": "",
@@ -600,6 +600,57 @@
       },
       "kind": "river",
       "rank": 2
+    },
+    {
+      "id": "vilkomir",
+      "name": "Вилькомир",
+      "coord": {
+        "lat": 55.25,
+        "lng": 24.75
+      },
+      "modernName": "Укмерге",
+      "kind": "city",
+      "rank": 3
+    },
+    {
+      "id": "mir",
+      "name": "Мир",
+      "coord": {
+        "lat": 53.4537,
+        "lng": 26.4729
+      },
+      "kind": "city",
+      "rank": 3
+    },
+    {
+      "id": "polotsk",
+      "name": "Полоцк",
+      "coord": {
+        "lat": 55.483,
+        "lng": 28.8
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "mogilev",
+      "name": "Могилёв",
+      "coord": {
+        "lat": 53.9,
+        "lng": 30.33
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "ostrovno",
+      "name": "Островно",
+      "coord": {
+        "lat": 55.15,
+        "lng": 29.8
+      },
+      "kind": "village",
+      "rank": 3
     }
   ]
 }

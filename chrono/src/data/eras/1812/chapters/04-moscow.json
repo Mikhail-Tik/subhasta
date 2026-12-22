@@ -4,8 +4,8 @@
   "title": "Фили. Москва",
   "subtitle": "Военный совет и оставление Москвы",
   "dateDisplay": "1–2 (13–14) сентября 1812 г.",
-  "timelineStart": 0.591749,
-  "timelineEnd": 0.670567,
+  "timelineStart": 0.577765,
+  "timelineEnd": 0.651498,
   "mood": "fire-ash",
   "sensorySummary": {
     "weather": "",
@@ -548,6 +548,36 @@
       "kind": "village",
       "rank": 2,
       "emphasis": true
+    },
+    {
+      "id": "podolsk",
+      "name": "Подольск",
+      "coord": {
+        "lat": 55.43,
+        "lng": 37.55
+      },
+      "kind": "city",
+      "rank": 3
+    },
+    {
+      "id": "chirikovo",
+      "name": "Чириково",
+      "coord": {
+        "lat": 55.38,
+        "lng": 37.21
+      },
+      "kind": "village",
+      "rank": 3
+    },
+    {
+      "id": "vinkovo",
+      "name": "Винково",
+      "coord": {
+        "lat": 55.24,
+        "lng": 37.02
+      },
+      "kind": "village",
+      "rank": 3
     }
   ]
 }
