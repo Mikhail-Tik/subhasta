@@ -50,6 +50,7 @@ import { buildLandmarks, landmarkNote } from './landmarks';
 import { CASTS, contactTexture, SunShadow } from './sunshadow';
 import { EYE_CODES, bezier, createEye, easeFlight, hopOver, spring, type EyeHost, type Terrain } from './shared/eye';
 import { say } from './shared/keys';
+import { descentTo } from './shared/descent';
 import { Horizon, readFar } from './horizon';
 import { readPlan, type CityView, type PlanLayer } from './plan1812';
 import { evidenceRu, Persons } from './persons';
@@ -72,6 +73,8 @@ export interface FieldViewOptions {
   /** After the GPU finishes all passes on the shared canvas. */
   onFrame?: (calls: number) => void;
   arrival?: import('../data/eras').GroundRoute['view'];
+  /** come down to the opening view out of the sky (the page asks for it when the ground opens under its haze, main.ts) */
+  descent?: boolean;
   onMinute?: (m: number) => void;
   /** where the narrator's recordings are (tools/narrate.py writes them), when the page has them */
   audio?: string;
@@ -246,6 +249,8 @@ export class FieldView {
   /* a hop: a view chosen by a command (a preset, the way up, the view from above) is flown to on a curve that rises in its
      middle, in a time that grows with the way; what the hand does (a drag, the wheel, a key) is followed at once, as before */
   private hopAsk = false;
+  /** the opening view is still to be come down to (FieldViewOptions.descent): asked once, at the first frame drawn */
+  private descentAsk = false;
   private hop: { t: number; span: number; a: THREE.Vector3; b: THREE.Vector3; c: THREE.Vector3; look: THREE.Vector3 } | null = null;
   /* the lens: what is wanted, reached on a spring (a painting's shot sets its own lens exactly, frame by frame) */
   private lensWant = 45;
@@ -641,6 +646,27 @@ export class FieldView {
     this.projection.relief = g;
     this.ready = true;
     this.last = 0;
+    this.descentAsk = !!this.o.descent;
+  }
+
+  /** The way down onto the opening view (field3d/shared/descent.ts), begun at the first frame drawn — by then whoever opens the
+   *  ground has chosen the view (a street, a landmark, the field's first preset). One curve out of the sky, ending exactly on
+   *  the view: on foot the shared eye flies it (`arrive`, as into a 1:1 scene), over the field the view's own hop. Not when the
+   *  picture is another hand's (a film, a painting's shot, the tactics from above) or when less motion is asked for. */
+  private beginDescent(): void {
+    const g = this.ground;
+    if (!g || this.tactics || this.shotPose || this.film?.directing || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    /* the view itself, exactly: the eye placed on its spot, the orbit set */
+    this.steer(10);
+    const d = descentTo(this.pos.toArray(), this.look.toArray(), (x, z) => g.heightAt(x, z));
+    const v = (p: [number, number, number]): THREE.Vector3 => new THREE.Vector3(p[0], p[1], p[2]);
+    if (this.rig.mode === 'walk' && this.walkerOn && this.walker) {
+      this.walker.arrive(this.walkerLand(this.rig.eye), [{ path: d.path, look: d.look, ms: d.ms }], this.lensWant, () => {});
+    } else {
+      this.pos.copy(v(d.path[0]));
+      this.hop = { t: 0, span: d.ms / 1000, a: v(d.path[0]), b: v(d.path[1]), c: v(d.path[2]), look: v(d.look[0]) };
+      this.hopAsk = false;
+    }
   }
 
   /** The hour on the battle's clock: the sun, the units, their roads. */
@@ -780,6 +806,7 @@ export class FieldView {
     }
     this.camera.aspect = w / h;
     this.camera.setViewOffset(w, h, this.insetNow.x, this.insetNow.y, w, h);
+    if (this.descentAsk) { this.descentAsk = false; this.beginDescent(); }
     this.steer(dt);
     const above = this.camera.position.y - g.heightAt(this.camera.position.x, this.camera.position.z);
     this.camera.near = Math.min(150, Math.max(0.25, above * 0.2));
@@ -894,6 +921,8 @@ export class FieldView {
   private steer(dt: number): void {
     /* the walker has the camera only while one stands at a man's height; whenever another hand takes it (the film, a painting's
        shot, the view from above) the walker lets go, and takes the picture over afresh — from where the camera then is — next time */
+    /* a view set at once (ten seconds steered in one call: a tool, a lesson's first eyes) is that view now: no way down to it */
+    if (dt >= SNAP) this.descentAsk = false;
     if (!this.steerNow(dt)) this.walkerOn = false;
   }
   private steerNow(dt: number): boolean {
@@ -990,7 +1019,7 @@ export class FieldView {
   private stride(dt: number): void {
     const g = this.ground!, rig = this.rig, was = this.walkerAt;
     const eye = (this.walker ??= this.makeWalker());
-    if (!this.walkerOn || was.wx !== rig.wx || was.wz !== rig.wz || was.wb !== rig.wb || was.wt !== rig.wt || was.eye !== rig.eye) {
+    if (!this.walkerOn || was.wx !== rig.wx || was.wz !== rig.wz || was.wb !== rig.wb || was.wt !== rig.wt || was.eye !== rig.eye || (dt >= SNAP && eye.arriving)) {
       const land = this.walkerLand(rig.eye);
       const b = rig.wb * D2R, t = rig.wt * D2R;
       const to = this.want.set(rig.wx, g.heightAt(rig.wx, rig.wz) + rig.eye, rig.wz);
@@ -1013,6 +1042,9 @@ export class FieldView {
     this.look.set(0, 0, -60).applyQuaternion(c.quaternion).add(this.pos);
     this.camera.position.copy(this.pos); this.camera.quaternion.copy(c.quaternion);
     if (Math.abs(this.camera.fov - c.fov) > 1e-3) { this.camera.fov = c.fov; this.camera.updateProjectionMatrix(); }
+    /* on the way down to the opening view the rig keeps the view itself (where one will stand), not the point of the sky the
+       eye is passing: a view set at once meanwhile lands exactly there */
+    if (eye.arriving) return;
     rig.wx = this.pos.x; rig.wz = this.pos.z;
     rig.wb = (((-eye.yaw / D2R) % 360) + 360) % 360; rig.wt = eye.pitch / D2R;
     Object.assign(was, { wx: rig.wx, wz: rig.wz, wb: rig.wb, wt: rig.wt, eye: rig.eye });

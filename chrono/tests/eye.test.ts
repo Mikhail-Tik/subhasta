@@ -309,3 +309,58 @@ describe('a hop between two views over a field (hopOver)', () => {
     expect(first.distanceTo(from)).toBeLessThan(h.longest / 100);
   });
 });
+
+describe('an arrival\'s leg (arrive): the way down out of the sky', () => {
+  /* open country: a plain at 32.8 m, four hundred metres of air over it (a battlefield, field3d/view.ts) */
+  const plain: Terrain = { aboveGround: true, eye: EYE, ceiling: 400, ground: () => 32.8, hold: (x, z) => [x, z] };
+  const path: [number, number, number][] = [[100, 184.5, 240], [55, 184.5, 130], [7, 82.5, 17], [0, 34.5, 0]];
+  const leg = { path, look: [[-12, 32.8, -28], [-25, 33, -54]] as [[number, number, number], [number, number, number]], ms: 4500 };
+  const v = (p: [number, number, number]) => new THREE.Vector3(p[0], p[1], p[2]);
+  const onCurve = (u: number) => bezier(v(path[0]!), v(path[1]!), v(path[2]!), v(path[3]!), easeFlight(u), new THREE.Vector3());
+
+  it('is flown on its curve whatever the frames are: at ten a second as at sixty', () => {
+    for (const dt of [1 / 60, 1 / 30, 0.1]) {
+      const s = stand(plain);
+      s.eye.arrive(plain, [leg], 45, () => {});
+      /* a second and a half down the leg: a third of its time */
+      s.run(1.5, dt);
+      const at = onCurve(1 / 3);
+      expect(s.pos.distanceTo(at), `dt ${dt}`).toBeLessThan(dt === 0.1 ? 1.2 : 0.4);
+      /* still high: the walk's pull to a man's height has no hand on the eye here (it took 45 % of the height in one slow frame) */
+      expect(s.pos.y).toBeGreaterThan(170);
+      expect(s.eye.arriving).toBe(true);
+    }
+  });
+
+  it('never steps, lands at a man\'s height over the land and then walks', () => {
+    const s = stand(plain);
+    let crossed = -1;
+    s.eye.arrive(plain, [leg], 45, (i) => { crossed = i; });
+    expect(s.eye.position.distanceTo(v(path[0]!))).toBeLessThan(1e-9);
+    const longest = s.run(4.6);
+    /* 240 m and 150 m of height in four and a half seconds, eased at both ends: no frame over three metres (two and a half at
+       the middle of the way), none at all at its ends */
+    expect(longest).toBeLessThan(3);
+    expect(crossed).toBe(0);
+    expect(s.eye.arriving).toBe(false);
+    expect(s.pos.distanceTo(v(path[3]!))).toBeLessThan(0.05);
+    expect(s.pos.y).toBeCloseTo(32.8 + EYE, 1);
+    /* and it is a walker again: W takes it forward at a pace, on the ground */
+    const before = s.pos.clone();
+    s.key('KeyW', true); s.run(2); s.key('KeyW', false);
+    expect(s.pos.distanceTo(before)).toBeGreaterThan(1.5);
+    expect(s.pos.y).toBeCloseTo(32.8 + EYE, 1);
+  });
+
+  it('a key on the way down hurries the leg and does not push the eye off it', () => {
+    const s = stand(plain);
+    s.eye.arrive(plain, [leg], 45, () => {});
+    s.run(0.5);
+    s.key('KeyW', true);
+    s.run(0.5);
+    /* five times faster since the key: 0.5 s + 2.5 s of the leg's 4.5 s */
+    expect(s.pos.distanceTo(onCurve(3 / 4.5))).toBeLessThan(1.5);
+    s.run(0.5); s.key('KeyW', false);
+    expect(s.eye.arriving).toBe(false);
+  });
+});

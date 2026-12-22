@@ -285,6 +285,9 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       study: comparing === b.id && ['moscow','smolensk','petersburg'].includes(b.id),
       eye: !eyes ? routes.find(r => r.id === b.id)?.eye : undefined,
       arrival: pending === b.id ? routes.find(r => r.id === b.id)?.view : undefined,
+      /* the opening view is come down to out of the sky, as a 1:1 scene is — unless the film or a painting's scene takes the
+         picture at once, or less motion is asked for */
+      descent: !film && !sceneWant && !still(),
       renderer: stage.renderer, host: shell.element, ix, battle: b, ground: m, textures: window.__CHRONO_TEX ?? 'tex/', minutes: fieldBar.value,
       onMinute: (mm) => fieldBar.setMinutes(mm), audio: window.__CHRONO_AUDIO ?? 'audio/',
       lesson: (on) => setLesson(on),

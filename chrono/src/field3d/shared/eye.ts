@@ -347,6 +347,11 @@ export function createEye(canvas: HTMLCanvasElement, signal: AbortSignal, host: 
       wantYaw = yaw; wantPitch = pitch;
       /* a little wider lens high up, the space's own on the ground */
       fov = lens + 8; wantFov = lens;
+      /* the camera stands at the start of the way at once (as `place` leaves it): a frame drawn before the first step shows the
+         sky the way down begins in, not the spot the eye was put on a moment ago */
+      camera.position.copy(pos);
+      camera.rotation.set(pitch, yaw, 0);
+      if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix(); }
     },
     /** How far the descent out of the sky has come, 0..1 (1 once it has landed or when there was none). */
     get descended(): number {
@@ -462,7 +467,9 @@ export function createEye(canvas: HTMLCanvasElement, signal: AbortSignal, host: 
         }
         moving = true;
         walking = Math.hypot(vx.v, vz.v) > 0.05;
-      } else if (!path && !orbit && !frozen) {
+      } else if (!path && !orbit && !frozen && !glides.length) {
+        /* not on an arrival's leg: there the curve alone has the eye (a walk's pull back to a man's height would drag every
+           frame of the descent down by a share that grows with the frame's length — a lower way down on a slower machine) */
         wantYaw += (down('ArrowLeft') - down('ArrowRight')) * 1.6 * dt;
         const run = keys.has('ShiftLeft') || keys.has('ShiftRight') ? 3.2 : 1.4;
         const fwd = down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown') + speedZ, side = down('KeyD') - down('KeyA');
