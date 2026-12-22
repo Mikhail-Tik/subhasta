@@ -553,7 +553,8 @@
 - branch: `claude/N-2-quizzes`
 - files: новый `data/research/v74/quizzes_1789_1815.json`; `tools/gen_frame_1812.py` (вписывает вопросы в `quizzes` всех глав);
   все `chrono/src/data/eras/1812/chapters/*.json` (только `quizzes`, через генератор); `chrono/src/core/pauses.ts` (в конце главы —
-  её вопрос из пакета, а не сгенерированный); новый тест `chrono/tests/quizzes.test.ts`
+  её вопрос из пакета, а не сгенерированный); новый тест `chrono/tests/quizzes.test.ts`;
+  `chrono/tests/pauses.test.ts` (шестой вид паузы — вопрос главы)
 - accept: в каждой главе 1789–1815 — 1–3 вопроса `commander-choice` с одним верным ответом, действительным ходом событий у каждого
   неверного (`consequenceCaption`) и источником V или S; вопрос главы показывается в паузе в конце главы.
 
