@@ -90,7 +90,9 @@
 - accept: строки совпадают с управлением общего глаза (`field3d/shared/eye.ts`); до общей таблицы клавиш (F-7) — вручную.
 
 ### A-6 P2 «Как смотреть» строится из общей таблицы клавиш (хвост F-7)
-- status: open
+- status: claimed
+- owner: Claude · поток «Вид ChronoGlobe на большом экране» · 2026-12-22 UTC
+- branch: `claude/A-6-howto-keys`
 - files: `chrono/src/ui/contents.ts`
 - evidence: `ui/contents.ts:200-222` — строки «На глобусе» и «На земле 1:1» написаны от руки (комментарий там же: «until the shared
   table of keys (board task F-7) these lines are kept by hand»). Таблица теперь есть: `field3d/shared/keys.ts`, `controlsOf(place,
