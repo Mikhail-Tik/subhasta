@@ -81,7 +81,14 @@ const fabric: FabricPart[] = [
     { kind: 'box', at: [x, 3.4, GATE], size: [1.1, 0.22, 1.1], material: 'plaster', tint: 0x98927f },
     { kind: 'box', at: [x, 3.62, GATE], size: [0.55, 0.5, 0.55], material: 'plaster', tint: 0x98927f },
   ]),
-  { kind: 'box', at: [1.6, 0, GATE + 2.2], size: [6.8, 0.14, 0.14], turn: 14, material: 'board', tint: 0xd8d0c0 },
+  /* the pole thrown down across the road, painted in black and white bands (ours, after the common state barrier), and the forked post
+     it rested on when the road was shut */
+  ...Array.from({ length: 14 }, (_, i): FabricPart => {
+    const a = (14 * Math.PI) / 180, s = -3.4 + 0.486 * (i + 0.5);
+    return { kind: 'box', at: [1.6 + Math.cos(a) * s, 0, GATE + 2.2 - Math.sin(a) * s], size: [0.486, 0.14, 0.14], turn: 14, material: 'board', tint: i % 2 ? 0x1f1d1b : 0xd8d0c0 };
+  }),
+  { kind: 'box', at: [4.4, 0, GATE], size: [0.18, 1.05, 0.18], material: 'board', tint: 0x4a3e30 },
+  ...[-0.09, 0.09].map((dx): FabricPart => ({ kind: 'box', at: [4.4 + dx, 1.05, GATE], size: [0.07, 0.22, 0.12], material: 'board', tint: 0x4a3e30 })),
   { kind: 'box', at: [7.8, 0, GATE - 1.6], size: [1.3, 2.4, 1.3], material: 'board', tint: 0x7a6a54 },
   { kind: 'box', at: [7.8, 2.4, GATE - 1.6], size: [1.6, 0.16, 1.6], material: 'board', tint: 0x5a4a3a },
   /* the churchyard wall west of the gate (Labaume: riflemen behind the wall of a cemetery; where it stood, ours) */
@@ -193,6 +200,7 @@ export const maloyaroslavets1812: RoomScene = {
     measure: yes('Малоярославец — небольшой уездный город Калужской губернии на правом берегу реки Лужи; Лужа обходит его с севера.', MD('279'), PLAN()),
     reconstructed: [
       TOWN,
+      'Шлагбаум заставы в чёрно-белую полосу и его упор — наше допущение по типу казённых шлагбаумов; о шлагбауме Калужской заставы документа нет.',
       'Какие дома стоят, какие горят и от каких остались одни печи, — наше распределение: «перестрелка… длилась вокруг обгорелых труб, посреди пламени, пожиравшего уцелевшие домы» (с. 290).',
       'Пожар города вдали, церкви, кладбище у заставы — наши: стена кладбища, из-за которой стреляли по генералу Дельзону, — у Лабома (p. 249), где она стояла, не сказано.',
       'Орудия Козена у Калужской заставы — по Михайловскому-Данилевскому (с. 287); их места и наводка наши. Зарядный ящик и ящик у Кутузова — наши.',
