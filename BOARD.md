@@ -214,13 +214,15 @@
 - status: claimed
 - owner: codex-opus · 2026-12-22 UTC
 - branch: `codex-opus/L-10-ground`
-- files: `field3d/room/nature.ts`, `field3d/room/fabric.ts`, `field3d/trees.ts`, `field3d/room/land.ts` (новый), `chrono/tests/land.test.ts` (новый)
+- files: `field3d/room/nature.ts`, `field3d/room/fabric.ts`, `field3d/trees.ts`, `field3d/room/land.ts` (новый), `field3d/room/leaves.ts` (новый), `chrono/tests/land.test.ts` (новый)
 - evidence: ровная зелёная плоскость до горизонта в Петровском дворце и на Поклонной горе; кроны-многогранники с рваными
   краями; в Киеве край сцены виден зелёной стеной справа.
 - accept: неровная земля с травой, тропами и пятнами; объёмные кроны; граница сцены не видна; снимки до и после.
 
 ### L-11 P1 Ночь на поле и в городе: костры, звёзды, луна (AUDIT.md §6)
-- status: open
+- status: claimed
+- owner: codex-opus · 2026-12-22 UTC
+- branch: `codex-opus/L-11-night`
 - files: `field3d/sunshadow.ts`, `field3d/fire.ts`, `field3d/post.ts`, `globe/shaders.ts` (звёзды)
 - evidence: фильм боя Бородина начинается в 02:00 почти чёрным кадром (`audit/2026-12-22/img/31-field-borodino-ground.jpg`).
 - accept: ночной кадр Бородина читается: костры биваков по линиям армий, звёзды и луна по дате (расчёт — «подтверждено»).
