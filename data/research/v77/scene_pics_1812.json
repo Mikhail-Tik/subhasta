@@ -684,6 +684,15 @@
   },
   {
    "chapter": "berezina",
+   "date": "1812-12-03",
+   "what": "Орлы зарывают в землю",
+   "pics": [
+    "rijks-20028005-bivouac-at-molodechno-3-4-december-1812"
+   ],
+   "why": "Й. Хари, «Бивак у Молодечно 3–4 декабря 1812 года» (1816): здесь остатки Великой армии стоят в ночь, когда приказано зарывать орлы."
+  },
+  {
+   "chapter": "berezina",
    "date": "1812-12-05",
    "time": "22:00",
    "what": "Наполеон оставляет армию",
@@ -707,8 +716,7 @@
    "time": "13:00",
    "what": "Остатки армии за Неманом",
    "pics": [
-    "nga-40248-retreat-from-russia-retour-de-russie",
-    "rijks-20028005-bivouac-at-molodechno-3-4-december-1812"
+    "nga-40248-retreat-from-russia-retour-de-russie"
    ],
    "why": "Т. Жерико, «Возвращение из России» (1818)."
   },
