@@ -107,7 +107,10 @@ export default defineConfig({
           /* the time machine's 1:1 scenes: the engine (field3d/room, with the scenes' shapes) in one part and every scene's data in
              another, both read when a scene opens; a new scene adds bytes, not a file (the preview artifact holds at most 185) */
           { name: 'timemachine', test: /src[\\/]field3d[\\/]room/ },
-          { name: 'timescenes', test: /src[\\/]data[\\/]eras[\\/]timemachine[\\/](?!index)/ },
+          /* …the scenes of the epoch on show (1789–1815, by the year in the file's name: Fili, Poklonnaya, the Petrovsky Palace,
+             Kronstadt, and the next ones of 1812) in a part of their own, so opening one reads ≈ 120 KB, not every era's 480 */
+          { name: 'timescenes-1812', test: /src[\\/]data[\\/]eras[\\/]timemachine[\\/](?!index)[^\\/]*-(1789|179\d|180\d|181[0-5])\.ts$/ },
+          { name: 'timescenes', test: /src[\\/]data[\\/]eras[\\/]timemachine[\\/](?!index)(?![^\\/]*-(1789|179\d|180\d|181[0-5])\.ts$)/ },
           /* the small parts read after the first frame (contents, finds, links, pauses, tactics, the scene card, the line of sight, the
              field on the globe, «same day»): one part and one stylesheet instead of fourteen files and four (the preview's file limit) */
           { name: 'parts', test: /src[\\/](ui[\\/](contents|finds|links|pause|tactics|scene)\.ts|ui[\\/]styles[\\/](finds|links|tactics|scene)\.css|core[\\/](finds|links|pauses|fieldpauses|battle|tactics)\.ts|globe[\\/](field|findmarks|tactics)\.ts|field3d[\\/]sight\.ts|data[\\/]eras[\\/]europe[\\/]sameday\.ts)$/ }] },
