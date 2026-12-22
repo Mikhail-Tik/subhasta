@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026, night: ChronoGlobe — the rule of three nearly whole; one spelling per name (board C-10 second batch, C-14 part, lane C, Claude).**
+  `276473f`, `1f726f1`, `f19c3cc` (docs `96c0fc6`). 13 more voices in `data/research/v76/rule_of_three_1812.json`: Cathcart's
+  Borodino dispatch in the Gazette, the Order in Council of 13 Oct 1812, «Rejected Addresses» and two London prints; Madison to
+  Jefferson, «Hull's victory», the Alexandria Gazette and Sarah Seaton in Washington; Derzhavin on Moscow under ashes, Pertusier on the
+  plague of Constantinople, Sergel's Porla guests. Open pairs 10 → 3 (Spanish and Swedish quotes wait on the author's word: a schema
+  field). `tools/screen_1812.py` writes one spelling per name on the screen (Барклай-де-Толли, Студянка, Фридрих Вильгельм,
+  Тарутинский бой), quotes untouched; captions of Tilsit and Åbo read without their neighbours; Stewart at Leipzig on the battle's last
+  day; Wellington on the Waterloo event. vitest 1019, walk clean (first screen 1490 KB).
 - **v91.3 (22 Dec 2026): ChronoGlobe — D-20, a closed field no longer stays in memory** (Claude, «Скорость и код»; code `d9f51177`, docs `90f6cb0c`).
   A heap snapshot after the walk showed the whole field of the last film (its view, trees, relief: ≈ 26 MB of buffers) still
   reachable: the film's ribbon «В это же время» (one for the page, `main.ts` `filmRibbon`) stayed inside the film titles' taken-down
