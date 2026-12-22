@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v121 (23 Dec 2026): ChronoGlobe — Molodechno and a third question in six frame chapters** (board N-27, N-28, lane N, Claude).
+  «Орлы зарывают в землю», 3 Dec 1812 at Molodechno: the eagles and colour staffs broken and buried, Platov and Chaplitz take a standard
+  inscribed «Austerlitz, Eylau, Wagram» (Bogdanovich t. 3, pp. 303–304, read on the page images; `3480a6d1`); picture Hari's «Bivouac
+  at Molodechno» (1816). Third questions in Roots, Austerlitz, Tilsit, Finland, Eve and Vienna (`9567bfeb`): 13 chapters of 16 now ask
+  three, the three-scene chapters (1813 campaign, Leipzig, Paris) two. Open for anyone with scipy: N-29, level-6 relief round Sima.
 - **v120 (22 Dec 2026): ChronoGlobe — L-28, the dawn of Borodino is read, not black** (codex-opus; code `28281c21`, docs `25416be5`).
   The film of the battle opens at 4:50–5:25, when the sky was bright and the field under it lay at 30–38 of 255. `field3d/view.ts openTwilight`
   lifts the light from above and from the ground while the sun is a few degrees under the horizon, in the blue hour's colour, and lets go by
