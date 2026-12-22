@@ -1,0 +1,163 @@
+/* field3d/room/land.ts — the ground of the 1:1 scenes near by: grass that stands. fabric.ts leaves here the plan of what it has built
+   (which cells of the ground are turf, at what height, of what colour, and what lies on them), the roads and the water are taken out
+   of it, and one instanced draw plants tufts round the eye wherever turf is left. A tuft belongs to its place in the world, not to the
+   eye: walk away and come back, the same grass is there. The wind that bends it is the scene's. */
+
+import * as THREE from 'three';
+import type { Fabric, Material, Road, RoomScene } from '../../types/sandbox';
+
+/** The plan of a scene's turf: cells `cell` metres wide from (x0, z0); a cell holds the turf's height (NaN: none) and its colour. */
+export interface Plan { x0: number; z0: number; cell: number; nx: number; nz: number; top: Float32Array; tint: Float32Array; turf: number }
+
+const built = new WeakMap<Fabric, ReadonlyMap<Material, THREE.BufferGeometry>>();
+/** fabric.ts: the merged geometry of every material, kept until the scene's outdoors are built */
+export const notePlan = (fabric: Fabric, geometries: ReadonlyMap<Material, THREE.BufferGeometry>): void => { built.set(fabric, geometries); };
+
+/** every cell whose middle lies in a triangle (seen from above), with the triangle's height there */
+function eachCell(p: ArrayLike<number>, i: number, plan: Plan, visit: (c: number, y: number) => void): void {
+  const ax = p[i]!, ay = p[i + 1]!, az = p[i + 2]!, bx = p[i + 3]!, by = p[i + 4]!, bz = p[i + 5]!, cx = p[i + 6]!, cy = p[i + 7]!, cz = p[i + 8]!;
+  const det = (bx - ax) * (cz - az) - (cx - ax) * (bz - az);
+  if (Math.abs(det) < 1e-6) return;
+  const { x0, z0, cell, nx, nz } = plan;
+  const i0 = Math.max(0, Math.ceil((Math.min(ax, bx, cx) - x0) / cell - 0.5)), i1 = Math.min(nx - 1, Math.floor((Math.max(ax, bx, cx) - x0) / cell - 0.5));
+  const j0 = Math.max(0, Math.ceil((Math.min(az, bz, cz) - z0) / cell - 0.5)), j1 = Math.min(nz - 1, Math.floor((Math.max(az, bz, cz) - z0) / cell - 0.5));
+  for (let j = j0; j <= j1; j++) for (let k = i0; k <= i1; k++) {
+    const x = x0 + (k + 0.5) * cell - ax, z = z0 + (j + 0.5) * cell - az, u = (x * (cz - az) - (cx - ax) * z) / det, v = ((bx - ax) * z - x * (bz - az)) / det;
+    if (u >= -1e-6 && v >= -1e-6 && u + v <= 1 + 1e-6) visit(j * nx + k, ay + u * (by - ay) + v * (cy - ay));
+  }
+}
+
+const nearLine = (line: Road['line'], x: number, z: number): number => {
+  let d = Infinity;
+  for (let i = 1; i < line.length; i++) {
+    const [ax, az] = line[i - 1]!, [bx, bz] = line[i]!, l = (bx - ax) ** 2 + (bz - az) ** 2 || 1, t = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / l));
+    d = Math.min(d, Math.hypot(x - ax - t * (bx - ax), z - az - t * (bz - az)));
+  }
+  return d;
+};
+
+/** The turf about the places one can walk to. */
+export function planOf(data: RoomScene, geometries: ReadonlyMap<Material, THREE.BufferGeometry>): Plan | null {
+  const turf = geometries.get('grass'), open = data.spaces.filter((s) => s.kind !== 'interior');
+  if (!turf || !open.length) return null;
+  const b = open.reduce((m, s) => [Math.min(m[0]!, s.bounds[0]), Math.max(m[1]!, s.bounds[1]), Math.min(m[2]!, s.bounds[2]), Math.max(m[3]!, s.bounds[3])], [Infinity, -Infinity, Infinity, -Infinity]);
+  const pad = 16, w = b[1]! - b[0]! + 2 * pad, d = b[3]! - b[2]! + 2 * pad, cell = Math.max(0.4, Math.max(w, d) / 480), nx = Math.ceil(w / cell), nz = Math.ceil(d / cell);
+  const plan: Plan = { x0: b[0]! - pad, z0: b[2]! - pad, cell, nx, nz, top: new Float32Array(nx * nz).fill(NaN), tint: new Float32Array(nx * nz * 3).fill(1), turf: 0 };
+  const flat = (g: THREE.BufferGeometry): THREE.BufferGeometry => (g.index ? g.toNonIndexed() : g);
+  const g = flat(turf), pos = g.getAttribute('position').array, col = g.getAttribute('color').array;
+  for (let i = 0; i < pos.length; i += 9) eachCell(pos, i, plan, (c, y) => { if (!(plan.top[c]! >= y)) { plan.top[c] = y; plan.tint.set([col[i]!, col[i + 1]!, col[i + 2]!], c * 3); } });
+  /* whatever lies on the turf or stands on it within a man's height of the ground: a path, a floor, a wall's foot, a cart */
+  for (const [name, geometry] of geometries) if (name !== 'grass' && name !== 'glass') {
+    const f = flat(geometry), p = f.getAttribute('position').array;
+    for (let i = 0; i < p.length; i += 9) eachCell(p, i, plan, (c, y) => { if (y > plan.top[c]! - 0.03 && y < plan.top[c]! + 1.6) plan.top[c] = NaN; });
+    if (f !== geometry) f.dispose();
+  }
+  if (g !== turf) g.dispose();
+  const spots = [...data.items.map((i) => [i.at[0], i.at[2]] as const), ...(data.clutter ?? []).flatMap((s) => s.at.map((a) => [a[0], a[1]] as const))];
+  for (let j = 0; j < nz; j++) for (let k = 0; k < nx; k++) {
+    const c = j * nx + k, y = plan.top[c]!, x = plan.x0 + (k + 0.5) * cell, z = plan.z0 + (j + 0.5) * cell;
+    if (Number.isNaN(y)) continue;
+    if ((data.roads ?? []).some((r) => Math.abs((r.y ?? 0) - y) < 0.6 && nearLine(r.line, x, z) < r.width / 2 + 0.15)
+      || (data.water ?? []).some((w) => w.level > y - 0.15 && x > w.bounds[0] - 0.4 && x < w.bounds[1] + 0.4 && z > w.bounds[2] - 0.4 && z < w.bounds[3] + 0.4)
+      || spots.some(([sx, sz]) => Math.abs(sx - x) < 0.45 && Math.abs(sz - z) < 0.45)) plan.top[c] = NaN;
+    else plan.turf += cell * cell;
+  }
+  return plan;
+}
+
+/** how many tufts on a side of the square about the eye, how far apart (m), how many blades each */
+const SIDE = 118, STEP = 0.25, BLADES = 7;
+
+export interface Turf { mesh: THREE.Mesh; draws: number; update(t: number): void; dispose(): void }
+
+/** The standing grass of a scene, one draw; null where there is no turf to speak of. `dry` 0..1: the season's straw among the green. */
+export function buildTurf(data: RoomScene, wind: [number, number], dry: number, gust: string): Turf | null {
+  const geometries = built.get(data.fabric), plan = geometries ? planOf(data, geometries) : null;
+  built.delete(data.fabric);
+  if (!plan || plan.turf < 30) return null;
+  const cells = new Float32Array(plan.nx * plan.nz * 4);
+  plan.top.forEach((y, c) => cells.set([Number.isNaN(y) ? -1e4 : y, plan.tint[c * 3]!, plan.tint[c * 3 + 1]!, plan.tint[c * 3 + 2]!], c * 4));
+  const map = new THREE.DataTexture(cells, plan.nx, plan.nz, THREE.RGBAFormat, THREE.FloatType);
+  map.needsUpdate = true;
+  const g = new THREE.InstancedBufferGeometry(), pos: number[] = [], blade: number[] = [];
+  for (let b = 0; b < BLADES; b++) { pos.push(-1, 0, 0, 1, 0, 0, 0, 1, 0); blade.push(b, b, b); }
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(pos.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3));
+  g.setAttribute('aBlade', new THREE.Float32BufferAttribute(blade, 1));
+  g.instanceCount = SIDE * SIDE;
+  const uniforms = { uT: { value: 0 }, uPlan: { value: map }, uRect: { value: new THREE.Vector3(plan.x0, plan.z0, plan.cell) }, uWind: { value: new THREE.Vector2(...wind) }, uDry: { value: dry } };
+  const material = new THREE.MeshStandardMaterial({ roughness: 0.95, metalness: 0, side: THREE.DoubleSide, envMapIntensity: 0.2 });
+  material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', `#include <common>
+        attribute float aBlade; uniform float uT, uDry; uniform sampler2D uPlan; uniform vec3 uRect; uniform vec2 uWind; varying vec3 vTurf;
+        ${gust}
+        float tHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        float tNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+          return mix(mix(tHash(i), tHash(i + vec2(1., 0.)), f.x), mix(tHash(i + vec2(0., 1.)), tHash(i + vec2(1., 1.)), f.x), f.y); }`)
+      .replace('#include <begin_vertex>', `
+        /* the tuft's own cell of the world, wrapped about the eye */
+        float id = float(gl_InstanceID); vec2 grid = vec2(mod(id, ${SIDE}.), floor(id / ${SIDE}.)) - ${SIDE / 2}.;
+        vec2 cellId = floor(cameraPosition.xz / ${STEP}) + grid;
+        vec2 h2 = vec2(tHash(cellId), tHash(cellId + 17.3)), at = (cellId + h2) * ${STEP};
+        ivec2 pc = ivec2(floor((at - uRect.xy) / uRect.z)), size = textureSize(uPlan, 0);
+        vec4 here = pc.x < 0 || pc.y < 0 || pc.x >= size.x || pc.y >= size.y ? vec4(-1e4, 1., 1., 1.) : texelFetch(uPlan, pc, 0);
+        float far = distance(at, cameraPosition.xz), above = cameraPosition.y - here.x;
+        float keep = here.x < -9e3 ? 0. : smoothstep(${(SIDE * STEP * 0.5).toFixed(2)}, ${(SIDE * STEP * 0.28).toFixed(2)}, far) * smoothstep(14., 5., above);
+        float lush = tNoise(at * .55) * .65 + tNoise(at * 2.3 + 9.) * .35, b1 = tHash(cellId + aBlade * 3.7 + 5.), b2 = tHash(cellId - aBlade * 5.1 + 2.);
+        float a = b1 * 6.2832, tall = (.045 + .15 * lush * lush + .05 * b2) * keep, lean = (.25 + .6 * b2) * tall;
+        vec2 dir = vec2(cos(a), sin(a)), root = at + dir * .1 * sqrt(b2);
+        /* a blade turns its breadth to the eye, wider afar so that it is not lost between the pixels */
+        vec2 look = normalize(root - cameraPosition.xz + 1e-4), across = vec2(-look.y, look.x) * (.0035 + .0011 * far) * keep;
+        vec2 xz = root + across * position.x + dir * lean * position.y;
+        float tl = uT - dot(at, uWind) * .12;
+        xz += uWind * position.y * tall * (.35 * gust(tl) + .22 * sin(tl * 2.1 + h2.x * 6.3));
+        vec3 transformed = keep > 0. ? vec3(xz.x, here.x + tall * position.y, xz.y) : vec3(0., -1e3, 0.);
+        /* the colour of the turf below, darker at the root, paler and drier at the tip; now and then a straw */
+        float macro = .55 * tNoise(at * .017) + .3 * tNoise(at * .052 + 7.3) + .15 * tNoise(at * .19 + 3.1);
+        vec3 green = vec3(.086, .128, .032) * here.yzw * (.82 + .34 * macro) * mix(vec3(.9, 1.02, .9), vec3(1.14, 1.06, .78), smoothstep(.42, .78, macro));
+        vec3 straw = vec3(.3, .25, .12);
+        vTurf = mix(green * mix(.62, 1.5, position.y) * (.85 + .3 * b1), straw * mix(.5, 1., position.y), step(1. - .07 - .45 * uDry, b2) * .8);`);
+    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vTurf;')
+      .replace('#include <color_fragment>', 'diffuseColor.rgb = vTurf;')
+      /* grass is lit as the ground it stands on */
+      .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = normalize(vNormal);');
+  };
+  material.customProgramCacheKey = () => 'room-turf';
+  const mesh = new THREE.Mesh(g, material);
+  mesh.name = 'Трава'; mesh.frustumCulled = false; mesh.receiveShadow = true;
+  return { mesh, draws: 1, update(t) { uniforms.uT.value = t; }, dispose() { g.dispose(); material.dispose(); map.dispose(); } };
+}
+
+/** The land of a scene given as a block — a plateau tens of metres high — has slopes, not walls: its top keeps the given outline, the
+ *  sides run out below it and are cut by gullies. About the block's middle, its foot at −h/2 (as a box is). Not indexed. */
+export function plateauGeometry(w: number, h: number, d: number): THREE.BufferGeometry {
+  const rows = 9, step = Math.max(14, Math.max(w, d) / 34), out: [number, number, number, number][] = [];
+  const nx = Math.max(4, Math.round(w / step)), nz = Math.max(4, Math.round(d / step));
+  for (let i = 0; i < nx; i++) out.push([-w / 2 + (w * i) / nx, -d / 2, 0, -1]);
+  for (let i = 0; i < nz; i++) out.push([w / 2, -d / 2 + (d * i) / nz, 1, 0]);
+  for (let i = 0; i < nx; i++) out.push([w / 2 - (w * i) / nx, d / 2, 0, 1]);
+  for (let i = 0; i < nz; i++) out.push([-w / 2, d / 2 - (d * i) / nz, -1, 0]);
+  const n = out.length, pos: number[] = [], idx: number[] = [];
+  out.forEach(([x, z, ox, oz], i) => {
+    /* at a corner the slope runs out along the diagonal */
+    const [, , px, pz] = out[(i + n - 1) % n]!, dx = ox + px, dz = oz + pz, l = Math.max(1, Math.hypot(dx, dz) / Math.SQRT2);
+    const gully = 0.5 + 0.5 * Math.sin(i * 0.9 + 1.7 * Math.sin(i * 0.37)), run = h * (1.25 + 0.5 * gully);
+    for (let j = 0; j <= rows; j++) {
+      const t = j / rows, k = t ** 1.25 - 0.1 * gully * Math.sin(Math.PI * t);
+      pos.push(x + ((dx / l) / (px === ox && pz === oz ? 2 : 1)) * run * k, h / 2 - h * (0.5 - 0.5 * Math.cos(Math.PI * t)), z + ((dz / l) / (px === ox && pz === oz ? 2 : 1)) * run * k);
+    }
+  });
+  for (let i = 0; i < n; i++) for (let j = 0; j < rows; j++) {
+    const a = i * (rows + 1) + j, b = ((i + 1) % n) * (rows + 1) + j;
+    idx.push(a, b, a + 1, b, b + 1, a + 1);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const side = g.toNonIndexed(); g.dispose();
+  const top = new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2).translate(0, h / 2, 0).toNonIndexed(), join = new THREE.BufferGeometry();
+  for (const k of ['position', 'normal']) join.setAttribute(k, new THREE.Float32BufferAttribute([...side.getAttribute(k).array, ...top.getAttribute(k).array], 3));
+  side.dispose(); top.dispose();
+  return join;
+}

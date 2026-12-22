@@ -7,6 +7,8 @@
    grove on every run and every device. Nothing is fetched. */
 
 import * as THREE from 'three';
+import { buildTurf } from './land';
+import { LEAF_CUT_GLSL, leafSheet, onSheet, type Tile } from './leaves';
 import type { Grove, RoomScene, Tree, Water } from '../../types/sandbox';
 import { buildClutter, buildRoads, buildSmoke } from './streets';
 
@@ -281,29 +283,29 @@ export function seasonOf(dateIso: string, lat: number): { season: Season; k: num
  *  how much it sways (by height: the crown sways, the trunk barely) and whether it is a leaf (it flutters). */
 class TreeKit {
   private pos: number[] = []; private nor: number[] = []; private col: number[] = []; private fall: number[] = [];
-  private sway: number[] = []; private leaf: number[] = [];
+  private sway: number[] = []; private leaf: number[] = []; private card: number[] = [];
   constructor(readonly height: number) {}
-  private add(g: THREE.BufferGeometry, colour: number, fall: number, leaf: number, crown?: THREE.Vector3, fixedSway?: number) {
+  private add(g: THREE.BufferGeometry, colour: number, fall: number, leaf: number, crown?: THREE.Vector3, fixedSway?: number, dark = 1) {
     const geo = g.index ? g.toNonIndexed() : g;
     if (g !== geo) g.dispose();
     geo.computeVertexNormals();
-    const p = geo.getAttribute('position'), n = geo.getAttribute('normal');
+    const p = geo.getAttribute('position'), n = geo.getAttribute('normal'), sheet = geo.getAttribute('card') as THREE.BufferAttribute | undefined;
     const c = new THREE.Color(colour), f = new THREE.Color(fall), v = new THREE.Vector3(), m = new THREE.Vector3(), r = new THREE.Vector3();
     for (let i = 0; i < p.count; i++) {
       v.fromBufferAttribute(p, i); m.fromBufferAttribute(n, i);
-      let shade = 1;
+      let shade = dark;
       if (crown) {
         /* foliage normals turned out from the crown's middle: a soft mass, not facets; the underside and the inside darker */
-        r.subVectors(v, crown).normalize();
-        m.lerp(r, 0.9).normalize();
-        shade = 0.66 + 0.34 * (0.5 + 0.5 * r.y);
+        r.subVectors(v, crown); r.y = Math.max(r.y * 0.6, -0.45 * Math.hypot(r.x, r.z)); r.normalize(); r.y += 0.3;
+        m.lerp(r.normalize(), 0.92).normalize();
+        shade *= 0.66 + 0.34 * (0.5 + 0.5 * r.y);
       }
       if (leaf && m.y < -0.5) shade *= 0.7;
-      shade *= 0.93 + 0.14 * wh(Math.round(v.x * 7), Math.round(v.y * 7 + v.z * 3));
+      if (!sheet) shade *= 0.93 + 0.14 * wh(Math.round(v.x * 7), Math.round(v.y * 7 + v.z * 3));
       this.pos.push(v.x, v.y, v.z); this.nor.push(m.x, m.y, m.z);
       this.col.push(c.r * shade, c.g * shade, c.b * shade); this.fall.push(f.r * shade, f.g * shade, f.b * shade);
       this.sway.push(fixedSway ?? Math.pow(Math.max(0, Math.min(1, v.y / this.height)), 1.8));
-      this.leaf.push(leaf);
+      this.leaf.push(leaf); this.card.push(...(sheet ? [sheet.getX(i), sheet.getY(i)] : [-1, -1]));
     }
     geo.dispose();
   }
@@ -315,16 +317,50 @@ class TreeKit {
     g.translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2);
     this.add(g, colour, colour, 0);
   }
-  /** a clump of foliage: an icosahedron, its corners pushed in and out by a hash of the corner (so the shared corners stay shut) */
-  clump(c: V3, r: number, colour: number, fall: number, o: { sy?: number; sx?: number; detail?: number; crown?: V3; jitter?: number; sway?: number } = {}) {
-    const g = new THREE.IcosahedronGeometry(1, o.detail ?? 1), p = g.getAttribute('position');
-    const j = o.jitter ?? 0.22, sx = o.sx ?? 1, sy = o.sy ?? 1;
+  /** cards of leaves: each a square of the sheet's tile at its place, its up and its right given, the foliage's light from the crown */
+  private cards(list: { at: THREE.Vector3; x: THREE.Vector3; y: THREE.Vector3 }[], tile: Tile, colour: number, fall: number, crown: THREE.Vector3, sway: number | undefined, tone: (i: number) => number) {
+    list.forEach((k, i) => {
+      const g = new THREE.BufferGeometry(), p: number[] = [], uv: number[] = [];
+      for (const [u, v] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]] as const) {
+        const q = k.at.clone().addScaledVector(k.x, u * 2 - 1).addScaledVector(k.y, v * 2 - 1);
+        p.push(q.x, q.y, q.z); uv.push(...onSheet(tile, u, v));
+      }
+      g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('card', new THREE.Float32BufferAttribute(uv, 2));
+      this.add(g, colour, fall, 1, crown, sway, tone(i));
+    });
+  }
+  /** a clump of foliage: cards of leaves over a rounded mass, turned every way so that its edge is leaves against the sky, about a dark
+   *  middle that keeps the light from falling through; a clump of a few centimetres (an apple, a reed's plume) is a small solid */
+  clump(c: V3, r: number, colour: number, fall: number, o: { sy?: number; sx?: number; detail?: number; crown?: V3; jitter?: number; sway?: number; tile?: Tile; fill?: number; heart?: number } = {}) {
+    const solid = r < 0.3 || o.jitter === 0, core = solid ? 1 : o.heart ?? 0.5;
+    const g = new THREE.IcosahedronGeometry(1, solid ? o.detail ?? 1 : 0), p = g.getAttribute('position');
+    const j = o.jitter ?? 0.22, sx = o.sx ?? 1, sy = o.sy ?? 1, crown = new THREE.Vector3(...(o.crown ?? c));
     for (let i = 0; i < p.count; i++) {
       const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
-      const k = 1 + j * (wh(Math.round(x * 50) + c[0] * 3.1, Math.round(y * 50) + Math.round(z * 50) * 0.37 + c[2]) - 0.5) * 2;
+      const k = core * (1 + j * (wh(Math.round(x * 50) + c[0] * 3.1, Math.round(y * 50) + Math.round(z * 50) * 0.37 + c[2]) - 0.5) * 2);
       p.setXYZ(i, c[0] + x * r * sx * k, c[1] + y * r * sy * k, c[2] + z * r * sx * k);
     }
-    this.add(g, colour, fall, 1, new THREE.Vector3(...(o.crown ?? c)), o.sway);
+    if (core > 0) this.add(g, colour, fall, 1, crown, o.sway, solid ? 1 : 0.5); else g.dispose();
+    if (solid) return;
+    const seed = c[0] * 7.3 + c[1] * 3.7 + c[2] * 5.1, h = (i: number, k: number): number => wh(i * 1.7 + k * 9.1, seed + k), half = Math.max(0.2, Math.min(1.25, r * 0.54));
+    const n = Math.round(Math.max(12, Math.min(34, (13 * r * r * sx * Math.max(sx, sy)) / (half * half * 4)) * (o.fill ?? 1)));
+    this.cards(Array.from({ length: n }, (_, i) => {
+      /* spread evenly over the ball, a few deeper in */
+      const y = 1 - (2 * (i + 0.5)) / n, a = i * 2.39996 + seed, q = Math.sqrt(1 - y * y), out = new THREE.Vector3(q * Math.cos(a), y, q * Math.sin(a)), d = 0.62 + 0.34 * h(i, 1);
+      const at = new THREE.Vector3(c[0] + out.x * r * sx * d, c[1] + out.y * r * sy * d, c[2] + out.z * r * sx * d);
+      /* the card faces outward, thrown off by up to a quarter turn */
+      const face = out.clone().add(new THREE.Vector3(h(i, 2) - 0.5, h(i, 3) - 0.5, h(i, 4) - 0.5).multiplyScalar(1.7)).normalize(), roll = h(i, 5) * TAU, size = half * (0.8 + 0.45 * h(i, 6));
+      const x0 = new THREE.Vector3(0, 1, 0).cross(face); if (x0.lengthSq() < 1e-4) x0.set(1, 0, 0); x0.normalize();
+      const y0 = face.clone().cross(x0), x = x0.clone().multiplyScalar(Math.cos(roll)).addScaledVector(y0, Math.sin(roll)), up0 = face.clone().cross(x);
+      return { at, x: x.multiplyScalar(size), y: up0.multiplyScalar(size) };
+    }), o.tile ?? 'broad', colour, fall, crown, o.sway, (i) => 0.86 + 0.3 * h(i, 7));
+  }
+  /** hanging strands: tall cards from `top`, one across the other */
+  strands(top: V3, w: number, len: number, turn: number, colour: number, fall: number, crown: V3, sway: number) {
+    this.cards([0, 1].map((i) => {
+      const a = turn + i * 1.25, x = new THREE.Vector3(Math.cos(a), 0, Math.sin(a)).multiplyScalar(w / 2);
+      return { at: new THREE.Vector3(top[0], top[1] - len / 2, top[2]), x, y: new THREE.Vector3(0, len / 2, 0) };
+    }), 'strands', colour, fall, new THREE.Vector3(...crown), sway, (i) => 0.95 + 0.12 * i);
   }
   /** a cone of foliage (a spruce's tier): its rim cut into points, a darker underside */
   tier(y: number, r: number, h: number, colour: number, seg = 9, spin = 0) {
@@ -337,7 +373,25 @@ class TreeKit {
       }
     }
     g.translate(0, y + h / 2, 0);
-    this.add(g, colour, colour, 1, new THREE.Vector3(0, y + h * 0.4, 0));
+    /* the boughs: the sheet's skirt wound round the cone, its lower edge the drooping ends of the sprays */
+    const flat = g.toNonIndexed(), q = flat.getAttribute('position'), t = flat.getAttribute('uv'), card = new Float32Array(q.count * 2), repeats = Math.max(2, Math.round((r * TAU) / 2.6));
+    g.dispose();
+    for (let i = 0; i < q.count; i += 3) {
+      /* a side of the cone takes its own part of the tile, so that no face runs over the tile's edge; the floor is solid and dark */
+      const floor = [0, 1, 2].every((k) => q.getY(i + k) < y + h * 0.12), us = [0, 1, 2].map((k) => t.getX(i + k)), u0 = Math.min(...us), part = Math.floor(u0 * seg) % Math.max(1, Math.round(seg / repeats));
+      for (let k = 0; k < 3; k++) {
+        const span = Math.max(1, Math.round(seg / repeats)), u = ((us[k]! - u0) * seg + part) / span, v = Math.max(0, Math.min(1, (q.getY(i + k) - y) / h));
+        card.set(floor ? [-1, -1] : onSheet('skirt', Math.min(1, u), v), (i + k) * 2);
+      }
+    }
+    if (!flat.getAttribute('position')) return;
+    flat.setAttribute('card', new THREE.BufferAttribute(card, 2));
+    /* without its floor the cone is open below: the next tier's boughs are seen there */
+    const keep: number[] = []; for (let i = 0; i < q.count; i += 3) if (card[i * 2]! >= 0) keep.push(i, i + 1, i + 2);
+    const open = new THREE.BufferGeometry();
+    for (const [name, size, from] of [['position', 3, q.array], ['card', 2, card]] as const) open.setAttribute(name, new THREE.Float32BufferAttribute(keep.flatMap((i) => Array.from({ length: size }, (_, k) => from[i * size + k]!)), size));
+    flat.dispose();
+    this.add(open, colour, colour, 1, new THREE.Vector3(0, y + h * 0.4, 0));
   }
   /** a body of foliage turned on a profile of [radius, height] (a cypress's flame), its surface broken by a hash */
   spindle(profile: [number, number][], colour: number, fall: number, seg = 10, jitter = 0.18) {
@@ -347,8 +401,15 @@ class TreeKit {
       const k = 1 + jitter * (wh(((a % seg) + seg) % seg, Math.round(y * 10)) - 0.5) * 2;
       p.setXYZ(i, x * k, y, z * k);
     }
-    const top = profile[profile.length - 1]![1];
-    this.add(g, colour, fall, 1, new THREE.Vector3(0, top * 0.45, 0));
+    const top = profile[profile.length - 1]![1], heart = new THREE.Vector3(0, top * 0.45, 0);
+    g.scale(0.72, 1, 0.72);
+    this.add(g, colour, fall, 1, heart, undefined, 0.6);
+    /* sprays pressed upward against it */
+    const n = 96, radius = (y: number): number => { let i = 1; while (i < profile.length - 1 && profile[i]![1] < y) i++; const [r0, y0] = profile[i - 1]!, [r1, y1] = profile[i]!; return r0 + (r1 - r0) * Math.max(0, Math.min(1, (y - y0) / Math.max(1e-3, y1 - y0))); };
+    this.cards(Array.from({ length: n }, (_, i) => {
+      const y = profile[0]![1] + (top - profile[0]![1]) * ((i + 0.5) / n) * 0.96, a = i * 2.39996, rr = Math.max(0.12, radius(y) * 0.8), out = new THREE.Vector3(Math.cos(a), 0, Math.sin(a));
+      return { at: new THREE.Vector3(out.x * rr, y, out.z * rr), x: new THREE.Vector3(-out.z, 0, out.x).multiplyScalar(0.42), y: new THREE.Vector3(out.x * 0.12, 0.8, out.z * 0.12) };
+    }), 'needles', colour, fall, heart, undefined, (i) => 0.85 + 0.3 * wh(i, 3));
   }
   /** a blade (a reed's leaf): one narrow triangle, drawn from both sides */
   blade(base: V3, tip: V3, w: number, colour: number, fall: number) {
@@ -357,8 +418,6 @@ class TreeKit {
     g.setAttribute('position', new THREE.Float32BufferAttribute([base[0] - sx, base[1], base[2] - sz, base[0] + sx, base[1], base[2] + sz, ...tip], 3));
     this.add(g, colour, fall, 1);
   }
-  /** foliage of any shape swaying by a fixed weight: a willow's strand sways with the crown it hangs from, not by its own height */
-  hang(g: THREE.BufferGeometry, colour: number, fall: number, crown: V3, sway: number) { this.add(g, colour, fall, 1, new THREE.Vector3(...crown), sway); }
   /** a limb and its branches, `depth` forks deep; the ends of the last are returned (where the clumps go) */
   branch(r: () => number, a: V3, dir: THREE.Vector3, len: number, rad: number, depth: number, colour: number, o: { spread: number; up: number; forks?: number }, tips: V3[]) {
     const b: V3 = [a[0] + dir.x * len, a[1] + dir.y * len, a[2] + dir.z * len];
@@ -379,6 +438,7 @@ class TreeKit {
     g.setAttribute('fall', new THREE.Float32BufferAttribute(this.fall, 3));
     g.setAttribute('sway', new THREE.Float32BufferAttribute(this.sway, 1));
     g.setAttribute('leaf', new THREE.Float32BufferAttribute(this.leaf, 1));
+    g.setAttribute('card', new THREE.Float32BufferAttribute(this.card, 2));
     g.computeBoundingSphere();
     return g;
   }
@@ -388,7 +448,9 @@ const up = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z).norma
 /** a broadleaf: a trunk, limbs forking out from its top, clumps at their ends in leaf, more and finer twigs and a thin haze bare */
 function broadleaf(k: TreeKit, r: () => number, s: Season, o: {
   trunk: number; radius: number; bark: number; limbs: number; limbLen: number; rise: number; depth: number; spread: number; lift: number;
-  clump: number; sy: number; leaf: [number, number]; top?: [number, number]; lean?: number;
+  sy: number; leaf: [number, number]; lean?: number;
+  /** the crown: how high its middle stands, its half breadth and half height; how many clumps make it */
+  crown: [number, number, number, number]; tile?: Tile;
 }) {
   const lean = o.lean ?? 0.04;
   const top: V3 = [lean * o.trunk, o.trunk, 0];
@@ -397,16 +459,25 @@ function broadleaf(k: TreeKit, r: () => number, s: Season, o: {
   for (let i = 0; i < o.limbs; i++) {
     const a = (i / o.limbs) * TAU + r() * 0.8;
     /* bare, the limbs reach where the crown's clumps did */
-    k.branch(r, top, up(Math.cos(a), o.rise * (bare ? 1.4 : 1), Math.sin(a)), o.limbLen * (bare ? 1.3 : 1), o.radius * 0.55, o.depth + (bare ? 1 : 0), o.bark, { spread: o.spread, up: o.lift + (bare ? 0.2 : 0) }, tips);
+    k.branch(r, top, up(Math.cos(a), o.rise * (bare ? 1.4 : 1), Math.sin(a)), o.limbLen * (bare ? 1.3 : 0.72), o.radius * 0.55, o.depth + (bare ? 1 : 0), o.bark, { spread: o.spread, up: o.lift + (bare ? 0.2 : 0) }, tips);
   }
   const [summer, fall] = o.leaf;
-  const crown = new THREE.Vector3(...tips.reduce<V3>((m, t) => [m[0] + t[0] / tips.length, m[1] + t[1] / tips.length, m[2] + t[2] / tips.length], [0, 0, 0]));
   if (bare) {
     /* bare: the limbs and the twigs alone (an opaque haze would read as lumps) */
     return;
   }
-  for (const t of tips) k.clump(t, o.clump * (0.85 + 0.3 * r()), summer, fall, { sy: o.sy, crown: crown.toArray() as V3 });
-  if (o.top) k.clump([crown.x * 0.5, o.top[0], crown.z * 0.5], o.top[1], summer, fall, { sy: o.sy, crown: crown.toArray() as V3 });
+  dome(k, r, o.crown, [lean * o.trunk * 1.5, 0], o.sy, summer, fall, o.tile);
+}
+
+/** a crown as clumps set over a rounded body — fuller below its middle, uneven, with gaps where the sky and the limbs show */
+function dome(k: TreeKit, r: () => number, [cy, rx, ry, n]: [number, number, number, number], [x0, z0]: [number, number], sy: number, summer: number, fall: number, tile?: Tile) {
+  const heart: V3 = [x0, cy - ry * 0.15, z0], size = 0.92 * Math.cbrt((rx * rx * ry) / n) * 1.12;
+  for (let i = 0; i < n; i++) {
+    const y = 0.96 - (1.72 * (i + 0.5)) / n, a = i * 2.39996 + r() * 0.7, q = Math.sqrt(1 - y * y), d = 0.6 + 0.2 * r();
+    k.clump([x0 + Math.cos(a) * q * rx * d, cy + y * ry * (d + 0.06), z0 + Math.sin(a) * q * rx * d], size * (0.85 + 0.35 * r()), summer, fall, { sy, crown: heart, tile, heart: 0 });
+  }
+  /* one dark middle for the whole crown: the light does not fall through, the leaves about it stay loose */
+  k.clump([x0, cy, z0], rx * 0.62, summer, fall, { sy: (ry / rx) * 0.95, crown: heart, heart: 1, jitter: 0.12, fill: 0.01, tile });
 }
 
 /** Each kind's tree, built once at its default height (its own seeded shape); the instances scale, turn and tint it. */
@@ -415,13 +486,13 @@ export function treeGeometry(tree: Tree, season: Season, month = 6): THREE.Buffe
   const [summer, fall] = LEAF[tree], s = EVERGREEN.has(tree) ? 'leaf' : season;
   switch (tree) {
     case 'oak':
-      broadleaf(k, r, s, { trunk: 5.5, radius: 0.55, bark: 0x4e4236, limbs: 4, limbLen: 4.6, rise: 0.6, depth: 1, spread: 0.5, lift: 0.25, clump: 3, sy: 0.75, leaf: [summer, fall], top: [14.5, 3.4] });
+      broadleaf(k, r, s, { trunk: 5.5, radius: 0.55, bark: 0x4e4236, limbs: 4, limbLen: 4.6, rise: 0.6, depth: 1, spread: 0.5, lift: 0.25, sy: 0.8, leaf: [summer, fall], crown: [11, 7.6, 6.6, 19] });
       break;
     case 'lime':
-      broadleaf(k, r, s, { trunk: 5, radius: 0.45, bark: 0x4f4a42, limbs: 5, limbLen: 4.2, rise: 1.3, depth: 1, spread: 0.35, lift: 0.45, clump: 2.7, sy: 0.95, leaf: [summer, fall], top: [16.5, 3] });
+      broadleaf(k, r, s, { trunk: 5, radius: 0.45, bark: 0x4f4a42, limbs: 5, limbLen: 4.2, rise: 1.3, depth: 1, spread: 0.35, lift: 0.45, sy: 0.95, leaf: [summer, fall], crown: [11.6, 5.4, 8.2, 18] });
       break;
     case 'apple':
-      broadleaf(k, r, s, { trunk: 1.3, radius: 0.18, bark: 0x5a4a3c, limbs: 4, limbLen: 1.6, rise: 0.8, depth: 1, spread: 0.6, lift: 0.15, clump: 1.35, sy: 0.72, leaf: [summer, fall], top: [4.2, 1.5], lean: 0.12 });
+      broadleaf(k, r, s, { trunk: 1.3, radius: 0.18, bark: 0x5a4a3c, limbs: 4, limbLen: 1.6, rise: 0.8, depth: 1, spread: 0.6, lift: 0.15, sy: 0.8, leaf: [summer, fall], crown: [3.4, 2.7, 2, 12], lean: 0.12, tile: 'small' });
       if (s !== 'bare') {
         /* fruit from August to October */
         if (month >= 8 && month <= 10) for (let i = 0; i < 14; i++) {
@@ -437,7 +508,7 @@ export function treeGeometry(tree: Tree, season: Season, month = 6): THREE.Buffe
       const tips: V3[] = [];
       k.branch(r, [0.4, 1.6, 0.1], up(0.8, 1, 0.3), 1.6, 0.16, 1, 0x6e6658, { spread: 0.6, up: 0.2 }, tips);
       k.branch(r, [-0.35, 1.5, -0.2], up(-0.8, 1, -0.4), 1.6, 0.15, 1, 0x6e6658, { spread: 0.6, up: 0.2 }, tips);
-      for (const t of tips) k.clump(t, 1.2 + 0.4 * r(), summer, fall, { sy: 0.7, crown: [0, 4, 0], jitter: 0.3 });
+      for (const t of tips) k.clump(t, 1.2 + 0.4 * r(), summer, fall, { sy: 0.7, crown: [0, 4, 0], jitter: 0.3, tile: 'small' });
       break;
     }
     case 'birch': {
@@ -454,8 +525,9 @@ export function treeGeometry(tree: Tree, season: Season, month = 6): THREE.Buffe
         k.branch(r, [0.1, y0, 0], up(Math.cos(a), 0.9, Math.sin(a)), 2.4, 0.08, s === 'bare' ? 2 : 1, 0x6a4f48, { spread: 0.5, up: -0.05 }, tips);
       }
       if (s === 'bare') { for (const t of tips) if (r() < 0.4) k.clump(t, 0.45, 0x5e5450, 0x5e5450, { detail: 0, sy: 1.5, jitter: 0.3, crown: [0, 10, 0] }); break; }
-      for (const t of tips) k.clump([t[0], t[1] - 0.6, t[2]], 1.5 + 0.5 * r(), summer, fall, { sy: 1.35, crown: [0, 10, 0] });
-      k.clump([0.15, 13.8, 0], 1.4, summer, fall, { sy: 1.5, crown: [0, 10, 0] });
+      dome(k, r, [10, 2.9, 5.2, 13], [0.15, 0], 1.15, summer, fall, 'small');
+      /* the hanging ends of the twigs */
+      for (let i = 0; i < 9; i++) { const a = i * 2.39996, d = 1.5 + 1.2 * r(), y = 8 + 2.6 * r(); k.strands([0.15 + Math.cos(a) * d, y, Math.sin(a) * d], 1.3, 2.6 + r(), a, summer, fall, [0.15, y - 0.5, 0], 0.5); }
       break;
     }
     case 'willow': {
@@ -467,12 +539,10 @@ export function treeGeometry(tree: Tree, season: Season, month = 6): THREE.Buffe
         k.branch(r, [0.6, 3.2, 0], up(Math.cos(a), 1.4, Math.sin(a)), 3.4, 0.25, s === 'bare' ? 2 : 1, 0x6b5a40, { spread: 0.45, up: 0.2 }, tips);
       }
       if (s === 'bare') { for (const t of tips) if (r() < 0.4) k.clump(t, 0.6, 0x8a7d5a, 0x8a7d5a, { detail: 0, sy: 1.6, jitter: 0.3, crown: [0.6, 8, 0] }); break; }
-      for (const t of tips) k.clump(t, 2.3 + 0.5 * r(), summer, fall, { sy: 0.8, crown: [0.6, 8.5, 0] });
-      for (let i = 0; i < 12; i++) {
-        const a = (i / 12) * TAU + r() * 0.3, d = 3.6 + r() * 0.8, top = 8.5 + r();
-        const g = new THREE.ConeGeometry(1.1, 5.5, 6, 1, true).translate(0, -2.75, 0);
-        g.translate(0.6 + Math.cos(a) * d, top, Math.sin(a) * d);
-        k.hang(g, summer, fall, [0.6, top - 2.5, 0], 0.9);
+      for (const t of tips) k.clump(t, 2.3 + 0.5 * r(), summer, fall, { sy: 0.8, crown: [0.6, 8.5, 0], tile: 'small' });
+      for (let i = 0; i < 20; i++) {
+        const a = (i / 20) * TAU + r() * 0.3, d = 2.6 + r() * 2.2, top = 9.2 + r() - 0.25 * d;
+        k.strands([0.6 + Math.cos(a) * d, top, Math.sin(a) * d], 2.5, 5.2 + 1.3 * r(), a + Math.PI / 2, summer, fall, [0.6, top - 1, 0], 0.9);
       }
       break;
     }
@@ -502,17 +572,17 @@ export function treeGeometry(tree: Tree, season: Season, month = 6): THREE.Buffe
         const y = 11 + i * 1.5, a = i * 2.4 + r();
         k.branch(r, [0.04 * y, y, 0.02 * y], up(Math.cos(a), 0.35, Math.sin(a)), 2.6 - i * 0.25, 0.09, 0, 0x8a5a3a, { spread: 0, up: 0 }, tips);
       }
-      for (const t of tips) k.clump(t, 1.9, summer, summer, { sy: 0.45, crown: [0.3, 16, 0.1], jitter: 0.3 });
-      k.clump([0.4, 19, 0.2], 1.5, summer, summer, { sy: 0.7, crown: [0.3, 16, 0.1] });
+      for (const t of tips) k.clump(t, 2.3, summer, summer, { fill: 1.5, sy: 0.5, crown: [0.3, 16, 0.1], jitter: 0.3, tile: 'needles' });
+      k.clump([0.4, 18.6, 0.2], 2.1, summer, summer, { fill: 1.3, sy: 0.75, crown: [0.3, 16, 0.1], tile: 'needles' });
       break;
     }
     case 'spruce': {
       k.limb([0, 0, 0], [0, 21.5, 0], 0.32, 0.05, 0x4a3d33, 6);
-      for (let i = 0; i < 7; i++) {
-        const f = i / 7, y = 1.2 + f * 17.5, rr = 3.3 * (1 - f) + 0.55;
-        k.tier(y, rr, 4.4 - f * 1.4, i < 2 ? 0x253b2a : summer, 11, i * 0.7);
+      for (let i = 0; i < 11; i++) {
+        const f = i / 11, y = 0.9 + f * 18.4, rr = 3.5 * (1 - f) ** 0.9 + 0.5;
+        k.tier(y, rr * (0.92 + 0.16 * r()), 4.2 - f * 1.6, i < 3 ? 0x25392a : summer, 12, i * 0.7);
       }
-      k.tier(19.6, 0.5, 2.4, summer, 6);
+      k.tier(19.4, 0.5, 2.6, summer, 8);
       break;
     }
     case 'cypress':
@@ -527,8 +597,8 @@ export function treeGeometry(tree: Tree, season: Season, month = 6): THREE.Buffe
         const a = (i / 3) * TAU + 0.4;
         k.branch(r, [0.8, 6.5, 0], up(Math.cos(a), 1.6, Math.sin(a)), 4.2, 0.2, 1, 0x7b5a45, { spread: 0.65, up: -0.05 }, tips);
       }
-      for (const t of tips) k.clump([t[0], Math.max(t[1], 11.6), t[2]], 2.4 + 0.4 * r(), summer, summer, { sy: 0.38, crown: [0.8, 11, 0] });
-      k.clump([0.8, 12.6, 0], 3, summer, summer, { sy: 0.32, crown: [0.8, 11, 0] });
+      for (const t of tips) k.clump([t[0], Math.max(t[1], 11.6), t[2]], 2.4 + 0.4 * r(), summer, summer, { sy: 0.38, crown: [0.8, 11, 0], tile: 'needles' });
+      k.clump([0.8, 12.6, 0], 3, summer, summer, { sy: 0.32, crown: [0.8, 11, 0], tile: 'needles' });
       break;
     }
     case 'shrub': {
@@ -539,7 +609,7 @@ export function treeGeometry(tree: Tree, season: Season, month = 6): THREE.Buffe
       }
       for (let i = 0; i < 5; i++) {
         const a = (i / 5) * TAU + r(), d = i === 0 ? 0 : 0.55;
-        k.clump([Math.cos(a) * d, 0.55 + 0.45 * r(), Math.sin(a) * d], 0.6 + 0.25 * r(), summer, fall, { sy: 0.85, crown: [0, 0.6, 0] });
+        k.clump([Math.cos(a) * d, 0.55 + 0.45 * r(), Math.sin(a) * d], 0.6 + 0.25 * r(), summer, fall, { sy: 0.85, crown: [0, 0.6, 0], tile: 'small' });
       }
       break;
     }
@@ -620,7 +690,15 @@ export function buildGroves(groves: Grove[], seedScene: string, at: { date?: str
   });
   const group = new THREE.Group();
   group.name = 'Деревья';
-  const uT = { value: 0 }, uWind = { value: new THREE.Vector2(...wind) };
+  const sheet = leafSheet(), uT = { value: 0 }, uWind = { value: new THREE.Vector2(...wind) }, uLeaves = { value: sheet.map };
+  /* the sun's shadow of a tree: cut by the same leaves */
+  const shadow = new THREE.MeshDepthMaterial({ side: THREE.DoubleSide });
+  shadow.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, { uLeaves });
+    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 card; varying vec2 vCard;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvCard = card;');
+    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\n${LEAF_CUT_GLSL}`).replace('#include <map_fragment>', 'leafCut(0.);');
+  };
+  shadow.customProgramCacheKey = () => 'room-tree-shadow';
   const meshes: THREE.InstancedMesh[] = [];
   let triangles = 0;
   for (const [tree, placed] of byKind) {
@@ -631,10 +709,10 @@ export function buildGroves(groves: Grove[], seedScene: string, at: { date?: str
     const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, metalness: 0, side: THREE.DoubleSide, envMapIntensity: 0.25 });
     const own = { uSway: { value: sway }, uFlutter: { value: flutter } };
     material.onBeforeCompile = (shader) => {
-      Object.assign(shader.uniforms, own, { uT, uWind });
+      Object.assign(shader.uniforms, own, { uT, uWind, uLeaves });
       shader.vertexShader = shader.vertexShader
         .replace('#include <common>', `#include <common>
-          attribute vec3 fall; attribute float sway; attribute float leaf; attribute float aFall;
+          attribute vec3 fall; attribute float sway; attribute float leaf; attribute float aFall; attribute vec2 card; varying vec2 vCard;
           uniform float uT, uSway, uFlutter; uniform vec2 uWind;
           varying vec3 vLeafP; varying float vLeaf;
           ${GUST_GLSL}`)
@@ -645,7 +723,7 @@ export function buildGroves(groves: Grove[], seedScene: string, at: { date?: str
           #endif
           vColor.rgb = mix(vColor.rgb, fallC, leaf * aFall);`)
         .replace('#include <begin_vertex>', `#include <begin_vertex>
-          vLeafP = position; vLeaf = leaf;
+          vLeafP = position; vLeaf = leaf; vCard = card;
           /* the wind, turned into the instance's own frame: a lean down the wind with the gust, a slower swing across it, the
              leaves' flutter; the gust reaches a tree later the farther downwind it stands */
           vec3 ip = instanceMatrix[3].xyz;
@@ -664,6 +742,7 @@ export function buildGroves(groves: Grove[], seedScene: string, at: { date?: str
       shader.fragmentShader = shader.fragmentShader
         .replace('#include <common>', `#include <common>
           varying vec3 vLeafP; varying float vLeaf;
+          ${LEAF_CUT_GLSL}
           float lHash(vec3 p) { p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
           float lNoise(vec3 x) {
             vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f);
@@ -673,10 +752,11 @@ export function buildGroves(groves: Grove[], seedScene: string, at: { date?: str
         .replace('#include <color_fragment>', `#include <color_fragment>
           if (vLeaf > .5) {
             float ln = .62 * lNoise(vLeafP * 2.6) + .38 * lNoise(vLeafP * 7.3 + 11.);
-            float rim = 1. - abs(dot(normalize(vNormal), normalize(vViewPosition)));
-            if (ln < smoothstep(.3, 1., rim) * .82 - .04) discard;
-            diffuseColor.rgb *= .6 + .66 * ln;
-          }`);
+            float side = abs(dot(normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))), normalize(vViewPosition)));
+            diffuseColor.rgb *= (.66 + .56 * ln) * leafCut(1.2 * smoothstep(.34, .08, side));
+          }`)
+        /* a leaf is lit as its crown is, whichever of its sides one sees */
+        .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nif (vLeaf > .5) normal = normalize(vNormal);');
     };
     material.customProgramCacheKey = () => 'room-tree';
     const mesh = new THREE.InstancedMesh(geometry, material, placed.length);
@@ -696,6 +776,7 @@ export function buildGroves(groves: Grove[], seedScene: string, at: { date?: str
     mesh.computeBoundingSphere();
     if (mesh.boundingSphere) mesh.boundingSphere.radius += 2;
     mesh.castShadow = tree !== 'reed';
+    mesh.customDepthMaterial = shadow;
     mesh.receiveShadow = true;
     mesh.name = 'Деревья: ' + tree;
     group.add(mesh);
@@ -708,6 +789,7 @@ export function buildGroves(groves: Grove[], seedScene: string, at: { date?: str
     dispose() {
       group.removeFromParent();
       for (const m of meshes) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); m.dispose(); }
+      shadow.dispose(); sheet.drop();
     },
   };
 }
@@ -734,7 +816,9 @@ export function buildOutdoors(data: RoomScene): Outdoors | null {
   const clutter = buildClutter(data.clutter ?? []);
   const roads = buildRoads(data.roads ?? []);
   const smoke = buildSmoke(data.smoke ?? [], wind);
-  if (!water && !groves && !clutter && !roads && !smoke) return null;
+  const { season, k: turned } = seasonOf(data.date, data.lat);
+  const turf = buildTurf(data, wind, season === 'leaf' ? 0 : season === 'bare' ? 1 : turned, GUST_GLSL);
+  if (!water && !groves && !clutter && !roads && !smoke && !turf) return null;
   const group = new THREE.Group();
   group.name = 'Природа и улицы';
   if (water) group.add(water.mesh);
@@ -742,16 +826,17 @@ export function buildOutdoors(data: RoomScene): Outdoors | null {
   if (clutter) group.add(clutter.group);
   if (roads) group.add(roads.mesh);
   if (smoke) group.add(smoke.points);
-  const animated = !!(water || groves || smoke || clutter?.animated);
+  if (turf) group.add(turf.mesh);
+  const animated = !!(water || groves || smoke || turf || clutter?.animated);
   return {
     group,
-    draws: (water ? 1 : 0) + (groves?.draws ?? 0) + (clutter?.draws ?? 0) + (roads ? 1 : 0) + (smoke ? 1 : 0),
+    draws: (water ? 1 : 0) + (groves?.draws ?? 0) + (clutter?.draws ?? 0) + (roads ? 1 : 0) + (smoke ? 1 : 0) + (turf ? 1 : 0),
     light(l) { water?.light(l); clutter?.light(l); smoke?.light(l); },
     update(t) {
-      water?.update(t); groves?.update(t); clutter?.update(t); smoke?.update(t);
+      water?.update(t); groves?.update(t); clutter?.update(t); smoke?.update(t); turf?.update(t);
       return animated || (roads?.fresh() ?? false);
     },
     paint(size) { roads?.paint(size); },
-    dispose() { water?.dispose(); groves?.dispose(); clutter?.dispose(); roads?.dispose(); smoke?.dispose(); group.removeFromParent(); },
+    dispose() { water?.dispose(); groves?.dispose(); clutter?.dispose(); roads?.dispose(); smoke?.dispose(); turf?.dispose(); group.removeFromParent(); },
   };
 }

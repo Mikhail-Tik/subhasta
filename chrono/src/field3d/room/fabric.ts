@@ -14,6 +14,7 @@ import { separateTops } from './layers';
 import { requestSurface, texturesOf } from './surfaces';
 import { buildFeatures } from './baroque';
 import { buildSkyfire, takeFires } from './skyfire';
+import { notePlan, plateauGeometry } from './land';
 
 /** Colour, roughness and metalness of each material, read as 18th–19th-century surfaces: lime plaster, red brick, larch, iron. */
 export const MATERIALS: Record<Material, { color: number; rough: number; metal: number; grain: number }> = {
@@ -143,9 +144,11 @@ function moundGeometry(w: number, h: number, d: number): THREE.BufferGeometry {
 /** The shape of a primitive before its place: built about its centre, turned by its own pitch and roll, set on its base. Shapes
  *  repeat (a colonnade's drums, a façade's windows), so each is built once and kept: positions and normals, non-indexed. */
 const shapes = new Map<string, { pos: Float32Array; nor: Float32Array }>();
+/** a block of turf or earth many metres high and wide is a hill of the country, not a thing with walls */
+const isLand = (p: FabricPart): boolean => p.kind === 'box' && (p.material === 'grass' || p.material === 'earth') && p.size[1] > 8 && Math.min(p.size[0], p.size[2]) > 60;
 function shapeOf(part: FabricPart): { pos: Float32Array; nor: Float32Array } {
   const pc = part as Piece, [w, h, d] = part.size;
-  const key = `${part.kind}|${w}|${h}|${d}|${pc.seg ?? ''}|${pc.taper ?? ''}|${pc.half ? 1 : ''}|${pc.open ? 1 : ''}|${pc.hip ? 1 : ''}|${pc.pitch ?? ''}|${pc.roll ?? ''}`;
+  const key = `${part.kind}|${w}|${h}|${d}|${pc.seg ?? ''}|${pc.taper ?? ''}|${pc.half ? 1 : ''}|${pc.open ? 1 : ''}|${pc.hip ? 1 : ''}|${pc.pitch ?? ''}|${pc.roll ?? ''}|${isLand(part) ? 'land' : ''}`;
   const hit = shapes.get(key);
   if (hit) return hit;
   const seg = pc.seg ?? 20;
@@ -157,7 +160,7 @@ function shapeOf(part: FabricPart): { pos: Float32Array; nor: Float32Array } {
     case 'pyramid': g = new THREE.ConeGeometry(Math.SQRT1_2, h, 4, 1).rotateY(Math.PI / 4).scale(w, 1, d); break;
     case 'dome': g = new THREE.SphereGeometry(w / 2, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, (2 * h) / w, d / w).translate(0, -h / 2, 0); break;
     case 'mound': g = moundGeometry(w, h, d).translate(0, -h / 2, 0); break;
-    default: g = new THREE.BoxGeometry(w, h, d);
+    default: g = isLand(part) ? plateauGeometry(w, h, d) : new THREE.BoxGeometry(w, h, d);
   }
   const flat = g.index ? g.toNonIndexed() : g;
   if (pc.pitch) flat.rotateX((pc.pitch * Math.PI) / 180);
@@ -358,6 +361,10 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: RoomScene['v
 varying vec3 vGroundP;
 ${name === 'grass' ? '#define GROUND_GRASS' : ''}
 ${GROUND_NOISE}`);
+            /* the ground is not a table: the light falls on it as on soft swells, seen from near and from far */
+        if (name === 'grass' || name === 'earth') shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+{ vec2 q = vGroundP.xz * .06; float e = .35, h0 = gNoise(q);
+  normal = normalize(normal - ${name === 'grass' ? '.34' : '.2'} * (viewMatrix * vec4(gNoise(q + vec2(e, 0.)) - h0, 0., gNoise(q + vec2(0., e)) - h0, 0.)).xyz); }`);
       } else if (glows) {
         shader.vertexShader = shader.vertexShader
           .replace('#include <common>', '#include <common>\nattribute float glow;\nvarying float vGlow;\nvarying vec3 vWorldDir;')
@@ -408,11 +415,15 @@ ${GROUND_NOISE}`);
     group.add(mesh);
     return mesh;
   };
+  const plan = new Map<Material, THREE.BufferGeometry>();
   for (const [name, list] of byMaterial) {
     const geometry = mergeGeometries(list, false)!;
     list.forEach((g) => g.dispose());
     meshOf(name, geometry, name);
+    plan.set(name, geometry);
   }
+  /* what is turf here and what lies on it, for the standing grass; a palace's garden is mown and laid out: none there */
+  if (!built?.groups.length) notePlan(fabric, plan);
   /* near and far detail: one mesh a material a group, shown by the eye's distance to the group's box */
   const lods: { far: number; box: THREE.Box3; near: THREE.Object3D[]; farParts: THREE.Object3D[] }[] = [];
   for (const g of built?.groups ?? []) {
