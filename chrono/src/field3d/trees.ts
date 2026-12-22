@@ -12,6 +12,7 @@
    shoots on the ploughed field, long grass on the balks. It sways with the battle's time. One draw call. */
 import * as THREE from 'three';
 import { AIR_GLSL } from './common';
+import { BrookWindow, type Near } from './brook';
 import { STRIP_GLSL, type Cover } from './cover';
 import type { Ground } from './ground';
 import { NOISE, OPEN_TONE_GLSL } from './materials';
@@ -207,7 +208,7 @@ export class Trees {
         else if (t < nWood + nBush + nYoung) { kind = r3 < 0.65 ? 2 : 3; height = 6 + 5 * r3; }
         else if (t >= total - nGarden) { if (!c.inOrchard(x, z)) continue; kind = 4; height = 5 + 3 * r3; }
         else { kind = r3 < 0.6 ? 2 : 5; height = kind === 2 ? 12 + 8 * r3 : 5 + 4 * r3; }
-        if (g.waterAt(x, z) > 0.4) continue;   /* a town's river (field3d/river.ts) */
+        if (g.waterAt(x, z) > 0.4 || (g.brooks && g.brooks.near(x, z) < 0.8) || (g.lanes && g.lanes.near(x, z) < 1.2)) continue;   /* a town's river (field3d/river.ts), a field's brook (field3d/brook.ts), a road */
         out.push(x, z, height, kind + 0.01 + hash(k * 3.3, t) * 0.98);
       }
     }
@@ -233,6 +234,8 @@ ${GROUND_GLSL}
 uniform vec3 uEye; uniform float uTime; uniform vec2 uOrigin; uniform float uSpacing; uniform float uN; uniform vec4 uGrid;
 /* a town's plan, as the ground's paint reads it (field3d/ground.ts), the rivers' marks, and a road to its gate: x, from z, to z, half its breadth */
 uniform sampler2D uCity; uniform vec4 uCityRect; uniform float uCityOn; uniform sampler2D uCover; uniform vec4 uLane;
+/* the brooks round the eye (field3d/brook.ts BrookWindow): metres from the water's edge, −4…+4 as 0…1 */
+uniform sampler2D uBrook; uniform vec4 uBrookRect;
 attribute float aBlade;
 varying vec3 vW; varying vec3 vC; varying float vT;
 float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -271,6 +274,13 @@ void main() {
       if (abs(xz.x - uLane.x) < uLane.w && xz.y > uLane.y && xz.y < uLane.z) h = 0.0;
     }
     h *= 1.0 - smoothstep(.004, .02, textureLod(uCover, ((xz - uGrid.xy) / uGrid.zw + 0.5) / vec2(textureSize(uCover, 0)), 0.0).g);
+  }
+  vec2 buv = (xz - uBrookRect.xy) / uBrookRect.zw;
+  if (buv.x > 0.0 && buv.y > 0.0 && buv.x < 1.0 && buv.y < 1.0) {
+    vec2 by = textureLod(uBrook, buv, 0.0).rg * 8.0 - 4.0;
+    h *= smoothstep(-1.2, .3, by.y);   /* a road of the plan: a fringe of grass at its edge, none in the ruts */
+    float shore = by.x, sedge = (1.0 - smoothstep(.7, 2.7, shore)) * smoothstep(.3, .6, n2(xz * .7) * .65 + h1(cellW * 1.9) * .35);
+    h = shore < -0.1 ? 0.0 : mix(h * smoothstep(-.1, .5, shore), .95, sedge); c = mix(c, vec3(.33, .43, .19), sedge); stiff = mix(stiff, .45, sedge);
   }
   h *= (0.7 + 0.6 * h1(cellW * 1.3)) * (1.0 - smoothstep(uN * uSpacing * 0.28, uN * uSpacing * 0.48, dist));
   /* the cell's stalks: each at its own place in the cell, upright, a little bent; the wind bends them with the battle's time */
@@ -311,18 +321,21 @@ export class Grass {
   readonly uniforms: Record<string, THREE.IUniform>;
 
   /** `town`: the ground's own uniforms of a town's plan and of its rivers (the same objects, so the plan arrives here as it loads there) */
-  constructor(shared: Record<string, THREE.IUniform>, land: THREE.Texture, grid: THREE.Vector4, town: Record<'uCity' | 'uCityRect' | 'uCityOn' | 'uCover', THREE.IUniform>, readonly n = 190, readonly spacing = 0.36) {
+  constructor(shared: Record<string, THREE.IUniform>, land: THREE.Texture, grid: THREE.Vector4, town: Record<'uCity' | 'uCityRect' | 'uCityOn' | 'uCover', THREE.IUniform>, readonly n = 190, readonly spacing = 0.36, brooks: Near | null = null, lanes: Near | null = null) {
+    this.brook = new BrookWindow(brooks ?? { near: () => 4 }, lanes);
     const pos: number[] = [], blade: number[] = [];
     for (let b = 0; b < 6; b++) { pos.push(-1, 0, 0, 1, 0, 0, 0, 1, 0); blade.push(b, b, b); }
     this.geometry.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     this.geometry.setAttribute('aBlade', new THREE.Float32BufferAttribute(blade, 1));
     this.geometry.instanceCount = n * n;
     this.uniforms = { ...shared, uLand: { value: land }, uGrid: { value: grid }, uOrigin: { value: new THREE.Vector2() }, uSpacing: { value: spacing }, uN: { value: n },
-      uCity: town.uCity, uCityRect: town.uCityRect, uCityOn: town.uCityOn, uCover: town.uCover, uLane: { value: new THREE.Vector4() } };
+      uCity: town.uCity, uCityRect: town.uCityRect, uCityOn: town.uCityOn, uCover: town.uCover, uLane: { value: new THREE.Vector4() },
+      uBrook: { value: this.brook.tex }, uBrookRect: { value: this.brook.rect } };
     this.mesh = new THREE.Mesh(this.geometry, new THREE.ShaderMaterial({ vertexShader: GRASS_VS, fragmentShader: GRASS_FS, uniforms: this.uniforms, side: THREE.DoubleSide }));
     this.mesh.frustumCulled = false;
   }
 
+  private readonly brook: BrookWindow;
   /** the share of the square drawn (1 all, 0 none): lighter devices draw a smaller square */
   share = 1;
   setShare(k: number): void {
@@ -335,7 +348,8 @@ export class Grass {
   update(eye: THREE.Vector3, above: number): void {
     (this.uniforms.uOrigin!.value as THREE.Vector2).set(eye.x, eye.z);
     this.mesh.visible = above < 60 && this.share > 0;
+    if (this.mesh.visible) this.brook.follow(eye.x, eye.z);
   }
 
-  dispose(): void { this.geometry.dispose(); (this.mesh.material as THREE.Material).dispose(); }
+  dispose(): void { this.geometry.dispose(); (this.mesh.material as THREE.Material).dispose(); this.brook.dispose(); }
 }

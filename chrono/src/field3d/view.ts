@@ -31,11 +31,12 @@ import { sight } from './sight';
 import { AIR_GLSL, type Air, airOf, dayOfYear, localSun, MATERIAL, skyDome } from './common';
 import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec } from './crowd';
 import { ARMY_NOTES, Army } from './army';
+import { brookGeometry, BrookMap, brookMaterial, courses, crossings, townBrooks } from './brook';
 import { builtFrom, CityCut, fireGlow } from './citycut';
 import { bodiesOf } from './cut';
 import { Director } from './director';
 import { Cover } from './cover';
-import { Ground, groundBytes, type GroundManifest, ShadowMap, type Stream, TERRAIN_FS, TERRAIN_VS } from './ground';
+import { Ground, groundBytes, type GroundManifest, ShadowMap, TERRAIN_FS, TERRAIN_VS } from './ground';
 import { Narrator, type Voice } from './narrator';
 import { Post } from './post';
 import { preference, remember, Resolution, tiers, type Quality } from './shared/quality';
@@ -473,8 +474,12 @@ export class FieldView {
       uFog: u.uFog!, uFogDensity: u.uFogDensity!, uEye: u.uEye!, uShade: u.uShade!, uShadeOn: u.uShadeOn!, uTime: u.uTime!, ...airOfCrowd(u),
     };
     this.light = lightShared;
+    const run = s ? courses(g.streams(s)) : [], brooks = this.plan?.city ? townBrooks(run, this.plan.city.blocks) : run;
+    const roads = (this.plan?.roads ?? []).map((r) => ({ pts: r.pts, width: r.id.startsWith('new') ? 12 : 8 }));
+    g.brooks = new BrookMap(brooks);
+    g.lanes = roads.length ? new BrookMap(roads.map((r) => ({ pts: r.pts, half: r.pts.map(() => r.width / 2) }))) : null;
     this.trees = new Trees(g, cover, lightShared, 1100);
-    this.grass = new Grass(lightShared, cover.tex, g.grid, terrainUniforms);
+    this.grass = new Grass(lightShared, cover.tex, g.grid, terrainUniforms, undefined, undefined, g.brooks, g.lanes);
     this.scene.add(this.trees.mesh, this.grass.mesh);
     this.trees.mesh.layers.enable(CASTS);
     this.persons = new Persons({ battle: this.o.battle, ix: this.o.ix, heightAt: (x, z) => g.heightAt(x, z), toLocal: (la, ln) => g.toLocal(la, ln), facing: (x, z, side) => this.facing(x, z, side), shared: lightShared });
@@ -496,7 +501,7 @@ export class FieldView {
       const villages: Village[] = (this.plan?.villages ?? []).map((v) => ({ x: v.x, z: v.z, houses: v.houses ?? 14, church: v.church, stone: v.stone, town: v.town, yaw: roadsNear(v.x, v.z) }));
       this.villages = villages;
       /* a fortress wall and its towers, where the plan's file lays them on this ground (Smolensk, the Kremlin) */
-      const wg = buildWorks(g, works, villages, this.plan?.masonry ?? null), wm = worksMaterial(lightShared);
+      const wg = buildWorks(g, works, villages, this.plan?.masonry ?? null, crossings(brooks, roads)), wm = worksMaterial(lightShared);
       this.worksGeo = wg;
       const worksMesh = new THREE.Mesh(wg, wm);
       worksMesh.layers.enable(CASTS);
@@ -567,11 +572,11 @@ export class FieldView {
           this.trees?.setRadius(this.trees.radius);
         }
       }
-      if (this.plan?.roads.length) {
-        const rg = buildRoads(g, this.plan.roads.map((r) => ({ pts: r.pts, width: r.id.startsWith('new') ? 12 : 8 }))), rm = roadMaterial({ ...lightShared, uRainFilm: terrainUniforms.uRainFilm });
-        const roads = new THREE.Mesh(rg, rm);
-        roads.renderOrder = 1;
-        this.scene.add(roads);
+      if (roads.length) {
+        const rg = buildRoads(g, roads), rm = roadMaterial({ ...lightShared, uRainFilm: terrainUniforms.uRainFilm });
+        const road = new THREE.Mesh(rg, rm);
+        road.renderOrder = 1;
+        this.scene.add(road);
         this.owned.push(rg, rm);
       }
     }
@@ -599,9 +604,9 @@ export class FieldView {
     const lineMat = this.lineMaterial();
     this.owned.push(lineMat);
     if (s) {
-      const water = new THREE.Mesh(this.ribbons(g.streams(s).map((w: Stream) => ({ pts: w.pts, width: 0.55 + w.cls * 0.14, colour: new THREE.Color('#2f4d68'), lift: 0.25 }))), lineMat);
+      const wet = brookMaterial(lightShared), water = new THREE.Mesh(brookGeometry(g, brooks), wet);
       water.renderOrder = 1; water.frustumCulled = false;
-      this.owned.push(water.geometry);
+      this.owned.push(water.geometry, wet);
       this.scene.add(water);
     }
     this.trailMesh = new THREE.Mesh(new THREE.BufferGeometry(), lineMat);
@@ -1393,15 +1398,13 @@ export class FieldView {
           w.xz += aOff * max(0.3, d * 0.0009);
           vW = w.xyz; vD = d;
           gl_Position = projectionMatrix * viewMatrix * w; }`,
-      /* aAlong: the distance along a dashed road; -2 an arrow; -1 a watercourse. Roads and arrows are the map's signs: they fade
-         away under the eye (a man on the field sees the field), watercourses only right at his feet */
+      /* aAlong: the distance along a dashed road; -2 an arrow. They are the map's signs: they fade away under the eye (a man on
+         the field sees the field). The watercourses are water: field3d/brook.ts */
       fragmentShader: `varying vec3 vC; varying float vA; varying vec3 vW; varying float vD; uniform vec3 uFog; uniform float uFogDensity; uniform vec3 uEye;
         ${AIR_GLSL}
         void main(){ if (vA >= 0.0 && fract(vA / max(34.0, vD * 0.012)) > 0.55) discard;
           vec3 c = inAir(vC, vW, vD);
-          bool sign = vA >= 0.0 || vA < -1.5;
-          float a = sign ? smoothstep(90.0, 320.0, vD) : smoothstep(8.0, 40.0, vD);
-          gl_FragColor = vec4(c, 0.88 * a); }`,
+          gl_FragColor = vec4(c, 0.88 * smoothstep(90.0, 320.0, vD)); }`,
       transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4,
     });
   }

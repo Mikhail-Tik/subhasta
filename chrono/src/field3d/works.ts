@@ -46,7 +46,9 @@ class Mesh {
   quad(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, d: THREE.Vector3, rgb: [number, number, number], k: number): void { this.tri(a, b, c, rgb, k); this.tri(a, c, d, rgb, k); }
 }
 
-export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'waterAt'>>, works: Work[], villages: Village[], masonry: Masonry | null = null): THREE.BufferGeometry {
+export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'waterAt'>>, works: Work[], villages: Village[], plan: Masonry | null = null, crossings: { x: number; z: number; to: { x: number; z: number }; w: number }[] = []): THREE.BufferGeometry {
+  /* the log bridges of the plan's roads (field3d/brook.ts) stand among its buildings */
+  const masonry: Masonry | null = crossings.length ? { ...(plan ?? { walls: [], towers: [], buildings: [] }), buildings: [...(plan?.buildings ?? []), ...crossings.map((c) => ({ kind: 'bridge' as const, name: '', yaw: 0, l: 0, h: 0, ...c }))] } : plan;
   const m = new Mesh();
   const V = (x: number, y: number, z: number): THREE.Vector3 => new THREE.Vector3(x, y, z);
   /* a rampart along a polyline: a trapezoid in section, its outer side to the front, the ditch a dark band before it */
@@ -404,10 +406,16 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
           return { x: e.x + ux * s * d, z: e.z + uz * s * d };
         };
         const e0 = shore(b, -1), e1 = shore(b.to, 1), dxx = e1.x - e0.x, dzz = e1.z - e0.z, len = Math.hypot(dxx, dzz), yaw = Math.atan2(dzz, dxx), n = Math.max(2, Math.round(len / 28));
-        const top = Math.max(g.heightAt(e0.x, e0.z), g.heightAt(e1.x, e1.z)) + 1.5, low = Math.min(g.heightAt(e0.x + dxx / 2, e0.z + dzz / 2), top - 6) - 2;
-        const stone = b.h > 0;
-        boxOn(e0.x + dxx / 2, e0.z + dzz / 2, yaw, -len / 2, len / 2, -b.w / 2, b.w / 2, 0, top - 1.6, top, stone ? WHITE : PLANK, stone ? 3 : 1);
-        for (let i = 1; i < n; i++) boxOn(e0.x + (dxx * i) / n, e0.z + (dzz * i) / n, yaw, -2.2, 2.2, -b.w / 2 - 1.5, b.w / 2 + 1.5, 0, low, top - 1.6, stone ? WHITE : LOGS, stone ? 3 : 1);
+        const top = Math.max(g.heightAt(e0.x, e0.z), g.heightAt(e1.x, e1.z)) + (len < 45 ? 0.7 : 1.5), low = Math.min(g.heightAt(e0.x + dxx / 2, e0.z + dzz / 2), top - 6) - 2;
+        const stone = b.h > 0, thick = len < 45 ? 0.4 : 1.6;
+        boxOn(e0.x + dxx / 2, e0.z + dzz / 2, yaw, -len / 2, len / 2, -b.w / 2, b.w / 2, 0, top - thick, top, stone ? WHITE : PLANK, stone ? 3 : 1);
+        for (let i = 1; i < n; i++) { const t = len < 45 ? 0.3 : 2.2, o = len < 45 ? 0.2 : 1.5; boxOn(e0.x + (dxx * i) / n, e0.z + (dzz * i) / n, yaw, -t, t, -b.w / 2 - o, b.w / 2 + o, 0, low, top - thick, stone ? WHITE : LOGS, stone ? 3 : 1); }
+        /* a small one of logs: a rail on posts at either side */
+        if (len < 45 && !stone) for (const s of [-1, 1]) {
+          const y = s * (b.w / 2 - 0.12), mx = e0.x + dxx / 2, mz = e0.z + dzz / 2, posts = Math.max(3, Math.round(len / 2.6));
+          boxOn(mx, mz, yaw, -len / 2, len / 2, y - 0.06, y + 0.06, 0, top + 0.86, top + 1, LOGS, 1);
+          for (let i = 0; i <= posts; i++) { const at = -len / 2 + 0.1 + ((len - 0.2) * i) / posts; boxOn(mx, mz, yaw, at - 0.07, at + 0.07, y - 0.07, y + 0.07, 0, top, top + 0.86, LOGS, 1); }
+        }
         /* the way up at either end: a filled ramp to the deck, so that no bridge ends in the air (a scheme, as the spans are) */
         for (const [e, s] of [[e0, -1], [e1, 1]] as const) {
           const rise = top - g.heightAt(e.x, e.z), run = Math.min(40, Math.max(8, rise * 7)), hw = b.w / 2, rgb = stone ? WHITE : LOGS;
@@ -567,8 +575,10 @@ export function castleCut(masonry: Masonry | null): { data: Uint8Array; n: numbe
 }
 
 export function worksMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMaterial {
+  /* the solids' faces are wound by hand, not all of them outwards (the villages' houses and churches were seen inside out): both sides
+     are drawn and the normal is turned to the eye */
   return new THREE.ShaderMaterial({
-    uniforms: shared,
+    uniforms: shared, side: THREE.DoubleSide,
     vertexShader: /* glsl */ `attribute vec3 color; attribute float aKind; varying vec3 vC; varying vec3 vN; varying vec3 vW; varying float vK;
       void main() { vC = color; vN = normal; vK = aKind; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
     fragmentShader: /* glsl */ `
@@ -581,6 +591,7 @@ export function worksMaterial(shared: Record<string, THREE.IUniform>): THREE.Sha
       float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
       void main() {
         vec3 n = normalize(vN), c = vC;
+        if (dot(n, uEye - vW) < 0.0) n = -n;
         float d = length(vW - uEye), near_ = 1.0 - smoothstep(30.0, 400.0, d);
         if (vK < 0.5) c *= 0.85 + 0.3 * n2(vW.xz * 0.7) * near_ + 0.1 * n2(vW.xz * 0.08);                  /* clods of earth */
         else if (vK < 1.5) c *= 1.0 - 0.28 * near_ * smoothstep(0.35, 0.5, abs(fract(vW.y / 0.24) - 0.5));  /* log courses */
@@ -620,7 +631,7 @@ export function buildRoads(g: Ground, roads: { pts: { x: number; z: number }[]; 
       const a = pts[k]!, b = pts[k + 1]!, len = Math.hypot(b.x - a.x, b.z - a.z) || 1, nx = -(b.z - a.z) / len, nz = (b.x - a.x) / len;
       const v = (p: { x: number; z: number }, s: number): [number, number, number] => { const x = p.x + nx * w * s, z = p.z + nz * w * s; return [x, g.heightAt(x, z) + 0.14, z]; };
       const quad: [number, number, number, number][] = [];
-      for (const [p, s] of [[a, -1], [b, -1], [b, 1], [a, -1], [b, 1], [a, 1]] as [{ x: number; z: number }, number][]) { const q = v(p, s); quad.push([q[0], q[1], q[2], s]); }
+      for (const [p, s] of [[a, -1], [b, 1], [b, -1], [a, -1], [a, 1], [b, 1]] as [{ x: number; z: number }, number][]) { const q = v(p, s); quad.push([q[0], q[1], q[2], s]); }
       for (const q of quad) { pos.push(q[0], q[1], q[2]); side.push(q[3]); }
     }
   }

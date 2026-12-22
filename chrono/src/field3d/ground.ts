@@ -234,6 +234,10 @@ export class Ground {
     if (this.river && fitBanks(this.h, this.river)) this.heightTex.needsUpdate = true;
   }
 
+  /** the brooks of the place (field3d/brook.ts BrookMap), for what must not stand in them */
+  brooks: { near(x: number, z: number): number } | null = null;
+  /** the plan's roads, the same way: metres from a road's edge */
+  lanes: { near(x: number, z: number): number } | null = null;
   /** how much of a point is the town's river, 0..1: its edge is at EDGE (field3d/river.ts); 0 where no river is fitted */
   waterAt(x: number, z: number): number {
     const s = this.river?.share, c = this.cols;

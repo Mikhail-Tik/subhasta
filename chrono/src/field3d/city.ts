@@ -976,9 +976,12 @@ export class City {
   /** a footprint in the river or at its very edge: the plan's quarters and the survey's river do not agree to the metre, and no house
    *  of the reconstruction is built in the water (field3d/river.ts) */
   private wet(foot: number[], x: number, z: number): boolean {
-    if (!this.g.river) return false;
-    if (this.g.waterAt(x, z) > DRY) return true;
-    for (let i = 0; i < foot.length; i += 2) if (this.g.waterAt(foot[i]!, foot[i + 1]!) > DRY) return true;
+    const g = this.g, b = g.brooks;
+    if (!g.river && !b) return false;
+    const at = (px: number, pz: number): boolean => g.waterAt(px, pz) > DRY || (b !== null && b !== undefined && b.near(px, pz) < 1);
+    if (at(x, z)) return true;
+    /* the corners, and halfway to the middle: a brook is narrower than a house */
+    for (let i = 0; i < foot.length; i += 2) if (at(foot[i]!, foot[i + 1]!) || at((foot[i]! + x) / 2, (foot[i + 1]! + z) / 2)) return true;
     return false;
   }
   /** whether a footprint (x, z pairs) overlaps anything already standing, or the river */
