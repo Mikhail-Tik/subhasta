@@ -8,6 +8,9 @@ import { City } from '../src/field3d/city';
 import { Ground, readGrounds } from '../src/field3d/ground';
 import { readPlan } from '../src/field3d/plan1812';
 import { groundOf, planOf, relief } from './relief';
+import { units } from './pace';
+/* a town's build in reference works: set at about twice the slowest measured, so a build four times slower fails */
+const CITY_UNITS = 60;   // Moscow ≈ 28, Smolensk ≈ 12.5 here (22 Dec 2026)
 
 const read = (f: string): unknown => relief(f);
 /* the same town on every load: the builder is a pure function of the plan, so two builds of a part of the plan — its first quarters,
@@ -36,12 +39,13 @@ for (const id of ['moscow', 'smolensk']) {
     const t0 = Date.now();
     const city = new City(g, plan.city!, plan.masonry, new THREE.MeshBasicMaterial(), shared);
     const ms = Date.now() - t0;
+    const u = units(ms);   // in reference works (tests/pace.ts), the reference timed now, beside the build
     const mesh = city.group.children[0] as THREE.Mesh;
     it('stands on the plan and is built within the budget', () => {
       expect(plan.city).toBeTruthy();
       expect(city.stats.houses).toBeGreaterThan(id === 'moscow' ? 2000 : 150);
       expect(city.stats.tris).toBeLessThan(1_300_000);   /* the houses ≈ 0.94 M in Moscow, their yards ≈ 0.27 M more */
-      expect(ms).toBeLessThan(15000);
+      expect(u).toBeLessThan(CITY_UNITS);
       expect(city.group.children.length).toBeLessThanOrEqual(2);   /* the town and the water: two draw calls */
     });
     it('is the same town on every load', () => expect(twice(g, plan)).toBe(true));

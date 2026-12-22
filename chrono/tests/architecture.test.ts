@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { LIT_GLOW, PANE_GLOW, PRIMITIVES, expandArchitecture, type Piece } from '../src/field3d/room/architecture';
 import { MATERIALS, partGeometry } from '../src/field3d/room/fabric';
 import { paintSurface } from '../src/field3d/room/textures';
+import { timed, units } from './pace';
 import type { FabricPart } from '../src/types/sandbox';
 
 const house: FabricPart = {
@@ -167,9 +168,9 @@ describe('the new painted surfaces', () => {
       expect(mean).toBeGreaterThan(40);
       expect(sd).toBeGreaterThan(4);               // not one flat colour
       expect(tilt / 4096).toBeGreaterThan(2);       // the normal map has relief
-      const t0 = performance.now();
-      paintSurface(kind, 1024);
-      expect(performance.now() - t0).toBeLessThan(2500);
+      /* 4.4–5.8 reference works here (tests/pace.ts); 12 holds on a loaded machine and fails a code four times slower */
+      const u = units(timed(() => paintSurface(kind, 1024), 2));
+      expect(u).toBeLessThan(12);
     }
   });
 });
