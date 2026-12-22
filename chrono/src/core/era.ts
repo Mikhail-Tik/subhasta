@@ -15,7 +15,7 @@ import type {
 import { hoursOf, isoToJdn } from './calendar';
 import { type Epoch, readEpoch } from './epoch';
 import { type LatLng, type Vec3, EARTH_KM, angleBetween, clamp, distanceKm, lerp, llToVec, normalize, slerp, vecToLl } from './math';
-import { type BattleEntry, type EraCore, type EventEntry, type NodeEntry, type PersonEntry, type Shelf, type ShelfName, type StopEntry, SHELF_NAMES, inventoryOf, putShelf } from './shelves';
+import { type BattleEntry, type EraCore, type EventEntry, type NodeEntry, type PersonEntry, type Shelf, type ShelfName, type StopEntry, SHELF_NAMES, inventoryOf, openInventory, putShelf } from './shelves';
 
 /** A scene on the timeline. */
 export interface BeatKey {
@@ -336,7 +336,7 @@ export function indexEra(pkg: HistoricalEraPackage, supply?: ShelfSupply, epochR
     };
   };
   /* the inventory, whole from the start */
-  const inv = supply?.core.inventory ?? inventoryOf(pkg);
+  const inv = supply ? openInventory(supply.core.inventory) : inventoryOf(pkg);
   const byDate = (a: EventEntry, b: EventEntry): number => isoToJdn(a.date.start) - isoToJdn(b.date.start) || a.id.localeCompare(b.id);
   const roster = new Map(inv.people.map((p) => [p.id, p])), events = [...inv.events].sort(byDate), fields = new Map(inv.battles.map((b) => [b.id, b]));
   const gridEntries = chapters.map((c) => inv.nodes.filter((n) => n.chapterId === c.id).sort(gridOrder));

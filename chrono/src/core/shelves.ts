@@ -66,12 +66,30 @@ export type NodeEntry = Pick<SynchronyNode, 'id' | 'chapterId' | 'regionId' | 'd
 /** A battle drawn by the hour: its name, day, place, the sides on its field and how many phases the sources give it. */
 export type BattleEntry = Pick<TacticalBattle, 'id' | 'name' | 'chapterId' | 'date' | 'centre' | 'extentKm'> & { sides: FactionId[]; phases: number };
 export interface Inventory { people: PersonEntry[]; events: EventEntry[]; nodes: NodeEntry[]; battles: BattleEntry[] }
+/** A document of the inventory as the core's file holds it: a row, not an object (the grid has hundreds; their keys were a tenth of
+ *  the first screen's core). [id, chapter, region, first day, precision, last day or '', 1 when written later]. */
+export type NodeRow = [string, string, string, string, string, string?, 1?];
+/** The inventory as the core's file holds it. */
+export type PackedInventory = Omit<Inventory, 'nodes'> & { nodes: NodeRow[] };
+export function packInventory(inv: Inventory): PackedInventory {
+  return { ...inv, nodes: inv.nodes.map((n) => {
+    const row: NodeRow = [n.id, n.chapterId, n.regionId, n.date.start, n.date.precision];
+    if (n.date.end || n.later) row.push(n.date.end ?? '');
+    if (n.later) row.push(1);
+    return row;
+  }) };
+}
+export function openInventory(inv: PackedInventory): Inventory {
+  return { ...inv, nodes: inv.nodes.map(([id, chapterId, regionId, start, precision, end, later]) => ({
+    id, chapterId, regionId, date: { start, precision, ...(end ? { end } : {}) } as NodeEntry['date'], ...(later ? { later: true } : {}),
+  })) };
+}
 
 /** The core file of a cartridge. */
 export interface EraCore {
   /** the cartridge without its shelves' fields, but for the copies of the documents its scenes quote */
   cartridge: Record<string, unknown>;
-  inventory: Inventory;
+  inventory: PackedInventory;
   /** every source of the cartridge, in the cartridge's order, with the shelf that carries it ('' — the core) */
   library: [string, ShelfName | ''][];
   /** what lies beside the cartridge and is not of its schema: the measured grounds (relief files, how they were made) */
@@ -158,7 +176,7 @@ export function cutCartridge(whole: Record<string, unknown>): { core: EraCore; s
   return {
     core: {
       cartridge,
-      inventory: inventoryOf(whole as Parameters<typeof inventoryOf>[0]),
+      inventory: packInventory(inventoryOf(whole as Parameters<typeof inventoryOf>[0])),
       library: all.map((s) => [s.id, carrier.get(s.id) ?? '']),
     },
     shelves,
