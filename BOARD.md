@@ -310,7 +310,8 @@
 - status: claimed
 - owner: codex-fable · 2026-12-22 UTC
 - branch: `codex-fable/F-5-ways-in-and-out`
-- files: `globe/stage.ts`, `field3d/room/arrival.ts`, `field3d/cityVisit.ts`, `main.ts` (общий)
+- files: `globe/stage.ts`, `field3d/room/arrival.ts`, `field3d/cityVisit.ts`, `main.ts` (общий); ещё `globe/flight.ts` (новый: кривые пике и
+  подъёма, вынесены из `stage.ts`) и `tests/globe-flight.test.ts` (новый)
 - note: находка K-06: кривая сейчас только у сцен 1:1 (`main.ts:1033-1049`); пилот и поле входят сменой кадра
   (`main.ts:1190-1204`, `:462`, `:483`), выход с поля — тоже (`main.ts:508-516`).
 - accept: каждый переход — кривая с подъёмом посередине (`CLAUDE.md` §3), без резких прыжков камеры и чёрных кадров;
