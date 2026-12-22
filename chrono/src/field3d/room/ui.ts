@@ -6,6 +6,7 @@ import type { Lens, RoomItem, RoomScene, Sourced } from '../../types/sandbox';
 import { LENSES, LENS_NAMES } from '../../types/sandbox';
 import type { Horizon, SandboxState } from '../../core/sandbox';
 import { eggsFound, questStep } from '../../core/sandbox';
+import { controlsOf } from '../shared/keys';
 /* the styles travel inside the scene's script: one file fewer in the preview artifact */
 import css from './room.css?inline';
 
@@ -144,11 +145,13 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
   sound.setAttribute('aria-pressed', 'false');
   const same = button('', 'В это же время', 'В это же время', () => open('same'));
   const src = button('', 'Источник +', 'Источники сцены', () => open('sources'));
+  /* «Управление»: the keys and the gestures of this place, from the page's one table (field3d/shared/keys.ts) */
+  const hands = button('', 'Управление', 'Управление: клавиши и жесты', () => open('keys'));
   const quality = el('select');
   quality.setAttribute('aria-label', 'Качество картинки');
   for (const [v, t] of [['auto', 'Авто'], ['high', 'High'], ['mid', 'Balanced'], ['low', 'Lite']]) quality.add(new Option(t, v));
   quality.addEventListener('change', () => ops.quality(quality.value), { signal });
-  tools.append(same, src, sound, quality);
+  tools.append(same, src, hands, sound, quality);
   bar.append(horizon, clock, lenses, doors, flyBox, tools);
   /* the sheet: the thing in hand, the horizon, «В это же время», the sources — one at a time, on the right or from below */
   const sheet = el('aside', 'rm-sheet');
@@ -176,7 +179,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
   host.append(root);
 
   let current: SandboxState = { space: scene.spaces[0]!.id, lens: '', horizon: 'then', hour: null, acts: {}, looked: [] };
-  let held = '', showing: '' | 'item' | 'same' | 'sources' | 'horizon' = '';
+  let held = '', showing: '' | 'item' | 'same' | 'sources' | 'keys' | 'horizon' = '';
   const seenEggs = new Set<string>();
 
   function close() { showing = ''; sheet.hidden = true; sheet.replaceChildren(); }
@@ -190,13 +193,20 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     d.append(el('summary', '', 'Источник +'), sourcesOf(scene, line));
     return d;
   }
-  function open(what: 'same' | 'sources') {
+  function open(what: 'same' | 'sources' | 'keys') {
     if (showing === what) { close(); return; }
     if (held) ops.drop();
     showing = what;
     sheet.replaceChildren();
     sheet.hidden = false;
-    if (what === 'same') {
+    if (what === 'keys') {
+      sheet.append(header('Управление', close));
+      for (const [what, how] of controlsOf('scene', coarse)) {
+        const row = el('div', 'rm-same');
+        row.append(el('p', 'rm-mono', what), el('p', '', how));
+        sheet.append(row);
+      }
+    } else if (what === 'same') {
       sheet.append(header(`В это же время · ${yearOf(scene.year)}`, close));
       for (const s of scene.sametime) {
         const row = el('div', 'rm-same');
