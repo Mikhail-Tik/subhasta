@@ -18,6 +18,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **A-3 (22 Dec 2026): a north arrow on the globe** (4c298eab, docs 43e7f5c9). `globe/labels.ts` `pointNorth`: the pole's way along
+  the ground from the point the middle of the screen looks at, projected; a gold needle on a hair ring above the «Камера» chip,
+  «С» upright (`film.css` `.cg-north`); hidden on the field, on the ground, in the projector, with the camera's panel open and on a
+  phone. tsc, vitest 936, walk clean.
 - **v89 (22 Dec 2026): ChronoGlobe — people at their business in six 1:1 scenes (BOARD B-2; Claude, thread «Погружение в сцены
   1812 года»).** `5f53336`, docs `e3d3c62`. Vienna 1759 0 → 8 (a footman laying out the post at the stone table, seven gardeners at dawn on
   the three levels; the court is not shown: the news went to Schönbrunn, and the court drives to St Stephen's about 11), the Reading Room
