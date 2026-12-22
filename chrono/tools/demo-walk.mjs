@@ -7,6 +7,7 @@
      CHROME_PATH=/path/to/chrome node tools/demo-walk.mjs     a browser of your own (else Playwright's)
      node tools/demo-walk.mjs --size 2560x1440                another screen
      node tools/demo-walk.mjs --heap                          the walk, and at its end what fills the JS heap, by kind
+                                                              (and always: the GPU memory the page hands over, by its own count)
      HEAP_FILE=x.heapsnapshot node tools/demo-walk.mjs --heap  …and the snapshot itself (DevTools › Memory opens it: who holds what)
      node tools/demo-walk.mjs --part 2/3                      a third of the walk (the globe's load and the last check always
                                                               run): the parts together check what the whole does
@@ -63,6 +64,57 @@ await page.addInitScript(() => {
       P[drop] = function (o) { if (o) live[key]--; return d.call(this, o); };
     }
   }
+  /* …and its bytes: each texture's levels and each renderbuffer by their size and format as the page hands them over (a mipmap
+     chain counts a third more), the canvas's own buffers by its size and attributes; the most at any moment is kept (`peak`) */
+  const bytes = { now: 0, peak: 0, byKind: {} }, sizeOf = new WeakMap(), cur = { unit: 0, tex: {}, rb: null };
+  window.__walk.bytes = bytes;
+  const G = WebGL2RenderingContext, BPP = { [G.RGBA8]: 4, [G.SRGB8_ALPHA8]: 4, [G.RGB8]: 4, [G.RGBA]: 4, [G.RGB]: 4, [G.R8]: 1, [G.RG8]: 2, [G.LUMINANCE]: 1, [G.ALPHA]: 1,
+    [G.LUMINANCE_ALPHA]: 2, [G.RED]: 1, [G.RG]: 2, [G.RGBA16F]: 8, [G.RGB16F]: 8, [G.R16F]: 2, [G.RG16F]: 4, [G.RGBA32F]: 16, [G.R32F]: 4, [G.RG32F]: 8,
+    [G.R11F_G11F_B10F]: 4, [G.RGB10_A2]: 4, [G.DEPTH_COMPONENT16]: 2, [G.DEPTH_COMPONENT24]: 4, [G.DEPTH_COMPONENT32F]: 4, [G.DEPTH24_STENCIL8]: 4,
+    [G.DEPTH_COMPONENT]: 4, [G.DEPTH_STENCIL]: 4, [G.STENCIL_INDEX8]: 1, [G.R8UI]: 1, [G.RGBA8UI]: 4, [G.R16UI]: 2, [G.R32UI]: 4 };
+  const typeK = (fmt, type) => (fmt === G.RGBA || fmt === G.RGB) && (type === G.FLOAT) ? 4 : (fmt === G.RGBA || fmt === G.RGB) && (type === G.HALF_FLOAT || type === 0x8D61) ? 2 : 1;
+  const set = (obj, key, n, kind) => {
+    if (!obj) return;
+    let m = sizeOf.get(obj); if (!m) { m = { parts: new Map(), kind }; sizeOf.set(obj, m); }
+    const d = n - (m.parts.get(key) ?? 0); m.parts.set(key, n);
+    bytes.now += d; bytes.byKind[m.kind] = (bytes.byKind[m.kind] ?? 0) + d;
+    if (bytes.now > bytes.peak) bytes.peak = bytes.now;
+  };
+  const drop = (obj) => { const m = obj && sizeOf.get(obj); if (!m) return; for (const n of m.parts.values()) { bytes.now -= n; bytes.byKind[m.kind] -= n; } sizeOf.delete(obj); };
+  const texOf = (target) => cur.tex[`${cur.unit}|${target === G.TEXTURE_2D || target === G.TEXTURE_2D_ARRAY || target === G.TEXTURE_3D ? target : G.TEXTURE_CUBE_MAP}`];
+  const dims = (src) => [src?.naturalWidth || src?.videoWidth || src?.displayWidth || src?.width || 0, src?.naturalHeight || src?.videoHeight || src?.displayHeight || src?.height || 0];
+  for (const P of [window.WebGL2RenderingContext?.prototype, window.WebGLRenderingContext?.prototype]) {
+    if (!P) continue;
+    const wrap = (name, f) => { const o = P[name]; if (o) P[name] = function (...a) { const r = o.apply(this, a); try { f.call(this, a); } catch { /* never in the page's way */ } return r; }; };
+    wrap('activeTexture', ([u]) => { cur.unit = u; });
+    wrap('bindTexture', ([t, tex]) => { cur.tex[`${cur.unit}|${t}`] = tex; });
+    wrap('bindRenderbuffer', ([, rb]) => { cur.rb = rb; });
+    wrap('deleteTexture', ([tex]) => drop(tex));
+    wrap('deleteRenderbuffer', ([rb]) => drop(rb));
+    wrap('texImage2D', (a) => {
+      const [target, level, ifmt] = a; let w, h, fmt, type;
+      if (a.length >= 8) { [w, h] = [a[3], a[4]]; fmt = a[6]; type = a[7]; } else { [w, h] = dims(a[5]); fmt = a[3]; type = a[4]; }
+      set(texOf(target), `${target}|${level}`, w * h * (BPP[ifmt] ?? 4) * typeK(ifmt, type), 'textures');
+    });
+    wrap('texStorage2D', ([target, levels, ifmt, w, h]) => { set(texOf(target), 'storage', Math.round(w * h * (BPP[ifmt] ?? 4) * (target === G.TEXTURE_CUBE_MAP ? 6 : 1) * (levels > 1 ? 4 / 3 : 1)), 'textures'); });
+    wrap('texStorage3D', ([target, levels, ifmt, w, h, d]) => { set(texOf(target), 'storage', Math.round(w * h * d * (BPP[ifmt] ?? 4) * (levels > 1 ? 4 / 3 : 1)), 'textures'); });
+    wrap('texImage3D', (a) => { const [target, level, ifmt, w, h, d] = a; set(texOf(target), `3d|${level}`, w * h * d * (BPP[ifmt] ?? 4), 'textures'); });
+    wrap('compressedTexImage2D', (a) => { set(texOf(a[0]), `${a[0]}|${a[1]}`, a[6]?.byteLength ?? 0, 'textures'); });
+    wrap('generateMipmap', ([target]) => { const t = texOf(target), m = t && sizeOf.get(t); if (!m) return; const base = [...m.parts].filter(([k]) => /\|0$/.test(k)).reduce((n, [, v]) => n + v, 0); set(t, 'mips', Math.round(base / 3), 'textures'); });
+    wrap('renderbufferStorage', ([, ifmt, w, h]) => { set(cur.rb, 'store', w * h * (BPP[ifmt] ?? 4), 'renderbuffers'); });
+    wrap('renderbufferStorageMultisample', ([, samples, ifmt, w, h]) => { set(cur.rb, 'store', Math.max(1, samples) * w * h * (BPP[ifmt] ?? 4), 'renderbuffers'); });
+  }
+  /* the canvases' own buffers: colour (twice: the one shown and the one drawn), depth, and the antialiasing samples */
+  window.__walk.canvasBytes = () => [...document.querySelectorAll('canvas')].reduce((n, c) => {
+    const gl = c.__walkGl; if (!gl || gl.isContextLost()) return n;
+    const at = gl.getContextAttributes() ?? {}, px = gl.drawingBufferWidth * gl.drawingBufferHeight;
+    return n + px * (8 + (at.depth ? 4 : 0)) + (at.antialias ? px * 4 * (4 + (at.depth ? 4 : 0)) : 0);
+  }, 0);
+  const getContext = HTMLCanvasElement.prototype.getContext;
+  /* the whole, the canvases included, sampled four times a second: its most since the walk last asked (`top`) */
+  bytes.top = 0;
+  setInterval(() => { const t = bytes.now + window.__walk.canvasBytes(); if (t > bytes.top) bytes.top = t; }, 250);
+  HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { const gl = getContext.call(this, kind, ...rest); if (gl && /webgl/.test(kind)) this.__walkGl = gl; return gl; };
   try { new PerformanceObserver((l) => { for (const e of l.getEntries()) longs.push([performance.now(), e.duration]); }).observe({ type: 'longtask', buffered: true }); } catch { /* no long tasks here */ }
 });
 const problems = [];
@@ -105,7 +157,14 @@ const heapByKind = async () => {
   return [...by].sort((a, b) => b[1][0] - a[1][0]).slice(0, 25).map(([n, [b, c]]) => `${(b / 1048576).toFixed(1).padStart(6)} MB ${String(c).padStart(8)}  ${n.slice(0, 80)}`);
 };
 /* once a place is left, the GPU holds what the globe alone held (a little spare for the globe's own close relief, which comes and goes) */
+/* the GPU's memory as counted above (MB): the most while in the place just left, then what stays */
+const MB = (n) => (n / 1048576).toFixed(0);
+const gpuBytes = async (place) => {
+  const b = await page.evaluate(() => { const w = window.__walk, top = w.bytes.top; w.bytes.top = 0; return { top, now: w.bytes.now + w.canvasBytes(), kinds: { ...w.bytes.byKind } }; });
+  console.log(`        GPU memory ${place ? `in ${place}: at most ${MB(b.top)} MB, ` : ''}now ${MB(b.now)} MB (textures ${MB(b.kinds.textures ?? 0)}, renderbuffers ${MB(b.kinds.renderbuffers ?? 0)}, the rest the canvases' own)`);
+};
 const leftClean = async (place) => {
+  await gpuBytes(place);
   await settle(1500);
   const now = await gpu();
   if (!base) return;
@@ -138,6 +197,7 @@ await step('the globe from the page’s address', async () => {
 });
 await settle(3000);
 base = await gpu(); baseHeap = await heap();
+await gpuBytes('');
 console.log(`        the globe alone: ${base.tex} textures, ${base.fb} framebuffers, ${base.canvases} canvases, ${baseHeap} MB of JS heap`);
 
 await inGroup(async () => {
