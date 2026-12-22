@@ -606,8 +606,11 @@
 - accept: в каждой главе 1812 года — хотя бы один новый голос; не больше двух голосов одного автора в главах 1812 года.
 
 ### N-4 P1 Остальные главы 1812 года: не меньше пяти сцен фильма (вторая часть C-16)
-- status: open
-- files: `chrono/src/data/eras/1812/chapters/04-moscow.json`, `05-tarutino.json`, `06-maloyaroslavets.json`, `01-neman.json`
+- status: claimed
+- owner: Claude · поток «Ядро 1812 и параллели» · 2026-12-22 UTC
+- branch: `claude/N-4-chapters`
+- files: `chrono/src/data/eras/1812/chapters/04-moscow.json`, `05-tarutino.json`, `06-maloyaroslavets.json`, `01-neman.json`; запуск
+  `tools/gen_frame_1812.py` (лента времени), `chrono/tests/core1812.test.ts`, `chrono/tests/era.test.ts` (число сцен)
 - evidence: «Фили. Москва» — 2 сцены, «Тарутино» — 2, «Малоярославец» — 3, «Неман» — 4.
 - accept: в каждой главе 1812 года не меньше пяти сцен фильма с источником V или S.
 
