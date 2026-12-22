@@ -13,11 +13,35 @@ only about how the source was read (its words, if any, go into `cite`).
 A path names dict keys and list positions («parts/0/text», «posts/4/post»). An entry whose record or path is gone stops the
 generator: the screen never keeps words for a record that changed under it. The generators call `apply` just before they save.
 """
-import json, os
+import json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'data', 'research', 'v72', 'screen_ru.json')
 _all = json.load(open(SRC, encoding='utf-8')) if os.path.exists(SRC) else {}
+
+
+_GLUED = re.compile(r'(\d)\((\d)')
+_KEEP = {'provenance', 'roleProvenance', 'excerpt', 'nameOriginal', 'titleOriginal', 'museumObject', 'url'}
+
+
+def spaced(x):
+    """A double date is written «8 (20) октября»: put the space before the bracket wherever the research glued it («8(20)»),
+    outside the citations, which keep the source's own words. Returns how many strings changed."""
+    n = 0
+    if isinstance(x, list):
+        for i, v in enumerate(x):
+            if isinstance(v, str):
+                w = _GLUED.sub(r'\1 (\2', v)
+                if w != v: x[i] = w; n += 1
+            else: n += spaced(v)
+    elif isinstance(x, dict):
+        for k, v in list(x.items()):
+            if k in _KEEP: continue
+            if isinstance(v, str):
+                w = _GLUED.sub(r'\1 (\2', v)
+                if w != v: x[k] = w; n += 1
+            else: n += spaced(v)
+    return n
 
 
 def apply(kind, records, key='id'):
@@ -45,4 +69,4 @@ def apply(kind, records, key='id'):
                     detail = prov.get('citationDetail', '')
                     if w['cite'] not in detail: prov['citationDetail'] = '; '.join(filter(None, [detail, w['cite']]))
             n += 1
-    return n
+    return n + spaced(records)

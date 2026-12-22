@@ -429,8 +429,8 @@
     "certainty": "S"
    },
    "about": {
-    "kind": "battle",
-    "id": "smolensk"
+    "kind": "person",
+    "id": "dokhturov"
    },
    "record": "battles/smolensk/hq/3",
    "battleId": "smolensk",

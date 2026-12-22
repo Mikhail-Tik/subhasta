@@ -186,11 +186,16 @@ R53 = json.load(open(V53, encoding='utf-8')) if os.path.exists(V53) else {}
 V70 = os.path.join(ROOT, 'data', 'research', 'v70', 'epoch_1789_1815.json')
 V71 = os.path.join(ROOT, 'data', 'research', 'v71', 'persons_epoch.json')
 R71 = json.load(open(V71, encoding='utf-8')) if os.path.exists(V71) else {}
+# data/research/v73/persons_1812.json: the heroes of 1812 the exam lists name (Dokhturov, Davydov, Seslavin, Figner, Vasilisa, Kurin),
+# in the v71 form, read on the scans of the Russian Biographical Dictionary and Bogdanovich; its `amend` fills, for people already here,
+# the life, the rank and the role that the 1812 register left thin.
+V73 = os.path.join(ROOT, 'data', 'research', 'v73', 'persons_1812.json')
+R73 = json.load(open(V73, encoding='utf-8')) if os.path.exists(V73) else {}
 EDS = {}
 if os.path.exists(V70):
     e70 = json.load(open(V70, encoding='utf-8'))['editions']
     EDS.update({k: e for k, e in e70.items() if 'same_as' not in e})   # an alias names a record of the library, not an edition
-EDS.update(R71.get('editions', {})); EDS.update(R53.get('editions', {}))
+EDS.update(R71.get('editions', {})); EDS.update(R73.get('editions', {})); EDS.update(R53.get('editions', {}))
 def at53(page):
     if not page: return ''
     return 'с. %s' % page if re.match(r'^[\d*–-]+$', page) else page
@@ -212,7 +217,7 @@ def stops53(lst):
         if iso(q.get('to_ns')): st['to'] = q['to_ns']
         out.append(st)
     return out
-for x in R53.get('persons', []) + R71.get('persons', []):
+for x in R53.get('persons', []) + R71.get('persons', []) + R73.get('persons', []):
     if x['id'] in ids: log.append('v53/v71 person already here: %s' % x['id']); continue
     rp = cite53(x['role_sources'])
     rec = {'id': x['id'], 'name': x['name_ru'], 'short': x['short_ru'], 'side': x['side'] if x['side'] == 'civil' else SIDE.get(x['side'], 'civil'), 'nameOriginal': x['name_orig'],
@@ -224,6 +229,17 @@ for x in R53.get('persons', []) + R71.get('persons', []):
         rec['provenance'] += [cite53([q]) for q in x['role_sources'][1:] + x['life_sources']]
     people.append(rec); ids.add(rec['id'])
     if x.get('stops'): stops_of[x['id']] = stops53(x['stops'])
+for x in R73.get('amend', []):
+    rec = next((r for r in people if r['id'] == x['id']), None)
+    if rec is None: raise SystemExit('v73 amend: no person %s' % x['id'])
+    for k, f, n in (('born', 'born', 140), ('died', 'died', 140), ('rank_ru', 'rank', 160)):
+        if x.get(k): rec[f] = cut(x[k], n)
+    if x.get('role_ru') and x.get('role_sources'):
+        rp = cite53(x['role_sources'])
+        rec['role'], rec['roleProvenance'] = cut(x['role_ru'], 450), rp
+        rec['provenance'] = [rp] + [cite53([q]) for q in x['role_sources'][1:]] + list(rec.get('provenance') or [])
+    if x.get('life_sources'): rec['provenance'] = list(rec.get('provenance') or []) + [cite53([q]) for q in x['life_sources']]
+    log.append('v73 amend: %s' % x['id'])
 for x in R53.get('extra_stops', []) + R71.get('extra_stops', []):
     stops_of[x['person_id']] = sorted(stops_of.get(x['person_id'], []) + stops53(x['stops']), key=lambda q: q['from'])
 for rec in people:

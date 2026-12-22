@@ -18,12 +18,30 @@
   "host": "facsimile"
  },
  {
+  "id": "a-i-mikhailovskii-danilevski-39c1e7",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "А. И. Михайловский-Данилевский",
+  "title": "Император Александр I и его сподвижники в 1812, 1813, 1814, 1815 годах: Военная галерея Зимнего дворца. Т. 2. СПб., 1845 (каждое жизнеописание пагинировано отдельно)",
+  "year": 1845,
+  "url": "https://archive.org/details/mihajlovskijdanilevskijaiimperatorale6",
+  "host": "facsimile"
+ },
+ {
   "id": "a-i-mikhailovskii-danilevski-6d665c",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "А. И. Михайловский-Данилевский",
   "title": "Император Александр I и его сподвижники в 1812, 1813, 1814, 1815 годах: Военная галерея Зимнего дворца. Т. 1. СПб., 1845",
   "year": 1845,
   "url": "https://archive.org/details/mihajlovskijdanilevskijaiimperatorale54",
+  "host": "facsimile"
+ },
+ {
+  "id": "a-i-mikhailovskii-danilevski-7bcbc3",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "А. И. Михайловский-Данилевский",
+  "title": "Император Александр I и его сподвижники в 1812, 1813, 1814, 1815 годах: Военная галерея Зимнего дворца. Т. 4. СПб., 1846 (каждое жизнеописание пагинировано отдельно)",
+  "year": 1846,
+  "url": "https://archive.org/details/mihajlovskijdanilevskijaiimperatorale39",
   "host": "facsimile"
  },
  {
@@ -227,6 +245,24 @@
   "year": 2023,
   "url": "https://www.borodino.ru/wp-content/uploads/2023/09/3.-TSelorungo.pdf",
   "host": "museum"
+ },
+ {
+  "id": "d-n-bantysh-kamenskii-1b02e6",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Д. Н. Бантыш-Каменский",
+  "title": "Словарь достопамятных людей Русской земли. Ч. 3: Р — Ф. СПб.: тип. К. Крайя, 1847",
+  "year": 1847,
+  "url": "https://archive.org/details/slovardostopamjatnyhljudejrusskojzemli49",
+  "host": "facsimile"
+ },
+ {
+  "id": "d-n-bantysh-kamenskii-7873af",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Д. Н. Бантыш-Каменский",
+  "title": "Словарь достопамятных людей Русской земли. Ч. 5: С — Ѳ. М.: Университетская тип., 1836",
+  "year": 1836,
+  "url": "https://archive.org/details/slovardostopamjatnyhljudejrusskojzemli41",
+  "host": "facsimile"
  },
  {
   "id": "d-p-buturlin-913140",
@@ -567,6 +603,60 @@
   "host": "facsimile"
  },
  {
+  "id": "imperatorskoe-russkoe-istori-1dee3b",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Императорское Русское историческое общество (изд. под набл. А. А. Половцова)",
+  "title": "Русский биографический словарь. [Т. 6]: Дабелов — Дядьковский. СПб., 1905",
+  "year": 1905,
+  "url": "https://archive.org/details/russkijbiograficheskijslovart6dabe26",
+  "host": "facsimile"
+ },
+ {
+  "id": "imperatorskoe-russkoe-istori-8ff816",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Императорское Русское историческое общество (изд. под набл. А. А. Половцова)",
+  "title": "Русский биографический словарь. Т. 2: Алексинский — Бестужев-Рюмин. СПб., 1900",
+  "year": 1900,
+  "url": "https://archive.org/details/russkijbiograficheskijslovart2aleksi50",
+  "host": "facsimile"
+ },
+ {
+  "id": "imperatorskoe-russkoe-istori-a50496",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Императорское Русское историческое общество (изд. под набл. А. А. Половцова)",
+  "title": "Русский биографический словарь. [Т. 9]: Кнаппе — Кюхельбекер. СПб., 1903",
+  "year": 1903,
+  "url": "https://archive.org/details/russkijbiograficheskijslovart9knap39",
+  "host": "facsimile"
+ },
+ {
+  "id": "imperatorskoe-russkoe-istori-abde09",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Императорское Русское историческое общество (изд. под набл. А. А. Половцова)",
+  "title": "Русский биографический словарь. [Т. 14]: Плавильщиков — Примо. СПб., 1905",
+  "year": 1905,
+  "url": "https://archive.org/details/russkijbiograficheskijslovart14pla18",
+  "host": "facsimile"
+ },
+ {
+  "id": "imperatorskoe-russkoe-istori-e83104",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Императорское Русское историческое общество (изд. под набл. А. А. Половцова)",
+  "title": "Русский биографический словарь. [Т. 12]: Обезьянинов — Очкин. СПб., 1905",
+  "year": 1905,
+  "url": "https://archive.org/details/russkijbiograficheskijslovart12obe55",
+  "host": "facsimile"
+ },
+ {
+  "id": "j-g-droysen-i-g-droizen-99a8f1",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "J. G. Droysen (И. Г. Дройзен)",
+  "title": "Das Leben des Feldmarschalls Grafen Yorck von Wartenburg. Bd. 1. Leipzig: Insel-Verlag, 1913",
+  "year": 1913,
+  "url": "https://archive.org/details/daslebendesfeld01droy",
+  "host": "facsimile"
+ },
+ {
   "id": "j-r-mie-beno-t-fondation-nap-446074",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Jérémie Benoît; Fondation Napoléon (napoleon.org)",
@@ -692,6 +782,15 @@
   "host": "academic_edition"
  },
  {
+  "id": "m-f-orlov-avtor-ustanovlen-p-ce872a",
+  "sourceType": "memoir",
+  "authorOrInstitution": "М. Ф. Орлов (автор установлен по изд. Ченцова)",
+  "title": "Некрология генерала от кавалерии Н. Н. Раевского. [СПб.: Воен. тип., 1829]",
+  "year": 1829,
+  "url": "https://archive.org/details/nekrologijageneralaotkavaleriinnraevsk64",
+  "host": "facsimile"
+ },
+ {
   "id": "m-i-bogdanovich-3cb636",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "М. И. Богданович",
@@ -707,6 +806,15 @@
   "title": "История царствования императора Александра I и России в его время. Т. 3. СПб., 1869",
   "year": 1869,
   "url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand75",
+  "host": "facsimile"
+ },
+ {
+  "id": "m-i-bogdanovich-7425f1",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "М. И. Богданович",
+  "title": "История Отечественной войны 1812 года, по достоверным источникам. Т. 3. СПб., 1860",
+  "year": 1860,
+  "url": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo58",
   "host": "facsimile"
  },
  {
@@ -1435,6 +1543,24 @@
   "host": "academic_edition"
  },
  {
+  "id": "red-a-k-dzhivelegov-i-dr-v-p-4739b3",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Ред. А. К. Дживелегов и др.; В. П. Алексеев (гл. «Народная война»)",
+  "title": "Отечественная война и русское общество, 1812—1912. Т. 4. М.: Т-во И. Д. Сытина, 1912",
+  "year": 1912,
+  "url": "https://archive.org/details/otechestvennajavojnairusskoeobschestvo172",
+  "host": "facsimile"
+ },
+ {
+  "id": "red-zhurnala-russkaya-starin-9d2681",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Ред. журнала «Русская старина» (биогр. заметки В. В. Тимощук)",
+  "title": "Русские деятели в портретах, гравированных академиком Лаврентием Серяковым. Третье собрание. СПб., 1889",
+  "year": 1889,
+  "url": "https://archive.org/details/russkiedejatelivportretahgravirovannyha11",
+  "host": "facsimile"
+ },
+ {
   "id": "rossiiskoe-istoricheskoe-obs-228d99",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Российское историческое общество",
@@ -1522,6 +1648,15 @@
   "year": 2022,
   "url": "https://kreml.ru/storage/mediafiles/files/newsletters/2617/lunyashin.pdf",
   "host": "museum"
+ },
+ {
+  "id": "s-i-ushakov-d5a62f",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "С. И. Ушаков",
+  "title": "Деяния российских полководцев и генералов, ознаменовавших себя в достопамятную войну с Франциею, в 1812, 1813, 1814 и 1815 годах. Ч. 2. СПб.: тип. К. Крайя, 1822",
+  "year": 1822,
+  "url": "https://archive.org/details/dejanijarossijskihpolkovodtsevigeneralov88",
+  "host": "facsimile"
  },
  {
   "id": "s-p-bartenev-7c059e",
