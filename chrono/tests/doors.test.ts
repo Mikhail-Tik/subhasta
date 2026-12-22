@@ -1,0 +1,107 @@
+/* The doors of a ground (field3d/shared/doors.ts; task F-11): the 1:1 scenes that stand on a town's ground in its own year are
+   marked on their places, and only those. */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import * as THREE from 'three';
+import { GROUND_ROUTES } from '../src/data/eras';
+import { clipOf, doorAt, doorDistance, doorsOf, type Land } from '../src/field3d/shared/doors';
+
+/* the grounds as the cartridge measures them (tools write this file): origin and the north-west corner of each square */
+const grounds = JSON.parse(readFileSync(join(__dirname, '..', 'src', 'data', 'eras', '1812', 'grounds.generated.json'), 'utf8')) as unknown;
+function manifest(id: string): { origin: { lat: number; lng: number }; grid: { north: number; west: number } } {
+  let found: { origin: { lat: number; lng: number }; grid: { north: number; west: number } } | undefined;
+  const walk = (o: unknown): void => {
+    if (found || !o || typeof o !== 'object') return;
+    const r = o as Record<string, unknown>;
+    if (r.battleId === id && r.origin && r.grid) { found = r as never; return; }
+    for (const v of Object.values(r)) walk(v);
+  };
+  walk(grounds);
+  if (!found) throw new Error('no ground ' + id);
+  return found;
+}
+/* a ground's frame as field3d/ground.ts makes it: metres east and south of the origin, a square symmetric about it */
+function land(id: string): Land {
+  const m = manifest(id), kz = Math.PI / 180 * 6371008.8, kx = kz * Math.cos(m.origin.lat * Math.PI / 180);
+  const x0 = (m.grid.west - m.origin.lng) * kx, z0 = (m.origin.lat - m.grid.north) * kz;
+  return { toLocal: (lat, lng) => ({ x: (lng - m.origin.lng) * kx, z: (m.origin.lat - lat) * kz }), bounds: [x0, z0, -x0, -z0] };
+}
+const routes = GROUND_ROUTES['war-1812']!;
+
+describe('the doors of a ground', () => {
+  it('Moscow of 1812 has three: Fili, Poklonnaya and the Petrovsky palace, each on its place', () => {
+    const doors = doorsOf(routes, land('moscow'), 1812);
+    expect(doors.map((d) => d.id).sort()).toEqual(['fili-1812', 'petrovsky-1812', 'poklonnaya-1812']);
+    const by = new Map(doors.map((d) => [d.id, d]));
+    /* Fili and Poklonnaya lie west of the Kremlin, a little south; the Petrovsky palace north-west, on the Petersburg road */
+    const fili = by.get('fili-1812')!, hill = by.get('poklonnaya-1812')!, palace = by.get('petrovsky-1812')!;
+    expect(fili.x).toBeLessThan(-6000); expect(fili.x).toBeGreaterThan(-7200); expect(fili.z).toBeGreaterThan(900); expect(fili.z).toBeLessThan(1700);
+    expect(hill.x).toBeLessThan(fili.x); expect(hill.z).toBeGreaterThan(fili.z);
+    expect(palace.x).toBeLessThan(-4000); expect(palace.z).toBeLessThan(-4300);
+    expect(fili.title).toBe('Совет в Филях');
+  });
+
+  it('a scene of another year on the same ground is not a door, nor a scene that stands elsewhere', () => {
+    /* the apothecary of 1755 stands in Moscow, but in another time */
+    expect(routes.some((r) => r.id === 'moscow-university-1755' && r.engine === 'room')).toBe(true);
+    expect(doorsOf(routes, land('moscow'), 1812).some((d) => d.id === 'moscow-university-1755')).toBe(false);
+    expect(doorsOf(routes, land('moscow'), 1755).map((d) => d.id)).toEqual(['moscow-university-1755']);
+    /* Tarutino and Maloyaroslavets are no part of the field of Borodino */
+    expect(doorsOf(routes, land('borodino'), 1812)).toEqual([]);
+    expect(doorsOf(routes, land('smolensk'), 1812)).toEqual([]);
+  });
+
+  it('a door at the very edge of the square is left out', () => {
+    const square: Land = { toLocal: (lat, lng) => ({ x: lng * 1000, z: -lat * 1000 }), bounds: [-1000, -1000, 1000, 1000] };
+    const at = (lat: number, lng: number) => [{ id: 'a', title: 'A', year: 1812, engine: 'room' as const, at: [lat, lng] as [number, number] }];
+    expect(doorsOf(at(0, 0), square, 1812)).toHaveLength(1);
+    expect(doorsOf(at(0, 0.97), square, 1812)).toHaveLength(0);
+    expect(doorsOf(at(0, 0.9), square, 1812)).toHaveLength(1);
+    expect(doorsOf(at(1.2, 0), square, 1812)).toHaveLength(0);
+    /* a field or the pilot is never a door, whatever its place */
+    expect(doorsOf([{ id: 'f', title: 'F', year: 1812, engine: 'field', at: [0, 0] }], square, 1812)).toHaveLength(0);
+  });
+});
+
+describe('a door in the picture', () => {
+  const camera = new THREE.PerspectiveCamera(45, 1920 / 1080, 0.5, 40000);
+  camera.position.set(0, 1.7, 0);
+  camera.lookAt(0, 1.7, -100);          // looking north along −z
+  camera.updateMatrixWorld(); camera.updateProjectionMatrix();
+  const clip = (x: number, y: number, z: number) => clipOf({ x, y, z }, camera.matrixWorldInverse.elements, camera.projectionMatrix.elements);
+  const keep = { top: 138, right: 140, bottom: 95, left: 34 };
+
+  it('stands where three.js would draw the point', () => {
+    for (const p of [[0, 14, -500], [300, 30, -2000], [-900, 5, -6500]] as const) {
+      const mine = clip(p[0], p[1], p[2]), theirs = new THREE.Vector3(p[0], p[1], p[2]).project(camera);
+      expect(mine.x).toBeCloseTo(theirs.x, 9); expect(mine.y).toBeCloseTo(theirs.y, 9); expect(mine.z).toBeCloseTo(theirs.z, 9);
+    }
+  });
+
+  it('a door ahead is in the picture, to the right when it lies to the east', () => {
+    const ahead = doorAt(clip(0, 14, -3000), 1920, 1080, keep), east = doorAt(clip(600, 14, -3000), 1920, 1080, keep);
+    expect(ahead).not.toBeNull(); expect(east).not.toBeNull();
+    expect(ahead!.x).toBe(960);
+    expect(east!.x).toBeGreaterThan(ahead!.x + 100);
+    /* a mark over the horizon line, just above the middle of the picture */
+    expect(ahead!.y).toBeLessThan(540); expect(ahead!.y).toBeGreaterThan(520);
+  });
+
+  it('a door behind the eye, beside the picture or under the page\'s strips has no mark', () => {
+    expect(doorAt(clip(0, 14, 3000), 1920, 1080, keep)).toBeNull();
+    expect(doorAt(clip(9000, 14, -3000), 1920, 1080, keep)).toBeNull();
+    expect(doorAt({ x: 0, y: 0.9, z: 0.5 }, 1920, 1080, keep)).toBeNull();      // under the top strip
+    expect(doorAt({ x: 0.95, y: 0, z: 0.5 }, 1920, 1080, keep)).toBeNull();     // under the camera's chip at the right
+    expect(doorAt({ x: 0, y: 0, z: 1.2 }, 1920, 1080, keep)).toBeNull();        // past the far plane
+    expect(doorAt({ x: Number.NaN, y: 0, z: 0 }, 1920, 1080, keep)).toBeNull();
+  });
+
+  it('says how far it is as a signpost does', () => {
+    expect(doorDistance(12)).toBe('');
+    expect(doorDistance(346)).toBe('350\u00a0м');
+    expect(doorDistance(994)).toBe('990\u00a0м');
+    expect(doorDistance(1000)).toBe('1,0\u00a0км');
+    expect(doorDistance(6449)).toBe('6,4\u00a0км');
+  });
+});

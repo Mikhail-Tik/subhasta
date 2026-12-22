@@ -28,6 +28,7 @@ import type { PinSpec } from './globe/pins';
 import type { GroundRoute } from './data/eras';
 import { ROOM_SCENES } from './data/eras/timemachine';
 import { Latest } from './field3d/shared/latest';
+import { clipOf, doorAt, doorDistance, doorsOf, type Door } from './field3d/shared/doors';
 import ERAS from 'virtual:chrono-eras';
 import type { See } from './core/fieldpauses';
 import type { FindsLayer } from './ui/finds';
@@ -441,6 +442,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     for (const id of ['view', 'pick', 'ground-lesson']) dock.remove(id);
     fieldBar.setLive(null);
     finds?.ground(null);
+    clearDoors();
     ground.dispose();
     /* the globe takes the picture back low over the field and goes up from there on its spring: to the battle's plan, or (the
        battle left) to the film's line — a rise, not a change of frame */
@@ -1016,6 +1018,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       if (!reading) shotTick(dt);
       ground.frame(now, reading);
       guide.project(ground.projection, filming || !!tactics?.open || !!pending || !!dock.current);
+      placeDoors(filming || !!tactics?.open || !!pending || !!dock.current || lesson || !!comparing || reading);
       return;
     }
     /* a switch waits for its ground with the globe at rest, unless the globe is diving into the place */
@@ -1174,6 +1177,57 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   function diveInto(route: GroundRoute): Promise<void> {
     const same = !!paris && (route.engine === 'paris' ? paris.kind !== 'room' : route.engine === 'room' && standaloneId === route.id);
     return same ? Promise.resolve() : descend(placeOf(route), { title: route.title, note: yearOf(route.year) });
+  }
+  /* ───────── the doors of a ground (field3d/shared/doors.ts) ─────────
+     The 1:1 scenes of the time machine that stand on the open ground in its own year, each marked on its place with the globe's
+     own mark of a place with something to see, its name and how far it is. A touch goes into the scene: the haze closes over
+     the ground and the scene comes out of it (`switchTo`), with no way back through the list of places. */
+  const doorLayer = document.createElement('div');
+  doorLayer.className = 'cg-doors';
+  doorLayer.style.cssText = 'position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden';
+  doorLayer.hidden = true;
+  shell.element.append(doorLayer);
+  let doorsFor: FieldView | null = null, doorMarks: { door: Door; el: HTMLButtonElement; far: HTMLElement; on: boolean; said: string; at: string }[] = [];
+  function clearDoors(): void { doorLayer.replaceChildren(); doorLayer.hidden = true; doorMarks = []; doorsFor = null; }
+  /** Every frame of an open ground: the marks follow the ground's camera; `hidden` — the picture is somebody else's (a film,
+   *  a sheet, the projector, a switch under way). */
+  function placeDoors(hidden: boolean): void {
+    const g = ground, land = g?.projection.relief;
+    if (!g || !land) return;
+    if (doorsFor !== g) {
+      clearDoors();
+      doorsFor = g;
+      const year = Number(stage.battle?.date.start.slice(0, 4));
+      for (const door of doorsOf(routes, land, year)) {
+        const route = routes.find((r) => r.id === door.id)!;
+        const el = document.createElement('button'), name = document.createElement('span'), far = document.createElement('em');
+        el.type = 'button'; el.className = 'cg-spot';
+        el.title = 'Войти в сцену 1:1';
+        el.setAttribute('aria-label', `${door.title}: войти в сцену 1:1`);
+        el.dataset.door = door.id;
+        name.textContent = door.title;
+        far.style.cssText = 'font:500 max(.6rem,9px)/1 var(--mono);font-style:normal;letter-spacing:.14em;color:rgba(242,236,225,.72)';
+        el.append(document.createElement('i'), name, far);
+        el.addEventListener('pointerdown', (e) => e.stopPropagation());
+        el.addEventListener('click', (e) => { e.stopPropagation(); void switchTo(route); });
+        doorLayer.append(el);
+        doorMarks.push({ door, el, far, on: false, said: '', at: '' });
+      }
+    }
+    const hide = hidden || !doorMarks.length || shell.element.classList.contains('cg-clean');
+    if (doorLayer.hidden !== hide) doorLayer.hidden = hide;
+    if (hide) return;
+    const cam = g.projection.camera, w = doorLayer.clientWidth, h = doorLayer.clientHeight;
+    for (const m of doorMarks) {
+      /* a little over the roofs, so the mark stands above its place and not in a wall */
+      const p = doorAt(clipOf({ x: m.door.x, y: land.heightAt(m.door.x, m.door.z) + 14, z: m.door.z }, cam.matrixWorldInverse.elements, cam.projectionMatrix.elements),
+        w, h, { top: 138, right: 140, bottom: 95, left: 34 });
+      if (!!p !== m.on) { m.on = !!p; m.el.classList.toggle('cg-spot-on', m.on); }
+      if (!p) continue;
+      const at = `translate3d(${p.x}px,${p.y}px,0)`, said = doorDistance(Math.hypot(cam.position.x - m.door.x, cam.position.z - m.door.z));
+      if (at !== m.at) { m.at = at; m.el.style.transform = at; }
+      if (said !== m.said) { m.said = said; m.far.textContent = said; }
+    }
   }
   const picker = groundSwitcher(host, routes, ERAS.bundles?.[era] ?? [], route => {
     if (!route) { showGlobe(); return; }
