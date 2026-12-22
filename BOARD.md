@@ -405,10 +405,11 @@
 - accept: подписи верны при любом порядке показа; переходы читаются без ошибок.
 
 ### C-4 P0 Золотые линии русских армий: отметка U и неверные дни (находки codex-fable F-04)
-- status: claimed
+- status: done · `22dc8a9` (сборка — `447bd88`)
 - owner: claude (поток «Тексты, источники и права») · 2026-12-22 UTC
 - branch: `claude/C-4-vectors`
-- files: `chrono/src/data/eras/1812/vectors.json`
+- files: `chrono/src/data/eras/1812/vectors.json`; добавлено владельцем 22 дек: запись т. 3 Богдановича в
+  `chrono/src/data/eras/1812/sources.json`, новый тест `chrono/tests/vectors-release.test.ts`
 - evidence: восемь линий с U («ждёт сверки», `vectors.json:222` и др.); Чичагов в Минске 26 октября; обе армии у Смоленска 16 августа.
 - accept: каждая линия — с изданием и страницей (V или S), дни по источнику; `checkEra` в режиме выпуска без ошибок по линиям.
 

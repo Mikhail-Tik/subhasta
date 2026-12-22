@@ -18,6 +18,17 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — the Russian armies' golden lines rest on pages, no U left (board task C-4, P0, Claude, lane «Тексты,
+  источники и права»).** `22dc8a9`. All eight lines of `vectors.json` cite M. I. Bogdanovich, *История Отечественной войны 1812 года*
+  (vols 1–2, 1859; vol. 3, 1860 — new library record `bogdanovich-1859-t3` in `sources.json`), with the old- and new-style date and the page of
+  every dated point (S: found in the edition's text, pages mapped through archive.org's leaves; the Lanniki/Kopys passage and p. 177 of vol. 3
+  read on the page images). Days moved: Vilna 27 June, 1st Army at Smolensk 1 Aug, 2nd Army 3 Aug (one march away on 2 Aug, p. 219),
+  Volkovysk 28 June, Mir 6 July, Tarutino camp 2 Oct (Bogdanovich p. 361; BRE has 3 Oct), out of Tarutino 23 Oct, Kopys 23 Nov, Minsk 16 Nov.
+  The «Салтановка» point now stands at Saltanovka, not in Mogilev. Novy Bykhov (crossing of 14 (26) July, p. 218) is named in the citation,
+  not drawn: no gazetteer is reachable from here for its coordinates. Method that works for any 19th-c. book on archive.org: download
+  `<id>_djvu.xml`, split by `<OBJECT>`, map the n-th object to `<id>_page_numbers.json` leaf n+1, grep with OCR-tolerant patterns, check the
+  page image at `/page/n<leaf-1>_w1000.jpg`. New test `vectors-release.test.ts`: pages on every line, no release error on lines.
+  Checks: tsc, vitest 803 passed, pack, walk clean. Docs `447bd88`.
 - **v85 (22 Dec 2026): ChronoGlobe — the people of the 1:1 scenes are no longer mannequins (BOARD L-9; codex-opus).** `d67ceb38`. New
   `field3d/room/figure.ts` (trunk, limbs, hands, a generic face with eyes and hair, coats with folds, headgear, packs); `people.ts` dresses
   and poses it. Faces are nobody's likeness. One who sits or writes is let down to the seat with the soles on the floor (before, the feet
