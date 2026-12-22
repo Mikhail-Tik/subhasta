@@ -18,6 +18,18 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v80.5 (22 Dec 2026): ChronoGlobe — lane D, fourth batch: scenes enter without a stop, the first screen back under budget, its
+  weight held by every walk** (Claude, thread «Скорость и код»; BOARD D-8 done, D-3 done, D-5 done, D-13 fix). D-8: the 1:1
+  scenes (`field3d/room/index.ts`) and the Paris pilot (`field3d/pilot/index.ts`) compile their shaders with
+  `renderer.compileAsync` before the first frame (never waiting longer than 4 s). D-13 fix: `tools/measure.mjs` recursed in its
+  row printer since v80.2 and stopped at its first row, so nobody saw the first screen grow to 1575 KB (budget 1500); fixed, and
+  `tools/demo-walk.mjs` now holds the first screen's weight itself (FIRST_KB 1500, measured as measure does), so every lane's walk
+  fails when it grows. D-5: `core/shelves.ts` CHAPTER_SHELVES (each chapter's fgosMarker and quizzes → shelf «lessons») and
+  BEAT_SHELVES (each scene's provenance → «synchrony»), put back into each chapter and beat in place and in their own key order
+  when the shelf comes in (`tests/shelves.test.ts` checks content and order); the pauses wait for «lessons» (`main.ts`
+  PAUSE_SHELVES); `globe/earth.ts` asks for `fine.json` after its first frames. First screen 1575 → 1496 KB on main (core 399 →
+  327). D-14 follow-up: a surface's paint is timed in turn with the reference work (three pairs, lowest ratio), ≤ 15. D-3: the
+  field's labels measured at 0.43 ms a rebuild (41 elements) — left as they are. Checks: tsc, vitest 946, pack, walk clean.
 - **F-5 (22 Dec 2026): ways in and out — every place at 1:1 is entered by the globe's dive into a haze and left by a rise out of it
   (BOARD F-5; codex-fable).** `e7b7b4a`, docs `4c4c4cd`. Before: only the 1:1 scenes had the dive; a field, a town and the Paris
   pilot opened by a change of frame over a frozen globe, and leaving a ground cut to the film's camera.
