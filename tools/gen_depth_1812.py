@@ -401,6 +401,16 @@ if os.path.exists(os.path.join(RAW, 'material_ru.json')):
     for key in ('arms', 'weapons', 'uniforms'):
         have = {x.get('id') for x in M.get(key, [])}
         M[key] = M.get(key, []) + [x for x in MR.get(key, []) if x.get('id') not in have]
+# the third round (data/research/v74): the Russian army's arms of service, weapons and uniforms, read on Viskovatov, Fedorov, Nilus and
+# Bogdanovich, so each shelf shows both sides
+V74M = os.path.join(ROOT, 'data', 'research', 'v74', 'material_ru.json')
+if os.path.exists(V74M):
+    M3 = json.load(open(V74M, encoding='utf-8'))
+    for key in ('arms', 'weapons', 'uniforms'):
+        have = {x.get('id') for x in M.get(key, [])}
+        dup = [x.get('id') for x in M3.get(key, []) if x.get('id') in have]
+        if dup: raise SystemExit('v74 material: ids already read: %s' % ', '.join(dup))
+        M[key] = M.get(key, []) + M3.get(key, [])
 ARMS = {'infantry', 'light-infantry', 'grenadiers', 'guard', 'cavalry', 'heavy-cavalry', 'light-cavalry', 'cossacks', 'artillery', 'horse-artillery', 'engineers', 'militia', 'staff'}
 def arm_of(branch, text):
     t = (text or '').lower()

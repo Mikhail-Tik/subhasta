@@ -1,5 +1,14 @@
 [
  {
+  "id": "a-a-nilus-3f4082",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "А. А. Нилус",
+  "title": "История материальной части артиллерии. Т. 2: История материальной части полевой артиллерии XIX века. СПб., 1904 (по скану на archive.org)",
+  "year": 1904,
+  "url": "https://archive.org/details/nilusaaistorijamaterialnojchastiartil76",
+  "host": "facsimile"
+ },
+ {
   "id": "a-a-paramonova-a-l-aleksandr-b41100",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "А. А. Парамонова, А. Л. Александровский",
@@ -79,6 +88,42 @@
   "year": 1962,
   "url": "https://rvb.ru/pushkin/01text/08history/03memoires/1145.htm",
   "host": "academic_edition"
+ },
+ {
+  "id": "a-v-viskovatov-122be2",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "А. В. Висковатов",
+  "title": "Историческое описание одежды и вооружения российских войск. Изд. 2-е. Ч. 18. СПб.: тип. В. С. Балашева, 1901 (по скану на archive.org)",
+  "year": 1901,
+  "url": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij31",
+  "host": "facsimile"
+ },
+ {
+  "id": "a-v-viskovatov-6c1909",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "А. В. Висковатов",
+  "title": "Историческое описание одежды и вооружения российских войск. Изд. 2-е. Ч. 17. СПб.: тип. В. С. Балашева, 1901 (по скану на archive.org)",
+  "year": 1901,
+  "url": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij22",
+  "host": "facsimile"
+ },
+ {
+  "id": "a-v-viskovatov-acaa41",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "А. В. Висковатов",
+  "title": "Историческое описание одежды и вооружения российских войск. Изд. 2-е. Ч. 11. СПб.: тип. В. С. Балашева, 1900 (по скану на archive.org)",
+  "year": 1900,
+  "url": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij6",
+  "host": "facsimile"
+ },
+ {
+  "id": "a-v-viskovatov-d18c62",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "А. В. Висковатов",
+  "title": "Историческое описание одежды и вооружения российских войск. Изд. 2-е. Ч. 12. СПб.: тип. В. С. Балашева, 1900 (по скану на archive.org)",
+  "year": 1900,
+  "url": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij2",
+  "host": "facsimile"
  },
  {
   "id": "a-v-viskovatov-e1832d",
@@ -833,6 +878,15 @@
   "title": "История царствования императора Александра I и России в его время. Т. 4. СПб., 1869",
   "year": 1869,
   "url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand60",
+  "host": "facsimile"
+ },
+ {
+  "id": "m-i-bogdanovich-d2f0ce",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "М. И. Богданович",
+  "title": "История Отечественной войны 1812 года, по достоверным источникам. Т. 1. СПб., 1859 (по скану на archive.org)",
+  "year": 1859,
+  "url": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo66",
   "host": "facsimile"
  },
  {
@@ -1701,6 +1755,15 @@
   "year": 1812,
   "url": "https://www.borodino.ru/wp-content/uploads/2017/08/9_Bessonov.pdf",
   "host": "museum"
+ },
+ {
+  "id": "v-g-fedorov-gvardii-polkovni-2e0a37",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "В. Г. Фёдоров (гвардии полковник)",
+  "title": "Вооружение русской армии за XIX столетие. СПб.: Т-во художественной печати, 1911; печатано по распоряжению Главного артиллерийского управления (по скану на archive.org)",
+  "year": 1911,
+  "url": "https://archive.org/details/vooruzhenierusskojarmiizaxixstoletie1",
+  "host": "facsimile"
  },
  {
   "id": "v-m-voronovskii-1b51c0",

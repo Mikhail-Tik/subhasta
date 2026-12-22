@@ -966,5 +966,1010 @@
    "citationDetail": "с. 196–211",
    "certainty": "V"
   }
+ },
+ {
+  "id": "ru-musketeer-chernigov-1812",
+  "side": "russia",
+  "army": "Русская армия",
+  "arm": "infantry",
+  "rank": "рядовой",
+  "name": "Черниговский пехотный (до 1810 г. мушкетёрский) полк, 3-я пехотная дивизия",
+  "year": "1812",
+  "parts": [
+   {
+    "part": "coat",
+    "text": "Тёмно-зелёный двубортный мундир со стоячим воротником, на красной подкладке, с медными пуговицами; по описанию 1802 г. для гренадерских полков, которое распространялось и на мушкетёрские: «Мундиръ полагался двубортный, изъ темнозеленаго сукна, съ стоячимъ воротникомъ… съ красною, каразейною подкладкою, съ мѣдными пуговицами».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-e1832d",
+     "citationDetail": "с. 196",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "collar",
+    "text": "Красный воротник: в перечне повелений, распространённых на мушкетёрские полки, — «7 Ноября 1807 — о имѣніи во всѣхъ полкахъ красныхъ воротниковъ и обшлаговъ». С 1 января 1812 г. «прежніе, высокіе и косые, воротники перемѣнены на низкіе, застегнутые, напереди, крючками и петельками».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-e1832d",
+     "citationDetail": "с. 244",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "cuffs",
+    "text": "Красные обшлага — по тому же повелению 7 ноября 1807 г. «о имѣніи во всѣхъ полкахъ красныхъ воротниковъ и обшлаговъ».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-e1832d",
+     "citationDetail": "с. 244",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "shoulder-straps",
+    "text": "Красные погоны: 12 апреля 1812 г. мушкетёрским полкам 3-й дивизии назначены погоны «Черниговскому — красные; Муромскому — бѣлые; Ревельскому — желтые; Копорскому — темнозеленые, съ красною выпушкою».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-e1832d",
+     "citationDetail": "с. 248",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "buttons",
+    "text": "Медные пуговицы: в описании 1802 г. мундир — «съ мѣдными пуговицами».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-e1832d",
+     "citationDetail": "с. 196",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "trousers",
+    "text": "Белые суконные панталоны, летом полотняные: «Панталоны, изъ бѣлаго сукна, а лѣтомъ изъ фламскаго полотна» (описание 1802 г.); с 23 декабря 1807 г. — зимние панталоны с кожаной обшивкой внизу и летние с козырьками.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-e1832d",
+     "citationDetail": "с. 197, 210",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "headgear",
+    "text": "Кивер нового образца, введённый 1 января 1812 г.: «пониже прежнихъ, съ большимъ разваломъ или расширеніемъ къ верху и у боковъ вогнутые; съ мѣдною плоскою чешуею, на подвязныхъ ремняхъ». Это и другие повеления начала 1812 г. «распространялись, въ равной силѣ, и на полки Пѣхотные».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-e1832d",
+     "citationDetail": "с. 218, 248",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "footwear",
+    "text": "Высокие краги до колен (с 1 января 1812 г.): «Солдатскія краги и офицерскіе сапоги повелѣно носить высокіе, до колѣнъ».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-e1832d",
+     "citationDetail": "с. 218",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "belts",
+    "text": "Портупея с 19 декабря 1807 г. носилась не по поясу, а через правое плечо, под перевязью патронной сумы, крест-накрест с нею; одновременно прежние шпаги нижних чинов заменены тесаками.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-e1832d",
+     "citationDetail": "с. 209–210",
+     "certainty": "S"
+    }
+   }
+  ],
+  "drawing": {
+   "basis": "reconstruction",
+   "body": "coatee",
+   "headgear": "kiver",
+   "coat": "#1f3a2b",
+   "facing": "#b22b2b",
+   "trousers": "#ece7da",
+   "belts": "unknown",
+   "headgearColour": "unknown",
+   "metal": "gold",
+   "weapon": "musket",
+   "collar": "#b22b2b",
+   "cuffs": "#b22b2b"
+  },
+  "provenance": {
+   "sourceId": "a-v-viskovatov-e1832d",
+   "citationDetail": "с. 196–197, 218, 244, 248",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-jaeger-1-1812",
+  "side": "russia",
+  "army": "Русская армия",
+  "arm": "light-infantry",
+  "rank": "рядовой",
+  "name": "1-й егерский полк",
+  "year": "1812",
+  "parts": [
+   {
+    "part": "coat",
+    "text": "Тёмно-зелёный мундир: 7 ноября 1807 г. «во всѣхъ Егерскихъ полкахъ свѣтлозеленый цвѣтъ мундировъ перемѣненъ на темнозеленый».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-e1832d",
+     "citationDetail": "с. 258",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "collar",
+    "text": "Тёмно-зелёный воротник с красной выпушкой: 13 февраля 1809 г. «во всѣхъ Егерскихъ полкахъ воротники (вмѣсто бѣлыхъ) и обшлага (вмѣсто красныхъ), повелѣно имѣть темнозеленые, по цвѣту мундира, съ красною выпушкою».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-e1832d",
+     "citationDetail": "с. 259",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "cuffs",
+    "text": "Тёмно-зелёные обшлага с красной выпушкой — по тому же повелению 13 февраля 1809 г.; выпушка «оставлена и на рукавныхъ клапанахъ».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-e1832d",
+     "citationDetail": "с. 259",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "shoulder-straps",
+    "text": "Жёлтые погоны: 12 апреля 1812 г. 1-й егерский полк назван среди полков, «старшимъ въ бригадахъ», которым «назначены погоны желтые», а всем остальным — голубые.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-e1832d",
+     "citationDetail": "с. 262",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "trousers",
+    "text": "Тёмно-зелёные панталоны с красной выпушкой: 7 мая 1808 г. — «панталоны темнозеленыя, съ красною, на боковомъ швѣ, выпушкою».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-e1832d",
+     "citationDetail": "с. 258",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "headgear",
+    "text": "Кивер: у егерей кивера введены 19 декабря 1807 г. («кивера, съ обшивкою, изъ черной кожи»); новая форма киверов 1 января 1812 г. распространена и на егерские полки.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-e1832d",
+     "citationDetail": "с. 258, 262",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "belts",
+    "text": "Чёрная амуниция: портупею с 1807 г. носить через левое плечо, по образцу гренадерской, «съ перемѣною только бѣлаго цвѣта на черный»; ранцевые ремни у егерей «были черные».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-e1832d",
+     "citationDetail": "с. 258–259",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "footwear",
+    "text": "Высокие краги: повеление 1 января 1812 г. о перемене покроя воротников и краг распространено на егерские полки.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-e1832d",
+     "citationDetail": "с. 262",
+     "certainty": "V"
+    }
+   }
+  ],
+  "drawing": {
+   "basis": "reconstruction",
+   "body": "coatee",
+   "headgear": "kiver",
+   "coat": "#1f3a2b",
+   "facing": "#1f3a2b",
+   "trousers": "#1f3a2b",
+   "belts": "#1b1a18",
+   "headgearColour": "#1b1a18",
+   "metal": "gold",
+   "weapon": "musket",
+   "collar": "#1f3a2b",
+   "cuffs": "#1f3a2b"
+  },
+  "provenance": {
+   "sourceId": "a-v-viskovatov-e1832d",
+   "citationDetail": "с. 258–259, 262",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-dragoon-nizhny-novgorod-1812",
+  "side": "russia",
+  "army": "Русская армия",
+  "arm": "cavalry",
+  "rank": "рядовой",
+  "name": "Нижегородский драгунский полк",
+  "year": "1812",
+  "parts": [
+   {
+    "part": "coat",
+    "text": "Тёмно-зелёный двубортный мундир с красными выкладками пол и фалд: по описанию 1802 г. он был «двубортный, изъ свѣтлозеленаго сукна, со стоячимъ воротникомъ… съ красными выкладками полъ и фалдъ», а 7 ноября 1807 г. «свѣтлозеленый цвѣтъ мундировъ, перемѣненъ на темнозеленый».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 24, 33",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "collar",
+    "text": "Тёмно-зелёный воротник с белой выпушкой: 11 ноября 1811 г. «Владимірскому и Нижегородскому — воротникъ темнозеленый, съ бѣлою выпушкою»; в 1812 г. воротники велено носить ниже прежних, «застегнутыми на крючкахъ».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 35–36",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "cuffs",
+    "text": "Белые обшлага: «обшлага и погоны бѣлые» (11 ноября 1811 г.).",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 35",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "shoulder-straps",
+    "text": "Белые погоны: по росписи 12 апреля 1812 г. в 8-й кавалерийской дивизии — «Нижегородскомъ — бѣлые».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 36",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "buttons",
+    "text": "У Нижегородского полка — белые пуговицы: «пуговицы въ первомъ полку желтыя, во второмъ бѣлыя» — второй в паре назван Нижегородский.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 35",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "trousers",
+    "text": "Белые суконные панталоны (табель 1802 г.), длиной не доходившие до каблука на 5 вершков.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 25",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "headgear",
+    "text": "Каска из чёрной лакированной кожи с гребнем, того же образца, что с 18 октября 1803 г. у кирасир: «каски, изъ черной, лакированной, пумповой кожи; состоявшія изъ круглой тульи, съ козырьками напереди и назади; двухъ ушковъ, по сторонамъ, и гребешка, для густаго, волосянаго плюмажа»; спереди — медная бляха с вычеканенным двуглавым орлом.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 15",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "plume",
+    "text": "Чёрный волосяной плюмаж: у кирасирской каски плюмаж «у рядовыхъ былъ черный»; 26 ноября 1808 г. драгунам даны плюмажи на каски «по новому образцу, утвержденному, въ это же время, для Кирасирскихъ полковъ».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 15, 33",
+     "certainty": "V"
+    }
+   }
+  ],
+  "drawing": {
+   "basis": "reconstruction",
+   "body": "coatee",
+   "headgear": "helmet-crest",
+   "coat": "#1f3a2b",
+   "facing": "#1f3a2b",
+   "trousers": "#ece7da",
+   "belts": "unknown",
+   "headgearColour": "#1b1a18",
+   "metal": "silver",
+   "weapon": "sabre",
+   "collar": "#1f3a2b",
+   "cuffs": "#ece7da",
+   "plume": "#1b1a18",
+   "armour": "cuirass-black"
+  },
+  "provenance": {
+   "sourceId": "a-v-viskovatov-acaa41",
+   "citationDetail": "с. 15, 24, 33, 35–36",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-hussar-sumy-1812",
+  "side": "russia",
+  "army": "Русская армия",
+  "arm": "light-cavalry",
+  "rank": "рядовой",
+  "name": "Сумской гусарский полк",
+  "year": "1812",
+  "parts": [
+   {
+    "part": "coat",
+    "text": "Серый доломан (в источнике «дуламанъ»), и ментик (в источнике «ментія») тоже серый: «Въ Сумскомъ — ментія и дуламанъ сѣрые».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 56",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "collar",
+    "text": "Красный воротник доломана: «воротникъ и обшлага дуламана и чакчиры красные»; в начале 1812 г. воротники ментиков и доломанов велено иметь ниже, «безъ скоса напереди и застегнутые на крючкахъ».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 56, 58",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "cuffs",
+    "text": "Красные обшлага доломана — по той же росписи.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 56",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "trousers",
+    "text": "Красные чакчиры (гусарские рейтузы) — по той же росписи.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 56",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "cords",
+    "text": "Белые шнурки и галуны: «шнурки, галуны и пуговицы бѣлые».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 56",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "buttons",
+    "text": "По той же росписи — белые пуговицы.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 56",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "headgear",
+    "text": "Кивер: в начале 1812 г. гусарам даны «новые кивера, одинаковые съ назначенными, въ этомъ же году, для Конно-Егерскихъ полковъ, только съ этишкетами и репейкомъ по цвѣту шнурковъ на мундирѣ и съ петлицею и чешуею по цвѣту пуговицъ».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 58",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "other",
+    "text": "Красная ташка с белыми выкладкой и вензелями; серый вальтрап с красными выкладкой и вензелями: «ташка красная, съ выкладкою и вензелями бѣлыми; валтрапъ сѣрый, съ выкладкою и вензелями красными».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 56",
+     "certainty": "V"
+    }
+   }
+  ],
+  "drawing": {
+   "basis": "reconstruction",
+   "body": "dolman",
+   "headgear": "kiver",
+   "coat": "#8a8883",
+   "facing": "#b22b2b",
+   "trousers": "#b22b2b",
+   "belts": "unknown",
+   "headgearColour": "unknown",
+   "metal": "silver",
+   "weapon": "sabre",
+   "collar": "#b22b2b",
+   "cuffs": "#b22b2b",
+   "frogging": "#ece7da",
+   "pelisse": "#8a8883"
+  },
+  "provenance": {
+   "sourceId": "a-v-viskovatov-acaa41",
+   "citationDetail": "с. 56, 58",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-hussar-akhtyrka-1812",
+  "side": "russia",
+  "army": "Русская армия",
+  "arm": "light-cavalry",
+  "rank": "рядовой",
+  "name": "Ахтырский гусарский полк",
+  "year": "1812",
+  "parts": [
+   {
+    "part": "coat",
+    "text": "Коричневый доломан (в источнике «дуламанъ»), и ментик (в источнике «ментія») тоже коричневый: «Въ Ахтырскомъ — ментія и дуламанъ коричневые».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 56",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "trousers",
+    "text": "Синие чакчиры: «чакчиры синія».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 56",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "cords",
+    "text": "Жёлтые шнурки и галуны: «шнурки, галуны и пуговицы желтые».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 56",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "buttons",
+    "text": "Жёлтые пуговицы — по той же росписи.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 56",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "headgear",
+    "text": "Кивер нового образца, введённый для гусар в начале 1812 г., «съ этишкетами и репейкомъ по цвѣту шнурковъ на мундирѣ и съ петлицею и чешуею по цвѣту пуговицъ».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 58",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "other",
+    "text": "Коричневая ташка; синий вальтрап; «выкладка и вензеля на ташкѣ и валтрапѣ желтые».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 56",
+     "certainty": "V"
+    }
+   }
+  ],
+  "drawing": {
+   "basis": "reconstruction",
+   "body": "dolman",
+   "headgear": "kiver",
+   "coat": "#6b4a2e",
+   "facing": "unknown",
+   "trousers": "#26407a",
+   "belts": "unknown",
+   "headgearColour": "unknown",
+   "metal": "gold",
+   "weapon": "sabre",
+   "frogging": "#d1ae3a",
+   "pelisse": "#6b4a2e"
+  },
+  "provenance": {
+   "sourceId": "a-v-viskovatov-acaa41",
+   "citationDetail": "с. 56, 58",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-uhlan-polish-1812",
+  "side": "russia",
+  "army": "Русская армия",
+  "arm": "light-cavalry",
+  "rank": "рядовой",
+  "name": "Польский уланский полк",
+  "year": "1812",
+  "parts": [
+   {
+    "part": "coat",
+    "text": "Синяя куртка с лацканами: «Куртки, панталоны, пояса и валтрапы, во всѣхъ пяти полкахъ, оставлены, по прежнему, синія».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 72",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "collar",
+    "text": "Малиновый воротник: «Для Польскаго Уланскаго — воротникъ, лацканы и обшлага малиновые»; в 1812 г. воротники курток велено иметь ниже прежних, на крючках.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 71",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "lapels",
+    "text": "Малиновые лацканы — по той же росписи.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 71",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "cuffs",
+    "text": "Малиновые обшлага — по той же росписи.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 71",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "buttons",
+    "text": "У Польского полка — белые пуговицы: «пуговицы бѣлыя».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 71",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "trousers",
+    "text": "Синие панталоны с малиновой выкладкой: «выкладка на панталонахъ и чепракахъ малиновая».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 71–72",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "headgear",
+    "text": "Синяя уланская шапка: «шапки синія»; с 1808 г. верх шапки «для прочности, начали обшивать черною кожею и перяные султаны замѣнены волосяными»; у рядовых — два подбородных ремня с набором «въ видѣ чешуи».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 71–72",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "other",
+    "text": "Пика с флюгером: «въ 1-мъ баталіонѣ флюгеръ синій; во 2-мъ — верхняя половина синяя, съ узкою малиновою, а нижняя малиновая, съ узкою синею полоскою».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-acaa41",
+     "citationDetail": "с. 71",
+     "certainty": "V"
+    }
+   }
+  ],
+  "drawing": {
+   "basis": "reconstruction",
+   "body": "lapelled-coat",
+   "headgear": "czapka",
+   "coat": "#26407a",
+   "facing": "#9b1d4a",
+   "trousers": "#26407a",
+   "belts": "unknown",
+   "headgearColour": "#26407a",
+   "metal": "silver",
+   "weapon": "lance",
+   "collar": "#9b1d4a",
+   "cuffs": "#9b1d4a",
+   "lapels": "#9b1d4a"
+  },
+  "provenance": {
+   "sourceId": "a-v-viskovatov-acaa41",
+   "citationDetail": "с. 71–72",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-don-cossack-1812",
+  "side": "russia",
+  "army": "Русская армия, Донское войско",
+  "arm": "cossacks",
+  "rank": "рядовой казак",
+  "name": "Донской казачий полк (строевая форма): рядовой казак",
+  "year": "1812",
+  "parts": [
+   {
+    "part": "coat",
+    "text": "Тёмно-синий чекмень, подпоясанный кушаком: в строевой службе рядовым — «чекмень изъ темносиняго сукна, съ выпушкою въ каждомъ полку особаго цвѣта»; кушаки — какого цвета придётся, но в одном полку по возможности одноцветные.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-122be2",
+     "citationDetail": "с. 6",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "piping",
+    "text": "Красная выпушка: в 1812 г. «во всѣхъ полкахъ, кромѣ Атаманскаго, выпушка и выкладка установлены одного цвѣта: краснаго»; тогда же воротники чекменей и курток стали прямыми, «застегнутые на крючки и петли».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-122be2",
+     "citationDetail": "с. 7–8",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "shoulder-straps",
+    "text": "Тёмно-синие погоны с выпушкой: около 1809 г. «нижнимъ чинамъ даны погоны, изъ темносиняго сукна, съ выпушкою, по цвѣту выпушки на воротникѣ».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-122be2",
+     "citationDetail": "с. 7",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "trousers",
+    "text": "Тёмно-синие шаровары с выкладкой: «шаравары темносинія, съ выкладкою, по цвѣту выпушки на чекменѣ».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-122be2",
+     "citationDetail": "с. 6",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "headgear",
+    "text": "Шапка из чёрной смушки высотой 5 вершков с суконным верхом по цвету выпушки, с белыми нитяными шнурами и кистями и белым султаном, у корня чёрным и оранжевым; около 1809 г. перьевые султаны заменены волосяными, а шнуры — этишкетами.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-122be2",
+     "citationDetail": "с. 5–7",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "belts",
+    "text": "Чёрная кожаная амуниция: «Портупеи, сумки или лядунки и перевязи во всѣхъ полкахъ долженствовали быть изъ черной кожи».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-122be2",
+     "citationDetail": "с. 6",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "other",
+    "text": "Оружие: для сабель «не было установлено никакой особой формы», а «пики оставлены, по прежнему, съ красными древками».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-122be2",
+     "citationDetail": "с. 6",
+     "certainty": "V"
+    }
+   }
+  ],
+  "drawing": {
+   "basis": "reconstruction",
+   "body": "kaftan",
+   "headgear": "cossack-cap",
+   "coat": "#1e2d5a",
+   "facing": "unknown",
+   "trousers": "#1e2d5a",
+   "belts": "#1b1a18",
+   "headgearColour": "#1b1a18",
+   "metal": "gold",
+   "weapon": "lance",
+   "piping": "#b22b2b"
+  },
+  "provenance": {
+   "sourceId": "a-v-viskovatov-122be2",
+   "citationDetail": "с. 6–8",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-foot-artillery-1812",
+  "side": "russia",
+  "army": "Русская армия",
+  "arm": "artillery",
+  "rank": "канонир",
+  "name": "Армейская пешая артиллерия, батарейная рота: канонир",
+  "year": "1812",
+  "parts": [
+   {
+    "part": "coat",
+    "text": "Тёмно-зелёный мундир пехотного покроя на чёрной подкладке: 13 мая 1801 г. нижним строевым чинам пешей артиллерии «даны темнозеленые мундиры», «съ подкладкою изъ черной каразеи».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-d18c62",
+     "citationDetail": "с. 5",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "collar",
+    "text": "Чёрный воротник с красной выпушкой: мундир «съ воротникомъ, обшлагами и отворотами на полахъ и фалдахъ изъ чернаго сукна, съ выпушкою по краямъ воротника, рукавныхъ клапановъ и отворотовъ полъ и фалдъ и погонами изъ краснаго сукна»; в 1812 г. высокие воротники «замѣнены низкими, застегнутыми на крючкахъ».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-d18c62",
+     "citationDetail": "с. 5, 19",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "cuffs",
+    "text": "Чёрные обшлага — по тому же описанию 1801 г.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-d18c62",
+     "citationDetail": "с. 5",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "turnbacks",
+    "text": "Чёрные отвороты пол и фалд с красной выпушкой — по тому же описанию 1801 г.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-d18c62",
+     "citationDetail": "с. 5",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "shoulder-straps",
+    "text": "Красные погоны: 3 января 1808 г. всей пешей армейской артиллерии — погоны одного красного цвета с номером бригады; в 1812 г. на погонах вместо номера бригады — номер роты и литера, «какъ напримѣръ: въ 5-й Батарейной — 5 Б., въ 17-й Легкой — 17 Л.».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-d18c62",
+     "citationDetail": "с. 14, 19",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "trousers",
+    "text": "Белые панталоны: с 11 июня 1801 г. строевым чинам пешей артиллерии нижнее платье вместо светло-палевого дано белое.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-d18c62",
+     "citationDetail": "с. 6",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "trousers",
+    "text": "Зимние панталоны с 8 октября 1809 г. — тёмно-зелёные, по цвету мундира.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-d18c62",
+     "citationDetail": "с. 17",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "headgear",
+    "text": "Кивер новой формы 1812 г.: «ниже прежнихъ, съ большимъ разваломъ или расширеніемъ кверху, у боковъ вогнутые, и уже безъ пришивныхъ лопастей или наушниковъ».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-d18c62",
+     "citationDetail": "с. 19",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "footwear",
+    "text": "Высокие краги до колен: «Нижнимъ строевымъ чинамъ краги… даны высокіе, до колѣнъ; первыя о девяти пуговицахъ» (1812).",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-d18c62",
+     "citationDetail": "с. 19",
+     "certainty": "V"
+    }
+   }
+  ],
+  "drawing": {
+   "basis": "reconstruction",
+   "body": "coatee",
+   "headgear": "kiver",
+   "coat": "#1f3a2b",
+   "facing": "#1b1a18",
+   "trousers": "#ece7da",
+   "belts": "unknown",
+   "headgearColour": "unknown",
+   "metal": "gold",
+   "weapon": "none",
+   "collar": "#1b1a18",
+   "cuffs": "#1b1a18"
+  },
+  "provenance": {
+   "sourceId": "a-v-viskovatov-d18c62",
+   "citationDetail": "с. 5, 19",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-ratnik-moscow-1812",
+  "side": "russia",
+  "army": "Русская армия, Московское ополчение",
+  "arm": "militia",
+  "rank": "ратник",
+  "name": "Московское ополчение 1812 г. (Московская военная сила): ратник",
+  "year": "1812",
+  "parts": [
+   {
+    "part": "coat",
+    "text": "Серый кафтан крестьянского сукна длиной по колено: «Конные и пѣшіе казаки и егери одѣваются въ русскіе сѣрые кафтаны, изъ крестьянскаго сукна»; «Длина кафтановъ по колѣно; кушакъ имѣть какой кто можетъ»; кафтан такой ширины, чтобы под него можно было надеть овчинный полушубок.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-122be2",
+     "citationDetail": "с. 50",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "trousers",
+    "text": "Серые длинные шаровары из того же сукна: «Изъ таковаго же сукна имѣютъ длинныя шаравары».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-122be2",
+     "citationDetail": "с. 50",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "headgear",
+    "text": "Суконная фуражка, которую в холод можно подвязать под бородой, с крестом и вензелем: «Фуражки на головѣ суконныя»; «на каждой изъ оныхъ имѣть выбитый изъ мѣдной латуни крестъ и внизу онаго вензелевое Его Императорскаго Величества Имя, во знаменіе: „За Вѣру и Царя“».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-122be2",
+     "citationDetail": "с. 50",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "footwear",
+    "text": "Русские смазные сапоги поверх шаровар, такие просторные, чтобы зимой обёртывать ноги суконными онучами: «сапоги Русскіе, хорошіе, смазные отъ сырости, надѣвая сверхъ шараваръ».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-122be2",
+     "citationDetail": "с. 50",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "other",
+    "text": "Рубаха с косым воротом, платок на шее; пешему — кожаный или телячий ранец, поверх ранца — скатанный овчинный полушубок.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-122be2",
+     "citationDetail": "с. 50",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "other",
+    "text": "На деле ополчение одели «весьма разнообразно»: одни в крестьянских кафтанах, другие в армяках, иные в тулупах, большая часть — в круглых серых суконных шапках; «Большая часть егерей имѣли ружья», а многие из них и все пешие казаки были с пиками, иным раздали пехотные тесаки, а большей части — обыкновенные топоры. Воины из купцов и мещан носили всю одежду тёмно-зелёную.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-122be2",
+     "citationDetail": "с. 51",
+     "certainty": "V"
+    }
+   }
+  ],
+  "drawing": {
+   "basis": "reconstruction",
+   "body": "kaftan",
+   "headgear": "militia-cap",
+   "coat": "#8a8883",
+   "facing": "unknown",
+   "trousers": "#8a8883",
+   "belts": "unknown",
+   "headgearColour": "unknown",
+   "metal": "gold",
+   "weapon": "lance"
+  },
+  "provenance": {
+   "sourceId": "a-v-viskovatov-122be2",
+   "citationDetail": "с. 49–51",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-general-1812",
+  "side": "russia",
+  "army": "Русская армия",
+  "arm": "staff",
+  "rank": "генерал",
+  "name": "Генералитет армии (общий генеральский мундир 1808 г.): генерал",
+  "year": "1812",
+  "parts": [
+   {
+    "part": "coat",
+    "text": "Тёмно-зелёный двубортный мундир: 26 января 1808 г. генералам велено носить в парады и при сборе войск «общій, вновь установленный, генеральскій мундиръ, общаго офицерскаго того времени покроя, двубортный, изъ темнозеленаго сукна».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-6c1909",
+     "citationDetail": "с. 21",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "collar",
+    "text": "Красный воротник с золотым шитьём: мундир «съ воротникомъ, обшлагами и фалдными обкладками — красными»; в 1812 г. высокие воротники заменены низкими — на парадном мундире по-прежнему с откосом, на общем армейском — на крючках.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-6c1909",
+     "citationDetail": "с. 21–22",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "cuffs",
+    "text": "Красные обшлага с золотым шитьём — по тому же описанию 1808 г.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-6c1909",
+     "citationDetail": "с. 21",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "turnbacks",
+    "text": "Красные фалдные обкладки — по тому же описанию 1808 г.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-6c1909",
+     "citationDetail": "с. 21",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "other",
+    "text": "Золотое шитьё «на воротникѣ, обшлагахъ, рукавныхъ и карманныхъ клапанахъ, изображающимъ дубовые листья»; тёмно-зелёные рукавные клапаны «съ красною на нихъ выпушкою».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-6c1909",
+     "citationDetail": "с. 21",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "epaulettes",
+    "text": "Золотые эполеты: «золотые эполеты».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-6c1909",
+     "citationDetail": "с. 21",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "trousers",
+    "text": "Белые суконные панталоны: «бѣлыя, суконныя панталоны и ботфорты».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-6c1909",
+     "citationDetail": "с. 21",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "footwear",
+    "text": "Ботфорты со шпорами.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-6c1909",
+     "citationDetail": "с. 21–22",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "headgear",
+    "text": "Шляпа: 8 июня 1809 г. плюмаж на генеральских шляпах отменён, а петлица сделана из четырёх толстых канительных шнурков, из которых два средних перевиты жгутом; в 1810 г. укорочены высокие султаны, бывшие с 1804 г.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-6c1909",
+     "citationDetail": "с. 22",
+     "certainty": "S"
+    }
+   }
+  ],
+  "drawing": {
+   "basis": "reconstruction",
+   "body": "coatee",
+   "headgear": "bicorne",
+   "coat": "#1f3a2b",
+   "facing": "#b22b2b",
+   "trousers": "#ece7da",
+   "belts": "unknown",
+   "headgearColour": "unknown",
+   "metal": "gold",
+   "weapon": "sword",
+   "collar": "#b22b2b",
+   "cuffs": "#b22b2b",
+   "epaulettes": true
+  },
+  "provenance": {
+   "sourceId": "a-v-viskovatov-6c1909",
+   "citationDetail": "с. 21–22",
+   "certainty": "V"
+  }
  }
 ]
