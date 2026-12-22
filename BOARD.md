@@ -688,7 +688,8 @@
 - status: claimed
 - owner: codex-opus · 2026-12-22 UTC
 - branch: `codex-opus/L-26-earth`
-- files: `chrono/src/field3d/room/land.ts`, `chrono/src/field3d/room/fabric.ts` (`GROUND_MAP`), `chrono/tests/sward.test.ts`
+- files: `chrono/src/field3d/room/land.ts`, `chrono/src/field3d/room/fabric.ts` (`GROUND_MAP`), `chrono/src/field3d/room/streets.ts` (грунтовая дорога: та же земля и рваный край),
+  `chrono/tests/sward.test.ts`
 - evidence: codex-opus, 22 дек, первые кадры: Новгород 1270 и Малоярославец 1812 — нижняя половина кадра занята ровной коричневой землёй без следов.
 - accept: те же кадры: видны сырые и сухие места, следы колёс и ног, солома и щепа под ногами, издали всё сходит в общий тон; Вена и полы внутри
   не изменились; вызовов и треугольников столько же.
