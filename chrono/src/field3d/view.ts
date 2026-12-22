@@ -48,7 +48,7 @@ import { City, type CityCard, FRINGE } from './city';
 import { Life, type LifeCard, type LifeFile } from './life';
 import { buildLandmarks, landmarkNote } from './landmarks';
 import { CASTS, contactTexture, SunShadow } from './sunshadow';
-import { createEye, type EyeHost, type Terrain } from './shared/eye';
+import { bezier, createEye, easeFlight, hopOver, spring, type EyeHost, type Terrain } from './shared/eye';
 import { Horizon, readFar } from './horizon';
 import { readPlan, type CityView, type PlanLayer } from './plan1812';
 import { evidenceRu, Persons } from './persons';
@@ -240,6 +240,14 @@ export class FieldView {
   private readonly walkerHeard: Record<string, ((e: unknown) => void)[]> = {};
   /* where the rig stood when the walker last read it: another hand moving the rig (a button, a double tap, a lesson) is seen by this */
   private readonly walkerAt = { wx: 0, wz: 0, wb: 0, wt: 0, eye: 0 };
+  /* a hop: a view chosen by a command (a preset, the way up, the view from above) is flown to on a curve that rises in its
+     middle, in a time that grows with the way; what the hand does (a drag, the wheel, a key) is followed at once, as before */
+  private hopAsk = false;
+  private hop: { t: number; span: number; a: THREE.Vector3; b: THREE.Vector3; c: THREE.Vector3; look: THREE.Vector3 } | null = null;
+  /* the lens: what is wanted, reached on a spring (a painting's shot sets its own lens exactly, frame by frame) */
+  private lensWant = 45;
+  private lensAsked = false;
+  private readonly lensV = { v: 0 };
   private drag: { x: number; y: number; pan: boolean; moved: number } | null = null;
   private readonly pointers = new Map<number, { x: number; y: number }>();
   /* the scale battalion */
@@ -914,18 +922,51 @@ export class FieldView {
       want.set(rig.wx, g.heightAt(rig.wx, rig.wz) + rig.eye, rig.wz);
       at.set(want.x + Math.sin(b) * Math.cos(t) * 60, want.y + Math.sin(t) * 60, want.z - Math.cos(b) * Math.cos(t) * 60);
     } else {
+      /* over the field the keys move what the camera looks at for as long as they are held (no steps): the farther the eye, the
+         faster; Shift hurries, Q and E turn */
+      if (this.keys.size && !this.tactics && dt < SNAP) {
+        const b0 = rig.bearing * D2R, s = rig.dist * (this.keys.has('shift') ? 1.5 : 0.5) * dt, fx = Math.sin(b0), fz = -Math.cos(b0);
+        const fwd = Number(this.keys.has('w') || this.keys.has('arrowup')) - Number(this.keys.has('s') || this.keys.has('arrowdown'));
+        const side = Number(this.keys.has('d') || this.keys.has('arrowright')) - Number(this.keys.has('a') || this.keys.has('arrowleft'));
+        rig.tx += (fx * fwd - fz * side) * s; rig.tz += (fz * fwd + fx * side) * s;
+        rig.bearing += (Number(this.keys.has('e')) - Number(this.keys.has('q'))) * 60 * dt;
+        this.clamp();
+      }
       const b = rig.bearing * D2R, e = rig.pitch * D2R;
       const ty = g.heightAt(rig.tx, rig.tz);
       at.set(rig.tx, ty, rig.tz);
       want.set(rig.tx - Math.sin(b) * rig.dist * Math.cos(e), ty + rig.dist * Math.sin(e), rig.tz + Math.cos(b) * rig.dist * Math.cos(e));
     }
-    const k = 1 - Math.exp(-dt / 0.32);
-    this.pos.lerp(want, k);
-    this.look.lerp(at, k);
+    /* a command chose this view: a way of more than a hundred metres is flown on a curve, its middle raised, in a time that grows
+       with the way (0.9 s for a hundred metres, about three and a half seconds for six kilometres) — never a straight dash */
+    if (this.hopAsk) {
+      this.hopAsk = false;
+      const d = this.pos.distanceTo(want);
+      if (dt < SNAP && d > HOP_FROM) this.hop = { t: 0, a: this.pos.clone(), look: this.look.clone(), ...hopOver(this.pos, want) };
+      else this.hop = null;
+    }
+    const h = this.hop;
+    if (h) {
+      h.t += dt;
+      const u = Math.min(1, h.t / h.span), e = easeFlight(u);
+      bezier(h.a, h.b, h.c, want, e, this.pos);
+      this.look.lerpVectors(h.look, at, e);
+      if (u >= 1) this.hop = null;
+    } else {
+      const k = 1 - Math.exp(-dt / 0.32);
+      this.pos.lerp(want, k);
+      this.look.lerp(at, k);
+    }
     const floor = g.heightAt(this.pos.x, this.pos.z) + (rig.mode === 'walk' ? 1.2 : 2);
     if (this.pos.y < floor) this.pos.y = floor;
     this.camera.position.copy(this.pos);
     this.camera.lookAt(this.look);
+    /* the lens comes to what is wanted on a spring */
+    if (dt >= SNAP) this.setLens(this.lensWant);
+    else if (Math.abs(this.camera.fov - this.lensWant) > 1e-3 || Math.abs(this.lensV.v) > 1e-3) {
+      this.camera.fov = spring(this.camera.fov, this.lensV, this.lensWant, 9, dt); this.camera.updateProjectionMatrix();
+    }
+    this.lensAsked = false;
     return false;
   }
 
@@ -943,13 +984,16 @@ export class FieldView {
       const aim = this.at.set(to.x + Math.sin(b) * Math.cos(t) * 60, to.y + Math.sin(t) * 60, to.z - Math.cos(b) * Math.cos(t) * 60);
       /* the view sets a picture at once by steering ten seconds in one call (the ground's opening, a lesson's first eyes): the
          walker then stands there; otherwise it flies there on its curve from where the camera is */
-      if (dt >= SNAP) eye.place(land, to, aim, this.camera.fov);
+      if (dt >= SNAP) eye.place(land, to, aim, this.lensWant);
       else {
         if (!this.walkerOn) eye.place(land, this.pos, this.look, this.camera.fov);
-        eye.enter(land, to, aim, this.camera.fov);
+        eye.enter(land, to, aim, this.lensWant);
       }
-      this.walkerOn = true;
+      this.walkerOn = true; this.lensAsked = false;
     }
+    /* a lens asked for while the walker stands (a painting's scene closed): the eye brings it there on its own spring */
+    if (this.lensAsked) { eye.peer(null, this.lensWant); this.lensAsked = false; }
+    this.hopAsk = false; this.hop = null;
     eye.update(performance.now(), Math.min(dt, 0.1));
     const c = eye.camera;
     this.pos.copy(c.position);
@@ -1098,9 +1142,10 @@ export class FieldView {
   }
   private preset(i: number, snap = false): void {
     this.presets()[i]?.go();
+    this.hopAsk = true;
     if (snap) { this.steer(10); }
   }
-  private walkTo(x: number, z: number, bearing: number, eye = 1.7): void { Object.assign(this.rig, { mode: 'walk', wx: x, wz: z, wb: bearing, wt: -1.5, eye }); }
+  private walkTo(x: number, z: number, bearing: number, eye = 1.7): void { Object.assign(this.rig, { mode: 'walk', wx: x, wz: z, wb: bearing, wt: -1.5, eye }); this.hopAsk = true; }
   /** Stand where an archive photograph was taken from, looking where it looks, and show the sheet beside the reconstruction. */
   private visitView(v: CityView, a: ArchiveSheet): void {
     const g = this.ground!;
@@ -1745,7 +1790,7 @@ export class FieldView {
     if (!on) {
       if (!this.film) return;
       this.film.dispose(); this.film = null;
-      this.camera.fov = 45;
+      this.lens(45);
       this.rigFrom(this.camera.position, this.look);
       this.live.querySelector('[data-a="film"]')?.setAttribute('aria-pressed', 'false');
       this.o.onFilm?.(false);
@@ -1818,12 +1863,14 @@ export class FieldView {
       this.tactics!.dispose(); this.tactics = null;
       if (this.rigBefore) Object.assign(this.rig, this.rigBefore);
       this.rigBefore = null;
+      this.hopAsk = true;
       return;
     }
     this.setFilm(false);
     this.rigBefore = { ...this.rig };
     const b = this.o.battle, c = g.toLocal(b.centre.lat, b.centre.lng);
     Object.assign(this.rig, { mode: 'orbit', tx: c.x, tz: c.z, dist: GroundTactics.height(b), pitch: 89.6, bearing: 0 });
+    this.hopAsk = true;
     this.tactics = new GroundTactics(this.layer, b, this.o.ix, g, (side) => this.colourOf(side));
   }
 
@@ -1852,9 +1899,15 @@ export class FieldView {
   }
   orbitAt(x: number, z: number, dist: number, pitch: number, bearing: number): void {
     if (this.film) this.setFilm(false);
-    Object.assign(this.rig, { mode: 'orbit', tx: x, tz: z, dist, pitch, bearing }); this.lens(45);
+    Object.assign(this.rig, { mode: 'orbit', tx: x, tz: z, dist, pitch, bearing }); this.lens(45); this.hopAsk = true;
   }
-  lens(fov: number): void { this.camera.fov = fov; this.camera.updateProjectionMatrix(); }
+  /** The lens wanted, degrees: the camera comes to it on a spring (no jump of the picture's scale). */
+  lens(fov: number): void { this.lensWant = fov; this.lensAsked = true; }
+  /** The lens set exactly, at once: for a painting's shot, whose own curve already carries it frame by frame. */
+  private setLens(fov: number): void {
+    this.lensWant = fov; this.lensV.v = 0;
+    if (this.camera.fov !== fov) { this.camera.fov = fov; this.camera.updateProjectionMatrix(); }
+  }
   /** «Глаз картины»: the camera at a pose of the scene's opening (field3d/sceneshot.ts), or — null — given back to the ground's own
       hand where it stands, so the free orbit goes on from the curve's last pose without a jump. */
   shoot(p: Pose | null, release = false): void {
@@ -1862,7 +1915,7 @@ export class FieldView {
     if (p) {
       if (this.film) this.setFilm(false);
       this.shotPose = p;
-      if (Math.abs(this.camera.fov - p.fov) > 1e-3) this.lens(p.fov);
+      if (Math.abs(this.camera.fov - p.fov) > 1e-3) this.setLens(p.fov);
       return;
     }
     if (!this.shotPose) return;
@@ -1950,6 +2003,7 @@ export class FieldView {
       const b = rig.wb * D2R;
       Object.assign(rig, { mode: 'orbit', tx: rig.wx + Math.sin(b) * 120, tz: rig.wz - Math.cos(b) * 120, dist: 520, pitch: 28, bearing: rig.wb });
       this.clamp();
+      this.hopAsk = true; this.lens(45);
     } else this.walkTo(rig.tx, rig.tz, rig.bearing, 1.7);
   }
   /** A double tap on the ground: stand there, at the eye's height, looking on the way the camera looked. */
@@ -1997,13 +2051,9 @@ export class FieldView {
     }
     if (k === 'pagedown' || k === 'pageup') { e.stopPropagation(); e.preventDefault(); this.o.phase?.(k === 'pagedown' ? 1 : -1); return; }
     if (!['w', 'a', 's', 'd', 'q', 'e', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift'].includes(k)) return;
-    if (this.rig.mode === 'walk') { this.keys.add(k); e.preventDefault(); return; }
-    const rig = this.rig, b = rig.bearing * D2R, s = rig.dist * 0.06;
-    if (k === 'w' || k === 'arrowup') { rig.tx += Math.sin(b) * s; rig.tz -= Math.cos(b) * s; }
-    else if (k === 's' || k === 'arrowdown') { rig.tx -= Math.sin(b) * s; rig.tz += Math.cos(b) * s; }
-    else if (k === 'a' || k === 'arrowleft') { rig.tx -= Math.cos(b) * s; rig.tz -= Math.sin(b) * s; }
-    else if (k === 'd' || k === 'arrowright') { rig.tx += Math.cos(b) * s; rig.tz += Math.sin(b) * s; }
-    else if (k === 'q') rig.bearing -= 10; else if (k === 'e') rig.bearing += 10;
+    /* held, on the ground and over the field alike: the camera moves for as long as the key is down (steer), and the hand's
+       own move ends a hop under way */
+    this.keys.add(k); this.hop = null;
     e.preventDefault();
   };
   private readonly onKeyUp = (e: KeyboardEvent): void => { this.keys.delete(e.key.toLowerCase()); this.tell('key:keyup', e); };
@@ -2020,6 +2070,7 @@ export class FieldView {
       L.setPointerCapture(e.pointerId);
       this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       this.drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey || !!this.tactics, moved: 0 };
+      this.hop = null;
       if (this.walkerOn) this.tell('pad:pointerdown', e);
     });
     L.addEventListener('pointermove', (e) => {
@@ -2110,6 +2161,7 @@ export class FieldView {
       e.preventDefault();
       /* the walker's wheel, as in a 1:1 scene: the lens on foot, the height in a flight */
       if (this.walkerOn) { this.tell('pad:wheel', e); return; }
+      this.hop = null;
       if (this.rig.mode === 'walk') {
         if (e.deltaY > 0 && this.rig.wt > -50) { this.leaveWalk(); return; }
         const b = this.rig.wb * D2R, s = -Math.sign(e.deltaY) * 6;
@@ -2133,6 +2185,7 @@ export class FieldView {
   private leaveWalk(): void {
     const rig = this.rig;
     Object.assign(rig, { mode: 'orbit', tx: rig.wx + Math.sin(rig.wb * D2R) * 40, tz: rig.wz - Math.cos(rig.wb * D2R) * 40, dist: 120, pitch: 14, bearing: rig.wb });
+    this.hopAsk = true;
   }
   private clamp(): void {
     const g = this.ground;
@@ -2214,6 +2267,8 @@ const RATES = [0.25, 1, 10, 60];
 const WALKER_TOP = 2.2;
 /** a steer of this many seconds or more in one call sets the picture at once (the view's own way of saying «no flight») */
 const SNAP = 5;
+/** a view chosen by a command and farther than this, metres, is flown to on a curve */
+const HOP_FROM = 100;
 /** how far a single touch on the ground sends the walker, metres: farther, a double touch flies there */
 const WALK_REACH = 80;
 const RATE_NAME: Record<number, string> = { 0.25: '×¼', 1: '×1', 10: '×10', 60: '×60' };

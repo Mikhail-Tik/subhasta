@@ -2,7 +2,7 @@
    knows of a place its ground, where a body may not be, and its ceiling — here a hillside with a wall, which no room is. */
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import { createEye, EYE, flightHeight, type EyeHost, type Terrain } from '../src/field3d/shared/eye';
+import { bezier, createEye, easeFlight, EYE, flightHeight, hopOver, type EyeHost, type Terrain } from '../src/field3d/shared/eye';
 import { pushOut, spaceTerrain, type Bounds } from '../src/field3d/room/camera';
 import { quarterLand } from '../src/field3d/pilot/camera';
 import { details, views } from '../src/field3d/pilot/views';
@@ -256,5 +256,34 @@ describe('the Paris pilot\'s views as the eye knows a place (field3d/pilot/camer
     expect(nave.hold(40, 30, 10, 'fly')).toEqual([4.7, -6]);            /* indoors a flight keeps within the walls */
     expect(nave.ceiling).toBeLessThan(30);
     expect(street.ceiling).toBe(60);
+  });
+});
+
+describe('a hop between two views over a field (hopOver)', () => {
+  const fly = (from: THREE.Vector3, to: THREE.Vector3) => {
+    const { b, c, span } = hopOver(from, to), p = new THREE.Vector3(), before = from.clone();
+    let top = -Infinity, longest = 0;
+    for (let i = 1; i <= 600; i++) {
+      bezier(from, b, c, to, easeFlight(i / 600), p);
+      top = Math.max(top, p.y); longest = Math.max(longest, before.distanceTo(p)); before.copy(p);
+    }
+    return { span, top, longest, end: p.clone() };
+  };
+  it('takes its time: no way of a hundred metres or more is covered in under 0.7 s, and six kilometres take a few seconds', () => {
+    const at = (d: number) => hopOver(new THREE.Vector3(0, 300, 0), new THREE.Vector3(d, 300, 0)).span;
+    expect(at(100)).toBeGreaterThanOrEqual(0.7);
+    expect(at(1000)).toBeGreaterThan(at(100));
+    expect(at(6000)).toBeGreaterThan(3);
+    expect(at(6000)).toBeLessThan(4.5);
+  });
+  it('rises in its middle over both ends, ends exactly where it leads and starts and stops without a jerk', () => {
+    const from = new THREE.Vector3(0, 400, 0), to = new THREE.Vector3(3000, 120, -2000);
+    const h = fly(from, to);
+    expect(h.top).toBeGreaterThan(Math.max(from.y, to.y) + 100);
+    expect(h.end.distanceTo(to)).toBeLessThan(1e-6);
+    /* the first and the last of six hundred steps are a thousandth of the longest: the eye leaves and arrives at rest */
+    const { b, c } = hopOver(from, to), first = new THREE.Vector3();
+    bezier(from, b, c, to, easeFlight(1 / 600), first);
+    expect(first.distanceTo(from)).toBeLessThan(h.longest / 100);
   });
 });

@@ -45,6 +45,18 @@ export function flightPath(from: THREE.Vector3, to: THREE.Vector3, ceiling: numb
 
 const smoother = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
 
+/** A hop between two views over open country (from over a field to another part of it, up from the ground): the two middle points
+ *  of its cubic curve, raised over both ends by a share of the way (up to 700 m), and its time — 0.9 s for a hundred metres,
+ *  growing with the logarithm of the way (about three and a half seconds for six kilometres). Never a straight dash. */
+export function hopOver(from: THREE.Vector3, to: THREE.Vector3): { b: THREE.Vector3; c: THREE.Vector3; span: number } {
+  const d = from.distanceTo(to), top = Math.max(from.y, to.y) + Math.min(d * 0.16, 700);
+  const b = from.clone().lerp(to, 1 / 3), c = from.clone().lerp(to, 2 / 3);
+  b.y = Math.max(b.y, top); c.y = Math.max(c.y, top);
+  return { b, c, span: 0.9 + 1.45 * Math.log10(Math.max(1, d / 100)) };
+}
+/** The ease of a flight: no speed at either end. */
+export const easeFlight = smoother;
+
 /** What the eye knows of the place it is in. */
 export interface Terrain {
   /** the walking level under a point, metres */
