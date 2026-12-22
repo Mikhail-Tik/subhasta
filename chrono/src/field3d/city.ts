@@ -125,6 +125,9 @@ interface YardLot { A: XZ; ux: number; uz: number; nx: number; nz: number; t0: n
 const CELL = 24;
 /* Paris: the band along the plan's frame where the houses thin into gardens (City.fringe), metres */
 export const FRINGE = 420;
+/* the same for the Russian towns, whose sheets cut them too (Moscow, Petersburg): narrower, so that no house of Smolensk, which stands
+   whole on its sheet, is touched */
+const FRINGE_RU = 200;
 /* the near detail: tiles of 120 m, shown within 150 m of the eye */
 const TILE = 120, NEAR = 150;
 
@@ -286,21 +289,22 @@ export class City {
       : `Город на земле. Кварталы — по плану ${c.planDate} г. (${c.blocks.length} кварталов прочитаны со скана; где квартал 1812 г. был иным, план этого не говорит). `
       + `Дома вдоль красных линий кварталов — реконструкция: ${st.houses.toLocaleString('ru-RU')} домов (каменных ${st.stone.toLocaleString('ru-RU')}, усадеб с портиком ${st.manors}, деревянных ${st.wooden.toLocaleString('ru-RU')}), их число, тип, этажность и облик — допущение; доля каменных условная. `
       + `Дворы — реконструкция (${st.yards.toLocaleString('ru-RU')} построек): флигели, службы, сараи и заборы участков, огороды и сады; план показывает квартал, но не двор. Торговые ряды — где план их штрихует (${st.rows} рядов); фонари на названных улицах (${st.lanterns}) — реконструкция. ${c.paving?.note ?? ''} Вода — сегодняшняя река, уровень сглажен. `
+      + (st.gardens ? `К краю листа плана дома редеют: ${st.gardens.toLocaleString('ru-RU')} участков — сады и огороды за заборами, дальше выгон и поля (реконструкция: какие участки стояли открытыми, источники пакета не говорят). ` : '')
       + 'Сквозь дома и стены не пройти; касание дома, улицы или площади открывает карточку: что это, откуда известно, метка достоверности.';
   }
   /** Paris: its own houses and walls (CityLayer.style) */
   private get paris(): boolean { return this.c.style === 'paris'; }
   /** the band along the plan's frame where the town melts into the fields (metres; 0 where the plan is not cut by its frame) */
-  get fringeMetres(): number { return this.paris && this.c.paving ? FRINGE : 0; }
-  /** How far into the plan's sheet a point of Paris lies, 0 at the sheet's edge to 1 from FRINGE metres in. The plan of 1705 stops
+  get fringeMetres(): number { return !this.c.paving ? 0 : this.paris ? FRINGE : FRINGE_RU; }
+  /** How far into the plan's sheet a point lies, 0 at the sheet's edge to 1 from `fringeMetres` in. The plan of Paris of 1705 stops
    *  at its frame, and a town drawn to the frame ends in a ruled line (seen from Montmartre): near the frame its houses thin out
    *  into gardens and kitchen gardens — the marais of the faubourgs — and the fields beyond. Reconstruction: which lots stood
    *  open, and where, no source of the package says; the thinning is ours, by a fixed seed of the place. */
   private fringe(x: number, z: number): number {
     const r = this.c.paving?.rect;
-    if (!this.paris || !r) return 1;
+    if (!r) return 1;
     const d = Math.min(x - r[0], r[2] - x, z - r[1], r[3] - z);
-    const t = Math.min(1, Math.max(0, (d - 30) / (FRINGE - 30)));
+    const t = Math.min(1, Math.max(0, (d - 30) / (this.fringeMetres - 30)));
     return t * t * (3 - 2 * t);
   }
   /** a wall's and a roof's colour by a seed: the town's own palette */
@@ -555,7 +559,13 @@ export class City {
       const F = new Frame(ox, oz, ux, uz, nx, nz, y0);
       const seed = rnd(bi * 3.1, k * 1.7, lot);
       geo.ctx = [this.burnAt(mx, mz), y0, kind === 'wood' ? 8 : 14, kind === 'wood' ? 1 : 0];
-      if (kind === 'wood') {
+      if ((kind === 'wood' || kind === 'stone') && rnd(mx * 0.013, mz * 0.017, 9.1) > 0.12 + 0.88 * this.fringe(mx, mz)) {
+        /* near the plan's frame: a garden behind a wall (a plank fence in a Russian town) instead of a house (reconstruction, City.fringe) */
+        this.fence(geo, A, ux, uz, nx, nz, t, Math.min(L - 1.2, t + w), bi + lot, cards.fence, rnd(bi, k, lot + 0.9) < 0.3, near);
+        this.gardens.push({ A, ux, uz, nx, nz, t0: t, t1: Math.min(L - 1.2, t + w), beds: rnd(bi, k, lot + 0.45) < 0.6 });
+        this.stats.gardens++;
+        t += w;
+      } else if (kind === 'wood') {
         /* now and then a wooden house on a stone storey (the album, part III, 1812, p. 24 of the PDF) */
         const onStone = rnd(bi, k, lot + 0.77) < 0.18, Fw = onStone ? new Frame(ox, oz, ux, uz, nx, nz, y0 + 3.4) : F;
         if (onStone) {
@@ -589,12 +599,6 @@ export class City {
         this.addBox(F, w, D, 11, cards.shop);
         this.stats.stone++;
         this.yardLots.push({ A, ux, uz, nx, nz, t0: t, t1: t + w, D, kind: 'shop', kg: blk.kg, bi, k, lot, near, contains, poly });
-        t += w;
-      } else if (paris && rnd(mx * 0.013, mz * 0.017, 9.1) > 0.12 + 0.88 * this.fringe(mx, mz)) {
-        /* near the plan's frame: a garden behind a stone wall instead of a house (reconstruction, City.fringe) */
-        this.fence(geo, A, ux, uz, nx, nz, t, Math.min(L - 1.2, t + w), bi + lot, cards.fence, rnd(bi, k, lot + 0.9) < 0.3, near);
-        this.gardens.push({ A, ux, uz, nx, nz, t0: t, t1: Math.min(L - 1.2, t + w), beds: rnd(bi, k, lot + 0.45) < 0.6 });
-        this.stats.gardens++;
         t += w;
       } else if (paris) {
         /* close-built quarters four and five storeys, the quarters of gardens two to four (reconstruction); towards the plan's frame

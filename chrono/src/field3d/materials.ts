@@ -31,6 +31,15 @@ vec3 openTone(vec2 p, float clump, float mid) {
   vec3 c = mix(vec3(.37, .46, .23), vec3(.52, .53, .30), smoothstep(.34, .72, mn2(p * .0105 + 4.) * .6 + clump * .28 + mid * .12));
   return mix(c, vec3(.31, .39, .19), .6 * smoothstep(.56, .76, clump * .7 + mid * .3));
 }
+/* a town's common round the plan's sheet (rect: west, north, east, south): 1 on the sheet and out to a ragged line 50 to 650 m
+   beyond it, 0 in the fields — so that a town never lies on them as a ruled rectangle. Reconstruction */
+float townCommon(vec2 p, vec4 rect) {
+  float away = length(max(max(rect.xy - p, p - rect.zw), 0.));
+  if (away <= 0.) return 1.;
+  if (away > 720.) return 0.;
+  float reach = 50. + 600. * smoothstep(.22, .78, mn2(p * .0019 + 3.) * .72 + mn2(p * .0071 + 9.) * .28), rag = 60. * (mn2(p * .03 + 1.) - .5);
+  return 1. - smoothstep(reach - 35., reach + 35., away + rag);
+}
 float openPath(vec2 p) {
   float m = abs(way(p, 88., 3.1));
   return ((1. - smoothstep(.35, 1., m)) * .85 + (1. - smoothstep(.8, 3.4, m)) * .25) * smoothstep(.2, .45, mn2(p * .008 + 30.));

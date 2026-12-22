@@ -425,7 +425,7 @@ void main() {
         float edgeK = 1.0;
         if (uCityFade > 0.0) {
           vec2 dd = min(p - uCityRect.xy, uCityRect.zw - p);
-          float de = min(dd.x, dd.y) + (n2(p * 0.004) - 0.5) * 220.0 + (n2(p * 0.021) - 0.5) * 70.0;
+          float de = min(dd.x, dd.y) + ((n2(p * 0.004) - 0.5) * 220.0 + (n2(p * 0.021) - 0.5) * 70.0) * uCityFade / 420.0;
           edgeK = smoothstep(10.0, uCityFade, de);
           street *= edgeK; sq *= edgeK;
         }
@@ -469,6 +469,10 @@ void main() {
           base = mix(base, grass * vec3(0.88, 0.98, 0.86), y4.b * inQ * 0.9);
         }
         base = mix(base, grass, (1.0 - smoothstep(0.3, 0.7, m.b)) * (1.0 - street) * (1.0 - sq));
+      } else {
+        /* beyond the plan's sheet the town's common runs out into the fields along a ragged line (materials.ts) */
+        float green = townCommon(p, uCityRect) * (1.0 - woodK);
+        if (green > 0.0) base = mix(base, openLand(p, span), green);
       }
     }
     /* steep banks show their earth */

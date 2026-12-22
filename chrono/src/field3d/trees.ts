@@ -266,8 +266,10 @@ void main() {
   /* a town: its commons and banks only, in the ground's own colour there — nothing through the paving, in the yards, on a path */
   if (uCityOn > 0.5) {
     vec2 cuv = (xz - uCityRect.xy) / (uCityRect.zw - uCityRect.xy);
-    if (cuv.x > 0.0 && cuv.y > 0.0 && cuv.x < 1.0 && cuv.y < 1.0) {
-      vec3 m = textureLod(uCity, cuv, 0.0).rgb;
+    /* beyond the plan's sheet the same common runs out to its ragged line */
+    float green = townCommon(xz, uCityRect);
+    if (green > h1(cellW + 9.1)) {
+      vec3 m = cuv.x > 0.0 && cuv.y > 0.0 && cuv.x < 1.0 && cuv.y < 1.0 ? textureLod(uCity, cuv, 0.0).rgb : vec3(0.0);
       float clump = mn2(xz * .083 - 2.), mid = mn2(xz * .31 + 9.);
       h = (1.0 - smoothstep(.12, .4, max(m.r, max(m.g, m.b)))) * mix(.07, .4, smoothstep(.3, .72, clump * .6 + mid * .4)) * (1.0 - .95 * min(openPath(xz), 1.0));
       c = mix(openTone(xz, clump, mid), vec3(.38, .49, .23), .4) * 1.08; stiff = .3;
