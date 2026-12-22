@@ -2,8 +2,9 @@
 
    Nothing is simulated from frame to frame. A cloud is born at a known moment (a volley's time, a gun's shot) at a known place,
    and where each of its puffs is, how big and how faint, is a function of its age alone: it rises, spreads, drifts downwind
-   and thins out. So the smoke over the field at 7:42 is the same whether the film played up to it or jumped there. */
+   and frays (its billows and their light are shared/puffs.ts, one look for every smoke of the globe). So the smoke over the field at 7:42 is the same whether the film played up to it or jumped there. */
 import * as THREE from 'three';
+import { PUFF_GLSL, puffTile } from './shared/puffs';
 
 export interface Emission {
   /** when (s), where (local metres), facing (radians from north) and how wide the front that fired */
@@ -29,6 +30,8 @@ uniform vec2 uWind;
 varying vec2 vUv;
 varying float vAlpha;
 varying float vSeed;
+varying float vAge;
+varying float vFoot;
 varying vec3 vW;
 varying vec3 vSunV;
 uniform vec3 uSun;
@@ -47,7 +50,10 @@ void main() {
   mv.xy += position.xy * size;
   vUv = position.xy;
   vAlpha = min(1.0, age * 6.0) * pow(1.0 - age / life, 1.6) * (0.55 + 0.3 * h(seed * 17.0));
-  vSeed = seed;
+  vSeed = fract(seed * 0.618);
+  vAge = age / life;
+  /* where the cloud meets the ground it thins out instead of being cut by it (the front fires some metres over its feet) */
+  vFoot = (c.y - aOrigin.y + 1.2 + position.y * size * viewMatrix[1][1]) / (0.3 + size * 0.45);
   vW = c;
   vSunV = normalize((viewMatrix * vec4(uSun, 0.0)).xyz);
   gl_Position = projectionMatrix * mv;
@@ -56,29 +62,24 @@ const FS = /* glsl */ `
 varying vec2 vUv;
 varying float vAlpha;
 varying float vSeed;
+varying float vAge;
+varying float vFoot;
 varying vec3 vW;
 varying vec3 vSunV;
-uniform vec3 uSun;
+uniform float uTime;
 uniform vec3 uSunColour;
 uniform vec3 uSky;
 uniform vec3 uFog;
 uniform float uFogDensity;
 uniform vec3 uEye;
-float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
-  float a = fract(sin(dot(i, vec2(127.1, 311.7))) * 43758.5), b = fract(sin(dot(i + vec2(1, 0), vec2(127.1, 311.7))) * 43758.5);
-  float c = fract(sin(dot(i + vec2(0, 1), vec2(127.1, 311.7))) * 43758.5), d = fract(sin(dot(i + vec2(1, 1), vec2(127.1, 311.7))) * 43758.5);
-  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y); }
+${PUFF_GLSL}
 void main() {
-  float r = length(vUv);
-  float billow = n2(vUv * 2.2 + vSeed * 17.0) * 0.6 + n2(vUv * 4.7 - vSeed * 9.0) * 0.4;
-  float a = vAlpha * (1.0 - smoothstep(0.35, 1.0, r + (billow - 0.5) * 0.55));
+  vec4 b = puffBody(vUv, vSeed, vAge * 0.5, vAge * 1.6 * (vSeed - 0.5), vAge * 2.4);
+  float a = min(0.96, vAlpha * 1.35) * b.w * smoothstep(0.0, 1.0, vFoot);
   if (a < 0.01) discard;
-  /* a ball of smoke lit from the sun's side, grey-blue in its own shade; against the sun it glows at its thin edge */
-  vec3 n = normalize(vec3(vUv * 1.1, sqrt(max(0.05, 1.0 - r * r))));
-  float lit = clamp(0.5 + 0.5 * dot(n, vSunV), 0.0, 1.0) * (0.75 + 0.25 * billow);
-  float glow = pow(max(-vSunV.z, 0.0), 3.0) * (1.0 - a) * 1.4;
-  vec3 shade = uSky * 0.55 + vec3(0.18);
-  vec3 col = mix(shade, vec3(0.92, 0.91, 0.89) * (0.55 + 0.45 * uSunColour), lit) + uSunColour * glow * 0.6;
+  /* saltpetre smoke is white: dazzling on the sun's side, blue-grey in its own shade */
+  vec3 sky = uSky * 0.72 + vec3(0.12);
+  vec3 col = puffLight(vec3(0.95, 0.945, 0.93), b, vSunV, uSunColour * 0.85, sky, sky * 0.78);
   float d = length(vW - uEye);
   col = mix(col, uFog, clamp(1.0 - exp(-uFogDensity * uFogDensity * d * d), 0.0, 1.0));
   gl_FragColor = vec4(col, a);
@@ -103,8 +104,9 @@ export class Smoke {
     g.setAttribute('aOrigin', this.origin); g.setAttribute('aPuff', this.puff); g.setAttribute('aDir', this.dir);
     g.instanceCount = 0;
     /* calm air: the records give no wind for the day, so the smoke rises and spreads where it was made */
-    this.uniforms = { uTime: shared.uTime!, uSun: shared.uSun!, uSunColour: shared.uSunColour!, uSky: shared.uSky!, uFog: shared.uFog!, uFogDensity: shared.uFogDensity!, uEye: shared.uEye!, uWind: { value: new THREE.Vector2(0, 0) } };
+    this.uniforms = { uTime: shared.uTime!, uSun: shared.uSun!, uSunColour: shared.uSunColour!, uSky: shared.uSky!, uFog: shared.uFog!, uFogDensity: shared.uFogDensity!, uEye: shared.uEye!, uPuffs: { value: puffTile() }, uWind: { value: new THREE.Vector2(0, 0) } };
     this.mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, uniforms: this.uniforms, transparent: true, depthWrite: false }));
+    this.mesh.name = 'Пороховой дым';
     this.mesh.frustumCulled = false;
     this.mesh.renderOrder = 5;
   }
@@ -131,5 +133,5 @@ export class Smoke {
     this.origin.needsUpdate = true; this.puff.needsUpdate = true; this.dir.needsUpdate = true;
   }
 
-  dispose(): void { this.geometry.dispose(); (this.mesh.material as THREE.Material).dispose(); }
+  dispose(): void { this.geometry.dispose(); (this.mesh.material as THREE.Material).dispose(); puffTile().dispose(); }
 }

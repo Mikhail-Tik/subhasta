@@ -13,18 +13,21 @@ const D2R = Math.PI / 180;
 export const clock = { value: 0 };
 /** the clouds of a scene whose weather is not in its data: a fair day with a third of the sky clouded (ours) */
 export const FAIR = 0.34;
+/** a skyline on fire, set by skyfire.ts and read by the sky: x, y the way to its middle over the ground (x, z), z how wide it spreads
+ *  (radians), w how strongly it lights the night now (0: none) */
+export const burn = { value: new THREE.Vector4(0, -1, 1, 0) };
 
 /* ———— the sky: a dome with the hour's gradient, its clouds and a glow about the sun ———— */
 
 export function buildSky() {
   const uniforms = {
     uTop: { value: new THREE.Color(0x5d7fa6) }, uHorizon: { value: new THREE.Color(0xc9d2d8) }, uGround: { value: new THREE.Color(0x6a655e) },
-    uSun: { value: new THREE.Vector3(0, 1, 0) }, uSunColor: { value: new THREE.Color(0xfff1dc) }, uTime: clock, uCover: { value: FAIR },
+    uSun: { value: new THREE.Vector3(0, 1, 0) }, uSunColor: { value: new THREE.Color(0xfff1dc) }, uTime: clock, uCover: { value: FAIR }, uBurn: burn,
   };
   const material = new THREE.ShaderMaterial({
     uniforms, side: THREE.BackSide, depthWrite: false, fog: false,
     vertexShader: 'varying vec3 vDir; void main(){ vDir = normalize(position); vec4 p = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * p; gl_Position.z = gl_Position.w; }',
-    fragmentShader: `uniform vec3 uTop, uHorizon, uGround, uSun, uSunColor; uniform float uTime, uCover; varying vec3 vDir;
+    fragmentShader: `uniform vec3 uTop, uHorizon, uGround, uSun, uSunColor; uniform float uTime, uCover; uniform vec4 uBurn; varying vec3 vDir;
       ${CLOUDS_GLSL}
       void main(){
         vec3 d = normalize(vDir); float h = d.y;
@@ -36,6 +39,11 @@ export function buildSky() {
         vec3 base = mix(uHorizon, uTop, .34) * .66, crown = uHorizon * .98 + warm * up * mix(.27, .2, low);
         c = mix(c, mix(base, crown, cl.y), cl.x);
         c += uSunColor * (pow(s, 900.) * 6. * (1. - .97 * cl.x) + (pow(s, 24.) * .35 + pow(s, 4.) * .08) * (1. - .6 * cl.x) + pow(s, 14.) * .5 * cl.z) * up;
+        if (uBurn.w > 0.) {
+          /* the glare of a burning city: red over the roofs, fading up and to the sides; the clouds over it are lit from below */
+          float off = acos(clamp(dot(normalize(d.xz + 1e-5), uBurn.xy), -1., 1.)) / uBurn.z, lobe = exp(-.5 * off * off), up2 = max(h, 0.);
+          c += vec3(1., .27, .055) * uBurn.w * (lobe * (.27 * exp(-up2 * 9.) + .075 * exp(-up2 * 2.6)) + cl.x * (.3 + .7 * lobe) * .15 * exp(-up2 * 2.2));
+        }
         gl_FragColor = vec4(c, 1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>

@@ -2,91 +2,124 @@
 
    A seat of fire is a record's place and no closer than the record says (a point, a quarter; a record that names only «the town»
    becomes seats spread over the built ground by the plan's tool, and the card says so). Each seat burns between its record's hours,
-   rising and falling over half an hour (an assumption). Everything is a function of the battle's time: a particle's phase is its own
+   rising and falling over half an hour (an assumption). Everything is a function of the battle's time: a puff's phase is its own
    number and the clock, so a moment sought by the scale shows the same frame as the moment played.
-   One draw call: points sized in metres; flames add their light, smoke covers (premultiplied alpha); a wide soft glow sits over each
-   seat and grows as the sun goes down. Budget: at most 96 seats × 28 particles. */
+   One draw call: cards sized in metres. The tongues and the smoke are those of every fire of the globe (shared/puffs.ts); the smoke
+   covers, the glow only adds its light (premultiplied alpha), sits wide over each seat and grows as the sun goes down.
+   Budget: at most 96 seats × 30 cards. */
 import * as THREE from 'three';
-import { NOISE_GLSL } from './shared/finish';
 import type { Ground } from './ground';
 import type { BlazeSeat } from './plan1812';
+import { PUFF_GLSL, puffTile } from './shared/puffs';
 
-const PER = 28;
+/** the cards of a seat: one glow, then the tongues, then the smoke */
+const TONGUES = 11, PUFFS = 18, PER = 1 + TONGUES + PUFFS;
+const of = (n: number): number => { const v = Math.sin(n) * 43758.5453; return v - Math.floor(v); };
 
 export class Blaze {
-  readonly mesh: THREE.Points;
+  readonly mesh: THREE.Mesh;
   private readonly u: Record<string, THREE.IUniform>;
 
   constructor(g: Ground, seats: BlazeSeat[]) {
     const list = seats.slice(0, 96), n = list.length * PER;
-    const pos = new Float32Array(n * 3), a = new Float32Array(n * 4), b = new Float32Array(n * 4);
+    const place = new Float32Array(n * 4), own = new Float32Array(n * 4), when = new Float32Array(n * 4);
     let k = 0;
     for (const [si, s] of list.entries()) for (let i = 0; i < PER; i++, k++) {
-      const h1 = Math.sin((si * 131 + i) * 12.9898) * 43758.5453, r1 = h1 - Math.floor(h1), h2 = Math.sin((si * 131 + i) * 78.233) * 43758.5453, r2 = h2 - Math.floor(h2);
-      const ang = r1 * Math.PI * 2, rad = Math.sqrt(r2) * s.r, x = s.x + Math.cos(ang) * rad, z = s.z + Math.sin(ang) * rad;
-      pos[k * 3] = x; pos[k * 3 + 1] = g.heightAt(x, z); pos[k * 3 + 2] = z;
-      /* kind: 0 the glow (one a seat), 1 flame, 2 smoke */
-      a[k * 4] = i === 0 ? 0 : i < 10 ? 1 : 2; a[k * 4 + 1] = r1 * 7.31 + r2; a[k * 4 + 2] = s.r; a[k * 4 + 3] = s.strength;
-      b[k * 4] = s.from * 60; b[k * 4 + 1] = s.to * 60; b[k * 4 + 2] = s.drift[0]; b[k * 4 + 3] = s.drift[1];
-      if (i === 0) { pos[k * 3] = s.x; pos[k * 3 + 1] = g.heightAt(s.x, s.z); pos[k * 3 + 2] = s.z; }
+      const r1 = of((si * 131 + i) * 12.9898), r2 = of((si * 131 + i) * 78.233), kind = i === 0 ? 0 : i <= TONGUES ? 1 : 2;
+      /* the smoke gathers over the middle of the quarter, the tongues stand all over it */
+      const ang = r1 * Math.PI * 2, rad = kind === 0 ? 0 : Math.sqrt(r2) * s.r * (kind === 1 ? 1 : 0.6), x = s.x + Math.cos(ang) * rad, z = s.z + Math.sin(ang) * rad;
+      place.set([x, g.heightAt(x, z), z, kind], k * 4);
+      /* a puff's place in the round of its seat: even, so the column has no gaps */
+      own.set([of((si * 57 + i) * 39.425), kind === 2 ? (i - 1 - TONGUES + 0.7 * r2) / PUFFS : r2, s.r, s.strength], k * 4);
+      when.set([s.from * 60, s.to * 60, s.drift[0], s.drift[1]], k * 4);
     }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    geo.setAttribute('aA', new THREE.BufferAttribute(a, 4));
-    geo.setAttribute('aB', new THREE.BufferAttribute(b, 4));
-    geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6);
-    this.u = { uSec: { value: 0 }, uAnim: { value: 0 }, uPx: { value: 800 }, uNight: { value: 0 } };
+    const geo = new THREE.InstancedBufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3));
+    geo.setIndex([0, 1, 2, 0, 2, 3]);
+    geo.setAttribute('aPlace', new THREE.InstancedBufferAttribute(place, 4));
+    geo.setAttribute('aOwn', new THREE.InstancedBufferAttribute(own, 4));
+    geo.setAttribute('aWhen', new THREE.InstancedBufferAttribute(when, 4));
+    geo.instanceCount = n;
+    this.u = {
+      uSec: { value: 0 }, uAnim: { value: 0 }, uNight: { value: 0 }, uPuffs: { value: puffTile() },
+      uSun: { value: new THREE.Vector3(0, 1, 0) }, uSunColour: { value: new THREE.Color(1, 0.95, 0.88) }, uSky: { value: new THREE.Color(0.5, 0.58, 0.68) },
+      uFog: { value: new THREE.Color(0.6, 0.65, 0.7) }, uFogDensity: { value: 0 },
+    };
     const mat = new THREE.ShaderMaterial({
-      uniforms: this.u, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
+      uniforms: this.u, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+      blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
       vertexShader: /* glsl */ `
-        attribute vec4 aA; attribute vec4 aB; uniform float uSec; uniform float uAnim; uniform float uPx; uniform float uNight;
-        varying float vKind; varying float vLife; varying float vOn; varying float vSeed;
+        attribute vec4 aPlace; attribute vec4 aOwn; attribute vec4 aWhen; uniform float uSec, uAnim, uNight; uniform vec3 uSun;
+        varying vec2 vQ; varying float vKind, vAge, vOn, vSeed, vFar, vFoot; varying vec3 vSunV;
         void main() {
-          float on = smoothstep(aB.x - 900.0, aB.x + 900.0, uSec) * (1.0 - smoothstep(aB.y - 900.0, aB.y + 900.0, uSec)) * aA.w;
-          vKind = aA.x; vOn = on; vSeed = fract(aA.y);
-          vec3 p = position; float size = 1.0; vLife = 0.0;
-          if (aA.x < 0.5) { p.y += 30.0 + aA.z * 0.3; size = aA.z * (2.4 + 2.6 * uNight); }
-          else if (aA.x < 1.5) { float t = fract(uAnim / (2.2 + fract(aA.y) * 1.6) + aA.y); vLife = t; p.y += t * (14.0 + 22.0 * fract(aA.y * 3.7)) * (0.6 + aA.w); p.x += sin(uAnim * 1.7 + aA.y * 40.0) * 1.5; size = (16.0 + 16.0 * fract(aA.y * 5.1)) * (1.0 - 0.6 * t); }
-          else { float t = fract(uAnim / (60.0 + fract(aA.y) * 50.0) + aA.y); vLife = t; float up = t * (260.0 + 240.0 * fract(aA.y * 2.3)); p.y += 12.0 + up; p.xz += aB.zw * t * (60.0 + fract(aA.y) * 50.0) + vec2(sin(aA.y * 50.0), cos(aA.y * 31.0)) * t * 40.0; size = 40.0 + 260.0 * t; }
-          vec4 mv = modelViewMatrix * vec4(p, 1.0);
-          /* the seat's wide glow is a light seen from outside: it fades as the eye walks into the burning quarter */
-          if (aA.x < 0.5) vOn *= smoothstep(aA.z * 0.8, aA.z * 3.0, -mv.z);
-          /* a flame or a puff at the lens would fill the frame: they fade within a few tens of metres of the eye */
-          else vOn *= smoothstep(aA.x < 1.5 ? 6.0 : 15.0, aA.x < 1.5 ? 30.0 : 60.0, -mv.z);
-          gl_Position = projectionMatrix * mv;
-          gl_PointSize = on <= 0.001 ? 0.0 : min(1400.0, size * uPx / max(1.0, -mv.z));
+          float on = smoothstep(aWhen.x - 900., aWhen.x + 900., uSec) * (1. - smoothstep(aWhen.y - 900., aWhen.y + 900., uSec)) * aOwn.w;
+          float kind = aPlace.w, seed = aOwn.x, r = aOwn.z;
+          vKind = kind; vSeed = seed; vQ = position.xy; vAge = 0.; vFoot = 1.; vSunV = normalize((viewMatrix * vec4(uSun, 0.)).xyz);
+          vec3 p = aPlace.xyz, side = vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]), up = vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]);
+          vec2 size;
+          if (kind < .5) { p.y += 30. + r * .3; size = vec2(r * (1.2 + 1.3 * uNight)); }
+          else if (kind < 1.5) {
+            /* a tongue stands on the roofs, breathing; the fire's own strength and the seat's spread give its height */
+            float h = (9. + 19. * seed) * (.5 + .7 * aOwn.w) * (.88 + .12 * sin(uAnim * 1.9 + seed * 40.));
+            size = vec2(h * (.42 + .3 * aOwn.y), h * .5); p.y += 1.5 + size.y; up = vec3(0., 1., 0.);
+          } else {
+            float life = 62. + 44. * seed, t = fract(uAnim / life + aOwn.y), high = 210. + 190. * seed + r * .5;
+            vAge = t;
+            /* lifted fast over the fire, slower as it cools; the wind takes it more the higher it stands */
+            p.y += 9. + high * (1. - exp(-1.3 * t)) / .7275;
+            p.xz += aWhen.zw * life * t * (.55 + .6 * t) + vec2(sin(seed * 50. + t * 4.), cos(seed * 31. + t * 3.4)) * (6. + 42. * t);
+            size = vec2((14. + r * .16 + 118. * t) * (.75 + .5 * seed)); size.y *= .86;
+            vFoot = (p.y - aPlace.y + position.y * size.y) / (size.y * .5);
+          }
+          vec3 w = p + side * position.x * size.x + up * position.y * size.y;
+          vec4 mv = viewMatrix * vec4(w, 1.); float far = -(viewMatrix * vec4(p, 1.)).z;
+          vFar = length(mv.xyz);
+          /* the seat's wide glow is a light seen from outside: it fades as the eye walks into the burning quarter; a flame or a puff
+             at the lens would fill the frame: they fade within a few tens of metres of the eye */
+          vOn = on * (kind < .5 ? smoothstep(r * .8, r * 3., far) : kind < 1.5 ? smoothstep(3., 14., far) : smoothstep(size.x * .5, size.x * 1.6, far));
+          gl_Position = vOn <= .001 ? vec4(2., 2., 2., 1.) : projectionMatrix * mv;
         }`,
       fragmentShader: /* glsl */ `
-        ${NOISE_GLSL}
-        uniform float uNight; varying float vKind; varying float vLife; varying float vOn; varying float vSeed;
+        ${PUFF_GLSL}
+        uniform float uAnim, uNight, uFogDensity; uniform vec3 uSunColour, uSky, uFog;
+        varying vec2 vQ; varying float vKind, vAge, vOn, vSeed, vFar, vFoot; varying vec3 vSunV;
         void main() {
-          vec2 q = gl_PointCoord * 2.0 - 1.0; float d = dot(q, q);
-          if (d > 1.0) discard;
-          // Keep the distant glow smooth. Break the circular edges
-          // of the overlapping smoke billows with advected turbulence.
-          if (vKind > .5) {
-            vec2 st = q * vec2(2.4,1.7) + vec2(vSeed*31., vLife*2.);
-            float curl = surfNoise(st);
-            float fold = surfNoise(st*2.7+curl);
-            d = clamp(d + (.7*curl + .3*fold - .43)*.82, 0., 1.);
+          float air = clamp(1. - exp(-uFogDensity * uFogDensity * vFar * vFar), 0., 1.);
+          if (vKind < .5) { float d = max(0., 1. - dot(vQ, vQ)); gl_FragColor = vec4(vec3(1., .36, .1) * d * d * vOn * (.03 + .11 * uNight), 0.); return; }
+          if (vKind < 1.5) {
+            vec4 f = flameTongue(vec2(vQ.x, vQ.y * .5 + .5), vSeed, uAnim);
+            float a = f.a * min(1., vOn * 1.5) * .95;
+            gl_FragColor = vec4(mix(f.rgb * (1.15 + .5 * uNight), uFog, air * .5) * a, a); return;
           }
-          float soft = (1.0 - d) * (1.0 - d);
-          if (vKind < 0.5) { gl_FragColor = vec4(vec3(1.0, 0.36, 0.1) * soft * vOn * (0.03 + 0.11 * uNight), 0.0); return; }
-          if (vKind < 1.5) { vec3 c = mix(vec3(1.42, .83, .24), vec3(1.2, 0.22, 0.05), vLife); gl_FragColor = vec4(c * soft * vOn * (1.0 - vLife * 0.7) * (0.75 + 0.6 * uNight), 0.0); return; }
-          float a = soft * vOn * 0.34 * (1.0 - vLife) * smoothstep(0.0, 0.08, vLife);
-          vec3 smoke = mix(vec3(0.22, 0.18, 0.15), vec3(0.54, 0.51, 0.47), vLife) * (1.0 - 0.75 * uNight) + vec3(0.55, 0.16, 0.04) * uNight * (1.0 - vLife) * 0.6;
-          gl_FragColor = vec4(smoke * a, a);
+          vec4 b = puffBody(vQ, vSeed, vAge, uAnim * .02 * (vSeed - .5), uAnim * .12);
+          float a = b.w * min(1., vOn * 1.4) * smoothstep(0., .05, vAge) * (1. - smoothstep(.32, 1., vAge)) * .85 * clamp(vFoot, 0., 1.);
+          if (a < .006) discard;
+          /* soot over the flames, ash above; the fire reddens the bellies of the billows, far up when it is night */
+          vec3 own = mix(vec3(.1, .082, .068), vec3(.46, .43, .395), smoothstep(0., .75, vAge)), sky = uSky * .62 + .1 * (1. - uNight);
+          vec3 col = puffLight(own, b, vSunV, uSunColour * .8 * (1. - uNight), sky, sky * .6);
+          float belly = clamp(.55 - .75 * b.y, 0., 1.);
+          col += vec3(1., .3, .07) * (exp(-vAge * 13.) * .8 + uNight * exp(-vAge * 3.2) * .42) * (.25 + .75 * belly);
+          /* the column stands over the haze that lies on the ground */
+          gl_FragColor = vec4(mix(col, uFog, air * .42) * a, a);
         }`,
     });
-    this.mesh = new THREE.Points(geo, mat);
+    this.mesh = new THREE.Mesh(geo, mat);
+    this.mesh.name = 'Пожар';
     this.mesh.frustumCulled = false; this.mesh.renderOrder = 6;
+    /* the light of the hour is the field's own: the powder smoke in the same scene has it (smoke.ts) */
+    this.mesh.onBeforeRender = (_r, scene) => {
+      const from = ((scene.getObjectByName('Пороховой дым') as THREE.Mesh | undefined)?.material as THREE.ShaderMaterial | undefined)?.uniforms;
+      if (!from) return;
+      for (const key of ['uSun', 'uSunColour', 'uSky', 'uFog', 'uFogDensity']) if (from[key]) this.u[key]!.value = from[key]!.value;
+      mat.uniformsNeedUpdate = true;
+    };
   }
-  /** the battle's second, pixels a metre at a metre's distance, the sun's height (its direction's y); `anim` the clock the
-   *  flames flicker and the smoke rises by — the battle's own seconds, or in a film the film's seconds on the screen (a pure
-   *  function of the minute too), so the fire does not boil into noise when the film runs the clock three hundred times over */
-  update(sec: number, pxPerUnit: number, sunY: number, anim = sec): void {
-    this.u.uSec!.value = sec; this.u.uAnim!.value = anim; this.u.uPx!.value = pxPerUnit;
+  /** the battle's second, the sun's height (its direction's y); `anim` the clock the flames flicker and the smoke rises by — the
+   *  battle's own seconds, or in a film the film's seconds on the screen (a pure function of the minute too), so the fire does not
+   *  boil into noise when the film runs the clock three hundred times over */
+  update(sec: number, _pxPerUnit: number, sunY: number, anim = sec): void {
+    this.u.uSec!.value = sec; this.u.uAnim!.value = anim;
     this.u.uNight!.value = Math.min(1, Math.max(0, (0.1 - sunY) / 0.25));
   }
-  dispose(): void { this.mesh.geometry.dispose(); (this.mesh.material as THREE.Material).dispose(); }
+  dispose(): void { this.mesh.geometry.dispose(); (this.mesh.material as THREE.Material).dispose(); puffTile().dispose(); }
 }

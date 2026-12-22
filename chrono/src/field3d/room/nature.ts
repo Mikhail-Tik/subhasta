@@ -14,10 +14,12 @@ import { clock, FAIR } from './atmosphere';
 import { buildTurf } from './land';
 import { LEAF_CUT_GLSL, leafSheet, onSheet, type Tile } from './leaves';
 import type { Grove, RoomScene, Tree } from '../../types/sandbox';
-import { buildClutter, buildRoads, buildSmoke } from './streets';
+import { buildOpenFires, buildSmoke } from './smoke';
+import { buildClutter, buildRoads } from './streets';
 import { buildWater, surfaced } from './water';
 import { GUST_GLSL, rng, seedOf, wh, windOf } from './wind';
 
+export { buildOpenFires, buildSmoke } from './smoke';
 export { buildWater, foamAt, shoreDistance, surfaced } from './water';
 export { gust, noise2, rng, seedOf, windOf } from './wind';
 
@@ -623,6 +625,7 @@ export function buildOutdoors(data: RoomScene): Outdoors | null {
   const groves = buildGroves(data.groves ?? [], data.id, { date: data.date, lat: data.lat });
   const clutter = buildClutter(data.clutter ?? []);
   const roads = buildRoads(data.roads ?? []);
+  const fires = buildOpenFires(data.clutter ?? [], clutter?.group ?? null);
   const smoke = buildSmoke(data.smoke ?? [], wind);
   const { season, k: turned } = seasonOf(data.date, data.lat);
   const turf = buildTurf(data, wind, season === 'leaf' ? 0 : season === 'bare' ? 1 : turned, GUST_GLSL);
@@ -634,20 +637,21 @@ export function buildOutdoors(data: RoomScene): Outdoors | null {
   if (groves) group.add(groves.group);
   if (clutter) group.add(clutter.group);
   if (roads) group.add(roads.mesh);
+  if (fires) group.add(fires.group);
   if (smoke) group.add(smoke.points);
   if (turf) group.add(turf.mesh);
   group.add(night.group);
   const animated = !!(water || groves || smoke || turf || clutter?.animated);
   return {
     group,
-    draws: (water ? 1 : 0) + (groves?.draws ?? 0) + (clutter?.draws ?? 0) + (roads ? 1 : 0) + (smoke ? 1 : 0) + (turf ? 1 : 0),
-    light(l) { water?.light(l); clutter?.light(l); smoke?.light(l); night.light(l); water?.moon(night.stars.moon, night.stars.light); },
+    draws: (water ? 1 : 0) + (groves?.draws ?? 0) + (clutter?.draws ?? 0) + (roads ? 1 : 0) + (fires?.draws ?? 0) + (smoke ? 1 : 0) + (turf ? 1 : 0),
+    light(l) { water?.light(l); clutter?.light(l); smoke?.light(l); fires?.light(l); night.light(l); water?.moon(night.stars.moon, night.stars.light); },
     update(t) {
-      water?.update(t); groves?.update(t); clutter?.update(t); smoke?.update(t); turf?.update(t);
+      water?.update(t); groves?.update(t); clutter?.update(t); smoke?.update(t); fires?.update(t); turf?.update(t);
       return animated || (roads?.fresh() ?? false);
     },
     /* the size stands for the tier: the banks are mirrored from the middle one up */
     paint(size) { roads?.paint(size); water?.mirror(size >= 512, [turf?.mesh, smoke?.points].flatMap((o) => o ?? [])); },
-    dispose() { water?.dispose(); groves?.dispose(); clutter?.dispose(); roads?.dispose(); smoke?.dispose(); turf?.dispose(); night.dispose(); group.removeFromParent(); },
+    dispose() { water?.dispose(); groves?.dispose(); clutter?.dispose(); roads?.dispose(); smoke?.dispose(); fires?.dispose(); turf?.dispose(); night.dispose(); group.removeFromParent(); },
   };
 }

@@ -19,6 +19,7 @@
 import * as THREE from 'three';
 import { skirtShoes, SKIRT_STRIDE, STRIDE, WALK_GLSL } from './shared/walk';
 import { CHARACTER_GLSL } from './shared/finish';
+import { PUFF_GLSL, puffTile } from './shared/puffs';
 import { AIR_GLSL } from './common';
 import { B, Builder, headgear, horseBody, JOINT, manArms, manHead, manLegs, manTrunk, P, PLAIN } from './geometry';
 import type { Ground } from './ground';
@@ -223,19 +224,28 @@ void main() {
 /* ───────── the smoke of the chimneys ───────── */
 const SMOKE_VS = /* glsl */ `
 attribute vec4 aS;   // x: the puff's own number, y: how strong the stove is now (0..1), z: the chimney's top, w: unused
-uniform float uT; uniform float uPx; uniform vec2 uWind;
-varying float vA; varying float vLife;
+uniform float uT; uniform float uPx; uniform vec2 uWind; uniform vec3 uSun;
+varying float vA; varying float vLife; varying float vSeed; varying vec3 vSunV;
 void main() {
   float life = fract(uT / 26.0 + aS.x), k = aS.y;
-  vec3 p = position + vec3(uWind.x * life * 26.0, 1.0 + life * 16.0, uWind.y * life * 26.0) + vec3(sin(aS.x * 40.0 + uT * 0.3), 0.0, cos(aS.x * 31.0 + uT * 0.27)) * life * 1.5;
-  vLife = life; vA = k * smoothstep(0.0, 0.08, life) * (1.0 - life);
+  /* the draught lifts it, the wind bends it over */
+  vec3 p = position + vec3(uWind.x * (0.5 + 0.5 * life) * life * 26.0, 0.6 + 15.0 * (1.0 - exp(-1.7 * life)) / 0.817, uWind.y * (0.5 + 0.5 * life) * life * 26.0)
+         + vec3(sin(aS.x * 40.0 + uT * 0.3 + life * 4.0), 0.0, cos(aS.x * 31.0 + uT * 0.27 + life * 3.0)) * life * 1.5;
+  vLife = life; vSeed = fract(aS.x * 5.3); vA = k * smoothstep(0.0, 0.08, life) * (1.0 - life);
+  vSunV = normalize((viewMatrix * vec4(uSun, 0.0)).xyz);
   vec4 mv = viewMatrix * vec4(p, 1.0);
   gl_Position = projectionMatrix * mv;
-  gl_PointSize = k <= 0.01 ? 0.0 : min(600.0, (1.4 + life * 7.0) * uPx / max(1.0, -mv.z));
+  gl_PointSize = k <= 0.01 ? 0.0 : min(600.0, (1.6 + life * 9.5) * uPx / max(1.0, -mv.z));
 }`;
 const SMOKE_FS = /* glsl */ `
-uniform vec3 uSmokeCol; varying float vA; varying float vLife;
-void main() { vec2 q = gl_PointCoord * 2.0 - 1.0; float d = dot(q, q); if (d > 1.0) discard; float a = (1.0 - d) * vA * 0.22; gl_FragColor = vec4(uSmokeCol * a, a); }`;
+${PUFF_GLSL}
+uniform vec3 uSunColour; uniform vec3 uSky; uniform float uT; varying float vA; varying float vLife; varying float vSeed; varying vec3 vSunV;
+void main() {
+  vec4 b = puffBody(vec2(gl_PointCoord.x * 2.0 - 1.0, 1.0 - gl_PointCoord.y * 2.0), vSeed, vLife * 0.8, uT * 0.05 * (vSeed - 0.5), uT * 0.2);
+  float a = b.w * vA * 0.5; if (a < 0.004) discard;
+  vec3 sky = uSky * 0.55 + vec3(0.06);
+  gl_FragColor = vec4(puffLight(vec3(0.68, 0.7, 0.74), b, vSunV, uSunColour * 0.6, sky, sky * 0.6) * a, a);
+}`;
 
 /* ───────── the street lanterns: a warm point and its halo, a slight flicker of the oil flame ───────── */
 const LAMP_VS = /* glsl */ `
@@ -429,7 +439,7 @@ export class Life {
     sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     sg.setAttribute('aS', new THREE.BufferAttribute(aS, 4).setUsage(THREE.DynamicDrawUsage));
     sg.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6);
-    this.smokeU = { uT: { value: 0 }, uPx: { value: 800 }, uWind: { value: new THREE.Vector2(0, 0) }, uSmokeCol: { value: new THREE.Color(0.55, 0.55, 0.56) } };
+    this.smokeU = { uT: { value: 0 }, uPx: { value: 800 }, uWind: { value: new THREE.Vector2(0, 0) }, uSun: shared.uSun!, uSunColour: shared.uSunColour!, uSky: shared.uSky!, uPuffs: { value: puffTile() } };
     const sm = new THREE.ShaderMaterial({ uniforms: this.smokeU, vertexShader: SMOKE_VS, fragmentShader: SMOKE_FS, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor });
     this.materials.push(sm);
     this.smoke = new THREE.Points(sg, sm);
@@ -671,5 +681,6 @@ export class Life {
     for (const M of this.meshes.values()) M.geo.dispose();
     this.smoke.geometry.dispose(); this.lamps.geometry.dispose(); this.pools.geometry.dispose();
     for (const m of this.materials) m.dispose();
+    puffTile().dispose();
   }
 }

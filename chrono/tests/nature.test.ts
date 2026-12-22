@@ -2,9 +2,9 @@ import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
 import type { Clutter, Grove, Road, RoomScene, Tree, Water } from '../src/types/sandbox';
 import {
-  buildGroves, buildOutdoors, buildWater, foamAt, placeGrove, seasonOf, seedOf, shoreDistance, treeGeometry, TREE_HEIGHT, windOf,
+  buildGroves, buildOutdoors, buildSmoke, buildWater, foamAt, placeGrove, seasonOf, seedOf, shoreDistance, treeGeometry, TREE_HEIGHT, windOf,
 } from '../src/field3d/room/nature';
-import { buildClutter, buildRoads, buildSmoke, CLUTTER, roadColumns, roadFrames, roadRibbon } from '../src/field3d/room/streets';
+import { buildClutter, buildRoads, CLUTTER, roadColumns, roadFrames, roadRibbon } from '../src/field3d/room/streets';
 
 const note = { text: 'test', provenance: [], evidence: 'reconstruction' as const, basis: 'test' };
 const TREES: Tree[] = ['oak', 'birch', 'pine', 'spruce', 'lime', 'apple', 'willow', 'poplar', 'cypress', 'stone-pine', 'olive', 'shrub', 'reed'];
@@ -214,9 +214,9 @@ describe('streets: roads and smoke', () => {
     expect(tris(r.mesh.geometry)).toBeLessThan(20000);
     r.dispose();
   });
-  it('smoke: one cloud of points for every mouth', () => {
+  it('smoke: one draw for every mouth', () => {
     const s = buildSmoke([[0, 8, 0], [10, 6, 3]], [1, 0], 40)!;
-    expect(s.points.geometry.getAttribute('position').count).toBe(80);
+    expect((s.points.geometry as THREE.InstancedBufferGeometry).instanceCount).toBe(80);
     s.dispose();
     expect(buildSmoke([])).toBeNull();
   });
