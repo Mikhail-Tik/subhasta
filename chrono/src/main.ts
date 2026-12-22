@@ -79,7 +79,7 @@ const minutesOf = (hhmm: string): number => Number(hhmm.slice(0, 2)) * 60 + Numb
    the scenes the roads and the documents. The film on the globe reads none: its core and inventory are in from the first frame. */
 const FIELD_SHELVES: ShelfName[] = ['battles', 'people'];
 const GROUND_SHELVES: ShelfName[] = ['battles', 'people', 'army', 'lessons'];
-const PAUSE_SHELVES: ShelfName[] = ['people', 'synchrony'];
+const PAUSE_SHELVES: ShelfName[] = ['people', 'synchrony', 'lessons'];   // the chapters' own questions stand on «lessons» (core/shelves.ts CHAPTER_SHELVES)
 
 function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): void {
   const host = document.getElementById('chrono');

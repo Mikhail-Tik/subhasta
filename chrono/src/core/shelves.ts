@@ -19,6 +19,11 @@ export const SHELVES = {
   lessons: ['lessons', 'fires', 'archive'],
 } as const satisfies Record<string, readonly string[]>;
 export type ShelfName = keyof typeof SHELVES;
+/** Fields of every chapter that only a later view reads (the exam and the lessons' curriculum, the chapter's own questions): they stand
+ *  on a shelf, not in the first screen's core (≈ 115 KB of 1812's core), and are put back into each chapter, in its own order, when the
+ *  shelf comes in. The film, the titles and the strip read none of them. */
+export const CHAPTER_SHELVES = { lessons: ['fgosMarker', 'quizzes'] } as const satisfies Partial<Record<ShelfName, readonly string[]>>;
+type ChapterParts = Record<string, { order: string[]; fields: Record<string, unknown> }>;
 export const SHELF_NAMES = Object.keys(SHELVES) as ShelfName[];
 
 type Place = Pick<PlaceRef, 'name' | 'coord'>;
@@ -91,6 +96,20 @@ export function cutCartridge(whole: Record<string, unknown>): { core: EraCore; s
   const onShelves = new Set<string>(SHELF_NAMES.flatMap((n) => SHELVES[n]));
   const cartridge: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(whole)) if (!onShelves.has(k) && k !== 'sources') cartridge[k] = v;
+  /* the chapters' later fields leave the core for their shelf (CHAPTER_SHELVES) */
+  const parts = {} as Record<ShelfName, ChapterParts>;
+  if (Array.isArray(whole.chapters)) {
+    cartridge.chapters = (whole.chapters as Record<string, unknown>[]).map((c) => {
+      const kept: Record<string, unknown> = {};
+      for (const [k, v] of Object.entries(c)) {
+        const shelf = (Object.entries(CHAPTER_SHELVES) as [ShelfName, readonly string[]][]).find(([, fields]) => fields.includes(k))?.[0];
+        if (!shelf || v === undefined) { kept[k] = v; continue; }
+        const at = ((parts[shelf] ??= {})[String(c.id)] ??= { order: Object.keys(c), fields: {} });
+        at.fields[k] = v;
+      }
+      return kept;
+    });
+  }
   /* the documents a scene quotes on the screen stand in the core too: the titles never wait for a shelf */
   const chapters = (whole.chapters ?? []) as { narrativeBeats: { pullQuoteNodeId?: string }[] }[];
   const quoted = new Set(chapters.flatMap((c) => c.narrativeBeats.map((b) => b.pullQuoteNodeId).filter((x): x is string => !!x)));
@@ -104,6 +123,7 @@ export function cutCartridge(whole: Record<string, unknown>): { core: EraCore; s
   for (const name of SHELF_NAMES) {
     const shelf: Shelf = {};
     for (const f of SHELVES[name]) if (whole[f] !== undefined) shelf[f] = whole[f];
+    if (parts[name]) shelf.chapterParts = parts[name];
     const named = sourcesNamed(shelf);
     shelf.sources = all.filter((s) => named.has(s.id) && !inCore.has(s.id));
     for (const s of shelf.sources) if (!carrier.has(s.id)) carrier.set(s.id, name);
@@ -123,7 +143,17 @@ export function cutCartridge(whole: Record<string, unknown>): { core: EraCore; s
 
 /** A shelf put on the cartridge as it stands: its fields whole, its sources among the others in the cartridge's own order. */
 export function putShelf(pkg: Record<string, unknown>, shelf: Shelf, order: ReadonlyMap<string, number>): void {
-  for (const [k, v] of Object.entries(shelf)) if (k !== 'sources') pkg[k] = v;
+  for (const [k, v] of Object.entries(shelf)) if (k !== 'sources' && k !== 'chapterParts') pkg[k] = v;
+  /* the chapters' later fields back into each chapter, in place (a reader holding a chapter keeps it) and in the chapter's own order */
+  const chapterParts = shelf.chapterParts as ChapterParts | undefined;
+  if (chapterParts) for (const c of (pkg.chapters ?? []) as Record<string, unknown>[]) {
+    const part = chapterParts[String(c.id)];
+    if (!part) continue;
+    const was = { ...c };
+    for (const k of Object.keys(c)) delete c[k];
+    for (const k of part.order) { const v = k in part.fields ? part.fields[k] : was[k]; if (v !== undefined) c[k] = v; }
+    for (const k of Object.keys(was)) if (!(k in c)) c[k] = was[k];
+  }
   const by = new Map(((pkg.sources ?? []) as SourceRecord[]).map((s) => [s.id, s]));
   for (const s of shelf.sources ?? []) if (!by.has(s.id)) by.set(s.id, s);
   pkg.sources = [...by.values()].sort((a, b) => (order.get(a.id) ?? Infinity) - (order.get(b.id) ?? Infinity));
