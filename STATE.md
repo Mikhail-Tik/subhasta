@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v112 (22 Dec 2026): ChronoGlobe — L-25, a meadow, not a lawn, in the 1:1 scenes** (codex-opus; code `088e6c79`, docs `ab1143c2`).
+  The turf of the open-air scenes was one green of one height from the feet to the horizon, in September as in June. `room/land.ts sward` is one
+  rule for the painted ground (`fabric.ts GROUND_SWARD`) and for the blades on it: rank clumps, cropped and trodden ground, dry and bare
+  patches, stalks gone to seed; `core/season.ts dryness` gives how dry by the scene's date (a reconstruction: a meadow's usual year).
+  From afar the patches run together; laid-out gardens (Vienna) keep mown lawns. Same draw calls and triangles. `tests/sward.test.ts`;
+  picture `audit/2026-12-22/img/l25-sward.jpg`. Checks: tsc, vitest, pack, walk clean.
 - **v111 (22 Dec 2026): ChronoGlobe — the 1812 film filled in at night: eight new scenes, a question, three fixes** (board N-11…N-18,
   lane N, Claude, thread «Ядро 1812 и параллели»). New scenes, each from a page read on the scan: Dorogobuzh 7 Nov, Lyakhovo and
   Napoleon in Smolensk 9 Nov, Smoliantsy 14 Nov (Bogdanovich t. 3, pp. 89–96, 200–202; N-12 `e1d2b39a`), Ney leaves Smolensk 17 Nov
