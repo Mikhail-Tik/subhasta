@@ -18,6 +18,24 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v119 (22–23 Dec 2026): ChronoGlobe — B-20…B-24: a found plan, a ghost mask gone, a made bed, two source fixes** (Claude, thread
+  «Погружение в сцены 1812 года»; code `fa84311f`, `b65bfc7c`, `6f28f8c8`, `6ca41f80`, `da4611d2`, `b5e207d6`, docs `9a5f0164`).
+  - **B-22 Tarutino.** Plan No. 48 «План лагеря при Тарутине» found in the scan of M.-D. part 3 (archive.org
+    `opisanieotechestvennojvojny1812godapovy97`, leaf 24, bound between pp. 17 and 18); the plan on Kutuzov's table is redrawn after
+    it (the Nara and its brooks, Tarutino and its church on the north bank, the village beyond the bridge, the corps in two lines before
+    the wood, the cuirassiers, the abatis, the vanguard, Makarova, Agafyino, Troitskaya, Letashevka; the roads south in red as its
+    action). The gap «we have not opened plan No. 48» is rewritten; research.md describes the plan; the leaf is kept as
+    `shots/immersion/source-md1840-p3-plan48.jpg`. Shot: `shots/immersion/tarutino-plan48-1920.png`.
+  - **B-20 Yasnaya Polyana.** The Schopenhauer engraving read as a ghost (two white locks as eyes, the coat with the white neckcloth as a
+    mouth with teeth). It is now an engraved bust: hatched ground in a ruled oval, the coat cut by the oval, neck, neckcloth, the head in
+    half-tone with its shade, the locks behind the temples; no face. Shot: `shots/immersion/yasnaya-engraving-1920.png`.
+  - **B-21 Mikhailovskoe.** Pushkin's bed: a pillow, a wool blanket, a valance round the tester, the curtain gathered in folds to the
+    foot (it was a flat 1.6 × 2.1 m sheet). Shot: `shots/immersion/pushkin-canopy-1920.png`.
+  - **B-23 Poklonnaya.** «Тогда» and the Fili line now cite M.-D. 1840 part 2 pp. 285–290 (V) beside Bezotosny; «Тогда» says Kutuzov
+    decided, not «the council».
+  - **B-24 Petrovsky.** Napoleon's letter to Alexander I was drawn as Rostopchin's printed broadsheet; it is a sheet written by hand
+    (`petr-letter`), folded in three and sealed by its action.
+  - Checks: tsc, vitest 1108, pack, walk clean (all five together).
 - **v118 (23 Dec 2026): ChronoGlobe — the 1812 film filled in at night, part two: six scenes and fourteen questions** (board
   N-19…N-26, lane N, Claude, thread «Ядро 1812 и параллели»). Scenes, each from pages read on the scan: Harpe takes Vitebsk over the
   burning Dvina bridge 7 Nov (Bogdanovich t. 3, pp. 194–196; `94a27ee2`), Alexander I at Vilna 24 Dec — «Вы спасли не одну Россию; вы

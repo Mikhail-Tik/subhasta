@@ -232,7 +232,7 @@
 - accept: набережная по берегу `Ground.river` (`field3d/river.ts`, L-18) с меткой достоверности и источником; вызовов отрисовки не прибавилось.
 
 ### B-24 P3 «Петровский дворец»: письмо Наполеона к Александру — печатная афиша вместо письма
-- status: claimed
+- status: done · `da4611d2` (сборка `9a5f0164`); STATE v119
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
 - branch: `claude/B-24-petrovsky-letter`
 - files: `chrono/src/field3d/room/shapes/petrovsky.ts` (новая вещь `petr-letter`), `chrono/src/data/eras/timemachine/petrovsky-1812.ts`
@@ -243,7 +243,7 @@
   подпись предмета не меняется.
 
 ### B-23 P3 «Поклонная гора»: решение совета в Филях — по изданию, а не по пересказу
-- status: claimed
+- status: done · `6ca41f80` (сборка `9a5f0164`); STATE v119
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
 - branch: `claude/B-23-poklonnaya-fili`
 - files: `chrono/src/data/eras/timemachine/poklonnaya-1812.ts` (только «Тогда» и «В это же время»: Фили)
@@ -253,7 +253,7 @@
 - accept: обе строки ссылаются на М.-Д., ч. 2, с. 285—290 (V) рядом с Безотосным; «Тогда» говорит, что решил Кутузов.
 
 ### B-22 P2 «Тарутинский лагерь»: план лагеря на столе — по плану № 48 Михайловского-Данилевского
-- status: claimed
+- status: done · `6f28f8c8`, `b5e207d6`; снимок — `shots/immersion/tarutino-plan48-1920.png` (сборка `9a5f0164`); STATE v119
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
 - branch: `claude/B-22-tarutino-plan`
 - files: `chrono/src/field3d/room/shapes/tarutino.ts` (только `tar-plan`), `chrono/src/data/eras/timemachine/tarutino-1812.ts`
@@ -265,7 +265,7 @@
   Троицкая, Леташевка; подпись и оговорка переписаны; снимок.
 
 ### B-21 P2 «Пушкин в Михайловском»: полог кровати — плоский лист, а не ткань
-- status: claimed
+- status: done · `b65bfc7c`; снимок — `shots/immersion/pushkin-canopy-1920.png` (сборка `9a5f0164`); STATE v119
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
 - branch: `claude/B-21-canopy`
 - files: `chrono/src/data/eras/timemachine/pushkin-1825.ts` (только кровать в кабинете)
@@ -275,7 +275,7 @@
   пологом» (Пущин, с. 92), форма наша; снимок.
 
 ### B-20 P2 «Ясная Поляна»: гравюра с Шопенгауэром читается как маска-привидение
-- status: claimed
+- status: done · `fa84311f`; снимок — `shots/immersion/yasnaya-engraving-1920.png` (сборка `9a5f0164`); STATE v119
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
 - branch: `claude/B-20-engraving`
 - files: `chrono/src/field3d/room/shapes/tolstoy.ts` (только `tol-engraving`)
