@@ -26,7 +26,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   out, so nothing jumps; black uniforms where nothing burns. Places, hours, strengths are the records', one draw call as before.
   `tests/cityfire.test.ts`; picture `audit/2026-12-22/img/l29-cityfire.jpg`. Checks: tsc, vitest, pack, walk clean; frame time on a real GPU not
   measured (D-11).
-- **v121 (23 Dec 2026): ChronoGlobe — Molodechno and a third question in six frame chapters** (board N-27, N-28, lane N, Claude).
+- **v121 (22 Dec 2026): ChronoGlobe — Molodechno and a third question in six frame chapters** (board N-27, N-28, lane N, Claude).
   «Орлы зарывают в землю», 3 Dec 1812 at Molodechno: the eagles and colour staffs broken and buried, Platov and Chaplitz take a standard
   inscribed «Austerlitz, Eylau, Wagram» (Bogdanovich t. 3, pp. 303–304, read on the page images; `3480a6d1`); picture Hari's «Bivouac
   at Molodechno» (1816). Third questions in Roots, Austerlitz, Tilsit, Finland, Eve and Vienna (`9567bfeb`): 13 chapters of 16 now ask
