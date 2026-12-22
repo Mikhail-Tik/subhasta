@@ -18,6 +18,23 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v87 (22 Dec 2026): ChronoGlobe — 1:1 scene «Малоярославец: у Калужской заставы», 12 (24) Oct 1812, dusk (BOARD B-0; Claude,
+  thread «Погружение в сцены 1812 года»).** `304ec4a`, docs `794983c`. The town burns; Colonel Kozen's four guns of the guard horse
+  artillery stand at the Kaluga gate «до конца сражения» (M.-D. part 3, p. 287); Kutuzov and his staff on the Kaluga road under fire
+  (p. 288); Borozdin's 8th corps walks into the town to stay the night (p. 290); the French fires on the heights over the Luzha. Sources
+  read on the scans' page images: Mikhailovsky-Danilevsky part 3 (1840), ch. XV pp. 279–293, ch. XVI p. 294, and plan № 61 (leaf 306 of
+  the scan, used for the lie of the land: the town on the right bank, the Luzha round it on the north, the Russian lines on the new
+  Kaluga road); Labaume (1814) pp. 249–253 (Delzons shot at the town's barrier from behind a cemetery wall; firing till 9 pm); Ségur
+  (1826) t. II pp. 121, 127; Tolstoy, «Война и мир» t. IV (Sytin, 1912) p. 107 (Dokhturov, «маленькая передаточная шестерня»). Note for
+  every lane: in Ségur t. II and Labaume the page image's number `n` is one less than the hocr leaf; in M.-D. part 3 and Tolstoy t. IV
+  it is the same. Nine things in hand (canister round, linstock, spyglass looking at the left bank, Dokhturov's pencil note, a round
+  shot, a bayonet, the battle plan after № 61, Kutuzov's report «…ни под каким видом Наполеона в Калугу не пущу» (p. 293), the bench
+  of the morning halt), quest «Путь на Калугу», eggs (Tolstoy's gear, Ségur's «старик, скиф», «Ночь была тёплая», p. 292). How many
+  times the town changed hands differs by source (M.-D.: five by 11 am and «в 6-й раз»; BRE: 8 by the official count) — said in the
+  scene's gaps. Schema unchanged (2.11). Gunners wear the grenadier dress until an artillery dress exists. Files:
+  `data/eras/timemachine/maloyaroslavets-1812.ts`, `field3d/room/shapes/maloyaroslavets.ts`, `data/eras/index.ts` (route after
+  Tarutino), research `data/research/maloyaroslavets-1812/research.md`. Checks: tsc, vitest (882 passed), pack, walk clean; browser
+  1920 and things in hand at 1440.
 - **v87 (22 Dec 2026): ChronoGlobe — the night by the date (BOARD L-11; codex-opus).** `261e896b`. New `core/moon.ts` (the moon's place and
   phase, the turn of the sky; checked against Meeus' example and two eclipses), `field3d/shared/stars.ts` + `stars.data.ts` (1 627 stars to
   magnitude 5, made by `tools/gen_stars.py` from the d3-celestial tables, BSD-3, notice in the file), `field3d/night.ts` (camp fires behind
