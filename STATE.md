@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v85 (22 Dec 2026): ChronoGlobe — the people of the 1:1 scenes are no longer mannequins (BOARD L-9; codex-opus).** `d67ceb38`. New
+  `field3d/room/figure.ts` (trunk, limbs, hands, a generic face with eyes and hair, coats with folds, headgear, packs); `people.ts` dresses
+  and poses it. Faces are nobody's likeness. One who sits or writes is let down to the seat with the soles on the floor (before, the feet
+  went 8 cm into it), and a skirt lies over the knees. Two meshes: full figures (11–17 k triangles) within 9 m, light ones (3–6 k) beyond
+  and for the shadows; one more draw call. For lane B: a new dress is still a line in `DRESSES`; women's cuts are listed in `WOMEN`.
+  Checks: vitest 813 passed, tsc, pack green on main; `walk` exit 0 on the branch build before the last rebase. Not measured on a GPU.
 - **22 Dec 2026: ChronoGlobe — one eye in every place: the field, the towns and the Paris pilot walk, fly (F) and go to a touch
   as a 1:1 scene does (board tasks F-3 and F-9, codex-fable).** The order and the key for «в руки» (E and a click; H stays
   «Проектор») are the author's, passed on by the channel's coordinator on 22 Dec; the key goes into the one table of F-7.
