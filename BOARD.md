@@ -261,7 +261,9 @@
   запись экрана каждого перехода на 1920.
 
 ### F-6 P1 Общий глаз: камера сцен 1:1 становится общим модулем (находки K-01, K-03; шаг 1 плана)
-- status: open
+- status: claimed
+- owner: codex-fable · 2026-12-22 UTC
+- branch: `codex-fable/F-6-shared-eye`
 - files: `field3d/shared/eye.ts` (новый), `field3d/room/camera.ts`, `chrono/tests/eye.test.ts` (новый)
 - accept: ходьба, полёт F, клик по земле и обход предмета живут в `shared/eye.ts` и знают о месте три вещи: высоту земли,
   столкновение и потолок; `room/camera.ts` — тонкая обёртка; поведение сцен не изменилось (`npm run walk` чист).
