@@ -14,12 +14,17 @@ describe('the relief of the plains', () => {
     for (const k of [2, 3, 4, 5, 6]) expect(1 / (8 * 2 ** k * 512)).toBeLessThan(limit);
   });
   it('looks round no further than a tile’s margin, so two tiles agree on their seam', () => {
-    const steps = [...block[2]!.matchAll(/shadeStep \* ([\d.]+)/g)].map((m) => Number(m[1]));
-    expect(steps.length).toBe(2);
-    for (const s of steps) expect(2 * s + 1).toBeLessThanOrEqual(MARGIN);
+    const [near, far] = /\(k < 6 \? ([\d.]+) : ([\d.]+)\)/.exec(block[2]!)!.slice(1).map(Number) as [number, number];
+    expect(near).toBeLessThan(far); expect(far + 1).toBeLessThanOrEqual(MARGIN);
+  });
+  it('is cheap: a tile is baked within a frame, so nothing is read twice', () => {
+    /* the map's 25 neighbours once, four beside the pixel and itself; the shade nine times, four and twelve more for the plains */
+    const reads = (name: string): number => [...BAKE_FRAG.matchAll(new RegExp(`texture2D\\(${name},`, 'g'))].length;
+    expect(reads('map')).toBe(3); expect(reads('shade')).toBe(3);
+    expect(block[2]).not.toMatch(/int i = /);
   });
   it('draws nothing of its own: no noise in the bake, and mountains, strong enough, are left alone', () => {
-    expect(BAKE_FRAG).not.toMatch(/noise|hash|sin\(/i);
+    expect(BAKE_FRAG).not.toMatch(/noise|hash|fract\(/i);
     expect(block[2]).toMatch(/smoothstep\(\.075, \.02, dev\)/);
   });
 });

@@ -24,7 +24,7 @@ uniform vec4 mapRect, shadeWorld, shadeTex;
 uniform vec2 shadeStep;      /* a pixel of the hillshade's own level in the earth's uv: (1/4096, 1/2048) for levels 0–1, finer below */
 varying vec2 vUv;
 float lum(vec3 c){ return dot(c, vec3(.299, .587, .114)); }
-float wm(vec2 u){ vec3 c = texture2D(map, u).rgb; return smoothstep(.012, .075, c.b - max(c.r, c.g)); }
+float wm(vec3 c){ return smoothstep(.012, .075, c.b - max(c.r, c.g)); }
 /* how much a colour looks like a painted river against the land round it: darker, and bluer than that land */
 float th(vec3 q, vec3 avg){ return smoothstep(.03, .11, avg.r - q.r) * smoothstep(0.0, .05, (q.b - q.r) - (avg.b - avg.r)); }
 void main(){
@@ -43,33 +43,35 @@ void main(){
      tile see the same — and what is there, the true valleys and rises, is brought out; the mountains, strong enough, stay as they are. */
   float relief = 0.0;
   if (shadeStep.x < 1. / 9000.) {
-    float m = 0.0, m2 = 0.0, soft = 0.0, sw = 0.0;
-    for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) {
-      float q = texture2D(shade, sp + vec2(float(i), float(j)) * shadeStep * 5.6 * sk).r;
+    /* a valley is wider than a pixel: what is read is smoothed (four taps, each between four pixels), or the picture's own compression
+       shows as a weave; its neighbourhood is two rings of six */
+    float soft = 0.0, m = 0.0, m2 = 0.0;
+    vec2 st = shadeStep * sk;
+    for (int k = 0; k < 4; k++) soft += .25 * texture2D(shade, sp + st * (k == 0 ? vec2(1.5, .5) : k == 1 ? vec2(-.5, 1.5) : k == 2 ? vec2(-1.5, -.5) : vec2(.5, -1.5))).r;
+    for (int k = 0; k < 12; k++) {
+      float a = 1.0472 * float(k) + (k < 6 ? 0.0 : .5236);
+      float q = texture2D(shade, sp + st * vec2(cos(a), sin(a)) * (k < 6 ? 5.5 : 11.5)).r;
       m += q; m2 += q * q;
-      /* a valley is wider than a pixel: what is read is smoothed first, or the picture's own compression shows as a weave */
-      float w = exp(-float(i * i + j * j) * .35);
-      soft += w * texture2D(shade, sp + vec2(float(i), float(j)) * shadeStep * 1.7 * sk).r; sw += w;
     }
-    m /= 25.0; m2 /= 25.0;
+    m /= 12.0; m2 /= 12.0;
     float dev = sqrt(max(m2 - m * m, 0.0));
-    relief = clamp((mix(soft / sw, sr, .25) - m) / (dev * .8 + .003), -2.2, 2.2) * smoothstep(.075, .02, dev)
+    relief = clamp((mix(soft, sr, .25) - m) / (dev * .8 + .003), -2.2, 2.2) * smoothstep(.075, .02, dev)
       /* from high up (level 2) a hint of it, close by (level 4 and on) the whole */
       * clamp(.35 - .325 * log2(shadeStep.x * 16384.), .35, 1.);
   }
   float wa = 0.0;
-  vec3 avg = vec3(0.0);
+  vec3 avg = vec3(0.0), near[25];      /* the neighbours, read once: a tile is baked within a frame */
   for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) {
-    vec2 u = mu + vec2(float(i), float(j)) * texel * spread;
-    wa += wm(u); avg += texture2D(map, u).rgb;
+    vec3 q = texture2D(map, mu + vec2(float(i), float(j)) * texel * spread).rgb;
+    near[(i + 2) * 5 + j + 2] = q; wa += wm(q); avg += q;
   }
   wa /= 25.0; avg /= 25.0;
   /* a river painted into the map is a thin thread darker and bluer than the land round it: it takes the land's colour here, because
      the rivers are drawn as smooth lines over the globe (linework.ts) and the painted copy, a few kilometres off, read as an
      embossed frontier beside them. The land's colour is the mean of the neighbours that are not darker than the neighbourhood. */
   vec3 la = vec3(0.0); float ls = 0.0;
-  for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) {
-    vec3 q = texture2D(map, mu + vec2(float(i), float(j)) * texel * spread).rgb;
+  for (int k = 0; k < 25; k++) {
+    vec3 q = near[k];
     float w = step(avg.r - .03, q.r);
     la += q * w; ls += w;
   }
@@ -85,7 +87,7 @@ void main(){
   float water = smoothstep(.34, .66, wa);
   vec3 land = mix(vec3(.034, .044, .060), vec3(.56, .52, .42), pow(l, 1.5));
   land += (c - l) * .34;
-  land *= mix(.56, 1.28, smoothstep(.25, .95, sr)) * (1.0 + .17 * relief);
+  land *= mix(.56, 1.28, smoothstep(.25, .95, sr)) * (1.0 + .13 * relief);
   vec3 sea = mix(vec3(.012, .022, .040), vec3(.03, .05, .085), sr);
   vec3 col = mix(land, sea, water);
   float coast = smoothstep(.36, .5, wa) * (1.0 - smoothstep(.5, .78, wa));
