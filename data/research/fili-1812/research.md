@@ -49,6 +49,8 @@ a mark **V / S / U** (CLAUDE.md §8) and an evidence label **confirmed / mention
 |---|---|---|---|
 | 16:00 | Fondation Napoléon, chronology «1812 La Campagne de Russie : 2 : De Borodino à Moscou» (H. Davey-Wright, tr. I. Delage, Sept 2012): «À 16 heures, le 13 septembre» (this session, 1 reading; base: 2 readings, EN+FR). No source named for the hour. https://www.napoleon.org/histoire-des-2-empires/chronologies/1812-la-campagne-de-russie-2-de-borodino-a-moscou/ | S | mentioned (modern chronology, basis not given) |
 | generals summoned **for 8 p.m.** | Безотосный p. 142, quoting Ермолов in guillemets: «что не ему присвоена будет мысль об отступлении, приказал к восьми часам вечера созвать гг. генералов на совет» (2 readings). Fn 14: «Записки А.П. Ермолова 1798–1826. М., 1991. С. 200–203». Memoir itself not seen. | S | mentioned (one participant, memoir written later) |
+| generals summoned **for 8 p.m.** — read on the page | Ермолов А. П. Записки. Ч. 1: 1801—1812. М., 1865, **с. 210** (archive.org `zapiskialeksejapetrovichaermolovach141`, leaf 213 = p. 210; read on the page image 22 Dec 2026): «Князь Кутузовъ, внимательно выслушавъ, не могъ скрыть восхищенія своего, что не ему присвоена будетъ мысль объ отступленіи, и, желая сколько возможно отклонить отъ себя упреки, приказалъ къ восьми часамъ вечера созвать Гг. Генераловъ на совѣтъ.» | **V** | mentioned (one participant, memoir written later) |
+| summoned **«часу въ пятомъ»** (between 4 and 5 p.m.) | Михайловский-Данилевский А. И. Описание Отечественной войны 1812 года. Ч. 2. СПб., 1840, **с. 285** (archive.org `opisanieotechestvennojvojny1812godapovy10`, leaf 296 = p. 285): «День склонялся къ вечеру, однако не было еще отдано приказаній, ни къ сраженію, ни къ оставленію Москвы. Часу въ пятомъ, Фельдмаршалъ приказалъ созвать въ свою главную квартиру, деревню Фили, …»; «Беннигсена ждали долго.» | **V** | mentioned (official history by documents; the author was on Kutuzov's staff, not at the council) |
 | «вечером» | История.РФ (РВИО), «Краткий курс истории. Совет в Филях» (no author, no date): «Вечером 1 (13) сентября собрались участники совета.» (1 reading) https://history.ru/read/articles/kratkii-kurs-istorii-soviet-v-filiakh | S | mentioned |
 | «поздним вечером» | Музей-панорама «Бородинская битва», press release «Музей „Кутузовская изба“. Изба Военного Совета. Начало XIX века» (2025): «крестьянской утварью поздним вечером 13 сентября 1812 года» — the museum's staging of its exhibition, not a dated statement. http://1812panorama.ru/sites/default/files/KI-press-2025.pdf | S | reconstruction (museum's) |
 | «в два часа» | Л. Н. Толстой, «Война и мир», т. III, ч. 3, гл. IV — from memory, text **not read** this session (tolstoy.ru volume page cut at 120 000 characters). | U | mentioned (fiction) |
@@ -90,6 +92,15 @@ not seen.
 - Безотосный p. 140 also gives the historiographic range «от 7 до 13 человек» (Тотфалушин, fn 4). Russian Museum record of Kivshenko's
   painting: «Совещание проходило в обстановке полной секретности и без ведения протокола» / «поэтому точное количество его участников
   неизвестно.» (S, 1 reading). There is no minute; the Journal extract is a list, not a record of the debate.
+
+- **Read on the page, 22 Dec 2026 (V).** Ермолов 1865, ч. 1, **с. 211**: «Совѣтъ составили: Главнокомандующій, Военный Министръ, Барклай
+  де Толли, Генералъ Баронъ Беннингсенъ, Генералъ Дохтуровъ, Генералъ-Адъютантъ Уваровъ; Генералъ-Лейтенанты: Графъ Остерманъ-Толстой,
+  Коновницынъ и Раевскій; послѣдній пріѣхавшій изъ арріергарда …, почему Генералъ Милорадовичъ не могъ отлучиться отъ него.» Barclay
+  spoke first; Kutuzov then had the generals give their opinion «начиная съ младшаго въ чинѣ» (same page). Михайловский-Данилевский
+  1840, ч. 2, **с. 285**: Беннигсен, Барклай, Дохтуров, Уваров, Остерман, Раевский, Коновницын, Ермолов, Кайсаров, Толь; Милорадович
+  not invited (rear guard). **С. 286**: «журнала, или протокола происходившаго въ Филяхъ военнаго совѣта, составлено не было»; the
+  arguments «сохранились въ донесеніяхъ, представленныхъ ими Государю». **С. 288**: with Bennigsen — Дохтуров, Уваров, Коновницын,
+  Ермолов; with Barclay — Остерман and Толь (the sentence runs on to p. 289, not read).
 
 ### 1.4 Where they sat
 
@@ -139,7 +150,26 @@ not seen.
 | «Оставив Москву, мы сохраним армию, потеряв армию, мы потеряем Москву и Россию» | Russian Museum record of Kivshenko's painting, introduced «Он говорил:» | S | mentioned; no primary given. Not to be shown as Kutuzov's words. |
 | «Приказываю отступать!» | culture.ru record of a print in the Tolstoy Museum (§6), introduced «фельдмаршал Михаил Кутузов встал и сказал слова, ставшие историческими:» | S | mentioned; no primary. Not to be shown. |
 
-**Recommendation for the scene:** only the report of 4 (16) Sept goes on screen as Kutuzov's words (with «из донесения Александру I, 4 (16)
+- **Read on the page, 22 Dec 2026 (V).** Михайловский-Данилевский 1840, ч. 2, **с. 374—375** prints the report «привезенное Полковникомъ
+  Мишо» in full: p. 375 «Осмѣливаюсь всеподданнѣйше донести Вамъ, Всемилостивѣйшій Государь, что вступленіе непріятеля въ Москву не
+  есть еще покореніе Россіи.»; also «пока армія … цѣла и движима …, дотолѣ еще возвратная потеря Москвы не есть потеря Отечества».
+  No date on these pages (4 Sept from Безотосный's note). The same work, **с. 285—286**, gives Kutuzov's words at the council: «Доколѣ
+  будетъ существовать армія и находиться въ состояніи противиться непріятелю, до тѣхъ поръ останется надежда счастливо довершить войну,
+  но по уничтоженіи арміи, и Москва и Россія потеряны.» — official history, no protocol: mentioned. On p. 288 Barclay answers
+  Bennigsen: «Въ ночной темнотѣ трудно различать войска, скрытыя въ глубокихъ рвахъ, а между тѣмъ непріятель можетъ ударить на насъ.»
+  **С. 289**: Остерман — «Москва не составляетъ Россіи; наша цѣль не въ одномъ защищеніи столицы, но всего Отечества, а для спасенія
+  его главный предметъ есть сохраненіе арміи»; Раевский, приехавший к концу совещания (from his notes, footnote): «Россія не въ Москвѣ,
+  среди сыновъ она. Слѣдовательно, болѣе всего должно беречь войска. Мое мнѣніе: оставить Москву безъ сраженія, но я говорю, какъ
+  солдатъ.» **С. 290**: «Фельдмаршалъ заключилъ засѣданіе слѣдующими словами: „Съ потерею Москвы не потеряна Россія. Первою обязанностью
+  поставляю сохранить армію и сблизиться съ тѣми войсками, которыя идутъ къ намъ на подкрѣпленіе. Самымъ уступленіемъ Москвы
+  приготовимъ мы гибель непріятелю. Изъ Москвы я намѣренъ идти по Рязанской дорогѣ. Знаю, что отвѣтственность обрушится на мнѣ, но
+  жертвую собою для блага Отечества.“ Сказавъ, онъ всталъ со стула и присовокупилъ: „Приказываю отступать.“» Then: «Военный совѣтъ
+  продолжался долго. … Наконецъ, во мракѣ вечера, отворились двери избы, занятой Фельдмаршаломъ.» So «Приказываю отступать» (listed
+  below as «no primary») stands in the official history of 1840: mentioned, not a document. These closing words are what Безотосный
+  (p. 143) calls «приписываемые Кутузову».
+
+**Recommendation for the scene (updated 22 Dec):** the report of 4 (16) Sept stays the one document of Kutuzov's words; M.-D.'s council
+words (p. 290) close the quest marked «упоминается», with edition and page; the candles rest on «во мракѣ вечера» (p. 290). Earlier recommendation: only the report of 4 (16) Sept goes on screen as Kutuzov's words (with «из донесения Александру I, 4 (16)
 сентября»). The rest belongs in «Источник +» as legend with its trail.
 
 ### 1.7 The night after (for the scene's ending)
@@ -341,6 +371,8 @@ these days. The «правило трёх» for non-Russian regions is therefore
 | id | kind | authorOrInstitution | title | year | url |
 |---|---|---|---|---|---|
 | `bezotosny-sovet-v-filyakh` | academic_monograph | В. М. Безотосный; Государственный Бородинский военно-исторический музей-заповедник (PDF) | Совет в Филях (статья; выходные данные сборника в файле не напечатаны) | — | https://www.borodino.ru/wp-content/uploads/2021/12/13-Bezotosnyj.pdf |
+| `md-1840` | academic_monograph (facsimile) | А. И. Михайловский-Данилевский | Описание Отечественной войны 1812 года. Ч. 2. СПб., 1840 (pp. 285—290, 374—375 read on the page; leaf = page + 11) | 1840 | https://archive.org/details/opisanieotechestvennojvojny1812godapovy10 |
+| `ermolov-1865` | memoir (facsimile) | А. П. Ермолов | Записки Алексея Петровича Ермолова. Ч. 1: 1801—1812. М., 1865 (pp. 210—211 read on the page; leaf = page + 3) | 1865 | https://archive.org/details/zapiskialeksejapetrovichaermolovach141 |
 | `kutuzov-donesenie-1812-09-04` (base) | archival_doc | М. И. Кутузов | Донесение Александру I из д. Жилино, 4 сентября 1812 г. (цит. по Безотосному, с. 144) | 1812 | https://www.borodino.ru/wp-content/uploads/2021/12/13-Bezotosnyj.pdf |
 | `dnevniki-1990-volkonsky` (base) | diary | Д. М. Волконский | Дневник. 1812–1814 гг. // 1812 год… Военные дневники / Сост. А. Г. Тартаковский. М.: Советская Россия, 1990 | 1990 | https://militera.lib.ru/db/1812/02.html |
 | `md-zhurnal-1813` | diary | А. И. Михайловский-Данилевский | Журнал 1813 года // 1812 год… Военные дневники. М., 1990. С. 314 | 1990 | https://militera.lib.ru/db/1812/06.html |
