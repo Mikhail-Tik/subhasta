@@ -18,6 +18,17 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — full audit and one quality bar for every place (board Z-2, Claude thread «Полный аудит»).**
+  `AUDIT.md`: a nine-point bar every place must meet (approach and return, first frame, ground and buildings, light and air,
+  life and motion, freedom, things and people, links to the epoch, accuracy), each scored 0–3; every place scored (the globe,
+  five fields, the Paris pilot, 17 scenes at 1:1). Main findings: the globe and the Paris pilot are at product level, the 1:1
+  scenes and the fields' grounds are not (flat ground, mannequin figures, faceted smoke, flat light), and the five place engines
+  give the viewer five different worlds (flight, approach and «take in hand» only at 1:1); heads of state are the 1812 roster in
+  every chapter 1789–1815 (Alexander I in 1789, Madison in 1805: `core/sametime.ts:111`); the 1812 core is thinner in the film
+  than its frame; a fight film or a town at 1:1 opens on a black frame with no loader (software rendering; check on a GPU).
+  New board items A-1 … A-4, B-2, L-9 … L-11, C-15, C-16, D-16, Z-3. Evidence: `audit/2026-12-22/img/` (21 shots),
+  `audit/2026-12-22/{content,code}.md`. Checks: tsc clean; vitest 518 passed, 1 file skipped; a 24-minute browser pass over
+  16 chapters, panels, five fields and the pilot at 1920 with no console error, no request outside, no HTTP error.
 - **22 Dec 2026: ChronoGlobe — a place that fails while it is being built gives the globe back (board task F-1, P0, codex-fable).**
   A 1:1 scene or the Paris pilot hides the globe's root, moves the canvas and switches the renderer's shadows on as it mounts; a
   throw after that used to leave a black page with the error line in the hidden root and «Глобус» dead. Now
