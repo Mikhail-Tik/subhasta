@@ -481,8 +481,10 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
       hat(ball(0.016, V(0, headY - 0.137, -0.066), 1.5, 0.9, 0.7, 8), accent); break;
     case 'hood': hat(put(veilOf(face, 0.017, 0.058, -0.095, -0.13, seed).translate(0, headY, -0.003)), outer);
       add(put(mantle((a) => 1.24 - 0.05 * Math.sin(a), -Math.PI / 2 + 0.1, Math.PI * 1.5 - 0.1, 0.03, seed)), outer, ROOT); break;
-    case 'bescozyrka': hat(new THREE.CylinderGeometry(0.13 * s, 0.11 * s, 0.05 * s, 16).translate(0, (headY + 0.09) * s, 0), DARK);
-      for (const side of [-1, 1]) hat(new THREE.BoxGeometry(0.02 * s, 0.22 * s, 0.004 * s).translate(side * 0.03 * s, (headY - 0.03) * s, 0.12 * s), DARK); break;
+    case 'bescozyrka':
+      /* the sailor's cap: a band about the brow, a soft low crown a little wider than it, two ribbons down the nape */
+      peaked(0.042, 0.02, seed, false).forEach((g) => hat(put(g.translate(0, headY, 0)), DARK));
+      for (const side of [-1, 1]) hat(put(new THREE.BoxGeometry(0.021, 0.2, 0.003).rotateZ(side * 0.09).rotateX(-0.1).translate(side * 0.02, headY - 0.045, 0.122)), DARK); break;
     case 'furcap': hat(new THREE.SphereGeometry(0.11 * s, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.5).scale(1, 1.15, 1).translate(0, (headY + 0.03) * s, 0), outer);
       hat(new THREE.TorusGeometry(0.099 * s, 0.025 * s, 8, 24).rotateX(Math.PI / 2).translate(0, (headY + 0.03) * s, 0), 0x4a3a2a); break;
     case 'skufia': hat(new THREE.CylinderGeometry(0.1 * s, 0.105 * s, 0.06 * s, 16).translate(0, (headY + 0.06) * s, 0), DARK); break;

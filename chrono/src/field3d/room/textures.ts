@@ -74,6 +74,17 @@ export function fbm(u: number, v: number, base: number, octaves: number, seed: n
   }
   return sum / norm;
 }
+/** noise drawn out along one axis, `fx` cells across and `fy` up, repeating over the tile: the bed of a stone, a strand of straw; 0..1 */
+export function drawn(u: number, v: number, fx: number, fy: number, octaves: number, seed: number): number {
+  let sum = 0, amp = 0.5, norm = 0;
+  for (let o = 0; o < octaves; o++) {
+    const x = u * fx, y = v * fy, xi = Math.floor(x), yi = Math.floor(y), dx = x - xi, dy = y - yi;
+    const a = dx * dx * (3 - 2 * dx), b = dy * dy * (3 - 2 * dy), x0 = mod(xi, fx), x1 = (x0 + 1) % fx, y0 = mod(yi, fy), y1 = (y0 + 1) % fy, k = seed + o * 31;
+    const lo = hash(x0, y0, k) * (1 - a) + hash(x1, y0, k) * a, hi = hash(x0, y1, k) * (1 - a) + hash(x1, y1, k) * a;
+    sum += amp * (lo + (hi - lo) * b); norm += amp; amp *= 0.5; fx *= 2; fy *= 2;
+  }
+  return sum / norm;
+}
 /** Worley cells over the tile: distance to the nearest and second-nearest point, and the nearest cell's id (0..1) */
 export function worley(u: number, v: number, n: number, seed: number): [number, number, number] {
   const jx = lattice(n, seed), jy = lattice(n, seed + 7), ids = lattice(n, seed + 13);
@@ -140,8 +151,8 @@ const PAINTERS: Partial<Record<Material, Painter>> = {
     const [f1, f2] = worley(u + 0.16 * wx, v + 0.16 * wy, 3, 13);
     const crack = (1 - smooth(0.003, 0.022, f2 - f1)) * smooth(0.61, 0.75, fbm(u, v, 3, 3, 16));
     const stain = smooth(0.55, 0.85, fbm(u, v, 3, 4, 14));
-    const k = (0.94 + 0.08 * n + 0.03 * fine + 0.006 * brush) * (1 - 0.04 * stain) * (1 - 0.12 * crack);
-    set(o, 0.45 + 0.3 * n + 0.03 * fine + 0.0022 * brush * (0.3 + fine) - 0.035 * crack, [222, 212, 194], k, 0.9 + 0.06 * fine);
+    const k = (0.96 + 0.045 * n + 0.03 * fine + 0.006 * brush) * (1 - 0.02 * stain) * (1 - 0.12 * crack);
+    set(o, 0.45 + 0.2 * n + 0.03 * fine + 0.0022 * brush * (0.3 + fine) - 0.035 * crack, [222, 212, 194], k, 0.9 + 0.06 * fine);
   },
   brick(u, v, o) {
     const c = courses(u, v, 15, 4, 0.012, 21);
@@ -181,20 +192,25 @@ const PAINTERS: Partial<Record<Material, Painter>> = {
     set(o, 0.3 + 0.35 * joint * (1 - skin) + 0.35 * skin + 0.1 * n, col, k, 0.97);
   },
   marble(u, v, o) {
-    const c = courses(u, v, 3, 1, 0.003, 61, 0.5);
-    const t = fbm(u, v, 3, 5, 62), vein = Math.abs(Math.sin((u * 2 + v * 3 + 3.2 * t) * Math.PI * 2));
-    const line = 1 - smooth(0.0, 0.08, vein), soft = 1 - smooth(0.0, 0.35, vein);
-    const col = lerp3(lerp3([226, 222, 213], [214, 210, 201], c.id), [150, 150, 158], 0.38 * line + 0.1 * soft);
+    /* white marble in large slabs: grey clouds, and veins that swell, thin out and break off (the crest of a noise, not its contours);
+       every slab is cut from its own place in the block */
+    const c = courses(u, v, 3, 1, 0.003, 61, 0.5), at = Math.floor(c.id * 8) / 8;
+    const wx = fbm(u, v, 4, 4, 64) - 0.5, cloud = fbm(u + at, v, 3, 4, 62);
+    const crest = Math.abs(drawn(u + v + at + 0.3 * wx, v + 0.16 * wx, 1, 5, 4, 65) - 0.5), fine = Math.abs(drawn(u + 2 * v + at - 0.25 * wx, v + 0.14 * wx, 2, 9, 3, 66) - 0.5);
+    const swell = smooth(0.42, 0.68, fbm(u + at, v, 5, 3, 67));
+    const line = (1 - smooth(0, 0.01 + 0.014 * swell, crest)) * (0.25 + 0.75 * swell), thread = (1 - smooth(0, 0.014, fine)) * smooth(0.5, 0.7, cloud);
+    const col = lerp3(lerp3([222, 218, 209], [212, 209, 202], smooth(0.35, 0.8, cloud)), [142, 144, 152], 0.4 * line + 0.2 * thread);
     const joint = smooth(0.3, 1, c.edge);
-    set(o, 0.6 + 0.4 * joint - 0.05 * line, col, 0.75 + 0.25 * joint, 0.28 + 0.2 * fbm(u, v, 20, 3, 63));
+    set(o, 0.6 + 0.4 * joint - 0.02 * line, lerp3(col, [188, 184, 176], 0.12 * c.id), 0.64 + 0.25 * joint, 0.26 + 0.22 * fbm(u, v, 20, 3, 63));
   },
   travertine(u, v, o) {
-    const c = courses(u, v, 3, 2, 0.004, 71, 0.5);
-    const streak = fbm(u * 0.3, v * 4, 4, 4, 72), [p1] = worley(u * 2, v * 0.5, 24, 73);
-    const pit = 1 - smooth(0.04, 0.16, p1);
-    const col = lerp3([220, 205, 174], [196, 178, 140], streak);
-    const joint = smooth(0.3, 1, c.edge);
-    set(o, 0.5 + 0.4 * joint - 0.35 * pit, col, (0.9 + 0.1 * streak) * (1 - 0.35 * pit) * (0.7 + 0.3 * joint), 0.82);
+    /* travertine slabs worn by feet: laid down in beds, cream and honey, the pores strung along the bed and thick only in some of them */
+    const c = courses(u, v, 3, 2, 0.004, 71, 0.5), at = Math.floor(c.id * 16) / 16, bend = v + 0.02 * (fbm(u, v, 3, 3, 74) - 0.5);
+    const bed = drawn(u + at, bend + at, 2, 22, 4, 72), thin = drawn(u + at, bend, 5, 90, 2, 75);
+    const pore = smooth(0.66, 0.8, drawn(u + at, bend, 26, 120, 2, 73)) * smooth(0.48, 0.68, drawn(u + at, bend + at, 2, 16, 2, 76));
+    const worn = fbm(u, v, 3, 4, 77), joint = smooth(0.3, 1, c.edge);
+    const col = lerp3(lerp3([206, 191, 162], [176, 156, 122], smooth(0.35, 0.72, bed)), [150, 142, 126], 0.3 * smooth(0.55, 0.8, worn));
+    set(o, 0.55 + 0.35 * joint - 0.1 * pore + 0.03 * thin, col, (0.72 + 0.1 * thin + 0.08 * c.id) * (1 - 0.34 * pore) * (0.72 + 0.28 * joint), 0.78 + 0.12 * worn);
   },
   wallpaper(u, v, o) {
     /* silk damask (штоф), one tone on another: an ogival trellis of leafy ribs, and in every cell a palmette about a pomegranate; the
@@ -292,21 +308,23 @@ const PAINTERS: Partial<Record<Material, Painter>> = {
     set(o, 0.55 + 0.2 * base - 0.2 * flake, col, 0.85 + 0.2 * base, 0.88);
   },
   cobble(u, v, o) {
-    const [f1, f2, id] = worley(u, v, 9, 131), edge = f2 - f1;
-    const dome = smooth(0.0, 0.35, edge), n = fbm(u, v, 30, 3, 132);
-    const col = lerp3(lerp3([108, 102, 94], [132, 122, 108], id), [84, 76, 64], 1 - smooth(0.02, 0.12, edge));
-    set(o, 0.2 + 0.7 * dome + 0.06 * n, col, 0.82 + 0.25 * n, mix(0.95, 0.75, dome));
+    /* field stones set in sand: each rounded off, lower at its rim, of its own grey; some split, showing a paler face */
+    const wu = u + 0.012 * (fbm(u, v, 14, 2, 133) - 0.5), wv = v + 0.012 * (fbm(u, v, 14, 2, 134) - 0.5);
+    const [f1, f2, id] = worley(wu, wv, 9, 131), q = f1 / Math.max(1e-6, f2), n = fbm(u, v, 30, 3, 132), grit = fbm(u, v, 90, 2, 135);
+    const stone = 1 - smooth(0.74, 0.9, q), dome = Math.sqrt(Math.max(0, 1 - Math.min(1, q / 0.9) ** 3));
+    const tone = (id * 5.7) % 1, face = lerp3(lerp3([104, 102, 98], [134, 126, 114], id), [122, 104, 94], tone > 0.78 ? 0.7 : 0);
+    const col = lerp3([92, 82, 66], face, stone);
+    set(o, 0.15 + 0.46 * dome * stone + 0.05 * n + 0.05 * (1 - stone) * grit, col, (0.78 + 0.3 * n) * (0.66 + 0.34 * dome * stone + 0.2 * (1 - stone) * grit), mix(0.97, 0.74, stone * dome));
   },
   earth(u, v, o) {
-    /* trodden earth with a few pebbles: sparse, of mixed size and tone, gathered in patches — a pebble in every other cell of
-       one size and one pale tone read from eye height as a sheet of white dots */
-    const n = fbm(u, v, 6, 5, 141), patch = fbm(u, v, 3, 3, 143), [p1, , id] = worley(u, v, 30, 142);
-    const keep = id > 0.84 - 0.26 * smooth(0.45, 0.75, patch) ? 1 : 0;
-    const size = 0.07 + 0.11 * ((id * 7.31) % 1);
-    const peb = (1 - smooth(size, size + 0.07, p1)) * keep;
-    const tone = lerp3([116, 104, 88], [142, 132, 118], (id * 13.7) % 1);
-    const col = lerp3(lerp3([94, 78, 60], [118, 98, 74], n), tone, 0.75 * peb);
-    set(o, 0.4 + 0.3 * n + 0.16 * peb, col, 0.9 + 0.15 * n, 0.98);
+    /* trodden earth: beaten smooth and pale where feet go, darker and crumbled between; a stone here and there, half sunk, no two of
+       one size. Sparse, or from eye height the tile reads as a sheet of dots */
+    const n = fbm(u, v, 5, 5, 141), beaten = smooth(0.4, 0.66, fbm(u, v, 3, 4, 143)), crumb = fbm(u, v, 70, 3, 144);
+    const [p1, , id] = worley(u + 0.012 * (crumb - 0.5), v + 0.012 * (n - 0.5), 17, 142);
+    const size = 0.05 + 0.15 * ((id * 7.31) % 1) ** 2, stone = id > 0.8 ? 1 - smooth(size * 0.55, size, p1) : 0;
+    const base = lerp3(lerp3([88, 73, 56], [110, 92, 70], n), [126, 108, 84], 0.65 * beaten);
+    const col = lerp3(base, lerp3([108, 100, 88], [130, 122, 108], (id * 13.7) % 1), 0.7 * stone);
+    set(o, 0.4 + 0.22 * n + 0.07 * crumb * (1 - 0.6 * beaten) + 0.05 * stone, col, 0.84 + 0.12 * n + 0.14 * crumb * (1 - 0.5 * beaten), 0.98);
   },
   grass(u, v, o) {
     /* the dry patches are small and soft within a tile: the broad ones are laid in world space by the shader (fabric.ts GROUND_MAP),
@@ -417,11 +435,11 @@ const PAINTERS: Partial<Record<Material, Painter>> = {
 };
 
 function metal(u: number, v: number, o: Px, bright: [number, number, number], patina: [number, number, number], rough: number, seed: number) {
-  /* hammered metal: shallow dimples, a patina sitting in the low places */
-  const [f1] = worley(u, v, 14, seed), dimple = smooth(0, 0.5, f1);
-  const p = smooth(0.55, 0.75, fbm(u, v, 5, 4, seed + 1)) * (1 - dimple * 0.6);
-  const col = lerp3(bright, patina, p);
-  set(o, 0.5 + 0.3 * dimple, col, 0.9 + 0.12 * fbm(u, v, 40, 2, seed + 2), mix(rough, 0.9, p));
+  /* metal worked by hand: the faint facets of the hammer, a skin of wear, rust or verdigris spreading softly from a few places */
+  const [f1] = worley(u, v, 11, seed), facet = f1 * f1, skin = fbm(u, v, 6, 5, seed + 1), fine = fbm(u, v, 60, 2, seed + 2);
+  const p = smooth(0.56, 0.84, 0.8 * skin + 0.2 * fine);
+  const col = lerp3(bright, patina, 0.7 * p);
+  set(o, 0.5 + 0.06 * facet + 0.03 * p * fine, col, 0.9 + 0.08 * fine, mix(rough + 0.12 * skin, 0.9, p));
 }
 
 /** Paint a material at `size` × `size` pixels (a power of two). Null for a material without its own surface (glass, water, ice). */

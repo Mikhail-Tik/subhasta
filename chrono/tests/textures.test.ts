@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PAINTED, TILE, fbm, paintSurface, worley } from '../src/field3d/room/textures';
+import { PAINTED, TILE, drawn, fbm, paintSurface, worley } from '../src/field3d/room/textures';
 import { ratio } from './pace';
 
 describe('the painted surfaces of a 1:1 scene', () => {
@@ -34,6 +34,28 @@ describe('the painted surfaces of a 1:1 scene', () => {
     const w = paintSurface('wallpaper', 128)!; let off = 0;
     for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++) off = Math.max(off, Math.abs(w.albedo[(y * 128 + x) * 4 + 3]! - w.albedo[(((y + 64) % 128) * 128 + ((x + 64) % 128)) * 4 + 3]!));
     expect(off).toBeLessThanOrEqual(1);
+  });
+  it('the ground, the stone and the metal are no sheet of dots (L-14)', () => {
+    for (const [u, v] of [[0, 0.3], [0.5, 0], [0.21, 0.77]] as const) {
+      expect(drawn(u, v, 3, 22, 3, 5)).toBeCloseTo(drawn(u + 1, v, 3, 22, 3, 5), 9);
+      expect(drawn(u, v, 3, 22, 3, 5)).toBeCloseTo(drawn(u, v + 1, 3, 22, 3, 5), 9);
+    }
+    /* the share of a tile whose surface leans by more than 20 degrees: dimples, pimples and shards all over it (iron had 0.51, earth 0.043) */
+    const n = 512, tile = (kind: 'earth' | 'iron' | 'bronze' | 'cobble' | 'travertine') => paintSurface(kind, n)!;
+    const steep = (kind: 'earth' | 'iron' | 'bronze' | 'cobble') => {
+      const s = tile(kind); let many = 0, all = 0;
+      for (let i = 0; i < n * n; i += 7, all++) if (Math.hypot(s.normal[i * 4]! / 127.5 - 1, s.normal[i * 4 + 1]! / 127.5 - 1) > 0.35) many++;
+      return many / all;
+    };
+    expect(steep('earth')).toBeLessThan(0.02);
+    expect(steep('iron')).toBeLessThan(0.02);
+    expect(steep('bronze')).toBeLessThan(0.02);
+    expect(steep('cobble')).toBeLessThan(0.53);
+    /* travertine lies in beds: eight pixels along the bed change its colour far less than eight across it */
+    const t = tile('travertine'), at = (x: number, y: number) => t.albedo[((y % n) * n + (x % n)) * 4]!;
+    let along = 0, across = 0;
+    for (let y = 0; y < n; y += 5) for (let x = 0; x < n; x += 5) { along += Math.abs(at(x, y) - at(x + 8, y)); across += Math.abs(at(x, y) - at(x, y + 8)); }
+    expect(across / along).toBeGreaterThan(1.4);
   });
   it('paints a 1024 tile quickly (the worker paints them one by one after the first frame)', () => {
     /* about 5 reference works here (tests/pace.ts); 15 holds on a loaded machine and fails a code four times slower */
