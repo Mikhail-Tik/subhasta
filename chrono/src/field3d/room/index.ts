@@ -611,9 +611,10 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     ui.project(points, hover);
   }
 
+  let warm = false;
   function draw(now: number, covered: boolean) {
     if (signal.aborted || switching || document.hidden || covered) { previous = 0; return; }
-    if (!gate.ready()) return;
+    if (!gate.ready() || !warm) return;
     const dt = previous ? Math.min(0.1, (now - previous) / 1000) : 0;
     previous = now;
     if (!paused) seconds += dt;
@@ -779,6 +780,9 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     document.title = title;
   }
   window.addEventListener('pagehide', (e) => { if (!e.persisted) dispose(); }, { signal });
+  /* D-8: the scene's shaders compiled before its first frame, off the page's thread where the GPU allows it
+     (KHR_parallel_shader_compile); until then the host's dark ground stands, and the first frame does not stop the page */
+  void Promise.race([renderer.compileAsync(scene, camera).catch(() => undefined), new Promise((r) => setTimeout(r, 4000))]).then(() => { warm = true; });   // never longer than 4 s
   return {
     kind: 'room' as const,
     draw, dispose,

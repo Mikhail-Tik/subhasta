@@ -177,8 +177,11 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, plan: unknown
   canvas.addEventListener('pointermove', e => { if (e.buttons) dirty = true; }, { signal });
   for (const event of ['wheel', 'pointerdown', 'keydown', 'click'])
     host.addEventListener(event, () => { dirty = true; }, { signal });
+  /* D-8: the shaders compiled before the first frame, off the page's thread where the GPU allows it */
+  let warm = false;
+  void Promise.race([renderer.compileAsync(scene, camera).catch(() => undefined), new Promise((r) => setTimeout(r, 4000))]).then(() => { warm = true; });   // never longer than 4 s
   function draw(now: number, covered: boolean) {
-    if (signal.aborted || switching || document.hidden) return;
+    if (signal.aborted || switching || document.hidden || !warm) return;
     if (reading !== (covered || sheet.open)) {
       reading = covered || sheet.open;
       previous = 0;
