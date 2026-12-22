@@ -15,6 +15,7 @@ import { pilotCamera } from './camera';
 import { guide } from './guide';
 import './pilot.css';
 import { readFieldData } from '../fielddata';
+import { borrow, placeBuildError } from '../shared/borrow';
 
 function quarter(place: Place, plan: unknown) {
   const root = new THREE.Group();
@@ -60,13 +61,21 @@ export async function loadParisPlan() {
   return plan;
 }
 
+/** The Paris pilot on the globe's canvas. As a 1:1 scene does (field3d/room/index.ts), a pilot that fails while it is being built
+ *  gives back what it took from the globe and throws a PlaceBuildError: the page shows the globe again, never a black screen. */
 export function mountParis(parent: HTMLElement, renderer: THREE.WebGLRenderer, plan: unknown, onFrame: (calls: number) => void) {
+  const loan = borrow(renderer, parent), lifetime = new AbortController();
+  try { return build(parent, renderer, plan, onFrame, lifetime); }
+  catch (e) { lifetime.abort(); loan.giveBack(); throw placeBuildError(e); }
+}
+
+function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, plan: unknown, onFrame: (calls: number) => void, lifetime: AbortController) {
   const title = document.title;
   document.title = 'Париж · 1789 | ChronoGlobe';
   const host = document.createElement('section');
   host.className = 'cg pg';
   parent.append(host);
-  const lifetime = new AbortController(), { signal } = lifetime;
+  const { signal } = lifetime;
   const { enabled, type, autoUpdate, needsUpdate } = renderer.shadowMap;
   const canvas = renderer.domElement, home = canvas.parentElement!;
   const label = canvas.getAttribute('aria-label'), classes = canvas.className, tab = canvas.getAttribute('tabindex');

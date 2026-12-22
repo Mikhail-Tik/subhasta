@@ -1218,8 +1218,15 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       cloudOff(260);
       if (token !== generation) return;
       console.error(error);
-      cancelSwitch();
-      shell.wait('Земля не загрузилась. Проверьте соединение.');
+      /* a place that failed while it was being built has given the canvas back (field3d/shared/borrow.ts): the globe comes back,
+         with a line that says what happened; a part that did not arrive keeps its own line */
+      const unbuilt = (error as Error | null)?.name === 'PlaceBuildError';
+      if (unbuilt && !paris) {
+        showGlobe();
+        /* the dive had come down to the place: the globe rises from it, as it does on leaving a scene */
+        if (route.at && stage.freeFlight && stage.distanceKm < 60) stage.flyFree(route.at[0], route.at[1], 900, 30);
+      } else cancelSwitch();
+      shell.wait(unbuilt ? 'Это место не открылось. Глобус на месте — выберите другое.' : 'Земля не загрузилась. Проверьте соединение.');
     }
   }
   /* the globe's relief is read once; a failed read is tried again after a pause that doubles (2 s … 30 s), never once a frame */

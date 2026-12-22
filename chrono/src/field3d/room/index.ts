@@ -28,6 +28,7 @@ import { surfaceSize } from './surfaces';
 import { buildOutdoors } from './nature';
 import { FEEL } from './props';
 import { planArrival } from './arrival';
+import { borrow, placeBuildError } from '../shared/borrow';
 
 /** The month and day of a scene's ISO date, the year allowed to be negative and expanded ('-000781-09-15': 782 BC). */
 export function partsOfDate(iso: string): { year: number; month: number; day: number } {
@@ -64,14 +65,23 @@ export function lightOf(altitude: number) {
 /** The fire's flicker: a function of time only, so a frame at a second is the same however it was reached. */
 export const flicker = (t: number): number => 0.82 + 0.1 * Math.sin(t * 9.1) * Math.sin(t * 3.7 + 1) + 0.08 * Math.sin(t * 23.3) * Math.sin(t * 5.9);
 
+/** A 1:1 scene on the globe's canvas. A scene that fails while it is being built gives back everything it took from the globe
+ *  (field3d/shared/borrow.ts) and takes its listeners off; the failure goes on as a PlaceBuildError, and the page shows the globe
+ *  again with a line that says so — never a black screen. */
 export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomScene, onFrame: (calls: number) => void, stops: Stop[] = []) {
+  const loan = borrow(renderer, parent), lifetime = new AbortController();
+  try { return build(parent, renderer, data, onFrame, stops, lifetime); }
+  catch (e) { lifetime.abort(); loan.giveBack(); throw placeBuildError(e); }
+}
+
+function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomScene, onFrame: (calls: number) => void, stops: Stop[], lifetime: AbortController) {
   const title = document.title;
   document.title = `${data.title} · ${yearLabel(data.year)} | ChronoGlobe`;
   const host = document.createElement('section');
   host.className = 'cg rm-host';
   host.style.cssText = 'position:absolute;inset:0;background:#07090d';
   parent.append(host);
-  const lifetime = new AbortController(), { signal } = lifetime;
+  const { signal } = lifetime;
   const { enabled, type, autoUpdate, needsUpdate } = renderer.shadowMap;
   const canvas = renderer.domElement, home = canvas.parentElement!;
   const label = canvas.getAttribute('aria-label'), classes = canvas.className, tab = canvas.getAttribute('tabindex');
