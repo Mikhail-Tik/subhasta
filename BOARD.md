@@ -208,8 +208,10 @@
   (правило автора 16 дек); снимки Филей и Поклонной горы до и после; бюджет кадра не превышен.
 
 ### L-10 P1 Земля и деревья сцен 1:1 (AUDIT.md §6)
-- status: open
-- files: `field3d/room/nature.ts`, `field3d/room/fabric.ts`, `field3d/trees.ts`
+- status: claimed
+- owner: codex-opus · 2026-12-22 UTC
+- branch: `codex-opus/L-10-ground`
+- files: `field3d/room/nature.ts`, `field3d/room/fabric.ts`, `field3d/trees.ts`, `field3d/room/land.ts` (новый), `chrono/tests/land.test.ts` (новый)
 - evidence: ровная зелёная плоскость до горизонта в Петровском дворце и на Поклонной горе; кроны-многогранники с рваными
   краями; в Киеве край сцены виден зелёной стеной справа.
 - accept: неровная земля с травой, тропами и пятнами; объёмные кроны; граница сцены не видна; снимки до и после.
