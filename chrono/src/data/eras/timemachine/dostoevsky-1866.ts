@@ -343,7 +343,7 @@ export const dostoevsky1866: RoomScene = {
       note: ours('Чиновник идёт к Сенной.', 'На улице «духота, толкотня» — Ф. М. Достоевский, «Преступление и наказание», ч. I, гл. I; фигура и одежда — допущение.', at('crime', 'ч. I, гл. I', 'S')) },
     { id: 'lady', space: 'street', dress: 'gown-19c', pose: 'walk', at: [20, 18.6], path: [[-30, 19.2]], palette: [0x5a4a3a, 0xd9cfc0, 0x7a3a3a], height: 1.6,
       note: ours('Горожанка возвращается с рынка.', 'Роман, ч. I, гл. I («толкотня» у Сенной); фигура и одежда — допущение.', at('crime', 'ч. I, гл. I', 'S')) },
-    { id: 'peddler', space: 'street', dress: 'peasant-19c', pose: 'carry', holds: 'basket', at: [8, 23.4], path: [[-26, 23.8]], palette: [0x6a5a44, 0xd2c6a6, 0x9a3a2a], height: 1.68,
+    { id: 'peddler', space: 'street', dress: 'peasant-19c', pose: 'carry', holds: 'basket', at: [8, 22.8], path: [[-14, 21.0]], palette: [0x6a5a44, 0xd2c6a6, 0x9a3a2a], height: 1.68,
       note: ours('Разносчик с корзиной.', CARRICK + ': уличные торговцы с товаром (2018.297, 2018.349); товар и путь — допущение.', at('metherring', '2018.297'), at('metbread', '2018.349')) },
     { id: 'water-carrier', space: 'street', dress: 'worker-19c', pose: 'walk', holds: 'buckets', at: [-22, 17], path: [[12, 17.4]], palette: [0x4a4438, 0x6a5e4e, 0x3a2e24], height: 1.7,
       note: ours('Водонос с вёдрами на коромысле.', CARRICK + ': «Russian Yard Man Carrying Water» (2018.311); путь — допущение.', at('metyardman', '2018.311')) },
