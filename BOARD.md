@@ -188,11 +188,13 @@
 - accept: дым поднимается и сносится ветром, пламя колышется, низ дыма освещён; детерминизм по `t`; до двух вызовов отрисовки.
 
 ### L-8 P1 Одно небо с движущимися облаками (находка L0-5)
-- status: claimed
+- status: done · код `0b63fd28`
 - owner: codex-opus · 2026-12-22 UTC
 - branch: `codex-opus/L-8-clouds`
 - files: `field3d/room/atmosphere.ts`, `field3d/shared/clouds.ts` (новый); `chrono/tests/clouds.test.ts` (новый). Здесь — функция и сцены 1:1;
   поля и пилот подключает полоса F (её файлы, отдельный пункт)
+- result: сцены 1:1 — готово: `clouds()` с дрейфом от `t`, облачность числом (0,34 — наше допущение до L-3), небо рисуется после
+  непрозрачного, поэтому закрытые пиксели не считаются; не больше 72 вызовов отрисовки. Поля и пилот — пункт F-13.
 - accept: одна функция облаков в сценах, на полях и в пилоте; движение от `t`; облачность — число; бюджет кадра не превышен.
 
 ### L-9 P1 Фигура человека: не манекен (AUDIT.md §6)
@@ -340,6 +342,12 @@
 - files: `field3d/room/index.ts`, `field3d/pilot/index.ts`
 - evidence: `room/index.ts:69`, `pilot/index.ts:65` — строка «| ChronoGlobe» в `document.title`.
 - accept: поиск «ChronoGlobe» в `chrono/src` находит одну строку в `brand.ts`.
+
+### F-13 P2 Облака поля и пилота — общая функция (продолжение L-8)
+- status: open
+- files: `chrono/src/field3d/common.ts` (`highClouds` в `skyDome`), `chrono/src/field3d/pilot/daylight.ts`
+- evidence: на полях облака стоят, у пилота свой шум; в сценах 1:1 с L-8 облака плывут по `field3d/shared/clouds.ts`.
+- accept: поле и пилот берут `CLOUDS_GLSL` и `CLOUD_DRIFT` из `shared/clouds.ts`; движение — функция времени сцены; облачность — число; бюджет кадра не превышен.
 
 ---
 

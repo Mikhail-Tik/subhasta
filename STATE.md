@@ -18,6 +18,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v84 (22 Dec 2026): ChronoGlobe — one sky with drifting clouds in the 1:1 scenes (BOARD L-8; codex-opus).** `0b63fd28`. New
+  `field3d/shared/clouds.ts` (`clouds(ray, sun, time, cover)`, `CLOUD_DRIFT`), used by `field3d/room/atmosphere.ts`; the sky is now drawn
+  after the solid things. The cover (0.34) is our assumption until dated weather comes (L-3). Fields and the pilot: new open item F-13.
+  Checks: vitest, tsc, pack green on main; `walk` exit 0 on the branch build; at most 72 draw calls in the scenes measured.
 - **v83 (22 Dec 2026): ChronoGlobe — 1:1 scene «Тарутино: огни для посла», 23 Sept (5 Oct) 1812, dusk (BOARD B-0; Claude, thread
   «Погружение в сцены 1812 года»).** `3e91814`, docs `e04c5f9`. Kutuzov waits in Tarutino for Napoleon's envoy Lauriston; the army is
   told to light «множество огней» so the camp looks like 200,000 men. Sources read on the scan's page images: Mikhailovsky-Danilevsky,
