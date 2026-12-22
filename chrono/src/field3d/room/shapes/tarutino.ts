@@ -14,9 +14,12 @@
      (Висковатов, ч. 18, Положение 15 июля 1812 г.).
    - tar-cap: the cap of the Moscow militia: grey peasant cloth, the brass cross in front «во знамение: „За Веру и Царя“» (Висковатов,
      ч. 18; рис. 2527–2528). Its cut: after the plates; the monogram under the cross is not modelled.
-   - tar-plan: the camp on the Nara, north up: the river with its steep right bank, the village on the old Kaluga road, four lines of
-     the corps, the forest and the abatis on the left flank; (1) the roads drawn in red — to Tula, to Kaluga, and the enemy's road
-     from Smolensk to Moscow with its bend nearer to Tarutino. Our scheme after the text (ч. 3, с. 19–20), not a copy of plan № 48.
+   - tar-plan: plan No. 48 «План лагеря при Тарутине» of the atlas to part 3 (к с. 19; the scan of the 1840 edition on archive.org,
+     leaf 24), north up and hand-tinted: the Nara with its brooks, Tarutino and its church on the north bank, the long village beyond
+     the bridge, the corps in two lines before the wood, the seventh on the west wing, the cuirassiers and the abatis behind, the
+     vanguard on the Moscow road, Makarova, Agafyino, Troitskaya, Letashevka; (1) the roads the camp holds drawn in red — south by the
+     two Kaluga roads and away south-east to Tula (the Tula road is off the plan's edge: its line is ours). Drawn after the plan, not
+     a facsimile: the hills' hachures, the numbers of the corps and the lettering are left out.
    - tar-letter: a letter folded in three and sealed with red wax; (1) open, its lines. Napoleon's letter to Kutuzov brought by
      Lauriston, «Moscou, le 3 octobre, 1812» (там же, с. 79). The sheet and the seal are ours.
    - tar-verses: a sheet of verses in a fair hand, folded once; (1) open. Zhukovsky's «Певец во стане русских воинов», written «после
@@ -27,7 +30,7 @@ import * as THREE from 'three';
 import { Kit } from '../props';
 import type { Shape, Feel } from '../props';
 
-const PAPER = 0xebe2c8, INK = 0x2e2a24, RED = 0xa8302a, WAX = 0x9a1f1a, RIVER = 0x6a8494, FOREST = 0x55684a, FIELD = 0xd8cba6;
+const PAPER = 0xebe2c8, INK = 0x2e2a24, RED = 0xa8302a, WAX = 0x9a1f1a, RIVER = 0x6a8494, FOREST = 0x55684a;
 const POLE = 0x6a5238, IRON = 0x2a2826, SOOT = 0x1c1a18, LOG = 0x5a3e26, EMBER = 0xc2401a, FLAME = 0xffa040, KASHA = 0xc9b48a;
 const LEATHER = 0x3a2618, WOOD = 0x7a5232, BRASS = 0xc2a052, STEEL = 0x9a9ea2, FLEECE = 0xe4d8bc, HIDE = 0xa07850, CLOTH = 0x7d786a;
 
@@ -142,35 +145,69 @@ export const SHAPES_TARUTINO: Record<string, Shape> = {
     return k.done();
   },
 
-  /** the camp on the Nara, north up (−z); (1) the roads in red */
+  /** B-22: plan No. 48 «План лагеря при Тарутине» (Михайловский-Данилевский, ч. 3, к с. 19), north up (−z), hand-tinted; (1) the roads
+   *  south drawn in red: the camp shuts the roads to Kaluga and Tula */
   'tar-plan': (s) => {
-    const k = new Kit(), W = 0.6, D = 0.46, top = 0.0042;
+    const k = new Kit(), W = 0.4, D = 0.58, top = 0.0042;
+    /* the plan's frame: u from west to east, v from north to south, as on the engraving */
+    const P = (u: number, v: number): [number, number] => [(u - 0.5) * 0.34, -0.24 + v * 0.5];
+    const path = (pts: [number, number][]) => pts.map(([u, v]) => P(u, v));
+    const blot = (u: number, v: number, w: number, d: number, c: number, h = 0.0007, turn = 0) => { const [x, z] = P(u, v); k.box(w, 0.0004, d, c, [x, top + h, z], [0, turn, 0]); };
     k.box(W, 0.003, D, PAPER, [0, 0.0015, 0]);
-    k.box(W - 0.02, 0.0005, 0.002, INK, [0, top, -D / 2 + 0.012]).box(W - 0.02, 0.0005, 0.002, INK, [0, top, D / 2 - 0.012]);
-    k.box(0.002, 0.0005, D - 0.02, INK, [-W / 2 + 0.012, top, 0]).box(0.002, 0.0005, D - 0.02, INK, [W / 2 - 0.012, top, 0]);
-    /* the fields south of the river, the forest on the left (west) and the abatis in it */
-    k.box(0.42, 0.0004, 0.2, FIELD, [0.03, top, 0.07]);
-    k.box(0.14, 0.0004, 0.3, FOREST, [-0.22, top + 0.0001, 0.04]);
-    for (let i = 0; i < 6; i++) line(k, [[-0.16, -0.08 + i * 0.04], [-0.145, -0.06 + i * 0.04]], top + 0.0004, 0.002, INK);
-    /* the Nara from the west, with its bends, the hachures of its steep right (south) bank */
-    const nara: [number, number][] = [[-0.29, -0.12], [-0.2, -0.1], [-0.12, -0.13], [-0.04, -0.1], [0.04, -0.12], [0.12, -0.09], [0.2, -0.11], [0.29, -0.08]];
-    line(k, nara, top + 0.0006, 0.007, RIVER);
-    for (let i = 0; i < 22; i++) { const x = -0.26 + i * 0.024, z = -0.1 + 0.012 * Math.sin(i); line(k, [[x, z], [x + 0.004, z + 0.014]], top + 0.0005, 0.0012, INK); }
-    /* the village on the road, the road from the north (Moscow) through it to the south (Kaluga) */
-    line(k, [[0.02, -0.22], [0.025, -0.11], [0.03, 0.0], [0.04, 0.21]], top + 0.0005, 0.003, INK);
-    for (let i = 0; i < 6; i++) k.box(0.008, 0.0006, 0.006, INK, [0.015 + (i % 2) * 0.022, top + 0.0007, -0.085 + Math.floor(i / 2) * 0.014]);
-    /* four lines of the corps: short red and dark bars across the camp */
-    for (let r = 0; r < 4; r++) for (let i = 0; i < 5; i++) k.box(0.05, 0.0006, 0.007, r === 3 ? INK : RED, [-0.12 + i * 0.065, top + 0.0007, -0.05 + r * 0.035]);
-    /* the cartouche and the north arrow */
-    k.box(0.16, 0.0005, 0.05, 0xd8ccb0, [0.18, top + 0.0002, 0.19]);
-    for (let i = 0; i < 3; i++) k.box(0.12 - i * 0.02, 0.0004, 0.004, INK, [0.18, top + 0.0005, 0.176 + i * 0.012]);
-    k.box(0.003, 0.0005, 0.04, INK, [-0.26, top + 0.0005, -0.17]);
+    for (const [w, d, e] of [[0.36, 0.52, 0.0022], [0.352, 0.512, 0.0011]] as const) {
+      k.box(w, 0.0005, e, INK, [0, top, 0.01 - d / 2]).box(w, 0.0005, e, INK, [0, top, 0.01 + d / 2]);
+      k.box(e, 0.0005, d, INK, [-w / 2, top, 0.01]).box(e, 0.0005, d, INK, [w / 2, top, 0.01]);
+    }
+    /* the title above the frame («N. 48. План лагеря при Тарутине») and the scale of versts beneath */
+    k.box(0.03, 0.0005, 0.006, INK, [0, top, -0.276]).box(0.2, 0.0005, 0.009, INK, [0, top, -0.262]);
+    line(k, [[-0.11, 0.275], [0.11, 0.275]], top + 0.0002, 0.0015, INK);
+    for (let i = 0; i <= 4; i++) k.box(0.0012, 0.0005, 0.006, INK, [-0.11 + i * 0.055, top, 0.275]);
+    /* the woods: all the south behind the camp and a strip on the west; drawn as a tint and the engraver's little trees */
+    for (const [u, v, w, d] of [[0.5, 0.79, 0.34, 0.2], [0.18, 0.62, 0.11, 0.12], [0.06, 0.2, 0.04, 0.2], [0.86, 0.6, 0.09, 0.08], [0.6, 0.6, 0.12, 0.04]] as const)
+      blot(u, v, w, d, FOREST, 0.0002);
+    for (let i = 0; i < 90; i++) {
+      const a = Math.sin(i * 12.9898) * 43758.5453, b = Math.sin(i * 78.233) * 12543.873;
+      const u = a - Math.floor(a), v = b - Math.floor(b);
+      const [uu, vv] = i < 70 ? [0.02 + u * 0.96, 0.56 + v * 0.43] : [0.02 + u * 0.1, 0.02 + v * 0.4];
+      if (i < 70 && vv < 0.62 && uu > 0.36 && uu < 0.72) continue;
+      blot(uu, vv, 0.003, 0.003, 0x2f3a28, 0.0005, i);
+    }
+    /* the Nara from the west, under Tarutino, bending south and away east by Agafyino; the brook from the north and the one through
+       Makarova joining it at the church, the brook from the south at the bridge */
+    line(k, path([[0, 0.402], [0.133, 0.364], [0.278, 0.311], [0.37, 0.29], [0.434, 0.284], [0.517, 0.311], [0.6, 0.325], [0.694, 0.29], [0.808, 0.269], [1, 0.251]]), top + 0.0006, 0.005, RIVER);
+    line(k, path([[0.403, 0], [0.413, 0.121], [0.424, 0.248], [0.434, 0.284]]), top + 0.0006, 0.0025, RIVER);
+    line(k, path([[0.06, 0.07], [0.123, 0.114], [0.258, 0.219], [0.289, 0.311]]), top + 0.0006, 0.0025, RIVER);
+    line(k, path([[0.413, 0.44], [0.424, 0.332], [0.47, 0.3]]), top + 0.0006, 0.002, RIVER);
+    line(k, path([[0.72, 0.33], [0.74, 0.42], [0.79, 0.52]]), top + 0.0006, 0.002, RIVER);
+    /* the hachures of the steep banks above the river */
+    for (let i = 0; i < 28; i++) {
+      const u = 0.06 + i * 0.033, v = 0.24 - 0.06 * Math.sin(i * 0.7) + (u > 0.45 && u < 0.7 ? 0.1 : 0);
+      line(k, path([[u, v], [u + 0.004, v + 0.025]]), top + 0.0005, 0.0009, INK);
+    }
+    /* the Moscow road from the north through Tarutino and over the bridge, south through the camp to Letashevka; the old road on the
+       west */
+    const road: [number, number][] = [[0.616, 0], [0.538, 0.24], [0.507, 0.311], [0.491, 0.374], [0.479, 0.538], [0.404, 0.779], [0.212, 0.944], [0.18, 1]];
+    line(k, path(road), top + 0.0007, 0.0024, INK);
+    line(k, path([[0.256, 0.437], [0.22, 0.7], [0.16, 0.99]]), top + 0.0007, 0.0016, INK, true);
+    /* Tarutino and its church on the north bank, the long village beyond the bridge, Makarova, Agafyino, Troitskaya, Letashevka */
+    blot(0.538, 0.262, 0.026, 0.02, 0x8a7d66, 0.0008, 0.5); blot(0.56, 0.272, 0.012, 0.012, INK, 0.0009);
+    const [cx, cz] = P(0.448, 0.265);
+    k.box(0.007, 0.0005, 0.0012, INK, [cx, top + 0.001, cz]).box(0.0012, 0.0005, 0.007, INK, [cx, top + 0.001, cz]);
+    blot(0.493, 0.335, 0.022, 0.04, 0x8a7d66, 0.0008);
+    for (const [u, v] of [[0.273, 0.181], [0.808, 0.233], [0.72, 0.325], [0.212, 0.94]] as const) { blot(u, v, 0.016, 0.01, INK, 0.0009, 0.3); blot(u + 0.02, v + 0.004, 0.008, 0.006, INK, 0.0009); }
+    /* the corps in two lines before the wood, the seventh on the west wing, the cuirassiers behind, the abatis, the vanguard north */
+    for (const [u0, u1, v] of [[0.345, 0.404, 0.413], [0.441, 0.627, 0.413], [0.42, 0.68, 0.494], [0.42, 0.68, 0.536]] as const)
+      for (const dv of [0, 0.012]) { const [a, z] = P(u0, v + dv), [b] = P(u1, v + dv); k.box(b - a, 0.0005, 0.0035, RED, [(a + b) / 2, top + 0.001, z]); }
+    for (const dv of [0, 0.012]) { const [a, za] = P(0.16, 0.52 + dv), [b, zb] = P(0.25, 0.49 + dv); line(k, [[a, za], [b, zb]], top + 0.001, 0.0035, RED); }
+    blot(0.465, 0.6, 0.012, 0.008, INK, 0.001); blot(0.49, 0.6, 0.012, 0.008, INK, 0.001);
+    for (const [u, v] of [[0.73, 0.55], [0.75, 0.57]] as const) blot(u, v, 0.016, 0.0035, RED, 0.001, -0.7);
+    for (let i = 0; i < 8; i++) line(k, path([[0.46 + i * 0.008, 0.625], [0.463 + i * 0.008, 0.635]]), top + 0.001, 0.001, INK);
+    for (const [u, v] of [[0.44, 0.012], [0.52, 0.01], [0.56, 0.015], [0.63, 0.02], [0.82, 0.03]] as const) blot(u, v, 0.012, 0.003, INK, 0.001);
     if (s) {
-      /* to Tula (south-east), to Kaluga (south-west), and the enemy's road from Smolensk bending towards Tarutino in the north-west */
-      line(k, [[0.04, 0.05], [0.16, 0.14], [0.27, 0.2]], top + 0.0009, 0.005, RED, true);
-      line(k, [[0.03, 0.05], [-0.08, 0.15], [-0.2, 0.2]], top + 0.0009, 0.005, RED, true);
-      line(k, [[-0.29, -0.2], [-0.16, -0.17], [-0.05, -0.2], [0.1, -0.21], [0.25, -0.2]], top + 0.0009, 0.004, INK, true);
-      line(k, [[0.025, -0.11], [-0.1, -0.175]], top + 0.0011, 0.003, RED);
+      /* the roads the camp holds: south by the Kaluga roads, and away south-east to Tula off the sheet's edge */
+      line(k, path([[0.491, 0.374], [0.479, 0.538], [0.404, 0.779], [0.212, 0.944], [0.18, 1]]), top + 0.0012, 0.0045, RED, true);
+      line(k, path([[0.256, 0.437], [0.22, 0.7], [0.16, 0.99]]), top + 0.0012, 0.0035, RED, true);
+      line(k, path([[0.6, 0.55], [0.8, 0.7], [0.98, 0.8]]), top + 0.0012, 0.0045, RED, true);
     }
     return k.done();
   },
