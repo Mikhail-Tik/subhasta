@@ -5,7 +5,7 @@
    names, they are set anew for every frame and remember nothing. */
 import * as THREE from 'three';
 import { llToVec } from '../core/math';
-import type { Box } from './labels';
+import { scenePlace, type Box } from './labels';
 
 export interface PinSpec { id: string; name: string; count: number; lat: number; lng: number;
   /** a stop of the time machine (a 1:1 scene): its year in place of the count, a diamond in place of the dot */
@@ -47,7 +47,17 @@ export class Pins {
   /** Places the pins for this frame and says what room they take, so that no name is set under one. */
   update(camera: THREE.PerspectiveCamera, width: number, height: number, opacity: number, keep: Box[]): Box[] {
     const taken: Box[] = [];
-    for (const pin of this.pins) {
+    /* the scene's own place has its room before any flag (globe/figures.ts); a door of the time machine far from the film's year
+       (more than five years) is quiet: placed last, never stacked, a smaller flag */
+    const here = scenePlace.box;
+    const year = scenePlace.year;
+    const far = (p: Pin): boolean => p.spec.kind === 'time' && Number.isFinite(year) && Math.abs(Number.parseInt(p.spec.badge ?? '', 10) - year) > 5;
+    /* a door of the film's own years first (it is the way into the scene's place at 1:1), then the regions, then the far doors */
+    const rank = (p: Pin): number => (p.spec.kind !== 'time' ? 1 : far(p) ? 2 : 0);
+    const order = [...this.pins].sort((a, b) => rank(a) - rank(b));
+    for (const pin of order) {
+      const quiet = far(pin);
+      pin.el.classList.toggle('cg-pin-quiet', quiet);
       this.toCam.copy(camera.position).sub(pin.v).normalize();
       let show = opacity > 0.02 && this.toCam.dot(this.p.copy(pin.v).normalize()) > 0.12;
       let x = 0, y = 0;
@@ -64,8 +74,10 @@ export class Pins {
         const box: Box = { x: cx - half, y: y - pin.h - 14, w: pin.w, h: pin.h + 6 };
         const hits = (k: Box): boolean => box.x < k.x + k.w && box.x + box.w > k.x && box.y < k.y + k.h && box.y + box.h > k.y;
         let lift = 0;
-        while (lift < 3 && taken.some(hits)) { lift++; box.y -= pin.h + 5; }
-        if (taken.some(hits) || keep.some(hits)) show = false;
+        const most = quiet ? 0 : 2;
+        const blocked = (): boolean => taken.some(hits) || (!!here && hits(here));
+        while (lift < most && blocked()) { lift++; box.y -= pin.h + 5; }
+        if (blocked() || keep.some(hits)) show = false;
         else {
           taken.push(box);
           pin.el.style.transform = `translate3d(${cx.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;

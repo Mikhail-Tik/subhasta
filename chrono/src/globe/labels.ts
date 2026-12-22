@@ -6,6 +6,10 @@ import { llToVec } from '../core/math';
 
 export interface Box { x: number; y: number; w: number; h: number }
 
+/** The scene's own place as the marks set it this frame (globe/figures.ts): a gold mark that takes its room before any name.
+ *  The names leave that place to the mark, and none other is gold while it stands. */
+export const scenePlace: { name: string; shown: boolean; box: Box | null; year: number } = { name: '', shown: false, box: null, year: Number.NaN };
+
 interface Item {
   place: PlaceLabel;
   el: HTMLElement;
@@ -56,14 +60,16 @@ export class Labels {
   update(camera: THREE.PerspectiveCamera, width: number, height: number, distanceKm: number, chapter: number, keyPlaceId: string, keep: Box[], cap = Infinity): void {
     if (keyPlaceId !== this.keyId) {
       this.keyId = keyPlaceId;
-      for (const it of this.items) it.el.classList.toggle('cg-lab-key', it.place.id === keyPlaceId);
       this.measure();
       this.rank();
     }
     const taken: Box[] = keep.slice();
     let named = 0;
+    const marked = scenePlace.shown ? scenePlace.name : '';
+    for (const it of this.items) it.el.classList.toggle('cg-lab-key', !marked && it.place.id === keyPlaceId);
     for (const it of this.order) {
-      const isKey = it.place.id === keyPlaceId;
+      const isKey = !marked && it.place.id === keyPlaceId;
+      if (marked && it.place.name === marked) { if (it.shown) { it.shown = false; it.el.classList.remove('cg-lab-on'); } continue; }
       /* a great town is on the map from the first frame; any other place waits for the chapter that names it, and the place a
          chapter was played at stays on the map from then on */
       const known = it.since <= chapter || (it.place.rank === 1 && it.place.kind === 'city');

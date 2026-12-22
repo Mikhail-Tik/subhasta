@@ -9,9 +9,9 @@ import * as THREE from 'three';
 import type { EraIndex, Track } from '../core/era';
 import { headAt } from '../core/era';
 import type { Frame } from '../core/frame';
-import { isoToJdn } from '../core/calendar';
+import { isoToJdn, jdnToGregorian } from '../core/calendar';
 import { llToVec } from '../core/math';
-import type { Box } from './labels';
+import { scenePlace, type Box } from './labels';
 import { cameo, PersonCard } from './personcard';
 import { scenesRead, type SceneFile } from '../core/scenes';
 
@@ -56,6 +56,7 @@ export class Figures {
       el.addEventListener('click', (e) => {
         e.stopPropagation();
         const mk = this.marks.get(key);
+        if (!pick.id) return;
         if (pick.kind === 'person' && mk) { if (this.card.open === pick.id) this.card.hide(); else this.card.show(pick.id, this.day, mk.x, mk.y, this.size.w, this.size.h); }
         else this.pick(pick);
       });
@@ -117,11 +118,28 @@ export class Figures {
         if (day < from) continue;
         /* a fight stays on the map once fought; from far, only while it is being fought */
         if (!ground && !(day <= to + 2)) continue;
-        const m = this.mark(`e:${e.id}`, { kind: 'event', id: e.id }, `cg-fig-event${day <= to ? ' cg-fig-live' : ''}`, e.place.name.replace(/\s*\((?:ныне|сейчас)[^)]*\)/, ''), day <= to ? 1 : 4);
-        m.el.classList.toggle('cg-fig-live', day <= to);
+        const m = this.mark(`e:${e.id}`, { kind: 'event', id: e.id }, `cg-fig-event${day <= to ? ' cg-fig-live' : ''}`, e.place.name.replace(/\s*\((?:ныне|сейчас)[^)]*(?:\)|$)/, ''), day <= to ? 1 : 4);
+        m.el.classList.toggle('cg-fig-live', day <= to); m.rank = day <= to ? 1 : 4;
         want.push({ m, lat: e.place.coord.lat, lng: e.place.coord.lng });
       }
     }
+    /* the scene's own place, named in gold before anything else takes the room — the fight fought there is that mark, else a mark of
+       its own (Эрфурт in «Эрфурт. Финляндия» has no name of the map's) */
+    scenePlace.name = ''; scenePlace.shown = false; scenePlace.box = null;
+    scenePlace.year = jdnToGregorian(Math.floor(frame.day + 0.5)).y;
+    let whereKey = '';
+    if (!hide && frame.titles > 0.3 && frame.where?.name) {
+      const name = frame.where.name.replace(/\s*\((?:ныне|сейчас)[^)]*(?:\)|$)/, '');
+      const fight = want.find((w) => w.m.pick.kind === 'event' && w.m.el.textContent === name);
+      if (fight) { fight.m.rank = -1; whereKey = fight.m.key; }
+      else {
+        const m = this.mark(`w:${name}`, { kind: 'moment', id: '' }, 'cg-fig-where', name, -1);
+        m.rank = -1; whereKey = m.key;
+        want.push({ m, lat: frame.where.coord.lat, lng: frame.where.coord.lng });
+      }
+      scenePlace.name = name;
+    }
+    for (const m of this.marks.values()) m.el.classList.toggle('cg-fig-here', m.key === whereKey);
     want.sort((a, b) => a.m.rank - b.m.rank);
     const taken: Box[] = [], on = new Set<string>();
     for (const { m, lat, lng, dy } of want) {
@@ -136,9 +154,12 @@ export class Figures {
       const x = (p.x + 1) / 2 * width, y = (1 - p.y) / 2 * height + (dy ?? 0);
       if (p.z > 1 || x < 8 || x > width - 8 || y < 8 || y > height - 8) continue;
       const k = m.scale, box: Box = { x: x - 6, y: y - (m.h * k) / 2, w: m.w + 10 + (k - 1) * 26, h: m.h * k };
+      /* where the scene's own place wants its room, whether or not it gets it: the flags of the next frame leave it free */
+      if (m.key === whereKey) scenePlace.box = { x: box.x - 6, y: box.y - 6, w: box.w + 12, h: box.h + 12 };
       const hit = (k: Box): boolean => box.x < k.x + k.w && box.x + box.w > k.x && box.y < k.y + k.h && box.y + box.h > k.y;
       if (box.x < 16 || box.x + box.w > width - 16 || keep.some(hit) || taken.some(hit)) continue;
       taken.push(box); on.add(m.key); m.x = x; m.y = y;
+      if (m.key === whereKey) scenePlace.shown = true;
       m.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
     }
     for (const m of this.marks.values()) {
