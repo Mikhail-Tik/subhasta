@@ -30,7 +30,7 @@ import * as THREE from 'three';
 import { Kit } from '../props';
 import type { Shape, Feel } from '../props';
 
-const PAPER = 0xebe2c8, INK = 0x2e2a24, RED = 0xa8302a, WAX = 0x9a1f1a, RIVER = 0x6a8494, FOREST = 0x55684a;
+const PAPER = 0xebe2c8, INK = 0x2e2a24, RED = 0xa8302a, WAX = 0x9a1f1a, RIVER = 0x6a8494, WOOD_WASH = 0xb4b896;
 const POLE = 0x6a5238, IRON = 0x2a2826, SOOT = 0x1c1a18, LOG = 0x5a3e26, EMBER = 0xc2401a, FLAME = 0xffa040, KASHA = 0xc9b48a;
 const LEATHER = 0x3a2618, WOOD = 0x7a5232, BRASS = 0xc2a052, STEEL = 0x9a9ea2, FLEECE = 0xe4d8bc, HIDE = 0xa07850, CLOTH = 0x7d786a;
 
@@ -164,7 +164,7 @@ export const SHAPES_TARUTINO: Record<string, Shape> = {
     for (let i = 0; i <= 4; i++) k.box(0.0012, 0.0005, 0.006, INK, [-0.11 + i * 0.055, top, 0.275]);
     /* the woods: all the south behind the camp and a strip on the west; drawn as a tint and the engraver's little trees */
     for (const [u, v, w, d] of [[0.5, 0.79, 0.34, 0.2], [0.18, 0.62, 0.11, 0.12], [0.06, 0.2, 0.04, 0.2], [0.86, 0.6, 0.09, 0.08], [0.6, 0.6, 0.12, 0.04]] as const)
-      blot(u, v, w, d, FOREST, 0.0002);
+      blot(u, v, w, d, WOOD_WASH, 0.0002);
     for (let i = 0; i < 90; i++) {
       const a = Math.sin(i * 12.9898) * 43758.5453, b = Math.sin(i * 78.233) * 12543.873;
       const u = a - Math.floor(a), v = b - Math.floor(b);
