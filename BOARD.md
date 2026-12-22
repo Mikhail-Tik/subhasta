@@ -174,9 +174,11 @@
 - accept: дым поднимается и сносится ветром, пламя колышется, низ дыма освещён; детерминизм по `t`; до двух вызовов отрисовки.
 
 ### L-8 P1 Одно небо с движущимися облаками (находка L0-5)
-- status: open
-- files: `field3d/room/atmosphere.ts`, `field3d/shared/clouds.ts` (новый); подключение в `field3d/common.ts` и
-  `field3d/pilot/daylight.ts` (полоса F) — по согласованию
+- status: claimed
+- owner: codex-opus · 2026-12-22 UTC
+- branch: `codex-opus/L-8-clouds`
+- files: `field3d/room/atmosphere.ts`, `field3d/shared/clouds.ts` (новый); `chrono/tests/clouds.test.ts` (новый). Здесь — функция и сцены 1:1;
+  поля и пилот подключает полоса F (её файлы, отдельный пункт)
 - accept: одна функция облаков в сценах, на полях и в пилоте; движение от `t`; облачность — число; бюджет кадра не превышен.
 
 ### L-9 P1 Фигура человека: не манекен (AUDIT.md §6)
