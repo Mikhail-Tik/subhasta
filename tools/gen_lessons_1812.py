@@ -13,7 +13,7 @@ Reads the v51 registers (data/research/v51/):
 Writes chrono/src/data/eras/1812/lessons.generated.json and lessons.sources.generated.json. Only V and S records go in.
 Run: python3 tools/gen_lessons_1812.py
 """
-import json, os, sys
+import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V51 = os.path.join(ROOT, 'data', 'research', 'v51')
@@ -47,7 +47,9 @@ for it in (json.load(open(V60, encoding='utf-8'))['sheets'] if os.path.exists(V6
     sid = 'src-' + it['id']
     sources.append({'id': sid, 'sourceType': 'museum_catalog', 'authorOrInstitution': it['institution'],
                     'title': '%s. %s, %s (%s)' % (it['creator'], it['titleOriginal'], it['date'], it['callNumber']),
-                    'year': int(next(w for w in it['date'].replace('–', ' ').replace(',', ' ').replace(';', ' ').split() if w[:4].isdigit())[:4]),
+                    # the library's year is the year of the copy the link opens (the 1895 reproduction of Faber's sheets, the 1804 edition
+                    # of the Bastille print), the last year the date names; the original's own year stays in the title (board C-14, F-22)
+                    'year': int(re.findall(r'\b1[5-9]\d\d\b', it['date'])[-1]),
                     'url': it['itemUrl'], 'host': 'facsimile' if 'archive.org' in it['itemUrl'] else 'library'})
     archive.append({'id': it['id'], 'title': it['title'], 'titleOriginal': it['titleOriginal'], 'creator': it['creator'], 'date': it['date'],
                     'shot': it['shot'], 'institution': it['institution'], 'callNumber': it['callNumber'], 'itemUrl': it['itemUrl'],
