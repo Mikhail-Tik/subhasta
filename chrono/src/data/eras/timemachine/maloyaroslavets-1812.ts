@@ -157,7 +157,7 @@ const SOLDIER_AT = () => at('viskovatov-10', 'рис. 1314 «Гренадер, 1
 const GUNNER = FIGURE + 'Мундира артиллериста у фигур пока нет: канонир одет по листу гренадера (Висковатов, ч. 10, рис. 1314) — приближение. ';
 
 export const maloyaroslavets1812: RoomScene = {
-  schemaVersion: '2.11',
+  schemaVersion: '2.12',
   id: 'maloyaroslavets-1812',
   place: 'Малоярославец',
   title: 'Малоярославец: у Калужской заставы',

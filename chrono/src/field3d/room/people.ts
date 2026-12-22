@@ -26,7 +26,9 @@ export const MAX_FIGURES = MAX_PEOPLE;
 export const POSES: Record<Pose, number> = { stand: 0, walk: 1, talk: 2, work: 3, read: 4, sit: 5, carry: 6, pray: 7, row: 8, write: 9 };
 
 type Hat = 'none' | 'wig' | 'tricorne' | 'tophat' | 'cap' | 'peakcap' | 'papakha' | 'helmet' | 'bonnet' | 'kerchief' | 'hood' | 'bescozyrka' | 'band'
-  | 'furcap' | 'skufia' | 'bicorne' | 'kiver' | 'bearskin';
+  | 'furcap' | 'skufia' | 'bicorne' | 'kiver' | 'bearskin'
+  /* 2.12: the cloth cap of the militia of 1812 with its brass cross in front */
+  | 'militiacap';
 type Hem = 'hip' | 'knee' | 'calf' | 'ankle' | 'none';
 interface DressSpec {
   palette: [number, number, number];
@@ -44,7 +46,9 @@ interface DressSpec {
     | 'moustache'
     /* the Grande Armée: white lapels on a coat's breast, gold oak leaves on a collar and cuffs, an epaulette's fringe in the dress's
        own accent (the red wool of a grenadier, the gold of an officer) */
-    | 'lapels' | 'embroidery' | 'fringe-epaulettes')[];
+    | 'lapels' | 'embroidery' | 'fringe-epaulettes'
+    /* 2.12: the militia's sheepskin rolled on top of a canvas bag on the back */
+    | 'roll')[];
   /** the colour of the collar and the cuffs (the regiment's facings), where it differs from the coat */
   facing?: number;
   /** how far round a tailed coat's skirt goes, as a part of the full turn (the front is open between its ends); default .7 */
@@ -102,6 +106,12 @@ export const DRESSES: Record<Dress, DressSpec> = {
      with its bayonet (plate 1314, 1809; the decree of 1 Nov 1807 on the red collars, p. 209) */
   'general-1812': { palette: [0x1b2c23, 0xe9e5db, 0xc9a24a], facing: 0xa3302a, tailSpan: 0.5, hem: 'knee', flare: 0.03, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'none', hair: 0x4a3a2e, extras: ['tails', 'buttons', 'standcollar', 'epaulettes', 'bullion', 'scarf', 'sword', 'jackboots'] },
   'grenadier-1812': { palette: [0x8e897c, 0xe6e0d2, 0xb89a4c], facing: 0xa3302a, hem: 'calf', flare: 0.07, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'kiver', hair: 0x4a3626, extras: ['buttons', 'standcollar', 'straps', 'crossbelts', 'knapsack', 'musket', 'boots', 'moustache'] },
+  /* 2.12: a warrior of the Moscow militia, 1812 (Viskovatov, part 18, «Временное внутреннее ополчение 1812 года»; the Statute of the
+     Moscow military force of 15 July 1812; plates 2527–2528): the grey kaftan of peasant cloth to the knee, wide enough for a sheepskin
+     under it, a sash, long trousers into Russian boots, the cloth cap with the brass cross «во знамение: „За Веру и Царя“», the sheepskin
+     rolled on top of the bag on the back; a pike (the foot Cossacks of the militia had pikes; Viskovatov). The pike is left out when
+     the warrior sits or works with his hands */
+  'militia-1812': { palette: [0x7d786a, 0x6e695e, 0x8a3a2a], hem: 'knee', flare: 0.09, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'militiacap', hair: 0x5a4030, beard: true, extras: ['sash', 'boots', 'roll', 'spear'] },
   /* the Grande Armée of 1812 (the 1812 cartridge's uniform records): a foot grenadier of the Old Guard — the blue coat with white
      lapels, red epaulettes, the bearskin, white breeches and gaiters to the knee, crossed white belts, the musket of 1777 (Musée de
      l'Armée; J.-F. Brun); the green coat of a colonel of the Guard's mounted chasseurs with gold epaulettes and the plain hat without
@@ -239,6 +249,13 @@ function dress1812(d: DressSpec, fig: Figure, k: Tools): void {
     add(limb(0.014, 0.012, V(-0.19, waist - 0.04, 0.05), V(-0.21, 0.5, 0.15), 6), 0x2a1f18, ROOT);
     add(limb(0.012, 0.012, V(-0.188, waist - 0.04, 0.05), V(-0.185, waist + 0.02, 0.035), 5), BRASS, ROOT);
   }
+  if (has('roll')) {
+    /* a canvas bag high on the back, the sheepskin rolled across its top: «полушубки овчинные носить скатанные сверху ранца» */
+    const zb = 0.105 + 0.035, seed = fig.at[0] * 3 + fig.at[1];
+    add(put(softBox(0.22, 0.2, 0.075, 0.014, seed).translate(0, 1.18, zb)), 0x5e5648, ROOT);
+    add(new THREE.CylinderGeometry(0.048 * s, 0.048 * s, 0.34 * s, 12).rotateZ(Math.PI / 2).translate(0, 1.31 * s, (zb + 0.005) * s), 0x7a5c40, ROOT);
+    for (const side of [-1, 1]) add(new THREE.CylinderGeometry(0.041 * s, 0.041 * s, 0.01 * s, 12).rotateZ(Math.PI / 2).translate(side * 0.175 * s, 1.31 * s, (zb + 0.005) * s), 0xb8ab90, ROOT);
+  }
   if (has('musket')) {
     /* the infantry musket of 1808 with its bayonet: at the order beside the right foot, or on the left shoulder on the march */
     const walk = fig.pose === 'walk' || !!fig.path?.length;
@@ -350,6 +367,8 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
   dress1812(d, fig, { add, ball, limb, V, s, outer, under, accent, hip, knee, waist, shoulder, neck, headY, hipX });
   carried(fig, { add, ball, limb, V, s, outer, under, accent, hip, knee, waist, shoulder, neck, headY, hipX });
   /* arms: upper arm from the shoulder, forearm from the elbow, the hand */
+  /* a pike stands in the right hand; the militia carry theirs only standing or on the march, and lay it down to sit, talk or work */
+  const pike = has('spear') && !(fig.dress === 'militia-1812' && (fig.pose !== 'stand' && fig.pose !== 'walk' || !!fig.holds));
   for (const side of [-1, 1]) {
     const L = side < 0, up = L ? ARM_L : ARM_R, fo = L ? FORE_L : FORE_R, k = woman ? 0.86 : 1;
     const a: [number, number, number] = [side * shoulderX, shoulder - 0.047, 0], e: [number, number, number] = [side * (shoulderX + 0.035), shoulder - 0.31, 0.01], w: [number, number, number] = [side * (shoulderX + 0.045), shoulder - 0.565, -0.005];
@@ -359,7 +378,7 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
     add(put(limbOf(e, w, bareFo ? [[0, 0.045 * p, 0.047 * p, 0], [0.25, 0.046 * p, 0.049 * p, 0], [0.75, 0.032 * p, 0.036 * p, 0], [1, 0.026 * p, 0.031 * p, 0]] : [[0, 0.045 * p, 0.047 * p, 0], [0.3, 0.046 * p, 0.048 * p, 0], [0.75, 0.038 * p, 0.04 * p, 0], [1, 0.0355 * p, 0.0375 * p, 0]],
       { cap0: true, crease: (v) => (bareFo ? 0 : 0.35 + 1.2 * (1 - v) ** 2 + 0.4 * v), seed: seed + 5 * side, inner: side })), bareFo ? skin : tone(d.forearm), fo, js, je);
     /* a hand that holds a shaft is closed on it, one with a load bent about it, one at rest half open */
-    const grips = has('spear') && !L || has('musket') && (L === (fig.pose === 'walk' || !!fig.path?.length)) || fig.pose === 'row';
+    const grips = pike && !L || has('musket') && (L === (fig.pose === 'walk' || !!fig.path?.length)) || fig.pose === 'row';
     for (const g of hand([w[0], w[1] + 0.008, w[2]], side, grips ? 1 : fig.pose === 'carry' || fig.holds ? 0.45 : fig.pose === 'write' && !L ? 0.7 : 0.12 + 0.2 * ((index * 0.37 + side * 0.21) % 1 + 1) % 1)) add(put(woman ? g.translate(-w[0], -w[1], -w[2]).scale(0.88, 0.94, 0.88).translate(w[0], w[1], w[2]) : g), skin, fo, js, je);
     if (d.forearm !== 'skin' && d.forearm !== 'outer' && d.hem !== 'none') add(new THREE.TorusGeometry(0.038 * s, 0.01 * s, 5, 12).rotateX(Math.PI / 2).translate(jw.x, jw.y + 0.03 * s, jw.z), accent, fo, js, je);
     if (d.facing !== undefined) add(put(limbOf([w[0] * 0.995, w[1] + 0.088, w[2] + 0.002], [w[0], w[1] + 0.006, w[2]], [[0, 0.0445, 0.0465, 0], [0.12, 0.0455, 0.0475, 0], [1, 0.0425, 0.0445, 0]], { rings: 4 })), d.facing, fo, js, je);
@@ -371,8 +390,8 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
       at(new THREE.TorusGeometry(0.33, 0.009, 6, 34).rotateX(Math.PI / 2), 0x4a3524);
       at(new THREE.SphereGeometry(0.075, 14, 6, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.7, 1).translate(0, 0.036, 0), boss);
     }
-    if (!L && d.extras.includes('spear')) add(limb(0.014, 0.012, V(side * (shoulderX + 0.05), 0.02, -0.06), V(side * (shoulderX + 0.05), 2.35, -0.06), 6), 0x6a4a2e, fo, js, je);
-    if (!L && d.extras.includes('spear')) add(new THREE.ConeGeometry(0.026 * s, 0.26 * s, 4).scale(1, 1, 0.4).translate(side * (shoulderX + 0.05) * s, 2.47 * s, -0.06 * s), fig.dress === 'rus-warrior' ? STEEL : accent, fo, js, je);
+    if (!L && pike) add(limb(0.014, 0.012, V(side * (shoulderX + 0.05), 0.02, -0.06), V(side * (shoulderX + 0.05), 2.35, -0.06), 6), 0x6a4a2e, fo, js, je);
+    if (!L && pike) add(new THREE.ConeGeometry(0.026 * s, 0.26 * s, 4).scale(1, 1, 0.4).translate(side * (shoulderX + 0.05) * s, 2.47 * s, -0.06 * s), fig.dress === 'rus-warrior' || fig.dress === 'militia-1812' ? STEEL : accent, fo, js, je);
   }
   /* the head: the skull and the face, the eyes, the ears; the hair; the hat */
   const nk = V(0, neck - 0.02, 0), hair = vary(d.hair, 7), hc = V(0, headY, -0.005), white = 0xffffff;
@@ -430,6 +449,18 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
       for (const k of [-1, 0, 1]) hat(new THREE.ConeGeometry(0.009 * s, 0.05 * s, 6).rotateZ(-k * 0.45).translate(k * 0.016 * s, (y0 + 0.125) * s, -0.117 * s), BRASS);
       hat(ball(0.042, V(0, y0 + 0.37, -0.03), 0.75, 4.2, 0.75, 10), 0x141210);
       hat(limb(0.012, 0.01, V(0, y0 + 0.19, -0.04), V(0, y0 + 0.24, -0.035), 6), 0x141210);
+      break;
+    }
+    case 'militiacap': {
+      /* the militia's cap of grey cloth (Viskovatov, part 18, plates 2527–2528), a little wider at its flat top, the brass cross in
+         front with its arms widening at their ends */
+      const y0 = headY + 0.02;
+      hat(new THREE.CylinderGeometry(0.112 * s, 0.104 * s, 0.13 * s, 18).scale(1, 1, 1.05).translate(0, (y0 + 0.065) * s, 0.006 * s), outer);
+      hat(new THREE.CylinderGeometry(0.114 * s, 0.114 * s, 0.012 * s, 18).scale(1, 1, 1.05).translate(0, (y0 + 0.128) * s, 0.006 * s), new THREE.Color(outer).multiplyScalar(0.82).getHex());
+      hat(new THREE.TorusGeometry(0.106 * s, 0.006 * s, 5, 20).rotateX(Math.PI / 2).scale(1, 1, 1.05).translate(0, (y0 + 0.008) * s, 0.006 * s), new THREE.Color(outer).multiplyScalar(0.7).getHex());
+      const fz = (-0.109 - 0.004) * s;
+      hat(new THREE.BoxGeometry(0.012 * s, 0.07 * s, 0.004 * s).translate(0, (y0 + 0.068) * s, fz), BRASS);
+      hat(new THREE.BoxGeometry(0.05 * s, 0.012 * s, 0.004 * s).translate(0, (y0 + 0.08) * s, fz), BRASS);
       break;
     }
     case 'bearskin': {

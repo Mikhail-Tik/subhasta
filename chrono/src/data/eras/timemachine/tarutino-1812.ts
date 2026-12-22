@@ -124,7 +124,7 @@ const GENERAL = FIGURE + 'Генеральский мундир — по лис�
 const GENERAL_AT = () => at('viskovatov-10', 'рис. 1307 «Штаб-офицер и генерал гренадерских полков, 1807–1811»');
 const SOLDIER = FIGURE + 'Шинель, кивер, перевязи, ранец и ружьё — по листу Висковатова «Гренадер, 1809» (ч. 10, рис. 1314). ';
 const SOLDIER_AT = () => at('viskovatov-10', 'рис. 1314 «Гренадер, 1809»');
-const MILITIA = FIGURE + 'Серый кафтан из крестьянского сукна до колен, кушак, суконная шапка — по Положению о Московской военной силе 15 июля 1812 года и листам 2527–2528 у Висковатова (ч. 18). Медного креста на шапке и пики у фигуры пока нет: фигура собрана из одежды крестьянина. Что эти ополченцы были у этого огня, — наше допущение. ';
+const MILITIA = FIGURE + 'Серый кафтан из крестьянского сукна до колен, кушак, суконная шапка с медным крестом, полушубок, скатанный сверху мешка за спиной, пика — по Положению о Московской военной силе 15 июля 1812 года и листам 2527–2528 у Висковатова (ч. 18). Пику ополченец держит стоя и на ходу, а сидя у огня, в разговоре и за работой кладёт её. Что эти ополченцы были у этого огня, — наше допущение. ';
 const MILITIA_AT = () => at('viskovatov-18', 'отд. «Временное внутреннее ополчение 1812 года», а) Московское ополчение; рис. 2527, 2528');
 /* the militia «были одеты… весьма разнообразно»: grey kaftans, armyaks, sheepskins (Viskovatov, part 18) */
 const KAFTAN: [number, number, number] = [0x7d786a, 0x6e695e, 0x8a3a2a];
@@ -132,7 +132,7 @@ const ARMYAK: [number, number, number] = [0x6a5a48, 0x5e5448, 0x7a3a2a];
 const TULUP: [number, number, number] = [0x9a8466, 0x6e695e, 0x6a4a2a];
 
 export const tarutino1812: RoomScene = {
-  schemaVersion: '2.11',
+  schemaVersion: '2.12',
   id: 'tarutino-1812',
   place: 'Тарутино',
   title: 'Тарутино: огни для посла',
@@ -376,17 +376,17 @@ export const tarutino1812: RoomScene = {
       id: `sentry-${i + 1}`, space: 'street', dress: 'grenadier-1812' as const, pose: 'stand' as const, at: [x, z] as [number, number], turn: 270 + (i ? 6 : -4), height: 1.76,
       note: ours('Часовые у избы главнокомандующего.', SOLDIER + 'Часовые у дверей фельдмаршала — у Михайловского-Данилевского (ч. 3, с. 127); их места наши.', SOLDIER_AT(), MD('127')) })),
     /* the militia at the fire with the kettle */
-    { id: 'cook', space: 'street', dress: 'peasant-18c', pose: 'work', at: [FIRE.x + 1.0, FIRE.z - 0.5], turn: facing([FIRE.x + 1.0, FIRE.z - 0.5], [FIRE.x, FIRE.z]), height: 1.7, palette: KAFTAN,
+    { id: 'cook', space: 'street', dress: 'militia-1812', pose: 'work', at: [FIRE.x + 1.0, FIRE.z - 0.5], turn: facing([FIRE.x + 1.0, FIRE.z - 0.5], [FIRE.x, FIRE.z]), height: 1.7, palette: KAFTAN,
       note: ours('Ополченец мешает кашу.', MILITIA, MILITIA_AT(), MD('77')) },
-    { id: 'militia-1', space: 'street', dress: 'peasant-18c', pose: 'sit', at: [FIRE.x - 0.4, FIRE.z + 2.0], turn: 180, height: 1.68, palette: ARMYAK,
+    { id: 'militia-1', space: 'street', dress: 'militia-1812', pose: 'sit', at: [FIRE.x - 0.4, FIRE.z + 2.0], turn: 180, height: 1.68, palette: ARMYAK,
       note: ours('Ополченец в армяке у огня.', MILITIA, MILITIA_AT()) },
-    { id: 'militia-2', space: 'street', dress: 'peasant-18c', pose: 'sit', at: [FIRE.x + 0.4, FIRE.z + 2.0], turn: 185, height: 1.74, palette: KAFTAN,
+    { id: 'militia-2', space: 'street', dress: 'militia-1812', pose: 'sit', at: [FIRE.x + 0.4, FIRE.z + 2.0], turn: 185, height: 1.74, palette: KAFTAN,
       note: ours('Ополченец у огня.', MILITIA, MILITIA_AT()) },
-    { id: 'militia-3', space: 'street', dress: 'peasant-18c', pose: 'sit', at: [FIRE.x - 2.2, FIRE.z + 0.4], turn: 90, height: 1.7, palette: TULUP,
+    { id: 'militia-3', space: 'street', dress: 'militia-1812', pose: 'sit', at: [FIRE.x - 2.2, FIRE.z + 0.4], turn: 90, height: 1.7, palette: TULUP,
       note: ours('Ополченец в тулупе у огня.', MILITIA, MILITIA_AT()) },
-    { id: 'militia-4', space: 'street', dress: 'peasant-18c', pose: 'talk', at: [FIRE.x - 1.6, FIRE.z - 1.6], turn: facing([FIRE.x - 1.6, FIRE.z - 1.6], [FIRE.x, FIRE.z]), height: 1.66, palette: KAFTAN,
+    { id: 'militia-4', space: 'street', dress: 'militia-1812', pose: 'talk', at: [FIRE.x - 1.6, FIRE.z - 1.6], turn: facing([FIRE.x - 1.6, FIRE.z - 1.6], [FIRE.x, FIRE.z]), height: 1.66, palette: KAFTAN,
       note: ours('Ополченец рассказывает у огня.', MILITIA, MILITIA_AT()) },
-    { id: 'militia-5', space: 'street', dress: 'peasant-18c', pose: 'stand', at: [FIRE.x + 1.8, FIRE.z + 1.2], turn: facing([FIRE.x + 1.8, FIRE.z + 1.2], [FIRE.x, FIRE.z]), height: 1.78, palette: ARMYAK,
+    { id: 'militia-5', space: 'street', dress: 'militia-1812', pose: 'stand', at: [FIRE.x + 1.8, FIRE.z + 1.2], turn: facing([FIRE.x + 1.8, FIRE.z + 1.2], [FIRE.x, FIRE.z]), height: 1.78, palette: ARMYAK,
       note: ours('Ополченец греется у огня.', MILITIA, MILITIA_AT()) },
     /* soldiers about the street: firewood and water for the kettles */
     { id: 'wood', space: 'street', dress: 'grenadier-1812', pose: 'carry', holds: 'firewood', at: [2.2, -30], path: [[2.2, -30], [2.0, 34]], height: 1.72,
@@ -396,12 +396,12 @@ export const tarutino1812: RoomScene = {
     /* peasants come to ask after their kin */
     { id: 'peasant-1', space: 'street', dress: 'peasant-19c', pose: 'talk', at: [1.2, 24.5], turn: facing([1.2, 24.5], [2.6, 23.4]), height: 1.7, palette: [0x8a7a62, 0x5a5048, 0xa03a2a],
       note: once('Крестьянин из соседней губернии спрашивает об участи своих.', FIGURE + '«Из соседних губерний приезжали крестьяне в лагерь, узнавать об участи своих родственников» — Михайловский-Данилевский, ч. 3, с. 126. Этот вечер и место — наши.', MD('126')) },
-    { id: 'militia-6', space: 'street', dress: 'peasant-18c', pose: 'talk', at: [2.6, 23.4], turn: facing([2.6, 23.4], [1.2, 24.5]), height: 1.74, palette: KAFTAN,
+    { id: 'militia-6', space: 'street', dress: 'militia-1812', pose: 'talk', at: [2.6, 23.4], turn: facing([2.6, 23.4], [1.2, 24.5]), height: 1.74, palette: KAFTAN,
       note: ours('Ополченец отвечает крестьянину.', MILITIA, MILITIA_AT()) },
     /* the far fires: militia and soldiers about them */
     ...([[-24, 40], [26, 46]] as [number, number][]).flatMap(([cx, cz], g) => [0, 1, 2, 3].map((k) => {
       const a = (k / 4) * Math.PI * 2 + g, x = cx + Math.cos(a) * 1.5, z = cz + Math.sin(a) * 1.5;
-      return { id: `camp-${g + 1}-${k + 1}`, space: 'street', dress: (g ? 'grenadier-1812' : 'peasant-18c') as 'grenadier-1812' | 'peasant-18c',
+      return { id: `camp-${g + 1}-${k + 1}`, space: 'street', dress: (g ? 'grenadier-1812' : 'militia-1812') as 'grenadier-1812' | 'militia-1812',
         pose: (k % 2 ? 'sit' : 'stand') as 'sit' | 'stand', at: [x, z] as [number, number], turn: facing([x, z], [cx, cz]), height: 1.66 + k * 0.03,
         ...(g === 0 ? { palette: k === 2 ? TULUP : KAFTAN } : {}),
         note: ours(g ? 'Солдаты у бивачного огня.' : 'Ополченцы у бивачного огня.', g ? SOLDIER : MILITIA, g ? SOLDIER_AT() : MILITIA_AT()) };
@@ -411,7 +411,7 @@ export const tarutino1812: RoomScene = {
     'Лица не изображены: Кутузов, генералы, солдаты, ополченцы и крестьяне — фигуры эпохи, не портреты.',
     'Облик Тарутина 1812 года, его улица и изба Кутузова по источнику не установлены; Лористона Кутузов принимал «в избе» (с. 77), а через три дня главная квартира перешла в Леташевку (с. 21).',
     'Огни биваков и шалаши расставлены нами: число и места не записаны.',
-    'Пешего воина Московского ополчения (рис. 2526) в скане нет. Фигура ополченца пока собрана из одежды крестьянина по тексту Положения 15 июля 1812 года и листам 2527–2528: медного креста на шапке и пики у неё нет.',
+    'Пешего воина Московского ополчения (рис. 2526) в скане нет: фигура ополченца собрана по тексту Положения 15 июля 1812 года и листам 2527–2528. Вензеля под крестом на шапке нет: он мельче, чем видно с шага.',
     'План лагеря (№ 48 атласа к ч. 3) мы не открывали: лист на столе — наша схема по тексту.',
     'Сколько длился разговор Кутузова с Лористоном, в скане читается неуверенно — в сцену не вынесено.',
     'Лошадей и дрожек, на которых Волконский вёз Лористона мимо биваков (с. 77), нет: движок их пока не строит.',

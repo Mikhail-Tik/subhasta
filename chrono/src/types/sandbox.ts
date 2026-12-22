@@ -13,7 +13,9 @@
    off (`onion-church`, `bell-tower`, `walls`, `town`, `ground`); additive. Schema 2.10 (22 Dec 2026): a quarter on fire on the
    skyline (`blaze`: flames that give their own light, smoke leaning with the wind), for Moscow burning seen from the Petrovsky
    palace; additive. Schema 2.11 (22 Dec 2026): a bivouac fire that burns by day and night and a soldiers' shelter of boughs and
-   straw on the streets' things (`campfire`, `shalash`), for the Tarutino camp; additive. A module
+   straw on the streets' things (`campfire`, `shalash`), for the Tarutino camp; additive. Schema 2.12 (22 Dec 2026): the dress of a warrior of the Moscow
+   militia of 1812 (`militia-1812`: grey kaftan, the cloth cap with its brass cross, the sheepskin rolled on the back, a pike), for the
+   Tarutino camp; additive. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
    src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
@@ -24,8 +26,8 @@
 
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
-/** The schema of the time machine's scenes: 2.11 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
-export const ROOM_SCHEMA_VERSION = '2.11' as const;
+/** The schema of the time machine's scenes: 2.12 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
+export const ROOM_SCHEMA_VERSION = '2.12' as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -208,7 +210,9 @@ export type Dress =
   /* 2.7: the Russian army of 1812 (Viskovatov, part 10, plates 1307 and 1314) */
   | 'general-1812' | 'grenadier-1812'
   /* 2.9: the Grande Armée of 1812 (Musée de l'Armée; J.-F. Brun, Fondation Napoléon) */
-  | 'fr-guard-grenadier' | 'fr-guard-chasseur' | 'fr-general';
+  | 'fr-guard-grenadier' | 'fr-guard-chasseur' | 'fr-general'
+  /* 2.12: a warrior of the Moscow militia of 1812 (Viskovatov, part 18; the Statute of 15 July 1812) */
+  | 'militia-1812';
 
 /** 2.8: the things a figure can carry. */
 export type Holds = 'bundle' | 'sack' | 'infant' | 'bricks' | 'jar' | 'basket' | 'firewood' | 'buckets';
