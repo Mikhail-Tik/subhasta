@@ -98,8 +98,12 @@
 - accept: сцена по схеме 2.11 с подлётом, посадкой, предметами в руках и квестом; проверки и `npm run walk` чистые.
 
 ### B-3 P1 Одежда ополченца 1812 года в фигурах (после L-9)
-- status: open
-- files: `field3d/room/people.ts` (общий: только тип одежды), `chrono/src/types/sandbox.ts` (тип `Dress`, схема), `data/eras/timemachine/tarutino-1812.ts`
+- status: claimed
+- owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
+- branch: `claude/B-3-militia`
+- files: `field3d/room/people.ts` (общий: только запись одежды в `DRESSES`, шапка ополченца, пика), `chrono/src/types/sandbox.ts` (тип `Dress`,
+  схема 2.12 — по автономии автора от 21 дек, как 2.9–2.11), все файлы сцен `data/eras/timemachine/*.ts` (только `schemaVersion`),
+  `data/eras/timemachine/tarutino-1812.ts`, `chrono/tests/sandbox.test.ts`
 - note: добавил Claude, поток «Погружение в сцены 1812 года», 22 дек. В «Тарутине» ополченцы пока в одежде крестьянина (`peasant-18c`,
   серая палитра): `people.ts` взят задачей L-9.
 - evidence: Висковатов, ч. 18, отд. «Временное внутреннее ополчение 1812 года»: серый кафтан до колен, шаровары, сапоги, суконная
