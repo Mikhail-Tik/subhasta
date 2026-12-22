@@ -305,7 +305,9 @@
 - accept: предметы на полях и в городах берутся так же, как в сценах 1:1; у каждого — 2–3 предложения и «Источник +».
 
 ### F-5 Переходы глобус → город → сцена → обратно без чёрных кадров
-- status: open
+- status: claimed
+- owner: codex-fable · 2026-12-22 UTC
+- branch: `codex-fable/F-5-ways-in-and-out`
 - files: `globe/stage.ts`, `field3d/room/arrival.ts`, `field3d/cityVisit.ts`, `main.ts` (общий)
 - note: находка K-06: кривая сейчас только у сцен 1:1 (`main.ts:1033-1049`); пилот и поле входят сменой кадра
   (`main.ts:1190-1204`, `:462`, `:483`), выход с поля — тоже (`main.ts:508-516`).
