@@ -18,6 +18,16 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — every chapter of 1812 has five film scenes and more (board N-4, second part of C-16, lane N, Claude).**
+  `70776423` + fix `dd0b0c7f` (docs `05877349`). 15 new scenes from records the cartridge held (V or S): Neman 4 → 6 (Vilkomir, Mir);
+  Fili-Moscow 2 → 8 (the Grande Armée enters, Napoleon in the Kremlin, leaves the burning Kremlin for the Petrovsky palace, returns —
+  Labaume, Bogdanovich; the flank march — Volkonsky's diary; Spas-Kupl and Vinkovo — Zemtsov, V); Tarutino 2 → 6 (Borovsk peasants and
+  Figner — the headquarters' journal, V; Napoleon leaves Moscow with Krylov's «Волк на псарне» on screen; Kutuzov to Wittgenstein, V);
+  Maloyaroslavets 3 → 6 (Seslavin sees Napoleon, Dokhturov's jaegers, Kutuzov closes the Kaluga road — Bogdanovich). The film is
+  1582 s, 103 scenes. **Main was red for a quarter of an hour:** N-4 was rebased over C-8 (one library, ids remapped) and pushed
+  although the post-rebase run failed (a `;` in a command chain); five captions pointed at merged ids. Rebuilt from the current
+  records in `dd0b0c7f`. Rule kept: after the last rebase, run the checks and push only with `&&` behind them.
+  Tests: `core1812.test.ts` (five scenes a chapter of 1812, V or S), `era.test.ts` 103. Checks: tsc, vitest 896, pack, walk clean.
 - **A-4 (22 Dec 2026): small things of the look** (8bd6e051, docs 3f1c1ae7). «Связи» open over the left column hides the scene's
   caption under it (`links.css`); a find's ring never sits on the title, caption, strip or line of time (`ui/finds.ts`); no globe
   name in the strip's row (`ui/shell.ts` keep); in a 1:1 scene the titles stand over the things' gold points and their wash is a
