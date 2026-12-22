@@ -414,7 +414,11 @@
 - accept: каждая линия — с изданием и страницей (V или S), дни по источнику; `checkEra` в режиме выпуска без ошибок по линиям.
 
 ### C-5 P1 Биографии (находки codex-fable F-06, F-07, F-08)
-- status: open
+- status: claimed
+- owner: claude (поток «Тексты, источники и права») · 2026-12-22 UTC
+- branch: `claude/C-5-biographies`
+- files: `tools/gen_depth_1812.py`, `data/research/v71/**`, `data/research/v72/**`, сгенерированные `people`, `people.stops`,
+  `chronicle`, `forces`; новый тест `chrono/tests/lives.test.ts`
 - accept: ошибки исправлены; даты с пометой стиля; у шести лиц из экзаменационных списков есть карточка, у героев 1812 года — биография.
 
 ### C-6 P1 Русское оружие и мундиры на полках (находки codex-fable F-09)
