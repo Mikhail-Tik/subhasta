@@ -172,8 +172,12 @@
   зарегистрированную сцену (`ROOM_SCENES`) без ошибки.
 
 ### F-2 P1 Быстрое открытие двух сцен подряд
-- status: open
-- files: `main.ts` (общий), `ui/roomdoor.ts`
+- status: claimed
+- owner: codex-fable · 2026-12-22 UTC
+- branch: `codex-fable/F-2-latest-scene`
+- files: `main.ts` (общий), `field3d/room/index.ts`, `field3d/pilot/index.ts` (защита `history.replaceState`),
+  `field3d/shared/latest.ts` (новый: «выигрывает последний запрос»), `chrono/tests/latest.test.ts` (новый);
+  `ui/roomdoor.ts` не понадобился
 - evidence: `main.ts:360-393` — фигуры первой сцены остаются на поле; `history.replaceState` без защиты
   (`room/index.ts:419`, `pilot/index.ts:119`).
 - accept: тест с двумя открытиями подряд; токен последовательности у каждой загрузки.
