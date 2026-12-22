@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v101 (22 Dec 2026): ChronoGlobe — L-19, the fields' brooks, roads and villages** (codex-opus; code `a5b0f82d`, docs `bad2ea38`).
+  `field3d/brook.ts`: the relief's courses join into brooks that end in the greater ones (`courses`), one mesh of water, wet bank and sedge
+  (`brookGeometry`, `brookMaterial`); `BrookMap.near(x, z)` tells how far the water is (`Ground.brooks`, and `Ground.lanes` the same for the
+  plan's roads), so trees, grass and town houses keep off; `BrookWindow` hands both to the grass; `townBrooks` leaves a town only the
+  brooks that come from outside. **Two old faults mended in `works.ts`:** the plan's roads were wound face down and never seen from above;
+  the villages' houses and churches were inside out (the works' material now draws both sides, the normal turned to the eye). `crossings`
+  puts a log bridge where a plan's road meets a brook (reconstruction; what became of the Kolocha bridge on the morning of the battle is a
+  question to lane C). `tests/brook.test.ts` (7). Picture `audit/2026-12-22/img/l19-brooks.jpg`. Checks: tsc, vitest, pack, walk clean.
 - **23 Dec 2026, night: ChronoGlobe — content audit fixes, C-17 (lane C, Claude).** `f4e2fd2`, `619da1b`, `49d2621`, `1ea033b`
   (docs `c75b20b`, `f1f4c72`). Life dates read on page images: Eugène (Thomas 1873, pp. 299–300), Chichagov (RBS t. 22, pp. 422,
   426); Kulnev's birth year as RBS t. 9 gives it (uncertain). Napoleon: one place a day at Borodino, one return to the Kremlin.
