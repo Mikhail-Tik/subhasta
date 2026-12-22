@@ -75,6 +75,26 @@ def main():
             for p in out['beats'].get(bid, []):
                 if p['key'] not in have:
                     out['chapters'].setdefault(ch, []).append({**p, 'beat': bid, 'event': b['beat'].get('what')}); have.add(p['key'])
+    # every scene of a chapter of 1812 gets its picture of the epoch (data/research/v77/scene_pics_1812.json, BOARD N-6): the chapter's
+    # list opens with them in the order of its scenes, each marked with its scene (`beat`: chapter@day[Thh:mm], `event`: the scene's
+    # name); then the chapter's other pictures. Only a picture that may open a scene (see above) is taken; a missing one stops the run.
+    sp = ROOT / 'data' / 'research' / 'v77' / 'scene_pics_1812.json'
+    if sp.exists():
+        usable = {p['key']: p for h in harvest for p in [h['pic']]
+                  if not (p.get('use') == 'reference' or p.get('preview_only') or max(p.get('w') or 0, p.get('h') or 0) < 1000)
+                  and (PIC_DIR / f"{p['key']}.jpg").exists()}
+        scenes = {}
+        for s in json.load(open(sp, encoding='utf-8'))['scenes']:
+            beat = f"{s['chapter']}@{s['date']}" + (f"T{s['time']}" if s.get('time') else '')
+            for k in s['pics']:
+                if k not in usable: raise SystemExit(f'wire_pics_1812: scene {beat} asks for {k}, which may not open a scene')
+                p = usable[k]
+                scenes.setdefault(s['chapter'], []).append({**pic_of(p), 'src': f"../v35/{k}.jpg", 'th': f"../v35/t/{k}.jpg", 'beat': beat, 'event': f"Сцена: {s['what']}"})
+        for ch, own in scenes.items():
+            have, first = set(), []
+            for p in own:
+                if p['key'] not in have: first.append(p); have.add(p['key'])
+            out['chapters'][ch] = first + [p for p in out['chapters'].get(ch, []) if p['key'] not in have]
     CHRONO_OUT.parent.mkdir(parents=True, exist_ok=True)
     json.dump(out, open(CHRONO_OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 

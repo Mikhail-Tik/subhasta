@@ -1,0 +1,546 @@
+{
+ "about": "Картина эпохи у каждой сцены глав 1812 года (BOARD N-6): для сцены главы — картины из уже собранных и проверенных по правам (data/research/v70/harvest_1812.json), первая — главная; why — почему эта картина к этой сцене. Сцена названа главой, днём, часом (если есть) и своим «what». Читает tools/wire_pics_1812.py.",
+ "asof": "2026-12-22",
+ "scenes": [
+  {
+   "chapter": "neman",
+   "date": "1812-06-24",
+   "time": "05:00",
+   "what": "Переправа через Неман",
+   "pics": [
+    "brown-239913-er-ffnung-des-franz-sisch-russischen-kri",
+    "loc-2018680074-kovno-dom-v-kotorom-zhil-napoleon-na-pra"
+   ],
+   "why": "Лист Ф. Кампе 1812 года — переправа в ночь на 24 июня; второй — дом в Ковно у плавучего моста, где жил Наполеон (снимок 1912)."
+  },
+  {
+   "chapter": "neman",
+   "date": "1812-06-28",
+   "what": "Арьергардный бой у Вилькомира",
+   "pics": [
+    "loc-2018588067-tableau-des-op-rations-de-la-grande-arm"
+   ],
+   "why": "Таблица операций Великой армии от начала кампании: движение корпусов в первые дни войны."
+  },
+  {
+   "chapter": "neman",
+   "date": "1812-06-28",
+   "time": "14:00",
+   "what": "Отход русских армий",
+   "pics": [
+    "brown-239899-berfall-der-russen-aus-dem-verschantzen"
+   ],
+   "why": "Лист Ф. Кампе 1812 года — укреплённый лагерь при Дриссе, куда отходила 1-я армия."
+  },
+  {
+   "chapter": "neman",
+   "date": "1812-07-08",
+   "what": "Бои у Кореличей и Мира",
+   "pics": [
+    "brown-246565-gen-platow-his-cossacks-pursuing-the-ene"
+   ],
+   "why": "Платов и его казаки преследуют неприятеля (Г. фон Шадов, 1813): у Мира воевали казаки Платова."
+  },
+  {
+   "chapter": "neman",
+   "date": "1812-07-18",
+   "what": "Манифест о всеобщем ополчении",
+   "pics": [
+    "brown-264548-cavalier-et-fantassin-russe-de-la-nouvel"
+   ],
+   "why": "Русский конник и пехотинец «нового набора» (П.-А. Бассе, 1812) — ратники нового набора."
+  },
+  {
+   "chapter": "neman",
+   "date": "1812-07-23",
+   "time": "12:00",
+   "what": "Бой у Салтановки (Могилёв)",
+   "pics": [
+    "nga-39194-the-gun-in-action"
+   ],
+   "why": "Своей картины у боя нет; лист О. Верне «Орудие в действии» (1817) — бой той войны."
+  },
+  {
+   "chapter": "neman",
+   "date": "1812-07-25",
+   "time": "10:00",
+   "what": "Бои у Островно",
+   "pics": [
+    "brown-239898-treffen-von-ostrowna-vor-wittepsk-den-25",
+    "brown-m5kt3tdv-auf-dem-schlachtenfeld-von-ostrown"
+   ],
+   "why": "Лист Ф. Кампе «Бой при Островне под Витебском 25 июля 1812» — тот самый бой."
+  },
+  {
+   "chapter": "smolensk",
+   "date": "1812-07-27",
+   "time": "13:00",
+   "what": "Отход к Смоленску",
+   "pics": [
+    "brown-m5kt3tdv-auf-dem-schlachtenfeld-von-ostrown"
+   ],
+   "why": "Х. В. Фабер дю Фор, «На поле сражения при Островне» — дорога, по которой отходят армии."
+  },
+  {
+   "chapter": "smolensk",
+   "date": "1812-07-27",
+   "time": "17:00",
+   "what": "Кобринский бой",
+   "pics": [
+    "nga-48961-infantry-ambush-against-the-cosacks"
+   ],
+   "why": "Своей картины у боя нет; О. Верне, «Засада пехоты против казаков» (1818) — малая война тех месяцев."
+  },
+  {
+   "chapter": "smolensk",
+   "date": "1812-07-30",
+   "time": "12:00",
+   "what": "Сражение под Клястицами",
+   "pics": [
+    "brown-240913-his-excellency-count-wittgenstein-with-m"
+   ],
+   "why": "Граф Витгенштейн с ополченцами в 1812 году — победитель при Клястицах."
+  },
+  {
+   "chapter": "smolensk",
+   "date": "1812-08-14",
+   "time": "15:00",
+   "what": "Бой под Красным (отряд Неверовского)",
+   "pics": [
+    "loc-2018680088-krasny-general-view-from-the-east-the-sv"
+   ],
+   "why": "Город Красный на реке Свиной (С. М. Прокудин-Горский, 1912): место боя дивизии Неверовского."
+  },
+  {
+   "chapter": "smolensk",
+   "date": "1812-08-16",
+   "time": "09:30",
+   "what": "Раевский держит Смоленск",
+   "pics": [
+    "loc-2018680026-krepostnaya-stena-s-bashnei-veselukha-sm",
+    "loc-2018680029-the-dnieper-from-the-veselukha-tower-smo"
+   ],
+   "why": "Крепостная стена Смоленска с башней Веселухой (Прокудин-Горский, 1912) — стены, которые держал Раевский."
+  },
+  {
+   "chapter": "smolensk",
+   "date": "1812-08-17",
+   "time": "18:00",
+   "what": "Смоленское сражение",
+   "pics": [
+    "brown-228007-einnahme-von-smolensk-den-18-august-1812",
+    "brown-ufvcjhjd-smolensk-18-aug",
+    "brown-247818-entree-de-la-division-polonais-a-smolens"
+   ],
+   "why": "Лист «Взятие Смоленска 18 августа 1812» и набросок Фабера дю Фора «Смоленск, 18 августа»."
+  },
+  {
+   "chapter": "smolensk",
+   "date": "1812-08-28",
+   "time": "12:00",
+   "what": "Свидание в Або",
+   "pics": [
+    "rijks-200266295-portret-van-alexander-i-tsaar-van-ruslan"
+   ],
+   "why": "Портрет Александра I 1813 года: в Або император встречается с наследным принцем Швеции."
+  },
+  {
+   "chapter": "borodino",
+   "date": "1812-08-29",
+   "time": "12:00",
+   "what": "Кутузов — главнокомандующий",
+   "pics": [
+    "brown-242019-kutusoff"
+   ],
+   "why": "Портрет Кутузова (Д. Дайтон, 1814)."
+  },
+  {
+   "chapter": "borodino",
+   "date": "1812-09-02",
+   "time": "12:00",
+   "what": "Давыдов у Бородина",
+   "pics": [
+    "brown-240925-colonel-denis-davidoff-surnamed-the-blac"
+   ],
+   "why": "Денис Давыдов, «Чёрный капитан» (А. Орловский, 1814)."
+  },
+  {
+   "chapter": "borodino",
+   "date": "1812-09-05",
+   "time": "17:00",
+   "what": "Шевардинский бой",
+   "pics": [
+    "brown-mvujkhc9-vor-sharvardino-bei-mojaisk-17-sept-1812",
+    "loc-2018679973-the-shevardino-redoubt-seen-from-the-bel"
+   ],
+   "why": "Фабер дю Фор, «Перед Шевардином, у Можайска»; второй — Шевардинский редут с колокольни (1911)."
+  },
+  {
+   "chapter": "borodino",
+   "date": "1812-09-07",
+   "time": "02:00",
+   "what": "Воззвание Наполеона",
+   "pics": [
+    "aic-117961-army-march-on-the-vyazma-plain-on-28-aug"
+   ],
+   "why": "А. Адам, «Марш армии по Вяземской равнине 28 августа» — Великая армия идёт к Бородину."
+  },
+  {
+   "chapter": "borodino",
+   "date": "1812-09-07",
+   "time": "06:00",
+   "what": "Бородинское сражение",
+   "pics": [
+    "loc-2003672987-bataille-de-la-moscowa"
+   ],
+   "why": "Лист «Сражение на Москве-реке»."
+  },
+  {
+   "chapter": "borodino",
+   "date": "1812-09-07",
+   "time": "07:00",
+   "what": "Бой у Утицы",
+   "pics": [
+    "loc-2018679997-the-utitsa-fl-che-where-a-monument-is-to"
+   ],
+   "why": "Утицкая флешь (Прокудин-Горский, 1911)."
+  },
+  {
+   "chapter": "borodino",
+   "date": "1812-09-07",
+   "time": "09:00",
+   "what": "Атаки на Багратионовы флеши",
+   "pics": [
+    "brown-228172-auf-dem-schlachtfelde-an-der-moskowa-vor",
+    "loc-2018679981-from-the-convent-bell-tower-the-ground-o"
+   ],
+   "why": "Фабер дю Фор, «На поле сражения перед Семёновским, 7 сентября 1812»; второй — место атак Нея с колокольни (1911)."
+  },
+  {
+   "chapter": "borodino",
+   "date": "1812-09-07",
+   "time": "12:00",
+   "what": "Рейд Уварова и Платова",
+   "pics": [
+    "brown-240901-russian-cavalry-attacking-french-infantr"
+   ],
+   "why": "Д. Дайтон, «Русская кавалерия атакует французскую пехоту при Бородине»."
+  },
+  {
+   "chapter": "borodino",
+   "date": "1812-09-07",
+   "time": "16:00",
+   "what": "Падение Курганной батареи",
+   "pics": [
+    "loc-2018679982-from-the-bell-tower-of-the-spaso-borodin"
+   ],
+   "why": "Курган Раевского и Семёновский овраг с колокольни Спасо-Бородинского монастыря (1911)."
+  },
+  {
+   "chapter": "borodino",
+   "date": "1812-09-07",
+   "time": "17:30",
+   "what": "Бородинское сражение",
+   "pics": [
+    "loc-2018679974-gorki-village-the-place-from-which-kutuz"
+   ],
+   "why": "Деревня Горки, откуда Кутузов наблюдал за сражением (1911)."
+  },
+  {
+   "chapter": "borodino",
+   "date": "1812-09-08",
+   "time": "01:00",
+   "what": "Ночной отход русской армии",
+   "pics": [
+    "loc-2018679975-tatarinovo-village-where-the-dressing-st"
+   ],
+   "why": "Деревня Татариново, где был перевязочный пункт (1911)."
+  },
+  {
+   "chapter": "borodino",
+   "date": "1812-09-08",
+   "time": "15:00",
+   "what": "Арьергардное дело у Можайска",
+   "pics": [
+    "loc-2015591084-advance-of-the-french-army-to-moscow"
+   ],
+   "why": "Р. К. Портер, «Наступление французской армии на Москву» (1813)."
+  },
+  {
+   "chapter": "moscow",
+   "date": "1812-09-13",
+   "time": "16:00",
+   "what": "Военный совет в Филях",
+   "pics": [
+    "aic-118017-general-view-of-moscow-from-the-sparrow"
+   ],
+   "why": "Общий вид Москвы с Воробьёвых гор (альбом «Виды Москвы», 1833): город, который решают оставить."
+  },
+  {
+   "chapter": "moscow",
+   "date": "1812-09-14",
+   "time": "12:00",
+   "what": "Великая армия входит в Москву",
+   "pics": [
+    "brown-224467-entr-e-fran-aise-dans-la-ville-de-moscou"
+   ],
+   "why": "П.-А. Бассе, «Вступление французов в город Москву 14 сентября 1812»."
+  },
+  {
+   "chapter": "moscow",
+   "date": "1812-09-14",
+   "time": "21:00",
+   "what": "Оставление Москвы. Пожар",
+   "pics": [
+    "brown-248744-incendie-de-moscau"
+   ],
+   "why": "И. Л. Ругендас, «Пожар Москвы»."
+  },
+  {
+   "chapter": "moscow",
+   "date": "1812-09-15",
+   "time": "06:00",
+   "what": "Наполеон в Кремле",
+   "pics": [
+    "brown-239911-triumphzug-napoleons-in-moscau-d-14-sept"
+   ],
+   "why": "Ф. Кампе, «Триумфальное вступление Наполеона в Москву 14 сентября 1812»."
+  },
+  {
+   "chapter": "moscow",
+   "date": "1812-09-16",
+   "time": "18:00",
+   "what": "Наполеон уходит из горящего Кремля",
+   "pics": [
+    "rijks-200466187-de-inneming-en-verbranding-van-moscou-la"
+   ],
+   "why": "Лубочный лист «Взятие и сожжение Москвы»."
+  },
+  {
+   "chapter": "moscow",
+   "date": "1812-09-17",
+   "what": "Фланговый марш",
+   "pics": [
+    "loc-2018688654-general-naia-karta-moskovskoi-gubernii-s"
+   ],
+   "why": "Генеральная карта Московской губернии с дорогами и станциями: по ним шёл фланговый марш."
+  },
+  {
+   "chapter": "moscow",
+   "date": "1812-09-18",
+   "time": "12:00",
+   "what": "Возвращение в Кремль",
+   "pics": [
+    "aic-118018-the-kremlin-from-the-stone-bridge-from-v"
+   ],
+   "why": "Кремль с Каменного моста (альбом «Виды Москвы», 1833)."
+  },
+  {
+   "chapter": "moscow",
+   "date": "1812-09-29",
+   "what": "Бой при Чирикове",
+   "pics": [
+    "brown-9s4evktb-moskwa-25-sept"
+   ],
+   "why": "Набросок Фабера дю Фора «Москва, 25 сентября» — те же дни."
+  },
+  {
+   "chapter": "moscow",
+   "date": "1812-10-04",
+   "what": "Арьергард у Спас-Купли и Винкова",
+   "pics": [
+    "loc-2003666852-bivouac-de-cavalerie-en-russie"
+   ],
+   "why": "«Бивак кавалерии в России»: у Винкова стояла лагерем конница Мюрата."
+  },
+  {
+   "chapter": "tarutino",
+   "date": "1812-10-05",
+   "time": "11:00",
+   "what": "Тарутинский лагерь",
+   "pics": [
+    "rijks-20025769-cossack-bivouac-1813-kozakkennachtleger"
+   ],
+   "why": "Л. Мориц, «Ночной бивак казаков» (1813)."
+  },
+  {
+   "chapter": "tarutino",
+   "date": "1812-10-06",
+   "what": "Крестьяне Боровского уезда",
+   "pics": [
+    "brown-232062-russian-peasants-teach-boney-how-to-danc"
+   ],
+   "why": "И. Теребенёв, «Русские крестьяне учат Бони плясать» (1812–1813) — карикатура тех месяцев."
+  },
+  {
+   "chapter": "tarutino",
+   "date": "1812-10-11",
+   "what": "Партизаны Фигнера",
+   "pics": [
+    "met-337191-drummer-boy-attacked-by-a-cossack"
+   ],
+   "why": "Ж.-В. Шнетц, «Казак нападает на мальчика-барабанщика» — малая война."
+  },
+  {
+   "chapter": "tarutino",
+   "date": "1812-10-18",
+   "time": "07:00",
+   "what": "Тарутинский бой",
+   "pics": [
+    "nypl-510d47df-8351-a3d9-e040-e00a18064a99-pobeda-pri-tarutine-6-oktiabria-1812-god"
+   ],
+   "why": "Лубок «Победа при Тарутине 6 октября 1812 года» (1883)."
+  },
+  {
+   "chapter": "tarutino",
+   "date": "1812-10-19",
+   "what": "Наполеон выходит из Москвы",
+   "pics": [
+    "rijks-200549164-de-vlucht-uit-moskouw-napoleon-vlucht-ui"
+   ],
+   "why": "Голландский лист 1812 года «Бегство из Москвы»."
+  },
+  {
+   "chapter": "tarutino",
+   "date": "1812-10-20",
+   "what": "Кутузов о Тарутинском бое",
+   "pics": [
+    "brown-242019-kutusoff"
+   ],
+   "why": "Портрет Кутузова (Д. Дайтон, 1814)."
+  },
+  {
+   "chapter": "maloyaroslavets",
+   "date": "1812-10-23",
+   "time": "01:00",
+   "what": "Сеславин видит Наполеона",
+   "pics": [
+    "nypl-510d47df-8353-a3d9-e040-e00a18064a99-begstvo-frantsuzov-iz-moskvy-v-1812-godu"
+   ],
+   "why": "Лубок «Бегство французов из Москвы в 1812 году 12 октября» — армия на новой Калужской дороге."
+  },
+  {
+   "chapter": "maloyaroslavets",
+   "date": "1812-10-24",
+   "time": "05:00",
+   "what": "Егеря Дохтурова в городе",
+   "pics": [
+    "loc-2018680100-muzhsk-chernoostrovskii-monastyr-vkhodny"
+   ],
+   "why": "Врата Черноостровского монастыря, избитые французскими пулями (Прокудин-Горский, 1912)."
+  },
+  {
+   "chapter": "maloyaroslavets",
+   "date": "1812-10-24",
+   "time": "12:00",
+   "what": "Сражение под Малоярославцем",
+   "pics": [
+    "nypl-510d47df-8354-a3d9-e040-e00a18064a99-pobeda-pri-malom-iaroslavtse-12-oktiabri"
+   ],
+   "why": "Лубок «Победа при Малом Ярославце 12 октября 1812 года» (1883)."
+  },
+  {
+   "chapter": "maloyaroslavets",
+   "date": "1812-10-24",
+   "time": "17:00",
+   "what": "Кутузов закрывает Калужскую дорогу",
+   "pics": [
+    "loc-2018680096-g-malo-iaroslavets-obshchii-vid-polia-bi"
+   ],
+   "why": "Поле битвы с колокольни Казанского собора, река Лужа (Прокудин-Горский, 1912)."
+  },
+  {
+   "chapter": "maloyaroslavets",
+   "date": "1812-10-26",
+   "time": "15:00",
+   "what": "Поворот на Смоленскую дорогу",
+   "pics": [
+    "brown-246557-retreat-of-the-french-grand-army-from-mo"
+   ],
+   "why": "Дж. Аткинсон, «Отступление Великой армии из Москвы, перехваченной казаками» (1813)."
+  },
+  {
+   "chapter": "maloyaroslavets",
+   "date": "1812-11-03",
+   "time": "12:00",
+   "what": "Вяземское сражение",
+   "pics": [
+    "loc-2018680092-vyazma-the-town-from-the-west-from-the-c"
+   ],
+   "why": "Вязьма с колокольни собора (Прокудин-Горский, 1912)."
+  },
+  {
+   "chapter": "berezina",
+   "date": "1812-11-17",
+   "time": "11:00",
+   "what": "Параллельное преследование",
+   "pics": [
+    "loc-2018680088-krasny-general-view-from-the-east-the-sv",
+    "brown-232178-general-frost-shaveing-little-boney"
+   ],
+   "why": "Город Красный (1912): под ним в ноябре армия Кутузова перехватывает отступающих."
+  },
+  {
+   "chapter": "berezina",
+   "date": "1812-11-26",
+   "time": "09:00",
+   "what": "Переправа через Березину",
+   "pics": [
+    "brown-246561-barbarous-inhuman-conduct-of-bonaparte-i",
+    "nypl-510d47df-835b-a3d9-e040-e00a18064a99-razbitie-napoleona-pri-pereprave-cherez"
+   ],
+   "why": "Дж. М. Райт, 1813: мост через Березину у Студёнки сожжён за спиной Наполеона."
+  },
+  {
+   "chapter": "berezina",
+   "date": "1812-11-28",
+   "time": "10:00",
+   "what": "Бой на обоих берегах",
+   "pics": [
+    "loc-2018680083-general-view-of-the-site-of-the-battle-a"
+   ],
+   "why": "Место боя и переправы при деревне Студенке (Прокудин-Горский, 1912)."
+  },
+  {
+   "chapter": "berezina",
+   "date": "1812-12-05",
+   "time": "22:00",
+   "what": "Наполеон оставляет армию",
+   "pics": [
+    "brown-232202-boney-returning-from-russia-covered-with"
+   ],
+   "why": "Ч. Уильямс, «Бони возвращается из России… оставив армию на удобных зимних квартирах»."
+  },
+  {
+   "chapter": "berezina",
+   "date": "1812-12-14",
+   "time": "13:00",
+   "what": "Остатки армии за Неманом",
+   "pics": [
+    "nga-40248-retreat-from-russia-retour-de-russie",
+    "rijks-20028005-bivouac-at-molodechno-3-4-december-1812"
+   ],
+   "why": "Т. Жерико, «Возвращение из России» (1818)."
+  },
+  {
+   "chapter": "berezina",
+   "date": "1812-12-30",
+   "time": "12:00",
+   "what": "Таурогенская конвенция",
+   "pics": [
+    "loc-2002715332-boney-hatching-a-bulletin-or-snug-winter"
+   ],
+   "why": "Карикатура декабря 1812 года «Бони высиживает бюллетень» — новости о гибели армии."
+  },
+  {
+   "chapter": "berezina",
+   "date": "1813-01-06",
+   "time": "12:00",
+   "what": "Манифест об окончании войны",
+   "pics": [
+    "brown-242082-alexander"
+   ],
+   "why": "Александр I (Д. Дайтон, 1814)."
+  }
+ ]
+}
