@@ -190,6 +190,8 @@ uniform vec3 uMistColour; uniform vec3 uHazeColour; uniform vec3 uMistGlow; unif
 uniform vec3 uFarAir;      // the far air away from the sun: colder and lighter than uFog, the air on the sun's side
 uniform vec4 uFire;        // a town on fire: xy its glow's centre (x, z), z the glow's radius (m), w how strong (0: no fire)
 uniform vec3 uFireAir;     // the colour the fire gives the smoke and the haze over it
+uniform vec4 uBlazeAt[4];  // the burning quarters nearest the eye (blaze.ts shine): where the light stands, w how strong
+uniform vec3 uBlazeLight;  // the fire's colour against the light of the hour (black: no fire)
 uniform highp sampler2DShadow uSunShadow; uniform mat4 uSunShadowMat;
 uniform vec4 uSunShadowK;  // x how dark a full shadow is (0: no map), y the depth bias, z a texel (uv), w penumbra scale
 /* the share of the sun's direct light that reaches a point past what casts (field3d/sunshadow.ts): 1 in the sun, 1 − x in a
@@ -248,7 +250,19 @@ vec3 edgeLight(vec3 n, vec3 p) {
   return edge*edge*edge*(uMistGlow*(.18+.82*back)*wrap
       + uFarAir * (.035+.055*max(n.y,0.)));
 }
+/* the light of a burning quarter on what stands about it: a wall that faces the fire takes the most, and the light goes with the
+   distance. The surface's own colour is read from how it stands in the light of the hour */
+vec3 blazeLit(vec3 col, vec3 p) {
+  vec3 n = cross(dFdx(p), dFdy(p)); n = n / max(length(n), 1e-9); if (dot(n, uEye - p) < 0.) n = -n;
+  float s = 0.;
+  for (int i = 0; i < 4; i++) {
+    vec3 l = uBlazeAt[i].xyz - p; float q = length(l), far = max(0., q - 40.);
+    s += uBlazeAt[i].w * clamp(.3 + .7 * dot(n, l) / max(q, 1.), 0., 1.) / (1. + far * far / 4900.);
+  }
+  return col + (col + .012) * uBlazeLight * s;
+}
 vec3 inAir(vec3 col, vec3 p, float d) {
+  if (uBlazeLight.r > 0.) col = blazeLit(col, p);
   vec3 v = (p - uEye) / max(d, 1e-3);
   /* the distance's own air (aerial perspective): towards the sun it takes the warm horizon, away from it the cold, lighter far
      air — the far planes go cool and pale, the near keep their colour */
@@ -286,6 +300,7 @@ export function airUniforms(): Record<string, THREE.IUniform> {
     uMistColour: { value: new THREE.Color(0.8, 0.82, 0.84) }, uHazeColour: { value: new THREE.Color(0.6, 0.58, 0.55) },
     uMistGlow: { value: new THREE.Color(0, 0, 0) }, uSunAir: { value: new THREE.Vector3(0, 1, 0) }, uCurveAir: { value: 0 },
     uFarAir: { value: new THREE.Color(0.74, 0.8, 0.87) }, uFire: { value: new THREE.Vector4(0, 0, 1000, 0) }, uFireAir: { value: new THREE.Color(1.0, 0.42, 0.14) },
+    uBlazeAt: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, uBlazeLight: { value: new THREE.Color(0, 0, 0) },
     uSunShadow: { value: null }, uSunShadowMat: { value: new THREE.Matrix4() }, uSunShadowK: { value: new THREE.Vector4(0, 0, 0, 0) },
   };
 }

@@ -540,6 +540,7 @@ export class FieldView {
         const city = new City(g, layout, this.plan.masonry, wm, lightShared, this.plan.blazes, this.compact,
           focus ? g.toLocal(focus.lat, focus.lng) : undefined);
         this.city = city;
+        this.blaze?.on(city.roofs);
         this.scene.add(city.group);
         /* the houses cast (the river does not) */
         const houses = city.group.children[0];
@@ -850,6 +851,7 @@ export class FieldView {
     this.fire!.update(this.sec, this.army!.shots, h / (2 * Math.tan((this.camera.fov * D2R) / 2)));
     const anim = this.film ? this.film.cut.timeAt(this.sec / 60) : this.sec;
     this.blaze?.update(this.sec, h / (2 * Math.tan((this.camera.fov * D2R) / 2)), this.sunNow.y, anim);
+    if (this.lightNow) this.blaze?.shine(this.look, this.sec, anim, brightness(this.lightNow.sky) + brightness(this.lightNow.bounce), crowd.uniforms.uBlazeAt!.value, crowd.uniforms.uBlazeLight!.value);
     this.rain.update(this.camera.position, anim, this.airNow?.rain ?? 0, this.lightNow?.sky ?? this.tmpC);
     if (this.city && this.drawn) {
       const district = this.city.extend();
@@ -2293,6 +2295,7 @@ export class FieldView {
 
 }
 
+const brightness = (c: THREE.Color): number => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
 /** Twilight as the eye has it: while the sun is a few degrees under the horizon, and in its first minutes over it, the whole bright sky
  *  lights the ground without a shadow, and men on it see the field — a print lit by the numbers alone keeps the sky and sinks the land
  *  in black (the dawn of Borodino, BOARD L-28). The light from above and from the ground is lifted then, and only then: nothing in
@@ -2313,8 +2316,7 @@ export function openTwilight(air: Air): Air {
  *  fires' glow not burnt; in the hour between, up to about ×2.1. */
 export function exposureOf(air: Air | null | undefined): number {
   if (!air) return 0.82;
-  const lum = (c: THREE.Color): number => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
-  const light = lum(air.sky) + lum(air.bounce) + 0.6 * lum(air.sunColour), DAY = 1.6;
+  const light = brightness(air.sky) + brightness(air.bounce) + 0.6 * brightness(air.sunColour), DAY = 1.6;
   const open = Math.sqrt(DAY / Math.max(0.05, light));
   return 0.82 * Math.min(1.7 + 0.45 * (1 - air.night), Math.max(1 + 0.7 * air.night, open));
 }
@@ -2350,6 +2352,6 @@ const SMOKE = new THREE.Color(0.5, 0.47, 0.43);
 /** the air's uniforms of the figures' engine, shared by every material on the field */
 function airOfCrowd(u: Record<string, THREE.IUniform>): Record<string, THREE.IUniform> {
   const out: Record<string, THREE.IUniform> = {};
-  for (const k of ['uPool', 'uPoolGrid', 'uMist', 'uHaze', 'uMistColour', 'uHazeColour', 'uMistGlow', 'uSunAir', 'uCurveAir', 'uFarAir', 'uFire', 'uFireAir', 'uSunShadow', 'uSunShadowMat', 'uSunShadowK']) out[k] = u[k]!;
+  for (const k of ['uPool', 'uPoolGrid', 'uMist', 'uHaze', 'uMistColour', 'uHazeColour', 'uMistGlow', 'uSunAir', 'uCurveAir', 'uFarAir', 'uFire', 'uFireAir', 'uBlazeAt', 'uBlazeLight', 'uSunShadow', 'uSunShadowMat', 'uSunShadowK']) out[k] = u[k]!;
   return out;
 }

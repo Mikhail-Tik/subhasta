@@ -16,6 +16,7 @@
    one for the water. */
 import * as THREE from 'three';
 import type { Evidence } from '../types/chronoglobe';
+import type { Roof } from './blaze';
 import { AIR_GLSL } from './common';
 import { SURFACE_GLSL } from './materials';
 import { SURFACE_GLSL as PILOT_SURFACES } from './shared/surfaces';
@@ -170,6 +171,9 @@ export class City {
   readonly manors: { x: number; z: number; ux: number; uz: number; nx: number; nz: number }[] = [];
   /** the stone houses' chimneys: where the street's smoke rises (field3d/life.ts), and the minute the house burns */
   readonly chimneys: { x: number; z: number; y: number; burn: number }[] = [];
+  /** the roofs that burn, each by its own minute (field3d/blaze.ts): the houses a seat of the records' fire reaches, and the plan's
+   *  own building the seat stands in (the trading rows), which burns through the record's hours */
+  readonly roofs: Roof[] = [];
   private readonly solids: Solid[] = [];
   private readonly grid = new Map<number, number[]>();
   private readonly cards: CityCard[] = [];
@@ -316,6 +320,13 @@ export class City {
     const m = this.masonry;
     if (!m) return;
     const g = this.g, gates = m.towers.filter((t) => t.gate);
+    /* the building a record of the fire names (its seat stands in the middle of it): it burns through the record's hours */
+    for (const b of m.buildings) for (const seat of this.seats) {
+      if ((b.kind !== 'rows' && b.kind !== 'hall') || Math.hypot(b.x - seat.x, b.z - seat.z) > 12) continue;
+      const p = b.poly?.length === 4 ? b.poly : null, c = Math.cos(b.yaw), sn = Math.sin(b.yaw);
+      const e = p ? { x: p[1]!.x - p[0]!.x, z: p[1]!.z - p[0]!.z } : { x: c * b.l, z: sn * b.l }, w = Math.hypot(e.x, e.z), d = p ? Math.hypot(p[2]!.x - p[1]!.x, p[2]!.z - p[1]!.z) : b.w;
+      this.roofs.push({ x: b.x, z: b.z, y: g.heightAt(b.x, b.z), top: b.h + 0.6, rise: p ? b.h * 0.22 : 0, ux: e.x / w, uz: e.z / w, w: w * 0.92, d: d * 0.92, wood: false, burn: seat.from, seat, long: true, ...(p ? { quad: p } : {}) });
+    }
     for (const w of m.walls) {
       const card = this.card({ kick: 'Стена по плану', title: w.name, lines: [{ head: 'Что это', text: `Крепостная стена: высота ${w.height} м, толщина ${w.thickness} м.` }, { head: 'Откуда', text: 'След стены — по плану; высота и толщина — по файлу плана, где назван их источник.' }], evidence: 'documented', evidenceText: 'след стены — по плану; высота и толщина — по файлу плана, там же сказано, откуда они' });
       for (let k = 0; k < w.pts.length - 1; k++) {
@@ -559,6 +570,7 @@ export class City {
       const F = new Frame(ox, oz, ux, uz, nx, nz, y0);
       const seed = rnd(bi * 3.1, k * 1.7, lot);
       geo.ctx = [this.burnAt(mx, mz), y0, kind === 'wood' ? 8 : 14, kind === 'wood' ? 1 : 0];
+      const caught = this.caught;
       if ((kind === 'wood' || kind === 'stone') && rnd(mx * 0.013, mz * 0.017, 9.1) > 0.12 + 0.88 * this.fringe(mx, mz)) {
         /* near the plan's frame: a garden behind a wall (a plank fence in a Russian town) instead of a house (reconstruction, City.fringe) */
         this.fence(geo, A, ux, uz, nx, nz, t, Math.min(L - 1.2, t + w), bi + lot, cards.fence, rnd(bi, k, lot + 0.9) < 0.3, near);
@@ -576,6 +588,7 @@ export class City {
         woodHouse(geo, Fw, w, D, seed, near);
         { const ctx = geo.ctx; this.job(mx, mz, (q) => { q.ctx = ctx; woodDetail(q, Fw, w, D, seed, near); }); }
         this.addBox(F, w, D, 8 + w * 0.42 + (onStone ? 3.4 : 0), onStone ? cards.onStone : cards.wood);
+        this.alight(Fw, w, D, 3.6 + w * 0.3, true, geo.ctx[0], caught);
         this.stats.wooden++;
         /* its gate and fence on the rest of the lot */
         const gap = 3 + rnd(bi, k, lot + 0.9) * 6;
@@ -590,6 +603,7 @@ export class City {
         const fm = F.shift(w / 2 - Math.min(w - 16, 30) / 2, 14);
         this.addBox(F, 10, 12, 12, cards.manor); this.addBox(F.shift(w - 10, 0), 10, 12, 12, cards.manor); this.addBox(fm, Math.min(w - 16, 30), 16, 16, cards.manor);
         this.addBox(F.shift(10, -0.2), w - 20, 0.6, 3, cards.manor);
+        this.alight(fm, Math.min(w - 16, 30), 16, 10.5, false, geo.ctx[0], caught);
         this.stats.manors++;
         this.yardLots.push({ A, ux, uz, nx, nz, t0: t, t1: t + w, D: 31, kind: 'manor', kg: blk.kg, bi, k, lot, near, contains, poly });
         t += w + 1;
@@ -597,6 +611,7 @@ export class City {
         arcadeBlock(geo, F, w, D, 8.2, WALLS[Math.floor(seed * 3)]!, ROOFS[Math.floor(seed * 7) % ROOFS.length]!, near);
         if (near) { const ctx = geo.ctx; this.job(mx, mz, (q) => { q.ctx = ctx; awning(q, F, w, seed); }); }
         this.addBox(F, w, D, 11, cards.shop);
+        this.alight(F, w, D, 9.4, false, geo.ctx[0], caught);
         this.stats.stone++;
         this.yardLots.push({ A, ux, uz, nx, nz, t0: t, t1: t + w, D, kind: 'shop', kg: blk.kg, bi, k, lot, near, contains, poly });
         t += w;
@@ -609,6 +624,7 @@ export class City {
         parisHouse(geo, F, w, D, st, seed, near);
         { const c = F.P(seed > 0.5 ? 0.25 : w - 0.25, D * 0.5, H + 4.4); this.chimneys.push({ x: c.x, z: c.z, y: c.y, burn: geo.ctx[0] }); }
         this.addBox(F, w, D, H + 3.4, cards.paris);
+        this.alight(F, w, D, H + 2, false, geo.ctx[0], caught);
         this.stats.stone++;
         const adv = w + (blk.kg ? 0 : rnd(bi, k, lot + 0.2) < 0.6 ? 0 : 2 + rnd(bi, k, lot + 0.3) * 6);
         this.yardLots.push({ A, ux, uz, nx, nz, t0: t, t1: t + adv, D, kind: 'stone', kg: blk.kg, bi, k, lot, near, contains, poly });
@@ -623,6 +639,7 @@ export class City {
         { const c = F.P(w * (seed > 0.5 ? 0.3 : 0.7), D * 0.6, 0.9 + st * 3.7 + 1.5 + Math.min(w, D) * 0.3); this.chimneys.push({ x: c.x, z: c.z, y: c.y, burn: geo.ctx[0] }); }
         { const ctx = geo.ctx; this.job(mx, mz, (q) => { q.ctx = ctx; stoneDetail(q, F, w, D, st, seed, near); }); }
         this.addBox(F, w, D, 0.9 + storeys * 3.7 + 3, mezz ? cards.mezz : cards.stone);
+        this.alight(F, w, D, 0.9 + st * 3.7 + 1.6, false, geo.ctx[0], caught);
         this.stats.stone++;
         const adv = w + (blk.kg ? 0 : rnd(bi, k, lot + 0.2) < 0.5 ? 0 : 2 + rnd(bi, k, lot + 0.3) * 5);
         this.yardLots.push({ A, ux, uz, nx, nz, t0: t, t1: t + adv, D, kind: 'stone', kg: blk.kg, bi, k, lot, near, contains, poly });
@@ -936,13 +953,21 @@ export class City {
    *  from the seat's middle to its edge over three quarters of an hour (an assumption; the seats are the records'). Never: 1e9. */
   private burnAt(x: number, z: number): number {
     let m = 1e9;
+    this.caught = null;
     for (const q of this.seats) {
       const dx = x - q.x, dz = z - q.z;
       if (Math.abs(dx) >= q.r * 1.1 || Math.abs(dz) >= q.r * 1.1) continue;
       const d = Math.hypot(dx, dz);
-      if (d < q.r * 1.1) m = Math.min(m, q.from + (d / Math.max(1, q.r)) * 45 + rnd(x, z) * 20);
+      const at = q.from + (d / Math.max(1, q.r)) * 45 + rnd(x, z) * 20;
+      if (d < q.r * 1.1 && at < m) { m = at; this.caught = q; }
     }
     return m;
+  }
+  /** the seat that sets the house last asked about on fire (burnAt) */
+  private caught: BlazeSeat | null = null;
+  /** a house `w` long and `D` deep on its lot burns: its roof, `top` over its floor */
+  private alight(F: Frame, w: number, D: number, top: number, wood: boolean, burn: number, seat: BlazeSeat | null): void {
+    if (seat && burn < 1e8) this.roofs.push({ x: F.ox + (F.ux * w + F.nx * D) / 2, z: F.oz + (F.uz * w + F.nz * D) / 2, y: F.y0, top, ux: F.ux, uz: F.uz, w, d: D, wood, burn, seat });
   }
   /** The town's minute: the houses burn by it. */
   setMinute(m: number): void { this.material.uniforms.uMinute!.value = m; }
