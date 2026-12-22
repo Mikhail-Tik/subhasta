@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v110 (22 Dec 2026): ChronoGlobe — B-16, the barrier at Maloyaroslavets** (Claude, thread «Погружение в сцены 1812 года»; code
+  `91de946c`, docs `458a8778`). In the first frame at the Kaluga gate the barrier pole thrown down across the road was a plain white
+  board 6.8 m long and read as a white line, a glitch. It is now fourteen bands of black and white along the same pole, with its forked
+  post by the right pillar (ours, after the common state barrier; a new «reconstructed» line). Found in a pass over the first frames of
+  Tarutino and Maloyaroslavets at 1920 (`shots/immersion/tarutino-first-1920.png`, `maloyaroslavets-first-1920.png`); the same pass
+  opened L-24 (a lit izba window reads white at dusk). Checks: tsc, vitest 1088, pack, walk clean on the branch. Shot:
+  `shots/immersion/maloyaroslavets-barrier-1920.png`.
 - **v109 (22 Dec 2026): ChronoGlobe — L-23, the night scenes of 1812** (codex-opus; code `2197145a`, docs `0317797a`).
   Tarutino and Maloyaroslavets opened on a frame of mean brightness 28–29 of 255. `room/skyfire.ts glare`: a skyline's fires light by the
   ground in flames over the square of the distance and from their own side (a bivouac, known by its low flame, counts for two square

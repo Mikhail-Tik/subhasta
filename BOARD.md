@@ -242,7 +242,7 @@
   оговорка переписана; снимок.
 
 ### B-16 P2 «Малоярославец»: брошенный шлагбаум у заставы — белая черта поперёк дороги
-- status: claimed
+- status: done · `91de946c` (сборка `458a8778`); STATE v110; снимок — `shots/immersion/maloyaroslavets-barrier-1920.png`
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
 - branch: `claude/B-16-barrier`
 - files: `chrono/src/data/eras/timemachine/maloyaroslavets-1812.ts`
