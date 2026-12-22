@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — places in the edition and one library of sources (board C-8, lane C, Claude).**
+  `718f6ef` (docs `138d875`). `tools/gen_depth_1812.py`: no citation says «по странице источника» or gives an offset in a PDF's
+  characters any more — a web article is «статья целиком (у веб-страницы нет страниц)», a dictionary is «статья словаря о самом лице»,
+  a PDF offset keeps the section or quote it names; a source's year is the imprint's, not a year inside the title; the depth library
+  holds one record per address (214 → 156), every reference remapped, records cited from chapters and the epoch kept; the «также»
+  tail names each edition once; a trailing full stop no longer ends an address. Test `sources-places`. Left: four PDF-offset
+  citations in the core lane's files (03-borodino, quizzes), two napoleon.org records on one address cited from chapters, and the
+  source type of web articles (a schema question for the author). vitest 891, walk clean.
 - **22 Dec 2026: ChronoGlobe — voices of the world in the chapters of 1812, read on the page image (board N-3, lane N, Claude).**
   `d640b316` (docs `e9268114`). Four new voices of «В это же время», each excerpt checked word for word on the scan (V), original beside
   an editorial translation: Borodino — Goethe to Zelter on Beethoven, Karlsbad, 2 Sept 1812 (Briefwechsel Goethe–Zelter, Th. 2, Berlin
