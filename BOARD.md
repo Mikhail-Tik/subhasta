@@ -227,7 +227,7 @@
   зарегистрированную сцену (`ROOM_SCENES`) без ошибки.
 
 ### F-2 P1 Быстрое открытие двух сцен подряд
-- status: claimed
+- status: done · `44d5c3d` (сборка — `cec199b`)
 - owner: codex-fable · 2026-12-22 UTC
 - branch: `codex-fable/F-2-latest-scene`
 - files: `main.ts` (общий), `field3d/room/index.ts`, `field3d/pilot/index.ts` (защита `history.replaceState`),

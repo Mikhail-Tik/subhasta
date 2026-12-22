@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — a scene asked for twice is built once; an address that may not be written no longer breaks a scene
+  (board task F-2, P1, codex-fable).** `field3d/shared/latest.ts` («the last request wins»: a ticket for every load): `main.ts`
+  takes one in `startScene` and builds nothing if another request came while the scene's parts were on their way — before, a second
+  click on the mark of a scene after a painting during a slow load left two groups of figures, two panels and two sheets of the
+  painting on the ground (reproduced on the old build with the part delayed by 2.5 s: 2/2/2; now 1/1/1). `history.replaceState`
+  in the 1:1 scene and in the Paris pilot is guarded: with the address refused (a preview's frame, Safari's limit) taking a thing
+  threw `SecurityError`; now the thing is taken and the link stays as it was. `tests/latest.test.ts` (5 cases).
+  Checks: `tsc`, `vitest` (711 passed), `npm run pack`, `npm run walk` clean; both faults checked in a browser at 1920 before and after.
 - **22 Dec 2026: ChronoGlobe — full audit and one quality bar for every place (board Z-2, Claude thread «Полный аудит»).**
   `AUDIT.md`: a nine-point bar every place must meet (approach and return, first frame, ground and buildings, light and air,
   life and motion, freedom, things and people, links to the epoch, accuracy), each scored 0–3; every place scored (the globe,
