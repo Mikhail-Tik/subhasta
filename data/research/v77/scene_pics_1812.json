@@ -558,6 +558,16 @@
   {
    "chapter": "maloyaroslavets",
    "date": "1812-11-07",
+   "time": "07:00",
+   "what": "Гарпе берёт Витебск",
+   "pics": [
+    "loc-2018680036-vitebsk-part-of-the-town-with-the-wester"
+   ],
+   "why": "Прокудин-Горский, 1912: Витебск над Западной Двиной — через неё охотники Гарпе бежали по горящему мосту."
+  },
+  {
+   "chapter": "maloyaroslavets",
+   "date": "1812-11-07",
    "what": "Переход через Днепр у Дорогобужа",
    "pics": [
     "cma-1931-48-return-from-russia"
