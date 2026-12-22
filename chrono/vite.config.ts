@@ -68,6 +68,13 @@ function eras(): Plugin {
       /* the grounds' list as the page reads it (field3d/manifest.ts): the tie points of each survey (anchors) and the files' checksums
          are for the tools and the tests, never read by the page — they stay out of the first screen (≈ 11 KB) */
       core.grounds = slimGrounds(list.GROUNDS[id]);
+      /* …and what only a ground at 1:1 reads waits on the battles' shelf, which every way onto a ground waits for (core/shelves.ts) */
+      const gl = (core.grounds as { grounds?: Record<string, unknown>[] } | undefined)?.grounds;
+      if (Array.isArray(gl)) {
+        const cut = shelves.splitGrounds(gl);
+        core.grounds = { ...(core.grounds as object), grounds: cut.core };
+        if (Object.keys(cut.parts).length) (parts.battles ??= {}).groundParts = cut.parts;
+      }
       /* the epoch (its threads and passages «привело к») is read by «Связи» and the reading room only, both of which wait for every
          shelf: it rides with the grid's shelf, not in the first screen (≈ 19 KB) */
       if (list.EPOCHS[id] !== undefined) (parts.synchrony ??= {}).epoch = list.EPOCHS[id];

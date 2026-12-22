@@ -201,9 +201,47 @@ export function cutCartridge(whole: Record<string, unknown>): { core: EraCore; s
   };
 }
 
+/* The measured grounds' manifests (field3d/manifest.ts) in the core keep what the globe and «О проекте» read — the ground's name, its
+   files, grid, origin, heights' scale, box, door and voice, the licence's own words — and leave what only a ground at 1:1 reads
+   (how it was measured, its marks, its statistics, the description of its source and of the heights' file) for the battles' shelf,
+   which every way onto a ground already waits for (main.ts FIELD_SHELVES, GROUND_SHELVES). ≈ 15 KB of the first screen. */
+const GROUND_CORE = ['battleId', 'name', 'files', 'grid', 'origin', 'heights', 'source', 'bbox', 'voice', 'door'] as const;
+const GROUND_SOURCE_CORE = ['title', 'notice', 'disclaimer', 'licence', 'url'] as const;
+const GROUND_HEIGHTS_CORE = ['base', 'unit', 'min', 'max'] as const;
+type Loose = Record<string, unknown>;
+/** The grounds cut: what the core keeps and, by ground, what waits on the battles' shelf (`groundParts`). */
+export function splitGrounds(list: Loose[]): { core: Loose[]; parts: Record<string, Loose> } {
+  const parts: Record<string, Loose> = {};
+  const core = list.map((g) => {
+    const kept: Loose = {}, part: Loose = {};
+    for (const [k, v] of Object.entries(g)) {
+      if (k === 'source' || k === 'heights') {
+        const keep = (k === 'source' ? GROUND_SOURCE_CORE : GROUND_HEIGHTS_CORE) as readonly string[], inner = v as Loose, a: Loose = {}, b: Loose = {};
+        for (const [kk, vv] of Object.entries(inner)) (keep.includes(kk) ? a : b)[kk] = vv;
+        kept[k] = a;
+        if (Object.keys(b).length) part[k] = b;
+      } else ((GROUND_CORE as readonly string[]).includes(k) ? kept : part)[k] = v;
+    }
+    if (Object.keys(part).length) parts[String(g.battleId)] = part;
+    return kept;
+  });
+  return { core, parts };
+}
+/** The grounds' later fields back into the core's manifests, in place (a reader holding a manifest keeps it). */
+export function putGrounds(list: Loose[], parts: Record<string, Loose>): void {
+  for (const g of list) {
+    const part = parts[String(g.battleId)];
+    if (!part) continue;
+    for (const [k, v] of Object.entries(part)) {
+      if ((k === 'source' || k === 'heights') && g[k] && typeof g[k] === 'object') Object.assign(g[k] as Loose, v);
+      else g[k] = v;
+    }
+  }
+}
+
 /** A shelf put on the cartridge as it stands: its fields whole, its sources among the others in the cartridge's own order. */
 export function putShelf(pkg: Record<string, unknown>, shelf: Shelf, order: ReadonlyMap<string, number>): void {
-  for (const [k, v] of Object.entries(shelf)) if (k !== 'sources' && k !== 'chapterParts' && k !== 'epoch') pkg[k] = v;
+  for (const [k, v] of Object.entries(shelf)) if (k !== 'sources' && k !== 'chapterParts' && k !== 'epoch' && k !== 'groundParts') pkg[k] = v;
   /* the chapters' later fields back into each chapter, in place (a reader holding a chapter keeps it) and in the chapter's own order */
   const chapterParts = shelf.chapterParts as ChapterParts | undefined;
   if (chapterParts) for (const c of (pkg.chapters ?? []) as Record<string, unknown>[]) {

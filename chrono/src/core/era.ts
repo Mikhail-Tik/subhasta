@@ -15,7 +15,7 @@ import type {
 import { hoursOf, isoToJdn } from './calendar';
 import { type Epoch, readEpoch } from './epoch';
 import { type LatLng, type Vec3, EARTH_KM, angleBetween, clamp, distanceKm, lerp, llToVec, normalize, slerp, vecToLl } from './math';
-import { type BattleEntry, type EraCore, type EventEntry, type NodeEntry, type PersonEntry, type Shelf, type ShelfName, type StopEntry, SHELF_NAMES, inventoryOf, openInventory, putShelf } from './shelves';
+import { type BattleEntry, type EraCore, type EventEntry, type NodeEntry, type PersonEntry, type Shelf, type ShelfName, type StopEntry, SHELF_NAMES, inventoryOf, openInventory, putGrounds, putShelf } from './shelves';
 
 /** A scene on the timeline. */
 export interface BeatKey {
@@ -382,6 +382,9 @@ export function indexEra(pkg: HistoricalEraPackage, supply?: ShelfSupply, epochR
         if (loaded.has(name)) return;
         putShelf(pkg as unknown as Record<string, unknown>, shelf, order);
         if (shelf.epoch !== undefined) epoch = readEpoch(shelf.epoch);   /* the epoch rides on a shelf (vite.config.ts) */
+        /* the grounds' later fields ride on the battles' shelf (core/shelves.ts splitGrounds): back into the core's manifests */
+        const gl = (supply!.core.grounds as { grounds?: unknown } | undefined)?.grounds;
+        if (shelf.groundParts && Array.isArray(gl)) putGrounds(gl as Record<string, unknown>[], shelf.groundParts as Record<string, Record<string, unknown>>);
         loaded.add(name);
         fill();
         for (const f of listeners) f(name);

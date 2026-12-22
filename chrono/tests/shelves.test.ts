@@ -3,8 +3,9 @@
 import { describe, expect, it } from 'vitest';
 import { indexEra } from '../src/core/era';
 import { loadEra, openEra } from '../src/core/load';
-import { type Shelf, type ShelfName, BEAT_SHELVES, CHAPTER_SHELVES, SHELF_NAMES, SHELVES, cutCartridge, putShelf } from '../src/core/shelves';
-import { CARTRIDGES, EPOCHS } from '../src/data/eras';
+import { type Shelf, type ShelfName, BEAT_SHELVES, CHAPTER_SHELVES, SHELF_NAMES, SHELVES, cutCartridge, putGrounds, putShelf, splitGrounds } from '../src/core/shelves';
+import { readGrounds } from '../src/field3d/manifest';
+import { CARTRIDGES, EPOCHS, GROUNDS } from '../src/data/eras';
 import type { SynchronyCartridge } from '../src/types/chronoglobe';
 
 const copy = <T>(x: T): T => JSON.parse(JSON.stringify(x)) as T;
@@ -105,5 +106,24 @@ describe.each(Object.entries(CARTRIDGES))('the cut of %s', (_, raw) => {
     const ix = indexEra(copy(raw) as SynchronyCartridge);
     expect(ix.has(...SHELF_NAMES)).toBe(true);
     await ix.need(...SHELF_NAMES);
+  });
+});
+
+describe.each(Object.entries(GROUNDS))('the grounds of %s, cut for the first screen', (id, raw) => {
+  const list = ((raw as { grounds?: Record<string, unknown>[] } | undefined)?.grounds ?? []).map(({ anchors: _a, sha256: _s, ...g }) => g);
+  it('keep in the core what the globe and «О проекте» read, and come back whole with the battles\' shelf', () => {
+    if (!list.length) return;
+    const { core, parts } = splitGrounds(copy(list));
+    expect(readGrounds({ grounds: core }).length, id).toBe(readGrounds({ grounds: list }).length);
+    for (const g of core) {
+      expect(g.method).toBeUndefined();
+      expect(g.marks).toBeUndefined();
+      const s = g.source as Record<string, unknown>;
+      expect(typeof s.notice).toBe('string'); expect(typeof s.disclaimer).toBe('string'); expect(typeof s.title).toBe('string');
+    }
+    expect(JSON.stringify(core).length).toBeLessThan(JSON.stringify(list).length * 0.6);
+    const held = core;
+    putGrounds(held, copy(parts));
+    expect(held).toEqual(list);
   });
 });
