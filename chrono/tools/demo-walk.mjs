@@ -9,11 +9,11 @@
      node tools/demo-walk.mjs --part 2/3                      a third of the walk (the globe's load and the last check always
                                                               run): the parts together check what the whole does
 
-   Each line is printed as its step ends. Besides errors it holds three budgets, so a regression fails here and not at the show:
-   the GPU's textures, framebuffers and canvases come back to what the globe alone had once a place is left (nothing a place made
-   stays alive), no task holds the page longer than LONG_MS while the film plays on the globe (where a GPU draws: in software every frame is
-   a long task, and the longest is printed), and the JS heap after the walk is
-   within HEAP_MB of the globe's own (after a collection).
+   Each line is printed as its step ends. Besides errors it holds four budgets, so a regression fails here and not at the show:
+   the first screen weighs no more than FIRST_KB (as tools/measure.mjs weighs it: page, code, data and fonts before the first
+   frame); the GPU's textures, framebuffers and canvases come back to what the globe alone had once a place is left; no task holds
+   the page longer than LONG_MS while the film plays (where a GPU draws: in software every frame is one, and the longest is
+   printed); and the JS heap after the walk is within HEAP_MB of the globe's own (after a collection).
 
    In a browser that draws in software a step takes seconds (the relief and the ground are baked on the CPU): the timeouts are
    generous. On a machine with a GPU the walk takes about a minute. */
@@ -27,7 +27,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const docs = join(here, '..', '..', 'docs');
 const part = (process.argv.includes('--part') ? process.argv[process.argv.indexOf('--part') + 1] : '1/1').split('/').map(Number);
 if (!(part[1] >= 1 && part[0] >= 1 && part[0] <= part[1])) throw new Error('--part wants i/n, 1 ≤ i ≤ n');
-const LONG_MS = 400, HEAP_MB = 60, SPARE_TEX = 16;
+const LONG_MS = 400, HEAP_MB = 60, SPARE_TEX = 16, FIRST_KB = 1500;   // FIRST_KB: tools/measure.mjs BUDGET.firstKb
 const size = (process.argv.includes('--size') ? process.argv[process.argv.indexOf('--size') + 1] : '1920x1080').split('x').map(Number);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.mp4': 'audio/mp4', '.txt': 'text/plain; charset=utf-8' };
 
@@ -104,9 +104,20 @@ const until = (fn, arg) => page.waitForFunction(fn, arg ?? null);   // a JS valu
 const settle = (ms = 1500) => page.waitForTimeout(ms);
 const toGlobe = async () => { await page.evaluate(() => { const c = window.__chrono; if (c.ground()) c.leaveField(); location.hash = '#' + c.ix.chapters[0].id; }); await settle(2500); };
 
+/* what the page reads (its start, as the page's Date.now(), and its body), for the first screen's weight */
+const reads = [];
+page.on('requestfinished', async (q) => { try { const s = await q.sizes(); reads.push({ url: q.url(), at: q.timing().startTime, kb: s.responseBodySize / 1024 }); } catch { /* gone */ } });
 await step('the globe from the page’s address', async () => {
   await page.goto(url, { waitUntil: 'load' });
   await until(() => !!document.querySelector('.cg-ready') && !!window.__chrono?.firstFrame);
+  /* the first screen's weight, as tools/measure.mjs weighs it (CLAUDE.md §10): the page, code, data and fonts asked for before the
+     first frame, pictures aside — held here too, so every lane's walk sees it grow */
+  await settle(1000);
+  const first = await page.evaluate(() => window.__chrono.firstFrame);
+  const before = reads.filter((g) => g.at <= first && !/\.(jpe?g|webp)(\?|$)/.test(g.url));
+  const kb = before.reduce((n, g) => n + g.kb, 0);
+  console.log(`        first screen: ${kb.toFixed(0)} KB in ${before.length} files (budget ${FIRST_KB} KB)`);
+  if (kb > FIRST_KB) throw new Error(`the first screen weighs ${kb.toFixed(0)} KB, over its ${FIRST_KB} KB: ${before.sort((a, b) => b.kb - a.kb).slice(0, 4).map((g) => `${g.url.split('/').pop()} ${g.kb.toFixed(0)}`).join(', ')}`);
 });
 await settle(3000);
 base = await gpu(); baseHeap = await heap();

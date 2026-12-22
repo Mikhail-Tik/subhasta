@@ -71,7 +71,7 @@ const given = argv.find((a, i) => !a.startsWith('--') && argv[i - 1] !== '--part
 const mine = (k) => k % part[1] === part[0] - 1;
 if (!existsSync(pageFile)) { console.error('no docs/chrono/index.html: run `npm run pack` first'); process.exit(1); }
 const rows = [];
-const add = (...rs) => { for (const [name, value, budget, ok] of rs) { add([name, value, budget, ok]); console.log(`${ok ? 'ok  ' : 'FAIL'}  ${String(name).padEnd(42)} ${String(value).padEnd(22)} ${budget}`); } };
+const add = (...rs) => { for (const [name, value, budget, ok] of rs) { rows.push([name, value, budget, ok]); console.log(`${ok ? 'ok  ' : 'FAIL'}  ${String(name).padEnd(42)} ${String(value).padEnd(22)} ${budget}`); } };
 const files = (dir) => (existsSync(dir) ? readdirSync(dir, { recursive: true, withFileTypes: true }).filter((d) => d.isFile()).map((d) => join(d.parentPath ?? d.path, d.name)) : []);
 /* every part read beside the page — a script part, a stylesheet, a shelf, the world's rivers, a ground's grid or lines — must stay
    a file a slow link brings in a breath; pictures (the relief, the archive) and the voice are pictures and sound, not parts */
