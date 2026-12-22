@@ -281,6 +281,47 @@
   },
   "quizzes": [
     {
+      "id": "quiz-austerlitz-ulm",
+      "type": "commander-choice",
+      "timeLimitSec": 25,
+      "question": "Октябрь 1805 года. Австрийская армия генерала Мака окружена в Ульме. Что она делает?",
+      "options": [
+        {
+          "id": "quiz-austerlitz-ulm-1",
+          "text": "Капитулирует",
+          "isCorrect": true
+        },
+        {
+          "id": "quiz-austerlitz-ulm-2",
+          "text": "Прорывается навстречу армии Кутузова",
+          "isCorrect": false,
+          "consequenceCaption": "Окружённый 13 октября, Мак 19 октября капитулирует; назавтра 25 тысяч сдавшихся с 60 пушками проходят мимо Наполеона."
+        },
+        {
+          "id": "quiz-austerlitz-ulm-3",
+          "text": "Держит осаду до подхода русских",
+          "isCorrect": false,
+          "consequenceCaption": "Окружённый 13 октября, Мак 19 октября капитулирует; назавтра 25 тысяч сдавшихся с 60 пушками проходят мимо Наполеона."
+        }
+      ],
+      "explanation": "Окружённый 13 октября, Мак 19 октября капитулирует; назавтра 25 тысяч сдавшихся с 60 пушками проходят мимо Наполеона.",
+      "curiosityFact": "Союзный договор Англии и России подписан 11 апреля 1805 года; Австрия присоединилась к нему только 9 августа.",
+      "provenance": [
+        {
+          "sourceId": "fn-austerlitz-timeline",
+          "citationDetail": "13 октября: «Mack … found themselves totally surrounded in Ulm»; 19 октября: «Mack capitulated»; «surrendering Austrian troops (25 000 men with 60 cannon) filed before Napoleon»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fn-third-coalition",
+          "citationDetail": "союзный договор Англии и России «fut signé le 11 avril 1805»; Австрия присоединилась 9 августа",
+          "certainty": "S"
+        }
+      ],
+      "points": 1000,
+      "difficulty": 1
+    },
+    {
       "id": "quiz-austerlitz-pratzen",
       "type": "commander-choice",
       "timeLimitSec": 25,

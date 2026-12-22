@@ -242,6 +242,42 @@
   },
   "quizzes": [
     {
+      "id": "quiz-paris-abdication",
+      "type": "commander-choice",
+      "timeLimitSec": 25,
+      "question": "Начало апреля 1814 года, Фонтенбло. Шесть дней назад союзники вошли в Париж. Что делает Наполеон?",
+      "options": [
+        {
+          "id": "quiz-paris-abdication-1",
+          "text": "Подписывает мир и остаётся императором",
+          "isCorrect": false,
+          "consequenceCaption": "К 6 апреля 1814 года Наполеон в Фонтенбло отрекается от престола без условий. Местом ссылки ему назначен остров Эльба."
+        },
+        {
+          "id": "quiz-paris-abdication-2",
+          "text": "Отрекается от престола без всяких условий",
+          "isCorrect": true
+        },
+        {
+          "id": "quiz-paris-abdication-3",
+          "text": "Уезжает к армии за Луару",
+          "isCorrect": false,
+          "consequenceCaption": "К 6 апреля 1814 года Наполеон в Фонтенбло отрекается от престола без условий. Местом ссылки ему назначен остров Эльба."
+        }
+      ],
+      "explanation": "К 6 апреля 1814 года Наполеон в Фонтенбло отрекается от престола без условий. Местом ссылки ему назначен остров Эльба.",
+      "curiosityFact": "От вступления союзников в Париж до отречения прошло меньше недели.",
+      "provenance": [
+        {
+          "sourceId": "fondation-napoleon-timeline",
+          "citationDetail": "раздел «1814 – The French campaign»: отречение в Фонтенбло, безусловное к 6 апреля; ссылка на Эльбу",
+          "certainty": "S"
+        }
+      ],
+      "points": 1000,
+      "difficulty": 1
+    },
+    {
       "id": "quiz-paris-entry",
       "type": "commander-choice",
       "timeLimitSec": 25,

@@ -547,6 +547,52 @@
   },
   "quizzes": [
     {
+      "id": "quiz-eve-lyceum",
+      "type": "commander-choice",
+      "timeLimitSec": 25,
+      "question": "19 (31) октября 1811 года, Царское Село. Открывается Лицей, в первом наборе тридцать учеников. Кто из этих мальчиков среди них?",
+      "options": [
+        {
+          "id": "quiz-eve-lyceum-1",
+          "text": "Михаил Лермонтов",
+          "isCorrect": false,
+          "consequenceCaption": "В первом наборе Лицея — Пушкин, Дельвиг, Кюхельбекер, Пущин и будущий канцлер Горчаков."
+        },
+        {
+          "id": "quiz-eve-lyceum-2",
+          "text": "Александр Пушкин",
+          "isCorrect": true
+        },
+        {
+          "id": "quiz-eve-lyceum-3",
+          "text": "Николай Гоголь",
+          "isCorrect": false,
+          "consequenceCaption": "В первом наборе Лицея — Пушкин, Дельвиг, Кюхельбекер, Пущин и будущий канцлер Горчаков."
+        }
+      ],
+      "explanation": "В первом наборе Лицея — Пушкин, Дельвиг, Кюхельбекер, Пущин и будущий канцлер Горчаков.",
+      "curiosityFact": "Горчаков окончил Лицей в 1817 году; учился он вместе с Пушкиным.",
+      "provenance": [
+        {
+          "sourceId": "rio-lyceum",
+          "citationDetail": "«19 (31 по новому стилю) октября 1811 года состоялось торжественное открытие Императорского Царскосельского лицея»; «из 30 человек выпуска 1811 года»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "prlib-lyceum",
+          "citationDetail": "«А. А. Дельвиг, А. М. Горчаков, декабристы В. К. Кюхельбекер, И. И. Пущин»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "bre-gorchakov",
+          "citationDetail": "«Окончил Царскосельский лицей (1817; учился вместе с А. С. Пушкиным…)»",
+          "certainty": "S"
+        }
+      ],
+      "points": 1000,
+      "difficulty": 1
+    },
+    {
       "id": "quiz-eve-flanks",
       "type": "commander-choice",
       "timeLimitSec": 25,

@@ -390,6 +390,47 @@
   },
   "quizzes": [
     {
+      "id": "quiz-finland-baylen",
+      "type": "commander-choice",
+      "timeLimitSec": 25,
+      "question": "19 июля 1808 года, Андалусия, зной. Армия генерала Дюпона девятый час бьётся под Байленом. Чем кончается бой?",
+      "options": [
+        {
+          "id": "quiz-finland-baylen-1",
+          "text": "Армия Дюпона капитулирует",
+          "isCorrect": true
+        },
+        {
+          "id": "quiz-finland-baylen-2",
+          "text": "Дюпон прорывается к Мадриду",
+          "isCorrect": false,
+          "consequenceCaption": "После девяти часов боя под палящим солнцем армия Дюпона капитулирует."
+        },
+        {
+          "id": "quiz-finland-baylen-3",
+          "text": "Испанцы отступают за горы",
+          "isCorrect": false,
+          "consequenceCaption": "После девяти часов боя под палящим солнцем армия Дюпона капитулирует."
+        }
+      ],
+      "explanation": "После девяти часов боя под палящим солнцем армия Дюпона капитулирует.",
+      "curiosityFact": "Война в Испании свяжет сотни тысяч солдат Наполеона почти на шесть лет.",
+      "provenance": [
+        {
+          "sourceId": "fn-bayonne-baylen",
+          "citationDetail": "«Les combats font rage, le 19 juillet, sous une chaleur torride, … après neuf heures de combat, elle capitule»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fn-bleeding-ulcer",
+          "citationDetail": "«tied down hundreds of thousands of French soldiers for nearly six years»",
+          "certainty": "S"
+        }
+      ],
+      "points": 1000,
+      "difficulty": 1
+    },
+    {
       "id": "quiz-finland-ice",
       "type": "commander-choice",
       "timeLimitSec": 25,

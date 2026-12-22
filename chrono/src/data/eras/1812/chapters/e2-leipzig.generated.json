@@ -238,6 +238,52 @@
   },
   "quizzes": [
     {
+      "id": "quiz-leipzig-moreau",
+      "type": "commander-choice",
+      "timeLimitSec": 25,
+      "question": "14–15 (26–27) августа 1813 года, Дрезден. Союзники штурмуют город; в свите Александра I рядом с царём — генерал Моро. Что происходит?",
+      "options": [
+        {
+          "id": "quiz-leipzig-moreau-1",
+          "text": "Моро принимает командование штурмом",
+          "isCorrect": false,
+          "consequenceCaption": "Штурм Дрездена не удаётся. Одно из первых ядер, пущенных в свиту Александра I, раздробляет Моро обе ноги; он умирает 2 сентября 1813 года в Богемии."
+        },
+        {
+          "id": "quiz-leipzig-moreau-2",
+          "text": "Союзники врываются в город",
+          "isCorrect": false,
+          "consequenceCaption": "Штурм Дрездена не удаётся. Одно из первых ядер, пущенных в свиту Александра I, раздробляет Моро обе ноги; он умирает 2 сентября 1813 года в Богемии."
+        },
+        {
+          "id": "quiz-leipzig-moreau-3",
+          "text": "Ядро раздробляет Моро обе ноги, рана смертельна",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Штурм Дрездена не удаётся. Одно из первых ядер, пущенных в свиту Александра I, раздробляет Моро обе ноги; он умирает 2 сентября 1813 года в Богемии.",
+      "curiosityFact": "Ядро упало в группу, в центре которой стоял сам император Александр I.",
+      "provenance": [
+        {
+          "sourceId": "fn-1813-timeline",
+          "citationDetail": "«The allies had attempted to storm Dresden on 26 but it had failed»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "rvio-campaigns-1813",
+          "citationDetail": "с. 791: «В центре этой группы оказался император Александр I, а рядом с ним — генерал Моро»; «одно из первых ядер … раздробило Моро обе ноги»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fn-moreau",
+          "citationDetail": "Моро «meurt à Lahn, (en Bohème) le 2 septembre 1813»",
+          "certainty": "S"
+        }
+      ],
+      "points": 1000,
+      "difficulty": 2
+    },
+    {
       "id": "quiz-leipzig-kulm",
       "type": "commander-choice",
       "timeLimitSec": 25,

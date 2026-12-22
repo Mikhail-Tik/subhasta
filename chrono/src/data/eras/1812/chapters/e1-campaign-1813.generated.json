@@ -228,6 +228,42 @@
   },
   "quizzes": [
     {
+      "id": "quiz-campaign-1813-kalisz",
+      "type": "commander-choice",
+      "timeLimitSec": 25,
+      "question": "16 (28) февраля 1813 года, Калиш. С кем Россия заключает союзный трактат против Наполеона?",
+      "options": [
+        {
+          "id": "quiz-campaign-1813-kalisz-1",
+          "text": "С Пруссией",
+          "isCorrect": true
+        },
+        {
+          "id": "quiz-campaign-1813-kalisz-2",
+          "text": "С Саксонией",
+          "isCorrect": false,
+          "consequenceCaption": "Россия и Пруссия заключают союзный трактат против Наполеона."
+        },
+        {
+          "id": "quiz-campaign-1813-kalisz-3",
+          "text": "С Баварией",
+          "isCorrect": false,
+          "consequenceCaption": "Россия и Пруссия заключают союзный трактат против Наполеона."
+        }
+      ],
+      "explanation": "Россия и Пруссия заключают союзный трактат против Наполеона.",
+      "curiosityFact": "Трактат подписан в два приёма: в Бреславле 15 (27) и в Калише 16 (28) февраля 1813 года.",
+      "provenance": [
+        {
+          "sourceId": "bogdanovich-alexander-t4",
+          "citationDetail": "с. 10–14; прим. 5: «союзный трактат, заключённый в Бреславле и Калише, 15 (27) и 16 (28) февраля 1813 года»",
+          "certainty": "S"
+        }
+      ],
+      "points": 1000,
+      "difficulty": 1
+    },
+    {
       "id": "quiz-1813-beyond",
       "type": "commander-choice",
       "timeLimitSec": 25,
