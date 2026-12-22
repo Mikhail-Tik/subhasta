@@ -2362,7 +2362,7 @@
     "placed": "справочное значение, не сверено с газетиром — приблизительно, погрешность до ~1 км; сверить по газетиру",
     "provenance": {
      "sourceId": "lieutenant-colonel-r-mi-scar-e5a826",
-     "citationDetail": "с. 17–18: « le 26 dès 13 heures »; « Les pontonniers néerlandais du général Eblé, travaillant dans l'eau glacée pendant les journées du 26 au 28 novembre »; « la Bérézina n'y est large que de 20 mètres et profonde de 2 »",
+     "citationDetail": "с. 17–18: « le 26 dès 13 heures »; « Les pontonniers néerlandais du général Eblé, travaillant dans l'eau glacée pendant les journées du 26 au 28 novembre »",
      "certainty": "S"
     },
     "point": {
@@ -2402,10 +2402,10 @@
    {
     "time": "13:00",
     "title": "Начало переправы у Студянки",
-    "text": "26 ноября с 13 часов Великая армия начинает переправу у Студянки, где Березина шириной лишь около 20 м и глубиной 2 м. Голландские понтонёры генерала Эбле с 26 по 28 ноября работают в ледяной воде; переправа идёт по двум мостам.",
+    "text": "26 ноября с 13 часов Великая армия начинает переправу у Студянки. Голландские понтонёры генерала Эбле с 26 по 28 ноября работают в ледяной воде; переправа идёт по двум мостам.",
     "provenance": {
      "sourceId": "lieutenant-colonel-r-mi-scar-e5a826",
-     "citationDetail": "с. 17–18: « le 26 dès 13 heures »; « Les pontonniers néerlandais du général Eblé, travaillant dans l'eau glacée pendant les journées du 26 au 28 novembre »; « la Bérézina n'y est large que de 20 mètres et profonde de 2 »",
+     "citationDetail": "с. 17–18: « le 26 dès 13 heures »; « Les pontonniers néerlandais du général Eblé, travaillant dans l'eau glacée pendant les journées du 26 au 28 novembre »",
      "certainty": "S"
     },
     "timeLabel": "с 13:00"
