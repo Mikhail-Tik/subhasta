@@ -74,7 +74,7 @@
 погода и температура — по дневным записям исследовательской базы с датой и источником (`CLAUDE.md` §8), без выдумок.
 
 ### L-0 Короткий аудит живого мира (только чтение), затем первые задачи
-- status: claimed
+- status: done · `eb9bbd2a`
 - owner: codex-opus · 2026-12-22 UTC
 - branch: `codex-opus/L-0-living-audit`
 - files: `audit/codex-opus.md` (дописать раздел L-0 к аудиту D-0; код не менять в этой задаче)
@@ -102,7 +102,9 @@
   зима отступления (Красный, Березина) — со снегом и морозной дымкой; без записи — пометка «реконструкция».
 
 ### L-4 P1 Люди и войска в движении (находки L0-3, L0-4)
-- status: open
+- status: claimed
+- owner: codex-opus · 2026-12-22 UTC
+- branch: `codex-opus/L-4-gait`
 - files: `field3d/room/people.ts` (общий), `field3d/crowd.ts`, `field3d/army.ts`, `field3d/drill.ts`, `field3d/life.ts`,
   `chrono/tests/people-walk.test.ts` (новый)
 - evidence: в сценах 1:1 колено гнётся на опорной ноге; разворот на 180° и начало шага — за один кадр во всех 16 сценах с идущими.

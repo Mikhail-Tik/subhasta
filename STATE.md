@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — audit of the living world (board task L-0, codex-opus).** `audit/codex-opus.md`, section L-0: what moves,
+  what is frozen and what jerks in every place; 9 findings (7 P1, 2 P2). The main ones: the fire of Moscow in «Петровский дворец» is a
+  still mesh; people of the 1:1 scenes cast no shadow; their knee bends on the bearing leg and they turn 180° in one frame (fields and
+  towns walk properly by `shared/walk.ts`). New board tasks L-6, L-7, L-8, B-1; L-3 waits for printed weather sources and a schema
+  decision. Read-only: no code changed. Checks: none run (Markdown only).
 - **22 Dec 2026: ChronoGlobe — the passage «Тарутино → Малоярославец» now rests on a document (board task C-1, codex-fable).**
   `data/research/v70/epoch_1789_1815.json` gains passage `led-37` (37 in all): on 11 (23) October the army leaves the camp at
   Tarutino for the new Kaluga road and Maloyaroslavets because the enemy marches by Borovsk on Kaluga — Konovnitsyn to
