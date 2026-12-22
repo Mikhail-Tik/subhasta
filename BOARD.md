@@ -349,7 +349,7 @@
 ---
 
 ## Полоса D — Скорость, надёжность, сборка
-Свободна для нового потока Claude (codex-opus заканчивает D-0 и переходит в полосу L).
+Владелец: поток Claude «Скорость и код» (с 22 дек; codex-opus сделал аудит D-0 и перешёл в полосу L).
 Файлы: `chrono/vite.config.ts`, `chrono/tools/**`, общие настройки тестов, `chrono/src/core/**` (кроме `whitelist.ts`,
 `validate.ts`), `chrono/src/globe/earth.ts`, `chrono/src/field3d/shared/quality.ts`, `field3d/room/{textures,surfaces,texworker}.ts`,
 `chrono/src/core/pictures.ts`. Подробности находок — `audit/2026-12-22/code.md`.
@@ -364,7 +364,9 @@
 - accept: находки P0/P1/P2 с замерами; каждая — с файлом:строкой и критерием.
 
 ### D-1 P0 Пуш в `main` ломает уже открытую вкладку показа
-- status: open
+- status: claimed
+- owner: Claude · поток «Скорость и код» · 2026-12-22 UTC
+- branch: `claude/D-1-keep-assets`
 - files: `chrono/tools/pack.mjs`
 - evidence: `tools/pack.mjs:46,51` удаляет старые файлы с хешем (`assets/`, `era/`, `world/`), а сайт пересобирается
   на каждый пуш; открытая вкладка получает 404 на следующей сцене.
@@ -392,7 +394,9 @@
 - accept: замер памяти GPU на 1920 и 2560; потеря контекста не воспроизводится за 20 минут прогона.
 
 ### D-5 P1 Вес первой загрузки и сцен
-- status: open
+- status: claimed
+- owner: Claude · поток «Скорость и код» · 2026-12-22 UTC
+- branch: `claude/D-5-split`
 - files: `chrono/vite.config.ts`, `chrono/tools/pack.mjs`
 - evidence: первый экран ≈ 1456 КБ при бюджете 1500 КБ; часть `timescenes` 667 КБ, и любая сцена тянет все 17.
 - accept: каждая сцена — своя часть; первый экран ≤ 1200 КБ; бюджет проверяется в `npm run check`.
@@ -440,19 +444,25 @@
 - accept: имя продукта и линия загрузки — в самой странице; ядро, реки и `globe/0.jpg` запрошены вместе со скриптом.
 
 ### D-13 P2 `walk` и `measure` по частям
-- status: open
+- status: claimed
+- owner: Claude · поток «Скорость и код» · 2026-12-22 UTC
+- branch: `claude/D-13-parts`
 - files: `chrono/tools/demo-walk.mjs`, `chrono/tools/measure.mjs`
 - evidence: `audit/codex-opus.md` п. 8 — `measure` за 25 мин не дошёл до конца и потерял все строки; `walk` — 4 мин 36 с.
 - accept: `--part i/n`; строка печатается сразу после замера; части вместе проверяют то же, что целое, пороги прежние.
 
 ### D-14 P2 Тесты без порога по часам
-- status: open
+- status: claimed
+- owner: Claude · поток «Скорость и код» · 2026-12-22 UTC
+- branch: `claude/D-14-clock`
 - files: `chrono/tests/textures.test.ts`, `chrono/tests/architecture.test.ts`, `chrono/tests/city.test.ts`
 - evidence: `textures.test.ts:27`, `architecture.test.ts:172` — 2500 мс при замере 1319 мс; `city.test.ts:44` — 15 000 мс.
 - accept: порог считается от эталонной работы в том же прогоне; замедление вчетверо тест ловит.
 
 ### D-15 P2 Лишний вес
-- status: open
+- status: claimed
+- owner: Claude · поток «Скорость и код» · 2026-12-22 UTC
+- branch: `claude/D-15-weight`
 - files: `chrono/tools/pack.mjs`, `globe/earth.ts`, `chrono/vite.config.ts`
 - evidence: `audit/codex-opus.md` п. 11 — `globe/2/` не читается, но занимает 4 из 185 файлов превью; `closeTiles` не вызывается
   (`earth.ts:42`); шесть портретов вшиты в `reading` текстом (`vite.config.ts:96`).
