@@ -57,6 +57,13 @@ const fence = (ax: number, az: number, bx: number, bz: number, h = 2.6, y = 0): 
 };
 
 const CATH = { x: 40, z: -10 }, BRIDGE_Z = -70, BANK = -105, FAR = -305;
+/* B-25: a market lane from the eye towards the cathedral — two close rows of stalls facing each other, 12 m apart, with their sellers
+   and buyers; s is metres along the lane from the eye, side +1 the row to the north-east, −1 to the south-west */
+const EYE = [-92, 34] as const;
+const LANE = (() => { const dx = CATH.x - EYE[0], dz = CATH.z - EYE[1], l = Math.hypot(dx, dz); return { dx: dx / l, dz: dz / l, nx: -dz / l, nz: dx / l }; })();
+const ROW_TURN = (Math.atan2(LANE.nx, LANE.nz) * 180) / Math.PI;   // the north-east row faces the lane (south-west)
+const lane = (s: number, off: number): [number, number] => [EYE[0] + LANE.dx * s + LANE.nx * off, EYE[1] + LANE.dz * s + LANE.nz * off];
+const STALL_S = [8, 10.3, 12.6, 14.9, 17.2, 21.8, 24.1, 26.4, 28.7, 31];
 
 const fabric: FabricPart[] = [
   /* the ground of the Trade Side, the far (Sofia) bank, the river's bed; sand along the water */
@@ -358,6 +365,23 @@ export const novgorod: RoomScene = {
       note: ours('Горожанка идёт по Михайловой улице.', 'Улица и её настил — НГБ VII, с. 7—8; одежда — общий тип, не сверена.', at('ngb7', 'с. 7—8')) },
     { id: 'woman-stall', space: 'torg', dress: 'rus-woman', pose: 'stand', at: [-30, 12], turn: 0, palette: [0x5a6a3a, 0xe3d8bf, 0x8a2a2a], height: 1.6,
       note: ours('Покупательница у ряда.', 'Торговые ряды — П. В. Лукин (2024); фигура — допущение.', at('lukin2024', 'аннотация', 'S')) },
+    /* B-25: the sellers behind their counters in the lane's two rows, the buyers before them, a water-carrier and a woman with
+       firewood walking down the lane */
+    ...([[1, 8, 'novgorod-merchant', 'talk'], [1, 12.6, 'rus-woman', 'work'], [1, 17.2, 'novgorod-merchant', 'stand'], [1, 26.4, 'rus-man', 'work'],
+      [-1, 10.3, 'rus-man', 'work'], [-1, 14.9, 'rus-woman', 'talk'], [-1, 21.8, 'novgorod-merchant', 'work'], [-1, 28.7, 'rus-man', 'stand']] as const)
+      .map(([side, s, dress, pose], i) => ({ id: `seller-${i + 1}`, space: 'torg', dress, pose, at: lane(s, side * 6.85), turn: side > 0 ? ROW_TURN : ROW_TURN + 180,
+        height: dress === 'rus-woman' ? 1.6 : 1.68 + (i % 3) * 0.04,
+        palette: ([[0x6a3a2a, 0xd8ccae, 0x8a6a2e], [0x7a5a3a, 0xe0d6bc, 0x9a2e22], [0x3e4a3a, 0xd2c4a0, 0x7a3a22], [0x5a4a36, 0xcfc2a0, 0x4a3a28]] as const)[i % 4] as [number, number, number],
+        note: ours('Торговец за прилавком в ряду.', 'Торговые ряды на Торгу — П. В. Лукин (2024); кто чем торговал у этих лавок и одежда — допущение, иконографией не сверено.', at('lukin2024', 'аннотация', 'S')) })),
+    ...([[1, 8, 'rus-woman', 'talk'], [1, 17.2, 'hanse-merchant', 'talk'], [-1, 14.9, 'rus-man', 'talk'], [-1, 21.8, 'rus-woman', 'carry']] as const)
+      .map(([side, s, dress, pose], i) => ({ id: `buyer-${i + 1}`, space: 'torg', dress, pose, at: lane(s, side * 4.75), turn: side > 0 ? ROW_TURN + 180 : ROW_TURN,
+        height: dress === 'rus-woman' ? 1.58 + i * 0.01 : 1.72, ...(pose === 'carry' ? { holds: 'basket' as const } : {}),
+        palette: ([[0x8a3a2a, 0xe6dcc4, 0x3a5a7a], [0x2f3b52, 0xcfc4ab, 0x6d4a2a], [0x6a5a40, 0xcbbf9e, 0x4a3a2a], [0x4a6a5a, 0xe3d8bf, 0x8a2a2a]] as const)[i] as [number, number, number],
+        note: ours(dress === 'hanse-merchant' ? 'Немецкий купец приценивается в ряду.' : 'Покупатель у прилавка.', 'Торг как место встречи новгородцев и иноземцев — П. В. Лукин (2022, 2024); фигура и одежда — допущение.', at('lukin2022', 'аннотация', 'S')) })),
+    { id: 'water-carrier', space: 'torg', dress: 'rus-man', pose: 'walk', holds: 'buckets', at: lane(30, 1.2), path: [lane(6, 1.2)], palette: [0x7a6a50, 0xd0c4a2, 0x3a2e20], height: 1.7,
+      note: ours('Водонос с вёдрами на коромысле идёт рядом.', 'Город стоит на Волхове (Е. Тянина, 2022); водонос и его путь — допущение.', at('tianina2022', 'аннотация', 'S')) },
+    { id: 'firewood', space: 'torg', dress: 'rus-woman', pose: 'carry', holds: 'firewood', at: lane(9, -1.6), path: [lane(33, -1.6)], palette: [0x5a4a6a, 0xe2d8c0, 0x8a3a2a], height: 1.6,
+      note: ours('Горожанка несёт дрова с Торга.', 'Торговые ряды — П. В. Лукин (2024); фигура — допущение.', at('lukin2024', 'аннотация', 'S')) },
     { id: 'paver', space: 'torg', dress: 'rus-man', pose: 'work', at: [46.8, 99.2], turn: 90, palette: [0x6a5a40, 0xcbbf9e, 0x4a3a2a],
       note: ours('Работник чинит настил улицы.', 'Улицу перемащивали каждые 10—30 лет (НГБ VII, с. 7—8); работа в этот день — допущение.', at('ngb7', 'с. 7—8')) },
     { id: 'rower-1', space: 'pier', dress: 'rus-man', pose: 'row', at: [-127, 20.6], turn: -90, depth: 0.9, palette: [0x7a6a50, 0xd0c4a2, 0x3a2e20],
@@ -388,6 +412,8 @@ export const novgorod: RoomScene = {
   clutter: [
     { kind: 'stall', at: [[-82, 10, 0], [-70, 10, 0], [-58, 10, 0], [-34, 8, 0], [-22, 8, 0], [-82, 44, 180], [-70, 44, 180], [-58, 44, 180], [-34, 46, 180], [-22, 46, 180], [-2, 46, 180], [-4, 8, 0]],
       note: ours('Торговые ряды.', 'На Торгу — торговая инфраструктура, лавки (П. В. Лукин, 2024); число и вид лавок — допущение.', at('lukin2024', 'аннотация', 'S')) },
+    { kind: 'stall', at: [1, -1].flatMap((side) => STALL_S.map((s): [number, number, number] => [...lane(s, side * 6), side > 0 ? ROW_TURN : ROW_TURN + 180])),
+      note: ours('Сомкнутый ряд лавок у входа на Торг.', 'Торговые ряды на Торгу — П. В. Лукин (2024); их число, вид и место — допущение.', at('lukin2024', 'аннотация', 'S')) },
     { kind: 'boat', at: [[-127, 20.6, 90, -0.95], [-125, 49.4, 90, -0.95], [-150, 8, 10, -0.95], [-140, 74, 170, -0.95], [-176, -40, 0, -0.95]],
       note: ours('Речные лодки у пристани.', 'Волхов — путь из Ильменя к Ладоге (ПВЛ; Е. Тянина, 2022); тип лодок — допущение. Морских коггов у пристани нет (см. «Чего нет»).', at('tianina2022', 'аннотация', 'S')) },
     { kind: 'jetty', at: [[-110, 74, 90], [-110, 112, 90]],
