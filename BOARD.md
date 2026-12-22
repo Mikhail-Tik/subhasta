@@ -536,7 +536,8 @@
 - status: claimed
 - owner: codex-opus · 2026-12-22 UTC
 - branch: `codex-opus/L-19-brooks`
-- files: новый `chrono/src/field3d/brook.ts`, `chrono/src/field3d/view.ts` (общий: замена одной сетки), `chrono/tests/brook.test.ts`
+- files: новый `chrono/src/field3d/brook.ts`, `chrono/src/field3d/trees.ts` (осока, деревья вне воды), `chrono/src/field3d/city.ts` и
+  `chrono/src/field3d/ground.ts` (дома не стоят в речке), `chrono/src/field3d/view.ts` (общий: замена одной сетки), `chrono/tests/brook.test.ts`
 - evidence: codex-opus, 22 дек: `field3d/view.ts:602` — все водотоки полей рисуются плоской лентой одного цвета `#2f4d68` шириной до 4 м,
   без света, берега и стыков; под Аустерлицем это чёрная ломаная нить, у Бородина так же нарисованы Колоча и Семёновский ручей.
 - accept: снимки Бородина и Аустерлица до и после с 60 м и с земли: вода отражает небо часа, у берега мокрая земля и осока, излучины
