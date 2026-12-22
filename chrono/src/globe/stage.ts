@@ -28,6 +28,7 @@ import { Pins, type PinSpec } from './pins';
 import { Ribbons } from './ribbons';
 import { Spots, spotsOf, type Spot } from './spots';
 import { EARTH_RADIUS_KM, PALETTE } from './tokens';
+import { Pace } from '../field3d/shared/quality';
 
 export interface StageOptions {
   textures: string; rivers: RiverData; labels: HTMLElement;
@@ -69,7 +70,6 @@ export class Stage {
   private readonly light: boolean;
   private width = 1; private height = 1;
   private renderScale = 1;
-  private slow = 0; private fast = 0;
   /* a change of the drawing's size clears the canvas: one more frame is owed, or a resting page would stay blank */
   private owed = false;
   /* the viewer's hand on the globe */
@@ -631,14 +631,15 @@ export class Stage {
    *  move between them); null lets it follow again. */
   holdScale(scale: number | null): void {
     this.held = scale;
-    if (scale !== null && scale !== this.renderScale) { this.renderScale = scale; this.resize(); this.owed = true; }
+    const want = scale ?? this.pacer.scale;   // let go: back to what the device's pace asks
+    if (want !== this.renderScale) { this.renderScale = want; this.resize(); this.owed = true; }
   }
   private held: number | null = null;
+  /* judged against the display's own refresh (field3d/shared/quality.ts, Pace): a 30 or 50 Hz projector is not a slow machine */
+  private readonly pacer = new Pace({ floor: .55, step: .12, up: .06, slowRun: 24, fastRun: 420 });
   private pace(dt: number): void {
-    if (dt <= 0 || dt > 0.25 || this.held !== null) return;
-    if (dt > 1 / 42) { this.slow++; this.fast = 0; } else if (dt < 1 / 57) { this.fast++; this.slow = Math.max(0, this.slow - 1); }
-    if (this.slow > 24 && this.renderScale > 0.55) { this.renderScale = Math.max(0.55, this.renderScale - 0.12); this.slow = 0; this.resize(); this.owed = true; }
-    else if (this.fast > 420 && this.renderScale < 1) { this.renderScale = Math.min(1, this.renderScale + 0.06); this.fast = 0; this.resize(); this.owed = true; }
+    if (this.held !== null || !this.pacer.sample(dt * 1000)) return;
+    this.renderScale = this.pacer.scale; this.resize(); this.owed = true;
   }
 
   /** The last frame's draw calls and triangles (a tile of the relief baked between two frames is not the frame's). */

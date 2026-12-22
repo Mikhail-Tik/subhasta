@@ -30,13 +30,73 @@ const fixed = (() => { try { return localStorage.getItem('cg-fixed-resolution') 
  *  Balanced's old budget on a GPU that cannot keep up, so a slow machine is no worse than before and a fast one is sharp. */
 export const DESKTOP_SHARP = { ratio: 1.25, pixels: 3_700_000 };
 
+/** The device's pace, judged against the display's own refresh, not against 60 Hz.
+
+    A frame is late when it comes a refresh after the one it was due on (more than 1.45 of the display's interval), so a projector
+    at 24, 30 or 50 Hz is not a slow machine. The display's interval is not given to a page: it is learned. It starts at 60 Hz;
+    a run of frames faster than that teaches a faster display (120, 144 Hz); and when late frames bring the resolution down, step by step
+    (12 frames each), and the frames come no sooner even at the floor (their median interval within 15 % of before), the interval
+    they keep is the display's own: the steps are given back and that interval is learned. So a steady 30 Hz panel costs about
+    1.6 s of a softer picture once, a 60 Hz panel that draws every second frame comes down until it draws every frame, and after a
+    dip the picture climbs back once the frames come on time again. Pure: it is told each interval and answers the scale. */
+export class Pace {
+  scale = 1;
+  interval = 1000 / 60;
+  private recent: number[] = [];
+  private slow = 0;
+  private fast = 0;
+  private probe: { start: number; before: number; frames: number } | null = null;
+  constructor(private readonly rule = { floor: .6, step: .1, up: .05, slowRun: 4, fastRun: 120 }) {}
+
+  /** One frame's interval in ms; true when the scale changed. */
+  sample(ms: number): boolean {
+    if (!(ms > 0) || ms > 250) return false;
+    const r = this.rule, recent = this.recent;
+    recent.push(ms);
+    if (recent.length > 90) recent.shift();
+    /* a faster display shows itself: most of the last frames came well under the interval held so far */
+    if (recent.length >= 30) {
+      const low = quantile(recent, .15);
+      if (low < this.interval * .85 && quantile(recent, .5) < this.interval * .9) this.interval = low;
+    }
+    const previous = this.scale;
+    if (this.probe && ++this.probe.frames >= 12) {
+      const now = quantile(recent.slice(-12), .5), p = this.probe;
+      if (now <= p.before * .85) this.probe = null;                       // fewer pixels brought the frames sooner: keep
+      else if (this.scale > r.floor) { this.scale = Math.max(r.floor, this.scale - r.step); p.frames = 0; }   // not yet: one more step
+      else {
+        /* at the floor and no sooner: the frames come at the display's pace (or the work is not the pixels); the steps are given back */
+        this.interval = Math.max(this.interval, now);
+        this.scale = p.start;
+        this.probe = null; this.slow = 0; this.fast = 0;
+      }
+      return this.scale !== previous;
+    }
+    if (this.probe) return false;
+    const late = ms > this.interval * 1.45, onTime = ms <= this.interval * 1.2;
+    this.slow = late ? this.slow + 1 : Math.max(0, this.slow - 1);
+    this.fast = onTime ? this.fast + 1 : 0;
+    if (this.slow >= r.slowRun && this.scale > r.floor) {
+      this.probe = { start: this.scale, before: quantile(recent.slice(-Math.max(4, Math.min(12, r.slowRun))), .5), frames: 0 };   // the late frames that started it
+      this.scale = Math.max(r.floor, this.scale - r.step);
+      this.slow = 0;
+    } else if (this.fast >= r.fastRun && this.scale < 1) {
+      this.scale = Math.min(1, this.scale + r.up);
+      this.fast = 0;
+    }
+    return this.scale !== previous;
+  }
+}
+const quantile = (xs: number[], q: number): number => {
+  const s = [...xs].sort((a, b) => a - b);
+  return s[Math.min(s.length - 1, Math.floor(q * s.length))]!;
+};
+
 export class Resolution {
   readonly tier: Tier;
   readonly cpu: boolean;
   readonly sharp: boolean;
   scale = 1;
-  private slow = 0;
-  private fast = 0;
 
   constructor(q: Quality, software: boolean, touch: boolean) {
     this.cpu = q === 'auto' && software;
@@ -50,20 +110,11 @@ export class Resolution {
     return Math.min(dpr, profile.ratio, Math.sqrt(pixels / (width * height)));
   }
 
-  /** Sample intervals between submitted frames, including GPU back pressure.
-   * Recover slowly at vsync, even on panels that cannot tick faster than 60 Hz. */
+  /** Sample intervals between submitted frames, including GPU back pressure: judged against the display's own refresh (Pace). */
   sample(ms: number): boolean {
-    if (ms <= 0 || fixed) return false;
-    this.slow = ms > 18 ? this.slow + 1 : Math.max(0, this.slow - 1);
-    this.fast = ms <= 17 ? this.fast + 1 : 0;
-    const previous = this.scale;
-    if (this.slow >= 4) {
-      this.scale = Math.max(.6, this.scale - .1);
-      this.slow = 0;
-    } else if (this.fast >= 120) {
-      this.scale = Math.min(1, this.scale + .05);
-      this.fast = 0;
-    }
-    return this.scale !== previous;
+    if (fixed || !this.pace.sample(ms)) return false;
+    this.scale = this.pace.scale;
+    return true;
   }
+  private readonly pace = new Pace();
 }

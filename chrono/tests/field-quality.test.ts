@@ -20,12 +20,16 @@ it('ignores a single stall, reduces sustained load, and recovers slowly at 60Hz'
     r.sample(90);
     r.sample(16.67);
     expect(r.scale).toBe(1);
-    for (let i = 0; i < 40; i++) r.sample(33);
-    expect(r.scale).toBe(.6);
-    for (let i = 0; i < 119; i++) r.sample(16.67);
-    expect(r.scale).toBe(.6);
-    expect(r.sample(16.67)).toBe(true);
-    for (let i = 0; i < 1200; i++) r.sample(16.67);
+    /* sustained load: each frame takes two refreshes of a 60 Hz display until the picture is small enough to fit in one
+       (a load that fewer pixels do not lighten is the display's pace, not load: tests/frame-pace.test.ts) */
+    for (let i = 0; i < 80; i++) r.sample(r.scale > .75 ? 33.33 : 16.67);
+    expect(r.scale).toBeLessThanOrEqual(.75);
+    expect(r.scale).toBeGreaterThanOrEqual(.6);
+    const low = r.scale;
+    for (let i = 0; i < 100; i++) r.sample(16.67);
+    expect(r.scale).toBeLessThan(1);
+    expect(r.scale).toBeLessThanOrEqual(low + .05 + 1e-9);   // slowly: one small step at most in a hundred frames
+    for (let i = 0; i < 1500; i++) r.sample(16.67);
     expect(r.scale).toBe(1);
   }
 });
