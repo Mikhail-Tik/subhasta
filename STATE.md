@@ -18,6 +18,21 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v83 (22 Dec 2026): ChronoGlobe — 1:1 scene «Тарутино: огни для посла», 23 Sept (5 Oct) 1812, dusk (BOARD B-0; Claude, thread
+  «Погружение в сцены 1812 года»).** `3e91814`, docs `e04c5f9`. Kutuzov waits in Tarutino for Napoleon's envoy Lauriston; the army is
+  told to light «множество огней» so the camp looks like 200,000 men. Sources read on the scan's page images: Mikhailovsky-Danilevsky,
+  part 3 (1840), pp. 19–21 (the camp on the Nara, the roads to Tula and Kaluga), 74–80 (23 Sept, from Prince Volkonsky's account:
+  «Который теперь час?», the fires, kasha and songs, Kutuzov's first uniform, Lauriston at 10½ pm, Napoleon's letter «Moscou, le
+  3 octobre», «мир и перемирие»), 124–132 (camp life), 217 (6 Oct); Viskovatov part 18 (Moscow militia, plates 2527–2528); Zhukovsky,
+  *Стихотворения* vol. 1 (1835) pp. 221, 289. Warning for every lane: in M.-D. part 3 `*_page_numbers.json` is wrong after the
+  inserted maps (leaf 136 is printed p. 128, the json says 129) — check the printed number on the leaf image. Nine things in hand
+  (watch, kettle over a fire that lights the militia, nagaika, camp plan, dividers, Napoleon's letter, sheepskin, militia cap with
+  its brass cross, Zhukovsky's verses), quest «Посол Наполеона», eggs. Schema 2.11 (under the author's full autonomy of 21 Dec):
+  clutter `campfire` (burns day and night, a pool of firelight) and `shalash`. Dusk in all 1:1 scenes outdoors (`room/index.ts`):
+  after sunset the sky stays deep blue to −12°, the sky's reflected light and the ambient turn dark blue — no more black sky over a
+  daylit ground. Militia figures wear `peasant-18c` in grey until B-3 (`people.ts` is held by L-9). Files: `data/eras/timemachine/
+  tarutino-1812.ts`, `field3d/room/shapes/tarutino.ts`, `streets.ts`, `room/index.ts`, `types/sandbox.ts`, all scene files (2.11),
+  `data/research/tarutino-1812/research.md`. Checks: tsc, vitest 792 passed, pack, walk clean; looked at 1920 and 1440.
 - **22 Dec 2026: ChronoGlobe — the epoch's captions read true in any order (board task C-3, P0, Claude, lane «Тексты, источники и права»).**
   `9d42180`. Austerlitz opens «Ровно через год после коронации Наполеона» (no more «Год спустя» after Ulm and Trafalgar); the abdication at
   Fontainebleau is dated 6 April 1814 in its own words. The Swiss campaign: St Gotthard 13 (24) September, «а наутро» the Devil's Bridge, the
