@@ -29,7 +29,7 @@ import { Ribbons } from './ribbons';
 import { Spots, spotsOf, type Spot } from './spots';
 import { OPEN_ALL, Threads } from './threads';
 import { EARTH_RADIUS_KM, PALETTE } from './tokens';
-import { Pace } from '../field3d/shared/quality';
+import { Pace, SizeLater } from '../field3d/shared/quality';
 import { diveAt, lowOver, springStep } from './flight';
 
 export interface StageOptions {
@@ -438,6 +438,8 @@ export class Stage {
   }
 
   draw(frame: Frame, dt: number, keep: Box[]): void {
+    /* a new size asked for by the last frame's pace (or held) takes effect here, before this frame is drawn (D-23) */
+    if (this.sizeLater.take()) this.resize();
     this.owed = false;
     this.easeHand(dt);
     this.stepIntro(frame, dt);
@@ -694,14 +696,15 @@ export class Stage {
   holdScale(scale: number | null): void {
     this.held = scale;
     const want = scale ?? this.pacer.scale;   // let go: back to what the device's pace asks
-    if (want !== this.renderScale) { this.renderScale = want; this.resize(); this.owed = true; }
+    if (want !== this.renderScale) { this.renderScale = want; this.sizeLater.ask(); this.owed = true; }
   }
   private held: number | null = null;
+  private readonly sizeLater = new SizeLater();
   /* judged against the display's own refresh (field3d/shared/quality.ts, Pace): a 30 or 50 Hz projector is not a slow machine */
   private readonly pacer = new Pace({ floor: .55, step: .12, up: .06, slowRun: 24, fastRun: 420 });
   private pace(dt: number): void {
     if (this.held !== null || !this.pacer.sample(dt * 1000)) return;
-    this.renderScale = this.pacer.scale; this.resize(); this.owed = true;
+    this.renderScale = this.pacer.scale; this.sizeLater.ask(); this.owed = true;
   }
 
   /** The last frame's draw calls and triangles (a tile of the relief baked between two frames is not the frame's). */

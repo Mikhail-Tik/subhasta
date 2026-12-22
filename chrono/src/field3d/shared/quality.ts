@@ -124,3 +124,13 @@ export class Resolution {
   }
   private readonly pace = new Pace();
 }
+
+/** A change of the drawing's size waits for the start of the next frame (D-23): resizing a canvas clears it, so a resize asked for
+ *  after a frame is drawn — by the pace, which learns from that frame — would leave the screen blank until the frame after. */
+export class SizeLater {
+  private due = false;
+  /** the drawing's size is to change */
+  ask(): void { this.due = true; }
+  /** at the start of a frame, before anything is drawn: true once after an ask */
+  take(): boolean { const d = this.due; this.due = false; return d; }
+}

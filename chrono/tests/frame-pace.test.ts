@@ -79,3 +79,25 @@ describe('no more than about 60 frames a second, whatever the panel (main.ts dra
   });
   it('a refresh that comes a little early is still drawn at 60 Hz', () => expect(drawn(60, 1.5)).toBeGreaterThan(59));
 });
+
+/* D-23: a change of the drawing's size asked for after a frame is drawn (the pace learns from that frame) takes effect at the start
+   of the next frame, before it is drawn: a resize clears the canvas, and after the drawing it would leave the screen blank */
+describe('the size of the drawing changes before a frame, never after it', () => {
+  it('in one frame the canvas is never resized after it is drawn', async () => {
+    const { SizeLater } = await import('../src/field3d/shared/quality');
+    const gate = new SizeLater(), log: string[] = [];
+    let slow = 0;
+    const frame = (): void => {
+      log.push('start');
+      if (gate.take()) log.push('resize');
+      log.push('render');
+      if (++slow % 3 === 0) gate.ask();   /* the pace, after the frame, asks for fewer pixels now and then */
+    };
+    for (let i = 0; i < 12; i++) frame();
+    const frames = log.join(' ').split('start').filter(Boolean).map((f) => f.trim().split(' '));
+    for (const f of frames) expect(f.indexOf('resize') === -1 || f.indexOf('resize') < f.indexOf('render')).toBe(true);
+    expect(frames.filter((f) => f.includes('resize')).length).toBe(3);
+    expect(gate.take()).toBe(true);   /* the last ask waits for the next frame */
+    expect(gate.take()).toBe(false);
+  });
+});
