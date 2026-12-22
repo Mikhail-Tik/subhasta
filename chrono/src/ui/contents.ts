@@ -7,6 +7,7 @@ import { formatDual, formatDualDay } from '../core/calendar';
 import type { EraIndex } from '../core/era';
 import { roman } from './format';
 import { loadScenes } from '../core/scenes';
+import { controlsOf } from '../field3d/shared/keys';
 
 export interface ContentsActions {
   /** the film to the start of a chapter */
@@ -200,25 +201,7 @@ export class Contents {
     const how = this.section('Как смотреть');
     jump('Как смотреть', () => how);
     const coarse = matchMedia('(pointer: coarse)').matches;
-    how.append(this.keys('На глобусе', [
-      ['Осмотреться', coarse ? 'проведите пальцем вбок; отпустите — камера вернётся к фильму' : 'тяните глобус; отпустите — камера вернётся к фильму'],
-      ['Ближе, дальше', coarse ? 'щипок двумя пальцами' : 'Ctrl + колесо или щипок на трекпаде'],
-      ['По фильму', coarse ? 'проведите пальцем вверх или вниз; линия времени внизу' : 'колесо или линия времени внизу; пробел — пуск и пауза'],
-      ['Камера', 'справа: глобус, театр войны или земля; следовать за полководцем или колонной'],
-    ]), this.keys('На земле 1:1', [
-      /* the shared eye of every place (field3d/shared/eye.ts) and the field's hand (field3d/view.ts): until the shared table of
-         keys (board task F-7) these lines are kept by hand — change them with the eye */
-      ['Осмотреться', coarse ? 'ведите пальцем по картине' : 'тяните мышью по картине или стрелки ← →'],
-      ['Над полем', coarse ? 'щипок — ближе, дальше; двумя пальцами — сдвинуть поле' : 'колесо — ближе, дальше; правой кнопкой или с Shift — сдвинуть поле'],
-      ['Встать на землю', `${coarse ? '' : 'F или '}кнопка «Встать на землю» внизу; ${coarse ? 'двойное касание' : 'двойной щелчок'} по земле — подлететь туда по дуге и встать на высоте глаз; «Подняться» — обратно вверх`],
-      ['Идти', coarse
-        ? 'коснитесь земли — пойдёте туда шагом'
-        : 'щелчок по земле — идти туда; W и S или ↑ ↓ — вперёд и назад, A и D — шаг вбок; Shift — бегом (3,2\u00a0м/с вместо 1,4)'],
-      ...(coarse ? [] : [['Лететь', 'F — взлететь над местом и сесть обратно; пробел — выше, C — ниже, колесо — высота; на земле колесо меняет объектив'] as [string, string]]),
-      ['Взять в руки', `в сценах 1:1 — ${coarse ? 'коснитесь' : 'E или щелчок по'} золотой точке: вещь в руках можно повернуть и прочитать о ней`],
-      ['Время', `${coarse ? '' : 'пробел — пуск и пауза; '}×¼ … ×60 — скорость часов боя; ‹ › — фазы боя${coarse ? '' : ' (PageUp, PageDown)'}`],
-      ['Экран', `${coarse ? '' : 'Esc — закрыть лист; '}«Только поле» — убрать всё, кроме земли${coarse ? '' : '; H — проектор: крупно, для класса'}`],
-    ]));
+    how.append(this.keys('На глобусе', howTo('globe', coarse)), this.keys('На земле 1:1', howTo('ground', coarse)));
   }
 
   private section(title: string, note?: string): HTMLElement {
@@ -242,4 +225,15 @@ export class Contents {
     box.append(dl);
     return box;
   }
+}
+
+/** «Как смотреть»: the rows of the shared table of keys (field3d/shared/keys.ts) — what a scene's «Управление» and the pilot's guide
+ *  show, in the same words. On the globe, the table's rows and the camera's chip (a button, not a key). At 1:1, a field's rows, then
+ *  what only a scene of the time machine has (things in hand, its button of flight), said to be for the scenes; and the field's
+ *  «Только поле» (a button). */
+export function howTo(where: 'globe' | 'ground', coarse: boolean): [string, string][] {
+  if (where === 'globe') return [...controlsOf('globe', coarse), ['Камера', 'справа: глобус, театр войны или земля; следовать за полководцем или колонной']];
+  const field = controlsOf('field', coarse), seen = new Set(field.map(([what]) => what));
+  const scene = controlsOf('scene', coarse).filter(([what]) => !seen.has(what)).map(([what, how]): [string, string] => [what, `в сценах 1:1 — ${how}`]);
+  return [...field, ...scene, ['Только поле', 'кнопка «Только поле» — убрать всё, кроме земли']];
 }
