@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v95 (22 Dec 2026): ChronoGlobe — L-15, snow on the globe by the date and the place** (codex-opus; code `b2339b99`, docs `d6b1b798`).
+  A chapter's one mood had laid snow on Madrid in May. `core/season.ts`: `snowLine(day of the year)`, `coldOf(lat, lng)` (the mild
+  Atlantic, the mountains), `sceneSnow` — the mood brings the line down to its scene only in a season when snow can lie there; the
+  same numbers go to the globe's shader (`SNOW_GLSL`). `core/frame.ts`: `air.snowLine`, and the ice in the colours follows the cover.
+  The line is an assumption of ours, no source is claimed for it. No change of the schema or the data; `tests/season.test.ts` (5).
+  Picture `audit/2026-12-22/img/l15-season.jpg`. Checks: tsc, vitest 1024, pack, walk clean (first screen 1492 KB of 1500).
 - **22 Dec 2026, night: ChronoGlobe — the rule of three nearly whole; one spelling per name (board C-10 second batch, C-14 part, lane C, Claude).**
   `276473f`, `1f726f1`, `f19c3cc` (docs `96c0fc6`). 13 more voices in `data/research/v76/rule_of_three_1812.json`: Cathcart's
   Borodino dispatch in the Gazette, the Order in Council of 13 Oct 1812, «Rejected Addresses» and two London prints; Madison to
