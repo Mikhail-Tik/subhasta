@@ -145,7 +145,7 @@ const skyline: Feature = {
 const GARDENERS = 'Садовники на рассвете — допущение: большой барочный сад требовал ухода, но кто работал в нём утром 19 августа 1759 года, не записано. Платье — простой суконный кафтан по крою кафтана ок. 1750 года (The Metropolitan Museum of Art, 11.51.2), без парика; рубахи и камзола без кафтана у фигур пока нет — это приближение.';
 
 export const viennaBelvedere1759: RoomScene = {
-  schemaVersion: '2.13',
+  schemaVersion: '2.14',
   id: 'vienna-belvedere-1759',
   place: 'Вена',
   title: 'Вена с террасы Бельведера',

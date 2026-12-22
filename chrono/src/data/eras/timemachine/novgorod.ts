@@ -156,7 +156,7 @@ const fabric: FabricPart[] = [
 blocks.push(blockAt(CATH.x + 2, CATH.z, 28, 16), blockAt(96, -100, 14, 9), [-43.8, -36.2, -32.8, -26], [-47.4, -46.6, -31.4, -25.6], [4.6, 7.4, 59.3, 60.7], [26.8, 33.2, 84.8, 91.2]);
 
 export const novgorod: RoomScene = {
-  schemaVersion: '2.13',
+  schemaVersion: '2.14',
   id: 'novgorod-1270',
   place: 'Великий Новгород',
   title: 'Торг и Ярославово дворище',

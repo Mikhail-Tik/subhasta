@@ -166,7 +166,7 @@ const SOLDIER = () => [at('viskovatov-10', 'рис. 1314 «Гренадер, 180
 const VILLAGE = 'Допущение по облику подмосковной деревни: описания Филей 1812 года и плана деревни мы не нашли.';
 
 export const fili1812: RoomScene = {
-  schemaVersion: '2.13',
+  schemaVersion: '2.14',
   id: 'fili-1812',
   place: 'Фили',
   title: 'Фили: оставить Москву, сберечь армию',

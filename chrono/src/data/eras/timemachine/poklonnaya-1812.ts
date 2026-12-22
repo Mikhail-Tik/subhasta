@@ -125,7 +125,7 @@ const STAFF = FIGURE + 'Мундир генерала — по мундиру д
 const STAFF_AT = () => at('musee-general', 'Inv. Ca 14; P 601.1');
 
 export const poklonnaya1812: RoomScene = {
-  schemaVersion: '2.13',
+  schemaVersion: '2.14',
   id: 'poklonnaya-1812',
   place: 'Москва',
   title: 'Поклонная гора: Москва без ключей',

@@ -3,7 +3,10 @@
    Что держит сцену. Утро 17 сентября, «вся эта столица показалась ему огромным огненным смерчем» и слова «Ceci nous présage de grands
    malheurs!» — у Сегюра (т. II, с. 55); бегство из Кремля — у него же (с. 50—55) и у Михайловского-Данилевского (ч. 2, с. 543—544);
    колебания — поход на Петербург, письмо к Александру — у Сегюра (с. 56—58). Пушкин видит «Петровский замок, окружён своей дубравой»
-   (гл. VII, XXXVII). Лагерь IV корпуса у дворца — по Лабому (база картриджа).
+   (гл. VII, XXXVII). Лагерь IV корпуса у дворца — по Лабому (1814): 13-я и 15-я дивизии стали вокруг дворца стеречь Петербургскую
+   дорогу (с. 190); на рассвете 17-го по ней тянутся погорельцы, сами впряжённые в телеги (с. 214); четыре дня «дождь лил потоками»,
+   люди, лошади и повозки стоят биваком в поле, лошади привязаны под деревьями, солдаты наряжены в московскую добычу, лагерь —
+   «ярмарка», едят с фарфора, пьют из серебра (с. 221—223). Страницы сверены по сканy 22 декабря 2026 года.
 
    Исследование — data/research/petrovsky-1812/research.md (22 декабря 2026 года). Облик дворца в 1812 году мы по источнику не
    сверили: дворец — схема. Какие кварталы горели в то утро, не установлено: очаги — тип, а не карта пожара; Кремль стоит, его сберёг
@@ -82,6 +85,27 @@ const MOSCOW: SkylineItem[] = [
 const TABLE = { x: 3.4, z: 2.6, h: 0.74 };
 const facing = (from: [number, number], to: [number, number]) => (Math.atan2(-(to[0] - from[0]), -(to[1] - from[1])) * 180) / Math.PI;
 const TOWN: [number, number] = [70, 75];
+/* the Petersburg road past the palace towards Moscow (bearing ≈ 125°), about 40 m south-west of it; its course is ours */
+const ROAD_DIR: V2 = [Math.sin(125 * D2R), -Math.cos(125 * D2R)];
+const onRoad = (t: number, side = 0): V2 => [-61 + ROAD_DIR[0] * t - ROAD_DIR[1] * side, -5 + ROAD_DIR[1] * t + ROAD_DIR[0] * side];
+const ROAD_TURN = (Math.atan2(-ROAD_DIR[0], -ROAD_DIR[1]) * 180) / Math.PI;     // a thing facing down the road towards Moscow
+/* the refugees' cart on the road, facing away from the town; its shafts towards −z of its own turn */
+const CART = onRoad(78, 1.2), CART_TURN = ROAD_TURN + 180;
+const ahead = (d: number, side = 0): [number, number] => {
+  const a = (CART_TURN * Math.PI) / 180, f: V2 = [-Math.sin(a), -Math.cos(a)];
+  return [CART[0] + f[0] * d - f[1] * side, CART[1] + f[1] * d + f[0] * side];
+};
+/* the horse line under the limes, to the left of the way to the town (so that the town stays open to the eye), the horses on
+   its far side facing the trees; the bivouac fires in the field towards the town */
+const LIME0: V2 = [20, -8], LIME1: V2 = [46, 9];
+const LIMES: V2[] = Array.from({ length: 7 }, (_, i) => [LIME0[0] + ((LIME1[0] - LIME0[0]) * i) / 6, LIME0[1] + ((LIME1[1] - LIME0[1]) * i) / 6 + (i % 2) * 0.5]);
+const HORSES: [number, number, number][] = Array.from({ length: 9 }, (_, i) => {
+  const u = (i + 0.4) / 9, dx = LIME1[0] - LIME0[0], dz = LIME1[1] - LIME0[1], L = Math.hypot(dx, dz), n: V2 = [dz / L, -dx / L];
+  return [LIME0[0] + dx * u + n[0] * 2.2, LIME0[1] + dz * u + n[1] * 2.2, (Math.atan2(n[0], n[1]) * 180) / Math.PI + ((i * 37) % 21) - 10];
+});
+const FIRES: V2[] = [[24, 34], [36, 27], [49, 40], [31, 50], [62, 31], [45, 60], [74, 54], [18, 63], [-4, 52], [58, 72], [86, 40], [30, 78]];
+const MESS = { x: 7.6, z: 8.4 };
+const BUNDLE = ahead(-3.6, 1.9);
 const fabric: FabricPart[] = [
   { kind: 'box', at: [0, -0.06, 0], size: [500, 0.05, 500], material: 'grass' },
   /* the palace behind, north-west: a long body, a drum and dome over its middle, a round tower at either end (a scheme) */
@@ -101,12 +125,13 @@ const fabric: FabricPart[] = [
 ];
 
 const FIGURE = 'Фигура эпохи, не портрет: лица не изображены. ';
+const REFUGEE = FIGURE + 'Одежда горожанина — по типу эпохи, наше допущение. ';
 const GUARD = FIGURE + 'Пеший гренадер Старой гвардии — по записи Музея армии и статье Ж.-Ф. Брюна. Караул у дворца — наше допущение. ';
 const GUARD_AT = () => [at('musee-grenadier', 'текст о манекене', 'S'), at('brun-garde', 'разделы о медвежьей шапке и униформе', 'S')];
 const STAFF = FIGURE + 'Мундир генерала — по мундиру дивизионного генерала 1800 года из Музея армии; кто стоял с Наполеоном в то утро, источники не перечисляют. ';
 
 export const petrovsky1812: RoomScene = {
-  schemaVersion: '2.13',
+  schemaVersion: '2.14',
   id: 'petrovsky-1812',
   place: 'Москва',
   title: 'Петровский дворец: Москва в огне',
@@ -123,7 +148,7 @@ export const petrovsky1812: RoomScene = {
     'Ф.-П. де Сегюр, т. II, с. 53—55; путь из Кремля — Михайловский-Данилевский, ч. 2, с. 543—544.',
     at('segur-1826', 't. II, p. 53–55'), at('md-1840', 'ч. 2, с. 543–544')),
   spaces: [
-    { id: 'court', name: 'Перед Петровским дворцом', kind: 'yard', bounds: [-22, 22, -22, 22], ceiling: 14,
+    { id: 'court', name: 'Перед Петровским дворцом', kind: 'yard', bounds: [-30, 48, -24, 50], ceiling: 14,
       blocks: [[TABLE.x - 0.7, TABLE.x + 0.7, TABLE.z - 0.7, TABLE.z + 0.7]],
       eye: [-7.5, 1.7, -5.2], aim: [40, 3, 38], fov: 52, doors: [] },
   ],
@@ -139,6 +164,8 @@ export const petrovsky1812: RoomScene = {
       'Какие кварталы горели утром 17 сентября, по часам не установлено: очаги огня — тип, а не карта пожара. Кремль стоит: его сберёг батальон гвардии (Сегюр, с. 58).',
       'Ветер записан без направления («vent d\'équinoxe» у Сегюра): дым наклонён к северо-западу по нашему допущению.',
       'Дубрава вокруг дворца — по Пушкину; её деревья, их число и места наши.',
+      'Петербургская дорога идёт мимо дворца к Москве (Сегюр, т. II, с. 53; Лабом, с. 190); её ход в сцене — наш.',
+      'Лагерь — по Лабому (с. 190, 221—223): биваки в поле, лошади под деревьями, повозки. Число костров, лошадей и их места — наши.',
     ],
   },
   items: [
@@ -198,6 +225,34 @@ export const petrovsky1812: RoomScene = {
       detail: once('Медвежья шапка — «ourson»: теоретически из медвежьего меха, к концу Империи её шили и из козьего.',
         'Ж.-Ф. Брюн, статья о гвардии (Fondation Napoléon, 2025), перевод редакции.', at('brun-garde', 'раздел о медвежьей шапке', 'S')),
     },
+    {
+      id: 'plate', name: 'Фарфор и серебро', shape: 'petr-plate', space: 'court', at: [MESS.x, 0, MESS.z], turn: 200,
+      lenses: ['society', 'history'], feel: 'clay',
+      caption: once('В поле, под дождём, солдат «ел с фарфоровых тарелок, пил из серебряных сосудов»: всё это принесено из Москвы.',
+        'Э. Лабом, 1814, с. 223, перевод редакции; тарелка, стакан и барабан вместо стола — наши.', at('labaume-1814', 'p. 223')),
+      detail: once('Лагерь «походил уже не на армию, а на большую ярмарку»: каждый солдат, «превратившись в купца», продавал за бесценок драгоценные вещи.',
+        'Э. Лабом, с. 223, перевод редакции. Ходить в город запрещали, но солдаты возвращались к Кремлю и рылись под развалинами (с. 222—223).',
+        at('labaume-1814', 'p. 222–223')),
+      action: { verb: 'Опрокинуть стакан', done: 'Серебро в тарелке', states: 2 },
+    },
+    {
+      id: 'tallcap', name: 'Высокая шапка', shape: 'petr-tallcap', space: 'court', at: [MESS.x + 0.9, 0, MESS.z - 0.5], turn: 30,
+      lenses: ['art', 'society'], feel: 'cloth',
+      caption: once('Солдаты в лагере одеты по-татарски, по-казацки, по-китайски: кто в польской шапке, кто в высокой шапке персов, башкир или калмыков.',
+        'Э. Лабом, с. 222, перевод редакции; эта шапка, её мех и сукно — наши.', at('labaume-1814', 'p. 222')),
+      detail: once('Наряды взяты в Москве: от дождя солдаты надели то, что прежде продавалось на московском базаре.',
+        'Э. Лабом, с. 222, пересказ.', at('labaume-1814', 'p. 222')),
+      action: { verb: 'Перевернуть', done: 'Красная подкладка', states: 2 },
+    },
+    {
+      id: 'bundle', name: 'Узел погорельца', shape: 'petr-bundle', space: 'court', at: [BUNDLE[0], 0, BUNDLE[1]], turn: 15,
+      lenses: ['society', 'history'], feel: 'cloth',
+      caption: once('На рассвете по дороге тянутся жители: на плохих телегах везут всё, что спасли из сгоревших домов.',
+        'Э. Лабом, с. 214, перевод редакции; что лежит в узле — наше.', at('labaume-1814', 'p. 214')),
+      detail: once('Лошадей у них отняли солдаты: мужчины и даже женщины сами тащат телеги, а на телегах лежат больная мать или разбитый параличом старик.',
+        'Э. Лабом, с. 214, перевод редакции.', at('labaume-1814', 'p. 214')),
+      action: { verb: 'Развязать узел', done: 'Всё, что спасли', states: 2 },
+    },
   ],
   quest: {
     title: 'Пожар Москвы',
@@ -223,6 +278,9 @@ export const petrovsky1812: RoomScene = {
     { id: 'scythes', item: 'letter', title: '«Это скифы!»',
       reveal: once('Накануне, в Кремле, у окна: «Какое страшное зрелище! Это они сами! Сколько дворцов! Какая решимость! Это скифы!»',
         'Ф.-П. де Сегюр, т. II, с. 50, перевод редакции; один рассказчик.', at('segur-1826', 't. II, p. 50')) },
+    { id: 'masquerade', item: 'tallcap', title: 'Маскарад и похороны',
+      reveal: once('«Наша армия походила на карнавал; потому потом и говорили, что отступление, начавшееся маскарадом, кончилось похоронами».',
+        'Э. Лабом, с. 222, перевод редакции.', at('labaume-1814', 'p. 222')) },
   ],
   horizon: {
     then: once('После Бородина и совета в Филях русская армия оставила Москву. В день вступления неприятеля в Замоскворечье показался дым, потом пламя.',
@@ -242,8 +300,8 @@ export const petrovsky1812: RoomScene = {
   },
   sametime: [
     { id: 'camp', date: '1812-09-17', place: 'Лагерь IV корпуса у дворца',
-      line: once('Вокруг дворца стоит лагерь 13-й и 15-й дивизий IV корпуса; зарево города каждую ночь освещает палатки.',
-        'Э. Лабом, с. 190, 217 — по базе картриджа 1812 года (S).', at('labaume-1814', 'p. 190, 217', 'S')) },
+      line: once('Вокруг дворца стали 13-я и 15-я дивизии IV корпуса — стеречь Петербургскую дорогу; зарево Москвы каждую ночь освещает их лагерь.',
+        'Э. Лабом, с. 190 и 217, перевод редакции.', at('labaume-1814', 'p. 190, 217')) },
     { id: 'kremlin', date: '1812-09-16', place: 'Кремль',
       line: once('Накануне в Кремле: «Огонь в Кремле!» — горит Арсенальная башня, балайщики на железных крышах сметают хлопья огня.',
         'Ф.-П. де Сегюр, т. II, с. 50—52, перевод редакции.', at('segur-1826', 't. II, p. 50–52')) },
@@ -255,7 +313,7 @@ export const petrovsky1812: RoomScene = {
     { id: 'wind', space: '*', gain: 0.55, note: ours('Сильный ветер.', '«Vent d\'équinoxe… redoublait de violence» — Сегюр, т. II, с. 51 (о вечере 16-го); утро 17-го — наше допущение; звук синтезирован.',
       at('segur-1826', 't. II, p. 51')) },
     { id: 'fire', space: 'court', gain: 0.18, note: ours('Далёкий гул пожара.', 'На таком расстоянии слышен ли пожар, источники не говорят; звук синтезирован.') },
-    { id: 'crowd', space: 'court', gain: 0.22, note: ours('Голоса лагеря вокруг дворца.', 'Лагерь IV корпуса у дворца — Лабом, с. 190 (S); звук синтезирован.', at('labaume-1814', 'p. 190', 'S')) },
+    { id: 'crowd', space: 'court', gain: 0.22, note: ours('Голоса лагеря вокруг дворца.', 'Лагерь IV корпуса у дворца — Лабом, с. 190; звук синтезирован.', at('labaume-1814', 'p. 190')) },
   ],
   sources: [
     { id: 'segur-1826', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'Philippe-Paul de Ségur', year: 1826,
@@ -269,8 +327,9 @@ export const petrovsky1812: RoomScene = {
       title: 'Евгений Онегин. Роман в стихах. 3-е изд. Берлин: B. Behr\'s Buchhandlung, 1874',
       url: 'https://archive.org/details/pushkin-evgeny-onegin-.-1874-bmk-brz', note: 'Строфа дана в современной орфографии.' },
     { id: 'labaume-1814', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'Eugène Labaume', year: 1814,
-      title: 'Relation circonstanciée de la campagne de Russie. Paris: C. L. F. Panckoucke, 1814 (кн. V)',
-      url: 'https://archive.org/details/relationcircons00laba', note: 'Места о лагере у дворца — по базе картриджа 1812 года, в этой сессии не перечитывались.' },
+      title: 'Relation circonstanciée de la campagne de Russie. Paris: C. L. F. Panckoucke, 1814 (кн. V—VI)',
+      url: 'https://archive.org/details/relationcircons00laba',
+      note: 'Лабом — капитан-географ штаба IV корпуса. Страницы 190, 214, 217, 221—223 сверены по сканy. Цитаты — в переводе редакции.' },
     { id: 'europeana-martens', sourceType: 'archival_doc', host: 'library', authorOrInstitution: 'Landesarchiv Baden-Württemberg, Hauptstaatsarchiv Stuttgart; Europeana',
       title: 'Christian von Martens. «Petrowskoi Palast bei Moskau, in welchem Napoleon während des Brandes wohnte», Vorderansicht; Aquarell, 7.10.1812. J 56 Bü 5 (CC BY 3.0)',
       url: 'https://www.europeana.eu/item/542/item_COSZ3N5QPGFHLI5N3RXLCS6F52Z5TMWE', note: 'Прочитана запись Europeana; само изображение не открывалось.' },
@@ -296,6 +355,11 @@ export const petrovsky1812: RoomScene = {
       url: 'https://www.1812panorama.ru/virtual/maloiarosl.html' },
   ],
   view: 'garden',
+  roads: [
+    { line: [onRoad(-160), onRoad(0), onRoad(60), onRoad(140), onRoad(320)], width: 10, surface: 'dirt', ruts: true,
+      note: yes('Петербургская дорога: дворец стоит на ней в одном лье от Москвы; IV корпус поставлен здесь «стеречь большую Петербургскую дорогу».',
+        at('segur-1826', 't. II, p. 53'), at('labaume-1814', 'p. 190')) },
+  ],
   groves: [
     { tree: 'oak', area: { bounds: [-120, -40, -160, 40], count: 60, seed: 31 }, height: 20,
       note: once('Дубрава вокруг дворца.', 'Пушкин, «Евгений Онегин», гл. VII, XXXVII: «окружён своей дубравой»; деревья, их число и места наши.',
@@ -303,12 +367,33 @@ export const petrovsky1812: RoomScene = {
     { tree: 'oak', area: { bounds: [-40, 120, -160, -60], count: 50, seed: 33 }, height: 19,
       note: ours('Дубы к северу и востоку от дворца.', 'По Пушкину — «дубрава»; места наши.') },
     { tree: 'birch', at: [[16, -18], [-18, 14], [21, -12]], height: 15, note: ours('Берёзы у двора.', 'Наше допущение.') },
+    { tree: 'lime', at: LIMES, height: 15,
+      note: once('Липы, под которыми привязаны лошади.', 'У штабов вокруг загородных дворцов «все лошади были привязаны под акациями или липами» — Э. Лабом, с. 222, перевод редакции; эти липы и их места наши.',
+        at('labaume-1814', 'p. 222')) },
   ],
   clutter: [
-    { kind: 'tent', at: [[-30, 24, 20], [-24, 34, 10], [-14, 40, 30], [34, -30, 0], [44, -22, 15], [52, -12, 25]],
-      note: once('Палатки лагеря IV корпуса.', 'Лагерь 13-й и 15-й дивизий IV корпуса у Петровского дворца — Лабом, с. 190 (по базе картриджа, S); места палаток наши.',
-        at('labaume-1814', 'p. 190', 'S')) },
-    { kind: 'cart', at: [[-20, 18, 60], [28, -26, 120]], note: ours('Обозные телеги.', 'Наше допущение.') },
+    { kind: 'tent', at: [[34, -30, 0], [44, -22, 15]],
+      note: ours('Палатки штаба.', 'Лабом пишет, что войска стояли биваком в поле (с. 221—222), а штабы — в садах при дворцах (с. 222); эти две палатки — наше допущение.',
+        at('labaume-1814', 'p. 221–222')) },
+    { kind: 'campfire', at: FIRES.map(([x, z], i): [number, number, number] => [x, z, i * 47]), scale: 1.1,
+      note: once('Бивачные огни IV корпуса в поле.', 'Дождь «лил потоками», домов у дворца мало: «люди, лошади и повозки стояли биваком посреди полей» — Э. Лабом, с. 221—222, перевод редакции. Костры и их места — наши.',
+        at('labaume-1814', 'p. 221–222')) },
+    { kind: 'horse', at: HORSES,
+      note: once('Лошади под липами.', '«Все лошади были привязаны под акациями или липами» — Э. Лабом, с. 222, перевод редакции; их масть, число и места — наши.',
+        at('labaume-1814', 'p. 222')) },
+    { kind: 'horse', at: [[-24, 30, 130], [52, 46, 40], [40, 58, 250], [68, 38, 300], [20, 46, 200]],
+      note: ours('Лошади у биваков.', 'Люди, лошади и повозки стояли биваком в поле — Э. Лабом, с. 221—222; эти лошади наши.', at('labaume-1814', 'p. 221–222')) },
+    { kind: 'cart', at: [[CART[0], CART[1], CART_TURN]],
+      note: once('Телега погорельцев на дороге.', '«Мужчины и даже женщины сами тащили телеги»: лошадей у них отняли солдаты — Э. Лабом, с. 214, перевод редакции; телега наша.',
+        at('labaume-1814', 'p. 214')) },
+    { kind: 'crate', at: [[MESS.x - 1.1, MESS.z + 0.6, 20], [MESS.x + 1.6, MESS.z + 1.1, 70]],
+      note: once('Ящики с московской добычей у костра.', 'Солдаты возвращались из города «нагруженные съестным и товарами» — Э. Лабом, с. 223, перевод редакции; ящики наши.',
+        at('labaume-1814', 'p. 223')) },
+    { kind: 'campfire', at: [[MESS.x + 0.4, MESS.z + 2.4, 0]],
+      note: ours('Костёр у столика из барабана.', 'Наше допущение по описанию лагеря у Лабома (с. 221—223).', at('labaume-1814', 'p. 221–223')) },
+    { kind: 'cart', at: [[-22, 6, 60], [28, -26, 120], [56, 35, 10], [27, 57, 300], [80, 48, 200]],
+      note: once('Повозки лагеря.', '«Люди, лошади и повозки стояли биваком посреди полей» — Э. Лабом, с. 221—222, перевод редакции; повозки и их места наши.',
+        at('labaume-1814', 'p. 221–222')) },
     { kind: 'barrel', at: [[-8.5, 9.2, 0], [-7.9, 9.8, 0]], note: ours('Бочонки у караула.', 'Наше допущение.') },
   ],
   smoke: [[-28, 0.2, 30], [40, 0.2, -24]],
@@ -327,6 +412,24 @@ export const petrovsky1812: RoomScene = {
     })),
     { id: 'sentry', space: 'court', dress: 'fr-guard-grenadier', pose: 'walk', at: [-12, 9], path: [[-12, 9], [10, 12]], height: 1.76,
       note: ours('Часовой обходит двор.', GUARD, ...GUARD_AT()) },
+    /* the refugees on the road at daybreak: two men in the shafts, one pushing behind, one resting with his bundle (Labaume, p. 214) */
+    ...([[2.7, -0.42], [2.7, 0.42], [-1.9, 0]] as [number, number][]).map(([d, side], i) => {
+      const [x, z] = ahead(d, side);
+      return { id: `refugee-${i + 1}`, space: 'court', dress: 'peasant-18c' as const, pose: 'work' as const, at: [x, z] as [number, number], turn: CART_TURN,
+        height: 1.66 + i * 0.04,
+        note: once('Погорельцы сами тащат свою телегу.', REFUGEE + '«Солдаты отняли у них лошадей»: люди сами впрягаются в телеги — Э. Лабом, с. 214, перевод редакции.', at('labaume-1814', 'p. 214')) };
+    }),
+    { id: 'refugee-4', space: 'court', dress: 'peasant-18c', pose: 'carry', holds: 'bundle', at: ahead(-3.1, 2.7), turn: CART_TURN - 140, height: 1.7,
+      note: once('Погорелец с узлом.', REFUGEE + '«Без крова, без помощи эти несчастные бродили по полям, укрывались в лесах» — Э. Лабом, с. 214, перевод редакции.', at('labaume-1814', 'p. 214')) },
+    { id: 'seller', space: 'court', dress: 'fr-guard-grenadier', pose: 'talk', at: ahead(-3.4, 4.0), turn: facing(ahead(-3.4, 4.0), ahead(-3.1, 2.7)), height: 1.75,
+      note: once('Солдат продаёт погорельцу его же добро.', FIGURE + 'Победители Москвы «продавали у них на глазах вещи, взятые из их же домов» — Э. Лабом, с. 214, перевод редакции. Продавцами у Лабома были солдаты IV корпуса; мундир гренадера гвардии здесь — приближение.', at('labaume-1814', 'p. 214'), ...GUARD_AT()) },
+    /* soldiers at their fire by the drum laid as a table */
+    ...[0, 1, 2].map((k) => {
+      const a = 2.2 + k * 1.5, x = MESS.x + 0.4 + Math.cos(a) * 1.4, z = MESS.z + 2.4 + Math.sin(a) * 1.4;
+      return { id: `mess-${k + 1}`, space: 'court', dress: 'fr-guard-grenadier' as const, pose: (k === 1 ? 'stand' : 'sit') as 'stand' | 'sit', at: [x, z] as [number, number],
+        turn: facing([x, z], [MESS.x + 0.4, MESS.z + 2.4]), height: 1.72 + k * 0.03,
+        note: ours('Солдаты у своего костра.', GUARD + 'Едят с фарфора и пьют из серебра, принесённых из города, — Э. Лабом, с. 223; эти люди и их костёр наши.', at('labaume-1814', 'p. 223'), ...GUARD_AT()) };
+    }),
   ],
   gaps: [
     'Лица не изображены: Наполеон, генералы и гренадеры — фигуры эпохи, не портреты.',
@@ -334,7 +437,8 @@ export const petrovsky1812: RoomScene = {
     'Очаги пожара — тип, а не карта: какие кварталы горели утром 17 сентября, не установлено. Кремль цел: его сберёг батальон гвардии.',
     'Кто поджигал Москву, в сцене не решается: Сегюр пишет о поджигателях по приказу русских начальников, Михайловский-Данилевский — о пожаре, «возжённом Русскими», и о грабеже армии Наполеона. Мы приводим их слова как их слова.',
     'Направление ветра и наклон дыма — наше допущение.',
-    'Лагерь IV корпуса у дворца — по Лабому через базу картриджа; его страницы в этой сессии не перечитывались (отметка S).',
-    'Лошадей нет: движок их пока не строит.',
+    'Лабом пишет, что все четыре дня «дождь лил потоками» (с. 221): дождя сцена пока не показывает — погоды по дням в сценах ещё нет.',
+    'Женщин, детей и больных на телегах, о которых пишет Лабом (с. 214), сцена не показывает.',
+    'Гренадеры гвардии стоят здесь и за солдат IV корпуса: мундиров линейной пехоты у фигур пока нет.',
   ],
 };

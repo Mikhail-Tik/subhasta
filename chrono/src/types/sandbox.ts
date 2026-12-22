@@ -18,7 +18,9 @@
    Tarutino camp; additive. Schema 2.13 (22 Dec 2026): the Guard horse artillery of 1812 (Viskovatov, part 16, p. 19; plates 2189 and
    2190): a gunner (`guard-horse-gunner-1812`: the dark-green double-breasted coat with black collar and cuffs, red straps, the kiver
    of 1812 with its tall white plume, dark-green trousers with red stripes, the pouch belt, the sabre) and an officer
-   (`guard-horse-officer-1812`), for Kozen's guns at Maloyaroslavets; additive. A module
+   (`guard-horse-officer-1812`), for Kozen's guns at Maloyaroslavets; additive. Schema 2.14 (22 Dec 2026): a horse among the
+   streets' things (`horse`: standing at rest in a halter, its coat by its place, the head nodding and the tail swishing), for the
+   camps, staffs and carts of 1812; additive. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
    src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
@@ -29,8 +31,8 @@
 
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
-/** The schema of the time machine's scenes: 2.13 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
-export const ROOM_SCHEMA_VERSION = '2.13' as const;
+/** The schema of the time machine's scenes: 2.14 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
+export const ROOM_SCHEMA_VERSION = '2.14' as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -289,7 +291,9 @@ export type Clutter = 'cart' | 'barrel' | 'amphora' | 'stele' | 'lantern' | 'tor
   | 'boat' | 'longship' | 'cog' | 'cross' | 'bench' | 'well' | 'bollard' | 'fence' | 'tent' | 'bell'
   | 'ship' | 'anchor' | 'cannon' | 'jetty' | 'cartwheel' | 'stall'
   /* 2.11: a bivouac fire (its flames burn by day and night) and a soldiers' shelter of boughs and straw */
-  | 'campfire' | 'shalash';
+  | 'campfire' | 'shalash'
+  /* 2.14: a horse standing at rest in a halter (its coat by its place; the head nods, the tail swishes) */
+  | 'horse';
 export interface Scatter {
   kind: Clutter;
   /** [x, z] or [x, z, turn°] or [x, z, turn°, y] (a thing on a terrace or afloat) */
