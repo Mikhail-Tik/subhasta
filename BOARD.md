@@ -1209,10 +1209,10 @@
 - accept: снимок «Парижа» 19 (31) марта 1814 года без прямой границы на море.
 
 ### D-21 P1 Запас первого экрана снова ≈ 4 КБ (1496 из 1500)
-- status: claimed
+- status: done · `89eccbb2` (эпоха; сборка `0383d8fd`), `84c068ed` (описания земель; сборка `868a0ffd`): первый экран 1496 → 1448 КБ, запас 52 КБ
 - owner: Claude · поток «Скорость и код» · 2026-12-22 UTC
 - branch: `claude/D-21-epoch-shelf`
-- files: `chrono/vite.config.ts`, `chrono/src/core/shelves.ts`, `chrono/src/core/era.ts` (только где берётся `epoch`), тест в `chrono/tests/shelves.test.ts`
+- files: `chrono/vite.config.ts`, `chrono/src/core/shelves.ts`, `chrono/src/core/era.ts` (где берутся `epoch` и описания земель), тест в `chrono/tests/shelves.test.ts`
 - evidence: `walk` на `main` 22 дек вечером: первый экран 1496 КБ при бюджете 1500; ядро картриджа 317 КБ растёт с каждым
   текстом. Эпоха (нити и переходы «привело к», ≈ 19 КБ) читается только «Связями» и читальным залом, а они и так ждут все полки.
 - plan: эпоха уходит из ядра на полку `synchrony`; `ix.epoch` появляется, когда полка прочитана. Тексты эпохи (C-14) не трогаю.

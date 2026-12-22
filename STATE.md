@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v91.5 (22 Dec 2026): ChronoGlobe — D-21, room on the first screen: 1496 → 1448 KB** (Claude, «Скорость и код»; code `89eccbb2`, `84c068ed`; docs `0383d8fd`, `868a0ffd`).
+  Two things the first frame never reads left the cartridge's core for shelves (core 317 → 267 KB): the epoch (threads and
+  passages «привело к») rides on the grid's shelf `synchrony` — «Связи», the pauses and the reading room already wait for it, and
+  `ix.epoch` is null until it is read; the grounds' manifests keep in the core what the globe and «О проекте» read (name, files,
+  grid, origin, the heights' scale, the licence's own words) and the rest — how a ground was measured, its marks, statistics, the
+  description of its source — rides on `battles`, which every way onto a ground waits for, and is put back into the same manifests
+  (`core/shelves.ts` `splitGrounds`/`putGrounds`). Budget not raised: 52 KB of room for the lanes' growth. Checks: tsc, vitest 1055,
+  pack, walk clean (full, twice).
 - **v98 (22 Dec 2026): ChronoGlobe — B-8, Lomonosov's hearth laid brick by brick** (Claude, thread «Погружение в сцены 1812 года»;
   code `1e127f6c`, docs `dbb345ca`). `field3d/room/props.ts` `hearth`: the platform and the three furnaces of the 1745 legend are now
   brickwork in the kit itself — each brick a quad 2 mm proud of a lime core (26 × 6.5 cm faces, 1.1 cm joints, running bond, three
