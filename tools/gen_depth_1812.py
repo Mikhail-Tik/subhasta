@@ -830,6 +830,12 @@ if os.path.isdir(V63):
 for ev in chronicle:
     if any(b['id'] == ev['id'] for b in battles): ev['battleId'] = ev['id']
 
+# the screen's own words (data/research/v72/screen_ru.json, tools/screen_1812.py): history in Russian, the reading notes off the screen
+_spec = __import__('importlib.util').util.spec_from_file_location('screen_1812', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'screen_1812.py'))
+SCREEN = __import__('importlib.util').util.module_from_spec(_spec); _spec.loader.exec_module(SCREEN)
+for _kind, _list in (('chronicle', chronicle), ('people', people), ('equipment', equipment), ('uniforms', uniforms), ('arms', arms), ('battles', battles), ('forces', forces)):
+    log.append('screen words over %s: %d' % (_kind, SCREEN.apply(_kind, _list)))
+
 def save(name, value):
     with open(os.path.join(ERA, name), 'w', encoding='utf-8') as f:
         json.dump(value, f, ensure_ascii=False, indent=1); f.write('\n')

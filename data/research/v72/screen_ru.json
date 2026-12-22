@@ -1,0 +1,643 @@
+{
+ "chronicle": {
+  "gorodechna": {
+   "text": {
+    "ru": "Тормасов, «вдвое слабее противника», бился с 9 до 22 часов и ночью отошёл к Кобрину, опасаясь обхода. По В. В. Ададурову, 12 августа у Подубни «саксонцы нанесли поражение русским», а 13-го австрийская артиллерия ударила по русскому бивуаку у Городечны."
+   }
+  },
+  "mir": {
+   "text": {
+    "ru": "8–10 июля казаки Платова раз за разом устраивали засады передовым польским уланам Жерома.",
+    "cite": "«Platov's cossacks ambushed Jerome's advanced Polish lancers on 8, 9 and 10 July»"
+   }
+  },
+  "saltanovka": {
+   "text": {
+    "ru": "Корпус Раевского сдерживал Даву достаточно долго, чтобы армия Багратиона ушла к Смоленску."
+   }
+  },
+  "ostrovno": {
+   "text": {
+    "ru": "Остерман-Толстой сражался с Мюратом у Островно, затем Коновницын задержал французов ещё на день; 27 июля Барклай оставил Витебск."
+   }
+  },
+  "polotsk-1": {
+   "text": {
+    "ru": "Первое сражение под Полоцком закончилось отходом Витгенштейна."
+   }
+  },
+  "valutina-gora": {
+   "text": {
+    "ru": "Схватки у Валутиной Горы и Гедеонова закончились без решительного итога; русские отошли."
+   }
+  },
+  "shevardino": {
+   "text": {
+    "ru": "5 сентября бои шли у Шевардинского редута и соседних деревень — накануне Бородина."
+   }
+  },
+  "borodino": {
+   "text": {
+    "ru": "Сражение началось 7 сентября около 6 часов и длилось около 15 часов. Армия Кутузова «сумела достойно выдержать мощный натиск наполеоновских войск», а «Наполеон итогами битвы был разочарован». Для России это нравственная и политическая победа."
+   }
+  },
+  "torchin": {
+   "text": {
+    "ru": "После боя австрийский корпус отходил, избегая столкновений."
+   }
+  },
+  "voronovo": {
+   "text": {
+    "ru": "Пехота и артиллерия отошли через Вороновское дефиле; Милорадович сдерживал преследование кавалерией, и противник не наседал."
+   }
+  },
+  "spas-kupl": {
+   "text": {
+    "ru": "21 сентября (3 октября) у Спас-Купли войска Милорадовича бились с войсками Мюрата."
+   }
+  },
+  "tarutino": {
+   "text": {
+    "ru": "Французы были вынуждены отступить, их преследовали до Спас-Купли; главные силы Кутузов в дело не вводил."
+   }
+  },
+  "polotsk-2": {
+   "text": {
+    "ru": "Русские, усиленные ополчением, превосходили французов почти впятеро.",
+    "cite": "«by almost five to one»"
+   }
+  },
+  "smoliany": {
+   "text": {
+    "ru": "Виктор попытался атаковать войска Витгенштейна у Смолян.",
+    "cite": "«Victor attempted an attack on Wittgenstein's men near Smoliany»"
+   }
+  },
+  "borisov": {
+   "text": {
+    "ru": "11 (23) ноября к Борисову подошёл авангард Удино; 12 (24) ноября Чичагов, «переоценив силы противника», отвёл около 30 тысяч войск за Березину."
+   }
+  },
+  "vilkomir": {
+   "text": {
+    "ru": "Арьергард Кульнева двенадцать часов сражался с наступавшими войсками Удино."
+   }
+  },
+  "klyastitsy": {
+   "text": {
+    "ru": "«С большими потерями французы отошли к Полоцку». Клястицы — «первая бесспорная русская победа» 1812 года."
+   }
+  },
+  "vilna": {
+   "text": {
+    "ru": "8–9 декабря через Вильну шли остатки Великой армии; 10 декабря в город вошли русские, а 12-го торжественно въехал Кутузов.",
+    "cite": "«triumphant entrance»"
+   }
+  },
+  "chashniki": {
+   "text": {
+    "ru": "Под Чашниками в бою было и ополчение: в 6-й дружине контужен подполковник Розиниус."
+   }
+  },
+  "vitebsk-nov": {
+   "text": {
+    "ru": "Бои за Витебск шли в октябре — ноябре 1812 года; в них сражалось и ополчение."
+   }
+  }
+ },
+ "people": {
+  "kutuzov": {
+   "born": {
+    "ru": "по всей видимости, 5 (16) сентября 1747, место не установлено"
+   },
+   "died": {
+    "ru": "16 (28) апреля 1813, Бунцлау, Пруссия (ныне Болеславец, Польша)",
+    "cite": "«died, on 28 April, 1813»"
+   },
+   "posts/4/post": {
+    "ru": "произведён в генерал-фельдмаршалы — 30 августа (11 сентября) 1812",
+    "cite": "«on 11 September 1812»"
+   },
+   "posts/5/post": {
+    "ru": "орден Св. Георгия 1-й степени — 12 (24) декабря 1812",
+    "cite": "«on 24 December, 1812»"
+   }
+  },
+  "bagration": {
+   "died": {
+    "ru": "12 (24) сентября 1812, село Сима Юрьев-Польского уезда Владимирской губернии"
+   }
+  },
+  "davout": {
+   "born": {
+    "ru": "10 мая 1770, Бургундия",
+    "cite": "«10 May 1770»"
+   },
+   "died": {
+    "ru": "1 июня 1823",
+    "cite": "«1 June 1823»"
+   },
+   "role": {
+    "ru": "Вёл 1-й корпус через всю кампанию 1812 г.; в июле принял южное крыло армии вместо Жерома Бонапарта. Одержал небольшую победу под Могилёвом, сражался под Смоленском. В ноябре, после тяжёлого поражения у Фёдоровского под Вязьмой, его корпус сменили в арьергарде отступавшей армии.",
+    "cite": "«Fiodoroivskoy»"
+   }
+  },
+  "ney": {
+   "born": {
+    "ru": "10 января 1769, Саарлуи",
+    "cite": "«10 janvier 1769»"
+   },
+   "died": {
+    "ru": "7 декабря 1815, Париж: расстрелян у Обсерватории",
+    "cite": "«près de l'observatoire»"
+   },
+   "rank": {
+    "ru": "маршал Франции, герцог Эльхингенский; князь Московский — титул дан после кампании 1812 г."
+   }
+  },
+  "eugene": {
+   "born": {
+    "ru": "1781 (по другим данным — 1783)"
+   },
+   "died": {
+    "ru": "1824"
+   },
+   "rank": {
+    "ru": "дивизионный генерал, вице-король Италии"
+   }
+  },
+  "poniatowski": {
+   "died": {
+    "ru": "19 октября 1813, река Эльстер у Лейпцига",
+    "cite": "«19 October [1813]»"
+   },
+   "rank": {
+    "ru": "дивизионный генерал, командующий польскими войсками"
+   }
+  },
+  "oudinot": {
+   "role": {
+    "ru": "Командуя 2-м корпусом, одержал в августе 1812 г. ряд успехов под Полоцком; в ноябре проявил «самое восхитительное мужество», открыв армии переправу через Березину.",
+    "cite": "«Pulutsk»"
+   }
+  },
+  "macdonald": {
+   "born": {
+    "ru": "17 ноября 1765, Седан (Арденны)",
+    "cite": "«17 novembre 1765»"
+   },
+   "died": {
+    "ru": "1840 — источники расходятся (25 или 7 сентября), замок Курсель-ле-Руа",
+    "cite": "«25 September, 1840»; «7 septembre 1840»"
+   }
+  },
+  "schwarzenberg": {
+   "role": {
+    "ru": "Командовал австрийским корпусом на правом крыле армии вторжения; взял Слуцк и Пинск и искусно маневрировал против армии Чичагова. После переправы через Березину сдерживал русских Ланжерона, прикрывая отход.",
+    "cite": "«Sloutsch», «Prinsk»"
+   }
+  },
+  "wittgenstein": {
+   "born": {
+    "ru": "5 января 1769",
+    "cite": "«5 January, 1769»"
+   },
+   "died": {
+    "ru": "11 июня 1843, Львов",
+    "cite": "«11 June 1843»"
+   }
+  },
+  "barclay": {
+   "born": {
+    "ru": "1761"
+   },
+   "died": {
+    "ru": "14 мая 1818 (ст. ст.), Инстербург, близ Кёнигсберга (в пути)"
+   }
+  },
+  "platov": {
+   "born": {
+    "ru": "6 августа 1751 (ст. ст.), Старочеркасская станица на Дону"
+   },
+   "died": {
+    "ru": "3 января 1818 (ст. ст.); похоронен в Новочеркасске"
+   }
+  },
+  "tormasov": {
+   "born": {
+    "ru": "1752"
+   },
+   "died": {
+    "ru": "1819"
+   }
+  },
+  "napoleon": {
+   "figure/parts/0/text": {
+    "ru": "В будни — мундир конных егерей гвардии: зелёный, на алой подкладке; воротник, отвороты фалд и выпушки «того же цвета». Так его называют и счета портного.",
+    "cite": "«habits verts de chasseur à cheval»"
+   }
+  },
+  "alexander-i": {
+   "born": {
+    "ru": "12 (23) декабря 1777, Санкт-Петербург",
+    "cite": "«23 December, 1777»"
+   },
+   "figure/parts/0/text": {
+    "ru": "Высокого роста, прекрасен в юности, величествен в летах мужества. Во что он был одет в 1812 году, источники не говорят, поэтому фигура не раскрашена."
+   }
+  }
+ },
+ "equipment": {
+  "fr-musket-1777": {
+   "description": {
+    "ru": "Однозарядное кремнёвое ружьё, заряжаемое с дула, с гладким стволом и втульчатым штыком. Замок склонен к осечкам.",
+    "cite": "«Fusil à silex à un coup, à chargement par la bouche et à canon lisse (sans rayures internes)»; «baïonnette à douille»"
+   },
+   "usedBy": {
+    "ru": "Французская пехота всех родов: главное оружие пехотинца на протяжении всех войн Революции и Первой империи.",
+    "cite": "«utilisé pendant la longue période des guerres de la Révolution et du Premier Empire»; «l'arme principale du fantassin»"
+   }
+  },
+  "fr-4pdr": {
+   "description": {
+    "ru": "Полевое орудие: снятое с передка, его ставят на позицию, и прислуга заряжает его.",
+    "cite": "«Une fois dételée de son avant-train, la pièce est mise en batterie et chargée par ses servants»"
+   }
+  },
+  "fr-12pdr": {
+   "description": {
+    "ru": "Бронзовая 12-фунтовая полевая пушка системы Грибоваля работы литейщика Крюси (Страсбург). Музей датирует её 21 сентября 1811 г., описание той же записи — 1813 годом. После Второй мировой войны пушку вернули во Францию: в собрание она поступила 10 марта 1950 г.",
+    "cite": "«manufactured in 1813»; «restitution»"
+   }
+  },
+  "fr-cannon-1792-kremlin": {
+   "description": {
+    "ru": "Бронзовая пушка, отлитая в Париже в 1792 г."
+   },
+   "usedBy": {
+    "ru": "Трофей 1812 года из собрания Музеев Московского Кремля; описан в книге В. Р. Новосёлова «Поверженные боги войны. Трофейные артиллерийские орудия Отечественной войны 1812 года» (М., 2012)."
+   }
+  },
+  "it-howitzer-1804-kremlin": {
+   "description": {
+    "ru": "Бронзовый гаубичный ствол с собственным именем «Миллезимо», отлит в Турине в 1804 г.",
+    "cite": "«Millezimo»"
+   },
+   "usedBy": {
+    "ru": "Трофейная артиллерия 1812 года (по книге В. Р. Новосёлова, М., 2012)."
+   }
+  },
+  "fr-8pdr": {
+   "description": {
+    "ru": "Короткая пушка малого калибра для полевой службы. Восьмифунтовые пушки ставили и в крепостях, на особых лафетах.",
+    "cite": "«de petits calibres»; «Les canons (de 8, 12 et 16 livres de calibre) sont placés sur des affûts spécifiquement conçus»"
+   },
+   "usedBy": {
+    "ru": "Полевая артиллерия системы Грибоваля."
+   }
+  },
+  "fr-howitzer-6in": {
+   "description": {
+    "ru": "Шестидюймовая гаубица полевой артиллерии системы Грибоваля."
+   },
+   "usedBy": {
+    "ru": "Полевая артиллерия системы Грибоваля. После Империи, по королевскому ордонансу 30 января 1815 г., 6- и 8-дюймовые гаубицы заменили 24-фунтовой.",
+    "cite": "«excepté les obusiers de 6 et 8 pouces, remplacés par l'obusier de 24»; «l'ordonnance royale du 30 janvier 1815»"
+   }
+  },
+  "fr-6pdr-an-xi": {
+   "description": {
+    "ru": "Шестифунтовая пушка системы XI года."
+   },
+   "usedBy": {
+    "ru": "В 1810 г. артиллерийский комитет частично вернулся к системе Грибоваля, но сохранил из системы XI года гаубицу и 6-фунтовую пушку, к которой был привязан Наполеон.",
+    "cite": "«Seuls l'obusier et le canon de 6 livres (auquel Napoléon Ier est attaché)»"
+   }
+  },
+  "fr-howitzer-24-an-xi": {
+   "description": {
+    "ru": "24-фунтовая гаубица системы XI года."
+   },
+   "usedBy": {
+    "ru": "Сохранена комитетом в 1810 г. вместе с 6-фунтовой пушкой; после 1815 г. заменила 6- и 8-дюймовые гаубицы Грибоваля.",
+    "cite": "«Seuls l'obusier et le canon de 6 livres»; «excepté les obusiers de 6 et 8 pouces, remplacés par l'obusier de 24»"
+   }
+  },
+  "fr-sabre-klingenthal-1812-kremlin": {
+   "description": {
+    "ru": "Сталь, дерево, железо; ковка, гравировка, резьба. Опубликована в каталоге собрания Музеев Московского Кремля: В. Р. Новосёлов, «Европейское холодное оружие X–XX веков» (М., 2019).",
+    "cite": "«Steel, wood, iron»; «Forging, engraving, carving»; «V.R. Novosyolov. European Edged Weapons of the 10th - 20th centuries. Moscow 2019»"
+   },
+   "usedBy": {
+    "ru": "Изготовлена на императорской фабрике в Клингентале. Кому принадлежала сабля и как попала в собрание, неизвестно.",
+    "cite": "«Imperial Factory of Klingenthal»; «Germany, Klingenthal»"
+   }
+  }
+ },
+ "arms": {
+  "fr-line-infantry": {
+   "role": {
+    "ru": "Пехота — части, сражающиеся в пешем строю. Против кавалерии она строит каре, а в наступлении идёт колоннами со штыком наперевес, как 8000 французских пехотинцев при Ваграме.",
+    "cite": "«L'arme de l'infanterie regroupe les unités militaires qui combattent à pied»; «Le carré est une formation tactique défensive utilisée par l'infanterie, pour repousser une charge de cavalerie»; «8000 fantassins français, baïonnette au canon, formés en colonnes»"
+   }
+  },
+  "fr-light-infantry": {
+   "role": {
+    "ru": "Рассыпной стрелковый бой ведут обычно лёгкие войска, развёртываясь перед фронтом своих частей.",
+    "cite": "«souvent pratiquée par des troupes légères qui se déploient devant le front des troupes»"
+   }
+  },
+  "fr-heavy-cavalry": {
+   "role": {
+    "ru": "Кавалерия сражается в конном строю, и её атака — не беспорядочный бросок, а наступательный манёвр по эскадронам. При Бородине Наполеон велел тяжёлой кавалерии атаковать редуты — дело, которое обычно поручали пехоте.",
+    "cite": "«qui combattent à cheval»; «La charge de cavalerie n'est pas une grande ruée en avant, mais une manœuvre offensive organisée par escadrons»; «Napoléon donne l'ordre à sa cavalerie lourde d'attaquer les redoutes»; «traditionnellement dévolu[e] à l'infanterie»"
+   }
+  },
+  "fr-artillery": {
+   "role": {
+    "ru": "Артиллерия объединяет тяжёлое оружие — пушки, мортиры и гаубицы. Наполеон сводил орудия в большие батареи: при Ваграме он собрал батарею из ста пушек.",
+    "cite": "«L'arme de l'artillerie regroupe l'ensemble des armes lourdes (canons, mortiers, obusiers)»; «décide de rassembler une batterie de cent canons»"
+   }
+  },
+  "fr-guard": {
+   "role": {
+    "ru": "До 1808 г. гвардия — общевойсковой резерв, который вводят лишь в крайнем случае. Затем Старая гвардия остаётся последним резервом, а Молодая воюет наравне с линейными полками. Большинство сражений, по Ж.-Ф. Брюну, решает артиллерия гвардии.",
+    "cite": "«L'emploi de la Garde obéit en effet à trois modes successifs»; «une réserve interarmes appelée à « donner » seulement en dernier recours»; «La Jeune Garde en revanche est constamment employée, au même titre que la Ligne»; «c'est l'Artillerie de la Garde qui décide la plupart des batailles»"
+   }
+  },
+  "fr-pontonniers": {
+   "role": {
+    "ru": "Наводили переправы. На Березине голландские понтонёры генерала Эбле, работая в ледяной воде 14–16 (26–28) ноября, устроили два пункта переправы. Мосты сожгли по приказу Наполеона около 9 часов.",
+    "cite": "«Les pontonniers néerlandais du général Eblé, travaillant dans l'eau glacée pendant les journées du 26 au 28 novembre»; «sur l'ordre de Napoléon vers 9 heures»"
+   }
+  },
+  "ru-guard-sappers": {
+   "role": {
+    "ru": "Инженерная часть гвардии. Батальон ведёт историю с декабря 1812 г.: его составили из лучших нижних чинов и офицеров инженерных частей. Шефом с 1817 г. стал великий князь Николай Павлович.",
+    "cite": "«begins back in December of 1812»; «formed from the best recruits and officers of engineer units»"
+   }
+  }
+ },
+ "battles": {
+  "berezina": {
+   "phases/2/timeLabel": {
+    "ru": "весь день"
+   },
+   "phases/3/timeLabel": {
+    "ru": "днём"
+   }
+  },
+  "petersburg": {
+   "phases/2/text": {
+    "ru": "Жермена де Сталь навещает Кутузова накануне его отъезда к армии: «старец с изящными манерами и живым лицом». «Не знаю, обнимала ли я победителя или мученика».",
+    "cite": "Перевод редакции с подлинника."
+   },
+   "phases/3/text": {
+    "ru": "Перед отъездом Кутузов идёт молиться в церковь Казанской Божией Матери, и весь народ, идущий следом, кричит ему, чтобы он спас Россию.",
+    "cite": "Перевод редакции с подлинника."
+   }
+  },
+  "bastille": {
+   "phases/3/text": {
+    "ru": "На башне поднимают белый флаг; из щели подъёмного моста показывают записку: гарнизон грозит взорвать двадцать тысяч фунтов пороха вместе с кварталом.",
+    "cite": "Перевод редакции с подлинника."
+   },
+   "phases/4/text": {
+    "ru": "Опущен малый мост, затем большой. Первыми входят Эли, Юлен и Майяр; комендант де Лоне схвачен во дворе. Крепость пала после двух с половиной часов осады.",
+    "cite": "Перевод редакции с подлинника."
+   }
+  }
+ },
+ "lessons": {
+  "moscow-volkonsky": {
+   "map/status": {
+    "ru": "Изображения плана пока нет: копия высокого разрешения ещё не получена."
+   }
+  }
+ },
+ "uniforms": {
+  "fr-fusilier": {
+   "parts/0/text": {
+    "ru": "Кивер с 1806 г. заменил войлочную двух- или треугольную шляпу. Подбородные ремни кожаные, обшиты медной чешуёй.",
+    "cite": "«En 1806, le shako est adopté pour remplacer le traditionnel chapeau de feutre à deux ou trois cornes»; «des jugulaires de cuir cousues d'écailles de cuivre»"
+   },
+   "parts/1/text": {
+    "ru": "Спереди на кивере — медная бляха с номером полка.",
+    "cite": "«la plaque de cuivre qui, ornant le devant de la coiffure, porte le numéro du régiment»"
+   },
+   "parts/2/text": {
+    "ru": "Над кивером — сначала султан, затем помпон цвета роты солдата.",
+    "cite": "«surmontée d'un plumet puis d'une houpette (pompon) de la couleur de la compagnie du soldat»"
+   },
+   "parts/3/text": {
+    "ru": "В дни парадов на кивере — кистевой шнур; в 1810 г. его отменили, но кое-где сохранили.",
+    "cite": "«un cordon de schako (supprimé en 1810 mais conservé par certaine unité)»"
+   },
+   "parts/4/text": {
+    "ru": "Мундир французского покроя по цвету — «национальный синий» — близок к мундиру 1793 г.; к концу периода силуэт сужается, талия поднимается. Регламент января 1812 г. даёт солдату более свободный мундир-куртку с короткими фалдами, чтобы не мешали на марше.",
+    "cite": "«à la française»; «très proche de celui de 1793 par la couleur, le bleu national»; «un habit-veste de coupe plus ample portant des basques courtes pour ne pas gêner la marche»"
+   },
+   "parts/5/text": {
+    "ru": "Кюлоты, гетры и чулки мешали на марше, и их заменяли широкими штанами из ранца. По регламенту 1812 г. кюлоты упразднены в пользу панталон, стянутых внизу гетрами.",
+    "cite": "«le pantalon ample»; «la culotte est abandonnée au profit du pantalon serré dans le bas par des guêtres»"
+   },
+   "parts/6/text": {
+    "ru": "У солдата три пары башмаков, без различия правой и левой ноги; подошвы на гвоздях, размеров всего три.",
+    "cite": "«trois paires de souliers, dont on ne distingue pas le pied droit du pied gauche»; «Les semelles sont cloutées, et il n'existe que trois tailles»"
+   },
+   "parts/7/text": {
+    "ru": "Портупеи и перевязи белые — их чистили белой краской.",
+    "cite": "«blanc pour les buffleteries»"
+   },
+   "parts/8/text": {
+    "ru": "Патронная сума вмещает до 35 патронов.",
+    "cite": "«La giberne peut porter jusque 35 cartouches»"
+   },
+   "parts/9/text": {
+    "ru": "С 1806 г. — шинель серого или бежевого сукна; в хорошую погоду её носят на ранце, пристёгнутой двумя ремнями. Ранец из коровьей кожи, на двух лямках. Полная выкладка — около 20 кг, на деле до 30. Холодное оружие — тесак.",
+    "cite": "«à partir de1806, une capote de drap gris ou beige»; «fait de peau de vache et supporté par deux bretelles»; «environ 20 kg»; «jusqu'à 30 kg»; «briquet»"
+   }
+  },
+  "fr-guard-grenadier": {
+   "parts/0/text": {
+    "ru": "В мундире преобладают белый и синий цвета.",
+    "cite": "«Sur cet uniforme les couleurs blanche et bleue dominent»"
+   },
+   "parts/1/text": {
+    "ru": "Эполеты красные. Эполеты и султан отличают гренадер (красные) от егерей (красно-зелёные).",
+    "cite": "«Ses épaulettes rouges»; «Épaulettes et plumet de bonnet permettent de leur côté de distinguer les grenadiers (rouge) des chasseurs (rouge et vert)»"
+   },
+   "parts/2/text": {
+    "ru": "Медвежья шапка — её носили гренадеры со времён Революции. Положено из медвежьего меха, но к концу Империи её шили и из козьего; бывали варианты с налобной бляхой или без, с донцем, с козырьком.",
+    "cite": "«bonnet (= dit ourson)»; «Dit aussi « ourson » ou « bonnet d'oursin », il équipait à partir de la Révolution les grenadiers»; «Théoriquement en poil d'ourson, il est parfois confectionné en poils de chèvre à la fin de l'Empire»; «présence ou absence de plaque frontale, de calotte au sommet ou de visière»"
+   },
+   "parts/3/text": {
+    "ru": "Для парадной формы к шапке добавляют лишь шнур и султан.",
+    "cite": "«y ajoutant seulement, pour la grande tenue, cordon et plumet»"
+   },
+   "parts/4/text": {
+    "ru": "Султан гренадер — красный.",
+    "cite": "«grenadiers (rouge)»"
+   },
+   "parts/5/text": {
+    "ru": "Пуговица, общая для всей гвардии, — с оттиском коронованного орла.",
+    "cite": "«le bouton timbré d'une aigle couronnée»"
+   },
+   "parts/6/text": {
+    "ru": "Кожаные башмаки, белые гетры до колен и белые перчатки. Старая гвардия в белых гетрах выглядела уже немного старомодно.",
+    "cite": "«Ses souliers de cuir surmontés de guêtres blanches montant jusqu'aux genoux»; «Ses gants blancs»; «légèrement désuet»; «avec ses guêtres blanches»"
+   },
+   "parts/7/text": {
+    "ru": "Солдаты полков Старой гвардии носили золотые серьги. Городская форма — чёрная войлочная шляпа, мундир, кюлоты, белые чулки и башмаки с пряжками. Вооружение — ружьё образца 1777 г. со штыком.",
+    "cite": "«dont les soldats portent des boucles d'oreille en or»; «chapeau de feutre noir, habit, culotte, bas blancs et souliers à boucles»"
+   }
+  },
+  "fr-guard-chasseur": {
+   "parts/0/text": {
+    "ru": "Эполеты и султан на шапке — красно-зелёные: так егерей отличают от гренадер с их красными.",
+    "cite": "«Épaulettes et plumet de bonnet permettent ... de distinguer les grenadiers (rouge) des chasseurs (rouge et vert)»"
+   },
+   "parts/1/text": {
+    "ru": "Султан на шапке — красный с зелёным.",
+    "cite": "«rouge et vert»"
+   },
+   "parts/2/text": {
+    "ru": "Пуговица, общая для всей гвардии, — с оттиском коронованного орла.",
+    "cite": "«timbré d'une aigle couronnée»"
+   },
+   "parts/3/text": {
+    "ru": "Белые гетры Старой гвардии.",
+    "cite": "«ses guêtres blanches»"
+   }
+  },
+  "fr-carabinier": {
+   "parts/0/text": {
+    "ru": "До 1810 г. — мундир синего сукна с алыми лацканами.",
+    "cite": "«l'habit en drap bleu à revers d'écarlate»"
+   },
+   "parts/1/text": {
+    "ru": "До 1810 г. — алые лацканы.",
+    "cite": "«revers d'écarlate»"
+   },
+   "parts/2/text": {
+    "ru": "До 1810 г. — шапка из чёрного медвежьего меха. С 1810 г. император, желая лучше защитить своих элитных всадников, дал им кирасу и каску рыжевато-жёлтой кожи; красный гребень на каске отличает карабинеров от кирасир.",
+    "cite": "«le bonnet en peau d'ours noir»; «le port de la cuirasse et du casque en cuir fauve»; «chenille rouge»"
+   },
+   "parts/3/text": {
+    "ru": "Кираса — стальной нагрудник, обтянутый листовой латунью: латунь и отличает карабинеров от кирасир. Внутри — подкладка, пришитая к заклёпкам; сохранился кожаный пояс, оплечья утрачены. Высота кирасы 38 см, ширина 34,5 см, масса 6,96 кг.",
+    "cite": "«le plastron est fabriqué en acier»; «La feuille de laiton qui recouvre le plastron distingue»"
+   }
+  },
+  "fr-guard-chasseur-cheval": {
+   "parts/0/text": {
+    "ru": "Роскошная форма гусарского образца.",
+    "cite": "«la luxueuse tenue à la hussarde des chasseurs»"
+   },
+   "parts/1/text": {
+    "ru": "Кольбак из медвежьего меха — его носят и конные егеря, и конные артиллеристы.",
+    "cite": "«Chasseurs et artilleurs à cheval utilisent ... le colback en peau d'ours»"
+   },
+   "parts/2/text": {
+    "ru": "Мундир конного егеря гвардии, принадлежавший Наполеону I, изначально был зелёным и со временем выцвел до синеватого.",
+    "cite": "«A l'origine ... verte»; Inv. 4893 DEP"
+   }
+  },
+  "fr-guard-polish-lancer": {
+   "parts/0/text": {
+    "ru": "Польский покрой, изящный и очень современный; у 1-го полка преобладает синий цвет, у 2-го — красный.",
+    "cite": "«la coupe polonaise, élégante et très moderne, des chevau-légers»; «avec une dominante bleue pour le 1er régiment, rouge pour le 2e»"
+   }
+  },
+  "fr-general-division": {
+   "parts/0/text": {
+    "ru": "Мундир из шерстяного сукна «национального» синего цвета, сильно открытый на бёдрах, так что видна белая жилетка.",
+    "cite": "«L'habit en drap de laine bleu « national » a une coupe très dégagée sur les cuisses, laissant voir la veste blanche portée en dessous»"
+   },
+   "parts/1/text": {
+    "ru": "Борт глубоко запахнут, но три верхние пуговицы расстёгнуты, и видны широкие лацканы, отвёрнутые на груди.",
+    "cite": "«Le devant de l'habit est largement croisé mais se porte les trois premiers boutons dégrafés»; «dégageant ainsi les larges revers repliés sur la poitrine»"
+   },
+   "parts/2/text": {
+    "ru": "Высокий отложной воротник — алый.",
+    "cite": "«Le haut collet renversé et les parements de poches fermés en bottes sont de couleur écarlate»"
+   },
+   "parts/3/text": {
+    "ru": "Обшлага «сапожком» — алые.",
+    "cite": "«parements ... fermés en bottes ... de couleur écarlate»"
+   },
+   "parts/4/text": {
+    "ru": "Богатое шитьё — дубовые листья золочёного серебра на воротнике, обшлагах, плечах и бортах, по краю фалд и вокруг карманов.",
+    "cite": "«richement brodé d'une frise de feuilles de chêne en argent doré sur le collet, les parements, les épaules et les devants»; «Les broderies suivent le bord des basques, le pourtour des poches ainsi que leurs pattes»"
+   },
+   "parts/5/text": {
+    "ru": "Чин виден по воротнику и обшлагам: у бригадного генерала один ряд дубовых листьев, у дивизионного — два.",
+    "cite": "«Le grade d'officier général s'identifie au niveau du collet et des parements par une rangée de feuilles de chêne pour le général de brigade et deux rangées pour le général de division»"
+   },
+   "parts/6/text": {
+    "ru": "Под мундиром — белый камзол.",
+    "cite": "«la veste blanche»"
+   }
+  },
+  "fr-napoleon": {
+   "parts/0/text": {
+    "ru": "Шляпа, которую Наполеон носил в Русском походе. Знаменитая «маленькая шляпа» из гладкого бобрового фетра — не часть военной формы: без галуна, лишь с тонким шнурком чёрного шёлка и пуговицей, держащей кокарду. Кокарда нерегламентного размера, от центра — белая, синяя, красная.",
+    "cite": "«Chapeau porté par Napoléon Ier pendant la Campagne de Russie» (Inv. 2809 PO); «Le « petit chapeau » en castor uni n'est pas une pièce d'uniforme militaire, à l'origine»; «sans galon, orné simplement d'une petite ganse de soie noire et d'un bouton maintenant la cocarde»; «blanc, bleu, rouge»"
+   },
+   "parts/1/text": {
+    "ru": "Мундир конного егеря гвардии, принадлежавший Наполеону I: изначально зелёный, со временем он выцвел и посинел. Шерстяное сукно, шёлк, серебрёная латунь, шитьё серебряной нитью.",
+    "cite": "«Habit de chasseur à cheval de la Garde Impériale ayant appartenu à Napoléon Ier» (Inv. 4893 DEP); «A l'origine, celle-ci était verte – les couleurs ont passé avec le temps»; «Celle-ci a en effet bleui»; «drap de laine, soie, laiton argenté, broderie de fils d'argent, argent estampé»"
+   },
+   "parts/2/text": {
+    "ru": "С этим мундиром император носил эполеты, шитые золотом, — так и в последней своей кампании.",
+    "cite": "«Avec cette tenue, l'empereur porte des épaulettes brodées d'or, notamment lors de sa dernière campagne»"
+   }
+  },
+  "fr-cuirassier": {
+   "parts/0/text": {
+    "ru": "Кираса из двух половин: нагрудник 29,5 × 43 см, наспинник 30 × 39 см, в обхвате 1,065 м; по краю — 28 круглых латунных заклёпок. Шерстяное сукно, кожа, листовое железо, латунь, хлопок. Половины стягиваются ремнём с пряжкой.",
+    "cite": "«0,295 (l) x 0,43 (h) m»; «0,30 (l) x 0,39 (h) m»; «Circonférence : 1,065 m»; «28 rivets en laiton arrondis»"
+   },
+   "parts/1/text": {
+    "ru": "Оплечья — из толстой буйволовой кожи, покрытой алой тканью и латунной чешуёй.",
+    "cite": "«bufle épais»; «textile écarlate»; «écailles de laiton»"
+   },
+   "parts/2/text": {
+    "ru": "По краю кирасы — оторочка из алого сукна с белой тесьмой, по полосе на каждую половину.",
+    "cite": "«Sur le bord de la cuirasse figure une fraise»; «drap écarlate»; «une tresse blanche»"
+   },
+   "parts/3/text": {
+    "ru": "Стёганая подкладка из холста, набита конским волосом и шерстью.",
+    "cite": "«matelassure»; «en toile»; «crin et de laine»"
+   }
+  },
+  "fr-line-officer": {
+   "parts/0/text": {
+    "ru": "Офицерский кивер 114-го пехотного полка, принадлежавший капитану Ришару; сделан в Бордо в 1813 г. Диаметр 17 см, высота 25,5 см без помпона и 31,5 см с помпоном. Пуговица на кокарде; помпон добавлен позднее.",
+    "cite": "«Au désir de plaire»; «Shako d'officier du 114e Régiment d'Infanterie ayant appartenu au capitaine Richard. Bouton sur la cocarde. Pompon rajouté.»"
+   }
+  },
+  "ru-guard-hussar": {
+   "parts/0/text": {
+    "ru": "Кивер образца 1812 г. Великий князь Михаил Павлович изображён на гравюре в кивере образца 1812 г., но в доломане образца 1809 г. и ментике образца 1801 г."
+   },
+   "parts/4/text": {
+    "ru": "«Отделка чикчир рядового на хромолитографии более «пышная», чем на раскрашенной гравюре»."
+   }
+  },
+  "ru-cuirassier-his-majesty": {
+   "parts/0/text": {
+    "ru": "Колет: унтер-офицер 1-го эскадрона на листе — «в колете и походных рейтузах», рядовой кирасир — в парадной форме."
+   },
+   "parts/2/text": {
+    "ru": "Художники ошиблись: белой выпушки на воротниках сюртука и вицмундира и на обшлагах колетов не было.",
+    "cite": "«Художники ошибочно дали белую выпушку на воротники сюртука, вицмундира и обшлага колетов»"
+   }
+  },
+  "ru-grenadier-1807": {
+   "parts/5/text": {
+    "ru": "Кивер. С 1808 г. банты и кокарды на гренадерских киверах заменены: в гренадерских ротах — медной гранатой «о трёх огнях».",
+    "cite": "«бывшіе у гренадерскихъ киверовъ банты или кокарды замѣнены: въ Гренадерскихъ ротахъ — мѣдною гренадою о трехъ огняхъ» (1808)"
+   }
+  }
+ }
+}

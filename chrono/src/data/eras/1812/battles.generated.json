@@ -2460,7 +2460,7 @@
      "citationDetail": "« Avec ses 10 000 hommes, le maréchal Victor défend toute la journée les hauteurs de Stoudienka face à Wittgenstein »; « Fournier et ses 800 cavaliers chargent sans discontinuer »",
      "certainty": "S"
     },
-    "timeLabel": "весь день (день в прочтениях не совпал)"
+    "timeLabel": "весь день"
    },
    {
     "time": "13:00",
@@ -2471,7 +2471,7 @@
      "citationDetail": "« les maréchaux Oudinot et Ney culbutent l'amiral russe qui se replie sur Bolchoï Stakhov abandonnant 1 500 prisonniers »",
      "certainty": "S"
     },
-    "timeLabel": "день (по второму прочтению — 28 ноября)"
+    "timeLabel": "днём"
    },
    {
     "time": "22:00",
@@ -9545,11 +9545,11 @@
    {
     "time": "11:00",
     "title": "Госпожа де Сталь у Кутузова",
-    "text": "Жермена де Сталь навещает Кутузова накануне его отъезда к армии: «старец с изящными манерами и живым лицом». «Не знаю, обнимала ли я победителя или мученика» (перевод редакции).",
+    "text": "Жермена де Сталь навещает Кутузова накануне его отъезда к армии: «старец с изящными манерами и живым лицом». «Не знаю, обнимала ли я победителя или мученика».",
     "evidence": "mentioned",
     "provenance": {
      "sourceId": "zhermena-de-stal-25ce28",
-     "citationDetail": "с. 264–265 электронного издания: «J’allai le voir la veille de son départ»",
+     "citationDetail": "с. 264–265 электронного издания: «J’allai le voir la veille de son départ»; Перевод редакции с подлинника.",
      "certainty": "S"
     },
     "timeLabel": "август 1812 г., накануне отъезда Кутузова к армии; дня Сталь не называет",
@@ -9558,11 +9558,11 @@
    {
     "time": "12:00",
     "title": "Кутузов молится в Казанской церкви",
-    "text": "Перед отъездом Кутузов идёт молиться в церковь Казанской Божией Матери, и весь народ, идущий следом, кричит ему, чтобы он спас Россию (перевод редакции).",
+    "text": "Перед отъездом Кутузов идёт молиться в церковь Казанской Божией Матери, и весь народ, идущий следом, кричит ему, чтобы он спас Россию.",
     "evidence": "mentioned",
     "provenance": {
      "sourceId": "zhermena-de-stal-25ce28",
-     "citationDetail": "с. 265 электронного издания: «Avant de partir, le général Kutusow alla faire sa prière dans l’église de Notre-Dame de Kazan»",
+     "citationDetail": "с. 265 электронного издания: «Avant de partir, le général Kutusow alla faire sa prière dans l’église de Notre-Dame de Kazan»; Перевод редакции с подлинника.",
      "certainty": "S"
     },
     "timeLabel": "август 1812 г., перед отъездом Кутузова к армии; дня Сталь не называет",
@@ -9725,11 +9725,11 @@
    {
     "time": "16:30",
     "title": "Белый флаг и записка",
-    "text": "На башне поднимают белый флаг; из щели подъёмного моста показывают записку: гарнизон грозит взорвать двадцать тысяч фунтов пороха вместе с кварталом (перевод редакции).",
+    "text": "На башне поднимают белый флаг; из щели подъёмного моста показывают записку: гарнизон грозит взорвать двадцать тысяч фунтов пороха вместе с кварталом.",
     "evidence": "mentioned",
     "provenance": {
      "sourceId": "brossais-du-perray-80c809",
-     "citationDetail": "с. 77–78: «Nous avons vingt milliers de poudre»",
+     "citationDetail": "с. 77–78: «Nous avons vingt milliers de poudre»; Перевод редакции с подлинника.",
      "certainty": "S"
     },
     "timeLabel": "к концу осады; часа источник не называет"
@@ -9737,11 +9737,11 @@
    {
     "time": "17:00",
     "title": "Бастилия пала",
-    "text": "Опущен малый мост, затем большой. Первыми входят Эли, Юлен и Майяр; комендант де Лоне схвачен во дворе. Крепость пала после двух с половиной часов осады (перевод редакции).",
+    "text": "Опущен малый мост, затем большой. Первыми входят Эли, Юлен и Майяр; комендант де Лоне схвачен во дворе. Крепость пала после двух с половиной часов осады.",
     "evidence": "mentioned",
     "provenance": {
      "sourceId": "brossais-du-perray-80c809",
-     "citationDetail": "с. 79–80: «après deux heures & demie de siège»",
+     "citationDetail": "с. 79–80: «après deux heures & demie de siège»; Перевод редакции с подлинника.",
      "certainty": "S"
     },
     "timeLabel": "после двух с половиной часов осады"

@@ -4,10 +4,10 @@
   "side": "coalition",
   "arm": "infantry",
   "name": "Линейная пехота (Великая армия)",
-  "role": "По глоссарию Музея армии: «L'arme de l'infanterie regroupe les unités militaires qui combattent à pied» — пехота объединяет части, сражающиеся в пешем строю. Против кавалерии она строит каре: «Le carré est une formation tactique défensive utilisée par l'infanterie, pour repousser une charge de cavalerie». В наступлении — колонны со штыком наперевес (Ваграм: «8000 fantassins français, baïonnette au canon, formés en colonnes»). Перевод редакции.",
+  "role": "Пехота — части, сражающиеся в пешем строю. Против кавалерии она строит каре, а в наступлении идёт колоннами со штыком наперевес, как 8000 французских пехотинцев при Ваграме.",
   "provenance": {
    "sourceId": "mus-e-de-l-arm-e-paris-61c553",
-   "citationDetail": "Glossaire: «INFANTERIE», «CARRÉ»; notice «Wagram». Номера страниц в извлечённом тексте не читаются — указаны разделы",
+   "citationDetail": "Glossaire: «INFANTERIE», «CARRÉ»; notice «Wagram». Номера страниц в извлечённом тексте не читаются — указаны разделы; «L'arme de l'infanterie regroupe les unités militaires qui combattent à pied»; «Le carré est une formation tactique défensive utilisée par l'infanterie, pour repousser une charge de cavalerie»; «8000 fantassins français, baïonnette au canon, formés en colonnes»",
    "certainty": "S"
   },
   "nameOriginal": "infanterie de ligne",
@@ -18,10 +18,10 @@
   "side": "coalition",
   "arm": "light-infantry",
   "name": "Лёгкая пехота, стрелки (тиральеры)",
-  "role": "Рассыпной стрелковый бой, по глоссарию Музея армии, «souvent pratiquée par des troupes légères qui se déploient devant le front des troupes» — его ведут обычно лёгкие войска, развёртываясь перед фронтом своих частей. Перевод редакции.",
+  "role": "Рассыпной стрелковый бой ведут обычно лёгкие войска, развёртываясь перед фронтом своих частей.",
   "provenance": {
    "sourceId": "mus-e-de-l-arm-e-paris-08d5d0",
-   "citationDetail": "Glossaire: «TIRAILLEURS»",
+   "citationDetail": "Glossaire: «TIRAILLEURS»; «souvent pratiquée par des troupes légères qui se déploient devant le front des troupes»",
    "certainty": "S"
   },
   "nameOriginal": "infanterie légère, tirailleurs"
@@ -31,10 +31,10 @@
   "side": "coalition",
   "arm": "heavy-cavalry",
   "name": "Тяжёлая кавалерия (кирасиры, карабинеры)",
-  "role": "Кавалерия, по глоссарию Музея армии, — части, «qui combattent à cheval»; атака ведётся не беспорядочным броском: «La charge de cavalerie n'est pas une grande ruée en avant, mais une manœuvre offensive organisée par escadrons». При Москве-реке (Бородино) «Napoléon donne l'ordre à sa cavalerie lourde d'attaquer les redoutes» — действие, по словам буклета, небывалое, ибо такая задача «traditionnellement dévolu[e] à l'infanterie». Перевод редакции.",
+  "role": "Кавалерия сражается в конном строю, и её атака — не беспорядочный бросок, а наступательный манёвр по эскадронам. При Бородине Наполеон велел тяжёлой кавалерии атаковать редуты — дело, которое обычно поручали пехоте.",
   "provenance": {
    "sourceId": "mus-e-de-l-arm-e-paris-f1ad54",
-   "citationDetail": "Glossaire: «CAVALERIE», «CHARGE DE CAVALERIE»; notice «Moskowa»",
+   "citationDetail": "Glossaire: «CAVALERIE», «CHARGE DE CAVALERIE»; notice «Moskowa»; «qui combattent à cheval»; «La charge de cavalerie n'est pas une grande ruée en avant, mais une manœuvre offensive organisée par escadrons»; «Napoléon donne l'ordre à sa cavalerie lourde d'attaquer les redoutes»; «traditionnellement dévolu[e] à l'infanterie»",
    "certainty": "S"
   },
   "nameOriginal": "cavalerie lourde (cuirassiers, carabiniers)"
@@ -44,10 +44,10 @@
   "side": "coalition",
   "arm": "artillery",
   "name": "Артиллерия (пешая и конная)",
-  "role": "«L'arme de l'artillerie regroupe l'ensemble des armes lourdes (canons, mortiers, obusiers)»; «Les pièces d'artillerie sont utilisées par des artilleurs». Наполеон собирал орудия в большие батареи: при Ваграме он «décide de rassembler une batterie de cent canons». Перевод редакции.",
+  "role": "Артиллерия объединяет тяжёлое оружие — пушки, мортиры и гаубицы. Наполеон сводил орудия в большие батареи: при Ваграме он собрал батарею из ста пушек.",
   "provenance": {
    "sourceId": "mus-e-de-l-arm-e-paris-1fcbe9",
-   "citationDetail": "Glossaire: «ARTILLERIE»; notice «Wagram»",
+   "citationDetail": "Glossaire: «ARTILLERIE»; notice «Wagram»; «L'arme de l'artillerie regroupe l'ensemble des armes lourdes (canons, mortiers, obusiers)»; «décide de rassembler une batterie de cent canons»",
    "certainty": "S"
   },
   "nameOriginal": "artillerie à pied, artillerie à cheval",
@@ -58,10 +58,10 @@
   "side": "coalition",
   "arm": "guard",
   "name": "Императорская гвардия",
-  "role": "По Ж.-Ф. Брюну, «L'emploi de la Garde obéit en effet à trois modes successifs»: до 1808 г. она — общевойсковой резерв, вводимый лишь в крайнем случае («une réserve interarmes appelée à « donner » seulement en dernier recours»); затем «Les régiments de Vieille Garde conservent leur fonction de ressource ultime», а «La Jeune Garde en revanche est constamment employée, au même titre que la Ligne»; фузилёров стали называть Средней гвардией. В день сражения добавляется понятие тактического резерва; «c'est l'Artillerie de la Garde qui décide la plupart des batailles». Перевод редакции.",
+  "role": "До 1808 г. гвардия — общевойсковой резерв, который вводят лишь в крайнем случае. Затем Старая гвардия остаётся последним резервом, а Молодая воюет наравне с линейными полками. Большинство сражений, по Ж.-Ф. Брюну, решает артиллерия гвардии.",
   "provenance": {
    "sourceId": "jean-fran-ois-brun-universit-e0f030",
-   "citationDetail": "разделы об употреблении гвардии и таблицы численности",
+   "citationDetail": "разделы об употреблении гвардии и таблицы численности; «L'emploi de la Garde obéit en effet à trois modes successifs»; «une réserve interarmes appelée à « donner » seulement en dernier recours»; «La Jeune Garde en revanche est constamment employée, au même titre que la Ligne»; «c'est l'Artillerie de la Garde qui décide la plupart des batailles»",
    "certainty": "S"
   },
   "nameOriginal": "Garde impériale",
@@ -72,10 +72,10 @@
   "side": "coalition",
   "arm": "engineers",
   "name": "Понтонёры",
-  "role": "Наводили переправы. На Березине «Les pontonniers néerlandais du général Eblé, travaillant dans l'eau glacée pendant les journées du 26 au 28 novembre» (по н. ст.; 14–16 ноября по ст. ст.) устроили два пункта переправы; успех операции, по статье, держался на быстроте постройки. Мосты сожжены «sur l'ordre de Napoléon vers 9 heures». Перевод редакции.",
+  "role": "Наводили переправы. На Березине голландские понтонёры генерала Эбле, работая в ледяной воде 14–16 (26–28) ноября, устроили два пункта переправы. Мосты сожгли по приказу Наполеона около 9 часов.",
   "provenance": {
    "sourceId": "lieutenant-colonel-r-mi-scar-e5a826",
-   "citationDetail": "с. 17–18",
+   "citationDetail": "с. 17–18; «Les pontonniers néerlandais du général Eblé, travaillant dans l'eau glacée pendant les journées du 26 au 28 novembre»; «sur l'ordre de Napoléon vers 9 heures»",
    "certainty": "S"
   },
   "nameOriginal": "pontonniers",
@@ -99,10 +99,10 @@
   "side": "russia",
   "arm": "guard",
   "name": "Лейб-гвардии Сапёрный батальон",
-  "role": "Инженерная часть гвардии. По странице ГИМ, история батальона «begins back in December of 1812»: он «formed from the best recruits and officers of engineer units» — из лучших нижних чинов и офицеров инженерных частей. Шефом с 1817 г. стал великий князь Николай Павлович. Способ действий в бою на странице не описан. Перевод редакции.",
+  "role": "Инженерная часть гвардии. Батальон ведёт историю с декабря 1812 г.: его составили из лучших нижних чинов и офицеров инженерных частей. Шефом с 1817 г. стал великий князь Николай Павлович.",
   "provenance": {
    "sourceId": "gosudarstvennyi-istoricheski-be951c",
-   "citationDetail": "страница экспоната 1356; инвентарный номер не указан",
+   "citationDetail": "страница экспоната 1356; инвентарный номер не указан; «begins back in December of 1812»; «formed from the best recruits and officers of engineer units»",
    "certainty": "S"
   },
   "nameOriginal": "Life Guards Sapper (Engineer) Battalion",

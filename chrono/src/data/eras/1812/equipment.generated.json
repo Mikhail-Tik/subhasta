@@ -6,7 +6,7 @@
   ],
   "kind": "musket",
   "name": "Пехотное ружьё образца 1777 года",
-  "description": "«Fusil à silex à un coup, à chargement par la bouche et à canon lisse (sans rayures internes)» — однозарядное кремнёвое ружьё, заряжаемое с дула, с гладким стволом. Втульчатый штык (baïonnette à douille). Замок склонен к осечкам. Перевод редакции. Модификация «corrigé an IX» в прочитанных источниках не описана.",
+  "description": "Однозарядное кремнёвое ружьё, заряжаемое с дула, с гладким стволом и втульчатым штыком. Замок склонен к осечкам.",
   "specs": [
    {
     "what": "калибр",
@@ -110,13 +110,13 @@
   ],
   "provenance": {
    "sourceId": "mus-e-de-l-arm-e-paris-0b5a51",
-   "citationDetail": "Inv. M 459",
+   "citationDetail": "Inv. M 459; «Fusil à silex à un coup, à chargement par la bouche et à canon lisse (sans rayures internes)»; «baïonnette à douille»; «utilisé pendant la longue période des guerres de la Révolution et du Premier Empire»; «l'arme principale du fantassin»",
    "certainty": "V"
   },
   "nameOriginal": "fusil d'infanterie modèle 1777",
   "system": "Французское гладкоствольное кремнёвое ружьё, заряжаемое с дула; принято в конце Старого порядка, состояло на вооружении всю эпоху Революции и Империи",
   "year": "1777",
-  "usedBy": "Французская пехота всех родов; по листу Музея армии — «utilisé pendant la longue période des guerres de la Révolution et du Premier Empire»; по Ф. Удесеку — «l'arme principale du fantassin».",
+  "usedBy": "Французская пехота всех родов: главное оружие пехотинца на протяжении всех войн Революции и Первой империи.",
   "museumObject": {
    "museum": "Musée de l'Armée (Paris)",
    "title": "Fusil d'infanterie modèle 1777",
@@ -134,7 +134,7 @@
   ],
   "kind": "cannon",
   "name": "4-фунтовая полевая пушка системы Грибоваля",
-  "description": "Полевое орудие, снятое с передка, ставится на позицию и заряжается прислугой («Une fois dételée de son avant-train, la pièce est mise en batterie et chargée par ses servants»). Перевод редакции.",
+  "description": "Полевое орудие: снятое с передка, его ставят на позицию, и прислуга заряжает его.",
   "specs": [
    {
     "what": "калибр (вес ядра)",
@@ -239,7 +239,7 @@
   ],
   "provenance": {
    "sourceId": "mus-e-de-l-arm-e-paris-9bfc37",
-   "citationDetail": "Inv. O 83 ; O 106",
+   "citationDetail": "Inv. O 83 ; O 106; «Une fois dételée de son avant-train, la pièce est mise en batterie et chargée par ses servants»",
    "certainty": "V"
   },
   "nameOriginal": "pièce de campagne de 4, modèle 1764, système Gribeauval",
@@ -263,7 +263,7 @@
   ],
   "kind": "cannon",
   "name": "12-фунтовая полевая пушка системы Грибоваля",
-  "description": "Бронзовая 12-фунтовая полевая пушка системы Грибоваля работы литейщика Крюси (Страсбург). Запись музея датирует её 21 сентября 1811 г., а текст описания говорит «manufactured in 1813» — расхождение внутри одной записи, записаны обе даты. Возвращена во Францию после Второй мировой войны (поступление 10 марта 1950 г., «restitution»). Дальность, масса ствола, прислуга и запряжка в записи не даны.",
+  "description": "Бронзовая 12-фунтовая полевая пушка системы Грибоваля работы литейщика Крюси (Страсбург). Музей датирует её 21 сентября 1811 г., описание той же записи — 1813 годом. После Второй мировой войны пушку вернули во Францию: в собрание она поступила 10 марта 1950 г.",
   "specs": [
    {
     "what": "калибр (вес ядра)",
@@ -288,7 +288,7 @@
   ],
   "provenance": {
    "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-e3e7e7",
-   "citationDetail": "Inv. 08129 I",
+   "citationDetail": "Inv. 08129 I; «manufactured in 1813»; «restitution»",
    "certainty": "V"
   },
   "nameOriginal": "canon de campagne de 12, système Gribeauval («Le Drôle»)",
@@ -309,7 +309,7 @@
   ],
   "kind": "cannon",
   "name": "Пушка французская 1792 г. (трофей 1812 г., Московский Кремль)",
-  "description": "Бронзовая пушка, отлита в Париже в 1792 г. Число фунтов и принадлежность к системе Грибоваля в записи не указаны — не выводить.",
+  "description": "Бронзовая пушка, отлитая в Париже в 1792 г.",
   "specs": [
    {
     "what": "калибр",
@@ -340,7 +340,7 @@
   "nameOriginal": "Cannon. 1792 (France, Paris)",
   "system": "Система в записи музея не названа",
   "year": "1792",
-  "usedBy": "Запись ссылается на книгу: В. Р. Новосёлов. «Поверженные боги войны. Трофейные артиллерийские орудия Отечественной войны 1812 года» (М., 2012) — т. е. предмет из трофеев 1812 г.; обстоятельства взятия в записи не указаны.",
+  "usedBy": "Трофей 1812 года из собрания Музеев Московского Кремля; описан в книге В. Р. Новосёлова «Поверженные боги войны. Трофейные артиллерийские орудия Отечественной войны 1812 года» (М., 2012).",
   "museumObject": {
    "museum": "Музеи Московского Кремля",
    "title": "Cannon. 1792 (France, Paris)",
@@ -358,7 +358,7 @@
   ],
   "kind": "howitzer",
   "name": "Гаубица «Millezimo» (ствол), Турин, 1804 г. (трофей 1812 г., Московский Кремль)",
-  "description": "Бронзовый гаубичный ствол собственного имени «Millezimo», отлит в Турине в 1804 г.",
+  "description": "Бронзовый гаубичный ствол с собственным именем «Миллезимо», отлит в Турине в 1804 г.",
   "specs": [
    {
     "what": "калибр",
@@ -383,13 +383,13 @@
   ],
   "provenance": {
    "sourceId": "muzei-moskovskogo-kremlya-8618db",
-   "citationDetail": "Арт-544",
+   "citationDetail": "Арт-544; «Millezimo»",
    "certainty": "V"
   },
   "nameOriginal": "Howitzer «Millezimo» (tube). 1804 (Italy, Turin)",
   "system": "Система в записи музея не названа",
   "year": "1804",
-  "usedBy": "Запись ссылается на книгу В. Р. Новосёлова о трофейной артиллерии 1812 г. (М., 2012); чьей армии принадлежала гаубица в 1812 г., в записи не сказано.",
+  "usedBy": "Трофейная артиллерия 1812 года (по книге В. Р. Новосёлова, М., 2012).",
   "museumObject": {
    "museum": "Музеи Московского Кремля",
    "title": "Howitzer «Millezimo» (tube). 1804",
@@ -495,7 +495,7 @@
   ],
   "kind": "cannon",
   "name": "8-фунтовая полевая пушка системы Грибоваля",
-  "description": "Короткая пушка «de petits calibres» полевой службы. Масса ствола и лафета, длина, вес снаряда, дальность, расчёт и скорострельность в статье не даны («Not in the article»). Восьмифунтовые пушки упомянуты в статье и в крепостной службе: «Les canons (de 8, 12 et 16 livres de calibre) sont placés sur des affûts spécifiquement conçus» (по одному чтению).",
+  "description": "Короткая пушка малого калибра для полевой службы. Восьмифунтовые пушки ставили и в крепостях, на особых лафетах.",
   "specs": [
    {
     "what": "калибр (по весу ядра)",
@@ -510,12 +510,12 @@
   ],
   "provenance": {
    "sourceId": "christophe-pommier-mus-e-de-e98940",
-   "citationDetail": "разделы «Une mise au point rapide et réussie», «Le système en question», «À l'épreuve du feu», «Le système de l'an XI : la modernisation manquée»",
+   "citationDetail": "разделы «Une mise au point rapide et réussie», «Le système en question», «À l'épreuve du feu», «Le système de l'an XI : la modernisation manquée»; «de petits calibres»; «Les canons (de 8, 12 et 16 livres de calibre) sont placés sur des affûts spécifiquement conçus»",
    "certainty": "S"
   },
   "nameOriginal": "canon de 8 (système Gribeauval, service de campagne)",
   "system": "Система Грибоваля, полевая служба: «trois canons courts de 4, 8 et 12 livres et un obusier léger de 6 pouces pour le service de campagne»; «ce service est composé d'un obusier (6 pouces) et de canons courts de petits calibres (4, 8 et 12 livres)». Перевод редакции: три короткие пушки 4, 8 и 12 фунтов и лёгкая 6-дюймовая гаубица для полевой службы.",
-  "usedBy": "Полевая артиллерия системы Грибоваля; в каких частях Великой армии в 1812 г. — в статье не сказано."
+  "usedBy": "Полевая артиллерия системы Грибоваля."
  },
  {
   "id": "fr-howitzer-6in",
@@ -524,7 +524,7 @@
   ],
   "kind": "howitzer",
   "name": "6-дюймовая полевая гаубица системы Грибоваля",
-  "description": "Масса, длина, вес снаряда, дальность, расчёт и скорострельность в статье не даны. Перевод редакции.",
+  "description": "Шестидюймовая гаубица полевой артиллерии системы Грибоваля.",
   "specs": [
    {
     "what": "калибр",
@@ -539,12 +539,12 @@
   ],
   "provenance": {
    "sourceId": "christophe-pommier-mus-e-de-e98940",
-   "citationDetail": "о полевой службе и о возврате к системе Грибоваля (ordonnance royale du 30 janvier 1815)",
+   "citationDetail": "о полевой службе и о возврате к системе Грибоваля (ordonnance royale du 30 janvier 1815); «excepté les obusiers de 6 et 8 pouces, remplacés par l'obusier de 24»; «l'ordonnance royale du 30 janvier 1815»",
    "certainty": "S"
   },
   "nameOriginal": "obusier de 6 pouces (système Gribeauval)",
   "system": "Система Грибоваля, полевая служба: «un obusier léger de 6 pouces pour le service de campagne» — лёгкая гаубица для полевой службы.",
-  "usedBy": "Полевая артиллерия системы Грибоваля. После Империи: «excepté les obusiers de 6 et 8 pouces, remplacés par l'obusier de 24» — при возврате к системе Грибоваля 6- и 8-дюймовые гаубицы заменены гаубицей «de 24»; возврат утверждён «l'ordonnance royale du 30 janvier 1815»."
+  "usedBy": "Полевая артиллерия системы Грибоваля. После Империи, по королевскому ордонансу 30 января 1815 г., 6- и 8-дюймовые гаубицы заменили 24-фунтовой."
  },
  {
   "id": "fr-6pdr-an-xi",
@@ -553,7 +553,7 @@
   ],
   "kind": "cannon",
   "name": "6-фунтовая пушка системы XI года",
-  "description": "Масса, длина, вес снаряда, дальность, расчёт и скорострельность в статье не даны.",
+  "description": "Шестифунтовая пушка системы XI года.",
   "specs": [
    {
     "what": "калибр (по весу ядра)",
@@ -568,13 +568,13 @@
   ],
   "provenance": {
    "sourceId": "christophe-pommier-mus-e-de-e98940",
-   "citationDetail": "раздел «Le système de l'an XI : la modernisation manquée»",
+   "citationDetail": "раздел «Le système de l'an XI : la modernisation manquée»; «Seuls l'obusier et le canon de 6 livres (auquel Napoléon Ier est attaché)»",
    "certainty": "S"
   },
   "nameOriginal": "canon de 6 livres (système de l'an XI)",
   "system": "Система XI года: материальная часть принята «l'arrêté du 12 floréal an XI (2 mai 1803)»; Мармон предлагал «le seul emploi des calibres de 6 et 12 livres pour l'artillerie de campagne». Название раздела статьи: «Le système de l'an XI : la modernisation manquée» («несостоявшаяся модернизация»).",
   "year": "1803 (an XI)",
-  "usedBy": "По статье, в 1810 г. артиллерийский комитет частично вернулся к системе Грибоваля, сохранив из системы XI года лишь гаубицу и 6-фунтовую пушку: «Seuls l'obusier et le canon de 6 livres (auquel Napoléon Ier est attaché)» — к этой пушке, по словам автора, был привязан Наполеон. Год 1810 прочитан дважды, совпало. Перевод редакции."
+  "usedBy": "В 1810 г. артиллерийский комитет частично вернулся к системе Грибоваля, но сохранил из системы XI года гаубицу и 6-фунтовую пушку, к которой был привязан Наполеон."
  },
  {
   "id": "fr-howitzer-24-an-xi",
@@ -583,7 +583,7 @@
   ],
   "kind": "howitzer",
   "name": "Гаубица «двадцатичетырёхфунтовая» (5 дюймов 6 линий) системы XI года",
-  "description": "Масса, длина, вес снаряда, дальность, расчёт и скорострельность в статье не даны.",
+  "description": "24-фунтовая гаубица системы XI года.",
   "specs": [
    {
     "what": "калибр",
@@ -598,13 +598,13 @@
   ],
   "provenance": {
    "sourceId": "christophe-pommier-mus-e-de-e98940",
-   "citationDetail": "раздел «Le système de l'an XI : la modernisation manquée»",
+   "citationDetail": "раздел «Le système de l'an XI : la modernisation manquée»; «Seuls l'obusier et le canon de 6 livres»; «excepté les obusiers de 6 et 8 pouces, remplacés par l'obusier de 24»",
    "certainty": "S"
   },
   "nameOriginal": "obusier de 5 pouces 6 lignes, dit obusier de 24 (système de l'an XI)",
   "system": "Система XI года (arrêté du 12 floréal an XI — 2 мая 1803 г.): «un obusier de 5 pouces 6 lignes (plus communément nommé obusier de 24)».",
   "year": "1803 (an XI)",
-  "usedBy": "Сохранена комитетом в 1810 г. вместе с 6-фунтовой пушкой («Seuls l'obusier et le canon de 6 livres»); после 1815 г. заменила 6- и 8-дюймовые гаубицы Грибоваля: «excepté les obusiers de 6 et 8 pouces, remplacés par l'obusier de 24»."
+  "usedBy": "Сохранена комитетом в 1810 г. вместе с 6-фунтовой пушкой; после 1815 г. заменила 6- и 8-дюймовые гаубицы Грибоваля."
  },
  {
   "id": "fr-sabre-klingenthal-1812-kremlin",
@@ -613,7 +613,7 @@
   ],
   "kind": "sabre",
   "name": "Сабля с ножнами, Императорская фабрика в Клингентале, 1810-е гг.; клинок 1812 г. (Музеи Московского Кремля)",
-  "description": "Материалы: «Steel, wood, iron»; техника: «Forging, engraving, carving». Публикация в записи: В. Р. Новосёлов. «Европейское холодное оружие X–XX веков» (М., 2019) — каталог собрания Музеев Московского Кремля (в записи по-английски: «V.R. Novosyolov. European Edged Weapons of the 10th - 20th centuries. Moscow 2019»).",
+  "description": "Сталь, дерево, железо; ковка, гравировка, резьба. Опубликована в каталоге собрания Музеев Московского Кремля: В. Р. Новосёлов, «Европейское холодное оружие X–XX веков» (М., 2019).",
   "specs": [
    {
     "what": "общая длина",
@@ -668,13 +668,13 @@
   ],
   "provenance": {
    "sourceId": "muzei-moskovskogo-kremlya-70cbae",
-   "citationDetail": "Ор-4539",
+   "citationDetail": "Ор-4539; «Steel, wood, iron»; «Forging, engraving, carving»; «V.R. Novosyolov. European Edged Weapons of the 10th - 20th centuries. Moscow 2019»; «Imperial Factory of Klingenthal»; «Germany, Klingenthal»",
    "certainty": "V"
   },
   "nameOriginal": "Sabre and scabbard. 1810-s; blade - 1812",
   "system": "Образец (an IX, an XI, an XIII и т. п.) и род войск в записи музея не названы — не выводить.",
   "year": "1810-е; клинок — 1812",
-  "usedBy": "В записи не сказано, кому принадлежала сабля и как попала в собрание. Сторона «fr» поставлена только по изготовителю — «Imperial Factory of Klingenthal»; место в записи указано как «Germany, Klingenthal». Принадлежность к французской армии записью не подтверждена — решение редактора.",
+  "usedBy": "Изготовлена на императорской фабрике в Клингентале. Кому принадлежала сабля и как попала в собрание, неизвестно.",
   "museumObject": {
    "museum": "Музеи Московского Кремля",
    "title": "Sabre and scabbard. 1810-s; blade - 1812",

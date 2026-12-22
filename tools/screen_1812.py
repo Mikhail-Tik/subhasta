@@ -1,0 +1,45 @@
+"""tools/screen_1812.py — the screen's own words for the 1812 cartridge (ChronoGlobe), laid over what the research wrote.
+
+The research registers (data/research/v40 and on) keep a record's words as they were read: a quotation in its own language,
+a note on how and where it was read («пересказ», «в статье не указано», «прочитано один раз»). The screen shows only the history:
+one or two sentences in Russian. data/research/v72/screen_ru.json gives, for a record and a field, the words the screen shows;
+a quotation moved off the screen goes into the provenance beside the field (its `citationDetail`), so nothing read is lost.
+
+    {kind: {record id: {"path/inside/the/record": {"ru": "…", "cite": "«…»"}}}}
+
+kind is the generated file's name without `.generated.json` (chronicle, people, equipment, uniforms, arms, battles, lessons).
+A path names dict keys and list positions («parts/0/text», «posts/4/post»). An entry whose record or path is gone stops the
+generator: the screen never keeps words for a record that changed under it. The generators call `apply` just before they save.
+"""
+import json, os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, 'data', 'research', 'v72', 'screen_ru.json')
+_all = json.load(open(SRC, encoding='utf-8')) if os.path.exists(SRC) else {}
+
+
+def apply(kind, records, key='id'):
+    """Lay the screen's words for `kind` over `records` (a list of dicts with `key`); returns how many fields changed."""
+    want = _all.get(kind, {})
+    by = {r.get(key): r for r in records}
+    n = 0
+    for rid, fields in want.items():
+        if rid not in by: raise SystemExit('screen_ru.json: %s has no record «%s»' % (kind, rid))
+        for path, w in fields.items():
+            parts = path.split('/')
+            node = by[rid]
+            for p in parts[:-1]:
+                node = node[int(p)] if isinstance(node, list) else node.get(p)
+                if node is None: raise SystemExit('screen_ru.json: %s/%s has no «%s»' % (kind, rid, path))
+            last = parts[-1]
+            if not isinstance(node, dict) or not isinstance(node.get(last), str):
+                raise SystemExit('screen_ru.json: %s/%s has no text at «%s»' % (kind, rid, path))
+            node[last] = w['ru']
+            if w.get('cite'):
+                prov = node.get('provenance') or (by[rid].get('provenance') if len(parts) == 1 else None)
+                if isinstance(prov, list): prov = prov[0] if prov else None
+                if isinstance(prov, dict):
+                    detail = prov.get('citationDetail', '')
+                    if w['cite'] not in detail: prov['citationDetail'] = '; '.join(filter(None, [detail, w['cite']]))
+            n += 1
+    return n
