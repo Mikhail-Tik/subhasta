@@ -562,8 +562,11 @@
 - accept: поле и пилот берут `CLOUDS_GLSL` и `CLOUD_DRIFT` из `shared/clouds.ts`; движение — функция времени сцены; облачность — число; бюджет кадра не превышен.
 
 ### F-15 P2 Поле и город: спуск с высоты на самой земле после дымки (продолжение F-5)
-- status: open
-- files: `chrono/src/field3d/view.ts` (общий; пока занят задачами D-3 и D-8), `chrono/src/field3d/shared/eye.ts`
+- status: claimed
+- owner: codex-fable · 2026-12-22 UTC
+- branch: `codex-fable/F-15-descent`
+- files: `chrono/src/field3d/view.ts` (общий), `main.ts` (общий: одна строка — просьба о спуске), `field3d/shared/descent.ts` (новый),
+  `tests/descent.test.ts` (новый)
 - evidence: после F-5 глобус пикирует к полю и дымка закрывается, но когда она расходится, земля уже стоит в виде прибытия
   (`view.ts`, `load()`: `Object.assign(this.rig, …); this.steer(10)`). Сцена 1:1 в этот момент спускается с высоты птичьего полёта
   по кривой (`room/arrival.ts`, `eye.arrive`).
