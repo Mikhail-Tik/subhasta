@@ -73,6 +73,9 @@ export class PictureViewer {
 
   get open_(): boolean { return !this.box.hidden; }
 
+  /** The chapter's list as it stands: for the scene's own picture under the film's line (main.ts). */
+  get pictures(): readonly MuseumPicture[] { return this.list; }
+
   /** The chapter on the screen changed: its pictures (the chapter's own first, then its events'). */
   set(list: MuseumPicture[]): void {
     this.list = list;

@@ -306,6 +306,13 @@ a.cg-crumb:hover,button.cg-crumb:hover{color:var(--gold)}
 .cg-depth-btn:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
 .cg-brief .cg-cap{margin-bottom:.8rem}
 .cg-lesson .cg-depth,.cg-in-field .cg-depth{display:none}
+/* the scene's own picture (board A-8): a small framed thumbnail and its words, one touch to «Картины» on it */
+.cg-depth-art{display:inline-flex;align-items:center;gap:.5rem;padding-left:.3rem}
+.cg-depth-art[hidden]{display:none}
+.cg-depth-art img{width:auto;height:1.55rem;max-width:2.6rem;object-fit:cover;border:1px solid rgba(212,175,55,.45);border-radius:2px;display:block}
+.cg-depth-art:hover img{border-color:var(--gold)}
+/* a phone keeps the thumbnail alone: the camera's chip stands at the right of the same row */
+@media (max-width:760px),(max-aspect-ratio:4/5){.cg-depth-art{font-size:0;gap:0;padding:.28rem .4rem}.cg-depth-art img{height:1.35rem}}
 .cg-follow-chip{color:var(--gold);border-color:rgba(212,175,55,.6)}
 .cg-in-field .cg-follow-chip{display:none}
 /* the navigator of «Что посмотреть» */
