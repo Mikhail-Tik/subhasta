@@ -349,11 +349,13 @@
 - accept: у связи есть запись библиотеки и место в издании (V или S) — или связь снята; `npx vitest run` зелёный.
 
 ### C-2 P0 Служебные заметки и латиница на экране (находки codex-fable F-01, F-02)
-- status: claimed
+- status: done · `7bc6ecf`, `4efdc54` (сборка — `4c3cb9e`)
 - owner: claude (поток «Тексты, источники и права») · 2026-12-22 UTC
 - branch: `claude/C-2-screen-text`
 - files: `tools/gen_depth_1812.py`, `tools/gen_lessons_1812.py`, `data/research/v40/**`, сгенерированные `chronicle`,
-  `people`, `equipment`, `battles`, `lessons`; новый тест-сторож `chrono/tests/screen-text.test.ts`
+  `people`, `equipment`, `battles`, `lessons`; новый тест-сторож `chrono/tests/screen-text.test.ts`; добавлено
+  владельцем 22 дек: слой `tools/screen_1812.py` + `data/research/v72/**`, `tools/gen_finds_1812.py`, сгенерированные `uniforms`, `arms`,
+  `forces`, `finds`
 - evidence: `chronicle.generated.json:440` «Формула продукта — … (решение автора проекта)»; коды FN_CG12, FN_TL_EN;
   «в статье не указано», «Not in the article», «Fiodoroivskoy», «Pulutsk».
 - accept: тест-сторож ищет служебные слова и латиницу в экранных полях и падает; ни одной такой строки.

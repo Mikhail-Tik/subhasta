@@ -18,6 +18,18 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — the 1812 screen speaks Russian, with no research notes (board task C-2, P0, Claude, lane «Тексты, источники
+  и права»).** Two merges (`7bc6ecf`, `4efdc54`). A screen layer, `tools/screen_1812.py` + `data/research/v72/screen_ru.json`, gives for a
+  record and a field the words the screen shows; the quotation in its own language moves into the citation beside it, so nothing read is lost;
+  `"ru": null` takes a note that was only about how a source was read off the screen. `gen_depth_1812.py` and `gen_lessons_1812.py` lay it on
+  before they save (chronicle, people, equipment, uniforms, arms, battles, forces, lessons, fires, archive). About 240 strings rewritten: dates of
+  life in one form, FN_* codes and «по БРЭ» replaced by the names of the chronologies and the encyclopaedia, French and English figures of
+  strength and losses given in Russian, «в прочитанном тексте не назван» notes taken off. `gen_finds_1812.py`: a translated find says from which
+  language; a line about tying a point to a plan or to the relief is not a find. finds.generated.json had not been rebuilt since the
+  1789–1815 voices: rebuilt (79 finds). New sentinel `tests/screen-text.test.ts`: every screen field of ten files, no service words, no Latin
+  (outside nameOriginal, titleOriginal, museumObject, provenance, `placed`), «пересказ» allowed only in the lessons and finds, where telling an
+  eyewitness from a retelling is the task. Left for later: `placed` lines still cite plans by their original titles and say «Copernicus».
+  Checks: tsc, vitest 735 passed, pack, walk clean.
 - **v80.2 (22 Dec 2026): ChronoGlobe — lane D, first batch: budgets that fail fast, a tab that survives a push, pace by the display**
   (Claude, thread «Скорость и код»; BOARD D-1, D-9, D-13, D-14). D-1 `tools/pack.mjs`: the website keeps the hashed parts an
   earlier build named for three days (`docs/chrono/kept.json` holds when each was dropped), so a tab opened before a push never
