@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **A-2 (22 Dec 2026): the scene's own place named on the globe, flags uncrowded** (5ec1a103, docs 86ff2d6c). `globe/figures.ts`:
+  the scene's place (frame.where) is marked in gold before any other mark — the fight fought there takes the gold, else a mark of
+  its own (Эрфурт, Константинополь, Тарутино, Шевардино…; 15 of 16 chapters at 30 %, Ольденбург off frame, Фонтенбло by its
+  map name); `globe/labels.ts` leaves that place to the mark (`scenePlace`); `globe/pins.ts`: flags keep off the mark's room, a
+  door of the film's own years first and at most three high, a door more than five years off a quiet flag without the gold
+  frame; «(ныне …» cut short in the data no longer shows. tsc, vitest 888, walk clean.
 - **22 Dec 2026: ChronoGlobe — Borodino told once, Maloyaroslavets from the Russian edition (board task C-7, P1, Claude, lane «Тексты,
   источники и права»); correction to C-4.** `b8028d3` (docs `0bb42b3`). Borodino 32 → 25 phases: Shevardino, the village of Borodino, the
   flèches and the Uvarov–Platov raid each told once; where sources differ on the hour the phase says so in words, the second source's own words
