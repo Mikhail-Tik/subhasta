@@ -272,9 +272,10 @@
 
 ### D-2 P1 Отказ сети запоминается навсегда
 - status: open
-- files: `globe/earth.ts`, `core/pictures.ts`, `core/scenes.ts`, `field3d/room/surfaces.ts`
+- files: `globe/earth.ts`, `core/pictures.ts`, `core/scenes.ts`, `field3d/room/surfaces.ts`, `main.ts` (общий: чтение ядра эпохи)
 - evidence: `earth.ts:318` (`fine.json`), `earth.ts:335` (тайлы уровня 1), `pictures.ts:38`, `scenes.ts:46`;
-  у рабочего текстур нет `onerror` (`surfaces.ts:21`).
+  у рабочего текстур нет `onerror` (`surfaces.ts:21`). Замер codex-opus: обрыв на 6 с — 13 плиток не вернулись до конца сеанса;
+  ядро эпохи, потерянное один раз, не перечитывается (`main.ts:1324`, `main.ts:1331`).
 - accept: повтор с паузой; тест с отказом и последующим успехом.
 
 ### D-3 P1 Рисование без остановки и подписи, пересобираемые каждый кадр
@@ -305,6 +306,57 @@
 - status: blocked
 - note: `docs/` открыт в публичном репозитории (`pages.yml:28-29`); каждый деплой заново шифрует все файлы
   (`lock_site.js:74`), и посетитель скачивает всё снова. Менять — только по слову автора проекта.
+
+### D-8 P1 Вход на поле и в сцену замораживает страницу
+- status: open
+- files: `field3d/view.ts` (общий), `field3d/room/index.ts`, `field3d/pilot/index.ts`
+- evidence: `audit/codex-opus.md` п. 2 — самая долгая задача главного потока: Бородино 7,7 с, Москва 5,1 с, «Петровский дворец» 3,4 с
+  (облако без видеокарты). Шейдеры собираются на первом кадре, `compileAsync` не вызывается; `load()` (`view.ts:299`) — 2,3 с одним куском.
+- accept: вне сборки шейдеров нет задачи длиннее 200 мс; строка загрузки движется; проверки детерминизма в `measure.mjs` зелёные.
+
+### D-9 P1 Экран 30 и 50 Гц теряет резкость
+- status: open
+- files: `globe/stage.ts`, `field3d/shared/quality.ts`, новый тест `chrono/tests/pace.test.ts`
+- evidence: `audit/codex-opus.md` п. 3 — `stage.ts:639`: ровные 30 Гц дают разрешение 0,55 через 4 с; при 50 Гц после просадки оно не
+  возвращается; `quality.ts:57-58`: «медленно» — всё дольше 18 мс.
+- accept: ровные 24, 30, 50 и 60 Гц держат разрешение 1; пропуск каждого второго кадра его снижает; после просадки оно возвращается.
+
+### D-10 P1 Проверка каждого пуша в `main`
+- status: blocked
+- files: новый файл `.github/workflows/chrono-check.yml` (`pages.yml` и пароль не трогать)
+- note: нужно «да» автора проекта: `AGENTS.md` закрывает эту папку. Сейчас пуш публикуется без типов и тестов (`pages.yml:5-6`).
+- accept: пуш с ошибкой типов или тестов даёт красную отметку у коммита.
+
+### D-11 P1 Скорость кадра на машине показа
+- status: blocked
+- note: нужен ноутбук показа у автора проекта; в облаке видеокарты нет, бюджет 16,6 мс не подтверждён ни одним замером.
+- accept: в `STATE.md` записаны медиана и 95-й процентиль кадра на 1920×1080 и 2560×1440: глобус, фильм Бородина, Москва,
+  «Петровский дворец».
+
+### D-12 P2 Первый экран без чёрной паузы
+- status: open
+- files: `chrono/tools/pack.mjs`, `chrono/index.html` (полоса A)
+- evidence: `audit/codex-opus.md` п. 7 — до скрипта страница пуста 0,8 с на 10 Мбит/с и 2,4 с на 3; чтение идёт по цепочке.
+- accept: имя продукта и линия загрузки — в самой странице; ядро, реки и `globe/0.jpg` запрошены вместе со скриптом.
+
+### D-13 P2 `walk` и `measure` по частям
+- status: open
+- files: `chrono/tools/demo-walk.mjs`, `chrono/tools/measure.mjs`
+- evidence: `audit/codex-opus.md` п. 8 — `measure` за 25 мин не дошёл до конца и потерял все строки; `walk` — 4 мин 36 с.
+- accept: `--part i/n`; строка печатается сразу после замера; части вместе проверяют то же, что целое, пороги прежние.
+
+### D-14 P2 Тесты без порога по часам
+- status: open
+- files: `chrono/tests/textures.test.ts`, `chrono/tests/architecture.test.ts`, `chrono/tests/city.test.ts`
+- evidence: `textures.test.ts:27`, `architecture.test.ts:172` — 2500 мс при замере 1319 мс; `city.test.ts:44` — 15 000 мс.
+- accept: порог считается от эталонной работы в том же прогоне; замедление вчетверо тест ловит.
+
+### D-15 P2 Лишний вес
+- status: open
+- files: `chrono/tools/pack.mjs`, `globe/earth.ts`, `chrono/vite.config.ts`
+- evidence: `audit/codex-opus.md` п. 11 — `globe/2/` не читается, но занимает 4 из 185 файлов превью; `closeTiles` не вызывается
+  (`earth.ts:42`); шесть портретов вшиты в `reading` текстом (`vite.config.ts:96`).
+- accept: превью ≤ 176 файлов, `reading` ≤ 60 КБ, портреты — файлами рядом.
 
 ---
 
