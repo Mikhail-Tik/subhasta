@@ -369,3 +369,5 @@ these days. The «правило трёх» for non-Russian regions is therefore
 | `labaume-1814` (base) | memoir | Eugène Labaume | Relation circonstanciée de la campagne de Russie. Paris, 1814 | 1814 | https://archive.org/details/relationcircons00laba |
 | `rostopchin-afishi-1889` (base) | archival_doc | Ф. В. Ростопчин; ред. В. И. Саитов | Ростопчинские афиши 1812 года. СПб., 1889 | 1889 | https://archive.org/details/rostopchinskieafishi1812goda66 |
 | `davydov-zapiski-1982` (base) | memoir | Д. В. Давыдов | Дневник партизанских действий 1812 года // Военные записки. М., 1982 | 1982 | https://militera.lib.ru/memo/russian/davydov_dv/05.html |
+
+- **Horses (22 Dec, B-6).** A horse tied beside each of the five carts on the street and three saddle horses at the fence west of the izba — ours: the sources read do not say how the generals came to the council.
