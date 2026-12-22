@@ -14,6 +14,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Dress, Figure, Holds, Pose } from '../../types/sandbox';
 import { MAX_PEOPLE } from '../../types/sandbox';
 import { gaitAt, LEG } from './gait';
+import { buildShade } from './shade';
 
 export { placeAt } from './gait';
 
@@ -623,6 +624,11 @@ export function buildPeople(figures: Figure[]): BuiltPeople | null {
   mesh.name = 'Люди';
   mesh.frustumCulled = false;
   mesh.receiveShadow = true;
+  /* their shadows: laid into the sun's map before the ground is drawn, so the people are drawn first after the sky */
+  const shade = buildShade(geometry, uniforms, POSE_GLSL, list.length, MAX_FIGURES);
+  mesh.add(shade.spots);
+  mesh.renderOrder = -4;
+  mesh.onBeforeRender = (renderer, scene) => shade.cast(renderer, scene);
   return {
     mesh,
     update(t, space, visibleSpaces) {
@@ -635,6 +641,6 @@ export function buildPeople(figures: Figure[]): BuiltPeople | null {
         gait[i]!.set(p.dip, p.yaws[0], p.yaws[1], p.swing);
       });
     },
-    dispose() { geometry.dispose(); material.dispose(); },
+    dispose() { shade.dispose(); geometry.dispose(); material.dispose(); },
   };
 }
