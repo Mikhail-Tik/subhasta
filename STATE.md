@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v96 (22 Dec 2026): ChronoGlobe — L-16, the threads of synchrony** (codex-opus; code `ebce496f`, docs `67d87e2b`). `globe/threads.ts`:
+  from the place of the scene a hair of parchment light goes to the places of the two lines of «В это же время» (the same
+  `sameTimeOf`), with the place's name at its end where there is room. `threadAt(frame, k, open)` is a function of the frame: it runs
+  out with the titles, a spark goes along it once while the scene is held; only the cold open (A-1) has the page's clock, and there
+  the threads light one after the other. One draw call; hidden on a plan, in a lesson and under «Связи». `tests/threads.test.ts` (4).
+  Picture `audit/2026-12-22/img/l16-threads.jpg`. Checks: tsc, vitest 1038, pack, walk clean. **First screen 1497 KB of 1500.**
+  Found on the way: D-21 (the globe blinks black when its resolution changes), D-22 (a seam on the sea in «Париж»).
 - **22 Dec 2026: ChronoGlobe — a phone sets the chapter's title beside the cities' chip (board A-0, lane A, Claude; code `c0a7fb84`, docs `416059e0`).**
   At 390 px «Малоярославец» was cut by «1:1 · Города»: the title keeps 104 px clear at its right and its size follows its longest word
   (`--h1-len` set in `ui/shell.ts`). Night look pass over 16 chapters at 1920, 1366, 2560 and 390: no other overlaps or cut lines.
