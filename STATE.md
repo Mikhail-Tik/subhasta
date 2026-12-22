@@ -18,6 +18,28 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — one eye in every place: the field, the towns and the Paris pilot walk, fly (F) and go to a touch
+  as a 1:1 scene does (board tasks F-3 and F-9, codex-fable).** The order and the key for «в руки» (E and a click; H stays
+  «Проектор») are the author's, passed on by the channel's coordinator on 22 Dec; the key goes into the one table of F-7.
+  *The field and the towns* (`field3d/view.ts`): while one stands at a man's height the shared eye has the camera — a step on a
+  spring (1.4 m/s, Shift 3.2), F up to 34 m over the land and down again, one touch on the ground walks there (up to 80 m), a
+  double touch flies there on a curve; from over the field F comes down to the ground. In a town the houses and walls hold the
+  step; a touch on a house opens its card, a touch on a street or a square names it and the walker goes. The view from above,
+  the film, «Тактика сверху», a painting's shot and the raised look-outs (an eye over 2.2 m) work as before: when one of them
+  takes the camera the walker lets go and takes the picture over again from where the camera then is; a steer of ten seconds in
+  one call (the view's own «set the picture at once») stands the walker there with no flight.
+  *The Paris pilot* (`field3d/pilot/camera.ts`) is a thin wrapper over the shared eye: each view's level, where one may walk in
+  it (the bridge, the street, the nave, the tower's platform), the top of a flight; a change of view is the eye's curve, between
+  two sets a dissolve and a step forward as before; «С высоты» is a look-out the eye hovers at.
+  *The shared eye* (`field3d/shared/eye.ts`) for open country: `Terrain.aboveGround` (a flight's heights counted from the land
+  under the eye, the height kept as the land rises, a curve never into a hill, a long hop takes longer), `Terrain.eye`,
+  `place()` (the eye put where another camera stood), `enter(…, hover)`, `settle()`. The 1:1 scenes are unchanged (old camera
+  and wrapper side by side over 6 000 frames again). `tests/eye.test.ts`: 15 cases.
+  Checks: `tsc`, `vitest` (807 passed), `npm run pack`, `npm run walk` clean; at 1920 in a browser — Borodino (stand, walk,
+  touch-walk, flight at 34 m, landing, a 646 m hop on a curve, up and down by F), Moscow (the same; a tap on the shops gives
+  their card, a tap on Red Square walks), the pilot (walk, flight over the Bastille, «С высоты», back to the street).
+  Left for F-8: flights within the view from above (still a 0.32 s lag), the lens (still set at once), WASD over the field.
+  Not done: a flight goes through a town's houses (only a walker is held by them); a walk to a touch stops at the first wall.
 - **v84 (22 Dec 2026): ChronoGlobe — one sky with drifting clouds in the 1:1 scenes (BOARD L-8; codex-opus).** `0b63fd28`. New
   `field3d/shared/clouds.ts` (`clouds(ray, sun, time, cover)`, `CLOUD_DRIFT`), used by `field3d/room/atmosphere.ts`; the sky is now drawn
   after the solid things. The cover (0.34) is our assumption until dated weather comes (L-3). Fields and the pilot: new open item F-13.
