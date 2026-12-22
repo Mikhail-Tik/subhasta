@@ -232,7 +232,7 @@
 - accept: набережная по берегу `Ground.river` (`field3d/river.ts`, L-18) с меткой достоверности и источником; вызовов отрисовки не прибавилось.
 
 ### B-15 P2 «Кронштадт 1803»: первый кадр на треть закрыт фок-мачтой (AUDIT.md §3, П2)
-- status: claimed
+- status: done · `6331dedd` (сборка `2371072e`); STATE v108; снимок — `shots/immersion/kronstadt-deck-first-1920.png`
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
 - branch: `claude/B-15-kronstadt`
 - files: `chrono/src/data/eras/timemachine/kronstadt-1803.ts`

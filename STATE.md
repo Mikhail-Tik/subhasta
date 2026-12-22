@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v108 (22 Dec 2026): ChronoGlobe — B-15, Kronstadt's first frame** (Claude, thread «Погружение в сцены 1812 года»; code
+  `6331dedd`, docs `2371072e`). The deck's eye of «Надежда» stood a metre aft of the foremast (z 10.5, the mast at z 9.5), so the mast
+  hid the left third of the frame and the mainmast split the rest. Now it stands aft of the foremast and off the centre line
+  (eye [1.9, 1.7, 7.3], aim [1.0, 3.6, −9]): the instruments on the hatch, the crew at work, the mainmast to one side and the harbour
+  with its ships open. Checks: tsc, vitest 1085, pack, walk clean on the branch. Shot: `shots/immersion/kronstadt-deck-first-1920.png`
+  (before: `audit/2026-12-22/img/51-room-kronstadt-1803-b-landed.jpg`).
 - **v107 (22 Dec 2026): ChronoGlobe — B-14, Poklonnaya's first frame** (Claude, thread «Погружение в сцены 1812 года»; code
   `a0e1dd5d`, docs `f6067eec`). The two ranks of the Old Guard grenadiers no longer stand as a wall of backs a few metres before the
   eye: they line the north edge of the summit (8 and 7 men, x 0.4—9.9, z −11.2 and −12.45), facing Moscow (bearing ≈ 75°), with the
