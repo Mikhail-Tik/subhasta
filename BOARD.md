@@ -239,7 +239,7 @@
 - status: claimed
 - owner: codex-opus · 2026-12-22 UTC
 - branch: `codex-opus/L-11-night`
-- files: `field3d/night.ts` (новый), `field3d/shared/stars.ts`, `stars.data.ts` (новые), `core/moon.ts` (новый), `field3d/army.ts`, `field3d/crowd.ts`,
+- files: `field3d/night.ts` (новый), `field3d/rain.ts` (часы кадра), `field3d/shared/stars.ts`, `stars.data.ts` (новые), `core/moon.ts` (новый), `field3d/army.ts`, `field3d/crowd.ts`,
   `field3d/room/atmosphere.ts`, `field3d/room/nature.ts`, `tools/gen_stars.py`, `chrono/tests/night.test.ts` (новые), `field3d/sunshadow.ts`, `field3d/fire.ts`, `field3d/post.ts`, `globe/shaders.ts` (звёзды)
 - evidence: фильм боя Бородина начинается в 02:00 почти чёрным кадром (`audit/2026-12-22/img/31-field-borodino-ground.jpg`).
 - accept: ночной кадр Бородина читается: костры биваков по линиям армий, звёзды и луна по дате (расчёт — «подтверждено»).
