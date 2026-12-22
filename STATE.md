@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v105 (22 Dec 2026): ChronoGlobe — L-21, the edge of the towns** (codex-opus; code `2a0ada08`, docs `33a645a3`).
+  A town no longer lies in the fields as a ruled green rectangle: `townCommon(p, rect)` (`field3d/materials.ts`, one rule for the ground
+  and the grass) runs its common 50–650 m past the plan's sheet to a ragged line; the houses of Moscow and Petersburg thin into gardens
+  behind plank fences within 200 m of the frame (`City.fringe`, which only Paris had). Smolensk, whole on its sheet, keeps every house.
+  `tests/townedge.test.ts`. Picture `audit/2026-12-22/img/l21-town-edge.jpg`. Checks: tsc, vitest, pack, walk clean.
 - **v104 (22 Dec 2026): ChronoGlobe — B-13, the Fili izba inside** (Claude, thread «Погружение в сцены 1812 года»; code `6f7f5a92`,
   docs `449e2f3b`). `fili-1812.ts`: the stove is no longer a bare whitewashed block — a moulded band at the height of its ledge, a
   plinth, three печурки in its side to the room, the soot over its mouth fading up the whitewash, a wooden step beside it (walk block
