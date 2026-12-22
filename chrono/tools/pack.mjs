@@ -105,11 +105,31 @@ const watch = `<script>(function(){var me=${JSON.stringify(build)},shown=0,last=
   + `var x=document.createElement('button');x.type='button';x.textContent='Позже';x.style.cssText='font:inherit;color:#bfb49c;background:none;border:0;cursor:pointer';`
   + `x.onclick=function(){n.remove()};n.append(a,x);document.body.appendChild(n)}).catch(function(){})}`
   + `document.addEventListener('visibilitychange',look);setInterval(look,6e5)})();</script>`;
-const body = (tex, audio) => `<div id="chrono"></div>\n<script>window.__CHRONO_TEX=${JSON.stringify(tex)};window.__CHRONO_AUDIO=${JSON.stringify(audio)};</script>\n<script type="module" src="assets/${entry}"></script>`;
+/* the first screen before the script (D-12): the product's name, the cartridge's title and the loading line are in the page itself,
+   in the loader's own dress (styles in the page's stylesheet), so the reader never sees an empty page while the script comes; it
+   stands until the page writes into #chrono (its own loader, the same picture, or a failure). And what the first frame reads (the
+   default cartridge's core, the rivers, the globe's level 0 relief) is asked for beside the script, not after it: the page's own
+   reads find them waiting (same mode, so nothing is read twice; the walk's first-screen weight would show it) */
+const PRODUCT = (readFileSync(join(root, 'src', 'brand.ts'), 'utf8').match(/PRODUCT_NAME = '([^']+)'/) ?? [])[1] ?? 'ChronoGlobe';
+const eraDirs = existsSync(join(dist, 'era')) ? readdirSync(join(dist, 'era')) : [];
+const entryText = readFileSync(join(dist, 'assets', entry), 'utf8');
+const firstEra = eraDirs.find((d) => [`default:"${d}"`, "default:`" + d + "`"].some((k) => entryText.includes(k))) ?? (eraDirs.length === 1 ? eraDirs[0] : undefined);
+const firstCore = firstEra ? readdirSync(join(dist, 'era', firstEra)).find((f) => /^core\.\w+\.json$/.test(f)) : undefined;
+const rivers = existsSync(join(dist, 'world')) ? readdirSync(join(dist, 'world')).find((f) => /^rivers\.\w+\.json$/.test(f)) : undefined;
+let eraTitle = '';
+try { eraTitle = JSON.parse(readFileSync(join(dist, 'era', firstEra, firstCore), 'utf8')).cartridge.title ?? ''; } catch { /* no title: the name alone */ }
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const early = (tex) => [firstCore && `<link rel="preload" href="era/${firstEra}/${firstCore}" as="fetch" crossorigin>`,
+  rivers && `<link rel="preload" href="world/${rivers}" as="fetch" crossorigin>`,
+  `<link rel="preload" href="${tex}globe/0.jpg" as="image" crossorigin>`].filter(Boolean).join('\n');
+const boot = `<div class="cg-load cg-boot" aria-hidden="true" style="position:fixed;inset:0;z-index:1;display:grid;place-items:center;background:#07090D;color:#F2ECE1">`
+  + `<div class="cg-load-in"><div class="cg-kick">${esc(PRODUCT)}</div><div class="cg-load-name">${esc(eraTitle)}</div><div class="cg-load-bar"><i></i></div>`
+  + `<p>Загрузка</p></div></div>\n<style>#chrono:not(:empty)~.cg-boot{display:none!important}</style>`;
+const body = (tex, audio) => `<div id="chrono"></div>\n${boot}\n<script>window.__CHRONO_TEX=${JSON.stringify(tex)};window.__CHRONO_AUDIO=${JSON.stringify(audio)};</script>\n<script type="module" src="assets/${entry}"></script>`;
 
 /* the website */
 const site = `<!doctype html>\n<html lang="ru">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n` +
-  `<meta name="robots" content="noindex,nofollow">\n<link rel="icon" href="data:,">\n<title>${title}</title>\n${notices}\n${style}\n</head>\n<body>\n${body('../img/relief/', '../audio/')}\n${watch}\n</body>\n</html>\n`;
+  `<meta name="robots" content="noindex,nofollow">\n<link rel="icon" href="data:,">\n<title>${title}</title>\n${notices}\n${style}\n${early('../img/relief/')}\n</head>\n<body>\n${body('../img/relief/', '../audio/')}\n${watch}\n</body>\n</html>\n`;
 mkdirSync(join(root, '..', 'docs', 'chrono'), { recursive: true });
 writeFileSync(join(root, '..', 'docs', 'chrono', 'index.html'), site);
 const keptOld = besides(join(root, '..', 'docs', 'chrono'), true);
