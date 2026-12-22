@@ -377,7 +377,8 @@
 - owner: codex-opus · 2026-12-22 UTC
 - branch: `codex-opus/L-14-ground`
 - files: `field3d/room/textures.ts` (полоса D; ни одна взятая задача его не перечисляет: рисунки `travertine`, `earth`, `cobble`, `marble`,
-  `iron`, `bronze`, `copper`, `gilt`), `chrono/tests/textures.test.ts`
+  `iron`, `bronze`, `copper`, `gilt`), `chrono/tests/textures.test.ts`, `field3d/room/people.ts` (общий: только форма
+  шапки `bescozyrka` — на входе в Смольный она читается как академическая шапочка)
 - evidence: codex-opus, 22 дек, вход в сцены на среднем качестве: мостовая Римского форума — белый лист в одинаковую чёрную точку; земля
   Новгорода и Эребуни — в ровных круглых пупырышках; кованое железо Ломоносова и Кронштадта — в крупных вмятинах, как камуфляж;
   булыжник Петербурга 1866 года — острые осколки; прожилки мрамора — замкнутые линии, как на карте высот.
