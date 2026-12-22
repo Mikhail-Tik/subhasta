@@ -61,6 +61,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   5 996 lit (the coals made low-poly). `lomonosov-1752.ts`: one more «reconstructed» line for the brickwork, doors and fire-irons.
   Checks: tsc, vitest 1054, pack, walk clean on the branch. Shots: `shots/immersion/lomonosov-hearth-before-1920.png`,
   `lomonosov-hearth-after-1920.png`.
+- **22 Dec 2026: ChronoGlobe — eight chronicle battles of 1812 get their scene, and every 1812 scene flies to a labelled place (board N-7, N-10, lane N, Claude; code `15a201fa`, `b32ec911`, docs `5fffe34d`; labels `e136eb89`, docs `edcbe43c`).**
+  New scenes from the cartridge's chronicle and the battles' phases: Gorodechna, Polotsk I and II, Valutina Gora, Chashniki, Krasny in
+  November, Borisov, Vilna — each with its picture of the epoch (`data/research/v77/scene_pics_1812.json`). Fourteen place labels added
+  in the chapter that first names the place, later duplicates removed; `tests/core1812.test.ts` now fails if any 1812 scene flies more
+  than 15 km from a label of its chapter or an earlier one. Valutina Gora asks its own question (Tuchkov 3rd at Lubino). First screen
+  1455 KB of 1500 (D-21 freed the room).
 - **22 Dec 2026: ChronoGlobe — «Ставка главнокомандующего» twice or three times in every 1812 chapter (board N-9, lane N, Claude; code `4d34ae6e`, docs `89966b2e`).**
   Five new questions on decisions the scenes already show: Raevsky holds Smolensk, Napoleon walks out of the burning Kremlin, Kutuzov
   strikes Murat at Tarutino, Dokhturov's chasseurs first into Maloyaroslavets, the bridges at Studianka. Each rests on its chapter's own
