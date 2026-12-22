@@ -56,6 +56,8 @@ export type StopEntry = Pick<PersonStop, 'from' | 'to'> & { place: Place } & Par
 /** A person as the globe needs him: his name in the titles, his side, his road; a head of state with his seat and medallion. */
 export type PersonEntry = Pick<Person, 'id' | 'short' | 'side' | 'rank'> & {
   realm?: Pick<PersonRealm, 'title' | 'realm' | 'seat'>;
+  /** the days he held the realm's title: his post of that name (`posts[].from/to`); a head without it rules on no day */
+  reign?: { from?: string; to?: string }[];
   figure?: Pick<PersonFigure, 'drawing' | 'over' | 'hair' | 'stars'>;
   stops?: StopEntry[];
 };
@@ -106,13 +108,23 @@ const pick = <T extends object, K extends keyof T>(o: T, keys: readonly K[]): Pi
 };
 const placeOf = (p: PlaceRef): Place => ({ name: p.name, coord: p.coord });
 
+/** The spans in which a head of state held his realm's title: his posts named as the realm names him (C-15). */
+export function reignOf(p: Pick<Person, 'realm' | 'posts'>): { from?: string; to?: string }[] {
+  const title = p.realm?.title;
+  return (p.posts ?? []).filter((q) => !!title && q.post === title && (q.from || q.to)).map((q) => ({ ...(q.from ? { from: q.from } : {}), ...(q.to ? { to: q.to } : {}) }));
+}
+/** Whether a head of state ruled on the day (a Julian day number): the realm's title was his then. */
+export function rulesOn(p: Pick<PersonEntry, 'realm' | 'reign'>, day: number, jdn: (iso: string) => number): boolean {
+  if (!p.realm) return false;
+  return (p.reign ?? []).some((r) => (!r.from || jdn(r.from) <= day) && (!r.to || day <= jdn(r.to)));
+}
 /** The inventory of a cartridge's heavy records. */
 export function inventoryOf(pkg: { people?: Person[]; chronicle?: ChronicleEvent[]; synchrony?: SynchronyNode[]; battles?: TacticalBattle[] }): Inventory {
   return {
     people: (pkg.people ?? []).map((p) => ({
       ...pick(p, ['id', 'short', 'side', 'rank']),
       /* a head of state is marked from any height with his medallion, at his seat when his road is not recorded */
-      ...(p.realm ? { realm: pick(p.realm, ['title', 'realm', 'seat']), ...(p.figure ? { figure: pick(p.figure, ['drawing', 'over', 'hair', 'stars']) } : {}) } : {}),
+      ...(p.realm ? { realm: pick(p.realm, ['title', 'realm', 'seat']), reign: reignOf(p), ...(p.figure ? { figure: pick(p.figure, ['drawing', 'over', 'hair', 'stars']) } : {}) } : {}),
       ...(p.stops?.length ? { stops: p.stops.map((s) => ({ ...pick(s, ['from', 'to']), place: placeOf(s.place) })) } : {}),
     })),
     events: (pkg.chronicle ?? []).map((e) => ({ ...pick(e, ['id', 'kind', 'date', 'title', 'battleId']), ...(e.place ? { place: placeOf(e.place) } : {}) })),

@@ -2557,6 +2557,26 @@
      "citationDetail": "«12–13(24) июня левая группировка французских войск под командованием Наполеона по 3 понтонным мостам»",
      "certainty": "S"
     }
+   },
+   {
+    "post": "император французов",
+    "provenance": {
+     "sourceId": "j-dodsley-publ-ad9000",
+     "citationDetail": "с. *233 (State Papers): «OrganicSenatus Conſultum extracted from the Regiſter of the Conſervative Senate. Floreal, Year 12,— May 18, 1804.»; также: J. Dodsley, с. *233 (State Papers); Commission de la correspondance de Napoléon Ier, с. 361 (№ 21558)",
+     "certainty": "V"
+    },
+    "from": "1804-05-18",
+    "to": "1814-04-11"
+   },
+   {
+    "post": "император французов",
+    "provenance": {
+     "sourceId": "napoleon-corr-t28",
+     "citationDetail": "с. 16: «Il est entré aux Tuileries à neuf heures du soir, au moment où on l'attendait le moins.»; также: J. Dodsley, с. 59 (History of Europe); Commission de la correspondance de Napoléon Ier, с. 300",
+     "certainty": "V"
+    },
+    "from": "1815-03-20",
+    "to": "1815-06-22"
    }
   ],
   "provenance": [
@@ -3469,7 +3489,18 @@
     "citationDetail": "с. 23: «Император Александр был высокого роста»",
     "certainty": "V"
    }
-  }
+  },
+  "posts": [
+   {
+    "post": "император всероссийский",
+    "provenance": {
+     "sourceId": "c10-psz-t26",
+     "citationDetail": "с. 583 (№ 19.779): «19.779. — Марта 12. Манифестъ. — О кончинѣ Императора Павла I, и о вступленіи на Престолъ Императора Александра I.»; также: Второе отделение Собственной Е. И. В. канцелярии, с. 583 (№ 19.779)",
+     "certainty": "V"
+    },
+    "from": "1801-03-24"
+   }
+  ]
  },
  {
   "id": "bennigsen",
@@ -3653,7 +3684,18 @@
     "citationDetail": "с. 232: «At Dresden, Napoleon had an interview with the emperor and empress of Austria, the king of Prussia»; также: The Annual Register, с. 326*",
     "certainty": "V"
    }
-  }
+  },
+  "posts": [
+   {
+    "post": "император австрийский",
+    "provenance": {
+     "sourceId": "j-dodsley-publ-ad9000",
+     "citationDetail": "с. 278* (State Papers): «Decree of the Council of State at Vienna. Dated Vienna, 11th Auguſt, 1804.»; также: J. Dodsley, с. 278* (State Papers), с. *279 (State Papers)",
+     "certainty": "V"
+    },
+    "from": "1804-08-11"
+   }
+  ]
  },
  {
   "id": "frederick-william-iii",
@@ -3690,7 +3732,18 @@
     "citationDetail": "с. *325: «Treaty of Alliance concluded the 24th February, between his Majesty the King of Prussia and his Majesty the Emperor of the French… and ratified at Berlin the 5th of March, 1812»; также: The Annual Register, с. 232",
     "certainty": "V"
    }
-  }
+  },
+  "posts": [
+   {
+    "post": "король прусский",
+    "provenance": {
+     "sourceId": "historische-commission-bei-d-d6fead",
+     "citationDetail": "с. 700: «Am 16. November 1797 erfolgte der Regierungsantritt.»",
+     "certainty": "V"
+    },
+    "from": "1797-11-16"
+   }
+  ]
  },
  {
   "id": "charles-xiii",
@@ -3745,7 +3798,18 @@
     "citationDetail": "с. 27: «Король шведский, получив о том сведение от самого принца, тотчас согласился на предложение нашего Государя»",
     "certainty": "V"
    }
-  }
+  },
+  "posts": [
+   {
+    "post": "король шведский",
+    "provenance": {
+     "sourceId": "the-annual-register-osnovan-37e213",
+     "citationDetail": "с. 765: «Proclamation issued by the new King of Sweden, on his ascending the Throne. We, Charles XIII. by the Grace of God, King of Sweden»; также: The Annual Register, с. 765",
+     "certainty": "V"
+    },
+    "from": "1809-06-06"
+   }
+  ]
  },
  {
   "id": "karl-johan",
@@ -3801,7 +3865,18 @@
     "citationDetail": "с. 28: «15-го (27-го) августа, прибыл туда на фрегате… наследный принц шведский»",
     "certainty": "V"
    }
-  }
+  },
+  "posts": [
+   {
+    "post": "наследный принц шведский",
+    "provenance": {
+     "sourceId": "the-annual-register-osnovan-3faa6a",
+     "citationDetail": "с. 246: «On the 21st of August, Bernadotte was chosen Crown Prince of Sweden by the general voice of all the orders composing the states»",
+     "certainty": "V"
+    },
+    "from": "1810-08-21"
+   }
+  ]
  },
  {
   "id": "mahmud-ii",
@@ -3856,7 +3931,18 @@
     "citationDetail": "с. 245: «Some difficulties however occurred in procuring the sultan's ratification of the treaty… At length, however, on the 14th of July, the representations and persuasions of the English and Austrian ministers prevailed»; также: Fondation Napoléon; сост. Irène Delage, 28 mai",
     "certainty": "V"
    }
-  }
+  },
+  "posts": [
+   {
+    "post": "султан",
+    "provenance": {
+     "sourceId": "annual-register-1808-v50",
+     "citationDetail": "с. 74 (Chronicle): «Constantinople, July 31.—This capital has been, since the evening of the 28th, in a state of the greatest consternation.»; также: The Annual Register, с. 75 (Chronicle); J. Thomas, с. 1496",
+     "certainty": "V"
+    },
+    "from": "1808-07-28"
+   }
+  ]
  },
  {
   "id": "prince-regent",
@@ -3893,7 +3979,18 @@
     "citationDetail": "с. *325: «the ratifications, signed by the prince regent on the 4th of August, and by his Swedish majesty on the 17th of August»",
     "certainty": "V"
    }
-  }
+  },
+  "posts": [
+   {
+    "post": "принц-регент",
+    "provenance": {
+     "sourceId": "the-annual-register-osnovan-a8ed73",
+     "citationDetail": "с. 24: «This ceremony was appointed to take place on the 6th of February.»; также: The Annual Register, с. 24",
+     "certainty": "V"
+    },
+    "from": "1811-02-06"
+   }
+  ]
  },
  {
   "id": "madison",
@@ -3948,7 +4045,18 @@
     "citationDetail": "с. 152: «On the 1st of June Mr. Madison sent a message to the two houses of Congress»; также: Fondation Napoléon; сост. Irène Delage, 18 juin",
     "certainty": "V"
    }
-  }
+  },
+  "posts": [
+   {
+    "post": "президент",
+    "provenance": {
+     "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+     "citationDetail": "с. 463: «March 4, 1809, to March 4, 1817»; также: James D. Richardson, с. 465",
+     "certainty": "V"
+    },
+    "from": "1809-03-04"
+   }
+  ]
  },
  {
   "id": "suvorov",
@@ -5589,6 +5697,1135 @@
     "sourceId": "red-a-k-dzhivelegov-i-dr-v-p-4739b3",
     "citationDetail": "с. 232: «окончившееся полной побѣдой павловскихъ крестьянъ. На этотъ разъ французы выслали очень сильный отрядъ фуражировъ.»",
     "certainty": "S"
+   }
+  ]
+ },
+ {
+  "id": "catherine-ii",
+  "name": "Екатерина II Алексеевна",
+  "short": "Екатерина II",
+  "side": "russia",
+  "nameOriginal": "Sophie Auguste Friederike von Anhalt-Zerbst",
+  "rank": "императрица всероссийская (с 1762)",
+  "role": "Взошла на престол 28 июня (9 июля) 1762 года. Окончив войну с Турцией Ясским миром, получила свободу рук в Польше: русские войска заняли Варшаву, а по новому договору о разделе Польши с Пруссией Россия взяла вчетверо больше земель, чем Пруссия. Скончалась вечером 6 (17) ноября 1796 года в Зимнем дворце; в ту же ночь двор присягнул её сыну Павлу.",
+  "roleProvenance": {
+   "sourceId": "vtoroe-otdelenie-sobstvennoi-40766a",
+   "citationDetail": "с. 1 (№ 11.582): «11.582. Іюня 28. Манифестъ. — О вступленіи на Престолъ Императрицы Екатерины II»; также: Historische Commission bei der Königl. Akademie der Wissenschaften, с. 694, с. 695; Императорское Русское историческое общество, с. 44",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "vtoroe-otdelenie-sobstvennoi-40766a",
+    "citationDetail": "с. 1 (№ 11.582): «11.582. Іюня 28. Манифестъ. — О вступленіи на Престолъ Императрицы Екатерины II»; также: Historische Commission bei der Königl. Akademie der Wissenschaften, с. 694, с. 695; Императорское Русское историческое общество, с. 44",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "historische-commission-bei-d-d6fead",
+    "citationDetail": "с. 694: «Als dann Katharina von Rußland, der die Beendigung des Türkenkrieges durch den Frieden von Jaſſy freie Hand gegeben»",
+    "certainty": "S"
+   },
+   {
+    "sourceId": "historische-commission-bei-d-d6fead",
+    "citationDetail": "с. 694: «ruſſiſche Truppen beſetzten Warſchau; Katharina ſchaltete über das Land wie über ein erobertes.»",
+    "certainty": "S"
+   },
+   {
+    "sourceId": "historische-commission-bei-d-d6fead",
+    "citationDetail": "с. 695: «der neue Theilungsvertrag zwiſchen Rußland und Preußen unterzeichnet; ein Gebiet von über 1000 Meilen war gewonnen, außerdem Danzig und Thorn; das vierfache erwarb Katharina.»",
+    "certainty": "S"
+   },
+   {
+    "sourceId": "imperatorskoe-russkoe-istori-fdabeb",
+    "citationDetail": "с. 44: «Агонія императрицы Екатерины продолжалась послѣ пріѣзда Павла Петровича въ Зимній дворецъ еще сутки. Вечеромъ 6-го ноября, въ три четверти десятаго часа, Великая Екатерина вздохнула въ послѣдній разъ»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "william-tooke-4c8c52",
+    "citationDetail": "с. 66: «was born at Stettin in pruſſian Pomerania, the 2d of May 1729»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "imperatorskoe-russkoe-istori-fdabeb",
+    "citationDetail": "с. 44: «Вечеромъ 6-го ноября, въ три четверти десятаго часа, Великая Екатерина вздохнула въ послѣдній разъ и отошла въ вѣчность.»",
+    "certainty": "V"
+   }
+  ],
+  "born": "21 апреля (2 мая) 1729, Штеттин",
+  "died": "6 (17) ноября 1796, Санкт-Петербург, Зимний дворец",
+  "realm": {
+   "title": "императрица всероссийская",
+   "realm": "Российская империя",
+   "seat": {
+    "name": "Санкт-Петербург",
+    "coord": {
+     "lat": 59.9386,
+     "lng": 30.3141
+    }
+   },
+   "provenance": {
+    "sourceId": "vtoroe-otdelenie-sobstvennoi-40766a",
+    "citationDetail": "с. 1 (№ 11.582): «11.582. Іюня 28. Манифестъ. — О вступленіи на Престолъ Императрицы Екатерины II»; также: Historische Commission bei der Königl. Akademie der Wissenschaften, с. 694, с. 695; Императорское Русское историческое общество, с. 44",
+    "certainty": "V"
+   }
+  },
+  "posts": [
+   {
+    "post": "императрица всероссийская",
+    "provenance": {
+     "sourceId": "vtoroe-otdelenie-sobstvennoi-40766a",
+     "citationDetail": "с. 1 (№ 11.582): «11.582. Іюня 28. Манифестъ. — О вступленіи на Престолъ Императрицы Екатерины II»; также: Второе отделение Собственной Е. И. В. канцелярии, с. 1 (№ 11.582); Императорское Русское историческое общество, с. 44",
+     "certainty": "V"
+    },
+    "from": "1762-07-09",
+    "to": "1796-11-17"
+   }
+  ]
+ },
+ {
+  "id": "paul-i",
+  "name": "Павел I Петрович",
+  "short": "Павел I",
+  "side": "russia",
+  "rank": "император всероссийский (с 1796)",
+  "role": "Сын Екатерины II; в ночь её кончины, 6 (17) ноября 1796 года, двор присягнул ему. Начал готовиться к войне с Францией: эскадре Ушакова велено идти к Босфору, а 13 (24) июля 1798 года корпусу Розенберга — собраться у Брест-Литовска для помощи Австрии. Принял под покровительство Мальтийский орден и стал его великим магистром. Скончался в ночь с 11 на 12 (23–24) марта 1801 года; престол наследовал сын Александр.",
+  "roleProvenance": {
+   "sourceId": "imperatorskoe-russkoe-istori-fdabeb",
+   "citationDetail": "с. 44: «Въ двѣнадцатомъ часу ночи, въ придворной церкви, совершена уже была высшимъ духовенствомъ, всѣми сановниками и придворными чинами присяга на вѣрность императору Павлу Петровичу»; также: Императорское Русское историческое общество, с. 53, с. 54; Второе отделение Собственной Е. И. В. канцелярии, с. 583 (№ 19.779)",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "imperatorskoe-russkoe-istori-fdabeb",
+    "citationDetail": "с. 44: «Въ двѣнадцатомъ часу ночи, въ придворной церкви, совершена уже была высшимъ духовенствомъ, всѣми сановниками и придворными чинами присяга на вѣрность императору Павлу Петровичу»; также: Императорское Русское историческое общество, с. 53, с. 54; Второе отделение Собственной Е. И. В. канцелярии, с. 583 (№ 19.779)",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "imperatorskoe-russkoe-istori-fdabeb",
+    "citationDetail": "с. 53: «Въ то же время Павелъ Петровичъ началъ готовиться и къ вооруженнымъ дѣйствіямъ противъ Франціи.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "imperatorskoe-russkoe-istori-fdabeb",
+    "citationDetail": "с. 53: «Черноморская эскадра адмирала Ушакова получила приказаніе двинуться къ Босфору для совмѣстнаго дѣйствія съ турецкимъ флотомъ противъ французовъ»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "imperatorskoe-russkoe-istori-fdabeb",
+    "citationDetail": "с. 53: «13 іюля 1798 г., повелѣно было 16-тысячному корпусу Розенберга собраться у Брестъ-Литовска для движенія на помощь Австріи»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "imperatorskoe-russkoe-istori-fdabeb",
+    "citationDetail": "с. 53: «просили императора Павла принять мальтійскій орденъ подъ свое державство. Императоръ Павелъ изъявилъ на это свое согласіе»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "imperatorskoe-russkoe-istori-fdabeb",
+    "citationDetail": "с. 54: «2 ноября 1798 г. онъ возложилъ на себя званіе великаго магистра ордена»",
+    "certainty": "S"
+   },
+   {
+    "sourceId": "c10-psz-t26",
+    "citationDetail": "с. 583 (№ 19.779): «скончавшагося скоропостижно апоплексическимъ ударомъ въ ночь съ 11 на 12 число сего мѣсяца. Мы воспріемля наслѣдственно Императорскій Всероссійскій Престолъ»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "imperatorskoe-russkoe-istori-fdabeb",
+    "citationDetail": "с. 4: «Павелъ I, императоръ всероссійскій, сынъ великаго князя (впослѣдствіи императора) Петра Ѳеодоровича и великой княгини (впослѣдствіи императрицы) Екатерины Алексѣевны»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "imperatorskoe-russkoe-istori-fdabeb",
+    "citationDetail": "с. 4: «род. въ С.-Петербургѣ, 20 сентября 1754 года»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "imperatorskoe-russkoe-istori-fdabeb",
+    "citationDetail": "с. 4: «скончался въ С.-Петербургѣ въ ночь съ 11-го на 12-е марта 1801 г.»",
+    "certainty": "V"
+   }
+  ],
+  "born": "20 сентября (1 октября) 1754, Санкт-Петербург",
+  "died": "в ночь с 11 на 12 (23–24) марта 1801, Санкт-Петербург",
+  "realm": {
+   "title": "император всероссийский",
+   "realm": "Российская империя",
+   "seat": {
+    "name": "Санкт-Петербург",
+    "coord": {
+     "lat": 59.9386,
+     "lng": 30.3141
+    }
+   },
+   "provenance": {
+    "sourceId": "imperatorskoe-russkoe-istori-fdabeb",
+    "citationDetail": "с. 44: «Въ двѣнадцатомъ часу ночи, въ придворной церкви, совершена уже была высшимъ духовенствомъ, всѣми сановниками и придворными чинами присяга на вѣрность императору Павлу Петровичу»; также: Императорское Русское историческое общество, с. 53, с. 54; Второе отделение Собственной Е. И. В. канцелярии, с. 583 (№ 19.779)",
+    "certainty": "V"
+   }
+  },
+  "posts": [
+   {
+    "post": "император всероссийский",
+    "provenance": {
+     "sourceId": "imperatorskoe-russkoe-istori-fdabeb",
+     "citationDetail": "с. 44: «Вечеромъ 6-го ноября, въ три четверти десятаго часа, Великая Екатерина вздохнула въ послѣдній разъ и отошла въ вѣчность.»; также: Императорское Русское историческое общество, с. 44; Второе отделение Собственной Е. И. В. канцелярии, с. 583 (№ 19.779)",
+     "certainty": "V"
+    },
+    "from": "1796-11-17",
+    "to": "1801-03-24"
+   }
+  ]
+ },
+ {
+  "id": "louis-xvi",
+  "name": "Людовик XVI",
+  "short": "Людовик XVI",
+  "side": "civil",
+  "nameOriginal": "Louis XVI",
+  "rank": "король Франции (1774–1792)",
+  "role": "Внук Людовика XV, королём стал в день его смерти, 10 мая 1774 года. 10 августа 1792 года, после восстания и бойни в Тюильри, Законодательное собрание временно отстранило его от власти и созвало Национальный конвент; короля с семьёй заключили под надзор Коммуны. Казнён в Париже 21 января 1793 года.",
+  "roleProvenance": {
+   "sourceId": "j-dodsley-publ-0ca5b1",
+   "citationDetail": "с. 121 (Chronicle): «After the late king's death, the princes and princeſſes of the blood had the honour to pay their homages to the King Louis XVI. his grandſon, and to the queen.»; также: The Annual Register, с. 520 (History of Europe), с. 521 (History of Europe); J. Dodsley, с. *145 (Appendix to the Chronicle), с. 146* (Appendix to the Chronicle)",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "j-dodsley-publ-0ca5b1",
+    "citationDetail": "с. 121 (Chronicle): «After the late king's death, the princes and princeſſes of the blood had the honour to pay their homages to the King Louis XVI. his grandſon, and to the queen.»; также: The Annual Register, с. 520 (History of Europe), с. 521 (History of Europe); J. Dodsley, с. *145 (Appendix to the Chronicle), с. 146* (Appendix to the Chronicle)",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "the-annual-register-osnovan-bf627e",
+    "citationDetail": "с. 520 (History of Europe): «Within the palace a ſtill more dreadful fate awaited the remaining Swiſs»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "the-annual-register-osnovan-bf627e",
+    "citationDetail": "с. 520 (History of Europe): «A national convention, to ſettle the future government, was ſummoned. The king, in the mean time, was proviſionally ſuſpended from his functions»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "the-annual-register-osnovan-bf627e",
+    "citationDetail": "с. 521 (History of Europe): «who by their deciſive victory over the monarchy on the 10th of Auguſt»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-dodsley-publ-2a0fb1",
+    "citationDetail": "с. *145 (Appendix to the Chronicle): «Execution of Louis the Sixteenth. At half paſt eight, on the morning of the 21ſt of January, Santerre went to the Temple»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-dodsley-publ-2a0fb1",
+    "citationDetail": "с. 146* (Appendix to the Chronicle): «The king recited the prayers for perſons in the agonies of death during the conveyance from the Temple to the Place de la Revolution, formerly the Place de Louis XV.»",
+    "certainty": "S"
+   },
+   {
+    "sourceId": "j-dodsley-publ-0ca5b1",
+    "citationDetail": "с. 122 (Chronicle): «The dauphin of France, who ſucceeds to the crown, is grandſon to the late king, is named Louis Auguſtus, was born Auguſt 23, 1754»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-dodsley-publ-2a0fb1",
+    "citationDetail": "с. *145 (Appendix to the Chronicle): «At half paſt eight, on the morning of the 21ſt of January, Santerre went to the Temple, and informed»",
+    "certainty": "V"
+   }
+  ],
+  "born": "23 августа 1754",
+  "died": "21 января 1793, Париж (казнён)",
+  "realm": {
+   "title": "король Франции",
+   "realm": "Королевство Франция",
+   "seat": {
+    "name": "Париж",
+    "coord": {
+     "lat": 48.8566,
+     "lng": 2.3522
+    }
+   },
+   "provenance": {
+    "sourceId": "j-dodsley-publ-0ca5b1",
+    "citationDetail": "с. 121 (Chronicle): «After the late king's death, the princes and princeſſes of the blood had the honour to pay their homages to the King Louis XVI. his grandſon, and to the queen.»; также: The Annual Register, с. 520 (History of Europe), с. 521 (History of Europe); J. Dodsley, с. *145 (Appendix to the Chronicle), с. 146* (Appendix to the Chronicle)",
+    "certainty": "V"
+   }
+  },
+  "posts": [
+   {
+    "post": "король Франции",
+    "provenance": {
+     "sourceId": "j-dodsley-publ-0ca5b1",
+     "citationDetail": "с. 121 (Chronicle): «Yeſterday's Gazette confirms the death of the French king, who expired, at three o'clock in the afternoon of the 10th inſtant, of the ſmall-pox, at his palace of Verſailles»; также: J. Dodsley, с. 121 (Chronicle); The Annual Register, с. 520 (History of Europe), с. 521 (History of Europe)",
+     "certainty": "V"
+    },
+    "from": "1774-05-10",
+    "to": "1792-08-10"
+   }
+  ]
+ },
+ {
+  "id": "frederick-william-ii",
+  "name": "Фридрих Вильгельм II",
+  "short": "Фридрих Вильгельм II",
+  "side": "civil",
+  "nameOriginal": "Friedrich Wilhelm II.",
+  "rank": "король прусский (1786–1797)",
+  "role": "Племянник Фридриха Великого, король с 17 августа 1786 года. 27 июля 1790 года заключил с Австрией Рейхенбахскую конвенцию, в августе 1791 года встретился с императором в Пильнице; в походе 1792 года прусскую армию остановила канонада при Вальми. По второму разделу Польши получил Данциг, Торн и «Южную Пруссию», по третьему — Варшаву. 15 апреля 1795 года ратифицировал сепаратный Базельский мир с Францией. Умер 16 ноября 1797 года.",
+  "roleProvenance": {
+   "sourceId": "historische-commission-bei-d-d6fead",
+   "citationDetail": "с. 685: «Friedrich Wilhelm II., König von Preußen, war als der älteſte Sohn des Prinzen Auguſt Wilhelm, älteſten Bruders Friedrichs II., am 25. Septbr. 1744 in Berlin geboren.»; также: Historische Commission bei der Königl. Akademie der Wissenschaften, с. 686, с. 689, с. 690, с. 692, с. 695, с. 697, с. 700",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "historische-commission-bei-d-d6fead",
+    "citationDetail": "с. 685: «Friedrich Wilhelm II., König von Preußen, war als der älteſte Sohn des Prinzen Auguſt Wilhelm, älteſten Bruders Friedrichs II., am 25. Septbr. 1744 in Berlin geboren.»; также: Historische Commission bei der Königl. Akademie der Wissenschaften, с. 686, с. 689, с. 690, с. 692, с. 695, с. 697, с. 700",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "historische-commission-bei-d-d6fead",
+    "citationDetail": "с. 686: «Nachdem F. W. am 17. Auguſt 1786 den Thron beſtiegen»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "historische-commission-bei-d-d6fead",
+    "citationDetail": "с. 689: «am 27. Juli wurde die Convention von Reichenbach unterzeichnet»",
+    "certainty": "S"
+   },
+   {
+    "sourceId": "historische-commission-bei-d-d6fead",
+    "citationDetail": "с. 690: «veranſtaltete Biſchoffswerder die Zuſammenkunft der Souveräne beim Kurfürſten von Sachſen am 25. Auguſt in Pillnitz»",
+    "certainty": "S"
+   },
+   {
+    "sourceId": "historische-commission-bei-d-d6fead",
+    "citationDetail": "с. 692: «Die Kanonade von Valmy am 20. Septbr. lähmte das preußiſche Selbſtgefühl»",
+    "certainty": "S"
+   },
+   {
+    "sourceId": "historische-commission-bei-d-d6fead",
+    "citationDetail": "с. 695: «der neue Theilungsvertrag zwiſchen Rußland und Preußen unterzeichnet; ein Gebiet von über 1000 Meilen war gewonnen, außerdem Danzig und Thorn»",
+    "certainty": "S"
+   },
+   {
+    "sourceId": "historische-commission-bei-d-d6fead",
+    "citationDetail": "с. 695: «Die Preußen zugefallenen Landſchaften erhielten den Namen Südpreußen»",
+    "certainty": "S"
+   },
+   {
+    "sourceId": "historische-commission-bei-d-d6fead",
+    "citationDetail": "с. 697: «Die Erwerbung beſtand in einem Gebiet von 900 Meilen mit Warſchau; der Territorialzuwachs erhielt den Namen Neuoſtpreußen.»",
+    "certainty": "S"
+   },
+   {
+    "sourceId": "historische-commission-bei-d-d6fead",
+    "citationDetail": "с. 697: «wurde unter der drängenden Befürwortung von Haugwitz am 15. April der Friede von Baſel ratificirt.»",
+    "certainty": "S"
+   },
+   {
+    "sourceId": "historische-commission-bei-d-d6fead",
+    "citationDetail": "с. 700: «Er verſchied nach ſchweren Leiden, von der Lichtenau gepflegt, am 16. November 1797.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "historische-commission-bei-d-d6fead",
+    "citationDetail": "с. 685: «am 25. Septbr. 1744 in Berlin geboren»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "historische-commission-bei-d-d6fead",
+    "citationDetail": "с. 700: «Er verſchied nach ſchweren Leiden, von der Lichtenau gepflegt, am 16. November 1797.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-dodsley-publ-ab9775",
+    "citationDetail": "с. 54 (Chronicle): «of a dropſy, at his new palace of Sans Souci, near Potſdam; his Pruſſian Majeſty, Frederic William the Second.»",
+    "certainty": "V"
+   }
+  ],
+  "born": "25 сентября 1744, Берлин",
+  "died": "16 ноября 1797, Потсдам",
+  "realm": {
+   "title": "король прусский",
+   "realm": "Королевство Пруссия",
+   "seat": {
+    "name": "Берлин",
+    "coord": {
+     "lat": 52.52,
+     "lng": 13.405
+    }
+   },
+   "provenance": {
+    "sourceId": "historische-commission-bei-d-d6fead",
+    "citationDetail": "с. 685: «Friedrich Wilhelm II., König von Preußen, war als der älteſte Sohn des Prinzen Auguſt Wilhelm, älteſten Bruders Friedrichs II., am 25. Septbr. 1744 in Berlin geboren.»; также: Historische Commission bei der Königl. Akademie der Wissenschaften, с. 686, с. 689, с. 690, с. 692, с. 695, с. 697, с. 700",
+    "certainty": "V"
+   }
+  },
+  "posts": [
+   {
+    "post": "король прусский",
+    "provenance": {
+     "sourceId": "historische-commission-bei-d-d6fead",
+     "citationDetail": "с. 686: «Nachdem F. W. am 17. Auguſt 1786 den Thron beſtiegen»; также: Historische Commission bei der Königl. Akademie der Wissenschaften, с. 700",
+     "certainty": "V"
+    },
+    "from": "1786-08-17",
+    "to": "1797-11-16"
+   }
+  ]
+ },
+ {
+  "id": "george-iii",
+  "name": "Георг III",
+  "short": "Георг III",
+  "side": "civil",
+  "nameOriginal": "George III",
+  "rank": "король Великобритании (с 1801 г. — Соединённого королевства Великобритании и Ирландии)",
+  "role": "Король с 25 октября 1760 г., первый из Ганноверской династии, родившийся в Великобритании; правил шестьдесят лет — дольше всех в британской истории. При нём американские колонии отделились, а флот победил при Трафальгаре (1805). В 1810 г. король впал в душевную болезнь; 6 февраля 1811 г. принц Уэльский принёс присягу регента, и с этого дня главой государства в хронике считается регент, хотя королём Георг III оставался до смерти (1820).",
+  "roleProvenance": {
+   "sourceId": "j-thomas-072b0f",
+   "citationDetail": "с. 1019: «He ascended the throne on the 25th of October, 1760, being the first sovereign of the house of Hanover who was a native of Great Britain.»; также: J. Thomas, с. 1019; The Annual Register, с. 24",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1019: «He ascended the throne on the 25th of October, 1760, being the first sovereign of the house of Hanover who was a native of Great Britain.»; также: J. Thomas, с. 1019; The Annual Register, с. 24",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1019: «His reign of sixty years' duration was the longest and one of the most eventful in the annals of Britain.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1019: «the revolted colonies resisted with success the British armies, and were finally separated from the empire.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1019: «Among the important events of this reign were the victory of Trafalgar, 1805, the American war, 1812–14, and the battle of Waterloo, 1815.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1019: «George III. having become insane in 1810, his son George was appointed regent.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "the-annual-register-osnovan-a8ed73",
+    "citationDetail": "с. 24: «This ceremony was appointed to take place on the 6th of February.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1019: «George (William Frederick) III., King of Great Britain, born on the 4th of June, 1738»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1019: «The mental malady of the king continued until his death, in January, 1820, when he was succeeded by his son, George IV.»",
+    "certainty": "V"
+   }
+  ],
+  "born": "4 июня 1738",
+  "died": "январь 1820",
+  "realm": {
+   "title": "король",
+   "realm": "Королевство Великобритании (с 1801 г. — Соединённое королевство)",
+   "seat": {
+    "name": "Лондон",
+    "coord": {
+     "lat": 51.5074,
+     "lng": -0.1278
+    }
+   },
+   "provenance": {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1019: «He ascended the throne on the 25th of October, 1760, being the first sovereign of the house of Hanover who was a native of Great Britain.»; также: J. Thomas, с. 1019; The Annual Register, с. 24",
+    "certainty": "V"
+   }
+  },
+  "posts": [
+   {
+    "post": "король",
+    "provenance": {
+     "sourceId": "j-thomas-072b0f",
+     "citationDetail": "с. 1019: «He ascended the throne on the 25th of October, 1760, being the first sovereign of the house of Hanover who was a native of Great Britain.»; также: The Annual Register, с. 24",
+     "certainty": "V"
+    },
+    "from": "1760-10-25",
+    "to": "1811-02-05"
+   }
+  ]
+ },
+ {
+  "id": "george-washington",
+  "name": "Джордж Вашингтон",
+  "short": "Дж. Вашингтон",
+  "side": "civil",
+  "nameOriginal": "George Washington",
+  "rank": "первый президент США (1789–1797), генерал",
+  "role": "Командовал армиями всю Войну за независимость, затем председательствовал на конвенте, принявшего Конституцию. Единогласно избран первым президентом США и вступил в должность 30 апреля 1789 г. в Нью-Йорке; по окончании первого срока снова избран единогласно. В сентябре 1796 г. обратился к народу с Прощальным посланием, от третьего срока отказался и ушёл 4 марта 1797 г. В 1798 г. вновь поставлен во главе армии генерал-лейтенантом.",
+  "roleProvenance": {
+   "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+   "citationDetail": "с. 41: «He commanded the armies throughout the War for Independence.»; также: James D. Richardson, с. 41",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 41: «He commanded the armies throughout the War for Independence.»; также: James D. Richardson, с. 41",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 41: «He was a delegate to, and president of, the National Convention which met in Philadelphia, Pa., in May, 1787, and adopted a new Constitution»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 41: «He was unanimously elected the first President of the United States, and was inaugurated on the 30th of April, 1789, in New York City»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 41: «and at the end of his first term was unanimously reelected.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 41: «He retired March 4, 1797, having declined a third term. In September, 1796, he issued his Farewell Address to the people.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 41: «July 3, 1798, he was again appointed to the command of the armies of the United States, with the rank of lieutenant-general.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 41: «George Washington was born at Bridges Creek, on the Potomac River, in Westmoreland County, Va., on the 22d day of February (or 11th, old style), 1732.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 41: «He died at Mount Vernon, Va., after a short illness, December 14, 1799, and was buried there.»",
+    "certainty": "V"
+   }
+  ],
+  "born": "22 февраля 1732 (11 февраля ст. ст.), Бриджес-Крик, округ Уэстморленд, Виргиния",
+  "died": "14 декабря 1799, Маунт-Вернон, Виргиния",
+  "realm": {
+   "title": "президент",
+   "realm": "Соединённые Штаты Америки",
+   "seat": {
+    "name": "Филадельфия",
+    "coord": {
+     "lat": 39.9526,
+     "lng": -75.1652
+    }
+   },
+   "provenance": {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 41: «He commanded the armies throughout the War for Independence.»; также: James D. Richardson, с. 41",
+    "certainty": "V"
+   }
+  },
+  "posts": [
+   {
+    "post": "президент",
+    "provenance": {
+     "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+     "citationDetail": "с. 39: «April 30, 1789, to March 4, 1797»; также: James D. Richardson, с. 41",
+     "certainty": "V"
+    },
+    "from": "1789-04-30",
+    "to": "1797-03-04"
+   }
+  ]
+ },
+ {
+  "id": "john-adams",
+  "name": "Джон Адамс",
+  "short": "Дж. Адамс",
+  "side": "civil",
+  "nameOriginal": "John Adams",
+  "rank": "второй президент США (1797–1801)",
+  "role": "Один из подписавших мир с Великобританией 1783 г., с 1785 г. посланник США при британском дворе. Вице-президент при Вашингтоне; после его ухода избран президентом и вступил в должность 4 марта 1797 г. Ушёл 4 марта 1801 г. в свой дом в Куинси, Массачусетс.",
+  "roleProvenance": {
+   "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+   "citationDetail": "с. 227: «Was one of the commissioners to sign the provisional treaty of peace with that nation November 30, 1782, and the definite treaty September 3, 1783.»; также: James D. Richardson, с. 227",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 227: «Was one of the commissioners to sign the provisional treaty of peace with that nation November 30, 1782, and the definite treaty September 3, 1783.»; также: James D. Richardson, с. 227",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 227: «in 1785 was by Congress appointed minister of the United States at the Court of Great Britain.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 227: «Was chosen Vice-President on the ticket with Washington»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 227: «On the retirement of Washington in 1796 he was elected President, and was inaugurated March 4, 1797.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 227: «was inaugurated March 4, 1797. He retired March 4, 1801, to his home at Quincy, Mass.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 227: «John Adams was born on October 19 (old style), 1735, near Boston, Mass., in the portion of the town of Braintree which has since been incorporated as Quincy.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 227: «On July 4, 1826, he died, and was buried at Quincy.»",
+    "certainty": "V"
+   }
+  ],
+  "born": "19 октября 1735 (ст. ст.), Брейнтри (ныне Куинси), Массачусетс",
+  "died": "4 июля 1826; похоронен в Куинси",
+  "realm": {
+   "title": "президент",
+   "realm": "Соединённые Штаты Америки",
+   "seat": {
+    "name": "Филадельфия",
+    "coord": {
+     "lat": 39.9526,
+     "lng": -75.1652
+    }
+   },
+   "provenance": {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 227: «Was one of the commissioners to sign the provisional treaty of peace with that nation November 30, 1782, and the definite treaty September 3, 1783.»; также: James D. Richardson, с. 227",
+    "certainty": "V"
+   }
+  },
+  "posts": [
+   {
+    "post": "президент",
+    "provenance": {
+     "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+     "citationDetail": "с. 225: «March 4, 1797, to March 4, 1801»; также: James D. Richardson, с. 227",
+     "certainty": "V"
+    },
+    "from": "1797-03-04",
+    "to": "1801-03-04"
+   }
+  ]
+ },
+ {
+  "id": "thomas-jefferson",
+  "name": "Томас Джефферсон",
+  "short": "Т. Джефферсон",
+  "side": "civil",
+  "nameOriginal": "Thomas Jefferson",
+  "rank": "третий президент США (1801–1809)",
+  "role": "Автор проекта Декларации независимости, принятой 4 июля 1776 г.; посланник во Франции до сентября 1789 г., затем первый государственный секретарь. С 4 марта 1797 г. вице-президент при Адамсе. На выборах 1800 г. набрал равное с Бёрром число голосов и был избран Палатой представителей лишь в 36-м туре. Президент с 4 марта 1801 г., переизбран в 1804 г., окончательно ушёл 4 марта 1809 г.",
+  "roleProvenance": {
+   "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+   "citationDetail": "с. 319: «at the request of that committee he drafted the Declaration, which, with slight amendments, was adopted July 4, 1776.»; также: James D. Richardson, с. 319, с. 320, с. 317",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 319: «at the request of that committee he drafted the Declaration, which, with slight amendments, was adopted July 4, 1776.»; также: James D. Richardson, с. 319, с. 320, с. 317",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 319: «minister at the French Court to succeed Dr. Franklin, and remained in France until September, 1789.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 319: «Accepted and became the first Secretary of State under the Constitution.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 319: «Jefferson became Vice-President for four years from March 4, 1797.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 319: «He and Mr. Burr received an equal number of electoral votes»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 320: «Mr. Jefferson was chosen on the thirty-sixth ballot.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 317: «March 4, 1801, to March 4, 1809»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 320: «Was reelected in 1804, and retired finally from public life March 4, 1809.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 319: «Thomas Jefferson was born at Shadwell, Albemarle County, Va., on April 2 (old style), 1743.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 320: «He died on the 4th day of July, 1826, and was buried at Monticello, Va.»",
+    "certainty": "V"
+   }
+  ],
+  "born": "2 апреля 1743 (ст. ст.), Шадуэлл, округ Албемарл, Виргиния",
+  "died": "4 июля 1826; похоронен в Монтичелло, Виргиния",
+  "realm": {
+   "title": "президент",
+   "realm": "Соединённые Штаты Америки",
+   "seat": {
+    "name": "Вашингтон",
+    "coord": {
+     "lat": 38.8951,
+     "lng": -77.0364
+    }
+   },
+   "provenance": {
+    "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+    "citationDetail": "с. 319: «at the request of that committee he drafted the Declaration, which, with slight amendments, was adopted July 4, 1776.»; также: James D. Richardson, с. 319, с. 320, с. 317",
+    "certainty": "V"
+   }
+  },
+  "posts": [
+   {
+    "post": "президент",
+    "provenance": {
+     "sourceId": "james-d-richardson-sost-po-r-89ccb4",
+     "citationDetail": "с. 317: «March 4, 1801, to March 4, 1809»; также: James D. Richardson, с. 320",
+     "certainty": "V"
+    },
+    "from": "1801-03-04",
+    "to": "1809-03-04"
+   }
+  ]
+ },
+ {
+  "id": "gustav-iii",
+  "name": "Густав III",
+  "short": "Густав III",
+  "side": "civil",
+  "nameOriginal": "Gustav III",
+  "rank": "король Швеции (1771–1792)",
+  "role": "Старший сын Адольфа Фредрика, король с 1771 г. Вскоре после воцарения бескровным переворотом урезал власть знати и ввёл новую конституцию. В 1788 г. дворянство отказало ему в средствах на войны с Данией и Россией; в 1789 г. он провёл закон, сильно расширивший права короны, и арестовал вождей оппозиции. Дворяне-заговорщики убили его: Анкарстрём смертельно ранил короля на бале-маскараде в Стокгольме. Был также поэтом и драматургом.",
+  "roleProvenance": {
+   "sourceId": "j-thomas-072b0f",
+   "citationDetail": "с. 1102: «Gustavus III., King of Sweden, eldest son of Adolphus Frederick, born in 1746, succeeded to the throne in 1771.»; также: J. Thomas, с. 1102",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1102: «Gustavus III., King of Sweden, eldest son of Adolphus Frederick, born in 1746, succeeded to the throne in 1771.»; также: J. Thomas, с. 1102",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1102: «Soon after his accession he formed the project of diminishing the power of the nobles»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1102: «It was accepted, and confirmed by signatures. Those who had been arrested were released, and the revolution was effected without bloodshed.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1102: «In 1788, however, the nobles showed their hostility to the king by refusing to grant him supplies during his wars with Denmark and Russia.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1102: «In 1789 Gustavus caused a law to be passed which greatly increased the royal prerogatives, and at the same time he arrested the leaders of the opposition in the Diet.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1102: «at a masked ball given at Stockholm he was assassinated by one of their number, named Ankarström, in March, 1792.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1102: «Gustavus was distinguished as a poet and a dramatist.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1102: «born in 1746»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "the-annual-register-osnovan-bf627e",
+    "citationDetail": "с. 58* (Chronicle, список умерших; запись стоит перед «April. 3.»): «29. At Stockholm, by the hands of an aſſaſſin, Guſtavus III. king of Sweden.»",
+    "certainty": "V"
+   }
+  ],
+  "born": "1746",
+  "died": "29 марта 1792, Стокгольм (убит)",
+  "realm": {
+   "title": "король шведский",
+   "realm": "Королевство Швеция",
+   "seat": {
+    "name": "Стокгольм",
+    "coord": {
+     "lat": 59.3293,
+     "lng": 18.0686
+    }
+   },
+   "provenance": {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1102: «Gustavus III., King of Sweden, eldest son of Adolphus Frederick, born in 1746, succeeded to the throne in 1771.»; также: J. Thomas, с. 1102",
+    "certainty": "V"
+   }
+  },
+  "posts": [
+   {
+    "post": "король шведский",
+    "provenance": {
+     "sourceId": "j-thomas-072b0f",
+     "citationDetail": "с. 1102: «Gustavus III., King of Sweden, eldest son of Adolphus Frederick, born in 1746, succeeded to the throne in 1771.»; также: The Annual Register, с. 58* (Chronicle, список умерших; запись стоит перед «April. 3.»)",
+     "certainty": "V"
+    },
+    "to": "1792-03-29"
+   }
+  ]
+ },
+ {
+  "id": "gustav-iv-adolf",
+  "name": "Густав IV Адольф",
+  "short": "Густав IV Адольф",
+  "side": "civil",
+  "nameOriginal": "Gustav IV Adolf",
+  "rank": "король Швеции (1792–1809)",
+  "role": "Сын Густава III; провозглашён королём сразу после смерти отца (29 марта 1792 г.), до совершеннолетия регентом был его дядя, герцог Сёдерманландский. Ревнитель божественного права королей, жил целью вернуть Бурбонов и чуждался друзей Наполеона. 13 марта 1809 г. арестован, власть взял дядя-регент; 10 мая риксдаг лишил короны его и потомство. Конец правления дан по 13 марта. Позже жил в Санкт-Галлене под именем полковника Густавсона.",
+  "roleProvenance": {
+   "sourceId": "j-thomas-072b0f",
+   "citationDetail": "с. 1102: «Gustavus IV., born in 1778, succeeded his father, Gustavus III., in 1792.»; также: The Annual Register, с. 14* (Chronicle, март 1792), с. 743, с. 758; J. Thomas, с. 1102",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1102: «Gustavus IV., born in 1778, succeeded his father, Gustavus III., in 1792.»; также: The Annual Register, с. 14* (Chronicle, март 1792), с. 743, с. 758; J. Thomas, с. 1102",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "the-annual-register-osnovan-bf627e",
+    "citationDetail": "с. 14* (Chronicle, март 1792): «Stockholm. His majeſty expired yeſterday morning. The prince royal was immediately proclaimed king, by the name of Guſtavus Adolphus»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "the-annual-register-osnovan-bf627e",
+    "citationDetail": "с. 14* (Chronicle, март 1792): «the duke of Sudermania, in compliance with his late majeſty's will, was declared ſole regent, or guardian of the young ſovereign, till he attains his majority»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1102: «A zealous advocate of the divine right of kings, he made it the principal object of his life to restore the Bourbon family to the throne of France.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1102: «He would have no intercourse with the nations of Europe who were in the least degree friendly to the French emperor.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "the-annual-register-osnovan-37e213",
+    "citationDetail": "с. 743: «The King of Sweden has been deposed by his subjects; and his uncle, the Duke of Sudermania, has assumed the government of the country as Regent. The Revolution took place on the 13th of March.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "the-annual-register-osnovan-37e213",
+    "citationDetail": "с. 758: «The Members of the States met at an early hour on the 10th of May at Stockholm»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "the-annual-register-osnovan-37e213",
+    "citationDetail": "с. 758: «renounced all allegiance and obedience to the person and authority of Gustavus IV. and declared him and his issue, now and for ever, deprived of the Crown and Government of Sweden.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1102: «fixed his residence in the town of Saint Gall, in Switzerland, where he assumed the name of Colonel Gustavson»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1102: «Gustavus IV., born in 1778»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1102: «His son Gustavus obtained the title of Prince of Wasa. Died in 1837.»",
+    "certainty": "V"
+   }
+  ],
+  "born": "1778",
+  "died": "1837",
+  "realm": {
+   "title": "король шведский",
+   "realm": "Королевство Швеция",
+   "seat": {
+    "name": "Стокгольм",
+    "coord": {
+     "lat": 59.3293,
+     "lng": 18.0686
+    }
+   },
+   "provenance": {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1102: «Gustavus IV., born in 1778, succeeded his father, Gustavus III., in 1792.»; также: The Annual Register, с. 14* (Chronicle, март 1792), с. 743, с. 758; J. Thomas, с. 1102",
+    "certainty": "V"
+   }
+  },
+  "posts": [
+   {
+    "post": "король шведский",
+    "provenance": {
+     "sourceId": "the-annual-register-osnovan-bf627e",
+     "citationDetail": "с. 58* (Chronicle, список умерших; запись стоит перед «April. 3.»): «29. At Stockholm, by the hands of an aſſaſſin, Guſtavus III. king of Sweden.»; также: The Annual Register, с. 14* (Chronicle, март 1792), с. 743, с. 758",
+     "certainty": "V"
+    },
+    "from": "1792-03-29",
+    "to": "1809-03-13"
+   }
+  ]
+ },
+ {
+  "id": "selim-iii",
+  "name": "Селим III",
+  "short": "Селим III",
+  "side": "civil",
+  "nameOriginal": "Selim III",
+  "rank": "султан Османской империи (1789–1807)",
+  "role": "Сын Мустафы III, стал султаном после внезапной смерти своего дяди Абдул-Хамида I 7 апреля 1789 г. Ещё до воцарения переписывался с французским послом Шуазёлем; главная его реформа — «низам-и джедид», армия европейского образца. Янычары восстали, и 29 мая 1807 г. муфтий потребовал его отречения; Селим сам возвёл на трон Мустафу IV. Убит 28 июля 1808 г., когда Мустафа Байрактар пытался вернуть его на престол.",
+  "roleProvenance": {
+   "sourceId": "j-thomas-072b0f",
+   "citationDetail": "с. 1993: «Selim (Seleem) III., son of Mustafa III., born in 1761, became Sultan of Turkey in 1789.»; также: The Annual Register, с. 206 (Chronicle), с. 221, с. 74 (Chronicle), с. 75 (Chronicle); J. Thomas, с. 1993",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1993: «Selim (Seleem) III., son of Mustafa III., born in 1761, became Sultan of Turkey in 1789.»; также: The Annual Register, с. 206 (Chronicle), с. 221, с. 74 (Chronicle), с. 75 (Chronicle); J. Thomas, с. 1993",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "the-annual-register-osnovan-4e9653",
+    "citationDetail": "с. 206 (Chronicle): «acquainting them with the ſudden death of Abdul Hamid, the Ottoman Emperor, which happened on the 7th of April, without any viſible previous illneſs.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "the-annual-register-osnovan-4e9653",
+    "citationDetail": "с. 206 (Chronicle): «He is ſucceeded by his nephew Selim the third.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1993: «he had, before his accession, corresponded with the French ambassador, Count Choiseul»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1993: «the Nizam Jedeed, (or Jedid,) i.e. the «new order,» or organization of the army after the European manner.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "c10-ar-1807",
+    "citationDetail": "с. 221: «reſolved to complete their triumph by dethroning the unhappy Selim, and demanding a new ſultan. On the 29th of May, they acquainted the Mufti with the object which they had in view; and he formally required the abdication of the grand ſeignior»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "c10-ar-1807",
+    "citationDetail": "с. 221: «Selim having foreſeen this event, had repaired about an hour before to the palace, which was, in effect, according to the Turkiſh cuſtoms, the priſon of his nephew, and taking him by the hand, led him to the throne.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "annual-register-1808-v50",
+    "citationDetail": "с. 74 (Chronicle): «Constantinople, July 31.—This capital has been, since the evening of the 28th, in a state of the greatest consternation.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "annual-register-1808-v50",
+    "citationDetail": "с. 74 (Chronicle): «Mustapha Bairactar, pacha of Rudschuck, a man of the best intentions, proposed a plan for re-establishing that which the 28th of May had destroyed. He came to Constantinople with a corps of»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "annual-register-1808-v50",
+    "citationDetail": "с. 75 (Chronicle): «The pacha caused the new mufti to inform him that Selim only was lawful emperor.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "annual-register-1808-v50",
+    "citationDetail": "с. 75 (Chronicle): «but they found the unfortunate Selim dead, and covered with blood.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1993: «Selim (Seleem) III., son of Mustafa III., born in 1761»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "annual-register-1808-v50",
+    "citationDetail": "с. 74 (Chronicle): «Constantinople, July 31.—This capital has been, since the evening of the 28th, in a state of the greatest consternation.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "annual-register-1808-v50",
+    "citationDetail": "с. 75 (Chronicle): «but they found the unfortunate Selim dead, and covered with blood.»",
+    "certainty": "V"
+   }
+  ],
+  "born": "1761",
+  "died": "28 июля 1808, Константинополь (убит в серале)",
+  "realm": {
+   "title": "султан",
+   "realm": "Османская империя",
+   "seat": {
+    "name": "Константинополь",
+    "coord": {
+     "lat": 41.0082,
+     "lng": 28.9784
+    }
+   },
+   "provenance": {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1993: «Selim (Seleem) III., son of Mustafa III., born in 1761, became Sultan of Turkey in 1789.»; также: The Annual Register, с. 206 (Chronicle), с. 221, с. 74 (Chronicle), с. 75 (Chronicle); J. Thomas, с. 1993",
+    "certainty": "V"
+   }
+  },
+  "posts": [
+   {
+    "post": "султан",
+    "provenance": {
+     "sourceId": "the-annual-register-osnovan-4e9653",
+     "citationDetail": "с. 206 (Chronicle): «acquainting them with the ſudden death of Abdul Hamid, the Ottoman Emperor, which happened on the 7th of April, without any viſible previous illneſs.»; также: The Annual Register, с. 206 (Chronicle), с. 221",
+     "certainty": "V"
+    },
+    "from": "1789-04-07",
+    "to": "1807-05-29"
+   }
+  ]
+ },
+ {
+  "id": "mustafa-iv",
+  "name": "Мустафа IV",
+  "short": "Мустафа IV",
+  "side": "civil",
+  "nameOriginal": "Mustafa IV",
+  "rank": "султан Османской империи (1807–1808)",
+  "role": "Сын Абдул-Хамида I; стал султаном 29 мая 1807 г., когда восставшие янычары свергли Селима III. Летом 1808 г. паша Рущука Мустафа Байрактар вошёл в Константинополь, чтобы вернуть Селима; Мустафа IV велел запереть ворота сераля, и Селима нашли убитым. 28 июля 1808 г. Байрактар провозгласил султаном Махмуда II, а Мустафа IV был низложен и в том же году казнён по приказу Махмуда.",
+  "roleProvenance": {
+   "sourceId": "j-thomas-072b0f",
+   "citationDetail": "с. 1649: «Mustafa, Mustapha, or Moustapha IV., son of Abdool Hamid, became Sultan on the deposition of Selim III., in 1807.»; также: The Annual Register, с. 221, с. 74 (Chronicle), с. 75 (Chronicle); J. Thomas, с. 1496, с. 1649",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1649: «Mustafa, Mustapha, or Moustapha IV., son of Abdool Hamid, became Sultan on the deposition of Selim III., in 1807.»; также: The Annual Register, с. 221, с. 74 (Chronicle), с. 75 (Chronicle); J. Thomas, с. 1496, с. 1649",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "c10-ar-1807",
+    "citationDetail": "с. 221: «reſolved to complete their triumph by dethroning the unhappy Selim, and demanding a new ſultan. On the 29th of May, they acquainted the Mufti with the object which they had in view; and he formally required the abdication of the grand ſeignior»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "c10-ar-1807",
+    "citationDetail": "с. 221: «Selim having foreſeen this event, had repaired about an hour before to the palace, which was, in effect, according to the Turkiſh cuſtoms, the priſon of his nephew, and taking him by the hand, led him to the throne.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "annual-register-1808-v50",
+    "citationDetail": "с. 74 (Chronicle): «Mustapha Bairactar, pacha of Rudschuck, a man of the best intentions, proposed a plan for re-establishing that which the 28th of May had destroyed. He came to Constantinople with a corps of»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "annual-register-1808-v50",
+    "citationDetail": "с. 75 (Chronicle): «But the sultan mother having got information of it on the 28th, Mustapha IV. returned with all expedition by sea to the seraglio, whilst the pacha of Rudschuck was entering it by land.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "annual-register-1808-v50",
+    "citationDetail": "с. 75 (Chronicle): «Mustapha, far from following the example given on the 28th of May by his uncle Selim, who voluntarily descended from the throne, ordered the inner gates of the seraglio to be shut.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "annual-register-1808-v50",
+    "citationDetail": "с. 75 (Chronicle): «but they found the unfortunate Selim dead, and covered with blood.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "annual-register-1808-v50",
+    "citationDetail": "с. 75 (Chronicle): «Seized with horror at this spectacle, Mustapha Bairactar and the grandees of the porte, caused prince Mahomet, the last branch of the reigning dynasty, to be immediately proclaimed emperor.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1496: «In July, 1808, Mustafa was deposed by the military, and Mahmood was proclaimed Sultan»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1649: «During the revolt of the Janissaries, in 1808, Mustafa was executed by the orders of Mahmood.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1649: «During the revolt of the Janissaries, in 1808, Mustafa was executed by the orders of Mahmood.»",
+    "certainty": "V"
+   }
+  ],
+  "died": "1808 (казнён по приказу Махмуда II)",
+  "realm": {
+   "title": "султан",
+   "realm": "Османская империя",
+   "seat": {
+    "name": "Константинополь",
+    "coord": {
+     "lat": 41.0082,
+     "lng": 28.9784
+    }
+   },
+   "provenance": {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 1649: «Mustafa, Mustapha, or Moustapha IV., son of Abdool Hamid, became Sultan on the deposition of Selim III., in 1807.»; также: The Annual Register, с. 221, с. 74 (Chronicle), с. 75 (Chronicle); J. Thomas, с. 1496, с. 1649",
+    "certainty": "V"
+   }
+  },
+  "posts": [
+   {
+    "post": "султан",
+    "provenance": {
+     "sourceId": "c10-ar-1807",
+     "citationDetail": "с. 221: «reſolved to complete their triumph by dethroning the unhappy Selim, and demanding a new ſultan. On the 29th of May, they acquainted the Mufti with the object which they had in view; and he formally required the abdication of the grand ſeignior»; также: The Annual Register, с. 221, с. 74 (Chronicle), с. 75 (Chronicle)",
+     "certainty": "V"
+    },
+    "from": "1807-05-29",
+    "to": "1808-07-28"
    }
   ]
  }

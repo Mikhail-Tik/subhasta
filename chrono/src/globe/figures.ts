@@ -8,6 +8,7 @@
 import * as THREE from 'three';
 import type { EraIndex, Track } from '../core/era';
 import { headAt } from '../core/era';
+import { rulesOn } from '../core/shelves';
 import type { Frame } from '../core/frame';
 import { isoToJdn, jdnToGregorian } from '../core/calendar';
 import { llToVec } from '../core/math';
@@ -81,7 +82,7 @@ export class Figures {
          this day, else at the seat of his court (a broken ring: the court's place, not his own) */
       const grow = 1 + 0.75 * Math.min(1, Math.max(0, (4200 - distanceKm) / 3400));
       for (const p of this.ix.roster.values()) {
-        const head = !!p.realm;
+        const head = rulesOn(p, Math.floor(frame.day), isoToJdn);   /* a head of state only in the years he ruled (C-15) */
         if (!near && !FIRST.has(p.id) && !head) continue;
         const fix = this.ix.personAt(p.id, frame.day);
         if (!fix && !head) continue;
@@ -89,7 +90,7 @@ export class Figures {
         const m = this.mark(`p:${p.id}`, { kind: 'person', id: p.id }, `cg-fig-person cg-fig-${side?.color ?? 'parchment'}${head ? ' cg-fig-medal' : ''}`,
           head ? p.short : p.short.split(' ').pop() ?? p.short, FIRST.has(p.id) ? 0 : head ? 1 : 2, head ? cameo(p, p.id) : undefined);
         if (head) { m.el.classList.toggle('cg-fig-seat', !fix); if (m.scale !== grow) { m.scale = grow; m.el.style.setProperty('--m', grow.toFixed(2)); } }
-        const at = fix ? fix.at : p.realm!.seat.coord;
+        const at = fix ? fix.at : p.realm!.seat.coord;   // head ⇒ realm
         want.push({ m, lat: at.lat, lng: at.lng });
       }
       if (near) {

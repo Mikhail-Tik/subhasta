@@ -220,7 +220,9 @@ EDS = {}
 if os.path.exists(V70):
     e70 = json.load(open(V70, encoding='utf-8'))['editions']
     EDS.update({k: e for k, e in e70.items() if 'same_as' not in e})   # an alias names a record of the library, not an edition
-EDS.update(R71.get('editions', {})); EDS.update(R73.get('editions', {})); EDS.update(R53.get('editions', {}))
+V78 = os.path.join(ROOT, 'data', 'research', 'v78', 'reigns_1789_1815.json')
+R78 = json.load(open(V78, encoding='utf-8')) if os.path.exists(V78) else {}
+EDS.update(R71.get('editions', {})); EDS.update(R73.get('editions', {})); EDS.update(R53.get('editions', {})); EDS.update(R78.get('editions', {}))
 def at53(page):
     if not page: return ''
     return 'с. %s' % page if re.match(r'^[\d*–-]+$', page) else page
@@ -250,7 +252,7 @@ def stops53(lst):
         if iso(q.get('to_ns')): st['to'] = q['to_ns']
         out.append(st)
     return out
-for x in R53.get('persons', []) + R71.get('persons', []) + R73.get('persons', []):
+for x in R53.get('persons', []) + R71.get('persons', []) + R73.get('persons', []) + R78.get('persons', []):
     if x['id'] in ids: log.append('v53/v71 person already here: %s' % x['id']); continue
     rp = cite53(x['role_sources'])
     rec = {'id': x['id'], 'name': x['name_ru'], 'short': x['short_ru'], 'side': x['side'] if x['side'] == 'civil' else SIDE.get(x['side'], 'civil'), 'nameOriginal': x['name_orig'],
@@ -301,6 +303,21 @@ for f in R53.get('figures', []):
 for x in R53.get('persons', []) + R53.get('realms', []):
     r, pid = (x['realm'] if isinstance(x.get('realm'), dict) else x), x.get('id') or x.get('person_id')
     if pid in by_id: by_id[pid]['realm'] = {'title': r['title'], 'realm': r['realm'], 'seat': place(r['seat']['place_ru'], r['seat']['lat'], r['seat']['lng']), 'provenance': cite53(x.get('sources') or x['role_sources'])}
+# the heads of state by year (v78, board C-15): the rulers of 1789–1811 get their realm; every head gets his reign as a post of the
+# realm's own title, with its days (posts[].from/to) — the globe and «В это же время» show a head only on the days he ruled
+for x in R78.get('persons', []):
+    r = x['realm']
+    if x['id'] in by_id and 'realm' not in by_id[x['id']]:
+        by_id[x['id']]['realm'] = {'title': r['title'], 'realm': r['realm'], 'seat': place(r['seat']['place_ru'], r['seat']['lat'], r['seat']['lng']), 'provenance': cite53(x['role_sources'])}
+for q in R78.get('reigns', []):
+    rec = by_id.get(q['id'])
+    if rec is None or 'realm' not in rec: raise SystemExit('v78: no head of state %s' % q['id'])
+    if rec['realm']['title'] != q['title']: raise SystemExit('v78: %s rules as «%s», the realm says «%s»' % (q['id'], q['title'], rec['realm']['title']))
+    post = {'post': q['title'], 'provenance': cite53(q['sources'])}
+    if q.get('from'): post['from'] = q['from']
+    if q.get('to'): post['to'] = q['to']
+    rec.setdefault('posts', []).append(post)
+    log.append('v78 reign: %s %s – %s' % (q['id'], q.get('from'), q.get('to')))
 for pid in stops_of:
     if pid not in ids: log.append('a route for an unknown person: %s' % pid)
 

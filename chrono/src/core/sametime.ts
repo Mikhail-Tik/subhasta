@@ -14,7 +14,7 @@
 import { formatDual, formatMonths, isoToJdn, jdnToIso } from './calendar';
 import type { EraIndex } from './era';
 import type { LatLng } from './math';
-import type { PersonEntry } from './shelves';
+import { type PersonEntry, rulesOn } from './shelves';
 import type { HistoricalDate } from '../types/chronoglobe';
 
 export interface SameLine {
@@ -135,7 +135,7 @@ export function sameTimeOf(ix: EraIndex, day: number, here: LatLng | null, chapt
   const spoken = (p: LatLng): boolean => voiced.some((v) => km(v, p) <= ELSEWHERE_KM);
   /* the heads of state: where his road puts him that day; where no record does, his realm and its capital — never a stay the
      records do not give (a different head leads each day) */
-  const heads = [...ix.roster.values()].filter((p) => p.realm);
+  const heads = [...ix.roster.values()].filter((p) => rulesOn(p, d, isoToJdn));
   for (let i = 0; i < heads.length && out.length < max; i++) {
     const p = heads[(d + i) % heads.length]!, realm = p.realm!, fix = ix.personAt(p.id, d);
     const open = { kind: 'person', id: p.id } as const;

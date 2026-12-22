@@ -469,6 +469,15 @@
   "host": "academic_edition"
  },
  {
+  "id": "historische-commission-bei-d-d6fead",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Historische Commission bei der Königl. Akademie der Wissenschaften",
+  "title": "Allgemeine Deutsche Biographie. Bd. 7: Ficquelmont — Friedrich Wilhelm III. von Sachsen-Altenburg. Leipzig: Duncker & Humblot, 1878",
+  "year": 1878,
+  "url": "https://archive.org/details/allgemeinedeutsc0007unse",
+  "host": "facsimile"
+ },
+ {
   "id": "i-i-orlovskii-f1e844",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "И. И. Орловский",
@@ -523,6 +532,49 @@
   "host": "facsimile"
  },
  {
+  "id": "imperatorskoe-russkoe-istori-fdabeb",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Императорское Русское историческое общество (изд. под набл. А. А. Половцова)",
+  "title": "Русский биографический словарь. [Т. 13]: Павел, преподобный — Петр (Илейка). СПб., 1902",
+  "year": 1902,
+  "url": "https://archive.org/details/russkijbiograficheskijslovart13pav43",
+  "host": "facsimile"
+ },
+ {
+  "id": "j-dodsley-publ-0ca5b1",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "J. Dodsley (publ.)",
+  "title": "The Annual Register, or a View of the History, Politics, and Literature, for the Year 1774. Vol. 17. London",
+  "url": "https://archive.org/details/s25id13210910",
+  "host": "facsimile"
+ },
+ {
+  "id": "j-dodsley-publ-2a0fb1",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "J. Dodsley (publ.)",
+  "title": "The Annual Register ... for the Year 1793. Vol. 35. London, 1806",
+  "year": 1806,
+  "url": "https://archive.org/details/s25id13211350",
+  "host": "facsimile"
+ },
+ {
+  "id": "j-dodsley-publ-ab9775",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "J. Dodsley (publ.)",
+  "title": "The Annual Register ... for the Year 1797. Vol. 39. London, 1800",
+  "year": 1800,
+  "url": "https://archive.org/details/s25id13211510",
+  "host": "facsimile"
+ },
+ {
+  "id": "j-dodsley-publ-ad9000",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "J. Dodsley (publ.)",
+  "title": "The Annual Register ... for the Year 1804. Vol. 46 (New series). London",
+  "url": "https://archive.org/details/s25id13211730",
+  "host": "facsimile"
+ },
+ {
   "id": "j-g-droysen-i-g-droizen-99a8f1",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "J. G. Droysen (И. Г. Дройзен)",
@@ -540,12 +592,29 @@
   "host": "academic_edition"
  },
  {
+  "id": "j-thomas-072b0f",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "J. Thomas",
+  "title": "Universal Pronouncing Dictionary of Biography and Mythology. Philadelphia: J. B. Lippincott and Co., 1873 (© 1870)",
+  "url": "https://archive.org/details/universalpronoun00thom_0",
+  "host": "facsimile"
+ },
+ {
   "id": "jacques-garnier-notice-du-di-c50ce2",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Jacques Garnier (notice du Dictionnaire Napoléon, sous la dir. de J. Tulard, 1989; napoleon.org)",
   "title": "MACDONALD, Etienne-Jacques-Joseph-Alexandre (1765-1840). Duc de Tarente, maréchal",
   "url": "https://www.napoleon.org/histoire-des-2-empires/biographies/macdonald-etienne-jacques-joseph-alexandre-1765-1840-duc-de-tarente-marechal",
   "host": "academic_edition"
+ },
+ {
+  "id": "james-d-richardson-sost-po-r-89ccb4",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "James D. Richardson (сост.), по распоряжению Конгресса США",
+  "title": "A Compilation of the Messages and Papers of the Presidents, 1789–1897. Vol. I. Washington: Government Printing Office, 1896",
+  "year": 1896,
+  "url": "https://archive.org/details/compilationofmes01unitiala",
+  "host": "facsimile"
  },
  {
   "id": "jean-fran-ois-brun-fondation-75143c",
@@ -1194,6 +1263,48 @@
   "host": "facsimile"
  },
  {
+  "id": "the-annual-register-osnovan-37e213",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Annual Register (основан Р. Додсли)",
+  "title": "The Annual Register, or a View of the History, Politics, and Literature, for the Year 1809. London, 1811",
+  "year": 1811,
+  "url": "https://archive.org/details/s25id13211840",
+  "host": "facsimile"
+ },
+ {
+  "id": "the-annual-register-osnovan-3faa6a",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Annual Register (основан Р. Додсли)",
+  "title": "The Annual Register, or a View of the History, Politics, and Literature, for the Year 1810. London, 1812",
+  "year": 1812,
+  "url": "https://archive.org/details/s25id13211860",
+  "host": "facsimile"
+ },
+ {
+  "id": "the-annual-register-osnovan-4e9653",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Annual Register (основан Р. Додсли)",
+  "title": "The Annual Register, or a View of the History, Politics, and Literature, for the Year 1789. London, J. Dodsley",
+  "url": "https://archive.org/details/s25id13211210",
+  "host": "facsimile"
+ },
+ {
+  "id": "the-annual-register-osnovan-a8ed73",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Annual Register (основан Р. Додсли)",
+  "title": "The Annual Register, or a View of the History, Politics, and Literature, for the Year 1811. London, Rivington",
+  "url": "https://archive.org/details/s25id13211880",
+  "host": "facsimile"
+ },
+ {
+  "id": "the-annual-register-osnovan-bf627e",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Annual Register (основан Р. Додсли)",
+  "title": "The Annual Register, or a View of the History, Politics, and Literature, for the Year 1792. London, J. Dodsley",
+  "url": "https://archive.org/details/s25id13211340",
+  "host": "facsimile"
+ },
+ {
   "id": "v-a-bessonov-gosudarstvennyi-b86da3",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "В. А. Бессонов; Государственный Бородинский военно-исторический музей-заповедник (borodino.ru)",
@@ -1266,6 +1377,24 @@
   "title": "Biarezinos mūšis // Visuotinė lietuvių enciklopedija (vle.lt)",
   "url": "https://www.vle.lt/straipsnis/biarezinos-musis/",
   "host": "academic_edition"
+ },
+ {
+  "id": "vtoroe-otdelenie-sobstvennoi-40766a",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Второе отделение Собственной Е. И. В. канцелярии",
+  "title": "Полное собрание законов Российской империи с 1649 года. Т. 16: с 28 июня 1762 по 1765. СПб., 1830",
+  "year": 1830,
+  "url": "https://archive.org/details/PolnoesobraniezakonovRossijskojimperiis68",
+  "host": "facsimile"
+ },
+ {
+  "id": "william-tooke-4c8c52",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "William Tooke",
+  "title": "The Life of Catharine II, Empress of Russia. Vol. 1. London: T. N. Longman and O. Rees, 1800",
+  "year": 1800,
+  "url": "https://archive.org/details/lifeofcatharinei01tookiala",
+  "host": "facsimile"
  },
  {
   "id": "yu-l-zhmodikov-gosudarstvenn-9955c3",
