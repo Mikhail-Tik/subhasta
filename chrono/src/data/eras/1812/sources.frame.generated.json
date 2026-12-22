@@ -458,6 +458,16 @@
   "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы, орфография осовременена."
  },
  {
+  "id": "mikhailovsky-danilevsky-1840-3",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "А. И. Михайловский-Данилевский",
+  "title": "Описание Отечественной войны 1812 года, по высочайшему повелению сочиненное генерал-лейтенантом Михайловским-Данилевским. Ч. 3. СПб.: Военная типография, 1840",
+  "year": 1840,
+  "url": "https://archive.org/details/opisanieotechestvennojvojny1812godapovy97",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. Номера страниц в распознанном тексте Internet Archive не совпадают с напечатанными; в записи — напечатанные колонтитулы."
+ },
+ {
   "id": "milyutin-1853-t4",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Д. А. Милютин",
