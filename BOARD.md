@@ -352,6 +352,15 @@
 - evidence: `room/index.ts:69`, `pilot/index.ts:65` — строка «| ChronoGlobe» в `document.title`.
 - accept: поиск «ChronoGlobe» в `chrono/src` находит одну строку в `brand.ts`.
 
+### F-14 P1 «Взять в руки» — клавиша E; поворот — стрелки и мышь (решение автора проекта 22 дек)
+- status: claimed
+- owner: codex-fable · 2026-12-22 UTC
+- branch: `codex-fable/F-14-hand-key`
+- files: `field3d/shared/eye.ts`, `field3d/room/index.ts`, `field3d/room/ui.ts`, `field3d/view.ts` (общий), `chrono/tests/eye.test.ts`
+- note: первый срез F-7: одна клавиша из будущей общей таблицы. H в сцене больше не «в руки» (H — «Проектор» везде);
+  Q и E больше не поворачивают (E занята рукой): поворот — стрелки ← → и перетаскивание.
+- accept: в сцене 1:1 предмет берётся в руки клавишей E и щелчком; E не поворачивает глаз ни в сцене, ни на поле, ни в пилоте.
+
 ### F-13 P2 Облака поля и пилота — общая функция (продолжение L-8)
 - status: open
 - files: `chrono/src/field3d/common.ts` (`highClouds` в `skyDome`), `chrono/src/field3d/pilot/daylight.ts`
