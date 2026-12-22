@@ -57,6 +57,12 @@ export function slotOf(form: Formation, n: number, seed: number, alive: number, 
   return { x: 0, z: 0, turn: 0, rank: 0 };
 }
 
+/** The same place with the files counted from the left: the man keeps to his gun, the gun goes to the other side. */
+export function mirror(form: Formation, n: number, x: number, g: Lines): number {
+  const per = form === 'team' ? 4 : form === 'crew' || form === 'escort' ? Math.max(g.crewPerGun, 1) : 0;
+  return per ? x - (2 * Math.floor(n / per) - (g.files - 1)) * g.fileSpacing : -x;
+}
+
 /** The place of a company's officer or sergeant k of K (six to a company), as oslot() in crowd.ts gives it; null where the
  *  formation shows none (Règlement 1791, p. 8; the column's file closers p. 168; on the road, ours). */
 export function oslotOf(form: Formation, k: number, K: number, alive: number, g: Lines): { x: number; z: number; turn: number; rank: number } | null {

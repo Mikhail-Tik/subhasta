@@ -28,7 +28,7 @@
 import * as THREE from 'three';
 import { AIR_GLSL, airUniforms, NEUTRAL } from './common';
 import { B, type Cut, cutKey, type Headgear, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, gun, horseAndRider, infantryman, officer, teamHorse } from './geometry';
-import { hash11, oslotOf, slotOf, type Lines } from './drill';
+import { hash11, mirror, oslotOf, slotOf, type Lines } from './drill';
 /** The shader's hash, on the CPU (field3d/drill.ts): so the smoke of a gun leaves its muzzle at the instant the shader fires it. */
 export { hash11 };
 
@@ -83,6 +83,10 @@ export interface UnitPose {
   toZ?: number;
   /** how long the change of formation takes, s (the men walk to their new places within it) */
   span?: number;
+  /** the files counted from the left, not from the right (before and after a change): a battery or a squadron that turns about
+   *  keeps every gun and every horse on its own side of the field */
+  flip?: boolean;
+  flipTo?: boolean;
   gait: Gait;
   /** metres walked so far: the legs keep step with it */
   odometer: number;
@@ -100,6 +104,9 @@ export interface UnitPose {
 
 /** A man (or a horse with its rider) where he fell: when, and which unit's dress and figure he wears. */
 export interface Fallen { x: number; z: number; yaw: number; t: number; row: number; variant: number; seed: number }
+
+/* a gun with its limber, and its team: each turns as one body */
+const rigid = (s: UnitSpec): boolean => s.kind === 'gun' || !!s.team;
 
 const COLS = 8;
 /* four kinds of detail by distance: the full figure, the simplified one, a flat figure turned to the eye (a sprite: one quad,
@@ -236,6 +243,12 @@ vec4 oslot(float form, float k, float K, float alive, vec4 g, vec4 h) {
 /* a skirmisher's round: where he stands in cycle k (a few metres round his place), and when he moves to the next spot */
 vec2 spot(float seed, float k) { return vec2(hash11(seed * 13.7 + k * 7.31) - 0.5, hash11(seed * 5.9 + k * 3.17) - 0.5) * vec2(7.0, 6.0); }
 
+/* the same place with the files counted from the left (drill.ts mirror()) */
+float mirrored(float form, float n, float x, vec4 g, vec4 h) {
+  float per = form > 5.5 && form < 6.5 ? 4.0 : form > 4.5 ? max(h.y, 1.0) : 0.0;
+  return per > 0.5 ? x - (2.0 * floor(n / per) - (g.x - 1.0)) * g.z : -x;
+}
+
 /* The man's place on the ground and his facing, read from his unit; false when he has fallen out.
    own: metres he has walked by himself (to a new place in the ranks, a skirmisher to a new spot), moving: 1 while he does */
 bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own, out float moving) {
@@ -247,6 +260,8 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   if (off ? -n - 1.0 > u6.y - 0.5 || u3.z < 0.5 : n > u3.z - 0.5) return false;
   vec4 a = off ? oslot(u0.w, -n - 1.0, u6.y, u3.z, u1, u4) : slot(u0.w, n, seed, u3.z, u1, u4);
   if (a.w < -0.5) return false;
+  bool flipA = mod(u6.z, 2.0) > 0.5, flipB = u6.w > 0.5;
+  if (flipA && !off) a.x = mirrored(u0.w, n, a.x, u1, u4);
   vec2 pa = r2(a.xy, u0.z);
   float ya = u0.z + a.z;
   vec2 p = pa;
@@ -254,8 +269,20 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   if (u3.y > 0.0) {
     vec4 b = off ? oslot(u3.x, -n - 1.0, u6.y, u3.z, u1, u4) : slot(u3.x, n, seed, u3.z, u1, u4);
     if (b.w < -0.5) return false;
+    if (flipB && !off) b.x = mirrored(u3.x, n, b.x, u1, u4);
     vec2 pb = u5.yz + r2(b.xy, u5.x);
     float yb = u5.x + b.z;
+    if (mod(floor(u6.z * 0.5), 2.0) > 0.5) {
+      /* a gun, its limber and its team turn as one: the gun rolls straight to its new place, and the horses go round it */
+      float gi = floor(n / (u0.w > 5.5 ? 4.0 : 1.0)), gx = (gi - (u1.x - 1.0) * 0.5) * u1.z, xa = flipA ? -gx : gx, xb = flipB ? -gx : gx;
+      vec2 ca = r2(vec2(xa, 0.0), u0.z), cb = u5.yz + r2(vec2(xb, 0.0), u5.x), la = a.xy - vec2(xa, 0.0);
+      float e = u3.y * u3.y * (3.0 - 2.0 * u3.y), way = length(cb - ca) + abs(mod(u5.x - u0.z + PI, 2.0 * PI) - PI) * length(la);
+      float yg = mixA(u0.z, u5.x, e);
+      vec2 q = u0.xy + mix(ca, cb, e) + r2(la, yg);
+      at = vec3(q.x, ground(q), q.y); yaw = yg + a.z; own = e * way; moving = way > 0.3 ? 1.0 : 0.0;
+      yaw += (hash11(seed * 13.1) - 0.5) * 0.05;
+      return true;
+    }
     vec2 d = pb - pa;
     float L = length(d), T = max(u5.w, 1.0), tau = u3.y * T;
     float delay = hash11(seed * 19.3) * min(20.0, 0.25 * T);
@@ -266,20 +293,27 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
     moving = pr > 0.0 && pr < 1.0 && L > 0.3 ? 1.0 : 0.0;
     if (L > 1.4) {
       float yd = atan(d.x, -d.y);
-      yaw = own < 0.7 ? mixA(ya, yd, own / 0.7) : L - own < 0.7 ? mixA(yd, yb, 1.0 - (L - own) / 0.7) : yd;
-    } else yaw = mixA(ya, yb, pr);
+      /* a man turns within a step, a horse within its own length and more */
+      float wheel = u6.z > 3.5 ? min(4.0, L * 0.4) : 0.7;
+      yaw = own < wheel ? mixA(ya, yd, own / wheel) : L - own < wheel ? mixA(yd, yb, 1.0 - (L - own) / wheel) : yd;
+    } else yaw = mixA(ya, yb, smoothstep(delay, delay + (u6.z > 3.5 ? 7.0 : 1.6), tau));
     if (pr > 0.5) rank = b.w;
   }
   /* a skirmisher moves from spot to spot: he stands most of his round, and walks to the next spot in its last six seconds */
-  if (u2.x > 6.5 && u6.x > 1.0) {
+  if (u6.x > 1.0) {
+    /* on his way out he spreads to his round, on his way back he leaves it */
+    bool out_ = u2.x > 6.5;
+    float amp = out_ ? 1.0 : abs(u0.w - 3.0) < 0.5 ? 1.0 - u3.y : u3.y;
     float P = u6.x, t = uTime + hash11(seed * 4.7) * P, k = floor(t / P), c = t - k * P;
     vec2 s0 = spot(seed, k), s1 = spot(seed, k + 1.0);
     float w = clamp((c - (P - 6.0)) / 5.0, 0.0, 1.0), e = w * w * (3.0 - 2.0 * w);
     vec2 sd = r2(s1 - s0, yaw);
-    p += r2(mix(s0, s1, e), yaw);
+    p += r2(mix(s0, s1, e), out_ ? yaw : abs(u0.w - 3.0) < 0.5 ? ya : u5.x) * amp;
     float L = length(s1 - s0);
-    own += e * L + k * 4.6;
-    if (w > 0.0 && w < 1.0) { moving = 1.0; float yd = atan(sd.x, -sd.y); yaw = mixA(yaw, yd, min(1.0, min(w, 1.0 - w) * 8.0)); }
+    if (out_) {
+      own += e * L + k * 4.6;
+      if (w > 0.0 && w < 1.0) { moving = 1.0; float yd = atan(sd.x, -sd.y); yaw = mixA(yaw, yd, min(1.0, min(w, 1.0 - w) * 8.0)); }
+    }
   }
   vec2 xz = u0.xy + p;
   at = vec3(xz.x, ground(xz), xz.y);
@@ -1199,13 +1233,22 @@ export class Crowd {
     const a = at(p.form);
     if (!a) return false;
     const ca = Math.cos(p.yaw), sa = Math.sin(p.yaw);
-    let x = p.x + ca * a.x - sa * a.z, z = p.z + sa * a.x + ca * a.z;
+    const ax = p.flip && n >= 0 ? mirror(p.form, n, a.x, g) : a.x;
+    let x = p.x + ca * ax - sa * a.z, z = p.z + sa * ax + ca * a.z;
     const blend = p.formTo ? p.blend ?? 0 : 0;
     if (blend > 0) {
       const b = at(p.formTo!);
       if (!b) return false;
       const yb = p.yawTo ?? p.yaw, cb = Math.cos(yb), sb = Math.sin(yb);
-      const bx = p.x + (p.toX ?? 0) + cb * b.x - sb * b.z, bz = p.z + (p.toZ ?? 0) + sb * b.x + cb * b.z;
+      if (rigid(s)) {
+        const gx = (Math.floor(n / (p.form === 'team' ? 4 : 1)) - (s.files - 1) * 0.5) * s.fileSpacing, xa = p.flip ? -gx : gx, xb = p.flipTo ? -gx : gx;
+        const e = blend * blend * (3 - 2 * blend), d = yb - p.yaw, yg = p.yaw + (d - 2 * Math.PI * Math.floor((d + Math.PI) / (2 * Math.PI))) * e, c = Math.cos(yg), sn = Math.sin(yg), lx = ax - xa;
+        out[0] = p.x + (ca * xa) * (1 - e) + ((p.toX ?? 0) + cb * xb) * e + c * lx - sn * a.z;
+        out[1] = p.z + (sa * xa) * (1 - e) + ((p.toZ ?? 0) + sb * xb) * e + sn * lx + c * a.z;
+        return true;
+      }
+      const bX = p.flipTo && n >= 0 ? mirror(p.formTo!, n, b.x, g) : b.x;
+      const bx = p.x + (p.toX ?? 0) + cb * bX - sb * b.z, bz = p.z + (p.toZ ?? 0) + sb * bX + cb * b.z;
       const L = Math.hypot(bx - x, bz - z), T = Math.max(p.span ?? 6, 1), tau = blend * T;
       const delay = hash11(seed * 19.3) * Math.min(20, 0.25 * T), v = Math.max(0.85, L / Math.max(1, T - delay - 4));
       const pr = L < 0.05 ? blend : Math.min(1, Math.max(0, ((tau - delay) * v) / L));
@@ -1229,7 +1272,7 @@ export class Crowd {
       d[o + 12] = FORM[p.formTo ?? p.form]; d[o + 13] = p.formTo ? p.blend ?? 0 : 0; d[o + 14] = alive; d[o + 15] = p.volley ?? -1e6;
       d[o + 16] = s.columnFiles; d[o + 17] = s.crewPerGun ?? 8; d[o + 18] = s.men; d[o + 19] = p.free ? 1 : 0;
       d[o + 20] = p.yawTo ?? p.yaw; d[o + 21] = p.toX ?? 0; d[o + 22] = p.toZ ?? 0; d[o + 23] = p.span ?? 6;
-      d[o + 24] = p.cycle ?? 0; d[o + 25] = s.officers ?? 0; d[o + 26] = 0; d[o + 27] = 0;
+      d[o + 24] = p.cycle ?? 0; d[o + 25] = s.officers ?? 0; d[o + 26] = (p.flip ? 1 : 0) + (rigid(s) ? 2 : 0) + (s.kind === 'horse' ? 4 : 0); d[o + 27] = p.flipTo ? 1 : 0;
       /* the distance to the unit's nearest man, not to its middle: the eye at a battalion's flank is as near as the eye at its
          centre (the half-width is the formation's own, so it depends on the second and on nothing else); the height over the
          ground under the unit, not over the sea */

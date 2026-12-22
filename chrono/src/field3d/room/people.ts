@@ -313,7 +313,7 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
     const jh = V(side * hipX, hip, 0), jk = V(side * hipX * 0.92, knee, 0.005), ja = V(side * hipX * 0.85, ankle, 0.01);
     const boots = d.extras.includes('boots');
     add(limb(d.hem === 'none' ? 0.082 : 0.07, 0.06, jh, jk), tone(d.thigh === 'skin' ? 'skin' : d.thigh), th, jh, jk);
-    add(ball(0.0595, jk, 1, 1, 1, 10), d.thigh === 'skin' ? skin : tone(d.thigh), th, jh, jk);
+    add(ball(0.0572, jk, 1, 1, 1, 10), d.thigh === 'skin' ? skin : tone(d.thigh), th, jh, jk);
     add(limb(0.058, 0.04, jk, ja), boots ? DARK : d.shin === 'skin' ? skin : tone(d.shin), sh, jh, jk);
     add(ball(0.05, V(side * hipX * 0.85, 0.045, -0.035), 0.95, 0.55, 2.1), d.shin === 'skin' && !boots ? 0x6a4a30 : DARK, foot, jh, jk);
     if (boots) add(limb(0.06, 0.055, V(side * hipX * 0.88, 0.32, 0.008), ja), DARK, sh, jh, jk);

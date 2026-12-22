@@ -1,0 +1,71 @@
+/* The troops on the ground of every battle (field3d/army.ts): nobody is carried over the ground. A battalion's step is counted
+   along its own way, a change of front or of formation is walked, a battery turns about gun by gun. The men are followed second
+   by second round every moment a unit starts, stops, forms up or turns, and now and then between. */
+import * as THREE from 'three';
+import { describe, expect, it } from 'vitest';
+import { era1812 } from '../src/data/eras/1812';
+import { loadEra } from '../src/core/load';
+import { Army, type ArmyUnit } from '../src/field3d/army';
+import { Crowd, type UnitPose } from '../src/field3d/crowd';
+import type { Ground } from '../src/field3d/ground';
+
+const ix = loadEra(era1812);
+/* metres a second: a man runs, a horse charges at 8, a gun is brought round by its team */
+const FASTEST = { foot: 4, skirm: 6, crew: 4, horse: 12, gun: 5, team: 6 } as const;
+interface Inside {
+  plans: Map<string, { recs: { m: number }[]; legs: { times: number[]; move0: number; go1: number }[] }>;
+  track(a: ArmyUnit): { ways: { depart: number; arrive: number }[][] };
+}
+interface Men { alive: number[]; manAt(row: number, n: number, out: Float64Array): boolean }
+
+describe('the troops on the march', () => {
+  for (const [id, b] of ix.battles) {
+    if (!b.units.length) continue;
+    it(id, { timeout: 60000 }, () => {
+      const k = 6371008.8 * Math.PI / 180;
+      const ground = { toLocal: (lat: number, lng: number) => ({ x: (lng - b.centre.lng) * k * Math.cos(b.centre.lat * Math.PI / 180), z: (b.centre.lat - lat) * k }), heightAt: () => 0 } as unknown as Ground;
+      const crowd = new Crowd(new THREE.DataTexture(new Float32Array(4), 2, 2, THREE.RedFormat, THREE.FloatType), new THREE.Vector4(0, 0, 1, 1), 1024, 16);
+      crowd.add({ id: 'scale', name: 'scale', kind: 'foot', men: 500, files: 167, ranks: 3, fileSpacing: 0.62, rankSpacing: 0.66, columnFiles: 36, headgear: 'kiver', palette: 0, stride: 0.7 });
+      const army = new Army(b, ground, crowd, ix, 1), inside = army as unknown as Inside, men = crowd as unknown as Men;
+      /* the moments to look at: a second before and after each change, and one second in 97 of the rest of the day */
+      const seconds = new Set<number>();
+      const near = (t: number): void => { if (Number.isFinite(t)) for (let d = -1; d <= 1; d++) seconds.add(Math.floor(t) + d); };
+      let first = Infinity, last = -Infinity;
+      for (const a of army.units) {
+        const plan = inside.plans.get(a.u.id)!, { ways } = inside.track(a);
+        for (const r of plan.recs) { first = Math.min(first, r.m * 60); last = Math.max(last, r.m * 60); near(r.m * 60); near(r.m * 60 + 150); }
+        plan.legs.forEach((l, i) => {
+          let t = plan.recs[i]!.m * 60;
+          for (const len of l.times) { near(t); near(t + len / 2); t += len; }
+          for (const w of ways[i]!) { near(l.move0 + w.depart); near(l.go1 + w.arrive); }
+        });
+      }
+      for (let t = Math.ceil(first); t < last + 400; t += 97) { seconds.add(t); seconds.add(t + 1); }
+      const eye = new THREE.Vector3(1e6, 0, 0), wrong: string[] = [];
+      let before = -Infinity, was = new Map<number, { pose: UnitPose; at: Float64Array[]; men: number }>();
+      for (const t of [...seconds].filter((q) => q >= first).sort((x, y) => x - y)) {
+        army.update(t, eye);
+        const now = new Map<number, { pose: UnitPose; at: Float64Array[]; men: number }>();
+        for (const a of army.units) for (const p of a.parts) {
+          const pose = { ...crowd.pose(p.row) }, count = Math.round(pose.alive * p.men);
+          if (!count) continue;
+          men.alive[p.row] = count;
+          const at = [0, 0.2, 0.4].map((q) => { const out = new Float64Array(2); men.manAt(p.row, Math.floor(p.men * q), out); return out; });
+          now.set(p.row, { pose, at, men: count });
+          const o = t - before < 1.5 ? was.get(p.row) : undefined;
+          if (!o || o.men !== count) continue;
+          const say = (what: string): void => { wrong.push(`${a.u.id} ${p.kind} at ${new Date(t * 1000).toISOString().slice(11, 19)}, ${o.pose.form} → ${pose.form}: ${what}`); };
+          const v = Math.max(...at.map((q, j) => Math.hypot(q[0]! - o.at[j]![0]!, q[1]! - o.at[j]![1]!)));
+          if (v > FASTEST[p.kind]) say(`a man goes ${v.toFixed(1)} m in a second`);
+          if (o.pose.formTo || pose.formTo || o.pose.form !== pose.form) continue;
+          const slip = Math.abs(Math.hypot(pose.x - o.pose.x, pose.z - o.pose.z) - (pose.odometer - o.pose.odometer));
+          if (slip > 0.02) say(`the ground slips ${slip.toFixed(2)} m under the step`);
+          const turn = Math.abs(Math.atan2(Math.sin(pose.yaw - o.pose.yaw), Math.cos(pose.yaw - o.pose.yaw)));
+          if (turn > 0.1) say(`turned ${(turn * 57.3).toFixed(0)}° at once`);
+        }
+        was = now; before = t;
+      }
+      expect(wrong.slice(0, 12)).toEqual([]);
+    });
+  }
+});
