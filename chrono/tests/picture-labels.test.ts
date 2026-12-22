@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { shortLic } from '../src/ui/pictures';
 
-interface Pic { key: string; date?: string; year?: number; author?: string; lic: string }
+interface Pic { key: string; beat?: string; date?: string; year?: number; author?: string; lic: string }
 const file = JSON.parse(readFileSync(join(__dirname, '..', '..', 'docs', 'img', 'relief', 'field', 'pictures-war-1812.json'), 'utf8')) as {
   chapters: Record<string, Pic[]>; beats: Record<string, Pic[]>;
 };
@@ -20,7 +20,9 @@ describe('подписи картин', () => {
     expect(bad.map((p) => `${p.key}: ${p.author} · ${p.year}`)).toEqual([]);
   });
   it('в «Тарутине» — только картины о 1812 годе', () => {
-    expect((file.chapters.tarutino ?? []).filter((p) => /1813|holland|bergen/i.test(p.key)).map((p) => p.key)).toEqual([]);
+    /* a scene's own picture (N-6, `beat`) is the scene lane's pick: the Cossack bivouac of 1813 stands for the Tarutino camp there */
+    expect((file.chapters.tarutino ?? []).filter((p) => !p.beat && /1813|holland|bergen/i.test(p.key)).map((p) => p.key)).toEqual([]);
+    expect((file.chapters.tarutino ?? []).filter((p) => /holland|bergen/i.test(p.key)).map((p) => p.key)).toEqual([]);
   });
   it('права коротко и по-русски', () => {
     expect(shortLic('No Copyright - United States')).toBe('без авторских прав в США');
