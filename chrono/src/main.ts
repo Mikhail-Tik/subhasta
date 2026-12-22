@@ -173,8 +173,11 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   const setPath = (): void => {
     const b = stage.battle, steps: PathStep[] = [];
     if (b) {
-      steps.push({ label: 'Глобус', go: () => leaveField(), keep: true }, { label: b.name });
-      if (hasGround(b.id)) steps.push({ label: 'План', pressed: !ground, go: () => { closeGround(); touched(); } }, { label: 'Земля 1:1', pressed: !!ground, go: () => { openGround(); touched(); } });
+      /* each step is a change of place under the haze (`under`): off the ground the globe rises from the field, onto it the
+         ground's first frame thins the haze */
+      steps.push({ label: 'Глобус', go: () => showGlobe(), keep: true }, { label: b.name });
+      if (hasGround(b.id)) steps.push({ label: 'План', pressed: !ground, go: () => { if (ground) under(() => { closeGround(); touched(); }); } },
+        { label: 'Земля 1:1', pressed: !!ground, go: () => { if (!ground) under(() => { openGround(); touched(); }, true, { title: b.name, note: b.date.start.slice(0, 4) }); } });
       else steps.push({ label: 'План', pressed: true }, { label: 'Земля 1:1', pressed: false, wip: 'Земля 1:1 для этого сражения — в работе: пока есть план по часам' });
     }
     dock.setPath(steps, shell.home ?? undefined);
@@ -260,7 +263,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   let groundAsk = 0, fieldEngine: typeof import('./field3d/atlasView') | null = null;
   const openGround = (film = false): void => {
     const b = stage.battle, m = b ? grounds.find((g) => g.battleId === b.id) : undefined;
-    if (!b || !m || ground) return;
+    /* no ground to open (or it is open): a haze closed for it thins over what is there */
+    if (!b || !m || ground) { cloudOff(); return; }
     /* what the ground reads — its shelves and its own engine, a part of the page beside it — comes in first; the plan stays on the
        screen, with one line, until it is in */
     if (!fieldEngine || !ix.has(...GROUND_SHELVES)) {
@@ -268,7 +272,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       shell.wait('Поднимается земля 1:1…');
       Promise.all([ix.need(...GROUND_SHELVES), import('./field3d/atlasView').then((m) => { fieldEngine = m; })])
         .then(() => { if (want === groundAsk && stage.battle === b) { shell.wait(null); openGround(film); } },
-          (e: unknown) => { console.error(e); if (want === groundAsk) shell.wait('Земля не загрузилась: проверьте соединение'); });
+          (e: unknown) => { console.error(e); if (want === groundAsk) { cloudOff(260); shell.wait('Земля не загрузилась: проверьте соединение'); } });
       return;
     }
     dock.close();
@@ -314,6 +318,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     }).catch((e: unknown) => {
       if (g !== ground) return;
       console.error(e); cancelSwitch(); closeGround(); sceneWant = null; shell.stale();
+      cloudOff(260);
       shell.wait('Земля 1:1 не загрузилась: проверьте соединение');
     });
   };
@@ -437,6 +442,10 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     fieldBar.setLive(null);
     finds?.ground(null);
     ground.dispose();
+    /* the globe takes the picture back low over the field and goes up from there on its spring: to the battle's plan, or (the
+       battle left) to the film's line — a rise, not a change of frame */
+    const over = stage.battle?.centre;
+    if (over && !still()) stage.riseFrom(over.lat, over.lng);
     selection('');
     ground = null; filming = false; finds?.filming(false);
     shell.element.classList.remove('cg-on-ground');
@@ -469,18 +478,31 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   /** Onto a battle's plan — and, when asked, onto its ground at 1:1, through someone's eyes, or into its film: what the plan reads
    *  comes in first (one line meanwhile), then the scene changes at once. */
   let fieldAsk = 0, fieldWaiting = false;
-  const enterField = (id: string, time?: string, onto?: { ground?: boolean; film?: boolean; eyes?: string; minute?: number }): void => {
+  const enterField = (id: string, time?: string, onto?: { ground?: boolean; film?: boolean; eyes?: string; minute?: number; arrived?: boolean }): void => {
+    const toGround = !!(onto?.ground || onto?.film);
     const go = (): void => {
       fieldNow(id, time, onto?.minute);
       if (onto?.eyes !== undefined) eyes = onto.eyes;
-      if ((onto?.ground || onto?.film) && stage.battle?.id === id) openGround(!!onto.film);
+      if (toGround && stage.battle?.id === id) openGround(!!onto?.film);
+      else if (toGround) cloudOff();
     };
     const want = ++fieldAsk;
-    if (tactics && stage.fieldIn && ix.has(...FIELD_SHELVES)) { go(); return; }
-    shell.wait('Загружается план сражения…');
+    /* onto the ground: the globe dives to the field and the haze closes while what the plan reads comes in (the switcher has
+       made the dive itself: `arrived`); onto a plan alone the globe's own camera flies, on its spring */
+    const b = toGround && !onto?.arrived && hasGround(id) ? ix.fields.get(id) : undefined;
+    const fall = b ? descend([b.centre.lat, b.centre.lng], { title: b.name, note: b.date.start.slice(0, 4) }) : null;
+    const ready = !!tactics && stage.fieldIn && ix.has(...FIELD_SHELVES), hazed = cloudAsk;
+    if (!fall && ready) { go(); return; }
+    if (!ready) shell.wait('Загружается план сражения…');
     fieldWaiting = true;
-    Promise.all([ix.need(...FIELD_SHELVES), readyTactics(), stage.readyField()]).then(() => { if (want === fieldAsk) { fieldWaiting = false; shell.wait(null); go(); } },
-      (e: unknown) => { console.error(e); if (want === fieldAsk) { fieldWaiting = false; shell.wait('План не загрузился: проверьте соединение'); } });
+    /* an entry that something else has taken the place of opens nothing: the haze it closed thins, unless the other took it */
+    const lapsed = (): void => {
+      if (!fall || hazed !== cloudAsk) return;
+      cloudOff(260);
+      if (b && !paris && !ground && !stage.battle && stage.freeFlight && stage.distanceKm < 60) stage.flyFree(b.centre.lat, b.centre.lng, 900, 30);
+    };
+    Promise.all([ix.need(...FIELD_SHELVES), readyTactics(), stage.readyField(), fall]).then(() => { if (want === fieldAsk) { fieldWaiting = false; shell.wait(null); go(); } else lapsed(); },
+      (e: unknown) => { console.error(e); if (want === fieldAsk) { fieldWaiting = false; cloudOff(260); shell.wait('План не загрузился: проверьте соединение'); } else lapsed(); });
   };
   const fieldNow = (id: string, time?: string, bookmark?: number): void => {
     const recorded = ix.battles.get(id);
@@ -516,7 +538,10 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   const leaveField = (): void => {
     fieldAsk++; fieldWaiting = false; shell.wait(null); sceneWant = null;
     comparing = ''; tactics?.set(null); roomDay = Number.NaN;
+    /* off the ground the globe rises from the field back to the film's line (off a plan its camera is on its way already) */
+    const over = ground && !still() ? stage.battle?.centre : undefined;
     closeGround(); stage.setBattle(null); fieldBar.hide(); shell.element.classList.remove('cg-in-field');
+    if (over) stage.riseFrom(over.lat, over.lng);
     const c = ix.chapters[clock.frame.chapterIndex];
     if (c) relink(`#${c.id}`);
     if (links?.current) links.show(links.current, true);   /* back on the globe: the arcs of «Связи» come back */
@@ -757,7 +782,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     battle: (id, time) => enterField(id, time),
     /* 2.3 — a lesson on the ground: the battle at its hour, through the chosen eyes (the room closes, the ground opens) */
     ground: (id, time, who) => {
-      closeGround(); dock.close();
+      /* a ground that is open stays under the closing haze until the new one is built (`fieldNow` closes it) */
+      dock.close();
       enterField(id, time, { ground: true, eyes: who });
     },
     textures: window.__CHRONO_TEX ?? 'tex/',
@@ -991,7 +1017,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       guide.project(ground.projection, filming || !!tactics?.open || !!pending || !!dock.current);
       return;
     }
-    /* a switch waits for its ground with the globe at rest, unless the globe is diving into a 1:1 scene */
+    /* a switch waits for its ground with the globe at rest, unless the globe is diving into the place */
     if (pending && !diving) return;
     if (!stage.ready) { if (!globe) void ensureGlobe(); return; }
     /* «Смотреть фильм»: the flight back to the beginning first, then the film plays */
@@ -1009,7 +1035,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     if (!pausesAsk && clock.playing) readyPauses().catch(() => {});
     timeline.update(frame, clock.playing);
     stage.draw(frame, dt, shell.keep());
-    if (diving && cloud) { const u = stage.diveProgress; cloud.style.opacity = (u <= 0.5 ? 0 : u >= 0.97 ? 1 : ((x) => x * x * (3 - 2 * x))((u - 0.5) / 0.47)).toFixed(3); }
+    if (diving && cloud && !cloudHeld) { const u = stage.diveProgress; cloud.style.opacity = (u <= 0.5 ? 0 : u >= 0.97 ? 1 : ((x) => x * x * (3 - 2 * x))((u - 0.5) / 0.47)).toFixed(3); }
     /* the first screen is drawn (tools/measure.mjs weighs what was asked for before it); the finds' rings come after it */
     if (!firstFrame) { firstFrame = Date.now(); loadFinds(); warm(); }
     showFollow();
@@ -1033,33 +1059,120 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   const routeAt = (hash: string) => routes.find(r =>
     [r.id, ...(r.aliases ?? [])].some(id => hash.split('~')[0] === '#ground-' + id));
   let pending = '', started = 0, peak = 0, generation = 0, diving = false;
-  /** The haze the globe dives into before a 1:1 scene opens under it: a cloud over the whole page, closing as the dive ends. */
-  let cloud: HTMLDivElement | null = null;
-  const cloudOff = (ms = 520) => {
+  /** The haze every change of place is made under: a cloud over the whole page. The globe dives into it before a place at 1:1
+   *  opens (a field, a town, the Paris pilot, a 1:1 scene) and rises out of it when the place is left; between two places it closes
+   *  over the one and thins over the other. One cloud at a time: the last to ask for it has it (`cloudAsk`), a place's first frame
+   *  or a cancelled switch thins it, and it never outstays a place that does not draw (`cloudWatch`). */
+  type Caption = { title: string; note: string };
+  let cloud: HTMLDivElement | null = null, cloudAsk = 0, cloudWatch = 0, cloudHeld = false, diveAsk = 0;
+  /** No haze and no flight: the page is not seen, or the viewer asked for less motion. */
+  const still = (): boolean => document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const yearOf = (y: number): string => (y < 0 ? `${-y} до н. э.` : String(y));
+  const cloudOff = (ms = 520): void => {
+    clearTimeout(cloudWatch);
+    ++cloudAsk;
     const c = cloud;
     cloud = null;
     if (!c) return;
+    const from = getComputedStyle(c).opacity;
     c.getAnimations().forEach((a) => a.cancel());
-    c.animate([{ opacity: getComputedStyle(c).opacity }, { opacity: 0 }], { duration: ms, easing: 'ease-out', fill: 'forwards' }).finished.then(() => c.remove(), () => c.remove());
+    c.animate([{ opacity: from }, { opacity: 0 }], { duration: ms, easing: 'ease-out', fill: 'forwards' }).finished.then(() => c.remove(), () => c.remove());
   };
-  /** From the globe into a 1:1 scene: the camera dives to the place on its cinematic curve and the haze closes over the picture in
-   *  the last part of it; the scene then opens under the haze and comes out of it (field3d/room/arrival.ts). */
-  function diveInto(route: GroundRoute, token: number): Promise<void> {
-    if (!route.at || paris || ground || stage.battle || !stage.ready || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
-    const span = 2800;
-    diving = true; dirty = true;
-    cloud?.remove();
-    const c = cloud = document.createElement('div');
-    c.className = 'cg-cloud';
-    c.style.cssText = 'position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;'
-      + 'background:radial-gradient(ellipse at 50% 46%,#f3f5f6 0%,#dfe5ea 46%,#b9c4cd 100%)';
-    document.body.append(c);
-    /* the cloud follows the dive's own clock (drawn frame by frame in tick), so a slow machine never covers a globe still high up */
-    return stage.dive(route.at[0], route.at[1], span).finally(() => {
-      diving = false;
-      if (cloud === c) c.style.opacity = '1';
-      if (token !== generation) cloudOff(260);
+  /** The cloud, made or taken over, still as open as it was; with the name of the place it closes over, read if the place is slow. */
+  function haze(label?: Caption): HTMLDivElement {
+    clearTimeout(cloudWatch);
+    ++cloudAsk;
+    let c = cloud;
+    if (!c) {
+      c = cloud = document.createElement('div');
+      c.className = 'cg-cloud';
+      c.setAttribute('aria-hidden', 'true');
+      c.style.cssText = 'position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;'
+        + 'background:radial-gradient(ellipse at 50% 46%,#f3f5f6 0%,#dfe5ea 46%,#b9c4cd 100%)';
+      document.body.append(c);
+    }
+    c.replaceChildren();
+    if (label) {
+      const card = document.createElement('p'), name = document.createElement('span'), rule = document.createElement('span'), note = document.createElement('span');
+      card.style.cssText = 'position:absolute;left:50%;top:46%;translate:-50% -50%;margin:0;display:grid;justify-items:center;gap:.9rem;'
+        + 'white-space:nowrap;color:rgba(7,9,13,.8);opacity:0;transition:opacity .7s ease .45s';
+      name.textContent = label.title;
+      name.style.cssText = 'font:500 clamp(1.7rem,3.4vw,3.2rem)/1.05 var(--serif);letter-spacing:.03em';
+      rule.style.cssText = 'width:3.2rem;height:1px;background:rgba(7,9,13,.34)';
+      note.textContent = label.note;
+      note.style.cssText = 'font:500 max(.68rem,10px)/1 var(--mono);letter-spacing:.26em;color:rgba(7,9,13,.58)';
+      card.append(name, rule, note);
+      c.append(card);
+    }
+    return c;
+  }
+  /** The cloud is closed: the name of the place comes up in it after a breath (a quick place opens before it is read). A place
+   *  that never draws must not keep the page under the haze: it thins by itself, and the page's own line is read. */
+  const closed = (c: HTMLDivElement): void => {
+    c.getAnimations().forEach((a) => a.cancel());
+    c.style.opacity = '1';
+    const card = c.firstElementChild as HTMLElement | null;
+    if (card) card.style.opacity = '1';
+    clearTimeout(cloudWatch);
+    cloudWatch = window.setTimeout(() => cloudOff(), 20000);
+  };
+  /** The haze closes over the picture; true when it is still this call's own once it has closed (no one took it or thinned it). */
+  function cloudOn(ms = 340, label?: Caption): Promise<boolean> {
+    const c = haze(label), ask = cloudAsk, from = Number(getComputedStyle(c).opacity);
+    c.getAnimations().forEach((a) => a.cancel());
+    if (from < 1) c.animate([{ opacity: from }, { opacity: 1 }], { duration: ms, easing: 'ease-in-out', fill: 'forwards' });
+    return new Promise((done) => window.setTimeout(() => {
+      const mine = cloud === c && ask === cloudAsk;
+      if (mine) closed(c);
+      done(mine);
+    }, from < 1 ? ms : 0));
+  }
+  /** A change of place made under the haze: it closes over the picture, the change is made, and the haze thins over the new
+   *  picture — unless the change opens a place, whose first frame thins it (`opens`). Something else that took the page meanwhile
+   *  (another place chosen, the switch cancelled) leaves the change unmade. */
+  function under(change: () => void, opens = false, label?: Caption): void {
+    if (still()) { change(); return; }
+    const token = generation;
+    void cloudOn(340, label).then((mine) => {
+      if (token !== generation) { if (mine) cloudOff(260); return; }
+      change();
+      if (mine && !opens) cloudOff(760);
     });
+  }
+  /** Where a place stands on the globe: a scene's own point, or the centre of the field it is laid on (a stop named after a field
+   *  and a year — the pilot's — is on that field). */
+  const placeOf = (route: GroundRoute | undefined): [number, number] | undefined => {
+    if (!route) return undefined;
+    if (route.at) return route.at;
+    const c = (ix.fields.get(route.id) ?? ix.fields.get(route.id.replace(/-\d+$/, '')))?.centre;
+    return c ? [c.lat, c.lng] : undefined;
+  };
+  /** Down to a place at 1:1. From the globe the camera dives to it on its cinematic curve — eased at both ends, rising over a long
+   *  hop — and the haze closes over the picture in the last part of the dive; from another place, or from a battle's plan, the
+   *  haze alone closes. The place then opens under the haze and comes out of it. Settles when the haze is closed (at once when
+   *  there is nothing to cover). */
+  function descend(at: [number, number] | undefined, label?: Caption): Promise<void> {
+    if (still()) return Promise.resolve();
+    if (paris || ground || stage.battle) return cloudOn(340, label).then(() => {});
+    /* a page opened at the place's own address has shown no globe yet: there is nothing to fly from */
+    if (!at || !stage.ready || !firstFrame) return Promise.resolve();
+    const span = 2800, mine = ++diveAsk;
+    diving = true; dirty = true;
+    const c = haze(label);
+    /* a haze already closed (a place was on its way when another was chosen) stays closed over the flight */
+    cloudHeld = Number(getComputedStyle(c).opacity) > 0.5;
+    if (cloudHeld) closed(c);
+    /* the cloud follows the dive's own clock (drawn frame by frame in tick), so a slow machine never covers a globe still high up */
+    return stage.dive(at[0], at[1], span).finally(() => {
+      if (mine !== diveAsk) return;
+      diving = false;
+      if (cloud === c) closed(c);
+    });
+  }
+  /** The way into a stop of the switcher; none between two views of the place that is open (it flies between them itself). */
+  function diveInto(route: GroundRoute): Promise<void> {
+    const same = !!paris && (route.engine === 'paris' ? paris.kind !== 'room' : route.engine === 'room' && standaloneId === route.id);
+    return same ? Promise.resolve() : descend(placeOf(route), { title: route.title, note: yearOf(route.year) });
   }
   const picker = groundSwitcher(host, routes, ERAS.bundles?.[era] ?? [], route => {
     if (!route) { showGlobe(); return; }
@@ -1119,6 +1232,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     pending = '';
     rail.setAttribute('aria-busy', 'false');
     rail.dataset.ready = id;
+    /* the place has drawn itself under the haze: the haze thins over it */
+    if (!diving) cloudOff();
   }
   function unmountParis() {
     if (!paris) return;
@@ -1138,23 +1253,36 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     ++generation;
     pending = '';
     rail.setAttribute('aria-busy', 'false');
+    /* no place is on its way any more: a haze closed for it thins */
+    cloudOff(260);
   }
+  /** Back to the globe. Out of a place at 1:1 the way is the way in, turned round: the haze closes over the place, and the globe
+   *  comes out of it low over the same point and rises — in free flight up to see the region round it, otherwise back to the
+   *  film's line (a field's exit: `closeGround`). */
   function showGlobe() {
+    /* a place that was on its way and is given up: the globe goes back up — from the dive to where it began, from the place
+       the dive had come down to (nothing opened there yet) up to see the region round it */
+    const given = !paris && !ground && !stage.battle ? placeOf(routes.find((r) => r.id === pending)) : undefined;
     cancelSwitch();
+    if (given && diving) stage.undive();
+    else if (given && stage.freeFlight && stage.distanceKm < 60) stage.flyFree(given[0], given[1], 900, 30);
     shell.wait(null);
     comparing = '';
-    /* back out of a 1:1 scene the globe rises from where it dived: up from a few kilometres to see the region round the place */
-    const rise = paris?.kind === 'room' && stage.freeFlight && stage.distanceKm < 60 ? routes.find((r) => r.id === standaloneId)?.at : undefined;
-    unmountParis();
-    if (rise) stage.flyFree(rise[0], rise[1], 900, 30);
-    if (stage.battle) leaveField();
-    else {
-      closeScene();
-      relink('#' + ix.chapters[clock.frame.chapterIndex]!.id);
-    }
-    selection('');
-    dirty = true;
-    void ensureGlobe();
+    const leave = (): void => {
+      const from = paris ? placeOf(routes.find((r) => r.id === standaloneId)) : undefined;
+      unmountParis();
+      if (from && !still()) stage.riseFrom(from[0], from[1]);
+      if (stage.battle) leaveField();
+      else {
+        closeScene();
+        relink('#' + ix.chapters[clock.frame.chapterIndex]!.id);
+      }
+      selection('');
+      dirty = true;
+      void ensureGlobe();
+    };
+    if (paris || ground) under(leave);
+    else leave();
   }
   let plan: unknown;
   async function switchTo(route: GroundRoute, hash = '#ground-' + route.id, action?: 'film' | 'read' | 'day' | 'century', bookmark?: ReturnType<typeof readGroundAddress>) {
@@ -1183,8 +1311,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     try {
       if (route.engine === 'room') {
         const scene = import.meta.env.DEV && id === '_sample' ? import('./data/eras/timemachine/_sample-baroque').then((m) => m.sampleBaroque) : ROOM_SCENES[id]!();
-        const [[{ mountRoom }, data]] = await Promise.all([Promise.all([import('./field3d/room'), scene]), diveInto(route, token)]);
-        if (token !== generation) { cloudOff(260); return; }
+        const [[{ mountRoom }, data]] = await Promise.all([Promise.all([import('./field3d/room'), scene]), diveInto(route)]);
+        if (token !== generation) return;
         comparing = '';
         leaveOrCancel();
         closeScene();
@@ -1202,8 +1330,9 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         /* the scene is under its own haze now: the globe's cloud thins away over it */
         cloudOff();
       } else if (route.engine === 'paris') {
-        const pilot = await import('./field3d/pilot');
-        plan ??= await pilot.loadParisPlan();
+        /* the pilot opens like a scene: its part and its plan come in while the globe dives to the quarter, and its first frame
+           thins the haze (`shown`) */
+        const [pilot] = await Promise.all([import('./field3d/pilot').then(async (m) => { plan ??= await m.loadParisPlan(); return m; }), diveInto(route)]);
         if (token !== generation) return;
         if (paris?.kind === 'room') unmountParis();
         comparing = '';
@@ -1217,29 +1346,32 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         if (paris) { paris.wait(false); paris.route(); }
         else { paris = pilot.mountParis(rail.parentElement!, stage.renderer, plan, calls => shown(id, calls)); standaloneId = 'bastille-1789'; }
       } else {
+        /* a field or a town opens like a scene: what its ground reads comes in while the globe dives to it, the ground is built
+           under the haze, and its first frame thins the haze (`shown`) */
         await Promise.all([ix.need(...GROUND_SHELVES), readyTactics(), stage.readyField(),
-          import('./field3d/atlasView').then(m => { fieldEngine = m; })]);
+          import('./field3d/atlasView').then(m => { fieldEngine = m; }), diveInto(route)]);
         if (token !== generation) return;
         unmountParis();
         comparing = action === 'day' ? id : '';
-        enterField(id, undefined, { ground: true, film: action === 'film' && isBattle(id), eyes: bookmark?.eyes ?? '', minute: bookmark?.minutes });
+        enterField(id, undefined, { ground: true, film: action === 'film' && isBattle(id), eyes: bookmark?.eyes ?? '', minute: bookmark?.minutes, arrived: true });
       }
       if (action && action !== 'day' && !(action === 'film' && isBattle(id))) {
         void guide.open(id, action);
         relink('#' + action + '-' + id);
       }
     } catch (error) {
-      cloudOff(260);
       if (token !== generation) return;
       console.error(error);
       /* a place that failed while it was being built has given the canvas back (field3d/shared/borrow.ts): the globe comes back,
          with a line that says what happened; a part that did not arrive keeps its own line */
       const unbuilt = (error as Error | null)?.name === 'PlaceBuildError';
-      if (unbuilt && !paris) {
-        showGlobe();
-        /* the dive had come down to the place: the globe rises from it, as it does on leaving a scene */
-        if (route.at && stage.freeFlight && stage.distanceKm < 60) stage.flyFree(route.at[0], route.at[1], 900, 30);
-      } else cancelSwitch();
+      if (unbuilt && !paris) showGlobe();
+      else cancelSwitch();
+      /* nothing opened where the globe was going: a dive still on its way turns back to where it began; one that had come down
+         to the place rises from it, as the globe does on leaving a place */
+      const at = placeOf(route);
+      if (diving) stage.undive();
+      else if (at && !paris && !ground && !stage.battle && stage.freeFlight && stage.distanceKm < 60) stage.flyFree(at[0], at[1], 900, 30);
       shell.wait(unbuilt ? 'Это место не открылось. Глобус на месте — выберите другое.' : 'Земля не загрузилась. Проверьте соединение.');
     }
   }

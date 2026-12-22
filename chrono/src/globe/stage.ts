@@ -14,7 +14,7 @@ import * as THREE from 'three';
 import type { EraIndex } from '../core/era';
 import { headAt } from '../core/era';
 import type { Frame, Pose } from '../core/frame';
-import { D2R, EARTH_KM, R2D, angleBetween, clamp, lerp, lerpAngle, llToVec, slerp, smoother, smoothstep, vecToLl } from '../core/math';
+import { D2R, EARTH_KM, R2D, angleBetween, clamp, lerp, llToVec, slerp, smoother, smoothstep, vecToLl } from '../core/math';
 import type { BattleUnit, TacticalBattle } from '../types/chronoglobe';
 import type { Field } from './field';
 import { Figures, type FigurePick } from './figures';
@@ -29,6 +29,7 @@ import { Ribbons } from './ribbons';
 import { Spots, spotsOf, type Spot } from './spots';
 import { EARTH_RADIUS_KM, PALETTE } from './tokens';
 import { Pace } from '../field3d/shared/quality';
+import { diveAt, lowOver, springStep } from './flight';
 
 export interface StageOptions {
   textures: string; rivers: RiverData; labels: HTMLElement;
@@ -94,7 +95,7 @@ export class Stage {
   /* «Облёт»: the viewer's own pose (want) and the one drawn (now), brought together on a spring; `rise` for a flight to a place */
   private free: { want: Pose; now: Pose; tau: number; rise: boolean } | null = null;
   /** the dive to a 1:1 scene (`dive`): a scripted flight from the pose drawn to a few kilometres over the place */
-  private diving: { from: Pose; to: Pose; t: number; span: number; done: () => void } | null = null;
+  private diving: { from: Pose; to: Pose; t: number; span: number; film: boolean; done: () => void } | null = null;
   /** the pose of the last frame before the screen's own allowances (a tall screen's wider lens): where free flight starts */
   private lastRaw: Pose | null = null;
   private readonly probe = new THREE.PerspectiveCamera(35, 1, 0.004, 400);
@@ -215,12 +216,7 @@ export class Stage {
     const goal = want ?? frame.pose;
     if (!this.cam) { if (!want) return frame.pose; this.cam = { ...frame.pose }; }
     const c = this.cam, k = 1 - Math.exp(-Math.min(0.1, dt) / 0.55);
-    const from = llToVec(c.lat, c.lng), to = llToVec(goal.lat, goal.lng), gap = angleBetween(from, to) * EARTH_KM;
-    const at = vecToLl(slerp(from, to, k));
-    const rise = goal.distance + gap * 0.9;
-    c.lat = at.lat; c.lng = at.lng;
-    c.distance = Math.exp(lerp(Math.log(c.distance), Math.log(gap > 5 ? Math.max(rise, goal.distance) : goal.distance), k));
-    c.pitch = lerp(c.pitch, goal.pitch, k); c.bearing = lerpAngle(c.bearing, goal.bearing, k); c.fov = lerp(c.fov, goal.fov, k);
+    const gap = springStep(c, goal, k, true);
     if (!want && gap < 0.5 && Math.abs(Math.log(c.distance / goal.distance)) < 0.01 && Math.abs(c.pitch - goal.pitch) < 0.3) { this.cam = null; return frame.pose; }
     /* there: the page may stop drawing until something moves again */
     this.settled = !!want && gap < 0.01 && Math.abs(Math.log(c.distance / goal.distance)) < 0.001 && Math.abs(c.pitch - goal.pitch) < 0.02
@@ -297,13 +293,43 @@ export class Stage {
    *  free flight at rest there; the promise settles as it arrives (or at once, with nothing drawn, when there is no globe). */
   dive(lat: number, lng: number, ms = 2800): Promise<void> {
     if (this.battle) return Promise.resolve();
+    /* whose camera it was when the dive began (a dive given up hands it back: `undive`) */
+    const film = this.diving ? this.diving.film : !this.free;
     this.enterFree();
     const f = this.free;
     if (!f) return Promise.resolve();
     const from: Pose = { ...f.now }, to: Pose = { lat, lng, distance: FREE_MIN_KM, pitch: 64, bearing: from.bearing, fov: from.fov };
     this.diving?.done();
     Object.assign(f.want, to);
-    return new Promise((done) => { this.diving = { from, to, t: 0, span: ms, done }; });
+    return new Promise((done) => { this.diving = { from, to, t: 0, span: ms, film, done }; });
+  }
+  /** A dive given up on its way (the place was not wanted after all): the camera goes back, on the spring every flight takes and
+   *  from where it is, to where the dive began — the film's line if the film had the camera, the viewer's own pose if he did. */
+  undive(): void {
+    const d = this.diving, f = this.free;
+    if (!d || !f) return;
+    this.diving = null; d.done();
+    if (d.film) { this.leaveFree(); return; }
+    Object.assign(f.want, d.from);
+    f.tau = 0.55; f.rise = true;
+  }
+  /** Back up from a place at 1:1 (main.ts): the camera is put low over the place — the picture was the place's own until this
+   *  frame, so nothing is seen to jump (globe/flight.ts) — and goes on from there on the spring every flight takes: in free
+   *  flight up to `distance` over the place, otherwise to what the director or the film asks (a battle's plan, the film's line). */
+  riseFrom(lat: number, lng: number, distance = 900, pitch = 30): void {
+    const b = this.battle, f = b ? null : this.free;
+    const far = clamp(distance, FREE_MIN_KM, FREE_MAX_KM);
+    /* the height it is going to, where that is known now: a battle's plan lies lower than the rise begins elsewhere */
+    const low = lowOver(lat, lng, this.lastRaw, b ? b.extentKm * 2.15 : f ? far : Infinity);
+    if (this.diving) { const d = this.diving; this.diving = null; d.done(); }
+    if (f) {
+      Object.assign(f.now, low);
+      Object.assign(f.want, low, { distance: far, pitch: Math.min(pitch, this.maxPitch(far)) });
+      f.tau = 0.55; f.rise = false;
+    } else this.cam = low;
+    Object.assign(this.hand, { bearing: 0, pitch: 0, zoom: 1, idle: 9 });
+    this.look.on = false; this.look.w = 0;
+    this.settled = false;
   }
   /** How far the dive has come, 0..1; 1 with no dive. */
   get diveProgress(): number { return this.diving ? clamp(this.diving.t / this.diving.span) : 1; }
@@ -328,31 +354,17 @@ export class Stage {
     const f = this.free!, c = f.now, g = f.want;
     const d = this.diving;
     if (d) {
-      /* the dive: along the great circle on a smootherstep; the height in log space with a lift in the middle of a long hop (the
-         wider the hop against the height, the higher it rises); the tilt holds, then comes down to the horizon */
+      /* the dive, on its own clock: one curve from the pose it began at to the place (globe/flight.ts) */
       d.t += Math.min(0.1, dt) * 1000;
-      const u = clamp(d.t / d.span), e = smoother(u);
-      const a = llToVec(d.from.lat, d.from.lng), b = llToVec(d.to.lat, d.to.lng), gap = angleBetween(a, b) * EARTH_KM;
-      const at = vecToLl(slerp(a, b, e));
-      const top = Math.max(d.from.distance, d.to.distance);
-      const lift = Math.max(0, Math.log((gap * 0.7 + top) / top));
-      c.lat = at.lat; c.lng = at.lng;
-      c.distance = Math.exp(lerp(Math.log(d.from.distance), Math.log(d.to.distance), smoother(Math.min(1, u * 1.08))) + lift * Math.sin(Math.PI * Math.min(1, u * 1.15)) ** 1.5);
-      c.pitch = lerp(d.from.pitch, d.to.pitch, smoother((u - 0.35) / 0.65));
-      c.bearing = lerpAngle(d.from.bearing, d.to.bearing, e);
-      c.fov = d.from.fov;
+      const u = clamp(d.t / d.span);
+      diveAt(d.from, d.to, u, c);
       if (u >= 1) { Object.assign(c, d.to); Object.assign(g, d.to); this.diving = null; d.done(); }
       return c;
     }
     /* at rest the pose is left exactly as it is: no drift, nothing eases back */
     if (!this.freeMoving) { f.rise = false; return c; }
     const k = 1 - Math.exp(-Math.min(0.1, dt) / f.tau);
-    const from = llToVec(c.lat, c.lng), to = llToVec(g.lat, g.lng), gap = angleBetween(from, to) * EARTH_KM;
-    const at = vecToLl(slerp(from, to, k));
-    c.lat = at.lat; c.lng = at.lng;
-    const aim = f.rise && gap > 5 ? Math.max(g.distance, g.distance + gap * 0.9) : g.distance;
-    c.distance = Math.exp(lerp(Math.log(c.distance), Math.log(aim), k));
-    c.pitch = lerp(c.pitch, g.pitch, k); c.bearing = lerpAngle(c.bearing, g.bearing, k); c.fov = lerp(c.fov, g.fov, k);
+    const gap = springStep(c, g, k, f.rise);
     if (gap < 0.002 && Math.abs(Math.log(c.distance / g.distance)) < 0.0005) f.rise = false;
     return c;
   }
