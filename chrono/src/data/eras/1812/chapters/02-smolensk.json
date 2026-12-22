@@ -409,6 +409,62 @@
   },
   "quizzes": [
     {
+      "id": "quiz-smolensk-raevsky",
+      "type": "commander-choice",
+      "timeLimitSec": 25,
+      "question": "4 (16) августа 1812 года. Ней и Мюрат подходят к Смоленску, армии Барклая и Багратиона ещё в пути. Что делает корпус Н. Н. Раевского?",
+      "options": [
+        {
+          "id": "quiz-smolensk-raevsky-1",
+          "text": "Держит город, пока подходят армии",
+          "isCorrect": true
+        },
+        {
+          "id": "quiz-smolensk-raevsky-2",
+          "text": "Отходит из города к главным силам",
+          "isCorrect": false,
+          "consequenceCaption": "Город держат 13 тысяч солдат Раевского, пока подходят армии. Багратион пишет ему: «Я не иду, а бегу… Держись. Бог тебе помощник!»"
+        },
+        {
+          "id": "quiz-smolensk-raevsky-3",
+          "text": "Выходит навстречу Нею в открытое поле",
+          "isCorrect": false,
+          "consequenceCaption": "Город держат 13 тысяч солдат Раевского, пока подходят армии. Багратион пишет ему: «Я не иду, а бегу… Держись. Бог тебе помощник!»"
+        }
+      ],
+      "explanation": "Город держат 13 тысяч солдат Раевского, пока подходят армии. Багратион пишет ему: «Я не иду, а бегу… Держись. Бог тебе помощник!»",
+      "curiosityFact": "4–6 (16–18) августа идёт сражение за Смоленск; город горит, и армия отходит по Московской дороге.",
+      "provenance": [
+        {
+          "sourceId": "m-i-bogdanovich-8a2ec2",
+          "citationDetail": "с. 254; также: М. И. Богданович, с. 257; Д. П. Бутурлин, с. 212",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "m-i-bogdanovich-8a2ec2",
+          "citationDetail": "с. 255: «Другъ мой! я не иду, а бѣгу; желалъ бы имѣть крылья, чтобы скорѣе соединиться съ тобою. Держись. Богъ тебѣ помощникъ!»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "bre-1812",
+          "citationDetail": "статья «Отечественная война 1812»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "panorama-1812-map",
+          "citationDetail": "раздел «Врата Москвы»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "borodino-museum",
+          "citationDetail": "Ф. Бокур. «Причины, заставившие Наполеона идти на Москву. Неопубликованное письмо Наполеона»",
+          "certainty": "S"
+        }
+      ],
+      "points": 1000,
+      "difficulty": 2
+    },
+    {
       "id": "quiz-smolensk-neverovsky",
       "type": "commander-choice",
       "timeLimitSec": 25,

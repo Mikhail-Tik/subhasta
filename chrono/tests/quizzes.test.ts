@@ -31,6 +31,11 @@ describe('the chapters\' own questions', () => {
     expect(ix.pkg.quizLabels?.['commander-choice']).toBe('Ставка главнокомандующего');
   });
 
+  it('N-9: every chapter of 1812 asks two or three — not one question per chapter', () => {
+    const core = ['neman', 'smolensk', 'borodino', 'moscow', 'tarutino', 'maloyaroslavets', 'berezina'];
+    for (const id of core) expect(ix.chapters.find((c) => c.id === id)!.quizzes.length, id).toBeGreaterThanOrEqual(2);
+  });
+
   it('rest on the records of the chapter\'s own scenes, nothing new', () => {
     for (const c of ix.chapters) {
       const scenes = new Set(c.narrativeBeats.flatMap((b) => b.provenance.map(key)));

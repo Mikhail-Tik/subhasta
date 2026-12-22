@@ -420,6 +420,57 @@
       ],
       "points": 1000,
       "difficulty": 1
+    },
+    {
+      "id": "quiz-tarutino-attack",
+      "type": "commander-choice",
+      "timeLimitSec": 25,
+      "question": "Октябрь 1812 года. Перед Тарутинским лагерем стоит авангард Мюрата. Что решает Кутузов?",
+      "options": [
+        {
+          "id": "quiz-tarutino-attack-1",
+          "text": "Ждать в лагере, пока Наполеон сам уйдёт из Москвы",
+          "isCorrect": false,
+          "consequenceCaption": "На рассвете 6 (18) октября армия ударила на корпус Мюрата и за четыре часа его разбила. На следующий день Наполеон выходит из Москвы."
+        },
+        {
+          "id": "quiz-tarutino-attack-2",
+          "text": "На рассвете ударить на корпус Мюрата",
+          "isCorrect": true
+        },
+        {
+          "id": "quiz-tarutino-attack-3",
+          "text": "Отвести армию к Калуге",
+          "isCorrect": false,
+          "consequenceCaption": "На рассвете 6 (18) октября армия ударила на корпус Мюрата и за четыре часа его разбила. На следующий день Наполеон выходит из Москвы."
+        }
+      ],
+      "explanation": "На рассвете 6 (18) октября армия ударила на корпус Мюрата и за четыре часа его разбила. На следующий день Наполеон выходит из Москвы.",
+      "curiosityFact": "Об исходе боя Кутузов 8 (20) октября сообщил Витгенштейну: корпус Мюрата разбит за четыре часа.",
+      "provenance": [
+        {
+          "sourceId": "doblest-1944",
+          "citationDetail": "док. № 55, с. 98; архив: ф. ВУА, д. 3514, л. 368",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "bre-1812",
+          "citationDetail": "статья «Отечественная война 1812»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "panorama-slovar-2014",
+          "citationDetail": "раздел «Хронология»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "panorama-1812-map",
+          "citationDetail": "раздел «Шумел, горел пожар московский…»",
+          "certainty": "S"
+        }
+      ],
+      "points": 1000,
+      "difficulty": 2
     }
   ],
   "date": {

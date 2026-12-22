@@ -523,6 +523,47 @@
       "difficulty": 1
     },
     {
+      "id": "quiz-berezina-crossing",
+      "type": "commander-choice",
+      "timeLimitSec": 25,
+      "question": "Ноябрь 1812 года. Великая армия подходит к Березине. Где она переходит реку?",
+      "options": [
+        {
+          "id": "quiz-berezina-crossing-1",
+          "text": "По мосту у Борисова",
+          "isCorrect": false,
+          "consequenceCaption": "14 (26) ноября у деревни Студянки французские понтонёры наводят мосты через Березину — ценой сотен жизней."
+        },
+        {
+          "id": "quiz-berezina-crossing-2",
+          "text": "Южнее, у Бобруйска",
+          "isCorrect": false,
+          "consequenceCaption": "14 (26) ноября у деревни Студянки французские понтонёры наводят мосты через Березину — ценой сотен жизней."
+        },
+        {
+          "id": "quiz-berezina-crossing-3",
+          "text": "У деревни Студянки, где понтонёры наводят мосты",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "14 (26) ноября у деревни Студянки французские понтонёры наводят мосты через Березину — ценой сотен жизней.",
+      "curiosityFact": "В Музее-панораме «Бородинская битва» эту переправу называют «самым ужасным эпизодом роковой русской кампании».",
+      "provenance": [
+        {
+          "sourceId": "panorama-1812-map",
+          "citationDetail": "раздел «Самый ужасный эпизод роковой русской кампании»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "rvio-history-rf",
+          "citationDetail": "статья «История Российской империи в первой половине XIX века - основные даты к ЕГЭ»",
+          "certainty": "S"
+        }
+      ],
+      "points": 1000,
+      "difficulty": 2
+    },
+    {
       "id": "quiz-berezina-smorgon",
       "type": "commander-choice",
       "timeLimitSec": 25,

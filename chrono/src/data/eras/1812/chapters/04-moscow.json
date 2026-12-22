@@ -523,6 +523,52 @@
       ],
       "points": 1000,
       "difficulty": 1
+    },
+    {
+      "id": "quiz-moscow-kremlin",
+      "type": "commander-choice",
+      "timeLimitSec": 25,
+      "question": "4 (16) сентября 1812 года, Москва. Горят конюшни у дворца и Арсенальная башня Кремля. Что делает Наполеон?",
+      "options": [
+        {
+          "id": "quiz-moscow-kremlin-1",
+          "text": "Пешком выходит из Кремля и через горящий город уезжает в Петровский дворец",
+          "isCorrect": true
+        },
+        {
+          "id": "quiz-moscow-kremlin-2",
+          "text": "Остаётся в Кремле и сам руководит тушением",
+          "isCorrect": false,
+          "consequenceCaption": "Наполеон пешком выходит из Кремля к реке и через горящий город уезжает в Петровский дворец."
+        },
+        {
+          "id": "quiz-moscow-kremlin-3",
+          "text": "Выводит гвардию из Москвы на Калужскую дорогу",
+          "isCorrect": false,
+          "consequenceCaption": "Наполеон пешком выходит из Кремля к реке и через горящий город уезжает в Петровский дворец."
+        }
+      ],
+      "explanation": "Наполеон пешком выходит из Кремля к реке и через горящий город уезжает в Петровский дворец.",
+      "curiosityFact": "6 (18) сентября огонь стихает, Кремль уцелел, и Наполеон возвращается в него.",
+      "provenance": [
+        {
+          "sourceId": "m-i-bogdanovich-3cb636",
+          "citationDetail": "с. 305",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "m-i-bogdanovich-3cb636",
+          "citationDetail": "с. 306; также: Э. Лабом (Eugène Labaume), капитан-географ штаба 4-го корпуса, с. 206",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "m-i-bogdanovich-3cb636",
+          "citationDetail": "с. 307",
+          "certainty": "S"
+        }
+      ],
+      "points": 1000,
+      "difficulty": 2
     }
   ],
   "date": {
