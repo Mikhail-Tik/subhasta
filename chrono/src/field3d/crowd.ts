@@ -1080,7 +1080,7 @@ export class Crowd {
       uUnits: { value: this.tex }, uHeight: { value: height }, uHRect: { value: heightRect }, uCurve: { value: 0 }, uTime: { value: 0 },
       uShade: { value: null }, uShadeOn: { value: 0 },
       uPalette: { value: this.palTex }, uSun: { value: new THREE.Vector3(0.6, 0.4, 0.5).normalize() }, uSunColour: { value: new THREE.Color(1.0, 0.93, 0.82) },
-      uSky: { value: new THREE.Color(0.62, 0.68, 0.78) }, uGround: { value: new THREE.Color(0.36, 0.32, 0.25) }, uFog: { value: new THREE.Color(0.72, 0.75, 0.78) },
+      uSky: { value: new THREE.Color(0.62, 0.68, 0.78) }, uGround: { value: new THREE.Color(0.36, 0.32, 0.25) }, uSkyHour: { value: new THREE.Color() }, uGroundHour: { value: new THREE.Color() }, uFog: { value: new THREE.Color(0.72, 0.75, 0.78) },
       uFogDensity: { value: 0.00022 }, uEye: { value: new THREE.Vector3() }, uCuts: { value: new THREE.Vector4(0, BAND_H, 0, BAND_N) }, uSize: { value: 0.55 }, uOpacity: { value: 0.32 }, uView: { value: new THREE.Vector4(800, 0, 0, 0) },
       ...airUniforms(),
     };
@@ -1514,8 +1514,13 @@ export class Crowd {
   /** Sun and sky for the figures' light, and the haze over distance. */
   light(sun: THREE.Vector3, sky: THREE.Color, ground: THREE.Color, fog: THREE.Color, density: number): void {
     (this.uniforms.uSun!.value as THREE.Vector3).copy(sun).normalize();
-    (this.uniforms.uSky!.value as THREE.Color).copy(sky);
-    (this.uniforms.uGround!.value as THREE.Color).copy(ground);
+    /* a clear night is not black to an eye used to it: the starlight, cold and even, from the sky and back from the land */
+    const t = Math.min(1, Math.max(0, (-0.03 - this.uniforms.uSun!.value.y) / 0.2)), dark = t * t * (3 - 2 * t);
+    const up = this.uniforms.uSky!.value as THREE.Color, low = this.uniforms.uGround!.value as THREE.Color;
+    up.copy(sky); up.r *= 1 + 1.75 * dark; up.g *= 1 + 1.85 * dark; up.b *= 1 + 1.15 * dark;
+    low.copy(ground); low.r *= 1 + 1.75 * dark; low.g *= 1 + 1.85 * dark; low.b *= 1 + 1.15 * dark;
+    /* the hour's own light kept: the moon's is added to it each frame (night.ts) */
+    (this.uniforms.uSkyHour!.value as THREE.Color).copy(up); (this.uniforms.uGroundHour!.value as THREE.Color).copy(low);
     (this.uniforms.uFog!.value as THREE.Color).copy(fog);
     this.uniforms.uFogDensity!.value = density;
   }

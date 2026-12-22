@@ -74,7 +74,8 @@ void main() {
   /* the blacks: the obsidian of the night, never a dead black */
   o = vec3(0.027, 0.035, 0.051) + o * (1.0 - vec3(0.027, 0.035, 0.051));
   /* grain: 24 frames a second of the battle's own time */
-  float gr = hash(gl_FragCoord.xy + floor(uTime * 24.0) * vec2(37.0, 17.0)) + hash(gl_FragCoord.yx * 1.7 + floor(uTime * 24.0)) - 1.0;
+  /* (the frame's number is folded: by the evening it runs to millions, and a float has no pixels left at that size — the grain fell into streaks) */
+  float fr = mod(floor(uTime * 24.0), 97.0), gr = hash(gl_FragCoord.xy + fr * vec2(37.0, 17.0)) + hash(gl_FragCoord.yx * 1.7 + fr) - 1.0;
   o += gr * uGrain * (1.0 - l * 0.7);
   gl_FragColor = vec4(o, 1.0);
 }`;

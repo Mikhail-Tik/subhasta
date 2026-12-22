@@ -7,6 +7,9 @@
    it was reached. One draw call, drawn only while it rains. */
 import * as THREE from 'three';
 
+/** The clock what flickers and falls goes by, in this frame: the battle's seconds, or in a film the seconds on the screen. The view
+ *  gives it to the rain every frame of a field; the camp fires and the stars (night.ts) read the same uniform. */
+export const SCREEN_CLOCK = { value: 0 };
 const N = 5200;
 const BOX = 90;
 
@@ -50,6 +53,7 @@ export class Rain {
 
   /** the eye, the clock the streaks fall by, how thick the rain is (0..1), and the light of the hour they catch */
   update(eye: THREE.Vector3, t: number, k: number, light: THREE.Color): void {
+    SCREEN_CLOCK.value = t % 3600;
     this.mesh.visible = k > 0.02;
     if (!this.mesh.visible) return;
     (this.u.uEye!.value as THREE.Vector3).copy(eye);

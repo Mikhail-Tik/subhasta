@@ -7,6 +7,10 @@
    grove on every run and every device. Nothing is fetched. */
 
 import * as THREE from 'three';
+import { gregorianToJdn } from '../../core/calendar';
+import { CLOUDS_GLSL } from '../shared/clouds';
+import { buildStars } from '../shared/stars';
+import { clock, FAIR } from './atmosphere';
 import { buildTurf } from './land';
 import { LEAF_CUT_GLSL, leafSheet, onSheet, type Tile } from './leaves';
 import type { Grove, RoomScene, Tree, Water } from '../../types/sandbox';
@@ -803,7 +807,7 @@ export function buildGroves(groves: Grove[], seedScene: string, at: { date?: str
 
 export interface Outdoors {
   group: THREE.Group;
-  /** the draws this adds (one a class), for the budget */
+  /** the draws this adds by day (one a class), for the budget; a night sky takes up to three more, when the sun's shadows take none */
   draws: number;
   light(l: OutdoorLight): void;
   /** the clock; true while a frame is needed (something moves, or a surface has just arrived) */
@@ -811,6 +815,26 @@ export interface Outdoors {
   /** the roads' painted surfaces at a size (pixels a side) */
   paint(size: number): void;
   dispose(): void;
+}
+
+/** The stars and the moon of the scene's own date over its place, and the moon's light on the ground. The hour is read back from
+ *  the sun's direction, which the engine gives with the light of the hour. */
+function buildNight(data: RoomScene) {
+  const [, y = 1800, m = 6, d = 21] = (/^([+-]?\d+)-(\d\d)-(\d\d)/.exec(data.date) ?? []).map(Number), jdn = gregorianToJdn({ y, m, d }), phi = data.lat * D2R;
+  const stars = buildStars({ glsl: `${CLOUDS_GLSL}\nuniform float uVeilT; float veiled(vec3 ray) { return clouds(ray, vec3(0., 1., 0.), uVeilT, ${FAIR.toFixed(2)}).x; }`, uniforms: { uVeilT: clock } }, 100.2, clock, 1);
+  const moonlight = new THREE.DirectionalLight(0xa9bfe6, 0), sun = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+  moonlight.visible = false;
+  stars.group.add(moonlight, moonlight.target);
+  return {
+    group: stars.group, stars,
+    light(l: OutdoorLight): void {
+      sun.copy(l.sun).applyAxisAngle(up, -(data.north ?? 0) * D2R);
+      const hour = 12 + (Math.atan2(-sun.x, sun.y * Math.cos(phi) + sun.z * Math.sin(phi)) * 12) / Math.PI;
+      stars.set(jdn, hour, data.lat, data.lng, l.sun.y, 1, data.north ?? 0);
+      moonlight.position.copy(stars.moon).multiplyScalar(100); moonlight.intensity = 0.9 * stars.light; moonlight.visible = stars.light > 0.02;
+    },
+    dispose(): void { moonlight.dispose(); stars.dispose(); },
+  };
 }
 
 /** The water, the trees, the streets' things, the roads and the smoke of a scene, as one group; null when it has none. */
@@ -824,6 +848,7 @@ export function buildOutdoors(data: RoomScene): Outdoors | null {
   const { season, k: turned } = seasonOf(data.date, data.lat);
   const turf = buildTurf(data, wind, season === 'leaf' ? 0 : season === 'bare' ? 1 : turned, GUST_GLSL);
   if (!water && !groves && !clutter && !roads && !smoke && !turf) return null;
+  const night = buildNight(data);
   const group = new THREE.Group();
   group.name = 'Природа и улицы';
   if (water) group.add(water.mesh);
@@ -832,16 +857,17 @@ export function buildOutdoors(data: RoomScene): Outdoors | null {
   if (roads) group.add(roads.mesh);
   if (smoke) group.add(smoke.points);
   if (turf) group.add(turf.mesh);
+  group.add(night.group);
   const animated = !!(water || groves || smoke || turf || clutter?.animated);
   return {
     group,
     draws: (water ? 1 : 0) + (groves?.draws ?? 0) + (clutter?.draws ?? 0) + (roads ? 1 : 0) + (smoke ? 1 : 0) + (turf ? 1 : 0),
-    light(l) { water?.light(l); clutter?.light(l); smoke?.light(l); },
+    light(l) { water?.light(l); clutter?.light(l); smoke?.light(l); night.light(l); },
     update(t) {
       water?.update(t); groves?.update(t); clutter?.update(t); smoke?.update(t); turf?.update(t);
       return animated || (roads?.fresh() ?? false);
     },
     paint(size) { roads?.paint(size); },
-    dispose() { water?.dispose(); groves?.dispose(); clutter?.dispose(); roads?.dispose(); smoke?.dispose(); turf?.dispose(); group.removeFromParent(); },
+    dispose() { water?.dispose(); groves?.dispose(); clutter?.dispose(); roads?.dispose(); smoke?.dispose(); turf?.dispose(); night.dispose(); group.removeFromParent(); },
   };
 }

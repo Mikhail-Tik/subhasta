@@ -10,9 +10,9 @@ import { CLOUDS_GLSL } from '../shared/clouds';
 
 const D2R = Math.PI / 180;
 /** the scene's second, set with the dust (shafts.tick) and read by the clouds: one scene is open at a time */
-const clock = { value: 0 };
+export const clock = { value: 0 };
 /** the clouds of a scene whose weather is not in its data: a fair day with a third of the sky clouded (ours) */
-const FAIR = 0.34;
+export const FAIR = 0.34;
 
 /* ———— the sky: a dome with the hour's gradient, its clouds and a glow about the sun ———— */
 

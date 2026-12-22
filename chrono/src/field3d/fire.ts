@@ -15,6 +15,7 @@
 import * as THREE from 'three';
 import { hash11 } from './crowd';
 import type { Ground } from './ground';
+import { Night, NIGHTS } from './night';
 
 export interface Shot {
   /** when the gun fired (battle seconds), its muzzle (local metres), the way it points (radians from north) */
@@ -81,6 +82,8 @@ export class Fire {
   private readonly pk = new Float32Array(MAX_POINTS);
   private readonly paths = new Map<string, Path>();
   readonly uniforms: Record<string, THREE.IUniform>;
+  /** the night over the field: camp fires, stars, the moon (night.ts); null where no army stands */
+  readonly night: Night | null;
   /** balls in the air and grazes throwing earth in the last frame (for the card and the tests) */
   stats = { balls: 0, grazes: 0, canister: 0 };
 
@@ -102,6 +105,9 @@ export class Fire {
     this.points.frustumCulled = false;
     this.points.renderOrder = 4;
     this.group.add(this.lines, this.points);
+    const dark = NIGHTS.get(g);
+    this.night = dark ? new Night(g, shared, dark.b, dark.men) : null;
+    if (this.night) this.group.add(this.night.group);
   }
 
   /** The flight of one shot: arcs between grazes, each graze with the speed the ball still has. */
@@ -138,6 +144,7 @@ export class Fire {
 
   /** The balls in the air and the earth in the air at `sec`, from the shots of the batteries. */
   update(sec: number, shots: Shot[], pxPerUnit: number): void {
+    this.night?.update(sec, pxPerUnit);
     this.uniforms.uPx!.value = pxPerUnit;
     const keep = new Map<string, Path>();
     let nl = 0, np = 0, balls = 0, grazes = 0, canister = 0;
@@ -228,6 +235,7 @@ export class Fire {
   }
 
   dispose(): void {
+    this.night?.dispose();
     this.lineGeo.dispose(); (this.lines.material as THREE.Material).dispose();
     this.pointGeo.dispose(); (this.points.material as THREE.Material).dispose();
   }
