@@ -18,6 +18,19 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — the rule of three in the chapters of 1789–1815 (board C-10, lane C, Claude).**
+  `234f770`, `38e04c2`, `8bd6aa8` (docs `fdbcf57`). 70 new documents, witnesses and responses
+  (`data/research/v76/rule_of_three_1812.json`, read by `tools/gen_synchrony_1812.py` beside the epoch's voices): Petersburg's
+  manifestos from the ПСЗ, J. Q. Adams and de Maistre in Petersburg; Rostopchin's broadsheets and Synod reports from Moscow;
+  Bolotov and Paul I's manifesto in the provinces; the 13th and 18th bulletins, Napoleon's Kremlin order, Eugène at Maloyaroslavets;
+  Hobhouse at the Champ de Mai; Lady Bessborough, Farington and Fanny Burney in London; Randolph and the Alexandria Gazette in
+  Washington; the Seville Junta, Kincaid and Tomkinson in Spain; prints and drawings from Brown, the Rijksmuseum, the Met, LoC and
+  Dresden. Every excerpt read word for word on the page image or the museum's own record. The release check's 44 open pairs fall to 5
+  (plus 5 that N-5's new voices opened): Spanish and Swedish excerpts wait on the author (quote languages are a schema field); no
+  response found for Constantinople × Maloyaroslavets and Moscow × Berezina. Test `rule-of-three` names the ten.
+  `core/sametime.ts`: a month record spans its month (it ran into the next), at most one month record per ribbon, and one of three
+  lines kept for a voice over 1500 km away. `core/shelves.ts`: the core holds the grid's documents as rows — −12 KB, first screen
+  1497 → main's 1486 after D-19. `core/whitelist.ts`: Brown Digital Repository. vitest 967, walk clean.
 - **v80.6 (22 Dec 2026): ChronoGlobe — D-19, headroom of the first screen** (Claude, «Скорость и код»). `vite.config.ts`
   `slimGrounds`: the core's list of grounds leaves out each survey's tie points (`anchors`) and the files' checksums (`sha256`),
   read only by the tools and tests (field3d/manifest.ts never reads them) — first screen 1499 → 1486 KB under 1500 (D-18 had left
