@@ -48,7 +48,7 @@ export interface GroundBundle { id: string; title: string; routes: string[] }
 export const GROUND_BUNDLES: Record<string, GroundBundle[]> = {
   'war-1812': [
     { id: 'war-1812', title: 'Отечественная война 1812 года',
-      routes: ['austerlitz', 'smolensk', 'borodino', 'fili-1812', 'poklonnaya-1812', 'moscow', 'petersburg', 'paris-1812', 'paris'] },
+      routes: ['austerlitz', 'smolensk', 'borodino', 'fili-1812', 'poklonnaya-1812', 'petrovsky-1812', 'moscow', 'petersburg', 'paris-1812', 'paris'] },
     { id: 'old-rus', title: 'Крещение Руси и Древняя Русь', routes: ['kyiv-988', 'novgorod-1270'] },
     { id: 'antiquity', title: 'Античный мир', routes: ['erebuni-782bc', 'rome-forum'] },
     { id: 'science', title: 'Рождение русской науки',
@@ -100,6 +100,7 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
     { id: 'yasnaya-polyana-1873', title: 'Ясная Поляна', year: 1873, engine: 'room', secondary: true, place: 'Ясная Поляна', at: [54.072993, 37.530206] },
     { id: 'fili-1812', title: 'Совет в Филях', year: 1812, engine: 'room', secondary: true, place: 'Фили', at: [55.7395, 37.5137] },
     { id: 'poklonnaya-1812', title: 'Поклонная гора', year: 1812, engine: 'room', secondary: true, place: 'Москва', at: [55.7317, 37.5067] },
+    { id: 'petrovsky-1812', title: 'Петровский дворец', year: 1812, engine: 'room', secondary: true, place: 'Москва', at: [55.7943, 37.5441] },
     { id: 'kronstadt-1803', title: 'Кронштадт: вокруг света', year: 1803, engine: 'room', secondary: true, place: 'Кронштадт', at: [59.98529, 29.77091] },
     { id: 'bastille', title: 'Бастилия · план', year: 1789, engine: 'field', secondary: true,
       eye: { x: 3014, z: 785, bearing: 62, tilt: 10 } },

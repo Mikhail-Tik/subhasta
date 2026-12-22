@@ -10,7 +10,9 @@
    «Поклонная гора» — a foot grenadier of the Imperial Guard, the green coat of a colonel of the Guard's mounted chasseurs with the
    plain hat, a general's blue coat with scarlet collar and gold oak leaves (Musée de l'Armée records in the 1812 cartridge); a field glass to
    look through (`sight`); a Russian city on the skyline: onion churches, a tiered bell tower, walls with towers, flat ground far
-   off (`onion-church`, `bell-tower`, `walls`, `town`, `ground`); additive. A module
+   off (`onion-church`, `bell-tower`, `walls`, `town`, `ground`); additive. Schema 2.10 (22 Dec 2026): a quarter on fire on the
+   skyline (`blaze`: flames that give their own light, smoke leaning with the wind), for Moscow burning seen from the Petrovsky
+   palace; additive. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
    src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
@@ -21,8 +23,8 @@
 
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
-/** The schema of the time machine's scenes: 2.9 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
-export const ROOM_SCHEMA_VERSION = '2.9' as const;
+/** The schema of the time machine's scenes: 2.10 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
+export const ROOM_SCHEMA_VERSION = '2.10' as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -527,7 +529,10 @@ export type SkylineItem =
   /** low houses of a town scattered over a sector (wooden and stone, one or two storeys), with their yards and gardens */
   | { type: 'town'; bearing: [number, number]; distance: [number, number]; base?: number; count: number; seed: number; height?: V2 }
   /** flat ground between two distances: fields, meadows or a river's glint, laid ring by ring so that it keeps its true angle */
-  | { type: 'ground'; bearing: [number, number]; distance: [number, number]; base?: number; tint: number };
+  | { type: 'ground'; bearing: [number, number]; distance: [number, number]; base?: number; tint: number }
+  /** 2.10: a quarter on fire: flames over `size` metres across that give their own light, and the smoke rising from them to `height`
+   *  metres, leaning `lean` degrees off the vertical towards the bearing `wind` */
+  | { type: 'blaze'; bearing: number; distance: number; base?: number; size: number; height: number; wind: number; lean: number; seed: number };
 export interface SkylineFeature { kind: 'skyline'; id?: string; items: SkylineItem[]; /** the nearest proxy distance, metres (default 700) */ proxy?: number; visibility?: number }
 
 export type Feature = FacadeFeature | RoofFeature | ParterreFeature | HedgeFeature | BasinFeature | CascadeFeature | StairFeature

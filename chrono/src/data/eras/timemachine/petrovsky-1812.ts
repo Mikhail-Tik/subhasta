@@ -1,0 +1,340 @@
+/* Петровский дворец, утро 5 (17) сентября 1812 года: Наполеон, ушедший накануне из горящего Кремля, смотрит на Москву в огне.
+
+   Что держит сцену. Утро 17 сентября, «вся эта столица показалась ему огромным огненным смерчем» и слова «Ceci nous présage de grands
+   malheurs!» — у Сегюра (т. II, с. 55); бегство из Кремля — у него же (с. 50—55) и у Михайловского-Данилевского (ч. 2, с. 543—544);
+   колебания — поход на Петербург, письмо к Александру — у Сегюра (с. 56—58). Пушкин видит «Петровский замок, окружён своей дубравой»
+   (гл. VII, XXXVII). Лагерь IV корпуса у дворца — по Лабому (база картриджа).
+
+   Исследование — data/research/petrovsky-1812/research.md (22 декабря 2026 года). Облик дворца в 1812 году мы по источнику не
+   сверили: дворец — схема. Какие кварталы горели в то утро, не установлено: очаги — тип, а не карта пожара; Кремль стоит, его сберёг
+   батальон гвардии (Сегюр, с. 58). Москва поставлена по пеленгу и расстоянию от дворца (наш расчёт по справочной точке пакета). */
+
+import type { FabricPart, RoomScene, Sourced, SkylineItem, V2 } from '../../../types/sandbox';
+import type { Provenance } from '../../../types/chronoglobe';
+
+const at = (sourceId: string, citationDetail: string, certainty: 'V' | 'S' = 'V'): Provenance => ({ sourceId, citationDetail, certainty });
+const yes = (text: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'confirmed' });
+const once = (text: string, basis: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'mentioned', basis });
+const ours = (text: string, basis: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'reconstruction', basis });
+
+/* ———— Moscow from the palace (our reckoning; x east, z south, −z north) ———— */
+const PALACE: V2 = [55.7943, 37.5441];
+const D2R = Math.PI / 180;
+const KREMLIN: V2 = [55.7506, 37.6178];
+const toXZ = ([lat, lng]: V2): V2 => [(lng - PALACE[1]) * 111320 * Math.cos(PALACE[0] * D2R), -(lat - PALACE[0]) * 111320];
+const polar = ([x, z]: V2): [number, number] => [((Math.atan2(x, -z) / D2R) + 360) % 360, Math.hypot(x, z)];
+const K = toXZ(KREMLIN);
+const IVAN = polar(K);                        // ≈ 6,7 km, bearing ≈ 137°
+const beside = (east: number, south: number) => polar([K[0] + east, K[1] + south]);
+const BASE = -6;                              // the town a little below the palace's ground (ours)
+const WIND = 290, LEAN = 34;                  // the smoke leaning west-north-west (ours: the wind's direction is not recorded)
+
+function stream(seed: number): () => number {
+  let a = seed;
+  return () => { a = (a * 16807) % 2147483647; return (a - 1) / 2147483646; };
+}
+/** places in the town about the Kremlin, by a seeded scatter: none inside its walls, none outside the rampart */
+function scatter(seed: number, n: number, from: number, to: number): V2[] {
+  const R = stream(seed), out: V2[] = [];
+  while (out.length < n) {
+    const a = R() * Math.PI * 2, r = from + (to - from) * Math.pow(R(), 0.8);
+    out.push([K[0] + Math.cos(a) * r, K[1] + Math.sin(a) * r * 0.9]);
+  }
+  return out;
+}
+
+const churches: SkylineItem[] = scatter(1709, 110, 480, 3900).map(([x, z], i) => {
+  const R = stream(i * 31 + 7), [b, d] = polar([x, z]), H = 24 + 24 * R();
+  return { type: 'onion-church' as const, bearing: b, distance: d, base: BASE, turn: (R() - 0.5) * 16, height: H, width: 10 + 8 * R(),
+    heads: R() < 0.24 ? 5 : 1, gilt: R() < 0.42, belfry: R() < 0.55 ? H * (0.95 + 0.5 * R()) : 0 };
+});
+/* the quarters on fire: thicker in the town's heart, none in the Kremlin (a type, not a map of the fire) */
+const fires: SkylineItem[] = scatter(1812, 52, 560, 3700).filter(([x, z]) => {
+  /* the line to the Kremlin is left open, so that the glass finds it standing among the fires */
+  const [b, d] = polar([x, z]);
+  return !(Math.abs(b - IVAN[0]) < 3.5 && d < IVAN[1]);
+}).map(([x, z], i) => {
+  const R = stream(i * 17 + 3), [b, d] = polar([x, z]);
+  return { type: 'blaze' as const, bearing: b, distance: d, base: BASE, size: 120 + 220 * R(), height: 260 + 520 * R(), wind: WIND, lean: LEAN, seed: i + 1 };
+});
+
+const MOSCOW: SkylineItem[] = [
+  { type: 'ground', bearing: [0, 359.9], distance: [250, 2600], base: BASE, tint: 0x8a8d5a },
+  { type: 'ground', bearing: [170, 100], distance: [2600, 30000], base: BASE, tint: 0x7c8758 },
+  { type: 'ground', bearing: [100, 170], distance: [2600, 11500], base: BASE, tint: 0x6f685c },
+  { type: 'ground', bearing: [100, 170], distance: [11500, 30000], base: BASE, tint: 0x7c8758 },
+  { type: 'town', bearing: [118, 156], distance: [2600, 4200], base: BASE, count: 380, seed: 21, height: [4, 9] },
+  { type: 'town', bearing: [108, 166], distance: [4200, 7000], base: BASE, count: 620, seed: 23, height: [5, 11] },
+  { type: 'town', bearing: [112, 162], distance: [7000, 10500], base: BASE, count: 520, seed: 29, height: [5, 11] },
+  ...churches,
+  { type: 'walls', bearing: IVAN[0], distance: IVAN[1], base: BASE, height: 13,
+    outline: [[-130, -400], [80, -330], [250, -220], [380, 100], [-410, 150], [-330, 90], [-170, -170]],
+    towers: [[0, 60], [2, 71], [3, 46], [4, 61], [5, 54], [6, 80]] },
+  { type: 'onion-church', bearing: beside(-75, -25)[0], distance: beside(-75, -25)[1], base: BASE, height: 42, width: 32, heads: 5, gilt: true },
+  { type: 'onion-church', bearing: beside(-60, 60)[0], distance: beside(-60, 60)[1], base: BASE, height: 44, width: 30, heads: 5, gilt: false },
+  { type: 'onion-church', bearing: beside(-125, 30)[0], distance: beside(-125, 30)[1], base: BASE, height: 34, width: 22, heads: 5, gilt: true },
+  { type: 'bell-tower', bearing: IVAN[0], distance: IVAN[1], base: BASE, height: 81, width: 16 },
+  ...fires,
+  { type: 'hills', bearing: [160, 192], distance: 9800, base: BASE, height: [30, 56], seed: 12 },
+];
+
+/* ———— before the palace (a scheme: its look in 1812 is not checked against a source) ———— */
+const TABLE = { x: 3.4, z: 2.6, h: 0.74 };
+const facing = (from: [number, number], to: [number, number]) => (Math.atan2(-(to[0] - from[0]), -(to[1] - from[1])) * 180) / Math.PI;
+const TOWN: [number, number] = [70, 75];
+const fabric: FabricPart[] = [
+  { kind: 'box', at: [0, -0.06, 0], size: [500, 0.05, 500], material: 'grass' },
+  /* the palace behind, north-west: a long body, a drum and dome over its middle, a round tower at either end (a scheme) */
+  { kind: 'box', at: [-38, 0, -38], size: [44, 13, 16], turn: 45, material: 'brick' },
+  { kind: 'cylinder', at: [-38, 13, -38], size: [13, 6, 13], material: 'brick' },
+  { kind: 'dome', at: [-38, 19, -38], size: [13.4, 7, 13.4], material: 'roof' },
+  { kind: 'cylinder', at: [-53.6, 0, -22.4], size: [7, 17, 7], material: 'brick' },
+  { kind: 'cone', at: [-53.6, 17, -22.4], size: [7.6, 6, 7.6], material: 'roof' },
+  { kind: 'cylinder', at: [-22.4, 0, -53.6], size: [7, 17, 7], material: 'brick' },
+  { kind: 'cone', at: [-22.4, 17, -53.6], size: [7.6, 6, 7.6], material: 'roof' },
+  /* the field table */
+  { kind: 'box', at: [TABLE.x, TABLE.h - 0.04, TABLE.z], size: [1.1, 0.04, 0.75], turn: 40, material: 'timber' },
+  ...([[-1, -1], [1, -1], [1, 1], [-1, 1]] as const).map(([sx, sz]): FabricPart => {
+    const c = Math.cos(40 * D2R), s = Math.sin(40 * D2R), lx = sx * 0.5, lz = sz * 0.33;
+    return { kind: 'box', at: [TABLE.x + lx * c + lz * s, 0, TABLE.z - lx * s + lz * c], size: [0.04, TABLE.h - 0.04, 0.04], material: 'timber' };
+  }),
+];
+
+const FIGURE = 'Фигура эпохи, не портрет: лица не изображены. ';
+const GUARD = FIGURE + 'Пеший гренадер Старой гвардии — по записи Музея армии и статье Ж.-Ф. Брюна. Караул у дворца — наше допущение. ';
+const GUARD_AT = () => [at('musee-grenadier', 'текст о манекене', 'S'), at('brun-garde', 'разделы о медвежьей шапке и униформе', 'S')];
+const STAFF = FIGURE + 'Мундир генерала — по мундиру дивизионного генерала 1800 года из Музея армии; кто стоял с Наполеоном в то утро, источники не перечисляют. ';
+
+export const petrovsky1812: RoomScene = {
+  schemaVersion: '2.10',
+  id: 'petrovsky-1812',
+  place: 'Москва',
+  title: 'Петровский дворец: Москва в огне',
+  year: 1812,
+  date: '1812-09-17',
+  hour: 8,
+  lat: PALACE[0],
+  lng: PALACE[1],
+  north: 0,
+  calendar: 'julian',
+  dateLine: '5 (17) сентября 1812 года, утро',
+  person: { name: 'Наполеон I', life: 'император французов' },
+  lede: once('5 (17) сентября 1812 года, утро. Накануне Наполеон бежал из горящего Кремля в Петровский дворец. Теперь он смотрит на Москву: город весь в огне.',
+    'Ф.-П. де Сегюр, т. II, с. 53—55; путь из Кремля — Михайловский-Данилевский, ч. 2, с. 543—544.',
+    at('segur-1826', 't. II, p. 53–55'), at('md-1840', 'ч. 2, с. 543–544')),
+  spaces: [
+    { id: 'court', name: 'Перед Петровским дворцом', kind: 'yard', bounds: [-22, 22, -22, 22], ceiling: 14,
+      blocks: [[TABLE.x - 0.7, TABLE.x + 0.7, TABLE.z - 0.7, TABLE.z + 0.7]],
+      eye: [-7.5, 1.7, -5.2], aim: [40, 3, 38], fov: 52, doors: [] },
+  ],
+  fabric: {
+    parts: fabric,
+    features: [{ kind: 'skyline', id: 'moscow-fire-1812', proxy: 720, visibility: 9000, items: MOSCOW }],
+    measure: yes('«Вот, окружён своей дубравой, / Петровский замок» — так Пушкин видит дворец, где Наполеон пережидал пожар.',
+      at('pushkin-onegin-1874', 'гл. VII, строфа XXXVII, с. 197')),
+    reconstructed: [
+      'Дворец — схема: его облик и размеры в 1812 году мы по источнику не сверили. Акварель вюртембергского офицера Х. фон Мартенса (7 октября 1812 года) мы не видели.',
+      'Где стоял Наполеон, когда смотрел на город, не записано: Сегюр говорит лишь, что он «обратил первые взгляды на Москву». Стол, караул и место — наши.',
+      'Москва поставлена по пеленгу и расстоянию от дворца: Кремль — в 6,7 км (137°); точка дворца — справочная, до километра.',
+      'Какие кварталы горели утром 17 сентября, по часам не установлено: очаги огня — тип, а не карта пожара. Кремль стоит: его сберёг батальон гвардии (Сегюр, с. 58).',
+      'Ветер записан без направления («vent d\'équinoxe» у Сегюра): дым наклонён к северо-западу по нашему допущению.',
+      'Дубрава вокруг дворца — по Пушкину; её деревья, их число и места наши.',
+    ],
+  },
+  items: [
+    {
+      id: 'spyglass', name: 'Подзорная труба', shape: 'pokl-spyglass', space: 'court', at: [TABLE.x - 0.2, TABLE.h + 0.004, TABLE.z + 0.1], turn: 130,
+      lenses: ['history', 'science'], feel: 'metal',
+      caption: once('Утром 17 сентября «вся эта столица показалась ему огромным огненным смерчем, который крутился до самого неба».',
+        'Ф.-П. де Сегюр, т. II, с. 55, перевод редакции.', at('segur-1826', 't. II, p. 55')),
+      detail: ours('В трубу виден Кремль в 6,7 км: он стоит, его сберёг батальон гвардии. Вокруг горят кварталы.',
+        'Кремль уцелел — Сегюр, т. II, с. 58; пеленг и расстояние — наш расчёт; какие кварталы горели, не установлено.',
+        at('segur-1826', 't. II, p. 58')),
+      action: { verb: 'Посмотреть в трубу', done: 'Москва горит', states: 2 },
+      sight: { at: [K[0], 60, K[1]], fov: 6, label: 'Кремль · 6,7 км · пеленг 137°', from: [2.6, 1.8] },
+    },
+    {
+      id: 'plan', name: 'План Москвы', shape: 'pokl-plan', space: 'court', at: [TABLE.x + 0.15, TABLE.h + 0.004, TABLE.z - 0.1], turn: 40,
+      lenses: ['history', 'science'], feel: 'paper',
+      caption: once('Из Кремля пробивались через огонь: Арбатская часть, Дорогомиловская ямская слобода, плавучий мост у Хорошева, поле мимо Ваганькова.',
+        'Михайловский-Данилевский, ч. 2, с. 543—544: Тверская горела, ближней дорогой ехать было нельзя.', at('md-1840', 'ч. 2, с. 543–544')),
+      detail: once('Сегюр: «Мы шли по огненной земле, под огненным небом, между двумя стенами огня».',
+        'Ф.-П. де Сегюр, т. II, с. 54, перевод редакции; у Михайловского-Данилевского те же слова (с. 543). Схема на плане — наша.',
+        at('segur-1826', 't. II, p. 54'), at('md-1840', 'ч. 2, с. 543')),
+      action: { verb: 'Провести путь из Кремля', done: 'Путь через Хорошево', states: 2 },
+    },
+    {
+      id: 'letter', name: 'Письмо к Александру I', shape: 'fili-afisha', space: 'court', at: [TABLE.x - 0.05, TABLE.h + 0.004, TABLE.z - 0.32], turn: 52,
+      lenses: ['history', 'society'], feel: 'paper',
+      caption: once('Наполеон ждёт мира: его письмо к Александру только что прошло русские аванпосты, и через восемь дней может прийти ответ.',
+        'Ф.-П. де Сегюр, т. II, с. 58, перевод редакции; текст письма в сцене не приводится, лист на столе — наш.', at('segur-1826', 't. II, p. 58')),
+      detail: once('Он объявляет поход на Петербург, но Бертье и Бессьер убеждают его: для такого похода нет ни времени, ни припасов, ни дорог.',
+        'Ф.-П. де Сегюр, т. II, с. 56, перевод редакции.', at('segur-1826', 't. II, p. 56')),
+      action: { verb: 'Сложить письмо', done: 'Письмо сложено', states: 2 },
+    },
+    {
+      id: 'watch', name: 'Карманные часы', shape: 'pokl-watch', space: 'court', at: [TABLE.x + 0.36, TABLE.h + 0.004, TABLE.z + 0.18], turn: -10,
+      lenses: ['society', 'history'], feel: 'metal',
+      caption: once('В Петровском дворце Наполеон прожил четыре дня. Пожары свирепствовали до 7 (19) сентября и начали утихать 8 (20)-го.',
+        'Михайловский-Данилевский, ч. 2, с. 544 (числа по старому стилю).', at('md-1840', 'ч. 2, с. 544')),
+      detail: once('Приехали к ночи 16 сентября; на следующее утро Наполеон первым делом посмотрел на Москву.',
+        'Ф.-П. де Сегюр, т. II, с. 55. Часы на столе — наши.', at('segur-1826', 't. II, p. 55')),
+      action: { verb: 'Открыть крышку', done: 'Утро 17 сентября', states: 2 },
+    },
+    {
+      id: 'musket', name: 'Ружьё образца 1777 года', shape: 'pokl-musket', space: 'court', at: [-3.4, 0, 6.6], turn: 70,
+      lenses: ['history', 'science'], feel: 'wood',
+      caption: yes('С этим ружьём гвардия охраняла и Кремль: батальон, оставленный там, сберёг его от огня.',
+        at('md-1840', 'ч. 2, с. 543'), at('segur-1826', 't. II, p. 58'), at('musee-fusil', 'Inv. M 459')),
+      detail: yes('Пехотное ружьё образца 1777 года: 1,52 м, 4,6 кг, со штыком — 1,92 м; точно бьёт до 150 м.',
+        at('musee-fusil', 'Inv. M 459')),
+      action: { verb: 'Примкнуть штык', done: 'Штык примкнут', states: 2 },
+    },
+    {
+      id: 'bearskin', name: 'Медвежья шапка', shape: 'pokl-bearskin', space: 'court', at: [-2.2, 0, 7.4], turn: 20,
+      lenses: ['art', 'history'], feel: 'cloth',
+      caption: once('В Кремле, в ночь пожара, гренадеры Старой гвардии стояли под ружьём: бегство шло через потерну к Москве-реке.',
+        'Ф.-П. де Сегюр, т. II, с. 49 и 53, перевод редакции.', at('segur-1826', 't. II, p. 49, 53')),
+      detail: once('Медвежья шапка — «ourson»: теоретически из медвежьего меха, к концу Империи её шили и из козьего.',
+        'Ж.-Ф. Брюн, статья о гвардии (Fondation Napoléon, 2025), перевод редакции.', at('brun-garde', 'раздел о медвежьей шапке', 'S')),
+    },
+  ],
+  quest: {
+    title: 'Пожар Москвы',
+    steps: [
+      { prompt: 'Что стало с городом за ночь? Посмотрите в подзорную трубу.', need: { item: 'spyglass', state: 1 },
+        reveal: once('Город горит по-прежнему. Наполеон долго молчит и наконец говорит: «Это предвещает нам великие бедствия!»',
+          'Ф.-П. де Сегюр, т. II, с. 55, перевод редакции.', at('segur-1826', 't. II, p. 55')) },
+      { prompt: 'Как он попал сюда из Кремля? Проведите путь на плане.', need: { item: 'plan', state: 1 },
+        reveal: once('Ворота Кремля перекрыл огонь. Вышли через потерну к Москве-реке и узкой горящей улицей пробились из города.',
+          'Ф.-П. де Сегюр, т. II, с. 53—54; путь по городу — Михайловский-Данилевский, ч. 2, с. 543—544.',
+          at('segur-1826', 't. II, p. 53–54'), at('md-1840', 'ч. 2, с. 543–544')) },
+      { prompt: 'Чего он ждёт? Сложите письмо к Александру.', need: { item: 'letter', state: 1 },
+        reveal: once('Он ждёт ответа на письмо и решает вернуться в Кремль: «Наполеон и Москва» вместе, думает он, всё решат.',
+          'Ф.-П. де Сегюр, т. II, с. 58, пересказ.', at('segur-1826', 't. II, p. 58')) },
+    ],
+    finale: once('Ответа не будет. Михайловский-Данилевский пишет: Наполеон «не принял никаких мер» прекратить грабёж, и армия грабила до самого ухода.',
+      'Михайловский-Данилевский, ч. 2, с. 565; орфография осовременена.', at('md-1840', 'ч. 2, с. 565')),
+  },
+  eggs: [
+    { id: 'pushkin', item: 'spyglass', title: '«Глядел на грозный пламень он»',
+      reveal: yes('«Не праздник, не приёмный дар, / Она готовила пожар / Нетерпеливому герою. / Отселе, в думу погружён, / Глядел на грозный пламень он».',
+        at('pushkin-onegin-1874', 'гл. VII, строфа XXXVII, с. 197')) },
+    { id: 'scythes', item: 'letter', title: '«Это скифы!»',
+      reveal: once('Накануне, в Кремле, у окна: «Какое страшное зрелище! Это они сами! Сколько дворцов! Какая решимость! Это скифы!»',
+        'Ф.-П. де Сегюр, т. II, с. 50, перевод редакции; один рассказчик.', at('segur-1826', 't. II, p. 50')) },
+  ],
+  horizon: {
+    then: once('После Бородина и совета в Филях русская армия оставила Москву. В день вступления неприятеля в Замоскворечье показался дым, потом пламя.',
+      'Совет в Филях — Безотосный; начало пожара — Михайловский-Данилевский, ч. 2, с. 537.',
+      at('bezotosny', 'с. 140—144', 'S'), at('md-1840', 'ч. 2, с. 537')),
+    today: {
+      ...yes('Вюртембергский офицер Христиан фон Мартенс нарисовал этот дворец 7 октября 1812 года: «в котором Наполеон жил во время пожара». Акварель хранится в архиве Штутгарта.',
+        at('europeana-martens', 'Hauptstaatsarchiv Stuttgart, J 56 Bü 5', 'S')),
+      asof: '2026-12-22',
+    },
+    vector: {
+      forecast: once('«Ceci nous présage de grands malheurs!» — «Это предвещает нам великие бедствия!» — сказал Наполеон, глядя на пожар.',
+        'Ф.-П. де Сегюр, т. II, с. 55, перевод редакции.', at('segur-1826', 't. II, p. 55')),
+      outcome: yes('7 (19) октября 1812 года Наполеон во главе основных сил Великой армии оставил Москву.',
+        at('panorama-maloyaroslavets', 'раздел «…Где остановилось завоевание мира…»')),
+    },
+  },
+  sametime: [
+    { id: 'camp', date: '1812-09-17', place: 'Лагерь IV корпуса у дворца',
+      line: once('Вокруг дворца стоит лагерь 13-й и 15-й дивизий IV корпуса; зарево города каждую ночь освещает палатки.',
+        'Э. Лабом, с. 190, 217 — по базе картриджа 1812 года (S).', at('labaume-1814', 'p. 190, 217', 'S')) },
+    { id: 'kremlin', date: '1812-09-16', place: 'Кремль',
+      line: once('Накануне в Кремле: «Огонь в Кремле!» — горит Арсенальная башня, балайщики на железных крышах сметают хлопья огня.',
+        'Ф.-П. де Сегюр, т. II, с. 50—52, перевод редакции.', at('segur-1826', 't. II, p. 50–52')) },
+    { id: 'kutuzov', date: '1812-09-17', place: 'Между Москвой и Калугой',
+      line: once('Кутузов, отступивший на восток, поворачивает к югу и встаёт между Москвой и Калугой.',
+        'Ф.-П. де Сегюр, т. II, с. 56—57 — как об этом узнал Наполеон.', at('segur-1826', 't. II, p. 56–57')) },
+  ],
+  sound: [
+    { id: 'wind', space: '*', gain: 0.55, note: ours('Сильный ветер.', '«Vent d\'équinoxe… redoublait de violence» — Сегюр, т. II, с. 51 (о вечере 16-го); утро 17-го — наше допущение; звук синтезирован.',
+      at('segur-1826', 't. II, p. 51')) },
+    { id: 'fire', space: 'court', gain: 0.18, note: ours('Далёкий гул пожара.', 'На таком расстоянии слышен ли пожар, источники не говорят; звук синтезирован.') },
+    { id: 'crowd', space: 'court', gain: 0.22, note: ours('Голоса лагеря вокруг дворца.', 'Лагерь IV корпуса у дворца — Лабом, с. 190 (S); звук синтезирован.', at('labaume-1814', 'p. 190', 'S')) },
+  ],
+  sources: [
+    { id: 'segur-1826', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'Philippe-Paul de Ségur', year: 1826,
+      title: 'Histoire de Napoléon et de la grande-armée pendant l\'année 1812. T. II. Paris: Baudouin frères, 1826 (кн. VIII, гл. VI—VII)',
+      url: 'https://archive.org/details/histoiredenapo02sg', note: 'Сегюр — адъютант Наполеона в походе. Цитаты — в переводе редакции.' },
+    { id: 'md-1840', sourceType: 'academic_monograph', host: 'facsimile', authorOrInstitution: 'А. И. Михайловский-Данилевский', year: 1840,
+      title: 'Описание Отечественной войны 1812 года, по высочайшему повелению сочиненное. Ч. 2. СПб., 1840 (гл. XVII)',
+      url: 'https://archive.org/details/opisanieotechestvennojvojny1812godapovy10',
+      note: 'Страницы сверены по индексу листов скана. Цитаты — в современной орфографии.' },
+    { id: 'pushkin-onegin-1874', sourceType: 'literary_work', host: 'facsimile', authorOrInstitution: 'А. С. Пушкин', year: 1874,
+      title: 'Евгений Онегин. Роман в стихах. 3-е изд. Берлин: B. Behr\'s Buchhandlung, 1874',
+      url: 'https://archive.org/details/pushkin-evgeny-onegin-.-1874-bmk-brz', note: 'Строфа дана в современной орфографии.' },
+    { id: 'labaume-1814', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'Eugène Labaume', year: 1814,
+      title: 'Relation circonstanciée de la campagne de Russie. Paris: C. L. F. Panckoucke, 1814 (кн. V)',
+      url: 'https://archive.org/details/relationcircons00laba', note: 'Места о лагере у дворца — по базе картриджа 1812 года, в этой сессии не перечитывались.' },
+    { id: 'europeana-martens', sourceType: 'archival_doc', host: 'library', authorOrInstitution: 'Landesarchiv Baden-Württemberg, Hauptstaatsarchiv Stuttgart; Europeana',
+      title: 'Christian von Martens. «Petrowskoi Palast bei Moskau, in welchem Napoleon während des Brandes wohnte», Vorderansicht; Aquarell, 7.10.1812. J 56 Bü 5 (CC BY 3.0)',
+      url: 'https://www.europeana.eu/item/542/item_COSZ3N5QPGFHLI5N3RXLCS6F52Z5TMWE', note: 'Прочитана запись Europeana; само изображение не открывалось.' },
+    { id: 'musee-fusil', sourceType: 'museum_catalog', host: 'museum', authorOrInstitution: 'Musée de l\'Armée (Paris)', year: 1777,
+      title: 'Fiche objet «Le fusil d\'infanterie modèle 1777», Inv. M 459',
+      url: 'https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_fusil-1777.pdf' },
+    { id: 'musee-grenadier', sourceType: 'museum_catalog', host: 'museum', authorOrInstitution: 'Musée de l\'Armée (Paris)',
+      title: 'Livret-jeux «Grenadier» (текст о манекене гренадера гвардии)',
+      url: 'https://www.musee-armee.fr/fileadmin/user_upload/Livrets_Jeux/activite-jeux-Grenadier.pdf' },
+    { id: 'musee-napoleon', sourceType: 'museum_catalog', host: 'museum', authorOrInstitution: 'Musée de l\'Armée (Paris)',
+      title: 'Fiche objet «Chapeau, habit, veste» de Napoléon Ier: Inv. 2809 PO, Inv. 4893 DEP',
+      url: 'https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Chapeau_Habit_veste.pdf' },
+    { id: 'musee-general', sourceType: 'museum_catalog', host: 'museum', authorOrInstitution: 'Musée de l\'Armée (Paris)',
+      title: 'Fiche objet «Habit de général de division porté par Bonaparte à la bataille de Marengo, 14 juin 1800», Inv. Ca 14; P 601.1',
+      url: 'https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Habit_General_DivisionVF26.pdf' },
+    { id: 'brun-garde', sourceType: 'academic_monograph', host: 'academic_edition', authorOrInstitution: 'Jean-François Brun (Université de Saint-Étienne), Fondation Napoléon', year: 2025,
+      title: '«La Garde impériale : la gloire jusqu\'au tombeau (4/4)», napoleon.org',
+      url: 'https://www.napoleon.org/histoire-des-2-empires/articles/la-garde-imperiale-lorgueil-du-bonnet-a-poil-4-5/' },
+    { id: 'bezotosny', sourceType: 'academic_monograph', host: 'museum', authorOrInstitution: 'В. М. Безотосный; Государственный Бородинский военно-исторический музей-заповедник',
+      title: 'Совет в Филях (статья; выходные данные сборника в файле не напечатаны)', url: 'https://www.borodino.ru/wp-content/uploads/2021/12/13-Bezotosnyj.pdf' },
+    { id: 'panorama-maloyaroslavets', sourceType: 'museum_catalog', host: 'museum', authorOrInstitution: 'Музей-панорама «Бородинская битва»',
+      title: '1812 год на карте Российской Империи: виртуальная выставка (© 2011). Раздел «…Где остановилось завоевание мира…» (Малоярославец)',
+      url: 'https://www.1812panorama.ru/virtual/maloiarosl.html' },
+  ],
+  view: 'garden',
+  groves: [
+    { tree: 'oak', area: { bounds: [-120, -40, -160, 40], count: 60, seed: 31 }, height: 20,
+      note: once('Дубрава вокруг дворца.', 'Пушкин, «Евгений Онегин», гл. VII, XXXVII: «окружён своей дубравой»; деревья, их число и места наши.',
+        at('pushkin-onegin-1874', 'гл. VII, строфа XXXVII, с. 197')) },
+    { tree: 'oak', area: { bounds: [-40, 120, -160, -60], count: 50, seed: 33 }, height: 19,
+      note: ours('Дубы к северу и востоку от дворца.', 'По Пушкину — «дубрава»; места наши.') },
+    { tree: 'birch', at: [[16, -18], [-18, 14], [21, -12]], height: 15, note: ours('Берёзы у двора.', 'Наше допущение.') },
+  ],
+  clutter: [
+    { kind: 'tent', at: [[-30, 24, 20], [-24, 34, 10], [-14, 40, 30], [34, -30, 0], [44, -22, 15], [52, -12, 25]],
+      note: once('Палатки лагеря IV корпуса.', 'Лагерь 13-й и 15-й дивизий IV корпуса у Петровского дворца — Лабом, с. 190 (по базе картриджа, S); места палаток наши.',
+        at('labaume-1814', 'p. 190', 'S')) },
+    { kind: 'cart', at: [[-20, 18, 60], [28, -26, 120]], note: ours('Обозные телеги.', 'Наше допущение.') },
+    { kind: 'barrel', at: [[-8.5, 9.2, 0], [-7.9, 9.8, 0]], note: ours('Бочонки у караула.', 'Наше допущение.') },
+  ],
+  smoke: [[-28, 0.2, 30], [40, 0.2, -24]],
+  people: [
+    { id: 'napoleon', space: 'court', dress: 'fr-guard-chasseur', pose: 'stand', at: [2.3, 1.4], turn: facing([2.3, 1.4], TOWN), height: 1.69,
+      note: ours('Наполеон смотрит на горящую Москву.', FIGURE + 'Мундир полковника конных егерей гвардии и шляпа — по записи Музея армии (Inv. 4893 DEP, 2809 PO). Что утром 17-го он смотрел на город, — Сегюр, с. 55; откуда именно — не записано.',
+        at('musee-napoleon', 'Inv. 2809 PO, 4893 DEP'), at('segur-1826', 't. II, p. 55')) },
+    { id: 'berthier', space: 'court', dress: 'fr-general', pose: 'talk', at: [1.0, 2.9], turn: facing([1.0, 2.9], [2.3, 1.4]), height: 1.7,
+      note: ours('Генерал штаба обращается к императору.', STAFF + 'Сегюр называет в эти дни Бертье и Бессьера (с. 56); кто это, сцена не утверждает.', at('musee-general', 'Inv. Ca 14; P 601.1'), at('segur-1826', 't. II, p. 56')) },
+    { id: 'general-2', space: 'court', dress: 'fr-general', pose: 'stand', at: [4.6, 0.6], turn: facing([4.6, 0.6], TOWN), height: 1.76,
+      note: ours('Генерал смотрит на город.', STAFF, at('musee-general', 'Inv. Ca 14; P 601.1')) },
+    ...Array.from({ length: 8 }, (_, i) => ({
+      id: `guard-${i + 1}`, space: 'court', dress: 'fr-guard-grenadier' as const, pose: 'stand' as const,
+      at: [-1.8 + i * 1.15, -6.6 - i * 1.0] as [number, number], turn: facing([-1.8 + i * 1.15, -6.6 - i * 1.0], TOWN) + ((i * 37) % 7) - 3,
+      height: 1.74 + ((i * 13) % 5) * 0.02, note: ours('Гренадеры Старой гвардии у дворца.', GUARD, ...GUARD_AT()),
+    })),
+    { id: 'sentry', space: 'court', dress: 'fr-guard-grenadier', pose: 'walk', at: [-12, 9], path: [[-12, 9], [10, 12]], height: 1.76,
+      note: ours('Часовой обходит двор.', GUARD, ...GUARD_AT()) },
+  ],
+  gaps: [
+    'Лица не изображены: Наполеон, генералы и гренадеры — фигуры эпохи, не портреты.',
+    'Дворец — схема: его облика 1812 года мы по источнику не сверили; акварель Х. фон Мартенса (Штутгарт) в открытой лицензии есть, но мы её ещё не видели.',
+    'Очаги пожара — тип, а не карта: какие кварталы горели утром 17 сентября, не установлено. Кремль цел: его сберёг батальон гвардии.',
+    'Кто поджигал Москву, в сцене не решается: Сегюр пишет о поджигателях по приказу русских начальников, Михайловский-Данилевский — о пожаре, «возжённом Русскими», и о грабеже армии Наполеона. Мы приводим их слова как их слова.',
+    'Направление ветра и наклон дыма — наше допущение.',
+    'Лагерь IV корпуса у дворца — по Лабому через базу картриджа; его страницы в этой сессии не перечитывались (отметка S).',
+    'Лошадей нет: движок их пока не строит.',
+  ],
+};

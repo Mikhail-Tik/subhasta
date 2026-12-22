@@ -444,7 +444,9 @@ ${GROUND_NOISE}`);
       shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute float glow;\nvarying float vHaze;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvHaze = glow;');
       shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uHaze;\nvarying float vHaze;')
-        .replace('#include <fog_fragment>', 'gl_FragColor.rgb = mix(gl_FragColor.rgb, uHaze, vHaze);');
+        .replace('#include <fog_fragment>',
+          /* a glow below zero is a fire's own light (2.10): its colour shines whatever the sun, hazed by −1 − glow */
+          'gl_FragColor.rgb = vHaze < 0.0 ? mix(vColor.rgb * 1.7, uHaze, clamp(-vHaze - 1.0, 0.0, 1.0) * 0.55) : mix(gl_FragColor.rgb, uHaze, vHaze);');
     };
     sky.customProgramCacheKey = () => 'room-skyline';
     extra.push(sky);

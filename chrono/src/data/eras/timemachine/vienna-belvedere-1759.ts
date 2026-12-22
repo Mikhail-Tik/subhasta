@@ -143,7 +143,7 @@ const skyline: Feature = {
 };
 
 export const viennaBelvedere1759: RoomScene = {
-  schemaVersion: '2.9',
+  schemaVersion: '2.10',
   id: 'vienna-belvedere-1759',
   place: 'Вена',
   title: 'Вена с террасы Бельведера',

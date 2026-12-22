@@ -13,9 +13,9 @@ const D2R = Math.PI / 180;
 const WALL = 0xe4ddcf, ROOF_GREEN = 0x4d6a55, ROOF_RED = 0x8c5040, GILT = 0xe0b84e, LEAD = 0x7f868c, KREMLIN = 0xd8c3b3,
   TENT = 0x55695a, DARK = 0x6a645c;
 
-export type RussianItem = Extract<SkylineItem, { type: 'onion-church' | 'bell-tower' | 'walls' | 'town' | 'ground' }>;
+export type RussianItem = Extract<SkylineItem, { type: 'onion-church' | 'bell-tower' | 'walls' | 'town' | 'ground' | 'blaze' }>;
 export const isRussian = (it: SkylineItem): it is RussianItem =>
-  it.type === 'onion-church' || it.type === 'bell-tower' || it.type === 'walls' || it.type === 'town' || it.type === 'ground';
+  it.type === 'onion-church' || it.type === 'bell-tower' || it.type === 'walls' || it.type === 'town' || it.type === 'ground' || it.type === 'blaze';
 
 /** a seeded stream of numbers in [0, 1) (the same town every visit) */
 function stream(seed: number): () => number {
@@ -159,6 +159,35 @@ function walls(w: Writer, outline: V2[], h: number, tall: [number, number][]) {
   w.tint = null;
 }
 
+/** A quarter on fire (2.10): tongues of flame that shine by their own light, and above them the smoke, a column that widens and leans
+ *  with the wind, lit red from below and grey-brown above. `fire` sets the glow of what burns (−1 − haze); the smoke takes the haze. */
+function blaze(w: Writer, size: number, height: number, wind: number, lean: number, seed: number, fire: number, haze: number) {
+  const R = stream(seed), b = wind * D2R, k = Math.tan(lean * D2R), dir: [number, number] = [Math.sin(b), -Math.cos(b)];
+  /* the flames: a cluster of tall narrow cones over the quarter */
+  w.glow = fire;
+  const n = 5 + Math.floor(R() * 5);
+  for (let i = 0; i < n; i++) {
+    const a = R() * Math.PI * 2, r = size * 0.42 * Math.sqrt(R()), x = Math.cos(a) * r, z = Math.sin(a) * r;
+    const h = size * (0.18 + 0.32 * R()), rad = size * (0.06 + 0.07 * R());
+    w.tint = R() < 0.5 ? 0xff8a2a : 0xffb347;
+    w.lathe([[rad, -2], [rad * 0.85, h * 0.35], [rad * 0.4, h * 0.75], [0.3, h]], 7, [x, 0, z], false, R() * 3);
+    w.tint = 0xd8461a;
+    w.lathe([[rad * 1.3, -2], [rad * 1.1, h * 0.25], [0.3, h * 0.45]], 7, [x, 0, z], false);
+  }
+  /* the smoke: puffs from the top of the flames up, each pushed downwind, larger and paler than the last; the lowest lit red */
+  const puffs = 12;
+  for (let i = 0; i < puffs; i++) {
+    const t = i / (puffs - 1), y = size * 0.35 + (height - size * 0.35) * Math.pow(t, 0.85);
+    const rad = size * (0.32 + 0.95 * t) * (0.8 + 0.4 * R()), drift = (y - size * 0.3) * k;
+    const sx = dir[0] * drift + (R() - 0.5) * rad * 0.6, sz = dir[1] * drift + (R() - 0.5) * rad * 0.6;
+    if (i === 0) { w.glow = fire; w.tint = 0x6e3622; }
+    else { w.glow = haze; w.tint = t < 0.3 ? 0x3f3631 : t < 0.65 ? 0x564e48 : 0x726a62; }
+    w.ball(rad, [sx, y, sz], 0.8, 1, 0.22, seed * 31 + i);
+    if (i > 2 && R() < 0.6) w.ball(rad * 0.7, [sx + (R() - 0.5) * rad, y + rad * 0.3, sz + (R() - 0.5) * rad], 0.8, 1, 0.22, seed * 57 + i);
+  }
+  w.tint = null;
+}
+
 /**
  * Write one item into the skyline: placed at its bearing, at its pressed distance and scaled about the eye so that its angle on the
  * horizon is the true one, hazed by its true distance (`vis`: the distance at which two thirds of the colour is gone).
@@ -194,6 +223,12 @@ export function russianItem(w: Writer, it: RussianItem, near: number, reach: num
       w.tint = null;
       break;
     }
+    case 'blaze':
+      put(it.bearing, it.distance, it.base ?? 0, 0, () => {
+        const haze = 1 - Math.exp(-it.distance / vis);
+        blaze(w, it.size, it.height, it.wind, it.lean, it.seed, -1 - haze, haze);
+      });
+      break;
     case 'ground': {
       /* ring by ring outward, each pressed by its own near edge, so no ring reaches in front of what stands on it */
       const [b0, b1raw] = it.bearing, b1 = b1raw < b0 ? b1raw + 360 : b1raw;

@@ -22,6 +22,7 @@ export const ROOM_SCENES: Readonly<Record<string, () => Promise<RoomScene>>> = {
   'vienna-belvedere-1759': () => import('./vienna-belvedere-1759').then((m) => m.viennaBelvedere1759),
   'fili-1812': () => import('./fili-1812').then((m) => m.fili1812),
   'poklonnaya-1812': () => import('./poklonnaya-1812').then((m) => m.poklonnaya1812),
+  'petrovsky-1812': () => import('./petrovsky-1812').then((m) => m.petrovsky1812),
 };
 
 /** The stops of one city across the years, oldest first: the row of epochs under the switcher. One stop a year (the first). */
