@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PAINTED, TILE, fbm, paintSurface, worley } from '../src/field3d/room/textures';
-import { timed, units } from './pace';
+import { ratio } from './pace';
 
 describe('the painted surfaces of a 1:1 scene', () => {
   it('repeat without a seam: the noise at u = 0 and u = 1 is the same', () => {
@@ -23,8 +23,8 @@ describe('the painted surfaces of a 1:1 scene', () => {
     expect(paintSurface('glass', 32)).toBeNull();
   });
   it('paints a 1024 tile quickly (the worker paints them one by one after the first frame)', () => {
-    /* about 5 reference works here (tests/pace.ts); 12 holds on a loaded machine and fails a code four times slower */
-    const u = units(timed(() => paintSurface('tuff', 1024), 2));
-    expect(u).toBeLessThan(12);
+    /* about 5 reference works here (tests/pace.ts); 15 holds on a loaded machine and fails a code four times slower */
+    const u = ratio(() => paintSurface('tuff', 1024));
+    expect(u).toBeLessThan(15);
   });
 });

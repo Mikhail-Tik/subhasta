@@ -37,3 +37,15 @@ export const timed = (fn: () => unknown, tries = 1): number => {
   for (let k = 0; k < tries; k++) { const t0 = performance.now(); fn(); best = Math.min(best, performance.now() - t0); }
   return best;
 };
+/** `fn`'s time in reference works, the two timed in turn `tries` times and the lowest ratio taken: a burst of load from the other
+ *  test files that slows one of a pair does not make a slow code of a fast one, and a fourfold slowdown still shows in every pair */
+export const ratio = (fn: () => unknown, tries = 3): number => {
+  if (!ref) reference(1);
+  let best = Infinity;
+  for (let k = 0; k < tries; k++) {
+    let t0 = performance.now(); work(); const r = performance.now() - t0;
+    t0 = performance.now(); fn(); const f = performance.now() - t0;
+    best = Math.min(best, f / r);
+  }
+  return best;
+};
