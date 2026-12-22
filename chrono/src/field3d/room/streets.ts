@@ -12,6 +12,7 @@ import { Kit } from './props';
 import { MATERIALS, boxUv } from './fabric';
 import { TILE, RELIEF } from './textures';
 import { requestSurface, texturesOf } from './surfaces';
+import { TRODDEN_GLSL } from './land';
 import type { OutdoorLight } from './nature';
 
 type V3 = [number, number, number];
@@ -681,8 +682,10 @@ export function buildRoads(roads: Road[]): BuiltRoads | null {
   const slot = (m: Material) => { let i = slots.indexOf(m); if (i < 0) { i = slots.length; slots.push(m); } return i; };
   const parts: THREE.BufferGeometry[] = [];
   /* a piece's slot, and its shade unless it carries its own (a ribbon's ruts and patches) */
-  const tag = (g: THREE.BufferGeometry, s: number, shade?: number) => {
+  const tag = (g: THREE.BufferGeometry, s: number, shade?: number, rim?: number[]) => {
     const n = g.getAttribute('position').count;
+    /* how far a point of a dirt road is from its edge, m; 9: no edge to speak of */
+    g.setAttribute('rim', new THREE.Float32BufferAttribute(rim ?? new Float32Array(n).fill(9), 1));
     g.setAttribute('surf', new THREE.Float32BufferAttribute(new Float32Array(n).fill(s), 1));
     if (shade !== undefined) g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(n * 3).fill(shade), 3));
     parts.push(g);
@@ -709,8 +712,9 @@ export function buildRoads(roads: Road[]): BuiltRoads | null {
         tag(g, board, 0.85 + 0.25 * j);
       });
     } else {
-      const ribbon = roadRibbon(road);
-      tag(ribbonGeometry(ribbon), slot(kind));
+      const ribbon = roadRibbon(road), cols = roadColumns(road);
+      const rims = road.surface === 'dirt' && !road.kerbs ? ribbon.index.map((i) => road.width / 2 - Math.abs(cols[i % cols.length]!.x)) : undefined;
+      tag(ribbonGeometry(ribbon), slot(kind), undefined, rims);
     }
     if (road.kerbs) {
       const stone = slot('stone');
@@ -737,23 +741,27 @@ export function buildRoads(roads: Road[]): BuiltRoads | null {
     uniforms['uPainted' + i] = { value: 0 }; uniforms['uPlain' + i] = { value: plain[i] }; uniforms['uRough' + i] = { value: rough[i] };
     uniforms['uRelief' + i] = { value: RELIEF[m] ?? 0.6 };
   });
+  const dirt = slots.indexOf('earth');
   const pick = (body: (i: number) => string) => slots.map((_, i) => `${i ? 'else ' : ''}if (vSurf < ${i}.5) { ${body(i)} }`).join('\n');
   const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4, envMapIntensity: 0.2 });
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     const decl = slots.map((_, i) => `uniform sampler2D uAlb${i}; uniform sampler2D uNor${i}; uniform float uPainted${i}, uRough${i}, uRelief${i}; uniform vec3 uPlain${i};`).join('\n');
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute float surf; attribute vec2 ruv; varying float vSurf; varying vec2 vRuv;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvSurf = surf; vRuv = ruv;');
+      .replace('#include <common>', '#include <common>\nattribute float surf, rim; attribute vec2 ruv; varying float vSurf, vRim; varying vec2 vRuv; varying vec3 vRoadP;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvSurf = surf; vRim = rim; vRuv = ruv; vRoadP = (modelMatrix * vec4(transformed, 1.)).xyz;');
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>\nvarying float vSurf; varying vec2 vRuv;\n${decl}
+      .replace('#include <common>', `#include <common>\nvarying float vSurf, vRim; varying vec2 vRuv; varying vec3 vRoadP;\n${decl}\n${dirt < 0 ? '' : TRODDEN_GLSL}
         vec4 roadAlb(vec2 uv){ vec4 c = vec4(1.);
           ${pick((i) => `c = uPainted${i} > .5 ? texture2D(uAlb${i}, uv) : vec4(uPlain${i}, uRough${i} / 1.15);`)}
           return c; }
         vec3 roadNor(vec2 uv, out float relief){ vec3 n = vec3(.5, .5, 1.); relief = 0.;
           ${pick((i) => `if (uPainted${i} > .5) { n = texture2D(uNor${i}, uv).xyz; relief = uRelief${i}; }`)}
           return n; }`)
-      .replace('#include <map_fragment>', 'vec4 rAlb = roadAlb(vRuv);\ndiffuseColor.rgb *= rAlb.rgb;')
+      .replace('#include <map_fragment>', (dirt < 0 ? '' : `/* a dirt road has no kerb: the verge comes over its edge by places */
+if (vRim < 1.) { float eye = length(vRoadP - cameraPosition), fine = smoothstep(60., 15., eye);
+  if (vRim < .75 * swN(vRoadP.xz * .55 + 3.) * mix(.6, swN(vRoadP.xz * 2.3 + 9.) + .35 * swN(vRoadP.xz * 11.), fine) + .03) discard; }
+`) + 'vec4 rAlb = roadAlb(vRuv);\ndiffuseColor.rgb *= rAlb.rgb;' + (dirt < 0 ? '' : `\nif (abs(vSurf - ${dirt}.) < .5) { vec4 trod = trodden(diffuseColor.rgb, vRoadP.xz, length(vRoadP - cameraPosition), 0.); diffuseColor.rgb = trod.rgb; rAlb.a *= 1. - .3 * trod.w; }`))
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = rAlb.a * 1.15;')
       .replace('#include <normal_fragment_maps>', /* glsl */ `#include <normal_fragment_maps>
         {
@@ -835,7 +843,7 @@ function plankUv(g: THREE.BufferGeometry, length: number, i: number) {
 }
 /** merge pieces that carry position, normal, uv (as `ruv`), color, surf */
 function mergeAll(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
-  const keys = ['position', 'normal', 'uv', 'color', 'surf'] as const, size = [3, 3, 2, 3, 1];
+  const keys = ['position', 'normal', 'uv', 'color', 'surf', 'rim'] as const, size = [3, 3, 2, 3, 1, 1];
   let n = 0;
   for (const g of parts) { if (!g.getAttribute('normal')) g.computeVertexNormals(); n += g.getAttribute('position').count; }
   const arrays = size.map((s) => new Float32Array(n * s));

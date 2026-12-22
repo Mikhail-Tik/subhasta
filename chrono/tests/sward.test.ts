@@ -2,7 +2,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { dryness } from '../src/core/season';
-import { SWARD_GLSL } from '../src/field3d/room/land';
+import { SWARD_GLSL, TRODDEN_GLSL } from '../src/field3d/room/land';
+import { buildRoads } from '../src/field3d/room/streets';
 
 const day = (m: number, d: number): number => m * 30.4 - 30 + d;
 
@@ -19,5 +20,24 @@ describe('the meadow of a scene', () => {
     const ground = readFileSync('src/field3d/room/fabric.ts', 'utf8'), blades = readFileSync('src/field3d/room/land.ts', 'utf8');
     expect(ground).toMatch(/wild \? '\\n#define GROUND_SWARD\\n' \+ SWARD_GLSL : ''/); expect(ground).toMatch(/const wild = !built\?\.groups\.length;/);
     expect(blades).toMatch(/vec3 sw = sward\(at, 1\.\);/);
+  });
+});
+
+describe('BOARD L-26: bare ground', () => {
+  it('is one rule for the open earth and for the dirt roads, and never in a laid-out garden or on a floor', () => {
+    expect(TRODDEN_GLSL).toMatch(/vec4 trodden\(vec3 c, vec2 p, float eye, float carts\)/);
+    const ground = readFileSync('src/field3d/room/fabric.ts', 'utf8'), roads = readFileSync('src/field3d/room/streets.ts', 'utf8');
+    expect(ground).toMatch(/wild && name === 'earth' \? '#define GROUND_WILD\\nfloat gDamp = 0\.;\\n' \+ TRODDEN_GLSL : ''/);
+    expect(roads).toMatch(/dirt < 0 \? '' : TRODDEN_GLSL/);
+    /* the two rules are never in one shader: they share the names of their noise */
+    expect(ground.match(/SWARD_GLSL :/g)).toHaveLength(1);
+  });
+  it('a dirt road knows how far a point is from its edge; a road with kerbs or paving has no ragged edge', () => {
+    const rims = (surface: 'dirt' | 'cobble', kerbs = false): number[] => {
+      const built = buildRoads([{ line: [[0, 0], [0, 40], [6, 80]], width: 7, surface, ruts: true, kerbs }] as never)!;
+      const a = Array.from(built.mesh.geometry.getAttribute('rim').array); built.dispose(); return a;
+    };
+    const dirt = rims('dirt'); expect(Math.min(...dirt)).toBeCloseTo(0); expect(Math.max(...dirt)).toBeCloseTo(3.5);
+    expect(new Set(rims('cobble'))).toEqual(new Set([9])); expect(new Set(rims('dirt', true))).toEqual(new Set([9]));
   });
 });

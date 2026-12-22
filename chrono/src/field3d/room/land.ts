@@ -12,14 +12,51 @@ type V3 = [number, number, number];
 /** how dry the scene's meadow is (core/season.ts dryness), set with the scene's outdoors and read by the ground and by the standing
  *  grass: one scene is open at a time */
 export const straw = { value: 0 };
+const NOISE_GLSL = /* glsl */ `
+float swH(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float swN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(swH(i), swH(i + vec2(1., 0.)), f.x), mix(swH(i + vec2(0., 1.)), swH(i + vec2(1., 1.)), f.x), f.y); }`;
+/** GLSL: bare ground that people, horses and carts have gone over — damp hollows, pale dust, wheel tracks two by two, footprints, straw
+ *  and chips — for the open earth of a scene (fabric.ts) and for its dirt roads (streets.ts). Takes the earth's colour and gives it
+ *  back; `w`: how damp (a damp place shines a little). `eye`: the distance to the eye, m: what is smaller than a pixel is not drawn.
+ *  `carts` 0..1: how far wheels leave their own tracks (a road has its ruts already). The places are ours, by a fixed noise. */
+export const TRODDEN_GLSL = /* glsl */ `
+${NOISE_GLSL}
+/* the tracks of carts that went one way: a wavering line now and then, two wheels 1.44 m apart, lost where the ground is hard */
+float cartTracks(vec2 p, float a, float seed) {
+  vec2 q = mat2(cos(a), sin(a), -sin(a), cos(a)) * p; q.x += 5. * (swN(q.yy * .021 + seed) - .5) + 1.6 * (swN(q.yy * .083 + seed) - .5);
+  float lane = floor(q.x / 7.), x = q.x - (lane + .5) * 7. - 3.4 * (swH(vec2(lane, seed)) - .5);
+  return smoothstep(.12, .04, abs(abs(x) - .72)) * smoothstep(.42, .62, swN(vec2(lane * 7.3 + seed, q.y * .06)));
+}
+vec4 trodden(vec3 c, vec2 p, float eye, float carts) {
+  float broad = swN(p * .11 + 3.), mid = swN(p * .47 + 11.), n = broad * .62 + mid * .38;
+  float damp = smoothstep(.57, .7, n), dust = smoothstep(.44, .28, n), wide = 1. - .7 * smoothstep(40., 160., eye);
+  c *= mix(vec3(1.), vec3(.6, .57, .55), damp * wide) * mix(vec3(1.), vec3(1.24, 1.2, 1.12), dust * wide);
+  float line = smoothstep(55., 18., eye) * carts;
+  if (line > 0.) c *= 1. - .34 * line * min(1., cartTracks(p, .35, 3.) + cartTracks(p, 1.9, 17.));
+  float close = smoothstep(17., 6., eye);
+  if (close > 0.) {
+    /* soles and hoofs: a shallow print here and there, its far edge catching the light */
+    vec2 g = p / .62, i = floor(g), h = vec2(swH(i + 5.), swH(i + 9.)), d = (fract(g) - .25 - .5 * h) * .62; float t = 6.2832 * swH(i + 1.);
+    d = mat2(cos(t), sin(t), -sin(t), cos(t)) * d; float foot = length(d / vec2(.055, .13));
+    c *= 1. - close * step(.45, swH(i + 21.)) * (.26 * smoothstep(1., .55, foot) - .12 * smoothstep(1.35, 1.1, foot) * smoothstep(.85, 1.05, foot));
+    /* straw and chips, thicker by places */
+    float litter = smoothstep(.36, .7, swN(p * .31 + 47.) * .6 + swN(p * 1.7 + 3.) * .4);
+    for (int k = 0; k < 2; k++) {
+      vec2 s = p / .15 + float(k) * 7.7, j = floor(s); float a = 6.2832 * swH(j + 2.), l = .25 + .3 * swH(j + 4.);
+      vec2 e = (fract(s) - .5) - .3 * (vec2(swH(j + 6.), swH(j + 8.)) - .5); e = mat2(cos(a), sin(a), -sin(a), cos(a)) * e;
+      float stalk = smoothstep(.055, .03, abs(e.x)) * smoothstep(l, l - .06, abs(e.y)) * step(swH(j + 13.), .06 + .42 * litter);
+      c = mix(c, vec3(.2, .15, .066) * (.55 + .75 * swH(j + 15.)), stalk * close * .75);
+    }
+  }
+  return vec4(c, damp * wide);
+}`;
 /** GLSL: what grows at a place of a meadow — one rule for the painted ground (fabric.ts) and for the blades that stand on it. `near`
  *  0..1: how finely the ground is seen; what is smaller than a pixel melts into its mean. x: how rank the sward is (0 cropped or trodden,
  *  1 a thick clump), y: how dry, z: how bare. Its places are ours, by a fixed noise of the ground. */
 export const SWARD_GLSL = /* glsl */ `
 uniform float uStraw;
-float swH(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float swN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
-  return mix(mix(swH(i), swH(i + vec2(1., 0.)), f.x), mix(swH(i + vec2(0., 1.)), swH(i + vec2(1., 1.)), f.x), f.y); }
+${NOISE_GLSL}
 vec3 sward(vec2 p, float near) {
   float broad = swN(p * .021 + 2.), mid = swN(p * .12 + 8.), small = mix(.5, swN(p * .46 + 5.), near);
   float rank = smoothstep(.5, .62, broad * .16 + mid * .46 + small * .38), bare = smoothstep(.62, .7, swN(p * .058 + 31.) * .66 + small * .34);
@@ -88,7 +125,7 @@ export function planOf(data: RoomScene, geometries: ReadonlyMap<Material, THREE.
   for (let j = 0; j < nz; j++) for (let k = 0; k < nx; k++) {
     const c = j * nx + k, y = plan.top[c]!, x = plan.x0 + (k + 0.5) * cell, z = plan.z0 + (j + 0.5) * cell;
     if (Number.isNaN(y)) continue;
-    if ((data.roads ?? []).some((r) => Math.abs((r.y ?? 0) - y) < 0.6 && nearLine(r.line, x, z) < r.width / 2 + 0.15)
+    if ((data.roads ?? []).some((r) => Math.abs((r.y ?? 0) - y) < 0.6 && nearLine(r.line, x, z) < r.width / 2 + (r.surface === 'dirt' && !r.kerbs ? -0.3 : 0.15))
       || (data.water ?? []).some((w) => w.level > y - 0.15 && x > w.bounds[0] - 0.4 && x < w.bounds[1] + 0.4 && z > w.bounds[2] - 0.4 && z < w.bounds[3] + 0.4 && !(w.kind === 'pond' && offCorner(w.bounds, x, z)))
       || spots.some(([sx, sz]) => Math.abs(sx - x) < 0.45 && Math.abs(sz - z) < 0.45)) plan.top[c] = NaN;
     else plan.turf += cell * cell;

@@ -16,7 +16,7 @@ import { buildFeatures } from './baroque';
 import { buildSkyfire, takeFires } from './skyfire';
 import { FAIR } from './atmosphere';
 import { VIEW_GLSL, VIEW_KIND, viewSeason, type ViewKind, type ViewSeason } from './windowview';
-import { apronOf, notePlan, plateauGeometry, straw, SWARD_GLSL } from './land';
+import { apronOf, notePlan, plateauGeometry, straw, SWARD_GLSL, TRODDEN_GLSL } from './land';
 
 /** Colour, roughness and metalness of each material, read as 18th–19th-century surfaces: lime plaster, red brick, larch, iron. */
 export const MATERIALS: Record<Material, { color: number; rough: number; metal: number; grain: number }> = {
@@ -312,6 +312,12 @@ const GROUND_MAP = /* glsl */ `
     gTex *= mix(vec3(1.), vec3(.72, 1.02, .62), gWild * smoothstep(.62 - .5 * gWild, .78 - .5 * gWild, gMacro));
   #endif
   diffuseColor.rgb *= gTex;
+  #ifdef GROUND_WILD
+    /* and what the feet and the wheels have left on it (land.ts), on the level only */
+    float gUp = smoothstep(.86, .97, abs(inverseTransformDirection(normalize(vNormal), viewMatrix).y));
+    vec4 gTrod = trodden(diffuseColor.rgb, vGroundP.xz, length(vGroundP - cameraPosition), 1.);
+    diffuseColor.rgb = mix(diffuseColor.rgb, gTrod.rgb, gUp); gDamp = gTrod.w * gUp;
+  #endif
 #endif`;
 
 /** One mesh a material. The glow attribute lifts the emissive of a pane by the sky's light and of a furnace's mouth by its fire. */
@@ -361,7 +367,7 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: ViewKind = '
       Object.assign(shader.uniforms, uniforms, { uStraw: straw });
       /* the painted roughness rides in the albedo's alpha */
       shader.fragmentShader = shader.fragmentShader.replace('#include <roughnessmap_fragment>',
-        '#include <roughnessmap_fragment>\n#ifdef USE_MAP\nroughnessFactor *= texture2D( map, vMapUv ).a * 1.15;\n#endif')
+        '#include <roughnessmap_fragment>\n#ifdef USE_MAP\nroughnessFactor *= texture2D( map, vMapUv ).a * 1.15;\n#ifdef GROUND_WILD\nroughnessFactor *= 1. - .3 * gDamp;\n#endif\n#endif')
         .replace('#include <map_fragment>', ground ? GROUND_MAP : '#ifdef USE_MAP\nvec4 sampledDiffuseColor = texture2D( map, vMapUv );\ndiffuseColor.rgb *= sampledDiffuseColor.rgb;\n#endif');
       if (ground) {
         /* the ground of a wide scene: no tile may show from the air — a second, larger reading of the same surface, the fine grain
@@ -371,7 +377,7 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: ViewKind = '
           .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGroundP = (modelMatrix * vec4(transformed, 1.)).xyz;');
         shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>
 varying vec3 vGroundP;
-${name === 'grass' ? '#define GROUND_GRASS' + (wild ? '\n#define GROUND_SWARD\n' + SWARD_GLSL : '') : wild && name === 'earth' ? '#define GROUND_WILD' : ''}
+${name === 'grass' ? '#define GROUND_GRASS' + (wild ? '\n#define GROUND_SWARD\n' + SWARD_GLSL : '') : wild && name === 'earth' ? '#define GROUND_WILD\nfloat gDamp = 0.;\n' + TRODDEN_GLSL : ''}
 ${GROUND_NOISE}`);
         /* the ground is not a table: the light falls on it as on soft swells, seen from near and from far */
         if (name === 'grass' || name === 'earth') shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
