@@ -6,6 +6,13 @@
      npm run pack && node tools/demo-walk.mjs                 serves ../docs itself
      CHROME_PATH=/path/to/chrome node tools/demo-walk.mjs     a browser of your own (else Playwright's)
      node tools/demo-walk.mjs --size 2560x1440                another screen
+     node tools/demo-walk.mjs --part 2/3                      a third of the walk (the globe's load and the last check always
+                                                              run): the parts together check what the whole does
+
+   Each line is printed as its step ends. Besides errors it holds three budgets, so a regression fails here and not at the show:
+   the GPU's textures, framebuffers and canvases come back to what the globe alone had once a place is left (nothing a place made
+   stays alive), no task holds the page longer than LONG_MS while the film plays on the globe, and the JS heap after the walk is
+   within HEAP_MB of the globe's own (after a collection).
 
    In a browser that draws in software a step takes seconds (the relief and the ground are baked on the CPU): the timeouts are
    generous. On a machine with a GPU the walk takes about a minute. */
@@ -17,6 +24,9 @@ import { dirname, extname, join, normalize, sep } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const docs = join(here, '..', '..', 'docs');
+const part = (process.argv.includes('--part') ? process.argv[process.argv.indexOf('--part') + 1] : '1/1').split('/').map(Number);
+if (!(part[1] >= 1 && part[0] >= 1 && part[0] <= part[1])) throw new Error('--part wants i/n, 1 ≤ i ≤ n');
+const LONG_MS = 400, HEAP_MB = 60, SPARE_TEX = 16;
 const size = (process.argv.includes('--size') ? process.argv[process.argv.indexOf('--size') + 1] : '1920x1080').split('x').map(Number);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.mp4': 'audio/mp4', '.txt': 'text/plain; charset=utf-8' };
 
@@ -34,10 +44,24 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 const url = `${origin}/chrono/index.html`;
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const args = ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--no-sandbox'];
+const args = ['--enable-precise-memory-info', '--js-flags=--expose-gc', '--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--no-sandbox'];
 const browser = await chromium.launch({ ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), args });
 const page = await browser.newPage({ viewport: { width: size[0], height: size[1] } });
 page.setDefaultTimeout(240000);
+/* what the GPU holds, counted at the source (every texture, framebuffer and renderbuffer made and not deleted), and the long tasks */
+await page.addInitScript(() => {
+  const live = { tex: 0, fb: 0, rb: 0 }, longs = [];
+  window.__walk = { live, longs };
+  for (const P of [window.WebGL2RenderingContext?.prototype, window.WebGLRenderingContext?.prototype]) {
+    if (!P) continue;
+    for (const [make, drop, key] of [['createTexture', 'deleteTexture', 'tex'], ['createFramebuffer', 'deleteFramebuffer', 'fb'], ['createRenderbuffer', 'deleteRenderbuffer', 'rb']]) {
+      const m = P[make], d = P[drop];
+      P[make] = function () { const o = m.call(this); if (o) live[key]++; return o; };
+      P[drop] = function (o) { if (o) live[key]--; return d.call(this, o); };
+    }
+  }
+  try { new PerformanceObserver((l) => { for (const e of l.getEntries()) longs.push([performance.now(), e.duration]); }).observe({ type: 'longtask', buffered: true }); } catch { /* no long tasks here */ }
+});
 const problems = [];
 page.on('pageerror', (e) => problems.push(`page error: ${String(e).slice(0, 300)}`));
 page.on('console', (m) => { if (m.type() === 'error') problems.push(`console: ${m.text().slice(0, 300)}`); });
@@ -45,10 +69,35 @@ page.on('response', (r) => { if (r.status() >= 400) problems.push(`HTTP ${r.stat
 page.on('request', (r) => { if (!r.url().startsWith(origin) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) problems.push(`outside: ${r.url()}`); });
 
 const steps = [];
+const say = ([name, state, ms, notes]) => {
+  console.log(`${state !== 'ok' || notes.length ? 'FAIL' : 'ok  '}  ${name.padEnd(58)} ${String((ms / 1000).toFixed(1)).padStart(6)} s`);
+  for (const n of notes) console.log(`        ${n}`);
+};
 const step = async (name, fn) => {
   const t0 = Date.now(), before = problems.length;
   try { await fn(); steps.push([name, 'ok', Date.now() - t0, problems.slice(before)]); }
   catch (e) { steps.push([name, 'FAIL', Date.now() - t0, [...problems.slice(before), String(e).split('\n')[0].slice(0, 200)]]); }
+  say(steps.at(-1));
+};
+/* the walk's groups of steps; a part runs every n-th group (the globe's load before them and the last check after them run in every part) */
+let group = -1;
+const ours = () => group % part[1] === part[0] - 1;
+const inGroup = async (fn) => { group++; if (ours()) await fn(); };
+const gpu = () => page.evaluate(() => ({ ...window.__walk.live, canvases: document.querySelectorAll('canvas').length, hosts: document.querySelectorAll('.rm-host,.pg,.cg-in-field').length }));
+const heap = () => page.evaluate(() => { window.gc?.(); return Math.round(performance.memory.usedJSHeapSize / 1048576); });
+let base = null, baseHeap = 0;
+/* once a place is left, the GPU holds what the globe alone held (a little spare for the globe's own close relief, which comes and goes) */
+const leftClean = async (place) => {
+  await settle(1500);
+  const now = await gpu();
+  if (!base) return;
+  const over = [];
+  if (now.tex > base.tex + SPARE_TEX) over.push(`${now.tex - base.tex} textures`);
+  if (now.fb > base.fb + 4) over.push(`${now.fb - base.fb} framebuffers`);
+  if (now.rb > base.rb + 4) over.push(`${now.rb - base.rb} renderbuffers`);
+  if (now.canvases > base.canvases) over.push(`${now.canvases - base.canvases} canvases`);
+  if (now.hosts) over.push(`${now.hosts} place views still in the page`);
+  if (over.length) throw new Error(`after ${place} the page still holds ${over.join(', ')} more than the globe alone`);
 };
 const until = (fn, arg) => page.waitForFunction(fn, arg ?? null);   // a JS value, never an element handle (a handle keeps a view alive)
 const settle = (ms = 1500) => page.waitForTimeout(ms);
@@ -58,82 +107,107 @@ await step('the globe from the page’s address', async () => {
   await page.goto(url, { waitUntil: 'load' });
   await until(() => !!document.querySelector('.cg-ready') && !!window.__chrono?.firstFrame);
 });
-await step('every chapter by its start', async () => {
-  const n = await page.evaluate(() => window.__chrono.ix.chapters.length);
-  for (let k = 0; k < n; k++) {
-    await page.evaluate((k) => window.__chrono.seek(window.__chrono.ix.chapters[k].timelineStart), k);
-    await settle(250);
-    const shown = await page.evaluate(() => window.__chrono.clock.frame.chapterIndex);
-    if (shown !== k) throw new Error(`chapter ${k} shows ${shown}`);
-  }
-});
-await step('the film plays (space) for five seconds', async () => {
-  await page.evaluate(() => window.__chrono.seek(0.2));
-  await page.mouse.move(size[0] / 2, size[1] / 2);
-  const t0 = await page.evaluate(() => window.__chrono.clock.t);
-  await page.keyboard.press('Space'); await settle(5000); await page.keyboard.press('Space');
-  const t1 = await page.evaluate(() => window.__chrono.clock.t);
-  if (!(t1 > t0)) throw new Error('the clock did not move');
-});
-await step('«В это же время» (S) opens and closes', async () => {
-  await page.keyboard.press('s');
-  await until(() => window.__chrono.dock.current === 'sync');
-  await settle(); await page.keyboard.press('Escape'); await settle(800);
-});
-await step('the library opens on the textbook', async () => {
-  await page.evaluate(() => window.__chrono.dock.open('library'));
-  await until(() => !!window.__chrono.room?.open);
-  await settle(); await page.evaluate(() => window.__chrono.dock.close()); await settle(800);
-});
-await step('«Связи» of Kutuzov', async () => {
-  await page.evaluate(() => window.__chrono.readyLinks().then((l) => l.show({ kind: 'person', id: 'kutuzov' })));
-  await settle(2000);
-  await page.evaluate(() => window.__chrono.links?.toggle?.(false));
-});
-await step('a question between the scenes', async () => {
-  await page.evaluate(() => window.__chrono.ask());
-  await until(() => !!window.__chrono.pauses?.open);
-  await page.keyboard.press('Escape'); await settle(800);
-});
-await step('a scene after a painting', async () => {
-  const id = await page.evaluate(async () => {
-    const r = await fetch((window.__CHRONO_TEX ?? 'tex/') + 'field/scenes-' + window.__chrono.ix.pkg.eraId + '.json');
-    return r.ok ? ((await r.json()).scenes?.[0]?.id ?? null) : null;
+await settle(3000);
+base = await gpu(); baseHeap = await heap();
+console.log(`        the globe alone: ${base.tex} textures, ${base.fb} framebuffers, ${base.canvases} canvases, ${baseHeap} MB of JS heap`);
+
+await inGroup(async () => {
+  await step('every chapter by its start', async () => {
+    const n = await page.evaluate(() => window.__chrono.ix.chapters.length);
+    for (let k = 0; k < n; k++) {
+      await page.evaluate((k) => window.__chrono.seek(window.__chrono.ix.chapters[k].timelineStart), k);
+      await settle(250);
+      const shown = await page.evaluate(() => window.__chrono.clock.frame.chapterIndex);
+      if (shown !== k) throw new Error(`chapter ${k} shows ${shown}`);
+    }
   });
-  if (!id) return;   // the cartridge has none
-  await page.evaluate((id) => window.__chrono.openScene(id), id);
-  await until(() => !!window.__chrono.scene);
-  await settle(3000);
-  await toGlobe();
+  await step('the film plays (space) for five seconds', async () => {
+    await page.evaluate(() => window.__chrono.seek(0.2));
+    await page.mouse.move(size[0] / 2, size[1] / 2);
+    const t0 = await page.evaluate(() => window.__chrono.clock.t);
+    const from = await page.evaluate(() => performance.now());
+    await page.keyboard.press('Space'); await settle(5000); await page.keyboard.press('Space');
+    const longest = await page.evaluate((from) => Math.max(0, ...window.__walk.longs.filter(([at]) => at > from).map(([, d]) => d)), from);
+    if (longest > LONG_MS) throw new Error(`a task held the page ${Math.round(longest)} ms while the film played (budget ${LONG_MS} ms)`);
+    const t1 = await page.evaluate(() => window.__chrono.clock.t);
+    if (!(t1 > t0)) throw new Error('the clock did not move');
+  });
 });
-await step('Borodino’s plan by the hour', async () => {
-  await page.evaluate(() => window.__chrono.field('borodino'));
-  await until(() => !!document.querySelector('.cg-in-field'));
-  await settle(2000);
+await inGroup(async () => {
+  await step('«В это же время» (S) opens and closes', async () => {
+    await page.evaluate(() => window.__chrono.seek(0.2));   // inside the film, as the walk is after the chapters (a question needs a moment of it)
+    await page.mouse.move(size[0] / 2, size[1] / 2);
+    await page.keyboard.press('s');
+    await until(() => window.__chrono.dock.current === 'sync');
+    await settle(); await page.keyboard.press('Escape'); await settle(800);
+  });
+  await step('the library opens on the textbook', async () => {
+    await page.evaluate(() => window.__chrono.dock.open('library'));
+    await until(() => !!window.__chrono.room?.open);
+    await settle(); await page.evaluate(() => window.__chrono.dock.close()); await settle(800);
+  });
+  await step('«Связи» of Kutuzov', async () => {
+    await page.evaluate(() => window.__chrono.readyLinks().then((l) => l.show({ kind: 'person', id: 'kutuzov' })));
+    await settle(2000);
+    await page.evaluate(() => window.__chrono.links?.toggle?.(false));
+  });
+  await step('a question between the scenes', async () => {
+    await page.evaluate(() => window.__chrono.ask());
+    await until(() => !!window.__chrono.pauses?.open);
+    await page.keyboard.press('Escape'); await settle(800);
+  });
 });
-await step('Borodino’s ground at 1:1, and its film', async () => {
-  await page.evaluate(() => window.__chrono.openGround(true));
-  await until(() => !!document.querySelector('.cg-g-ready'));
-  await settle(8000);
-  await toGlobe();
+await inGroup(async () => {
+  await step('a scene after a painting', async () => {
+    const id = await page.evaluate(async () => {
+      const r = await fetch((window.__CHRONO_TEX ?? 'tex/') + 'field/scenes-' + window.__chrono.ix.pkg.eraId + '.json');
+      return r.ok ? ((await r.json()).scenes?.[0]?.id ?? null) : null;
+    });
+    if (!id) return;   // the cartridge has none
+    await page.evaluate((id) => window.__chrono.openScene(id), id);
+    await until(() => !!window.__chrono.scene);
+    await settle(3000);
+    await toGlobe();
+    await leftClean('the scene after a painting');
+  });
 });
-await step('a 1:1 scene: Lomonosov’s laboratory, walked and flown', async () => {
-  await page.evaluate(() => { location.hash = '#ground-lomonosov-lab-1752'; });
-  await until(() => Number(document.querySelector('.rm-host canvas')?.dataset.frame || 0) > 5);
-  await page.mouse.move(size[0] / 2, size[1] / 2);
-  await page.keyboard.down('KeyW'); await settle(1200); await page.keyboard.up('KeyW');
-  await page.keyboard.press('KeyF'); await settle(2500); await page.keyboard.press('KeyF');
-  const sync = await page.evaluate(() => window.__chrono.dock.current);
-  if (sync === 'sync') throw new Error('a walking key opened «В это же время» under the scene');
-  await toGlobe();
-  await until(() => !document.querySelector('.rm-host'));
+await inGroup(async () => {
+  await step('Borodino’s plan by the hour', async () => {
+    await page.evaluate(() => window.__chrono.field('borodino'));
+    await until(() => !!document.querySelector('.cg-in-field'));
+    await settle(2000);
+  });
+  await step('Borodino’s ground at 1:1, and its film', async () => {
+    await page.evaluate(() => window.__chrono.openGround(true));
+    await until(() => !!document.querySelector('.cg-g-ready'));
+    await settle(8000);
+    await toGlobe();
+    await leftClean('Borodino’s ground');
+  });
 });
-await step('the Paris pilot (Bastille, 1789)', async () => {
-  await page.evaluate(() => { location.hash = '#ground-bastille-1789'; });
-  await until(() => !!document.querySelector('.pg canvas'));
-  await settle(6000);
-  await toGlobe();
-  await until(() => !document.querySelector('.pg'));
+await inGroup(async () => {
+  await step('a 1:1 scene: Lomonosov’s laboratory, walked and flown', async () => {
+    await page.evaluate(() => { location.hash = '#ground-lomonosov-lab-1752'; });
+    await until(() => Number(document.querySelector('.rm-host canvas')?.dataset.frame || 0) > 5);
+    await page.mouse.move(size[0] / 2, size[1] / 2);
+    await page.keyboard.down('KeyW'); await settle(1200); await page.keyboard.up('KeyW');
+    await page.keyboard.press('KeyF'); await settle(2500); await page.keyboard.press('KeyF');
+    const sync = await page.evaluate(() => window.__chrono.dock.current);
+    if (sync === 'sync') throw new Error('a walking key opened «В это же время» under the scene');
+    await toGlobe();
+    await until(() => !document.querySelector('.rm-host'));
+    await leftClean('the 1:1 scene');
+  });
+});
+await inGroup(async () => {
+  await step('the Paris pilot (Bastille, 1789)', async () => {
+    await page.evaluate(() => { location.hash = '#ground-bastille-1789'; });
+    await until(() => !!document.querySelector('.pg canvas'));
+    await settle(6000);
+    await toGlobe();
+    await until(() => !document.querySelector('.pg'));
+    await leftClean('the Paris pilot');
+  });
 });
 await step('back on the globe, still drawing', async () => {
   const f0 = await page.evaluate(() => window.__chrono.clock.t);
@@ -141,15 +215,14 @@ await step('back on the globe, still drawing', async () => {
   const f1 = await page.evaluate(() => window.__chrono.clock.t);
   if (Math.abs(f1 - 0.5) > 1e-3 || f0 === f1) throw new Error(`the clock stands at ${f1}`);
 });
+await step('the JS heap is back near the globe’s own', async () => {
+  const mb = await heap();
+  console.log(`        ${mb} MB now, ${baseHeap} MB with the globe alone`);
+  if (mb > baseHeap + HEAP_MB) throw new Error(`the JS heap grew ${mb - baseHeap} MB over the walk (budget ${HEAP_MB} MB)`);
+});
 
 await browser.close();
 server.close();
-let failed = 0;
-for (const [name, state, ms, notes] of steps) {
-  const bad = state !== 'ok' || notes.length;
-  if (bad) failed++;
-  console.log(`${bad ? 'FAIL' : 'ok  '}  ${name.padEnd(58)} ${String((ms / 1000).toFixed(1)).padStart(6)} s`);
-  for (const n of notes) console.log(`        ${n}`);
-}
-console.log(failed ? `\n${failed} step(s) failed` : '\nthe walk is clean');
+const failed = steps.filter(([, state, , notes]) => state !== 'ok' || notes.length).length;
+console.log(failed ? `\n${failed} step(s) failed${part[1] > 1 ? ` in part ${part.join('/')}` : ''}` : `\nthe walk is clean${part[1] > 1 ? ` (part ${part.join('/')})` : ''}`);
 process.exit(failed ? 1 : 0);

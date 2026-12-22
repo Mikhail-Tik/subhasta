@@ -2,6 +2,10 @@
 
      node tools/measure.mjs            serves ../docs itself and opens chrono/index.html there (run `npm run pack` first)
      node tools/measure.mjs <url>      measures a page that is already being served
+     node tools/measure.mjs --part 2/4 a quarter of it: the weight and the first screen run in every part; the film on the globe,
+                                       the ground at 1:1, the ground of Moscow and each 1:1 scene are shared out among the parts
+                                       (the parts together measure what the whole does, against the same budgets)
+   Each row is printed as soon as it is measured, so a run that is stopped keeps what it found.
 
    The weight by parts (the page is a first screen and parts read when they are needed, chrono/WORLD_STREAMING.md): the first
    screen — the page and everything asked for before its first frame is drawn (the script, the styles, the fonts, the cartridge's
@@ -19,7 +23,7 @@
    exits with 1. The frame time is printed too, but it is only true on real hardware: here the browser draws in software.
    Without a browser the weight is still checked and the other rows say that they were not measured. */
 import { createServer } from 'node:http';
-import { createReadStream, existsSync, readdirSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { dirname, extname, join, normalize, sep } from 'node:path';
@@ -59,33 +63,42 @@ async function launch() {
   return null;
 }
 
+const argv = process.argv.slice(2);
+const part = (argv.includes('--part') ? argv[argv.indexOf('--part') + 1] : '1/1').split('/').map(Number);
+if (!(part[1] >= 1 && part[0] >= 1 && part[0] <= part[1])) throw new Error('--part wants i/n, 1 ≤ i ≤ n');
+const given = argv.find((a, i) => !a.startsWith('--') && argv[i - 1] !== '--part');
+/* the sections a part measures: 0 the film on the globe, 1 the ground at 1:1, 2 the ground of Moscow, 3… the 1:1 scenes */
+const mine = (k) => k % part[1] === part[0] - 1;
 if (!existsSync(pageFile)) { console.error('no docs/chrono/index.html: run `npm run pack` first'); process.exit(1); }
 const rows = [];
+const add = (...rs) => { for (const [name, value, budget, ok] of rs) { add([name, value, budget, ok]); console.log(`${ok ? 'ok  ' : 'FAIL'}  ${String(name).padEnd(42)} ${String(value).padEnd(22)} ${budget}`); } };
 const files = (dir) => (existsSync(dir) ? readdirSync(dir, { recursive: true, withFileTypes: true }).filter((d) => d.isFile()).map((d) => join(d.parentPath ?? d.path, d.name)) : []);
 /* every part read beside the page — a script part, a stylesheet, a shelf, the world's rivers, a ground's grid or lines — must stay
    a file a slow link brings in a breath; pictures (the relief, the archive) and the voice are pictures and sound, not parts */
 const fieldDir = join(docs, 'img', 'relief', 'field');
-const parts = [...['assets', 'era', 'world'].flatMap((d) => files(join(docs, 'chrono', d))), ...files(fieldDir)].filter((f) => /\.(js|css|json|png)$/.test(f) && !/-city\d+\.png$/.test(f))
+const keptBook = join(docs, 'chrono', 'kept.json');
+const kept = new Set(existsSync(keptBook) ? Object.keys(JSON.parse(readFileSync(keptBook, 'utf8'))).map((f) => join(docs, 'chrono', f)) : []);   // earlier builds', kept for open tabs (tools/pack.mjs)
+const parts = [...['assets', 'era', 'world'].flatMap((d) => files(join(docs, 'chrono', d))).filter((f) => !kept.has(f)), ...files(fieldDir)].filter((f) => /\.(js|css|json|png)$/.test(f) && !/-city\d+\.png$/.test(f))
   .map((f) => ({ f: f.slice(docs.length + 1), kb: statSync(f).size / 1024 })).sort((a, b) => b.kb - a.kb);
-if (parts.length) rows.push(['each part beside the page, heaviest', `${parts[0].kb.toFixed(0)} KB (${parts[0].f.split('/').pop()})`, `≤ ${BUDGET.partKb} KB`, parts[0].kb <= BUDGET.partKb]);
+if (parts.length) add(['each part beside the page, heaviest', `${parts[0].kb.toFixed(0)} KB (${parts[0].f.split('/').pop()})`, `≤ ${BUDGET.partKb} KB`, parts[0].kb <= BUDGET.partKb]);
 /* the measured battlefields are read only when one is opened: their weight is for the record */
 if (existsSync(fieldDir)) {
   const kb = readdirSync(fieldDir).reduce((n, f) => n + statSync(join(fieldDir, f)).size, 0) / 1024;
-  rows.push(['battlefield files, read on opening', `${kb.toFixed(0)} KB`, 'for the record', true]);
+  add(['battlefield files, read on opening', `${kb.toFixed(0)} KB`, 'for the record', true]);
 }
 /* the preview artifact is published in one go: at most 255 files a publish, kept well under */
 const preview = join(here, '..', 'dist-artifact');
 if (existsSync(preview)) {
   const n = files(preview).length;
-  rows.push(['files of the preview artifact', n, `≤ ${BUDGET.previewFiles}`, n <= BUDGET.previewFiles]);
+  add(['files of the preview artifact', n, `≤ ${BUDGET.previewFiles}`, n <= BUDGET.previewFiles]);
 }
 
 const browser = await launch();
 if (!browser) {
-  rows.push(['draw calls, titles, requests, errors', 'not measured', 'no browser here', true]);
+  add(['draw calls, titles, requests, errors', 'not measured', 'no browser here', true]);
 } else {
-  const server = process.argv[2] ? null : await serve(docs);
-  const url = process.argv[2] ?? `http://127.0.0.1:${server.address().port}/chrono/index.html`;
+  const server = given ? null : await serve(docs);
+  const url = given ?? `http://127.0.0.1:${server.address().port}/chrono/index.html`;
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   page.setDefaultTimeout(240000);
   const errors = [], outside = [];
@@ -107,12 +120,12 @@ if (!browser) {
   const first = await page.evaluate(() => window.__chrono.firstFrame);
   const before = got.filter((g) => g.at <= first), picture = (g) => /\.(jpe?g|webp)(\?|$)/.test(g.url);
   const firstKb = before.filter((g) => !picture(g)).reduce((n, g) => n + g.kb, 0), reliefKb = before.filter(picture).reduce((n, g) => n + g.kb, 0);
-  rows.push(
+  add(
     ['first screen: page, code, data, fonts', `${firstKb.toFixed(0)} KB (${before.filter((g) => !picture(g)).length} files)`, `≤ ${BUDGET.firstKb} KB`, firstKb <= BUDGET.firstKb],
     ['first screen with the relief pictures', `${(firstKb + reliefKb).toFixed(0)} KB (relief ${reliefKb.toFixed(0)})`, `≤ ${BUDGET.firstWithReliefKb} KB`, firstKb + reliefKb <= BUDGET.firstWithReliefKb],
   );
   console.log(`first screen: ${before.filter((g) => !picture(g)).map((g) => `${g.url.split('/').pop().replace(/[-.][\w-]{8,10}\.(js|css|json|woff2)$/, '.$1')} ${g.kb.toFixed(0)}`).join(', ')}`);
-  const result = await page.evaluate(async () => {
+  const result = !mine(0) ? null : await page.evaluate(async () => {
     const c = window.__chrono;
     const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     let calls = 0, triangles = 0, heaviest = 0, titles = 0, widest = 0, blocks = 0;
@@ -156,7 +169,7 @@ if (!browser) {
      clock jumped to it or played up to it through the moments before (other tiles read, faded and put away on the way). The
      picture alone (the canvas; the labels are the page's), at a held resolution — the device's pace moves it otherwise */
   let globeSame = null;
-  {
+  if (mine(0)) {
     await page.setViewportSize({ width: 960, height: 540 });
     await page.evaluate(() => window.__chrono.stage.holdScale(1));
     const { createHash } = await import('node:crypto');
@@ -191,8 +204,16 @@ if (!browser) {
     await page.evaluate(() => window.__chrono.stage.holdScale(null));
     await page.setViewportSize({ width: 1920, height: 1080 });
   }
+  if (result) add(
+    ['draw calls, heaviest frame', `${result.calls} (t = ${result.heaviest})`, `≤ ${BUDGET.calls}`, result.calls <= BUDGET.calls],
+    ['triangles, heaviest frame', result.triangles, '—', true],
+    ['titles over the globe, at most', `${(result.titles * 100).toFixed(1)} % (t = ${result.widest})`, `≤ ${BUDGET.titlesShare * 100} %`, result.titles <= BUDGET.titlesShare],
+    ['the same by the boxes of the blocks', `${(result.blocks * 100).toFixed(1)} %`, 'for the record', true],
+    ['frame, median (software rendering here)', `${result.medianMs.toFixed(1)} ms`, 'measure on the device', true],
+  );
+  if (globeSame) add(['the globe, its tiles in: jumped to = played to', `${globeSame.filter(Boolean).length} of ${globeSame.length} frames alike`, 'all', globeSame.every(Boolean)]);
   /* the measured battlefield at 1:1, where the cartridge has one: its frames from every view it offers */
-  const ground = await page.evaluate(async () => {
+  const ground = !mine(1) ? null : await page.evaluate(async () => {
     const link = document.querySelector('.cg-alt a[href="#ground"]');
     if (!link || link.hidden) return null;
     link.click();
@@ -247,22 +268,30 @@ if (!browser) {
       same.push(a === b);
     }
   }
+  if (same) add(['the ground: a second jumped to = played to', `${same.filter(Boolean).length} of ${same.length} frames alike`, 'all', same.every(Boolean)]);
+  if (ground?.failed) add(['draw calls, the ground at 1:1', 'did not open', `≤ ${BUDGET.calls}`, false]);
+  else if (ground) add(
+    ['draw calls, the ground at 1:1', `${ground.calls} (${ground.views} views)`, `≤ ${BUDGET.calls}`, ground.calls <= BUDGET.calls],
+    ['triangles, the ground at 1:1', ground.triangles, '—', true],
+  );
   /* a view, for the record: what opening the ground of Moscow from its link reads, from a page of its own */
   const view = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   view.setDefaultTimeout(240000);
   const viewGot = reads(view);
   view.on('pageerror', (e) => errors.push(String(e).slice(0, 300)));
-  await view.goto(url + '#ground-moscow', { waitUntil: 'load' });
-  const opened = await view.waitForFunction(() => document.querySelector('.cg-g-ready'), null, { timeout: 240000 }).then(() => true, () => false);
-  await view.waitForTimeout(1500);
-  const viewKb = viewGot.reduce((n, g) => n + g.kb, 0);
-  rows.push(['view: the ground of Moscow from its link', opened ? `${viewKb.toFixed(0)} KB (${viewGot.length} files)` : 'did not open', 'for the record', opened]);
+  if (mine(2)) {
+    await view.goto(url + '#ground-moscow', { waitUntil: 'load' });
+    const opened = await view.waitForFunction(() => document.querySelector('.cg-g-ready'), null, { timeout: 240000 }).then(() => true, () => false);
+    await view.waitForTimeout(1500);
+    const viewKb = viewGot.reduce((n, g) => n + g.kb, 0);
+    add(['view: the ground of Moscow from its link', opened ? `${viewKb.toFixed(0)} KB (${viewGot.length} files)` : 'did not open', 'for the record', opened]);
+  }
   /* the time machine's 1:1 scenes (field3d/room): each from its link, every space walked into, every thing taken up and set going;
      the heaviest frame against the budget, and the page's errors */
-  const { readFileSync } = await import('node:fs');
   const roomIds = [...readFileSync(new URL('../src/data/eras/index.ts', import.meta.url), 'utf8')
     .matchAll(/id: '([a-z0-9-]+)'[^\n]*engine: 'room'/g)].map((m) => m[1]);
-  for (const id of roomIds) {
+  for (const [k, id] of roomIds.entries()) {
+    if (!mine(3 + k)) continue;
     await view.goto('about:blank');
     await view.goto(url + '#ground-' + id, { waitUntil: 'load' });
     const ok = await view.waitForFunction(() => Number(document.querySelector('.rm-host canvas')?.dataset.frame || 0) > 5, null, { timeout: 120000 }).then(() => true, () => false);
@@ -280,28 +309,14 @@ if (!browser) {
       }
       return { calls: Number(canvas.dataset.maxCalls), triangles: Number(canvas.dataset.triangles), hash: location.hash.length };
     }) : null;
-    rows.push([`draw calls, 1:1 scene ${id}`, r ? `${r.calls}` : 'did not open', `≤ ${BUDGET.calls}`, !!r && r.calls <= BUDGET.calls]);
+    add([`draw calls, 1:1 scene ${id}`, r ? `${r.calls}` : 'did not open', `≤ ${BUDGET.calls}`, !!r && r.calls <= BUDGET.calls]);
   }
   await browser.close();
   server?.close();
-  rows.push(
-    ['draw calls, heaviest frame', `${result.calls} (t = ${result.heaviest})`, `≤ ${BUDGET.calls}`, result.calls <= BUDGET.calls],
-    ['triangles, heaviest frame', result.triangles, '—', true],
-    ['titles over the globe, at most', `${(result.titles * 100).toFixed(1)} % (t = ${result.widest})`, `≤ ${BUDGET.titlesShare * 100} %`, result.titles <= BUDGET.titlesShare],
-    ['the same by the boxes of the blocks', `${(result.blocks * 100).toFixed(1)} %`, 'for the record', true],
-    ['requests outside the page', outside.length, '0', outside.length === 0],
-    ['page errors', errors.length, '0', errors.length === 0],
-    ['frame, median (software rendering here)', `${result.medianMs.toFixed(1)} ms`, 'measure on the device', true],
-  );
-  if (globeSame) rows.push(['the globe, its tiles in: jumped to = played to', `${globeSame.filter(Boolean).length} of ${globeSame.length} frames alike`, 'all', globeSame.every(Boolean)]);
-  if (same) rows.push(['the ground: a second jumped to = played to', `${same.filter(Boolean).length} of ${same.length} frames alike`, 'all', same.every(Boolean)]);
-  if (ground?.failed) rows.push(['draw calls, the ground at 1:1', 'did not open', `≤ ${BUDGET.calls}`, false]);
-  else if (ground) rows.push(
-    ['draw calls, the ground at 1:1', `${ground.calls} (${ground.views} views)`, `≤ ${BUDGET.calls}`, ground.calls <= BUDGET.calls],
-    ['triangles, the ground at 1:1', ground.triangles, '—', true],
-  );
+  add(['requests outside the page', outside.length, '0', outside.length === 0], ['page errors', errors.length, '0', errors.length === 0]);
   if (errors.length) console.log(errors.join('\n'));
   if (outside.length) console.log(outside.slice(0, 5).join('\n'));
 }
-for (const [name, value, budget, ok] of rows) console.log(`${ok ? 'ok  ' : 'FAIL'}  ${String(name).padEnd(42)} ${String(value).padEnd(22)} ${budget}`);
+const bad = rows.filter((r) => !r[3]).length;
+console.log(bad ? `\n${bad} row(s) over budget${part[1] > 1 ? ` in part ${part.join('/')}` : ''}` : `\nevery budget holds${part[1] > 1 ? ` (part ${part.join('/')})` : ''}`);
 process.exit(rows.every((r) => r[3]) ? 0 : 1);
