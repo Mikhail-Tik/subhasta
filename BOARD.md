@@ -454,7 +454,9 @@
 - accept: старые файлы с хешем остаются (чистка по возрасту), сборка помечена, вкладка предлагает обновиться.
 
 ### D-2 P1 Отказ сети запоминается навсегда
-- status: open
+- status: claimed
+- owner: Claude · поток «Скорость и код» · 2026-12-22 UTC
+- branch: `claude/D-2-retry`
 - files: `globe/earth.ts`, `core/pictures.ts`, `core/scenes.ts`, `field3d/room/surfaces.ts`, `main.ts` (общий: чтение ядра эпохи)
 - evidence: `earth.ts:318` (`fine.json`), `earth.ts:335` (тайлы уровня 1), `pictures.ts:38`, `scenes.ts:46`;
   у рабочего текстур нет `onerror` (`surfaces.ts:21`). Замер codex-opus: обрыв на 6 с — 13 плиток не вернулись до конца сеанса;
@@ -500,7 +502,9 @@
 - accept: вне сборки шейдеров нет задачи длиннее 200 мс; строка загрузки движется; проверки детерминизма в `measure.mjs` зелёные.
 
 ### D-9 P1 Экран 30 и 50 Гц теряет резкость
-- status: open
+- status: claimed
+- owner: Claude · поток «Скорость и код» · 2026-12-22 UTC
+- branch: `claude/D-9-pace`
 - files: `globe/stage.ts`, `field3d/shared/quality.ts`, новый тест `chrono/tests/pace.test.ts`
 - evidence: `audit/codex-opus.md` п. 3 — `stage.ts:639`: ровные 30 Гц дают разрешение 0,55 через 4 с; при 50 Гц после просадки оно не
   возвращается; `quality.ts:57-58`: «медленно» — всё дольше 18 мс.
