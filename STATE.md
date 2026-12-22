@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v91.2 (22 Dec 2026): ChronoGlobe — D-12, no empty page before the script** (Claude, «Скорость и код»; code `65025dc`, docs `b1be897`).
+  `tools/pack.mjs` writes the product's name, the cartridge's title and the loading line into the website's page itself, in the
+  loader's own dress (`.cg-load`), so the reader sees the loader while the 830 KB script comes; it goes when the page writes into
+  `#chrono` (its own loader, the same picture; or a failure). The first frame's reads — the default cartridge's core, the rivers,
+  the globe's level 0 relief — are preloaded beside the script in the same mode as the page's own reads: each is read once (a
+  probe with the script held back 3 s: one read each; the walk's first screen stays 1485 KB). `index.html` is untouched. Checks:
+  tsc, vitest 988, pack, walk 1/3 clean.
 - **F-17 (22 Dec 2026): a field's buttons speak the words of the one table of keys (BOARD F-17; codex-fable).** `99bbd2b`, docs
   `213c2e2`. `field3d/view.ts`: the title of «Встать на землю» / «Подняться» is `say('field', coarse, …)` — the table's rows
   «Идти», «Бегом», «Лететь» on foot, «Встать на землю» over the field, by the kind of pointer — instead of a line written by
