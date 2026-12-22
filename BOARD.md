@@ -106,7 +106,7 @@
 - owner: codex-opus · 2026-12-22 UTC
 - branch: `codex-opus/L-4-gait`
 - files: `field3d/room/people.ts` (общий), `field3d/crowd.ts`, `field3d/army.ts`, `field3d/drill.ts`, `field3d/life.ts`,
-  `chrono/tests/people-walk.test.ts` (новый)
+  `field3d/room/gait.ts` (новый), `chrono/tests/people-walk.test.ts` (новый)
 - evidence: в сценах 1:1 колено гнётся на опорной ноге; разворот на 180° и начало шага — за один кадр во всех 16 сценах с идущими.
   На полях и в городах походка верна (`crowd.ts`, `shared/walk.ts`).
 - accept: опорная стопа смещается не больше 2 см за шаг, поворот не быстрее 240° в секунду, шаг и остановка нарастают
