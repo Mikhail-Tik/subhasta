@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { indexEra } from '../src/core/era';
 import { loadEra, openEra } from '../src/core/load';
 import { type Shelf, type ShelfName, BEAT_SHELVES, CHAPTER_SHELVES, SHELF_NAMES, SHELVES, cutCartridge, putShelf } from '../src/core/shelves';
-import { CARTRIDGES } from '../src/data/eras';
+import { CARTRIDGES, EPOCHS } from '../src/data/eras';
 import type { SynchronyCartridge } from '../src/types/chronoglobe';
 
 const copy = <T>(x: T): T => JSON.parse(JSON.stringify(x)) as T;
@@ -79,6 +79,17 @@ describe.each(Object.entries(CARTRIDGES))('the cut of %s', (_, raw) => {
     expect(ix.chapters.map((_, i) => ix.nodesOf(i).map((n) => n.id))).toEqual(full.chapters.map((_, i) => full.nodesOf(i).map((n) => n.id)));
     expect(roads(ix)).toEqual(roads(full));
     for (const s of full.pkg.sources) expect(ix.source(s.id), s.id).toEqual(s);
+  });
+
+  it('carries the epoch on the grid\'s shelf, as the page\'s cut does (vite.config.ts): none in the first screen, all after', async () => {
+    const id = Object.entries(CARTRIDGES).find(([, x]) => x === raw)![0], epoch = (EPOCHS as Record<string, unknown>)[id];
+    if (epoch === undefined) return;
+    const ix = openEra(copy(core), (name) => Promise.resolve({ ...copy(shelves[name]), ...(name === 'synchrony' ? { epoch: copy(epoch) } : {}) } as Shelf));
+    expect(ix.epoch).toBeNull();
+    await ix.need(...SHELF_NAMES);
+    expect(ix.epoch).toEqual(loadEra(copy(whole), copy(epoch)).epoch);
+    expect(ix.epoch!.threads.length).toBeGreaterThan(0);
+    expect((ix.pkg as unknown as Record<string, unknown>).epoch).toBeUndefined();
   });
 
   it('a shelf that did not come may be asked for again', async () => {

@@ -68,7 +68,9 @@ function eras(): Plugin {
       /* the grounds' list as the page reads it (field3d/manifest.ts): the tie points of each survey (anchors) and the files' checksums
          are for the tools and the tests, never read by the page — they stay out of the first screen (≈ 11 KB) */
       core.grounds = slimGrounds(list.GROUNDS[id]);
-      core.epoch = list.EPOCHS[id];
+      /* the epoch (its threads and passages «привело к») is read by «Связи» and the reading room only, both of which wait for every
+         shelf: it rides with the grid's shelf, not in the first screen (≈ 19 KB) */
+      if (list.EPOCHS[id] !== undefined) (parts.synchrony ??= {}).epoch = list.EPOCHS[id];
       const put = (name: string, data: unknown): string => named(`era/${id}/${name}`, JSON.stringify(data));
       eras[id] = { core: put('core', core), shelves: Object.fromEntries(Object.entries(parts).map(([n, s]) => [n, put(n, s)])) };
     }

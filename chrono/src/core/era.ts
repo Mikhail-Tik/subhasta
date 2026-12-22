@@ -371,6 +371,7 @@ export function indexEra(pkg: HistoricalEraPackage, supply?: ShelfSupply, epochR
   fill();
 
   /* the shelves: each read once, put on the cartridge in its own order, and every lookup filled again */
+  let epoch = readEpoch(epochRaw ?? supply?.core.epoch);
   const order = new Map((supply?.core.library ?? pkg.sources.map((x) => [x.id, ''] as const)).map(([id], i) => [id, i]));
   const carrier = new Map(supply?.core.library ?? []);
   const pending = new Map<ShelfName, Promise<void>>(), listeners = new Set<(shelf: ShelfName) => void>();
@@ -380,6 +381,7 @@ export function indexEra(pkg: HistoricalEraPackage, supply?: ShelfSupply, epochR
       p = supply!.read(name).then((shelf) => {
         if (loaded.has(name)) return;
         putShelf(pkg as unknown as Record<string, unknown>, shelf, order);
+        if (shelf.epoch !== undefined) epoch = readEpoch(shelf.epoch);   /* the epoch rides on a shelf (vite.config.ts) */
         loaded.add(name);
         fill();
         for (const f of listeners) f(name);
@@ -410,7 +412,7 @@ export function indexEra(pkg: HistoricalEraPackage, supply?: ShelfSupply, epochR
     return day < last.b + 3 ? { at: { lat: last.s.place.coord.lat, lng: last.s.place.coord.lng }, stop: last.s, next: null, moving: false } : null;
   };
   return {
-    pkg, epoch: readEpoch(epochRaw ?? supply?.core.epoch), chapters, beats, tracks, places, placeChapter, seconds: beats.reduce((s, b) => s + b.seconds, 0), moods, tOfDay, dayOfT,
+    pkg, get epoch() { return epoch; }, chapters, beats, tracks, places, placeChapter, seconds: beats.reduce((s, b) => s + b.seconds, 0), moods, tOfDay, dayOfT,
     dual: pkg.calendar === 'julian-gregorian', regions: pkg.regions, nodes,
     nodesOf: (i) => grid[i] ?? [], regionPlace, source: (id) => sources.get(id), provenance,
     people, forces, equipment, uniforms, battles, chronicle,

@@ -101,7 +101,8 @@ export interface EraCore {
   library: [string, ShelfName | ''][];
   /** what lies beside the cartridge and is not of its schema: the measured grounds (relief files, how they were made) */
   grounds?: unknown;
-  /** the epoch beside the cartridge: its threads and its passages «привело к» (core/epoch.ts) */
+  /** the epoch beside the cartridge: its threads and its passages «привело к» (core/epoch.ts); the page's cut carries it on the
+   *  grid's shelf instead (`synchrony`: «Связи» and the reading room wait for every shelf), so the core has it only where given whole */
   epoch?: unknown;
 }
 export type Shelf = Record<string, unknown> & { sources?: SourceRecord[] };
@@ -202,7 +203,7 @@ export function cutCartridge(whole: Record<string, unknown>): { core: EraCore; s
 
 /** A shelf put on the cartridge as it stands: its fields whole, its sources among the others in the cartridge's own order. */
 export function putShelf(pkg: Record<string, unknown>, shelf: Shelf, order: ReadonlyMap<string, number>): void {
-  for (const [k, v] of Object.entries(shelf)) if (k !== 'sources' && k !== 'chapterParts') pkg[k] = v;
+  for (const [k, v] of Object.entries(shelf)) if (k !== 'sources' && k !== 'chapterParts' && k !== 'epoch') pkg[k] = v;
   /* the chapters' later fields back into each chapter, in place (a reader holding a chapter keeps it) and in the chapter's own order */
   const chapterParts = shelf.chapterParts as ChapterParts | undefined;
   if (chapterParts) for (const c of (pkg.chapters ?? []) as Record<string, unknown>[]) {
