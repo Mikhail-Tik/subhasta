@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v109 (22 Dec 2026): ChronoGlobe — L-23, the night scenes of 1812** (codex-opus; code `2197145a`, docs `0317797a`).
+  Tarutino and Maloyaroslavets opened on a frame of mean brightness 28–29 of 255. `room/skyfire.ts glare`: a skyline's fires light by the
+  ground in flames over the square of the distance and from their own side (a bivouac, known by its low flame, counts for two square
+  metres); `room/smoke.ts housesAfire`, `houseLight`: houses on fire in the street light men and ground (one light more, only where there
+  are such houses); `shared/daylight.ts` `eye`: the exposure opens to 1.68 of the day's after dusk in the open, and closes to a thing in
+  hand (`room/index.ts`). Now 68 and 47; days are as they were. Picture `audit/2026-12-22/img/l23-night.jpg`. Checks: tsc, vitest, pack, walk clean.
 - **v108 (22 Dec 2026): ChronoGlobe — B-15, Kronstadt's first frame** (Claude, thread «Погружение в сцены 1812 года»; code
   `6331dedd`, docs `2371072e`). The deck's eye of «Надежда» stood a metre aft of the foremast (z 10.5, the mast at z 9.5), so the mast
   hid the left third of the frame and the mainmast split the rest. Now it stands aft of the foremast and off the centre line
