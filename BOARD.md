@@ -628,7 +628,7 @@
 - accept: в каждой главе 1812 года не меньше пяти сцен фильма с источником V или S.
 - note: 22 дек 2026 (поток «Вид»): после `70776423` в `main` четыре теста красные — `tests/era.test.ts` (2), `tests/quizzes.test.ts`,
   `tests/voices.test.ts`: титры глав 6, 9 и 11 ссылаются на записи `rossiiskoe-voenno-istoriches-d5cf70`, `e-labom-eug-ne-labaume-kapit-c190df`,
-  `m-i-bogdanovich-7425f1`, которых нет в библиотеке.
+  `m-i-bogdanovich-7425f1`, которых нет в библиотеке. Исправлено в `dd0b0c7f`.
 
 ---
 
