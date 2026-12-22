@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v89 (22 Dec 2026): ChronoGlobe — one water in every engine (BOARD L-1; codex-opus).** `c742e2b5`. New `field3d/room/water.ts` and
+  `room/wind.ts` (taken out of `nature.ts`): the 1:1 scenes use the ripples, the Fresnel mirror and the glint of `shared/surfaces.ts`,
+  as the fields, the towns' rivers and the Paris pilot do; over them wind patches, the sea's chop, the moon's way at night, wet silt at
+  natural banks. The banks, trees and people are reflected by a second look from under the water (oblique near plane, at most 1280 px
+  wide, mipmapped), only from the middle tier up, only when water is in the picture and near (`mirrorShare`), and given up when the
+  machine has had to lower its resolution for two seconds. `surfaced()`: ponds and streams whose level lay under the turf block (three
+  ponds of Yasnaya Polyana, the Nara, Mikhailovskoe) are laid on its face with a wandering edge. The globe's sea is blue by day, uneven,
+  with the sun's sheen (`globe/shaders.ts`). Tests `tests/water.test.ts` (12). Kyiv 45 → 87 draw calls. Real GPU time is not measured.
 - **22 Dec 2026: ChronoGlobe — the rights register covers every picture of the build (board C-9, lane C, Claude).**
   `38e17cb` (docs `7c6080c`). `tools/rights_registry.py` now reads the two Prokudin-Gorsky views of Borodino
   (`data/research/v51/archive_loc.json`) and the six portraits of the reading shelf (`data/research/rights/reading_portraits.json`:
