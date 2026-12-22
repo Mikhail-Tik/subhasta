@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v91.1 (22 Dec 2026): ChronoGlobe — D-6, the website knows what it was built from** (Claude, «Скорость и код»; code `7c536b7`, docs `8a0998f`).
+  `docs/chrono/build.json` now records, besides the build and the commit, git's content hash of every part the site is made of
+  (`chrono/src`, `index.html`, `vite.config.ts`, `tools/pack.mjs`, `package.json`, `package-lock.json`) and any of them left
+  uncommitted. `npm run fresh` (`tools/fresh.mjs`) says whether `docs/chrono` is its source's own and lists the files that differ;
+  it compares contents, not commits, so a rebase does not make a fresh site look stale. Checks: tsc, vitest 967, pack, walk clean
+  (long-session heap: 60 MB after the walk vs 11 MB for the globe alone, inside the budget but close; to look at).
 - **v91 (22 Dec 2026): ChronoGlobe — L-5, one light of the hour** (codex-opus; code `5b16304e`, docs `d2f41bcb`).
   `field3d/shared/daylight.ts` reads the fields' own table of the sun and the sky (`airOf`) and gives it to the scenes on foot in
   linear light: sun, sky, bounce off the ground (or snow), the horizon on the sun's side and away from it, the fog. Shadows in a
