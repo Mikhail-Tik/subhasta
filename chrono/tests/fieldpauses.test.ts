@@ -60,10 +60,10 @@ describe('questions of a battlefield', () => {
     expect(eyesPausesOf(ix, 'borodino', see).map((p) => p.quiz)).toEqual(list.map((p) => p.quiz));
   });
 
-  it('brings the cartridge\'s questions to forty and more, of seven kinds', () => {
+  it('brings the cartridge\'s questions to forty and more, of eight kinds', () => {
     const all = [...pausesOf(ix), ...[...ix.battles.keys()].flatMap((id) => fieldPausesOf(ix, id)), ...eyesPausesOf(ix, 'borodino', see)];
     expect(all.length).toBeGreaterThanOrEqual(40);
-    expect(new Set(all.map((p) => p.kind)).size).toBe(7);
+    expect(new Set(all.map((p) => p.kind)).size).toBe(8);
     expect(new Set(all.map((p) => p.id)).size).toBe(all.length);
     console.log(`questions: ${all.length} — ` + [...new Set(all.map((p) => p.kind))].map((k) => `${k} ${all.filter((p) => p.kind === k).length}`).join(', '));
     for (const p of eyesPausesOf(ix, 'borodino', see)) console.log(p.quiz.question, '\n  →', p.answer.text);

@@ -279,7 +279,69 @@
       }
     ]
   },
-  "quizzes": [],
+  "quizzes": [
+    {
+      "id": "quiz-austerlitz-pratzen",
+      "type": "commander-choice",
+      "timeLimitSec": 25,
+      "question": "20 ноября (2 декабря) 1805 года, Моравия, перед зарёй туман. Союзная армия стоит на Праценских высотах. Как она поступает?",
+      "options": [
+        {
+          "id": "quiz-austerlitz-pratzen-1",
+          "text": "Сходит с высот навстречу Наполеону",
+          "isCorrect": true
+        },
+        {
+          "id": "quiz-austerlitz-pratzen-2",
+          "text": "Остаётся на высотах и ждёт атаки",
+          "isCorrect": false,
+          "consequenceCaption": "Русские и австрийцы сходят с Праценских высот навстречу Наполеону. К вечеру союзники разбиты, отступающих теснят на узкую плотину между озёрами. 14 (26) декабря Австрия подписывает Пресбургский мир."
+        },
+        {
+          "id": "quiz-austerlitz-pratzen-3",
+          "text": "Ночью отходит без боя",
+          "isCorrect": false,
+          "consequenceCaption": "Русские и австрийцы сходят с Праценских высот навстречу Наполеону. К вечеру союзники разбиты, отступающих теснят на узкую плотину между озёрами. 14 (26) декабря Австрия подписывает Пресбургский мир."
+        }
+      ],
+      "explanation": "Русские и австрийцы сходят с Праценских высот навстречу Наполеону. К вечеру союзники разбиты, отступающих теснят на узкую плотину между озёрами. 14 (26) декабря Австрия подписывает Пресбургский мир.",
+      "curiosityFact": "Аустерлиц пришёлся ровно на годовщину коронации Наполеона.",
+      "provenance": [
+        {
+          "sourceId": "bogdanovich-alexander-t2",
+          "citationDetail": "«Сражение при Аустерлице»: «на рассвете 20-го ноября (2-го декабря)»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "md-1844-1805",
+          "citationDetail": "с. 175, 177: туман перед зарёй; колонны сходят с высот",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "bogdanovich-alexander-t2",
+          "citationDetail": "отступление «на узкую плотину» между озёрами; Пресбургский трактат, 14 (26) декабря",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fondation-napoleon-timeline",
+          "citationDetail": "раздел «1805 – Victory at Austerlitz»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fondation-napoleon-timeline",
+          "citationDetail": "разделы «The coup d’État of 18 Brumaire Year VIII» и «1804 – A year of contrasts»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "bogdanovich-alexander-t1",
+          "citationDetail": "с. 350 по счёту копии: «первым консулом, принявшим сан императора французов»",
+          "certainty": "S"
+        }
+      ],
+      "points": 1000,
+      "difficulty": 2
+    }
+  ],
   "date": {
     "start": "1805-10-19",
     "precision": "day",

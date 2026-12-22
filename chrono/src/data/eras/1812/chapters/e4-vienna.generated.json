@@ -497,7 +497,69 @@
       }
     ]
   },
-  "quizzes": [],
+  "quizzes": [
+    {
+      "id": "quiz-vienna-elba",
+      "type": "commander-choice",
+      "timeLimitSec": 25,
+      "question": "1 марта 1815 года, бухта Жуан. Наполеон бежал с Эльбы. Что он делает?",
+      "options": [
+        {
+          "id": "quiz-vienna-elba-1",
+          "text": "Уплывает в Америку",
+          "isCorrect": false,
+          "consequenceCaption": "Наполеон высаживается в бухте Жуан с 1100 солдатами; 20 марта он уже в Тюильри. 18 июня 1815 года при Ватерлоо его армия разбита."
+        },
+        {
+          "id": "quiz-vienna-elba-2",
+          "text": "Ждёт решения Венского конгресса",
+          "isCorrect": false,
+          "consequenceCaption": "Наполеон высаживается в бухте Жуан с 1100 солдатами; 20 марта он уже в Тюильри. 18 июня 1815 года при Ватерлоо его армия разбита."
+        },
+        {
+          "id": "quiz-vienna-elba-3",
+          "text": "Высаживается с 1100 солдатами и идёт на Париж",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Наполеон высаживается в бухте Жуан с 1100 солдатами; 20 марта он уже в Тюильри. 18 июня 1815 года при Ватерлоо его армия разбита.",
+      "curiosityFact": "Главный акт Венского конгресса подписан 28 мая (9 июня) 1815 года — за девять дней до Ватерлоо.",
+      "provenance": [
+        {
+          "sourceId": "fn-route-napoleon",
+          "citationDetail": "«On 1 March 1815 … Napoleon landed in Golfe-Juan with a small band of 1100 loyal soldiers»; «Napoleon exclaimed „Hail, France, land of heroes“» (перевод редакции)",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "hr-hundred-days",
+          "citationDetail": "«20 марта 1815 г. Наполеон вступил в Тюильрийский дворец»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fn-waterloo-lentz",
+          "citationDetail": "«they had to wait until 11am the following day for the rain-soaked ground to dry out»; «Early in the afternoon, Napoleon saw the Prussian troops in the distance»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "hr-waterloo",
+          "citationDetail": "«22 июня он отрекся вторично от престола в пользу своего маленького сына»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "bogdanovich-alexander-t5",
+          "citationDetail": "с. 42: «28 мая (9 июня), главный акт конгресса»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fondation-napoleon-timeline",
+          "citationDetail": "раздел «1815 – A year like no other»: поражение 18 июня",
+          "certainty": "S"
+        }
+      ],
+      "points": 1000,
+      "difficulty": 1
+    }
+  ],
   "date": {
     "start": "1814-11-01",
     "precision": "day",

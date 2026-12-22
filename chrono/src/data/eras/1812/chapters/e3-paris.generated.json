@@ -240,7 +240,69 @@
       }
     ]
   },
-  "quizzes": [],
+  "quizzes": [
+    {
+      "id": "quiz-paris-entry",
+      "type": "commander-choice",
+      "timeLimitSec": 25,
+      "question": "Март 1814 года. Союзные армии у Парижа. Как союзники входят в город?",
+      "options": [
+        {
+          "id": "quiz-paris-entry-1",
+          "text": "Город берут штурмом",
+          "isCorrect": false,
+          "consequenceCaption": "19 (31) марта 1814 года, в семь утра, французские войска оставляют Париж по условиям сдачи; в девять русские у предместий. Александр I вступает в город. 6 апреля Наполеон отрекается в Фонтенбло."
+        },
+        {
+          "id": "quiz-paris-entry-2",
+          "text": "Союзники обходят Париж и идут на Фонтенбло",
+          "isCorrect": false,
+          "consequenceCaption": "19 (31) марта 1814 года, в семь утра, французские войска оставляют Париж по условиям сдачи; в девять русские у предместий. Александр I вступает в город. 6 апреля Наполеон отрекается в Фонтенбло."
+        },
+        {
+          "id": "quiz-paris-entry-3",
+          "text": "Французские войска уходят по условиям сдачи, Александр I вступает в Париж",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "19 (31) марта 1814 года, в семь утра, французские войска оставляют Париж по условиям сдачи; в девять русские у предместий. Александр I вступает в город. 6 апреля Наполеон отрекается в Фонтенбло.",
+      "curiosityFact": "Парижский мир 18 (30) мая 1814 года вернул Францию примерно к границам 1792 года и назначил общий конгресс в Вене.",
+      "provenance": [
+        {
+          "sourceId": "bogdanovich-alexander-t4",
+          "citationDetail": "с. 501–502: условия сдачи — войска маршалов выступят из Парижа 19 (31) марта в семь часов утра",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "md-zapiski-1814-1815",
+          "citationDetail": "«Утро 19-го марта», с. 35: «В девять часов утра мы прибыли к предместиям Парижа»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fondation-napoleon-timeline",
+          "citationDetail": "раздел «1814 – The French campaign»: вступление коалиции в Париж 31 марта 1814 г.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fondation-napoleon-timeline",
+          "citationDetail": "раздел «1814 – The French campaign»: отречение в Фонтенбло, безусловное к 6 апреля; ссылка на Эльбу",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "rvio-campaigns-1813",
+          "citationDetail": "с. 835: «18 (30) мая 1814 г. между союзниками и Францией был подписан Парижский мир, завершивший войну 1813 – 1814 годов»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fn-1814-paris-treaty",
+          "citationDetail": "«La France rentrait, à peu près, dans ses frontières antérieures à 1792»; «le traité de Paris préfigurait dans son article 32 la tenue d’un congrès, à Vienne»",
+          "certainty": "S"
+        }
+      ],
+      "points": 1000,
+      "difficulty": 1
+    }
+  ],
   "date": {
     "start": "1814-03-31",
     "precision": "day",

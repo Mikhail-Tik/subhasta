@@ -5,7 +5,10 @@
      who-where     «кто где был в этот день»    a stop of a person's route that covers the scene's day (blitz-duel);
      whose-words   «чьи это слова»               an excerpt of the grid with its edition and page, and who wrote it (archive-detective);
      on-the-map    «покажи на карте»             the place of a chronicle event already passed (geo-sniper);
-     which-first   «что произошло раньше»        two dated events of the chronicle already passed (blitz-duel).
+     which-first   «что произошло раньше»        two dated events of the chronicle already passed (blitz-duel);
+     commander     «ваше решение»                the chapter's own question (the cartridge's `chapters[].quizzes`, «Ставка главнокомандующего»
+                                                 in 1812): a decision its scenes record, the right answer what was decided. The chapter's
+                                                 questions take its last gaps in their order, the last at the chapter's end.
 
    A question is a `GlobeQuizChallenge` of the schema as it is: the game needs no new field. The generator is a function of the
    cartridge alone — its dice are seeded by the cartridge's id and the scene's number — so the same film asks the same questions.
@@ -17,10 +20,10 @@ import type { EraIndex } from './era';
 import { type EntityRef, PLACE_KM, entityOf, fnv, linksOf } from './links';
 import { distanceKm } from './math';
 
-export type PauseKind = 'who-where' | 'whose-words' | 'on-the-map' | 'which-first' | 'which-stop' | 'on-the-field' | 'whose-eyes';
+export type PauseKind = 'who-where' | 'whose-words' | 'on-the-map' | 'which-first' | 'which-stop' | 'on-the-field' | 'whose-eyes' | 'commander';
 export const PAUSE_NAME: Record<PauseKind, string> = {
   'who-where': 'Кто где был', 'whose-words': 'Чьи это слова', 'on-the-map': 'Покажи на карте', 'which-first': 'Что было раньше',
-  'which-stop': 'Что было раньше', 'on-the-field': 'Найди на поле', 'whose-eyes': 'Чьими глазами',
+  'which-stop': 'Что было раньше', 'on-the-field': 'Найди на поле', 'whose-eyes': 'Чьими глазами', commander: 'Ваше решение',
 };
 /** The mechanics' names on the screen when the cartridge gives none (the schema's defaults). */
 export const QUIZ_NAME: Record<QuizType, string> = {
@@ -84,11 +87,30 @@ export function pausesOf(ix: EraIndex): Pause[] {
   const speakers = [...new Set(pkg.synchrony.map((n) => (n.excerpt?.speaker ? speakerName(n.excerpt.speaker) : '')).filter((s) => PERSONAL.test(s)))];
   const dated = (e: ChronicleEvent): boolean => e.date.precision === 'day' || e.date.precision === 'hour';
   const dateOf = (e: { date: { start: string; end?: string } }): string => formatDual(e.date.start, e.date.end, ' г.', ix.dual);
+  /* the chapters' own questions take each chapter's last gaps, in their order: the last after the chapter's last scene (the film's
+     last chapter has no gap after its last scene, so there its last question comes one scene earlier) */
+  const own = new Map<number, { quiz: GlobeQuizChallenge; chapter: string }>();
+  ix.chapters.forEach((c, ci) => {
+    const gaps = ix.beats.filter((b) => b.chapterIndex === ci && b.index < ix.beats.length - 1).map((b) => b.index);
+    const take = (c.quizzes ?? []).slice(-gaps.length || undefined).slice(0, gaps.length);
+    take.forEach((quiz, j) => own.set(gaps[gaps.length - take.length + j]!, { quiz, chapter: c.id }));
+  });
 
   for (let i = 0; i < ix.beats.length - 1; i++) {
     const beat = ix.beats[i]!, next = ix.beats[i + 1]!;
     const day = Math.floor(beat.day), iso = jdnToIso(day), id = `pause-${beat.chapter.id}-${beat.beatInChapter + 1}`;
     const base = { id, timeLimitSec: 20, points: 1000 };
+    const mine = own.get(i);
+    if (mine) {
+      /* the question as the chapter writes it, under the pause's own ids: the answer is what was decided, and every wrong choice
+         shows the same — the real course, never another history */
+      const q = mine.quiz, quiz = { ...q, id, ...('options' in q ? { options: q.options.map((o, k) => ({ ...o, id: `${id}-${k + 1}` })) } : {}) } as GlobeQuizChallenge;
+      out.push({
+        id, kind: 'commander', mechanic: mechanic(q.type), afterBeat: i, chapterEnd: next.chapterIndex !== beat.chapterIndex, t: next.t - (next.t - beat.t) * beat.travel,
+        quiz, answer: { text: q.explanation, provenance: q.provenance }, about: { kind: 'chapter', id: mine.chapter },
+      });
+      continue;
+    }
 
     const make: Partial<Record<PauseKind, (rnd: () => number) => Omit<Pause, 'id' | 'mechanic' | 'afterBeat' | 'chapterEnd' | 't'> | null>> & Record<'who-where' | 'whose-words' | 'on-the-map' | 'which-first', (rnd: () => number) => Omit<Pause, 'id' | 'mechanic' | 'afterBeat' | 'chapterEnd' | 't'> | null> = {
       'who-where': (rnd) => {

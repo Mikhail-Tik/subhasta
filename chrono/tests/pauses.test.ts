@@ -11,7 +11,7 @@ const ix = loadEra(era1812), pauses = pausesOf(ix);
 describe('pauses: questions from the records', () => {
   it('asks one question after each scene but the last, of five kinds, between the scenes', () => {
     expect(pauses.length).toBe(ix.beats.length - 1);
-    expect(new Set(pauses.map((p) => p.kind)).size).toBe(5);
+    expect(new Set(pauses.map((p) => p.kind)).size).toBe(6);
     for (const p of pauses) {
       const a = ix.beats[p.afterBeat]!, b = ix.beats[p.afterBeat + 1]!;
       expect(p.t).toBeGreaterThan(a.t); expect(p.t).toBeLessThan(b.t);

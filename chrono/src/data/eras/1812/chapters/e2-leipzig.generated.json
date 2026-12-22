@@ -236,7 +236,69 @@
       }
     ]
   },
-  "quizzes": [],
+  "quizzes": [
+    {
+      "id": "quiz-leipzig-kulm",
+      "type": "commander-choice",
+      "timeLimitSec": 25,
+      "question": "17 (29) августа 1813 года, Кульм. Корпус Вандама выходит в тыл союзников, отходящих от Дрездена. Что делает гвардия Остермана-Толстого?",
+      "options": [
+        {
+          "id": "quiz-leipzig-kulm-1",
+          "text": "Уходит в горы, открывая дорогу",
+          "isCorrect": false,
+          "consequenceCaption": "У Кульма гвардия графа Остермана-Толстого с восьмого часа утра держит позицию против корпуса Вандама. В октябре под Лейпцигом — «Битва народов»: союзники атакуют 4 (16) октября, 7 (19) октября город взят."
+        },
+        {
+          "id": "quiz-leipzig-kulm-2",
+          "text": "Держит позицию с восьмого часа утра",
+          "isCorrect": true
+        },
+        {
+          "id": "quiz-leipzig-kulm-3",
+          "text": "Отступает к Праге",
+          "isCorrect": false,
+          "consequenceCaption": "У Кульма гвардия графа Остермана-Толстого с восьмого часа утра держит позицию против корпуса Вандама. В октябре под Лейпцигом — «Битва народов»: союзники атакуют 4 (16) октября, 7 (19) октября город взят."
+        }
+      ],
+      "explanation": "У Кульма гвардия графа Остермана-Толстого с восьмого часа утра держит позицию против корпуса Вандама. В октябре под Лейпцигом — «Битва народов»: союзники атакуют 4 (16) октября, 7 (19) октября город взят.",
+      "curiosityFact": "Под Дрезденом за два дня до Кульма ядро, пущенное в свиту Александра I, смертельно ранило генерала Моро.",
+      "provenance": [
+        {
+          "sourceId": "bogdanovich-alexander-t4",
+          "citationDetail": "с. 187–194: «Дело при Кульме, 17 (29) августа»; «в 8-м часу утра»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "bogdanovich-alexander-t4",
+          "citationDetail": "с. 262–304: атака назначена на 4 (16) октября; «в „битве народов“ 1813 года»; взятие Лейпцига 7 (19) октября",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fondation-napoleon-timeline",
+          "citationDetail": "раздел «1813 – The Battle of Leipzig»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fn-1813-timeline",
+          "citationDetail": "«The allies had attempted to storm Dresden on 26 but it had failed»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "rvio-campaigns-1813",
+          "citationDetail": "с. 791: «В центре этой группы оказался император Александр I, а рядом с ним — генерал Моро»; «одно из первых ядер … раздробило Моро обе ноги»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fn-moreau",
+          "citationDetail": "Моро «meurt à Lahn, (en Bohème) le 2 septembre 1813»",
+          "certainty": "S"
+        }
+      ],
+      "points": 1000,
+      "difficulty": 2
+    }
+  ],
   "date": {
     "start": "1813-08-27",
     "precision": "day",

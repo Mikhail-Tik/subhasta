@@ -320,7 +320,105 @@
       }
     ]
   },
-  "quizzes": [],
+  "quizzes": [
+    {
+      "id": "quiz-neman-withdraw",
+      "type": "commander-choice",
+      "timeLimitSec": 25,
+      "question": "Июнь 1812 года. Через Неман идут 422 000 человек, русские армии разделены. Что они делают?",
+      "options": [
+        {
+          "id": "quiz-neman-withdraw-1",
+          "text": "Дают генеральное сражение у Вильны",
+          "isCorrect": false,
+          "consequenceCaption": "Через четыре дня после переправы Наполеон в Вильне. Русские армии разделены и отходят вглубь страны, уклоняясь от сражения на границе."
+        },
+        {
+          "id": "quiz-neman-withdraw-2",
+          "text": "Отходят вглубь страны, уклоняясь от сражения на границе",
+          "isCorrect": true
+        },
+        {
+          "id": "quiz-neman-withdraw-3",
+          "text": "Всеми силами ударяют на Ковно",
+          "isCorrect": false,
+          "consequenceCaption": "Через четыре дня после переправы Наполеон в Вильне. Русские армии разделены и отходят вглубь страны, уклоняясь от сражения на границе."
+        }
+      ],
+      "explanation": "Через четыре дня после переправы Наполеон в Вильне. Русские армии разделены и отходят вглубь страны, уклоняясь от сражения на границе.",
+      "curiosityFact": "Численность Великой армии на Немане — 422 000 человек — дана по карте Минара 1869 года.",
+      "provenance": [
+        {
+          "sourceId": "bre-1812",
+          "citationDetail": "статья «Отечественная война 1812»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "panorama-1812-map",
+          "citationDetail": "раздел «Победно шли его полки…»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "prlib-day",
+          "citationDetail": "страница к 6 января 1813 г.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "minard-1869",
+          "citationDetail": "числа и шкала температур карты",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "panorama-1812-map",
+          "citationDetail": "раздел «Гроза собирается»",
+          "certainty": "S"
+        }
+      ],
+      "points": 1000,
+      "difficulty": 1
+    },
+    {
+      "id": "quiz-neman-saltanovka",
+      "type": "commander-choice",
+      "timeLimitSec": 25,
+      "question": "11 (23) июля 1812 года, Салтановка под Могилёвом. Даву преграждает путь армии Багратиона. Как она выходит из ловушки?",
+      "options": [
+        {
+          "id": "quiz-neman-saltanovka-1",
+          "text": "Армия прорывается через Могилёв",
+          "isCorrect": false,
+          "consequenceCaption": "Корпус Н. Н. Раевского сдерживает Даву у Салтановки так долго, что армия Багратиона успевает уйти к Смоленску."
+        },
+        {
+          "id": "quiz-neman-saltanovka-2",
+          "text": "Армия сдаётся в окружении",
+          "isCorrect": false,
+          "consequenceCaption": "Корпус Н. Н. Раевского сдерживает Даву у Салтановки так долго, что армия Багратиона успевает уйти к Смоленску."
+        },
+        {
+          "id": "quiz-neman-saltanovka-3",
+          "text": "Корпус Раевского держит Даву, пока армия уходит к Смоленску",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Корпус Н. Н. Раевского сдерживает Даву у Салтановки так долго, что армия Багратиона успевает уйти к Смоленску.",
+      "curiosityFact": "Через два дня, 13 (25) июля, у Островно корпус Остермана-Толстого стоит против конницы Мюрата.",
+      "provenance": [
+        {
+          "sourceId": "fondation-napol-on-napoleon-addd33",
+          "citationDetail": "запись «Battle of Saltanovka (23 July)»: корпус Раевского задержал Даву, и армия Багратиона двинулась к Смоленску",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fondation-napol-on-napoleon-addd33",
+          "citationDetail": "записи 25–27 июля: «On 25 July, Murat came across Ostermann-Tolstoy’s forces»; на следующий день — Коновницын; 27 июля Барклай оставил Витебск",
+          "certainty": "S"
+        }
+      ],
+      "points": 1000,
+      "difficulty": 2
+    }
+  ],
   "date": {
     "start": "1812-06-24",
     "precision": "day"

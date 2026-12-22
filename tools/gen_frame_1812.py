@@ -155,6 +155,25 @@ if os.path.exists(STD):
                     if x['provenance']['sourceId'] == sid and x['wording'] == wording: x['provenance'] = {'sourceId': sid, 'citationDetail': cite, 'certainty': 'V'}
                 continue
             have.append({'subject': 'история', 'wording': wording, 'provenance': {'sourceId': sid, 'citationDetail': cite, 'certainty': 'V'}})
+# the questions «Ставка главнокомандующего» (data/research/v74/quizzes_1789_1815.json, lane N): every chapter's own, in the order
+# they are asked; the right answer is what was decided, every wrong one shows the real course (CLAUDE.md §8), the provenance is the
+# scenes' own. The right answer's place among the options is a function of the question's id, so the film asks the same way each time.
+QUIZ = os.path.join(ROOT, 'data', 'research', 'v74', 'quizzes_1789_1815.json')
+if os.path.exists(QUIZ):
+    asked = {}
+    for x in json.load(open(QUIZ, encoding='utf-8'))['quizzes']:
+        wrong = [{'text': w, 'isCorrect': False, 'consequenceCaption': x['explanation']} for w in x['wrong']]
+        at = sum(map(ord, x['id'])) % (len(wrong) + 1)
+        opts = wrong[:at] + [{'text': x['right'], 'isCorrect': True}] + wrong[at:]
+        asked.setdefault(x['chapter'], []).append({
+            'id': x['id'], 'type': 'commander-choice', 'timeLimitSec': 25, 'question': x['question'],
+            'options': [{'id': '%s-%d' % (x['id'], i + 1), **o} for i, o in enumerate(opts)],
+            'explanation': x['explanation'], 'curiosityFact': x['curiosityFact'], 'provenance': x['provenance'],
+            'points': 1000, 'difficulty': x.get('difficulty', 1)})
+    unknown = set(asked) - {c['id'] for _, c in every}
+    if unknown: sys.exit('quizzes for unknown chapters: %s' % ', '.join(sorted(unknown)))
+    for _, c in every:
+        c['quizzes'] = [{k: q[k] for k in ('id', 'type', 'timeLimitSec', 'question', 'options', 'explanation', 'curiosityFact', 'provenance', 'points', 'difficulty')} for q in asked.get(c['id'], [])]
 def save(path, value, indent=2):
     with open(path, 'w', encoding='utf-8') as f: json.dump(value, f, ensure_ascii=False, indent=indent); f.write('\n')
 names = []
