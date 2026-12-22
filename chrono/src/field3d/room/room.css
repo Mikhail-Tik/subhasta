@@ -133,7 +133,7 @@
 .rm-epoch:hover, .rm-epoch-here { color: #d4af37; }
 .rm-epoch-here::before { background: #d4af37; }
 
-/* a wide screen: the scene's bar, its sheet and its steps in the film's glass (ChronoGlobe's sheets): radius 10 outside, 7 inside,
+/* a wide screen: the scene's bar, its sheet and its steps in the film's glass (the page's own sheets): radius 10 outside, 7 inside,
    what is on in a gold tint with gold type instead of a cream block, the hour in sans figures */
 @media (min-width:960px) and (min-height:551px){
   .rm-bar{gap:2px;padding:4px 6px;border-radius:10px;background:rgba(9,12,18,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}

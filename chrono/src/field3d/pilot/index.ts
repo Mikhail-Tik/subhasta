@@ -16,6 +16,7 @@ import { guide } from './guide';
 import './pilot.css';
 import { readFieldData } from '../fielddata';
 import { borrow, placeBuildError } from '../shared/borrow';
+import { PRODUCT_NAME } from '../../brand';
 
 function quarter(place: Place, plan: unknown) {
   const root = new THREE.Group();
@@ -71,7 +72,7 @@ export function mountParis(parent: HTMLElement, renderer: THREE.WebGLRenderer, p
 
 function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, plan: unknown, onFrame: (calls: number) => void, lifetime: AbortController) {
   const title = document.title;
-  document.title = 'Париж · 1789 | ChronoGlobe';
+  document.title = `Париж · 1789 | ${PRODUCT_NAME}`;
   const host = document.createElement('section');
   host.className = 'cg pg';
   parent.append(host);

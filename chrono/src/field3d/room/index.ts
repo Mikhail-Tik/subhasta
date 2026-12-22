@@ -30,6 +30,7 @@ import { buildOutdoors, seasonOf } from './nature';
 import { FEEL } from './props';
 import { planArrival } from './arrival';
 import { borrow, placeBuildError } from '../shared/borrow';
+import { PRODUCT_NAME } from '../../brand';
 
 /** The month and day of a scene's ISO date, the year allowed to be negative and expanded ('-000781-09-15': 782 BC). */
 export function partsOfDate(iso: string): { year: number; month: number; day: number } {
@@ -77,7 +78,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
 
 function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomScene, onFrame: (calls: number) => void, stops: Stop[], lifetime: AbortController) {
   const title = document.title;
-  document.title = `${data.title} · ${yearLabel(data.year)} | ChronoGlobe`;
+  document.title = `${data.title} · ${yearLabel(data.year)} | ${PRODUCT_NAME}`;
   const host = document.createElement('section');
   host.className = 'cg rm-host';
   host.style.cssText = 'position:absolute;inset:0;background:#07090d';

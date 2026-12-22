@@ -37,7 +37,7 @@ function restore(canvas: Uint8Array, loAt: number, hiAt: number, width: number, 
 }
 
 export async function readGridFile(buf: ArrayBuffer): Promise<GridFile> {
-  if (!isGridFile(buf)) throw new Error('not a ChronoGlobe grid file');
+  if (!isGridFile(buf)) throw new Error('not a grid file of this product (field3d/gridfile.ts)');
   const bytes: Uint8Array<ArrayBuffer> = new Uint8Array(buf), dv = new DataView(buf), latin = (a: number, b: number): string => String.fromCharCode(...bytes.subarray(a, b));
   let at = 8, width = 0, height = 0, head: ({ layers: GridLayer[] } & Record<string, unknown>) | null = null;
   const idat: Uint8Array<ArrayBuffer>[] = [];
