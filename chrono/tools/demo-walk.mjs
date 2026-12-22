@@ -6,6 +6,8 @@
      npm run pack && node tools/demo-walk.mjs                 serves ../docs itself
      CHROME_PATH=/path/to/chrome node tools/demo-walk.mjs     a browser of your own (else Playwright's)
      node tools/demo-walk.mjs --size 2560x1440                another screen
+     node tools/demo-walk.mjs --heap                          the walk, and at its end what fills the JS heap, by kind
+     HEAP_FILE=x.heapsnapshot node tools/demo-walk.mjs --heap  …and the snapshot itself (DevTools › Memory opens it: who holds what)
      node tools/demo-walk.mjs --part 2/3                      a third of the walk (the globe's load and the last check always
                                                               run): the parts together check what the whole does
 
@@ -27,7 +29,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const docs = join(here, '..', '..', 'docs');
 const part = (process.argv.includes('--part') ? process.argv[process.argv.indexOf('--part') + 1] : '1/1').split('/').map(Number);
 if (!(part[1] >= 1 && part[0] >= 1 && part[0] <= part[1])) throw new Error('--part wants i/n, 1 ≤ i ≤ n');
-const LONG_MS = 400, HEAP_MB = 60, SPARE_TEX = 16, FIRST_KB = 1500;   // FIRST_KB: tools/measure.mjs BUDGET.firstKb
+const LONG_MS = 400, HEAP_MB = 40, SPARE_TEX = 16, FIRST_KB = 1500;   // FIRST_KB: tools/measure.mjs BUDGET.firstKb
 const size = (process.argv.includes('--size') ? process.argv[process.argv.indexOf('--size') + 1] : '1920x1080').split('x').map(Number);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.mp4': 'audio/mp4', '.txt': 'text/plain; charset=utf-8' };
 
@@ -87,6 +89,21 @@ const inGroup = async (fn) => { group++; if (ours()) await fn(); };
 const gpu = () => page.evaluate(() => ({ ...window.__walk.live, canvases: document.querySelectorAll('canvas').length, hosts: document.querySelectorAll('.rm-host,.pg,.cg-in-field').length }));
 const heap = () => page.evaluate(() => { window.gc?.(); return Math.round(performance.memory.usedJSHeapSize / 1048576); });
 let base = null, baseHeap = 0;
+/* --heap: what fills the JS heap, by kind (a snapshot's objects summed by their constructor or kind, the 25 largest) */
+const heapByKind = async () => {
+  const cdp = await page.context().newCDPSession(page);
+  let text = '';
+  cdp.on('HeapProfiler.addHeapSnapshotChunk', (e) => { text += e.chunk; });
+  await cdp.send('HeapProfiler.takeHeapSnapshot', { reportProgress: false });
+  if (process.env.HEAP_FILE) (await import('node:fs')).writeFileSync(process.env.HEAP_FILE, text);
+  const snap = JSON.parse(text), f = snap.snapshot.meta.node_fields, types = snap.snapshot.meta.node_types[0];
+  const T = f.indexOf('type'), N = f.indexOf('name'), S = f.indexOf('self_size'), w = f.length, by = new Map();
+  for (let i = 0; i < snap.nodes.length; i += w) {
+    const type = types[snap.nodes[i + T]], name = type === 'object' || type === 'native' ? snap.strings[snap.nodes[i + N]] : `(${type})`;
+    const k = by.get(name) ?? [0, 0]; k[0] += snap.nodes[i + S]; k[1]++; by.set(name, k);
+  }
+  return [...by].sort((a, b) => b[1][0] - a[1][0]).slice(0, 25).map(([n, [b, c]]) => `${(b / 1048576).toFixed(1).padStart(6)} MB ${String(c).padStart(8)}  ${n.slice(0, 80)}`);
+};
 /* once a place is left, the GPU holds what the globe alone held (a little spare for the globe's own close relief, which comes and goes) */
 const leftClean = async (place) => {
   await settle(1500);
@@ -237,6 +254,7 @@ await step('back on the globe, still drawing', async () => {
 await step('the JS heap is back near the globe’s own', async () => {
   const mb = await heap();
   console.log(`        ${mb} MB now, ${baseHeap} MB with the globe alone`);
+  if (process.argv.includes('--heap')) for (const l of await heapByKind()) console.log(`        ${l}`);
   if (mb > baseHeap + HEAP_MB) throw new Error(`the JS heap grew ${mb - baseHeap} MB over the walk (budget ${HEAP_MB} MB)`);
 });
 

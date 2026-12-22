@@ -232,6 +232,9 @@ export class Director {
     for (const f of this.off) f();
     if (this.o.narrator) this.o.narrator.film = null;
     for (const c of ['cg-filming', ...Object.values(KIND_CLASS)]) this.o.host.classList.remove(c);
+    /* the page's ribbon in the titles' corner lives on after this film (one for the page): let it go, or its place in this
+       taken-down tree keeps every handler here, and with them the ground, its view and its relief, for the rest of the visit */
+    this.same.replaceChildren();
     this.root.remove();
   }
 
