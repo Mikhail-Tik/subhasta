@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **23 Dec 2026, night: ChronoGlobe — content audit fixes, C-17 (lane C, Claude).** `f4e2fd2`, `619da1b`, `49d2621`, `1ea033b`
+  (docs `c75b20b`, `f1f4c72`). Life dates read on page images: Eugène (Thomas 1873, pp. 299–300), Chichagov (RBS t. 22, pp. 422,
+  426); Kulnev's birth year as RBS t. 9 gives it (uncertain). Napoleon: one place a day at Borodino, one return to the Kremlin.
+  Chronicle: Russian-theatre days in both styles. Epoch atlas: Borodino → Moscow and Maloyaroslavets → Berezina passages start at the
+  chapters the line steps through; cause/effect lines without repeats (`gen_frame_1812.py`; test `exam-days`). C-17: «в этой сессии» →
+  «при проверке» in 12 scenes' source notes; Vienna 1759 «8 (19) августа». vitest 1070, walk clean (first screen 1449 KB).
 - **v91.6 (22 Dec 2026): ChronoGlobe — D-22, `measure` 2/3 green again** (Claude, «Скорость и код»; code `ff81d29d`, docs `254bbe76`).
   Four 1:1 scenes (Lomonosov, the Main Apothecary, Petrograd, Kyiv) «did not open» in `measure` 2/3, though each opens from its
   link in 9–11 s: the first page stayed on Borodino's ground at 1:1 and went on drawing it, and with the processor drawing (as
