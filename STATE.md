@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — the first minute moves (board A-1, lane A, Claude; code `1cfc29ab`, docs `59165d5e`).**
+  On a cold load the camera comes in toward Europe 1789 over 16 s from 2.4× the distance with a slight turn and tilt, then the
+  globe breathes a few degrees until 60 s. Play, scrub, drag, look, a battle or any camera move ends it and hands the offset to
+  the hand-ease, so the view settles without a jump. Off for prefers-reduced-motion, deep links (#) and automation (walk/tests);
+  `?intro` forces it. Lighting synchrony lines on the first screen is still open (globe ribbon/glow layer, not lane A).
 - **22 Dec 2026: ChronoGlobe — voices of the world in every 1812 chapter beyond Wellington (board N-5, lane N, Claude; code `ed25d029`, docs `507a433a`).**
   Seven new «В это же время» voices in `data/research/v70/epoch_1789_1815.json`, each read on the page images of its edition (V,
   original + «перевод редакции»): General Hull's proclamation to Canada (Sandwich, 12 Jul) and his surrender of Detroit (16 Aug) from
