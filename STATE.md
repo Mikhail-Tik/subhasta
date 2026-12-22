@@ -18,6 +18,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **F-12 (22 Dec 2026): the product's name comes from one line (BOARD F-12; codex-fable).** `211549a`, docs `47fd523`. The titles of a
+  1:1 scene and of the Paris pilot are written with `PRODUCT_NAME` (`brand.ts`); an error text in `field3d/gridfile.ts` and a
+  comment in `room.css` that spelt the name are reworded. `tests/brand.test.ts`: the name is spelt in `brand.ts` and in no other
+  file of `chrono/src` — a rename is one line. tsc, vitest 1007, pack, walk clean (14 steps).
 - **F-11 (22 Dec 2026): the doors of a ground — the 1:1 scenes that stand on a town are entered from its ground (BOARD F-11;
   codex-fable).** `29c4e0a`, docs `28c839d`. On an open ground the page marks every 1:1 scene of the time machine that stands
   inside the ground's square in the ground's own year: on Moscow of 1812 — «Совет в Филях», «Поклонная гора», «Петровский

@@ -538,7 +538,7 @@
   возврата к списку мест, по кривой.
 
 ### F-12 P2 Название продукта в заголовках сцены и пилота — из `PRODUCT_NAME` (находка K-08)
-- status: claimed
+- status: done · `211549a` (сборка — `47fd523`)
 - owner: codex-fable · 2026-12-22 UTC
 - branch: `codex-fable/F-12-one-name`
 - files: `field3d/room/index.ts`, `field3d/pilot/index.ts`; ещё по одной строке в `field3d/gridfile.ts` (текст ошибки) и
