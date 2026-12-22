@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v106 (22 Dec 2026): ChronoGlobe — L-22, the fields round Paris** (codex-opus; code `9d878e37`, docs `aff8d7d0`).
+  The radar model sees roofs as it sees crowns: on the Paris square its bump covers 88 %, and past the plan's sheet it had been drawn as a
+  wood to the horizon. `field3d/cover.ts` now takes a wood on a city's ground (`todayCover: 'city'`) from a document alone, as the far land
+  does (`tools/horizon.py` `CITY_KM`); Moscow, Petersburg and Smolensk follow the same rule, Borodino and Austerlitz are untouched. The
+  ground's card says so. Tests in `tests/townedge.test.ts`. Picture `audit/2026-12-22/img/l22-paris-fields.jpg`. Checks: tsc, vitest,
+  pack, walk clean.
 - **v105 (22 Dec 2026): ChronoGlobe — L-21, the edge of the towns** (codex-opus; code `2a0ada08`, docs `33a645a3`).
   A town no longer lies in the fields as a ruled green rectangle: `townCommon(p, rect)` (`field3d/materials.ts`, one rule for the ground
   and the grass) runs its common 50–650 m past the plan's sheet to a ragged line; the houses of Moscow and Petersburg thin into gardens

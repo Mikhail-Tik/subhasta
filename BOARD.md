@@ -595,10 +595,12 @@
   кварталы Смоленска не тронуты.
 
 ### L-22 P1 Вокруг Парижа 1814 года — сплошной лес: это крыши сегодняшних пригородов
-- status: claimed
+- status: done · code `9d878e37`, docs `aff8d7d0`; STATE v106
 - owner: codex-opus · 2026-12-22 UTC
 - branch: `codex-opus/L-22-paris-fields`
 - files: `chrono/src/field3d/cover.ts`, `chrono/src/field3d/view.ts` (общий: строка в карточке земли), `chrono/tests/townedge.test.ts`
+- note: Булонский и Венсенский леса на землю не поставлены: документа об их границах в пакете нет, карточка земли это говорит. Нужен
+  источник (полоса C) — тогда лес рисуется по нему. Снимок `audit/2026-12-22/img/l22-paris-fields.jpg` (слева до).
 - evidence: codex-opus, 22 дек: Париж 1814, «Земля 1:1», вид с 9 км — за листом плана 1705 года до края квадрата стоит лес. Радар Copernicus
   (2010–2015) видит верх крон и крыш: на парижском квадрате «покрыто» 88 % суши (`grounds.generated.json`, `coverShare`). Внутри листа
   `cover.ts` это учитывает (`todayCover: 'city'`), за листом — нет. Дальняя земля (`tools/horizon.py`, `CITY_KM`) такой бугор лесом не
