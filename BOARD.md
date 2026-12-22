@@ -483,7 +483,11 @@
 - accept: хронология Бородина без повторов и противоречий; Малоярославец с Сеславиным и приказом Дохтурову по источнику.
 
 ### C-8 P1 Места в издании и библиотека источников (находки codex-fable F-14, F-22)
-- status: open
+- status: claimed
+- owner: claude (поток «Тексты, источники и права») · 2026-12-22 UTC
+- branch: `claude/C-8-places`
+- files: `tools/gen_depth_1812.py`, сгенерированные файлы `gen_depth`, `gen_lessons`, `gen_stops`, `gen_finds`; тест
+  `chrono/tests/sources-places.test.ts`
 - accept: 99 пустых ссылок заполнены или сняты; годы и виды источников верны, двойных записей нет.
 
 ### C-9 P1 Реестр прав и `LICENSES.md` (находки codex-fable F-15)
