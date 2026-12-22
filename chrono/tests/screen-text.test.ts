@@ -85,6 +85,14 @@ describe('экранный текст эпохи 1812', () => {
     expect(bad.map(show)).toEqual([]);
   });
 
+  it('подпись портрета в карточке — по-русски', () => {
+    const bad = load('people').flatMap((p) => {
+      const q = p.portrait as Record<string, string> | undefined;
+      return q ? (['title', 'maker', 'collection', 'date'] as const).filter((k) => latin(q[k] ?? '').length > 0).map((k) => `${String(p.id)}/${k}: ${q[k]}`) : [];
+    });
+    expect(bad).toEqual([]);
+  });
+
   it('сторож действительно ловит нарушение', () => {
     const probe: Hit[] = [];
     scan('probe', 'x', { text: 'Пересказ по БРЭ', role: 'général', provenance: { citationDetail: 'Not in text' } }, '', probe);

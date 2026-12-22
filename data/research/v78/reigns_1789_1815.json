@@ -1728,5 +1728,38 @@
   "Год выхода томов AR за 1789, 1792, 1807, 1808, 1811 по титульному листу не сверен (в editions.year стоит год тома); тома за 1809 и 1810 напечатаны в 1811 и 1812 гг.",
   "side: всем новым лицам дано «civil». Георг III (до 1811) воевал с Францией, но в 1807–1811 Британия формально воевала и с Россией; Швеция и Порта в 1789–1809 воевали с Россией. Ни один не стоит однозначно на стороне fr/ru в смысле картриджа 1812 г. — решение за редакцией.",
   "Резиденция Вашингтона указана Филадельфия (по заданию); он вступил в должность в Нью-Йорке (Richardson, с. 41), это отражено в role_ru."
+ ],
+ "amend": [
+  {
+   "id": "napoleon",
+   "born": "15 августа 1769, Аяччо, Корсика",
+   "died": "5 мая 1821, остров Святой Елены",
+   "life_sources": [
+    {
+     "edition": "thomas-1873",
+     "page": "с. 389",
+     "flag": "V",
+     "quote": "Napoleon I., Emperor of the French, the greatest general of modern times, was born at Ajaccio, in Corsica, August 15, 1769."
+    },
+    {
+     "edition": "thomas-1873",
+     "page": "с. 394",
+     "flag": "V",
+     "quote": "After an imprisonment of nearly six years, he died, of cancer of the stomach, May 5, 1821."
+    }
+   ]
+  },
+  {
+   "id": "alexander-i",
+   "died": "19 ноября (1 декабря) 1825, Таганрог",
+   "life_sources": [
+    {
+     "edition": "thomas-1873",
+     "page": "с. 87",
+     "flag": "V",
+     "quote": "He died without issue, at Taganrog, on the 1st of December, 1825, and was succeeded by his brother Nicholas."
+    }
+   ]
+  }
  ]
 }

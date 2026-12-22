@@ -264,9 +264,9 @@ for x in R53.get('persons', []) + R71.get('persons', []) + R73.get('persons', []
         rec['provenance'] += [cite53([q]) for q in x['role_sources'][1:] + x['life_sources']]
     people.append(rec); ids.add(rec['id'])
     if x.get('stops'): stops_of[x['id']] = stops53(x['stops'])
-for x in R73.get('amend', []):
+for x in R73.get('amend', []) + R78.get('amend', []):
     rec = next((r for r in people if r['id'] == x['id']), None)
-    if rec is None: raise SystemExit('v73 amend: no person %s' % x['id'])
+    if rec is None: raise SystemExit('v73/v78 amend: no person %s' % x['id'])
     for k, f, n in (('born', 'born', 140), ('died', 'died', 140), ('rank_ru', 'rank', 160)):
         if x.get(k): rec[f] = cut(x[k], n)
     if x.get('role_ru') and x.get('role_sources'):

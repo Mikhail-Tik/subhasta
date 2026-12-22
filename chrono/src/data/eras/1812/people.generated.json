@@ -367,15 +367,15 @@
    }
   ],
   "portrait": {
-   "maker": "George Dawe (Джордж Доу)",
-   "title": "Портрет генерала Петра Багратиона (1765–1812)",
-   "collection": "Государственный Эрмитаж (The State Hermitage Museum)",
+   "maker": "Джордж Доу",
+   "title": "Портрет генерала Петра Багратиона",
+   "collection": "Государственный Эрмитаж",
    "provenance": {
     "sourceId": "gosudarstvennyi-ermitazh-zap-111e9f",
-    "citationDetail": "oil on canvas, w700 x h625 mm; инвентарный номер в записи не указан; название в записи музея: «Portrait of General Pyotr Bagration (1765-1812)»",
+    "citationDetail": "oil on canvas, w700 x h625 mm; инвентарный номер в записи не указан; название в записи музея: «Portrait of General Pyotr Bagration (1765-1812)»; годы жизни в названии музея (1765) расходятся с датой рождения карточки и на экран не идут; дата в записи музея: «No later than 1825»; автор в записи музея: «George Dawe»; собрание в записи музея: «The State Hermitage Museum»",
     "certainty": "S"
    },
-   "date": "No later than 1825",
+   "date": "не позднее 1825",
    "url": "https://artsandculture.google.com/asset/ygHN86tiCCQx4g"
   },
   "provenance": [
@@ -2532,8 +2532,8 @@
   "short": "Наполеон I",
   "side": "coalition",
   "nameOriginal": "Napoléon Ier (Napoléon Bonaparte)",
-  "born": "1769, Аяччо, Корсика",
-  "died": "1821, остров Святой Елены",
+  "born": "15 августа 1769, Аяччо, Корсика",
+  "died": "5 мая 1821, остров Святой Елены",
   "rank": "император французов, король Италии; главнокомандующий Великой армией",
   "role": "Во главе Великой армии 12–13 (24) июня перешёл Неман, 28 июня вошёл в Вильну, стоял в Витебске и Смоленске; 7 сентября дал сражение при Бородине и 14 сентября вступил в Москву. 19 октября выступил из Москвы; после переправы через Березину 23 ноября (5 декабря) оставил армию в Сморгони и 18 декабря прибыл в Париж.",
   "roleProvenance": {
@@ -2584,6 +2584,16 @@
     "sourceId": "fondation-napol-on-sost-ir-n-07180b",
     "citationDetail": "статья целиком (у веб-страницы нет страниц)",
     "certainty": "S"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 389: «Napoleon I., Emperor of the French, the greatest general of modern times, was born at Ajaccio, in Corsica, August 15, 1769.»",
+    "certainty": "V"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 394: «After an imprisonment of nearly six years, he died, of cancer of the stomach, May 5, 1821.»",
+    "certainty": "V"
    }
   ],
   "stops": [
@@ -3355,7 +3365,7 @@
   "short": "Александр I",
   "side": "russia",
   "born": "12 (23) декабря 1777, Санкт-Петербург",
-  "died": "1825, Таганрог",
+  "died": "19 ноября (1 декабря) 1825, Таганрог",
   "rank": "император всероссийский",
   "role": "В мае 1812 г. заключил мир с Турцией. Был при 1-й армии в Дрисском лагере и в Полоцке 7 (19) июля покинул её; 8 (20) августа утвердил М. И. Кутузова главнокомандующим. Проявил непреклонную решимость перед лицом вторжения; 23 декабря (н. ст.) въехал в Вильну.",
   "roleProvenance": {
@@ -3368,6 +3378,11 @@
     "sourceId": "francis-ley-trans-l-s-fondat-b1975b",
     "citationDetail": "статья целиком (у веб-страницы нет страниц); «23 December, 1777»",
     "certainty": "S"
+   },
+   {
+    "sourceId": "j-thomas-072b0f",
+    "citationDetail": "с. 87: «He died without issue, at Taganrog, on the 1st of December, 1825, and was succeeded by his brother Nicholas.»",
+    "certainty": "V"
    }
   ],
   "stops": [
