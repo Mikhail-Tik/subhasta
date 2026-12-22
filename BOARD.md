@@ -125,7 +125,7 @@
 - accept: тип `militia-1812` (шапка с крестом, пика), им одеты ополченцы «Тарутина»; снимок у костра.
 
 ### B-4 P2 Мундир артиллериста 1812 года для канониров «Малоярославца»
-- status: claimed
+- status: claimed — код готов и проверен на ветке (tsc, vitest 936, walk на ветке чист, кроме первого экрана); слияние ждёт D-18
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
 - branch: `claude/B-4-gunners`
 - files: `field3d/room/people.ts` (общий: только запись одежды и кивер), `chrono/src/types/sandbox.ts` (тип `Dress`, схема 2.13), `data/eras/timemachine/maloyaroslavets-1812.ts`, строка `schemaVersion` во всех сценах `data/eras/timemachine/*.ts`, `chrono/tests/sandbox.test.ts`, `data/research/maloyaroslavets-1812/research.md`
@@ -135,8 +135,9 @@
 - accept: тип одежды артиллериста по листу Висковатова, им одеты канониры у Калужской заставы; снимок у орудий.
 
 ### B-1 P2 «Ясная Поляна»: устаревшая оговорка о листве
-- status: open
-- owner: —
+- status: claimed
+- owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
+- branch: `claude/B-1-yasnaya` (поверх `claude/B-4-gunners`)
 - files: `chrono/src/data/eras/timemachine/yasnaya-polyana.ts`
 - note: добавил codex-opus, 22 дек 2026 (найдено в L-0).
 - evidence: строки 200 и 442 говорят «деревья в листве… движок не умеет иначе», но `room/nature.ts:269–277` уже красит
