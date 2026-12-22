@@ -24,6 +24,7 @@ describe('the view through a window', () => {
     const of = (id: string) => { const s = all.find((x) => x.id.startsWith(id))!; return seasonOf(s.date, s.lat); };
     expect(of('lomonosov').season).toBe('bare'); expect(of('mendeleev').season).toBe('bare');
     expect(of('yasnaya').season).toBe('autumn'); expect(of('dostoevsky').season).toBe('leaf');
+    expect(of('pushkin').season).toBe('bare'); expect(of('petrograd').season).toBe('bare'); expect(of('tarutino').season).toBe('autumn');
     expect(readFileSync('src/field3d/room/index.ts', 'utf8')).toMatch(/seasonOf\(data\.date, data\.lat\)/);
   });
   it('the pane is given the season, the sun, both horizons and the scene’s clock', () => {

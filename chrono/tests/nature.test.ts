@@ -60,7 +60,16 @@ describe('groves: seasons and trees', () => {
     expect(seasonOf('1755-01-25', 55).season).toBe('bare');
     expect(seasonOf('1755-07-25', 55).season).toBe('leaf');
     expect(seasonOf('1755-07-25', -34).season).toBe('bare');
-    expect(seasonOf('-000781-09-15', 40).season).toBe('autumn');
+    /* B-19: the latitude moves the dates — the south turns later in the autumn and leafs earlier in the spring */
+    expect(seasonOf('-000781-09-15', 40).season).toBe('leaf');
+    expect(seasonOf('-000781-11-15', 40).season).toBe('autumn');
+    expect(seasonOf('1825-11-19', 57.06).season).toBe('bare');          // Mikhailovskoe, 7 (19) November 1825
+    expect(seasonOf('1825-11-19', 41.9).season).toBe('autumn');         // Rome on the same day
+    expect(seasonOf('0090-12-20', 41.9).season).toBe('bare');
+    expect(seasonOf('1812-10-05', 55.16).k).toBeGreaterThan(0.9);       // Tarutino: the gold of early October
+    expect(seasonOf('1812-09-13', 55.74).k).toBeLessThan(0.5);          // Fili: the first yellow
+    expect(seasonOf('1755-04-20', 55.75).season).toBe('bare');          // Moscow before the buds break
+    expect(seasonOf('1755-04-20', 41.9).season).toBe('leaf');           // Rome already in leaf
   });
   for (const tree of TREES) it(`${tree}: builds in every season, about its height, a light geometry`, () => {
     for (const season of ['leaf', 'autumn', 'bare'] as const) {

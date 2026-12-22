@@ -53,14 +53,25 @@ const LEAF: Record<Tree, [number, number]> = {
 const EVERGREEN = new Set<Tree>(['pine', 'spruce', 'cypress', 'stone-pine', 'olive']);
 
 export type Season = 'leaf' | 'autumn' | 'bare';
-/** The season of the trees on a scene's date: autumn September to November (turning by degrees), bare December to March; the
- *  southern hemisphere half a year on. `k` is how far the autumn has come (0..1). */
+/** The season of the trees on a scene's date and latitude (B-19). The leaves turn, fall and come back by the day of the year, and the
+ *  dates move with the latitude: the north turns early and leafs late, the south the other way. At 57° N (the Pskov country) the
+ *  woods begin to turn at the end of August, are all turned by about 1 October and bare by about 23 October (Old Style the 11th); each
+ *  degree south puts the autumn some 3.2 days later and the spring some 3 days earlier, so Moscow is bare by the end of October, Kyiv
+ *  by mid-November, Rome by mid-December. Full leaf at 55° N comes about 8 May, the buds break some 18 days before it (bare until
+ *  then). The southern hemisphere is half a year on. `k` is how far the autumn has come (0..1); `month` is the calendar month of the
+ *  date (the windfall under the trees reads it). A rule of thumb for European woods (birch, lime, oak), not a record of any year. */
 export function seasonOf(dateIso: string, lat: number): { season: Season; k: number; month: number } {
-  const m = /^[+-]?\d+-(\d\d)/.exec(dateIso);
-  let month = m ? Number(m[1]) : 6;
-  if (lat < 0) month = ((month + 5) % 12) + 1;
-  if (month === 12 || month <= 3) return { season: 'bare', k: 1, month };
-  if (month >= 9) return { season: 'autumn', k: month === 9 ? 0.35 : month === 10 ? 0.8 : 1, month };
+  const m = /^([+-]?\d+)-(\d\d)-(\d\d)/.exec(dateIso);
+  const month = m ? Number(m[2]) : 6;
+  const day = m ? Number(m[3]) : 21;
+  const DAYS = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+  let doy = (DAYS[month - 1] ?? 172) + day;
+  if (lat < 0) doy = ((doy + 182 - 1) % 365) + 1;
+  const a = Math.min(Math.max(Math.abs(lat), 35), 66);
+  const bare = 296 + (57 - a) * 3.2, turned = bare - 22, turning = bare - 58;
+  const leaf = 128 + (a - 55) * 3, buds = leaf - 18;
+  if (doy >= bare || doy < buds) return { season: 'bare', k: 1, month };
+  if (doy >= turning) return { season: 'autumn', k: Math.min(1, (doy - turning) / (turned - turning)), month };
   return { season: 'leaf', k: 0, month };
 }
 
