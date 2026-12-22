@@ -913,8 +913,8 @@ export class FieldView {
         if (k === 's' || k === 'arrowdown') { rig.wx -= fx * run * dt; rig.wz -= fz * run * dt; }
         if (k === 'a') { rig.wx -= -fz * run * dt; rig.wz -= fx * run * dt; }
         if (k === 'd') { rig.wx += -fz * run * dt; rig.wz += fx * run * dt; }
-        if (k === 'arrowleft' || k === 'q') rig.wb -= 50 * dt;
-        if (k === 'arrowright' || k === 'e') rig.wb += 50 * dt;
+        if (k === 'arrowleft') rig.wb -= 50 * dt;
+        if (k === 'arrowright') rig.wb += 50 * dt;
       }
       /* the town's houses and walls: one does not walk through them (a raised eye — a belfry, a bridge — is not held) */
       if (this.city && rig.eye < 4) { const q = this.city.collide(rig.wx, rig.wz, 0.45); rig.wx = q.x; rig.wz = q.z; }
@@ -923,13 +923,12 @@ export class FieldView {
       at.set(want.x + Math.sin(b) * Math.cos(t) * 60, want.y + Math.sin(t) * 60, want.z - Math.cos(b) * Math.cos(t) * 60);
     } else {
       /* over the field the keys move what the camera looks at for as long as they are held (no steps): the farther the eye, the
-         faster; Shift hurries, Q and E turn */
+         faster; Shift hurries (a drag turns) */
       if (this.keys.size && !this.tactics && dt < SNAP) {
         const b0 = rig.bearing * D2R, s = rig.dist * (this.keys.has('shift') ? 1.5 : 0.5) * dt, fx = Math.sin(b0), fz = -Math.cos(b0);
         const fwd = Number(this.keys.has('w') || this.keys.has('arrowup')) - Number(this.keys.has('s') || this.keys.has('arrowdown'));
         const side = Number(this.keys.has('d') || this.keys.has('arrowright')) - Number(this.keys.has('a') || this.keys.has('arrowleft'));
         rig.tx += (fx * fwd - fz * side) * s; rig.tz += (fz * fwd + fx * side) * s;
-        rig.bearing += (Number(this.keys.has('e')) - Number(this.keys.has('q'))) * 60 * dt;
         this.clamp();
       }
       const b = rig.bearing * D2R, e = rig.pitch * D2R;
@@ -2035,7 +2034,7 @@ export class FieldView {
       if (this.rig.mode === 'orbit' && !this.tactics && !this.shotPose && !this.film?.directing) { this.stand(); e.stopPropagation(); e.preventDefault(); return; }
     }
     /* the walker's keys (field3d/shared/eye.ts): steps, turns, Shift to run; in a flight Space and C for height */
-    if (!typing && this.walkerOn && (/^(Key[WASDQEC]|Arrow(Left|Right|Up|Down)|ShiftLeft|ShiftRight)$/.test(e.code) || (e.code === 'Space' && this.walker!.flying))) {
+    if (!typing && this.walkerOn && (/^(Key[WASDC]|Arrow(Left|Right|Up|Down)|ShiftLeft|ShiftRight)$/.test(e.code) || (e.code === 'Space' && this.walker!.flying))) {
       e.stopPropagation(); this.tell('key:keydown', e); return;
     }
     /* the film's own keys (space, Home, End: play and jump the film) wait while the ground is open; a focused control keeps
@@ -2050,7 +2049,8 @@ export class FieldView {
       return;
     }
     if (k === 'pagedown' || k === 'pageup') { e.stopPropagation(); e.preventDefault(); this.o.phase?.(k === 'pagedown' ? 1 : -1); return; }
-    if (!['w', 'a', 's', 'd', 'q', 'e', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift'].includes(k)) return;
+    /* E is the hand's key in every place: neither Q nor E turns the camera (a drag does) */
+    if (!['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift'].includes(k)) return;
     /* held, on the ground and over the field alike: the camera moves for as long as the key is down (steer), and the hand's
        own move ends a hop under way */
     this.keys.add(k); this.hop = null;

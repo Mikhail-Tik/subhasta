@@ -10,7 +10,7 @@
    raised so that the path rises gently in its middle and comes down to the eye's height — never higher than the place allows.
    Looking at a thing: an orbit about it, turned by a drag, its radius by the wheel, every quantity eased by a spring.
    Flight (F): the eye rises on a spring from 1.7 m to a bird's height (flightHeight), flies where one looks (W/S, A/D, Space up,
-   C down, the wheel for height), and F again brings it down on the same spring to 1.7 m where it is. A click on the ground walks
+   C down, the wheel for height; the arrows ← → and a drag turn — E is the hand's key, a thing taken up), and F again brings it down on the same spring to 1.7 m where it is. A click on the ground walks
    the eye there.
    The eye never jumps: its position is only ever integrated (CLAUDE.md §3). The page's part — the keys' target, the reader's wish
    for less motion, the clock — comes in as EyeHost, so the eye runs the same in a test without a page. */
@@ -216,7 +216,8 @@ export function createEye(canvas: HTMLCanvasElement, signal: AbortSignal, host: 
   host.keys.addEventListener('keydown', (e: KeyboardEvent) => {
     if (e.ctrlKey || e.metaKey || e.altKey || (e.target as Element)?.closest('input,select,textarea,dialog,[contenteditable]')) return;
     if (glides.length) hurry = 5;
-    if (/^(Key[WASDQEC]|Space|PageUp|PageDown|Arrow(Left|Right|Up|Down)|ShiftLeft|ShiftRight)$/.test(e.code)) {
+    /* E is the hand's key in every place (a thing taken up): the eye leaves it alone; the arrows and a drag turn */
+    if (/^(Key[WASDC]|Space|PageUp|PageDown|Arrow(Left|Right|Up|Down)|ShiftLeft|ShiftRight)$/.test(e.code)) {
       keys.add(e.code);
       goal = null;
       /* the walking keys are the scene's alone (as in the Paris pilot): S must not open the reading room under it, nor the
@@ -430,7 +431,7 @@ export function createEye(canvas: HTMLCanvasElement, signal: AbortSignal, host: 
       let walking = false;
       if (!path && !orbit && flying && !frozen) {
         /* a flight: where one looks, faster the higher one is; the height on its own spring */
-        wantYaw += (down('KeyQ', 'ArrowLeft') - down('KeyE', 'ArrowRight')) * 1.6 * dt;
+        wantYaw += (down('ArrowLeft') - down('ArrowRight')) * 1.6 * dt;
         const boost = keys.has('ShiftLeft') || keys.has('ShiftRight') ? 2.5 : 1;
         const speed = Math.min(36, 3 + 0.4 * Math.max(0, pos.y - eyeY())) * boost;
         const fwd = down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown') + speedZ, side = down('KeyD') - down('KeyA');
@@ -457,7 +458,7 @@ export function createEye(canvas: HTMLCanvasElement, signal: AbortSignal, host: 
         moving = true;
         walking = Math.hypot(vx.v, vz.v) > 0.05;
       } else if (!path && !orbit && !frozen) {
-        wantYaw += (down('KeyQ', 'ArrowLeft') - down('KeyE', 'ArrowRight')) * 1.6 * dt;
+        wantYaw += (down('ArrowLeft') - down('ArrowRight')) * 1.6 * dt;
         const run = keys.has('ShiftLeft') || keys.has('ShiftRight') ? 3.2 : 1.4;
         const fwd = down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown') + speedZ, side = down('KeyD') - down('KeyA');
         const c = Math.cos(yaw), s = Math.sin(yaw);

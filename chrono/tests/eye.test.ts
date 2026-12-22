@@ -39,7 +39,9 @@ function stand(terrain: Terrain, reduced = false) {
     fire('canvas:pointermove', { pointerId: 1, clientX: 500 + dx, clientY: 500 + dy });
     fire('canvas:pointerup', { pointerId: 1 }); fire('canvas:lostpointercapture', { pointerId: 1 });
   };
-  return { eye, pos, run, place, drag, key: (code: string, down: boolean) => fire(down ? 'keydown' : 'keyup', { code }) };
+  /* an event as the test made it, to the eye's own listeners */
+  const tell = (type: string, e: unknown) => { for (const f of heard[type] ?? []) f(e); };
+  return { eye, pos, run, place, drag, tell, key: (code: string, down: boolean) => fire(down ? 'keydown' : 'keyup', { code }) };
 }
 
 /* a hillside rising to the north (−z), a long wall across it at z = −20, open sky to 120 m */
@@ -205,6 +207,26 @@ describe('a scene\'s space as the eye knows a place (field3d/room/camera.ts)', (
     expect(t.hold(0, -7.5, EYE, 'walk')).not.toEqual([0, -7.5]);
     expect(t.hold(0, -7.5, 12, 'fly')).toEqual([0, -7.5]);          /* over the roof: nothing in the way */
     expect(t.hold(0, -7.5, EYE, 'walk', false)).toEqual([0, -7.5]);   /* the limits only: what stands there is left out */
+  });
+});
+
+describe('the hand\'s key (E) is not the eye\'s', () => {
+  it('E and Q neither turn the eye nor are taken from the place; the arrows turn', () => {
+    const s = stand(hill);
+    s.place(0, 0);
+    const yaw0 = s.eye.yaw;
+    let prevented = 0;
+    const press = (code: string) => {
+      const e = { code, preventDefault() { prevented++; }, stopImmediatePropagation() { prevented++; }, target: null, ctrlKey: false, metaKey: false, altKey: false };
+      s.tell('keydown', e); s.run(1); s.tell('keyup', e);
+    };
+    press('KeyE'); press('KeyQ');
+    expect(prevented).toBe(0);                                       /* the scene's own handler gets E: a thing goes into the hand */
+    expect(Math.abs(s.eye.yaw - yaw0)).toBeLessThan(1e-6);
+    press('ArrowRight');
+    expect(prevented).toBeGreaterThan(0);
+    s.run(1);
+    expect(s.eye.yaw).toBeLessThan(yaw0 - 0.5);                       /* to the right: the turn about the vertical falls */
   });
 });
 

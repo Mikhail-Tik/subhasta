@@ -589,7 +589,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     if (e.key === 'Escape' && inHand) { putBack(); ui.show(state, holding, inHand); return; }
     if (e.key === 'Escape' && holding) { holding = ''; eye.release(); commit(state, false); }
     if (e.code === 'KeyF' && !e.ctrlKey && !e.metaKey && !holding) { const up = eye.toggleFly(); ui.setFlying(up); dirty = true; }
-    if (e.code === 'KeyH' && holding) { if (inHand) putBack(); else toHand(); ui.show(state, holding, inHand); }
+    /* E: the thing one looks at goes into the hand, and back (the author's choice of 22 Dec; H is the projector's key everywhere) */
+    if (e.code === 'KeyE' && !e.ctrlKey && !e.metaKey && holding) { if (inHand) putBack(); else toHand(); ui.show(state, holding, inHand); }
   }, { signal });
 
   const points = new Map<string, { x: number; y: number; visible: boolean; seen: boolean; glow: number }>();

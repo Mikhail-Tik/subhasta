@@ -254,7 +254,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     steps.setAttribute('aria-label', 'Что сделать с предметом');
     const look = button('', 'Наблюдать', 'Рассмотреть на месте', () => { if (inHand) ops.hand(); });
     look.setAttribute('aria-pressed', String(!inHand));
-    const take = button('', 'Взять в руки · H', 'Взять в руки и покрутить', () => { if (!inHand) ops.hand(); });
+    const take = button('', 'Взять в руки · E', 'Взять в руки и покрутить (клавиша E)', () => { if (!inHand) ops.hand(); });
     take.setAttribute('aria-pressed', String(inHand));
     steps.append(look);
     if (!heavy.has(item.id)) steps.append(take);
