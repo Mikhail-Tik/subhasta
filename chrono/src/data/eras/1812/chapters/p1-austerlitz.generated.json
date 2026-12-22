@@ -322,6 +322,47 @@
       "difficulty": 1
     },
     {
+      "id": "quiz-austerlitz-trafalgar",
+      "type": "commander-choice",
+      "timeLimitSec": 25,
+      "question": "21 октября 1805 года, мыс Трафальгар. У Нельсона 27 линейных кораблей против 33 французских и испанских. Чем кончается бой?",
+      "options": [
+        {
+          "id": "quiz-austerlitz-trafalgar-1",
+          "text": "Флоты расходятся без победителя",
+          "isCorrect": false,
+          "consequenceCaption": "Англичане захватывают и уничтожают 18 кораблей противника, но Нельсон погибает в бою."
+        },
+        {
+          "id": "quiz-austerlitz-trafalgar-2",
+          "text": "Нельсон отступает в Гибралтар",
+          "isCorrect": false,
+          "consequenceCaption": "Англичане захватывают и уничтожают 18 кораблей противника, но Нельсон погибает в бою."
+        },
+        {
+          "id": "quiz-austerlitz-trafalgar-3",
+          "text": "18 кораблей противника взяты или уничтожены, но Нельсон убит",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Англичане захватывают и уничтожают 18 кораблей противника, но Нельсон погибает в бою.",
+      "curiosityFact": "Пуля настигла Нельсона на борту его «Виктори» в 13:15, а умер он в 16:30.",
+      "provenance": [
+        {
+          "sourceId": "hr-trafalgar",
+          "citationDetail": "у франко-испанского флота «33 линейных корабля»; «Англичане захватили и уничтожили 18 кораблей противника»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "rmg-trafalgar",
+          "citationDetail": "британских линейных кораблей 27; Нельсон «was shot onboard Victory at 1.15pm and died at 4.30pm»",
+          "certainty": "S"
+        }
+      ],
+      "points": 1000,
+      "difficulty": 2
+    },
+    {
       "id": "quiz-austerlitz-pratzen",
       "type": "commander-choice",
       "timeLimitSec": 25,

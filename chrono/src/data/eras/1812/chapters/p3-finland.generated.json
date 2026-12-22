@@ -431,6 +431,42 @@
       "difficulty": 1
     },
     {
+      "id": "quiz-finland-wagram",
+      "type": "commander-choice",
+      "timeLimitSec": 25,
+      "question": "6 июля 1809 года, Ваграм под Веной. Наполеон сводит пушки гвардии, Итальянской армии и баварцев Вреде в одну «большую батарею». Сколько в ней орудий?",
+      "options": [
+        {
+          "id": "quiz-finland-wagram-1",
+          "text": "40",
+          "isCorrect": false,
+          "consequenceCaption": "В «большой батарее» при Ваграме 112 орудий — из гвардии, Итальянской армии и баварского корпуса Вреде."
+        },
+        {
+          "id": "quiz-finland-wagram-2",
+          "text": "112",
+          "isCorrect": true
+        },
+        {
+          "id": "quiz-finland-wagram-3",
+          "text": "300",
+          "isCorrect": false,
+          "consequenceCaption": "В «большой батарее» при Ваграме 112 орудий — из гвардии, Итальянской армии и баварского корпуса Вреде."
+        }
+      ],
+      "explanation": "В «большой батарее» при Ваграме 112 орудий — из гвардии, Итальянской армии и баварского корпуса Вреде.",
+      "curiosityFact": "Ваграм стал крупнейшим сражением в истории на то время.",
+      "provenance": [
+        {
+          "sourceId": "fn-wagram",
+          "citationDetail": "«112 guns, drawn from the Guard, the Army of Italy and Wrede’s Bavarians»; «had been the largest battle in history at that time»",
+          "certainty": "S"
+        }
+      ],
+      "points": 1000,
+      "difficulty": 1
+    },
+    {
       "id": "quiz-finland-ice",
       "type": "commander-choice",
       "timeLimitSec": 25,

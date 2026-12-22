@@ -545,6 +545,47 @@
       "difficulty": 1
     },
     {
+      "id": "quiz-vienna-waterloo",
+      "type": "commander-choice",
+      "timeLimitSec": 25,
+      "question": "18 июня 1815 года, Ватерлоо. Ночью прошла гроза. Наполеон хочет атаковать с утра. Что его задерживает?",
+      "options": [
+        {
+          "id": "quiz-vienna-waterloo-1",
+          "text": "Туман над полем до полудня",
+          "isCorrect": false,
+          "consequenceCaption": "Атаку ждут до 11 утра, пока просохнет размокшая от дождя земля. Вскоре после полудня Наполеон видит вдали прусские войска."
+        },
+        {
+          "id": "quiz-vienna-waterloo-2",
+          "text": "Размокшая земля: атаку ждут до 11 утра",
+          "isCorrect": true
+        },
+        {
+          "id": "quiz-vienna-waterloo-3",
+          "text": "Опоздание гвардии к началу боя",
+          "isCorrect": false,
+          "consequenceCaption": "Атаку ждут до 11 утра, пока просохнет размокшая от дождя земля. Вскоре после полудня Наполеон видит вдали прусские войска."
+        }
+      ],
+      "explanation": "Атаку ждут до 11 утра, пока просохнет размокшая от дождя земля. Вскоре после полудня Наполеон видит вдали прусские войска.",
+      "curiosityFact": "22 июня Наполеон второй раз отрекается от престола — в пользу маленького сына.",
+      "provenance": [
+        {
+          "sourceId": "fn-waterloo-lentz",
+          "citationDetail": "«they had to wait until 11am the following day for the rain-soaked ground to dry out»; «Early in the afternoon, Napoleon saw the Prussian troops in the distance»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "hr-waterloo",
+          "citationDetail": "«22 июня он отрекся вторично от престола в пользу своего маленького сына»",
+          "certainty": "S"
+        }
+      ],
+      "points": 1000,
+      "difficulty": 2
+    },
+    {
       "id": "quiz-vienna-elba",
       "type": "commander-choice",
       "timeLimitSec": 25,

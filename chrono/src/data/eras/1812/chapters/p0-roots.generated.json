@@ -437,6 +437,57 @@
       "difficulty": 2
     },
     {
+      "id": "quiz-roots-enghien",
+      "type": "commander-choice",
+      "timeLimitSec": 25,
+      "question": "Март 1804 года. Французские солдаты похищают в Бадене герцога Энгиенского, и в три часа ночи его расстреливают во рву Венсенского замка. Как отвечает Александр I?",
+      "options": [
+        {
+          "id": "quiz-roots-enghien-1",
+          "text": "Двор надевает траур, Россия шлёт ноты протеста",
+          "isCorrect": true
+        },
+        {
+          "id": "quiz-roots-enghien-2",
+          "text": "Россия молчит, чтобы не ссориться с Францией",
+          "isCorrect": false,
+          "consequenceCaption": "Александр I «наложилъ при дворѣ трауръ по герцогѣ ангіенскомъ и выразилъ свои чувства въ двухъ нотахъ», а с представителем Наполеона в Петербурге перестают знаться."
+        },
+        {
+          "id": "quiz-roots-enghien-3",
+          "text": "Александр I сразу объявляет Франции войну",
+          "isCorrect": false,
+          "consequenceCaption": "Александр I «наложилъ при дворѣ трауръ по герцогѣ ангіенскомъ и выразилъ свои чувства въ двухъ нотахъ», а с представителем Наполеона в Петербурге перестают знаться."
+        }
+      ],
+      "explanation": "Александр I «наложилъ при дворѣ трауръ по герцогѣ ангіенскомъ и выразилъ свои чувства въ двухъ нотахъ», а с представителем Наполеона в Петербурге перестают знаться.",
+      "curiosityFact": "Первая нота протеста передана 7 мая 1804 года в Регенсбурге.",
+      "provenance": [
+        {
+          "sourceId": "fn-enghien",
+          "citationDetail": "«he had been kidnapped by French soldiers in Baden»; «executed by firing squad in the moat of the Château de Vincennes»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fn-enghien-mort",
+          "citationDetail": "«jugé et fusillé à 3 heures du matin»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fn-third-coalition",
+          "citationDetail": "в Петербурге «la cour avait pris le deuil et avait mis le représentant de Napoléon en quarantaine»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "bogdanovich-alexander-t1",
+          "citationDetail": "с. 339: «Государь наложилъ при дворѣ трауръ по герцогѣ ангіенскомъ и выразилъ свои чувства въ двухъ нотахъ»; первая — 7 мая н. ст., в Регенсбурге",
+          "certainty": "V"
+        }
+      ],
+      "points": 1000,
+      "difficulty": 2
+    },
+    {
       "id": "quiz-roots-corfu",
       "type": "commander-choice",
       "timeLimitSec": 25,
