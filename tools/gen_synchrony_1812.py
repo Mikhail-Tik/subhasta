@@ -77,7 +77,8 @@ for r in frame['nodes']:
 EPOCH = os.path.join(ROOT, 'data', 'research', 'v70', 'epoch_1789_1815.json')
 epoch = json.load(open(EPOCH, encoding='utf-8')) if os.path.exists(EPOCH) else {'nodes': [], 'editions': {}}
 for r in epoch.get('nodes', []):
-    if isinstance(r['source'], str): r['source'] = dict(epoch['editions'][r['source']], id=r['source'])
+    # an epoch voice may cite an edition the frame's register already holds (Wellington's dispatches, vol. IX): one record, one id
+    if isinstance(r['source'], str): r['source'] = dict(epoch['editions'].get(r['source']) or frame['editions'][r['source']], id=r['source'])
 for r in data['records'] + frame['nodes'] + epoch.get('nodes', []):
     if r.get('check', {}).get('status') != 'confirmed':
         skipped.append((r['id'], r.get('check', {}).get('status', 'unchecked'))); continue

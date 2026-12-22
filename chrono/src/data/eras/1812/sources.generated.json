@@ -181,6 +181,16 @@
   "note": "Орфография современная — так в издании."
  },
  {
+  "id": "goethe-zelter-1833-t2",
+  "sourceType": "memoir",
+  "authorOrInstitution": "И. В. Гёте, К. Ф. Цельтер; изд. Ф. В. Ример",
+  "title": "Briefwechsel zwischen Goethe und Zelter in den Jahren 1796 bis 1832. Th. 2: Die Jahre 1812 bis 1818. Berlin: Duncker und Humblot, 1833",
+  "year": 1833,
+  "url": "https://archive.org/details/10621138bsb",
+  "host": "facsimile",
+  "note": "Постраничная копия экземпляра Баварской государственной библиотеки в Internet Archive. Орфография издания; длинное s передано как s."
+ },
+ {
   "id": "hansard-23",
   "sourceType": "archival_doc",
   "authorOrInstitution": "Парламент Соединённого Королевства",

@@ -242,7 +242,9 @@
   },
   "activeIn": [
    "finland",
-   "smolensk"
+   "smolensk",
+   "moscow",
+   "tarutino"
   ],
   "stands": [
    {
@@ -262,6 +264,26 @@
      "coord": {
       "lat": 41.77,
       "lng": -1.12
+     }
+    }
+   },
+   {
+    "chapterId": "moscow",
+    "place": {
+     "name": "Бургос",
+     "coord": {
+      "lat": 42.3439,
+      "lng": -3.6969
+     }
+    }
+   },
+   {
+    "chapterId": "tarutino",
+    "place": {
+     "name": "Бургос",
+     "coord": {
+      "lat": 42.3439,
+      "lng": -3.6969
      }
     }
    }
@@ -409,6 +431,7 @@
   "activeIn": [
    "finland",
    "smolensk",
+   "borodino",
    "moscow",
    "maloyaroslavets",
    "berezina"
@@ -442,6 +465,17 @@
       "lat": 54.7826,
       "lng": 32.0453
      }
+    }
+   },
+   {
+    "chapterId": "borodino",
+    "place": {
+     "name": "Карлсбад",
+     "coord": {
+      "lat": 50.2306,
+      "lng": 12.8711
+     },
+     "modernName": "Карловы Вары"
     }
    },
    {

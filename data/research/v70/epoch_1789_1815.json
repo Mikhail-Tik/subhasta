@@ -578,6 +578,15 @@
    "url": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie41",
    "host": "facsimile",
    "year": 1853
+  },
+  "goethe-zelter-1833-t2": {
+   "source_type": "memoir",
+   "author_or_institution": "И. В. Гёте, К. Ф. Цельтер; изд. Ф. В. Ример",
+   "title": "Briefwechsel zwischen Goethe und Zelter in den Jahren 1796 bis 1832. Th. 2: Die Jahre 1812 bis 1818. Berlin: Duncker und Humblot, 1833",
+   "year": 1833,
+   "url": "https://archive.org/details/10621138bsb",
+   "host": "facsimile",
+   "note": "Постраничная копия экземпляра Баварской государственной библиотеки в Internet Archive. Орфография издания; длинное s передано как s."
   }
  },
  "beats": [
@@ -4092,6 +4101,153 @@
     "status": "confirmed",
     "by": "second reading",
     "note": "Распознанный текст копии и изображение страницы: с. 3–4 (листы 13–14): слова и дата совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "goethe-beethoven-1812",
+   "chapter": "borodino",
+   "region": "europe",
+   "lens": "arts",
+   "kind": "witness",
+   "form": "letter",
+   "date_ns": "1812-09-02",
+   "date_precision": "day",
+   "headline": "Гёте — о Бетховене: «его талант меня поразил»",
+   "context": "2 сентября 1812 года, Карлсбад, за пять дней до Бородина. Гёте пишет композитору К. Ф. Цельтеру о знакомстве с Бетховеном в Теплице. Цельтер ответит из Берлина 14 сентября: «Я тоже восхищаюсь им — с ужасом».",
+   "excerpt": {
+    "text": "Beethoven habe ich in Töplitz kennen gelernt. Sein Talent hat mich in Erstaunen gesetzt; allein er ist leider eine ganz ungebändigte Persönlichkeit, die zwar gar nicht Unrecht hat wenn sie die Welt detestabel findet, aber sie freylich dadurch weder für sich noch für andere genußreicher macht.",
+    "lang": "de",
+    "speaker": "И. В. Гёте",
+    "addressee": "К. Ф. Цельтер",
+    "translation": "С Бетховеном я познакомился в Теплице. Его талант меня поразил; но, к сожалению, это совершенно необузданная личность: она вовсе не так уж неправа, находя мир отвратительным, но этим не делает его отраднее ни для себя, ни для других.",
+    "translator": "перевод редакции"
+   },
+   "source": "goethe-zelter-1833-t2",
+   "citation_detail": "Th. 2, № 181, S. 28; ответ Цельтера — № 182, «Berlin, den 14. September 1812», S. 29–30 («Was Sie von Beethoven sagen…»). Под письмом Гёте напечатано «Karlsbad, den 2. September 1811» — опечатка года: том охватывает 1812–1818 годы (титульный лист), и Цельтер отвечает на это письмо 14 сентября 1812 года.",
+   "flag": "V",
+   "place": {
+    "name": "Карлсбад",
+    "lat": 50.2306,
+    "lng": 12.8711,
+    "modern": "Карловы Вары"
+   },
+   "people": [],
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (лист n33, колонтитул «28»): выдержка совпала слово в слово; «kennen gelernt» в распознанном тексте пропущено, на странице есть. Ответ Цельтера и его дата — лист n34–n35 (колонтитулы «29», «30»); титульный лист: «Zweiter Theil, die Jahre 1812 bis 1818»."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "wellington-madrid-16-aug-1812",
+   "chapter": "smolensk",
+   "region": "spain",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "letter",
+   "date_ns": "1812-08-16",
+   "date_precision": "day",
+   "headline": "Веллингтон из Мадрида: «12-го мы вошли в Мадрид»",
+   "context": "16 августа 1812 года — первый день сражения за Смоленск. На другом краю Европы британская армия Веллингтона уже в Мадриде, откуда отступила армия короля Жозефа Бонапарта. Веллингтон пишет генералу Мейтленду.",
+   "excerpt": {
+    "text": "The King's army retired before us; and we entered Madrid on the 12th, a French garrison still occupying the Retiro.",
+    "lang": "en",
+    "speaker": "А. Уэлсли, граф Веллингтон",
+    "addressee": "генерал-лейтенант Мейтленд",
+    "translation": "Армия короля отступила перед нами, и 12-го мы вошли в Мадрид; в Ретиро ещё стоит французский гарнизон.",
+    "translator": "перевод редакции"
+   },
+   "source": "wellington-dispatches-v9",
+   "citation_detail": "т. IX, с. 357 (письмо генерал-лейтенанту Мейтленду, «Madrid, 16th August, 1812»)",
+   "flag": "V",
+   "place": {
+    "name": "Мадрид",
+    "lat": 40.4168,
+    "lng": -3.7038
+   },
+   "people": [
+    "wellington"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (лист n364, колонтитул «357»): заголовок письма и выдержка совпали слово в слово."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "wellington-burgos-20-sept-1812",
+   "chapter": "moscow",
+   "region": "spain",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "letter",
+   "date_ns": "1812-09-20",
+   "date_precision": "day",
+   "headline": "Веллингтон под Бургосом: «замок очень силён»",
+   "context": "20 сентября 1812 года — 8 сентября по старому стилю, последний день московского пожара. Веллингтон осадил замок Бургоса в Старой Кастилии и пишет генералу Мейтленду.",
+   "excerpt": {
+    "text": "We invested this place yesterday, and took by storm last night the horn work, which commands the greatest part of the works of the castle. I doubt however that I have means to take the castle, which is very strong.",
+    "lang": "en",
+    "speaker": "А. Уэлсли, граф Веллингтон",
+    "addressee": "генерал-лейтенант Мейтленд",
+    "translation": "Вчера мы обложили это место, а прошлой ночью взяли штурмом горнверк, который господствует над большей частью укреплений замка. Сомневаюсь, однако, что у меня хватит средств взять замок: он очень силён.",
+    "translator": "перевод редакции"
+   },
+   "source": "wellington-dispatches-v9",
+   "citation_detail": "т. IX, с. 428–430 (письмо генерал-лейтенанту Мейтленду, «Villa Toro, 20th Sept., 1812»; выдержка — с. 430)",
+   "flag": "V",
+   "place": {
+    "name": "Бургос",
+    "lat": 42.3439,
+    "lng": -3.6969
+   },
+   "people": [
+    "wellington"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (листы n435 и n437, колонтитулы «428» и «430»): заголовок письма и выдержка совпали слово в слово."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "wellington-burgos-18-oct-1812",
+   "chapter": "tarutino",
+   "region": "spain",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "order",
+   "date_ns": "1812-10-18",
+   "date_precision": "day",
+   "headline": "Бургос, 18 октября: Веллингтон назначает штурм",
+   "context": "В тот же день, что и Тарутинский бой, под Бургосом Веллингтон приказывает атаковать вторую линию укреплений замка. Через два дня, 20 октября, он велит той же ночью снять орудия с батарей и отправить их в тыл.",
+   "excerpt": {
+    "text": "The enemy's second line is to be attacked this afternoon at half past four.",
+    "lang": "en",
+    "speaker": "А. Уэлсли, граф Веллингтон",
+    "addressee": "полковник Бургойн",
+    "translation": "Вторую линию неприятеля атаковать сегодня в половине пятого пополудни.",
+    "translator": "перевод редакции"
+   },
+   "source": "wellington-dispatches-v9",
+   "citation_detail": "т. IX, с. 497 (меморандум полковнику Бургойну, «Villa Toro, 18th October, 1812»); с. 504 (меморандум полковнику Робу о снятии орудий, «Villa Toro, 20th October, 1812»)",
+   "flag": "V",
+   "place": {
+    "name": "Бургос",
+    "lat": 42.3439,
+    "lng": -3.6969
+   },
+   "people": [
+    "wellington"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (листы n504 и n511, колонтитулы «497» и «504»): заголовки и выдержка совпали слово в слово."
    },
    "evidence": "documented"
   }
