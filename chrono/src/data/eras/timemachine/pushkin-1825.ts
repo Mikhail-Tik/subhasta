@@ -134,7 +134,15 @@ const fabric: FabricPart[] = [
   { kind: 'box', at: [bed.x, 0, bed.z], size: [bed.w, 0.5, bed.d], material: 'cloth', tint: 0xe6e0d0 },
   ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sz]) => ({ kind: 'box' as const, at: [bed.x + sx! * (bed.w / 2 - 0.04), 0, bed.z + sz! * (bed.d / 2 - 0.04)] as [number, number, number], size: [0.07, 2.25, 0.07] as [number, number, number], material: 'oak' as const })),
   { kind: 'box', at: [bed.x, 2.2, bed.z], size: [bed.w + 0.1, 0.05, bed.d + 0.1], material: 'cloth', tint: 0x8a7a5a },   // the canopy
-  { kind: 'box', at: [bed.x - bed.w / 2 - 0.02, 0.6, bed.z], size: [0.03, 1.6, bed.d], material: 'cloth', tint: 0x9a8a68 },  // its curtain, drawn
+  /* B-21: the bed made (a pillow at the head, a wool blanket), a valance round the tester, and the curtain on the room's side gathered
+     in folds to the foot, so the bed shows («кровать его с пологом», Пущин, с. 92; the form ours) */
+  { kind: 'box', at: [bed.x, 0.5, bed.z - bed.d / 2 + 0.28], size: [bed.w - 0.2, 0.14, 0.4], material: 'cloth', tint: 0xf1ede3 },
+  { kind: 'box', at: [bed.x, 0.5, bed.z + 0.22], size: [bed.w - 0.06, 0.05, bed.d - 0.55], material: 'cloth', tint: 0x6e5646 },
+  { kind: 'box', at: [bed.x - bed.w / 2 + 0.02, 0.18, bed.z + 0.22], size: [0.03, 0.36, bed.d - 0.55], material: 'cloth', tint: 0x6e5646 },
+  ...[-1, 1].map((s): FabricPart => ({ kind: 'box', at: [bed.x + s * (bed.w / 2 + 0.05), 1.92, bed.z], size: [0.03, 0.28, bed.d + 0.1], material: 'cloth', tint: 0x8a7a5a })),
+  ...[-1, 1].map((s): FabricPart => ({ kind: 'box', at: [bed.x, 1.92, bed.z + s * (bed.d / 2 + 0.05)], size: [bed.w + 0.13, 0.28, 0.03], material: 'cloth', tint: 0x8a7a5a })),
+  ...Array.from({ length: 9 }, (_, i): FabricPart => ({ kind: 'box', at: [bed.x - bed.w / 2 - 0.03 - (i % 2) * 0.045, 0.03, bed.z + 0.02 + i * 0.12],
+    size: [0.04, 1.89, 0.13], material: 'cloth', tint: i % 2 ? 0x85765a : 0x9a8a68 })),
   { kind: 'box', at: [shelf.x, 0, shelf.z], size: [shelf.w, shelf.h, shelf.d], material: 'oak', tint: 0x5b3a24 },
   ...[0.45, 0.9, 1.35, 1.8].map((y) => ({ kind: 'box' as const, at: [shelf.x, y, shelf.z + shelf.d / 2 + 0.01] as [number, number, number], size: [shelf.w - 0.1, 0.3, 0.03] as [number, number, number], material: 'paper' as const, tint: 0x7a4a2a })),
   { kind: 'box', at: [side.x, side.h - 0.03, side.z], size: [side.w, 0.03, side.d], material: 'oak', tint: 0x6a4a2c },
