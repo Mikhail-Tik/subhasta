@@ -460,7 +460,7 @@
 - accept: находки P0/P1/P2 с замерами; каждая — с файлом:строкой и критерием.
 
 ### D-1 P0 Пуш в `main` ломает уже открытую вкладку показа
-- status: claimed
+- status: done · `3772b3b`
 - owner: Claude · поток «Скорость и код» · 2026-12-22 UTC
 - branch: `claude/D-1-keep-assets`
 - files: `chrono/tools/pack.mjs`
@@ -517,10 +517,10 @@
 - accept: вне сборки шейдеров нет задачи длиннее 200 мс; строка загрузки движется; проверки детерминизма в `measure.mjs` зелёные.
 
 ### D-9 P1 Экран 30 и 50 Гц теряет резкость
-- status: claimed
+- status: done · `db7043a`
 - owner: Claude · поток «Скорость и код» · 2026-12-22 UTC
 - branch: `claude/D-9-pace`
-- files: `globe/stage.ts`, `field3d/shared/quality.ts`, новый тест `chrono/tests/pace.test.ts`
+- files: `globe/stage.ts`, `field3d/shared/quality.ts`, новый тест `chrono/tests/frame-pace.test.ts` (вместо `pace.test.ts`: `tests/pace.ts` — эталон D-14), `chrono/tests/field-quality.test.ts` (тест нагрузки переписан под новое правило)
 - evidence: `audit/codex-opus.md` п. 3 — `stage.ts:639`: ровные 30 Гц дают разрешение 0,55 через 4 с; при 50 Гц после просадки оно не
   возвращается; `quality.ts:57-58`: «медленно» — всё дольше 18 мс.
 - accept: ровные 24, 30, 50 и 60 Гц держат разрешение 1; пропуск каждого второго кадра его снижает; после просадки оно возвращается.
@@ -544,7 +544,7 @@
 - accept: имя продукта и линия загрузки — в самой странице; ядро, реки и `globe/0.jpg` запрошены вместе со скриптом.
 
 ### D-13 P2 `walk` и `measure` по частям
-- status: claimed
+- status: done · `f528946`
 - owner: Claude · поток «Скорость и код» · 2026-12-22 UTC
 - branch: `claude/D-13-parts`
 - files: `chrono/tools/demo-walk.mjs`, `chrono/tools/measure.mjs`
@@ -552,10 +552,10 @@
 - accept: `--part i/n`; строка печатается сразу после замера; части вместе проверяют то же, что целое, пороги прежние.
 
 ### D-14 P2 Тесты без порога по часам
-- status: claimed
+- status: done · `18aa8ab`
 - owner: Claude · поток «Скорость и код» · 2026-12-22 UTC
 - branch: `claude/D-14-clock`
-- files: `chrono/tests/textures.test.ts`, `chrono/tests/architecture.test.ts`, `chrono/tests/city.test.ts`
+- files: `chrono/tests/textures.test.ts`, `chrono/tests/architecture.test.ts`, `chrono/tests/city.test.ts`, `chrono/tests/pace.ts` (новый: эталонная работа)
 - evidence: `textures.test.ts:27`, `architecture.test.ts:172` — 2500 мс при замере 1319 мс; `city.test.ts:44` — 15 000 мс.
 - accept: порог считается от эталонной работы в том же прогоне; замедление вчетверо тест ловит.
 

@@ -18,6 +18,24 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v80.2 (22 Dec 2026): ChronoGlobe — lane D, first batch: budgets that fail fast, a tab that survives a push, pace by the display**
+  (Claude, thread «Скорость и код»; BOARD D-1, D-9, D-13, D-14). D-1 `tools/pack.mjs`: the website keeps the hashed parts an
+  earlier build named for three days (`docs/chrono/kept.json` holds when each was dropped), so a tab opened before a push never
+  meets a 404 on its next part; `docs/chrono/build.json` marks the build (first screen's script and the source commit) and a tab
+  that comes back into view (or every ten minutes) offers «Вышла новая версия ChronoGlobe. Обновить / Позже» (an inline script in
+  the website's page only; the preview has none). D-13 `tools/demo-walk.mjs`, `tools/measure.mjs`: `--part i/n` (the globe's
+  load and the last checks run in every part; walk groups of steps / measure's film, ground, Moscow and each 1:1 scene shared out),
+  every line printed as it is measured; the walk now holds three budgets — a place left gives back its WebGL textures,
+  framebuffers and canvases (16 textures spare for the close relief), no task over 400 ms while the film plays (only where a GPU
+  draws: in software each frame is one, ≈ 2.6–3.3 s here, printed), the JS heap within 60 MB of the globe's own after a
+  collection (≈ +45 MB after the whole walk); measure leaves kept parts out of the weight. D-14 `tests/pace.ts`: time budgets in
+  units of a reference typed-array pass timed beside the check (a 1024 tile ≈ 5 units, ≤ 12; a town ≈ 28 for Moscow, ≤ 60),
+  so a fourfold slowdown fails and a loaded machine does not. D-9 `field3d/shared/quality.ts` `Pace` (the globe's stage and the
+  places' Resolution share it): a frame is late when it misses a refresh of the display's own interval, learned (60 Hz at first,
+  faster when frames show it; when stepping the resolution down does not bring frames sooner even at the floor, that interval is
+  the display's and the steps are given back) — steady 24/30/50/60 Hz keep resolution 1, every second frame at 60 Hz comes down
+  until every frame, recovery after a dip works at 50 Hz (`tests/frame-pace.test.ts`, 17 cases). Checks: tsc, vitest 756, pack,
+  walk clean (whole on the batch, part 2/3 again after rebasing over L-6).
 - **22 Dec 2026: ChronoGlobe — people of the 1:1 scenes cast shadows (board task L-6, codex-opus).** New `field3d/room/shade.ts`, hooked in
   `people.ts` alone: the houses' shadow map is still drawn once for the hour, kept, copied back every frame, and the people are laid into it
   by the pose they are seen in; a soft spot under each foot and figure serves rooms and dusk. Two draw calls more a scene (the highest of
