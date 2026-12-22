@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — the walk green again: first screen 1502 → 1499 KB (board D-18, taken by lane N, Claude; code `0c1e4c61`, docs `2d3de661`).**
+  N-5 put 3.2 KB into the core (three scenes, seven voices in the inventory) and was pushed after a rebase with tsc and vitest only;
+  the walk's new first-screen check (D-13) went red on main and held every code merge. Fix, as codex-opus measured: a `pre` plugin in
+  `chrono/vite.config.ts` beside `glslTrim` strips the tabs and spaces opening each line of three.js's shader chunks (escaped strings
+  in `three/build/three.module.js`; line breaks kept), `index` 836 → 833 KB. `FIRST_KB` not raised. Margin is now ≈ 1 KB: anything
+  that grows the core or `index` must shelve something first. Lesson for every lane: after the last rebase run the walk too, not only
+  tsc and vitest. Checks: tsc, vitest 957, pack, measure, walk clean (14 steps).
 - **22 Dec 2026: ChronoGlobe — the first minute moves (board A-1, lane A, Claude; code `1cfc29ab`, docs `59165d5e`).**
   On a cold load the camera comes in toward Europe 1789 over 16 s from 2.4× the distance with a slight turn and tilt, then the
   globe breathes a few degrees until 60 s. Play, scrub, drag, look, a battle or any camera move ends it and hands the offset to
