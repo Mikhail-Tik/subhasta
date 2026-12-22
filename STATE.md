@@ -31,6 +31,20 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   uncommitted. `npm run fresh` (`tools/fresh.mjs`) says whether `docs/chrono` is its source's own and lists the files that differ;
   it compares contents, not commits, so a rebase does not make a fresh site look stale. Checks: tsc, vitest 967, pack, walk clean
   (long-session heap: 60 MB after the walk vs 11 MB for the globe alone, inside the budget but close; to look at).
+- **v90 (22 Dec 2026): ChronoGlobe — Kozen's gunners in the Guard horse artillery's own dress; Yasnaya Polyana's trees in autumn
+  (BOARD B-4, B-1; Claude, thread «Погружение в сцены 1812 года»).** Code `9a0dcfcd` (B-4, schema 2.13) and `9e6f6442` (B-1), docs
+  `101155a7`. B-4: two dresses after Viskovatov, 2nd ed., part 16 (1901), section XLII «Гвардейская Конная Артиллерия», pages checked
+  on the scans (pp. 5, 10–11, 15–20): `guard-horse-gunner-1812` (plate 2189, 1812–1814) and `guard-horse-officer-1812` (plate 2190,
+  1812–1824) — the dark-green double-breasted coat with black collar and cuffs and braid loops, red straps, the kiver of 1812 flaring to
+  its top with the eagle on crossed guns, cords and the white plume black-and-orange at its root, dark-green trousers with red stripes,
+  boots, the white pouch belt over the left shoulder, the waist belt and the sabre. People: hat `kiver1812`, extras `doublebreast`,
+  `loops`, `lampas`, `pouchbelt`, `sabre`, `DressSpec.strap`. «Малоярославец»: 8 gunners and 2 carriers in the gunner's dress, Kozen in
+  the officer's; notes and gaps say which plate and that the guns' crews being his companies is our guess (M.-D. p. 287 names him their
+  commander). The plume is a little shorter than the plate's to keep the figure test's crown under 2.3 m. All 19 scenes and the test
+  moved to 2.13 (additive, carte-blanche note). B-1: the engine already turns leaves by the scene's date (October → autumn 0.8);
+  the header, the weather note and the gap no longer say it cannot. Checks: tsc, vitest 967, pack, walk clean (first screen 1499 KB
+  before C-10/D-19; the walk on main after the merge clean too, first screen 1485 KB). Shots: `shots/immersion/maloyaroslavets-gunners-1920.png`, `…-1440.png`,
+  `yasnaya-alley-october-1920.png`.
 - **v91 (22 Dec 2026): ChronoGlobe — L-5, one light of the hour** (codex-opus; code `5b16304e`, docs `d2f41bcb`).
   `field3d/shared/daylight.ts` reads the fields' own table of the sun and the sky (`airOf`) and gives it to the scenes on foot in
   linear light: sun, sky, bounce off the ground (or snow), the horizon on the sun's side and away from it, the fog. Shadows in a

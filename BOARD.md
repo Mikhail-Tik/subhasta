@@ -125,7 +125,7 @@
 - accept: тип `militia-1812` (шапка с крестом, пика), им одеты ополченцы «Тарутина»; снимок у костра.
 
 ### B-4 P2 Мундир артиллериста 1812 года для канониров «Малоярославца»
-- status: claimed — код готов и проверен на ветке (tsc, vitest 936, walk на ветке чист, кроме первого экрана); слияние ждёт D-18
+- status: done · `9a0dcfcd` (сборка `101155a7`); STATE v90
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
 - branch: `claude/B-4-gunners`
 - files: `field3d/room/people.ts` (общий: только запись одежды и кивер), `chrono/src/types/sandbox.ts` (тип `Dress`, схема 2.13), `data/eras/timemachine/maloyaroslavets-1812.ts`, строка `schemaVersion` во всех сценах `data/eras/timemachine/*.ts`, `chrono/tests/sandbox.test.ts`, `data/research/maloyaroslavets-1812/research.md`
@@ -135,7 +135,7 @@
 - accept: тип одежды артиллериста по листу Висковатова, им одеты канониры у Калужской заставы; снимок у орудий.
 
 ### B-1 P2 «Ясная Поляна»: устаревшая оговорка о листве
-- status: claimed
+- status: done · `9e6f6442` (сборка `101155a7`); STATE v90; снимок аллеи в октябре — `shots/immersion/yasnaya-alley-october-1920.png`
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
 - branch: `claude/B-1-yasnaya` (поверх `claude/B-4-gunners`)
 - files: `chrono/src/data/eras/timemachine/yasnaya-polyana.ts`
