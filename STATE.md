@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v104 (22 Dec 2026): ChronoGlobe — B-13, the Fili izba inside** (Claude, thread «Погружение в сцены 1812 года»; code `6f7f5a92`,
+  docs `449e2f3b`). `fili-1812.ts`: the stove is no longer a bare whitewashed block — a moulded band at the height of its ledge, a
+  plinth, three печурки in its side to the room, the soot over its mouth fading up the whitewash, a wooden step beside it (walk block
+  added); a shelf (полица) over the west bench with clay pots, a jug and a wooden bowl (all ours, after the common Russian izba, BRE
+  «Русская печь»; a new «reconstructed» line). The generals' figure notes now carry their council words, read on the page in
+  Михайловский-Данилевский, ч. 2 (1840): Barclay p. 286, Bennigsen p. 287 («Стыдно оставить столицу без выстрела»), Osterman and
+  Raevsky p. 289 («Россия не в Москве, среди сынов она») — marked «упоминается». Checks: tsc, vitest 1083, pack, walk clean on the
+  branch. Shots: `shots/immersion/fili-izba-before-1920.png`, `fili-izba-after-1920.png`.
 - **v91.7 (22 Dec 2026): ChronoGlobe — D-4, the GPU's memory counted** (Claude, «Скорость и код»; code `603ca7e1`, docs `18d4482d`).
   `walk` now counts what the page hands to the GPU (each texture level and renderbuffer by size and format, the canvases' own
   buffers by size and attributes) and prints the most in each place and what stays. Software, quality «high» held: Borodino's ground

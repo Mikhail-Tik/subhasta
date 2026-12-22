@@ -231,8 +231,16 @@
 - evidence: codex-opus, 22 дек: у Лувра к воде спускается голый склон; у Невы набережная есть (`capitals/streets.ts embankment`).
 - accept: набережная по берегу `Ground.river` (`field3d/river.ts`, L-18) с меткой достоверности и источником; вызовов отрисовки не прибавилось.
 
-### B-13 P1 «Фили»: изба изнутри — печь, полки и утварь (AUDIT.md §3, П3: «голые коробки»)
+### B-14 P1 «Поклонная гора»: первый кадр без стены спин (AUDIT.md §3: «тяжёлый левый передний план»)
 - status: claimed
+- owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
+- branch: `claude/B-14-poklonnaya`
+- files: `chrono/src/data/eras/timemachine/poklonnaya-1812.ts`
+- evidence: первый кадр — спины двух рядов гренадеров на треть экрана слева; Москва и ставка теснятся справа (`shots/immersion/poklonnaya-horse-1440.png`).
+- accept: в первом кадре — ставка, пушка и город на горизонте, гвардия по краю кадра; снимок на 1440 и 1920; проверки и walk чистые.
+
+### B-13 P1 «Фили»: изба изнутри — печь, полки и утварь (AUDIT.md §3, П3: «голые коробки»)
+- status: done · `6f7f5a92` (сборка `449e2f3b`); STATE v104; снимки — `shots/immersion/fili-izba-before-1920.png`, `fili-izba-after-1920.png`
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
 - branch: `claude/B-13-fili-izba`
 - files: `chrono/src/data/eras/timemachine/fili-1812.ts`, `field3d/room/shapes/fili.ts`, `data/research/fili-1812/research.md`
