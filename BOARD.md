@@ -257,7 +257,8 @@
 - status: claimed
 - owner: codex-fable · 2026-12-22 UTC (одной заявкой с F-8: обе правят `field3d/view.ts`; порядок — сначала F-3, потом F-8)
 - branch: `codex-fable/F-3-eye-everywhere`
-- files: `field3d/shared/walk.ts`, `field3d/room/camera.ts`, `field3d/pilot/camera.ts`, `field3d/view.ts` (общий)
+- files: `field3d/shared/eye.ts`, `field3d/room/camera.ts`, `field3d/pilot/camera.ts`, `field3d/view.ts` (общий),
+  `chrono/tests/eye.test.ts` (`field3d/shared/walk.ts` не нужен: это шейдер походки фигур)
 - note: находки K-01, K-03; шаги 3 и 4 плана, после F-6. `shared/walk.ts` — шейдер походки фигур, шага зрителя в нём нет:
   общий глаз идёт в новый `field3d/shared/eye.ts` (F-6).
 - accept: клавиша F и ходьба по клику одинаково работают на поле сражения, в городе, в пилоте и в сцене 1:1;
