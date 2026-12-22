@@ -24,6 +24,42 @@ CHRONO_OUT = ROOT / 'docs' / 'img' / 'relief' / 'field' / 'pictures-war-1812.jso
 MORE = 5
 KEEP = ('key', 'page', 'inst', 'author', 'year', 'date', 'lic', 'u', 'w', 'h', 'w0', 'h0', 'title', 'cap', 'medium', 'id')
 
+# The curator's word over a record (C-12): a chapbook's author is not the maker of its woodcut, a year read wrong on the record.
+CURATOR = {
+    'loc-2021666651-admiral-nelson-s-victory-over-the-combin': {'author': None},   # Burns wrote one song in the chapbook, d. 1796
+    'brown-239364-bivuac-of-cossacks-at-champs-elys-es-at': {'year': 1814},        # the bivouac of 31 March 1814, not 1813
+}
+MONTHS = {'January': 'января', 'February': 'февраля', 'March': 'марта', 'April': 'апреля', 'May': 'мая', 'June': 'июня', 'July': 'июля',
+          'August': 'августа', 'September': 'сентября', 'October': 'октября', 'November': 'ноября', 'December': 'декабря',
+          'Jan': 'января', 'Feb': 'февраля', 'Mar': 'марта', 'Apr': 'апреля', 'Aug': 'августа', 'Sept': 'сентября', 'Sep': 'сентября',
+          'Oct': 'октября', 'Nov': 'ноября', 'Dec': 'декабря'}
+NOMINATIVE = {'Dec.': 'декабрь', 'Nov.': 'ноябрь'}
+# Labels the records give in English, and how a Russian caption says them (the record keeps its own words)
+DATE_RU = {
+    '1812 (album sketch)': '1812, набросок в альбоме',
+    '[182-?]': '1820-е годы (?)',
+    '[1821] (atlas SPb., 1820-1827)': '1821 (атлас, СПб., 1820–1827)',
+    '[no date recorded; Engelmann press active 1816–1839]': 'без даты; мастерская Энгельмана работала в 1816–1839 гг.',
+    '[no date recorded; c. 1814–1816]': 'без даты; около 1814–1816',
+    '1815 (depicts the 1814 occupation)': '1815 (занятие Парижа в 1814 г.)',
+}
+def date_ru(d):
+    """An English date label of a record in Russian: «c. 1812–1815» → «около 1812–1815», «1814 (published 20 Jan 1814)» →
+    «1814, издано 20 января 1814», «January 23, 1806» → «23 января 1806»."""
+    if not isinstance(d, str): return d
+    if d in DATE_RU: return DATE_RU[d]
+    t = re.sub(r'(?<=\d)-(?=\d)', '–', d)
+    t = re.sub(r'\b(?:c|ca)\.\s*', 'около ', t)
+    m = re.fullmatch(r'(\d{4}) \((?:pub\.|published) (?:(\w+)\.? (\d{1,2}), (\d{4})|(\d{1,2}) (\w+)\.? (\d{4}))\)', t)
+    if m:
+        mon, day, year = (m.group(2), m.group(3), m.group(4)) if m.group(2) else (m.group(6), m.group(5), m.group(7))
+        return f'{m.group(1)}, издано {int(day)} {MONTHS[mon]} {year}'
+    m = re.fullmatch(r'(\w+) (\d{1,2}), (\d{4})', t)
+    if m and m.group(1) in MONTHS: return f'{int(m.group(2))} {MONTHS[m.group(1)]} {m.group(3)}'
+    m = re.fullmatch(r'(\d{4}) (\w+\.)', t)
+    if m and m.group(2) in NOMINATIVE: return f'{NOMINATIVE[m.group(2)]} {m.group(1)}'
+    return t
+
 def main():
     harvest = json.load(open(V70 / 'harvest_1812.json', encoding='utf-8'))
     spec = json.load(open(V70 / 'spec_1812.json', encoding='utf-8'))
@@ -41,7 +77,9 @@ def main():
     used = set()
     def pic_of(p):
         used.add(p['key'])
-        return {k: p[k] for k in KEEP if p.get(k) not in (None, '')}
+        q = {**p, **CURATOR.get(p['key'], {})}
+        if q.get('date'): q['date'] = date_ru(q['date'])
+        return {k: q[k] for k in KEEP if q.get(k) not in (None, '')}
 
     # 1. the stories
     d = json.load(open(STORIES, encoding='utf-8'))

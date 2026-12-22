@@ -819,11 +819,10 @@
   "key": "rijks-20025769-cossack-bivouac-1813-kozakkennachtleger",
   "src": "rijks:20025769",
   "for": [
-   "ch:05-tarutino",
+   "ch:e1-campaign-1813",
    "home-front-1812#4",
    "home-front-1812#12",
-   "war-and-peace-1812#20",
-   "ch:e1-campaign-1813"
+   "war-and-peace-1812#20"
   ],
   "score": 5,
   "cap": {
@@ -841,7 +840,6 @@
   "src": "rijks:20025949",
   "for": [
    "ch:e1-campaign-1813",
-   "ch:05-tarutino",
    "home-front-1812#4"
   ],
   "score": 5,

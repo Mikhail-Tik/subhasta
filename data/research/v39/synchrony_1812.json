@@ -3262,7 +3262,7 @@
    "headline": "29-й бюллетень: «Здоровье Его Величества…»",
    "context": "Бюллетень Великой армии помечен: Молодечно, 3 декабря 1812 года. Он признаёт гибель лошадей в морозы и кончается фразой о здоровье императора.",
    "excerpt": {
-    "text": "Plus de trente mille chevaux périrent en peu de jours ; notre cavalerie se trouva toute à pied ; notre artillerie et nos transports se trouvaient sans attelages. […] La santé de Sa Majesté n'a jamais été meilleure.",
+    "text": "Plus de 30,000 chevaux périrent en peu de jours; notre cavalerie se trouva toute à pied; notre artillerie et nos transports se trouvaient sans attelages. […] La santé de Sa Majesté n'a jamais été meilleure.",
     "lang": "fr",
     "speaker": "Napoléon (Bulletin de la Grande Armée)",
     "translation": "Более тридцати тысяч лошадей пало за несколько дней; наша кавалерия оказалась вся пешей; наша артиллерия и обозы остались без упряжек. […] Здоровье Его Величества никогда не было лучше.",
@@ -3271,16 +3271,16 @@
    "source": {
     "source_type": "archival_doc",
     "author_or_institution": "Наполеон I; Великая армия",
-    "title": "29e Bulletin de la Grande Armée, Molodetchna, 3 décembre 1812 — публикация Fondation Napoléon",
-    "year": 1812,
-    "host": "official_site",
-    "note": "Сайт фонда не называет издания, по которому дан текст; с «Монитёром» и с «Correspondance de Napoléon Ier» не сверено.",
-    "url": "https://www.napoleon.org/histoire-des-2-empires/articles/29e-bulletin-de-la-grande-armee-molodetchna-3-decembre-1812/",
+    "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 24. Paris: H. Plon; J. Dumaine, 1868",
+    "year": 1868,
+    "host": "facsimile",
+    "note": "Постраничная копия в Internet Archive. Бюллетень № 19365 издан по «Монитёру» 16 декабря 1812 г.; по примечанию издателей (т. 23, с. 520), бюллетени без правки самого Наполеона — работа главного штаба.",
+    "url": "https://archive.org/details/correspondancede24napouoft",
     "id": "bulletin-29"
    },
-   "citation_detail": "текст бюллетеня на сайте фонда",
-   "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/29e-bulletin-de-la-grande-armee-molodetchna-3-decembre-1812/",
-   "flag": "S",
+   "citation_detail": "т. 24, № 19365, с. 325 и 329 (по «Монитёру» 16 декабря 1812 г.)",
+   "read_url": "https://archive.org/details/correspondancede24napouoft",
+   "flag": "V",
    "place": {
     "name": "Молодечно",
     "lat": 54.3107,
@@ -3289,7 +3289,7 @@
    "check": {
     "status": "confirmed",
     "by": "second reading",
-    "note": "Two readings. Horse sentence: three clauses with the same words and accents as the excerpt; second reading showed the marks: «peu de jours ; notre cavalerie se» and «toute à pied ; notre artillerie et» (semicolon with a space before it), verb «se trouvaient sans attelages». «La santé de Sa Majesté n'a jamais été meilleure.» verbatim and it is the last sentence of the bulletin. Page title «29e Bulletin de la Grande Armée, Molodetchna, 3 décembre 1812»; no source publication named on the page, as the citation says. 3 Dec NS - 12 = 21 Nov OS OK."
+    "note": "22 Dec 2026 (C-12): read on the page images of Correspondance t. 24 (archive.org correspondancede24napouoft, leaves n334 and n338, running heads 325 and 329): no. 19365, «Molodetchna, 3 décembre 1812»; «Plus de 30,000 chevaux périrent en peu de jours; notre cavalerie se trouva toute à pied; notre artillerie et nos transports se trouvaient sans attelages.» on p. 325; «La santé de Sa Majesté n'a jamais été meilleure.» last sentence on p. 329, followed by «Extrait du Moniteur du 16 décembre 1812». Earlier reading was of the Fondation Napoléon page, which names no edition."
    }
   },
   {

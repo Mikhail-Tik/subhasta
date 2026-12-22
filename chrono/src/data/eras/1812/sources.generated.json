@@ -90,11 +90,11 @@
   "id": "bulletin-29",
   "sourceType": "archival_doc",
   "authorOrInstitution": "Наполеон I; Великая армия",
-  "title": "29e Bulletin de la Grande Armée, Molodetchna, 3 décembre 1812 — публикация Fondation Napoléon",
-  "year": 1812,
-  "url": "https://www.napoleon.org/histoire-des-2-empires/articles/29e-bulletin-de-la-grande-armee-molodetchna-3-decembre-1812/",
-  "host": "official_site",
-  "note": "Сайт фонда не называет издания, по которому дан текст; с «Монитёром» и с «Correspondance de Napoléon Ier» не сверено."
+  "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 24. Paris: H. Plon; J. Dumaine, 1868",
+  "year": 1868,
+  "url": "https://archive.org/details/correspondancede24napouoft",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. Бюллетень № 19365 издан по «Монитёру» 16 декабря 1812 г.; по примечанию издателей (т. 23, с. 520), бюллетени без правки самого Наполеона — работа главного штаба."
  },
  {
   "id": "c10-adams-memoirs-v2-1874",
@@ -886,15 +886,6 @@
   "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 22. Paris: H. Plon; J. Dumaine, 1867",
   "year": 1867,
   "url": "https://archive.org/details/correspondancede22napouoft",
-  "host": "facsimile"
- },
- {
-  "id": "napoleon-corr-t28",
-  "sourceType": "archival_doc",
-  "authorOrInstitution": "Наполеон I",
-  "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 28. Paris: H. Plon; J. Dumaine, 1869",
-  "year": 1869,
-  "url": "https://archive.org/details/correspondancede28napouoft",
   "host": "facsimile"
  },
  {

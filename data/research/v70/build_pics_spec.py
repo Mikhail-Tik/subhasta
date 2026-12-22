@@ -21,6 +21,9 @@ EXCLUDE = {'met:186786', 'met:186793', 'met:186702', 'met:186707', 'met:186738',
 OVERRIDE = {
     'met:391797': {'for': ['ch:p1-austerlitz']},                       # Gillray, January 1806: the answer to Austerlitz, not 1789
     'loc:2018680022': {'for': ['war-and-peace-1812#7']},             # the Smolensk icon carried along the lines on the eve of Borodino
+    # two Rijksmuseum oils of 1813: Cossacks in Holland and a bivouac of 1813 belong to the campaign of 1813, not to Tarutino (C-12)
+    'rijks:20025769': {'for': ['ch:e1-campaign-1813', 'home-front-1812#4', 'home-front-1812#12', 'war-and-peace-1812#20']},
+    'rijks:20025949': {'for': ['ch:e1-campaign-1813', 'home-front-1812#4']},
     # v72, after looking at the downloads: the scanner's colour card comes off; NYPL's three Russian sheets were scanned on their side
     'nypl:510d47df-8351-a3d9-e040-e00a18064a99#1225396': {'crop': [0.07, 0, 1, 1], 'rotate': 90},
     'nypl:510d47df-8353-a3d9-e040-e00a18064a99#1225398': {'crop': [0.07, 0, 1, 1], 'rotate': 90},

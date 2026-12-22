@@ -1274,10 +1274,10 @@
   },
   "kind": "movement",
   "title": "Сто дней",
-  "text": "1 марта 1815 года, бухта Жуан. Бежавший с Эльбы Наполеон высаживается с 1100 солдатами: «Привет тебе, Франция, земля героев!» 20 марта он уже в Тюильри.",
+  "text": "1 марта 1815 года, бухта Жуан. Бежавший с Эльбы Наполеон высаживается с 1100 солдатами и обещает армии: «Победа двинется беглым шагом». 20 марта он уже в Тюильри.",
   "provenance": {
    "sourceId": "fn-route-napoleon",
-   "citationDetail": "«On 1 March 1815 … Napoleon landed in Golfe-Juan with a small band of 1100 loyal soldiers»; «Napoleon exclaimed „Hail, France, land of heroes“» (перевод редакции)",
+   "citationDetail": "«On 1 March 1815 … Napoleon landed in Golfe-Juan with a small band of 1100 loyal soldiers» (перевод редакции)",
    "certainty": "S"
   },
   "personIds": [

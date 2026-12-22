@@ -5985,7 +5985,7 @@
   "headline": "29-й бюллетень: «Здоровье Его Величества…»",
   "context": "Бюллетень Великой армии помечен: Молодечно, 3 декабря 1812 года. Он признаёт гибель лошадей в морозы и кончается фразой о здоровье императора.",
   "excerpt": {
-   "text": "Plus de trente mille chevaux périrent en peu de jours ; notre cavalerie se trouva toute à pied ; notre artillerie et nos transports se trouvaient sans attelages. […] La santé de Sa Majesté n'a jamais été meilleure.",
+   "text": "Plus de 30,000 chevaux périrent en peu de jours; notre cavalerie se trouva toute à pied; notre artillerie et nos transports se trouvaient sans attelages. […] La santé de Sa Majesté n'a jamais été meilleure.",
    "lang": "fr",
    "speaker": "Napoléon (Bulletin de la Grande Armée)",
    "translation": {
@@ -5995,8 +5995,8 @@
   },
   "provenance": {
    "sourceId": "bulletin-29",
-   "citationDetail": "текст бюллетеня на сайте фонда",
-   "certainty": "S"
+   "citationDetail": "т. 24, № 19365, с. 325 и 329 (по «Монитёру» 16 декабря 1812 г.)",
+   "certainty": "V"
   },
   "place": {
    "name": "Молодечно",

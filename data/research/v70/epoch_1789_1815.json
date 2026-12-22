@@ -1871,7 +1871,7 @@
    "chapter": "vienna",
    "beat": {
     "id": "frame-golfe-juan-1815",
-    "caption": "1 марта 1815 года, бухта Жуан. Бежавший с Эльбы Наполеон высаживается с 1100 солдатами: «Привет тебе, Франция, земля героев!» 20 марта он уже в Тюильри.",
+    "caption": "1 марта 1815 года, бухта Жуан. Бежавший с Эльбы Наполеон высаживается с 1100 солдатами и обещает армии: «Победа двинется беглым шагом». 20 марта он уже в Тюильри.",
     "what": "Сто дней",
     "where": {
      "name": "Гольф-Жуан",
@@ -1896,8 +1896,13 @@
     "sources": [
      {
       "edition": "fn-route-napoleon",
-      "cite": "«On 1 March 1815 … Napoleon landed in Golfe-Juan with a small band of 1100 loyal soldiers»; «Napoleon exclaimed „Hail, France, land of heroes“» (перевод редакции)",
+      "cite": "«On 1 March 1815 … Napoleon landed in Golfe-Juan with a small band of 1100 loyal soldiers» (перевод редакции)",
       "flag": "S"
+     },
+     {
+      "edition": "napoleon-corr-t28",
+      "cite": "№ 21682 «A l’armée», с. 4 (Golfe Jouan, 1er mars 1815): «La victoire marchera au pas de charge» (перевод редакции)",
+      "flag": "V"
      },
      {
       "edition": "hr-hundred-days",

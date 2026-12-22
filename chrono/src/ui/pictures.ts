@@ -138,6 +138,7 @@ export function shortLic(lic: string): string {
   if (/CC BY-SA/i.test(lic)) return 'CC BY-SA';
   if (/CC BY/i.test(lic)) return 'CC BY';
   if (/no known restrictions|unaware of any copyright|free to use and reuse/i.test(lic)) return 'без известных ограничений';
+  if (/no copyright\s*[-–]\s*united states/i.test(lic)) return 'без авторских прав в США';
   if (/no copyright|public domain|not in copyright/i.test(lic)) return 'общественное достояние';
   return lic.replace(/[.;,\s]+$/, '').slice(0, 60);
 }

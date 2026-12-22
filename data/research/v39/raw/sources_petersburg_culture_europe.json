@@ -1214,7 +1214,7 @@
       "headline_ru": "29-й бюллетень: «Здоровье Его Величества…»",
       "context_ru": "29-й бюллетень Великой армии помечен: Молодечно, 3 декабря 1812 года (21 ноября по старому стилю). Он начинается словами о том, что до 6 ноября погода была прекрасной, говорит о морозах до 16 и 18 градусов и о гибели лошадей и кончается фразой о здоровье императора.",
       "excerpt": {
-        "text": "Plus de trente mille chevaux périrent en peu de jours ; notre cavalerie se trouva toute à pied ; notre artillerie et nos transports se trouvaient sans attelages. […] La santé de Sa Majesté n'a jamais été meilleure.",
+        "text": "Plus de 30,000 chevaux périrent en peu de jours; notre cavalerie se trouva toute à pied; notre artillerie et nos transports se trouvaient sans attelages. […] La santé de Sa Majesté n'a jamais été meilleure.",
         "lang": "fr",
         "speaker": "Napoléon (Bulletin de la Grande Armée)",
         "addressee": ""
@@ -1222,14 +1222,14 @@
       "provenance": {
         "source_type": "archival_doc",
         "author_or_institution": "Napoléon Ier; Grande Armée",
-        "title": "29e Bulletin de la Grande Armée, Molodetchna, 3 décembre 1812 — публикация на сайте Fondation Napoléon (napoleon.org)",
-        "citation_detail": "Страница сайта без указания источника текста; по «Монитёру» и по «Correspondance de Napoléon Ier» (т. 24, 1868) не сверено",
-        "year": 1812,
-        "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/29e-bulletin-de-la-grande-armee-molodetchna-3-decembre-1812/",
-        "host_kind": "library"
+        "title": "Correspondance de Napoléon Ier, publiée par ordre de l'empereur Napoléon III. T. 24. Paris: H. Plon; J. Dumaine, 1868",
+        "citation_detail": "т. 24, № 19365 «29e Bulletin de la Grande Armée», Molodetchna, 3 décembre 1812, с. 325 (лошади) и 329 (последняя фраза); текст — «Extrait du Moniteur du 16 décembre 1812»",
+        "year": 1868,
+        "read_url": "https://archive.org/details/correspondancede24napouoft",
+        "host_kind": "facsimile"
       },
-      "flag": "S",
-      "verify_note": "Текст прочитан на сайте Фонда Наполеона, который не называет издания. Факсимиле недоступны: Gallica («Correspondance», «Journal de l'Empire», «Pièces officielles et bulletins») отвечает ошибкой, полный текст т. 24 «Correspondance» на archive.org не входит в разрешённые адреса. Номер документа и страницы не приводятся — не сверены. Последняя фраза бюллетеня дана дословно."
+      "flag": "V",
+      "verify_note": "22 дек. 2026 (C-12): прочитано по изображениям страниц Internet Archive, листы n334 и n338, колонтитулы «325» и «329». В издании число лошадей набрано цифрами: «Plus de 30,000 chevaux», точка с запятой без пробела; выдержка приведена по изданию. Последняя фраза бюллетеня и помета «Extrait du Moniteur du 16 décembre 1812» — на с. 329."
     },
     {
       "id": "berthier-vilna",
