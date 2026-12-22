@@ -23,6 +23,14 @@ interface Line {
 }
 
 const KM = 1 / EARTH_RADIUS_KM;
+
+/** How bright a line stays after its last day: whole on the day it ends, a quarter after a month, a tenth after a year — what
+ *  moves in these days is what the eye should find; a march of August is still there in November, but behind. A function of the
+ *  days alone, so a jump in time gives the frame that playing to it gives. */
+export function ageFade(daysSinceEnd: number): number {
+  if (!(daysSinceEnd > 0)) return 1;
+  return lerp(1, 0.28, smoothstep(2, 30, daysSinceEnd)) * lerp(1, 0.36, smoothstep(60, 400, daysSinceEnd));
+}
 const HEAD_TINT = new THREE.Color(0xfff0d0);
 
 export class Ribbons {
@@ -122,7 +130,10 @@ export class Ribbons {
       /* a column is a thin line: it needs no glow of its own (and the frame keeps its budget of draw calls) */
       line.glow.visible = on && !op;
       /* a plain line ends in an arrowhead; a ribbon that carries a count ends in its own bright front and needs none */
-      const live = on && (progress < 0.9995 || line.terminal);
+      /* the days since the line's last day: a line long done steps back, the arrowhead of a terminal one goes after a month */
+      const last = line.track.keys[line.track.keys.length - 1], age = last && progress >= 0.9995 ? frame.day - last.day : 0;
+      const aged = ageFade(age);
+      const live = on && (progress < 0.9995 || (line.terminal && age < 30));
       line.head.visible = live && !line.track.strength && progress * line.track.lengthKm > 10;
       if (line.ember) line.ember.visible = live;
       if (!on) return;
@@ -136,8 +147,8 @@ export class Ribbons {
       line.glow.material.uniforms.uPad!.value = 16 * KM * scale;
       /* a line that has handed its body on to the next one steps back: the eye goes to what is moving now */
       const past = progress >= 0.9995 && !line.terminal;
-      line.body.material.uniforms.uOpacity!.value = (past ? 0.5 : 0.95) * fade;
-      line.glow.material.uniforms.uOpacity!.value = (past ? 0.05 : 0.14) * fade;
+      line.body.material.uniforms.uOpacity!.value = (past ? 0.5 : 0.95) * fade * aged;
+      line.glow.material.uniforms.uOpacity!.value = (past ? 0.05 : 0.14) * fade * aged;
       if (line.head.visible) this.placeHead(line, progress, scale, color);
       if (line.ember?.visible) this.placeEmber(line, progress, scale, color);
     });
