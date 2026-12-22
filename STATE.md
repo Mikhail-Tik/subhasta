@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — audit of the viewer's freedom and of the places' framework (board task F-0, codex-fable).**
+  `audit/codex-fable.md`, part 2: four engines of places (the globe, the field with its towns, the Paris pilot, the 1:1 scene), a
+  table of what each can do, 12 findings K-01 … K-12 with file:line and acceptance, and a plan of one framework in six steps (a
+  shared eye from `room/camera.ts`, one table of keys and gestures, the field and the pilot on the shared eye, the hand, one way in
+  and out). The skew: F, walking to a click, things in the hand and the curved way in exist in the 1:1 scenes only; H, S, Space and
+  the wheel change meaning between neighbouring places; the field's own flights are a 0.32 s lag in a straight line. Read-only.
+  Tasks F-6 … F-12 added to the board. Checks: none run (one Markdown file).
 - **22 Dec 2026: ChronoGlobe — audit of the living world (board task L-0, codex-opus).** `audit/codex-opus.md`, section L-0: what moves,
   what is frozen and what jerks in every place; 9 findings (7 P1, 2 P2). The main ones: the fire of Moscow in «Петровский дворец» is a
   still mesh; people of the 1:1 scenes cast no shadow; their knee bends on the bearing leg and they turn 180° in one frame (fields and
