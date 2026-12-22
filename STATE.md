@@ -18,6 +18,19 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v80.3 (22 Dec 2026): ChronoGlobe — lane D, second batch: reads survive a dropped connection, lighter scenes and reading room**
+  (Claude, thread «Скорость и код»; BOARD D-2, D-15, D-5 part 1). D-2 `core/retry.ts` (`fetchRetry`: a broken connection, 5xx,
+  429 or 408 tried again after 1, 2, 4 s; a 404 is an answer; `Later`: 2 s doubling to a minute) used by the cartridge's core,
+  rivers and shelves (`main.ts`), the finds, the museum pictures (a failed read is no longer cached), the scenes and the globe's
+  `fine.json`; a relief tile that failed is read again later instead of never (`globe/earth.ts` `open`); a painter worker that
+  breaks leaves the pool and its surfaces are painted on the page (`field3d/room/surfaces.ts`). Checked in the browser: the
+  connection cut for 10 s while flying low (21 tile requests aborted) — every wanted tile came in afterwards. D-15: `globe/2/`
+  (the old near-block, unread since levels 2–6) removed from docs and the preview, `closeTiles` gone, the reading room's six
+  portraits are `.webp` files beside the page (`vite.config.ts` inlines no `.webp`; part `reading` 430 → 26 KB; preview 183
+  files, budget 185). D-5 part 1: `vite.config.ts` puts the 1:1 scenes of 1789–1815 (by the year in the file name) in their own
+  part `timescenes-1812` — 165 KB on entering Fili instead of 666; the first screen (≈ 1456 KB, three.js 438, era core 439) is
+  still over the 1200 the audit asks. Checks: tsc, vitest 769, pack, walk clean (whole on the batch; part 2/3 after rebasing
+  over L-7; whole again on main).
 - **22 Dec 2026: ChronoGlobe — the fire of Moscow moves on the Petrovsky palace's horizon (board task L-7, codex-opus).** New
   `field3d/room/skyfire.ts`: `fabric.ts` takes the `blaze` items out of the still skyline before it is built and draws them live — plumes that
   rise, bend with the wind, roll and thin, lit red from below, by the sky and by the sun; tongues of flame and their glow. Two draws for all

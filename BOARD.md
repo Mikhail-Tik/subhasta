@@ -481,10 +481,10 @@
 - accept: старые файлы с хешем остаются (чистка по возрасту), сборка помечена, вкладка предлагает обновиться.
 
 ### D-2 P1 Отказ сети запоминается навсегда
-- status: claimed
+- status: done · `9fcae89`
 - owner: Claude · поток «Скорость и код» · 2026-12-22 UTC
 - branch: `claude/D-2-retry`
-- files: `globe/earth.ts`, `core/pictures.ts`, `core/scenes.ts`, `field3d/room/surfaces.ts`, `main.ts` (общий: чтение ядра эпохи)
+- files: `globe/earth.ts`, `core/pictures.ts`, `core/scenes.ts`, `field3d/room/surfaces.ts`, `main.ts` (общий: чтение ядра эпохи), `core/retry.ts` и `chrono/tests/retry.test.ts` (новые)
 - evidence: `earth.ts:318` (`fine.json`), `earth.ts:335` (тайлы уровня 1), `pictures.ts:38`, `scenes.ts:46`;
   у рабочего текстур нет `onerror` (`surfaces.ts:21`). Замер codex-opus: обрыв на 6 с — 13 плиток не вернулись до конца сеанса;
   ядро эпохи, потерянное один раз, не перечитывается (`main.ts:1324`, `main.ts:1331`).
@@ -509,6 +509,7 @@
 - branch: `claude/D-5-split`
 - files: `chrono/vite.config.ts`, `chrono/tools/pack.mjs`
 - evidence: первый экран ≈ 1456 КБ при бюджете 1500 КБ; часть `timescenes` 667 КБ, и любая сцена тянет все 17.
+- note: часть 1 в `main` (`19704ad`): сцены 1789–1815 — своя часть `timescenes-1812` (165 КБ вместо 666 при входе в Фили). Часть 2 (первый экран ≤ 1200 КБ) открыта: из ≈ 1456 КБ three.js — 438, ядро эпохи — 439 (главы 160, источники 48); источники в полку — это 34 места чтения в полосах A и C.
 - accept: каждая сцена — своя часть; первый экран ≤ 1200 КБ; бюджет проверяется в `npm run check`.
 
 ### D-6 P1 Сайт собран вручную и не связан с исходником
@@ -572,10 +573,11 @@
 - accept: порог считается от эталонной работы в том же прогоне; замедление вчетверо тест ловит.
 
 ### D-15 P2 Лишний вес
-- status: claimed
+- status: done · `284322f`
 - owner: Claude · поток «Скорость и код» · 2026-12-22 UTC
 - branch: `claude/D-15-weight`
-- files: `chrono/tools/pack.mjs`, `globe/earth.ts`, `chrono/vite.config.ts`
+- files: `chrono/tools/pack.mjs`, `globe/earth.ts`, `chrono/vite.config.ts`, `chrono/src/data/eras/europe/reading.ts` (три `?inline` → `?url`), `docs/img/relief/globe/2/` (удалена)
+- note: превью 183 файла, а не ≤ 176: шесть портретов стали файлами (часть `reading` 430 → 26 КБ); бюджет 185 держится.
 - evidence: `audit/codex-opus.md` п. 11 — `globe/2/` не читается, но занимает 4 из 185 файлов превью; `closeTiles` не вызывается
   (`earth.ts:42`); шесть портретов вшиты в `reading` текстом (`vite.config.ts:96`).
 - accept: превью ≤ 176 файлов, `reading` ≤ 60 КБ, портреты — файлами рядом.
