@@ -269,7 +269,7 @@ void main() {
       c = mix(openTone(xz, clump, mid), vec3(.38, .49, .23), .4) * 1.08; stiff = .3;
       if (abs(xz.x - uLane.x) < uLane.w && xz.y > uLane.y && xz.y < uLane.z) h = 0.0;
     }
-    h *= 1.0 - smoothstep(.01, .08, textureLod(uCover, ((xz - uGrid.xy) / uGrid.zw + 0.5) / vec2(textureSize(uCover, 0)), 0.0).g);
+    h *= 1.0 - smoothstep(.004, .02, textureLod(uCover, ((xz - uGrid.xy) / uGrid.zw + 0.5) / vec2(textureSize(uCover, 0)), 0.0).g);
   }
   h *= (0.7 + 0.6 * h1(cellW * 1.3)) * (1.0 - smoothstep(uN * uSpacing * 0.28, uN * uSpacing * 0.48, dist));
   /* the cell's stalks: each at its own place in the cell, upright, a little bent; the wind bends them with the battle's time */

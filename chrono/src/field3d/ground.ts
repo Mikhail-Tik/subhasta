@@ -225,10 +225,11 @@ export class Ground {
     return out;
   }
 
-  /** A town that draws its own river (field3d/city.ts, buildWater): the relief's water is not hatched as a reservoir. */
+  /** A town that draws its own river (field3d/city.ts, buildWater): the relief's water is not hatched as a reservoir.
+   *  A trace of the mark stays, too faint for the ground's paint to draw: by it the grass keeps out of the river (field3d/trees.ts). */
   plainWater(): void {
     const d = this.coverTex.image.data as Uint8Array;
-    for (let k = 0; k < this.cols * this.rows; k++) d[k * 2 + 1] = 0;
+    for (let k = 0; k < this.cols * this.rows; k++) d[k * 2 + 1] = d[k * 2 + 1] ? 12 : 0;
     this.coverTex.needsUpdate = true;
   }
 

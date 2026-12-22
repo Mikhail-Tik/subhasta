@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
-import { TERRAIN_FS } from '../src/field3d/ground';
+import { Ground, TERRAIN_FS } from '../src/field3d/ground';
 import { OPEN_LAND_GLSL, OPEN_TONE_GLSL } from '../src/field3d/materials';
 import { Grass } from '../src/field3d/trees';
 
@@ -37,6 +37,16 @@ describe('the open land of a town', () => {
     expect(count(vs, OPEN_TONE_GLSL)).toBe(1);
     expect(count(TERRAIN_FS, OPEN_TONE_GLSL)).toBe(1);
     for (const name of ['uCity', 'uCityRect', 'uCityOn', 'uCover', 'uLane']) expect(vs, name).toMatch(new RegExp(`uniform \\w+ ${name};`));
+  });
+
+  it('keeps a trace of the river a town draws itself, below what the ground’s paint shows', () => {
+    const m = { grid: { cols: 3, rows: 3, north: 55, west: 32, stepLat: .001, stepLng: .001 }, origin: { lat: 54.999, lng: 32.001 }, heights: { base: 100, unit: .01 } };
+    const g = new Ground(m as never, new ArrayBuffer(18), new Uint8Array([0, 0, 0, 4, 4, 4, 0, 0, 0]).buffer);
+    g.plainWater(); g.plainWater();
+    const water = [...(g.coverTex.image.data as Uint8Array)].filter((_, k) => k % 2 === 1).map((v) => v / 255);
+    for (const [k, v] of water.entries()) if (k >= 3 && k < 6) { expect(v).toBeGreaterThan(.02); expect(v).toBeLessThan(.05); } else expect(v).toBe(0);
+    expect(TERRAIN_FS).toContain('mk.g > 0.05');
+    g.dispose();
   });
 
   it('melts every small thing into its average before it is smaller than a pixel', () => {
