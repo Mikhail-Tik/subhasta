@@ -11,6 +11,7 @@
    Run by `npm run pack`. */
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { execSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -42,28 +43,67 @@ for (const [name, from] of LICENCES) copyFileSync(join(modules, from), join(root
 /* the three fonts' licences in one file beside them (the preview holds at most 200 files): each font's own text, in turn */
 const OFL = LICENCES.filter(([name]) => name.endsWith('-OFL.txt')).map(([name]) => name);
 writeFileSync(join(root, 'licenses', 'fonts-OFL.txt'), OFL.map((name) => `==== ${name.replace(/-OFL\.txt$/, '')} ====\n\n${readFileSync(join(root, 'licenses', name), 'utf8').trim()}\n`).join('\n'));
-const besides = (dir) => {
-  rmSync(join(dir, 'assets'), { recursive: true, force: true });
+/* an open tab keeps the parts it was built with: the website is rebuilt on every push, and a tab opened before it asks for its
+   next part by the old name. So on the website a part with a content hash in its name that the new build no longer names stays
+   beside the page for KEEP_DAYS from the build that dropped it (`kept.json` holds when each was dropped), then goes. Parts without
+   a hash (fonts-OFL.txt) are simply written again. The artifact is a fresh folder every time. */
+const KEEP_DAYS = 3;
+const HASHED = /[-.][\w-]{8,10}\.(js|css|json|woff2)$/;
+const listed = (dir, sub) => existsSync(join(dir, sub)) ? readdirSync(join(dir, sub), { recursive: true, withFileTypes: true })
+  .filter((d) => d.isFile()).map((d) => join(d.parentPath ?? d.path, d.name).slice(dir.length + 1).split('\\').join('/')) : [];
+const keepOld = (dir, fresh, now) => {
+  const book = join(dir, 'kept.json');
+  const was = existsSync(book) ? JSON.parse(readFileSync(book, 'utf8')) : {};
+  const kept = {};
+  for (const sub of ['assets', 'era', 'world']) for (const f of listed(dir, sub)) {
+    if (fresh.has(f)) continue;
+    const since = was[f] ?? now;
+    if (HASHED.test(f) && now - since < KEEP_DAYS * 864e5) kept[f] = since;
+    else rmSync(join(dir, f), { force: true });
+  }
+  const sorted = Object.fromEntries(Object.entries(kept).sort(([a], [b]) => a.localeCompare(b)));
+  if (Object.keys(sorted).length) writeFileSync(book, JSON.stringify(sorted, null, 1) + '\n');
+  else rmSync(book, { force: true });
+  return Object.keys(sorted).length;
+};
+const besides = (dir, keep = false) => {
+  const fresh = new Set([...assets.map((f) => `assets/${f}`), 'assets/fonts-OFL.txt', ...listed(dist, 'era'), ...listed(dist, 'world')]);
+  const kept = keep ? keepOld(dir, fresh, Date.now()) : 0;
+  if (!keep) for (const sub of ['assets', 'era', 'world']) rmSync(join(dir, sub), { recursive: true, force: true });
   mkdirSync(join(dir, 'assets'), { recursive: true });
   for (const f of assets) copyFileSync(join(dist, 'assets', f), join(dir, 'assets', f));
   copyFileSync(join(root, 'licenses', 'fonts-OFL.txt'), join(dir, 'assets', 'fonts-OFL.txt'));
-  for (const sub of ['era', 'world']) {
-    rmSync(join(dir, sub), { recursive: true, force: true });
-    cpSync(join(dist, sub), join(dir, sub), { recursive: true });
-  }
+  for (const sub of ['era', 'world']) cpSync(join(dist, sub), join(dir, sub), { recursive: true });
+  return kept;
 };
 const mit = readFileSync(join(modules, 'three', 'LICENSE'), 'utf8').trim().replace(/--+/g, '—');
 const notices = `<!--\nIn the page's script (assets/*.js):\nthree.js — ${mit}\n\nBeside this page (assets/): Cormorant Garamond, Manrope, JetBrains Mono — SIL Open Font License 1.1 (the copyright and licence are in the fonts themselves; the licence texts lie next to them).\nRelief and rivers — Natural Earth, public domain.\nRelief of the battlefields (files beside the page, field/) — produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30 (licence: chrono/licenses/copernicus-worlddem-30.txt).\n-->`;
 
 const style = `<link rel="stylesheet" href="assets/${css}">`;
+/* the build's mark: the first screen's script (its name carries the content's hash) and the source's commit. The website writes it to
+   build.json, and the page looks there when its tab comes back into view (and every ten minutes while it is in view): a newer
+   build gets a quiet line offering to reload; the open film goes on with the parts it has (kept beside the page, above). */
+let commit = '';
+try { commit = execSync('git rev-parse --short=12 HEAD', { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { /* no git */ }
+const build = entry.replace(/\.js$/, '');
+const watch = `<script>(function(){var me=${JSON.stringify(build)},shown=0,last=0;function look(){if(shown||document.hidden||Date.now()-last<6e4)return;last=Date.now();`
+  + `fetch('build.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(b){if(!b||!b.build||b.build===me||shown)return;shown=1;`
+  + `var n=document.createElement('div');n.className='cg-newbuild';n.setAttribute('role','status');`
+  + `n.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;display:flex;gap:14px;align-items:center;padding:10px 16px;border-radius:12px;background:rgba(14,16,22,.88);color:#efe6d2;font:14px/1.3 Manrope,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35);backdrop-filter:blur(8px)';`
+  + `n.textContent='Вышла новая версия ChronoGlobe.';var a=document.createElement('button');a.type='button';a.textContent='Обновить';`
+  + `a.style.cssText='font:inherit;color:#14120e;background:#d8b86a;border:0;border-radius:8px;padding:6px 12px;cursor:pointer';a.onclick=function(){location.reload()};`
+  + `var x=document.createElement('button');x.type='button';x.textContent='Позже';x.style.cssText='font:inherit;color:#bfb49c;background:none;border:0;cursor:pointer';`
+  + `x.onclick=function(){n.remove()};n.append(a,x);document.body.appendChild(n)}).catch(function(){})}`
+  + `document.addEventListener('visibilitychange',look);setInterval(look,6e5)})();</script>`;
 const body = (tex, audio) => `<div id="chrono"></div>\n<script>window.__CHRONO_TEX=${JSON.stringify(tex)};window.__CHRONO_AUDIO=${JSON.stringify(audio)};</script>\n<script type="module" src="assets/${entry}"></script>`;
 
 /* the website */
 const site = `<!doctype html>\n<html lang="ru">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n` +
-  `<meta name="robots" content="noindex,nofollow">\n<link rel="icon" href="data:,">\n<title>${title}</title>\n${notices}\n${style}\n</head>\n<body>\n${body('../img/relief/', '../audio/')}\n</body>\n</html>\n`;
+  `<meta name="robots" content="noindex,nofollow">\n<link rel="icon" href="data:,">\n<title>${title}</title>\n${notices}\n${style}\n</head>\n<body>\n${body('../img/relief/', '../audio/')}\n${watch}\n</body>\n</html>\n`;
 mkdirSync(join(root, '..', 'docs', 'chrono'), { recursive: true });
 writeFileSync(join(root, '..', 'docs', 'chrono', 'index.html'), site);
-besides(join(root, '..', 'docs', 'chrono'));
+const keptOld = besides(join(root, '..', 'docs', 'chrono'), true);
+writeFileSync(join(root, '..', 'docs', 'chrono', 'build.json'), JSON.stringify({ build, commit }) + '\n');
 
 /* the artifact: its page and the relief beside it */
 const out = join(root, 'dist-artifact');
@@ -115,4 +155,4 @@ const count = (dir) => readdirSync(dir, { recursive: true, withFileTypes: true }
 const styles = assets.filter((f) => f.endsWith('.css')).map((f) => `${f === css ? '*' : ''}${f.replace(/-[\w-]{8}\.css$/, '')} ${kb(size(join(dist, 'assets'), f))}`);
 console.log(`packed: page ${kb(Buffer.byteLength(site) / 1024)}; script parts (* the first screen's): ${parts.join(', ')}; styles ${styles.join(', ')}; `
   + `fonts ${fonts.length} files, ${kb(fonts.reduce((n, f) => n + size(join(dist, 'assets'), f), 0))}; data: ${dataFiles.map((f) => `${f.replace(/\.\w{10}\.json$/, '')} ${kb(size(dist, f))}`).join(', ')}; `
-  + `artifact: ${count(out)} files; relief beside it: ${files.length} files (globe ${globe.length})`);
+  + `website keeps ${keptOld} parts of earlier builds for open tabs; artifact: ${count(out)} files; relief beside it: ${files.length} files (globe ${globe.length})`);
