@@ -18,6 +18,19 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — the heroes of 1812 have cards, the generals have lives (board task C-5, P1, Claude, lane «Тексты,
+  источники и права»).** `6e848d4` (docs `4326e10`). New register `data/research/v73/persons_1812.json` (v71 form plus `amend`), read on
+  archive.org scans of the Russian Biographical Dictionary (vols 2, 6, 9, 12, 14), Bogdanovich, «Отечественная война и русское общество»,
+  Mikhailovsky-Danilevsky's «Военная галерея», Bantysh-Kamensky, Droysen; most quotes checked on the page image (V). New people: Dokhturov,
+  D. V. Davydov, Seslavin, Figner, «старостиха Василиса» (the sources read give no surname «Кожина» and no dates), Gerasim Kurin — every name
+  of the chapters' keyFigures now opens a card. Amended with life, 1812 rank and a role of 2+ sentences: Raevsky, Miloradovich (death date not
+  found), N. A. Tuchkov, Baggovut, Uvarov, Konovnitsyn, Osterman-Tolstoy, Rostopchin («главнокомандующий в Москве»), Bennigsen; Yorck born in
+  Potsdam (Droysen S. 6), Platov 6 Aug 1751 (RBS vol. 14 p. 21). F-06 fixes through the screen layer: Tormasov (3rd Reserve Army of Observation,
+  no Caucasus army), Eugène («при Бородине»; at Maloyaroslavets against the 6th and 7th corps), Suvorov, Ushakov («Республика Семи Островов»),
+  Moreau, Metternich, Platov's dates in two styles. `screen_1812.spaced` puts the space into every glued double date outside citations.
+  `gen_depth_1812.py` reads v73 (`amend` raises on an unknown id). New test `lives.test.ts` (keyFigures → card; generals' lives with two named
+  gaps; no «8(20)»). Hosts refused here: prlib.ru, histrf.ru, bigenc.ru, borodino.ru, 1812panorama.ru and others — archive.org only.
+  Checks: tsc, vitest 822 passed, pack, walk clean.
 - **v86 (22 Dec 2026): ChronoGlobe — the ground and the trees of the 1:1 scenes (BOARD L-10; codex-opus).** `9606f462`, `99a23eed`. New
   `field3d/room/land.ts`: standing grass near the eye (one draw; a plan of the turf made from the built scene keeps it off paths, floors,
   roads, water and things), a big block of turf or earth is a plateau with slopes and not a box (Kyiv), and where a scene's ground ends
