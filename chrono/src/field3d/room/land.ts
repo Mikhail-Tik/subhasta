@@ -38,6 +38,10 @@ const nearLine = (line: Road['line'], x: number, z: number): number => {
   return d;
 };
 
+/** a pond is round-cornered in its rectangle (water.ts): the grass stands in the corners */
+const offCorner = ([x0, x1, z0, z1]: readonly number[], x: number, z: number): boolean =>
+  Math.abs((2 * x - x0! - x1!) / (x1! - x0!)) ** 2.7 + Math.abs((2 * z - z0! - z1!) / (z1! - z0!)) ** 2.7 > 0.82;
+
 /** The turf about the places one can walk to. */
 export function planOf(data: RoomScene, geometries: ReadonlyMap<Material, THREE.BufferGeometry>): Plan | null {
   const turf = geometries.get('grass'), open = data.spaces.filter((s) => s.kind !== 'interior');
@@ -60,7 +64,7 @@ export function planOf(data: RoomScene, geometries: ReadonlyMap<Material, THREE.
     const c = j * nx + k, y = plan.top[c]!, x = plan.x0 + (k + 0.5) * cell, z = plan.z0 + (j + 0.5) * cell;
     if (Number.isNaN(y)) continue;
     if ((data.roads ?? []).some((r) => Math.abs((r.y ?? 0) - y) < 0.6 && nearLine(r.line, x, z) < r.width / 2 + 0.15)
-      || (data.water ?? []).some((w) => w.level > y - 0.15 && x > w.bounds[0] - 0.4 && x < w.bounds[1] + 0.4 && z > w.bounds[2] - 0.4 && z < w.bounds[3] + 0.4)
+      || (data.water ?? []).some((w) => w.level > y - 0.15 && x > w.bounds[0] - 0.4 && x < w.bounds[1] + 0.4 && z > w.bounds[2] - 0.4 && z < w.bounds[3] + 0.4 && !(w.kind === 'pond' && offCorner(w.bounds, x, z)))
       || spots.some(([sx, sz]) => Math.abs(sx - x) < 0.45 && Math.abs(sz - z) < 0.45)) plan.top[c] = NaN;
     else plan.turf += cell * cell;
   }

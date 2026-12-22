@@ -13,241 +13,20 @@ import { buildStars } from '../shared/stars';
 import { clock, FAIR } from './atmosphere';
 import { buildTurf } from './land';
 import { LEAF_CUT_GLSL, leafSheet, onSheet, type Tile } from './leaves';
-import type { Grove, RoomScene, Tree, Water } from '../../types/sandbox';
+import type { Grove, RoomScene, Tree } from '../../types/sandbox';
 import { buildClutter, buildRoads, buildSmoke } from './streets';
+import { buildWater, surfaced } from './water';
+import { GUST_GLSL, rng, seedOf, wh, windOf } from './wind';
+
+export { buildWater, foamAt, shoreDistance, surfaced } from './water';
+export { gust, noise2, rng, seedOf, windOf } from './wind';
 
 const TAU = Math.PI * 2, D2R = Math.PI / 180;
 type V3 = [number, number, number];
 
-/* ———— seeds and noise: the same numbers on every run (no Math.random) ———— */
-
-/** FNV-1a of a string: a scene's seed from its id. */
-export function seedOf(s: string): number {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
-  return h >>> 0;
-}
-/** mulberry32: a seeded stream in [0, 1). */
-export function rng(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-const fract = (x: number) => x - Math.floor(x);
-const smooth = (a: number, b: number, x: number) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-/** value noise on the plane: the GLSL `wn` below is the same formula */
-const wh = (x: number, y: number) => fract(Math.sin(x * 127.1 + y * 311.7) * 43758.5453);
-export function noise2(x: number, y: number): number {
-  const ix = Math.floor(x), iy = Math.floor(y);
-  let fx = x - ix, fy = y - iy;
-  fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
-  const a = wh(ix, iy), b = wh(ix + 1, iy), c = wh(ix, iy + 1), d = wh(ix + 1, iy + 1);
-  return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy;
-}
-const NOISE_GLSL = /* glsl */ `
-float wh(vec2 p){ return fract(sin(p.x * 127.1 + p.y * 311.7) * 43758.5453); }
-float wn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
-  return mix(mix(wh(i), wh(i + vec2(1., 0.)), f.x), mix(wh(i + vec2(0., 1.)), wh(i + vec2(1., 1.)), f.x), f.y); }`;
-
-/** The scene's prevailing wind, a unit vector [x, z] (x east, z south): one direction for the trees, the reeds, the smoke and the
- *  ripples of still water. Seeded from the scene's id: no source gives the wind of the moment, so it is a reconstruction. */
-export function windOf(sceneId: string): [number, number] {
-  const a = (seedOf(sceneId + ':wind') / 4294967296) * TAU;
-  return [Math.cos(a), Math.sin(a)];
-}
-/** The gust: the wind's strength 0.5..1 as a function of the clock (the GLSL in the tree and smoke shaders is the same). */
-export const gust = (t: number): number => 0.75 + 0.15 * Math.sin(t * 0.21) + 0.1 * Math.sin(t * 0.53 + 1.3);
-const GUST_GLSL = /* glsl */ `float gust(float t){ return .75 + .15 * sin(t * .21) + .1 * sin(t * .53 + 1.3); }`;
-
 /** The light of the hour, as index.ts light() computes it: the sky's zenith and horizon, the sun's direction, its strength (0..1)
  *  and how far the day has come (0 night, 1 day). */
 export interface OutdoorLight { top: THREE.Color; horizon: THREE.Color; sun: THREE.Vector3; sunK: number; day: number }
-
-/* ———— water ———— */
-
-/** The water's own colour by kind (linear in the shader after THREE.Color): a green-brown river, a darker canal, a pond, the sea. */
-export const WATER_TINT: Record<Water['kind'], number> = { river: 0x30483f, canal: 0x2c3b36, pond: 0x2a3a2b, sea: 0x1c4757 };
-const WATER_KIND: Record<Water['kind'], number> = { river: 0, canal: 1, pond: 2, sea: 3 };
-
-/** The current as [x, z, speed]: the bearing (degrees from north, clockwise) turned into the scene's axes (north is −z). */
-export function flowOf(w: Water): [number, number, number] {
-  const [bearing, speed] = w.flow ?? [0, 0];
-  return [Math.sin(bearing * D2R), -Math.cos(bearing * D2R), speed];
-}
-/** Distance from a point on the water to the nearest of its land sides, metres; Infinity when no side is land. North is −z. */
-export function shoreDistance(w: Water, x: number, z: number): number {
-  const [minX, maxX, minZ, maxZ] = w.bounds;
-  let d = Infinity;
-  for (const s of w.shores ?? []) {
-    const e = s === 'n' ? z - minZ : s === 's' ? maxZ - z : s === 'e' ? maxX - x : x - minX;
-    d = Math.min(d, Math.max(0, e));
-  }
-  return d;
-}
-/** Foam at a point at second `t`, 0..1: a band along the land sides whose width the drifting noise breaks and the wash moves, laced
- *  by a finer noise. The water's shader computes the same (FOAM_GLSL). */
-export function foamAt(w: Water, x: number, z: number, t: number): number {
-  const d = shoreDistance(w, x, z);
-  if (!Number.isFinite(d)) return 0;
-  const [fx, fz, sp] = flowOf(w);
-  const n = noise2(x * 0.45 + fx * sp * t * 0.5, z * 0.45 + fz * sp * t * 0.5);
-  const width = Math.max(0.25, 0.45 + 1.3 * n + 0.25 * Math.sin(t * 0.8 + n * 6));
-  const band = 1 - smooth(0, width, d);
-  const lace = smooth(0.3, 0.7, noise2(x * 2.1 - t * 0.23 + fx * sp * t, z * 2.1 + t * 0.19 + fz * sp * t));
-  return Math.max(0, Math.min(1, band * (0.35 + 0.65 * lace)));
-}
-const FOAM_GLSL = /* glsl */ `
-float shoreDist(vec2 p, vec4 box, vec4 shore){
-  float d = 1e4;
-  if (shore.x > .5) d = min(d, max(0., p.y - box.z));
-  if (shore.y > .5) d = min(d, max(0., box.w - p.y));
-  if (shore.z > .5) d = min(d, max(0., box.y - p.x));
-  if (shore.w > .5) d = min(d, max(0., p.x - box.x));
-  return d;
-}
-float foamAt(vec2 p, float d, vec3 flow, float t){
-  if (d > 5e3) return 0.;
-  vec2 cur = flow.xy * flow.z * t;
-  float n = wn(p * .45 + cur * .5);
-  float width = max(.25, .45 + 1.3 * n + .25 * sin(t * .8 + n * 6.));
-  float band = 1. - smoothstep(0., width, d);
-  float lace = smoothstep(.3, .7, wn(vec2(p.x * 2.1 - t * .23, p.y * 2.1 + t * .19) + cur));
-  return clamp(band * (.35 + .65 * lace), 0., 1.);
-}`;
-
-export interface BuiltWater {
-  mesh: THREE.Mesh;
-  light(l: OutdoorLight): void;
-  update(t: number): void;
-  dispose(): void;
-}
-
-/** All the water of a scene as one mesh: each rectangle a grid (fine enough for the fog and the varyings), its own bounds, shores,
- *  current and colour carried in attributes; the shader draws the waves, the sky in them, the sun's glint and the foam. */
-export function buildWater(water: Water[], wind: [number, number] = [1, 0]): BuiltWater | null {
-  if (!water.length) return null;
-  const pos: number[] = [], box: number[] = [], shore: number[] = [], flow: number[] = [], tint: number[] = [], kind: number[] = [];
-  const index: number[] = [];
-  for (const w of water) {
-    const [minX, maxX, minZ, maxZ] = w.bounds;
-    const nx = Math.max(1, Math.min(32, Math.ceil((maxX - minX) / 16))), nz = Math.max(1, Math.min(32, Math.ceil((maxZ - minZ) / 16)));
-    const [fx, fz, sp] = flowOf(w);
-    /* still water ripples down the wind */
-    const dir = sp > 0 ? [fx, fz] : wind;
-    const c = new THREE.Color(w.tint ?? WATER_TINT[w.kind]);
-    const sh = ['n', 's', 'e', 'w'].map((s) => (w.shores ?? []).includes(s as 'n') ? 1 : 0);
-    const base = pos.length / 3;
-    for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) {
-      pos.push(minX + ((maxX - minX) * i) / nx, w.level, minZ + ((maxZ - minZ) * j) / nz);
-      box.push(minX, maxX, minZ, maxZ);
-      shore.push(...sh);
-      flow.push(dir[0]!, dir[1]!, sp);
-      tint.push(c.r, c.g, c.b);
-      kind.push(WATER_KIND[w.kind]);
-    }
-    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
-      const a = base + j * (nx + 1) + i, b = a + 1, d = a + nx + 1, e = d + 1;
-      index.push(a, d, b, b, d, e);
-    }
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute('aBox', new THREE.Float32BufferAttribute(box, 4));
-  g.setAttribute('aShore', new THREE.Float32BufferAttribute(shore, 4));
-  g.setAttribute('aFlow', new THREE.Float32BufferAttribute(flow, 3));
-  g.setAttribute('aTint', new THREE.Float32BufferAttribute(tint, 3));
-  g.setAttribute('aKind', new THREE.Float32BufferAttribute(kind, 1));
-  g.setIndex(index);
-  g.computeBoundingSphere();
-  const uniforms = THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {
-    uT: { value: 0 }, uTop: { value: new THREE.Color(0x4f7fb8) }, uHorizon: { value: new THREE.Color(0xc9d2d8) },
-    uSun: { value: new THREE.Vector3(0, 1, 0) }, uSunK: { value: 1 }, uDay: { value: 1 },
-  }]);
-  const material = new THREE.ShaderMaterial({
-    uniforms, transparent: true, depthWrite: true, fog: true,
-    vertexShader: /* glsl */ `
-      attribute vec4 aBox; attribute vec4 aShore; attribute vec3 aFlow; attribute vec3 aTint; attribute float aKind;
-      varying vec4 vBox; varying vec4 vShore; varying vec3 vFlow; varying vec3 vTint; varying float vKind; varying vec3 vWorld;
-      #include <fog_pars_vertex>
-      void main(){
-        vBox = aBox; vShore = aShore; vFlow = aFlow; vTint = aTint; vKind = aKind;
-        vec4 w = modelMatrix * vec4(position, 1.); vWorld = w.xyz;
-        vec4 mvPosition = viewMatrix * w;
-        gl_Position = projectionMatrix * mvPosition;
-        #include <fog_vertex>
-      }`,
-    fragmentShader: /* glsl */ `
-      uniform float uT, uSunK, uDay; uniform vec3 uTop, uHorizon, uSun;
-      varying vec4 vBox; varying vec4 vShore; varying vec3 vFlow; varying vec3 vTint; varying float vKind; varying vec3 vWorld;
-      #include <fog_pars_fragment>
-      ${NOISE_GLSL}
-      ${GUST_GLSL}
-      ${FOAM_GLSL}
-      /* six travelling waves about the current (or the wind), deep-water dispersion, carried downstream; a wave shorter than the
-         distance can resolve fades out, so the far water does not shimmer */
-      const float WL[6] = float[6](5.3, 3.1, 1.7, 1.05, .63, .37);
-      const float WA[6] = float[6](0., .45, -.35, .8, -.9, 1.5);
-      const float WS[6] = float[6](.08, .09, .1, .1, .09, .08);
-      vec2 slope(vec2 p, vec2 dir, float cur, float rough, float dist, float t){
-        vec2 g = vec2(0.);
-        for (int i = 0; i < 6; i++){
-          float k = 6.2832 / WL[i], om = sqrt(9.81 * k) * .6;
-          float c = cos(WA[i]), s = sin(WA[i]);
-          vec2 d = vec2(c * dir.x - s * dir.y, s * dir.x + c * dir.y);
-          float ph = k * dot(d, p - dir * cur * t) - om * t + float(i) * 1.7;
-          float fade = 1. - smoothstep(WL[i] * 30., WL[i] * 120., dist);
-          g += d * WS[i] * rough * cos(ph) * fade;
-        }
-        /* a flowing river shows long streaks down the current */
-        vec2 across = vec2(-dir.y, dir.x);
-        float streak = wn(vec2(dot(p, dir) * .07 - t * cur * .07, dot(p, across) * .5));
-        return g * mix(1., .45 + 1.1 * streak, step(.01, cur));
-      }
-      vec3 skyOf(vec3 d){ float h = max(d.y, 0.); return mix(uHorizon, uTop, pow(smoothstep(0., .7, h), .6)); }
-      void main(){
-        vec3 toEye = cameraPosition - vWorld; float dist = length(toEye); vec3 V = toEye / dist;
-        /* how rough by kind: a river's ripple, a canal's and a pond's calm, the sea's chop */
-        int ki = int(vKind + .5);
-        float rough = (ki == 0 ? .55 : ki == 1 ? .3 : ki == 2 ? .25 : 1.) * (.6 + .5 * gust(uT));
-        vec2 g = slope(vWorld.xz, normalize(vFlow.xy), vFlow.z, rough, dist, uT);
-        vec3 N = normalize(vec3(-g.x, 1., -g.y));
-        float d = shoreDist(vWorld.xz, vBox, vShore);
-        /* the sky in the water by Fresnel; a dark bank reflected near the shore */
-        float F = .02 + .98 * pow(1. - max(dot(N, V), 0.), 5.);
-        vec3 R = reflect(-V, N); R.y = abs(R.y);
-        vec3 refl = skyOf(R) * mix(.55, 1., smoothstep(0., 8., d));
-        /* the body of the water: its colour by the light of the hour, paler over the shallows */
-        float sunUp = smoothstep(-.05, .3, uSun.y);
-        vec3 body = vTint * (.12 + .88 * uDay) * (.65 + .35 * sunUp) * mix(1.5, 1., smoothstep(0., 4., d));
-        vec3 sunC = mix(vec3(1., .55, .25), vec3(1., .95, .86), smoothstep(0., .35, uSun.y));
-        float s = max(dot(R, normalize(uSun)), 0.);
-        vec3 glint = sunC * uSunK * smoothstep(-.02, .05, uSun.y) * (pow(s, 260.) * 7. + pow(s, 30.) * .18);
-        vec3 col = mix(body, refl, F) + glint;
-        float foam = foamAt(vWorld.xz, d, vec3(normalize(vFlow.xy), vFlow.z), uT);
-        col = mix(col, vec3(.84, .87, .86) * (.12 + .88 * uDay), foam * .85);
-        gl_FragColor = vec4(col, max(mix(.62, .97, smoothstep(0., 1.5, d)), foam));
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
-        #include <fog_fragment>
-      }`,
-  });
-  const mesh = new THREE.Mesh(g, material);
-  mesh.name = 'Вода';
-  mesh.renderOrder = 2;
-  return {
-    mesh,
-    light(l) {
-      uniforms.uTop!.value.copy(l.top); uniforms.uHorizon!.value.copy(l.horizon); uniforms.uSun!.value.copy(l.sun);
-      uniforms.uSunK!.value = l.sunK; uniforms.uDay!.value = l.day;
-    },
-    update(t) { uniforms.uT!.value = t; },
-    dispose() { g.dispose(); material.dispose(); },
-  };
-}
 
 /* ———— trees ———— */
 
@@ -840,7 +619,7 @@ function buildNight(data: RoomScene) {
 /** The water, the trees, the streets' things, the roads and the smoke of a scene, as one group; null when it has none. */
 export function buildOutdoors(data: RoomScene): Outdoors | null {
   const wind = windOf(data.id);
-  const water = buildWater(data.water ?? [], wind);
+  const water = buildWater(surfaced(data.water ?? [], data.fabric), wind);
   const groves = buildGroves(data.groves ?? [], data.id, { date: data.date, lat: data.lat });
   const clutter = buildClutter(data.clutter ?? []);
   const roads = buildRoads(data.roads ?? []);
@@ -862,12 +641,13 @@ export function buildOutdoors(data: RoomScene): Outdoors | null {
   return {
     group,
     draws: (water ? 1 : 0) + (groves?.draws ?? 0) + (clutter?.draws ?? 0) + (roads ? 1 : 0) + (smoke ? 1 : 0) + (turf ? 1 : 0),
-    light(l) { water?.light(l); clutter?.light(l); smoke?.light(l); night.light(l); },
+    light(l) { water?.light(l); clutter?.light(l); smoke?.light(l); night.light(l); water?.moon(night.stars.moon, night.stars.light); },
     update(t) {
       water?.update(t); groves?.update(t); clutter?.update(t); smoke?.update(t); turf?.update(t);
       return animated || (roads?.fresh() ?? false);
     },
-    paint(size) { roads?.paint(size); },
+    /* the size stands for the tier: the banks are mirrored from the middle one up */
+    paint(size) { roads?.paint(size); water?.mirror(size >= 512, [turf?.mesh, smoke?.points].flatMap((o) => o ?? [])); },
     dispose() { water?.dispose(); groves?.dispose(); clutter?.dispose(); roads?.dispose(); smoke?.dispose(); turf?.dispose(); night.dispose(); group.removeFromParent(); },
   };
 }

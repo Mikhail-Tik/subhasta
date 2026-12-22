@@ -97,6 +97,12 @@ uniform vec3 sun, camP, haze, tint;
 uniform float snow, saturation, exposure;
 varying vec2 vUv; varying vec3 vP;
 float lum(vec3 c){ return dot(c, vec3(.299, .587, .114)); }
+float seaHash(vec3 p) { p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float seaNoise(vec3 x) {
+  vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f);
+  return mix(mix(mix(seaHash(i), seaHash(i + vec3(1., 0., 0.)), f.x), mix(seaHash(i + vec3(0., 1., 0.)), seaHash(i + vec3(1., 1., 0.)), f.x), f.y),
+             mix(mix(seaHash(i + vec3(0., 0., 1.)), seaHash(i + vec3(1., 0., 1.)), f.x), mix(seaHash(i + vec3(0., 1., 1.)), seaHash(i + vec3(1., 1., 1.)), f.x), f.y), f.z);
+}
 void main(){
   vec3 n = normalize(vP);
   vec4 b = texture2D(baked, vUv);
@@ -128,6 +134,16 @@ void main(){
   vec3 warm = mix(vec3(1., .66, .42), vec3(1., .96, .9), smoothstep(-.05, .55, nd));
   col = col * (.3 + 1.1 * day * warm) + col * vec3(.08, .11, .19) * (1. - day);
   vec3 v = normalize(camP - vP);
+  if (water > .01) {
+    /* the sea: a blue of its own under the day, uneven as currents and shelves make it, and the sun lying on it — a wide sheen that
+       the swell breaks, where the eye, the water and the sun of that date and hour meet */
+    float broad = seaNoise(n * 23.), swell = .6 * seaNoise(n * 140.) + .4 * seaNoise(n * 420.);
+    float nh = max(dot(n, normalize(v + sun)), 0.), up = smoothstep(-.03, .3, nd);
+    float sheen = .1 * pow(nh, 22.) + .26 * pow(nh, 130.) * (.5 + swell) + .3 * pow(nh, 900.) * (.4 + 1.2 * swell);
+    vec3 sea = vec3(.016, .037, .062) * (.4 + .95 * day) * (.72 + .56 * broad);
+    sea += mix(vec3(1., .66, .4), vec3(1., .93, .82), smoothstep(.0, .5, nd)) * sheen * up;
+    col += sea * water * (1. - snow * .5);
+  }
   float fr = pow(1. - max(dot(n, v), 0.), 3.6);
   vec3 hz = haze * (.25 + .85 * smoothstep(-.35, .5, nd));
   col = mix(col, hz, clamp(fr * .95, 0., .82));
