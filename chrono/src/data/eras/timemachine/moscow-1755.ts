@@ -106,7 +106,7 @@ const fabric: FabricPart[] = [
 ];
 
 export const moscow1755: RoomScene = {
-  schemaVersion: '2.14',
+  schemaVersion: '2.15',
   id: 'moscow-university-1755',
   place: 'Москва',
   title: 'Главная аптека: открытие университета',

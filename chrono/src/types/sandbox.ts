@@ -20,7 +20,9 @@
    of 1812 with its tall white plume, dark-green trousers with red stripes, the pouch belt, the sabre) and an officer
    (`guard-horse-officer-1812`), for Kozen's guns at Maloyaroslavets; additive. Schema 2.14 (22 Dec 2026): a horse among the
    streets' things (`horse`: standing at rest in a halter, its coat by its place, the head nodding and the tail swishing), for the
-   camps, staffs and carts of 1812; additive. A module
+   camps, staffs and carts of 1812; additive. Schema 2.15 (22 Dec 2026): an open droshky among the streets' things (`droshky`: a
+   long padded bench on the drogi, footboards, four low wheels under splash-guards, shafts and the bow), a horse set in its shafts by
+   the scene, for Volkonsky's droshky at Tarutino and the towns of the 19th century; additive. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
    src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
@@ -31,8 +33,8 @@
 
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
-/** The schema of the time machine's scenes: 2.14 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
-export const ROOM_SCHEMA_VERSION = '2.14' as const;
+/** The schema of the time machine's scenes: 2.15 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
+export const ROOM_SCHEMA_VERSION = '2.15' as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -293,7 +295,9 @@ export type Clutter = 'cart' | 'barrel' | 'amphora' | 'stele' | 'lantern' | 'tor
   /* 2.11: a bivouac fire (its flames burn by day and night) and a soldiers' shelter of boughs and straw */
   | 'campfire' | 'shalash'
   /* 2.14: a horse standing at rest in a halter (its coat by its place; the head nods, the tail swishes) */
-  | 'horse';
+  | 'horse'
+  /* 2.15: an open droshky (long bench on the drogi, four low wheels, shafts and the bow); a horse is set in its shafts by the scene */
+  | 'droshky';
 export interface Scatter {
   kind: Clutter;
   /** [x, z] or [x, z, turn°] or [x, z, turn°, y] (a thing on a terrace or afloat) */

@@ -173,6 +173,38 @@ export const CLUTTER: Record<Clutter, () => THREE.BufferGeometry> = {
     k.put(new THREE.TorusGeometry(0.1, 0.012, 5, 16).scale(0.8, 1, 1), STRAP, [0, 1.74, -1.03], [Math.PI / 2 + 0.7, 0, 0]);
     return k.done();
   },
+  droshky() {
+    /* 2.15: open droshky of the early 19th century, facing −z: a long padded bench astride the drogi (the two bars from axle to axle),
+       footboards along both sides, four low wheels (the front ones smaller) under curved splash-guards, and the shafts running forward
+       to the bow (дуга) that stands over a horse's withers. The horse is a separate thing, set in the shafts by the scene (2.15 helper
+       inShafts); the bow stands where its collar would be */
+    const k = new Kit(), CLOTH = 0x2c3338, BLACK = 0x1f1d1b, FRONT = -0.62, REAR = 1.12, RF = 0.36, RR = 0.44;
+    /* the drogi and the bench on them */
+    for (const x of [-0.16, 0.16]) k.rod([x, 0.62, FRONT - 0.18], [x, 0.66, REAR + 0.22], 0.045, OAK);
+    k.box(0.4, 0.07, 1.5, BLACK, [0, 0.72, 0.28]);
+    k.box(0.34, 0.12, 1.38, CLOTH, [0, 0.815, 0.28]);
+    k.box(0.36, 0.22, 0.06, BLACK, [0, 0.9, 1.02]);
+    /* the driver's place: a little raised box at the front end, his feet on a dashboard */
+    k.box(0.36, 0.1, 0.34, CLOTH, [0, 0.9, -0.32]);
+    k.box(0.5, 0.36, 0.04, BLACK, [0, 0.74, FRONT - 0.32], [0.35, 0, 0]);
+    /* the footboards on iron stays, one on each side */
+    for (const s of [-1, 1]) {
+      k.box(0.16, 0.03, 1.25, PLANK, [s * 0.4, 0.44, 0.3]);
+      for (const z of [-0.18, 0.78]) k.rod([s * 0.18, 0.66, z], [s * 0.4, 0.45, z], 0.013, IRON);
+    }
+    /* the axles, the wheels and the splash-guards over them */
+    for (const [z, r] of [[FRONT, RF], [REAR, RR]] as const) {
+      k.cyl(0.035, 0.035, 1.2, IRON, [0, r, z], [0, 0, H], 8);
+      for (const s of [-1, 1]) {
+        wheel(k, r, [s * 0.58, r, z], 8);
+        k.arc(r + 0.09, 0.018, BLACK, [s * 0.58, r, z], [0, H, 0], Math.PI * 0.7, 4, 14);
+      }
+    }
+    /* the shafts from the front axle to the horse's breast, the bow across them over the withers */
+    for (const s of [-1, 1]) k.rod([s * 0.46, RF + 0.08, FRONT - 0.05], [s * 0.37, 1.0, -3.45], 0.035, OAK);
+    k.put(new THREE.TorusGeometry(0.39, 0.03, 5, 16, Math.PI).scale(1, 2.1, 1), PLANK, [0, 0.93, -2.78]);
+    return k.done();
+  },
   cartwheel() {
     const k = new Kit();
     /* leaning back against a wall, its foot on the ground */

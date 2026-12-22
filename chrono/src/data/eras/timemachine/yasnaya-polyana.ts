@@ -153,7 +153,7 @@ const PEOPLE_BASIS = 'Фигура эпохи, не портрет: лица н�
 const MAP_BASIS = 'Взаимное расположение — по описанию усадьбы у Гусева (1954, с. 34—35); расстояния и стороны света на нашей карте — схема.';
 
 export const yasnayaPolyana: RoomScene = {
-  schemaVersion: '2.14',
+  schemaVersion: '2.15',
   id: 'yasnaya-polyana-1873',
   place: 'Ясная Поляна',
   title: 'Ясная Поляна: «скорее кончаю начатой роман»',
