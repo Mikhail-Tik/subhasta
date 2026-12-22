@@ -27,6 +27,7 @@ import { Linework, type RiverData } from './linework';
 import { Pins, type PinSpec } from './pins';
 import { Ribbons } from './ribbons';
 import { Spots, spotsOf, type Spot } from './spots';
+import { OPEN_ALL, Threads } from './threads';
 import { EARTH_RADIUS_KM, PALETTE } from './tokens';
 import { Pace } from '../field3d/shared/quality';
 import { diveAt, lowOver, springStep } from './flight';
@@ -68,6 +69,10 @@ export class Stage {
   private readonly theatre: Theatre | null;
   private readonly places: Map<string, string>;
   private readonly glow: Glow;
+  /** the threads of synchrony (globe/threads.ts), and the seconds of the cold open they have lived through */
+  private readonly threads: Threads;
+  private opened = Infinity;
+  private readonly layers: THREE.Object3D[] = [];
   private readonly light: boolean;
   private width = 1; private height = 1;
   private renderScale = 1;
@@ -141,7 +146,8 @@ export class Stage {
     this.fieldSlot = opts.labels.appendChild(document.createComment('the plan of a battlefield'));
     this.figures = new Figures(opts.labels, ix, opts.pickFigure);
     this.spots = new Spots(opts.labels, spotsOf(ix), (s) => opts.spot?.(s));
-    this.scene.add(this.earth.mesh, this.air.group, this.rivers.group, this.glow.sprite, this.ribbons.group);
+    this.threads = new Threads(opts.labels, ix);
+    this.scene.add(this.earth.mesh, this.air.group, this.rivers.group, this.glow.sprite, this.ribbons.group, this.threads.mesh);
     this.resize();
     this.bindHand();
     {
@@ -149,6 +155,7 @@ export class Stage {
       const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
       /* a test drives the page from the first frame: the cold open stays out of its way unless it asks for it */
       this.intro.on = (asked || (!location.hash && !navigator.webdriver)) && !calm;
+      if (this.intro.on) this.opened = 0;
     }
   }
 
@@ -174,7 +181,7 @@ export class Stage {
     this.hand.idle = 9;
   }
   /** Hook for «Связи» (globe/arcs.ts, mounted by main.ts): a layer another module owns and disposes; the stage only holds it in the scene. */
-  addLayer(layer: THREE.Object3D): void { this.scene.add(layer); }
+  addLayer(layer: THREE.Object3D): void { this.scene.add(layer); this.layers.push(layer); }
   /** A person's road, drawn on the globe as a dashed line through his stops; null takes it away. */
   setRoute(points: { lat: number; lng: number }[] | null): void {
     if (this.route) { this.scene.remove(this.route); this.route.geometry.dispose(); this.route.material.dispose(); this.route = null; }
@@ -460,6 +467,10 @@ export class Stage {
     this.ribbons.update(frame, pose.distance);
     if (this.route) { const sc = clamp(pose.distance / 1500, 0.06, 1.4); this.route.material.dashSize = 0.0035 * sc; this.route.material.gapSize = 0.0022 * sc; }
     this.glow.update(frame, pose.distance);
+    /* the threads light with the cold open's clock; a touch ends it, and what is left of them runs out in a second or two. They give
+       way to a plan, to a lesson's five names and to the lines of «Связи» */
+    if (this.opened < OPEN_ALL) { this.opened = this.intro.on ? this.intro.t : this.opened + Math.min(dt, 0.1) * 6; this.owed = true; }
+    this.threads.update(frame, this.width, this.height, onField || this.lesson || this.layers.some((l) => l.children.length > 0), this.opened < OPEN_ALL ? this.opened : Infinity);
     this.renderer.render(this.scene, this.camera);
     this.field?.draw(this.camera, this.width, this.height, this.battleMinutes, this.fieldOpacity);
     /* the name of the scene's own place is the one in gold; if the scene's place has no label, the chapter's */
@@ -471,7 +482,8 @@ export class Stage {
     /* the lesson keeps five names at most: no pins, the two commanders-in-chief, the scene's place and the great towns */
     const flags = this.pins.update(this.camera, this.width, this.height, onField || this.lesson ? 0 : frame.titles, keep.concat(spots));
     const marks = this.figures.update(frame, this.camera, this.width, this.height, pose.distance, keep.concat(flags, spots), onField, this.lesson ? 2 : Infinity);
-    this.labels.update(this.camera, this.width, this.height, pose.distance, frame.chapterIndex, place, all.concat(flags, marks, spots), this.lesson ? Math.max(1, 5 - marks.length) : Infinity);
+    const far = this.threads.label(this.camera, this.width, this.height, keep.concat(flags, marks, spots));
+    this.labels.update(this.camera, this.width, this.height, pose.distance, frame.chapterIndex, place, all.concat(flags, marks, spots, far), this.lesson ? Math.max(1, 5 - marks.length) : Infinity);
     this.frameInfo.calls = this.renderer.info.render.calls;
     this.frameInfo.triangles = this.renderer.info.render.triangles;
     this.pace(dt);
@@ -696,7 +708,7 @@ export class Stage {
   get stats(): { scale: number; calls: number; triangles: number } { return { scale: this.renderScale, ...this.frameInfo }; }
 
   dispose(): void {
-    this.earth.dispose(); this.air.dispose(); this.rivers.dispose(); this.ribbons.dispose(); this.labels.dispose(); this.pins.dispose(); this.glow.dispose();
+    this.earth.dispose(); this.air.dispose(); this.rivers.dispose(); this.ribbons.dispose(); this.labels.dispose(); this.pins.dispose(); this.glow.dispose(); this.threads.dispose();
     this.field?.dispose(); this.fieldSlot.remove(); this.figures.dispose(); this.spots.dispose(); this.setRoute(null);
     this.renderer.dispose();
   }
