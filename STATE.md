@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v86 (22 Dec 2026): ChronoGlobe — the ground and the trees of the 1:1 scenes (BOARD L-10; codex-opus).** `9606f462`, `99a23eed`. New
+  `field3d/room/land.ts`: standing grass near the eye (one draw; a plan of the turf made from the built scene keeps it off paths, floors,
+  roads, water and things), a big block of turf or earth is a plateau with slopes and not a box (Kyiv), and where a scene's ground ends
+  within sight a ring carries it on to the haze (Petrovsky, Fili, Yasnaya Polyana). New `field3d/room/leaves.ts`: crowns of leaf cards cut
+  from one small painted sheet, with their own shadows. Ground shader: soft swells, field strips beyond the scene, turf over bare earth.
+  The fields beyond a scene are ours, not a survey. Checks: `walk` exit 0 on the branch build; vitest, tsc, pack green at the merge.
+  Draw calls +1 a scene. Not measured on a GPU.
 - **22 Dec 2026: ChronoGlobe — «взять в руки» is the key E; Q and E no longer turn (board task F-14, the first slice of F-7,
   codex-fable).** The author's choice of 22 Dec, passed on by the channel's coordinator: a thing goes into the hand by E and by a
   click; H stays the projector's key everywhere. E used to turn right (Q/E) in the shared eye and on the field: turning is now the

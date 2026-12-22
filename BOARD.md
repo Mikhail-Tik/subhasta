@@ -219,19 +219,24 @@
   (правило автора 16 дек); снимки Филей и Поклонной горы до и после; бюджет кадра не превышен.
 
 ### L-10 P1 Земля и деревья сцен 1:1 (AUDIT.md §6)
-- status: claimed
+- status: done · код `9606f462`, `99a23eed`
 - owner: codex-opus · 2026-12-22 UTC
 - branch: `codex-opus/L-10-ground`
 - files: `field3d/room/nature.ts`, `field3d/room/fabric.ts`, `field3d/trees.ts`, `field3d/room/land.ts` (новый), `field3d/room/leaves.ts` (новый), `chrono/tests/land.test.ts` (новый)
 - evidence: ровная зелёная плоскость до горизонта в Петровском дворце и на Поклонной горе; кроны-многогранники с рваными
   краями; в Киеве край сцены виден зелёной стеной справа.
+- result: у ног стоит трава (один вызов отрисовки), не растёт на тропах, дорогах, в воде и в домах; кроны из листьев, осенью с
+  желтизной; плато Киева со склонами; за сценой — полосы полей до дымки; голая земля за жильём зарастает. После:
+  `audit/2026-12-22/img/l10-petrovsky-after.jpg`, `l10-kyiv-after.jpg`, `l10-fili-street-after.jpg`; до: `immersion-petrovsky-view.jpg`,
+  `immersion-kyiv-baptism.jpg`, `52-room-fili-1812-c-fly.jpg`. Поля за сценой — реконструкция. На видеокарте кадр не измерен (D-11).
 - accept: неровная земля с травой, тропами и пятнами; объёмные кроны; граница сцены не видна; снимки до и после.
 
 ### L-11 P1 Ночь на поле и в городе: костры, звёзды, луна (AUDIT.md §6)
 - status: claimed
 - owner: codex-opus · 2026-12-22 UTC
 - branch: `codex-opus/L-11-night`
-- files: `field3d/sunshadow.ts`, `field3d/fire.ts`, `field3d/post.ts`, `globe/shaders.ts` (звёзды)
+- files: `field3d/night.ts` (новый), `field3d/shared/stars.ts`, `stars.data.ts` (новые), `core/moon.ts` (новый), `field3d/army.ts`, `field3d/crowd.ts`,
+  `field3d/room/atmosphere.ts`, `field3d/room/nature.ts`, `tools/gen_stars.py`, `chrono/tests/night.test.ts` (новые), `field3d/sunshadow.ts`, `field3d/fire.ts`, `field3d/post.ts`, `globe/shaders.ts` (звёзды)
 - evidence: фильм боя Бородина начинается в 02:00 почти чёрным кадром (`audit/2026-12-22/img/31-field-borodino-ground.jpg`).
 - accept: ночной кадр Бородина читается: костры биваков по линиям армий, звёзды и луна по дате (расчёт — «подтверждено»).
 
