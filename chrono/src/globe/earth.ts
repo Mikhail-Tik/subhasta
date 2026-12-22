@@ -239,7 +239,9 @@ export class Earth {
   private writeSlots(): void {
     const u = this.material.uniforms, rect = u.fineRect!.value as THREE.Vector4[], at = u.fineAt!.value as THREE.Vector4[], fade = u.fineFade!.value as number[];
     const edge = u.fineEdge!.value as THREE.Vector4[];
-    const placed = this.slots.filter((t): t is Tile => !!t && t.baked).sort((p, q) => p.level - q.level);
+    /* coarse to fine, and within a level always in the same order (by row, then column), never by place in the picture: where two
+       tiles of a level meet, the pixel on the seam is the later one's, and which place a tile took depends on how the film came */
+    const placed = this.slots.filter((t): t is Tile => !!t && t.baked).sort((p, q) => p.level - q.level || p.r - q.r || p.c - q.c);
     const W = this.fineGrid.cols * FINE.px, H = this.fineGrid.rows * FINE.px;
     /* a side with no tile of the same level beside it fades into the level under it, so the finer tile has no hard edge */
     const shown = new Set(placed.filter((t) => t.fade > 0).map((t) => t.key));
