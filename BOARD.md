@@ -130,7 +130,9 @@
 - accept: оговорка снята или исправлена; снимок аллеи в октябре.
 
 ### B-2 P1 Люди во всех сценах 1:1: в Вене 1759 — ни одного (AUDIT.md §6)
-- status: open
+- status: claimed
+- owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
+- branch: `claude/B-2-people`
 - files: `chrono/src/data/eras/timemachine/vienna-belvedere-1759.ts`, `mendeleev-1869.ts`, `lomonosov-1752.ts`, `marx-london.ts`,
   `petrograd-1917.ts`, `rome-forum.ts`, `moscow-1755.ts`
 - evidence: `people`: Вена 0, Менделеев 3, Ломоносов, Читальный зал, Петроград — по 5, Рим 6, Главная аптека 7.
