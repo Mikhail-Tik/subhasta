@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — «взять в руки» is the key E; Q and E no longer turn (board task F-14, the first slice of F-7,
+  codex-fable).** The author's choice of 22 Dec, passed on by the channel's coordinator: a thing goes into the hand by E and by a
+  click; H stays the projector's key everywhere. E used to turn right (Q/E) in the shared eye and on the field: turning is now the
+  arrows ← → and a drag. `field3d/room/index.ts` (E, not H), `room/ui.ts` («Взять в руки · E»), `shared/eye.ts` and
+  `field3d/view.ts` (Q and E left alone). F as a second key for the hand was not taken: F is the flight (16 Dec).
+  Checked in a browser at 1920 (Fili: H does nothing, E brings the map into the hand, E again puts it back).
+  Checks: `tsc`, `vitest` (819 passed), `npm run pack`, `npm run walk` clean. Open for lane A (A-5): the help lines of
+  «Что посмотреть» still say «Q и E — повернуться».
 - **22 Dec 2026: ChronoGlobe — the field's flights on a curve, its lens on a spring, held keys over the field (board task F-8,
   P1, codex-fable).** `field3d/view.ts`: a view chosen by a command (a preset, «Подняться», the view from above, an orbit by a
   painting, a raised look-out) and more than a hundred metres away is flown to on a curve whose middle is raised (`hopOver` in
