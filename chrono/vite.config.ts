@@ -17,6 +17,18 @@ const glslTrim = {
   },
 };
 
+/* three.js ships its shader chunks as indented strings: the tabs and spaces that open each line leave the page as they are. Only in
+   its own build file, the runs that open a line are cut and empty lines dropped; every line break stays (the preprocessor's lines
+   need them). The first screen −4.3 KB (measured by codex-opus, BOARD D-18). */
+const threeShaderIndent = {
+  name: 'three-shader-indent',
+  enforce: 'pre' as const,
+  transform(code: string, id: string) {
+    if (!/[\\/]three[\\/]build[\\/]three\.module\.js$/.test(id.split('?')[0]!)) return null;
+    return code.replace(/\\n(?:\\t|[ ])+/g, '\\n').replace(/(?:\\n){2,}/g, '\\n');
+  },
+};
+
 /* One page and the files beside it. The script is the engine; the fonts (WOFF2, as the packages ship them) are files next to it,
    read by the browser only for the faces a screen uses; every cartridge is cut into its core and its shelves (core/shelves.ts),
    files under era/<cartridge>/, read by the page when it needs them. Nothing is fetched from elsewhere.
@@ -88,7 +100,7 @@ function eras(): Plugin {
 
 export default defineConfig({
   base: './',
-  plugins: [glslTrim, eras()],
+  plugins: [glslTrim, threeShaderIndent, eras()],
   build: {
     target: 'es2022',
     outDir: 'dist',
