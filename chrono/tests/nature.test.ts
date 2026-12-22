@@ -10,7 +10,7 @@ const note = { text: 'test', provenance: [], evidence: 'reconstruction' as const
 const TREES: Tree[] = ['oak', 'birch', 'pine', 'spruce', 'lime', 'apple', 'willow', 'poplar', 'cypress', 'stone-pine', 'olive', 'shrub', 'reed'];
 const KINDS: Clutter[] = ['cart', 'barrel', 'amphora', 'stele', 'lantern', 'torch', 'crate', 'sack', 'haystack', 'woodpile', 'boat', 'longship',
   'cog', 'cross', 'bench', 'well', 'bollard', 'fence', 'tent', 'bell', 'ship', 'anchor', 'cannon', 'jetty', 'cartwheel', 'stall',
-  /* 2.11 */ 'campfire', 'shalash', /* 2.14 */ 'horse', /* 2.15 */ 'droshky'];
+  /* 2.11 */ 'campfire', 'shalash', /* 2.14 */ 'horse', /* 2.15 */ 'droshky', /* 2.16 */ 'sitter', 'stander', 'chandelier'];
 const tris = (g: THREE.BufferGeometry) => (g.index ? g.index.count : g.getAttribute('position').count) / 3;
 const finite = (g: THREE.BufferGeometry) => Array.from(g.getAttribute('position').array).every(Number.isFinite);
 
@@ -158,7 +158,7 @@ describe('streets: clutter', () => {
   it('only the lantern, the torch and the bivouac fire give light', () => {
     for (const kind of KINDS) {
       const g = CLUTTER[kind](), glow = Array.from(g.getAttribute('glow').array).some((v) => v > 0.5);
-      expect(glow).toBe(kind === 'lantern' || kind === 'torch' || kind === 'campfire');
+      expect(glow).toBe(kind === 'lantern' || kind === 'torch' || kind === 'campfire' || kind === 'chandelier');
       g.dispose();
     }
   });

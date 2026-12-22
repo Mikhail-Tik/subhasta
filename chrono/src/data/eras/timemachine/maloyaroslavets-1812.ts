@@ -165,7 +165,7 @@ const GUNNER = FIGURE + 'Мундир, кивер с белым султаном
 const GUNNER_AT = () => at('viskovatov-16', 'с. 19; рис. 2189 «Канонир Гвардейской Конной Артиллерии, 1812–1814»');
 
 export const maloyaroslavets1812: RoomScene = {
-  schemaVersion: '2.15',
+  schemaVersion: '2.16',
   id: 'maloyaroslavets-1812',
   place: 'Малоярославец',
   title: 'Малоярославец: у Калужской заставы',

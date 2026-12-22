@@ -17,6 +17,8 @@ import type { OutdoorLight } from './nature';
 
 type V3 = [number, number, number];
 const COATS = [0x7a4628, 0x4e2e1c, 0x8c4f2a, 0x2a221e, 0xa9a49b, 0x9c8158, 0x6a3c22];
+/** 2.16: the coats of a crowd — grey greatcoat, field grey, black, dark brown, navy, the dark wool of a worker's jacket, a sheepskin */
+const CLOTHES = [0x6b6a5c, 0x5f5e52, 0x2c2b2a, 0x4a3a2e, 0x2a3040, 0x3e3a36, 0x8a7656, 0x55524a];
 const dist3 = (a: V3, b: V3): number => Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
 const TAU = Math.PI * 2, H = Math.PI / 2;
 /** a fixed scatter in [0, 1) */
@@ -203,6 +205,53 @@ export const CLUTTER: Record<Clutter, () => THREE.BufferGeometry> = {
     /* the shafts from the front axle to the horse's breast, the bow across them over the withers */
     for (const s of [-1, 1]) k.rod([s * 0.46, RF + 0.08, FRONT - 0.05], [s * 0.37, 1.0, -3.45], 0.035, OAK);
     k.put(new THREE.TorusGeometry(0.39, 0.03, 5, 16, Math.PI).scale(1, 2.1, 1), PLANK, [0, 0.93, -2.78]);
+    return k.done();
+  },
+  sitter() {
+    /* 2.16: a person of a crowd sitting on a bench, facing −z: thighs on the seat (0.45 m), shins and boots, a long coat drawn near
+       white (the instance gives its colour: greatcoat, black, brown, navy), the hands on the knees, a head of dark hair or a cap. Still
+       and without a face: the crowd behind the scene's living figures */
+    const k = new Kit(), COAT = 0xf0ede6, BOOT = 0x1c1a18, HAIR = 0x2a2420, SKIN = 0xc9a88a;
+    k.box(0.38, 0.15, 0.46, COAT, [0, 0.52, -0.19]);
+    for (const x of [-0.1, 0.1]) { k.box(0.13, 0.42, 0.14, COAT, [x, 0.25, -0.4]); k.box(0.12, 0.07, 0.26, BOOT, [x, 0.035, -0.46]); }
+    k.cyl(0.21, 0.18, 0.56, COAT, [0, 0.86, 0.03], [-0.06, 0, 0], 8);
+    k.box(0.44, 0.11, 0.24, COAT, [0, 1.12, 0.02]);
+    for (const x of [-1, 1]) { k.stick([x * 0.21, 1.1, 0.02], [x * 0.21, 0.84, -0.1], 0.055, 0.05, COAT, 6); k.stick([x * 0.21, 0.84, -0.1], [x * 0.15, 0.62, -0.32], 0.05, 0.045, COAT, 6); }
+    k.cyl(0.055, 0.05, 0.09, SKIN, [0, 1.21, 0.01], undefined, 6);
+    k.put(new THREE.IcosahedronGeometry(0.1, 1).scale(0.92, 1.12, 1), SKIN, [0, 1.33, -0.005]);
+    k.put(new THREE.SphereGeometry(0.106, 8, 5, 0, TAU, 0, Math.PI * 0.55).scale(0.95, 1.08, 1.05), HAIR, [0, 1.335, 0.012]);
+    return k.done();
+  },
+  stander() {
+    /* 2.16: a person of a crowd standing, facing −z: boots, legs, a long coat to the knee (drawn near white, coloured by the instance),
+       the arms down, a head of dark hair or a cap; still and without a face */
+    const k = new Kit(), COAT = 0xf0ede6, BOOT = 0x1c1a18, HAIR = 0x2a2420, SKIN = 0xc9a88a;
+    for (const x of [-0.1, 0.1]) { k.box(0.13, 0.5, 0.15, COAT, [x, 0.3, 0]); k.box(0.12, 0.08, 0.26, BOOT, [x, 0.04, -0.05]); }
+    k.cyl(0.27, 0.2, 0.5, COAT, [0, 0.78, 0], undefined, 8);
+    k.cyl(0.2, 0.19, 0.48, COAT, [0, 1.27, 0], undefined, 8);
+    k.box(0.44, 0.11, 0.24, COAT, [0, 1.5, 0]);
+    for (const x of [-1, 1]) k.stick([x * 0.22, 1.48, 0], [x * 0.25, 0.86, -0.04], 0.055, 0.045, COAT, 6);
+    k.cyl(0.055, 0.05, 0.09, SKIN, [0, 1.59, 0], undefined, 6);
+    k.put(new THREE.IcosahedronGeometry(0.1, 1).scale(0.92, 1.12, 1), SKIN, [0, 1.71, -0.005]);
+    k.put(new THREE.SphereGeometry(0.106, 8, 5, 0, TAU, 0, Math.PI * 0.55).scale(0.95, 1.08, 1.05), HAIR, [0, 1.715, 0.012]);
+    return k.done();
+  },
+  chandelier() {
+    /* 2.16: an electric chandelier of the early 20th century hung from the ceiling (its foot at y = 0, set at its height by the
+       scene): a gilt bowl, the rod to the ceiling, two rings on curved arms, lamps in small cups lit at night, steady (they do not
+       flicker like a flame) */
+    const k = new Kit(), GILT = 0xb8923e, LAMP = 0xfff1d0;
+    k.lathe([[0, 0], [0.12, 0.02], [0.3, 0.14], [0.36, 0.26], [0.3, 0.32], [0, 0.32]], GILT, [0, 0, 0], 0, 14);
+    k.stick([0, 0.3, 0], [0, 3.2, 0], 0.03, 0.03, GILT, 6);
+    for (const [r, y, n] of [[0.95, 0.5, 14], [0.6, 1.05, 9]] as const) {
+      k.ring(r, 0.025, GILT, [0, y, 0], [H, 0, 0]);
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * TAU + (r < 0.7 ? 0.2 : 0), x = Math.cos(a) * r, z = Math.sin(a) * r;
+        if (i % 2 === 0) k.stick([0, y + 0.25, 0], [x * 0.55, y + 0.12, z * 0.55], 0.014, 0.014, GILT, 4).stick([x * 0.55, y + 0.12, z * 0.55], [x, y, z], 0.014, 0.014, GILT, 4);
+        k.cyl(0.03, 0.045, 0.05, GILT, [x, y + 0.03, z], undefined, 6);
+        k.put(new THREE.IcosahedronGeometry(0.045, 1).scale(1, 1.25, 1), LAMP, [x, y + 0.1, z], undefined, 1);
+      }
+    }
     return k.done();
   },
   cartwheel() {
@@ -560,21 +609,21 @@ export function buildClutter(scatter: Scatter[]): BuiltClutter | null {
   for (const [kind, list] of byKind) {
     if (!list.length) continue;
     const geometry = CLUTTER[kind]();
-    const glows = kind === 'lantern' || kind === 'torch' || kind === 'campfire', horse = kind === 'horse';
+    const glows = kind === 'lantern' || kind === 'torch' || kind === 'campfire' || kind === 'chandelier', horse = kind === 'horse', crowd = kind === 'sitter' || kind === 'stander';
     animated ||= glows || horse;
     const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82, metalness: 0.05, side: THREE.DoubleSide, envMapIntensity: 0.3 });
     if (glows) {
       /* a lantern's pane lights at dusk; a torch burns by day and night, its tongue wavering, each on its own beat */
-      const own = { uFlame: { value: FLAME_BASE[kind] ?? -1 }, uTorch: { value: kind === 'lantern' ? 0 : 1 } };
+      const own = { uFlame: { value: FLAME_BASE[kind] ?? -1 }, uTorch: { value: kind === 'lantern' || kind === 'chandelier' ? 0 : 1 }, uSteady: { value: kind === 'chandelier' ? 1 : 0 } };
       material.onBeforeCompile = (shader) => {
         Object.assign(shader.uniforms, own, { uT, uNight });
         shader.vertexShader = shader.vertexShader
-          .replace('#include <common>', '#include <common>\nattribute float glow;\nvarying float vGlow;\nvarying float vFlick;\nuniform float uT, uFlame;')
+          .replace('#include <common>', '#include <common>\nattribute float glow;\nvarying float vGlow;\nvarying float vFlick;\nuniform float uT, uFlame, uSteady;')
           .replace('#include <begin_vertex>', /* glsl */ `#include <begin_vertex>
             vGlow = glow;
             float ph = dot(instanceMatrix[3].xz, vec2(1.7, 2.3));
             float ft = uT + ph;
-            vFlick = .82 + .1 * sin(ft * 9.1) * sin(ft * 3.7 + 1.) + .08 * sin(ft * 23.3) * sin(ft * 5.9);
+            vFlick = mix(.82 + .1 * sin(ft * 9.1) * sin(ft * 3.7 + 1.) + .08 * sin(ft * 23.3) * sin(ft * 5.9), .95, uSteady);
             if (glow > .5 && uFlame > 0.) {
               float lift = max(0., position.y - uFlame);
               transformed.x += sin(uT * 9. + ph + position.y * 6.) * .06 * lift;
@@ -615,6 +664,7 @@ export function buildClutter(scatter: Scatter[]): BuiltClutter | null {
       const v = 0.9 + 0.2 * hash(at[0] * 3.7 + at[1] * 1.3);
       /* a horse's coat: bay, dark bay, chestnut, black, grey, dun — by its place */
       if (horse) mesh.setColorAt(i, c.setHex(COATS[Math.floor(hash(at[0] * 1.9 + at[1] * 5.3) * COATS.length) % COATS.length]!).multiplyScalar(v));
+      else if (crowd) mesh.setColorAt(i, c.setHex(CLOTHES[Math.floor(hash(at[0] * 2.3 + at[1] * 4.1) * CLOTHES.length) % CLOTHES.length]!).multiplyScalar(v));
       else mesh.setColorAt(i, c.setScalar(v));
     });
     mesh.instanceMatrix.needsUpdate = true;

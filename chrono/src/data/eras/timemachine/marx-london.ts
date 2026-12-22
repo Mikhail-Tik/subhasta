@@ -72,7 +72,7 @@ const seat = (theta: number, r: number, side: -1 | 1): { at: [number, number]; t
 const READERS = 'Читатели в зале — допущение: зал был полон читателей, но кто сидел в нём 15 октября 1867 года, не записано. Сюртук — по мужскому костюму 1867—1868 годов (The Met, C.I.51.114a–c) и гравюре «Безымянная и одинокая» (The Met, 2013.609.7).';
 
 export const marxLondon: RoomScene = {
-  schemaVersion: '2.15',
+  schemaVersion: '2.16',
   id: 'marx-london',
   place: 'Лондон',
   title: 'Читальный зал Британского музея',

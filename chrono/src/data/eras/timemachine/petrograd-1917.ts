@@ -23,6 +23,18 @@ const ours = (text: string, basis: string, ...provenance: Provenance[]): Sourced
 const HX = 19, HZ = 9, HH = 9.5, T = 0.7;                  // the hall: half-length (x), half-width (z), height, wall
 const CZ0 = HZ + T, CZ1 = CZ0 + 4.6, CX = 32, CH = 5.2;      // the corridor south of the hall
 const COLS = [-15.6, -12.4, -9.2, -6, -2.8, 0.4, 3.6, 6.8, 10, 13.2];
+/* B-26: the benches' rows (x of each bench; its seat runs 4.6 m along z on either side of the aisle) and the crowd on them and in the
+   side aisles. The living figures (people) keep their seats; a little hash leaves a few places empty */
+const BENCH_X = [-14, -12.4, -10.8, -9.2, -7.6, -6, -4.4, -2.8, -1.2, 0.4, 2, 3.6, 5.2, 6.8, 8.4, 10];
+const LIVING: [number, number][] = [[-5.95, -1.9], [-4.35, 2.2], [-1.15, -3.4], [2.05, 3.6], [3.65, -2.2], [8.45, 1.6]];
+const hash1 = (x: number): number => { const s = Math.sin(x * 12.9898) * 43758.5453; return s - Math.floor(s); };
+const SITTERS: [number, number, number][] = BENCH_X.flatMap((x) => [-1, 1].flatMap((side) => [0.95, 1.6, 2.25, 2.9, 3.55, 4.2, 4.85]
+  .map((d): [number, number, number] => [x + 0.04, side * d, -90 + (hash1(x * 3.1 + side * d) - 0.5) * 16])))
+  .filter(([x, z]) => !LIVING.some(([lx, lz]) => Math.abs(lx - x) < 0.5 && Math.abs(lz - z) < 0.5) && hash1(x * 1.7 + z * 2.9) > 0.08);
+const STANDERS: [number, number, number][] = [-1, 1].flatMap((side) => Array.from({ length: 36 }, (_, i): [number, number, number] => {
+  const x = -16.2 + i * 0.78 + (hash1(i * 5.3 + side) - 0.5) * 0.4, z = side * (7.1 + hash1(i * 2.7 + side * 9) * 1.3);
+  return [x, z, -90 + side * (12 + hash1(i + side * 3) * 30)];
+}).filter(([x]) => [-12, 0, 12].every((d) => Math.abs(x - d) > 1.3) || side < 0));
 
 const box = (x: number, y: number, z: number, w: number, h: number, d: number, material: FabricPart['material'], glow?: number): FabricPart =>
   ({ kind: 'box', at: [x, y, z], size: [w, h, d], material, ...(glow ? { glow } : {}) });
@@ -58,8 +70,6 @@ const fabric: FabricPart[] = [
   /* the white columns in two rows and the entablature they carry */
   ...COLS.flatMap((x) => [-6.4, 6.4].map((z) => ({ kind: 'cylinder' as const, at: [x, 0, z] as [number, number, number], size: [0.8, 7.9, 0.8] as [number, number, number], material: 'marble' as const }))),
   ...[-6.4, 6.4].map((z) => box(-1.2, 7.9, z, 31, 0.9, 1.1, 'marble')),
-  /* the chandeliers: a gilt ring hung over the floor between the columns */
-  ...[-11, -1, 9].map((x) => ({ kind: 'cylinder' as const, at: [x, 6.6, 0] as [number, number, number], size: [2.2, 0.35, 2.2] as [number, number, number], material: 'gilt' as const })),
   /* the presidium's stage at the east end and the delegates' benches in rows */
   box(HX - 3.2, 0, 0, 6.4, 0.9, 2 * HZ - 1, 'board'),
   ...[-14, -12.4, -10.8, -9.2, -7.6, -6, -4.4, -2.8, -1.2, 0.4, 2, 3.6, 5.2, 6.8, 8.4, 10].flatMap((x) => [
@@ -77,7 +87,7 @@ const fabric: FabricPart[] = [
 ];
 
 export const petrograd1917: RoomScene = {
-  schemaVersion: '2.15',
+  schemaVersion: '2.16',
   id: 'petrograd-1917',
   place: 'Петербург',
   title: 'Смольный: ночь II съезда Советов',
@@ -106,7 +116,7 @@ export const petrograd1917: RoomScene = {
       at('amosova', 'аннотация', 'S')),
     reconstructed: [
       'Зал 38 × 18 м и высотой 9,5 м, два ряда по десять белых колонн, шесть окон на север — допущение; обмерный план Смольного не прочитан.',
-      'Сцена президиума у восточной стены, скамьи рядами и три люстры — допущение.',
+      'Сцена президиума у восточной стены, скамьи рядами и три электрические люстры — допущение. Толпа на скамьях и в проходах неподвижна и без лиц: живых фигур в сцене не больше 32.',
       'Коридор вдоль южной стены зала (64 × 4,6 м), его окна и двери комнат — допущение; где в здании работал Военно-революционный комитет, не сверено.',
       'Час (23:00 по петроградскому времени) выбран внутри «ночи с 26 на 27 октября», названной в источнике; точного часа принятия декретов прочитанные источники не дают.',
       'Погода не показана: суточной записи за 26 октября (8 ноября) 1917 года не найдено. Ветер в звуке — по строке поэмы, без цифр.',
@@ -214,6 +224,15 @@ export const petrograd1917: RoomScene = {
     { id: 'steps', space: 'corridor', gain: 0.5, note: ours('Сапоги по паркету коридора.', 'Шинели и бушлаты — по «Хорошо!» (т. 8, с. 261); паркет — допущение. Звук синтезирован.') },
     { id: 'wind', space: '*', gain: 0.3, note: ours('Ветер за окнами.', '«Дул, как всегда, октябрь ветрами» — «Хорошо!», т. 8, с. 254; суточной записи погоды нет. Звук синтезирован.') },
   ],
+  /* B-26: the hall full — the crowd on the benches and in the side aisles (still figures, one draw each), the electric chandeliers */
+  clutter: [
+    { kind: 'sitter', at: SITTERS,
+      note: ours('Делегаты и гости съезда на скамьях.', 'Зал переполнен: «А в Смольном толпа» (Маяковский, «Хорошо!», ПСС, т. 8, с. 262); заседание шло ночью (Луцкий 1947); одежда — «бушлаты, шинели, тулупы» (т. 8, с. 261). Число, места и цвет одежды — допущение; фигуры толпы неподвижны и без лиц.', at('mayak8', 'т. 8, с. 261—262'), at('lutsky', 'начало статьи', 'S')) },
+    { kind: 'stander', at: STANDERS,
+      note: ours('Стоят в проходах вдоль колонн.', 'Мест на всех не хватало: «А в Смольном толпа» (Маяковский, «Хорошо!», ПСС, т. 8, с. 262). Число и места стоящих — допущение; фигуры неподвижны и без лиц.', at('mayak8', 'т. 8, с. 262')) },
+    { kind: 'chandelier', at: [[-11, 0, 0, 6.2], [-1, 0, 0, 6.2], [9, 0, 0, 6.2]],
+      note: ours('Электрические люстры зала.', 'Заседание шло ночью (Луцкий 1947), зал освещён; вид люстр — общий тип электрической люстры начала XX века, наше допущение: фотографии зала 1917 года в пакете сцены нет.', at('lutsky', 'начало статьи', 'S')) },
+  ],
   people: [
     { id: 'soldier', space: 'hall', dress: 'greatcoat-1917', pose: 'talk', at: [-17.2, -5.4], turn: 60, palette: [0x6b6a5c, 0x4d4a3c, 0x3a3328], height: 1.74,
       note: ours('Делегат-солдат в шинели у колонны.', 'Одежда — по строке «бушлаты, шинели, тулупы» (Маяковский, «Хорошо!», ПСС, т. 8, с. 261); цвет серого сукна — допущение, снимков 1917 года мы не сверили.', at('mayak8', 'т. 8, с. 261')) },
@@ -224,11 +243,11 @@ export const petrograd1917: RoomScene = {
       note: ours('Рабочий из отряда у стола с телефоном.', 'Рабочие отряды, посланные занять почту, телеграф и телефон (т. 8, с. 443); одежда — по строке о «тулупах» («Хорошо!», т. 8, с. 261), цвет — допущение.', at('mayak8n', 'т. 8, с. 443'), at('mayak8', 'т. 8, с. 261')) },
     { id: 'delegate', space: 'hall', dress: 'suit-1917', pose: 'read', at: [11.6, 2.2], turn: 270, palette: [0x2a2a2c, 0x4a3a30, 0xdedad0], height: 1.72,
       note: ours('Делегат у сцены читает текст декрета.', 'Делегаты в штатском — допущение; партийный состав съезда изучен (Панин 2014), но одежда по иконографии нами не сверена.', at('panin2', 'аннотация', 'S')) },
-    { id: 'delegate2', space: 'hall', dress: 'greatcoat-1917', pose: 'sit', at: [-5.95, -1.9], turn: 90, palette: [0x5f5e52, 0x4a4638, 0x30291f], height: 1.7,
+    { id: 'delegate2', space: 'hall', dress: 'greatcoat-1917', pose: 'sit', at: [-5.95, -1.9], turn: -90, palette: [0x5f5e52, 0x4a4638, 0x30291f], height: 1.7,
       note: ours('Солдат-делегат на скамье.', 'Как у первого солдата: «шинели» — «Хорошо!», т. 8, с. 261; цвет — допущение.', at('mayak8', 'т. 8, с. 261')) },
     /* B-2: more delegates on the benches and people along the walls (all ours: who sat where is not recorded) */
     ...([[-4.35, 2.2, 'greatcoat-1917'], [-1.15, -3.4, 'worker-1917'], [2.05, 3.6, 'suit-1917'], [3.65, -2.2, 'greatcoat-1917'], [8.45, 1.6, 'worker-1917']] as [number, number, 'greatcoat-1917' | 'worker-1917' | 'suit-1917'][])
-      .map(([x, z, dress], i) => ({ id: `bench-${i + 1}`, space: 'hall', dress, pose: (i === 2 ? 'read' : 'sit') as 'read' | 'sit', at: [x, z] as [number, number], turn: 90, height: 1.68 + (i % 3) * 0.04,
+      .map(([x, z, dress], i) => ({ id: `bench-${i + 1}`, space: 'hall', dress, pose: (i === 2 ? 'read' : 'sit') as 'read' | 'sit', at: [x, z] as [number, number], turn: -90, height: 1.68 + (i % 3) * 0.04,
         palette: (dress === 'greatcoat-1917' ? [0x66655a, 0x4a4638, 0x30291f] : dress === 'worker-1917' ? [0x332c25, 0x554b42, 0x8a2a22] : [0x2a2a2c, 0x4a3a30, 0xdedad0]) as [number, number, number],
         note: ours('Делегат на скамье.', 'Одежда — по строке «бушлаты, шинели, тулупы» (Маяковский, «Хорошо!», ПСС, т. 8, с. 261); делегаты в штатском — допущение (Панин 2014 изучил партийный состав съезда, не одежду). Места и цвета — допущение.',
           at('mayak8', 'т. 8, с. 261')) })),
