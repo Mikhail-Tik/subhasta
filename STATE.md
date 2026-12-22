@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **A-5 (22 Dec 2026): «Что посмотреть» → «Как смотреть» → «На земле 1:1» follows the shared eye** (9933980, docs f06bfde).
+  `ui/contents.ts`: F flies and lands (from over the field — stand), a click on the ground walks there, a double click flies there
+  on a curve and stands, W S ↑ ↓ and A D, Shift runs (3.2 m/s for 1.4), ← → and the mouse turn, in a flight Space up, C down,
+  the wheel height (on the ground the wheel is the lens), E or a click takes a thing up; no «Q и E» left. Kept by hand until
+  the shared key table (F-7). The section bar of the sheet is opaque (no text showed through it). tsc, vitest 831, walk clean.
 - **v80.4 (22 Dec 2026): ChronoGlobe — lane D, third batch: about 60 frames a second on any panel, the field built in stages**
   (Claude, thread «Скорость и код»; BOARD D-3 and D-8, first parts). D-3: the page's one loop (`main.ts` `tick`, which the globe,
   field, towns, Paris pilot and 1:1 scenes all borrow) draws a refresh only if 1000/90 − 2 ms have passed since the last drawn one

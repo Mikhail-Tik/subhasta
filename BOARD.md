@@ -64,7 +64,7 @@
 - accept: снимки до и после по каждому пункту.
 
 ### A-5 P1 Подсказка «На земле 1:1» в «Что посмотреть» устарела после F-3, F-8 и F-14
-- status: claimed
+- status: done · 9933980 (docs f06bfde)
 - owner: Claude · поток «Вид ChronoGlobe на большом экране» · 2026-12-22 UTC
 - branch: `claude/A-5-hint`
 - files: `chrono/src/ui/contents.ts`
