@@ -577,7 +577,7 @@
 - owner: codex-fable · 2026-12-22 UTC
 - branch: `codex-fable/F-15-descent`
 - files: `chrono/src/field3d/view.ts` (общий), `main.ts` (общий: одна строка — просьба о спуске), `field3d/shared/descent.ts` (новый),
-  `tests/descent.test.ts` (новый)
+  `tests/descent.test.ts` (новый), `field3d/shared/eye.ts` и `tests/eye.test.ts` (ошибка глаза на спуске: шаг «пешком» тянул его вниз)
 - evidence: после F-5 глобус пикирует к полю и дымка закрывается, но когда она расходится, земля уже стоит в виде прибытия
   (`view.ts`, `load()`: `Object.assign(this.rig, …); this.steer(10)`). Сцена 1:1 в этот момент спускается с высоты птичьего полёта
   по кривой (`room/arrival.ts`, `eye.arrive`).
