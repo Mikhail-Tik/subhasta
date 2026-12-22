@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — audit of texts, data, sources and picture rights (board task C-0, codex-fable).**
+  `audit/codex-fable.md`: 23 findings, each with evidence (file:line or record), a fix and an acceptance line — 4 P0, 11 P1, 8 P2.
+  Read-only: no code or data changed. The P0s: research and build notes on the screen (half of the 1812 chronicle, a lesson's map
+  status, an equipment card, life dates); untranslated or garbled words in biographies («Fiodoroivskoy», «Pulutsk»); «Год спустя»
+  opening Austerlitz after Ulm and Trafalgar; the eight gold lines of the Russian armies still U, with wrong days (Chichagov at
+  Minsk on 26 Oct, both armies reaching Smolensk on 16 Aug). `checkEra` in release mode gives 50 errors: those 8 lines and 42
+  rule-of-three gaps (listed by chapter). Nothing copyrighted found in the build; the rights register misses 8 shipped pictures.
+  Checks: none run (one Markdown file; nothing under `chrono/` touched).
 - **v82 (22 Dec 2026): ChronoGlobe — «Петровский дворец, 5 (17) сентября 1812»: Moscow on fire; schema 2.10; a Poklonnaya quote set right.**
   A third 1812 scene at 1:1 (`data/eras/timemachine/petrovsky-1812.ts`, after «Поклонная гора» in the 1812 bundle): the morning after
   Napoleon fled the burning Kremlin, before the palace «окружён своей дубравой» (Pushkin, Onegin VII, XXXVII, 1874, p. 197); Moscow
