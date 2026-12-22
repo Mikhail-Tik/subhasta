@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v113 (22 Dec 2026): ChronoGlobe — L-24, the lit window at dusk** (codex-opus; code `34c55149`, docs `8cd6287d`). A dressed window with a light
+  behind it was a white sheet, brighter than the camp fires; it is a candle now: dim amber, strongest at the sill, fainter to the head, a little
+  alive, with the sky's reflection taken off the pane (`room/fabric.ts`; `tests/litpane.test.ts`). By day as before. Picture
+  `audit/2026-12-22/img/l24-window.jpg`. Checks: tsc, vitest, pack, walk clean. New open items for lane B: Novgorod's empty square, the hall
+  of 1917, the smoke over an unlit kettle.
 - **v91.8 (22 Dec 2026): ChronoGlobe — D-23, no blank globe at a change of resolution** (Claude, «Скорость и код»; code `4bdcdaf6`, docs `ddf22402`).
   `globe/stage.ts` resized the canvas from `pace()`, at the end of `draw()`, after the frame was drawn; a resize clears the canvas, so
   the screen stood blank (labels aside) until the next frame — at every step of resolution on a slow machine (diagnosed by codex-opus).
