@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v90 (22 Dec 2026): ChronoGlobe — L-2, one smoke and one flame** (codex-opus; code `94c68572`, docs `e59603b4`).
+  `field3d/shared/puffs.ts` bakes one tiling field of billows and gives every fire of the globe the same puff (rolling, sunlit,
+  fraying at the edge) and the same torn tongue: volleys (`smoke.ts`), the burning town (`blaze.ts`, instanced cards, one draw),
+  the skyline (`room/skyfire.ts`), village chimneys (`life.ts`), a scene's chimneys and bivouacs (`room/smoke.ts`, new). All lean
+  down the scene's wind and are functions of the engine's clock. Fire lights what is about it: a burning city reddens the night sky,
+  its clouds, the ground and the men (`burn` in `room/atmosphere.ts`, strength from the fires' own area), bivouac fires throw a pool
+  of light and light the shelters beside them. Pictures `audit/2026-12-22/img/l2-*.jpg`. Checks: tsc, vitest 956, pack, walk clean
+  (walked before the last rebase). Frame time on a real GPU is not measured (D-11). B-5 opened: dead code in `streets.ts`.
 - **v80.5 (22 Dec 2026): ChronoGlobe — lane D, fourth batch: scenes enter without a stop, the first screen back under budget, its
   weight held by every walk** (Claude, thread «Скорость и код»; BOARD D-8 done, D-3 done, D-5 done, D-13 fix). D-8: the 1:1
   scenes (`field3d/room/index.ts`) and the Paris pilot (`field3d/pilot/index.ts`) compile their shaders with

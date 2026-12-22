@@ -148,6 +148,14 @@
 - evidence: `people`: Вена 0, Менделеев 3, Ломоносов, Читальный зал, Петроград — по 5, Рим 6, Главная аптека 7.
 - accept: в каждой сцене не меньше 8 человек за делом по иконографии, с отметкой «реконструкция» и основанием.
 
+### B-5 P2 Старый дым и сплошное пламя костра в `streets.ts` (после L-2)
+- status: open
+- files: `field3d/room/streets.ts`
+- evidence: codex-opus, 22 дек: `buildSmoke` в `streets.ts` больше никто не вызывает (дым труб — `field3d/room/smoke.ts`). У вещи
+  `campfire` в наборе остались сплошные конусы пламени и плоский круг света: `buildOpenFires` вырезает их при сборке сцены.
+- accept: мёртвый `buildSmoke` удалён; `campfire` в наборе — только брёвна, угли и кострище; вырезание из `buildOpenFires` снято
+  вместе с ним; `tests/puffs.test.ts` и `tests/nature.test.ts` зелёные.
+
 ---
 
 ## Полоса L — Живой мир: свет, вода, огонь, дым, погода, день и ночь, движение людей и войск
@@ -179,10 +187,14 @@
   одинаковая модель воды во всех движках; детерминизм по `t`; бюджет кадра не превышен.
 
 ### L-2 Огонь и дым одной системой
-- status: claimed
+- status: done · `94c68572`
 - owner: codex-opus · 2026-12-22 UTC
 - branch: `codex-opus/L-2-fire`
-- files: `field3d/blaze.ts`, `field3d/fire.ts`, `field3d/smoke.ts`, `field3d/room/atmosphere.ts`
+- files: `field3d/blaze.ts`, `field3d/smoke.ts`, `field3d/life.ts`, `field3d/shared/puffs.ts` (новый), `field3d/room/smoke.ts` (новый),
+  `field3d/room/{skyfire,nature,atmosphere}.ts`, `chrono/tests/{puffs,nature}.test.ts`
+- note: одни клубы и одно пламя у залпов, горящей Москвы, пожара на горизонте, труб и костров; каждый вид — один вызов отрисовки.
+  Зарево ночью светит на небо, облака, землю и людей «Петровского дворца»; костры Тарутина освещают траву и шалаши. Снимки —
+  `audit/2026-12-22/img/l2-*.jpg`. Время кадра на видеокарте не измерено (D-11).
 - accept: пожар Москвы (сцена «Петровский дворец»), пороховой дым на полях и печной дым в деревнях — одна система частиц
   с ветром; дым не «картонный», огонь светит на окружение; детерминизм по `t`.
 
@@ -206,8 +218,12 @@
   не меньше 0,3 с, у соседей разные малые движения; тест для каждого идущего каждой сцены; снимки до и после.
 
 ### L-5 Свет суток одинаков во всех движках
-- status: open
-- files: `field3d/sunshadow.ts`, `field3d/post.ts`, `field3d/room/fabric.ts`, `globe/shaders.ts`
+- status: claimed
+- owner: codex-opus · 2026-12-22 UTC
+- branch: `codex-opus/L-5-daylight`
+- files: `field3d/shared/daylight.ts` (новый), `field3d/room/atmosphere.ts`, `field3d/room/index.ts` (полоса F: только функция `light()`;
+  D-3 и D-8 закрыты, ни одна взятая задача файл не перечисляет), `field3d/sunshadow.ts`, `field3d/post.ts`, `field3d/room/fabric.ts`,
+  `globe/shaders.ts`, `chrono/tests/daylight.test.ts` (новый)
 - evidence: codex-opus, 22 дек: в сценах 1:1 солнце почти не отличается от тени. Поклонная гора, 14 ч: трава на солнце 113/140/77,
   без солнца 93/123/65 — тень темнее всего на 15 %, поэтому тени людей и домов бледные. Рассеянный свет задаёт `lightOf` в
   `field3d/room/index.ts` (полоса F).
