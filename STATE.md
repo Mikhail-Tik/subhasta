@@ -18,6 +18,17 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — a place that fails while it is being built gives the globe back (board task F-1, P0, codex-fable).**
+  A 1:1 scene or the Paris pilot hides the globe's root, moves the canvas and switches the renderer's shadows on as it mounts; a
+  throw after that used to leave a black page with the error line in the hidden root and «Глобус» dead. Now
+  `field3d/shared/borrow.ts` writes the state down first (`borrow`) and puts it back (`giveBack`: canvas, root, shadows, title,
+  the place's host removed); `mountRoom` and `mountParis` are wrappers over the old build that take the listeners off, give back
+  and throw a `PlaceBuildError`; `main.ts` then shows the globe, rising from the place as on leaving a scene, with the line «Это
+  место не открылось. Глобус на месте — выберите другое.». `tests/room-mount.test.ts`: the loan given back, and all 17 scenes of
+  `ROOM_SCENES` built part by part (fabric, outdoors, people, skyline). Checked in a browser at 1920: a scene and the pilot made to
+  throw late in their mount return to a working globe (the film plays, the same scene then opens, «Глобус» takes it down).
+  Checks: `tsc`, `vitest` (538 passed), `npm run pack`, `npm run walk` clean. Not covered: a place whose data fail to arrive
+  while another place is open stays in that place with no visible line (as before).
 - **22 Dec 2026: ChronoGlobe — audit of the viewer's freedom and of the places' framework (board task F-0, codex-fable).**
   `audit/codex-fable.md`, part 2: four engines of places (the globe, the field with its towns, the Paris pilot, the 1:1 scene), a
   table of what each can do, 12 findings K-01 … K-12 with file:line and acceptance, and a plan of one framework in six steps (a

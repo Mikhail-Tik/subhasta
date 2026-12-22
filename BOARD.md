@@ -161,7 +161,7 @@
   находки P0/P1/P2 с файлом:строкой; задачи F-N дописаны в эту полосу.
 
 ### F-1 P0 Сбой при входе в сцену 1:1 или в пилот Парижа оставляет чёрный экран
-- status: claimed
+- status: done · `a74d4da` (сборка — `fd7d9f6`)
 - owner: codex-fable · 2026-12-22 UTC
 - branch: `codex-fable/F-1-mount-rollback`
 - files: `field3d/room/index.ts`, `field3d/pilot/index.ts`, `main.ts` (общий), `field3d/shared/borrow.ts` (новый: что место
