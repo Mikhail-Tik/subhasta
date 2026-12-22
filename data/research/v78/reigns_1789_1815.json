@@ -169,6 +169,22 @@
    "read_url": "https://archive.org/details/universalpronoun00thom_0",
    "year": 1873,
    "host": "facsimile"
+  },
+  "rbs-t9": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Императорское Русское историческое общество (изд. под набл. А. А. Половцова)",
+   "title": "Русский биографический словарь. [Т. 9]: Кнаппе — Кюхельбекер. СПб., 1903",
+   "read_url": "https://archive.org/details/russkijbiograficheskijslovart9knap39",
+   "year": 1903,
+   "host": "facsimile"
+  },
+  "rbs-t22": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Императорское Русское историческое общество (изд. под набл. А. А. Половцова)",
+   "title": "Русский биографический словарь. [Т. 22]: Чаадаев — Швитков. СПб., 1905",
+   "read_url": "https://archive.org/details/russkijbiograficheskijslovart22cha57",
+   "year": 1905,
+   "host": "facsimile"
   }
  },
  "reigns": [
@@ -1758,6 +1774,56 @@
      "page": "с. 87",
      "flag": "V",
      "quote": "He died without issue, at Taganrog, on the 1st of December, 1825, and was succeeded by his brother Nicholas."
+    }
+   ]
+  },
+  {
+   "id": "eugene",
+   "born": "3 сентября 1781, Париж",
+   "died": "февраль 1824",
+   "life_sources": [
+    {
+     "edition": "thomas-1873",
+     "page": "с. 299",
+     "flag": "V",
+     "quote": "Beauharnais, de, (Eugène,) Viceroy of Italy, born in Paris, September 3, 1781"
+    },
+    {
+     "edition": "thomas-1873",
+     "page": "с. 300",
+     "flag": "V",
+     "quote": "He died in February, 1824, leaving two sons and four daughters."
+    }
+   ]
+  },
+  {
+   "id": "kulnev",
+   "born": "1763, 1764 или 1766 — год рождения точно неизвестен",
+   "life_sources": [
+    {
+     "edition": "rbs-t9",
+     "page": "с. 547",
+     "flag": "V",
+     "quote": "Кульневъ, Яковъ Петровичъ, генералъ-маіоръ, убитъ 20 іюля 1812 г. Годъ рожденія точно неизвѣстенъ; на основаніи различныхъ источниковъ указывается то 1763, 1764, то 1766 г."
+    }
+   ]
+  },
+  {
+   "id": "chichagov",
+   "born": "27 июня 1767, Санкт-Петербург",
+   "died": "20 августа 1849, Париж",
+   "life_sources": [
+    {
+     "edition": "rbs-t22",
+     "page": "с. 422",
+     "flag": "V",
+     "quote": "Родился 27-го іюня 1767 года въ С.-Петербургѣ."
+    },
+    {
+     "edition": "rbs-t22",
+     "page": "с. 426",
+     "flag": "V",
+     "quote": "Умеръ Ч. въ Парижѣ 20-го августа 1849 г."
     }
    ]
   }
