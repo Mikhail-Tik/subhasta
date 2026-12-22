@@ -1221,7 +1221,7 @@
    "speaker": "Л. Н. Толстой"
   },
   "provenance": {
-   "sourceId": "c10-tolstoy-voina-i-mir-t4-1868",
+   "sourceId": "c10-tolstoy-vim-t4-1868",
    "citationDetail": "т. 4, ч. 1, гл. III, с. 11–12",
    "certainty": "V"
   },
@@ -1566,7 +1566,7 @@
   "headline": "Крукшенк: Мэдисон между Наполеоном и дьяволом",
   "context": "Лондонский ответ на объявление войны Вашингтоном: на листе Джорджа Крукшенка 1812 г. архангел трубит президенту Мэдисону «плохие вести», а тот стоит между Наполеоном и дьяволом; на сцену смотрят Британия, Америка и британские солдаты.",
   "provenance": {
-   "sourceId": "c10-loc-cartoon-prints",
+   "sourceId": "c10-loc-british-cartoons-g6",
    "citationDetail": "шифр PC 3 - 1812 - A sketch for the regents ... (A size) [P&P]; негатив LC-USZC4-5917",
    "certainty": "V"
   },
@@ -1800,7 +1800,7 @@
    "speaker": "Ф. В. Ростопчин (афиша)"
   },
   "provenance": {
-   "sourceId": "c10-saitov-afishi-1889",
+   "sourceId": "rostopchin-afishi-1889",
    "citationDetail": "афиша № I, с. 19–21 (дата «1-го июля» — с. 21)",
    "certainty": "S"
   },
@@ -3188,7 +3188,7 @@
    "speaker": "Ф. В. Ростопчин (афиша)"
   },
   "provenance": {
-   "sourceId": "c10-saitov-afishi-1889",
+   "sourceId": "rostopchin-afishi-1889",
    "citationDetail": "афиша № XIII, с. 43–44",
    "certainty": "S"
   },
@@ -3702,7 +3702,7 @@
    }
   },
   "provenance": {
-   "sourceId": "c10-correspondance-napoleon-t24-1868",
+   "sourceId": "bulletin-29",
    "citationDetail": "т. 24, № 19207, с. 218",
    "certainty": "V"
   },
@@ -4483,7 +4483,7 @@
    "addressee": "министр внутренних дел"
   },
   "provenance": {
-   "sourceId": "c10-psz-t32",
+   "sourceId": "psz-1-t32",
    "citationDetail": "т. 32, № 25221, с. 420",
    "certainty": "V"
   },
@@ -5686,7 +5686,7 @@
    "speaker": "Александр I"
   },
   "provenance": {
-   "sourceId": "c10-psz-t32",
+   "sourceId": "psz-1-t32",
    "citationDetail": "т. 32, № 25257, с. 450",
    "certainty": "V"
   },
@@ -6399,7 +6399,7 @@
   "headline": "Лондонский лист: Генерал Мороз бреет маленького Бони",
   "context": "1 декабря 1812 г. издатель Томас Тегг выпускает в Чипсайде раскрашенный лист: огромный Генерал Мороз держит Наполеона за нос и заносит бритву «из русской стали». Лондон ещё не знает, что двумя днями раньше остатки армии ушли за Березину.",
   "provenance": {
-   "sourceId": "c10-loc-cartoon-prints",
+   "sourceId": "c10-loc-british-cartoons-g6",
    "citationDetail": "шифр PC 1 - 11917 (A size) [P&P]; каталог Джордж, т. 9, № 11917",
    "certainty": "V"
   },
@@ -7299,7 +7299,7 @@
    "addressee": "Александр I"
   },
   "provenance": {
-   "sourceId": "c10-derzhavin-soch-t3-1866",
+   "sourceId": "c10-derzhavin-grot-1866-t3",
    "citationDetail": "т. 3, № XLVI «На победу при Лейпциге», с. 179",
    "certainty": "S"
   },

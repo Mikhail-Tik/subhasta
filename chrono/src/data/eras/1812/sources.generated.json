@@ -207,16 +207,6 @@
   "note": "Скан Университета Торонто на Internet Archive; год MDCCCLXV прочитан на титульном листе (лист n8). Эрфуртская конвенция напечатана в томе под № 14372."
  },
  {
-  "id": "c10-correspondance-napoleon-t24-1868",
-  "sourceType": "archival_doc",
-  "authorOrInstitution": "Наполеон I",
-  "title": "Correspondance de Napoléon Ier, publiée par ordre de l'empereur Napoléon III. T. 24. Paris: Henri Plon; J. Dumaine, 1868",
-  "year": 1868,
-  "url": "https://archive.org/details/correspondancede24napouoft",
-  "host": "facsimile",
-  "note": "Скан Университета Торонто на Internet Archive. Документы печатаются «d'après l'original. Dépôt de la guerre»."
- },
- {
   "id": "c10-darblay-diary-6",
   "sourceType": "memoir",
   "authorOrInstitution": "Frances Burney (Madame d'Arblay); ed. Charlotte Barrett, notes by Austin Dobson",
@@ -235,16 +225,6 @@
   "url": "https://archive.org/details/sochinenijaderzhavinat3stihotvorenija58",
   "host": "facsimile",
   "note": "Скан на Internet Archive. Орфография издания дореформенная; в выдержке модернизирована (ъ, ѣ, і сняты), пунктуация издания сохранена."
- },
- {
-  "id": "c10-derzhavin-soch-t3-1866",
-  "sourceType": "literary_work",
-  "authorOrInstitution": "Г. Р. Державин",
-  "title": "Сочинения Державина с объяснительными примечаниями Я. Грота. Т. 3: Стихотворения. СПб.: Императорская Академия наук, 1866",
-  "year": 1866,
-  "url": "https://archive.org/details/sochinenijaderzhavinat3stihotvorenija58",
-  "host": "academic_edition",
-  "note": "Примечание Грота: впервые напечатано в «Сыне отечества», 1813, ч. 10, № XLVI, с. 47. Орфография осовременена."
  },
  {
   "id": "c10-dubrovin-1882",
@@ -387,16 +367,6 @@
   "note": "Запись библиотеки (дата «[1812]», техника, размеры, шифр) и её изображение (копийный негатив LC-USZ62-40733, файл 3a41064r.jpg); слова песни прочитаны по изображению. Место печати в записи не указано."
  },
  {
-  "id": "c10-loc-cartoon-prints",
-  "sourceType": "museum_catalog",
-  "authorOrInstitution": "Library of Congress, Prints and Photographs Division",
-  "title": "Каталожные записи собрания британских карикатур (British Cartoon Prints Collection), Библиотека Конгресса, Вашингтон",
-  "year": 2006,
-  "url": "https://www.loc.gov/pictures/collection/cpbr/",
-  "host": "museum",
-  "note": "Записи самой библиотеки (часть данных — по каталогу М. Д. Джордж, Catalogue of Political and Personal Satires, British Museum). Изображения листов в записях не оцифрованы или доступны отдельно; приведены только титры."
- },
- {
   "id": "c10-madison-writings-8-letters",
   "sourceType": "memoir",
   "authorOrInstitution": "James Madison; ed. Gaillard Hunt",
@@ -467,16 +437,6 @@
   "note": "Орфография осовременена, окончания сохранены."
  },
  {
-  "id": "c10-psz-t32",
-  "sourceType": "archival_doc",
-  "authorOrInstitution": "Полное собрание законов Российской империи (Собрание 1-е)",
-  "title": "Полное собрание законов Российской империи, с 1649 года. Т. 32: 1812–1814. СПб.: Тип. II отделения Собственной Е. И. В. канцелярии, 1830",
-  "year": 1830,
-  "url": "https://archive.org/details/polnoesobraniezakonovrossijskojimperiis40",
-  "host": "facsimile",
-  "note": "Орфография осовременена, окончания сохранены."
- },
- {
   "id": "c10-quincy-life-1869-letters",
   "sourceType": "memoir",
   "authorOrInstitution": "Edmund Quincy",
@@ -505,16 +465,6 @@
   "url": "https://www.rijksmuseum.nl/en/collection",
   "host": "museum",
   "note": "Сведения — записи самого музея; изображения в общественном достоянии."
- },
- {
-  "id": "c10-saitov-afishi-1889",
-  "sourceType": "archival_doc",
-  "authorOrInstitution": "Ф. В. Ростопчин; изд. подг. В. И. Саитов",
-  "title": "Ростопчинские афиши 1812 года. Библиографическое издание в 300 экземплярах. СПб.: Издание А. С. Суворина, 1889",
-  "year": 1889,
-  "url": "https://archive.org/details/rostopchinskieafishi1812goda66",
-  "host": "facsimile",
-  "note": "Тексты афиш по первоисточникам (листкам и «Московским ведомостям» 1812 г.); старая орфография в цитатах модернизирована."
  },
  {
   "id": "c10-seaton-1871",
@@ -565,16 +515,6 @@
   "url": "https://archive.org/details/bub_gb_XPkXT_uV5JsC",
   "host": "facsimile",
   "note": "Скан Google Books; орфография в цитатах модернизирована."
- },
- {
-  "id": "c10-tolstoy-voina-i-mir-t4-1868",
-  "sourceType": "literary_work",
-  "authorOrInstitution": "Л. Н. Толстой",
-  "title": "Война и мир. Сочинение графа Л. Н. Толстого. Т. 4. М.: Тип. Т. Рис, 1868 (первое издание)",
-  "year": 1868,
-  "url": "https://archive.org/details/bub_gb_XPkXT_uV5JsC",
-  "host": "facsimile",
-  "note": "Скан Google. Орфография в выдержке осовременена."
  },
  {
   "id": "c10-tolstoy-voina-i-mir-t5-1869",

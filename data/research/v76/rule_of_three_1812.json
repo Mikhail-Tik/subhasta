@@ -11,15 +11,6 @@
    "host": "facsimile",
    "note": "Записки написаны автором в старости, изданы сыном. Орфография в выдержке осовременена (ъ, ѣ, і), окончания сохранены."
   },
-  "c10-tolstoy-voina-i-mir-t4-1868": {
-   "source_type": "literary_work",
-   "author_or_institution": "Л. Н. Толстой",
-   "title": "Война и мир. Сочинение графа Л. Н. Толстого. Т. 4. М.: Тип. Т. Рис, 1868 (первое издание)",
-   "year": 1868,
-   "url": "https://archive.org/details/bub_gb_XPkXT_uV5JsC",
-   "host": "facsimile",
-   "note": "Скан Google. Орфография в выдержке осовременена."
-  },
   "c10-tolstoy-voina-i-mir-t5-1869": {
    "source_type": "literary_work",
    "author_or_institution": "Л. Н. Толстой",
@@ -65,15 +56,6 @@
    "host": "facsimile",
    "note": "Орфография осовременена, окончания сохранены."
   },
-  "c10-psz-t32": {
-   "source_type": "archival_doc",
-   "author_or_institution": "Полное собрание законов Российской империи (Собрание 1-е)",
-   "title": "Полное собрание законов Российской империи, с 1649 года. Т. 32: 1812–1814. СПб.: Тип. II отделения Собственной Е. И. В. канцелярии, 1830",
-   "year": 1830,
-   "url": "https://archive.org/details/polnoesobraniezakonovrossijskojimperiis40",
-   "host": "facsimile",
-   "note": "Орфография осовременена, окончания сохранены."
-  },
   "c10-adams-memoirs-v2-1874": {
    "source_type": "memoir",
    "author_or_institution": "Джон Куинси Адамс",
@@ -82,24 +64,6 @@
    "url": "https://archive.org/details/memoirsofjohnqui02adamuoft",
    "host": "academic_edition",
    "note": "Дневник американского посланника в Петербурге; даты по новому стилю."
-  },
-  "c10-derzhavin-soch-t3-1866": {
-   "source_type": "literary_work",
-   "author_or_institution": "Г. Р. Державин",
-   "title": "Сочинения Державина с объяснительными примечаниями Я. Грота. Т. 3: Стихотворения. СПб.: Императорская Академия наук, 1866",
-   "year": 1866,
-   "url": "https://archive.org/details/sochinenijaderzhavinat3stihotvorenija58",
-   "host": "academic_edition",
-   "note": "Примечание Грота: впервые напечатано в «Сыне отечества», 1813, ч. 10, № XLVI, с. 47. Орфография осовременена."
-  },
-  "c10-saitov-afishi-1889": {
-   "source_type": "archival_doc",
-   "author_or_institution": "Ф. В. Ростопчин; изд. подг. В. И. Саитов",
-   "title": "Ростопчинские афиши 1812 года. Библиографическое издание в 300 экземплярах. СПб.: Издание А. С. Суворина, 1889",
-   "year": 1889,
-   "url": "https://archive.org/details/rostopchinskieafishi1812goda66",
-   "host": "facsimile",
-   "note": "Тексты афиш по первоисточникам (листкам и «Московским ведомостям» 1812 г.); старая орфография в цитатах модернизирована."
   },
   "c10-dubrovin-1882": {
    "source_type": "archival_doc",
@@ -172,15 +136,6 @@
    "url": "https://archive.org/details/napolonrecueilp01kermgoog",
    "host": "facsimile",
    "note": "Скан Google Books на Internet Archive. Тексты бюллетеней 1812 г. по изданию 1857 г.; орфография оригинала. Комиссия «Correspondance de Napoléon» (т. 23, с. 520–521, примечание) считает бюллетени без правки императора работой штаба, а не самого Наполеона."
-  },
-  "c10-correspondance-napoleon-t24-1868": {
-   "source_type": "archival_doc",
-   "author_or_institution": "Наполеон I",
-   "title": "Correspondance de Napoléon Ier, publiée par ordre de l'empereur Napoléon III. T. 24. Paris: Henri Plon; J. Dumaine, 1868",
-   "year": 1868,
-   "url": "https://archive.org/details/correspondancede24napouoft",
-   "host": "facsimile",
-   "note": "Скан Университета Торонто на Internet Archive. Документы печатаются «d'après l'original. Dépôt de la guerre»."
   },
   "c10-correspondance-napoleon-t17-1865": {
    "source_type": "archival_doc",
@@ -271,15 +226,6 @@
    "url": "https://archive.org/details/faringtondiary0007fari",
    "host": "facsimile",
    "note": "Дневник художника Джозефа Фарингтона в издании Дж. Грейга; на титуле год не указан, 1923 — по описанию копии. Сокращения дневника (even'g, &) сохранены."
-  },
-  "c10-loc-cartoon-prints": {
-   "source_type": "museum_catalog",
-   "author_or_institution": "Library of Congress, Prints and Photographs Division",
-   "title": "Каталожные записи собрания британских карикатур (British Cartoon Prints Collection), Библиотека Конгресса, Вашингтон",
-   "year": 2006,
-   "url": "https://www.loc.gov/pictures/collection/cpbr/",
-   "host": "museum",
-   "note": "Записи самой библиотеки (часть данных — по каталогу М. Д. Джордж, Catalogue of Political and Personal Satires, British Museum). Изображения листов в записях не оцифрованы или доступны отдельно; приведены только титры."
   },
   "c10-ar-1814": {
    "source_type": "archival_doc",
@@ -550,6 +496,33 @@
    "url": "https://www.europeana.eu/item/91625/nomu_photo_NMA0057397",
    "host": "museum",
    "note": "Запись описывает фотографию рисунка (тип «Photo», носитель «Digital bild»), а не сам лист: где хранится оригинал, запись не говорит; техника рисунка не указана. Своя страница музея — digitaltmuseum.se/011013853528 — в этой сети не открывается; запись прочитана через API Europeana. Год в поле year — условный (дата обращения к записи неизвестна из самой записи)."
+  },
+  "psz-1-t32": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Полное собрание законов Российской империи (Собрание 1-е)",
+   "title": "Полное собрание законов Российской империи, с 1649 года. Т. 32: 1812–1814. СПб.: Тип. II отделения Собственной Е. И. В. канцелярии, 1830",
+   "year": 1830,
+   "url": "https://archive.org/details/polnoesobraniezakonovrossijskojimperiis40",
+   "host": "facsimile",
+   "note": "Орфография осовременена, окончания сохранены."
+  },
+  "rostopchin-afishi-1889": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Ф. В. Ростопчин; изд. подг. В. И. Саитов",
+   "title": "Ростопчинские афиши 1812 года. Библиографическое издание в 300 экземплярах. СПб.: Издание А. С. Суворина, 1889",
+   "year": 1889,
+   "url": "https://archive.org/details/rostopchinskieafishi1812goda66",
+   "host": "facsimile",
+   "note": "Тексты афиш по первоисточникам (листкам и «Московским ведомостям» 1812 г.); старая орфография в цитатах модернизирована."
+  },
+  "bulletin-29": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Наполеон I",
+   "title": "Correspondance de Napoléon Ier, publiée par ordre de l'empereur Napoléon III. T. 24. Paris: Henri Plon; J. Dumaine, 1868",
+   "year": 1868,
+   "url": "https://archive.org/details/correspondancede24napouoft",
+   "host": "facsimile",
+   "note": "Скан Университета Торонто на Internet Archive. Документы печатаются «d'après l'original. Dépôt de la guerre»."
   }
  },
  "nodes": [
@@ -602,7 +575,7 @@
     "lang": "ru",
     "speaker": "Л. Н. Толстой"
    },
-   "source": "c10-tolstoy-voina-i-mir-t4-1868",
+   "source": "c10-tolstoy-vim-t4-1868",
    "citation_detail": "т. 4, ч. 1, гл. III, с. 11–12",
    "flag": "V",
    "place": {
@@ -929,7 +902,7 @@
     "speaker": "Александр I",
     "addressee": "министр внутренних дел"
    },
-   "source": "c10-psz-t32",
+   "source": "psz-1-t32",
    "citation_detail": "т. 32, № 25221, с. 420",
    "flag": "V",
    "place": {
@@ -995,7 +968,7 @@
     "lang": "ru",
     "speaker": "Александр I"
    },
-   "source": "c10-psz-t32",
+   "source": "psz-1-t32",
    "citation_detail": "т. 32, № 25257, с. 450",
    "flag": "V",
    "place": {
@@ -1129,7 +1102,7 @@
     "speaker": "Г. Р. Державин",
     "addressee": "Александр I"
    },
-   "source": "c10-derzhavin-soch-t3-1866",
+   "source": "c10-derzhavin-grot-1866-t3",
    "citation_detail": "т. 3, № XLVI «На победу при Лейпциге», с. 179",
    "flag": "S",
    "place": {
@@ -1161,7 +1134,7 @@
     "lang": "ru",
     "speaker": "Ф. В. Ростопчин (афиша)"
    },
-   "source": "c10-saitov-afishi-1889",
+   "source": "rostopchin-afishi-1889",
    "citation_detail": "афиша № I, с. 19–21 (дата «1-го июля» — с. 21)",
    "flag": "S",
    "place": {
@@ -1259,7 +1232,7 @@
     "lang": "ru",
     "speaker": "Ф. В. Ростопчин (афиша)"
    },
-   "source": "c10-saitov-afishi-1889",
+   "source": "rostopchin-afishi-1889",
    "citation_detail": "афиша № XIII, с. 43–44",
    "flag": "S",
    "place": {
@@ -2098,7 +2071,7 @@
     "translation": "Кузен, прикажите герцогу Данцигскому отправиться со Старой гвардией в Кремль, где он один будет отвечать за порядок в этой части города. Генерал Дюроснель будет исполнять обязанности губернатора города.",
     "translator": "ред. перевод"
    },
-   "source": "c10-correspondance-napoleon-t24-1868",
+   "source": "bulletin-29",
    "citation_detail": "т. 24, № 19207, с. 218",
    "flag": "V",
    "place": {
@@ -2423,7 +2396,7 @@
    "date_precision": "day",
    "headline": "Лондонский лист: Генерал Мороз бреет маленького Бони",
    "context": "1 декабря 1812 г. издатель Томас Тегг выпускает в Чипсайде раскрашенный лист: огромный Генерал Мороз держит Наполеона за нос и заносит бритву «из русской стали». Лондон ещё не знает, что двумя днями раньше остатки армии ушли за Березину.",
-   "source": "c10-loc-cartoon-prints",
+   "source": "c10-loc-british-cartoons-g6",
    "citation_detail": "шифр PC 1 - 11917 (A size) [P&P]; каталог Джордж, т. 9, № 11917",
    "flag": "V",
    "place": {
@@ -2599,7 +2572,7 @@
    "later": true,
    "headline": "Крукшенк: Мэдисон между Наполеоном и дьяволом",
    "context": "Лондонский ответ на объявление войны Вашингтоном: на листе Джорджа Крукшенка 1812 г. архангел трубит президенту Мэдисону «плохие вести», а тот стоит между Наполеоном и дьяволом; на сцену смотрят Британия, Америка и британские солдаты.",
-   "source": "c10-loc-cartoon-prints",
+   "source": "c10-loc-british-cartoons-g6",
    "citation_detail": "шифр PC 3 - 1812 - A sketch for the regents ... (A size) [P&P]; негатив LC-USZC4-5917",
    "flag": "V",
    "place": {
