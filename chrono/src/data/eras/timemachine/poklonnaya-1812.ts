@@ -357,7 +357,7 @@ export const poklonnaya1812: RoomScene = {
   ],
   clutter: [
     { kind: 'tent', at: [[-17, -15, 20], [-18.5, -6, 10]], note: ours('Палатки у западного края вершины.', 'Был ли лагерь на горе, источники не говорят; палатки — наше допущение.') },
-    { kind: 'barrel', at: [[-15, 9.2, 0], [-14.2, 9.8, 0]], note: ours('Бочонки с водой у строя.', 'Наше допущение.') },
+    { kind: 'barrel', at: [[-1.4, -10.9, 0], [-0.9, -12.0, 0]], note: ours('Бочонки с водой у строя.', 'Наше допущение.') },
     { kind: 'horse', at: [[1.0, -7.2, 20]],
       note: once('Лошадь Наполеона: он сошёл с неё.', 'Наполеон «сошёл с лошади, рассматривал карту, и в зрительную трубу глядел на окрестности» — Михайловский-Данилевский, ч. 2, с. 523; масть и место лошади наши.',
         at('md-1840', 'ч. 2, с. 523')) },
@@ -377,13 +377,13 @@ export const poklonnaya1812: RoomScene = {
     { id: 'general-4', space: 'hill', dress: 'fr-general', pose: 'talk', at: [3.7, -1.1], turn: facing([3.7, -1.1], [4.4, -4.2]), height: 1.7,
       note: ours('Двое генералов переговариваются.', STAFF + 'Поза наша.', STAFF_AT()) },
     ...Array.from({ length: 8 }, (_, i) => ({
-      id: `rank-1-${i + 1}`, space: 'hill', dress: 'fr-guard-grenadier' as const, pose: 'stand' as const, at: [-6.2, -8.8 + i * 1.25] as [number, number],
-      turn: -90 + ((i * 37) % 7) - 3, height: 1.74 + ((i * 13) % 5) * 0.02,
+      id: `rank-1-${i + 1}`, space: 'hill', dress: 'fr-guard-grenadier' as const, pose: 'stand' as const, at: [0.4 + i * 1.25, -11.2] as [number, number],
+      turn: -75 + ((i * 37) % 7) - 3, height: 1.74 + ((i * 13) % 5) * 0.02,
       note: ours('Гренадеры Старой гвардии в строю.', GUARD + 'Где стояла гвардия, не записано.', ...GUARD_AT()),
     })),
     ...Array.from({ length: 7 }, (_, i) => ({
-      id: `rank-2-${i + 1}`, space: 'hill', dress: 'fr-guard-grenadier' as const, pose: 'stand' as const, at: [-7.45, -8.2 + i * 1.25] as [number, number],
-      turn: -90 + ((i * 29) % 7) - 3, height: 1.76 + ((i * 7) % 5) * 0.02,
+      id: `rank-2-${i + 1}`, space: 'hill', dress: 'fr-guard-grenadier' as const, pose: 'stand' as const, at: [1.0 + i * 1.25, -12.45] as [number, number],
+      turn: -75 + ((i * 29) % 7) - 3, height: 1.76 + ((i * 7) % 5) * 0.02,
       note: ours('Второй ряд гренадеров.', GUARD + 'Где стояла гвардия, не записано.', ...GUARD_AT()),
     })),
     { id: 'sentry-1', space: 'hill', dress: 'fr-guard-grenadier', pose: 'stand', at: [9.8, -5.4], turn: facing([9.8, -5.4], EAST), height: 1.8,
