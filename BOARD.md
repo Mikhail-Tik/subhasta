@@ -516,8 +516,10 @@
 - note: проверка — тест `chrono/tests/rights-registry.test.ts` (vitest), а не `npm run pack`: сборка принадлежит полосе скорости. NGA для портрета Наполеона — по `published_images.csv` галереи (openaccess = 1), страница nga.gov отсюда закрыта.
 
 ### C-10 P1 Правило трёх в главах 1812 года (находки codex-fable F-13)
-- status: open
-- files: `data/research/v39/synchrony_1812.json`, `tools/gen_synchrony_1812.py`, тест выпуска картриджа 1812 года
+- status: claimed
+- owner: claude (поток «Тексты, источники и права») · 2026-12-22 UTC
+- branch: `chrono/texts-sources`
+- files: новый `data/research/v76/rule_of_three_1812.json` (узлы в виде узлов эпохи v70), `tools/gen_synchrony_1812.py` (только чтение этого файла рядом с v70), выход `gen_synchrony`, тест выпуска картриджа 1812 года. Файлы v39 и `epoch_1789_1815.json` не трогаю (последний — N-5).
 - evidence: `checkEra` в режиме выпуска — 42 пробела правила трёх; тест выпуска картриджа 1812 года не запускается.
 - accept: тест выпуска проходит; таблица покрытия в отчёте.
 
