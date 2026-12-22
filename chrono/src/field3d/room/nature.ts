@@ -476,8 +476,13 @@ function dome(k: TreeKit, r: () => number, [cy, rx, ry, n]: [number, number, num
     const y = 0.96 - (1.72 * (i + 0.5)) / n, a = i * 2.39996 + r() * 0.7, q = Math.sqrt(1 - y * y), d = 0.6 + 0.2 * r();
     k.clump([x0 + Math.cos(a) * q * rx * d, cy + y * ry * (d + 0.06), z0 + Math.sin(a) * q * rx * d], size * (0.85 + 0.35 * r()), summer, fall, { sy, crown: heart, tile, heart: 0 });
   }
-  /* one dark middle for the whole crown: the light does not fall through, the leaves about it stay loose */
-  k.clump([x0, cy, z0], rx * 0.62, summer, fall, { sy: (ry / rx) * 0.95, crown: heart, heart: 1, jitter: 0.12, fill: 0.01, tile });
+  /* leaves within, and one small dark middle for the whole crown: the light does not fall through, and no smooth ball shows */
+  const m = Math.ceil(n * 0.45);
+  for (let i = 0; i < m; i++) {
+    const y = 0.8 - (1.6 * (i + 0.5)) / m, a = i * 2.39996 + 1, q = Math.sqrt(1 - y * y);
+    k.clump([x0 + Math.cos(a) * q * rx * 0.36, cy + y * ry * 0.42, z0 + Math.sin(a) * q * rx * 0.36], size, summer, fall, { sy, crown: heart, tile, heart: 0, fill: 0.8 });
+  }
+  k.clump([x0, cy, z0], rx * 0.38, summer, fall, { sy: (ry / rx) * 0.95, crown: heart, heart: 1, jitter: 0.2, fill: 0.01, tile });
 }
 
 /** Each kind's tree, built once at its default height (its own seeded shape); the instances scale, turn and tint it. */
@@ -508,7 +513,7 @@ export function treeGeometry(tree: Tree, season: Season, month = 6): THREE.Buffe
       const tips: V3[] = [];
       k.branch(r, [0.4, 1.6, 0.1], up(0.8, 1, 0.3), 1.6, 0.16, 1, 0x6e6658, { spread: 0.6, up: 0.2 }, tips);
       k.branch(r, [-0.35, 1.5, -0.2], up(-0.8, 1, -0.4), 1.6, 0.15, 1, 0x6e6658, { spread: 0.6, up: 0.2 }, tips);
-      for (const t of tips) k.clump(t, 1.2 + 0.4 * r(), summer, fall, { sy: 0.7, crown: [0, 4, 0], jitter: 0.3, tile: 'small' });
+      for (const t of tips) k.clump(t, 1.2 + 0.4 * r(), summer, fall, { sy: 0.7, crown: [0, 4, 0], jitter: 0.3, tile: 'small', fill: 1.6 });
       break;
     }
     case 'birch': {
@@ -521,8 +526,8 @@ export function treeGeometry(tree: Tree, season: Season, month = 6): THREE.Buffe
       }
       const tips: V3[] = [];
       for (let i = 0; i < 5; i++) {
-        const a = (i / 5) * TAU + r(), y0 = 6.5 + i * 1.3;
-        k.branch(r, [0.1, y0, 0], up(Math.cos(a), 0.9, Math.sin(a)), 2.4, 0.08, s === 'bare' ? 2 : 1, 0x6a4f48, { spread: 0.5, up: -0.05 }, tips);
+        const a = (i / 5) * TAU + r(), y0 = 6.5 + i * (s === 'bare' ? 1.3 : 1);
+        k.branch(r, [0.1, y0, 0], up(Math.cos(a), 0.9, Math.sin(a)), s === 'bare' ? 2.4 : 1.35, 0.08, s === 'bare' ? 2 : 1, 0x6a4f48, { spread: 0.5, up: -0.05 }, tips);
       }
       if (s === 'bare') { for (const t of tips) if (r() < 0.4) k.clump(t, 0.45, 0x5e5450, 0x5e5450, { detail: 0, sy: 1.5, jitter: 0.3, crown: [0, 10, 0] }); break; }
       dome(k, r, [10, 2.9, 5.2, 13], [0.15, 0], 1.15, summer, fall, 'small');

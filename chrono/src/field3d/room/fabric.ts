@@ -14,7 +14,7 @@ import { separateTops } from './layers';
 import { requestSurface, texturesOf } from './surfaces';
 import { buildFeatures } from './baroque';
 import { buildSkyfire, takeFires } from './skyfire';
-import { notePlan, plateauGeometry } from './land';
+import { apronOf, notePlan, plateauGeometry } from './land';
 
 /** Colour, roughness and metalness of each material, read as 18th–19th-century surfaces: lime plaster, red brick, larch, iron. */
 export const MATERIALS: Record<Material, { color: number; rough: number; metal: number; grain: number }> = {
@@ -304,6 +304,22 @@ const GROUND_MAP = /* glsl */ `
   #ifdef GROUND_GRASS
     /* drier, yellower ground in broad patches; a deeper green in the hollows */
     gTex *= mix(vec3(.9, 1.02, .9), vec3(1.14, 1.06, .78), smoothstep(.42, .78, gMacro));
+    /* the country beyond the scene (from a hundred metres out, on the level): strips of field, each its own — meadow, stubble, fallow —
+       with uneven edges, instead of one green to the horizon; ours, no survey behind it */
+    float gOut = smoothstep(90., 190., length(vGroundP.xz)) * smoothstep(4., 1., abs(vGroundP.y));
+    if (gOut > 0.) {
+      vec2 gf = mat2(.94, .34, -.34, .94) * vGroundP.xz + 16. * vec2(gNoise(vGroundP.xz * .011), gNoise(vGroundP.xz * .013 + 5.)), gs = vec2(230., 84.);
+      gf.x += 90. * gHash(vec2(floor(gf.y / gs.y), 3.)); vec2 gc = floor(gf / gs), ge = abs(fract(gf / gs) - .5) * gs; float gk = gHash(gc + 1.7);
+      vec3 gField = gk < .4 ? vec3(1.) : gk < .66 ? vec3(1.75, 1.36, 1.2) : gk < .8 ? vec3(1.25, .86, .9) : vec3(.74, .86, .8);
+      gField *= .94 + .12 * step(.5, fract(gf.y * (gk > .4 && gk < .8 ? .16 : 0.)));
+      gField = mix(gField, vec3(.72, .84, .7), smoothstep(4.5, 1.5, min(gs.x * .5 - ge.x, gs.y * .5 - ge.y)));
+      gTex *= mix(vec3(1.), gField, gOut * .85);
+    }
+  #endif
+  #ifdef GROUND_WILD
+    /* bare ground away from where people tread: thin turf takes it back, patch by patch, whole beyond the last yards */
+    float gWild = smoothstep(38., 150., length(vGroundP.xz)) * smoothstep(4., 1., abs(vGroundP.y));
+    gTex *= mix(vec3(1.), vec3(.72, 1.02, .62), gWild * smoothstep(.62 - .5 * gWild, .78 - .5 * gWild, gMacro));
   #endif
   diffuseColor.rgb *= gTex;
 #endif`;
@@ -326,6 +342,10 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: RoomScene['v
     list.push(asPart(g, name));
     byMaterial.set(name, list);
   }
+  /* the ground goes on beyond the scene's own sheet of it */
+  const proxies = (fabric.features ?? []).flatMap((f) => ('proxy' in f && typeof f.proxy === 'number' ? [f.proxy] : []));
+  const apron = apronOf(fabric.parts, proxies.length ? Math.min(...proxies) : undefined);
+  if (apron) { boxUv(apron.geometry, TILE[apron.material] ?? 1); byMaterial.get(apron.material)!.push(apron.geometry); }
   const uniforms = {
     uSky: { value: 1 }, uFire: { value: 0 }, uSkyTop: { value: new THREE.Color(0x9aa9b4) }, uSkyLow: { value: new THREE.Color(0xc9cdd0) },
     uViewKind: { value: VIEW_KIND[view] ?? 0 }, uInside: { value: 1 }, uTime: { value: 0 }, uHaze: { value: new THREE.Color(0x9aa9b4) },
@@ -333,6 +353,8 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: RoomScene['v
   const materials = new Map<Material, THREE.MeshStandardMaterial>(), geometries: THREE.BufferGeometry[] = [], area = new Map<Material, number>();
   const textures: THREE.Texture[] = [];
   let painted = 0, disposed = false;
+  /** open country; a palace's garden is laid out and kept: its beds stay bare and its lawns mown */
+  const wild = !built?.groups.length;
   /** the material of a name, once: its plain colour until its painted surface arrives; panes see the scene's view; water runs */
   const materialOf = (name: Material): THREE.MeshStandardMaterial => {
     const have = materials.get(name);
@@ -359,9 +381,9 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: RoomScene['v
           .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGroundP = (modelMatrix * vec4(transformed, 1.)).xyz;');
         shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>
 varying vec3 vGroundP;
-${name === 'grass' ? '#define GROUND_GRASS' : ''}
+${name === 'grass' ? '#define GROUND_GRASS' : wild && name === 'earth' ? '#define GROUND_WILD' : ''}
 ${GROUND_NOISE}`);
-            /* the ground is not a table: the light falls on it as on soft swells, seen from near and from far */
+        /* the ground is not a table: the light falls on it as on soft swells, seen from near and from far */
         if (name === 'grass' || name === 'earth') shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
 { vec2 q = vGroundP.xz * .06; float e = .35, h0 = gNoise(q);
   normal = normalize(normal - ${name === 'grass' ? '.34' : '.2'} * (viewMatrix * vec4(gNoise(q + vec2(e, 0.)) - h0, 0., gNoise(q + vec2(0., e)) - h0, 0.)).xyz); }`);
@@ -399,7 +421,7 @@ ${GROUND_NOISE}`);
             }`);
       }
     };
-    material.customProgramCacheKey = () => 'room-fabric-' + name + (glows ? '-glow' : ground ? '-ground' : '');
+    material.customProgramCacheKey = () => 'room-fabric-' + name + (glows ? '-glow' : ground ? (wild ? '-wild' : '-ground') : '');
     materials.set(name, material);
     return material;
   };
@@ -422,8 +444,8 @@ ${GROUND_NOISE}`);
     meshOf(name, geometry, name);
     plan.set(name, geometry);
   }
-  /* what is turf here and what lies on it, for the standing grass; a palace's garden is mown and laid out: none there */
-  if (!built?.groups.length) notePlan(fabric, plan);
+  /* what is turf here and what lies on it, for the standing grass */
+  if (wild) notePlan(fabric, plan);
   /* near and far detail: one mesh a material a group, shown by the eye's distance to the group's box */
   const lods: { far: number; box: THREE.Box3; near: THREE.Object3D[]; farParts: THREE.Object3D[] }[] = [];
   for (const g of built?.groups ?? []) {

@@ -4,7 +4,9 @@
    eye: walk away and come back, the same grass is there. The wind that bends it is the scene's. */
 
 import * as THREE from 'three';
-import type { Fabric, Material, Road, RoomScene } from '../../types/sandbox';
+import type { Fabric, FabricPart, Material, Road, RoomScene } from '../../types/sandbox';
+
+type V3 = [number, number, number];
 
 /** The plan of a scene's turf: cells `cell` metres wide from (x0, z0); a cell holds the turf's height (NaN: none) and its colour. */
 export interface Plan { x0: number; z0: number; cell: number; nx: number; nz: number; top: Float32Array; tint: Float32Array; turf: number }
@@ -109,7 +111,7 @@ export function buildTurf(data: RoomScene, wind: [number, number], dry: number, 
         float a = b1 * 6.2832, tall = (.045 + .15 * lush * lush + .05 * b2) * keep, lean = (.25 + .6 * b2) * tall;
         vec2 dir = vec2(cos(a), sin(a)), root = at + dir * .1 * sqrt(b2);
         /* a blade turns its breadth to the eye, wider afar so that it is not lost between the pixels */
-        vec2 look = normalize(root - cameraPosition.xz + 1e-4), across = vec2(-look.y, look.x) * (.0035 + .0011 * far) * keep;
+        vec2 look = normalize(root - cameraPosition.xz + 1e-4), across = vec2(-look.y, look.x) * (.003 + .0009 * far) * keep;
         vec2 xz = root + across * position.x + dir * lean * position.y;
         float tl = uT - dot(at, uWind) * .12;
         xz += uWind * position.y * tall * (.35 * gust(tl) + .22 * sin(tl * 2.1 + h2.x * 6.3));
@@ -117,8 +119,8 @@ export function buildTurf(data: RoomScene, wind: [number, number], dry: number, 
         /* the colour of the turf below, darker at the root, paler and drier at the tip; now and then a straw */
         float macro = .55 * tNoise(at * .017) + .3 * tNoise(at * .052 + 7.3) + .15 * tNoise(at * .19 + 3.1);
         vec3 green = vec3(.086, .128, .032) * here.yzw * (.82 + .34 * macro) * mix(vec3(.9, 1.02, .9), vec3(1.14, 1.06, .78), smoothstep(.42, .78, macro));
-        vec3 straw = vec3(.3, .25, .12);
-        vTurf = mix(green * mix(.62, 1.5, position.y) * (.85 + .3 * b1), straw * mix(.5, 1., position.y), step(1. - .07 - .45 * uDry, b2) * .8);`);
+        vec3 straw = mix(green * 1.6, vec3(.2, .175, .08), .6);
+        vTurf = mix(green * mix(.62, 1.5, position.y) * (.85 + .3 * b1), straw * mix(.5, 1., position.y), step(1. - .05 - .3 * uDry, b2) * .75);`);
     shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vTurf;')
       .replace('#include <color_fragment>', 'diffuseColor.rgb = vTurf;')
       /* grass is lit as the ground it stands on */
@@ -160,4 +162,29 @@ export function plateauGeometry(w: number, h: number, d: number): THREE.BufferGe
   for (const k of ['position', 'normal']) join.setAttribute(k, new THREE.Float32BufferAttribute([...side.getAttribute(k).array, ...top.getAttribute(k).array], 3));
   side.dispose(); top.dispose();
   return join;
+}
+
+/** The country beyond the scene's own ground: where its largest level sheet of turf or earth ends within sight, a ring goes on from its
+ *  edge at the same height, far enough to be lost in the haze, or up to the town that stands on the horizon (`proxy`). Not indexed. */
+export function apronOf(parts: readonly FabricPart[], proxy?: number): { material: 'grass' | 'earth'; geometry: THREE.BufferGeometry } | null {
+  const sheets = parts.filter((p) => p.kind === 'box' && (p.material === 'grass' || p.material === 'earth') && p.size[1] < 1 && !p.turn && Math.min(p.size[0], p.size[2]) >= 180);
+  const base = sheets.reduce<FabricPart | null>((m, p) => (!m || p.size[0] * p.size[2] > m.size[0] * m.size[2] ? p : m), null);
+  if (!base || Math.min(base.size[0], base.size[2]) > 1200) return null;
+  const [w, h, d] = base.size, [x0, y0, z0] = base.at, y = y0 + h, far = proxy ? proxy * 0.93 : 1500, n = 72, pos: number[] = [];
+  const inner = (i: number): V3 => { const a = (i / n) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), k = Math.min(w / 2 / Math.max(1e-6, Math.abs(c)), d / 2 / Math.max(1e-6, Math.abs(s))); return [x0 + c * k, y, z0 + s * k]; };
+  const outer = (i: number): V3 => { const a = (i / n) * Math.PI * 2; return [Math.cos(a) * far, y, Math.sin(a) * far]; };
+  /* the sheet's corners are points of the ring, or it would cut across them */
+  const corners = [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([sx, sz]) => (((Math.atan2(sz! * d, sx! * w) / (Math.PI * 2) + 1) % 1) * n));
+  const at = [...Array.from({ length: n }, (_, i) => i), ...corners].sort((a, b) => a - b);
+  at.forEach((a, i) => {
+    const b = i + 1 < at.length ? at[i + 1]! : n, p = inner(a), q = inner(b), r = outer(a), t = outer(b);
+    if (b - a < 1e-6 || Math.hypot(p[0], p[2]) >= far || Math.hypot(q[0], q[2]) >= far) return;
+    pos.push(...p, ...q, ...r, ...q, ...t, ...r);
+  });
+  const geometry = new THREE.BufferGeometry(), count = pos.length / 3;
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geometry.setAttribute('normal', new THREE.Float32BufferAttribute(Array.from({ length: count * 3 }, (_, i) => (i % 3 === 1 ? 1 : 0)), 3));
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(count * 3).fill(1), 3));
+  geometry.setAttribute('glow', new THREE.Float32BufferAttribute(new Float32Array(count), 1));
+  return { material: base.material as 'grass' | 'earth', geometry };
 }
