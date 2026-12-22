@@ -26,7 +26,7 @@ import { roomUi, type Stop } from './ui';
 import { buildPeople } from './people';
 import { buildShafts, buildSky, buildSkyline, panesOf } from './atmosphere';
 import { surfaceSize } from './surfaces';
-import { buildOutdoors } from './nature';
+import { buildOutdoors, seasonOf } from './nature';
 import { FEEL } from './props';
 import { planArrival } from './arrival';
 import { borrow, placeBuildError } from '../shared/borrow';
@@ -129,7 +129,9 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   /* the hand's studio also lights the second pass (layer 1), where only the thing in hand is drawn */
   handLight.layers.enable(1); handRim.layers.enable(1); hemi.layers.enable(1);
   scene.add(hemi, sun, sun.target, fire, lamp, handLight, handLight.target, handRim, handRim.target);
-  const fabric = buildFabric(data.fabric, true, data.view ?? 'city');
+  /* what stands beyond the panes, in the season of the scene's date */
+  const year = seasonOf(data.date, data.lat);
+  const fabric = buildFabric(data.fabric, true, data.view ?? 'city', { autumn: year.season === 'autumn' ? year.k : 0, bare: year.season === 'bare', snow: winter, open: !!data.groves?.length });
   scene.add(fabric.group);
   /* 2.6: water, trees, the streets' things, roads, smoke — one draw a class, seen from the yard and through the windows */
   const outdoors = buildOutdoors(data);
@@ -297,7 +299,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     /* the open air: one table of light with the fields (shared/daylight.ts) — the sun, the sky, the haze and the depth of a shadow */
     const day = THREE.MathUtils.smoothstep(altitude, -6, 14), air = openAir(dir, winter), top = air.top, horizon = air.horizon;
     sky.set(top, horizon, air.ground, dir, air.anti);
-    fabric.setView(top, horizon, inside);
+    fabric.setView(top, horizon, inside, dir, air.anti);
     outdoors?.light({ top, horizon, sun: dir, sunK: altitude > -1 ? l.sun / 2.2 : 0, day });
     fog.color.copy(air.fog);
     /* the haze of distance: the far side of a wide river or the hills beyond it fade into the horizon's colour */

@@ -7,13 +7,15 @@
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import type { Fabric, FabricPart, Material, RoomScene } from '../../types/sandbox';
+import type { Fabric, FabricPart, Material } from '../../types/sandbox';
 import { RELIEF, TILE } from './textures';
 import { expandArchitecture, type Piece } from './architecture';
 import { separateTops } from './layers';
 import { requestSurface, texturesOf } from './surfaces';
 import { buildFeatures } from './baroque';
 import { buildSkyfire, takeFires } from './skyfire';
+import { FAIR } from './atmosphere';
+import { VIEW_GLSL, VIEW_KIND, viewSeason, type ViewKind, type ViewSeason } from './windowview';
 import { apronOf, notePlan, plateauGeometry } from './land';
 
 /** Colour, roughness and metalness of each material, read as 18th–19th-century surfaces: lime plaster, red brick, larch, iron. */
@@ -239,38 +241,13 @@ export function boxUv(g: THREE.BufferGeometry, tile: number, vOff = 0) {
   g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
 }
 
-/** The view through a window as a function of direction: the sky of the hour, the scene's horizon (a town's roofs and spires, a
- *  steppe, mountains, a garden, a river), the ground. GLSL, evaluated on the pane; no picture is loaded. */
-const VIEW_GLSL = `
-uniform vec3 uSkyTop; uniform vec3 uSkyLow; uniform float uViewKind; uniform float uInside;
-float vh(float x){ return fract(sin(x*127.1)*43758.5453); }
-float vn(float x){ float i=floor(x), f=fract(x); f=f*f*(3.-2.*f); return mix(vh(i), vh(i+1.), f); }
-vec3 viewOf(vec3 d){
-  float az = atan(d.x, -d.z), el = d.y;
-  vec3 sky = mix(uSkyLow, uSkyTop, smoothstep(-.02, .5, el));
-  float h = -1.;
-  vec3 far = uSkyLow*.55;
-  if (uViewKind < .5) { /* city: roofs, chimneys, a spire now and then */
-    float b = floor(az*28.); h = .02 + .05*vh(b) + .03*vn(az*90.);
-    if (vh(b+7.) > .93) h += .12*smoothstep(.5,0.,abs(fract(az*28.)-.5));
-    far = mix(uSkyLow*.45, vec3(.42,.36,.32), .35);
-  } else if (uViewKind < 1.5) { h = .012 + .01*vn(az*6.); far = vec3(.48,.44,.34); }          /* steppe */
-  else if (uViewKind < 2.5) { h = .03 + .09*pow(vn(az*3.), 2.) + .02*vn(az*30.); far = mix(uSkyLow, vec3(.36,.38,.44), .5); } /* mountains */
-  else if (uViewKind < 3.5) { h = .05 + .05*vn(az*40.) + .03*vn(az*9.); far = vec3(.22,.28,.2); }  /* garden */
-  else if (uViewKind < 4.5) { h = .015 + .02*step(.6, vn(az*20.)); far = mix(uSkyLow*.5, vec3(.3,.3,.32), .4); } /* river */
-  else { float b = floor(az*14.); h = .1 + .08*vh(b); far = vec3(.38,.33,.3); }               /* street */
-  vec3 col = el > h ? sky : far;
-  if (el < 0.) col = uViewKind > 3.5 && uViewKind < 4.5 && el > -.2 ? mix(uSkyLow*.6, uSkyTop*.4, .5) : vec3(.35,.33,.3)*(uSkyLow.g+.2);
-  return col;
-}`;
-const VIEW_KIND: Record<string, number> = { city: 0, steppe: 1, mountains: 2, garden: 3, river: 4, street: 5 };
-
 export interface BuiltFabric {
   group: THREE.Group;
   /** the materials whose panes and mouths give light; set each frame from the sky and the fire */
   setLight(sky: number, fire: number): void;
-  /** the colours of the sky seen through the panes, and whether the eye is inside */
-  setView(top: THREE.Color, low: THREE.Color, inside: boolean): void;
+  /** the colours of the sky seen through the panes (overhead, the horizon on the sun's side and away from it), the sun, and whether
+   *  the eye is inside */
+  setView(top: THREE.Color, low: THREE.Color, inside: boolean, sun?: THREE.Vector3, anti?: THREE.Color): void;
   /** paint the surfaces at a size (pixels a side); each arrives on its own, the largest first */
   paint(size: number): void;
   /** how many painted surfaces are on (for the checks that wait for the finished frame) */
@@ -325,7 +302,7 @@ const GROUND_MAP = /* glsl */ `
 #endif`;
 
 /** One mesh a material. The glow attribute lifts the emissive of a pane by the sky's light and of a furnace's mouth by its fire. */
-export function buildFabric(fabric: Fabric, shadows: boolean, view: RoomScene['view'] = 'city'): BuiltFabric {
+export function buildFabric(fabric: Fabric, shadows: boolean, view: ViewKind = 'city', season: ViewSeason = { autumn: 0, bare: false, snow: false }): BuiltFabric {
   const group = new THREE.Group();
   group.name = 'Здание';
   const byMaterial = new Map<Material, THREE.BufferGeometry[]>();
@@ -347,8 +324,8 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: RoomScene['v
   const apron = apronOf(fabric.parts, proxies.length ? Math.min(...proxies) : undefined);
   if (apron) { boxUv(apron.geometry, TILE[apron.material] ?? 1); byMaterial.get(apron.material)!.push(apron.geometry); }
   const uniforms = {
-    uSky: { value: 1 }, uFire: { value: 0 }, uSkyTop: { value: new THREE.Color(0x9aa9b4) }, uSkyLow: { value: new THREE.Color(0xc9cdd0) },
-    uViewKind: { value: VIEW_KIND[view] ?? 0 }, uInside: { value: 1 }, uTime: { value: 0 }, uHaze: { value: new THREE.Color(0x9aa9b4) },
+    uSky: { value: 1 }, uFire: { value: 0 }, uSkyTop: { value: new THREE.Color(0x9aa9b4) }, uSkyLow: { value: new THREE.Color(0xc9cdd0) }, uSkyAnti: { value: new THREE.Color(0xc9cdd0) },
+    uViewKind: { value: VIEW_KIND[view] }, uSeason: { value: viewSeason(season) }, uClear: { value: season.open ? 1 : 0 }, uViewSun: { value: new THREE.Vector3(0.3, 0.6, 0.4) }, uViewTime: { value: 0 }, uViewCover: { value: FAIR }, uInside: { value: 1 }, uTime: { value: 0 }, uHaze: { value: new THREE.Color(0x9aa9b4) },
   };
   const materials = new Map<Material, THREE.MeshStandardMaterial>(), geometries: THREE.BufferGeometry[] = [], area = new Map<Material, number>();
   const textures: THREE.Texture[] = [];
@@ -406,10 +383,10 @@ ${GROUND_NOISE}`);
           .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGlow = glow;')
           .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvWorldDir = (modelMatrix * vec4(transformed, 1.)).xyz - cameraPosition;');
         shader.fragmentShader = shader.fragmentShader
-          .replace('#include <common>', '#include <common>\nuniform float uSky;\nuniform float uFire;\nvarying float vGlow;\nvarying vec3 vWorldDir;\n' + (name === 'glass' ? VIEW_GLSL : ''))
+          .replace('#include <common>', '#include <common>\nuniform float uSky;\nuniform float uFire;\nuniform float uClear;\nvarying float vGlow;\nvarying vec3 vWorldDir;\n' + (name === 'glass' ? VIEW_GLSL : ''))
           .replace('#include <emissivemap_fragment>', name === 'glass'
             /* inside: the view beyond the pane, by the sky's light; outside: the pane darkens and takes the sky's reflection */
-            ? '#include <emissivemap_fragment>\nvec3 seen = viewOf(normalize(vWorldDir));\ntotalEmissiveRadiance += vGlow * uSky * mix(seen * .25, seen * 1.15, uInside);\ndiffuseColor.rgb *= mix(.35, .08, uInside);' +
+            ? '#include <emissivemap_fragment>\n/* from the street the pane is a mirror: it shows what stands across the way */\nvec3 pane = inverseTransformDirection(normal, viewMatrix), way = normalize(vWorldDir);\nif (uInside < .5) way = reflect(way, dot(pane, way) > 0. ? -pane : pane);\nvec3 seen = uClear * uInside > .5 ? uSkyLow : viewOf(way);\nfloat graze = pow(1. - min(1., abs(dot(pane, normalize(vWorldDir)))), 4.);\ntotalEmissiveRadiance += vGlow * seen * mix(.16 + .6 * graze, mix(1.1, .5, uClear), uInside);\ndiffuseColor.rgb *= mix(.35, .0, uInside);\ndiffuseColor.a = mix(diffuseColor.a, mix(1., .06, uClear), uInside);' +
               /* a dressed window marked lit (architecture.ts LIT_GLOW) shows a lamp behind it from the street at dusk and at night */
               '\nfloat lamp = step(.27, vGlow) * step(vGlow, .33);\ntotalEmissiveRadiance += lamp * (1. - uInside) * (1. - smoothstep(.12, .55, uSky)) * vec3(1., .64, .3) * 1.1;'
             : '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vGlow * uFire * vec3(1.,.42,.12) * 2.4;');
@@ -509,7 +486,7 @@ ${GROUND_NOISE}`);
   return {
     group,
     setLight(sky, fire) { uniforms.uSky.value = sky; uniforms.uFire.value = fire; },
-    setView(top, low, inside) { uniforms.uSkyTop.value.copy(top); uniforms.uSkyLow.value.copy(low); uniforms.uInside.value = inside ? 1 : 0; },
+    setView(top, low, inside, sun, anti = low) { uniforms.uSkyAnti.value.copy(anti); if (sun) uniforms.uViewSun.value.copy(sun); uniforms.uSkyTop.value.copy(top); uniforms.uSkyLow.value.copy(low); uniforms.uInside.value = inside ? 1 : 0; },
     paint(size) {
       const order = [...materials.keys()].filter((k) => TILE[k]).sort((a, b) => (area.get(b) ?? 0) - (area.get(a) ?? 0));
       /* the painted surfaces are laid on together: a material that gains its first map is compiled again (new defines), and
@@ -538,7 +515,7 @@ ${GROUND_NOISE}`);
     animated: !!built?.animated || !!skyfire,
     shadowBox: built?.shadowBox ?? null,
     update(eye, seconds, haze) {
-      uniforms.uTime.value = seconds;
+      uniforms.uTime.value = uniforms.uViewTime.value = seconds;
       uniforms.uHaze.value.copy(haze);
       for (const l of lods) {
         const near = l.box.distanceToPoint(eye) < l.far;
