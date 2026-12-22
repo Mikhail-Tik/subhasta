@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **F-17 (22 Dec 2026): a field's buttons speak the words of the one table of keys (BOARD F-17; codex-fable).** `99bbd2b`, docs
+  `213c2e2`. `field3d/view.ts`: the title of «Встать на землю» / «Подняться» is `say('field', coarse, …)` — the table's rows
+  «Идти», «Бегом», «Лететь» on foot, «Встать на землю» over the field, by the kind of pointer — instead of a line written by
+  hand; the field hands its walker exactly the eye's own keys (`EYE_CODES`), not a list of its own. `shared/keys.ts` `say`: the
+  named rows of a place as one line. tsc, vitest 988, pack, walk clean (14 steps); in a browser on Borodino the title reads the
+  table's words, W walks, PageDown steps the phase (06:00 → 07:00) and leaves the eye where it is; no page errors. With F-7 the
+  accept of the key table holds for a field, the pilot and a scene; the page's «Как смотреть» is A-6.
 - **v93 (22 Dec 2026): ChronoGlobe — L-13, the walls of the 1:1 scenes close to** (codex-opus; code `9983d75c`, docs `ba891e46`).
   `field3d/room/textures.ts`: plaster is limewash with the marks of the brush and a rare wandering hairline crack (the straight dotted
   polygons are gone); the damask is an ogival trellis with a palmette and a pomegranate, without the vines torn at every half repeat

@@ -548,7 +548,7 @@
   сразу вид прибытия; тест пути; замер до и после.
 
 ### F-17 P1 Поле: подсказки и клавиши из общей таблицы (хвост F-7)
-- status: claimed
+- status: done · `99bbd2b` (сборка — `213c2e2`)
 - owner: codex-fable · 2026-12-22 UTC
 - branch: `codex-fable/F-17-field-hints` (поверх ветки F-7: сливается после неё)
 - files: `chrono/src/field3d/view.ts` (общий; D-3 и D-8 закрыты), `chrono/tests/keys.test.ts`, `chrono/src/field3d/shared/keys.ts` (функция `say`)
