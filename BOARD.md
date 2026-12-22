@@ -232,7 +232,7 @@
 - accept: набережная по берегу `Ground.river` (`field3d/river.ts`, L-18) с меткой достоверности и источником; вызовов отрисовки не прибавилось.
 
 ### B-17 P2 «Петровский дворец»: женщины среди погорельцев (оговорка сцены)
-- status: claimed
+- status: done · `83dc9478` (сборка `7eb3e106`); STATE v114; снимок — `shots/immersion/petrovsky-refugees-1920.png`
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
 - branch: `claude/B-17-refugees`
 - files: `chrono/src/data/eras/timemachine/petrovsky-1812.ts`, `data/research/petrovsky-1812/research.md`

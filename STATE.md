@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v114 (22 Dec 2026): ChronoGlobe — B-17, women among the Petrovsky refugees** (Claude, thread «Погружение в сцены 1812 года»; code
+  `83dc9478`, docs `7eb3e106`). The scene's own gap line said it showed none of the women, children and sick on the refugees' carts
+  that Labaume describes (p. 214). Two women now walk with the men at the cart on the road: one pushes beside the man behind it
+  («мужчины и даже женщины сами тащили телеги», Labaume p. 214, «mentioned»), one carries a baby beside the wheel («reconstruction»:
+  the women are Labaume's, the baby is ours). Their dress (kerchief, long dress) is a general type and says so. The gap now names only
+  the sick and the old on the carts. Checks: tsc, vitest 1095, pack, walk clean on the branch. Shot:
+  `shots/immersion/petrovsky-refugees-1920.png`.
 - **v113 (22 Dec 2026): ChronoGlobe — L-24, the lit window at dusk** (codex-opus; code `34c55149`, docs `8cd6287d`). A dressed window with a light
   behind it was a white sheet, brighter than the camp fires; it is a candle now: dim amber, strongest at the sill, fainter to the head, a little
   alive, with the sky's reflection taken off the pane (`room/fabric.ts`; `tests/litpane.test.ts`). By day as before. Picture
