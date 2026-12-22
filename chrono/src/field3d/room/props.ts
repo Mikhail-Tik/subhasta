@@ -76,6 +76,84 @@ export class Kit {
 
 const BRICK = 0x8f4a33, IRON = 0x2c2a28, OAK = 0x6a4a2c, GLASS = 0xbcd3cf, COPPER = 0xa5633b, PAPER = 0xe8ddc3, INK = 0x2b2620;
 const CLAY = 0xb08a66, BRASS = 0xb5934a, FIRE = 0xff8a3a;
+/** lime mortar between the bricks, and the bricks of three burns with the soot of a fire's mouth */
+const MORTAR = 0xb9ab92, BURNS = [0x8f4a33, 0x9c5639, 0x7a3d2a, 0x5e3a2c, 0x46302a];
+/** a brick of the 1740s, ~26 × 6½ cm on its face, laid in 1 cm lime joints */
+const BRICK_L = 0.26, BRICK_H = 0.065, JOINT = 0.011;
+const burn = (a: number, b: number) => { const h = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return h - Math.floor(h); };
+
+/** the shade of a brick: one of three burns, or smoked over a mouth (`smoke` 1 at the mouth's head, 0 where the soot ends): the
+ *  nearer the mouth, the more bricks smoked and the darker */
+const shadeOf = (r: number, smoke: number) => (r < smoke * 0.45 ? 4 : r < smoke * 0.85 ? 3 : r < 0.5 ? 0 : r < 0.82 ? 1 : 2);
+
+/** One face of brickwork in its own frame: the plane z = 0 facing +z, w wide and h high about the origin; each brick a quad standing
+ *  2 mm proud of the joint behind it, sorted into its burn (or smoked, over a mouth: x0..x1 above y0 up to y1). The quads of one shade
+ *  are one part of the kit, so a whole wall is five parts and one draw with the thing it belongs to. */
+function brickFace(k: Kit, w: number, h: number, at: V3, turn: V3, seed: number, soot?: readonly [number, number, number, number]) {
+  const shades: number[][] = [[], [], [], [], []], courses = Math.max(1, Math.round(h / (BRICK_H + JOINT))), ch = h / courses;
+  for (let c = 0; c < courses; c++) {
+    const y0 = -h / 2 + c * ch + JOINT / 2, y1 = y0 + ch - JOINT, step = BRICK_L + JOINT;
+    for (let x = -w / 2 - (c % 2 ? step / 2 : 0); x < w / 2; x += step) {
+      const x0 = Math.max(-w / 2, x + JOINT / 2), x1 = Math.min(w / 2, x + step - JOINT / 2);
+      if (x1 - x0 < 0.03) continue;
+      const mid = (x0 + x1) / 2, r = burn(seed + c, mid * 7);
+      const edge = soot ? 1 - Math.abs(mid - (soot[0] + soot[1]) / 2) / ((soot[1] - soot[0]) / 2 + 0.06) : 0;
+      const smoke = soot && edge > 0 && y0 > soot[2] && y0 < soot[3] ? Math.min(1, edge * 1.6) * (1 - (y0 - soot[2]) / (soot[3] - soot[2])) : 0;
+      shades[shadeOf(r, smoke)]!.push(x0, y0, 0.002, x1, y0, 0.002, x1, y1, 0.002, x0, y0, 0.002, x1, y1, 0.002, x0, y1, 0.002);
+    }
+  }
+  shades.forEach((v, i) => {
+    if (!v.length) return;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
+    geo.setAttribute('normal', new THREE.Float32BufferAttribute(new Array(v.length / 3).fill([0, 0, 1]).flat(), 3));
+    k.put(geo, BURNS[i]!, at, turn);
+  });
+}
+/** the four standing faces of a box of brickwork; `soot` marks the front face (+z, the stoker's side, where the mouths are) over
+ *  its mouth */
+function brickBox(k: Kit, w: number, h: number, d: number, at: V3, seed: number, soot?: readonly [number, number, number, number]) {
+  brickFace(k, w, h, [at[0], at[1], at[2] + d / 2], [0, 0, 0], seed, soot);
+  brickFace(k, w, h, [at[0], at[1], at[2] - d / 2], [0, Math.PI, 0], seed + 3);
+  brickFace(k, d, h, [at[0] + w / 2, at[1], at[2]], [0, Math.PI / 2, 0], seed + 5);
+  brickFace(k, d, h, [at[0] - w / 2, at[1], at[2]], [0, -Math.PI / 2, 0], seed + 7);
+}
+/** a round tower of brick from its foot (r0) to its head (r1): each course a ring of flat bricks, every other course turned half a
+ *  brick; the bricks over the mouth (towards `mouthAt`, an angle about y: +z is 0, −z is π) are sooted */
+function brickRound(k: Kit, r0: number, r1: number, h: number, foot: V3, perCourse: number, mouthAt: number) {
+  const shades: number[][] = [[], [], [], [], []], courses = Math.round(h / (BRICK_H + JOINT)), ch = h / courses, da = (Math.PI * 2) / perCourse;
+  for (let c = 0; c < courses; c++) {
+    const y0 = c * ch + JOINT / 2, y1 = y0 + ch - JOINT, ra = r0 + ((r1 - r0) * y0) / h + 0.003, rb = r0 + ((r1 - r0) * y1) / h + 0.003;
+    const gap = JOINT / ra;
+    for (let i = 0; i < perCourse; i++) {
+      const a0 = i * da + (c % 2 ? da / 2 : 0) + gap / 2, a1 = a0 + da - gap, am = (a0 + a1) / 2;
+      const off = Math.abs(Math.atan2(Math.sin(am - mouthAt), Math.cos(am - mouthAt)));
+      const smoke = off < 0.55 && y0 > 0.4 && y0 < 1.0 ? Math.min(1, (0.55 - off) * 3) * (1 - (y0 - 0.4) / 0.6) : 0;
+      const sh = shades[shadeOf(burn(c * 3.1, i * 1.7), smoke)]!;
+      const P = (a: number, rr: number, y: number) => [Math.sin(a) * rr, y, Math.cos(a) * rr];
+      sh.push(...P(a0, ra, y0), ...P(a1, ra, y0), ...P(a1, rb, y1), ...P(a0, ra, y0), ...P(a1, rb, y1), ...P(a0, rb, y1));
+    }
+  }
+  shades.forEach((v, i) => {
+    if (!v.length) return;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
+    geo.computeVertexNormals();
+    k.put(geo, BURNS[i]!, foot);
+  });
+}
+/** a furnace's mouth: a dark (or, lit, a glowing) opening in an iron frame, and if `door` an iron door swung open on its hinge */
+function mouth(k: Kit, w: number, h: number, at: V3, turn: number, inside: number, glow: number, door = false) {
+  k.group((m) => {
+    m.box(w, h, 0.02, inside, [0, 0, 0.004], undefined, glow);
+    m.box(w + 0.06, 0.03, 0.03, IRON, [0, h / 2 + 0.015, -0.006]).box(w + 0.06, 0.03, 0.03, IRON, [0, -h / 2 - 0.015, -0.006]);
+    m.box(0.03, h + 0.06, 0.03, IRON, [-w / 2 - 0.015, 0, -0.006]).box(0.03, h + 0.06, 0.03, IRON, [w / 2 + 0.015, 0, -0.006]);
+    if (door) {
+      m.box(w + 0.02, h + 0.02, 0.015, IRON, [w / 2 + 0.03 + (w + 0.02) * 0.35, 0, -0.02 - (w + 0.02) * 0.36], [0, -0.85, 0]);
+      m.put(new THREE.SphereGeometry(0.018, 6, 4), IRON, [w / 2 + 0.03 + (w + 0.02) * 0.62, 0, -0.06 - (w + 0.02) * 0.62]);
+    }
+  }, at, [0, turn, 0]);
+}
 
 /** smalt: the opaque coloured glass of Lomonosov's mosaics, in the hues his experiments sought (the palette is a reconstruction) */
 const SMALT = [0x7b1f1f, 0xb5432a, 0xd09a2e, 0x3f6b3a, 0x2c4f7c, 0x5b3a6e, 0xc8b78f, 0x1f3a3a];
@@ -246,20 +324,48 @@ export const SHAPES: Record<string, Shape> = {
     return k.done();
   },
   /** the hearth in the hall's middle: a brick platform and on it the small furnaces of the 1745 plan (athanor, distilling furnace,
-   *  wind furnace); lit: the coal bed and the furnaces' mouths glow. 4.27 × 3.2 m: two sazhens by one and a half (the 1745 project) */
+   *  wind furnace, the sand and water baths), laid brick by brick: courses in running bond with their lime joints, the bricks in three
+   *  burns, soot over the mouths, iron doors, bands and grates; lit: the coal bed and the furnaces' mouths glow. 4.27 × 3.2 m: two
+   *  sazhens by one and a half (the 1745 project) */
   hearth: (s) => {
-    const k = new Kit(), g = s ? 1 : 0;
-    k.box(4.27, 0.85, 3.2, BRICK, [0, 0.425, 0]);
-    k.box(3.9, 0.04, 2.8, s ? 0x5a1e0c : 0x2a2522, [0, 0.87, 0], undefined, s ? 0.3 : 0);
-    /* the athanor: a tower furnace that keeps an even heat for days */
-    k.cyl(0.42, 0.36, 1.5, BRICK, [-1.3, 1.6, -0.7]).box(0.26, 0.22, 0.05, s ? FIRE : IRON, [-1.3, 1.15, -1.12], undefined, g);
-    /* the distilling furnace with its retort's neck */
-    k.box(0.9, 0.7, 0.8, BRICK, [0.2, 1.22, -0.8]).box(0.3, 0.22, 0.05, s ? FIRE : IRON, [0.2, 1.05, -1.22], undefined, g);
-    /* the wind furnace («самодув») fed from below by flues */
-    k.box(0.7, 0.9, 0.7, BRICK, [1.4, 1.32, 0.6]).box(0.26, 0.24, 0.05, s ? FIRE : IRON, [1.4, 1.1, 0.24], undefined, g);
-    /* the sand bath and the water bath, iron pans on brick */
-    k.box(0.8, 0.12, 0.6, IRON, [-0.5, 0.93, 0.8]).box(0.6, 0.18, 0.5, COPPER, [0.6, 0.96, 0.9]);
-    if (s) for (let i = 0; i < 14; i++) k.ball(0.06 + (i % 3) * 0.02, FIRE, [-1.6 + ((i * 37) % 30) / 10, 0.9, -0.6 + ((i * 53) % 13) / 10], 0.5, 1);
+    const k = new Kit(), g = s ? 1 : 0, MOUTH = s ? FIRE : 0x16110e;
+    /* the platform: a core of lime under its brick skin, a rowlock course framing the coal bed */
+    k.box(4.25, 0.85, 3.18, MORTAR, [0, 0.425, 0]);
+    brickBox(k, 4.27, 0.85, 3.2, [0, 0.425, 0], 1);
+    for (const [w, d, x, z] of [[4.27, 0.19, 0, -1.505], [4.27, 0.19, 0, 1.505], [0.19, 2.82, -2.04, 0], [0.19, 2.82, 2.04, 0]] as const) k.box(w, 0.06, d, BRICK, [x, 0.88, z]);
+    k.box(3.88, 0.04, 2.8, s ? 0x5a1e0c : 0x2a2522, [0, 0.87, 0], undefined, s ? 0.3 : 0);
+    /* the ash-pit openings in the platform's face, with their iron frames */
+    for (const x of [-1.3, 0.2, 1.4]) mouth(k, 0.34, 0.2, [x, 0.22, 1.6], Math.PI, MOUTH, g * 0.6);
+
+    /* the athanor: a round tower furnace that keeps an even heat for days; iron bands hold its brick; its mouth and an iron lid */
+    brickRound(k, 0.42, 0.36, 1.5, [-1.3, 0.9, -0.7], 11, 0);
+    k.cyl(0.4, 0.34, 1.48, MORTAR, [-1.3, 1.64, -0.7]);
+    for (const y of [1.08, 1.62, 2.2]) { const r = 0.42 - (0.06 * (y - 0.9)) / 1.5 + 0.012; k.arc(r, 0.012, IRON, [-1.3, y, -0.7], [Math.PI / 2, 0, 0], undefined, 4, 32); }
+    k.cyl(0.33, 0.3, 0.06, IRON, [-1.3, 2.43, -0.7]).put(new THREE.SphereGeometry(0.035, 8, 6), IRON, [-1.3, 2.48, -0.7]);
+    mouth(k, 0.26, 0.24, [-1.3, 1.17, -0.27], Math.PI, MOUTH, g, true);
+
+    /* the distilling furnace: its iron top plate, a clay retort on it, the retort's neck running down into a glass receiver */
+    k.box(0.88, 0.68, 0.78, MORTAR, [0.2, 1.22, -0.8]);
+    brickBox(k, 0.9, 0.7, 0.8, [0.2, 1.22, -0.8], 2, [-0.17, 0.17, -0.07, 0.35]);
+    k.box(0.94, 0.03, 0.84, IRON, [0.2, 1.585, -0.8]);
+    k.ball(0.16, CLAY, [0.12, 1.74, -0.82], 0.85).stick([0.25, 1.78, -0.82], [0.8, 1.4, -0.86], 0.035, 0.016, CLAY, 8);
+    k.ball(0.1, GLASS, [0.84, 1.25, -0.86], 1.1).cyl(0.03, 0.03, 0.08, GLASS, [0.84, 1.37, -0.86], undefined, 8);
+    k.box(0.3, 0.27, 0.3, BRICK, [0.84, 1.005, -0.86]);
+    mouth(k, 0.3, 0.22, [0.2, 1.05, -0.39], Math.PI, MOUTH, g, true);
+
+    /* the wind furnace («самодув»), drawn by the air from below; an iron ring on its throat */
+    k.box(0.68, 0.88, 0.68, MORTAR, [1.4, 1.32, 0.6]);
+    brickBox(k, 0.7, 0.9, 0.7, [1.4, 1.32, 0.6], 3, [-0.15, 0.15, -0.1, 0.45]);
+    k.arc(0.2, 0.025, IRON, [1.4, 1.79, 0.6], [Math.PI / 2, 0, 0], undefined, 4, 24).cyl(0.18, 0.18, 0.02, s ? FIRE : 0x1c1612, [1.4, 1.775, 0.6], undefined, 16, g);
+    mouth(k, 0.26, 0.24, [1.4, 1.1, 0.96], Math.PI, MOUTH, g, true);
+
+    /* the sand bath and the water bath: iron and copper pans on brick */
+    k.box(0.8, 0.12, 0.6, IRON, [-0.5, 0.93, 0.8]).box(0.76, 0.03, 0.56, 0xc9b48a, [-0.5, 0.995, 0.8]);
+    k.box(0.6, 0.18, 0.5, COPPER, [0.6, 0.96, 0.9]).box(0.56, 0.01, 0.46, 0x6f8a86, [0.6, 1.04, 0.9]);
+    /* the fire-irons leaning on the platform: a poker and a pair of tongs */
+    k.stick([-1.95, 0.02, 1.74], [-1.86, 0.95, 1.61], 0.012, 0.01, IRON, 6).arc(0.03, 0.008, IRON, [-1.86, 0.98, 1.61], undefined, undefined, 4, 12);
+    k.stick([-1.72, 0.02, 1.73], [-1.66, 0.92, 1.61], 0.01, 0.01, IRON, 6).stick([-1.6, 0.02, 1.73], [-1.66, 0.92, 1.61], 0.01, 0.01, IRON, 6);
+    if (s) for (let i = 0; i < 14; i++) k.put(new THREE.SphereGeometry(0.06 + (i % 3) * 0.02, 7, 5).scale(1, 0.5, 1), FIRE, [-1.6 + ((i * 37) % 30) / 10, 0.9, -0.6 + ((i * 53) % 13) / 10], undefined, 1);
     return k.done();
   },
   /** a pine table with drawers, ten quarters by five (1.78 × 0.89 m: the order of 15 October 1748) */
