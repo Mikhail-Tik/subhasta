@@ -31,5 +31,14 @@
     "title": "Natural Earth II: рельеф; реки 1:10 000 000 (общественное достояние)",
     "url": "https://github.com/nvkelso/natural-earth-vector",
     "host": "library"
+  },
+  {
+    "id": "bogdanovich-1859-t3",
+    "sourceType": "academic_monograph",
+    "authorOrInstitution": "М. И. Богданович",
+    "title": "История Отечественной войны 1812 года, по достоверным источникам. Т. 3. СПб., 1860",
+    "year": 1860,
+    "url": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo58",
+    "host": "facsimile"
   }
 ]
