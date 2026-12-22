@@ -29,7 +29,22 @@ export class Labels {
   private keyId = '';
   private order: Item[] = [];
 
+  /** the north arrow by the camera's chip: which way the pole lies from the point the screen looks at (A-3) */
+  private readonly north = document.createElement('div');
+  private readonly needle = document.createElement('i');
+  private readonly ray = new THREE.Raycaster();
+  private readonly sphere = new THREE.Sphere(new THREE.Vector3(), 1);
+  private readonly at = new THREE.Vector3();
+  private readonly up = new THREE.Vector3();
+  private turn = Number.NaN;
+
   constructor(root: HTMLElement, places: PlaceLabel[], placeChapter: Map<string, number>) {
+    this.north.className = 'cg-north';
+    this.north.setAttribute('role', 'img');
+    const letter = document.createElement('b'); letter.textContent = 'С';
+    this.needle.append(letter);
+    this.north.append(this.needle);
+    (root.parentElement ?? root).append(this.north);
     for (const place of places) {
       const el = document.createElement('div');
       el.className = `cg-lab cg-lab-${place.kind === 'river' ? 'river' : 'place'}`;
@@ -65,6 +80,7 @@ export class Labels {
     }
     const taken: Box[] = keep.slice();
     let named = 0;
+    this.pointNorth(camera, width, height);
     const marked = scenePlace.shown ? scenePlace.name : '';
     for (const it of this.items) it.el.classList.toggle('cg-lab-key', !marked && it.place.id === keyPlaceId);
     for (const it of this.order) {
@@ -104,5 +120,29 @@ export class Labels {
     }
   }
 
-  dispose(): void { for (const it of this.items) it.el.remove(); this.items.length = 0; }
+  /** Where north is on the screen: the point the middle of the screen looks at (or the nearest point of the globe to that ray),
+   *  the pole's way along the ground from there, both projected — the arrow turns by the angle between that and the screen's up. */
+  private pointNorth(camera: THREE.PerspectiveCamera, width: number, height: number): void {
+    this.ray.setFromCamera(new THREE.Vector2(0, 0), camera);
+    if (!this.ray.ray.intersectSphere(this.sphere, this.at)) this.ray.ray.closestPointToPoint(this.sphere.center, this.at);
+    this.at.normalize();
+    /* the pole's way along the ground: the axis minus its part along the point (at the pole itself, no arrow) */
+    const pole = llToVec(90, 0); this.up.set(pole[0], pole[1], pole[2]);
+    this.up.addScaledVector(this.at, -this.up.dot(this.at));
+    if (this.up.lengthSq() < 1e-6) { this.north.classList.remove('cg-north-on'); return; }
+    this.up.normalize().multiplyScalar(0.01).add(this.at);
+    const a = this.at.clone().project(camera), b = this.up.project(camera);
+    const dx = (b.x - a.x) * width, dy = (b.y - a.y) * height;
+    if (Math.hypot(dx, dy) < 1e-6) return;
+    const deg = Math.round(Math.atan2(dx, dy) * 180 / Math.PI);
+    this.north.classList.add('cg-north-on');
+    if (deg !== this.turn) {
+      this.turn = deg;
+      this.needle.style.transform = `rotate(${deg}deg)`;
+      this.needle.firstElementChild!.setAttribute('style', `transform:rotate(${-deg}deg)`);
+      this.north.setAttribute('aria-label', `Север: ${deg === 0 ? 'вверху' : `повёрнут на ${Math.abs(deg)}° ${deg > 0 ? 'вправо' : 'влево'}`}`);
+    }
+  }
+
+  dispose(): void { for (const it of this.items) it.el.remove(); this.items.length = 0; this.north.remove(); }
 }

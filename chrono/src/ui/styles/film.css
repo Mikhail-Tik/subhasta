@@ -358,3 +358,14 @@ body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(
 .cg-pin.cg-pin-quiet i{width:.3rem;height:.3rem;background:rgba(212,175,55,.7)}
 .cg-pin.cg-pin-quiet::after{background:rgba(242,236,225,.26)}
 .cg-pin.cg-pin-quiet:hover{color:var(--gold);border-color:rgba(212,175,55,.5)}
+/* A-3: the north arrow above the camera's chip — a hair ring, a gold needle, «С» always upright; it turns with the globe */
+.cg-north{position:absolute;right:var(--side);bottom:calc(var(--bottom) + 15.5rem + 44px);z-index:5;width:34px;height:34px;border:1px solid var(--hair);
+  border-radius:50%;background:rgba(7,9,13,.46);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);pointer-events:none;opacity:0;transition:opacity .6s}
+.cg-ready .cg-north.cg-north-on{opacity:1}
+.cg-north i{position:absolute;inset:0;display:block}
+.cg-north i::before{content:"";position:absolute;left:50%;top:5px;margin-left:-3px;border:3px solid transparent;border-bottom:9px solid var(--gold);border-top:0}
+.cg-north b{position:absolute;left:0;right:0;top:50%;margin-top:-.3rem;font:600 max(.6rem,9px)/1 var(--sans);letter-spacing:0;text-align:center;color:rgba(242,236,225,.86)}
+.cg-in-field .cg-north,.cg-on-ground .cg-north,.cg-lesson .cg-north,.cg-clean .cg-north{display:none}
+@media (max-width:760px),(max-aspect-ratio:4/5){.cg-north{display:none}}
+/* the camera's own panel open: it shows the heights, the arrow steps aside */
+.cg:has(.cg-alt:not(.cg-folded-away)) .cg-north{visibility:hidden}
