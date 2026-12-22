@@ -409,6 +409,7 @@
 
 ### C-15 P0 Главы государств по годам, а не ростер 1812 года (AUDIT.md §5)
 - status: open
+- note: тот же файл, что у C-2 (`people.generated.json`, `tools/gen_depth_1812.py`): удобнее взять владельцу C-2 сразу после неё.
 - files: `chrono/src/core/sametime.ts`, `chrono/src/globe/figures.ts`, генератор и запись лиц (`tools/gen_depth_1812.py`,
   `data/research/v71/persons_epoch.json`), `chrono/src/data/eras/1812/people.generated.json` (через генератор),
   новый тест `chrono/tests/heads-of-state.test.ts`
@@ -564,7 +565,7 @@
 - note: 27e17b5.
 
 ### Z-2 Полный аудит, планка качества для всех мест и перестройка доски
-- status: done · см. коммит с `AUDIT.md`
+- status: done · `108477a`
 - owner: Claude · поток «Полный аудит и общая доска задач»
 - branch: `claude/Z-2-audit`
 - files: `AUDIT.md`, `BOARD.md`, `audit/2026-12-22/**`
