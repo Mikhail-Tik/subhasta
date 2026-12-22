@@ -2881,22 +2881,6 @@
     "to": "1812-09-07"
    },
    {
-    "from": "1812-09-06",
-    "place": {
-     "name": "Можайск, близ Бородина",
-     "coord": {
-      "lat": 55.5,
-      "lng": 36.0333
-     }
-    },
-    "what": "в Можайске, близ Бородина (по хронологии к переписке Наполеона)",
-    "provenance": {
-     "sourceId": "fondation-napol-on-sost-ir-n-07180b",
-     "citationDetail": "6 septembre: «Napoléon est à Mojaïsk, près de Borodino.»",
-     "certainty": "S"
-    }
-   },
-   {
     "from": "1812-09-14",
     "place": {
      "name": "Москва",
@@ -2938,7 +2922,7 @@
       "lng": 37.5441
      }
     },
-    "what": "из-за пожара покинул Кремль; вернулся «через день» или 20 сентября — хронологии Фонда Наполеона расходятся",
+    "what": "из-за пожара покинул Кремль; вернулся «через день», 18 сентября (по другой хронологии Фонда Наполеона — 20 сентября)",
     "provenance": {
      "sourceId": "fondation-napol-on-sost-ir-n-07180b",
      "citationDetail": "16 septembre: «Napoléon doit quitter le Kremlin pour s'installer dans les faubourgs, au palais de Petrovskoïe.» «Il ne regagne le palais des Tsars que le surlendemain.»",

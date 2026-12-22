@@ -2469,29 +2469,7 @@
       "citation_detail": "«Napoleon to Shevardino, Kutuzov to Moshaysk» (около 18 ч, 7 September)",
       "read_url": "https://www.napoleon.org/en/history-of-the-two-empires/timelines/napoleons-russian-campaign/",
       "flag": "S",
-      "note": "Прочитано дважды (две выборки разной формулировки) и сверено с французской версией той же хронологии («1812 La Campagne de Russie : 2 : De Borodino à Moscou»); внесены только даты, совпавшие в двух чтениях. Даты — по новому стилю. FN_CG12 даёт на 6 сентября: «Napoléon est à Mojaïsk, près de Borodino» — запись сохранена ниже отдельной строкой."
-     },
-     "flag": "S"
-    },
-    {
-     "from_ns": "1812-09-06",
-     "to_ns": "",
-     "from_os": "1812-08-25",
-     "to_os": "",
-     "place_ru": "Можайск, близ Бородина (по FN_CG12)",
-     "place_orig": "Mojaïsk",
-     "lat": 55.5,
-     "lng": 36.0333,
-     "coord_source": "reference value, not read",
-     "what_ru": "по хронологии Correspondance générale — «в Можайске, близ Бородина»",
-     "provenance": {
-      "source_type": "academic_monograph",
-      "author_or_institution": "Fondation Napoléon; сост. Irène Delage",
-      "title": "Chronologie de la Correspondance générale de Napoléon Bonaparte, tome 12 : La campagne de Russie. 1812 (napoleon.org, septembre 2012; по изд.: Correspondance générale, t. 12, Paris, Fayard, 2012)",
-      "citation_detail": "6 septembre: «Napoléon est à Mojaïsk, près de Borodino.»",
-      "read_url": "https://www.napoleon.org/histoire-des-2-empires/chronologies/chronologie-de-la-correspondance-generale-de-napoleon-bonaparte-tome-12-la-campagne-de-russie-1812",
-      "flag": "S",
-      "note": "Страница прочитана в трёх выборках с разными вопросами; даты в записи совпали во всех чтениях, где встречались. Даты на странице — по новому стилю. Расходится с FN_TL_EN (5–7 сентября у Шевардина); обе записи сохранены, выбор не делается."
+      "note": "Прочитано дважды (две выборки разной формулировки) и сверено с французской версией той же хронологии («1812 La Campagne de Russie : 2 : De Borodino à Moscou»); внесены только даты, совпавшие в двух чтениях. Даты — по новому стилю. FN_CG12 даёт на 6 сентября: «Napoléon est à Mojaïsk, près de Borodino» — в маршрут не внесено (доска C-14): 5–7 сентября Наполеон на Бородинском поле, а Можайск у хронологии переписки — место, которым помечены письма."
      },
      "flag": "S"
     },
