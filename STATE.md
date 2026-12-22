@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — a picture of the epoch for every scene of 1812 (board N-6, second half of C-16, lane N, Claude; code `5ff07d81`, docs `b83bec59`).**
+  `data/research/v77/scene_pics_1812.json` gives each of the 54 scenes of «Неман» … «Березина» its pictures from the existing harvest
+  (`harvest_1812.json`: 149 museum pictures and the Brown / Library of Congress sheets; no new picture, rights as recorded), the main one
+  first, with the reason. `tools/wire_pics_1812.py` (one block) opens each chapter's «Картины» with them in the order of the scenes,
+  marked «Сцена: …»; the chapter's other pictures follow. Weak fits are said so in the reason (Салтановка, Кобрин: no picture of the
+  fight itself — a picture of that war). Open: «Картины» opening on the current scene needs `main.ts` and `ui/pictures.ts` (lane A).
+  Checks: tsc, vitest 971, pack, measure; walk clean on the base before the last two board/docs commits.
 - **v91.1 (22 Dec 2026): ChronoGlobe — D-6, the website knows what it was built from** (Claude, «Скорость и код»; code `7c536b7`, docs `8a0998f`).
   `docs/chrono/build.json` now records, besides the build and the commit, git's content hash of every part the site is made of
   (`chrono/src`, `index.html`, `vite.config.ts`, `tools/pack.mjs`, `package.json`, `package-lock.json`) and any of them left
