@@ -66,11 +66,13 @@ export class Cover {
       return mask;
     };
     const villages = influence(input.villages, 60), works = influence(input.works, 120);
-    /* 1. today's canopy, cleared at the works and in the villages; 2. the slope and the valley floor */
+    /* 1. today's canopy, cleared at the works and in the villages; 2. the slope and the valley floor. Round a city the radar's bump is
+       today's roofs, not a wood (as on the far land: tools/horizon.py CITY_KM), so there only a document can draw one */
+    const roofs = plan?.meta.todayCover === 'city';
     for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
       const k = j * cols + i, m = mk[k]!;
       const village = villages[k]!, work = works[k]!;
-      if (m & 1 && !(m & 4) && village < 0.5 && work < 0.5) wood0[k] = 1;
+      if (m & 1 && !roofs && !(m & 4) && village < 0.5 && work < 0.5) wood0[k] = 1;
       yard[k] = village;
       const gx = (h[j * cols + Math.min(cols - 1, i + 1)]! - h[j * cols + Math.max(0, i - 1)]!) / (2 * g.dx);
       const gz = (h[Math.min(rows - 1, j + 1) * cols + i]! - h[Math.max(0, j - 1) * cols + i]!) / (2 * g.dz);
@@ -107,8 +109,7 @@ export class Cover {
       const a = plan.covered[k] ? plan.wood[k]! : -1, b = sv && sv.covered[k] ? sv.wood[k]! : -1;
       if (a < 0 && b < 0) continue;
       const tall = Math.max(a, b, 0);
-      /* (a city's roofs are not young growth: the plan's file says when today's cover is a city) */
-      if (plan.meta.todayCover !== 'city') shrub[k] = Math.max(shrub[k]!, wood[k]! * (1 - tall) * 0.9 * (1 - smooth(0.5, 0.9, meadow[k]!)));
+      if (!roofs) shrub[k] = Math.max(shrub[k]!, wood[k]! * (1 - tall) * 0.9 * (1 - smooth(0.5, 0.9, meadow[k]!)));
       wood[k] = tall;
       if (a >= 0 && b >= 0 && !(mk[k]! & 4)) { if (a > 0.5 && b > 0.5) ev.both++; else if (a > 0.5) ev.planOnly++; else if (b > 0.5) ev.surveyOnly++; }
     }

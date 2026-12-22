@@ -401,7 +401,7 @@ export class FieldView {
     {
       const how = this.card.querySelector('.cg-g-how'), sh = this.cover.shares, pc = (v: number): string => `${Math.round(v * 100)} %`;
       const p = document.createElement('p');
-      p.textContent = `Доли на всей измеренной суше: лес ${pc(sh.wood)}, луга ${pc(sh.meadow)}, кусты ${pc(sh.shrub)}, дворы ${pc(sh.yard)}, остальное — пашня.`;
+      p.textContent = `Доли на всей измеренной суше: лес ${pc(sh.wood)}, луга ${pc(sh.meadow)}, кусты ${pc(sh.shrub)}, дворы ${pc(sh.yard)}, остальное — пашня.${plan?.meta.todayCover === 'city' ? ' Сегодняшняя застройка лесом не считается: радар видит верх крыш. Леса того времени вокруг города не показаны: документа об их границах в источниках пакета пока нет.' : ''}`;
       how?.append(p);
       if (plan?.meta.note) {
         /* a ground whose plan file brings its own words (what was tied, how well, what is reconstruction) */
