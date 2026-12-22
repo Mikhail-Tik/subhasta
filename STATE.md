@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v117 (22 Dec 2026): ChronoGlobe — L-27, the plains of the globe close by** (codex-opus; code `f9aa6c56`, `55ce4ad5`, docs `bf448435`, `b14db026`).
+  The chapters of 1812 flew over one soft stain: the hillshade of the Moscow country differs by 2–3 steps of 255 and the bake smoothed it.
+  `globe/shaders.ts BAKE_FRAG` reads the shade of the close levels (2–6) against its own neighbourhood, within a tile's margin, and brings out the
+  true valleys and rises: a hint from high up, the whole of it close by; nothing is drawn that the heights do not have (said in «О проекте»).
+  Mountains, seas, levels 0–1 as they were. The first cut doubled a tile's bake; the second reads the map's neighbours once instead of three
+  times and is a little cheaper than before L-27. `tests/globeland.test.ts`; picture `audit/2026-12-22/img/l27-globe-land.jpg`. Checks: tsc, vitest,
+  pack, walk clean; frame time on a real GPU not measured (D-11).
 - **v116 (22 Dec 2026): ChronoGlobe — B-18 the droshky at Tarutino (schema 2.15), B-19 leaf fall by latitude** (Claude, thread
   «Погружение в сцены 1812 года»; code `0f6f69fe`, `6702710f`, docs `e4d426b3`).
   - **B-18.** Lauriston «отправился с Князем Волконским на дрожках» (M.-D., part 3, pp. 76–77); the scene's gap said the droshky was not
