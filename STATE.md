@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v122 (22–23 Dec 2026): ChronoGlobe — L-29, Moscow burns on its roofs** (codex-opus; code `c57bb5f5`, docs `96447720`). The flames of the town's
+  fire stood on the ground inside the houses, and red clouds without a source hung over them. `field3d/city.ts roofs` hands
+  `field3d/blaze.ts` every house a record's seat reaches, with the minute it catches: flames on its roof that sink with it, low flames over some
+  ruins, its own low smoke; the trading rows, which the first record names, burn through the record's hours. The smoke of a quarter stands in
+  two dark columns lit only at the bellies. `field3d/common.ts blazeLit`: the four seats nearest the eye light walls and ground, each fading in and
+  out, so nothing jumps; black uniforms where nothing burns. Places, hours, strengths are the records', one draw call as before.
+  `tests/cityfire.test.ts`; picture `audit/2026-12-22/img/l29-cityfire.jpg`. Checks: tsc, vitest, pack, walk clean; frame time on a real GPU not
+  measured (D-11).
 - **v121 (23 Dec 2026): ChronoGlobe — Molodechno and a third question in six frame chapters** (board N-27, N-28, lane N, Claude).
   «Орлы зарывают в землю», 3 Dec 1812 at Molodechno: the eagles and colour staffs broken and buried, Platov and Chaplitz take a standard
   inscribed «Austerlitz, Eylau, Wagram» (Bogdanovich t. 3, pp. 303–304, read on the page images; `3480a6d1`); picture Hari's «Bivouac
