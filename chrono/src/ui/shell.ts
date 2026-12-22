@@ -172,6 +172,8 @@ export class Shell {
       this.shownChapter = frame.chapterIndex;
       this.set(this.kick, `Глава ${roman(chapter.order)} из ${roman(this.ix.chapters.length)} · ${chapter.subtitle}`);
       this.set(this.h1, chapter.title);
+      /* a phone sets the title beside the cities' chip: the longest word decides the size (ui/styles/film.css) */
+      this.h1.style.setProperty('--h1-len', String(Math.max(...chapter.title.split(/\s+/).map((w) => w.length))));
       this.set(this.sub, chapter.dateDisplay);
       const weather = chapter.sensorySummary.weather;
       this.air.replaceChildren();

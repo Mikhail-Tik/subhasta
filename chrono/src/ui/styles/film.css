@@ -251,6 +251,9 @@ body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(
   .cg-title .cg-kick{letter-spacing:.16em}
   .cg-title .cg-kick::after,.cg-hint{display:none}
   .cg-h1{margin:.75rem 0 .6rem}
+  /* the cities' chip «1:1 · Города» stands at the right of the title's first line: the title leaves it room, and a long word
+     («Малоярославец») is set smaller rather than cut — about .6em a letter in this serif */
+  .cg-h1{padding-right:104px;font-size:min(11.5vw,calc((100vw - 2*var(--side) - 104px)/(var(--h1-len,8)*.6)))}
   .cg-film{bottom:calc(var(--bottom) + 68px)}
   .cg-cap{margin-bottom:.9rem;font-size:19px;line-height:1.24}
   .cg-air{margin-bottom:1rem}
