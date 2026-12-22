@@ -40,6 +40,8 @@ export interface SameLine {
 export const ELSEWHERE_KM = 60;
 /** A document of the chapter's grid at most this many days from the scene's day still stands for «these days», with its date. */
 export const NEAR_DAYS = 21;
+/** Farther than this from the scene, a voice is of the wide world (a ribbon keeps a place for one). */
+export const FAR_KM = 1500;
 
 const R = 6371;
 function km(a: LatLng, b: LatLng): number {
@@ -112,10 +114,17 @@ export function sameTimeOf(ix: EraIndex, day: number, here: LatLng | null, chapt
   const near = grid.map((n, i) => ({ n, i, k: apart(n.date, d) })).filter((x) => x.k <= NEAR_DAYS && !covers(x.n.date, d))
     .sort((a, b) => a.k - b.k || a.i - b.i);
   /* a ribbon holds at most one record known only to its month: the other lines speak of a day of their own */
+  /* …and of three lines, one comes from far away when these days have a voice there: the same time in the wide world, not only nearby */
   let months = 0;
+  const far = (n: (typeof grid)[number]): boolean => {
+    const at = n.place?.coord ?? ix.regionPlace(n.regionId, chapterIndex)?.coord;
+    return !!here && !!at && km(at, here) > FAR_KM;
+  };
+  const waiting = near.filter(({ n }) => far(n) && !places.has(short(n.place?.name ?? '')));
   for (const { n } of near) {
     const loose = n.date.precision !== 'day' && n.date.precision !== 'hour';
     if (loose && months >= 1) continue;
+    if (here && !far(n) && out.length === max - 1 && waiting.length && !out.some((l) => !!l.at && km(l.at, here) > FAR_KM)) continue;
     const before = out.length;
     push(node(n, dayLabel(n.date, ix.dual, year)));
     if (loose && out.length > before) months++;

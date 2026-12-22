@@ -12,6 +12,8 @@ const OPEN = [
   'spain × smolensk', 'stockholm × neman', 'stockholm × smolensk',
   // отклика не найдено в доступных собраниях
   'constantinople × maloyaroslavets', 'moscow × berezina',
+  // голоса N-5 (22 дек.: Лондон, Вашингтон) сделали регион активным в главе, а двух других родов там пока нет — следующая партия
+  'london × borodino', 'london × moscow', 'london × tarutino', 'washington × smolensk', 'washington × berezina',
 ];
 
 describe('правило трёх', () => {
