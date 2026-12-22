@@ -5,6 +5,7 @@ comes down (chrono/src/globe/earth.ts).
     python3 -I tools/globe_fine.py                 every level
     python3 -I tools/globe_fine.py --levels 2,3     some
     python3 -I tools/globe_fine.py --check          only the manifest against the files
+    python3 -I tools/globe_fine.py --levels 5,6 --missing   a new place: only its tiles, the others untouched
 
 A tile of level k covers 45° / 2^k of longitude and of latitude (columns from 180° W, rows from the north pole) in 512 × 512 px,
 with a margin of 16 px taken from its neighbours (so the page bakes each tile alone and gets the pixels a bake of the whole would):
@@ -348,6 +349,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--levels', default='2,3,4,5,6')
     ap.add_argument('--check', action='store_true')
+    ap.add_argument('--missing', action='store_true', help='only the tiles of the plan not yet on disk (a new place); the rest untouched')
     a = ap.parse_args()
     manifest_path = os.path.join(REL, 'globe', 'fine.json')
     if a.check:
@@ -359,7 +361,11 @@ def main():
     levels = [int(x) for x in a.levels.split(',')]
     for k in levels:
         tiles = want[k]
+        if a.missing:
+            tiles = [(c, r) for c, r in tiles if not os.path.exists(os.path.join(OUT, str(k), f'{c}_{r}.jpg'))]
         print(f'level {k}: {len(tiles)} tiles', flush=True)
+        if not tiles:
+            continue
         if k in DEM_ZOOM:
             fetch_dem([tile_box(k, c, r) for c, r in tiles], DEM_ZOOM[k])
         total = 0
