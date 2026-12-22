@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v87 (22 Dec 2026): ChronoGlobe — the night by the date (BOARD L-11; codex-opus).** `261e896b`. New `core/moon.ts` (the moon's place and
+  phase, the turn of the sky; checked against Meeus' example and two eclipses), `field3d/shared/stars.ts` + `stars.data.ts` (1 627 stars to
+  magnitude 5, made by `tools/gen_stars.py` from the d3-celestial tables, BSD-3, notice in the file), `field3d/night.ts` (camp fires behind
+  the plan's units; a reconstruction, said so in `ARMY_NOTES`). Fields get them through `Fire`, the 1:1 scenes through `buildOutdoors`.
+  Before Borodino there was no moon; over burning Moscow it was near the full. `post.ts`: the grain's frame number is folded at 97 — by
+  the evening it was millions and the grain fell into streaks. `rain.ts` exports `SCREEN_CLOCK`, the clock flickering things go by in a
+  film. Checks: `walk` exit 0 on the branch build; vitest 844, tsc, pack green at the merge. Not measured on a GPU.
 - **22 Dec 2026: ChronoGlobe — the Russian army on the shelves; «О проекте» states the image rights as the register does (board tasks C-6
   and C-11, Claude, lane «Тексты, источники и права»).** C-6 `5c71d17`: new register `data/research/v74/material_ru.json` (same shape as
   v40 material), read on archive.org scans — Viskovatov parts 10–12, 17, 18 (2nd ed.), V. G. Fedorov «Вооружение русской армии за XIX

@@ -142,8 +142,10 @@
   находки P0/P1/P2 с файлом:строкой и критерием; предложенные задачи L-N дописаны в эту полосу.
 
 ### L-1 Вода живёт везде одинаково
-- status: open
-- files: `field3d/room/nature.ts`, `globe/shaders.ts`, `field3d/horizon.ts`
+- status: claimed
+- owner: codex-opus · 2026-12-22 UTC
+- branch: `codex-opus/L-1-water`
+- files: `field3d/shared/water.ts` (новый), `chrono/tests/water.test.ts` (новый), `field3d/room/nature.ts`, `globe/shaders.ts`, `field3d/horizon.ts`
 - accept: реки и море в сценах 1:1 (Днепр в Киеве, Москва-река), на полях и на глобусе — с движением и отражением неба;
   одинаковая модель воды во всех движках; детерминизм по `t`; бюджет кадра не превышен.
 
@@ -236,12 +238,17 @@
 - accept: неровная земля с травой, тропами и пятнами; объёмные кроны; граница сцены не видна; снимки до и после.
 
 ### L-11 P1 Ночь на поле и в городе: костры, звёзды, луна (AUDIT.md §6)
-- status: claimed
+- status: done · код `261e896b`
 - owner: codex-opus · 2026-12-22 UTC
 - branch: `codex-opus/L-11-night`
 - files: `field3d/night.ts` (новый), `field3d/rain.ts` (часы кадра), `field3d/shared/stars.ts`, `stars.data.ts` (новые), `core/moon.ts` (новый), `field3d/army.ts`, `field3d/crowd.ts`,
   `field3d/room/atmosphere.ts`, `field3d/room/nature.ts`, `tools/gen_stars.py`, `chrono/tests/night.test.ts` (новые), `field3d/sunshadow.ts`, `field3d/fire.ts`, `field3d/post.ts`, `globe/shaders.ts` (звёзды)
 - evidence: фильм боя Бородина начинается в 02:00 почти чёрным кадром (`audit/2026-12-22/img/31-field-borodino-ground.jpg`).
+- result: костры — около одного на 110 человек, рядами за местами частей по плану, вне выстрела от противника, 1–2 тысячи за ночь
+  («реконструкция», сказано в карточке поля); звёзды до 5-й величины и луна по дате, часу и месту («подтверждено» расчётом), те же
+  в сценах 1:1 — под луной освещены облака и земля. Заодно исправлено зерно кадра: к вечеру боя оно собиралось в полосы. После:
+  `audit/2026-12-22/img/l11-borodino-0200-after.jpg`, `l11-petrovsky-night-after.jpg`, `l11-moscow-moon-after.jpg`; до:
+  `31-field-borodino-ground.jpg`. Ночью до пяти вызовов отрисовки, днём ни одного. На видеокарте не измерено (D-11).
 - accept: ночной кадр Бородина читается: костры биваков по линиям армий, звёзды и луна по дате (расчёт — «подтверждено»).
 
 ---
