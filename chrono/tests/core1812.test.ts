@@ -45,4 +45,21 @@ describe('the core of 1812 in the film', () => {
       expect((n.excerpt!.translation?.text ?? n.excerpt!.text).length).toBeLessThanOrEqual(170);
     }
   });
+  it('N-10: every scene of 1812 flies to a place labelled on the globe within 15 km, from its chapter or an earlier one', () => {
+    const km = (a: { lat: number; lng: number }, b: { lat: number; lng: number }): number => {
+      const r = Math.PI / 180, p1 = a.lat * r, p2 = b.lat * r, dl = (b.lng - a.lng) * r;
+      return 6371 * Math.acos(Math.min(1, Math.sin(p1) * Math.sin(p2) + Math.cos(p1) * Math.cos(p2) * Math.cos(dl)));
+    };
+    const core = ['neman', 'smolensk', 'borodino', 'moscow', 'tarutino', 'maloyaroslavets', 'berezina'];
+    for (const id of core) {
+      const at = ix.chapters.findIndex((c) => c.id === id);
+      const labels = ix.chapters.slice(0, at + 1).flatMap((c) => c.places ?? []);
+      for (const b of ix.chapters[at]!.narrativeBeats) {
+        if (!b.where) continue;
+        const where = b.where;
+        const near = Math.min(...labels.map((p) => km(where.coord, p.coord)));
+        expect(near, `${id}: ${b.what} (${where.name})`).toBeLessThanOrEqual(15);
+      }
+    }
+  });
 });

@@ -518,11 +518,11 @@
       "rank": 3
     },
     {
-      "id": "podolsk",
-      "name": "Подольск",
+      "id": "borovsk",
+      "name": "Боровск",
       "coord": {
-        "lat": 55.43,
-        "lng": 37.55
+        "lat": 55.2064,
+        "lng": 36.4861
       },
       "kind": "city",
       "rank": 3

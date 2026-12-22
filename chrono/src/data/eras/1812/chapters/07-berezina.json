@@ -644,16 +644,6 @@
   },
   "places": [
     {
-      "id": "krasny",
-      "name": "Красный",
-      "coord": {
-        "lat": 54.56,
-        "lng": 31.43
-      },
-      "kind": "city",
-      "rank": 2
-    },
-    {
       "id": "orsha",
       "name": "Орша",
       "coord": {
@@ -713,6 +703,17 @@
       },
       "kind": "river",
       "rank": 2
+    },
+    {
+      "id": "tauroggen",
+      "name": "Тауроген",
+      "coord": {
+        "lat": 55.252,
+        "lng": 22.289
+      },
+      "modernName": "Таураге",
+      "kind": "city",
+      "rank": 3
     }
   ]
 }

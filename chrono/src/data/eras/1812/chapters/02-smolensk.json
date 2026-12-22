@@ -546,26 +546,6 @@
       "emphasis": true
     },
     {
-      "id": "polotsk",
-      "name": "Полоцк",
-      "coord": {
-        "lat": 55.483,
-        "lng": 28.8
-      },
-      "kind": "city",
-      "rank": 2
-    },
-    {
-      "id": "mogilev",
-      "name": "Могилёв",
-      "coord": {
-        "lat": 53.9,
-        "lng": 30.33
-      },
-      "kind": "city",
-      "rank": 2
-    },
-    {
       "id": "minsk",
       "name": "Минск",
       "coord": {
@@ -593,6 +573,36 @@
         "lng": 30.3
       },
       "kind": "river",
+      "rank": 2
+    },
+    {
+      "id": "kobrin",
+      "name": "Кобрин",
+      "coord": {
+        "lat": 52.2138,
+        "lng": 24.3564
+      },
+      "kind": "city",
+      "rank": 3
+    },
+    {
+      "id": "klyastitsy",
+      "name": "Клястицы",
+      "coord": {
+        "lat": 55.87,
+        "lng": 28.6
+      },
+      "kind": "village",
+      "rank": 3
+    },
+    {
+      "id": "krasny",
+      "name": "Красный",
+      "coord": {
+        "lat": 54.56,
+        "lng": 31.43
+      },
+      "kind": "city",
       "rank": 2
     }
   ]

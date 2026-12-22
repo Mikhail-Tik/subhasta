@@ -501,6 +501,17 @@
       "kind": "city",
       "rank": 2,
       "emphasis": true
+    },
+    {
+      "id": "fominskoe",
+      "name": "Фоминское",
+      "coord": {
+        "lat": 55.386,
+        "lng": 36.733
+      },
+      "modernName": "Наро-Фоминск",
+      "kind": "village",
+      "rank": 3
     }
   ]
 }
