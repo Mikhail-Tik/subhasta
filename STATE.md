@@ -18,6 +18,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — people of the 1:1 scenes cast shadows (board task L-6, codex-opus).** New `field3d/room/shade.ts`, hooked in
+  `people.ts` alone: the houses' shadow map is still drawn once for the hour, kept, copied back every frame, and the people are laid into it
+  by the pose they are seen in; a soft spot under each foot and figure serves rooms and dusk. Two draw calls more a scene (the highest of
+  six measured: 76, Pushkin). New test `people-shade.test.ts`. Checks: tsc, vitest 739 passed, pack; walk clean on the branch build.
 - **22 Dec 2026: ChronoGlobe — the shared eye: the 1:1 scenes' camera becomes one module for every place (board task F-6, P1,
   codex-fable).** `field3d/shared/eye.ts` (`createEye`): walking (1.4 m/s, Shift 3.2, on a spring), the flight F, the walk to a
   click, the orbit about a thing taken up, the glass, the arrival from the globe — with no knowledge of rooms.

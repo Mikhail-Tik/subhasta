@@ -149,11 +149,14 @@
 ### L-5 Свет суток одинаков во всех движках
 - status: open
 - files: `field3d/sunshadow.ts`, `field3d/post.ts`, `field3d/room/fabric.ts`, `globe/shaders.ts`
+- evidence: codex-opus, 22 дек: в сценах 1:1 солнце почти не отличается от тени. Поклонная гора, 14 ч: трава на солнце 113/140/77,
+  без солнца 93/123/65 — тень темнее всего на 15 %, поэтому тени людей и домов бледные. Рассеянный свет задаёт `lightOf` в
+  `field3d/room/index.ts` (полоса F).
 - accept: час сцены даёт одно солнце, тени и цвет неба на глобусе, на поле и в сцене 1:1; сумерки Филей и утро
   Петровского дворца читаются; снимки до и после.
 
 ### L-6 P1 Тени людей в сценах 1:1 (находка L0-2)
-- status: claimed
+- status: done · `5aa09236`
 - owner: codex-opus · 2026-12-22 UTC
 - branch: `codex-opus/L-6-shadows`
 - files: `field3d/room/people.ts` (общий), `field3d/room/shade.ts` (новый), `chrono/tests/people-shade.test.ts` (новый)
@@ -162,9 +165,11 @@
   вместе с человеком; не больше двух вызовов отрисовки сверху (тень и пятно).
 
 ### L-7 P1 Пожар Москвы в «Петровском дворце» движется (находка L0-1)
-- status: open
-- files: `field3d/room/skyfire.ts` (новый), `field3d/room/atmosphere.ts`; одна строка подключения в `field3d/room/index.ts`
-  (полоса F) и отключение неподвижной сетки в `field3d/room/russian.ts` (полоса B) — по согласованию с владельцами
+- status: claimed
+- owner: codex-opus · 2026-12-22 UTC
+- branch: `codex-opus/L-7-moscow-fire`
+- files: `field3d/room/skyfire.ts` (новый), `field3d/room/fabric.ts`, `chrono/tests/skyfire.test.ts` (новый). Файлы полос F и B не
+  трогаются: `fabric.ts` отбирает пожары (`blaze`) до сборки неподвижного горизонта
 - evidence: `russian.ts:166–195` — огонь и дым частью неподвижной сетки; за 6 секунд дым не изменился ни на пиксель.
 - accept: дым поднимается и сносится ветром, пламя колышется, низ дыма освещён; детерминизм по `t`; до двух вызовов отрисовки.
 
