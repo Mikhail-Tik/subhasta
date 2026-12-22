@@ -18,6 +18,16 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v118 (23 Dec 2026): ChronoGlobe — the 1812 film filled in at night, part two: six scenes and fourteen questions** (board
+  N-19…N-26, lane N, Claude, thread «Ядро 1812 и параллели»). Scenes, each from pages read on the scan: Harpe takes Vitebsk over the
+  burning Dvina bridge 7 Nov (Bogdanovich t. 3, pp. 194–196; `94a27ee2`), Alexander I at Vilna 24 Dec — «Вы спасли не одну Россию; вы
+  спасли Европу» (t. 3, pp. 346–347; `92661a91`), Lauriston at Tarutino 5 Oct with its question (t. 2, pp. 390–392; `557ab801`), the
+  Drissa camp on Poltava's anniversary 9 Jul (t. 1, pp. 167–170; `d86f7cda`). Questions: Balashov's «Карл XII… на Полтаву»
+  (`3ade2835`), Davydov's request to Bagration (`73d3ea4a`), «amenez moi les boyards» at the Dragomilov gate (`c4f861c3`): all seven
+  1812 chapters now ask three; a second question in each of the nine frame chapters (`36e67f4f`). Rules met on the way: 1–3 questions
+  a chapter; a question comes only after the scenes it rests on (the frame chapters' first questions rest on every scene, so new ones
+  go before them); a picture opens one scene per chapter. Open: Bagration's death at Sima waits for level-6 relief (`tools/globe_fine.py`
+  needs scipy); Ney's ice crossing and Molevo Boloto lack verified points. First screen 1465 KB of 1500.
 - **v117 (22 Dec 2026): ChronoGlobe — L-27, the plains of the globe close by** (codex-opus; code `f9aa6c56`, `55ce4ad5`, docs `bf448435`, `b14db026`).
   The chapters of 1812 flew over one soft stain: the hillshade of the Moscow country differs by 2–3 steps of 255 and the bake smoothed it.
   `globe/shaders.ts BAKE_FRAG` reads the shade of the close levels (2–6) against its own neighbourhood, within a tile's margin, and brings out the
