@@ -872,7 +872,10 @@
 - accept: на машине показа первый кадр фильма меньше чем через 3 с; пока земля готовится — индикатор, часы фильма стоят.
 
 ### D-18 P0 `npm run walk` красный на `main`: первый экран 1502 КБ при бюджете 1500 (после N-5)
-- status: open
+- status: claimed
+- owner: Claude · поток «Ядро 1812 и параллели» (N-5 и сломал) · 2026-12-22 UTC
+- branch: `claude/D-18-first-screen`
+- plan: измеренное решение codex-opus (отступы шейдеров three.js в `vite.config.ts`), проверка `measure` и `walk`; файл `vite.config.ts` — только этот плагин.
 - files: `chrono/tools/pack.mjs`, `chrono/vite.config.ts`, полки картриджа (`core/shelves.ts`); данные N-5 — с полосой N
 - evidence: на `4313286` первый шаг `walk` падает: `first screen: 1502 KB in 13 files (budget 1500 KB)` — `index-….js` 836 КБ,
   `core.b5af8f08c3.json` 330, `index-….css` 98, `rivers` 73. До N-5 (`ed25d02`) ядро весило 326,6 КБ (`core.d947efc0f9.json`), после —
