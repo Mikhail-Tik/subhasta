@@ -14,6 +14,7 @@ import * as THREE from 'three';
 import { AIR_GLSL } from './common';
 import { STRIP_GLSL, type Cover } from './cover';
 import type { Ground } from './ground';
+import { NOISE, OPEN_TONE_GLSL } from './materials';
 
 export const GROUND_GLSL = /* glsl */ `
 uniform sampler2D uHeight; uniform vec4 uHRect; uniform float uCurve;
@@ -229,11 +230,15 @@ export class Trees {
 const GRASS_VS = /* glsl */ `
 ${GROUND_GLSL}
 uniform vec3 uEye; uniform float uTime; uniform vec2 uOrigin; uniform float uSpacing; uniform float uN; uniform vec4 uGrid;
+/* a town's plan, as the ground's paint reads it (field3d/ground.ts), the rivers' marks, and a road to its gate: x, from z, to z, half its breadth */
+uniform sampler2D uCity; uniform vec4 uCityRect; uniform float uCityOn; uniform sampler2D uCover; uniform vec4 uLane;
 attribute float aBlade;
 varying vec3 vW; varying vec3 vC; varying float vT;
 float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
 ${STRIP_GLSL}
+${NOISE}
+${OPEN_TONE_GLSL}
 void main() {
   float id = float(gl_InstanceID);
   vec2 cellIx = vec2(mod(id, uN), floor(id / uN));
@@ -254,6 +259,18 @@ void main() {
   h = mix(h, 0.3, lu.y); c = mix(c, vec3(0.40, 0.48, 0.26), lu.y); stiff = mix(stiff, 0.3, lu.y);
   h = mix(h, 0.32, lu.x); c = mix(c, vec3(0.24, 0.32, 0.17), lu.x);
   h = mix(h, 0.08, lu.w); c = mix(c, vec3(0.42, 0.45, 0.28), lu.w);
+  /* a town: its commons and banks only, in the ground's own colour there — nothing through the paving, in the yards, on a path */
+  if (uCityOn > 0.5) {
+    vec2 cuv = (xz - uCityRect.xy) / (uCityRect.zw - uCityRect.xy);
+    if (cuv.x > 0.0 && cuv.y > 0.0 && cuv.x < 1.0 && cuv.y < 1.0) {
+      vec3 m = textureLod(uCity, cuv, 0.0).rgb;
+      float clump = mn2(xz * .083 - 2.), mid = mn2(xz * .31 + 9.);
+      h = (1.0 - smoothstep(.12, .4, max(m.r, max(m.g, m.b)))) * mix(.07, .4, smoothstep(.3, .72, clump * .6 + mid * .4)) * (1.0 - .95 * min(openPath(xz), 1.0));
+      c = mix(openTone(xz, clump, mid), vec3(.38, .49, .23), .4) * 1.08; stiff = .3;
+      if (abs(xz.x - uLane.x) < uLane.w && xz.y > uLane.y && xz.y < uLane.z) h = 0.0;
+    }
+    h *= 1.0 - smoothstep(.01, .08, textureLod(uCover, ((xz - uGrid.xy) / uGrid.zw + 0.5) / vec2(textureSize(uCover, 0)), 0.0).g);
+  }
   h *= (0.7 + 0.6 * h1(cellW * 1.3)) * (1.0 - smoothstep(uN * uSpacing * 0.28, uN * uSpacing * 0.48, dist));
   /* the cell's stalks: each at its own place in the cell, upright, a little bent; the wind bends them with the battle's time */
   float b = aBlade;
@@ -292,13 +309,15 @@ export class Grass {
   private readonly geometry = new THREE.InstancedBufferGeometry();
   readonly uniforms: Record<string, THREE.IUniform>;
 
-  constructor(shared: Record<string, THREE.IUniform>, land: THREE.Texture, grid: THREE.Vector4, readonly n = 190, readonly spacing = 0.36) {
+  /** `town`: the ground's own uniforms of a town's plan and of its rivers (the same objects, so the plan arrives here as it loads there) */
+  constructor(shared: Record<string, THREE.IUniform>, land: THREE.Texture, grid: THREE.Vector4, town: Record<'uCity' | 'uCityRect' | 'uCityOn' | 'uCover', THREE.IUniform>, readonly n = 190, readonly spacing = 0.36) {
     const pos: number[] = [], blade: number[] = [];
     for (let b = 0; b < 6; b++) { pos.push(-1, 0, 0, 1, 0, 0, 0, 1, 0); blade.push(b, b, b); }
     this.geometry.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     this.geometry.setAttribute('aBlade', new THREE.Float32BufferAttribute(blade, 1));
     this.geometry.instanceCount = n * n;
-    this.uniforms = { ...shared, uLand: { value: land }, uGrid: { value: grid }, uOrigin: { value: new THREE.Vector2() }, uSpacing: { value: spacing }, uN: { value: n } };
+    this.uniforms = { ...shared, uLand: { value: land }, uGrid: { value: grid }, uOrigin: { value: new THREE.Vector2() }, uSpacing: { value: spacing }, uN: { value: n },
+      uCity: town.uCity, uCityRect: town.uCityRect, uCityOn: town.uCityOn, uCover: town.uCover, uLane: { value: new THREE.Vector4() } };
     this.mesh = new THREE.Mesh(this.geometry, new THREE.ShaderMaterial({ vertexShader: GRASS_VS, fragmentShader: GRASS_FS, uniforms: this.uniforms, side: THREE.DoubleSide }));
     this.mesh.frustumCulled = false;
   }

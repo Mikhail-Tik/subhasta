@@ -1,4 +1,4 @@
-import type { Scene, ShaderMaterial } from 'three';
+import type { Scene, ShaderMaterial, Vector4 } from 'three';
 import type { Masonry } from '../plan1812';
 import type { Workshop } from './workshop';
 
@@ -70,6 +70,7 @@ export function smolensk(scene: Scene, k: Workshop, m: Masonry) {
     const mat = o.material as ShaderMaterial;
     if (!mat?.uniforms?.uCityOn || original.has(mat)) return;
     original.set(mat, mat.fragmentShader);
+    (mat.uniforms.uLane?.value as Vector4 | undefined)?.set(gate.x, gate.z - 103, gate.z, 3.6);   // no grass on the road to the gate
     mat.fragmentShader = mat.fragmentShader.replace('vec3 m = texture(uCity, cuv).rgb;', /* glsl */ `
         vec3 m = texture(uCity, cuv).rgb;
         vec2 q = p - vec2(${gate.x.toFixed(3)},${gate.z.toFixed(3)});

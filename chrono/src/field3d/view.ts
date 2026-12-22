@@ -473,7 +473,7 @@ export class FieldView {
     };
     this.light = lightShared;
     this.trees = new Trees(g, cover, lightShared, 1100);
-    this.grass = new Grass(lightShared, cover.tex, g.grid);
+    this.grass = new Grass(lightShared, cover.tex, g.grid, terrainUniforms);
     this.scene.add(this.trees.mesh, this.grass.mesh);
     this.trees.mesh.layers.enable(CASTS);
     this.persons = new Persons({ battle: this.o.battle, ix: this.o.ix, heightAt: (x, z) => g.heightAt(x, z), toLocal: (la, ln) => g.toLocal(la, ln), facing: (x, z, side) => this.facing(x, z, side), shared: lightShared });
@@ -535,8 +535,6 @@ export class FieldView {
         const houses = city.group.children[0];
         if (houses) houses.layers.enable(CASTS);
         if (this.compact && houses instanceof THREE.Mesh) this.cull.push(new VisibleFaces(houses.geometry));
-        /* no grass through the cobbles: the town's ground is its paving and its trodden yards */
-        this.grass?.setShare(0);
         this.owned.push(city);
         /* the streets' life: a file beside the page when the ground's manifest names one, read when the town is up (none — the
            streets stay as they are, and nothing is asked for) */
@@ -1825,7 +1823,7 @@ export class FieldView {
     if (this.crowd) Object.assign(this.crowd.budget, { near: t.near, mid: t.mid, far: t.far });
     this.trees?.setRadius(t.trees);
     if (this.terrainMat) this.terrainMat.uniforms.uTreeR!.value = t.trees;
-    this.grass?.setShare(this.city ? 0 : t.grass);
+    this.grass?.setShare(t.grass);
   }
 
   /** The film of the battle (field3d/director.ts): «фильм» hands the camera and the pace of the clock to the director, who plays

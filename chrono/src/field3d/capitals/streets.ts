@@ -1,4 +1,4 @@
-import type { Scene, ShaderMaterial } from 'three';
+import type { Scene, ShaderMaterial, Vector4 } from 'three';
 import type { City } from '../city';
 import type { Masonry } from '../plan1812';
 import type { Workshop } from './workshop';
@@ -345,6 +345,7 @@ export function approach(scene: Scene) {
     const m = o.material as ShaderMaterial;
     if (!m?.uniforms?.uCityOn || surfaces.has(m)) return;
     surfaces.set(m, m.fragmentShader);
+    (m.uniforms.uLane?.value as Vector4 | undefined)?.set(52, 12, 172, 6.6);   // no grass on the way to the Admiralty
     m.fragmentShader = m.fragmentShader.replace('vec3 m = texture(uCity, cuv).rgb;', /* glsl */ `
       vec3 m = texture(uCity, cuv).rgb;
       float path = abs(p.x - 52.0 + n2(p * .11) - .5);

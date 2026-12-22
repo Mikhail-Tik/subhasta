@@ -14,9 +14,66 @@
 import { SURFACE_GLSL as PILOT_SURFACES } from './shared/surfaces';
 
 /** GLSL: a value noise of its own (the chunks do not lean on the host shader's helpers). */
-const NOISE = /* glsl */ `
+export const NOISE = /* glsl */ `
 float mh1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float mn2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(mh1(i), mh1(i + vec2(1, 0)), f.x), mix(mh1(i + vec2(0, 1)), mh1(i + vec2(1, 1)), f.x), f.y); }`;
+
+/** GLSL shared by a town's open land and the grass that stands on it (field3d/trees.ts), after NOISE: the winding line, the colour of
+ *  the sward by its place, and the paths trodden across it. */
+export const OPEN_TONE_GLSL = /* glsl */ `
+float way(vec2 p, float every, float seed) {
+  vec2 q = p / every + seed;
+  q += .55 * vec2(mn2(q * 2.3 + 5.), mn2(q * 2.3 + 11.)) + .05 * vec2(mn2(q * 8. + 3.), mn2(q * 8. + 7.));
+  float v = mn2(q), gx = mn2(q + vec2(.03, 0.)) - v, gy = mn2(q + vec2(0., .03)) - v;
+  return (v - .5) / max(length(vec2(gx, gy)) / .03, .35) * every;
+}
+vec3 openTone(vec2 p, float clump, float mid) {
+  vec3 c = mix(vec3(.37, .46, .23), vec3(.52, .53, .30), smoothstep(.34, .72, mn2(p * .0105 + 4.) * .6 + clump * .28 + mid * .12));
+  return mix(c, vec3(.31, .39, .19), .6 * smoothstep(.56, .76, clump * .7 + mid * .3));
+}
+float openPath(vec2 p) {
+  float m = abs(way(p, 88., 3.1));
+  return ((1. - smoothstep(.35, 1., m)) * .85 + (1. - smoothstep(.8, 3.4, m)) * .25) * smoothstep(.2, .45, mn2(p * .008 + 30.));
+}`;
+
+/** GLSL: the land of a town that is neither house nor paving (BOARD L-17), after NOISE; `span` is a pixel's breadth on the ground
+ *  in metres: whatever is smaller than a pixel melts into its average before it could shimmer. All of it is reconstruction of
+ *  texture: no path or rut here is a record's.
+ *  · `way(p, every, seed)`: metres to the nearest of the winding lines that lie about `every` metres apart (a level line of a slow
+ *    noise, its distance taken by the noise's own slope, so that a path keeps its breadth);
+ *  · `openLand(p, span)`: a common or a bank — lush and dry reaches, rank clumps, bare spots, tussocks lit from the sun's side, a
+ *    path or two trodden across;
+ *  · `trodden(base, p, span)`: a yard or a square — packed and pale where feet go, dark where water stood, a pair of wheel ruts. */
+export const OPEN_LAND_GLSL = /* glsl */ `
+${OPEN_TONE_GLSL}
+float seen(float size, float span) { return 1. - smoothstep(size * .45, size * 1.3, span); }
+vec3 openLand(vec2 p, float span) {
+  float clump = mn2(p * .083 - 2.), mid = mn2(p * .31 + 9.), fine = mn2(p * 1.1 + 2.);
+  float k2 = seen(3., span), k3 = seen(.9, span);
+  vec3 c = openTone(p, clump, mix(.5, mid, k2));
+  c *= 1. + .2 * (mid - .5) * k2 + .2 * (fine - .5) * k3;
+  float bare = smoothstep(.57, .72, mn2(p * .046 + 17.) * .55 + mid * .3 + fine * .15);
+  c = mix(c, vec3(.52, .45, .33) * (.92 + .16 * fine), .62 * bare);
+  /* tussocks: one in a cell of a bent grid at most, thick in the rank places and few elsewhere, the lit side towards the sun */
+  float kt = seen(1.1, span) * smoothstep(.006, .03, span);   /* at the eye's own feet the blades stand instead (field3d/trees.ts Grass) */
+  if (kt > 0.) {
+    vec2 b = p + 5. * vec2(mn2(p * .17 + 40.), mn2(p * .17 + 60.)), g = vec2(b.x * .83 + b.y * .55, b.y * .83 - b.x * .55) / 1.9, i = floor(g), f = fract(g); float r1 = mh1(i), r2 = mh1(i + 37.), r3 = mh1(i + 91.);
+    float size = .08 + .2 * r3 * r3; vec2 o = (f - vec2(size + (1. - 2. * size) * r1, size + (1. - 2. * size) * r2)) / size; float l = length(o);
+    float grows = step(1.02 - .85 * smoothstep(.3, .8, clump), fract(r3 * 7.3 + r1));
+    vec2 to = normalize(uSun.xz + 1e-4); to = vec2(to.x * .83 + to.y * .55, to.y * .83 - to.x * .55);   /* the sun, in the grid's own turn */
+    float on = (1. - smoothstep(.6, 1., l)) * grows * kt * (1. - bare);
+    c = mix(c, vec3(.35, .43, .2) * (1. + .45 * dot(o, to)), .7 * on);
+    c *= 1. - .2 * grows * kt * (1. - smoothstep(.6, 1.5, length(o + 1.1 * to))) * (1. - on);
+  }
+  return mix(c, vec3(.60, .53, .41) * (.94 + .12 * fine), min(openPath(p), .9) * seen(2.2, span));
+}
+vec3 trodden(vec3 base, vec2 p, float span) {
+  float broad = mn2(p * .021 + 6.), mid = mn2(p * .12 - 8.), fine = mn2(p * .7 + 13.), k = seen(1.2, span);
+  vec3 c = base * mix(vec3(.84, .82, .8), vec3(1.1, 1.08, 1.03), smoothstep(.25, .75, broad * .6 + mid * .4)) * (1. + .12 * (fine - .5) * k);
+  c = mix(c, base * vec3(.7, .68, .66), .5 * smoothstep(.66, .8, mid * .65 + fine * .2 * k + broad * .25));
+  float m = way(p, 46., 9.7), rut = 1. - smoothstep(.08, .4, abs(abs(m) - .72));
+  return c * (1. - .2 * rut * seen(.16, span) * smoothstep(.35, .6, mn2(p * .017 + 21.)));
+}`;
 
 /** GLSL for the land's fragment shader, after AIR_GLSL (it reads the fog's floor): `landMaterial(base, p, h, n, woodK, d)` —
  *  `p` the point's x, z; `h` its height on the flat (the earth's curve added back); `n` the normal; `woodK` how much of it is a
@@ -24,6 +81,7 @@ float mn2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
 export const LAND_MATERIAL_GLSL = /* glsl */ `
 ${NOISE}
 ${PILOT_SURFACES}
+${OPEN_LAND_GLSL}
 uniform float uRainFilm;   // scene rain amount, 0..1
 uniform float uRiver;      // 1: the marked water is a river of the time (drawn as water); 0: a modern reservoir (hatched)
 uniform vec3 uSkyTop; uniform vec3 uSkyHor; uniform vec3 uSkyAnti; uniform float uWaterTime;

@@ -396,7 +396,8 @@ void main() {
            farther), the stone's average colour beyond */
         float nearC = 1.0 - smoothstep(10.0, 60.0, d);
         vec3 cob = vec3(0.5, 0.47, 0.42) * (0.92 + 0.1 * n2(p * 0.9)) * (0.94 + 0.12 * n2(p * 0.13));
-        vec3 earth = vec3(0.47, 0.41, 0.32) * (0.88 + 0.2 * n2(p * 0.45) + 0.06 * n2(p * 3.1));
+        vec3 earth = trodden(vec3(0.47, 0.41, 0.32) * (0.9 + 0.16 * n2(p * 0.45) + 0.06 * n2(p * 3.1)), p, span);
+        cob = mix(trodden(cob, p, span), cob, nearC);
         float street = smoothstep(0.3, 0.6, m.r), sq = smoothstep(0.3, 0.6, m.g);
         float edgeK = 1.0;
         if (uCityFade > 0.0) {
@@ -426,7 +427,7 @@ void main() {
         base = mix(base, mix(earth, cob, smoothstep(0.55, 0.95, m.r)), street * 0.96);
         base = mix(base, cob * vec3(1.02, 1.0, 0.97), sq);
         /* the town's open land that is neither street, square nor quarter (a bank, a waste, a garden's edge): grass, not fields */
-        vec3 grass = mix(vec3(0.47, 0.52, 0.31), vec3(0.4, 0.47, 0.29), n2(p * 0.03)) * (0.92 + 0.16 * n2(p * 0.6));
+        vec3 grass = openLand(p, span);
         /* inside a quarter: trodden yards and kitchen gardens, patchy — not the furrows of a field */
         vec3 yard = mix(earth * 1.04, grass * 0.95, smoothstep(0.35, 0.75, n2(p * 0.045) * 0.7 + n2(p * 0.21) * 0.3));
         base = mix(base, yard, 0.92 * smoothstep(0.4, 0.75, m.b) * (1.0 - street) * (1.0 - sq) * mix(0.35, 1.0, edgeK));
