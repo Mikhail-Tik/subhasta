@@ -117,6 +117,16 @@
   "note": "Газета округа Колумбия (Александрия входила в округ до 1846 г.). Дата номера и номер страницы — по описанию Библиотеки Конгресса; на полосе колонтитула с датой нет."
  },
  {
+  "id": "c10-alexandria-gazette-1812-11-27",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Alexandria Gazette, Commercial & Political (Alexandria, D.C.; S. Snowden & J. D. Simms)",
+  "title": "Alexandria Gazette, Commercial & Political, Friday, November 27 [1812], p. 2 (Chronicling America, Library of Congress; оригинал — Library of Virginia)",
+  "year": 1812,
+  "url": "https://www.loc.gov/resource/sn84024014/1812-11-27/ed-1/?sp=2",
+  "host": "facsimile",
+  "note": "Газета округа Колумбия (Александрия входила в округ до 1846 г.). На полосе: «FRIDAY, NOVEMBER 27.»; год — по описанию Библиотеки Конгресса. Статья — перепечатка «From the Boston Gazette»."
+ },
+ {
   "id": "c10-ar-1807",
   "sourceType": "archival_doc",
   "authorOrInstitution": "The Annual Register",
@@ -217,6 +227,16 @@
   "note": "Записки Фанни Бёрни; рассказ о представлении Людовику XVIII в 1814 г. — дневниковая запись-повествование, составленная вскоре после событий."
  },
  {
+  "id": "c10-derzhavin-grot-1866-t3",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "Г. Р. Державин; издание и примечания Я. К. Грота",
+  "title": "Сочинения Державина с объяснительными примечаниями Я. Грота. Т. 3: Стихотворения. СПб.: Изд. Имп. Академии наук, 1866",
+  "year": 1866,
+  "url": "https://archive.org/details/sochinenijaderzhavinat3stihotvorenija58",
+  "host": "facsimile",
+  "note": "Скан на Internet Archive. Орфография издания дореформенная; в выдержке модернизирована (ъ, ѣ, і сняты), пунктуация издания сохранена."
+ },
+ {
   "id": "c10-derzhavin-soch-t3-1866",
   "sourceType": "literary_work",
   "authorOrInstitution": "Г. Р. Державин",
@@ -287,6 +307,26 @@
   "note": "Письма 1812 г. впервые изданы в 1815–1816 гг.; здесь — переиздание 1870 г. Орфография модернизирована."
  },
  {
+  "id": "c10-gm-1812-10",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Gentleman's Magazine (ed. Sylvanus Urban [J. Nichols])",
+  "title": "The Gentleman's Magazine and Historical Chronicle, October 1812. Vol. LXXXII, part II. London: Nichols, Son, and Bentley, 1812",
+  "year": 1812,
+  "url": "https://archive.org/details/sim_gentlemans-magazine_1812-10_82",
+  "host": "facsimile",
+  "note": "Лондонский ежемесячник; выпуск за октябрь 1812 г. (вышел в конце месяца). Раздел «Abstract of Foreign Occurrences» — обзор иностранных новостей от редакции. Год и выпуск — по описанию копии и колонтитулу «[Oct.»."
+ },
+ {
+  "id": "c10-gm-1812-12",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Gentleman's Magazine (ed. Sylvanus Urban [J. Nichols])",
+  "title": "The Gentleman's Magazine and Historical Chronicle, December 1812 (with the Supplement to vol. LXXXII, part II). London: Nichols, Son, and Bentley, 1812–1813",
+  "year": 1812,
+  "url": "https://archive.org/details/sim_gentlemans-magazine_1812-12_82",
+  "host": "facsimile",
+  "note": "Скан декабрьского выпуска вместе с приложением к т. 82 (ч. II); рубрика «Interesting Intelligence from the London Gazettes» перепечатывает выпуски «Лондонской газеты» (официального правительственного издания) с сокращениями редакции; дословные места выделены кавычками или поданы как текст депеш."
+ },
+ {
   "id": "c10-granville-corr-1916-letters",
   "sourceType": "memoir",
   "authorOrInstitution": "Castalia, Countess Granville (ed.)",
@@ -327,6 +367,26 @@
   "note": "Скан Google Books на Internet Archive. Тексты бюллетеней 1812 г. по изданию 1857 г.; орфография оригинала. Комиссия «Correspondance de Napoléon» (т. 23, с. 520–521, примечание) считает бюллетени без правки императора работой штаба, а не самого Наполеона."
  },
  {
+  "id": "c10-loc-british-cartoons-g6",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Library of Congress, Prints and Photographs Division",
+  "title": "Каталожные записи собрания британских карикатур (British Cartoon Prints Collection), Библиотека Конгресса, Вашингтон",
+  "year": 2006,
+  "url": "https://www.loc.gov/pictures/collection/cpbr/",
+  "host": "museum",
+  "note": "Записи самой библиотеки; описание сюжета — цитата из каталога М. Д. Джордж (Catalogue of Political and Personal Satires… British Museum, т. 9). Листы в записях не оцифрованы: приведены только титры. Прочитано через JSON-версию записи (?fo=json)."
+ },
+ {
+  "id": "c10-loc-broadside-hull-1812",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Library of Congress, Rare Book and Special Collections Division (Broadside Collection)",
+  "title": "«Hull's victory: or Huzza for the Constitution». Листовка-песня с гравюрой на дереве, [1812]. Broadside Collection, portfolio 49, no. 37",
+  "year": 1812,
+  "url": "https://www.loc.gov/pictures/item/2023635215/",
+  "host": "museum",
+  "note": "Запись библиотеки (дата «[1812]», техника, размеры, шифр) и её изображение (копийный негатив LC-USZ62-40733, файл 3a41064r.jpg); слова песни прочитаны по изображению. Место печати в записи не указано."
+ },
+ {
   "id": "c10-loc-cartoon-prints",
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Library of Congress, Prints and Photographs Division",
@@ -335,6 +395,16 @@
   "url": "https://www.loc.gov/pictures/collection/cpbr/",
   "host": "museum",
   "note": "Записи самой библиотеки (часть данных — по каталогу М. Д. Джордж, Catalogue of Political and Personal Satires, British Museum). Изображения листов в записях не оцифрованы или доступны отдельно; приведены только титры."
+ },
+ {
+  "id": "c10-madison-writings-8-letters",
+  "sourceType": "memoir",
+  "authorOrInstitution": "James Madison; ed. Gaillard Hunt",
+  "title": "The Writings of James Madison. Vol. VIII: 1808–1819. New York: G. P. Putnam's Sons, 1908",
+  "year": 1908,
+  "url": "https://archive.org/details/writingsofjamesm0008unse",
+  "host": "academic_edition",
+  "note": "Научное издание по рукописям Мэдисона (помета «Mad. MSS.»); сокращения автора (Mass & Cont, recd) и надстрочные буквы переданы строкой. Издатель и год — по описанию копии."
  },
  {
   "id": "c10-maistre-correspondance-t1-1860-letters",
@@ -367,6 +437,26 @@
   "note": "Запись прочитана через официальный Collection API музея (objects/343511); сама веб-страница отвечала 429 (ограничение частоты). Public Domain."
  },
  {
+  "id": "c10-nordiska-nma-0057397",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Северный музей (Stiftelsen Nordiska museet), Стокгольм",
+  "title": "Запись NMA.0057397: «\"Porla Brunsgäster 1812 i augusti.\" Teckning av J. T. Sergel.» — фотография рисунка в архиве музея (данные музея в Europeana, провайдер kulturarvsdata.se)",
+  "year": 2024,
+  "url": "https://www.europeana.eu/item/91625/nomu_photo_NMA0057397",
+  "host": "museum",
+  "note": "Запись описывает фотографию рисунка (тип «Photo», носитель «Digital bild»), а не сам лист: где хранится оригинал, запись не говорит; техника рисунка не указана. Своя страница музея — digitaltmuseum.se/011013853528 — в этой сети не открывается; запись прочитана через API Europeana. Год в поле year — условный (дата обращения к записи неизвестна из самой записи)."
+ },
+ {
+  "id": "c10-pertusier-promenades-1815-t3",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "Шарль Пертюзье (Charles Pertusier), офицер королевской артиллерии, атташе посольства Франции при Порте",
+  "title": "Promenades pittoresques dans Constantinople et sur les rives du Bosphore, suivies d'une notice sur la Dalmatie. T. 3. Paris: H. Nicolle, à la Librairie stéréotype, 1815",
+  "year": 1815,
+  "url": "https://archive.org/details/promenadespittor03pert",
+  "host": "facsimile",
+  "note": "Скан экземпляра Getty Research Institute. Орфография издания («effrayans», «long-temps») сохранена. Должность автора — по титульному листу т. 1 (archive.org/details/promenadespittor01pert)."
+ },
+ {
   "id": "c10-psz-t26",
   "sourceType": "archival_doc",
   "authorOrInstitution": "Полное собрание законов Российской империи (Собрание 1-е)",
@@ -397,6 +487,16 @@
   "note": "Биография, написанная сыном Куинси; письма Джона Рэндольфа к Куинси напечатаны в ней целиком или с пропусками (отточия издателя). Письмо или дневник напечатаны в этом издании; род записи — свидетельство."
  },
  {
+  "id": "c10-rejected-addresses-1812",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "[James Smith and Horace Smith], anonymously",
+  "title": "Rejected Addresses: or the New Theatrum Poetarum. London: Printed for John Miller, 25, Bow-Street, Covent Garden, 1812",
+  "year": 1812,
+  "url": "https://archive.org/details/bib_fict_4117309",
+  "host": "facsimile",
+  "note": "Издание 1812 г. без обозначения выпуска на титуле (копия Sheridan Libraries). Книга вышла анонимно; авторство братьев Смит — по рецензии «Gentleman's Magazine» (ноябрь 1812, «publicly attributed … to two young gentlemen, brothers, of the name of Smith») и по их собственному предисловию к изданию 1833 г., где сказано: «This book was originally published in Oct. 1812» (https://archive.org/details/rejectedaddresse00insmit, лист 24)."
+ },
+ {
   "id": "c10-rijksmuseum",
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Rijksmuseum, Amsterdam",
@@ -415,6 +515,16 @@
   "url": "https://archive.org/details/rostopchinskieafishi1812goda66",
   "host": "facsimile",
   "note": "Тексты афиш по первоисточникам (листкам и «Московским ведомостям» 1812 г.); старая орфография в цитатах модернизирована."
+ },
+ {
+  "id": "c10-seaton-1871",
+  "sourceType": "memoir",
+  "authorOrInstitution": "[Josephine Seaton]",
+  "title": "William Winston Seaton of the «National Intelligencer». A Biographical Sketch. With Passing Notices of His Associates and Friends. Boston: James R. Osgood and Company, 1871",
+  "year": 1871,
+  "url": "https://archive.org/details/williamwinstonse00seat",
+  "host": "facsimile",
+  "note": "Биография, составленная дочерью Ситона; в неё включены выдержки из дневника-писем его жены Сары Гейлс Ситон к матери в Роли (с отточиями издателя). Составитель и издатель — по описанию копии."
  },
  {
   "id": "c10-semevsky-1888-doc",

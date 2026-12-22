@@ -677,5 +677,77 @@
    "citationDetail": "PC 1 - 11903 (A size)",
    "certainty": "V"
   }
+ },
+ {
+  "id": "c10-bear-bulldog-monkey-1812",
+  "kind": "print",
+  "label": {
+   "maker": "Издатель Уильям Холланд; гравёр предположительно Уильям Хит (в записи «[Heath?]»)",
+   "title": "The bear the bull dog and the monkey",
+   "dateLabel": "24 августа 1812",
+   "medium": "Гравюра, раскрашенная",
+   "collection": "Библиотека Конгресса, отдел эстампов и фотографий",
+   "inventory": "PC 1 - 11896",
+   "city": "Вашингтон"
+  },
+  "provenance": {
+   "sourceId": "c10-loc-british-cartoons-g6",
+   "citationDetail": "шифр PC 1 - 11896 (A size) [P&P]; каталог М. Д. Джордж, т. 9, № 11896",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "c10-satirist-french-eagles-1812",
+  "kind": "print",
+  "label": {
+   "maker": "У. Х. Брук (подпись «W. H. Ekoorb [Brooke], delt. et aqa forts fecit»; замысел — «Satirist, invt.»)",
+   "title": "Effects of the arrival of French eagles in England. Satirist, 1st October 1812",
+   "dateLabel": "1 октября 1812",
+   "medium": "Акватинта, раскрашенная",
+   "collection": "Библиотека Конгресса, отдел эстампов и фотографий",
+   "inventory": "PC 1 - 11905",
+   "city": "Вашингтон"
+  },
+  "provenance": {
+   "sourceId": "c10-loc-british-cartoons-g6",
+   "citationDetail": "шифр PC 1 - 11905 (A size) [P&P]; каталог М. Д. Джордж, т. 9, № 11905",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "c10-hulls-victory-song-1812",
+  "kind": "print",
+  "label": {
+   "maker": "неизвестный мастер",
+   "title": "Hull's victory: or Huzza for the Constitution",
+   "dateLabel": "[1812]",
+   "medium": "Гравюра на дереве с текстом песни; лист 8,3 × 12,4 см (так в записи)",
+   "collection": "Библиотека Конгресса, отдел редких книг (Broadside Collection)",
+   "inventory": "portfolio 49, no. 37",
+   "city": "Вашингтон"
+  },
+  "provenance": {
+   "sourceId": "c10-loc-broadside-hull-1812",
+   "citationDetail": "Broadside Collection, portfolio 49, no. 37; негатив LC-USZ62-40733; левая колонка, строфы 1 и 3",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "c10-sergel-porla-brunnsgaster-aug-1812",
+  "kind": "drawing",
+  "label": {
+   "maker": "Юхан Тобиас Сергель",
+   "title": "«Porla Brunsgäster 1812 i augusti» («Гости курорта Порла, август 1812»)",
+   "dateLabel": "август 1812",
+   "medium": "Рисунок (в записи — «Teckning»; техника не указана)",
+   "collection": "Северный музей (Nordiska museet), Стокгольм — фотография рисунка в архиве музея; местонахождение оригинала в записи не указано",
+   "inventory": "NMA.0057397",
+   "city": "Стокгольм"
+  },
+  "provenance": {
+   "sourceId": "c10-nordiska-nma-0057397",
+   "citationDetail": "Северный музей, NMA.0057397 (фотография рисунка); надпись на листе: «Porla Brunsgäster 1812 i Augusti»",
+   "certainty": "V"
+  }
  }
 ]

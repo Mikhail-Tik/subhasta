@@ -220,18 +220,6 @@
    "neman",
    "smolensk",
    "berezina"
-  ],
-  "stands": [
-   {
-    "chapterId": "smolensk",
-    "place": {
-     "name": "Детройт",
-     "coord": {
-      "lat": 42.3314,
-      "lng": -83.0458
-     }
-    }
-   }
   ]
  },
  {

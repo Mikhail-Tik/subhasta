@@ -451,6 +451,105 @@
    "url": "https://archive.org/details/lifeofjosiahquin00quinuoft",
    "host": "facsimile",
    "note": "Биография, написанная сыном Куинси; письма Джона Рэндольфа к Куинси напечатаны в ней целиком или с пропусками (отточия издателя). Письмо или дневник напечатаны в этом издании; род записи — свидетельство."
+  },
+  "c10-gm-1812-10": {
+   "source_type": "archival_doc",
+   "author_or_institution": "The Gentleman's Magazine (ed. Sylvanus Urban [J. Nichols])",
+   "title": "The Gentleman's Magazine and Historical Chronicle, October 1812. Vol. LXXXII, part II. London: Nichols, Son, and Bentley, 1812",
+   "year": 1812,
+   "url": "https://archive.org/details/sim_gentlemans-magazine_1812-10_82",
+   "host": "facsimile",
+   "note": "Лондонский ежемесячник; выпуск за октябрь 1812 г. (вышел в конце месяца). Раздел «Abstract of Foreign Occurrences» — обзор иностранных новостей от редакции. Год и выпуск — по описанию копии и колонтитулу «[Oct.»."
+  },
+  "c10-gm-1812-12": {
+   "source_type": "archival_doc",
+   "author_or_institution": "The Gentleman's Magazine (ed. Sylvanus Urban [J. Nichols])",
+   "title": "The Gentleman's Magazine and Historical Chronicle, December 1812 (with the Supplement to vol. LXXXII, part II). London: Nichols, Son, and Bentley, 1812–1813",
+   "year": 1812,
+   "url": "https://archive.org/details/sim_gentlemans-magazine_1812-12_82",
+   "host": "facsimile",
+   "note": "Скан декабрьского выпуска вместе с приложением к т. 82 (ч. II); рубрика «Interesting Intelligence from the London Gazettes» перепечатывает выпуски «Лондонской газеты» (официального правительственного издания) с сокращениями редакции; дословные места выделены кавычками или поданы как текст депеш."
+  },
+  "c10-rejected-addresses-1812": {
+   "source_type": "literary_work",
+   "author_or_institution": "[James Smith and Horace Smith], anonymously",
+   "title": "Rejected Addresses: or the New Theatrum Poetarum. London: Printed for John Miller, 25, Bow-Street, Covent Garden, 1812",
+   "year": 1812,
+   "url": "https://archive.org/details/bib_fict_4117309",
+   "host": "facsimile",
+   "note": "Издание 1812 г. без обозначения выпуска на титуле (копия Sheridan Libraries). Книга вышла анонимно; авторство братьев Смит — по рецензии «Gentleman's Magazine» (ноябрь 1812, «publicly attributed … to two young gentlemen, brothers, of the name of Smith») и по их собственному предисловию к изданию 1833 г., где сказано: «This book was originally published in Oct. 1812» (https://archive.org/details/rejectedaddresse00insmit, лист 24)."
+  },
+  "c10-loc-british-cartoons-g6": {
+   "source_type": "museum_catalog",
+   "author_or_institution": "Library of Congress, Prints and Photographs Division",
+   "title": "Каталожные записи собрания британских карикатур (British Cartoon Prints Collection), Библиотека Конгресса, Вашингтон",
+   "year": 2006,
+   "url": "https://www.loc.gov/pictures/collection/cpbr/",
+   "host": "museum",
+   "note": "Записи самой библиотеки; описание сюжета — цитата из каталога М. Д. Джордж (Catalogue of Political and Personal Satires… British Museum, т. 9). Листы в записях не оцифрованы: приведены только титры. Прочитано через JSON-версию записи (?fo=json)."
+  },
+  "c10-loc-broadside-hull-1812": {
+   "source_type": "museum_catalog",
+   "author_or_institution": "Library of Congress, Rare Book and Special Collections Division (Broadside Collection)",
+   "title": "«Hull's victory: or Huzza for the Constitution». Листовка-песня с гравюрой на дереве, [1812]. Broadside Collection, portfolio 49, no. 37",
+   "year": 1812,
+   "url": "https://www.loc.gov/pictures/item/2023635215/",
+   "host": "museum",
+   "note": "Запись библиотеки (дата «[1812]», техника, размеры, шифр) и её изображение (копийный негатив LC-USZ62-40733, файл 3a41064r.jpg); слова песни прочитаны по изображению. Место печати в записи не указано."
+  },
+  "c10-seaton-1871": {
+   "source_type": "memoir",
+   "author_or_institution": "[Josephine Seaton]",
+   "title": "William Winston Seaton of the «National Intelligencer». A Biographical Sketch. With Passing Notices of His Associates and Friends. Boston: James R. Osgood and Company, 1871",
+   "year": 1871,
+   "url": "https://archive.org/details/williamwinstonse00seat",
+   "host": "facsimile",
+   "note": "Биография, составленная дочерью Ситона; в неё включены выдержки из дневника-писем его жены Сары Гейлс Ситон к матери в Роли (с отточиями издателя). Составитель и издатель — по описанию копии."
+  },
+  "c10-alexandria-gazette-1812-11-27": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Alexandria Gazette, Commercial & Political (Alexandria, D.C.; S. Snowden & J. D. Simms)",
+   "title": "Alexandria Gazette, Commercial & Political, Friday, November 27 [1812], p. 2 (Chronicling America, Library of Congress; оригинал — Library of Virginia)",
+   "year": 1812,
+   "url": "https://www.loc.gov/resource/sn84024014/1812-11-27/ed-1/?sp=2",
+   "host": "facsimile",
+   "note": "Газета округа Колумбия (Александрия входила в округ до 1846 г.). На полосе: «FRIDAY, NOVEMBER 27.»; год — по описанию Библиотеки Конгресса. Статья — перепечатка «From the Boston Gazette»."
+  },
+  "c10-madison-writings-8-letters": {
+   "source_type": "memoir",
+   "author_or_institution": "James Madison; ed. Gaillard Hunt",
+   "title": "The Writings of James Madison. Vol. VIII: 1808–1819. New York: G. P. Putnam's Sons, 1908",
+   "year": 1908,
+   "url": "https://archive.org/details/writingsofjamesm0008unse",
+   "host": "academic_edition",
+   "note": "Научное издание по рукописям Мэдисона (помета «Mad. MSS.»); сокращения автора (Mass & Cont, recd) и надстрочные буквы переданы строкой. Издатель и год — по описанию копии."
+  },
+  "c10-derzhavin-grot-1866-t3": {
+   "source_type": "literary_work",
+   "author_or_institution": "Г. Р. Державин; издание и примечания Я. К. Грота",
+   "title": "Сочинения Державина с объяснительными примечаниями Я. Грота. Т. 3: Стихотворения. СПб.: Изд. Имп. Академии наук, 1866",
+   "year": 1866,
+   "url": "https://archive.org/details/sochinenijaderzhavinat3stihotvorenija58",
+   "host": "facsimile",
+   "note": "Скан на Internet Archive. Орфография издания дореформенная; в выдержке модернизирована (ъ, ѣ, і сняты), пунктуация издания сохранена."
+  },
+  "c10-pertusier-promenades-1815-t3": {
+   "source_type": "literary_work",
+   "author_or_institution": "Шарль Пертюзье (Charles Pertusier), офицер королевской артиллерии, атташе посольства Франции при Порте",
+   "title": "Promenades pittoresques dans Constantinople et sur les rives du Bosphore, suivies d'une notice sur la Dalmatie. T. 3. Paris: H. Nicolle, à la Librairie stéréotype, 1815",
+   "year": 1815,
+   "url": "https://archive.org/details/promenadespittor03pert",
+   "host": "facsimile",
+   "note": "Скан экземпляра Getty Research Institute. Орфография издания («effrayans», «long-temps») сохранена. Должность автора — по титульному листу т. 1 (archive.org/details/promenadespittor01pert)."
+  },
+  "c10-nordiska-nma-0057397": {
+   "source_type": "museum_catalog",
+   "author_or_institution": "Северный музей (Stiftelsen Nordiska museet), Стокгольм",
+   "title": "Запись NMA.0057397: «\"Porla Brunsgäster 1812 i augusti.\" Teckning av J. T. Sergel.» — фотография рисунка в архиве музея (данные музея в Europeana, провайдер kulturarvsdata.se)",
+   "year": 2024,
+   "url": "https://www.europeana.eu/item/91625/nomu_photo_NMA0057397",
+   "host": "museum",
+   "note": "Запись описывает фотографию рисунка (тип «Photo», носитель «Digital bild»), а не сам лист: где хранится оригинал, запись не говорит; техника рисунка не указана. Своя страница музея — digitaltmuseum.se/011013853528 — в этой сети не открывается; запись прочитана через API Europeana. Год в поле year — условный (дата обращения к записи неизвестна из самой записи)."
   }
  },
  "nodes": [
@@ -2886,6 +2985,460 @@
     "status": "confirmed",
     "by": "page image",
     "note": "Страница 2 номера от 20 января 1813 г. (файл 0362), фрагмент изображения IIIF (пиксели 1740,6700,1300×1250): текст прочитан с изображения, совпадает слово в слово; ниже в колонке — «[Translated for the American.] Paris, November 18. Twenty-seventh Bulletin» с боем при Малоярославце (по распознанному тексту той же страницы)."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "c10-cathcart-gazette-borodino-1812",
+   "chapter": "borodino",
+   "region": "london",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "bulletin",
+   "date_ns": "1812-10-07",
+   "date_precision": "day",
+   "headline": "«Лондонская газета»: Бородино — победа русского оружия",
+   "context": "Лондон, октябрь 1812 г. Экстренный выпуск правительственной «Лондонской газеты» печатает депешу посла лорда Каткарта из Петербурга от 13 сентября: сражение 26 августа (7 сентября) 1812 г. при Бородине — русская победа.",
+   "excerpt": {
+    "text": "I am most happy in having to begin my correspondence from St Petersburgh, by announcing that the arms of his Imperial Majesty have been victorious in a most obstinate and general action, fought on the 7th September, at the village of Brodino […]. […] they consider this as by far the most dreadful and destructive engagement they ever witnessed",
+    "lang": "en",
+    "speaker": "виконт Каткарт, британский посол в Петербурге (депеша в «Лондонской газете»)",
+    "addressee": "британское Министерство иностранных дел",
+    "translation": "Я счастлив начать мою переписку из Санкт-Петербурга сообщением, что оружие его императорского величества одержало победу в упорнейшем генеральном сражении 7 сентября у деревни Бородино […]. […] [опытные офицеры] считают это сражение самым страшным и губительным из всех, какие им доводилось видеть",
+    "translator": "редакционный перевод"
+   },
+   "source": "c10-gm-1812-12",
+   "citation_detail": "ч. II, с. 645–646 (рубрика «Interesting Intelligence from the London Gazettes»: «London Gazette Extraordinary. Foreign-office, October 7»; депеша «St. Petersburgh, Sept. 13»)",
+   "flag": "V",
+   "place": {
+    "name": "Лондон, Министерство иностранных дел (Даунинг-стрит)",
+    "lat": 51.5033,
+    "lng": -0.1276
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Лист n148 (колонтитул «645», правая колонка) и n149 (колонтитул «646», левая колонка), изображения w2000: текст совпадает слово в слово, включая написание «Brodino» и «St Petersburgh» (без точки после St). Дата выпуска в журнале — «October 7» (цифра проверена при увеличении). Орфография оригинала."
+   }
+  },
+  {
+   "id": "c10-gm-moscow-no-wavering-1812",
+   "chapter": "moscow",
+   "region": "london",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "newspaper",
+   "date_ns": "1812-10-31",
+   "date_precision": "month",
+   "headline": "Лондонский журнал: потеря Москвы не поколебала царя",
+   "context": "Октябрь 1812 г. Лондонский «Джентльменс мэгэзин» узнаёт о сдаче Москвы 2 (14) сентября из донесения Кутузова и с облегчением пишет: Александр не дрогнул и мира просить не станет, армия цела.",
+   "excerpt": {
+    "text": "We are happy to perceive that the loss of Moscow has produced no wavering on the mind of the Emperor Alexander; but that he is determined to persevere in the contest, and to reject every overture at negotiation. It appears that Kutusow's army still continues unbroken",
+    "lang": "en",
+    "speaker": "редакция «The Gentleman's Magazine» (обзор иностранных новостей)",
+    "translation": "Мы рады видеть, что потеря Москвы не поколебала решимости императора Александра: он намерен продолжать борьбу и отвергать всякие предложения о переговорах. Армия Кутузова, по-видимому, по-прежнему не сломлена",
+    "translator": "редакционный перевод"
+   },
+   "source": "c10-gm-1812-10",
+   "citation_detail": "т. 82, ч. II, с. 384 (рубрика «Abstract of Foreign Occurrences», раздел «Russia»)",
+   "flag": "V",
+   "place": {
+    "name": "Лондон",
+    "lat": 51.5074,
+    "lng": -0.1278
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Лист n83, изображение w2000, колонтитул «384 Abstract of Foreign Occurrences. [Oct.», левая колонка: обе фразы совпадают слово в слово (перенос «and- / to reject» снят). Дата — месяц выпуска; точный день выхода по странице не установлен."
+   }
+  },
+  {
+   "id": "c10-order-in-council-reprisals-1812-10-13",
+   "chapter": "tarutino",
+   "region": "london",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "order",
+   "date_ns": "1812-10-13",
+   "date_precision": "day",
+   "headline": "Принц-регент разрешает каперство против США — и зовёт к миру",
+   "context": "13 октября 1812 г. Приказ в Совете: британским судам дан доступ к каперским свидетельствам против США, но тут же сказано, что Лондон готов заключить перемирие. Армия Кутузова стоит в Тарутине, Наполеон в Москве ждёт ответа на свои мирные письма.",
+   "excerpt": {
+    "text": "His Royal Highness the Prince Regent is nevertheless pleased hereby to declare, that nothing in this Order contained shall be understood to recal or affect the Declaration […] that his Royal Highness, animated by a sincere desire to arrest the calamities of war, has authorised the said Commander to sign a convention",
+    "lang": "en",
+    "speaker": "принц-регент Георг в Тайном совете (приказ в Совете от 13 октября 1812 г.)",
+    "translation": "Его королевское высочество принц-регент тем не менее соизволяет объявить, что ничто в настоящем приказе не должно пониматься как отмена или ослабление того заявления […], что его королевское высочество, движимый искренним желанием прекратить бедствия войны, уполномочил названного командующего подписать соглашение",
+    "translator": "редакционный перевод"
+   },
+   "source": "c10-gm-1812-12",
+   "citation_detail": "ч. II, с. 648 (раздел «Letters of Marque against the Americans»; заключительная часть приказа приведена дословно в кавычках, остальное — пересказ журнала)",
+   "flag": "V",
+   "place": {
+    "name": "Лондон",
+    "lat": 51.5074,
+    "lng": -0.1278
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Лист n151, изображение w2000, колонтитул «648», левая колонка внизу: дословная цитата приказа («The Order then concludes:—») совпадает слово в слово, включая «recal». Пропуск […] — слова о том, кому было поручено объявить заявление правительству США. Что приказ разрешает «letters of marque or general reprisals», — из пересказа журнала на той же странице."
+   }
+  },
+  {
+   "id": "c10-bear-bulldog-monkey-1812",
+   "chapter": "borodino",
+   "region": "london",
+   "lens": "arts",
+   "kind": "reflection",
+   "form": "print",
+   "date_ns": "1812-08-24",
+   "date_precision": "day",
+   "headline": "Лондонский лист: медведь, бульдог и обезьяна",
+   "context": "Лондон, 24 августа 1812 г., две недели до Бородина. На цветной гравюре из лавки Уильяма Холланда Наполеон — обезьяна ниже пояса: его держит русский медведь и треплет британский бульдог. Мир России и Британии подписан в Эребру 18 июля.",
+   "source": "c10-loc-british-cartoons-g6",
+   "citation_detail": "шифр PC 1 - 11896 (A size) [P&P]; каталог М. Д. Джордж, т. 9, № 11896",
+   "read_url": "https://www.loc.gov/pictures/item/2006686713/",
+   "flag": "V",
+   "place": {
+    "name": "Лондон",
+    "lat": 51.5074,
+    "lng": -0.1278
+   },
+   "artwork": {
+    "maker": "Издатель Уильям Холланд; гравёр предположительно Уильям Хит (в записи «[Heath?]»)",
+    "title": "The bear the bull dog and the monkey",
+    "date": "24 августа 1812",
+    "medium": "Гравюра, раскрашенная",
+    "collection": "Библиотека Конгресса, отдел эстампов и фотографий",
+    "inventory": "PC 1 - 11896",
+    "city": "Вашингтон",
+    "kind": "print"
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "museum record",
+    "note": "Запись LoC 2006686713 (JSON): заглавие, выходные данные «London : Pub. by William Holland, 1812 Aug. 24.», ответственность «[Heath?].», техника «1 print : engraving, color.», шифр PC 1 - 11896, описание сюжета по Джордж («Napoleon, an ape from the waist down … gripped by the Russian bear and savaged by the British bulldog»). Лист в записи не оцифрован. Мир в Эребру — по тексту договора в «Annual Register» за 1812 г. (с. 381–382, «Done at Orebro, the 6th (18) July, 1812»)."
+   }
+  },
+  {
+   "id": "c10-rejected-addresses-buonaparte-fire-1812",
+   "chapter": "moscow",
+   "region": "london",
+   "lens": "literature",
+   "kind": "reflection",
+   "form": "poem",
+   "date_ns": "1812-10-01",
+   "date_precision": "month",
+   "headline": "«Отвергнутые обращения»: Бонапарт поджигает лондонские театры",
+   "context": "Октябрь 1812 г. Москва сгорела в сентябре, а в Лондоне выходит книга пародий к открытию нового театра Друри-Лейн, сгоревшего в 1809 г. Пародийный патриот винит в лондонских пожарах «низкого Буонапарте».",
+   "excerpt": {
+    "text": "Base Buonaparte, filled with deadly ire, / Sets one by one our playhouses on fire: / Some years ago he pounced with deadly glee on / The Opera House, then burnt down the Pantheon; […] Who burnt (confound his soul!) the houses twain / Of Covent Garden and of Drury Lane?",
+    "lang": "en",
+    "speaker": "Джеймс и Хорас Смит (анонимно; пародия «A Loyal Effusion, by W. T. F.» на поэта У. Т. Фицджеральда)",
+    "translation": "Низкий Буонапарте, злобой одержим, / Театры наши жжёт один за другим: / Ещё давно, ликуя, он набросился / На Оперу, а там и Пантеон спалил; […] Кто сжёг (будь проклят он!) два дома муз — / Ковент-Гарден и Друри-Лейн?",
+    "translator": "редакционный перевод"
+   },
+   "source": "c10-rejected-addresses-1812",
+   "citation_detail": "с. 2–3 («Loyal Effusion, by W. T. F.»)",
+   "flag": "V",
+   "place": {
+    "name": "Лондон, театр Друри-Лейн",
+    "lat": 51.5129,
+    "lng": -0.1203
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Титул — лист n12 (Лондон, Джон Миллер, 1812; обозначения выпуска нет). Стихи — лист n27 (колонтитул «2», последние четыре строки страницы) и лист n28 (колонтитул «3»): совпадают слово в слово. Месяц выхода — по пометке «This book was originally published in Oct. 1812» в издании 1833 г. (лист n24), проверено по изображению."
+   }
+  },
+  {
+   "id": "c10-satirist-french-eagles-1812",
+   "chapter": "tarutino",
+   "region": "london",
+   "lens": "arts",
+   "kind": "reflection",
+   "form": "print",
+   "date_ns": "1812-10-01",
+   "date_precision": "day",
+   "headline": "«Сатирист»: что принесли Лондону французские орлы",
+   "context": "Лондон, 1 октября 1812 г. Накануне в Уайтхолльскую часовню торжественно внесли французских орлов, взятых в Испании; журнал «Сатирист» откликается листом. В эти дни армия Кутузова становится лагерем у Тарутина.",
+   "source": "c10-loc-british-cartoons-g6",
+   "citation_detail": "шифр PC 1 - 11905 (A size) [P&P]; каталог М. Д. Джордж, т. 9, № 11905",
+   "read_url": "https://www.loc.gov/pictures/item/2006686670/",
+   "flag": "V",
+   "place": {
+    "name": "Лондон",
+    "lat": 51.5074,
+    "lng": -0.1278
+   },
+   "artwork": {
+    "maker": "У. Х. Брук (подпись «W. H. Ekoorb [Brooke], delt. et aqa forts fecit»; замысел — «Satirist, invt.»)",
+    "title": "Effects of the arrival of French eagles in England. Satirist, 1st October 1812",
+    "date": "1 октября 1812",
+    "medium": "Акватинта, раскрашенная",
+    "collection": "Библиотека Конгресса, отдел эстампов и фотографий",
+    "inventory": "PC 1 - 11905",
+    "city": "Вашингтон",
+    "kind": "print"
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "museum record",
+    "note": "Запись LoC 2006686670 (JSON): заглавие с датой «Satirist 1st October 1812», ответственность «Satirist, invt. ; W. H. Ekoorb [Brooke], delt. et aqa forts fecit.», техника «1 print : aquatint, colour.», шифр PC 1 - 11905; по Джордж — две части, слева ночная лондонская улица с домом Бёрдетта и похоронной процессией. Лист не оцифрован. Церемония 30 сентября — по хронике «Annual Register» за 1812 г. («30. The ceremony of depositing in Whitehall chapel the eagles and colours … wrested from the French in Spain»), прочитано по тексту копии."
+   }
+  },
+  {
+   "id": "c10-madison-to-jefferson-1812-08-17",
+   "chapter": "smolensk",
+   "region": "washington",
+   "lens": "geopolitics",
+   "kind": "witness",
+   "form": "letter",
+   "date_ns": "1812-08-17",
+   "date_precision": "day",
+   "headline": "Мэдисон — Джефферсону: оппозиция «засорила колёса войны»",
+   "context": "Вашингтон, 17 августа 1812 г., день штурма Смоленска. Президент Мэдисон пишет Джефферсону, что кампания против Канады буксует. Он ещё не знает, что накануне генерал Халл сдал Детройт без боя.",
+   "excerpt": {
+    "text": "The seditious opposition in Mass & Cont with the intrigues elsewhere insidiously co-operating with it, have so clogged the wheels of the war that I fear the campaign will not accomplish the object of it. […] We just learn, but from what cause remains to be known, that the important post of Machilimackinac has fallen into the hands of the Enemy.",
+    "lang": "en",
+    "speaker": "Джеймс Мэдисон, президент США",
+    "addressee": "Томас Джефферсон",
+    "translation": "Мятежная оппозиция в Массачусетсе и Коннектикуте вместе с интригами, исподволь помогающими ей в других местах, так засорила колёса войны, что я боюсь: кампания не достигнет своей цели. […] Мы только что узнали — причина пока неизвестна, — что важный пост Мичилимакинак попал в руки неприятеля.",
+    "translator": "редакционный перевод"
+   },
+   "source": "c10-madison-writings-8-letters",
+   "citation_detail": "т. 8, с. 210–211 (письмо «To Thomas Jefferson», Washington, Aug. 17, 1812)",
+   "flag": "S",
+   "place": {
+    "name": "Вашингтон, Президентский дом",
+    "lat": 38.8977,
+    "lng": -77.0365
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Листы n235 (колонтитул «210»: заголовок и дата письма, начало фразы) и n236 (колонтитул «211»): текст совпадает слово в слово; надстрочное «t» в «Cont» передано строкой. Издание Ханта по рукописи — поэтому флаг S. Сдача Детройта 16 августа — по уже принятому узлу «Детройт сдан без боя: приказ генерала Халла»."
+   },
+   "people": [
+    "madison"
+   ]
+  },
+  {
+   "id": "c10-hulls-victory-song-1812",
+   "chapter": "smolensk",
+   "region": "washington",
+   "lens": "literature",
+   "kind": "reflection",
+   "form": "song",
+   "date_ns": "1812-08-19",
+   "date_precision": "day",
+   "later": true,
+   "headline": "Песня-листовка «Победа Халла»: «Конститьюшн» топит «Герьер»",
+   "context": "19 августа 1812 г., на другой день после падения Смоленска, фрегат «Конститьюшн» капитана Айзека Халла разбил британский «Герьер». В том же году по Америке ходит листовка с гравюрой и песней об этом бое.",
+   "excerpt": {
+    "text": "Ye true sons of freedom, give ear to my song, / While the praise of brave HULL I attempt to prolong, […] On the twentieth of August, a sail we espied, / We hove to, and soon she came up along side; / The Drum beat to quarters, to quarters we run, / And each tar bravely swore to stand fast to his gun.",
+    "lang": "en",
+    "speaker": "неизвестный автор (листовка «Hull's victory: or Huzza for the Constitution»)",
+    "translation": "Сыны свободы, слушайте песню мою: / Храброго ХАЛЛА я славлю и пою, […] Двадцатого августа парус мы видим вдали, / Легли мы в дрейф — и вот он борт о борт пришли; / Бьёт барабан тревогу, к орудиям бегом, / И каждый матрос поклялся стоять при своём.",
+    "translator": "редакционный перевод"
+   },
+   "source": "c10-loc-broadside-hull-1812",
+   "citation_detail": "Broadside Collection, portfolio 49, no. 37; негатив LC-USZ62-40733; левая колонка, строфы 1 и 3",
+   "read_url": "https://www.loc.gov/pictures/item/2023635215/",
+   "flag": "V",
+   "place": {
+    "name": "Северная Атлантика, место боя (приблизительно)",
+    "lat": 41.7,
+    "lng": -55.5
+   },
+   "artwork": {
+    "maker": "неизвестный мастер",
+    "title": "Hull's victory: or Huzza for the Constitution",
+    "date": "[1812]",
+    "medium": "Гравюра на дереве с текстом песни; лист 8,3 × 12,4 см (так в записи)",
+    "collection": "Библиотека Конгресса, отдел редких книг (Broadside Collection)",
+    "inventory": "portfolio 49, no. 37",
+    "city": "Вашингтон",
+    "kind": "print"
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Запись LoC 2023635215 (JSON): дата «[1812]», техника и шифр. Слова прочитаны по изображению записи (IIIF, ширина 1600): совпадают слово в слово; в «tar» буква «t» повреждена. Песня называет день боя «twentieth of August»; по рапорту Дэкреса в «Лондонской газете» бой был 19 августа («the 19th ult.» — «Gentleman's Magazine», дек. 1812, с. 646–647), поэтому дата узла — 19 августа. Координаты места боя приблизительны."
+   }
+  },
+  {
+   "id": "c10-alexandria-gazette-state-of-war-in-russia-1812-11-27",
+   "chapter": "berezina",
+   "region": "washington",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "newspaper",
+   "date_ns": "1812-11-27",
+   "date_precision": "day",
+   "headline": "Газета округа Колумбия: Наполеону надо победить армии, а не Москву",
+   "context": "27 ноября 1812 г., в дни переправы через Березину, газета Александрии (тогда округ Колумбия) перепечатывает из бостонской газеты статью о войне в России. Новости идут через океан месяцами: автор ещё гадает, дойдёт ли Наполеон до Москвы.",
+   "excerpt": {
+    "text": "But the battle of Mojaisk is to decide every thing—It may or it may not. The Russians probably will fight there; they may retreat, and Napoleon may get to Moscow; but have they not retreated before? Have their armies been broken in the retreat? It is these armies, and not Moscow, that he must conquer",
+    "lang": "en",
+    "speaker": "анонимный автор «Бостонской газеты» (перепечатка «From the Boston Gazette»)",
+    "translation": "Но всё, мол, решит битва при Можайске. Может быть, да, а может быть, и нет. Русские, вероятно, дадут там бой; они могут отступить, и Наполеон может дойти до Москвы, — но разве они не отступали прежде? Разве их армии сломлены отступлением? Покорить ему нужно эти армии, а не Москву",
+    "translator": "редакционный перевод"
+   },
+   "source": "c10-alexandria-gazette-1812-11-27",
+   "citation_detail": "с. 2, статья «The State of War in Russia» (заголовок: «From the Boston Gazette»)",
+   "flag": "V",
+   "place": {
+    "name": "Александрия (округ Колумбия)",
+    "lat": 38.8048,
+    "lng": -77.0469
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Изображение полосы через IIIF Библиотеки Конгресса (файл 0214, участки по координатам ALTO): шапка «ALEXANDRIA GAZETTE, COMMERCIAL & POLITICAL … FRIDAY, NOVEMBER 27.», заголовок «From the Boston Gazette. THE STATE OF WAR IN RUSSIA.» и цитата — совпадают слово в слово. После «not Moscow» на полосе стёртый знак, похожий на точку; передан запятой по смыслу."
+   }
+  },
+  {
+   "id": "c10-seaton-madison-dinner-1812-11-12",
+   "chapter": "berezina",
+   "region": "washington",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "letter",
+   "date_ns": "1812-11-12",
+   "date_precision": "day",
+   "headline": "Обед у Мэдисонов: за столом Вашингтон Ирвинг и «молодой русский»",
+   "context": "Вашингтон, ноябрь 1812 г., за две недели до Березины. Сара Ситон, жена издателя «Нэшнл интеллидженсер», пишет матери, как обедала у президента. Среди гостей — американский посланник в Англии, писатель Ирвинг и «молодой русский».",
+   "excerpt": {
+    "text": "The party already assembled consisted of the Treasurer of the United States; Mr. Russell, the American Minister to England; […] Washington Irving, the author of Knickerbocker and Salmagundi; Mr. Thomas, an European; a young Russian, Mr. Poindexter, William R. King and two other gentlemen",
+    "lang": "en",
+    "speaker": "Сара Гейлс Ситон",
+    "addressee": "её мать (письмо-дневник)",
+    "translation": "Уже собравшееся общество состояло из казначея Соединённых Штатов; мистера Рассела, американского посланника в Англии; […] Вашингтона Ирвинга, автора «Никербокера» и «Салмаганди»; мистера Томаса, европейца; молодого русского, мистера Пойндекстера, Уильяма Р. Кинга и ещё двух джентльменов",
+    "translator": "редакционный перевод"
+   },
+   "source": "c10-seaton-1871",
+   "citation_detail": "с. 84 (запись «November 12, 1812»)",
+   "flag": "S",
+   "place": {
+    "name": "Вашингтон, Президентский дом",
+    "lat": 38.8977,
+    "lng": -77.0365
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Лист n93, колонтитул «84»: под датой «November 12, 1812» — «On Tuesday, William and I repaired to the palace…», перечень гостей совпадает слово в слово. Флаг S: письмо известно по выдержкам в биографии 1871 г. Автор письма назван в книге «Mrs. Seaton»; имя Сара Гейлс — по тексту книги о браке Ситона с дочерью Джозефа Гейлса (октябрь 1812)."
+   },
+   "people": [
+    "madison"
+   ]
+  },
+  {
+   "id": "c10-derzhavin-gimn-pod-peplom-moskva",
+   "chapter": "berezina",
+   "region": "moscow",
+   "lens": "literature",
+   "kind": "reflection",
+   "form": "poem",
+   "date_ns": "1812-12-31",
+   "date_precision": "year",
+   "later": true,
+   "headline": "Державин: «Под пеплом в дыме зрю Москву»",
+   "context": "Французы изгнаны, и Г. Р. Державин пишет «Гимн лиро-эпический на прогнание французов». Победная ода начинается с тоски по сожжённой Москве. Писал он не в Москве: Грот относит гимн к 1812 г., напечатан он в Петербурге в 1813 г.",
+   "excerpt": {
+    "text": "Что ж в сердце чувствую тоску\nИ грусть в душе моей смертельну?\nРазрушенну и обагренну\nПод пеплом в дыме зрю Москву.\nО страх! о скорбь! Но свет с эмпира\nОбъял мой дух, — отблещет лира",
+    "lang": "ru",
+    "speaker": "Г. Р. Державин"
+   },
+   "source": "c10-derzhavin-grot-1866-t3",
+   "citation_detail": "т. 3, № XXXIX, с. 138, строфа 2; примечание Я. К. Грота — с. 137, прим. 1",
+   "flag": "S",
+   "place": {
+    "name": "Петербург (место первой публикации)",
+    "lat": 59.9343,
+    "lng": 30.3351
+   },
+   "read_url": "https://archive.org/details/sochinenijaderzhavinat3stihotvorenija58/page/n163",
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Лист n163, колонтитул «138 Гимнъ лиро-эпическій»: строфа 2 совпадает слово в слово (после «Москву» в издании точка; OCR даёт запятую — сверено по изображению). Лист n162, колонтитул «1812. 137»: заглавие XXXIX и прим. 1 Грота — 13 января 1813 г. А. Измайлов пишет из Петербурга, что Державин «написал какой-то славный гимн на наши победы»; гимн напечатан в «Чтении в Беседе любителей русского слова» 1813, кн. X, с. 3. Точной даты написания у Грота нет: год 1812 — по рубрике тома (старый стиль), поэтому date_precision = year, later = true (после Березины). Место написания Грот не называет; place — город первой публикации."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "c10-pertusier-chuma-konstantinopol-1812",
+   "chapter": "maloyaroslavets",
+   "region": "constantinople",
+   "lens": "everyday",
+   "kind": "reflection",
+   "form": "prose",
+   "date_ns": "1815-01-01",
+   "date_precision": "year",
+   "later": true,
+   "headline": "Пертюзье: чума 1812 года «считала жертвы тысячами»",
+   "context": "Осенью 1812 г., пока под Малоярославцем решается путь отступления Наполеона, Константинополь косит чума. Атташе французского посольства Ш. Пертюзье вспомнит её в элегической прогулке по кладбищу «Большое поле мёртвых» (Париж, 1815).",
+   "excerpt": {
+    "text": "La peste depuis long-temps n'avait point encore causé des ravages aussi effrayans dans l'Empire Ottoman, que ceux qui dévastaient sa capitale à l'époque à laquelle je me reporte, c'est-à-dire en 1812. Elle comptait ses victimes par milliers […]. Quelquefois, afin de mieux tromper et surprendre, elle feignait de vouloir s'éteindre.",
+    "lang": "fr",
+    "speaker": "Шарль Пертюзье",
+    "translation": "Давно уже чума не производила в Османской империи таких страшных опустошений, как те, что разоряли её столицу в то время, к которому я мысленно возвращаюсь, — то есть в 1812 году. Она считала свои жертвы тысячами […]. Порой, чтобы вернее обмануть и застать врасплох, она делала вид, будто хочет угаснуть.",
+    "translator": "перевод редакции"
+   },
+   "source": "c10-pertusier-promenades-1815-t3",
+   "citation_detail": "т. 3, Девятнадцатая прогулка («Grand champ des morts»), с. 49",
+   "flag": "V",
+   "place": {
+    "name": "Константинополь, кладбище «Большое поле мёртвых» у Перы",
+    "lat": 41.0335,
+    "lng": 28.977
+   },
+   "read_url": "https://archive.org/details/promenadespittor03pert/page/n58",
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Лист n58, колонтитул «GRAND CHAMP DES MORTS. 49», сигнатура «3. 4» внизу: абзац «La peste depuis long-temps…» совпадает слово в слово; вырезана середина фразы о том, что чума грозила истребить всё население. Орфография издания («effrayans»). Глава — «Dix-neuvième promenade» (колонтитул с. 48 и 50). Титул т. 1 (Paris, H. Nicolle, 1815): автор — «attaché à l'Ambassade de France près la Porte Ottomane». Отнесено к откликам: это не дневник, а элегическая проза, написанная и изданная позже (later = true, дата — год издания); точной даты осени 1812 г. в тексте нет, связь с главой — по эпидемии, о которой уже говорит сводка из Константинополя 10 октября."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "c10-sergel-porla-brunnsgaster-aug-1812",
+   "chapter": "smolensk",
+   "region": "stockholm",
+   "lens": "everyday",
+   "kind": "reflection",
+   "form": "drawing",
+   "date_ns": "1812-08-15",
+   "date_precision": "month",
+   "headline": "Сергель рисует курортников Порлы, август 1812",
+   "context": "Август 1812 г.: в Эребру закрывается риксдаг (18 августа), под Смоленском идёт бой. Старый скульптор Ю. Т. Сергель рисует карикатуры на гостей минерального курорта Порла в Нерке — в сорока километрах от Эребру: два ряда хромых, сутулых, закутанных фигур.",
+   "source": "c10-nordiska-nma-0057397",
+   "citation_detail": "Северный музей, NMA.0057397 (фотография рисунка); надпись на листе: «Porla Brunsgäster 1812 i Augusti»",
+   "flag": "V",
+   "place": {
+    "name": "Порла-брунн (Нерке, Швеция)",
+    "lat": 59.0246,
+    "lng": 14.6971
+   },
+   "artwork": {
+    "maker": "Юхан Тобиас Сергель",
+    "title": "«Porla Brunsgäster 1812 i augusti» («Гости курорта Порла, август 1812»)",
+    "date": "август 1812",
+    "medium": "Рисунок (в записи — «Teckning»; техника не указана)",
+    "collection": "Северный музей (Nordiska museet), Стокгольм — фотография рисунка в архиве музея; местонахождение оригинала в записи не указано",
+    "inventory": "NMA.0057397",
+    "city": "Стокгольм",
+    "kind": "drawing"
+   },
+   "read_url": "https://api.europeana.eu/record/v2/91625/nomu_photo_NMA0057397.json?wskey=api2demo",
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Запись музея (через API Europeana): dcCreator «Sergel, Johan Tobias»; dcTitle и dcDescription «\"Porla Brunsgäster 1812 i augusti.\" Teckning av J. T. Sergel.»; тема «Konst : Teckning»; тип «Photo». Превью изображения (Europeana thumbnail, 400 px) осмотрено: лист с двумя рядами карикатурных фигур с палками и в накидках, вверху надпись пером, читается как «Porla Brunsgäster 1812 i Augusti» — при малом разрешении сверены дата и слово «Augusti», остальное по записи. Выдержки нет (шведский язык не разрешён). Месяц — по надписи; день не указан, date_ns — середина месяца. Координаты Порлы — по записи Шведского управления по наследию (RAA, источник Porla, через Europeana). Пребывание Сергеля в Порле в записи не утверждается."
    },
    "evidence": "documented"
   }
