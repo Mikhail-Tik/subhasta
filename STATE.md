@@ -18,6 +18,15 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — picture labels and quotes with their edition (board C-12, lane C, Claude).**
+  `7dd8abb`, fixes `232ed1a`, `0d6c836`. `tools/wire_pics_1812.py`: the curator's word over a record (Burns, d. 1796, is no longer
+  the maker of the 1805 Trafalgar chapbook; Brown 239364 dated 1814) and the 21 English date labels in Russian; two Rijksmuseum
+  oils of 1813 move from «Тарутино» to «За Неман» (`build_pics_spec.py`). `ui/pictures.ts`: «No Copyright – United States» reads
+  «без авторских прав в США». The 29th bulletin now from Correspondance t. 24, no. 19365, pp. 325 and 329, read on the page
+  images (V; «Plus de 30,000 chevaux» as printed). Golfe-Juan: the unsourced «Hail, France, land of heroes» gives way to the
+  proclamation «La victoire marchera au pas de charge» (t. 28, no. 21682, p. 4) in the scene and its quiz. Test `picture-labels`.
+  Incident: 7dd8abb was pushed while a rebase had stopped on `pictures-war-1812.json` and carried merge markers into it for a few
+  minutes; 232ed1a rewrote the file from its generator. Pushes from this lane now check `git status` for a rebase first.
 - **22 Dec 2026: ChronoGlobe — «Как смотреть» speaks the shared table of keys (board A-6, lane A, Claude; code `4a1ced17`, docs `3294dfa6`).**
   `ui/contents.ts` `howTo()`: the globe's rows are `controlsOf('globe')` plus the camera's chip; at 1:1 a field's rows, then what only a
   scene has («в сценах 1:1 — E или щелчок по золотой точке…»), and «Только поле». No hand-written key lines remain; `tests/howto.test.ts`.
