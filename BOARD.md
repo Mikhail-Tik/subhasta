@@ -195,7 +195,7 @@
 - accept: лагерь у дворца живой и проверенный (V), новые вещи в руки, оговорки и пробелы обновлены; снимок.
 
 ### B-8 P1 Печь Ломоносова и другие крупные вещи без фактуры (AUDIT.md §3: «печь — голые коробки»)
-- status: claimed
+- status: done · `1e127f6c` (сборка `dbb345ca`); STATE v98; снимки — `shots/immersion/lomonosov-hearth-before-1920.png`, `lomonosov-hearth-after-1920.png`
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
 - branch: `claude/B-8-hearth`
 - note: кладка — геометрией в самом наборе (кирпич к кирпичу, швы раствора, три тона кирпича), без изменения `propMaterial`

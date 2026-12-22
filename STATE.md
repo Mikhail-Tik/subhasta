@@ -18,6 +18,15 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v98 (22 Dec 2026): ChronoGlobe — B-8, Lomonosov's hearth laid brick by brick** (Claude, thread «Погружение в сцены 1812 года»;
+  code `1e127f6c`, docs `dbb345ca`). `field3d/room/props.ts` `hearth`: the platform and the three furnaces of the 1745 legend are now
+  brickwork in the kit itself — each brick a quad 2 mm proud of a lime core (26 × 6.5 cm faces, 1.1 cm joints, running bond, three
+  burns), soot over each mouth fading upward, iron frames and doors swung open, iron bands and a lid on the athanor, ash-pits in the
+  platform's face, a clay retort whose neck runs down into a glass receiver on a brick stand, a poker and tongs; the mouths face the
+  stoker's side (+z). Helpers `brickFace`, `brickBox`, `brickRound`, `mouth`. Still one draw (one shape); 5 212 triangles unlit,
+  5 996 lit (the coals made low-poly). `lomonosov-1752.ts`: one more «reconstructed» line for the brickwork, doors and fire-irons.
+  Checks: tsc, vitest 1054, pack, walk clean on the branch. Shots: `shots/immersion/lomonosov-hearth-before-1920.png`,
+  `lomonosov-hearth-after-1920.png`.
 - **22 Dec 2026: ChronoGlobe — «Ставка главнокомандующего» twice or three times in every 1812 chapter (board N-9, lane N, Claude; code `4d34ae6e`, docs `89966b2e`).**
   Five new questions on decisions the scenes already show: Raevsky holds Smolensk, Napoleon walks out of the burning Kremlin, Kutuzov
   strikes Murat at Tarutino, Dokhturov's chasseurs first into Maloyaroslavets, the bridges at Studianka. Each rests on its chapter's own
