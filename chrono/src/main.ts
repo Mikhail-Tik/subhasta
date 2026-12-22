@@ -27,6 +27,7 @@ import { groundSwitcher } from './ui/groundSwitcher';
 import type { PinSpec } from './globe/pins';
 import type { GroundRoute } from './data/eras';
 import { ROOM_SCENES } from './data/eras/timemachine';
+import { Latest } from './field3d/shared/latest';
 import ERAS from 'virtual:chrono-eras';
 import type { See } from './core/fieldpauses';
 import type { FindsLayer } from './ui/finds';
@@ -357,15 +358,20 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     sceneNow = null; dirty = true;
   };
   const scenePerson = (id: string): void => { withRoom((r) => r.go({ kind: 'person', id })); };
+  /* a scene's parts arrive later than it is asked for: a second request meanwhile (a double click on the mark, another scene) wins,
+     and the first builds nothing — otherwise its figures and its panel stayed on the ground with nobody to take them down */
+  const sceneSeat = new Latest();
   const startScene = (): void => {
     const rec = sceneWant, g = ground;
     if (!rec || !g) return;
     sceneWant = null;
+    const ticket = sceneSeat.ask();
     if (rec.minute !== undefined) fieldBar.setMinutes(rec.minute);
     g.hold();
     Promise.all([import('./field3d/scene'), import('./ui/scene')]).then(([{ SceneStage: Stage3 }, { ScenePanel: Panel }]) => {
       const w = g.world;
-      if (ground !== g || !w.relief || !w.shared) return;
+      if (!sceneSeat.holds(ticket) || ground !== g || !w.relief || !w.shared) return;
+      closeScene();   /* never two scenes on one ground */
       const relief = w.relief;
       const plates = new Map((ix.pkg.uniforms ?? []).map((u) => [u.id, u.drawing]));
       const st = new Stage3({ scene: w.scene, relief, shared: w.shared, street: w.street, solid: w.solid }, rec, plates);

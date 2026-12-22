@@ -426,7 +426,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     const hourChanged = next.hour !== state.hour;
     state = next;
     const hash = writeState(data, state);
-    if (location.hash !== hash) history.replaceState(null, '', hash);
+    /* a frame that may not touch its address (a preview, a browser that counts the calls): the scene goes on, the link stays */
+    if (location.hash !== hash) { try { history.replaceState(null, '', hash); } catch { /* the link stays as it was */ } }
     if (spaceChanged && fly) {
       const s = spaceOf(state.space);
       if (holding) { holding = ''; putBack(); }

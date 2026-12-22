@@ -125,7 +125,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, plan: unknown
       set.dispose();
       set = quarter(next.place, plan);
       scene.add(set.root);
-      if (location.hash !== pilotHash(next.place)) history.replaceState(null, '', pilotHash(next.place));
+      /* a frame that may not touch its address: the quarter changes all the same, the link stays as it was */
+      if (location.hash !== pilotHash(next.place)) { try { history.replaceState(null, '', pilotHash(next.place)); } catch { /* the link stays */ } }
     }
     dirty = true;
     eye.go(next);
