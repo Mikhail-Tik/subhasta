@@ -11,7 +11,8 @@
 
    Each line is printed as its step ends. Besides errors it holds three budgets, so a regression fails here and not at the show:
    the GPU's textures, framebuffers and canvases come back to what the globe alone had once a place is left (nothing a place made
-   stays alive), no task holds the page longer than LONG_MS while the film plays on the globe, and the JS heap after the walk is
+   stays alive), no task holds the page longer than LONG_MS while the film plays on the globe (where a GPU draws: in software every frame is
+   a long task, and the longest is printed), and the JS heap after the walk is
    within HEAP_MB of the globe's own (after a collection).
 
    In a browser that draws in software a step takes seconds (the relief and the ground are baked on the CPU): the timeouts are
@@ -128,7 +129,14 @@ await inGroup(async () => {
     const from = await page.evaluate(() => performance.now());
     await page.keyboard.press('Space'); await settle(5000); await page.keyboard.press('Space');
     const longest = await page.evaluate((from) => Math.max(0, ...window.__walk.longs.filter(([at]) => at > from).map(([, d]) => d)), from);
-    if (longest > LONG_MS) throw new Error(`a task held the page ${Math.round(longest)} ms while the film played (budget ${LONG_MS} ms)`);
+    /* in a browser that draws in software every frame is a long task of its own (the drawing blocks the page): the budget holds only
+       where a GPU draws, and here the longest is printed for the record */
+    const soft = await page.evaluate(() => {
+      const gl = document.createElement('canvas').getContext('webgl'), x = gl?.getExtension('WEBGL_debug_renderer_info');
+      return /swiftshader|llvmpipe|software/i.test(x ? String(gl.getParameter(x.UNMASKED_RENDERER_WEBGL)) : '');
+    });
+    if (soft) console.log(`        longest task while the film played: ${Math.round(longest)} ms (software drawing: not held to ${LONG_MS} ms)`);
+    else if (longest > LONG_MS) throw new Error(`a task held the page ${Math.round(longest)} ms while the film played (budget ${LONG_MS} ms)`);
     const t1 = await page.evaluate(() => window.__chrono.clock.t);
     if (!(t1 > t0)) throw new Error('the clock did not move');
   });
