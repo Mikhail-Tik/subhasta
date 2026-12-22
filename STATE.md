@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v98 (22 Dec 2026): ChronoGlobe — L-17, the towns' open land** (codex-opus; code `43e50188`, `7ce38917`, docs `fc66d632`). `materials.ts`
+  `OPEN_TONE_GLSL` / `OPEN_LAND_GLSL`: a town's commons and banks have lush and dry reaches, clumps, bare spots, tussocks and paths
+  (`openLand`), its yards and squares are worn, stained and rutted (`trodden`); each detail melts into its average before it is smaller
+  than a pixel. The grass (`trees.ts Grass`) stands in towns too: it takes the ground's own uniforms of the plan, so it keeps off
+  streets, yards and paths; `Ground.plainWater()` leaves a trace of the river's mark for it; `uLane` keeps a road to a gate clear
+  (`capitals/{smolensk,streets}.ts`). `tests/open-land.test.ts` (5) also guards the shader lines the capitals patch. Picture
+  `audit/2026-12-22/img/l17-open-land.jpg`. Checks: tsc, vitest 1052, pack, walk clean; first screen 1496 KB of 1500.
 - **v91.4 (22 Dec 2026): ChronoGlobe — D-17, the globe's frame no longer depends on how the film came** (Claude, «Скорость и код»; code `83c79435`, docs `5547028e`).
   `measure` found the globe's picture at a moment different when the clock jumped to it and when it played up to it (0 of 5
   frames alike; 500-odd pixels along straight lines, up to 26 of 255). The lines were the seams of the fine relief tiles: two tiles
