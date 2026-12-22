@@ -577,10 +577,12 @@
 - status: claimed
 - owner: codex-opus · 2026-12-22 UTC
 - branch: `codex-opus/L-21-town-edge`
-- files: `chrono/src/field3d/ground.ts` (`uCityFade`), `chrono/src/field3d/city.ts` (`fringeMetres`)
+- files: `chrono/src/field3d/ground.ts` (`uCityFade`), `chrono/src/field3d/city.ts` (`fringe`), `chrono/src/field3d/materials.ts` (`townCommon`),
+  `chrono/src/field3d/trees.ts` (трава), новый `chrono/tests/townedge.test.ts`
 - evidence: codex-opus, 22 дек: Смоленск, «Земля 1:1», вид с 2,6 км — луг вокруг города обрывается ровной линией по рамке плана, дальше
   сразу полосы пашни; то же у Москвы. Для Парижа 1705 года край уже растушёван (`uCityFade`).
-- accept: тот же вид: граница луга и пашни рваная, без прямых линий; у Парижа и Петербурга ничего не изменилось.
+- accept: тот же вид: граница луга и пашни рваная, без прямых линий; то же у Петербурга (рамка видна и там); дома у обреза листа редеют в сады, как у Парижа;
+  кварталы Смоленска не тронуты.
 
 ---
 
