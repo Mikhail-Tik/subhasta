@@ -252,7 +252,7 @@
   седые пряди у висков; лица нет (правило о лицах названных лиц); снимок.
 
 ### B-19 P1 Листопад по широте: деревья сцен 1:1 по дате и месту, а не по одному месяцу
-- status: claimed
+- status: done · `6702710f` (сборка `e4d426b3`); STATE v116
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
 - branch: `claude/B-19-leaf-fall`
 - files: `chrono/src/field3d/room/nature.ts` (только `seasonOf`), `chrono/tests/nature.test.ts`, `chrono/tests/window.test.ts`
@@ -264,7 +264,7 @@
   1755 — молодая листва; тесты на те же даты; снимок.
 
 ### B-18 P2 «Тарутинский лагерь»: дрожки Волконского у избы главной квартиры (схема 2.15)
-- status: claimed
+- status: done · `0f6f69fe` (сборка `e4d426b3`); STATE v116; снимок — `shots/immersion/tarutino-droshky-1920.png`
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
 - branch: `claude/B-18-droshky`
 - files: `field3d/room/streets.ts` (вещь набора `droshky`), `chrono/src/types/sandbox.ts` (тип `Clutter`, схема 2.15), строка `schemaVersion`

@@ -18,6 +18,20 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v116 (22 Dec 2026): ChronoGlobe — B-18 the droshky at Tarutino (schema 2.15), B-19 leaf fall by latitude** (Claude, thread
+  «Погружение в сцены 1812 года»; code `0f6f69fe`, `6702710f`, docs `e4d426b3`).
+  - **B-18.** Lauriston «отправился с Князем Волконским на дрожках» (M.-D., part 3, pp. 76–77); the scene's gap said the droshky was not
+    shown. A new street thing `droshky` (schema 2.15, additive; every scene file and the test now read `2.15`): a long padded bench on
+    the drogi, footboards, four low spoked wheels (the front smaller) under splash-guards, shafts and the bow. At Tarutino it stands in
+    the street by the headquarters izba with a horse in its shafts and the coachman at the horse's head («mentioned» for the droshky,
+    «reconstruction» for its look, the horse and the coachman). Shot: `shots/immersion/tarutino-droshky-1920.png`.
+  - **B-19.** `seasonOf` took one month for the whole world: November was gold in Pskov and in Rome alike. It now reads the day of the
+    year and the latitude: at 57° N the woods turn from the end of August, are all turned by about 1 October and bare by about 23
+    October, 3.2 days later a degree south; full leaf at 55° N about 8 May, 3 days earlier a degree south; the southern hemisphere half
+    a year on. Mikhailovskoe 7 (19) Nov 1825 and Petrograd 1917 now stand among bare boughs (the gold leaves of the first frame were the
+    finding, `shots/immersion/pushkin-first-1920.png`), Tarutino in full gold, Fili at the first yellow, Erebuni still green in early
+    October; Pushkin's weather line says why. New test cases in `nature.test.ts` and `window.test.ts`.
+  - Checks: tsc, vitest 1102, pack, walk clean (both together).
 - **v115 (22 Dec 2026): ChronoGlobe — L-26, the bare ground of the 1:1 scenes** (codex-opus; code `42347b18`, docs `15ce64f8`). Half the first frame of
   Novgorod and Maloyaroslavets was one brown sheet. `room/land.ts trodden` is one rule for the open earth (`fabric.ts`) and the dirt roads
   (`streets.ts`): damp hollows that shine a little, pale dust, cart tracks, prints of soles and hoofs, straw and chips; nothing smaller than a
