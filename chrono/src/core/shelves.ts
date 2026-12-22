@@ -72,9 +72,13 @@ export interface Inventory { people: PersonEntry[]; events: EventEntry[]; nodes:
  *  the first screen's core). [id, chapter, region, first day, precision, last day or '', 1 when written later]. */
 export type NodeRow = [string, string, string, string, string, string?, 1?];
 /** The inventory as the core's file holds it. */
-export type PackedInventory = Omit<Inventory, 'nodes'> & { nodes: NodeRow[] };
+/** A stop of a road as the core's file holds it: [first day, last day or '', place, lat, lng]. */
+export type StopRow = [string, string, string, number, number];
+export type PackedPerson = Omit<PersonEntry, 'stops'> & { stops?: StopRow[] };
+export type PackedInventory = Omit<Inventory, 'nodes' | 'people'> & { nodes: NodeRow[]; people: PackedPerson[] };
 export function packInventory(inv: Inventory): PackedInventory {
-  return { ...inv, nodes: inv.nodes.map((n) => {
+  const people = inv.people.map(({ stops, ...p }) => (stops ? { ...p, stops: stops.map((q): StopRow => [q.from, q.to ?? '', q.place.name, q.place.coord.lat, q.place.coord.lng]) } : p));
+  return { ...inv, people, nodes: inv.nodes.map((n) => {
     const row: NodeRow = [n.id, n.chapterId, n.regionId, n.date.start, n.date.precision];
     if (n.date.end || n.later) row.push(n.date.end ?? '');
     if (n.later) row.push(1);
@@ -82,7 +86,8 @@ export function packInventory(inv: Inventory): PackedInventory {
   }) };
 }
 export function openInventory(inv: PackedInventory): Inventory {
-  return { ...inv, nodes: inv.nodes.map(([id, chapterId, regionId, start, precision, end, later]) => ({
+  const people = inv.people.map(({ stops, ...p }): PersonEntry => (stops ? { ...p, stops: stops.map(([from, to, name, lat, lng]) => ({ from, ...(to ? { to } : {}), place: { name, coord: { lat, lng } } }) as StopEntry) } : p));
+  return { ...inv, people, nodes: inv.nodes.map(([id, chapterId, regionId, start, precision, end, later]) => ({
     id, chapterId, regionId, date: { start, precision, ...(end ? { end } : {}) } as NodeEntry['date'], ...(later ? { later: true } : {}),
   })) };
 }
