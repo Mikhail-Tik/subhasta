@@ -18,6 +18,24 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — the shared eye: the 1:1 scenes' camera becomes one module for every place (board task F-6, P1,
+  codex-fable).** `field3d/shared/eye.ts` (`createEye`): walking (1.4 m/s, Shift 3.2, on a spring), the flight F, the walk to a
+  click, the orbit about a thing taken up, the glass, the arrival from the globe — with no knowledge of rooms.
+  **How to build a place on it.** A place gives the eye a `Terrain` and nothing else: `ground(x, z)` — the walking level under a
+  point; `hold(x, z, height, reach, solid)` — the point moved to where a body may be (`reach` 'walk' or 'fly'; `solid: false`
+  asks for the limits only, without what stands on the ground); `ceiling` — the top of a flight. Call `eye.start(terrain, eye,
+  aim, lens)` on the first frame, `eye.enter(...)` to fly into another part, `eye.setTerrain(...)` when the eye walks across a
+  threshold, `eye.update(now, dt)` every frame and copy nothing: the eye owns `eye.camera`. `toggleFly()`, `goTo(x, z)`,
+  `inspect(centre, size)` / `release()`, `freeze(on)`, `peer(at, lens, from)` are the viewer's acts. The page's part (who hears
+  the keys, the reader's wish for less motion, the clock) is `EyeHost`, so a place's eye runs in a test without a browser
+  (`tests/eye.test.ts` stands it on a hillside with a wall). `field3d/room/camera.ts` is now a thin wrapper: a scene's space
+  (`Bounds`) says the three things from its floor, walls and ceiling (`spaceTerrain`) and keeps the names the scenes' engine
+  calls. The scenes behave as before: the old camera and the wrapper were run side by side over a scripted visit of 6 000 frames
+  (walk, run, click, flight, wheel, landing, orbit, glass, arrival) with no difference to nine decimals. One thing made general:
+  a landing follows the ground under the eye. Still to do when a battlefield takes the eye (F-3, F-8): the height of a take-off
+  and the ceiling are counted from the place's zero, not from the ground under the eye.
+  Checks: `tsc`, `vitest` (735 passed), `npm run pack`, `npm run walk` clean; Poklonnaya walked, flown at 34 m, landed, a click
+  walked to and the spyglass taken in the hand at 1920.
 - **22 Dec 2026: ChronoGlobe — people and troops walk on the ground (board task L-4, codex-opus).** Two merges. (1) The 1:1 scenes: new
   `field3d/room/gait.ts` plans each walker's round once — planted feet, corners rounded or turned on the spot, starts and stops eased, people
   who stand shift their feet and hands each at a tempo of their own; `people.ts` finds the knee from the planted foot, skirts give way to the leg.

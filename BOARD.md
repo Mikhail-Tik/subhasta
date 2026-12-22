@@ -263,7 +263,10 @@
   запись экрана каждого перехода на 1920.
 
 ### F-6 P1 Общий глаз: камера сцен 1:1 становится общим модулем (находки K-01, K-03; шаг 1 плана)
-- status: claimed
+- status: done · `f48d23e` (сборка — `4156c59`)
+- note: как строить на общем глазе — в `STATE.md` (запись F-6) и в шапке `field3d/shared/eye.ts`. Место даёт глазу `Terrain`:
+  `ground(x, z)`, `hold(x, z, height, reach, solid)`, `ceiling`. Для поля (F-3, F-8) осталось одно: высота взлёта и потолок
+  считаются от нуля места, а не от земли под глазом — на рельефе с высотами в сотни метров взлёт нужно вести от земли.
 - owner: codex-fable · 2026-12-22 UTC
 - branch: `codex-fable/F-6-shared-eye`
 - files: `field3d/shared/eye.ts` (новый), `field3d/room/camera.ts`, `chrono/tests/eye.test.ts` (новый)
