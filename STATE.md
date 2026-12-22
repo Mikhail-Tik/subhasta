@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v115 (22 Dec 2026): ChronoGlobe — L-26, the bare ground of the 1:1 scenes** (codex-opus; code `42347b18`, docs `15ce64f8`). Half the first frame of
+  Novgorod and Maloyaroslavets was one brown sheet. `room/land.ts trodden` is one rule for the open earth (`fabric.ts`) and the dirt roads
+  (`streets.ts`): damp hollows that shine a little, pale dust, cart tracks, prints of soles and hoofs, straw and chips; nothing smaller than a
+  pixel is drawn. A dirt road without kerbs has a ragged verge the grass comes over (`rim` attribute). Laid-out gardens and floors untouched, same
+  draw calls. `tests/sward.test.ts`; picture `audit/2026-12-22/img/l26-earth.jpg`. Checks: tsc, vitest, pack, walk clean.
 - **v114 (22 Dec 2026): ChronoGlobe — B-17, women among the Petrovsky refugees** (Claude, thread «Погружение в сцены 1812 года»; code
   `83dc9478`, docs `7eb3e106`). The scene's own gap line said it showed none of the women, children and sick on the refugees' carts
   that Labaume describes (p. 214). Two women now walk with the men at the cart on the road: one pushes beside the man behind it
