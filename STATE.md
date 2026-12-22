@@ -18,6 +18,15 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **23 Dec 2026, night: ChronoGlobe — texts polished, second batch (board C-14 P2, lane C, Claude).**
+  `723f578`, `ca1e0cd`, `6dcb503`, `e30fba3`, `fc393a7`, `786a938`, `efab375` (docs `4d5ff48`). Napoleon's and Alexander I's life dates to
+  the day (Thomas 1873, pp. 389, 394, 87, on the page images; `amend` in v78); the militia medallion in centimetres; Bagration's portrait
+  record in Russian (test in `screen-text`). Krylov's «Ворона и Курица»: «Смоленский Князь» given as Stepanov's dating, not as the
+  decree. Library (F-22): a record's year is its edition's (Bogdanovich 1869, the 2014 dictionary, Faber's 1895 reproduction; none where
+  the edition has none); six double records merged (v76 cites the records already there). New `data/research/v79/chronicle_more_1812.json`:
+  the armies join at Smolensk 22 July (3 August) and Bagration dies at Sima 12 (24) September as chronicle events (BRE, S; test
+  `exam-days`). Friedrichshamn signed 5 (17) September 1809 — Bogdanovich t. 2, p. 432, read on the image (V). Tilsit reading: both days
+  in one style. vitest 1056, walk clean (first screen 1496 KB).
 - **v99 (22 Dec 2026): ChronoGlobe — L-18 and B-10, the towns' rivers** (codex-opus; code `f631ef79`, docs `eb77cb81`). `field3d/river.ts`
   reads a town's river once out of the relief's marks: a broad river is its marks blurred, one that is a cell or three across runs as a
   band along its smoothed axis (`riverOf`), and the heights by the water are fitted to it (`fitBanks`, called by `Ground.fitRiver` in towns
