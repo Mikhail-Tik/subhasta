@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **22 Dec 2026: ChronoGlobe — «Ставка главнокомандующего» twice or three times in every 1812 chapter (board N-9, lane N, Claude; code `4d34ae6e`, docs `89966b2e`).**
+  Five new questions on decisions the scenes already show: Raevsky holds Smolensk, Napoleon walks out of the burning Kremlin, Kutuzov
+  strikes Murat at Tarutino, Dokhturov's chasseurs first into Maloyaroslavets, the bridges at Studianka. Each rests on its chapter's own
+  scene records; every wrong answer shows the real course. Questions live in `data/research/v74/quizzes_1789_1815.json` and are written
+  into the chapters by `tools/gen_frame_1812.py` — edit the source file, not the chapter, or the next run of the generator drops them.
+  On the lessons shelf: the first screen stays at main's 1496 KB. The Tarutino camp scene now opens on Ch. Williams's «Warm winter
+  quarters, or Moscow well aired» (London, 1812). N-7 (eight scenes, twenty place labels, ≈ 7 KB of core) is ready on
+  `claude/N-7-chronicle-scenes` and blocked until lane D frees first-screen room.
 - **v98 (22 Dec 2026): ChronoGlobe — L-17, the towns' open land** (codex-opus; code `43e50188`, `7ce38917`, docs `fc66d632`). `materials.ts`
   `OPEN_TONE_GLSL` / `OPEN_LAND_GLSL`: a town's commons and banks have lush and dry reaches, clumps, bare spots, tussocks and paths
   (`openLand`), its yards and squares are worn, stained and rutted (`trodden`); each detail melts into its average before it is smaller
