@@ -7,6 +7,7 @@
    thing (a scene's `note` says what its things rest on). The flames flicker and the smoke rises as functions of the clock. */
 
 import * as THREE from 'three';
+import { horseGeometry, horseMaterial } from './horse';
 import type { Clutter, Material, Road, Scatter } from '../../types/sandbox';
 import { Kit } from './props';
 import { MATERIALS, boxUv } from './fabric';
@@ -38,7 +39,6 @@ function crowdHead(k: Kit, y: number): void {
   k.put(new THREE.SphereGeometry(0.108, 12, 8, 0, Math.PI * 2, 0, 2.05).scale(0.97, 1.04, 1.02), WHITE, [0, y + 0.006, 0.012], undefined, 5);
   k.put(new THREE.ConeGeometry(0.05, 0.1, 4).rotateX(Math.PI).scale(1.2, 1, 0.3), WHITE, [0, y - 0.1, 0.085], undefined, 5);
 }
-const dist3 = (a: V3, b: V3): number => Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
 const TAU = Math.PI * 2, H = Math.PI / 2;
 /** a fixed scatter in [0, 1) */
 const hash = (n: number) => { const s = Math.sin(n * 12.9898) * 43758.5453; return s - Math.floor(s); };
@@ -149,51 +149,8 @@ export const CLUTTER: Record<Clutter, () => THREE.BufferGeometry> = {
     wheel(k, 0.62, [-0.74, 0.62, 0.15]); wheel(k, 0.62, [0.74, 0.62, 0.15]);
     return k.done();
   },
-  horse() {
-    /* 2.14: a horse standing at rest, about 1.55 m at the withers, facing −z: barrel, chest and quarters, the neck and the head with its
-       ears, the mane and the tail, four legs with knees, hocks, fetlocks and hooves, a halter on the head. The coat is drawn near white
-       and takes its colour from the instance (bay, chestnut, black, grey, dun); the mane, the tail and the lower legs are dark (a bay's
-       points) and darken with it. The head nods and the tail swishes in the vertex shader (buildClutter) */
-    const k = new Kit(), COAT = 0xf2efe9, POINT = 0x3a302a, HOOF = 0x2e2924, STRAP = 0x3a2a1e;
-    const egg = (sx: number, sy: number, sz: number, at: V3, c = COAT) => k.put(new THREE.SphereGeometry(1, 18, 12).scale(sx, sy, sz), c, at);
-    const knob = (r: number, at: V3, c = COAT) => k.put(new THREE.SphereGeometry(r, 8, 6), c, at);
-    const limb = (a: V3, b: V3, r0: number, r1: number, c = COAT, flat = 1) => k.span(new THREE.CylinderGeometry(r1, r0, dist3(a, b), 12, 1).scale(flat, 1, 1), a, b, c);
-    egg(0.29, 0.34, 0.74, [0, 1.13, 0.02]);
-    egg(0.26, 0.33, 0.3, [0, 1.15, -0.52]);
-    egg(0.28, 0.35, 0.33, [0, 1.19, 0.55]);
-    egg(0.15, 0.17, 0.26, [0, 1.36, -0.42]);
-    /* the neck, deep and narrow, from the withers to the poll; the head from the poll down to the muzzle */
-    limb([0, 1.3, -0.6], [0, 1.8, -0.98], 0.23, 0.12, COAT, 0.62);
-    limb([0, 1.83, -1.0], [0, 1.4, -1.33], 0.115, 0.075, COAT, 0.72);
-    egg(0.085, 0.1, 0.12, [0, 1.7, -1.06]);
-    egg(0.07, 0.065, 0.085, [0, 1.38, -1.34], 0x4a3e36);
-    for (const x of [-0.045, 0.045]) {
-      k.put(new THREE.ConeGeometry(0.03, 0.12, 8).translate(0, 0.06, 0), COAT, [x, 1.86, -0.98], [-0.25, 0, x * 3]);
-      knob(0.016, [x * 1.5, 1.74, -1.13], 0x16110e);
-    }
-    /* the mane along the neck's crest and the forelock, the tail from the dock */
-    k.span(new THREE.BoxGeometry(0.045, dist3([0, 1.52, -0.55], [0, 1.9, -0.97]), 0.08), [0, 1.52, -0.55], [0, 1.9, -0.97], POINT);
-    k.span(new THREE.BoxGeometry(0.06, 0.12, 0.03), [0, 1.9, -1.02], [0, 1.82, -1.08], POINT);
-    limb([0, 1.44, 0.86], [0, 1.2, 0.95], 0.05, 0.06, POINT);
-    limb([0, 1.2, 0.95], [0, 0.62, 1.03], 0.06, 0.09, POINT);
-    /* the legs: forearm, knee, cannon, fetlock, pastern and hoof in front; gaskin, hock, cannon behind */
-    for (const x of [-0.15, 0.15]) {
-      limb([x, 1.0, -0.52], [x, 0.56, -0.54], 0.09, 0.058);
-      knob(0.058, [x, 0.55, -0.54]);
-      limb([x, 0.55, -0.54], [x, 0.15, -0.53], 0.045, 0.04, POINT);
-      knob(0.052, [x, 0.14, -0.54], POINT);
-      k.cyl(0.058, 0.066, 0.1, HOOF, [x, 0.05, -0.56]);
-      limb([x * 1.1, 1.12, 0.52], [x * 1.05, 0.6, 0.73], 0.12, 0.065);
-      knob(0.062, [x * 1.05, 0.58, 0.73]);
-      limb([x * 1.05, 0.58, 0.73], [x, 0.15, 0.66], 0.047, 0.042, POINT);
-      knob(0.052, [x, 0.14, 0.66], POINT);
-      k.cyl(0.058, 0.066, 0.1, HOOF, [x, 0.05, 0.64]);
-    }
-    /* the halter: a band round the nose and one behind the ears and under the jaw */
-    k.put(new THREE.TorusGeometry(0.085, 0.012, 5, 16).scale(0.85, 1, 1), STRAP, [0, 1.45, -1.27], [Math.PI / 2 - 0.65, 0, 0]);
-    k.put(new THREE.TorusGeometry(0.1, 0.012, 5, 16).scale(0.8, 1, 1), STRAP, [0, 1.74, -1.03], [Math.PI / 2 + 0.7, 0, 0]);
-    return k.done();
-  },
+  /* 2.14, L-35: a horse standing at rest (horse.ts) */
+  horse: horseGeometry,
   droshky() {
     /* 2.15: open droshky of the early 19th century, facing −z: a long padded bench astride the drogi (the two bars from axle to axle),
        footboards along both sides, four low wheels (the front ones smaller) under curved splash-guards, and the shafts running forward
@@ -630,7 +587,7 @@ export function buildClutter(scatter: Scatter[]): BuiltClutter | null {
     const geometry = CLUTTER[kind]();
     const glows = kind === 'lantern' || kind === 'torch' || kind === 'campfire' || kind === 'chandelier', horse = kind === 'horse', crowd = kind === 'sitter' || kind === 'stander';
     animated ||= glows || horse;
-    const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82, metalness: 0.05, side: THREE.DoubleSide, envMapIntensity: 0.3 });
+    const material = horse ? horseMaterial(uT) : new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82, metalness: 0.05, side: THREE.DoubleSide, envMapIntensity: 0.3 });
     if (glows) {
       /* a lantern's pane lights at dusk; a torch burns by day and night, its tongue wavering, each on its own beat */
       const own = { uFlame: { value: FLAME_BASE[kind] ?? -1 }, uTorch: { value: kind === 'lantern' || kind === 'chandelier' ? 0 : 1 }, uSteady: { value: kind === 'chandelier' ? 1 : 0 } };
@@ -656,23 +613,6 @@ export function buildClutter(scatter: Scatter[]): BuiltClutter | null {
             totalEmissiveRadiance += vGlow * vFlick * mix(vec3(1., .72, .38) * 2.2 * on, vec3(1., .44, .12) * (1.2 + .4 * uNight), uTorch);`);
       };
       material.customProgramCacheKey = () => 'room-clutter-glow';
-    }
-    if (horse) {
-      /* a horse at rest: the head and neck nod about the withers, the tail swishes, each horse on its own beat */
-      material.onBeforeCompile = (shader) => {
-        Object.assign(shader.uniforms, { uT });
-        shader.vertexShader = shader.vertexShader
-          .replace('#include <common>', '#include <common>\nuniform float uT;')
-          .replace('#include <begin_vertex>', /* glsl */ `#include <begin_vertex>
-            float ph = dot(instanceMatrix[3].xz, vec2(1.3, 2.9));
-            float w = smoothstep(-0.55, -0.85, position.z) * smoothstep(1.18, 1.42, position.y);
-            float a = w * (0.07 * sin(uT * 0.55 + ph) + 0.035 * sin(uT * 1.7 + ph * 1.9) - 0.03);
-            vec2 p = transformed.yz - vec2(1.36, -0.58);
-            transformed.yz = vec2(1.36, -0.58) + vec2(p.x * cos(a) - p.y * sin(a), p.x * sin(a) + p.y * cos(a));
-            float tw = step(0.9, position.z) * step(abs(position.x), 0.14) * clamp(1.45 - position.y, 0., 1.);
-            transformed.x += tw * 0.22 * sin(uT * 1.4 + ph) * (0.6 + 0.4 * sin(uT * 0.31 + ph * 0.7));`);
-      };
-      material.customProgramCacheKey = () => 'room-clutter-horse';
     }
     if (crowd) {
       /* B-35: a person of a crowd — the coat takes the instance's colour (part 0); the skin and the boots keep theirs (1); the hair is
@@ -716,7 +656,7 @@ export function buildClutter(scatter: Scatter[]): BuiltClutter | null {
     mesh.name = 'Улица: ' + kind;
     group.add(mesh);
     meshes.push(mesh);
-    triangles += (geometry.getAttribute('position').count / 3) * list.length;
+    triangles += ((geometry.index ?? geometry.getAttribute('position')).count / 3) * list.length;
   }
   return {
     group, draws: meshes.length, triangles, animated,
