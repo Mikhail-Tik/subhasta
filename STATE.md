@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v141 — 23 Dec 2026: the Kazan cathedral on the Nevsky (B-39).** Petersburg's fields carry Voronikhin's cathedral in place of the old church of the Kazan Mother of God: cross plan, four-row half-round colonnade to the Nevsky with end pavilions, porticoes, drum with sixteen windows, ribbed dome, lantern and cross at 33 sazhens 8 vershoks — after the plan and elevation in A. B. Granville's St. Petersburgh (1828) and the sizes in I. Pushkarev's description (1839, pp. 170–174). The card tells of Kutuzov's moleben and departure in 1812, his tomb and the trophies; no house or fence stands in the colonnade's footprint. Crosses of the Moscow cathedrals no longer hang above their domes. Code b6deca20, docs 93f82b19.
 - **F-18 (23 Dec 2026): neighbours — from a 1:1 scene one sees where to go on (BOARD F-18; codex-fable).** `d2742c0`, docs `6db22fd`.
   After F-11 Moscow's ground had doors into «Фили», «Поклонная гора» and «Петровский дворец», but the way was one way: out of a
   scene there was only the globe or the list of places. Now a scene under the open sky shows its neighbours on its horizon —
