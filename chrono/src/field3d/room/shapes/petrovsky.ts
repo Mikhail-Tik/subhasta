@@ -123,8 +123,12 @@ export const SHAPES_PETROVSKY: Record<string, Shape> = {
       k.put(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(([x, y, z]) => new THREE.Vector3(x, y, z))), 24, r, 8, false), color, [0, 0, 0]);
     /* a fox pelt: a soft long body covered in tufts, the bushy brush with its white tip */
     const fox = (x: number, y: number, z: number, turn: number) => k.group((g) => {
-      g.put(new THREE.SphereGeometry(1, 16, 8).scale(0.2, 0.03, 0.08), FOX, [0, 0.02, 0]);
-      for (let i = 0; i < 26; i++) g.put(new THREE.SphereGeometry(1, 5, 3).scale(0.026, 0.012, 0.018), i % 3 ? FOX : 0xc98a4a, [-0.17 + (i % 13) * 0.028, 0.044 + (i % 2) * 0.004, (i < 13 ? -0.03 : 0.03)], [0, i * 0.7, 0]);
+      g.put(new THREE.SphereGeometry(1, 16, 8).scale(0.2, 0.026, 0.1), FOX, [0, 0.02, 0]);
+      for (let i = 0; i < 30; i++) {
+        const u = rnd() * 2 - 1, v = rnd() * 2 - 1;
+        g.put(new THREE.SphereGeometry(1, 5, 3).scale(0.03 + rnd() * 0.02, 0.01, 0.022 + rnd() * 0.012), rnd() < 0.6 ? FOX : rnd() < 0.5 ? 0xc98a4a : 0x8a4a22,
+          [u * 0.17, 0.036 + (1 - u * u) * 0.008, v * 0.075 * Math.sqrt(1 - u * u * 0.6)], [0, rnd() * Math.PI, 0]);
+      }
       g.put(new THREE.SphereGeometry(1, 14, 8).scale(0.15, 0.04, 0.05), FOX, [-0.3, 0.03, 0.03], [0, -0.25, 0]);
       g.put(new THREE.SphereGeometry(1, 10, 6).scale(0.045, 0.032, 0.036), FOX_LIGHT, [-0.44, 0.03, 0.065], [0, -0.25, 0]);
     }, [x, y, z], [0, turn, 0]);
