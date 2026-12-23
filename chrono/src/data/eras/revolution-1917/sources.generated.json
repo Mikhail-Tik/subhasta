@@ -250,6 +250,16 @@
   "note": "Очевидец: студент из Одессы, поднявшийся на борт 15 (28) июня 1905 г.; рассказ о самом бунте 14 (27) июня — со слов матросов, остатки мяса видел сам (сноска на с. 33). Изображение листа = текстовый лист − 1 (с. 33 — n42, с. 34 — n43). Перевод на русский — редакции."
  },
  {
+  "id": "fleet-docs-1910",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Историческая комиссия по описанию действий флота в войну 1904–1905 гг. при Морском генеральном штабе",
+  "title": "Русско-японская война 1904–1905 гг. Действия флота. Документы. Отд. II, кн. 1: Донесения наместника е. и. в. на Дальнем Востоке государю императору и генерал-адмиралу во время войны. СПб., 1910",
+  "year": 1910,
+  "url": "https://archive.org/details/01005079658",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Телеграммы наместника Е. И. Алексеева царю и ответные высочайшие телеграммы."
+ },
+ {
   "id": "gapon-1918",
   "sourceType": "memoir",
   "authorOrInstitution": "Г. А. Гапон (предисловие издателя)",
@@ -268,6 +278,16 @@
   "url": "https://archive.org/details/gos_deyat_Lenina",
   "host": "facsimile",
   "note": "Постраничная копия Internet Archive; страницы — по колонтитулу (page_numbers.json), где его нет — лист копии."
+ },
+ {
+  "id": "gilliard-1921",
+  "sourceType": "memoir",
+  "authorOrInstitution": "П. Жильяр (Pierre Gilliard); пер. F. Appleby Holt",
+  "title": "Thirteen Years at the Russian Court: a Personal Record of the Last Years and Death of the Czar Nicholas II and his Family. London: Hutchinson & Co, [1921]",
+  "year": 1921,
+  "url": "https://archive.org/details/thirteenyearsatr00gilluoft",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Тобольские главы — дневник автора, даты по новому стилю (день недели совпадает с григорианским календарём 1918 г.)."
  },
  {
   "id": "gippius-1929",
@@ -380,6 +400,16 @@
   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, где его нет — лист копии (номер изображения page/nN)."
  },
  {
+  "id": "kudryavtsev-1934",
+  "sourceType": "memoir",
+  "authorOrInstitution": "И. Н. Кудрявцев",
+  "title": "Ленский расстрел: воспоминания участника. Харьков: Украинский работник, 1934",
+  "year": 1934,
+  "url": "https://archive.org/details/kudrjavtsevinlenskijrasstrelvospomina18",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check."
+ },
+ {
   "id": "kuropatkin-1909",
   "sourceType": "memoir",
   "authorOrInstitution": "А. Н. Куропаткин; пер. A. B. Lindsay",
@@ -420,6 +450,16 @@
   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, где его нет — лист копии (номер изображения page/nN). Партийная брошюра эпохи; предисловие без колонтитула — лист копии."
  },
  {
+  "id": "lenin-works-2ed-t15-1929",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "В. И. Ленин",
+  "title": "Сочинения. Изд. 2-е, испр. и доп. Т. 15: 1910–1912. М.; Л., 1929",
+  "year": 1929,
+  "url": "https://archive.org/details/leninvisochinenijav30tomahizd2e95",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check."
+ },
+ {
   "id": "lenin-works-2ed-t20-1932",
   "sourceType": "archival_doc",
   "authorOrInstitution": "В. И. Ленин; Институт Ленина при ЦК ВКП(б)",
@@ -430,6 +470,16 @@
   "note": "Постраничная копия Internet Archive; страницы — по колонтитулу (page_numbers.json), где его нет — лист копии. Тексты Ленина и документы приложения — V; хроника «Основные вехи» и примечания редакции — S."
  },
  {
+  "id": "lenin-works-2ed-t22-1929",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "В. И. Ленин",
+  "title": "Сочинения. Изд. 2-е, испр. и доп. Т. 22: 1917–1918. М.; Л., 1929",
+  "year": 1929,
+  "url": "https://archive.org/details/leninvisochinenijav30tomahizd2e48",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check."
+ },
+ {
   "id": "liebknecht-1901",
   "sourceType": "memoir",
   "authorOrInstitution": "В. Либкнехт",
@@ -438,6 +488,16 @@
   "url": "https://archive.org/details/karlmarxbiograp01liebgoog",
   "host": "facsimile",
   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, где его нет — лист копии (номер изображения page/nN). Скан Google без распознанного постраничного индекса: текст читан по _djvu.txt, страницы сверены по изображениям (с. N = лист N+7)."
+ },
+ {
+  "id": "lockhart-1932",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Р. Г. Брюс Локкарт (R. H. Bruce Lockhart)",
+  "title": "Memoirs of a British Agent. London; New York: Putnam, 1932 (копия — допечатка января 1933 г.)",
+  "year": 1932,
+  "url": "https://archive.org/details/dli.ministry.16993",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check."
  },
  {
   "id": "marx-civil-war-1902",
@@ -720,6 +780,26 @@
   "note": "Очерк брата премьера. У начальных листов нет печатных номеров — ссылка по листу копии."
  },
  {
+  "id": "stolypin-krivoshein-1911",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "П. А. Столыпин, А. В. Кривошеин",
+  "title": "Поездка в Сибирь и Поволжье. Записка П. А. Столыпина и А. В. Кривошеина. СПб., 1911",
+  "year": 1911,
+  "url": "https://archive.org/details/stolypinpapoezdkavsibiripovolzhezap66",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Записка председателя Совета министров и главноуправляющего землеустройством о поездке 1910 г."
+ },
+ {
+  "id": "stolypin-murder-1990",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Сост. А. Серебренников",
+  "title": "Убийство Столыпина. Свидетельства и документы. Рига: ИнфА; Курсив, 1990",
+  "year": 1990,
+  "url": "https://archive.org/details/B-001-031-220-ALL",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа (изображение копии nN = с. N−1). Сборник перепечатывает документы и статьи 1911 г. с указанием первой публикации."
+ },
+ {
   "id": "sukhanov-zapiski-1-1919",
   "sourceType": "memoir",
   "authorOrInstitution": "Н. Н. Суханов",
@@ -818,6 +898,16 @@
   "url": "https://archive.org/details/1_sezd_sovetov_sssr",
   "host": "facsimile",
   "note": "Постраничная копия Internet Archive (файлы «… с приложениями - OCR»); номеров страниц в page_numbers.json нет — страница по колонтитулу «— N —» на развороте, иначе лист копии."
+ },
+ {
+  "id": "vetoshnikov-1940-pril",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Ставка Верховного главнокомандующего; штаб Юго-Западного фронта (документы ЦВИА в приложении к книге Л. В. Ветошникова)",
+  "title": "Директивы Ставки и главнокомандующего Юго-Западным фронтом, апрель 1916 г. // Л. В. Ветошников. Брусиловский прорыв: оперативно-стратегический очерк. М.: Гос. воен. изд-во НКО СССР, 1940. Приложения, с. 155–183",
+  "year": 1940,
+  "url": "https://archive.org/details/brusilovskijproryv10",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Голоса взяты только из «Приложений» — документов, напечатанных по подлинникам ЦВИА (ф. 2003); сам очерк Ветошникова — научная литература, в голоса не идёт."
  },
  {
   "id": "vodovozov-1922",

@@ -91,6 +91,26 @@ extra = set(chapters) - set(ORDER)
 if extra: sys.exit('chapters outside the frame: %s' % ', '.join(sorted(extra)))
 
 used = set()
+# C-22: the screen reads Russian only — a note on how a foreign text was translated goes to the citation, not to the context
+TRANSLATION_NOTE = re.compile(r'(,\s*в (англ\. )?переводе|\s*(Сокр\.\s*)?[Аа]нгл\.\s*(пер\.|текст)|\s*[Пп]еревод редакции)')
+CONTEXT_WORDS = {'журнала «The Advocate of Peace»': 'журнала Американского общества мира'}
+def screen_context(c):
+    for a, b in CONTEXT_WORDS.items(): c = c.replace(a, b)
+    m = TRANSLATION_NOTE.search(c)
+    if not m: return c, ''
+    note = re.sub(r':\s*«.*$', '', c[m.start():]).strip(' ,;.')
+    return c[:m.start()].rstrip(' ,;:—') + '.', note
+# C-22: names on screen in Russian, the original spelling in nameOriginal; a reader's note leaves the screen
+NAME_RU = {'Sir George William Buchanan': 'Джордж Уильям Бьюкенен', 'Fritz Platten': 'Фриц Платтен', 'Mary Anne Walkley': 'Мэри Энн Уокли', 'John Reed': 'Джон Рид'}
+READER_NOTE = re.compile(r'\s*\([^()]*(прочитан|не сверен)[^()]*\)')
+def screen_name(name):
+    orig = None
+    for a, b in NAME_RU.items():
+        if name.startswith(a): orig = a; name = b + name[len(a):]
+    m = re.search(r'\s*\(([A-Za-zÀ-ÿ][^()]*)\)', name)
+    if m: orig = m.group(1); name = name[:m.start()] + name[m.end():]
+    return READER_NOTE.sub('', name).strip(), orig
+
 def prov(s):
     if s['edition'] not in editions: sys.exit('no edition %s' % s['edition'])
     used.add(s['edition'])
@@ -200,17 +220,19 @@ for v in voices:
     if ex['lang'] != 'ru':
         if not ru: sys.exit('voice %s: a foreign excerpt without its translation' % v['id'])
         ex['translation'] = {'text': re.sub(r'\s*\(перевод редакции\)\s*$', '', ru), 'translator': 'перевод редакции'}
+    context, tnote = screen_context(v['context'])
     kind = v['kind']; st = editions[v['source']]['source_type']
     # a deposition printed in a collection of documents is a document of the inquiry: the kind follows the record it is read in
     if st not in FITS[kind]: kind = 'official' if st == 'archival_doc' else ('witness' if st == 'memoir' else kind)
     if st not in FITS[kind]: sys.exit('voice %s: kind %s does not fit a source of type %s' % (v['id'], kind, st))
     if len(ex['text']) > 360: sys.exit('voice %s: excerpt over 360' % v['id'])
     pl = v['place']
-    n = {'id': v['id'], 'chapterId': v['chapter'], 'date': {'start': v['date_ns'], 'precision': 'day'}, 'regionId': r['id'],
-         'lens': LENS[v['lens']], 'kind': kind, 'form': v.get('form') or FORM[kind], 'headline': v['headline'], 'context': v['context'],
-         'excerpt': ex, 'provenance': prov({'edition': v['source'], 'cite': v['citation_detail'], 'flag': v['flag']}),
+    n = {'id': v['id'], 'chapterId': v['chapter'], 'date': {'start': v['date_ns'], 'precision': v.get('precision', 'day')}, 'regionId': r['id'],
+         'lens': LENS[v['lens']], 'kind': kind, 'form': v.get('form') or FORM[kind], 'headline': v['headline'], 'context': context,
+         'excerpt': ex, 'provenance': prov({'edition': v['source'], 'cite': v['citation_detail'] + ('; ' + tnote if tnote else ''), 'flag': v['flag']}),
          'place': {'name': pl['name'], 'coord': {'lat': pl['lat'], 'lng': pl['lng']}}}
     if v.get('people'): n['people'] = v['people']
+    if v.get('later'): n['later'] = True
     for p in v.get('people', []): appears.setdefault(p, [])
     nodes.append(n)
 # each scene's detail of daily life: a note of the lens «Быт» in the region the scene stands in (kind 'context': it counts for no rule)
@@ -252,13 +274,16 @@ for pid in sorted(appears):
         if node: role = 'Голос эпохи: «%s».' % node['headline']; rp = node['provenance']
         else:
             full = ppl['people'][pid]; role = full['role']; rp = prov(full['role_source'])
-    rec = {'id': pid, 'name': name, 'short': p['name'], 'side': 'civil', 'role': role[:450], 'roleProvenance': rp, 'provenance': [rp]}
+    name, orig = screen_name(name)
+    short, _ = screen_name(p['name'])
+    rec = {'id': pid, 'name': name, 'short': short, 'side': 'civil', 'role': role[:450], 'roleProvenance': rp, 'provenance': [rp]}
+    if orig: rec['nameOriginal'] = orig
     full = ppl.get('people', {}).get(pid)
     if full:
         if len(full['role']) > 450: sys.exit('person %s: role over 450' % pid)
         rec['role'] = full['role']; rec['roleProvenance'] = prov(full['role_source'])
         for k in ('born', 'died', 'rank'):
-            if full.get(k): rec[k] = full[k]
+            if full.get(k): rec[k] = READER_NOTE.sub('', full[k]).strip()
         rec['provenance'] = [rec['roleProvenance']] + [prov(full[k]) for k in ('life_source', 'rank_source') if full.get(k)]
         stops = []
         for st in full.get('stops', []):

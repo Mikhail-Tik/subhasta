@@ -521,6 +521,8 @@
   },
   {
    "id": "rev-voice-life-11",
+   "later": true,
+   "precision": "year",
    "chapter": "3-duma",
    "date_ns": "1914-01-01",
    "region": "capital",
@@ -546,6 +548,8 @@
   },
   {
    "id": "rev-voice-life-12",
+   "later": true,
+   "precision": "year",
    "chapter": "3-duma",
    "date_ns": "1914-01-01",
    "region": "capital",

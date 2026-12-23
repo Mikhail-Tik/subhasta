@@ -37,4 +37,20 @@ describe('the revolution cartridge', () => {
     expect(pkg.chapters.find((c) => c.id === '5-february')!.dateDisplay).toBe('23 февраля — 3 марта (8–16 марта) 1917 г.');
     expect(pkg.chapters.find((c) => c.id === '7-october')!.dateDisplay).toBe('24–26 октября (6–8 ноября) 1917 г.');
   });
+
+  /* C-22: the release check holds every rule but the rule of three, and the cells still open are named here, so a new gap fails
+     the test and a closed one shortens the list (Moscow 1905; Zurich and Bern in 1917; Tobolsk and Yekaterinburg 1918; Omsk 1910;
+     Vladivostok 1891). */
+  it('the release check: only the named open cells of the rule of three', () => {
+    const rel = checkEra(eraRevolution1917, { release: true });
+    const regions = new Map((rel.pkg?.regions ?? verdict.pkg!.regions).map((r) => [r.id, r.name]));
+    const open = rel.errors.map((e) => {
+      const m = /правило трёх свидетельств: у региона «([^»]+)» в главе «([^»]+)»/.exec(e);
+      return m ? `${regions.get(m[1]) ?? m[1]} · ${m[2]}` : e;
+    }).sort();
+    expect(open).toEqual([
+      'Берн · 6-train', 'Владивосток · p1-empire', 'Екатеринбург · 9-yekaterinburg', 'Москва · 2-1905', 'Омск · 3-duma',
+      'Тобольск · 9-yekaterinburg', 'Цюрих · 6-train',
+    ]);
+  });
 });
