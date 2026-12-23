@@ -9,6 +9,7 @@ import { eggsFound, questStep } from '../../core/sandbox';
 import { controlsOf } from '../shared/keys';
 import { doorDistance, neighbourLine, type Neighbour } from '../shared/doors';
 import { tie } from '../../ui/format';
+import { likenessOf, type Likeness } from './likeness';
 /* the styles travel inside the scene's script: one file fewer in the preview artifact */
 import css from './room.css?inline';
 
@@ -68,6 +69,24 @@ function sourcesOf(scene: RoomScene, line: Sourced): HTMLElement {
     box.append(row);
   }
   return box;
+}
+
+/** lane P: what a historical person's face, hair and build are drawn from — the portraits and photographs of the likeness record
+ *  (room/likeness.ts), with their marks, under «Облик +» in the card «Кто это». */
+function lookOf(like: Likeness): HTMLElement {
+  const d = el('details', 'rm-more');
+  d.dataset.look = like.id;
+  const box = el('div', 'rm-src');
+  box.append(el('p', 'rm-src-basis', 'Облик: ' + like.basis));
+  for (const s of like.sources) {
+    const row = el('p', 'rm-src-row'), mark = el('b', 'rm-src-mark', s.grade);
+    mark.title = s.grade === 'V' ? 'сверено по изданию первоисточника' : s.grade === 'S' ? 'по надёжной вторичной литературе' : 'не проверено';
+    row.append(mark, el('span', '', tie(s.text)));
+    if (s.url) { const a = el('a', '', '→'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Открыть портрет'); row.append(a); }
+    box.append(row);
+  }
+  d.append(el('summary', '', 'Облик +'), box);
+  return d;
 }
 
 /** A stop of the time machine, for the line of epochs in «В это же время». */
@@ -438,6 +457,8 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       sheet.hidden = false;
       sheet.dataset.figure = f.id;
       sheet.append(header('Кто это', () => { delete sheet.dataset.figure; close(); }), el('p', 'rm-cap', f.note.text), more(f.note));
+      const like = likenessOf(f.id);
+      if (like) sheet.append(lookOf(like));
     },
     /** where each neighbour stands in the picture this frame, in the order they were given; null — not in the picture */
     nearby(points: ({ x: number; y: number } | null)[]) {

@@ -277,6 +277,41 @@ export const LIKENESSES: readonly Likeness[] = [
       { kind: 'photo', text: 'Trotsky, ок. 1915–1920 (снимок с рисованного портрета); Bain News Service; Library of Congress, LC-B2- 4931-8 [P&P]', url: 'https://www.loc.gov/item/2014709056/', grade: 'V' },
     ],
   },
+  /* the generals of the Pskov carriage, 2 (15) March 1917 (pskov-1917; lane R): one by his photograph, two by Shulgin's words */
+  {
+    id: 'ruzsky', name: 'Н. В. Рузский', born: 1854, seen: 1917, died: 1918, height: 1.7, stout: 0,
+    /* a lean, long face; close-cropped grey hair brushed up; a broad moustache; round spectacles */
+    face: { wide: 0.93, long: 1.05, jaw: 0.95, chin: 0.1, noseLen: 1.02, hook: 0.1, noseW: 0.96, lips: 0.85, mouth: 0.98, eyeSize: 0.98, lid: 0.35, browH: 0.15, browThick: 1, forehead: 0.6, cheek: 0.4 },
+    hair: { colour: 0x8c877c, grey: 0.6, volume: 0.55, temple: 0.35, bald: 0.1, nape: 0.1 },
+    moustache: { k: 1.35, droop: 0.05, thick: 1.2 },
+    pinceNez: true,
+    basis: 'По снимку Bain News Service (Библиотека Конгресса): худое вытянутое лицо, коротко стриженные седеющие волосы, широкие усы, круглые очки. Имя — по подписи Bain, не сверенной Библиотекой.',
+    sources: [
+      { kind: 'photo', text: 'Gen. Nicholas V. Ruzsky, ок. 1910–1915; Bain News Service; Library of Congress, LC-B2- 3418-6 [P&P] (no known restrictions)', url: 'https://www.loc.gov/item/2014697324/', grade: 'S' },
+    ],
+  },
+  {
+    id: 'fredericks', name: 'В. Б. Фредерикс', born: 1838, seen: 1917, died: 1927, height: 1.8, stout: 0,
+    /* «old, lean, tall, yellowish-grey» */
+    face: { wide: 0.92, long: 1.06, jaw: 0.94, cheek: 0.55, jowl: 0.2, noseLen: 1.06, hook: 0.2, noseW: 0.98, lips: 0.8, eyeSize: 0.96, lid: 0.6, browH: 0.05, browThick: 1.1, forehead: 0.7 },
+    hair: { colour: 0xd8cfae, grey: 0.85, bald: 0.45, temple: 0.6, volume: 0.5, nape: 0.15 },
+    moustache: { k: 1.3, droop: 0.35, thick: 1.1 },
+    basis: 'По словам Шульгина: «старый, худой, высокий, желтовато-седой генерал». Усы — реконструкция: снимка мы не нашли.',
+    sources: [
+      { kind: 'words', text: 'В. В. Шульгин, «Дни» (1925), с. 175—176, по выписке сцены «Отречение во Пскове» (pskov-1917)', grade: 'S' },
+    ],
+  },
+  {
+    id: 'danilov', name: 'Ю. Н. Данилов', born: 1866, seen: 1917, died: 1937, height: 1.74, stout: 0.3,
+    /* «a general with black hair and white shoulder straps» */
+    face: { wide: 1.02, long: 1, jaw: 1.02, cheek: 0.3, noseLen: 1, noseW: 1.02, lips: 0.95, eyeSize: 1, lid: 0.3, browH: 0.1, browThick: 1.2, forehead: 0.5 },
+    hair: { colour: 0x1e1a16, grey: 0.1, volume: 0.65, temple: 0.25, part: 0.6, nape: 0.15 },
+    moustache: { k: 1.05, droop: 0.2, thick: 1 },
+    basis: 'По словам Шульгина: генерал «волосами черный». Черты и усы — реконструкция: снимка мы не нашли.',
+    sources: [
+      { kind: 'words', text: 'В. В. Шульгин, «Дни» (1925), с. 177, 179, по выписке сцены «Отречение во Пскове» (pskov-1917)', grade: 'S' },
+    ],
+  },
 ];
 
 const BY_ID = new Map(LIKENESSES.flatMap((l) => [l.id, ...(l.aliases ?? [])].map((id) => [id, l] as const)));
