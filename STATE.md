@@ -18,6 +18,16 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v140 (23 Dec 2026): ChronoGlobe — L-36, the cavalry of the fields near the eye** (codex-opus; code `6df47133`, docs `ee4e4a67`). The horse of the armies was
+  still pipes and boxes, all of one red. It is now the living form of L-35, shared by the fields and the 1:1 scenes (`shared/form.ts`,
+  `shared/horseform.ts`): one skin that turns with the neck and folds at the knee, a mane, a bridle, a shabraque, a girth and a breast strap that lie
+  on the hide. Five coats, one coat a horse, by its place in the ranks (ours). The rider has a trunk, a belt over the shoulder, a helmet with a
+  peak and a comb, or a true bicorne; the reins run to his left hand, the sabre is in the right, carried and at the charge. The figures' shader
+  (`crowd.ts`) shades the body where one part shuts out the sky from another, and gives steel, brass, hide and leather their own shine. Also mended:
+  a foreleg stood up inside the standing horse (an angle taken from an exact nought), and the end of a wide open order near the eye was drawn in
+  flat pictures, as a unit's distance was measured to its middle (`drill.ts` `extentOf`). The near figure costs 5 658 triangles (5 666 before), the
+  middle one 3 070 (3 794); the draws are as many. Picture scenes, mounted commanders, gun teams and the riders of 1789 follow. The cost on a real
+  graphics card is not measured (D-11). `tests/cavalry.test.ts`; pictures `audit/2026-12-22/img/l36-*.jpg`. Checks: tsc, vitest, pack, walk clean.
 - **F-10 (23 Dec 2026): people near — a touch on a figure opens its card in every place, and the clock runs on (BOARD F-10;
   codex-fable).** `c9f02da`, docs `0722a76`. **A 1:1 scene:** its people answer a touch. A click on a figure opens the sheet
   «Кто это» with the line the scene's author wrote of it (`Figure.note.text`: «Ермолов у стола.», «Барклай де Толли: „Горестно
