@@ -44,7 +44,6 @@ import { Stage } from './globe/stage';
 import { PALETTE } from './globe/tokens';
 import { type RiverData, riversOf } from './globe/riverpack';
 import { Altimeter } from './ui/altimeter';
-import { About } from './ui/about';
 import type { Contents } from './ui/contents';
 import { loadScenes, type SceneRecord } from './core/scenes';
 import { loadPictures, picturesOf, titleOf } from './core/pictures';
@@ -731,9 +730,16 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   const sourceSheet = new SourceSheet(ix);
   dock.add({ id: 'source', label: 'Источник', order: 97, transient: true, panel: sourceSheet.element });
   document.addEventListener(SOURCE_EVENT, (e) => { sourceSheet.show((e as CustomEvent<SourceNote>).detail); dock.open('source'); });
-  const about = new About(ix, grounds);
-  dock.add({ id: 'about', label: 'О проекте', title: 'О проекте и источниках', order: 99, more: () => true, panel: about.element,
-    hint: 'Как читать источники, как сделан фильм, откуда карта и рельеф, лицензии', open: () => about.draw() });
+  /* «О проекте»: its code is a part of the page read the first time it is opened (D-38); till then its sheet holds a waiting line */
+  const aboutWait = waitLine();
+  let about: { draw(): void; element: HTMLElement } | null = null, aboutAsk: Promise<void> | null = null;
+  const openAbout = (): void => {
+    if (about) { about.draw(); return; }
+    aboutAsk ??= import('./ui/about').then(({ About }) => { about = new About(ix, grounds); dock.renew('about'); about.draw(); },
+      (e: unknown) => { aboutAsk = null; console.error(e); aboutWait.textContent = '«О проекте» не загрузилось: проверьте соединение'; });
+  };
+  dock.add({ id: 'about', label: 'О проекте', title: 'О проекте и источниках', order: 99, more: () => true, panel: () => about?.element ?? aboutWait,
+    hint: 'Как читать источники, как сделан фильм, откуда карта и рельеф, лицензии', open: openAbout });
   const roomWait = waitLine();
   /* the room's part may come after the viewer has closed its tab or opened another: then it does not open by itself */
   const roomSheet = (id: string, route: Route): (() => void) => () => withRoom((r) => { if (dock.current !== id) return; dock.renew(id); r.toggle(true, dock.button(id) ?? undefined, route); });
