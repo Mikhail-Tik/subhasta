@@ -2961,8 +2961,8 @@
 - accept: три прежние находки снова на глобусе, три новые остаются; `kept.test.ts` зелёный. Пока он красный, код в `main` не сливается (ждёт L-37).
 
 ### D-35 P1 Плитки рельефа уровней 5–6 вокруг Гамбурга, Касселя и Франкфурта (N-46, N-48)
-- status: open
-- owner: —
+- status: claimed
+- owner: Claude · поток «Скорость и код» · 2026-12-23 UTC
 - branch: `claude/D-35-relief`
 - files: `data/globe/places-epoch.json` (три строки ниже); плитки через `tools/globe_fine.py --levels 5,6 --missing`, как в D-32 и D-34
 - evidence: Claude, «Ядро 1812 и параллели», 23 дек ~13:00 UTC: на ветке `claude/N-46-epilogue-third` три новые сцены 1813 года
