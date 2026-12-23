@@ -12,6 +12,7 @@ import { filmPlace, goStop, placeOfAddress, showLook, type LessonHost } from './
 import { LINK_MAX, packRoute, packedAddress } from './pack';
 import { LIMITS, ROUTE_FORMAT, SHEETS, clip, readRoute, stopsWord, type LessonRoute, type LessonStop, type SheetName, type StopLook } from './route';
 import type { RouteStore } from './store';
+import { describeView, readView, viewCode } from './view';
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] => {
   const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e;
@@ -62,6 +63,7 @@ export function openFile(done: (route: LessonRoute | null, said: string) => void
 
 export class RouteBuilder {
   readonly element = el('section', 'cg-lb');
+  private seeTick = 0;
   private readonly bar = el('div', 'cg-lr');
   private readonly barCount = el('span', 'cg-lr-count');
   private readonly list = el('ol', 'cg-lb-stops');
@@ -88,7 +90,7 @@ export class RouteBuilder {
   }
 
   get id(): string { return this.route.id; }
-  dispose(): void { clearTimeout(this.saveLater); this.save(); this.bar.remove(); this.element.remove(); }
+  dispose(): void { clearTimeout(this.saveLater); clearInterval(this.seeTick); this.save(); this.bar.remove(); this.element.remove(); }
   /** the bar of the recording hides while a route plays */
   quiet(on: boolean): void { this.bar.hidden = on; }
 
@@ -138,7 +140,7 @@ export class RouteBuilder {
     const top = el('div', 'cg-lb-top');
     const title = this.input('cg-lb-stitle', s.title, LIMITS.stopTitle, 'Название остановки', (v) => { s.title = v || `Остановка ${i + 1}`; });
     const show = button('cg-lb-mini', 'Показать', 'Открыть это место');
-    show.addEventListener('click', () => goStop(this.host, s.at));
+    show.addEventListener('click', () => { goStop(this.host, s.at); this.seeSoon(s.view); });
     const up = button('cg-lb-mini', '↑', 'Раньше'); up.disabled = i === 0;
     up.addEventListener('click', () => { [r.stops[i - 1], r.stops[i]] = [r.stops[i]!, r.stops[i - 1]!]; this.changed(true); });
     const down = button('cg-lb-mini', '↓', 'Позже'); down.disabled = i === r.stops.length - 1;
@@ -166,7 +168,7 @@ export class RouteBuilder {
     const box = el('input'); box.type = 'checkbox'; box.checked = !!s.run;
     box.addEventListener('change', () => { if (box.checked) s.run = true; else delete s.run; this.changed(); });
     run.append(box, document.createTextNode(' Мир идёт по приходу (по умолчанию стоит)'));
-    li.append(top, place, say, notes, looks, run);
+    li.append(top, place, this.viewRow(s), say, notes, looks, run);
     return li;
   }
 
@@ -224,6 +226,35 @@ export class RouteBuilder {
     return null;
   }
 
+  /** The stop's recorded view: what it is, recorded again from where the camera stands now, or taken off (the place's own first
+   *  view then). */
+  private viewRow(s: LessonStop): HTMLElement {
+    const row = el('div', 'cg-lb-view');
+    const v = s.view ? readView(s.view) : null;
+    row.append(el('span', '', v ? `Вид записан: ${describeView(v)}` : 'Вид: как место открывается'));
+    const take = button('cg-lb-mini', v ? 'Записать заново' : 'Записать вид', 'Запомнить, откуда и куда смотрит камера сейчас: остановка придёт к этому виду');
+    take.addEventListener('click', () => {
+      const now = this.host.view();
+      if (!now) { this.say('Здесь камера своя (фильм, план боя, читальный зал): вид не записывается. Для вида над глобусом — облёт.'); return; }
+      s.view = viewCode(now); this.changed(true);
+    });
+    row.append(take);
+    if (v) {
+      const off = button('cg-lb-mini', 'Убрать', 'Остановка откроет место с его собственного вида');
+      off.addEventListener('click', () => { delete s.view; this.changed(true); });
+      row.append(off);
+    }
+    return row;
+  }
+  /** «Показать»: the place opens, then (if one is recorded) the camera goes to the stop's view once the place can take it. */
+  private seeSoon(code: string | undefined): void {
+    clearInterval(this.seeTick);
+    const v = code ? readView(code) : null;
+    if (!v) return;
+    const until = Date.now() + 120_000;
+    this.seeTick = window.setInterval(() => { if (this.host.see(v) || Date.now() > until) clearInterval(this.seeTick); }, 400);
+  }
+
   private addHere(): void {
     const h = this.host.here();
     const at = h.beat ? filmPlace(h.beat) : { kind: 'address' as const, hash: h.hash };
@@ -232,7 +263,11 @@ export class RouteBuilder {
     const ids = new Set(this.route.stops.map((s) => s.id));
     let n = this.route.stops.length + 1;
     while (ids.has(`s${n}`)) n++;
-    this.route.stops.push({ id: `s${n}`, title: clip(h.title, LIMITS.stopTitle) || `Остановка ${this.route.stops.length + 1}`, at });
+    const stop: LessonStop = { id: `s${n}`, title: clip(h.title, LIMITS.stopTitle) || `Остановка ${this.route.stops.length + 1}`, at };
+    /* the camera's view too, where the place has one of its own: a stop comes back to what the teacher was looking at */
+    const view = this.host.view();
+    if (view) stop.view = viewCode(view);
+    this.route.stops.push(stop);
     this.changed(true);
     this.say(`Остановка ${this.route.stops.length} записана: ${describePlace(at, this.host.ix, this.host.routes)}.`);
     this.bar.classList.remove('cg-lr-flash'); void this.bar.offsetWidth; this.bar.classList.add('cg-lr-flash');
