@@ -1386,8 +1386,9 @@
   (`audit/2026-12-22/img/l39-check.jpg` — верхняя пара старая; `l39-before.jpg`: слева 1 августа, справа минута 660 — те самые пять клиньев).
   Неверно другое, и зритель это видит в «Исследователе» по отметкам «конец 1810 г.» и «24 марта (5 апреля) 1812 г.»: луг зелёный, деревья в
   листве, Нева открыта, хотя улица по записи уже зимняя («на морозе торгуют горячим сбитнем»). Правка: зима поля по дате (`core/season.ts`).
-- files (правка): `chrono/src/field3d/capitals/winter.ts`, `chrono/src/field3d/view.ts` (`setMinutes`), `chrono/src/core/season.ts`,
-  `chrono/tests/{winter-ice,season}.test.ts`, `audit/2026-12-22/img/l39-*.jpg`. Тени (`sunshadow.ts`, `castShadows`), `workshop.ts` и `city.ts` не меняются.
+- files (правка): `chrono/src/field3d/capitals/{winter,workshop,index}.ts`, `chrono/src/field3d/view.ts` (`setMinutes`),
+  `chrono/src/field3d/atlasView.ts` (зима надевается и снимается), `chrono/src/core/season.ts`,
+  `chrono/tests/{winter-ice,season}.test.ts`, `audit/2026-12-22/img/l39-*.jpg`. Тени (`sunshadow.ts`, `castShadows`) и `city.ts` не меняются.
 - accept (правка): на «конец 1810 г.» и 5 апреля 1812 г. Петербург под снегом, Нева во льду, лиственные деревья голые; на 1 августа 1812 г. кадр прежний;
   перемотка туда и обратно даёт тот же кадр; ни одного нового вызова отрисовки.
 - accept: на том же кадре тень дома — не длиннее, чем даёт солнце часа; клиньев нет; на Москве, Смоленске и Париже тени не изменились, кроме исправленного.
