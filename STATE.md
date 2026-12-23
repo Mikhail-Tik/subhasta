@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v135 — 23 Dec 2026: the Seine between stone quays** (claude-immersion; B-11; code 1edcd5bd…fd21a5dd, docs b79216f7). From 1800 on Paris stands behind a quay along the river's edge: an ashlar wall from under the water to the quay, a parapet with its coping, and 18 m of paving back to the street, traced along the survey's river by marching squares and mitred at every vertex; no house stands on it, and it has its card. Source: F.-M. Marchant de Beaumont, «Le conducteur de l'étranger à Paris», 1814, pp. 113–115 (49 quays «revêtus de pierres», with pavements; record `data/research/v81/paris_quays_1814.json`); evidence «упоминается», the wall's line, height and paving are reconstruction; the ports' paved slopes are not placed (the plan does not say where). The Bastille (1789) draws none. 818 lengths, one draw. Tests 1196, walk clean.
 - **v134 (23 Dec 2026): ChronoGlobe — «В это же время» hears a live voice in every scene; the prologue and epilogue grow level**
   (board N-33…N-37, C-18, lane N, Claude). N-33: «Аустерлиц» gains Schöngrabern and the Pressburg peace (`bfa46d6d`); N-34: Dresden's
   old-style dates read in Bogdanovich, not recomputed (`fb091484`); N-35: Bagration's death at Sima, with Prokudin-Gorsky's picture
