@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **U-12 (23 Dec 2026): the walk holds the lesson mode (BOARD lane U; Claude, thread «Режим урока»).** Merge `4925f92b`. A new step of
+  `npm run walk` («a lesson: a ready route, the clicker, the teacher's window»): `#lesson-borodino-day` opens the band, the film
+  stands on stop 1, the band has measured itself, the teacher's window opens and its PageDown leads the class's window to stop 2
+  while the class's band is hidden, closing it gives the band back, PageUp returns to stop 1, × ends the lesson, and the page then
+  holds no more than the globe alone. A break in the lesson mode now fails the walk. Tool only, no rebuild of the site.
 - **v188 (23 Dec 2026): ChronoGlobe — «Тарутино»: Vereya stormed, and the dawn the attack was put off (board N-53, lane «Ядро 1812
   и параллели», Claude).** Code `8f095b20`, docs `539d5dc2`. Bogdanovich, History of the Patriotic War, t. 2 (1859), read on the page
   images: pp. 386–387 — 28 Sept. (10 Oct.) before dawn Dorokhov's detachment takes Vereya on its hill «без выстрела, штыками», five
