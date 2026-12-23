@@ -160,7 +160,7 @@ export class City {
     this.group.add(mesh);
     return mesh;
   }
-  readonly stats = { houses: 0, stone: 0, manors: 0, wooden: 0, rows: 0, lanterns: 0, tris: 0, yards: 0, gardens: 0 };
+  readonly stats = { houses: 0, stone: 0, manors: 0, wooden: 0, rows: 0, lanterns: 0, tris: 0, yards: 0, gardens: 0, quays: 0 };
   /** the yards behind the houses, on the paving's rectangle, one RGBA texel ≈ 2–5 m: r a trodden yard, g a kitchen garden's beds,
    *  b an orchard (trees stand there, field3d/trees.ts), a the lot's direction along its street (0..π), for the beds' rows */
   yardMask: { data: Uint8Array; n: number; rect: [number, number, number, number] } | null = null;
@@ -269,6 +269,7 @@ export class City {
     }
     this.collideMasonry(geo);
     this.buildRows(geo);
+    this.buildQuays(geo);
     this.buildQuarters(geo, centre);
     this.buildYards(geo);
     this.buildLanterns(geo);
@@ -513,6 +514,69 @@ export class City {
       this.stats.rows++;
     }
     return true;
+  }
+
+  /* ───────── the quays of the Seine (B-11) ───────── */
+  /** Paris from 1800 on: the river runs between stone quays. A guide of 1814 counts «quarante-neuf quais» along the Seine from the
+   *  pont d'Austerlitz to the pont d'Iéna, «revêtus de pierres» and «garnis de trottoirs», and says that within the town only the
+   *  stretch by the Hôtel-Dieu was still to be done (Marchant de Beaumont, «Le conducteur de l'étranger à Paris», 1814, pp. 113–115).
+   *  So along the river's edge inside the plan's sheet (river.ts, the share at EDGE) stands a quay: a wall of ashlar from under the
+   *  water up to the street, the quay's paving, a parapet with its coping. The wall's line, its height (the land a few metres back),
+   *  the parapet and the paving are reconstruction; which bank was a port with a paved slope the guide names, not where it lay. The
+   *  quay is one of the town's solids (no house stands on it, one does not walk onto it) and has its card. Before 1800 nothing is
+   *  drawn: the guide counts the older quays by length, not by place. */
+  private buildQuays(geo: Geo): void {
+    const g = this.g, river = g.river, c = this.c;
+    if (!this.paris || !river || !c.on || c.on < '1800' || !c.paving) return;
+    const { cols, rows } = g, { share, level } = river, E = EDGE;
+    const lines = quayLines(share, cols, rows, E).map((l) => l.map((p) => ({ x: g.x0 + p.gx * g.dx, z: g.z0 + p.gz * g.dz, gx: p.gx, gz: p.gz })));
+    const card = this.card({ kick: 'Набережная — по источнику', title: 'Набережная Сены', lines: [
+      { head: 'Что это', text: 'Каменная набережная: стена из тёсаного камня от воды до мостовой, тротуар и парапет над рекой.' },
+      { head: 'Откуда', text: 'Путеводитель 1814 года насчитывает вдоль Сены, от моста Аустерлиц до Иенского, сорок девять набережных, «одетых камнем» и с тротуарами; в черте города недостроен лишь участок у больницы Отель-Дьё. Где берег оставался портом, он мощён пологим спуском к воде (F.-M. Marchant de Beaumont, «Le conducteur de l\'étranger à Paris», Париж, 1814, с. 113–115).' },
+      { head: 'Облик', text: 'Линия стены идёт по краю воды съёмки рельефа; её высота, парапет и мостовая — реконструкция. Какой участок был портом со спуском, план не показывает: здесь везде стена.' },
+    ], evidence: 'mentioned', evidenceText: 'набережные' });
+    const STONE: RGB = [0.76, 0.72, 0.64], COPING: RGB = [0.83, 0.79, 0.71], PAVE: RGB = [0.55, 0.53, 0.49];
+    for (const line of lines) {
+      /* inside the town only, a stretch long enough to be a quay */
+      const pts = line.filter((p) => this.fringe(p.x, p.z) > 0.6);
+      if (pts.length < 3) continue;
+      let length = 0;
+      for (let i = 1; i < pts.length; i++) length += Math.hypot(pts[i]!.x - pts[i - 1]!.x, pts[i]!.z - pts[i - 1]!.z);
+      if (length < 60) continue;
+      /* the water's surface (as buildWater lays it) and the quay's height over it: the land 14 m back, smoothed along the bank */
+      const water = pts.map((p) => { const L = bilerp(level, cols, rows, p.gx, p.gz); return (Number.isNaN(L) ? g.heightAt(p.x, p.z) - LIFT : L) + LIFT - g.curve * (p.x * p.x + p.z * p.z); });
+      const land = pts.map((p, i) => {
+        const a = pts[Math.max(0, i - 1)]!, b = pts[Math.min(pts.length - 1, i + 1)]!, L = Math.hypot(b.x - a.x, b.z - a.z) || 1;
+        let nx = -(b.z - a.z) / L, nz = (b.x - a.x) / L;
+        if (g.waterAt(p.x + nx * 8, p.z + nz * 8) > g.waterAt(p.x - nx * 8, p.z - nz * 8)) { nx = -nx; nz = -nz; }
+        return { nx, nz, h: g.heightAt(p.x + nx * 14, p.z + nz * 14) - water[i]! };
+      });
+      const Q = land.map((_, i) => {
+        let s = 0, n = 0;
+        for (let k = Math.max(0, i - 3); k <= Math.min(land.length - 1, i + 3); k++) { s += land[k]!.h; n++; }
+        return Math.min(7.5, Math.max(2.6, s / n));
+      });
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1]!, b = pts[i]!, L = Math.hypot(b.x - a.x, b.z - a.z);
+        if (L < 0.5 || L > 80) continue;
+        const ux = (b.x - a.x) / L, uz = (b.z - a.z) / L;
+        /* the land's side: away from the water */
+        let nx = -uz, nz = ux;
+        const mx = (a.x + b.x) / 2, mz = (a.z + b.z) / 2;
+        if (g.waterAt(mx + nx * 8, mz + nz * 8) > g.waterAt(mx - nx * 8, mz - nz * 8)) { nx = -nx; nz = -nz; }
+        const yw = (water[i - 1]! + water[i]!) / 2, q = (Q[i - 1]! + Q[i]!) / 2;
+        /* the frame's depth axis points to the land. The wall faces the water from under it up to the quay; the quay's paving runs
+           QUAY_DEPTH back, from the parapet's height down (or up) to the street where the land is: a quay, then the houses */
+        const F = new Frame(a.x, a.z, ux, uz, nx, nz, yw), back = (s: number): number => g.heightAt(a.x + ux * s + nx * QUAY_DEPTH, a.z + uz * s + nz * QUAY_DEPTH) - yw + 0.05;
+        const toWater = new THREE.Vector3(-nx, 0, -nz), up = new THREE.Vector3(0, 1, 0);
+        geo.face([F.P(-0.15, 0, -2.2), F.P(L + 0.15, 0, -2.2), F.P(L + 0.15, 0, q), F.P(-0.15, 0, q)], STONE, 3, null, toWater);
+        geo.face([F.P(-0.15, 0.55, q), F.P(L + 0.15, 0.55, q), F.P(L + 0.15, QUAY_DEPTH, back(L + 0.15)), F.P(-0.15, QUAY_DEPTH, back(-0.15))], PAVE, 0, null, up);
+        box(geo, F, -0.15, L + 0.15, 0, 0.55, q, q + 0.95, STONE, 3);
+        box(geo, F, -0.2, L + 0.2, -0.08, 0.63, q + 0.95, q + 1.08, COPING, 3);
+        this.addBox(F, L, QUAY_DEPTH, q + 1.1, card);
+        this.stats.quays++;
+      }
+    }
   }
 
   /* ───────── the quarters' houses ───────── */
@@ -1611,7 +1675,6 @@ function awning(geo: Geo, F: Frame, L: number, seed: number): void {
   geo.face([F.P(-0.2, -2.6, 2.95), F.P(L + 0.2, -2.6, 2.95), F.P(L + 0.2, 0, 3.6), F.P(-0.2, 0, 3.6)], seed > 0.5 ? TES : ROOFS[0]!, 1, c);
 }
 
-/** Two storeys of shops: an arcade below (arches on piers), windows above, a cornice and an iron roof; arcades on the back too. */
 /** the depth of a line of the rows' shops, metres (reconstruction, B-29) */
 const ROW_DEPTH = 12;
 /** One line of a rows town: its corner on the outline, its run along the long side and its depth across, the long side's and the
@@ -1640,6 +1703,72 @@ export function rowLines(poly: readonly XZ[], h: number): { H: number; lines: Ro
   return { H: Math.max(7, h), lines };
 }
 
+/** how far back from the river's edge a quay's paving runs before the street, metres (B-11; reconstruction) */
+const QUAY_DEPTH = 18;
+/** a grid's value between its nodes (grid coordinates), the NaN nodes left out; NaN where all four are */
+function bilerp(arr: Float32Array, cols: number, rows: number, gx: number, gz: number): number {
+  const i = Math.min(cols - 2, Math.max(0, Math.floor(gx))), j = Math.min(rows - 2, Math.max(0, Math.floor(gz))), fx = gx - i, fz = gz - j;
+  let s = 0, w = 0;
+  for (const [di, dj, k] of [[0, 0, (1 - fx) * (1 - fz)], [1, 0, fx * (1 - fz)], [0, 1, (1 - fx) * fz], [1, 1, fx * fz]] as const) {
+    const v = arr[(j + dj) * cols + i + di]!;
+    if (!Number.isNaN(v)) { s += v * k; w += k; }
+  }
+  return w > 0 ? s / w : NaN;
+}
+/** The lines along which a grid's value crosses `E` (marching squares over the nodes), each a polyline of grid points, joined where
+ *  two cells share a crossing. A saddle is split one fixed way. (B-11: the river's edge for the quays.) */
+export function quayLines(v: Float32Array, cols: number, rows: number, E: number): { gx: number; gz: number }[][] {
+  const pt = new Map<number, { gx: number; gz: number }>();
+  /* a crossing on the edge from node (i, j) to the right (h) or down (v), by a key */
+  const cross = (i: number, j: number, down: boolean): number => {
+    const key = (j * cols + i) * 2 + (down ? 1 : 0);
+    if (!pt.has(key)) {
+      const a = v[j * cols + i]!, b = down ? v[(j + 1) * cols + i]! : v[j * cols + i + 1]!, t = Math.min(1, Math.max(0, (E - a) / (b - a || 1e-9)));
+      pt.set(key, down ? { gx: i, gz: j + t } : { gx: i + t, gz: j });
+    }
+    return key;
+  };
+  const segs: [number, number][] = [];
+  for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
+    const c = (v[j * cols + i]! >= E ? 1 : 0) | (v[j * cols + i + 1]! >= E ? 2 : 0) | (v[(j + 1) * cols + i + 1]! >= E ? 4 : 0) | (v[(j + 1) * cols + i]! >= E ? 8 : 0);
+    if (c === 0 || c === 15) continue;
+    const e0 = (): number => cross(i, j, false), e1 = (): number => cross(i + 1, j, true), e2 = (): number => cross(i, j + 1, false), e3 = (): number => cross(i, j, true);
+    const pairs: Record<number, [() => number, () => number][]> = {
+      1: [[e3, e0]], 2: [[e0, e1]], 3: [[e3, e1]], 4: [[e1, e2]], 5: [[e3, e0], [e1, e2]], 6: [[e0, e2]], 7: [[e3, e2]],
+      8: [[e2, e3]], 9: [[e0, e2]], 10: [[e0, e1], [e2, e3]], 11: [[e1, e2]], 12: [[e1, e3]], 13: [[e0, e1]], 14: [[e3, e0]],
+    };
+    for (const [p, q] of pairs[c]!) segs.push([p(), q()]);
+  }
+  /* join the segments into lines by their shared crossings */
+  const by = new Map<number, number[]>();
+  segs.forEach(([a, b], s) => { for (const k of [a, b]) { const l = by.get(k); if (l) l.push(s); else by.set(k, [s]); } });
+  const used = new Uint8Array(segs.length), out: { gx: number; gz: number }[][] = [];
+  const walk = (start: number, from: number): number[] => {
+    const keys: number[] = [];
+    let k = from, s = start;
+    for (;;) {
+      used[s] = 1;
+      const [a, b] = segs[s]!, next = a === k ? b : a;
+      keys.push(next);
+      const more = (by.get(next) ?? []).find((t) => !used[t]);
+      if (more === undefined) break;
+      k = next; s = more;
+    }
+    return keys;
+  };
+  for (let s = 0; s < segs.length; s++) {
+    if (used[s]) continue;
+    const [a, b] = segs[s]!;
+    used[s] = 1;
+    const fwd = (by.get(b) ?? []).find((t) => !used[t]), ahead = fwd === undefined ? [] : walk(fwd, b);
+    const bwd = (by.get(a) ?? []).find((t) => !used[t]), behind = bwd === undefined ? [] : walk(bwd, a);
+    const keys = [...behind.reverse(), a, b, ...ahead];
+    out.push(keys.map((k) => pt.get(k)!));
+  }
+  return out;
+}
+
+/** Two storeys of shops: an arcade below (arches on piers), windows above, a cornice and an iron roof; arcades on the back too. */
 function arcadeBlock(geo: Geo, F: Frame, L: number, D: number, H: number, wall: RGB, roof: RGB, full: boolean): void {
   box(geo, F, 0, L, 0, D, -1.4, 0.3, PLINTH, 3);
   box(geo, F, 0, L, 0, D, 0.3, H, wall, 3, false);

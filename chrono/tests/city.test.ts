@@ -142,3 +142,42 @@ describe('the edge of Paris', async () => {
     a.dispose(); b.dispose();
   });
 });
+
+/* B-11: Paris of 1812–1814 between stone quays (Marchant de Beaumont, «Le conducteur de l'étranger à Paris», 1814, pp. 113–115) */
+describe('the quays of the Seine', async () => {
+  const m = readGrounds(GROUNDS['war-1812']).find((x) => x.battleId === 'paris')!;
+  const { heights, marks } = await groundOf(m);
+  const g = new Ground(m, heights, marks);
+  g.fitRiver();
+  const raw = read(planOf(m.files.ground));
+  const at = (day: string): City => {
+    const plan = readPlan(raw, g, day)!;
+    /* the quarters by the river only: the quays do not depend on the houses, and the whole town is slow to build */
+    const part = { ...plan.city!, blocks: plan.city!.blocks.filter((b) => b.p.some((q) => g.waterAt(q.x, q.z) > 0.05)).slice(0, 80) };
+    return new City(g, part, null, new THREE.MeshBasicMaterial(), { uTime: { value: 0 } });
+  };
+  it('lines the river with quays in 1814, at the water\'s edge, and draws none in 1789', () => {
+    const c = at('1814-03-30');
+    expect(c.stats.quays).toBeGreaterThan(150);
+    /* every quay's wall stands at the water's edge, and its card names the guide */
+    const solids = (c as unknown as { solids: { poly: number[] | null; card: number; top: number }[] }).solids;
+    const cards = (c as unknown as { cards: { title: string; evidence?: string; lines: { text: string }[] }[] }).cards;
+    const quay = cards.findIndex((k) => k.title === 'Набережная Сены');
+    expect(quay).toBeGreaterThanOrEqual(0);
+    expect(cards[quay]!.evidence).toBe('mentioned');
+    expect(cards[quay]!.lines.map((l) => l.text).join(' ')).toMatch(/Marchant de Beaumont.*1814, с\. 113–115/);
+    const walls = solids.filter((s) => s.card === quay);
+    expect(walls.length).toBe(c.stats.quays);
+    for (const s of walls.slice(0, 400)) {
+      const P = s.poly!, wx = (P[0]! + P[2]!) / 2, wz = (P[1]! + P[3]!) / 2;
+      expect(Math.abs(g.waterAt(wx, wz) - 0.45)).toBeLessThan(0.08);
+      /* the quay stands over the water, lower than a house's roof */
+      expect(s.top - g.heightAt(wx, wz)).toBeGreaterThan(2);
+      expect(s.top - g.heightAt(wx, wz)).toBeLessThan(12);
+    }
+    c.dispose();
+    const old = at('1789-07-14');
+    expect(old.stats.quays).toBe(0);
+    old.dispose();
+  });
+});

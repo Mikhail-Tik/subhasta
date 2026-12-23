@@ -76,6 +76,8 @@ export interface CityLayer {
   /** the look of the houses: 'paris' — stone houses wall to wall, two to five storeys under slate and tile, stone walls between yards;
       else the Russian town of the album (stone, wood, manors) */
   style?: 'paris';
+  /** the day the ground is shown (`readPlan`'s `on`): what the town had by then that the file does not draw (city.ts, the quays) */
+  on?: string;
   /** the middle of the town drawn whole (else the paving's middle), and how far round it its houses are drawn whole (metres;
       1 150 when the file does not say) */
   heart?: { x: number; z: number };
@@ -149,7 +151,7 @@ export function readPlan(raw: unknown, g: Ground, on?: string): PlanLayer | null
     roads: (r.roads as { id: string; name: string; line: number[][] }[]).map((x) => ({ id: x.id, name: x.name, pts: x.line.map(L) })),
     villages: (r.villages as { id: string; name: string; at: number[]; church: boolean; houses?: number; stone?: number; town?: boolean }[]).map((v) => ({ id: v.id, name: v.name, church: v.church, houses: v.houses, stone: v.stone, town: v.town, ...L(v.at) })),
     masonry: readMasonry(r.masonry, L, on),
-    city: readCity(r.city, L),
+    city: readCity(r.city, L, on),
     blazes: ((r.blazes as { at: number[]; r: number; from: number; to: number; strength: number; drift?: [number, number] }[] | undefined) ?? []).map((b) => ({ ...L(b.at), r: b.r, from: b.from, to: b.to, strength: b.strength, drift: b.drift ?? [0, 0] })),
   };
   cityVisits.get(g.m)?.prepare(plan);
@@ -174,7 +176,7 @@ export function readMasonry(raw: unknown, L: (p: number[]) => { x: number; z: nu
   };
 }
 
-function readCity(raw: unknown, L: (p: number[]) => { x: number; z: number }): CityLayer | null {
+function readCity(raw: unknown, L: (p: number[]) => { x: number; z: number }, on?: string): CityLayer | null {
   type RawSq = { id: string; name: string; poly?: number[][]; at?: number[]; kremlin?: number[][]; placed: string; evidence: Evidence; sources: Cite[]; note?: string };
   const c = raw as {
     blocks?: { p: number[][]; f: string; kg?: number }[]; rows?: { p: number[][] }[]; paving?: { file: string; rect: number[]; note: string };
@@ -194,6 +196,6 @@ function readCity(raw: unknown, L: (p: number[]) => { x: number; z: number }): C
     views: (c.views ?? []).map((v) => ({ sheet: v.sheet, from: L(v.from), look: L(v.look), eye: v.eye, placed: v.placed })),
     editions: c.editions ?? {}, blocksNote: c.blocksNote ?? '', planDate: c.planDate ?? '', stone: c.stone,
     lanes: c.lanes?.map((l) => l.map(L)), town: c.town?.map(L), planName: c.planName,
-    style: c.style === 'paris' ? 'paris' : undefined, heart: c.heart ? L(c.heart) : undefined, nearRadius: c.nearRadius,
+    style: c.style === 'paris' ? 'paris' : undefined, heart: c.heart ? L(c.heart) : undefined, nearRadius: c.nearRadius, ...(on ? { on } : {}),
   };
 }
