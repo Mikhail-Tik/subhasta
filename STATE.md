@@ -18,6 +18,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v175 (23 Dec 2026): ChronoGlobe — P-7, the commanders on the field are the men of the 1:1 scenes** (Claude, «Портреты»; code `1b3a1a60`, docs `cf82d7ae`).
+  A commander on the ground (`field3d/persons.ts`) now takes his height, his build, the colour of his hair, a bald crown, a beard and a moustache and the breadth of
+  his face from his likeness record (`room/likeness.ts`), so that Kutuzov at Gorki is the stout bald man of Fili and Barclay the tall lean one; the uniform stays his
+  package's. A man without a record keeps his package's look. Tested; checks: tsc clean, vitest 1728 passed, pack ok, walk clean.
 - **23 Dec 2026: ChronoGlobe — a phone's 1:1 title clear of the switch; a town's place card beside a sheet (board A-11, A-12, lane A, Claude; code `a8052b9c`, docs `bd7cc3a3`).**
   On a phone the city switch of a 1:1 scene stands at the very top and the scene's title under it (`groundSwitcher.css`, `room.css`),
   checked at 390×844 in Kronstadt, Maloyaroslavets, Tarutino. In Moscow and Petersburg the place's card moves left of an open sheet
