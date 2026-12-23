@@ -685,13 +685,13 @@ export function buildClutter(scatter: Scatter[]): BuiltClutter | null {
             vec2 cp = instanceMatrix[3].xz;
             float hw = crowdHash(cp, 0.), hc = crowdHash(cp, 7.31);
             float hat = hw < .5 ? 0. : hw < .74 ? 3. : hw < .9 ? 4. : 5.;
-            vColor = vec3(1.);
+            vColor = vec4(1.);
             #ifdef USE_COLOR
-              vColor *= color;
+              vColor.rgb *= color;
             #endif
-            if (glow < .5) vColor *= instanceColor.xyz;
-            else if (glow > 1.5 && glow < 2.5) vColor = hc < .3 ? vec3(.018, .015, .013) : hc < .58 ? vec3(.05, .033, .022) : hc < .78 ? vec3(.13, .075, .04) : hc < .9 ? vec3(.36, .24, .1) : vec3(.3, .29, .27);
-            else if (glow > 4.5) vColor = hc < .35 ? vec3(.55, .07, .05) : hc < .6 ? vec3(.62, .6, .55) : hc < .82 ? vec3(.08, .1, .2) : vec3(.26, .15, .08);`)
+            if (glow < .5) vColor.rgb *= instanceColor.rgb;
+            else if (glow > 1.5 && glow < 2.5) vColor.rgb = hc < .3 ? vec3(.018, .015, .013) : hc < .58 ? vec3(.05, .033, .022) : hc < .78 ? vec3(.13, .075, .04) : hc < .9 ? vec3(.36, .24, .1) : vec3(.3, .29, .27);
+            else if (glow > 4.5) vColor.rgb = hc < .35 ? vec3(.55, .07, .05) : hc < .6 ? vec3(.62, .6, .55) : hc < .82 ? vec3(.08, .1, .2) : vec3(.26, .15, .08);`)
           .replace('#include <begin_vertex>', /* glsl */ `#include <begin_vertex>
             if ((glow > 2.5 && abs(glow - hat) > .5) || (hat > 4.5 && glow > 1.5 && glow < 2.5)) transformed = vec3(0.);`);
       };
