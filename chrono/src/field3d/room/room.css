@@ -106,13 +106,18 @@
   .rm-quest{top:auto;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 62px);left:max(10px,env(safe-area-inset-left));right:auto;width:min(340px,calc(100vw - 20px));padding:8px 12px}
   .rm-quest-line{font-size:14.5px}
   .rm-quest-was{display:none}
-  .rm-sheet{left:0;right:0;top:auto;bottom:0;width:auto;max-height:58vh;border-width:1px 0 0;z-index:2}
+  /* the sheet from below lies over the bar and the line of the first seconds: it hides them (nothing reads through its text),
+     and the line goes while it is open */
+  .rm-sheet{left:0;right:0;top:auto;bottom:0;width:auto;max-height:58vh;border-width:1px 0 0;z-index:2;background:#090c12}
+  .rm:has(.rm-sheet:not([hidden])) .rm-coach{opacity:0;pointer-events:none}
   .rm-bar{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;gap:2px;width:calc(100vw - 16px);bottom:max(8px,env(safe-area-inset-bottom))}
   .rm-bar::-webkit-scrollbar{display:none}
   .rm-bar>*{flex:none}
   .rm-bar button{padding:0 9px;min-height:44px}
   .rm-clock input{width:84px}
   .rm-toast{top:auto;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 140px)}
+  /* a word about what was just done stands over the open sheet, not in its text */
+  .rm:has(.rm-sheet:not([hidden])) .rm-toast{bottom:calc(58vh + 12px)}
   .rm-coach{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 136px);white-space:normal;width:max-content;max-width:calc(100vw - 32px);font-size:12.5px}
   /* the bar scrolls sideways: a soft fade at its right edge says there is more */
   .rm-bar{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);left:8px;right:auto;margin:0}

@@ -120,6 +120,16 @@ describe('the hints built from the table', () => {
     expect(say('scene', false, 'phase', 'nothing')).toBe('');
   });
 
+  it('a scene\'s own buttons name their keys with a mouse only (F-19)', () => {
+    const ui = src('field3d/room/ui.ts');
+    /* the key is added to a label by one function that knows the kind of pointer; no label spells « · F» or «(клавиша F)» itself */
+    expect(ui).toContain("const key = (k: string): string => (finger ? '' : ` · ${k}`)");
+    expect(ui).not.toMatch(/'[^'`]* · [FE]'/);
+    expect(ui).not.toMatch(/'[^'`]*\(клавиша [FE]\)'/);
+    expect(ui).toContain("`Полёт${key('F')}`");
+    expect(ui).toContain("`Взять в руки${key('E')}`");
+  });
+
   it('the ids are one each and every row is for some place', () => {
     expect(new Set(CONTROLS.map((c) => c.id)).size).toBe(CONTROLS.length);
     for (const c of CONTROLS) { expect(c.where.length, c.id).toBeGreaterThan(0); for (const s of c.when ?? []) expect(c.where.some((p) => stancesOf(p).includes(s)), c.id).toBe(true); }

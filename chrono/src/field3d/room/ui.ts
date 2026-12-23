@@ -139,7 +139,10 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
   });
   /* the eye: walking at 1.7 m or flying over the roofs (F); the height shown while in the air */
   const flyBox = el('div', 'rm-seg rm-fly');
-  const flyBtn = button('', 'Полёт · F', 'Полёт: взлететь над сценой (клавиша F)', () => ops.fly());
+  /* a finger is never told to press a key (field3d/shared/keys.ts): on a touch screen a button is named without its key */
+  const finger = matchMedia('(pointer: coarse)').matches;
+  const key = (k: string): string => (finger ? '' : ` · ${k}`), pressed = (k: string): string => (finger ? '' : ` (клавиша ${k})`);
+  const flyBtn = button('', `Полёт${key('F')}`, `Полёт: взлететь над сценой${pressed('F')}`, () => ops.fly());
   flyBtn.setAttribute('aria-pressed', 'false');
   const alt = el('span', 'rm-mono rm-alt');
   alt.hidden = true;
@@ -164,7 +167,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
   sheet.setAttribute('aria-live', 'polite');
   const toast = el('p', 'rm-toast');
   /* the first seconds: one line that says what to do; it goes once the first thing is taken */
-  const coarse = matchMedia('(pointer: coarse)').matches;
+  const coarse = finger;
   const coach = el('p', 'rm-coach', coarse ? 'Коснитесь золотой точки — вещь можно взять в руки' : 'Нажмите на золотую точку — вещь можно взять в руки');
   coach.setAttribute('aria-live', 'polite');
   toast.hidden = true;
@@ -296,7 +299,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     steps.setAttribute('aria-label', 'Что сделать с предметом');
     const look = button('', 'Наблюдать', 'Рассмотреть на месте', () => { if (inHand) ops.hand(); });
     look.setAttribute('aria-pressed', String(!inHand));
-    const take = button('', 'Взять в руки · E', 'Взять в руки и покрутить (клавиша E)', () => { if (!inHand) ops.hand(); });
+    const take = button('', `Взять в руки${key('E')}`, `Взять в руки и покрутить${pressed('E')}`, () => { if (!inHand) ops.hand(); });
     take.setAttribute('aria-pressed', String(inHand));
     steps.append(look);
     if (!heavy.has(item.id)) steps.append(take);
@@ -417,9 +420,9 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     },
     setQuality(q: string) { quality.value = q; },
     setFlying(up: boolean) {
-      flyBtn.textContent = up ? 'Пешком · F' : 'Полёт · F';
+      flyBtn.textContent = (up ? 'Пешком' : 'Полёт') + key('F');
       flyBtn.setAttribute('aria-pressed', String(up));
-      flyBtn.setAttribute('aria-label', up ? 'Спуститься и идти пешком, 1,7 м (клавиша F)' : 'Полёт: взлететь над сценой (клавиша F)');
+      flyBtn.setAttribute('aria-label', (up ? 'Спуститься и идти пешком, 1,7 м' : 'Полёт: взлететь над сценой') + pressed('F'));
     },
     /** the height of the eye in flight, metres; null on foot */
     altitude(h: number | null) {

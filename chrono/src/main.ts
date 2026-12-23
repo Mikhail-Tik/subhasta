@@ -1116,8 +1116,9 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     c.replaceChildren();
     if (label) {
       const card = document.createElement('p'), name = document.createElement('span'), rule = document.createElement('span'), note = document.createElement('span');
+      /* a long name on a narrow screen is set in two lines, not past the edges */
       card.style.cssText = 'position:absolute;left:50%;top:46%;translate:-50% -50%;margin:0;display:grid;justify-items:center;gap:.9rem;'
-        + 'white-space:nowrap;color:rgba(7,9,13,.8);opacity:0;transition:opacity .7s ease .45s';
+        + 'width:max-content;max-width:88vw;text-align:center;text-wrap:balance;color:rgba(7,9,13,.8);opacity:0;transition:opacity .7s ease .45s';
       name.textContent = label.title;
       name.style.cssText = 'font:500 clamp(1.7rem,3.4vw,3.2rem)/1.05 var(--serif);letter-spacing:.03em';
       rule.style.cssText = 'width:3.2rem;height:1px;background:rgba(7,9,13,.34)';
@@ -1207,6 +1208,11 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   shell.element.append(doorLayer);
   let doorsFor: FieldView | null = null, doorMarks: { door: Door; el: HTMLButtonElement; far: HTMLElement; on: boolean; said: string; at: string }[] = [];
   function clearDoors(): void { doorLayer.replaceChildren(); doorLayer.hidden = true; doorMarks = []; doorsFor = null; }
+  /* the part of the picture a door's mark may stand in: clear of the page's strips on a wide screen; on a narrow one the strips
+     are thinner and a mark may come nearer the edges (its name runs to the right of its point) */
+  const doorKeep = (w: number, h: number): { top: number; right: number; bottom: number; left: number } => (w < 720
+    ? { top: Math.min(138, h * 0.15), right: 96, bottom: Math.min(95, h * 0.1), left: 10 }
+    : { top: 138, right: 140, bottom: 95, left: 34 });
   /** Every frame of an open ground: the marks follow the ground's camera; `hidden` — the picture is somebody else's (a film,
    *  a sheet, the projector, a switch under way). */
   function placeDoors(hidden: boolean): void {
@@ -1239,7 +1245,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     for (const m of doorMarks) {
       /* a little over the roofs, so the mark stands above its place and not in a wall */
       const p = doorAt(clipOf({ x: m.door.x, y: land.heightAt(m.door.x, m.door.z) + 14, z: m.door.z }, cam.matrixWorldInverse.elements, cam.projectionMatrix.elements),
-        w, h, { top: 138, right: 140, bottom: 95, left: 34 });
+        w, h, doorKeep(w, h));
       if (!!p !== m.on) { m.on = !!p; m.el.classList.toggle('cg-spot-on', m.on); }
       if (!p) continue;
       const at = `translate3d(${p.x}px,${p.y}px,0)`, said = doorDistance(Math.hypot(cam.position.x - m.door.x, cam.position.z - m.door.z));
