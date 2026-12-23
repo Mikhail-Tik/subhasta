@@ -51,6 +51,7 @@ import { loadPictures, picturesOf, titleOf } from './core/pictures';
 import type { PictureViewer } from './ui/pictures';
 import { sceneArtIndex, sceneIdOf } from './ui/sceneart';
 import { hereDoor, hereTitle, type HereRoute } from './ui/here';
+import { epochHref, otherEpochs } from './ui/epochs';
 import { SHOT, artistPose, lensFor, orbitPose, poseAt, sheetAt, sheetRect, type Pose } from './field3d/sceneshot';
 import type { SceneStage } from './field3d/scene';
 import type { ScenePanel } from './ui/scene';
@@ -701,7 +702,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     person: (id) => withRoom((r) => r.go({ kind: 'person', id })),
     place: (lat, lng) => { leaveOrCancel(); if (narrow.matches) dock.close(); stage.flyFree(lat, lng, 220, 38); touched(); },
     scene: (id) => { dock.close(); openScene(id); touched(); },
-  })), (e: unknown) => { contentsAsk = null; throw e; }));
+  }, otherEpochs(era, Object.keys(ERAS.eras)).map((e) => ({ title: e.title, years: e.years, href: epochHref(e.id, ERAS.default, location.search) })))), (e: unknown) => { contentsAsk = null; throw e; }));
   dock.add({ id: 'contents', label: 'Что посмотреть', short: 'Обзор', order: 10, more: () => !!stage.battle, panel: () => contents?.element ?? contentsWait, hint: 'Главы фильма, поля по часам, земля 1:1, уроки — и как управлять камерой',
     open: () => {
       if (contents) { renderContents(contents); return; }

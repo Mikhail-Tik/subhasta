@@ -380,6 +380,13 @@ a.cg-crumb:hover,button.cg-crumb:hover{color:var(--gold)}
 .cg-c-figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:.9rem 0 1rem;padding:0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
 .cg-c-figs>div{padding:.75rem .8rem .7rem 0}
 .cg-c-figs>div+div{padding-left:.9rem;border-left:1px solid var(--hair)}
+/* a door to another film of the page (board A-10): a gold-ruled card under the figures */
+.cg-c-epoch{display:grid;gap:.22rem;margin:0 0 1rem;padding:.75rem .9rem;text-decoration:none;color:var(--parchment);border:1px solid rgba(212,175,55,.42);background:linear-gradient(90deg,rgba(212,175,55,.09),rgba(212,175,55,0) 70%);transition:border-color .2s,background .2s}
+.cg-c-epoch small{font:500 max(.6rem,9px)/1.2 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.cg-c-epoch b{font:500 1.12rem/1.2 var(--serif)}
+.cg-c-epoch span{font:400 max(.74rem,11px)/1.3 var(--sans);color:rgba(242,236,225,.7)}
+.cg-c-epoch:hover,.cg-c-epoch:focus-visible{border-color:var(--gold);background:linear-gradient(90deg,rgba(212,175,55,.16),rgba(212,175,55,0) 75%)}
+.cg-c-epoch:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
 .cg-c-figs dt{font:500 max(2rem,24px)/1 var(--serif);color:var(--parchment)}
 .cg-c-figs dd{margin:.35rem 0 0;font:500 max(.6rem,9px)/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(212,175,55,.85)}
 .cg-c-figs+.cg-c-sum{font-size:max(.82rem,12px);color:rgba(242,236,225,.62)}

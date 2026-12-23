@@ -28,6 +28,8 @@ export interface ContentsActions {
   scene?(id: string): void;
 }
 export interface ContentsAt { chapter: number; battle: string | null; ground: boolean; following?: string | null }
+/** another film of the page and its address (ui/epochs.ts; board A-10) */
+export interface ContentsEpoch { title: string; years: string; href: string }
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text?: string): HTMLElementTagNameMap[K] => {
   const e = document.createElement(tag);
@@ -44,7 +46,7 @@ const plural = (n: number, one: string, few: string, many: string): string => {
 export class Contents {
   readonly element = el('section', 'cg-contents');
 
-  constructor(private readonly ix: EraIndex, private readonly grounds: readonly { battleId: string; name: string }[], private readonly act: ContentsActions) {
+  constructor(private readonly ix: EraIndex, private readonly grounds: readonly { battleId: string; name: string }[], private readonly act: ContentsActions, private readonly epochs: readonly ContentsEpoch[] = []) {
     this.element.setAttribute('aria-label', 'Что посмотреть');
   }
 
@@ -59,9 +61,17 @@ export class Contents {
     const fig = (n: number, words: string): void => { const d = el('div', ''); d.append(el('dt', '', String(n)), el('dd', '', words)); figs.append(d); };
     const word = (n: number, one: string, few: string, many: string): string => plural(n, one, few, many).replace(/^\d+\s/, '');
     fig(ix.chapters.length, word(ix.chapters.length, 'глава фильма', 'главы фильма', 'глав фильма'));
-    fig(battles.length, word(battles.length, 'сражение по часам', 'сражения по часам', 'сражений по часам'));
+    /* a film without battles on the hour (the revolution's) does not open on a zero */
+    if (battles.length) fig(battles.length, word(battles.length, 'сражение по часам', 'сражения по часам', 'сражений по часам'));
     if (onGround.length) fig(onGround.length, word(onGround.length, 'место на земле 1:1', 'места на земле 1:1', 'мест на земле 1:1'));
     head.append(el('h2', '', ix.pkg.title), figs);
+    /* the other films of the page, a door each (board A-10): the same globe, another age of it */
+    for (const e of this.epochs) {
+      const a = el('a', 'cg-c-epoch');
+      a.href = e.href;
+      a.append(el('small', '', 'Другая эпоха на том же глобусе'), el('b', '', e.title), el('span', '', `${e.years} · открыть фильм →`));
+      head.append(a);
+    }
     root.append(head);
     /* the navigator: one step to any part of the sheet, and from there one step to the thing itself */
     const nav = el('nav', 'cg-c-nav');
