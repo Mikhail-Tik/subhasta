@@ -1,0 +1,442 @@
+{
+  "id": "e1-after",
+  "order": 12,
+  "title": "Что из этого вышло",
+  "subtitle": "Эпилог. Гражданская война, НЭП и СССР, 1918–1924",
+  "dateDisplay": "26 июля (8 августа) 1918 г. — 8 (21) января 1924 г.",
+  "timelineStart": 0.922272,
+  "timelineEnd": 1,
+  "mood": "frost-front",
+  "sensorySummary": {
+    "weather": "",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#F2ECE1",
+      "#C83E2B"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 55.7735,
+      "lng": 48.66
+    },
+    "distance": 1800,
+    "pitch": 48,
+    "bearing": 250,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "quizzes": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0.0,
+      "caption": "Казань пала накануне. Из Москвы на Волгу уходит поезд Троцкого: типография, телеграф, радио, библиотека, гараж, баня — и люди в коже. В нём он проживёт два с половиной года.",
+      "what": "Поезд председателя Реввоенсовета уходит на Восточный фронт, под Казань",
+      "where": {
+        "name": "Свияжск",
+        "coord": {
+          "lat": 55.7735,
+          "lng": 48.66
+        }
+      },
+      "date": {
+        "start": "1918-08-08",
+        "precision": "day"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 55.7735,
+          "lng": 48.66
+        },
+        "distance": 1800,
+        "pitch": 48,
+        "bearing": 250,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "trotsky-my-life-2-1930",
+          "citationDetail": "с. 125, 143, 150",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.1731,
+      "caption": "Декрет о развёрстке: хлеб у деревни забирает только государство. Деньги тают, крестьянин отдаёт зерно лишь за одежду, материю, посуду, мебель. Это «военный коммунизм».",
+      "what": "Декрет о продразвёрстке: государство — единственный заготовитель хлеба",
+      "where": {
+        "name": "Москва",
+        "coord": {
+          "lat": 55.752,
+          "lng": 37.6175
+        }
+      },
+      "date": {
+        "start": "1919-01-11",
+        "precision": "day"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 55.752,
+          "lng": 37.6175
+        },
+        "distance": 1100,
+        "pitch": 50,
+        "bearing": 20,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "genkina-1969",
+          "citationDetail": "с. 21, 23–24",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "abc-communism-1920",
+          "citationDetail": "с. 266",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.3269,
+      "caption": "Бухарин и Преображенский дописывают «Азбуку коммунизма» — учебник для каждого рабочего и крестьянина. Рукопись едва не погибла вместе с авторами при взрыве в Московском комитете.",
+      "what": "«Азбука коммунизма» Бухарина и Преображенского",
+      "where": {
+        "name": "Москва",
+        "coord": {
+          "lat": 55.76,
+          "lng": 37.601
+        }
+      },
+      "date": {
+        "start": "1919-10-15",
+        "precision": "day"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 55.76,
+          "lng": 37.601
+        },
+        "distance": 900,
+        "pitch": 55,
+        "bearing": 90,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "abc-communism-1920",
+          "citationDetail": "с. 5–6, 265",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.4808,
+      "caption": "X съезд РКП(б) меняет развёрстку на натуральный налог. Ленин не скрывает: вернутся местная свободная торговля, мелкая буржуазия и капитализм. Так начинается НЭП.",
+      "what": "X съезд РКП(б): замена развёрстки натуральным налогом — начало НЭПа",
+      "where": {
+        "name": "Москва, Кремль",
+        "coord": {
+          "lat": 55.752,
+          "lng": 37.6175
+        }
+      },
+      "date": {
+        "start": "1921-03-15",
+        "precision": "day"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 55.752,
+          "lng": 37.6175
+        },
+        "distance": 900,
+        "pitch": 55,
+        "bearing": 340,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "genkina-1969",
+          "citationDetail": "с. 89, 95",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "new-policies-1921",
+          "citationDetail": "p. 20, 22, 25, 54",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.6538,
+      "caption": "Москва, 30 декабря. РСФСР, Украина, Белоруссия и Закавказская федерация сливаются в одно государство — СССР. Зал встаёт и поёт «Интернационал».",
+      "what": "I съезд Советов СССР утверждает Декларацию и Договор об образовании СССР",
+      "where": {
+        "name": "Москва",
+        "coord": {
+          "lat": 55.7601,
+          "lng": 37.6186
+        }
+      },
+      "date": {
+        "start": "1922-12-30",
+        "precision": "day"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 55.7601,
+          "lng": 37.6186
+        },
+        "distance": 1000,
+        "pitch": 52,
+        "bearing": 180,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "ussr-congress-1922",
+          "citationDetail": "с. 3–8",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.8269,
+      "caption": "21 января 1924 г. на вокзале в Тифлисе Троцкому подают телеграмму: умер Ленин. Бухарина в 1938-м приговорят к расстрелу, Троцкий погибнет в Мексике в 1940-м.",
+      "what": "Судьбы: Ленин (1924), Бухарин (1938), Троцкий (1940)",
+      "where": {
+        "name": "Тифлис, вокзал",
+        "coord": {
+          "lat": 41.7215,
+          "lng": 44.799
+        }
+      },
+      "date": {
+        "start": "1924-01-21",
+        "precision": "day"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 41.7215,
+          "lng": 44.799
+        },
+        "distance": 1200,
+        "pitch": 50,
+        "bearing": 60,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "trotsky-my-life-2-1930",
+          "citationDetail": "с. 249–250",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "deutscher-unarmed-1959",
+          "citationDetail": "p. 133",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "bloc-trial-1938",
+          "citationDetail": "p. 791, 798",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "deutscher-outcast-1963",
+          "citationDetail": "p. 508",
+          "certainty": "S"
+        }
+      ]
+    }
+  ],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "август 1918 г. — Восточный фронт, бои под Казанью и Свияжском; поезд председателя Реввоенсовета Л. Д. Троцкого",
+      "11 января 1919 г. — декрет о продовольственной развёрстке",
+      "1919–1920 гг. — «Азбука коммунизма» Н. И. Бухарина и Е. А. Преображенского",
+      "15 марта 1921 г. — X съезд РКП(б): замена развёрстки натуральным налогом, начало НЭПа; 21 марта — декрет ВЦИК",
+      "30 декабря 1922 г. — I съезд Советов СССР утвердил Декларацию и Договор об образовании СССР",
+      "21 января 1924 г. — смерть В. И. Ленина",
+      "март 1938 г. — процесс «право-троцкистского блока»: Н. И. Бухарин приговорён к расстрелу",
+      "21 августа 1940 г. — смерть Л. Д. Троцкого в Койоакане (Мексика)"
+    ],
+    "keyFigures": [
+      "В. И. Ленин",
+      "Л. Д. Троцкий",
+      "Н. И. Бухарин",
+      "Е. А. Преображенский",
+      "И. В. Сталин",
+      "М. И. Калинин",
+      "П. Г. Смидович"
+    ],
+    "terms": [
+      "Гражданская война",
+      "Красная армия",
+      "военный коммунизм",
+      "продразвёрстка",
+      "продналог (натуральный налог)",
+      "новая экономическая политика (НЭП)",
+      "Кронштадтское восстание",
+      "Союз Советских Социалистических Республик (СССР)",
+      "Декларация и Договор об образовании СССР"
+    ],
+    "examTakeaway": "Гражданская война и «военный коммунизм» (развёрстка, отказ от торговли и денег как цель) довели деревню до восстаний; в 1921 г. партия перешла к НЭПу — налогу и местной свободной торговле. 30 декабря 1922 г. РСФСР, УССР, БССР и ЗСФСР объединились в СССР: так завершается период Великой российской революции 1917–1922 гг.",
+    "textbookRefs": [
+      {
+        "textbook": "История России. 1914—1945 гг. 10 класс / В. Р. Мединский, А. В. Торкунов",
+        "grade": 10,
+        "verified": false
+      }
+    ],
+    "provenance": [
+      {
+        "sourceId": "trotsky-my-life-2-1930",
+        "citationDetail": "с. 125, 143, 150, 249–250",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "genkina-1969",
+        "citationDetail": "с. 21–24, 89, 95",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "abc-communism-1920",
+        "citationDetail": "с. 5–6, 265–266",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "new-policies-1921",
+        "citationDetail": "p. 20–25, 54",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "ussr-congress-1922",
+        "citationDetail": "с. 3–8",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "bloc-trial-1938",
+        "citationDetail": "p. 791, 798",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "deutscher-unarmed-1959",
+        "citationDetail": "p. 133",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "deutscher-outcast-1963",
+        "citationDetail": "p. 508",
+        "certainty": "S"
+      }
+    ]
+  },
+  "date": {
+    "start": "1918-08-08",
+    "precision": "day",
+    "end": "1924-01-21"
+  },
+  "place": {
+    "name": "Москва",
+    "coord": {
+      "lat": 55.752,
+      "lng": 37.6175
+    }
+  },
+  "places": [
+    {
+      "id": "moscow",
+      "name": "Москва, Кремль",
+      "coord": {
+        "lat": 55.752,
+        "lng": 37.6175
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "sviyazhsk",
+      "name": "Свияжск (станция перед Казанью)",
+      "coord": {
+        "lat": 55.7735,
+        "lng": 48.66
+      },
+      "kind": "city",
+      "rank": 2,
+      "emphasis": true
+    },
+    {
+      "id": "kazan",
+      "name": "Казань",
+      "coord": {
+        "lat": 55.7963,
+        "lng": 49.1088
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "petrograd",
+      "name": "Петроград",
+      "coord": {
+        "lat": 59.9386,
+        "lng": 30.3141
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "kronstadt",
+      "name": "Кронштадт",
+      "coord": {
+        "lat": 59.991,
+        "lng": 29.775
+      },
+      "kind": "city",
+      "rank": 3
+    },
+    {
+      "id": "tiflis",
+      "name": "Тифлис, вокзал",
+      "coord": {
+        "lat": 41.7215,
+        "lng": 44.799
+      },
+      "kind": "city",
+      "rank": 2,
+      "emphasis": true
+    },
+    {
+      "id": "sukhum",
+      "name": "Сухум",
+      "coord": {
+        "lat": 43.003,
+        "lng": 41.015
+      },
+      "kind": "city",
+      "rank": 3
+    },
+    {
+      "id": "coyoacan",
+      "name": "Койоакан (Мехико)",
+      "coord": {
+        "lat": 19.3536,
+        "lng": -99.1636
+      },
+      "kind": "city",
+      "rank": 2,
+      "emphasis": true
+    }
+  ]
+}

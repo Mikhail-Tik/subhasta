@@ -1,0 +1,298 @@
+[
+ {
+  "id": "moscow",
+  "name": "Москва",
+  "kind": "city",
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7522,
+    "lng": 37.6156
+   }
+  },
+  "activeIn": [
+   "p1-empire",
+   "2-1905",
+   "8-brest",
+   "e1-after"
+  ]
+ },
+ {
+  "id": "petersburg",
+  "name": "Петербург",
+  "kind": "capital",
+  "place": {
+   "name": "Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  },
+  "activeIn": [
+   "p0-capital",
+   "p1-empire",
+   "1-japan",
+   "2-1905",
+   "3-duma"
+  ]
+ },
+ {
+  "id": "petrograd",
+  "name": "Петроград",
+  "kind": "capital",
+  "place": {
+   "name": "Петроград",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  },
+  "activeIn": [
+   "4-war",
+   "5-february",
+   "6-train",
+   "7-october",
+   "8-brest"
+  ]
+ },
+ {
+  "id": "r-1",
+  "name": "Лондон",
+  "kind": "abroad",
+  "place": {
+   "name": "Лондон",
+   "coord": {
+    "lat": 51.5074,
+    "lng": -0.1278
+   }
+  },
+  "activeIn": [
+   "p0-capital"
+  ]
+ },
+ {
+  "id": "r-10",
+  "name": "Юго-Западный фронт",
+  "kind": "front",
+  "place": {
+   "name": "Юго-Западный фронт, Луцк",
+   "coord": {
+    "lat": 50.7472,
+    "lng": 25.3254
+   }
+  },
+  "activeIn": [
+   "4-war"
+  ]
+ },
+ {
+  "id": "r-11",
+  "name": "Псков",
+  "kind": "city",
+  "place": {
+   "name": "Псков",
+   "coord": {
+    "lat": 57.8128,
+    "lng": 28.3498
+   }
+  },
+  "activeIn": [
+   "5-february"
+  ]
+ },
+ {
+  "id": "r-12",
+  "name": "Берн",
+  "kind": "abroad",
+  "place": {
+   "name": "Берн",
+   "coord": {
+    "lat": 46.948,
+    "lng": 7.4474
+   }
+  },
+  "activeIn": [
+   "6-train"
+  ]
+ },
+ {
+  "id": "r-13",
+  "name": "Брест-Литовск",
+  "kind": "abroad",
+  "place": {
+   "name": "Брест-Литовск",
+   "coord": {
+    "lat": 52.0833,
+    "lng": 23.6553
+   }
+  },
+  "activeIn": [
+   "8-brest"
+  ]
+ },
+ {
+  "id": "r-14",
+  "name": "Тобольск",
+  "kind": "province",
+  "place": {
+   "name": "Тобольск",
+   "coord": {
+    "lat": 58.196,
+    "lng": 68.256
+   }
+  },
+  "activeIn": [
+   "9-yekaterinburg"
+  ]
+ },
+ {
+  "id": "r-15",
+  "name": "Екатеринбург",
+  "kind": "city",
+  "place": {
+   "name": "Екатеринбург, дом Ипатьева",
+   "coord": {
+    "lat": 56.8443,
+    "lng": 60.6089
+   }
+  },
+  "activeIn": [
+   "9-yekaterinburg"
+  ]
+ },
+ {
+  "id": "r-16",
+  "name": "Свияжск",
+  "kind": "front",
+  "place": {
+   "name": "Свияжск",
+   "coord": {
+    "lat": 55.7735,
+    "lng": 48.66
+   }
+  },
+  "activeIn": [
+   "e1-after"
+  ]
+ },
+ {
+  "id": "r-17",
+  "name": "Владивосток",
+  "kind": "city",
+  "place": {
+   "name": "Владивосток",
+   "coord": {
+    "lat": 43.1155,
+    "lng": 131.8855
+   }
+  },
+  "activeIn": [
+   "p1-empire"
+  ]
+ },
+ {
+  "id": "r-18",
+  "name": "Омск",
+  "kind": "city",
+  "place": {
+   "name": "Омск, пристань на Иртыше",
+   "coord": {
+    "lat": 54.9885,
+    "lng": 73.3242
+   }
+  },
+  "activeIn": [
+   "3-duma"
+  ]
+ },
+ {
+  "id": "r-19",
+  "name": "Цюрих — Германия — Засниц",
+  "kind": "city",
+  "place": {
+   "name": "Цюрих — Германия — Засниц",
+   "coord": {
+    "lat": 47.3779,
+    "lng": 8.5403
+   }
+  },
+  "activeIn": [
+   "6-train"
+  ]
+ },
+ {
+  "id": "r-4",
+  "name": "Брюссель",
+  "kind": "abroad",
+  "place": {
+   "name": "Брюссель",
+   "coord": {
+    "lat": 50.8503,
+    "lng": 4.3517
+   }
+  },
+  "activeIn": [
+   "p1-empire"
+  ]
+ },
+ {
+  "id": "r-5",
+  "name": "Внешний рейд Порт-Артура",
+  "kind": "front",
+  "place": {
+   "name": "Внешний рейд Порт-Артура",
+   "coord": {
+    "lat": 38.77,
+    "lng": 121.28
+   }
+  },
+  "activeIn": [
+   "1-japan"
+  ]
+ },
+ {
+  "id": "r-6",
+  "name": "Портсмут",
+  "kind": "abroad",
+  "place": {
+   "name": "Портсмут",
+   "coord": {
+    "lat": 43.08,
+    "lng": -70.74
+   }
+  },
+  "activeIn": [
+   "2-1905"
+  ]
+ },
+ {
+  "id": "r-7",
+  "name": "Киев",
+  "kind": "city",
+  "place": {
+   "name": "Киев, городской театр",
+   "coord": {
+    "lat": 50.4458,
+    "lng": 30.5133
+   }
+  },
+  "activeIn": [
+   "3-duma"
+  ]
+ },
+ {
+  "id": "r-8",
+  "name": "Ленские прииски",
+  "kind": "province",
+  "place": {
+   "name": "Ленские прииски, Бодайбо",
+   "coord": {
+    "lat": 57.8506,
+    "lng": 114.193
+   }
+  },
+  "activeIn": [
+   "3-duma"
+  ]
+ }
+]

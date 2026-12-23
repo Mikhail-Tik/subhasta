@@ -1,0 +1,387 @@
+{
+  "id": "p0-capital",
+  "order": 1,
+  "title": "Призрак",
+  "subtitle": "Пролог. Маркс, «Капитал» и бомба 1 марта, 1867–1883",
+  "dateDisplay": "3 (15) января 1867 г. — 2 (14) марта 1883 г.",
+  "timelineStart": 0,
+  "timelineEnd": 0.071749,
+  "mood": "reading-room",
+  "sensorySummary": {
+    "weather": "",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#F2ECE1",
+      "#C83E2B"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 51.5194,
+      "lng": -0.1269
+    },
+    "distance": 700,
+    "pitch": 55,
+    "bearing": 200,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "quizzes": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0.0,
+      "caption": "Под железным куполом в 140 футов — стол на одного: 4 фута 3 дюйма, чернильница, грелка для ног. Сюда Маркс ходит каждый день и гонит учиться своих «молодцов».",
+      "what": "Читальный зал под куполом",
+      "where": {
+        "name": "Лондон, читальный зал Британского музея",
+        "coord": {
+          "lat": 51.5194,
+          "lng": -0.1269
+        }
+      },
+      "date": {
+        "start": "1867-01-15",
+        "precision": "year"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 51.5194,
+          "lng": -0.1269
+        },
+        "distance": 700,
+        "pitch": 55,
+        "bearing": 200,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bm-reading-room-1859",
+          "citationDetail": "с. XVII–XX (Preface)",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "liebknecht-1901",
+          "citationDetail": "с. 85",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.1667,
+      "caption": "Апрель 1867-го: Маркс сам везёт остаток рукописи в Гамбург, к издателю Отто Мейснеру. На титуле будет: «Das Kapital. Hamburg. Verlag von Otto Meissner. 1867».",
+      "what": "Рукопись едет в Гамбург",
+      "where": {
+        "name": "Гамбург",
+        "coord": {
+          "lat": 53.5511,
+          "lng": 9.9937
+        }
+      },
+      "date": {
+        "start": "1867-04-01",
+        "precision": "month"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 53.5511,
+          "lng": 9.9937
+        },
+        "distance": 1000,
+        "pitch": 50,
+        "bearing": 30,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "mehring-1936",
+          "citationDetail": "с. 358",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "marx-kapital-1867",
+          "citationDetail": "титульный лист (л. 4 копии)",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.3333,
+      "caption": "Лондон, два часа ночи. Вычитан последний печатный лист. «Итак, этот том готов», — пишет Маркс Энгельсу. Предисловие подписано ещё 25 июля.",
+      "what": "Последний лист вычитан",
+      "where": {
+        "name": "Лондон",
+        "coord": {
+          "lat": 51.5074,
+          "lng": -0.1278
+        }
+      },
+      "date": {
+        "start": "1867-08-16",
+        "precision": "day",
+        "time": "02:00"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 51.5074,
+          "lng": -0.1278
+        },
+        "distance": 1100,
+        "pitch": 52,
+        "bearing": 0,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "mehring-1936",
+          "citationDetail": "с. 360",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "marx-kapital-1867",
+          "citationDetail": "с. XII",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "mehring-1936",
+          "citationDetail": "с. 387",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.5,
+      "caption": "Весна 1872-го, Петербург: «Капитал» выходит по-русски у Н. П. Полякова — раньше, чем на любом другом языке. Три тысячи экземпляров почти разошлись за год.",
+      "what": "Первый перевод — русский",
+      "where": {
+        "name": "Санкт-Петербург",
+        "coord": {
+          "lat": 59.9343,
+          "lng": 30.3351
+        }
+      },
+      "date": {
+        "start": "1872-04-01",
+        "precision": "month"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 59.9343,
+          "lng": 30.3351
+        },
+        "distance": 1000,
+        "pitch": 50,
+        "bearing": 320,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "marx-kapital-ru-1872",
+          "citationDetail": "титульный лист (л. 0 копии); с. 1",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "marx-kapital-1883",
+          "citationDetail": "с. XV",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "mehring-1936",
+          "citationDetail": "с. 385",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.6667,
+      "caption": "1 марта 1881-го, четверть третьего. Карета царя сворачивает на Екатерининский канал. Первый взрыв — Александр II цел. Второй — у самых ног. В 15:35 его не стало.",
+      "what": "Второй взрыв на канале",
+      "where": {
+        "name": "Петербург, набережная Екатерининского канала",
+        "coord": {
+          "lat": 59.94,
+          "lng": 30.3288
+        }
+      },
+      "date": {
+        "start": "1881-03-13",
+        "precision": "day",
+        "time": "14:15"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 59.94,
+          "lng": 30.3288
+        },
+        "distance": 800,
+        "pitch": 55,
+        "bearing": 300,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "delo-1-marta-1881",
+          "citationDetail": "с. 10–12",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.8333,
+      "caption": "14 марта 1883-го, два часа дня. Энгельс поднимается наверх — Маркс уснул в кресле, навсегда. Дом на Мейтленд-парк-роуд, 41, северный Лондон.",
+      "what": "«Величайший ум перестал мыслить»",
+      "where": {
+        "name": "Лондон, Мейтленд-парк-роуд, 41",
+        "coord": {
+          "lat": 51.5487,
+          "lng": -0.1556
+        }
+      },
+      "date": {
+        "start": "1883-03-14",
+        "precision": "day",
+        "time": "14:00"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 51.5487,
+          "lng": -0.1556
+        },
+        "distance": 800,
+        "pitch": 55,
+        "bearing": 150,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "liebknecht-1901",
+          "citationDetail": "с. 44–45",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "mehring-1936",
+          "citationDetail": "с. 507",
+          "certainty": "S"
+        }
+      ]
+    }
+  ],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "1867 г. — выход I тома «Капитала» (Гамбург, изд. О. Мейснера)",
+      "1872 г. — первый перевод «Капитала» — на русский язык (Петербург, изд. Н. П. Полякова)",
+      "1883 г. — смерть К. Маркса в Лондоне"
+    ],
+    "keyFigures": [
+      "К. Маркс",
+      "Ф. Энгельс",
+      "Н. Ф. Даниельсон",
+      "Г. А. Лопатин"
+    ],
+    "terms": [
+      "товар",
+      "капитал",
+      "рабочая сила",
+      "прибавочная стоимость",
+      "марксизм"
+    ],
+    "examTakeaway": "Учение Маркса, созданное в Лондоне, раньше всего нашло читателя в России; через два десятилетия на него опрётся российская социал-демократия.",
+    "textbookRefs": [
+      {
+        "textbook": "История России. 1914—1945 гг. 10 класс / В. Р. Мединский, А. В. Торкунов",
+        "grade": 10,
+        "verified": false
+      }
+    ],
+    "provenance": [
+      {
+        "sourceId": "marx-kapital-1867",
+        "citationDetail": "титул, с. XI–XII",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "marx-kapital-ru-1872",
+        "citationDetail": "титул, с. 1",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "marx-kapital-1883",
+        "citationDetail": "с. XV",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "mehring-1936",
+        "citationDetail": "с. 358–361, 385",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "protokoly-ii-sezda-1932",
+        "citationDetail": "с. 3 (Плеханов: пропаганда с 1883 г.)",
+        "certainty": "S"
+      }
+    ]
+  },
+  "date": {
+    "start": "1867-01-15",
+    "precision": "day",
+    "end": "1883-03-14"
+  },
+  "place": {
+    "name": "Лондон, читальный зал Британского музея",
+    "coord": {
+      "lat": 51.5194,
+      "lng": -0.1269
+    }
+  },
+  "places": [
+    {
+      "id": "london-bm-reading-room",
+      "name": "Лондон, читальный зал Британского музея",
+      "coord": {
+        "lat": 51.5194,
+        "lng": -0.1269
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "hamburg",
+      "name": "Гамбург",
+      "coord": {
+        "lat": 53.5511,
+        "lng": 9.9937
+      },
+      "kind": "city",
+      "rank": 2,
+      "emphasis": true
+    },
+    {
+      "id": "st-petersburg",
+      "name": "Санкт-Петербург",
+      "coord": {
+        "lat": 59.9343,
+        "lng": 30.3351
+      },
+      "kind": "city",
+      "rank": 2,
+      "emphasis": true
+    },
+    {
+      "id": "london-maitland-park",
+      "name": "Лондон, Мейтленд-парк-роуд, 41",
+      "coord": {
+        "lat": 51.5487,
+        "lng": -0.1556
+      },
+      "kind": "city",
+      "rank": 3
+    }
+  ]
+}

@@ -1,0 +1,2605 @@
+[
+ {
+  "id": "alekseev",
+  "name": "Михаил Васильевич Алексеев",
+  "short": "Алексеев",
+  "side": "civil",
+  "role": "В фильме эпохи: «Царь — Верховный главнокомандующий, Ставка в Могилёве».",
+  "roleProvenance": {
+   "sourceId": "paleologue-en-1925-t2",
+   "citationDetail": "p. 69–70",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "paleologue-en-1925-t2",
+    "citationDetail": "p. 69–70",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "alexander-ii",
+  "name": "Александр Николаевич Романов",
+  "short": "Александр II",
+  "side": "civil",
+  "role": "В фильме эпохи: «Второй взрыв на канале».",
+  "roleProvenance": {
+   "sourceId": "delo-1-marta-1881",
+   "citationDetail": "с. 10–12",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "delo-1-marta-1881",
+    "citationDetail": "с. 10–12",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "alexandra-feodorovna",
+  "name": "Александра Фёдоровна Романова (Алиса Гессен-Дармштадтская)",
+  "short": "Александра Фёдоровна",
+  "side": "civil",
+  "role": "В фильме эпохи: «Коронация в Успенском соборе»; «Тронная речь в Зимнем и первый день I Думы»; «Манифест в Георгиевском зале и толпа на коленях»; «Комиссар Яковлев увозит Николая II, Александру Фёдоровну и Марию из Тобольска».",
+  "roleProvenance": {
+   "sourceId": "koronatsionny-sbornik-1899",
+   "citationDetail": "с. 243–244 и след. (л. 384–386 копии)",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "koronatsionny-sbornik-1899",
+    "citationDetail": "с. 243–244 и след. (л. 384–386 копии)",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "alexei-nikolaevich",
+  "name": "цесаревич Алексей Николаевич Романов",
+  "short": "Алексей Николаевич",
+  "side": "civil",
+  "role": "В фильме эпохи: «Комиссар Яковлев увозит Николая II, Александру Фёдоровну и Марию из Тобольска»; «Узников принимают в Екатеринбурге; дом Ипатьева становится «домом особого назначения»»; «Последнее богослужение в доме Ипатьева»; «Ночь на 17 июля 1918 г.: расстрел царской семьи и приближённых в доме Ипатьева».",
+  "roleProvenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 49–50",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "sokolov-1925",
+    "citationDetail": "с. 49–50",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "alexeyev",
+  "name": "Евгений Иванович Алексеев, наместник на Дальнем Востоке",
+  "short": "Е. И. Алексеев",
+  "side": "civil",
+  "role": "В фильме эпохи: «Ночная атака японских миноносцев на эскадру в Порт-Артуре».",
+  "roleProvenance": {
+   "sourceId": "nozhin-port-arthur-1908",
+   "citationDetail": "с. 3–4",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "nozhin-port-arthur-1908",
+    "citationDetail": "с. 3–4",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "anastasia-nikolaevna",
+  "name": "великая княжна Анастасия Николаевна",
+  "short": "Анастасия Николаевна",
+  "side": "civil",
+  "role": "В фильме эпохи: «Узников принимают в Екатеринбурге; дом Ипатьева становится «домом особого назначения»»; «Последнее богослужение в доме Ипатьева»; «Ночь на 17 июля 1918 г.: расстрел царской семьи и приближённых в доме Ипатьева».",
+  "roleProvenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 52",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "sokolov-1925",
+    "citationDetail": "с. 52",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "antonov-ovseenko",
+  "name": "Владимир Александрович Антонов-Овсеенко",
+  "short": "Антонов-Овсеенко",
+  "side": "civil",
+  "role": "В фильме эпохи: ««Аврора» и пушки Петропавловки»; «Зимний взят, министры арестованы».",
+  "roleProvenance": {
+   "sourceId": "trotsky-history-2-2",
+   "citationDetail": "с. 240, 284, 287–288",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "trotsky-history-2-2",
+    "citationDetail": "с. 240, 284, 287–288",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "beloborodov",
+  "name": "Александр Георгиевич Белобородов, председатель Уральского областного совета",
+  "short": "А. Г. Белобородов",
+  "side": "civil",
+  "role": "В фильме эпохи: «Ночь на 17 июля 1918 г.: расстрел царской семьи и приближённых в доме Ипатьева»; «Убийство членов дома Романовых под Алапаевском».",
+  "roleProvenance": {
+   "sourceId": "bykov-1926",
+   "citationDetail": "с. 115",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "bykov-1926",
+    "citationDetail": "с. 115",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "blok",
+  "name": "Александр Александрович Блок",
+  "short": "Блок",
+  "side": "civil",
+  "role": "Голос эпохи: «Блок, «Двенадцать»: плакат на канате».",
+  "roleProvenance": {
+   "sourceId": "blok-twelve-1920",
+   "citationDetail": "гл. 1, л. 6 копии; дата «Январь 1918 г.» — л. 35",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "blok-twelve-1920",
+    "citationDetail": "гл. 1, л. 6 копии; дата «Январь 1918 г.» — л. 35",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "bogrov",
+  "name": "Дмитрий Григорьевич Богров",
+  "short": "Богров",
+  "side": "civil",
+  "role": "В фильме эпохи: «Выстрел в Столыпина в Киевском городском театре».",
+  "roleProvenance": {
+   "sourceId": "kokovtsov-1933-t1",
+   "citationDetail": "с. 475–477",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "kokovtsov-1933-t1",
+    "citationDetail": "с. 475–477",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "botkin",
+  "name": "Евгений Сергеевич Боткин, лейб-медик",
+  "short": "Е. С. Боткин",
+  "side": "civil",
+  "role": "В фильме эпохи: «Комиссар Яковлев увозит Николая II, Александру Фёдоровну и Марию из Тобольска»; «Узников принимают в Екатеринбурге; дом Ипатьева становится «домом особого назначения»»; «Последнее богослужение в доме Ипатьева»; «Ночь на 17 июля 1918 г.: расстрел царской семьи и приближённых в доме Ипатьева».",
+  "roleProvenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 49–50",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "sokolov-1925",
+    "citationDetail": "с. 49–50",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "botkina-melnik",
+  "name": "Татьяна Евгеньевна Мельник, урождённая Боткина, дочь лейб-медика",
+  "short": "Т. Е. Мельник-Боткина",
+  "side": "civil",
+  "role": "В фильме эпохи: «Комиссар Яковлев увозит Николая II, Александру Фёдоровну и Марию из Тобольска».",
+  "roleProvenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 49–50",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "sokolov-1925",
+    "citationDetail": "с. 49–50",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "brusilov",
+  "name": "Алексей Алексеевич Брусилов",
+  "short": "Брусилов",
+  "side": "civil",
+  "role": "В фильме эпохи: «Брусиловский (Луцкий) прорыв».",
+  "roleProvenance": {
+   "sourceId": "brusilov-1929",
+   "citationDetail": "с. 177, 180, 187",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "brusilov-1929",
+    "citationDetail": "с. 177, 180, 187",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "buchanan",
+  "name": "Sir George William Buchanan, посол Великобритании в России",
+  "short": "Джордж Бьюкенен",
+  "side": "civil",
+  "role": "В фильме эпохи: «Апрельские тезисы»; «Керенский во главе правительства».",
+  "roleProvenance": {
+   "sourceId": "lenin-works-2ed-t20-1932",
+   "citationDetail": "с. 87–89, 640, 718",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "lenin-works-2ed-t20-1932",
+    "citationDetail": "с. 87–89, 640, 718",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "bukharin",
+  "name": "Николай Иванович Бухарин",
+  "short": "Бухарин",
+  "side": "civil",
+  "role": "В фильме эпохи: «Бухарин и «левые коммунисты» против мира»; ««Азбука коммунизма» Бухарина и Преображенского»; «X съезд РКП(б): замена развёрстки натуральным налогом — начало НЭПа»; «I съезд Советов СССР утверждает Декларацию и Договор об образовании СССР».",
+  "roleProvenance": {
+   "sourceId": "protocols-cc-1929",
+   "citationDetail": "с. 247–248, 255, 257–258",
+   "certainty": "S"
+  },
+  "provenance": [
+   {
+    "sourceId": "protocols-cc-1929",
+    "citationDetail": "с. 247–248, 255, 257–258",
+    "certainty": "S"
+   }
+  ]
+ },
+ {
+  "id": "bykov",
+  "name": "Павел Михайлович Быков, автор книги «Последние дни Романовых»",
+  "short": "П. М. Быков",
+  "side": "civil",
+  "role": "Голос эпохи: «Советская версия: «семьи Романовых не стало»».",
+  "roleProvenance": {
+   "sourceId": "bykov-1926",
+   "citationDetail": "с. 115",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "bykov-1926",
+    "citationDetail": "с. 115",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "chernov",
+  "name": "Виктор Михайлович Чернов, министр земледелия",
+  "short": "В. М. Чернов",
+  "side": "civil",
+  "role": "В фильме эпохи: «Июльские дни»; «Учредительное собрание: один день и одна ночь».",
+  "roleProvenance": {
+   "sourceId": "trotsky-history-2-1933",
+   "citationDetail": "с. 32–33, 56–58, 87",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "trotsky-history-2-1933",
+    "citationDetail": "с. 32–33, 56–58, 87",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "chicherin",
+  "name": "Георгий Васильевич Чичерин",
+  "short": "Чичерин",
+  "side": "civil",
+  "role": "В фильме эпохи: «Брестский мир подписан».",
+  "roleProvenance": {
+   "sourceId": "brest-texts-1918",
+   "citationDetail": "с. 13, 15–16, 21",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "brest-texts-1918",
+    "citationDetail": "с. 13, 15–16, 21",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "chkheidze",
+  "name": "Николай Семёнович Чхеидзе",
+  "short": "Н. С. Чхеидзе",
+  "side": "civil",
+  "role": "В фильме эпохи: «Таврический дворец: Временный комитет Думы и Петроградский совет»; «Финляндский вокзал и броневик»; «Петроградский совет переходит к большевикам».",
+  "roleProvenance": {
+   "sourceId": "shulgin-dni-1925",
+   "citationDetail": "с. 112",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "shulgin-dni-1925",
+    "citationDetail": "с. 112",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "dan",
+  "name": "Фёдор Ильич Дан (Гурвич)",
+  "short": "Дан",
+  "side": "civil",
+  "role": "В фильме эпохи: «Открывается II Всероссийский съезд Советов».",
+  "roleProvenance": {
+   "sourceId": "reed-1919",
+   "citationDetail": "с. 33, 87",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "reed-1919",
+    "citationDetail": "с. 33, 87",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "danielson",
+  "name": "Николай Францевич Даниельсон (Николай —он)",
+  "short": "Николай Даниельсон",
+  "side": "civil",
+  "role": "В фильме эпохи: «Первый перевод — русский».",
+  "roleProvenance": {
+   "sourceId": "marx-kapital-ru-1872",
+   "citationDetail": "титульный лист (л. 0 копии); с. 1",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "marx-kapital-ru-1872",
+    "citationDetail": "титульный лист (л. 0 копии); с. 1",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "demidova",
+  "name": "Анна Степановна Демидова, комнатная девушка императрицы",
+  "short": "А. С. Демидова",
+  "side": "civil",
+  "role": "В фильме эпохи: «Комиссар Яковлев увозит Николая II, Александру Фёдоровну и Марию из Тобольска»; «Узников принимают в Екатеринбурге; дом Ипатьева становится «домом особого назначения»»; «Последнее богослужение в доме Ипатьева»; «Ночь на 17 июля 1918 г.: расстрел царской семьи и приближённых в доме Ипатьева».",
+  "roleProvenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 49–50",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "sokolov-1925",
+    "citationDetail": "с. 49–50",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "diterikhs",
+  "name": "Михаил Константинович Дитерихс, генерал",
+  "short": "М. К. Дитерихс",
+  "side": "civil",
+  "role": "В фильме эпохи: «Следствие: дом Ипатьева, вещи, рудник у Коптяков».",
+  "roleProvenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 117, 149–151, 167, 194–195",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "sokolov-1925",
+    "citationDetail": "с. 117, 149–151, 167, 194–195",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "dmitry-pavlovich",
+  "name": "великий князь Дмитрий Павлович",
+  "short": "Дмитрий Павлович",
+  "side": "civil",
+  "role": "В фильме эпохи: «Ночь во дворце Юсупова на Мойке».",
+  "roleProvenance": {
+   "sourceId": "purishkevich-1924",
+   "citationDetail": "с. 62, 69",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "purishkevich-1924",
+    "citationDetail": "с. 62, 69",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "dosser",
+  "name": "Зиновий Доссэр, член Московского комитета РСДРП(б) в 1905 г.",
+  "short": "З. Доссэр",
+  "side": "civil",
+  "role": "В фильме эпохи: «Декабрьское вооружённое восстание: Пресня».",
+  "roleProvenance": {
+   "sourceId": "dekabr-presnya-1924",
+   "citationDetail": "с. 18–19",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "dekabr-presnya-1924",
+    "citationDetail": "с. 18–19",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "dubasov",
+  "name": "Фёдор Васильевич Дубасов, московский генерал-губернатор",
+  "short": "Ф. В. Дубасов",
+  "side": "civil",
+  "role": "В фильме эпохи: «Декабрьское вооружённое восстание: Пресня».",
+  "roleProvenance": {
+   "sourceId": "dekabr-presnya-1924",
+   "citationDetail": "с. 18–19",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "dekabr-presnya-1924",
+    "citationDetail": "с. 18–19",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "elizabeth-feodorovna",
+  "name": "великая княгиня Елизавета Фёдоровна, настоятельница Марфо-Мариинской обители",
+  "short": "Елизавета Фёдоровна",
+  "side": "civil",
+  "role": "В фильме эпохи: «Убийство членов дома Романовых под Алапаевском».",
+  "roleProvenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 256–262",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "sokolov-1925",
+    "citationDetail": "с. 256–262",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "engels",
+  "name": "Фридрих Энгельс",
+  "short": "Фридрих Энгельс",
+  "side": "civil",
+  "role": "В фильме эпохи: «Последний лист вычитан»; ««Величайший ум перестал мыслить»».",
+  "roleProvenance": {
+   "sourceId": "mehring-1936",
+   "citationDetail": "с. 360",
+   "certainty": "S"
+  },
+  "provenance": [
+   {
+    "sourceId": "mehring-1936",
+    "citationDetail": "с. 360",
+    "certainty": "S"
+   }
+  ]
+ },
+ {
+  "id": "fedorov-mp",
+  "name": "Михаил Павлович Федоров, председатель городской финансовой комиссии Петрограда",
+  "short": "М. П. Федоров",
+  "side": "civil",
+  "role": "В фильме эпохи: «Дороговизна в тылу: Петроград, 1916».",
+  "roleProvenance": {
+   "sourceId": "fedorov-1916",
+   "citationDetail": "с. 35–36",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "fedorov-1916",
+    "citationDetail": "с. 35–36",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "feldman",
+  "name": "Константин Исидорович Фельдман",
+  "short": "К. Фельдман",
+  "side": "civil",
+  "role": "В фильме эпохи: «Восстание на броненосце «Князь Потёмкин-Таврический»».",
+  "roleProvenance": {
+   "sourceId": "feldman-potemkin-1908",
+   "citationDetail": "с. 32–35, 44",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "feldman-potemkin-1908",
+    "citationDetail": "с. 32–35, 44",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "fredericks",
+  "name": "Владимир Борисович Фредерикс",
+  "short": "Барон В. Б. Фредерикс",
+  "side": "civil",
+  "role": "В фильме эпохи: «Отречение Николая II в салон-вагоне во Пскове».",
+  "roleProvenance": {
+   "sourceId": "shulgin-dni-1925",
+   "citationDetail": "с. 175–182",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "shulgin-dni-1925",
+    "citationDetail": "с. 175–182",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "gapon",
+  "name": "Георгий Аполлонович Гапон",
+  "short": "Г. А. Гапон",
+  "side": "civil",
+  "role": "В фильме эпохи: «Кровавое воскресенье: шествие к Зимнему дворцу».",
+  "roleProvenance": {
+   "sourceId": "krov-voskr-berlin-1905",
+   "citationDetail": "с. 5–7, 12, 14",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "krov-voskr-berlin-1905",
+    "citationDetail": "с. 5–7, 12, 14",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "georgy-lvov",
+  "name": "Георгий Евгеньевич Львов",
+  "short": "Князь Г. Е. Львов",
+  "side": "civil",
+  "role": "В фильме эпохи: «Михаил Александрович не принимает престол»; «Керенский во главе правительства».",
+  "roleProvenance": {
+   "sourceId": "shulgin-dni-1925",
+   "citationDetail": "с. 193–200",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "shulgin-dni-1925",
+    "citationDetail": "с. 193–200",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "gilyarovsky",
+  "name": "Ипполит Иванович Гиляровский, старший офицер «Потёмкина»",
+  "short": "И. И. Гиляровский",
+  "side": "civil",
+  "role": "В фильме эпохи: «Восстание на броненосце «Князь Потёмкин-Таврический»».",
+  "roleProvenance": {
+   "sourceId": "feldman-potemkin-1908",
+   "citationDetail": "с. 32–35, 44",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "feldman-potemkin-1908",
+    "citationDetail": "с. 32–35, 44",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "gippius",
+  "name": "Зинаида Николаевна Гиппиус",
+  "short": "Гиппиус",
+  "side": "civil",
+  "role": "Голос эпохи: «Гиппиус пишет при огарке: «Электричество погасло»».",
+  "roleProvenance": {
+   "sourceId": "gippius-1929",
+   "citationDetail": "с. 213",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "gippius-1929",
+    "citationDetail": "с. 213",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "goloshchyokin",
+  "name": "Филипп (Шая) Исаевич Голощёкин, военный комиссар Урала",
+  "short": "Ф. И. Голощёкин",
+  "side": "civil",
+  "role": "В фильме эпохи: «Ночь на 17 июля 1918 г.: расстрел царской семьи и приближённых в доме Ипатьева».",
+  "roleProvenance": {
+   "sourceId": "bykov-1926",
+   "citationDetail": "с. 115",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "bykov-1926",
+    "citationDetail": "с. 115",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "goremykin",
+  "name": "Иван Логгинович Горемыкин",
+  "short": "Горемыкин",
+  "side": "civil",
+  "role": "В фильме эпохи: «Тронная речь в Зимнем и первый день I Думы»; «Роспуск I Думы».",
+  "roleProvenance": {
+   "sourceId": "nicholas-diary-1991",
+   "citationDetail": "с. 258–259",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "nicholas-diary-1991",
+    "citationDetail": "с. 258–259",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "guchkov",
+  "name": "Александр Иванович Гучков",
+  "short": "А. И. Гучков",
+  "side": "civil",
+  "role": "В фильме эпохи: «Отречение Николая II в салон-вагоне во Пскове»; «Михаил Александрович не принимает престол».",
+  "roleProvenance": {
+   "sourceId": "shulgin-dni-1925",
+   "citationDetail": "с. 175–182",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "shulgin-dni-1925",
+    "citationDetail": "с. 175–182",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "hoffmann",
+  "name": "Макс Гофман (Max Hoffmann)",
+  "short": "Гофман",
+  "side": "civil",
+  "role": "В фильме эпохи: ««Ни мира, ни войны»»; «Брестский мир подписан».",
+  "roleProvenance": {
+   "sourceId": "brest-proceedings-1918",
+   "citationDetail": "с. 171–173",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "brest-proceedings-1918",
+    "citationDetail": "с. 171–173",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "igor-konstantinovich",
+  "name": "князь императорской крови Игорь Константинович",
+  "short": "Игорь Константинович",
+  "side": "civil",
+  "role": "В фильме эпохи: «Убийство членов дома Романовых под Алапаевском».",
+  "roleProvenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 256–262",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "sokolov-1925",
+    "citationDetail": "с. 256–262",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "ioann-konstantinovich",
+  "name": "князь императорской крови Иоанн Константинович",
+  "short": "Иоанн Константинович",
+  "side": "civil",
+  "role": "В фильме эпохи: «Убийство членов дома Романовых под Алапаевском».",
+  "roleProvenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 256–262",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "sokolov-1925",
+    "citationDetail": "с. 256–262",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "kalinin",
+  "name": "Михаил Иванович Калинин",
+  "short": "М. И. Калинин",
+  "side": "civil",
+  "role": "В фильме эпохи: «I съезд Советов СССР утверждает Декларацию и Договор об образовании СССР».",
+  "roleProvenance": {
+   "sourceId": "ussr-congress-1922",
+   "citationDetail": "с. 3–8",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "ussr-congress-1922",
+    "citationDetail": "с. 3–8",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "kamenev",
+  "name": "Лев Борисович Каменев (Розенфельд)",
+  "short": "Каменев",
+  "side": "civil",
+  "role": "В фильме эпохи: «Открывается II Всероссийский съезд Советов»; «Декрет о мире, Декрет о земле, Совнарком».",
+  "roleProvenance": {
+   "sourceId": "reed-1919",
+   "citationDetail": "с. 33, 87",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "reed-1919",
+    "citationDetail": "с. 33, 87",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "karakhan",
+  "name": "Лев Михайлович Карахан",
+  "short": "Карахан",
+  "side": "civil",
+  "role": "В фильме эпохи: «Брестский мир подписан».",
+  "roleProvenance": {
+   "sourceId": "brest-texts-1918",
+   "citationDetail": "с. 13, 15–16, 21",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "brest-texts-1918",
+    "citationDetail": "с. 13, 15–16, 21",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "kayurov",
+  "name": "Василий Николаевич Каюров, рабочий-большевик Выборгской стороны",
+  "short": "В. Н. Каюров",
+  "side": "civil",
+  "role": "В фильме эпохи: «Женский день: бастуют текстильщицы Выборгской стороны».",
+  "roleProvenance": {
+   "sourceId": "trotsky-history-1-1931",
+   "citationDetail": "с. 126–127",
+   "certainty": "S"
+  },
+  "provenance": [
+   {
+    "sourceId": "trotsky-history-1-1931",
+    "citationDetail": "с. 126–127",
+    "certainty": "S"
+   }
+  ]
+ },
+ {
+  "id": "kerensky",
+  "name": "Александр Фёдорович Керенский",
+  "short": "А. Ф. Керенский",
+  "side": "civil",
+  "role": "В фильме эпохи: «Таврический дворец: Временный комитет Думы и Петроградский совет»; «Михаил Александрович не принимает престол»; «Керенский во главе правительства»; «Корниловское выступление».",
+  "roleProvenance": {
+   "sourceId": "shulgin-dni-1925",
+   "citationDetail": "с. 112",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "shulgin-dni-1925",
+    "citationDetail": "с. 112",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "khabalov",
+  "name": "Сергей Семёнович Хабалов, командующий Петроградским военным округом",
+  "short": "Генерал С. С. Хабалов",
+  "side": "civil",
+  "role": "В фильме эпохи: «Учебная команда Волынского полка отказывается выходить».",
+  "roleProvenance": {
+   "sourceId": "trotsky-history-1-1931",
+   "citationDetail": "с. 150–151",
+   "certainty": "S"
+  },
+  "provenance": [
+   {
+    "sourceId": "trotsky-history-1-1931",
+    "citationDetail": "с. 150–151",
+    "certainty": "S"
+   }
+  ]
+ },
+ {
+  "id": "kharitonov",
+  "name": "Иван Михайлович Харитонов, повар",
+  "short": "И. М. Харитонов",
+  "side": "civil",
+  "role": "В фильме эпохи: «Ночь на 17 июля 1918 г.: расстрел царской семьи и приближённых в доме Ипатьева».",
+  "roleProvenance": {
+   "sourceId": "bykov-1926",
+   "citationDetail": "с. 115",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "bykov-1926",
+    "citationDetail": "с. 115",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "khokhryakov",
+  "name": "Павел Данилович Хохряков, матрос, председатель Тобольского совета",
+  "short": "П. Д. Хохряков",
+  "side": "civil",
+  "role": "В фильме эпохи: «Узников принимают в Екатеринбурге; дом Ипатьева становится «домом особого назначения»».",
+  "roleProvenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 52",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "sokolov-1925",
+    "citationDetail": "с. 52",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "khrustalev-nosar",
+  "name": "Георгий Степанович Хрусталёв-Носарь, председатель Петербургского совета",
+  "short": "Г. С. Хрусталёв-Носарь",
+  "side": "civil",
+  "role": "В фильме эпохи: «Петербургский совет рабочих депутатов».",
+  "roleProvenance": {
+   "sourceId": "trotsky-1905-1922",
+   "citationDetail": "с. 105, 225",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "trotsky-1905-1922",
+    "citationDetail": "с. 105, 225",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "kobylinsky",
+  "name": "Евгений Степанович Кобылинский, начальник тобольского отряда охраны",
+  "short": "Е. С. Кобылинский",
+  "side": "civil",
+  "role": "В фильме эпохи: «Комиссар Яковлев увозит Николая II, Александру Фёдоровну и Марию из Тобольска».",
+  "roleProvenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 49–50",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "sokolov-1925",
+    "citationDetail": "с. 49–50",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "kokovtsov",
+  "name": "Владимир Николаевич Коковцов",
+  "short": "Коковцов",
+  "side": "civil",
+  "role": "В фильме эпохи: «Тронная речь в Зимнем и первый день I Думы»; «Роспуск I Думы»; «3 июня 1907: роспуск II Думы и новый избирательный закон»; «Выстрел в Столыпина в Киевском городском театре».",
+  "roleProvenance": {
+   "sourceId": "nicholas-diary-1991",
+   "citationDetail": "с. 258–259",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "nicholas-diary-1991",
+    "citationDetail": "с. 258–259",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "kollontai",
+  "name": "Александра Михайловна Коллонтай",
+  "short": "Коллонтай",
+  "side": "civil",
+  "role": "В фильме эпохи: «Открывается II Всероссийский съезд Советов»; «Декрет о мире, Декрет о земле, Совнарком».",
+  "roleProvenance": {
+   "sourceId": "reed-1919",
+   "citationDetail": "с. 33, 87",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "reed-1919",
+    "citationDetail": "с. 33, 87",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "komura",
+  "name": "Комура Дзютаро, министр иностранных дел Японии",
+  "short": "Комура Дзютаро",
+  "side": "civil",
+  "role": "В фильме эпохи: «Витте в Портсмуте: мир с Японией».",
+  "roleProvenance": {
+   "sourceId": "witte-vosp-1923-t1",
+   "citationDetail": "с. 343–344, 348–351, 354",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "witte-vosp-1923-t1",
+    "citationDetail": "с. 343–344, 348–351, 354",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "konovalov",
+  "name": "Александр Иванович Коновалов",
+  "short": "Коновалов",
+  "side": "civil",
+  "role": "В фильме эпохи: «Зимний взят, министры арестованы».",
+  "roleProvenance": {
+   "sourceId": "trotsky-history-2-2",
+   "citationDetail": "с. 293",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "trotsky-history-2-2",
+    "citationDetail": "с. 293",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "konstantin-konstantinovich-jr",
+  "name": "князь императорской крови Константин Константинович (младший)",
+  "short": "Константин Константинович",
+  "side": "civil",
+  "role": "В фильме эпохи: «Убийство членов дома Романовых под Алапаевском».",
+  "roleProvenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 256–262",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "sokolov-1925",
+    "citationDetail": "с. 256–262",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "kornilov",
+  "name": "Лавр Георгиевич Корнилов, Верховный главнокомандующий",
+  "short": "Генерал Л. Г. Корнилов",
+  "side": "civil",
+  "role": "В фильме эпохи: «Корниловское выступление».",
+  "roleProvenance": {
+   "sourceId": "trotsky-history-2-1933",
+   "citationDetail": "с. 266–270",
+   "certainty": "S"
+  },
+  "provenance": [
+   {
+    "sourceId": "trotsky-history-2-1933",
+    "citationDetail": "с. 266–270",
+    "certainty": "S"
+   }
+  ]
+ },
+ {
+  "id": "krupskaya",
+  "name": "Надежда Константиновна Крупская",
+  "short": "Надежда Крупская",
+  "side": "civil",
+  "role": "В фильме эпохи: «Съезд в мучном складе».",
+  "roleProvenance": {
+   "sourceId": "krupskaya-1926",
+   "citationDetail": "с. 89–90, 97–98",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "krupskaya-1926",
+    "citationDetail": "с. 89–90, 97–98",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "krymov",
+  "name": "Александр Михайлович Крымов, командир 3-го конного корпуса",
+  "short": "Генерал А. М. Крымов",
+  "side": "civil",
+  "role": "В фильме эпохи: «Корниловское выступление».",
+  "roleProvenance": {
+   "sourceId": "trotsky-history-2-1933",
+   "citationDetail": "с. 266–270",
+   "certainty": "S"
+  },
+  "provenance": [
+   {
+    "sourceId": "trotsky-history-2-1933",
+    "citationDetail": "с. 266–270",
+    "certainty": "S"
+   }
+  ]
+ },
+ {
+  "id": "kuhlmann",
+  "name": "Рихард фон Кюльман (Richard von Kühlmann)",
+  "short": "Кюльман",
+  "side": "civil",
+  "role": "В фильме эпохи: ««Ни мира, ни войны»»; «Брестский мир подписан».",
+  "roleProvenance": {
+   "sourceId": "brest-proceedings-1918",
+   "citationDetail": "с. 171–173",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "brest-proceedings-1918",
+    "citationDetail": "с. 171–173",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "kuropatkin",
+  "name": "Алексей Николаевич Куропаткин",
+  "short": "А. Н. Куропаткин",
+  "side": "civil",
+  "role": "В фильме эпохи: «Мукден: армия отходит к Телину».",
+  "roleProvenance": {
+   "sourceId": "nicholas-diary-1991",
+   "citationDetail": "с. 215 (записи 25 февраля — 2 марта ст. ст.)",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "nicholas-diary-1991",
+    "citationDetail": "с. 215 (записи 25 февраля — 2 марта ст. ст.)",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "lemke",
+  "name": "Михаил Константинович Лемке",
+  "short": "Лемке",
+  "side": "civil",
+  "role": "В фильме эпохи: «Царь — Верховный главнокомандующий, Ставка в Могилёве».",
+  "roleProvenance": {
+   "sourceId": "paleologue-en-1925-t2",
+   "citationDetail": "p. 69–70",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "paleologue-en-1925-t2",
+    "citationDetail": "p. 69–70",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "lenin",
+  "name": "Владимир Ильич Ульянов (Ленин)",
+  "short": "Владимир Ленин",
+  "side": "civil",
+  "role": "В фильме эпохи: «Съезд в мучном складе»; «Вагон эмигрантов через Германию»; «Финляндский вокзал и броневик»; «Апрельские тезисы».",
+  "roleProvenance": {
+   "sourceId": "krupskaya-1926",
+   "citationDetail": "с. 89–90, 97–98",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "krupskaya-1926",
+    "citationDetail": "с. 89–90, 97–98",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "li-hongzhang",
+  "name": "Ли Хунчжан, чрезвычайный посол Китая на коронации",
+  "short": "Ли Хунчжан",
+  "side": "civil",
+  "role": "В фильме эпохи: «Ходынка».",
+  "roleProvenance": {
+   "sourceId": "koronatsionny-sbornik-1899",
+   "citationDetail": "с. 321–324",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "koronatsionny-sbornik-1899",
+    "citationDetail": "с. 321–324",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "linevich",
+  "name": "Николай Петрович Линевич",
+  "short": "Н. П. Линевич",
+  "side": "civil",
+  "role": "В фильме эпохи: «Мукден: армия отходит к Телину».",
+  "roleProvenance": {
+   "sourceId": "nicholas-diary-1991",
+   "citationDetail": "с. 215 (записи 25 февраля — 2 марта ст. ст.)",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "nicholas-diary-1991",
+    "citationDetail": "с. 215 (записи 25 февраля — 2 марта ст. ст.)",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "lomov",
+  "name": "Георгий Ипполитович Ломов (Оппоков)",
+  "short": "Ломов",
+  "side": "civil",
+  "role": "В фильме эпохи: «Бухарин и «левые коммунисты» против мира».",
+  "roleProvenance": {
+   "sourceId": "protocols-cc-1929",
+   "citationDetail": "с. 247–248, 255, 257–258",
+   "certainty": "S"
+  },
+  "provenance": [
+   {
+    "sourceId": "protocols-cc-1929",
+    "citationDetail": "с. 247–248, 255, 257–258",
+    "certainty": "S"
+   }
+  ]
+ },
+ {
+  "id": "lopatin",
+  "name": "Герман Александрович Лопатин",
+  "short": "Герман Лопатин",
+  "side": "civil",
+  "role": "В фильме эпохи: «Первый перевод — русский».",
+  "roleProvenance": {
+   "sourceId": "marx-kapital-ru-1872",
+   "citationDetail": "титульный лист (л. 0 копии); с. 1",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "marx-kapital-ru-1872",
+    "citationDetail": "титульный лист (л. 0 копии); с. 1",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "makarov",
+  "name": "Степан Осипович Макаров",
+  "short": "С. О. Макаров",
+  "side": "civil",
+  "role": "В фильме эпохи: «Гибель «Петропавловска» и адмирала Макарова».",
+  "roleProvenance": {
+   "sourceId": "semenoff-rasplata-1909",
+   "citationDetail": "с. 110–111",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "semenoff-rasplata-1909",
+    "citationDetail": "с. 110–111",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "makarov-aa",
+  "name": "Александр Александрович Макаров, министр внутренних дел",
+  "short": "Макаров",
+  "side": "civil",
+  "role": "В фильме эпохи: «Ленский расстрел».",
+  "roleProvenance": {
+   "sourceId": "lena-1925",
+   "citationDetail": "с. 85–86, 172, 198",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "lena-1925",
+    "citationDetail": "с. 85–86, 172, 198",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "manukhin",
+  "name": "Сергей Сергеевич Манухин, сенатор",
+  "short": "Манухин",
+  "side": "civil",
+  "role": "В фильме эпохи: «Ленский расстрел».",
+  "roleProvenance": {
+   "sourceId": "lena-1925",
+   "citationDetail": "с. 85–86, 172, 198",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "lena-1925",
+    "citationDetail": "с. 85–86, 172, 198",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "maria-feodorovna",
+  "name": "вдовствующая императрица Мария Фёдоровна",
+  "short": "Мария Фёдоровна",
+  "side": "civil",
+  "role": "В фильме эпохи: «Тронная речь в Зимнем и первый день I Думы».",
+  "roleProvenance": {
+   "sourceId": "nicholas-diary-1991",
+   "citationDetail": "с. 258–259",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "nicholas-diary-1991",
+    "citationDetail": "с. 258–259",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "maria-nikolaevna",
+  "name": "великая княжна Мария Николаевна",
+  "short": "Мария Николаевна",
+  "side": "civil",
+  "role": "В фильме эпохи: «Комиссар Яковлев увозит Николая II, Александру Фёдоровну и Марию из Тобольска»; «Узников принимают в Екатеринбурге; дом Ипатьева становится «домом особого назначения»»; «Последнее богослужение в доме Ипатьева»; «Ночь на 17 июля 1918 г.: расстрел царской семьи и приближённых в доме Ипатьева».",
+  "roleProvenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 49–50",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "sokolov-1925",
+    "citationDetail": "с. 49–50",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "martov",
+  "name": "Юлий Осипович Цедербаум (Мартов)",
+  "short": "Юлий Мартов",
+  "side": "civil",
+  "role": "В фильме эпохи: «Съезд в мучном складе».",
+  "roleProvenance": {
+   "sourceId": "krupskaya-1926",
+   "citationDetail": "с. 89–90, 97–98",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "krupskaya-1926",
+    "citationDetail": "с. 89–90, 97–98",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "marx",
+  "name": "Карл Генрих Маркс",
+  "short": "Карл Маркс",
+  "side": "civil",
+  "role": "В фильме эпохи: «Читальный зал под куполом»; «Рукопись едет в Гамбург»; «Последний лист вычитан»; «Первый перевод — русский».",
+  "roleProvenance": {
+   "sourceId": "bm-reading-room-1859",
+   "citationDetail": "с. XVII–XX (Preface)",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "bm-reading-room-1859",
+    "citationDetail": "с. XVII–XX (Preface)",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "maslov-va",
+  "name": "рабочий Ленских приисков, раненый 4 (17) апреля 1912 г.",
+  "short": "В. А. Маслов",
+  "side": "civil",
+  "role": "В фильме эпохи: «Ленский расстрел».",
+  "roleProvenance": {
+   "sourceId": "lena-1925",
+   "citationDetail": "с. 85–86, 172, 198",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "lena-1925",
+    "citationDetail": "с. 85–86, 172, 198",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "mikhail-alexandrovich",
+  "name": "Михаил Александрович Романов",
+  "short": "Великий князь Михаил Александрович",
+  "side": "civil",
+  "role": "В фильме эпохи: «Михаил Александрович не принимает престол».",
+  "roleProvenance": {
+   "sourceId": "shulgin-dni-1925",
+   "citationDetail": "с. 193–200",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "shulgin-dni-1925",
+    "citationDetail": "с. 193–200",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "milyukov",
+  "name": "Павел Николаевич Милюков",
+  "short": "П. Н. Милюков",
+  "side": "civil",
+  "role": "В фильме эпохи: «Михаил Александрович не принимает престол».",
+  "roleProvenance": {
+   "sourceId": "shulgin-dni-1925",
+   "citationDetail": "с. 193–200",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "shulgin-dni-1925",
+    "citationDetail": "с. 193–200",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "muromtsev",
+  "name": "Сергей Андреевич Муромцев",
+  "short": "Муромцев",
+  "side": "civil",
+  "role": "В фильме эпохи: «Тронная речь в Зимнем и первый день I Думы».",
+  "roleProvenance": {
+   "sourceId": "nicholas-diary-1991",
+   "citationDetail": "с. 258–259",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "nicholas-diary-1991",
+    "citationDetail": "с. 258–259",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "nametkin",
+  "name": "судебный следователь по важнейшим делам в Екатеринбурге (имя и отчество по изданию не сверены)",
+  "short": "Наметкин",
+  "side": "civil",
+  "role": "В фильме эпохи: «Следствие: дом Ипатьева, вещи, рудник у Коптяков».",
+  "roleProvenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 117, 149–151, 167, 194–195",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "sokolov-1925",
+    "citationDetail": "с. 117, 149–151, 167, 194–195",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "nicholas-ii",
+  "name": "Николай Александрович Романов",
+  "short": "Николай II",
+  "side": "civil",
+  "role": "В фильме эпохи: «Первый камень Транссиба»; «Коронация в Успенском соборе»; «Ходынка»; «Золотой рубль и перепись».",
+  "roleProvenance": {
+   "sourceId": "guide-siberian-1900",
+   "citationDetail": "с. 48, 78",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "guide-siberian-1900",
+    "citationDetail": "с. 48, 78",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "nikolai-nikolaevich",
+  "name": "великий князь Николай Николаевич (младший)",
+  "short": "Николай Николаевич",
+  "side": "civil",
+  "role": "В фильме эпохи: «Манифест в Георгиевском зале и толпа на коленях»; «Катастрофа армии Самсонова в Восточной Пруссии»; «Царь — Верховный главнокомандующий, Ставка в Могилёве».",
+  "roleProvenance": {
+   "sourceId": "paleologue-1921-t1",
+   "citationDetail": "p. 45–46",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "paleologue-1921-t1",
+    "citationDetail": "p. 45–46",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "nozhin",
+  "name": "Евгений Константинович Ножин",
+  "short": "Е. К. Ножин",
+  "side": "civil",
+  "role": "В фильме эпохи: «Ночная атака японских миноносцев на эскадру в Порт-Артуре»; «Капитуляция Порт-Артура».",
+  "roleProvenance": {
+   "sourceId": "nozhin-port-arthur-1908",
+   "citationDetail": "с. 3–4",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "nozhin-port-arthur-1908",
+    "citationDetail": "с. 3–4",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "olga-nikolaevna",
+  "name": "великая княжна Ольга Николаевна",
+  "short": "Ольга Николаевна",
+  "side": "civil",
+  "role": "В фильме эпохи: «Узников принимают в Екатеринбурге; дом Ипатьева становится «домом особого назначения»»; «Последнее богослужение в доме Ипатьева»; «Ночь на 17 июля 1918 г.: расстрел царской семьи и приближённых в доме Ипатьева».",
+  "roleProvenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 52",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "sokolov-1925",
+    "citationDetail": "с. 52",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "onipko",
+  "name": "Фёдор Михайлович Онипко",
+  "short": "Онипко",
+  "side": "civil",
+  "role": "В фильме эпохи: «Тронная речь в Зимнем и первый день I Думы».",
+  "roleProvenance": {
+   "sourceId": "nicholas-diary-1991",
+   "citationDetail": "с. 258–259",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "nicholas-diary-1991",
+    "citationDetail": "с. 258–259",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "otto-meissner",
+  "name": "Отто Карл Мейснер, гамбургский издатель",
+  "short": "Отто Мейснер",
+  "side": "civil",
+  "role": "В фильме эпохи: «Рукопись едет в Гамбург».",
+  "roleProvenance": {
+   "sourceId": "mehring-1936",
+   "citationDetail": "с. 358",
+   "certainty": "S"
+  },
+  "provenance": [
+   {
+    "sourceId": "mehring-1936",
+    "citationDetail": "с. 358",
+    "certainty": "S"
+   }
+  ]
+ },
+ {
+  "id": "paleologue",
+  "name": "Морис Палеолог, посол Франции",
+  "short": "Палеолог",
+  "side": "civil",
+  "role": "В фильме эпохи: «Германия объявляет войну России»; «Манифест в Георгиевском зале и толпа на коленях»; «Катастрофа армии Самсонова в Восточной Пруссии»; «Петербург становится Петроградом».",
+  "roleProvenance": {
+   "sourceId": "paleologue-1921-t1",
+   "citationDetail": "p. 42–43",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "paleologue-1921-t1",
+    "citationDetail": "p. 42–43",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "paley",
+  "name": "князь Владимир Павлович Палей, поэт",
+  "short": "В. П. Палей",
+  "side": "civil",
+  "role": "В фильме эпохи: «Убийство членов дома Романовых под Алапаевском».",
+  "roleProvenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 256–262",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "sokolov-1925",
+    "citationDetail": "с. 256–262",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "petrovsky",
+  "name": "Григорий Иванович Петровский",
+  "short": "Петровский",
+  "side": "civil",
+  "role": "В фильме эпохи: «Брестский мир подписан».",
+  "roleProvenance": {
+   "sourceId": "brest-texts-1918",
+   "citationDetail": "с. 13, 15–16, 21",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "brest-texts-1918",
+    "citationDetail": "с. 13, 15–16, 21",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "platten",
+  "name": "Fritz Platten, секретарь Социалистической партии Швейцарии",
+  "short": "Фриц Платтен",
+  "side": "civil",
+  "role": "В фильме эпохи: «Вагон эмигрантов через Германию».",
+  "roleProvenance": {
+   "sourceId": "lenin-works-2ed-t20-1932",
+   "citationDetail": "с. 73–74, 605, 718",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "lenin-works-2ed-t20-1932",
+    "citationDetail": "с. 73–74, 605, 718",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "plehve",
+  "name": "Вячеслав Константинович Плеве",
+  "short": "В. К. Плеве",
+  "side": "civil",
+  "role": "Голос эпохи: ««Нам нужна маленькая победоносная война»».",
+  "roleProvenance": {
+   "sourceId": "witte-vosp-1923-t1",
+   "citationDetail": "с. 388",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "witte-vosp-1923-t1",
+    "citationDetail": "с. 388",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "plekhanov",
+  "name": "Георгий Валентинович Плеханов",
+  "short": "Георгий Плеханов",
+  "side": "civil",
+  "role": "В фильме эпохи: «Съезд в мучном складе».",
+  "roleProvenance": {
+   "sourceId": "krupskaya-1926",
+   "citationDetail": "с. 89–90, 97–98",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "krupskaya-1926",
+    "citationDetail": "с. 89–90, 97–98",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "pourtales",
+  "name": "граф Фридрих фон Пурталес, посол Германии",
+  "short": "Пурталес",
+  "side": "civil",
+  "role": "В фильме эпохи: «Германия объявляет войну России».",
+  "roleProvenance": {
+   "sourceId": "paleologue-1921-t1",
+   "citationDetail": "p. 42–43",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "paleologue-1921-t1",
+    "citationDetail": "p. 42–43",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "preobrazhensky",
+  "name": "Евгений Алексеевич Преображенский",
+  "short": "Е. А. Преображенский",
+  "side": "civil",
+  "role": "В фильме эпохи: ««Азбука коммунизма» Бухарина и Преображенского».",
+  "roleProvenance": {
+   "sourceId": "abc-communism-1920",
+   "citationDetail": "с. 5–6, 265",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "abc-communism-1920",
+    "citationDetail": "с. 5–6, 265",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "purishkevich",
+  "name": "Владимир Митрофанович Пуришкевич",
+  "short": "Пуришкевич",
+  "side": "civil",
+  "role": "В фильме эпохи: «Ночь во дворце Юсупова на Мойке».",
+  "roleProvenance": {
+   "sourceId": "purishkevich-1924",
+   "citationDetail": "с. 62, 69",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "purishkevich-1924",
+    "citationDetail": "с. 62, 69",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "raskolnikov",
+  "name": "Фёдор Фёдорович Раскольников (Ильин), мичман",
+  "short": "Ф. Ф. Раскольников",
+  "side": "civil",
+  "role": "В фильме эпохи: «Финляндский вокзал и броневик»; «Июльские дни».",
+  "roleProvenance": {
+   "sourceId": "trotsky-history-1-1931",
+   "citationDetail": "с. 329–331",
+   "certainty": "S"
+  },
+  "provenance": [
+   {
+    "sourceId": "trotsky-history-1-1931",
+    "citationDetail": "с. 329–331",
+    "certainty": "S"
+   }
+  ]
+ },
+ {
+  "id": "rasputin",
+  "name": "Григорий Ефимович Распутин",
+  "short": "Распутин",
+  "side": "civil",
+  "role": "В фильме эпохи: «300-летие дома Романовых: Волга и Кострома»; «Царь — Верховный главнокомандующий, Ставка в Могилёве»; «Ночь во дворце Юсупова на Мойке».",
+  "roleProvenance": {
+   "sourceId": "kokovtsov-1933-t2",
+   "citationDetail": "с. 164, 168–169",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "kokovtsov-1933-t2",
+    "citationDetail": "с. 164, 168–169",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "reed",
+  "name": "John Reed",
+  "short": "Джон Рид",
+  "side": "civil",
+  "role": "В фильме эпохи: «Зимний взят, министры арестованы».",
+  "roleProvenance": {
+   "sourceId": "trotsky-history-2-2",
+   "citationDetail": "с. 293",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "trotsky-history-2-2",
+    "citationDetail": "с. 293",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "rodzianko",
+  "name": "Михаил Владимирович Родзянко",
+  "short": "Родзянко",
+  "side": "civil",
+  "role": "В фильме эпохи: «Собирается IV Дума»; «Таврический дворец: Временный комитет Думы и Петроградский совет»; «Михаил Александрович не принимает престол».",
+  "roleProvenance": {
+   "sourceId": "kokovtsov-1933-t2",
+   "citationDetail": "с. 130–131",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "kokovtsov-1933-t2",
+    "citationDetail": "с. 130–131",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "roosevelt",
+  "name": "Теодор Рузвельт, президент США",
+  "short": "Т. Рузвельт",
+  "side": "civil",
+  "role": "В фильме эпохи: «Витте в Портсмуте: мир с Японией».",
+  "roleProvenance": {
+   "sourceId": "witte-vosp-1923-t1",
+   "citationDetail": "с. 343–344, 348–351, 354",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "witte-vosp-1923-t1",
+    "citationDetail": "с. 343–344, 348–351, 354",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "rosen",
+  "name": "Роман Романович Розен, посол в США",
+  "short": "Р. Р. Розен",
+  "side": "civil",
+  "role": "В фильме эпохи: «Витте в Портсмуте: мир с Японией».",
+  "roleProvenance": {
+   "sourceId": "witte-vosp-1923-t1",
+   "citationDetail": "с. 343–344, 348–351, 354",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "witte-vosp-1923-t1",
+    "citationDetail": "с. 343–344, 348–351, 354",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "rozhestvensky",
+  "name": "Зиновий Петрович Рожественский",
+  "short": "З. П. Рожественский",
+  "side": "civil",
+  "role": "В фильме эпохи: «Цусимское сражение».",
+  "roleProvenance": {
+   "sourceId": "semenoff-tsushima-1912",
+   "citationDetail": "с. 55, 62–65",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "semenoff-tsushima-1912",
+    "citationDetail": "с. 55, 62–65",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "rudnev",
+  "name": "Всеволод Фёдорович Руднев",
+  "short": "В. Ф. Руднев",
+  "side": "civil",
+  "role": "В фильме эпохи: «Бой «Варяга» и «Корейца» у Чемульпо».",
+  "roleProvenance": {
+   "sourceId": "chemulpo-sytin-1904",
+   "citationDetail": "л. 16–23 копии",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "chemulpo-sytin-1904",
+    "citationDetail": "л. 16–23 копии",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "ruzsky",
+  "name": "Николай Владимирович Рузский",
+  "short": "Генерал Н. В. Рузский",
+  "side": "civil",
+  "role": "В фильме эпохи: «Отречение Николая II в салон-вагоне во Пскове».",
+  "roleProvenance": {
+   "sourceId": "shulgin-dni-1925",
+   "citationDetail": "с. 175–182",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "shulgin-dni-1925",
+    "citationDetail": "с. 175–182",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "rysakov",
+  "name": "Николай Иванович Рысаков",
+  "short": "Николай Рысаков",
+  "side": "civil",
+  "role": "В фильме эпохи: «Второй взрыв на канале».",
+  "roleProvenance": {
+   "sourceId": "delo-1-marta-1881",
+   "citationDetail": "с. 10–12",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "delo-1-marta-1881",
+    "citationDetail": "с. 10–12",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "samsonov",
+  "name": "Александр Васильевич Самсонов",
+  "short": "Самсонов",
+  "side": "civil",
+  "role": "В фильме эпохи: «Катастрофа армии Самсонова в Восточной Пруссии».",
+  "roleProvenance": {
+   "sourceId": "paleologue-en-1925-t1",
+   "citationDetail": "p. 105–108",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "paleologue-en-1925-t1",
+    "citationDetail": "p. 105–108",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "sazonov",
+  "name": "Сергей Дмитриевич Сазонов",
+  "short": "Сазонов",
+  "side": "civil",
+  "role": "В фильме эпохи: «Германия объявляет войну России»; «Катастрофа армии Самсонова в Восточной Пруссии».",
+  "roleProvenance": {
+   "sourceId": "paleologue-1921-t1",
+   "citationDetail": "p. 42–43",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "paleologue-1921-t1",
+    "citationDetail": "p. 42–43",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "sedova",
+  "name": "Наталья Ивановна Седова, жена Троцкого",
+  "short": "Н. И. Седова",
+  "side": "civil",
+  "role": "В фильме эпохи: «Судьбы: Ленин (1924), Бухарин (1938), Троцкий (1940)».",
+  "roleProvenance": {
+   "sourceId": "trotsky-my-life-2-1930",
+   "citationDetail": "с. 249–250",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "trotsky-my-life-2-1930",
+    "citationDetail": "с. 249–250",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "semenov-vladimir",
+  "name": "Владимир Иванович Семёнов",
+  "short": "В. И. Семёнов",
+  "side": "civil",
+  "role": "В фильме эпохи: «Гибель «Петропавловска» и адмирала Макарова»; «Цусимское сражение».",
+  "roleProvenance": {
+   "sourceId": "semenoff-rasplata-1909",
+   "citationDetail": "с. 110–111",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "semenoff-rasplata-1909",
+    "citationDetail": "с. 110–111",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "sergei-alexandrovich",
+  "name": "Сергей Александрович Романов, московский генерал-губернатор",
+  "short": "Великий князь Сергей Александрович",
+  "side": "civil",
+  "role": "В фильме эпохи: «Ходынка».",
+  "roleProvenance": {
+   "sourceId": "koronatsionny-sbornik-1899",
+   "citationDetail": "с. 321–324",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "koronatsionny-sbornik-1899",
+    "citationDetail": "с. 321–324",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "sergei-mikhailovich",
+  "name": "великий князь Сергей Михайлович",
+  "short": "Сергей Михайлович",
+  "side": "civil",
+  "role": "В фильме эпохи: «Убийство членов дома Романовых под Алапаевском».",
+  "roleProvenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 256–262",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "sokolov-1925",
+    "citationDetail": "с. 256–262",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "shulgin",
+  "name": "Василий Витальевич Шульгин",
+  "short": "В. В. Шульгин",
+  "side": "civil",
+  "role": "В фильме эпохи: «Таврический дворец: Временный комитет Думы и Петроградский совет»; «Отречение Николая II в салон-вагоне во Пскове»; «Михаил Александрович не принимает престол».",
+  "roleProvenance": {
+   "sourceId": "shulgin-dni-1925",
+   "citationDetail": "с. 112",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "shulgin-dni-1925",
+    "citationDetail": "с. 112",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "smidovich",
+  "name": "Пётр Гермогенович Смидович",
+  "short": "П. Г. Смидович",
+  "side": "civil",
+  "role": "В фильме эпохи: «I съезд Советов СССР утверждает Декларацию и Договор об образовании СССР».",
+  "roleProvenance": {
+   "sourceId": "ussr-congress-1922",
+   "citationDetail": "с. 3–8",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "ussr-congress-1922",
+    "citationDetail": "с. 3–8",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "sokolnikov",
+  "name": "Григорий Яковлевич Сокольников (Бриллиант)",
+  "short": "Сокольников",
+  "side": "civil",
+  "role": "В фильме эпохи: «Брестский мир подписан».",
+  "roleProvenance": {
+   "sourceId": "brest-texts-1918",
+   "citationDetail": "с. 13, 15–16, 21",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "brest-texts-1918",
+    "citationDetail": "с. 13, 15–16, 21",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "sokolov",
+  "name": "Николай Алексеевич Соколов, судебный следователь по особо важным делам",
+  "short": "Н. А. Соколов",
+  "side": "civil",
+  "role": "В фильме эпохи: «Следствие: дом Ипатьева, вещи, рудник у Коптяков».",
+  "roleProvenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 117, 149–151, 167, 194–195",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "sokolov-1925",
+    "citationDetail": "с. 117, 149–151, 167, 194–195",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "sokolov-nd",
+  "name": "Николай Дмитриевич Соколов, адвокат",
+  "short": "Н. Д. Соколов",
+  "side": "civil",
+  "role": "В фильме эпохи: «Таврический дворец: Временный комитет Думы и Петроградский совет»; «Приказ № 1».",
+  "roleProvenance": {
+   "sourceId": "shulgin-dni-1925",
+   "citationDetail": "с. 112",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "shulgin-dni-1925",
+    "citationDetail": "с. 112",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "stalin",
+  "name": "Иосиф Виссарионович Сталин (Джугашвили)",
+  "short": "Сталин",
+  "side": "civil",
+  "role": "В фильме эпохи: «Декрет о мире, Декрет о земле, Совнарком»; «Бухарин и «левые коммунисты» против мира»; «I съезд Советов СССР утверждает Декларацию и Договор об образовании СССР»; «Судьбы: Ленин (1924), Бухарин (1938), Троцкий (1940)».",
+  "roleProvenance": {
+   "sourceId": "reed-1919",
+   "citationDetail": "с. 125–126, 132, 137",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "reed-1919",
+    "citationDetail": "с. 125–126, 132, 137",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "stessel",
+  "name": "Анатолий Михайлович Стессель",
+  "short": "А. М. Стессель",
+  "side": "civil",
+  "role": "В фильме эпохи: «Капитуляция Порт-Артура».",
+  "roleProvenance": {
+   "sourceId": "nozhin-port-arthur-1908",
+   "citationDetail": "с. 214, 331–333",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "nozhin-port-arthur-1908",
+    "citationDetail": "с. 214, 331–333",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "stolypin",
+  "name": "Пётр Аркадьевич Столыпин",
+  "short": "Столыпин",
+  "side": "civil",
+  "role": "В фильме эпохи: «Тронная речь в Зимнем и первый день I Думы»; «Роспуск I Думы»; «Указ 9 ноября и путь за Урал»; «3 июня 1907: роспуск II Думы и новый избирательный закон».",
+  "roleProvenance": {
+   "sourceId": "nicholas-diary-1991",
+   "citationDetail": "с. 258–259",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "nicholas-diary-1991",
+    "citationDetail": "с. 258–259",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "storozhev",
+  "name": "протоиерей Сторожев, служил в Екатерининском соборе Екатеринбурга (имя и отчество по изданию не сверены)",
+  "short": "о. Сторожев",
+  "side": "civil",
+  "role": "В фильме эпохи: «Последнее богослужение в доме Ипатьева».",
+  "roleProvenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 146–148",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "sokolov-1925",
+    "citationDetail": "с. 146–148",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "sukhanov",
+  "name": "Николай Николаевич Суханов (Гиммер)",
+  "short": "Н. Н. Суханов",
+  "side": "civil",
+  "role": "В фильме эпохи: «Таврический дворец: Временный комитет Думы и Петроградский совет»; «Приказ № 1»; «Финляндский вокзал и броневик».",
+  "roleProvenance": {
+   "sourceId": "shulgin-dni-1925",
+   "citationDetail": "с. 112",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "shulgin-dni-1925",
+    "citationDetail": "с. 112",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "sverdlov",
+  "name": "Яков Михайлович Свердлов",
+  "short": "Свердлов",
+  "side": "civil",
+  "role": "В фильме эпохи: «Учредительное собрание: один день и одна ночь»; «Бухарин и «левые коммунисты» против мира»; «Ночь на 17 июля 1918 г.: расстрел царской семьи и приближённых в доме Ипатьева».",
+  "roleProvenance": {
+   "sourceId": "decrees-1",
+   "citationDetail": "с. 323, 336",
+   "certainty": "S"
+  },
+  "provenance": [
+   {
+    "sourceId": "decrees-1",
+    "citationDetail": "с. 323, 336",
+    "certainty": "S"
+   }
+  ]
+ },
+ {
+  "id": "tatiana-nikolaevna",
+  "name": "великая княжна Татьяна Николаевна",
+  "short": "Татьяна Николаевна",
+  "side": "civil",
+  "role": "В фильме эпохи: «Узников принимают в Екатеринбурге; дом Ипатьева становится «домом особого назначения»»; «Последнее богослужение в доме Ипатьева»; «Ночь на 17 июля 1918 г.: расстрел царской семьи и приближённых в доме Ипатьева».",
+  "roleProvenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 52",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "sokolov-1925",
+    "citationDetail": "с. 52",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "tereshchenko",
+  "name": "Михаил Иванович Терещенко, министр иностранных дел",
+  "short": "М. И. Терещенко",
+  "side": "civil",
+  "role": "В фильме эпохи: «Керенский во главе правительства».",
+  "roleProvenance": {
+   "sourceId": "buchanan-mission-2-1923",
+   "citationDetail": "p. 156–158",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "buchanan-mission-2-1923",
+    "citationDetail": "p. 156–158",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "trepov",
+  "name": "Дмитрий Фёдорович Трепов",
+  "short": "Д. Ф. Трепов",
+  "side": "civil",
+  "role": "В фильме эпохи: «Петербургский совет рабочих депутатов».",
+  "roleProvenance": {
+   "sourceId": "trotsky-1905-1922",
+   "citationDetail": "с. 105, 225",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "trotsky-1905-1922",
+    "citationDetail": "с. 105, 225",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "trotsky",
+  "name": "Лев Давидович Бронштейн (Троцкий)",
+  "short": "Лев Троцкий",
+  "side": "civil",
+  "role": "В фильме эпохи: «Съезд в мучном складе»; «Петербургский совет рабочих депутатов»; «Манифест 17 октября»; «Июльские дни».",
+  "roleProvenance": {
+   "sourceId": "krupskaya-1926",
+   "citationDetail": "с. 89–90, 97–98",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "krupskaya-1926",
+    "citationDetail": "с. 89–90, 97–98",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "trupp",
+  "name": "Алексей Егорович Трупп, лакей",
+  "short": "А. Е. Трупп",
+  "side": "civil",
+  "role": "В фильме эпохи: «Ночь на 17 июля 1918 г.: расстрел царской семьи и приближённых в доме Ипатьева».",
+  "roleProvenance": {
+   "sourceId": "bykov-1926",
+   "citationDetail": "с. 115",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "bykov-1926",
+    "citationDetail": "с. 115",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "tsereteli",
+  "name": "Ираклий Георгиевич Церетели",
+  "short": "И. Г. Церетели",
+  "side": "civil",
+  "role": "В фильме эпохи: «Петроградский совет переходит к большевикам».",
+  "roleProvenance": {
+   "sourceId": "trotsky-history-2-1933",
+   "citationDetail": "с. 328, 334–338, 383",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "trotsky-history-2-1933",
+    "citationDetail": "с. 328, 334–338, 383",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "tyrkova-williams",
+  "name": "Ариадна Владимировна Тыркова-Вильямс",
+  "short": "Тыркова-Вильямс",
+  "side": "civil",
+  "role": "В фильме эпохи: «Учредительное собрание: один день и одна ночь».",
+  "roleProvenance": {
+   "sourceId": "decrees-1",
+   "citationDetail": "с. 323, 336",
+   "certainty": "S"
+  },
+  "provenance": [
+   {
+    "sourceId": "decrees-1",
+    "citationDetail": "с. 323, 336",
+    "certainty": "S"
+   }
+  ]
+ },
+ {
+  "id": "uritsky",
+  "name": "Моисей Соломонович Урицкий",
+  "short": "Урицкий",
+  "side": "civil",
+  "role": "В фильме эпохи: «Бухарин и «левые коммунисты» против мира».",
+  "roleProvenance": {
+   "sourceId": "protocols-cc-1929",
+   "citationDetail": "с. 247–248, 255, 257–258",
+   "certainty": "S"
+  },
+  "provenance": [
+   {
+    "sourceId": "protocols-cc-1929",
+    "citationDetail": "с. 247–248, 255, 257–258",
+    "certainty": "S"
+   }
+  ]
+ },
+ {
+  "id": "vakulenchuk",
+  "name": "Григорий Никитич Вакуленчук, матрос «Потёмкина»",
+  "short": "Г. Н. Вакуленчук",
+  "side": "civil",
+  "role": "В фильме эпохи: «Восстание на броненосце «Князь Потёмкин-Таврический»».",
+  "roleProvenance": {
+   "sourceId": "feldman-potemkin-1908",
+   "citationDetail": "с. 32–35, 44",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "feldman-potemkin-1908",
+    "citationDetail": "с. 32–35, 44",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "varvara-yakovleva",
+  "name": "сестра Марфо-Мариинской общины Варвара Яковлева",
+  "short": "Варвара Яковлева",
+  "side": "civil",
+  "role": "В фильме эпохи: «Убийство членов дома Романовых под Алапаевском».",
+  "roleProvenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 256–262",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "sokolov-1925",
+    "citationDetail": "с. 256–262",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "wilhelm-liebknecht",
+  "name": "Вильгельм Либкнехт",
+  "short": "Вильгельм Либкнехт",
+  "side": "civil",
+  "role": "В фильме эпохи: «Читальный зал под куполом»; ««Величайший ум перестал мыслить»».",
+  "roleProvenance": {
+   "sourceId": "bm-reading-room-1859",
+   "citationDetail": "с. XVII–XX (Preface)",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "bm-reading-room-1859",
+    "citationDetail": "с. XVII–XX (Preface)",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "witte",
+  "name": "Сергей Юльевич Витте",
+  "short": "Сергей Витте",
+  "side": "civil",
+  "role": "В фильме эпохи: «Ходынка»; «Золотой рубль и перепись»; «Витте в Портсмуте: мир с Японией»; «Всероссийская стачка: встала Балтийская дорога».",
+  "roleProvenance": {
+   "sourceId": "koronatsionny-sbornik-1899",
+   "citationDetail": "с. 321–324",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "koronatsionny-sbornik-1899",
+    "citationDetail": "с. 321–324",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "yakovlev-myachin",
+  "name": "комиссар «Василий Васильевич Яковлев» (К. А. Мячин)",
+  "short": "В. В. Яковлев",
+  "side": "civil",
+  "role": "В фильме эпохи: «Комиссар Яковлев увозит Николая II, Александру Фёдоровну и Марию из Тобольска»; «Узников принимают в Екатеринбурге; дом Ипатьева становится «домом особого назначения»».",
+  "roleProvenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 49–50",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "sokolov-1925",
+    "citationDetail": "с. 49–50",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "yurovsky",
+  "name": "Яков Михайлович Юровский, комендант «дома особого назначения» с июля 1918 г.",
+  "short": "Я. М. Юровский",
+  "side": "civil",
+  "role": "В фильме эпохи: «Последнее богослужение в доме Ипатьева»; «Ночь на 17 июля 1918 г.: расстрел царской семьи и приближённых в доме Ипатьева».",
+  "roleProvenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 146–148",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "sokolov-1925",
+    "citationDetail": "с. 146–148",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "yusupov",
+  "name": "князь Феликс Феликсович Юсупов",
+  "short": "Юсупов",
+  "side": "civil",
+  "role": "В фильме эпохи: «Ночь во дворце Юсупова на Мойке».",
+  "roleProvenance": {
+   "sourceId": "purishkevich-1924",
+   "citationDetail": "с. 62, 69",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "purishkevich-1924",
+    "citationDetail": "с. 62, 69",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "zinoviev",
+  "name": "Григорий Евсеевич Зиновьев (Радомысльский)",
+  "short": "Г. Е. Зиновьев",
+  "side": "civil",
+  "role": "В фильме эпохи: «Вагон эмигрантов через Германию»; «Бухарин и «левые коммунисты» против мира».",
+  "roleProvenance": {
+   "sourceId": "lenin-works-2ed-t20-1932",
+   "citationDetail": "с. 73–74, 605, 718",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "lenin-works-2ed-t20-1932",
+    "citationDetail": "с. 73–74, 605, 718",
+    "certainty": "V"
+   }
+  ]
+ }
+]

@@ -1,0 +1,393 @@
+{
+  "id": "p1-empire",
+  "order": 2,
+  "title": "Империя на рубеже веков",
+  "subtitle": "Пролог. Транссиб, коронация, перепись и раскол партии, 1891–1903",
+  "dateDisplay": "19 (31) мая 1891 г. — 17 (30) июля 1903 г.",
+  "timelineStart": 0.071749,
+  "timelineEnd": 0.137519,
+  "mood": "day",
+  "sensorySummary": {
+    "weather": "",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#F2ECE1",
+      "#C83E2B"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 43.1155,
+      "lng": 131.8855
+    },
+    "distance": 1100,
+    "pitch": 50,
+    "bearing": 60,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "quizzes": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0.0,
+      "caption": "Владивосток, 19 мая 1891-го: цесаревич Николай кладёт первый камень Великого Сибирского пути. Через десять лет обещают: Москва — Тихий океан за 10 суток.",
+      "what": "Первый камень Транссиба",
+      "where": {
+        "name": "Владивосток",
+        "coord": {
+          "lat": 43.1155,
+          "lng": 131.8855
+        }
+      },
+      "date": {
+        "start": "1891-05-31",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 43.1155,
+          "lng": 131.8855
+        },
+        "distance": 1100,
+        "pitch": 50,
+        "bearing": 60,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "guide-siberian-1900",
+          "citationDetail": "с. 48, 78",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.1818,
+      "caption": "14 мая 1896-го. Утро тихое, на небе ни тучки. В семь — 21 выстрел с Тайницкой башни, над Москвой благовест. Николай II и Александра Фёдоровна идут к Успенскому собору.",
+      "what": "Коронация в Успенском соборе",
+      "where": {
+        "name": "Москва, Кремль, Соборная площадь",
+        "coord": {
+          "lat": 55.7509,
+          "lng": 37.6171
+        }
+      },
+      "date": {
+        "start": "1896-05-26",
+        "precision": "day",
+        "time": "07:00"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 55.7509,
+          "lng": 37.6171
+        },
+        "distance": 700,
+        "pitch": 58,
+        "bearing": 190,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "koronatsionny-sbornik-1899",
+          "citationDetail": "с. 243–244 и след. (л. 384–386 копии)",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.3864,
+      "caption": "18 мая, Ходынское поле. Ждали царских гостинцев: узелок в платке и эмалевую кружку с гербом. Народ шёл с вечера; у буфетов — давка. Убиты и искалечены около двух тысяч.",
+      "what": "Ходынка",
+      "where": {
+        "name": "Москва, Ходынское поле",
+        "coord": {
+          "lat": 55.7896,
+          "lng": 37.5314
+        }
+      },
+      "date": {
+        "start": "1896-05-30",
+        "precision": "day",
+        "time": "06:00"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 55.7896,
+          "lng": 37.5314
+        },
+        "distance": 1200,
+        "pitch": 50,
+        "bearing": 240,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "koronatsionny-sbornik-1899",
+          "citationDetail": "с. 321–324",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "witte-1923",
+          "citationDetail": "с. 53–55, 59",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.5909,
+      "caption": "Январь 1897-го: под председательством царя решено — рубль будет на золоте. Империал теперь 15 рублей. А 28 января империя впервые пересчитает себя: 125,6 млн душ.",
+      "what": "Золотой рубль и перепись",
+      "where": {
+        "name": "Санкт-Петербург",
+        "coord": {
+          "lat": 59.9343,
+          "lng": 30.3351
+        }
+      },
+      "date": {
+        "start": "1897-01-14",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 59.9343,
+          "lng": 30.3351
+        },
+        "distance": 1100,
+        "pitch": 50,
+        "bearing": 10,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "witte-1923",
+          "citationDetail": "с. 75, 77",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "baedeker-russia-1914",
+          "citationDetail": "с. xiv",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "census-1897-svod",
+          "citationDetail": "с. XIII; табл. I (л. 30 копии)",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.7955,
+      "caption": "Брюссель, июль 1903-го: съезд РСДРП прячется в мучном складе, окно затянуто красным. Потом — Лондон. Выборы в «Искру» делят партию на большинство и меньшинство.",
+      "what": "Съезд в мучном складе",
+      "where": {
+        "name": "Брюссель",
+        "coord": {
+          "lat": 50.8503,
+          "lng": 4.3517
+        }
+      },
+      "date": {
+        "start": "1903-07-30",
+        "precision": "day",
+        "time": "14:55"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 50.8503,
+          "lng": 4.3517
+        },
+        "distance": 1000,
+        "pitch": 50,
+        "bearing": 90,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "krupskaya-1926",
+          "citationDetail": "с. 89–90, 97–98",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "protokoly-ii-sezda-1932",
+          "citationDetail": "с. 3, 400, 521",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "lenin-1904",
+          "citationDetail": "предисловие (л. 11 копии)",
+          "certainty": "V"
+        }
+      ]
+    }
+  ],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "1 (13) марта 1881 г. — убийство Александра II",
+      "1891 г. — начало строительства Транссибирской магистрали",
+      "14 (26) мая 1896 г. — коронация Николая II; 18 (30) мая — Ходынская катастрофа",
+      "1897 г. — денежная реформа С. Ю. Витте (золотой рубль); первая всеобщая перепись населения 28 января (9 февраля)",
+      "1903 г. — II съезд РСДРП (Брюссель — Лондон), раскол на большевиков и меньшевиков"
+    ],
+    "keyFigures": [
+      "Александр II",
+      "Николай II",
+      "С. Ю. Витте",
+      "В. И. Ленин",
+      "Ю. О. Мартов",
+      "Г. В. Плеханов"
+    ],
+    "terms": [
+      "сословие",
+      "золотой стандарт (монометаллизм)",
+      "империал",
+      "Транссибирская магистраль",
+      "РСДРП",
+      "большевики и меньшевики"
+    ],
+    "examTakeaway": "На рубеже веков империя строит дорогу к океану и укрепляет рубль, но Ходынка омрачает начало царствования, а в эмиграции рождается партия, которой предстоит сыграть роль в 1917 г.",
+    "textbookRefs": [
+      {
+        "textbook": "История России. 1914—1945 гг. 10 класс / В. Р. Мединский, А. В. Торкунов",
+        "grade": 10,
+        "verified": false
+      }
+    ],
+    "provenance": [
+      {
+        "sourceId": "delo-1-marta-1881",
+        "citationDetail": "с. 10–12",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "guide-siberian-1900",
+        "citationDetail": "с. 48, 78",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "koronatsionny-sbornik-1899",
+        "citationDetail": "с. 243, 321–324",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "witte-1923",
+        "citationDetail": "с. 53–59, 70–77",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "census-1897-svod",
+        "citationDetail": "с. XIII",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "krupskaya-1926",
+        "citationDetail": "с. 89–98",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "protokoly-ii-sezda-1932",
+        "citationDetail": "с. 3, 400",
+        "certainty": "S"
+      }
+    ]
+  },
+  "date": {
+    "start": "1891-05-31",
+    "precision": "day",
+    "end": "1903-07-30"
+  },
+  "place": {
+    "name": "Москва, Кремль",
+    "coord": {
+      "lat": 55.7509,
+      "lng": 37.6171
+    }
+  },
+  "places": [
+    {
+      "id": "spb-catherine-canal",
+      "name": "Петербург, набережная Екатерининского канала",
+      "coord": {
+        "lat": 59.94,
+        "lng": 30.3288
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "vladivostok",
+      "name": "Владивосток",
+      "coord": {
+        "lat": 43.1155,
+        "lng": 131.8855
+      },
+      "kind": "city",
+      "rank": 2,
+      "emphasis": true
+    },
+    {
+      "id": "moscow-kremlin",
+      "name": "Москва, Кремль, Соборная площадь",
+      "coord": {
+        "lat": 55.7509,
+        "lng": 37.6171
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "khodynka",
+      "name": "Москва, Ходынское поле",
+      "coord": {
+        "lat": 55.7896,
+        "lng": 37.5314
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "st-petersburg",
+      "name": "Санкт-Петербург",
+      "coord": {
+        "lat": 59.9343,
+        "lng": 30.3351
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "brussels",
+      "name": "Брюссель",
+      "coord": {
+        "lat": 50.8503,
+        "lng": 4.3517
+      },
+      "kind": "city",
+      "rank": 2,
+      "emphasis": true
+    },
+    {
+      "id": "london",
+      "name": "Лондон",
+      "coord": {
+        "lat": 51.5074,
+        "lng": -0.1278
+      },
+      "kind": "city",
+      "rank": 2,
+      "emphasis": true
+    }
+  ]
+}

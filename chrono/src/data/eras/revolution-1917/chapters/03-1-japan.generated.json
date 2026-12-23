@@ -1,0 +1,355 @@
+{
+  "id": "1-japan",
+  "order": 3,
+  "title": "Маньчжурский узел",
+  "subtitle": "Русско-японская война, 1904",
+  "dateDisplay": "26 января (8 февраля) 1904 г. — 20 декабря 1904 г. (2 января 1905 г.)",
+  "timelineStart": 0.137519,
+  "timelineEnd": 0.186846,
+  "mood": "sea-battle",
+  "sensorySummary": {
+    "weather": "",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#F2ECE1",
+      "#C83E2B"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 38.79,
+      "lng": 121.26
+    },
+    "distance": 1100,
+    "pitch": 52,
+    "bearing": 160,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "quizzes": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0.0,
+      "caption": "За час до полуночи над Золотой горой взлетают три ракеты. Город думает — учения. Японские миноносцы бьют по «Цесаревичу», «Ретвизану» и «Палладе». Война.",
+      "what": "Ночная атака японских миноносцев на эскадру в Порт-Артуре",
+      "where": {
+        "name": "Порт-Артур, внешний рейд",
+        "coord": {
+          "lat": 38.79,
+          "lng": 121.26
+        }
+      },
+      "date": {
+        "start": "1904-02-08",
+        "precision": "day",
+        "time": "23:00"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 38.79,
+          "lng": 121.26
+        },
+        "distance": 1100,
+        "pitch": 52,
+        "bearing": 160,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "nozhin-port-arthur-1908",
+          "citationDetail": "с. 3–4",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "nicholas-diary-1991",
+          "citationDetail": "с. 137 (запись 26 января ст. ст.)",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.2424,
+      "caption": "Корейский порт Чемульпо. Адмирал Уриу требует уйти до полудня. «Варяг» и «Кореец» выходят под гимн; на иностранных крейсерах матросы стоят с непокрытыми головами.",
+      "what": "Бой «Варяга» и «Корейца» у Чемульпо",
+      "where": {
+        "name": "Чемульпо (Инчхон), рейд",
+        "coord": {
+          "lat": 37.45,
+          "lng": 126.58
+        }
+      },
+      "date": {
+        "start": "1904-02-09",
+        "precision": "day"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 37.45,
+          "lng": 126.58
+        },
+        "distance": 1200,
+        "pitch": 50,
+        "bearing": 230,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "chemulpo-sytin-1904",
+          "citationDetail": "л. 16–23 копии",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "nicholas-diary-1991",
+          "citationDetail": "с. 152 (сноска редакции)",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "nicholas-diary-1991",
+          "citationDetail": "с. 152 (запись 16 апреля ст. ст.)",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.4848,
+      "caption": "Утро у Порт-Артура. Флагман «Петропавловск» налетает на мину: бурый дым, корма встаёт, винты крутятся в воздухе. Через минуту — ничего. С ним гибнет адмирал Макаров.",
+      "what": "Гибель «Петропавловска» и адмирала Макарова",
+      "where": {
+        "name": "Внешний рейд Порт-Артура",
+        "coord": {
+          "lat": 38.77,
+          "lng": 121.28
+        }
+      },
+      "date": {
+        "start": "1904-04-13",
+        "precision": "day",
+        "time": "09:43"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 38.77,
+          "lng": 121.28
+        },
+        "distance": 900,
+        "pitch": 55,
+        "bearing": 200,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "semenoff-rasplata-1909",
+          "citationDetail": "с. 110–111",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "nicholas-diary-1991",
+          "citationDetail": "с. 149 (записи 31 марта и 1 апреля ст. ст.)",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.7576,
+      "caption": "После осени осады курица в крепости стоит 12 рублей, яйцо — рубль. В деревне Сюйшуин подписана капитуляция. В городе начинаются грабежи и пьянство.",
+      "what": "Капитуляция Порт-Артура",
+      "where": {
+        "name": "Порт-Артур",
+        "coord": {
+          "lat": 38.81,
+          "lng": 121.25
+        }
+      },
+      "date": {
+        "start": "1905-01-02",
+        "precision": "day"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 38.81,
+          "lng": 121.25
+        },
+        "distance": 1400,
+        "pitch": 48,
+        "bearing": 20,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "nozhin-port-arthur-1908",
+          "citationDetail": "с. 214, 331–333",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "nicholas-diary-1991",
+          "citationDetail": "с. 202 (запись 21 декабря ст. ст.)",
+          "certainty": "V"
+        }
+      ]
+    }
+  ],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "27 января (9 февраля) 1904 г. — нападение японских миноносцев на эскадру в Порт-Артуре; бой «Варяга» и «Корейца» у Чемульпо",
+      "31 марта (13 апреля) 1904 г. — гибель броненосца «Петропавловск» и адмирала С. О. Макарова",
+      "20 декабря 1904 г. (2 января 1905 г.) — капитуляция Порт-Артура",
+      "февраль 1905 г. — поражение под Мукденом",
+      "14–15 (27–28) мая 1905 г. — Цусимское сражение",
+      "август 1905 г. — Портсмутский мир; Россия уступает южную часть Сахалина"
+    ],
+    "keyFigures": [
+      "Николай II",
+      "С. Ю. Витте",
+      "С. О. Макаров",
+      "А. М. Стессель",
+      "А. Н. Куропаткин",
+      "З. П. Рожественский",
+      "В. Ф. Руднев"
+    ],
+    "terms": [
+      "Портсмутский мир",
+      "Цусимское сражение",
+      "оборона Порт-Артура",
+      "«маленькая победоносная война» (слова, приписанные В. К. Плеве)"
+    ],
+    "examTakeaway": "Война «бесславно закончилась»: после Мукдена и Цусимы в печати и собраниях открыто требуют мира и перемен во внутренней политике, а в Портсмуте Витте уступает Японии южную часть Сахалина.",
+    "textbookRefs": [
+      {
+        "textbook": "История России. 1914—1945 гг. 10 класс / В. Р. Мединский, А. В. Торкунов",
+        "grade": 10,
+        "verified": false
+      }
+    ],
+    "provenance": [
+      {
+        "sourceId": "nicholas-diary-1991",
+        "citationDetail": "с. 137, 149, 202, 205, 215–216, 230",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "witte-vosp-1923-t1",
+        "citationDetail": "с. 343, 354, 388",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "nozhin-port-arthur-1908",
+        "citationDetail": "с. 3–4, 331–333",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "semenoff-tsushima-1912",
+        "citationDetail": "с. 55",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "nicholas-diary-1991",
+        "citationDetail": "с. 205 (пояснение редакции, S)",
+        "certainty": "S"
+      }
+    ]
+  },
+  "date": {
+    "start": "1904-02-08",
+    "precision": "day",
+    "end": "1905-01-02"
+  },
+  "place": {
+    "name": "Порт-Артур",
+    "coord": {
+      "lat": 38.81,
+      "lng": 121.25
+    }
+  },
+  "places": [
+    {
+      "id": "port-arthur",
+      "name": "Порт-Артур",
+      "coord": {
+        "lat": 38.81,
+        "lng": 121.25
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "chemulpo",
+      "name": "Чемульпо",
+      "coord": {
+        "lat": 37.47,
+        "lng": 126.6
+      },
+      "kind": "city",
+      "rank": 2,
+      "emphasis": true
+    },
+    {
+      "id": "mukden",
+      "name": "Мукден",
+      "coord": {
+        "lat": 41.8,
+        "lng": 123.43
+      },
+      "kind": "city",
+      "rank": 2,
+      "emphasis": true
+    },
+    {
+      "id": "tsushima-strait",
+      "name": "Цусимский пролив",
+      "coord": {
+        "lat": 34.33,
+        "lng": 130.0
+      },
+      "kind": "region",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "portsmouth",
+      "name": "Портсмут",
+      "coord": {
+        "lat": 43.08,
+        "lng": -70.74
+      },
+      "kind": "city",
+      "rank": 2,
+      "emphasis": true
+    },
+    {
+      "id": "st-petersburg",
+      "name": "Петербург",
+      "coord": {
+        "lat": 59.94,
+        "lng": 30.31
+      },
+      "kind": "city",
+      "rank": 1
+    },
+    {
+      "id": "tsarskoe-selo",
+      "name": "Царское Село",
+      "coord": {
+        "lat": 59.72,
+        "lng": 30.4
+      },
+      "kind": "city",
+      "rank": 3
+    },
+    {
+      "id": "new-york",
+      "name": "Нью-Йорк",
+      "coord": {
+        "lat": 40.71,
+        "lng": -74.01
+      },
+      "kind": "city",
+      "rank": 3
+    }
+  ]
+}

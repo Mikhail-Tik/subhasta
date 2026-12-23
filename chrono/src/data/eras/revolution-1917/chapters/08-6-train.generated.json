@@ -1,0 +1,487 @@
+{
+  "id": "6-train",
+  "order": 8,
+  "title": "Пломбированный вагон",
+  "subtitle": "Возвращение Ленина и двоевластие, весна — осень 1917",
+  "dateDisplay": "26 марта — 9 сентября (8 апреля — 22 сентября) 1917 г.",
+  "timelineStart": 0.590433,
+  "timelineEnd": 0.686099,
+  "mood": "spring-thaw",
+  "sensorySummary": {
+    "weather": "",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#F2ECE1",
+      "#C83E2B"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 47.3779,
+      "lng": 8.5403
+    },
+    "distance": 2500,
+    "pitch": 48,
+    "bearing": 20,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "quizzes": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0.0,
+      "caption": "Из Швейцарии в Россию через воюющую Германию едут 32 эмигранта, среди них Ленин и Зиновьев. Вагон экстерриториален: без паспортов, багажа и чужих — уговор Платтена.",
+      "what": "Вагон эмигрантов через Германию",
+      "where": {
+        "name": "Цюрих — Германия — Засниц",
+        "coord": {
+          "lat": 47.3779,
+          "lng": 8.5403
+        }
+      },
+      "date": {
+        "start": "1917-04-08",
+        "precision": "day"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 47.3779,
+          "lng": 8.5403
+        },
+        "distance": 2500,
+        "pitch": 48,
+        "bearing": 20,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "lenin-works-2ed-t20-1932",
+          "citationDetail": "с. 73–74, 605, 718",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "trotsky-history-1-1931",
+          "citationDetail": "с. 328",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.1406,
+      "caption": "3 апреля, поздний вечер. Ленин входит в царскую комнату Финляндского вокзала с букетом, отворачивается от Чхеидзе и зовёт к мировой революции. Потом — с броневика.",
+      "what": "Финляндский вокзал и броневик",
+      "where": {
+        "name": "Петроград, Финляндский вокзал",
+        "coord": {
+          "lat": 59.9558,
+          "lng": 30.3563
+        }
+      },
+      "date": {
+        "start": "1917-04-16",
+        "precision": "day",
+        "time": "23:00"
+      },
+      "durationSec": 20,
+      "camera": {
+        "target": {
+          "lat": 59.9558,
+          "lng": 30.3563
+        },
+        "distance": 800,
+        "pitch": 55,
+        "bearing": 160,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "trotsky-history-1-1931",
+          "citationDetail": "с. 329–331",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "lenin-works-2ed-t20-1932",
+          "citationDetail": "с. 718",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.2969,
+      "caption": "4 апреля Ленин дважды, медленно читает тезисы в Таврическом: никакой поддержки Временному правительству, «не парламентарная республика», а республика Советов.",
+      "what": "Апрельские тезисы",
+      "where": {
+        "name": "Петроград, Таврический дворец",
+        "coord": {
+          "lat": 59.9481,
+          "lng": 30.3745
+        }
+      },
+      "date": {
+        "start": "1917-04-17",
+        "precision": "day"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 59.9481,
+          "lng": 30.3745
+        },
+        "distance": 800,
+        "pitch": 52,
+        "bearing": 60,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "lenin-works-2ed-t20-1932",
+          "citationDetail": "с. 87–89, 640, 718",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "buchanan-mission-2-1923",
+          "citationDetail": "p. 116",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.4375,
+      "caption": "3–4 июля. Пулемётный полк с «максимами» на грузовиках идёт по Сампсониевскому к Таврическому, над колоннами — «Вся власть Советам». Троцкий выручает схваченного матросами Чернова.",
+      "what": "Июльские дни",
+      "where": {
+        "name": "Петроград, Сампсониевский проспект — Таврический дворец",
+        "coord": {
+          "lat": 59.9481,
+          "lng": 30.3745
+        }
+      },
+      "date": {
+        "start": "1917-07-16",
+        "precision": "day",
+        "time": "19:00"
+      },
+      "durationSec": 20,
+      "camera": {
+        "target": {
+          "lat": 59.956,
+          "lng": 30.355
+        },
+        "distance": 1800,
+        "pitch": 50,
+        "bearing": 200,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "trotsky-history-2-1933",
+          "citationDetail": "с. 32–33, 56–58, 87",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "buchanan-mission-2-1923",
+          "citationDetail": "p. 154–155",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.5938,
+      "caption": "Июль. После июльских дней и прорыва немцев на фронте князь Львов уступает Керенскому пост главы правительства. Ленин скрывается, Троцкий с 23 июля в тюрьме.",
+      "what": "Керенский во главе правительства",
+      "where": {
+        "name": "Петроград, Дворцовая площадь",
+        "coord": {
+          "lat": 59.9399,
+          "lng": 30.3146
+        }
+      },
+      "date": {
+        "start": "1917-07-21",
+        "precision": "month"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 59.9399,
+          "lng": 30.3146
+        },
+        "distance": 900,
+        "pitch": 52,
+        "bearing": 340,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "buchanan-mission-2-1923",
+          "citationDetail": "p. 156–158",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "trotsky-history-2-1933",
+          "citationDetail": "с. 138, 237",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.7188,
+      "caption": "Конец августа. Корпус Крымова идёт на Петроград, но под Лугой железнодорожники не дают паровозов, разбирают пути, агитаторы идут в эшелоны. Поход распадается.",
+      "what": "Корниловское выступление",
+      "where": {
+        "name": "Луга",
+        "coord": {
+          "lat": 58.737,
+          "lng": 29.846
+        }
+      },
+      "date": {
+        "start": "1917-09-10",
+        "precision": "day"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 58.737,
+          "lng": 29.846
+        },
+        "distance": 2000,
+        "pitch": 50,
+        "bearing": 10,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "trotsky-history-2-1933",
+          "citationDetail": "с. 266–270",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.8594,
+      "caption": "9 сентября. Голосуют, выходя в двери: за старый президиум 414, против 519. Церетели уходит с трибуны, Петросовет за большевиками; вскоре Троцкий — его председатель.",
+      "what": "Петроградский совет переходит к большевикам",
+      "where": {
+        "name": "Петроград, Смольный",
+        "coord": {
+          "lat": 59.949,
+          "lng": 30.396
+        }
+      },
+      "date": {
+        "start": "1917-09-22",
+        "precision": "day"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 59.949,
+          "lng": 30.396
+        },
+        "distance": 800,
+        "pitch": 52,
+        "bearing": 270,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "trotsky-history-2-1933",
+          "citationDetail": "с. 328, 334–338, 383",
+          "certainty": "V"
+        }
+      ]
+    }
+  ],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "27 марта (9 апреля) 1917 г. — выезд группы эмигрантов во главе с Лениным из Швейцарии через Германию (по хронике т. 20 — запись 8 апреля)",
+      "3 (16) апреля 1917 г. — приезд Ленина в Петроград, Финляндский вокзал",
+      "4 (17) апреля 1917 г. — Апрельские тезисы",
+      "3–4 (16–17) июля 1917 г. — июльские дни; конец двоевластия",
+      "27–31 августа (9–13 сентября) 1917 г. — выступление генерала Корнилова",
+      "сентябрь 1917 г. — большевизация Советов; Л. Д. Троцкий — председатель Петроградского совета"
+    ],
+    "keyFigures": [
+      "В. И. Ленин",
+      "Ф. Платтен",
+      "Л. Д. Троцкий",
+      "А. Ф. Керенский",
+      "Г. Е. Львов",
+      "Л. Г. Корнилов",
+      "А. М. Крымов",
+      "И. Г. Церетели",
+      "В. М. Чернов"
+    ],
+    "terms": [
+      "двоевластие",
+      "«пломбированный» вагон",
+      "Апрельские тезисы",
+      "«Вся власть Советам!»",
+      "июльский кризис",
+      "корниловское выступление",
+      "большевизация Советов"
+    ],
+    "examTakeaway": "Двоевластие оказалось неустойчивым: кризисы апреля, июля и августа ослабили Временное правительство, а провал корниловского выступления открыл большевикам путь к большинству в Советах.",
+    "textbookRefs": [
+      {
+        "textbook": "История России. 1914—1945 гг. 10 класс / В. Р. Мединский, А. В. Торкунов",
+        "grade": 10,
+        "verified": false
+      }
+    ],
+    "provenance": [
+      {
+        "sourceId": "lenin-works-2ed-t20-1932",
+        "citationDetail": "с. 73–74, 87–89, 605, 718",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "trotsky-history-1-1931",
+        "citationDetail": "с. 328–331",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "trotsky-history-2-1933",
+        "citationDetail": "с. 32–33, 56–58, 266–270, 335–338, 383",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "buchanan-mission-2-1923",
+        "citationDetail": "p. 116, 154–158",
+        "certainty": "S"
+      }
+    ]
+  },
+  "date": {
+    "start": "1917-04-08",
+    "precision": "day",
+    "end": "1917-09-22"
+  },
+  "place": {
+    "name": "Петроград",
+    "coord": {
+      "lat": 59.9386,
+      "lng": 30.3141
+    }
+  },
+  "places": [
+    {
+      "id": "zurich",
+      "name": "Цюрих",
+      "coord": {
+        "lat": 47.3779,
+        "lng": 8.5403
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "bern",
+      "name": "Берн",
+      "coord": {
+        "lat": 46.948,
+        "lng": 7.4474
+      },
+      "kind": "city",
+      "rank": 3
+    },
+    {
+      "id": "sassnitz",
+      "name": "Засниц",
+      "coord": {
+        "lat": 54.516,
+        "lng": 13.642
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "trelleborg",
+      "name": "Треллеборг",
+      "coord": {
+        "lat": 55.3751,
+        "lng": 13.1569
+      },
+      "kind": "city",
+      "rank": 3
+    },
+    {
+      "id": "stockholm",
+      "name": "Стокгольм",
+      "coord": {
+        "lat": 59.3293,
+        "lng": 18.0686
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "tornio",
+      "name": "Торнео",
+      "coord": {
+        "lat": 65.847,
+        "lng": 24.144
+      },
+      "kind": "city",
+      "rank": 3
+    },
+    {
+      "id": "finland-station",
+      "name": "Финляндский вокзал",
+      "coord": {
+        "lat": 59.9558,
+        "lng": 30.3563
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "kshesinskaya-mansion",
+      "name": "Особняк Кшесинской",
+      "coord": {
+        "lat": 59.9535,
+        "lng": 30.3283
+      },
+      "kind": "city",
+      "rank": 2,
+      "emphasis": true
+    },
+    {
+      "id": "tauride-palace",
+      "name": "Таврический дворец",
+      "coord": {
+        "lat": 59.9481,
+        "lng": 30.3745
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "smolny",
+      "name": "Смольный",
+      "coord": {
+        "lat": 59.949,
+        "lng": 30.396
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "luga",
+      "name": "Луга",
+      "coord": {
+        "lat": 58.737,
+        "lng": 29.846
+      },
+      "kind": "city",
+      "rank": 2,
+      "emphasis": true
+    }
+  ]
+}

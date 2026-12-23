@@ -1,0 +1,502 @@
+{
+  "id": "4-war",
+  "order": 6,
+  "title": "Великая война",
+  "subtitle": "Первая мировая война, 1914–1916",
+  "dateDisplay": "19 июля (1 августа) 1914 г. — 17 (30) декабря 1916 г.",
+  "timelineStart": 0.406577,
+  "timelineEnd": 0.512706,
+  "mood": "frost-front",
+  "sensorySummary": {
+    "weather": "",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#F2ECE1",
+      "#C83E2B"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 59.9387,
+      "lng": 30.3186
+    },
+    "distance": 800,
+    "pitch": 52,
+    "bearing": 10,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "quizzes": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0.0,
+      "caption": "1 августа 1914-го, семь вечера. Посол Пурталес, красный, с опухшими глазами, вручает Сазонову объявление войны. Сазонов: «Проклятие народов падёт на вас».",
+      "what": "Германия объявляет войну России",
+      "where": {
+        "name": "Петербург, Министерство иностранных дел у Дворцовой площади",
+        "coord": {
+          "lat": 59.9387,
+          "lng": 30.3186
+        }
+      },
+      "date": {
+        "start": "1914-08-01",
+        "precision": "day",
+        "time": "19:00"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 59.9387,
+          "lng": 30.3186
+        },
+        "distance": 800,
+        "pitch": 52,
+        "bearing": 10,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "paleologue-1921-t1",
+          "citationDetail": "p. 42–43",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "paleologue-en-1925-t1",
+          "citationDetail": "p. 48",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.1127,
+      "caption": "2 августа, три часа дня. В Георгиевском зале — Казанская икона, перед которой молился Кутузов в 1812-м. Царь клянётся не мириться, пока враг на русской земле.",
+      "what": "Манифест в Георгиевском зале и толпа на коленях",
+      "where": {
+        "name": "Петербург, Зимний дворец и Дворцовая площадь",
+        "coord": {
+          "lat": 59.9399,
+          "lng": 30.3146
+        }
+      },
+      "date": {
+        "start": "1914-08-02",
+        "precision": "day",
+        "time": "15:00"
+      },
+      "durationSec": 20,
+      "camera": {
+        "target": {
+          "lat": 59.9399,
+          "lng": 30.3146
+        },
+        "distance": 1000,
+        "pitch": 55,
+        "bearing": 120,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "paleologue-1921-t1",
+          "citationDetail": "p. 45–46",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "paleologue-en-1925-t1",
+          "citationDetail": "p. 50–52",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.2535,
+      "caption": "Конец августа 1914-го. Армия Самсонова наступает раньше срока, чтобы помочь Франции, и окружена у Сольдау. «Мы должны были принести эту жертву Франции», — говорит Сазонов.",
+      "what": "Катастрофа армии Самсонова в Восточной Пруссии",
+      "where": {
+        "name": "Сольдау (Дзялдово), Восточная Пруссия",
+        "coord": {
+          "lat": 53.2397,
+          "lng": 20.1828
+        }
+      },
+      "date": {
+        "start": "1914-08-30",
+        "precision": "day"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 53.35,
+          "lng": 20.15
+        },
+        "distance": 3000,
+        "pitch": 50,
+        "bearing": 0,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "paleologue-en-1925-t1",
+          "citationDetail": "p. 105–108",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "paleologue-1921-t1",
+          "citationDetail": "p. 106",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.3803,
+      "caption": "31 августа 1914-го царь подписывает указ: отныне столица — Петроград. Протест против всего немецкого. Палеолог ворчит: город Петра задуман западным.",
+      "what": "Петербург становится Петроградом",
+      "where": {
+        "name": "Петроград",
+        "coord": {
+          "lat": 59.9343,
+          "lng": 30.3351
+        }
+      },
+      "date": {
+        "start": "1914-08-31",
+        "precision": "day"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 59.9343,
+          "lng": 30.3351
+        },
+        "distance": 1200,
+        "pitch": 50,
+        "bearing": 300,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "paleologue-1921-t1",
+          "citationDetail": "p. 106",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "paleologue-en-1925-t1",
+          "citationDetail": "p. 108",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.4789,
+      "caption": "5 сентября 1915-го Николай II сам принимает командование армией. Ставка — в Могилёве: царю отведён губернаторский дом, штаб — в губернском правлении по соседству.",
+      "what": "Царь — Верховный главнокомандующий, Ставка в Могилёве",
+      "where": {
+        "name": "Могилёв, Ставка",
+        "coord": {
+          "lat": 53.8945,
+          "lng": 30.3326
+        }
+      },
+      "date": {
+        "start": "1915-09-05",
+        "precision": "day"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 53.8945,
+          "lng": 30.3326
+        },
+        "distance": 900,
+        "pitch": 55,
+        "bearing": 180,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "paleologue-en-1925-t2",
+          "citationDetail": "p. 69–70",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "lemke-1920",
+          "citationDetail": "с. 30",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.6056,
+      "caption": "Петроград, начало 1916-го. Еда в столице за полтора года войны подорожала почти наполовину: средняя семья из четырёх переплатила 118 рублей.",
+      "what": "Дороговизна в тылу: Петроград, 1916",
+      "where": {
+        "name": "Петроград, городская дума",
+        "coord": {
+          "lat": 59.9341,
+          "lng": 30.3297
+        }
+      },
+      "date": {
+        "start": "1916-01-15",
+        "precision": "month"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 59.9341,
+          "lng": 30.3297
+        },
+        "distance": 1000,
+        "pitch": 52,
+        "bearing": 90,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "fedorov-1916",
+          "citationDetail": "с. 35–36",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.7183,
+      "caption": "Рассвет 22 мая 1916-го: артиллерия бьёт по всему Юго-Западному фронту, проделывая проходы в проволоке. За два месяца — 8 255 офицеров и 370 153 солдата в плену.",
+      "what": "Брусиловский (Луцкий) прорыв",
+      "where": {
+        "name": "Луцк, Юго-Западный фронт",
+        "coord": {
+          "lat": 50.7472,
+          "lng": 25.3254
+        }
+      },
+      "date": {
+        "start": "1916-06-04",
+        "precision": "day"
+      },
+      "durationSec": 20,
+      "camera": {
+        "target": {
+          "lat": 50.7472,
+          "lng": 25.3254
+        },
+        "distance": 3500,
+        "pitch": 50,
+        "bearing": 270,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "brusilov-1929",
+          "citationDetail": "с. 177, 180, 187",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.8592,
+      "caption": "Ночь на 17 декабря 1916-го. Мокрый снег, мороз 2–3°. Во дворце Юсупова на Мойке заговорщики ждут Распутина, наверху граммофон крутит «Янки-дудль».",
+      "what": "Ночь во дворце Юсупова на Мойке",
+      "where": {
+        "name": "Петроград, дворец Юсуповых на Мойке",
+        "coord": {
+          "lat": 59.9295,
+          "lng": 30.299
+        }
+      },
+      "date": {
+        "start": "1916-12-30",
+        "precision": "day",
+        "time": "00:45"
+      },
+      "durationSec": 20,
+      "camera": {
+        "target": {
+          "lat": 59.9295,
+          "lng": 30.299
+        },
+        "distance": 700,
+        "pitch": 55,
+        "bearing": 330,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "purishkevich-1924",
+          "citationDetail": "с. 62, 69",
+          "certainty": "V"
+        }
+      ]
+    }
+  ],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "19 июля (1 августа) 1914 г. — Германия объявила войну России",
+      "20 июля (2 августа) 1914 г. — манифест и клятва царя в Зимнем",
+      "август 1914 г. — Восточно-Прусская операция, гибель армии Самсонова",
+      "18 (31) августа 1914 г. — Петербург переименован в Петроград",
+      "23 августа (5 сентября) 1915 г. — Николай II принял верховное командование",
+      "22 мая (4 июня) 1916 г. — начало Брусиловского прорыва",
+      "в ночь на 17 (30) декабря 1916 г. — убийство Распутина"
+    ],
+    "keyFigures": [
+      "Николай II",
+      "великий князь Николай Николаевич",
+      "А. В. Самсонов",
+      "М. В. Алексеев",
+      "А. А. Брусилов",
+      "Г. Е. Распутин",
+      "Ф. Ф. Юсупов",
+      "В. М. Пуришкевич"
+    ],
+    "terms": [
+      "Первая мировая война",
+      "Антанта",
+      "Ставка Верховного главнокомандующего",
+      "Восточно-Прусская операция",
+      "Брусиловский прорыв",
+      "дороговизна",
+      "распутинщина"
+    ],
+    "examTakeaway": "Россия вступила в войну на подъёме, но поражения 1914–1915 гг., рост цен и трудности снабжения в тылу подточили доверие к власти. Брусиловский прорыв стал крупнейшим успехом русской армии, однако не изменил хода войны, а убийство Распутина показало кризис верхов накануне 1917 г.",
+    "textbookRefs": [
+      {
+        "textbook": "История России. 1914—1945 гг. 10 класс / В. Р. Мединский, А. В. Торкунов",
+        "grade": 10,
+        "verified": false
+      }
+    ],
+    "provenance": [
+      {
+        "sourceId": "paleologue-1921-t1",
+        "citationDetail": "p. 42–46, 106",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "paleologue-en-1925-t2",
+        "citationDetail": "p. 69–70",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "lemke-1920",
+        "citationDetail": "с. 30",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "fedorov-1916",
+        "citationDetail": "с. 35",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "brusilov-1929",
+        "citationDetail": "с. 180, 187",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "purishkevich-1924",
+        "citationDetail": "с. 62, 69",
+        "certainty": "S"
+      }
+    ]
+  },
+  "date": {
+    "start": "1914-08-01",
+    "precision": "day",
+    "end": "1916-12-30"
+  },
+  "place": {
+    "name": "Петроград",
+    "coord": {
+      "lat": 59.9399,
+      "lng": 30.3146
+    }
+  },
+  "places": [
+    {
+      "id": "winter-palace",
+      "name": "Зимний дворец",
+      "coord": {
+        "lat": 59.9399,
+        "lng": 30.3146
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "foreign-ministry",
+      "name": "Министерство иностранных дел",
+      "coord": {
+        "lat": 59.9387,
+        "lng": 30.3186
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "soldau",
+      "name": "Сольдау (Дзялдово)",
+      "coord": {
+        "lat": 53.2397,
+        "lng": 20.1828
+      },
+      "kind": "city",
+      "rank": 2,
+      "emphasis": true
+    },
+    {
+      "id": "tannenberg",
+      "name": "Танненберг (Стембарк)",
+      "coord": {
+        "lat": 53.4964,
+        "lng": 20.131
+      },
+      "kind": "village",
+      "rank": 3
+    },
+    {
+      "id": "mogilev",
+      "name": "Могилёв, Ставка",
+      "coord": {
+        "lat": 53.8945,
+        "lng": 30.3326
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "lutsk",
+      "name": "Луцк",
+      "coord": {
+        "lat": 50.7472,
+        "lng": 25.3254
+      },
+      "kind": "city",
+      "rank": 2,
+      "emphasis": true
+    },
+    {
+      "id": "yusupov-palace",
+      "name": "Дворец Юсуповых на Мойке",
+      "coord": {
+        "lat": 59.9295,
+        "lng": 30.299
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "petrograd",
+      "name": "Петроград",
+      "coord": {
+        "lat": 59.9343,
+        "lng": 30.3351
+      },
+      "kind": "city",
+      "rank": 1
+    }
+  ]
+}

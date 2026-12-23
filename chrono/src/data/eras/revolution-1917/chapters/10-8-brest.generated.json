@@ -1,0 +1,389 @@
+{
+  "id": "8-brest",
+  "order": 10,
+  "title": "Учредительное и Брест",
+  "subtitle": "Разгон Учредительного собрания и Брестский мир, 1918",
+  "dateDisplay": "6 января — 26 февраля (19 января — 11 марта) 1918 г.",
+  "timelineStart": 0.763827,
+  "timelineEnd": 0.843049,
+  "mood": "winter-city",
+  "sensorySummary": {
+    "weather": "",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#F2ECE1",
+      "#C83E2B"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 59.9464,
+      "lng": 30.3769
+    },
+    "distance": 800,
+    "pitch": 55,
+    "bearing": 180,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "quizzes": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0.0,
+      "caption": "5 (18) января. Таврический открывает Свердлов, председатель — Чернов. Большинство отказывается признать власть Советов. В 4 утра матрос: «Караул устал». Двери закрылись навсегда.",
+      "what": "Учредительное собрание: один день и одна ночь",
+      "where": {
+        "name": "Таврический дворец",
+        "coord": {
+          "lat": 59.9464,
+          "lng": 30.3769
+        }
+      },
+      "date": {
+        "start": "1918-01-19",
+        "precision": "day",
+        "time": "04:00"
+      },
+      "durationSec": 20,
+      "camera": {
+        "target": {
+          "lat": 59.9464,
+          "lng": 30.3769
+        },
+        "distance": 800,
+        "pitch": 55,
+        "bearing": 180,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "decrees-1",
+          "citationDetail": "с. 323, 336",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "tyrkova-1919",
+          "citationDetail": "с. 349–352, 360",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.1887,
+      "caption": "28 января (10 февраля), Брест-Литовск. Троцкий: Россия выходит из войны, но аннексионный мир не подпишет, армия демобилизуется. Его формула — «ни мира, ни войны».",
+      "what": "«Ни мира, ни войны»",
+      "where": {
+        "name": "Брест-Литовск",
+        "coord": {
+          "lat": 52.0833,
+          "lng": 23.6553
+        }
+      },
+      "date": {
+        "start": "1918-02-10",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 52.0833,
+          "lng": 23.6553
+        },
+        "distance": 1200,
+        "pitch": 50,
+        "bearing": 40,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "brest-proceedings-1918",
+          "citationDetail": "с. 171–173",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "trotsky-mylife-2",
+          "citationDetail": "с. 111, 121",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.3585,
+      "caption": "Декрет Совнаркома: «Первый день после 31 января сего года считать не 1 февраля, а 14 февраля». Россия переходит на календарь Европы; сроки долгов сдвинуты на 13 дней.",
+      "what": "За 31 января следует 14 февраля",
+      "where": {
+        "name": "Смольный, Петроград",
+        "coord": {
+          "lat": 59.9486,
+          "lng": 30.3955
+        }
+      },
+      "date": {
+        "start": "1918-02-14",
+        "precision": "day",
+        "time": "00:00"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 59.9486,
+          "lng": 30.3955
+        },
+        "distance": 1000,
+        "pitch": 50,
+        "bearing": 250,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "decrees-1",
+          "citationDetail": "с. 404",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.4906,
+      "caption": "18 февраля немцы наступают. 23-го в ЦК Ленин: «политика революционной фразы окончена». Бухарин и Ломов против мира, Троцкий воздержался. Итог: 7 — за, 4 — против, 4 — воздержались.",
+      "what": "Бухарин и «левые коммунисты» против мира",
+      "where": {
+        "name": "Смольный, Петроград",
+        "coord": {
+          "lat": 59.9486,
+          "lng": 30.3955
+        }
+      },
+      "date": {
+        "start": "1918-02-23",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 59.9486,
+          "lng": 30.3955
+        },
+        "distance": 900,
+        "pitch": 55,
+        "bearing": 30,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "protocols-cc-1929",
+          "citationDetail": "с. 247–248, 255, 257–258",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "trotsky-mylife-2",
+          "citationDetail": "с. 110, 115",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.6604,
+      "caption": "3 марта, Брест-Литовск. Советская делегация подписывает мир без обсуждения. Земли к западу от линии выходят из-под власти России, из Карса, Ардагана и Батума уходят войска.",
+      "what": "Брестский мир подписан",
+      "where": {
+        "name": "Брест-Литовск",
+        "coord": {
+          "lat": 52.0833,
+          "lng": 23.6553
+        }
+      },
+      "date": {
+        "start": "1918-03-03",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 20,
+      "camera": {
+        "target": {
+          "lat": 52.0833,
+          "lng": 23.6553
+        },
+        "distance": 1100,
+        "pitch": 52,
+        "bearing": 300,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "brest-texts-1918",
+          "citationDetail": "с. 13, 15–16, 21",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "sokolnikov-1920",
+          "citationDetail": "л. 21–23 копии",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.8491,
+      "caption": "11 марта Совнарком отбывает из Петрограда в Москву. Кремль со средневековой стеной и золотыми куполами становится резиденцией власти; 16 марта столица перенесена «временно».",
+      "what": "Правительство уезжает в Москву",
+      "where": {
+        "name": "Москва, Кремль",
+        "coord": {
+          "lat": 55.752,
+          "lng": 37.6175
+        }
+      },
+      "date": {
+        "start": "1918-03-11",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 55.752,
+          "lng": 37.6175
+        },
+        "distance": 1000,
+        "pitch": 52,
+        "bearing": 200,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "decrees-1",
+          "citationDetail": "с. 536, 578",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "trotsky-mylife-2",
+          "citationDetail": "с. 73–74",
+          "certainty": "V"
+        }
+      ]
+    }
+  ],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "5 (18) января 1918 г. — открытие Учредительного собрания; 6 (19) января — его роспуск",
+      "14 февраля 1918 г. — первый день по новому (григорианскому) календарю",
+      "3 марта 1918 г. — Брестский мир",
+      "март 1918 г. — переезд правительства в Москву"
+    ],
+    "keyFigures": [
+      "В. И. Ленин",
+      "Л. Д. Троцкий",
+      "Н. И. Бухарин",
+      "Я. М. Свердлов",
+      "В. М. Чернов",
+      "Г. Я. Сокольников"
+    ],
+    "terms": [
+      "Учредительное собрание",
+      "Декларация прав трудящегося и эксплуатируемого народа",
+      "«Ни мира, ни войны»",
+      "«Левые коммунисты»",
+      "Брестский мир",
+      "Новый стиль (григорианский календарь)"
+    ],
+    "examTakeaway": "Распустив Учредительное собрание и подписав тяжёлый Брестский мир, большевики удержали власть и вывели Россию из мировой войны ценой огромных территорий и раскола внутри своей партии; новая власть переехала в Москву.",
+    "textbookRefs": [
+      {
+        "textbook": "История России. 1914—1945 гг. 10 класс / В. Р. Мединский, А. В. Торкунов",
+        "grade": 10,
+        "verified": false
+      }
+    ],
+    "provenance": [
+      {
+        "sourceId": "decrees-1",
+        "citationDetail": "с. 323, 336, 404, 536, 578",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "brest-texts-1918",
+        "citationDetail": "с. 13–21",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "protocols-cc-1929",
+        "citationDetail": "с. 247–258",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "brest-proceedings-1918",
+        "citationDetail": "с. 171–173",
+        "certainty": "S"
+      }
+    ]
+  },
+  "date": {
+    "start": "1918-01-19",
+    "precision": "day",
+    "end": "1918-03-11"
+  },
+  "place": {
+    "name": "Петроград",
+    "coord": {
+      "lat": 59.9343,
+      "lng": 30.3351
+    }
+  },
+  "places": [
+    {
+      "id": "tauride-palace",
+      "name": "Таврический дворец",
+      "coord": {
+        "lat": 59.9464,
+        "lng": 30.3769
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "smolny",
+      "name": "Смольный",
+      "coord": {
+        "lat": 59.9486,
+        "lng": 30.3955
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "brest-litovsk",
+      "name": "Брест-Литовск",
+      "coord": {
+        "lat": 52.0833,
+        "lng": 23.6553
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "moscow-kremlin",
+      "name": "Москва, Кремль",
+      "coord": {
+        "lat": 55.752,
+        "lng": 37.6175
+      },
+      "kind": "fortress",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "petrograd",
+      "name": "Петроград",
+      "coord": {
+        "lat": 59.9343,
+        "lng": 30.3351
+      },
+      "kind": "city",
+      "rank": 1
+    }
+  ]
+}

@@ -3,8 +3,9 @@
 import { era1812 } from './1812';
 import grounds1812 from './1812/grounds.generated.json';
 import epoch1812 from './1812/epoch.generated.json';
+import { eraRevolution1917 } from './revolution-1917';
 
-export const CARTRIDGES: Readonly<Record<string, unknown>> = { 'war-1812': era1812 };
+export const CARTRIDGES: Readonly<Record<string, unknown>> = { 'war-1812': era1812, 'revolution-1917': eraRevolution1917 };
 /** The measured ground of a cartridge's battlefields (relief files and how they were made), beside the cartridge: the schema
  *  of the cartridge itself is not touched until its owner approves the next version. */
 // One terrain survey serves both periods. Date filtering is applied when the

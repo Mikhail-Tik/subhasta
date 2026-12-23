@@ -1,0 +1,2261 @@
+[
+ {
+  "id": "rev-voice-p0-capital-2",
+  "chapterId": "p0-capital",
+  "date": {
+   "start": "1857-05-18",
+   "precision": "day"
+  },
+  "regionId": "r-1",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Либкнехт: в музее хотя бы тепло",
+  "context": "Вильгельм Либкнехт вспоминает эмигрантские годы в Лондоне: Маркс гнал молодых в новый читальный зал Британского музея. Англ. пер. Э. Унтермана (1901); русский — перевод редакции.",
+  "excerpt": {
+   "text": "Sometimes we would not have had a bite, but that would not prevent our going to the Museum—there were at least comfortable chairs to sit down on and in winter a cheering warmth—which were missing at home, if one had any \"house\" or \"home\" at all.",
+   "lang": "en",
+   "translation": {
+    "text": "Иной раз у нас не было ни куска, но это не мешало идти в Музей — там хотя бы были удобные кресла, а зимой ободряющее тепло, которых не было дома, если у кого-то вообще был «дом»",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "liebknecht-1901",
+   "citationDetail": "с. 85",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон, Британский музей",
+   "coord": {
+    "lat": 51.5194,
+    "lng": -0.1269
+   }
+  },
+  "people": [
+   "wilhelm-liebknecht",
+   "marx"
+  ]
+ },
+ {
+  "id": "rev-p0-capital-1-life",
+  "chapterId": "p0-capital",
+  "date": {
+   "start": "1867-01-15",
+   "precision": "year"
+  },
+  "regionId": "r-1",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Читальный зал под куполом",
+  "context": "Зимой зал открыт с девяти до четырёх, летом — до шести; моложе восемнадцати лет не пускают; у каждого стола — трубка с тёплой водой под ногами.",
+  "provenance": {
+   "sourceId": "bm-reading-room-1859",
+   "citationDetail": "с. XVII–XX (Preface)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон, читальный зал Британского музея",
+   "coord": {
+    "lat": 51.5194,
+    "lng": -0.1269
+   }
+  }
+ },
+ {
+  "id": "rev-voice-p0-capital-1",
+  "chapterId": "p0-capital",
+  "date": {
+   "start": "1867-07-25",
+   "precision": "day"
+  },
+  "regionId": "r-1",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Маркс: открыть «закон движения» общества",
+  "context": "Предисловие к первому изданию «Капитала», подписанное в Лондоне 25 июля 1867 г. Перевод редакции: «…и конечная цель этого сочинения — открыть экономический закон движения современного общества…»",
+  "excerpt": {
+   "text": "und es ist der letzte Endzweck dieses Werks das ökonomische Bewegungsgesetz der modernen Gesellschaft zu enthüllen",
+   "lang": "de",
+   "translation": {
+    "text": "и конечная цель этого сочинения — открыть экономический закон движения современного общества",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "marx-kapital-1867",
+   "citationDetail": "с. XI",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон",
+   "coord": {
+    "lat": 51.5074,
+    "lng": -0.1278
+   }
+  },
+  "people": [
+   "marx"
+  ]
+ },
+ {
+  "id": "rev-voice-p0-capital-3",
+  "chapterId": "p0-capital",
+  "date": {
+   "start": "1873-01-24",
+   "precision": "day"
+  },
+  "regionId": "r-1",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Маркс о русском переводе: 3000 экземпляров",
+  "context": "«Послесловие ко второму изданию» (Лондон, 24 января 1873). Маркс отмечает петербургский перевод весны 1872 г. Перевод редакции: «Превосходный русский перевод „Капитала“ вышел весной 1872 г. в Петербурге. Тираж в 3000 экземпляров уже почти разошёлся».",
+  "excerpt": {
+   "text": "Eine treffliche russische Uebersetzung des „Kapital“ erschien im Frühling 1872 zu Petersburg. Die Auflage von 3000 Exemplaren ist jetzt schon beinahe vergriffen.",
+   "lang": "de",
+   "translation": {
+    "text": "Превосходный русский перевод «Капитала» вышел весной 1872 г. в Петербурге. Тираж в 3000 экземпляров уже почти разошёлся",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "marx-kapital-1883",
+   "citationDetail": "с. XV",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон",
+   "coord": {
+    "lat": 51.5074,
+    "lng": -0.1278
+   }
+  },
+  "people": [
+   "marx"
+  ]
+ },
+ {
+  "id": "rev-voice-p1-empire-1",
+  "chapterId": "p0-capital",
+  "date": {
+   "start": "1881-03-13",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "«Слава Богу, я уцелел, но вот!..»",
+  "context": "Обвинительный акт по делу 1 марта 1881 г., прочитанный в Особом присутствии Сената: что сказал Александр II после первого взрыва, указывая на раненых казака и мальчика, и что ответил Рысаков.",
+  "excerpt": {
+   "text": "…изволил сказать: „Слава Богу, я уцелел, но вот!..“ указывая при этом на лежавшего около кареты раненого казака и тут же кричавшего от боли раненого мальчика. Услыхав слова Государя, Рысаков сказал: „Еще слава ли Богу?“",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "delo-1-marta-1881",
+   "citationDetail": "с. 11",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петербург, набережная Екатерининского канала",
+   "coord": {
+    "lat": 59.94,
+    "lng": 30.3288
+   }
+  },
+  "people": [
+   "alexander-ii",
+   "rysakov"
+  ]
+ },
+ {
+  "id": "rev-p1-empire-1-life",
+  "chapterId": "p0-capital",
+  "date": {
+   "start": "1881-03-13",
+   "precision": "day",
+   "time": "14:15"
+  },
+  "regionId": "petersburg",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Второй взрыв на канале",
+  "context": "За каретой, в двух саженях, ехал в санях полицмейстер Дворжицкий; после второго взрыва площадь на миг закрыла завеса дыма и снега.",
+  "provenance": {
+   "sourceId": "delo-1-marta-1881",
+   "citationDetail": "с. 10–12",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петербург, набережная Екатерининского канала",
+   "coord": {
+    "lat": 59.94,
+    "lng": 30.3288
+   }
+  }
+ },
+ {
+  "id": "rev-voice-p0-capital-4",
+  "chapterId": "p0-capital",
+  "date": {
+   "start": "1883-03-14",
+   "precision": "day"
+  },
+  "regionId": "r-1",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Энгельс: «величайший ум… перестал мыслить»",
+  "context": "Письмо Ф. Энгельса В. Либкнехту в день смерти Маркса, в англ. переводе по книге Либкнехта (1901); русский — перевод редакции: «Величайший ум второй половины нашего века перестал мыслить».",
+  "excerpt": {
+   "text": "Lenchen called me upstairs; he was half asleep, and when I came up he was wrapped wholly in sleep—but eternally. The greatest mind of the second half of our century had ceased to think.",
+   "lang": "en",
+   "translation": {
+    "text": "Ленхен позвала меня наверх; он был в полусне, а когда я поднялся, он спал уже совсем — но навеки. Величайший ум второй половины нашего века перестал мыслить",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "liebknecht-1901",
+   "citationDetail": "с. 45",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон, Мейтленд-парк-роуд, 41",
+   "coord": {
+    "lat": 51.5487,
+    "lng": -0.1556
+   }
+  },
+  "people": [
+   "engels",
+   "marx",
+   "wilhelm-liebknecht"
+  ]
+ },
+ {
+  "id": "rev-p1-empire-2-life",
+  "chapterId": "p1-empire",
+  "date": {
+   "start": "1891-05-31",
+   "precision": "day",
+   "time": "12:00"
+  },
+  "regionId": "r-17",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Первый камень Транссиба",
+  "context": "Около 8000 вёрст от Москвы до Владивостока или Порт-Артура: 10 суток, 114 руб. первым классом скорого поезда со спальным местом, 74 — вторым, 51 — третьим (почтовым).",
+  "provenance": {
+   "sourceId": "guide-siberian-1900",
+   "citationDetail": "с. 48, 78",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Владивосток",
+   "coord": {
+    "lat": 43.1155,
+    "lng": 131.8855
+   }
+  }
+ },
+ {
+  "id": "rev-p1-empire-3-life",
+  "chapterId": "p1-empire",
+  "date": {
+   "start": "1896-05-26",
+   "precision": "day",
+   "time": "07:00"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Коронация в Успенском соборе",
+  "context": "Помост к собору устлан красным сукном, около 800 волостных старшин стоят вдоль него; на трибунах — светлые платья дам, на колокольне Ивана Великого — народ.",
+  "provenance": {
+   "sourceId": "koronatsionny-sbornik-1899",
+   "citationDetail": "с. 243–244 и след. (л. 384–386 копии)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва, Кремль, Соборная площадь",
+   "coord": {
+    "lat": 55.7509,
+    "lng": 37.6171
+   }
+  }
+ },
+ {
+  "id": "rev-voice-p1-empire-2",
+  "chapterId": "p1-empire",
+  "date": {
+   "start": "1896-05-30",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Кружка из царского узелка",
+  "context": "Официальный «Коронационный сборник» (1899) описывает гостинец народного праздника на Ходынском поле — эмалевую кружку, которую получил бы каждый пришедший. Через абзац — о давке.",
+  "excerpt": {
+   "text": "…кружка — емкостью в два стакана, металлическая, эмалированная, с позолотой, украшенная по белому полю голубым и коричневым орнаментом в русском стиле; с одной стороны кружки — вензеля Их Величеств под Императорскою короною и год Коронации, с другой — Государственный герб.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "koronatsionny-sbornik-1899",
+   "citationDetail": "с. 322–323",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва, Ходынское поле",
+   "coord": {
+    "lat": 55.7896,
+    "lng": 37.5314
+   }
+  },
+  "people": [
+   "nicholas-ii",
+   "alexandra-feodorovna"
+  ]
+ },
+ {
+  "id": "rev-p1-empire-4-life",
+  "chapterId": "p1-empire",
+  "date": {
+   "start": "1896-05-30",
+   "precision": "day",
+   "time": "06:00"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Ходынка",
+  "context": "Гостинцы завязывали в платок с рисунками Кремля и государственного герба; в трёх театрах поля шли «Руслан и Людмила», «Конёк-Горбунок» и «Ермак Тимофеевич», в четвёртом — звери Дурова.",
+  "provenance": {
+   "sourceId": "koronatsionny-sbornik-1899",
+   "citationDetail": "с. 321–324",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва, Ходынское поле",
+   "coord": {
+    "lat": 55.7896,
+    "lng": 37.5314
+   }
+  }
+ },
+ {
+  "id": "rev-voice-p1-empire-3",
+  "chapterId": "p1-empire",
+  "date": {
+   "start": "1897-01-14",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Витте: к бумажным деньгам привыкли, как к болезни",
+  "context": "С. Ю. Витте, министр финансов, в «Воспоминаниях» о сопротивлении золотой реформе 1897 г.: со времён Крымской войны Россия жила на кредитных билетах.",
+  "excerpt": {
+   "text": "Все привыкли к бумажно-денежному обращению, как люди привыкают к некоторым хроническим болезням, хотя понемногу и ведущим к полному расстройству организма.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "witte-1923",
+   "citationDetail": "с. 75",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  },
+  "people": [
+   "witte"
+  ]
+ },
+ {
+  "id": "rev-voice-p1-empire-4",
+  "chapterId": "p1-empire",
+  "date": {
+   "start": "1903-07-30",
+   "precision": "day"
+  },
+  "regionId": "r-4",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Крупская: съезд в мучном складе",
+  "context": "Н. К. Крупская, секретарь «Искры», вспоминает, как начинался II съезд РСДРП в Брюсселе летом 1903 г., прежде чем его перенесли в Лондон.",
+  "excerpt": {
+   "text": "Со съездом переконспирировали. Бельгийская партия придумала для-ради конспирации устроить съезд в громадном мучном складе. Своим вторжением мы поразили не только крыс, но и полисменов.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "krupskaya-1926",
+   "citationDetail": "с. 89",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Брюссель",
+   "coord": {
+    "lat": 50.8503,
+    "lng": 4.3517
+   }
+  },
+  "people": [
+   "krupskaya",
+   "lenin"
+  ]
+ },
+ {
+  "id": "rev-voice-1-japan-1",
+  "chapterId": "1-japan",
+  "date": {
+   "start": "1904-02-09",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Царь: «оглушительные крики ура!»",
+  "context": "Запись Николая II на другой день после ночной атаки на Порт-Артур (27 января ст. ст.): молебен в соборе Зимнего дворца и первые дни военного подъёма в столице.",
+  "excerpt": {
+   "text": "В 4 часа был выход в Собор через переполненные залы к молебну. На возвратном пути были оглушительные крики ура! Вообще отовсюду трогательные проявления единодушного подъема духа и негодования против дерзости японцев.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "nicholas-diary-1991",
+   "citationDetail": "с. 137 (запись 27 января 1904 г. ст. ст.)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Зимний дворец, Петербург",
+   "coord": {
+    "lat": 59.9399,
+    "lng": 30.3146
+   }
+  },
+  "people": [
+   "nicholas-ii"
+  ]
+ },
+ {
+  "id": "rev-voice-1-japan-2",
+  "chapterId": "1-japan",
+  "date": {
+   "start": "1904-04-13",
+   "precision": "day"
+  },
+  "regionId": "r-5",
+  "lens": "literature",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "«9.43 — взрыв на “Петропавловске”. 9.44 — всё кончено»",
+  "context": "В. И. Семёнов с крейсера «Диана» видит гибель флагмана и по штурманской привычке записывает время. Перевод редакции: «Увидев взрыв, я машинально взглянул на часы и записал в книжку: “9.43. — Взрыв на «Петропавловске»”; и затем: “9.44. — Всё кончено”».",
+  "excerpt": {
+   "text": "When I saw the explosion, I mechanically looked at my watch, and then wrote in my note-book: “9.43.—Explosion on board Petropavlovsk”; and then: “9.44.—All over.”",
+   "lang": "en",
+   "translation": {
+    "text": "Увидев взрыв, я машинально взглянул на часы и записал в книжку: “9.43. — Взрыв на «Петропавловске»”; и затем: “9.44. — Всё кончено”",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "semenoff-rasplata-1909",
+   "citationDetail": "с. 111",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Внешний рейд Порт-Артура",
+   "coord": {
+    "lat": 38.77,
+    "lng": 121.28
+   }
+  },
+  "people": [
+   "semenov-vladimir",
+   "makarov"
+  ]
+ },
+ {
+  "id": "rev-voice-2-1905-1",
+  "chapterId": "2-1905",
+  "date": {
+   "start": "1905-01-22",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "literature",
+  "kind": "official",
+  "form": "record",
+  "headline": "Петиция рабочих: «только два пути»",
+  "context": "Конец петиции, с которой рабочие Петербурга шли 9 января к Зимнему дворцу за Г. А. Гапоном. Текст по берлинской брошюре 1905 г.; орфография осовременена, форма «итти» сохранена.",
+  "excerpt": {
+   "text": "Нам некуда дальше итти и незачем. У нас только два пути: или к свободе и счастью, или в могилу. Укажи, Государь, любой из них, — мы пойдем по нему беспрекословно, хотя бы это и был путь смерти.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "krov-voskr-berlin-1905",
+   "citationDetail": "с. 12",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Нарвские ворота, Петербург",
+   "coord": {
+    "lat": 59.9017,
+    "lng": 30.2745
+   }
+  },
+  "people": [
+   "gapon",
+   "nicholas-ii"
+  ]
+ },
+ {
+  "id": "rev-2-1905-1-life",
+  "chapterId": "2-1905",
+  "date": {
+   "start": "1905-01-22",
+   "precision": "day",
+   "time": "11:00"
+  },
+  "regionId": "petersburg",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Кровавое воскресенье: шествие к Зимнему дворцу",
+  "context": "Петиция просила восьмичасового рабочего дня и платы чернорабочим и женщинам «до 1 рубля в день»; впереди несли белый флаг с надписью «Солдаты! Не стреляйте в народ» (брошюра, с. 7; Гуревич, с. 60).",
+  "provenance": {
+   "sourceId": "krov-voskr-berlin-1905",
+   "citationDetail": "с. 5–7, 12, 14",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Нарвские ворота, Петербург",
+   "coord": {
+    "lat": 59.9017,
+    "lng": 30.2745
+   }
+  }
+ },
+ {
+  "id": "rev-voice-1-japan-3",
+  "chapterId": "2-1905",
+  "date": {
+   "start": "1905-08-30",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "geopolitics",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "«Нам нужна маленькая победоносная война»",
+  "context": "Витте вспоминает, чьей политике следовали правые газеты, звавшие к войне с Японией: этими словами, по его записи, министр внутренних дел В. К. Плеве (убит в 1904 г.) объяснял, зачем России война. Свидетельство одного мемуариста.",
+  "excerpt": {
+   "text": "Правые газеты, которые все время натравляли Россию на Японию, следуя политике Плеве, который говорил: «нам нужна маленькая победоносная война, чтобы удержать Россию от революции», само собой разумеется, начали говорить в свое оправдание, что не следовало заключать мира",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "witte-vosp-1923-t1",
+   "citationDetail": "с. 388",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петербург",
+   "coord": {
+    "lat": 59.94,
+    "lng": 30.31
+   }
+  },
+  "people": [
+   "witte",
+   "plehve"
+  ]
+ },
+ {
+  "id": "rev-voice-1-japan-4",
+  "chapterId": "2-1905",
+  "date": {
+   "start": "1905-08-30",
+   "precision": "day"
+  },
+  "regionId": "r-6",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Витте Комуре: «здесь нет победителей»",
+  "context": "Портсмут, август 1905 г. На заседаниях говорили только Витте и японский министр Комура; Витте держался так, будто в Маньчжурии случилось «небольшое несчастье и только».",
+  "excerpt": {
+   "text": "Я все время выражал свои суждения так, что однажды вызвал у Комуры восклицание: «Вы говорите постоянно так, как победитель», на это я ему ответил: «здесь нет победителей, а потому нет и побежденных».",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "witte-vosp-1923-t1",
+   "citationDetail": "с. 343",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Портсмут",
+   "coord": {
+    "lat": 43.08,
+    "lng": -70.74
+   }
+  },
+  "people": [
+   "witte",
+   "komura"
+  ]
+ },
+ {
+  "id": "rev-voice-2-1905-2",
+  "chapterId": "2-1905",
+  "date": {
+   "start": "1905-10-30",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Царь: «голова стала тяжелой»",
+  "context": "Петергоф, 17 октября 1905 г. Запись Николая II в день, когда он подписал манифест, обещавший свободы и законодательную Думу.",
+  "excerpt": {
+   "text": "Сидели и разговаривали, ожидая приезда Витте. Подписал манифест в 5 час. После такого дня голова стала тяжелой и мысли стали путаться. Господи, помоги нам, усмири Россию.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "nicholas-diary-1991",
+   "citationDetail": "с. 239 (запись 17 октября 1905 г. ст. ст.)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петергоф",
+   "coord": {
+    "lat": 59.885,
+    "lng": 29.935
+   }
+  },
+  "people": [
+   "nicholas-ii",
+   "witte"
+  ]
+ },
+ {
+  "id": "rev-voice-2-1905-3",
+  "chapterId": "2-1905",
+  "date": {
+   "start": "1905-10-31",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "literature",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Троцкий рвёт манифест с балкона университета",
+  "context": "18 октября 1905 г., Васильевский остров: речь Троцкого перед толпой у университета на следующий день после манифеста. Запись речи — в его книге «1905».",
+  "excerpt": {
+   "text": "А царский манифест — смотрите — это простой лист бумаги. Вот он перед вами, а вот он скомканный у меня в кулаке. Сегодня его дали, а завтра отнимут и порвут на клочки, как я теперь рву эту бумажную свободу на ваших глазах!",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "trotsky-1905-1922",
+   "citationDetail": "с. 113",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петербургский университет",
+   "coord": {
+    "lat": 59.9418,
+    "lng": 30.299
+   }
+  },
+  "people": [
+   "trotsky"
+  ]
+ },
+ {
+  "id": "rev-voice-2-1905-4",
+  "chapterId": "2-1905",
+  "date": {
+   "start": "1905-12-30",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Пресня: «в минуту до пяти орудийных выстрелов»",
+  "context": "Утро 17 (30) декабря 1905 г.: Семёновский полк окружил Пресню. Воспоминания З. Доссэра, члена Московского комитета большевиков, ночевавшего на Пресне.",
+  "excerpt": {
+   "text": "Около 7-ми час. утра я проснулся от непрерывного хлопанья дверей, как мне показалось. Это началась бомбардировка пушками Пресни с трех сторон — от Кудрина и Ваганьковского кладбища и гаубичной батареей из Дорогомилова.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "dekabr-presnya-1924",
+   "citationDetail": "с. 19",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Пресня, Москва",
+   "coord": {
+    "lat": 55.757,
+    "lng": 37.556
+   }
+  },
+  "people": [
+   "dosser"
+  ]
+ },
+ {
+  "id": "rev-voice-3-duma-1",
+  "chapterId": "3-duma",
+  "date": {
+   "start": "1906-05-10",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Косоворотки у трона",
+  "context": "Министр финансов Коковцов вспоминает, как выглядел Георгиевский зал в день тронной речи 27 апреля 1906 г. Записано в эмиграции, опубликовано в Париже в 1933 г.",
+  "excerpt": {
+   "text": "[…] По левой стороне, в буквальном смысле слова, толпились члены Государственной Думы и среди них — ничтожное количество людей во фраках и сюртуках, подавляющее же количество их… было составлено из членов Думы в рабочих блузах, рубашках-косоворотках, а за ними толпа крестьян в самых разнообразных костюмах […]",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "kokovtsov-1933-t1",
+   "citationDetail": "т. I, с. 173 (лист PDF 173, сверено по изображению); орфография осовременена, пропуск отмечен «…»",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Зимний дворец, Георгиевский зал",
+   "coord": {
+    "lat": 59.9399,
+    "lng": 30.3146
+   }
+  },
+  "people": [
+   "kokovtsov"
+  ]
+ },
+ {
+  "id": "rev-voice-3-duma-2",
+  "chapterId": "3-duma",
+  "date": {
+   "start": "1906-07-22",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "«Свершилось!» — дневник царя",
+  "context": "Запись Николая II в Петергофе 9 (22) июля 1906 г., в день роспуска I Думы. За два дня до этого он подписал указ, накануне назначил Столыпина председателем Совета министров.",
+  "excerpt": {
+   "text": "Свершилось! Дума сегодня закрыта. За завтраком после обедни заметны были у многих вытянувшиеся лица.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "nicholas-diary-1991",
+   "citationDetail": "с. 263 (лист PDF 265, сверено по изображению)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петергоф",
+   "coord": {
+    "lat": 59.8863,
+    "lng": 29.9086
+   }
+  },
+  "people": [
+   "nicholas-ii"
+  ]
+ },
+ {
+  "id": "rev-3-duma-3-life",
+  "chapterId": "3-duma",
+  "date": {
+   "start": "1906-11-22",
+   "precision": "day"
+  },
+  "regionId": "r-18",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Указ 9 ноября и путь за Урал",
+  "context": "На переселенческих пунктах больших станций и пристаней порция скоромных или постных щей стоит 4 коп., детям до 3 лет молоко и белый хлеб — бесплатно; пароход от Омска до Павлодара — 3 р. 20 к. со взрослого (справочная книжка 1913 г., с. 17).",
+  "provenance": {
+   "sourceId": "chernyshev-1911",
+   "citationDetail": "с. V; л. 9 копии",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Омск, пристань на Иртыше",
+   "coord": {
+    "lat": 54.9885,
+    "lng": 73.3242
+   }
+  }
+ },
+ {
+  "id": "rev-voice-3-duma-3",
+  "chapterId": "3-duma",
+  "date": {
+   "start": "1911-09-14",
+   "precision": "day"
+  },
+  "regionId": "r-7",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "«Точно от хлопушки»",
+  "context": "Коковцов прощается с супругами Афанасьевыми в последнем ряду кресел Киевского театра во втором антракте 1 (14) сентября 1911 г. Через пять дней Столыпин умер, Коковцов возглавил Совет министров.",
+  "excerpt": {
+   "text": "Едва я успел наклониться к М-м Афанасьевой и сказал ей несколько слов на прощанье, как раздались два глухих выстрела, точно от хлопушки.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "kokovtsov-1933-t1",
+   "citationDetail": "т. I, с. 477 (лист PDF 477, сверено по изображению); орфография осовременена",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Киев, городской театр",
+   "coord": {
+    "lat": 50.4458,
+    "lng": 30.5133
+   }
+  },
+  "people": [
+   "kokovtsov",
+   "stolypin"
+  ]
+ },
+ {
+  "id": "rev-voice-3-duma-4",
+  "chapterId": "3-duma",
+  "date": {
+   "start": "1912-04-17",
+   "precision": "day"
+  },
+  "regionId": "r-8",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "«Нас сжали»: рабочий с Лены",
+  "context": "Показание раненого рабочего В. А. Маслова о том, почему бастовали и зачем шли 4 (17) апреля 1912 г. к Надеждинскому прииску. Маслов неграмотен, прошение за него написал кто-то из товарищей.",
+  "excerpt": {
+   "text": "В прошениях наших мы просили увеличить паек семейным и заявляли, что никто нас не подговаривал прекращать работу, а забастовали мы только потому, что нас «сжали»: «Пикнуть не стало возможности, жалованья меньше стало, обращались с нами по-собачьи».",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "lena-1925",
+   "citationDetail": "с. 85 (лист 164, сверено по изображению)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Ленские прииски, Бодайбо",
+   "coord": {
+    "lat": 57.8506,
+    "lng": 114.193
+   }
+  },
+  "people": [
+   "maslov-va"
+  ]
+ },
+ {
+  "id": "rev-3-duma-6-life",
+  "chapterId": "3-duma",
+  "date": {
+   "start": "1912-04-17",
+   "precision": "day"
+  },
+  "regionId": "r-8",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Ленский расстрел",
+  "context": "Стачка началась 29 февраля из-за мяса: в казармах сварили суп из куска конины, рабочие жаловались, что их «опоганили», и просили закрыть винные лавки на время стачки (доклад сенатора Манухина, с. 198).",
+  "provenance": {
+   "sourceId": "lena-1925",
+   "citationDetail": "с. 85–86, 172, 198",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Бодайбо, Ленские золотые прииски",
+   "coord": {
+    "lat": 57.8506,
+    "lng": 114.193
+   }
+  }
+ },
+ {
+  "id": "rev-voice-4-war-1",
+  "chapterId": "4-war",
+  "date": {
+   "start": "1914-08-02",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "arts",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Площадь на коленях",
+  "context": "Французский посол Палеолог выходит из Зимнего на Дворцовую площадь 2 августа 1914 г., после манифеста о войне. Он был единственным иностранцем на церемонии. Перевод редакции.",
+  "excerpt": {
+   "text": "J'arrive enfin à la place du Palais d'hiver, où une multitude innombrable se presse avec des drapeaux, des bannières, des icones, des portraits du tsar. L'empereur paraît au balcon. Instantanément, tout le monde s'agenouille et entonne l'hymne russe.",
+   "lang": "fr",
+   "translation": {
+    "text": "Наконец я выхожу на площадь Зимнего дворца, где теснится несметная толпа с флагами, хоругвями, иконами, портретами царя. Император появляется на балконе. В тот же миг все опускаются на колени и запевают русский гимн.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "paleologue-1921-t1",
+   "citationDetail": "t. 1, p. 46 (лист 63, сверено по изображению). Перевод редакции: «Наконец я выхожу на площадь Зимнего дворца, где теснится несметная толпа с флагами, хоругвями, иконами, портретами царя. Император появляется на балконе. В тот же миг все становятся на колени и запевают русский гимн».",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Дворцовая площадь",
+   "coord": {
+    "lat": 59.9392,
+    "lng": 30.3156
+   }
+  },
+  "people": [
+   "paleologue",
+   "nicholas-ii"
+  ]
+ },
+ {
+  "id": "rev-voice-4-war-2",
+  "chapterId": "4-war",
+  "date": {
+   "start": "1916-01-15",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Еда подорожала на 49%",
+  "context": "Доклад председателя городской финансовой комиссии М. П. Федорова Петроградской думе, 1916 г.: индекс цен на продукты в столице от июля 1914 до декабря 1915 г.",
+  "excerpt": {
+   "text": "Таким образом стоимость питания в Петрограде за время войны можно считать вздорожавшей на 49%.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "fedorov-1916",
+   "citationDetail": "с. 35 (лист 40, сверено по изображению); орфография осовременена; в источнике фраза набрана курсивом",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  },
+  "people": [
+   "fedorov-mp"
+  ]
+ },
+ {
+  "id": "rev-4-war-6-life",
+  "chapterId": "4-war",
+  "date": {
+   "start": "1916-01-15",
+   "precision": "month"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Дороговизна в тылу: Петроград, 1916",
+  "context": "Цены: рожь за 18 месяцев войны подорожала на 69,9%, крупа ядрица — на 62%, соль русская крупная — на 138,1%; цветная капуста — до 450% (доклад Федорова, с. 35–36).",
+  "provenance": {
+   "sourceId": "fedorov-1916",
+   "citationDetail": "с. 35–36",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград, городская дума",
+   "coord": {
+    "lat": 59.9341,
+    "lng": 30.3297
+   }
+  }
+ },
+ {
+  "id": "rev-voice-4-war-3",
+  "chapterId": "4-war",
+  "date": {
+   "start": "1916-06-04",
+   "precision": "day"
+  },
+  "regionId": "r-10",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Пушки как оркестр",
+  "context": "Брусилов объясняет, как строилась артиллерийская атака на рассвете 22 мая (4 июня) 1916 г. Воспоминания написаны в 1920-е гг., изданы в Москве в 1929 г.",
+  "excerpt": {
+   "text": "Роль начальника артиллерии, как из этого видно, имеет громадное значение, и он, как капельмейстер в оркестре, должен дирижировать этим огнем, для чего телефонная связь между ним и артиллерийскими группами должна быть чрезвычайно прочно устроена, дабы она не могла быть прервана во время боя.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "brusilov-1929",
+   "citationDetail": "с. 180 (лист 183, сверено по изображению)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Юго-Западный фронт, Луцк",
+   "coord": {
+    "lat": 50.7472,
+    "lng": 25.3254
+   }
+  },
+  "people": [
+   "brusilov"
+  ]
+ },
+ {
+  "id": "rev-voice-4-war-4",
+  "chapterId": "4-war",
+  "date": {
+   "start": "1916-12-30",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "literature",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "«Янки-дудль» на Мойке",
+  "context": "Депутат Пуришкевич, один из заговорщиков, ждёт с великим князем Дмитрием Павловичем наверху дворца Юсупова приезда Распутина в ночь на 17 (30) декабря 1916 г. Дневник издан в Риге в 1924 г.",
+  "excerpt": {
+   "text": "Поручик С. кинулся к граммофону, и через несколько секунд раздался звук американского марша „янки-дудль“, который и посейчас, по временам, преследует меня.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "purishkevich-1924",
+   "citationDetail": "с. 69 (лист 96, сверено по изображению); орфография осовременена",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Дворец Юсуповых на Мойке",
+   "coord": {
+    "lat": 59.9295,
+    "lng": 30.299
+   }
+  },
+  "people": [
+   "purishkevich",
+   "dmitry-pavlovich",
+   "rasputin"
+  ]
+ },
+ {
+  "id": "rev-voice-5-february-1",
+  "chapterId": "5-february",
+  "date": {
+   "start": "1917-03-08",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Британский посол: очереди у булочных",
+  "context": "Посол Великобритании Джордж Бьюкенен вернулся в Петроград из Финляндии 11 марта и записал, с чего начались волнения. Перевод редакции: «Но им нужен был хлеб, и многие, простояв часами в очередях у булочных, так ничего и не получили».",
+  "excerpt": {
+   "text": "But they wanted bread, and many of them, after waiting for hours in the queues outside the bakers' shops, had been unable to get any.",
+   "lang": "en",
+   "translation": {
+    "text": "Но им нужен был хлеб, и многие, простояв часами в очередях у булочных, так ничего и не получили",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "buchanan-mission-2-1923",
+   "citationDetail": "vol. 2, p. 58",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград",
+   "coord": {
+    "lat": 59.9386,
+    "lng": 30.3141
+   }
+  },
+  "people": [
+   "buchanan"
+  ]
+ },
+ {
+  "id": "rev-voice-5-february-2",
+  "chapterId": "5-february",
+  "date": {
+   "start": "1917-03-12",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "literature",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Суханов: солдаты на табуретках",
+  "context": "Первое заседание Петроградского совета, вечер 27 февраля, Таврический дворец. Солдатские делегаты рассказывают, что было в их полках.",
+  "excerpt": {
+   "text": "Встав на табуретку, с винтовкой в руках, волнуясь и запинаясь, напрягая все силы, чтобы связно сказать несколько порученных фраз… один за другим рассказывали солдатские делегаты о том, что происходило в их частях.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "sukhanov-zapiski-1-1919",
+   "citationDetail": "с. 98",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Таврический дворец",
+   "coord": {
+    "lat": 59.9481,
+    "lng": 30.3745
+   }
+  },
+  "people": [
+   "sukhanov"
+  ]
+ },
+ {
+  "id": "rev-voice-5-february-4",
+  "chapterId": "5-february",
+  "date": {
+   "start": "1917-03-14",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Приказ № 1: без «благородия» и без «ты»",
+  "context": "Приказ Петроградского совета по гарнизону от 1 марта 1917 г., по № 3 «Известий Петроградского совета»; Суханов перепечатал его полностью.",
+  "excerpt": {
+   "text": "Равным образом отменяется титулование офицеров: ваше превосходительство, благородие и т. п., и заменяется обращением: господин генерал, господин полковник и т. д.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "sukhanov-zapiski-1-1919",
+   "citationDetail": "с. 199, примеч.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Таврический дворец",
+   "coord": {
+    "lat": 59.9481,
+    "lng": 30.3745
+   }
+  },
+  "people": [
+   "sokolov-nd"
+  ]
+ },
+ {
+  "id": "rev-voice-5-february-3",
+  "chapterId": "5-february",
+  "date": {
+   "start": "1917-03-15",
+   "precision": "day"
+  },
+  "regionId": "r-11",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "«Надеюсь, вы поймете чувства отца»",
+  "context": "Псков, салон-вагон царского поезда, около 22–23 часов 2 марта. Гучков закончил говорить; Шульгин записывает ответ Николая II.",
+  "excerpt": {
+   "text": "— Я принял решение отречься от престола... До трех часов сегодняшнего дня я думал, что могу отречься в пользу сына, Алексея. Но к этому времени я переменил решение в пользу брата Михаила... Надеюсь, вы поймете чувства отца...",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "shulgin-dni-1925",
+   "citationDetail": "с. 177",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Псков",
+   "coord": {
+    "lat": 57.8128,
+    "lng": 28.3498
+   }
+  },
+  "people": [
+   "nicholas-ii",
+   "guchkov",
+   "shulgin"
+  ]
+ },
+ {
+  "id": "rev-voice-6-train-1",
+  "chapterId": "6-train",
+  "date": {
+   "start": "1917-04-04",
+   "precision": "day"
+  },
+  "regionId": "r-12",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Условия Платтена: вагон без контроля",
+  "context": "Письменные условия, переданные Фрицем Платтеном германскому посольству в Берне; подписаны «Берн — Цюрих. 4 апреля 1917 г.».",
+  "excerpt": {
+   "text": "Сношения с германскими властями и чиновниками ведутся исключительно и только Платтеном. Без его разрешения никто не в праве входить в вагон. За вагоном признается право экстерриториальности.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "lenin-works-2ed-t20-1932",
+   "citationDetail": "с. 605, пп. 2–3",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Берн",
+   "coord": {
+    "lat": 46.948,
+    "lng": 7.4474
+   }
+  },
+  "people": [
+   "platten",
+   "lenin"
+  ]
+ },
+ {
+  "id": "rev-6-train-1-life",
+  "chapterId": "6-train",
+  "date": {
+   "start": "1917-04-08",
+   "precision": "day"
+  },
+  "regionId": "r-19",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Вагон эмигрантов через Германию",
+  "context": "Платтен брался снабдить пассажиров железнодорожными билетами «по ценам нормального тарифа»; выходить из вагона в пути не мог никто (условия Платтена, п. 5–6, с. 605).",
+  "provenance": {
+   "sourceId": "lenin-works-2ed-t20-1932",
+   "citationDetail": "с. 73–74, 605, 718",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Цюрих — Германия — Засниц",
+   "coord": {
+    "lat": 47.3779,
+    "lng": 8.5403
+   }
+  }
+ },
+ {
+  "id": "rev-voice-6-train-2",
+  "chapterId": "6-train",
+  "date": {
+   "start": "1917-04-17",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "literature",
+  "kind": "official",
+  "form": "record",
+  "headline": "Апрельские тезисы: «Не парламентарная республика»",
+  "context": "Пятый из десяти тезисов, прочитанных Лениным 4 (17) апреля и напечатанных в «Правде» 7 (20) апреля в статье «О задачах пролетариата в данной революции».",
+  "excerpt": {
+   "text": "Не парламентарная республика, — возвращение к ней от С. Р. Д. было бы шагом назад, — а республика Советов Рабочих, Батрацких и Крестьянских Депутатов по всей стране, снизу до верху.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "lenin-works-2ed-t20-1932",
+   "citationDetail": "с. 88",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Таврический дворец",
+   "coord": {
+    "lat": 59.9481,
+    "lng": 30.3745
+   }
+  },
+  "people": [
+   "lenin"
+  ]
+ },
+ {
+  "id": "rev-6-train-3-life",
+  "chapterId": "6-train",
+  "date": {
+   "start": "1917-04-17",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Апрельские тезисы",
+  "context": "Ленин занял дворец балерины Кшесинской; проезжая днём на острова, британский посол видел, как он или его сторонники говорят с балкона к толпе (Бьюкенен, p. 116).",
+  "provenance": {
+   "sourceId": "lenin-works-2ed-t20-1932",
+   "citationDetail": "с. 87–89, 640, 718",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград, Таврический дворец",
+   "coord": {
+    "lat": 59.9481,
+    "lng": 30.3745
+   }
+  }
+ },
+ {
+  "id": "rev-voice-6-train-3",
+  "chapterId": "6-train",
+  "date": {
+   "start": "1917-04-20",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "arts",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Посол видит Ленина на балконе",
+  "context": "Бьюкенен о весне 1917 г. Перевод редакции: «…он без разрешения… водворился во дворце известной танцовщицы Кшесинской, и, проезжая днём на острова, мы иногда видели, как он или кто-то из его сторонников говорит с балкона к толпе».",
+  "excerpt": {
+   "text": "He installed himself, without permission and without the Government taking any steps to prevent him, in the palace of the well-known danseuse, Kchessinskaia, and as we drove to the islands in the afternoon we sometimes saw him or one of his followers addressing a crowd from the balcony.",
+   "lang": "en",
+   "translation": {
+    "text": "…он без разрешения… водворился во дворце известной танцовщицы Кшесинской, и, проезжая днём на острова, мы иногда видели, как он или кто-то из его сторонников говорит с балкона к толпе",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "buchanan-mission-2-1923",
+   "citationDetail": "vol. 2, p. 116",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Особняк Кшесинской",
+   "coord": {
+    "lat": 59.9535,
+    "lng": 30.3283
+   }
+  },
+  "people": [
+   "buchanan",
+   "lenin"
+  ]
+ },
+ {
+  "id": "rev-voice-6-train-4",
+  "chapterId": "6-train",
+  "date": {
+   "start": "1917-09-22",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Троцкий: «призрак Керенского»",
+  "context": "Заседание Петроградского совета 9 (22) сентября 1917 г. Троцкий, только что вышедший из тюрьмы, — о старом президиуме, в который по-прежнему входит Керенский.",
+  "excerpt": {
+   "text": "Мы были глубоко убеждены, — заявил Троцкий, — ... что Керенский в составе президиума состоять не может. Мы заблуждались. Сейчас между Даном и Чхеидзе сидит призрак Керенского...",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "trotsky-history-2-1933",
+   "citationDetail": "с. 336",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград",
+   "coord": {
+    "lat": 59.9386,
+    "lng": 30.3141
+   }
+  },
+  "people": [
+   "trotsky",
+   "kerensky",
+   "chkheidze"
+  ]
+ },
+ {
+  "id": "rev-voice-7-october-1",
+  "chapterId": "7-october",
+  "date": {
+   "start": "1917-11-07",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Гиппиус пишет при огарке: «Электричество погасло»",
+  "context": "Дневник 25 октября (7 ноября) 1917 г., квартира на Сергиевской, рядом с казармами. Пока министры сидят в Зимнем, свет в городе то гаснет, то зажигается; в 10 вечера она слышит тяжёлые орудия.",
+  "excerpt": {
+   "text": "Электричество погасло. Теперь 7 ч. 40 минут вечера. Продолжаю с огарком...",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "gippius-1929",
+   "citationDetail": "с. 213",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград, Сергиевская улица",
+   "coord": {
+    "lat": 59.9462,
+    "lng": 30.36
+   }
+  },
+  "people": [
+   "gippius"
+  ]
+ },
+ {
+  "id": "rev-7-october-2-life",
+  "chapterId": "7-october",
+  "date": {
+   "start": "1917-11-07",
+   "precision": "day",
+   "time": "10:00"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: «Временное правительство низложено»",
+  "context": "Троцкий: рабочий красной гвардии — винтовка, штык над кепкой, ремень поверх штатского пальто; от свежих листовок «пахло свежей краской».",
+  "provenance": {
+   "sourceId": "decrees-1",
+   "citationDetail": "л. 21 копии (обращение «К гражданам России!»), с. 5–6 соседние",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Петроград",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  }
+ },
+ {
+  "id": "rev-voice-7-october-2",
+  "chapterId": "7-october",
+  "date": {
+   "start": "1917-11-08",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "arts",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Рид в Зимнем: «Ничего не трогать!»",
+  "context": "Джон Рид входит во дворец с первыми отрядами. В подвале начинают вскрывать ящики, и кто-то кричит. Перевод редакции: «Товарищи! Ничего не трогайте! Ничего не берите! Это достояние народа!»",
+  "excerpt": {
+   "text": "Comrades! Don't touch anything! Don't take anything! This is the property of the People!",
+   "lang": "en",
+   "translation": {
+    "text": "Товарищи! Ничего не трогайте! Ничего не берите! Это достояние народа!",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "reed-1919",
+   "citationDetail": "с. 100",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Зимний дворец",
+   "coord": {
+    "lat": 59.9398,
+    "lng": 30.3146
+   }
+  },
+  "people": [
+   "reed"
+  ]
+ },
+ {
+  "id": "rev-voice-7-october-3",
+  "chapterId": "7-october",
+  "date": {
+   "start": "1917-11-08",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Ленин на съезде: «Теперь мы приступим…»",
+  "context": "Вечер 26 октября (8 ноября), Смольный. Рид — за столом прессы. Ленин ждёт, пока стихнет овация. Перевод редакции: «Теперь мы приступим к строительству социалистического порядка!»",
+  "excerpt": {
+   "text": "We shall now proceed to construct the Socialist order!",
+   "lang": "en",
+   "translation": {
+    "text": "Теперь мы приступим к строительству социалистического порядка!",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "reed-1919",
+   "citationDetail": "с. 126",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Смольный",
+   "coord": {
+    "lat": 59.9486,
+    "lng": 30.3955
+   }
+  },
+  "people": [
+   "lenin",
+   "reed"
+  ]
+ },
+ {
+  "id": "rev-voice-7-october-4",
+  "chapterId": "7-october",
+  "date": {
+   "start": "1917-11-08",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Декрет о мире: мир «без аннексий и без контрибуций»",
+  "context": "Первый декрет новой власти, принят единогласно II съездом Советов 26 октября (8 ноября) 1917 г. Текст — по «Известиям» и «Собранию узаконений» в научном издании 1957 г.",
+  "excerpt": {
+   "text": "Рабочее и Крестьянское правительство, созданное революцией 24—25 октября и опирающееся на Советы рабочих, солдатских и крестьянских депутатов, предлагает всем воюющим народам и их правительствам начать немедленно переговоры о справедливом демократическом мире.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "decrees-1",
+   "citationDetail": "с. 12",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Смольный",
+   "coord": {
+    "lat": 59.9486,
+    "lng": 30.3955
+   }
+  },
+  "people": [
+   "lenin"
+  ]
+ },
+ {
+  "id": "rev-voice-8-brest-2",
+  "chapterId": "8-brest",
+  "date": {
+   "start": "1918-01-19",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "«Караул устал»: конец Учредительного собрания",
+  "context": "Таврический дворец, около 4 утра 6 (19) января 1918 г., по рассказу А. В. Тырковой-Вильямс (1919). Перевод редакции: «Мне приказано сообщить вам, чтобы все присутствующие покинули зал, так как караул устал».",
+  "excerpt": {
+   "text": "I have been ordered to inform you that all present are to leave the hall as the Guards are tired.",
+   "lang": "en",
+   "translation": {
+    "text": "Мне приказано сообщить вам, чтобы все присутствующие покинули зал, так как караул устал",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "tyrkova-1919",
+   "citationDetail": "с. 360",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Таврический дворец",
+   "coord": {
+    "lat": 59.9464,
+    "lng": 30.3769
+   }
+  },
+  "people": [
+   "chernov",
+   "tyrkova-williams"
+  ]
+ },
+ {
+  "id": "rev-8-brest-1-life",
+  "chapterId": "8-brest",
+  "date": {
+   "start": "1918-01-19",
+   "precision": "day",
+   "time": "04:00"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Учредительное собрание: один день и одна ночь",
+  "context": "Тыркова-Вильямс: солдаты и матросы ходят по дворцу и по залу заседаний в шапках, с винтовками и с папиросами в зубах, сидят на хорах и в проходах между скамьями.",
+  "provenance": {
+   "sourceId": "decrees-1",
+   "citationDetail": "с. 323, 336",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Таврический дворец",
+   "coord": {
+    "lat": 59.9464,
+    "lng": 30.3769
+   }
+  }
+ },
+ {
+  "id": "rev-voice-8-brest-1",
+  "chapterId": "8-brest",
+  "date": {
+   "start": "1918-01-31",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Блок, «Двенадцать»: плакат на канате",
+  "context": "Поэма написана в январе 1918 г., в дни Учредительного собрания. Первая глава — зимний Петроград: ветер, снег, гололёд и растянутый между домами плакат.",
+  "excerpt": {
+   "text": "Чёрный вечер.\nБелый снег.\nВетер, ветер!\nНа ногах не стоит человек.\n…\nОт здания к зданию\nПротянут канат.\nНа канате — плакат:\n„Вся власть Учредительному Собранию!..“",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "blok-twelve-1920",
+   "citationDetail": "гл. 1, л. 6 копии; дата «Январь 1918 г.» — л. 35",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  },
+  "people": [
+   "blok"
+  ]
+ },
+ {
+  "id": "rev-voice-8-brest-3",
+  "chapterId": "8-brest",
+  "date": {
+   "start": "1918-02-10",
+   "precision": "day"
+  },
+  "regionId": "r-13",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Троцкий в Бресте: «Мы выходим из войны»",
+  "context": "Заявление советской делегации 28 января (10 февраля) 1918 г. по сообщению советского радио, в переводе Госдепартамента США (1918). Перевод редакции: «Мы выходим из войны, но вынуждены отказаться от подписания мирного договора».",
+  "excerpt": {
+   "text": "We are going out of war, but we feel ourselves compelled to refuse to sign the peace treaty.",
+   "lang": "en",
+   "translation": {
+    "text": "Мы выходим из войны, но вынуждены отказаться от подписания мирного договора",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "brest-proceedings-1918",
+   "citationDetail": "с. 172",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Брест-Литовск",
+   "coord": {
+    "lat": 52.0833,
+    "lng": 23.6553
+   }
+  },
+  "people": [
+   "trotsky"
+  ]
+ },
+ {
+  "id": "rev-8-brest-2-life",
+  "chapterId": "8-brest",
+  "date": {
+   "start": "1918-02-10",
+   "precision": "day",
+   "time": "12:00"
+  },
+  "regionId": "r-13",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: «Ни мира, ни войны»",
+  "context": "Из заявления: крестьяне-солдаты должны вернуться к земле, которую революция отняла у помещиков, рабочие-солдаты — в мастерские.",
+  "provenance": {
+   "sourceId": "brest-proceedings-1918",
+   "citationDetail": "с. 171–173",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Брест-Литовск",
+   "coord": {
+    "lat": 52.0833,
+    "lng": 23.6553
+   }
+  }
+ },
+ {
+  "id": "rev-8-brest-3-life",
+  "chapterId": "8-brest",
+  "date": {
+   "start": "1918-02-14",
+   "precision": "day",
+   "time": "00:00"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: За 31 января следует 14 февраля",
+  "context": "По п. 2 декрета все сроки по договорам и законам, выпадавшие на 1–14 февраля, считаются наступившими 14–27 февраля: к каждому прибавляются 13 дней.",
+  "provenance": {
+   "sourceId": "decrees-1",
+   "citationDetail": "с. 404",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Смольный, Петроград",
+   "coord": {
+    "lat": 59.9486,
+    "lng": 30.3955
+   }
+  }
+ },
+ {
+  "id": "rev-8-brest-4-life",
+  "chapterId": "8-brest",
+  "date": {
+   "start": "1918-02-23",
+   "precision": "day",
+   "time": "12:00"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Бухарин и «левые коммунисты» против мира",
+  "context": "Немецкий ультиматум давал 48 часов на ответ и трое суток на подписание; Троцкий в ЦК считал, что 48 часов истекают «до завтра 7 час. утра».",
+  "provenance": {
+   "sourceId": "protocols-cc-1929",
+   "citationDetail": "с. 247–248, 255, 257–258",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Смольный, Петроград",
+   "coord": {
+    "lat": 59.9486,
+    "lng": 30.3955
+   }
+  }
+ },
+ {
+  "id": "rev-voice-8-brest-4",
+  "chapterId": "8-brest",
+  "date": {
+   "start": "1918-03-03",
+   "precision": "day"
+  },
+  "regionId": "r-13",
+  "lens": "literature",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Сокольников: «Этот мир не есть мир согласительный…»",
+  "context": "Последнее заседание мирной конференции 3 марта 1918 г. Председатель советской делегации Г. Я. Сокольников вспоминает в брошюре 1920 г. декларацию делегации и тишину, в которой её слушали.",
+  "excerpt": {
+   "text": "Декларация гласила: «Этот мир не есть мир согласительный, а мир насильнический». … Во время оглашения декларации в зале конференции стояла гробовая тишина.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "sokolnikov-1920",
+   "citationDetail": "л. 23 копии",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Брест-Литовск",
+   "coord": {
+    "lat": 52.0833,
+    "lng": 23.6553
+   }
+  },
+  "people": [
+   "sokolnikov",
+   "hoffmann"
+  ]
+ },
+ {
+  "id": "rev-8-brest-5-life",
+  "chapterId": "8-brest",
+  "date": {
+   "start": "1918-03-03",
+   "precision": "day",
+   "time": "12:00"
+  },
+  "regionId": "r-13",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Брестский мир подписан",
+  "context": "Сокольников: подписать хотели уже 2 марта, но немцы сослались на то, что оригиналы окончательного текста ещё не отлитографированы.",
+  "provenance": {
+   "sourceId": "brest-texts-1918",
+   "citationDetail": "с. 13, 15–16, 21",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Брест-Литовск",
+   "coord": {
+    "lat": 52.0833,
+    "lng": 23.6553
+   }
+  }
+ },
+ {
+  "id": "rev-8-brest-6-life",
+  "chapterId": "8-brest",
+  "date": {
+   "start": "1918-03-11",
+   "precision": "day",
+   "time": "12:00"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Правительство уезжает в Москву",
+  "context": "Троцкий уезжал позже; железнодорожная администрация продержала его на вокзале «несколько лишних часов: саботаж свёртывался, но ещё был силён».",
+  "provenance": {
+   "sourceId": "decrees-1",
+   "citationDetail": "с. 536, 578",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Москва, Кремль",
+   "coord": {
+    "lat": 55.752,
+    "lng": 37.6175
+   }
+  }
+ },
+ {
+  "id": "rev-voice-9-yekaterinburg-1",
+  "chapterId": "9-yekaterinburg",
+  "date": {
+   "start": "1918-04-26",
+   "precision": "day"
+  },
+  "regionId": "r-14",
+  "lens": "arts",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Дочь Боткина у окна: три серые фигуры на крыльце",
+  "context": "Татьяна Боткина-Мельник не спала в ночь увоза и смотрела из-за шторы, как кошевы с царём, царицей и Марией уходят за угол; на крыльце остались три дочери. Показание составлено ею для следствия 25 июня 1920 г.",
+  "excerpt": {
+   "text": "Все это (подводы) со страшной быстротой промелькнуло и скрылось за угол. Я посмотрела в сторону губернаторского дома. Там на крыльце стояли три фигуры в серых костюмах и долго смотрели вдаль, потом повернулись и медленно одна за другой пошли в дом.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 50",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Тобольск",
+   "coord": {
+    "lat": 58.196,
+    "lng": 68.256
+   }
+  },
+  "people": [
+   "botkina-melnik",
+   "olga-nikolaevna",
+   "tatiana-nikolaevna",
+   "anastasia-nikolaevna"
+  ]
+ },
+ {
+  "id": "rev-voice-9-yekaterinburg-2",
+  "chapterId": "9-yekaterinburg",
+  "date": {
+   "start": "1918-07-14",
+   "precision": "day"
+  },
+  "regionId": "r-15",
+  "lens": "literature",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Протоиерей Сторожев: «Со Святыми упокой»",
+  "context": "Последняя служба в доме Ипатьева, за три дня до расстрела. Священник Екатерининского собора Иоанн Сторожев рассказал о ней члену суда Сергееву в октябре 1918 г.; Соколов приводит показание целиком.",
+  "excerpt": {
+   "text": "По чину обедницы положено в определенном месте прочесть молитву «Со Святыми упокой». Почему-то на этот раз диакон, вместо прочтения, запел эту молитву, стал петь и я, несколько смущенный таким отступлением от устава, но едва мы запели, как я услышал, что стоявшие позади меня члены семьи Романовых опустились на колена...",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 147",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Екатеринбург, дом Ипатьева",
+   "coord": {
+    "lat": 56.8443,
+    "lng": 60.6089
+   }
+  },
+  "people": [
+   "storozhev",
+   "nicholas-ii",
+   "alexandra-feodorovna",
+   "alexei-nikolaevich",
+   "olga-nikolaevna",
+   "tatiana-nikolaevna",
+   "maria-nikolaevna",
+   "anastasia-nikolaevna"
+  ]
+ },
+ {
+  "id": "rev-voice-9-yekaterinburg-3",
+  "chapterId": "9-yekaterinburg",
+  "date": {
+   "start": "1918-07-17",
+   "precision": "day"
+  },
+  "regionId": "r-15",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Шифровка Белобородова в Кремль",
+  "context": "Шифровка председателя Уральского облсовета А. Г. Белобородова секретарю Совнаркома Горбунову; подлинник следствие изъяло на Екатеринбургском телеграфе в январе 1919 г. и расшифровало. По Соколову, Свердлов имел её 17 июля после 9 вечера.",
+  "excerpt": {
+   "text": "Передаите Свердлову что все семеиство постигла та же участ что и главу оффициально семия погибнет при евакуации",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 248",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Екатеринбург",
+   "coord": {
+    "lat": 56.8389,
+    "lng": 60.6057
+   }
+  },
+  "people": [
+   "beloborodov",
+   "sverdlov"
+  ]
+ },
+ {
+  "id": "rev-voice-9-yekaterinburg-4",
+  "chapterId": "9-yekaterinburg",
+  "date": {
+   "start": "1918-07-17",
+   "precision": "day"
+  },
+  "regionId": "r-15",
+  "lens": "geopolitics",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Советская версия: «семьи Романовых не стало»",
+  "context": "Так о ночи на 17 июля рассказала свердловская книга П. М. Быкова 1926 г. — через восемь лет после того, как в 1918 г. официально объявили лишь о расстреле самого Николая II.",
+  "excerpt": {
+   "text": "Когда все они были переведены в нижний этаж, в намеченную для исполнения приговора комнату, им было об’явлено постановление Уральского Областного Совета. После чего тут же все 11 человек: Николай Романов, его жена, сын, четыре дочери и четверо приближенных — были расстреляны. Таким образом, в ночь на 17 июля семьи Романовых не стало.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "bykov-1926",
+   "citationDetail": "с. 115",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Екатеринбург, дом Ипатьева",
+   "coord": {
+    "lat": 56.8443,
+    "lng": 60.6089
+   }
+  },
+  "people": [
+   "bykov",
+   "nicholas-ii",
+   "alexandra-feodorovna",
+   "alexei-nikolaevich"
+  ]
+ },
+ {
+  "id": "rev-voice-e1-after-1",
+  "chapterId": "e1-after",
+  "date": {
+   "start": "1918-08-08",
+   "precision": "day"
+  },
+  "regionId": "r-16",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Троцкий: «все носили кожанное обмундирование»",
+  "context": "Поезд председателя Реввоенсовета ушёл из Москвы под Казань в августе 1918 г. и два с половиной года ходил по фронтам Гражданской войны. Отсюда кожаная куртка — примета комиссара тех лет.",
+  "excerpt": {
+   "text": "Все работники поезда без исключения владели оружием. Все носили кожанное обмундирование, которое придает тяжеловесную внушительность. На левом рукаве у всех, пониже плеча, выделялся крупный, металический знак, тщательно выделанный на монетном дворе и приобревший в армии большую популярность.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "trotsky-my-life-2-1930",
+   "citationDetail": "т. 2, с. 150",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Свияжск",
+   "coord": {
+    "lat": 55.7735,
+    "lng": 48.66
+   }
+  },
+  "people": [
+   "trotsky"
+  ]
+ },
+ {
+  "id": "rev-e1-after-2-life",
+  "chapterId": "e1-after",
+  "date": {
+   "start": "1919-01-11",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Декрет о продразвёрстке: государство — единственный заготовитель ",
+  "context": "«Покупатель может получать хлеб лишь за какие-либо натуральные продукты, как одежда, материя, посуда, мебель»; растущее обесценивание денег «есть в сущности их стихийное аннулирование» («Азбука коммунизма», с. 266).",
+  "provenance": {
+   "sourceId": "genkina-1969",
+   "citationDetail": "с. 21, 23–24",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.752,
+    "lng": 37.6175
+   }
+  }
+ },
+ {
+  "id": "rev-voice-e1-after-2",
+  "chapterId": "e1-after",
+  "date": {
+   "start": "1919-10-15",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "«Азбука коммунизма»: общество без денег",
+  "context": "Учебник партийной грамоты Бухарина и Преображенского (предисловие — 15 октября 1919 г.) объяснял программу РКП(б). Пока рубль обесценивался, авторы описывали коммунизм, где денег не будет вовсе.",
+  "excerpt": {
+   "text": "Коммунистическое общество не будет знать денег. В нем каждый работник будет приготовлять продукты для общего котла и не будет получать свидетельства в том, что он продукт сдал обществу, т.-е. не будет получать денег.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "abc-communism-1920",
+   "citationDetail": "гл. XV, § 121, с. 265",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7558,
+    "lng": 37.6173
+   }
+  },
+  "people": [
+   "bukharin",
+   "preobrazhensky"
+  ]
+ },
+ {
+  "id": "rev-e1-after-3-life",
+  "chapterId": "e1-after",
+  "date": {
+   "start": "1919-10-15",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: «Азбука коммунизма» Бухарина и Преображенского",
+  "context": "Основное набрано обычным шрифтом, мелким — примеры и цифры «для товарищей-рабочих, которым приходится выступать самим»; книга писалась «урывками, „между делом“» (предисловие, с. 6).",
+  "provenance": {
+   "sourceId": "abc-communism-1920",
+   "citationDetail": "с. 5–6, 265",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.76,
+    "lng": 37.601
+   }
+  }
+ },
+ {
+  "id": "rev-e1-after-4-life",
+  "chapterId": "e1-after",
+  "date": {
+   "start": "1921-03-15",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: X съезд РКП(б): замена развёрстки натуральным налогом — начало НЭ",
+  "context": "Весной 1921 г. главное топливо — дрова — возили на крестьянских лошадях, и разорение деревни било по транспорту и промышленности (Ленин, англ. изд., p. 20).",
+  "provenance": {
+   "sourceId": "genkina-1969",
+   "citationDetail": "с. 89, 95",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Москва, Кремль",
+   "coord": {
+    "lat": 55.752,
+    "lng": 37.6175
+   }
+  }
+ },
+ {
+  "id": "rev-voice-e1-after-3",
+  "chapterId": "e1-after",
+  "date": {
+   "start": "1921-07-08",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Бухарин о НЭПе: крестьянин за свободную торговлю",
+  "context": "Лекция делегатам III конгресса Коминтерна, Москва, 8 июля 1921 г. Перевод редакции: «Как только война кончилась, крестьяне тотчас предъявили свои требования. Им нужна мелкая торговля. Они за свободную торговлю и против принудительной социалистической системы».",
+  "excerpt": {
+   "text": "As soon as the war was over the peasants immediately presented their demands. They are interested in small trade. They are supporters of free trade, and opposed to the compulsory socialist system of economy.",
+   "lang": "en",
+   "translation": {
+    "text": "Как только война кончилась, крестьяне тотчас предъявили свои требования. Им нужна мелкая торговля. Они за свободную торговлю и против принудительной социалистической системы",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "new-policies-1921",
+   "citationDetail": "p. 54",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7558,
+    "lng": 37.6173
+   }
+  },
+  "people": [
+   "bukharin"
+  ]
+ },
+ {
+  "id": "rev-voice-e1-after-4",
+  "chapterId": "e1-after",
+  "date": {
+   "start": "1922-12-30",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Смидович открывает съезд: эшелоны с хлебом в Поволжье",
+  "context": "Открывая I съезд Советов СССР, П. Г. Смидович напомнил о голоде 1921–1922 гг. как о деле, которое республики уже делали сообща.",
+  "excerpt": {
+   "text": "Вспомним борьбу нашу на голодном фронте. Вспомним поезда из Питера в Татреспублику или из Москвы — в Чувашобласть. Вспомним пароходы из Грузии для Крыма или эшелоны с хлебом из Белоруссии и Украины в голодающее Поволжье.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "ussr-congress-1922",
+   "citationDetail": "с. 3",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7601,
+    "lng": 37.6186
+   }
+  },
+  "people": [
+   "smidovich"
+  ]
+ },
+ {
+  "id": "rev-e1-after-5-life",
+  "chapterId": "e1-after",
+  "date": {
+   "start": "1922-12-30",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: I съезд Советов СССР утверждает Декларацию и Договор об образован",
+  "context": "Стенограмма съезда вышла в том же 1922 г. тиражом 2600 экземпляров; почётным председателем съезда избран Ленин, и съезд послал ему приветствие (с. 4; оборот титула).",
+  "provenance": {
+   "sourceId": "ussr-congress-1922",
+   "citationDetail": "с. 3–8",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7601,
+    "lng": 37.6186
+   }
+  }
+ }
+]

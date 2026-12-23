@@ -127,7 +127,7 @@ const early = (tex) => [firstCore && `<link rel="preload" href="era/${firstEra}/
 const boot = `<div class="cg-load cg-boot" aria-hidden="true" style="position:fixed;inset:0;z-index:1;display:grid;place-items:center;background:#07090D;color:#F2ECE1">`
   + `<div class="cg-load-in"><div class="cg-kick">${esc(PRODUCT)}</div><div class="cg-load-name">${esc(eraTitle)}</div><div class="cg-load-bar"><i></i></div>`
   + `<p>Загрузка</p></div></div>\n<style>#chrono:not(:empty)~.cg-boot{display:none!important}</style>`;
-const body = (tex, audio) => `<div id="chrono"></div>\n${boot}\n<script>window.__CHRONO_TEX=${JSON.stringify(tex)};window.__CHRONO_AUDIO=${JSON.stringify(audio)};</script>\n<script type="module" src="assets/${entry}"></script>`;
+const body = (tex, audio) => `<div id="chrono"></div>\n${boot}\n<script>window.__CHRONO_TEX=${JSON.stringify(tex)};window.__CHRONO_AUDIO=${JSON.stringify(audio)};try{var cgEra=new URLSearchParams(location.search).get('era');if(cgEra)window.__CHRONO_ERA=cgEra}catch(e){}</script>\n<script type="module" src="assets/${entry}"></script>`;
 
 /* the website */
 const site = `<!doctype html>\n<html lang="ru">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n` +

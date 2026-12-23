@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""tools/gen_chapters_revolution.py — the chapters, library, chronicle, people and grid of the revolution-1917 cartridge (lane R).
+
+    python3 -I tools/gen_chapters_revolution.py
+
+Reads every data/research/v90/raw/*.json (data/research/v90/FORMAT.md: scenes with the edition and the place they were read in,
+voices checked on the leaf's image) and writes, into chrono/src/data/eras/revolution-1917/:
+
+    chapters/NN-<id>.generated.json   the twelve chapters of the film, tiling the timeline by the seconds of their scenes
+    sources.generated.json            one library record per edition a line points into
+    chronicle.generated.json          one event a scene, naming people by id: the links between scenes
+    people.generated.json             everyone a scene or a voice names (the full record with stops is task R-6)
+    regions.generated.json            the places «В это же время» looks from, by the voices that stand there
+    synchrony.generated.json          the voices (official · witness · reflection) and each scene's detail of daily life (context)
+
+A generated file is never edited by hand: fix the record in data/research/v90/raw/ and run again."""
+import glob, json, os, re, sys, math
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAW = os.path.join(ROOT, 'data', 'research', 'v90', 'raw')
+ERA = os.path.join(ROOT, 'chrono', 'src', 'data', 'eras', 'revolution-1917')
+ORDER = ['p0-capital', 'p1-empire', '1-japan', '2-1905', '3-duma', '4-war', '5-february', '6-train', '7-october', '8-brest',
+         '9-yekaterinburg', 'e1-after']
+GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
+MONTH = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь']
+REFORM = '1918-02-14'
+# the research names places more finely than the map's labels: a palace, a building or a landmark is labelled as a city's point
+KIND = {'building': 'city', 'palace': 'city', 'site': 'city', 'landmark': 'city', 'town': 'city', 'district': 'city', 'sea': 'region'}   # the first day of the new style in Russia: one style from here on
+
+def jdn(iso):
+    y, m, d = map(int, iso.split('-')); a = (14 - m) // 12; y2 = y + 4800 - a; m2 = m + 12 * a - 3
+    return d + (153 * m2 + 2) // 5 + 365 * y2 + y2 // 4 - y2 // 100 + y2 // 400 - 32045
+def julian(j):
+    c = j + 32082; d = (4 * c + 3) // 1461; e = c - 1461 * d // 4; m = (5 * e + 2) // 153
+    return (d - 4800 + m // 10, m + 3 - 12 * (m // 10), e - (153 * m + 2) // 5 + 1)
+def ymd(iso): return tuple(map(int, iso.split('-')))
+def one_day(iso):
+    y, m, d = ymd(iso); return '%d %s %d г.' % (d, GEN[m - 1], y)
+def dual_day(iso):
+    if iso >= REFORM: return one_day(iso)
+    n, o = ymd(iso), julian(jdn(iso))
+    if o[0] != n[0]: return '%d %s %d г. (%d %s %d г.)' % (o[2], GEN[o[1] - 1], o[0], n[2], GEN[n[1] - 1], n[0])
+    if o[1] != n[1]: return '%d %s (%d %s) %d г.' % (o[2], GEN[o[1] - 1], n[2], GEN[n[1] - 1], n[0])
+    return '%d (%d) %s %d г.' % (o[2], n[2], GEN[o[1] - 1], n[0])
+def shown(b):
+    if b.get('precision') != 'month': return None
+    y, m, _ = ymd(b['date']); return '%s %d г.' % (MONTH[m - 1], y)
+def span_days(a, b): return '%d–%d %s' % (a[2], b[2], GEN[a[1] - 1]) if a[1] == b[1] else '%d %s — %d %s' % (a[2], GEN[a[1] - 1], b[2], GEN[b[1] - 1])
+def dual(start, end):
+    """the chapter's line of dates exactly as core/calendar.ts writes it (the check compares the two): both styles throughout"""
+    def dd(iso):
+        n, o = ymd(iso), julian(jdn(iso))
+        if o[0] != n[0]: return '%d %s %d г. (%d %s %d г.)' % (o[2], GEN[o[1] - 1], o[0], n[2], GEN[n[1] - 1], n[0])
+        if o[1] != n[1]: return '%d %s (%d %s) %d г.' % (o[2], GEN[o[1] - 1], n[2], GEN[n[1] - 1], n[0])
+        return '%d (%d) %s %d г.' % (o[2], n[2], GEN[o[1] - 1], n[0])
+    if not end or end == start: return dd(start)
+    n1, n2, o1, o2 = ymd(start), ymd(end), julian(jdn(start)), julian(jdn(end))
+    if o1[0] != n2[0] or o1[0] != o2[0] or n1[0] != n2[0]: return '%s — %s' % (dd(start), dd(end))
+    if o1[1] == o2[1] and n1[1] == n2[1] and o1[1] == n1[1]: return '%d–%d (%d–%d) %s %d г.' % (o1[2], o2[2], n1[2], n2[2], GEN[o1[1] - 1], n1[0])
+    return '%s (%s) %d г.' % (span_days(o1, o2), span_days(n1, n2), n1[0])
+def span(first, last): return dual(first['date'], last['date'])
+
+raw = [json.load(open(p, encoding='utf-8')) for p in sorted(glob.glob(os.path.join(RAW, '*.json')))]
+editions, people, chapters, voices = {}, {}, {}, []
+for r in raw:
+    for k, v in r['editions'].items():
+        if k in editions and editions[k]['title'] != v['title']: print('edition %s: two records, the first kept' % k, file=sys.stderr)
+        editions.setdefault(k, v)
+    for k, v in r['people'].items(): people.setdefault(k, v)
+    for c in r['chapters']:
+        if c['id'] in chapters: sys.exit('chapter %s twice' % c['id'])
+        chapters[c['id']] = c
+    voices += r.get('voices', [])
+missing = [c for c in ORDER if c not in chapters]
+if missing: print('chapters not written yet: %s' % ', '.join(missing), file=sys.stderr)
+extra = set(chapters) - set(ORDER)
+if extra: sys.exit('chapters outside the frame: %s' % ', '.join(sorted(extra)))
+
+used = set()
+def prov(s):
+    if s['edition'] not in editions: sys.exit('no edition %s' % s['edition'])
+    used.add(s['edition'])
+    return {'sourceId': s['edition'], 'citationDetail': s['cite'], 'certainty': s['flag']}
+def date_of(b):
+    d = {'start': b['date'], 'precision': b.get('precision', 'day')}
+    if b.get('time') and d['precision'] in ('day', 'hour'): d['time'] = b['time']
+    return d
+def when(b): return (jdn(b['date']), b.get('time') or '12:00')
+
+made, chronicle, appears = [], [], {}
+for cid in [c for c in ORDER if c in chapters]:
+    c = chapters[cid]; beats = sorted(c['beats'], key=when)
+    for b in beats:
+        if len(b['caption']) > 180: sys.exit('caption over 180: %s' % b['id'])
+    total = sum(b.get('durationSec', 15) for b in beats); at = 0; scenes = []
+    for b in beats:
+        s = {'timeOffset': round(at / total, 4), 'caption': b['caption'], 'what': b['what'], 'where': b['where'], 'date': date_of(b),
+             'durationSec': b.get('durationSec', 15), 'camera': b['camera'], 'provenance': [prov(x) for x in b['sources']]}
+        at += b.get('durationSec', 15); scenes.append(s)
+        text = b['caption'] if not b.get('life') or len(b['caption']) + 1 + len(b['life']) > 400 else b['caption'] + ' ' + b['life']
+        e = {'id': b['id'], 'date': date_of(b), 'place': b['where'], 'kind': b['kind'], 'title': b['what'][:90], 'text': text,
+             'provenance': prov(b['sources'][0])}
+        if b.get('people'): e['personIds'] = b['people']
+        chronicle.append(e)
+        for p in b.get('people', []): appears.setdefault(p, []).append(b)
+    x = c['exam']
+    ch = {
+        'id': cid, 'order': 0, 'title': c['title'], 'subtitle': c['subtitle'], 'dateDisplay': span(beats[0], beats[-1]),
+        'timelineStart': 0, 'timelineEnd': 0, 'mood': c['mood'],
+        'sensorySummary': {'weather': '', 'smellAndSound': '', 'colorPaletteHex': ['#07090D', '#F2ECE1', '#C83E2B']},
+        'camera': beats[0]['camera'], 'vectors': [], 'quizzes': [], 'narrativeBeats': scenes,
+        'fgosMarker': {'datesToMemorize': x.get('dates', []), 'keyFigures': x.get('figures', []), 'terms': x.get('terms', []),
+                       'examTakeaway': x['takeaway'],
+                       'textbookRefs': [{'textbook': 'История России. 1914—1945 гг. 10 класс / В. Р. Мединский, А. В. Торкунов', 'grade': 10, 'verified': False}],
+                       'provenance': [prov({'edition': e, 'cite': t, 'flag': 'S'}) for e, t in x.get('src', [])] or [scenes[0]['provenance'][0]],
+                       **({'curriculumRefs': x['refs']} if x.get('refs') else {})},
+        'date': {'start': beats[0]['date'], 'precision': 'day', **({'end': beats[-1]['date']} if beats[-1]['date'] != beats[0]['date'] else {})},
+        'place': c['place'],
+        'places': [{'id': p['id'], 'name': p['name'], 'coord': {'lat': p['lat'], 'lng': p['lng']}, 'kind': KIND.get(p['kind'], p['kind']), 'rank': p['rank'],
+                    **({'modernName': p['modern']} if p.get('modern') else {}), **({'emphasis': True} if p.get('emphasis') else {})} for p in c.get('places', [])],
+    }
+    if not ch['places']: del ch['places']
+    made.append(ch)
+chronicle.sort(key=lambda e: (jdn(e['date']['start']), e['date'].get('time', '12:00')))
+
+# the chapters tile the timeline by the seconds of their scenes
+total = sum(sum(b['durationSec'] for b in c['narrativeBeats']) for c in made); at = 0
+for n, c in enumerate(made, 1):
+    sec = sum(b['durationSec'] for b in c['narrativeBeats'])
+    c['order'] = n; c['timelineStart'] = 0 if n == 1 else round(at / total, 6); at += sec
+    c['timelineEnd'] = 1 if n == len(made) else round(at / total, 6)
+
+# the regions «В это же время» looks from: the two capitals by name, every other place by the voices that stand there
+CAPITALS = {'petersburg': ('Петербург', 59.9343, 30.3351), 'moscow': ('Москва', 55.7522, 37.6156)}
+# the capital on the Neva changes its name on 18 (31) August 1914: its region is Петроград from the chapter of the war on
+RENAMED = {'4-war', '5-february', '6-train', '7-october', '8-brest', '9-yekaterinburg', 'e1-after'}
+def km(a, b):
+    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 12742 * math.asin(math.sqrt(h))
+regions = {}
+def region_of(v):
+    pl = v.get('place') or {}
+    lat, lng = pl.get('lat'), pl.get('lng')
+    if lat is None: sys.exit('voice %s: no place' % v['id'])
+    for rid, (name, a, b) in CAPITALS.items():
+        if km((lat, lng), (a, b)) < 40:
+            if rid == 'petersburg' and v.get('chapter') in RENAMED: rid, name = 'petrograd', 'Петроград'
+            r = regions.setdefault(rid, {'id': rid, 'name': name, 'kind': 'capital' if rid in ('petersburg', 'petrograd') else 'city',
+                                         'place': {'name': name, 'coord': {'lat': a, 'lng': b}}, 'activeIn': []})
+            return r
+    for r in regions.values():
+        if km((lat, lng), (r['place']['coord']['lat'], r['place']['coord']['lng'])) < 60: return r
+    kind = {'capital': 'city', 'city': 'city', 'front': 'front', 'province': 'province', 'abroad': 'abroad'}.get(v['region'], 'city')
+    rid = 'r-' + re.sub(r'[^a-z0-9]+', '-', (pl.get('id') or v['id']).lower()).strip('-') if pl.get('id') else 'r-%d' % (len(regions) + 1)
+    name = re.split(r'[,(]', pl['name'])[0].strip()
+    r = regions.setdefault(rid, {'id': rid, 'name': name, 'kind': kind, 'place': {'name': pl['name'], 'coord': {'lat': lat, 'lng': lng}}, 'activeIn': []})
+    return r
+CONTEXT = {'academic_monograph', 'state_standard', 'map_dataset', 'museum_catalog', 'archival_doc', 'fipi_codifier'}
+FITS = {'official': {'archival_doc'}, 'witness': {'memoir'}, 'reflection': {'literary_work', 'museum_catalog', 'archival_doc', 'memoir'}}
+LENS = {'power': 'geopolitics', 'word': 'literature', 'image': 'arts', 'life': 'everyday', 'exam': 'geopolitics'}
+FORM = {'official': 'record', 'witness': 'memoir', 'reflection': 'prose'}
+nodes = []
+for v in voices:
+    if v['chapter'] not in chapters: sys.exit('voice %s: no chapter %s' % (v['id'], v['chapter']))
+    if len(v['headline']) > 70 or len(v['context']) > 260: sys.exit('voice %s: headline over 70 or context over 260' % v['id'])
+    r = region_of(v)
+    if v['chapter'] not in r['activeIn']: r['activeIn'].append(v['chapter'])
+    ex = {'text': v['excerpt']['text'], 'lang': v['excerpt']['lang']}
+    ru = v['excerpt'].get('ru')
+    if not ru and ex['lang'] != 'ru':
+        m = re.search(r'[Пп]еревод редакции:\s*«(.+)»', v['context']); ru = m.group(1) if m else None
+    if ex['lang'] != 'ru':
+        if not ru: sys.exit('voice %s: a foreign excerpt without its translation' % v['id'])
+        ex['translation'] = {'text': re.sub(r'\s*\(перевод редакции\)\s*$', '', ru), 'translator': 'перевод редакции'}
+    kind = v['kind']; st = editions[v['source']]['source_type']
+    # a deposition printed in a collection of documents is a document of the inquiry: the kind follows the record it is read in
+    if st not in FITS[kind]: kind = 'official' if st == 'archival_doc' else ('witness' if st == 'memoir' else kind)
+    if st not in FITS[kind]: sys.exit('voice %s: kind %s does not fit a source of type %s' % (v['id'], kind, st))
+    if len(ex['text']) > 360: sys.exit('voice %s: excerpt over 360' % v['id'])
+    pl = v['place']
+    n = {'id': v['id'], 'chapterId': v['chapter'], 'date': {'start': v['date_ns'], 'precision': 'day'}, 'regionId': r['id'],
+         'lens': LENS[v['lens']], 'kind': kind, 'form': v.get('form') or FORM[kind], 'headline': v['headline'], 'context': v['context'],
+         'excerpt': ex, 'provenance': prov({'edition': v['source'], 'cite': v['citation_detail'], 'flag': v['flag']}),
+         'place': {'name': pl['name'], 'coord': {'lat': pl['lat'], 'lng': pl['lng']}}}
+    if v.get('people'): n['people'] = v['people']
+    for p in v.get('people', []): appears.setdefault(p, [])
+    nodes.append(n)
+# each scene's detail of daily life: a note of the lens «Быт» in the region the scene stands in (kind 'context': it counts for no rule)
+def life_source(b):
+    m = re.search(r'\(([А-ЯЁA-Z][^,()]{1,40}),\s*(с\.|л\.|p\.)', b['life'])
+    if m:
+        who = m.group(1).split()[0].lower()
+        for s in b['sources']:
+            if who[:5] in (editions[s['edition']]['author_or_institution'] + ' ' + editions[s['edition']]['title']).lower(): return s
+    return b['sources'][0]
+for cid in [c for c in ORDER if c in chapters]:
+    for b in chapters[cid]['beats']:
+        if not b.get('life'): continue
+        text = b['life'].strip()
+        if len(text) > 260: continue
+        src = life_source(b)
+        if editions[src['edition']]['source_type'] not in CONTEXT: continue   # a memoir's detail stays in the chronicle's text
+        w = b['where']
+        r = region_of({'id': b['id'], 'chapter': cid, 'region': 'city', 'place': {'name': w['name'], 'lat': w['coord']['lat'], 'lng': w['coord']['lng']}})
+        if cid not in r['activeIn']: r['activeIn'].append(cid)
+        nodes.append({'id': b['id'] + '-life', 'chapterId': cid, 'date': date_of(b), 'regionId': r['id'], 'lens': 'everyday', 'kind': 'context',
+                      'form': 'record', 'headline': ('Быт: ' + b['what'])[:70], 'context': text, 'provenance': prov(src),
+                      'place': w})
+nodes.sort(key=lambda n: (ORDER.index(n['chapterId']), jdn(n['date']['start'])))
+for r in regions.values(): r['activeIn'].sort(key=ORDER.index)
+
+# people: everyone named (the full record — role in two or three sentences, stops, portrait — is task R-6)
+persons = []
+for pid in sorted(appears):
+    if pid not in people: sys.exit('person %s is named but not described' % pid)
+    p = people[pid]; seen = appears[pid]
+    name = p.get('full') or p['name']
+    if seen:
+        role = 'В фильме эпохи: ' + '; '.join('«%s»' % b['what'] for b in sorted(seen, key=when)[:4]) + '.'
+        rp = prov(sorted(seen, key=when)[0]['sources'][0])
+    else:
+        node = next(n for n in nodes if pid in n.get('people', []))
+        role = 'Голос эпохи: «%s».' % node['headline']; rp = node['provenance']
+    rec = {'id': pid, 'name': name, 'short': p['name'], 'side': 'civil', 'role': role[:450], 'roleProvenance': rp, 'provenance': [rp]}
+    persons.append(rec)
+
+lib = []
+for sid in sorted(used):
+    e = editions[sid]
+    rec = {'id': sid, 'sourceType': e['source_type'], 'authorOrInstitution': e['author_or_institution'], 'title': e['title']}
+    for k in ('year', 'url', 'host', 'note'):
+        if e.get(k): rec[k] = e[k]
+    lib.append(rec)
+
+def save(name, value, indent=1):
+    with open(os.path.join(ERA, name), 'w', encoding='utf-8') as f: json.dump(value, f, ensure_ascii=False, indent=indent); f.write('\n')
+for old in glob.glob(os.path.join(ERA, 'chapters', '*.generated.json')): os.remove(old)
+for c in made: save(os.path.join('chapters', '%02d-%s.generated.json' % (c['order'], c['id'])), c, 2)
+save('sources.generated.json', lib); save('chronicle.generated.json', chronicle); save('people.generated.json', persons)
+save('regions.generated.json', sorted(regions.values(), key=lambda r: r['id'])); save('synchrony.generated.json', nodes)
+print('wrote %d chapters (%d scenes, %d s of film), %d library records, %d people, %d regions, %d grid nodes (%d voices)' % (
+    len(made), sum(len(c['narrativeBeats']) for c in made), total, len(lib), len(persons), len(regions), len(nodes), len(voices)))

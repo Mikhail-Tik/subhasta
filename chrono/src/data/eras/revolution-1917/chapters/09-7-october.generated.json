@@ -1,0 +1,400 @@
+{
+  "id": "7-october",
+  "order": 9,
+  "title": "Октябрь",
+  "subtitle": "Октябрьская революция, 1917",
+  "dateDisplay": "24–26 октября (6–8 ноября) 1917 г.",
+  "timelineStart": 0.686099,
+  "timelineEnd": 0.763827,
+  "mood": "autumn-rain",
+  "sensorySummary": {
+    "weather": "",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#F2ECE1",
+      "#C83E2B"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 59.9486,
+      "lng": 30.3955
+    },
+    "distance": 900,
+    "pitch": 52,
+    "bearing": 210,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "quizzes": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0.0,
+      "caption": "24 октября. В Смольном Военно-революционный комитет Петросовета: без его подписи приказы штаба недействительны. Троцкий: «на железо — сталью». Мосты разводят и сводят.",
+      "what": "Военно-революционный комитет берёт гарнизон в свои руки",
+      "where": {
+        "name": "Смольный, Петроград",
+        "coord": {
+          "lat": 59.9486,
+          "lng": 30.3955
+        }
+      },
+      "date": {
+        "start": "1917-11-06",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 59.9486,
+          "lng": 30.3955
+        },
+        "distance": 900,
+        "pitch": 52,
+        "bearing": 210,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "trotsky-history-2-2",
+          "citationDetail": "с. 238, 240",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "gippius-1929",
+          "citationDetail": "с. 209, 210",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.1538,
+      "caption": "25 октября, 10 утра. ВРК объявляет: власть перешла к нему. Вокзалы, телеграф и банк заняты, трамваи ходят как обычно, а министры ещё сидят в Зимнем.",
+      "what": "«Временное правительство низложено»",
+      "where": {
+        "name": "Петроград",
+        "coord": {
+          "lat": 59.9343,
+          "lng": 30.3351
+        }
+      },
+      "date": {
+        "start": "1917-11-07",
+        "precision": "day",
+        "time": "10:00"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 59.9343,
+          "lng": 30.3351
+        },
+        "distance": 1200,
+        "pitch": 50,
+        "bearing": 0,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "decrees-1",
+          "citationDetail": "л. 21 копии (обращение «К гражданам России!»), с. 5–6 соседние",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "trotsky-history-2-2",
+          "citationDetail": "с. 254, 258",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "gippius-1929",
+          "citationDetail": "с. 212–213",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.3077,
+      "caption": "Вечер 25-го. «Аврора» стоит у Николаевского моста. Сигнал с крепости, её холостой выстрел, потом пушки Петропавловки по Зимнему: из 35 снарядов попали два, в штукатурку.",
+      "what": "«Аврора» и пушки Петропавловки",
+      "where": {
+        "name": "Нева у Николаевского моста",
+        "coord": {
+          "lat": 59.9348,
+          "lng": 30.2899
+        }
+      },
+      "date": {
+        "start": "1917-11-07",
+        "precision": "day",
+        "time": "22:00"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 59.9348,
+          "lng": 30.2899
+        },
+        "distance": 1100,
+        "pitch": 48,
+        "bearing": 70,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "trotsky-history-2-2",
+          "citationDetail": "с. 240, 284, 287–288",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "gippius-1929",
+          "citationDetail": "с. 214",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "reed-1919",
+          "citationDetail": "с. 106",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.4808,
+      "caption": "22:40. Актовый зал Смольного в махорочном дыму. Председательский звонок у Дана, потом у Каменева. В зале — серые шинели и папахи окопных делегатов.",
+      "what": "Открывается II Всероссийский съезд Советов",
+      "where": {
+        "name": "Смольный, актовый зал",
+        "coord": {
+          "lat": 59.9486,
+          "lng": 30.3955
+        }
+      },
+      "date": {
+        "start": "1917-11-07",
+        "precision": "day",
+        "time": "22:40"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 59.9486,
+          "lng": 30.3955
+        },
+        "distance": 800,
+        "pitch": 55,
+        "bearing": 120,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "reed-1919",
+          "citationDetail": "с. 33, 87",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "trotsky-history-2-2",
+          "citationDetail": "с. 327, 330–332",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.6346,
+      "caption": "2:10 ночи на 26-е. Антонов-Овсеенко объявляет министрам арест. Их ведут в Петропавловку. Внизу кричат: «Ничего не трогать — это народное достояние!»",
+      "what": "Зимний взят, министры арестованы",
+      "where": {
+        "name": "Зимний дворец",
+        "coord": {
+          "lat": 59.9398,
+          "lng": 30.3146
+        }
+      },
+      "date": {
+        "start": "1917-11-08",
+        "precision": "day",
+        "time": "02:10"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 59.9398,
+          "lng": 30.3146
+        },
+        "distance": 700,
+        "pitch": 55,
+        "bearing": 160,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "trotsky-history-2-2",
+          "citationDetail": "с. 293",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "reed-1919",
+          "citationDetail": "с. 100–103",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.8077,
+      "caption": "Вечер 26-го. Ленин: «Теперь мы приступим к строительству социалистического порядка». В 22:35 Декрет о мире принят, в 2 ночи — о земле. Правительство — Совнарком, глава — Ленин.",
+      "what": "Декрет о мире, Декрет о земле, Совнарком",
+      "where": {
+        "name": "Смольный, актовый зал",
+        "coord": {
+          "lat": 59.9486,
+          "lng": 30.3955
+        }
+      },
+      "date": {
+        "start": "1917-11-08",
+        "precision": "day",
+        "time": "22:35"
+      },
+      "durationSec": 20,
+      "camera": {
+        "target": {
+          "lat": 59.9486,
+          "lng": 30.3955
+        },
+        "distance": 800,
+        "pitch": 55,
+        "bearing": 300,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "reed-1919",
+          "citationDetail": "с. 125–126, 132, 137",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "decrees-1",
+          "citationDetail": "с. 12, 17, 20",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "trotsky-history-2-2",
+          "citationDetail": "с. 362",
+          "certainty": "V"
+        }
+      ]
+    }
+  ],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "24–25 октября (6–7 ноября) 1917 г. — вооружённое восстание в Петрограде",
+      "25 октября (7 ноября) 1917 г. — открытие II Всероссийского съезда Советов",
+      "26 октября (8 ноября) 1917 г. — Декрет о мире, Декрет о земле, образование СНК"
+    ],
+    "keyFigures": [
+      "В. И. Ленин",
+      "Л. Д. Троцкий",
+      "В. А. Антонов-Овсеенко",
+      "А. Ф. Керенский"
+    ],
+    "terms": [
+      "Военно-революционный комитет (ВРК)",
+      "II Всероссийский съезд Советов",
+      "Декрет о мире",
+      "Декрет о земле",
+      "Совет народных комиссаров (СНК)"
+    ],
+    "examTakeaway": "За двое суток власть в Петрограде перешла к Советам: ВРК низложил Временное правительство, а II съезд Советов принял декреты о мире и о земле и образовал Совнарком во главе с Лениным.",
+    "textbookRefs": [
+      {
+        "textbook": "История России. 1914—1945 гг. 10 класс / В. Р. Мединский, А. В. Торкунов",
+        "grade": 10,
+        "verified": false
+      }
+    ],
+    "provenance": [
+      {
+        "sourceId": "decrees-1",
+        "citationDetail": "с. 12, 17, 20; л. 21",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "trotsky-history-2-2",
+        "citationDetail": "с. 254, 293, 362",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "reed-1919",
+        "citationDetail": "с. 87, 126, 132, 137",
+        "certainty": "S"
+      }
+    ]
+  },
+  "date": {
+    "start": "1917-11-06",
+    "precision": "day",
+    "end": "1917-11-08"
+  },
+  "place": {
+    "name": "Петроград",
+    "coord": {
+      "lat": 59.9343,
+      "lng": 30.3351
+    }
+  },
+  "places": [
+    {
+      "id": "petrograd",
+      "name": "Петроград",
+      "coord": {
+        "lat": 59.9343,
+        "lng": 30.3351
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "smolny",
+      "name": "Смольный",
+      "coord": {
+        "lat": 59.9486,
+        "lng": 30.3955
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "winter-palace",
+      "name": "Зимний дворец",
+      "coord": {
+        "lat": 59.9398,
+        "lng": 30.3146
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "nikolaevsky-bridge",
+      "name": "Николаевский мост («Аврора»)",
+      "coord": {
+        "lat": 59.9348,
+        "lng": 30.2899
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "peter-paul-fortress",
+      "name": "Петропавловская крепость",
+      "coord": {
+        "lat": 59.95,
+        "lng": 30.3167
+      },
+      "kind": "fortress",
+      "rank": 2
+    }
+  ]
+}

@@ -1,0 +1,401 @@
+{
+  "id": "5-february",
+  "order": 7,
+  "title": "Февраль",
+  "subtitle": "Февральская революция, 1917",
+  "dateDisplay": "23 февраля — 3 марта (8–16 марта) 1917 г.",
+  "timelineStart": 0.512706,
+  "timelineEnd": 0.590433,
+  "mood": "winter-city",
+  "sensorySummary": {
+    "weather": "",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#F2ECE1",
+      "#C83E2B"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 59.964,
+      "lng": 30.342
+    },
+    "distance": 1100,
+    "pitch": 52,
+    "bearing": 200,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "quizzes": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0.0,
+      "caption": "23 февраля — Женский день. Текстильщицы Выборгской стороны бросают станки и зовут металлистов. Бастуют около 90 тысяч. Повод — хлебные хвосты.",
+      "what": "Женский день: бастуют текстильщицы Выборгской стороны",
+      "where": {
+        "name": "Петроград, Выборгская сторона",
+        "coord": {
+          "lat": 59.964,
+          "lng": 30.342
+        }
+      },
+      "date": {
+        "start": "1917-03-08",
+        "precision": "day"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 59.964,
+          "lng": 30.342
+        },
+        "distance": 1100,
+        "pitch": 52,
+        "bearing": 200,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "trotsky-history-1-1931",
+          "citationDetail": "с. 126–127",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "buchanan-mission-2-1923",
+          "citationDetail": "p. 58",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.1538,
+      "caption": "Утро 27 февраля. Учебная команда Волынского полка отказывается идти на улицу, её начальник убит. Волынцы поднимают соседей — литовцев и преображенцев.",
+      "what": "Учебная команда Волынского полка отказывается выходить",
+      "where": {
+        "name": "Петроград, казармы Волынского полка",
+        "coord": {
+          "lat": 59.943,
+          "lng": 30.365
+        }
+      },
+      "date": {
+        "start": "1917-03-12",
+        "precision": "day",
+        "time": "07:00"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 59.943,
+          "lng": 30.365
+        },
+        "distance": 900,
+        "pitch": 55,
+        "bearing": 120,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "trotsky-history-1-1931",
+          "citationDetail": "с. 150–151",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "sukhanov-zapiski-1-1919",
+          "citationDetail": "с. 60, 63",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "buchanan-mission-2-1923",
+          "citationDetail": "p. 61",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "shulgin-dni-1925",
+          "citationDetail": "с. 98",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.3077,
+      "caption": "Вечер 27 февраля, Таврический дворец. В правом крыле — Временный комитет Думы, в девять вечера открывается Совет. Солдаты с табуреток докладывают о полках.",
+      "what": "Таврический дворец: Временный комитет Думы и Петроградский совет",
+      "where": {
+        "name": "Петроград, Таврический дворец",
+        "coord": {
+          "lat": 59.9481,
+          "lng": 30.3745
+        }
+      },
+      "date": {
+        "start": "1917-03-12",
+        "precision": "day",
+        "time": "21:00"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 59.9481,
+          "lng": 30.3745
+        },
+        "distance": 800,
+        "pitch": 50,
+        "bearing": 30,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "shulgin-dni-1925",
+          "citationDetail": "с. 112",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "sukhanov-zapiski-1-1919",
+          "citationDetail": "с. 96–98",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.4808,
+      "caption": "1 марта. В комнате № 13 Таврического солдаты обступают адвоката Соколова и диктуют приказ: выборные комитеты, оружие под их контролем, без «ваше благородие».",
+      "what": "Приказ № 1",
+      "where": {
+        "name": "Петроград, Таврический дворец",
+        "coord": {
+          "lat": 59.9481,
+          "lng": 30.3745
+        }
+      },
+      "date": {
+        "start": "1917-03-14",
+        "precision": "day"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 59.9481,
+          "lng": 30.3745
+        },
+        "distance": 700,
+        "pitch": 55,
+        "bearing": 300,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "sukhanov-zapiski-1-1919",
+          "citationDetail": "с. 198–199",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "buchanan-mission-2-1923",
+          "citationDetail": "p. 71",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.6346,
+      "caption": "Псков, 2 марта, ночь. Гучков и Шульгин входят в салон-вагон с зелёным шёлком на стенах. Царь спокоен: он уже решил отречься — за себя и за сына.",
+      "what": "Отречение Николая II в салон-вагоне во Пскове",
+      "where": {
+        "name": "Псков, станция, императорский поезд",
+        "coord": {
+          "lat": 57.8128,
+          "lng": 28.3498
+        }
+      },
+      "date": {
+        "start": "1917-03-15",
+        "precision": "day",
+        "time": "22:00"
+      },
+      "durationSec": 20,
+      "camera": {
+        "target": {
+          "lat": 57.8128,
+          "lng": 28.3498
+        },
+        "distance": 700,
+        "pitch": 55,
+        "bearing": 80,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "shulgin-dni-1925",
+          "citationDetail": "с. 175–182",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.8269,
+      "caption": "3 марта, Миллионная, 12. Михаил слушает Милюкова и Керенского, полчаса думает один и выходит: «При этих условиях я не могу принять престола…»",
+      "what": "Михаил Александрович не принимает престол",
+      "where": {
+        "name": "Петроград, Миллионная ул., 12",
+        "coord": {
+          "lat": 59.9428,
+          "lng": 30.3217
+        }
+      },
+      "date": {
+        "start": "1917-03-16",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 59.9428,
+          "lng": 30.3217
+        },
+        "distance": 700,
+        "pitch": 55,
+        "bearing": 250,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "shulgin-dni-1925",
+          "citationDetail": "с. 193–200",
+          "certainty": "V"
+        }
+      ]
+    }
+  ],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "23 февраля (8 марта) 1917 г. — начало забастовок и демонстраций в Петрограде",
+      "27 февраля (12 марта) 1917 г. — переход гарнизона на сторону восставших; Временный комитет Государственной думы и Петроградский совет",
+      "1 (14) марта 1917 г. — Приказ № 1",
+      "2 (15) марта 1917 г. — отречение Николая II во Пскове",
+      "3 (16) марта 1917 г. — отказ великого князя Михаила Александровича принять престол"
+    ],
+    "keyFigures": [
+      "Николай II",
+      "Михаил Александрович",
+      "А. И. Гучков",
+      "В. В. Шульгин",
+      "М. В. Родзянко",
+      "П. Н. Милюков",
+      "А. Ф. Керенский",
+      "Н. С. Чхеидзе"
+    ],
+    "terms": [
+      "Февральская революция",
+      "Временный комитет Государственной думы",
+      "Петроградский совет рабочих и солдатских депутатов",
+      "Приказ № 1",
+      "отречение",
+      "двоевластие"
+    ],
+    "examTakeaway": "За несколько дней хлебные очереди и забастовки переросли в восстание гарнизона; монархия пала, власть разделили Временный комитет Думы (затем Временное правительство) и Петроградский совет — начало Великой российской революции.",
+    "textbookRefs": [
+      {
+        "textbook": "История России. 1914—1945 гг. 10 класс / В. Р. Мединский, А. В. Торкунов",
+        "grade": 10,
+        "verified": false
+      }
+    ],
+    "provenance": [
+      {
+        "sourceId": "shulgin-dni-1925",
+        "citationDetail": "с. 112, 175–200",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "sukhanov-zapiski-1-1919",
+        "citationDetail": "с. 96–98, 198–199",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "trotsky-history-1-1931",
+        "citationDetail": "с. 126–127, 150–151",
+        "certainty": "S"
+      }
+    ]
+  },
+  "date": {
+    "start": "1917-03-08",
+    "precision": "day",
+    "end": "1917-03-16"
+  },
+  "place": {
+    "name": "Петроград",
+    "coord": {
+      "lat": 59.9386,
+      "lng": 30.3141
+    }
+  },
+  "places": [
+    {
+      "id": "petrograd",
+      "name": "Петроград",
+      "coord": {
+        "lat": 59.9386,
+        "lng": 30.3141
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "vyborg-side",
+      "name": "Выборгская сторона",
+      "coord": {
+        "lat": 59.964,
+        "lng": 30.342
+      },
+      "kind": "city",
+      "rank": 2,
+      "emphasis": true
+    },
+    {
+      "id": "tauride-palace",
+      "name": "Таврический дворец",
+      "coord": {
+        "lat": 59.9481,
+        "lng": 30.3745
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "millionnaya-12",
+      "name": "Миллионная ул., 12 (квартира князя Путятина)",
+      "coord": {
+        "lat": 59.9428,
+        "lng": 30.3217
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "pskov",
+      "name": "Псков, станция",
+      "coord": {
+        "lat": 57.8128,
+        "lng": 28.3498
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "mogilev",
+      "name": "Могилёв, Ставка",
+      "coord": {
+        "lat": 53.9006,
+        "lng": 30.3311
+      },
+      "kind": "city",
+      "rank": 3
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "schemaVersion": "2.3",
+  "eraId": "revolution-1917",
+  "title": "Путь к революции и Великая российская революция",
+  "curriculumStandard": "ФГОС ООО / СОО, Историко-культурный стандарт РФ",
+  "globalTimelineRange": {
+    "startDate": "1867-01-15",
+    "endDate": "1924-01-21"
+  },
+  "locale": "ru",
+  "calendar": "julian-gregorian",
+  "factions": [
+    {
+      "id": "empire",
+      "label": "Российская империя",
+      "role": "home",
+      "color": "gold"
+    },
+    {
+      "id": "revolution",
+      "label": "Революция",
+      "role": "irregular",
+      "color": "vermilion"
+    },
+    {
+      "id": "abroad",
+      "label": "Иностранные державы",
+      "role": "enemy",
+      "color": "vermilion",
+      "frostColor": "lazurite"
+    }
+  ],
+  "moods": [
+    {
+      "id": "day",
+      "label": "Ясный день",
+      "air": {
+        "haze": "#B9A77E",
+        "rim": "#F2D9A0",
+        "exposure": 1.0
+      },
+      "ground": {
+        "tint": "#8E8468",
+        "snow": 0,
+        "saturation": 1.0
+      },
+      "particles": {
+        "smoke": 0,
+        "embers": 0,
+        "snowfall": 0,
+        "rain": 0,
+        "dust": 0,
+        "windBearing": 250,
+        "windForce": 0.2
+      },
+      "audio": {
+        "wind": 0.3
+      }
+    },
+    {
+      "id": "reading-room",
+      "label": "Лондонский туман",
+      "air": {
+        "haze": "#8F8B80",
+        "rim": "#D8CDB4",
+        "exposure": 0.92
+      },
+      "ground": {
+        "tint": "#7A7466",
+        "snow": 0,
+        "saturation": 0.8
+      },
+      "particles": {
+        "smoke": 0.2,
+        "embers": 0,
+        "snowfall": 0,
+        "rain": 0,
+        "dust": 0,
+        "windBearing": 250,
+        "windForce": 0.2
+      },
+      "audio": {
+        "wind": 0.1
+      }
+    },
+    {
+      "id": "winter-city",
+      "label": "Зимний город",
+      "air": {
+        "haze": "#9EB0C6",
+        "rim": "#C9D8EA",
+        "exposure": 0.95
+      },
+      "ground": {
+        "tint": "#A9B6C6",
+        "snow": 0.7,
+        "saturation": 0.65
+      },
+      "particles": {
+        "smoke": 0.25,
+        "embers": 0,
+        "snowfall": 0.3,
+        "rain": 0,
+        "dust": 0,
+        "windBearing": 300,
+        "windForce": 0.4
+      },
+      "audio": {
+        "wind": 0.5
+      }
+    },
+    {
+      "id": "white-night",
+      "label": "Белая ночь",
+      "air": {
+        "haze": "#A8A6C2",
+        "rim": "#E7D8C4",
+        "exposure": 0.9
+      },
+      "ground": {
+        "tint": "#8A8A7E",
+        "snow": 0,
+        "saturation": 0.85
+      },
+      "particles": {
+        "smoke": 0,
+        "embers": 0,
+        "snowfall": 0,
+        "rain": 0,
+        "dust": 0,
+        "windBearing": 250,
+        "windForce": 0.2
+      },
+      "audio": {
+        "wind": 0.2,
+        "river": 0.4
+      }
+    },
+    {
+      "id": "night-fire",
+      "label": "Ночь и зарево",
+      "air": {
+        "haze": "#7A4A38",
+        "rim": "#FF8A4A",
+        "exposure": 0.85
+      },
+      "ground": {
+        "tint": "#6C5A4C",
+        "snow": 0,
+        "saturation": 0.85
+      },
+      "particles": {
+        "smoke": 0.6,
+        "embers": 0.5,
+        "snowfall": 0,
+        "rain": 0,
+        "dust": 0,
+        "windBearing": 270,
+        "windForce": 0.4
+      },
+      "audio": {
+        "wind": 0.4,
+        "fire": 0.6
+      }
+    },
+    {
+      "id": "spring-thaw",
+      "label": "Оттепель",
+      "air": {
+        "haze": "#A9A89A",
+        "rim": "#E2D6B4",
+        "exposure": 0.97
+      },
+      "ground": {
+        "tint": "#837C66",
+        "snow": 0.15,
+        "saturation": 0.85
+      },
+      "particles": {
+        "smoke": 0,
+        "embers": 0,
+        "snowfall": 0,
+        "rain": 0.15,
+        "dust": 0,
+        "windBearing": 250,
+        "windForce": 0.2
+      },
+      "audio": {
+        "wind": 0.3,
+        "river": 0.4
+      }
+    },
+    {
+      "id": "summer-heat",
+      "label": "Летний зной",
+      "air": {
+        "haze": "#CFA06C",
+        "rim": "#FFC78A",
+        "exposure": 1.06
+      },
+      "ground": {
+        "tint": "#96895F",
+        "snow": 0,
+        "saturation": 1.05
+      },
+      "particles": {
+        "smoke": 0,
+        "embers": 0,
+        "snowfall": 0,
+        "rain": 0,
+        "dust": 0.3,
+        "windBearing": 250,
+        "windForce": 0.2
+      },
+      "audio": {
+        "wind": 0.2
+      }
+    },
+    {
+      "id": "autumn-rain",
+      "label": "Осенний дождь",
+      "air": {
+        "haze": "#8E98A6",
+        "rim": "#B8C6D8",
+        "exposure": 0.88
+      },
+      "ground": {
+        "tint": "#77786C",
+        "snow": 0,
+        "saturation": 0.8
+      },
+      "particles": {
+        "smoke": 0,
+        "embers": 0,
+        "snowfall": 0,
+        "rain": 0.6,
+        "dust": 0,
+        "windBearing": 240,
+        "windForce": 0.5
+      },
+      "audio": {
+        "wind": 0.6
+      }
+    },
+    {
+      "id": "sea-battle",
+      "label": "Морской бой",
+      "air": {
+        "haze": "#8C9AA8",
+        "rim": "#D6C8A8",
+        "exposure": 0.95
+      },
+      "ground": {
+        "tint": "#6E7A80",
+        "snow": 0,
+        "saturation": 0.85
+      },
+      "particles": {
+        "smoke": 0.6,
+        "embers": 0,
+        "snowfall": 0,
+        "rain": 0,
+        "dust": 0,
+        "windBearing": 200,
+        "windForce": 0.5
+      },
+      "audio": {
+        "wind": 0.6,
+        "cannonade": 0.6
+      }
+    },
+    {
+      "id": "frost-front",
+      "label": "Мороз на фронте",
+      "air": {
+        "haze": "#9EB8D6",
+        "rim": "#9EC7FF",
+        "exposure": 0.98
+      },
+      "ground": {
+        "tint": "#A9B6C6",
+        "snow": 0.8,
+        "saturation": 0.6
+      },
+      "particles": {
+        "smoke": 0,
+        "embers": 0,
+        "snowfall": 0.4,
+        "rain": 0,
+        "dust": 0,
+        "windBearing": 320,
+        "windForce": 0.6
+      },
+      "audio": {
+        "wind": 0.8
+      }
+    }
+  ],
+  "quizLabels": {
+    "commander-choice": "Точка поворота"
+  },
+  "methodNotes": [
+    "Даты — в двух стилях до 1 (14) февраля 1918 г., после — по новому. Каждая сцена ссылается на издание и страницу (Internet Archive); списки изданий — в «Источник»."
+  ]
+}

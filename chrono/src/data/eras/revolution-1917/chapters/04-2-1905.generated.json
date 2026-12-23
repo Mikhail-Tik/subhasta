@@ -1,0 +1,573 @@
+{
+  "id": "2-1905",
+  "order": 4,
+  "title": "Девятьсот пятый",
+  "subtitle": "Поражение в войне и первая революция, 1905",
+  "dateDisplay": "9 января — 17 декабря (22 января — 30 декабря) 1905 г.",
+  "timelineStart": 0.186846,
+  "timelineEnd": 0.298954,
+  "mood": "winter-city",
+  "sensorySummary": {
+    "weather": "",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#F2ECE1",
+      "#C83E2B"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 59.9017,
+      "lng": 30.2745
+    },
+    "distance": 800,
+    "pitch": 55,
+    "bearing": 20,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "quizzes": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0.0,
+      "caption": "Солнечное воскресенье. За Гапоном идут с иконами, хоругвями и портретами царя, поют «Спаси, Господи». У Нарвских ворот пехота даёт залп по крестному ходу.",
+      "what": "Кровавое воскресенье: шествие к Зимнему дворцу",
+      "where": {
+        "name": "Нарвские ворота, Петербург",
+        "coord": {
+          "lat": 59.9017,
+          "lng": 30.2745
+        }
+      },
+      "date": {
+        "start": "1905-01-22",
+        "precision": "day",
+        "time": "11:00"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 59.9017,
+          "lng": 30.2745
+        },
+        "distance": 800,
+        "pitch": 55,
+        "bearing": 20,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "krov-voskr-berlin-1905",
+          "citationDetail": "с. 5–7, 12, 14",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "gurevich-1906",
+          "citationDetail": "с. 60–62",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "nicholas-diary-1991",
+          "citationDetail": "с. 209 (запись 9 января ст. ст.)",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.12,
+      "caption": "Под Мукденом японцы обходят армию Куропаткина, и она отступает к Телину. В тот же вечер у царя пакуют пасхальные подарки солдатам санитарного поезда.",
+      "what": "Мукден: армия отходит к Телину",
+      "where": {
+        "name": "Мукден",
+        "coord": {
+          "lat": 41.8,
+          "lng": 123.43
+        }
+      },
+      "date": {
+        "start": "1905-03-10",
+        "precision": "day"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 41.8,
+          "lng": 123.43
+        },
+        "distance": 3000,
+        "pitch": 50,
+        "bearing": 330,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "nicholas-diary-1991",
+          "citationDetail": "с. 215 (записи 25 февраля — 2 марта ст. ст.)",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.2133,
+      "caption": "13:49. «Суворов» даёт первый выстрел. Японские снаряды рвутся от касания поручня; горит краска на стали, вспыхивают мокрые койки. За два дня эскадра почти вся погибает.",
+      "what": "Цусимское сражение",
+      "where": {
+        "name": "Цусимский пролив",
+        "coord": {
+          "lat": 34.33,
+          "lng": 130.0
+        }
+      },
+      "date": {
+        "start": "1905-05-27",
+        "precision": "day",
+        "time": "13:49"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 34.33,
+          "lng": 130.0
+        },
+        "distance": 2500,
+        "pitch": 50,
+        "bearing": 40,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "semenoff-tsushima-1912",
+          "citationDetail": "с. 55, 62–65",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "nicholas-diary-1991",
+          "citationDetail": "с. 216 (записи 16–19 мая ст. ст.)",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.3333,
+      "caption": "Жара, борщ из мяса с червями. Офицер велит накрыть брезентом тех, кто не ест, и стрелять — караул не стреляет. Ночью броненосец встаёт у Одессы.",
+      "what": "Восстание на броненосце «Князь Потёмкин-Таврический»",
+      "where": {
+        "name": "Вход в Одесский залив",
+        "coord": {
+          "lat": 46.5,
+          "lng": 30.8
+        }
+      },
+      "date": {
+        "start": "1905-06-27",
+        "precision": "day",
+        "time": "22:00"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 46.5,
+          "lng": 30.8
+        },
+        "distance": 1500,
+        "pitch": 50,
+        "bearing": 250,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "feldman-potemkin-1908",
+          "citationDetail": "с. 32–35, 44",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "nicholas-diary-1991",
+          "citationDetail": "с. 219–221 (записи 15, 20, 23, 25 июня ст. ст.)",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.4533,
+      "caption": "Американский Портсмут: жара, деревянная гостиница, толпы корреспондентов. Витте держится «как победитель» и выторговывает мир. Ночью в Петергоф летит телеграмма.",
+      "what": "Витте в Портсмуте: мир с Японией",
+      "where": {
+        "name": "Портсмут, Адмиралтейство",
+        "coord": {
+          "lat": 43.08,
+          "lng": -70.74
+        }
+      },
+      "date": {
+        "start": "1905-08-30",
+        "precision": "day"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 43.08,
+          "lng": -70.74
+        },
+        "distance": 900,
+        "pitch": 52,
+        "bearing": 270,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "witte-vosp-1923-t1",
+          "citationDetail": "с. 343–344, 348–351, 354",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "nicholas-diary-1991",
+          "citationDetail": "с. 230 (записи 17–18 августа ст. ст.)",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.56,
+      "caption": "Стачка, начатая вокруг Москвы, доходит до Петербурга: встают поезда Балтийской дороги. Царь в Петергофе сообщается со столицей только морем.",
+      "what": "Всероссийская стачка: встала Балтийская дорога",
+      "where": {
+        "name": "Петергоф",
+        "coord": {
+          "lat": 59.885,
+          "lng": 29.935
+        }
+      },
+      "date": {
+        "start": "1905-10-25",
+        "precision": "day"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 59.885,
+          "lng": 29.935
+        },
+        "distance": 2200,
+        "pitch": 48,
+        "bearing": 90,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "nicholas-diary-1991",
+          "citationDetail": "с. 238 (запись 12 октября ст. ст.)",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "nicholas-diary-1991",
+          "citationDetail": "с. 206, 236 (пояснения редакции)",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.6533,
+      "caption": "Физическая аудитория Технологического института: на скамьях амфитеатром — около сотни рабочих делегатов. Так рождается Совет; через месяц в нём 562 депутата.",
+      "what": "Петербургский совет рабочих депутатов",
+      "where": {
+        "name": "Технологический институт, Петербург",
+        "coord": {
+          "lat": 59.9165,
+          "lng": 30.3185
+        }
+      },
+      "date": {
+        "start": "1905-10-26",
+        "precision": "day"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 59.9165,
+          "lng": 30.3185
+        },
+        "distance": 800,
+        "pitch": 55,
+        "bearing": 300,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "trotsky-1905-1922",
+          "citationDetail": "с. 105, 225",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.76,
+      "caption": "Петергоф, пять часов вечера: Николай II подписывает манифест о свободах и законодательной Думе. Наутро толпа рвёт с флагов белые и синие полосы — остаются красные.",
+      "what": "Манифест 17 октября",
+      "where": {
+        "name": "Петергоф, Александрия",
+        "coord": {
+          "lat": 59.885,
+          "lng": 29.935
+        }
+      },
+      "date": {
+        "start": "1905-10-30",
+        "precision": "day",
+        "time": "17:00"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 59.885,
+          "lng": 29.935
+        },
+        "distance": 900,
+        "pitch": 52,
+        "bearing": 30,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "nicholas-diary-1991",
+          "citationDetail": "с. 239 (записи 14–18 октября ст. ст.)",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "nicholas-diary-1991",
+          "citationDetail": "с. 206 (пояснение редакции)",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "trotsky-1905-1922",
+          "citationDetail": "с. 111–112",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.88,
+      "caption": "Пресня в баррикадах, у ворот — дежурные жильцы, в столовой Прохоровской фабрики едят дружинники. Утром 17 декабря Семёновский полк бьёт по Пресне из пушек.",
+      "what": "Декабрьское вооружённое восстание: Пресня",
+      "where": {
+        "name": "Пресня, Москва",
+        "coord": {
+          "lat": 55.757,
+          "lng": 37.556
+        }
+      },
+      "date": {
+        "start": "1905-12-30",
+        "precision": "day",
+        "time": "07:00"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 55.757,
+          "lng": 37.556
+        },
+        "distance": 1000,
+        "pitch": 55,
+        "bearing": 120,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "dekabr-presnya-1924",
+          "citationDetail": "с. 18–19",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "trotsky-1905-1922",
+          "citationDetail": "с. 220",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "nicholas-diary-1991",
+          "citationDetail": "с. 244–245 (записи 11–14 декабря ст. ст.)",
+          "certainty": "V"
+        }
+      ]
+    }
+  ],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "9 (22) января 1905 г. — Кровавое воскресенье в Петербурге",
+      "14 (27) июня 1905 г. — восстание на броненосце «Князь Потёмкин-Таврический»",
+      "октябрь 1905 г. — всеобщая политическая стачка",
+      "13 (26) октября 1905 г. — первое заседание Петербургского совета рабочих депутатов",
+      "17 (30) октября 1905 г. — Манифест о свободах и законодательной Думе",
+      "3 (16) декабря 1905 г. — арест Петербургского совета",
+      "декабрь 1905 г. — вооружённое восстание в Москве, бои на Пресне"
+    ],
+    "keyFigures": [
+      "Николай II",
+      "Г. А. Гапон",
+      "С. Ю. Витте",
+      "Л. Д. Троцкий",
+      "Д. Ф. Трепов",
+      "Ф. В. Дубасов"
+    ],
+    "terms": [
+      "Первая революция",
+      "Кровавое воскресенье",
+      "петиция рабочих",
+      "всеобщая стачка",
+      "Совет рабочих депутатов",
+      "Манифест 17 октября",
+      "Государственная дума"
+    ],
+    "examTakeaway": "В 1905 г. брожение переходит в открытую революцию: расстрел 9 января, стачка и Советы вынуждают самодержавие к Манифесту 17 октября, но страна не успокаивается — конец года отмечен восстанием в Москве.",
+    "textbookRefs": [
+      {
+        "textbook": "История России. 1914—1945 гг. 10 класс / В. Р. Мединский, А. В. Торкунов",
+        "grade": 10,
+        "verified": false
+      }
+    ],
+    "provenance": [
+      {
+        "sourceId": "nicholas-diary-1991",
+        "citationDetail": "с. 205–206 (пояснения редакции, S), 209, 239",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "krov-voskr-berlin-1905",
+        "citationDetail": "с. 5–12",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "trotsky-1905-1922",
+        "citationDetail": "с. 225",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "dekabr-presnya-1924",
+        "citationDetail": "с. 19",
+        "certainty": "S"
+      }
+    ]
+  },
+  "date": {
+    "start": "1905-01-22",
+    "precision": "day",
+    "end": "1905-12-30"
+  },
+  "place": {
+    "name": "Петербург",
+    "coord": {
+      "lat": 59.94,
+      "lng": 30.31
+    }
+  },
+  "places": [
+    {
+      "id": "st-petersburg",
+      "name": "Петербург",
+      "coord": {
+        "lat": 59.94,
+        "lng": 30.31
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "narva-gate",
+      "name": "Нарвские ворота",
+      "coord": {
+        "lat": 59.9017,
+        "lng": 30.2745
+      },
+      "kind": "city",
+      "rank": 2,
+      "emphasis": true
+    },
+    {
+      "id": "winter-palace",
+      "name": "Зимний дворец",
+      "coord": {
+        "lat": 59.9399,
+        "lng": 30.3146
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "technological-institute",
+      "name": "Технологический институт",
+      "coord": {
+        "lat": 59.9165,
+        "lng": 30.3185
+      },
+      "kind": "city",
+      "rank": 2,
+      "emphasis": true
+    },
+    {
+      "id": "university-spb",
+      "name": "Петербургский университет",
+      "coord": {
+        "lat": 59.9418,
+        "lng": 30.299
+      },
+      "kind": "city",
+      "rank": 3
+    },
+    {
+      "id": "peterhof",
+      "name": "Петергоф",
+      "coord": {
+        "lat": 59.885,
+        "lng": 29.935
+      },
+      "kind": "city",
+      "rank": 2,
+      "emphasis": true
+    },
+    {
+      "id": "odessa",
+      "name": "Одесса",
+      "coord": {
+        "lat": 46.48,
+        "lng": 30.73
+      },
+      "kind": "city",
+      "rank": 2,
+      "emphasis": true
+    },
+    {
+      "id": "constanta",
+      "name": "Констанца",
+      "coord": {
+        "lat": 44.17,
+        "lng": 28.65
+      },
+      "kind": "city",
+      "rank": 3
+    },
+    {
+      "id": "moscow",
+      "name": "Москва",
+      "coord": {
+        "lat": 55.75,
+        "lng": 37.62
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "presnya",
+      "name": "Пресня, Прохоровская мануфактура",
+      "coord": {
+        "lat": 55.757,
+        "lng": 37.556
+      },
+      "kind": "city",
+      "rank": 2,
+      "emphasis": true
+    }
+  ]
+}

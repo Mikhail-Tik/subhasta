@@ -1,0 +1,488 @@
+{
+  "id": "3-duma",
+  "order": 5,
+  "title": "Думы и Столыпин",
+  "subtitle": "Думская монархия, 1906–1913",
+  "dateDisplay": "27 апреля (10 мая) 1906 г. — 12 (25) мая 1913 г.",
+  "timelineStart": 0.298954,
+  "timelineEnd": 0.406577,
+  "mood": "day",
+  "sensorySummary": {
+    "weather": "",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#F2ECE1",
+      "#C83E2B"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 59.9399,
+      "lng": 30.3146
+    },
+    "distance": 900,
+    "pitch": 55,
+    "bearing": 40,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "quizzes": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0.0,
+      "caption": "27 апреля 1906-го. Справа от трона — мундиры, слева — косоворотки и смазные сапоги. Царь читает слово депутатам, в тот же день Дума в Таврическом выбирает Муромцева.",
+      "what": "Тронная речь в Зимнем и первый день I Думы",
+      "where": {
+        "name": "Петербург, Зимний дворец, Георгиевский зал",
+        "coord": {
+          "lat": 59.9399,
+          "lng": 30.3146
+        }
+      },
+      "date": {
+        "start": "1906-05-10",
+        "precision": "day",
+        "time": "13:00"
+      },
+      "durationSec": 20,
+      "camera": {
+        "target": {
+          "lat": 59.9399,
+          "lng": 30.3146
+        },
+        "distance": 900,
+        "pitch": 55,
+        "bearing": 40,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "nicholas-diary-1991",
+          "citationDetail": "с. 258–259",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "kokovtsov-1933-t1",
+          "citationDetail": "с. 171–174",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.1389,
+      "caption": "Воскресенье, 9 июля 1906-го. Указ о роспуске расклеен по городу в шесть утра, ворота Таврического на запоре. Царь пишет в дневнике: «Свершилось!»",
+      "what": "Роспуск I Думы",
+      "where": {
+        "name": "Петербург, Таврический дворец",
+        "coord": {
+          "lat": 59.9474,
+          "lng": 30.3768
+        }
+      },
+      "date": {
+        "start": "1906-07-22",
+        "precision": "day",
+        "time": "06:00"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 59.9474,
+          "lng": 30.3768
+        },
+        "distance": 800,
+        "pitch": 52,
+        "bearing": 200,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "kokovtsov-1933-t1",
+          "citationDetail": "с. 218, 221",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "nicholas-diary-1991",
+          "citationDetail": "с. 263",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.25,
+      "caption": "Указ 9 ноября 1906-го разрешает крестьянину выйти из общины с землёй. К 1911-му так укрепились полтора миллиона дворов, а за Урал за пять лет ушло 2,5 миллиона душ.",
+      "what": "Указ 9 ноября и путь за Урал",
+      "where": {
+        "name": "Омск, пристань на Иртыше",
+        "coord": {
+          "lat": 54.9885,
+          "lng": 73.3242
+        }
+      },
+      "date": {
+        "start": "1906-11-22",
+        "precision": "day"
+      },
+      "durationSec": 20,
+      "camera": {
+        "target": {
+          "lat": 54.9885,
+          "lng": 73.3242
+        },
+        "distance": 2500,
+        "pitch": 50,
+        "bearing": 90,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "chernyshev-1911",
+          "citationDetail": "с. V; л. 9 копии",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "pereselenie-1911",
+          "citationDetail": "с. 2",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "pereselenie-1913",
+          "citationDetail": "с. 17",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.3889,
+      "caption": "«Вам нужны великие потрясения, нам нужна великая Россия», — сказал Столыпин II Думе. 3 июня 1907-го её распускают и меняют закон о выборах; в ноябре сходится III Дума.",
+      "what": "3 июня 1907: роспуск II Думы и новый избирательный закон",
+      "where": {
+        "name": "Петербург, Таврический дворец",
+        "coord": {
+          "lat": 59.9474,
+          "lng": 30.3768
+        }
+      },
+      "date": {
+        "start": "1907-06-16",
+        "precision": "day"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 59.9474,
+          "lng": 30.3768
+        },
+        "distance": 1000,
+        "pitch": 50,
+        "bearing": 320,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "kokovtsov-1933-t1",
+          "citationDetail": "с. 269, 271, 274, 277, 287",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.5139,
+      "caption": "Киев, парадный спектакль, второй антракт. Два глухих выстрела, «точно от хлопушки». Столыпин, бледный, крестит царскую ложу и опускается в кресло.",
+      "what": "Выстрел в Столыпина в Киевском городском театре",
+      "where": {
+        "name": "Киев, городской театр (опера)",
+        "coord": {
+          "lat": 50.4458,
+          "lng": 30.5133
+        }
+      },
+      "date": {
+        "start": "1911-09-14",
+        "precision": "day"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 50.4458,
+          "lng": 30.5133
+        },
+        "distance": 800,
+        "pitch": 55,
+        "bearing": 150,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "kokovtsov-1933-t1",
+          "citationDetail": "с. 475–477",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.6389,
+      "caption": "Бодайбо, 4 апреля 1912-го. Рабочие Ленских приисков идут к Надеждинскому с прошениями в руках — прибавить паёк семейным. Залп. Убито 107, умерло от ран 74.",
+      "what": "Ленский расстрел",
+      "where": {
+        "name": "Бодайбо, Ленские золотые прииски",
+        "coord": {
+          "lat": 57.8506,
+          "lng": 114.193
+        }
+      },
+      "date": {
+        "start": "1912-04-17",
+        "precision": "day"
+      },
+      "durationSec": 20,
+      "camera": {
+        "target": {
+          "lat": 57.8506,
+          "lng": 114.193
+        },
+        "distance": 2500,
+        "pitch": 50,
+        "bearing": 30,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "lena-1925",
+          "citationDetail": "с. 85–86, 172, 198",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "kokovtsov-1933-t2",
+          "citationDetail": "с. 56–57",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.7778,
+      "caption": "Осень 1912-го. Новая, IV Дума съезжается в Петербург и долго не может сорганизоваться: выборы не дали ей устойчивого большинства.",
+      "what": "Собирается IV Дума",
+      "where": {
+        "name": "Петербург, Таврический дворец",
+        "coord": {
+          "lat": 59.9474,
+          "lng": 30.3768
+        }
+      },
+      "date": {
+        "start": "1912-11-14",
+        "precision": "month"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 59.9474,
+          "lng": 30.3768
+        },
+        "distance": 900,
+        "pitch": 50,
+        "bearing": 60,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "kokovtsov-1933-t2",
+          "citationDetail": "с. 130–131",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.875,
+      "caption": "Май 1913-го, триста лет Романовым. По Волге к Костроме дует холодный резкий ветер, царь не выходит на палубу. Только в Костроме толпа обступает семью.",
+      "what": "300-летие дома Романовых: Волга и Кострома",
+      "where": {
+        "name": "Кострома",
+        "coord": {
+          "lat": 57.7677,
+          "lng": 40.9264
+        }
+      },
+      "date": {
+        "start": "1913-05-25",
+        "precision": "month"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 57.7677,
+          "lng": 40.9264
+        },
+        "distance": 1200,
+        "pitch": 50,
+        "bearing": 250,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "kokovtsov-1933-t2",
+          "citationDetail": "с. 164, 168–169",
+          "certainty": "V"
+        }
+      ]
+    }
+  ],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "27 апреля (10 мая) 1906 г. — открытие I Государственной думы",
+      "9 (22) июля 1906 г. — роспуск I Думы",
+      "9 (22) ноября 1906 г. — указ о выходе из общины",
+      "3 (16) июня 1907 г. — роспуск II Думы, новое избирательное положение («третьеиюньская монархия»)",
+      "1 (14) сентября 1911 г. — смертельное ранение Столыпина в Киеве",
+      "4 (17) апреля 1912 г. — Ленский расстрел",
+      "1913 г. — 300-летие дома Романовых"
+    ],
+    "keyFigures": [
+      "Николай II",
+      "П. А. Столыпин",
+      "В. Н. Коковцов",
+      "С. А. Муромцев",
+      "М. В. Родзянко"
+    ],
+    "terms": [
+      "Государственная дума",
+      "тронная речь",
+      "роспуск Думы",
+      "третьеиюньский избирательный закон",
+      "аграрная реформа",
+      "хутор и отруб",
+      "переселенческая политика",
+      "Ленский расстрел"
+    ],
+    "examTakeaway": "Дума стала первым в России представительным учреждением с законодательными правами, но власть и Дума не нашли общего языка: две Думы распущены, закон 3 июня 1907 г. изменил выборы. Аграрная реформа Столыпина и переселение за Урал меняли деревню, а Ленский расстрел 1912 г. вызвал новый подъём рабочего движения.",
+    "textbookRefs": [
+      {
+        "textbook": "История России. 1914—1945 гг. 10 класс / В. Р. Мединский, А. В. Торкунов",
+        "grade": 10,
+        "verified": false
+      }
+    ],
+    "provenance": [
+      {
+        "sourceId": "nicholas-diary-1991",
+        "citationDetail": "с. 258–263",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "kokovtsov-1933-t1",
+        "citationDetail": "с. 173, 218, 269–287, 475–477",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "kokovtsov-1933-t2",
+        "citationDetail": "с. 56–57, 131, 168–169",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "lena-1925",
+        "citationDetail": "с. 85–86, 172",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "pereselenie-1911",
+        "citationDetail": "с. 2",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "chernyshev-1911",
+        "citationDetail": "с. V",
+        "certainty": "S"
+      }
+    ]
+  },
+  "date": {
+    "start": "1906-05-10",
+    "precision": "day",
+    "end": "1913-05-25"
+  },
+  "place": {
+    "name": "Петербург",
+    "coord": {
+      "lat": 59.9474,
+      "lng": 30.3768
+    }
+  },
+  "places": [
+    {
+      "id": "winter-palace",
+      "name": "Зимний дворец",
+      "coord": {
+        "lat": 59.9399,
+        "lng": 30.3146
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "tauride-palace",
+      "name": "Таврический дворец",
+      "coord": {
+        "lat": 59.9474,
+        "lng": 30.3768
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "peterhof",
+      "name": "Петергоф",
+      "coord": {
+        "lat": 59.8863,
+        "lng": 29.9086
+      },
+      "kind": "city",
+      "rank": 3
+    },
+    {
+      "id": "omsk",
+      "name": "Омск",
+      "coord": {
+        "lat": 54.9885,
+        "lng": 73.3242
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "kiev-theatre",
+      "name": "Киев, городской театр",
+      "coord": {
+        "lat": 50.4458,
+        "lng": 30.5133
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "bodaibo",
+      "name": "Бодайбо",
+      "coord": {
+        "lat": 57.8506,
+        "lng": 114.193
+      },
+      "kind": "city",
+      "rank": 2,
+      "emphasis": true
+    },
+    {
+      "id": "kostroma",
+      "name": "Кострома",
+      "coord": {
+        "lat": 57.7677,
+        "lng": 40.9264
+      },
+      "kind": "city",
+      "rank": 2
+    }
+  ]
+}
