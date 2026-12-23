@@ -2245,6 +2245,16 @@
   leipzig» и «washington × vienna», новых открытых нет; подпись «Русских в Варшаве» — по Богдановичу и Кутузову 1947;
   tsc, vitest 1183, pack, measure, walk чистые. В прологе одни правители ещё в 26 сценах — N-37.
 
+### N-42 P2 Картина к «Штурму Корфу»: последняя сцена пролога без своей картины
+- status: claimed
+- owner: Claude · поток «Ядро 1812 и параллели» · 2026-12-23 UTC
+- branch: `claude/N-42-corfu` (поверх `claude/N-41-austerlitz`; сливается следом)
+- files: `data/research/v77/scene_pics_1812.json`, `data/research/v70/harvest_1812.json` (через `tools/harvest_pics.py`),
+  `tools/wire_pics_1812.py`, `tools/rights_registry.py`, `chrono/tests/scenepics.test.ts` (список WITHOUT)
+- evidence: N-39 оставила без картины две сцены — «Штурм Корфу» и «Записку Карамзина». В Рейксмузеуме есть фотографии крепостей
+  Корфу около 1860 года (Public Domain).
+- accept: «Штурм Корфу» открывается Старой крепостью Корфу; в WITHOUT остаётся только «Записка Карамзина»; тесты зелёные.
+
 ### N-41 P1 «Аустерлиц» растёт ровно: девять сцен вместо шести
 - status: claimed
 - owner: Claude · поток «Ядро 1812 и параллели» · 2026-12-23 UTC
