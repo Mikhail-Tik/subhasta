@@ -1283,8 +1283,11 @@
 - accept: в сцене 1:1 предмет берётся в руки клавишей E и щелчком; E не поворачивает глаз ни в сцене, ни на поле, ни в пилоте.
 
 ### F-13 P2 Облака поля и пилота — общая функция (продолжение L-8)
-- status: open
-- files: `chrono/src/field3d/common.ts` (`highClouds` в `skyDome`), `chrono/src/field3d/pilot/daylight.ts`
+- status: claimed
+- owner: codex-fable · 2026-12-23 UTC
+- branch: `codex-fable/F-13-one-sky`
+- files: `chrono/src/field3d/common.ts` (`highClouds` в `skyDome`), `chrono/src/field3d/pilot/daylight.ts`, `chrono/src/field3d/view.ts`
+  (общий: одна строка — часы боя и облачность часа небу), новый `chrono/tests/sky.test.ts`
 - evidence: на полях облака стоят, у пилота свой шум; в сценах 1:1 с L-8 облака плывут по `field3d/shared/clouds.ts`.
 - accept: поле и пилот берут `CLOUDS_GLSL` и `CLOUD_DRIFT` из `shared/clouds.ts`; движение — функция времени сцены; облачность — число; бюджет кадра не превышен.
 
