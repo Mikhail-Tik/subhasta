@@ -118,22 +118,28 @@ export const SHAPES_PETROVSKY: Record<string, Shape> = {
           [cx + u * rx, cy + lift * (1 - u * u - v * v) + rnd() * 0.004, cz + v * rz], [0, rnd() * Math.PI, 0]);
       }
     };
+    /* a soft round tube along points: a stole of fur */
+    const tube = (pts: [number, number, number][], r: number, color: number) =>
+      k.put(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(([x, y, z]) => new THREE.Vector3(x, y, z))), 24, r, 8, false), color, [0, 0, 0]);
     /* a fox pelt: a soft long body covered in tufts, the bushy brush with its white tip */
     const fox = (x: number, y: number, z: number, turn: number) => k.group((g) => {
       g.put(new THREE.SphereGeometry(1, 16, 8).scale(0.2, 0.03, 0.08), FOX, [0, 0.02, 0]);
       for (let i = 0; i < 26; i++) g.put(new THREE.SphereGeometry(1, 5, 3).scale(0.026, 0.012, 0.018), i % 3 ? FOX : 0xc98a4a, [-0.17 + (i % 13) * 0.028, 0.044 + (i % 2) * 0.004, (i < 13 ? -0.03 : 0.03)], [0, i * 0.7, 0]);
-      for (let i = 0; i < 7; i++) g.put(new THREE.SphereGeometry(1, 8, 6).scale(0.045 - i * 0.003, 0.034 - i * 0.002, 0.04 - i * 0.002), i > 5 ? FOX_LIGHT : FOX, [-0.21 - i * 0.04, 0.03, 0.02 + i * 0.012]);
+      g.put(new THREE.SphereGeometry(1, 14, 8).scale(0.15, 0.04, 0.05), FOX, [-0.3, 0.03, 0.03], [0, -0.25, 0]);
+      g.put(new THREE.SphereGeometry(1, 10, 6).scale(0.045, 0.032, 0.036), FOX_LIGHT, [-0.44, 0.03, 0.065], [0, -0.25, 0]);
     }, [x, y, z], [0, turn, 0]);
     if (!s) {
       /* the coat bundled: plum cloth outside, a deep fur collar and the fur at the hem showing */
       k.put(new THREE.SphereGeometry(1, 20, 10).scale(0.36, 0.12, 0.26), PLUM, [0, 0.1, 0]);
       k.put(new THREE.SphereGeometry(1, 16, 8).scale(0.3, 0.07, 0.2), 0x6a3446, [0.04, 0.16, -0.02]);
-      for (let i = 0; i < 9; i++) k.put(new THREE.SphereGeometry(1, 8, 6).scale(0.055, 0.045, 0.05), i % 2 ? MARTEN : 0x7a5838, [-0.24 + i * 0.06, 0.2 + Math.sin(i) * 0.01, -0.2 + Math.abs(i - 4) * 0.012]);
+      tube([[-0.28, 0.17, -0.12], [-0.14, 0.2, -0.2], [0.04, 0.21, -0.22], [0.2, 0.19, -0.17], [0.3, 0.15, -0.08]], 0.05, MARTEN);
+      tufts(0.01, 0.2, -0.19, 0.27, 0.05, 30, MARTEN, 0x7a5838, 0.03);
       tufts(0, 0.03, 0.22, 0.3, 0.05, 40, MARTEN, 0x7a5636, 0.02);
       for (let i = 0; i < 4; i++) k.ball(0.011, 0xc9a24a, [0.2, 0.2 - i * 0.03, -0.15 + i * 0.07]);
       fox(0.05, 0.2, 0.06, 0.5);
       /* a sable stole, dark and soft, curled at the foot of the heap */
-      for (let i = 0; i < 12; i++) { const a = 0.4 + i * 0.32; k.put(new THREE.SphereGeometry(1, 8, 6).scale(0.045, 0.04, 0.045), i % 2 ? SABLE : 0x4a382a, [-0.3 + 0.24 * Math.cos(a) * (1 - i * 0.03), 0.035, 0.3 + 0.14 * Math.sin(a)]); }
+      tube([[-0.05, 0.035, 0.36], [-0.2, 0.035, 0.42], [-0.38, 0.035, 0.36], [-0.44, 0.035, 0.22], [-0.36, 0.035, 0.12]], 0.035, SABLE);
+      tufts(-0.25, 0.05, 0.32, 0.18, 0.1, 30, SABLE, 0x4a382a, 0.02);
       return k.done();
     }
     /* spread open: the cloth face down, the fur lining up and thick, the sleeves out, the silk at the hem */
@@ -142,7 +148,7 @@ export const SHAPES_PETROVSKY: Record<string, Shape> = {
     for (const x of [-1, 1]) { k.put(new THREE.SphereGeometry(1, 12, 6).scale(0.18, 0.04, 0.09), PLUM, [x * 0.56, 0.03, -0.3], [0, x * 0.25, 0]); tufts(x * 0.7, 0.05, -0.33, 0.05, 0.06, 14, MARTEN, 0x7a5636); }
     k.box(0.8, 0.006, 0.05, SILK, [0, 0.022, 0.48]);
     fox(0.62, 0.0, 0.46, 0.2);
-    for (let i = 0; i < 10; i++) k.put(new THREE.SphereGeometry(1, 8, 6).scale(0.045, 0.04, 0.045), i % 2 ? SABLE : 0x4a382a, [-0.75 + i * 0.05, 0.035, 0.45 + Math.sin(i * 0.8) * 0.05]);
+    tube([[-0.78, 0.035, 0.42], [-0.62, 0.035, 0.5], [-0.46, 0.035, 0.44], [-0.32, 0.035, 0.52]], 0.035, SABLE);
     return k.done();
   },
 };
