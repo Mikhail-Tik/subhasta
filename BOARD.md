@@ -1367,7 +1367,7 @@
   комнате меток нет; сцена без соседей не меняется.
 
 ### F-19 P1 Сцена 1:1 на телефоне: шторка просвечивает, подписи зовут клавиши, метки входов не помещаются
-- status: claimed
+- status: done · `9615796` (сборка — `991f539`)
 - owner: codex-fable · 2026-12-23 UTC
 - branch: `codex-fable/F-19-phone-scene`
 - files: `field3d/room/room.css`, `field3d/room/ui.ts`, `main.ts` (общий: поля меток входов и подпись в дымке), `tests/keys.test.ts`

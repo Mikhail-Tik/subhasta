@@ -18,6 +18,16 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **F-19 (23 Dec 2026): a 1:1 scene on a phone (BOARD F-19; codex-fable).** `9615796`, docs `991f539`. A pass on a 390×844 touch screen
+  (iPhone 13 in Chromium's emulation) over the lane's own work found and mended: a scene's sheet from below («Управление»,
+  «В это же время», a thing's or a figure's card) lay over the bar and the line of the first seconds without hiding them — both
+  read through its text; it is solid now, the line goes while a sheet is open, and a word about what was just done stands over
+  the sheet (`room.css`, the phone's block). The scene's buttons were «Полёт · F» and «Взять в руки · E» on a touch screen: a key
+  is named with a mouse only (`room/ui.ts`, one function `key()`; `tests/keys.test.ts` +1). Over Moscow one of the three doors'
+  marks was seen: the part of the picture a mark may stand in is the wide screen's no more (`main.ts` `doorKeep`). The haze's
+  caption is set in two lines when the name is long. tsc, vitest 1237, pack, walk clean (14 steps); the phone pass again: the
+  sheet solid, «Полёт», two doors in the frame, the caption within the screen, no page errors.
+  **Left to lane A:** on a phone the switcher's button lies over the second line of a scene's title (A-11).
 - **23 Dec 2026: ChronoGlobe — every scene of the epoch hears at least two voices in «В это же время» (board N-38, lane «Ядро
   1812 и параллели», Claude).** `f6395de9`, `ad91bb83`, `7e1fd761`, `9369a61f`, `1449937e`, `84ed5eef`, `9b6a6a8a` (docs `2400ae1f`,
   `d1caa8f7`, `b3b07089`, `3310b36c`, `b1e8d80d`, `32d03a21`). 46 scenes of the prologue and epilogue heard one voice; now all 137
