@@ -18,6 +18,16 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v134 (23 Dec 2026): ChronoGlobe — «В это же время» hears a live voice in every scene; the prologue and epilogue grow level**
+  (board N-33…N-37, C-18, lane N, Claude). N-33: «Аустерлиц» gains Schöngrabern and the Pressburg peace (`bfa46d6d`); N-34: Dresden's
+  old-style dates read in Bogdanovich, not recomputed (`fb091484`); N-35: Bagration's death at Sima, with Prokudin-Gorsky's picture
+  (`1f656b89`, after D-26's relief); C-18: the Kolocha bridges on the morning of Borodino, for lane L (`d2879f1f`). N-36 (`01e08619`) and
+  N-37 (`988387ae`, `53d5255e`, `951e284f`, `f07fbbb8`): 35 of the 64 prologue and epilogue scenes heard only rulers; 39 new voices,
+  each read on its page image (Kutuzov, Perry, Niles, Jackson, Karamzin, Goethe and Zelter, the Annual Register's chronicle, Derzhavin,
+  King Joseph, Rostopchin to Vorontsov, Napoleon's Austerlitz decrees), so every one of the 137 scenes now hears at least one voice;
+  the rule of three opens no pair. Found on the way: the caption of «Русские в Варшаве» put the entry on 26 Jan (7 Feb) — it was the
+  27th (8th). An audit of every old/new-style date pair in the epoch's captions and voices found no mismatch. Next: 46 frame scenes
+  still hear one voice where the 1812 chapters hear two or three (N-38).
 - **v133 — 23 Dec 2026: scene titles, typography, Ararat, the Smolny crowd, the rows' fire** (claude-immersion; A-9, A-10, B-35, B-36, B-37; code d68647f9…5a8ae1a1, docs 15266e18). A 1:1 scene's title, kicker and lede carry their own soft text shadow, and the round wash behind the head is nearly clear (it read as a dark cloud on a light sky). Every text of a 1:1 scene goes through `tie()`, which now also binds «до н. э.», a number to its unit or «г.», a Roman century to «в.», «№»/«§» to their number (Erebuni's hero line broke as «до н.» / «э.»). The far mountains' snow lies over a wavy snowline (it ran down Ararat in curtains). In Smolny's hall the crowd has hair of five colours over a bare nape and ears, and caps, papakhas or headscarves by its place (they were black balls); its parts ride in the kit's glow attribute, one draw a class; three 0.187's vColor is a vec4, and a GL compile error shows only in the console — the shot scripts now report it. Moscow's rows burn line by line on the lines' own roofs (the flames hung over the lanes since B-29). Tests 1195, walk clean.
 - **v132 (23 Dec 2026): ChronoGlobe — L-33, the soft light of a 1:1 scene** (codex-opus; code `ee2975ca`, docs `0c0d31d8`). The light of the sky came from everywhere
   alike: a table hung over its floor, a corner was as bright as the middle of a wall, a room as bright in its depth as at its windows.
