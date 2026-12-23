@@ -17,9 +17,10 @@ export interface RouteStore {
 
 /** The store over a key–value storage (the browser's, or a map in the tests). */
 export function routeStore(storage: Pick<Storage, 'getItem' | 'setItem'> | null): RouteStore {
-  let memory: LessonRoute[] = [];
+  let memory: LessonRoute[] = [], refused = false;
   const read = (): LessonRoute[] => {
-    if (!storage) return memory;
+    /* a storage that refused a write (full, or a private window) is behind: this visit's list is the one in memory */
+    if (!storage || refused) return memory;
     try {
       const raw = JSON.parse(storage.getItem(STORE_KEY) ?? '[]') as unknown;
       return Array.isArray(raw) ? raw.map((r) => readRoute(r).route).filter((r): r is LessonRoute => !!r) : [];
@@ -27,7 +28,7 @@ export function routeStore(storage: Pick<Storage, 'getItem' | 'setItem'> | null)
   };
   const write = (list: LessonRoute[]): void => {
     memory = list;
-    try { storage?.setItem(STORE_KEY, JSON.stringify(list)); } catch { /* full or refused: kept for this visit */ }
+    try { storage?.setItem(STORE_KEY, JSON.stringify(list)); } catch { refused = true; /* full or refused: kept for this visit */ }
   };
   return {
     list: read,
