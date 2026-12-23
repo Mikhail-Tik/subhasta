@@ -1,0 +1,140 @@
+/* Our ready lesson routes (lesson/routes/): every stop and every detail lands on something the cartridge and the switcher hold
+   today. A scene renamed, a chapter's scenes moved, a pair of eyes taken off a ground, a thing taken out of a room — this fails
+   and names the stop, so a route never leads a class to an empty place. */
+import { describe, expect, it } from 'vitest';
+import { loadEra } from '../src/core/load';
+import type { SceneFile } from '../src/core/scenes';
+import { GROUND_ROUTES } from '../src/data/eras';
+import { era1812 } from '../src/data/eras/1812';
+import lessons from '../src/data/eras/1812/lessons.generated.json';
+import { ROOM_SCENES } from '../src/data/eras/timemachine';
+import { filmBeat, filmPlace, groundBookmark, placeOfAddress } from '../src/lesson/host';
+import { ownAddress, packRoute, packedAddress, readLessonAddress, unpackRoute } from '../src/lesson/pack';
+import { LIMITS, SHEETS, isStopAddress, readRoute, type LessonRoute, type StopLook } from '../src/lesson/route';
+import { LESSON_ROUTES } from '../src/lesson/routes';
+import { relief } from './relief';
+
+const ix = loadEra(era1812);
+const routes = GROUND_ROUTES['war-1812'];
+const ours = LESSON_ROUTES['war-1812'] ?? [];
+const pictures = new Set((relief('field/scenes-war-1812.json') as SceneFile).scenes.map((s) => s.id));
+type GroundLessonJson = { kind: string; battleId?: string; perspectives?: { id: string }[] };
+const eyesOf = (battle: string): string[] =>
+  (((lessons as unknown as { lessons: GroundLessonJson[] }).lessons).find((l) => l.kind === 'ground' && l.battleId === battle)?.perspectives ?? []).map((p) => p.id);
+const people = new Set([...ix.people.keys(), ...ix.roster.keys()]);
+
+/** The room scene a stop's address opens, if it is one of the time machine's 1:1 scenes. */
+function roomOf(hash: string): string | null {
+  const p = placeOfAddress(hash, ix, routes);
+  return p.what === 'scene' && p.id in ROOM_SCENES ? p.id : null;
+}
+async function thingsOf(room: string): Promise<Set<string>> {
+  const s = await ROOM_SCENES[room]!();
+  return new Set(s.items.map((i) => i.id));
+}
+function checkAddress(hash: string, where: string): void {
+  expect(isStopAddress(hash), where).toBe(true);
+  const p = placeOfAddress(hash, ix, routes);
+  expect(p.what, `${where}: ${hash} opens nothing the page knows`).not.toBe('other');
+  if (p.what === 'picture') expect(pictures.has(p.id), `${where}: no scene after a painting «${p.id}»`).toBe(true);
+  if (p.what === 'field') expect(ix.fields.has(p.id), `${where}: no battle «${p.id}»`).toBe(true);
+  const g = groundBookmark(hash.split('~')[0]!, ix);
+  if (g) {
+    const b = ix.fields.get(g.battle)!;
+    const days = Math.round((Date.parse(b.date.end ?? b.date.start) - Date.parse(b.date.start)) / 864e5) + 1;
+    expect(g.minute, `${where}: ${hash} outside the battle's days`).toBeLessThan(days * 1440);
+    if (g.eyes) expect(eyesOf(g.battle), `${where}: the ground of «${g.battle}» has no eyes «${g.eyes}»`).toContain(g.eyes);
+  }
+}
+
+describe('our ready lesson routes', () => {
+  it('are there for 1812, each read back as it is written (no field dropped, nothing past its limit)', () => {
+    expect(ours.length).toBeGreaterThanOrEqual(4);
+    for (const r of ours) {
+      const back = readRoute(JSON.parse(JSON.stringify(r)));
+      expect(back.dropped, r.id).toEqual([]);
+      expect(back.route, r.id).toEqual(r);
+      expect(r.era).toBe('war-1812');
+      expect(r.stops.length).toBeLessThanOrEqual(LIMITS.stops);
+    }
+  });
+  it('have their own ids, and stops with their own ids in each route', () => {
+    const ids = ours.map((r) => r.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ids) expect(id.startsWith('my-'), `«my-» is a teacher's own: ${id}`).toBe(false);
+    for (const r of ours) {
+      const s = r.stops.map((x) => x.id);
+      expect(new Set(s).size, r.id).toBe(s.length);
+    }
+  });
+  it('give every stop a task or a question for the class (a route adds no facts: its lines ask, the places answer)', () => {
+    for (const r of ours) for (const s of r.stops) {
+      expect(s.say?.length ?? 0, `${r.id}/${s.id}`).toBeGreaterThan(20);
+      expect(/[?]|Найдите|Покажите|Назовите|Проследите|Сравните|Посмотрите|Возьмите|Откройте/u.test(s.say ?? ''), `${r.id}/${s.id}: «${s.say}»`).toBe(true);
+    }
+  });
+
+  it('land each film stop on the very scene its number names, on its day (not on a fallback)', () => {
+    for (const r of ours) for (const s of r.stops) {
+      if (s.at.kind !== 'film') continue;
+      const where = `${r.id}/${s.id}`;
+      const b = filmBeat(ix, s.at);
+      expect(b, `${where}: no chapter «${s.at.chapter}»`).not.toBeNull();
+      expect(filmPlace(b!), where).toEqual({ kind: 'film', chapter: s.at.chapter, beat: s.at.beat, date: s.at.date });
+    }
+  });
+
+  it('open by each address a place the page holds: the switcher\'s scene, a battle with these eyes, a painting\'s scene', () => {
+    for (const r of ours) for (const s of r.stops) {
+      if (s.at.kind === 'address') checkAddress(s.at.hash, `${r.id}/${s.id}`);
+      for (const l of s.look ?? []) if (l.kind === 'view') checkAddress(l.hash, `${r.id}/${s.id} «${l.label}»`);
+    }
+  });
+
+  it('point each detail at what exists: a person\'s page or road, a sheet of the page, an hour, a thing of the room on the screen', async () => {
+    const things = new Map<string, Set<string>>();
+    for (const r of ours) for (const s of r.stops) {
+      const where = `${r.id}/${s.id}`;
+      const room = s.at.kind === 'address' ? roomOf(s.at.hash) : null;
+      for (const l of (s.look ?? []) as StopLook[]) {
+        const tag = `${where} «${l.label}»`;
+        switch (l.kind) {
+          case 'page': if (l.ref.kind === 'person') expect(people.has(l.ref.id), tag).toBe(true); break;
+          case 'follow': expect(ix.people.has(l.person), tag).toBe(true); break;
+          case 'sheet': expect(SHEETS).toContain(l.sheet); break;
+          case 'hour': expect(l.time, tag).toMatch(/^([01]\d|2[0-3]):[0-5]\d$/); break;
+          case 'thing': {
+            expect(room, `${tag}: a thing on a stop that is no 1:1 room`).not.toBeNull();
+            if (!things.has(room!)) things.set(room!, await thingsOf(room!));
+            expect(things.get(room!)!.has(l.id), `${tag}: no «${l.id}» in ${room}`).toBe(true);
+            break;
+          }
+          case 'point': expect(Math.abs(l.lat)).toBeLessThanOrEqual(90); break;
+          case 'view': break;
+        }
+      }
+    }
+  });
+
+  it('take no detail away from a place: a route adds buttons over the place and none of its own things are left out', async () => {
+    /* Mikhail's rule (AGENTS.md): nothing a place holds is taken off. A route's things are a few the teacher points at; the room
+       keeps all its others in reach. Here: every room a route visits still has more things than the route names. */
+    for (const r of ours) for (const s of r.stops) {
+      const room = s.at.kind === 'address' ? roomOf(s.at.hash) : null;
+      if (!room) continue;
+      const named = (s.look ?? []).filter((l) => l.kind === 'thing').length;
+      expect((await thingsOf(room)).size, `${r.id}/${s.id}`).toBeGreaterThan(named);
+    }
+  });
+
+  it('pass as a link of a modest length, and each comes back from its own short address', async () => {
+    for (const r of ours) {
+      expect(readLessonAddress(ownAddress(r.id))).toEqual({ id: r.id });
+      const code = await packRoute(r as LessonRoute);
+      const hash = packedAddress(code);
+      expect(hash.length, r.id).toBeLessThan(6000);
+      expect(readLessonAddress(hash)).toEqual({ code });
+      expect(readRoute(await unpackRoute(code)).route, r.id).toEqual(r);
+    }
+  });
+});

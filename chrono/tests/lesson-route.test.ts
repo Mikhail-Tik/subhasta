@@ -59,7 +59,8 @@ describe('reading a route', () => {
   it('keeps the notes’ paragraphs, folds other white space, takes out control characters', () => {
     expect(clip('  a \t b\n\n\n\nc\u0007 ', 100, true)).toBe('a b\n\nc');
     expect(clip('a\nb', 100)).toBe('a b');
-    expect(slug('Бородино 1812', 'r')).toBe('1812');
+    expect(slug('Бородино 1812', 'r')).toBe('borodino-1812');
+    expect(slug('Щит и ёлка', 'r')).toBe('shchit-i-elka');
     expect(slug('!!!', 'r')).toBe('r');
   });
   it('takes the page’s own forms of address, and no other', () => {

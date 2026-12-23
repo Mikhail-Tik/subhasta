@@ -72,6 +72,9 @@ import './ui/styles/dock.css';
 import './ui/styles/knowledge.css';
 import { fetchRetry } from './core/retry';
 import { drawNow } from './field3d/shared/quality';
+import { lessonWanted } from './lesson/wake';
+import type { Lessons } from './lesson';
+import type { LessonHost } from './lesson/host';
 
 declare global { interface Window { __CHRONO_TEX?: string; __CHRONO_AUDIO?: string; __CHRONO_ERA?: string; __chrono?: unknown } }
 
@@ -720,9 +723,20 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   const roomWait = waitLine();
   /* the room's part may come after the viewer has closed its tab or opened another: then it does not open by itself */
   const roomSheet = (id: string, route: Route): (() => void) => () => withRoom((r) => { if (dock.current !== id) return; dock.renew(id); r.toggle(true, dock.button(id) ?? undefined, route); });
-  dock.add({ id: 'lessons', label: 'Урок', order: 20, panel: () => room?.element ?? roomWait, room: true, shown: () => !ground?.panels.lesson,
-    hint: 'Уроки за три минуты: вид с земли, другой взгляд в тот же час, оригинал, вывод учеников',
-    open: roomSheet('lessons', { kind: 'index', what: 'lessons' }), close: () => room?.toggle(false) });
+  /* «Урок» (lesson/, LESSONS.md): the routes a teacher takes a class through — its part is read when first asked for; the short
+     lessons on the ground («Урок за три минуты») stay on the reading room's shelf, one touch away from the sheet */
+  let lessons: Lessons | null = null, lessonsAsk: Promise<Lessons> | null = null;
+  const lessonsWait = waitLine();
+  /* on a ground with its own «Урок» (the eyes, what is seen) the routes' tab steps aside, and comes back as «Маршрут» while a route
+     is being made there */
+  const lessonsShown = (): boolean => {
+    const both = !!ground?.panels.lesson, l = dock.button('lessons')?.querySelector('.cg-dt-l');
+    if (l) l.textContent = both ? 'Маршрут' : 'Урок';
+    return !both || !!lessons?.editing;
+  };
+  dock.add({ id: 'lessons', label: 'Урок', order: 20, panel: () => lessons?.panel ?? lessonsWait, shown: lessonsShown,
+    hint: 'Маршруты урока: остановки, пауза мира, указка и прожектор, свой маршрут ссылкой; уроки за три минуты',
+    open: () => { if (!lessons) readyLessons().then(() => dock.renew('lessons'), () => { lessonsWait.textContent = 'Не загрузилось: проверьте соединение'; }); } });
   dock.add({ id: 'hours', label: 'Часы боя', short: 'Часы', order: 30, panel: fieldBar.element, shown: () => fieldBar.active && !filming, hint: 'Фаза этого часа, все фазы по часам, ключ плана',
     open: () => requestAnimationFrame(() => fieldBar.reveal()) });
   dock.add({ id: 'sync', shown: () => !['bastille','senate-1825'].includes(stage.battle?.id ?? ''), label: 'В это же время', short: 'Сейчас', order: 50, more: () => !!stage.battle, panel: () => room?.element ?? roomWait, room: true,
@@ -797,7 +811,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     textures: window.__CHRONO_TEX ?? 'tex/',
   });
   /* the room opened by itself (a pin, a link, its key) or turned to another page: the strip marks the door it stands behind */
-  r.onState = (open, route) => dock.mark(!open ? null : route.kind === 'day' ? 'sync' : route.kind === 'index' && route.what === 'lessons' && !ground?.panels.lesson ? 'lessons' : 'library');
+  r.onState = (open, route) => dock.mark(!open ? null : route.kind === 'day' ? 'sync' : 'library');
   room = r;
   r.update(clock.frame);
   return r;
@@ -1567,6 +1581,70 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     } else if (paris || pending) showGlobe();
   });
   openAddress();
+
+  /* ───────── the lesson mode (lesson/host.ts): what a route asks of the page, each the page's own act ───────── */
+  const hhmmOf = (m: number): string => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}${String(Math.floor(m) % 60).padStart(2, '0')}`;
+  const leaveForGlobe = (): void => { dock.close(); closeSpot(); if (paris || ground || stage.battle || pending) showGlobe(); else closeScene(); };
+  const quiet = (): void => { if (lesson) setLesson(false); };   /* the projector hides the sheets: a detail that opens one lifts it */
+  const lessonHost: LessonHost = {
+    era, ix, routes,
+    film: (t) => { leaveForGlobe(); stage.leaveFree(); stage.release(); wantPlay = false; clock.flyTo(t); dirty = true; },
+    overGlobe: (lat, lng, km, tilt, t) => { leaveForGlobe(); stage.release(); wantPlay = false; if (t !== undefined) clock.flyTo(t); stage.flyFree(lat, lng, km, tilt); dirty = true; },
+    open: (hash) => {
+      dock.close(); closeSpot();
+      const page = routeOfHash(hash);
+      if (page) { quiet(); withRoom((r) => r.go(page)); return; }
+      relink(hash); cancelSwitch(); openAddress();
+    },
+    address: () => location.hash,
+    eyes: (battle, minute, id) => {
+      if (!ground || stage.battle?.id !== battle || pending) return false;
+      fieldBar.setMinutes(minute);
+      if (id) ground.eyesOf(id);
+      touched();
+      return true;
+    },
+    page: (ref) => { quiet(); withRoom((r) => r.go(ref)); },
+    glance: (lat, lng) => { if (ground || paris) return; stage.glance(lat, lng); arcs.set({ lat, lng }, [{ lat, lng, color: 'gold' }]); dirty = true; },
+    follow: (id) => { if (ground || paris) return; leaveOrCancel(); stage.follow({ kind: 'person', id }); altimeter.set(stage.currentLevel, stage.following); dirty = true; },
+    take: (id) => { if (paris?.kind !== 'room') return false; paris.take(id); paris.hand(); return true; },
+    minutes: (m) => { if (!stage.battle) return false; fieldBar.setMinutes(m); touched(); return true; },
+    sheet: (name) => {
+      if (name === 'pictures') { const i = pictureViewer ? sceneArtIndex(pictureViewer.pictures, sceneArtShown) : -1; pictureViewer?.open(Math.max(0, i)); return; }
+      quiet();
+      dock.open(name);
+    },
+    hold: (on) => {
+      if (pending) return;
+      if (paris) { if (paris.kind === 'room') paris.hold(on); return; }
+      if (ground) { if (on) ground.hold(); else if (!ground.running) ground.toggleLive(); return; }
+      if (stage.battle) return;
+      if (on) { wantPlay = false; clock.pause(); } else wantPlay = true;
+      dirty = true;
+    },
+    held: () => (pending ? null : paris ? (paris.kind === 'room' ? paris.held : null) : ground ? !ground.running : stage.battle ? null : !(clock.playing || wantPlay)),
+    placeKey: () => (pending ? '' : paris ? `scene:${standaloneId}` : ground ? `ground:${stage.battle?.id ?? ''}` : stage.battle ? `plan:${stage.battle.id}` : 'globe'),
+    here: () => {
+      if (paris) return { hash: paris.address?.() ?? location.hash, beat: null, title: routes.find((r) => r.id === standaloneId)?.title ?? '' };
+      const b = stage.battle;
+      if (b && ground) return { hash: filming ? `#film-${b.id}` : groundAddress(b, fieldBar.value, eyes), beat: null, title: `${b.name}, ${hhmmOf(fieldBar.value).replace(/(\d\d)(\d\d)/, '$1:$2')}` };
+      if (b) return { hash: `#plan-${b.id}-${hhmmOf(fieldBar.value)}`, beat: null, title: `${b.name}: план` };
+      if (sceneNow) return { hash: `#scene-${sceneNow.rec.id}`, beat: null, title: sceneNow.rec.title };
+      const k = clock.frame.key;
+      return { hash: `#${k.chapter.id}`, beat: k, title: k.what || k.chapter.title };
+    },
+    projector: (on) => { if (on !== undefined && on !== lesson) setLesson(on); return lesson; },
+    closeSheet: () => dock.close(),
+    openSheet: () => { quiet(); dock.refresh(); dock.open('lessons'); },
+    shortLessons: () => { quiet(); withRoom((r) => r.go({ kind: 'index', what: 'lessons' })); },
+  };
+  function readyLessons(): Promise<Lessons> {
+    return (lessonsAsk ??= import('./lesson').then(({ mountLessons }) => (lessons = mountLessons(lessonHost)), (e: unknown) => { lessonsAsk = null; throw e; }));
+  }
+  /* a lesson's link, or a lesson this tab was in before a reload: its part comes in once the page has opened its own address */
+  if (lessonWanted(initialHash)) void readyLessons().then((l) => l.fromAddress(initialHash).then((ok) => { if (!ok) l.resume(); }), (e: unknown) => console.error(e));
+  addEventListener('hashchange', () => { if (!lessons && location.hash.startsWith('#lesson-')) void readyLessons().then((l) => l.fromAddress(location.hash), () => {}); });
+
   void document.fonts.ready.then(() => { stage.measureLabels(); remeasure(); dirty = true; });
   requestAnimationFrame(tick);
 
