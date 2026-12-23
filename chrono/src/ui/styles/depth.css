@@ -15,6 +15,9 @@
 .cg-fig-unit{font:500 max(.72rem,10.5px)/1 var(--sans);letter-spacing:.01em;color:rgba(242,236,225,.84)}
 .cg-fig-unit i{border-radius:1px;width:.7rem;height:.42rem}
 .cg-fig-event{font:italic 500 max(.84rem,11.5px)/1 var(--serif);color:rgba(242,236,225,.82)}
+/* the name of an event's place over a line of the globe (an army's way, a link's arc): a soft dark ground under the words, so the line
+   passes under them, not through them (board A-19) */
+.cg-fig-event span,.cg-fig-where span{padding:.12rem .3rem .16rem;margin:-.12rem -.3rem -.16rem;border-radius:4px;background:radial-gradient(closest-side,rgba(7,9,13,.62),rgba(7,9,13,.38) 70%,rgba(7,9,13,0))}
 .cg-fig-event i{border:0;border-radius:0;background:none;width:.8rem;height:.8rem;position:relative}
 .cg-fig-event i::before,.cg-fig-event i::after{content:"";position:absolute;left:50%;top:-.05rem;width:1.5px;height:.9rem;background:currentColor;transform-origin:50% 50%}
 .cg-fig-event i::before{transform:rotate(45deg)}
