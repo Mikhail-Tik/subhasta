@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 326,
-  "open": 326,
+  "pictures": 329,
+  "open": 329,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 186
+  "original_at_least_2000px": 189
  },
  "pictures": [
   {
@@ -1367,6 +1367,27 @@
    "status": "open"
   },
   {
+   "key": "brown-226867-westphalian-officers-1808",
+   "file": "data/research/v35/pictures/brown-226867-westphalian-officers-1808.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-vereya-dorokhov-1812"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:226867/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:226867/full/full/0/default.jpg",
+   "title": "Westphalian officers c. 1808",
+   "author": "Hausen (artist); John, H. (engraver)",
+   "year": 1808,
+   "w0": 2648,
+   "h0": 3000,
+   "use": "website",
+   "w": 1412,
+   "h": 1600,
+   "kb": 443,
+   "status": "open"
+  },
+  {
    "key": "brown-226869-jerome-napoleon-roi-de-westphalie",
    "file": "data/research/v35/pictures/brown-226869-jerome-napoleon-roi-de-westphalie.jpg",
    "used": [
@@ -1636,6 +1657,27 @@
    "w": 1121,
    "h": 1600,
    "kb": 321,
+   "status": "open"
+  },
+  {
+   "key": "brown-231454-kutusov-rados-bramati",
+   "file": "data/research/v35/pictures/brown-231454-kutusov-rados-bramati.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-tarutino-attack-postponed-1812"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:231454/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:231454/full/full/0/default.jpg",
+   "title": "Principe Kutusov-Smolenskoi, Feld-maresciallo russo",
+   "author": "Bramati, G., active 1818 (artist); Rados, Luigi, 1773-1840 (engraver)",
+   "year": 1813,
+   "w0": 2531,
+   "h0": 3000,
+   "use": "website",
+   "w": 1350,
+   "h": 1600,
+   "kb": 399,
    "status": "open"
   },
   {
@@ -3010,6 +3052,27 @@
    "w": 2000,
    "h": 1481,
    "kb": 476,
+   "status": "open"
+  },
+  {
+   "key": "brown-247103-militaires-russes-au-bivouac-sauerweid",
+   "file": "data/research/v35/pictures/brown-247103-militaires-russes-au-bivouac-sauerweid.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-tarutino-attack-postponed-1812"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:247103/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:247103/full/full/0/default.jpg",
+   "title": "Militaires russes au bivouac",
+   "author": "Zauerveid, Aleksander, 1783-1844 (artist); Jazet, Jean-Pierre-Marie, 1788-1871 (engraver); Nepveu, Auguste (publisher)",
+   "year": 1814,
+   "w0": 3000,
+   "h0": 2582,
+   "use": "website",
+   "w": 1600,
+   "h": 1377,
+   "kb": 371,
    "status": "open"
   },
   {

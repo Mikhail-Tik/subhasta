@@ -4389,5 +4389,50 @@
   "date": "",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "A Moscow merchant in his long blue coat, the estate that gave a million and a half roubles in two hours."
+ },
+ {
+  "key": "brown-226867-westphalian-officers-1808",
+  "src": "brown:226867",
+  "for": [
+   "frame-vereya-dorokhov-1812"
+  ],
+  "score": 1,
+  "cap": {
+   "en": "Westphalian officers, about 1808, hand-coloured engraving by H. John after Hausen",
+   "ru": "Вестфальские офицеры, около 1808 года, раскрашенная гравюра Г. Йона по рисунку Хаузена"
+  },
+  "date": "",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "The uniform of the Westphalian battalion that held Vereya."
+ },
+ {
+  "key": "brown-247103-militaires-russes-au-bivouac-sauerweid",
+  "src": "brown:247103",
+  "for": [
+   "frame-tarutino-attack-postponed-1812"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "Russian soldiers at a bivouac, colour aquatint by Jazet after Sauerweid, published by Nepveu",
+   "ru": "«Русские военные на биваке», цветная акватинта Жазе по рисунку Зауэрвейда, издание Непве"
+  },
+  "date": "",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Russian cavalrymen resting by a haystack, horses unsaddled: the camp Kutuzov found asleep."
+ },
+ {
+  "key": "brown-231454-kutusov-rados-bramati",
+  "src": "brown:231454",
+  "for": [
+   "frame-tarutino-attack-postponed-1812"
+  ],
+  "score": 1,
+  "cap": {
+   "en": "Prince Kutuzov-Smolensky, Russian field marshal, stipple engraving by Luigi Rados after Bramati",
+   "ru": "«Князь Кутузов-Смоленский, русский фельдмаршал», пунктирная гравюра Луиджи Радоса по рисунку Брамати"
+  },
+  "date": "",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Kutuzov in the field."
  }
 ]

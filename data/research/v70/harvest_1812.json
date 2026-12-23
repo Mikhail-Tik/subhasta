@@ -6992,5 +6992,83 @@
     "ru": "«Русский крестьянин в летней одежде; русский купец», раскрашенный лист № 29 издания Бассе"
    }
   }
+ },
+ {
+  "for": [
+   "frame-vereya-dorokhov-1812"
+  ],
+  "pic": {
+   "key": "brown-226867-westphalian-officers-1808",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:226867/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Hausen (artist); John, H. (engraver)",
+   "year": 1808,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:226867/full/full/0/default.jpg",
+   "w": 1412,
+   "h": 1600,
+   "w0": 2648,
+   "h0": 3000,
+   "title": "Westphalian officers c. 1808",
+   "cap": {
+    "en": "Westphalian officers, about 1808, hand-coloured engraving by H. John after Hausen",
+    "ru": "Вестфальские офицеры, около 1808 года, раскрашенная гравюра Г. Йона по рисунку Хаузена"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-tarutino-attack-postponed-1812"
+  ],
+  "pic": {
+   "key": "brown-247103-militaires-russes-au-bivouac-sauerweid",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:247103/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Zauerveid, Aleksander, 1783-1844 (artist); Jazet, Jean-Pierre-Marie, 1788-1871 (engraver); Nepveu, Auguste (publisher)",
+   "year": 1814,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:247103/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1377,
+   "w0": 3000,
+   "h0": 2582,
+   "title": "Militaires russes au bivouac",
+   "cap": {
+    "en": "Russian soldiers at a bivouac, colour aquatint by Jazet after Sauerweid, published by Nepveu",
+    "ru": "«Русские военные на биваке», цветная акватинта Жазе по рисунку Зауэрвейда, издание Непве"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-tarutino-attack-postponed-1812"
+  ],
+  "pic": {
+   "key": "brown-231454-kutusov-rados-bramati",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:231454/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Bramati, G., active 1818 (artist); Rados, Luigi, 1773-1840 (engraver)",
+   "year": 1813,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:231454/full/full/0/default.jpg",
+   "w": 1350,
+   "h": 1600,
+   "w0": 2531,
+   "h0": 3000,
+   "title": "Principe Kutusov-Smolenskoi, Feld-maresciallo russo",
+   "cap": {
+    "en": "Prince Kutuzov-Smolensky, Russian field marshal, stipple engraving by Luigi Rados after Bramati",
+    "ru": "«Князь Кутузов-Смоленский, русский фельдмаршал», пунктирная гравюра Луиджи Радоса по рисунку Брамати"
+   }
+  }
  }
 ]
