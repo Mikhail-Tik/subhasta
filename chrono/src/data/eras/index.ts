@@ -62,10 +62,14 @@ export const GROUND_BUNDLES: Record<string, GroundBundle[]> = {
   /* lane R: the 1:1 scenes the film of the revolution opens on its globe (the scenes themselves belong to the immersion lane) */
   'revolution-1917': [
 <<<<<<< HEAD
+<<<<<<< HEAD
     { id: 'road-to-revolution', title: 'Путь к революции', routes: ['dostoevsky-1866', 'marx-london', 'mendeleev-1869', 'yasnaya-polyana-1873', 'tauride-duma-1906', 'vyborg-bread-1917', 'pskov-1917', 'finland-station-1917', 'petrograd-1917', 'winter-palace-1917', 'ipatiev-1918'] },
 =======
     { id: 'road-to-revolution', title: 'Путь к революции', routes: ['dostoevsky-1866', 'marx-london', 'mendeleev-1869', 'yasnaya-polyana-1873', 'khodynka-1896', 'vyborg-bread-1917', 'pskov-1917', 'finland-station-1917', 'petrograd-1917', 'winter-palace-1917', 'ipatiev-1918'] },
 >>>>>>> 2a7e31d4 (R-9: сцена 1:1 «Ходынское поле: перед гуляньем» (18 (30) мая 1896, рассвет))
+=======
+    { id: 'road-to-revolution', title: 'Путь к революции', routes: ['dostoevsky-1866', 'marx-london', 'mendeleev-1869', 'yasnaya-polyana-1873', 'bloody-sunday-1905', 'vyborg-bread-1917', 'pskov-1917', 'finland-station-1917', 'petrograd-1917', 'winter-palace-1917', 'ipatiev-1918'] },
+>>>>>>> b3499008 (R-9: сцена 1:1 «Кровавое воскресенье: у Нарвских ворот» (9 (22) января 1905 г.))
   ],
 };
 export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
@@ -107,6 +111,7 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
     { id: 'khodynka-1896', title: 'Ходынское поле', year: 1896, engine: 'room', secondary: true, place: 'Москва', at: [55.7895, 37.5340] },
 >>>>>>> 2a7e31d4 (R-9: сцена 1:1 «Ходынское поле: перед гуляньем» (18 (30) мая 1896, рассвет))
     { id: 'petrograd-1917', title: 'Петроград', year: 1917, engine: 'room', secondary: true, place: 'Петербург', at: [59.9464, 30.3964] },
+    { id: 'bloody-sunday-1905', title: 'Кровавое воскресенье', year: 1905, engine: 'room', secondary: true, place: 'Петроград', at: [59.9008, 30.2747] },
     { id: 'pskov-1917', title: 'Отречение во Пскове', year: 1917, engine: 'room', secondary: true, place: 'Псков', at: [57.8128, 28.3498] },
     { id: 'finland-station-1917', title: 'Финляндский вокзал', year: 1917, engine: 'room', secondary: true, place: 'Петроград', at: [59.9556, 30.3560] },
     { id: 'vyborg-bread-1917', title: 'Хлебный хвост', year: 1917, engine: 'room', secondary: true, place: 'Петроград', at: [59.9590, 30.3490] },
@@ -135,10 +140,14 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
     { id: 'mendeleev-1869', title: 'Кабинет Менделеева', year: 1869, engine: 'room', secondary: true, place: 'Петербург', at: [59.9415, 30.2995] },
     { id: 'yasnaya-polyana-1873', title: 'Ясная Поляна', year: 1873, engine: 'room', secondary: true, place: 'Ясная Поляна', at: [54.072993, 37.530206] },
 <<<<<<< HEAD
+<<<<<<< HEAD
     { id: 'tauride-duma-1906', title: 'Первая Дума', year: 1906, engine: 'room', place: 'Петроград', at: [59.9458, 30.3780] },
 =======
     { id: 'khodynka-1896', title: 'Ходынское поле', year: 1896, engine: 'room', place: 'Москва', at: [55.7895, 37.5340] },
 >>>>>>> 2a7e31d4 (R-9: сцена 1:1 «Ходынское поле: перед гуляньем» (18 (30) мая 1896, рассвет))
+=======
+    { id: 'bloody-sunday-1905', title: 'Кровавое воскресенье', year: 1905, engine: 'room', place: 'Петроград', at: [59.9008, 30.2747] },
+>>>>>>> b3499008 (R-9: сцена 1:1 «Кровавое воскресенье: у Нарвских ворот» (9 (22) января 1905 г.))
     { id: 'vyborg-bread-1917', title: 'Хлебный хвост', year: 1917, engine: 'room', place: 'Петроград', at: [59.9590, 30.3490] },
     { id: 'pskov-1917', title: 'Отречение во Пскове', year: 1917, engine: 'room', place: 'Псков', at: [57.8128, 28.3498] },
     { id: 'finland-station-1917', title: 'Финляндский вокзал', year: 1917, engine: 'room', place: 'Петроград', at: [59.9556, 30.3560] },
