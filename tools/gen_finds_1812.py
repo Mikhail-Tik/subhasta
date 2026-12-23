@@ -104,6 +104,17 @@ for n in sorted(nodes, key=lambda n: ('w-' + n['id'] not in SHOWN, n['date']['st
     add('words', 'w-' + n['id'], LABEL[n['kind']] + (' · записано позже' if n.get('later') else ''), text, n['place']['coord'], n['chapterId'], n['date']['start'], evidence, n['provenance'],
         {'kind': 'node', 'id': n['id']}, 'synchrony/' + n['id'], battle_at(n['place']['coord'], n['date']['start'], n['date'].get('end')), n['date'].get('end'))
 
+MONTHS_GEN = '(?:января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)'
+# a day as the sources write it: «14 сентября 1812 г. (н. ст.)», «4 (16) сентября 1812 г.», «2–6 (14–18) сентября 1812 г.», «со 2 по 8 сентября 1812 г. (ст. ст.)»
+DAY_RE = r'(?:(?:со )?\d{1,2}(?:–\d{1,2})?(?: по \d{1,2})? (?:\(\d{1,2}(?:–\d{1,2})?\) )?)?%s \d{4} г\.(?: \((?:н|ст)\. ст\.\))?' % MONTHS_GEN
+def sheet_line(shot):
+    # C-19: the kicker gives the sheet's year and the card's line the day of the battle; the card keeps what the picture is,
+    # how long after, and that it shows the place, not the day. How it is dated stays in the sheet's record and its source
+    t = re.sub(r'\s*\((?:датировка|по карточке)[^)]*\)', '', shot)
+    t = re.sub(r'^Снято (?:в|между|ок\.)[^,]*?г?\.?,\s*', '', t)
+    t = re.sub(r'\s+' + DAY_RE, '', t)
+    t = re.sub(r'\s*Что из видного на снимке[^.]*\.', '', t)
+    return t[:1].upper() + t[1:]
 eyes = {(l.get('battleId'), p['who']): p['evidence'] for l in lessons.get('lessons', []) for p in l.get('perspectives', []) if p.get('who')}
 AIR = {'fog': 'Туман', 'haze': 'Мгла', 'smoke': 'Дым', 'rain': 'Дождь'}
 for b in battles:
@@ -138,8 +149,17 @@ def chapter_of(day):
 for f in lessons.get('fires', []):
     at = (f.get('observer') or {}).get('coord') or f['place'].get('coord')
     if not at: continue
-    seen_from = 'Отсюда видели (%s): ' % f['observer']['name'] if f.get('observer') else ''
-    add('fire', 'f-' + f['id'], ('Зарево · ' if f['kind'] == 'observation' else 'Учёт ущерба · ') + f['when']['label'].split(':')[0], cut(seen_from + f['observed'], 210), at, chapter_of(f['date']['start']),
+    # C-19: the card's own line gives the day, so the kicker keeps only the hour the source names; the watcher is named after the
+    # words, short (the whole of who and where stays in the record «Пожар Москвы» the find opens)
+    hour = re.sub(DAY_RE, '', f['when']['label'].split(':')[0])
+    hour = re.sub(r'\s+—\s+со слов .*$', '', hour).strip(' ,;—')
+    hour = {'ночь на': 'ночью'}.get(hour, '' if hour in ('к', 'в', 'на', 'с', 'по') else hour)
+    who = re.split(r' \(|, | — ', f['observer']['name'])[0] if f.get('observer') else ''
+    words = f['observed'][:1].upper() + f['observed'][1:]
+    m = re.match(r'^(.*?)\s*(\(перевод с [а-я]+\))\.?$', words, re.S)
+    if who and who.split()[-1].rstrip('а') in words: who = ''   # the words already name him
+    words = ('%s — %s %s' % (m.group(1).rstrip('.'), who, m.group(2))) if m and who else (words.rstrip('.') + ' — ' + who if who else words)
+    add('fire', 'f-' + f['id'], ('Зарево' if f['kind'] == 'observation' else 'Учёт ущерба') + (' · ' + hour if hour else ''), cut(words, 210), at, chapter_of(f['date']['start']),
         f['date']['start'], f['evidence'], f['provenance'], {'kind': 'fire', 'id': f['id']}, 'fires/' + f['id'], battle_at(at, f['date']['start'], f['date'].get('end')), f['date'].get('end'))
 
 for c in chapters:
@@ -152,7 +172,7 @@ for a in lessons.get('archive', []):
     b = next((x for x in battles if any(f['id'] == a.get('featureId') and f.get('point') for f in x['features'])), None)
     if not b: continue
     f = next(f for f in b['features'] if f['id'] == a['featureId'])
-    add('sheet', 's-' + a['id'], 'Архивный лист · ' + a['date'], cut('%s. %s' % (a['title'].rstrip('.'), a['shot']), 210), f['point'], b['chapterId'], b['date']['start'], 'documented', a['provenance'],
+    add('sheet', 's-' + a['id'], 'Архивный лист · ' + a['date'], cut('%s. %s' % (a['title'].rstrip('.'), sheet_line(a['shot'])), 210), f['point'], b['chapterId'], b['date']['start'], 'documented', a['provenance'],
         {'kind': 'sheet', 'id': a['id']}, 'archive/' + a['id'], b, b['date'].get('end'))
 
 finds.sort(key=lambda f: (f['day'], f.get('fromMin', 0), f['id']))
