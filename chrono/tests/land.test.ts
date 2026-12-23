@@ -94,7 +94,10 @@ describe('the trees', () => {
     for (const tile of Object.keys(TILES) as Tile[]) {
       let on = 0; const [u0] = onSheet(tile, 0, 0), [u1] = onSheet(tile, 1, 1), x0 = Math.ceil(u0 * w), x1 = Math.floor(u1 * w);
       for (let y = 0; y < h; y++) for (let x = x0; x < x1; x++) if (px[(y * w + x) * 4 + 3]! > 127) on++;
-      const share = on / ((x1 - x0) * h); expect(share, tile).toBeGreaterThan(0.25); expect(share, tile).toBeLessThan(0.93);
+      const share = on / ((x1 - x0) * h);
+      /* leaves close most of their tile; bare twigs (L-47) leave the sky between them */
+      const [least, most] = tile === 'twigs' || tile === 'withes' ? [0.1, 0.4] : [0.25, 0.93];
+      expect(share, tile).toBeGreaterThan(least); expect(share, tile).toBeLessThan(most);
     }
     const copy = px.slice(); let gone = 0; one.map.addEventListener('dispose', () => gone++);
     one.drop(); one.drop(); expect(gone).toBe(0); two.drop(); expect(gone).toBe(1);
