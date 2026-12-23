@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v177 — 23 Dec 2026: «О проекте» is read when it opens** (claude-code; D-38; code b0cc96fb, docs 8e940989). The panel's code (7 KB) was in the first screen though the panel is built only when opened; now it is a part of its own, read the first time «О проекте» opens, its place in the dock held by a waiting line. It opens and draws as before. First screen 1445 → 1438 KB. Tests 1728, walk clean.
 - **v176 (23 Dec 2026): ChronoGlobe — the frame grows evenly to ten scenes a chapter: Krusenstern sails, Holitsch, Sävar, the Elbe
   at Dresden, Hanau, Champaubert, Vienna hears of Elba (board N-49, N-50, lane «Ядро 1812 и параллели», Claude).** Code `aefa72c1`,
   `57f9d3cd`, docs `b3bafbfa`; relief D-37. N-49: Kronstadt, 26 July (7 Aug.) 1803, the Nadezhda and Neva leave on the first Russian voyage
