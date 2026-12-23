@@ -309,7 +309,7 @@
 - accept: тот же вид: берег — плавная линия, мосты и дома на прежних местах. Каменная набережная — отдельно, B-11.
 
 ### B-38 P1 Париж 1812–1814: на Сене ни одного моста
-- status: claimed
+- status: done · 214bd395, 4924f6c4, 9ab39783 (сборка `docs` 7de20b1a); STATE v137
 - owner: claude-immersion · branch claude/B-38-paris-bridges · 2026-12-23 UTC
 - files: `tools/plan_paris.py` (мосты в каменной кладке плана), `data/research/v63/paris_1814.json` (издание путеводителя), `chrono/src/field3d/city.ts` (карточка моста, парапет набережной расступается у моста); сборка `docs/img/relief/field/paris-plan1812.json`
 - evidence: снимки 23 дек: Сена от Лувра до Сите без единого моста. Путеводитель 1814 г. называет шестнадцать мостов, что каждый соединяет, их материал и годы (Marchant de Beaumont, «Le conducteur de l'étranger à Paris», 1814, с. 115–119).
