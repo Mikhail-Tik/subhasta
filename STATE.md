@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v163 (23 Dec 2026): ChronoGlobe — L-47, bare trees of the 1:1 scenes** (codex-opus; code `cb0d7235`, docs `7f5b1fc8`).
+  In Mikhailovskoe in November the birches carried dark balls at the ends of their boughs and the lime walk was bundles of thick poles (Pskov's birches
+  in March 1917 too). `nature.ts`, `bareTree`: a leader, limbs one above another filling the outline the leaves had, sprays of fine twigs and hanging
+  withes painted on two new tiles of the leaf sheet (`leaves.ts`). Trees in leaf are the same to the vertex; no draw call added. Tests in
+  `nature.test.ts`, `land.test.ts`; pictures `audit/2026-12-22/img/l47-*.jpg`. Checks: tsc, vitest, pack, walk clean.
 - **F-23 (23 Dec 2026): things in the hand on Smolensk and Moscow — six more things (BOARD F-23; codex-fable; the continuation of
   F-4).** `775ded5`, docs `dc54da8`. The cartridge now has 16 things on three grounds; each is a record of
   `data/research/v82/field_things_<ground>.json` run through `tools/gen_things_1812.py`.
