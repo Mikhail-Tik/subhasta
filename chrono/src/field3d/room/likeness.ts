@@ -678,6 +678,35 @@ export const LIKENESSES: readonly Likeness[] = [
     basis: 'По Шульгину: «сухой, маленький, бритый, с лицом, как бывает у куплетистов скверных шантанов». Черты — реконструкция по этим словам.',
     sources: [{ kind: 'words', text: `${SHUL}, с. 119`, url: SHUL_URL, grade: 'S' }],
   },
+  /* the Tauride Palace, February 1917 (lane R's scene): the Duma's men from the album of the fourth convocation (1913) */
+  {
+    id: 'rodzianko', name: 'М. В. Родзянко', born: 1859, seen: 1917, died: 1924, height: 1.85, stout: 0.85,
+    /* a huge heavy man; the hair cropped close and gone back from a high brow; a big fleshy face, a moustache and a short beard on the chin */
+    face: { wide: 1.12, long: 1.01, jaw: 1.1, chin: -0.1, noseLen: 1.02, hook: 0, noseW: 1.14, bulb: 0.45, lips: 1.02, mouth: 1, eyeSize: 0.9, lid: 0.55, browH: -0.1, browThick: 1.15, forehead: 0.85, cheek: 0.1, jowl: 0.7, chin2: 0.5 },
+    hair: { colour: 0x5a5048, grey: 0.4, bald: 0.55, temple: 0.65, volume: 0.05 },
+    beard: { len: 0.02, thick: 0.9, span: 0.6, point: 0.3 },
+    moustache: { k: 1.1, thick: 1.1, droop: 0.3 },
+    basis: 'По снимку в альбоме «Члены Государственной думы» четвёртого созыва (1913): огромный и грузный, коротко стриженная голова с высоким лбом, мясистое лицо, усы и бородка на подбородке.',
+    sources: [{ kind: 'photo', text: `${DUMA4}, с. 99`, url: `${DUMA4_URL}/page/n168/mode/1up`, grade: 'V' }],
+  },
+  {
+    id: 'milyukov', name: 'П. Н. Милюков', born: 1859, seen: 1917, died: 1943, height: 1.76, stout: 0.3,
+    /* grey hair parted and brushed up, round wire spectacles, a great moustache, the chin shaven */
+    face: { wide: 1.02, long: 1.03, jaw: 1.04, chin: 0.1, noseLen: 1.02, hook: 0.05, noseW: 1.06, lips: 0.95, mouth: 1, eyeSize: 0.94, lid: 0.35, browH: 0.05, browThick: 1.05, forehead: 0.6, cheek: 0.2, jowl: 0.25 },
+    hair: { colour: 0xb0aaa0, grey: 0.75, temple: 0.3, volume: 0.55, part: 0.6 },
+    moustache: { k: 1.3, thick: 1.35, droop: 0.35 },
+    pinceNez: true,
+    basis: 'По снимку в альбоме «Члены Государственной думы» четвёртого созыва (1913): седые волосы на пробор, круглые очки, огромные усы, бритый подбородок. Очки показаны пенсне: другой оправы в модели пока нет.',
+    sources: [{ kind: 'photo', text: `${DUMA4}, с. 290`, url: `${DUMA4_URL}/page/n359/mode/1up`, grade: 'V' }],
+  },
+  {
+    id: 'kerensky', name: 'А. Ф. Керенский', born: 1881, seen: 1917, died: 1970, height: 1.76, stout: 0.05,
+    /* young; a narrow shaven face, the hair cut short at the sides and standing up over the brow */
+    face: { wide: 0.95, long: 1.05, jaw: 0.98, chin: 0.15, noseLen: 1.04, hook: 0.1, noseW: 0.96, lips: 0.92, mouth: 1, eyeSize: 0.98, lid: 0.45, browH: -0.05, browThick: 1.05, forehead: 0.45, cheek: 0.35, ears: 1.06 },
+    hair: { colour: 0x3a2e24, temple: 0.15, volume: 0.6, fringe: 0, part: 0 },
+    basis: 'По снимку в альбоме «Члены Государственной думы» четвёртого созыва (1913): молод, узкое бритое лицо, волосы коротко по бокам и торчком надо лбом.',
+    sources: [{ kind: 'photo', text: `${DUMA4}, с. 300`, url: `${DUMA4_URL}/page/n369/mode/1up`, grade: 'V' }],
+  },
   /* Portsmouth, 1905, and the Winter Palace, 1914 (lane R's scenes): the envoys and the Grand Duke from photographs of the time */
   {
     id: 'witte', name: 'С. Ю. Витте', born: 1849, seen: 1905, died: 1915, height: 1.85, stout: 0.5,
