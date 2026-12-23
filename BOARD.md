@@ -795,6 +795,13 @@
   всю ночь, около двух часов перестал, к пяти «стало совсем хорошо» (Коростовец, с. 123—124, 127). Образец — `petrovsky-1812.ts`.
 - accept: у каждой сцены есть `weather` с источником или основанием; `schemaVersion: '2.18'`; строка `gaps` о погоде не спорит с картинкой.
 
+### B-54 P2 Беднейшие сцены 1812 года подтянуть к богатым: Поклонная и Петровский
+- status: claimed
+- owner: claude-immersion · branch claude/B-54-poorest · 2026-12-24 UTC
+- where: claimed; census of 1812 1:1 scenes: Poklonnaya 9 items and 1 space, Petrovsky 10 items (cap for one space); Tarutino and Maloyaroslavets 3 «в это же время» each
+- files: `chrono/src/data/eras/timemachine/{poklonnaya,petrovsky,tarutino,maloyaroslavets}-1812.ts`, `chrono/src/field3d/room/shapes/{poklonnaya,petrovsky}.ts`, `chrono/tests/kept.json`, `chrono/tests/floor/floor.json` (только свои строки)
+- accept: у Поклонной и Петровского по второму пространству и по 2—3 новые вещи в руки, каждая по сверенной странице; ничего не убрано; тесты и обход зелёные.
+
 ---
 
 ## Полоса L — Живой мир: свет, вода, огонь, дым, погода, день и ночь, движение людей и войск
