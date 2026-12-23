@@ -711,7 +711,8 @@
   снимок с луга.
 
 ### B-50 P2 Петербург зимой: люди утренней площади одеты по-летнему, карточка говорит о летней Неве
-- status: open
+- status: in progress (half: the card is season-neutral on branch claude/B-51-bivouac; the winter dress at the arch is open)
+- owner: claude-immersion · 2026-12-23 UTC
 - files: `chrono/src/field3d/routine/**`, тексты точек Петербурга
 - evidence: codex-opus, 23 дек, после L-39: в «Исследователе» отметка «конец 1810 г.» — снег, Нева во льду, а у арки Адмиралтейства женщины без
   тёплой одежды и лоток с фруктами; карточка «У Адмиралтейства»: «Колёса стучат по камню… блестит Нева». Улица (`life.ts`) к зиме уже
