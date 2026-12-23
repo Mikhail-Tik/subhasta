@@ -310,7 +310,7 @@ export const SHAPES_TARUTINO: Record<string, Shape> = {
 
   /** B-51: a Voltaire chair from a manor house at a bivouac fire; (1) a leg torn off and burning */
   'tar-chair': (s) => {
-    const k = new Kit(), MAHOGANY = 0x5a2a1a, MAHOG_DARK = 0x3e1c12, GILT = 0xc9a24a, SILK = 0xc8b47a, STRIPE = 0x8a3a2e, CHAR = 0x1a1412;
+    const k = new Kit(), MAHOGANY = 0x5a2a1a, MAHOG_DARK = 0x3e1c12, GILT = 0xc9a24a, SILK = 0xc0ab78, STRIPE = 0xa0644e, CHAR = 0x1a1412;
     const W = 0.66, D = 0.62, SH = 0.42;
     /* the legs: turned at the front, plain and splayed at the back; the near foreleg broken and charred at its foot */
     for (const [x, z, back] of [[-W / 2 + 0.05, -D / 2 + 0.05, 0], [W / 2 - 0.05, -D / 2 + 0.05, 0], [-W / 2 + 0.05, D / 2 - 0.05, 1], [W / 2 - 0.05, D / 2 - 0.05, 1]] as const) {
@@ -324,11 +324,13 @@ export const SHAPES_TARUTINO: Record<string, Shape> = {
     k.box(W, 0.07, D, MAHOG_DARK, [0, SH - 0.035, 0]);
     k.box(W + 0.006, 0.008, 0.008, GILT, [0, SH - 0.04, -D / 2 - 0.002]);
     k.bevel(W - 0.08, 0.07, D - 0.08, 0.02, SILK, [0, SH + 0.03, 0.01]);
-    for (let i = -3; i <= 3; i++) k.box(0.022, 0.072, D - 0.1, STRIPE, [i * 0.08, SH + 0.031, 0.01]);
+    /* the silk's narrow stripes, woven flat into its top (the silk soiled where men have sat on it) */
+    for (let i = -4; i <= 4; i++) k.box(0.014, 0.002, D - 0.12, STRIPE, [i * 0.062, SH + 0.066, 0.01]);
+    k.put(new THREE.CircleGeometry(0.08, 14).rotateX(-Math.PI / 2).scale(1.3, 1, 1), 0x9c8860, [0.04, SH + 0.0675, 0.05], [0, 0.4, 0]);
     /* the high back, raked, framed in mahogany with a gilt bead, a rolled crest at its top */
     k.group((g) => {
       g.bevel(W - 0.1, 0.62, 0.08, 0.02, SILK, [0, 0.31, 0]);
-      for (let i = -2; i <= 2; i++) g.box(0.022, 0.6, 0.082, STRIPE, [i * 0.09, 0.31, 0]);
+      for (let i = -3; i <= 3; i++) g.box(0.014, 0.58, 0.002, STRIPE, [i * 0.07, 0.31, -0.041]);
       g.box(0.05, 0.66, 0.09, MAHOGANY, [-(W - 0.05) / 2, 0.33, 0]).box(0.05, 0.66, 0.09, MAHOGANY, [(W - 0.05) / 2, 0.33, 0]);
       g.stick([-(W - 0.04) / 2, 0.67, 0], [(W - 0.04) / 2, 0.67, 0], 0.035, 0.035, MAHOGANY, 10);
       g.box(W - 0.06, 0.008, 0.01, GILT, [0, 0.64, -0.045]);
