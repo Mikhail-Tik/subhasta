@@ -144,7 +144,8 @@ const fabric: FabricPart[] = [
   ...Array.from({ length: 9 }, (_, i): FabricPart => ({ kind: 'box', at: [bed.x - bed.w / 2 - 0.03 - (i % 2) * 0.045, 0.03, bed.z + 0.02 + i * 0.12],
     size: [0.04, 1.89, 0.13], material: 'cloth', tint: i % 2 ? 0x85765a : 0x9a8a68 })),
   { kind: 'box', at: [shelf.x, 0, shelf.z], size: [shelf.w, shelf.h, shelf.d], material: 'oak', tint: 0x5b3a24 },
-  ...[0.45, 0.9, 1.35, 1.8].map((y) => ({ kind: 'box' as const, at: [shelf.x, y, shelf.z + shelf.d / 2 + 0.01] as [number, number, number], size: [shelf.w - 0.1, 0.3, 0.03] as [number, number, number], material: 'paper' as const, tint: 0x7a4a2a })),
+  /* B-32: the books' backs on four shelves (rows of 35 cm from 0.35 m, as the material's own) — not pages of handwriting */
+  { kind: 'box', at: [shelf.x, 0.35, shelf.z + shelf.d / 2 + 0.01], size: [shelf.w - 0.1, 1.4, 0.03], material: 'books' },
   { kind: 'box', at: [side.x, side.h - 0.03, side.z], size: [side.w, 0.03, side.d], material: 'oak', tint: 0x6a4a2c },
   ...legs(side.x, side.z, side.w, side.d, side.h - 0.03),
   /* the nanny's room: the work table, benches, the stove */

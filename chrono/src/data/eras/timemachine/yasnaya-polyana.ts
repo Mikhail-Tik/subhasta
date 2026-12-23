@@ -120,7 +120,8 @@ const fabric: FabricPart[] = [
   { kind: 'box', at: [desk.x, 0, desk.z - 0.75], size: [0.46, 0.46, 0.44], material: 'cloth', tint: 0x3a2a20 },
   { kind: 'box', at: [desk.x, 0.46, desk.z - 0.95], size: [0.46, 0.5, 0.05], material: 'oak', tint: 0x5a3a22 },
   { kind: 'box', at: [shelf.x, 0, shelf.z], size: [shelf.w, shelf.h, shelf.d], material: 'oak', tint: 0x4e3420 },
-  ...[0.4, 0.82, 1.24, 1.66].map((y) => ({ kind: 'box' as const, at: [shelf.x + shelf.w / 2 + 0.005, y, shelf.z] as [number, number, number], size: [0.03, 0.32, shelf.d - 0.1] as [number, number, number], material: 'paper' as const, tint: 0x6a3a26 })),
+  /* B-32: the books' backs on four shelves (rows of 35 cm from 0.35 m, as the material's own) — not pages of handwriting */
+  { kind: 'box', at: [shelf.x + shelf.w / 2 + 0.005, 0.35, shelf.z], size: [0.03, 1.4, shelf.d - 0.1], material: 'books' },
   { kind: 'box', at: [side.x, side.h - 0.03, side.z], size: [side.w, 0.03, side.d], material: 'oak', tint: OAK_T },
   ...legs(side.x, side.z, side.w, side.d, side.h),
   /* the передняя: the table by the east window, a chair, a bench along the partition, pegs with coats */

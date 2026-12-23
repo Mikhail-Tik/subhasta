@@ -91,7 +91,8 @@ const fabric: FabricPart[] = [
   /* the bookcase by the west wall: a low cupboard, shelves above, rows of spines */
   { kind: 'box', at: [-3.2, 0, 1.4], size: [0.55, 0.9, 1.9], material: 'oak' },
   { kind: 'box', at: [-3.32, 0.9, 1.4], size: [0.32, 1.6, 1.9], material: 'oak' },
-  ...[1.15, 1.55, 1.95, 2.35].map((y) => ({ kind: 'box' as const, at: [-3.2, y, 1.4] as [number, number, number], size: [0.04, 0.3, 1.8] as [number, number, number], material: 'paper' as const })),
+  /* B-32: the books' backs on four shelves (rows of 35 cm from 1.05 m, as the material's own) — not pages of handwriting */
+  { kind: 'box', at: [-3.2, 1.05, 1.4], size: [0.04, 1.4, 1.8], material: 'books' },
   /* the tiled stove in the north-east corner */
   { kind: 'box', at: [3.0, 0, -2.35], size: [1.0, 2.9, 0.9], material: 'tile' },
   { kind: 'box', at: [3.0, 2.9, -2.35], size: [1.1, 0.15, 1.0], material: 'tile' },
