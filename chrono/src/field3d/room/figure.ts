@@ -196,37 +196,87 @@ const SKULL: readonly (readonly number[])[] = [
   [0, 0.071, -0.088, 0.083], [0.03, 0.0755, -0.092, 0.093], [0.06, 0.074, -0.086, 0.094], [0.085, 0.063, -0.068, 0.082], [0.103, 0.041, -0.041, 0.055], [0.112, 0.016, -0.014, 0.024], [0.114, 0.002, 0.002, 0.008]];
 export interface Face { jaw: number; nose: number; brow: number; long: number;
   /** 0..1: the folds and the bags of years; the fullness of cheeks and chin */
-  old?: number; full?: number }
+  old?: number; full?: number;
+  /* a person's own (likeness.ts and the traits of the nameless, P-1/P-3); each is neutral where left out */
+  /** the breadth of the skull and the face (1); cheekbones that stand out, flesh at the jaw's corners, a double chin (0..1) */
+  wide?: number; cheek?: number; jowl?: number; chin2?: number;
+  /** the chin forward (+) or drawn back (−), −1..1 */
+  chin?: number;
+  /** the nose: its length (1); the bridge concave (−1) … straight (0) … with a hump (1); the breadth of its wings (1); a round tip (0..1) */
+  noseLen?: number; hook?: number; noseW?: number; bulb?: number;
+  /** the lips' fullness and the mouth's breadth (1) */
+  lips?: number; mouth?: number;
+  /** the eyes: how far apart (1), how large (1); heavy upper lids (0..1); how far each is closed, [right, left] (0..1) */
+  eyeGap?: number; eyeSize?: number; lid?: number; squint?: readonly [number, number];
+  /** the brows higher (+) or lower (−) (−1..1) and their thickness (1); a high round forehead (0..1); the ears' size (1) */
+  browH?: number; browThick?: number; forehead?: number; ears?: number;
+  /** the scars of a bullet through the head (Kutuzov: the left temple and by the right eye), 0..1 */
+  scar?: number }
 /** one face among many, by a figure's seed: millimetres, no one's likeness */
 export const faceOf = (seed: number, old = 0, full = 0): Face => ({ jaw: 0.92 + 0.16 * own(seed + 1.1), nose: 0.76 + 0.58 * own(seed + 2.3), brow: 0.6 + 0.9 * own(seed + 3.7), long: 0.955 + 0.09 * own(seed + 5.9), old, full });
+/** The traits of someone without a portrait: each its own draw from the figure's seed, wide enough that no two of a crowd are alike, and
+ *  each within what one meets on a street (P-3). */
+export function traitsOf(seed: number, old = 0, full = 0): Face {
+  const r = (k: number): number => own(seed * 1.618 + k * 7.13), sym = (k: number): number => 2 * r(k) - 1;
+  return { ...faceOf(seed, old, full), wide: 0.95 + 0.1 * r(11), cheek: r(12) ** 1.6 * 0.8, jowl: old * r(13) * 0.7, chin2: full * r(14) * 0.6, chin: 0.7 * sym(15),
+    noseLen: 0.9 + 0.2 * r(16), hook: r(17) < 0.7 ? 0.5 * sym(18) : 0.3 + 0.6 * r(18), noseW: 0.85 + 0.35 * r(19), bulb: r(20) ** 2 * 0.8, lips: 0.75 + 0.5 * r(21),
+    mouth: 0.9 + 0.2 * r(22), eyeGap: 0.95 + 0.1 * r(23), eyeSize: 0.9 + 0.2 * r(24), lid: r(25) ** 1.5 * 0.6 + 0.3 * old, browH: 0.8 * sym(26),
+    browThick: 0.7 + 0.7 * r(27), forehead: r(28) * 0.7, ears: 0.9 + 0.22 * r(29) };
+}
 
 /** a point of the head (or `off` metres over it) at a height and a direction about it */
 function headAt(y: number, c: number, s: number, face: Face, off = 0): P3 {
-  const w = (read(SKULL, y, 1) * (y < 0 ? 1 + (face.jaw - 1) * smooth(0, -0.07, y) : 1)) + 0.0065 * (face.full ?? 0) * bell(y, -0.058, 0.032) + off, f = read(SKULL, y, 2) - off, b = read(SKULL, y, 3) + off, mid = (f + b) / 2;
-  let [x, z] = oval(c, s, w, (b - f) / 2, s < 0 ? 2.25 : 2.05);
+  const full = face.full ?? 0, jowl = face.jowl ?? 0;
+  const w = (read(SKULL, y, 1) * (y < 0 ? 1 + (face.jaw - 1) * smooth(0, -0.07, y) : 1)) * (face.wide ?? 1) + 0.0065 * full * bell(y, -0.058, 0.032)
+    + 0.007 * jowl * bell(y, -0.08, 0.022) + 0.004 * (face.cheek ?? 0) * bell(y, -0.008, 0.016) * smooth(0.2, -0.4, s) + off;
+  const f = read(SKULL, y, 2) - off, b = read(SKULL, y, 3) + off, mid = (f + b) / 2;
+  let [x, z] = oval(c, s, w, (b - f) / 2, s < 0 ? 2.4 : 2.05);
   z += mid;
   if (s < 0) {
-    const ax = Math.abs(x);
-    /* the brow, the sockets under it, the cheekbones, the nose, the lips, the chin */
-    z -= 0.0035 * face.brow * bell(y, 0.022, 0.009) * bell(ax, 0.028, 0.024) + 0.003 * bell(y, -0.028, 0.016) * bell(ax, 0.043, 0.016);
-    z += 0.0085 * bell(y, 0.004, 0.0105) * bell(ax, 0.031, 0.0135);
-    const down = clamp01((0.016 - y) / 0.046), ridge = (0.004 + 0.0185 * down ** 1.25) * face.nose * smooth(0.026, 0.008, y) * smooth(-0.0375, -0.031, y);
-    z -= ridge * bell(ax, 0, 0.0082 + 0.0052 * down);
-    z -= (0.0034 * bell(y, -0.0535, 0.0042) + 0.003 * bell(y, -0.0635, 0.0046)) * bell(ax, 0, 0.02) - 0.0026 * bell(y, -0.0585, 0.0024) * bell(ax, 0, 0.023);
-    z -= 0.0045 * bell(y, -0.092, 0.012) * bell(ax, 0, 0.017);
-    z += 0.003 * bell(y, -0.076, 0.006) * bell(ax, 0, 0.02);
-    z -= 0.007 * (face.full ?? 0) * bell(y, -0.104, 0.012) * bell(ax, 0, 0.04) + 0.003 * (face.full ?? 0) * bell(y, -0.045, 0.02) * bell(ax, 0.036, 0.014);
+    const ax = Math.abs(x), eg = face.eyeGap ?? 1, bh = 0.004 * (face.browH ?? 0), L = face.noseLen ?? 1, nw = face.noseW ?? 1, hook = face.hook ?? 0;
+    const lp = face.lips ?? 1, mw = face.mouth ?? 1;
+    /* the brow ridge and the root of the nose under it, the sockets, the cheekbones, the forehead's dome */
+    z -= 0.005 * face.brow * bell(y, 0.021 + bh, 0.008) * bell(ax, 0.027 * eg, 0.022) - 0.002 * bell(y, 0.011 + bh, 0.006) * bell(ax, 0, 0.01);
+    /* the sockets: flat at the bottom, as wide as the eye, so that the whole almond shows between the lids */
+    const sx = (ax - 0.031 * eg) / 0.0135, sy = (y - 0.003 - 0.4 * bh) / 0.0085;
+    z += 0.0085 / (1 + sx ** 4) / (1 + sy ** 4) + 0.003 * bell(y, 0.004 + 0.4 * bh, 0.013) * bell(ax, 0.031 * eg, 0.02);
+    z -= (0.002 + 0.0045 * (face.cheek ?? 0)) * bell(y, -0.011, 0.012) * bell(ax, 0.048, 0.013) + 0.003 * bell(y, -0.028, 0.016) * bell(ax, 0.043, 0.016);
+    z -= 0.0045 * (face.forehead ?? 0) * bell(y, 0.06, 0.024) * bell(ax, 0, 0.05);
+    /* the muzzle: the mouth stands forward of the eyes */
+    z -= 0.006 * bell(y, -0.056, 0.02) * bell(ax, 0, 0.028);
+    /* the nose: its bridge from the brow down to the tip, longer or shorter; a hump on the bridge, the wings and a round tip */
+    const top = 0.016, down = clamp01((top - y) / (0.046 * L));
+    const ridge = (0.0045 + 0.0205 * down ** 1.25 + 0.0036 * hook * bell(down, 0.45, 0.17) * (hook > 0 ? 1 : 0.7)) * face.nose * smooth(0.026, 0.008, y) * smooth(top - 0.0535 * L, top - 0.047 * L, y);
+    z -= ridge * bell(ax, 0, (0.0078 + 0.005 * down) * nw);
+    const tip = top - 0.046 * L;
+    z -= 0.0045 * face.nose * bell(y, tip + 0.003, 0.0055) * bell(ax, 0.0135 * nw, 0.0046) + 0.0045 * (face.bulb ?? 0) * face.nose * bell(y, tip + 0.002, 0.0065) * bell(ax, 0, 0.009 * nw);
+    /* the lips over the line of the mouth; the chin and the hollow above it */
+    z -= ((0.004 * bell(y, -0.0535, 0.0042) + 0.0036 * bell(y, -0.0635, 0.0046)) * lp * bell(ax, 0, 0.02 * mw) - 0.003 * bell(y, -0.0585, 0.0024) * bell(ax, 0, 0.023 * mw));
+    z -= (0.005 + 0.006 * (face.chin ?? 0)) * bell(y, -0.094, 0.011) * bell(ax, 0, 0.02);
+    z += 0.0035 * bell(y, -0.077, 0.006) * bell(ax, 0, 0.02);
+    z -= 0.007 * full * bell(y, -0.104, 0.012) * bell(ax, 0, 0.04) + 0.0055 * full * bell(y, -0.043, 0.022) * bell(ax, 0.04, 0.019);
+    /* jowls hang at the jaw's corners; a double chin fills the angle under the jaw */
+    z -= 0.0045 * jowl * bell(y, -0.082, 0.016) * bell(ax, 0.042, 0.016) + 0.013 * (face.chin2 ?? 0) * smooth(-0.094, -0.114, y) * bell(ax, 0, 0.05);
+    /* the scar's dent: by the outer corner of the right eye (the side +x) */
+    z += 0.0016 * (face.scar ?? 0) * bell(y, 0.0, 0.006) * bell(x, 0.05 * eg, 0.006);
   }
-  return [x, y * face.long, z];
+  return [x, y * face.long - 0.006 * (face.chin2 ?? 0) * smooth(-0.098, -0.114, y) * smooth(0.2, -0.6, s), z];
+}
+/** where the front of the face stands (z) at a point of it, x across and y up (before the face's length) */
+export function frontZ(face: Face, x: number, y: number): number {
+  let lo = -Math.PI / 2, hi = 0;
+  for (let i = 0; i < 22; i++) { const m = (lo + hi) / 2; if (headAt(y, Math.cos(m), Math.sin(m), face)[0] < Math.abs(x)) lo = m; else hi = m; }
+  const m = (lo + hi) / 2;
+  return headAt(y, Math.cos(m), Math.sin(m), face)[2];
 }
 /** the rings of a head: close together at the eyes, the nose and the mouth */
 const headY = (v: number): number => -0.114 + 0.228 * (0.5 - 0.5 * Math.cos(v * Math.PI) + 0.045 * Math.sin(v * TAU));
 
 /** The head about its own middle: the skin with the redness of cheeks and lips, the brows in the hair's colour (`skin`, `hair`: linear). */
-export function head(face: Face, skin: THREE.Color, hair: THREE.Color): THREE.BufferGeometry {
+export function head(face: Face, skin: THREE.Color, hair: THREE.Color, fine = false): THREE.BufferGeometry {
   /* the front has twice the columns of the back */
   const turn = (u: number): number => { const a = u * 2; return a < 1 ? 0.5 + a * 0.5 + 0.052 * Math.sin(a * TAU) : (a - 1) * 0.5; };
-  return surface(38, 32, (u, v) => { const [c, s] = round(turn(u)); return headAt(headY(v), c, s, face); }, (u, v) => {
+  return surface(fine ? 50 : 38, fine ? 42 : 32, (u, v) => { const [c, s] = round(turn(u)); return headAt(headY(v), c, s, face); }, (u, v) => {
     const y = headY(v), [c, s] = round(turn(u)), [x] = headAt(y, c, s, face), ax = Math.abs(x), front = s < 0 ? 1 : 0;
     const r = new THREE.Color().copy(skin), mul = (m: P3, k: number): void => { r.r *= 1 + (m[0] - 1) * k; r.g *= 1 + (m[1] - 1) * k; r.b *= 1 + (m[2] - 1) * k; };
     mul([1.03, 0.82, 0.78], front * 0.8 * bell(y, -0.03, 0.02) * bell(ax, 0.046, 0.02));
@@ -242,70 +292,146 @@ export function head(face: Face, skin: THREE.Color, hair: THREE.Color): THREE.Bu
       mul([0.78, 0.66, 0.66], front * 0.6 * face.old * bell(y, -0.0125, 0.004) * bell(ax, 0.031, 0.013));
       mul([0.98, 1.05, 1.08], 0.5 * face.old);
     }
-    const b = front * 0.85 * bell(y, 0.0205 + 0.004 * bell(ax, 0.034, 0.012), 0.0036) * smooth(0.012, 0.018, ax) * smooth(0.053, 0.043, ax);
+    /* the scars of a bullet: by the right eye's outer corner and at the left temple */
+    if (face.scar) {
+      mul([1.06, 0.82, 0.8], face.scar * front * bell(y, 0.001, 0.0045) * bell(x, 0.05 * (face.eyeGap ?? 1), 0.0055));
+      mul([1.05, 0.84, 0.82], face.scar * bell(y, 0.02, 0.006) * bell(x, -0.066, 0.006) * smooth(0.4, -0.2, s));
+    }
+    const bt = face.browThick ?? 1, bh = 0.004 * (face.browH ?? 0), eg = face.eyeGap ?? 1;
+    const b = Math.min(1, front * (0.25 + 0.15 * bt) * bell(y, 0.0205 + bh + 0.004 * bell(ax, 0.034 * eg, 0.012), 0.0026 + 0.0014 * bt) * smooth(0.012 * eg - 0.002, 0.018 * eg - 0.002, ax) * smooth(0.055 * eg, 0.043 * eg, ax));
     r.lerp(hair, b);
     return [r.r, r.g, r.b];
   });
 }
 
-/** The eyes in their sockets: [the white, the iris], for each side. */
+/** where an eye's middle is: in its socket, as deep as the face there lets it show */
+function eyeAt(face: Face, side: number): THREE.Vector3 {
+  const eg = face.eyeGap ?? 1, y = 0.003 + 0.0016 * (face.browH ?? 0), x = side * 0.031 * eg;
+  /* the eye's front stands a little before the lower rim of its socket; the brow above overhangs it */
+  return new THREE.Vector3(x, y * face.long, frontZ(face, x, y - 0.014) - 0.0015 + 0.00706 * (face.eyeSize ?? 1));
+}
+/** The eyes in their sockets: [the white, the iris], for each side; a narrowed eye is a lower almond with its iris half under the lid. */
 export function eyes(face: Face): { white: THREE.BufferGeometry[]; iris: THREE.BufferGeometry[] } {
-  const white: THREE.BufferGeometry[] = [], iris: THREE.BufferGeometry[] = [];
+  const white: THREE.BufferGeometry[] = [], iris: THREE.BufferGeometry[] = [], es = face.eyeSize ?? 1;
   for (const side of [-1, 1]) {
     /* an almond between the lids, not a ball */
-    const at = new THREE.Vector3(side * 0.031, 0.003 * face.long, -0.0755);
-    white.push(new THREE.SphereGeometry(0.0098, 10, 6).scale(1.1, 0.52, 0.72).translate(at.x, at.y, at.z));
-    iris.push(new THREE.SphereGeometry(0.0049, 8, 5).scale(1, 0.98, 0.5).translate(at.x - side * 0.0006, at.y + 0.0004, at.z - 0.0058));
+    const sq = face.squint?.[side > 0 ? 0 : 1] ?? 0, at = eyeAt(face, side);
+    white.push(new THREE.SphereGeometry(0.0098 * es, 10, 6).scale(1.1, 0.52 * (1 - 0.45 * sq), 0.72).translate(at.x, at.y, at.z));
+    iris.push(new THREE.SphereGeometry(0.0049 * es, 8, 5).scale(1, 0.98 * (1 - 0.3 * sq), 0.5).translate(at.x - side * 0.0006, at.y + 0.0004 + 0.0012 * sq, at.z - 0.0058 * es));
   }
   return { white, iris };
 }
+/** The brows: a band of short hair over each socket, thick or thin, straight or arched, in the hair's colour (darker than grey hair). */
+export function brows(face: Face, seed: number): THREE.BufferGeometry[] {
+  const eg = face.eyeGap ?? 1, bt = face.browThick ?? 1, bh = 0.004 * (face.browH ?? 0), out: THREE.BufferGeometry[] = [];
+  for (const side of [-1, 1]) out.push(surface(10, 2, (u, v) => {
+    /* from the nose's root out to the temple: higher in its middle third, thinning at the ends */
+    const x = side * (0.013 + 0.039 * u) * eg, arch = 0.0035 * Math.sin(Math.PI * Math.min(1, u * 1.25)), w = (0.0016 + 0.0021 * bt) * (1 - 0.6 * u ** 2) * (0.6 + 0.4 * Math.sin(Math.PI * Math.min(1, u * 3)));
+    const y = 0.0205 + bh + arch - 0.002 * u + (v - 0.5) * 2 * w;
+    let lo = -Math.PI / 2, hi = 0;
+    for (let i = 0; i < 16; i++) { const m = (lo + hi) / 2; if (headAt(y, Math.cos(m), Math.sin(m), face)[0] < Math.abs(x)) lo = m; else hi = m; }
+    const m = (lo + hi) / 2, p = headAt(y, side * Math.cos(m), Math.sin(m), face, 0.0006 + 0.0012 * bt * Math.sin(Math.PI * v));
+    return p;
+  }, (u, v) => 0.8 + 0.3 * Math.sin(u * 40 + v * 3 + seed), { open: true }));
+  return out;
+}
+/** The upper lids over the eyes: a skin laid on the eye's own almond from its top down to the lashes; how far it comes down is the
+ *  face's (heavy lids, years, a narrowed eye). The lashes are the dark line at its edge. */
+export function lids(face: Face): THREE.BufferGeometry[] {
+  const out: THREE.BufferGeometry[] = [], es = face.eyeSize ?? 1;
+  for (const side of [-1, 1]) {
+    const sq = face.squint?.[side > 0 ? 0 : 1] ?? 0, cover = Math.min(0.9, 0.1 + 0.2 * (face.lid ?? 0) + 0.08 * (face.old ?? 0) + 0.55 * sq), at = eyeAt(face, side);
+    const a = 0.0098 * 1.1 * es * 1.05, b = 0.0098 * 0.52 * es * (1 - 0.45 * sq) * 1.1, c = 0.0098 * 0.72 * es * 1.08, edge = b * (1 - 2 * cover);
+    out.push(surface(8, 4, (u, v) => {
+      const x = a * (2 * u - 1) * 0.98, r = Math.sqrt(Math.max(0.0001, 1 - (x / a) ** 2)), end = Math.acos(THREE.MathUtils.clamp(edge / (b * r) - 0.08 * side * (2 * u - 1) * 0, -1, 1));
+      const al = -0.5 + (end + 0.5) * v;
+      return [at.x + x, at.y + b * r * Math.cos(al), at.z - c * r * Math.sin(al)];
+    }, (_u, v) => (v > 0.82 ? 0.34 : 0.86 - 0.12 * v), { open: true }));
+  }
+  return out;
+}
 
 export function ear(side: number, face: Face): THREE.BufferGeometry {
+  const k = face.ears ?? 1;
   return surface(8, 6, (u, v) => {
     const a = v * Math.PI, [c, s] = round(u), r = Math.sin(a), y = Math.cos(a);
-    return [side * (0.0715 + 0.011 * Math.abs(c) * r * (0.65 + 0.35 * y) + 0.006 * smooth(-0.4, 1, y) + 0.05 * Math.max(0, 0.0155 * s * r)), (-0.006 + 0.0275 * y) * face.long, 0.012 + 0.0155 * s * r * (0.8 + 0.25 * y) + 0.003 * y];
+    return [side * (0.0715 * (face.wide ?? 1) + k * (0.011 * Math.abs(c) * r * (0.65 + 0.35 * y) + 0.006 * smooth(-0.4, 1, y) + 0.05 * Math.max(0, 0.0155 * s * r))), (-0.006 + 0.0275 * y * k) * face.long, 0.012 + k * (0.0155 * s * r * (0.8 + 0.25 * y) + 0.003 * y)];
   }, (u, v) => 0.86 + 0.14 * Math.abs(Math.cos(u * TAU + v * 5)));
 }
 
 export type HairCut = 'short' | 'long' | 'bun' | 'wig';
-/** The hair over the skull: thick on the crown, thinning to nothing at its line — the brow, the temples, before the ears, the nape.
- *  `burn` (0..1): the whiskers before the ears, down to the jaw; `bald`: how far the line has gone back from the brow. */
-export function hairOf(cut: HairCut, face: Face, seed: number, o: { burn?: number; bald?: number } = {}): THREE.BufferGeometry[] {
-  const thick = cut === 'wig' ? 0.017 : cut === 'short' ? 0.0105 : 0.013, nape = cut === 'long' ? -0.105 : -0.062;
+/** A head of hair beyond its cut (all neutral at 0): the whiskers before the ears (`burn`, their breadth `burnW`); how far the line has
+ *  gone back from the brow (`bald`) and up from the temples (`temple`); a bald crown with a fringe of hair round the sides and the back
+ *  (`crown`, 1 — bare to above the ears); a lock combed forward over the brow (`fringe`); curls (`curl`) and a full head (`volume`);
+ *  the hair over the ears and down the nape to the collar (`nape`, 0..1); the parting on the left (+) or the right (−) (`part`). */
+export interface HairStyle { burn?: number; burnW?: number; bald?: number; temple?: number; crown?: number; fringe?: number; curl?: number; volume?: number; nape?: number; part?: number }
+/** The hair over the skull: thick on the crown, thinning to nothing at its line — the brow, the temples, before the ears, the nape. */
+export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}): THREE.BufferGeometry[] {
+  const vol = o.volume ?? 0, curl = o.curl ?? 0, crown = o.crown ?? 0, fringe = (o.fringe ?? 0) * (1 - 0.6 * (o.bald ?? 0));
+  const thick = ((cut === 'wig' ? 0.017 : cut === 'short' ? 0.0105 : 0.013) + 0.014 * vol) * (1 - 0.45 * crown), nape = (cut === 'long' ? -0.105 : -0.062) - 0.06 * (o.nape ?? 0);
   /* the line of the hair by the direction about the head: high over the brow, down past the ears, low at the nape */
   const line = (c: number, s: number): number => {
-    const front = smooth(0.1, -0.62, s), back = smooth(-0.05, 0.35, s), whisker = o.burn ?? 0, burn = cut === 'short' ? (0.03 + 0.042 * whisker) * bell(s, -0.12 - 0.1 * whisker, 0.13 + 0.05 * whisker) * smooth(0.6, 0.9, Math.abs(c)) : 0;
-    return 0.012 + (0.05 + 0.012 * bell(Math.abs(c), 0.62, 0.2) - 0.004 * Math.sin(c * 9 + seed)) * front + (nape - 0.012) * back - burn
-      + (o.bald ?? 0) * (0.02 + 0.026 * bell(Math.abs(c), 0.5, 0.3)) * front;
+    const front = smooth(0.1, -0.62, s), back = smooth(-0.05, 0.35, s), whisker = o.burn ?? 0, bw = o.burnW ?? 0, ac = Math.abs(c);
+    const burn = cut === 'short' ? (0.03 + 0.05 * whisker) * Math.exp(-(((s + 0.14 + 0.1 * whisker + 0.08 * bw) / (0.13 + 0.07 * whisker + 0.09 * bw)) ** 4)) * smooth(0.6 - 0.15 * bw, 0.88 - 0.1 * bw, ac) : 0;
+    /* a lock forward over the brow: its ends uneven */
+    const lock = fringe * (0.026 + 0.007 * Math.sin(c * 31 + seed * 3) + 0.005 * Math.sin(c * 57 + seed)) * Math.exp(-((c / 0.42) ** 4)) * front;
+    return 0.012 + (0.05 + 0.012 * bell(ac, 0.62, 0.2) - 0.004 * Math.sin(c * 9 + seed)) * front + (nape - 0.012) * back - burn
+      + (o.bald ?? 0) * (0.02 + 0.026 * bell(ac, 0.5, 0.3)) * front + 0.022 * (o.temple ?? 0) * bell(ac, 0.42, 0.16) * front
+      - lock - 0.03 * (o.nape ?? 0) * bell(s, 0.05, 0.4) * smooth(0.55, 0.85, ac)
+      /* round a bald crown the hair is left low over the ears and brought forward over the temples */
+      - crown * 0.042 * front * smooth(0.5, 0.8, ac);
   };
+  /* the top of the hair: the crown, or round a bald one the fringe left at the sides and the back, brought up over the temples */
+  const top = (c: number, s: number): number => crown ? Math.min(0.114, 0.114 - crown * (0.114 - 0.026 - 0.03 * smooth(-0.2, 0.8, s)) + crown * 0.006 * smooth(0.1, -0.62, s) * smooth(0.55, 0.85, Math.abs(c))) : 0.114;
   const strand = (a: number, y: number): number => Math.sin(a * 23 + seed * 5 + 2 * Math.sin(y * 40 + a * 3)) * 0.6 + Math.sin(a * 41 - y * 30 + seed) * 0.4;
+  const curls = (a: number, y: number): number => Math.sin(a * 11 + seed * 3 + Math.sin(y * 70 + a * 5) * 2.2) * Math.sin(y * 95 + a * 4 + seed);
   const out = [surface(34, 14, (u, v) => {
-    const [c, s] = round(u), low = line(c, s), y = low + (0.114 - low) * (1 - (1 - v) ** 1.6), k = smooth(low - 0.001, low + 0.03, y);
-    const p = headAt(y, c, s, face, -0.0015 + thick * k * (1 + 0.14 * strand(u * TAU, y)) * (0.8 + 0.2 * Math.max(0, y / 0.1)));
-    return [p[0], p[1] + 0.7 * thick * smooth(0.06, 0.112, y), p[2]];
-  }, (u, v) => (0.86 + 0.24 * strand(u * TAU, v * 0.1)) * (0.8 + 0.2 * v))];
+    const [c, s] = round(u), low = line(c, s), hi = top(c, s), y = low < hi - 0.003 ? low + (hi - low) * (1 - (1 - v) ** 1.6) : hi - 0.003 * (1 - v);
+    /* thick on the crown, thinning to nothing at its lines; where there is no hair the surface lies under the skin */
+    const k = low < hi - 0.003 ? smooth(low - 0.001, low + 0.022 - 0.01 * fringe * bell(c, 0, 0.4), y) * (crown ? smooth(hi + 0.002, hi - 0.01, y) : 1) : 0;
+    const parted = 1 - 0.55 * Math.abs(o.part ?? 0) * bell(c, 0.32 * Math.sign(o.part ?? 1), 0.035) * smooth(0, 0.06, y) * smooth(0.3, -0.2, s);
+    const p = headAt(y, c, s, face, -0.002 + (thick * k * (1 + 0.14 * strand(u * TAU, y)) + 0.007 * curl * k * curls(u * TAU, y)) * (0.8 + 0.2 * Math.max(0, y / 0.1)) * parted);
+    /* a lock combed forward stands a little off the brow */
+    const fwd = fringe * bell(c, 0, 0.4) * smooth(0.1, -0.7, s) * smooth(0.075, 0.03, y) * 0.004 * k;
+    return [p[0], p[1] + 0.7 * thick * smooth(0.06, 0.112, y) * (1 - crown), p[2] - fwd];
+  }, (u, v) => (0.86 + 0.24 * strand(u * TAU, v * 0.1) + 0.2 * curl * curls(u * TAU, v * 0.1)) * (0.8 + 0.2 * v))];
   if (cut === 'bun') out.push(new THREE.SphereGeometry(0.042, 14, 10).scale(1.1, 0.9, 0.85).translate(0, 0.012, 0.118));
   return out;
 }
 
+/** The shape of a beard: how far round the jaw it goes (`span`, 1 — ear to ear), how thick it stands (1), cheeks shaved with the chin
+ *  (`chops`: the whiskers grown down to the moustache, as Alexander II wore them), a point at the chin (0..1), its spread below (0..1). */
+export interface BeardStyle { span?: number; thick?: number; chops?: boolean; point?: number; spread?: number }
 /** A beard along the jaw, `len` metres below the chin, and the moustache that joins it; or the moustache alone. */
-export function beardOf(face: Face, len: number, seed: number): THREE.BufferGeometry[] {
-  const strand = (a: number, y: number): number => Math.sin(a * 27 + seed * 3 + y * 60) * 0.5 + Math.sin(a * 15 - y * 90) * 0.5, out = [moustacheOf(face, 1, seed)];
+export function beardOf(face: Face, len: number, seed: number, o: BeardStyle = {}, tash: TashStyle = {}): THREE.BufferGeometry[] {
+  const strand = (a: number, y: number): number => Math.sin(a * 27 + seed * 3 + y * 60) * 0.5 + Math.sin(a * 15 - y * 90) * 0.5, out = [moustacheOf(face, tash.k ?? 1, seed, tash)];
+  const span = o.span ?? 1, th = o.thick ?? 1, point = o.point ?? 0, spread = o.spread ?? 0;
   if (len > 0) out.push(surface(34, 14, (u, v) => {
     /* round the front half of the jaw, ear to ear */
-    const a = Math.PI * (1.02 + 0.96 * u), c = Math.cos(a), s = Math.sin(a), mid = Math.abs(c), top = -0.07 + 0.072 * smooth(0.5, 0.97, mid) + 0.012 * bell(mid, 0.45, 0.16);
-    const y = top + (-0.1125 - top) * Math.min(1, v * 1.25), k = Math.sin(Math.min(1, v * 1.6) * Math.PI / 2) * smooth(1.02, 0.86, mid), p = headAt(y, c, s, face, -0.001 + 0.0155 * k * (1 + 0.16 * strand(a, v)));
-    const drop = smooth(0.55, 1, v) * len * (1 - 0.75 * mid ** 1.5);
-    return [p[0] * (1 - 0.35 * smooth(0.75, 1, v)), p[1] - drop, p[2] + 0.02 * smooth(0.8, 1, v)];
-  }, (u, v) => 0.85 + 0.2 * strand(u * 3, v), { open: true }));
+    const a = Math.PI * (1.5 + (u - 0.5) * 0.96 * span), c = Math.cos(a), s = Math.sin(a), mid = Math.abs(c), top = -0.07 + 0.072 * smooth(0.5, 0.97, mid) + 0.012 * bell(mid, 0.45, 0.16);
+    const y = top + (-0.1125 - top) * Math.min(1, v * 1.25), k = Math.sin(Math.min(1, v * 1.6) * Math.PI / 2) * smooth(1.02, 0.86, mid), p = headAt(y, c, s, face, 0.0012 + 0.0155 * th * k * (1 + 0.16 * strand(a, v)));
+    const drop = smooth(0.55, 1, v) * len * (1 - 0.75 * mid ** 1.5) * (1 - point * 0.6 * smooth(0, 0.5, mid)), wide = 1 + spread * 0.5 * smooth(0.5, 1, v);
+    return [p[0] * (1 - (0.35 - 0.3 * spread) * smooth(0.75, 1, v) - 0.4 * point * smooth(0.6, 1, v)) * wide, p[1] - drop, p[2] + 0.02 * smooth(0.8, 1, v) - spread * 0.012 * smooth(0.6, 1, v)];
+  }, (u, v) => 0.85 + 0.2 * strand(u * 3, v), { open: true, ...(o.chops ? { keep: (u: number) => Math.abs(u - 0.5) > 0.2 } : {}) }));
   return out;
 }
-export function moustacheOf(face: Face, k: number, seed: number): THREE.BufferGeometry {
+/** A moustache's breadth (`k`, 1), how far its ends hang down past the mouth (`droop`), how thick it is (1). */
+export interface TashStyle { k?: number; droop?: number; thick?: number }
+export function moustacheOf(face: Face, k: number, seed: number, o: TashStyle = {}): THREE.BufferGeometry {
+  const droop = o.droop ?? 0, th = o.thick ?? 1;
   return surface(20, 6, (u, v) => {
-    const x = (u * 2 - 1) * 0.034 * k, y = -0.0455 - 0.012 * (Math.abs(u * 2 - 1)) ** 1.6 + (v - 0.5) * 0.013 * (1 - 0.75 * (u * 2 - 1) ** 2), q = x / (0.0605 * face.jaw), c = q, s = -Math.sqrt(Math.max(0.04, 1 - q * q));
-    const p = headAt(y, c, s, face, 0.006 * Math.sin(v * Math.PI));
+    const e = Math.abs(u * 2 - 1), x = (u * 2 - 1) * 0.034 * k, y = -0.0455 - 0.012 * e ** 1.6 - 0.02 * droop * e ** 2.2 + (v - 0.5) * 0.013 * th * (1 - 0.75 * (u * 2 - 1) ** 2), q = x / (0.0605 * face.jaw), c = q, s = -Math.sqrt(Math.max(0.04, 1 - q * q));
+    const p = headAt(y, c, s, face, 0.006 * th * Math.sin(v * Math.PI));
     return p;
   }, (u, v) => 0.9 + 0.16 * Math.sin(u * 50 + v * 3 + seed), { open: true });
+}
+
+/** A pince-nez on the bridge of the nose: two oval rims of thin metal and the spring between them. */
+export function pinceNez(face: Face): THREE.BufferGeometry[] {
+  const out: THREE.BufferGeometry[] = [], r = eyeAt(face, 1), l = eyeAt(face, -1), z = Math.min(r.z, l.z) - 0.012;
+  for (const e of [r, l]) out.push(new THREE.TorusGeometry(0.0145, 0.0011, 4, 18).scale(1.12, 0.92, 1).translate(e.x, e.y, z));
+  out.push(new THREE.TorusGeometry(0.0062, 0.0009, 4, 8, Math.PI).translate(0, r.y + 0.004, z - 0.002));
+  return out;
 }
 
 /* ———— the heavy things of a soldier ———— */

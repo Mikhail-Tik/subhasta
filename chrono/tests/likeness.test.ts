@@ -1,0 +1,95 @@
+import * as THREE from 'three';
+import { describe, expect, it } from 'vitest';
+import { ROOM_SCENES } from '../src/data/eras/timemachine';
+import { LIKENESSES, likenessOf } from '../src/field3d/room/likeness';
+import { buildPeople, DRESSES, signatureOf } from '../src/field3d/room/people';
+import type { Figure } from '../src/types/sandbox';
+
+/* lane P (the owner's decision of 23 Dec 2026): the historical people of the 1:1 scenes are drawn to their portraits, one record a
+   person read by every scene; the others are unlike each other */
+const man = (id: string, over: Partial<Figure> = {}): Figure => ({ id, space: 'a', dress: 'general-1812', pose: 'stand', at: [0, 0], turn: 0, ...over } as Figure);
+/** the head of a figure as built: the vertices of its head bone, in the figure's own axes */
+const headOf = (f: Figure): number[] => {
+  const p = buildPeople([f])!, g = p.mesh.geometry, at = g.getAttribute('position'), bone = g.getAttribute('aBone'), out: number[] = [];
+  for (let i = 0; i < at.count; i++) if (bone.getX(i) === 1) out.push(+at.getX(i).toFixed(5), +at.getY(i).toFixed(5), +at.getZ(i).toFixed(5));
+  p.dispose();
+  return out;
+};
+
+describe('the likeness of a historical person', () => {
+  it('rests on sources: each record says what it is drawn from, graded, and stands in the range of a person', () => {
+    expect(new Set(LIKENESSES.map((l) => l.id)).size).toBe(LIKENESSES.length);
+    for (const l of LIKENESSES) {
+      expect(l.sources.length, l.id).toBeGreaterThan(0);
+      for (const s of l.sources) { expect(s.text.length, l.id).toBeGreaterThan(20); expect(['V', 'S', 'U'], l.id).toContain(s.grade); if (s.url) expect(s.url, l.id).toMatch(/^https:\/\//); }
+      expect(l.basis.length, l.id).toBeGreaterThan(30);
+      expect(l.height, l.id).toBeGreaterThan(1.5); expect(l.height, l.id).toBeLessThan(1.95);
+      expect(l.seen - l.born, l.id).toBeGreaterThan(15); expect(l.seen - l.born, l.id).toBeLessThan(90);
+      /* no web encyclopaedia among them (CLAUDE.md §8) */
+      for (const s of l.sources) expect(`${s.text} ${s.url ?? ''}`, l.id).not.toMatch(/wiki/i);
+    }
+  });
+
+  it('the named people of the 1812 scenes have their records', async () => {
+    const named = ['kutuzov', 'bennigsen', 'barclay', 'ermolov', 'toll', 'konovnitsyn', 'raevsky', 'ostermann', 'dokhturov', 'uvarov', 'napoleon', 'berthier'];
+    const ids = new Set<string>();
+    for (const id of ['fili-1812', 'tarutino-1812', 'maloyaroslavets-1812', 'poklonnaya-1812', 'petrovsky-1812']) for (const f of (await ROOM_SCENES[id]!()).people ?? []) ids.add(f.id);
+    for (const id of named) { expect(ids.has(id), id).toBe(true); expect(likenessOf(id), id).toBeDefined(); }
+  });
+
+  it('is one man in every scene: the same head whatever he does and wherever he stands', () => {
+    const a = headOf(man('kutuzov', { space: 'izba', pose: 'sit' })), b = headOf(man('kutuzov', { space: 'izba', pose: 'talk', at: [4, -2], turn: 90 }));
+    expect(a.length).toBeGreaterThan(1000); expect(b).toEqual(a);
+    /* and at the record's own height, whatever height the scene wrote for him */
+    const top = (f: Figure): number => { const v = headOf(f); let y = 0; for (let i = 1; i < v.length; i += 3) y = Math.max(y, v[i]!); return y; };
+    expect(top(man('barclay', { height: 1.6 }))).toBeCloseTo(top(man('barclay', { height: 1.85 })), 6);
+    expect(top(man('barclay'))).toBeGreaterThan(top(man('dokhturov')) + 0.12);
+  });
+
+  it('Kutuzov wears a frock coat without epaulettes, his sash over the shoulder, and a cap out of doors only', () => {
+    /* gold on the shoulders (the epaulettes' bullion); white over the crown (the forage cap) */
+    const read = (f: Figure) => {
+      const b = buildPeople([f])!, g = b.mesh.geometry, at = g.getAttribute('position'), c = g.getAttribute('color'), s = (f.height ?? likenessOf(f.id)?.height ?? 1.68) / 1.7;
+      let gold = 0, cap = 0;
+      for (let i = 0; i < at.count; i++) {
+        const y = at.getY(i) / s, x = Math.abs(at.getX(i) / s), r = c.getX(i), gg = c.getY(i), bl = c.getZ(i);
+        if (y > 1.33 && y < 1.46 && x > 0.15 && r > 0.25 && r > bl * 2.2 && gg > bl * 1.5) gold++;
+        if (y > 1.67 && r > 0.6 && gg > 0.6 && bl > 0.55) cap++;
+      }
+      b.dispose();
+      return { gold, cap };
+    };
+    expect(read(man('general-a', { space: 'izba' })).gold).toBeGreaterThan(50);
+    expect(read(man('kutuzov', { space: 'izba' })).gold).toBe(0);
+    expect(read(man('kutuzov', { space: 'izba' })).cap).toBe(0);
+    expect(read(man('kutuzov', { space: 'street' })).cap).toBeGreaterThan(50);
+  });
+
+  it('the people of the council at Fili are each their own: no two heads alike', async () => {
+    const council = ((await ROOM_SCENES['fili-1812']!()).people ?? []).filter((f) => f.space === 'izba' && f.dress === 'general-1812');
+    const heads = council.map((f) => headOf(f).join(','));
+    expect(new Set(heads).size).toBe(council.length);
+  });
+});
+
+describe('the nameless of a scene', () => {
+  it('no two of one dress in a scene share a look: hair, its way and the face differ by more than a hair', async () => {
+    for (const [id, load] of Object.entries(ROOM_SCENES)) {
+      const people = ((await load()).people ?? []).filter((f) => !likenessOf(f.id));
+      for (let i = 0; i < people.length; i++) for (let j = i + 1; j < people.length; j++) {
+        const a = people[i]!, b = people[j]!;
+        if (a.dress !== b.dress || a.id === b.id) continue;
+        const sa = signatureOf(a), sb = signatureOf(b), d = Math.hypot(...sa.map((x, k) => x - sb[k]!));
+        expect(d, `${id}: ${a.id} and ${b.id}`).toBeGreaterThan(0.25);
+      }
+    }
+  });
+  it('their hair is of more than one colour where the dress gives one', async () => {
+    for (const [id, load] of Object.entries(ROOM_SCENES)) {
+      const people = ((await load()).people ?? []).filter((f) => !likenessOf(f.id) && DRESSES[f.dress].hat !== 'wig');
+      if (people.length < 6) continue;
+      const tones = new Set(people.map((f) => { const s = signatureOf(f); return new THREE.Color(s[13]! / 3, s[14]! / 3, s[15]! / 3).getHexString(); }));
+      expect(tones.size, id).toBeGreaterThan(3);
+    }
+  });
+});

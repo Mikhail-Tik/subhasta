@@ -17,7 +17,8 @@ import { gaitAt, habit, LEG } from './gait';
 import { regards } from './regard';
 import { buildShade } from './shade';
 import { CLOTH_EDGE, CLOTH_METAL, CLOTH_ROUGH, CLOTH_VERTEX, clothColor, clothNormal, clothPars, FOLD, STUFF, stuffOf, type Fold, type Stuff } from './cloth';
-import { atDetail, band, beardOf, bicorne, bootTop, ear, eyes, faceOf, frontAt, furCap, hairOf, hand, head, limbOf, mantle, moustacheOf, neckband, panel, peaked, shoe, skirt, softBox, strapOn, toga, trunk, veilOf } from './figure';
+import { atDetail, band, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lids, limbOf, mantle, moustacheOf, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, toga, traitsOf, trunk, veilOf } from './figure';
+import { ageOf, likenessOf, type Likeness } from './likeness';
 
 export { placeAt } from './gait';
 
@@ -32,7 +33,9 @@ type Hat = 'none' | 'wig' | 'tricorne' | 'tophat' | 'cap' | 'peakcap' | 'papakha
   /* 2.12: the cloth cap of the militia of 1812 with its brass cross in front */
   | 'militiacap'
   /* 2.13: the kiver of 1812, flaring to its top, with the eagle on crossed guns, cords and a tall plume */
-  | 'kiver1812';
+  | 'kiver1812'
+  /* a likeness's own (likeness.ts): the forage cap without a peak */
+  | 'forage';
 type Hem = 'hip' | 'knee' | 'calf' | 'ankle' | 'none';
 interface DressSpec {
   palette: [number, number, number];
@@ -83,6 +86,39 @@ export function looksOf(fig: Pick<Figure, 'id' | 'dress'>): Looks | null {
   return { old, grey, bald: THREE.MathUtils.smoothstep(old, 0.35, 0.9) * (0.3 + 0.7 * habit(fig.id, SALT.bald)), hair,
     burn: fig.dress.endsWith('1812') || fig.dress.startsWith('fr-') ? 0.25 + 0.75 * habit(fig.id, SALT.burn) : 0.35 * habit(fig.id, SALT.burn),
     stout: d.extras.includes('musket') ? 0 : habit(fig.id, SALT.stout) ** 1.4 * (0.3 + 0.7 * old) };
+}
+/** The looks of a person with a record (likeness.ts): years from the age at the scene's year, the hair and the build as the portraits give them. */
+function looksOfPerson(l: Likeness, year?: number): Looks {
+  const old = THREE.MathUtils.clamp((ageOf(l, year) - 20) / 50, 0, 1);
+  return { old, grey: l.hair.grey ?? 0, bald: l.hair.bald ?? 0, burn: l.hair.burn ?? 0, stout: l.stout, hair: l.hair.colour };
+}
+/** The face of a figure: a person's from the portraits over a neutral one (likeness.ts); anyone else's own traits from the name (P-3).
+ *  The same figure has the same face in every scene and at every visit. */
+export function faceFor(fig: Pick<Figure, 'id' | 'dress'>, twin = 0, year?: number): Face {
+  const like = likenessOf(fig.id), looks = like ? looksOfPerson(like, year) : looksOf(fig), seed = habit(fig.id, 21) * 60 + twin * 1.37 + 0.4;
+  return like ? { ...traitsOf(seed, looks!.old, 0), jowl: 0, chin2: 0, cheek: 0, hook: 0, bulb: 0, chin: 0, browH: 0, full: like.stout * 0.6, ...like.face }
+    : traitsOf(seed, looks?.old ?? 0.3 * habit(fig.id, 23), looks?.stout ?? 0);
+}
+/** What tells a nameless figure from its neighbours at a glance: its hair (colour and way) and its face's traits, as numbers (P-3, tested). */
+export function signatureOf(fig: Pick<Figure, 'id' | 'dress'>): number[] {
+  const f = faceFor(fig), st = styleOf(fig, false), c = new THREE.Color(looksOf(fig)?.hair ?? hairTone(fig, DRESSES[fig.dress].hair));
+  return [f.wide ?? 1, f.jaw, f.long, f.nose, f.noseLen ?? 1, f.hook ?? 0, f.noseW ?? 1, f.lips ?? 1, f.chin ?? 0, f.cheek ?? 0, f.browH ?? 0, f.browThick ?? 1, f.eyeGap ?? 1,
+    c.r * 3, c.g * 3, c.b * 3, st.fringe ?? 0, st.curl ?? 0, st.volume ?? 0, st.part ?? 0];
+}
+/* ———— someone without a record: a cut, a beard and a moustache of their own, from the figure's name (P-3) ———— */
+const h = (fig: Pick<Figure, 'id'>, k: number): number => habit(fig.id, 300 + k);
+/** the way a nameless man wears his hair: a lock forward, curls, a full head, a parting, broad whiskers — or none of these */
+function styleOf(fig: Pick<Figure, 'id'>, plainHead: boolean): HairStyle {
+  if (plainHead) return {};
+  return { fringe: h(fig, 1) < 0.35 ? 0.15 + 0.55 * h(fig, 2) : 0, curl: h(fig, 3) < 0.3 ? 0.3 + 0.6 * h(fig, 4) : 0.12 * h(fig, 4), volume: 0.45 * h(fig, 5) ** 1.5,
+    temple: 0.6 * h(fig, 6) ** 2, part: h(fig, 7) < 0.4 ? (h(fig, 8) < 0.5 ? 0.8 : -0.8) : 0, burnW: 0.45 * h(fig, 9) };
+}
+const beardStyleOf = (fig: Pick<Figure, 'id'>): BeardStyle => ({ span: 0.82 + 0.18 * h(fig, 11), thick: 0.65 + 0.8 * h(fig, 12), point: h(fig, 13) < 0.25 ? 0.6 : 0, spread: 0.5 * h(fig, 14) });
+const tashOf = (fig: Pick<Figure, 'id'>): TashStyle => ({ droop: h(fig, 15) < 0.3 ? 0.7 * h(fig, 16) : 0, thick: 0.75 + 0.55 * h(fig, 17) });
+/** hair of someone whose dress gives one colour to all: black, dark and light brown, chestnut, fair, now and then red, about the dress's */
+function hairTone(fig: Pick<Figure, 'id'>, base: number): number {
+  const tones = [0x1c1612, 0x2e221a, 0x4a3626, 0x5e4430, 0x7a5a3a, 0x9a7a52, 0x6e3a22], k = h(fig, 21);
+  return new THREE.Color(base).lerp(new THREE.Color(tones[Math.floor(k * tones.length)]!), 0.75).getHex();
 }
 const SKIN = 0xc99b7c, DARK = 0x24211f, LIGHT = 0xe6e0d2;
 const SILVER = 0xcfd0cc, STEEL = 0x8c8f94, WALNUT = 0x5a3a22, BRASS = 0xb89a4c, BLACK = 0x1c1a18;
@@ -419,14 +455,17 @@ function stouten(g: THREE.BufferGeometry, k: number, s: number): void {
   }
 }
 
-function buildFigure(fig: Figure, index: number, twin: number, sits: Sit | null): THREE.BufferGeometry {
-  const d = DRESSES[fig.dress], H = THREE.MathUtils.clamp(fig.height ?? 1.68, 1.5, 1.9), s = H / 1.7;
+function buildFigure(fig: Figure, index: number, twin: number, sits: Sit | null, year?: number): THREE.BufferGeometry {
+  /* a historical person wears the dress of the scene as the record says (a frock coat without epaulettes); others the dress's own */
+  const like = likenessOf(fig.id), plain = like?.wear?.plain, base = DRESSES[fig.dress];
+  const d: DressSpec = like ? { ...base, beard: !!like.beard, extras: base.extras.filter((e) => !(plain && (e === 'bullion' || e === 'epaulettes')) && !(like.wear?.sashOver && e === 'scarf') && e !== 'moustache') } : base;
+  const H = THREE.MathUtils.clamp(fig.height ?? 1.68, 1.5, 1.9), s = H / 1.7;
   const [outer, under, accent] = fig.palette ?? d.palette;
   const tone = (k: string) => k === 'outer' ? outer : k === 'under' ? under : k === 'accent' ? accent : k === 'skin' ? SKIN : k === 'light' ? LIGHT : DARK;
   /* a little variety between people of one dress: the skin, the hair, a lean */
-  const looks = looksOf(fig), man = habit(fig.id, 21) * 60 + twin * 1.37;
+  const looks = like ? looksOfPerson(like, year) : looksOf(fig), man = habit(fig.id, 21) * 60 + twin * 1.37;
   const vary = (c: number, k: number) => new THREE.Color(c).multiplyScalar(0.98 + 0.24 * (((Math.sin(man * 12.9898 + k) * 43758.5453) % 1 + 1) % 1)).getHex();
-  const skin = vary(SKIN, 3);
+  const skin = like?.skin ?? vary(SKIN, 3);
   const pieces: Piece[] = [];
   const V = (x: number, y: number, z: number) => new THREE.Vector3(x * s, y * s, z * s);
   const zero = new THREE.Vector3();
@@ -452,7 +491,9 @@ function buildFigure(fig: Figure, index: number, twin: number, sits: Sit | null)
   const ball = (r: number, at: THREE.Vector3, sx = 1, sy = 1, sz = 1, seg = 12) =>
     new THREE.SphereGeometry(r * s, seg, Math.max(6, seg * 0.6)).scale(sx, sy, sz).translate(at.x, at.y, at.z);
 
-  const has = (e: DressSpec['extras'][number]): boolean => d.extras.includes(e), seed = man + 0.4, face = faceOf(seed, looks?.old, looks?.stout);
+  const has = (e: DressSpec['extras'][number]): boolean => d.extras.includes(e), seed = man + 0.4;
+  /* the face: a person's from the portraits over a neutral one; anyone else's own traits from the seed (P-3) */
+  const face = faceFor(fig, twin, year);
   const put = (g: THREE.BufferGeometry): THREE.BufferGeometry => g.scale(s, s, s);
   /* legs: thigh from the hip joint to the knee, shin from the knee to the ankle, the shoe */
   const boots = has('boots') || has('jackboots'), close = d.shin === 'skin' || d.shin === 'light' || d.shin === 'accent';
@@ -522,6 +563,11 @@ function buildFigure(fig: Figure, index: number, twin: number, sits: Sit | null)
     for (const side of [-1, 1]) add(put(softBox(0.026, 0.075, 0.012).rotateZ(side * 0.18).translate(side * 0.012, 1.392, -0.092)), 0xe6e2d8, ROOT);
   }
   dress1812(d, fig, { add, ball, limb, V, s, outer, under, accent, hip, knee, waist, shoulder, neck, headY, hipX });
+  if (like?.wear?.sashOver) {
+    /* the sash over the right shoulder to the left hip, its tassels hanging there (Toll on Kutuzov, 17 (29) Aug 1812) */
+    add(put(strapOn(1, 0.062)), SILVER, ROOT);
+    for (const dz of [-0.02, 0.02]) add(ball(0.017, V(-0.16, waist - 0.07, dz - 0.02), 1, 1.6, 1, 8), SILVER, ROOT);
+  }
   made(fig.holds && /sack|infant|bundle/.test(fig.holds) || !fig.holds ? STUFF.linen : STUFF.plain, () => carried(fig, { add, ball, limb, V, s, outer, under, accent, hip, knee, waist, shoulder, neck, headY, hipX }));
   /* arms: upper arm from the shoulder, forearm from the elbow, the hand */
   /* a pike stands in the right hand; the militia carry theirs only standing or on the march, and lay it down to sit, talk or work */
@@ -556,27 +602,44 @@ function buildFigure(fig: Figure, index: number, twin: number, sits: Sit | null)
     if (!L && pike) add(new THREE.ConeGeometry(0.026 * s, 0.26 * s, 4).scale(1, 1, 0.4).translate(side * (shoulderX + 0.05) * s, 2.47 * s, -0.06 * s), fig.dress === 'rus-warrior' || fig.dress === 'militia-1812' ? STEEL : accent, fo, js, je);
   }
   /* the head: the skull and the face, the eyes, the ears; the hair; the hat */
-  const nk = V(0, neck - 0.02, 0), hair = looks ? looks.hair : vary(d.hair, 7), hc = V(0, headY, -0.005), white = 0xffffff;
+  const nk = V(0, neck - 0.02, 0), hair = looks ? looks.hair : d.hat === 'wig' ? vary(d.hair, 7) : vary(hairTone(fig, d.hair), 7), hc = V(0, headY, -0.005), white = 0xffffff;
   const on = (g: THREE.BufferGeometry, color: number, mid = zero): void => { add(put(g).translate(hc.x, hc.y, hc.z), color, HEAD, nk, mid); };
   const small = woman ? 0.95 : 1, top = (g: THREE.BufferGeometry): THREE.BufferGeometry => g.scale(small, small, small);
-  made(STUFF.skin, () => on(top(head(face, new THREE.Color(skin), new THREE.Color(hair).multiplyScalar(0.8))), white));
+  made(STUFF.skin, () => on(top(head(face, new THREE.Color(skin), new THREE.Color(hair).multiplyScalar(0.8), !!like)), white));
   const look = eyes(face);
   now = STUFF.eye;
   /* the lids close over the middle of the eye (deform) */
   const lid = V(0, headY + 0.003 * face.long * small, 0);
   look.white.forEach((g) => on(top(g), 0xb9ada0, lid));
-  look.iris.forEach((g) => on(top(g), [0x2e2018, 0x33404a, 0x2a2a22, 0x3a2a1c][Math.floor(habit(fig.id, 22) * 4)]!, lid));
+  look.iris.forEach((g) => on(top(g), like?.eyes ?? [0x2e2018, 0x33404a, 0x2a2a22, 0x3a2a1c, 0x4a5a3a, 0x50606e][Math.floor(habit(fig.id, 22) * 6)]!, lid));
+  /* the upper lids over them (they stay when the eyes close under them in a blink) */
+  now = STUFF.skin;
+  if (!(globalThis as { NOLIDS?: boolean }).NOLIDS) lids(face).forEach((g) => on(top(g), new THREE.Color(skin).multiplyScalar(0.9).getHex()));
+  if (like?.pinceNez) { now = STUFF.metal; pinceNez(face).forEach((g) => on(top(g), 0x8a8478)); }
+  /* the brows: grey hair keeps its brows a little darker */
+  now = STUFF.hair;
+  brows(face, seed).forEach((g) => on(top(g), new THREE.Color(hair).multiplyScalar(looks && looks.grey > 0.5 ? 0.7 : 0.85).getHex()));
   now = STUFF.hair;
   if (d.hat !== 'hood' && d.hat !== 'kerchief' && d.hat !== 'bonnet') {
     for (const side of [-1, 1]) made(STUFF.skin, () => on(top(ear(side, face)), skin));
     now = STUFF.hair;
-    hairOf(d.hat === 'wig' ? 'wig' : woman ? 'bun' : d.beard && d.hem !== 'hip' && fig.dress !== 'frockcoat-19c' ? 'long' : 'short', face, seed, { burn: looks?.burn, bald: looks?.bald }).forEach((g) => on(top(g), hair));
+    const cut = like?.hair.cut ?? (d.hat === 'wig' ? 'wig' : woman ? 'bun' : d.beard && d.hem !== 'hip' && fig.dress !== 'frockcoat-19c' ? 'long' : 'short');
+    hairOf(cut, face, seed, like ? like.hair : { burn: looks?.burn, bald: looks?.bald, ...styleOf(fig, woman || d.hat === 'wig') }).forEach((g) => on(top(g), hair));
   }
-  if (d.beard) beardOf(face, fig.dress === 'frockcoat-19c' || fig.dress === 'worker-19c' ? 0.012 : 0.045, seed).forEach((g) => on(g, hair));
-  else if (has('moustache')) on(moustacheOf(face, 1, seed), hair);
+  if (like?.beard) beardOf(face, like.beard.len, seed, like.beard, like.moustache).forEach((g) => on(g, like.beard!.colour ?? hair));
+  else if (like?.moustache) on(moustacheOf(face, like.moustache.k ?? 1, seed, like.moustache), hair);
+  else if (!like && d.beard) beardOf(face, (fig.dress === 'frockcoat-19c' || fig.dress === 'worker-19c' ? 0.012 : 0.045) * (0.55 + 0.9 * h(fig, 18)), seed, beardStyleOf(fig), tashOf(fig)).forEach((g) => on(g, hair));
+  else if (!like && has('moustache')) on(moustacheOf(face, 0.9 + 0.25 * habit(fig.id, 41), seed, tashOf(fig)), hair);
   now = d.hat === 'papakha' || d.hat === 'bearskin' || d.hat === 'furcap' ? STUFF.fur : d.hat === 'wig' ? STUFF.hair : d.hat === 'helmet' ? STUFF.metal : null;
   const hat = (g: THREE.BufferGeometry, c: number) => add(g, c, HEAD, nk);
-  switch (d.hat) {
+  const cap = like?.wear?.cap && !(like.wear.cap.except ?? []).includes(fig.space) ? like.wear.cap : null;
+  switch (cap ? 'forage' : d.hat) {
+    case 'forage': {
+      /* the forage cap without a peak: a band about the brow and a soft crown a little wider than it */
+      now = STUFF.wool;
+      peaked(0.045, 0.018, seed, false).forEach((g) => hat(put(g.translate(0, headY - 0.004, 0)), cap!.colour));
+      break;
+    }
     case 'wig': for (const side of [-1, 1]) for (const k of [0, 1]) hat(new THREE.CapsuleGeometry(0.0135 * s, 0.045 * s, 4, 10).rotateX(Math.PI / 2).translate(side * 0.088 * s, (headY - 0.004 - 0.029 * k) * s, (0.02 + 0.006 * k) * s), hair);
       hat(put(softBox(0.062, 0.1, 0.026).translate(0, headY - 0.1, 0.103)), 0x1c1a18); hat(ball(0.018, V(0, headY - 0.05, 0.112), 2, 0.8, 0.7, 8), 0x1c1a18); break;
     case 'tricorne': hat(new THREE.CylinderGeometry(0.2 * s, 0.2 * s, 0.07 * s, 3).translate(hc.x, (headY + 0.09) * s, hc.z), DARK); break;
@@ -863,12 +926,13 @@ export interface BuiltPeople {
 
 /** how near a figure is drawn in full (m) */
 const NEAR = 9;
-export function buildPeople(figures: Figure[]): BuiltPeople | null {
-  const list = figures.slice(0, MAX_FIGURES);
+export function buildPeople(figures: Figure[], o: { year?: number } = {}): BuiltPeople | null {
+  /* a historical person stands at the height of the record (likeness.ts), the same in every scene */
+  const list = figures.slice(0, MAX_FIGURES).map((f) => { const l = likenessOf(f.id); return l ? { ...f, height: l.height } : f; });
   if (!list.length) return null;
   const sits = sitsOf(list), twins = list.map((f, i) => list.slice(0, i).filter((g) => g.id === f.id).length);
   /* two of each: the full figure near by, a light one farther off and for the shadows */
-  const [geometry, light] = [1, 0.5].map((share) => atDetail(share, () => mergeGeometries(list.map((f, i) => buildFigure(f, i, twins[i]!, sits[i]!)), false)!)) as [THREE.BufferGeometry, THREE.BufferGeometry];
+  const [geometry, light] = [1, 0.5].map((share) => atDetail(share, () => mergeGeometries(list.map((f, i) => buildFigure(f, i, twins[i]!, sits[i]!, o.year)), false)!)) as [THREE.BufferGeometry, THREE.BufferGeometry];
   const place = Array.from({ length: MAX_FIGURES }, () => new THREE.Vector4(0, 0, 0, 0));
   const move = Array.from({ length: MAX_FIGURES }, () => new THREE.Vector4(0, 0, 0, 1));
   const ankle = Array.from({ length: 2 * MAX_FIGURES }, () => new THREE.Vector4()), gait = Array.from({ length: MAX_FIGURES }, () => new THREE.Vector4()), look = Array.from({ length: MAX_FIGURES }, () => new THREE.Vector4());
