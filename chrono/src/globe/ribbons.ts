@@ -130,10 +130,10 @@ export class Ribbons {
       /* a column is a thin line: it needs no glow of its own (and the frame keeps its budget of draw calls) */
       line.glow.visible = on && !op;
       /* a plain line ends in an arrowhead; a ribbon that carries a count ends in its own bright front and needs none */
-      /* the days since the line's last day: a line long done steps back, the arrowhead of a terminal one goes after a month */
+      /* the days since the line's last day: a line long done steps back — dimmer, never gone (nothing on the map is taken away) */
       const last = line.track.keys[line.track.keys.length - 1], age = last && progress >= 0.9995 ? frame.day - last.day : 0;
       const aged = ageFade(age);
-      const live = on && (progress < 0.9995 || (line.terminal && age < 30));
+      const live = on && (progress < 0.9995 || line.terminal);
       line.head.visible = live && !line.track.strength && progress * line.track.lengthKm > 10;
       if (line.ember) line.ember.visible = live;
       if (!on) return;
@@ -149,6 +149,8 @@ export class Ribbons {
       const past = progress >= 0.9995 && !line.terminal;
       line.body.material.uniforms.uOpacity!.value = (past ? 0.5 : 0.95) * fade * aged;
       line.glow.material.uniforms.uOpacity!.value = (past ? 0.05 : 0.14) * fade * aged;
+      line.head.material.opacity = 0.96 * aged;
+      if (line.ember) line.ember.material.uniforms.uOpacity!.value = 0.8 * aged;
       if (line.head.visible) this.placeHead(line, progress, scale, color);
       if (line.ember?.visible) this.placeEmber(line, progress, scale, color);
     });
