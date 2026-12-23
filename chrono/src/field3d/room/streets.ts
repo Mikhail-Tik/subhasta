@@ -35,8 +35,8 @@ function crowdHead(k: Kit, y: number): void {
   /* the papakha: a tall fur hat, a little wider at its top */
   k.cyl(0.108, 0.116, 0.15, FUR, [0, y + 0.115, 0.01], undefined, 12, 4);
   /* the headscarf (платок): over the head to the jaw, its corner down the back */
-  k.put(new THREE.SphereGeometry(0.114, 12, 8, 0, Math.PI * 2, 0, 2.25).scale(0.98, 1.06, 1.05), WHITE, [0, y + 0.004, 0.012], undefined, 5);
-  k.put(new THREE.ConeGeometry(0.07, 0.16, 4).rotateX(Math.PI).scale(1.3, 1, 0.35), WHITE, [0, y - 0.13, 0.09], undefined, 5);
+  k.put(new THREE.SphereGeometry(0.108, 12, 8, 0, Math.PI * 2, 0, 2.05).scale(0.97, 1.04, 1.02), WHITE, [0, y + 0.006, 0.012], undefined, 5);
+  k.put(new THREE.ConeGeometry(0.05, 0.1, 4).rotateX(Math.PI).scale(1.2, 1, 0.3), WHITE, [0, y - 0.1, 0.085], undefined, 5);
 }
 const dist3 = (a: V3, b: V3): number => Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
 const TAU = Math.PI * 2, H = Math.PI / 2;
@@ -691,7 +691,7 @@ export function buildClutter(scatter: Scatter[]): BuiltClutter | null {
             #endif
             if (glow < .5) vColor.rgb *= instanceColor.rgb;
             else if (glow > 1.5 && glow < 2.5) vColor.rgb = hc < .3 ? vec3(.018, .015, .013) : hc < .58 ? vec3(.05, .033, .022) : hc < .78 ? vec3(.13, .075, .04) : hc < .9 ? vec3(.36, .24, .1) : vec3(.3, .29, .27);
-            else if (glow > 4.5) vColor.rgb = hc < .35 ? vec3(.55, .07, .05) : hc < .6 ? vec3(.62, .6, .55) : hc < .82 ? vec3(.08, .1, .2) : vec3(.26, .15, .08);`)
+            else if (glow > 4.5) vColor.rgb = hc < .35 ? vec3(.5, .07, .05) : hc < .6 ? vec3(.46, .44, .4) : hc < .82 ? vec3(.08, .1, .2) : vec3(.26, .15, .08);`)
           .replace('#include <begin_vertex>', /* glsl */ `#include <begin_vertex>
             if ((glow > 2.5 && abs(glow - hat) > .5) || (hat > 4.5 && glow > 1.5 && glow < 2.5)) transformed = vec3(0.);`);
       };
