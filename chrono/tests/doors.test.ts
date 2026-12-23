@@ -190,6 +190,7 @@ describe('a scene that stands alone is given the way on (F-26)', () => {
   it('a scene with no other place of its year has no way on: the way through time is the switcher\'s', () => {
     expect(of('revolution-1917', 'tauride-duma-1906')).toEqual([]);
     expect(of('revolution-1917', 'khodynka-1896')).toEqual([]);
+    expect(of('revolution-1917', 'sukharevka-1922')).toEqual([]);   // the only place of 1922 (R-9)
     expect(of('war-1812', 'kyiv-988')).toEqual([]);
   });
   it('the three places of 1918 (the Tauride Palace, Brest-Litovsk, Yekaterinburg) lead to one another, far (R-9)', () => {
