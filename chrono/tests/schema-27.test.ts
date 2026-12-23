@@ -34,6 +34,8 @@ describe('схема 2.7: вещи поля', () => {
     for (const id of ['smolensk-musket-1808', 'smolensk-shot-12pdr', 'smolensk-fr-musket-1777', 'smolensk-dragoon-musket-1809', 'moscow-fr-musket-1777', 'moscow-sabre-klingenthal']) expect(ids.has(id), id).toBe(true);
     expect(things.filter((t) => t.battleId === 'smolensk').length).toBeGreaterThanOrEqual(4);
     expect(things.filter((t) => t.battleId === 'moscow').length).toBeGreaterThanOrEqual(2);
+    /* F-27: Paris, 1814 */
+    for (const id of ['paris-shot-12pdr', 'paris-shot-6pdr']) expect(ids.has(id), id).toBe(true);
   });
 
   it('вещь не добавляет фактов: её слова стоят на записи полки о той же вещи, место — на ориентире или месте части', () => {
