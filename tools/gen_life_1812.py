@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""tools/gen_life_1812.py — the street life of Moscow for the ground at 1:1 (chrono field3d/life.ts), from the register
-data/research/v59/moscow_life.json: the phases of the street by date and the types with their card's words and sources.
-Writes docs/img/relief/field/moscow-life.json (a file beside the page: the page itself is at its size limit) and names it in the
+"""tools/gen_life_1812.py — the street life of Moscow and Petersburg for the ground at 1:1 (chrono field3d/life.ts), from the registers
+data/research/v59/{moscow,petersburg}_life.json: the phases of the street by date and the types with their card's words and sources. Petersburg's
+types are the same sheets; its own are the days, and what a source tells of Moscow alone is left out (`omit`).
+Writes docs/img/relief/field/<town>-life.json (a file beside the page: the page itself is at its size limit) and names it in the
 ground's manifest (`files.life`): the page asks for a ground's life only when its manifest names one.
 Colours: where a sheet names one (a peasant's shirt white or checked) it is kept with its source; the others are the editors'
 and are labelled as reconstruction on the card."""
@@ -61,10 +62,26 @@ out = {'what': 'Жизнь улиц Москвы 1812 г. по датам (field
 dst = os.path.join(root, 'docs/img/relief/field/moscow-life.json')
 json.dump(out, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(dst, os.path.getsize(dst), 'bytes;', len(types), 'types;', len(phases), 'phases')
+# the other towns of the same sheets
+towns = ['moscow']
+WINTER = {'sbitenshchik': [['#8a6f4e', '#4a3f36', '#5a4632'], ['#75664f', '#3f3a34', '#4a3a2c']]}   # the editors' colours again
+for name in ('petersburg',):
+    own = json.load(open(os.path.join(root, 'data/research/v59', name + '_life.json'), encoding='utf-8'))
+    full.update({k: e['title'] for k, e in own['editions'].items()})
+    assert all(p['flag'] in ('V', 'S') for p in own['timeline']), 'an unchecked day'
+    assert all(k in types for k in own['omit']), 'an unknown type is left out'
+    one = {'what': f"Жизнь улиц по датам (field3d/life.ts); из data/research/v59/{name}_life.json и moscow_life.json",
+           'phases': [{'from': p['from'], 'to': p['to'], 'phase': p['phase'], 'says': p['says'], 'street': p['street'], 'source': cite(p['source']), 'evidence': p['evidence']} for p in own['timeline']],
+           'types': {k: {**t, 'colours': WINTER.get(k, t['colours'])} for k, t in types.items() if k not in own['omit']},
+           'senses': [], 'smoke': out['smoke']}
+    to = os.path.join(root, f'docs/img/relief/field/{name}-life.json')
+    json.dump(one, open(to, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print(to, os.path.getsize(to), 'bytes;', len(one['types']), 'types;', len(one['phases']), 'phases')
+    towns.append(name)
 # the ground's manifest names the file (files.life): the page asks for a ground's life only when its manifest names one
 man_path = os.path.join(root, 'chrono/src/data/eras/1812/grounds.generated.json')
 man = json.load(open(man_path, encoding='utf-8'))
 for g in man['grounds']:
-    if g['battleId'] == 'moscow': g['files']['life'] = 'field/moscow-life.json'
+    if g['battleId'] in towns: g['files']['life'] = f"field/{g['battleId']}-life.json"
 open(man_path, 'w', encoding='utf-8').write(json.dumps(man, ensure_ascii=False, indent=1) + '\n')
-print('the manifest of the grounds: moscow names its life')
+print('the manifest of the grounds names the life of', ', '.join(towns))

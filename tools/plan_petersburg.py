@@ -124,6 +124,12 @@ street = np.zeros((N, N), bool); street[okp] = spx[iv[okp], iu[okp]]
 im_ = Image.new('L', (spx.shape[1], spx.shape[0]), 0); dr = ImageDraw.Draw(im_)
 for b in BS['blocks']: dr.polygon([((x - WX0) / SQ, (y - WY0) / SQ) for x, y in b['px']], fill=255)
 qa = np.asarray(im_) > 127; inq = np.zeros((N, N), bool); inq[okp] = qa[iv[okp], iu[okp]]
+# the sheet's ink — a quarter's outline, a street's written name — is paper too: a gap narrower than 30 m between the paper of a street
+# and a quarter is that street, up to the houses' wall (the meadow round the Admiralty and the river are wider and stay as they are)
+from PIL import ImageFilter
+town = Image.fromarray((street | inq).astype(np.uint8) * 255, 'L')
+by_houses = np.asarray(Image.fromarray(inq.astype(np.uint8) * 255, 'L').filter(ImageFilter.MaxFilter(17))) > 127
+street |= (np.asarray(town.filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.MinFilter(13))) > 127) & by_houses & ~inq
 mask_path = os.path.join(ROOT, 'docs', 'img', 'relief', 'field', 'petersburg-city1776.png')
 def keep_png(img, path):
     """the picture written only where its pixels differ from the file's: a PNG coder of another version writes other bytes for the

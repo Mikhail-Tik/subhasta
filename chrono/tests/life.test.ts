@@ -69,3 +69,54 @@ describe('the street life of Moscow', () => {
     expect(entry.some((q) => q.model === 'carriage' || q.model === 'kibitka')).toBe(false);
   });
 });
+
+/* Petersburg: the same sheets, its own days (BOARD L-45) */
+describe('the street life of Petersburg', async () => {
+  const pm = readGrounds(GROUNDS['war-1812']).find((x) => x.battleId === 'petersburg')!, r = await groundOf(pm), pg = new Ground(pm, r.heights, r.marks);
+  const pp = readPlan(relief(planOf(pm.files.ground)), pg)!, pc = new City(pg, pp.city!, pp.masonry, new THREE.MeshBasicMaterial(), shared);
+  const neva = new Life(pg, pp.city!, relief(pm.files.life!) as LifeFile, shared, '1810-12-31', pc.chimneys, (x, z) => pc.solidAt(x, z), pc.manors);
+  const day = (iso: string, h: number): number => (Date.parse(`${iso}T00:00:00Z`) - Date.parse('1810-12-31T00:00:00Z')) / 60000 + h * 60;
+  const all = (mm: number, anim = 400): A[] => {
+    const seen: A[] = [];
+    for (const [x, z] of [[60, 200], [500, 300], [300, 700], [-500, 300]] as const) {
+      neva.update(mm, anim, (t) => mm + (t - anim) / 60, new THREE.Vector3(x, 0, z), 0, 800, [0, 0]);
+      seen.push(...(neva as unknown as { agents: A[] }).agents.map((a) => ({ model: a.model, type: a.type, x: a.x, z: a.z })));
+    }
+    return seen;
+  };
+  it('has a day of its own for every date of its film', () => {
+    for (let d = Date.parse('1810-12-31T12:00:00Z'); d <= Date.parse('1812-08-01T12:00:00Z'); d += 86400000)
+      expect(neva.phaseAt((d - Date.parse('1810-12-31T00:00:00Z')) / 60000)).toBeTruthy();
+    expect(neva.phaseAt(day('1812-07-26', 10))!.source).toContain('Adams');
+    expect(neva.phaseAt(day('1812-08-01', 11))!.phase).toBe('city');
+  });
+  it('walks its streets in summer with those the sheets draw, and none a source tells of Moscow alone', () => {
+    const who = all(day('1812-08-01', 11));
+    expect(who.length).toBeGreaterThan(80);
+    expect(who.some((a) => a.model === 'droshky')).toBe(true);
+    for (const a of who) expect(['carriage', 'dog', 'french-soldier']).not.toContain(a.type);
+    expect(who.filter((a) => pc.solidAt(a.x, a.z)).length).toBeLessThanOrEqual(2);
+  });
+  it('walks and lights the quarters\' fronts where the plan names no street, the carts out on the roadway', () => {
+    type L = { named: boolean; road: number; len: number };
+    const lanes = (neva as unknown as { lanes: L[] }).lanes, posts = (neva as unknown as { posts: THREE.Mesh | null }).posts!;
+    expect(pp.city!.streets.length).toBe(0);
+    expect(lanes.filter((l) => l.named).length).toBeGreaterThan(500);
+    expect(lanes.filter((l) => l.road > 1).length).toBeGreaterThan(300);
+    expect(lanes.every((l) => l.road >= 0 && l.road <= 6)).toBe(true);
+    const at = posts.geometry.getAttribute('aAt'), n = (posts.geometry as THREE.InstancedBufferGeometry).instanceCount;
+    let inside = 0;
+    for (let i = 0; i < n; i++) if (pc.solidAt(at.getX(i), at.getZ(i))) inside++;
+    expect(n).toBeGreaterThan(200);
+    expect(inside / n).toBeLessThan(0.03);
+    /* Moscow's named streets keep the lanterns the town itself builds */
+    expect((life as unknown as { posts: THREE.Mesh | null }).posts).toBeNull();
+    expect((life as unknown as { lanes: L[] }).lanes.every((l) => l.road === 0)).toBe(true);
+  });
+  it('has no summer cart in winter, and the seller of sbiten then only', () => {
+    const cold = all(day('1810-12-31', 12)), warm = all(day('1812-08-01', 11));
+    expect(cold.some((a) => a.type === 'sbitenshchik')).toBe(true);
+    expect(cold.filter((a) => ['telega', 'droshky', 'kibitka', 'horse'].includes(a.model))).toEqual([]);
+    expect(warm.some((a) => a.type === 'sbitenshchik')).toBe(false);
+  });
+});

@@ -356,7 +356,8 @@
    "name": "Петербург: Адмиралтейство, Нева и острова",
    "files": {
     "ground": "field/petersburg-ground.png",
-    "streams": "field/petersburg-streams.json"
+    "streams": "field/petersburg-streams.json",
+    "life": "field/petersburg-life.json"
    },
    "grid": {
     "cols": 505,

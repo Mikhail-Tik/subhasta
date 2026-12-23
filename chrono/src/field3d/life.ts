@@ -2,7 +2,7 @@
    streets, horses standing at the posts, the watchman at his corner, smoke from the chimneys.
 
    Who is on the street, and how many, is read from the town's file beside the page (tools/gen_life_1812.py from
-   data/research/v59/moscow_life.json): the phase of the date — the calm city, the exodus (carriages and carts to the gates), the
+   data/research/v59/moscow_life.json and petersburg_life.json; what a town's file does not name is not on its streets): the phase of the date — the calm city, the exodus (carriages and carts to the gates), the
    last of the inhabitants hurrying out, the entry of the French columns, the occupation — each with its source and page. What a
    phase does not name is not on the street: after the army has gone through the streets are almost empty, as the source says.
    The night empties them further. The types' look is the albums' (Atkinson and Walker, 1803–1804); a colour no sheet names is
@@ -117,6 +117,14 @@ function vehicle(kind: 'telega' | 'kibitka' | 'droshky' | 'carriage'): THREE.Ins
     for (const s of [-1, 1]) b.box(0.02, 0.55, 0.7, [0.69 * s, 1.85, 0.15], W, P.steel);
     b.box(0.9, 0.5, 0.6, [0, 1.6, -1.25], W, P.wood).box(1.6, 0.06, 0.08, [0, 0.95, -0.9], W, P.steel);
   }
+  return b.geometry();
+}
+
+/** a street lantern: a post and a glazed box on it, as the town's own (city.ts, buildLanterns) */
+function lampPost(): THREE.InstancedBufferGeometry {
+  const b = new Builder(), W = B.carriage;
+  b.box(0.14, 3.3, 0.14, [0, 1.65, 0], W, P.steel).box(0.3, 0.3, 0.3, [0, 0.15, 0], W, P.steel);
+  b.box(0.36, 0.5, 0.36, [0, 3.55, 0], W, P.cloth, [1.25, 1]).box(0.5, 0.07, 0.5, [0, 3.83, 0], W, P.steel).box(0.3, 0.2, 0.3, [0, 3.96, 0], W, P.steel, [0.3, 1]);
   return b.geometry();
 }
 
@@ -271,7 +279,8 @@ void main() { vec2 q = gl_PointCoord * 2.0 - 1.0; float d = dot(q, q); if (d > 1
   float a = (exp(-d * 18.0) * 1.6 + exp(-d * 3.5) * 0.28) * vK; gl_FragColor = vec4(vec3(1.0, 0.7, 0.36) * a, a); }`;
 
 /* ───────── who walks where ───────── */
-interface Lane { pts: { x: number; z: number }[]; cum: number[]; len: number; named: boolean; out: boolean; square: boolean; cx: number; cz: number; id: number }
+interface Lane { pts: { x: number; z: number }[]; cum: number[]; len: number; named: boolean; out: boolean; square: boolean; cx: number; cz: number; id: number;
+  /** metres from the walkers' way out to the carts' (0: they share it) */ road: number }
 function pointAt(L: Lane, s: number): { x: number; z: number } {
   let lo = 1, hi = L.cum.length - 1;
   while (lo < hi) { const mid = (lo + hi) >> 1; if (L.cum[mid]! < s) lo = mid + 1; else hi = mid; }
@@ -284,10 +293,28 @@ function along(L: Lane, s: number): { x: number; z: number; yaw: number; fx: num
   const p = pointAt(L, s), a = pointAt(L, Math.max(0, s - 3)), b = pointAt(L, Math.min(L.len, s + 3)), dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz) || 1;
   return { x: p.x, z: p.z, yaw: Math.atan2(dx, -dz), fx: dx / d, fz: dz / d };
 }
+/** the same place `r` metres out from the houses' side, over the roadway */
+function aside<T extends { x: number; z: number; fx: number; fz: number }>(w: T, r: number): T { return r ? { ...w, x: w.x + w.fz * r, z: w.z - w.fx * r } : w; }
 interface Agent { model: Model; type: string; x: number; z: number; yaw: number; ph: number; walk: number; sit: number; col: number[][]; carry: string; r: number; lift?: number }
 const h1 = (a: number, b = 0, c = 0): number => { const s = Math.sin(a * 12.9898 + b * 78.233 + c * 37.719) * 43758.5453; return s - Math.floor(s); };
 const hex = (s: string): number[] => [parseInt(s.slice(1, 3), 16) / 255, parseInt(s.slice(3, 5), 16) / 255, parseInt(s.slice(5, 7), 16) / 255];
 const REACH = 350;
+/* the street's density by the phase (walkers and carts per 100 m of a lane on a named street; a quarter's own side street has
+   half the walkers and a third of the carts), its mix of types. The calm city is busy; in the exodus the carts go out in a
+   household's train (a carriage or a kibitka, then the telegas with its goods) and ordinary life thins; after the army has
+   gone the streets are almost empty (Bakhrushin, p. 23); on the day of the entry the columns come in; then a few soldiers
+   about the houses, two or three together, and the last inhabitants */
+const STREET: Record<string, { walk: number; cart: number; soldiers: number; mix: string[]; carts: Model[] }> = {
+  city: { walk: 2.2, cart: 0.45, soldiers: 0, mix: ['peasant', 'peasant', 'baba', 'baba', 'merchant', 'dvornik', 'kalachnik', 'monk', 'merchant-wife', 'peasant'], carts: ['telega', 'telega', 'droshky', 'carriage', 'droshky'] },
+  /* the cold months: no summer cart, no cabman's droshky (the sheets draw them for summer); the sbiten seller is out */
+  winter: { walk: 1.7, cart: 0, soldiers: 0, mix: ['peasant', 'sbitenshchik', 'baba', 'merchant', 'dvornik', 'peasant', 'kalachnik', 'baba', 'sbitenshchik', 'peasant'], carts: [] },
+  exodus: { walk: 1.3, cart: 0.6, soldiers: 0, mix: ['peasant', 'baba', 'baba', 'merchant', 'dvornik', 'peasant'], carts: ['carriage', 'kibitka', 'telega', 'kibitka', 'carriage'] },
+  'last-exodus': { walk: 0.45, cart: 0.6, soldiers: 0, mix: ['peasant', 'baba', 'baba'], carts: ['telega', 'kibitka', 'telega'] },
+  entry: { walk: 0.03, cart: 0, soldiers: 1.0, mix: ['baba'], carts: [] },
+  occupation: { walk: 0.06, cart: 0, soldiers: 0.35, mix: ['baba', 'peasant'], carts: [] },
+};
+/** whose card a cart carries */
+const DRIVES: Partial<Record<Model, string>> = { droshky: 'izvozchik', carriage: 'carriage', kibitka: 'kibitka', telega: 'telega' };
 
 export class Life {
   readonly group = new THREE.Group();
@@ -297,6 +324,7 @@ export class Life {
   private readonly smoke: THREE.Points;
   private readonly smokeU: Record<string, THREE.IUniform>;
   private readonly lamps: THREE.Points;
+  private readonly posts: THREE.Mesh | null = null;
   private readonly pools: THREE.Mesh;
   private readonly lampU: Record<string, THREE.IUniform>;
   private readonly materials: THREE.ShaderMaterial[] = [];
@@ -304,10 +332,14 @@ export class Life {
   private readonly day0: number;
   /** the phase of the street now, for the card «Вид и слои» */
   phaseNow = '';
+  /** the phases' streets with only those the town's record names */
+  private readonly street: typeof STREET;
 
   constructor(private readonly g: Ground, city: CityLayer, private readonly data: LifeFile, shared: Record<string, THREE.IUniform>, dateStart: string,
     chimneys: { x: number; z: number; y: number; burn: number }[], private readonly solid: (x: number, z: number) => boolean = () => false,
     private readonly manors: readonly { x: number; z: number; ux: number; uz: number; nx: number; nz: number }[] = []) {
+    const has = (type: string): boolean => !!this.data.types[type];
+    this.street = Object.fromEntries(Object.entries(STREET).map(([k, q]) => [k, { ...q, soldiers: has('french-soldier') ? q.soldiers : 0, mix: q.mix.filter(has), carts: q.carts.filter((c) => has(DRIVES[c]!)) }]));
     this.day0 = Date.parse(`${dateStart}T00:00:00Z`) / 60000;
     this.chimneys = chimneys;
     for (const m of MODELS) {
@@ -326,6 +358,9 @@ export class Life {
     }
     /* the lanes: both sides of every named street; outside each street-facing edge of a quarter, two metres off its red line */
     let id = 0;
+    /* a plan that names no street (Petersburg, 1776) has its quarters' fronts for streets: each is walked and lit like a named one, its carts
+       keep to the roadway, on the right of it («разъезжаются вправо»: Atkinson and Walker, «The Droshka») */
+    const fronts = city.streets.length === 0, posts: number[] = [];
     const lane = (raw: { x: number; z: number }[], named: boolean, square = false): void => {
       /* resampled every 8 m; where a house, a wall or a church stands on the way the lane ends there and starts again after it */
       let pts: { x: number; z: number }[] = [];
@@ -347,7 +382,16 @@ export class Life {
       const a = pts[0]!, z = pts[pts.length - 1]!;
       /* outbound: the lane leads away from the town's middle (the exodus goes out by it) */
       const out = Math.hypot(z.x, z.z) > Math.hypot(a.x, a.z) + 10;
-      this.lanes.push({ pts, cum, len, named, out: out && !square, square, cx, cz, id: id++ });
+      let road = 0;
+      if (fronts && !square) {
+        let free = 26;
+        for (let k = 0; k < pts.length; k++) {
+          const p = pts[Math.max(0, k - 1)]!, q = pts[Math.min(pts.length - 1, k + 1)]!, d = Math.hypot(q.x - p.x, q.z - p.z) || 1, ox = (q.z - p.z) / d, oz = -(q.x - p.x) / d;
+          for (let r = 2; r < free; r += 1.5) if (solid(pts[k]!.x + ox * r, pts[k]!.z + oz * r)) free = r;
+        }
+        road = Math.min(6, Math.max(0, free / 2 - 2.4));
+      }
+      this.lanes.push({ pts, cum, len, named, out: out && !square, square, cx, cz, id: id++, road });
     };
     for (const s of city.streets) {
       if (s.id.includes('embankment')) continue;
@@ -383,7 +427,8 @@ export class Life {
         const a = P0[k]!, b = P0[(k + 1) % n]!, L = Math.hypot(b.x - a.x, b.z - a.z);
         if (L < 30) continue;
         const ux = (b.x - a.x) / L, uz = (b.z - a.z) / L, ox = uz * sgn * 2.2, oz = -ux * sgn * 2.2;
-        lane([{ x: a.x + ox + ux * 3, z: a.z + oz + uz * 3 }, { x: b.x + ox - ux * 3, z: b.z + oz - uz * 3 }], false);
+        const way = [{ x: a.x + ox + ux * 3, z: a.z + oz + uz * 3 }, { x: b.x + ox - ux * 3, z: b.z + oz - uz * 3 }];
+        lane(fronts && sgn < 0 ? way.reverse() : way, fronts && L > 40);
       }
     }
     /* a square: three lanes along its long axis (the town's market by day; the columns' way on the day of the entry — the way
@@ -408,8 +453,20 @@ export class Life {
        «Dvornick» — so only while the dvorniks are in the town) */
     const lamps: number[] = [];
     for (const L of this.lanes) {
-      if (!L.named || L.square) continue;
-      for (let s = 20 + (L.id % 2) * 30; s < L.len - 10; s += 60) { const q = along(L, s); lamps.push(q.x - q.fz * 1.1, this.g.heightAt(q.x, q.z) + 3.3, q.z + q.fx * 1.1, h1(L.id, s, 51)); }
+      if (!L.named || L.square || (fronts && Math.hypot(L.cx, L.cz) > 1500)) continue;
+      for (let s = 20 + (L.id % 2) * 30; s < L.len - 10; s += 60) { const q = along(L, s); lamps.push(q.x - q.fz * 1.1, this.g.heightAt(q.x, q.z) + 3.3, q.z + q.fx * 1.1, h1(L.id, s, 51)); if (fronts) posts.push(q.x - q.fz * 1.1, this.g.heightAt(q.x, q.z), q.z + q.fx * 1.1, q.yaw); }
+    }
+    /* the named streets have their posts from the town (city.ts, buildLanterns); the fronts get theirs here (reconstruction) */
+    if (posts.length) {
+      const pgeo = lampPost(), n = posts.length / 4, fill = (v: number[]): THREE.InstancedBufferAttribute => new THREE.InstancedBufferAttribute(new Float32Array(Array.from({ length: n }, () => v).flat()), v.length);
+      pgeo.setAttribute('aAt', new THREE.InstancedBufferAttribute(new Float32Array(posts), 4)); pgeo.setAttribute('aDo', fill([0, 0, 0, 0]));
+      pgeo.setAttribute('aC0', fill([0.2, 0.2, 0.2])); pgeo.setAttribute('aC1', fill([0.5, 0.56, 0.58])); pgeo.setAttribute('aC2', fill([0.2, 0.2, 0.2]));
+      pgeo.instanceCount = n;
+      const pmat = new THREE.ShaderMaterial({ uniforms: { ...shared, uFigure: { value: 0 } }, vertexShader: VS, fragmentShader: FS, side: THREE.DoubleSide });
+      this.materials.push(pmat);
+      this.posts = new THREE.Mesh(pgeo, pmat);
+      this.posts.frustumCulled = false;
+      this.group.add(this.posts);
     }
     const lg = new THREE.BufferGeometry(), lp = new Float32Array((lamps.length / 4) * 3), la = new Float32Array(lamps.length / 4);
     for (let i = 0; i < lamps.length / 4; i++) { lp.set([lamps[i * 4]!, lamps[i * 4 + 1]!, lamps[i * 4 + 2]!], i * 3); la[i] = lamps[i * 4 + 3]!; }
@@ -452,7 +509,7 @@ export class Life {
    *  of the share by the record's phases; none by day. */
   windows(m: number, night: number): number {
     const ph = this.phaseAt(m)?.phase ?? 'occupation', hr = (((m % 1440) + 1440) % 1440) / 60;
-    const k = ph === 'city' ? 0.3 : ph === 'exodus' ? 0.18 : ph === 'last-exodus' ? 0.05 : 0.015;
+    const k = ph === 'city' || ph === 'winter' ? 0.3 : ph === 'exodus' ? 0.18 : ph === 'last-exodus' ? 0.05 : 0.015;
     const late = hr >= 23 || hr < 5 ? 0.3 : 1;
     return k * late * Math.min(1, Math.max(0, (night - 0.3) / 0.4));
   }
@@ -473,18 +530,7 @@ export class Life {
     const ph = this.phaseAt(m), phase = ph?.phase ?? 'occupation';
     this.phaseNow = phase;
     const dark = 1 - 0.92 * night;
-    /* the street's density by the phase (walkers and carts per 100 m of a lane on a named street; a quarter's own side street has
-       half the walkers and a third of the carts), its mix of types. The calm city is busy; in the exodus the carts go out in a
-       household's train (a carriage or a kibitka, then the telegas with its goods) and ordinary life thins; after the army has
-       gone the streets are almost empty (Bakhrushin, p. 23); on the day of the entry the columns come in; then a few soldiers
-       about the houses, two or three together, and the last inhabitants */
-    const D: Record<string, { walk: number; cart: number; soldiers: number; mix: string[]; carts: Model[] }> = {
-      city: { walk: 2.2, cart: 0.45, soldiers: 0, mix: ['peasant', 'peasant', 'baba', 'baba', 'merchant', 'dvornik', 'kalachnik', 'monk', 'merchant-wife', 'peasant'], carts: ['telega', 'telega', 'droshky', 'carriage', 'droshky'] },
-      exodus: { walk: 1.3, cart: 0.6, soldiers: 0, mix: ['peasant', 'baba', 'baba', 'merchant', 'dvornik', 'peasant'], carts: ['carriage', 'kibitka', 'telega', 'kibitka', 'carriage'] },
-      'last-exodus': { walk: 0.45, cart: 0.6, soldiers: 0, mix: ['peasant', 'baba', 'baba'], carts: ['telega', 'kibitka', 'telega'] },
-      entry: { walk: 0.03, cart: 0, soldiers: 1.0, mix: ['baba'], carts: [] },
-      occupation: { walk: 0.06, cart: 0, soldiers: 0.35, mix: ['baba', 'peasant'], carts: [] },
-    };
+    const D = this.street;
     const MAX = { walk: 2.2, cart: 0.6, soldier: 1.0 } as const;
     const out: Agent[] = [];
     /* the density at a trip's own start: its phase, the night by the hour (dawn about 5–7, dusk 18:30–20:30) */
@@ -525,11 +571,11 @@ export class Life {
             for (let j = 0; j < nv; j++) {
               const sj = head - j * 10;
               if (sj < 0 || sj > L.len) continue;
-              const w = along(L, sj);
+              const w = aside(along(L, sj), L.road);
               if (Math.hypot(w.x - eye.x, w.z - eye.z) > REACH) continue;
               const model: Model = j === 0 ? dq.carts[Math.floor(seed * dq.carts.length)]! : 'telega';
               const type = model === 'droshky' ? 'izvozchik' : model === 'carriage' ? 'carriage' : model === 'kibitka' ? 'kibitka' : q === 'city' && seed > 0.6 ? 'cart-carrier' : 'telega';
-              this.cart(out, model, type, w.x, w.z, w.yaw, anim * sv + j * 3.1, q, h1(seed, j), false, true, along(L, sj + 2.9));
+              this.cart(out, model, type, w.x, w.z, w.yaw, anim * sv + j * 3.1, q, h1(seed, j), false, true, aside(along(L, sj + 2.9), L.road));
               /* the last morning: «дорога была заставлена в несколько рядов обозами» (Bakhrushin, p. 23) — a second row abreast */
               if (q === 'last-exodus' && sj > 6 && h1(seed, j, 77) < 0.7) {
                 const v2 = along(L, sj - 4), hv = along(L, sj - 4 + 2.9), lx = v2.fz * 2.7, lz = -v2.fx * 2.7;
@@ -562,11 +608,11 @@ export class Life {
         }
       }
     }
-    if (phase === 'city' || phase === 'exodus') for (const L of this.lanes) {
+    if (phase === 'city' || phase === 'exodus' || phase === 'winter') for (const L of this.lanes) {
       if (!L.named || L.square || Math.hypot(L.cx - eye.x, L.cz - eye.z) > REACH + L.len / 2) continue;
       /* the standing: a cart at the post now and then along the named streets, a man at its side unloading it (in the exodus,
          loading it); a cabman waiting at the corner on his droshky */
-      for (let s = 30; s < L.len - 30; s += 70) {
+      if (d.cart > 0) for (let s = 30; s < L.len - 30; s += 70) {
         if (h1(L.id, s, 21) > 0.45 * dark) continue;
         const w = along(L, s), x = w.x + w.fz * 1.4, z = w.z - w.fx * 1.4;
         if (Math.hypot(x - eye.x, z - eye.z) > REACH) continue;
@@ -575,7 +621,7 @@ export class Life {
         const t = this.data.types['cart-carrier'], col = (t?.colours[0] ?? ['#5d5446', '#cfc8b8', '#2e2a26']).map(hex);
         out.push({ model: 'man', type: 'cart-carrier', x: x + w.fz * 1.15, z: z - w.fx * 1.15, yaw: w.yaw - Math.PI / 2, ph: 0, walk: 0, sit: 0, col, carry: phase === 'exodus' ? 'перины и поклажа' : '', r: 0.5 });
       }
-      if (h1(L.id, 27) < 0.6 * dark) {
+      if (d.cart > 0 && h1(L.id, 27) < 0.6 * dark) {
         const w = along(L, 16), x = w.x + w.fz * 1.6, z = w.z - w.fx * 1.6;
         if (Math.hypot(x - eye.x, z - eye.z) <= REACH && !this.solid(x + w.fx * 2.9, z + w.fz * 2.9)) this.cart(out, 'droshky', 'izvozchik', x, z, w.yaw, anim * 0.05 + L.id, phase, h1(L.id, 29), true, true);
       }
@@ -585,7 +631,7 @@ export class Life {
       const t = this.data.types.budochnik;
       out.push({ model: 'man', type: 'budochnik', x: a.x, z: a.z, yaw: h1(L.id, 31) * 6.28, ph: 0, walk: 0, sit: 0, col: (t?.colours[0] ?? ['#3e4a3a', '#2e2e2e', '#2a2a2a']).map(hex), carry: '', r: 0.5 });
     }
-    for (let i = 0; i < this.manors.length; i++) {
+    if (this.data.types.dog) for (let i = 0; i < this.manors.length; i++) {
       const M = this.manors[i]!;
       if (h1(i, 91) > 0.5 || Math.hypot(M.x - eye.x, M.z - eye.z) > REACH) continue;
       const x = M.x - M.nx * 13.5 + M.ux * 2.3, z = M.z - M.nz * 13.5 + M.uz * 2.3;
@@ -597,8 +643,8 @@ export class Life {
     this.fill(anim);
     /* the chimneys: the morning's and the evening's stoves (reconstruction), none in a burnt house, few in the occupied town */
     const hour = (((m % 1440) + 1440) % 1440) / 60;
-    const stove = Math.max(Math.exp(-(((hour - 7.5) / 1.6) ** 2)), Math.exp(-(((hour - 18.5) / 1.8) ** 2))) * 0.9 + 0.12;
-    const people = phase === 'city' ? 1 : phase === 'exodus' ? 0.6 : phase === 'last-exodus' ? 0.3 : 0.15;
+    const stove = Math.max(Math.exp(-(((hour - 7.5) / 1.6) ** 2)), Math.exp(-(((hour - 18.5) / 1.8) ** 2))) * 0.9 + (phase === 'winter' ? 0.45 : 0.12);
+    const people = phase === 'city' || phase === 'winter' ? 1 : phase === 'exodus' ? 0.6 : phase === 'last-exodus' ? 0.3 : 0.15;
     const aS = this.smoke.geometry.getAttribute('aS') as THREE.BufferAttribute, arr = aS.array as Float32Array, N = 6;
     this.chimneys.forEach((c, i) => {
       const near = Math.hypot(c.x - eye.x, c.z - eye.z) < 900, on = near && m < c.burn && h1(i, 41) < people ? stove : 0;
@@ -607,7 +653,7 @@ export class Life {
     aS.needsUpdate = true;
     this.smokeU.uT!.value = anim; this.smokeU.uPx!.value = pxPerUnit;
     this.lampU.uT!.value = anim; this.lampU.uPx!.value = pxPerUnit;
-    const lit = phase === 'city' || phase === 'exodus' ? Math.min(1, Math.max(0, (night - 0.25) / 0.5)) : 0;
+    const lit = phase === 'city' || phase === 'exodus' || phase === 'winter' ? Math.min(1, Math.max(0, (night - 0.25) / 0.5)) : 0;
     this.lampU.uLit!.value = lit; this.lamps.visible = this.pools.visible = lit > 0.01;
     (this.smokeU.uWind!.value as THREE.Vector2).set(wind[0], wind[1]);
   }
@@ -679,7 +725,7 @@ export class Life {
 
   dispose(): void {
     for (const M of this.meshes.values()) M.geo.dispose();
-    this.smoke.geometry.dispose(); this.lamps.geometry.dispose(); this.pools.geometry.dispose();
+    this.posts?.geometry.dispose(); this.smoke.geometry.dispose(); this.lamps.geometry.dispose(); this.pools.geometry.dispose();
     for (const m of this.materials) m.dispose();
     puffTile().dispose();
   }

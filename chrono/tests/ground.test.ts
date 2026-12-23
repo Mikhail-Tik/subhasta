@@ -29,9 +29,10 @@ describe('measured ground', () => {
   it('names a ground\'s life only where the file is there (the page asks for none otherwise)', () => {
     const all = readGrounds(GROUNDS['war-1812']);
     const named = all.filter((x) => x.files.life);
-    expect(named.map((x) => x.battleId)).toContain('moscow');
+    expect(named.map((x) => x.battleId)).toEqual(expect.arrayContaining(['moscow', 'petersburg']));
     for (const x of named) expect(readFileSync(join(dir, x.files.life!)).length).toBeGreaterThan(100);
-    for (const id of ['petersburg', 'smolensk', 'paris', 'bastille']) expect(all.find((x) => x.battleId === id)?.files.life).toBeUndefined();
+    /* the Senate square stands on the same ground in another year: no summer street of 1812 in its December */
+    for (const id of ['senate-1825', 'smolensk', 'paris', 'bastille']) expect(all.find((x) => x.battleId === id)?.files.life).toBeUndefined();
   });
   const g = new Ground(m!, heights, marks);
   it('puts the field centre at the origin, and back', () => {
