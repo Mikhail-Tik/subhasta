@@ -446,6 +446,15 @@
   "host": "facsimile"
  },
  {
+  "id": "londonderry-narrative-1830",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Ч. Стюарт, маркиз Лондондерри (Charles William Vane), британский генерал",
+  "title": "Narrative of the War in Germany and France, in 1813 and 1814. London: H. Colburn and R. Bentley, 1830",
+  "year": 1830,
+  "url": "https://archive.org/details/narrativeofwarin00londuoft",
+  "host": "facsimile"
+ },
+ {
   "id": "md-1841-finland",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "А. И. Михайловский-Данилевский",
@@ -607,5 +616,15 @@
   "year": 1919,
   "url": "https://archive.org/details/congressofvienna00webs",
   "host": "facsimile"
+ },
+ {
+  "id": "wellington-dispatches-v12",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "А. Уэлсли, герцог Веллингтон; сост. Дж. Гарвуд",
+  "title": "The Dispatches of Field Marshal the Duke of Wellington, during his various campaigns in India, Denmark, Portugal, Spain, the Low Countries, and France, from 1799 to 1815. Compiled… by Lieut. Colonel Gurwood. Vol. XII. London: John Murray, 1838",
+  "year": 1838,
+  "url": "https://archive.org/details/dukedispatches12welluoft",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. На титуле: «compiled from official and authentic documents»."
  }
 ]

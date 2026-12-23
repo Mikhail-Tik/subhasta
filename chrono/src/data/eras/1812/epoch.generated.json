@@ -876,6 +876,11 @@
      "sourceId": "bre-tauroggen",
      "citationDetail": "«положила начало союзу Российской империи и Пруссии, оформленному Калишским союзным договором 1813 г.»",
      "certainty": "S"
+    },
+    {
+     "sourceId": "mikhailovsky-danilevsky-1840-4",
+     "citationDetail": "ч. 4, с. 298: на Пошерунской мельнице «18-го Декабря, заключено и подписано условіе»; с. 299: войска Массенбаха встретили русских, «Такъ положено было начало союза нашего съ Пруссаками, скрѣпленнаго потомъ на безчисленныхъ поляхъ сраженій отъ Люцена до Парижа». Калишский договор здесь не назван",
+     "certainty": "V"
     }
    ]
   },
@@ -895,6 +900,11 @@
      "sourceId": "rvio-campaigns-1813",
      "citationDetail": "с. 791: «Разбитые под Дрезденом союзники несколькими дорогами отступали к Рудным горам»; с. 791–792: сражение под Кульмом «явилось переломным в кампании 1813 года»",
      "certainty": "S"
+    },
+    {
+     "sourceId": "londonderry-narrative-1830",
+     "citationDetail": "с. 122: после Дрездена «the corps were mixed, retiring through the different defiles»; с. 123: «Napoleon, greatly elated by the retreat of the allies, considered them as substantially broken»; Вандам «followed the corps of the Russian general, Osterman-Tolstoy, from Nollendorff towards Toplitz»; с. 130: Наполеон «was unable to follow the Prussians, as the victory of Kulm, and the advantages gained by the grand army, made him aware they would soon resume the offensive»",
+     "certainty": "V"
     }
    ]
   },
@@ -938,6 +948,11 @@
      "sourceId": "hr-hundred-days",
      "citationDetail": "«новую, седьмую, коалицию, сложившуюся против него и юридически оформленную 25 марта»",
      "certainty": "S"
+    },
+    {
+     "sourceId": "wellington-dispatches-v12",
+     "citationDetail": "с. 398, Веллингтон принцу-регенту Португалии, Брюссель, 16 мая 1815 г.: «I signed on the 25th of March last with the Plenipotentiaries of Austria, Russia, and Prussia… a treaty of alliance, and co-operation applicable to the circumstances of the moment in Europe, occasioned by the return of Buonaparte to France»; «The object of the treaty is to put in operation against Buonaparte the largest force which the contracting or acceding parties can bring into the field»",
+     "certainty": "V"
     }
    ]
   },
