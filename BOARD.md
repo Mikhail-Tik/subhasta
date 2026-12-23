@@ -1798,7 +1798,9 @@
   света («Финляндский вокзал · 265 км к северо-востоку»); соседи в городе — как прежде; тест.
 
 ### F-27 P2 Вещи в руки: Париж 1814 — русские батареи на Монмартре и Бельвиле
-- status: claimed
+- status: done · `a329e669` (сборка — `005832ce`): ядро 12-фунтовой пушки у батареи Ланжерона на Монмартре и ядро 6-фунтовой
+  пушки у бельвильской батареи; в картридже 18 вещей на четырёх землях. Французского ружья у защитников нет: в картридже нет
+  записи о том, где стояли французские части 18 (30) марта.
 - owner: codex-fable · 2026-12-23 UTC
 - branch: `codex-fable/F-27-things-paris`
 - files: `data/research/v82/field_things_paris.json`, `chrono/src/data/eras/1812/things.generated.json`, `chrono/tests/schema-27.test.ts`
@@ -1808,7 +1810,10 @@
 - accept: на Монмартре и на Бельвиле — по снаряду русской пушки с карточкой, источником и меткой; места проверены по рельефу.
 
 ### F-28 P2 Вид пилота (Париж 1789) для остановки урока: прочитать и поставить позу глаза
-- status: claimed
+- status: done · `e40480c0` (сборка — `5a4332b4`)
+- note: **для полосы U (U-5).** Пилот (то, что вернул `mountPilot`): записать — `pilot.sight` (именованный вид, место глаза, куда
+  смотрит, объектив), прийти — `pilot.see(sight)` (`false`, если такого вида нет); строка — `pilotSightCode` / `pilotSightFrom`
+  (`field3d/shared/sight.ts`). Теперь вид отдают и ставят все движки мест: глобус, поле и город, сцена 1:1, пилот.
 - owner: codex-fable · 2026-12-23 UTC
 - branch: `codex-fable/F-28-pilot-sight`
 - files: `chrono/src/field3d/pilot/index.ts`, `chrono/src/field3d/shared/sight.ts`, `chrono/tests/sight.test.ts`

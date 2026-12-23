@@ -18,6 +18,20 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **F-27 and F-28 (23 Dec 2026): two things on the ground of Paris of 1814; the pilot gives and takes a view (BOARD F-27, F-28;
+  codex-fable).** F-27 `a329e669`, docs `005832ce`; F-28 `e40480c0`, docs `5a4332b4`.
+  **F-27.** `data/research/v82/field_things_paris.json`: a 12-pounder's shot by Langeron's battery on Montmartre («взвёз на
+  гребень Монмартра 84 орудия») and a 6-pounder's shot by the battery of 24 guns on the height of Belleville (Bogdanovich, the
+  reign of Alexander I, vol. 4, pp. 498–499, as the landmarks' records cite it). The measures are Nilus's table (V); which
+  companies stood there the cartridge's sources do not say — the kind of gun and the spot are «реконструкция» with that ground.
+  Both spots checked in the engine (relief, water, roads, houses). The cartridge has 18 things on four grounds.
+  **F-28.** What the pilot's mount returns (Paris, 1789) has `sight` — the named view whose ground the eye stands on, where the
+  eye is, which way it looks, the lens — and `see(sight)`: another named view opens first (its quarter with it), the eye flies
+  on to where it stood; a view from over the roofs stays in the air; false for a view the pilot does not have.
+  `pilotSightCode` / `pilotSightFrom` («p,moat,1.1,1.7,-4.2,97,-30,61»). In a browser: a view recorded in the street, the
+  moat's view opened by `see`, the way back flown in 203 frames (longest step 2,4 m of 35 m), the same numbers at the end; no
+  page errors. `tests/sight.test.ts` (+2, 12 in all). With F-21 and F-22 every engine of places gives and takes a view.
+  tsc, vitest 1723, pack, walk clean at each merge.
 - **v179 — 23 Dec 2026: the Europe guide is read after the first frame** (claude-code; D-40; code 4763b99f, docs a7a0902c). The guide over the ground of Europe (`ui/europe.ts`, its streets, cards and styles) was read before the globe's first frame though only the ground uses it. It is now a part of its own, read right after the first frame or the moment a place of Europe asks for it; `main.ts` holds a thin stand-in till then, and `isBattle` lives in `ui/battles.ts`. The guide is the same (Borodino, Moscow checked against main). First screen 1438 → 1409 KB, margin 91 KB. Tests 1728, walk clean.
 - **v178 — 23 Dec 2026: «back» counts seconds of the scene** (claude-code; D-39; code 3a5e8e3b, docs 6a125639). `Clock.step(-1)` restarted the scene only past 0.004 of the whole film — about 10 s once the film reached 2533 s, so «back» from the middle of most scenes jumped to the scene before. It now restarts once more than 2 s of the scene have played, in the scene's own seconds, whatever the film's length. `hardening.test.ts` again steps back from the middle of every scene of 8 s and more. Tests 1728, walk clean.
 - **v177 — 23 Dec 2026: «О проекте» is read when it opens** (claude-code; D-38; code b0cc96fb, docs 8e940989). The panel's code (7 KB) was in the first screen though the panel is built only when opened; now it is a part of its own, read the first time «О проекте» opens, its place in the dock held by a waiting line. It opens and draws as before. First screen 1445 → 1438 KB. Tests 1728, walk clean.
