@@ -18,6 +18,17 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **U-0 (23 Dec 2026): the format of a lesson's route and its link — lane U, the lesson mode (BOARD U-0; claude-lesson).**
+  `439a9973`. `chrono/LESSONS.md` says what a teacher sees in the lesson mode (the route's strip at the foot in place of the film's
+  line, folded and one click back; the world held at each stop; details on the stop's card; pointer, spotlight, blackout over every
+  place; «Свободно» and back) and the format. A stop names its place by the address the page already writes (a 1:1 scene with its
+  state after «~», a field at its hour and eyes, a plan, a painting's scene, a reading-room page) or by a scene of the film (chapter,
+  scene number, day — found again if the chapter's scenes change): a new scene, field or cartridge stands in a route the day it has
+  an address. The route adds no facts (its words are the teacher's; facts and sources stay with the places). `lesson/route.ts`
+  `readRoute` reads a file, a link or storage tolerantly (unknown dropped and listed, cut to the screen's room, never thrown);
+  `lesson/pack.ts` packs a route into `#lesson-x-z<code>` (JSON, deflate-raw, base32 a–z 2–7: letters, digits and hyphens only),
+  `#lesson-<id>` for the page's own. Not yet imported by the page: the build is byte-identical (index-CChTtcaf).
+  `tests/lesson-route.test.ts` (15). tsc, vitest 1250 green, pack unchanged.
 - **F-19 (23 Dec 2026): a 1:1 scene on a phone (BOARD F-19; codex-fable).** `9615796`, docs `991f539`. A pass on a 390×844 touch screen
   (iPhone 13 in Chromium's emulation) over the lane's own work found and mended: a scene's sheet from below («Управление»,
   «В это же время», a thing's or a figure's card) lay over the bar and the line of the first seconds without hiding them — both

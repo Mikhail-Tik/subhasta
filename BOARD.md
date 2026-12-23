@@ -2577,7 +2577,7 @@
 и вкладка «Урок»), `field3d/room/index.ts` (пауза мира в сцене 1:1), `globe/stage.ts` (поза облёта для остановки).
 
 ### U-0 Формат маршрута и режим урока
-- status: claimed
+- status: done · `439a9973`
 - owner: Claude · поток «Режим урока» · 2026-12-23 UTC
 - branch: `claude/U-0-format`
 - files: `chrono/LESSONS.md`, `chrono/src/lesson/route.ts`, `chrono/src/lesson/pack.ts`, `chrono/tests/lesson-route.test.ts`
@@ -2589,7 +2589,8 @@
 - owner: Claude · поток «Режим урока» · 2026-12-23 UTC
 - branch: `claude/U-1-player`
 - files: `chrono/src/lesson/{player,attention,keys,host}.ts`, `chrono/src/lesson/lesson.css`, `chrono/tests/lesson-player.test.ts`;
-  `main.ts` (общий: хозяин урока и вкладка «Урок» — после F-19 и R-2), `field3d/room/index.ts` (только `hold`: часы сцены стоят)
+  `main.ts` (общий: хозяин урока и вкладка «Урок» — после R-2, которая ждала F-19; F-19 сделана), `field3d/room/index.ts`
+  (только `hold`: часы сцены стоят)
 - accept: в режиме урока внизу — лента остановок маршрута вместо ленты фильма; ← → не нужны: PageUp/PageDown пульта ведут по
   остановкам в любом месте; мир на паузе по приходу; детали остановки — кнопками; указка, прожектор и затемнение работают поверх
   глобуса, поля, города и сцены 1:1; ни одного запроса наружу.
