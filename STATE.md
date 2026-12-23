@@ -21,7 +21,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 - **v163 (23 Dec 2026): ChronoGlobe — lane P, portraits: the historical people of the 1:1 scenes are known at a glance, and no two
   of the others share a face** (Claude, thread «Портреты»; on the author's word of 23 Dec: «надо доводить до детализации каждого из
   важных персонажей, прически, рост, форма и черты лица и опознавательные приметы… Наполеон, Кутузов, царь… в 20 веке… Маркс, Ленин и
-  Александр 2»; CLAUDE.md §8 records the decision, replacing the line of 16 Dec «лица названных лиц не рисуются»). Code `13d86541` (from `ff775bad`), docs `ff76842c`.
+  Александр 2»; CLAUDE.md §8 records the decision, replacing the line of 16 Dec «лица названных лиц не рисуются»). Code `b6b141b0` … `976936aa`, docs `ce6331db`.
   **One record a person (`field3d/room/likeness.ts`):** height, build, the year he is shown in (and of his death, so that no scene after
   it borrows the face), the face's measures, hair and its colour, whiskers, moustache and beard, marks (Kutuzov's wound by the right eye,
   his squint; Trotsky's and Ruzsky's glasses), what he wears on the day (Kutuzov's frock coat without epaulettes, the sash over the
