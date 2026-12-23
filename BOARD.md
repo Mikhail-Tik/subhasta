@@ -767,6 +767,7 @@
 ### B-52 P2 Вокруг «Главной аптеки» 1755 года и Римского форума нет города
 - status: in progress
 - owner: claude-immersion · branch claude/B-52-town · 2026-12-24 UTC
+- where: on branch claude/B-52-town (pushed): Moscow 1755 town (630 houses, 5 parish churches) and Rome insulae (460 blocks), both in the gaps as reconstruction; tests green; shot of Moscow from 100 m checked; Rome shot and walk pending
 - files: `chrono/src/data/eras/timemachine/{moscow-1755,rome-forum}.ts`
 - evidence: codex-opus, 23 дек, свободный полёт: у аптеки четыре дома и стена Китай-города, за ними пусто (`audit/2026-12-22/img/l49-before.jpg`, первый
   кадр); форум и две базилики стоят в чистом поле, хотя это середина города (`l49-rome.jpg`). Обрыв самой земли — L-49; дома вокруг — данные сцены.
