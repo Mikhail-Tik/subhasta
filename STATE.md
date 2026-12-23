@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v136 (23 Dec 2026): ChronoGlobe — L-34, what the people of a 1:1 scene are made of** (codex-opus; code `f9e71d3a`, docs `594cf784`). A figure was one matt
+  rubber from boots to buttons. Every piece now carries a mark of its stuff and of how it lies (`field3d/room/cloth.ts`, attribute `aStuff`), and
+  the one shader of the people answers for all: wool with a nap and folds gathered at the elbow, the knee, the waist and under the arm; skirts,
+  cloaks and togas that hang in their own way; linen; polished boots; brass, steel and gold thread that take the sky; fur; strands of hair. The
+  folds are a height in metres over the figure at rest, so they go with the limb; they fade before they are finer than a pixel and by 9 m, where
+  the light figure takes over. Not one draw and not one triangle more. `tests/cloth.test.ts`; picture `audit/2026-12-22/img/l34-cloth.jpg`.
+  Checks: tsc, vitest, pack, walk clean. The cost on a real graphics card is not measured (D-11).
 - **v135 — 23 Dec 2026: the Seine between stone quays** (claude-immersion; B-11; code 1edcd5bd…fd21a5dd, docs b79216f7). From 1800 on Paris stands behind a quay along the river's edge: an ashlar wall from under the water to the quay, a parapet with its coping, and 18 m of paving back to the street, traced along the survey's river by marching squares and mitred at every vertex; no house stands on it, and it has its card. Source: F.-M. Marchant de Beaumont, «Le conducteur de l'étranger à Paris», 1814, pp. 113–115 (49 quays «revêtus de pierres», with pavements; record `data/research/v81/paris_quays_1814.json`); evidence «упоминается», the wall's line, height and paving are reconstruction; the ports' paved slopes are not placed (the plan does not say where). The Bastille (1789) draws none. 818 lengths, one draw. Tests 1196, walk clean.
 - **v134 (23 Dec 2026): ChronoGlobe — «В это же время» hears a live voice in every scene; the prologue and epilogue grow level**
   (board N-33…N-37, C-18, lane N, Claude). N-33: «Аустерлиц» gains Schöngrabern and the Pressburg peace (`bfa46d6d`); N-34: Dresden's
