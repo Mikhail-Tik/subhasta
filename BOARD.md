@@ -27,7 +27,9 @@
 `chrono/index.html`, `chrono/src/brand.ts`.
 
 ### A-9 P2 Тень под заголовком сцены 1:1 над светлым небом читается как тёмная туча
-- status: open
+- status: claimed
+- owner: Claude · поток «Погружение в сцены 1812 года» (поток вида стоит с 22 дек) · 2026-12-23 UTC
+- branch: `claude/A-9-title-shade`
 - files: `chrono/src/field3d/room/room.css` (`.rm-head::before`, A-4)
 - evidence: Claude, 23 дек, «Римский форум», первый кадр на 1920 (`shots/immersion/rome-first-1920.png`): круглая тень A-4 под заголовком
   лежит на ярком весеннем небе серым облаком размером в четверть кадра; на жёлтой стене у Достоевского её не видно.
