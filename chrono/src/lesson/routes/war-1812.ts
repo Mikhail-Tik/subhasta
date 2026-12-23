@@ -132,4 +132,34 @@ const synchrony: LessonRoute = {
   ],
 };
 
-export const ROUTES_1812: readonly LessonRoute[] = [war, borodino, moscow, synchrony];
+/** Across two epochs (U-10): the age of revolutions from the Bastille to the Smolny, by the places the switcher of 1812 already
+ *  holds; the film of the revolution goes on from the last stop. */
+const revolutions: LessonRoute = {
+  format: 1, id: 'age-of-revolutions', era: 'war-1812', author: by, grade: '9–11 класс', minutes: 30,
+  title: 'Век революций: от Бастилии до Смольного',
+  about: 'Шесть остановок через полтора века: Париж 1789 года, лето революции, русская армия в Париже, Сенатская площадь, читальный зал Маркса и ночь в Смольном.',
+  stops: [
+    { id: 'bastille', title: 'Париж, 14 июля 1789 года', at: { kind: 'address', hash: '#ground-bastille-1789' },
+      say: 'Что штурмуют парижане и почему этот день считают началом новой эпохи?',
+      note: 'Пройдите по кварталу пилота: дома, улица, крепость. В «В это же время» — что делает в эти дни Россия.',
+      look: [{ kind: 'sheet', label: 'В это же время', sheet: 'sync' }] },
+    { id: 'summer-1789', title: 'Французская революция', at: { kind: 'film', chapter: 'roots', beat: 0, date: '1789-08-04' },
+      say: 'Что меняется во Франции этим летом? Найдите в «Связях», к чему это приведёт в Европе.',
+      look: [{ kind: 'sheet', label: 'Связи', sheet: 'links' }] },
+    { id: 'paris-1814', title: 'Вступление в Париж', at: { kind: 'film', chapter: 'paris', beat: 6, date: '1814-03-31' },
+      say: 'Русская армия в Париже через двадцать пять лет после Бастилии. Что офицеры увидят здесь и что увезут домой?',
+      look: [{ kind: 'page', label: 'Александр I', ref: { kind: 'person', id: 'alexander-i' } }] },
+    { id: 'senate', title: 'Сенатская площадь, 14 декабря 1825 года', at: { kind: 'address', hash: '#ground-senate-1825' },
+      say: 'Кто вышел на площадь и чего они хотели? Сравните с Парижем 1789 года: что похоже, что нет?',
+      look: [{ kind: 'sheet', label: 'В это же время', sheet: 'sync' }, { kind: 'sheet', label: 'Связи', sheet: 'links' }] },
+    { id: 'marx', title: 'Читальный зал Британского музея, 1867 год', at: { kind: 'address', hash: '#ground-marx-london' },
+      say: 'Над чем работает этот читатель? Чем его революция должна отличаться от тех, что мы видели?',
+      look: [{ kind: 'thing', label: 'Рукопись', id: 'manuscript' }, { kind: 'thing', label: 'Первое издание «Капитала»', id: 'kapital' }] },
+    { id: 'smolny', title: 'Смольный, октябрь 1917 года', at: { kind: 'address', hash: '#ground-petrograd-1917' },
+      say: 'Ночь в Смольном: что здесь продолжает 1789 и 1825 годы, а что совсем новое? Прочитайте первые декреты.',
+      note: 'Дальше — фильм «Путь к революции и Великая российская революция»: в нём три готовых маршрута по этим годам.',
+      look: [{ kind: 'thing', label: 'Первые декреты', id: 'decrees' }, { kind: 'thing', label: 'Декрет о земле', id: 'decree-land' }] },
+  ],
+};
+
+export const ROUTES_1812: readonly LessonRoute[] = [war, borodino, moscow, synchrony, revolutions];
