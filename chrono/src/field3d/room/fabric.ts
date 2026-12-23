@@ -17,7 +17,7 @@ import { buildCountry, takeLand } from './country';
 import { buildSkyfire, takeFires } from './skyfire';
 import { FAIR } from './atmosphere';
 import { VIEW_GLSL, VIEW_KIND, viewSeason, type ViewKind, type ViewSeason } from './windowview';
-import { apronOf, notePlan, plateauGeometry, straw, SWARD_GLSL, TRODDEN_GLSL } from './land';
+import { apronOf, brimsOf, notePlan, plateauGeometry, straw, SWARD_GLSL, TRODDEN_GLSL } from './land';
 
 /** Colour, roughness and metalness of each material, read as 18th–19th-century surfaces: lime plaster, red brick, larch, iron. */
 export const MATERIALS: Record<Material, { color: number; rough: number; metal: number; grain: number }> = {
@@ -294,7 +294,14 @@ const GROUND_MAP = /* glsl */ `
       float gEye = length(vGroundP - cameraPosition);
       /* from afar the patches run together into the colour of the country */
       vec3 gSward = sward(vGroundP.xz, 1. - smoothstep(25., 90., gEye));
-      gTex *= mix(swardTint(gSward), swardTint(vec3(.4, .12 + .55 * uStraw, .06)), .82 * smoothstep(45., 170., gEye));
+      gTex *= mix(swardTint(gSward), swardTint(vec3(.4, .12 + .55 * uStraw, .06)), .82 * smoothstep(30., 150., gEye));
+      /* the tussocks: seen from the air as well as from the path, each with its lit side and its shade */
+      float gPx = max(length(dFdx(vGroundP.xz)), length(dFdy(vGroundP.xz))), gTus = tussocks(vGroundP.xz, gPx), gSide = 0.;
+      #if NUM_DIR_LIGHTS > 0
+        vec3 gSun = inverseTransformDirection(directionalLights[0].direction, viewMatrix);
+        gSide = (gTus - tussocks(vGroundP.xz + .34 * gSun.xz / max(.2, length(gSun.xz)), gPx)) * smoothstep(.02, .2, gSun.y);
+      #endif
+      gTex *= max(.45, 1. + (.5 * gTus + .95 * gSide) * smoothstep(1.5, 9., gEye) * (1. - .7 * gSward.z));
     #endif
     /* the country beyond the scene (from a hundred metres out, on the level): strips of field, each its own — meadow, stubble, fallow —
        with uneven edges, instead of one green to the horizon; ours, no survey behind it */
@@ -345,7 +352,7 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: ViewKind = '
   /* the ground goes on beyond the scene's own sheet of it */
   const proxies = (fabric.features ?? []).flatMap((f) => ('proxy' in f && typeof f.proxy === 'number' ? [f.proxy] : []));
   const apron = apronOf(fabric.parts, proxies.length ? Math.min(...proxies) : undefined);
-  if (apron) { boxUv(apron.geometry, TILE[apron.material] ?? 1); byMaterial.get(apron.material)!.push(apron.geometry); }
+  for (const more of [...(apron ? [apron] : []), ...brimsOf(fabric.parts)]) { boxUv(more.geometry, TILE[more.material] ?? 1); byMaterial.get(more.material)!.push(more.geometry); }
   const uniforms = {
     uSky: { value: 1 }, uFire: { value: 0 }, uSkyTop: { value: new THREE.Color(0x9aa9b4) }, uSkyLow: { value: new THREE.Color(0xc9cdd0) }, uSkyAnti: { value: new THREE.Color(0xc9cdd0) },
     uViewKind: { value: VIEW_KIND[view] }, uSeason: { value: viewSeason(season) }, uClear: { value: season.open ? 1 : 0 }, uViewSun: { value: new THREE.Vector3(0.3, 0.6, 0.4) }, uViewTime: { value: 0 }, uViewCover: { value: FAIR }, uInside: { value: 1 }, uTime: { value: 0 }, uHaze: { value: new THREE.Color(0x9aa9b4) },

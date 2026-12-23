@@ -59,7 +59,9 @@ uniform float uStraw;
 ${NOISE_GLSL}
 vec3 sward(vec2 p, float near) {
   float broad = swN(p * .021 + 2.), mid = swN(p * .12 + 8.), small = mix(.5, swN(p * .46 + 5.), near);
-  float rank = smoothstep(.5, .62, broad * .16 + mid * .46 + small * .38), bare = smoothstep(.62, .7, swN(p * .058 + 31.) * .66 + small * .34);
+  /* a thick place ends in single tussocks, not along a line */
+  float ragged = (swN(p * 1.15 + 3.) - .5) * .17 * near;
+  float rank = smoothstep(.5, .62, broad * .16 + mid * .46 + small * .38 + ragged), bare = smoothstep(.62, .7, swN(p * .058 + 31.) * .66 + small * .34);
   float at = swN(p * .029 + 21.) * .3 + swN(p * .14 + 40.) * .42 + mix(.5, swN(p * .61 + 13.), near) * .28, line = .7 - .24 * uStraw;
   return vec3(rank * (1. - bare), smoothstep(line - .05, line + .08, at) * (.55 + .45 * uStraw), bare);
 }
@@ -68,6 +70,13 @@ vec3 swardTint(vec3 s) {
   vec3 c = mix(vec3(1.12, 1.03, .92), vec3(.6, .76, .5), s.x);
   c = mix(c, vec3(3., 1.72, 2.5) * mix(1., .8, s.x), s.y * .82);
   return mix(c, vec3(1.8, .95, 1.8), s.z * .85);
+}
+/* the tussocks of a meadow as heights about nought: knee-wide clumps and the lay of the blades across them; px: how many metres of the
+   ground a pixel covers — what is finer than that is left out, so nothing shimmers from the air */
+float tussocks(vec2 p, float px) {
+  vec2 lay = mat2(.8, .6, -.6, .8) * p + .45 * swN(p * .4 + 6.);
+  return (swN(p * 1.15 + 3.) - .5) * .62 * smoothstep(.6, .2, px) + (swN(lay * vec2(4.3, 2.7)) - .5) * .42 * smoothstep(.17, .05, px)
+       + (swN(p * .37 + 19.) - .5) * .4 * smoothstep(1.8, .6, px);
 }`;
 
 /** The plan of a scene's turf: cells `cell` metres wide from (x0, z0); a cell holds the turf's height (NaN: none) and its colour. */
@@ -255,10 +264,60 @@ export function apronOf(parts: readonly FabricPart[], proxy?: number): { materia
     if (b - a < 1e-6 || Math.hypot(p[0], p[2]) >= far || Math.hypot(q[0], q[2]) >= far) return;
     pos.push(...p, ...q, ...r, ...q, ...t, ...r);
   });
+  const count = pos.length / 3;
+  return { material: base.material as 'grass' | 'earth', geometry: sheet(pos, Array.from({ length: count * 3 }, (_, i) => (i % 3 === 1 ? 1 : 0))) };
+}
+
+/** ground of one plain colour, ready to join the parts of its material */
+function sheet(pos: number[], normal: number[]): THREE.BufferGeometry {
   const geometry = new THREE.BufferGeometry(), count = pos.length / 3;
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  geometry.setAttribute('normal', new THREE.Float32BufferAttribute(Array.from({ length: count * 3 }, (_, i) => (i % 3 === 1 ? 1 : 0)), 3));
+  geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normal, 3));
   geometry.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(count * 3).fill(1), 3));
   geometry.setAttribute('glow', new THREE.Float32BufferAttribute(new Float32Array(count), 1));
-  return { material: base.material as 'grass' | 'earth', geometry };
+  return geometry;
+}
+
+/** The height of a mound's ground at a place (the rings of moundGeometry, fabric.ts), or null beyond its foot. */
+export function moundAt(hill: FabricPart, x: number, z: number): number | null {
+  const [w, h, d] = hill.size, u = ((x - hill.at[0]) * 2) / w, v = ((z - hill.at[2]) * 2) / d, r = Math.hypot(u, v), a = Math.atan2(v, u);
+  if (r >= 1) return null;
+  const lump = (k: number): number => 1 + (0.07 * Math.sin(3 * a + 1.3) + 0.04 * Math.sin(7 * a + 0.4)) * Math.sin(Math.PI * k);
+  const ring = (i: number): number => h * (i ? lump(i / 12) : 1) * (0.5 + 0.5 * Math.cos((Math.PI * i) / 12)), i = Math.floor(r * 12);
+  return hill.at[1] + ring(i) + (ring(i + 1) - ring(i)) * (r * 12 - i);
+}
+
+/** The level crown laid on a hill (a square of turf on a mound) meets the hill's slope in a gentle fall, not in a wall: a rim from the
+ *  square's edge out to the ground under it. */
+export function brimsOf(parts: readonly FabricPart[]): { material: 'grass' | 'earth'; geometry: THREE.BufferGeometry }[] {
+  const out: { material: 'grass' | 'earth'; geometry: THREE.BufferGeometry }[] = [];
+  for (const p of parts) {
+    if (p.kind !== 'box' || p.turn || (p.material !== 'grass' && p.material !== 'earth') || p.size[1] < 0.5 || p.size[1] > 4 || Math.min(p.size[0], p.size[2]) < 20) continue;
+    const [w, h, d] = p.size, top = p.at[1] + h, hill = parts.find((q) => q.kind === 'mound' && !q.turn && q.material === p.material && Math.min(q.size[0], q.size[2]) > 3 * Math.max(w, d)
+      && Math.hypot(q.at[0] - p.at[0], q.at[2] - p.at[2]) < Math.max(w, d) && Math.abs(q.at[1] + q.size[1] - top) < h);
+    if (!hill) continue;
+    const n = 96, rows = 6, grid: V3[][] = [];
+    for (let i = 0; i < n; i++) {
+      /* round the square's edge from corner to corner, then straight out from its middle */
+      const s = (i / n) * 4, side = Math.floor(s), f = (s - side) * 2 - 1, [ex, ez] = ([[f, -1], [1, f], [-f, 1], [-1, -f]] as const)[side]!;
+      const x = p.at[0] + (ex * w) / 2, z = p.at[2] + (ez * d) / 2, l = Math.hypot(ex * w, ez * d), dx = (ex * w) / l, dz = (ez * d) / l;
+      const drop = Math.max(0, top - (moundAt(hill, x, z) ?? top)), run = Math.min(40, Math.max(12, drop * 22));
+      grid.push(Array.from({ length: rows + 1 }, (_, j): V3 => {
+        const t = j / rows, k = t * t * (3 - 2 * t), gx = x + dx * run * t, gz = z + dz * run * t, ground = moundAt(hill, gx, gz) ?? hill.at[1];
+        return [gx, top + (Math.min(top, ground) - 0.09 * t - top) * k, gz];
+      }));
+    }
+    const pos: number[] = [], normal: number[] = [];
+    const put = (...v: V3[]): void => {
+      const [a, b, c] = v as [V3, V3, V3], u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], q = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+      const m = [u[1]! * q[2]! - u[2]! * q[1]!, u[2]! * q[0]! - u[0]! * q[2]!, u[0]! * q[1]! - u[1]! * q[0]!], k = Math.hypot(...m) || 1;
+      pos.push(...a, ...b, ...c); for (let e = 0; e < 3; e++) normal.push(m[0]! / k, m[1]! / k, m[2]! / k);
+    };
+    for (let i = 0; i < n; i++) for (let j = 0; j < rows; j++) {
+      const a = grid[i]![j]!, b = grid[(i + 1) % n]![j]!, c = grid[i]![j + 1]!, e = grid[(i + 1) % n]![j + 1]!;
+      put(a, b, c); put(b, e, c);
+    }
+    out.push({ material: p.material, geometry: sheet(pos, normal) });
+  }
+  return out;
 }
