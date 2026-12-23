@@ -5,7 +5,7 @@
 
 import * as THREE from 'three';
 import { dryness } from '../../core/season';
-import type { Fabric, FabricPart, Material, Road, RoomScene } from '../../types/sandbox';
+import type { Fabric, FabricPart, Material, Road, RoomScene, Water } from '../../types/sandbox';
 import { bendsOf, sheet } from './shore';
 
 type V3 = [number, number, number];
@@ -252,13 +252,31 @@ export function plateauGeometry(w: number, h: number, d: number): THREE.BufferGe
   return join;
 }
 
-/** The country beyond the scene's own ground: where its largest level sheet of turf or earth ends within sight, a ring goes on from its
- *  edge at the same height, far enough to be lost in the haze, or up to the town that stands on the horizon (`proxy`). Not indexed. */
-export function apronOf(parts: readonly FabricPart[], proxy?: number): { material: 'grass' | 'earth'; geometry: THREE.BufferGeometry } | null {
-  const sheets = parts.filter((p) => p.kind === 'box' && (p.material === 'grass' || p.material === 'earth') && p.size[1] < 1 && !p.turn && Math.min(p.size[0], p.size[2]) >= 180);
+/** what goes on beyond a scene: turf, trodden earth, snow, a town's paving */
+const GOES_ON = ['grass', 'earth', 'snow', 'cobble'] as const;
+type Lasting = (typeof GOES_ON)[number];
+const lasting = (m: Material): m is Lasting => (GOES_ON as readonly Material[]).includes(m);
+/** The country beyond the scene's own ground: where its largest level sheet of turf, earth, snow or paving ends within sight, a ring goes on from its
+ *  edge at the same height, far enough to be lost in the haze, or up to the town that stands on the horizon (`proxy`). It goes round what lies beside the
+ *  sheet at its level or under it (a canal, a railway's bed, the farther quay), never over it. Not indexed; `like` is the sheet. */
+export function apronOf(parts: readonly FabricPart[], proxy?: number, water: readonly Water[] = []): { material: Lasting; geometry: THREE.BufferGeometry; like: FabricPart } | null {
+  /* a court of a building is ground already; a bed or a path is not */
+  const sheets = parts.filter((p) => p.kind === 'box' && lasting(p.material) && p.size[1] < 1 && !p.turn && Math.min(p.size[0], p.size[2]) >= 45 && p.size[0] * p.size[2] >= 4000);
   const base = sheets.reduce<FabricPart | null>((m, p) => (!m || p.size[0] * p.size[2] > m.size[0] * m.size[2] ? p : m), null);
   if (!base || Math.min(base.size[0], base.size[2]) > 1200) return null;
-  const [w, h, d] = base.size, [x0, y0, z0] = base.at, y = y0 + h, far = proxy ? proxy * 0.93 : 1500, n = 72, pos: number[] = [];
+  const y = base.at[1] + base.size[1], hole = [base.at[0] - base.size[0] / 2, base.at[0] + base.size[0] / 2, base.at[2] - base.size[2] / 2, base.at[2] + base.size[2] / 2] as [number, number, number, number];
+  const beside: (readonly [number, number, number, number])[] = [
+    ...parts.filter((p) => p !== base && p.kind === 'box' && p.size[1] < 1 && !p.turn && Math.min(p.size[0], p.size[2]) >= 8 && p.at[1] + p.size[1] < y + 0.02)
+      .map((p) => [p.at[0] - p.size[0] / 2, p.at[0] + p.size[0] / 2, p.at[2] - p.size[2] / 2, p.at[2] + p.size[2] / 2] as const),
+    ...water.filter((q) => q.level < y - 0.05).map((q) => q.bounds)];
+  for (let grown = true; grown;) {
+    grown = false;
+    for (const [a, b, c, e] of beside) {
+      if (a > hole[1] + 3 || b < hole[0] - 3 || c > hole[3] + 3 || e < hole[2] - 3 || (a >= hole[0] && b <= hole[1] && c >= hole[2] && e <= hole[3])) continue;
+      hole[0] = Math.min(hole[0], a); hole[1] = Math.max(hole[1], b); hole[2] = Math.min(hole[2], c); hole[3] = Math.max(hole[3], e); grown = true;
+    }
+  }
+  const w = hole[1] - hole[0], d = hole[3] - hole[2], x0 = (hole[0] + hole[1]) / 2, z0 = (hole[2] + hole[3]) / 2, far = proxy ? proxy * 0.93 : 1500, n = 72, pos: number[] = [];
   const inner = (i: number): V3 => { const a = (i / n) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), k = Math.min(w / 2 / Math.max(1e-6, Math.abs(c)), d / 2 / Math.max(1e-6, Math.abs(s))); return [x0 + c * k, y, z0 + s * k]; };
   const outer = (i: number): V3 => { const a = (i / n) * Math.PI * 2; return [Math.cos(a) * far, y, Math.sin(a) * far]; };
   /* the sheet's corners are points of the ring, or it would cut across them */
@@ -270,7 +288,7 @@ export function apronOf(parts: readonly FabricPart[], proxy?: number): { materia
     pos.push(...p, ...q, ...r, ...q, ...t, ...r);
   });
   const count = pos.length / 3;
-  return { material: base.material as 'grass' | 'earth', geometry: sheet(pos, Array.from({ length: count * 3 }, (_, i) => (i % 3 === 1 ? 1 : 0))) };
+  return { like: base, material: base.material as Lasting, geometry: sheet(pos, Array.from({ length: count * 3 }, (_, i) => (i % 3 === 1 ? 1 : 0))) };
 }
 
 /** The height of a mound's ground at a place (the rings of moundGeometry, fabric.ts), or null beyond its foot. */

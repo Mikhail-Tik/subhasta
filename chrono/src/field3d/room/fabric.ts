@@ -353,7 +353,9 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: ViewKind = '
   }
   /* the ground goes on beyond the scene's own sheet of it */
   const proxies = (fabric.features ?? []).flatMap((f) => ('proxy' in f && typeof f.proxy === 'number' ? [f.proxy] : []));
-  const apron = apronOf(fabric.parts, proxies.length ? Math.min(...proxies) : undefined);
+  const apron = apronOf(fabric.parts, proxies.length ? Math.min(...proxies) : undefined, scene?.water);
+  /* in the sheet's own wash, or its edge would show as a change of colour */
+  if (apron) { const c = apron.geometry.getAttribute('color'), wash = washOf(apron.like); for (let i = 0; i < c.count; i++) c.setXYZ(i, ...wash); }
   for (const more of [...(apron ? [apron] : []), ...brimsOf(fabric.parts), ...(built?.groups.length ? [] : shoresOf(fabric.parts, { ...scene, water: surfaced(scene?.water ?? [], fabric) }))]) { boxUv(more.geometry, TILE[more.material] ?? 1); byMaterial.get(more.material)!.push(more.geometry); }
   const uniforms = {
     uSky: { value: 1 }, uFire: { value: 0 }, uSkyTop: { value: new THREE.Color(0x9aa9b4) }, uSkyLow: { value: new THREE.Color(0xc9cdd0) }, uSkyAnti: { value: new THREE.Color(0xc9cdd0) },

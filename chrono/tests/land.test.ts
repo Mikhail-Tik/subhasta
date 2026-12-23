@@ -4,7 +4,8 @@ import { buildFabric } from '../src/field3d/room/fabric';
 import { apronOf, buildTurf, planOf, plateauGeometry } from '../src/field3d/room/land';
 import { LEAF_CUT_GLSL, leafSheet, onSheet, TILES, type Tile } from '../src/field3d/room/leaves';
 import { treeGeometry, TREE_HEIGHT } from '../src/field3d/room/nature';
-import type { FabricPart, RoomScene, Tree } from '../src/types/sandbox';
+import { ROOM_SCENES } from '../src/data/eras/timemachine';
+import type { FabricPart, RoomScene, Tree, Water } from '../src/types/sandbox';
 
 /* L-10: the ground and the trees of the 1:1 scenes */
 const scene = (parts: FabricPart[], over: Partial<RoomScene> = {}): RoomScene => ({
@@ -72,6 +73,31 @@ describe('the country beyond', () => {
     }
     /* a sheet that reaches the haze by itself, or a street with no land, gets none */
     expect(apronOf([box(0, -0.1, 0, 2000, 0.05, 2000, 'grass')])).toBeNull(); expect(apronOf([box(0, -0.1, 0, 60, 0.05, 60, 'earth')])).toBeNull();
+  });
+  it('a court of trodden earth, of snow or of paving goes on too, in its own wash; an indoor floor does not (L-49)', () => {
+    for (const m of ['earth', 'snow', 'cobble'] as const) { const court = { ...box(0, -0.06, 0, 96, 0.05, 80, m), tint: 0x9aa3b0 }, a = apronOf([court])!; expect(a.material).toBe(m); expect(a.like).toBe(court); a.geometry.dispose(); }
+    expect(apronOf([box(0, -0.06, 0, 96, 0.05, 80, 'parquet')])).toBeNull();
+  });
+  it('goes round what lies lower beside the sheet, a canal and its farther quay, and never over it', async () => {
+    /** is the place under one of the ring's triangles */
+    const over = (parts: FabricPart[], water: Water[], x: number, z: number): boolean => {
+      const p = apronOf(parts, undefined, water)!.geometry.getAttribute('position');
+      const side = (i: number, j: number): number => (p.getX(j) - p.getX(i)) * (z - p.getZ(i)) - (p.getZ(j) - p.getZ(i)) * (x - p.getX(i));
+      for (let i = 0; i < p.count; i += 3) { const a = side(i, i + 1), b = side(i + 1, i + 2), c = side(i + 2, i); if ((a > 1e-3 && b > 1e-3 && c > 1e-3) || (a < -1e-3 && b < -1e-3 && c < -1e-3)) return true; }
+      return false;
+    };
+    const quays = [box(0, -0.06, 0, 240, 0.06, 130, 'cobble'), box(0, -0.06, 95, 240, 0.06, 20, 'cobble')], canal = { id: 'c', kind: 'canal', bounds: [-120, 120, 65, 85], level: -1.9 } as unknown as Water;
+    expect(over(quays.slice(0, 1), [], 3, 75)).toBe(true); expect(over(quays, [canal], 3, 75)).toBe(false); expect(over(quays, [canal], 3, 97)).toBe(false); expect(over(quays, [canal], 3, 131)).toBe(true);
+    /* and so in every scene: no water that lies lower is covered */
+    let seen = 0;
+    for (const [id, load] of Object.entries(ROOM_SCENES)) {
+      const s = await load(), a = apronOf(s.fabric.parts, undefined, s.water); if (!a) continue;
+      const y = a.geometry.getAttribute('position').getY(0);
+      for (const w of (s.water ?? []).filter((q) => q.level < y - 0.05)) for (const u of [0.07, 0.5, 0.93]) for (const v of [0.1, 0.5, 0.9]) {
+        const [x0, x1, z0, z1] = w.bounds; seen++; expect(over(s.fabric.parts, s.water!, x0 + (x1 - x0) * u, z0 + (z1 - z0) * v), `${id} ${w.id}`).toBe(false);
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
   });
 });
 
