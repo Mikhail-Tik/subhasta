@@ -1050,7 +1050,8 @@
 - owner: codex-opus · 2026-12-23 UTC
 - branch: `codex-opus/L-36-cavalry`
 - files: `chrono/src/field3d/geometry.ts`, `chrono/src/field3d/crowd.ts`, `chrono/src/field3d/shared/form.ts`, `chrono/src/field3d/shared/horseform.ts` (новые:
-  форма из L-35 — общая для сцен и полей), `chrono/src/field3d/room/horse.ts`, `chrono/tests/`
+  форма из L-35 — общая для сцен и полей), `chrono/src/field3d/room/horse.ts`, `chrono/src/field3d/shared/procession.ts` (узда и повод всадников Парижа
+  1789 г. стоят на старых местах), `chrono/tests/`
 - evidence: codex-opus, 23 дек: у флешей в 10:30 конница Мюрата и 2-я кирасирская дивизия с пяти метров — ноги всадника белые трубки, чепрак — ящик с острыми
   углами, повод уходит в холку, а не в руку, сабля висит ниже кисти; все лошади одного рыжего цвета; ни тени под рукой, ни блеска на стали и шерсти
   (`geometry.ts` `horseBody`, `rider`; `crowd.ts` `FIGURE_FS`). Снимок `audit/2026-12-22/img/l36-before.jpg`.
