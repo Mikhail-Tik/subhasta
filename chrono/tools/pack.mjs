@@ -176,7 +176,7 @@ for (const [stem, data] of Object.entries(grounds)) writeFileSync(join(relief, '
 /* the measured battlefields (tools/terrain_*.py): read only when a field is opened at 1:1 */
 /* …and the pictures of the default cartridge only: another cartridge's (pictures-<era>.json) stays on the website, as its era/ files do */
 const field = existsSync(join(relief, 'field')) ? readdirSync(join(relief, 'field')).filter((f) => !MERGED.test(f))
-  .filter((f) => !/^pictures-/.test(f) || f === `pictures-${firstEra}.json`).sort().map((f) => `field/${f}`) : [];
+  .filter((f) => !/^(pictures|scenes)-/.test(f) || f === `pictures-${firstEra}.json` || f === `scenes-${firstEra}.json`).sort().map((f) => `field/${f}`) : [];
 /* archive sheets beside the reconstructions (tools/gen_lessons_*.py): each with its item card and terms in the cartridge */
 const archive = existsSync(join(relief, 'archive')) ? readdirSync(join(relief, 'archive')).sort().map((f) => `archive/${f}`) : [];
 if (archive.length) mkdirSync(join(out, 'tex', 'archive'), { recursive: true });

@@ -61,7 +61,7 @@ export const GROUND_BUNDLES: Record<string, GroundBundle[]> = {
   ],
   /* lane R: the 1:1 scenes the film of the revolution opens on its globe (the scenes themselves belong to the immersion lane) */
   'revolution-1917': [
-    { id: 'road-to-revolution', title: 'Путь к революции', routes: ['dostoevsky-1866', 'marx-london', 'mendeleev-1869', 'yasnaya-polyana-1873', 'pskov-1917', 'finland-station-1917', 'petrograd-1917'] },
+    { id: 'road-to-revolution', title: 'Путь к революции', routes: ['dostoevsky-1866', 'marx-london', 'mendeleev-1869', 'yasnaya-polyana-1873', 'vyborg-bread-1917', 'pskov-1917', 'finland-station-1917', 'petrograd-1917', 'winter-palace-1917', 'ipatiev-1918'] },
   ],
 };
 export const GROUND_ROUTES: Record<string, GroundRoute[]> = {

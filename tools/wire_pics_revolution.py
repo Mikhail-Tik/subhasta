@@ -48,5 +48,10 @@ for p in rec['pictures']:
     if p.get('callNumber'): pic['id'] = p['callNumber']
     chapters.setdefault(p['chapter'], []).append(pic)
 with open(JSON, 'w', encoding='utf-8') as f: json.dump({'chapters': chapters, 'beats': {}}, f, ensure_ascii=False, separators=(',', ':')); f.write('\n')
+# the scenes after paintings of this cartridge (core/scenes.ts reads field/scenes-<eraId>.json): none yet — the file says so,
+# so the page's request resolves (tools/gen_scenes_1812.py is the pattern when the first painting of the era is staged)
+SCENES = os.path.join(ROOT, 'docs', 'img', 'relief', 'field', 'scenes-revolution-1917.json')
+with open(SCENES, 'w', encoding='utf-8') as f:
+    json.dump({'_generated': 'tools/wire_pics_revolution.py: no scene after a painting in this cartridge yet', 'scenes': []}, f, ensure_ascii=False); f.write('\n')
 print('wrote %d pictures for %d chapters; left out %d' % (sum(map(len, chapters.values())), len(chapters), len(skipped)))
 for s in skipped: print('  left out', s)
