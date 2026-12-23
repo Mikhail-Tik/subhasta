@@ -18,6 +18,23 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **F-23 (23 Dec 2026): things in the hand on Smolensk and Moscow — six more things (BOARD F-23; codex-fable; the continuation of
+  F-4).** `775ded5`, docs `dc54da8`. The cartridge now has 16 things on three grounds; each is a record of
+  `data/research/v82/field_things_<ground>.json` run through `tools/gen_things_1812.py`.
+  **Smolensk:** the infantry musket of 1808 and a 12-pounder's shot in the Royal Bastion (Paskevich's regiments on 4 (16)
+  August; the brigade of the 24th division «с батарейной ротой» on the 5th (17th) — here the source itself names a battery
+  company), the French musket of 1777 before the Malakhov gate (Davout's storm at five), the dragoon musket of 1809 where
+  Skalon's dragoons stood. **Moscow:** the French musket in the Kremlin (the battalion of the Guard left there: Bogdanovich,
+  vol. 2, p. 306) and the sabre of the Klingenthal works with a blade of 1812 from the Kremlin Museums' collection (Ор-4539):
+  «Вынуть из ножен» shows the blade; whether it was in Moscow in 1812 the record does not say, and the card says so.
+  Every measure is the shelf's (V); every place is «реконструкция» with its ground; each spot was checked in the engine
+  against the relief, the water, the roads and the houses. New shapes: the dragoon musket, the sabre in and out of its
+  scabbard. tsc, vitest 1458, pack, walk clean (first screen 1434 KB); in a browser each thing is come to and lies on open
+  ground; the sabre is taken up and drawn.
+  **Left (BOARD F-23):** the other 1812 battles have no ground to walk (records are ready for Klyastitsy and Ostrovno);
+  Petersburg, Paris, Austerlitz, the Senate square and the Bastille need records of their own years; the infantry kit waits
+  for B-47. **Seen on the way:** in Moscow the place's card at the foot of the right side lies over the right sheet (opened
+  as an item for lane A).
 - **23 Dec 2026: ChronoGlobe — a door between the films of the page (board A-10, lane A, Claude; code `8b4e5deb`, docs `1b279b0e`).**
   «Что посмотреть» opens with a card «Другая эпоха на том же глобусе» under the film's figures: from 1812 to «Путь к революции и Великая
   российская революция, 1867–1924» (`?era=revolution-1917`) and back. `ui/epochs.ts` (titles and years held to each era.json by
