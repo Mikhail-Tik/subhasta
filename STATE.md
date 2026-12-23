@@ -121,7 +121,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   Petersburg, Paris, Austerlitz, the Senate square and the Bastille need records of their own years; the infantry kit waits
   for B-47. **Seen on the way:** in Moscow the place's card at the foot of the right side lies over the right sheet (opened
   as an item for lane A).
-- **23 Dec 2026: ChronoGlobe — a door between the films of the page (board A-10, lane A, Claude; code `8b4e5deb`, docs `1b279b0e`).**
+- **23 Dec 2026: ChronoGlobe — a door between the films of the page (board A-14, lane A, Claude; code `8b4e5deb`, docs `1b279b0e`).**
   «Что посмотреть» opens with a card «Другая эпоха на том же глобусе» under the film's figures: from 1812 to «Путь к революции и Великая
   российская революция, 1867–1924» (`?era=revolution-1917`) and back. `ui/epochs.ts` (titles and years held to each era.json by
   `tests/epoch-door.test.ts`). A film with no battles on the hour no longer shows «0». Also: a click test of every mark, flag and name
@@ -333,7 +333,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   from and flown back to reads the same; on Borodino the view on foot and the view over the field, each recorded, left and
   come back to by `see`, end on the same camera to the metre; no page errors.
   **Left:** the sight of a 1:1 scene (the eye's pose) — when `room/index.ts` is free of U-1.
-- **23 Dec 2026: ChronoGlobe — the scene's gold place name leads on (board A-9, lane A, Claude; code `3aa51073`, docs `24009433`).**
+- **23 Dec 2026: ChronoGlobe — the scene's gold place name leads on (board A-13, lane A, Claude; code `3aa51073`, docs `24009433`).**
   A touch on the gold name of the scene's place goes into the 1:1 place of the same spot and years (a time-machine scene or a measured
   ground within 25 km and five years: «Тарутино» → «Тарутинский лагерь»), else opens the day's documents; the title under the pointer
   says where. `ui/here.ts`, `tests/here-goes.test.ts`. With it, A-7 by rule one: an old line's arrowhead and front only dim (`8d568b8a`).
