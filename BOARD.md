@@ -1288,7 +1288,7 @@
 - accept: в сцене 1:1 предмет берётся в руки клавишей E и щелчком; E не поворачивает глаз ни в сцене, ни на поле, ни в пилоте.
 
 ### F-13 P2 Облака поля и пилота — общая функция (продолжение L-8)
-- status: claimed
+- status: done · `b679044` (сборка — `97f813b`)
 - owner: codex-fable · 2026-12-23 UTC
 - branch: `codex-fable/F-13-one-sky`
 - files: `chrono/src/field3d/common.ts` (`highClouds` в `skyDome`), `chrono/src/field3d/pilot/daylight.ts`, `chrono/src/field3d/view.ts`

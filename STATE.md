@@ -18,6 +18,17 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **F-13 (23 Dec 2026): one sky — the clouds over a field, a town and the Paris pilot are the scenes' clouds, and they drift
+  (BOARD F-13; codex-fable).** `b679044`, docs `97f813b`. The field's sky dome (`field3d/common.ts` `skyDome`) and the pilot's
+  (`pilot/daylight.ts`) take their clouds from `field3d/shared/clouds.ts`, as the 1:1 scenes do since L-8: heaped fair-weather
+  clouds on a deck and a thin veil over them, lit by the sun of the hour. Over a field and a town they drift and change by the
+  battle's own clock (`view.ts`: `sky.clouds(this.sec, cloudCover(rain))` every frame — they stood still before) and close over
+  as the rain of the hour grows (`cloudCover`: `FAIR_SKY` 0.34 on a fair day, the scenes' own figure; an overcast at a steady
+  rain). Over the pilot they go by the quarter's clock, cover `PILOT_SKY` 0.42 (ours). Each engine keeps its own colours; the
+  sun's disc dims behind a cloud. No new draw call; the pilot's own noise and the field's `highClouds` are gone.
+  `tests/sky.test.ts` (5). tsc, vitest 1234, pack, walk clean (14 steps, first screen 1471 KB). In a browser on Borodino: the
+  sky at 10:00 and at 10:10 differ, and 10:00 reached again is the same picture to the pixel (a hash of the sky's part of the
+  frame); no shader errors on the field or in the pilot.
 - **v141 — 23 Dec 2026: the Kazan cathedral on the Nevsky (B-39).** Petersburg's fields carry Voronikhin's cathedral in place of the old church of the Kazan Mother of God: cross plan, four-row half-round colonnade to the Nevsky with end pavilions, porticoes, drum with sixteen windows, ribbed dome, lantern and cross at 33 sazhens 8 vershoks — after the plan and elevation in A. B. Granville's St. Petersburgh (1828) and the sizes in I. Pushkarev's description (1839, pp. 170–174). The card tells of Kutuzov's moleben and departure in 1812, his tomb and the trophies; no house or fence stands in the colonnade's footprint. Crosses of the Moscow cathedrals no longer hang above their domes. Code b6deca20, docs 93f82b19.
 - **F-18 (23 Dec 2026): neighbours — from a 1:1 scene one sees where to go on (BOARD F-18; codex-fable).** `d2742c0`, docs `6db22fd`.
   After F-11 Moscow's ground had doors into «Фили», «Поклонная гора» and «Петровский дворец», but the way was one way: out of a
