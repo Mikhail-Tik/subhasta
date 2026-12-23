@@ -722,6 +722,16 @@
   "host": "facsimile"
  },
  {
+  "id": "eugene-memoires-t8",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Евгений Богарне; изд. А. дю Касс",
+  "title": "Mémoires et correspondance politique et militaire du prince Eugène, publiés, annotés et mis en ordre par A. du Casse. T. 8. Paris: Michel Lévy frères, 1859",
+  "year": 1859,
+  "url": "https://archive.org/details/mmoiresetcorre08beauuoft",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. Адресат, место и дата письма — на полях страницы."
+ },
+ {
   "id": "faraday-life-letters-1870-v1",
   "sourceType": "memoir",
   "authorOrInstitution": "Г. Бенс Джонс",
@@ -819,6 +829,16 @@
   "url": "https://archive.org/details/parliamentary-debates_november-1812-march-1813_24",
   "host": "facsimile",
   "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение). Ссылка — по столбцам издания."
+ },
+ {
+  "id": "joseph-memoires-t10",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Жозеф Бонапарт; изд. А. дю Касс",
+  "title": "Mémoires et correspondance politique et militaire du roi Joseph, publiés, annotés et mis en ordre par A. du Casse. T. 10. Paris: Perrotin, 1854",
+  "year": 1854,
+  "url": "https://archive.org/details/memoiresetcorres0010bona",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. Дата и место письма — на полях страницы."
  },
  {
   "id": "joseph-memoires-t4",
@@ -1139,6 +1159,24 @@
   "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 23. Paris: H. Plon; J. Dumaine, 1868",
   "year": 1868,
   "url": "https://archive.org/details/correspondancede23napouoft",
+  "host": "facsimile"
+ },
+ {
+  "id": "napoleon-corr-t26",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Наполеон I",
+  "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 26. Paris: H. Plon; J. Dumaine, 1868",
+  "year": 1868,
+  "url": "https://archive.org/details/correspondancede26napouoft",
+  "host": "facsimile"
+ },
+ {
+  "id": "napoleon-corr-t27",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Наполеон I",
+  "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 27. Paris: H. Plon; J. Dumaine, 1869",
+  "year": 1869,
+  "url": "https://archive.org/details/correspondancede27napouoft",
   "host": "facsimile"
  },
  {
@@ -1489,6 +1527,16 @@
   "url": "https://archive.org/details/weeklyregister3181balt",
   "host": "facsimile",
   "note": "Постраничная копия в Internet Archive. В записи — напечатанные колонтитулы страниц."
+ },
+ {
+  "id": "wellington-dispatches-v12",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "А. Уэлсли, герцог Веллингтон; сост. Дж. Гарвуд",
+  "title": "The Dispatches of Field Marshal the Duke of Wellington, during his various campaigns in India, Denmark, Portugal, Spain, the Low Countries, and France, from 1799 to 1815. Compiled… by Lieut. Colonel Gurwood. Vol. XII. London: John Murray, 1838",
+  "year": 1838,
+  "url": "https://archive.org/details/dukedispatches12welluoft",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. На титуле: «compiled from official and authentic documents»."
  },
  {
   "id": "wellington-dispatches-v9",

@@ -921,6 +921,49 @@
    "url": "https://archive.org/details/beethovenssmtl02beet",
    "host": "facsimile",
    "note": "Постраничная копия в Internet Archive; набор — фрактура. Орфография писем — по изданию."
+  },
+  "napoleon-corr-t27": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Наполеон I",
+   "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 27. Paris: H. Plon; J. Dumaine, 1869",
+   "year": 1869,
+   "url": "https://archive.org/details/correspondancede27napouoft",
+   "host": "facsimile"
+  },
+  "joseph-memoires-t10": {
+   "source_type": "memoir",
+   "author_or_institution": "Жозеф Бонапарт; изд. А. дю Касс",
+   "title": "Mémoires et correspondance politique et militaire du roi Joseph, publiés, annotés et mis en ordre par A. du Casse. T. 10. Paris: Perrotin, 1854",
+   "year": 1854,
+   "url": "https://archive.org/details/memoiresetcorres0010bona",
+   "host": "facsimile",
+   "note": "Постраничная копия в Internet Archive. Дата и место письма — на полях страницы."
+  },
+  "wellington-dispatches-v12": {
+   "source_type": "archival_doc",
+   "author_or_institution": "А. Уэлсли, герцог Веллингтон; сост. Дж. Гарвуд",
+   "title": "The Dispatches of Field Marshal the Duke of Wellington, during his various campaigns in India, Denmark, Portugal, Spain, the Low Countries, and France, from 1799 to 1815. Compiled… by Lieut. Colonel Gurwood. Vol. XII. London: John Murray, 1838",
+   "year": 1838,
+   "url": "https://archive.org/details/dukedispatches12welluoft",
+   "host": "facsimile",
+   "note": "Постраничная копия в Internet Archive. На титуле: «compiled from official and authentic documents»."
+  },
+  "eugene-memoires-t8": {
+   "source_type": "memoir",
+   "author_or_institution": "Евгений Богарне; изд. А. дю Касс",
+   "title": "Mémoires et correspondance politique et militaire du prince Eugène, publiés, annotés et mis en ordre par A. du Casse. T. 8. Paris: Michel Lévy frères, 1859",
+   "year": 1859,
+   "url": "https://archive.org/details/mmoiresetcorre08beauuoft",
+   "host": "facsimile",
+   "note": "Постраничная копия в Internet Archive. Адресат, место и дата письма — на полях страницы."
+  },
+  "napoleon-corr-t26": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Наполеон I",
+   "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 26. Paris: H. Plon; J. Dumaine, 1868",
+   "year": 1868,
+   "url": "https://archive.org/details/correspondancede26napouoft",
+   "host": "facsimile"
   }
  },
  "beats": [
@@ -7662,6 +7705,268 @@
    "evidence": "documented",
    "chapter": "vienna",
    "form": "letter"
+  },
+  {
+   "id": "napoleon-saint-dizier-partisans-1814",
+   "date_ns": "1814-03-27",
+   "region": "paris",
+   "kind": "official",
+   "form": "order",
+   "source": "napoleon-corr-t27",
+   "people": [
+    "napoleon"
+   ],
+   "headline": "Сен-Дизье: Наполеон велит собрать крестьян из лесов в партизаны",
+   "context": "27 марта 1814 года, Сен-Дизье, за три дня до боя у Бельвиля. Наполеон велит Бертье написать генералу Морену. Дальше до 30 марта писем нет: император спешит к Парижу и у Кур-де-Франс узнаёт о его сдаче (примечание издателей).",
+   "excerpt": {
+    "text": "Qu’il renvoie à Brienne un chef d’escadrons intelligent et vigoureux, avec 100 chevaux, en partisans; il réunira les habitants qui sont dans les bois et s’en formera un corps de 5 ou 600 hommes, avec lesquels il tombera sur les partis ennemis. Ordonnez aussi à ce général de commander dans tous les villages du pain, qu’on dirigera sur Saint-Dizier…",
+    "lang": "fr",
+    "speaker": "Наполеон",
+    "addressee": "маршал Л.-А. Бертье",
+    "translation": "Пусть он пошлёт обратно в Бриенн толкового и энергичного командира эскадрона со 100 всадниками, партизанами; тот соберёт жителей, что прячутся в лесах, составит из них отряд в 5 или 600 человек и с ним обрушится на неприятельские партии. Прикажите также этому генералу требовать во всех деревнях хлеба и направлять его в Сен-Дизье…",
+    "translator": "перевод редакции"
+   },
+   "citation_detail": "т. 27, № 21545 «Au prince de Neuchâtel et de Wagram, major général», с. 351: «Saint-Dizier, 27 mars 1814, dix heures du matin»; «D’après l’original»; о днях 27–30 марта — примечание издателей к № 21546, там же.",
+   "place": {
+    "name": "Сен-Дизье",
+    "lat": 48.6383,
+    "lng": 4.9497
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (лист n360, колонтитул «351»): дата, выдержка и примечание совпали."
+   },
+   "date_precision": "day",
+   "flag": "V",
+   "evidence": "documented",
+   "chapter": "paris",
+   "lens": "geopolitics"
+  },
+  {
+   "id": "joseph-orleans-no-bourbons-1814",
+   "date_ns": "1814-04-10",
+   "region": "paris",
+   "kind": "witness",
+   "source": "joseph-memoires-t10",
+   "people": [
+    "napoleon"
+   ],
+   "headline": "Орлеан: король Жозеф — «Франция не хочет Бурбонов»",
+   "context": "10 апреля 1814 года, Орлеан, в день русской Пасхи на площади Согласия. Жозеф с императрицей Марией-Луизой перебрался сюда из Блуа, их сопровождает адъютант Александра I Шувалов. Жозеф торопит брата решиться ради сына.",
+   "excerpt": {
+    "text": "La France veut la paix, une monarchie libérale; mais la France ne veut pas de Bourbons. Elle les préfère à la guerre éternelle, mais elle ne reçoit les Bourbons que comme un châtiment imposé; elle s’y résigne, parce qu’elle est vaincue. … Les Cosaques se sont montrés sur la route de Beaugency à Orléans, et ont pillé quelques voitures du convoi.",
+    "lang": "fr",
+    "speaker": "Жозеф Бонапарт",
+    "addressee": "Наполеон",
+    "translation": "Франция хочет мира и либеральной монархии, но Франция не хочет Бурбонов. Она предпочитает их вечной войне, но принимает Бурбонов лишь как навязанное наказание; она смиряется, потому что побеждена. … Казаки показались на дороге из Божанси в Орлеан и разграбили несколько повозок обоза.",
+    "translator": "перевод редакции"
+   },
+   "citation_detail": "т. 10, с. 222–223: письмо Жозефа Наполеону, на полях — «Orléans, 10 avril 1814»; выдержка — с. 223.",
+   "place": {
+    "name": "Орлеан",
+    "lat": 47.9029,
+    "lng": 1.9093
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (листы n229, n230; колонтитулы «222», «223»): дата на полях и выдержка совпали."
+   },
+   "date_precision": "day",
+   "flag": "V",
+   "evidence": "documented",
+   "chapter": "paris",
+   "form": "letter",
+   "lens": "geopolitics"
+  },
+  {
+   "id": "wellington-madrid-constitution-1814",
+   "date_ns": "1814-05-25",
+   "region": "london",
+   "kind": "official",
+   "source": "wellington-dispatches-v12",
+   "people": [
+    "wellington"
+   ],
+   "headline": "Мадрид: Веллингтон — о том, как в Испании свергли конституцию",
+   "context": "25 мая 1814 года, Мадрид, за пять дней до Парижского мира. Веллингтон накануне приехал к Фердинанду VII, который отменил конституцию Кортесов и посадил либералов, и пишет Чарльзу Стюарту в Париж.",
+   "excerpt": {
+    "text": "Nothing can be more popular than the King and his measures, as far as they have gone to the overthrow of the Constitution. The imprisonment of the Liberales is thought by some, I believe with justice, unnecessary, and it is certainly highly impolitic; but it is liked by the people at large.",
+    "lang": "en",
+    "speaker": "А. Уэлсли, герцог Веллингтон",
+    "addressee": "Ч. Стюарт",
+    "translation": "Ничто не может быть популярнее короля и его мер — в той мере, в какой они свелись к низвержению конституции. Заключение либералов в тюрьму иные считают — по-моему, справедливо — ненужным, и оно, несомненно, крайне неполитично; но народу в целом оно нравится.",
+    "translator": "перевод редакции"
+   },
+   "citation_detail": "vol. XII, с. 27–28: «To Sir Charles Stuart, K.B.», «Madrid, 25th May, 1814»; выдержка — с. 27.",
+   "place": {
+    "name": "Мадрид",
+    "lat": 40.4168,
+    "lng": -3.7038
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (лист n38, колонтитул «27»): дата и выдержка совпали; титул — лист n8."
+   },
+   "date_precision": "day",
+   "flag": "V",
+   "evidence": "documented",
+   "chapter": "paris",
+   "form": "letter",
+   "lens": "geopolitics"
+  },
+  {
+   "id": "eugene-posen-music-1813",
+   "chapter": "campaign-1813",
+   "date_ns": "1813-02-07",
+   "kind": "witness",
+   "lens": "everyday",
+   "source": "eugene-memoires-t8",
+   "people": [
+    "eugene"
+   ],
+   "headline": "Позен: Евгений Богарне — музыка по вечерам, пока русские за Вислой",
+   "context": "7 февраля 1813 года, Позен, в дни, когда русские входят в Варшаву. Пасынок Наполеона Евгений Богарне, принявший с 17 января остатки Великой армии, пишет жене, вице-королеве Италии.",
+   "excerpt": {
+    "text": "Je suis pourtant encore ici, mais je crains bien de ne pas y rester longtemps; les Russes passent la Vistule sur plusieurs points… Dimanche dernier, on m’a présenté les dames de la ville, et ce soir je les ai fait inviter à une espèce de cercle où l’on fera de la musique. … Je suis un peu enrhumé du cerveau…",
+    "lang": "fr",
+    "speaker": "Евгений Богарне",
+    "addressee": "вице-королева Италии, его жена",
+    "translation": "Я всё ещё здесь, но очень боюсь, что ненадолго: русские переходят Вислу в нескольких местах… В прошлое воскресенье мне представили городских дам, и на сегодняшний вечер я пригласил их на нечто вроде кружка, где будет музыка. … У меня лёгкий насморк…",
+    "translator": "перевод редакции"
+   },
+   "citation_detail": "т. 8, кн. XXIII, с. 334–335: на полях — «Eugène à la vice-reine. Posen, 7 février 1813»; выдержка — с. 334–335; о 17 января — заголовок кн. XXIII («du 17 janvier au 12 mai 1813»).",
+   "place": {
+    "name": "Позен",
+    "lat": 52.4064,
+    "lng": 16.9252,
+    "modern": "Познань"
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (листы n341, n342; колонтитулы «334», «335»): дата на полях и выдержка совпали; заголовок кн. XXIII — лист n150; титул — лист n6."
+   },
+   "date_precision": "day",
+   "flag": "V",
+   "evidence": "documented",
+   "form": "letter",
+   "region": "army"
+  },
+  {
+   "id": "eugene-berlin-cossacks-1813",
+   "chapter": "campaign-1813",
+   "date_ns": "1813-02-22",
+   "kind": "witness",
+   "form": "report",
+   "source": "eugene-memoires-t8",
+   "people": [
+    "eugene",
+    "napoleon"
+   ],
+   "headline": "Берлин: Евгений Богарне — 80 казаков ворвались в город",
+   "context": "22 февраля 1813 года, Берлин, за шесть дней до Калишского союза. Евгений Богарне доносит Наполеону, что казачьи партии перешли Одер, и сам с гвардейской кавалерией за один день, двойным переходом, примчался в Берлин из Фюрстенвальде.",
+   "excerpt": {
+    "text": "L’ennemi s’est avancé jusqu’à Berlin, et avant-hier quelque 80 Cosaques ont pu pénétrer dans la ville, et y ont jeté l’alarme. … la garde bourgeoise de Berlin s’est parfaitement conduite et a puissamment contribué à rétablir l’ordre. Les esprits de la populace étaient très-exaspérés. Officiers et soldats isolés ont été maltraités par elle.",
+    "lang": "fr",
+    "speaker": "Евгений Богарне",
+    "addressee": "Наполеон",
+    "translation": "Неприятель дошёл до Берлина, и позавчера человек 80 казаков смогли ворваться в город и подняли там тревогу. … берлинская городская стража вела себя превосходно и много помогла восстановить порядок. Чернь была крайне озлоблена: одиночных офицеров и солдат она избивала.",
+    "translator": "перевод редакции"
+   },
+   "citation_detail": "т. 8, кн. XXIII, с. 368–369: на полях — «Eug. à Nap. Berlin, 22 février 1813»; выдержка — с. 369.",
+   "place": {
+    "name": "Берлин",
+    "lat": 52.52,
+    "lng": 13.405
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (листы n375, n376; колонтитулы «368», «369»): дата на полях и выдержка совпали."
+   },
+   "date_precision": "day",
+   "flag": "V",
+   "evidence": "documented",
+   "region": "army",
+   "lens": "geopolitics"
+  },
+  {
+   "id": "napoleon-goerlitz-bohemia-peace-1813",
+   "chapter": "leipzig",
+   "date_ns": "1813-08-18",
+   "kind": "official",
+   "lens": "geopolitics",
+   "source": "napoleon-corr-t26",
+   "people": [
+    "napoleon"
+   ],
+   "headline": "Гёрлиц: Наполеон — «народ в Богемии за мир»",
+   "context": "18 августа 1813 года, Гёрлиц, через восемь дней после конца перемирия. Наполеон пишет министру иностранных дел Маре в Дрезден, что ему представили бальи и двух главных жителей занятого Румбурга в Богемии.",
+   "excerpt": {
+    "text": "Monsieur le Duc de Bassano, mes troupes sont entrées à Rumburg; c’est une seigneurie de Liechtenstein, de 18,000 âmes. Le bailli et deux des principaux habitants viennent de m’être présentés ici. … Le peuple, en Bohême, est pour la paix. Il n’y a point là de landsturm; personne n’est armé.",
+    "lang": "fr",
+    "speaker": "Наполеон",
+    "addressee": "Ю.-Б. Маре, герцог Бассано",
+    "translation": "Господин герцог Бассано, мои войска вошли в Румбург; это владение Лихтенштейна, 18 000 душ. Бальи и двое главных жителей только что были мне здесь представлены. … Народ в Богемии за мир. Ландштурма там нет; никто не вооружён.",
+    "translator": "перевод редакции"
+   },
+   "citation_detail": "т. 26, № 20409 «A M. Maret, duc de Bassano», с. 89–90: «Gœrlitz, 18 août 1813»; выдержка — с. 89.",
+   "place": {
+    "name": "Гёрлиц",
+    "lat": 51.1537,
+    "lng": 14.9853
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (лист n98, колонтитул «89»): дата и выдержка совпали; титул — лист n8 (MDCCCLXVIII)."
+   },
+   "date_precision": "day",
+   "flag": "V",
+   "evidence": "documented",
+   "form": "letter",
+   "region": "army"
+  },
+  {
+   "id": "napoleon-loewenberg-fete-1813",
+   "chapter": "leipzig",
+   "date_ns": "1813-08-23",
+   "kind": "official",
+   "lens": "everyday",
+   "source": "napoleon-corr-t26",
+   "people": [
+    "napoleon"
+   ],
+   "headline": "Лёвенберг: Наполеон бранит устроителей парижского праздника",
+   "context": "23 августа 1813 года, Лёвенберг в Силезии, за четыре дня до битвы под Дрезденом. Посреди похода Наполеон пишет обер-камергеру Монтескью в Париж о празднике 15 августа.",
+   "excerpt": {
+    "text": "J’ai été mécontent d’apprendre que la fête du 15 août avait été mal disposée et les mesures si mal prises, que l’Impératrice avait été retenue par une mauvaise musique un temps infini, de sorte qu’on a fait attendre le public deux heures pour le feu d’artifice. … toute une population qui est accoutumée à se retirer à neuf heures du soir?",
+    "lang": "fr",
+    "speaker": "Наполеон",
+    "addressee": "граф П. де Монтескью, обер-камергер",
+    "translation": "Я был недоволен, узнав, что праздник 15 августа был плохо устроен и меры приняты так неудачно, что императрицу бесконечно долго задерживала скверная музыка, так что публика два часа ждала фейерверка. … целое население, привыкшее расходиться по домам в девять часов вечера?",
+    "translator": "перевод редакции"
+   },
+   "citation_detail": "т. 26, № 20439 «Au comte de Montesquiou, grand chambellan de l’Empereur», с. 113: «Lœwenberg, 23 août 1813»; «D’après la minute. Archives de l’Empire».",
+   "place": {
+    "name": "Лёвенберг",
+    "lat": 51.1104,
+    "lng": 15.5843,
+    "modern": "Львувек-Слёнски"
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (лист n122, колонтитул «113»): дата и выдержка совпали."
+   },
+   "date_precision": "day",
+   "flag": "V",
+   "evidence": "documented",
+   "form": "letter",
+   "region": "army"
   }
  ]
 }
