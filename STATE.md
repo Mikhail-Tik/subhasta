@@ -18,6 +18,27 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **F-10 (23 Dec 2026): people near — a touch on a figure opens its card in every place, and the clock runs on (BOARD F-10;
+  codex-fable).** `c9f02da`, docs `0722a76`. **A 1:1 scene:** its people answer a touch. A click on a figure opens the sheet
+  «Кто это» with the line the scene's author wrote of it (`Figure.note.text`: «Ермолов у стола.», «Барклай де Толли: „Горестно
+  оставить столицу…“») and «Источник +» under it — how firm it is, the ground (`basis`: which plate its dress was checked
+  against, which painting or journal places it) and the sources. These notes — 320 figures in 19 scenes — were in the data and
+  nowhere on the screen. The cursor turns to a hand over a figure; Esc or a touch on the floor puts the card away; a thing
+  under the touch comes first; a figure behind a wall is not found; with a thing in hand the people are left alone. Nothing
+  stops: the scene's clock and the figures go on. **A battlefield:** the soldier under a touch gives his card whether the
+  battle's clock is held or runs (`view.ts`: it was only when held). A town's street life had its cards already (`life.pick`).
+  **Code:** `field3d/room/who.ts` — `postOf` (a figure at a second: a post of its height where `gait.ts placeAt` puts it; lower
+  when seated, at the oars, on its knees), `meets` (a ray and the post: its side, or its crown from above), `figureAt` (the
+  first one within reach and nearer than a wall); `room/index.ts` casts the ray, `room/ui.ts` `showFigure` / `hideFigure`.
+  `tests/who.test.ts` (5): the body and not the air beside it, the nearer of two, reach, walls, rooms, a seated figure, a look
+  from a flight, a walker followed second by second — and every figure of every scene is found from two metres and has its
+  words and its ground.
+  **Checked:** tsc; vitest 1215 (1218 on the merge base); pack; walk clean (14 steps, first screen 1468 KB). In a browser at
+  1920×1080: «Фили» — Ermolov, Barclay and Uvarov found by the pointer, the sheet with the reconstruction mark, the ground
+  after Viskovatov's plate and three sources; Esc closes it. Borodino at ×1 — a touch on a man of Gorchakov's detachment: who,
+  strength, officers, the plate of his dress, his musket; the clock went on (21613 → 21616 s). No page errors.
+  **Found on the way:** 83 of the 320 captions are three words («Его собеседник.», «Уваров.») and a rank of eight shares one —
+  B-41 (content of the cards, lane B).
 - **23 Dec 2026: ChronoGlobe — schema 2.5, quotes in Spanish and Swedish (the author's decision; lane C, Claude).** `18e68a34`
   (docs `9056d874`). `core/validate.ts`, `types/chronoglobe.ts`, `core/load.ts`: excerpt `lang` adds `es`, `sv`; versions 2.0–2.5; the
   1812 cartridge is 2.5 (the only one). The five quotes held in `data/research/v76/rule_of_three_1812.json` are in the grid (Mesonero
