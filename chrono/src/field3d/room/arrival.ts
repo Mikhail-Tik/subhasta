@@ -190,7 +190,7 @@ export function planArrival(scene: RoomScene, target: string, reduced = false): 
   /* the walk in from the door keeps a step's width from everyone standing or sitting in its rooms (board A-17): the eye never goes
      through a person's head on its way to the first pose */
   const rooms = new Set(chain.slice(1).map((r) => r.id));
-  const still = (scene.people ?? []).filter((f) => rooms.has(f.space) && !f.path?.length);
+  const still = [...(scene.people ?? []).filter((f) => rooms.has(f.space) && !f.path?.length), ...postsOf(scene, chain.slice(1))];
   /* a leg that crosses a threshold stays straight: bent, it would cut the door's jamb */
   const through = new Set(crossings.map((c) => c.at - 1));
   for (let i = 0; i < after.length; i++) if (!through.has(i)) after[i] = { ...after[i]!, path: around(after[i]!.path, still, scene) };
@@ -224,14 +224,15 @@ export function around(path: [P3, P3, P3, P3], people: readonly Figure[], scene?
     const sp = scene?.spaces.find((s) => s.id === f.space);
     return sp ? sp.bounds : null;
   };
-  for (let pass = 0; pass < 6; pass++) {
-    let worst: { f: Figure; d: number; u: number; x: number; z: number } | null = null;
+  for (let pass = 0; pass < 16; pass++) {
+    let worst: { f: Figure; d: number; u: number; x: number; z: number; r: number } | null = null;
     for (let k = 2; k <= 46; k++) {
       const u = k / 48, [x, y, z] = bez(out, u);
       for (const f of people) {
         if (y > (f.height ?? 1.75) + 0.25) continue;
         const d = Math.hypot(x - f.at[0], z - f.at[1]);
-        if (d < PERSON_CLEAR && (!worst || d < worst.d)) worst = { f, d, u, x, z };
+        const r = PERSON_CLEAR + ((f as Figure & { clear?: number }).clear ?? 0);
+        if (d < r && (!worst || d - r < worst.d - worst.r)) worst = { f, d, u, x, z, r };
       }
     }
     if (!worst) break;
@@ -239,13 +240,69 @@ export function around(path: [P3, P3, P3, P3], people: readonly Figure[], scene?
     const [a, , , b] = out, lx = b[0] - a[0], lz = b[2] - a[2], len = Math.hypot(lx, lz) || 1;
     let nx = -lz / len, nz = lx / len;
     if ((worst.x - worst.f.at[0]) * nx + (worst.z - worst.f.at[1]) * nz < 0) { nx = -nx; nz = -nz; }
-    const push = (PERSON_CLEAR - worst.d + 0.15) * 1.6, bounds = within(worst.f);
+    const push = (worst.r - worst.d + 0.15) * 1.6, bounds = within(worst.f);
     for (const [i, w] of [[1, 1 - worst.u], [2, worst.u]] as const) {
       const h = out[i];
       h[0] += nx * push * (0.5 + w); h[2] += nz * push * (0.5 + w);
       if (bounds) { h[0] = clamp(h[0], bounds[0] + 0.2, bounds[1] - 0.2); h[2] = clamp(h[2], bounds[2] + 0.2, bounds[3] - 0.2); }
     }
   }
+  if (margin(out, people) >= 0) return out;
+  /* still too near (a row of columns crossed on the slant): the leg through the best of a grid of waypoints round its middle, the
+     one that keeps the widest berth of everyone and every column, inside the leg's rooms */
+  const [a, , , d] = path, lx = d[0] - a[0], lz = d[2] - a[2], len = Math.hypot(lx, lz) || 1, nx = -lz / len, nz = lx / len;
+  /* the room the leg runs in: the one that holds both its ends (a leg that crosses a threshold is never bent) */
+  const holds = (b: readonly number[], p: P3) => p[0] >= b[0]! - 0.6 && p[0] <= b[1]! + 0.6 && p[2] >= b[2]! - 0.6 && p[2] <= b[3]! + 0.6;
+  const box = scene?.spaces.filter((sp) => sp.kind === 'interior' && holds(sp.bounds, a) && holds(sp.bounds, d)).map((sp) => sp.bounds) ?? [];
+  if (scene && !box.length) return out;
+  const ok = (x: number, z: number) => !box.length || box.some((b) => x > b[0] + 0.3 && x < b[1] - 0.3 && z > b[2] + 0.3 && z < b[3] - 0.3);
+  let best = out, bestM = margin(out, people);
+  for (let t = 0.25; t <= 0.75; t += 0.05) for (let o = -4; o <= 4; o += 0.25) {
+    const w: P3 = [a[0] + lx * t + nx * o, (a[1] + d[1]) / 2 + 0.1, a[2] + lz * t + nz * o];
+    if (!ok(w[0], w[2])) continue;
+    /* a cubic whose two handles meet at q passes through w at its middle: B(½) = (a + 6q + d) / 8 */
+    const q: P3 = [(8 * w[0] - a[0] - d[0]) / 6, w[1], (8 * w[2] - a[2] - d[2]) / 6];
+    const c: [P3, P3, P3, P3] = [[...a], [...q], [...q], [...d]];
+    const m = margin(c, people);
+    if (m > bestM) { best = c; bestM = m; }
+  }
+  return best;
+}
+
+/** The narrowest berth a leg gives anyone below the eye: distance less clearance, metres (negative: too near). */
+function margin(path: [P3, P3, P3, P3], people: readonly Figure[]): number {
+  let m = Infinity;
+  for (let k = 2; k <= 46; k++) {
+    const [x, y, z] = bez(path, k / 48);
+    for (const f of people) {
+      if (y > (f.height ?? 1.75) + 0.25) continue;
+      m = Math.min(m, Math.hypot(x - f.at[0], z - f.at[1]) - PERSON_CLEAR - ((f as Figure & { clear?: number }).clear ?? 0));
+    }
+  }
+  return m;
+}
+
+/** The columns standing in the rooms the eye walks through (board A-21): a column, a slim cylinder, each column of a colonnade —
+ *  as still «figures» at their centres, their clearance grown by their radius, for `around`. */
+export function postsOf(scene: RoomScene, rooms: readonly RoomSpace[]): Figure[] {
+  const out: Figure[] = [];
+  const inRoom = (x: number, z: number) => rooms.find((r) => x > r.bounds[0] - 0.5 && x < r.bounds[1] + 0.5 && z > r.bounds[2] - 0.5 && z < r.bounds[3] + 0.5);
+  const add = (x: number, z: number, d: number, top: number, i: string) => {
+    const r = inRoom(x, z);
+    /* a column is passed closer than a person: its radius and 0.45 m (the clearance is PERSON_CLEAR + clear) */
+    if (r && top > 1.2) out.push({ id: `post-${i}`, space: r.id, pose: 'stand', at: [x, z], height: top, clear: d / 2 + 0.45 - PERSON_CLEAR } as unknown as Figure);
+  };
+  scene.fabric.parts.forEach((p, k) => {
+    const [L, H, D] = p.size;
+    if (p.kind === 'column' || (p.kind === 'cylinder' && L <= 1.6 && H > 2)) add(p.at[0], p.at[2], L, p.at[1] + H, `${k}`);
+    else if (p.kind === 'colonnade') {
+      const n = Math.max(2, p.count ?? Math.round((L - D) / (3 * D)) + 1), a = (p.turn ?? 0) * D2R, c = Math.cos(a), sn = Math.sin(a);
+      for (let i = 0; i < n; i++) {
+        const x = -L / 2 + D * 0.75 + (i * (L - 1.5 * D)) / (n - 1);
+        add(p.at[0] + x * c, p.at[2] - x * sn, D, p.at[1] + H, `${k}-${i}`);
+      }
+    }
+  });
   return out;
 }
 
