@@ -1312,7 +1312,7 @@
 - accept: подписи поля строятся из таблицы F-7; ни одна подсказка на поле не обещает клавишу, которая там занята другим.
 
 ### F-18 P1 Соседи: из сцены 1:1 видно, куда идти дальше — на землю города и в соседние сцены (хвост F-11)
-- status: claimed
+- status: done · `d2742c0` (сборка — `6db22fd`)
 - owner: codex-fable · 2026-12-23 UTC
 - branch: `codex-fable/F-18-neighbours`
 - files: `main.ts` (общий), `field3d/room/index.ts`, `field3d/room/ui.ts`, `field3d/shared/doors.ts`, `tests/doors.test.ts`

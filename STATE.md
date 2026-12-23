@@ -18,6 +18,26 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **F-18 (23 Dec 2026): neighbours — from a 1:1 scene one sees where to go on (BOARD F-18; codex-fable).** `d2742c0`, docs `6db22fd`.
+  After F-11 Moscow's ground had doors into «Фили», «Поклонная гора» and «Петровский дворец», but the way was one way: out of a
+  scene there was only the globe or the list of places. Now a scene under the open sky shows its neighbours on its horizon —
+  the places of its own year within thirty kilometres: the ground of the town it stands in, the scenes a walk or a ride away
+  — each in its true direction (the scene's `north` counted in), with the globe's own mark of a place, its name and how far it
+  is. A touch goes there under the page's haze (the address changes, `switchTo` does the rest). From Poklonnaya hill: the
+  council at Fili 970 m, Moscow 6,5 km, the Petrovsky palace 7,3 km. Under a roof, with a thing held or while the eye is still
+  coming down there are no marks; the same places stand as a list in «В это же время» — «Рядом · куда идти дальше», each with
+  its wind and distance («Москва · 6,5 км к северо-востоку»), so a keyboard and a room have the way too.
+  **Code:** `field3d/shared/doors.ts` — `neighboursOf(route, routes, placeOf, reach = 30, most = 5)`, `wayTo` (great-circle
+  kilometres and bearing), `windOf`, `neighbourLine`; `main.ts` passes them to `mountRoom` (a sixth argument); `room/index.ts`
+  projects each mark 300 m along its bearing at the eye's height every frame; `room/ui.ts` `nearby()` and the list.
+  `tests/doors.test.ts` (+4): Fili's three neighbours and their winds, the way back for every door of a ground, other years
+  and far places left out, Moscow–Petersburg 634 km to the north-west.
+  **To add a neighbour:** nothing — a stop of the same year with `at` (or a ground's centre) within 30 km is one.
+  **Checked:** tsc; vitest 1222; pack; walk clean (14 steps, first screen 1471 KB). In a browser at 1920×1080: Poklonnaya — the
+  mark «Москва 6,5 км» on the horizon at arrival, all three seen in a turn round; the list's link to Moscow opens its ground
+  (three doors there); in the hut at Fili no marks, the list has three; no page errors.
+  **Left:** a mark may stand over a wall one faces (it is a signpost, not a sight line); scenes of 1812 far from any other
+  (Tarutino, Maloyaroslavets) have no neighbour within reach.
 - **v140 (23 Dec 2026): ChronoGlobe — L-36, the cavalry of the fields near the eye** (codex-opus; code `6df47133`, docs `ee4e4a67`). The horse of the armies was
   still pipes and boxes, all of one red. It is now the living form of L-35, shared by the fields and the 1:1 scenes (`shared/form.ts`,
   `shared/horseform.ts`): one skin that turns with the neck and folds at the knee, a mane, a bridle, a shabraque, a girth and a breast strap that lie
