@@ -252,10 +252,12 @@
     "candles",
     "icons",
     "journal",
+    "kiver",
     "map",
     "musket",
     "order",
-    "pech"
+    "pech",
+    "ranets"
    ],
    "eggs": 3,
    "people": 16,

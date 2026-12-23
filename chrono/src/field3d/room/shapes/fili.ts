@@ -27,6 +27,15 @@
      crosswise and sealed, the address in two lines. «…и 29-го числа Августа имъ подписано повелѣніе Калужскому Губернатору о
      направленіи транспортовъ съ продовольствіемъ изъ Калуги на Рязанскую дорогу» (Записки А. П. Ермолова, 1865, с. 210). The
      document itself was not seen: its hand, sheet and seal are ours.
+   - fili-kiver (B-47): a grenadier's kiver of the pattern of 1 January 1812, standing on its rim: «пониже прежнихъ, съ большимъ
+     разваломъ или расширеніемъ къ верху и у боковъ вогнутые; съ мѣдною плоскою чешуею, на подвязныхъ ремняхъ» (Висковатов, ч. 10,
+     1900, с. 218); in front the brass grenade «о трехъ огняхъ» of a grenadier company (с. 211), the white cords of a private (с. 213),
+     the red pompon of the 1st grenadier company (с. 216); (1) the black horsehair plume set in, 9½ вершков high, 3¼ across at the top
+     and 1 at the foot (с. 214, 216). The kiver's height and the curve of its sides: ours (no number for 1812).
+   - fili-ranets (B-47): a private's knapsack of the 1808 regulation lying on its back: square, black leather, two whitened elk-hide
+     straps 1½ вершка wide, the manerka (water flask) tied on top in the middle with white straps (с. 210—211); (1) the flap open,
+     what it held laid out: two shirts, footcloths, the forage cap, twelve flints, three brushes, the board for the buttons, chalk
+     and blacking, a small case for thread and needles, rusks for three days (с. 211). Its measures and the flask's shape: ours.
 */
 
 import * as THREE from 'three';
@@ -405,9 +414,102 @@ export const SHAPES_FILI: Record<string, Shape> = {
     }
     return k.done();
   },
+
+  /** B-47: a grenadier's kiver of 1812 on its rim; (1) its black horsehair plume set in */
+  'fili-kiver': (s) => {
+    const k = new Kit(), H = 0.18, R0 = 0.094, R1 = 0.128;
+    const CLOTH_BLACK = 0x1d1e23, LACQUER = 0x0e0e11, PEAK = 0x26272c, RED_POMPON = 0xb0302a, CORD = 0xece6d6;
+    /* the sides drawn down in a saddle between the front and the back: the crown follows the same curve */
+    const saddle = (g: THREE.BufferGeometry) => {
+      const pos = g.getAttribute('position') as THREE.BufferAttribute;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), side = (x * x) / (x * x + z * z + 1e-9);
+        pos.setY(i, y * (1 - 0.14 * side * (y / H)));
+      }
+      g.computeVertexNormals();
+      return g;
+    };
+    const prof: THREE.Vector2[] = [];
+    for (let i = 0; i <= 8; i++) { const u = i / 8; prof.push(new THREE.Vector2(R0 + (R1 - R0) * u * u, H * u)); }
+    k.put(saddle(new THREE.LatheGeometry(prof, 32)), CLOTH_BLACK, [0, 0, 0]);
+    /* the crown of lacquered leather, closing the top along the saddle, with a band round its edge */
+    k.put(saddle(new THREE.LatheGeometry([new THREE.Vector2(R1 + 0.001, H), new THREE.Vector2(R1 * 0.6, H), new THREE.Vector2(0.001, H)], 32)), LACQUER, [0, 0, 0]);
+    const band: THREE.Vector2[] = [];
+    for (let i = 0; i <= 3; i++) { const u = 0.88 + i * 0.04; band.push(new THREE.Vector2(R0 + (R1 - R0) * u * u + 0.0015, H * u)); }
+    k.put(saddle(new THREE.LatheGeometry(band, 32)), LACQUER, [0, 0, 0]);
+    k.cyl(R0 + 0.002, R0 + 0.002, 0.014, LACQUER, [0, 0.007, 0], undefined, 32);
+    /* the peak in front, black lacquer, standing out over the rim */
+    k.put(new THREE.CircleGeometry(0.1, 20, 0, Math.PI).scale(1, 0.55, 1).rotateX(-Math.PI / 2 + 0.25), PEAK, [0, 0.014, -R0 + 0.006]);
+    /* the brass grenade with three flames on the front, the red pompon over it */
+    k.ball(0.017, BRASS, [0, 0.085, -0.104]);
+    for (const a of [-0.45, 0, 0.45]) k.put(new THREE.ConeGeometry(0.008, 0.04, 6).rotateZ(-a), BRASS, [Math.sin(a) * 0.02, 0.118, -0.106]);
+    k.put(new THREE.SphereGeometry(1, 12, 8).scale(0.02, 0.028, 0.012), RED_POMPON, [0, 0.152, -0.118]);
+    /* the white cords in two festoons over the front, the tassels at the right side */
+    for (const [r, y] of [[0.075, 0.13], [0.06, 0.122]] as const) k.arc(r, 0.0025, CORD, [0, y, -0.1], [0, 0, Math.PI], Math.PI, 4, 20);
+    for (const dy of [0, -0.03]) k.put(new THREE.ConeGeometry(0.008, 0.03, 8), CORD, [0.118, 0.09 + dy, -0.02]);
+    /* the flat brass chin scales on their straps, hanging at the sides */
+    for (const side of [-1, 1]) for (let i = 0; i < 9; i++) k.box(0.004, 0.012, 0.016, BRASS, [side * (R0 + 0.004 + i * 0.0006), 0.112 - i * 0.011, 0.004], [0, 0, side * 0.05]);
+    if (s) {
+      /* the plume: black horsehair, 9½ вершков, a vershok at the foot and 3¼ at the top */
+      k.lathe([[0.001, 0], [0.022, 0.02], [0.03, 0.15], [0.05, 0.3], [0.07, 0.4], [0.05, 0.42], [0.001, 0.425]], 0x0e0e10, [0, H * 0.9, -0.09], 0, 16);
+      for (let i = 0; i < 14; i++) { const a = (i / 14) * Math.PI * 2; k.stick([0, H * 0.9 + 0.35, -0.09], [0.075 * Math.cos(a), H * 0.9 + 0.41, -0.09 + 0.075 * Math.sin(a)], 0.004, 0.001, 0x1a1a1e, 4); }
+    }
+    return k.done();
+  },
+
+  /** B-47: a private's knapsack of 1808 standing on the floor, the manerka tied on top; (1) the flap open, what it held laid out */
+  'fili-ranets': (s) => {
+    const k = new Kit(), W = 0.36, H = 0.34, D = 0.13;
+    const LEATHER = 0x1b1a1e, FLAP = 0x242226, EDGE = 0x3a3634, STRAP = 0xe8e2d2, TIN = 0x7f817c, SHIRT = 0xece6d8, RUSK = 0xa8763a, FLINT = 0x6a6a68;
+    k.bevel(W, H, D, 0.018, LEATHER, [0, H / 2, 0]);
+    /* the two whitened elk-hide shoulder straps, 1½ вершка wide, down the back from its top edge, buckled near the foot */
+    for (const x of [-0.1, 0.1]) {
+      k.box(0.067, H * 0.88, 0.006, STRAP, [x, H * 0.52, D / 2 + 0.004]);
+      k.box(0.067, 0.006, D * 0.3, STRAP, [x, H + 0.011, D / 2 - D * 0.15]);
+      k.box(0.05, 0.03, 0.008, BRASS, [x, 0.07, D / 2 + 0.008]).box(0.008, 0.03, 0.01, BRASS, [x, 0.07, D / 2 + 0.01]);
+    }
+    /* stitched edges of the leather, a shade lighter */
+    for (const x of [-W / 2, W / 2]) for (const z of [-D / 2, D / 2]) k.box(0.006, H - 0.02, 0.006, EDGE, [x, H / 2, z]);
+    /* the manerka: a flat flask of tin with a neck and a wooden stopper, lying across the top, tied with two white straps */
+    const flask = (at: [number, number, number], turn?: [number, number, number]) => k.group((g) => {
+      g.put(new THREE.SphereGeometry(1, 16, 10).scale(0.1, 0.034, 0.055), TIN, [0, 0.034, 0]);
+      g.cyl(0.012, 0.012, 0.03, TIN, [0.11, 0.034, 0], [0, 0, Math.PI / 2], 10);
+      g.cyl(0.013, 0.013, 0.016, 0x6a4a2e, [0.132, 0.034, 0], [0, 0, Math.PI / 2], 10);
+    }, at, turn);
+    if (!s) {
+      /* the flap over the top and the front, piped at its edge, two black closing straps with brass buckles */
+      k.box(W + 0.012, 0.008, D + 0.012, FLAP, [0, H + 0.004, 0]);
+      k.box(W + 0.012, H * 0.72, 0.008, FLAP, [0, H - H * 0.36, -D / 2 - 0.005]);
+      k.box(W + 0.014, 0.008, 0.01, EDGE, [0, H * 0.28, -D / 2 - 0.006]);
+      for (const x of [-0.11, 0.11]) {
+        k.box(0.028, 0.11, 0.004, LEATHER, [x, H * 0.24, -D / 2 - 0.011]);
+        k.box(0.034, 0.022, 0.006, BRASS, [x, H * 0.2, -D / 2 - 0.013]).box(0.004, 0.022, 0.008, BRASS, [x, H * 0.2, -D / 2 - 0.015]);
+      }
+      flask([0, H + 0.008, -0.005]);
+      for (const x of [-0.05, 0.05]) k.arc(0.058, 0.004, STRAP, [x, H + 0.02, -0.005], [0, Math.PI / 2, 0], Math.PI, 4, 14);
+      return k.done();
+    }
+    /* open: the flap thrown back down the back, the inside showing the shirts on top; the flask set down beside */
+    k.box(W + 0.012, 0.008, D * 0.5, FLAP, [0, H + 0.004, D / 2 + 0.03], [0.5, 0, 0]);
+    k.box(W + 0.012, H * 0.72, 0.008, FLAP, [0, H * 0.62, D / 2 + 0.07], [0.12, 0, 0]);
+    k.box(W - 0.03, 0.004, D - 0.03, 0x0b0a0c, [0, H + 0.002, 0]).box(W - 0.06, 0.02, D - 0.05, SHIRT, [0, H + 0.008, 0]);
+    flask([0.32, 0, 0], [0, 0.6, 0]);
+    /* what the regulation put in it, laid out in front: two shirts, footcloths, the forage cap, the board for the buttons, three brushes */
+    for (let i = 0; i < 2; i++) k.box(0.16, 0.024, 0.12, SHIRT, [-0.1, 0.012 + i * 0.024, -D / 2 - 0.12], [0, i * 0.12, 0]);
+    k.box(0.14, 0.014, 0.1, 0xd8cfb8, [0.09, 0.007, -D / 2 - 0.12]);
+    k.cyl(0.055, 0.06, 0.04, 0x2f4a30, [0.09, 0.034, -D / 2 - 0.12], undefined, 18).cyl(0.06, 0.06, 0.008, 0xa8302a, [0.09, 0.018, -D / 2 - 0.12], undefined, 18);
+    k.box(0.12, 0.006, 0.025, 0x8a6a45, [0.22, 0.003, -D / 2 - 0.2]);
+    for (let i = 0; i < 3; i++) { k.box(0.08, 0.014, 0.03, 0x7a5232, [-0.15 + i * 0.09, 0.007, -D / 2 - 0.26]); k.box(0.07, 0.012, 0.024, 0x2a2420, [-0.15 + i * 0.09, 0.02, -D / 2 - 0.26]); }
+    /* twelve flints, chalk and blacking, the case for thread and needles, rusks for three days */
+    for (let i = 0; i < 12; i++) k.box(0.018, 0.01, 0.022, FLINT, [0.13 + (i % 6) * 0.026, 0.005, -D / 2 - 0.27 - Math.floor(i / 6) * 0.03], [0, i * 0.5, 0]);
+    k.cyl(0.02, 0.02, 0.02, 0xe8e4da, [-0.25, 0.01, -D / 2 - 0.19], undefined, 12).cyl(0.022, 0.022, 0.016, 0x101010, [-0.25, 0.008, -D / 2 - 0.24], undefined, 12);
+    k.box(0.09, 0.03, 0.05, 0x5a3520, [0.2, 0.015, -D / 2 - 0.1]);
+    for (let i = 0; i < 9; i++) k.box(0.035, 0.022, 0.025, RUSK, [-0.04 + (i % 3) * 0.04, 0.011 + Math.floor(i / 3) * 0.022, -D / 2 - 0.34 + (i % 2) * 0.03], [0, i * 0.3, 0]);
+    return k.done();
+  },
 };
 
 export const FEEL_FILI: Record<string, Feel> = {
-  'fili-order': 'paper', 'fili-map': 'paper', 'fili-journal': 'paper', 'fili-candles': 'metal', 'fili-icons': 'wood', 'fili-pech': 'clay',
+  'fili-order': 'paper', 'fili-kiver': 'cloth', 'fili-ranets': 'cloth', 'fili-map': 'paper', 'fili-journal': 'paper', 'fili-candles': 'metal', 'fili-icons': 'wood', 'fili-pech': 'clay',
   'fili-musket': 'metal', 'fili-bicorne': 'cloth', 'fili-afisha': 'paper',
 };
