@@ -141,12 +141,13 @@ describe('the historical people of all the scenes', () => {
       expect(Math.hypot(...la.map((x, k) => x - lb[k]!)), `${a.id} and ${b.id}`).toBeGreaterThan(0.45);
     }
   });
-  it('every named person of the revolution\'s scenes has a record: the ministers at the Winter Palace, the Ipatiev house, Pskov, the station', async () => {
+  it('every named person of the revolution\'s scenes has a record: the ministers at the Winter Palace, the Ipatiev house, Pskov, the station, the First Duma', async () => {
     const named: Record<string, string[]> = {
       'winter-palace-1917': ['antonov', 'chudnovsky', 'konovalov', 'malyantovich', 'kartashev', 'kishkin', 'nikitin', 'maslov', 'liverovsky', 'tretyakov', 'bernatsky', 'verderevsky', 'tereshchenko', 'gvozdev', 'palchinsky'],
       'ipatiev-1918': ['botkin', 'trupp', 'demidova', 'kharitonov', 'sednev'],
       'pskov-1917': ['guchkov', 'shulgin', 'naryshkin'],
       'finland-station-1917': ['chkheidze', 'sukhanov'],
+      'tauride-duma-1906': ['muromtsev', 'petrunkevich', 'onipko', 'kokovtsov'],
     };
     for (const [scene, ids] of Object.entries(named)) {
       const here = new Set(((await ROOM_SCENES[scene]!()).people ?? []).map((f) => f.id));

@@ -72,6 +72,8 @@ const SOK = 'Н. А. Соколов. Убийство царской семьи.
 const SOK_URL = 'https://archive.org/details/B-001-026-956-ALL';
 const SHUL = 'В. В. Шульгин. Дни. Л.: Прибой, 1925';
 const SHUL_URL = 'https://archive.org/details/shulginvvdnizapiskil192590';
+const DUMA1906 = 'Члены Государственной думы (портреты и биографии). Первый созыв. Сост. М. М. Боиович. М.: Т-во И. Д. Сытина, 1906';
+const DUMA1906_URL = 'https://archive.org/details/chlenygosudarstvennojdumy38';
 const CONSTANT = 'Констан (L. Constant Wairy). Mémoires. Paris, 1830; по картриджу 1812 г.';
 
 export const LIKENESSES: readonly Likeness[] = [
@@ -500,8 +502,8 @@ export const LIKENESSES: readonly Likeness[] = [
   {
     id: 'liverovsky', name: 'А. В. Ливеровский', born: 1867, seen: 1917, died: 1951, height: 1.78, stout: 0.3,
     face: { wide: 1.01, long: 1.02, jaw: 1.02, chin: 0.1, noseLen: 1, hook: 0.05, noseW: 1.05, bulb: 0.25, lips: 0.95, mouth: 1, eyeSize: 0.94, lid: 0.45, browH: 0.05, browThick: 1.15, forehead: 0.8, cheek: 0.2, jowl: 0.25 },
-    hair: { colour: 0x6a6258, grey: 0.75, bald: 0.6, temple: 0.55, volume: 0.05 },
-    beard: { len: 0.025, thick: 0.9, span: 0.95, spread: 0.3 },
+    hair: { colour: 0x6a6258, grey: 0.75, bald: 0.15, temple: 0.3, volume: 0.45, curl: 0.35 },
+    beard: { len: 0.035, thick: 0.9, span: 0.95, spread: 0.5 },
     moustache: { k: 1.05, thick: 1 },
     basis: 'Внешности Ливеровского очевидцы ночи не описывают. Облик — реконструкция, возраст — по году рождения.',
     sources: [{ kind: 'words', text: `${MAL}, с. 116`, url: MAL_URL, grade: 'S' }],
@@ -650,6 +652,51 @@ export const LIKENESSES: readonly Likeness[] = [
     hair: { colour: 0x2e241a, volume: 0.45, part: 0.7, temple: 0.2 },
     basis: 'По Шульгину: «сухой, маленький, бритый, с лицом, как бывает у куплетистов скверных шантанов». Черты — реконструкция по этим словам.',
     sources: [{ kind: 'words', text: `${SHUL}, с. 119`, url: SHUL_URL, grade: 'S' }],
+  },
+  /* the Tauride Palace, 27 April 1906: the album of the First Duma's members (Moscow: Sytin, 1906) printed a photograph of each */
+  {
+    id: 'muromtsev', name: 'С. А. Муромцев', born: 1850, seen: 1906, died: 1910, height: 1.78, stout: 0.2,
+    /* white hair brushed back from a high brow, spectacles, a long straight nose, a full grey beard to a point and a grey moustache */
+    face: { wide: 0.98, long: 1.05, jaw: 1, chin: 0.1, noseLen: 1.08, hook: 0.1, noseW: 1.02, lips: 0.9, mouth: 0.98, eyeSize: 0.96, lid: 0.4, browH: -0.1, browThick: 1.15, forehead: 0.8, cheek: 0.2 },
+    hair: { colour: 0xcfcac0, grey: 0.9, temple: 0.5, volume: 0.35, part: 0 },
+    beard: { len: 0.04, colour: 0xc8c2b6, thick: 0.95, span: 0.95, point: 0.45 },
+    moustache: { k: 1.1, thick: 1.1, droop: 0.35 },
+    pinceNez: true,
+    basis: 'По снимку в альбоме «Члены Государственной думы» (1906): седые волосы назад, очки, прямой длинный нос, седая борода клином. Очки показаны пенсне: другой оправы в модели пока нет.',
+    sources: [{ kind: 'photo', text: `${DUMA1906}, с. 187`, url: `${DUMA1906_URL}/page/n224/mode/1up`, grade: 'V' }],
+  },
+  {
+    id: 'petrunkevich', name: 'И. И. Петрункевич', born: 1844, seen: 1906, died: 1928, height: 1.74, stout: 0.55,
+    /* a broad heavy face, white hair standing up and back, small spectacles, a white moustache and a short white beard on the chin */
+    face: { wide: 1.09, long: 0.98, jaw: 1.08, chin: -0.05, noseLen: 0.98, hook: 0, noseW: 1.1, bulb: 0.35, lips: 1, mouth: 1.02, eyeSize: 0.92, lid: 0.5, browH: 0.05, browThick: 1.1, forehead: 0.6, cheek: 0.15, jowl: 0.6, chin2: 0.3 },
+    hair: { colour: 0xe0dcd2, grey: 1, volume: 0.6, temple: 0.25, curl: 0.2 },
+    beard: { len: 0.012, colour: 0xdcd8ce, thick: 0.8, span: 0.62, point: 0.3 },
+    moustache: { k: 1.1, thick: 1.05, droop: 0.2 },
+    pinceNez: true,
+    basis: 'По снимку в альбоме «Члены Государственной думы» (1906): широкое тяжёлое лицо, белые волосы вверх и назад, очки, белые усы и короткая бородка.',
+    sources: [{ kind: 'photo', text: `${DUMA1906}, с. 354`, url: `${DUMA1906_URL}/page/n389/mode/1up`, grade: 'V' }],
+  },
+  {
+    id: 'onipko', name: 'Ф. М. Онипко', born: 1879, seen: 1906, died: 1938, height: 1.86, stout: 0.1,
+    /* young; thick dark hair thrown up and back in a wave; a strong jaw; shaven but for a thin moustache */
+    face: { wide: 1.01, long: 1.03, jaw: 1.09, chin: 0.25, noseLen: 1, hook: 0.1, noseW: 1.02, lips: 0.95, mouth: 1, eyeSize: 0.98, lid: 0.35, browH: -0.2, browThick: 1.2, forehead: 0.35, cheek: 0.45 },
+    hair: { colour: 0x2a2018, volume: 0.95, curl: 0.5, temple: 0, fringe: 0 },
+    moustache: { k: 0.8, thick: 0.55, droop: 0.1 },
+    basis: 'По снимку в альбоме «Члены Государственной думы» (1906): молод, густые тёмные волосы волной вверх, сильная челюсть. Высокий рост — по воспоминаниям В. Н. Коковцова.',
+    sources: [
+      { kind: 'photo', text: `${DUMA1906}, с. 331`, url: `${DUMA1906_URL}/page/n366/mode/1up`, grade: 'V' },
+      { kind: 'words', text: 'В. Н. Коковцов. Из моего прошлого. Т. I. Париж, 1933, с. 173, по выписке сцены «Первая Дума» (tauride-duma-1906)', grade: 'S' },
+    ],
+  },
+  {
+    id: 'kokovtsov', name: 'В. Н. Коковцов', born: 1853, seen: 1906, died: 1943, height: 1.78, stout: 0.25,
+    /* a high brow, the hair cut short and brushed back; a full moustache and a short full beard going grey; calm eyes under heavy lids */
+    face: { wide: 1, long: 1.04, jaw: 1.02, chin: 0, noseLen: 1.03, hook: 0.05, noseW: 1.04, lips: 0.95, mouth: 1, eyeSize: 0.95, lid: 0.5, browH: 0.15, browThick: 1, forehead: 0.9, cheek: 0.15, jowl: 0.2 },
+    hair: { colour: 0x6a645c, grey: 0.5, bald: 0.35, temple: 0.55, volume: 0.15 },
+    beard: { len: 0.025, colour: 0x8a847a, thick: 1, span: 0.92, point: 0.2 },
+    moustache: { k: 1.1, thick: 1.15, droop: 0.3 },
+    basis: 'По снимку Bain News Service (около 1910—1915, Библиотека Конгресса): высокий лоб, волосы назад, полные усы и короткая борода с проседью. В 1906 году седины меньше.',
+    sources: [{ kind: 'photo', text: 'M. Kokovsoff, ок. 1910–1915; Bain News Service; Library of Congress, LC-B2- 2584-11 [P&P] (no known restrictions)', url: 'https://www.loc.gov/item/2014691689/', grade: 'S' }],
   },
 ];
 
