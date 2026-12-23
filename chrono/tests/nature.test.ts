@@ -4,6 +4,7 @@ import type { Clutter, Grove, Road, RoomScene, Tree, Water } from '../src/types/
 import {
   buildGroves, buildOutdoors, buildSmoke, buildWater, foamAt, placeGrove, seasonOf, seedOf, shoreDistance, treeGeometry, TREE_HEIGHT, windOf,
 } from '../src/field3d/room/nature';
+import { leafSheet, TILES } from '../src/field3d/room/leaves';
 import { buildClutter, buildRoads, CLUTTER, roadColumns, roadFrames, roadRibbon } from '../src/field3d/room/streets';
 
 const note = { text: 'test', provenance: [], evidence: 'reconstruction' as const, basis: 'test' };
@@ -83,6 +84,27 @@ describe('groves: seasons and trees', () => {
       expect(tris(g)).toBeLessThan(2600);
       g.dispose();
     }
+  });
+  it('BOARD L-47: a bare tree is limbs and fine twigs, with no solid lumps, and fills the outline its leaves had', () => {
+    for (const tree of ['oak', 'lime', 'apple', 'birch', 'willow', 'poplar', 'shrub'] as const) {
+      const g = treeGeometry(tree, 'bare', 11), full = treeGeometry(tree, 'leaf', 7), leaf = g.getAttribute('leaf'), card = g.getAttribute('card'), first = TILES.twigs / Object.keys(TILES).length;
+      let twigs = 0, lumps = 0;
+      for (let i = 0; i < leaf.count; i++) if (leaf.getX(i) > 0) { if (card.getX(i) > first) twigs++; else lumps++; }
+      expect(lumps, tree).toBe(0); expect(twigs / 6, tree).toBeGreaterThan(15);
+      g.computeBoundingBox(); full.computeBoundingBox();
+      const wide = (b: THREE.Box3): number => b.max.x - b.min.x;
+      expect(wide(g.boundingBox!) / wide(full.boundingBox!), tree).toBeGreaterThan(0.6); expect(wide(g.boundingBox!) / wide(full.boundingBox!), tree).toBeLessThan(1.25);
+      g.dispose(); full.dispose();
+    }
+  });
+  it('the sky shows through the painted twigs: they cover a part of their card, never most of it', () => {
+    const { map, drop } = leafSheet(), { width, height } = map.image, data = map.image.data as Uint8Array, side = width / Object.keys(TILES).length;
+    for (const tile of ['twigs', 'withes'] as const) {
+      let on = 0;
+      for (let y = 0; y < height; y++) for (let x = 0; x < side; x++) if (data[(y * width + TILES[tile] * side + x) * 4 + 3]! > 127) on++;
+      expect(on / (side * height), tile).toBeGreaterThan(0.06); expect(on / (side * height), tile).toBeLessThan(0.4);
+    }
+    drop();
   });
   it('one instanced draw a kind, the same trees on every build', () => {
     const groves: Grove[] = [

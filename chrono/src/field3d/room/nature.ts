@@ -114,7 +114,7 @@ class TreeKit {
     this.add(g, colour, colour, 0);
   }
   /** cards of leaves: each a square of the sheet's tile at its place, its up and its right given, the foliage's light from the crown */
-  private cards(list: { at: THREE.Vector3; x: THREE.Vector3; y: THREE.Vector3 }[], tile: Tile, colour: number, fall: number, crown: THREE.Vector3, sway: number | undefined, tone: (i: number) => number) {
+  private cards(list: { at: THREE.Vector3; x: THREE.Vector3; y: THREE.Vector3 }[], tile: Tile, colour: number, fall: number, crown: THREE.Vector3, sway: number | undefined, tone: (i: number) => number, leaf = 1) {
     list.forEach((k, i) => {
       const g = new THREE.BufferGeometry(), p: number[] = [], uv: number[] = [];
       for (const [u, v] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]] as const) {
@@ -122,8 +122,24 @@ class TreeKit {
         p.push(q.x, q.y, q.z); uv.push(...onSheet(tile, u, v));
       }
       g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('card', new THREE.Float32BufferAttribute(uv, 2));
-      this.add(g, colour, fall, 1, crown, sway, tone(i));
+      this.add(g, colour, fall, leaf, crown, sway, tone(i));
     });
+  }
+  /** bare twigs: `n` cards of a spray growing from `a` along `dir`, `len` long, turned about it like the leaves of a book (stiffer than leaves) */
+  spray(a: V3, dir: THREE.Vector3, len: number, n: number, turn: number, colour: number, crown: V3) {
+    const y = dir.clone().normalize(), x0 = new THREE.Vector3(0, 1, 0).cross(y); if (x0.lengthSq() < 1e-3) x0.set(1, 0, 0); x0.normalize();
+    const z0 = y.clone().cross(x0), at = new THREE.Vector3(...a).addScaledVector(y, len / 2);
+    this.cards(Array.from({ length: n }, (_, i) => {
+      const b = turn + (i / n) * Math.PI;
+      return { at, x: x0.clone().multiplyScalar(Math.cos(b)).addScaledVector(z0, Math.sin(b)).multiplyScalar(len * 0.46), y: y.clone().multiplyScalar(len / 2) };
+    }), 'twigs', colour, colour, new THREE.Vector3(...crown), undefined, (i) => 0.95 + 0.1 * (i % 2), 0.55);
+  }
+  /** withes: the hanging twigs of a birch or a willow, two cards one across the other */
+  withes(top: V3, w: number, len: number, turn: number, colour: number, crown: V3, sway: number) {
+    this.cards([0, 1].map((i) => {
+      const a = turn + i * 1.4, x = new THREE.Vector3(Math.cos(a), 0, Math.sin(a)).multiplyScalar(w / 2);
+      return { at: new THREE.Vector3(top[0], top[1] - len / 2, top[2]), x, y: new THREE.Vector3(0, len / 2, 0) };
+    }), 'withes', colour, colour, new THREE.Vector3(...crown), sway, (i) => 0.95 + 0.1 * i, 0.55);
   }
   /** a clump of foliage: cards of leaves over a rounded mass, turned every way so that its edge is leaves against the sky, about a dark
    *  middle that keeps the light from falling through; a clump of a few centimetres (an apple, a reed's plume) is a small solid */
@@ -241,7 +257,45 @@ class TreeKit {
 }
 
 const up = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z).normalize();
-/** a broadleaf: a trunk, limbs forking out from its top, clumps at their ends in leaf, more and finer twigs and a thin haze bare */
+/** A tree without its leaves: the trunk runs on through the crown as a leader, the limbs leave it one above another and fill the shape
+ *  the leaves had (`crown`: the middle's height, the half breadth, the half height), each with its side branches, and fine twigs at every
+ *  end, through which the sky shows. `rise` — how steeply a limb leaves; `bend` — whether its end turns up (> 0) or hangs (< 0). */
+function bareTree(k: TreeKit, r: () => number, o: {
+  from: V3; radius: number; bark: number; twig: number; limbs: number; first: number; rise: number; bend: number; crown: [number, number, number]; leader?: boolean; hang?: number;
+}): void {
+  const [cy, rx, ry] = o.crown, [x0, , z0] = o.from, top = cy + ry * 0.86, heart: V3 = [x0, cy - ry * 0.15, z0];
+  const axis = (y: number): V3 => { const u = (y - o.from[1]) / (top - o.from[1]); return [x0 + 0.5 * o.radius * Math.sin(u * 5), y, z0 + 0.5 * o.radius * Math.sin(u * 4 + 1)]; };
+  const thick = (y: number): number => Math.max(0.025, o.radius * (1 - (y - o.from[1]) / (top - o.from[1])) ** 0.8);
+  if (o.leader ?? true) for (let i = 0, n = 5; i < n; i++) {
+    const y0 = o.from[1] + ((top - o.from[1]) * i) / n, y1 = o.from[1] + ((top - o.from[1]) * (i + 1)) / n;
+    k.limb(axis(y0), axis(y1), thick(y0), thick(y1), o.bark, i < 2 ? 7 : 5);
+  }
+  k.spray(axis(top - 0.4), new THREE.Vector3(0, 1, 0), ry * 0.3, 3, r() * TAU, o.twig, heart);
+  for (let i = 0; i < o.limbs; i++) {
+    const u = (i + 0.5 * r()) / o.limbs, y = o.first + (top - 0.6 - o.first) * u, a = i * 2.39996 + 0.7 * r(), from = axis(y);
+    /* as far as the crown's outline at the height the limb ends */
+    const tan = o.rise * (0.8 + 0.4 * r()), reach = (() => { let d = 0.5; while (d < rx && ((y + d * tan - cy) / ry) ** 2 + (d / rx) ** 2 < 0.8) d += 0.15; return d; })();
+    const out = up(Math.cos(a), tan, Math.sin(a)), len = Math.max(0.12 * ry, (reach / Math.hypot(out.x, out.z)) * (0.8 + 0.2 * r())), rad = Math.min(thick(y) * 0.6, 0.014 + 0.021 * len);
+    const elbow: V3 = [from[0] + out.x * len * 0.5, from[1] + out.y * len * 0.5, from[2] + out.z * len * 0.5], on = out.clone().add(new THREE.Vector3(0, o.bend, 0)).normalize();
+    const end: V3 = [elbow[0] + on.x * len * 0.42, elbow[1] + on.y * len * 0.42, elbow[2] + on.z * len * 0.42];
+    k.limb(from, elbow, rad, rad * 0.7, o.bark, rad > 0.06 ? 5 : 4); k.limb(elbow, end, rad * 0.7, rad * 0.35, o.bark, 4);
+    k.spray(end, on, len * 0.34 + 0.05 * ry, 3, r() * TAU, o.twig, heart);
+    /* the side branches: two from the limb's middle, one from nearer its end, to either side in turn */
+    const across = new THREE.Vector3(-Math.sin(a), 0, Math.cos(a));
+    for (let j = 0; j < 3; j++) {
+      const f = [0.42, 0.62, 0.9][j]!, s = (i + j) % 2 ? 1 : -1, lower = f < 0.5, p0 = lower ? from : elbow, p1 = lower ? elbow : end, g = lower ? f / 0.5 : (f - 0.5) / 0.5;
+      const b: V3 = [p0[0] + (p1[0] - p0[0]) * g, p0[1] + (p1[1] - p0[1]) * g, p0[2] + (p1[2] - p0[2]) * g];
+      const d = (lower ? out : on).clone().addScaledVector(across, s * (0.75 + 0.4 * r())).add(new THREE.Vector3(0, o.bend * 0.5 + 0.35 * (r() - 0.4), 0)).normalize(), l = len * (0.36 - 0.07 * j) * (0.8 + 0.4 * r());
+      const e: V3 = [b[0] + d.x * l, b[1] + d.y * l, b[2] + d.z * l];
+      k.limb(b, e, rad * 0.42, rad * 0.2, o.bark, 3);
+      k.spray([b[0] + d.x * l * 0.45, b[1] + d.y * l * 0.45, b[2] + d.z * l * 0.45], d, l * 0.95 + 0.03 * ry, 2, r() * TAU, o.twig, heart);
+      if (o.hang && j === 1 + (i % 2)) k.withes(e, 0.9 + 0.3 * o.hang, o.hang * (0.75 + 0.5 * r()), r() * TAU, o.twig, heart, 0.45);
+    }
+    if (o.hang) k.withes(end, 1 + 0.3 * o.hang, o.hang * (0.8 + 0.5 * r()), r() * TAU, o.twig, heart, 0.5);
+  }
+}
+
+/** a broadleaf: a trunk, limbs forking out from its top, clumps at their ends in leaf; bare, its limbs and twigs in the same outline */
 function broadleaf(k: TreeKit, r: () => number, s: Season, o: {
   trunk: number; radius: number; bark: number; limbs: number; limbLen: number; rise: number; depth: number; spread: number; lift: number;
   sy: number; leaf: [number, number]; lean?: number;
@@ -251,17 +305,17 @@ function broadleaf(k: TreeKit, r: () => number, s: Season, o: {
   const lean = o.lean ?? 0.04;
   const top: V3 = [lean * o.trunk, o.trunk, 0];
   k.limb([0, 0, 0], top, o.radius, o.radius * 0.8, o.bark, 8);
-  const tips: V3[] = [], bare = s === 'bare';
-  for (let i = 0; i < o.limbs; i++) {
-    const a = (i / o.limbs) * TAU + r() * 0.8;
-    /* bare, the limbs reach where the crown's clumps did */
-    k.branch(r, top, up(Math.cos(a), o.rise * (bare ? 1.4 : 1), Math.sin(a)), o.limbLen * (bare ? 1.3 : 0.72), o.radius * 0.55, o.depth + (bare ? 1 : 0), o.bark, { spread: o.spread, up: o.lift + (bare ? 0.2 : 0) }, tips);
-  }
-  const [summer, fall] = o.leaf;
-  if (bare) {
-    /* bare: the limbs and the twigs alone (an opaque haze would read as lumps) */
+  if (s === 'bare') {
+    const [cy, rx, ry] = o.crown;
+    bareTree(k, r, { from: top, radius: o.radius * 0.8, bark: o.bark, twig: o.bark, limbs: o.limbs * 3, first: o.trunk * 0.94, rise: o.rise * 0.8, bend: o.lift * 0.9, crown: [cy, rx, ry] });
     return;
   }
+  const tips: V3[] = [];
+  for (let i = 0; i < o.limbs; i++) {
+    const a = (i / o.limbs) * TAU + r() * 0.8;
+    k.branch(r, top, up(Math.cos(a), o.rise, Math.sin(a)), o.limbLen * 0.72, o.radius * 0.55, o.depth, o.bark, { spread: o.spread, up: o.lift }, tips);
+  }
+  const [summer, fall] = o.leaf;
   dome(k, r, o.crown, [lean * o.trunk * 1.5, 0], o.sy, summer, fall, o.tile);
 }
 
@@ -320,12 +374,16 @@ export function treeGeometry(tree: Tree, season: Season, month = 6): THREE.Buffe
         const y = 1.6 + i * 1.25 + r() * 0.5, rr = 0.2 - (y / 13) * 0.11 + 0.008;
         k.limb([0.15 * (y / 13), y, 0.05 * (y / 13)], [0.15 * (y / 13), y + 0.12, 0.05 * (y / 13)], rr, rr, 0x23211f, 7);
       }
+      if (s === 'bare') {
+        k.limb([0.15, 13, 0.05], [0.2, 15.2, 0.05], 0.08, 0.03, 0x8d7f76, 5);
+        bareTree(k, r, { from: [0.13, 4.6, 0.04], radius: 0.13, bark: 0x62544d, twig: 0x6b5c55, limbs: 12, first: 5.2, rise: 1.25, bend: -0.55, crown: [10.4, 2.9, 5.6], leader: false, hang: 2 });
+        break;
+      }
       const tips: V3[] = [];
       for (let i = 0; i < 5; i++) {
-        const a = (i / 5) * TAU + r(), y0 = 6.5 + i * (s === 'bare' ? 1.3 : 1);
-        k.branch(r, [0.1, y0, 0], up(Math.cos(a), 0.9, Math.sin(a)), s === 'bare' ? 2.4 : 1.35, 0.08, s === 'bare' ? 2 : 1, 0x6a4f48, { spread: 0.5, up: -0.05 }, tips);
+        const a = (i / 5) * TAU + r(), y0 = 6.5 + i;
+        k.branch(r, [0.1, y0, 0], up(Math.cos(a), 0.9, Math.sin(a)), 1.35, 0.08, 1, 0x6a4f48, { spread: 0.5, up: -0.05 }, tips);
       }
-      if (s === 'bare') { for (const t of tips) if (r() < 0.4) k.clump(t, 0.45, 0x5e5450, 0x5e5450, { detail: 0, sy: 1.5, jitter: 0.3, crown: [0, 10, 0] }); break; }
       dome(k, r, [10, 2.9, 5.2, 13], [0.15, 0], 1.15, summer, fall, 'small');
       /* the hanging ends of the twigs */
       for (let i = 0; i < 9; i++) { const a = i * 2.39996, d = 1.5 + 1.2 * r(), y = 8 + 2.6 * r(); k.strands([0.15 + Math.cos(a) * d, y, Math.sin(a) * d], 1.3, 2.6 + r(), a, summer, fall, [0.15, y - 0.5, 0], 0.5); }
@@ -334,12 +392,12 @@ export function treeGeometry(tree: Tree, season: Season, month = 6): THREE.Buffe
     case 'willow': {
       /* a short, thick, leaning trunk; a round crown and its weeping curtain */
       k.limb([0, 0, 0], [0.6, 3.2, 0], 0.5, 0.42, 0x5a5044, 8);
+      if (s === 'bare') { bareTree(k, r, { from: [0.6, 3.2, 0], radius: 0.36, bark: 0x6b5a40, twig: 0x74684a, limbs: 13, first: 3.3, rise: 1.3, bend: -0.35, crown: [7.6, 4.6, 4.6], hang: 3.4 }); break; }
       const tips: V3[] = [];
       for (let i = 0; i < 5; i++) {
         const a = (i / 5) * TAU + r() * 0.6;
-        k.branch(r, [0.6, 3.2, 0], up(Math.cos(a), 1.4, Math.sin(a)), 3.4, 0.25, s === 'bare' ? 2 : 1, 0x6b5a40, { spread: 0.45, up: 0.2 }, tips);
+        k.branch(r, [0.6, 3.2, 0], up(Math.cos(a), 1.4, Math.sin(a)), 3.4, 0.25, 1, 0x6b5a40, { spread: 0.45, up: 0.2 }, tips);
       }
-      if (s === 'bare') { for (const t of tips) if (r() < 0.4) k.clump(t, 0.6, 0x8a7d5a, 0x8a7d5a, { detail: 0, sy: 1.6, jitter: 0.3, crown: [0.6, 8, 0] }); break; }
       for (const t of tips) k.clump(t, 2.3 + 0.5 * r(), summer, fall, { sy: 0.8, crown: [0.6, 8.5, 0], tile: 'small' });
       for (let i = 0; i < 20; i++) {
         const a = (i / 20) * TAU + r() * 0.3, d = 2.6 + r() * 2.2, top = 9.2 + r() - 0.25 * d;
@@ -351,11 +409,7 @@ export function treeGeometry(tree: Tree, season: Season, month = 6): THREE.Buffe
       /* columnar: a stack of narrow clumps close up the trunk */
       k.limb([0, 0, 0], [0, 22, 0], 0.4, 0.1, 0x5d574c, 7);
       if (s === 'bare') {
-        for (let i = 0; i < 14; i++) {
-          const y = 3 + i * 1.4, a = r() * TAU;
-          k.limb([0, y, 0], [Math.cos(a) * 1.1, y + 3.5, Math.sin(a) * 1.1], 0.06, 0.02, 0x5d574c, 4);
-        }
-        for (let i = 0; i < 5; i++) k.clump([0, 7 + i * 3.4, 0], 1.3, 0x6a6157, 0x6a6157, { detail: 0, sy: 2.2, jitter: 0.3, crown: [0, 14, 0] });
+        bareTree(k, r, { from: [0, 3, 0], radius: 0.3, bark: 0x5d574c, twig: 0x6a6157, limbs: 24, first: 3.4, rise: 3.6, bend: 0.8, crown: [13, 1.7, 10.4], leader: false });
         break;
       }
       for (let i = 0; i < 8; i++) {
@@ -404,8 +458,7 @@ export function treeGeometry(tree: Tree, season: Season, month = 6): THREE.Buffe
     }
     case 'shrub': {
       if (s === 'bare') {
-        for (let i = 0; i < 9; i++) { const a = r() * TAU, l = 0.6 + 0.6 * r(); k.limb([0, 0, 0], [Math.cos(a) * l * 0.7, 1.1 + 0.4 * r(), Math.sin(a) * l * 0.7], 0.025, 0.01, 0x5a4a3a, 4); }
-        k.clump([0, 0.8, 0], 0.7, 0x5e544b, 0x5e544b, { detail: 0, jitter: 0.4 });
+        for (let i = 0; i < 9; i++) { const a = r() * TAU, l = 0.6 + 0.6 * r(); const e: V3 = [Math.cos(a) * l * 0.7, 1.1 + 0.4 * r(), Math.sin(a) * l * 0.7]; k.limb([0, 0, 0], e, 0.025, 0.01, 0x5a4a3a, 4); k.spray([e[0] * 0.35, e[1] * 0.35, e[2] * 0.35], up(...e), 1.05, 2, a, 0x5e4f43, [0, 0.4, 0]); }
         break;
       }
       for (let i = 0; i < 5; i++) {
