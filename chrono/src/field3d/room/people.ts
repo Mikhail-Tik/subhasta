@@ -13,7 +13,8 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Dress, Figure, Holds, Pose } from '../../types/sandbox';
 import { MAX_PEOPLE } from '../../types/sandbox';
-import { gaitAt, LEG } from './gait';
+import { gaitAt, habit, LEG } from './gait';
+import { regards } from './regard';
 import { buildShade } from './shade';
 import { CLOTH_EDGE, CLOTH_METAL, CLOTH_ROUGH, CLOTH_VERTEX, clothColor, clothNormal, clothPars, FOLD, STUFF, stuffOf, type Fold, type Stuff } from './cloth';
 import { atDetail, band, beardOf, bicorne, bootTop, ear, eyes, faceOf, frontAt, furCap, hairOf, hand, head, limbOf, mantle, moustacheOf, neckband, panel, peaked, shoe, skirt, softBox, strapOn, toga, trunk, veilOf } from './figure';
@@ -61,6 +62,27 @@ interface DressSpec {
   tailSpan?: number;
   /** the colour of the shoulder straps, where it differs from the facings */
   strap?: number;
+}
+/** The years of those who wear a dress, a part of a life from … to … (0 — twenty, 1 — seventy): the hair greys and goes back from the
+ *  brow with them, the face folds, some grow stout. A dress not named here is worn by people as they were: their hair is the dress's. */
+const YEARS: Partial<Record<Dress, readonly [number, number]>> = {
+  'general-1812': [0.14, 1], 'fr-general': [0.3, 0.95], 'guard-horse-officer-1812': [0.05, 0.4], 'grenadier-1812': [0, 0.3], 'guard-horse-gunner-1812': [0, 0.3],
+  'fr-guard-grenadier': [0.2, 0.5], 'militia-1812': [0, 0.62], 'peasant-18c': [0, 0.8], 'peasant-19c': [0, 0.85], 'worker-19c': [0, 0.7], 'worker-1917': [0, 0.7],
+  'greatcoat-1917': [0, 0.4], 'suit-1917': [0.05, 0.75], 'rus-man': [0, 0.8], 'novgorod-merchant': [0.15, 0.95], 'hanse-merchant': [0.15, 0.95],
+  'roman-toga': [0.15, 0.95], 'roman-tunic': [0, 0.7], 'urartian-court': [0.15, 0.85], 'urartian-worker': [0, 0.6],
+};
+/** the salts of a person's own looks: such that in the council at Fili the elders are the grey ones (years, not likenesses; tested) */
+const SALT = { years: 5988023, stout: 211700, bald: 1340698, hair: 41, burn: 42 };
+export interface Looks { old: number; grey: number; bald: number; burn: number; stout: number; hair: number }
+/** what a person looks like beside others of the same dress: from the figure's name, so the same one is met in every scene */
+export function looksOf(fig: Pick<Figure, 'id' | 'dress'>): Looks | null {
+  const y = YEARS[fig.dress], d = DRESSES[fig.dress];
+  if (!y) return null;
+  const old = y[0] + (y[1] - y[0]) * habit(fig.id, SALT.years), grey = THREE.MathUtils.smoothstep(old, 0.4, 0.86), h = habit(fig.id, SALT.hair);
+  const hair = new THREE.Color(d.hair).lerp(new THREE.Color(h < 0.5 ? 0x1f1712 : 0x8a6a45), Math.abs(h - 0.5) * 1.1).lerp(new THREE.Color(0xb9b4ab), 0.9 * grey).getHex();
+  return { old, grey, bald: THREE.MathUtils.smoothstep(old, 0.35, 0.9) * (0.3 + 0.7 * habit(fig.id, SALT.bald)), hair,
+    burn: fig.dress.endsWith('1812') || fig.dress.startsWith('fr-') ? 0.25 + 0.75 * habit(fig.id, SALT.burn) : 0.35 * habit(fig.id, SALT.burn),
+    stout: d.extras.includes('musket') ? 0 : habit(fig.id, SALT.stout) ** 1.4 * (0.3 + 0.7 * old) };
 }
 const SKIN = 0xc99b7c, DARK = 0x24211f, LIGHT = 0xe6e0d2;
 const SILVER = 0xcfd0cc, STEEL = 0x8c8f94, WALNUT = 0x5a3a22, BRASS = 0xb89a4c, BLACK = 0x1c1a18;
@@ -257,8 +279,8 @@ function dress1812(d: DressSpec, fig: Figure, k: Tools): void {
   if (has('bullion')) for (const side of [-1, 1]) {
     /* the epaulette: the strap from the collar, the crescent and the heavy gold fringe over the shoulder */
     add(new THREE.BoxGeometry(0.1 * s, 0.01 * s, 0.045 * s).rotateZ(-side * 0.38).translate(side * 0.13 * s, (shoulder + 0.025) * s, 0), accent, ROOT);
-    add(of(STUFF.braid, new THREE.CylinderGeometry(0.064 * s, 0.07 * s, 0.065 * s, 18, 1, true).translate(side * 0.2 * s, (shoulder - 0.012) * s, 0)), accent, ROOT);
-    add(new THREE.TorusGeometry(0.062 * s, 0.009 * s, 5, 18).rotateX(Math.PI / 2).translate(side * 0.2 * s, (shoulder + 0.02) * s, 0), accent, ROOT);
+    add(of(STUFF.braid, new THREE.CylinderGeometry(0.062 * s, 0.067 * s, 0.06 * s, 18, 1, true).rotateZ(-side * 0.2).translate(side * 0.194 * s, (shoulder - 0.014) * s, 0)), accent, ROOT);
+    add(new THREE.TorusGeometry(0.06 * s, 0.009 * s, 5, 18).rotateX(Math.PI / 2).rotateZ(-side * 0.2).translate(side * 0.2 * s, (shoulder + 0.015) * s, 0), accent, ROOT);
   }
   if (has('scarf')) {
     /* the silver sash with its two tassels at the left hip */
@@ -330,17 +352,80 @@ function dress1812(d: DressSpec, fig: Figure, k: Tools): void {
   }
 }
 
+/* ———— the ways to sit ———— */
+
+/** An arm of one who sits, of the right hand (the left is its mirror): the shoulder's swing forward and outward, the elbow's bend, the
+ *  turn of the arm about itself inward (radians); where the fingers point and the palm looks (the figure's axes), how far it is closed. */
+interface Rest { fore: number; out: number; bend: number; turn: number; fingers: [number, number, number]; palm: [number, number, number]; curl: number }
+interface Sit { pose: number; lean: number; right: Rest; left: Rest }
+const onThigh: Rest = { fore: 0.118, bend: 1.071, out: 0.117, turn: 0.679, fingers: [-0.18, -0.16, -1], palm: [0.1, -1, 0.1], curl: 0.16 };
+/** the angles are solved for the wrist: on the thigh, in the lap, on the knee … of the 1.7 m figure that sits as in deform() */
+const SITS: Sit[] = [
+  { pose: 5, lean: 0.03, right: onThigh, left: onThigh },
+  /* the right hand in the breast of the coat, as the officers of the time sit to a painter */
+  { pose: 14, lean: 0.02, right: { fore: -0.153, bend: 1.984, out: 0.196, turn: 0.952, fingers: [-0.92, 0.22, 0.32], palm: [0.3, 0, 1], curl: 0.1 }, left: onThigh },
+  /* leaning on a knee, the other hand turned in on the thigh */
+  { pose: 13, lean: 0.16, right: { fore: 0.406, bend: 0.79, out: 0.081, turn: 0.796, fingers: [-0.12, -0.5, -0.86], palm: [0, -0.86, 0.5], curl: 0.22 },
+    left: { fore: -0.14, bend: 1.444, out: 0.341, turn: 0.851, fingers: [-0.86, -0.1, -0.5], palm: [0, -1, 0.1], curl: 0.2 } },
+  /* the hands one on the other in the lap */
+  { pose: 12, lean: 0.03, right: { fore: -0.028, bend: 1.291, out: 0.143, turn: 0.856, fingers: [-0.86, -0.12, -0.5], palm: [0, -0.94, 0.34], curl: 0.2 },
+    left: { fore: 0.029, bend: 1.114, out: 0.083, turn: 0.832, fingers: [-0.86, -0.12, -0.5], palm: [0, -0.94, 0.34], curl: 0.24 } },
+  /* the forearms on the thighs, the hands between the knees */
+  { pose: 15, lean: 0.2, right: { fore: 0.372, bend: 0.782, out: -0.065, turn: 0.847, fingers: [-0.5, -0.72, -0.5], palm: [-0.8, 0, 0.5], curl: 0.35 },
+    left: { fore: 0.372, bend: 0.782, out: -0.065, turn: 0.847, fingers: [-0.5, -0.72, -0.5], palm: [-0.8, 0, 0.5], curl: 0.35 } },
+];
+const sitOf = (pose: number): Sit => SITS.find((q) => q.pose === pose)!;
+/** neighbours on a bench never sit alike: an officer's ways, a woman's, a working man's, in turn */
+const officer = (f: Figure): boolean => f.dress === 'general-1812' || f.dress === 'fr-general' || f.dress === 'guard-horse-officer-1812';
+const WAYS = { officer: [5, 14, 13, 12], woman: [12, 5], man: [15, 5, 12, 13] } as const;
+function sitsOf(list: Figure[]): (Sit | null)[] {
+  const seen = new Map<string, number>();
+  return list.map((f) => {
+    if (f.pose !== 'sit') return null;
+    const n = seen.get(f.space) ?? 0; seen.set(f.space, n + 1);
+    const ways = officer(f) ? WAYS.officer : WOMEN.has(f.dress) ? WAYS.woman : WAYS.man;
+    return sitOf(ways[n % ways.length]!);
+  });
+}
+/** the hand of a resting arm laid as the table says: its turn about the wrist, before the arm itself is turned by the shader */
+function laid(a: Rest, side: number, lean: number): THREE.Matrix4 {
+  const m = (k: 'X' | 'Y' | 'Z', v: number): THREE.Matrix4 => new THREE.Matrix4()[`makeRotation${k}`](v);
+  const arm = m('X', -lean).multiply(m('Z', side * a.out)).multiply(m('X', a.fore)).multiply(m('Y', side * a.turn)).multiply(m('X', a.bend));
+  const flip = (p: [number, number, number]): THREE.Vector3 => new THREE.Vector3(p[0] * side, p[1], p[2]).normalize();
+  const f = flip(a.fingers), palm = flip(a.palm); palm.addScaledVector(f, -palm.dot(f)).normalize();
+  /* at rest the fingers hang down and the palm looks to the thigh */
+  const from = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, -1, 0), new THREE.Vector3(-side, 0, 0), new THREE.Vector3(0, 0, -side));
+  const to = new THREE.Matrix4().makeBasis(f, palm, new THREE.Vector3().crossVectors(f, palm));
+  return arm.transpose().multiply(to).multiply(from.transpose());
+}
+const SIT_GLSL = SITS.map((q) => { const g = (x: number): string => x.toFixed(3), a = (r: Rest): string => `a1 = ${g(r.fore)}; a2 = ${g(r.bend)}; side = ${g(r.out)} * L; turn = ${g(-r.turn)} * L;`;
+  return `if (pose == ${q.pose}.) { if (L < 0.) { ${a(q.right)} } else { ${a(q.left)} } a1 += .012 * breath; }`; }).join('\n    ');
+const LEAN_GLSL = SITS.map((q) => `pose == ${q.pose}. ? ${q.lean.toFixed(3)} : `).join('');
+
 /** say what a piece is made of */
 const of = (stuff: Stuff, g: THREE.BufferGeometry, fold?: Fold): THREE.BufferGeometry => { g.userData.stuff = stuff; g.userData.fold = fold; return g; };
 const foldOf = (bone: number): Fold => bone === HEAD ? FOLD.hat : bone === ROOT ? FOLD.body : bone === SKIRT ? FOLD.skirt : bone <= FORE_R ? FOLD.sleeve : FOLD.leg;
 interface Piece { g: THREE.BufferGeometry; color: number; bone: number; j1: THREE.Vector3; j2: THREE.Vector3; stuff: Stuff; fold: Fold }
 
-function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
+/** a stout man: all that lies on the trunk — the cloth, its buttons, the sash — goes out over the waist, most in front */
+function stouten(g: THREE.BufferGeometry, k: number, s: number): void {
+  const at = g.getAttribute('position') as THREE.BufferAttribute, nm = g.getAttribute('normal') as THREE.BufferAttribute, n = new THREE.Vector3(), step = THREE.MathUtils.smoothstep;
+  for (let i = 0; i < at.count; i++) {
+    const x = at.getX(i) / s, y = at.getY(i) / s, z = at.getZ(i) / s, near = 1 - step(Math.abs(x), 0.17, 0.25);
+    if (!near) continue;
+    const u = (y - 1.055) / 0.135, swell = 0.074 * k * Math.exp(-u * u) * near * (1 - step(z, -0.075, 0.03)), wide = 1 + 0.2 * k * Math.exp(-(((y - 1.03) / 0.17) ** 2)) * near;
+    n.fromBufferAttribute(nm, i); n.y -= swell * (2 * u / 0.135) * n.z; n.normalize();
+    at.setXYZ(i, x * wide * s, y * s, (z - swell) * s); nm.setXYZ(i, n.x, n.y, n.z);
+  }
+}
+
+function buildFigure(fig: Figure, index: number, twin: number, sits: Sit | null): THREE.BufferGeometry {
   const d = DRESSES[fig.dress], H = THREE.MathUtils.clamp(fig.height ?? 1.68, 1.5, 1.9), s = H / 1.7;
   const [outer, under, accent] = fig.palette ?? d.palette;
   const tone = (k: string) => k === 'outer' ? outer : k === 'under' ? under : k === 'accent' ? accent : k === 'skin' ? SKIN : k === 'light' ? LIGHT : DARK;
   /* a little variety between people of one dress: the skin, the hair, a lean */
-  const vary = (c: number, k: number) => new THREE.Color(c).multiplyScalar(0.9 + 0.2 * ((Math.sin(index * 12.9898 + k) * 43758.5453) % 1 + 1) % 1).getHex();
+  const looks = looksOf(fig), man = habit(fig.id, 21) * 60 + twin * 1.37;
+  const vary = (c: number, k: number) => new THREE.Color(c).multiplyScalar(0.98 + 0.24 * (((Math.sin(man * 12.9898 + k) * 43758.5453) % 1 + 1) % 1)).getHex();
   const skin = vary(SKIN, 3);
   const pieces: Piece[] = [];
   const V = (x: number, y: number, z: number) => new THREE.Vector3(x * s, y * s, z * s);
@@ -367,7 +452,7 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
   const ball = (r: number, at: THREE.Vector3, sx = 1, sy = 1, sz = 1, seg = 12) =>
     new THREE.SphereGeometry(r * s, seg, Math.max(6, seg * 0.6)).scale(sx, sy, sz).translate(at.x, at.y, at.z);
 
-  const has = (e: DressSpec['extras'][number]): boolean => d.extras.includes(e), seed = index * 1.37 + 0.4, face = faceOf(seed);
+  const has = (e: DressSpec['extras'][number]): boolean => d.extras.includes(e), seed = man + 0.4, face = faceOf(seed, looks?.old, looks?.stout);
   const put = (g: THREE.BufferGeometry): THREE.BufferGeometry => g.scale(s, s, s);
   /* legs: thigh from the hip joint to the knee, shin from the knee to the ankle, the shoe */
   const boots = has('boots') || has('jackboots'), close = d.shin === 'skin' || d.shin === 'light' || d.shin === 'accent';
@@ -378,7 +463,8 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
     add(put(limbOf(h, kn, [[0, 0.074 * wide, 0.082 * wide, 0], [0.35, 0.071 * wide, 0.077 * wide, -0.004], [0.75, 0.059 * wide, 0.063 * wide, -0.003], [1, 0.0545, 0.0575, 0]],
       { cap0: true, cap1: true, crease: (v) => (d.thigh === 'skin' ? 0 : 0.5 + v), seed: seed + side, inner })), d.thigh === 'skin' ? skin : tone(d.thigh), th, jh, jk);
     /* the shin: the calf behind it; a trouser falls straight, a stocking and a gaiter follow the leg */
-    const shin = boots ? [[0, 0.0545, 0.0575, 0], [0.3, 0.057, 0.062, 0.008], [0.62, 0.05, 0.054, 0.006], [0.85, 0.043, 0.048, 0.002], [1, 0.042, 0.052, -0.004]]
+    /* (in a bent leg the head of the boot's shin lies inside the breeches' knee) */
+    const shin = boots ? [sits ? [0, 0.044, 0.046, 0.004] : [0, 0.0545, 0.0575, 0], [0.3, 0.057, 0.062, 0.008], [0.62, 0.05, 0.054, 0.006], [0.85, 0.043, 0.048, 0.002], [1, 0.042, 0.052, -0.004]]
       : close ? [[0, 0.0495, 0.0525, 0], [0.28, 0.0535, 0.0605, 0.012], [0.6, 0.042, 0.0465, 0.01], [0.85, 0.0335, 0.0375, 0.003], [1, 0.034, 0.04, 0]]
         : [[0, 0.0545, 0.0575, 0], [0.3, 0.0565, 0.062, 0.008], [0.7, 0.0535, 0.0585, 0.004], [1, 0.0545, 0.064, -0.006]];
     add(put(limbOf(kn, an, shin, { cap0: !close, crease: (v) => (d.shin === 'skin' ? 0 : boots ? 0.5 + 0.9 * v * v : 0.35 + 0.6 * v), seed: seed + 2 * side, inner })),
@@ -386,7 +472,7 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
     add(put(shoe(an[0], side)), d.shin === 'skin' && !boots ? 0x6a4a30 : DARK, foot, jh, jk);
     /* the top of a boot stands off the leg */
     if (has('boots')) add(put(limbOf([side * hipX * 0.9, 0.4, 0.009], [side * hipX * 0.88, 0.33, 0.012], [[0, 0.0655, 0.0705, 0], [1, 0.059, 0.065, 0]], { rings: 3 })), DARK, sh, jh, jk);
-    if (has('jackboots')) add(put(bootTop(side * hipX * 0.93, 0.004, knee)), DARK, sh, jh, jk);
+    if (has('jackboots')) add(put(bootTop(side * hipX * 0.93, 0.004, knee, !!sits)), DARK, sh, jh, jk);
     /* the red stripe down the outer seam of the trousers, to the top of the boot */
     if (has('lampas')) add(put(limbOf([side * (hipX + 0.066), hip - 0.04, 0], [side * (hipX * 0.92 + 0.049), knee - 0.02, 0.005], [[0, 0.011, 0.012, 0], [1, 0.0095, 0.011, 0]], { rings: 4, seg: 6 })), 0xa3302a, th, jh, jk);
     /* breeches are buttoned below the knee, over the stocking */
@@ -425,7 +511,7 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
     add(ball(0.02, V(0.075, 1.405, -0.078), 1, 1, 0.5, 10), 0xc9a24a, ROOT);
   }
   if (has('stole')) add(put(panel(0.085, 1.42, 0.24, (y) => (y > 1 ? frontAt(y) : (rTop + (rBot - rTop) * ((1 - y) / (1 - hemY)) ** 0.85) * (0.6 + (deep - 0.6) * ((1 - y) / (1 - hemY)) ** 0.6)) + 0.02, seed)), accent, SKIRT, V(0, waist, 0), V(hipX, hip, 0));
-  if (has('epaulettes')) for (const side of [-1, 1]) add(ball(0.045, V(side * 0.185, shoulder + 0.022, 0), 1.2, 0.35, 1, 10), accent, ROOT);
+  if (has('epaulettes')) for (const side of [-1, 1]) add(put(new THREE.SphereGeometry(0.045, 10, 6).scale(1.28, 0.35, 1.2).rotateZ(-side * 0.2).translate(side * 0.192, shoulder + 0.02, 0)), accent, ROOT);
   if (has('shawl')) add(of(STUFF.wool, put(mantle((a) => 1.13 - 0.14 * Math.max(0, Math.sin(a)), -Math.PI / 2 + 0.22, Math.PI * 1.5 - 0.22, 0.05, seed)), FOLD.cloak), accent, ROOT);
   /* the garment's own neck, where no collar covers it */
   if (!has('collar') && !has('cravat') && d.hat !== 'hood' && !fig.dress.includes('1812') && !fig.dress.startsWith('fr-') && !fig.dress.startsWith('roman')) add(put(neckband(1.436, fig.dress.startsWith('greatcoat') || fig.dress.startsWith('kaftan') ? 0.04 : 0.018, woman ? 0.052 : 0.0575, 0.004)), coat, ROOT);
@@ -450,7 +536,10 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
       { cap0: true, crease: (v) => (bareFo ? 0 : 0.35 + 1.2 * (1 - v) ** 2 + 0.4 * v), seed: seed + 5 * side, inner: side })), bareFo ? skin : tone(d.forearm), fo, js, je);
     /* a hand that holds a shaft is closed on it, one with a load bent about it, one at rest half open */
     const grips = pike && !L || has('musket') && (L === (fig.pose === 'walk' || !!fig.path?.length)) || fig.pose === 'row';
-    for (const g of hand([w[0], w[1] + 0.008, w[2]], side, grips ? 1 : fig.pose === 'carry' || fig.holds ? 0.45 : fig.pose === 'write' && !L ? 0.7 : 0.12 + 0.2 * ((index * 0.37 + side * 0.21) % 1 + 1) % 1)) add(put(woman ? g.translate(-w[0], -w[1], -w[2]).scale(0.88, 0.94, 0.88).translate(w[0], w[1], w[2]) : g), skin, fo, js, je);
+    for (const g of hand([w[0], w[1] + 0.008, w[2]], side, grips ? 1 : fig.pose === 'carry' || fig.holds ? 0.45 : fig.pose === 'write' && !L ? 0.7 : sits ? sits[L ? 'left' : 'right'].curl : 0.12 + 0.2 * ((man * 0.37 + side * 0.21) % 1 + 1) % 1)) {
+      if (sits) g.translate(-w[0], -w[1], -w[2]).applyMatrix4(laid(sits[L ? 'left' : 'right'], side, sits.lean)).translate(w[0], w[1], w[2]);
+      add(put(woman ? g.translate(-w[0], -w[1], -w[2]).scale(0.88, 0.94, 0.88).translate(w[0], w[1], w[2]) : g), skin, fo, js, je);
+    }
     if (d.forearm !== 'skin' && d.forearm !== 'outer' && d.hem !== 'none') add(new THREE.TorusGeometry(0.038 * s, 0.01 * s, 5, 12).rotateX(Math.PI / 2).translate(jw.x, jw.y + 0.03 * s, jw.z), accent, fo, js, je);
     if (d.facing !== undefined) add(put(limbOf([w[0] * 0.995, w[1] + 0.088, w[2] + 0.002], [w[0], w[1] + 0.006, w[2]], [[0, 0.0445, 0.0465, 0], [0.12, 0.0455, 0.0475, 0], [1, 0.0425, 0.0445, 0]], { rings: 4 })), d.facing, fo, js, je);
     /* two loops of braid on the outer side of each cuff */
@@ -467,19 +556,21 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
     if (!L && pike) add(new THREE.ConeGeometry(0.026 * s, 0.26 * s, 4).scale(1, 1, 0.4).translate(side * (shoulderX + 0.05) * s, 2.47 * s, -0.06 * s), fig.dress === 'rus-warrior' || fig.dress === 'militia-1812' ? STEEL : accent, fo, js, je);
   }
   /* the head: the skull and the face, the eyes, the ears; the hair; the hat */
-  const nk = V(0, neck - 0.02, 0), hair = vary(d.hair, 7), hc = V(0, headY, -0.005), white = 0xffffff;
-  const on = (g: THREE.BufferGeometry, color: number): void => { add(put(g).translate(hc.x, hc.y, hc.z), color, HEAD, nk); };
+  const nk = V(0, neck - 0.02, 0), hair = looks ? looks.hair : vary(d.hair, 7), hc = V(0, headY, -0.005), white = 0xffffff;
+  const on = (g: THREE.BufferGeometry, color: number, mid = zero): void => { add(put(g).translate(hc.x, hc.y, hc.z), color, HEAD, nk, mid); };
   const small = woman ? 0.95 : 1, top = (g: THREE.BufferGeometry): THREE.BufferGeometry => g.scale(small, small, small);
   made(STUFF.skin, () => on(top(head(face, new THREE.Color(skin), new THREE.Color(hair).multiplyScalar(0.8))), white));
   const look = eyes(face);
   now = STUFF.eye;
-  look.white.forEach((g) => on(top(g), 0xb9ada0));
-  look.iris.forEach((g) => on(top(g), [0x2e2018, 0x33404a, 0x2a2a22, 0x3a2a1c][index % 4]!));
+  /* the lids close over the middle of the eye (deform) */
+  const lid = V(0, headY + 0.003 * face.long * small, 0);
+  look.white.forEach((g) => on(top(g), 0xb9ada0, lid));
+  look.iris.forEach((g) => on(top(g), [0x2e2018, 0x33404a, 0x2a2a22, 0x3a2a1c][Math.floor(habit(fig.id, 22) * 4)]!, lid));
   now = STUFF.hair;
   if (d.hat !== 'hood' && d.hat !== 'kerchief' && d.hat !== 'bonnet') {
     for (const side of [-1, 1]) made(STUFF.skin, () => on(top(ear(side, face)), skin));
     now = STUFF.hair;
-    hairOf(d.hat === 'wig' ? 'wig' : woman ? 'bun' : d.beard && d.hem !== 'hip' && fig.dress !== 'frockcoat-19c' ? 'long' : 'short', face, seed).forEach((g) => on(top(g), hair));
+    hairOf(d.hat === 'wig' ? 'wig' : woman ? 'bun' : d.beard && d.hem !== 'hip' && fig.dress !== 'frockcoat-19c' ? 'long' : 'short', face, seed, { burn: looks?.burn, bald: looks?.bald }).forEach((g) => on(top(g), hair));
   }
   if (d.beard) beardOf(face, fig.dress === 'frockcoat-19c' || fig.dress === 'worker-19c' ? 0.012 : 0.045, seed).forEach((g) => on(g, hair));
   else if (has('moustache')) on(moustacheOf(face, 1, seed), hair);
@@ -592,6 +683,7 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
       j1.set([p.j1.x, p.j1.y, p.j1.z], i * 3); j2.set([p.j2.x, p.j2.y, p.j2.z], i * 3); stuff.set([p.stuff, p.fold, s], i * 3);
     }
     for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
+    if (looks?.stout && (p.bone === ROOT || p.bone === SKIRT)) stouten(g, looks.stout, s);
     g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
     g.setAttribute('aBone', new THREE.Float32BufferAttribute(bone, 1));
     g.setAttribute('aFig', new THREE.Float32BufferAttribute(fi, 1));
@@ -617,7 +709,9 @@ uniform float uT;
 uniform vec4 uPlace[${MAX_FIGURES}];   // x, z, heading, depth in water (m)
 uniform vec4 uMove[${MAX_FIGURES}];    // pose, phase, walking (0..1), shown (0 or 1)
 uniform vec4 uAnkle[${2 * MAX_FIGURES}];   // left, right: the ankle in the figure's axes (m), the pitch of the foot
-uniform vec4 uGait[${MAX_FIGURES}];    // how far the pelvis sinks (m; of one who sits, down to the seat), the yaw of the left and the right foot, the arms' swing
+uniform vec4 uGait[${MAX_FIGURES}];    // how far the pelvis sinks (m; of one who sits, down to the seat), the yaw of the left and the right foot, the arms' swing;
+                                      // of one who sits: how far the left and the right foot stands forward (radians of the shin), the knees apart
+uniform vec4 uLook[${MAX_FIGURES}];    // where the figure looks (regard.ts): the turn and the lift of the head, the turn of the chest, how far it attends
 attribute float aBone; attribute float aFig; attribute vec3 aJ1; attribute vec3 aJ2;
 mat3 rx(float a){ float c=cos(a), s=sin(a); return mat3(1.,0.,0., 0.,c,s, 0.,-s,c); }
 mat3 ry(float a){ float c=cos(a), s=sin(a); return mat3(c,0.,-s, 0.,1.,0., s,0.,c); }
@@ -625,8 +719,8 @@ mat3 rz(float a){ float c=cos(a), s=sin(a); return mat3(c,s,0., -s,c,0., 0.,0.,1
 float own(float x){ return fract(sin(x * 12.9898) * 43758.5453); }
 /* the joint angles of an arm or the head in a pose at time t: a1 the shoulder's (or the nod), a2 the elbow's bend; positive swings a
    limb forward; swing: 1 when the right foot is a step ahead, so the left arm is */
-void poseOf(float pose, float t, float me, float walk, float swing, float bone, out float a1, out float a2, out float yaw, out float side){
-  a1 = 0.; a2 = 0.; yaw = 0.; side = 0.;
+void poseOf(float pose, float t, float me, float walk, float swing, float bone, out float a1, out float a2, out float yaw, out float side, out float turn){
+  a1 = 0.; a2 = 0.; yaw = 0.; side = 0.; turn = 0.;
   float L = (bone == 2. || bone == 3.) ? 1. : -1.;
   bool arm = bone >= 2. && bone <= 5., distal = bone == 3. || bone == 5.;
   float breath = sin(t * 1.3);
@@ -644,7 +738,7 @@ void poseOf(float pose, float t, float me, float walk, float swing, float bone, 
     if (pose == 2. && L > 0.) { a1 = .1 + .05 * sin(t * .9); if (distal) a2 = .35; }
     if (pose == 3.) { a1 = .85 + .14 * sin(t * 3.7 + L); if (distal) a2 = .75 + .2 * sin(t * 3.7 + L + 1.); side = .2 * L; }
     if (pose == 4.) { a1 = .45 + .02 * sin(t * .7); if (distal) a2 = 1.55; side = .32 * L; }
-    if (pose == 5.) { a1 = .55; if (distal) a2 = .55; side = .12 * L; }
+    ${SIT_GLSL}
     if (pose == 6.) { a1 = .65; if (distal) a2 = 1.15; side = .28 * L; }
     if (pose == 7.) { a1 = .62 + .03 * breath; if (distal) a2 = 1.62; side = -.14; }
     if (pose == 8.) { float r = sin(t * 2.2); a1 = .95 + .45 * r; if (distal) a2 = .35 + .45 * (1. - r); side = .16 * L; }
@@ -685,7 +779,7 @@ vec3 deform(vec3 p, out mat3 turnN){
   int f = int(aFig + .5);
   vec4 place = uPlace[f], mv = uMove[f], gait = uGait[f];
   float pose = mv.x, me = mv.y, t = uT * (.9 + .2 * own(me + .3)) + me;
-  bool low = pose == 5. || pose == 8. || pose == 9.;        // sitting, at the oar, writing: the legs are the seat's
+  bool low = pose == 5. || pose == 8. || pose == 9. || pose >= 12.;        // sitting, at the oar, writing: the legs are the seat's
   bool legs = aBone >= 6. && aBone <= 9. || aBone >= 11.;
   float s = legs ? aJ1.y / ${LEG.hip} : aBone == 10. ? aJ2.y / ${LEG.hip} : 1.;
   mat3 m = mat3(1.);
@@ -697,14 +791,16 @@ vec3 deform(vec3 p, out mat3 turnN){
     else if (aBone == 6. || aBone == 8.) { m = lay(normalize(aJ2 - aJ1), normalize(K - H), fwd); p = m * (p - aJ1) + H; }
     else { m = lay(normalize(rest - aJ2), normalize(at.xyz - K), fwd); p = m * (p - aJ2) + K; }
   } else if (legs) {
-    float side = aJ1.x < 0. ? .02 : -.02;
-    mat3 m1 = rz(-side) * rx(1.45), m2 = rx(-1.5);
+    /* a foot set forward stands on its heel, one drawn back lies flat */
+    float fwd = aJ1.x < 0. ? gait.y : gait.z, side = (aJ1.x < 0. ? 1. : -1.) * (.02 + gait.w);
+    mat3 m1 = rz(-side) * rx(1.45), m2 = rx(-1.5 + fwd);
+    if (aBone >= 11.) { vec3 an = vec3(aJ1.x * ${LEG.ankleX / LEG.hipX}, ${LEG.ankle} * s, .01 * s); p = rz(side) * rx(-fwd * (fwd > 0. ? .55 : 1.)) * (p - an) + an; }
     bool distal = aBone != 6. && aBone != 8.;
     if (distal) p = m2 * (p - aJ2) + aJ2;
     p = m1 * (p - aJ1) + aJ1;
     m = distal ? m1 * m2 : m1;
   } else {
-    float swing = pose == 6. || pose == 3. ? 0. : gait.w;
+    float swing = low || pose == 6. || pose == 3. ? 0. : gait.w;
     if (aBone == 10. && !low) {
       float z = p.z;
       p.y -= gait.x;
@@ -723,12 +819,18 @@ vec3 deform(vec3 p, out mat3 turnN){
         m = rx(1.4 * w * (1. - smoothstep(l - .05 * s, l + .05 * s, d)));
       }
     } else if (aBone >= 1. && aBone <= 5.) {
-      float a1, a2, yaw, side;
-      poseOf(pose, t, me, mv.z, swing, aBone, a1, a2, yaw, side);
-      if (aBone == 1.) { m = ry(yaw) * rx(a1); p = m * (p - aJ1) + aJ1; }
+      float a1, a2, yaw, side, twist;
+      poseOf(pose, t, me, mv.z, swing, aBone, a1, a2, yaw, side, twist);
+      if (aBone == 1.) {
+        vec4 look = uLook[f];
+        yaw = mix(yaw, look.x, look.w); a1 = mix(a1, .4 * a1 + look.y, look.w);
+        /* the lids fall for a moment every few seconds, sometimes twice */
+        if (aJ2.y > 0.) { float r = fract(t / (3.1 + 1.7 * own(me + .9))) * 4., shut = max(1. - abs(r - .07) / .06, step(.6, own(me + floor(t / 9.))) * (1. - abs(r - .27) / .06)); shut = smoothstep(0., .6, shut); p.y = mix(p.y, aJ2.y - .0045, shut * .94); p.z += .0035 * shut; }
+        m = ry(yaw) * rx(a1); p = m * (p - aJ1) + aJ1;
+      }
       else {
         bool distal = aBone == 3. || aBone == 5.;
-        mat3 m1 = rz(-side) * rx(a1), m2 = rx(a2);
+        mat3 m1 = rz(-side) * rx(a1) * ry(twist), m2 = rx(a2);
         if (distal) p = m2 * (p - aJ2) + aJ2;
         p = m1 * (p - aJ1) + aJ1;
         m = distal ? m1 * m2 : m1;
@@ -737,8 +839,8 @@ vec3 deform(vec3 p, out mat3 turnN){
     /* the whole body over the hips: the breath, the hip turned with the leg and the chest against it, a lean into the work; someone
        at leisure turns a little to a neighbour now and then */
     float breath = sin(t * 1.3), high = aBone >= 2. && aBone <= 5. ? 1. : smoothstep(.95, 1.25, p.y);
-    float turn = (pose == 11. ? .35 : 1.) * swing * mix(.05, -.11, high) + (pose == 0. ? .13 * sin(t * .17 + me) * sin(t * .071) * (1. - mv.z) * high : 0.);
-    float lean = pose == 3. ? .17 : pose == 4. ? .05 : pose == 9. ? .14 : pose == 7. ? .06 : pose == 8. ? .18 * sin(t * 2.2) : .035 * mv.z;
+    float turn = (pose == 11. ? .35 : 1.) * swing * mix(.05, -.11, high) + (pose == 0. ? .13 * sin(t * .17 + me) * sin(t * .071) * (1. - mv.z) * high * (1. - uLook[f].w) : 0.) + uLook[f].z * uLook[f].w * high;
+    float lean = ${LEAN_GLSL}pose == 3. ? .17 : pose == 4. ? .05 : pose == 9. ? .14 : pose == 7. ? .06 : pose == 8. ? .18 * sin(t * 2.2) : .035 * mv.z;
     mat3 b = rz(.014 * sin(t * .31)) * rx(.012 * breath - lean);
     if (aBone != 1.) { mat3 w = ry(turn); p = w * p; m = w * m; }
     p = b * (p - vec3(0., .88, 0.)) + vec3(0., .88, 0.);
@@ -764,14 +866,23 @@ const NEAR = 9;
 export function buildPeople(figures: Figure[]): BuiltPeople | null {
   const list = figures.slice(0, MAX_FIGURES);
   if (!list.length) return null;
+  const sits = sitsOf(list), twins = list.map((f, i) => list.slice(0, i).filter((g) => g.id === f.id).length);
   /* two of each: the full figure near by, a light one farther off and for the shadows */
-  const [geometry, light] = [1, 0.5].map((share) => atDetail(share, () => mergeGeometries(list.map((f, i) => buildFigure(f, i)), false)!)) as [THREE.BufferGeometry, THREE.BufferGeometry];
+  const [geometry, light] = [1, 0.5].map((share) => atDetail(share, () => mergeGeometries(list.map((f, i) => buildFigure(f, i, twins[i]!, sits[i]!)), false)!)) as [THREE.BufferGeometry, THREE.BufferGeometry];
   const place = Array.from({ length: MAX_FIGURES }, () => new THREE.Vector4(0, 0, 0, 0));
   const move = Array.from({ length: MAX_FIGURES }, () => new THREE.Vector4(0, 0, 0, 1));
-  const ankle = Array.from({ length: 2 * MAX_FIGURES }, () => new THREE.Vector4()), gait = Array.from({ length: MAX_FIGURES }, () => new THREE.Vector4());
-  const uniforms = { uT: { value: 0 }, uPlace: { value: place }, uMove: { value: move }, uAnkle: { value: ankle }, uGait: { value: gait } };
+  const ankle = Array.from({ length: 2 * MAX_FIGURES }, () => new THREE.Vector4()), gait = Array.from({ length: MAX_FIGURES }, () => new THREE.Vector4()), look = Array.from({ length: MAX_FIGURES }, () => new THREE.Vector4());
+  const uniforms = { uT: { value: 0 }, uPlace: { value: place }, uMove: { value: move }, uAnkle: { value: ankle }, uGait: { value: gait }, uLook: { value: look } };
+  const armed = (f: Figure): boolean => DRESSES[f.dress].extras.includes('musket'), regard = regards(list, SEAT, armed);
   /* a pose is the figure's for the whole scene: one who carries holds on at a stop, so no limb ever jumps */
-  const pose = list.map((f) => f.pose === 'walk' || f.pose === 'stand' ? (DRESSES[f.dress].extras.includes('musket') ? (f.pose === 'walk' ? SHOULDERED : AT_ORDER) : POSES.stand) : POSES[f.pose]);
+  const pose = list.map((f, i) => sits[i] ? sits[i]!.pose : f.pose === 'walk' || f.pose === 'stand' ? (armed(f) ? (f.pose === 'walk' ? SHOULDERED : AT_ORDER) : POSES.stand) : POSES[f.pose]);
+  /* a man in breeches or trousers sits with the knees apart, one foot forward of the other; a skirt or a long coat hides the knees */
+  const knees = list.map((f): [number, number, number] => {
+    const d = DRESSES[f.dress];
+    if (f.pose !== 'sit' || !(d.hem === 'none' || d.hem === 'hip' || d.extras.includes('tails'))) return [0, 0, 0];
+    const k = habit(f.id, 31), step = (n: number): number => { const h = habit(f.id, n); return h < 0.35 ? 0 : h < 0.7 ? 0.26 * h : -0.2 * h; };
+    return [step(32), step(33), 0.03 + 0.1 * k];
+  });
   const dress = (near: boolean): THREE.MeshStandardMaterial => {
     const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.86, metalness: 0, side: THREE.DoubleSide, envMapIntensity: 0.3 });
     material.onBeforeCompile = (shader) => {
@@ -815,7 +926,10 @@ export function buildPeople(figures: Figure[]): BuiltPeople | null {
         place[i]!.set(p.x, p.z, p.heading, f.depth ?? 0);
         move[i]!.set(pose[i]!, (i * 7.31) % 11, p.walking, seen ? 1 : 0);
         ankle[2 * i]!.set(...p.ankles[0]); ankle[2 * i + 1]!.set(...p.ankles[1]);
-        gait[i]!.set(f.pose === 'sit' || f.pose === 'write' ? SEAT * (f.height ?? 1.7) / 1.7 : f.pose === 'row' ? THWART : p.dip, p.yaws[0], p.yaws[1], p.swing);
+        if (f.pose === 'sit' || f.pose === 'write' || f.pose === 'row') gait[i]!.set(f.pose === 'row' ? THWART : SEAT * (f.height ?? 1.7) / 1.7, ...knees[i]!);
+        else gait[i]!.set(p.dip, p.yaws[0], p.yaws[1], p.swing);
+        const r = regard(i, t);
+        look[i]!.set(r.yaw, r.pitch, r.chest, r.hold);
       });
     },
     dispose() { shade.dispose(); for (const m of [mesh, far]) { m.geometry.dispose(); m.material.dispose(); } },

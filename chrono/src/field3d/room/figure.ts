@@ -194,13 +194,15 @@ export function shoe(x: number, side: number): THREE.BufferGeometry {
 const SKULL: readonly (readonly number[])[] = [
   [-0.114, 0.012, -0.066, -0.03], [-0.108, 0.026, -0.08, -0.006], [-0.095, 0.04, -0.088, 0.018], [-0.075, 0.052, -0.089, 0.04], [-0.05, 0.06, -0.0885, 0.058], [-0.025, 0.066, -0.0885, 0.07],
   [0, 0.071, -0.088, 0.083], [0.03, 0.0755, -0.092, 0.093], [0.06, 0.074, -0.086, 0.094], [0.085, 0.063, -0.068, 0.082], [0.103, 0.041, -0.041, 0.055], [0.112, 0.016, -0.014, 0.024], [0.114, 0.002, 0.002, 0.008]];
-export interface Face { jaw: number; nose: number; brow: number; long: number }
+export interface Face { jaw: number; nose: number; brow: number; long: number;
+  /** 0..1: the folds and the bags of years; the fullness of cheeks and chin */
+  old?: number; full?: number }
 /** one face among many, by a figure's seed: millimetres, no one's likeness */
-export const faceOf = (seed: number): Face => ({ jaw: 0.94 + 0.13 * own(seed + 1.1), nose: 0.8 + 0.45 * own(seed + 2.3), brow: 0.6 + 0.8 * own(seed + 3.7), long: 0.97 + 0.07 * own(seed + 5.9) });
+export const faceOf = (seed: number, old = 0, full = 0): Face => ({ jaw: 0.92 + 0.16 * own(seed + 1.1), nose: 0.76 + 0.58 * own(seed + 2.3), brow: 0.6 + 0.9 * own(seed + 3.7), long: 0.955 + 0.09 * own(seed + 5.9), old, full });
 
 /** a point of the head (or `off` metres over it) at a height and a direction about it */
 function headAt(y: number, c: number, s: number, face: Face, off = 0): P3 {
-  const w = (read(SKULL, y, 1) * (y < 0 ? 1 + (face.jaw - 1) * smooth(0, -0.07, y) : 1)) + off, f = read(SKULL, y, 2) - off, b = read(SKULL, y, 3) + off, mid = (f + b) / 2;
+  const w = (read(SKULL, y, 1) * (y < 0 ? 1 + (face.jaw - 1) * smooth(0, -0.07, y) : 1)) + 0.0065 * (face.full ?? 0) * bell(y, -0.058, 0.032) + off, f = read(SKULL, y, 2) - off, b = read(SKULL, y, 3) + off, mid = (f + b) / 2;
   let [x, z] = oval(c, s, w, (b - f) / 2, s < 0 ? 2.25 : 2.05);
   z += mid;
   if (s < 0) {
@@ -213,6 +215,7 @@ function headAt(y: number, c: number, s: number, face: Face, off = 0): P3 {
     z -= (0.0034 * bell(y, -0.0535, 0.0042) + 0.003 * bell(y, -0.0635, 0.0046)) * bell(ax, 0, 0.02) - 0.0026 * bell(y, -0.0585, 0.0024) * bell(ax, 0, 0.023);
     z -= 0.0045 * bell(y, -0.092, 0.012) * bell(ax, 0, 0.017);
     z += 0.003 * bell(y, -0.076, 0.006) * bell(ax, 0, 0.02);
+    z -= 0.007 * (face.full ?? 0) * bell(y, -0.104, 0.012) * bell(ax, 0, 0.04) + 0.003 * (face.full ?? 0) * bell(y, -0.045, 0.02) * bell(ax, 0.036, 0.014);
   }
   return [x, y * face.long, z];
 }
@@ -233,6 +236,12 @@ export function head(face: Face, skin: THREE.Color, hair: THREE.Color): THREE.Bu
     mul([0.62, 0.52, 0.5], front * bell(y, 0.004, 0.0105) * bell(ax, 0.031, 0.0145));
     mul([0.7, 0.62, 0.6], front * bell(y, -0.039, 0.0035) * bell(ax, 0.004, 0.012));
     mul([0.72, 0.64, 0.62], smooth(-0.085, -0.108, y));
+    if (face.old) {
+      /* from the wings of the nose to the corners of the mouth; under the eyes; a paler skin */
+      mul([0.74, 0.62, 0.58], front * 0.75 * face.old * bell(ax, 0.017 + Math.max(0, -0.034 - y) * 0.42, 0.004) * smooth(-0.03, -0.038, y) * smooth(-0.074, -0.062, y));
+      mul([0.78, 0.66, 0.66], front * 0.6 * face.old * bell(y, -0.0125, 0.004) * bell(ax, 0.031, 0.013));
+      mul([0.98, 1.05, 1.08], 0.5 * face.old);
+    }
     const b = front * 0.85 * bell(y, 0.0205 + 0.004 * bell(ax, 0.034, 0.012), 0.0036) * smooth(0.012, 0.018, ax) * smooth(0.053, 0.043, ax);
     r.lerp(hair, b);
     return [r.r, r.g, r.b];
@@ -259,13 +268,15 @@ export function ear(side: number, face: Face): THREE.BufferGeometry {
 }
 
 export type HairCut = 'short' | 'long' | 'bun' | 'wig';
-/** The hair over the skull: thick on the crown, thinning to nothing at its line — the brow, the temples, before the ears, the nape. */
-export function hairOf(cut: HairCut, face: Face, seed: number): THREE.BufferGeometry[] {
+/** The hair over the skull: thick on the crown, thinning to nothing at its line — the brow, the temples, before the ears, the nape.
+ *  `burn` (0..1): the whiskers before the ears, down to the jaw; `bald`: how far the line has gone back from the brow. */
+export function hairOf(cut: HairCut, face: Face, seed: number, o: { burn?: number; bald?: number } = {}): THREE.BufferGeometry[] {
   const thick = cut === 'wig' ? 0.017 : cut === 'short' ? 0.0105 : 0.013, nape = cut === 'long' ? -0.105 : -0.062;
   /* the line of the hair by the direction about the head: high over the brow, down past the ears, low at the nape */
   const line = (c: number, s: number): number => {
-    const front = smooth(0.1, -0.62, s), back = smooth(-0.05, 0.35, s), burn = cut === 'short' ? 0.03 * bell(s, -0.12, 0.13) * smooth(0.6, 0.9, Math.abs(c)) : 0;
-    return 0.012 + (0.05 + 0.012 * bell(Math.abs(c), 0.62, 0.2) - 0.004 * Math.sin(c * 9 + seed)) * front + (nape - 0.012) * back - burn;
+    const front = smooth(0.1, -0.62, s), back = smooth(-0.05, 0.35, s), whisker = o.burn ?? 0, burn = cut === 'short' ? (0.03 + 0.042 * whisker) * bell(s, -0.12 - 0.1 * whisker, 0.13 + 0.05 * whisker) * smooth(0.6, 0.9, Math.abs(c)) : 0;
+    return 0.012 + (0.05 + 0.012 * bell(Math.abs(c), 0.62, 0.2) - 0.004 * Math.sin(c * 9 + seed)) * front + (nape - 0.012) * back - burn
+      + (o.bald ?? 0) * (0.02 + 0.026 * bell(Math.abs(c), 0.5, 0.3)) * front;
   };
   const strand = (a: number, y: number): number => Math.sin(a * 23 + seed * 5 + 2 * Math.sin(y * 40 + a * 3)) * 0.6 + Math.sin(a * 41 - y * 30 + seed) * 0.4;
   const out = [surface(34, 14, (u, v) => {
@@ -391,9 +402,9 @@ export function peaked(h: number, out: number, seed: number, peak = true): THREE
 }
 
 /** The stiff top of a tall boot: high before the knee, cut low behind it so that the leg can bend. */
-export function bootTop(x: number, z: number, knee: number): THREE.BufferGeometry {
+export function bootTop(x: number, z: number, knee: number, bent = false): THREE.BufferGeometry {
   return surface(20, 7, (u, v) => {
-    const [c, s] = round(u), top = knee + 0.02 - 0.062 * s, low = knee - 0.085, y = low + (top - low) * v, k = 0.0595 + 0.013 * smooth(0, 0.6, v);
+    const [c, s] = round(u), top = bent ? knee - 0.022 - 0.05 * s : knee + 0.02 - 0.062 * s, low = knee - 0.085, y = low + (top - low) * v, k = 0.0595 + 0.013 * smooth(0, 0.6, v);
     return [x + c * k, y, z + s * k * 1.05 + 0.006 * (1 - v)];
   }, (_u, v) => 0.9 + 0.25 * v);
 }

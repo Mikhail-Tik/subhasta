@@ -27,7 +27,7 @@ void main() {
   float c = cos(place.z), s = sin(place.z);
   vAt = position.xz * ${SPOT.toFixed(2)};
   vL = uAnkle[2 * f].xzy; vR = uAnkle[2 * f + 1].xzy;
-  vLow = mv.x == 5. || mv.x == 8. ? 1. : 0.;
+  vLow = mv.x == 5. || mv.x == 8. || mv.x == 9. || mv.x >= 12. ? 1. : 0.;
   /* a figure of another space, or one standing in water, has none */
   float on = mv.w * step(place.w, .05);
   vec3 w = vec3(c * vAt.x + s * vAt.y + place.x, .02 - place.w, -s * vAt.x + c * vAt.y + place.y);

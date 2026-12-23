@@ -6,7 +6,7 @@ import { CLOTH_METAL, CLOTH_ROUGH, FOLD, STUFF, stuffOf } from '../src/field3d/r
 import { buildPeople, DRESSES } from '../src/field3d/room/people';
 import type { Dress, Figure } from '../src/types/sandbox';
 
-const person = (dress: Dress, over: Partial<Figure> = {}): Figure => ({ dress, pose: 'stand', at: [0, 0], space: 'x', basis: '', ...over }) as unknown as Figure;
+const person = (dress: Dress, over: Partial<Figure> = {}): Figure => ({ id: dress, dress, pose: 'stand', at: [0, 0], space: 'x', basis: '', ...over }) as unknown as Figure;
 /** the stuffs of a dress with their share of the figure's vertices, and the ways its cloth lies */
 const made = (dress: Dress): { stuffs: Set<number>; folds: Set<number>; count: number } => {
   const p = buildPeople([person(dress)])!, at = p.mesh.geometry.getAttribute('aStuff'), stuffs = new Set<number>(), folds = new Set<number>();
