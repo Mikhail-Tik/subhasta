@@ -38,6 +38,16 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 - Winter Palace 1914: the palace's own paved ground between the square and the quay, so the country beyond (L-49) goes round the Neva.
 - Owner's principle (23 Dec, 20:47 UTC): links are not literal or forced; each event and period also stands on its own; the many sides of each grain of history, only real, sourced links. Now: perfect the historical layer.
 
+- **v186 (23 Dec 2026): ChronoGlobe — «Неман»: Moscow meets Alexander I, July 1812 (board N-52, lane «Ядро 1812 и параллели»,
+  Claude).** Code `cd7282e2`, docs `602d5ff4`. Two scenes from Bogdanovich, History of the Patriotic War, t. 1 (1859), pp. 180–184, read on
+  the page images: 12 (24) July, the Kremlin full of people from dawn, at nine the bells and «Веди нас куда хочешь… Умрём, или
+  победим!», the Red Porch; 15 (27) July, the Slobodsky palace — the nobility give ten men from each hundred souls (80,000), the
+  merchants subscribe a million and a half roubles in two hours. «Неман» 9 → 11 scenes; Moscow labelled on the globe from «Неман» on
+  (the label in «Бородино» stays). Pictures (Brown): Courvoisier's view from the Kremlin palace balcony, Desnoyers's Alexander I,
+  Rostopchin, Basset's Russian merchant. «В это же время» holds a real one: J. Q. Adams at the Te Deum in Petersburg for the same
+  peace with Turkey that the Kremlin's molebna gave thanks for. era.test 170 scenes, 97 frame events. Checks: tsc, vitest 1981, pack,
+  walk clean on the base before C-24/R-9. Measure: one row over on main before this merge (part `timescenes` 1465 KB ≤ 1000, after
+  R-9) — D-43.
 - **v185 (23 Dec 2026): ChronoGlobe — L-3, the weather of the 1:1 scenes; room schema 2.18** (codex-opus; code `e76a42a8`, `de2b71d4`, docs `cbee371d`).
   Schema approved by the project's author on 23 Dec: optional `weather` (cloud cover, rain/snow/rime, mist, wind, lying snow, a sourced line) and the
   `rain` sound. `ROOM_SCHEMA_READS` keeps 2.17 scenes valid as they stand. Engine: `room/weather.ts` — grey light by the fields' own table, rain and
