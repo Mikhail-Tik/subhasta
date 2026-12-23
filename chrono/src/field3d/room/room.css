@@ -169,3 +169,7 @@
 .rm-head{text-shadow:0 1px 2px rgba(7,9,13,.9),0 0 10px rgba(7,9,13,.62),0 0 26px rgba(7,9,13,.42)}
 .rm-head::before{top:-56px;bottom:-48px;left:-90px;right:-90px;
   background:radial-gradient(farthest-side at 50% 50%,rgba(7,9,13,.3),rgba(7,9,13,.2) 45%,rgba(7,9,13,.06) 78%,rgba(7,9,13,0) 100%)}
+
+/* A-20: over a light wall (Цюрих 1917, Шпигельгассе) the hero's line and the date over the title read faint: a step more ink */
+.rm-head .rm-person{color:rgba(242,236,225,.86)}
+.rm-head .rm-kick{color:rgba(242,236,225,.8)}
