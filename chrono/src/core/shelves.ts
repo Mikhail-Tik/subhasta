@@ -75,10 +75,27 @@ export type NodeRow = [string, string, string, string, string, string?, 1?];
 /** A stop of a road as the core's file holds it: [first day, last day or '', place, lat, lng]. */
 export type StopRow = [string, string, string, number, number];
 export type PackedPerson = Omit<PersonEntry, 'stops'> & { stops?: StopRow[] };
-export type PackedInventory = Omit<Inventory, 'nodes' | 'people'> & { nodes: NodeRow[]; people: PackedPerson[] };
+/** An event of the chronicle as the core's file holds it: [id, kind, date, title, battle or '', place, lat, lng] (no place: five long). */
+export type EventRow = [string, EventEntry['kind'], EventEntry['date'], string, string, string?, number?, number?];
+export type PackedInventory = Omit<Inventory, 'nodes' | 'people' | 'events'> & { nodes: NodeRow[]; people: PackedPerson[]; events: EventRow[] };
+/** The library as the core's file holds it: the ids one a line, and for each its shelf as one letter of `SHELF_NAMES` ('-' the core). */
+export interface PackedLibrary { ids: string; at: string }
+export function packLibrary(lib: [string, ShelfName | ''][]): PackedLibrary {
+  return { ids: lib.map(([id]) => id).join('\n'), at: lib.map(([, n]) => (n ? String(SHELF_NAMES.indexOf(n)) : '-')).join('') };
+}
+export function openLibrary(lib: PackedLibrary | [string, ShelfName | ''][]): [string, ShelfName | ''][] {
+  if (Array.isArray(lib)) return lib;
+  const ids = lib.ids ? lib.ids.split('\n') : [];
+  return ids.map((id, i) => [id, lib.at[i] === '-' ? '' : SHELF_NAMES[Number(lib.at[i])]!]);
+}
 export function packInventory(inv: Inventory): PackedInventory {
   const people = inv.people.map(({ stops, ...p }) => (stops ? { ...p, stops: stops.map((q): StopRow => [q.from, q.to ?? '', q.place.name, q.place.coord.lat, q.place.coord.lng]) } : p));
-  return { ...inv, people, nodes: inv.nodes.map((n) => {
+  const events = inv.events.map((e): EventRow => {
+    const row: EventRow = [e.id, e.kind, e.date, e.title, e.battleId ?? ''];
+    if (e.place) row.push(e.place.name, e.place.coord.lat, e.place.coord.lng);
+    return row;
+  });
+  return { ...inv, people, events, nodes: inv.nodes.map((n) => {
     const row: NodeRow = [n.id, n.chapterId, n.regionId, n.date.start, n.date.precision];
     if (n.date.end || n.later) row.push(n.date.end ?? '');
     if (n.later) row.push(1);
@@ -87,7 +104,10 @@ export function packInventory(inv: Inventory): PackedInventory {
 }
 export function openInventory(inv: PackedInventory): Inventory {
   const people = inv.people.map(({ stops, ...p }): PersonEntry => (stops ? { ...p, stops: stops.map(([from, to, name, lat, lng]) => ({ from, ...(to ? { to } : {}), place: { name, coord: { lat, lng } } }) as StopEntry) } : p));
-  return { ...inv, people, nodes: inv.nodes.map(([id, chapterId, regionId, start, precision, end, later]) => ({
+  const events = inv.events.map(([id, kind, date, title, battleId, name, lat, lng]): EventEntry => ({
+    id, kind, date, title, ...(battleId ? { battleId } : {}), ...(name !== undefined ? { place: { name, coord: { lat: lat!, lng: lng! } } } : {}),
+  }));
+  return { ...inv, people, events, nodes: inv.nodes.map(([id, chapterId, regionId, start, precision, end, later]) => ({
     id, chapterId, regionId, date: { start, precision, ...(end ? { end } : {}) } as NodeEntry['date'], ...(later ? { later: true } : {}),
   })) };
 }

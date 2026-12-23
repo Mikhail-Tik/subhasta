@@ -78,6 +78,8 @@ function eras(): Plugin {
       /* the epoch (its threads and passages «привело к») is read by «Связи» and the reading room only, both of which wait for every
          shelf: it rides with the grid's shelf, not in the first screen (≈ 19 KB) */
       if (list.EPOCHS[id] !== undefined) (parts.synchrony ??= {}).epoch = list.EPOCHS[id];
+      /* the library of sources as two lines, not 400-odd pairs (≈ 6 KB of the first screen; core/load.ts opens it) */
+      (core as unknown as { library: unknown }).library = shelves.packLibrary(core.library);
       const put = (name: string, data: unknown): string => named(`era/${id}/${name}`, JSON.stringify(data));
       eras[id] = { core: put('core', core), shelves: Object.fromEntries(Object.entries(parts).map(([n, s]) => [n, put(n, s)])) };
     }

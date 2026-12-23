@@ -6,7 +6,7 @@
    the tests and the tools open it whole (loadEra). */
 import type { SynchronyCartridge } from '../types/chronoglobe';
 import { type EraIndex, indexEra } from './era';
-import type { EraCore, Shelf, ShelfName } from './shelves';
+import { type EraCore, type Shelf, type ShelfName, openLibrary } from './shelves';
 
 const VERSIONS = new Set(['2.0', '2.1', '2.2', '2.3', '2.4']);
 
@@ -25,7 +25,9 @@ export function loadEra(input: unknown, epoch?: unknown): EraIndex {
 
 /** A cartridge by its core; `read` brings a shelf (a file beside the page) when something first asks for it. */
 export function openEra(core: EraCore, read: (name: ShelfName) => Promise<Shelf>): EraIndex {
-  if (!core || typeof core !== 'object' || !core.cartridge || !core.inventory || !Array.isArray(core.library)) throw new Error('Ядро картриджа не прочитано.');
+  if (!core || typeof core !== 'object' || !core.cartridge || !core.inventory || !core.library) throw new Error('Ядро картриджа не прочитано.');
+  /* the core's file holds its library as two lines (core/shelves.ts packLibrary); a core cut in memory, as a list */
+  core.library = openLibrary(core.library as Parameters<typeof openLibrary>[0]);
   const pkg = checked(core.cartridge);
   /* the grid and its pictures stand on a shelf; until it is read they are empty lists, as the schema has them */
   pkg.synchrony ??= [];
