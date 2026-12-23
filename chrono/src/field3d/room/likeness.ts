@@ -74,6 +74,8 @@ const SHUL = 'В. В. Шульгин. Дни. Л.: Прибой, 1925';
 const SHUL_URL = 'https://archive.org/details/shulginvvdnizapiskil192590';
 const DUMA1906 = 'Члены Государственной думы (портреты и биографии). Первый созыв. Сост. М. М. Боиович. М.: Т-во И. Д. Сытина, 1906';
 const DUMA1906_URL = 'https://archive.org/details/chlenygosudarstvennojdumy38';
+const DUMA4 = 'Члены Государственной думы (портреты и биографии). Четвертый созыв. Сост. М. М. Боиович. М.: Т-во И. Д. Сытина, 1913';
+const DUMA4_URL = 'https://archive.org/details/chlenygosudarstvennojdumy33';
 const CONSTANT = 'Констан (L. Constant Wairy). Mémoires. Paris, 1830; по картриджу 1812 г.';
 
 export const LIKENESSES: readonly Likeness[] = [
@@ -447,12 +449,15 @@ export const LIKENESSES: readonly Likeness[] = [
   },
   {
     id: 'konovalov', name: 'А. И. Коновалов', born: 1875, seen: 1917, died: 1949, height: 1.76, stout: 0.35,
-    face: { wide: 1.04, long: 0.99, jaw: 1.03, chin: 0, noseLen: 0.98, hook: 0, noseW: 1.08, bulb: 0.3, lips: 1, mouth: 1.02, eyeSize: 0.95, lid: 0.35, browH: 0, browThick: 1.05, forehead: 0.75, cheek: 0.15, jowl: 0.3 },
-    hair: { colour: 0x3a2e24, grey: 0.2, bald: 0.35, temple: 0.4, volume: 0.2, part: 0.7 },
-    moustache: { k: 1, droop: 0.15, thick: 0.9 },
+    /* a full round shaven face, glasses, short dark hair parted at the side */
+    face: { wide: 1.07, long: 0.97, jaw: 1.06, chin: 0.05, noseLen: 0.98, hook: 0, noseW: 1.08, bulb: 0.3, lips: 1, mouth: 1.02, eyeSize: 0.95, lid: 0.35, browH: 0, browThick: 1.05, forehead: 0.6, cheek: 0.1, jowl: 0.35, chin2: 0.2 },
+    hair: { colour: 0x2e2620, grey: 0.1, bald: 0.2, temple: 0.35, volume: 0.3, part: 0.7 },
     pinceNez: true,
-    basis: 'По словам Малянтовича: отвечал, «глядя на меня поверх пенснэ». Остальные черты — реконструкция.',
-    sources: [{ kind: 'words', text: `${MAL}, с. 116`, url: MAL_URL, grade: 'S' }],
+    basis: 'По снимку в альбоме «Члены Государственной думы» четвёртого созыва (1913): полное круглое бритое лицо, очки, короткие тёмные волосы на пробор. Малянтович в Зимнем: отвечал, «глядя на меня поверх пенснэ».',
+    sources: [
+      { kind: 'photo', text: `${DUMA4}, с. 140`, url: `${DUMA4_URL}/page/n209/mode/1up`, grade: 'V' },
+      { kind: 'words', text: `${MAL}, с. 116`, url: MAL_URL, grade: 'S' },
+    ],
   },
   {
     id: 'malyantovich', name: 'П. Н. Малянтович', born: 1869, seen: 1917, died: 1940, height: 1.72, stout: 0.3,
@@ -610,21 +615,30 @@ export const LIKENESSES: readonly Likeness[] = [
   },
   /* Pskov, 2 March 1917: V. V. Shulgin's «Days» */
   {
-    id: 'guchkov', name: 'А. И. Гучков', born: 1862, seen: 1917, died: 1936, height: 1.72, stout: 0.45,
-    face: { wide: 1.04, long: 1, jaw: 1.02, chin: 0.05, noseLen: 1, hook: 0.1, noseW: 1.05, lips: 0.95, mouth: 1, eyeSize: 0.93, lid: 0.5, browH: -0.05, browThick: 1, forehead: 0.85, cheek: 0.2, jowl: 0.3 },
-    hair: { colour: 0x4a4038, grey: 0.5, bald: 0.7, crown: 0.4, temple: 0.6, volume: 0.05 },
-    beard: { len: 0.025, point: 0.5, thick: 0.85, span: 0.9 },
-    moustache: { k: 1.05, thick: 1, droop: 0.15 },
-    basis: 'Шульгин пишет, как Гучков говорил, а не каков он с виду. Облик — реконструкция: снимка, где он подписан верно, в открытых собраниях мы не нашли.',
-    sources: [{ kind: 'words', text: `${SHUL}, с. 176`, url: SHUL_URL, grade: 'S' }],
+    id: 'guchkov', name: 'А. И. Гучков', born: 1862, seen: 1917, died: 1936, height: 1.72, stout: 0.3,
+    /* dark hair cut short and brushed up, going back at the temples; heavy brows; a full trimmed beard and moustache */
+    face: { wide: 1.02, long: 1.03, jaw: 1.02, chin: 0.05, noseLen: 1.04, hook: 0.1, noseW: 1.04, lips: 0.95, mouth: 1, eyeSize: 0.93, lid: 0.5, browH: -0.15, browThick: 1.25, forehead: 0.6, cheek: 0.2, jowl: 0.15 },
+    hair: { colour: 0x3a3028, grey: 0.35, bald: 0.15, temple: 0.5, volume: 0.35 },
+    beard: { len: 0.025, thick: 1.05, span: 1, point: 0.1 },
+    moustache: { k: 1.1, thick: 1.1, droop: 0.2 },
+    basis: 'По снимку в альбоме «Члены Государственной думы» третьего созыва (изд. 1913): короткие тёмные волосы вверх, тяжёлые брови, полная подстриженная борода. К 1917 году — с проседью. Как говорил — по Шульгину: «положив правую руку на стол и опустив глаза».',
+    sources: [
+      { kind: 'photo', text: 'Члены Государственной думы (портреты и биографии). Третий созыв. Сост. М. М. Боиович. 6-е изд. М.: Т-во И. Д. Сытина, 1913, с. 181', url: 'https://archive.org/details/chlenygosudarstvennojdumy3/page/n250/mode/1up', grade: 'V' },
+      { kind: 'words', text: `${SHUL}, с. 176`, url: SHUL_URL, grade: 'S' },
+    ],
   },
   {
-    id: 'shulgin', name: 'В. В. Шульгин', born: 1878, seen: 1917, died: 1976, height: 1.8, stout: 0.1,
-    face: { wide: 0.97, long: 1.05, jaw: 1, chin: 0.15, noseLen: 1.06, hook: 0.3, noseW: 0.96, lips: 0.88, mouth: 0.98, eyeSize: 0.97, lid: 0.35, browH: 0.1, browThick: 1.05, forehead: 0.75, cheek: 0.35 },
-    hair: { colour: 0x3a3028, grey: 0.1, bald: 0.3, temple: 0.45, volume: 0.25 },
-    moustache: { k: 1.15, thick: 1.15, droop: 0.1 },
-    basis: 'Сам о себе: явился к государю «небритый, в смятом воротничке, в пиджаке» (щетины модель лица пока не передаёт). Усы и черты — реконструкция.',
-    sources: [{ kind: 'words', text: `${SHUL}, с. 175`, url: SHUL_URL, grade: 'S' }],
+    id: 'shulgin', name: 'В. В. Шульгин', born: 1878, seen: 1917, died: 1976, height: 1.8, stout: 0.05,
+    /* light-brown hair cropped short and going back at the temples, a long face, a big moustache with its ends turned up, the chin shaven */
+    face: { wide: 0.97, long: 1.05, jaw: 0.98, chin: 0.1, noseLen: 1.04, hook: 0.1, noseW: 0.98, lips: 0.9, mouth: 1, eyeSize: 1, lid: 0.3, browH: 0.15, browThick: 0.9, forehead: 0.7, cheek: 0.3, ears: 1.08 },
+    hair: { colour: 0x6a5440, grey: 0.05, bald: 0.25, temple: 0.55, volume: 0.15 },
+    moustache: { k: 1.25, thick: 1.2, droop: -0.4 },
+    eyes: 0x6a7a86,
+    basis: 'По снимку в альбоме «Члены Государственной думы» четвёртого созыва (1913): коротко стриженные светлые волосы, длинное лицо, большие усы концами вверх, бритый подбородок. Сам о себе в Пскове: «небритый, в смятом воротничке, в пиджаке» (щетины модель лица пока не передаёт).',
+    sources: [
+      { kind: 'photo', text: `${DUMA4}, с. 51`, url: `${DUMA4_URL}/page/n120/mode/1up`, grade: 'V' },
+      { kind: 'words', text: `${SHUL}, с. 175`, url: SHUL_URL, grade: 'S' },
+    ],
   },
   {
     id: 'naryshkin', name: 'К. А. Нарышкин', born: 1868, seen: 1917, died: 1924, height: 1.7, stout: 0.3,
@@ -637,13 +651,24 @@ export const LIKENESSES: readonly Likeness[] = [
   /* the Finland Station, 3 April 1917 */
   {
     id: 'chkheidze', name: 'Н. С. Чхеидзе', born: 1864, seen: 1917, died: 1926, height: 1.6, stout: 0.1,
-    /* «a small figure», «utterly tired eyes» (Shulgin, in the Duma, March 1917) */
-    face: { wide: 0.98, long: 1.02, jaw: 1, chin: 0, noseLen: 1.08, hook: 0.5, noseW: 1, lips: 0.95, mouth: 1, eyeSize: 1, lid: 0.6, browH: -0.1, browThick: 1.25, forehead: 0.6, cheek: 0.3 },
-    hair: { colour: 0x2a221c, grey: 0.35, bald: 0.35, temple: 0.4, volume: 0.3, curl: 0.3 },
-    beard: { len: 0.035, thick: 1, span: 1, spread: 0.15 },
-    moustache: { k: 1.1, thick: 1.1, droop: 0.2 },
-    basis: 'По Шульгину: «маленькая фигурка», «совершенно усталые глаза», кавказский выговор. Борода и черты — реконструкция.',
-    sources: [{ kind: 'words', text: `${SHUL}, с. 154`, url: SHUL_URL, grade: 'S' }],
+    /* a high brow where the hair has gone back, heavy dark brows over deep eyes, a long thick dark beard and a big moustache */
+    face: { wide: 0.99, long: 1.03, jaw: 1, chin: 0, noseLen: 1.06, hook: 0.35, noseW: 1.02, lips: 0.95, mouth: 1, eyeSize: 0.95, lid: 0.6, browH: -0.2, browThick: 1.35, forehead: 0.75, cheek: 0.35 },
+    hair: { colour: 0x2a221c, grey: 0.25, bald: 0.5, temple: 0.6, volume: 0.2, curl: 0.1 },
+    beard: { len: 0.05, thick: 1.1, span: 1, spread: 0.25 },
+    moustache: { k: 1.15, thick: 1.2, droop: 0.4 },
+    basis: 'По снимку в альбоме «Члены Государственной думы» четвёртого созыва (1913): высокий лоб, тяжёлые тёмные брови, длинная густая борода и большие усы. По Шульгину: «маленькая фигурка», «совершенно усталые глаза».',
+    sources: [
+      { kind: 'photo', text: `${DUMA4}, с. 427`, url: `${DUMA4_URL}/page/n496/mode/1up`, grade: 'V' },
+      { kind: 'words', text: `${SHUL}, с. 154`, url: SHUL_URL, grade: 'S' },
+    ],
+  },
+  {
+    id: 'skobelev', name: 'М. И. Скобелев', born: 1885, seen: 1917, died: 1938, height: 1.76, stout: 0.2,
+    /* young, a broad shaven face, heavy lids, full lips; thick dark hair in a wave up and to the side */
+    face: { wide: 1.04, long: 0.99, jaw: 1.03, chin: 0, noseLen: 0.98, hook: 0, noseW: 1.05, lips: 1.08, mouth: 1, eyeSize: 0.95, lid: 0.55, browH: -0.15, browThick: 1.05, forehead: 0.4, cheek: 0.35 },
+    hair: { colour: 0x2e241c, volume: 0.85, curl: 0.45, part: 0.6, temple: 0.05 },
+    basis: 'По снимку в альбоме «Члены Государственной думы» четвёртого созыва (1913): молод, широкое бритое лицо, тяжёлые веки, густые тёмные волосы волной.',
+    sources: [{ kind: 'photo', text: `${DUMA4}, с. 422`, url: `${DUMA4_URL}/page/n491/mode/1up`, grade: 'V' }],
   },
   {
     id: 'sukhanov', name: 'Н. Н. Суханов', born: 1882, seen: 1917, died: 1940, height: 1.62, stout: 0,
@@ -654,6 +679,16 @@ export const LIKENESSES: readonly Likeness[] = [
     sources: [{ kind: 'words', text: `${SHUL}, с. 119`, url: SHUL_URL, grade: 'S' }],
   },
   /* the Tauride Palace, 27 April 1906: the album of the First Duma's members (Moscow: Sytin, 1906) printed a photograph of each */
+  {
+    id: 'korolenko', name: 'В. Г. Короленко', born: 1853, seen: 1906, died: 1921, height: 1.72, stout: 0.35,
+    /* a thick head of hair, a great full beard to the chest, deep-set eyes under heavy brows */
+    face: { wide: 1.03, long: 1.02, jaw: 1.02, chin: 0, noseLen: 1.02, hook: 0.1, noseW: 1.08, bulb: 0.3, lips: 1, mouth: 1, eyeSize: 0.92, lid: 0.45, browH: -0.2, browThick: 1.3, forehead: 0.55, cheek: 0.25 },
+    hair: { colour: 0x5a4c40, grey: 0.45, volume: 0.85, curl: 0.6, temple: 0.15, nape: 0.5 },
+    beard: { len: 0.075, colour: 0x6a6056, thick: 1.15, span: 1, spread: 0.4 },
+    moustache: { k: 1.15, thick: 1.15, droop: 0.35 },
+    basis: 'По снимку в книге «Памяти Вл. Г. Короленко» (1922): густые волосы, большая окладистая борода, глубоко посаженные глаза под тяжёлыми бровями. Снимок поздний; в 1906 году волосы темнее, с проседью — реконструкция.',
+    sources: [{ kind: 'photo', text: 'Памяти Вл. Г. Короленко. Под ред. В. А. Мякотина. М.: Задруга, 1922, фронтиспис', url: 'https://archive.org/details/1922_20261002/page/n5/mode/1up', grade: 'S' }],
+  },
   {
     id: 'muromtsev', name: 'С. А. Муромцев', born: 1850, seen: 1906, died: 1910, height: 1.78, stout: 0.2,
     /* white hair brushed back from a high brow, spectacles, a long straight nose, a full grey beard to a point and a grey moustache */

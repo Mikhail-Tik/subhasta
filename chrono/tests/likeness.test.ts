@@ -146,8 +146,8 @@ describe('the historical people of all the scenes', () => {
       'winter-palace-1917': ['antonov', 'chudnovsky', 'konovalov', 'malyantovich', 'kartashev', 'kishkin', 'nikitin', 'maslov', 'liverovsky', 'tretyakov', 'bernatsky', 'verderevsky', 'tereshchenko', 'gvozdev', 'palchinsky'],
       'ipatiev-1918': ['botkin', 'trupp', 'demidova', 'kharitonov', 'sednev'],
       'pskov-1917': ['guchkov', 'shulgin', 'naryshkin'],
-      'finland-station-1917': ['chkheidze', 'sukhanov'],
-      'tauride-duma-1906': ['muromtsev', 'petrunkevich', 'onipko', 'kokovtsov'],
+      'finland-station-1917': ['chkheidze', 'sukhanov', 'skobelev'],
+      'tauride-duma-1906': ['muromtsev', 'petrunkevich', 'onipko', 'kokovtsov', 'korolenko'],
     };
     for (const [scene, ids] of Object.entries(named)) {
       const here = new Set(((await ROOM_SCENES[scene]!()).people ?? []).map((f) => f.id));
