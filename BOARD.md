@@ -309,7 +309,9 @@
 - accept: тот же вид: берег — плавная линия, мосты и дома на прежних местах. Каменная набережная — отдельно, B-11.
 
 ### B-11 P2 Каменная набережная Сены в Париже 1814 года
-- status: open
+- status: claimed
+- owner: claude-immersion · branch claude/B-11-seine-quays · 2026-12-23 UTC
+- source: F.-M. Marchant de Beaumont, «Le conducteur de l'étranger à Paris», Paris: J. Moronval, 1814, с. 113–115 (archive.org, факсимиле): 49 набережных от моста Аустерлиц до Иенского, «revêtus de pierres», с тротуарами; порты — мощёные пологие спуски
 - files: `chrono/src/field3d/capitals/**` или `city.ts`; источник набережных (план или вид эпохи) — к полосе C
 - evidence: codex-opus, 22 дек: у Лувра к воде спускается голый склон; у Невы набережная есть (`capitals/streets.ts embankment`).
 - accept: набережная по берегу `Ground.river` (`field3d/river.ts`, L-18) с меткой достоверности и источником; вызовов отрисовки не прибавилось.
