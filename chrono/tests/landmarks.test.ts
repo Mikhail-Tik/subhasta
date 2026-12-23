@@ -68,4 +68,26 @@ describe('the landmarks', () => {
     expect(-side).toBeLessThan(37);
     expect(p.length / 9).toBeLessThan(60000);
   });
+  it('builds the works of St Isaac\'s and the heap of stone of 1825 inside their outlines, low over the ground', async () => {
+    const pm = readGrounds(GROUNDS['war-1812']).find((x) => x.battleId === 'petersburg')!;
+    const pg = await groundOf(pm);
+    const pgr = new Ground(pm, pg.heights, pg.marks);
+    const pp = readPlan(file(planOf(pm.files.ground)), pgr, '1825-12-26')!;
+    for (const name of ['Стройка Исаакиевского собора', 'Склад камня для стройки собора']) {
+      const k = pp.masonry!.buildings.find((b) => b.name === name)!;
+      expect(isLandmark(name)).toBe(true);
+      expect(landmarkNote(name)).toMatch(/Пресняков.*Корф.*реконструкция/s);
+      const out = buildLandmarks(pgr, { walls: [], towers: [], buildings: [k] })!;
+      const p = out.geometry.getAttribute('position').array, foot = pgr.heightAt(k.x, k.z) - 0.6;
+      let top = -Infinity, x0 = Infinity, x1 = -Infinity;
+      for (let i = 0; i + 2 < p.length; i += 3) { top = Math.max(top, p[i + 1]!); x0 = Math.min(x0, p[i]!); x1 = Math.max(x1, p[i]!); }
+      const px = k.poly!.map((q) => q.x);
+      expect(x0).toBeGreaterThan(Math.min(...px) - 1);
+      expect(x1).toBeLessThan(Math.max(...px) + 1);
+      /* the hoarding and heaps under 7 m; the works' timber hoists to 12.5 m */
+      expect(top - foot).toBeLessThan(name.startsWith('Стройка') ? 14 : 7);
+      expect(top - foot).toBeGreaterThan(2);
+      expect(p.length / 9).toBeLessThan(30000);
+    }
+  });
 });

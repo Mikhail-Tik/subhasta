@@ -97,7 +97,9 @@ export function winterSquare(g: Ground, scene: THREE.Scene, light?: Record<strin
       for (let x = -w; x <= w; x += .97) soldier(a, -318 + x, 106 + d * sign, sign > 0 ? 0 : Math.PI, ++n, true);
       for (let z = -d + 1; z < d - .85; z += .97) soldier(a, -318 + w * sign, 106 + z, -sign * Math.PI / 2, ++n, true);
     }
-    for (let z = 32; z < 158; z += 1.12) soldier(b, -238 + 1.25 * rank, z, Math.PI / 2, ++n, false);
+    /* the Horse Guards' line: its right flank rests on the stone yard by the Neva, fifty paces from the monument
+       (Presnyakov 1926, p. 118; the yard is the plan's «Склад камня для стройки собора») */
+    for (let z = -11; z < 158; z += 1.12) soldier(b, -238 + 1.25 * rank, z, Math.PI / 2, ++n, false);
   }
   const clock = { value: 0 };
   const outdoors = { ...light, uTime: clock };

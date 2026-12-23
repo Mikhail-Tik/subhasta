@@ -61,7 +61,17 @@ fort_px = F['peter-paul-fortress']['line_px']
 # the buildings: a hall from one end of its axis to the other, or a body at its sign turned along two points of the sheet
 buildings, foot = [], []
 for b in reg['buildings']:
-    r = {k: b[k] for k in ('kind', 'name', 'w', 'h', 'evidence', 'placed', 'since', 'until', 'story', 'note', 'sources') if k in b}
+    r = {k: b[k] for k in ('kind', 'name', 'w', 'h', 'evidence', 'placed', 'since', 'until', 'story', 'note', 'sources', 'what') if k in b}
+    if 'poly_px' in b or 'poly_ll' in b:
+        # an outline: off the sheet's pixels, or given on the ground (lat, lng) where a text places it from a point of the plan
+        r['poly'] = [ll(q) for q in b['poly_px']] if 'poly_px' in b else b['poly_ll']
+        r['at'] = [round(sum(q[0] for q in r['poly']) / len(r['poly']), 6), round(sum(q[1] for q in r['poly']) / len(r['poly']), 6)]
+        r.setdefault('w', 0)
+        cx, cz = local(r['at'])
+        Q = [local(q) for q in r['poly']]
+        foot.append((cx, cz, 0.0, min(x for x, _ in Q) - cx - 6, max(x for x, _ in Q) - cx + 6, cz - max(z for _, z in Q) - 6, cz - min(z for _, z in Q) + 6))
+        buildings.append(r)
+        continue
     if 'from_px' in b:
         (xa, za), (xb, zb) = L(b['from_px']), L(b['to_px'])
         r['at'] = ll([(b['from_px'][0] + b['to_px'][0]) / 2, (b['from_px'][1] + b['to_px'][1]) / 2])

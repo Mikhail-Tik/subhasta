@@ -268,3 +268,49 @@ describe('the Kazan cathedral in Petersburg', async () => {
     c.dispose();
   });
 });
+
+/* B-40: the works of St Isaac's in December 1825 (Presnyakov 1926, с. 117–118; Korff 1857, с. 208; Pushkarev 1839, с. 177) */
+describe('the works of St Isaac\'s on the Senate square in 1825', async () => {
+  const m = readGrounds(GROUNDS['war-1812']).find((x) => x.battleId === 'petersburg')!;
+  const { heights, marks } = await groundOf(m);
+  const g = new Ground(m, heights, marks);
+  const raw = read(planOf(m.files.ground));
+  it('stands Rinaldi\'s church until 1819, then the hoarded works and the heap of stone by the Neva, each with its card', () => {
+    const names = (day: string): string[] => readPlan(raw, g, day)!.masonry!.buildings.map((b) => b.name);
+    expect(names('1812-08-01')).toContain('Исаакиевская церковь');
+    expect(names('1812-08-01')).not.toContain('Стройка Исаакиевского собора');
+    expect(names('1825-12-26')).not.toContain('Исаакиевская церковь');
+    expect(names('1825-12-26')).toEqual(expect.arrayContaining(['Стройка Исаакиевского собора', 'Склад камня для стройки собора']));
+    const plan = readPlan(raw, g, '1825-12-26')!;
+    const works = plan.masonry!.buildings.find((b) => b.name === 'Стройка Исаакиевского собора')!;
+    const stone = plan.masonry!.buildings.find((b) => b.name === 'Склад камня для стройки собора')!;
+    /* «шагов пятьдесят» from the heap to the monument (the field's monument: capitals/streets.ts) */
+    const M = g.toLocal(59.936959, 30.303042);
+    const near = Math.min(...stone.poly!.map((p) => Math.hypot(p.x - M.x, p.z - M.z)));
+    expect(near).toBeGreaterThan(30);
+    expect(near).toBeLessThan(60);
+    const part = { ...plan.city!, blocks: plan.city!.blocks.filter((b) => b.p.some((q) => Math.hypot(q.x - works.x, q.z - works.z) < 350)) };
+    const c = new City(g, part, plan.masonry, new THREE.MeshBasicMaterial(), { uTime: { value: 0 } });
+    const cards = (c as unknown as { cards: { title: string; lines: { head: string; text: string }[] }[] }).cards;
+    const w = cards.findIndex((q) => q.title === 'Стройка Исаакиевского собора'), text = cards[w]!.lines.map((l) => `${l.head}: ${l.text}`).join(' ');
+    expect(text).toMatch(/^Что это: Место работ/);
+    expect(text).toMatch(/История: .*Воинова/);
+    expect(text).toMatch(/Пресняков.*с\. 117–118/);
+    const solids = (c as unknown as { solids: { poly: number[] | null; card: number }[] }).solids;
+    const inside = (x: number, z: number, P: { x: number; z: number }[]): boolean => {
+      let on = false;
+      for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i]!.z > z) !== (P[j]!.z > z) && x < ((P[j]!.x - P[i]!.x) * (z - P[i]!.z)) / (P[j]!.z - P[i]!.z) + P[i]!.x) on = !on;
+      return on;
+    };
+    const k = cards.findIndex((q) => q.title === 'Склад камня для стройки собора');
+    expect(cards[k]!.lines.map((l) => l.text).join(' ')).toMatch(/шагов пятьдесят/);
+    for (const s of solids) for (const [own, foot] of [[w, works.poly!], [k, stone.poly!]] as const) {
+      if (!s.poly || s.card === own) continue;
+      let x = 0, z = 0;
+      for (let i = 0; i < s.poly.length; i += 2) { x += s.poly[i]!; z += s.poly[i + 1]!; }
+      x /= s.poly.length / 2; z /= s.poly.length / 2;
+      expect(inside(x, z, foot), `${cards[s.card]?.title} in ${cards[own]!.title}`).toBe(false);
+    }
+    c.dispose();
+  });
+});

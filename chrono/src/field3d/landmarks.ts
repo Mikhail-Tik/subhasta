@@ -280,7 +280,9 @@ export function kazanFoot(b: { x: number; z: number; yaw: number; l: number }): 
 }
 
 /* ───────── the landmarks ───────── */
-interface Size { w: number; l: number; h: number; height: number; tent: number }
+interface Size { w: number; l: number; h: number; height: number; tent: number;
+  /** the plan's outline in the building's frame (a along its turn, b across), where the file gives one */
+  poly?: { a: number; b: number }[] }
 interface Hero { match: RegExp; note: string; build(B: Builder, s: Size): void }
 const RECON = 'Облик — реконструкция по общему виду здания XVI–XVII вв.: ярусы, пропорции, узоры и цвета без числа из источника.';
 
@@ -642,6 +644,134 @@ const HEROES: Hero[] = [
       }
     },
   },
+  {
+    match: /^Стройка Исаакиевского собора/,
+    note: 'Забор вокруг работ, «почти доходивший до угла позднейшего здания синода», и дрова за ним — по А. Е. Преснякову (1926, с. 117–118) и М. А. Корфу (1857, с. 208); очертание забора — по плану 1776 г. и этим словам. Высота забора, кладка фундамента над землёй, подъёмные мачты, груды камня и сараи мастеров — реконструкция: как выглядели работы в декабре 1825 г., источники пакета не говорят.',
+    build(B, s) {
+      const P = s.poly ?? [];
+      if (P.length < 3) return;
+      const PLANK: RGB = [0.36, 0.3, 0.23], PLANK2: RGB = [0.42, 0.35, 0.27], POST: RGB = [0.27, 0.22, 0.17], GRANITE: RGB = [0.5, 0.42, 0.4], GRANITE2: RGB = [0.58, 0.5, 0.47], LOGS: RGB = [0.46, 0.34, 0.22], CUT: RGB = [0.72, 0.6, 0.44];
+      const Q = (a: number, b: number, h: number): THREE.Vector3 => B.P(a, b, h);
+      const H = 3.2;
+      /* the hoarding: planks in 1.5 m panels of two shades, a post every 3 m, a rail along the top */
+      for (let i = 0; i < P.length; i++) {
+        const p = P[i]!, q = P[(i + 1) % P.length]!, L = Math.hypot(q.a - p.a, q.b - p.b), ua = (q.a - p.a) / L, ub = (q.b - p.b) / L, n = Math.max(1, Math.round(L / 1.5));
+        for (let k = 0; k < n; k++) {
+          const t0 = (k / n) * L, t1 = ((k + 1) / n) * L, top = H - 0.25 * Math.abs(Math.sin(i * 7.1 + k * 1.37));
+          B.plate(Q(p.a + ua * t0, p.b + ub * t0, -0.2), Q(p.a + ua * t1, p.b + ub * t1, -0.2), Q(p.a + ua * t1, p.b + ub * t1, top), Q(p.a + ua * t0, p.b + ub * t0, top), k % 3 ? PLANK : PLANK2, K_WHITE);
+          if (k % 2 === 0) { const a = p.a + ua * t0, b = p.b + ub * t0; B.box(a - 0.12, a + 0.12, b - 0.12, b + 0.12, -0.2, H + 0.3, POST, K_WHITE); }
+        }
+      }
+      /* the frame of the works: along the hoarding's longest side (the square's), inward */
+      let best = 0, ia = 0;
+      for (let i = 0; i < P.length; i++) { const p = P[i]!, q = P[(i + 1) % P.length]!, L = Math.hypot(q.a - p.a, q.b - p.b); if (L > best) { best = L; ia = i; } }
+      const A0 = P[ia]!, A1 = P[(ia + 1) % P.length]!, ua = (A1.a - A0.a) / best, ub = (A1.b - A0.b) / best;
+      let cx = 0, cz = 0;
+      for (const p of P) { cx += p.a; cz += p.b; }
+      cx /= P.length; cz /= P.length;
+      /* inward: the side of the long edge the middle lies on */
+      const side = Math.sign((cx - A0.a) * -ub + (cz - A0.b) * ua) || 1, na = -ub * side, nb = ua * side;
+      const at = (u: number, w: number): [number, number] => [A0.a + ua * u + na * w, A0.b + ub * u + nb * w];
+      const blk = (u0: number, u1: number, w0: number, w1: number, h0: number, h1: number, rgb: RGB): void => {
+        const c = [at(u0, w0), at(u1, w0), at(u1, w1), at(u0, w1)];
+        const lo = c.map(([a, b]) => Q(a, b, h0)), hi = c.map(([a, b]) => Q(a, b, h1));
+        for (let k = 0; k < 4; k++) B.plate(lo[k]!, lo[(k + 1) % 4]!, hi[(k + 1) % 4]!, hi[k]!, rgb, K_WHITE);
+        B.plate(hi[0]!, hi[1]!, hi[2]!, hi[3]!, rgb, K_WHITE);
+      };
+      /* firewood stacked inside the hoarding along the square's side (Presnyakov, с. 117) */
+      for (let k = 0; k < 7; k++) {
+        const u = best * (0.12 + k * 0.11);
+        blk(u, u + 9, 3.5, 5.2, -0.1, 1.9 + 0.3 * Math.sin(k * 2.3), LOGS);
+        blk(u + 0.1, u + 8.9, 3.45, 3.5, 0, 1.8, CUT);
+      }
+      /* the works (a reconstruction): the new cathedral's foundation risen above ground in courses of granite — the walls of a
+         square body with a portico stub on each face and the crossing walls inside, the interior still open — two timber
+         hoists, heaps of blocks on the ground between the works and the hoarding, two sheds of the masters at the far side */
+      const far = Math.max(...P.map((p) => (p.a - A0.a) * na + (p.b - A0.b) * nb)), mid = best / 2;
+      const wc = Math.max(34, far / 2 + 4), R = Math.min(30, wc - 12, best / 2 - 14), T = 4.5;
+      const course = (u0: number, u1: number, v0: number, v1: number, h: number): void => {
+        /* two courses, the upper set back half a metre, so the masonry reads as laid, not cast */
+        blk(mid + u0, mid + u1, wc + v0, wc + v1, -0.1, h * 0.55, GRANITE);
+        blk(mid + u0 + 0.5, mid + u1 - 0.5, wc + v0 + 0.5, wc + v1 - 0.5, h * 0.55, h, GRANITE2);
+      };
+      course(-R, R, -R, -R + T, 2.6);
+      course(-R, R, R - T, R, 2.2);
+      course(-R, -R + T, -R + T, R - T, 2.4);
+      course(R - T, R, -R + T, R - T, 2.0);
+      course(-2.2, 2.2, -R + T, R - T, 1.4);
+      course(-R + T, R - T, -2.2, 2.2, 1.2);
+      for (const [u0, u1, v0, v1, h] of [[-12, 12, -R - 14, -R, 1.6], [-12, 12, R, R + 12, 1.1], [-R - 12, -R, -12, 12, 1.3], [R, R + 12, -12, 12, 1.0]] as const) {
+        course(u0, u0 + 3.5, v0, v1, h);
+        course(u1 - 3.5, u1, v0, v1, h);
+      }
+      /* the hoists: a mast of squared timber with a jib at the top, on the body's near corners */
+      for (const [u, v] of [[-R + 2, -R - 3], [R - 2, -R - 3]] as const) {
+        blk(mid + u - 0.25, mid + u + 0.25, wc + v - 0.25, wc + v + 0.25, -0.1, 12.5, POST);
+        blk(mid + u - 0.15, mid + u + 0.15, wc + v - 6, wc + v + 0.6, 11.6, 12.1, POST);
+        blk(mid + u - 1.4, mid + u + 1.4, wc + v - 1.4, wc + v + 1.4, -0.1, 0.5, PLANK2);
+      }
+      /* heaps of granite blocks on a 7 m lattice between the works and the hoarding, two to four blocks high */
+      const inside = (a: number, b: number): boolean => {
+        let on = false;
+        for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i]!.b > b) !== (P[j]!.b > b) && a < ((P[j]!.a - P[i]!.a) * (b - P[i]!.b)) / (P[j]!.b - P[i]!.b) + P[i]!.a) on = !on;
+        return on;
+      };
+      let k = 0;
+      for (let u = 6; u < best - 6; u += 7) for (let w = 8; w < far - 6; w += 7) {
+        k++;
+        const r1 = Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1, r2 = Math.abs(Math.sin(k * 78.233) * 12345.678) % 1;
+        const du = u - mid, dw = w - wc;
+        if (r1 < 0.45 || Math.max(Math.abs(du), Math.abs(dw)) < R + 16 || w < 7) continue;
+        const [a, b] = at(u, w);
+        if (!inside(a, b)) continue;
+        const layers = 2 + Math.floor(r2 * 3);
+        for (let l = 0; l < layers; l++) for (let m = 0; m < 3 - (l >> 1); m++) {
+          const s0 = (m - 1) * 1.3;
+          blk(u + s0 - 1.1, u + s0 + 1.1, w - 0.6 + l * 0.2, w + 0.6 + l * 0.2, l * 1.1 - 0.1, l * 1.1 + 1.0, (l + m + k) % 3 ? GRANITE : GRANITE2);
+        }
+      }
+      /* two plank sheds of the masters at the far side */
+      const w1 = Math.max(wc + R + 14, far - 16);
+      for (const u of [best * 0.2, best * 0.62]) {
+        blk(u, u + 18, w1 + 1, w1 + 8, -0.1, 3.6, PLANK2);
+        const ra = at(u, w1 + 1), rb = at(u + 18, w1 + 1), rc = at(u + 18, w1 + 8), rd = at(u, w1 + 8), m0 = at(u, w1 + 4.5), m1 = at(u + 18, w1 + 4.5);
+        B.plate(Q(ra[0], ra[1], 3.6), Q(rb[0], rb[1], 3.6), Q(m1[0], m1[1], 5.4), Q(m0[0], m0[1], 5.4), POST, K_WHITE);
+        B.plate(Q(rd[0], rd[1], 3.6), Q(rc[0], rc[1], 3.6), Q(m1[0], m1[1], 5.4), Q(m0[0], m0[1], 5.4), POST, K_WHITE);
+      }
+    },
+  },
+  {
+    match: /^Склад камня для стройки собора/,
+    note: 'Склад камня «на углу Адмиралтейского бульвара и Невы», до которого от памятника Петру I было «шагов пятьдесят», — по А. Е. Преснякову (1926, с. 118) и М. А. Корфу (1857, с. 208). Очертание склада, высота груд и вид блоков — реконструкция.',
+    build(B, s) {
+      const P = s.poly ?? [];
+      if (P.length < 3) return;
+      const GRANITE: RGB = [0.52, 0.44, 0.42], GRANITE2: RGB = [0.6, 0.53, 0.5], GREY: RGB = [0.55, 0.55, 0.53];
+      const inside = (a: number, b: number): boolean => {
+        let on = false;
+        for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i]!.b > b) !== (P[j]!.b > b) && a < ((P[j]!.a - P[i]!.a) * (b - P[i]!.b)) / (P[j]!.b - P[i]!.b) + P[i]!.a) on = !on;
+        return on;
+      };
+      let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+      for (const p of P) { a0 = Math.min(a0, p.a); a1 = Math.max(a1, p.a); b0 = Math.min(b0, p.b); b1 = Math.max(b1, p.b); }
+      /* heaps on a 6 m lattice, each of blocks 2.2 × 1.1 × 1.1 m stacked two to four high, turned a little */
+      let k = 0;
+      for (let a = a0 + 3; a < a1 - 2; a += 6) for (let b = b0 + 3; b < b1 - 2; b += 6) {
+        k++;
+        const r1 = Math.abs(Math.sin(k * 12.9898 + a) * 43758.5453) % 1, r2 = Math.abs(Math.sin(k * 78.233 + b) * 12345.678) % 1;
+        if (!inside(a, b) || r1 < 0.18) continue;
+        const layers = 2 + Math.floor(r2 * 3);
+        for (let l = 0; l < layers; l++) for (let m = 0; m < 3 - (l >> 1); m++) {
+          const t = (r1 - 0.5) * 0.6 + l * 0.4, ct = Math.cos(t), st = Math.sin(t), x = a + (m - 1) * 1.25 * ct, z = b + (m - 1) * 1.25 * st;
+          const c = [[-1.1, -0.55], [1.1, -0.55], [1.1, 0.55], [-1.1, 0.55]].map(([u, v]) => [x + u! * ct - v! * st, z + u! * st + v! * ct] as const);
+          const lo = c.map(([p, q]) => B.P(p, q, l * 1.1 - 0.1)), hi = c.map(([p, q]) => B.P(p, q, l * 1.1 + 1.05));
+          const rgb = (l + m + k) % 3 === 0 ? GRANITE2 : (l + m) % 4 === 1 ? GREY : GRANITE;
+          for (let i = 0; i < 4; i++) B.plate(lo[i]!, lo[(i + 1) % 4]!, hi[(i + 1) % 4]!, hi[i]!, rgb, K_WHITE);
+          B.plate(hi[0]!, hi[1]!, hi[2]!, hi[3]!, rgb, K_WHITE);
+        }
+      }
+    },
+  },
 ];
 
 /** The landmark of a name in the plan's file, or none. */
@@ -653,8 +783,11 @@ export function landmarkNote(name: string): string | null { return heroOf(name)?
 
 /** What ground a landmark of the plan's file covers beyond its length and width (the Kazan cathedral's colonnade and pavilions), as
  *  outlines in the ground's frame; none for the rest. */
-export function landmarkFoot(b: { name: string; x: number; z: number; yaw: number; l: number }): { x: number; z: number }[][] | null {
-  return /^Казанский собор/.test(b.name) ? kazanFoot(b) : null;
+export function landmarkFoot(b: { name: string; x: number; z: number; yaw: number; l: number; poly?: { x: number; z: number }[] }): { x: number; z: number }[][] | null {
+  if (/^Казанский собор/.test(b.name)) return kazanFoot(b);
+  /* a yard of works, a heap of stone: the outline the file gives */
+  if (b.poly && b.poly.length >= 3 && heroOf(b.name)) return [b.poly];
+  return null;
 }
 
 /** Petersburg's two landmarks by their names in a plan's file: a building named so in its masonry is drawn here (works.ts leaves
@@ -668,7 +801,9 @@ export function buildLandmarks(g: Ground, m: Masonry): { geometry: THREE.BufferG
     const h = heroOf(b.name);
     if (!h) continue;
     B.at(b.x, b.z, g.heightAt(b.x, b.z) - 0.6, b.yaw);
-    h.build(B, { w: b.w, l: b.l, h: b.h, height: 0, tent: 0 });
+    const c = Math.cos(b.yaw), s = Math.sin(b.yaw);
+    const poly = b.poly?.map((p) => ({ a: c * (p.x - b.x) + s * (p.z - b.z), b: -s * (p.x - b.x) + c * (p.z - b.z) }));
+    h.build(B, { w: b.w, l: b.l, h: b.h, height: 0, tent: 0, ...(poly ? { poly } : {}) });
     names.push(b.name);
   }
   for (const t of m.towers) {

@@ -393,7 +393,7 @@ export class City {
         this.add(P, (b.x + b.to.x) / 2, (b.z + b.to.z) / 2, 0, this.g.heightAt((b.x + b.to.x) / 2, (b.z + b.to.z) / 2) + 12, card, -1);
         continue;
       }
-      const lines = [{ head: 'Что это', text: `${KIND[b.kind] ?? 'Постройка'} по плану` }, { head: 'Где', text: b.placed ?? 'по знаку плана' }];
+      const lines = [{ head: 'Что это', text: b.what ?? `${KIND[b.kind] ?? 'Постройка'} по плану` }, { head: 'Где', text: b.placed ?? 'по знаку плана' }];
       if (b.story) lines.push({ head: 'История', text: b.story });
       if (b.note) lines.push({ head: 'Достоверность', text: b.note });
       else if (b.arcade && b.poly?.length === 4) lines.push({ head: 'Облик', text: 'Очертание — по листу плана. Линии двухэтажных лавок с аркадой, проходы между ними и высота — реконструкция: план не рисует, что внутри рядов.' });
