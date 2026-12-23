@@ -318,6 +318,33 @@ await inGroup(async () => {
     await leftClean('the Paris pilot');
   });
 });
+await inGroup(async () => {
+  /* U-12: the lesson mode — a ready route by its link, the world held on arrival, the clicker's key, the teacher's window, × */
+  await step('a lesson: a ready route, the clicker, the teacher\u2019s window', async () => {
+    await page.evaluate(() => { location.hash = '#lesson-borodino-day'; });
+    await until(() => !!document.querySelector('.cg-ls .cg-ls-title')?.textContent);
+    const first = await page.evaluate(() => document.querySelector('.cg-ls-kick')?.textContent ?? '');
+    if (!/^Остановка 1 из \d+/.test(first)) throw new Error(`the lesson's card reads «${first}»`);
+    await until(() => !window.__chrono.clock.playing && !window.__chrono.clock.busy);
+    const lift = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--ls-h').trim());
+    if (!lift || lift === '0px') throw new Error('the band did not measure itself: the page\u2019s strips would lie under it');
+    /* the teacher's window: its PageDown leads the class's window to the next stop */
+    const [teacher] = await Promise.all([page.context().waitForEvent('page'), page.evaluate(() => [...document.querySelectorAll('.cg-ls button')].find((b) => b.textContent?.startsWith('Окно учителя'))?.click())]);
+    await teacher.waitForSelector('.pr-title');
+    if (!(await page.evaluate(() => document.body.classList.contains('cg-ls-presenting')))) throw new Error('the class\u2019s window kept its band beside the teacher\u2019s window');
+    await teacher.keyboard.press('PageDown');
+    await until(() => /^Остановка 2 /.test(document.querySelector('.cg-ls-kick')?.textContent ?? ''));
+    await teacher.close();
+    await until(() => !document.body.classList.contains('cg-ls-presenting'));
+    /* the class's own clicker on the next stop, then × */
+    await page.keyboard.press('PageUp');
+    await until(() => /^Остановка 1 /.test(document.querySelector('.cg-ls-kick')?.textContent ?? ''));
+    await page.evaluate(() => [...document.querySelectorAll('.cg-ls button')].find((b) => b.textContent === '×')?.click());
+    await until(() => !document.querySelector('.cg-ls') && !document.body.classList.contains('cg-ls-on'));
+    await toGlobe();
+    await leftClean('the lesson');
+  });
+});
 await step('back on the globe, still drawing', async () => {
   const f0 = await page.evaluate(() => window.__chrono.clock.t);
   await page.evaluate(() => window.__chrono.seek(0.5)); await settle(1000);
