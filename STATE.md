@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v171 (23 Dec 2026): ChronoGlobe — L-39, Petersburg's winter follows its clock** (codex-opus; code `a4b8ddc3`, docs `50021090`).
+  The long wedges on the Admiralty meadow were no fault of the shadows: the clock of Petersburg runs from 31 December 1810, the shot was taken at its
+  minute 660, and the sun of that day stands at 6 degrees. Wrong was the summer round them, which «Исследователь» shows at the marks «конец 1810 г.» and
+  «24 марта (5 апреля) 1812 г.». Where snow lies on the day of the clock (`inWinter`, `core/season.ts`; an assumption of ours, not a weather record) the
+  town now puts on the winter of the Senate square — snow, the Neva under ice, bare trees — and puts it off again (`capitals/winter.ts` `frost`,
+  `atlasView.ts` `season`). No mesh added; the summer frame after a winter is the same to the pixel. Tests `winter-ice`, `season`; pictures
+  `audit/2026-12-22/img/l39-before.jpg`, `l39-after.jpg`. Checks: tsc, vitest, pack; walk clean before the last rebase. Open: B-50.
 - **23 Dec 2026: ChronoGlobe — names a reader knows on the globe; flags stack cleanly (board A-15, lane A, Claude; code `69852215`, docs `abbe840b`).**
   `globe/figures.ts` `markName()`: the surname of a short name, but the whole name where it ends in a monarch's number or a patronymic —
   the revolution film said «II» for Nicholas II. `globe/pins.ts`: a lifted flag stands behind the one under it, so its staff no longer
