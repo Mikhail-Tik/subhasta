@@ -678,6 +678,61 @@ export const LIKENESSES: readonly Likeness[] = [
     basis: 'По Шульгину: «сухой, маленький, бритый, с лицом, как бывает у куплетистов скверных шантанов». Черты — реконструкция по этим словам.',
     sources: [{ kind: 'words', text: `${SHUL}, с. 119`, url: SHUL_URL, grade: 'S' }],
   },
+  /* Portsmouth, 1905, and the Winter Palace, 1914 (lane R's scenes): the envoys and the Grand Duke from photographs of the time */
+  {
+    id: 'witte', name: 'С. Ю. Витте', born: 1849, seen: 1905, died: 1915, height: 1.85, stout: 0.5,
+    /* a big heavy man; the hair gone from the crown, a broad face, a short full beard going grey and a moustache */
+    face: { wide: 1.08, long: 1.03, jaw: 1.06, chin: 0, noseLen: 1.04, hook: 0.05, noseW: 1.12, bulb: 0.35, lips: 1, mouth: 1.02, eyeSize: 0.92, lid: 0.55, browH: -0.1, browThick: 1.1, forehead: 0.85, cheek: 0.15, jowl: 0.35 },
+    hair: { colour: 0x8a7a66, grey: 0.45, bald: 0.6, crown: 0.4, temple: 0.6, volume: 0.1 },
+    beard: { len: 0.03, colour: 0x8a8070, thick: 1, span: 0.95, point: 0.35 },
+    moustache: { k: 1.05, thick: 1.05, droop: 0.25 },
+    basis: 'По снимкам 1905 года из Портсмута (Библиотека Конгресса): крупный, лысеющий, широкое лицо, короткая седеющая борода и усы.',
+    sources: [
+      { kind: 'photo', text: 'Serge Witte at Portsmouth, 1905; Library of Congress, LC-DIG-ppmsca-08799 (no known restrictions)', url: 'https://www.loc.gov/item/2005680332/', grade: 'S' },
+      { kind: 'photo', text: 'Portraits of envoys at the Portsmouth Peace Conference (Komura, Takahira, Witte, Rosen), открытка 1905; Library of Congress, LC-DIG-ppmsca-08186 (no known restrictions)', url: 'https://www.loc.gov/item/2005680008/', grade: 'S' },
+    ],
+  },
+  {
+    id: 'rosen', name: 'барон Р. Р. Розен', born: 1847, seen: 1905, died: 1921, height: 1.74, stout: 0.2,
+    /* white hair brushed back from a high brow, heavy brows, a long face, a big white moustache and a short white beard on the chin */
+    face: { wide: 0.98, long: 1.07, jaw: 1.02, chin: 0.15, noseLen: 1.08, hook: 0.25, noseW: 1.02, lips: 0.9, mouth: 1, eyeSize: 0.95, lid: 0.45, browH: -0.15, browThick: 1.3, forehead: 0.75, cheek: 0.3 },
+    hair: { colour: 0xd8d4cc, grey: 0.9, temple: 0.45, volume: 0.4 },
+    beard: { len: 0.025, colour: 0xd4d0c8, thick: 0.9, span: 0.55, point: 0.3 },
+    moustache: { k: 1.2, thick: 1.2, droop: 0.3 },
+    basis: 'По снимку Bain News Service (Библиотека Конгресса) и открытке 1905 года: седые волосы назад, тяжёлые брови, большие белые усы и короткая бородка.',
+    sources: [
+      { kind: 'photo', text: 'Baron Rosen, Bain News Service; Library of Congress, LC-DIG-ggbain-24018 (no known restrictions)', url: 'https://www.loc.gov/item/2014704190/', grade: 'S' },
+      { kind: 'photo', text: 'Portraits of envoys at the Portsmouth Peace Conference, открытка 1905; Library of Congress, LC-DIG-ppmsca-08186 (no known restrictions)', url: 'https://www.loc.gov/item/2005680008/', grade: 'S' },
+    ],
+  },
+  {
+    id: 'komura', name: 'барон Комура Дзютаро', born: 1855, seen: 1905, died: 1911, height: 1.58, stout: 0.05,
+    /* small and lean; short dark hair; a moustache; narrow eyes under heavy lids */
+    face: { wide: 0.98, long: 0.98, jaw: 0.97, chin: 0.05, noseLen: 0.94, hook: -0.2, noseW: 1.06, lips: 0.95, mouth: 0.98, eyeSize: 0.88, lid: 0.6, browH: -0.05, browThick: 0.95, forehead: 0.55, cheek: 0.5 },
+    hair: { colour: 0x2a2420, grey: 0.25, bald: 0.2, temple: 0.35, volume: 0.2 },
+    moustache: { k: 1, thick: 0.95, droop: 0.3 },
+    basis: 'По открытке 1905 года с портретами послов в Портсмуте (Библиотека Конгресса): невысокий, худой, короткие волосы, усы.',
+    sources: [{ kind: 'photo', text: 'Portraits of envoys at the Portsmouth Peace Conference, открытка 1905; Library of Congress, LC-DIG-ppmsca-08186 (no known restrictions)', url: 'https://www.loc.gov/item/2005680008/', grade: 'S' }],
+  },
+  {
+    id: 'takahira', name: 'Такахира Когоро', born: 1854, seen: 1905, died: 1926, height: 1.64, stout: 0.25,
+    /* a round face, short dark hair cut close, a full moustache */
+    face: { wide: 1.06, long: 0.96, jaw: 1.03, chin: -0.05, noseLen: 0.94, hook: -0.25, noseW: 1.1, lips: 1.02, mouth: 1, eyeSize: 0.9, lid: 0.55, browH: 0.05, browThick: 1.1, forehead: 0.45, cheek: 0.45 },
+    hair: { colour: 0x1e1a16, grey: 0.15, temple: 0.15, volume: 0.15 },
+    moustache: { k: 1.1, thick: 1.15, droop: 0.15 },
+    basis: 'По открытке 1905 года с портретами послов в Портсмуте (Библиотека Конгресса): круглое лицо, коротко стриженные волосы, густые усы.',
+    sources: [{ kind: 'photo', text: 'Portraits of envoys at the Portsmouth Peace Conference, открытка 1905; Library of Congress, LC-DIG-ppmsca-08186 (no known restrictions)', url: 'https://www.loc.gov/item/2005680008/', grade: 'S' }],
+  },
+  {
+    id: 'nikolai-nikolaevich', name: 'великий князь Николай Николаевич', born: 1856, seen: 1914, died: 1929, height: 1.85, stout: 0.05,
+    /* tall and lean; a long face, a straight strong nose, a grey pointed beard and a moustache */
+    face: { wide: 0.95, long: 1.09, jaw: 1.02, chin: 0.25, noseLen: 1.1, hook: 0.3, noseW: 0.98, lips: 0.88, mouth: 0.98, eyeSize: 0.95, lid: 0.4, browH: -0.05, browThick: 1.1, forehead: 0.6, cheek: 0.4 },
+    hair: { colour: 0x9a948a, grey: 0.7, temple: 0.4, volume: 0.25 },
+    beard: { len: 0.035, colour: 0xa8a298, thick: 0.9, span: 0.85, point: 0.65 },
+    moustache: { k: 1.1, thick: 1.05, droop: 0.2 },
+    basis: 'По снимку 1914 года (Библиотека Конгресса): длинное лицо, прямой сильный нос, седая клиновидная борода и усы. Высокий рост — по росписи сцены.',
+    sources: [{ kind: 'photo', text: 'Nicholas, Grand Duke of Russia, 1856-1929, 16 дек. 1914; Library of Congress, LC-USZ62-73357 (no known restrictions)', url: 'https://www.loc.gov/item/2003669984/', grade: 'S' }],
+  },
   /* Brest-Litovsk, 1918 (lane R's scene): the delegations at the table */
   {
     id: 'czernin', name: 'граф О. Чернин', born: 1872, seen: 1918, died: 1932, height: 1.86, stout: 0.1,
