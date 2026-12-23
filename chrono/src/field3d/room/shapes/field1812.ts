@@ -16,14 +16,19 @@
    - field-canister: a canister for the ½-pood unicorn (calibre 6,102 in): a tin on a wooden foot; (1) the lid off, the cast-iron
      balls in sight (Нилус, с. 20: «картечь съ чугунными пулями»). The tin is a scheme.
    - field-pike: a Don Cossack's pike: the shaft red (Висковатов, ч. 18, с. 6); its length is not in the record — a scheme.
-   - field-pistol: the cavalry pistol of 1809: the barrel 10 in 5½ lines (0,268 m: Фёдоров, с. 351); the rest a scheme. */
+   - field-pistol: the cavalry pistol of 1809: the barrel 10 in 5½ lines (0,268 m: Фёдоров, с. 351); the rest a scheme.
+   - field-dragoon-musket: the dragoon musket of 1809, shorter than the infantry's: the barrel 3 ft 1 in 1 line (0,942 m: Фёдоров,
+     с. 350); the whole length a scheme. (1) its bayonet fixed, the same 14 in 8½ lines.
+   - field-sabre: the sabre of the Klingenthal works kept in the Moscow Kremlin Museums (Ор-4539): in its scabbard 105 cm in all;
+     (1) drawn — 102 cm, the blade 88 × 3,5 cm — with the scabbard of 92 cm beside it. Steel, wood, iron by the record; the hilt's
+     form and the blade's curve are not in it — a scheme. */
 
 import * as THREE from 'three';
 import { Kit } from '../props';
 import type { Shape, Feel } from '../props';
 
 const WALNUT = 0x6a4428, STEEL = 0x8d9296, STEEL_DARK = 0x4a4c4e, IRON = 0x2f2c2a, IRON_WORN = 0x4a3f38, BRASS = 0xc2a052, BRASS_DARK = 0x8a6e34;
-const BUFF = 0xe2dccc, TIN = 0x9a9c98, TIN_DARK = 0x6e706c, WOOD = 0x8a6a48, RED = 0xa8302a, LEATHER = 0x3a2416;
+const SCABBARD = 0x62676c, BUFF = 0xe2dccc, TIN = 0x9a9c98, TIN_DARK = 0x6e706c, WOOD = 0x8a6a48, RED = 0xa8302a, LEATHER = 0x3a2416;
 type V3 = [number, number, number];
 
 /** A long arm lying on its left side, lock up: the stock's outline drawn in the plane of the ground, `L` from butt to muzzle and
@@ -62,6 +67,42 @@ export const SHAPES_FIELD1812: Record<string, Shape> = {
     /* the sling, white leather, from the middle band to the butt */
     k.rod([a.muzzle[0] - 0.42, a.mid, 0.04], [-0.1, a.mid, 0.108], 0.009, BUFF).rod([-0.1, a.mid, 0.108], [-0.56, a.mid, 0.1], 0.009, BUFF);
     if (s) bayonet(k, a.muzzle, 0.377);
+    return k.done();
+  },
+
+  'field-dragoon-musket': (s) => {
+    const k = new Kit(), a = longarm(k, 1.27, 0.942);
+    k.rod([a.muzzle[0] - 0.36, a.mid, 0.04], [-0.08, a.mid, 0.104], 0.009, BUFF).rod([-0.08, a.mid, 0.104], [-0.48, a.mid, 0.098], 0.009, BUFF);
+    if (s) bayonet(k, a.muzzle, 0.377);
+    return k.done();
+  },
+
+  'field-sabre': (s) => {
+    const k = new Kit(), y = 0.022, L = 0.88, bow = 0.05;
+    /* a curve drawn flat on the ground from the guard at x = 0 to the point: the back of the blade, the edge towards +z */
+    const back = (u: number, len: number): [number, number] => [u * len, -bow * Math.sin(Math.PI * u * 0.92) * (len / L)];
+    const strip = (len: number, w0: number, w1: number, thick: number, color: number, at: [number, number, number]) => {
+      const p = new THREE.Shape(), n = 14;
+      p.moveTo(...back(0, len));
+      for (let i = 1; i <= n; i++) p.lineTo(...back(i / n, len));
+      for (let i = n; i >= 0; i--) { const [x, z] = back(i / n, len); p.lineTo(x, z + w0 + (w1 - w0) * (i / n)); }
+      k.put(new THREE.ExtrudeGeometry(p, { depth: thick, bevelEnabled: false }).rotateX(Math.PI / 2), color, at);
+    };
+    /* the hilt: a wooden grip, an iron stirrup guard with its bow to the pommel */
+    k.cyl(0.013, 0.015, 0.11, WALNUT, [-0.065, y, 0.012], [0, 0, Math.PI / 2], 10);
+    k.ball(0.017, STEEL_DARK, [-0.125, y, 0.012], 0.9);
+    k.box(0.012, 0.022, 0.085, STEEL_DARK, [-0.006, y, 0.02]);
+    k.arc(0.06, 0.0035, STEEL_DARK, [-0.066, y, 0.03], [Math.PI / 2, 0, 0], Math.PI, 6, 16);
+    if (s) {
+      /* drawn: the blade bare, 88 × 3,5 cm, tapering to its point; the scabbard lies beside it */
+      strip(L, 0.035, 0.004, 0.005, STEEL, [0, y + 0.0025, 0]);
+      strip(0.92, 0.042, 0.03, 0.012, SCABBARD, [0.02, 0.012, 0.16]);
+      for (const u of [0.06, 0.34]) { const [x, z] = back(u, 0.92); k.ring(0.012, 0.0025, STEEL, [0.02 + x, 0.02, 0.16 + z - 0.006], [Math.PI / 2, 0, 0]); }
+    } else {
+      /* in its scabbard: 105 cm from the pommel to the scabbard's shoe; two rings for the slings */
+      strip(0.92, 0.042, 0.03, 0.014, SCABBARD, [0, y + 0.007, -0.003]);
+      for (const u of [0.06, 0.34]) { const [x, z] = back(u, 0.92); k.ring(0.012, 0.0025, STEEL, [x, y + 0.006, z - 0.01], [Math.PI / 2, 0, 0]); }
+    }
     return k.done();
   },
 
@@ -164,5 +205,5 @@ export const SHAPES_FIELD1812: Record<string, Shape> = {
 
 export const FEEL_FIELD1812: Record<string, Feel> = {
   'field-musket': 'wood', 'field-bayonet': 'metal', 'field-rifle': 'wood', 'field-tesak': 'metal', 'field-shot-12': 'metal', 'field-shot-6': 'metal',
-  'field-canister': 'metal', 'field-pike': 'wood', 'field-pistol': 'wood',
+  'field-canister': 'metal', 'field-pike': 'wood', 'field-pistol': 'wood', 'field-dragoon-musket': 'wood', 'field-sabre': 'metal',
 };

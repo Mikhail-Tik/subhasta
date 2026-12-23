@@ -30,6 +30,10 @@ describe('схема 2.7: вещи поля', () => {
     for (const id of ['borodino-musket-1808', 'borodino-bayonet-1808', 'borodino-tesak-1807', 'borodino-shot-12pdr', 'borodino-canister', 'borodino-shot-6pdr',
       'borodino-fr-musket-1777', 'borodino-jaeger-rifle-1805', 'borodino-cossack-pike', 'borodino-pistol-1809']) expect(ids.has(id), id).toBe(true);
     expect(things.filter((t) => t.battleId === 'borodino').length).toBeGreaterThanOrEqual(10);
+    /* F-23: Smolensk and Moscow */
+    for (const id of ['smolensk-musket-1808', 'smolensk-shot-12pdr', 'smolensk-fr-musket-1777', 'smolensk-dragoon-musket-1809', 'moscow-fr-musket-1777', 'moscow-sabre-klingenthal']) expect(ids.has(id), id).toBe(true);
+    expect(things.filter((t) => t.battleId === 'smolensk').length).toBeGreaterThanOrEqual(4);
+    expect(things.filter((t) => t.battleId === 'moscow').length).toBeGreaterThanOrEqual(2);
   });
 
   it('вещь не добавляет фактов: её слова стоят на записи полки о той же вещи, место — на ориентире или месте части', () => {
@@ -95,6 +99,10 @@ describe('схема 2.7: вещи поля', () => {
     expect(span('field-tesak')).toBeGreaterThan(0.88); expect(span('field-tesak')).toBeLessThan(0.94);
     /* the rifle with its sword-bayonet: 5 фут. 5,25 дм. = 1,657 м (Фёдоров, с. 348) */
     expect(span('field-rifle')).toBeGreaterThan(1.62); expect(span('field-rifle')).toBeLessThan(1.69);
+    /* the Kremlin's sabre: 105 cm in its scabbard, 102 cm drawn (Музеи Московского Кремля, Ор-4539) */
+    expect(span('field-sabre', 0)).toBeGreaterThan(1.02); expect(span('field-sabre', 0)).toBeLessThan(1.08);
+    /* the dragoon musket is shorter than the infantry's by the difference of the barrels (Фёдоров, с. 349–350) */
+    expect(span('field-musket') - span('field-dragoon-musket')).toBeGreaterThan(0.15);
     /* the French musket with its bayonet: 1,92 м (Musée de l'Armée) */
     expect(span('pokl-musket', 1)).toBeGreaterThan(1.88); expect(span('pokl-musket', 1)).toBeLessThan(1.96);
   });
