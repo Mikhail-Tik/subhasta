@@ -51,3 +51,46 @@ describe.runIf(!!raw)('a picture of the epoch for every scene of 1812', () => {
     }
   });
 });
+
+/* BOARD N-39: the prologue and the epilogue (1789–1811, 1813–1815) get a picture of their own for every scene too, by the same rules;
+   only the scenes named in WITHOUT have none yet (no open-collection picture of them was found). A new scene there, or a scene
+   that loses its picture, makes this fail. */
+const FRAME = ['roots', 'austerlitz', 'tilsit', 'finland', 'eve', 'campaign-1813', 'leipzig', 'paris', 'vienna'];
+const WITHOUT = ['roots@1799-03-01T07:00', 'eve@1811-03-27T12:00'];   // «Штурм Корфу», «Записка Карамзина»
+
+describe.runIf(!!raw)('a picture of the epoch for every scene of the prologue and the epilogue (N-39)', () => {
+  const chapters = loadEra(era1812).chapters.filter((c) => FRAME.includes(c.id));
+
+  it('the nine chapters are all there', () => { expect(chapters.map((c) => c.id).sort()).toEqual([...FRAME].sort()); });
+
+  it('every scene but the named ones has its picture, marked with the scene, and the file lies beside the page', () => {
+    for (const c of chapters) {
+      const list = picturesOf(file, c.id);
+      for (const b of c.narrativeBeats) {
+        const id = keyOf(c.id, b), own = list.filter((p) => p.beat === id);
+        if (WITHOUT.includes(id)) { expect(own, `${id} is named as without a picture`).toEqual([]); continue; }
+        expect(own.length, `${c.id}: ${b.what}`).toBeGreaterThan(0);
+        expect(own[0]!.event).toBe(`Сцена: ${b.what}`);
+        for (const p of own) expect(existsSync(join(RELIEF, p.src)), p.src).toBe(true);
+      }
+    }
+  });
+
+  it('a chapter\'s «Картины» open with its scenes\' pictures, in the order of the scenes', () => {
+    for (const c of chapters) {
+      const list = picturesOf(file, c.id), order = c.narrativeBeats.map((b) => keyOf(c.id, b));
+      const marks = list.filter((p) => p.beat && order.includes(p.beat)).map((p) => order.indexOf(p.beat!));
+      expect(marks, c.id).toEqual([...marks].sort((a, b) => a - b));
+      const firstOther = list.findIndex((p) => !(p.beat && order.includes(p.beat)));
+      expect(firstOther === -1 || firstOther === marks.length, c.id).toBe(true);
+    }
+  });
+
+  it('two neighbouring scenes never open on the same picture', () => {
+    for (const c of chapters) {
+      const list = picturesOf(file, c.id);
+      const lead = c.narrativeBeats.map((b) => list.find((p) => p.beat === keyOf(c.id, b))?.key);
+      for (let i = 1; i < lead.length; i++) if (lead[i] && lead[i - 1]) expect(lead[i], `${c.id}: ${c.narrativeBeats[i]!.what}`).not.toBe(lead[i - 1]);
+    }
+  });
+});

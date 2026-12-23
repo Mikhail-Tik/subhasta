@@ -2837,5 +2837,779 @@
   "id": "RP-P-2015-26-89",
   "why": "Charlet 1827: an old grenadier shows a young soldier a print of Austerlitz — memory of the Napoleonic legend (fits Nikolenka's dream of 1820 too).",
   "rights_read": "Linked Art record: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ {
+  "key": "met-384288-the-storming-of-the-bastille-on-14-july-1789",
+  "src": "met:384288",
+  "for": [
+   "ch:p0-roots"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "The Storming of the Bastille on 14 July 1789",
+   "ru": "Взятие Бастилии 14 июля 1789 года"
+  },
+  "date": "1790",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Thévenin's painting of 1790: the Bastille, three weeks before the night of 4 August."
+ },
+ {
+  "key": "brown-227733-genl-swallow-destroying-the-french-army",
+  "src": "brown:227733",
+  "for": [
+   "frame-italy-1799"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Genl. Swallow Destroying the French Army",
+   "ru": "«Генерал Суворов громит французскую армию»"
+  },
+  "date": "1799",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "British caricature of 1799 on Suvorov's Italian victories."
+ },
+ {
+  "key": "brown-247130-general-swarrow-towing-the-french-directory",
+  "src": "brown:247130",
+  "for": [
+   "frame-italy-1799"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "General Swarrow, towing the French Directory into Russia!!",
+   "ru": "«Генерал Суворов тащит французскую Директорию в Россию!!»"
+  },
+  "date": "1799",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "British caricature of 1799: Suvorov and the French Directory."
+ },
+ {
+  "key": "brown-240919-passage-of-the-alps-by-russian-troops",
+  "src": "brown:240919",
+  "for": [
+   "frame-swiss-1799"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Passage of the Alps by Russian troops led by General Suwarrow, 1799",
+   "ru": "Переход русских войск под командой Суворова через Альпы, 1799"
+  },
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Print of 1805: Suvorov's army crossing the Alps in 1799."
+ },
+ {
+  "key": "brown-227953-duc-d-enghien",
+  "src": "brown:227953",
+  "for": [
+   "frame-enghien-1804"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "The Duke of Enghien",
+   "ru": "Герцог Энгиенский"
+  },
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Portrait of the Duke of Enghien."
+ },
+ {
+  "key": "rijks-200177565-gezicht-op-het-kasteel-van-vincennes",
+  "src": "rijks:200177565",
+  "for": [
+   "frame-enghien-1804"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "View of the Château de Vincennes",
+   "ru": "Вид замка Венсен"
+  },
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "crop": [
+   0.229,
+   0.232,
+   0.746,
+   0.735
+  ],
+  "why": "Couché's engraving of the Château de Vincennes (c. 1818), where Enghien was shot in the moat."
+ },
+ {
+  "key": "brown-243961-sacre-de-napoleon",
+  "src": "brown:243961",
+  "for": [
+   "ch:p0-roots"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "The coronation of Napoleon",
+   "ru": "Коронация Наполеона"
+  },
+  "date": "1804",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Print of 1804: Notre-Dame decorated for the coronation."
+ },
+ {
+  "key": "brown-247609-couronnement-de-ll-majestes-2-decembre-1804",
+  "src": "brown:247609",
+  "for": [
+   "ch:p0-roots"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Coronation of Their Majesties, 2 December 1804",
+   "ru": "Коронация их величеств 2 декабря 1804 года"
+  },
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Engraving of the coronation of 2 December 1804."
+ },
+ {
+  "key": "brown-405579-prise-d-ulm-1805",
+  "src": "brown:405579",
+  "for": [
+   "frame-ulm-1805"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "The taking of Ulm, 18 October 1805",
+   "ru": "Взятие Ульма, 18 октября 1805"
+  },
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Print of 1805: the taking of Ulm, 18 October 1805."
+ },
+ {
+  "key": "brown-232371-surrender-of-ulm-buonaparte-and-genl-mack",
+  "src": "brown:232371",
+  "for": [
+   "frame-ulm-1805"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "The surrender of Ulm, or Buonaparte and General Mack coming to a right understanding",
+   "ru": "«Сдача Ульма, или Бонапарт и генерал Мак находят общий язык»"
+  },
+  "date": "1805",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "British caricature of 1805 on Mack's surrender at Ulm."
+ },
+ {
+  "key": "brown-240922-prince-bagrathion-leading-on-the-cossacks",
+  "src": "brown:240922",
+  "for": [
+   "frame-schongrabern-1805"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Prince Bagration animating and leading on the Cossacks",
+   "ru": "Князь Багратион воодушевляет и ведёт казаков"
+  },
+  "date": "1805",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "R. K. Porter's print of 1805: Bagration leading the Cossacks, the year of Schöngrabern."
+ },
+ {
+  "key": "brown-228032-bataille-d-jena-14-octobre-1806",
+  "src": "brown:228032",
+  "for": [
+   "frame-jena-1806"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "The Battle of Jena, 14 October 1806",
+   "ru": "Сражение при Йене, 14 октября 1806"
+  },
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "French print of the Battle of Jena, 14 October 1806."
+ },
+ {
+  "key": "brown-225564-parade-der-franzosischen-garde-lustgarten-berlin",
+  "src": "brown:225564",
+  "for": [
+   "frame-berlin-decree-1806"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Parade of the French Guard before Napoleon in the Lustgarten, Berlin",
+   "ru": "Парад французской гвардии перед Наполеоном в Люстгартене, Берлин"
+  },
+  "date": "1806",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Berlin print of 1806: the French Guard parades before Napoleon in the Lustgarten."
+ },
+ {
+  "key": "brown-250366-vue-de-constantinople-vaisseaux-anglais",
+  "src": "brown:250366",
+  "for": [
+   "frame-turkey-1806"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Constantinople astir to drive off the English ships",
+   "ru": "Константинополь поднимается, чтобы прогнать английские корабли"
+  },
+  "date": "1807",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Vue d'optique of 1807: Constantinople astir to drive off the English squadron."
+ },
+ {
+  "key": "rijks-20026451-gezicht-op-constantinopel-en-het-serail",
+  "src": "rijks:20026451",
+  "for": [
+   "frame-turkey-1806"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "View of Constantinople and the Seraglio from the Swedish embassy at Pera",
+   "ru": "Вид на Константинополь и сераль из шведского посольства в Пере"
+  },
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Panorama of Constantinople from Pera (c. 1770)."
+ },
+ {
+  "key": "brown-239920-schlacht-bei-preus-eylau",
+  "src": "brown:239920",
+  "for": [
+   "frame-eylau-1807"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "The Battle of Preussisch-Eylau",
+   "ru": "Сражение при Прейсиш-Эйлау"
+  },
+  "date": "1807",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "German print of 1807: the Battle of Preussisch-Eylau."
+ },
+ {
+  "key": "brown-228039-visite-du-champ-de-bataille-de-pruss-eylau",
+  "src": "brown:228039",
+  "for": [
+   "frame-eylau-1807"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Visit to the battlefield of Preussisch-Eylau",
+   "ru": "Осмотр поля сражения при Прейсиш-Эйлау"
+  },
+  "date": "1807",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "French print of 1807: the battlefield of Eylau after the battle."
+ },
+ {
+  "key": "brown-246517-bataille-de-friedland-14-juin-1807",
+  "src": "brown:246517",
+  "for": [
+   "ch:p2-tilsit"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "The Battle of Friedland, won on 14 June 1807",
+   "ru": "Сражение при Фридланде 14 июня 1807 года"
+  },
+  "date": "1807",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Print of 1807: the Battle of Friedland, 14 June 1807."
+ },
+ {
+  "key": "brown-240840-dom-st-severi-stift-paradeplatz-erfurt",
+  "src": "brown:240840",
+  "for": [
+   "ch:p3-finland"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "The cathedral, the St. Severus church and the parade ground at Erfurt",
+   "ru": "Собор, церковь Святого Севера и Парадная площадь в Эрфурте"
+  },
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Erfurt's cathedral square (c. 1820), the town of the 1808 meeting."
+ },
+ {
+  "key": "brown-233666-gustav-iv-konig-von-schweden",
+  "src": "brown:233666",
+  "for": [
+   "ch:p3-finland"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Gustav IV, King of Sweden",
+   "ru": "Густав IV, король Швеции"
+  },
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Gustav IV Adolf, deposed on 13 March 1809 while the Russians crossed the ice."
+ },
+ {
+  "key": "brown-233674-schweden-finnland-1809-artillerie-trompeter",
+  "src": "brown:233674",
+  "for": [
+   "ch:p3-finland"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Sweden-Finland, 1809: artillery trumpeter",
+   "ru": "Швеция и Финляндия, 1809: трубач артиллерии"
+  },
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "A Swedish-Finnish artillery trumpeter of 1809: the army of the Finnish war."
+ },
+ {
+  "key": "brown-250360-entree-de-napoleon-au-chateau-de-schoenbrunn",
+  "src": "brown:250360",
+  "for": [
+   "frame-schonbrunn-1809"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Entry of Napoleon into the Château of Schönbrunn",
+   "ru": "Въезд Наполеона в замок Шёнбрунн"
+  },
+  "date": "1805",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Vue d'optique: Napoleon rides into Schönbrunn, where the 1809 peace was signed."
+ },
+ {
+  "key": "brown-240862-vue-de-la-parade-et-du-palais-imperial-st-petersbourg",
+  "src": "brown:240862",
+  "for": [
+   "frame-state-council-1810"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "View of the parade ground and the Imperial Palace of St Petersburg, 1812",
+   "ru": "Вид Дворцовой площади и Зимнего дворца в Петербурге, 1812"
+  },
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Palace Square and the Winter Palace in 1812."
+ },
+ {
+  "key": "rijks-200333465-gezicht-op-het-birzhevaya-ploshchad",
+  "src": "rijks:200333465",
+  "for": [
+   "ch:p4-eve"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "View of the Exchange Square in St Petersburg",
+   "ru": "Биржевая площадь в Петербурге"
+  },
+  "date": "1865",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Stereo photograph of 1865: the Exchange of St Petersburg, finished in 1810."
+ },
+ {
+  "key": "rijks-200188931-portret-van-peter-friedrich-ludwig-von-o",
+  "src": "rijks:200188931",
+  "for": [
+   "frame-oldenburg-1811"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Portrait of Peter Friedrich Ludwig von Oldenburg",
+   "ru": "Портрет Петра Фридриха Людвига Ольденбургского"
+  },
+  "why": "Portrait of the Duke of Oldenburg (c. 1800), whose duchy France seized in 1811.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "aic-122354-the-church-at-the-tsarskoe-selo-palace",
+  "src": "aic:122354",
+  "for": [
+   "frame-lyceum-1811"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "The Church at the Tsarskoe Selo Palace",
+   "ru": "Церковь Царскосельского дворца"
+  },
+  "date": "c. 1850",
+  "why": "Lithograph of c. 1850: the palace church at Tsarskoe Selo and the arch to the Lyceum.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "crop": [
+   0.195,
+   0.17,
+   0.8,
+   0.835
+  ]
+ },
+ {
+  "key": "met-384266-la-colonnade-du-palais-a-tzarskoe-selo",
+  "src": "met:384266",
+  "for": [
+   "frame-pushkin-derzhavin-1815"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "The Colonnade of the Palace at Tsarskoe Selo",
+   "ru": "Колоннада дворца в Царском Селе"
+  },
+  "date": "c. 1850",
+  "why": "Lithograph of c. 1850: the Great Pond and the Cameron Gallery at Tsarskoe Selo.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "aic-48553-general-assembly-of-the-boyards-bucharest",
+  "src": "aic:48553",
+  "for": [
+   "ch:p4-eve"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "General Assembly of the Boyars, Bucharest, Wallachia, July 15, 1837",
+   "ru": "Общее собрание бояр, Бухарест, Валахия, 15 июля 1837"
+  },
+  "date": "1839",
+  "why": "Raffet's lithograph: an assembly of boyars in Bucharest (1837).",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "rijks-200162160-portret-van-karel-xiv-johan-als-kroonprin",
+  "src": "rijks:200162160",
+  "for": [
+   "ch:p4-eve"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Portrait of Charles XIV John as Crown Prince of Sweden",
+   "ru": "Портрет Карла Юхана, кронпринца Швеции"
+  },
+  "why": "Bernadotte as Crown Prince of Sweden (c. 1810).",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "rijks-200445900-gezicht-op-de-stad-warschau-aan-de-wisla",
+  "src": "rijks:200445900",
+  "for": [
+   "frame-warsaw-1813"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "View of the city of Warsaw on the Vistula",
+   "ru": "Вид Варшавы на Висле"
+  },
+  "why": "Vue d'optique of Warsaw on the Vistula (18th century).",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "rijks-200729389-gezicht-op-het-lazienki-park-te-warschau",
+  "src": "rijks:200729389",
+  "for": [
+   "frame-poland-charter-1815"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "View of the Lazienki Park, Warsaw",
+   "ru": "Вид парка Лазенки в Варшаве"
+  },
+  "why": "The palace on the water in the Lazienki park, Warsaw (c. 1847).",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "brown-248263-ersten-kosaken-in-berlin-20-februar-1813",
+  "src": "brown:248263",
+  "for": [
+   "frame-berlin-1813"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "The first Cossacks in Berlin, 20 February 1813",
+   "ru": "Первые казаки в Берлине 20 февраля 1813 года"
+  },
+  "date": "1813",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Kolbe's drawing: the first Cossacks in Berlin, 20 February 1813."
+ },
+ {
+  "key": "met-195901-the-brandenburg-gate",
+  "src": "met:195901",
+  "for": [
+   "frame-berlin-1813"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "The Brandenburg Gate",
+   "ru": "Бранденбургские ворота"
+  },
+  "date": "1816",
+  "why": "A beaker of 1816 painted with the Brandenburg Gate.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "brown-227723-batailles-de-wurtchen-et-bautzen",
+  "src": "brown:227723",
+  "for": [
+   "ch:e1-campaign-1813"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "The battles of Wurschen and Bautzen",
+   "ru": "Сражения при Вуршене и Бауцене"
+  },
+  "date": "1813",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "French print of 1813: the battles of Wurschen and Bautzen."
+ },
+ {
+  "key": "brown-239930-schlacht-bei-lutzen-2-may-1813",
+  "src": "brown:239930",
+  "for": [
+   "ch:e1-campaign-1813"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "The Battle of Lützen, 2 May 1813",
+   "ru": "Сражение при Люцене 2 мая 1813 года"
+  },
+  "date": "1813",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "German print of 1813: the Battle of Lützen."
+ },
+ {
+  "key": "rijks-200115680-eerste-samenkomst-der-geallieerde-monarch",
+  "src": "rijks:200115680",
+  "for": [
+   "frame-prague-1813"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "First meeting of the allied monarchs with their ministers at Prague, 18 August 1813",
+   "ru": "Первая встреча союзных монархов с их министрами в Праге, 18 августа 1813"
+  },
+  "date": "1813",
+  "why": "Print of 1813: the allied monarchs meet at Prague, 18 August 1813.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "brown-226190-schlacht-bei-gross-beeren-23-august-1813",
+  "src": "brown:226190",
+  "for": [
+   "frame-grossbeeren-1813"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "The Battle of Gross-Beeren before Berlin, 23 August 1813",
+   "ru": "Сражение при Гросс-Беерене под Берлином, 23 августа 1813"
+  },
+  "date": "1813",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Print of 1813: the Battle of Gross-Beeren, 23 August 1813."
+ },
+ {
+  "key": "rijks-200306356-portret-van-jean-baptiste-jules-bernadotte",
+  "src": "rijks:200306356",
+  "for": [
+   "frame-grossbeeren-1813"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Portrait of the French soldier Jean-Baptiste Jules Bernadotte",
+   "ru": "Портрет французского маршала Жана-Батиста Бернадота"
+  },
+  "why": "Portrait of Bernadotte (c. 1806), who commanded the Army of the North in 1813.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "brown-248137-death-of-general-moreau-battle-of-dresden",
+  "src": "brown:248137",
+  "for": [
+   "frame-dresden-1813"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "The death of General Moreau in the Battle of Dresden, 27 August 1813",
+   "ru": "Смерть генерала Моро в сражении под Дрезденом 27 августа 1813"
+  },
+  "date": "1813",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Print of 1813: Moreau mortally wounded at Dresden."
+ },
+ {
+  "key": "aic-149492-view-of-dresden-from-pieschen",
+  "src": "aic:149492",
+  "for": [
+   "frame-dresden-1813"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "View of Dresden from Pieschen",
+   "ru": "Вид Дрездена из Пишена"
+  },
+  "why": "Zingg's view of Dresden from Pieschen (c. 1810).",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "brown-228174-vandamme-s-gefangennehmung-schlacht-bey-kulm",
+  "src": "brown:228174",
+  "for": [
+   "ch:e2-leipzig"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Vandamme's capture in the Battle of Kulm",
+   "ru": "Пленение Вандама в сражении при Кульме"
+  },
+  "date": "1815",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Print of 1815: Vandamme taken prisoner at Kulm."
+ },
+ {
+  "key": "brown-225635-kuriers-einzug-in-wien-4-september-1813-kulm",
+  "src": "brown:225635",
+  "for": [
+   "ch:e2-leipzig"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "A courier's entry into Vienna on 4 September 1813 with the news of Kulm",
+   "ru": "Курьер с вестью о Кульме въезжает в Вену 4 сентября 1813"
+  },
+  "date": "1813",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Print of 1813: the courier with the news of Kulm rides into Vienna."
+ },
+ {
+  "key": "brown-231516-montmartre",
+  "src": "brown:231516",
+  "for": [
+   "frame-belleville-1814"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Montmartre",
+   "ru": "Монмартр"
+  },
+  "date": "1815",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Print of 1815: Cossacks by the windmills of Montmartre."
+ },
+ {
+  "key": "met-437080-the-mill-of-montmartre",
+  "src": "met:437080",
+  "for": [
+   "frame-belleville-1814"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "The Mill of Montmartre",
+   "ru": "Мельница на Монмартре"
+  },
+  "why": "Georges Michel's Mill of Montmartre (c. 1825).",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "brown-240015-napoleons-entthronung-zu-fontainebleau-1814",
+  "src": "brown:240015",
+  "for": [
+   "ch:e3-paris"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Napoleon's dethronement at Fontainebleau, 4 April 1814",
+   "ru": "Низложение Наполеона в Фонтенбло, 4 апреля 1814"
+  },
+  "date": "1814",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "German print of 1814: Napoleon's abdication at Fontainebleau."
+ },
+ {
+  "key": "met-788300-nap-dreading-his-doleful-doom",
+  "src": "met:788300",
+  "for": [
+   "ch:e3-paris"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Nap Dreading His Doleful Doom or His Grand Entry in the Isle of Elba",
+   "ru": "Нап страшится своей горькой участи, или Торжественный въезд на остров Эльба"
+  },
+  "date": "1814",
+  "why": "Rowlandson's caricature of April 1814: Napoleon lands on Elba.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "met-631822-fete-pour-la-paix-generale-place-de-la-concorde",
+  "src": "met:631822",
+  "for": [
+   "frame-paris-easter-1814"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Fête for the General Peace given in Paris on 18 Brumaire: the bridge and Place de la Concorde",
+   "ru": "Праздник всеобщего мира в Париже 18 брюмера: мост и площадь Согласия"
+  },
+  "date": "1801–1802",
+  "why": "F. Piranesi's print (1801–1802): a fête on the Place de la Concorde.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "brown-240016-wiener-congress-feierlichkeiten-iii",
+  "src": "brown:240016",
+  "for": [
+   "frame-congress-opens-1814"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Festivities of the Congress of Vienna, III",
+   "ru": "Празднества Венского конгресса, лист III"
+  },
+  "date": "1815",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Print of 1815: the requiem for Louis XVI in Vienna, 21 January 1815."
+ },
+ {
+  "key": "brown-245005-debarquement-de-napoleon-golfe-juan-1815",
+  "src": "brown:245005",
+  "for": [
+   "frame-golfe-juan-1815"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Napoleon lands in the Gulf of Juan on 1 March 1815",
+   "ru": "Высадка Наполеона в бухте Жуан 1 марта 1815 года"
+  },
+  "date": "1815",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "French print of 1815: Napoleon lands in the Gulf of Juan."
+ },
+ {
+  "key": "met-364145-the-royal-allied-oak-and-self-created-mushroom",
+  "src": "met:364145",
+  "for": [
+   "ch:e4-vienna"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "The Royal Allied Oak and Self-Created Mushroom Kings",
+   "ru": "Королевский союзный дуб и самозваные короли-грибы"
+  },
+  "date": "1815",
+  "why": "Heath's caricature of May 1815: the allied kings and Napoleon's kings.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "brown-239994-einzug-der-deutschen-in-paris-1815",
+  "src": "brown:239994",
+  "for": [
+   "frame-paris-1815"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "The entry of the Germans into Paris, 1815",
+   "ru": "Вступление немецких войск в Париж, 1815"
+  },
+  "date": "1815",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "German print of 1815: allied troops enter Paris again."
+ },
+ {
+  "key": "rijks-200519169-les-allies-a-paris-en-1815-l-aimable-pruss",
+  "src": "rijks:200519169",
+  "for": [
+   "frame-paris-1815"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "The Allies in Paris in 1815: the amiable Prussian",
+   "ru": "Союзники в Париже в 1815 году: любезный пруссак"
+  },
+  "date": "1815",
+  "why": "French caricature of 1815: the allies in Paris.",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
  }
 ]
