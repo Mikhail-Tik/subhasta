@@ -3244,7 +3244,7 @@
 
 ### D-36 P2 «Находки»: вещи поля (`fieldThings`) как находки на плане и на глобусе
 - status: claimed — шаг 1 в `main` (`b73dc69a`, сборка `6dc4f3e2`): 16 находок рода «вещь» на глобусе и плане; шаг 2 (кнопка
-  «На землю, к вещи» через `ground.showThing`) ждёт `main.ts` после A-10
+  «На землю, к вещи» через `ground.showThing`) — в работе, держит `main.ts` (общий: мост карточки к земле) и `ui/finds.ts`
 - owner: Claude · поток «Скорость и код» · 2026-12-23 UTC
 - branch: `claude/D-36-things`
 - files: `tools/gen_finds_1812.py` (род «вещь»), `chrono/src/core/finds.ts` (`FindKind`), выход генератора, `chrono/tests/finds*.test.ts`,
