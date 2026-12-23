@@ -164,10 +164,10 @@ describe('streets: clutter', () => {
       g.dispose();
     }
   });
-  it('builds a person of a crowd of its six parts: the coat, skin and boots, hair, a cap, a papakha, a headscarf', () => {
+  it('builds a person of a crowd of its parts: the coat, skin and boots, six cuts of hair, a cap, a papakha, a headscarf, a beard, a moustache', () => {
     for (const kind of ['sitter', 'stander'] as const) {
       const g = CLUTTER[kind](), parts = new Set(Array.from(g.getAttribute('glow').array).map((v) => Math.round(v)));
-      expect([...parts].sort()).toEqual([0, 1, 2, 3, 4, 5]);
+      expect([...parts].sort((a, b) => a - b)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
       g.dispose();
     }
   });

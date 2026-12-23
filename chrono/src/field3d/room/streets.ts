@@ -20,15 +20,34 @@ type V3 = [number, number, number];
 const COATS = [0x7a4628, 0x4e2e1c, 0x8c4f2a, 0x2a221e, 0xa9a49b, 0x9c8158, 0x6a3c22];
 /** 2.16: the coats of a crowd — grey greatcoat, field grey, black, dark brown, navy, the dark wool of a worker's jacket, a sheepskin */
 const CLOTHES = [0x6b6a5c, 0x5f5e52, 0x2c2b2a, 0x4a3a2e, 0x2a3040, 0x3e3a36, 0x8a7656, 0x55524a];
-/** B-35: the head of a person of a crowd (sitter, stander) about its middle at y, facing −z: the skull and two ears in skin (part 1),
- *  hair over the crown and the back with the nape and the ears bare (part 2), and three kinds of headwear (parts 3–5: a peaked cap,
- *  a tall fur papakha, a headscarf to the jaw), of which the shader keeps one or none for each person by its place. The part rides in
- *  the `glow` attribute, which a crowd does not otherwise use. */
+/** B-35, B-42: the head of a person of a crowd (sitter, stander) about its middle at y, facing −z: the skull and two ears in skin
+ *  (part 1); six cuts of hair, of which the shader keeps one by the place (parts 2, 6–10: the usual crop over the crown with the nape
+ *  and the ears bare; a short crop close to the skull; hair grown to the collar; a bald crown with a fringe round the back and the
+ *  sides; hair standing high over the brow; a woman's knot at the back); three kinds of headwear (parts 3–5: a peaked cap, a tall fur
+ *  papakha, a headscarf to the jaw), one or none; and a beard or a moustache on some of the men (parts 11, 12). The part rides in the
+ *  `glow` attribute, which a crowd does not otherwise use. */
 function crowdHead(k: Kit, y: number): void {
   const SKIN = 0xc9a88a, WHITE = 0xffffff, CAP = 0x2a2c30, PEAK = 0x16171a, FUR = 0x3b352f;
+  const BACK = Math.PI / 2, FRONT = -Math.PI / 2;
   k.put(new THREE.IcosahedronGeometry(0.1, 1).scale(0.92, 1.12, 1), SKIN, [0, y, -0.005], undefined, 1);
   for (const s of [-1, 1]) k.put(new THREE.SphereGeometry(0.026, 6, 5).scale(0.45, 1, 0.75), SKIN, [s * 0.091, y - 0.008, 0.012], undefined, 1);
+  /* (2) the usual crop: over the crown and the back, the nape and the ears bare */
   k.put(new THREE.SphereGeometry(0.103, 12, 7, 0, Math.PI * 2, 0, 1.72).scale(0.97, 1.04, 1.03), WHITE, [0, y + 0.014, 0.016], undefined, 2);
+  /* (6) a short crop (под машинку): thin over the skull, ending higher at the nape */
+  k.put(new THREE.SphereGeometry(0.1, 12, 6, 0, Math.PI * 2, 0, 1.5).scale(0.95, 1.1, 1.01), WHITE, [0, y + 0.012, 0.006], undefined, 6);
+  /* (7) hair to the collar: the crown and a fall of hair over the nape and behind the ears */
+  k.put(new THREE.SphereGeometry(0.106, 12, 7, 0, Math.PI * 2, 0, 1.62).scale(0.99, 1.06, 1.04), WHITE, [0, y + 0.016, 0.016], undefined, 7);
+  k.put(new THREE.SphereGeometry(0.109, 12, 6, BACK - 1.75, 3.5, 1.35, 1.05).scale(1.0, 1.12, 1.04), WHITE, [0, y + 0.006, 0.02], undefined, 7);
+  /* (8) a bald crown: the skin shows above; a fringe round the back and over the ears */
+  k.put(new THREE.SphereGeometry(0.104, 12, 5, BACK - 1.95, 3.9, 1.18, 0.78).scale(0.97, 1.08, 1.03), WHITE, [0, y + 0.002, 0.012], undefined, 8);
+  /* (9) hair standing high over the brow, combed back */
+  k.put(new THREE.SphereGeometry(0.106, 12, 7, 0, Math.PI * 2, 0, 1.62).scale(0.98, 1.2, 1.06), WHITE, [0, y + 0.026, 0.008], undefined, 9);
+  /* (10) a woman's hair parted and drawn back into a knot at the back of the head */
+  k.put(new THREE.SphereGeometry(0.104, 12, 7, 0, Math.PI * 2, 0, 1.76).scale(0.97, 1.04, 1.03), WHITE, [0, y + 0.012, 0.016], undefined, 10);
+  k.put(new THREE.SphereGeometry(0.045, 8, 6).scale(1.1, 0.9, 0.8), WHITE, [0, y + 0.01, 0.118], undefined, 10);
+  /* (11) a full beard along the jaw and the chin; (12) a moustache over the lip */
+  k.put(new THREE.SphereGeometry(0.104, 12, 5, FRONT - 1.5, 3.0, 1.85, 0.8).scale(0.93, 1.12, 1.02), WHITE, [0, y - 0.004, -0.006], undefined, 11);
+  k.put(new THREE.BoxGeometry(0.062, 0.014, 0.02), WHITE, [0, y - 0.046, -0.1], undefined, 12);
   /* the peaked cap (фуражка): a crown wider at its top, a band, the peak over the brow */
   k.cyl(0.103, 0.118, 0.07, CAP, [0, y + 0.09, 0.008], undefined, 14, 3);
   k.cyl(0.119, 0.119, 0.012, CAP, [0, y + 0.126, 0.008], undefined, 14, 3);
@@ -615,25 +634,33 @@ export function buildClutter(scatter: Scatter[]): BuiltClutter | null {
       material.customProgramCacheKey = () => 'room-clutter-glow';
     }
     if (crowd) {
-      /* B-35: a person of a crowd — the coat takes the instance's colour (part 0); the skin and the boots keep theirs (1); the hair is
-         black, dark or light brown, fair or grey (2); one headwear or none, by the place: a peaked cap, a papakha, a headscarf in one
-         of its colours (3–5); the others fold to the foot, out of sight. One draw for the whole class. */
+      /* B-35, B-42: a person of a crowd — the coat takes the instance's colour (part 0); the skin and the boots keep theirs (1); one cut
+         of hair (2, 6–10) by the place, black, dark or light brown, fair or grey (grey more often on a bald crown); one headwear or none:
+         a peaked cap, a papakha, a headscarf in one of its colours (3–5); a woman — under a headscarf or with a knot — shows no hair under
+         the scarf and has no beard; a man may wear a beard or a moustache (11, 12) in his hair's colour; the parts not kept fold to the
+         foot, out of sight. One draw for the whole class. */
       material.onBeforeCompile = (shader) => {
         shader.vertexShader = shader.vertexShader
           .replace('#include <common>', '#include <common>\nattribute float glow;\nfloat crowdHash(vec2 p, float s) { return fract(sin(dot(p, vec2(12.9898 + s, 78.233 - s))) * 43758.5453); }')
           .replace('#include <color_vertex>', /* glsl */ `
             vec2 cp = instanceMatrix[3].xz;
-            float hw = crowdHash(cp, 0.), hc = crowdHash(cp, 7.31);
+            float hw = crowdHash(cp, 0.), hc = crowdHash(cp, 7.31), hs = crowdHash(cp, 3.17), hb = crowdHash(cp, 5.53);
             float hat = hw < .5 ? 0. : hw < .74 ? 3. : hw < .9 ? 4. : 5.;
+            float cut = hs < .28 ? 2. : hs < .52 ? 6. : hs < .66 ? 7. : hs < .78 ? 8. : hs < .9 ? 9. : 10.;
+            if (cut > 9.5 && hat > .5 && hat < 4.5) cut = 2.;
+            bool woman = hat > 4.5 || cut > 9.5;
+            float chin = woman ? 0. : hb < .2 ? 11. : hb < .55 ? 12. : 0.;
+            bool hairPart = (glow > 1.5 && glow < 2.5) || (glow > 5.5 && glow < 12.5);
             vColor = vec4(1.);
             #ifdef USE_COLOR
               vColor.rgb *= color;
             #endif
             if (glow < .5) vColor.rgb *= instanceColor.rgb;
-            else if (glow > 1.5 && glow < 2.5) vColor.rgb = hc < .3 ? vec3(.018, .015, .013) : hc < .58 ? vec3(.05, .033, .022) : hc < .78 ? vec3(.13, .075, .04) : hc < .9 ? vec3(.36, .24, .1) : vec3(.3, .29, .27);
-            else if (glow > 4.5) vColor.rgb = hc < .35 ? vec3(.5, .07, .05) : hc < .6 ? vec3(.46, .44, .4) : hc < .82 ? vec3(.08, .1, .2) : vec3(.26, .15, .08);`)
+            else if (hairPart) vColor.rgb = (cut > 7.5 && cut < 8.5 && hc < .55) || hc > .9 ? vec3(.3, .29, .27) : hc < .3 ? vec3(.018, .015, .013) : hc < .58 ? vec3(.05, .033, .022) : hc < .78 ? vec3(.13, .075, .04) : vec3(.36, .24, .1);
+            else if (glow > 4.5 && glow < 5.5) vColor.rgb = hc < .35 ? vec3(.5, .07, .05) : hc < .6 ? vec3(.46, .44, .4) : hc < .82 ? vec3(.08, .1, .2) : vec3(.26, .15, .08);`)
           .replace('#include <begin_vertex>', /* glsl */ `#include <begin_vertex>
-            if ((glow > 2.5 && abs(glow - hat) > .5) || (hat > 4.5 && glow > 1.5 && glow < 2.5)) transformed = vec3(0.);`);
+            bool hairCut = (glow > 1.5 && glow < 2.5) || (glow > 5.5 && glow < 10.5), face = glow > 10.5 && glow < 12.5, wear = glow > 2.5 && glow < 5.5;
+            if ((wear && abs(glow - hat) > .5) || (hairCut && (abs(glow - cut) > .5 || hat > 4.5)) || (face && abs(glow - chin) > .5)) transformed = vec3(0.);`);
       };
       material.customProgramCacheKey = () => 'room-clutter-crowd';
     }
