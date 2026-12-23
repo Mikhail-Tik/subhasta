@@ -927,8 +927,9 @@
 - status: claimed
 - owner: codex-opus · 2026-12-23 UTC
 - branch: `codex-opus/L-45-neva-streets`
-- files: `chrono/src/field3d/life.ts`, `tools/gen_life_1812.py`, `data/research/v59/petersburg_life.json` (новый), `docs/img/relief/field/moscow-life.json`
-  (тот же файл получает второй город: файлов в превью не прибавляется, D-33), `chrono/src/data/eras/1812/grounds.generated.json` (одна строка манифеста
+- files: `chrono/src/field3d/life.ts`, `tools/gen_life_1812.py`, `data/research/v59/petersburg_life.json` (новый), `docs/img/relief/field/petersburg-life.json`
+  (новый; в превью едет внутри `petersburg-data.json`, файлов не прибавляется, D-33), `tools/plan_petersburg.py` и
+  `docs/img/relief/field/petersburg-city1776.png` (мостовая до стен домов: обводка кварталов на листе читалась травой), `chrono/src/data/eras/1812/grounds.generated.json` (одна строка манифеста
   из генератора), `chrono/tests/life.test.ts`, `chrono/tests/ground.test.ts` (строка «у Петербурга записи нет»), `audit/2026-12-22/img/l45-*.jpg`
 - evidence: codex-opus, 23 дек, `audit/2026-12-22/img/l45-before.jpg`. Жизнь улиц есть только у Москвы (`files.life`): в Петербурге люди стоят лишь у ворот
   Адмиралтейства, а кварталы за ними — пустые улицы и холодные трубы в столице, где в июле 1812 года служат молебен о мире и народ идёт за Кутузовым.
