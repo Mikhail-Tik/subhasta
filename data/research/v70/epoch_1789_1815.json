@@ -1086,6 +1086,14 @@
    "year": 1969,
    "url": "https://archive.org/details/bvl-tom-73",
    "host": "facsimile"
+  },
+  "thayer-krehbiel-1921-v2": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "A. W. Thayer; ed. H. E. Krehbiel",
+   "title": "The Life of Ludwig van Beethoven. Vol. II. New York: The Beethoven Association, 1921",
+   "year": 1921,
+   "url": "https://archive.org/details/lifeofludwigvanb02thay",
+   "host": "facsimile"
   }
  },
  "beats": [
@@ -4479,6 +4487,43 @@
      "napoleon"
     ],
     "kind": "battle"
+   }
+  },
+  {
+   "chapter": "leipzig",
+   "beat": {
+    "id": "frame-beethoven-wellingtons-victory-1813",
+    "caption": "8 декабря 1813 года, Вена, зал университета. Бетховен дирижирует первым исполнением Седьмой симфонии и «Победы Веллингтона» — в пользу раненых при Ганау. Аллегретто играют на бис.",
+    "what": "«Победа Веллингтона» в Вене",
+    "where": {
+     "name": "Вена, старый университет",
+     "coord": {
+      "lat": 48.2093,
+      "lng": 16.3773
+     }
+    },
+    "date": "1813-12-08",
+    "time": "12:00",
+    "camera": {
+     "target": {
+      "lat": 48.2093,
+      "lng": 16.3773
+     },
+     "distance": 420,
+     "pitch": 58,
+     "bearing": 200,
+     "transitionMs": 3500
+    },
+    "durationSec": 16,
+    "sources": [
+     {
+      "edition": "thayer-krehbiel-1921-v2",
+      "cite": "p. 256: Mälzel's plan — «a grand charity concert for the benefit of the Austrians and Bavarians wounded in the battle at Hanau»; «The University Hall was granted on this occasion and the 8th of December was fixed for the concert»; p. 257: the programme — «An entirely new Symphony» (the Seventh, in A major), two marches by Mälzel's Mechanical Trumpeter, «Wellington's Victory»; repeated on Sunday the 12th; p. 258: Spohr reports that the Allegretto «was demanded da capo at both concerts»; Beethoven's note of thanks: Salieri beat time «for the drummers and salvos»",
+      "flag": "S"
+     }
+    ],
+    "people": [],
+    "kind": "culture"
    }
   },
   {

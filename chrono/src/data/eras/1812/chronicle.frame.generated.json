@@ -2058,6 +2058,28 @@
   ]
  },
  {
+  "id": "frame-beethoven-wellingtons-victory-1813",
+  "date": {
+   "start": "1813-12-08",
+   "precision": "day"
+  },
+  "place": {
+   "name": "Вена, старый университет",
+   "coord": {
+    "lat": 48.2093,
+    "lng": 16.3773
+   }
+  },
+  "kind": "culture",
+  "title": "«Победа Веллингтона» в Вене",
+  "text": "8 декабря 1813 года, Вена, зал университета. Бетховен дирижирует первым исполнением Седьмой симфонии и «Победы Веллингтона» — в пользу раненых при Ганау. Аллегретто играют на бис.",
+  "provenance": {
+   "sourceId": "thayer-krehbiel-1921-v2",
+   "citationDetail": "p. 256: Mälzel's plan — «a grand charity concert for the benefit of the Austrians and Bavarians wounded in the battle at Hanau»; «The University Hall was granted on this occasion and the 8th of December was fixed for the concert»; p. 257: the programme — «An entirely new Symphony» (the Seventh, in A major), two marches by Mälzel's Mechanical Trumpeter, «Wellington's Victory»; repeated on Sunday the 12th; p. 258: Spohr reports that the Allegretto «was demanded da capo at both concerts»; Beethoven's note of thanks: Salieri beat time «for the drummers and salvos»",
+   "certainty": "S"
+  }
+ },
+ {
   "id": "frame-rhine-basel-1814",
   "date": {
    "start": "1814-01-13",

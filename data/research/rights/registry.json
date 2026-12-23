@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 331,
-  "open": 331,
+  "pictures": 332,
+  "open": 332,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 191
+  "original_at_least_2000px": 192
  },
  "pictures": [
   {
@@ -2226,6 +2226,27 @@
    "w": 2000,
    "h": 1400,
    "kb": 547,
+   "status": "open"
+  },
+  {
+   "key": "brown-238485-victory-of-vittoria-wright",
+   "file": "data/research/v35/pictures/brown-238485-victory-of-vittoria-wright.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-beethoven-wellingtons-victory-1813"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:238485/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:238485/full/full/0/default.jpg",
+   "title": "Victory of Vittoria = La Victoire de Vittoria",
+   "author": "Wright, John Massey, 1777-1866 (artist); Hassell & Rickards (publisher); Moses, Henry, 1782-1870 (engraver); Lewis, Frederick Christian, 1779-1856 (engraver)",
+   "year": 1814,
+   "w0": 3000,
+   "h0": 2174,
+   "use": "website",
+   "w": 1600,
+   "h": 1159,
+   "kb": 311,
    "status": "open"
   },
   {
