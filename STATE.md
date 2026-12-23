@@ -57,13 +57,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   shoulder, the white forage cap out of doors only, after Toll), the portrait or photograph it is drawn from with its mark (V/S/U) and a
   link. A figure stands for a person when its id is his (`kutuzov` in Fili, Tarutino and Maloyaroslavets) or one of the record's aliases
   (`nicholas` in the Pskov carriage and the Ipatiev house, `poet` in Mikhailovskoye; Lenin at the Finland Station by his own id); a
-  test keeps an alias to the scenes its record names and every borrowed face within its person's life. 31 records: 12 people of the 1812 scenes after the Military Gallery plates (Voronovsky 1912; OVRO 1912, archive.org) and the words of
+  test keeps an alias to the scenes its record names and every borrowed face within its person's life. 32 records: 12 people of the 1812 scenes after the Military Gallery plates (Voronovsky 1912; OVRO 1912, archive.org) and the words of
   Toll and Constant, and Alexander I and Bagration ready for theirs; Marx, Alexander II (Levitsky), Nicholas II, Lenin, Trotsky,
   Ruzsky after photographs at the Library of Congress; Fredericks and Danilov by Shulgin's words (their moustaches reconstruction);
   Pushkin after Kiprensky (a lithograph at the LoC), Tolstoy after the photograph of 1868, Krusenstern after an engraving.
   Second pass: the family in the Ipatiev house (Alexandra Feodorovna, Olga, Tatiana, Maria, Anastasia, Alexei) after the family photograph
   of 1914 (Harris & Ewing, LoC) and the witnesses in Sokolov; a woman's face in every scene softer (jaw, nose, lips, brow) and her hair
-  parted in the middle and laid over the ears.
+  parted in the middle and laid over the ears; Kamenev after Clare Sheridan's bust (a Bain photograph, LoC).
   **The head (`room/figure.ts`):** the face's breadth, cheekbones, jowls and double chin, chin, nose (length, hump, breadth, bulb),
   eyes set in their sockets with lids and lashes, a squint, brows of their own, the mouth drawn (the parting and the red of the lips),
   rings close together between the eyes and the mouth; hair with a bald crown and its fringe, receding temples, a lock forward, curls,

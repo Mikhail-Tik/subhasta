@@ -402,6 +402,18 @@ export const LIKENESSES: readonly Likeness[] = [
     basis: 'Лицо — по снимкам 1914 года (Библиотека Конгресса): узкое мальчишеское лицо, короткие волосы с пробором. Высокий рост — по Сторожеву у Соколова.',
     sources: [{ kind: 'photo', text: 'The Imperial Royal Family of Russia (seated: Olga, the Czar, Anastasia, Alexis, Tatiana; standing: Marie, the Czarina), 1914; Harris & Ewing; Library of Congress, LC-H261- 4383-A [P&P] (no known restrictions)', url: 'https://www.loc.gov/item/2016865807/', grade: 'V' }, { kind: 'photo', text: 'The Czar\'s children: Grand Duchess Tatiana, Marie, Anastasia, Olga and the Czarevitch; Bain News Service; Library of Congress, LC-B2- 1257-15 [P&P]', url: 'https://www.loc.gov/item/2014686523/', grade: 'V' }, { kind: 'words', text: 'Н. А. Соколов, «Убийство царской семьи» (1925), с. 130, 144, 147, по выпискам сцены «Екатеринбург: дом особого назначения» (ipatiev-1918)', grade: 'S' }],
   },
+  {
+    id: 'kamenev', name: 'Л. Б. Каменев', born: 1883, seen: 1917, died: 1936, height: 1.72, stout: 0.15,
+    /* a straight nose, short hair brushed back, a full moustache and a short trimmed beard */
+    face: { wide: 1, long: 1.01, jaw: 1, chin: 0.1, noseLen: 1.03, hook: 0.05, noseW: 1, lips: 1, mouth: 1, eyeSize: 1, lid: 0.35, browH: 0.05, browThick: 1, forehead: 0.6, cheek: 0.3 },
+    hair: { colour: 0x4a3a2c, grey: 0.05, volume: 0.5, curl: 0.3, temple: 0.3, nape: 0.15 },
+    beard: { len: 0.02, colour: 0x4a3a2c, thick: 0.9, span: 0.95, point: 0.2 },
+    moustache: { k: 1.1, droop: 0.3, thick: 1.15 },
+    basis: 'По бюсту работы Клэр Шеридан (1920), снятому Bain News Service (Библиотека Конгресса): прямой нос, короткие волосы назад, густые усы и короткая борода.',
+    sources: [
+      { kind: 'portrait', text: 'Hamenev [i.e. Kamenev] by Sheridan, ок. 1915–1920; Bain News Service; Library of Congress, LC-B2- 5406-2 [P&P] (no known restrictions)', url: 'https://www.loc.gov/item/2014712150/', grade: 'S' },
+    ],
+  },
 ];
 
 const BY_ID = new Map(LIKENESSES.flatMap((l) => [l.id, ...(l.aliases ?? [])].map((id) => [id, l] as const)));
