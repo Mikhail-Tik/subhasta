@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { ROOM_SCENES } from '../src/data/eras/timemachine';
-import { LIKENESSES, likenessOf } from '../src/field3d/room/likeness';
-import { buildPeople, DRESSES, signatureOf } from '../src/field3d/room/people';
+import { LIKENESSES, likenessOf, type Likeness } from '../src/field3d/room/likeness';
+import { buildPeople, DRESSES, inScene, signatureOf } from '../src/field3d/room/people';
 import type { Figure } from '../src/types/sandbox';
 
 /* lane P (the owner's decision of 23 Dec 2026): the historical people of the 1:1 scenes are drawn to their portraits, one record a
@@ -97,7 +97,7 @@ describe('the likeness of a historical person', () => {
 describe('the nameless of a scene', () => {
   it('no two of one dress in a scene share a look: hair, its way and the face differ by more than a hair', async () => {
     for (const [id, load] of Object.entries(ROOM_SCENES)) {
-      const people = ((await load()).people ?? []).filter((f) => !likenessOf(f.id));
+      const people = inScene(id, ((await load()).people ?? []).filter((f) => !likenessOf(f.id)));
       for (let i = 0; i < people.length; i++) for (let j = i + 1; j < people.length; j++) {
         const a = people[i]!, b = people[j]!;
         if (a.dress !== b.dress || a.id === b.id) continue;
@@ -108,10 +108,49 @@ describe('the nameless of a scene', () => {
   });
   it('their hair is of more than one colour where the dress gives one', async () => {
     for (const [id, load] of Object.entries(ROOM_SCENES)) {
-      const people = ((await load()).people ?? []).filter((f) => !likenessOf(f.id) && DRESSES[f.dress].hat !== 'wig');
+      const people = inScene(id, ((await load()).people ?? []).filter((f) => !likenessOf(f.id) && DRESSES[f.dress].hat !== 'wig'));
       if (people.length < 6) continue;
       const tones = new Set(people.map((f) => { const s = signatureOf(f); return new THREE.Color(s[13]! / 3, s[14]! / 3, s[15]! / 3).getHexString(); }));
       expect(tones.size, id).toBeGreaterThan(3);
+    }
+  });
+  it('are each their own scene\'s: no one of them is met in another scene with the same face', async () => {
+    const all: (Figure & { scene: string })[] = [];
+    for (const [id, load] of Object.entries(ROOM_SCENES)) all.push(...inScene(id, ((await load()).people ?? []).filter((f) => !likenessOf(f.id))).map((f) => ({ ...f, scene: id })));
+    for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
+      const a = all[i]!, b = all[j]!;
+      if (a.dress !== b.dress || a.id === b.id || a.scene === b.scene) continue;
+      const sa = signatureOf(a), sb = signatureOf(b), d = Math.hypot(...sa.map((x, k) => x - sb[k]!));
+      expect(d, `${a.id} and ${b.id}`).toBeGreaterThan(0.25);
+    }
+  });
+});
+
+/** What tells one historical person from another at a glance, from the record alone: the face's traits, the hair (its colour, grey, how
+ *  far gone, its way), a beard or a moustache, a pince-nez, the height and the build. */
+const lookOf = (l: Likeness): number[] => {
+  const f = l.face, h = l.hair, c = new THREE.Color(h.colour), b = l.beard;
+  return [f.wide ?? 1, f.jaw ?? 1, f.long ?? 1, f.noseLen ?? 1, f.hook ?? 0, f.noseW ?? 1, f.lips ?? 1, f.chin ?? 0, f.cheek ?? 0, f.browH ?? 0, f.browThick ?? 1,
+    f.eyeGap ?? 1, f.eyeSize ?? 1, f.lid ?? 0, c.r * 3, c.g * 3, c.b * 3, h.grey ?? 0, h.bald ?? 0, h.crown ?? 0, h.temple ?? 0, h.volume ?? 0, h.curl ?? 0,
+    h.fringe ?? 0, (h.part ?? 0) / 2, h.burn ?? 0, b ? 1 + Math.min(1, b.len * 10) : 0, l.moustache || b ? 1 : 0, l.pinceNez ? 1 : 0, (l.height - 1.7) * 5, l.stout];
+};
+describe('the historical people of all the scenes', () => {
+  it('no two of them look alike: each record is its own face, wherever the two stand', () => {
+    for (let i = 0; i < LIKENESSES.length; i++) for (let j = i + 1; j < LIKENESSES.length; j++) {
+      const a = LIKENESSES[i]!, b = LIKENESSES[j]!, la = lookOf(a), lb = lookOf(b);
+      expect(Math.hypot(...la.map((x, k) => x - lb[k]!)), `${a.id} and ${b.id}`).toBeGreaterThan(0.45);
+    }
+  });
+  it('every named person of the revolution\'s scenes has a record: the ministers at the Winter Palace, the Ipatiev house, Pskov, the station', async () => {
+    const named: Record<string, string[]> = {
+      'winter-palace-1917': ['antonov', 'chudnovsky', 'konovalov', 'malyantovich', 'kartashev', 'kishkin', 'nikitin', 'maslov', 'liverovsky', 'tretyakov', 'bernatsky', 'verderevsky', 'tereshchenko', 'gvozdev', 'palchinsky'],
+      'ipatiev-1918': ['botkin', 'trupp', 'demidova', 'kharitonov', 'sednev'],
+      'pskov-1917': ['guchkov', 'shulgin', 'naryshkin'],
+      'finland-station-1917': ['chkheidze', 'sukhanov'],
+    };
+    for (const [scene, ids] of Object.entries(named)) {
+      const here = new Set(((await ROOM_SCENES[scene]!()).people ?? []).map((f) => f.id));
+      for (const id of ids) { expect(here.has(id), `${scene}: ${id}`).toBe(true); expect(likenessOf(id), id).toBeDefined(); }
     }
   });
 });

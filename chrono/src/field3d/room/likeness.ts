@@ -65,6 +65,13 @@ const plate = (frame: number): string => `https://archive.org/details/otechestve
 const OVRO3 = 'Отечественная война и русское общество. 1812–1912. Т. 3. М.: Т-во И. Д. Сытина, 1912';
 const ovro3 = (leaf: number): string => `https://archive.org/details/otechestvennajavojnairusskoeobschestvo183/page/n${leaf}/mode/1up`;
 const TOLL = 'Из записок К. Ф. Толя // Русский инвалид. 1899. № 162; по: М. А. Булатов, Н. М. Коробков, с. 20';
+const MAL = 'П. Н. Малянтович. В Зимнем дворце 25—26 октября 1917 года // Былое. 1918. № 12. С. 111—141';
+const MAL_URL = 'https://archive.org/details/byloe-12-13';
+const ANT33 = 'В. А. Антонов-Овсеенко. В семнадцатом году. М.: ГИХЛ, 1933';
+const SOK = 'Н. А. Соколов. Убийство царской семьи. Берлин: Слово, 1925';
+const SOK_URL = 'https://archive.org/details/B-001-026-956-ALL';
+const SHUL = 'В. В. Шульгин. Дни. Л.: Прибой, 1925';
+const SHUL_URL = 'https://archive.org/details/shulginvvdnizapiskil192590';
 const CONSTANT = 'Констан (L. Constant Wairy). Mémoires. Paris, 1830; по картриджу 1812 г.';
 
 export const LIKENESSES: readonly Likeness[] = [
@@ -414,7 +421,238 @@ export const LIKENESSES: readonly Likeness[] = [
       { kind: 'portrait', text: 'Hamenev [i.e. Kamenev] by Sheridan, ок. 1915–1920; Bain News Service; Library of Congress, LC-B2- 5406-2 [P&P] (no known restrictions)', url: 'https://www.loc.gov/item/2014712150/', grade: 'S' },
     ],
   },
+  /* P-5, third pass: the people of the Winter Palace, Pskov, the Finland Station and the Ipatiev house. Few of them left a free
+     photograph in an open collection we can reach; what eyewitnesses wrote of them is set where they wrote it, and the rest is a
+     reconstruction, said as such on the card — so that no two of them share a face (the owner's ask of 23 Dec 2026). */
+  {
+    id: 'antonov', name: 'В. А. Антонов-Овсеенко', born: 1883, seen: 1917, died: 1938, height: 1.62, stout: 0.05,
+    /* «a little man… on reddish long hair… In spectacles. With short clipped red moustaches and a small beard. The short upper lip rose
+       towards the nose when he spoke. Colourless eyes, a tired face» */
+    face: { wide: 0.96, long: 1.02, jaw: 0.95, chin: 0.15, noseLen: 1.02, hook: 0.1, noseW: 0.95, lips: 0.85, mouth: 0.95, eyeSize: 0.95, lid: 0.45, browH: 0.1, browThick: 0.8, forehead: 0.55, cheek: 0.25 },
+    hair: { colour: 0x8a4a26, grey: 0, volume: 0.6, curl: 0.2, nape: 0.7, temple: 0.1 },
+    beard: { len: 0.012, colour: 0x8a4422, thick: 0.6, span: 0.8, point: 0.4 },
+    moustache: { k: 0.75, droop: 0, thick: 0.7 },
+    eyes: 0x8c9490, pinceNez: true,
+    basis: 'По словам П. Н. Малянтовича (1918): маленький, рыжеватые длинные волосы, очки, короткие рыжие усики и небольшая бородка, бесцветные глаза, утомлённое лицо. Очки показаны пенсне: другой оправы в модели пока нет.',
+    sources: [{ kind: 'words', text: `${MAL}, с. 130—131`, url: MAL_URL, grade: 'S' }],
+  },
+  {
+    id: 'chudnovsky', name: 'Г. И. Чудновский', born: 1890, seen: 1917, died: 1918, height: 1.84, stout: 0.05,
+    face: { wide: 0.97, long: 1.05, jaw: 1.04, chin: 0.3, noseLen: 1.05, hook: 0.2, noseW: 0.95, lips: 0.95, mouth: 1.02, eyeSize: 1, lid: 0.2, browH: -0.1, browThick: 1.25, forehead: 0.4, cheek: 0.5 },
+    hair: { colour: 0x231a14, volume: 0.75, curl: 0.55, nape: 0.3, temple: 0.05 },
+    basis: 'По словам Малянтовича: «высокий молодой человек в военной солдатской форме, цвета хаки». Тёмные курчавые волосы и бритое лицо — реконструкция: снимка в открытых собраниях мы не нашли.',
+    sources: [{ kind: 'words', text: `${MAL}, с. 131`, url: MAL_URL, grade: 'S' }],
+  },
+  {
+    id: 'konovalov', name: 'А. И. Коновалов', born: 1875, seen: 1917, died: 1949, height: 1.76, stout: 0.35,
+    face: { wide: 1.04, long: 0.99, jaw: 1.03, chin: 0, noseLen: 0.98, hook: 0, noseW: 1.08, bulb: 0.3, lips: 1, mouth: 1.02, eyeSize: 0.95, lid: 0.35, browH: 0, browThick: 1.05, forehead: 0.75, cheek: 0.15, jowl: 0.3 },
+    hair: { colour: 0x3a2e24, grey: 0.2, bald: 0.35, temple: 0.4, volume: 0.2, part: 0.7 },
+    moustache: { k: 1, droop: 0.15, thick: 0.9 },
+    pinceNez: true,
+    basis: 'По словам Малянтовича: отвечал, «глядя на меня поверх пенснэ». Остальные черты — реконструкция.',
+    sources: [{ kind: 'words', text: `${MAL}, с. 116`, url: MAL_URL, grade: 'S' }],
+  },
+  {
+    id: 'malyantovich', name: 'П. Н. Малянтович', born: 1869, seen: 1917, died: 1940, height: 1.72, stout: 0.3,
+    face: { wide: 1.02, long: 1.03, jaw: 1, chin: -0.1, noseLen: 1.08, hook: 0.35, noseW: 1, lips: 0.9, mouth: 0.96, eyeSize: 0.98, lid: 0.5, browH: 0.2, browThick: 0.9, forehead: 0.6, cheek: 0.2 },
+    hair: { colour: 0x4a3c30, grey: 0.45, volume: 0.55, curl: 0.15, temple: 0.3, part: -0.6, nape: 0.25 },
+    beard: { len: 0.03, thick: 0.9, span: 0.95, point: 0.35 },
+    moustache: { k: 1.05, droop: 0.35, thick: 1 },
+    basis: 'Автор воспоминаний о ночи в Зимнем; своей внешности он не описывает. Облик — реконструкция, возраст — по году рождения.',
+    sources: [{ kind: 'words', text: `${MAL}, с. 130`, url: MAL_URL, grade: 'S' }],
+  },
+  {
+    id: 'kartashev', name: 'А. В. Карташев', born: 1875, seen: 1917, died: 1960, height: 1.74, stout: 0.2,
+    /* «looks with deep and gentle eyes» */
+    face: { wide: 0.98, long: 1.04, jaw: 0.97, chin: 0.05, noseLen: 1.04, hook: 0.1, noseW: 0.98, lips: 1.05, mouth: 1, eyeSize: 1.08, lid: 0.15, browH: 0.25, browThick: 0.85, forehead: 0.7, cheek: 0.1 },
+    hair: { colour: 0x2e241c, grey: 0.15, volume: 0.4, temple: 0.35, part: 0.6 },
+    beard: { len: 0.05, thick: 1, span: 1, spread: 0.2 },
+    moustache: { k: 1.05, droop: 0.25 },
+    basis: 'По словам Малянтовича: смотрит «глубокими и ласковыми глазами». Борода и причёска — реконструкция.',
+    sources: [{ kind: 'words', text: `${MAL}, с. 131—132`, url: MAL_URL, grade: 'S' }],
+  },
+  {
+    id: 'kishkin', name: 'Н. М. Кишкин', born: 1864, seen: 1917, died: 1930, height: 1.7, stout: 0.45,
+    face: { wide: 1.06, long: 0.96, jaw: 1.05, chin: -0.15, noseLen: 0.96, hook: -0.1, noseW: 1.12, bulb: 0.5, lips: 1.05, mouth: 1.05, eyeSize: 0.92, lid: 0.55, browH: -0.15, browThick: 1.1, forehead: 0.4, cheek: 0.05, jowl: 0.5, chin2: 0.3 },
+    hair: { colour: 0x6e6458, grey: 0.75, bald: 0.25, temple: 0.35, volume: 0.35, curl: 0.25 },
+    beard: { len: 0.05, thick: 1.05, span: 1, spread: 0.35 },
+    moustache: { k: 1.1, thick: 1.05, droop: 0.2 },
+    basis: 'Внешности Кишкина Малянтович не описывает. Облик — реконструкция, возраст — по году рождения.',
+    sources: [{ kind: 'words', text: `${MAL}, с. 118, 130`, url: MAL_URL, grade: 'S' }],
+  },
+  {
+    id: 'nikitin', name: 'А. М. Никитин', born: 1876, seen: 1917, died: 1957, height: 1.75, stout: 0.25,
+    face: { wide: 0.99, long: 1, jaw: 1.06, chin: 0.25, noseLen: 0.97, hook: -0.2, noseW: 1.02, lips: 0.9, mouth: 0.98, eyeSize: 1.02, lid: 0.3, browH: -0.25, browThick: 1.3, forehead: 0.35, cheek: 0.4 },
+    hair: { colour: 0x262019, grey: 0.1, volume: 0.35, part: -0.7, temple: 0.2 },
+    moustache: { k: 1.15, thick: 1.2, droop: 0 },
+    basis: 'Внешности Никитина очевидцы ночи не описывают. Облик — реконструкция, возраст — по году рождения.',
+    sources: [{ kind: 'words', text: `${MAL}, с. 116, 120`, url: MAL_URL, grade: 'S' }],
+  },
+  {
+    id: 'maslov', name: 'С. Л. Маслов', born: 1873, seen: 1917, died: 1938, height: 1.7, stout: 0.15,
+    face: { wide: 0.95, long: 1.06, jaw: 0.94, chin: -0.05, noseLen: 1.1, hook: 0.45, noseW: 0.94, lips: 0.88, mouth: 0.95, eyeSize: 0.96, lid: 0.4, browH: 0.15, browThick: 0.95, forehead: 0.65, cheek: 0.35 },
+    hair: { colour: 0x5e4632, grey: 0.1, volume: 0.7, curl: 0.65, temple: 0.15, nape: 0.4, fringe: 0.25 },
+    beard: { len: 0.04, point: 0.6, thick: 0.8, span: 0.9 },
+    moustache: { k: 1, droop: 0.3 },
+    basis: 'Внешности Маслова очевидцы ночи не описывают. Облик — реконструкция, возраст — по году рождения.',
+    sources: [{ kind: 'words', text: `${MAL}, с. 116, 124`, url: MAL_URL, grade: 'S' }],
+  },
+  {
+    id: 'liverovsky', name: 'А. В. Ливеровский', born: 1867, seen: 1917, died: 1951, height: 1.78, stout: 0.3,
+    face: { wide: 1.01, long: 1.02, jaw: 1.02, chin: 0.1, noseLen: 1, hook: 0.05, noseW: 1.05, bulb: 0.25, lips: 0.95, mouth: 1, eyeSize: 0.94, lid: 0.45, browH: 0.05, browThick: 1.15, forehead: 0.8, cheek: 0.2, jowl: 0.25 },
+    hair: { colour: 0x6a6258, grey: 0.75, bald: 0.6, temple: 0.55, volume: 0.05 },
+    beard: { len: 0.025, thick: 0.9, span: 0.95, spread: 0.3 },
+    moustache: { k: 1.05, thick: 1 },
+    basis: 'Внешности Ливеровского очевидцы ночи не описывают. Облик — реконструкция, возраст — по году рождения.',
+    sources: [{ kind: 'words', text: `${MAL}, с. 116`, url: MAL_URL, grade: 'S' }],
+  },
+  {
+    id: 'tretyakov', name: 'С. Н. Третьяков', born: 1882, seen: 1917, died: 1944, height: 1.74, stout: 0.1,
+    /* «his face was very tired and dark rings lay under the eyes» */
+    face: { wide: 0.97, long: 1.03, jaw: 0.98, chin: 0.1, noseLen: 1.03, hook: 0.15, noseW: 0.97, lips: 0.92, mouth: 0.97, eyeSize: 0.97, lid: 0.65, browH: -0.05, browThick: 0.9, forehead: 0.5, cheek: 0.45 },
+    hair: { colour: 0x3a3028, grey: 0.05, volume: 0.45, part: 0.75, temple: 0.25 },
+    moustache: { k: 0.95, thick: 0.85, droop: 0.1 },
+    basis: 'По словам Малянтовича: «лицо было очень утомлено и под глазами залегли темные круги» — тяжёлые веки. Остальное — реконструкция.',
+    sources: [{ kind: 'words', text: `${MAL}, с. 138`, url: MAL_URL, grade: 'S' }],
+  },
+  {
+    id: 'bernatsky', name: 'М. В. Бернацкий', born: 1876, seen: 1917, died: 1943, height: 1.72, stout: 0.4,
+    face: { wide: 1.07, long: 0.97, jaw: 1, chin: -0.2, noseLen: 0.93, hook: -0.15, noseW: 1.1, bulb: 0.45, lips: 1.08, mouth: 1.03, eyeSize: 1, lid: 0.35, browH: 0.3, browThick: 0.8, forehead: 0.85, cheek: 0.1, jowl: 0.35 },
+    hair: { colour: 0x4a3a2a, grey: 0.25, bald: 0.45, temple: 0.45, volume: 0.15, part: 0.5 },
+    beard: { len: 0.015, thick: 0.7, span: 0.85, point: 0.3 },
+    moustache: { k: 1, thick: 0.9 },
+    basis: 'Внешности Бернацкого очевидцы ночи не описывают. Облик — реконструкция, возраст — по году рождения.',
+    sources: [{ kind: 'words', text: `${MAL}, с. 116`, url: MAL_URL, grade: 'S' }],
+  },
+  {
+    id: 'verderevsky', name: 'Д. Н. Вердеревский', born: 1873, seen: 1917, died: 1946, height: 1.78, stout: 0.2,
+    /* calm as ever; «only a tic twitched the cheek at the corner of the right eye» */
+    face: { wide: 1, long: 1.01, jaw: 1.04, chin: 0.2, noseLen: 1, hook: 0.25, noseW: 0.98, lips: 0.9, mouth: 1, eyeSize: 0.98, lid: 0.3, squint: [0.18, 0], browH: 0, browThick: 1, forehead: 0.55, cheek: 0.3 },
+    hair: { colour: 0x5c544a, grey: 0.6, volume: 0.3, temple: 0.35, part: -0.6 },
+    beard: { len: 0.01, thick: 0.8, span: 0.9, point: 0.5 },
+    moustache: { k: 1, thick: 0.95, droop: 0.05 },
+    basis: 'По словам Малянтовича: всегда спокоен, руки в карманах брюк, только «щеку в углу правого глаза задергал тик» — правый глаз чуть прищурен. Остальное — реконструкция.',
+    sources: [{ kind: 'words', text: `${MAL}, с. 120, 126`, url: MAL_URL, grade: 'S' }],
+  },
+  {
+    id: 'tereshchenko', name: 'М. И. Терещенко', born: 1886, seen: 1917, died: 1956, height: 1.8, stout: 0.05,
+    face: { wide: 0.96, long: 1.04, jaw: 1, chin: 0.2, noseLen: 1.02, hook: 0, noseW: 0.95, lips: 1, mouth: 1, eyeSize: 1.04, lid: 0.15, browH: 0.1, browThick: 0.95, forehead: 0.45, cheek: 0.25 },
+    hair: { colour: 0x2c2219, volume: 0.5, part: 0.8, temple: 0.1 },
+    basis: 'Самый молодой в правительстве (31 год). По словам Малянтовича: курил папиросу за папиросой, «лицо его постоянно меняло выражение». Бритое лицо и причёска — реконструкция.',
+    sources: [{ kind: 'words', text: `${MAL}, с. 126—127, 132`, url: MAL_URL, grade: 'S' }],
+  },
+  {
+    id: 'gvozdev', name: 'К. А. Гвоздев', born: 1882, seen: 1917, died: 1956, height: 1.7, stout: 0.3,
+    /* «on his face set an expression of offence» — the brows drawn down */
+    face: { wide: 1.05, long: 0.98, jaw: 1.08, chin: -0.1, noseLen: 0.95, hook: -0.3, noseW: 1.15, bulb: 0.4, lips: 1.1, mouth: 0.95, eyeSize: 0.94, lid: 0.4, browH: -0.35, browThick: 1.2, forehead: 0.3, cheek: 0.55 },
+    hair: { colour: 0x5a4430, volume: 0.55, fringe: 0.35, temple: 0.1 },
+    moustache: { k: 1.1, thick: 1.1, droop: 0.4 },
+    basis: 'По словам Малянтовича: «простой рабочий, от станка»; на лице «застыло выражение обиды» — брови сведены вниз. Остальное — реконструкция.',
+    sources: [{ kind: 'words', text: `${MAL}, с. 132, 135`, url: MAL_URL, grade: 'S' }],
+  },
+  {
+    id: 'palchinsky', name: 'П. И. Пальчинский', born: 1875, seen: 1917, died: 1929, height: 1.7, stout: 0,
+    face: { wide: 0.95, long: 1.02, jaw: 0.96, chin: 0.3, noseLen: 1.06, hook: 0.3, noseW: 0.92, lips: 0.9, mouth: 1.02, eyeSize: 1.06, lid: 0.1, browH: 0.35, browThick: 0.9, forehead: 0.6, cheek: 0.4 },
+    hair: { colour: 0x3a2c20, grey: 0.2, volume: 0.3, temple: 0.3, part: 0.7 },
+    beard: { len: 0.012, point: 0.7, thick: 0.7, span: 0.8 },
+    moustache: { k: 0.95, thick: 0.9, droop: 0 },
+    basis: 'По словам Антонова-Овсеенко: «юркая, подвижная сюртучная фигура»; по Малянтовичу — «всегда бодрый». Худощав; лицо — реконструкция.',
+    sources: [
+      { kind: 'words', text: `${ANT33}, с. 319`, url: 'https://archive.org/details/antonovovseenkovavsemnadtsatomgodu26', grade: 'S' },
+      { kind: 'words', text: `${MAL}, с. 126—127`, url: MAL_URL, grade: 'S' },
+    ],
+  },
+  /* the Ipatiev house: N. A. Sokolov's investigation (Berlin, 1925) gives what the guards and the priest saw */
+  {
+    id: 'botkin', name: 'Е. С. Боткин', born: 1865, seen: 1918, died: 1918, height: 1.84, stout: 0.35,
+    face: { wide: 1.05, long: 1.02, jaw: 1.04, chin: 0, noseLen: 1.02, hook: 0.05, noseW: 1.08, bulb: 0.3, lips: 1, mouth: 1.02, eyeSize: 0.95, lid: 0.45, browH: 0.05, browThick: 1.05, forehead: 0.8, cheek: 0.15, jowl: 0.4 },
+    hair: { colour: 0x4a4038, grey: 0.45, bald: 0.55, temple: 0.5, volume: 0.15 },
+    beard: { len: 0.03, thick: 0.9, span: 0.95, point: 0.2 },
+    moustache: { k: 1.05, thick: 1, droop: 0.2 },
+    pinceNez: true,
+    basis: 'По материалам следствия Н. А. Соколова: «высокий пожилой господин» (протоиерей Сторожев); носил пенсне и всегда имел при себе щёточку «для усов и бороды». Черты лица — реконструкция.',
+    sources: [
+      { kind: 'words', text: `${SOK}, с. 144 (показание протоиерея И. В. Сторожева)`, url: SOK_URL, grade: 'S' },
+      { kind: 'words', text: `${SOK}, с. 209 (показания П. Жильяра и Е. С. Кобылинского о пенсне, Кобылинского — о щёточке)`, url: SOK_URL, grade: 'S' },
+    ],
+  },
+  {
+    id: 'trupp', name: 'А. Е. Трупп', born: 1856, seen: 1918, died: 1918, height: 1.85, stout: 0.1,
+    face: { wide: 0.96, long: 1.07, jaw: 1, chin: 0.2, noseLen: 1.08, hook: 0.4, noseW: 1, lips: 0.85, mouth: 0.95, eyeSize: 0.94, lid: 0.55, browH: -0.1, browThick: 1.1, forehead: 0.6, cheek: 0.45 },
+    hair: { colour: 0x8a847a, grey: 0.85, bald: 0.4, temple: 0.5, volume: 0.15, burn: 0.6, burnW: 0.5 },
+    moustache: { k: 1.05, droop: 0.1, thick: 0.9 },
+    basis: 'Протоиерей Сторожев видел среди слуг одного «высокого роста» — что это лакей Трупп, наше чтение. Седина по возрасту (62 года); бакенбарды и черты — реконструкция.',
+    sources: [{ kind: 'words', text: `${SOK}, с. 147 (показание протоиерея И. В. Сторожева)`, url: SOK_URL, grade: 'S' }],
+  },
+  {
+    id: 'demidova', name: 'А. С. Демидова', born: 1878, seen: 1918, died: 1918, height: 1.72, stout: 0.35,
+    face: { wide: 1.02, long: 1, jaw: 1, chin: 0, noseLen: 0.98, hook: -0.1, noseW: 1.02, lips: 0.95, mouth: 1, eyeSize: 1, lid: 0.3, browH: 0, browThick: 0.9, forehead: 0.5, cheek: 0.3 },
+    hair: { colour: 0x6a5038, grey: 0.05, cut: 'bun', ears: 1, centre: 1, volume: 0.3 },
+    basis: 'Караульный П. С. Медведев: «служанка (как ее зовут, не знаю, высокого роста женщина)». Черты и причёска — реконструкция.',
+    sources: [{ kind: 'words', text: `${SOK}, с. 235 (показание П. С. Медведева на допросе у И. А. Сергеева)`, url: SOK_URL, grade: 'S' }],
+  },
+  {
+    id: 'kharitonov', name: 'И. М. Харитонов', born: 1870, seen: 1918, died: 1918, height: 1.63, stout: 0.85,
+    face: { wide: 1.1, long: 0.95, jaw: 1.06, chin: -0.25, noseLen: 0.94, hook: -0.2, noseW: 1.12, bulb: 0.6, lips: 1.05, mouth: 1.02, eyeSize: 0.96, lid: 0.4, browH: 0.1, browThick: 1, forehead: 0.4, cheek: 0.1, jowl: 0.6, chin2: 0.5 },
+    hair: { colour: 0x3a3026, grey: 0.3, volume: 0.35, temple: 0.2, fringe: 0.2 },
+    moustache: { k: 1.1, thick: 1.1, droop: 0.25 },
+    basis: 'Сторожев видел среди слуг «низенький полный» — что это повар Харитонов, наше чтение. Черты — реконструкция.',
+    sources: [{ kind: 'words', text: `${SOK}, с. 147 (показание протоиерея И. В. Сторожева)`, url: SOK_URL, grade: 'S' }],
+  },
+  {
+    id: 'sednev', name: 'Л. И. Седнёв', born: 1903, seen: 1918, died: 1942, height: 1.56, stout: 0.05,
+    face: { wide: 0.97, long: 0.98, jaw: 0.92, chin: 0.05, noseLen: 0.92, hook: -0.15, noseW: 0.95, lips: 1.02, mouth: 0.97, eyeSize: 1.06, lid: 0.1, browH: 0.2, browThick: 0.7, forehead: 0.4, cheek: 0.2 },
+    hair: { colour: 0x6a4a2c, volume: 0.6, fringe: 0.5, temple: 0 },
+    basis: 'Сторожев видел среди слуг «молодой мальчик» — поварской ученик Седнёв, четырнадцати лет. Черты — реконструкция.',
+    sources: [{ kind: 'words', text: `${SOK}, с. 147 (показание протоиерея И. В. Сторожева)`, url: SOK_URL, grade: 'S' }],
+  },
+  /* Pskov, 2 March 1917: V. V. Shulgin's «Days» */
+  {
+    id: 'guchkov', name: 'А. И. Гучков', born: 1862, seen: 1917, died: 1936, height: 1.72, stout: 0.45,
+    face: { wide: 1.04, long: 1, jaw: 1.02, chin: 0.05, noseLen: 1, hook: 0.1, noseW: 1.05, lips: 0.95, mouth: 1, eyeSize: 0.93, lid: 0.5, browH: -0.05, browThick: 1, forehead: 0.85, cheek: 0.2, jowl: 0.3 },
+    hair: { colour: 0x4a4038, grey: 0.5, bald: 0.7, crown: 0.4, temple: 0.6, volume: 0.05 },
+    beard: { len: 0.025, point: 0.5, thick: 0.85, span: 0.9 },
+    moustache: { k: 1.05, thick: 1, droop: 0.15 },
+    basis: 'Шульгин пишет, как Гучков говорил, а не каков он с виду. Облик — реконструкция: снимка, где он подписан верно, в открытых собраниях мы не нашли.',
+    sources: [{ kind: 'words', text: `${SHUL}, с. 176`, url: SHUL_URL, grade: 'S' }],
+  },
+  {
+    id: 'shulgin', name: 'В. В. Шульгин', born: 1878, seen: 1917, died: 1976, height: 1.8, stout: 0.1,
+    face: { wide: 0.97, long: 1.05, jaw: 1, chin: 0.15, noseLen: 1.06, hook: 0.3, noseW: 0.96, lips: 0.88, mouth: 0.98, eyeSize: 0.97, lid: 0.35, browH: 0.1, browThick: 1.05, forehead: 0.75, cheek: 0.35 },
+    hair: { colour: 0x3a3028, grey: 0.1, bald: 0.3, temple: 0.45, volume: 0.25 },
+    moustache: { k: 1.15, thick: 1.15, droop: 0.1 },
+    basis: 'Сам о себе: явился к государю «небритый, в смятом воротничке, в пиджаке» (щетины модель лица пока не передаёт). Усы и черты — реконструкция.',
+    sources: [{ kind: 'words', text: `${SHUL}, с. 175`, url: SHUL_URL, grade: 'S' }],
+  },
+  {
+    id: 'naryshkin', name: 'К. А. Нарышкин', born: 1868, seen: 1917, died: 1924, height: 1.7, stout: 0.3,
+    face: { wide: 1.01, long: 1.01, jaw: 1.03, chin: 0.1, noseLen: 0.99, hook: 0.2, noseW: 1.02, lips: 0.92, mouth: 0.99, eyeSize: 0.96, lid: 0.4, browH: 0.2, browThick: 0.95, forehead: 0.65, cheek: 0.25, jowl: 0.2 },
+    hair: { colour: 0x6a6056, grey: 0.6, volume: 0.25, temple: 0.4, part: 0.65 },
+    moustache: { k: 1.2, thick: 1.05, droop: 0.3 },
+    basis: 'Начальник военно-походной канцелярии; его внешности очевидцы не описывают. Облик — реконструкция, возраст — по году рождения.',
+    sources: [{ kind: 'words', text: `${SHUL}, с. 177`, url: SHUL_URL, grade: 'S' }],
+  },
+  /* the Finland Station, 3 April 1917 */
+  {
+    id: 'chkheidze', name: 'Н. С. Чхеидзе', born: 1864, seen: 1917, died: 1926, height: 1.6, stout: 0.1,
+    /* «a small figure», «utterly tired eyes» (Shulgin, in the Duma, March 1917) */
+    face: { wide: 0.98, long: 1.02, jaw: 1, chin: 0, noseLen: 1.08, hook: 0.5, noseW: 1, lips: 0.95, mouth: 1, eyeSize: 1, lid: 0.6, browH: -0.1, browThick: 1.25, forehead: 0.6, cheek: 0.3 },
+    hair: { colour: 0x2a221c, grey: 0.35, bald: 0.35, temple: 0.4, volume: 0.3, curl: 0.3 },
+    beard: { len: 0.035, thick: 1, span: 1, spread: 0.15 },
+    moustache: { k: 1.1, thick: 1.1, droop: 0.2 },
+    basis: 'По Шульгину: «маленькая фигурка», «совершенно усталые глаза», кавказский выговор. Борода и черты — реконструкция.',
+    sources: [{ kind: 'words', text: `${SHUL}, с. 154`, url: SHUL_URL, grade: 'S' }],
+  },
+  {
+    id: 'sukhanov', name: 'Н. Н. Суханов', born: 1882, seen: 1917, died: 1940, height: 1.62, stout: 0,
+    /* «dry, small, shaven, with a face such as comic singers of bad cafés-chantants have» */
+    face: { wide: 0.94, long: 1, jaw: 0.95, chin: 0.25, noseLen: 1.04, hook: 0.2, noseW: 0.94, lips: 0.9, mouth: 1.06, eyeSize: 1.02, lid: 0.2, browH: 0.3, browThick: 0.85, forehead: 0.55, cheek: 0.5 },
+    hair: { colour: 0x2e241a, volume: 0.45, part: 0.7, temple: 0.2 },
+    basis: 'По Шульгину: «сухой, маленький, бритый, с лицом, как бывает у куплетистов скверных шантанов». Черты — реконструкция по этим словам.',
+    sources: [{ kind: 'words', text: `${SHUL}, с. 119`, url: SHUL_URL, grade: 'S' }],
+  },
 ];
+
 
 const BY_ID = new Map(LIKENESSES.flatMap((l) => [l.id, ...(l.aliases ?? [])].map((id) => [id, l] as const)));
 /** The person whose figure this is, if any: a figure stands for a person when its id is the person's

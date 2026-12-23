@@ -936,9 +936,16 @@ export interface BuiltPeople {
 
 /** how near a figure is drawn in full (m) */
 const NEAR = 9;
-export function buildPeople(figures: Figure[], o: { year?: number } = {}): BuiltPeople | null {
+/** The figures of a scene as the builder draws them: a historical person keeps the id of the record (the same man in every scene, at the
+ *  record's height); anyone else is that scene's own, so the «soldier» of Pskov and the «soldier» of the Winter Palace are two men, not one
+ *  face met twice (P-5). */
+export const inScene = (scene: string | undefined, figures: readonly Figure[]): Figure[] => figures.map((f) => {
+  const l = likenessOf(f.id);
+  return l ? { ...f, height: l.height } : scene ? { ...f, id: `${scene}/${f.id}` } : f;
+});
+export function buildPeople(figures: Figure[], o: { year?: number; scene?: string } = {}): BuiltPeople | null {
   /* a historical person stands at the height of the record (likeness.ts), the same in every scene */
-  const list = figures.slice(0, MAX_FIGURES).map((f) => { const l = likenessOf(f.id); return l ? { ...f, height: l.height } : f; });
+  const list = inScene(o.scene, figures.slice(0, MAX_FIGURES));
   if (!list.length) return null;
   const sits = sitsOf(list), twins = list.map((f, i) => list.slice(0, i).filter((g) => g.id === f.id).length);
   /* two of each: the full figure near by, a light one farther off and for the shadows */
