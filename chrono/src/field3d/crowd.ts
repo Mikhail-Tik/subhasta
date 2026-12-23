@@ -27,7 +27,7 @@
    not name is drawn as an uncoloured engraving, hatched, never guessed. */
 import * as THREE from 'three';
 import { AIR_GLSL, airUniforms, NEUTRAL } from './common';
-import { B, type Cut, cutKey, type Headgear, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, gun, horseAndRider, infantryman, officer, teamHorse } from './geometry';
+import { B, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, gun, horseAndRider, infantryman, officer, teamHorse } from './geometry';
 import { extentOf, hash11, mirror, oslotOf, slotOf, type Lines } from './drill';
 /** The shader's hash, on the CPU (field3d/drill.ts): so the smoke of a gun leaves its muzzle at the instant the shader fires it. */
 export { hash11 };
@@ -746,18 +746,23 @@ void main() {
   float firing = u2.x > 3.5 && u2.x < 4.5 && tau >= 0.0 ? 1.0 : 0.0;
   float flash = firing * (1.0 - smoothstep(0.0, 0.16, tau));
   float back = firing * (tau < 0.5 ? 1.15 * (1.0 - exp(-tau * 14.0)) : 1.15 * (1.0 - smoothstep(6.0, 11.0, tau)));
-  if (part > ${P.flash - 0.5} && part < ${P.flash + 0.5}) p = vec3(0.0, 1.05, -1.55) + (p - vec3(0.0, 1.05, -1.55)) * flash * 1.6;
+  if (part > ${P.flash - 0.5} && part < ${P.flash + 0.5}) { vec3 m = vec3(0.0, ${GUN.axis.toFixed(2)}, ${GUN.flash.toFixed(2)}); p = m + (p - m) * flash * 1.6; }
   /* the wheels roll with the way the gun has gone, and back with the recoil */
   /* limbered (trail first, the row's free flag): the wheels roll the other way */
   float dir = U(4, row).w > 0.5 ? -1.0 : 1.0, went = (u2.x > 0.5 && u2.x < 3.5 ? u2.y : 0.0) + own;
-  if (b == ${B.lwheel}) { float a = -dir * went / 0.62; vec3 c = vec3(p.x < 0.0 ? -0.68 : 0.68, 0.62, ${LIMBER.toFixed(2)}); vec3 q = p - c; p = c + vec3(q.x, cos(a) * q.y - sin(a) * q.z, sin(a) * q.y + cos(a) * q.z); n = vec3(n.x, cos(a) * n.y - sin(a) * n.z, sin(a) * n.y + cos(a) * n.z); }
-  if (b == ${B.wheel}) { float a = (back - dir * went) / 0.7; vec3 c = vec3(p.x < 0.0 ? -0.72 : 0.72, 0.7, 0.0); vec3 q = p - c; p = c + vec3(q.x, cos(a) * q.y - sin(a) * q.z, sin(a) * q.y + cos(a) * q.z); n = vec3(n.x, cos(a) * n.y - sin(a) * n.z, sin(a) * n.y + cos(a) * n.z); }
+  bool low = b == ${B.lwheel};
+  if (low || b == ${B.wheel}) {
+    float r = low ? ${GUN.low.toFixed(3)} : ${GUN.wheel.toFixed(3)}, a = ((low ? 0.0 : back) - dir * went) / r;
+    vec3 c = vec3(0.0, r, low ? ${LIMBER.toFixed(2)} : 0.0);
+    p = rx(p - c, a) + c; n = rx(n, a);
+  }
   /* the recoil moves the gun, not its limber and team standing behind it */
   if (position.z < 4.5) p.z += back;
   vec3 w = ry(p, yaw) + at;
   vN = ry(n, yaw);
   vW = w;
-  vPart = part; vOpen = tint.x; vOwn = vec4(0.0);
+  vPart = part; vOpen = tint.x; /* the barrel is of bronze whatever the unit's buttons are (Nilus; the pieces of the Kremlin and of the Musée de l'Armée) */
+  vOwn = b == ${B.barrel} && part > ${P.metal - 0.5} && part < ${P.metal + 0.5} ? vec4(0.62, 0.44, 0.2, 0.75) : vec4(0.0);
   vRow = u2.w;
   vFlash = flash;
   vTone = 1.0;
@@ -882,7 +887,7 @@ void main() {
   if (near > 0.0) {
     int part = int(vPart + 0.5);
     float h = max(dot(n, normalize(v + uSun)), 0.0), edge = pow(1.0 - max(dot(n, v), 0.0), 4.0);
-    if (vOwn.w < 0.5 && (part == ${P.steel} || part == ${P.metal} || part == ${P.armour} || part == ${P.epaulettes})) {
+    if (vOwn.w < 0.9 && (part == ${P.steel} || part == ${P.metal} || part == ${P.armour} || part == ${P.epaulettes})) {
       vec3 r = reflect(-v, n);
       vec3 sky = mix(uGround * 0.4, uSky * (0.85 + 0.6 * max(r.y, 0.0)), smoothstep(-0.12, 0.22, r.y));
       vec3 bright = base * (0.25 * amb + 1.15 * sky) * open + light * (pow(h, 60.0) * (0.35 + base) * 1.4 + 0.25 * sun * base);

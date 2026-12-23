@@ -283,6 +283,34 @@ export class Builder {
     return this;
   }
 
+  /** A beam through sections of four corners each (round the section in one sense), its faces flat, its two ends closed. */
+  beam(at: readonly (readonly [V3, V3, V3, V3])[], bone: number, part: number): this {
+    for (let i = 0; i < at.length - 1; i++) for (let k = 0; k < 4; k++) { const a = at[i]!, b = at[i + 1]!, m = (k + 1) % 4; this.flat([a[k]!, a[m]!, b[m]!, b[k]!], bone, part); }
+    const f = at[0]!, l = at[at.length - 1]!; this.flat([f[3], f[2], f[1], f[0]], bone, part); this.flat([...l], bone, part);
+    return this;
+  }
+
+  /** A wheel about x with its hub at c, dished: the felloe `wide` across between the radii r0 and r1 stands `dish` further out (by the sign of
+   *  c's x) than the nave; the tyre is of iron, the spokes square. */
+  spoked(r0: number, r1: number, wide: number, dish: number, c: V3, bone: number, n: number, spokes: number, seg = 8): this {
+    const out = Math.sign(c[0]) || 1, rim = c[0] + out * dish, at = (x: number, r: number, a: number): V3 => [x, c[1] + Math.cos(a) * r, c[2] + Math.sin(a) * r];
+    const ring = (x0: number, a0: number, x1: number, a1: number, nx: number, nr: number, part: number): void => {
+      const row = (x: number, r: number): Spot[] => Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2; return { p: at(x, r, a), n: [nx, nr * Math.cos(a), nr * Math.sin(a)] }; });
+      this.sheet([row(x0, a0), row(x1, a1)], bone, part);
+    };
+    const h = wide / 2;
+    ring(rim - h, r1, rim + h, r1, 0, 1, P.steel); ring(rim + h, r0, rim - h, r0, 0, -1, P.wood);
+    ring(rim + h, r1, rim + h, r0, 1, 0, P.wood); ring(rim - h, r0, rim - h, r1, -1, 0, P.wood);
+    const nave = [[-0.13, 0.055], [-0.1, 0.085], [0, 0.1], [0.12, 0.078], [0.19, 0.052]].map(([x, r]) => [c[0] + out * x!, r! * (r1 / 0.73)] as const), rows = nave.map(([x, r], k): Spot[] => {
+      const [x0, q0] = nave[Math.max(0, k - 1)]!, [x1, q1] = nave[Math.min(nave.length - 1, k + 1)]!, dx = x1 - x0, l = Math.hypot(dx, q1 - q0), nx = (-(q1 - q0) / l) * Math.sign(dx), nr = Math.abs(dx) / l;
+      return Array.from({ length: seg }, (_, i) => { const a = (i / seg) * Math.PI * 2; return { p: at(x, r, a), n: [nx, nr * Math.cos(a), nr * Math.sin(a)] as const }; });
+    });
+    this.sheet(rows, bone, P.wood);
+    const last = nave[nave.length - 1]!; this.cap([last[0] - out * 0.01, c[1], c[2]], [last[0] + out * 0.02, c[1], c[2]], last[1] * 0.9, last[1] * 0.8, bone, P.steel, seg, 0);   // the iron cap of the axle's end
+    for (let i = 0; i < spokes; i++) { const a = ((i + 0.5) / spokes) * Math.PI * 2; this.link(at(c[0] + out * 0.015, 0.07, a), bone, at(rim, r0 + 0.01, a), bone, 0.026, P.wood, 0, 4); }
+    return this;
+  }
+
   /** Another builder's figure put into this one: turned by `yaw` about y, moved to `at`, all its vertices on one bone. */
   merge(o: Builder, at: V3, yaw: number, bone: number): this {
     const base = this.pos.length / 3, c = Math.cos(yaw), s = Math.sin(yaw);
@@ -856,39 +884,52 @@ export function horseAndRider(detail: Detail | 0 | 1, hat: Headgear, opts: { cui
 
 /** The limber's axle behind the gun's, m; its team's pairs stand at TEAM behind the gun (field3d/drill.ts, crowd.ts 'team'). */
 export const LIMBER = 7.5;
+/** the radius of the gun's wheels and of its limber's, half the track, the height of the barrel's axis, where the flash begins */
+export const GUN = { wheel: 0.73, low: 0.62, track: 0.74, axis: 1.08, flash: -1.12 } as const;
 export const TEAM = [LIMBER + 2.6, LIMBER + 5.5] as const;
 
 /** A field gun on its carriage, facing −z, with its two wheels; `calibre` scales the barrel (a 12-pounder is the largest). */
 export function gun(calibre: 'heavy' | 'light'): THREE.InstancedBufferGeometry {
-  const b = new Builder();
-  const k = calibre === 'heavy' ? 1 : 0.82;
-  /* barrel: the breech at the back, the muzzle forward, a swell at the muzzle */
-  b.loft([[-1.5 * k, 0.11 * k, 0.11 * k, 1.05], [-1.42 * k, 0.1 * k, 0.1 * k, 1.05], [-1.2 * k, 0.095 * k, 0.095 * k, 1.05], [0.3 * k, 0.15 * k, 0.15 * k, 1.05],
-    [0.62 * k, 0.17 * k, 0.17 * k, 1.05], [0.75 * k, 0.12 * k, 0.12 * k, 1.05], [0.85 * k, 0.06 * k, 0.06 * k, 1.05]], B.barrel, P.metal, 12);
-  /* carriage: two cheeks and the trail running back to the ground */
-  b.box(0.1, 0.36, 1.2, [-0.2, 0.92, 0.25], B.carriage, P.wood, [1, 1], -0.12);
-  b.box(0.1, 0.36, 1.2, [0.2, 0.92, 0.25], B.carriage, P.wood, [1, 1], -0.12);
-  b.box(0.32, 0.18, 1.8, [0, 0.42, 1.55], B.carriage, P.wood, [1, 1], -0.42);
-  b.box(1.5, 0.08, 0.08, [0, 0.7, 0], B.carriage, P.steel); // the axle
-  /* wheels, 1.4 m across: a rim and its spokes */
-  for (const s of [-1, 1]) {
-    b.wheel(0.7, 0.1, [0.72 * s, 0.7, 0], B.wheel, P.wood, 18, false).wheel(0.62, 0.1, [0.72 * s, 0.7, 0], B.wheel, P.wood, 18, false);
-    b.wheel(0.13, 0.22, [0.72 * s, 0.7, 0], B.wheel, P.wood, 8);
-    for (let i = 0; i < 6; i++) b.box(0.04, 1.3, 0.04, [0.72 * s, 0.7, 0], B.wheel, P.wood, [1, 1], (i / 6) * Math.PI);
+  const b = new Builder(), heavy = calibre === 'heavy', bore = heavy ? 4.76 * 0.0254 : 3.76 * 0.0254, long = bore * (heavy ? 16.5 : 17), y = GUN.axis;
+  /* the barrel: the breech ring, two reinforces and the chase, each a step thinner, the swell of the muzzle and the bore */
+  const back = 0.43 * long - 0.05, z = (t: number): number => back - long * t;
+  const form = [[0, 1.5], [0.025, 1.5], [0.032, 1.42], [0.3, 1.34], [0.306, 1.26], [0.47, 1.2], [0.476, 1.12], [0.89, 0.92], [0.945, 1.16], [0.975, 1.14], [1, 1.0]].reverse();
+  b.loft(form.map(([t, r]) => [z(t!), r! * bore, r! * bore, y]), B.barrel, P.metal, 14);
+  b.loft([[z(1) - 0.002, bore * 0.5, bore * 0.5, y], [z(1) + 0.01, bore * 0.5, bore * 0.5, y]], B.barrel, P.boots, 10);
+  b.cap([0, y, back - 0.01], [0, y, back + bore * 0.75], bore * 0.42, bore * 0.3, B.barrel, P.metal, 7, 0).ell([0, y, back + bore * 1.05], [bore * 0.48, bore * 0.48, bore * 0.5], B.barrel, P.metal, 8, 5);   // the cascabel
+  const half = bore * 1.26 + 0.012, thick = heavy ? 0.1 : 0.085, tz = -0.05;
+  b.cap([-half - thick, y, tz], [half + thick, y, tz], bore * 0.5, bore * 0.5, B.barrel, P.metal, 8, 0);                      // the trunnions
+  if (heavy) for (const s of [-1, 1]) {                                                                                      // the handles over the point of balance
+    const h = (t: number, up: number): V3 => [s * bore * 0.62, y + bore * up, z(t)];
+    b.link(h(0.36, 0.95), B.barrel, h(0.375, 1.75), B.barrel, 0.017, P.metal, 0, 4).link(h(0.375, 1.75), B.barrel, h(0.455, 1.75), B.barrel, 0.017, P.metal, 0, 4).link(h(0.455, 1.75), B.barrel, h(0.47, 0.9), B.barrel, 0.017, P.metal, 0, 4);
   }
-  /* the limber behind it, turned away from the enemy: two wheels, the axle, the ammunition chest, the pole (its team of four
-     horses is drawn by the crowd as horses, field3d/crowd.ts 'team'; the limber and the team are a scheme: the package does not
-     describe them) */
+  /* the carriage: two cheeks cut in one curve, level under the barrel and falling to the ground, drawing together to the trail */
+  const cheek = [[-0.42, 1.0, 0.8], [-0.36, 1.05, 0.72], [tz, 1.06, 0.66], [0.4, 0.98, 0.62], [0.95, 0.7, 0.42], [1.5, 0.4, 0.17], [1.84, 0.25, 0.03], [1.9, 0.2, 0.06]] as const;
+  const off = (q: number): number => half + (0.1 - half) * step(0, 1.7, q);
+  for (const s of [-1, 1]) {
+    b.beam(cheek.map(([q, t, u]) => { const i0 = s * off(q), i1 = s * (off(q) + thick), a = s > 0 ? i0 : i1, d = s > 0 ? i1 : i0; return [[a, u, q], [d, u, q], [d, t, q], [a, t, q]]; }), B.carriage, P.wood);
+    b.box(thick + 0.02, 0.03, 0.2, [s * (half + thick / 2), y + bore * 0.52 + 0.008, tz], B.carriage, P.steel);                // the cap over the trunnion
+    for (const q of [-0.3, 0.5]) b.box(thick + 0.012, 0.36, 0.035, [s * (off(q) + thick / 2), q < 0 ? 0.88 : 0.77, q], B.carriage, P.steel, [1, 1], q < 0 ? 0 : -0.2);   // iron straps
+  }
+  b.box(half * 2, 0.16, 0.12, [0, 0.82, -0.3], B.carriage, P.wood).box(half * 1.9, 0.12, 0.14, [0, 0.72, 0.42], B.carriage, P.wood).box(0.3, 0.16, 0.26, [0, 0.16, 1.74], B.carriage, P.wood, [1, 1], -0.4);   // the transoms
+  b.cap([0, 0.74, 0.44], [0, y - bore * 1.36, 0.5 * back + 0.2], 0.022, 0.022, B.carriage, P.steel, 6, 0).box(0.14, 0.02, 0.02, [0, 0.83, 0.45], B.carriage, P.steel);   // the elevating screw
+  b.cap([0, 0.2, 1.78], [0, 0.62, 2.5], 0.028, 0.02, B.carriage, P.wood, 6, 1);                                             // the handspike in the trail (правило)
+  b.box(1.2, 0.12, 0.12, [0, GUN.wheel, 0], B.carriage, P.wood).box(1.72, 0.06, 0.06, [0, GUN.wheel, 0], B.carriage, P.steel);   // the axle tree and its iron
+  b.lathe([[0.4, 0.09, 0.09, 0.0], [0.62, 0.115, 0.115, 0.0]], half + thick + 0.16, B.carriage, P.wood, 8, false, true).lathe([[0.55, 0.114, 0.114], [0.58, 0.117, 0.117]], half + thick + 0.16, B.carriage, P.steel, 8, false, false);   // the bucket under it
+  for (const s of [-1, 1]) b.spoked(0.63, GUN.wheel, 0.075, 0.05, [GUN.track * s, GUN.wheel, 0], B.wheel, 20, 12);
+  /* the limber behind it, turned away from the enemy: two lower wheels, the axle, the ammunition chest with its pitched lid, the pole (its
+     team of four horses is drawn by the crowd as horses, field3d/crowd.ts 'team'; the limber and the team are a scheme: the package does
+     not describe them) */
   const lz = LIMBER;
-  for (const s of [-1, 1]) {
-    b.wheel(0.62, 0.09, [0.68 * s, 0.62, lz], B.lwheel, P.wood, 16, false).wheel(0.55, 0.09, [0.68 * s, 0.62, lz], B.lwheel, P.wood, 16, false);
-    b.wheel(0.11, 0.18, [0.68 * s, 0.62, lz], B.lwheel, P.wood, 8);
-    for (let i = 0; i < 5; i++) b.box(0.035, 1.12, 0.035, [0.68 * s, 0.62, lz], B.lwheel, P.wood, [1, 1], (i / 5) * Math.PI);
-  }
-  b.box(1.36, 0.07, 0.07, [0, 0.62, lz], B.carriage, P.steel);
-  b.box(0.9, 0.42, 0.55, [0, 1.0, lz], B.carriage, P.wood, [0.96, 0.96]);
-  b.box(0.07, 0.07, 3.6, [0, 0.72, lz + 2.1], B.carriage, P.wood, [1, 1], -0.03);
+  for (const s of [-1, 1]) b.spoked(0.53, GUN.low, 0.07, 0.045, [GUN.track * s, GUN.low, lz], B.lwheel, 16, 10);
+  b.box(1.2, 0.11, 0.11, [0, GUN.low, lz], B.carriage, P.wood).box(1.7, 0.055, 0.055, [0, GUN.low, lz], B.carriage, P.steel);
+  for (const s of [-1, 1]) b.box(0.07, 0.09, 1.5, [s * 0.3, 0.76, lz + 0.25], B.carriage, P.wood);
+  const chest = (q: number): [V3, V3, V3, V3] => [[-0.44, 0.81, lz + q], [0.44, 0.81, lz + q], [0.44, 1.2, lz + q], [-0.44, 1.2, lz + q]];
+  b.beam([chest(-0.27), chest(0.27)], B.carriage, P.wood);
+  b.beam([-0.47, 0.47].map((x) => [[x, 1.2, lz + 0.31], [x, 1.2, lz - 0.31], [x, 1.345, lz - 0.02], [x, 1.345, lz + 0.02]] as [V3, V3, V3, V3]), B.carriage, P.wood);
+  for (const x of [-0.25, 0.25]) b.box(0.04, 0.4, 0.565, [x, 1.005, lz], B.carriage, P.steel);
+  b.cap([0, 0.74, lz + 0.5], [0, 0.82, lz + 3.9], 0.045, 0.034, B.carriage, P.wood, 6, 0).box(1.3, 0.07, 0.07, [0, 0.78, lz + 1.0], B.carriage, P.wood);
   /* the flash and the first rush of smoke at the muzzle */
-  b.box(0.7, 0.7, 0.9, [0, 1.05, -2.0], B.barrel, P.flash);
+  b.box(0.7, 0.7, 0.9, [0, y, GUN.flash - 0.45], B.barrel, P.flash);
   return b.geometry();
 }
