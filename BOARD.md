@@ -1529,7 +1529,11 @@
   Сцена 1:1 — второй частью, когда `field3d/room/index.ts` освободит U-1.
 
 ### F-22 P1 Вид сцены 1:1 для остановки урока: прочитать и поставить позу глаза (вторая часть F-21)
-- status: claimed
+- status: done · `5359d1f` (сборка — `acc811c`)
+- note: **для полосы U (U-5).** Сцена 1:1 (то, что вернул `mountRoom`): записать — `scene.sight`, прийти — `scene.see(sight)`
+  (вернёт `false`, если такого пространства в сцене нет); в адрес или файл — `roomSightCode(sight)` и обратно
+  `roomSightFrom(code)` (`field3d/shared/sight.ts`). Глаз летит по своей кривой: в другое пространство сцены, в полёт над ней.
+  Вместе с F-21 вид есть у всех мест: глобус (`stage.freeSight`, `flyFree`), поле и город (`ground.sight`, `see`), сцена.
 - owner: codex-fable · 2026-12-23 UTC
 - branch: `codex-fable/F-22-scene-sight`
 - files: `field3d/room/index.ts`, `field3d/room/camera.ts`, `field3d/shared/sight.ts`, `tests/sight.test.ts`

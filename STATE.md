@@ -18,6 +18,18 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **F-22 (23 Dec 2026): a scene's sight — a 1:1 scene gives the eye's view as plain numbers and flies back to it (BOARD F-22;
+  codex-fable; the second part of F-21, by the author's word of 23 Dec).** `5359d1f`, docs `acc811c`. What `mountRoom` returns has
+  `sight` — the space the eye stands in, where it is (centimetres), which way it looks and how far up or down (tenths of a
+  degree, in the scene's own axes), the lens — and `see(sight)`: the eye flies there on its curve, into another space of the
+  scene if the view is in one, up into a flight that stays in the air if the view is from the air; a thing held is put back
+  first; a view in a space the scene does not have is not gone to (`false`). `field3d/shared/sight.ts`: `roomSight`, `aimOf`,
+  `readRoomSight`, `roomSightCode` / `roomSightFrom` («r,izba,2.2,1.7,-6.4,173.3,-1.6,62»; the same after a way through it).
+  The button «Полёт» / «Пешком» follows the eye however it came into the air. With F-21 every place gives and takes a view:
+  the globe, a field or a town, a scene — what a lesson's stop needs (U-5) without the lesson editing an engine.
+  `tests/sight.test.ts` (+4, 10 in all). tsc, vitest 1384, pack, walk clean (14 steps). In a browser in «Фили»: a view recorded
+  inside the hut, then the street, a walk and a flight — `see` brings the eye back into the hut on the same numbers; a view
+  recorded from the flight is come back to in the air, the button saying «Пешком»; no page errors.
 - **v153 — 23 Dec 2026: the first screen stops growing with every scene and every voice** (claude-code; D-29; code 8b1e7cd0, docs 4bd60556). The core of 1812 carried the caption of all 137 scenes and a row for each of the 314 voices of «В это же время», and every new scene or voice made the first screen heavier (5 KB in one night). A scene's caption now stands on a new shelf, `story` (46 KB), which the clock asks for with the first frame and the page reads right after it — except the opening chapter's and each chapter's first scene, so a page opened on a chapter's link (…#borodino) has its words in the first frame as before. Of the grid the core keeps only how many voices each region has in a chapter: the pins and the counts read nothing else, the voices themselves were on the grid's shelf already. A new voice adds nothing to the first screen, a new scene half of what it did. Core 285 → 232 KB; first screen 1426 KB on today's main (≈ 1478 without it), budget 1500; one new file, 184 of 185. Tests 1305, measure and walk clean.
 - **v152 (23 Dec 2026): ChronoGlobe — L-42, the council at Fili listens** (codex-opus; code `d7941526`, docs `4914c43c`). Ten generals were one man ten times, with
   their hands in the air and their eyes past the speaker. A figure's looks now come from its name (`people.ts` `looksOf`, by the dress's `YEARS`): hair,
