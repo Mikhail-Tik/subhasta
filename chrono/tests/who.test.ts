@@ -49,6 +49,18 @@ describe('a touch on a figure', () => {
     expect(postOf(man('w', 0, -4, { depth: 0.4 }), 0).y0).toBeCloseTo(-0.4, 6);
   });
 
+  it('across a square: a figure far off is a target half a degree wide, found within the reach given', () => {
+    const far = man('far', 0, -50);
+    /* 0.45 m beside his axis at fifty metres: past his shoulder, within a finger's width at that distance */
+    expect(figureAt([far], 0, eye, unit(0.45, 1.0 - 1.7, -50), all, undefined, 70)?.figure.id).toBe('far');
+    expect(figureAt([far], 0, eye, unit(0.9, 1.0 - 1.7, -50), all, undefined, 70)).toBeNull();
+    /* the same miss of 0.45 m at five metres is a miss: near by, a figure is as wide as it is */
+    expect(figureAt([man('near', 0, -5)], 0, eye, unit(0.45, 1.0 - 1.7, -5), all, undefined, 70)).toBeNull();
+    /* beyond the reach he is not found, however well aimed */
+    expect(figureAt([man('away', 0, -80)], 0, eye, unit(0, 1.0 - 1.7, -80), all, undefined, 70)).toBeNull();
+    expect(figureAt([far], 0, eye, unit(0, 1.0 - 1.7, -50), all, undefined, 16)).toBeNull();
+  });
+
   it('follows a walker: at each second he is found where he is then, and no longer where he was', () => {
     const walker = man('w', -6, -8, { pose: 'walk', path: [[6, -8]] });
     let moved = 0;

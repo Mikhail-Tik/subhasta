@@ -17,6 +17,9 @@ export interface Post { figure: Figure; x: number; z: number; y0: number; y1: nu
 const SHARE: Partial<Record<Figure['pose'], number>> = { sit: 0.78, write: 0.78, row: 0.7, pray: 0.72 };
 /** a touch is wider than a shoulder: a finger on a small screen must find a man six metres off */
 const HALF_WIDTH = 0.36;
+/** and far off a figure is a target no narrower than this share of its distance — a little over half a degree to each side, a
+ *  dozen pixels on a wide screen: a man across a square is found by a finger as one across a room is */
+const HALF_ANGLE = 0.011;
 
 /** Where a figure stands at the scene's second `t`; `level` is the height of its space's floor over the scene's zero. */
 export function postOf(figure: Figure, t: number, level = 0): Post {
@@ -55,7 +58,9 @@ export function figureAt(figures: readonly Figure[], t: number, origin: V3, dir:
   let best: { figure: Figure; distance: number } | null = null;
   for (const f of figures) {
     if (!seen(f)) continue;
-    const d = meets(postOf(f, t, levelOf(f.space)), origin, dir);
+    const post = postOf(f, t, levelOf(f.space));
+    post.r = Math.max(post.r, Math.hypot(post.x - origin.x, post.z - origin.z) * HALF_ANGLE);
+    const d = meets(post, origin, dir);
     if (d <= reach && d < before && (!best || d < best.distance)) best = { figure: f, distance: d };
   }
   return best;

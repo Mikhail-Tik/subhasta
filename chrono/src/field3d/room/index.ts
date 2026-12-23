@@ -583,7 +583,9 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
     const wall = walls ? ray.intersectObjects(fabric.group.children, false)[0] : undefined;
-    return figureAt(all, seconds, ray.ray.origin, ray.ray.direction, seenNow, undefined, 16, wall ? wall.distance + 0.25 : Infinity)?.figure ?? null;
+    /* across a square under the open sky, across a room under a roof */
+    const reach = spaceOf(state.space).kind === 'interior' ? 16 : 70;
+    return figureAt(all, seconds, ray.ray.origin, ray.ray.direction, seenNow, undefined, reach, wall ? wall.distance + 0.25 : Infinity)?.figure ?? null;
   };
   let hoverWho = false;
   canvas.addEventListener('pointermove', (e) => {
