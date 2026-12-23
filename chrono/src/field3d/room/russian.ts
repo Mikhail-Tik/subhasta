@@ -229,25 +229,6 @@ export function russianItem(w: Writer, it: RussianItem, near: number, reach: num
         blaze(w, it.size, it.height, it.wind, it.lean, it.seed, -1 - haze, haze);
       });
       break;
-    case 'ground': {
-      /* ring by ring outward, each pressed by its own near edge, so no ring reaches in front of what stands on it */
-      const [b0, b1raw] = it.bearing, b1 = b1raw < b0 ? b1raw + 360 : b1raw;
-      const steps = Math.max(2, Math.ceil((b1 - b0) / 3));
-      for (let d = it.distance[0]; d < it.distance[1]; d *= 1.3) {
-        const d1 = Math.min(it.distance[1], d * 1.3), s = pressed(d, near, reach) / d;
-        w.frame(new THREE.Matrix4().makeScale(s, s, s));
-        w.glow = 1 - Math.exp(-((d + d1) / 2) / vis);
-        w.tint = it.tint;
-        for (let i = 0; i < steps; i++) {
-          const a = (b0 + ((b1 - b0) * i) / steps) * D2R, c = (b0 + ((b1 - b0) * (i + 1)) / steps) * D2R, y = it.base ?? 0;
-          const P = (br: number, dd: number): V3 => [Math.sin(br) * dd, y, -Math.cos(br) * dd];
-          w.quad(P(a, d), P(c, d), P(c, d1), P(a, d1), [0, 1, 0]);
-        }
-        w.frame(null);
-      }
-      w.tint = null;
-      w.glow = 0;
-      break;
-    }
+    case 'ground': break;             // the far land is laid by country.ts, with its fields, folds and woods
   }
 }

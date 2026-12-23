@@ -13,6 +13,7 @@ import { expandArchitecture, LIT_GLOW, type Piece } from './architecture';
 import { separateTops } from './layers';
 import { requestSurface, texturesOf } from './surfaces';
 import { buildFeatures } from './baroque';
+import { buildCountry, takeLand } from './country';
 import { buildSkyfire, takeFires } from './skyfire';
 import { FAIR } from './atmosphere';
 import { VIEW_GLSL, VIEW_KIND, viewSeason, type ViewKind, type ViewSeason } from './windowview';
@@ -331,7 +332,9 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: ViewKind = '
     byMaterial.set(part.material, list);
   }
   /* the parametric features (a palace, its garden, the skyline): always-drawn geometry joins the parts of its material */
-  const { features, stands } = takeFires(fabric.features);
+  /* the far ground of an open scene is laid by country.ts, behind all that the scene shows on it (its fires too) */
+  const { features: open, lands } = takeLand(fabric.features);
+  const { features, stands } = takeFires(open);
   const built = features?.length ? buildFeatures(features) : null;
   for (const [name, g] of built?.base ?? []) {
     const list = byMaterial.get(name) ?? [];
@@ -481,8 +484,11 @@ ${GROUND_NOISE}`);
   }
   /* the skyline: its own haze by its true distance, no fog (it stands at a proxy distance) */
   const extra: THREE.Material[] = [];
-  if (built?.skyline) {
-    geometries.push(built.skyline);
+  const far = [built?.skyline ?? null, ...lands.map((l) => buildCountry(l, season))].filter((g): g is THREE.BufferGeometry => !!g);
+  if (far.length) {
+    const skyline = far.length > 1 ? mergeGeometries(far, false)! : far[0]!;
+    if (far.length > 1) for (const g of far) g.dispose();
+    geometries.push(skyline);
     const sky = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0, fog: false });
     sky.onBeforeCompile = (shader) => {
       shader.uniforms.uHaze = uniforms.uHaze;
@@ -490,12 +496,13 @@ ${GROUND_NOISE}`);
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvHaze = glow;');
       shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uHaze;\nvarying float vHaze;')
         .replace('#include <fog_fragment>',
-          /* a glow below zero is a fire's own light (2.10): its colour shines whatever the sun, hazed by −1 − glow */
-          'gl_FragColor.rgb = vHaze < 0.0 ? mix(vColor.rgb * 1.7, uHaze, clamp(-vHaze - 1.0, 0.0, 1.0) * 0.55) : mix(gl_FragColor.rgb, uHaze, vHaze);');
+          /* a glow below zero is a fire's own light (2.10): its colour shines whatever the sun, hazed by −1 − glow. The haze is mixed in
+             where the scene's fog is, after the colour is the screen's: it has to be the screen's too, or the distance darkens */
+          'vec3 air = linearToOutputTexel(vec4(uHaze, 1.0)).rgb;\ngl_FragColor.rgb = vHaze < 0.0 ? mix(vColor.rgb * 1.7, air, clamp(-vHaze - 1.0, 0.0, 1.0) * 0.55) : mix(gl_FragColor.rgb, air, vHaze);');
     };
     sky.customProgramCacheKey = () => 'room-skyline';
     extra.push(sky);
-    const mesh = new THREE.Mesh(built.skyline, sky);
+    const mesh = new THREE.Mesh(skyline, sky);
     mesh.name = 'skyline';
     mesh.frustumCulled = false;
     group.add(mesh);
