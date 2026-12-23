@@ -1,0 +1,214 @@
+{
+ "asof": "2026-12-23",
+ "what": "Мосты через Сену в Париже 1789–1814: какие стояли, что соединяли, из чего построены, где они на плане 1705 г. (BOARD B-38).",
+ "method": "Путеводитель 1814 г. прочитан по распознанному тексту факсимиле Internet Archive (leconducteurdel00marc), с. 115–119; места мостов — по их знакам на скане плана де Фера 1705 г. (LOC G5834.P3 1705 .F4, IIIF tile.loc.gov), прочитанным по увеличенным вырезкам: полоса поперёк реки между двумя водами, имя моста гравировано вдоль неё. Координаты — пиксели полного скана (6946 × 5633); привязка плана к рельефу — tools/tie_paris.py (±28 м). Орфография источника сохранена, ошибки распознавания исправлены по смыслу.",
+ "edition": {
+  "id": "marchant-1814",
+  "author": "François-Marie Marchant de Beaumont",
+  "title": "Le conducteur de l'étranger à Paris",
+  "place": "Paris",
+  "publisher": "J. Moronval",
+  "year": 1814,
+  "url": "https://archive.org/details/leconducteurdel00marc",
+  "pages": "115–119",
+  "grade": "V"
+ },
+ "count": {
+  "page": "115",
+  "text": "«Seize ponts servent à la communication des habitans de Paris d'une rive à l'autre de la Seine. On n'y voit plus des maisons les surcharger…»",
+  "ru": "Шестнадцать мостов соединяют жителей Парижа с одного берега Сены на другой; на них уже не видно домов (перевод редакции)."
+ },
+ "bridges": [
+  {
+   "name": "Pont Royal",
+   "ru": "Королевский мост",
+   "page": "118",
+   "sheet_px": [
+    [
+     2290,
+     3088
+    ],
+    [
+     2290,
+     3204
+    ]
+   ],
+   "sheet_label": "Pont Royal",
+   "stone": true,
+   "text": "«communiquant de la rue du Bac au quai des Tuileries… soutenu par quatre piles et deux culées qui supportent cinq arches à plein cintre»"
+  },
+  {
+   "name": "Pont-Neuf",
+   "ru": "Новый мост",
+   "page": "117",
+   "sheet_px": [
+    [
+     3262,
+     2898
+    ],
+    [
+     3262,
+     3172
+    ]
+   ],
+   "sheet_label": "Pont Neuf",
+   "stone": true,
+   "text": "«s'étend sur les deux bras de la Seine… il a douze arches; sa longueur est de cent soixante-dix toises; sa largeur de treize toises»"
+  },
+  {
+   "name": "Pont-au-Change",
+   "ru": "Мост Менял",
+   "page": "117",
+   "sheet_px": [
+    [
+     3641,
+     2870
+    ],
+    [
+     3641,
+     2963
+    ]
+   ],
+   "sheet_label": "P. au Change",
+   "stone": true,
+   "text": "«communiquant de la Cité à la place du Châtelet. Sa construction fut achevée en 1647. C'est le plus large de Paris»"
+  },
+  {
+   "name": "Pont Notre-Dame",
+   "ru": "Мост Нотр-Дам",
+   "page": "117",
+   "sheet_px": [
+    [
+     3822,
+     2850
+    ],
+    [
+     3822,
+     2958
+    ]
+   ],
+   "sheet_label": "P. N. Dame",
+   "stone": true,
+   "text": "«Ce pont communique de la Cité au quai Pelletier»"
+  },
+  {
+   "name": "Pont Saint-Michel",
+   "ru": "Мост Сен-Мишель",
+   "page": "117",
+   "sheet_px": [
+    [
+     3639,
+     3210
+    ],
+    [
+     3639,
+     3274
+    ]
+   ],
+   "sheet_label": "P.t St Michel",
+   "stone": true,
+   "text": "«Il sert de communication de la Cité à la rue de la Vieille-Bouclerie… Les maisons que l'on avait bâties dessus viennent d'être démolies»"
+  },
+  {
+   "name": "Petit-Pont",
+   "ru": "Малый мост",
+   "page": "116–117",
+   "sheet_px": [
+    [
+     3860,
+     3220
+    ],
+    [
+     3860,
+     3274
+    ]
+   ],
+   "sheet_label": "Petit Pont",
+   "stone": true,
+   "text": "«celui actuel a été bâti en 1719, et communique de la rue S.-Jacques à la Cité»"
+  },
+  {
+   "name": "Pont Marie",
+   "ru": "Мост Мари",
+   "page": "116",
+   "sheet_px": [
+    [
+     4610,
+     2866
+    ],
+    [
+     4610,
+     2943
+    ]
+   ],
+   "sheet_label": "P. Marie",
+   "stone": true,
+   "text": "«Il était surchargé de maisons maintenant abattues; il unit l'île S.-Louis au port S.-Paul»"
+  },
+  {
+   "name": "Pont de la Tournelle",
+   "ru": "Мост Турнель",
+   "page": "116",
+   "sheet_px": [
+    [
+     4605,
+     3155
+    ],
+    [
+     4605,
+     3255
+    ]
+   ],
+   "sheet_label": "P.t de la Tournelle",
+   "stone": true,
+   "text": "«Bâti en 1656 pour servir de communication du quai de la Tournelle à l'île S.-Louis. Ses six arches sont d'un grand caractère»"
+  },
+  {
+   "name": "Pont des Arts",
+   "ru": "Мост Искусств",
+   "page": "118",
+   "sheet_px": null,
+   "axis_px": [
+    [
+     2879,
+     2800
+    ],
+    [
+     2945,
+     3195
+    ]
+   ],
+   "stone": false,
+   "text": "«Ce joli pont, qui joint le Louvre au Palais des Arts… ses piles sont en pierre, ses neuf arches en fer et son plancher en bois… Il ne sert qu'aux piétons»",
+   "placed": "на плане 1705 г. его нет; ось — от середины Квадратного двора Лувра к куполу Коллежа Четырёх наций; с 1805 г. (в путеводителе стоит, на плане 1705 г. нет)"
+  }
+ ],
+ "not_drawn": [
+  {
+   "name": "Pont Rouge → Pont de la Cité",
+   "page": "116",
+   "text": "«Il remplace le pont Rouge construit en bois, et réunit la Cité à l'île S.-Louis… ses piles et ses culées sont en pierre et ses cintres en fer revêtu de bois»",
+   "why": "протока между Сите и островом Сен-Луи в речной сетке съёмки не держится (ячейка 20 × 31 м): берега для моста там нет"
+  },
+  {
+   "name": "Pont d'Austerlitz",
+   "page": "115–116",
+   "why": "на плане 1705 г. его нет; путеводитель ставит его от бульвара Бурдон (тоже не на плане) к Ботаническому саду"
+  },
+  {
+   "name": "Pont de la Concorde",
+   "page": "119",
+   "why": "на плане 1705 г. нет ни моста, ни площади, к которой он ведёт"
+  },
+  {
+   "name": "Pont d'Iéna",
+   "page": "119",
+   "why": "вне листа плана; путеводитель описывает его как строящийся с 1806 г."
+  },
+  {
+   "name": "Pont Grammont, Pont aux Doubles, Pont Saint-Charles",
+   "page": "116",
+   "why": "деревянный мост к острову Лувье, мост с домами у Отель-Дьё и внутренний мост больницы: их знаки на плане не прочитаны"
+  }
+ ]
+}
