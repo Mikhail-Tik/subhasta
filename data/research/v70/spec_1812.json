@@ -4449,5 +4449,20 @@
   "date": "1812",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "Napoleon as he looked in the year he received Yakovlev."
+ },
+ {
+  "key": "brown-ru563696-smolensk-tower-faber-du-faur",
+  "src": "brown:ru563696",
+  "for": [
+   "frame-smolensk-icon-leaves-1812"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "Smolensk, 18 August: a tower of the city wall above the smoke, ink and wash sketch by Faber du Faur, 1812",
+   "ru": "«Смоленск, 18 августа»: башня городской стены над дымом, набросок тушью Фабер дю Фора, 1812"
+  },
+  "date": "1812",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Drawn on the spot the day after: the wall and the burning town the icon left."
  }
 ]

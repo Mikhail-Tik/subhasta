@@ -7097,5 +7097,31 @@
     "ru": "Наполеон в фас и в профиль, меццо-тинто с подписью «G. T. R.», помеченное 8 марта 1812 года"
    }
   }
+ },
+ {
+  "for": [
+   "frame-smolensk-icon-leaves-1812"
+  ],
+  "pic": {
+   "key": "brown-ru563696-smolensk-tower-faber-du-faur",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:ru563696/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Faber du Faur, Christian Wilhelm, 1780-1857 (artist)",
+   "lic": "No Copyright - United States https://rightsstatements.org/page/NoC-US/1.0/?language=en (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:ru563696/full/full/0/default.jpg",
+   "w": 1133,
+   "h": 1600,
+   "w0": 2125,
+   "h0": 3000,
+   "date": "1812",
+   "title": "Smolensk, 18 Aug",
+   "cap": {
+    "en": "Smolensk, 18 August: a tower of the city wall above the smoke, ink and wash sketch by Faber du Faur, 1812",
+    "ru": "«Смоленск, 18 августа»: башня городской стены над дымом, набросок тушью Фабер дю Фора, 1812"
+   }
+  }
  }
 ]
