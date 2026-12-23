@@ -51,8 +51,9 @@ export function reach(list: readonly Volume[], p: V3, dx: number, dy: number, dz
   }
   return t;
 }
-export function slope(list: readonly Volume[], x: number, y: number, z: number): V3 {
-  const e = 0.007, gx = field(list, x + e, y, z) - field(list, x - e, y, z), gy = field(list, x, y + e, z) - field(list, x, y - e, z), gz = field(list, x, y, z + e) - field(list, x, y, z - e), n = Math.hypot(gx, gy, gz) || 1;
+/** which way the form faces at a point; `e` — how finely it is felt */
+export function slope(list: readonly Volume[], x: number, y: number, z: number, e = 0.007): V3 {
+  const gx = field(list, x + e, y, z) - field(list, x - e, y, z), gy = field(list, x, y + e, z) - field(list, x, y - e, z), gz = field(list, x, y, z + e) - field(list, x, y, z - e), n = Math.hypot(gx, gy, gz) || 1;
   return [gx / n, gy / n, gz / n];
 }
 

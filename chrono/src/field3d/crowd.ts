@@ -160,6 +160,18 @@ vec4 hideOf(float seed, float part, vec2 tint) {
   if (hair) return vec4(c.w > 0.5 && c.w < 0.95 ? (c.w > 0.65 && c.w < 0.75 ? c.rgb * 0.6 : vec3(0.075, 0.065, 0.06)) : c.rgb * 0.85, 1.0);
   return vec4(mix(c.rgb, vec3(0.085, 0.072, 0.065), tint.y * c.w), 1.0);
 }
+/* a man's own colour: his skin, weathered from man to man and redder where the blood shows (tint.y: lips, nose, cheeks, ears), and his hair, brows and
+   whiskers — dark, brown, fair or grey by the man (his seed) alone, one at every distance */
+vec4 manOf(float seed, float part, vec2 tint) {
+  if (part > ${P.skin - 0.5} && part < ${P.skin + 0.5}) {
+    float sunburnt = hash11(seed * 61.3);
+    vec3 c = vec3(0.78, 0.624, 0.51) * mix(vec3(1.05, 1.03, 1.02), vec3(0.87, 0.8, 0.74), sunburnt * sunburnt);
+    return vec4(mix(c, vec3(0.62, 0.33, 0.28), tint.y * 0.62), 1.0);
+  }
+  if (part < ${P.hide - 0.5} || part > ${P.hide + 0.5}) return vec4(0.0);
+  float h = hash11(seed * 73.7), t = 0.85 + 0.3 * hash11(seed * 11.9);
+  return vec4((h < 0.3 ? vec3(0.13, 0.095, 0.075) : h < 0.62 ? vec3(0.23, 0.155, 0.105) : h < 0.82 ? vec3(0.36, 0.25, 0.16) : h < 0.94 ? vec3(0.52, 0.4, 0.26) : vec3(0.47, 0.45, 0.43)) * t, 1.0);
+}
 vec3 rx(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(v.x, c * v.y - s * v.z, s * v.y + c * v.z); }
 vec3 ry(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(c * v.x - s * v.z, v.y, s * v.x + c * v.z); }
 vec3 rz(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(c * v.x - s * v.y, s * v.x + c * v.y, v.z); }
@@ -572,7 +584,7 @@ void main() {
   vec3 w = ry(p, yaw) + at;
   vN = ry(n, yaw);
   vW = w;
-  vPart = part; vOpen = tint.x; vOwn = vec4(0.0);
+  vPart = part; vOpen = tint.x; vOwn = manOf(seed, part, tint);
   vRow = u2.w;
   vFlash = flash;
   vTone = 0.9 + 0.2 * hash11(seed * 31.7);
@@ -673,7 +685,7 @@ void main() {
   vec3 w = ry(p, yaw) + at;
   vN = ry(n, yaw);
   vW = w;
-  vPart = part; vOpen = tint.x; vOwn = hideOf(seed, part, tint);
+  vPart = part; vOpen = tint.x; vOwn = b == ${B.head} || (part > ${P.skin - 0.5} && part < ${P.skin + 0.5}) ? manOf(seed, part, tint) : hideOf(seed, part, tint);
   vRow = u2.w;
   vFlash = 0.0;
   vTone = 0.85 + 0.3 * hash11(seed * 31.7);
@@ -779,7 +791,7 @@ void main() {
   w = vec3(xz.x, ground(aBody.xy) + w.y, xz.y);
   vN = ry(n, aBody.z);
   vW = w;
-  vPart = part; vOpen = tint.x; vOwn = aWho.w > 0.5 ? hideOf(seed, part, tint) : vec4(0.0);
+  vPart = part; vOpen = tint.x; vOwn = aWho.w < 0.5 || b == ${B.head} || (part > ${P.skin - 0.5} && part < ${P.skin + 0.5}) ? manOf(seed, part, tint) : hideOf(seed, part, tint);
   vRow = aWho.x;
   vFlash = 0.0;
   vTone = 0.82 + 0.15 * hash11(seed * 31.7);

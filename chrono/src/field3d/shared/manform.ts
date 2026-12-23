@@ -1,0 +1,106 @@
+/* field3d/shared/manform.ts — BOARD L-37: a man of the armies as a form, not as tubes put end to end. His limbs are skins drawn over rings that
+   stand along the leg and along the sleeve, so that a knee and an elbow fold in one cloth; his head is one skin laid on the volumes of a
+   skull, a brow, a nose, cheekbones, lips and a chin (shared/form.ts, as the horse's). Heights are those of a man of 1.70 m on level ground,
+   facing −z; x > 0 is his right, and what is given here for one side is mirrored for the other. The build is general and ours: no soldier of
+   the ranks is a portrait. */
+import { egg, limb, reach, slope, step, type Spot, type V3, type Volume } from './form';
+
+/** a ring of a skin that hangs down: its height, its middle (x, z), its half-widths across and along, and how square it is (2 — an ellipse) */
+export type Ring = readonly [y: number, x: number, z: number, rx: number, rz: number, square?: number];
+
+const around = (r: Ring, a: number): V3 => {
+  const s = Math.sin(a), c = -Math.cos(a), e = 2 / (r[5] ?? 2);
+  return [r[1] + Math.sign(s) * Math.abs(s) ** e * r[3], r[0], r[2] + Math.sign(c) * Math.abs(c) ** e * r[4]];
+};
+/** the direction square to two lines on a skin (each from its first point to its second), turned the way of `out` */
+const square = (a: V3, b: V3, c: V3, d: V3, out: V3): V3 => {
+  const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]] as const, v = [d[0] - c[0], d[1] - c[1], d[2] - c[2]] as const, n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]] as const;
+  const l = (Math.hypot(...n) || 1) * (n[0] * out[0] + n[1] * out[1] + n[2] * out[2] < 0 ? -1 : 1);
+  return [n[0] / l, n[1] / l, n[2] / l];
+};
+/** The skin over rings given from the top down: `seg` points round each, from the front by the right. */
+export function tube(list: readonly Ring[], seg: number, from = 0): Spot[][] {
+  return list.map((r, k) => Array.from({ length: seg }, (_, i) => {
+    const a = from + (i / seg) * Math.PI * 2, p = around(r, a);
+    return { p, n: square(around(r, a - 0.05), around(r, a + 0.05), around(list[Math.max(0, k - 1)]!, a), around(list[Math.min(list.length - 1, k + 1)]!, a), [p[0] - r[1], 0, p[2] - r[2]]) };
+  }));
+}
+/** every one of a list, or the ones named: what the near figure keeps of the full one's rings */
+export const some = <T>(list: readonly T[], which: readonly number[] | null): T[] => (which ? which.map((i) => list[i]!) : [...list]);
+
+/* ───────── the leg: the hip at 0.90, the knee at 0.48, the ankle at 0.08 ───────── */
+export const TROUSER: readonly Ring[] = [
+  [0.96, 0.084, 0.006, 0.074, 0.09], [0.86, 0.093, 0.007, 0.088, 0.098], [0.74, 0.097, 0.001, 0.08, 0.086], [0.62, 0.098, -0.004, 0.068, 0.073], [0.53, 0.096, -0.008, 0.06, 0.066],
+  [0.46, 0.095, -0.009, 0.057, 0.063], [0.41, 0.095, 0.001, 0.052, 0.056], [0.35, 0.095, 0.008, 0.051, 0.055],
+];
+export const GAITER: readonly Ring[] = [
+  [0.418, 0.095, 0.0, 0.0595, 0.0645], [0.39, 0.095, 0.005, 0.0585, 0.0635], [0.31, 0.095, 0.014, 0.0565, 0.0625], [0.21, 0.095, 0.011, 0.046, 0.052], [0.13, 0.095, 0.004, 0.038, 0.044], [0.07, 0.095, -0.012, 0.044, 0.062],
+];
+/** The shoe, from the heel to the toe: flat below. */
+export function shoe(seg: number, which: readonly number[] | null): Spot[][] {
+  const cuts = some([[0.083, 0.016, 0.052], [0.066, 0.035, 0.085], [-0.02, 0.041, 0.098], [-0.09, 0.047, 0.062], [-0.145, 0.039, 0.044], [-0.176, 0.014, 0.026]] as const, which);
+  const at = (k: number, a: number): V3 => { const [z, rx, top] = cuts[Math.min(cuts.length - 1, Math.max(0, k))]!; return [0.095 + Math.sin(a) * rx, Math.max(0.003, top * (0.42 + 0.58 * Math.cos(a))), z]; };
+  return cuts.map(([, , top], k) => Array.from({ length: seg }, (_, i) => {
+    const a = (i / seg) * Math.PI * 2, p = at(k, a);
+    return { p, n: square(at(k, a - 0.05), at(k, a + 0.05), at(k - 1, a), at(k + 1, a), [p[0] - 0.095, p[1] - top * 0.42, 0]) };
+  }));
+}
+
+/* ───────── the arm hanging: the shoulder at 1.41, the elbow at 1.12, the wrist at 0.9 ───────── */
+export const SLEEVE: readonly Ring[] = [
+  [1.452, 0.158, 0.002, 0.03, 0.036], [1.425, 0.18, 0.002, 0.053, 0.056], [1.365, 0.195, 0.002, 0.059, 0.062], [1.27, 0.206, 0.003, 0.052, 0.056], [1.165, 0.213, 0.005, 0.046, 0.05],
+  [1.08, 0.215, 0.002, 0.0455, 0.049], [1.0, 0.2145, -0.004, 0.042, 0.045], [0.93, 0.2135, -0.008, 0.037, 0.04],
+];
+export const CUFF: readonly Ring[] = [[0.962, 0.214, -0.006, 0.0455, 0.0485], [0.888, 0.2125, -0.01, 0.0425, 0.0455], [0.89, 0.2125, -0.01, 0.024, 0.028]];
+export const PALM: readonly Ring[] = [[0.905, 0.2125, -0.01, 0.0215, 0.027], [0.868, 0.212, -0.012, 0.0185, 0.033], [0.838, 0.21, -0.014, 0.018, 0.036], [0.822, 0.206, -0.014, 0.013, 0.031]];
+
+/* ───────── the trunk in its coat: height, half-width, half-depth, the middle (from below, as `sling` and `plastron` read it) ───────── */
+export const MAN: [number, number, number, number][] = [
+  [0.84, 0.166, 0.128, 0.006], [0.92, 0.16, 0.12, 0.003], [0.99, 0.147, 0.107, -0.002], [1.08, 0.152, 0.112, -0.006], [1.2, 0.17, 0.124, -0.01], [1.31, 0.183, 0.124, -0.006], [1.385, 0.176, 0.104, 0.001], [1.432, 0.13, 0.08, 0.004], [1.466, 0.07, 0.068, 0.004],
+];
+/** One of the two tails behind the coat (the right): from the waist down over the seat, narrowing, its outer edge turned back with a fold. */
+export function tail(rows: number, cols: number, off = 0.012, from = 0, to = 1): Spot[][] {
+  const at = (t: number, u: number): V3 => {
+    const y = 0.985 - 0.475 * t, w = step(0, 0.35, t), a = 1.5 + 0.72 * t + (3.1 - 0.1 * t - (1.5 + 0.72 * t)) * u, rx = 0.15 + 0.022 * w - 0.02 * t, rz = 0.108 + 0.026 * w + 0.004 * t, fold = 0.006 * t * Math.sin(u * 7);
+    return [Math.sin(a) * (rx + off + fold), y, 0.004 - Math.cos(a) * (rz + off + fold)];
+  };
+  return Array.from({ length: rows }, (_, r) => Array.from({ length: cols }, (_q, i) => {
+    const t = r / (rows - 1), u = from + ((to - from) * i) / (cols - 1), p = at(t, u);
+    return { p, n: square(at(t, u - 0.02), at(t, u + 0.02), at(t - 0.02, u), at(t + 0.02, u), [p[0], 0, p[2]]) };
+  }));
+}
+
+/* ───────── the head: the chin at 1.48, the crown at 1.695 ───────── */
+const SKULL: readonly Volume[] = [
+  egg([0, 1.617, 0.012], [0.075, 0.079, 0.094], 0.05), egg([0, 1.56, -0.03], [0.058, 0.076, 0.058], 0.05), egg([0, 1.517, -0.036], [0.05, 0.034, 0.046], 0.04), egg([0, 1.493, -0.076], [0.019, 0.015, 0.015], 0.03),
+];
+const FEATURES: readonly Volume[] = [
+  ...SKULL, limb([0, 1.623, -0.083], [0.043, 1.619, -0.064], 0.0115, 0.0095, 0.022), limb([0, 1.608, -0.09], [0, 1.568, -0.112], 0.0075, 0.0105, 0.016), egg([0.0095, 1.563, -0.1], [0.0085, 0.0075, 0.011], 0.01),
+  egg([0.043, 1.577, -0.062], [0.021, 0.016, 0.02], 0.028), egg([0, 1.5355, -0.0905], [0.021, 0.0045, 0.0075], 0.008), egg([0, 1.5255, -0.0885], [0.018, 0.005, 0.0075], 0.008),
+];
+const MIDDLE: V3 = [0, 1.585, -0.008], RAD = Math.PI / 180;
+/** where a ray from the middle of the head meets its skin: `el` degrees up from level, `az` degrees round from the nose to the right */
+export function onHead(el: number, az: number, off = 0): Spot {
+  const c = Math.cos(el * RAD), dx = Math.sin(az * RAD) * c, dy = Math.sin(el * RAD), dz = -Math.cos(az * RAD) * c, r = reach(FEATURES, MIDDLE, dx, dy, dz, 0.2) + off, p: V3 = [MIDDLE[0] + dx * r, MIDDLE[1] + dy * r, MIDDLE[2] + dz * r];
+  return { p, n: slope(FEATURES, ...p, 0.004) };
+}
+const mirror = (half: Spot[]): Spot[] => [...half, ...half.slice(1, -1).reverse().map(({ p, n }): Spot => ({ p: [-p[0], p[1], p[2]], n: [-n[0], n[1], n[2]] }))];
+const FACE = {
+  hero: { el: [84, 60, 36, 23, 13, 5, -5, -12, -18, -26, -31, -36, -44, -56, -76], az: [0, 7, 16, 28, 44, 70, 105, 143, 180] },
+  near: { el: [80, 42, 18, 5, -12, -20, -33, -52, -74], az: [0, 12, 32, 62, 115, 180] },
+} as const;
+const kept = new Map<string, Spot[][]>();
+const once = (key: string, f: () => Spot[][]): Spot[][] => { let v = kept.get(key); if (!v) kept.set(key, (v = f())); return v; };
+/** The skin of the head; under a hat its rings above the brow are left out. */
+export const face = (detail: 'hero' | 'near', hat: boolean): Spot[][] => once(`face ${detail} ${hat}`, () => FACE[detail].el.filter((el) => !hat || el < 40).map((el) => mirror(FACE[detail].az.map((az) => onHead(el, az)))));
+/** The hair, cut short as in the armies of 1812, with whiskers before the ears: a sheet round the back of the head from edge to edge. */
+export const hair = (detail: 'hero' | 'near', hat: boolean): Spot[][] => once(`hair ${detail} ${hat}`, () => {
+  const rows = ([[86, 0], [62, 34], [38, 52], [22, 70], [6, 76], [-7, 74], [-18, 80], [-24, 104], [-38, 124]] as const).filter(([el], i) => (!hat || el < 40) && (detail === 'hero' || i % 2 === 0 || i === 7)), n = detail === 'hero' ? 9 : 6;
+  return rows.map(([el, edge], r) => Array.from({ length: n }, (_, i) => { const az = edge + ((360 - 2 * edge) * i) / (n - 1), s = az > 180 ? onHead(el, 360 - az, r === rows.length - 1 || i === 0 || i === n - 1 ? 0.0025 : 0.008) : onHead(el, az, r === rows.length - 1 || i === 0 || i === n - 1 ? 0.0025 : 0.008); return az > 180 ? { p: [-s.p[0], s.p[1], s.p[2]] as V3, n: [-s.n[0], s.n[1], s.n[2]] as V3 } : s; }));
+});
+/** How red the skin is: the lips, the end of the nose, the cheeks, the ears (0…1). */
+export const blush = (x: number, y: number, z: number): number => {
+  const ax = Math.abs(x), near = (px: number, py: number, pz: number, r: number): number => step(r, r * 0.3, Math.hypot(ax - px, (y - py) * 1.2, z - pz));
+  const lips = z < -0.07 ? step(0.0085, 0.004, Math.abs(y - 1.5305)) * step(0.027, 0.018, ax) : 0;
+  return Math.min(1, lips + 0.38 * near(0.045, 1.558, -0.066, 0.04) + 0.3 * near(0, 1.566, -0.115, 0.026) + (ax > 0.076 && z > -0.03 ? 0.4 : 0));
+};
