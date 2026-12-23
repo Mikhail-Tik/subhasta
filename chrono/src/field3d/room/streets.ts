@@ -19,6 +19,25 @@ type V3 = [number, number, number];
 const COATS = [0x7a4628, 0x4e2e1c, 0x8c4f2a, 0x2a221e, 0xa9a49b, 0x9c8158, 0x6a3c22];
 /** 2.16: the coats of a crowd — grey greatcoat, field grey, black, dark brown, navy, the dark wool of a worker's jacket, a sheepskin */
 const CLOTHES = [0x6b6a5c, 0x5f5e52, 0x2c2b2a, 0x4a3a2e, 0x2a3040, 0x3e3a36, 0x8a7656, 0x55524a];
+/** B-35: the head of a person of a crowd (sitter, stander) about its middle at y, facing −z: the skull and two ears in skin (part 1),
+ *  hair over the crown and the back with the nape and the ears bare (part 2), and three kinds of headwear (parts 3–5: a peaked cap,
+ *  a tall fur papakha, a headscarf to the jaw), of which the shader keeps one or none for each person by its place. The part rides in
+ *  the `glow` attribute, which a crowd does not otherwise use. */
+function crowdHead(k: Kit, y: number): void {
+  const SKIN = 0xc9a88a, WHITE = 0xffffff, CAP = 0x2a2c30, PEAK = 0x16171a, FUR = 0x3b352f;
+  k.put(new THREE.IcosahedronGeometry(0.1, 1).scale(0.92, 1.12, 1), SKIN, [0, y, -0.005], undefined, 1);
+  for (const s of [-1, 1]) k.put(new THREE.SphereGeometry(0.026, 6, 5).scale(0.45, 1, 0.75), SKIN, [s * 0.091, y - 0.008, 0.012], undefined, 1);
+  k.put(new THREE.SphereGeometry(0.103, 12, 7, 0, Math.PI * 2, 0, 1.72).scale(0.97, 1.04, 1.03), WHITE, [0, y + 0.014, 0.016], undefined, 2);
+  /* the peaked cap (фуражка): a crown wider at its top, a band, the peak over the brow */
+  k.cyl(0.103, 0.118, 0.07, CAP, [0, y + 0.09, 0.008], undefined, 14, 3);
+  k.cyl(0.119, 0.119, 0.012, CAP, [0, y + 0.126, 0.008], undefined, 14, 3);
+  k.box(0.15, 0.008, 0.07, PEAK, [0, y + 0.06, -0.115], [0.25, 0, 0], 3);
+  /* the papakha: a tall fur hat, a little wider at its top */
+  k.cyl(0.108, 0.116, 0.15, FUR, [0, y + 0.115, 0.01], undefined, 12, 4);
+  /* the headscarf (платок): over the head to the jaw, its corner down the back */
+  k.put(new THREE.SphereGeometry(0.114, 12, 8, 0, Math.PI * 2, 0, 2.25).scale(0.98, 1.06, 1.05), WHITE, [0, y + 0.004, 0.012], undefined, 5);
+  k.put(new THREE.ConeGeometry(0.07, 0.16, 4).rotateX(Math.PI).scale(1.3, 1, 0.35), WHITE, [0, y - 0.13, 0.09], undefined, 5);
+}
 const dist3 = (a: V3, b: V3): number => Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
 const TAU = Math.PI * 2, H = Math.PI / 2;
 /** a fixed scatter in [0, 1) */
@@ -209,31 +228,29 @@ export const CLUTTER: Record<Clutter, () => THREE.BufferGeometry> = {
   },
   sitter() {
     /* 2.16: a person of a crowd sitting on a bench, facing −z: thighs on the seat (0.45 m), shins and boots, a long coat drawn near
-       white (the instance gives its colour: greatcoat, black, brown, navy), the hands on the knees, a head of dark hair or a cap. Still
+       white (the instance gives its colour: greatcoat, black, brown, navy), the hands on the knees, a head (crowdHead). Still
        and without a face: the crowd behind the scene's living figures */
-    const k = new Kit(), COAT = 0xf0ede6, BOOT = 0x1c1a18, HAIR = 0x2a2420, SKIN = 0xc9a88a;
+    const k = new Kit(), COAT = 0xf0ede6, BOOT = 0x1c1a18, SKIN = 0xc9a88a;
     k.box(0.38, 0.15, 0.46, COAT, [0, 0.52, -0.19]);
-    for (const x of [-0.1, 0.1]) { k.box(0.13, 0.42, 0.14, COAT, [x, 0.25, -0.4]); k.box(0.12, 0.07, 0.26, BOOT, [x, 0.035, -0.46]); }
+    for (const x of [-0.1, 0.1]) { k.box(0.13, 0.42, 0.14, COAT, [x, 0.25, -0.4]); k.box(0.12, 0.07, 0.26, BOOT, [x, 0.035, -0.46], undefined, 1); }
     k.cyl(0.21, 0.18, 0.56, COAT, [0, 0.86, 0.03], [-0.06, 0, 0], 8);
     k.cyl(0.075, 0.075, 0.42, COAT, [0, 1.12, 0.02], [0, 0, H], 8);
     for (const x of [-1, 1]) { k.stick([x * 0.21, 1.1, 0.02], [x * 0.21, 0.84, -0.1], 0.055, 0.05, COAT, 6); k.stick([x * 0.21, 0.84, -0.1], [x * 0.15, 0.62, -0.32], 0.05, 0.045, COAT, 6); }
-    k.cyl(0.055, 0.05, 0.09, SKIN, [0, 1.21, 0.01], undefined, 6);
-    k.put(new THREE.IcosahedronGeometry(0.1, 1).scale(0.92, 1.12, 1), SKIN, [0, 1.33, -0.005]);
-    k.put(new THREE.SphereGeometry(0.104, 9, 7).scale(0.96, 1.08, 1.02), HAIR, [0, 1.345, 0.024]);
+    k.cyl(0.055, 0.05, 0.09, SKIN, [0, 1.21, 0.01], undefined, 6, 1);
+    crowdHead(k, 1.33);
     return k.done();
   },
   stander() {
     /* 2.16: a person of a crowd standing, facing −z: boots, legs, a long coat to the knee (drawn near white, coloured by the instance),
-       the arms down, a head of dark hair or a cap; still and without a face */
-    const k = new Kit(), COAT = 0xf0ede6, BOOT = 0x1c1a18, HAIR = 0x2a2420, SKIN = 0xc9a88a;
-    for (const x of [-0.1, 0.1]) { k.box(0.13, 0.5, 0.15, COAT, [x, 0.3, 0]); k.box(0.12, 0.08, 0.26, BOOT, [x, 0.04, -0.05]); }
+       the arms down, a head (crowdHead); still and without a face */
+    const k = new Kit(), COAT = 0xf0ede6, BOOT = 0x1c1a18, SKIN = 0xc9a88a;
+    for (const x of [-0.1, 0.1]) { k.box(0.13, 0.5, 0.15, COAT, [x, 0.3, 0]); k.box(0.12, 0.08, 0.26, BOOT, [x, 0.04, -0.05], undefined, 1); }
     k.cyl(0.27, 0.2, 0.5, COAT, [0, 0.78, 0], undefined, 8);
     k.cyl(0.2, 0.19, 0.48, COAT, [0, 1.27, 0], undefined, 8);
     k.cyl(0.075, 0.075, 0.42, COAT, [0, 1.5, 0], [0, 0, H], 8);
     for (const x of [-1, 1]) k.stick([x * 0.22, 1.48, 0], [x * 0.25, 0.86, -0.04], 0.055, 0.045, COAT, 6);
-    k.cyl(0.055, 0.05, 0.09, SKIN, [0, 1.59, 0], undefined, 6);
-    k.put(new THREE.IcosahedronGeometry(0.1, 1).scale(0.92, 1.12, 1), SKIN, [0, 1.71, -0.005]);
-    k.put(new THREE.SphereGeometry(0.104, 9, 7).scale(0.96, 1.08, 1.02), HAIR, [0, 1.725, 0.024]);
+    k.cyl(0.055, 0.05, 0.09, SKIN, [0, 1.59, 0], undefined, 6, 1);
+    crowdHead(k, 1.71);
     return k.done();
   },
   chandelier() {
@@ -657,6 +674,29 @@ export function buildClutter(scatter: Scatter[]): BuiltClutter | null {
       };
       material.customProgramCacheKey = () => 'room-clutter-horse';
     }
+    if (crowd) {
+      /* B-35: a person of a crowd — the coat takes the instance's colour (part 0); the skin and the boots keep theirs (1); the hair is
+         black, dark or light brown, fair or grey (2); one headwear or none, by the place: a peaked cap, a papakha, a headscarf in one
+         of its colours (3–5); the others fold to the foot, out of sight. One draw for the whole class. */
+      material.onBeforeCompile = (shader) => {
+        shader.vertexShader = shader.vertexShader
+          .replace('#include <common>', '#include <common>\nattribute float glow;\nfloat crowdHash(vec2 p, float s) { return fract(sin(dot(p, vec2(12.9898 + s, 78.233 - s))) * 43758.5453); }')
+          .replace('#include <color_vertex>', /* glsl */ `
+            vec2 cp = instanceMatrix[3].xz;
+            float hw = crowdHash(cp, 0.), hc = crowdHash(cp, 7.31);
+            float hat = hw < .5 ? 0. : hw < .74 ? 3. : hw < .9 ? 4. : 5.;
+            vColor = vec3(1.);
+            #ifdef USE_COLOR
+              vColor *= color;
+            #endif
+            if (glow < .5) vColor *= instanceColor.xyz;
+            else if (glow > 1.5 && glow < 2.5) vColor = hc < .3 ? vec3(.018, .015, .013) : hc < .58 ? vec3(.05, .033, .022) : hc < .78 ? vec3(.13, .075, .04) : hc < .9 ? vec3(.36, .24, .1) : vec3(.3, .29, .27);
+            else if (glow > 4.5) vColor = hc < .35 ? vec3(.55, .07, .05) : hc < .6 ? vec3(.62, .6, .55) : hc < .82 ? vec3(.08, .1, .2) : vec3(.26, .15, .08);`)
+          .replace('#include <begin_vertex>', /* glsl */ `#include <begin_vertex>
+            if ((glow > 2.5 && abs(glow - hat) > .5) || (hat > 4.5 && glow > 1.5 && glow < 2.5)) transformed = vec3(0.);`);
+      };
+      material.customProgramCacheKey = () => 'room-clutter-crowd';
+    }
     const mesh = new THREE.InstancedMesh(geometry, material, list.length);
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();
     list.forEach(({ at, scale }, i) => {
@@ -671,7 +711,8 @@ export function buildClutter(scatter: Scatter[]): BuiltClutter | null {
     });
     mesh.instanceMatrix.needsUpdate = true;
     mesh.computeBoundingSphere();
-    mesh.castShadow = mesh.receiveShadow = true;
+    /* a crowd's folded headwear would still cast its shadow (the depth pass has no fold): the crowd only receives */
+    mesh.castShadow = !crowd; mesh.receiveShadow = true;
     mesh.name = 'Улица: ' + kind;
     group.add(mesh);
     meshes.push(mesh);

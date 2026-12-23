@@ -157,8 +157,17 @@ describe('streets: clutter', () => {
   });
   it('only the lantern, the torch and the bivouac fire give light', () => {
     for (const kind of KINDS) {
+      /* a crowd's `glow` is the part of the person (B-35), not light */
+      if (kind === 'sitter' || kind === 'stander') continue;
       const g = CLUTTER[kind](), glow = Array.from(g.getAttribute('glow').array).some((v) => v > 0.5);
       expect(glow).toBe(kind === 'lantern' || kind === 'torch' || kind === 'campfire' || kind === 'chandelier');
+      g.dispose();
+    }
+  });
+  it('builds a person of a crowd of its six parts: the coat, skin and boots, hair, a cap, a papakha, a headscarf', () => {
+    for (const kind of ['sitter', 'stander'] as const) {
+      const g = CLUTTER[kind](), parts = new Set(Array.from(g.getAttribute('glow').array).map((v) => Math.round(v)));
+      expect([...parts].sort()).toEqual([0, 1, 2, 3, 4, 5]);
       g.dispose();
     }
   });

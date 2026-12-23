@@ -307,7 +307,9 @@ export type Clutter = 'cart' | 'barrel' | 'amphora' | 'stele' | 'lantern' | 'tor
   | 'horse'
   /* 2.15: an open droshky (long bench on the drogi, four low wheels, shafts and the bow); a horse is set in its shafts by the scene */
   | 'droshky'
-  /* 2.16: a seated and a standing person of a crowd (still, no face; the coat's colour by its place), and an electric chandelier */
+  /* 2.16: a seated and a standing person of a crowd (still, no face; the coat's colour by its place), and an electric chandelier.
+     Their hair and headwear (bare head, peaked cap, papakha, headscarf) are of the early 20th century: a crowd of another age needs
+     its own kind */
   | 'sitter' | 'stander' | 'chandelier';
 export interface Scatter {
   kind: Clutter;
