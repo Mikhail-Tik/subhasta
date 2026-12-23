@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v148 (23 Dec 2026): ChronoGlobe — L-40, cossacks and militia of the field in the dress of their plates** (codex-opus; code `344a79c6`, docs `543e20a4`). They stood
+  bareheaded, bald, in grey coats with a soldier's belts: `army.ts` lent no plate to these arms, though the package has Viskovatov's (V). Karpov's Don
+  cossacks now wear the dark blue coat with red piping, wide trousers with a stripe and the lambskin cap five vershoks high with its cords; the Moscow
+  militia the grey kaftan to the knee with a sash, each man's of his own colour, high boots, the cloth cap with the brass cross, a knapsack and a pike
+  instead of a musket; the Russian gunners the dress of the foot artillery's plate (the French have none in the package and stay neutral). Beards, the
+  pike's length and the sashes' colours are a reconstruction, and the man's card says so. `Headgear` has `cossack` and `cap`, `Cut` has `kaftan`.
+  Triangles within the soldier's and the trooper's. `tests/dress.test.ts`; pictures `audit/2026-12-22/img/l40-*.jpg`. Checks: tsc, vitest, pack, walk clean.
 - **F-20 (23 Dec 2026): a sweep of every place, and people far off (BOARD F-20; codex-fable).** `88a4dc7`, docs `0a117dc`.
   **The sweep:** all 29 stops of the switcher opened one after another on `main` `49e8b34` at 1920×1080 (software drawing), each
   checked for: the place ready and the haze gone; the way down ended; F up into a flight and down again; a figure found under
