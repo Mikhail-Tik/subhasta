@@ -1678,6 +1678,26 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     closeSheet: () => dock.close(),
     openSheet: () => { quiet(); dock.refresh(); dock.open('lessons'); },
     shortLessons: () => { quiet(); withRoom((r) => r.go({ kind: 'index', what: 'lessons' })); },
+    /* U-5: the view on the screen as a stop records it, and back to one (field3d/shared/sight.ts, F-21, F-22) */
+    view: () => {
+      if (pending) return null;
+      if (paris) return paris.kind === 'room' ? { on: 'room', view: paris.sight } : { on: 'pilot', view: paris.sight };
+      if (ground) return filming ? null : { on: 'ground', view: ground.sight };
+      if (stage.battle) return null;
+      const p = stage.freeSight;
+      return p ? { on: 'globe', view: { lat: p.lat, lng: p.lng, km: p.distance, pitch: p.pitch, bearing: p.bearing } } : null;
+    },
+    see: (v) => {
+      if (pending) return false;
+      switch (v.on) {
+        case 'room': return paris?.kind === 'room' ? paris.see(v.view) : false;
+        case 'pilot': return paris && paris.kind !== 'room' ? paris.see(v.view) : false;
+        case 'ground': if (!ground || filming) return false; ground.see(v.view); touched(); return true;
+        case 'globe':
+          if (ground || paris || stage.battle) return false;
+          stage.flyFree(v.view.lat, v.view.lng, v.view.km, v.view.pitch, v.view.bearing); dirty = true; return true;
+      }
+    },
   };
   function readyLessons(): Promise<Lessons> {
     return (lessonsAsk ??= import('./lesson').then(({ mountLessons }) => (lessons = mountLessons(lessonHost)), (e: unknown) => { lessonsAsk = null; throw e; }));

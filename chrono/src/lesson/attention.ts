@@ -38,6 +38,8 @@ export class Attention {
     addEventListener('pointermove', this.move, { passive: true, capture: true });
     addEventListener('pointerdown', this.move, { passive: true, capture: true });
     addEventListener('wheel', this.wheel, { passive: false, capture: true });
+    addEventListener('pointerup', this.lift, { passive: true, capture: true });
+    addEventListener('pointercancel', this.lift, { passive: true, capture: true });
     addEventListener('resize', this.size);
     this.size();
     this.paint();
@@ -68,11 +70,31 @@ export class Attention {
     removeEventListener('pointermove', this.move, { capture: true });
     removeEventListener('pointerdown', this.move, { capture: true });
     removeEventListener('wheel', this.wheel, { capture: true });
+    removeEventListener('pointerup', this.lift, { capture: true });
+    removeEventListener('pointercancel', this.lift, { capture: true });
     removeEventListener('resize', this.size);
     this.element.remove(); this.blank.remove();
   }
 
+  /* two fingers on the spotlight's layer: their spread widens or narrows the circle, as the wheel with Shift does (U-6) */
+  private readonly touches = new Map<number, { x: number; y: number }>();
+  private spread = 0;
+  private pinch(e: PointerEvent): boolean {
+    if (!this.on.spotlight || e.pointerType !== 'touch' || e.target !== this.element) return false;
+    if (e.type === 'pointerup' || e.type === 'pointercancel') { this.touches.delete(e.pointerId); this.spread = 0; return false; }
+    this.touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (this.touches.size !== 2) { this.spread = 0; return false; }
+    const [a, b] = [...this.touches.values()] as [{ x: number; y: number }, { x: number; y: number }];
+    const d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (this.spread > 0 && d > 0) this.r = Math.max(SPOT_MIN, Math.min(SPOT_MAX, this.r * (d / this.spread)));
+    this.spread = d;
+    this.x = (a.x + b.x) / 2; this.y = (a.y + b.y) / 2;
+    this.paint();
+    return true;
+  }
+  private readonly lift = (e: PointerEvent): void => { this.pinch(e); };
   private readonly move = (e: PointerEvent): void => {
+    if (this.pinch(e)) return;
     this.x = e.clientX; this.y = e.clientY;
     if (this.on.pointer) { this.path.push({ x: this.x, y: this.y, t: performance.now() }); if (this.path.length > TRAIL * 4) this.path.shift(); this.kick(); }
     if (this.on.pointer || this.on.spotlight) this.paint();
