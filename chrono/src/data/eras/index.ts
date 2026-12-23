@@ -61,7 +61,7 @@ export const GROUND_BUNDLES: Record<string, GroundBundle[]> = {
   ],
   /* lane R: the 1:1 scenes the film of the revolution opens on its globe (the scenes themselves belong to the immersion lane) */
   'revolution-1917': [
-    { id: 'road-to-revolution', title: 'Путь к революции', routes: ['dostoevsky-1866', 'marx-london', 'mendeleev-1869', 'yasnaya-polyana-1873', 'khodynka-1896', 'bloody-sunday-1905', 'tauride-duma-1906', 'vyborg-bread-1917', 'pskov-1917', 'finland-station-1917', 'petrograd-1917', 'winter-palace-1917', 'ipatiev-1918'] },
+    { id: 'road-to-revolution', title: 'Путь к революции', routes: ['dostoevsky-1866', 'marx-london', 'mendeleev-1869', 'yasnaya-polyana-1873', 'khodynka-1896', 'bloody-sunday-1905', 'tauride-duma-1906', 'vyborg-bread-1917', 'pskov-1917', 'finland-station-1917', 'petrograd-1917', 'winter-palace-1917', 'constituent-1918', 'ipatiev-1918'] },
   ],
 };
 export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
@@ -105,6 +105,7 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
     { id: 'finland-station-1917', title: 'Финляндский вокзал', year: 1917, engine: 'room', secondary: true, place: 'Петроград', at: [59.9556, 30.3560] },
     { id: 'vyborg-bread-1917', title: 'Хлебный хвост', year: 1917, engine: 'room', secondary: true, place: 'Петроград', at: [59.9590, 30.3490] },
     { id: 'winter-palace-1917', title: 'Зимний дворец', year: 1917, engine: 'room', secondary: true, place: 'Петроград', at: [59.9405, 30.3135] },
+    { id: 'constituent-1918', title: 'Учредительное собрание', year: 1918, engine: 'room', secondary: true, place: 'Петроград', at: [59.9458, 30.3780] },
     { id: 'ipatiev-1918', title: 'Дом особого назначения', year: 1918, engine: 'room', secondary: true, place: 'Екатеринбург', at: [56.8445, 60.6090] },
     { id: 'dostoevsky-1866', title: 'Петербург Достоевского', year: 1866, engine: 'room', secondary: true, place: 'Петербург', at: [59.92691, 30.31821] },
     { id: 'novgorod-1270', title: 'Новгород', year: 1270, engine: 'room', secondary: true, place: 'Великий Новгород', at: [58.51841, 31.284312] },
@@ -136,6 +137,7 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
     { id: 'finland-station-1917', title: 'Финляндский вокзал', year: 1917, engine: 'room', place: 'Петроград', at: [59.9556, 30.3560] },
     { id: 'petrograd-1917', title: 'Смольный', year: 1917, engine: 'room', place: 'Петроград', at: [59.9464, 30.3964] },
     { id: 'winter-palace-1917', title: 'Зимний дворец', year: 1917, engine: 'room', place: 'Петроград', at: [59.9405, 30.3135] },
+    { id: 'constituent-1918', title: 'Учредительное собрание', year: 1918, engine: 'room', place: 'Петроград', at: [59.9458, 30.3780] },
     { id: 'ipatiev-1918', title: 'Дом особого назначения', year: 1918, engine: 'room', place: 'Екатеринбург', at: [56.8445, 60.6090] },
   ],
 };

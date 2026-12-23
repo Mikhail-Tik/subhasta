@@ -188,8 +188,13 @@ describe('a scene that stands alone is given the way on (F-26)', () => {
     }
   });
   it('a scene with no other place of its year has no way on: the way through time is the switcher\'s', () => {
-    expect(of('revolution-1917', 'ipatiev-1918')).toEqual([]);
+    expect(of('revolution-1917', 'tauride-duma-1906')).toEqual([]);
+    expect(of('revolution-1917', 'khodynka-1896')).toEqual([]);
     expect(of('war-1812', 'kyiv-988')).toEqual([]);
+  });
+  it('Ekaterinburg and the Tauride Palace of 1918 lead to one another, far: the two places of that year (R-9)', () => {
+    expect(of('revolution-1917', 'ipatiev-1918')).toMatchObject([{ id: 'constituent-1918', far: true }]);
+    expect(of('revolution-1917', 'constituent-1918')).toMatchObject([{ id: 'ipatiev-1918', far: true }]);
   });
   it('the list says «Куда идти дальше» when nothing is near', () => {
     expect(readFileSync(join(__dirname, '..', 'src', 'field3d', 'room', 'ui.ts'), 'utf8')).toMatch(/near\.every\(\(n\) => n\.far\) \? 'Куда идти дальше' : 'Рядом · куда идти дальше'/);
