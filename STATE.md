@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **23 Dec 2026: ChronoGlobe — schema 2.5, quotes in Spanish and Swedish (the author's decision; lane C, Claude).** `18e68a34`
+  (docs `9056d874`). `core/validate.ts`, `types/chronoglobe.ts`, `core/load.ts`: excerpt `lang` adds `es`, `sv`; versions 2.0–2.5; the
+  1812 cartridge is 2.5 (the only one). The five quotes held in `data/research/v76/rule_of_three_1812.json` are in the grid (Mesonero
+  Romanos, the Madrid song on Wellington, Skjöldebrand, Tegnér's «Svea», Karl Johan to Alexander), so the rule of three has no open pair
+  (`tests/rule-of-three.test.ts` OPEN = []). `tools/gen_finds_1812.py` names the translation's language for es, sv, pl, it and says a
+  periodical's name in Russian. Also merged overnight: Berezina width (`f62a6a4`), chronicle assessments without quotation marks
+  (`ea6903a`). vitest 1213, walk clean (first screen 1467 KB).
 - **23 Dec 2026: ChronoGlobe — the scene's picture one touch from the film (board A-8, lane A, Claude; code `07314d12`, docs `3247a42b`).**
   Beside «Подробнее» and «Источники», «Картина к сцене» with a thumbnail of the picture N-6 gave the scene; a touch opens «Картины» on
   it; a scene without one shows none; a phone keeps the thumbnail alone, clear of «Камера». `ui/sceneart.ts` (the scene's name as the
