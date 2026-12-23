@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v129 (23 Dec 2026): ChronoGlobe — L-32, the country round the scenes of 1812** (codex-opus; code `825427f5`, docs `7d8f1cf5`). Beyond 250–900 m the Poklonnaya Gora,
+  the Petrovsky palace, Tarutino and Maloyaroslavets stood on a plane of one colour that met the sky in a ruled line. `field3d/room/country.ts`
+  lays the same ground as fields cut into strips, folds that rise with the distance, copses, single trees, the Sparrow Hills under their wood
+  and gardens among the town's houses, by the season of the scene; the same single skyline mesh, 85–90 thousand triangles, not one draw call more,
+  the same at every visit. It is ours, so nothing of it stands before the town, the camps and the fires that a scene shows by its sources: a tree is
+  behind them or below the look at their feet (`tests/country.test.ts`, 19 tests). Found on the way: the skyline's haze was a linear colour mixed in
+  on screen values, so the distance darkened instead of paling; fixed in `fabric.ts`, Vienna's city gains by it too. Picture
+  `audit/2026-12-22/img/l32-far.jpg`. Checks: tsc, vitest, pack, walk clean.
 - **v128 (23 Dec 2026): ChronoGlobe — B-29: Red Square's plan buildings get bodies** (Claude, thread «Погружение в сцены 1812 года»;
   code `18015cdc`, `f971ea96`, docs `c896a426`). The plan's outlines are unchanged; what stands on them is reconstruction, and the cards say so.
   - **Торговые ряды** (120 × 167 m, one arcade block under one pyramid roof): a town of shop lines — two-storey arcades 12 m deep along
