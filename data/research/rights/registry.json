@@ -1,8 +1,8 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 222,
-  "open": 222,
+  "pictures": 274,
+  "open": 274,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
@@ -1043,6 +1043,27 @@
    "status": "open"
   },
   {
+   "key": "aic-122354-the-church-at-the-tsarskoe-selo-palace",
+   "file": "data/research/v35/pictures/aic-122354-the-church-at-the-tsarskoe-selo-palace.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-lyceum-1811"
+   ],
+   "inst": "Art Institute of Chicago",
+   "page": "https://www.artic.edu/artworks/122354",
+   "rights": "CC0 Public Domain Designation (Art Institute of Chicago open access)",
+   "original": "https://www.artic.edu/iiif/2/1a4c7892-f5ce-b94b-76eb-70aeb23547a8/full/full/0/default.jpg",
+   "title": "The Church at the Tsarskoé-Sélo Palace, plate thirteen from Vues pittoresques des palais et jardins impériaux aux environs de St. Pétersbourg",
+   "author": "C. Schultz",
+   "year": 1855,
+   "w0": 1686,
+   "h0": 1194,
+   "use": "website",
+   "w": 1020,
+   "h": 794,
+   "kb": 134,
+   "status": "open"
+  },
+  {
    "key": "aic-140067-portrait-of-paul-i-emperor-of-russia",
    "file": "data/research/v35/pictures/aic-140067-portrait-of-paul-i-emperor-of-russia.jpg",
    "used": [
@@ -1064,6 +1085,25 @@
    "status": "open"
   },
   {
+   "key": "aic-149492-view-of-dresden-from-pieschen",
+   "file": "data/research/v35/pictures/aic-149492-view-of-dresden-from-pieschen.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-dresden-1813"
+   ],
+   "inst": "Art Institute of Chicago",
+   "page": "https://www.artic.edu/artworks/149492",
+   "rights": "CC0 Public Domain Designation (Art Institute of Chicago open access)",
+   "original": "https://www.artic.edu/iiif/2/d65c4696-643b-07f7-c584-555125bc3db1/full/full/0/default.jpg",
+   "title": "View of Dresden from Pieschen",
+   "author": "Adrian Zingg",
+   "year": 1810,
+   "use": "website",
+   "w": 1600,
+   "h": 1103,
+   "kb": 413,
+   "status": "open"
+  },
+  {
    "key": "aic-15113-stage-of-europe-december-1812-handkerchi",
    "file": "data/research/v35/pictures/aic-15113-stage-of-europe-december-1812-handkerchi.jpg",
    "used": [
@@ -1082,6 +1122,25 @@
    "w": 843,
    "h": 701,
    "kb": 164,
+   "status": "open"
+  },
+  {
+   "key": "aic-48553-general-assembly-of-the-boyards-bucharest",
+   "file": "data/research/v35/pictures/aic-48553-general-assembly-of-the-boyards-bucharest.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:p4-eve"
+   ],
+   "inst": "Art Institute of Chicago",
+   "page": "https://www.artic.edu/artworks/48553",
+   "rights": "CC0 Public Domain Designation (Art Institute of Chicago open access)",
+   "original": "https://www.artic.edu/iiif/2/f0c76674-ac9d-7eeb-9e33-4815ccb1d964/full/full/0/default.jpg",
+   "title": "General Assembly of the Boyards, Bucharest, Wallachia, July 15, 1837",
+   "author": "Denis Auguste Marie Raffet",
+   "year": 1839,
+   "use": "website",
+   "w": 1600,
+   "h": 1240,
+   "kb": 220,
    "status": "open"
   },
   {
@@ -1107,6 +1166,43 @@
    "status": "open"
   },
   {
+   "key": "brown-225564-parade-der-franzosischen-garde-lustgarten-berlin",
+   "file": "data/research/v35/pictures/brown-225564-parade-der-franzosischen-garde-lustgarten-berlin.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-berlin-decree-1806"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:225564/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:225564/full/full/0/default.jpg",
+   "title": "Parade der französischen Garde, vor Sr. Kaiserl: Königl: Majestait Napoleon I. am Lustgarten in Berlin.",
+   "author": "Jügel, Johann Friederich, 1772-1833 (creator)",
+   "use": "website",
+   "w": 1600,
+   "h": 1299,
+   "kb": 359,
+   "status": "open"
+  },
+  {
+   "key": "brown-225635-kuriers-einzug-in-wien-4-september-1813-kulm",
+   "file": "data/research/v35/pictures/brown-225635-kuriers-einzug-in-wien-4-september-1813-kulm.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:e2-leipzig"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:225635/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:225635/full/full/0/default.jpg",
+   "title": "Kuriers Einzug in Wien am 4ten September 1813 über den am 30ten wieder die Franzosen bei Kulm erfochtenen Sieg",
+   "author": "Reitner, F. (publisher)",
+   "year": 1813,
+   "use": "website",
+   "w": 1600,
+   "h": 1311,
+   "kb": 561,
+   "status": "open"
+  },
+  {
    "key": "brown-226181-kaiserlich-russisch-kriegsgefangene",
    "file": "data/research/v35/pictures/brown-226181-kaiserlich-russisch-kriegsgefangene.jpg",
    "used": [
@@ -1125,6 +1221,25 @@
    "w": 2000,
    "h": 1419,
    "kb": 435,
+   "status": "open"
+  },
+  {
+   "key": "brown-226190-schlacht-bei-gross-beeren-23-august-1813",
+   "file": "data/research/v35/pictures/brown-226190-schlacht-bei-gross-beeren-23-august-1813.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-grossbeeren-1813"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:226190/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:226190/full/full/0/default.jpg",
+   "title": "Schlacht bei Gross-Beeren, vor Berlin, der 23n August 1813",
+   "author": "G.N. Renner & Co. (publisher)",
+   "year": 1813,
+   "use": "website",
+   "w": 1600,
+   "h": 990,
+   "kb": 332,
    "status": "open"
   },
   {
@@ -1169,6 +1284,60 @@
    "status": "open"
   },
   {
+   "key": "brown-227723-batailles-de-wurtchen-et-bautzen",
+   "file": "data/research/v35/pictures/brown-227723-batailles-de-wurtchen-et-bautzen.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:e1-campaign-1813"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:227723/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:227723/full/full/0/default.jpg",
+   "title": "Batailles de Wurtchen et Bautzen",
+   "author": "Chéreau, Geneviève, active 1787-1814 (publisher)",
+   "use": "website",
+   "w": 1600,
+   "h": 1129,
+   "kb": 573,
+   "status": "open"
+  },
+  {
+   "key": "brown-227733-genl-swallow-destroying-the-french-army",
+   "file": "data/research/v35/pictures/brown-227733-genl-swallow-destroying-the-french-army.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-italy-1799"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:227733/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:227733/full/full/0/default.jpg",
+   "title": "Genl. Swallow Destroying the French Army. Talk of Gullivers Carrying off Fifty Ships at Once, Why It Was Nothing to Him!",
+   "author": "Cruikshank, Isaac, 1764-1811 (artist); Fores, Samuel William, 1761-1838 (publisher)",
+   "use": "website",
+   "w": 1600,
+   "h": 1133,
+   "kb": 473,
+   "status": "open"
+  },
+  {
+   "key": "brown-227953-duc-d-enghien",
+   "file": "data/research/v35/pictures/brown-227953-duc-d-enghien.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-enghien-1804"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:227953/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:227953/full/full/0/default.jpg",
+   "title": "Duc d'Enghien",
+   "author": "Mitan, Samuel, 1786-1843 (engraver); Wallis, John, fl. 1798-1815 (publisher); S.A. Oddy (publisher); Sherwood and Co. (publisher)",
+   "use": "website",
+   "w": 977,
+   "h": 1600,
+   "kb": 539,
+   "status": "open"
+  },
+  {
    "key": "brown-228007-einnahme-von-smolensk-den-18-august-1812",
    "file": "data/research/v35/pictures/brown-228007-einnahme-von-smolensk-den-18-august-1812.jpg",
    "used": [
@@ -1186,6 +1355,42 @@
    "w": 2000,
    "h": 1591,
    "kb": 923,
+   "status": "open"
+  },
+  {
+   "key": "brown-228032-bataille-d-jena-14-octobre-1806",
+   "file": "data/research/v35/pictures/brown-228032-bataille-d-jena-14-octobre-1806.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-jena-1806"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:228032/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:228032/full/full/0/default.jpg",
+   "title": "Bataille d'Jena. (Le 14 8bre 1806)",
+   "author": "Bertaux, Jacques (engraver); Levachez, Charles François Gabriel, I, active late 18th-early 19th centuries (printer)",
+   "use": "website",
+   "w": 1600,
+   "h": 1170,
+   "kb": 516,
+   "status": "open"
+  },
+  {
+   "key": "brown-228039-visite-du-champ-de-bataille-de-pruss-eylau",
+   "file": "data/research/v35/pictures/brown-228039-visite-du-champ-de-bataille-de-pruss-eylau.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-eylau-1807"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:228039/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:228039/full/full/0/default.jpg",
+   "title": "Visite du Champ de Bataille de Pruss-Eylan, le 17 Mars 1807",
+   "author": "Chéreau, Geneviève, active 1787-1814 (publisher)",
+   "use": "website",
+   "w": 1600,
+   "h": 1200,
+   "kb": 476,
    "status": "open"
   },
   {
@@ -1207,6 +1412,24 @@
    "w": 2000,
    "h": 1358,
    "kb": 534,
+   "status": "open"
+  },
+  {
+   "key": "brown-228174-vandamme-s-gefangennehmung-schlacht-bey-kulm",
+   "file": "data/research/v35/pictures/brown-228174-vandamme-s-gefangennehmung-schlacht-bey-kulm.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:e2-leipzig"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:228174/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:228174/full/full/0/default.jpg",
+   "title": "Vandamme's Gefangennehmung in der Schlacht bey Kulm",
+   "author": "Artaria & Comp. (publisher)",
+   "use": "website",
+   "w": 1600,
+   "h": 1181,
+   "kb": 581,
    "status": "open"
   },
   {
@@ -1249,6 +1472,24 @@
    "w": 1567,
    "h": 2000,
    "kb": 534,
+   "status": "open"
+  },
+  {
+   "key": "brown-231516-montmartre",
+   "file": "data/research/v35/pictures/brown-231516-montmartre.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-belleville-1814"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:231516/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:231516/full/full/0/default.jpg",
+   "title": "Montmartre",
+   "author": "Opitz, Georg Emanuel, 1775-1841 (artist)",
+   "use": "website",
+   "w": 1290,
+   "h": 1600,
+   "kb": 359,
    "status": "open"
   },
   {
@@ -1333,6 +1574,24 @@
    "w": 2000,
    "h": 1290,
    "kb": 665,
+   "status": "open"
+  },
+  {
+   "key": "brown-232371-surrender-of-ulm-buonaparte-and-genl-mack",
+   "file": "data/research/v35/pictures/brown-232371-surrender-of-ulm-buonaparte-and-genl-mack.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-ulm-1805"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:232371/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:232371/full/full/0/default.jpg",
+   "title": "surrender of Ulm--or,--Buonaparte & Genl. Mack, coming to a right understanding, --intended as a specimen of French Victories--i.e. conquering without loodshed!!!",
+   "author": "Gillray, James, 1757-1815 (caricaturist); Humphrey, Hannah, ca. 1745-1818 (publisher)",
+   "use": "website",
+   "w": 1600,
+   "h": 1110,
+   "kb": 518,
    "status": "open"
   },
   {
@@ -1437,6 +1696,43 @@
    "w": 2000,
    "h": 1442,
    "kb": 546,
+   "status": "open"
+  },
+  {
+   "key": "brown-233666-gustav-iv-konig-von-schweden",
+   "file": "data/research/v35/pictures/brown-233666-gustav-iv-konig-von-schweden.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:p3-finland"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:233666/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:233666/full/full/0/default.jpg",
+   "title": "Gustav IV. König von Schweden",
+   "author": "Hennie (engraver)",
+   "year": 1802,
+   "use": "website",
+   "w": 1024,
+   "h": 1600,
+   "kb": 197,
+   "status": "open"
+  },
+  {
+   "key": "brown-233674-schweden-finnland-1809-artillerie-trompeter",
+   "file": "data/research/v35/pictures/brown-233674-schweden-finnland-1809-artillerie-trompeter.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:p3-finland"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:233674/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:233674/full/full/0/default.jpg",
+   "title": "Schweden-Finnland, 1809 Artillerie Trompeter",
+   "author": "Scharf, Ludwig, 1884-1965 (artist)",
+   "use": "website",
+   "w": 1290,
+   "h": 1600,
+   "kb": 300,
    "status": "open"
   },
   {
@@ -1589,6 +1885,44 @@
    "status": "open"
   },
   {
+   "key": "brown-239920-schlacht-bei-preus-eylau",
+   "file": "data/research/v35/pictures/brown-239920-schlacht-bei-preus-eylau.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-eylau-1807"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:239920/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:239920/full/full/0/default.jpg",
+   "title": "Schlacht bei Preus Eylau",
+   "author": "Campe, Friedrich, 1777-1846 (artist)",
+   "year": 1807,
+   "use": "website",
+   "w": 1600,
+   "h": 1156,
+   "kb": 345,
+   "status": "open"
+  },
+  {
+   "key": "brown-239930-schlacht-bei-lutzen-2-may-1813",
+   "file": "data/research/v35/pictures/brown-239930-schlacht-bei-lutzen-2-may-1813.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:e1-campaign-1813"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:239930/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:239930/full/full/0/default.jpg",
+   "title": "Schlacht bei Lützen den 2. May 1813",
+   "author": "Campe, Friedrich, 1777-1846 (artist)",
+   "year": 1813,
+   "use": "website",
+   "w": 1600,
+   "h": 1251,
+   "kb": 390,
+   "status": "open"
+  },
+  {
    "key": "brown-239940-heilige-augenblick-nach-der-schlacht-von",
    "file": "data/research/v35/pictures/brown-239940-heilige-augenblick-nach-der-schlacht-von.jpg",
    "used": [
@@ -1608,6 +1942,101 @@
    "w": 2000,
    "h": 1573,
    "kb": 640,
+   "status": "open"
+  },
+  {
+   "key": "brown-239994-einzug-der-deutschen-in-paris-1815",
+   "file": "data/research/v35/pictures/brown-239994-einzug-der-deutschen-in-paris-1815.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-paris-1815"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:239994/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:239994/full/full/0/default.jpg",
+   "title": "Würdiger Einzug der Deutschen in Paris den 7en Iuny 1815 ...",
+   "author": "Campe, Friedrich (artist)",
+   "year": 1815,
+   "use": "website",
+   "w": 1600,
+   "h": 1278,
+   "kb": 429,
+   "status": "open"
+  },
+  {
+   "key": "brown-240015-napoleons-entthronung-zu-fontainebleau-1814",
+   "file": "data/research/v35/pictures/brown-240015-napoleons-entthronung-zu-fontainebleau-1814.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:e3-paris"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:240015/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:240015/full/full/0/default.jpg",
+   "title": "Napoleons Entthronung zu Fontainebleau, den 4n April 1814 ...",
+   "author": "Campe, Friedrich, 1777-1846 (artist)",
+   "year": 1814,
+   "use": "website",
+   "w": 1600,
+   "h": 1304,
+   "kb": 591,
+   "status": "open"
+  },
+  {
+   "key": "brown-240016-wiener-congress-feierlichkeiten-iii",
+   "file": "data/research/v35/pictures/brown-240016-wiener-congress-feierlichkeiten-iii.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-congress-opens-1814"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:240016/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:240016/full/full/0/default.jpg",
+   "title": "Wiener Congress Feierlichkeiten. III",
+   "author": "Campe, Friedrich, 1777-1846 (artist)",
+   "year": 1815,
+   "use": "website",
+   "w": 1600,
+   "h": 1375,
+   "kb": 656,
+   "status": "open"
+  },
+  {
+   "key": "brown-240840-dom-st-severi-stift-paradeplatz-erfurt",
+   "file": "data/research/v35/pictures/brown-240840-dom-st-severi-stift-paradeplatz-erfurt.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:p3-finland"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:240840/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:240840/full/full/0/default.jpg",
+   "title": "Dom das St. Severi-Stift und der Paradeplatz zu Erfürt",
+   "author": "Silber, C. (artist); Franke (engraver)",
+   "year": 1820,
+   "use": "website",
+   "w": 1600,
+   "h": 1137,
+   "kb": 315,
+   "status": "open"
+  },
+  {
+   "key": "brown-240862-vue-de-la-parade-et-du-palais-imperial-st-petersbourg",
+   "file": "data/research/v35/pictures/brown-240862-vue-de-la-parade-et-du-palais-imperial-st-petersbourg.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-state-council-1810"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:240862/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:240862/full/full/0/default.jpg",
+   "title": "Vue de la Parade et du Palais Impérial de St. Pétersbourg. An 1812",
+   "author": "Clark, John Heaviside, 1771-1863 (etcher); Dubourg, Matthew, 1786-1838 (engraver)",
+   "year": 1815,
+   "use": "website",
+   "w": 1600,
+   "h": 1196,
+   "kb": 316,
    "status": "open"
   },
   {
@@ -1651,6 +2080,44 @@
    "w": 2000,
    "h": 1629,
    "kb": 660,
+   "status": "open"
+  },
+  {
+   "key": "brown-240919-passage-of-the-alps-by-russian-troops",
+   "file": "data/research/v35/pictures/brown-240919-passage-of-the-alps-by-russian-troops.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-swiss-1799"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:240919/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:240919/full/full/0/default.jpg",
+   "title": "Passage of the Alps by Russian troops led by General Suwarrow, on the 28 of Oct. 1799",
+   "author": "Porter, Robert Ker, 1777-1842 (artist); Vendramini, John, 1769-1839 (publisher)",
+   "year": 1805,
+   "use": "website",
+   "w": 1600,
+   "h": 1207,
+   "kb": 415,
+   "status": "open"
+  },
+  {
+   "key": "brown-240922-prince-bagrathion-leading-on-the-cossacks",
+   "file": "data/research/v35/pictures/brown-240922-prince-bagrathion-leading-on-the-cossacks.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-schongrabern-1805"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:240922/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:240922/full/full/0/default.jpg",
+   "title": "Prince Bagrathion animating and leading on the Cossacks",
+   "author": "Porter, Robert Ker, 1777-1842 (artist); Vendramini, John, 1769-1839 (publisher)",
+   "year": 1805,
+   "use": "website",
+   "w": 1600,
+   "h": 1186,
+   "kb": 361,
    "status": "open"
   },
   {
@@ -1717,6 +2184,61 @@
    "w": 1418,
    "h": 2000,
    "kb": 385,
+   "status": "open"
+  },
+  {
+   "key": "brown-243961-sacre-de-napoleon",
+   "file": "data/research/v35/pictures/brown-243961-sacre-de-napoleon.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:p0-roots"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:243961/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:243961/full/full/0/default.jpg",
+   "title": "Sacre de Napoleon",
+   "year": 1804,
+   "use": "website",
+   "w": 1374,
+   "h": 1600,
+   "kb": 569,
+   "status": "open"
+  },
+  {
+   "key": "brown-245005-debarquement-de-napoleon-golfe-juan-1815",
+   "file": "data/research/v35/pictures/brown-245005-debarquement-de-napoleon-golfe-juan-1815.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-golfe-juan-1815"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:245005/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:245005/full/full/0/default.jpg",
+   "title": "Débarquement de Napoléon dans le Golfe Juan le 1er Mars 1815",
+   "author": "Dennos (publisher)",
+   "year": 1815,
+   "use": "website",
+   "w": 1600,
+   "h": 1244,
+   "kb": 321,
+   "status": "open"
+  },
+  {
+   "key": "brown-246517-bataille-de-friedland-14-juin-1807",
+   "file": "data/research/v35/pictures/brown-246517-bataille-de-friedland-14-juin-1807.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:p2-tilsit"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:246517/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:246517/full/full/0/default.jpg",
+   "title": "Bataille de Friedland gagné le 14 Juin 1807 par la grande Armée Française...",
+   "author": "Naudet, Thomas Charles, 1773-1810 (artist)",
+   "use": "website",
+   "w": 1600,
+   "h": 919,
+   "kb": 366,
    "status": "open"
   },
   {
@@ -1808,6 +2330,44 @@
    "status": "open"
   },
   {
+   "key": "brown-247130-general-swarrow-towing-the-french-directory",
+   "file": "data/research/v35/pictures/brown-247130-general-swarrow-towing-the-french-directory.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-italy-1799"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:247130/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:247130/full/full/0/default.jpg",
+   "title": "General Swarrow, towing the French Directory into Russia!!",
+   "author": "Fores, Samuel William, 1761-1838 (publisher)",
+   "year": 1799,
+   "use": "website",
+   "w": 1600,
+   "h": 1109,
+   "kb": 450,
+   "status": "open"
+  },
+  {
+   "key": "brown-247609-couronnement-de-ll-majestes-2-decembre-1804",
+   "file": "data/research/v35/pictures/brown-247609-couronnement-de-ll-majestes-2-decembre-1804.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:p0-roots"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:247609/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:247609/full/full/0/default.jpg",
+   "title": "Couronnement de LL Majestés qui a eu lieu le 2 Décembre 1804",
+   "author": "David (artist); Massard, F. (publisher)",
+   "year": 1808,
+   "use": "website",
+   "w": 1600,
+   "h": 1248,
+   "kb": 387,
+   "status": "open"
+  },
+  {
    "key": "brown-247818-entree-de-la-division-polonais-a-smolens",
    "file": "data/research/v35/pictures/brown-247818-entree-de-la-division-polonais-a-smolens.jpg",
    "used": [
@@ -1826,6 +2386,42 @@
    "w": 2000,
    "h": 1455,
    "kb": 425,
+   "status": "open"
+  },
+  {
+   "key": "brown-248137-death-of-general-moreau-battle-of-dresden",
+   "file": "data/research/v35/pictures/brown-248137-death-of-general-moreau-battle-of-dresden.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-dresden-1813"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:248137/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:248137/full/full/0/default.jpg",
+   "title": "death of General Moreau in the Battle of Dresden, August 27, 1813",
+   "year": 1813,
+   "use": "website",
+   "w": 1600,
+   "h": 1069,
+   "kb": 349,
+   "status": "open"
+  },
+  {
+   "key": "brown-248263-ersten-kosaken-in-berlin-20-februar-1813",
+   "file": "data/research/v35/pictures/brown-248263-ersten-kosaken-in-berlin-20-februar-1813.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-berlin-1813"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:248263/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:248263/full/full/0/default.jpg",
+   "title": "ersten Kosaken in Berlin den 20 Februar 1813",
+   "author": "Kolbe, Heinrich Christoph, 1771-1836 (artist); Bachelin, Auguste, 1830-1890 (artist)",
+   "use": "website",
+   "w": 1163,
+   "h": 1600,
+   "kb": 272,
    "status": "open"
   },
   {
@@ -1851,6 +2447,44 @@
    "status": "open"
   },
   {
+   "key": "brown-250360-entree-de-napoleon-au-chateau-de-schoenbrunn",
+   "file": "data/research/v35/pictures/brown-250360-entree-de-napoleon-au-chateau-de-schoenbrunn.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-schonbrunn-1809"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:250360/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:250360/full/full/0/default.jpg",
+   "title": "Entrée de sa Majesté l'Empereur et Roi Napoléon le Grand au Château de Schaenbrunn",
+   "author": "Jean, Auguste, 1797-1832 (publisher)",
+   "year": 1805,
+   "use": "website",
+   "w": 1600,
+   "h": 1062,
+   "kb": 347,
+   "status": "open"
+  },
+  {
+   "key": "brown-250366-vue-de-constantinople-vaisseaux-anglais",
+   "file": "data/research/v35/pictures/brown-250366-vue-de-constantinople-vaisseaux-anglais.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-turkey-1806"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:250366/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:250366/full/full/0/default.jpg",
+   "title": "Vue de Constantinople en mouvement pour chasser les vaisseaux anglais",
+   "author": "Basset, Paul-André, active 1785-1830 (publisher)",
+   "year": 1807,
+   "use": "website",
+   "w": 1600,
+   "h": 1075,
+   "kb": 410,
+   "status": "open"
+  },
+  {
    "key": "brown-264548-cavalier-et-fantassin-russe-de-la-nouvel",
    "file": "data/research/v35/pictures/brown-264548-cavalier-et-fantassin-russe-de-la-nouvel.jpg",
    "used": [
@@ -1870,6 +2504,25 @@
    "w": 1441,
    "h": 2000,
    "kb": 374,
+   "status": "open"
+  },
+  {
+   "key": "brown-405579-prise-d-ulm-1805",
+   "file": "data/research/v35/pictures/brown-405579-prise-d-ulm-1805.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-ulm-1805"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:405579/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:405579/full/full/0/default.jpg",
+   "title": "Prise d'Ulm le 25 Vendre de 14. (18 8bre 1805)",
+   "author": "Swebach de Fontaine, Jacques François Joseph, 1769-1823 (artist); Levachez, Charles François Gabriel, active 1780-1820 (artist)",
+   "year": 1805,
+   "use": "website",
+   "w": 1600,
+   "h": 1281,
+   "kb": 375,
    "status": "open"
   },
   {
@@ -3253,6 +3906,25 @@
    "status": "open"
   },
   {
+   "key": "met-195901-the-brandenburg-gate",
+   "file": "data/research/v35/pictures/met-195901-the-brandenburg-gate.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-berlin-1813"
+   ],
+   "inst": "The Metropolitan Museum of Art",
+   "page": "https://www.metmuseum.org/art/collection/search/195901",
+   "rights": "CC0 (The Met Open Access)",
+   "original": "https://images.metmuseum.org/CRDImages/es/original/ES5173.jpg",
+   "title": "The Brandenburg Gate",
+   "author": "Carl von Scheidt",
+   "year": 1816,
+   "use": "website",
+   "w": 1358,
+   "h": 1600,
+   "kb": 221,
+   "status": "open"
+  },
+  {
    "key": "met-210063-jugate-busts-of-czarevitch-paul-and-mari",
    "file": "data/research/v35/pictures/met-210063-jugate-busts-of-czarevitch-paul-and-mari.jpg",
    "used": [
@@ -3424,6 +4096,25 @@
    "status": "open"
   },
   {
+   "key": "met-364145-the-royal-allied-oak-and-self-created-mushroom",
+   "file": "data/research/v35/pictures/met-364145-the-royal-allied-oak-and-self-created-mushroom.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:e4-vienna"
+   ],
+   "inst": "The Metropolitan Museum of Art",
+   "page": "https://www.metmuseum.org/art/collection/search/364145",
+   "rights": "CC0 (The Met Open Access)",
+   "original": "https://images.metmuseum.org/CRDImages/dp/original/DP886276.jpg",
+   "title": "The Royal Allied Oak and Self-Created Mushroom Kings",
+   "author": "William Heath ('Paul Pry')",
+   "year": 1815,
+   "use": "website",
+   "w": 1175,
+   "h": 1600,
+   "kb": 273,
+   "status": "open"
+  },
+  {
    "key": "met-371641-devil-s-bridge-toward-the-gothard-mounta",
    "file": "data/research/v35/pictures/met-371641-devil-s-bridge-toward-the-gothard-mounta.jpg",
    "used": [
@@ -3442,6 +4133,44 @@
    "w": 1552,
    "h": 2000,
    "kb": 482,
+   "status": "open"
+  },
+  {
+   "key": "met-384266-la-colonnade-du-palais-a-tzarskoe-selo",
+   "file": "data/research/v35/pictures/met-384266-la-colonnade-du-palais-a-tzarskoe-selo.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-pushkin-derzhavin-1815"
+   ],
+   "inst": "The Metropolitan Museum of Art",
+   "page": "https://www.metmuseum.org/art/collection/search/384266",
+   "rights": "CC0 (The Met Open Access)",
+   "original": "https://images.metmuseum.org/CRDImages/dp/original/DP841031.jpg",
+   "title": "La Colonnade du Palais a Tzarskoé-Sélo, from \"Vues pittoresques des palais & jardins impériaux aux environs de St. Petersbourg\"",
+   "author": "J. Meyer",
+   "year": 1855,
+   "use": "website",
+   "w": 1600,
+   "h": 1326,
+   "kb": 483,
+   "status": "open"
+  },
+  {
+   "key": "met-384288-the-storming-of-the-bastille-on-14-july-1789",
+   "file": "data/research/v35/pictures/met-384288-the-storming-of-the-bastille-on-14-july-1789.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:p0-roots"
+   ],
+   "inst": "The Metropolitan Museum of Art",
+   "page": "https://www.metmuseum.org/art/collection/search/384288",
+   "rights": "CC0 (The Met Open Access)",
+   "original": "https://images.metmuseum.org/CRDImages/dp/original/DP820481.jpg",
+   "title": "The Storming of the Bastille on 14 July 1789 (Prise de la Bastille le 14 juillet 1789)",
+   "author": "Charles Thévenin",
+   "year": 1790,
+   "use": "website",
+   "w": 1600,
+   "h": 1141,
+   "kb": 591,
    "status": "open"
   },
   {
@@ -3487,6 +4216,44 @@
    "status": "open"
   },
   {
+   "key": "met-437080-the-mill-of-montmartre",
+   "file": "data/research/v35/pictures/met-437080-the-mill-of-montmartre.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-belleville-1814"
+   ],
+   "inst": "The Metropolitan Museum of Art",
+   "page": "https://www.metmuseum.org/art/collection/search/437080",
+   "rights": "CC0 (The Met Open Access)",
+   "original": "https://images.metmuseum.org/CRDImages/ep/original/DP-17611-001.jpg",
+   "title": "The Mill of Montmartre",
+   "author": "Georges Michel",
+   "year": 1825,
+   "use": "website",
+   "w": 1600,
+   "h": 1177,
+   "kb": 279,
+   "status": "open"
+  },
+  {
+   "key": "met-631822-fete-pour-la-paix-generale-place-de-la-concorde",
+   "file": "data/research/v35/pictures/met-631822-fete-pour-la-paix-generale-place-de-la-concorde.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-paris-easter-1814"
+   ],
+   "inst": "The Metropolitan Museum of Art",
+   "page": "https://www.metmuseum.org/art/collection/search/631822",
+   "rights": "CC0 (The Met Open Access)",
+   "original": "https://images.metmuseum.org/CRDImages/dp/original/DP324364.jpg",
+   "title": "Fête pour la Paix Générale donnée à Paris le 18 Brumaire. Pont et Place de la Concorde.",
+   "author": "Francesco Piranesi",
+   "year": 1802,
+   "use": "website",
+   "w": 1600,
+   "h": 1266,
+   "kb": 282,
+   "status": "open"
+  },
+  {
    "key": "met-786821-the-arch-duchess-maria-louisa-going-to-t",
    "file": "data/research/v35/pictures/met-786821-the-arch-duchess-maria-louisa-going-to-t.jpg",
    "used": [
@@ -3505,6 +4272,25 @@
    "w": 1296,
    "h": 2000,
    "kb": 597,
+   "status": "open"
+  },
+  {
+   "key": "met-788300-nap-dreading-his-doleful-doom",
+   "file": "data/research/v35/pictures/met-788300-nap-dreading-his-doleful-doom.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:e3-paris"
+   ],
+   "inst": "The Metropolitan Museum of Art",
+   "page": "https://www.metmuseum.org/art/collection/search/788300",
+   "rights": "CC0 (The Met Open Access)",
+   "original": "https://images.metmuseum.org/CRDImages/dp/original/DP884000.jpg",
+   "title": "Nap Dreading His Doleful Doom or His Grand Entry in the Isle of Elba",
+   "author": "Thomas Rowlandson",
+   "year": 1814,
+   "use": "website",
+   "w": 1600,
+   "h": 1115,
+   "kb": 461,
    "status": "open"
   },
   {
@@ -3931,6 +4717,25 @@
    "status": "open"
   },
   {
+   "key": "rijks-200115680-eerste-samenkomst-der-geallieerde-monarch",
+   "file": "data/research/v35/pictures/rijks-200115680-eerste-samenkomst-der-geallieerde-monarch.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-prague-1813"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/200115680",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/xFscv/full/max/0/default.jpg",
+   "title": "Eerste samenkomst der geallieerde Monarchen met hun ministers te Praag, 18 augustus 1813",
+   "author": "draftsman (artist): Leo Wolf (mentioned on object), Germany",
+   "year": 1813,
+   "use": "website",
+   "w": 1600,
+   "h": 1365,
+   "kb": 409,
+   "status": "open"
+  },
+  {
    "key": "rijks-200130639-retour-de-russie-terugkeer-uit-rusland",
    "file": "data/research/v35/pictures/rijks-200130639-retour-de-russie-terugkeer-uit-rusland.jpg",
    "used": [
@@ -3953,6 +4758,25 @@
    "status": "open"
   },
   {
+   "key": "rijks-200162160-portret-van-karel-xiv-johan-als-kroonprin",
+   "file": "data/research/v35/pictures/rijks-200162160-portret-van-karel-xiv-johan-als-kroonprin.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:p4-eve"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/200162160",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/ZBzLM/full/max/0/default.jpg",
+   "title": "Portret van Karel XIV Johan als kroonprins van Zweden",
+   "author": "prentmaker: Friedrich Wilhelm Bollinger (vermeld op object), Berlijn",
+   "year": 1810,
+   "use": "website",
+   "w": 1149,
+   "h": 1600,
+   "kb": 288,
+   "status": "open"
+  },
+  {
    "key": "rijks-200176302-slag-bij-trafalgar-met-de-dood-van-horat",
    "file": "data/research/v35/pictures/rijks-200176302-slag-bij-trafalgar-met-de-dood-van-horat.jpg",
    "used": [
@@ -3971,6 +4795,44 @@
    "w": 2000,
    "h": 1661,
    "kb": 530,
+   "status": "open"
+  },
+  {
+   "key": "rijks-200177565-gezicht-op-het-kasteel-van-vincennes",
+   "file": "data/research/v35/pictures/rijks-200177565-gezicht-op-het-kasteel-van-vincennes.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-enghien-1804"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/200177565",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/MXdDr/full/max/0/default.jpg",
+   "title": "Gezicht op het Kasteel van Vincennes",
+   "author": "prentmaker: François Louis Couché (vermeld op object)",
+   "year": 1818,
+   "use": "website",
+   "w": 1385,
+   "h": 954,
+   "kb": 387,
+   "status": "open"
+  },
+  {
+   "key": "rijks-200188931-portret-van-peter-friedrich-ludwig-von-o",
+   "file": "data/research/v35/pictures/rijks-200188931-portret-van-peter-friedrich-ludwig-von-o.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-oldenburg-1811"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/200188931",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/EvRCC/full/max/0/default.jpg",
+   "title": "Portret van Peter Friedrich Ludwig von Oldenburg",
+   "author": "prentmaker: Tobias Falke (vermeld op object)",
+   "year": 1800,
+   "use": "website",
+   "w": 961,
+   "h": 1600,
+   "kb": 287,
    "status": "open"
   },
   {
@@ -4018,6 +4880,25 @@
    "status": "open"
   },
   {
+   "key": "rijks-20026451-gezicht-op-constantinopel-en-het-serail",
+   "file": "data/research/v35/pictures/rijks-20026451-gezicht-op-constantinopel-en-het-serail.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-turkey-1806"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/20026451",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/mszVV/full/max/0/default.jpg",
+   "title": "Gezicht op Constantinopel en het Serail vanuit de Zweedse ambassade te Pera",
+   "author": "painter: Antoine van der Steen, Istanboel",
+   "year": 1770,
+   "use": "website",
+   "w": 1600,
+   "h": 667,
+   "kb": 128,
+   "status": "open"
+  },
+  {
    "key": "rijks-200266295-portret-van-alexander-i-tsaar-van-ruslan",
    "file": "data/research/v35/pictures/rijks-200266295-portret-van-alexander-i-tsaar-van-ruslan.jpg",
    "used": [
@@ -4062,6 +4943,25 @@
    "status": "open"
   },
   {
+   "key": "rijks-200306356-portret-van-jean-baptiste-jules-bernadotte",
+   "file": "data/research/v35/pictures/rijks-200306356-portret-van-jean-baptiste-jules-bernadotte.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-grossbeeren-1813"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/200306356",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/scGXs/full/max/0/default.jpg",
+   "title": "Portret van de Franse militair Jean-Baptiste Jules Bernadotte",
+   "author": "prentmaker: Ludwig Gottlieb Portman (vermeld op object), Amsterdam",
+   "year": 1806,
+   "use": "website",
+   "w": 955,
+   "h": 1600,
+   "kb": 406,
+   "status": "open"
+  },
+  {
    "key": "rijks-200307633-terugtocht-van-een-bataljon-bij-waterloo",
    "file": "data/research/v35/pictures/rijks-200307633-terugtocht-van-een-bataljon-bij-waterloo.jpg",
    "used": [
@@ -4080,6 +4980,25 @@
    "w": 2000,
    "h": 1326,
    "kb": 318,
+   "status": "open"
+  },
+  {
+   "key": "rijks-200333465-gezicht-op-het-birzhevaya-ploshchad",
+   "file": "data/research/v35/pictures/rijks-200333465-gezicht-op-het-birzhevaya-ploshchad.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → ch:p4-eve"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/200333465",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/VNNXd/full/max/0/default.jpg",
+   "title": "Gezicht op het Birzhevaya Ploshchad in Sint-Petersburg",
+   "author": "fotograaf: Albert Felisch (vermeld op object), Sint-Petersburg",
+   "year": 1865,
+   "use": "website",
+   "w": 1600,
+   "h": 812,
+   "kb": 199,
    "status": "open"
   },
   {
@@ -4146,6 +5065,25 @@
    "status": "open"
   },
   {
+   "key": "rijks-200445900-gezicht-op-de-stad-warschau-aan-de-wisla",
+   "file": "data/research/v35/pictures/rijks-200445900-gezicht-op-de-stad-warschau-aan-de-wisla.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-warsaw-1813"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/200445900",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/IJLwe/full/max/0/default.jpg",
+   "title": "Gezicht op de stad Warschau aan de rivier de Wisla",
+   "author": "publisher: Louis-Joseph Mondhare (mentioned on object), Paris",
+   "year": 1759,
+   "use": "website",
+   "w": 1600,
+   "h": 1061,
+   "kb": 282,
+   "status": "open"
+  },
+  {
    "key": "rijks-200466187-de-inneming-en-verbranding-van-moscou-la",
    "file": "data/research/v35/pictures/rijks-200466187-de-inneming-en-verbranding-van-moscou-la.jpg",
    "used": [
@@ -4186,6 +5124,25 @@
    "w": 2000,
    "h": 1391,
    "kb": 274,
+   "status": "open"
+  },
+  {
+   "key": "rijks-200519169-les-allies-a-paris-en-1815-l-aimable-pruss",
+   "file": "data/research/v35/pictures/rijks-200519169-les-allies-a-paris-en-1815-l-aimable-pruss.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-paris-1815"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/200519169",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/LSPxI/full/max/0/default.jpg",
+   "title": "Les Alliés à Paris en 1815 : L'Aimable Prussien",
+   "author": "publisher: Basset (mentioned on object)",
+   "year": 1815,
+   "use": "website",
+   "w": 1074,
+   "h": 1600,
+   "kb": 254,
    "status": "open"
   },
   {
@@ -4251,6 +5208,25 @@
    "w": 1555,
    "h": 2000,
    "kb": 429,
+   "status": "open"
+  },
+  {
+   "key": "rijks-200729389-gezicht-op-het-lazienki-park-te-warschau",
+   "file": "data/research/v35/pictures/rijks-200729389-gezicht-op-het-lazienki-park-te-warschau.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-poland-charter-1815"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/200729389",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/sHwDH/full/max/0/default.jpg",
+   "title": "Gezicht op het Lazienki Park, te Warschau",
+   "author": "publisher: J.H. Laarman (mentioned on object), Amsterdam",
+   "year": 1847,
+   "use": "website",
+   "w": 1600,
+   "h": 1069,
+   "kb": 463,
    "status": "open"
   },
   {
