@@ -2,7 +2,7 @@
    source, edition, page and V/S/U is one touch away under «Источник +» (owner's rule of 8 Dec 2026). The bar is one thin line at
    the foot; the scene keeps the screen. Every control is a button a finger can hit (44 px). */
 
-import type { Lens, RoomItem, RoomScene, Sourced } from '../../types/sandbox';
+import type { Figure, Lens, RoomItem, RoomScene, Sourced } from '../../types/sandbox';
 import { LENSES, LENS_NAMES } from '../../types/sandbox';
 import type { Horizon, SandboxState } from '../../core/sandbox';
 import { eggsFound, questStep } from '../../core/sandbox';
@@ -181,7 +181,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
   host.append(root);
 
   let current: SandboxState = { space: scene.spaces[0]!.id, lens: '', horizon: 'then', hour: null, acts: {}, looked: [] };
-  let held = '', showing: '' | 'item' | 'same' | 'sources' | 'keys' | 'horizon' = '';
+  let held = '', showing: '' | 'item' | 'same' | 'sources' | 'keys' | 'horizon' | 'figure' = '';
   const seenEggs = new Set<string>();
 
   function close() { showing = ''; sheet.hidden = true; sheet.replaceChildren(); }
@@ -396,6 +396,18 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       alt.hidden = h === null;
       if (h !== null) { const t = `↑ ${Math.round(h)} м`; if (alt.textContent !== t) alt.textContent = t; }
     },
+    /** A figure of the scene was touched: who it is in a line or two, and on what ground under «Источник +» (the document, the
+     *  witness, the iconography its dress was checked against). The scene and its clock go on. */
+    showFigure(f: Figure) {
+      if (held) return;
+      showing = 'figure';
+      sheet.replaceChildren();
+      sheet.hidden = false;
+      sheet.dataset.figure = f.id;
+      sheet.append(header('Кто это', () => { delete sheet.dataset.figure; close(); }), el('p', 'rm-cap', f.note.text), more(f.note));
+    },
+    /** the touch fell on no one: a figure's card is put away (any other sheet stays) */
+    hideFigure() { if (showing === 'figure') { delete sheet.dataset.figure; close(); } },
     get open() { return !sheet.hidden; },
   };
 }

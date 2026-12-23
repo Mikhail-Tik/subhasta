@@ -12,7 +12,7 @@
 
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import type { RoomScene } from '../../types/sandbox';
+import type { Figure, RoomScene } from '../../types/sandbox';
 import { act, look, readState, writeState, glow, type SandboxState } from '../../core/sandbox';
 import { declination } from '../../core/sun';
 import { openAir } from '../shared/daylight';
@@ -24,6 +24,7 @@ import { EYE, roomCamera, spring, type Bounds } from './camera';
 import { createRoomSound } from './sound';
 import { roomUi, type Stop } from './ui';
 import { buildPeople } from './people';
+import { figureAt } from './who';
 import { buildShafts, buildSky, buildSkyline, panesOf } from './atmosphere';
 import { buildNooks } from './nooks';
 import { surfaceSize } from './surfaces';
@@ -568,10 +569,24 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     const hit = ray.intersectObjects(meshes, false)[0];
     return hit && hit.distance < 9 ? String(hit.object.userData.item) : '';
   };
+  /* the people of the scene answer a touch too (who.ts): a click on a figure opens its card — who it is and on what ground — and
+     the scene's clock runs on. A figure is seen as the scene draws it (its own space, or any outdoor space from outdoors) and
+     not through a wall. */
+  const seenNow = (f: Figure): boolean => f.space === state.space || (spaceOf(state.space).kind !== 'interior' && spaceOf(f.space).kind !== 'interior');
+  const whoAt = (e: PointerEvent, walls: boolean): Figure | null => {
+    const all = data.people;
+    if (!all?.length) return null;
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const wall = walls ? ray.intersectObjects(fabric.group.children, false)[0] : undefined;
+    return figureAt(all, seconds, ray.ray.origin, ray.ray.direction, seenNow, undefined, 16, wall ? wall.distance + 0.25 : Infinity)?.figure ?? null;
+  };
+  let hoverWho = false;
   canvas.addEventListener('pointermove', (e) => {
     if (e.buttons) return;
-    const id = pick(e);
-    if (id !== hover) { hover = id; canvas.style.cursor = id ? 'pointer' : ''; applyThings(); }
+    const id = pick(e), who = !id && !holding && !!whoAt(e, false);
+    if (id !== hover || who !== hoverWho) { const was = hover; hover = id; hoverWho = who; canvas.style.cursor = id || who ? 'pointer' : ''; if (id !== was) applyThings(); }
   }, { signal });
   const floorHit = (e: PointerEvent): THREE.Vector3 | null => {
     const r = canvas.getBoundingClientRect();
@@ -593,12 +608,18 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     const id = pick(e);
     if (id && id !== holding) take(id);
     else if (!id && holding) { holding = ''; eye.release(); commit(state, false); }
-    else if (!id && !holding) { const p = floorHit(e); if (p) eye.goTo(p.x, p.z); }
+    else if (!id && !holding) {
+      /* a figure under the touch: its card, and the eye stays where it is; the floor: the eye walks there */
+      const who = whoAt(e, true);
+      if (who) { ui.showFigure(who); dirty = true; }
+      else { ui.hideFigure(); const p = floorHit(e); if (p) eye.goTo(p.x, p.z); }
+    }
   }, { signal });
   window.addEventListener('keydown', (e) => {
     if ((e.target as Element)?.closest?.('input,select,textarea,dialog,[contenteditable]')) return;
     if (e.key === 'Escape' && inHand) { putBack(); ui.show(state, holding, inHand); return; }
     if (e.key === 'Escape' && holding) { holding = ''; eye.release(); commit(state, false); }
+    else if (e.key === 'Escape') ui.hideFigure();
     if (e.code === 'KeyF' && !e.ctrlKey && !e.metaKey && !holding) { const up = eye.toggleFly(); ui.setFlying(up); dirty = true; }
     /* E: the thing one looks at goes into the hand, and back (the author's choice of 22 Dec; H is the projector's key everywhere) */
     if (e.code === 'KeyE' && !e.ctrlKey && !e.metaKey && holding) { if (inHand) putBack(); else toHand(); ui.show(state, holding, inHand); }

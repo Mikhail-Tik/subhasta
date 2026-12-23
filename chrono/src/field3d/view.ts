@@ -2189,8 +2189,9 @@ export class FieldView {
         this.bat.placing = false; this.layer.classList.remove('cg-g-placing');
         return;
       }
-      /* the clock held: a touch looks at the figure under it (field3d/army.ts) */
-      const carded = this.rate === 0 && this.inspect(e);
+      /* a touch looks at the figure under it (field3d/army.ts) — whether the clock is held or runs: the card says who he is and
+         on what ground at the second of the touch, and the battle goes on */
+      const carded = this.inspect(e);
       /* a double tap (or a double click) on the ground: stand there at the eye's height */
       if (d.pan) return;
       const t = this.lastTap;
