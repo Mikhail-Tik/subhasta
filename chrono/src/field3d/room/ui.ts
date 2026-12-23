@@ -218,6 +218,11 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
   let shields: { l: number; t: number; r: number; b: number }[] = [], shieldAge = 0;
   /* the bar's height (one row or two) keeps the line of the first seconds just above it */
   if (typeof ResizeObserver === 'function') new ResizeObserver(() => root.style.setProperty('--bar-h', `${bar.offsetHeight}px`)).observe(bar);
+  /* a scene of many rooms (the Ipatiev house: six) would set its bar in two rows on a wide screen: the bar tightens its buttons
+     first, and wraps only when even that does not fit (board A-18) */
+  const fit = () => { delete bar.dataset.dense; if (bar.offsetHeight > 60) bar.dataset.dense = ''; };
+  requestAnimationFrame(fit);
+  if (typeof ResizeObserver === 'function') new ResizeObserver(() => requestAnimationFrame(fit)).observe(root);
   host.append(root);
 
   let current: SandboxState = { space: scene.spaces[0]!.id, lens: '', horizon: 'then', hour: null, acts: {}, looked: [] };
