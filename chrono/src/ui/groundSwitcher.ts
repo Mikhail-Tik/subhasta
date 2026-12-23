@@ -95,13 +95,14 @@ export function groundSwitcher(host: HTMLElement, routes: GroundRoute[], bundles
     epochs.replaceChildren();
     epochs.hidden = years.length < 2;
     if (years.length >= 2) {
-      const place = routes.find(r => r.id === id)!.place!;
+      /* the city under each name its row has known, oldest first («Петербург · Петроград», board A-16) */
+      const place = [...new Set(years.map(r => r.place!))].join(' · ');
       epochs.setAttribute('aria-label', `${place}: эпохи`);
       const name = document.createElement('span');
       name.textContent = place;
       epochs.append(name);
       for (const r of years) {
-        const b = button(epochs, yearOf(r.year), `${place} · ${yearOf(r.year)} · ${r.title}`, () => { fold(false); choose(r); });
+        const b = button(epochs, yearOf(r.year), `${r.place} · ${yearOf(r.year)} · ${r.title}`, () => { fold(false); choose(r); });
         b.setAttribute('aria-pressed', String(r.id === id));
         b.dataset.ground = r.id;
       }
