@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v170 — 23 Dec 2026: the relief round Sävar** (claude-code; D-37; code effb1b77, docs bc27fb4f). The places are in `data/globe/places-epoch.json`; `tools/globe_fine.py --levels 5,6 --missing` cut 15 tiles of level 5 and 9 of level 6 round them.
 - **v169 (23 Dec 2026): ChronoGlobe — L-48, the shores of the 1:1 scenes** (codex-opus; code `6cdab169`, docs `7a4e5282`).
   The rivers were canals drawn along a ruler and sand, grass and earth met in straight lines with square corners. New `field3d/room/shore.ts`: banks
   with bays and points that go down into the water with a wet rim (Kyiv, Novgorod), grounds that run into one another in tongues, the Nara and the
