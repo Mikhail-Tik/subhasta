@@ -2040,7 +2040,7 @@
 - accept: `drawing.plume` заполнен по тому же листу; на поле у казаков Карпова султан.
 
 ### C-22 P1 Проверка текстов и источников фильма революции (те же правила, что у 1812 года)
-- status: open — находки для потока «Эпоха революции в России» (его файлы, правит он); проверка Claude, поток C, 23 дек 2026, `checkEra(release)` и обход строк экрана
+- status: done · 9cb1996d (сборка 1fa5ab78) — латиница ушла с экрана (подлинное имя в `nameOriginal`, заметки о переводе — в ссылке на страницу), заметки «не сверены» и «в прочитанных изданиях» убраны с экрана, Либкнехт и Бедекер помечены `later`; сторож `tests/revolution-screen.test.ts`; `checkEra(release)` даёт только правило трёх, семь открытых ячеек названы в `tests/revolution.test.ts`
 - files: `chrono/src/data/eras/revolution-1917/**`, `data/research/v90/raw/**` (владелец — поток R)
 - evidence:
   1. Правило трёх: 15 пробелов «регион × глава» (moscow в 2-1905, 7-october, 8-brest; petersburg в 1-japan; r-10, r-12, r-14, r-15, r-17, r-18 …) — известны R-7, `not_found` в `G.json`.
@@ -3261,7 +3261,7 @@
 - files: `data/research/v90/people.json`, генератор, выходы
 
 ### R-7 «В это же время»: сетка синхронии и правило трёх
-- status: claimed · 17 из 32 ячеек «регион × глава» закрыты (97321c9d); остальные — в `data/research/v90/raw/G.json`, `not_found`
+- status: claimed · 25 из 32 ячеек «регион × глава» закрыты (97321c9d, затем голоса H в 9cb1996d); семь открытых названы поимённо в `tests/revolution.test.ts` (Москва 1905, Цюрих и Берн 1917, Тобольск и Екатеринбург 1918, Омск, Владивосток); что искали и не нашли — `not_found` в `raw/G.json` и `raw/H.json`
 - owner: Claude · поток «Эпоха революции в России» · 2026-12-23 UTC
 - files: `data/research/v90/synchrony.json`, генератор, выходы
 
@@ -3271,7 +3271,7 @@
 - files: `data/research/v90/life.json`, генератор, выходы
 
 ### R-9 Сцены 1:1 эпохи: псковский вагон 2 (15) марта 1917, Финляндский вокзал, хлебная очередь, Зимний, дом Ипатьева
-- status: claimed · в main пять сцен: pskov-1917 (0aa422db), vyborg-bread-1917, finland-station-1917, winter-palace-1917, ipatiev-1918 (docs 4036ec8d)
+- status: claimed · в main восемь сцен: pskov-1917 (0aa422db), vyborg-bread-1917, finland-station-1917, winter-palace-1917, ipatiev-1918 (docs 4036ec8d); khodynka-1896, bloody-sunday-1905, tauride-duma-1906 (docs 1fa5ab78). Для полосы P: в «Таврическом дворце» стоят Муромцев, Петрункевич, Фриш, Икскуль, Коковцов, Короленко (id по сцене) — записей облика у них пока нет
 - owner: Claude · поток «Эпоха революции в России» · 2026-12-23 UTC
 - files: новые файлы в `chrono/src/data/eras/timemachine/`, строки в `timemachine/index.ts` и `data/eras/index.ts`
 - branch: `claude/R-9-pskov` (первая сцена: салон-вагон царского поезда, Псков, 2 (15) марта 1917 г.)

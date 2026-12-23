@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+
+### 23 Dec 2026 — lane R third pass: Khodynka, Bloody Sunday, the First Duma in 1:1; rule of three 25/32; C-22 (9cb1996d, docs 1fa5ab78)
+- Three new 1:1 scenes of the revolution film, each also a secondary door in the 1812 film: `khodynka-1896` (dawn of 18 (30) May 1896, the camp before the buffets; no crush shown, Witte's «около двух тысяч» in the quest's end), `bloody-sunday-1905` (11:35, the procession at the Narva gate before the volley; 32 figures, the discrepant death tolls in the end and in gaps), `tauride-duma-1906` (6 p.m., the election of Muromtsev; five spaces from the hall to Shpalernaya). Bundle «Путь к революции» in year order, 13 scenes.
+- `raw/H.json`: 20 voices; the rule of three now holds in 25 of 32 cells; the 7 open ones are named in `tests/revolution.test.ts`.
+- C-22: the generator moves translation notes from a voice's context to its citation, Latin names to `nameOriginal`, readers' notes off born/died/names; voices may carry `later` and `precision`. New guard `tests/revolution-screen.test.ts`.
+- Scene notes after lane P: Pskov names its four likenesses; Tauride, Winter Palace and Vyborg say whose faces are their own. Nothing removed.
+
 - **F-26 (23 Dec 2026): the five new scenes of the revolution checked in the frame; a scene that stands alone is given the way on
   (BOARD F-26; codex-fable).** `7fb945af`, docs `69e40e3a`. **The check** (a browser at 1920×1080; the table is in BOARD F-26): «Отречение
   во Пскове», «Хлебный хвост», «Финляндский вокзал», «Зимний дворец: Малая столовая», «Дом особого назначения» — each is entered
