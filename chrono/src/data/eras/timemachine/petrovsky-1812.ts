@@ -456,14 +456,14 @@ export const petrovsky1812: RoomScene = {
     { id: 'berthier', space: 'court', dress: 'fr-general', pose: 'talk', at: [1.0, 2.9], turn: facing([1.0, 2.9], [2.3, 1.4]), height: 1.7,
       note: ours('Генерал штаба обращается к императору.', STAFF + 'Сегюр называет в эти дни Бертье и Бессьера (с. 56); кто это, сцена не утверждает.', at('musee-general', 'Inv. Ca 14; P 601.1'), at('segur-1826', 't. II, p. 56')) },
     { id: 'general-2', space: 'court', dress: 'fr-general', pose: 'stand', at: [4.6, 0.6], turn: facing([4.6, 0.6], TOWN), height: 1.76,
-      note: ours('Генерал смотрит на город.', STAFF, at('musee-general', 'Inv. Ca 14; P 601.1')) },
+      note: ours('Генерал смотрит на горящую Москву.', STAFF, at('musee-general', 'Inv. Ca 14; P 601.1')) },
     ...Array.from({ length: 8 }, (_, i) => ({
       id: `guard-${i + 1}`, space: 'court', dress: 'fr-guard-grenadier' as const, pose: 'stand' as const,
       at: [-1.8 + i * 1.15, -6.6 - i * 1.0] as [number, number], turn: facing([-1.8 + i * 1.15, -6.6 - i * 1.0], TOWN) + ((i * 37) % 7) - 3,
       height: 1.74 + ((i * 13) % 5) * 0.02, note: ours(GUARD_WHO[i]!, GUARD + 'Чем занят каждый — наше допущение.', ...GUARD_AT()),
     })),
     { id: 'sentry', space: 'court', dress: 'fr-guard-grenadier', pose: 'walk', at: [-12, 9], path: [[-12, 9], [10, 12]], height: 1.76,
-      note: ours('Часовой обходит двор.', GUARD, ...GUARD_AT()) },
+      note: ours('Часовой обходит двор дворца, где ночует император.', GUARD, ...GUARD_AT()) },
     /* the refugees on the road at daybreak: two men in the shafts, one pushing behind, one resting with his bundle (Labaume, p. 214) */
     ...([[2.7, -0.42], [2.7, 0.42], [-1.9, 0]] as [number, number][]).map(([d, side], i) => {
       const [x, z] = ahead(d, side);
@@ -474,11 +474,11 @@ export const petrovsky1812: RoomScene = {
     /* «мужчины и даже женщины сами тащили телеги» (Labaume, p. 214): a woman pushing beside the man behind the cart, and one walking
        beside it with her baby */
     { id: 'refugee-5', space: 'court', dress: 'rus-woman', pose: 'work', at: ahead(-1.9, 0.62), turn: CART_TURN, height: 1.6, palette: [0x7a6a58, 0x5a3a30, 0xcfc4ae],
-      note: once('Погорелица толкает телегу.', WOMAN + '«Мужчины и даже женщины сами тащили телеги» — Э. Лабом, с. 214, перевод редакции.', at('labaume-1814', 'p. 214')) },
+      note: once('Погорелица толкает телегу вместе с мужчиной.', WOMAN + '«Мужчины и даже женщины сами тащили телеги» — Э. Лабом, с. 214, перевод редакции.', at('labaume-1814', 'p. 214')) },
     { id: 'refugee-6', space: 'court', dress: 'rus-woman', pose: 'carry', holds: 'infant', at: ahead(0.6, 1.7), turn: CART_TURN + 6, height: 1.58, palette: [0x8a7a62, 0x6a3a2e, 0xd6ccb6],
       note: ours('Погорелица с младенцем идёт за телегой.', WOMAN + 'Женщины среди погорельцев на дороге — у Лабома: «мужчины и даже женщины сами тащили телеги» (с. 214, перевод редакции); младенец на руках — наше допущение.', at('labaume-1814', 'p. 214')) },
     { id: 'refugee-4', space: 'court', dress: 'peasant-18c', pose: 'carry', holds: 'bundle', at: ahead(-3.1, 2.7), turn: CART_TURN - 140, height: 1.7,
-      note: once('Погорелец с узлом.', REFUGEE + '«Без крова, без помощи эти несчастные бродили по полям, укрывались в лесах» — Э. Лабом, с. 214, перевод редакции.', at('labaume-1814', 'p. 214')) },
+      note: once('Погорелец с узлом: всё, что осталось от дома.', REFUGEE + '«Без крова, без помощи эти несчастные бродили по полям, укрывались в лесах» — Э. Лабом, с. 214, перевод редакции.', at('labaume-1814', 'p. 214')) },
     { id: 'seller', space: 'court', dress: 'fr-guard-grenadier', pose: 'talk', at: ahead(-3.4, 4.0), turn: facing(ahead(-3.4, 4.0), ahead(-3.1, 2.7)), height: 1.75,
       note: once('Солдат продаёт погорельцу его же добро.', FIGURE + 'Победители Москвы «продавали у них на глазах вещи, взятые из их же домов» — Э. Лабом, с. 214, перевод редакции. Продавцами у Лабома были солдаты IV корпуса; мундир гренадера гвардии здесь — приближение.', at('labaume-1814', 'p. 214'), ...GUARD_AT()) },
     /* soldiers at their fire by the drum laid as a table */

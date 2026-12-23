@@ -402,7 +402,7 @@ export const tarutino1812: RoomScene = {
       note: ours('Часовые у избы главнокомандующего.', SOLDIER + 'Часовые у дверей фельдмаршала — у Михайловского-Данилевского (ч. 3, с. 127); их места наши.', SOLDIER_AT(), MD('127')) })),
     /* the militia at the fire with the kettle */
     { id: 'cook', space: 'street', dress: 'militia-1812', pose: 'work', at: [FIRE.x + 1.0, FIRE.z - 0.5], turn: facing([FIRE.x + 1.0, FIRE.z - 0.5], [FIRE.x, FIRE.z]), height: 1.7, palette: KAFTAN,
-      note: ours('Ополченец мешает кашу.', MILITIA, MILITIA_AT(), MD('77')) },
+      note: ours('Ополченец мешает кашу с мясом в солдатском котле.', MILITIA, MILITIA_AT(), MD('77')) },
     { id: 'militia-1', space: 'street', dress: 'militia-1812', pose: 'sit', at: [FIRE.x - 0.4, FIRE.z + 2.0], turn: 180, height: 1.68, palette: ARMYAK,
       note: ours('Ополченец в армяке у огня.', MILITIA, MILITIA_AT()) },
     { id: 'militia-2', space: 'street', dress: 'militia-1812', pose: 'sit', at: [FIRE.x + 0.4, FIRE.z + 2.0], turn: 185, height: 1.74, palette: KAFTAN,
