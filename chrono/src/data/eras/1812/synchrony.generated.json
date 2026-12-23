@@ -267,6 +267,46 @@
   ]
  },
  {
+  "id": "napoleon-jaffa-hideous-1799",
+  "chapterId": "roots",
+  "date": {
+   "start": "1799-03-13",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "report",
+  "headline": "Яффа: Бонапарт — Директории о взятом штурмом городе",
+  "context": "13 марта 1799 года, Яффа, через 12 дней после штурма Корфу. Бонапарт докладывает в Париж о походе в Сирию: 7 марта город взят приступом. В том же письме — что 4000 солдат Джеззар-паши «преданы мечу».",
+  "excerpt": {
+   "text": "A cinq heures, nous étions maîtres de la ville, qui, pendant vingt-quatre heures, fut livrée au pillage et à toutes les horreurs de la guerre, qui jamais ne m’a paru aussi hideuse. … L’armée de la République est maîtresse de toute la Palestine.",
+   "lang": "fr",
+   "speaker": "Наполеон Бонапарт",
+   "addressee": "Директория",
+   "translation": {
+    "text": "В пять часов мы были хозяевами города, который на двадцать четыре часа был отдан на разграбление и всем ужасам войны — никогда ещё она не казалась мне столь отвратительной. … Армия Республики владеет всей Палестиной.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t5",
+   "citationDetail": "т. 5, № 4035, с. 359–362: «Quartier général, Jaffa, 23 ventôse an VII (13 mars 1799)»; выдержки — с. 361 и 362; хранение — Collection Napoléon (так в издании).",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Яффа",
+   "coord": {
+    "lat": 32.0546,
+    "lng": 34.7522
+   },
+   "modernName": "Яффо, Тель-Авив-Яффо"
+  },
+  "people": [
+   "napoleon"
+  ]
+ },
+ {
   "id": "rostopchin-thugut-assaults-1799",
   "chapterId": "roots",
   "date": {
@@ -307,6 +347,45 @@
   ]
  },
  {
+  "id": "napoleon-cairo-suez-india-1799",
+  "chapterId": "roots",
+  "date": {
+   "start": "1799-06-28",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "report",
+  "headline": "Каир: Бонапарт — о Суэцком канале и письмах в Индию",
+  "context": "28 июня 1799 года, Каир, через 9 дней после боя на Треббии. Бонапарт пишет Директории, что новее вестей от 8 февраля у него из Франции нет, и обещает карты Египта.",
+  "excerpt": {
+   "text": "Nos sollicitudes sont toutes en France. … Je vous enverrai incessamment le nivellement du canal de Suez, les cartes de toute l’Égypte, de ses canaux, et de la Syrie. Nous avons de fréquentes relations avec la Mecque et Moka. J’ai écrit plusieurs fois aux Indes, à l’île de France; j’en attends les réponses sous peu de jours.",
+   "lang": "fr",
+   "speaker": "Наполеон Бонапарт",
+   "addressee": "Директория",
+   "translation": {
+    "text": "Все наши заботы — о Франции. … Я пришлю вам в ближайшее время нивелировку Суэцкого канала, карты всего Египта, его каналов и Сирии. Мы часто сносимся с Меккой и Мохой. Я несколько раз писал в Индию, на остров Иль-де-Франс; ответов жду на днях.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t5",
+   "citationDetail": "т. 5, № 4225, с. 484–486: «Quartier général, au Caire, 10 messidor an VII (28 juin 1799)»; выдержка и слова о письмах из Франции — с. 485; хранение — Collection Napoléon (так в издании). Иль-де-Франс — ныне Маврикий.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Каир",
+   "coord": {
+    "lat": 30.0444,
+    "lng": 31.2357
+   }
+  },
+  "people": [
+   "napoleon"
+  ]
+ },
+ {
   "id": "rostopchin-korsakov-fear-1799",
   "chapterId": "roots",
   "date": {
@@ -344,6 +423,45 @@
   "people": [
    "rostopchin",
    "suvorov"
+  ]
+ },
+ {
+  "id": "napoleon-aix-cloak-boat-1799",
+  "chapterId": "roots",
+  "date": {
+   "start": "1799-10-10",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "letter",
+  "headline": "Экс: Бонапарт вернулся из Египта, узнав об Италии",
+  "context": "10 октября 1799 года, Экс-ан-Прованс, на другой день после высадки во Фрежюсе и через две недели после Чёртова моста. Бонапарт объясняет Директории, почему оставил армию в Египте.",
+  "excerpt": {
+   "text": "Je me procurai… les gazettes d’Angleterre jusqu’au 6 juin, par lesquelles je fus instruit des défaites de Jourdan, en Allemagne, et de Scherer, en Italie. Je partis sur-le-champ… Animé de ces sentiments, je me serais enveloppé dans mon manteau et serais parti sur une barque, si je n’eusse pas eu de frégates.",
+   "lang": "fr",
+   "speaker": "Наполеон Бонапарт",
+   "addressee": "Директория",
+   "translation": {
+    "text": "Я раздобыл… английские газеты по 6 июня, из которых узнал о поражениях Журдана в Германии и Шерера в Италии. Я тотчас отплыл… Движимый этими чувствами, я завернулся бы в плащ и уплыл бы на лодке, не будь у меня фрегатов.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t5",
+   "citationDetail": "т. 5, № 4382, с. 578–579: «Aix, 18 vendémiaire an VIII (10 octobre 1799)»; хранение — Archives de l’Empire (так в издании).",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Экс-ан-Прованс",
+   "coord": {
+    "lat": 43.5297,
+    "lng": 5.4474
+   }
+  },
+  "people": [
+   "napoleon"
   ]
  },
  {

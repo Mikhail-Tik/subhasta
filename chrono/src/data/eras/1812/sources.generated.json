@@ -1092,6 +1092,15 @@
   "host": "facsimile"
  },
  {
+  "id": "napoleon-corr-t5",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Наполеон I",
+  "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 5. Paris: H. Plon; J. Dumaine, 1860",
+  "year": 1860,
+  "url": "https://archive.org/details/correspondancede05napouoft",
+  "host": "facsimile"
+ },
+ {
   "id": "napoleon-corr-t7",
   "sourceType": "archival_doc",
   "authorOrInstitution": "Наполеон I",
