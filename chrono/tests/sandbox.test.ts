@@ -158,7 +158,7 @@ describe('the time machine’s scenes', async () => {
 
 describe('people and the air of a 1:1 scene (schema 2.5)', async () => {
   const { placeAt, DRESSES } = await import('../src/field3d/room/people');
-  const { shaftsOf, summitAngle } = await import('../src/field3d/room/atmosphere');
+  const { shaftsOf, summitAngle, buildSkyline } = await import('../src/field3d/room/atmosphere');
   it('walks a figure round its loop and back, the same at the same second', () => {
     const fig = { id: 'w', space: 'yard', dress: 'roman-tunic' as const, pose: 'walk' as const, at: [0, 0] as [number, number], path: [[10, 0]] as [number, number][],
       note: made('прохожий') };
@@ -180,6 +180,24 @@ describe('people and the air of a 1:1 scene (schema 2.5)', async () => {
   it('sees Ararat from Erebuni at about four degrees', () => {
     expect(summitAngle(5137 - 1000, 53)).toBeGreaterThan(3.8);
     expect(summitAngle(5137 - 1000, 53)).toBeLessThan(4.4);
+  });
+  it('lays the snow of a far mountain only over its snowline, the rock below it one colour (no white streaks down the slope)', () => {
+    const sky = buildSkyline([{ label: 'Масис', bearing: 200, distanceKm: 53, heightM: 4077, spread: 15, snow: true, note: made('гора') }])!;
+    const pos = sky.mesh.geometry.getAttribute('position'), col = sky.mesh.geometry.getAttribute('color');
+    let top = 0;
+    for (let i = 0; i < pos.count; i++) top = Math.max(top, pos.getY(i));
+    let rock = Infinity, snow = 0, low = 0, white = 0;
+    for (let i = 0; i < pos.count; i++) { rock = Math.min(rock, col.getX(i)); snow = Math.max(snow, col.getX(i)); }
+    expect(snow - rock).toBeGreaterThan(0.3);
+    /* the colour the triangle paints at its middle, against the height of that middle: white never reaches the lower half */
+    for (let i = 0; i < pos.count; i += 3) {
+      const y = (pos.getY(i) + pos.getY(i + 1) + pos.getY(i + 2)) / 3, c = (col.getX(i) + col.getX(i + 1) + col.getX(i + 2)) / 3;
+      if (y < top * 0.5) { low++; expect(c - rock).toBeLessThan(0.02); }
+      if (c > rock + 0.3) white++;
+    }
+    expect(low).toBeGreaterThan(30);
+    expect(white).toBeGreaterThan(10);
+    sky.dispose();
   });
   it('refuses a figure outside its space and a scene of another schema in a release', () => {
     const scene = fixture();

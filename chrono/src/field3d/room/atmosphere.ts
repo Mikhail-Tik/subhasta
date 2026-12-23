@@ -217,18 +217,26 @@ export function buildSkyline(peaks: Skyline[], radius = 800) {
       const rough = 0.04 * Math.sin(k * 1.7 + p.bearing) + 0.03 * Math.sin(k * 4.3);
       return Math.max(0, top * (a + rough * a));
     };
+    /* B-36: a column from the foot to the ridge was two long thin triangles, and the snow's white at the ridge's vertex ran down the
+       whole of them — a slope in white streaks. Now a snowy massif is cut at its snowline (at 0.62 of the summit's height, broken
+       by a deterministic wobble): below it the rock in its haze, one colour; above it the snow, white from a little over the line */
+    const base = rock.clone().lerp(haze, 0.55), white = base.clone().lerp(snow, 0.85);
+    const line = (k: number) => top * (0.62 + 0.05 * Math.sin(k * 2.3 + p.bearing * 0.7) + 0.035 * Math.sin(k * 5.9 + 1.3));
     for (let k = 0; k < steps; k++) {
       const b0 = (p.bearing + (k / steps * 2 - 1) * p.spread) * D2R, b1 = (p.bearing + ((k + 1) / steps * 2 - 1) * p.spread) * D2R;
-      const e0 = ridge(k) * D2R, e1 = ridge(k + 1) * D2R;
-      const P = (b: number, e: number) => [Math.sin(b) * radius, Math.tan(e) * radius - 2, -Math.cos(b) * radius];
-      const quad = [P(b0, -0.6 * D2R), P(b1, -0.6 * D2R), P(b1, e1), P(b0, -0.6 * D2R), P(b1, e1), P(b0, e0)];
-      for (const q of quad) {
-        pos.push(q[0]!, q[1]!, q[2]!);
-        const rel = q[1]! / Math.max(1e-3, Math.tan(top * D2R) * radius);
-        const c = rock.clone().lerp(haze, 0.55);
-        if (p.snow && rel > 0.62) c.lerp(snow, Math.min(1, (rel - 0.62) * 4) * 0.85);
-        col.push(c.r, c.g, c.b);
-      }
+      const r0 = ridge(k), r1 = ridge(k + 1);
+      const P = (b: number, e: number) => [Math.sin(b) * radius, Math.tan(e * D2R) * radius - 2, -Math.cos(b) * radius];
+      const band = (lo0: number, lo1: number, hi0: number, hi1: number, cLo: THREE.Color, cHi: THREE.Color) => {
+        const v = [[P(b0, lo0), cLo], [P(b1, lo1), cLo], [P(b1, hi1), cHi], [P(b0, lo0), cLo], [P(b1, hi1), cHi], [P(b0, hi0), cHi]] as const;
+        for (const [q, c] of v) { pos.push(q[0]!, q[1]!, q[2]!); col.push(c.r, c.g, c.b); }
+      };
+      const s0 = Math.min(r0, line(k)), s1 = Math.min(r1, line(k + 1));
+      if (!p.snow || (r0 <= s0 + 1e-4 && r1 <= s1 + 1e-4)) { band(-0.6, -0.6, r0, r1, base, base); continue; }
+      band(-0.6, -0.6, s0, s1, base, base);
+      /* the snow: its own band over the line, white a little above it (the line's edge soft over a tenth of a degree) */
+      const w0 = Math.min(r0, s0 + 0.1), w1 = Math.min(r1, s1 + 0.1);
+      band(s0, s1, w0, w1, base, white);
+      if (r0 > w0 + 1e-4 || r1 > w1 + 1e-4) band(w0, w1, r0, r1, white, white);
     }
   }
   const g = new THREE.BufferGeometry();
