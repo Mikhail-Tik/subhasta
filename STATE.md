@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v145 (23 Dec 2026): ChronoGlobe — L-37, the foot soldier of the fields near the eye** (codex-opus; code `7317a3dd`, docs `2d3bff49`). Sleeves and legs were
+  pipes, the cross belts flat bars hung before the chest. The man is now one form (`shared/manform.ts`): trousers that fold at the knee, a sleeve in one
+  cloth over the elbow, hands with fingers round the stock, a head with a brow, a nose, lips and whiskers; belts, straps and lapels lie on the coat and go
+  over the shoulder. The kiver of 1812 has its hollow sides, grenade and cords; the French shako its lozenge plate. The hands are brought to the musket by a
+  two-bone arm (`armTo`, the same sum in TypeScript and in the shader), and each man has his own skin and hair. Mended on the way: one leg of every standing
+  man was thrown up beside his head, a levelled musket lay barrel down, townspeople and monks wore a soldier's belts. Triangles: near the eye 3 314 (3 368
+  before), middle 1 282 (1 440), far 287 (307). The cost on a real graphics card is not measured (D-11). `tests/foot.test.ts`; pictures
+  `audit/2026-12-22/img/l37-*.jpg`. Checks: tsc, vitest, pack, walk clean.
 - **v144 — 23 Dec 2026: three finds back on the globe** (claude-code; D-31; code 4fcfdaa9, docs cc126704). The guard of D-30 caught `main` red: C-18 had pushed three finds off the globe (the Kulm bulletin of 1813, Paris on 19 March 1814, New Orleans in 1815), because `tools/gen_finds_1812.py` gives each lesser chapter one find and earlier new voices took the place. They are back, the three of C-18 stay (85 finds), and the generator now keeps every find it has ever written: a chapter's limit counts only new ones. `kept.test.ts` green, tests 1283.
 - **23 Dec 2026: ChronoGlobe — schema 2.6 on the author's word, rule one «ничего не убираем», the scene's stamp (board C-18, C-19,
   lane «Тексты, источники и права», Claude).** The 1807 infantry tesak is its own weapon kind (`sidearm`) and stands on the shelf
