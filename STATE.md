@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v178 — 23 Dec 2026: «back» counts seconds of the scene** (claude-code; D-39; code 3a5e8e3b, docs 6a125639). `Clock.step(-1)` restarted the scene only past 0.004 of the whole film — about 10 s once the film reached 2533 s, so «back» from the middle of most scenes jumped to the scene before. It now restarts once more than 2 s of the scene have played, in the scene's own seconds, whatever the film's length. `hardening.test.ts` again steps back from the middle of every scene of 8 s and more. Tests 1728, walk clean.
 - **v177 — 23 Dec 2026: «О проекте» is read when it opens** (claude-code; D-38; code b0cc96fb, docs 8e940989). The panel's code (7 KB) was in the first screen though the panel is built only when opened; now it is a part of its own, read the first time «О проекте» opens, its place in the dock held by a waiting line. It opens and draws as before. First screen 1445 → 1438 KB. Tests 1728, walk clean.
 - **v176 (23 Dec 2026): ChronoGlobe — the frame grows evenly to ten scenes a chapter: Krusenstern sails, Holitsch, Sävar, the Elbe
   at Dresden, Hanau, Champaubert, Vienna hears of Elba (board N-49, N-50, lane «Ядро 1812 и параллели», Claude).** Code `aefa72c1`,
