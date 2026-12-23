@@ -12,11 +12,8 @@ const SERVICE = ['не сверен', 'в тексте не', 'на страни
 const ROMAN = /^[IVXLCDM]+$/;
 const latin = (s: string): string[] => (s.match(/[A-Za-zÀ-ÿ]{3,}/g) ?? []).filter((w) => !ROMAN.test(w));
 
-/** what lane R holds open (BOARD C-22), by file/id/field */
-const KNOWN = new Set([
-  'chronicle/1/text', 'chronicle/42/text', 'synchrony/31/context', 'synchrony/38/context', 'people/14/name', 'people/40/name',
-  'people/63/name', 'people/94/name', 'people/84/name', 'people/126/name', 'chapter/p0-capital/narrativeBeats/1/caption',
-]);
+/** what lane R holds open (BOARD C-22), by file/id/field: the 11 findings of 23 Dec were fixed by lane R the same day */
+const KNOWN = new Set<string>([]);
 
 interface Hit { at: string; text: string }
 function scan(at: string, x: unknown, out: Hit[]): void {
