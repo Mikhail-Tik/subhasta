@@ -2242,7 +2242,7 @@
   `tests/relief.test.ts` и `globe_fine.py --check` зелёные; ядро подключает сцену без других правок.
 
 ### D-28 P1 Проверка памяти в `walk` шатается: 73 МБ в одном прогоне, 45 в следующем
-- status: claimed
+- status: done · `3f8e3b6b` (сборка `77c10c5f`): три прогона части 1/3 подряд — 22, 22, 22 МБ; бюджет 40 МБ прежний
 - owner: Claude · поток «Скорость и код» · 2026-12-23 UTC
 - branch: `claude/D-28-heap-settle`
 - files: `chrono/tools/demo-walk.mjs` (только `heap()`)
