@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v192 — 24 Dec 2026: the 1:1 scenes' parts back in budget; the globe's picture read once** (claude-code; D-43; code 6594f231, docs 24766399). The part holding every 1:1 scene but 1812's had grown to 1465 KB (budget 1000) with the revolution's scenes: the revolution's road (1867–1916) and the revolution (1917–1922) are now parts of their own (`vite.config.ts`): 470 / 331 / 662 KB, 1812's 291; the heaviest part beside the page is 842 KB, 136 files in the preview (≤ 185). And the globe's level-0 picture is preloaded the way the globe now reads it (a fetch where createImageBitmap is, since D-42; an image where not): the image preload went unused and the picture came twice before the first frame, first screen with relief 1952 → 1687 KB (≤ 1800). `measure` every budget holds, walk clean.
 - **23 Dec 2026: ChronoGlobe — the ten new revolution 1:1 scenes looked over at 1920 and 390 (board A-20, lane A, Claude; docs `0ce8f8da`).**
   Layout clean at 1920. A 1:1 scene's date and hero line a step brighter over a light wall (Zurich). On a phone a city's row of epochs
   (Петербург · Петроград, eleven years) scrolls sideways inside the screen, opens on its own year, and the scene's title stands under it.
