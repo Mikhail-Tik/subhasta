@@ -114,14 +114,14 @@ export const SHAPES_PETROVSKY: Record<string, Shape> = {
       for (let i = 0; i < n; i++) {
         const u = rnd() * 2 - 1, v = rnd() * 2 - 1;
         if (u * u + v * v > 1) continue;
-        k.put(new THREE.SphereGeometry(1, 7, 5).scale(0.022 + rnd() * 0.016, 0.01 + rnd() * 0.008, 0.016 + rnd() * 0.01), rnd() < 0.55 ? a : b,
+        k.put(new THREE.SphereGeometry(1, 5, 3).scale(0.026 + rnd() * 0.018, 0.01 + rnd() * 0.008, 0.016 + rnd() * 0.01), rnd() < 0.55 ? a : b,
           [cx + u * rx, cy + lift * (1 - u * u - v * v) + rnd() * 0.004, cz + v * rz], [0, rnd() * Math.PI, 0]);
       }
     };
     /* a fox pelt: a soft long body covered in tufts, the bushy brush with its white tip */
     const fox = (x: number, y: number, z: number, turn: number) => k.group((g) => {
       g.put(new THREE.SphereGeometry(1, 16, 8).scale(0.2, 0.03, 0.08), FOX, [0, 0.02, 0]);
-      for (let i = 0; i < 26; i++) g.put(new THREE.SphereGeometry(1, 6, 4).scale(0.026, 0.012, 0.018), i % 3 ? FOX : 0xc98a4a, [-0.17 + (i % 13) * 0.028, 0.044 + (i % 2) * 0.004, (i < 13 ? -0.03 : 0.03)], [0, i * 0.7, 0]);
+      for (let i = 0; i < 26; i++) g.put(new THREE.SphereGeometry(1, 5, 3).scale(0.026, 0.012, 0.018), i % 3 ? FOX : 0xc98a4a, [-0.17 + (i % 13) * 0.028, 0.044 + (i % 2) * 0.004, (i < 13 ? -0.03 : 0.03)], [0, i * 0.7, 0]);
       for (let i = 0; i < 7; i++) g.put(new THREE.SphereGeometry(1, 8, 6).scale(0.045 - i * 0.003, 0.034 - i * 0.002, 0.04 - i * 0.002), i > 5 ? FOX_LIGHT : FOX, [-0.21 - i * 0.04, 0.03, 0.02 + i * 0.012]);
     }, [x, y, z], [0, turn, 0]);
     if (!s) {
@@ -138,7 +138,7 @@ export const SHAPES_PETROVSKY: Record<string, Shape> = {
     }
     /* spread open: the cloth face down, the fur lining up and thick, the sleeves out, the silk at the hem */
     k.put(new THREE.SphereGeometry(1, 20, 6).scale(0.46, 0.02, 0.5), PLUM, [0, 0.02, 0]);
-    tufts(0, 0.03, 0, 0.42, 0.46, 260, MARTEN, 0x7a5636, 0.018);
+    tufts(0, 0.03, 0, 0.42, 0.46, 150, MARTEN, 0x7a5636, 0.018);
     for (const x of [-1, 1]) { k.put(new THREE.SphereGeometry(1, 12, 6).scale(0.18, 0.04, 0.09), PLUM, [x * 0.56, 0.03, -0.3], [0, x * 0.25, 0]); tufts(x * 0.7, 0.05, -0.33, 0.05, 0.06, 14, MARTEN, 0x7a5636); }
     k.box(0.8, 0.006, 0.05, SILK, [0, 0.022, 0.48]);
     fox(0.62, 0.0, 0.46, 0.2);

@@ -272,7 +272,7 @@ export const SHAPES_TARUTINO: Record<string, Shape> = {
     const R = 0.13, wx = -0.22, wz = 0.04;
     if (!s) {
       k.put(new THREE.SphereGeometry(R, 22, 16).scale(1.2, 1, 1), RIND, [wx, top + R * 0.95, wz]);
-      for (let i = 0; i < 10; i++) k.arc(R * 1.005, 0.007, RIND_DARK, [wx, top + R * 0.95, wz], [0, (i * Math.PI) / 10, Math.PI / 2], Math.PI * 2, 4, 28);
+      for (let i = 0; i < 10; i++) k.arc(R * 1.005, 0.007, RIND_DARK, [wx, top + R * 0.95, wz], [0, (i * Math.PI) / 10, Math.PI / 2], Math.PI * 2, 3, 20);
       k.stick([wx - R * 1.2, top + R, wz], [wx - R * 1.2 - 0.03, top + R + 0.02, wz], 0.006, 0.004, STALK, 6);
     } else {
       /* cut: a half lying red side up, its pips, and a slice standing before it */
@@ -286,7 +286,7 @@ export const SHAPES_TARUTINO: Record<string, Shape> = {
     k.flat(0.16, 0.12, LEAF, [0.05, top + 0.002, 0.1], [0, 0.6, 0]);
     for (let i = 0; i < 22; i++) {
       const row = Math.floor(i / 5), r = 0.016;
-      k.ball(r, i % 3 ? GRAPE : GRAPE_BLOOM, [0.02 + row * 0.022, top + r + (i % 2) * 0.012, 0.07 + ((i % 5) - 2) * 0.02 * (1 - row * 0.18)]);
+      k.put(new THREE.SphereGeometry(r, 8, 6), i % 3 ? GRAPE : GRAPE_BLOOM, [0.02 + row * 0.022, top + r + (i % 2) * 0.012, 0.07 + ((i % 5) - 2) * 0.02 * (1 - row * 0.18)]);
     }
     k.stick([-0.01, top + 0.02, 0.07], [-0.05, top + 0.035, 0.06], 0.004, 0.003, STALK, 5);
     /* the pineapple: a gold ovoid set with its scales, the crown of stiff leaves */
