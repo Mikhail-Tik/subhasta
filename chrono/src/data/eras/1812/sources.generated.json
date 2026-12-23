@@ -655,6 +655,16 @@
   "note": "Орфография современная — так в издании."
  },
  {
+  "id": "derzhavin-works-1871-t6",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Г. Р. Державин; изд. Я. К. Грот",
+  "title": "Сочинения Державина с объяснительными примечаниями Я. Грота. Т. 6: Переписка (1794–1816) и «Записки». СПб.: Типография Императорской Академии наук, 1871",
+  "year": 1871,
+  "url": "https://archive.org/details/sochinenijaderzhavinat6perepiska179472",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. Письма датированы по старому стилю. Орфография издания дореформенная; в выдержках модернизирована (ъ, ѣ, і сняты), пунктуация издания сохранена."
+ },
+ {
   "id": "dnevniki-1990-volkonsky",
   "sourceType": "memoir",
   "authorOrInstitution": "Д. М. Волконский",
@@ -769,6 +779,16 @@
   "url": "https://archive.org/details/parliamentary-debates_november-1812-march-1813_24",
   "host": "facsimile",
   "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение). Ссылка — по столбцам издания."
+ },
+ {
+  "id": "joseph-memoires-t4",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Жозеф Бонапарт; изд. А. дю Касс",
+  "title": "Mémoires et correspondance politique et militaire du roi Joseph, publiés, annotés et mis en ordre par A. du Casse. T. 4. 2e éd. Paris: Perrotin, 1854",
+  "year": 1854,
+  "url": "https://archive.org/details/bub_gb_JSpCTsArELoC",
+  "host": "facsimile",
+  "note": "Постраничная копия (оцифровка Google) в Internet Archive. Дата и место письма — на полях страницы. Курсив выдержек — так в издании."
  },
  {
   "id": "jqa-memoirs-v2",

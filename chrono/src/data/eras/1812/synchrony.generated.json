@@ -334,6 +334,38 @@
   ]
  },
  {
+  "id": "derzhavin-zvanka-memoirs-1804",
+  "chapterId": "roots",
+  "date": {
+   "start": "1804-04-02",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "literature",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Петербург: Державин задумывает записки",
+  "context": "21 марта (2 апреля) 1804 года, Петербург. Державин, уже в отставке, пишет Капнисту: его сочинения вернулись из Англии ненапечатанными — там за виньеты к одному тому просили 12 000 рублей. Теперь гравёр-англичанин нанят здесь.",
+  "excerpt": {
+   "text": "Сочинения мои из Англии возвращены в первобытном состоянии, потому что к одному тому за виньеты просили там 12,000 рублей; то не по карману дорого, и для того здесь теперь прилагаю старание о напечатании их… Для истории моей, по твоему совету, буду стараться писать замечания или записки на Званке.",
+   "lang": "ru",
+   "speaker": "Г. Р. Державин",
+   "addressee": "В. В. Капнист"
+  },
+  "provenance": {
+   "sourceId": "derzhavin-works-1871-t6",
+   "citationDetail": "№ 949, с. 148–149: «Къ В. В. Капнисту. 21 марта 1804»; место в письме не названо — «здесь… гравера, приезжего сюда, англичанина» и «сбираемся весной ехать на Званку» (с. 148) говорят о Петербурге; примеч. 3 на с. 149: записки Державин напишет в 1812 году.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.94,
+    "lng": 30.31
+   }
+  }
+ },
+ {
   "id": "c10-maistre-traur-enghien-1804",
   "chapterId": "roots",
   "date": {
@@ -403,6 +435,41 @@
   },
   "people": [
    "napoleon"
+  ]
+ },
+ {
+  "id": "derzhavin-ozerov-oedipus-1804",
+  "chapterId": "roots",
+  "date": {
+   "start": "1804-12-07",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "arts",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Петербург: царь спрашивает Державина об «Эдипе в Афинах»",
+  "context": "25 ноября (7 декабря) 1804 года, Петербург, наутро после первого представления трагедии В. А. Озерова «Эдип в Афинах». Больной Державин пишет А. Н. Оленину, что сказал ему во дворце Александр I.",
+  "excerpt": {
+   "text": "Я был во дворце, и Государь Император, подошед ко мне, спрашивал, был ли я вчерась в театре и какова мне кажется трагедия? Я и прочие (другие) ответствовали, что очень хороша, и он отозвался, что непременно поедет ее смотреть; мы ответствовали, что Ваше Величество ободрите своим благоволением, которому подобного в России прежде не видали. Я рад, сказал.",
+   "lang": "ru",
+   "speaker": "Г. Р. Державин",
+   "addressee": "А. Н. Оленин"
+  },
+  "provenance": {
+   "sourceId": "derzhavin-works-1871-t6",
+   "citationDetail": "№ 967, с. 163–164: «Къ А. Н. Оленину. 25 ноября 1804», «Пятница, 25 ноября»; примеч. 1 на с. 163: письмо относится к первому представлению «Эдипа в Афинах»; о возвращении в Петербург — № 966 от 11 октября 1804, с. 163.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург, Зимний дворец",
+   "coord": {
+    "lat": 59.9399,
+    "lng": 30.3146
+   }
+  },
+  "people": [
+   "alexander-i"
   ]
  },
  {
@@ -1064,6 +1131,85 @@
     "lng": -5.9845
    }
   }
+ },
+ {
+  "id": "joseph-vitoria-no-spaniard-1808",
+  "chapterId": "finland",
+  "date": {
+   "start": "1808-07-12",
+   "precision": "day"
+  },
+  "regionId": "spain",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Витория: король Жозеф — «нет ни одного испанца за меня»",
+  "context": "12 июля 1808 года, Витория. Брат Наполеона Жозеф, только что провозглашённый королём Испании, едет в Мадрид и пишет императору: страна против него, а города в его тылу поднимутся, если не падёт Сарагоса.",
+  "excerpt": {
+   "text": "Personne n’a dit jusqu’ici toute la vérité à Votre Majesté. Le fait est qu’il n’y a pas un Espagnol qui se montre pour moi, excepté le petit nombre de personnes qui ont assisté à la junte, et qui voyagent avec moi. Les autres, arrivés ici et dans les autres villages avant moi, se sont cachés",
+   "lang": "fr",
+   "speaker": "Жозеф Бонапарт",
+   "addressee": "Наполеон I",
+   "translation": {
+    "text": "До сих пор никто не сказал Вашему Величеству всей правды. А правда в том, что нет ни одного испанца, который был бы за меня, кроме немногих, кто был в хунте и едет со мной. Остальные, приехавшие сюда и в другие селения раньше меня, попрятались",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "joseph-memoires-t4",
+   "citationDetail": "т. 4, с. 343: «Jos. à Nap. Vittoria, 12 juillet 1808» (на полях); выдержка — с. 343.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Витория",
+   "coord": {
+    "lat": 42.8467,
+    "lng": -2.6716
+   },
+   "modernName": "Витория-Гастейс"
+  },
+  "people": [
+   "napoleon"
+  ]
+ },
+ {
+  "id": "joseph-madrid-89-93-1808",
+  "chapterId": "finland",
+  "date": {
+   "start": "1808-07-26",
+   "precision": "day"
+  },
+  "regionId": "spain",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Мадрид: Жозеф — «Вы видели 89-й и 93-й»",
+  "context": "26 июля 1808 года, 11 часов вечера, Мадрид. О Байлене в письме ни слова — «у Дюпона против него 60 тысяч». Назавтра Жозеф напишет, что о корпусе Дюпона ходят самые дурные слухи.",
+  "excerpt": {
+   "text": "Je répète toujours la même chose à Votre Majesté: 50 mille hommes et 50 millions en trois mois ne seront pas de trop. La nation est unanime contre nous. Dupont a contre lui 60 mille hommes; Bessières, même aujourd’hui, 40 mille. Vous avez vu 89 et 93; il n’y a pas ici moins d’enthousiasme ni moins de rage.",
+   "lang": "fr",
+   "speaker": "Жозеф Бонапарт",
+   "addressee": "Наполеон I",
+   "translation": {
+    "text": "Повторяю Вашему Величеству всё то же: 50 тысяч человек и 50 миллионов за три месяца не будут лишними. Народ единодушно против нас. У Дюпона против него 60 тысяч; у Бессьера и сегодня 40 тысяч. Вы видели 89-й и 93-й; здесь не меньше воодушевления и не меньше ярости.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "joseph-memoires-t4",
+   "citationDetail": "т. 4, с. 385–386: «Jos. à Nap. Madrid, 26 juillet 1808 (11 heures du soir)» (на полях); выдержка — с. 386; письмо «Madrid, 27 juillet 1808» о слухах про корпус Дюпона — с. 386.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Мадрид",
+   "coord": {
+    "lat": 40.4168,
+    "lng": -3.7038
+   }
+  },
+  "people": [
+   "napoleon"
+  ]
  },
  {
   "id": "c10-erfurt-convention-art5-1808",
