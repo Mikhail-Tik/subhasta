@@ -2712,7 +2712,7 @@
   tsc, vitest 1183, pack, measure, walk чистые. В прологе одни правители ещё в 26 сценах — N-37.
 
 ### N-54 P2 «Москва»: Наполеон принимает Яковлева в тронном зале Кремля, 9 (21) сентября 1812, — и голос его сына Герцена
-- status: claimed
+- status: claimed · ветка запушена (`claude/N-54-yakovlev`, `f680794e`), тесты 1981 и сборка зелёные, measure — только строка D-43, идёт walk
 - owner: Claude · поток «Ядро 1812 и параллели» · 2026-12-23 UTC
 - branch: `claude/N-54-yakovlev`
 - files: `epoch_1789_1815.json` (сцена главы moscow, голос herzen-father-throne-hall-1812, издание herzen-byloe-1969), генераторы,
