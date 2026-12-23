@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v164 — 23 Dec 2026: the relief round Hamburg, Kassel and Frankfurt** (claude-code; D-35; code 9f2a993a, docs fa0d086d). The new scenes of 1813 (N-46: Tettenborn in Hamburg, Chernyshev in Kassel; N-48: Alexander in Frankfurt) have their places in `data/globe/places-epoch.json`, and `tools/globe_fine.py --levels 5,6 --missing` cut 1 tile of level 5 and 20 of level 6 round them. Tests 1583.
 - **R-9, R-3…R-7 (23 Dec 2026): four more 1:1 scenes of the revolution, and the film's chapters at eight scenes each (lane R,
   Claude).** `97321c9d` … `cbda8021`, docs `4036ec8d`. Scenes: «Выборгская сторона: хлебный хвост» (23 February (8 March)
   1917, morning: the queue, the bakery, the tram, the column of women; Shlyapnikov and the police summaries of the day),
