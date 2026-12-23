@@ -48,35 +48,47 @@ export function shoe(seg: number, which: readonly number[] | null): Spot[][] {
 
 /* ───────── the arm hanging: the shoulder at 1.41, the elbow at 1.12, the wrist at 0.9 ───────── */
 export const SLEEVE: readonly Ring[] = [
-  [1.452, 0.158, 0.002, 0.03, 0.036], [1.425, 0.18, 0.002, 0.053, 0.056], [1.365, 0.195, 0.002, 0.059, 0.062], [1.27, 0.206, 0.003, 0.052, 0.056], [1.165, 0.213, 0.005, 0.046, 0.05],
+  [1.45, 0.114, 0.003, 0.004, 0.02], [1.442, 0.145, 0.003, 0.037, 0.043], [1.415, 0.176, 0.002, 0.053, 0.056], [1.365, 0.195, 0.002, 0.059, 0.062], [1.27, 0.206, 0.003, 0.052, 0.056], [1.165, 0.213, 0.005, 0.046, 0.05],
   [1.08, 0.215, 0.002, 0.0455, 0.049], [1.0, 0.2145, -0.004, 0.042, 0.045], [0.93, 0.2135, -0.008, 0.037, 0.04],
 ];
 export const CUFF: readonly Ring[] = [[0.962, 0.214, -0.006, 0.0455, 0.0485], [0.888, 0.2125, -0.01, 0.0425, 0.0455], [0.89, 0.2125, -0.01, 0.024, 0.028]];
 export const PALM: readonly Ring[] = [[0.905, 0.2125, -0.01, 0.0215, 0.027], [0.868, 0.212, -0.012, 0.0185, 0.033], [0.838, 0.21, -0.014, 0.018, 0.036], [0.822, 0.206, -0.014, 0.013, 0.031]];
 
+/** The arm that brings a hand to a point `d` from the shoulder: the swing forward, the bend of the elbow, which stays behind, and the turn of
+ *  the whole arm — about the line of sight while it hangs (`low`), about the upright when it reaches forward. The same as `armTo` of
+ *  field3d/crowd.ts, which poses the ranks. */
+export function armTo(d: V3, side: 1 | -1, low: boolean): V3 {
+  const U = 0.291, F = 0.286, x0 = 0.012 * side, q = low ? d[1] : d[2], h = Math.sqrt(Math.max(1e-4, d[0] * d[0] + q * q - x0 * x0)), y = low ? -h : d[1], z = low ? d[2] : -h;
+  const D = Math.min(U + F - 0.004, Math.max(0.09, Math.hypot(y, z))), arc = (a: number, b: number, c: number): number => Math.acos(Math.min(1, Math.max(-1, (a * a + b * b - c * c) / (2 * a * b))));
+  return [Math.atan2(-z, -y) - arc(U, D, F), Math.PI - arc(U, F, D), Math.atan2(q, d[0]) - Math.atan2(-h, x0)];
+}
+
 /* ───────── the trunk in its coat: height, half-width, half-depth, the middle (from below, as `sling` and `plastron` read it) ───────── */
 export const MAN: [number, number, number, number][] = [
-  [0.84, 0.166, 0.128, 0.006], [0.92, 0.16, 0.12, 0.003], [0.99, 0.147, 0.107, -0.002], [1.08, 0.152, 0.112, -0.006], [1.2, 0.17, 0.124, -0.01], [1.31, 0.183, 0.124, -0.006], [1.385, 0.176, 0.104, 0.001], [1.432, 0.13, 0.08, 0.004], [1.466, 0.07, 0.068, 0.004],
+  [0.84, 0.166, 0.128, 0.006], [0.91, 0.163, 0.122, 0.003], [0.99, 0.147, 0.107, -0.002], [1.08, 0.152, 0.112, -0.006], [1.2, 0.17, 0.124, -0.01], [1.31, 0.183, 0.124, -0.006], [1.385, 0.176, 0.104, 0.001], [1.432, 0.13, 0.08, 0.004], [1.466, 0.07, 0.068, 0.004],
 ];
-/** One of the two tails behind the coat (the right): from the waist down over the seat, narrowing, its outer edge turned back with a fold. */
-export function tail(rows: number, cols: number, off = 0.012, from = 0, to = 1): Spot[][] {
+/** The seat of the breeches under the coat, between the thighs. */
+export const SEAT: [number, number, number, number][] = [[0.79, 0.02, 0.03, 0.012], [0.825, 0.09, 0.066, 0.01], [0.88, 0.148, 0.103, 0.006], [0.95, 0.15, 0.108, 0.0]];
+/** One of the two tails behind the coat (the right): from the waist down over the seat, narrowing, its front edge slanting back; `edge` — only
+ *  the piece turned back along that edge, nothing at the waist and widest below. */
+export function tail(rows: number, cols: number, off = 0.012, edge = false): Spot[][] {
   const at = (t: number, u: number): V3 => {
-    const y = 0.985 - 0.475 * t, w = step(0, 0.35, t), a = 1.5 + 0.72 * t + (3.1 - 0.1 * t - (1.5 + 0.72 * t)) * u, rx = 0.15 + 0.022 * w - 0.02 * t, rz = 0.108 + 0.026 * w + 0.004 * t, fold = 0.006 * t * Math.sin(u * 7);
+    const y = 0.975 - 0.4 * t, w = step(0, 0.35, t), front = 1.9 + 0.62 * t, a = front + (3.17 - 0.14 * t - front) * u, rx = 0.15 + 0.022 * w - 0.024 * t, rz = 0.108 + 0.028 * w - 0.004 * t, fold = 0.006 * t * Math.sin(u * 7);
     return [Math.sin(a) * (rx + off + fold), y, 0.004 - Math.cos(a) * (rz + off + fold)];
   };
   return Array.from({ length: rows }, (_, r) => Array.from({ length: cols }, (_q, i) => {
-    const t = r / (rows - 1), u = from + ((to - from) * i) / (cols - 1), p = at(t, u);
+    const t = r / (rows - 1), u = ((edge ? 0.04 + 0.42 * t : 1) * i) / (cols - 1), p = at(t, u);
     return { p, n: square(at(t, u - 0.02), at(t, u + 0.02), at(t - 0.02, u), at(t + 0.02, u), [p[0], 0, p[2]]) };
   }));
 }
 
 /* ───────── the head: the chin at 1.48, the crown at 1.695 ───────── */
 const SKULL: readonly Volume[] = [
-  egg([0, 1.617, 0.012], [0.075, 0.079, 0.094], 0.05), egg([0, 1.56, -0.03], [0.058, 0.076, 0.058], 0.05), egg([0, 1.517, -0.036], [0.05, 0.034, 0.046], 0.04), egg([0, 1.493, -0.076], [0.019, 0.015, 0.015], 0.03),
+  egg([0, 1.617, 0.012], [0.075, 0.079, 0.094], 0.05), egg([0, 1.56, -0.03], [0.058, 0.076, 0.058], 0.05), egg([0, 1.519, -0.036], [0.054, 0.035, 0.046], 0.04), egg([0, 1.548, -0.044], [0.04, 0.03, 0.043], 0.035), egg([0, 1.4955, -0.074], [0.024, 0.016, 0.017], 0.025),
 ];
 const FEATURES: readonly Volume[] = [
   ...SKULL, limb([0, 1.623, -0.083], [0.043, 1.619, -0.064], 0.0115, 0.0095, 0.022), limb([0, 1.608, -0.09], [0, 1.568, -0.112], 0.0075, 0.0105, 0.016), egg([0.0095, 1.563, -0.1], [0.0085, 0.0075, 0.011], 0.01),
-  egg([0.043, 1.577, -0.062], [0.021, 0.016, 0.02], 0.028), egg([0, 1.5355, -0.0905], [0.021, 0.0045, 0.0075], 0.008), egg([0, 1.5255, -0.0885], [0.018, 0.005, 0.0075], 0.008),
+  egg([0.043, 1.577, -0.062], [0.021, 0.016, 0.02], 0.028), egg([0, 1.5365, -0.0835], [0.022, 0.0045, 0.0075], 0.009), egg([0, 1.527, -0.0825], [0.019, 0.005, 0.0075], 0.009),
 ];
 const MIDDLE: V3 = [0, 1.585, -0.008], RAD = Math.PI / 180;
 /** where a ray from the middle of the head meets its skin: `el` degrees up from level, `az` degrees round from the nose to the right */
@@ -86,7 +98,7 @@ export function onHead(el: number, az: number, off = 0): Spot {
 }
 const mirror = (half: Spot[]): Spot[] => [...half, ...half.slice(1, -1).reverse().map(({ p, n }): Spot => ({ p: [-p[0], p[1], p[2]], n: [-n[0], n[1], n[2]] }))];
 const FACE = {
-  hero: { el: [84, 60, 36, 23, 13, 5, -5, -12, -18, -26, -31, -36, -44, -56, -76], az: [0, 7, 16, 28, 44, 70, 105, 143, 180] },
+  hero: { el: [84, 60, 36, 23, 13, 5, -5, -12.5, -20.5, -27.5, -31.5, -34, -37.5, -46, -58, -78], az: [0, 7, 16, 28, 44, 70, 105, 143, 180] },
   near: { el: [80, 42, 18, 5, -12, -20, -33, -52, -74], az: [0, 12, 32, 62, 115, 180] },
 } as const;
 const kept = new Map<string, Spot[][]>();
@@ -98,6 +110,11 @@ export const hair = (detail: 'hero' | 'near', hat: boolean): Spot[][] => once(`h
   const rows = ([[86, 0], [62, 34], [38, 52], [22, 70], [6, 76], [-7, 74], [-18, 80], [-24, 104], [-38, 124]] as const).filter(([el], i) => (!hat || el < 40) && (detail === 'hero' || i % 2 === 0 || i === 7)), n = detail === 'hero' ? 9 : 6;
   return rows.map(([el, edge], r) => Array.from({ length: n }, (_, i) => { const az = edge + ((360 - 2 * edge) * i) / (n - 1), s = az > 180 ? onHead(el, 360 - az, r === rows.length - 1 || i === 0 || i === n - 1 ? 0.0025 : 0.008) : onHead(el, az, r === rows.length - 1 || i === 0 || i === n - 1 ? 0.0025 : 0.008); return az > 180 ? { p: [-s.p[0], s.p[1], s.p[2]] as V3, n: [-s.n[0], s.n[1], s.n[2]] as V3 } : s; }));
 });
+/** The chin scales: from under the hat before the ear down the cheek to the chin; every other one stands a little off. */
+export const scales = (y0: number, z0: number): Spot[][] => {
+  const way = [[24, 86], [10, 85], [-4, 82], [-17, 76], [-29, 67], [-39, 53], [-46, 35], [-50, 16], [-52, 0]] as const;
+  return [-1, 1].map((e) => way.map(([el, az], i) => { const { p, n } = onHead(el, az + e * (i < 5 ? 6.5 : 1), 0.004 + 0.003 * (i % 2)), q = i < 5 ? 0 : e * 0.008; return { p: [p[0], p[1] + y0 + q, p[2] + z0] as V3, n: [n[0], n[1] + (i % 2 ? 0.45 : -0.45), n[2]] as V3 }; }));
+};
 /** How red the skin is: the lips, the end of the nose, the cheeks, the ears (0…1). */
 export const blush = (x: number, y: number, z: number): number => {
   const ax = Math.abs(x), near = (px: number, py: number, pz: number, r: number): number => step(r, r * 0.3, Math.hypot(ax - px, (y - py) * 1.2, z - pz));

@@ -202,7 +202,7 @@ void main() {
   else if (pt > ${P.steel}.0 && pt < ${P.steel + 1}.0) col = vec3(0.22, 0.22, 0.23);
   else if (pt > ${P.cloth}.0 && pt < ${P.cloth + 1}.0) col = uFigure > 0.5 ? vec3(0.18, 0.13, 0.1) : aC1;
   else if (pt > ${P.pack}.0 && pt < ${P.pack + 1}.0) col = aC2;
-  else if (pt > ${P.hide}.0 && pt < ${P.hide + 1}.0) col = aC0;
+  else if (pt > ${P.hide}.0 && pt < ${P.hide + 1}.0) col = uFigure < 0.5 ? mix(vec3(0.17, 0.12, 0.09), vec3(0.36, 0.25, 0.16), fract(dot(aC0, vec3(7.3, 11.1, 5.7)))) : aC0;
   /* w: wool 0, hide 1. Other materials keep their own finish. */
   float fibre = part < ${P.skin - 0.5} || abs(part - ${P.cloth + 0.5}) < 1.0 ? step(${P.hide - 0.5}, part) : -1.0;
   vC = vec4(col, fibre);

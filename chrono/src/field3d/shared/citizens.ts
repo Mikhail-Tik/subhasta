@@ -4,6 +4,7 @@
  * 15:30. No later national tricolour, red liberty caps or 1793 uniforms here. */
 import * as THREE from 'three';
 import { B, Builder, JOINT, manHead, manLegs, P } from '../geometry';
+import { onHead } from './manform';
 import { exchange, skirtShoes, SKIRT_STRIDE, STRIDE, WALK_GLSL } from './walk';
 import { alignWinding } from './procession';
 import { characterFinish } from './finish';
@@ -26,7 +27,7 @@ function costume(role: Role, far: boolean): Builder {
   const trim = uniform ? madder : cleric ? sleeve : linen;
   const braid = official ? brass : uniform ? ivory : 0x765039;
   const body = B.torso, head = B.head;
-  manHead(b, far ? 'far' : 'near');
+  manHead(b, far ? 'far' : hero ? 'hero' : 'near');
   if (market || cleric) skirtShoes(b, far);
   else manLegs(b, far ? 'far' : 'near');
   for (let i = 0; i < b.part.length; i++) {
@@ -55,10 +56,11 @@ function costume(role: Role, far: boolean): Builder {
     return b;
   }
   for (const s of [-1, 1]) {
-    b.ell([.032 * s, 1.602, -.092], [.009, .005, .006], head, felt, 4, 2);
-    b.box(.03, .005, .009, [.031 * s, 1.618, -.089], head, hair, [1, 1], 0, -s * .22, .1 * s);
-    if (hero) {
-      b.ell([.045 * s, 1.574, -.07], [.027,.021,.021], head, 0xc48360, 6, 3);
+    if (!hero) {
+      const eye = onHead(5.5, 19.5, -.001).p, brow = onHead(14, 21, .001).p;
+      b.ell([s * eye[0], eye[1], eye[2]], [.0105, .005, .004], head, felt, 4, 2);
+      b.box(.03, .005, .007, [s * brow[0], brow[1], brow[2]], head, hair, [1, 1], .2, s * .34, -.08 * s);
+    } else {
       b.ell([.07 * s, 1.621, -.042], [.019,.045,.025], head, official ? linen : hair, 6, 4);
     }
     if (!market && !cleric) b.box(.044, .012, .033, [.095 * s, .084, -.11], s < 0 ? B.footL : B.footR, brass);
@@ -68,8 +70,7 @@ function costume(role: Role, far: boolean): Builder {
         s * .095, s < 0 ? B.shinL : B.shinR, k, 7);
     }
   }
-  b.box(.031, .005, .009, [0, 1.543, -.089], head, 0x88503a);
-  b.ell([0, 1.514, -.066], [.037,.024,.026], head, skin, 7, 4);
+  b.box(.034, .005, .006, onHead(-33.5, 0, -.001).p as Point, head, 0x88503a);
   // Hair, linen coif, tied queue, round felt hat or a cocked hat with a bound edge.
   b.ell([0, 1.619, .027], [.092, .098, .092], head, official ? 0xbab1a2 : hair, 9, 5);
   if (market) {

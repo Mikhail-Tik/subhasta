@@ -20,7 +20,7 @@
 import * as THREE from 'three';
 import type { UniformDrawing } from '../types/chronoglobe';
 import { along, loop, reach, rings, slope, step, type Spot, type V3 as P3 } from './shared/form';
-import { blush, CUFF, face, GAITER, hair, MAN, onHead, PALM, shoe, SLEEVE, some, tail, TROUSER, tube, type Ring } from './shared/manform';
+import { blush, CUFF, face, GAITER, hair, MAN, onHead, PALM, scales, SEAT, shoe, SLEEVE, some, tail, TROUSER, tube, type Ring } from './shared/manform';
 import { BACK, BODY, CREST, FACE, FORE, FORELEG, FRONT, HEAD, HINDLEG, HOOFS, LEG, NAPE, SPINE, TAIL, WHOLE } from './shared/horseform';
 
 /* bones of a man (the foot soldier, the gunner and the rider share them) */
@@ -117,13 +117,15 @@ export class Builder {
     this.idx.push(i[0]!, i[1]!, i[2]!, i[0]!, i[2]!, i[3]!);
   }
 
-  /** A grid of vertices (rings × segments) with their own normals, stitched into quads; `closed` joins the last segment to the first. */
-  private grid(rings: { p: V3; n: V3 }[][], bone: number, part: number, closed = true): void {
+  /** A grid of vertices (rings × segments) with their own normals, stitched into quads; `closed` joins the last segment to the first; `poles`:
+   *  the first and the last ring are each one point, and the triangles with no surface there are left out. */
+  private grid(rings: { p: V3; n: V3 }[][], bone: number, part: number, closed = true, poles = false): void {
     const base = this.pos.length / 3, seg = rings[0]!.length;
     for (const ring of rings) for (const v of ring) this.push(v.p, v.n, bone, part);
     for (let r = 0; r < rings.length - 1; r++) for (let s = 0; s < (closed ? seg : seg - 1); s++) {
       const a = base + r * seg + s, b = base + r * seg + ((s + 1) % seg), c = a + seg, d = b + seg;
-      this.idx.push(a, c, b, b, c, d);
+      if (!poles || r > 0) this.idx.push(a, c, b);
+      if (!poles || r < rings.length - 2) this.idx.push(b, c, d);
     }
   }
 
@@ -164,7 +166,7 @@ export class Builder {
       }
       out.push(ring);
     }
-    this.grid(out, bone, part);
+    this.grid(out, bone, part, true, true);
     return this;
   }
 
@@ -365,26 +367,33 @@ export function headgear(b: Builder, kind: Headgear, top: number, detail: Detail
   const d: Detail = typeof detail === 'boolean' ? (detail ? 'near' : 'far') : detail, near = d !== 'far', hero = d === 'hero';
   const brow = top - 0.075;
   if (kind === 'shako' || kind === 'kiver') {
-    const h = kind === 'shako' ? 0.19 : 0.2, flare = kind === 'shako' ? 1.12 : 1.05;
-    b.lathe([[brow, 0.098, 0.106, z + 0.004], [brow + h * 0.55, 0.101 * (1 + (flare - 1) * 0.5), 0.108 * (1 + (flare - 1) * 0.5), z + 0.004], [brow + h, 0.101 * flare, 0.108 * flare, z + 0.004]], 0, bone, P.headgear, hero ? 16 : near ? 10 : 5, true, near);
-    if (near) {
-      visor(b, brow + 0.004, 0.098, 0.106, z + 0.004, 0.056, 0.03, bone, P.boots, hero);
-      b.box(0.075, 0.075, 0.012, [0, brow + h * 0.48, z - 0.112], bone, P.metal);                         // the plate
-      b.box(0.2, 0.014, 0.21, [0, brow + h - 0.008, z + 0.004], bone, P.boots, [1.06, 1.06]);              // the top band
-      if (cut.plume && hero) b.cap([0, brow + h + 0.02, z - 0.09], [0, brow + h + 0.26, z - 0.1], 0.022, 0.03, bone, P.plume, 7, 2);
-      else b.cyl(0.026, 0.03, 0.045, [0, brow + h + 0.03, z - 0.085], bone, P.plume, 6);                  // the pompon
+    /* the French shako widens evenly to its top; the kiver of 1812 is low, drawn in at its sides, with a wide and slightly sunken top */
+    const kiver = kind === 'kiver', h = kiver ? 0.185 : 0.19, c = z + 0.004, prof: [number, number, number, number][] = kiver
+      ? [[brow, 0.099, 0.107, c], [brow + 0.07, 0.097, 0.105, c], [brow + 0.135, 0.105, 0.113, c], [brow + h, 0.12, 0.127, c]] : [[brow, 0.099, 0.107, c], [brow + 0.095, 0.105, 0.113, c], [brow + h, 0.114, 0.122, c]];
+    if (!near) { b.lathe([prof[0]!, prof[prof.length - 1]!], 0, bone, P.headgear, 5, true, false); return; }
+    const sg = hero ? 16 : 10;
+    b.lathe(prof, 0, bone, P.headgear, sg, true, true);
+    const wide = (y: number, k: 1 | 2): number => { let i = 0; while (i < prof.length - 2 && y > prof[i + 1]![0]) i++; const [q, r] = [prof[i]!, prof[i + 1]!]; return q[k] + (r[k] - q[k]) * ((y - q[0]) / (r[0] - q[0])); };
+    /* the bands of leather above and below, the peak */
+    for (const [y0, y1] of hero ? [[brow - 0.002, brow + 0.014], [brow + h - 0.022, brow + h + 0.003]] : [[brow + h - 0.022, brow + h + 0.003]]) b.lathe([[y0!, wide(y0!, 1) + 0.003, wide(y0!, 2) + 0.003, c], [y1!, wide(y1!, 1) + 0.003, wide(y1!, 2) + 0.003, c]], 0, bone, P.boots, sg, false, false);
+    visor(b, brow + 0.004, 0.099, 0.107, c, 0.056, 0.03, bone, P.boots, hero);
+    /* a point of its side: `a` round from the front to the right */
+    const on = (y: number, a: number, off: number): Spot => { const rx = wide(y, 1), rz = wide(y, 2), nx = Math.sin(a) / rx, nz = -Math.cos(a) / rz, n = Math.hypot(nx, nz); return { p: [Math.sin(a) * rx + (nx / n) * off, y, c - Math.cos(a) * rz + (nz / n) * off], n: [nx / n, -0.12, nz / n] }; };
+    if (!kiver) {
+      /* the copper plate, a lozenge bent to the front (the regiment's number stood on it) */
+      const mid = brow + h * 0.5; b.sheet([[0.056, 0], [0, 0.052], [-0.056, 0]].map(([dy, w]) => [1, 0, -1].map((k) => on(mid + dy!, (k * Math.max(0.002, w!)) / 0.11, 0.006 + 0.003 * (1 - Math.abs(k))))), bone, P.metal, { closed: false });
+    } else {
+      /* the copper grenade with its flame */
+      const mid = brow + 0.062, n = hero ? 7 : 5;
+      b.sheet([0.45, 1, 1, 0.45].map((w, r) => [1, 0.5, 0, -0.5, -1].map((k) => on(mid + 0.022 * (1 - (r * 2) / 3), (k * w * 0.021) / 0.1, 0.004 + 0.012 * (1 - k * k) * w))), bone, P.metal, { closed: false });
+      b.sheet([[0.082, 0.05], [0.05, 0.85], [0.018, 0.4]].map(([dy, w]) => [1, 0, -1].map((k) => on(mid + dy!, (k * w! * 0.02) / 0.1, 0.007))), bone, P.metal, { closed: false });
+      /* the cords (этишкет) hanging across the front from side to side, with the tassel on the right; the French had them no more from 1810 */
+      b.sheet([0.006, -0.006].map((dy) => Array.from({ length: 2 * n - 1 }, (_, i) => { const u = i / (n - 1) - 1; return on(brow + 0.05 + 0.105 * u * u + dy, -u * 1.5, 0.007); })), bone, P.cords, { closed: false });
+      if (hero) { const { p } = on(brow + 0.155, 1.5, 0.01); b.link([p[0], p[1], p[2]], bone, [p[0] + 0.004, p[1] - 0.12, p[2] + 0.01], bone, 0.005, P.cords); b.ell([p[0] + 0.006, p[1] - 0.14, p[2] + 0.012], [0.013, 0.026, 0.013], bone, P.cords, 5, 3); }
     }
-    if (near) {
-      /* the cords (этишкет) across the front, from one side of the top to the other, with a tassel on the right */
-      const cy = brow + h * 0.82, low = brow + h * 0.22;
-      for (const s of [-1, 1]) b.cap([s * 0.1, cy, z - 0.03], [s * 0.012, low, z - 0.118], 0.006, 0.006, bone, P.cords, hero ? 5 : 4, 0);
-      if (hero) { b.cap([0.104, cy, z - 0.02], [0.112, cy - 0.11, z + 0.0], 0.006, 0.006, bone, P.cords, 4, 0); b.ell([0.113, cy - 0.13, z + 0.002], [0.014, 0.024, 0.014], bone, P.cords, 6, 3); }
-    }
-    if (hero) {
-      /* the plate's lozenge and the chin scales down both cheeks */
-      b.box(0.05, 0.05, 0.01, [0, brow + h * 0.48, z - 0.12], bone, P.metal, [1, 1], 0, 0, Math.PI / 4);
-      for (const s of [-1, 1]) for (let i = 0; i < 4; i++) b.ell([s * 0.094, brow - 0.012 - i * 0.03, z - 0.035 + i * 0.008], [0.012, 0.016, 0.012], bone, P.metal, 5, 3);
-    }
+    if (cut.plume && hero) b.cap([0, brow + h + 0.02, z - 0.1], [0, brow + h + 0.26, z - 0.11], 0.022, 0.03, bone, P.plume, 7, 2);
+    else b.ell([0, brow + h + (kiver ? 0.004 : 0.026), z - (kiver ? 0.125 : 0.1)], kiver ? [0.021, 0.029, 0.011] : [0.021, 0.03, 0.021], bone, P.plume, 6, hero ? 4 : 3);   // the pompon; on a kiver the rosette (репеёк)
+    if (hero) for (const s of [-1, 1] as const) b.sheet(scales(top - 1.695, z), bone, P.metal, { closed: false, side: s });
   } else if (kind === 'bearskin') {
     b.lathe([[brow, 0.1, 0.11, z], [brow + 0.18, 0.13, 0.135, z], [brow + 0.33, 0.11, 0.115, z], [brow + 0.36, 0.06, 0.06, z]], 0, bone, P.headgear, hero ? 14 : near ? 10 : 6);
     if (near) b.cyl(0.018, 0.024, 0.22, [0.11, brow + 0.22, z + 0.03], bone, P.plume, 5);
@@ -436,15 +445,20 @@ export function manLegs(b: Builder, detail: Detail): void {
   }
 }
 
-/** a strap of the knapsack: up the breast, over the shoulder and down behind it, on the coat all the way */
+/** a strap of the knapsack: from its foot under the arm to the breast, up over the shoulder and down behind it, on the coat all the way */
 const strap = (n: number): Spot[][] => {
   const line = Array.from({ length: n }, (_, i): Spot => {
-    const t = i / (n - 1), up = Math.min(1, t / 0.72), y = 1.07 + 0.36 * Math.sin((up * Math.PI) / 2), x = 0.142 - 0.05 * step(0, 0.6, t);
-    const at = onTrunk(MAN, y, Math.asin(Math.min(0.98, x / onTrunk(MAN, y, Math.PI / 2, 0).p[0])), 0.011);
-    if (t <= 0.72) return at;
-    const over = (t - 0.72) / 0.28; return { p: [x, 1.43 + 0.016 * Math.sin(over * Math.PI), at.p[2] + (0.15 - at.p[2]) * over], n: [0.25, 0.9, -0.5 + over] };
+    const t = i / (n - 1), off = 0.0185, side = onTrunk(MAN, 1.17, 0.98, off);
+    if (!i) return { p: [0.138, 1.09, 0.15], n: [0.94, 0, 0.34] };
+    if (t < 0.36) { const u = t / 0.36; return onTrunk(MAN, 1.12 + 0.05 * u * u, 2.35 - 1.37 * u, off); }
+    const v = Math.min(1, (t - 0.36) / 0.46), y = 1.17 + 0.262 * v, x = side.p[0] + (0.121 - side.p[0]) * Math.sqrt(v), at = onTrunk(MAN, y, Math.asin(Math.min(0.97, x / onTrunk(MAN, y, Math.PI / 2, 0).p[0])), off);
+    if (t <= 0.82) return at;
+    const over = (t - 0.82) / 0.18; return { p: [at.p[0], 1.446 - 0.05 * over * over, at.p[2] + (0.108 - at.p[2]) * over], n: [0.25, 0.9 - 0.5 * over, -0.5 + 1.3 * over] };
   });
-  return [-0.013, 0.013].map((d) => line.map(({ p, n }) => ({ p: [p[0] + d, p[1], p[2]] as V3, n })));
+  return [1, -1].map((d) => line.map(({ p, n: o }, i) => {
+    const a = line[Math.max(0, i - 1)]!.p, b = line[Math.min(n - 1, i + 1)]!.p, w = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).cross(new THREE.Vector3(...o)).setLength(0.0135 * d);
+    return { p: [p[0] + w.x, p[1] + w.y, p[2] + w.z] as V3, n: o };
+  }));
 };
 
 /** The coat and the kit on it: trunk, collar, breast (lapels where the plate draws them), tails, epaulettes; the two cross belts over the
@@ -457,8 +471,9 @@ export function manTrunk(b: Builder, detail: Detail, cut: Cut = PLAIN, opts: { p
     if (opts.pack !== false) b.box(0.3, 0.32, 0.12, [0, 1.2, 0.2], B.torso, P.pack, [0.98, 1]);
     return;
   }
-  b.lathe(hero ? MAN : some(MAN, [0, 2, 4, 5, 6, 7, 8]), 0, B.torso, P.coat, hero ? 14 : 9, false, false);
-  b.lathe([[1.442, 0.073, 0.071, 0.004], [1.522, 0.066, 0.065, 0.004]], 0, B.torso, P.collar, hero ? 12 : 7, false, false);                 // the standing collar
+  b.lathe(SEAT, 0, B.root, P.trousers, hero ? 10 : 6, false, false);
+  b.lathe(some(MAN, hero ? [1, 2, 3, 4, 5, 6, 7, 8] : [1, 2, 4, 5, 6, 7, 8]), 0, B.torso, P.coat, hero ? 14 : 9, false, false);
+  b.lathe([[1.442, 0.073, 0.071, 0.004], [1.522, 0.066, 0.065, 0.004]], 0, B.torso, P.collar, hero ? 14 : 9, false, false);                 // the standing collar
   if (hero && cut.lapels) {
     /* the lapels, narrowing to the waist, each with its buttons */
     b.sheet(plastron(MAN, 1.0, 1.415, (t) => 0.78 - 0.36 * t, 5, 7), B.torso, P.lapels, { closed: false });
@@ -466,20 +481,20 @@ export function manTrunk(b: Builder, detail: Detail, cut: Cut = PLAIN, opts: { p
   } else if (cut.lapels) b.sheet(plastron(MAN, 1.0, 1.415, (t) => 0.78 - 0.36 * t, 3, 4), B.torso, P.lapels, { closed: false });
   /* without lapels the plates' drawings do not say single- or double-breasted: the coat shows its own cloth and no buttons are guessed */
   if (cut.tails) for (const s of [-1, 1] as const) {
-    b.sheet(tail(hero ? 5 : 3, hero ? 5 : 3), B.tails, P.coat, { closed: false, side: s });
-    if (hero) b.sheet(tail(4, 2, 0.0145, 0, 0.3), B.tails, P.lapels, { closed: false, side: s });                                          // the turnback
+    b.sheet(tail(hero ? 5 : 3, hero ? 5 : 4), B.tails, P.coat, { closed: false, side: s });
+    if (hero) b.sheet(tail(4, 2, 0.015, true), B.tails, P.lapels, { closed: false, side: s });                                          // the turnback
   }
   if (officer) {
     /* an officer: no cross belts and no cartridge box; a sash round the waist, its ends at the left hip; the sword's
        scabbard; epaulettes in the metal of the buttons (a reconstruction: the plates draw the rank and file) */
-    b.lathe([[0.945, 0.158, 0.118, 0.0], [0.985, 0.155, 0.115, -0.002], [1.03, 0.154, 0.113, -0.004]], 0, B.torso, P.sash, hero ? 14 : 9, false, false);
+    b.lathe([[0.945, 0.168, 0.128, 0.002], [0.985, 0.158, 0.118, -0.002], [1.03, 0.157, 0.116, -0.004]], 0, B.torso, P.sash, hero ? 14 : 9, false, false);
     for (const dx of [0, 0.035]) b.cap([-0.15 - dx, 0.96, 0.02 + dx], [-0.17 - dx, 0.7, 0.03 + dx], 0.014, 0.024, B.root, P.sash, 6, 1);
     b.cap([-0.18, 0.92, -0.03], [-0.23, 0.2, 0.2], 0.017, 0.011, B.root, P.boots, hero ? 7 : 5, 1, [1, 0.6]);
     if (hero) b.cap([-0.229, 0.22, 0.195], [-0.233, 0.15, 0.213], 0.013, 0.008, B.root, P.metal, 6, 1, [1, 0.6]);
   } else {
     /* the cross belts, the cartridge box's from the left shoulder, the bayonet's from the right: each lies on the coat all the way round */
-    b.sheet(sling(MAN, [-0.11, 1.42, 0], [0.155, 0.93, 0], 0.056, hero ? 16 : 10, 0.008), B.torso, P.belts);
-    b.sheet(sling(MAN, [0.11, 1.42, 0], [-0.155, 0.93, 0], 0.056, hero ? 16 : 10, 0.012), B.torso, P.belts);
+    b.sheet(sling(MAN, [-0.088, 1.42, 0], [0.155, 0.93, 0], 0.056, hero ? 16 : 10, cut.lapels ? 0.0125 : 0.008), B.torso, P.belts);
+    b.sheet(sling(MAN, [0.088, 1.42, 0], [-0.155, 0.93, 0], 0.056, hero ? 16 : 10, cut.lapels ? 0.0165 : 0.012), B.torso, P.belts);
     const box = onTrunk(MAN, 0.92, 2.5, 0.04).p;
     b.box(0.205, 0.135, 0.062, [box[0], 0.905, box[2]], B.root, P.boots, [1, 1], 0, -0.64);                                                  // the cartridge box
     if (hero) {
@@ -489,8 +504,8 @@ export function manTrunk(b: Builder, detail: Detail, cut: Cut = PLAIN, opts: { p
   }
   if (cut.epaulettes || officer) for (const s of [-1, 1]) {
     const part = officer ? P.metal : P.epaulettes;
-    b.ell([s * 0.172, 1.436, 0.002], [0.066, 0.017, 0.055], B.torso, part, hero ? 8 : 6, 3);
-    if (hero) b.lathe([[1.365, 0.071, 0.071, 0.002], [1.435, 0.055, 0.052, 0.002]], s * 0.197, B.torso, part, 9, false, false);               // the fringe
+    b.ell([s * 0.165, 1.444, 0.002], [0.074, 0.015, 0.056], B.torso, part, hero ? 9 : 6, 3);
+    if (hero) b.lathe([[1.378, 0.066, 0.069, 0.002], [1.44, 0.052, 0.054, 0.002]], s * 0.186, B.torso, part, 9, false, false);               // the fringe
   }
   if (opts.pack !== false) {
     /* the knapsack: a hide box with rounded edges, on two straps; the greatcoat rolled on it — the greatcoat's cloth, not the pack's */
@@ -498,7 +513,7 @@ export function manTrunk(b: Builder, detail: Detail, cut: Cut = PLAIN, opts: { p
       : [[1.385, 0, 0.198, 0.14, 0.05, 5], [1.34, 0, 0.198, 0.154, 0.06, 5], [1.05, 0, 0.2, 0.15, 0.06, 5]];
     b.sheet(tube(rows, hero ? 12 : 8, Math.PI / (hero ? 12 : 8)), B.torso, P.pack);
     b.cap([-0.15, 1.415, 0.2], [0.15, 1.415, 0.2], 0.056, 0.056, B.torso, P.cloth, hero ? 10 : 6, 1);
-    for (const s of [-1, 1] as const) b.sheet(strap(hero ? 8 : 5), B.torso, P.belts, { closed: false, side: s });
+    for (const s of [-1, 1] as const) b.sheet(strap(hero ? 11 : 7), B.torso, P.belts, { closed: false, side: s });
     if (hero) for (const x of [-0.085, 0.085]) { b.wheel(0.058, 0.02, [x, 1.415, 0.2], B.torso, P.belts, 7, false); b.box(0.018, 0.2, 0.004, [x, 1.27, 0.263], B.torso, P.belts); }
   }
 }
@@ -513,15 +528,15 @@ export function manArms(b: Builder, detail: Detail): void {
       b.cap([ex, J.elbowR[1], 0.005], [ex, 0.9, -0.01], 0.045, 0.037, fore, P.coat, 4, 0);
       continue;
     }
-    const arm = some(SLEEVE, hero ? null : [0, 1, 2, 4, 5, 7]);
+    const arm = some(SLEEVE, hero ? null : [0, 2, 3, 5, 6, 8]);
     b.sheet(tube(arm, sg), (r) => (arm[r]![0] > J.elbowR[1] ? upper : fore), P.coat, { side: s });
     b.sheet(tube(some(CUFF, hero ? null : [0, 1]), sg), fore, P.cuffs, { side: s });
     b.sheet(tube(some(PALM, hero ? null : [0, 1, 3]), hero ? 7 : 5), fore, P.skin, { side: s });
     /* the fingers bent towards the thigh, or round a musket; the thumb before them */
     if (hero) {
-      for (let i = 0; i < 4; i++) { const z = -0.041 + i * 0.0175, long = [0.032, 0.037, 0.035, 0.027][i]!; b.cap([s * 0.2085, 0.829, z], [s * 0.196, 0.829 - long, z - 0.002], 0.0088, 0.0072, fore, P.skin, 4, 0); }
-      b.cap([s * 0.2, 0.862, -0.043], [s * 0.189, 0.822, -0.055], 0.0105, 0.008, fore, P.skin, 4, 0);
-    } else b.cap([s * 0.205, 0.822, -0.012], [s * 0.193, 0.796, -0.016], 0.02, 0.014, fore, P.skin, 4, 0, [0.6, 1.6]);
+      for (let i = 0; i < 4; i++) { const z = -0.041 + i * 0.0175, long = [0.026, 0.03, 0.028, 0.022][i]!; b.link([s * 0.21, 0.833, z], fore, [s * 0.204, 0.83 - long, z - 0.001], fore, 0.0088, P.skin, 0, 4); b.cap([s * 0.205, 0.832 - long, z - 0.001], [s * 0.176, 0.826 - long * 0.62, z - 0.003], 0.0084, 0.0068, fore, P.skin, 4, 0); }
+      b.cap([s * 0.202, 0.866, -0.042], [s * 0.177, 0.834, -0.052], 0.0105, 0.0078, fore, P.skin, 4, 0);
+    } else b.cap([s * 0.207, 0.824, -0.012], [s * 0.184, 0.802, -0.016], 0.02, 0.015, fore, P.skin, 4, 0, [0.7, 1.6]);
   }
 }
 
@@ -554,7 +569,8 @@ export function musket(b: Builder, detail: Detail): void {
     }
     b.cap([0, 0.45, -0.036], [0, 1.47, -0.036], 0.011, 0.0095, B.musket, P.steel, hero ? 8 : 5, 0);
     b.cap([0, 1.47, -0.06], [0, 1.93, -0.06], 0.008, 0.002, B.musket, P.steel, hero ? 6 : 4, 0);
-    b.box(0.008, 0.62, 0.008, [0, 0.95, 0.03], B.musket, P.belts);                                        // the sling
+    /* the sling, a little slack along the stock */
+    b.sheet((hero ? [[0.3, 0.036], [0.46, 0.047], [0.66, 0.045], [0.84, 0.026], [1.0, 0.004]] : [[0.3, 0.036], [0.66, 0.045], [1.0, 0.004]]).map(([y, z]) => [-0.012, 0.012].map((x) => ({ p: [x, y!, z!] as V3, n: [0, 0, 1] as V3 }))), B.musket, P.belts, { closed: false });
     if (hero) {
       b.box(0.012, 0.07, 0.035, [0.024, 0.5, -0.03], B.musket, P.steel);                                    // the lock
       b.box(0.006, 0.045, 0.014, [0.023, 0.535, -0.055], B.musket, P.steel, [1, 1], 0.6);                   // the cock
