@@ -276,7 +276,7 @@ const clutter: Scatter[] = [
 const DELEGATE = 'Лицо не изображено: облик придёт из полосы «Портреты». ';
 
 export const finlandStation1917: RoomScene = {
-  schemaVersion: '2.17',
+  schemaVersion: '2.18',
   id: 'finland-station-1917',
   place: 'Петроград',
   title: 'Финляндский вокзал: возвращение Ленина',
@@ -565,6 +565,8 @@ export const finlandStation1917: RoomScene = {
       title: 'The Study of the Great Russian Revolution in the Light of Historical and Cultural Standard and the Newest Educational Literature on History in Secondary School',
       year: 2017, note: 'DOI 10.5281/zenodo.1116638; заглавие и аннотация прочитаны (OpenAlex) 16.12.2026 для сцены «Смольный»; здесь — только заглавие.' },
   ],
+  weather: { cover: 0.75, haze: 0.15, snow: true,
+    note: once('В тот день «начавшаяся оттепель»: кронштадтцы шли «по талому льду».', 'Ф. Ф. Раскольников, с. 56; что ночью небо затянуто, — наше допущение.', at('raskolnikov1925', 'с. 56')) },
   gaps: [
     'Лица названных людей не изображены: облик Ленина, Каменева, Чхеидзе, Скобелева и Суханова придёт из полосы «Портреты». Букета в руках Ленина и его головного убора нет: у Суханова «круглая шляпа», у Крупской Ленин «взял под козырек».',
     'Плана старого Финляндского вокзала (до перестройки) и снимков его площади 1917 года мы не читали: здание, перроны, «царская комната» и дома вокруг стоят по схеме.',

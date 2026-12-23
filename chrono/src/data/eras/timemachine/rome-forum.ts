@@ -179,7 +179,7 @@ const fabric: FabricPart[] = [
 ];
 
 export const romeForum: RoomScene = {
-  schemaVersion: '2.17',
+  schemaVersion: '2.18',
   id: 'rome-forum',
   place: 'Рим',
   title: 'Римский форум и Священная дорога',
@@ -546,6 +546,8 @@ export const romeForum: RoomScene = {
       title: 'Origines gentium: The origins of Greeks, Etruscans, Romans, and others // Acta Antiqua Academiae Scientiarum Hungaricae. 2026. Vol. 65, no. 3—4. P. 261—264',
       year: 2026, note: 'DOI 10.1556/068.2025.00198; прочитана аннотация (OpenAlex).' },
   ],
+  weather: { cover: 0.2, snow: false,
+    note: ours('Ясное весеннее утро над Форумом — наше допущение.', 'Погоды этого дня 90 года прочитанные источники не дают.') },
   gaps: [
     'Город вокруг Форума — многоэтажные дома-инсулы по всем сторонам — реконструкция, тип, а не план: их число, места и высоты наши (B-52).',
     'Античные тексты (Светоний, «Нерон», 13; Дион Кассий, кн. 63; Марциал, «Книга зрелищ») в печатном издании при проверке не прочитаны — поэтому в сцене нет ни одной цитаты.',

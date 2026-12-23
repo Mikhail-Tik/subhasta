@@ -106,7 +106,7 @@ const fabric: FabricPart[] = [
 ];
 
 export const moscow1755: RoomScene = {
-  schemaVersion: '2.17',
+  schemaVersion: '2.18',
   id: 'moscow-university-1755',
   place: 'Москва',
   title: 'Главная аптека: открытие университета',
@@ -360,6 +360,8 @@ export const moscow1755: RoomScene = {
     { id: 'metdoll', sourceType: 'museum_catalog', host: 'museum', authorOrInstitution: 'The Metropolitan Museum of Art, Costume Institute',
       title: 'Doll, late 18th century. Russian. Silk, linen, metal, pearls, cotton, wood. Acc. no. 2009.300.1718', url: 'https://www.metmuseum.org/art/collection/search/156463' },
   ],
+  weather: { cover: 0.3, snow: false,
+    note: ours('Ясный весенний день — наше допущение.', 'Погоды 26 апреля 1755 года в Москве мы не нашли (см. пробелы); что снег сошёл, — по дате.') },
   gaps: [
     'Мер, планов и изображений здания Главной аптеки 1755 года мы не нашли: зал, фасад, кровля, Воскресенские ворота и стена Китай-города — реконструкция.',
     'Ивановская площадь Кремля для 1755 года нами не подтверждена и в сцену не вошла.',
