@@ -12,16 +12,16 @@
 .cg-ls [hidden],.cg-ls-pill[hidden]{display:none!important}
 
 /* ── the page's foot, lifted ── */
-body.cg-ls-on:not(.cg-ls-free) .cg{--bottom:calc(max(2.4rem,env(safe-area-inset-bottom,0px)) + var(--ls-h))}
-body.cg-ls-on:not(.cg-ls-free):not(.cg-ls-film) .cg .cg-tl{visibility:hidden;pointer-events:none}
-body.cg-ls-on:not(.cg-ls-free) .cg .cg-sheet,
-body.cg-ls-on:not(.cg-ls-free) .cg .cg-g-inspect,
-body.cg-ls-on:not(.cg-ls-free) .cg .cg-person-card:not(.cg-sheet .cg-person-card){bottom:var(--ls-h)}
+body.cg-ls-on:not(.cg-ls-free):not(.cg-ls-presenting) .cg{--bottom:calc(max(2.4rem,env(safe-area-inset-bottom,0px)) + var(--ls-h))}
+body.cg-ls-on:not(.cg-ls-free):not(.cg-ls-presenting):not(.cg-ls-film) .cg .cg-tl{visibility:hidden;pointer-events:none}
+body.cg-ls-on:not(.cg-ls-free):not(.cg-ls-presenting) .cg .cg-sheet,
+body.cg-ls-on:not(.cg-ls-free):not(.cg-ls-presenting) .cg .cg-g-inspect,
+body.cg-ls-on:not(.cg-ls-free):not(.cg-ls-presenting) .cg .cg-person-card:not(.cg-sheet .cg-person-card){bottom:var(--ls-h)}
 /* a 1:1 scene and the Paris pilot keep their own foot: lifted the same way */
-body.cg-ls-on:not(.cg-ls-free) .rm-bar{bottom:calc(max(16px,env(safe-area-inset-bottom)) + var(--ls-h))}
-body.cg-ls-on:not(.cg-ls-free) .rm-coach{bottom:calc(max(16px,env(safe-area-inset-bottom)) + var(--bar-h,46px) + 12px + var(--ls-h))}
-body.cg-ls-on:not(.cg-ls-free) .rm-sheet{bottom:calc(max(84px,calc(env(safe-area-inset-bottom) + 76px)) + var(--ls-h))}
-body.cg-ls-on:not(.cg-ls-free) .pg footer{bottom:calc(max(22px,env(safe-area-inset-bottom)) + var(--ls-h))}
+body.cg-ls-on:not(.cg-ls-free):not(.cg-ls-presenting) .rm-bar{bottom:calc(max(16px,env(safe-area-inset-bottom)) + var(--ls-h))}
+body.cg-ls-on:not(.cg-ls-free):not(.cg-ls-presenting) .rm-coach{bottom:calc(max(16px,env(safe-area-inset-bottom)) + var(--bar-h,46px) + 12px + var(--ls-h))}
+body.cg-ls-on:not(.cg-ls-free):not(.cg-ls-presenting) .rm-sheet{bottom:calc(max(84px,calc(env(safe-area-inset-bottom) + 76px)) + var(--ls-h))}
+body.cg-ls-on:not(.cg-ls-free):not(.cg-ls-presenting) .pg footer{bottom:calc(max(22px,env(safe-area-inset-bottom)) + var(--ls-h))}
 
 /* ── the band ── */
 .cg-ls{position:fixed;z-index:70;left:0;right:0;bottom:0;min-height:var(--ls-min);
@@ -245,3 +245,6 @@ body:has(.cg-lesson){--ls-min:max(10.4rem,150px)}
 .cg-lr-open:hover{border-color:var(--gold);color:var(--gold)}
 .cg-lr-flash{animation:cg-lr-flash .9s ease}
 @keyframes cg-lr-flash{0%{box-shadow:0 0 0 0 rgba(212,175,55,.7)}100%{box-shadow:0 0 0 14px rgba(212,175,55,0)}}
+
+/* ── the teacher's window is open (U-4): the class's window shows the picture alone; the attention tools still draw on it ── */
+body.cg-ls-presenting .cg-ls{display:none}

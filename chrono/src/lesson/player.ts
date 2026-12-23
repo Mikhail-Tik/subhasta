@@ -15,6 +15,7 @@ import { plannedMinutes, readRoute, stopsWord, type LessonRoute, type StopLook }
 
 import { NOW_KEY } from './wake';
 import { readView } from './view';
+import { Presenter, type PresenterControl } from './presenter';
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] => {
   const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e;
@@ -40,6 +41,8 @@ export class LessonPlayer {
   readonly element = el('section', 'cg-ls');
   private readonly card = el('div', 'cg-ls-card');
   private readonly foldB = button('cg-ls-fold', '▾');
+  private readonly presentB = button('cg-ls-tool', 'Окно учителя', 'Второе окно для ноутбука учителя: заметки, следующая остановка, время, кнопки. На проекторе остаётся одна картина');
+  private presenter: Presenter | null = null;
   private readonly kick = el('p', 'cg-ls-kick');
   private readonly title = el('h2', 'cg-ls-title');
   private readonly say = el('p', 'cg-ls-say');
@@ -122,10 +125,11 @@ export class LessonPlayer {
     this.filmB.setAttribute('aria-pressed', 'false');
     this.filmB.addEventListener('click', () => this.filmLine(!document.body.classList.contains('cg-ls-film')));
     this.freeB.addEventListener('click', () => this.setFree(true));
+    this.presentB.addEventListener('click', () => this.present());
     this.exitB.addEventListener('click', () => this.end());
     this.pill.addEventListener('click', () => this.setFree(false));
     this.pill.hidden = true;
-    toolbox.append(this.worldB, ...this.tools.values(), this.filmB, this.freeB, this.clock, this.exitB);
+    toolbox.append(this.worldB, ...this.tools.values(), this.filmB, this.presentB, this.freeB, this.clock, this.exitB);
     this.strip.append(this.routeB, this.prevB, this.stops, this.nextB);
     this.element.append(this.list, this.card, this.strip, toolbox);
     parent.append(this.element, this.pill);
@@ -145,7 +149,7 @@ export class LessonPlayer {
 
   private measure(): void {
     const h = Math.ceil(this.element.getBoundingClientRect().height);
-    if (h <= 0 || document.body.classList.contains('cg-ls-free')) return;
+    if (h <= 0 || document.body.classList.contains('cg-ls-free') || document.body.classList.contains('cg-ls-presenting')) return;
     const was = document.documentElement.style.getPropertyValue('--ls-h');
     if (was === `${h}px`) return;
     document.documentElement.style.setProperty('--ls-h', `${h}px`);
@@ -190,6 +194,8 @@ export class LessonPlayer {
   end(): void {
     clearInterval(this.tick);
     this.sized?.disconnect(); this.sized = null;
+    const p = this.presenter; this.presenter = null; p?.close();
+    document.body.classList.remove('cg-ls-presenting');
     document.documentElement.style.removeProperty('--ls-h');
     removeEventListener('keydown', this.key, true);
     removeEventListener('keydown', this.anyKey, true);
@@ -229,6 +235,36 @@ export class LessonPlayer {
     this.nextB.disabled = this.index >= n - 1;
     this.pill.replaceChildren(el('b', '', 'Урок'), el('span', '', `${this.index + 1} из ${n}`), el('em', '', 'вернуться к остановке'));
     this.pill.title = `Урок «${this.route.title}»: вернуться к остановке ${this.index + 1} «${s.title}»`;
+    this.presenter?.draw();
+  }
+
+  /** U-4: the teacher's window. A second press brings it to the front; closing it gives this window its band back. */
+  private present(): void {
+    if (this.presenter?.open) { this.presenter.focus(); return; }
+    let w: Window | null = null;
+    try { w = window.open('', 'cg-lesson-teacher', 'popup,width=980,height=700'); } catch { w = null; }
+    if (!w) { this.presentB.title = 'Браузер не открыл второе окно: разрешите всплывающие окна для этого сайта и нажмите ещё раз'; this.presentB.textContent = 'Окно не открылось'; return; }
+    const self = this;
+    const ctl: PresenterControl = {
+      route: this.route,
+      get stop() { return self.index; },
+      go: (i) => this.go(i),
+      act: (a) => this.act(a),
+      look: (l) => showLook(this.host, l),
+      when: (s) => stopWhen(s, this.host.ix, this.host.routes),
+      held: () => this.host.held(),
+      tool: (t) => this.attention.is(t),
+      clock: () => this.clock.textContent ?? '',
+      closed: () => { this.presenter = null; this.presenting(false); },
+    };
+    this.presenter = new Presenter(w, ctl);
+    this.presenting(true);
+  }
+  private presenting(on: boolean): void {
+    document.body.classList.toggle('cg-ls-presenting', on);
+    this.presentB.textContent = on ? 'Окно учителя ↗' : 'Окно учителя';
+    this.presentB.setAttribute('aria-pressed', String(on));
+    if (on) { document.documentElement.style.setProperty('--ls-h', '0px'); dispatchEvent(new Event('resize')); } else this.measure();
   }
 
   /** A few times a second: the wish to hold given to a place once it has come, the world's button and the lesson's clock. */
@@ -253,6 +289,7 @@ export class LessonPlayer {
     const planned = plannedMinutes(this.route), spent = Date.now() - this.started;
     this.clock.textContent = planned ? `${mmss(spent)} · ${planned}\u00a0мин` : mmss(spent);
     this.clock.title = planned ? `Идёт урока ${mmss(spent)} из ${planned} минут по плану` : `Идёт урока ${mmss(spent)}`;
+    this.presenter?.tick();
   }
 
   private syncTools(): void {
