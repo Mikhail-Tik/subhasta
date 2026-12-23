@@ -1,0 +1,59 @@
+{
+ "asof": "2026-12-23",
+ "what": "Набережные Сены в Париже к 1814 году: сколько их, чем одеты, где берег был портом (BOARD B-11).",
+ "method": "Путеводитель 1814 года прочитан по распознанному тексту факсимиле Internet Archive (leconducteurdel00marc, экземпляр библиотеки Джона Адамса, Бостонская публичная библиотека); страницы — по колонтитулам «QUAIS. 113/114» и «PORTS, PONTS. 115» в тексте скана. Орфография источника сохранена, ошибки распознавания исправлены по смыслу.",
+ "edition": {
+  "author": "François-Marie Marchant de Beaumont",
+  "title": "Le conducteur de l'étranger à Paris",
+  "place": "Paris",
+  "publisher": "J. Moronval",
+  "year": 1814,
+  "url": "https://archive.org/details/leconducteurdel00marc",
+  "pages": "113–115",
+  "kind": "путеводитель эпохи (печатное описание города)",
+  "grade": "V"
+ },
+ "facts": [
+  {
+   "id": "quays-count",
+   "page": "113",
+   "text": "«Quarante-neuf quais bordent les rivages de la Seine depuis le pont d'Austerlitz jusqu'à celui d'Iéna; ils tiennent captives les eaux de ce fleuve et les empêchent d'inonder la capitale.»",
+   "ru": "Сорок девять набережных окаймляют берега Сены от моста Аустерлиц до Иенского; они держат воды реки и не дают им затопить столицу (перевод редакции).",
+   "evidence": "mentioned"
+  },
+  {
+   "id": "quays-pavements",
+   "page": "113–114",
+   "text": "«Leur ensemble est d'une grande magnificence; ils sont garnis de trottoirs qui garantissent les piétons du choc des voitures.»",
+   "ru": "Вместе они великолепны; на них тротуары, что берегут пешеходов от экипажей (перевод редакции).",
+   "evidence": "mentioned"
+  },
+  {
+   "id": "quays-stone",
+   "page": "114",
+   "text": "«…de 103 000 toises environ que décrivent entre ses murs les deux rives de la Seine et les contours de ses trois îles, 4 250 toises présentaient des quais revêtus de pierres… le reste était chargé de maisons, ou bien recouvert d'un pavé en glacis, pour servir de ports»",
+   "ru": "В прошлом веке из всех берегов в черте города и вокруг трёх островов (в распознанном тексте — «103 000» туазов, число не сверено) 4 250 туазов были набережными, одетыми камнем; остальное — дома или мощёный откос портов (перевод редакции).",
+   "evidence": "mentioned",
+   "note": "Число туазов в скане читается как «io3ooo»; сверить по изображению страницы 114. В продукте не используется."
+  },
+  {
+   "id": "quays-new",
+   "page": "114",
+   "text": "«Les nouveaux quais construits depuis l'avènement de l'Empereur s'étendent sur plus de 1 500 toises… il ne manque plus maintenant, pour compléter les quais dans l'intérieur de Paris, que de voir transporter l'Hôtel-Dieu»",
+   "ru": "Новые набережные, построенные с воцарения императора, тянутся более чем на 1 500 туазов; чтобы закончить набережные внутри Парижа, недостаёт лишь перенести Отель-Дьё (перевод редакции).",
+   "evidence": "mentioned"
+  },
+  {
+   "id": "ports",
+   "page": "115",
+   "text": "«Les bords de la Seine qui ne sont point revêtus de quais servent de ports pour la décharge des marchandises: ils sont en grande partie pavés, et présentent des pentes douces pour la commodité des voitures.»",
+   "ru": "Берега, не одетые набережными, служат портами для выгрузки товаров: они большей частью мощены и спускаются к воде пологими откосами для удобства повозок (перевод редакции). Названы порты: Берси, Рапе, Сен-Бернар, Турнель (вино), Опиталь, остров Лувье, Эколь, Лебяжий остров (лес и дрова), Мирамьон (фураж, фрукты, шифер, кирпич), Сен-Поль.",
+   "evidence": "mentioned"
+  }
+ ],
+ "in_product": "chrono/src/field3d/city.ts buildQuays: стена набережной с парапетом и мостовой вдоль края воды в черте плана Парижа, с 1800 г.; метка «упоминается». Линия стены, высота, ширина мостовой (18 м) и парапет — реконструкция. Порты со спусками не нарисованы: их места на плане не указаны.",
+ "open": [
+  "Сверить по изображению страницы 114 число туазов берегов («io3ooo» в распознанном тексте).",
+  "Места портов (Эколь у Лувра, Сен-Никола и др.) — по плану Парижа 1810-х годов с указанием портов; тогда у портов — мощёный откос вместо стены."
+ ]
+}
