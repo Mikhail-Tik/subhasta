@@ -18,7 +18,8 @@
    (seconds apart at 1920), so their p95 moves from run to run; --size 960x540 gives more of them.
 
    With --against it prints each path's change against an earlier run and exits with 1 where the code's p95 or its longest frame
-   grew by more than half (and by more than 8 ms): a guard, for any lane, that a change did not bring a new stutter. Compare runs
+   grew by more than half (and by more than 8 ms) on a path of 20 frames and more, or where a path's time in uploads, buffers or
+   shader waits grew by more than half (and by more than 50 ms): a guard, for any lane, that a change did not bring a new stutter. Compare runs
    at one size, on one machine, and run twice before believing a change in the frames. */
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, statSync } from 'node:fs';
@@ -216,7 +217,10 @@ if (against) {
     const grew = (a, b) => b > a * 1.5 && b - a > 8;
     const up = (x) => `${x.gl?.upload?.ms ?? 0}/${x.gl?.upload?.max ?? 0}`, sh = (x) => `${x.gl?.shader?.ms ?? 0}/${x.gl?.shader?.max ?? 0}`;
     console.log(`${k.padEnd(34)} p95 ${w.code.p95} → ${r.code.p95}   longest ${w.code.max} → ${r.code.max}   upload ${up(w)} → ${up(r)}   shader ${sh(w)} → ${sh(r)}`);
-    if (grew(w.code.p95, r.code.p95) || grew(w.code.max, r.code.max)) worse.push(k);
+    /* the frames only where both runs drew enough of them to have a p95 (fewer than 20 is noise in software); the GL waits always */
+    const enough = w.frames >= 20 && r.frames >= 20, more = (a, b) => b > a * 1.5 && b - a > 50;
+    const glWorse = ['upload', 'buffer', 'shader'].some((g) => more(w.gl?.[g]?.ms ?? 0, r.gl?.[g]?.ms ?? 0));
+    if ((enough && (grew(w.code.p95, r.code.p95) || grew(w.code.max, r.code.max))) || glWorse) worse.push(k);
   }
   if (worse.length) { console.log('\nnew stutter on: ' + worse.join(', ')); process.exitCode = 1; }
 }
