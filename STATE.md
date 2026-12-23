@@ -18,6 +18,17 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **F-29 (23 Dec 2026): the grenadier's kit on Borodino — the kiver of 1812 and the knapsack with its flask (BOARD F-29;
+  codex-fable; on lane B's record B-47).** `d17944e4`, docs `90344ad7`. `data/research/v91/viskovatov_kit_1812.json` (Viskovatov,
+  part 10, pp. 210–218, read on the page images) gave what F-4 was waiting for. Two things in the regulations' own words: a
+  grenadier's kiver of the form of 1 January 1812 with the brass grenade of three flames, where the 2nd Grenadier Division stood
+  in reserve at Semyonovskoye («Вставить султан»: the black plume of 9½ vershoks); the black leather knapsack of 1808 on two
+  whitened straps, the flask tied on top, where the 1st Grenadier Division formed before Utitsa («Открыть»: two shirts,
+  brushes, twelve flints, rusks for three days — 25 pounds). The shapes are lane B's, untouched. `tools/gen_things_1812.py`
+  now takes a thing the shelf of weapons does not have, if every citation of it is an edition of the cartridge's library
+  marked V. Borodino has 12 things, the cartridge 20 on four grounds. tsc, vitest 1736, pack, walk clean; in a browser both
+  are come to, taken up, used and put back. **Left:** the cartridge pouch (its measures are on p. 211; no shape yet); the
+  sponge and the linstock (Viskovatov's part on the artillery).
 - **v180 (23–24 Dec 2026): ChronoGlobe — B-51, B-49, B-50: a bivouac place in Tarutino and in Maloyaroslavets, three more things, Petersburg in winter** (Claude, thread «Погружение»; code `3a29d5e3`…`d6059b4a`, docs `1c8d5c41`).
   **B-51.** One-space scenes are capped at ten things (B-43), so Tarutino and Maloyaroslavets each get a second place, with doors from the first: «Бивак за деревней» (the west fire and its shelters) and «Бивак у дороги» (the grenadiers' fire). New things: **«Вольтерово кресло»** at the Tarutino fire (Ф. Н. Глинка, «Письма русского офицера», М., 1990, с. 87, письмо 9 октября 1812 г. с дачи Кусовникова: «На биваках у казаков сгорают диваны, вольтеровы кресла…»; evidence «упоминается», the chair at this fire ours; «Отломать ножку»), **«Патронная сума»** by the Maloyaroslavets fire (Висковатов, ч. 10, с. 211: чёрная глянцевая кожа, граната «о трёх огнях», крышка 5¾ × 4¼ вершка; «Открыть суму»), **«Шинель скаткой»** on a peg in the Fili сени (с. 211, 213: через левое плечо, концы связаны белым ремнём, ширина 3½ вершка; «Раскатать шинель»). The last shared «Кто это» lines in Tarutino (sentries), Maloyaroslavets (carriers) and the Roman Forum (two listeners) each get their own (B-41 follow-up); the revolution scenes still have some (lane R).
   **B-49.** Mikhailovskoye: the sixteen willows by the Sorot stand on the meadow (`y: -DROP`), no longer 8 m in the air.
