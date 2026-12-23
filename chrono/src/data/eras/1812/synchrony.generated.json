@@ -1724,6 +1724,46 @@
   ]
  },
  {
+  "id": "joseph-romana-gijon-1808",
+  "chapterId": "finland",
+  "date": {
+   "start": "1808-10-09",
+   "precision": "day"
+  },
+  "regionId": "spain",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Витория: Жозеф — Ла Романа высадился в Хихоне",
+  "context": "9 октября 1808 года, Витория, за три дня до свидания в Эрфурте. Король Жозеф пишет брату: испанский корпус маркиза Ла Романы вернулся с моря, а у генералов нет денег на самое необходимое.",
+  "excerpt": {
+   "text": "Sire, tous les rapports s’accordent à dire que le marquis de la Romana est débarqué à Gijon, entre le Ferrol et Santander. L’ennemi se renforce sur tous les points; il importe que les troupes qui se réunissent à Bayonne entrent sur-le-champ en Espagne.",
+   "lang": "fr",
+   "speaker": "Жозеф Бонапарт",
+   "addressee": "Наполеон I",
+   "translation": {
+    "text": "Государь, все донесения сходятся в том, что маркиз Ла Романа высадился в Хихоне, между Ферролем и Сантандером. Неприятель усиливается повсюду; важно, чтобы войска, собирающиеся в Байонне, немедленно вступили в Испанию.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "joseph-memoires-t5",
+   "citationDetail": "т. 5, с. 118–119: «Jos. à Nap. Vittoria, 9 octobre 1808» (на полях); о деньгах для генералов — там же, с. 118.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Витория",
+   "coord": {
+    "lat": 42.8467,
+    "lng": -2.6716
+   },
+   "modernName": "Витория-Гастейс"
+  },
+  "people": [
+   "napoleon"
+  ]
+ },
+ {
   "id": "c10-erfurt-convention-art5-1808",
   "chapterId": "finland",
   "date": {
@@ -1866,6 +1906,45 @@
   }
  },
  {
+  "id": "joseph-soult-oporto-1809",
+  "chapterId": "finland",
+  "date": {
+   "start": "1809-03-11",
+   "precision": "day"
+  },
+  "regionId": "spain",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Мадрид: Жозеф ждёт Сульта в Лиссабоне к 15 марта",
+  "context": "11 марта 1809 года, Мадрид, на другой день после того, как корпус Багратиона вышел на лёд к Аландам. Король Жозеф пишет Наполеону о походе маршала Сульта в Португалию.",
+  "excerpt": {
+   "text": "Sire, Votre Majesté verra par la lettre du duc de Dalmatie… que les obstacles trouvés au passage du Minho ont engagé le maréchal Soult à le remonter jusqu’à Orense, où il était rendu le 24 février; il espérait être à Oporto le 1er mars. Je présume qu’il pourra être le 15 à Lisbonne.",
+   "lang": "fr",
+   "speaker": "Жозеф Бонапарт",
+   "addressee": "Наполеон I",
+   "translation": {
+    "text": "Государь, Ваше Величество увидит из письма герцога Далматского… что препятствия при переправе через Миньо заставили маршала Сульта подняться вверх по реке до Оренсе, куда он пришёл 24 февраля; он надеялся быть в Опорто 1 марта. Полагаю, 15-го он сможет быть в Лиссабоне.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "joseph-memoires-t6",
+   "citationDetail": "т. 6, с. 74: «Jos. à Nap. Madrid, 11 mars 1809» (на полях).",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Мадрид",
+   "coord": {
+    "lat": 40.4168,
+    "lng": -3.7038
+   }
+  },
+  "people": [
+   "napoleon"
+  ]
+ },
+ {
   "id": "c10-brepols-wagram-1809",
   "chapterId": "finland",
   "date": {
@@ -1929,6 +2008,45 @@
   }
  },
  {
+  "id": "joseph-palace-silver-1809",
+  "chapterId": "finland",
+  "date": {
+   "start": "1809-07-18",
+   "precision": "day"
+  },
+  "regionId": "spain",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Мадрид: Жозеф переплавляет на деньги серебро дворцов",
+  "context": "18 июля 1809 года, Мадрид, через 12 дней после Ваграма. Король Жозеф просит брата забрать из Испании лишних маршалов и пишет, на что живёт его казна.",
+  "excerpt": {
+   "text": "Toutes les ressources du pays sont usées par les armées; il n’entre pas un sou dans le trésor; j’ai vécu jusqu’ici en faisant fondre toute l’argenterie des palais, et en employant tous les autres expédients dont on a pu s’aviser.",
+   "lang": "fr",
+   "speaker": "Жозеф Бонапарт",
+   "addressee": "Наполеон I",
+   "translation": {
+    "text": "Все средства страны истощены армиями; в казну не поступает ни гроша; до сих пор я жил тем, что переплавлял всё серебро дворцов, и всеми прочими способами, какие только удалось придумать.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "joseph-memoires-t6",
+   "citationDetail": "т. 6, с. 274–275: «Jos. à Nap. Madrid, 18 juillet 1809» (на полях, с. 274); выдержка — с. 275.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Мадрид",
+   "coord": {
+    "lat": 40.4168,
+    "lng": -3.7038
+   }
+  },
+  "people": [
+   "napoleon"
+  ]
+ },
+ {
   "id": "goethe-turnips-order-1809",
   "chapterId": "finland",
   "date": {
@@ -1963,6 +2081,46 @@
     "lng": 11.5892
    }
   }
+ },
+ {
+  "id": "joseph-ney-farewell-1809",
+  "chapterId": "finland",
+  "date": {
+   "start": "1809-10-04",
+   "precision": "day"
+  },
+  "regionId": "spain",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Мадрид: Жозеф отпускает маршала Нея из Испании",
+  "context": "4 октября 1809 года, Мадрид. Ней не захотел сменить маршала Виктора без приказа императора и уезжает во Францию; король Жозеф пишет ему на прощание.",
+  "excerpt": {
+   "text": "Monsieur le maréchal, vous devez avoir apprécié l’importance que je mettais à vous conserver en Espagne, et jugé par là de l’estime que je fais de vous. Je vous vois partir avec regret; mais enfin j’ai dû m’y résoudre. Ne doutez jamais, Monsieur le duc, de mon sincère attachement.",
+   "lang": "fr",
+   "speaker": "Жозеф Бонапарт",
+   "addressee": "маршал М. Ней",
+   "translation": {
+    "text": "Господин маршал, вы, должно быть, оценили, как важно было для меня сохранить вас в Испании, и поняли по этому, как я вас ценю. Я с сожалением вижу, что вы уезжаете, но мне пришлось на это решиться. Никогда не сомневайтесь, господин герцог, в моей искренней привязанности.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "joseph-memoires-t7",
+   "citationDetail": "т. 7, с. 36–37: «Joseph à Ney. Madrid, 4 octobre 1809» (на полях, с. 37); почему Ней уезжает — примеч. 1 на с. 36.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Мадрид",
+   "coord": {
+    "lat": 40.4168,
+    "lng": -3.7038
+   }
+  },
+  "people": [
+   "napoleon",
+   "ney"
+  ]
  },
  {
   "id": "zelter-elective-affinities-1809",
@@ -2062,6 +2220,85 @@
     "lng": 16.3738
    }
   }
+ },
+ {
+  "id": "napoleon-armstrong-berlin-decree-1810",
+  "chapterId": "eve",
+  "date": {
+   "start": "1810-01-25",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "letter",
+  "headline": "Париж: Наполеон отменит Берлинский декрет, если Англия снимет блокаду",
+  "context": "25 января 1810 года, Париж. Американский посол генерал Армстронг спросил, на каких условиях император отменит Берлинский декрет. Наполеон диктует ответ, министр Шампаньи его подписывает.",
+  "excerpt": {
+   "text": "La seule condition exigée pour la révocation du décret de S. M. l’Empereur, daté de Berlin, sera la révocation préalable, de la part de l’Angleterre, de son blocus de la France ou d’une partie de la France (telle que les côtes depuis l’Elbe jusqu’à Brest, etc.), d’une date antérieure au décret cité ci-dessus.",
+   "lang": "fr",
+   "speaker": "Наполеон; подписал Ж.-Б. Шампаньи",
+   "addressee": "Дж. Армстронг",
+   "translation": {
+    "text": "Единственное условие отмены декрета Его Величества Императора, данного в Берлине, — чтобы Англия прежде отменила свою блокаду Франции или части Франции (например, берегов от Эльбы до Бреста и т. д.), объявленную раньше названного декрета.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t20",
+   "citationDetail": "№ 16168, «Note pour le général Armstrong, ministre des États-Unis, à Paris. Paris, 25 janvier 1810», с. 141; вопрос Армстронга — в примечании там же; что ноту продиктовал император — № 16169, с. 141.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Париж",
+   "coord": {
+    "lat": 48.8566,
+    "lng": 2.3522
+   }
+  },
+  "people": [
+   "napoleon"
+  ]
+ },
+ {
+  "id": "napoleon-compiegne-francis-1810",
+  "chapterId": "eve",
+  "date": {
+   "start": "1810-03-29",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "letter",
+  "headline": "Компьень: Наполеон тестю — «мы прекрасно подходим друг другу»",
+  "context": "29 марта 1810 года, Компьень, за четыре дня до венчания в Лувре. Мария-Луиза приехала сюда два дня назад, и Наполеон пишет её отцу, императору Францу, в Вену.",
+  "excerpt": {
+   "text": "Monsieur mon Frère et Beau-Père, la fille de Votre Majesté est depuis deux jours ici. Elle remplit toutes mes espérances, et, depuis deux jours, je n’ai cessé de lui donner et d’en recevoir des preuves des tendres sentiments qui nous unissent. Nous nous convenons parfaitement. Je ferai son bonheur, et je devrai à Votre Majesté le mien.",
+   "lang": "fr",
+   "speaker": "Наполеон",
+   "addressee": "император Франц I",
+   "translation": {
+    "text": "Государь мой брат и тесть, дочь Вашего Величества уже два дня здесь. Она оправдывает все мои надежды, и эти два дня я не перестаю выказывать ей и получать от неё знаки нежных чувств, которые нас соединяют. Мы прекрасно подходим друг другу. Я сделаю её счастливой и буду обязан Вашему Величеству своим счастьем.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t20",
+   "citationDetail": "№ 16361, «A François II, empereur d’Autriche, à Vienne. Compiègne, 29 mars 1810», с. 279.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Компьень",
+   "coord": {
+    "lat": 49.4179,
+    "lng": 2.8261
+   }
+  },
+  "people": [
+   "napoleon",
+   "francis-i"
+  ]
  },
  {
   "id": "c10-percier-tuileries-wedding-1810",
@@ -2186,6 +2423,45 @@
     "lng": -4.1427
    }
   }
+ },
+ {
+  "id": "napoleon-livrets-russia-1811",
+  "chapterId": "eve",
+  "date": {
+   "start": "1811-01-20",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "letter",
+  "headline": "Париж: Наполеон рассылает послам ведомости чужих армий",
+  "context": "20 января 1811 года, Париж, через три недели после нового русского тарифа и за два дня до захвата Ольденбурга. Наполеон пишет министру иностранных дел Шампаньи; по примечанию издания, «ведомости» — силы каждой из этих держав.",
+  "excerpt": {
+   "text": "Monsieur le Duc de Cadore, il est nécessaire d’envoyer à mes ministres en Russie, en Autriche, en Danemark, des copies des livrets que vous m’avez remis, afin qu’ils vous les renvoient avec leurs observations sur chaque régiment. Ce travail leur servira à eux-mêmes de guide.",
+   "lang": "fr",
+   "speaker": "Наполеон",
+   "addressee": "Ж.-Б. Шампаньи, герцог Кадорский",
+   "translation": {
+    "text": "Господин герцог Кадорский, надо послать моим посланникам в России, в Австрии, в Дании копии ведомостей, которые вы мне передали, чтобы они вернули их вам со своими замечаниями о каждом полке. Эта работа и им самим послужит руководством.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t21",
+   "citationDetail": "№ 17286, «A M. de Champagny, duc de Cadore. Paris, 20 janvier 1811», с. 363; примеч. 1: «Livrets contenant l’état des forces militaires de chacune de ces puissances».",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Париж",
+   "coord": {
+    "lat": 48.8566,
+    "lng": 2.3522
+   }
+  },
+  "people": [
+   "napoleon"
+  ]
  },
  {
   "id": "regent-carlton-house-1811",
@@ -2404,6 +2680,45 @@
   }
  },
  {
+  "id": "napoleon-barbier-lithuania-1811",
+  "chapterId": "eve",
+  "date": {
+   "start": "1811-12-19",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "literature",
+  "kind": "official",
+  "form": "letter",
+  "headline": "Париж: Наполеону нужны книги о болотах Литвы и походе Карла XII",
+  "context": "19 декабря 1811 года, Париж, через две недели после Слободзеи. Секретарь Меневаль по приказу императора пишет его библиотекарю Барбье.",
+  "excerpt": {
+   "text": "Je prie M. Barbier de m’envoyer pour Sa Majesté quelques bons ouvrages les plus propres à faire connaître la topographie de la Russie et surtout de la Lithuanie, sous le rapport des marais, rivières, bois, chemins, etc. … Sa Majesté désire avoir aussi ce que nous avons en français de plus détaillé sur la campagne de Charles XII en Pologne et en Russie.",
+   "lang": "fr",
+   "speaker": "К.-Ф. Меневаль, по приказу Наполеона",
+   "addressee": "А.-А. Барбье",
+   "translation": {
+    "text": "Прошу г-на Барбье прислать для Его Величества несколько хороших сочинений, лучше всего знакомящих с топографией России и особенно Литвы — болота, реки, леса, дороги и т. д. … Его Величество желает также иметь самое подробное, что есть у нас на французском, о походе Карла XII в Польшу и Россию.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t23",
+   "citationDetail": "№ 18348, «A M. Barbier, bibliothécaire de l’Empereur, à Paris. Paris, 19 décembre 1811», с. 95; подпись: «Par ordre de l’Empereur, Meneval».",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Париж",
+   "coord": {
+    "lat": 48.8566,
+    "lng": 2.3522
+   }
+  },
+  "people": [
+   "napoleon"
+  ]
+ },
+ {
   "id": "austro-french-alliance-14-march-1812",
   "chapterId": "eve",
   "date": {
@@ -2469,6 +2784,45 @@
     "lng": 1.0789
    }
   }
+ },
+ {
+  "id": "napoleon-probably-sweden-1812",
+  "chapterId": "eve",
+  "date": {
+   "start": "1812-03-30",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "letter",
+  "headline": "Париж: Наполеон — «вероятно, и Швеция со мной»",
+  "context": "30 марта 1812 года, Париж, за шесть дней до русско-шведского союза. Наполеон велит Бертье передать маршалу Даву: русские не двинутся, а 1-й корпус к 1 апреля встанет между Торном и Данцигом.",
+  "excerpt": {
+   "text": "Mon Cousin, faites connaître au prince d’Eckmühl que je suppose que les Russes se garderont bien de faire aucun mouvement; qu’ils ne peuvent pas ignorer que la Prusse, l’Autriche et probablement la Suède sont avec moi; que, les hostilités recommençant en Turquie, les Turcs feront de nouveaux efforts",
+   "lang": "fr",
+   "speaker": "Наполеон",
+   "addressee": "маршал Л.-А. Бертье",
+   "translation": {
+    "text": "Любезный брат, дайте знать принцу Экмюльскому, что, по-моему, русские остерегутся делать какие-либо движения: они не могут не знать, что Пруссия, Австрия и, вероятно, Швеция со мной; что с возобновлением военных действий в Турции турки сделают новые усилия",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t23",
+   "citationDetail": "№ 18622, «Au prince de Neuchâtel et de Wagram, major général de la Grande Armée, à Paris. Paris, 30 mars 1812», с. 349.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Париж",
+   "coord": {
+    "lat": 48.8566,
+    "lng": 2.3522
+   }
+  },
+  "people": [
+   "napoleon"
+  ]
  },
  {
   "id": "hansard-perceval-11-may-1812",

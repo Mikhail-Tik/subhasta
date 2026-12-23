@@ -791,6 +791,36 @@
   "note": "Постраничная копия (оцифровка Google) в Internet Archive. Дата и место письма — на полях страницы. Курсив выдержек — так в издании."
  },
  {
+  "id": "joseph-memoires-t5",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Жозеф Бонапарт; изд. А. дю Касс",
+  "title": "Mémoires et correspondance politique et militaire du roi Joseph, publiés, annotés et mis en ordre par A. du Casse. T. 5. Paris: Perrotin, 1854",
+  "year": 1854,
+  "url": "https://archive.org/details/memoiresetcorres0005bona",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. Дата и место письма — на полях страницы."
+ },
+ {
+  "id": "joseph-memoires-t6",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Жозеф Бонапарт; изд. А. дю Касс",
+  "title": "Mémoires et correspondance politique et militaire du roi Joseph, publiés, annotés et mis en ordre par A. du Casse. T. 6. Paris: Perrotin, 1854",
+  "year": 1854,
+  "url": "https://archive.org/details/memoiresetcorres0006bona",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. Дата и место письма — на полях страницы."
+ },
+ {
+  "id": "joseph-memoires-t7",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Жозеф Бонапарт; изд. А. дю Касс",
+  "title": "Mémoires et correspondance politique et militaire du roi Joseph, publiés, annotés et mis en ordre par A. du Casse. T. 7. Paris: Perrotin, 1854",
+  "year": 1854,
+  "url": "https://archive.org/details/memoiresetcorres0007bona",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. Дата и место письма — на полях страницы."
+ },
+ {
   "id": "jqa-memoirs-v2",
   "sourceType": "memoir",
   "authorOrInstitution": "Дж. К. Адамс (посланник США в Петербурге); изд. Ч. Ф. Адамс",
@@ -1026,12 +1056,39 @@
   "host": "facsimile"
  },
  {
+  "id": "napoleon-corr-t20",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Наполеон I",
+  "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 20. Paris: H. Plon; J. Dumaine, 1866",
+  "year": 1866,
+  "url": "https://archive.org/details/correspondancede20napouoft",
+  "host": "facsimile"
+ },
+ {
+  "id": "napoleon-corr-t21",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Наполеон I",
+  "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 21. Paris: H. Plon; J. Dumaine, 1867",
+  "year": 1867,
+  "url": "https://archive.org/details/correspondancede21napouoft",
+  "host": "facsimile"
+ },
+ {
   "id": "napoleon-corr-t22",
   "sourceType": "archival_doc",
   "authorOrInstitution": "Наполеон I",
   "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 22. Paris: H. Plon; J. Dumaine, 1867",
   "year": 1867,
   "url": "https://archive.org/details/correspondancede22napouoft",
+  "host": "facsimile"
+ },
+ {
+  "id": "napoleon-corr-t23",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Наполеон I",
+  "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 23. Paris: H. Plon; J. Dumaine, 1868",
+  "year": 1868,
+  "url": "https://archive.org/details/correspondancede23napouoft",
   "host": "facsimile"
  },
  {
