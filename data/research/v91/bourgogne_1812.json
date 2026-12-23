@@ -1,0 +1,90 @@
+{
+ "id": "bourgogne_1812",
+ "title": "Сержант гвардии А. Бургонь о 14—18 сентября 1812 г.: Поклонная гора, вход в Москву, гвардия у Петровского дворца, меха и пожарные трубы",
+ "checked": "2026-12-23",
+ "by": "claude-immersion (B-45)",
+ "sources": [
+  {
+   "id": "bourgogne-1910",
+   "kind": "memoir",
+   "author": "Adrien Bourgogne (1785—1867)",
+   "title": "Mémoires du sergent Bourgogne (1812—1813), publiés d'après le manuscrit original par Paul Cottin et Maurice Hénault. 6e éd. Paris: Hachette, 1910",
+   "url": "https://archive.org/details/bub_gal_ark_12148_bpt6k292243",
+   "note": "скан экземпляра BnF (Gallica, ark:/12148/bpt6k292243); страницы сверены по изображениям листов n26—n28, n41, n44 (с. 12—14, 27, 30). Текст Project Gutenberg № 11176 (по тому же изданию Gallica) служил только для поиска."
+  },
+  {
+   "id": "labaume-1814",
+   "kind": "memoir",
+   "author": "Eugène Labaume",
+   "title": "Relation circonstanciée de la campagne de Russie. Paris: C. L. F. Panckoucke, 1814",
+   "url": "https://archive.org/details/relationcircons00laba",
+   "note": "с. 205 и 206 сверены по изображениям листов n218, n219"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Le 14 septembre, à une heure de l'après-midi… nous aperçûmes, de loin, une éminence… «Moscou! Moscou!»… nous, la Garde impériale, nous venions de faire plus de douze cents lieues sans nous reposer.",
+   "source": "bourgogne-1910",
+   "at": "p. 13",
+   "mark": "V",
+   "evidence": "mentioned"
+  },
+  {
+   "text": "Pendant que nous étions à contempler cette ville, l'ordre de se mettre en grande tenue arrive.",
+   "source": "bourgogne-1910",
+   "at": "p. 13",
+   "mark": "V",
+   "evidence": "mentioned"
+  },
+  {
+   "text": "Пленные русские офицеры и священник (pope, «probablement aumônier d'un régiment») на горе кланяются и крестятся; священник: «la montagne sur laquelle nous sommes s'appelle le Mont-du-Salut, et tout bon Moscovite, à la vue de la ville sainte, doit s'incliner et se signer!»",
+   "source": "bourgogne-1910",
+   "at": "p. 13–14",
+   "mark": "V",
+   "evidence": "confirmed (with Ségur, t. II, p. 31: two eyewitnesses give the same explanation)"
+  },
+  {
+   "text": "Un roulement de tous les tambours de la Garde se fait entendre, suivi du commandement de Garde à vous! C'est le signal d'entrer en ville. Il était trois heures après midi; nous faisons notre entrée en marchant en colonne serrée par pelotons, musique en tête.",
+   "source": "bourgogne-1910",
+   "at": "p. 14",
+   "mark": "V",
+   "evidence": "mentioned"
+  },
+  {
+   "text": "…les régiments de la Garde qui allaient s'établir dans les environs du château de Péterskoé, où l'Empereur allait loger. Un seul bataillon, le premier du 2e régiment de chasseurs, resta au Kremlin: il préserva le palais de l'incendie, puisque l'Empereur y rentra le 18 au matin.",
+   "source": "bourgogne-1910",
+   "at": "p. 27",
+   "mark": "V",
+   "evidence": "mentioned (Napoleon at Péterskoé: also Labaume, p. 206)"
+  },
+  {
+   "text": "…je me couchai sur de belles fourrures que nos soldats avaient rapportées en quantité… Rostopchin avait fait emmener toutes les pompes. Il s'en trouva encore quelques-unes, mais hors de service.",
+   "source": "bourgogne-1910",
+   "at": "p. 30",
+   "mark": "V",
+   "evidence": "mentioned (furs: confirmed with Labaume, p. 205)"
+  },
+  {
+   "text": "…d'autres mettaient sur leurs épaules, sans choix ni discernement, les fourrures les plus estimées: beaucoup se couvraient de pelisses de femmes et d'enfans…",
+   "source": "labaume-1814",
+   "at": "p. 205",
+   "mark": "V",
+   "evidence": "confirmed (with Bourgogne, p. 30)"
+  },
+  {
+   "text": "L'étendue de nos besoins rendait presque nulle la valeur de l'argent, et c'est là que prit naissance la coutume des échanges; celui qui avait du drap, l'offrait pour du vin, et celui qui avait une pelisse pouvait en retirer beaucoup de sucre et de café.",
+   "source": "labaume-1814",
+   "at": "p. 230 (by the running head and page_numbers.json; the page image not opened)",
+   "mark": "S",
+   "evidence": "mentioned; time: the later stay in Moscow, not 17 Sept — not used in the Petrovsky scene"
+  }
+ ],
+ "used_in": [
+  "chrono/src/data/eras/timemachine/poklonnaya-1812.ts (items drum, pack; fabric.measure)",
+  "chrono/src/data/eras/timemachine/petrovsky-1812.ts (item furs; sametime battalion)"
+ ],
+ "gaps": [
+  "Полк Бургоня в 1812 г. по изданию не сверен (он подписывается «Ex-grenadier de la Garde impériale, chevalier de la Légion d'honneur», с. 12): в текстах сцен он «сержант императорской гвардии», без полка.",
+  "Что лежало в ранце и какой мех был на шубах, источники не пишут: облик предметов наш."
+ ]
+}

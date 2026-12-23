@@ -14,7 +14,12 @@
      sauver de leurs maisons incendiées» (p. 214). What lies in it is ours.
    - petr-letter (B-24): Napoleon's letter to Alexander I, written by hand (Ségur, t. II, p. 58): the sheet open with its lines;
      (1) folded in three and sealed with red wax. The same sheet and seal as Napoleon's letter to Kutuzov at Tarutino (tar-letter),
-     its states the other way round. The hand, the sheet and the seal are ours. */
+     its states the other way round. The hand, the sheet and the seal are ours.
+   - petr-furs (B-45): furs thrown down by the soldiers' fire: a cloth-covered fur coat folded over on itself, a fox pelt with its
+     brush, a dark pelt and a lady's short fur-lined jacket on top; (1) the coat spread open, its fur lining up. Labaume saw soldiers
+     throw «sur leurs épaules, sans choix ni discernement, les fourrures les plus estimées… des pelisses de femmes et d'enfans»
+     (1814, p. 205); Bourgogne slept «sur de belles fourrures que nos soldats avaient rapportées en quantité» (Mémoires, 1910, p. 30).
+     Which furs and what cloth: ours. */
 
 import * as THREE from 'three';
 import { Kit } from '../props';
@@ -23,6 +28,7 @@ import { SHAPES_TARUTINO } from './tarutino';
 
 const PORCELAIN = 0xf1eee6, GILT = 0xc9a24a, COBALT = 0x2c4a8c, SILVER = 0xc9cbc8, BOARD = 0x8a6a45, DRUM = 0x6a4a2e;
 const LAMB = 0x1e1b19, CLOTH = 0x7a2a26, LINING = 0xa63a2e, KERCHIEF = 0xb8483a, KERCHIEF2 = 0x2f3a6a, IRON = 0x2c2a28, LEATHER = 0x3a2a1e;
+const FOX = 0xb0602a, FOX_LIGHT = 0xe8dcc8, SABLE = 0x3a2a20, MARTEN = 0x6a4a30, VELVET = 0x2a3a5a, PLUM = 0x5a2a3a, SILK = 0xc8b89a;
 
 export const SHAPES_PETROVSKY: Record<string, Shape> = {
   /** B-24: a letter written by hand, open; (1) folded in three and sealed */
@@ -98,6 +104,44 @@ export const SHAPES_PETROVSKY: Record<string, Shape> = {
     k.box(0.12, 0.016, 0.15, 0xd8cfb8, [-0.02, 0.012, -0.15], [0, 0.3, 0]);
     return k.done();
   },
+  /** B-45: furs by the fire: a coat folded over, pelts and a short fur-lined jacket; (1) the coat spread open on its lining */
+  'petr-furs': (s) => {
+    const k = new Kit();
+    /* a fur pelt lying loose: a soft flattened body of light and dark tufts, the head end narrowing; for a fox, the brush and its white tip */
+    const pelt = (x: number, z: number, turn: number, len: number, color: number, tail: boolean) => k.group((g) => {
+      g.put(new THREE.SphereGeometry(0.1, 16, 8).scale(len / 0.2, 0.16, 0.9), color, [0, 0.016, 0]);
+      for (let i = 0; i < 9; i++) g.box(0.03, 0.012, 0.025, i % 2 ? color : 0xffffff & (color + 0x101010), [-len / 2 + 0.03 + (i * len) / 10, 0.028, ((i * 37) % 9 - 4) * 0.012], [0, i * 0.7, 0.2]);
+      g.put(new THREE.ConeGeometry(0.035, 0.09, 10).rotateZ(Math.PI / 2), color, [len / 2 + 0.03, 0.016, 0]);
+      if (tail) {
+        g.stick([-len / 2, 0.02, 0], [-len / 2 - 0.22, 0.03, 0.06], 0.035, 0.03, color, 10);
+        g.ball(0.034, FOX_LIGHT, [-len / 2 - 0.23, 0.03, 0.062], 0.8);
+      }
+    }, [x, 0, z], [0, turn, 0]);
+    if (!s) {
+      /* the coat folded over on itself: plum cloth outside, the fur showing at the collar and the edges */
+      k.bevel(0.62, 0.11, 0.42, 0.03, PLUM, [0, 0.055, 0]);
+      k.box(0.6, 0.025, 0.06, MARTEN, [0, 0.105, -0.19]);
+      for (const x of [-0.3, 0.3]) k.box(0.05, 0.1, 0.4, MARTEN, [x, 0.05, 0]);
+      for (let i = 0; i < 5; i++) k.ball(0.009, 0xc9a24a, [0.2, 0.112, -0.14 + i * 0.07]);
+      /* the short jacket of blue velvet with its fur trim, thrown over the coat */
+      k.bevel(0.34, 0.05, 0.26, 0.02, VELVET, [-0.08, 0.135, 0.04], [0, 0.4, 0]);
+      k.box(0.36, 0.022, 0.04, FOX_LIGHT, [-0.08, 0.16, 0.04], [0, 0.4, 0]);
+      pelt(0.42, -0.12, 0.6, 0.36, FOX, true);
+      pelt(-0.42, 0.18, -2.2, 0.3, SABLE, false);
+      return k.done();
+    }
+    /* spread open: the cloth face down, the fur lining up, the two fronts and the sleeves out to the sides, the silk at the hem */
+    k.box(0.9, 0.02, 0.95, PLUM, [0, 0.01, 0]);
+    k.box(0.84, 0.03, 0.9, MARTEN, [0, 0.03, 0]);
+    for (let i = 0; i < 40; i++) k.box(0.05, 0.014, 0.04, i % 3 ? 0x7a5636 : 0x5a3a24, [-0.38 + (i * 0.19) % 0.76, 0.05, -0.4 + ((i * 53) % 41) * 0.02], [0, i * 0.9, 0]);
+    for (const x of [-1, 1]) k.box(0.32, 0.03, 0.18, MARTEN, [x * 0.58, 0.025, -0.3], [0, x * 0.25, 0]);
+    k.box(0.84, 0.006, 0.05, SILK, [0, 0.048, 0.43]);
+    k.box(0.36, 0.05, 0.08, FOX, [0, 0.05, -0.47]);
+    pelt(0.62, 0.42, 0.2, 0.36, FOX, true);
+    pelt(-0.66, 0.36, -1.9, 0.3, SABLE, false);
+    k.bevel(0.34, 0.05, 0.26, 0.02, VELVET, [-0.7, 0.025, -0.05], [0, 1.1, 0]);
+    return k.done();
+  },
 };
 
-export const FEEL_PETROVSKY: Record<string, Feel> = { 'petr-letter': 'paper', 'petr-plate': 'clay', 'petr-tallcap': 'cloth', 'petr-bundle': 'cloth' };
+export const FEEL_PETROVSKY: Record<string, Feel> = { 'petr-letter': 'paper', 'petr-plate': 'clay', 'petr-tallcap': 'cloth', 'petr-bundle': 'cloth', 'petr-furs': 'cloth' };

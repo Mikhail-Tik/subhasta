@@ -472,7 +472,9 @@
    "musket",
    "bearskin",
    "sketchbook",
-   "watch"
+   "watch",
+   "drum",
+   "pack"
   ],
   "eggs": [
    "pushkin",
@@ -485,7 +487,7 @@
   "water": 0,
   "roads": 0,
   "smoke": 0,
-  "sametime": 4,
+  "sametime": 5,
   "sound": 3
  },
  "scene petrovsky-1812": {
@@ -501,7 +503,8 @@
    "bearskin",
    "plate",
    "tallcap",
-   "bundle"
+   "bundle",
+   "furs"
   ],
   "eggs": [
    "pushkin",
@@ -514,7 +517,7 @@
   "water": 0,
   "roads": 1,
   "smoke": 2,
-  "sametime": 3,
+  "sametime": 4,
   "sound": 3
  },
  "scene tarutino-1812": {

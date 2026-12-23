@@ -19,7 +19,15 @@
      domes and bell towers, the river. Officers of the army drew Moscow (Faber du Faur's sheet of 24 September 1812 is in the research
      base); this sketch is ours.
    - pokl-watch: a gold pocket watch with its chain; (1) the lid open on a white dial. Murat «prit les montres de ses officiers et les
-     distribua» to the Cossacks at the edge of the town (Ségur, t. II, p. 35); this watch is ours. */
+     distribua» to the Cossacks at the edge of the town (Ségur, t. II, p. 35); this watch is ours.
+   - pokl-drum (B-45): a drum of the Guard standing on its lower hoop: a brass shell, two hoops painted blue, white cords drawn in a
+     zigzag through leather braces, the calfskin head; (0) the two sticks crossed on the head, (1) the sticks raised over it for the
+     roll. «Un roulement de tous les tambours de la Garde se fait entendre… C'est le signal d'entrer en ville» (Mémoires du sergent
+     Bourgogne, 6e éd., 1910, p. 14). The measures and the colours are the type, ours.
+   - pokl-pack (B-45): a grenadier's knapsack of calfskin with the hair on, lying on its back, the greatcoat rolled and strapped on top;
+     (1) the flap thrown back, the white gaiters and the white gloves of full dress laid out on it (their colour as the Musée de
+     l'Armée records the grenadier's uniform). «L'ordre de se mettre en grande tenue arrive» (Bourgogne, p. 13); what lay in the pack is
+     ours. */
 
 import * as THREE from 'three';
 import { Kit } from '../props';
@@ -29,6 +37,7 @@ const PAPER = 0xece3cc, INK = 0x2e2a24, PENCIL = 0x5e5a54, RIVER = 0x6a8494, RAM
 const BRASS = 0xc2a052, BRASS_DARK = 0x8a6e34, LEATHER = 0x4a2c1a, GLASS = 0x1e2c3a, STEEL = 0x8d9296, STEEL_DARK = 0x4a4c4e;
 const WALNUT = 0x6a4428, BUFF = 0xe2dccc, BRONZE = 0xb08445, OLIVE = 0x56603e, IRON = 0x2c2a28, SMOKE = 0xd8d4cc, FLASH = 0xffc070;
 const FUR = 0x15120f, PLUME = 0xb3262a, BOARD = 0x5a4a3c, MARBLE = 0x7d6c58, GOLD = 0xd4af37, ENAMEL = 0xf1ede3;
+const HOOP = 0x2b3f78, CORD = 0xe8e2d2, HEAD = 0xe6dcc2, STICK = 0x3a2416, CALF = 0x7a5232, CALF_LIGHT = 0xc9b08a, COAT = 0x5c6470, WHITE = 0xf2efe6;
 
 /** a line drawn on a sheet lying face up: short flat strips through the points [x, z]; every other strip left out when dashed */
 function line(k: Kit, pts: [number, number][], y: number, w: number, color: number, dashed = false) {
@@ -259,9 +268,72 @@ export const SHAPES_POKLONNAYA: Record<string, Shape> = {
     }
     return k.done();
   },
+
+  /** a drum of the Guard on its lower hoop; (0) the sticks crossed on the head, (1) raised for the roll */
+  'pokl-drum': (s) => {
+    const k = new Kit(), R = 0.21, H = 0.4, hoop = 0.05;
+    /* the brass shell between the two blue hoops; the calfskin head at the top */
+    k.cyl(R - 0.004, R - 0.004, H - 2 * hoop + 0.01, BRASS, [0, H / 2, 0], undefined, 32);
+    k.cyl(R + 0.008, R + 0.008, hoop, HOOP, [0, hoop / 2, 0], undefined, 32);
+    k.cyl(R + 0.008, R + 0.008, hoop, HOOP, [0, H - hoop / 2, 0], undefined, 32);
+    k.cyl(R - 0.006, R - 0.006, 0.004, HEAD, [0, H + 0.001, 0], undefined, 32);
+    /* the cords from hoop to hoop in a zigzag, each pair drawn in by a leather brace; the air hole in the shell */
+    const n = 10;
+    for (let i = 0; i < n; i++) {
+      const a0 = (i / n) * Math.PI * 2, a1 = ((i + 0.5) / n) * Math.PI * 2, r = R + 0.012;
+      k.rod([r * Math.cos(a0), H - hoop, r * Math.sin(a0)], [r * Math.cos(a1), hoop, r * Math.sin(a1)], 0.005, CORD);
+      k.rod([r * Math.cos(a1), hoop, r * Math.sin(a1)], [r * Math.cos(a0 + Math.PI * 2 / n), H - hoop, r * Math.sin(a0 + Math.PI * 2 / n)], 0.005, CORD);
+      const am = (a0 + a1) / 2 + Math.PI / (2 * n);
+      k.box(0.022, 0.034, 0.012, LEATHER, [(r + 0.004) * Math.cos(am), H * 0.36, (r + 0.004) * Math.sin(am)], [0, -am + Math.PI / 2, 0]);
+    }
+    k.cyl(0.006, 0.006, 0.006, BRASS_DARK, [0, H / 2, -R + 0.002], [Math.PI / 2, 0, 0], 10);
+    /* the two sticks: crossed on the head, or held over it for the roll */
+    if (!s) {
+      k.stick([-0.17, H + 0.012, -0.08], [0.18, H + 0.012, 0.1], 0.009, 0.006, STICK, 8);
+      k.stick([-0.15, H + 0.024, 0.11], [0.19, H + 0.024, -0.06], 0.009, 0.006, STICK, 8);
+    } else {
+      k.stick([-0.2, H + 0.3, 0.08], [-0.04, H + 0.06, -0.02], 0.009, 0.006, STICK, 8);
+      k.stick([0.2, H + 0.18, 0.1], [0.05, H + 0.02, 0.01], 0.009, 0.006, STICK, 8);
+      k.ball(0.012, STICK, [0.05, H + 0.02, 0.01]);
+    }
+    return k.done();
+  },
+
+  /** a grenadier's calfskin knapsack with the rolled greatcoat; (1) the flap back, the white gaiters and gloves of full dress on it */
+  'pokl-pack': (s) => {
+    const k = new Kit(), W = 0.4, D = 0.32, T = 0.13;
+    /* the body lying on its back: calfskin with the hair on, the lighter patches of the hide */
+    k.bevel(W, T, D, 0.02, CALF, [0, T / 2, 0]);
+    for (let i = 0; i < 7; i++) k.put(new THREE.CircleGeometry(0.035 + (i % 3) * 0.014, 9).scale(1.5, 1, 1).rotateX(-Math.PI / 2), CALF_LIGHT, [-0.14 + (i * 0.047) % 0.28, T + 0.0012, -0.11 + ((i * 41) % 19) * 0.012], [0, i * 0.9, 0]);
+    for (let i = 0; i < 4; i++) k.put(new THREE.CircleGeometry(0.03 + (i % 2) * 0.012, 9).scale(1.4, 1, 1), CALF_LIGHT, [-0.15 + i * 0.1, T * 0.55, -D / 2 - 0.0012], [0, Math.PI, 0]);
+    /* the white straps over the body, the buckles */
+    for (const x of [-0.12, 0.12]) {
+      k.box(0.03, 0.004, D + 0.004, BUFF, [x, T + 0.002, 0]);
+      k.box(0.034, 0.012, 0.004, BRASS, [x, T * 0.7, -D / 2 - 0.003]);
+    }
+    /* the greatcoat rolled and strapped along the top edge */
+    k.cyl(0.055, 0.055, W + 0.06, COAT, [0, T + 0.05, -D / 2 + 0.04], [0, 0, Math.PI / 2], 16);
+    for (const x of [-0.15, 0, 0.15]) k.cyl(0.058, 0.058, 0.02, BUFF, [x, T + 0.05, -D / 2 + 0.04], [0, 0, Math.PI / 2], 16);
+    if (s) {
+      /* the flap thrown back towards +z; on the hide, the white gaiters folded and the white gloves */
+      k.box(W - 0.01, 0.008, 0.22, CALF, [0, 0.004, D / 2 + 0.11]);
+      k.box(0.12, 0.02, 0.26, WHITE, [-0.08, T + 0.012, 0.02], [0, 0.08, 0]);
+      for (let i = 0; i < 7; i++) k.ball(0.006, 0xd8d2c2, [-0.12, T + 0.024, -0.09 + i * 0.03]);
+      k.box(0.11, 0.02, 0.24, WHITE, [0.06, T + 0.03, 0.03], [0, -0.06, 0]);
+      for (const z of [0.08, 0.14]) {
+        k.box(0.09, 0.012, 0.05, WHITE, [0.1, T + 0.05, z], [0, 0.3, 0]);
+        for (let f = 0; f < 4; f++) k.box(0.012, 0.01, 0.045, WHITE, [0.07 + f * 0.016, T + 0.05, z + 0.045], [0, 0.3, 0]);
+      }
+    } else {
+      /* the flap closed over the front: a darker leather edge with its strap tab */
+      k.box(W + 0.004, 0.004, 0.03, 0x4a2c1a, [0, T + 0.002, D / 2 - 0.012]);
+      k.box(0.05, 0.004, 0.06, 0x4a2c1a, [0, T + 0.003, D / 2 - 0.04]);
+    }
+    return k.done();
+  },
 };
 
 export const FEEL_POKLONNAYA: Record<string, Feel> = {
   'pokl-spyglass': 'metal', 'pokl-plan': 'paper', 'pokl-gun': 'metal', 'pokl-musket': 'wood', 'pokl-bearskin': 'cloth',
-  'pokl-sketchbook': 'paper', 'pokl-watch': 'metal',
+  'pokl-sketchbook': 'paper', 'pokl-watch': 'metal', 'pokl-drum': 'wood', 'pokl-pack': 'cloth',
 };

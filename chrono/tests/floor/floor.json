@@ -264,8 +264,10 @@
   "poklonnaya-1812": {
    "items": [
     "bearskin",
+    "drum",
     "gun",
     "musket",
+    "pack",
     "plan",
     "sketchbook",
     "spyglass",
@@ -280,6 +282,7 @@
    "items": [
     "bearskin",
     "bundle",
+    "furs",
     "letter",
     "musket",
     "plan",

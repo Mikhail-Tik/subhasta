@@ -107,6 +107,8 @@ const HORSES: [number, number, number][] = Array.from({ length: 9 }, (_, i) => {
 const FIRES: V2[] = [[24, 34], [36, 27], [49, 40], [31, 50], [62, 31], [45, 60], [74, 54], [18, 63], [-4, 52], [58, 72], [86, 40], [30, 78]];
 const MESS = { x: 7.6, z: 8.4 };
 const BUNDLE = ahead(-3.6, 1.9);
+/* B-45: furs brought from the burning town, thrown down by the soldiers' fire (the place: ours) */
+const FURS = { x: 6.2, z: 8.6 };
 /** a point of the palace in its own axes: u along its front (south-west to north-east), n out of its front towards the camp */
 const PAL = (u: number, n: number, y: number): [number, number, number] => [-38 + (u + n) * Math.SQRT1_2, y, -38 + (n - u) * Math.SQRT1_2];
 /** the domes are green on Martens's sheet */
@@ -200,7 +202,7 @@ export const petrovsky1812: RoomScene = {
     at('segur-1826', 't. II, p. 53–55'), at('md-1840', 'ч. 2, с. 543–544')),
   spaces: [
     { id: 'court', name: 'Перед Петровским дворцом', kind: 'yard', bounds: [-30, 48, -24, 50], ceiling: 14,
-      blocks: [[TABLE.x - 0.7, TABLE.x + 0.7, TABLE.z - 0.7, TABLE.z + 0.7]],
+      blocks: [[TABLE.x - 0.7, TABLE.x + 0.7, TABLE.z - 0.7, TABLE.z + 0.7], [FURS.x - 0.45, FURS.x + 0.45, FURS.z - 0.45, FURS.z + 0.45]],
       eye: [-7.5, 1.7, -5.2], aim: [40, 3, 38], fov: 52, doors: [] },
   ],
   fabric: {
@@ -305,6 +307,16 @@ export const petrovsky1812: RoomScene = {
         'Э. Лабом, с. 214, перевод редакции.', at('labaume-1814', 'p. 214')),
       action: { verb: 'Развязать узел', done: 'Всё, что спасли', states: 2 },
     },
+    {
+      id: 'furs', name: 'Меха из города', shape: 'petr-furs', space: 'court', at: [FURS.x, 0, FURS.z], turn: -35,
+      lenses: ['society', 'history'], feel: 'cloth',
+      caption: yes('Из горящей Москвы солдаты несли меха охапками: накидывали на плечи лучшие шубы без разбору, многие — женские и детские.',
+        at('labaume-1814', 'p. 205'), at('bourgogne-1910', 'p. 30')),
+      detail: once('Тушить было нечем: «Ростопчин велел вывезти все пожарные трубы; несколько ещё нашлось, но неисправных», — пишет сержант гвардии Бургонь.',
+        'А. Бургонь, «Mémoires du sergent Bourgogne» (изд. 1910 г.), с. 30, перевод редакции: «Rostopchin avait fait emmener toutes les pompes. Il s\'en trouva encore quelques-unes, mais hors de service». Меха у костра — наша расстановка: Бургонь спал на них в городе, Лабом видел их на плечах грабителей (с. 205).',
+        at('bourgogne-1910', 'p. 30')),
+      action: { verb: 'Развернуть шубу', done: 'Шуба на меху', states: 2 },
+    },
   ],
   quest: {
     title: 'Пожар Москвы',
@@ -357,6 +369,9 @@ export const petrovsky1812: RoomScene = {
     { id: 'kremlin', date: '1812-09-16', place: 'Кремль',
       line: once('Накануне в Кремле: «Огонь в Кремле!» — горит Арсенальная башня, балайщики на железных крышах сметают хлопья огня.',
         'Ф.-П. де Сегюр, т. II, с. 50—52, перевод редакции.', at('segur-1826', 't. II, p. 50–52')) },
+    { id: 'battalion', date: '1812-09-16', place: 'Кремль',
+      line: once('В Кремле остался один батальон 2-го егерского полка гвардии: он уберёг дворец от огня, и 18-го утром Наполеон вернулся туда.',
+        'А. Бургонь, с. 27, перевод редакции; гвардейские полки в это время встают у Петровского дворца (он же, с. 27).', at('bourgogne-1910', 'p. 27')) },
     { id: 'kutuzov', date: '1812-09-17', place: 'Между Москвой и Калугой',
       line: once('Кутузов, отступивший на восток, поворачивает к югу и встаёт между Москвой и Калугой.',
         'Ф.-П. де Сегюр, т. II, с. 56—57 — как об этом узнал Наполеон.', at('segur-1826', 't. II, p. 56–57')) },
@@ -381,7 +396,11 @@ export const petrovsky1812: RoomScene = {
     { id: 'labaume-1814', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'Eugène Labaume', year: 1814,
       title: 'Relation circonstanciée de la campagne de Russie. Paris: C. L. F. Panckoucke, 1814 (кн. V—VI)',
       url: 'https://archive.org/details/relationcircons00laba',
-      note: 'Лабом — капитан-географ штаба IV корпуса. Страницы 190, 214, 217, 221—223 сверены по сканy. Цитаты — в переводе редакции.' },
+      note: 'Лабом — капитан-географ штаба IV корпуса. Страницы 190, 205, 214, 217, 221—223 сверены по скану. Цитаты — в переводе редакции.' },
+    { id: 'bourgogne-1910', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'Adrien Bourgogne', year: 1910,
+      title: 'Mémoires du sergent Bourgogne (1812—1813), publiés d\'après le manuscrit original par Paul Cottin et Maurice Hénault. 6e éd. Paris: Hachette, 1910 (гл. II)',
+      url: 'https://archive.org/details/bub_gal_ark_12148_bpt6k292243',
+      note: 'А. Бургонь (1785—1867) — сержант императорской гвардии в походе 1812 года; воспоминания написаны после войны и изданы по рукописи. Скан экземпляра Национальной библиотеки Франции (Gallica, ark:/12148/bpt6k292243). Страницы 27 и 30 сверены по скану. Цитаты — в переводе редакции.' },
     { id: 'europeana-martens', sourceType: 'archival_doc', host: 'library', authorOrInstitution: 'Landesarchiv Baden-Württemberg, Hauptstaatsarchiv Stuttgart; Europeana',
       title: 'Christian von Martens. «Petrowskoi Palast bei Moskau, in welchem Napoleon während des Brandes wohnte», Vorderansicht; Aquarell, 7.10.1812. J 56 Bü 5 (CC BY 3.0)',
       url: 'https://www.europeana.eu/item/542/item_COSZ3N5QPGFHLI5N3RXLCS6F52Z5TMWE', note: 'Прочитана запись Europeana; изображение просмотрено в миниатюре Europeana (400 × 250 пикселей) 22 декабря 2026 года: надпись «Petrowskoi Palast bei Moskau in welchem Napoleon während des Brandes wohnte», «1812», «7 Octbr» читается на листе.' },

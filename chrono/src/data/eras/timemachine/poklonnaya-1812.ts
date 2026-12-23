@@ -95,6 +95,9 @@ const MOSCOW: SkylineItem[] = [
 const TABLE = { x: 6.4, z: -2.6, h: 0.74 };
 const DRUM = { x: -8.6, z: 3.0, h: 0.42 };
 const STOOL = { x: 2.4, z: 3.6, h: 0.44 };
+/* B-45: a drum of the Guard and a grenadier's knapsack by the left end of the ranks (their places: ours) */
+const GUARD_DRUM = { x: -2.7, z: -10.9 };
+const PACK = { x: -2.5, z: -12.5 };
 const fabric: FabricPart[] = [
   { kind: 'mound', at: [0, GROUND, 0], size: [1300, 40, 1300], material: 'grass' },
   { kind: 'box', at: [0, -2, 0], size: [58, 2, 58], material: 'grass' },
@@ -145,16 +148,16 @@ export const poklonnaya1812: RoomScene = {
     at('segur-1826', 't. II, p. 31, 34'), at('labaume-1814', 'p. 178'), at('md-1840', 'с. 523')),
   spaces: [
     { id: 'hill', name: 'Вершина Поклонной горы', kind: 'yard', bounds: [-24, 24, -24, 24], ceiling: 14,
-      blocks: [[TABLE.x - 0.5, TABLE.x + 0.5, TABLE.z - 0.7, TABLE.z + 0.7], [10.0, 13.2, 1.6, 3.4], [DRUM.x - 0.35, DRUM.x + 0.35, DRUM.z - 0.35, DRUM.z + 0.35]],
+      blocks: [[TABLE.x - 0.5, TABLE.x + 0.5, TABLE.z - 0.7, TABLE.z + 0.7], [10.0, 13.2, 1.6, 3.4], [DRUM.x - 0.35, DRUM.x + 0.35, DRUM.z - 0.35, DRUM.z + 0.35],
+        [GUARD_DRUM.x - 0.3, GUARD_DRUM.x + 0.3, GUARD_DRUM.z - 0.3, GUARD_DRUM.z + 0.3]],
       eye: [-11.2, 1.7, 1.6], aim: [30, 0.6, -11], fov: 48,
       doors: [] },
   ],
   fabric: {
     parts: fabric,
     features: [{ kind: 'skyline', id: 'moscow-1812', proxy: 720, visibility: 16000, items: MOSCOW }],
-    measure: once('Сегюр объясняет имя горы так: с её вершины жители, увидев свой святой город, крестятся и кланяются ему.',
-      'Ф.-П. де Сегюр, «Histoire de Napoléon…», т. II, с. 31 — объяснение француза, перевод редакции; высоты и очертаний горы в 1812 году источники не дают.',
-      at('segur-1826', 't. II, p. 31')),
+    measure: yes('Имя горы двое французов объясняют одинаково: увидев с вершины святой город, москвичи кланяются ему и крестятся. Сержанту Бургоню это сказал пленный русский священник.',
+      at('segur-1826', 't. II, p. 31'), at('bourgogne-1910', 'p. 14')),
     reconstructed: [
       'Холм — широкая гора с плоской вершиной, на 40 м выше равнины: обмеров горы 1812 года нет, высота дана приблизительно по рельефу.',
       'Где стоял Наполеон, где была ставка и где выстроилась гвардия, источники не говорят: стол, барабан, табурет, пушка и строй — наши.',
@@ -235,6 +238,28 @@ export const poklonnaya1812: RoomScene = {
         'Облик часов наш; час — по двум очевидцам (Сегюр, Лабом).'),
       action: { verb: 'Открыть крышку', done: 'Два часа пополудни', states: 2 },
     },
+    {
+      id: 'drum', name: 'Барабан гвардии', shape: 'pokl-drum', space: 'hill', at: [GUARD_DRUM.x, 0, GUARD_DRUM.z], turn: 15,
+      lenses: ['history', 'art'], feel: 'wood',
+      caption: once('У заставы раскатится дробь всех барабанов гвардии и команда «Смирно!»: это сигнал входить в город.',
+        'Мемуары сержанта гвардии А. Бургоня (изд. 1910 г.), с. 14, перевод редакции: «Un roulement de tous les tambours de la Garde se fait entendre, suivi du commandement de Garde à vous! C\'est le signal d\'entrer en ville». Один рассказчик.',
+        at('bourgogne-1910', 'p. 14')),
+      detail: once('«Было три часа пополудни; мы вступаем сомкнутой колонной по взводам, музыка впереди», — вспоминает Бургонь.',
+        'А. Бургонь, с. 14, перевод редакции («Il était trois heures après midi; nous faisons notre entrée en marchant en colonne serrée par pelotons, musique en tête»). Облик барабана — медь, синие обручи, белые шнуры — тип эпохи, наш.',
+        at('bourgogne-1910', 'p. 14')),
+      action: { verb: 'Ударить дробь', done: 'Гвардия, смирно!', states: 2 },
+    },
+    {
+      id: 'pack', name: 'Ранец гренадера', shape: 'pokl-pack', space: 'hill', at: [PACK.x, 0, PACK.z], turn: -20,
+      lenses: ['history', 'society'], feel: 'cloth',
+      caption: once('«Пока мы смотрели на город, пришёл приказ надеть парадную форму», — вспоминает сержант императорской гвардии Бургонь.',
+        'А. Бургонь, «Mémoires du sergent Bourgogne» (изд. 1910 г.), с. 13, перевод редакции: «Pendant que nous étions à contempler cette ville, l\'ordre de se mettre en grande tenue arrive».',
+        at('bourgogne-1910', 'p. 13')),
+      detail: once('«Мы, императорская гвардия, прошли больше тысячи двухсот льё без отдыха». Его путь начался в Португалии: это больше 4600 км.',
+        'А. Бургонь, с. 13 («plus de douze cents lieues sans nous reposer»), перевод редакции; о пути «от Португалии до Москвы» — подпись к первой главе, с. 12. Пересчёт в километры наш (почтовое льё ≈ 3,9 км). Белые гетры и перчатки парадной формы — по тексту Музея армии о манекене гренадера; что лежало в ранце, Бургонь не пишет: это наше.',
+        at('bourgogne-1910', 'p. 12–13'), at('musee-grenadier', 'текст о манекене', 'S')),
+      action: { verb: 'Достать парадную форму', done: 'Белые гетры и перчатки', states: 2 },
+    },
   ],
   quest: {
     title: 'Ключи от Москвы',
@@ -293,6 +318,9 @@ export const poklonnaya1812: RoomScene = {
     { id: 'volkonsky', date: '1812-09-14', place: 'Москва',
       line: yes('«Итак, 2-го город без полицыи, наполнен мародерами, кои все начали грабить…» — Д. М. Волконский о Москве в этот день.',
         at('volkonsky', 'запись о 2 сентября, с. 143', 'S')) },
+    { id: 'redoubt', date: '1812-09-13', place: 'Поклонная гора',
+      line: once('Накануне утром на этой горе Кутузов велел строить редут. Ермолов сказал: здесь «будет разбит непременно». Кутузов пощупал ему пульс: «Здоров ли ты?»',
+        'Записки А. П. Ермолова (1865), с. 208; орфография осовременена. Один рассказчик.', at('ermolov-1865', 'с. 208')) },
     { id: 'fili', date: '1812-09-13', place: 'Фили',
       line: once('Вечером накануне в избе крестьянина Фролова Кутузов решил: Москву оставить, армию сберечь.',
         'Совет и слова Кутузова — Михайловский-Данилевский, ч. 2, с. 285—290; журнал военных действий на 1 сентября — по статье В. М. Безотосного «Совет в Филях»; имя хозяина — по музею-панораме.',
@@ -314,6 +342,14 @@ export const poklonnaya1812: RoomScene = {
       title: 'Relation circonstanciée de la campagne de Russie. Paris: C. L. F. Panckoucke, 1814 (кн. V)',
       url: 'https://archive.org/details/relationcircons00laba',
       note: 'Лабом — капитан-географ штаба IV корпуса; смотрел на Москву с другой высоты. Цитаты — в переводе редакции.' },
+    { id: 'ermolov-1865', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'А. П. Ермолов', year: 1865,
+      title: 'Записки Алексея Петровича Ермолова. Ч. 1: 1801—1812 гг. М., 1865',
+      url: 'https://archive.org/details/zapiskialeksejapetrovichaermolovach141',
+      note: 'Ермолов — начальник штаба 1-й армии. С. 208 прочитана по снимку страницы (лист = страница + 3). Цитаты — в современной орфографии.' },
+    { id: 'bourgogne-1910', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'Adrien Bourgogne', year: 1910,
+      title: 'Mémoires du sergent Bourgogne (1812—1813), publiés d\'après le manuscrit original par Paul Cottin et Maurice Hénault. 6e éd. Paris: Hachette, 1910 (гл. I—II)',
+      url: 'https://archive.org/details/bub_gal_ark_12148_bpt6k292243',
+      note: 'А. Бургонь (1785—1867) — сержант императорской гвардии в походе 1812 года; воспоминания написаны после войны и изданы по рукописи. Скан экземпляра Национальной библиотеки Франции (Gallica, ark:/12148/bpt6k292243). Цитаты — в переводе редакции.' },
     { id: 'md-1840', sourceType: 'academic_monograph', host: 'facsimile', authorOrInstitution: 'А. И. Михайловский-Данилевский', year: 1840,
       title: 'Описание Отечественной войны 1812 года, по высочайшему повелению сочиненное. Ч. 2. СПб., 1840',
       url: 'https://archive.org/details/opisanieotechestvennojvojny1812godapovy10',
