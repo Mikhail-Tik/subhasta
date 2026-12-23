@@ -185,7 +185,16 @@
    "chair",
    "telephone",
    "map",
-   "notebook"
+   "notebook",
+   "mandate",
+   "rifle",
+   "frame",
+   "tea",
+   "ticket",
+   "pamphlet",
+   "stamp",
+   "bundle",
+   "sign"
   ],
   "eggs": [
    "blok",
@@ -648,7 +657,10 @@
    "w-batyushkov-neman-1813",
    "w-c10-izvestiya-kulm-1813",
    "w-md-paris-19-march-1814",
-   "w-latour-new-orleans-1815"
+   "w-latour-new-orleans-1815",
+   "w-napoleon-goerlitz-bohemia-peace-1813",
+   "w-napoleon-saint-dizier-partisans-1814",
+   "w-louis-xviii-wounds-of-state-1814"
   ]
  },
  "painting scene bastille-1789": {
