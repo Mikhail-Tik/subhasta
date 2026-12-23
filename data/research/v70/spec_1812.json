@@ -3730,5 +3730,35 @@
   },
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "Print after Gérard: the French camp on the eve of Austerlitz."
+ },
+ {
+  "key": "rijks-200331899-gezicht-op-de-oude-vesting-in-korfoe",
+  "src": "rijks:200331899",
+  "for": [
+   "frame-corfu-1799"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "View of the Old Fortress of Corfu",
+   "ru": "Старая крепость Корфу"
+  },
+  "date": "1860",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Photograph of c. 1860: the Old Fortress of Corfu, surrendered by the French to Ushakov's squadron in March 1799."
+ },
+ {
+  "key": "rijks-200323489-gezicht-op-de-nieuwe-vesting-in-korfoe",
+  "src": "rijks:200323489",
+  "for": [
+   "frame-corfu-1799"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "View of the New Fortress of Corfu",
+   "ru": "Новая крепость Корфу"
+  },
+  "date": "1860",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Photograph of c. 1860: the New Fortress of Corfu."
  }
 ]

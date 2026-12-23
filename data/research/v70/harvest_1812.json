@@ -5828,5 +5828,59 @@
     "ru": "Канун Аустерлицкого сражения"
    }
   }
+ },
+ {
+  "for": [
+   "frame-corfu-1799"
+  ],
+  "pic": {
+   "key": "rijks-200331899-gezicht-op-de-oude-vesting-in-korfoe",
+   "page": "https://id.rijksmuseum.nl/200331899",
+   "inst": {
+    "en": "Rijksmuseum, Amsterdam",
+    "ru": "Рейксмузеум, Амстердам"
+   },
+   "author": "fotograaf: anoniem, Korfoe (stad)",
+   "year": 1860,
+   "lic": "Public Domain (Rijksmuseum)",
+   "u": "https://iiif.micr.io/JVBeI/full/max/0/default.jpg",
+   "w": 1600,
+   "h": 1131,
+   "w0": 3000,
+   "h0": 2120,
+   "date": "1860",
+   "title": "Gezicht op de Oude Vesting in Korfoe",
+   "cap": {
+    "en": "View of the Old Fortress of Corfu",
+    "ru": "Старая крепость Корфу"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-corfu-1799"
+  ],
+  "pic": {
+   "key": "rijks-200323489-gezicht-op-de-nieuwe-vesting-in-korfoe",
+   "page": "https://id.rijksmuseum.nl/200323489",
+   "inst": {
+    "en": "Rijksmuseum, Amsterdam",
+    "ru": "Рейксмузеум, Амстердам"
+   },
+   "author": "fotograaf: anoniem, Korfoe (stad)",
+   "year": 1860,
+   "lic": "Public Domain (Rijksmuseum)",
+   "u": "https://iiif.micr.io/kkEsa/full/max/0/default.jpg",
+   "w": 1600,
+   "h": 1234,
+   "w0": 3000,
+   "h0": 2314,
+   "date": "1860",
+   "title": "Gezicht op de Nieuwe Vesting in Korfoe",
+   "cap": {
+    "en": "View of the New Fortress of Corfu",
+    "ru": "Новая крепость Корфу"
+   }
+  }
  }
 ]

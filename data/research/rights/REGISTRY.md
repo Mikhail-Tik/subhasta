@@ -2,7 +2,7 @@
 
 Written by `tools/rights_registry.py` from the harvest records; do not edit by hand. Every picture is taken only where the holding institution itself marks it free to reuse, and the line below is its own wording. "Original" is the institution's full-resolution file; the website shows a web copy.
 
-**282 pictures**: 282 open, 0 to check, 0 without a file; 131 web copies of 2000 px or more, 143 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
+**284 pictures**: 284 open, 0 to check, 0 without a file; 131 web copies of 2000 px or more, 145 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
 
 | Picture | Institution | Rights, as the institution gives them | Web copy | Used in |
 |---|---|---|---|---|
@@ -262,6 +262,8 @@ Written by `tools/rights_registry.py` from the harvest records; do not edit by h
 | [Bivouac at Molodechno, 3-4 December 1812: an episode from Napoleon's Retreat fro](https://id.rijksmuseum.nl/20028005) · painter: Johannes Hari (I) | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 2000×1505, 320 KB | data/research/v36/stories_1812.json; data/research/v70/harvest_1812.json → ch:07-berezina, |
 | [Portret van de Franse militair Jean-Baptiste Jules Bernadotte](https://id.rijksmuseum.nl/200306356) · prentmaker: Ludwig Gottlieb Portman (ver | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 955×1600, 406 KB | data/research/v70/harvest_1812.json → frame-grossbeeren-1813 |
 | [Terugtocht van een bataljon bij Waterloo, 18 juni 1815](https://id.rijksmuseum.nl/200307633) · drukker: Gihaut frères (vermeld op objec | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 2000×1326, 318 KB | data/research/v70/harvest_1812.json → frame-waterloo-1815 |
+| [Gezicht op de Nieuwe Vesting in Korfoe](https://id.rijksmuseum.nl/200323489) · fotograaf: anoniem, Korfoe (stad) | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 1600×1234, 272 KB | data/research/v70/harvest_1812.json → frame-corfu-1799 |
+| [Gezicht op de Oude Vesting in Korfoe](https://id.rijksmuseum.nl/200331899) · fotograaf: anoniem, Korfoe (stad) | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 1600×1131, 281 KB | data/research/v70/harvest_1812.json → frame-corfu-1799 |
 | [Gezicht op het Birzhevaya Ploshchad in Sint-Petersburg](https://id.rijksmuseum.nl/200333465) · fotograaf: Albert Felisch (vermeld op ob | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 1600×812, 199 KB | data/research/v70/harvest_1812.json → ch:p4-eve |
 | [Veldslag bij Waterloo, den 18 Juny 1815. Op het Oogenblik, waarin zyne Koninklyk](https://id.rijksmuseum.nl/200428393) · publisher: Jan Anthonie Langendijk Dzn ( | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 2000×1411, 503 KB | data/research/v70/harvest_1812.json → frame-waterloo-1815 |
 | [Napoleon in bad, 1813](https://id.rijksmuseum.nl/200435467) · prentmaker: George Cruikshank (vermeld o | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 2000×1378, 596 KB | data/research/v70/harvest_1812.json → ch:e2-leipzig, home-front-1812#13, ch:e1-campaign-18 |

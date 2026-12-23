@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 282,
-  "open": 282,
+  "pictures": 284,
+  "open": 284,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 143
+  "original_at_least_2000px": 145
  },
  "pictures": [
   {
@@ -5126,6 +5126,48 @@
    "w": 2000,
    "h": 1326,
    "kb": 318,
+   "status": "open"
+  },
+  {
+   "key": "rijks-200323489-gezicht-op-de-nieuwe-vesting-in-korfoe",
+   "file": "data/research/v35/pictures/rijks-200323489-gezicht-op-de-nieuwe-vesting-in-korfoe.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-corfu-1799"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/200323489",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/kkEsa/full/max/0/default.jpg",
+   "title": "Gezicht op de Nieuwe Vesting in Korfoe",
+   "author": "fotograaf: anoniem, Korfoe (stad)",
+   "year": 1860,
+   "w0": 3000,
+   "h0": 2314,
+   "use": "website",
+   "w": 1600,
+   "h": 1234,
+   "kb": 272,
+   "status": "open"
+  },
+  {
+   "key": "rijks-200331899-gezicht-op-de-oude-vesting-in-korfoe",
+   "file": "data/research/v35/pictures/rijks-200331899-gezicht-op-de-oude-vesting-in-korfoe.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-corfu-1799"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/200331899",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/JVBeI/full/max/0/default.jpg",
+   "title": "Gezicht op de Oude Vesting in Korfoe",
+   "author": "fotograaf: anoniem, Korfoe (stad)",
+   "year": 1860,
+   "w0": 3000,
+   "h0": 2120,
+   "use": "website",
+   "w": 1600,
+   "h": 1131,
+   "kb": 281,
    "status": "open"
   },
   {
