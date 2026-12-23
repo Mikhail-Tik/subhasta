@@ -176,6 +176,77 @@
   ]
  },
  {
+  "id": "rev-voice-g-1",
+  "chapterId": "p0-capital",
+  "date": {
+   "start": "1868-03-21",
+   "precision": "day"
+  },
+  "regionId": "r-1",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Фабричные инспекторы: дети «на полставки»",
+  "context": "Отчёт инспекторов фабрик министру внутренних дел, отпечатанный для парламента в Лондоне. Маркс брал такие отчёты в Британском музее; здесь — из хлопкового Блэкберна. Перевод редакции.",
+  "excerpt": {
+   "text": "…schools… for the education of the children of the working classes are attended by factory children, who are compelled by law to be in school at least three hours a day for five days in the week. From the fact that they are employed one half of the day in the factory, while they attend school the other, they are termed half-timers.",
+   "lang": "en",
+   "translation": {
+    "text": "…школы для детей рабочего класса посещают фабричные дети: закон обязывает их быть в школе не меньше трёх часов в день пять дней в неделю. Полдня они работают на фабрике, полдня учатся — и потому зовутся «половинщиками»",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "factory-inspectors-1868",
+   "citationDetail": "p. 24",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон, Управление фабричных инспекторов",
+   "coord": {
+    "lat": 51.5034,
+    "lng": -0.1276
+   }
+  }
+ },
+ {
+  "id": "rev-voice-g-3",
+  "chapterId": "p0-capital",
+  "date": {
+   "start": "1872-05-01",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Кропоткин: «В народ!»",
+  "context": "Кропоткин о поколении 1870-х: тысячи юношей и девушек из обеспеченных семей уходят учить и лечить крестьян. Так рождается «хождение в народ». Перевод редакции.",
+  "excerpt": {
+   "text": "Five years later, thousands and thousands of the Russian youth — the best part of it — were doing the same. Their watchword was, \"V naród!\" (To the people; be the people.)",
+   "lang": "en",
+   "translation": {
+    "text": "Пять лет спустя тысячи и тысячи русских юношей — лучшая часть молодёжи — делали то же самое. Их лозунгом было «В народ!» (к народу; будь народом)",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "kropotkin-memoirs-1899",
+   "citationDetail": "p. 301 (л. копии 326, сверено по изображению)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  },
+  "people": [
+   "kropotkin"
+  ]
+ },
+ {
   "id": "rev-voice-p0-capital-3",
   "chapterId": "p0-capital",
   "date": {
@@ -210,6 +281,43 @@
   },
   "people": [
    "marx"
+  ]
+ },
+ {
+  "id": "rev-voice-g-2",
+  "chapterId": "p0-capital",
+  "date": {
+   "start": "1876-07-12",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Кропоткин: «Сейчас или никогда!»",
+  "context": "Князь, географ и анархист Пётр Кропоткин бежит из тюремного госпиталя в Петербурге летом 1876 г. Сигнал друзей — скрипка в доме напротив. Англ. текст автора (1899), перевод редакции.",
+  "excerpt": {
+   "text": "Immediately, the violinist — a good one, I must say — began a wildly exciting mazurka from Kontsky, as if to say, \"Straight on now, — this is your time!\" I moved slowly to the nearer end of the footpath, trembling at the thought that the mazurka might stop before I reached it.",
+   "lang": "en",
+   "translation": {
+    "text": "И тут скрипач — надо сказать, хороший — заиграл бешено-зажигательную мазурку Контского, словно говоря: «Прямо вперёд — теперь твоё время!» Я медленно пошёл к ближнему концу дорожки, дрожа при мысли, что мазурка оборвётся раньше, чем я дойду",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "kropotkin-memoirs-1899",
+   "citationDetail": "p. 371",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петербург, военный госпиталь",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  },
+  "people": [
+   "kropotkin"
   ]
  },
  {
@@ -340,6 +448,40 @@
   }
  },
  {
+  "id": "rev-voice-g-4",
+  "chapterId": "p1-empire",
+  "date": {
+   "start": "1895-12-21",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Крупская: работа «без внешнего эффекта»",
+  "context": "Крупская вспоминает петербургские кружки 1894–1895 гг., перед арестом «Союза борьбы»: не подвиги, а будничная связь с рабочими.",
+  "excerpt": {
+   "text": "Этот петербургский период работы Владимира Ильича был периодом чрезвычайно важной, но невидной по существу, незаметной работы. Он сам так характеризовал ее. В ней не было внешнего эффекта. Вопрос шел не о геройских подвигах, а о том, как наладить тесную связь с массой, сблизиться с ней",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "krupskaya-1926",
+   "citationDetail": "с. 22",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  },
+  "people": [
+   "krupskaya",
+   "lenin"
+  ]
+ },
+ {
   "id": "rev-p1-empire-3-life",
   "chapterId": "p1-empire",
   "date": {
@@ -398,6 +540,72 @@
   "people": [
    "nicholas-ii",
    "alexandra-feodorovna"
+  ]
+ },
+ {
+  "id": "rev-voice-g-5",
+  "chapterId": "p1-empire",
+  "date": {
+   "start": "1896-05-30",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Витте: на Ходынке «убито и искалечено около двух тысяч»",
+  "context": "Министр финансов С. Ю. Витте узнаёт о давке на Ходынском поле, когда садится в экипаж, чтобы ехать на народное гулянье по случаю коронации.",
+  "excerpt": {
+   "text": "Так вот, едучи туда, садясь в экипаж, я вдруг узнаю, что на Ходынском поле, где должно происходить народное гулянье, утром произошла катастрофа, произошла страшная давка народа, при чем было убито и искалечено около двух тысяч человек.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "witte-1923",
+   "citationDetail": "т. 1, с. 53",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва, Ходынское поле",
+   "coord": {
+    "lat": 55.789,
+    "lng": 37.532
+   }
+  },
+  "people": [
+   "witte"
+  ]
+ },
+ {
+  "id": "rev-voice-g-6",
+  "chapterId": "p1-empire",
+  "date": {
+   "start": "1896-05-30",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Витте: не отменят ли праздник?",
+  "context": "По дороге на Ходынское поле Витте думает, отменит ли царь торжество после катастрофы. Гулянье не отменили; вечером был бал у французского посла (там же, с. 59–60).",
+  "excerpt": {
+   "text": "Затем у меня являлся вопрос: не последует ли приказ Государя, чтобы это веселое торжество, по случаю происшедшего несчастья, обратить в торжество печальное и вместо слушания песен и концертов выслушать на поле торжественное богослуженье?",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "witte-1923",
+   "citationDetail": "т. 1, с. 54",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва, Ходынское поле",
+   "coord": {
+    "lat": 55.789,
+    "lng": 37.532
+   }
+  },
+  "people": [
+   "witte"
   ]
  },
  {
@@ -585,6 +793,73 @@
   ]
  },
  {
+  "id": "rev-voice-g-7",
+  "chapterId": "p1-empire",
+  "date": {
+   "start": "1903-07-30",
+   "precision": "day"
+  },
+  "regionId": "r-4",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Протокол съезда: «Весело жить в такое время!»",
+  "context": "Первое заседание II съезда РСДРП, Брюссель, 30 июля 1903 г., 14:55, присутствуют 48 человек. Съезд открывает Г. В. Плеханов, ветеран группы «Освобождение труда».",
+  "excerpt": {
+   "text": "Положение дел настолько благоприятно теперь для нашей партии, что каждый из нас, российских социалдемократов, может воскликнуть и, может быть, не раз уже восклицал словами рыцаря-гуманиста: „Весело жить в такое время!“.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "protokoly-ii-sezda-1932",
+   "citationDetail": "с. 3",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Брюссель",
+   "coord": {
+    "lat": 50.8467,
+    "lng": 4.3525
+   }
+  },
+  "people": [
+   "plekhanov"
+  ]
+ },
+ {
+  "id": "rev-voice-g-8",
+  "chapterId": "p1-empire",
+  "date": {
+   "start": "1903-07-30",
+   "precision": "day"
+  },
+  "regionId": "r-4",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Крупская: молодёжь «вряд ли поймёт»",
+  "context": "Крупская спустя двадцать лет о том, чем был для Ленина нелегальный съезд в Брюсселе, где окно мучного склада завешено красной материей.",
+  "excerpt": {
+   "text": "Теперешняя молодежь, которая не знает, что значит годами ждать возможности обсудить сообща, со всей партией в целом, самые основные вопросы партийной программы и тактики, которая не представляет себе, с какими трудностями связан был созыв нелегального съезда в те времена, — вряд ли поймет до конца это отношение Ильича к партийным съездам.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "krupskaya-1926",
+   "citationDetail": "с. 90",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Брюссель",
+   "coord": {
+    "lat": 50.8467,
+    "lng": 4.3525
+   }
+  },
+  "people": [
+   "krupskaya",
+   "lenin"
+  ]
+ },
+ {
   "id": "rev-voice-1-japan-1",
   "chapterId": "1-japan",
   "date": {
@@ -693,6 +968,39 @@
   ]
  },
  {
+  "id": "rev-voice-g-9",
+  "chapterId": "1-japan",
+  "date": {
+   "start": "1904-11-01",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Гапон: «Япошки наверное скоро будут разбиты»",
+  "context": "Священник Георгий Гапон о том, как менялось отношение петербургских рабочих его «Собрания» к войне в 1904 г. Орфография осовременена.",
+  "excerpt": {
+   "text": "Вначале рабочие хотя и не высказывали интереса к войне, все же сочувствовали ей, желая побед русскому оружию и предлагая идти добровольцами. «Япошки наверное скоро будут разбиты», с насмешкой говорили они. Но вскоре настроение изменилось.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "gapon-1918",
+   "citationDetail": "с. 53",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  },
+  "people": [
+   "gapon"
+  ]
+ },
+ {
   "id": "rev-voice-life-7",
   "chapterId": "1-japan",
   "date": {
@@ -727,6 +1035,43 @@
   },
   "people": [
    "rashevsky",
+   "nozhin"
+  ]
+ },
+ {
+  "id": "rev-voice-g-10",
+  "chapterId": "1-japan",
+  "date": {
+   "start": "1904-12-03",
+   "precision": "day"
+  },
+  "regionId": "r-5",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Ножин: мир следит за телеграфной лентой",
+  "context": "Корреспондент Е. К. Ножин, проживший осаду Порт-Артура, о штурмах высоты 203 в начале декабря 1904 г. Сокр. англ. пер. A. B. Lindsay (1908), перевод редакции.",
+  "excerpt": {
+   "text": "While men were slaughtering each other in thousands on this hill the civilized world watched the tape, wondering who would win, what the end would be. How many protested or were even indignant at this legalized butchery?",
+   "lang": "en",
+   "translation": {
+    "text": "Пока на этой горе люди тысячами убивали друг друга, цивилизованный мир следил за телеграфной лентой, гадая, кто победит и чем всё кончится. Многие ли протестовали или хотя бы возмущались этой узаконенной бойней?",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "nozhin-port-arthur-1908",
+   "citationDetail": "p. 252",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Порт-Артур",
+   "coord": {
+    "lat": 38.81,
+    "lng": 121.25
+   }
+  },
+  "people": [
    "nozhin"
   ]
  },
@@ -912,6 +1257,78 @@
   "provenance": {
    "sourceId": "witte-1923",
    "citationDetail": "т. 1, с. 351",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Портсмут (США)",
+   "coord": {
+    "lat": 43.0718,
+    "lng": -70.7626
+   }
+  },
+  "people": [
+   "witte"
+  ]
+ },
+ {
+  "id": "rev-voice-g-11",
+  "chapterId": "2-1905",
+  "date": {
+   "start": "1905-09-05",
+   "precision": "day"
+  },
+  "regionId": "r-6",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Портсмутский договор: юг Сахалина — Японии",
+  "context": "Текст мирного договора, подписанного в Портсмуте 5 сентября 1905 г. Витте, Розеном, Комурой и Такахирой, в изложении журнала «The Advocate of Peace». Перевод редакции.",
+  "excerpt": {
+   "text": "Article IX. Russia cedes to Japan the southern part of Sakhalin Island as far north as the fiftieth degree of north latitude, together with the islands depending thereon. The right of free navigation is assured in the bays of La Perouse and Tartare.",
+   "lang": "en",
+   "translation": {
+    "text": "Статья IX. Россия уступает Японии южную часть острова Сахалин до пятидесятого градуса северной широты вместе с прилегающими островами. Свободное плавание обеспечено в проливах Лаперуза и Татарском",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "advocate-portsmouth-1905",
+   "citationDetail": "p. 208",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Портсмут (США)",
+   "coord": {
+    "lat": 43.0718,
+    "lng": -70.7626
+   }
+  },
+  "people": [
+   "witte",
+   "komura",
+   "rosen"
+  ]
+ },
+ {
+  "id": "rev-voice-g-12",
+  "chapterId": "2-1905",
+  "date": {
+   "start": "1905-09-05",
+   "precision": "day"
+  },
+  "regionId": "r-6",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Витте: «как актер на большой сцене»",
+  "context": "Витте о том, как держался в Америке: доступно для прессы, просто с публикой — и как это, по его мнению, помогло заключить мир.",
+  "excerpt": {
+   "text": "Этой программы я строго держался в течение всего моего пребывания в Америке, где по особым условиям, в которых находился, я был ежеминутно на виду, как актер на большой сцене, полной народом. Эта программа мне во многом помогла окончить дело благоприятным миром в Портсмуте.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "witte-1923",
+   "citationDetail": "т. 1, с. 341",
    "certainty": "V"
   },
   "place": {
@@ -1244,6 +1661,40 @@
   }
  },
  {
+  "id": "rev-voice-g-18",
+  "chapterId": "3-duma",
+  "date": {
+   "start": "1912-04-27",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Коковцов: «все свелось к Ленскому побоищу»",
+  "context": "Председатель Совета министров В. Н. Коковцов о том, как Дума встретила слова министра Макарова о Лене «так было — так и будет».",
+  "excerpt": {
+   "text": "Эти слова произвели на Думу и печать ошеломляющее впечатление. Забыли Распутина, забыли текущую работу, приостановили занятия Комиссий и заседания Общего Собрания; Дума стала напоминать дни первой и второй Думы, и все свелось к «Ленскому побоищу».",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "kokovtsov-1933-t2",
+   "citationDetail": "т. II, с. 57",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петербург, Таврический дворец",
+   "coord": {
+    "lat": 59.9496,
+    "lng": 30.3772
+   }
+  },
+  "people": [
+   "kokovtsov",
+   "makarov-aa"
+  ]
+ },
+ {
   "id": "rev-voice-life-11",
   "chapterId": "3-duma",
   "date": {
@@ -1347,6 +1798,72 @@
   "people": [
    "paleologue",
    "nicholas-ii"
+  ]
+ },
+ {
+  "id": "rev-voice-g-19",
+  "chapterId": "4-war",
+  "date": {
+   "start": "1914-10-12",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Гиппиус: «Петербург великого Петра — провалился»",
+  "context": "Запись Зинаиды Гиппиус осенью 1914 г. о переименовании столицы в Петроград. Орфография осовременена.",
+  "excerpt": {
+   "text": "У нас в России... странно. Трезвая Россия — по манию царя. По манию же царя Петербург великого Петра — провалился, разрушен. Худой знак! Воздвигнут некий Николоград — по казенному «Петроград».",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "gippius-1929",
+   "citationDetail": "с. 13",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  },
+  "people": [
+   "gippius"
+  ]
+ },
+ {
+  "id": "rev-voice-g-21",
+  "chapterId": "4-war",
+  "date": {
+   "start": "1915-10-23",
+   "precision": "day"
+  },
+  "regionId": "r-17",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Лемке: Могилёв «с четырьмя (!) вагонами»",
+  "context": "Военный цензор М. К. Лемке в дневнике Ставки о губернском Могилёве, куда перенесена Ставка верховного главнокомандующего. Запись 10 октября 1915 г. ст. ст. Орфография осовременена.",
+  "excerpt": {
+   "text": "Небольшой, грязный, лишенный примитивных удобств, с четырьмя (!) вагонами одноконной тяги, идущими не шибче молодца-солдата из стрелкового полка, пыльный... — вот и все. Теперь, при Ставке, грязь немного повычистили, полиция подтянулась и приоделась, но это и все.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "lemke-1920",
+   "citationDetail": "с. 107",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Могилёв, Ставка",
+   "coord": {
+    "lat": 53.9,
+    "lng": 30.33
+   }
+  },
+  "people": [
+   "lemke"
   ]
  },
  {
@@ -1539,6 +2056,39 @@
   ]
  },
  {
+  "id": "rev-voice-g-20",
+  "chapterId": "4-war",
+  "date": {
+   "start": "1916-06-04",
+   "precision": "day"
+  },
+  "regionId": "r-10",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Брусилов: «с рассветом 22 мая»",
+  "context": "Главнокомандующий Юго-Западным фронтом А. А. Брусилов о первом часе прорыва 1916 г.: лёгкая артиллерия режет проходы в проволоке.",
+  "excerpt": {
+   "text": "С рассветом 22 мая в назначенных участках начался сильный артиллерийский огонь по всему Юго-западному фронту. Главной задержкой для наступления пехоты справедливо считались проволочные заграждения, вследствие их прочности и многочисленности; поэтому требовалось огнем легкой артиллерии проделать многочисленные проходы в этих заграждениях.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "brusilov-1929",
+   "citationDetail": "с. 180",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Юго-Западный фронт, Луцк",
+   "coord": {
+    "lat": 50.7472,
+    "lng": 25.3254
+   }
+  },
+  "people": [
+   "brusilov"
+  ]
+ },
+ {
   "id": "rev-voice-4-war-4",
   "chapterId": "4-war",
   "date": {
@@ -1711,6 +2261,40 @@
   ]
  },
  {
+  "id": "rev-voice-g-13",
+  "chapterId": "5-february",
+  "date": {
+   "start": "1917-03-12",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Родзянко: «промедление смерти подобно»",
+  "context": "Телеграмма председателя Думы М. В. Родзянко главнокомандующему Северным фронтом Рузскому 27 февраля (12 марта) 1917 г. с просьбой поддержать перед царём мысль о правительстве доверия.",
+  "excerpt": {
+   "text": "Волнения, начавшиеся в Петрограде, принимают стихийные и угрожающие размеры. Основы их — недостаток печеного хлеба и слабый подвоз муки, внушающий панику; но главным образом, полное недоверие власти, неспособной вывести страну из тяжелого положения.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "otrechenie-1927",
+   "citationDetail": "с. 222",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград, Таврический дворец",
+   "coord": {
+    "lat": 59.9496,
+    "lng": 30.3772
+   }
+  },
+  "people": [
+   "rodzianko",
+   "ruzsky"
+  ]
+ },
+ {
   "id": "rev-voice-5-february-4",
   "chapterId": "5-february",
   "date": {
@@ -1776,6 +2360,74 @@
    "nicholas-ii",
    "guchkov",
    "shulgin"
+  ]
+ },
+ {
+  "id": "rev-voice-g-14",
+  "chapterId": "5-february",
+  "date": {
+   "start": "1917-03-15",
+   "precision": "day"
+  },
+  "regionId": "r-11",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Манифест: «отречься от Престола Государства Российского»",
+  "context": "Текст отречения, отправленный «Начальнику штаба» в Ставку и помеченный: «Г. Псков. 2 марта 15 час. 5 мин. 1917 г.» Подпись: Николай; министр двора граф Фредерикс.",
+  "excerpt": {
+   "text": "В эти решительные дни в жизни России, почли мы долгом совести облегчить народу нашему тесное единение и сплочение всех сил народных для скорейшего достижения победы и, в согласии с Государственной Думой признали мы за благо отречься от Престола Государства Российского и сложить с себя верховную власть.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "otrechenie-1927",
+   "citationDetail": "с. 221",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Псков",
+   "coord": {
+    "lat": 57.8128,
+    "lng": 28.3498
+   }
+  },
+  "people": [
+   "nicholas-ii",
+   "fredericks"
+  ]
+ },
+ {
+  "id": "rev-voice-g-15",
+  "chapterId": "5-february",
+  "date": {
+   "start": "1917-03-15",
+   "precision": "day"
+  },
+  "regionId": "r-11",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Шульгин: «один светлый луч»",
+  "context": "Депутат В. В. Шульгин, приехавший с Гучковым в Псков, о минуте, когда царь вынес свой текст отречения: привезённый ими набросок показался ему жалким.",
+  "excerpt": {
+   "text": "К тексту отречения нечего было прибавить... Во всем этом ужасе на мгновенье пробился один светлый луч... Я вдруг почувствовал, что с этой минуты жизнь государя в безопасности... Половина шипов, вонзившихся в сердца его подданных, вырывались этим лоскутком бумаги.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "shulgin-dni-1925",
+   "citationDetail": "с. 181",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Псков",
+   "coord": {
+    "lat": 57.8128,
+    "lng": 28.3498
+   }
+  },
+  "people": [
+   "shulgin",
+   "nicholas-ii"
   ]
  },
  {
@@ -2309,6 +2961,42 @@
   ]
  },
  {
+  "id": "rev-voice-g-22",
+  "chapterId": "7-october",
+  "date": {
+   "start": "1917-11-08",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Гиппиус: «увидит тот, кто останется в живых»",
+  "context": "Дневник Зинаиды Гиппиус утром 26 октября (8 ноября) 1917 г., после ареста министров: объявлено правительство большевиков. Орфография осовременена.",
+  "excerpt": {
+   "text": "Остается факт — объявленное большевицкое правительство: где премьер — Ленин-Ульянов, министр иностр. дел — Бронштейн, призрения — г-жа Коллонтай и т. д. Как заправит это пр-во — увидит тот, кто останется в живых.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "gippius-1929",
+   "citationDetail": "с. 215",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград, Сергиевская улица",
+   "coord": {
+    "lat": 59.947,
+    "lng": 30.356
+   }
+  },
+  "people": [
+   "gippius",
+   "lenin",
+   "trotsky",
+   "kollontai"
+  ]
+ },
+ {
   "id": "rev-voice-life-23",
   "chapterId": "7-october",
   "date": {
@@ -2376,6 +3064,39 @@
   },
   "people": [
    "lenin"
+  ]
+ },
+ {
+  "id": "rev-voice-g-23",
+  "chapterId": "8-brest",
+  "date": {
+   "start": "1918-01-07",
+   "precision": "day"
+  },
+  "regionId": "r-13",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Троцкий: дипломаты «плавают, как рыба в бассейне»",
+  "context": "Троцкий в автобиографии (1930) о переговорах в Брест-Литовске и первой советской делегации, которую немцы принимали «как гостей».",
+  "excerpt": {
+   "text": "Я совершенно не могу понять тех революционеров, которые охотно становятся посланниками и в новой среде плавают, как рыба в бассейне. Первую советскую делегацию, которую возглавлял Иоффе, в Брест-Литовске охаживали со всех сторон.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "trotsky-my-life-2-1930",
+   "citationDetail": "т. 2, с. 88",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Брест-Литовск",
+   "coord": {
+    "lat": 52.0833,
+    "lng": 23.6553
+   }
+  },
+  "people": [
+   "trotsky"
   ]
  },
  {
@@ -2967,6 +3688,39 @@
   ]
  },
  {
+  "id": "rev-voice-g-24",
+  "chapterId": "e1-after",
+  "date": {
+   "start": "1918-08-01",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Троцкий: орёл над Спасской башней без короны",
+  "context": "Троцкий о жизни правительства в Кремле после переезда из Петрограда: старая святость и новая власть рядом.",
+  "excerpt": {
+   "text": "Часто при выезде из Кремля глаз упирался в икону, а ухо ловило сверху Интернационал. Над башней с ее колоколом возвышался по прежнему позолоченный двуглавый орел. Только корону с него сняли.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "trotsky-my-life-2-1930",
+   "citationDetail": "т. 2, с. 76",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва, Кремль",
+   "coord": {
+    "lat": 55.752,
+    "lng": 37.6175
+   }
+  },
+  "people": [
+   "trotsky"
+  ]
+ },
+ {
   "id": "rev-voice-e1-after-1",
   "chapterId": "e1-after",
   "date": {
@@ -2992,6 +3746,72 @@
    "name": "Свияжск",
    "coord": {
     "lat": 55.7735,
+    "lng": 48.66
+   }
+  },
+  "people": [
+   "trotsky"
+  ]
+ },
+ {
+  "id": "rev-voice-g-16",
+  "chapterId": "e1-after",
+  "date": {
+   "start": "1918-08-19",
+   "precision": "day"
+  },
+  "regionId": "r-16",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Приказ Троцкого: штаб «как проходной двор»",
+  "context": "Обращение наркомвоенмора к морякам Волжской флотилии под Казанью, 19 августа 1918 г.: порядок на штабном пароходе «Илья Муромец» как условие взятия Казани.",
+  "excerpt": {
+   "text": "Вчера, явившись в штаб флотилии, на пароход «Илья Муромец», я был поражен той картиной, которая открылась моим глазам. На пароходе, как на проходном дворе, много посторонней публики, караул не проверяет пропусков, да этих пропусков и не существует.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "trotsky-kvr-1-1923",
+   "citationDetail": "т. 1, с. 237–238",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Волга у Свияжска",
+   "coord": {
+    "lat": 55.77,
+    "lng": 48.66
+   }
+  },
+  "people": [
+   "trotsky"
+  ]
+ },
+ {
+  "id": "rev-voice-g-17",
+  "chapterId": "e1-after",
+  "date": {
+   "start": "1918-09-10",
+   "precision": "day"
+  },
+  "regionId": "r-16",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Троцкий: «создалась действительная армия»",
+  "context": "Троцкий в 1923 г., в предисловии к сборнику своих приказов, о переломе под Казанью летом 1918 г.",
+  "excerpt": {
+   "text": "Сочетанием мер агитации, организации и репрессии и был в течение нескольких недель достигнут необходимый перелом. Из зыбкой, неустойчивой, рассыпающейся массы создалась действительная армия. Казань была нами взята 10 сентября 1918 г.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "trotsky-kvr-1-1923",
+   "citationDetail": "т. 1, с. 15",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Свияжск",
+   "coord": {
+    "lat": 55.77,
     "lng": 48.66
    }
   },

@@ -10,6 +10,16 @@
   "note": "Постраничная копия Internet Archive; страницы — по колонтитулу (page_numbers.json), где его нет — лист копии. Предисловие подписано 15 октября 1919 г.; первые листы без номера в page_numbers.json — номер взят с колонтитула на картинке листа."
  },
  {
+  "id": "advocate-portsmouth-1905",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Advocate of Peace (American Peace Society)",
+  "title": "Text of the Treaty of Portsmouth // The Advocate of Peace. Vol. 67. Boston, October 1905. P. 208–209",
+  "year": 1905,
+  "url": "https://archive.org/details/jstor-25752586",
+  "host": "facsimile",
+  "note": "Журнал эпохи, копия JSTOR Early Journal Content в Internet Archive; текст договора «in substance» (в изложении журнала)."
+ },
+ {
   "id": "baedeker-russia-1914",
   "sourceType": "archival_doc",
   "authorOrInstitution": "K. Baedeker",
@@ -210,6 +220,16 @@
   "note": "Постраничная копия Internet Archive; страницы — по колонтитулу (page_numbers.json), где его нет — лист копии. Автор руководил расследованием с января 1919 г.; приводит протоколы Наметкина и Соколова."
  },
  {
+  "id": "factory-inspectors-1868",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Inspectors of Factories (Home Department)",
+  "title": "Reports of the Inspectors of Factories to Her Majesty's Principal Secretary of State for the Home Department for the Half Year Ending 31st October 1867. London: Eyre and Spottiswoode, 1868",
+  "year": 1868,
+  "url": "https://archive.org/details/s4768id1398434",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check."
+ },
+ {
   "id": "fedorov-1916",
   "sourceType": "archival_doc",
   "authorOrInstitution": "М. П. Федоров, председатель Петроградской городской финансовой комиссии",
@@ -330,6 +350,16 @@
   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, где его нет — лист копии (номер изображения page/nN). Официальное описание коронационных торжеств 1896 г. с рисунками Н. Самокиша и Е. Самокиш-Судковской."
  },
  {
+  "id": "kropotkin-memoirs-1899",
+  "sourceType": "memoir",
+  "authorOrInstitution": "П. А. Кропоткин",
+  "title": "Memoirs of a Revolutionist. Boston; New York: Houghton, Mifflin and Company, 1899",
+  "year": 1899,
+  "url": "https://archive.org/details/memoirsofrevolut02krop",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Номера page_numbers.json в этой копии сдвинуты на 2: страница везде — по колонтитулу."
+ },
+ {
   "id": "krov-voskr-berlin-1905",
   "sourceType": "archival_doc",
   "authorOrInstitution": "Анонимная брошюра",
@@ -348,6 +378,16 @@
   "url": "https://archive.org/details/vospominanija49",
   "host": "facsimile",
   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, где его нет — лист копии (номер изображения page/nN)."
+ },
+ {
+  "id": "kuropatkin-1909",
+  "sourceType": "memoir",
+  "authorOrInstitution": "А. Н. Куропаткин; пер. A. B. Lindsay",
+  "title": "The Russian Army and the Japanese War. Vol. 1. New York: E. P. Dutton, 1909",
+  "year": 1909,
+  "url": "https://archive.org/details/russianarmyjapan01kuro",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check."
  },
  {
   "id": "lemke-1920",
@@ -398,6 +438,16 @@
   "url": "https://archive.org/details/karlmarxbiograp01liebgoog",
   "host": "facsimile",
   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, где его нет — лист копии (номер изображения page/nN). Скан Google без распознанного постраничного индекса: текст читан по _djvu.txt, страницы сверены по изображениям (с. N = лист N+7)."
+ },
+ {
+  "id": "marx-civil-war-1902",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "К. Маркс; введение Ф. Энгельса; ред. Л. Саниаль",
+  "title": "The Paris Commune, including the First and Second Manifestoes of the International on the Franco-Prussian War, The Civil War in France… New York: New York Labor News Company, 1902",
+  "year": 1902,
+  "url": "https://archive.org/details/pariscommuneincl00marx",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check."
  },
  {
   "id": "marx-kapital-1867",
@@ -478,6 +528,26 @@
   "url": "https://archive.org/details/truthaboutportar00nozh",
   "host": "facsimile",
   "note": "Военный корреспондент, всю осаду бывший в крепости; книга резко обличительная. Даты — по новому стилю (хроника на л. 28). Страницы по колонтитулу; с. 214 сверена по изображению n281. Перевод на русский — редакции."
+ },
+ {
+  "id": "otrechenie-1927",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Ред. П. Е. Щёголев",
+  "title": "Отречение Николая II: воспоминания очевидцев, документы. 2-е изд., доп. Л.: Красная газета, 1927",
+  "year": 1927,
+  "url": "https://archive.org/details/otrechenienikolajaiivospominanijaochevi75",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Голоса взяты только из раздела «Материалы и документы» (с. 215 и далее): протокол, манифест, телеграммы. Записи дневника Николая II и воспоминания в этом сборнике идут только в сцены."
+ },
+ {
+  "id": "padenie-t1-1924",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Чрезвычайная следственная комиссия Временного правительства; ред. П. Е. Щёголев",
+  "title": "Падение царского режима: стенографические отчёты допросов и показаний… Т. 1. Л.: Гос. изд-во, 1924",
+  "year": 1924,
+  "url": "https://archive.org/details/padenietsarskogorezhimat1doprosyanh16",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check."
  },
  {
   "id": "paleologue-1921-t1",
@@ -700,6 +770,16 @@
   "note": "Постраничная копия Internet Archive; страницы — по колонтитулу (page_numbers.json), сверены по изображению листа. История, написанная участником и председателем Петросовета 1917 г.: факты — его свидетельство и подбор, оценки — его собственные."
  },
  {
+  "id": "trotsky-kvr-1-1923",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Л. Д. Троцкий",
+  "title": "Как вооружалась революция (на военной работе). Т. 1: Тысяча девятьсот восемнадцатый год. М.: Высший военный редакционный совет, 1923",
+  "year": 1923,
+  "url": "https://archive.org/details/B-001-018-210",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Сборник приказов, обращений и речей 1918 г.; предисловие автора 1923 г."
+ },
+ {
   "id": "trotsky-my-life-2-1930",
   "sourceType": "memoir",
   "authorOrInstitution": "Л. Д. Троцкий",
@@ -748,6 +828,26 @@
   "url": "https://archive.org/details/vodovozovvvgrafsjuvitteiimperatornik4",
   "host": "facsimile",
   "note": "Очерк историка-современника по мемуарам Витте; отметка S. Страницы — по колонтитулу (page_numbers.json)."
+ },
+ {
+  "id": "wilson-14-1918",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Президент США В. Вильсон",
+  "title": "Address of President Wilson to the Congress of the United States [January 8, 1918]. Washington: Government Printing Office, 1918",
+  "year": 1918,
+  "url": "https://archive.org/details/addressofpreside02unit",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check."
+ },
+ {
+  "id": "wilson-war-1917",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Президент США В. Вильсон",
+  "title": "Address of the President of the United States Delivered at a Joint Session of the Two Houses of Congress, April 2, 1917. New York: E. J. Clode; Grosset & Dunlap, 1917",
+  "year": 1917,
+  "url": "https://archive.org/details/addressofpreside00unit",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Издание без колонтитулов; страницы — по номерам в квадратных скобках внизу листа."
  },
  {
   "id": "witte-1923",

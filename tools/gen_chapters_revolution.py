@@ -75,10 +75,16 @@ for r in raw:
         if k in editions and editions[k]['title'] != v['title']: print('edition %s: two records, the first kept' % k, file=sys.stderr)
         editions.setdefault(k, v)
     for k, v in r['people'].items(): people.setdefault(k, v)
-    for c in r['chapters']:
+    for c in r.get('chapters', []):
         if c['id'] in chapters: sys.exit('chapter %s twice' % c['id'])
         chapters[c['id']] = c
     voices += r.get('voices', [])
+# a later file may add scenes to a chapter written in an earlier one: {"add": [{"chapter": "<id>", "beat": {...}}]}
+for r in raw:
+    for a in r.get('add', []):
+        if a['chapter'] not in chapters: sys.exit('added scene %s: no chapter %s' % (a['beat'].get('id'), a['chapter']))
+        if any(b['id'] == a['beat']['id'] for b in chapters[a['chapter']]['beats']): sys.exit('scene %s twice' % a['beat']['id'])
+        chapters[a['chapter']]['beats'].append(a['beat'])
 missing = [c for c in ORDER if c not in chapters]
 if missing: print('chapters not written yet: %s' % ', '.join(missing), file=sys.stderr)
 extra = set(chapters) - set(ORDER)

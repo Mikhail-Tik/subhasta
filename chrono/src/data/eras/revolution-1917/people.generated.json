@@ -704,7 +704,7 @@
   "name": "Фёдор Ильич Дан (Гурвич)",
   "short": "Дан",
   "side": "civil",
-  "role": "В фильме эпохи: «Открывается II Всероссийский съезд Советов».",
+  "role": "В фильме эпохи: «Открывается II Всероссийский съезд Советов»; «Ленин в парике».",
   "roleProvenance": {
    "sourceId": "reed-1919",
    "citationDetail": "с. 33, 87",
@@ -1083,16 +1083,16 @@
   "name": "Зинаида Николаевна Гиппиус",
   "short": "Гиппиус",
   "side": "civil",
-  "role": "Голос эпохи: «Гиппиус: «молчаливые хвосты»».",
+  "role": "Голос эпохи: «Гиппиус: «Петербург великого Петра — провалился»».",
   "roleProvenance": {
    "sourceId": "gippius-1929",
-   "citationDetail": "с. 77",
+   "citationDetail": "с. 13",
    "certainty": "V"
   },
   "provenance": [
    {
     "sourceId": "gippius-1929",
-    "citationDetail": "с. 77",
+    "citationDetail": "с. 13",
     "certainty": "V"
    }
   ]
@@ -1457,17 +1457,17 @@
   "name": "Сергей Семёнович Хабалов, командующий Петроградским военным округом",
   "short": "Генерал С. С. Хабалов",
   "side": "civil",
-  "role": "В фильме эпохи: «Учебная команда Волынского полка отказывается выходить».",
+  "role": "В фильме эпохи: ««Повелеваю завтра же прекратить»»; «Учебная команда Волынского полка отказывается выходить».",
   "roleProvenance": {
-   "sourceId": "trotsky-history-1-1931",
-   "citationDetail": "с. 150–151",
-   "certainty": "S"
+   "sourceId": "padenie-t1-1924",
+   "citationDetail": "с. 190",
+   "certainty": "V"
   },
   "provenance": [
    {
-    "sourceId": "trotsky-history-1-1931",
-    "citationDetail": "с. 150–151",
-    "certainty": "S"
+    "sourceId": "padenie-t1-1924",
+    "citationDetail": "с. 190",
+    "certainty": "V"
    }
   ]
  },
@@ -1872,6 +1872,25 @@
   ]
  },
  {
+  "id": "kropotkin",
+  "name": "Пётр Алексеевич Кропоткин",
+  "short": "П. А. Кропоткин",
+  "side": "civil",
+  "role": "В фильме эпохи: «Побег Кропоткина под мазурку».",
+  "roleProvenance": {
+   "sourceId": "kropotkin-memoirs-1899",
+   "citationDetail": "p. 368–374",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "kropotkin-memoirs-1899",
+    "citationDetail": "p. 368–374",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
   "id": "krupskaya",
   "name": "Надежда Константиновна Крупская",
   "short": "Надежда Крупская",
@@ -1964,16 +1983,16 @@
   "name": "Алексей Николаевич Куропаткин",
   "short": "А. Н. Куропаткин",
   "side": "civil",
-  "role": "В фильме эпохи: «Мукден: армия отходит к Телину».",
+  "role": "В фильме эпохи: «Ляоян оставлен»; «Мукден: армия отходит к Телину».",
   "roleProvenance": {
    "sourceId": "nicholas-diary-1991",
-   "citationDetail": "с. 215 (записи 25 февраля — 2 марта ст. ст.)",
+   "citationDetail": "с. 177–178 (записи 19 и 21 августа 1904 г. ст. ст.)",
    "certainty": "V"
   },
   "provenance": [
    {
     "sourceId": "nicholas-diary-1991",
-    "citationDetail": "с. 215 (записи 25 февраля — 2 марта ст. ст.)",
+    "citationDetail": "с. 177–178 (записи 19 и 21 августа 1904 г. ст. ст.)",
     "certainty": "V"
    }
   ]
@@ -2799,7 +2818,7 @@
   "name": "Евгений Константинович Ножин",
   "short": "Е. К. Ножин",
   "side": "civil",
-  "role": "В фильме эпохи: «Ночная атака японских миноносцев на эскадру в Порт-Артуре»; «Капитуляция Порт-Артура».",
+  "role": "В фильме эпохи: «Ночная атака японских миноносцев на эскадру в Порт-Артуре»; «Последний рассвет на высоте 203»; «Капитуляция Порт-Артура».",
   "roleProvenance": {
    "sourceId": "nozhin-port-arthur-1908",
    "citationDetail": "с. 3–4",
@@ -2951,16 +2970,16 @@
   "name": "Вячеслав Константинович Плеве",
   "short": "В. К. Плеве",
   "side": "civil",
-  "role": "Голос эпохи: ««Нам нужна маленькая победоносная война»».",
+  "role": "В фильме эпохи: «Выстрел в вестибюле Мариинского дворца»; «Бомба у Варшавского вокзала».",
   "roleProvenance": {
-   "sourceId": "witte-vosp-1923-t1",
-   "citationDetail": "с. 388",
+   "sourceId": "witte-1923",
+   "citationDetail": "с. 164–165",
    "certainty": "V"
   },
   "provenance": [
    {
-    "sourceId": "witte-vosp-1923-t1",
-    "citationDetail": "с. 388",
+    "sourceId": "witte-1923",
+    "citationDetail": "с. 164–165",
     "certainty": "V"
    }
   ]
@@ -3557,6 +3576,25 @@
   ]
  },
  {
+  "id": "sipyagin",
+  "name": "Дмитрий Сергеевич Сипягин",
+  "short": "Д. С. Сипягин",
+  "side": "civil",
+  "role": "В фильме эпохи: «Выстрел в вестибюле Мариинского дворца».",
+  "roleProvenance": {
+   "sourceId": "witte-1923",
+   "citationDetail": "с. 164–165",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "witte-1923",
+    "citationDetail": "с. 164–165",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
   "id": "smidovich",
   "name": "Пётр Гермогенович Смидович",
   "short": "П. Г. Смидович",
@@ -3618,7 +3656,7 @@
   "name": "Николай Дмитриевич Соколов, адвокат",
   "short": "Н. Д. Соколов",
   "side": "civil",
-  "role": "В фильме эпохи: «Таврический дворец: Временный комитет Думы и Петроградский совет»; «Приказ № 1».",
+  "role": "В фильме эпохи: «Таврический дворец: Временный комитет Думы и Петроградский совет»; «Приказ № 1»; «Екатеринбург взят».",
   "roleProvenance": {
    "sourceId": "shulgin-dni-1925",
    "citationDetail": "с. 112",
