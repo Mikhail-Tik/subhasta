@@ -18,6 +18,15 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v172 (23 Dec 2026): ChronoGlobe — lane P, third pass: the people of the revolution's scenes and of the First Duma have their faces** (Claude, «Портреты»; code `3fe7d16a` … `93c9ac2d`, docs `486a4c7c`).
+  29 new records in `field3d/room/likeness.ts` (61 in all). The Winter Palace: Antonov-Ovseenko, Chudnovsky and all thirteen ministers from P. N. Malyantovich's
+  memoir (Byloe, 1918, No. 12) and Antonov-Ovseenko's «В семнадцатом году» (1933): red long hair, glasses and a small beard; the tall young man in khaki; Konovalov
+  over his pince-nez; Tretyakov's dark rings; Verderevsky's tic. The Ipatiev house: Botkin (tall, elderly, pince-nez, beard), Trupp, Demidova, Kharitonov, Sednev from
+  N. A. Sokolov's investigation (1925). Pskov and the Finland Station: Guchkov, Shulgin, Naryshkin, Chkheidze, Sukhanov from Shulgin's «Дни» (1925). The First Duma:
+  Muromtsev, I. I. Petrunkevich and Onipko from their photographs in the 1906 album of members (Sytin), Kokovtsov from a Bain photograph (LoC). What no witness wrote is
+  marked «реконструкция» on the card. Nameless figures are now each scene's own (`inScene` in `people.ts`; `room/index.ts` passes the scene and its year): the
+  «soldier» of four 1917 scenes and the «coachman» of four others no longer share one face. Tests: no two records alike; no nameless face met in two scenes; every named
+  person of the revolution's scenes and the Duma has a record. Checks: tsc clean, vitest 1726 passed, pack ok, walk clean.
 - **v171 (23 Dec 2026): ChronoGlobe — L-39, Petersburg's winter follows its clock** (codex-opus; code `a4b8ddc3`, docs `50021090`).
   The long wedges on the Admiralty meadow were no fault of the shadows: the clock of Petersburg runs from 31 December 1810, the shot was taken at its
   minute 660, and the sun of that day stands at 6 degrees. Wrong was the summer round them, which «Исследователь» shows at the marks «конец 1810 г.» and
