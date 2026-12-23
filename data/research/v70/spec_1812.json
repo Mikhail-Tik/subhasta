@@ -4344,5 +4344,50 @@
   "date": "",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "Ney, who led the rearguard across the ice."
+ },
+ {
+  "key": "brown-240869-vue-de-moscou-balcon-imperial",
+  "src": "brown:240869",
+  "for": [
+   "frame-moscow-kremlin-alexander-1812"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "View of Moscow taken to the right of the Imperial Balcony of the Kremlin palace, hand-coloured engraving by Dubois after Courvoisier, published by Basset",
+   "ru": "«Вид Москвы справа от императорского балкона» Кремлёвского дворца, раскрашенная гравюра Дюбуа по рисунку Курвуазье, издание Бассе"
+  },
+  "date": "",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "The Kremlin palace terrace, its towers and the Moskva below: the place where Alexander I came out to the crowd."
+ },
+ {
+  "key": "brown-232833-alexandre-ier-desnoyers",
+  "src": "brown:232833",
+  "for": [
+   "frame-moscow-kremlin-alexander-1812"
+  ],
+  "score": 1,
+  "cap": {
+   "en": "Alexander I, Emperor of All the Russias, stipple engraving by Bourgeois de la Richardière after Desnoyers",
+   "ru": "«Александр I, император всея России», пунктирная гравюра Бурже де ла Ришардьера по рисунку Денуайе"
+  },
+  "date": "",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Alexander I in uniform and hat, as Moscow saw him."
+ },
+ {
+  "key": "brown-264525-paysan-marchand-russe-basset",
+  "src": "brown:264525",
+  "for": [
+   "frame-slobodsky-palace-1812"
+  ],
+  "score": 1,
+  "cap": {
+   "en": "Russian peasant in summer dress; Russian merchant, hand-coloured plate No. 29 published by Basset",
+   "ru": "«Русский крестьянин в летней одежде; русский купец», раскрашенный лист № 29 издания Бассе"
+  },
+  "date": "",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "A Moscow merchant in his long blue coat, the estate that gave a million and a half roubles in two hours."
  }
 ]

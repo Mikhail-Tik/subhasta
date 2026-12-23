@@ -6914,5 +6914,83 @@
     "ru": "Маршал Ней ведёт атаку, меццо-тинто"
    }
   }
+ },
+ {
+  "for": [
+   "frame-moscow-kremlin-alexander-1812"
+  ],
+  "pic": {
+   "key": "brown-240869-vue-de-moscou-balcon-imperial",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:240869/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Courvoisier-Voisin, Henri, 1757-1830 (artist); Dubois (engraver); Basset, Paul Andre, active 1785-1830 (publisher)",
+   "year": 1812,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:240869/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1171,
+   "w0": 3000,
+   "h0": 2196,
+   "title": "Vue de Moscou",
+   "cap": {
+    "en": "View of Moscow taken to the right of the Imperial Balcony of the Kremlin palace, hand-coloured engraving by Dubois after Courvoisier, published by Basset",
+    "ru": "«Вид Москвы справа от императорского балкона» Кремлёвского дворца, раскрашенная гравюра Дюбуа по рисунку Курвуазье, издание Бассе"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-moscow-kremlin-alexander-1812"
+  ],
+  "pic": {
+   "key": "brown-232833-alexandre-ier-desnoyers",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:232833/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Desnoyers, August Gaspard Louis, 1779-1857 (artist); Bourgeois de la Richardière, Antoine Achille, 1777-1838 (engraver); Potrelle, Jean Louis, 1788-1824 (publisher); Riss et Saucel (publisher)",
+   "year": 1812,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:232833/full/full/0/default.jpg",
+   "w": 1156,
+   "h": 1600,
+   "w0": 2168,
+   "h0": 3000,
+   "title": "Alexandre Ier. Empereur de toutes les Russies",
+   "cap": {
+    "en": "Alexander I, Emperor of All the Russias, stipple engraving by Bourgeois de la Richardière after Desnoyers",
+    "ru": "«Александр I, император всея России», пунктирная гравюра Бурже де ла Ришардьера по рисунку Денуайе"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-slobodsky-palace-1812"
+  ],
+  "pic": {
+   "key": "brown-264525-paysan-marchand-russe-basset",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:264525/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Basset, Paul-André, active 1785-1819 (publisher)",
+   "year": 1812,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:264525/full/full/0/default.jpg",
+   "w": 1081,
+   "h": 1600,
+   "w0": 2027,
+   "h0": 3000,
+   "title": "Paysan russe en habite d'été; marchand russe",
+   "cap": {
+    "en": "Russian peasant in summer dress; Russian merchant, hand-coloured plate No. 29 published by Basset",
+    "ru": "«Русский крестьянин в летней одежде; русский купец», раскрашенный лист № 29 издания Бассе"
+   }
+  }
  }
 ]

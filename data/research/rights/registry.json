@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 323,
-  "open": 323,
+  "pictures": 326,
+  "open": 326,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 183
+  "original_at_least_2000px": 186
  },
  "pictures": [
   {
@@ -1944,6 +1944,27 @@
    "status": "open"
   },
   {
+   "key": "brown-232833-alexandre-ier-desnoyers",
+   "file": "data/research/v35/pictures/brown-232833-alexandre-ier-desnoyers.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-moscow-kremlin-alexander-1812"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:232833/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:232833/full/full/0/default.jpg",
+   "title": "Alexandre Ier. Empereur de toutes les Russies",
+   "author": "Desnoyers, August Gaspard Louis, 1779-1857 (artist); Bourgeois de la Richardière, Antoine Achille, 1777-1838 (engraver); Potrelle, Jean Louis, 1788-1824 (publisher); Riss et Saucel (publisher)",
+   "year": 1812,
+   "w0": 2168,
+   "h0": 3000,
+   "use": "website",
+   "w": 1156,
+   "h": 1600,
+   "kb": 506,
+   "status": "open"
+  },
+  {
    "key": "brown-232869-alexander-i-imperator-russorum",
    "file": "data/research/v35/pictures/brown-232869-alexander-i-imperator-russorum.jpg",
    "used": [
@@ -2597,6 +2618,27 @@
    "status": "open"
   },
   {
+   "key": "brown-240869-vue-de-moscou-balcon-imperial",
+   "file": "data/research/v35/pictures/brown-240869-vue-de-moscou-balcon-imperial.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-moscow-kremlin-alexander-1812"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:240869/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:240869/full/full/0/default.jpg",
+   "title": "Vue de Moscou",
+   "author": "Courvoisier-Voisin, Henri, 1757-1830 (artist); Dubois (engraver); Basset, Paul Andre, active 1785-1830 (publisher)",
+   "year": 1812,
+   "w0": 3000,
+   "h0": 2196,
+   "use": "website",
+   "w": 1600,
+   "h": 1171,
+   "kb": 289,
+   "status": "open"
+  },
+  {
    "key": "brown-240901-russian-cavalry-attacking-french-infantr",
    "file": "data/research/v35/pictures/brown-240901-russian-cavalry-attacking-french-infantr.jpg",
    "used": [
@@ -3203,6 +3245,27 @@
    "w": 1600,
    "h": 1075,
    "kb": 410,
+   "status": "open"
+  },
+  {
+   "key": "brown-264525-paysan-marchand-russe-basset",
+   "file": "data/research/v35/pictures/brown-264525-paysan-marchand-russe-basset.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-slobodsky-palace-1812"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:264525/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:264525/full/full/0/default.jpg",
+   "title": "Paysan russe en habite d'été; marchand russe",
+   "author": "Basset, Paul-André, active 1785-1819 (publisher)",
+   "year": 1812,
+   "w0": 2027,
+   "h0": 3000,
+   "use": "website",
+   "w": 1081,
+   "h": 1600,
+   "kb": 230,
    "status": "open"
   },
   {
