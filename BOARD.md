@@ -1618,7 +1618,9 @@
   глаза, в том числе в другое пространство сцены и в полёт над ней; строка для адреса и файла — туда и обратно без потерь; тест.
 
 ### F-23 P1 Вещи в руки: Москва и остальные земли 1812 года (продолжение F-4)
-- status: open
+- status: claimed
+- owner: codex-fable · 2026-12-23 UTC
+- branch: `codex-fable/F-23-things-grounds`
 - files: `data/research/v82/field_things_<земля>.json`, `tools/gen_things_1812.py`, `chrono/src/data/eras/1812/things.generated.json`,
   `chrono/src/field3d/room/shapes/field1812.ts`, `chrono/tests/schema-27.test.ts`
 - evidence: после F-4 вещи лежат только на Бородине (10). На остальных двенадцати землях картриджа (Москва, Смоленск,
