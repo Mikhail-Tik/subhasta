@@ -18,6 +18,16 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v194 (24 Dec 2026): ChronoGlobe — «Смоленск»: the icon leaves with the army; «Лейпциг»: «Wellington's Victory» in Vienna
+  (board N-55, N-56, lane «Ядро 1812 и параллели», Claude).** Code `9a9c91b1`, `7a71ba5f`, docs `3920a268`. N-55: evening of 5 (17) Aug.
+  1812, by Barclay's order the wonder-working icon of the Mother of God (of the Dnieper Gate, then in the Annunciation church) is taken
+  out of burning Smolensk, handed to Konovnitsyn and given to Colonel Glukhov's battery company; it stays with the 3rd infantry
+  division until after Krasny (Bogdanovich, t. 1, note, pp. 530–531, page image); picture Faber du Faur's «Smolensk, 18 Aug» (Brown).
+  «Смоленск» 11 → 12. N-56: 8 Dec. 1813, Vienna, the University Hall — Beethoven conducts the first performance of the Seventh Symphony
+  and «Wellington's Victory» for the Austrians and Bavarians wounded at Hanau; the Allegretto played again (Thayer, ed. Krehbiel,
+  v. II, 1921, pp. 256–258, page images; new edition thayer-krehbiel-1921-v2); picture Wright's «Victory of Vittoria», 1814 (Brown).
+  «Лейпциг» 10 → 11. era.test 175 scenes, 102 frame events. Checks: tsc, vitest 1981, pack, measure «every budget holds» (after
+  D-43); walk clean on the bases before D-43 and B-53.
 - **v193 (24 Dec 2026): ChronoGlobe — B-53: every 1:1 scene has the weather of its day (schema 2.18)** (Claude, thread «Погружение»; code `70aa4315`, `ea74b60e`, docs `a3e471ea`). The fifteen scenes L-3 left (their files were busy) get `weather`. By witnesses: Pskov (Nicholas II's diary of 3 March, «День стоял солнечный и морозный», the night ours), Finland Station (Raskolnikov, p. 56: «начавшаяся оттепель»), Winter Palace 1917 (Reed, p. 106, «the cold, nervous night», перевод редакции), Portsmouth 1905 (Korostovets, pp. 123—124, 127: rain all night, «стало совсем хорошо»); Vyborg side by the neighbouring day (Gippius, p. 77). By date and latitude, marked ours: the apothecary 1755, the Forum, Brest, the Constituent Assembly, the Tauride Palace, the Ipatiev house, Sukharevka, the Winter Palace 1914, the sealed train, Zurich. Checks: tsc, vitest 1981, pack, walk clean (15).
 - **v192 — 24 Dec 2026: the 1:1 scenes' parts back in budget; the globe's picture read once** (claude-code; D-43; code 6594f231, docs 24766399). The part holding every 1:1 scene but 1812's had grown to 1465 KB (budget 1000) with the revolution's scenes: the revolution's road (1867–1916) and the revolution (1917–1922) are now parts of their own (`vite.config.ts`): 470 / 331 / 662 KB, 1812's 291; the heaviest part beside the page is 842 KB, 136 files in the preview (≤ 185). And the globe's level-0 picture is preloaded the way the globe now reads it (a fetch where createImageBitmap is, since D-42; an image where not): the image preload went unused and the picture came twice before the first frame, first screen with relief 1952 → 1687 KB (≤ 1800). `measure` every budget holds, walk clean.
 - **23 Dec 2026: ChronoGlobe — the ten new revolution 1:1 scenes looked over at 1920 and 390 (board A-20, lane A, Claude; docs `0ce8f8da`).**
