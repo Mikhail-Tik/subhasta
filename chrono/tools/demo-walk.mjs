@@ -139,7 +139,20 @@ let group = -1;
 const ours = () => group % part[1] === part[0] - 1;
 const inGroup = async (fn) => { group++; if (ours()) await fn(); };
 const gpu = () => page.evaluate(() => ({ ...window.__walk.live, canvases: document.querySelectorAll('canvas').length, hosts: document.querySelectorAll('.rm-host,.pg,.cg-in-field').length }));
-const heap = () => page.evaluate(() => { window.gc?.(); return Math.round(performance.memory.usedJSHeapSize / 1048576); });
+/* one gc() leaves what the page's finishing tasks and Blink's wrappers still hold, so the reading depended on when it was taken
+   (73 MB in one walk, 45 in the next, ≈ 25 in a snapshot): collect, let the page breathe, read again, until it stops falling.
+   A real leak outlives any number of collections, so the budget below still catches it. */
+const heap = () => page.evaluate(async () => {
+  const read = () => { window.gc?.(); return performance.memory.usedJSHeapSize / 1048576; };
+  let mb = read();
+  for (let i = 0; i < 8; i++) {
+    await new Promise((r) => setTimeout(r, 500));
+    const next = read();
+    if (next > mb - 1) { mb = Math.min(mb, next); break; }
+    mb = next;
+  }
+  return Math.round(mb);
+});
 let base = null, baseHeap = 0;
 /* --heap: what fills the JS heap, by kind (a snapshot's objects summed by their constructor or kind, the 25 largest) */
 const heapByKind = async () => {
