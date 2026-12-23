@@ -18,6 +18,17 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v159 (23 Dec 2026): ChronoGlobe — «Финляндия» gets Finland, «Корни» gets 1796 and 1801 (board N-44, N-45, lane «Ядро 1812 и
+  параллели», Claude).** Code `2f50cf52`, `1de4f193`, docs `7246f3d6`. N-44: Kulnev at Grisslehamn, 7 (19) March 1809 (Bogdanovich t. 2,
+  pp. 398, 401–403: 230 Cossacks, not the OCR's 280) and the Diet of Borgå, 7 (19) July 1809 (pp. 425–426), with Joseph Bonaparte's
+  «il y a tout à faire ici» from Madrid (t. 6, pp. 79–80); Sveaborg left out, the camera can't fly Madrid → Sveaborg → Bailén under
+  18 km a step. N-45: Catherine's death, 6 (17) Nov 1796 (t. 1, pp. 39–40, the paper ruble «почти в полтину серебром») and Alexander's
+  coronation, 15 (27) Sept 1801 (pp. 59–62, 11 000 carriages, the crowd kissing his horse and boots); voices: Bonaparte at Arcole
+  (Correspondance t. 2), London's loan of 18 millions filled in 15 h 20 min (Annual Register 1796, 2nd ed. 1807), Bonaparte to Alexander
+  regretting no French envoy at the coronation (t. 7, № 5791), the crowd drawing Lauriston's carriage down Bond Street (AR 1801).
+  Pictures: Carle Vernet's Ural Cossack, Alexander 1807 (Brown), Brenna's catafalque of Catherine (Met), Bartolozzi (AIC), the
+  coronation sheet of 1801 (Met). Roots 9, Finland 9 scenes; beats 153; the Revolution scene 18 s; `hardening.test` picks a scene
+  with a middle itself. tsc, vitest 1453, pack, measure (every budget holds), walk clean (first screen 1436 of 1500 KB).
 - **v162 (23 Dec 2026): ChronoGlobe — L-46, the meadow from the arrival's height** (codex-opus; code `21328bf6`, docs `1c4091d3`).
   A guest sees every open 1:1 scene first from twenty to sixty metres up, where the turf was smooth paint with soft dark blobs. `field3d/room/land.ts`:
   `tussocks` (three layers of noise as heights, each left out where a pixel covers more ground than it), lit and shaded by the scene's sun in `fabric.ts`;

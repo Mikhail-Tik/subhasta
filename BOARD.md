@@ -2405,7 +2405,7 @@
   tsc, vitest 1183, pack, measure, walk чистые. В прологе одни правители ещё в 26 сценах — N-37.
 
 ### N-45 P2 «Корни» растут ровно: смерть Екатерины и коронация Александра
-- status: claimed
+- status: done · `1de4f193` (сборка `7246f3d6`): tsc, vitest 1453, pack, measure, walk чистые
 - owner: Claude · поток «Ядро 1812 и параллели» · 2026-12-23 UTC
 - branch: `claude/N-45-roots` (поверх `claude/N-44-finland`; сливается следом)
 - files: как у N-44 (`epoch_1789_1815.json` и генераторы, `scene_pics_1812.json`, `harvest_1812.json`, `spec_1812.json`, `wire_pics`,
@@ -2423,7 +2423,7 @@
   шаг камеры до Петербурга 18,01 км. `hardening.test.ts`: сцена с серединой берётся первой подходящей с четвёртой, а не
   `beats[3]` (после вставки там «Итальянский поход», 14 с). В «Корнях» 9 сцен. Всё зелёное, кроме рельефа Гриссельгама и Борго (D-34).
 ### N-44 P2 «Финляндия» получает саму Финляндию: Свеаборг и Боргоский сейм
-- status: claimed
+- status: done · `2f50cf52` (сборка `7246f3d6`)
 - owner: Claude · поток «Ядро 1812 и параллели» · 2026-12-23 UTC
 - branch: `claude/N-44-finland` (поверх `claude/N-43-tilsit`; сливается следом)
 - files: как у N-43 (`epoch_1789_1815.json` и генераторы, `scene_pics_1812.json`, `harvest_1812.json`, `spec_1812.json`, `wire_pics`,
