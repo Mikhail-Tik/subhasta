@@ -1,0 +1,43 @@
+/* A stop's recorded view (lesson/view.ts, U-5): one short string for any of the places, read back as the same view, and a code
+   from outside that is not a view is no view. */
+import { describe, expect, it } from 'vitest';
+import { readRoute } from '../src/lesson/route';
+import { describeView, globeViewCode, readView, viewCode, type StopView } from '../src/lesson/view';
+
+const views: StopView[] = [
+  { on: 'globe', view: { lat: 55.5212, lng: 35.8211, km: 420, pitch: 32.5, bearing: 271.3 } },
+  { on: 'ground', view: { mode: 'orbit', x: 120.5, z: -340, dist: 900, pitch: 35, bearing: 80.2, lens: 45 } },
+  { on: 'ground', view: { mode: 'walk', x: -12.4, z: 55.1, bearing: 12, tilt: -2.5, eye: 1.7, lens: 50 } },
+  { on: 'room', view: { mode: 'room', space: 'izba', x: 1.25, y: 1.6, z: -2.4, bearing: 30, tilt: -5, lens: 55 } },
+  { on: 'pilot', view: { mode: 'pilot', space: 'street', x: 10, y: 1.7, z: 4.5, bearing: 180, tilt: 2, lens: 50 } },
+];
+
+describe('a stop\'s recorded view', () => {
+  it('is one short code for each kind of place and reads back as the same view', () => {
+    for (const v of views) {
+      const code = viewCode(v);
+      expect(code.length).toBeLessThan(120);
+      expect(readView(code)).toEqual(v);
+    }
+  });
+  it('rounds the globe\'s pose to what the eye tells apart and turns the bearing into 0–360', () => {
+    expect(globeViewCode({ lat: 55.521234, lng: 35.82119, km: 420.4, pitch: 32.54, bearing: -90 })).toBe('g,55.5212,35.8212,420,32.5,270');
+  });
+  it('is no view when it is not one: another letter, a number missing, a pose out of the world, something too long', () => {
+    for (const bad of ['x,1,2', 'g,95,10,400,30,0', 'g,55,37,0,30,0', 'g,55,37,400', 'o,1,2,3', 'r,,1,2,3,4,5,6', 'g,1,2,3,4,5;alert(1)', `g,${'1'.repeat(130)}`, 42, null])
+      expect(readView(bad)).toBeNull();
+  });
+  it('is kept on a stop of a route, and a broken one is dropped and said so', () => {
+    const at = { kind: 'address', hash: '#ground-fili-1812' };
+    const good = readRoute({ title: 'x', era: 'war-1812', stops: [{ at, view: viewCode(views[3]!) }] });
+    expect(good.route?.stops[0]?.view).toBe(viewCode(views[3]!));
+    const bad = readRoute({ title: 'x', era: 'war-1812', stops: [{ at, view: 'g,999,0,1,1,1' }] });
+    expect(bad.route?.stops[0]?.view).toBeUndefined();
+    expect(bad.dropped.join(' ')).toMatch(/вид/);
+  });
+  it('is said in words for the teacher\'s list', () => {
+    expect(describeView(views[0]!)).toBe('вид над глобусом, 420 км');
+    expect(describeView(views[2]!)).toBe('вид с земли, с места человека');
+    expect(describeView(views[3]!)).toBe('вид глаза в сцене');
+  });
+});

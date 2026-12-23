@@ -11,6 +11,8 @@
    Everything read from outside (a link, a file, this browser's storage) goes through `readRoute`: what is unknown or too long is
    cut or dropped and said so, never thrown, so an old file or someone else's opens as far as it can. No DOM, no Three. */
 
+import { readView } from './view';
+
 export const ROUTE_FORMAT = 1 as const;
 
 /** The lengths the screen has room for (a line read in the seconds it is shown: CLAUDE.md §3), and how many of a kind. */
@@ -66,6 +68,9 @@ export interface LessonStop {
   look?: StopLook[];
   /** the world plays on arrival (the film, the battle's clock, a scene's people); by default it holds */
   run?: boolean;
+  /** the camera's view the teacher recorded at the stop (lesson/view.ts): the place opens, then the camera goes there on its
+   *  curve; without it, the place's own first view */
+  view?: string;
   /** planned minutes at the stop */
   minutes?: number;
 }
@@ -206,6 +211,7 @@ export function readRoute(raw: unknown): ReadResult {
       if (look.length) stop.look = look;
     }
     if (s.run === true) stop.run = true;
+    if (s.view !== undefined) { if (readView(s.view)) stop.view = s.view as string; else dropped.push(`${where}: записанный вид не читается`); }
     const minutes = num(s.minutes, 0, 240);
     if (minutes !== undefined) stop.minutes = Math.round(minutes);
     stops.push(stop);
