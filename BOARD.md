@@ -699,7 +699,8 @@
   ни одна фигура, заметка или источник не убраны.
 
 ### B-49 P1 Михайловское 1825: ивы у Сороти висят в воздухе на 8 м над лугом
-- status: open
+- status: in progress
+- owner: claude-immersion · branch claude/B-51-bivouac · 2026-12-23 UTC
 - files: `chrono/src/data/eras/timemachine/pushkin-1825.ts`
 - evidence: codex-opus, 23 дек, при работе над L-48; `audit/2026-12-22/img/l48-willows.jpg` — с луга у реки (глаз 60, −4, −92) все ивы стоят
   в небе. В `groves` у записи `tree: 'willow'` (16 ив на z −96 и −132) нет `y`, поэтому корни на уровне 0, а луг и река лежат на `-DROP`
