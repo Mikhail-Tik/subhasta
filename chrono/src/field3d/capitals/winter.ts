@@ -13,13 +13,11 @@ function frost(scene: THREE.Scene) {
     if (originals.has(m)) return;
     const f = m.fragmentShader;
     let ice = f;
-    if (f.includes('#ifndef WINTER_SQUARE')) ice = '#define WINTER_SQUARE\n' + f;
+    /* the ground, the river and the trees know their own winter (ground.ts, city.ts, trees.ts) */
+    if (/#ifn?def WINTER_SQUARE/.test(f)) ice = '#define WINTER_SQUARE\n' + f;
     else if (f.includes('vec3 col = matt(c, n, vW, lit);')) ice = f.replace(
       'vec3 col = matt(c, n, vW, lit);',
       'c = mix(c,vec3(.85,.9,.96),smoothstep(.4,.84,n.y)*.92); vec3 col = matt(c, n, vW, lit);');
-    else if (f.includes('varying float vS;') && f.includes('riverNormal(p, uTime)')) ice = f.replace(
-      'float a = smoothstep(0.3, 0.55, vS);',
-      'col = mix(col,sky * .9 + vec3(.19,.23,.25)*surfNoise(p*.85),.84); float a = smoothstep(0.3, 0.55, vS);');
     else if (o.geometry.getAttribute('aBlade')) ice = f.replace('void main() {', 'void main() { discard;');
     if (f !== ice) { originals.set(m, f); m.fragmentShader = ice; m.needsUpdate = true; }
   });

@@ -108,6 +108,19 @@ void main() {
   float crown = y > lo - .02 ? 1.-smoothstep(edge-.062,edge+.042,r) : 0.;
   if (k > 1.5 && k < 4.5 && r < hw*.8)
     crown *= smoothstep(.08,.23,n2(q*1.6+7.) + .26*(tuft-.4));
+#ifdef WINTER_SQUARE
+  /* the leaves are down: boughs going up and out of the trunk, finer and finer, the twigs a brown haze round them */
+  if (k > 1.5) {
+    float out_ = abs(x), bend = y - out_*(1.15 + .5*n2(vec2(s*9.,floor(y*7.)))) + .03*n2(vec2(out_*19.,y*11.)+s*7.);
+    float wide = fwidth(bend*9.);
+    float bough = 1. - smoothstep(.07+wide, .15+wide*1.5, abs(fract(bend*9. + s*3. + (x > 0. ? .43 : 0.)) - .5)*(1.+1.6*r));
+    float side = abs(fract((y + out_*.9)*23. + s*5.) - .5), fw = fwidth((y + out_*.9)*23.);
+    float twig = (1. - smoothstep(.1+fw, .2+fw*1.6, side)) * smoothstep(.34,.6,n2(q*2.9+3.));
+    float haze = (.34 + .3*tuft) * smoothstep(.1,.5,r/max(hw,.05));
+    float inside = y > lo - .02 ? 1.-smoothstep(hw*.86,hw*1.02,r) : 0.;
+    crown = inside * max(max(bough*(1.-.5*r), twig*.9), mix(haze, .5, 1.-detail));
+  }
+#endif
   /* the trunk */
   float tw = (k < 1.5 ? .043 : .036) * (1.-.74*y);
   float trunk = k < 4.5 ? (1.-smoothstep(tw*.65,tw,abs(x)))*step(y,k < .5 ? .25 : cy) : 0.;
@@ -125,6 +138,11 @@ void main() {
   n = normalize(n + vRight*(tuft-.5)*.61 + vUp*(clump-.4)*.74);
   vec3 bark = k > 1.5 && k < 2.5 ? mix(vec3(0.86, 0.85, 0.80), vec3(0.12, 0.11, 0.10), step(0.72, n2(vec2(x * 40.0, y * 70.0 + s * 9.0))))
             : k > 0.5 && k < 1.5 ? mix(vec3(0.33, 0.24, 0.17), vec3(0.62, 0.38, 0.22), smoothstep(0.3, 0.55, y)) : vec3(0.27, 0.24, 0.21);
+#ifdef WINTER_SQUARE
+  /* wood and twigs, a line of snow on their upper side; the fir keeps its needles under snow */
+  if (k > 1.5) { leaf = vec3(.27,.225,.19)*(.8+.4*tuft); leaf = mix(leaf, vec3(.8,.86,.93), .34*smoothstep(.5,.8,n2(q*3.3+11.))); }
+  else leaf = mix(leaf, vec3(.8,.86,.93), smoothstep(.38,.66,clump+.25*tuft-.1));
+#endif
   vec3 base = crown > 0.5 ? leaf : bark;
   float lit = sunlit(vW.xz) * sunShadow(vW + uSun * 2.5);
   float sun = max(dot(n, uSun), 0.0);

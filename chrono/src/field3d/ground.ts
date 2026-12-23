@@ -491,7 +491,23 @@ void main() {
     vec2 sole = vec2((fract(foot)-.5)*.66,across-1.35-.19*mod(floor(foot),2.)-.18*grit);
     float printK = (1.-smoothstep(.58,1.25,length(sole*vec2(7.,16.)))) * detail;
     float packedSnow = max(rut,printK) * (.48 + .52*grain.x);
-    vec3 powder = vec3(.77,.837,.90) + .20*grit + .13*(patchTone-.5);
+    // Laid along the wind in long low drifts, as on the river's ice (city.ts).
+    vec2 lee = vec2(dot(p,vec2(.92,.39)), dot(p,vec2(-.39,.92)));
+    float drift = n2(lee*vec2(.105,.21) + 2.6*vec2(n2(p*.031+17.),patchTone));
+    vec3 powder = vec3(.77,.837,.90) + .20*grit + .05*(patchTone-.5) + .11*(drift-.5);
+    // The plan's streets and squares are trodden and driven: grey packed snow, in patches
+    // on a square, the ruts of sledges along a street (reconstruction).
+    if (uCityOn > .5) {
+      vec2 cuv = (p - uCityRect.xy) / (uCityRect.zw - uCityRect.xy);
+      if (cuv.x > 0. && cuv.y > 0. && cuv.x < 1. && cuv.y < 1.) {
+        /* no kerb shows through the snow: the plan's edge is spread over some twenty metres */
+        vec2 o = 11./(uCityRect.zw - uCityRect.xy);
+        vec3 m = .2*(texture(uCity,cuv) + texture(uCity,cuv+o*vec2(1.,.4)) + texture(uCity,cuv+o*vec2(-.4,1.)) + texture(uCity,cuv-o*vec2(1.,.4)) + texture(uCity,cuv-o*vec2(-.4,1.))).rgb;
+        float tread = n2(p*.037+5.)*.55 + n2(p*.13+1.)*.3 + mix(.5,n2(p*.61),1.-smoothstep(.4,1.5,span))*.15;
+        float driven = max(smoothstep(.1,.9,m.r)*(.45+.55*smoothstep(.25,.6,tread)), smoothstep(.1,.9,m.g)*smoothstep(.3,.7,tread));
+        powder = mix(powder, vec3(.60,.625,.645) + .12*(tread-.5), driven*.6);
+      }
+    }
     vec3 ice = mix(vec3(.52,.60,.67),vec3(.37,.315,.27),grain.y);
     base = mix(powder,ice,packedSnow*.82);
     polish = .13+.68*packedSnow;

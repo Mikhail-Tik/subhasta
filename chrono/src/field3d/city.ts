@@ -2229,6 +2229,39 @@ export function buildWater(g: Ground, shared: Record<string, THREE.IUniform>, S 
         float d = length(vW - uEye);
         /* small slow ripples: a function of the clock (uTime is the battle's own seconds), so a frame is the same however it was reached */
         vec2 p = vW.xz;
+      #ifdef WINTER_SQUARE
+        /* the river under the ice (field3d/capitals/winter.ts asks for it; reconstruction): snow laid along the wind, swept off in places to the dark
+           ice with its cracks, broken ice heaved up by the banks and in a few ridges across; still, whatever the water's clock says */
+        float span = length(fwidth(p));
+        vec2 lee = vec2(dot(p,vec2(.92,.39)), dot(p,vec2(-.39,.92)));
+        float broad = surfNoise(p*.013+4.)*.6 + surfNoise(p*.047+9.)*.4;
+        /* drifts: low waves a dozen metres long across the wind's way, broken into short crests by a second set; next is their height a step
+           towards the sun, so the slope away from it is shaded */
+        vec2 q1 = lee*vec2(.105,.21) + 2.6*vec2(surfNoise(p*.031+17.), broad), q2 = lee*vec2(.27,.62) + 1.8*surfNoise(p*.09+5.);
+        vec2 to = 1.5*vec2(dot(uSun.xz,vec2(.92,.39)), dot(uSun.xz,vec2(-.39,.92)));
+        float small = 1.-smoothstep(.7,2.6,span);
+        float drift = surfNoise(q1)*.68 + .32*mix(.5,surfNoise(q2),small);
+        float next = surfNoise(q1+to*vec2(.105,.21))*.68 + .32*mix(.5,surfNoise(q2+to*vec2(.27,.62)),small);
+        float fine = mix(.5, surfNoise(lee*vec2(.4,2.3)), 1.-smoothstep(.2,.9,span));
+        float cover = smoothstep(.355,.475, broad*.6 + drift*.3 + .1*fine);
+        float rate = length(vec2(dFdx(vS), dFdy(vS))) / max(0.001, span);
+        float bank = max(0., vS - ${EDGE.toFixed(2)}) / max(rate, 0.002);
+        float heave = max(smoothstep(1.,4.,bank)*(1.-smoothstep(8.,18.,bank))*smoothstep(.4,.6,surfNoise(p*.052+21.)),
+                          (1.-smoothstep(.006,.02,abs(surfNoise(p*.0085+31.)-.5)))*smoothstep(.36,.5,surfNoise(p*.021+3.)));
+        vec2 slab = p*.62 + 1.4*vec2(surfNoise(p*.4), surfNoise(p*.4+8.));
+        float tilt = mix(.5, surfHash(floor(slab)), 1.-smoothstep(.5,2.2,span));
+        float crack = (1.-smoothstep(.004,.016+.02*span,abs(surfNoise(p*.075+13.)-.5)))*(1.-smoothstep(.6,2.5,span));
+        vec3 snowC = vec3(.77,.837,.90) * (.95 + .1*(broad-.5) + .34*(drift-next) + .05*(fine-.5));
+        vec3 iceC = mix(vec3(.27,.35,.40), vec3(.43,.53,.58), surfNoise(p*.17+2.)) + .2*crack;
+        vec3 base = mix(iceC, snowC, cover);
+        base = mix(base, mix(vec3(.45,.58,.66), vec3(.87,.93,.98), tilt), heave*.85);
+        float lit = sunShadow(vW + vec3(0.,.3,0.));
+        vec3 col = base * (uSky*.85 + uSunColour*lit*min(uSun.y/max(uSun.y,.08),2.2)*.55*step(0.,uSun.y));
+        vec3 v = normalize(uEye - vW), ray = reflect(-v, normalize(vec3(.03*(fine-.5), 1., .03*(tilt-.5))));
+        vec3 sky = mix(mix(uFarAir,uFog,clamp(.5+.5*dot(ray.xz,uSun.xz),0.,1.)), uSky*vec3(.67,.84,1.), smoothstep(0.,.62,abs(ray.y)));
+        col = mix(col, sky, (1.-cover)*(1.-heave)*(.12+.6*waterFresnel(max(0.,v.y))));
+        float a = smoothstep(0.3, 0.55, vS);
+      #else
         vec2 grad = riverNormal(p, uTime) * (1.0 - smoothstep(40.0, 700.0, d));
         // Broad swells remain visible beyond the fine, filtered capillary waves.
         vec2 q = p + 11. * vec2(surfNoise(p * .037 + 3.), surfNoise(p * .037 + 17.));   // no lattice of the noise seen from above
@@ -2263,6 +2296,7 @@ export function buildWater(g: Ground, shared: Record<string, THREE.IUniform>, S 
         col *= .69 + .31*smoothstep(.1,2.9,bank);
         col = mix(col, sky * 0.90 + uSunColour * 0.24, .42 * foam * (1.0 - smoothstep(25.0, 170.0, d)));
         float a = smoothstep(0.3, 0.55, vS);
+      #endif
         gl_FragColor = vec4(inAir(col, vW, d), a * 0.96);
       }`,
   });
