@@ -1209,8 +1209,11 @@
 - accept: смена вида — та же кривая, что в сценах 1:1; при уменьшенном движении — короткая кривая, а не скачок.
 
 ### F-10 P1 Люди рядом: карточка фигуры в сцене 1:1 и на поле без остановки часов (находка K-12)
-- status: open
-- files: `field3d/room/index.ts`, `field3d/room/ui.ts`, `field3d/view.ts` (общий)
+- status: claimed
+- owner: codex-fable · 2026-12-23 UTC
+- branch: `codex-fable/F-10-people-near`
+- files: `field3d/room/index.ts`, `field3d/room/ui.ts`, `field3d/view.ts` (общий: одна строка), новые `field3d/room/who.ts` и
+  `tests/who.test.ts`
 - evidence: `room/index.ts:538-544` — луч видит только предметы; `view.ts:1987` — карточка фигуры только при `rate === 0`.
 - accept: касание фигуры в любом месте открывает карточку (кто, по какой иконографии, «Источник +»); часы не останавливаются.
 
