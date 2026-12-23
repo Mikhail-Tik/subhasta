@@ -153,6 +153,8 @@ function palace(): FabricPart[] {
 function square(): FabricPart[] {
   const out: FabricPart[] = [];
   out.push(box(0, -0.08, 160, 640, 0.08, 330, 'cobble', 0x76716a));
+  /* the palace's own ground between the square and the quay (its courtyards are paved): so the country beyond goes round the Neva, not over it (L-49) */
+  out.push(box(0, -0.07, -83, 640, 0.06, 156, 'cobble', 0x6e6a62));
   /* the column on its pedestal (red granite), the angel with the cross; the railing round it */
   const [cx, cz] = COL;
   out.push(box(cx, 0, cz, 10, 0.9, 10, 'stone', 0xb8b0a2), box(cx, 0.9, cz, 6.4, 6.4, 6.4, 'stone', RED_GRANITE), box(cx, 7.3, cz, 7.0, 0.5, 7.0, 'bronze', 0x5a4a30));
