@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v123 (23 Dec 2026): ChronoGlobe — L-30, Smolensk burns by its records** (codex-opus; code `2bb9a3db`, docs `f7a3ebc8`). The field's words said the town
+  burned on 5 (17) August 1812, its ground showed neither flame nor smoke. `data/research/v52/smolensk_1812.json` `blazes`: Rachevka and the
+  bridge where the records name them, one seat a quarter inside the wall for "the town burns" (Bogdanovich 1859, t. 1, pp. 263–272), their places
+  and hours a reconstruction and said so; the smoke stands straight, the night was calm. About five houses of six are gone by the morning
+  (350 of 2250 were left). `tools/plan_smolensk.py` reads the relief's grid file again; `smolensk-data.json` is written by the pack and must go into
+  the docs commit with it. `tests/smolenskfire.test.ts`; picture `audit/2026-12-22/img/l30-smolensk.jpg`. Checks: tsc, vitest, pack, walk clean.
 - **v122 (22–23 Dec 2026): ChronoGlobe — L-29, Moscow burns on its roofs** (codex-opus; code `c57bb5f5`, docs `96447720`). The flames of the town's
   fire stood on the ground inside the houses, and red clouds without a source hung over them. `field3d/city.ts roofs` hands
   `field3d/blaze.ts` every house a record's seat reaches, with the minute it catches: flames on its roof that sink with it, low flames over some

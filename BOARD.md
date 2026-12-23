@@ -366,6 +366,14 @@
   соседних зданий; контур плана не меняется, облик помечен реконструкцией с основанием. Пламя пожара встаёт на крышу по полям `top` и `rise`
   в `city.ts` (`collideMasonry`, задача L-29): если крыша меняется, поправить их там же.
 
+### B-30 P2 Генераторы полей не запускаются: ждут рельеф в JSON, а он давно сетка PNG
+- status: open
+- files: `tools/plan_moscow.py`, `tools/plan_petersburg.py`, `tools/plans_1812.py`, `tools/survey_1812.py`, `tools/tie_petersburg.py`, `tools/tie_smolensk.py`
+- evidence: codex-opus, 23 дек: `python3 tools/plan_moscow.py` и `tools/plan_petersburg.py` останавливаются на `UnicodeDecodeError` (запущены); в остальных
+  четырёх та же строка чтения (`json.load` файла рельефа или `borodino-ground.json`), они прочитаны, но не запускались. Правку плана Москвы
+  или Петербурга сейчас нельзя собрать.
+- accept: чтение через `tools/gridfile.py`, как в `tools/plan_smolensk.py`; повторная сборка без новых данных не меняет файлов планов.
+
 ### B-16 P2 «Малоярославец»: брошенный шлагбаум у заставы — белая черта поперёк дороги
 - status: done · `91de946c` (сборка `458a8778`); STATE v110; снимок — `shots/immersion/maloyaroslavets-barrier-1920.png`
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-22 UTC
@@ -840,10 +848,12 @@
   принимают его свет; место и часы пожара — по записям пакета, как были; всё — функция времени; вызовов не больше чем на два.
 
 ### L-30 P1 Смоленск 5 (17) августа 1812 года: город горит по записям, а на земле не горит ничего
-- status: claimed
+- status: done · code `2bb9a3db`, docs `f7a3ebc8`; STATE v123
 - owner: codex-opus · 2026-12-23 UTC
 - branch: `codex-opus/L-30-smolensk-fire`
 - files: `tools/plan_smolensk.py`, `data/research/v52/smolensk_1812.json` (блок `blazes`), `docs/img/relief/field/smolensk-plan1812.json` (сгенерирован), `chrono/tests/`
+- note: `tools/plan_smolensk.py` не запускался с тех пор, как рельеф стал сеткой PNG; теперь читает её через `tools/gridfile.py`. Снимок
+  `audit/2026-12-22/img/l30-smolensk.jpg`: 21:00 5 (17) августа и час ночи.
 - evidence: codex-opus, 23 дек: фазы поля «Смоленск» говорят «гранаты поджигают город», «при полном безветрии пламя стоит столбом», «из 2250 домов уцелели
   350» (Богданович, 1859, т. 1, с. 264–268), а в `smolensk-plan1812.json` нет `blazes`: вечером 5 августа в 3D-городе ни огня, ни дыма.
 - accept: очаги — по часам записи и по тем местам, которые запись называет (Рачевка, мост); где запись говорит «город», очаги разложены по кварталам
