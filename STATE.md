@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **U-11 (23 Dec 2026): the revolution's eight new 1:1 scenes in its ready lesson routes (BOARD lane U; Claude, thread «Режим
+  урока»).** Merge `cf7008dc`, docs `29b3ef1d`. «Путь к революции: от «Капитала» до СССР» now 16 stops, 55 min (+ the war manifesto at the
+  Winter Palace 1914, the Constituent Assembly's last night, Sukharevka in 1922); «Революция глазами трёх людей» 13 stops, 45 min
+  (+ the Tauride on the night of 27 February, Zurich on the day of the abdication, the sealed train); «В это же время: мир вокруг
+  русской революции» 10 stops, 35 min (+ Portsmouth's conference hall, the Winter Palace 1914, Brest-Litovsk). No stop taken
+  away. In the browser, in all eight scenes, the lesson held the world, came to a recorded view in another space and put the
+  detail's thing in hand. 1981 tests, walk clean.
 - **U-8, U-9 (23 Dec 2026): ready lesson routes for the revolution film, and the lesson checked in its 1:1 scenes (BOARD lane
   U; Claude, thread «Режим урока»).** Merge `f2058aed`, docs `fffdba24`. `lesson/routes/revolution-1917.ts`, registered for the
   cartridge `revolution-1917`: «Путь к революции: от «Капитала» до СССР» (13 stops, 45 min: the reading room, the first translation,
