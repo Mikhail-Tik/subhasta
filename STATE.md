@@ -18,6 +18,22 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **R-2 (23 Dec 2026): ChronoGlobe — a second film: «Путь к революции и Великая российская революция», 1867–1922 (BOARD lane R,
+  Claude, thread «Эпоха революции в России»).** `ccc82bb3`, docs `4b6e1344`. A new cartridge `revolution-1917` by
+  `chrono/ERA_TEMPLATE.md` (no schema change, no new engine): twelve chapters — «Призрак» (Marx, «Капитал», 1 March 1881),
+  the empire at the turn of the century (Transsib, coronation and Khodynka, the 1897 census, Witte's gold ruble, the split of
+  1903), the war with Japan, 1905 (Bloody Sunday, Tsushima, «Потёмкин», the Manifesto, Presnya), the Dumas and Stolypin, the
+  Great War, February, the sealed train and dual power, October, the Constituent Assembly and Brest, Yekaterinburg (no violence
+  shown: the house, the room, the investigation's documents), and «Что из этого вышло» to 1924. 77 scenes, 48 voices of «В это же
+  время», 67 editions — all read on Internet Archive facsimiles by printed page (`tools/ia_pages_revolution.py`), quotations
+  checked on the leaf's image, V or S on each; dates in two styles. Each scene's detail of daily life (prices, clothes, weather)
+  goes into the chronicle's text and, where its source is a document or a study, into the lens «Быт». **Open it:**
+  `chrono/index.html?era=revolution-1917` (the loader in `tools/pack.mjs` reads `?era=`; the 1812 film is unchanged, its first
+  screen 1472 KB). **Research:** `data/research/v90/plan.md` (frame), `FORMAT.md`, `raw/*.json`; generator
+  `tools/gen_chapters_revolution.py` (never edit `*.generated.json`). **Checks:** tsc, vitest 1326 (`tests/revolution.test.ts`:
+  draft check, twelve chapters, no U, two-style dates), pack, walk clean. **Left (lane R):** people with roles and stops (R-6),
+  the rule of three per region (R-7), prices and estates by year (R-8), 1:1 scenes of the era (R-9), pictures (R-10), quizzes and
+  doors from 1812 (R-11); after 1 (14) February 1918 the engine still writes two styles (core/calendar.ts, lane D).
 - **F-21 (23 Dec 2026): a place's sight — the frame gives a place's view as plain numbers and flies back to it (BOARD F-21;
   codex-fable; for lane U's stops, U-5).** `7cf3283`, docs `21ae165`. A stop of a teacher's route must show the view the teacher
   recorded and come to it by a curve; the frame gives that, so the lesson does not edit the engines.
