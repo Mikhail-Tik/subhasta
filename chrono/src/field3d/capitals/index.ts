@@ -46,6 +46,8 @@ export function buildCapitals(scene: THREE.Scene, g: Ground, id: string, m?: Mas
   const frost = winter ? winterSquare(g, scene, light) : null;
   const fabric = kit.addTo(scene, winter, light);
   return {
+    /** the place is built in its winter and stays in it */
+    winter,
     update(seconds: number, camera: THREE.Camera, minute?: number): boolean {
       return frost?.update(seconds, camera, minute) ?? false;
     },

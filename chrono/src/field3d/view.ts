@@ -23,6 +23,7 @@ import { airAt, type AirNow } from '../core/air';
 import { battleClock, unitsAt, type UnitAt } from '../core/battle';
 import type { EraIndex } from '../core/era';
 import { D2R } from '../core/math';
+import { inWinter } from '../core/season';
 import { PALETTE } from '../globe/tokens';
 import type { ArchiveSheet, AtmosphereSpan, BattleUnit, Evidence, FieldFeature, Lesson, LessonPerspective, LiteraryLine, TacticalBattle } from '../types/chronoglobe';
 import { GroundLesson, type Seen } from './lesson';
@@ -217,6 +218,8 @@ export class FieldView {
   private units: UnitAt[] = [];
   private picked: Pick | null = null;
   private sunNow = new THREE.Vector3(0, 1, 0);
+  /** snow lies here on the day of the clock (core/season.ts) */
+  protected winter = false;
   /** the air of the hour: the sources' fog, haze, smoke and rain (core/air.ts) */
   private airNow: AirNow | null = null;
   /** the light of the hour (common.ts airOf), and the town's fire as one glow: its centre, radius and strength (0..1) */
@@ -726,7 +729,8 @@ export class FieldView {
     this.lightNow = air;
     // Distances are metres. The shorter urban sightlines need more separation
     // than the kilometres of open land. Recorded valley fog remains a separate layer.
-    const winter = b.id === 'senate-1825';
+    /* by the date: Petersburg's clock runs from the end of 1810 to August 1812 */
+    const winter = this.winter = inWinter(day, g.m.origin.lat, g.m.origin.lng);
     const density = winter ? .00074 : b.id === 'moscow' || b.id === 'smolensk' ? .00055
       : b.id === 'petersburg' ? .0004 : b.id === 'austerlitz' ? .00029 : .00023;
     this.airBase = density;

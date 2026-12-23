@@ -4,7 +4,7 @@ import { dayOfYear } from '../src/core/calendar';
 import { loadEra } from '../src/core/load';
 import { sampleFrame } from '../src/core/frame';
 import { EARTH_FRAG } from '../src/globe/shaders';
-import { HEIGHTS, SNOW_GLSL, coldOf, coverAt, sceneSnow, snowLine } from '../src/core/season';
+import { HEIGHTS, SNOW_GLSL, coldOf, coverAt, inWinter, sceneSnow, snowLine } from '../src/core/season';
 import { era1812 } from '../src/data/eras/1812';
 
 const on = (iso: string, lat: number, lng: number): number => coverAt(lat, lng, snowLine(dayOfYear(iso)));
@@ -19,6 +19,12 @@ describe('season', () => {
     expect(on('1812-01-20', 55.75, 37.6)).toBeGreaterThan(0.95); expect(on('1812-06-24', 55.75, 37.6)).toBe(0);
     for (const [lat, lng] of [[48.86, 2.35], [51.5, 0], [40.4, -3.7]] as const) { expect(on('1812-01-20', lat, lng)).toBe(0); expect(on('1812-06-24', lat, lng)).toBe(0); }
     expect(on('1800-05-15', 46.5, 9.4)).toBeGreaterThan(0.9); expect(on('1800-05-15', 48.1, 11.6)).toBe(0);
+  });
+  it('the towns and fields of 1812: Petersburg in its winter at the end of 1810 and on 5 April 1812, in its summer on 1 August; no battle of the summer or autumn under snow', () => {
+    const at = (iso: string, lat: number, lng: number): boolean => inWinter(dayOfYear(iso), lat, lng);
+    expect(at('1810-12-31', 59.94, 30.32)).toBe(true); expect(at('1812-04-05', 59.94, 30.32)).toBe(true); expect(at('1825-12-26', 59.94, 30.32)).toBe(true);
+    expect(at('1812-08-01', 59.94, 30.32)).toBe(false); expect(at('1812-09-07', 55.52, 35.82)).toBe(false); expect(at('1812-09-20', 55.75, 37.62)).toBe(false);
+    expect(at('1805-12-02', 49.13, 16.76)).toBe(false); expect(at('1814-03-30', 48.88, 2.38)).toBe(false);
   });
   it('a mood brings snow to its scene only in a season when snow can lie there', () => {
     expect(sceneSnow(dayOfYear('1808-05-02'), 40.42, -3.7, 0.55).cover).toBe(0);

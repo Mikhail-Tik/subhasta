@@ -4,14 +4,17 @@ import { Workshop } from './workshop';
 
 /** Cold light and footprints are a visual hypothesis. Apply before the
  * renderer's existing light, shadow, overlays and air passes, preserving
- * the surveyed heights and water mask. Only this view owns these materials. */
-function frost(scene: THREE.Scene) {
-  const originals = new Map<THREE.ShaderMaterial, string>();
+ * the surveyed heights and water mask. Only this view owns these materials.
+ * Returns the way back: a town whose clock runs into the summer puts it off. */
+export function frost(scene: THREE.Scene): () => void {
+  const originals = new Map<THREE.ShaderMaterial, string>(), drifts: THREE.IUniform[] = [];
   scene.traverse(o => {
     if (!(o instanceof THREE.Mesh) || !(o.material instanceof THREE.ShaderMaterial)) return;
     const m = o.material;
     if (originals.has(m)) return;
-    const f = m.fragmentShader;
+    const f = m.fragmentShader, { winter, fallen } = m.uniforms;
+    /* the masonry of the capitals (workshop.ts): its drifts, and the snow on what was built for the summer */
+    if (winter?.value === 0) for (const u of [winter, fallen]) if (u) { u.value = 1; drifts.push(u); }
     let ice = f;
     /* the ground, the river and the trees know their own winter (ground.ts, city.ts, trees.ts) */
     if (/#ifn?def WINTER_SQUARE/.test(f)) ice = '#define WINTER_SQUARE\n' + f;
@@ -21,7 +24,10 @@ function frost(scene: THREE.Scene) {
     else if (o.geometry.getAttribute('aBlade')) ice = f.replace('void main() {', 'void main() { discard;');
     if (f !== ice) { originals.set(m, f); m.fragmentShader = ice; m.needsUpdate = true; }
   });
-  return () => { originals.forEach((f, m) => { m.fragmentShader = f; m.needsUpdate = true; }); };
+  return () => {
+    originals.forEach((f, m) => { m.fragmentShader = f; m.needsUpdate = true; });
+    for (const u of drifts) u.value = 0;
+  };
 }
 
 // Each component shares its figure's ground origin. The boots stay planted

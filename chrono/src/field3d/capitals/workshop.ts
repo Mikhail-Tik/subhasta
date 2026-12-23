@@ -65,6 +65,8 @@ export class Workshop {
         uSunColour: light?.uSunColour ?? { value: new THREE.Vector3(1, .92, .84) },
         uFog: light?.uFog ?? { value: new THREE.Vector3(.7, .76, .8) },
         winter: { value: winter ? 1 : 0 },
+        /* snow lying on a place built in its summer, on the days of its clock that are winter (winter.ts, frost) */
+        fallen: { value: 0 },
       },
       vertexShader: /* glsl */ `
         attribute float aFinish;
@@ -87,7 +89,7 @@ export class Workshop {
         }`,
       fragmentShader: /* glsl */ `
         uniform vec3 uSun, uSunColour, uSky, uFog, uEye;
-        uniform float uFogDensity, winter;
+        uniform float uFogDensity, winter, fallen;
         varying vec3 vW, vN, vTint, vPanel;
         varying vec2 vUV;
         ${AIR_GLSL}
@@ -198,6 +200,7 @@ export class Workshop {
             vec3 slope = (a*dFdx(relief) + b*dFdy(relief))*sign(det)/max(1e-7,abs(det));
             n = normalize(n-clamp(slope,vec3(-.18),vec3(.18))*detail);
           }
+          base = mix(base, vec3(.81,.86,.93), .94*fallen*smoothstep(.5,.84,n.y));
           float direct = max(dot(uSun,n),0.)*sunShadow(vW+n*.2);
           vec3 ambient = uSky * mix(.39,.97,n.y*.5+.5);
           vec3 c = base * (ambient + uSunColour*(.07+.71*direct)) * (1.-.48*metalness);

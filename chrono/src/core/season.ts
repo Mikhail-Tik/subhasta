@@ -47,6 +47,9 @@ export function coldOf(lat: number, lng: number): number {
 /** How much of the ground is under snow: 0..1. */
 export const coverAt = (lat: number, lng: number, line: number): number => smoothstep(line - BELT, line + BELT, coldOf(lat, lng));
 
+/** Whether a place lies in its winter on a day of the year: snow over more than half of its ground. */
+export const inWinter = (dayOfYear: number, lat: number, lng: number): boolean => coverAt(lat, lng, snowLine(dayOfYear)) > 0.5;
+
 /** The line of a scene: the season's own, brought down to the scene's place as far as its mood asks for snow and the season allows. */
 export function sceneSnow(dayOfYear: number, lat: number, lng: number, wish: number): { line: number; cover: number } {
   const line = snowLine(dayOfYear), cold = coldOf(lat, lng), own = coverAt(lat, lng, line);

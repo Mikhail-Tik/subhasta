@@ -1,6 +1,7 @@
 import { FieldView as BaseView, type FieldViewOptions } from './view';
 import type { GroundRoute } from '../data/eras';
 import { buildCapitals, capitalFabric } from './capitals';
+import { frost } from './capitals/winter';
 import { buildRoutine } from './routine';
 import { cityVisits, type CityVisit } from './cityVisit';
 
@@ -15,6 +16,7 @@ export class FieldView extends BaseView {
   private readonly visit: CityVisit;
   private decor?: ReturnType<typeof buildCapitals>;
   private streets?: ReturnType<typeof buildRoutine>;
+  private thaw?: () => void;
   private elapsed = 0;
   private localMinute = 0;
   private retired = false;
@@ -46,7 +48,17 @@ export class FieldView extends BaseView {
       this.decor = buildCapitals(scene,relief,id,this.visit.masonry,this.visit.manors,light);
     }
     this.streets = buildRoutine(scene,relief,study && id === 'moscow' ? 'comparison' : id,light);
+    this.season();
     if (eye) this.returnToStreet();
+  }
+
+  /** The land follows the date: under snow, the river under ice and the trees bare on the days when snow lies there; as it was
+   *  on the others. Nothing is built or thrown away — the same meshes, drawn in their winter. */
+  private season(): void {
+    if (!this.streets || this.decor?.winter || this.winter === !!this.thaw) return;
+    if (this.winter) this.thaw = frost(this.world.scene);
+    else { this.thaw?.(); this.thaw = undefined; }
+    this.invalidateShadow();
   }
 
   // Once per frame, before either the shadow or the colour pass sees the street.
@@ -60,6 +72,7 @@ export class FieldView extends BaseView {
   override setMinutes(m: number) {
     this.localMinute = m;
     super.setMinutes(m);
+    this.season();
   }
 
   private audible = false;

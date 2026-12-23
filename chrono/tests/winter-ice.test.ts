@@ -3,7 +3,8 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { GROUNDS } from '../src/data/eras';
-import { winterSquare } from '../src/field3d/capitals/winter';
+import { frost, winterSquare } from '../src/field3d/capitals/winter';
+import { Workshop } from '../src/field3d/capitals/workshop';
 import { buildWater } from '../src/field3d/city';
 import { Ground, readGrounds } from '../src/field3d/ground';
 import { groundOf } from './relief';
@@ -38,5 +39,21 @@ describe('the winter of the Senate square', async () => {
     expect(mat.fragmentShader.startsWith('#define WINTER_SQUARE\n')).toBe(true);
     square.dispose();
     expect(mat.fragmentShader).toBe(shader);
+  });
+  it('a town whose clock runs from winter into summer puts the winter on and off: nothing is added, and the summer comes back as it was (L-39)', () => {
+    const scene = new THREE.Scene(), kit = new Workshop(g); scene.add(water);
+    kit.box(0x485650, 0, 10, 0, 40, .5, 16, 0, 'plaster'); kit.addTo(scene, false);
+    const built = new Workshop(g); built.box(0xcbd6d9, 0, 10, 0, 40, .5, 16, 0, 'plaster'); built.addTo(scene, true);
+    const all = (): THREE.Object3D[] => { const l: THREE.Object3D[] = []; scene.traverse((o) => { l.push(o); }); return l; };
+    const mats = all().flatMap((o) => ((o as THREE.Mesh).material instanceof THREE.ShaderMaterial ? [(o as THREE.Mesh).material as THREE.ShaderMaterial] : []));
+    const state = (): unknown[] => mats.map((m) => [m.fragmentShader, m.uniforms.winter?.value, m.uniforms.fallen?.value]);
+    const summer = state(), n = all().length;
+    for (let turn = 0; turn < 2; turn++) {
+      const thaw = frost(scene);
+      expect(all()).toHaveLength(n); expect((water.material as THREE.ShaderMaterial).fragmentShader.startsWith('#define WINTER_SQUARE\n')).toBe(true);
+      const kits = mats.filter((m) => m.uniforms.fallen).map((m) => [m.uniforms.winter!.value, m.uniforms.fallen!.value]);
+      expect(kits).toContainEqual([1, 1]); expect(kits).toContainEqual([1, 0]);      // what was built in its winter keeps its own look
+      thaw(); expect(state()).toEqual(summer);
+    }
   });
 });
