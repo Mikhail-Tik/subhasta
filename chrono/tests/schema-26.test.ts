@@ -24,7 +24,7 @@ describe('схема 2.6', () => {
     const by = new Map(era1812.chapters.map((c) => [c.id, c]));
     expect(by.get('roots')?.dateDisplay).toBe('4 августа 1789 г. — 2 декабря 1804 г.');
     expect(by.get('austerlitz')?.dateDisplay).toBe('19 октября 1805 г. — 14 (26) декабря 1805 г.');
-    expect(by.get('tilsit')?.dateDisplay).toBe('14 октября 1806 г. — 25 июня (7 июля) 1807 г.');
+    expect(by.get('tilsit')?.dateDisplay).toBe('14 октября 1806 г. — 17 (29) ноября 1807 г.');
     expect(by.get('finland')?.dateDisplay).toBe('2 мая 1808 г. — 14 октября 1809 г.');
     expect(by.get('borodino')?.dateDisplay).toBe('26 августа (7 сентября) 1812 г.');
     expect(by.get('eve')?.dateStyle).toBeUndefined();

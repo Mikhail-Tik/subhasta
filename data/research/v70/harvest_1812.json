@@ -5908,5 +5908,138 @@
     "ru": "Николай Михайлович Карамзин, погрудный портрет"
    }
   }
+ },
+ {
+  "for": [
+   "frame-pultusk-1806"
+  ],
+  "pic": {
+   "key": "brown-232443-battle-of-pul-tusk",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:232443/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Williams, Charles, active 1790-1830 (caricaturist)",
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:232443/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1310,
+   "w0": 3000,
+   "h0": 2457,
+   "date": "1807",
+   "title": "battle of Pul-Tusk",
+   "cap": {
+    "en": "Battle of Pultusk",
+    "ru": "Битва при Пултуске"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-lisbon-senyavin-1807"
+  ],
+  "pic": {
+   "key": "aic-38992-view-on-the-tagus",
+   "page": "https://www.artic.edu/artworks/38992",
+   "inst": {
+    "en": "Art Institute of Chicago",
+    "ru": "Художественный институт Чикаго"
+   },
+   "author": "William Havell",
+   "year": 1857,
+   "lic": "CC0 Public Domain Designation (Art Institute of Chicago open access)",
+   "u": "https://www.artic.edu/iiif/2/e01578a9-c6d8-8fdf-2add-62fb48088d6b/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1069,
+   "w0": 1686,
+   "h0": 1126,
+   "title": "View on the Tagus",
+   "cap": {
+    "en": "View on the Tagus",
+    "ru": "Вид на Тахо"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-lisbon-senyavin-1807"
+  ],
+  "pic": {
+   "key": "rijks-200204995-gezicht-op-lissabon",
+   "page": "https://id.rijksmuseum.nl/200204995",
+   "inst": {
+    "en": "Rijksmuseum, Amsterdam",
+    "ru": "Рейксмузеум, Амстердам"
+   },
+   "author": "verlener van privilege: anoniem (vermeld op object)",
+   "year": 1655,
+   "lic": "Public Domain (Rijksmuseum)",
+   "u": "https://iiif.micr.io/nRZcd/full/max/0/default.jpg",
+   "w": 1600,
+   "h": 1347,
+   "w0": 3000,
+   "h0": 2525,
+   "date": "1655",
+   "title": "Gezicht op Lissabon",
+   "cap": {
+    "en": "View of Lisbon",
+    "ru": "Вид Лиссабона"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-copenhagen-1807"
+  ],
+  "pic": {
+   "key": "loc-2021670533-fire-church-of-our-lady",
+   "page": "https://www.loc.gov/item/2021670533/",
+   "inst": {
+    "en": "Library of Congress",
+    "ru": "Библиотека Конгресса США"
+   },
+   "author": "Eckersberg, C. W. (Christoffer Wilhelm), 1783-1853 Artist.",
+   "year": 1807,
+   "lic": "The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collection.",
+   "u": "https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/11/25/1/wdl_11251/1858141.jp2",
+   "w": 1135,
+   "h": 1600,
+   "w0": 1547,
+   "h0": 2181,
+   "date": "1807",
+   "title": "The Fire of the Church of Our Lady.",
+   "cap": {
+    "en": "The fire of the tower of the Church of Our Lady, the night of 4–5 September 1807, seen from Landemærket",
+    "ru": "Пожар башни собора Богоматери в ночь с 4 на 5 сентября 1807 года: вид с Ландемерке"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-copenhagen-1807"
+  ],
+  "pic": {
+   "key": "met-377599-harbor-of-copenhagen",
+   "page": "https://www.metmuseum.org/art/collection/search/377599",
+   "inst": {
+    "en": "The Metropolitan Museum of Art",
+    "ru": "Метрополитен-музей"
+   },
+   "author": "Christoffer Wilhelm Eckersberg",
+   "year": 1809,
+   "lic": "CC0 (The Met Open Access)",
+   "u": "https://images.metmuseum.org/CRDImages/dp/original/DP148225.jpg",
+   "w": 1600,
+   "h": 1189,
+   "w0": 3755,
+   "h0": 2790,
+   "date": "1809",
+   "title": "The Harbor of Copenhagen from the Esplanade between Langelinie Park and Toldboden or the Customs House",
+   "cap": {
+    "en": "The harbour of Copenhagen",
+    "ru": "Копенгагенская гавань"
+   }
+  }
  }
 ]

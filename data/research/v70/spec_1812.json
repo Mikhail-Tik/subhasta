@@ -3775,5 +3775,79 @@
   "date": "1880",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "Portrait of Karamzin (Library of Congress), author of the 1811 memoir on ancient and modern Russia."
+ },
+ {
+  "key": "brown-232443-battle-of-pul-tusk",
+  "src": "brown:232443",
+  "for": [
+   "frame-pultusk-1806"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Battle of Pultusk",
+   "ru": "Битва при Пултуске"
+  },
+  "date": "1807",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Charles Williams's print of 1807: the battle of Pultusk, 26 December 1806."
+ },
+ {
+  "key": "aic-38992-view-on-the-tagus",
+  "src": "aic:38992",
+  "for": [
+   "frame-lisbon-senyavin-1807"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "View on the Tagus",
+   "ru": "Вид на Тахо"
+  },
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "William Havell's View on the Tagus."
+ },
+ {
+  "key": "rijks-200204995-gezicht-op-lissabon",
+  "src": "rijks:200204995",
+  "for": [
+   "frame-lisbon-senyavin-1807"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "View of Lisbon",
+   "ru": "Вид Лиссабона"
+  },
+  "date": "1655",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "View of Lisbon on the Tagus (1655), before the earthquake of 1755."
+ },
+ {
+  "key": "loc-2021670533-fire-church-of-our-lady",
+  "src": "loc:2021670533",
+  "for": [
+   "frame-copenhagen-1807"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "The fire of the tower of the Church of Our Lady, the night of 4–5 September 1807, seen from Landemærket",
+   "ru": "Пожар башни собора Богоматери в ночь с 4 на 5 сентября 1807 года: вид с Ландемерке"
+  },
+  "date": "1807",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Eckersberg's drawing engraved by Lahde: the spire of the Church of Our Lady burning in the night of 4–5 September 1807."
+ },
+ {
+  "key": "met-377599-harbor-of-copenhagen",
+  "src": "met:377599",
+  "for": [
+   "frame-copenhagen-1807"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "The harbour of Copenhagen",
+   "ru": "Копенгагенская гавань"
+  },
+  "date": "1809",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Eckersberg's harbour of Copenhagen, 1809, two years after the fleet was taken."
  }
 ]

@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 285,
-  "open": 285,
+  "pictures": 290,
+  "open": 290,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 146
+  "original_at_least_2000px": 150
  },
  "pictures": [
   {
@@ -1125,6 +1125,27 @@
    "status": "open"
   },
   {
+   "key": "aic-38992-view-on-the-tagus",
+   "file": "data/research/v35/pictures/aic-38992-view-on-the-tagus.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-lisbon-senyavin-1807"
+   ],
+   "inst": "Art Institute of Chicago",
+   "page": "https://www.artic.edu/artworks/38992",
+   "rights": "CC0 Public Domain Designation (Art Institute of Chicago open access)",
+   "original": "https://www.artic.edu/iiif/2/e01578a9-c6d8-8fdf-2add-62fb48088d6b/full/full/0/default.jpg",
+   "title": "View on the Tagus",
+   "author": "William Havell",
+   "year": 1857,
+   "w0": 1686,
+   "h0": 1126,
+   "use": "website",
+   "w": 1600,
+   "h": 1069,
+   "kb": 286,
+   "status": "open"
+  },
+  {
    "key": "aic-48553-general-assembly-of-the-boyards-bucharest",
    "file": "data/research/v35/pictures/aic-48553-general-assembly-of-the-boyards-bucharest.jpg",
    "used": [
@@ -1696,6 +1717,26 @@
    "w": 2000,
    "h": 1442,
    "kb": 546,
+   "status": "open"
+  },
+  {
+   "key": "brown-232443-battle-of-pul-tusk",
+   "file": "data/research/v35/pictures/brown-232443-battle-of-pul-tusk.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-pultusk-1806"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:232443/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:232443/full/full/0/default.jpg",
+   "title": "battle of Pul-Tusk",
+   "author": "Williams, Charles, active 1790-1830 (caricaturist)",
+   "w0": 3000,
+   "h0": 2457,
+   "use": "website",
+   "w": 1600,
+   "h": 1310,
+   "kb": 722,
    "status": "open"
   },
   {
@@ -3989,6 +4030,27 @@
    "status": "open"
   },
   {
+   "key": "loc-2021670533-fire-church-of-our-lady",
+   "file": "data/research/v35/pictures/loc-2021670533-fire-church-of-our-lady.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-copenhagen-1807"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2021670533/",
+   "rights": "The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collection.",
+   "original": "https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/11/25/1/wdl_11251/1858141.jp2",
+   "title": "The Fire of the Church of Our Lady.",
+   "author": "Eckersberg, C. W. (Christoffer Wilhelm), 1783-1853 Artist.",
+   "year": 1807,
+   "w0": 1547,
+   "h0": 2181,
+   "use": "website",
+   "w": 1135,
+   "h": 1600,
+   "kb": 332,
+   "status": "open"
+  },
+  {
    "key": "loc-90708647-ouverture-des-etats-g-n-raux-versailles",
    "file": "data/research/v35/pictures/loc-90708647-ouverture-des-etats-g-n-raux-versailles.jpg",
    "used": [
@@ -4257,6 +4319,27 @@
    "w": 1552,
    "h": 2000,
    "kb": 482,
+   "status": "open"
+  },
+  {
+   "key": "met-377599-harbor-of-copenhagen",
+   "file": "data/research/v35/pictures/met-377599-harbor-of-copenhagen.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-copenhagen-1807"
+   ],
+   "inst": "The Metropolitan Museum of Art",
+   "page": "https://www.metmuseum.org/art/collection/search/377599",
+   "rights": "CC0 (The Met Open Access)",
+   "original": "https://images.metmuseum.org/CRDImages/dp/original/DP148225.jpg",
+   "title": "The Harbor of Copenhagen from the Esplanade between Langelinie Park and Toldboden or the Customs House",
+   "author": "Christoffer Wilhelm Eckersberg",
+   "year": 1809,
+   "w0": 3755,
+   "h0": 2790,
+   "use": "website",
+   "w": 1600,
+   "h": 1189,
+   "kb": 261,
    "status": "open"
   },
   {
@@ -4999,6 +5082,27 @@
    "w": 961,
    "h": 1600,
    "kb": 287,
+   "status": "open"
+  },
+  {
+   "key": "rijks-200204995-gezicht-op-lissabon",
+   "file": "data/research/v35/pictures/rijks-200204995-gezicht-op-lissabon.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-lisbon-senyavin-1807"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/200204995",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/nRZcd/full/max/0/default.jpg",
+   "title": "Gezicht op Lissabon",
+   "author": "verlener van privilege: anoniem (vermeld op object)",
+   "year": 1655,
+   "w0": 3000,
+   "h0": 2525,
+   "use": "website",
+   "w": 1600,
+   "h": 1347,
+   "kb": 622,
    "status": "open"
   },
   {

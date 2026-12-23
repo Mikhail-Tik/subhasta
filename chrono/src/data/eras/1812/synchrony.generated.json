@@ -1479,6 +1479,41 @@
   ]
  },
  {
+  "id": "ipswich-thames-floods-1806",
+  "chapterId": "tilsit",
+  "date": {
+   "start": "1806-12-26",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Англия: в день Пултуска вода заливает Ипсвич и долину Темзы",
+  "context": "26 декабря 1806 года, тот же день, что бой под Пултуском. Прилив заливает улицы Ипсвича; у Хэмптона, Санбери и Чертси вся округа под водой, мосты в Кингстоне и Патни едва проходимы.",
+  "excerpt": {
+   "text": "The tide rose to such a height in Ipswich, that most of the streets were inundated. … At Hampton, Sunbury, Chertsey, and similar places, near the banks of the Thames, the whole of the country was under water; and Kingston and Putney bridges were for a time nearly impassable.",
+   "lang": "en",
+   "speaker": "хроника «Annual Register»",
+   "translation": {
+    "text": "Прилив поднялся в Ипсвиче так высоко, что затопил большую часть улиц. … В Хэмптоне, Санбери, Чертси и подобных местах у берегов Темзы вся округа была под водой, а мосты в Кингстоне и Патни какое-то время были почти непроходимы.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "annual-register-1806",
+   "citationDetail": "Chronicle, December, с. *157 (запись под 26-м).",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Ипсвич",
+   "coord": {
+    "lat": 52.0579,
+    "lng": 1.1528
+   }
+  }
+ },
+ {
   "id": "napoleon-golymin-porte-1806",
   "chapterId": "tilsit",
   "date": {
@@ -1802,6 +1837,153 @@
    "alexander-i"
   ],
   "artworkId": "london-dinner-at-tilsit-1807"
+ },
+ {
+  "id": "fonthill-sale-ends-1807",
+  "chapterId": "tilsit",
+  "date": {
+   "start": "1807-08-31",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "arts",
+  "kind": "official",
+  "form": "record",
+  "headline": "Фонтхилл: за неделю торгов уходит убранство дворца Бекфорда",
+  "context": "31 августа 1807 года, Уилтшир. Аукционист Филлипс заканчивает семидневную распродажу Фонтхилла: Тёрнер, Каналетто, «Леонардо», севрский фарфор. Сам дом, стоивший 150 000 фунтов, пойдёт на слом.",
+  "excerpt": {
+   "text": "The sale at Fonthill ended this day. … Turner’s fifth Plague of Egypt sold for 155 gs. … Cannaletti’s View of Venice, from the Calonne collection, was sold for 150 gs. to Mr. Soane; L. Da Vinci’s Infant Saviour, for 290 gs. … The splendid mansion itself, the building of which cost 150,000l. is shortly to be pulled to pieces.",
+   "lang": "en",
+   "speaker": "хроника «Annual Register»",
+   "translation": {
+    "text": "Распродажа в Фонтхилле сегодня закончилась. … «Пятая казнь египетская» Тёрнера ушла за 155 гиней. … «Вид Венеции» Каналетто из собрания Калонна продан за 150 гиней мистеру Соуну; «Младенец Спаситель» Леонардо да Винчи — за 290 гиней. … Сам великолепный особняк, постройка которого стоила 150 000 фунтов, скоро разберут.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "annual-register-1807",
+   "citationDetail": "Chronicle, August, с. *49 (запись под 31-м); о семи днях торгов и аукционисте Филлипсе — там же. Атрибуция «Леонардо» дана так, как в хронике.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Фонтхилл, Уилтшир",
+   "coord": {
+    "lat": 51.0806,
+    "lng": -2.1186
+   }
+  }
+ },
+ {
+  "id": "napoleon-copenhagen-failed-1807",
+  "chapterId": "tilsit",
+  "date": {
+   "start": "1807-09-16",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "letter",
+  "headline": "Рамбуйе: Наполеон уверен, что у англичан под Копенгагеном не вышло",
+  "context": "16 сентября 1807 года, Рамбуйе. Наполеон пишет Савари в Петербург: вестей из Копенгагена нет с 1 сентября, и он думает, что англичане промахнулись. Город сдался ещё 7-го; новость до Франции не дошла.",
+  "excerpt": {
+   "text": "Nous n’avons point de nouvelles de Copenhague depuis le 1er septembre. Tout me porte à penser que les Anglais ont manqué leur coup; ils croyaient prendre Copenhague sans coup férir, et même sans guerre.",
+   "lang": "fr",
+   "speaker": "Наполеон",
+   "addressee": "генерал Савари",
+   "translation": {
+    "text": "У нас нет вестей из Копенгагена с 1 сентября. Всё заставляет меня думать, что англичане промахнулись: они рассчитывали взять Копенгаген без единого выстрела и даже без войны.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t16",
+   "citationDetail": "т. 16, № 13163 «Au général Savary, en mission à Saint-Pétersbourg», «Rambouillet, 16 septembre 1807», с. 35. Дата капитуляции — Богданович, т. 2, с. 339 (бомбардировка до утра 5 сентября н. ст.).",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Рамбуйе",
+   "coord": {
+    "lat": 48.6437,
+    "lng": 1.8297
+   }
+  },
+  "people": [
+   "napoleon"
+  ]
+ },
+ {
+  "id": "kielder-sheepdogs-1807",
+  "chapterId": "tilsit",
+  "date": {
+   "start": "1807-12-08",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Север Англии: снег в шестнадцать ярдов, овец спасают пастушьи собаки",
+  "context": "8 декабря 1807 года. Метели губят стада на севере Англии и в Шотландии: у Килдера в верховьях Северного Тайна пропало 1400 овец. Беда миновала тех, кто держит пастушьих собак: те находят овец под снегом.",
+  "excerpt": {
+   "text": "Those farmers who keep shepherds’ dogs have avoided the calamity; as these animals have the singular power of directing their masters where to search for the sheep in the snow, though they may be buried under it to the depth of 12 or 14 feet.",
+   "lang": "en",
+   "speaker": "хроника «Annual Register»",
+   "translation": {
+    "text": "Беды избежали те фермеры, что держат пастушьих собак: эти животные обладают особым даром показывать хозяевам, где искать овец в снегу, даже если те засыпаны на 12 или 14 футов.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "annual-register-1807",
+   "citationDetail": "Chronicle, December, с. *72 (запись под 8-м); о 1400 овцах у Килдера и снеге «16 yards in depth» — там же.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Килдер, верховья Северного Тайна",
+   "coord": {
+    "lat": 55.2345,
+    "lng": -2.5854
+   }
+  }
+ },
+ {
+  "id": "napoleon-milan-decree-1807",
+  "chapterId": "tilsit",
+  "date": {
+   "start": "1807-12-17",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "order",
+  "headline": "Милан: Наполеон объявляет Британию в блокаде на море и на суше",
+  "context": "17 декабря 1807 года, Милан. Ответ на английские указы 11 ноября: судно любой страны, допустившее английский досмотр или зашедшее в Англию, теряет свой флаг. Тот же номер «Монитёра» печатает объявление России против Англии.",
+  "excerpt": {
+   "text": "Tout bâtiment, de quelque nation qu’il soit, qui aura souffert la visite d’un vaisseau anglais ou se sera soumis à un voyage en Angleterre … est, par cela seul, déclaré dénationalisé, a perdu la garantie de son pavillon et est devenu propriété anglaise. … Les îles Britanniques sont déclarées en état de blocus sur mer comme sur terre.",
+   "lang": "fr",
+   "speaker": "Наполеон",
+   "translation": {
+    "text": "Всякое судно, какой бы нации оно ни было, если оно допустило досмотр английского корабля или подчинилось плаванию в Англию …, тем самым объявляется лишённым национальности, теряет защиту своего флага и становится английской собственностью. … Британские острова объявляются в состоянии блокады на море и на суше.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t16",
+   "citationDetail": "т. 16, № 13391 «Décret», с. 192–193: «Palais royal de Milan, 17 décembre 1807»; ст. 1 и 3 — с. 193; о «Déclaration de la Russie contre l’Angleterre» в «Монитёре» — № 13390 и примечание издателей, с. 192.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Милан",
+   "coord": {
+    "lat": 45.4642,
+    "lng": 9.19
+   }
+  },
+  "people": [
+   "napoleon"
+  ]
  },
  {
   "id": "pushkin-napoleon-tilsit",

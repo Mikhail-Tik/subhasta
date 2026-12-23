@@ -40,6 +40,16 @@
   "note": "Постраничная копия в Internet Archive. Раздел Chronicle по дням пересказывает газеты; страницы хроники помечены звёздочкой (*139); длинное s передано как s."
  },
  {
+  "id": "annual-register-1807",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Annual Register (Лондон)",
+  "title": "The Annual Register, or a View of the History, Politics, and Literature, for the Year 1807. London: printed for F. C. and J. Rivington, без года",
+  "year": 1807,
+  "url": "https://archive.org/details/s25id13211800",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive (vol. 49). Раздел Chronicle по дням пересказывает газеты; страницы хроники помечены звёздочкой (*72); длинное s передано как s."
+ },
+ {
   "id": "annual-register-1808-v50",
   "sourceType": "archival_doc",
   "authorOrInstitution": "The Annual Register",
@@ -1124,6 +1134,16 @@
   "year": 1864,
   "url": "https://archive.org/details/correspondancede15napouoft",
   "host": "facsimile"
+ },
+ {
+  "id": "napoleon-corr-t16",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Наполеон I",
+  "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 16. Paris: H. Plon; J. Dumaine, 1865",
+  "year": 1865,
+  "url": "https://archive.org/details/correspondancede16napouoft",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. На титуле этой копии напечатано «Tome dix-septième», от руки исправлено на «Seizième»; письма с сентября 1807 г."
  },
  {
   "id": "napoleon-corr-t20",
