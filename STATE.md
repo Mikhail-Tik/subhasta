@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v167 — 23 Dec 2026: the things of the grounds are finds too** (claude-code; D-36 step 1; code b73dc69a, docs 6dc4f3e2). The 16 things lying on the grounds of Borodino, Smolensk and Moscow (schema 2.7, F-4) could be found only at 1:1. Now each is also a find of kind «thing» on the globe in its chapter and on its battle's plan: «Вещь поля · » and the thing's name, its own caption, label and source (`tools/gen_finds_1812.py`). 85 → 101 finds. `tests/kept.json` now lists every place added today (71 → 128 places), nothing lost. Step 2 — the card's way onto the ground to the thing (`ground.showThing`) — waits for `main.ts` (A-10). Tests 1583, walk clean.
 - **v166 (23 Dec 2026): ChronoGlobe — the frame grows evenly to nine scenes a chapter: Hamburg, Dresden, Kassel, La Rothière,
   Craonne, Frankfurt, Vertus (board N-46, N-47, N-48, lane «Ядро 1812 и параллели», Claude).** Code `f5bf398c`, `6f34978c`,
   `f39c8038`, docs `92db77cf`; relief D-35 (`9f2a993a`). N-46, Bogdanovich t. 4: Tettenborn's 1,300 Cossacks in Hamburg, 6 (18) March
