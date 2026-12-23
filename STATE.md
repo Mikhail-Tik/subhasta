@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v181 (23 Dec 2026): ChronoGlobe — L-49, the ground of a 1:1 scene goes on into the haze** (codex-opus; code `ca08e381`, docs `cee51214`).
+  In flight the Apothecary of 1755, Lomonosov's laboratory, the Smolny and the Winter Palace stood on a slab in the void: `apronOf` (`room/land.ts`)
+  continued only turf and earth and only a sheet of 180 m. It now continues snow and paving too, from a court of 45 m, in the sheet's own wash, and
+  goes round a canal, a farther quay or a railway bed that lies lower. The same edges went at Pskov, the Finland station, the Vyborg side and the
+  Sennaya. Scene data untouched, no draw call added. Tests `land.test.ts`; pictures `audit/2026-12-22/img/l49-before.jpg`, `l49-after.jpg`.
+  Checks: tsc, vitest, pack, walk clean. Open: B-52 (no town round the Apothecary and the Forum), D-41 (the rust of green roofs repeats).
 - **23 Dec 2026: ChronoGlobe — the revolution's 1:1 scenes looked over at 1920 and on a phone (board A-16, A-17, A-18, lane A, Claude; docs `c97234cb`).**
   A-16: Smolny 1917 says Петроград; `timemachine/index.ts` `cityOf()` puts Петербург, Петроград and Ленинград in one row of epochs
   («Петербург · Петроград», 1866–1917 in the revolution film). A-17: `field3d/room/arrival.ts` `around()` — the walk in from the door
