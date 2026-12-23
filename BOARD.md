@@ -2629,6 +2629,7 @@
 ### R-2 Каркас картриджа `revolution-1917` и вход в эпоху
 - status: done · ccc82bb3 (docs 4b6e1344)
 - note: вход — `?era=revolution-1917` (строка в загрузчике `chrono/tools/pack.mjs`; `main.ts` не тронут). Первый экран 1812 г. — 1472 КБ, как был.
+- note: 23 дек: превью (`dist-artifact`) открывает только картридж по умолчанию — файлы эпохи революции остаются на сайте; превью 183 файла из 185 (`tools/measure.mjs`, `previewFiles`). Ничего не убрано.
 - owner: Claude · поток «Эпоха революции в России» · 2026-12-23 UTC
 - branch: `claude/R-2-cartridge`
 - files: `chrono/src/data/eras/revolution-1917/**`, `chrono/src/data/eras/index.ts` (строки эпохи), `chrono/tests/revolution.test.ts`;
