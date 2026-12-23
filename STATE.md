@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **23 Dec 2026: ChronoGlobe — the revolution's 1:1 scenes looked over at 1920 and on a phone (board A-16, A-17, A-18, lane A, Claude; docs `c97234cb`).**
+  A-16: Smolny 1917 says Петроград; `timemachine/index.ts` `cityOf()` puts Петербург, Петроград and Ленинград in one row of epochs
+  («Петербург · Петроград», 1866–1917 in the revolution film). A-17: `field3d/room/arrival.ts` `around()` — the walk in from the door
+  goes round people standing or sitting (Pskov: through the footman before). A-18: a 1:1 bar of many rooms tightens before it wraps
+  (Ipatiev house one row at 1920). All nine revolution 1:1 scenes at 1920 and the revolution film at 390: layout clean. Tests 1732, walk clean.
 - **F-29 (23 Dec 2026): the grenadier's kit on Borodino — the kiver of 1812 and the knapsack with its flask (BOARD F-29;
   codex-fable; on lane B's record B-47).** `d17944e4`, docs `90344ad7`. `data/research/v91/viskovatov_kit_1812.json` (Viskovatov,
   part 10, pp. 210–218, read on the page images) gave what F-4 was waiting for. Two things in the regulations' own words: a
