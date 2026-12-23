@@ -138,6 +138,15 @@
   "host": "academic_edition"
  },
  {
+  "id": "ermolov-1991",
+  "sourceType": "memoir",
+  "authorOrInstitution": "А. П. Ермолов",
+  "title": "Записки. 1798–1826 гг. М.: Высшая школа, 1991",
+  "year": 1991,
+  "url": "https://archive.org/details/1798-1826-..-1991",
+  "host": "facsimile"
+ },
+ {
   "id": "feb-pushkin-pss-t1-notes",
   "sourceType": "literary_work",
   "authorOrInstitution": "Б. В. Томашевский (примечания); ФЭБ, ИМЛИ РАН",
