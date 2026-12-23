@@ -111,6 +111,7 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
     { id: 'constituent-1918', title: 'Учредительное собрание', year: 1918, engine: 'room', secondary: true, place: 'Петроград', at: [59.9458, 30.3780] },
     { id: 'brest-1918', title: 'Брест-Литовск: ни мира, ни войны', year: 1918, engine: 'room', secondary: true, place: 'Брест-Литовск', at: [52.0833, 23.6540] },
     { id: 'ipatiev-1918', title: 'Дом особого назначения', year: 1918, engine: 'room', secondary: true, place: 'Екатеринбург', at: [56.8445, 60.6090] },
+    { id: 'sukharevka-1922', title: 'Сухаревка: рынок нэпа', year: 1922, engine: 'room', secondary: true, place: 'Москва', at: [55.7720, 37.6328] },
     { id: 'dostoevsky-1866', title: 'Петербург Достоевского', year: 1866, engine: 'room', secondary: true, place: 'Петербург', at: [59.92691, 30.31821] },
     { id: 'novgorod-1270', title: 'Новгород', year: 1270, engine: 'room', secondary: true, place: 'Великий Новгород', at: [58.51841, 31.284312] },
     { id: 'kyiv-988', title: 'Крещение Руси', year: 988, engine: 'room', secondary: true, place: 'Киев', at: [50.4592, 30.5253] },
@@ -147,5 +148,6 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
     { id: 'constituent-1918', title: 'Учредительное собрание', year: 1918, engine: 'room', place: 'Петроград', at: [59.9458, 30.3780] },
     { id: 'brest-1918', title: 'Брест-Литовск: ни мира, ни войны', year: 1918, engine: 'room', place: 'Брест-Литовск', at: [52.0833, 23.6540] },
     { id: 'ipatiev-1918', title: 'Дом особого назначения', year: 1918, engine: 'room', place: 'Екатеринбург', at: [56.8445, 60.6090] },
+    { id: 'sukharevka-1922', title: 'Сухаревка: рынок нэпа', year: 1922, engine: 'room', place: 'Москва', at: [55.7720, 37.6328] },
   ],
 };
