@@ -37,7 +37,7 @@ describe('the film of Moscow', () => {
   });
   it('stands the panorama on the high bank the manifest names, south-west of the Kremlin over the river', () => {
     const p = cut.shots.find((s) => s.kind === 'panorama')!;
-    expect(p.label).toBe('С Воробьёвых гор');
+    expect(p.label).toBe('Над Воробьёвыми горами');
     const e = p.pose(p.a, 0).eye, c = cut.scenes[0]!.place;
     const bearing = (Math.atan2(e.x - c.x, -(e.z - c.z)) * 180) / Math.PI;
     expect(bearing < -90 && bearing > -180).toBe(true);           // south-west of the town's middle

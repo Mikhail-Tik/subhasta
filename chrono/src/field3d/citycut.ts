@@ -9,8 +9,9 @@
        taller than a man), walking slowly towards the phase's place;
      · from the wall — on the walk of the nearest wall (the Kremlin's, Kitay-gorod's, Smolensk's), between its towers, looking
        out at the place, or along the wall when the place is inside it;
-     · the panorama — from the highest bank over the river within the measured square, a long lens on the town; at Moscow the
-       ground's manifest names that bank (the Sparrow Hills), and the shot is named after it.
+     · the panorama — a long lens on the town from a height: at Moscow the ground's manifest names the bank (the Sparrow Hills),
+       and the shot is named after it; elsewhere from the side where a river or a height lies before the town, the eye high
+       enough to look into its streets.
    What the screen says is the phase's text and its source; the choice of shots and of the camera's places is the editors'
    (a camera is not a fact), and the card says so. Every pose is a function of the town's minute.
 
@@ -94,6 +95,9 @@ interface Plan {
   /** the words look at the town from a height («с холма»): the panorama, not named after a place the words do not name */
   hill: boolean;
 }
+/** the panorama's place: the ground's height there, how high over it the eye starts, its name, the lens (vertical, degrees) that
+ *  takes in the town */
+interface Pano { x: number; z: number; y: number; eye: number; label: string; fov: number }
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z });
 const norm = (s: string): string => s.replace(/ё/g, 'е').replace(/Ё/g, 'Е');
 const FIRE_WORDS = /огон|огн|пожар|плам|гор[яи]т|горящ|загора|зарев|искр|головн|дым/i;
@@ -104,7 +108,7 @@ export class CityCut extends Reel {
   private readonly o: CityCutOptions;
   private readonly built: Built | null;
   /** the panorama's place and its name, when the relief gives a high bank over the river */
-  private pano: { x: number; z: number; y: number; label: string } | null = null;
+  private pano: Pano | null = null;
   private readonly centre: { x: number; z: number };
   private readonly walls: { name: string; pts: { x: number; z: number }[]; height: number; closed: boolean }[];
   private readonly towers: { x: number; z: number }[];
@@ -247,8 +251,8 @@ export class CityCut extends Reel {
       return { kind, a, b, seconds, label: p.hill ? 'Панорама с высоты' : q.label, lead: a,
         pose: (_m, u) => {
           const s = smoothstep(0, 1, clamp(u, 0, 1.25)), side = (s - 0.5) * 70 * turn;
-          /* a crane up from the bank's brow, a slow truck along it; the long lens on the town */
-          return { eye: V(q.x + sx * side, q.y + 22 + 26 * s, q.z + sz * side), at: V(ax + (c.x - ax) * 0.4, ay + 30, az + (c.z - az) * 0.4), fov: 19 - 3 * s };
+          /* a slow crane up and a truck across; the lens on the town */
+          return { eye: V(q.x + sx * side, q.y + q.eye + 26 * s, q.z + sz * side), at: V(ax + (c.x - ax) * 0.4, ay + 30, az + (c.z - az) * 0.4), fov: q.fov * (1 - 0.16 * s) };
         } };
     }
     if (kind === 'wall') {
@@ -423,10 +427,11 @@ export class CityCut extends Reel {
     return best;
   }
 
-  /** The highest bank over the river within 2.5–8 km of the town's middle that sees it: the panorama's place. Named after the
-   *  heights the ground's manifest names (at Moscow, «Воробьёвы горы»), else «Панорама с высоты». */
-  private findPanorama(): { x: number; z: number; y: number; label: string } | null {
+  /** The panorama's place. Where the ground's manifest names the heights over the river (at Moscow, «Воробьёвы горы»): the highest
+   *  bank within 2.5–8 km that sees the town. Elsewhere the best side of the town at the distance the lens takes it in from. */
+  private findPanorama(): Pano | null {
     const g = this.g, c = this.centre, cy = g.heightAt(c.x, c.z);
+    if (!g.m.method.some((t) => /Воробь[её]вы горы/.test(t))) return this.bestSide(cy);
     let best: { x: number; z: number; y: number } | null = null, top = -Infinity;
     const step = 3;
     for (let j = 0; j < g.rows; j += step) for (let i = 0; i < g.cols; i += step) {
@@ -440,10 +445,35 @@ export class CityCut extends Reel {
       const score = (h - cy) - d * 0.002;
       if (score > top) { top = score; best = { x, z, y: h }; }
     }
-    if (!best || top < 15) return null;
-    if (!sight(g, null, best.x, best.z, 40, c.x, c.z, 40).visible) return null;
-    const named = this.g.m.method.some((t) => /Воробь[её]вы горы/.test(t));
-    return { ...best, label: named ? 'С Воробьёвых гор' : 'Панорама с высоты' };
+    if (!best || top < 15 || !sight(g, null, best.x, best.z, 40, c.x, c.z, 40).visible) return null;
+    return { ...best, eye: 130, label: 'Над Воробьёвыми горами', fov: 19 };
+  }
+  /** Round the town, near enough for its houses to be read through the haze (the highest bank alone stood seven kilometres off,
+   *  and Smolensk was a grey line there): the side with the most water lying before the town, or the highest ground, and not
+   *  against the sun of the film's first minute. The eye stands at four degrees over the town's middle. */
+  private bestSide(cy: number): Pano | null {
+    const g = this.g, c = this.centre;
+    /* the town's reach: its first wall, or the places its record names within two kilometres */
+    const ring = this.walls[0]?.pts ?? this.b.features.filter((f) => f.point).map((f) => g.toLocal(f.point!.lat, f.point!.lng)).filter((p) => Math.hypot(p.x - c.x, p.z - c.z) < 2000);
+    const reach = Math.max(...ring.map((p) => Math.hypot(p.x - c.x, p.z - c.z)), 0);
+    /* a wall round a citadel and not round the town (Petersburg's fortress) says nothing of the town: no panorama */
+    if (reach < 600) return null;
+    const b = this.b, m0 = Math.min(...b.phases.map((p) => battleClock(b)(p.time, p.date)));
+    const sun = localSun(b.centre.lat, b.centre.lng, dayOfYear(b.date.start) + Math.floor(m0 / 1440), (((m0 % 1440) + 1440) % 1440) / 60);
+    let best: { x: number; z: number; y: number; d: number } | null = null, top = 0.15;
+    for (const d of [reach * 1.9, reach * 2.3]) for (let k = 0; k < 48; k++) {
+      const a = (k / 48) * Math.PI * 2, x = c.x + Math.sin(a) * d, z = c.z - Math.cos(a) * d;
+      if (!g.contains(x, z, 300) || this.water(x, z)) continue;
+      let wet = 0, n = 0;
+      for (let q = -4; q <= 4; q++) for (let r = 0.12; r < 0.62; r += 0.02) { const e = a + Math.PI + q * 0.075; n++; if (this.water(x + Math.sin(e) * d * r, z - Math.cos(e) * d * r)) wet++; }
+      /* the sun behind the eye lights the town's walls; ahead of it, the haze shines and hides them */
+      const y = g.heightAt(x, z), light = 1 + 0.35 * (Math.sin(a) * sun.x - Math.cos(a) * sun.z) * (sun.y > -0.07 ? 1 : 0);
+      const score = (Math.min(1, (wet / n) * 6) + clamp((y - cy) / 60, 0, 1)) * light * (reach * 1.9 / d);
+      if (score > top) { top = score; best = { x, z, y, d }; }
+    }
+    if (!best) return null;
+    const lens = (2 * Math.atan((reach * 1.1 * 9) / (best.d * 16))) / D2R;
+    return { x: best.x, z: best.z, y: best.y, eye: Math.max(22, best.d * 0.07 - (best.y - cy)), label: 'Панорама с высоты', fov: clamp(lens, 19, 36) };
   }
 
   /** How high above the ground the eye must keep: over what is drawn there (a roof, a wall's walk), over the men. */

@@ -135,6 +135,8 @@ export class FieldView {
   private readonly scene = new THREE.Scene();
   private readonly fog = new THREE.FogExp2(0xadb8ca);
   private seaLevelDensity = 0;
+  /** the clear air of the ground, without the hour's rain, smoke and haze (1/m) */
+  private airBase = 0;
   protected readonly camera = new THREE.PerspectiveCamera(45, 1, 0.3, 70000);
   private ground: Ground | null = null;
   private shadow: ShadowMap | null = null;
@@ -701,6 +703,7 @@ export class FieldView {
     const winter = b.id === 'senate-1825';
     const density = winter ? .00074 : b.id === 'moscow' || b.id === 'smolensk' ? .00055
       : b.id === 'petersburg' ? .0004 : b.id === 'austerlitz' ? .00029 : .00023;
+    this.airBase = density;
     this.seaLevelDensity = density * (1 + 1.35 * this.airNow.rain + .76 * this.airNow.smoke + .44 * this.airNow.haze);
     // A snow field returns a much cooler, brighter fill to the underside of forms.
     if (winter) air.bounce.lerp(air.sky, .68);
@@ -835,7 +838,8 @@ export class FieldView {
     }
     // The aerial camera moves above the boundary layer. Share the depth
     // falloff between Three materials and the custom directional air shader.
-    this.fog.density = .000065 + (this.seaLevelDensity - .000065) * Math.exp(-Math.max(0, above - 25) / 815);
+    const dense = this.seaLevelDensity * (this.city ? clearOf(this.airBase, this.camera.position.length()) : 1);
+    this.fog.density = .000065 + (dense - .000065) * Math.exp(-Math.max(0, above - 25) / 815);
     crowd.uniforms.uFogDensity!.value = this.fog.density;
     {
       /* the town's fire on the low sky, in its direction from the eye; fainter from far off and by day */
@@ -2295,6 +2299,11 @@ export class FieldView {
 
 }
 
+/** A town's air is thickened for the looks along its streets (a kilometre or two). From farther off the same air would hide the town
+ *  whole: from the Sparrow Hills, 6.8 km away, Moscow was an even grey (BOARD L-31). So the farther the eye stands from the
+ *  town's middle, the thinner that air: the town keeps two fifths of its contrast, the rain and the smoke of the hour add
+ *  to it as before. 1 near the town. */
+export function clearOf(density: number, far: number): number { return Math.min(1, 0.8 / Math.max(1e-6, density * far)); }
 const brightness = (c: THREE.Color): number => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
 /** Twilight as the eye has it: while the sun is a few degrees under the horizon, and in its first minutes over it, the whole bright sky
  *  lights the ground without a shadow, and men on it see the field — a print lit by the numbers alone keeps the sky and sinks the land
