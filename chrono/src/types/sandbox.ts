@@ -27,7 +27,9 @@
    hundreds, the coat's colour by its place), for an assembly too large for the 32 living figures, and `chandelier` (an electric
    chandelier with its lamps lit at night); additive. Schema 2.17 (23 Dec 2026): the backs of books on their shelves as a painted
    material (`books`) and a stack of books carried in both hands (`holds: 'books'`), for the Reading Room of the British Museum;
-   additive. A module
+   additive. Schema 2.18 (23 Dec 2026, approved by the project's author the same day): the weather of the scene's day (`weather`: how much
+   of the sky is clouded, what falls, mist, the wind, whether snow lies, and the line that says what it rests on) and the sound of rain
+   (`rain`); additive — a scene of 2.17 is read as before (ROOM_SCHEMA_READS) and has no weather of its own. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
    src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
@@ -39,7 +41,9 @@
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
 /** The schema of the time machine's scenes: 2.16 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
-export const ROOM_SCHEMA_VERSION = '2.17' as const;
+export const ROOM_SCHEMA_VERSION = '2.18' as const;
+/** The versions the engine reads as they stand: 2.18 only adds to 2.17. */
+export const ROOM_SCHEMA_READS = ['2.17', ROOM_SCHEMA_VERSION] as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -140,7 +144,7 @@ export interface SameTime {
 
 /** A layer of the scene's sound: procedural, labelled as a reconstruction unless a source describes it. */
 export interface SoundLayer {
-  id: 'fire' | 'quill' | 'wind' | 'clock' | 'glass' | 'bells' | 'steps' | 'crowd' | 'water' | 'bellows';
+  id: 'fire' | 'quill' | 'wind' | 'clock' | 'glass' | 'bells' | 'steps' | 'crowd' | 'water' | 'bellows' | 'rain';
   space: Id | '*';
   gain: number;
   note: Sourced;
@@ -571,9 +575,25 @@ export interface SkylineFeature { kind: 'skyline'; id?: string; items: SkylineIt
 export type Feature = FacadeFeature | RoofFeature | ParterreFeature | HedgeFeature | BasinFeature | CascadeFeature | StairFeature
   | TerraceFeature | BalustradeFeature | ObeliskFeature | SculptureFeature | TreeFeature | SkylineFeature;
 
+/** The weather of a scene's day (2.18). What no record gives stays out of the numbers or is named in the note's `basis`. */
+export interface SceneWeather {
+  /** the share of the sky under cloud: 0 clear, about 0.35 a fair day, 1 overcast */
+  cover: number;
+  /** what falls and how thickly, 0..1; `rime` is the glitter of ice needles in hard frost */
+  falls?: { kind: 'rain' | 'snow' | 'rime'; k: number };
+  /** mist, 0 clear air … 1 thick fog */
+  haze?: number;
+  /** how strong the wind is, 0 still … 1 storm (0.4 a light wind), and the bearing it blows from (degrees from north), if a source names it */
+  wind?: { k: number; from?: number };
+  /** whether snow lies on the ground; without it the engine judges by the date and the latitude */
+  snow?: boolean;
+  /** the day in one line, with what it rests on */
+  note: Sourced;
+}
+
 export interface RoomScene {
   /** '2.5' — the approved schema of the time machine's scenes */
-  schemaVersion?: typeof ROOM_SCHEMA_VERSION;
+  schemaVersion?: (typeof ROOM_SCHEMA_READS)[number];
   id: Id;
   /** the city the time machine groups the stop under; the switcher shows its years side by side */
   place: string;
@@ -616,6 +636,8 @@ export interface RoomScene {
   roads?: Road[];
   /** 2.6: smoke rising from a hearth, a chimney, a fire: [x, y, z] of each mouth */
   smoke?: [number, number, number][];
+  /** 2.18: the weather of the day shown; without it the engine gives a fair sky and, in a northern winter, snow, and says that it is ours */
+  weather?: SceneWeather;
   /** what the scene does not show and why: the honest edge of the reconstruction */
   gaps: string[];
 }

@@ -58,7 +58,7 @@ describe('one light', () => {
   });
   it('the scene takes its open air from the table and from nowhere else', () => {
     const text = readFileSync('src/field3d/room/index.ts', 'utf8'), light = text.slice(text.indexOf('function light()'), text.indexOf('function fireLevel()'));
-    expect(light).toMatch(/air = openAir\(dir, winter\)/); expect(light).toMatch(/sun\.color\.copy\(air\.sun\)/);
+    expect(light).toMatch(/air = openAir\(dir, winter, weather\.grey\)/); expect(light).toMatch(/sun\.color\.copy\(air\.sun\)/);
     expect(readFileSync('src/field3d/shared/daylight.ts', 'utf8')).not.toMatch(/Date\.now|performance\.now|Math\.random/);
   });
 });

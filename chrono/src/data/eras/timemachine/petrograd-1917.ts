@@ -105,7 +105,7 @@ const fabric: FabricPart[] = [
 ];
 
 export const petrograd1917: RoomScene = {
-  schemaVersion: '2.17',
+  schemaVersion: '2.18',
   id: 'petrograd-1917',
   /* the city's name from August 1914 to January 1924 (board A-16) */
   place: 'Петроград',
@@ -409,6 +409,8 @@ export const petrograd1917: RoomScene = {
       title: 'The Winter Palace and the Hermitage from the Extraordinary Commission of Inquiry to the Bolshevik Assault // Известия Уральского федерального университета. Сер. 2. 2018. Т. 20, № 2 (175). С. 137—154',
       year: 2018, note: 'DOI 10.15826/izv2.2018.20.2.031; прочитана английская аннотация (OpenAlex), 16.12.2026; перевод редакции.' },
   ],
+  weather: { cover: 0.88, falls: { kind: 'snow', k: 0.4 }, wind: { k: 0.65 }, snow: false,
+    note: ours('Ветреная осенняя ночь, редкий снег.', '«Дул, как всегда, октябрь ветрами» — В. Маяковский, «Хорошо!», т. 8, с. 254 (поэма 1927 года); облака и снег — наше допущение, суточной записи нет.') },
   gaps: [
     'Горки (1918—1922) не показаны: источник о доме и его комнатах при проверке не прочитан.',
     'Текст декретов по изданию 1917 года (Президентская библиотека, «Известия») не сверен: сайт библиотеки не открылся. Статья 1 Декрета о земле приведена по статье Е. Луцкого (1947).',

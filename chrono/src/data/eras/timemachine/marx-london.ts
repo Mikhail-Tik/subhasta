@@ -72,7 +72,7 @@ const seat = (theta: number, r: number, side: -1 | 1): { at: [number, number]; t
 const READERS = 'Читатели в зале — допущение: зал был полон читателей, но кто сидел в нём 15 октября 1867 года, не записано. Сюртук — по мужскому костюму 1867—1868 годов (The Met, C.I.51.114a–c) и гравюре «Безымянная и одинокая» (The Met, 2013.609.7).';
 
 export const marxLondon: RoomScene = {
-  schemaVersion: '2.17',
+  schemaVersion: '2.18',
   id: 'marx-london',
   place: 'Лондон',
   title: 'Читальный зал Британского музея',
@@ -306,6 +306,8 @@ export const marxLondon: RoomScene = {
       title: 'Lewis Carroll. Alice’s Adventures in Wonderland. 1866. Illustrations: wood engraving. 57.621.1', year: 1866, host: 'museum',
       url: 'https://www.metmuseum.org/art/collection/search/347160', note: 'Запись собрания прочитана 16.12.2026.' },
   ],
+  weather: { cover: 0.72, haze: 0.18, wind: { k: 0.25 },
+    note: ours('Пасмурный лондонский октябрь.', 'День выбран для света, записи о его погоде нет: облака и дымка даны по времени года.') },
   gaps: [
     'Меры зала не сверены: страницы Британского музея о читальном зале и его архитекторе и снимки Библиотеки Конгресса при проверке не открылись. Зал построен приблизительно.',
     'Сохо и квартира Маркса на Дин-стрит (1850—1856) не показаны: источник с адресом и планом при проверке не прочитан.',

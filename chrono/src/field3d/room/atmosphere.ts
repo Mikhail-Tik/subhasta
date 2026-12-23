@@ -62,6 +62,8 @@ export function buildSky() {
       uniforms.uAnti.value.copy(anti);
       uniforms.uTop.value.copy(top); uniforms.uHorizon.value.copy(horizon); uniforms.uGround.value.copy(ground); uniforms.uSun.value.copy(sun);
     },
+    /** the share of the sky under cloud (weather.ts) */
+    cover(k: number) { uniforms.uCover.value = k; },
     follow(camera: THREE.Camera) { mesh.position.copy(camera.position); },
     dispose() { mesh.geometry.dispose(); material.dispose(); },
   };

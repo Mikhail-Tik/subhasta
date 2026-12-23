@@ -522,7 +522,7 @@
   "roads": 1,
   "smoke": 2,
   "sametime": 4,
-  "sound": 3
+  "sound": 4
  },
  "scene tarutino-1812": {
   "spaces": [
@@ -876,7 +876,13 @@
    "brown-242019-kutusoff",
    "brown-227723-batailles-de-wurtchen-et-bautzen",
    "brown-239930-schlacht-bei-lutzen-2-may-1813",
-   "rijks-200183636-portret-van-armand-augustin-louis-de-caul"
+   "rijks-200183636-portret-van-armand-augustin-louis-de-caul",
+   "brown-236139-einzug-der-kosaken-tettenborn",
+   "brown-242083-major-general-tettenbourn",
+   "brown-240925-colonel-denis-davidoff",
+   "brown-231443-denis-davidoff-black-captain",
+   "brown-235610-dresden-interim-bridge-burnt-1813",
+   "brown-237788-russians-recross-elbe-blasewitz-1813"
   ]
  },
  "pictures chapters leipzig": {
@@ -895,7 +901,12 @@
    "aic-149492-view-of-dresden-from-pieschen",
    "brown-228174-vandamme-s-gefangennehmung-schlacht-bey-kulm",
    "brown-225635-kuriers-einzug-in-wien-4-september-1813-kulm",
-   "brown-239939-deutschlands-rettung-volkerschlacht-bei-leipzig"
+   "brown-239939-deutschlands-rettung-volkerschlacht-bei-leipzig",
+   "brown-226869-jerome-napoleon-roi-de-westphalie",
+   "brown-239933-schlacht-bei-hanau-campe-1813",
+   "brown-227735-schlacht-von-hanau-31-oct-1813",
+   "brown-237144-cuirassier-garde-imperiale-russe",
+   "brown-231514-alexander-i-in-a-german-town"
   ]
  },
  "pictures chapters paris": {
@@ -913,7 +924,12 @@
    "met-437080-the-mill-of-montmartre",
    "brown-240015-napoleons-entthronung-zu-fontainebleau-1814",
    "met-788300-nap-dreading-his-doleful-doom",
-   "met-631822-fete-pour-la-paix-generale-place-de-la-concorde"
+   "met-631822-fete-pour-la-paix-generale-place-de-la-concorde",
+   "brown-239972-schlacht-bei-brienne-1814",
+   "brown-233795-field-marshal-bluecher",
+   "brown-243947-drapeau-defendu-charlet",
+   "brown-248459-sturm-von-troyes-1814",
+   "brown-231466-comte-michel-woronzow"
   ]
  },
  "pictures chapters vienna": {
@@ -932,7 +948,11 @@
    "met-364145-the-royal-allied-oak-and-self-created-mushroom",
    "brown-239994-einzug-der-deutschen-in-paris-1815",
    "rijks-200519169-les-allies-a-paris-en-1815-l-aimable-pruss",
-   "rijks-200729389-gezicht-op-het-lazienki-park-te-warschau"
+   "rijks-200729389-gezicht-op-het-lazienki-park-te-warschau",
+   "brown-240010-congress-campe-1815",
+   "brown-224698-napoleon-return-elba-vernet",
+   "brown-231518-tsar-alexander-i-and-russian-officers",
+   "brown-227439-duke-of-wellington-hoppner"
   ]
  },
  "pictures chapters roots": {
@@ -953,7 +973,9 @@
    "brown-227953-duc-d-enghien",
    "brown-243961-sacre-de-napoleon",
    "brown-247609-couronnement-de-ll-majestes-2-decembre-1804",
-   "rijks-200323489-gezicht-op-de-nieuwe-vesting-in-korfoe"
+   "rijks-200323489-gezicht-op-de-nieuwe-vesting-in-korfoe",
+   "loc-2018688727-petropavlovsk-harbour-tilesius",
+   "rijks-200218953-krusenstern-portrait"
   ]
  },
  "pictures chapters austerlitz": {
@@ -970,7 +992,9 @@
    "rijks-200789599-graf-van-frederik-de-grote-in-de-garnisonk",
    "brown-247670-combat-de-dirnstein-pres-de-krems",
    "brown-240922-prince-bagrathion-leading-on-the-cossacks",
-   "brown-240640-la-veille-de-la-bataille-d-austerlitz"
+   "brown-240640-la-veille-de-la-bataille-d-austerlitz",
+   "loc-2003665068-napoleon-francis-austerlitz",
+   "rijks-200168859-alexander-i-canu"
   ]
  },
  "pictures chapters tilsit": {
@@ -1023,7 +1047,9 @@
    "brown-247124-russian-cossack",
    "brown-232869-alexander-i-imperator-russorum",
    "brown-233674-schweden-finnland-1809-artillerie-trompeter",
-   "brown-250360-entree-de-napoleon-au-chateau-de-schoenbrunn"
+   "brown-250360-entree-de-napoleon-au-chateau-de-schoenbrunn",
+   "brown-235614-konigl-schwedische-infanterie",
+   "brown-226557-swedish-cavalry-infantry"
   ]
  },
  "pictures beats frame-baylen-1808": {
@@ -1094,11 +1120,11 @@
   ]
  },
  "war-1812 chapter roots": {
-  "scenes": 9,
+  "scenes": 10,
   "questions": 3
  },
  "war-1812 chapter austerlitz": {
-  "scenes": 9,
+  "scenes": 10,
   "questions": 3
  },
  "war-1812 chapter tilsit": {
@@ -1106,7 +1132,7 @@
   "questions": 3
  },
  "war-1812 chapter finland": {
-  "scenes": 9,
+  "scenes": 10,
   "questions": 3
  },
  "war-1812 chapter eve": {
@@ -1142,19 +1168,19 @@
   "questions": 3
  },
  "war-1812 chapter campaign-1813": {
-  "scenes": 7,
+  "scenes": 10,
   "questions": 3
  },
  "war-1812 chapter leipzig": {
-  "scenes": 7,
+  "scenes": 10,
   "questions": 3
  },
  "war-1812 chapter paris": {
-  "scenes": 7,
+  "scenes": 10,
   "questions": 3
  },
  "war-1812 chapter vienna": {
-  "scenes": 8,
+  "scenes": 10,
   "questions": 3
  },
  "war-1812 records": {
@@ -1494,7 +1520,16 @@
    "napoleon-bunzlau-actors-1813",
    "napoleon-thorn-inquiry-1813",
    "napoleon-joseph-hunting-guns-1814",
-   "thames-frozen-booths-1814"
+   "thames-frozen-booths-1814",
+   "farington-invasion-feasible-1803",
+   "napoleon-sedan-irish-1803",
+   "farington-greathead-corregio-1803",
+   "zelter-erfurt-hopes-1808",
+   "wellesley-starving-army-1809",
+   "napoleon-walcheren-hospitals-1809",
+   "napoleon-trianon-risees-1813",
+   "stock-exchange-hoax-1814",
+   "niles-peace-ghent-1815"
   ],
   "events": [
    "kobrin",
@@ -1610,7 +1645,21 @@
    "frame-katzbach-1813",
    "frame-gossa-1813",
    "frame-rhine-basel-1814",
-   "frame-fere-champenoise-1814"
+   "frame-fere-champenoise-1814",
+   "frame-krusenstern-1803",
+   "frame-holitsch-1805",
+   "frame-savar-1809",
+   "frame-hamburg-tettenborn-1813",
+   "frame-davydov-dresden-1813",
+   "frame-elbe-dresden-1813",
+   "frame-kassel-chernyshev-1813",
+   "frame-hanau-1813",
+   "frame-frankfurt-1813",
+   "frame-la-rothiere-1814",
+   "frame-champaubert-1814",
+   "frame-craonne-1814",
+   "frame-elba-news-vienna-1815",
+   "frame-vertus-1815"
   ],
   "people": [
    "kutuzov",
@@ -2285,7 +2334,33 @@
    "rev-voice-life-29",
    "rev-voice-life-30",
    "rev-voice-e1-after-4",
-   "rev-e1-after-5-life"
+   "rev-e1-after-5-life",
+   "rev-voice-h-19",
+   "rev-voice-c23-3",
+   "rev-voice-c23-4",
+   "rev-voice-h-1",
+   "rev-voice-h-2",
+   "rev-voice-h-5",
+   "rev-voice-c23-1",
+   "rev-voice-c23-2",
+   "rev-voice-h-18",
+   "rev-voice-h-14",
+   "rev-voice-h-15",
+   "rev-voice-h-16",
+   "rev-voice-h-17",
+   "rev-voice-h-4",
+   "rev-voice-h-3",
+   "rev-voice-h-12",
+   "rev-voice-h-11",
+   "rev-voice-c23-5",
+   "rev-voice-c23-6",
+   "rev-voice-h-13",
+   "rev-voice-h-7",
+   "rev-voice-h-6",
+   "rev-voice-h-10",
+   "rev-voice-h-8",
+   "rev-voice-h-9",
+   "rev-voice-h-20"
   ],
   "events": [
    "rev-p0-capital-1",
@@ -2532,9 +2607,183 @@
    "yakovlev-myachin",
    "yurovsky",
    "yusupov",
-   "zinoviev"
+   "zinoviev",
+   "gilliard",
+   "grimm",
+   "kudryavtsev",
+   "lockhart"
   ],
   "battles": [],
   "artworks": []
+ },
+ "scene tauride-duma-1906": {
+  "spaces": [
+   "zal",
+   "hory",
+   "ekat",
+   "dvor",
+   "street"
+  ],
+  "items": [
+   "zapiska",
+   "kniga",
+   "zakony",
+   "spisok",
+   "rech",
+   "bilet",
+   "gazeta",
+   "chasy"
+  ],
+  "eggs": [
+   "titul",
+   "chinovniki",
+   "zvonok"
+  ],
+  "people": 32,
+  "clutter": 549,
+  "groves": 74,
+  "water": 1,
+  "roads": 2,
+  "smoke": 0,
+  "sametime": 6,
+  "sound": 5
+ },
+ "scene bloody-sunday-1905": {
+  "spaces": [
+   "shosse"
+  ],
+  "items": [
+   "petitsiya",
+   "ikona",
+   "horugv",
+   "objavlenie",
+   "gazeta",
+   "knizhka",
+   "listok"
+  ],
+  "eggs": [
+   "gudok",
+   "magniy",
+   "konsierzh"
+  ],
+  "people": 32,
+  "clutter": 436,
+  "groves": 0,
+  "water": 0,
+  "roads": 0,
+  "smoke": 6,
+  "sametime": 6,
+  "sound": 3
+ },
+ "scene khodynka-1896": {
+  "spaces": [
+   "pole"
+  ],
+  "items": [
+   "uzelok",
+   "kruzhka",
+   "programma",
+   "chasy",
+   "bilet",
+   "zhurnal",
+   "lotok",
+   "koster",
+   "flag"
+  ],
+  "eggs": [
+   "li-hongzhang",
+   "ermak-dream",
+   "mat-khodynki"
+  ],
+  "people": 31,
+  "clutter": 2958,
+  "groves": 0,
+  "water": 0,
+  "roads": 0,
+  "smoke": 15,
+  "sametime": 7,
+  "sound": 4
+ },
+ "pictures beats frame-champaubert-1814": {
+  "pictures": [
+   "brown-243947-drapeau-defendu-charlet",
+   "brown-248459-sturm-von-troyes-1814"
+  ]
+ },
+ "pictures beats frame-craonne-1814": {
+  "pictures": [
+   "brown-231466-comte-michel-woronzow"
+  ]
+ },
+ "pictures beats frame-davydov-dresden-1813": {
+  "pictures": [
+   "brown-240925-colonel-denis-davidoff",
+   "brown-231443-denis-davidoff-black-captain"
+  ]
+ },
+ "pictures beats frame-elba-news-vienna-1815": {
+  "pictures": [
+   "brown-240010-congress-campe-1815",
+   "brown-224698-napoleon-return-elba-vernet"
+  ]
+ },
+ "pictures beats frame-elbe-dresden-1813": {
+  "pictures": [
+   "brown-235610-dresden-interim-bridge-burnt-1813",
+   "brown-237788-russians-recross-elbe-blasewitz-1813"
+  ]
+ },
+ "pictures beats frame-frankfurt-1813": {
+  "pictures": [
+   "brown-237144-cuirassier-garde-imperiale-russe",
+   "brown-231514-alexander-i-in-a-german-town"
+  ]
+ },
+ "pictures beats frame-hamburg-tettenborn-1813": {
+  "pictures": [
+   "brown-236139-einzug-der-kosaken-tettenborn",
+   "brown-242083-major-general-tettenbourn"
+  ]
+ },
+ "pictures beats frame-hanau-1813": {
+  "pictures": [
+   "brown-239933-schlacht-bei-hanau-campe-1813",
+   "brown-227735-schlacht-von-hanau-31-oct-1813"
+  ]
+ },
+ "pictures beats frame-holitsch-1805": {
+  "pictures": [
+   "loc-2003665068-napoleon-francis-austerlitz",
+   "rijks-200168859-alexander-i-canu"
+  ]
+ },
+ "pictures beats frame-kassel-chernyshev-1813": {
+  "pictures": [
+   "brown-226869-jerome-napoleon-roi-de-westphalie"
+  ]
+ },
+ "pictures beats frame-krusenstern-1803": {
+  "pictures": [
+   "loc-2018688727-petropavlovsk-harbour-tilesius",
+   "rijks-200218953-krusenstern-portrait"
+  ]
+ },
+ "pictures beats frame-la-rothiere-1814": {
+  "pictures": [
+   "brown-239972-schlacht-bei-brienne-1814",
+   "brown-233795-field-marshal-bluecher"
+  ]
+ },
+ "pictures beats frame-savar-1809": {
+  "pictures": [
+   "brown-235614-konigl-schwedische-infanterie",
+   "brown-226557-swedish-cavalry-infantry"
+  ]
+ },
+ "pictures beats frame-vertus-1815": {
+  "pictures": [
+   "brown-231518-tsar-alexander-i-and-russian-officers",
+   "brown-227439-duke-of-wellington-hoppner"
+  ]
  }
 }

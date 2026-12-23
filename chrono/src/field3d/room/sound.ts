@@ -59,6 +59,7 @@ export function createRoomSound(layers: SoundLayer[]) {
     else if (l.id === 'bellows') beds.set('bellows', bed('lowpass', 300, 0.9, 'fire'));
     else if (l.id === 'water') beds.set('water', bed('lowpass', 520, 0.4));
     else if (l.id === 'crowd') beds.set('crowd', bed('bandpass', 700, 0.5));
+    else if (l.id === 'rain') beds.set('rain', bed('highpass', 1700, 0.3));
   }
   let lastTick = -1, lastStep = 0, lastQuill = 0, lastGlass = 0, lastBell = -1, lastPop = 0, disposed = false;
   const level = (l: SoundLayer, space: string) => (l.space === '*' || l.space === space ? l.gain : l.gain * 0.18);
@@ -97,6 +98,8 @@ export function createRoomSound(layers: SoundLayer[]) {
           if (l.id === 'fire') v = g * (0.15 + 0.85 * f.fire) * (0.8 + 0.2 * Math.sin(t * 7.3) * Math.sin(t * 2.1));
           if (l.id === 'bellows') v = g * f.fire * Math.max(0, Math.sin(t * 1.6)) ** 2;
           if (l.id === 'wind') { v = g * (0.55 + 0.45 * Math.sin(t * 0.21) * Math.sin(t * 0.07)); b.filter.frequency.setTargetAtTime(380 + 160 * Math.sin(t * 0.13), now, 0.4); }
+          /* rain comes in sheets: thicker and thinner by the clock */
+          if (l.id === 'rain') v = g * (0.75 + 0.18 * Math.sin(t * 0.31) + 0.07 * Math.sin(t * 1.7 + 0.8));
           b.gain.gain.setTargetAtTime(v, now, 0.25);
           continue;
         }

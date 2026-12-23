@@ -29,9 +29,10 @@ export interface OpenAir {
 }
 const OPEN = 1.68;
 
-/** The light in the open with the sun at `dir` (unit, y up). Snow gives the sky's light back from below. */
-export function openAir(dir: THREE.Vector3, snow = false): OpenAir {
-  const air = airOf(dir), m = Math.max(0.45, dir.y);
+/** The light in the open with the sun at `dir` (unit, y up). Snow gives the sky's light back from below; `grey` is how far the day is
+ *  from a fair one (0 … 0.6, the fields' rain in common.ts airOf): the sun dims, the sky goes grey. */
+export function openAir(dir: THREE.Vector3, snow = false, grey = 0): OpenAir {
+  const air = airOf(dir, { smoke: 0, haze: 0, rain: grey, fire: 0 }), m = Math.max(0.45, dir.y);
   /* a scene's paints are linear and come out darker than the field's under the same curve: the light makes it up; and the eye opens to
      a low sun, as the field's ground does (ground.ts: the sun's light against what it gives open ground at that hour) */
   const gain = 1.75 * (1 + 0.32 * (1 - smoothstep(dir.y, 0.06, 0.42)) * smoothstep(dir.y, -0.2, 0));

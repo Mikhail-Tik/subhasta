@@ -6,7 +6,7 @@
    else. The time of day is the scene's own (`RoomScene.hour`) unless the address carries `h=`. */
 
 import type { Lens, RoomItem, RoomScene, Sourced } from '../types/sandbox';
-import { LENSES, MAX_PEOPLE, ROOM_SCHEMA_VERSION } from '../types/sandbox';
+import { LENSES, MAX_PEOPLE, ROOM_SCHEMA_READS, ROOM_SCHEMA_VERSION } from '../types/sandbox';
 import { judgeHost, namesBannedSource } from './whitelist';
 
 export type Horizon = 'then' | 'today' | 'vector';
@@ -114,7 +114,7 @@ export function checkScene(scene: RoomScene, mode: 'draft' | 'release'): Issue[]
   const err = (where: string, message: string) => out.push({ level: 'error', where, message });
   const warn = (where: string, message: string) => out.push({ level: mode === 'release' ? 'error' : 'warning', where, message });
   if (!ID.test(scene.id)) err(scene.id, 'id: только строчные латинские буквы, цифры и дефис');
-  if (scene.schemaVersion !== ROOM_SCHEMA_VERSION) warn('schemaVersion', `схема сцены ${scene.schemaVersion ?? '—'}, утверждена ${ROOM_SCHEMA_VERSION}`);
+  if (!scene.schemaVersion || !(ROOM_SCHEMA_READS as readonly string[]).includes(scene.schemaVersion)) warn('schemaVersion', `схема сцены ${scene.schemaVersion ?? '—'}, утверждена ${ROOM_SCHEMA_VERSION}`);
   const sources = new Map(scene.sources.map((s) => [s.id, s]));
   for (const s of scene.sources) {
     if (namesBannedSource(`${s.title} ${s.note ?? ''} ${s.authorOrInstitution}`)) err(s.id, 'запрещённый источник (Википедия и подобные)');
@@ -133,6 +133,7 @@ export function checkScene(scene: RoomScene, mode: 'draft' | 'release'): Issue[]
   for (const s of scene.sametime) lines.push([`sametime.${s.id}`, s.line]);
   for (const s of scene.sound) lines.push([`sound.${s.id}`, s.note]);
   for (const f of scene.people ?? []) lines.push([`people.${f.id}`, f.note]);
+  if (scene.weather) lines.push(['weather', scene.weather.note]);
   for (const k of scene.skyline ?? []) lines.push([`skyline.${k.label}`, k.note]);
   for (const [where, line] of lines) {
     if (!line.text.trim()) err(where, 'пустая строка');
@@ -145,6 +146,14 @@ export function checkScene(scene: RoomScene, mode: 'draft' | 'release'): Issue[]
       if (p.certainty === 'U') warn(where, `отметка U: не сверено (${p.sourceId})`);
     }
     if (/без объявления войны|коренн\w+ перелом/i.test(line.text)) err(where, 'формула, отклонённая автором проекта (§8)');
+  }
+  /* the weather (2.18): its measures within their scales; what falls comes out of a cloud, and snow does not lie under a summer rain */
+  const w = scene.weather;
+  if (w) {
+    if (scene.schemaVersion === '2.17') err('weather', 'погода сцены — поле схемы 2.18');
+    for (const [name, v] of [['cover', w.cover], ['falls.k', w.falls?.k], ['haze', w.haze], ['wind.k', w.wind?.k]] as const) if (v !== undefined && !(v >= 0 && v <= 1)) err('weather', `${name}: от 0 до 1`);
+    if (w.wind?.from !== undefined && !(w.wind.from >= 0 && w.wind.from < 360)) err('weather', 'wind.from: азимут 0–360°');
+    if (w.falls && w.falls.kind !== 'rime' && w.cover < 0.5) err('weather', 'дождь или снег при ясном небе');
   }
   /* the screen: a caption read in five to eight seconds */
   for (const i of scene.items) if (i.caption.text.length > 140) err(`${i.id}.caption`, `подпись ${i.caption.text.length} знаков (> 140)`);

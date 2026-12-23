@@ -31,6 +31,7 @@ import { buildShafts, buildSky, buildSkyline, panesOf } from './atmosphere';
 import { buildNooks } from './nooks';
 import { surfaceSize } from './surfaces';
 import { buildOutdoors, seasonOf } from './nature';
+import { buildFalls, weatherOf } from './weather';
 import { FEEL } from './props';
 import { planArrival } from './arrival';
 import { borrow, placeBuildError } from '../shared/borrow';
@@ -106,8 +107,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   const fog = new THREE.Fog(0x9aa9b4, 30, 420);
   scene.fog = fog;
   /* the ground's colour under the sky: snow throws light back up into a yard and through the windows */
-  const month = partsOfDate(data.date).month;
-  const winter = (month <= 3 || month >= 11) && data.lat > 45;
+  /* the day's weather (weather.ts): the scene's own record, or a fair day and, by the date and the latitude, a winter */
+  const weather = weatherOf(data), winter = weather.snow;
   /* an environment for metal, glass and polish to reflect: a neutral room of light, made once, no picture loaded */
   const pmrem = new THREE.PMREMGenerator(renderer);
   const roomEnv = new RoomEnvironment();
@@ -116,6 +117,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   pmrem.dispose();
   scene.environment = envMap;
   const sky = buildSky();
+  sky.cover(weather.cover);
   scene.add(sky.mesh);
   const hemi = new THREE.HemisphereLight(0xdde5ec, winter ? 0xb9c2c8 : 0x4a4136, 0.5);
   const floorLight = hemi.groundColor.clone();
@@ -136,10 +138,10 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   scene.add(hemi, sun, sun.target, fire, lamp, handLight, handLight.target, handRim, handRim.target);
   /* what stands beyond the panes, in the season of the scene's date */
   const year = seasonOf(data.date, data.lat);
-  const fabric = buildFabric(data.fabric, true, data.view ?? 'city', { autumn: year.season === 'autumn' ? year.k : 0, bare: year.season === 'bare', snow: winter, open: !!data.groves?.length }, data);
+  const fabric = buildFabric(data.fabric, true, data.view ?? 'city', { autumn: year.season === 'autumn' ? year.k : 0, bare: year.season === 'bare', snow: winter, open: !!data.groves?.length }, data, weather);
   scene.add(fabric.group);
   /* 2.6: water, trees, the streets' things, roads, smoke — one draw a class, seen from the yard and through the windows */
-  const outdoors = buildOutdoors(data);
+  const outdoors = buildOutdoors(data, weather);
   if (outdoors) scene.add(outdoors.group);
   /* a palace and its garden are larger than a yard: the sun's shadow covers what casts it, the air thins with the scene's size */
   const shade = fabric.shadowBox, reach = shade ? Math.min(200, Math.max(40, Math.hypot(shade.max.x - shade.min.x, shade.max.z - shade.min.z) / 2 + 4)) : 40;
@@ -196,34 +198,9 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   /* the soft light: corners, the floor under a bench, a room's depth away from its windows (nooks.ts) */
   const nooks = buildNooks(scene, [fabric.group, ...(outdoors ? [outdoors.group] : []), ...[...things.values()].filter((t) => t.size > 0.3).map((t) => t.mesh)], data.spaces, panes, people?.mesh);
 
-  /* winter: snow, a function of time (no simulation state); one draw */
-  let snow: THREE.Points | null = null;
-  if (winter) {
-    const n = 2600, pos = new Float32Array(n * 3), seedArr = new Float32Array(n);
-    for (let i = 0; i < n; i++) {
-      const a = Math.sin(i * 12.9898) * 43758.5453, b = Math.sin(i * 78.233) * 12543.123;
-      pos.set([(a - Math.floor(a)) * 120 - 60, 0, (b - Math.floor(b)) * 120 - 60], i * 3);
-      seedArr[i] = (Math.sin(i * 3.17) * 999) % 1;
-    }
-    const rooms = Array.from({ length: 8 }, () => new THREE.Vector4(1e5, -1e5, 1e5, -1e5)), ceilings = new Array<number>(8).fill(0);
-    data.spaces.filter((sp) => sp.kind === 'interior').slice(0, 8).forEach((sp, i) => {
-      rooms[i]!.set(sp.bounds[0], sp.bounds[1], sp.bounds[2], sp.bounds[3]);
-      ceilings[i] = sp.ceiling;
-    });
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    g.setAttribute('seed', new THREE.Float32BufferAttribute(seedArr, 1));
-    const material = new THREE.ShaderMaterial({
-      uniforms: { uT: { value: 0 }, uRooms: { value: rooms }, uCeil: { value: ceilings } }, transparent: true, depthWrite: false,
-      /* no snow under a roof: a flake inside an interior's rectangle and below its ceiling is not drawn */
-      vertexShader: 'attribute float seed;uniform float uT;uniform vec4 uRooms[8];uniform float uCeil[8];void main(){vec3 p=position;float f=fract(seed*7.13-uT*(.045+.02*seed));p.y=f*24.;p.x+=sin(uT*.6+seed*40.)*.8;p.z+=cos(uT*.5+seed*31.)*.8;float roofed=0.;for(int i=0;i<8;i++){vec4 r=uRooms[i];if(p.x>r.x-.4&&p.x<r.y+.4&&p.z>r.z-.4&&p.z<r.w+.4&&p.y<uCeil[i]+.6)roofed=1.;}vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=roofed>.5?0.:clamp(42./-mv.z,1.,4.);gl_Position=roofed>.5?vec4(2.,2.,2.,1.):projectionMatrix*mv;}',
-      fragmentShader: 'void main(){vec2 c=gl_PointCoord-.5;if(dot(c,c)>.25)discard;gl_FragColor=vec4(.95,.97,1.,.8);}',
-    });
-    snow = new THREE.Points(g, material);
-    snow.frustumCulled = false;
-    snow.name = 'Снег';
-    scene.add(snow);
-  }
+  /* what falls: rain, snow, the glitter of frost — a function of time (no simulation state); one draw, none on a dry day */
+  const falls = buildFalls(weather, data.spaces);
+  if (falls) scene.add(falls.mesh);
 
   const eye = roomCamera(canvas, signal), camera = eye.camera;
   const software = softwareRenderer(renderer.getContext());
@@ -299,27 +276,32 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   /* a wide scene is seen to its far bank: the lens reaches past the sky dome (drawn first, without depth) */
   camera.far = Math.max(900, 3 * extent + 200);
   camera.updateProjectionMatrix();
+  /** how light the hour is on what falls, 0 night … 1 day */
+  let daylight = 1;
   function light() {
     const hour = state.hour ?? data.hour;
     const { dir, altitude } = sunLocal(data.date, hour, data.lat);
     /* the scene's axes turned from true north: a bearing β in the world is β − north in the scene */
     if (data.north) dir.applyAxisAngle(new THREE.Vector3(0, 1, 0), (data.north * Math.PI) / 180);
     const l = lightOf(altitude);
+    l.window *= weather.window; daylight = THREE.MathUtils.smoothstep(altitude, -9, 6);
     scene.background = l.sky;
     const inside = spaceOf(state.space).kind === 'interior';
     /* the open air: one table of light with the fields (shared/daylight.ts) — the sun, the sky, the haze and the depth of a shadow */
-    const day = THREE.MathUtils.smoothstep(altitude, -6, 14), air = openAir(dir, winter), top = air.top, horizon = air.horizon;
+    const day = THREE.MathUtils.smoothstep(altitude, -6, 14), air = openAir(dir, winter, weather.grey), top = air.top, horizon = air.horizon;
     sky.set(top, horizon, air.ground, dir, air.anti);
     fabric.setView(top, horizon, inside, dir, air.anti);
-    outdoors?.light({ top, horizon, sun: dir, sunK: altitude > -1 ? l.sun / 2.2 : 0, day });
+    outdoors?.light({ top, horizon, sun: dir, sunK: altitude > -1 ? (l.sun / 2.2) * weather.sun : 0, day });
     fog.color.copy(air.fog);
     /* the haze of distance: the far side of a wide river or the hills beyond it fade into the horizon's colour */
     fog.near = inside ? 60 : Math.max(40 * airScale, 40 + 0.1 * extent); fog.far = inside ? 600 : Math.max((300 + 300 * l.window) * airScale, 2.6 * extent);
+    /* mist and rain bring the haze nearer */
+    if (weather.haze > 0 && !inside) { fog.near *= 1 - 0.85 * weather.haze; fog.far *= 1 - 0.72 * weather.haze; }
     /* outdoors in a large scene the eye never comes nearer than a pace: a deeper near plane keeps the far garden's layers apart */
     groundNear = inside || !shade ? 0.05 : 0.25;
     skyline?.light(l.window);
     /* the shafts of sun through the panes, only seen from inside */
-    const beams = shafts.set(panes, dir, inside && altitude > 1 ? 0.055 * THREE.MathUtils.smoothstep(altitude, 1, 10) : 0);
+    const beams = shafts.set(panes, dir, inside && altitude > 1 ? 0.055 * weather.sun * THREE.MathUtils.smoothstep(altitude, 1, 10) : 0);
     host.dataset.shafts = String(beams);
     sun.position.copy(dir).multiplyScalar(shade ? reach * 3 : 120).add(shadeCentre);
     if (shade) {
@@ -332,8 +314,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     if (inside) {
       /* a room: the sky's light comes in soft from every pane, the sun falls through them; golden when it is low */
       sun.color.set(0xfff1dc).lerp(new THREE.Color(0xffad62), 0.75 * (1 - THREE.MathUtils.smoothstep(altitude, 3, 24)));
-      sun.intensity = altitude > -1 ? l.sun : 0;
-      hemi.color.set(0xdde5ec); hemi.groundColor.copy(floorLight); hemi.intensity = l.ambient;
+      sun.intensity = altitude > -1 ? l.sun * weather.sun : 0;
+      hemi.color.set(0xdde5ec); hemi.groundColor.copy(floorLight); hemi.intensity = l.ambient * weather.window;
       scene.environmentIntensity = 0.28; opened = 1;
     } else {
       sun.color.copy(air.sun); hemi.color.copy(air.sky); hemi.groundColor.copy(air.ground);
@@ -736,14 +718,14 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
       const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
       sound.listen(camera.position, fwd, { fire: fire.position });
     }
-    fabric.setLight(lightOf(sunLocal(data.date, state.hour ?? data.hour, data.lat).altitude).window, f);
-    if (snow) (snow.material as THREE.ShaderMaterial).uniforms.uT!.value = seconds;
+    fabric.setLight(lightOf(sunLocal(data.date, state.hour ?? data.hour, data.lat).altitude).window * weather.window, f);
+    falls?.update(camera.position, seconds, daylight);
     if (resolution.sample(dt * 1000)) resize();
     if (sound && audible) sound.update({ space: state.space, walking, fire: lit, seconds });
     /* the kit's near and far detail by the eye, its water by the clock, the skyline's haze by the fog */
     fabric.update(camera.position, seconds, fog.color);
     const outdoorsLive = outdoors?.update(seconds) ?? false;
-    if (!moving && !walking && !dirty && !lit && !snow && !people && !outdoorsLive && !litLamp() && !shafts.mesh.visible && !(fabric.animated && !paused)) { gate.submit(0); return; }
+    if (!moving && !walking && !dirty && !lit && !falls && !people && !outdoorsLive && !litLamp() && !shafts.mesh.visible && !(fabric.animated && !paused)) { gate.submit(0); return; }
     dirty = false;
     camera.updateMatrixWorld();
     project();
@@ -819,7 +801,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     scene.environment = null;
     lamp.dispose(); handLight.dispose(); handRim.dispose();
     for (const t of things.values()) { t.mesh.geometry.dispose(); t.mesh.material.dispose(); }
-    if (snow) { snow.geometry.dispose(); (snow.material as THREE.Material).dispose(); }
+    falls?.dispose();
     sun.shadow.dispose();
     fire.dispose();
     scene.clear();

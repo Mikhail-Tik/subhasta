@@ -10,7 +10,8 @@ import * as THREE from 'three';
 import { gregorianToJdn } from '../../core/calendar';
 import { CLOUDS_GLSL } from '../shared/clouds';
 import { buildStars } from '../shared/stars';
-import { clock, FAIR } from './atmosphere';
+import { clock } from './atmosphere';
+import { weatherOf, type DayWeather } from './weather';
 import { buildTurf } from './land';
 import { LEAF_CUT_GLSL, leafSheet, onSheet, type Tile } from './leaves';
 import type { FabricPart, Grove, RoomScene, Tree, Water } from '../../types/sandbox';
@@ -553,10 +554,10 @@ const banked = (water: Water[], bends: ReadonlyMap<string, (along: number) => nu
   return p;
 };
 
-export function buildGroves(groves: Grove[], seedScene: string, at: { date?: string; lat?: number } = {}, moved: (p: Placed) => Placed = (p) => p): BuiltGroves | null {
+export function buildGroves(groves: Grove[], seedScene: string, at: { date?: string; lat?: number; wind?: [number, number] } = {}, moved: (p: Placed) => Placed = (p) => p): BuiltGroves | null {
   if (!groves.length) return null;
   const { season, k: autumn, month } = seasonOf(at.date ?? '2000-06-21', at.lat ?? 50);
-  const wind = windOf(seedScene), base = seedOf(seedScene);
+  const wind = at.wind ?? windOf(seedScene), base = seedOf(seedScene);
   const byKind = new Map<Tree, Placed[]>();
   groves.forEach((g, i) => {
     const list = byKind.get(g.tree) ?? [];
@@ -686,9 +687,9 @@ export interface Outdoors {
 
 /** The stars and the moon of the scene's own date over its place, and the moon's light on the ground. The hour is read back from
  *  the sun's direction, which the engine gives with the light of the hour. */
-function buildNight(data: RoomScene) {
+function buildNight(data: RoomScene, cover: number) {
   const [, y = 1800, m = 6, d = 21] = (/^([+-]?\d+)-(\d\d)-(\d\d)/.exec(data.date) ?? []).map(Number), jdn = gregorianToJdn({ y, m, d }), phi = data.lat * D2R;
-  const stars = buildStars({ glsl: `${CLOUDS_GLSL}\nuniform float uVeilT; float veiled(vec3 ray) { return clouds(ray, vec3(0., 1., 0.), uVeilT, ${FAIR.toFixed(2)}).x; }`, uniforms: { uVeilT: clock } }, 100.2, clock, 1);
+  const stars = buildStars({ glsl: `${CLOUDS_GLSL}\nuniform float uVeilT; float veiled(vec3 ray) { return clouds(ray, vec3(0., 1., 0.), uVeilT, ${cover.toFixed(2)}).x; }`, uniforms: { uVeilT: clock } }, 100.2, clock, 1);
   const moonlight = new THREE.DirectionalLight(0xa9bfe6, 0), sun = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
   moonlight.visible = false;
   stars.group.add(moonlight, moonlight.target);
@@ -705,18 +706,20 @@ function buildNight(data: RoomScene) {
 }
 
 /** The water, the trees, the streets' things, the roads and the smoke of a scene, as one group; null when it has none. */
-export function buildOutdoors(data: RoomScene): Outdoors | null {
-  const wind = windOf(data.id);
+export function buildOutdoors(data: RoomScene, weather: DayWeather = weatherOf(data)): Outdoors | null {
+  const { wind } = weather;
   const bends = bendsOf(data), water = buildWater(surfaced(data.water ?? [], data.fabric), wind, bends);
-  const groves = buildGroves(data.groves ?? [], data.id, { date: data.date, lat: data.lat }, ((bank, hill) => (p: Placed) => hill(bank(p)))(banked(data.water ?? [], bends), uphill(data.fabric?.parts ?? [])));
+  const groves = buildGroves(data.groves ?? [], data.id, { date: data.date, lat: data.lat, wind }, ((bank, hill) => (p: Placed) => hill(bank(p)))(banked(data.water ?? [], bends), uphill(data.fabric?.parts ?? [])));
   const clutter = buildClutter(data.clutter ?? []);
-  const roads = buildRoads(data.roads ?? []);
+  const roads = buildRoads(data.roads ?? [], weather.wet);
   const fires = buildOpenFires(data.clutter ?? [], clutter?.group ?? null);
   const smoke = buildSmoke(data.smoke ?? [], wind);
   const { season, k: turned } = seasonOf(data.date, data.lat);
-  const turf = buildTurf(data, wind, season === 'leaf' ? 0 : season === 'bare' ? 1 : turned, GUST_GLSL);
+  /* a gale lays the grass over, it does not press it flat */
+  const force = Math.hypot(...wind), held = force > 1.3 ? 1.3 / force : 1;
+  const turf = buildTurf(data, [wind[0] * held, wind[1] * held], season === 'leaf' ? 0 : season === 'bare' ? 1 : turned, GUST_GLSL);
   if (!water && !groves && !clutter && !roads && !smoke && !turf) return null;
-  const night = buildNight(data);
+  const night = buildNight(data, weather.cover);
   const group = new THREE.Group();
   group.name = 'Природа и улицы';
   if (water) group.add(water.mesh);
@@ -731,9 +734,9 @@ export function buildOutdoors(data: RoomScene): Outdoors | null {
   return {
     group,
     draws: (water ? 1 : 0) + (groves?.draws ?? 0) + (clutter?.draws ?? 0) + (roads ? 1 : 0) + (fires?.draws ?? 0) + (smoke ? 1 : 0) + (turf ? 1 : 0),
-    light(l) { water?.light(l); clutter?.light(l); smoke?.light(l); fires?.light(l); night.light(l); water?.moon(night.stars.moon, night.stars.light); },
+    light(l) { roads?.sky(l.horizon); water?.light(l); clutter?.light(l); smoke?.light(l); fires?.light(l); night.light(l); water?.moon(night.stars.moon, night.stars.light); },
     update(t) {
-      water?.update(t); groves?.update(t); clutter?.update(t); smoke?.update(t); fires?.update(t); turf?.update(t);
+      roads?.update(t); water?.update(t); groves?.update(t); clutter?.update(t); smoke?.update(t); fires?.update(t); turf?.update(t);
       return animated || (roads?.fresh() ?? false);
     },
     /* the size stands for the tier: the banks are mirrored from the middle one up */

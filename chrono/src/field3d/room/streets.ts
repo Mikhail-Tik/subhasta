@@ -14,6 +14,7 @@ import { MATERIALS, boxUv } from './fabric';
 import { TILE, RELIEF } from './textures';
 import { requestSurface, texturesOf } from './surfaces';
 import { TRODDEN_GLSL } from './land';
+import { WET_NOISE, WET_ROUGH, WET_SHINE, wetSurface } from './weather';
 import type { OutdoorLight } from './nature';
 
 type V3 = [number, number, number];
@@ -762,6 +763,9 @@ export interface BuiltRoads {
   mesh: THREE.Mesh;
   /** paint the surfaces at a size; each arrives on its own */
   paint(size: number): void;
+  /** the sky a wet road shows, and the clock of the drops on it */
+  sky(low: THREE.Color): void;
+  update(t: number): void;
   /** true once after a surface has arrived (the frame must be drawn again) */
   fresh(): boolean;
   dispose(): void;
@@ -769,7 +773,7 @@ export interface BuiltRoads {
 
 /** All the roads in one draw: one geometry of ribbons, kerb stones and the planks of timber roadways, each vertex naming its
  *  surface (a slot); the fragment shader samples that slot's painted albedo and normal map (a plain colour until it arrives). */
-export function buildRoads(roads: Road[]): BuiltRoads | null {
+export function buildRoads(roads: Road[], wet = 0): BuiltRoads | null {
   const usable = roads.filter((r) => r.line.length >= 2 && r.width > 0);
   if (!usable.length) return null;
   const slots: Material[] = [];
@@ -829,7 +833,7 @@ export function buildRoads(roads: Road[]): BuiltRoads | null {
   /* the painted maps of each slot, a plain colour until they arrive */
   const plain = slots.map((m) => new THREE.Color(MATERIALS[m].color));
   const rough = slots.map((m) => MATERIALS[m].rough);
-  const uniforms: Record<string, { value: unknown }> = {};
+  const uniforms: Record<string, { value: unknown }> = { uWet: { value: wet }, uTime: { value: 0 }, uSkyLow: { value: new THREE.Color(0xc9cdd0) } };
   slots.forEach((m, i) => {
     uniforms['uAlb' + i] = { value: null }; uniforms['uNor' + i] = { value: null };
     uniforms['uPainted' + i] = { value: 0 }; uniforms['uPlain' + i] = { value: plain[i] }; uniforms['uRough' + i] = { value: rough[i] };
@@ -867,8 +871,14 @@ if (vRim < 1.) { float eye = length(vRoadP - cameraPosition), fine = smoothstep(
           float det = max(dot(T, T), dot(B, B)), sc = det == 0. ? 0. : inversesqrt(det);
           normal = normalize(mat3(T * sc, B * sc, normal) * mapN);
         }`);
+    /* in the rain the road is as wet as the ground beside it (weather.ts) */
+    if (wet > 0) shader.fragmentShader = shader.fragmentShader
+      .replace('void main() {', `#define vWetP vRoadP\nuniform float uWet, uTime; uniform vec3 uSkyLow;\n${WET_NOISE}\nvoid main() {`)
+      .replace('#include <color_fragment>', '#include <color_fragment>\n' + wetSurface(true))
+      .replace('#include <metalnessmap_fragment>', WET_ROUGH + '\n#include <metalnessmap_fragment>')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + WET_SHINE);
   };
-  material.customProgramCacheKey = () => 'room-roads-' + slots.join('-');
+  material.customProgramCacheKey = () => 'room-roads-' + slots.join('-') + (wet > 0 ? '-wet' : '');
   const mesh = new THREE.Mesh(geometry, material);
   mesh.name = 'Дороги';
   mesh.receiveShadow = true;
@@ -888,6 +898,8 @@ if (vRim < 1.) { float eye = length(vRoadP - cameraPosition), fine = smoothstep(
         });
       });
     },
+    sky(low) { (uniforms.uSkyLow!.value as THREE.Color).copy(low); },
+    update(t) { uniforms.uTime!.value = t; },
     fresh() { const f = fresh; fresh = false; return f; },
     dispose() { disposed = true; mesh.removeFromParent(); geometry.dispose(); material.dispose(); textures.forEach((t) => t.dispose()); },
   };

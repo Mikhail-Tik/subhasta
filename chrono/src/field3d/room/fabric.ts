@@ -16,6 +16,7 @@ import { buildFeatures } from './baroque';
 import { buildCountry, takeLand } from './country';
 import { buildSkyfire, takeFires } from './skyfire';
 import { FAIR } from './atmosphere';
+import { WET_NOISE, WET_ROUGH, WET_SHINE, wetSurface } from './weather';
 import { VIEW_GLSL, VIEW_KIND, viewSeason, type ViewKind, type ViewSeason } from './windowview';
 import { shoresOf, undercut } from './shore';
 import { surfaced } from './water';
@@ -271,6 +272,8 @@ export interface BuiltFabric {
   dispose(): void;
 }
 
+/** What the rain wets (weather.ts): the ground, with pools in its hollows, and the roofs, which shed it. */
+const POOLS = new Set<Material>(['earth', 'sand', 'gravel', 'cobble']), SHEDS = new Set<Material>(['grass', 'roof', 'tile', 'shingle', 'thatch']);
 /** The materials a wide scene lies on: read so that no tile repeats from the air (see GROUND_MAP). */
 const GROUND = new Set<Material>(['grass', 'earth', 'sand', 'snow', 'gravel']);
 const GROUND_NOISE = /* glsl */ `
@@ -332,7 +335,7 @@ const GROUND_MAP = /* glsl */ `
 #endif`;
 
 /** One mesh a material. The glow attribute lifts the emissive of a pane by the sky's light and of a furnace's mouth by its fire. */
-export function buildFabric(fabric: Fabric, shadows: boolean, view: ViewKind = 'city', season: ViewSeason = { autumn: 0, bare: false, snow: false }, scene?: Pick<RoomScene, 'water' | 'people' | 'items' | 'clutter'>): BuiltFabric {
+export function buildFabric(fabric: Fabric, shadows: boolean, view: ViewKind = 'city', season: ViewSeason = { autumn: 0, bare: false, snow: false }, scene?: Pick<RoomScene, 'water' | 'people' | 'items' | 'clutter'>, weather: { cover: number; wet: number } = { cover: FAIR, wet: 0 }): BuiltFabric {
   const group = new THREE.Group();
   group.name = 'Здание';
   const byMaterial = new Map<Material, THREE.BufferGeometry[]>();
@@ -359,7 +362,7 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: ViewKind = '
   for (const more of [...(apron ? [apron] : []), ...brimsOf(fabric.parts), ...(built?.groups.length ? [] : shoresOf(fabric.parts, { ...scene, water: surfaced(scene?.water ?? [], fabric) }))]) { boxUv(more.geometry, TILE[more.material] ?? 1); byMaterial.get(more.material)!.push(more.geometry); }
   const uniforms = {
     uSky: { value: 1 }, uFire: { value: 0 }, uSkyTop: { value: new THREE.Color(0x9aa9b4) }, uSkyLow: { value: new THREE.Color(0xc9cdd0) }, uSkyAnti: { value: new THREE.Color(0xc9cdd0) },
-    uViewKind: { value: VIEW_KIND[view] }, uSeason: { value: viewSeason(season) }, uClear: { value: season.open ? 1 : 0 }, uViewSun: { value: new THREE.Vector3(0.3, 0.6, 0.4) }, uViewTime: { value: 0 }, uViewCover: { value: FAIR }, uInside: { value: 1 }, uTime: { value: 0 }, uHaze: { value: new THREE.Color(0x9aa9b4) },
+    uViewKind: { value: VIEW_KIND[view] }, uSeason: { value: viewSeason(season) }, uClear: { value: season.open ? 1 : 0 }, uViewSun: { value: new THREE.Vector3(0.3, 0.6, 0.4) }, uViewTime: { value: 0 }, uViewCover: { value: weather.cover }, uWet: { value: weather.wet }, uInside: { value: 1 }, uTime: { value: 0 }, uHaze: { value: new THREE.Color(0x9aa9b4) },
   };
   const materials = new Map<Material, THREE.MeshStandardMaterial>(), geometries: THREE.BufferGeometry[] = [], area = new Map<Material, number>();
   const textures: THREE.Texture[] = [];
@@ -377,7 +380,7 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: ViewKind = '
       envMapIntensity: name === 'water' ? 0.45 : m.metal > 0.5 ? 1 : name === 'foliage' || name === 'grass' ? 0.2 : 0.35,
     });
     const glows = name === 'glass' || name === 'brick' || name === 'iron' || name === 'stone';
-    const ground = GROUND.has(name);
+    const ground = GROUND.has(name), wet = weather.wet > 0 && (POOLS.has(name) || SHEDS.has(name));
     material.onBeforeCompile = (shader) => {
       Object.assign(shader.uniforms, uniforms, { uStraw: straw });
       /* the painted roughness rides in the albedo's alpha */
@@ -445,8 +448,17 @@ ${GROUND_NOISE}`);
               totalEmissiveRadiance += uHaze * (.12 + .5 * fres);
             }`);
       }
+      if (wet) {
+        shader.vertexShader = shader.vertexShader.replace('void main() {', 'varying vec3 vWetP;\nvoid main() {')
+          .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvec4 wetP = vec4(transformed, 1.);\n#ifdef USE_INSTANCING\nwetP = instanceMatrix * wetP;\n#endif\nvWetP = (modelMatrix * wetP).xyz;');
+        shader.fragmentShader = shader.fragmentShader
+          .replace('void main() {', `varying vec3 vWetP;\nuniform float uWet, uTime; uniform vec3 uSkyLow;\n${WET_NOISE}\nvoid main() {`)
+          .replace('#include <color_fragment>', '#include <color_fragment>\n' + wetSurface(POOLS.has(name)))
+          .replace('#include <metalnessmap_fragment>', WET_ROUGH + '\n#include <metalnessmap_fragment>')
+          .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + WET_SHINE);
+      }
     };
-    material.customProgramCacheKey = () => 'room-fabric-' + name + (glows ? '-glow' : ground ? (wild ? '-wild' : '-ground') : '');
+    material.customProgramCacheKey = () => 'room-fabric-' + name + (glows ? '-glow' : ground ? (wild ? '-wild' : '-ground') : '') + (wet ? '-wet' : '');
     materials.set(name, material);
     return material;
   };

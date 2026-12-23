@@ -10,6 +10,7 @@ import { controlsOf } from '../shared/keys';
 import { doorDistance, neighbourLine, type Neighbour } from '../shared/doors';
 import { tie } from '../../ui/format';
 import { likenessOf, type Likeness } from './likeness';
+import { weatherLine } from './weather';
 /* the styles travel inside the scene's script: one file fewer in the preview artifact */
 import css from './room.css?inline';
 
@@ -291,6 +292,8 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       sheet.append(header('Источники сцены', close));
       sheet.append(el('p', 'rm-note', 'Что здесь подтверждено документом, что упоминается одним свидетелем и что реконструировано — у каждой строки сцены.'));
       sheet.append(el('h3', '', 'Мера здания'), sourcesOf(scene, scene.fabric.measure));
+      const day = weatherLine(scene);
+      sheet.append(el('h3', '', 'Погода'), el('p', '', day.text), sourcesOf(scene, day));
       if (scene.fabric.reconstructed.length) {
         sheet.append(el('h3', '', 'Реконструировано'));
         const ul = el('ul', 'rm-list');

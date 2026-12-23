@@ -4,7 +4,7 @@ import { act, checkScene, eggsFound, emptyState, glow, look, questStep, readStat
 import { bezier, flightPath, spring } from '../src/field3d/room/camera';
 import { cityOf, epochsOf } from '../src/data/eras/timemachine';
 import { GROUND_ROUTES } from '../src/data/eras';
-import type { RoomScene, Sourced } from '../src/types/sandbox';
+import { ROOM_SCHEMA_READS, type RoomScene, type Sourced } from '../src/types/sandbox';
 
 const said = (text: string): Sourced => ({ text, evidence: 'confirmed', provenance: [{ sourceId: 'a', citationDetail: 'т. 1, с. 1', certainty: 'V' }] });
 const made = (text: string): Sourced => ({ text, evidence: 'reconstruction', basis: 'по аналогии', provenance: [] });
@@ -15,7 +15,7 @@ function fixture(): RoomScene {
     caption: said(`Подпись ${id}`), ...(action ? { action: { verb: 'Зажечь', done: 'Горит', states: 2 } } : {}),
   });
   return {
-    schemaVersion: '2.17', id: 'test-1748', place: 'Петербург', title: 'Тест', year: 1748, date: '1748-11-15', hour: 11, lat: 59.94, lng: 30.28,
+    schemaVersion: '2.18', id: 'test-1748', place: 'Петербург', title: 'Тест', year: 1748, date: '1748-11-15', hour: 11, lat: 59.94, lng: 30.28,
     calendar: 'julian', dateLine: '1748', lede: said('Вступление'),
     spaces: [
       { id: 'lab', name: 'Лаборатория', kind: 'interior', bounds: [-4, 4, -3, 3], ceiling: 4, eye: [0, 1.7, 2], aim: [0, 1.4, -2], fov: 55, doors: [{ to: 'yard', at: [0, 3], label: 'Во двор' }] },
@@ -144,7 +144,7 @@ describe('the time machine’s scenes', async () => {
       /* the diamond on the globe stands where the scene does, and the scene is of the approved schema */
       expect(route.at![0]).toBeCloseTo(scene.lat, 3);
       expect(route.at![1]).toBeCloseTo(scene.lng, 3);
-      expect(scene.schemaVersion).toBe('2.17');
+      expect(ROOM_SCHEMA_READS).toContain(scene.schemaVersion);
       for (const item of scene.items) expect(Object.keys(SHAPES)).toContain(item.shape);
       for (const n of [0, 1]) for (const item of scene.items) expect(SHAPES[item.shape]!(n).getAttribute('position').count).toBeGreaterThan(0);
       /* the doors lead to each other's spaces and stand within reach of where one walks */
