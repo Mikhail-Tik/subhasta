@@ -366,17 +366,17 @@ export type HairCut = 'short' | 'long' | 'bun' | 'wig';
  *  the hair over the ears and down the nape to the collar (`nape`, 0..1); the parting on the left (+) or the right (−) (`part`). */
 export interface HairStyle { burn?: number; burnW?: number; bald?: number; temple?: number; crown?: number; fringe?: number; curl?: number; volume?: number; nape?: number; part?: number }
 /** The hair over the skull: thick on the crown, thinning to nothing at its line — the brow, the temples, before the ears, the nape. */
-export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}): THREE.BufferGeometry[] {
+export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}, fine = false): THREE.BufferGeometry[] {
   const vol = o.volume ?? 0, curl = o.curl ?? 0, crown = o.crown ?? 0, fringe = (o.fringe ?? 0) * (1 - 0.6 * (o.bald ?? 0));
   const thick = ((cut === 'wig' ? 0.017 : cut === 'short' ? 0.0105 : 0.013) + 0.014 * vol) * (1 - 0.45 * crown), nape = (cut === 'long' ? -0.105 : -0.062) - 0.06 * (o.nape ?? 0);
   /* the line of the hair by the direction about the head: high over the brow, down past the ears, low at the nape */
   const line = (c: number, s: number): number => {
-    const front = smooth(0.1, -0.62, s), back = smooth(-0.05, 0.35, s), whisker = o.burn ?? 0, bw = o.burnW ?? 0, ac = Math.abs(c);
+    const front = smooth(0.35, -0.9, s), back = smooth(-0.05, 0.35, s), whisker = o.burn ?? 0, bw = o.burnW ?? 0, ac = Math.abs(c);
     const burn = cut === 'short' ? (0.03 + 0.05 * whisker) * Math.exp(-(((s + 0.14 + 0.1 * whisker + 0.08 * bw) / (0.13 + 0.07 * whisker + 0.09 * bw)) ** 4)) * smooth(0.6 - 0.15 * bw, 0.88 - 0.1 * bw, ac) : 0;
     /* a lock forward over the brow: its ends uneven */
     const lock = fringe * (0.026 + 0.007 * Math.sin(c * 31 + seed * 3) + 0.005 * Math.sin(c * 57 + seed)) * Math.exp(-((c / 0.42) ** 4)) * front;
     return 0.012 + (0.05 + 0.012 * bell(ac, 0.62, 0.2) - 0.004 * Math.sin(c * 9 + seed)) * front + (nape - 0.012) * back - burn
-      + (o.bald ?? 0) * (0.02 + 0.026 * bell(ac, 0.5, 0.3)) * front + 0.022 * (o.temple ?? 0) * bell(ac, 0.42, 0.16) * front
+      + (o.bald ?? 0) * (0.02 + 0.026 * bell(ac, 0.5, 0.3)) * front + 0.022 * (o.temple ?? 0) * (bell(ac, 0.45, 0.2) + 0.35 * bell(ac, 0, 0.3)) * front
       - lock - 0.03 * (o.nape ?? 0) * bell(s, 0.05, 0.4) * smooth(0.55, 0.85, ac)
       /* round a bald crown the hair is left low over the ears and brought forward over the temples */
       - crown * 0.042 * front * smooth(0.5, 0.8, ac);
@@ -385,7 +385,8 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
   const top = (c: number, s: number): number => crown ? Math.min(0.114, 0.114 - crown * (0.114 - 0.026 - 0.03 * smooth(-0.2, 0.8, s)) + crown * 0.006 * smooth(0.1, -0.62, s) * smooth(0.55, 0.85, Math.abs(c))) : 0.114;
   const strand = (a: number, y: number): number => Math.sin(a * 23 + seed * 5 + 2 * Math.sin(y * 40 + a * 3)) * 0.6 + Math.sin(a * 41 - y * 30 + seed) * 0.4;
   const curls = (a: number, y: number): number => Math.sin(a * 11 + seed * 3 + Math.sin(y * 70 + a * 5) * 2.2) * Math.sin(y * 95 + a * 4 + seed);
-  const out = [surface(34, 14, (u, v) => {
+  /* a known face gets a finer line of hair, so that its brow and temples read without steps */
+  const out = [surface(fine ? 52 : 34, 14, (u, v) => {
     const [c, s] = round(u), low = line(c, s), hi = top(c, s), y = low < hi - 0.003 ? low + (hi - low) * (1 - (1 - v) ** 1.6) : hi - 0.003 * (1 - v);
     /* thick on the crown, thinning to nothing at its lines; where there is no hair the surface lies under the skin */
     const k = low < hi - 0.003 ? smooth(low - 0.001, low + 0.022 - 0.01 * fringe * bell(c, 0, 0.4), y) * (crown ? smooth(hi + 0.002, hi - 0.01, y) : 1) : 0;
@@ -411,6 +412,8 @@ export function beardOf(face: Face, len: number, seed: number, o: BeardStyle = {
     const a = Math.PI * (1.5 + (u - 0.5) * 0.96 * span), c = Math.cos(a), s = Math.sin(a), mid = Math.abs(c), top = -0.07 + 0.072 * smooth(0.5, 0.97, mid) + 0.012 * bell(mid, 0.45, 0.16);
     const bottom = o.chops ? -0.07 - 0.012 * (1 - mid) : -0.1125, y = top + (bottom - top) * Math.min(1, v * 1.25), k = Math.sin(Math.min(1, v * 1.6) * Math.PI / 2) * smooth(1.02, 0.86, mid) * (o.chops ? 1 - 0.6 * smooth(0.7, 1, v) : 1), p = headAt(y, c, s, face, 0.0012 + 0.0155 * th * k * (1 + 0.16 * strand(a, v)));
     const drop = smooth(0.55, 1, v) * len * (1 - 0.75 * mid ** 1.5) * (1 - point * 0.6 * smooth(0, 0.5, mid)), wide = 1 + spread * 0.5 * smooth(0.5, 1, v);
+    /* whiskers keep to the cheek down to the jaw: no gathering under the chin */
+    if (o.chops) return [p[0], p[1] - drop * 0.4, p[2]];
     return [p[0] * (1 - (0.35 - 0.3 * spread) * smooth(0.75, 1, v) - 0.4 * point * smooth(0.6, 1, v)) * wide, p[1] - drop, p[2] + 0.02 * smooth(0.8, 1, v) - spread * 0.012 * smooth(0.6, 1, v)];
   }, (u, v) => 0.85 + 0.2 * strand(u * 3, v), { open: true, ...(o.chops ? { keep: (u: number) => Math.abs(u - 0.5) > 0.2 } : {}) }));
   return out;

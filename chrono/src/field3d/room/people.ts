@@ -624,7 +624,7 @@ function buildFigure(fig: Figure, index: number, twin: number, sits: Sit | null,
     for (const side of [-1, 1]) made(STUFF.skin, () => on(top(ear(side, face)), skin));
     now = STUFF.hair;
     const cut = like?.hair.cut ?? (d.hat === 'wig' ? 'wig' : woman ? 'bun' : d.beard && d.hem !== 'hip' && fig.dress !== 'frockcoat-19c' ? 'long' : 'short');
-    hairOf(cut, face, seed, like ? like.hair : { burn: looks?.burn, bald: looks?.bald, ...styleOf(fig, woman || d.hat === 'wig') }).forEach((g) => on(top(g), hair));
+    hairOf(cut, face, seed, like ? like.hair : { burn: looks?.burn, bald: looks?.bald, ...styleOf(fig, woman || d.hat === 'wig') }, !!like).forEach((g) => on(top(g), hair));
   }
   if (like?.beard) beardOf(face, like.beard.len, seed, like.beard, like.moustache).forEach((g) => on(g, like.beard!.colour ?? hair));
   else if (like?.moustache) on(moustacheOf(face, like.moustache.k ?? 1, seed, like.moustache), hair);

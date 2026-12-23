@@ -226,14 +226,17 @@ export const LIKENESSES: readonly Likeness[] = [
   },
   {
     id: 'alexander-ii', name: 'Александр II', born: 1818, seen: 1866, died: 1881, height: 1.85, stout: 0.15,
-    /* a long face, large eyes, a straight nose; bald over the brow; the whiskers grown down to the great moustache, the chin shaved */
+    /* a long face, large eyes, a straight nose; the hair receding at the temples, combed back; bushy whiskers grown down the cheeks
+       into the great moustache, the chin shaved */
     face: { wide: 1, long: 1.05, jaw: 1.02, chin: 0.25, noseLen: 1.06, hook: 0.1, noseW: 1, lips: 0.95, mouth: 1, eyeSize: 1.08, lid: 0.25, browH: 0.1, browThick: 1, forehead: 0.8, cheek: 0.3 },
-    hair: { colour: 0x6e5a44, grey: 0.25, bald: 0.85, temple: 0.6, crown: 0.35, burn: 1, burnW: 0.5 },
-    beard: { len: 0.02, colour: 0x6e5a44, thick: 1.2, chops: true, span: 1 },
-    moustache: { k: 1.25, droop: 0.35, thick: 1.4 },
+    hair: { colour: 0x5e4a36, grey: 0.15, bald: 0.15, temple: 0.7, volume: 0.75, nape: 0.2, burn: 1, burnW: 0.9 },
+    beard: { len: 0.012, colour: 0x5e4a36, thick: 1.25, chops: true, span: 0.92 },
+    moustache: { k: 1.35, droop: 0.35, thick: 1.45 },
     eyes: 0x5a6a7a,
-    basis: 'Облик по многочисленным фотографиям 1860-х годов; запись фотографии в нашей базе ещё не сверена: высокий, лысеющий, бакенбарды, переходящие в усы.',
-    sources: [{ kind: 'photo', text: 'Фотография в базе проекта не сверена (полоса P, задача P-4): черты по общеизвестной иконографии 1860-х годов, реконструкция', grade: 'U' }],
+    basis: 'По снимку С. Л. Левицкого (визитная карточка, Библиотека Конгресса): высокий лоб с залысинами, волосы назад, пышные бакенбарды, переходящие в усы, бритый подбородок.',
+    sources: [
+      { kind: 'photo', text: 'Alexander II, Emperor of Russia, half-length portrait, seated; photo by Levitskii, St. Petersburg, between 1870 and 1886; Library of Congress, LOT 13255-1, no. 1 [P&P]', url: 'https://www.loc.gov/item/99615678/', grade: 'V' },
+    ],
   },
   {
     id: 'nicholas-ii', name: 'Николай II', born: 1868, seen: 1917, died: 1918, aliases: ['nicholas'], height: 1.7, stout: 0.1,
