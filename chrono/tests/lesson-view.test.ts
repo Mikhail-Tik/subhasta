@@ -2,7 +2,8 @@
    from outside that is not a view is no view. */
 import { describe, expect, it } from 'vitest';
 import { readRoute } from '../src/lesson/route';
-import { describeView, globeViewCode, readView, viewCode, type StopView } from '../src/lesson/view';
+import { thingCode, thingFrom } from '../src/field3d/things';
+import { describeView, globeViewCode, handCode, readHand, readView, viewCode, type StopView } from '../src/lesson/view';
 
 const views: StopView[] = [
   { on: 'globe', view: { lat: 55.5212, lng: 35.8211, km: 420, pitch: 32.5, bearing: 271.3 } },
@@ -39,5 +40,22 @@ describe('a stop\'s recorded view', () => {
     expect(describeView(views[0]!)).toBe('вид над глобусом, 420 км');
     expect(describeView(views[2]!)).toBe('вид с земли, с места человека');
     expect(describeView(views[3]!)).toBe('вид глаза в сцене');
+  });
+});
+
+describe('a field\'s thing in hand on a stop (U-7)', () => {
+  it('is written and read as the ground\'s own code is (field3d/things.ts), so a link from either reads in the other', () => {
+    for (const s of [{ id: 'borodino-musket-1808', hand: false, used: false }, { id: 'borodino-musket-1808', hand: true, used: false }, { id: 'a-b', hand: true, used: true }]) {
+      expect(handCode(s)).toBe(thingCode(s));
+      expect(readHand(thingCode(s))).toEqual(thingFrom(thingCode(s)));
+    }
+    for (const bad of ['', 'Bad Id', 'x,h,h', 'x,z', 'x,h,u,h', 7]) expect(readHand(bad)).toEqual(typeof bad === 'string' ? thingFrom(bad) : null);
+  });
+  it('is kept on a stop, and a broken one is dropped and said so', () => {
+    const at = { kind: 'address', hash: '#ground-borodino-d1812-09-07-1000' };
+    expect(readRoute({ title: 'x', era: 'war-1812', stops: [{ at, hand: 'borodino-musket-1808,h' }] }).route?.stops[0]?.hand).toBe('borodino-musket-1808,h');
+    const bad = readRoute({ title: 'x', era: 'war-1812', stops: [{ at, hand: 'NOT A THING' }] });
+    expect(bad.route?.stops[0]?.hand).toBeUndefined();
+    expect(bad.dropped.join(' ')).toMatch(/вещь/);
   });
 });

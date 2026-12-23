@@ -104,7 +104,9 @@ describe('our ready lesson routes', () => {
           case 'sheet': expect(SHEETS).toContain(l.sheet); break;
           case 'hour': expect(l.time, tag).toMatch(/^([01]\d|2[0-3]):[0-5]\d$/); break;
           case 'thing': {
-            expect(room, `${tag}: a thing on a stop that is no 1:1 room`).not.toBeNull();
+            const field = s.at.kind === 'address' ? placeOfAddress(s.at.hash, ix, routes) : null;
+            if (field?.what === 'field') { expect((ix.pkg.fieldThings ?? []).some((x) => x.id === l.id && x.battleId === field.id), `${tag}: no «${l.id}» on ${field.id}`).toBe(true); break; }
+            expect(room, `${tag}: a thing on a stop that is no 1:1 room or field`).not.toBeNull();
             if (!things.has(room!)) things.set(room!, await thingsOf(room!));
             expect(things.get(room!)!.has(l.id), `${tag}: no «${l.id}» in ${room}`).toBe(true);
             break;
@@ -113,6 +115,16 @@ describe('our ready lesson routes', () => {
           case 'view': break;
         }
       }
+    }
+  });
+
+  it('keep a field\'s thing in hand only for a thing that lies on that field', () => {
+    for (const r of ours) for (const s of r.stops) {
+      if (!s.hand) continue;
+      const p = s.at.kind === 'address' ? placeOfAddress(s.at.hash, ix, routes) : null;
+      const id = s.hand.split(',')[0];
+      expect(p?.what, `${r.id}/${s.id}`).toBe('field');
+      expect((ix.pkg.fieldThings ?? []).some((x) => x.id === id && x.battleId === p!.id), `${r.id}/${s.id}: no «${id}»`).toBe(true);
     }
   });
 

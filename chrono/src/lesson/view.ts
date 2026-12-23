@@ -53,3 +53,17 @@ export function describeView(v: StopView): string {
     case 'room': case 'pilot': return 'вид глаза в сцене';
   }
 }
+
+/* ───────── a field's thing in hand (U-7, on F-25) ───────── */
+
+/** A thing of a field or a town as a stop keeps it: its id, whether it is in the hand, whether its action is done. The same short
+ *  form as field3d/things.ts `thingCode` («borodino-musket-1808», «…,h», «…,u»), read here so the lesson's part needs no part of
+ *  the ground's engine; tests/lesson-view.test.ts holds the two together. */
+export interface HandState { id: string; hand: boolean; used: boolean }
+export function handCode(s: HandState): string { return [s.id, ...(s.hand ? ['h'] : []), ...(s.used ? ['u'] : [])].join(','); }
+export function readHand(code: unknown): HandState | null {
+  if (typeof code !== 'string' || code.length > 80) return null;
+  const [id, ...flags] = code.split(',');
+  if (!id || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || flags.length > 2 || flags.some((f) => f !== 'h' && f !== 'u') || new Set(flags).size !== flags.length) return null;
+  return { id, hand: flags.includes('h'), used: flags.includes('u') };
+}

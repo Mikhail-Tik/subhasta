@@ -12,7 +12,7 @@ import { filmPlace, goStop, placeOfAddress, showLook, type LessonHost } from './
 import { LINK_MAX, packRoute, packedAddress } from './pack';
 import { LIMITS, ROUTE_FORMAT, SHEETS, clip, readRoute, stopsWord, type LessonRoute, type LessonStop, type SheetName, type StopLook } from './route';
 import type { RouteStore } from './store';
-import { describeView, readView, viewCode } from './view';
+import { describeView, handCode, readHand, readView, viewCode } from './view';
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] => {
   const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e;
@@ -193,6 +193,15 @@ export class RouteBuilder {
       sel.insertBefore(things, sheets);
       void ROOM_SCENES[p.id]!().then((scene) => { for (const it of scene.items) things.append(opt(`thing:${it.id}`, it.name)); }, () => things.remove());
     }
+    /* the things laid on a field or a town (F-4): taken up on the ground, as in a 1:1 scene (U-7) */
+    if (p?.what === 'field') {
+      const laid = (this.host.ix.pkg.fieldThings ?? []).filter((x) => x.battleId === p.id);
+      if (laid.length) {
+        const things = el('optgroup'); things.label = 'Вещь на земле: в руки';
+        for (const x of laid) things.append(opt(`thing:${x.id}`, x.name));
+        sel.insertBefore(things, sheets);
+      }
+    }
     if (p?.what === 'field' || p?.what === 'plan') sel.insertBefore(opt('hour', 'Час боя…'), sheets);
     sel.addEventListener('change', () => {
       const v = sel.value; sel.value = '';
@@ -231,17 +240,22 @@ export class RouteBuilder {
   private viewRow(s: LessonStop): HTMLElement {
     const row = el('div', 'cg-lb-view');
     const v = s.view ? readView(s.view) : null;
-    row.append(el('span', '', v ? `Вид записан: ${describeView(v)}` : 'Вид: как место открывается'));
+    const held = s.hand ? readHand(s.hand) : null;
+    const thing = held ? (this.host.ix.pkg.fieldThings ?? []).find((x) => x.id === held.id)?.name ?? held.id : '';
+    row.append(el('span', '', (v ? `Вид записан: ${describeView(v)}` : 'Вид: как место открывается') + (thing ? ` · ${held!.hand ? 'в руках' : 'открыта'}: ${thing}` : '')));
     const take = button('cg-lb-mini', v ? 'Записать заново' : 'Записать вид', 'Запомнить, откуда и куда смотрит камера сейчас: остановка придёт к этому виду');
     take.addEventListener('click', () => {
       const now = this.host.view();
       if (!now) { this.say('Здесь камера своя (фильм, план боя, читальный зал): вид не записывается. Для вида над глобусом — облёт.'); return; }
-      s.view = viewCode(now); this.changed(true);
+      s.view = viewCode(now);
+      const hand = this.host.hand();
+      if (hand) s.hand = handCode(hand); else delete s.hand;
+      this.changed(true);
     });
     row.append(take);
     if (v) {
       const off = button('cg-lb-mini', 'Убрать', 'Остановка откроет место с его собственного вида');
-      off.addEventListener('click', () => { delete s.view; this.changed(true); });
+      off.addEventListener('click', () => { delete s.view; delete s.hand; this.changed(true); });
       row.append(off);
     }
     return row;
@@ -267,6 +281,8 @@ export class RouteBuilder {
     /* the camera's view too, where the place has one of its own: a stop comes back to what the teacher was looking at */
     const view = this.host.view();
     if (view) stop.view = viewCode(view);
+    const hand = this.host.hand();
+    if (hand) stop.hand = handCode(hand);
     this.route.stops.push(stop);
     this.changed(true);
     this.say(`Остановка ${this.route.stops.length} записана: ${describePlace(at, this.host.ix, this.host.routes)}.`);
