@@ -18,6 +18,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **23 Dec 2026: ChronoGlobe — the scene's picture one touch from the film (board A-8, lane A, Claude; code `07314d12`, docs `3247a42b`).**
+  Beside «Подробнее» and «Источники», «Картина к сцене» with a thumbnail of the picture N-6 gave the scene; a touch opens «Картины» on
+  it; a scene without one shows none; a phone keeps the thumbnail alone, clear of «Камера». `ui/sceneart.ts` (the scene's name as the
+  file of pictures writes it), `tests/scene-picture.test.ts` (every picture given to a scene meets a scene of its chapter).
 - **v139 (23 Dec 2026): ChronoGlobe — L-35, the horse of the 1:1 scenes** (codex-opus; code `098531c7`, docs `0f9775ce`). It was put together from balls and
   rods. `field3d/room/horse.ts` makes it one form: the muscles are rounded volumes that run into each other (a smooth union of distances), and the
   skin is laid on that form by rings sent out from its axes, with the form's own slope as the normal. Withers, shoulder, croup, stifle and hock,

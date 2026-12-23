@@ -132,7 +132,7 @@
 - accept: снимки «Березины» и «Малоярославца» до и после на 1920: ярко то, что движется в эти дни; перемотка даёт тот же кадр.
 
 ### A-8 P1 Картина сцены — в одно касание из фильма (часть 2 N-6)
-- status: claimed
+- status: done · 07314d12 (docs 3247a42b)
 - owner: Claude · поток «Вид ChronoGlobe на большом экране» · 2026-12-22 UTC
 - branch: `claude/A-8-scene-picture`
 - files: `chrono/src/main.ts` (общий: несколько строк у «Картин»), `chrono/src/ui/shell.ts`, `chrono/src/ui/pictures.ts`,
