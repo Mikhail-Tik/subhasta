@@ -16,4 +16,10 @@ export const roman = (n: number): string => ROMAN[n] ?? String(n);
 export const tie = (s: string): string =>
   s.replace(/ ([—–])/g, `${NBSP}$1`).replace(/(?<=^|[\s(«„"])([вВкКсСуУоОиИаАяЯ]) /g, `$1${NBSP}`)
     /* an initial never parts from the name: «М. И. Кутузов», «М. Ней» */
-    .replace(/(?<=(?:^|[\s(«„"])[А-ЯЁA-Z]\.) (?=[А-ЯЁA-Z])/g, NBSP);
+    .replace(/(?<=(?:^|[\s(«„"])[А-ЯЁA-Z]\.) (?=[А-ЯЁA-Z])/g, NBSP)
+    /* A-10: an era's mark is one word, «до н. э.», «н. э.» */
+    .replace(/(?<=(?:^|[\s(«„"])до) (?=н\.)/g, NBSP).replace(/(?<=(?:^|[\s(«„"\u00a0])н\.) (?=э\.)/g, NBSP)
+    /* a number keeps its unit and its year's mark: «1812 г.», «1812–1814 гг.», «15,1 см», «27 м», «12 км», «3 кг», «XIX в.», «XVIII вв.» */
+    .replace(/(?<=\d) (?=(?:гг?|см|мм|м|км|кг|т|л)\.?(?![А-Яа-яЁё]))/g, NBSP).replace(/(?<=(?:^|[\s(«„"\u00a0–—-])[IVXL]+) (?=вв?\.)/g, NBSP)
+    /* a sign and its number: «№ 48», «§ 5» */
+    .replace(/([№§]) (?=\d)/g, `$1${NBSP}`);

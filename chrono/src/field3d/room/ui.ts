@@ -7,6 +7,7 @@ import { LENSES, LENS_NAMES } from '../../types/sandbox';
 import type { Horizon, SandboxState } from '../../core/sandbox';
 import { eggsFound, questStep } from '../../core/sandbox';
 import { controlsOf } from '../shared/keys';
+import { tie } from '../../ui/format';
 /* the styles travel inside the scene's script: one file fewer in the preview artifact */
 import css from './room.css?inline';
 
@@ -29,7 +30,8 @@ export interface RoomUiOps {
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
-  if (text) e.textContent = text;
+  /* A-10: a scene's words set as a Russian page sets them (ui/format.ts tie): the data keeps plain spaces */
+  if (text) e.textContent = tie(text);
   return e;
 };
 const button = (cls: string, text: string, label: string, on: () => void): HTMLButtonElement => {
@@ -308,7 +310,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     }
   }
   function flash(text: string) {
-    toast.textContent = text;
+    toast.textContent = tie(text);
     toast.hidden = false;
     toast.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'ease-out' });
     setTimeout(() => { toast.hidden = true; }, 4200);
