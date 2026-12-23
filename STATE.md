@@ -18,6 +18,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **23 Dec 2026: ChronoGlobe — a phone's 1:1 title clear of the switch; a town's place card beside a sheet (board A-11, A-12, lane A, Claude; code `a8052b9c`, docs `bd7cc3a3`).**
+  On a phone the city switch of a 1:1 scene stands at the very top and the scene's title under it (`groundSwitcher.css`, `room.css`),
+  checked at 390×844 in Kronstadt, Maloyaroslavets, Tarutino. In Moscow and Petersburg the place's card moves left of an open sheet
+  at the right and comes back when it is put away (`street.css`). Tests 1723 green, walk clean.
 - **v174 (23 Dec 2026): ChronoGlobe — lane P, fourth pass: six more faces from photographs of the time** (Claude, «Портреты»; code `5fd0e0cc`, docs `db84eada`).
   The albums «Члены Государственной думы» (Sytin, 1913) give Guchkov (third convocation), Shulgin, Konovalov, Skobelev and Chkheidze (fourth): Guchkov's short dark hair
   and full trimmed beard, Shulgin's moustache turned up over a shaven chin, Konovalov shaven and round-faced in glasses (the moustache of the third pass was wrong and is
