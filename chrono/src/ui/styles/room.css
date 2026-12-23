@@ -22,6 +22,7 @@
 .cg-r-life{margin:-.6rem 0 1.3rem;font:400 max(.84rem,12px)/1.5 var(--sans);color:rgba(242,236,225,.62)}
 .cg-r-nowline{margin:0 0 1rem;padding-left:1rem;border-left:2px solid var(--gold);font:500 max(1.08rem,14px)/1.4 var(--serif);color:var(--parchment)}
 .cg-r-text{margin:0 0 .9rem;max-width:44rem;font:400 max(.98rem,13.5px)/1.6 var(--sans);color:rgba(242,236,225,.88)}
+.cg-r-more{margin:-.4rem 0 .9rem;max-width:44rem}.cg-r-more>summary{cursor:pointer;width:max-content;font:600 .78rem/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:rgba(212,175,55,.85);list-style:none}.cg-r-more>summary::-webkit-details-marker{display:none}.cg-r-more>summary::after{content:" +"}.cg-r-more[open]>summary::after{content:" −"}.cg-r-more>p{margin-top:.5rem}
 .cg-r-note{margin:.4rem 0 1rem;font:400 max(.76rem,11px)/1.5 var(--sans);color:rgba(242,236,225,.5)}
 .cg-r-empty{margin:1.6rem 0;font:400 max(.92rem,13px)/1.55 var(--sans);color:rgba(242,236,225,.62)}
 /* a page whose records are being read (core/shelves.ts): one line where the page will stand */

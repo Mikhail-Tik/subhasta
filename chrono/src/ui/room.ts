@@ -23,6 +23,7 @@ import type {
 import { uniformSvg, weaponSvg } from './drawings';
 import { type IndexKind, type Route, hashOf, pinsOf, routeOfHash } from './roomdoor';
 export type { Route } from './roomdoor';
+import { leadOf } from './lead';
 import { lifeText } from './lifetext';
 import { sourceButton } from './source';
 import './styles/room.css';
@@ -346,6 +347,15 @@ export class Room {
     if (sub) h.append(el('p', 'cg-r-sub', sub));
     this.body.append(h);
   }
+  /** a page's first words: a sentence or two at a glance, the rest under «Подробнее» (ui/lead.ts) — the whole text stays */
+  private lead(text: string): HTMLElement[] {
+    const { lead, rest } = leadOf(text);
+    const first = el('p', 'cg-r-text', lead);
+    if (!rest) return [first];
+    const more = el('details', 'cg-r-more');
+    more.append(el('summary', '', 'Подробнее'), el('p', 'cg-r-text', rest));
+    return [first, more];
+  }
   private section(title: string, cls = ''): HTMLElement {
     const s = el('section', `cg-r-sect ${cls}`.trim());
     s.append(el('h2', '', title));
@@ -473,7 +483,7 @@ export class Room {
       plate.append(el('b', '', l.maker), document.createTextNode(` ${sentences(l.title, l.dateLabel, l.medium, l.dimensions ?? '', `${l.collection}${l.inventory ? `, инв. ${l.inventory}` : ''}`)}`));
       this.body.append(plate);
     }
-    this.body.append(el('p', 'cg-r-text', n.context));
+    this.body.append(...this.lead(n.context));
     const src = this.section('Издание');
     src.append(this.source(n.provenance, true));
     /* the people behind the text */
@@ -528,7 +538,7 @@ export class Room {
       acts.append(this.action('Весь путь на глобусе', () => this.act.route(p.stops!.map((s) => s.place.coord))));
     }
     if (acts.childElementCount) this.body.append(acts);
-    this.body.append(el('p', 'cg-r-text', p.role), this.source(p.roleProvenance));
+    this.body.append(...this.lead(p.role), this.source(p.roleProvenance));
     if (p.posts?.length) {
       const s = this.section('Должности и командование');
       for (const q of p.posts) {
@@ -644,7 +654,7 @@ export class Room {
     }
     fig.append(el('figcaption', '', 'Схема по размерам, записанным в источнике; не изображение подлинного предмета.'));
     this.body.append(fig);
-    this.body.append(el('p', 'cg-r-text', w.description));
+    this.body.append(...this.lead(w.description));
     if (w.usedBy) this.body.append(el('p', 'cg-r-text', `Кто им воевал: ${w.usedBy}`));
     const s = this.section(other ? 'Характеристики рядом' : 'Характеристики');
     const table = el('table', 'cg-r-table');
@@ -782,7 +792,7 @@ export class Room {
     const e = this.ix.chronicle.find((x) => x.id === id);
     if (!e) return this.missing();
     this.head(this.dateText(e.date), e.title, e.place?.name);
-    this.body.append(el('p', 'cg-r-text', e.text));
+    this.body.append(...this.lead(e.text));
     for (const sd of e.sides ?? []) {
       const s = this.section(this.side(sd.side));
       if (sd.commanders?.length) s.append(el('p', 'cg-r-text', `Командовали: ${sd.commanders.join(', ')}`));
