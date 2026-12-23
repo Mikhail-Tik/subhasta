@@ -199,6 +199,14 @@ describe('a scene that stands alone is given the way on (F-26)', () => {
     expect(ids('constituent-1918')).toEqual(['brest-1918', 'ipatiev-1918']);
     for (const id of ['ipatiev-1918', 'brest-1918', 'constituent-1918']) expect(of('revolution-1917', id).every((n) => n.far)).toBe(true);
   });
+  it('the two places of 1905 (the Narva Gate, the Navy Yard at Portsmouth) lead to one another, far, over the Atlantic (R-9)', () => {
+    const one = of('revolution-1917', 'bloody-sunday-1905'), two = of('revolution-1917', 'portsmouth-1905');
+    expect(one.map((n) => n.id)).toEqual(['portsmouth-1905']);
+    expect(two.map((n) => n.id)).toEqual(['bloody-sunday-1905']);
+    for (const n of [...one, ...two]) { expect(n.far).toBe(true); expect(n.km).toBeGreaterThan(6450); expect(n.km).toBeLessThan(6580); }
+    expect(neighbourLine(one[0]!)).toMatch(/^Портсмут: мир с Японией · 65\d\d\u00a0км к северо-западу$/);
+    expect(neighbourLine(two[0]!)).toMatch(/^Кровавое воскресенье · 65\d\d\u00a0км к северо-востоку$/);
+  });
   it('the list says «Куда идти дальше» when nothing is near', () => {
     expect(readFileSync(join(__dirname, '..', 'src', 'field3d', 'room', 'ui.ts'), 'utf8')).toMatch(/near\.every\(\(n\) => n\.far\) \? 'Куда идти дальше' : 'Рядом · куда идти дальше'/);
   });
