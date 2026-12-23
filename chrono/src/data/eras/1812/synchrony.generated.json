@@ -2429,6 +2429,45 @@
   ]
  },
  {
+  "id": "joseph-everything-to-do-1809",
+  "chapterId": "finland",
+  "date": {
+   "start": "1809-03-20",
+   "precision": "day"
+  },
+  "regionId": "spain",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Мадрид: король Жозеф пишет, что в Испании «всё надо делать»",
+  "context": "20 марта 1809 года, Мадрид, на другой день после того, как Кульнев вышел на шведский берег. Король Жозеф признаётся брату: он исправляет промахи своих же чиновников, а в казне нет денег.",
+  "excerpt": {
+   "text": "Je passe mon temps à cela. Aujourd’hui, j’ai eu des choses semblables à supporter ou à réparer, je ne désespère de rien; mais il y a tout à faire ici. … on n’était plus habitué à rien, et tout se faisait par habitude: le lendemain succédait à la veille, sans que rien fût prévu.",
+   "lang": "fr",
+   "speaker": "Жозеф Бонапарт",
+   "addressee": "Наполеон I",
+   "translation": {
+    "text": "Я трачу на это всё своё время. Сегодня мне опять пришлось терпеть или исправлять подобное; я ни в чём не отчаиваюсь, но здесь всё надо делать. … люди отвыкли от всего, и всё делалось по привычке: завтра сменяло вчера, и ничего не было предусмотрено.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "joseph-memoires-t6",
+   "citationDetail": "т. 6, с. 79–80: «Jos. à Nap. Madrid, 20 mars 1809» (на полях); о «первой редакции» известия о сдаче Сарагосы и о семи миллионах голландского займа — там же.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Мадрид",
+   "coord": {
+    "lat": 40.4168,
+    "lng": -3.7038
+   }
+  },
+  "people": [
+   "napoleon"
+  ]
+ },
+ {
   "id": "c10-brepols-wagram-1809",
   "chapterId": "finland",
   "date": {

@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 290,
-  "open": 290,
+  "pictures": 293,
+  "open": 293,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 150
+  "original_at_least_2000px": 153
  },
  "pictures": [
   {
@@ -1740,6 +1740,27 @@
    "status": "open"
   },
   {
+   "key": "brown-232869-alexander-i-imperator-russorum",
+   "file": "data/research/v35/pictures/brown-232869-alexander-i-imperator-russorum.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-borga-diet-1809"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:232869/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:232869/full/full/0/default.jpg",
+   "title": "Alexander I, Imperator Russorum",
+   "author": "Boettger (artist); Mollo (publisher)",
+   "year": 1807,
+   "w0": 2350,
+   "h0": 3000,
+   "use": "website",
+   "w": 1253,
+   "h": 1600,
+   "kb": 363,
+   "status": "open"
+  },
+  {
    "key": "brown-233666-gustav-iv-konig-von-schweden",
    "file": "data/research/v35/pictures/brown-233666-gustav-iv-konig-von-schweden.jpg",
    "used": [
@@ -2348,6 +2369,27 @@
    "status": "open"
   },
   {
+   "key": "brown-246361-cosaque-d-urale",
+   "file": "data/research/v35/pictures/brown-246361-cosaque-d-urale.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-kulnev-grisslehamn-1809"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:246361/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:246361/full/full/0/default.jpg",
+   "title": "Cosaque d'Urale",
+   "author": "Vernet, Carle, 1758-1836 (artist); Engelmann, Godefroy, 1788-1839 (lithographer)",
+   "year": 1815,
+   "w0": 3000,
+   "h0": 2461,
+   "use": "website",
+   "w": 1600,
+   "h": 1313,
+   "kb": 403,
+   "status": "open"
+  },
+  {
    "key": "brown-246517-bataille-de-friedland-14-juin-1807",
    "file": "data/research/v35/pictures/brown-246517-bataille-de-friedland-14-juin-1807.jpg",
    "used": [
@@ -2451,6 +2493,26 @@
    "w": 2000,
    "h": 1481,
    "kb": 476,
+   "status": "open"
+  },
+  {
+   "key": "brown-247124-russian-cossack",
+   "file": "data/research/v35/pictures/brown-247124-russian-cossack.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-kulnev-grisslehamn-1809"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:247124/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:247124/full/full/0/default.jpg",
+   "title": "Russian Cossack",
+   "year": 1810,
+   "w0": 3000,
+   "h0": 2221,
+   "use": "website",
+   "w": 1600,
+   "h": 1185,
+   "kb": 343,
    "status": "open"
   },
   {

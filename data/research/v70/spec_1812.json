@@ -3849,5 +3849,50 @@
   "date": "1809",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "Eckersberg's harbour of Copenhagen, 1809, two years after the fleet was taken."
+ },
+ {
+  "key": "brown-246361-cosaque-d-urale",
+  "src": "brown:246361",
+  "for": [
+   "frame-kulnev-grisslehamn-1809"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Ural Cossack",
+   "ru": "Уральский казак"
+  },
+  "date": "1815",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "A Ural Cossack: Kulnev's dismounted Ural Cossacks cleared the Swedes from the wood at Grisslehamn."
+ },
+ {
+  "key": "brown-247124-russian-cossack",
+  "src": "brown:247124",
+  "for": [
+   "frame-kulnev-grisslehamn-1809"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "Russian Cossack",
+   "ru": "Русский казак"
+  },
+  "date": "1810",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "A Russian Cossack, about 1810."
+ },
+ {
+  "key": "brown-232869-alexander-i-imperator-russorum",
+  "src": "brown:232869",
+  "for": [
+   "frame-borga-diet-1809"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Alexander I, Emperor of the Russians",
+   "ru": "Александр I, император всероссийский"
+  },
+  "date": "1807",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Alexander I in a portrait print of 1807, two years before he opened and closed the Diet at Borgå."
  }
 ]

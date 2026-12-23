@@ -6041,5 +6041,85 @@
     "ru": "Копенгагенская гавань"
    }
   }
+ },
+ {
+  "for": [
+   "frame-kulnev-grisslehamn-1809"
+  ],
+  "pic": {
+   "key": "brown-246361-cosaque-d-urale",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:246361/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Vernet, Carle, 1758-1836 (artist); Engelmann, Godefroy, 1788-1839 (lithographer)",
+   "year": 1815,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:246361/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1313,
+   "w0": 3000,
+   "h0": 2461,
+   "date": "1815",
+   "title": "Cosaque d'Urale",
+   "cap": {
+    "en": "Ural Cossack",
+    "ru": "Уральский казак"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-kulnev-grisslehamn-1809"
+  ],
+  "pic": {
+   "key": "brown-247124-russian-cossack",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:247124/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "year": 1810,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:247124/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1185,
+   "w0": 3000,
+   "h0": 2221,
+   "date": "1810",
+   "title": "Russian Cossack",
+   "cap": {
+    "en": "Russian Cossack",
+    "ru": "Русский казак"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-borga-diet-1809"
+  ],
+  "pic": {
+   "key": "brown-232869-alexander-i-imperator-russorum",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:232869/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Boettger (artist); Mollo (publisher)",
+   "year": 1807,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:232869/full/full/0/default.jpg",
+   "w": 1253,
+   "h": 1600,
+   "w0": 2350,
+   "h0": 3000,
+   "date": "1807",
+   "title": "Alexander I, Imperator Russorum",
+   "cap": {
+    "en": "Alexander I, Emperor of the Russians",
+    "ru": "Александр I, император всероссийский"
+   }
+  }
  }
 ]
