@@ -36,10 +36,12 @@ export class Pins {
         el.append(document.createElement('i'), name, count);
         el.addEventListener('click', (e) => { e.stopPropagation(); this.pick(spec.id); });
         el.addEventListener('pointerdown', (e) => e.stopPropagation());
-        this.root.append(el);
-        const u = llToVec(spec.lat, spec.lng), r = el.getBoundingClientRect();
-        return { spec, el, v: new THREE.Vector3(u[0], u[1], u[2]).multiplyScalar(1.002), w: r.width, h: r.height, shown: false, lift: -1 };
+        const u = llToVec(spec.lat, spec.lng);
+        return { spec, el, v: new THREE.Vector3(u[0], u[1], u[2]).multiplyScalar(1.002), w: 0, h: 0, shown: false, lift: -1 };
       });
+      /* all in, then all measured: one layout of the page for the whole set, not one for each pin as it went in (D-43) */
+      this.root.append(...this.pins.map((p) => p.el));
+      for (const pin of this.pins) { const r = pin.el.getBoundingClientRect(); pin.w = r.width; pin.h = r.height; }
     }
     for (const pin of this.pins) pin.el.classList.toggle('cg-pin-active', pin.spec.id === active);
   }
