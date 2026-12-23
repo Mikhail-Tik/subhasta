@@ -14,7 +14,7 @@ import { lessonAct, LESSON_KEYS, type LessonAct } from './keys';
 import { plannedMinutes, readRoute, stopsWord, type LessonRoute, type StopLook } from './route';
 
 import { NOW_KEY } from './wake';
-import { readView } from './view';
+import { readHand, readView } from './view';
 import { Presenter, type PresenterControl } from './presenter';
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] => {
@@ -69,6 +69,7 @@ export class LessonPlayer {
   private want = true;              // the world held (true) or running, as the stop or the teacher last asked
   private applied = false;          // that wish is given to the place now on the screen
   private viewWant = '';            // the stop's recorded view, until the place on the screen has gone to it
+  private handWant = '';            // the stop's thing in hand, after the view
   private placeKey = '';
   private tick = 0;
   private sized: ResizeObserver | null = null;
@@ -175,6 +176,7 @@ export class LessonPlayer {
     this.want = !s.run;
     this.applied = false; this.placeKey = '';
     this.viewWant = s.view ?? '';
+    this.handWant = s.hand ?? '';
     this.showList(false);
     this.draw();
     this.save();
@@ -281,6 +283,8 @@ export class LessonPlayer {
     /* the view the teacher recorded: once the place can take it (a scene that has drawn its rooms, a ground that has come down);
        a place of another kind than the view's (the stop's place changed since) does not take it, and is left as it opens */
     if (this.viewWant && key && !this.free) { const v = readView(this.viewWant); if (!v || this.host.see(v)) this.viewWant = ''; }
+    /* the thing comes after the view: its card brings the eye to it, so a view given after it would take the eye away again */
+    if (this.handWant && !this.viewWant && key && !this.free) { const h = readHand(this.handWant); if (!h || this.host.showHand(h)) this.handWant = ''; }
     const now = held ?? null;
     this.worldB.disabled = now === null;
     this.worldB.textContent = now === null ? 'Мир' : now ? '▶ Пустить мир' : '❚❚ Остановить мир';

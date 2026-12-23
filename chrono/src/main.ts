@@ -1648,7 +1648,12 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     page: (ref) => { quiet(); withRoom((r) => r.go(ref)); },
     glance: (lat, lng) => { if (ground || paris) return; stage.glance(lat, lng); arcs.set({ lat, lng }, [{ lat, lng, color: 'gold' }]); dirty = true; },
     follow: (id) => { if (ground || paris) return; leaveOrCancel(); stage.follow({ kind: 'person', id }); altimeter.set(stage.currentLevel, stage.following); dirty = true; },
-    take: (id) => { if (paris?.kind !== 'room') return false; paris.take(id); paris.hand(); return true; },
+    take: (id) => {
+      if (paris?.kind === 'room') { paris.take(id); paris.hand(); return true; }
+      /* U-7: a thing of the field or the town (F-4, F-25): its card opens and it rises into the hand */
+      if (ground && !pending) return ground.showThing({ id, hand: true, used: false });
+      return false;
+    },
     minutes: (m) => { if (!stage.battle) return false; fieldBar.setMinutes(m); touched(); return true; },
     sheet: (name) => {
       if (name === 'pictures') { const i = pictureViewer ? sceneArtIndex(pictureViewer.pictures, sceneArtShown) : -1; pictureViewer?.open(Math.max(0, i)); return; }
@@ -1687,6 +1692,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       const p = stage.freeSight;
       return p ? { on: 'globe', view: { lat: p.lat, lng: p.lng, km: p.distance, pitch: p.pitch, bearing: p.bearing } } : null;
     },
+    hand: () => (ground && !pending && !filming ? ground.thing : null),
+    showHand: (s) => (ground && !pending && !filming ? ground.showThing(s) : false),
     see: (v) => {
       if (pending) return false;
       switch (v.on) {
