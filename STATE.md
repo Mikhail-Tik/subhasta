@@ -18,6 +18,22 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v124 (23 Dec 2026): ChronoGlobe — B-25…B-28: full first frames at Novgorod, Smolny and Sennaya (schema 2.16)** (Claude, thread
+  «Погружение в сцены 1812 года»; code `6fedf7a3`, `8611a062`, `8dcb28f6`, `1aae5a7e`, `428baa8e`, `d170e522`, `f9d1753c`, docs `d4b9aff3`).
+  - **B-25 Novgorod 1270** (codex-opus's finding): the first frame opens down a market lane — two close rows of stalls facing each other
+    from 8 to 31 m ahead, eight sellers behind their counters, four buyers (a Hanse merchant among them), a water-carrier and a woman with
+    firewood (Lukin 2022, 2024; stalls and people ours). The shared stall's baskets now hold red apples, onions and cabbages, not what
+    read as tomatoes and lemons. Shot: `shots/immersion/novgorod-lane-1920.png`.
+  - **B-26 Petrograd 1917** (codex-opus's finding): the congress hall is full — new street things `sitter` and `stander` (still, faceless
+    people of a crowd, one draw each for hundreds, the coat's colour by its place) on the benches and in the side aisles, and
+    `chandelier` (an electric chandelier, its lamps lit at night and steady) for the three gilt discs; the living delegates now face the
+    presidium (they faced the back wall). Schema 2.16, additive: every scene file and the tests read `2.16`. Shot:
+    `shots/immersion/petrograd-full-1920.png`.
+  - **B-27 Tarutino** (codex-opus's finding): no smoke over the cold kettle before the viewer lays its fire.
+  - **B-28 Dostoevsky 1866**: the July embankment by the eye was empty (`shots/immersion/dostoevsky-first-1920.png`); now an izvozchik's
+    droshky with its horse and driver, a clerk and a woman going to and from Sennaya, a peddler, a water-carrier, a porter, two men at
+    the lane's mouth, a milkmaid, one at the railing (Carrick's photographs at the Met; the novel's «духота, толкотня»; places ours).
+  - Checks: tsc, vitest 1143, pack, walk clean (all four together).
 - **v123 (23 Dec 2026): ChronoGlobe — L-30, Smolensk burns by its records** (codex-opus; code `2bb9a3db`, docs `f7a3ebc8`). The field's words said the town
   burned on 5 (17) August 1812, its ground showed neither flame nor smoke. `data/research/v52/smolensk_1812.json` `blazes`: Rachevka and the
   bridge where the records name them, one seat a quarter inside the wall for "the town burns" (Bogdanovich 1859, t. 1, pp. 263–272), their places
