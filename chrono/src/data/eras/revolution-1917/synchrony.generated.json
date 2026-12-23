@@ -101,6 +101,81 @@
   ]
  },
  {
+  "id": "rev-voice-life-1",
+  "chapterId": "p0-capital",
+  "date": {
+   "start": "1867-08-16",
+   "precision": "day"
+  },
+  "regionId": "r-1",
+  "lens": "everyday",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Маркс: что запекали в лондонский хлеб",
+  "context": "Глава «Рабочий день» первого тома: Маркс пересказывает парламентские доклады 1862–1863 гг. о лондонских пекарнях. Подмастерье начинал месить тесто в 11 вечера и спал тут же, на доске квашни; после докладов пекарни поставили под надзор инспекторов.",
+  "excerpt": {
+   "text": "aber er wusste nicht, dass er in seinem Brode täglich ein gewisses Quantum Menschenschweiss essen muss, getränkt mit Eiterbeulenausleerung, Spinnweb, schwarzen Käfer-Leichnamen und fauler deutscher Hefe, abgesehn von Alaun, Sandstein und sonstigen angenehmen mineralischen Ingredienzen.",
+   "lang": "de",
+   "translation": {
+    "text": "но он не знал, что вместе с хлебом ежедневно съедает некоторое количество человеческого пота, смешанного с гноем из нарывов, паутиной, трупами чёрных жуков и гнилыми немецкими дрожжами, не говоря уже о квасцах, песчанике и прочих приятных минеральных ингредиентах",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "marx-kapital-1867",
+   "citationDetail": "с. 219",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон",
+   "coord": {
+    "lat": 51.5074,
+    "lng": -0.1278
+   }
+  },
+  "people": [
+   "marx"
+  ]
+ },
+ {
+  "id": "rev-voice-life-2",
+  "chapterId": "p0-capital",
+  "date": {
+   "start": "1867-08-16",
+   "precision": "day"
+  },
+  "regionId": "r-1",
+  "lens": "everyday",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Модистка, что шила к балу, умерла от работы",
+  "context": "Июнь 1863 г., Лондон. Двадцатилетняя модистка Мэри Энн Уокли шьёт платья к балу в честь новой принцессы Уэльской. Обычный день таких мастериц — 16½ часа, в сезон — до 30 без перерыва; держатся на хересе, портвейне и кофе. Маркс берёт случай из газет.",
+  "excerpt": {
+   "text": "Mary Anne Walkley hatte 26½ Stunden ohne Unterlass gearbeitet zusammen mit 60 andern Mädchen, je 30 in einem Zimmer, das kaum ⅓ der nöthigen Kubikzoll Luft gewährte, während sie Nachts zwei zu zwei Ein Bett theilten in einem der Sticklöcher, worin Ein Schlafzimmer durch verschiedne Bretterwände abgepfercht ist.",
+   "lang": "de",
+   "translation": {
+    "text": "Мэри Энн Уокли проработала 26½ часов без перерыва вместе с 60 другими девушками, по 30 в комнате, где не было и трети нужного воздуха, а ночью они спали по двое на одной кровати в одной из душных каморок, на которые дощатыми перегородками поделена спальня",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "marx-kapital-1867",
+   "citationDetail": "с. 224",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон",
+   "coord": {
+    "lat": 51.5074,
+    "lng": -0.1278
+   }
+  },
+  "people": [
+   "marx",
+   "mary-anne-walkley"
+  ]
+ },
+ {
   "id": "rev-voice-p0-capital-3",
   "chapterId": "p0-capital",
   "date": {
@@ -245,7 +320,7 @@
    "precision": "day",
    "time": "12:00"
   },
-  "regionId": "r-17",
+  "regionId": "r-18",
   "lens": "everyday",
   "kind": "context",
   "form": "record",
@@ -386,6 +461,96 @@
   ]
  },
  {
+  "id": "rev-voice-life-3",
+  "chapterId": "p1-empire",
+  "date": {
+   "start": "1897-02-09",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Перепись 1897 г.: девять из десяти — деревня",
+  "context": "Первая всеобщая перепись, 28 января (9 февраля) 1897 г. По таблице сословий крестьян — 77,12%, мещан — 10,66, казаков — 2,33, потомственных дворян — 0,97, купцов — 0,22. Статистики сводят крестьян, казаков, инородцев и половину мещан в «сельских».",
+  "excerpt": {
+   "text": "Эта суммированная группа населения может быть названа — сельскою и численность её может быть определена около 90% всей массы населения. Часть мещан, потомственных и личных почётных граждан и купцов можно отнести к лицам городских сословий, количество которых исчисляется приблизительно в 7%.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "census-1897-svod",
+   "citationDetail": "т. 1, с. XIII",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  }
+ },
+ {
+  "id": "rev-voice-life-4",
+  "chapterId": "p1-empire",
+  "date": {
+   "start": "1897-02-09",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Грамотен лишь каждый пятый",
+  "context": "Читать умел примерно каждый пятый подданный, среди женщин — каждая восьмая. В городах грамотных 45,3%, но горожан во всей империи лишь 13,4%, а больше всего их в Петербургской губернии — 67,3% (с. V).",
+  "excerpt": {
+   "text": "Из наличного населения по переписи оказалось грамотных 26.569.585 душ об. пола (21,1%), из них 18.318.812 мужчин (29,3%) и 8.250.773 женщин (13,1%). Отсюда видно, что высота грамотности в России крайне невелика, особенно среди лиц женского пола.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "census-1897-svod",
+   "citationDetail": "т. 1, с. XVI",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  }
+ },
+ {
+  "id": "rev-voice-life-5",
+  "chapterId": "p1-empire",
+  "date": {
+   "start": "1897-02-09",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Семьдесят процентов живут землёй",
+  "context": "Второй том «Общего свода» считает не сословия, а занятия: кто чем кормится. Земледелие — главный источник жизни для 88,3 млн человек, из них садами, огородами, бахчами, табаком и виноградом — лишь 0,6 млн. Империя 1897 г. — страна пашни.",
+  "excerpt": {
+   "text": "Из всего населения Империи 88.294.010 об. п. или 70¼% показали себя существующими от земледелия, как главного занятия, в том числе только 600.099 об. п. от специальных видов обработки земли, как то: садоводства, огородничества, бахчеводства табаководства, виноделия и др.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "census-1897-svod-t2",
+   "citationDetail": "т. 2, с. XLV–XLVI",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  }
+ },
+ {
   "id": "rev-voice-p1-empire-4",
   "chapterId": "p1-empire",
   "date": {
@@ -491,6 +656,81 @@
   ]
  },
  {
+  "id": "rev-voice-life-6",
+  "chapterId": "1-japan",
+  "date": {
+   "start": "1904-05-25",
+   "precision": "day"
+  },
+  "regionId": "r-5",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Порт-Артур в валенках",
+  "context": "Весна 1904 г. Начальник района пишет в приказе от 12 мая, что солдаты, особенно 7-го резервного батальона, ходят в валенках «не по форме», и советует купить шкуры у мясников и выделать. Журналист Ножин объясняет, откуда валенки.",
+  "excerpt": {
+   "text": "As a detail, the men wore felt boots because during the whole siege they had nothing else, because for six years the Fortress had never been supplied with a sufficient quantity of leather boots.",
+   "lang": "en",
+   "translation": {
+    "text": "К слову, солдаты носили валенки потому, что за всю осаду у них ничего другого не было: шесть лет крепость не получала достаточного количества кожаных сапог",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "nozhin-port-arthur-1908",
+   "citationDetail": "с. 48",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Порт-Артур",
+   "coord": {
+    "lat": 38.8121,
+    "lng": 121.242
+   }
+  },
+  "people": [
+   "nozhin"
+  ]
+ },
+ {
+  "id": "rev-voice-life-7",
+  "chapterId": "1-japan",
+  "date": {
+   "start": "1904-11-05",
+   "precision": "day"
+  },
+  "regionId": "r-5",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Цены осаждённой крепости",
+  "context": "Дневник военного инженера полковника Рашевского, осень 1904 г.: холодно, в тонких блиндажах неуютно, еда скверная. По примечанию переводчика, около 10 рублей — английский соверен: курица в Артуре стоит больше фунта стерлингов.",
+  "excerpt": {
+   "text": "A chicken costs 12 roubles, a goose 20, an egg 1, a pound of flour 1, a pound of horseflesh ½ rouble.",
+   "lang": "en",
+   "translation": {
+    "text": "Курица стоит 12 рублей, гусь — 20, яйцо — 1, фунт муки — 1, фунт конины — ½ рубля",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "nozhin-port-arthur-1908",
+   "citationDetail": "с. 214",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Порт-Артур",
+   "coord": {
+    "lat": 38.8121,
+    "lng": 121.242
+   }
+  },
+  "people": [
+   "rashevsky",
+   "nozhin"
+  ]
+ },
+ {
   "id": "rev-voice-2-1905-1",
   "chapterId": "2-1905",
   "date": {
@@ -522,6 +762,39 @@
   "people": [
    "gapon",
    "nicholas-ii"
+  ]
+ },
+ {
+  "id": "rev-voice-life-8",
+  "chapterId": "2-1905",
+  "date": {
+   "start": "1905-01-22",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Петиция: рубль в день и восемь часов",
+  "context": "Петиция рабочих, с которой шли к Зимнему 9 (22) января 1905 г. Просили немного: восьмичасовой день, рубль в день чернорабочим и женщинам, мастерские, где не продувает. Для многих рубль был тогда пределом мечтаний.",
+  "excerpt": {
+   "text": "Незаконны отказались также наши просьбы уменьшить число рабочих часов до 8 в день и устанавливать цены на наши работы вместе с нами и с нашего согласия, рассматривать наши недоразумения с низшей администрацией завода. Увеличить чернорабочим и женщинам плату за их труд до 1 рубля в день, отменить сверхурочные работы",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "krov-voskr-berlin-1905",
+   "citationDetail": "с. 7",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  },
+  "people": [
+   "gapon"
   ]
  },
  {
@@ -617,6 +890,39 @@
   "people": [
    "witte",
    "komura"
+  ]
+ },
+ {
+  "id": "rev-voice-life-9",
+  "chapterId": "2-1905",
+  "date": {
+   "start": "1905-08-30",
+   "precision": "day"
+  },
+  "regionId": "r-6",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Витте: русский студент живёт на 10–20 рублей",
+  "context": "Летом 1905 г. Витте в Америке на мирных переговорах. Его поражает, что студенты служат официантами в гостиницах за 100 долларов, «около 200 рублей», в месяц. Русские студенты, пишет он, голодают, но лакеями не пошли бы.",
+  "excerpt": {
+   "text": "Эта черта американской жизни меня очень удивляла, так как, не говоря уже о том, что по нашим нравам ничего подобного в России быть не может, несмотря на то, что наши бедные студенты голодают, живя иногда на 10—20 руб. в месяц; они тем не менее были бы шокированы, если бы им предложили служить за столом в виде лакея",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "witte-1923",
+   "citationDetail": "т. 1, с. 351",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Портсмут (США)",
+   "coord": {
+    "lat": 43.0718,
+    "lng": -70.7626
+   }
+  },
+  "people": [
+   "witte"
   ]
  },
  {
@@ -792,7 +1098,7 @@
    "start": "1906-11-22",
    "precision": "day"
   },
-  "regionId": "r-18",
+  "regionId": "r-19",
   "lens": "everyday",
   "kind": "context",
   "form": "record",
@@ -843,6 +1149,39 @@
   "people": [
    "kokovtsov",
    "stolypin"
+  ]
+ },
+ {
+  "id": "rev-voice-life-10",
+  "chapterId": "3-duma",
+  "date": {
+   "start": "1912-03-13",
+   "precision": "day"
+  },
+  "regionId": "r-8",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Ленские прииски: сапоги по талонам",
+  "context": "Докладная записка рабочих Александро-Невского прииска сенатору Манухину. Большинство здесь получало 36–45 руб. в месяц (с. XVIII), так что пара сапог — треть месячного заработка, и в лавке товарищества она дороже, чем в амбаре.",
+  "excerpt": {
+   "text": "Из амбаров нам выдавали неохотно, часто говорилось, что в амбаре такого товара нет, и посылали покупать в магазин, по более дорогой цене; например, в амбаре сапоги 11 р. 75 к. 14-вершковые, а в магазине 12 р. 50 к., табак 45 коп. за ¼ ф., а в магазине 49 коп. и т. д.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "lena-1925",
+   "citationDetail": "с. 19",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Бодайбо, Ленские прииски",
+   "coord": {
+    "lat": 57.8506,
+    "lng": 114.1933
+   }
+  },
+  "people": [
+   "manukhin"
   ]
  },
  {
@@ -905,6 +1244,74 @@
   }
  },
  {
+  "id": "rev-voice-life-11",
+  "chapterId": "3-duma",
+  "date": {
+   "start": "1914-01-01",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Империал, полуимпериал и «кредитки»",
+  "context": "Путеводитель Бедекера 1914 г. объясняет иностранцу деньги, какими их сделала реформа Витте 1897 г.: золото в 5, 7½, 10 и 15 рублей, серебро и медь, бумажные кредитные билеты. Рубль — около 2 шиллингов, доллар — 2 рубля.",
+  "excerpt": {
+   "text": "The gold coins are pieces of 5, 7½, 10, and 15 rb. The pieces of 15 and 7½ rb., known as imperials and half-imperials, are scarce. The old imperials and half-imperials still occasionally met with have the same value as the current coins of these names, though nominally worth only 10 and 5 rb.",
+   "lang": "en",
+   "translation": {
+    "text": "Золотые монеты — в 5, 7½, 10 и 15 руб. Монеты в 15 и 7½ руб., известные как империалы и полуимпериалы, редки. Старые империалы и полуимпериалы, ещё изредка встречающиеся, стоят столько же, сколько нынешние монеты с этими названиями, хотя по номиналу — лишь 10 и 5 руб.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "baedeker-russia-1914",
+   "citationDetail": "с. xiv",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  }
+ },
+ {
+  "id": "rev-voice-life-12",
+  "chapterId": "3-duma",
+  "date": {
+   "start": "1914-01-01",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Обед за полтинник, комната за 20 рублей",
+  "context": "Бедекер о ценах накануне войны: завтрак в первоклассном ресторане — 1–1½ руб., обед — 1½–2½, чаевые — 10% и не меньше 30 коп.; меблированная комната — 20–30 руб. в месяц, дворнику за ночное открывание двери — гривенник.",
+  "excerpt": {
+   "text": "In Restaurants of the Second Class it is possible to have a good midday meal for 50-75 copecks.",
+   "lang": "en",
+   "translation": {
+    "text": "В ресторанах второго разряда можно хорошо пообедать днём за 50–75 копеек",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "baedeker-russia-1914",
+   "citationDetail": "с. xxvii",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  }
+ },
+ {
   "id": "rev-voice-4-war-1",
   "chapterId": "4-war",
   "date": {
@@ -943,6 +1350,36 @@
   ]
  },
  {
+  "id": "rev-voice-life-13",
+  "chapterId": "4-war",
+  "date": {
+   "start": "1915-12-01",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Марки и боны вместо меди и серебра",
+  "context": "Война съедает разменную монету: к концу 1915 г. казна выпускает бумажные боны и марки от копейки до полтинника. Рублёвые кредитки Госбанк печатает целыми сериями под одним номером, а в 1916 г. — на тонкой бумаге и худшей краской.",
+  "excerpt": {
+   "text": "Для борьбы с недостатком мелких денег в конце 1915 года оказался необходимым выпуск мелких разменных бон и марок достоинством от 50 коп. и до 1 копейки, которые должны были заполнить образовавшуюся недостачу мелкой монеты. Выпуск этих бон был произведен на одинаковых основаниях с разменной монетой—за счет Казначейства.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "nashe-1926",
+   "citationDetail": "с. 46",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Петроград",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  }
+ },
+ {
   "id": "rev-voice-4-war-2",
   "chapterId": "4-war",
   "date": {
@@ -976,6 +1413,40 @@
   ]
  },
  {
+  "id": "rev-voice-life-14",
+  "chapterId": "4-war",
+  "date": {
+   "start": "1916-01-15",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "«Всё подорожало»: обувь и одежда",
+  "context": "Доклад Федорова Петроградской думе: на хлеб и мясо есть хоть какой-то контроль, а на обувь, одежду, посуду, табак торговцы ставят цены сами. Заработок, если и вырос, то у немногих квалифицированных рабочих; хуже всех чернорабочим и женщинам.",
+  "excerpt": {
+   "text": "Наконец, в области цен на товары, не относимые, обыкновенно, к предметам первой необходимости, но составляющие очень большую долю в бюджете обывателя среднего достатка, царит уже настоящая вакханалия; торговцы … обуви, одежды, хозяйственных принадлежностей, посуды, табаку, папирос … просто напросто переоценили все имевшиеся у них запасы",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "fedorov-1916",
+   "citationDetail": "с. 37",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  },
+  "people": [
+   "fedorov-mp",
+   "gvozdev"
+  ]
+ },
+ {
   "id": "rev-4-war-6-life",
   "chapterId": "4-war",
   "date": {
@@ -1000,6 +1471,39 @@
     "lng": 30.3297
    }
   }
+ },
+ {
+  "id": "rev-voice-life-15",
+  "chapterId": "4-war",
+  "date": {
+   "start": "1916-04-21",
+   "precision": "day"
+  },
+  "regionId": "r-17",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Полфунта мяса для солдата",
+  "context": "Ставка в Могилёве, апрель 1916 г. Интендантство хочет урезать солдату мясную порцию до полуфунта; генерал Пустовойтенко спорит. Записывает Михаил Лемке, служивший в Ставке.",
+  "excerpt": {
+   "text": "Пустовойтенко горячо спорил с полевым интендантом Егорьевым о невозможности уменьшить мясную порцию солдат до полфунта; тот находит, что это возможно. Как он плохо знает психологию нашего солдата. Последний готов на всё, по крайней мере, на очень многое, но требует одного — обильной еды.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "lemke-1920",
+   "citationDetail": "с. 723",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Могилёв, Ставка",
+   "coord": {
+    "lat": 53.9007,
+    "lng": 30.3314
+   }
+  },
+  "people": [
+   "lemke"
+  ]
  },
  {
   "id": "rev-voice-4-war-3",
@@ -1070,6 +1574,39 @@
   ]
  },
  {
+  "id": "rev-voice-life-16",
+  "chapterId": "5-february",
+  "date": {
+   "start": "1917-03-01",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Хлебные карточки «ударили по нервам»",
+  "context": "За неделю до восстания власти решают ввести в Петрограде карточки на хлеб. Через три дня у лавок толпы женщин, ещё через день громят булочные. Троцкий, сам тогда в Нью-Йорке, пишет об этом в истории революции, 1931 г.",
+  "excerpt": {
+   "text": "16-го власти решили ввести в Петрограде карточки на хлеб. Это новшество ударило по нервам. 19-го возле продовольственных лавок скопилось много народу, особенно женщин, все требовали хлеба. Через день в некоторых частях города произошёл разгром булочных.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "trotsky-history-1-1931",
+   "citationDetail": "т. 1, с. 65",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Петроград",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  },
+  "people": [
+   "trotsky"
+  ]
+ },
+ {
   "id": "rev-voice-5-february-1",
   "chapterId": "5-february",
   "date": {
@@ -1104,6 +1641,40 @@
   },
   "people": [
    "buchanan"
+  ]
+ },
+ {
+  "id": "rev-voice-life-17",
+  "chapterId": "5-february",
+  "date": {
+   "start": "1917-03-11",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Гиппиус: «молчаливые хвосты»",
+  "context": "Воскресенье, 26 февраля (11 марта) 1917 г. Зинаида Гиппиус записывает день у себя на Сергиевской: газеты не вышли, на стенах — угроза командующего округом Хабалова. Город стоит в очередях за хлебом.",
+  "excerpt": {
+   "text": "Сегодня с утра вывешено объявление Хабалова, что „беспорядки будут подавляться вооружённой силой“. На объявление никто не смотрит. Взглянуть — и мимо. У лавок стоят молчаливые хвосты. Морозно и светло.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "gippius-1929",
+   "citationDetail": "с. 77",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград, Сергиевская улица",
+   "coord": {
+    "lat": 59.9456,
+    "lng": 30.354
+   }
+  },
+  "people": [
+   "gippius",
+   "khabalov"
   ]
  },
  {
@@ -1208,6 +1779,39 @@
   ]
  },
  {
+  "id": "rev-voice-life-18",
+  "chapterId": "6-train",
+  "date": {
+   "start": "1917-03-20",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Паёк Петросовета: фунт и полтора",
+  "context": "Весна 1917 г. Единственная продовольственная мера Петроградского совета — твёрдый паёк хлеба: полтора фунта (около 600 г) тем, кто занят физическим трудом, фунт (410 г) — остальным. Через полгода, по Риду, паёк упадёт до четверти фунта.",
+  "excerpt": {
+   "text": "Единственная практическая мера, которую провёл Петроградский совет в области продовольствия, состояла в ограничении потребителя твёрдым пайком: полтора фунта для лиц физического труда, фунт — для остальных.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "trotsky-history-1-1931",
+   "citationDetail": "т. 1, с. 270",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Петроград",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  },
+  "people": [
+   "trotsky"
+  ]
+ },
+ {
   "id": "rev-voice-6-train-1",
   "chapterId": "6-train",
   "date": {
@@ -1248,7 +1852,7 @@
    "start": "1917-04-08",
    "precision": "day"
   },
-  "regionId": "r-19",
+  "regionId": "r-20",
   "lens": "everyday",
   "kind": "context",
   "form": "record",
@@ -1365,6 +1969,106 @@
   ]
  },
  {
+  "id": "rev-voice-life-19",
+  "chapterId": "6-train",
+  "date": {
+   "start": "1917-05-18",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Посудомойка — 175 рублей, учительница — 120",
+  "context": "Ариадна Тыркова, кадетка и противница социалистов, о лете 1917 г.: в петроградских городских больницах жалованье судомоек выросло с 15 руб. на всём готовом до 175, а учительница пансиона получает 120 и живёт на свои. Угольщики берут до 80 руб. в день.",
+  "excerpt": {
+   "text": "in Petrograd the scullery-maids in the municipal hospitals, who had hitherto received board and lodging and 15 roubles a month wages, now began to get 175 roubles, while a boarding-school mistress got 120 roubles and had to keep herself.",
+   "lang": "en",
+   "translation": {
+    "text": "в Петрограде судомойки городских больниц, получавшие прежде стол, квартиру и 15 рублей в месяц, стали получать 175 рублей, а учительница пансиона — 120 рублей и должна была содержать себя сама",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "tyrkova-1919",
+   "citationDetail": "с. 118",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  },
+  "people": [
+   "tyrkova-williams"
+  ]
+ },
+ {
+  "id": "rev-voice-life-20",
+  "chapterId": "6-train",
+  "date": {
+   "start": "1917-08-26",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Фуражка на затылке и подсолнухи",
+  "context": "13 (26) августа 1917 г. Гиппиус возвращается с юга и не узнаёт летний Петроград: по улицам слоняются солдаты запасных полков, белого хлеба нет, семья сразу садится «почти на голодный паёк».",
+  "excerpt": {
+   "text": "Кучами шатаются праздные солдаты, плюя подсолнухи. Спят днём в Таврическом саду. Фуражка на затылке. Глаза тупые и скучающие. … Наш „быт“ сводится к заботе о „хлебе насущном“. После юга мы сразу перешли почти на голодный паёк. О белом хлебе забыли и думать.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "gippius-1929",
+   "citationDetail": "с. 160–161",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград, Таврический сад",
+   "coord": {
+    "lat": 59.946,
+    "lng": 30.372
+   }
+  },
+  "people": [
+   "gippius"
+  ]
+ },
+ {
+  "id": "rev-voice-life-21",
+  "chapterId": "6-train",
+  "date": {
+   "start": "1917-09-04",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "«Думки» в 250 и 1000 рублей и «керенки»",
+  "context": "Временное правительство за восемь месяцев выпускает почти столько же денег, сколько царское за два с половиной года войны. Рубль, стоивший к Февралю около 27 довоенных копеек, к 1 ноября 1917 г. стоит 6–7. Отсюда крупные «думки» и дешёвые в печати «керенки».",
+  "excerpt": {
+   "text": "Временное Правительство прибегло к выпуску билетов крупного достоинства (в 250 и 1.000 руб.), носивших изображение Государственной Думы и получивших поэтому название «думских». … К этому же периоду относится выпуск казначейских знаков достоинством в 20 и 40 руб. (прозванных «керенками»)",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "nashe-1926",
+   "citationDetail": "с. 11",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Петроград",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  }
+ },
+ {
   "id": "rev-voice-6-train-4",
   "chapterId": "6-train",
   "date": {
@@ -1397,6 +2101,43 @@
    "trotsky",
    "kerensky",
    "chkheidze"
+  ]
+ },
+ {
+  "id": "rev-voice-life-22",
+  "chapterId": "7-october",
+  "date": {
+   "start": "1917-10-15",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Пара ботинок — три месячных жалованья",
+  "context": "Петроград осенью 1917 г. глазами Джона Рида: хлебный паёк упал с полутора фунтов до четверти, свечи по 40 центов, свет дают с шести до полуночи. Прислуга, которой платили гроши, теперь отказывается стоять в очередях.",
+  "excerpt": {
+   "text": "A pair of shoes cost more than a hundred rubles, and as wages averaged about thirty-five rubles a month the servants refused to stand in queue and wear out their shoes.",
+   "lang": "en",
+   "translation": {
+    "text": "Пара ботинок стоила больше ста рублей, а жалованье в среднем было около тридцати пяти рублей в месяц, и прислуга отказывалась стоять в очередях и стаптывать обувь",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "reed-1919",
+   "citationDetail": "с. 13",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  },
+  "people": [
+   "reed"
   ]
  },
  {
@@ -1568,6 +2309,113 @@
   ]
  },
  {
+  "id": "rev-voice-life-23",
+  "chapterId": "7-october",
+  "date": {
+   "start": "1917-11-08",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Чёрный хлеб: 2½ копейки — 12 копеек",
+  "context": "Таблицы Московской думы и министерства труда в «Новой жизни» 26 октября (8 ноября) 1917 г.: фунт чёрного хлеба с августа 1914 по август 1917 г. подорожал с 2½ до 12 коп., говядины — с 22 коп. до 1 р. 10 к. Слесарь получал 0,90–2 руб. в день, теперь 9.",
+  "excerpt": {
+   "text": "On an average, food increased in price 556 per cent, or 51 per cent more than wages.",
+   "lang": "en",
+   "translation": {
+    "text": "В среднем продовольствие подорожало на 556 процентов, то есть на 51 процент больше, чем выросла заработная плата",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "reed-1919",
+   "citationDetail": "с. 315",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7558,
+    "lng": 37.6173
+   }
+  },
+  "people": [
+   "reed"
+  ]
+ },
+ {
+  "id": "rev-voice-life-24",
+  "chapterId": "7-october",
+  "date": {
+   "start": "1917-12-01",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Жалованье наркома — 500 рублей",
+  "context": "18 ноября (1 декабря) 1917 г. Совнарком по проекту Ленина ставит потолок себе самому: 500 руб. в месяц и по 100 на каждого неработоспособного члена семьи, не больше комнаты на человека. Для сравнения: пара ботинок тогда — за сто рублей.",
+  "excerpt": {
+   "text": "назначить предельное жалованье народным комиссарам в 500 руб. в месяц бессемейным и прибавку в 100 руб. на каждого неработоспособного члена семьи; квартиры допускаются не свыше одной комнаты на каждого члена семьи",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "decrees-1",
+   "citationDetail": "с. 108",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Смольный",
+   "coord": {
+    "lat": 59.9486,
+    "lng": 30.3955
+   }
+  },
+  "people": [
+   "lenin"
+  ]
+ },
+ {
+  "id": "rev-voice-life-25",
+  "chapterId": "8-brest",
+  "date": {
+   "start": "1918-01-15",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Сено по рублю за фунт",
+  "context": "Зима 1917–1918 гг. в Петрограде по воспоминаниям Ариадны Тырковой: снег никто не убирает, сугробы выше человеческого роста, фонарей мало. Лошадей нечем кормить, павшие лежат по нескольку дней даже на Невском.",
+  "excerpt": {
+   "text": "the half-starved horses climbed with difficulty over the snow-hills (hay was selling at about a rouble per pound), falling sometimes and dying from exhaustion.",
+   "lang": "en",
+   "translation": {
+    "text": "полуголодные лошади с трудом взбирались на снежные горы (сено продавали примерно по рублю за фунт), иногда падали и издыхали от изнеможения",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "tyrkova-1919",
+   "citationDetail": "с. 438",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  },
+  "people": [
+   "tyrkova-williams"
+  ]
+ },
+ {
   "id": "rev-voice-8-brest-2",
   "chapterId": "8-brest",
   "date": {
@@ -1663,6 +2511,39 @@
   },
   "people": [
    "blok"
+  ]
+ },
+ {
+  "id": "rev-voice-life-26",
+  "chapterId": "8-brest",
+  "date": {
+   "start": "1918-01-31",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Паёк: четверть фунта, с 21 января — полфунта",
+  "context": "Январь 1918 г., Петроград. Совнарком извещает: хлебный паёк поднимут вдвое, до полуфунта (около 200 г) в день, но «по техническим условиям» только с 21 января; пока выдают по четверти фунта — около 100 г хлеба на человека.",
+  "excerpt": {
+   "text": "По техническим условиям хлебный паёк может быть увеличен до полуфунта только с 21 января. 19 и 20 января будет выдано по-старому, т. е. по четверть фунта.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "decrees-1",
+   "citationDetail": "с. 369",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  },
+  "people": [
+   "lenin"
   ]
  },
  {
@@ -1872,6 +2753,40 @@
   }
  },
  {
+  "id": "rev-voice-life-27",
+  "chapterId": "9-yekaterinburg",
+  "date": {
+   "start": "1918-04-23",
+   "precision": "day"
+  },
+  "regionId": "r-14",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Пять рублей при Временном, сто пятьдесят при Советах",
+  "context": "Тобольск, 23 апреля 1918 г. Комиссар Яковлев приехал за царской семьёй и сначала говорит с солдатами охраны о деньгах. Показание очевидца Мунделя — в материалах следователя Соколова.",
+  "excerpt": {
+   "text": "Он всячески подчеркивал, что Временное Правительство не заботилось о них: солдаты получали 5 рублей в месяц, а советская власть платит солдатам уже давно 150 рублей; он говорил, что они получали грошевые суточные (50 копеек), а он им привёз и выдаст по 3 рубля.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 40",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Тобольск, губернаторский дом",
+   "coord": {
+    "lat": 58.1981,
+    "lng": 68.2645
+   }
+  },
+  "people": [
+   "yakovlev-myachin",
+   "mundel"
+  ]
+ },
+ {
   "id": "rev-voice-9-yekaterinburg-1",
   "chapterId": "9-yekaterinburg",
   "date": {
@@ -1905,6 +2820,40 @@
    "olga-nikolaevna",
    "tatiana-nikolaevna",
    "anastasia-nikolaevna"
+  ]
+ },
+ {
+  "id": "rev-voice-life-28",
+  "chapterId": "9-yekaterinburg",
+  "date": {
+   "start": "1918-05-01",
+   "precision": "day"
+  },
+  "regionId": "r-15",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Охрана Ипатьевского дома: 400 рублей в месяц",
+  "context": "Екатеринбург, май 1918 г. Рабочий Злоказовской фабрики Анатолий Якимов, сам служивший в охране, рассказывает следствию, зачем товарищи шли в «дом особого назначения» к коменданту Авдееву.",
+  "excerpt": {
+   "text": "Главная цель у них, как я думаю, была в деньгах. За пребывание в доме особого назначения они получали особое содержание из расчёта 400 рублей в месяц, за вычетом кормовых. Кроме того, они и на фабрике получали жалованье, как состоящие в фабричном комитете или деловом совете.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 125",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Екатеринбург, дом Ипатьева",
+   "coord": {
+    "lat": 56.8442,
+    "lng": 60.6091
+   }
+  },
+  "people": [
+   "yakimov-anatoly",
+   "avdeev"
   ]
  },
  {
@@ -2198,6 +3147,66 @@
   "people": [
    "bukharin"
   ]
+ },
+ {
+  "id": "rev-voice-life-29",
+  "chapterId": "e1-after",
+  "date": {
+   "start": "1921-11-03",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Десять тысяч рублей — один рубль",
+  "context": "НЭП: бумажный рубль-совзнак обесценивается быстрее, чем его успевают печатать. Декрет 3 ноября 1921 г. отбрасывает четыре нуля, но люди и после обмена зовут сто новых рублей «миллионом». В 1922 г. считают уже в «золотых рублях».",
+  "excerpt": {
+   "text": "При первой деноминации, осуществленной на основании декрета СНК от 3 ноября 1921 г., были выпущены денежные знаки образца 1922 г., при чем 10.000 руб. денежными знаками прежних образцов были приравнены одному рублю новыми денежными знаками.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "nashe-1926",
+   "citationDetail": "с. 22",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7558,
+    "lng": 37.6173
+   }
+  }
+ },
+ {
+  "id": "rev-voice-life-30",
+  "chapterId": "e1-after",
+  "date": {
+   "start": "1922-11-27",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Червонец: банкнота на золоте",
+  "context": "Рядом с падающим совзнаком «оборот начал считать на золотые рубли» — но монеты не было. Её заменили банкноты Госбанка по декрету СНК 11 октября 1922 г.: червонец приравнен к 1 золотнику 78,24 доли чистого золота, как прежние 10 рублей.",
+  "excerpt": {
+   "text": "Банковые билеты выпускаются в купюрах в 1,3,5, 10,25 и 50 червонцев. Червонец приравнивается 1 зол. 78,24 доли чистого золота. Начало размена банковых билетов на золото должно быть установлено в дальнейшем особым правительственным актом.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "nashe-1926",
+   "citationDetail": "с. 25",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7558,
+    "lng": 37.6173
+   }
+  }
  },
  {
   "id": "rev-voice-e1-after-4",

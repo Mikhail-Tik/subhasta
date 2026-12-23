@@ -110,6 +110,16 @@
   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, где его нет — лист копии (номер изображения page/nN)."
  },
  {
+  "id": "census-1897-svod-t2",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Центральный статистический комитет МВД (ред. Н. А. Тройницкий)",
+  "title": "Общий свод по Империи результатов разработки данных Первой всеобщей переписи населения, произведенной 28 января 1897 года. Т. 2. СПб., 1905",
+  "year": 1905,
+  "url": "https://archive.org/details/obschijsvodpoimperiirezultatovrazrabotk19",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, где его нет — лист копии (номер изображения page/nN). Вводный обзор тома — римская пагинация."
+ },
+ {
   "id": "chemulpo-sytin-1904",
   "sourceType": "literary_work",
   "authorOrInstitution": "Т-во И. Д. Сытина",
@@ -180,6 +190,16 @@
   "note": "Копия Digital Library of India в Internet Archive; текст по _djvu.txt, страница — по колонтитулу в тексте."
  },
  {
+  "id": "deyateli-sssr-1989",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Энциклопедический словарь Гранат; ред. репринта — изд-во «Советская энциклопедия»",
+  "title": "Деятели СССР и революционного движения России. Энциклопедический словарь Гранат. М.: Советская энциклопедия, 1989 (репринт т. 40–41 Словаря Гранат, 1925–1927, с примечаниями редакции на полях)",
+  "year": 1989,
+  "url": "https://archive.org/details/deyateli_sssr_i_revolyutsionnogo_dvizheniya_rossii",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по печатному номеру репринта (page_numbers.json), одна страница репринта = два столбца Гранат. Автобиографии (Бухарин, Крупская) — V; биографии, написанные другими (А. И. Ульянова-Елизарова о Ленине, Г. Свердлов о Свердлове — V как свидетельства близких; И. Товстуха о Сталине, В. Невский о Троцком — S), и поля редакции 1989 г. с годами смерти — S. Даты до 1918 г. в тексте — по старому стилю."
+ },
+ {
   "id": "diterikhs-1922",
   "sourceType": "memoir",
   "authorOrInstitution": "М. К. Дитерихс",
@@ -208,6 +228,16 @@
   "url": "https://archive.org/details/revoltofpotemkin00feld",
   "host": "facsimile",
   "note": "Очевидец: студент из Одессы, поднявшийся на борт 15 (28) июня 1905 г.; рассказ о самом бунте 14 (27) июня — со слов матросов, остатки мяса видел сам (сноска на с. 33). Изображение листа = текстовый лист − 1 (с. 33 — n42, с. 34 — n43). Перевод на русский — редакции."
+ },
+ {
+  "id": "gapon-1918",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Г. А. Гапон (предисловие издателя)",
+  "title": "Записки Георгия Гапона (Очерк рабочего движения в России 1900-х годов). М.: тип. Вильде, 1918",
+  "year": 1918,
+  "url": "https://archive.org/details/gapongazapiskigeorgijagaponam191864",
+  "host": "facsimile",
+  "note": "Перевод воспоминаний, проданных Гапоном журналу «Strand Magazine»; текст Гапона — V, предисловие издателя 1918 г. — S. Предисловие без печатных номеров — ссылка по листу копии."
  },
  {
   "id": "genkina-1969",
@@ -248,6 +278,26 @@
   "url": "https://archive.org/details/gurevichljanarodnoedvizhenievpeterburg88",
   "host": "facsimile",
   "note": "Очерк современницы, составленный в 1905 г. по свидетельствам участников; отметка S. Страницы по колонтитулу, с. 61 сверена по изображению n66."
+ },
+ {
+  "id": "izgoev-1912",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "А. С. Изгоев",
+  "title": "П. А. Столыпин. Очерк жизни и деятельности. М., 1912",
+  "year": 1912,
+  "url": "https://archive.org/details/1912_20241230",
+  "host": "facsimile",
+  "note": "Очерк публициста-современника по опубликованным данным; отметка S. Файлы копии названы по автору, читались через их имя; страницы — по колонтитулу. В распознанном тексте с. 7 год назначения в Саратов прочитан как «1908»; верный 1903 — по А. П. Столыпину (л. 11)."
+ },
+ {
+  "id": "kautsky-engels-1899",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "K. Kautsky; transl. May Wood Simons",
+  "title": "Frederick Engels: His Life, His Work and His Writings. Chicago: Charles H. Kerr & Company, 1899",
+  "year": 1899,
+  "url": "https://archive.org/details/frederickengelsh00kaut",
+  "host": "facsimile",
+  "note": "Очерк Каутского 1887 г. с вступлением 1895 г. о смерти Энгельса; отметка S. Вступление без печатных номеров — по листу копии."
  },
  {
   "id": "kokovtsov-1933-t1",
@@ -390,6 +440,16 @@
   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, где его нет — лист копии (номер изображения page/nN). Научная биография: отметка S."
  },
  {
+  "id": "nashe-1926",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Валютное управление Народного комиссариата финансов СССР",
+  "title": "Наше денежное обращение: сборник материалов по истории денежного обращения в 1914–1925 гг. М., 1926",
+  "year": 1926,
+  "url": "https://archive.org/details/nashedenezhnoeobrascheniesbornikmateria625",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, где его нет — лист копии (номер изображения page/nN). Официальный сборник материалов и таблиц ведомства; изложение событий 1914–1922 гг. задним числом — отметка S."
+ },
+ {
   "id": "new-policies-1921",
   "sourceType": "archival_doc",
   "authorOrInstitution": "N. Lenin, N. Bukharin, S. J. Rutgers",
@@ -450,6 +510,16 @@
   "note": "Английский перевод Ф. А. Холта; французский т. 2 (larussiedestsarspendantlagrandeguerret72) не сверен — его распознанный текст испорчен."
  },
  {
+  "id": "paleologue-rasputin-1923",
+  "sourceType": "memoir",
+  "authorOrInstitution": "М. Палеолог; пер. Ф. Ге, предисл. П. С. Когана",
+  "title": "Распутин: воспоминания. М., 1923",
+  "year": 1923,
+  "url": "https://archive.org/details/paleologmrasputinvospominanijam19260",
+  "host": "facsimile",
+  "note": "Посол Франции пересказывает биографию Распутина с чужих слов — отметка S. У листов без печатного номера ссылка по листу копии."
+ },
+ {
   "id": "pereselenie-1911",
   "sourceType": "archival_doc",
   "authorOrInstitution": "Переселенческое управление",
@@ -468,6 +538,16 @@
   "url": "https://archive.org/details/pereseleniezauralv1913goduspravochnajak58",
   "host": "facsimile",
   "note": "Постраничная копия Internet Archive; страницы — по колонтитулу (page_numbers.json), где его нет — лист копии."
+ },
+ {
+  "id": "polit-deyateli-1917-1993",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Научное изд-во «Большая Российская энциклопедия»",
+  "title": "Политические деятели России 1917. Биографический словарь. М.: Большая Российская энциклопедия, 1993",
+  "year": 1993,
+  "url": "https://archive.org/details/B-001-036-430-ALL",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive, файл B-001-036-430-06; печатная страница = лист копии − 3. Даты до 1 (14) февраля 1918 г. — по старому стилю. Даты в заголовках статей Шульгина, Сталина, Троцкого, Колчака сверены по изображениям листов 366, 306, 323, 162 (распознанный текст в них испорчен)."
  },
  {
   "id": "protocols-cc-1929",
@@ -560,6 +640,16 @@
   "note": "Книга судебного следователя по особо важным делам: протоколы осмотров, показания свидетелей, тексты телеграмм. У копии нет hOCR: текст читался по ubiistvotsarskoi008800_djvu.xml (лист = страница djvu, картинка page/nN), печатная страница — по номеру, напечатанному на листе. Даты у Соколова — по новому стилю. Цитаты даны в современной орфографии (ѣ, і, ъ, -аго приведены к нынешнему письму)."
  },
  {
+  "id": "stolypin-ap-1927",
+  "sourceType": "memoir",
+  "authorOrInstitution": "А. П. Столыпин",
+  "title": "П. А. Столыпин, 1862–1911. Париж: Изд-во Е. Сияльской, [1927]",
+  "year": 1927,
+  "url": "https://archive.org/details/stolypinapastolypin18621911parizh71",
+  "host": "facsimile",
+  "note": "Очерк брата премьера. У начальных листов нет печатных номеров — ссылка по листу копии."
+ },
+ {
   "id": "sukhanov-zapiski-1-1919",
   "sourceType": "memoir",
   "authorOrInstitution": "Н. Н. Суханов",
@@ -648,6 +738,16 @@
   "url": "https://archive.org/details/1_sezd_sovetov_sssr",
   "host": "facsimile",
   "note": "Постраничная копия Internet Archive (файлы «… с приложениями - OCR»); номеров страниц в page_numbers.json нет — страница по колонтитулу «— N —» на развороте, иначе лист копии."
+ },
+ {
+  "id": "vodovozov-1922",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "В. В. Водовозов",
+  "title": "Граф С. Ю. Витте и император Николай II. Пг.: Центр. кооп. изд-во «Мысль», 1922",
+  "year": 1922,
+  "url": "https://archive.org/details/vodovozovvvgrafsjuvitteiimperatornik4",
+  "host": "facsimile",
+  "note": "Очерк историка-современника по мемуарам Витте; отметка S. Страницы — по колонтитулу (page_numbers.json)."
  },
  {
   "id": "witte-1923",

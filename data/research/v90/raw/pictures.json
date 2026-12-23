@@ -1,0 +1,1021 @@
+{
+ "pictures": [
+  {
+   "id": "loc-2004672075",
+   "chapter": "p0-capital",
+   "title": "Карл Маркс",
+   "titleOriginal": "Karl Marx",
+   "maker": "гравёр не указан (ксилография)",
+   "date": "без даты",
+   "collection": "Library of Congress, Prints and Photographs Division",
+   "callNumber": "BIOG FILE - Marx, Karl [item] [P&P]",
+   "url": "https://www.loc.gov/item/2004672075/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2004672075.jpg",
+   "rights": "No known restrictions on publication.",
+   "license": "no known restrictions",
+   "caption": "Маркс в зрелые годы — таким его знали читатели «Капитала». Гравюра на дереве из «биографического» фонда Библиотеки Конгресса.",
+   "place": null,
+   "size": [
+    1278,
+    1536
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/cph/3a10000/3a18000/3a18700/3a18737u.tif"
+  },
+  {
+   "id": "ia-daskapitalkritik67marx-n4",
+   "chapter": "p0-capital",
+   "title": "Титульный лист первого тома «Капитала», Гамбург, 1867",
+   "titleOriginal": "Das Kapital. Kritik der politischen Oekonomie. Von Karl Marx. Erster Band. Hamburg: Verlag von Otto Meissner, 1867",
+   "maker": "К. Маркс; издатель Отто Мейснер",
+   "date": "1867",
+   "collection": "Internet Archive (скан экземпляра Boston Public Library)",
+   "callNumber": "daskapitalkritik67marx, л. 4 копии",
+   "url": "https://archive.org/details/daskapitalkritik67marx",
+   "image": "/mnt/project-files/pictures-revolution/ia-daskapitalkritik67marx-n4.jpg",
+   "rights": "possible-copyright-status: NOT_IN_COPYRIGHT",
+   "license": "public domain",
+   "rightsNote": "Строка из метаданных Internet Archive (https://archive.org/metadata/daskapitalkritik67marx); книга 1867 г.",
+   "caption": "Титул первого издания: Гамбург, Отто Мейснер, 1867. Внизу — «Право перевода сохраняется»; первым переводом станет русский, 1872.",
+   "place": {
+    "name": "Гамбург",
+    "lat": 53.5511,
+    "lng": 9.9937
+   },
+   "size": [
+    1187,
+    2000
+   ],
+   "imageFrom": "https://archive.org/download/daskapitalkritik67marx/page/n4.jpg",
+   "edition": "marx-kapital-1867"
+  },
+  {
+   "id": "loc-2007682650",
+   "chapter": "p0-capital",
+   "title": "Читальный зал Британского музея",
+   "titleOriginal": "Reading-room of the British Museum",
+   "maker": "гравюра из книги Э. Эдвардса «Memoirs of Libraries» (Лондон, 1859)",
+   "date": "1859",
+   "collection": "Library of Congress, General Collections (Prints and Photographs Division online catalog)",
+   "callNumber": "Illus. in Z721 .E263 [General Collections]",
+   "url": "https://www.loc.gov/item/2007682650/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2007682650.jpg",
+   "rights": "No known restrictions on publication.",
+   "license": "no known restrictions",
+   "caption": "Круглый зал под куполом, открытый в 1857 г.: здесь Маркс годами собирал выписки для «Капитала». Гравюра того времени.",
+   "place": {
+    "name": "Британский музей, Лондон",
+    "lat": 51.5194,
+    "lng": -0.1269
+   },
+   "size": [
+    2000,
+    1207
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/ppmsca/15500/15551u.tif"
+  },
+  {
+   "id": "loc-2014683867",
+   "chapter": "p1-empire",
+   "title": "Цесаревич Николай Александрович в 25 лет",
+   "titleOriginal": "Czar at age when he inherited throne",
+   "maker": "Bain News Service",
+   "date": "1894-04-20",
+   "collection": "Library of Congress, Prints and Photographs Division, George Grantham Bain Collection",
+   "callNumber": "LC-B2- 792-3 [P&P]",
+   "url": "https://www.loc.gov/item/2014683867/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2014683867.jpg",
+   "rights": "No known restrictions on publication. For more information, see George Grantham Bain Collection - Rights and Restrictions Information https://www.loc.gov/rr/print/res/274_bain.html",
+   "license": "no known restrictions",
+   "caption": "Будущий Николай II 20 апреля 1894 г., в день помолвки — за семь месяцев до смерти отца и восшествия на престол.",
+   "place": null,
+   "size": [
+    1457,
+    2000
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/ggbain/03800/03873u.tif"
+  },
+  {
+   "id": "loc-2004708079",
+   "chapter": "p1-empire",
+   "title": "Строительство Уссурийского участка Сибирской дороги под Хабаровском",
+   "titleOriginal": "Construction work on the Eastern Siberian Railway near Khabarovsk",
+   "maker": "У. Г. Джексон (W. H. Jackson)",
+   "date": "1895-12",
+   "collection": "Library of Congress, Prints and Photographs Division, World's Transportation Commission",
+   "callNumber": "LC-W7- 1174 [P&P]",
+   "url": "https://www.loc.gov/item/2004708079/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2004708079.jpg",
+   "rights": "No known restrictions on publication.",
+   "license": "no known restrictions",
+   "caption": "Декабрь 1895 г.: рабочие с вагонетками прорубают путь в тайге. Уссурийский участок начали от Владивостока в 1891 г.",
+   "place": {
+    "name": "Хабаровск",
+    "lat": 48.4802,
+    "lng": 135.0719
+   },
+   "size": [
+    2000,
+    1607
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/cph/3c30000/3c36000/3c36500/3c36561u.tif"
+  },
+  {
+   "id": "loc-2003652649",
+   "chapter": "p1-empire",
+   "title": "Поезд на Уссурийской линии между Владивостоком и Хабаровском",
+   "titleOriginal": "[A train on the Ussuri line of the Trans-Siberian railway, between Vladivostok and Khabarovsk, Russia]",
+   "maker": "Элинор Прей (Eleanor L. Pray)",
+   "date": "1899",
+   "collection": "Library of Congress, Prints and Photographs Division, Eleanor Pray Collection",
+   "callNumber": "LOT 13519, no. 48",
+   "url": "https://www.loc.gov/item/2003652649/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2003652649.jpg",
+   "rights": "No known restrictions on publication. For more information, see Eleanor Pray Collection - Rights and Restrictions Information https://www.loc.gov/rr/print/res/385_pray.html",
+   "license": "no known restrictions",
+   "caption": "Паровоз и вагоны на Уссурийской линии между Владивостоком и Хабаровском, 1899 г. Снимала американка, жившая во Владивостоке.",
+   "place": {
+    "name": "Владивосток (Уссурийская линия)",
+    "lat": 43.1155,
+    "lng": 131.8855
+   },
+   "size": [
+    2000,
+    1872
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/ppmsca/02800/02850u.tif"
+  },
+  {
+   "id": "loc-2008660560",
+   "chapter": "1-japan",
+   "title": "Большой морской бой у Порт-Артура: русские корабли идут ко дну",
+   "titleOriginal": "Ryojun daikaisen rokan gōchin no zu",
+   "maker": "японский художник (имя в карточке не указано)",
+   "date": "1904",
+   "collection": "Library of Congress, Prints and Photographs Division, Fine Prints: Japanese, pre-1915",
+   "callNumber": "FP 2 - JPD, no. 1601 (B size) [P&P]",
+   "url": "https://www.loc.gov/item/2008660560/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2008660560.jpg",
+   "rights": "No known restrictions on publication.",
+   "license": "no known restrictions",
+   "caption": "Японская хромолитография, датированная 9 февраля 1904 г.: ночная атака на эскадру в Порт-Артуре глазами победителей.",
+   "place": {
+    "name": "Порт-Артур",
+    "lat": 38.8122,
+    "lng": 121.2617
+   },
+   "size": [
+    2000,
+    1471
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/jpd/01900/01935u.tif"
+  },
+  {
+   "id": "loc-2009631617",
+   "chapter": "1-japan",
+   "title": "Бой миноносцев у Порт-Артура: японские матросы на палубе русского корабля",
+   "titleOriginal": "Ryojun kōgai Nichi-Ro Kuchiku Kantai daigekisen Rengō suihei tekikan tōnyū no jikkyō.",
+   "maker": "Танака Рёдзо (Tanaka Ryōzō)",
+   "date": "1904",
+   "collection": "Library of Congress, Prints and Photographs Division, Fine Prints: Japanese, pre-1915",
+   "callNumber": "FP 2 - JPD, no. 2152 (C size) [P&P]",
+   "url": "https://www.loc.gov/item/2009631617/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2009631617.jpg",
+   "rights": "No known restrictions on publication.",
+   "license": "no known restrictions",
+   "caption": "Японская хромолитография 1904 г.: матросы миноносца «Садзанами» берут на абордаж русский миноносец у Порт-Артура.",
+   "place": {
+    "name": "Порт-Артур",
+    "lat": 38.8122,
+    "lng": 121.2617
+   },
+   "size": [
+    2000,
+    1442
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/jpd/02500/02531u.tif"
+  },
+  {
+   "id": "loc-2005679333",
+   "chapter": "1-japan",
+   "title": "Японские войска высаживаются в Чемульпо после морского боя 9 февраля",
+   "titleOriginal": "[Japanese troops landed at Chemulpo after naval battle on Feb. 9th]",
+   "maker": "Роберт Л. Данн (Robert L. Dunn)",
+   "date": "1904",
+   "collection": "Library of Congress, Prints and Photographs Division, LOT 8631",
+   "callNumber": "LOT 8631, no. 23",
+   "url": "https://www.loc.gov/item/2005679333/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2005679333.jpg",
+   "rights": "No known restrictions on publication. No renewal in Copyright office.",
+   "license": "no known restrictions",
+   "caption": "Ночь после боя «Варяга» и «Корейца» 9 февраля 1904 г.: японская пехота сошла на берег в Чемульпо. Снимок со вспышкой.",
+   "place": {
+    "name": "Чемульпо (Инчхон)",
+    "lat": 37.4563,
+    "lng": 126.7052
+   },
+   "size": [
+    2000,
+    1550
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/ppmsca/08100/08162u.tif"
+  },
+  {
+   "id": "loc-2005678347",
+   "chapter": "1-japan",
+   "title": "Затопленные корабли в гавани Порт-Артура",
+   "titleOriginal": "[Sunken warships, Port Arthur]",
+   "maker": "Underwood & Underwood",
+   "date": "1905",
+   "collection": "Library of Congress, Prints and Photographs Division, LOT 3372 (стереофотографии)",
+   "callNumber": "LOT 3372, no. 44 [P&P]",
+   "url": "https://www.loc.gov/item/2005678347/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2005678347.jpg",
+   "rights": "No known restrictions on publication. No renewal in Copyright office.",
+   "license": "no known restrictions",
+   "caption": "Стереоснимок 1905 г.: затопленные корабли в гавани сданной крепости, на берегу снег.",
+   "place": {
+    "name": "Порт-Артур",
+    "lat": 38.8122,
+    "lng": 121.2617
+   },
+   "size": [
+    2000,
+    1109
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/ppmsca/07900/07973u.tif"
+  },
+  {
+   "id": "loc-2011645758",
+   "chapter": "2-1905",
+   "title": "«Русский потоп»: карикатура журнала «Puck»",
+   "titleOriginal": "The Russian deluge / Hassman̄.",
+   "maker": "Карл Хассман (Carl Hassmann)",
+   "date": "1905-11-29",
+   "collection": "Library of Congress, Prints and Photographs Division, Puck, v. 58, no. 1500",
+   "callNumber": "Illus. in AP101.P7 1905 (Case X) [P&P]",
+   "url": "https://www.loc.gov/item/2011645758/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2011645758.jpg",
+   "rights": "No known restrictions on publication.",
+   "license": "no known restrictions",
+   "caption": "Нью-Йорк, ноябрь 1905 г.: царь, двор и террористы цепляются за скалу в бурном море, в молнии — слово «Revolt». Так Америка видела русский год.",
+   "place": {
+    "name": "Нью-Йорк",
+    "lat": 40.7128,
+    "lng": -74.006
+   },
+   "size": [
+    2000,
+    1289
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/ppmsca/26000/26012u.tif"
+  },
+  {
+   "id": "loc-2005680017",
+   "chapter": "2-1905",
+   "title": "Русские и японские уполномоченные на заседании, Портсмут, 1905",
+   "titleOriginal": "Russia and Japanese peace envoys in session. Portsmouth Navy Yard, 1905",
+   "maker": "открытка National Press Association; из собрания корреспондента Эдмунда Нобла",
+   "date": "1905-08",
+   "collection": "Library of Congress, Prints and Photographs Division, LOT 2559",
+   "callNumber": "LOT 2559, no. 26",
+   "url": "https://www.loc.gov/item/2005680017/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2005680017.jpg",
+   "rights": "No known restrictions on publication.",
+   "license": "no known restrictions",
+   "caption": "За столом в Портсмуте: японцы во главе с Комурой и русские во главе с Витте. На обороте и полях — письмо корреспондента от 25 августа 1905 г.",
+   "place": {
+    "name": "Военная верфь Портсмута",
+    "lat": 43.0798,
+    "lng": -70.7426
+   },
+   "size": [
+    1800,
+    1189
+   ],
+   "imageFrom": "https://tile.loc.gov/image-services/iiif/master:pnp:ppmsca:08100:08196u/full/!1800,1800/0/default.jpg"
+  },
+  {
+   "id": "loc-2005680332",
+   "chapter": "2-1905",
+   "title": "С. Ю. Витте в Портсмуте",
+   "titleOriginal": "Serge Witte at Portsmouth",
+   "maker": "фотограф не указан",
+   "date": "1905",
+   "collection": "Library of Congress, Prints and Photographs Division, LOT 2624",
+   "callNumber": "LOT 2624, no. 1",
+   "url": "https://www.loc.gov/item/2005680332/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2005680332.jpg",
+   "rights": "No known restrictions on publication.",
+   "license": "no known restrictions",
+   "caption": "Витте за рабочим столом в Портсмуте: здесь в августе 1905 г. он выторгует мир с Японией.",
+   "place": {
+    "name": "Портсмут, Нью-Гэмпшир",
+    "lat": 43.0718,
+    "lng": -70.7626
+   },
+   "size": [
+    1422,
+    2000
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/ppmsca/08700/08799u.tif"
+  },
+  {
+   "id": "loc-2014687319",
+   "chapter": "3-duma",
+   "title": "П. А. Столыпин",
+   "titleOriginal": "Stolypin",
+   "maker": "Bain News Service",
+   "date": "без даты",
+   "collection": "Library of Congress, Prints and Photographs Division, George Grantham Bain Collection",
+   "callNumber": "LC-B2- 1361-15 [P&P]",
+   "url": "https://www.loc.gov/item/2014687319/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2014687319.jpg",
+   "rights": "No known restrictions on publication. For more information, see George Grantham Bain Collection - Rights and Restrictions Information https://www.loc.gov/rr/print/res/274_bain.html",
+   "license": "no known restrictions",
+   "caption": "Председатель Совета министров с 1906 г.: при нём распущена II Дума, начата аграрная реформа и переселение за Урал.",
+   "place": null,
+   "size": [
+    1453,
+    2000
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/ggbain/07300/07327u.tif"
+  },
+  {
+   "id": "loc-2018679912",
+   "chapter": "3-duma",
+   "title": "Муганская степь. Семья поселенца. Посёлок Графовка",
+   "titleOriginal": "Muganʹ. Semʹi︠a︡ poselent︠s︡a. Pos. Grafovka",
+   "maker": "С. М. Прокудин-Горский",
+   "date": "между 1905 и 1915",
+   "collection": "Library of Congress, Prints and Photographs Division, Prokudin-Gorskii Collection",
+   "callNumber": "LC-P87- 7238",
+   "url": "https://www.loc.gov/item/2018679912/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2018679912.jpg",
+   "rights": "No known restrictions on publication. For additional information on commercial use, see \"Prokudin-Gorskii...,\" https://hdl.loc.gov/loc.pnp/res.237.prok",
+   "license": "no known restrictions",
+   "caption": "Русские переселенцы на Мугани, у персидской границы: косоворотка, платки, босые дети. Цветной снимок эпохи переселенческой политики.",
+   "place": {
+    "name": "Муганская степь (точка приблизительная)",
+    "lat": 39.6,
+    "lng": 48.4
+   },
+   "size": [
+    1800,
+    1309
+   ],
+   "imageFrom": "https://tile.loc.gov/image-services/iiif/master:pnp:ppmsc:04400:04435u/full/!1800,1800/0/default.jpg"
+  },
+  {
+   "id": "loc-2018680611",
+   "chapter": "3-duma",
+   "title": "Ипатьевский монастырь. Общий вид с реки Костромы",
+   "titleOriginal": "Ipatʹevskīĭ monastyrʹ. Obshchīĭ vid s r. Kostromoĭ",
+   "maker": "С. М. Прокудин-Горский",
+   "date": "1910",
+   "collection": "Library of Congress, Prints and Photographs Division, Prokudin-Gorskii Collection",
+   "callNumber": "LOT 10340, no. 387",
+   "url": "https://www.loc.gov/item/2018680611/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2018680611.jpg",
+   "rights": "No known restrictions on publication. For additional information on commercial use, see \"Prokudin-Gorskii...,\" https://hdl.loc.gov/loc.pnp/res.237.prok",
+   "license": "no known restrictions",
+   "caption": "Монастырь, откуда в 1613 г. призвали на царство Михаила Романова. В 1913 г. сюда приплыл Николай II на 300-летие династии.",
+   "place": {
+    "name": "Ипатьевский монастырь, Кострома",
+    "lat": 57.7745,
+    "lng": 40.9055
+   },
+   "size": [
+    1800,
+    1607
+   ],
+   "imageFrom": "https://tile.loc.gov/image-services/iiif/master:pnp:prok:02400:02471u/full/!1800,1800/0/default.jpg"
+  },
+  {
+   "id": "loc-2018679015",
+   "chapter": "3-duma",
+   "title": "Л. Н. Толстой в кабинете. Ясная Поляна",
+   "titleOriginal": "L.N. Tolstoĭ v kabineti︠e︡. V I︠A︡snoĭ poli︠a︡ni︠e︡",
+   "maker": "С. М. Прокудин-Горский",
+   "date": "1908-05",
+   "collection": "Library of Congress, Prints and Photographs Division, Prokudin-Gorskii Collection",
+   "callNumber": "LOT 10333, no. 1",
+   "url": "https://www.loc.gov/item/2018679015/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2018679015.jpg",
+   "rights": "No known restrictions on publication. For additional information on commercial use, see \"Prokudin-Gorskii...,\" https://hdl.loc.gov/loc.pnp/res.237.prok",
+   "license": "no known restrictions",
+   "caption": "Май 1908 г., Ясная Поляна: Толстому 79 лет, он работает за столом среди книг и цветов. Снимок Прокудина-Горского.",
+   "place": {
+    "name": "Ясная Поляна",
+    "lat": 54.0731,
+    "lng": 37.5262
+   },
+   "size": [
+    1800,
+    1587
+   ],
+   "imageFrom": "https://tile.loc.gov/image-services/iiif/master:pnp:prok:01900:01970u/full/!1800,1800/0/default.jpg"
+  },
+  {
+   "id": "loc-2014699717",
+   "chapter": "4-war",
+   "title": "Николай II, великий князь Николай Николаевич и граф Добринский на фронте",
+   "titleOriginal": "Czar, Grand Duke Nicholas and Count Dobrinsky at front",
+   "maker": "Bain News Service",
+   "date": "между 1914 и ок. 1915",
+   "collection": "Library of Congress, Prints and Photographs Division, George Grantham Bain Collection",
+   "callNumber": "LC-B2- 3577-3 [P&P]",
+   "url": "https://www.loc.gov/item/2014699717/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2014699717.jpg",
+   "rights": "No known restrictions on publication. For more information, see George Grantham Bain Collection - Rights and Restrictions Information https://www.loc.gov/rr/print/res/274_bain.html",
+   "license": "no known restrictions",
+   "caption": "Царь отдаёт честь у автомобиля Верховного главнокомандующего. В августе 1915 г. Николай II сам сменит дядю во главе армии.",
+   "place": null,
+   "size": [
+    2000,
+    1469
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/ggbain/19700/19786u.tif"
+  },
+  {
+   "id": "loc-2018679203",
+   "chapter": "4-war",
+   "title": "Военнопленные австрийцы у барака близ Кяппесельги",
+   "titleOriginal": "Voennopli︠e︡nnye avstrīĭt︠s︡y u baraka, [near Kiappeselga]",
+   "maker": "С. М. Прокудин-Горский",
+   "date": "1915",
+   "collection": "Library of Congress, Prints and Photographs Division, Prokudin-Gorskii Collection",
+   "callNumber": "LC-P87- 2067",
+   "url": "https://www.loc.gov/item/2018679203/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2018679203.jpg",
+   "rights": "No known restrictions on publication. For additional information on commercial use, see \"Prokudin-Gorskii...,\" https://hdl.loc.gov/loc.pnp/res.237.prok",
+   "license": "no known restrictions",
+   "caption": "Пленные солдаты Австро-Венгрии у барака, 1915 г.; снимок из альбома о Мурманской дороге. Война дошла и до карельского Севера.",
+   "place": {
+    "name": "Кяппесельга, Карелия (точка приблизительная)",
+    "lat": 62.53,
+    "lng": 34.27
+   },
+   "size": [
+    1800,
+    1553
+   ],
+   "imageFrom": "https://tile.loc.gov/image-services/iiif/master:pnp:ppmsc:04400:04423u/full/!1800,1800/0/default.jpg"
+  },
+  {
+   "id": "loc-2014698625",
+   "chapter": "4-war",
+   "title": "Русские окопы",
+   "titleOriginal": "Russian trenches",
+   "maker": "Bain News Service",
+   "date": "1915-03-26",
+   "collection": "Library of Congress, Prints and Photographs Division, George Grantham Bain Collection",
+   "callNumber": "LC-B2- 3421-10 [P&P] LOT 11170-2 (Corresponding print)",
+   "url": "https://www.loc.gov/item/2014698625/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2014698625.jpg",
+   "rights": "No known restrictions on publication. For more information, see George Grantham Bain Collection - Rights and Restrictions Information https://www.loc.gov/rr/print/res/274_bain.html",
+   "license": "no known restrictions",
+   "caption": "Стрелки в фуражках и шинелях с винтовками в мелком окопе: пехота Восточного фронта на снимке агентства Bain, 1915 г.",
+   "place": null,
+   "size": [
+    2000,
+    1448
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/ggbain/18600/18694u.tif"
+  },
+  {
+   "id": "loc-2009631816",
+   "chapter": "5-february",
+   "title": "Дни революции. Баррикады на Литейном проспекте",
+   "titleOriginal": "Days of revolution - barricades on the Liteinyi Prospect, Petrograd",
+   "maker": "фотограф не указан",
+   "date": "1917",
+   "collection": "Library of Congress, Prints and Photographs Division, LOT 2398",
+   "callNumber": "LOT 2398 [item] [P&P]",
+   "url": "https://www.loc.gov/item/2009631816/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2009631816.jpg",
+   "rights": "No known restrictions on publication in the U.S. Use elsewhere may be restricted by other countries' laws. For general information see \"Copyright and Other Restrictions...,\" https://www.loc.gov/rr/print/195_copr.html",
+   "license": "no known restrictions",
+   "caption": "«Дни революции», 1917 г.: снег, солдаты в папахах и шинелях у баррикады с пушкой на Литейном проспекте.",
+   "place": {
+    "name": "Литейный проспект, Петроград",
+    "lat": 59.944,
+    "lng": 30.348
+   },
+   "size": [
+    1536,
+    1000
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/cph/3a30000/3a30000/3a30000/3a30098u.tif",
+   "rightsNote": "Библиотека Конгресса оговаривает: без известных ограничений в США; за пределами США могут действовать законы других стран."
+  },
+  {
+   "id": "loc-2009631822",
+   "chapter": "5-february",
+   "title": "Дни революции. Войска у Государственной думы",
+   "titleOriginal": "[Days of revolution] - troops at the State Duma",
+   "maker": "фотограф не указан",
+   "date": "1917",
+   "collection": "Library of Congress, Prints and Photographs Division, LOT 2398",
+   "callNumber": "LOT 2398 [item] [P&P]",
+   "url": "https://www.loc.gov/item/2009631822/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2009631822.jpg",
+   "rights": "No known restrictions on publication in the U.S. Use elsewhere may be restricted by other countries' laws. For general information see \"Copyright and Other Restrictions...,\" https://www.loc.gov/rr/print/195_copr.html",
+   "license": "no known restrictions",
+   "caption": "Толпа и солдаты у Таврического дворца, над головами — плакат «Да здравствует всенародная Социалистическая Республика».",
+   "place": {
+    "name": "Таврический дворец, Петроград",
+    "lat": 59.9467,
+    "lng": 30.3757
+   },
+   "size": [
+    1536,
+    998
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/cph/3a30000/3a30000/3a30000/3a30089u.tif",
+   "rightsNote": "Библиотека Конгресса оговаривает: без известных ограничений в США; за пределами США могут действовать законы других стран."
+  },
+  {
+   "id": "loc-2009631823",
+   "chapter": "5-february",
+   "title": "Временный исполнительный комитет Государственной думы",
+   "titleOriginal": "Provisional executive committee of the State Duma",
+   "maker": "фотограф не указан",
+   "date": "1917",
+   "collection": "Library of Congress, Prints and Photographs Division, LOT 2398",
+   "callNumber": "LOT 2398 [item] [P&P]",
+   "url": "https://www.loc.gov/item/2009631823/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2009631823.jpg",
+   "rights": "No known restrictions on publication in the U.S. Use elsewhere may be restricted by other countries' laws. For general information see \"Copyright and Other Restrictions...,\" https://www.loc.gov/rr/print/195_copr.html",
+   "license": "no known restrictions",
+   "caption": "Комитет, взявший власть в Таврическом дворце: по каталогу Библиотеки Конгресса, среди них Родзянко, Гучков, Керенский, Львов и Милюков.",
+   "place": {
+    "name": "Таврический дворец, Петроград",
+    "lat": 59.9467,
+    "lng": 30.3757
+   },
+   "size": [
+    1536,
+    991
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/cph/3a10000/3a19000/3a19200/3a19212u.tif",
+   "rightsNote": "Библиотека Конгресса оговаривает: без известных ограничений в США; за пределами США могут действовать законы других стран."
+  },
+  {
+   "id": "loc-2011647887",
+   "chapter": "5-february",
+   "title": "Петроград: трамваи, фургон на Фурштатской, женщины идут к Думе, разговор о хлебном пайке",
+   "titleOriginal": "Petrograd. [People and trolleys]. A moving van - Furstadtskaya. Women parading to the Duma. Discussing the bread allowance",
+   "maker": "Джеймс Максвелл Прингл (James Maxwell Pringle)",
+   "date": "между 1917 и 1918",
+   "collection": "Library of Congress, Prints and Photographs Division, PR 13 CN 2010:041",
+   "callNumber": "Unprocessed in PR 13 CN 2010:041, p. 5 [item] [P&P]",
+   "url": "https://www.loc.gov/item/2011647887/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2011647887.jpg",
+   "rights": "No known restrictions on publication.",
+   "license": "no known restrictions",
+   "caption": "Страница альбома американского банковского служащего: женщины в платках идут к Думе и спорят о хлебном пайке.",
+   "place": {
+    "name": "Петроград",
+    "lat": 59.9343,
+    "lng": 30.3351
+   },
+   "size": [
+    2000,
+    1508
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/ppmsca/31300/31321u.tif"
+  },
+  {
+   "id": "loc-2014700375",
+   "chapter": "5-february",
+   "title": "Николай II и цесаревич Алексей",
+   "titleOriginal": "Czar & Czarewitch, 3/16/17",
+   "maker": "Bain News Service",
+   "date": "1917-03-16",
+   "collection": "Library of Congress, Prints and Photographs Division, George Grantham Bain Collection",
+   "callNumber": "LC-B2- 3681-1 [P&P]",
+   "url": "https://www.loc.gov/item/2014700375/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2014700375.jpg",
+   "rights": "No known restrictions on publication. For more information, see George Grantham Bain Collection - Rights and Restrictions Information https://www.loc.gov/rr/print/res/274_bain.html",
+   "license": "no known restrictions",
+   "caption": "Агентство разослало снимок 16 марта 1917 г. — на другой день после отречения во Пскове. Отец и сын в казачьей форме.",
+   "place": null,
+   "size": [
+    1469,
+    2000
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/ggbain/20400/20441u.tif"
+  },
+  {
+   "id": "loc-2014704600",
+   "chapter": "6-train",
+   "title": "А. Ф. Керенский",
+   "titleOriginal": "A.H. Kerensky",
+   "maker": "Bain News Service",
+   "date": "1917",
+   "collection": "Library of Congress, Prints and Photographs Division, George Grantham Bain Collection",
+   "callNumber": "LC-B2- 4213-7 [P&P]",
+   "url": "https://www.loc.gov/item/2014704600/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2014704600.jpg",
+   "rights": "No known restrictions on publication. For more information, see George Grantham Bain Collection - Rights and Restrictions Information https://www.loc.gov/rr/print/res/274_bain.html",
+   "license": "no known restrictions",
+   "caption": "Министр юстиции, затем военный министр и с июля 1917 г. глава Временного правительства. Портрет печатали газеты США летом 1917 г.",
+   "place": null,
+   "size": [
+    1464,
+    2000
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/ggbain/24400/24416u.tif"
+  },
+  {
+   "id": "loc-2014705153",
+   "chapter": "6-train",
+   "title": "Керенский обращается к полку",
+   "titleOriginal": "Kerensky exhorting a regiment",
+   "maker": "Bain News Service",
+   "date": "между ок. 1915 и ок. 1920",
+   "collection": "Library of Congress, Prints and Photographs Division, George Grantham Bain Collection",
+   "callNumber": "LC-B2- 4281-8 [P&P]",
+   "url": "https://www.loc.gov/item/2014705153/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2014705153.jpg",
+   "rights": "No known restrictions on publication. For more information, see George Grantham Bain Collection - Rights and Restrictions Information https://www.loc.gov/rr/print/res/274_bain.html",
+   "license": "no known restrictions",
+   "caption": "Керенский во френче, рука у козырька, кричит войскам. Снимок агентства Bain без точной даты.",
+   "place": null,
+   "size": [
+    1454,
+    2000
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/ggbain/24900/24971u.tif"
+  },
+  {
+   "id": "loc-2005691299",
+   "chapter": "6-train",
+   "title": "«Заём свободы. Война до победы»",
+   "titleOriginal": "Zaëm  svobody. Voǐna do pobedy / P. Buchkin 1917.",
+   "maker": "П. Д. Бучкин",
+   "date": "1917",
+   "collection": "Library of Congress, Prints and Photographs Division, World War I Posters",
+   "callNumber": "POS - USSR .B8, no. 1 (C size) [P&P]",
+   "url": "https://www.loc.gov/item/2005691299/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2005691299.jpg",
+   "rights": "No known restrictions on publication. For information see \"World War I Posters,\" https://www.loc.gov/rr/print/res/243_wwipos.html",
+   "license": "no known restrictions",
+   "caption": "Плакат Временного правительства 1917 г.: солдат разворачивает красное знамя. Новая власть просит денег на войну до победы.",
+   "place": {
+    "name": "Петроград",
+    "lat": 59.9343,
+    "lng": 30.3351
+   },
+   "size": [
+    1612,
+    2000
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/cph/3g10000/3g12000/3g12600/3g12688u.tif"
+  },
+  {
+   "id": "loc-2009631821",
+   "chapter": "6-train",
+   "title": "Всенародный праздник 1 Мая 18 апреля 1917 г. на Дворцовой площади",
+   "titleOriginal": "The 1st of May celebration Dvortsovyĭ Square, Petrograd",
+   "maker": "фотограф не указан",
+   "date": "1917-05-01",
+   "collection": "Library of Congress, Prints and Photographs Division, LOT 2398",
+   "callNumber": "LOT 2398 [item] [P&P]",
+   "url": "https://www.loc.gov/item/2009631821/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2009631821.jpg",
+   "rights": "No known restrictions on publication in the U.S. Use elsewhere may be restricted by other countries' laws. For general information see \"Copyright and Other Restrictions...,\" https://www.loc.gov/rr/print/195_copr.html",
+   "license": "no known restrictions",
+   "caption": "Первомай по новому стилю — 18 апреля по старому: солдаты под плакатами «Земля и воля» и «Отречёмся от старого мира».",
+   "place": {
+    "name": "Дворцовая площадь, Петроград",
+    "lat": 59.939,
+    "lng": 30.3158
+   },
+   "size": [
+    1536,
+    921
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/cph/3a00000/3a05000/3a05900/3a05913u.tif",
+   "rightsNote": "Библиотека Конгресса оговаривает: без известных ограничений в США; за пределами США могут действовать законы других стран."
+  },
+  {
+   "id": "loc-2014709056",
+   "chapter": "7-october",
+   "title": "Л. Д. Троцкий",
+   "titleOriginal": "Trotsky",
+   "maker": "Bain News Service (снимок с рисованного портрета)",
+   "date": "между ок. 1915 и ок. 1920",
+   "collection": "Library of Congress, Prints and Photographs Division, George Grantham Bain Collection",
+   "callNumber": "LC-B2- 4931-8 [P&P]",
+   "url": "https://www.loc.gov/item/2014709056/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2014709056.jpg",
+   "rights": "No known restrictions on publication. For more information, see George Grantham Bain Collection - Rights and Restrictions Information https://www.loc.gov/rr/print/res/274_bain.html",
+   "license": "no known restrictions",
+   "caption": "Председатель Петроградского совета с сентября 1917 г. и вожак ВРК в октябрьские дни. Агентство разослало рисованный портрет.",
+   "place": null,
+   "size": [
+    1443,
+    2000
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/ggbain/28800/28898u.tif"
+  },
+  {
+   "id": "loc-91789620",
+   "chapter": "7-october",
+   "title": "Зимний дворец, Петроград",
+   "titleOriginal": "The Winter Palace, Petrograd (St. Petersburg), Russia",
+   "maker": "фотограф не указан",
+   "date": "1918-02-27",
+   "collection": "Library of Congress, Prints and Photographs Division, Foreign Geographic File",
+   "callNumber": "FOREIGN GEOG FILE - Russia--Leningrad [item] [P&P]",
+   "url": "https://www.loc.gov/item/91789620/",
+   "image": "/mnt/project-files/pictures-revolution/loc-91789620.jpg",
+   "rights": "No copyright restriction per Photoduplication Service.",
+   "license": "no known restrictions",
+   "caption": "Дворцовая площадь пустая, у подъезда — автомобиль. Снимок зарегистрирован в феврале 1918 г., через четыре месяца после ареста министров.",
+   "place": {
+    "name": "Зимний дворец, Петроград",
+    "lat": 59.9399,
+    "lng": 30.3146
+   },
+   "size": [
+    1536,
+    1113
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/cph/3b40000/3b41000/3b41900/3b41907u.tif",
+   "rightsNote": "В карточке нет поля прав; строка взята дословно из её примечаний (notes)."
+  },
+  {
+   "id": "loc-2011647884",
+   "chapter": "7-october",
+   "title": "Петроград: шествие на Невском, Эрмитаж, угол Литейного и Сергиевской, Нева у Зимнего",
+   "titleOriginal": "Petrograd. A parade on the Nevsky. The Hermitage Art Gallery. Corner of the Litania and the Sergiefskaya. The Neva from in front of the Winter Palace",
+   "maker": "Джеймс Максвелл Прингл (James Maxwell Pringle)",
+   "date": "между 1917 и 1918",
+   "collection": "Library of Congress, Prints and Photographs Division, PR 13 CN 2010:041",
+   "callNumber": "Unprocessed in PR 13 CN 2010:041, p. 2 [item] [P&P]",
+   "url": "https://www.loc.gov/item/2011647884/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2011647884.jpg",
+   "rights": "No known restrictions on publication.",
+   "license": "no known restrictions",
+   "caption": "Город 1917–1918 гг. глазами американца: конники на Невском, атланты Нового Эрмитажа и Нева у Зимнего.",
+   "place": {
+    "name": "Петроград",
+    "lat": 59.9343,
+    "lng": 30.3351
+   },
+   "size": [
+    2000,
+    1514
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/ppmsca/31300/31318u.tif"
+  },
+  {
+   "id": "loc-2013650255",
+   "chapter": "7-october",
+   "title": "Смольный собор, Петербург",
+   "titleOriginal": "[Smolny Cathedral, St. Petersburg, Russia]",
+   "maker": "фотограф не указан",
+   "date": "между 1900? и 1923?",
+   "collection": "Library of Congress, Prints and Photographs Division, Foreign Geographic File",
+   "callNumber": "FOREIGN GEOG FILE - Russia--St. Petersburg [item] [P&P]",
+   "url": "https://www.loc.gov/item/2013650255/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2013650255.jpg",
+   "rights": "No known restrictions on publication.",
+   "license": "no known restrictions",
+   "caption": "Собор Растрелли и корпуса Смольного монастыря. В соседнем Смольном институте в октябре 1917 г. заседали ВРК и II съезд Советов.",
+   "place": {
+    "name": "Смольный, Петроград",
+    "lat": 59.9488,
+    "lng": 30.3955
+   },
+   "size": [
+    2000,
+    1595
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/ds/04700/04739u.tif"
+  },
+  {
+   "id": "loc-2014706263",
+   "chapter": "8-brest",
+   "title": "Мирная конференция в Брест-Литовске",
+   "titleOriginal": "Peace Conference at Brest-Litovsk",
+   "maker": "Bain News Service",
+   "date": "между ок. 1915 и ок. 1920",
+   "collection": "Library of Congress, Prints and Photographs Division, George Grantham Bain Collection",
+   "callNumber": "LC-B2- 4470-4 [P&P]",
+   "url": "https://www.loc.gov/item/2014706263/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2014706263.jpg",
+   "rights": "No known restrictions on publication. For more information, see George Grantham Bain Collection - Rights and Restrictions Information https://www.loc.gov/rr/print/res/274_bain.html",
+   "license": "no known restrictions",
+   "caption": "Делегации за длинным столом в Брест-Литовске: здесь Троцкий объявил «ни мира, ни войны», а 3 марта 1918 г. мир подписали.",
+   "place": {
+    "name": "Брест-Литовск",
+    "lat": 52.0976,
+    "lng": 23.7341
+   },
+   "size": [
+    2000,
+    1447
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/ggbain/26000/26094u.tif"
+  },
+  {
+   "id": "loc-2014710954",
+   "chapter": "8-brest",
+   "title": "В. И. Ульянов (Ленин)",
+   "titleOriginal": "Lenin",
+   "maker": "Bain News Service",
+   "date": "между ок. 1915 и ок. 1920",
+   "collection": "Library of Congress, Prints and Photographs Division, George Grantham Bain Collection",
+   "callNumber": "LC-B2- 5239-8 [P&P]",
+   "url": "https://www.loc.gov/item/2014710954/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2014710954.jpg",
+   "rights": "No known restrictions on publication. For more information, see George Grantham Bain Collection - Rights and Restrictions Information https://www.loc.gov/rr/print/res/274_bain.html",
+   "license": "no known restrictions",
+   "caption": "Председатель Совнаркома: в феврале 1918 г. он добьётся в ЦК согласия на мир вопреки Бухарину и «левым коммунистам».",
+   "place": null,
+   "size": [
+    1437,
+    2000
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/ggbain/30700/30798u.tif"
+  },
+  {
+   "id": "loc-2018681084",
+   "chapter": "9-yekaterinburg",
+   "title": "Вид на Тобольск от Успенского собора с северо-западной стороны",
+   "titleOriginal": "Vid na g. Tobolʹsk ot Uspenskago sobora s si︠e︡v.-zapadnoĭ storony",
+   "maker": "С. М. Прокудин-Горский",
+   "date": "1912",
+   "collection": "Library of Congress, Prints and Photographs Division, Prokudin-Gorskii Collection",
+   "callNumber": "LC-P87- 4515",
+   "url": "https://www.loc.gov/item/2018681084/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2018681084.jpg",
+   "rights": "No known restrictions on publication. For additional information on commercial use, see \"Prokudin-Gorskii...,\" https://hdl.loc.gov/loc.pnp/res.237.prok",
+   "license": "no known restrictions",
+   "caption": "Нижний город Тобольска с соборной горы, 1912 г. Через пять лет сюда отправят в ссылку Николая II и его семью.",
+   "place": {
+    "name": "Тобольск",
+    "lat": 58.1983,
+    "lng": 68.2546
+   },
+   "size": [
+    1799,
+    1605
+   ],
+   "imageFrom": "https://tile.loc.gov/image-services/iiif/master:pnp:ppmsc:04600:04664u/full/!1800,1800/0/default.jpg"
+  },
+  {
+   "id": "loc-2018679328",
+   "chapter": "9-yekaterinburg",
+   "title": "Аллея в Харитоновском саду. Екатеринбург",
+   "titleOriginal": "Allei︠a︡ v Kharitonovskom sadu. [Ekaterinburg]",
+   "maker": "С. М. Прокудин-Горский",
+   "date": "1910",
+   "collection": "Library of Congress, Prints and Photographs Division, Prokudin-Gorskii Collection",
+   "callNumber": "LC-P87- 4027",
+   "url": "https://www.loc.gov/item/2018679328/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2018679328.jpg",
+   "rights": "No known restrictions on publication. For additional information on commercial use, see \"Prokudin-Gorskii...,\" https://hdl.loc.gov/loc.pnp/res.237.prok",
+   "license": "no known restrictions",
+   "caption": "Екатеринбург за восемь лет до 1918 г.: тенистая аллея Харитоновского сада, в конце — колокольня.",
+   "place": {
+    "name": "Харитоновский сад, Екатеринбург",
+    "lat": 56.8448,
+    "lng": 60.6091
+   },
+   "size": [
+    1800,
+    1489
+   ],
+   "imageFrom": "https://tile.loc.gov/image-services/iiif/master:pnp:ppem:01400:01494u/full/!1800,1800/0/default.jpg"
+  },
+  {
+   "id": "loc-2014704168",
+   "chapter": "9-yekaterinburg",
+   "title": "Их Императорские Величества и Августейшие дети",
+   "titleOriginal": "Czar and Family",
+   "maker": "Bain News Service",
+   "date": "1917-03-19",
+   "collection": "Library of Congress, Prints and Photographs Division, George Grantham Bain Collection",
+   "callNumber": "LC-B2- 4157-5 [P&P]",
+   "url": "https://www.loc.gov/item/2014704168/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2014704168.jpg",
+   "rights": "No known restrictions on publication. For more information, see George Grantham Bain Collection - Rights and Restrictions Information https://www.loc.gov/rr/print/res/274_bain.html",
+   "license": "no known restrictions",
+   "caption": "Семейный портрет довоенных лет, разосланный в марте 1917 г.: Николай II, Александра Фёдоровна, четыре дочери и Алексей. Эмульсия негатива повреждена.",
+   "place": null,
+   "size": [
+    2000,
+    1451
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/ggbain/23900/23996u.tif"
+  },
+  {
+   "id": "loc-2014713454",
+   "chapter": "e1-after",
+   "title": "Троцкий обращается к красноармейцам",
+   "titleOriginal": "Trotzky [i.e. Trotsky] addressing \"The Red Guard\"",
+   "maker": "Bain News Service",
+   "date": "между ок. 1920 и ок. 1925",
+   "collection": "Library of Congress, Prints and Photographs Division, George Grantham Bain Collection",
+   "callNumber": "LC-B2- 5580-6 [P&P]",
+   "url": "https://www.loc.gov/item/2014713454/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2014713454.jpg",
+   "rights": "No known restrictions on publication. For more information, see George Grantham Bain Collection - Rights and Restrictions Information https://www.loc.gov/rr/print/res/274_bain.html",
+   "license": "no known restrictions",
+   "caption": "Председатель Реввоенсовета в длинной шинели перед строем: Гражданская война — время его поездов и речей.",
+   "place": null,
+   "size": [
+    2000,
+    1458
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/ggbain/33300/33302u.tif"
+  },
+  {
+   "id": "loc-2014713395",
+   "chapter": "e1-after",
+   "title": "Москва: смотр Красной армии",
+   "titleOriginal": "Moscow -- review of Red Army",
+   "maker": "Bain News Service",
+   "date": "между ок. 1920 и ок. 1925",
+   "collection": "Library of Congress, Prints and Photographs Division, George Grantham Bain Collection",
+   "callNumber": "LC-B2- 5569-8 [P&P]",
+   "url": "https://www.loc.gov/item/2014713395/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2014713395.jpg",
+   "rights": "No known restrictions on publication. For more information, see George Grantham Bain Collection - Rights and Restrictions Information https://www.loc.gov/rr/print/res/274_bain.html",
+   "license": "no known restrictions",
+   "caption": "Красная площадь, Исторический музей за спиной: красноармейцы в шинелях и шлемах идут под знамёнами новой столицы.",
+   "place": {
+    "name": "Красная площадь, Москва",
+    "lat": 55.7539,
+    "lng": 37.6208
+   },
+   "size": [
+    2000,
+    1451
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/ggbain/33200/33243u.tif"
+  },
+  {
+   "id": "loc-2014715123",
+   "chapter": "e1-after",
+   "title": "В. И. Ленин",
+   "titleOriginal": "Lenin",
+   "maker": "Bain News Service",
+   "date": "между ок. 1920 и ок. 1925",
+   "collection": "Library of Congress, Prints and Photographs Division, George Grantham Bain Collection",
+   "callNumber": "LC-B2- 5834-15 [P&P]",
+   "url": "https://www.loc.gov/item/2014715123/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2014715123.jpg",
+   "rights": "No known restrictions on publication. For more information, see George Grantham Bain Collection - Rights and Restrictions Information https://www.loc.gov/rr/print/res/274_bain.html",
+   "license": "no known restrictions",
+   "caption": "Ленин начала 1920-х: годы военного коммунизма, НЭПа и образования СССР. Он умрёт в январе 1924 г.",
+   "place": null,
+   "size": [
+    1456,
+    2000
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/ggbain/34900/34971u.tif"
+  },
+  {
+   "id": "loc-2014715282",
+   "chapter": "e1-after",
+   "title": "Л. Троцкий",
+   "titleOriginal": "Trotzky [Trotsky]",
+   "maker": "Bain News Service",
+   "date": "между ок. 1920 и ок. 1925",
+   "collection": "Library of Congress, Prints and Photographs Division, George Grantham Bain Collection",
+   "callNumber": "LC-B2- 5858-2 [P&P]",
+   "url": "https://www.loc.gov/item/2014715282/",
+   "image": "/mnt/project-files/pictures-revolution/loc-2014715282.jpg",
+   "rights": "No known restrictions on publication. For more information, see George Grantham Bain Collection - Rights and Restrictions Information https://www.loc.gov/rr/print/res/274_bain.html",
+   "license": "no known restrictions",
+   "caption": "Троцкий за письменным столом в военной гимнастёрке. В 1940 г. его убьют в Мексике.",
+   "place": null,
+   "size": [
+    2000,
+    1448
+   ],
+   "imageFrom": "https://tile.loc.gov/storage-services/master/pnp/ggbain/35100/35130u.tif"
+  }
+ ],
+ "not_found": [
+  "Цусима (14–15 (27–28) мая 1905 г.): на loc.gov по запросам «Tsushima», «Nihonkai», «Japan Sea battle», «Rozhestvenski» нет изображения боя с правами; японские листы в фонде — только о Порт-Артуре.",
+  "Кровавое воскресенье 1905 г.: 2002717000 («Rights status not evaluated», картинки онлайн нет) и 92500022 (поля прав нет, картинки нет) — не взяты.",
+  "Декабрьское восстание 1905 г., баррикады: 2003653605 — «Rights status not evaluated», картинки онлайн нет. Плакат А. Биента 1918 г. о 1905 г. (96522681) — поля прав и картинки нет.",
+  "Броненосец «Потёмкин», Гапон, Манифест 17 октября: на loc.gov ничего не найдено.",
+  "Коронация 1896 г. и Ходынка: на loc.gov фотографий с правами нет; листы «Коронационного сборника» 1899 г. (archive.org/details/koronatsionnyjsbornikt19) без строки прав в метаданных — по правилу проекта только справочно, не взяты.",
+  "Таврический дворец 1906 г. (I Дума) и 5 (18) января 1918 г. (Учредительное собрание): отдельных снимков на loc.gov не найдено; дворец есть только на снимке февраля 1917 г. (loc-2009631822).",
+  "Ипатьевский дом: на loc.gov снимков не найдено; фотографии следствия из книги Н. А. Соколова (1925) не брались — права не установлены.",
+  "Брусилов (2003666605) и Юсупов с женой (2003666607): «Rights status not evaluated», картинок онлайн нет. Корнилов, Распутин: подходящих записей с правами не найдено.",
+  "Плакаты 1918–1920 гг.: Д. Моор «1 Мая» (2002719146) и В. Дени «Освободители» (2002719148) — «Rights status not evaluated», картинок онлайн нет; В. Лебедев, ROSTA (2021669074, Мировая цифровая библиотека) — поля прав нет, художник умер в 1967 г. — не взяты.",
+  "Голод 1921 г.: 89710087 (Underwood & Underwood) — поля прав и картинки нет.",
+  "Ленин и Сталин, 1922 (94505311): «Publication may be restricted» — не взят.",
+  "Музейные картины: Метрополитен (API v1.1) — Репина нет, у Серова и Кустодиева записи не в общественном достоянии («Village Festival», 1924); Rijksmuseum — Репина нет; NGA не проверялась. Картин Репина, Серова, Кустодиева в общественном достоянии в открытых собраниях не найдено.",
+  "Плакат «Karl Marx» (2018697159, Popular Graphic Arts): скачан (loc-2018697159.jpg), но в список не включён — дата каталога 1892 г. не сходится с подписью «Hellerau» (посёлок основан в 1909 г.), автор и срок прав неясны.",
+  "Иллюстрации к главе 8 только две: снимков Учредительного собрания и переезда правительства в Москву на loc.gov не найдено."
+ ]
+}

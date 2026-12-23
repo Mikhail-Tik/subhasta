@@ -27,7 +27,100 @@
     "transitionMs": 3500
   },
   "vectors": [],
-  "quizzes": [],
+  "quizzes": [
+    {
+      "id": "quiz-rev-samsonov",
+      "type": "commander-choice",
+      "timeLimitSec": 25,
+      "question": "5 августа 1914 года, Петергоф. Посол Палеолог просит: на Францию идут 25 германских корпусов — наступайте немедленно. А русская армия ещё не собрана. Как поступит главнокомандующий?",
+      "options": [
+        {
+          "id": "quiz-rev-samsonov-1",
+          "text": "Сначала закончит мобилизацию",
+          "isCorrect": false,
+          "consequenceCaption": "«Быть может, я даже не дождусь, пока сосредоточатся все корпуса», — отвечает великий князь Николай Николаевич. 14 августа армии идут в Восточную Пруссию; к концу месяца армия Самсонова разгромлена у Сольдау. «Мы были обязаны принести эту жертву Франции», — скажет Сазонов."
+        },
+        {
+          "id": "quiz-rev-samsonov-2",
+          "text": "Ударит только по Австрии в Галиции",
+          "isCorrect": false,
+          "consequenceCaption": "«Быть может, я даже не дождусь, пока сосредоточатся все корпуса», — отвечает великий князь Николай Николаевич. 14 августа армии идут в Восточную Пруссию; к концу месяца армия Самсонова разгромлена у Сольдау. «Мы были обязаны принести эту жертву Франции», — скажет Сазонов."
+        },
+        {
+          "id": "quiz-rev-samsonov-3",
+          "text": "Ударит, не дожидаясь конца сосредоточения",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "«Быть может, я даже не дождусь, пока сосредоточатся все корпуса», — отвечает великий князь Николай Николаевич. 14 августа армии идут в Восточную Пруссию; к концу месяца армия Самсонова разгромлена у Сольдау. «Мы были обязаны принести эту жертву Франции», — скажет Сазонов.",
+      "curiosityFact": "Встретив посла, великий князь воскликнул: «Бог и Жанна д’Арк с нами! Мы победим!»",
+      "provenance": [
+        {
+          "sourceId": "paleologue-en-1925-t1",
+          "citationDetail": "с. 61: «I therefore beg Your Majesty to order your troops to take the offensive immediately»; «God and Joan of Arc are with us!» (перевод редакции); запись среды 5 августа 1914 г.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "paleologue-en-1925-t1",
+          "citationDetail": "с. 62: «Perhaps I shan't even wait till the concentration of all my corps is complete… It will probably be the 14th August»",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "paleologue-en-1925-t1",
+          "citationDetail": "с. 80: армии «will take the offensive at dawn to-morrow» (13 августа); с. 106: «Samsonov's army has been destroyed»; «We owed this sacrifice to France»",
+          "certainty": "V"
+        }
+      ],
+      "points": 1000,
+      "difficulty": 2
+    },
+    {
+      "id": "quiz-rev-tsar-command",
+      "type": "commander-choice",
+      "timeLimitSec": 25,
+      "question": "Август 1915 года. Армия отступает. Великий князь Дмитрий везёт царю компромисс: пусть Николай II примет командование, но оставит при себе Николая Николаевича. Что решит царь?",
+      "options": [
+        {
+          "id": "quiz-rev-tsar-command-1",
+          "text": "Соглашается на компромисс Дмитрия",
+          "isCorrect": false,
+          "consequenceCaption": "Решение «бесповоротно», передаёт послу Вырубова. 4 сентября царь уезжает в Ставку и 5-го принимает командование. Теперь каждое поражение — его. Палеолог в эти дни пишет в Париж: революции до конца войны уже нельзя исключать."
+        },
+        {
+          "id": "quiz-rev-tsar-command-2",
+          "text": "Оставляет командование Николаю Николаевичу",
+          "isCorrect": false,
+          "consequenceCaption": "Решение «бесповоротно», передаёт послу Вырубова. 4 сентября царь уезжает в Ставку и 5-го принимает командование. Теперь каждое поражение — его. Палеолог в эти дни пишет в Париж: революции до конца войны уже нельзя исключать."
+        },
+        {
+          "id": "quiz-rev-tsar-command-3",
+          "text": "Сам принимает командование, без великого князя",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Решение «бесповоротно», передаёт послу Вырубова. 4 сентября царь уезжает в Ставку и 5-го принимает командование. Теперь каждое поражение — его. Палеолог в эти дни пишет в Париж: революции до конца войны уже нельзя исключать.",
+      "curiosityFact": "Царь, по словам Вырубовой, сказал: «Быть может, для спасения России нужна искупительная жертва. Я хочу быть ею».",
+      "provenance": [
+        {
+          "sourceId": "paleologue-en-1925-t2",
+          "citationDetail": "с. 64–65 (запись 2 сентября 1915 г.): «Is the decision irrevocable?» — «Oh, yes! Absolutely!»; «Perhaps a scapegoat is needed to save Russia. I mean to be the victim» (перевод редакции)",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "paleologue-en-1925-t2",
+          "citationDetail": "с. 66–67: компромисс Дмитрия Павловича — «the Emperor would assume supreme command, but keep the Grand Duke with him as Quartermaster-General»; царь «absolutely set on sending the Grand Duke Nicholas away from the army»",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "paleologue-en-1925-t2",
+          "citationDetail": "с. 69: «Until quite recently it was possible to think that there would be no revolutionary disorder before the end of the war. I cannot say the same to-day»; 5 сентября: «He takes over the command to-day»",
+          "certainty": "V"
+        }
+      ],
+      "points": 1000,
+      "difficulty": 2
+    }
+  ],
   "narrativeBeats": [
     {
       "timeOffset": 0.0,

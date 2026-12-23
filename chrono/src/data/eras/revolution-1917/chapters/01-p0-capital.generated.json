@@ -27,7 +27,95 @@
     "transitionMs": 3500
   },
   "vectors": [],
-  "quizzes": [],
+  "quizzes": [
+    {
+      "id": "quiz-rev-marx-geneva",
+      "type": "commander-choice",
+      "timeLimitSec": 25,
+      "question": "1866 год, Лондон. Маркс готовит первый конгресс Интернационала в Женеве, а на столе — огромная рукопись «Капитала», в которой разберётся только он сам. Что он выберет?",
+      "options": [
+        {
+          "id": "quiz-rev-marx-geneva-1",
+          "text": "Не едет в Женеву — дописывает книгу",
+          "isCorrect": true
+        },
+        {
+          "id": "quiz-rev-marx-geneva-2",
+          "text": "Едет на конгресс, отложив «Капитал»",
+          "isCorrect": false,
+          "consequenceCaption": "Закончить главный труд для рабочих, считает Маркс, важнее всего, что он сделает на конгрессе. С января 1866-го по март 1867-го он отделывает первый том, а в апреле сам везёт остаток рукописи в Гамбург, к издателю Отто Мейснеру."
+        },
+        {
+          "id": "quiz-rev-marx-geneva-3",
+          "text": "Отдаёт рукопись Энгельсу на доработку",
+          "isCorrect": false,
+          "consequenceCaption": "Закончить главный труд для рабочих, считает Маркс, важнее всего, что он сделает на конгрессе. С января 1866-го по март 1867-го он отделывает первый том, а в апреле сам везёт остаток рукописи в Гамбург, к издателю Отто Мейснеру."
+        }
+      ],
+      "explanation": "Закончить главный труд для рабочих, считает Маркс, важнее всего, что он сделает на конгрессе. С января 1866-го по март 1867-го он отделывает первый том, а в апреле сам везёт остаток рукописи в Гамбург, к издателю Отто Мейснеру.",
+      "curiosityFact": "Сроки Маркс назначал себе не раз: в 1851 году — «пять недель», в 1859-м — «шесть недель». А книга рождалась почти восемнадцать лет.",
+      "provenance": [
+        {
+          "sourceId": "mehring-1936",
+          "citationDetail": "с. 357: Маркс отказался ехать на Женевский конгресс, так как «the completion of his main work… seemed more important for the cause of the workers»; «In 1851 it was „five weeks“, and in 1859 it was „six weeks“»; рукопись «could have been prepared for publication by no one apart from himself, not even by Engels» (перевод редакции)",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "mehring-1936",
+          "citationDetail": "с. 358: «In April 1867 Marx himself took the rest of the manuscript to Hamburg»",
+          "certainty": "S"
+        }
+      ],
+      "points": 1000,
+      "difficulty": 2
+    },
+    {
+      "id": "quiz-rev-kapital-censor",
+      "type": "commander-choice",
+      "timeLimitSec": 25,
+      "question": "1872 год, Петербург. Цензоры читают русский перевод «Капитала» и сами признают: убеждения автора — вполне социалистические. Что решит цензурный комитет?",
+      "options": [
+        {
+          "id": "quiz-rev-kapital-censor-1",
+          "text": "Запретит перевод и арестует тираж",
+          "isCorrect": false,
+          "consequenceCaption": "Разрешение дано с пояснением: изложение «не делает книгу доступной для всех», а написана она «строго научно» — преследовать незачем. Перевод Даниельсона и Лопатина выходит весной 1872 года — первым переводом «Капитала» в мире."
+        },
+        {
+          "id": "quiz-rev-kapital-censor-2",
+          "text": "Пропустит: книга слишком научна для всех",
+          "isCorrect": true
+        },
+        {
+          "id": "quiz-rev-kapital-censor-3",
+          "text": "Пропустит, вырезав опасные главы",
+          "isCorrect": false,
+          "consequenceCaption": "Разрешение дано с пояснением: изложение «не делает книгу доступной для всех», а написана она «строго научно» — преследовать незачем. Перевод Даниельсона и Лопатина выходит весной 1872 года — первым переводом «Капитала» в мире."
+        }
+      ],
+      "explanation": "Разрешение дано с пояснением: изложение «не делает книгу доступной для всех», а написана она «строго научно» — преследовать незачем. Перевод Даниельсона и Лопатина выходит весной 1872 года — первым переводом «Капитала» в мире.",
+      "curiosityFact": "Из 3000 экземпляров тысяча разошлась меньше чем за два месяца, а вскоре Маркс пишет: тираж «уже почти распродан».",
+      "provenance": [
+        {
+          "sourceId": "mehring-1936",
+          "citationDetail": "с. 385: «Permission to publish the translation was given by the Russian censorship authorities»; «the manner of its presentation is certainly not such as to make the book open to all… written in a strictly scientific fashion»; «by the 25th of May a thousand copies, or one third of the total edition, had been sold»; «The first translation of the first volume appeared in Russia» (перевод редакции)",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "marx-kapital-1883",
+          "citationDetail": "с. XV: «Eine treffliche russische Uebersetzung… erschien im Frühling 1872 zu Petersburg. Die Auflage von 3000 Exemplaren ist jetzt schon beinahe vergriffen»",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "marx-kapital-ru-1872",
+          "citationDetail": "титульный лист (л. 0 копии): «С.-Петербург. Издание Н. П. Полякова. 1872»",
+          "certainty": "V"
+        }
+      ],
+      "points": 1000,
+      "difficulty": 2
+    }
+  ],
   "narrativeBeats": [
     {
       "timeOffset": 0.0,

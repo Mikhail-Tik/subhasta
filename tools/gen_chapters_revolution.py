@@ -60,8 +60,16 @@ def dual(start, end):
     return '%s (%s) %d г.' % (span_days(o1, o2), span_days(n1, n2), n1[0])
 def span(first, last): return dual(first['date'], last['date'])
 
-raw = [json.load(open(p, encoding='utf-8')) for p in sorted(glob.glob(os.path.join(RAW, '*.json')))]
+raw = [json.load(open(p, encoding='utf-8')) for p in sorted(glob.glob(os.path.join(RAW, '*.json')))
+       if os.path.basename(p) not in ('people.json', 'quizzes.json', 'pictures.json')]
+# the people of the era (R-6: role, dates and stops), the questions «Точка поворота» (R-11): their own files beside the chapters'
+def side_file(name):
+    path = os.path.join(RAW, name)
+    return json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {}
+ppl, quiz = side_file('people.json'), side_file('quizzes.json')
 editions, people, chapters, voices = {}, {}, {}, []
+for extra_ in (ppl, quiz):
+    for k, v in extra_.get('editions', {}).items(): editions.setdefault(k, v)
 for r in raw:
     for k, v in r['editions'].items():
         if k in editions and editions[k]['title'] != v['title']: print('edition %s: two records, the first kept' % k, file=sys.stderr)
@@ -122,6 +130,19 @@ for cid in [c for c in ORDER if c in chapters]:
     if not ch['places']: del ch['places']
     made.append(ch)
 chronicle.sort(key=lambda e: (jdn(e['date']['start']), e['date'].get('time', '12:00')))
+
+# the questions «Точка поворота» (data/research/v90/raw/quizzes.json): the right answer is what was decided, every wrong one shows
+# the real course; the right answer's place among the options is a function of the question's id, so the film asks the same way each time
+for x in quiz.get('quizzes', []):
+    c = next((c for c in made if c['id'] == x['chapter']), None)
+    if not c: sys.exit('quiz %s: no chapter %s' % (x['id'], x['chapter']))
+    wrong = [{'text': w, 'isCorrect': False, 'consequenceCaption': x['explanation']} for w in x['wrong']]
+    at_ = sum(map(ord, x['id'])) % (len(wrong) + 1)
+    opts = wrong[:at_] + [{'text': x['right'], 'isCorrect': True}] + wrong[at_:]
+    c['quizzes'].append({'id': x['id'], 'type': 'commander-choice', 'timeLimitSec': 25, 'question': x['question'],
+        'options': [{'id': '%s-%d' % (x['id'], i + 1), **o} for i, o in enumerate(opts)], 'explanation': x['explanation'],
+        'curiosityFact': x['curiosityFact'], 'provenance': [prov({'edition': p_['sourceId'], 'cite': p_['citationDetail'], 'flag': p_['certainty']}) for p_ in x['provenance']],
+        'points': 1000, 'difficulty': x.get('difficulty', 1)})
 
 # the chapters tile the timeline by the seconds of their scenes
 total = sum(sum(b['durationSec'] for b in c['narrativeBeats']) for c in made); at = 0
@@ -212,17 +233,35 @@ for r in regions.values(): r['activeIn'].sort(key=ORDER.index)
 
 # people: everyone named (the full record — role in two or three sentences, stops, portrait — is task R-6)
 persons = []
+for pid in ppl.get('people', {}): appears.setdefault(pid, [])
 for pid in sorted(appears):
-    if pid not in people: sys.exit('person %s is named but not described' % pid)
-    p = people[pid]; seen = appears[pid]
+    if pid not in people and pid not in ppl.get('people', {}): sys.exit('person %s is named but not described' % pid)
+    p = people.get(pid) or ppl['people'][pid]; seen = appears[pid]
     name = p.get('full') or p['name']
     if seen:
         role = 'В фильме эпохи: ' + '; '.join('«%s»' % b['what'] for b in sorted(seen, key=when)[:4]) + '.'
         rp = prov(sorted(seen, key=when)[0]['sources'][0])
     else:
-        node = next(n for n in nodes if pid in n.get('people', []))
-        role = 'Голос эпохи: «%s».' % node['headline']; rp = node['provenance']
+        node = next((n for n in nodes if pid in n.get('people', [])), None)
+        if node: role = 'Голос эпохи: «%s».' % node['headline']; rp = node['provenance']
+        else:
+            full = ppl['people'][pid]; role = full['role']; rp = prov(full['role_source'])
     rec = {'id': pid, 'name': name, 'short': p['name'], 'side': 'civil', 'role': role[:450], 'roleProvenance': rp, 'provenance': [rp]}
+    full = ppl.get('people', {}).get(pid)
+    if full:
+        if len(full['role']) > 450: sys.exit('person %s: role over 450' % pid)
+        rec['role'] = full['role']; rec['roleProvenance'] = prov(full['role_source'])
+        for k in ('born', 'died', 'rank'):
+            if full.get(k): rec[k] = full[k]
+        rec['provenance'] = [rec['roleProvenance']] + [prov(full[k]) for k in ('life_source', 'rank_source') if full.get(k)]
+        stops = []
+        for st in full.get('stops', []):
+            if not re.match(r'^\d{4}-\d{2}-\d{2}$', st['from']): continue   # a stop dated by its month or year only: a day the source did not give is never made up
+            pl = st['place']
+            x = {'from': st['from'], 'place': {'name': pl['name'], 'coord': {'lat': pl['lat'], 'lng': pl['lng']}}, 'what': st['what'][:120], 'provenance': prov(st['source'])}
+            if st.get('to') and re.match(r'^\d{4}-\d{2}-\d{2}$', st['to']) and st['to'] >= st['from']: x['to'] = st['to']
+            stops.append(x)
+        if stops: rec['stops'] = sorted(stops, key=lambda x: x['from'])
     persons.append(rec)
 
 lib = []
