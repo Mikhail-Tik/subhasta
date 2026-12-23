@@ -122,8 +122,10 @@ try { eraTitle = JSON.parse(readFileSync(join(dist, 'era', firstEra, firstCore),
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const early = (tex) => [firstCore && `<link rel="preload" href="era/${firstEra}/${firstCore}" as="fetch" crossorigin>`,
   rivers && `<link rel="preload" href="world/${rivers}" as="fetch" crossorigin>`,
-  /* the globe's picture only when the page opens on the globe: an address straight into a place at 1:1 (#ground-…) draws no globe */
-  `<script>if(!/^#ground-/.test(location.hash)){var l=document.createElement('link');l.rel='preload';l.as='image';l.crossOrigin='anonymous';`
+  /* the globe's picture only when the page opens on the globe: an address straight into a place at 1:1 (#ground-…) draws no globe.
+     Asked as the globe will read it (globe/earth.ts load): a fetch where the browser decodes pictures off the page's thread, an
+     image where it does not — a preload of the other kind is not used, and the picture came twice (D-43) */
+  `<script>if(!/^#ground-/.test(location.hash)){var l=document.createElement('link');l.rel='preload';l.as=typeof createImageBitmap==='function'?'fetch':'image';l.crossOrigin='anonymous';`
   + `l.href=${JSON.stringify(`${tex}globe/0.jpg`)};document.head.appendChild(l)}</script>`].filter(Boolean).join('\n');
 const boot = `<div class="cg-load cg-boot" aria-hidden="true" style="position:fixed;inset:0;z-index:1;display:grid;place-items:center;background:#07090D;color:#F2ECE1">`
   + `<div class="cg-load-in"><div class="cg-kick">${esc(PRODUCT)}</div><div class="cg-load-name">${esc(eraTitle)}</div><div class="cg-load-bar"><i></i></div>`
