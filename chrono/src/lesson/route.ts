@@ -103,9 +103,14 @@ export function clip(v: unknown, max: number, lines = false): string {
   s = s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '');
   return s.length > max ? s.slice(0, max - 1).trimEnd() + '…' : s;
 }
-/** An id from a name or an old id: lower-case latin letters, digits and hyphens. */
+/* Russian letters spelt in latin ones, so a teacher's «Бородино за урок» gives «borodino-za-urok» for its id and its file's name */
+const LATIN: Record<string, string> = {
+  а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'e', ж: 'zh', з: 'z', и: 'i', й: 'i', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r',
+  с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'iu', я: 'ia', і: 'i', ѣ: 'e', ѳ: 'f', ѵ: 'i',
+};
+/** An id from a name or an old id: lower-case latin letters, digits and hyphens; Russian letters are spelt in latin ones. */
 export function slug(v: unknown, fallback: string): string {
-  const s = typeof v === 'string' ? v.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, LIMITS.id) : '';
+  const s = typeof v === 'string' ? v.toLowerCase().replace(/[а-яёіѣѳѵ]/g, (c) => LATIN[c] ?? '').replace(/[^a-z0-9-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, LIMITS.id) : '';
   return ID.test(s) ? s : fallback;
 }
 const num = (v: unknown, lo: number, hi: number): number | undefined => (typeof v === 'number' && Number.isFinite(v) && v >= lo && v <= hi ? v : undefined);

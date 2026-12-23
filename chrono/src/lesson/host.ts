@@ -50,8 +50,9 @@ export interface LessonHost {
   here(): Here;
   /** the projector (H): set it, or only ask */
   projector(on?: boolean): boolean;
-  /** the sheet «Урок» put away (a route starts) */
+  /** the sheet «Урок» put away (a route starts), or opened (from the bar of a route being made) */
   closeSheet(): void;
+  openSheet(): void;
   /** the reading room's shelf of the cartridge's short lessons («Урок за три минуты») */
   shortLessons(): void;
 }

@@ -32,8 +32,9 @@ export class Attention {
     word.textContent = 'Экран затемнён · любая клавиша или касание — вернуть картину';
     this.blank.append(word);
     this.blank.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); this.set('blank', false); this.onChange(); });
-    this.element.append(this.spot, this.trail, this.dot, this.blank);
-    parent.append(this.element);
+    this.element.append(this.spot, this.trail, this.dot);
+    /* the blank screen covers the lesson's band too; the pointer and the spotlight leave the band clear */
+    parent.append(this.element, this.blank);
     addEventListener('pointermove', this.move, { passive: true, capture: true });
     addEventListener('pointerdown', this.move, { passive: true, capture: true });
     addEventListener('wheel', this.wheel, { passive: false, capture: true });
@@ -50,6 +51,7 @@ export class Attention {
     this.element.classList.toggle('cg-att-pointer', this.on.pointer);
     this.element.classList.toggle('cg-att-spotlight', this.on.spotlight);
     this.element.classList.toggle('cg-att-blanked', this.on.blank);
+    this.blank.classList.toggle('cg-att-blank-on', this.on.blank);
     if (!this.on.pointer) { this.path.length = 0; this.clear(); }
     this.paint();
   }
@@ -67,7 +69,7 @@ export class Attention {
     removeEventListener('pointerdown', this.move, { capture: true });
     removeEventListener('wheel', this.wheel, { capture: true });
     removeEventListener('resize', this.size);
-    this.element.remove();
+    this.element.remove(); this.blank.remove();
   }
 
   private readonly move = (e: PointerEvent): void => {

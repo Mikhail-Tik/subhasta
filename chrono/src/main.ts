@@ -727,7 +727,14 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
      lessons on the ground («Урок за три минуты») stay on the reading room's shelf, one touch away from the sheet */
   let lessons: Lessons | null = null, lessonsAsk: Promise<Lessons> | null = null;
   const lessonsWait = waitLine();
-  dock.add({ id: 'lessons', label: 'Урок', order: 20, panel: () => lessons?.panel ?? lessonsWait, shown: () => !ground?.panels.lesson,
+  /* on a ground with its own «Урок» (the eyes, what is seen) the routes' tab steps aside, and comes back as «Маршрут» while a route
+     is being made there */
+  const lessonsShown = (): boolean => {
+    const both = !!ground?.panels.lesson, l = dock.button('lessons')?.querySelector('.cg-dt-l');
+    if (l) l.textContent = both ? 'Маршрут' : 'Урок';
+    return !both || !!lessons?.editing;
+  };
+  dock.add({ id: 'lessons', label: 'Урок', order: 20, panel: () => lessons?.panel ?? lessonsWait, shown: lessonsShown,
     hint: 'Маршруты урока: остановки, пауза мира, указка и прожектор, свой маршрут ссылкой; уроки за три минуты',
     open: () => { if (!lessons) readyLessons().then(() => dock.renew('lessons'), () => { lessonsWait.textContent = 'Не загрузилось: проверьте соединение'; }); } });
   dock.add({ id: 'hours', label: 'Часы боя', short: 'Часы', order: 30, panel: fieldBar.element, shown: () => fieldBar.active && !filming, hint: 'Фаза этого часа, все фазы по часам, ключ плана',
@@ -1628,6 +1635,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     },
     projector: (on) => { if (on !== undefined && on !== lesson) setLesson(on); return lesson; },
     closeSheet: () => dock.close(),
+    openSheet: () => { quiet(); dock.refresh(); dock.open('lessons'); },
     shortLessons: () => { quiet(); withRoom((r) => r.go({ kind: 'index', what: 'lessons' })); },
   };
   function readyLessons(): Promise<Lessons> {

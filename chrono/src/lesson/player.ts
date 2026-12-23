@@ -14,8 +14,6 @@ import { lessonAct, LESSON_KEYS, type LessonAct } from './keys';
 import { plannedMinutes, readRoute, stopsWord, type LessonRoute, type StopLook } from './route';
 
 import { NOW_KEY } from './wake';
-/** a place on its way is waited for this long before the stop gives up holding it (a slow machine, a failed read) */
-const SETTLE_MS = 30000;
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] => {
   const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e;
@@ -66,8 +64,8 @@ export class LessonPlayer {
   private want = true;              // the world held (true) or running, as the stop or the teacher last asked
   private applied = false;          // that wish is given to the place now on the screen
   private placeKey = '';
-  private arrived = 0;
   private tick = 0;
+  private sized: ResizeObserver | null = null;
   /** the route was put away (× or a new route): the page takes its strips back */
   onEnd: () => void = () => {};
 
@@ -124,7 +122,22 @@ export class LessonPlayer {
     addEventListener('keydown', this.anyKey, true);
     this.tick = window.setInterval(() => this.update(), 250);
     document.body.classList.add('cg-ls-on');
+    /* the page's strips, sheets and the room's bars stand on the band: its real height (a long task, a narrow screen), not a guess */
+    if (typeof ResizeObserver === 'function') {
+      this.sized = new ResizeObserver(() => this.measure());
+      this.sized.observe(this.element);
+    }
     this.update();
+  }
+
+  private measure(): void {
+    const h = Math.ceil(this.element.getBoundingClientRect().height);
+    if (h <= 0 || document.body.classList.contains('cg-ls-free')) return;
+    const was = document.documentElement.style.getPropertyValue('--ls-h');
+    if (was === `${h}px`) return;
+    document.documentElement.style.setProperty('--ls-h', `${h}px`);
+    /* the globe and the ground size their pictures to the room left: tell them it changed */
+    dispatchEvent(new Event('resize'));
   }
 
   get stop(): number { return this.index; }
@@ -143,7 +156,7 @@ export class LessonPlayer {
     this.index = i;
     const s = this.route.stops[i]!;
     this.want = !s.run;
-    this.applied = false; this.placeKey = ''; this.arrived = performance.now();
+    this.applied = false; this.placeKey = '';
     this.showList(false);
     this.draw();
     this.save();
@@ -162,6 +175,8 @@ export class LessonPlayer {
 
   end(): void {
     clearInterval(this.tick);
+    this.sized?.disconnect(); this.sized = null;
+    document.documentElement.style.removeProperty('--ls-h');
     removeEventListener('keydown', this.key, true);
     removeEventListener('keydown', this.anyKey, true);
     this.attention.dispose();
@@ -207,7 +222,9 @@ export class LessonPlayer {
     const key = this.host.placeKey();
     if (key !== this.placeKey) { this.placeKey = key; if (key) this.applied = false; }
     const held = this.host.held();
-    if (!this.applied && held !== null && key && performance.now() - this.arrived < SETTLE_MS) {
+    /* however long the place takes to come (a school's laptop draws a 1:1 scene in seconds, a machine without a graphics card in a
+       minute); in «Свободно» the places the class walks into are the class's own */
+    if (!this.applied && held !== null && key && !this.free) {
       if (held !== this.want) this.host.hold(this.want);
       this.applied = true;
     }
@@ -253,6 +270,7 @@ export class LessonPlayer {
     this.pill.hidden = !on;
     this.attention.off(); this.syncTools();
     this.save();
+    if (on) dispatchEvent(new Event('resize')); else this.measure();
     if (!on) this.go(this.index, true);
   }
   private save(): void {

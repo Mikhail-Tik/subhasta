@@ -7,6 +7,8 @@ export interface HomeActions {
   start(route: LessonRoute): void;
   /** the reading room's shelf of the cartridge's short lessons */
   shortLessons(): void;
+  /** a route of the page copied, to change */
+  copy(route: LessonRoute): void;
 }
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] => {
@@ -40,8 +42,15 @@ export class LessonHome {
   /** One line over the lists: a route that could not be opened, what was dropped from one that was. */
   say(text: string): void { this.note.textContent = text; this.note.hidden = !text; }
 
+  /** While a route is being made, its editor takes the place of the lists; null gives them back. */
+  edit(editor: HTMLElement | null): void {
+    for (const c of [...this.element.children]) if (c !== this.note) (c as HTMLElement).hidden = !!editor && c !== editor;
+    if (editor && editor.parentElement !== this.element) this.element.append(editor);
+  }
+
   private draw(): void {
-    this.ours.replaceChildren(...this.routes.map((r) => routeCard(r, [{ label: 'Начать урок', main: true, run: () => this.act.start(r) }])));
+    this.ours.replaceChildren(...this.routes.map((r) => routeCard(r, [{ label: 'Начать урок', main: true, run: () => this.act.start(r) },
+      { label: 'Изменить копию', run: () => this.act.copy(r) }])));
     if (!this.routes.length) this.ours.append(el('p', 'cg-lh-lead', 'Для этой эпохи готовых маршрутов пока нет — соберите свой.'));
   }
 }
