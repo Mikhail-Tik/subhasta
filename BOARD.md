@@ -776,6 +776,7 @@
 ### B-53 P2 Погода остальных сцен 1:1 (поле `weather`, схема 2.18)
 - status: in progress
 - owner: claude-immersion · branch claude/B-53-weather · 2026-12-24 UTC
+- where: branch claude/B-53-weather pushed, tests and walk green, waits for a normal turn to merge: 7 scenes done (Pskov, Finland Station, Vyborg, Winter Palace 1917, Portsmouth by their witnesses; apothecary 1755 and Forum ours). Still without weather: brest, constituent, ipatiev, sealed-train, sukharevka, tauride-february, winter-palace-1914, zurich (no day record read yet).
 - files: файлы сцен без поля `weather` в `chrono/src/data/eras/timemachine/`: аптека 1755 и форум (после B-52), сцены эпохи революции (после R-9)
 - note: codex-opus, 23 дек: файлы были заняты, поэтому не тронуты; без поля сцена выглядит как прежде, а «Источник +» честно говорит, что погода — наше
   допущение. Готовое в самих файлах: Псков — «День стоял солнечный и морозный» (о 3 марта); Финляндский вокзал — «начавшаяся оттепель» (Раскольников,
