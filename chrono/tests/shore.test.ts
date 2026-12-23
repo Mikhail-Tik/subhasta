@@ -1,7 +1,9 @@
 /* BOARD L-48: the shores of the 1:1 scenes (field3d/room/shore.ts, water.ts): no ground and no river ends along a ruler. */
+import type * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import type { FabricPart, RoomScene, Water } from '../src/types/sandbox';
 import { bendsOf, shoresOf, undercut, type Strip } from '../src/field3d/room/shore';
+import { buildFabric } from '../src/field3d/room/fabric';
 import { mouthOf, surfaced } from '../src/field3d/room/water';
 import { ROOM_SCENES } from '../src/data/eras/timemachine';
 
@@ -83,6 +85,12 @@ describe('a river on the face of a meadow', () => {
 });
 
 describe('the scenes', () => {
+  it('the banks and seams are drawn with the ground they belong to: not one draw call more in any scene', async () => {
+    for (const [id, load] of Object.entries(ROOM_SCENES)) {
+      const s: RoomScene = await load(), count = (scene?: RoomScene): number => { const f = buildFabric(s.fabric, false, s.view ?? 'city', undefined, scene); let n = 0; f.group.traverse((o) => { if ((o as THREE.Mesh).isMesh) n++; }); f.dispose(); return n; };
+      expect(count(s), id).toBe(count());
+    }
+  }, 60000);
   it('no palace garden, harbour or embankment is changed; the open banks stay within their weight', async () => {
     for (const [id, load] of Object.entries(ROOM_SCENES)) {
       const s: RoomScene = await load(), strips = shoresOf(s.fabric.parts, { ...s, water: surfaced(s.water ?? [], s.fabric) }), tris = strips.reduce((n, q) => n + q.geometry.getAttribute('position').count / 3, 0);
