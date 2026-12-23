@@ -3479,8 +3479,9 @@
   на землю к вещи (`ground.showThing`, F-25); прежние находки на месте.
 
 ### D-43 P1 Часть `timescenes` 1465 КБ при бюджете 1000 КБ — `measure` красный на main
-- status: open
-- owner: — (полоса D «Скорость и код»)
+- status: claimed
+- owner: Claude · поток «Скорость и код» · 2026-12-23 UTC
+- branch: `claude/D-43-entry`
 - evidence: 23 дек ~21:45 UTC, `node tools/measure.mjs` на `e787c317` (до N-52): «FAIL each part beside the page, heaviest 1465 KB
   (timescenes-bRyXvB1U.js) ≤ 1000 KB». Часть сцен 1:1 выросла после R-9 (восемь сцен революции); N-52 её не трогает (тот же хэш).
   Первый экран в бюджете, walk чистый — красна только эта строка.
