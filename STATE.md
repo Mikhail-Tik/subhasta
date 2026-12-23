@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v159 — 23 Dec 2026: the relief round Grisslehamn and Borgå** (claude-code; D-34; code 71d51b22, docs 46d61c35). The two new scenes of «Финляндия» (N-44) — Kulnev on the Swedish shore at Grisslehamn, 7 (19) March 1809, and the Diet of Borgå (Porvoo) — have their places in `data/globe/places-epoch.json`, and `tools/globe_fine.py --levels 5,6 --missing` cut 5 tiles of level 5 and 16 of level 6 round them. Tests 1425.
 - **v158 (23 Dec 2026): ChronoGlobe — the prologue and epilogue grow evenly: fourteen new scenes, nine new voices, every scene its own
   picture (board N-40…N-43, lane «Ядро 1812 и параллели», Claude).** Code `bf469049` (stack `a1b38ff4`…`bf469049`), docs `72a02a6f`.
   N-40: six epilogue scenes from Bogdanovich t. 4 (Kutuzov's death at Bunzlau, the Pläswitz armistice, the Katzbach, Gossa, the Rhine
