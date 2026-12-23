@@ -100,7 +100,8 @@
   border:1px solid var(--gold);background:rgba(7,9,13,.78);font:500 13px/1.2 var(--mono,monospace);letter-spacing:.08em;color:var(--gold)}
 @media (max-width:959px){
   /* the phone: the title above the city switcher, the bar one line that scrolls, the quest just over it */
-  .rm-head{top:max(12px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));max-width:calc(100vw - 28px)}
+  /* under the city switcher, which stands at the very top on a phone (ui/styles/groundSwitcher.css, board A-11) */
+  .rm-head{top:calc(max(10px,env(safe-area-inset-top)) + 44px);left:max(14px,env(safe-area-inset-left));max-width:calc(100vw - 28px)}
   .rm-title{font-size:22px;margin:2px 0 0}
   .rm-lede,.rm-person{display:none}
   .rm-quest{top:auto;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 62px);left:max(10px,env(safe-area-inset-left));right:auto;width:min(340px,calc(100vw - 20px));padding:8px 12px}

@@ -120,3 +120,8 @@
   .eu-city .pg-bar input::-webkit-slider-thumb { background: var(--gold); box-shadow: 0 0 0 4px rgba(212,175,55,.18); }
   .eu-city .pg-bar input::-moz-range-thumb { background: var(--gold); }
 }
+/* a sheet at the right — the dock's own, or a card a figure, a thing or a house puts up (dock.css: `--sheet-w`, `.cg-sheet-room`) —
+   and the place's card steps left of it, whole, and comes back when the sheet is put away (board A-12) */
+.eu-story { transition: right .3s cubic-bezier(.2,.75,.25,1); }
+.eu-city:has(>.cg.cg-open-panel) .eu-story { right: calc(var(--margin) + min(27rem, 36vw)); }
+.eu-city:has(>.cg.cg-open-panel .cg-sheet-room.cg-sheet:not([hidden])) .eu-story { right: calc(var(--margin) + clamp(30rem, 38%, 46rem)); }

@@ -44,6 +44,10 @@
 .cg-switch.expanded .cg-switch-others{left:auto;right:0;transform:none;grid-template-columns:1fr;width:min(420px,calc(100vw - 28px))}
 .cg-switch button{padding:3px 7px}
 .cg-switch.expanded .cg-switch-toggle{margin-left:auto}
+/* in a 1:1 scene the phone keeps the switch at the very top, over the scene's title (room.css sets the title under it): a two-line
+   title never runs under the button (board A-11) */
+.cg-switch[data-mode=room]{top:max(10px,env(safe-area-inset-top));left:14px;right:14px}
+.cg-switch[data-mode=room] .cg-switch-toggle{max-width:100%;margin-left:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
 @media(prefers-reduced-motion:reduce){.cg-switch[aria-busy=true]:after{animation:none}}
 /* on a wide screen the cities' switch stands in the strip's row at the left, in the strip's own glass and type: the destinations on the
