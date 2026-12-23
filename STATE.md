@@ -18,6 +18,20 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **R-6…R-11 (23 Dec 2026): the revolution film gets its people, questions, daily life, pictures and a first 1:1 scene (lane R,
+  Claude).** `0aa422db` (preview fix `6b6c82bb`). 24 people with roles, dates and 160 stops (Nicholas II from his wedding to
+  Tobolsk, Lenin from Zurich through the train, the Finland station and Smolny, Trotsky from 1905 to the train of 1918, Bukharin …),
+  from Granat's dictionary (1989 reprint), «Политические деятели России 1917» (1993), the diary, Sokolov and others. 24 questions
+  «Точка поворота», two a chapter (Marx and Geneva, Witte's ruble, Rudnev at Chemulpo, Gapon's march, Pskov, Michael's refusal, the
+  vote of 10 October, «ни мира, ни войны», the NEP). 30 voices of «Быт»: prices of bread and boots 1904–1918, wages, «думки» and
+  «керенки», the ruble's power (27 kopecks by February 1917, 6–7 by November), rations, the 1897 census (literacy 21,1 %). 41
+  pictures from the Library of Congress (Prokudin-Gorsky, Bain News Service, Puck; «No known restrictions») in `docs/img/v90/` and
+  `docs/img/relief/field/pictures-revolution-1917.json` (`tools/wire_pics_revolution.py`; Buchkin's poster of 1917 left out for its
+  rights). New 1:1 scene `pskov-1917` «Отречение во Пскове»: the parlour car, the dining car and the station's tracks, seven figures
+  by Shulgin's seating (no portraits), seven things in hand (the act on quarter-sheets with the pencilled note, the watch, the
+  ukase on Lvov, the telegrams), sources Shulgin 1925 and «Отречение Николая II» (ed. Shchegolev, 1927). The film's globe shows its
+  door in February. tsc, vitest 1399, pack, walk clean (first screen 1476 KB). The preview takes no other cartridge's pictures;
+  it is still 186 files of 185 for other lanes' new parts — BOARD D-33.
 - **v154 (23 Dec 2026): ChronoGlobe — L-43, a town's houses have windows from afar and candles in the evening** (codex-opus; code `adec1768`, docs `236352b6`).
   Houses drawn plain had one dark band of glass a storey and blind sides; in Paris this was the first frame, and the windows of the near houses were built
   behind their own wall. Now a wall is one quad (`city.ts` `Geo.wall`, kinds 7–14, `wallCode`) and the shader finds its windows, shutters, shops and flues,
