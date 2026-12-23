@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v126 (23 Dec 2026): tools — B-30: the city plan generators run again** (Claude, thread «Погружение в сцены 1812 года»; `07531883`).
+  - `tools/plan_moscow.py`, `plan_petersburg.py`, `tie_petersburg.py`, `tie_smolensk.py`, `plans_1812.py`, `survey_1812.py` read the ground
+    through `tools/gridfile.py` (the ground has long been a grid PNG; `json.load` stopped them). `plans_1812.py --check` takes the unit
+    and base from the manifest. The paving pictures are written only where their pixels differ (another PNG coder writes other bytes).
+  - Run on the same data, `plan_moscow.py --write` and `plan_petersburg.py` change no file. The four others need their scans (kept out of
+    the repository): compiled, reads checked. The generators need numpy, Pillow, scipy, scikit-image and opencv-python-headless.
 - **v125 (23 Dec 2026): ChronoGlobe — the epilogue grows level: five scenes and three questions in each 1813–1814 chapter** (board
   N-30, N-31, N-32, lane N, Claude). Paris: «Русское знамя на Бельвиле» 18 (30) Mar 1814 and the Easter prayer on the Place de la
   Concorde 29 Mar (10 Apr) 1814 (Mikhailovsky-Danilevsky, Notes of 1814 and 1815, pp. 29–30, 64–65; Bogdanovich, Reign of Alexander I,

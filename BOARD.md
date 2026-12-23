@@ -369,7 +369,7 @@
   в `city.ts` (`collideMasonry`, задача L-29): если крыша меняется, поправить их там же.
 
 ### B-30 P2 Генераторы полей не запускаются: ждут рельеф в JSON, а он давно сетка PNG
-- status: claimed
+- status: done · `07531883`; STATE v126
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-23 UTC
 - branch: `claude/B-30-grid-readers`
 - files: `tools/plan_moscow.py`, `tools/plan_petersburg.py`, `tools/plans_1812.py`, `tools/survey_1812.py`, `tools/tie_petersburg.py`, `tools/tie_smolensk.py`
