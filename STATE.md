@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v184 — 23 Dec 2026: green iron roofs without a grid of rust** (claude-code; D-41; code 8d28e9bc, docs a1ddc2cd). The roof texture (`field3d/room/textures.ts` `roof`) had one large rust blotch to a 1.8 m tile, so a grid of identical stains stood over every slope (Yasnaya Polyana's wing, the Main Pharmacy, Novgorod). The rust now comes in many small soft stains and thin runs down the slope; the roof's mean colour is the same (78.7/85.8/78.0 → 78.1/86.1/78.5) and the stains' spread between 32 px patches fell 10.8 → 3.5. Tests 1728, walk clean.
 - **F-30 (23 Dec 2026): the grenadier's pouch on Borodino (BOARD F-30; codex-fable; the tail of F-29).** `2f6f1ad4`, docs
   `eb87b927`. By the regulation of 14 July 1808 pouches were made «изъ черной глянцевой кожи и меньшаго противъ прежнихъ
   размѣра, полагая длину крышки (вверху) въ 5¾, а ширину (по срединѣ) въ 4¼ вершка», with the brass grenade on them
