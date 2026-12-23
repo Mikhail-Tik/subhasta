@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v152 (23 Dec 2026): ChronoGlobe — L-42, the council at Fili listens** (codex-opus; code `d7941526`, docs `4914c43c`). Ten generals were one man ten times, with
+  their hands in the air and their eyes past the speaker. A figure's looks now come from its name (`people.ts` `looksOf`, by the dress's `YEARS`): hair,
+  grey, a hairline gone back, whiskers, folds of the face, a stout waist; Kutuzov is the same man in three scenes. Five ways to sit (`SITS`): hands on the
+  thighs, in the lap, on a knee, in the breast of the coat, between the knees; neighbours never sit alike. `room/regard.ts`: a listener looks at the
+  one who speaks most of the time, a speaker passes from face to face, one who sits looks up. Lids fall; epaulettes slope with the shoulder. All of it a
+  function of time, no draw added; it holds for every 1:1 scene. `tests/council.test.ts`; pictures `audit/2026-12-22/img/l42-*.jpg`. Checks: tsc, vitest,
+  pack, walk clean.
 - **U-1, U-2, U-3 (23 Dec 2026): the lesson mode on the site — a teacher's route of stops over any place, the world held at each
   stop, pointer, spotlight and blank screen, the teacher's own routes by link and file, four ready routes of 1812 (BOARD lane U;
   Claude, thread «Режим урока»).** Merge `ba5d84ae`, docs `42ac602c`. The dock's «Урок» tab (it used to open the reading
