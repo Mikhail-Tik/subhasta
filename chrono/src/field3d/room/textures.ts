@@ -342,7 +342,10 @@ const PAINTERS: Partial<Record<Material, Painter>> = {
     /* iron sheet on standing seams, painted and weathered */
     const x = mod(u * 3, 1), seam = 1 - smooth(0.0, 0.03, Math.min(x, 1 - x));
     const cross = 1 - smooth(0.0, 0.01, Math.abs(mod(v * 2, 1) - 0.5));
-    const rust = smooth(0.62, 0.8, fbm(u, v, 6, 4, 171));
+    /* the rust in many small soft stains and thin runs down the slope, never one big blotch: one blotch to a 1.8 m tile stood in rows
+       over the whole roof (D-41). The roof's colour as a whole stays as it was */
+    const stain = smooth(0.55, 0.8, fbm(u, v, 16, 3, 171)), run = smooth(0.6, 0.9, drawn(u, v, 48, 2, 2, 173));
+    const rust = 0.5 * stain + 0.18 * run;
     const col = lerp3([78, 92, 86], [120, 74, 48], rust);
     set(o, 0.45 + 0.45 * seam + 0.06 * cross, col, 0.9 + 0.12 * fbm(u, v, 30, 2, 172), mix(0.55, 0.85, rust));
   },
