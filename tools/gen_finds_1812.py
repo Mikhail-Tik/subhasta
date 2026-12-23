@@ -76,13 +76,21 @@ def add(kind, fid, label, text, at, chapter, day, evidence, prov, about, record,
 LABEL = {'official': 'Документ', 'witness': 'Слово очевидца', 'reflection': 'Отклик'}
 MAIN = ('borodino', 'moscow', 'smolensk')
 
-# words: the grid's excerpts with a place and a day — six of each of the three dense chapters, one of each other chapter
+# words: the grid's excerpts with a place and a day — six of each of the three dense chapters, one of each other chapter, and on top of
+# them every find of this kind the globe has ever shown: nothing is taken away, only added (the author's word, 23 Dec 2026; AGENTS.md).
+# A new voice earlier in a chapter once pushed its chapter's find off the globe; now the finds already written (this script's own last
+# output) and those listed in SHOWN stay, and the limit only says how many new ones a chapter gains.
+OUT = os.path.join(ERA, 'finds.generated.json')
+# finds that stood on the globe and were pushed off before this rule held (D-31): back for good
+SHOWN = {'w-c10-izvestiya-kulm-1813', 'w-md-paris-19-march-1814', 'w-latour-new-orleans-1815'}
+if os.path.exists(OUT):
+    with open(OUT, encoding='utf-8') as fh: SHOWN |= {f['id'] for f in json.load(fh)['finds'] if f['kind'] == 'words'}
 per_chapter = {}
-for n in sorted(nodes, key=lambda n: (n['date']['start'], n['id'])):
+for n in sorted(nodes, key=lambda n: ('w-' + n['id'] not in SHOWN, n['date']['start'], n['id'])):
     ex = n.get('excerpt')
     if not ex or not n.get('place') or n['date']['precision'] not in ('day', 'hour') or n['kind'] not in LABEL: continue
     limit = 6 if n['chapterId'] in MAIN else 1
-    if per_chapter.get(n['chapterId'], 0) >= limit: continue
+    if 'w-' + n['id'] not in SHOWN and per_chapter.get(n['chapterId'], 0) >= limit: continue
     per_chapter[n['chapterId']] = per_chapter.get(n['chapterId'], 0) + 1
     shown = ex['translation']['text'] if ex['lang'] != 'ru' and ex.get('translation') else ex['text']
     who = re.sub(r'\s*[,(].*$', '', ex.get('speaker') or '')
@@ -149,7 +157,7 @@ for a in lessons.get('archive', []):
 
 finds.sort(key=lambda f: (f['day'], f.get('fromMin', 0), f['id']))
 out = {'_generated': 'by tools/gen_finds_1812.py from the cartridge\'s own records; do not edit', 'eraId': 'war-1812', 'finds': finds}
-with open(os.path.join(ERA, 'finds.generated.json'), 'w', encoding='utf-8') as fh: json.dump(out, fh, ensure_ascii=False, indent=1); fh.write('\n')
+with open(OUT, 'w', encoding='utf-8') as fh: json.dump(out, fh, ensure_ascii=False, indent=1); fh.write('\n')
 by = {}
 for f in finds: by[f['kind']] = by.get(f['kind'], 0) + 1
 on = {}

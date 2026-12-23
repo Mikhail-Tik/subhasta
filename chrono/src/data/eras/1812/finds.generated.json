@@ -1956,6 +1956,29 @@
    "record": "synchrony/napoleon-goerlitz-bohemia-peace-1813"
   },
   {
+   "id": "w-c10-izvestiya-kulm-1813",
+   "kind": "words",
+   "label": "Документ",
+   "text": "«17 числа неприятельский корпус Вандама с частию корпуса Виктора атаковал наш арриергард на Теплицкой дороге, под командою Генерал-Лейтенанта Графа Остермана; на…» — Главная квартира русской армии",
+   "at": {
+    "lat": 50.6404,
+    "lng": 13.8245
+   },
+   "chapterId": "leipzig",
+   "day": "1813-08-31",
+   "evidence": "documented",
+   "provenance": {
+    "sourceId": "c10-izvestiya-1813-1814",
+    "citationDetail": "«Известия из армии. Главная квартира город Теплиц, 19 августа 1813», с. 2",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "node",
+    "id": "c10-izvestiya-kulm-1813"
+   },
+   "record": "synchrony/c10-izvestiya-kulm-1813"
+  },
+  {
    "id": "w-napoleon-saint-dizier-partisans-1814",
    "kind": "words",
    "label": "Документ",
@@ -1979,6 +2002,30 @@
    "record": "synchrony/napoleon-saint-dizier-partisans-1814"
   },
   {
+   "id": "w-md-paris-19-march-1814",
+   "kind": "words",
+   "label": "Слово очевидца · записано позже",
+   "text": "«К довершению двухлетних побед, недоставало Русским только быть в Париже […]. В девять часов утра мы прибыли к предместиям Парижа» — А. И. Михайловский-Данилевский",
+   "at": {
+    "lat": 48.8566,
+    "lng": 2.3522
+   },
+   "chapterId": "paris",
+   "day": "1814-03-31",
+   "evidence": "mentioned",
+   "provenance": {
+    "sourceId": "md-zapiski-1814-1815",
+    "citationDetail": "«Утро 19-го марта», с. 35",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "node",
+    "id": "md-paris-19-march-1814"
+   },
+   "record": "synchrony/md-paris-19-march-1814",
+   "battleId": "paris"
+  },
+  {
    "id": "w-louis-xviii-wounds-of-state-1814",
    "kind": "words",
    "label": "Документ",
@@ -2000,6 +2047,29 @@
     "id": "louis-xviii-wounds-of-state-1814"
    },
    "record": "synchrony/louis-xviii-wounds-of-state-1814"
+  },
+  {
+   "id": "w-latour-new-orleans-1815",
+   "kind": "words",
+   "label": "Слово очевидца",
+   "text": "«Наконец рассвет открыл нам неприятеля, занявшего две трети пространства между лесом и Миссисипи. Тотчас с опушки леса в сторону реки взвилась конгривова ракета. Это был…» — майор А. Лакарьер Латур (перевод с английского)",
+   "at": {
+    "lat": 29.9425,
+    "lng": -89.9897
+   },
+   "chapterId": "vienna",
+   "day": "1815-01-08",
+   "evidence": "mentioned",
+   "provenance": {
+    "sourceId": "latour-memoir-1816",
+    "citationDetail": "p. 153–154: глава «Battle of the Eighth of January»; выдержка и «Half the troops passed the night behind the breastwork» — p. 154; на титульном листе — «Written originally in French, and translated for the author, by H. P. Nugent»; имя автора — «Arsene Lacarriere Latour» в свидетельстве о праве на обороте титула.",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "node",
+    "id": "latour-new-orleans-1815"
+   },
+   "record": "synchrony/latour-new-orleans-1815"
   }
  ]
 }
