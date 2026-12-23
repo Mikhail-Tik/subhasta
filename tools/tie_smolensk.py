@@ -123,8 +123,9 @@ def main():
     print('plan\'s Dnieper against the measured river: RMS %.0f m, median %.0f m, 90 %% within %.0f m, max %.0f m (provisional tie: RMS %.0f m)'
           % (rms, float(np.median(dist)), float(np.percentile(dist, 90)), float(dist.max()), rms0))
     # the second check: hachures against slope, under shifts of the fitted tie
-    gj = json.load(open(os.path.join(ROOT, 'docs', 'img', 'relief', man['files']['ground']), encoding='utf-8'))
-    hts = np.frombuffer(base64.b64decode(gj['heights']), '<u2').astype(np.float64).reshape(H, W) * man['heights']['unit'] + man['heights']['base']
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import gridfile                                              # the ground is a grid file (PNG), not JSON
+    hts = gridfile.read(os.path.join(ROOT, 'docs', 'img', 'relief', man['files']['ground']))[1]['heights'].astype(np.float64).reshape(H, W) * man['heights']['unit'] + man['heights']['base']
     gy, gx = np.gradient(hts, dz, dx)
     slope = box(np.clip(np.hypot(gx, gy), 0, 0.5), 1)
     r_, g_, b_ = rgb[..., 0], rgb[..., 1], rgb[..., 2]

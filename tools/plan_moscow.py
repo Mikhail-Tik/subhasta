@@ -24,9 +24,9 @@ x0, z0 = (gr['west'] - o['lng']) * kx, (o['lat'] - gr['north']) * kz
 dx, dz = gr['stepLng'] * kx, gr['stepLat'] * kz
 T = reg['tie'] if reg['tie'].get('kind') != 'relief' else reg['tie']['provisional']
 P = reg['plans'][T['plan']]
-import base64
-gj = json.load(open(os.path.join(ROOT, 'docs', 'img', 'relief', man['files']['ground']), encoding='utf-8'))
-mk = np.frombuffer(base64.b64decode(gj['marks']), np.uint8).reshape(gr['rows'], gr['cols'])
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gridfile                                                  # the ground is a grid file (PNG), not JSON
+mk = gridfile.read(os.path.join(ROOT, 'docs', 'img', 'relief', man['files']['ground']))[1]['marks'].reshape(gr['rows'], gr['cols'])
 wj, wi = np.nonzero((mk & 4) > 0)                                # the measured water (tools/terrain_moscow.py): flat water and the channel by its level
 water = np.stack([x0 + wi * dx, z0 + wj * dz], 1)
 rp = np.array(P['river_px'], float)
@@ -229,7 +229,15 @@ for di in range(-6, 7):
 street &= ~wmask
 rgb = np.stack([street, square & ~wmask, inq & ~street], -1).astype(np.uint8) * 255
 mask_path = os.path.join(ROOT, 'docs', 'img', 'relief', 'field', 'moscow-city1830.png')
-Image.fromarray(rgb, 'RGB').save(mask_path, optimize=True)
+def keep_png(img, path):
+    """the picture written only where its pixels differ from the file's: a PNG coder of another version writes other bytes for the
+    same picture, and a run on the same data changes no file"""
+    if os.path.exists(path):
+        old = Image.open(path)
+        if old.mode == img.mode and old.size == img.size and np.array_equal(np.asarray(old), np.asarray(img)):
+            return
+    img.save(path, optimize=True)
+keep_png(Image.fromarray(rgb, 'RGB'), mask_path)
 print('paving: %d × %d texels over %.0f m; streets %.1f %%, squares %.1f %%, quarters %.1f %%; %d KB' % (N, N, 2 * HALF, street.mean() * 100, square.mean() * 100, inq.mean() * 100, os.path.getsize(mask_path) // 1024))
 # the streets' axes read by eye (±15 px) are drawn to the middle of the plan's own street paper: each point and the points every
 # 6 px between them go to the farthest-from-the-quarters paper within 18 px (the street's middle), so a walker on the named street

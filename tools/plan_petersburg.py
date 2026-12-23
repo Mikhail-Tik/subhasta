@@ -16,7 +16,7 @@ field3d/plan1812.ts reads beside the ground — and petersburg-city1776.png (the
   todayCover 'city': what the radar finds on this ground today is a city, so it is not drawn as shrub or wood inside the frame.
 No woods and no roads are read. The plan is of 1776: what was built or rebuilt by 1812 it does not show, and the cards say so.
 """
-import base64, json, math, os
+import base64, json, math, os, sys
 import numpy as np
 from PIL import Image, ImageDraw
 
@@ -41,8 +41,9 @@ gr, o = man['grid'], man['origin']
 kx, kz = R * math.cos(math.radians(o['lat'])), R
 def local(la_ln): return ((la_ln[1] - o['lng']) * kx, (o['lat'] - la_ln[0]) * kz)
 def L(px): return local(ll(px))
-gj = json.load(open(os.path.join(ROOT, 'docs', 'img', 'relief', man['files']['ground']), encoding='utf-8'))
-marks = np.frombuffer(base64.b64decode(gj['marks']), np.uint8).reshape(gr['rows'], gr['cols'])
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gridfile                                                  # the ground is a grid file (PNG), not JSON
+marks = gridfile.read(os.path.join(ROOT, 'docs', 'img', 'relief', man['files']['ground']))[1]['marks'].reshape(gr['rows'], gr['cols'])
 x0g, z0g = (gr['west'] - o['lng']) * kx, (o['lat'] - gr['north']) * kz
 dxg, dzg = gr['stepLng'] * kx, gr['stepLat'] * kz
 def wet(x, z):
@@ -110,7 +111,15 @@ im_ = Image.new('L', (spx.shape[1], spx.shape[0]), 0); dr = ImageDraw.Draw(im_)
 for b in BS['blocks']: dr.polygon([((x - WX0) / SQ, (y - WY0) / SQ) for x, y in b['px']], fill=255)
 qa = np.asarray(im_) > 127; inq = np.zeros((N, N), bool); inq[okp] = qa[iv[okp], iu[okp]]
 mask_path = os.path.join(ROOT, 'docs', 'img', 'relief', 'field', 'petersburg-city1776.png')
-Image.fromarray(np.stack([street, np.zeros_like(street), inq & ~street], -1).astype(np.uint8) * 255, 'RGB').save(mask_path, optimize=True)
+def keep_png(img, path):
+    """the picture written only where its pixels differ from the file's: a PNG coder of another version writes other bytes for the
+    same picture, and a run on the same data changes no file"""
+    if os.path.exists(path):
+        old = Image.open(path)
+        if old.mode == img.mode and old.size == img.size and np.array_equal(np.asarray(old), np.asarray(img)):
+            return
+    img.save(path, optimize=True)
+keep_png(Image.fromarray(np.stack([street, np.zeros_like(street), inq & ~street], -1).astype(np.uint8) * 255, 'RGB'), mask_path)
 WF = T['water_fit']
 city = {
     'blocks': blocks, 'rows': [],

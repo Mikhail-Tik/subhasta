@@ -61,8 +61,9 @@ def main() -> None:
     man = next(g for g in json.load(open(os.path.join(ROOT, 'chrono', 'src', 'data', 'eras', '1812', 'grounds.generated.json'), encoding='utf-8'))['grounds'] if g['battleId'] == 'petersburg')
     gr, o = man['grid'], man['origin']
     R = 6371008.8 * math.pi / 180; kx, kz = R * math.cos(math.radians(o['lat'])), R
-    gj = json.load(open(os.path.join(ROOT, 'docs', 'img', 'relief', man['files']['ground']), encoding='utf-8'))
-    mk = np.frombuffer(base64.b64decode(gj['marks']), np.uint8).reshape(gr['rows'], gr['cols'])
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import gridfile                                              # the ground is a grid file (PNG), not JSON
+    mk = gridfile.read(os.path.join(ROOT, 'docs', 'img', 'relief', man['files']['ground']))[1]['marks'].reshape(gr['rows'], gr['cols'])
     dw = cv2.morphologyEx(((mk & 4) > 0).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     loc = lambda i, j: np.stack([(gr['west'] + np.asarray(i) * gr['stepLng'] - o['lng']) * kx, (o['lat'] - (gr['north'] - np.asarray(j) * gr['stepLat'])) * kz], -1)
     cell = lambda x: (((x[:, 0] - (gr['west'] - o['lng']) * kx) / (gr['stepLng'] * kx)).round().astype(int), ((x[:, 1] - (o['lat'] - gr['north']) * kz) / (gr['stepLat'] * kz)).round().astype(int))

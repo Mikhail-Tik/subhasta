@@ -48,8 +48,9 @@ def main():
     cols, rows = gr['cols'], gr['rows']
     x0, z0 = (gr['west'] - o['lng']) * kx, (o['lat'] - gr['north']) * kz
     dx, dz = gr['stepLng'] * kx, gr['stepLat'] * kz
-    raw = json.load(open(os.path.join(ROOT, 'docs', 'img', 'relief', 'field', 'borodino-ground.json'), encoding='utf-8'))
-    mk = np.frombuffer(base64.b64decode(raw['marks']), dtype=np.uint8).reshape(rows, cols)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import gridfile                                              # the ground is a grid file (PNG), not JSON
+    mk = gridfile.read(os.path.join(ROOT, 'docs', 'img', 'relief', 'field', 'borodino-ground.png'))[1]['marks'].reshape(rows, cols)
     stream = ((mk & 8) > 0) & ((mk >> 4) >= 3)
     near = stream.copy()
     for _ in range(2):

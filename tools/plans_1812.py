@@ -156,8 +156,9 @@ def main():
         return (c * a + sn * b) / s, (-sn * a + c * b) / s
 
     if '--check' in sys.argv:
-        raw = json.load(open(os.path.join(ROOT, 'docs', 'img', 'relief', 'field', '%s-ground.json' % BATTLE), encoding='utf-8'))
-        Hg = (np.frombuffer(base64.b64decode(raw['heights']), dtype='<u2').astype(np.float32) * 0.01 + 150).reshape(gr['rows'], gr['cols'])
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import gridfile                                          # the ground is a grid file (PNG), not JSON
+        Hg = (gridfile.read(os.path.join(ROOT, 'docs', 'img', 'relief', 'field', '%s-ground.png' % BATTLE))[1]['heights'].astype(np.float32) * man['heights']['unit'] + man['heights']['base']).reshape(gr['rows'], gr['cols'])
         yy, xx = np.mgrid[-14:15, -14:15]
         ring = (np.hypot(xx * dx, yy * dz) > 250) & (np.hypot(xx * dx, yy * dz) < 350)
         tops = []
