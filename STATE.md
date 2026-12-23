@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v162 (23 Dec 2026): ChronoGlobe — L-46, the meadow from the arrival's height** (codex-opus; code `21328bf6`, docs `1c4091d3`).
+  A guest sees every open 1:1 scene first from twenty to sixty metres up, where the turf was smooth paint with soft dark blobs. `field3d/room/land.ts`:
+  `tussocks` (three layers of noise as heights, each left out where a pixel covers more ground than it), lit and shaded by the scene's sun in `fabric.ts`;
+  a thick place ends in single clumps, for the painted ground and the standing blades alike. `brimsOf`: the level square on Poklonnaya hill no longer stands
+  over the slope as a wall. `tests/sward.test.ts`; pictures `audit/2026-12-22/img/l46-*.jpg`. Checks: tsc, vitest, pack, walk clean.
 - **v161 — 23 Dec 2026: the preview has room again (186 → 130 files)** (claude-code; D-33; code fc116ea2, docs 07e221f6). The preview artifact holds at most 185 files and had reached 186; 58 of them were Borodino's narration, one recording a phase and a language. In the preview's copy only, `tools/voicepack.mjs` (called by `pack.mjs`) joins each language into one file (`ru.bin`, `en.bin`) and writes into `narration.json` where each phase lies; `field3d/narrator.ts` reads the file once when the voice is on and plays the phase's piece, byte for byte the recording. The website still serves one file a phase. In Chromium all 58 pieces play at their own lengths; `tests/voicepack.test.ts` checks every piece against its recording. Room now for 55 new files. Tests 1422, measure and walk clean.
 - **F-4, step 3 (23 Dec 2026): things in the hand on a field — the ten things of Borodino lie on the ground, are looked at, taken
   up, turned and used (BOARD F-4; codex-fable).** `ea54a78`, docs `a7e4181`. «Наблюдать → Взять в руки → Покрутить → Применить» works on
