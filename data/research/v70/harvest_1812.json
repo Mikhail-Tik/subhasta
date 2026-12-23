@@ -2970,7 +2970,8 @@
   "for": [
    "ch:p0-roots",
    "ch:p4-eve",
-   "war-and-peace-1812#3"
+   "war-and-peace-1812#3",
+   "frame-coronation-1801"
   ],
   "pic": {
    "key": "met-341740-coronation-of-the-czar-alexander-i-mosco",
@@ -6119,6 +6120,60 @@
    "cap": {
     "en": "Alexander I, Emperor of the Russians",
     "ru": "Александр I, император всероссийский"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-catherine-death-1796"
+  ],
+  "pic": {
+   "key": "met-370278-catafalque-of-the-empress-catherine",
+   "page": "https://www.metmuseum.org/art/collection/search/370278",
+   "inst": {
+    "en": "The Metropolitan Museum of Art",
+    "ru": "Метрополитен-музей"
+   },
+   "author": "Vincenzo Brenna",
+   "year": 1796,
+   "lic": "CC0 (The Met Open Access)",
+   "u": "https://images.metmuseum.org/CRDImages/dp/original/DP120743.jpg",
+   "w": 1327,
+   "h": 1600,
+   "w0": 3232,
+   "h0": 3896,
+   "date": "1796",
+   "title": "Catafalque of the Empress Catherine the Great of Russia (Side Elevation).",
+   "cap": {
+    "en": "Catafalque of the Empress Catherine the Great (side elevation)",
+    "ru": "Катафалк императрицы Екатерины Великой: вид сбоку"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-catherine-death-1796"
+  ],
+  "pic": {
+   "key": "aic-82226-catherine-ii-empress-of-russia",
+   "page": "https://www.artic.edu/artworks/82226",
+   "inst": {
+    "en": "Art Institute of Chicago",
+    "ru": "Художественный институт Чикаго"
+   },
+   "author": "Francesco Bartolozzi",
+   "year": 1785,
+   "lic": "CC0 Public Domain Designation (Art Institute of Chicago open access)",
+   "u": "https://www.artic.edu/iiif/2/993bc59e-f869-d614-d7dc-b7f6f55926a2/full/full/0/default.jpg",
+   "w": 1049,
+   "h": 1600,
+   "w0": 1686,
+   "h0": 2571,
+   "date": "1785",
+   "title": "Catherine II, Empress of Russia",
+   "cap": {
+    "en": "Catherine II, Empress of Russia",
+    "ru": "Екатерина II, императрица всероссийская"
    }
   }
  }

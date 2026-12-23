@@ -20,6 +20,16 @@
   "note": "Постраничная копия Google Books; выдержка сверена по изображению страницы."
  },
  {
+  "id": "annual-register-1796",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Annual Register (Лондон)",
+  "title": "The Annual Register, or a View of the History, Politics, and Literature, for the Year 1796. The second edition. London: printed by B. M’Millan for the Proprietors of Dodsley’s Annual Register, 1807",
+  "year": 1807,
+  "url": "https://archive.org/details/annualregisteror38lond",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive; год издания — титул, лист n6 (1807). Раздел Chronicle по дням пересказывает газеты; длинное s передано как s."
+ },
+ {
   "id": "annual-register-1801",
   "sourceType": "archival_doc",
   "authorOrInstitution": "The Annual Register (Лондон)",
@@ -1144,6 +1154,16 @@
   "url": "https://archive.org/details/correspondancede16napouoft",
   "host": "facsimile",
   "note": "Постраничная копия в Internet Archive. На титуле этой копии напечатано «Tome dix-septième», от руки исправлено на «Seizième»; письма с сентября 1807 г."
+ },
+ {
+  "id": "napoleon-corr-t2",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Наполеон I",
+  "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 2. Paris: H. Plon; J. Dumaine, 1859",
+  "year": 1859,
+  "url": "https://archive.org/details/correspondancede02napouoft",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive; год — титул, лист n8 (MDCCCLIX). Письма 1796–1797 гг."
  },
  {
   "id": "napoleon-corr-t20",

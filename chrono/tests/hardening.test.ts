@@ -61,14 +61,16 @@ describe('the clock at the ends of the film', () => {
     expect(end.busy).toBe(false);
   });
   it('«back» from the middle of a scene goes to its start, and from its start to the scene before', () => {
-    const b3 = ix.beats[3]!.t, b4 = ix.beats[4]!.t;
-    expect((b4 - b3) / 2).toBeGreaterThan(0.004);
+    /* a scene long enough to have a middle (the film grows, so the first such scene from the fourth on, not a fixed index) */
+    const k = ix.beats.findIndex((b, j) => j >= 3 && j + 1 < ix.beats.length && (ix.beats[j + 1]!.t - b.t) / 2 > 0.004);
+    expect(k).toBeGreaterThanOrEqual(3);
+    const b3 = ix.beats[k]!.t, b4 = ix.beats[k + 1]!.t;
     const mid = new Clock(ix, (b3 + b4) / 2);
     mid.step(-1);
     expect(mid.aim).toBe(b3);
     const at = new Clock(ix, b3);
     at.step(-1);
-    expect(at.aim).toBe(ix.beats[2]!.t);
+    expect(at.aim).toBe(ix.beats[k - 1]!.t);
     const first = new Clock(ix, 0);
     first.step(-1);
     expect(first.aim).toBe(0);

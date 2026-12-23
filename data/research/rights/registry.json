@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 293,
-  "open": 293,
+  "pictures": 295,
+  "open": 295,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 153
+  "original_at_least_2000px": 155
  },
  "pictures": [
   {
@@ -1162,6 +1162,27 @@
    "w": 1600,
    "h": 1240,
    "kb": 220,
+   "status": "open"
+  },
+  {
+   "key": "aic-82226-catherine-ii-empress-of-russia",
+   "file": "data/research/v35/pictures/aic-82226-catherine-ii-empress-of-russia.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-catherine-death-1796"
+   ],
+   "inst": "Art Institute of Chicago",
+   "page": "https://www.artic.edu/artworks/82226",
+   "rights": "CC0 Public Domain Designation (Art Institute of Chicago open access)",
+   "original": "https://www.artic.edu/iiif/2/993bc59e-f869-d614-d7dc-b7f6f55926a2/full/full/0/default.jpg",
+   "title": "Catherine II, Empress of Russia",
+   "author": "Francesco Bartolozzi",
+   "year": 1785,
+   "w0": 1686,
+   "h0": 2571,
+   "use": "website",
+   "w": 1049,
+   "h": 1600,
+   "kb": 478,
    "status": "open"
   },
   {
@@ -4263,7 +4284,7 @@
    "file": "data/research/v35/pictures/met-341740-coronation-of-the-czar-alexander-i-mosco.jpg",
    "used": [
     "data/research/v36/stories_1812.json",
-    "data/research/v70/harvest_1812.json → ch:p0-roots, ch:p4-eve, war-and-peace-1812#3"
+    "data/research/v70/harvest_1812.json → ch:p0-roots, ch:p4-eve, war-and-peace-1812#3, frame-coronation-1801"
    ],
    "inst": "The Metropolitan Museum of Art",
    "page": "https://www.metmuseum.org/art/collection/search/341740",
@@ -4360,6 +4381,27 @@
    "w": 1175,
    "h": 1600,
    "kb": 273,
+   "status": "open"
+  },
+  {
+   "key": "met-370278-catafalque-of-the-empress-catherine",
+   "file": "data/research/v35/pictures/met-370278-catafalque-of-the-empress-catherine.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-catherine-death-1796"
+   ],
+   "inst": "The Metropolitan Museum of Art",
+   "page": "https://www.metmuseum.org/art/collection/search/370278",
+   "rights": "CC0 (The Met Open Access)",
+   "original": "https://images.metmuseum.org/CRDImages/dp/original/DP120743.jpg",
+   "title": "Catafalque of the Empress Catherine the Great of Russia (Side Elevation).",
+   "author": "Vincenzo Brenna",
+   "year": 1796,
+   "w0": 3232,
+   "h0": 3896,
+   "use": "website",
+   "w": 1327,
+   "h": 1600,
+   "kb": 309,
    "status": "open"
   },
   {

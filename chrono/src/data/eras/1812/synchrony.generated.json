@@ -234,6 +234,80 @@
   }
  },
  {
+  "id": "napoleon-arcole-bridge-1796",
+  "chapterId": "roots",
+  "date": {
+   "start": "1796-11-19",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "report",
+  "headline": "Верона: Бонапарт описывает Директории бой на мосту у Арколе",
+  "context": "19 ноября 1796 года, Верона, через два дня после смерти Екатерины II. Генерал Бонапарт, 27 лет, пишет Директории о трёх днях у Арколе: мост в болотах не давался, пока он сам не вышел к солдатам.",
+  "excerpt": {
+   "text": "Je suis si harassé de fatigue, Citoyens Directeurs, qu’il ne m’est pas possible de vous faire connaître tous les mouvements militaires qui ont précédé la bataille d’Arcole … Augereau, empoignant un drapeau, le porta jusqu’à l’extrémité du pont: «Lâches, criait-il à ses troupes, craignez-vous donc tant la mort!»",
+   "lang": "fr",
+   "speaker": "Наполеон Бонапарт",
+   "addressee": "Исполнительная Директория",
+   "translation": {
+    "text": "Я так измучен усталостью, граждане директоры, что не могу описать вам всех движений, что предшествовали битве при Арколе … Ожеро, схватив знамя, донёс его до края моста: «Трусы, — кричал он своим солдатам, — неужели вы так боитесь смерти!»",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t2",
+   "citationDetail": "т. 2, № 1196 «Au Directoire exécutif», «Quartier général, Vérone, 29 brumaire an V (19 novembre 1796)», с. 116; о том, как он сам вышел к мосту и спросил солдат, «s’ils étaient encore les vainqueurs de Lodi», — там же.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Верона",
+   "coord": {
+    "lat": 45.4384,
+    "lng": 10.9916
+   }
+  },
+  "people": [
+   "napoleon"
+  ]
+ },
+ {
+  "id": "loyalty-loan-full-1796",
+  "chapterId": "roots",
+  "date": {
+   "start": "1796-12-05",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Лондон: заём в 18 миллионов собран за пятнадцать часов",
+  "context": "5 декабря 1796 года, Лондон. Пока в Петербурге бумажный рубль стоит полтину серебром, англичане осаждают Банк, чтобы дать взаймы своему правительству: подписку закрыли в 11:20 утра понедельника.",
+  "excerpt": {
+   "text": "At ten o’clock this morning the parlour doors at the bank were opened, before which time the lobby was crowded. Numbers could not get near the books at all … At about twenty minutes past eleven, the subscription was declared to be completely full, and hundreds in the room were reluctantly obliged to go away.",
+   "lang": "en",
+   "speaker": "хроника «Annual Register»",
+   "translation": {
+    "text": "В десять утра двери приёмной Банка открыли, а вестибюль был полон ещё раньше. Многие так и не смогли пробиться к книгам … Около двадцати минут двенадцатого подписку объявили полностью закрытой, и сотням людей в зале пришлось с неохотой уйти.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "annual-register-1796",
+   "citationDetail": "Chronicle, December, с. 44 (запись под 5-м): заём в 18 миллионов, предложенный директорами Банка «on Wednesday last»; «the subscription completely filled in fifteen hours and twenty minutes» — там же.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Банк Англии, Лондон",
+   "coord": {
+    "lat": 51.5142,
+    "lng": -0.0885
+   }
+  }
+ },
+ {
   "id": "c10-paul-manifesto-barshchina",
   "chapterId": "roots",
   "date": {
@@ -677,6 +751,81 @@
   "people": [
    "napoleon",
    "paul-i"
+  ]
+ },
+ {
+  "id": "lauriston-carriage-london-1801",
+  "chapterId": "roots",
+  "date": {
+   "start": "1801-10-10",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Лондон: толпа выпрягает лошадей и сама везёт карету Лористона",
+  "context": "10 октября 1801 года, Лондон. Адъютант Бонапарта Лористон привозит ратификацию мира. Как москвичи целовали коня Александра, так лондонцы впрягаются в карету француза; лорд Сент-Винсент просит только не опрокинуть её.",
+  "excerpt": {
+   "text": "…his carriage was followed by a numerous concourse of people, who afterwards took the horses from his carriage, and drew it down Bond-street, St. James’s-street, and to Downing-street, expressing on the occasion the most tumultuous joy. … «if you are determined to draw the Gentleman … I request of you to be careful, and not overturn the carriage.»",
+   "lang": "en",
+   "speaker": "хроника «Annual Register»; лорд Сент-Винсент",
+   "translation": {
+    "text": "…за его каретой шла большая толпа, которая потом выпрягла лошадей и сама потащила карету по Бонд-стрит, Сент-Джеймс-стрит и до Даунинг-стрит, выражая самую бурную радость. … «если вы решили везти этого господина …, прошу вас быть осторожными и не опрокинуть карету».",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "annual-register-1801",
+   "citationDetail": "Chronicle, October, с. *60 (запись под 10-м); слова лорда Сент-Винсента у ворот Адмиралтейства — там же.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон, Бонд-стрит",
+   "coord": {
+    "lat": 51.5128,
+    "lng": -0.145
+   }
+  }
+ },
+ {
+  "id": "napoleon-alexander-coronation-1801",
+  "chapterId": "roots",
+  "date": {
+   "start": "1801-10-10",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "letter",
+  "headline": "Париж: Бонапарт поздравляет Александра с коронацией и шлёт Коленкура",
+  "context": "10 октября 1801 года, Париж, через две недели после коронации в Москве. Первый консул пишет Александру I о мире между Францией и Россией и жалеет, что в Москве не было французского посла.",
+  "excerpt": {
+   "text": "J’envoie auprès de Votre Majesté le citoyen Caulaincourt, colonel des carabiniers, pour lui exprimer combien j’éprouve de bonheur de voir enfin signé et ratifié le traité de paix entre nos deux grandes nations. … J’ai vu avec regret qu’aucun ambassadeur français ne se trouvait au couronnement de Votre Majesté, à Moscou, pour lui faire sa cour.",
+   "lang": "fr",
+   "speaker": "Наполеон Бонапарт",
+   "addressee": "Александр I",
+   "translation": {
+    "text": "Посылаю к Вашему Величеству гражданина Коленкура, полковника карабинеров, чтобы выразить, какое счастье я испытываю, видя наконец подписанным и ратифицированным мирный договор между нашими двумя великими народами. … Я с сожалением увидел, что на коронации Вашего Величества в Москве не было ни одного французского посла, чтобы засвидетельствовать почтение.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t7",
+   "citationDetail": "т. 7, № 5791 «A l’Empereur de Russie», «Paris, 18 vendémiaire an X (10 octobre 1801)», с. 282; о Мальте и ордене, «dont son auguste père a été reconnu grand maître», — там же.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Париж",
+   "coord": {
+    "lat": 48.8566,
+    "lng": 2.3522
+   }
+  },
+  "people": [
+   "napoleon",
+   "alexander-i"
   ]
  },
  {

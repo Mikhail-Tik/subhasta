@@ -3894,5 +3894,35 @@
   "date": "1807",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "Alexander I in a portrait print of 1807, two years before he opened and closed the Diet at Borgå."
+ },
+ {
+  "key": "met-370278-catafalque-of-the-empress-catherine",
+  "src": "met:370278",
+  "for": [
+   "frame-catherine-death-1796"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Catafalque of the Empress Catherine the Great (side elevation)",
+   "ru": "Катафалк императрицы Екатерины Великой: вид сбоку"
+  },
+  "date": "1796",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Vincenzo Brenna's design of 1796 for the catafalque of Catherine II."
+ },
+ {
+  "key": "aic-82226-catherine-ii-empress-of-russia",
+  "src": "aic:82226",
+  "for": [
+   "frame-catherine-death-1796"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Catherine II, Empress of Russia",
+   "ru": "Екатерина II, императрица всероссийская"
+  },
+  "date": "1785",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Bartolozzi's engraved portrait of Catherine II, 1785."
  }
 ]
