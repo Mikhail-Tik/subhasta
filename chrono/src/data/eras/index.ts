@@ -59,6 +59,10 @@ export const GROUND_BUNDLES: Record<string, GroundBundle[]> = {
     { id: 'revolutions', title: 'Век революций и экспедиций',
       routes: ['bastille-1789', 'bastille', 'kronstadt-1803', 'senate-1825', 'marx-london', 'petrograd-1917'] },
   ],
+  /* lane R: the 1:1 scenes the film of the revolution opens on its globe (the scenes themselves belong to the immersion lane) */
+  'revolution-1917': [
+    { id: 'road-to-revolution', title: 'Путь к революции', routes: ['dostoevsky-1866', 'marx-london', 'mendeleev-1869', 'yasnaya-polyana-1873', 'petrograd-1917'] },
+  ],
 };
 export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
   'war-1812': [
@@ -109,5 +113,13 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
       eye: { x: 3014, z: 785, bearing: 62, tilt: 10 } },
     { id: 'paris', title: 'Париж', year: 1814, engine: 'field', secondary: true, place: 'Париж',
       eye: { x: 580, z: -174, bearing: 109, tilt: 6 } },
+  ],
+  /* lane R: the same scenes as the 1812 film lists, by the same ids — one scene, two films */
+  'revolution-1917': [
+    { id: 'dostoevsky-1866', title: 'Петербург Достоевского', year: 1866, engine: 'room', secondary: true, place: 'Петербург', at: [59.92691, 30.31821] },
+    { id: 'marx-london', title: 'Читальный зал', year: 1867, engine: 'room', place: 'Лондон', at: [51.5194, -0.1269] },
+    { id: 'mendeleev-1869', title: 'Кабинет Менделеева', year: 1869, engine: 'room', secondary: true, place: 'Петербург', at: [59.9415, 30.2995] },
+    { id: 'yasnaya-polyana-1873', title: 'Ясная Поляна', year: 1873, engine: 'room', secondary: true, place: 'Ясная Поляна', at: [54.072993, 37.530206] },
+    { id: 'petrograd-1917', title: 'Смольный', year: 1917, engine: 'room', place: 'Петроград', at: [59.9464, 30.3964] },
   ],
 };
