@@ -3496,7 +3496,7 @@
 - accept: в карточке «Кто это» у исторического лица — строка о том, по какому портрету или фотографии он сделан и где этот портрет.
 
 ### P-7 P2 Полководцы на полях сражений — по тем же карточкам
-- status: open
+- status: in progress · owner Claude · поток «Портреты» · 2026-12-23 UTC · ветка `claude/P-1-likeness`
 - files: `chrono/src/field3d/persons.ts`, `chrono/src/field3d/geometry.ts` (голова), `room/likeness.ts`
 - accept: Наполеон под Бородином и Кутузов у Горок — то же лицо, рост и приметы, что в сценах 1:1.
 
