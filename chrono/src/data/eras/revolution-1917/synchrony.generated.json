@@ -797,6 +797,74 @@
   }
  },
  {
+  "id": "rev-voice-c23-3",
+  "chapterId": "p1-empire",
+  "date": {
+   "start": "1900-07-01",
+   "precision": "month"
+  },
+  "regionId": "r-20",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Владивосток, июль 1900-го: все пароходы — под войска",
+  "context": "Англичанка Аннетт Микин с матерью доехала по новой Уссурийской дороге до Владивостока. Идёт Боксёрское восстание: войска уходят в Китай, к Таку; 6 июля путешественницы уплыли в Японию на грузовом судне..",
+  "excerpt": {
+   "text": "At the post office I found a woman who spoke French. She informed me that every steamer that came into the bay was chartered to take troops to Taku, and that there was no knowing when our letters would go.",
+   "lang": "en",
+   "translation": {
+    "text": "На почте я нашла женщину, говорившую по-французски. Она сказала, что каждый пароход, входящий в бухту, зафрахтован везти войска в Таку и никто не знает, когда уйдут наши письма",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "meakin-1901",
+   "citationDetail": "p. 283; Перевод редакции",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Владивосток, почта",
+   "coord": {
+    "lat": 43.1155,
+    "lng": 131.8855
+   }
+  }
+ },
+ {
+  "id": "rev-voice-c23-4",
+  "chapterId": "p1-empire",
+  "date": {
+   "start": "1900-07-01",
+   "precision": "month"
+  },
+  "regionId": "r-20",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "«Город будто в руках китайцев»: Владивосток без офицеров",
+  "context": "Жительница Владивостока объясняет гостье, почему город «сам на себя не похож»: военные уплыли в Китай. Её слова записала Аннетт Микин..",
+  "excerpt": {
+   "text": "“Now that all our gay officers are gone,” she added, “a stranger might well think that the town was in the hands of the Chinese.”",
+   "lang": "en",
+   "translation": {
+    "text": "«Теперь, когда все наши весёлые офицеры уехали, — добавила она, — приезжий вполне может подумать, что город в руках китайцев»",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "meakin-1901",
+   "citationDetail": "p. 283; Перевод редакции",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Владивосток",
+   "coord": {
+    "lat": 43.1155,
+    "lng": 131.8855
+   }
+  }
+ },
+ {
   "id": "rev-voice-p1-empire-4",
   "chapterId": "p1-empire",
   "date": {
@@ -1669,6 +1737,74 @@
   },
   "place": {
    "name": "Омск, пристань на Иртыше",
+   "coord": {
+    "lat": 54.9885,
+    "lng": 73.3242
+   }
+  }
+ },
+ {
+  "id": "rev-voice-c23-1",
+  "chapterId": "3-duma",
+  "date": {
+   "start": "1910-01-01",
+   "precision": "year"
+  },
+  "regionId": "r-19",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Омск из окна поезда: «второй город Сибири»",
+  "context": "Американец Линдон Бейтс едет Сибирской дорогой в Китай; книга вышла в 1910 г. Поезд переходит Иртыш, и за степью встаёт город, куда идут переселенцы..",
+  "excerpt": {
+   "text": "Spires and gilt domes are visible, dark wooden houses, and bright white-painted churches with green roofs. Droshkies and carts are passing in the streets, and presently we draw up to the station of Omsk, the second city of Siberia.",
+   "lang": "en",
+   "translation": {
+    "text": "Видны шпили и золочёные купола, тёмные деревянные дома, ярко-белые церкви с зелёными крышами. По улицам едут пролётки и телеги, и вот мы подходим к станции Омск, второго города Сибири",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "bates-1910",
+   "citationDetail": "p. 49; Перевод редакции",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Омск, станция Сибирской железной дороги",
+   "coord": {
+    "lat": 54.9885,
+    "lng": 73.3242
+   }
+  }
+ },
+ {
+  "id": "rev-voice-c23-2",
+  "chapterId": "3-duma",
+  "date": {
+   "start": "1910-01-01",
+   "precision": "year"
+  },
+  "regionId": "r-19",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Бейтс: Омск — «бьющееся сердце» речных путей Сибири",
+  "context": "Тот же путешественник считает вёрсты по Иртышу, Оби и Енисею: от Омска пароход идёт к Тобольску и за Полярный круг, к Семипалатинску и почти до Китая..",
+  "excerpt": {
+   "text": "In all twenty-eight thousand miles are navigable by small craft, and seven thousand miles by steamer. Omsk is the pulsing heart of this mighty interior waterway system.",
+   "lang": "en",
+   "translation": {
+    "text": "Всего лодки проходят двадцать восемь тысяч миль, пароходы — семь тысяч. Омск — бьющееся сердце этой могучей системы внутренних водных путей",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "bates-1910",
+   "citationDetail": "p. 50; Перевод редакции",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Омск, у Иртыша",
    "coord": {
     "lat": 54.9885,
     "lng": 73.3242
@@ -2905,6 +3041,74 @@
   "people": [
    "lenin",
    "zinoviev"
+  ]
+ },
+ {
+  "id": "rev-voice-c23-5",
+  "chapterId": "6-train",
+  "date": {
+   "start": "1917-04-01",
+   "precision": "month"
+  },
+  "regionId": "r-18",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Цюрих: «Поедем с первым поездом»",
+  "context": "Крупская вспоминает, как из Берна пришла весть: Платтен договорился о проезде через Германию. На сборы у Ленина и Крупской в Цюрихе — два часа.",
+  "excerpt": {
+   "text": "Когда пришло письмо из Берна, что переговоры Платтена пришли к благополучному концу, что надо только подписать протокол и можно уже двигаться в Россию, Ильич моментально сорвался: «Поедем с первым поездом». До поезда оставалось два часа.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "krupskaya-1989-t2",
+   "citationDetail": "с. 226",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Цюрих, Шпигельгассе",
+   "coord": {
+    "lat": 47.3726,
+    "lng": 8.544
+   }
+  },
+  "people": [
+   "lenin",
+   "krupskaya"
+  ]
+ },
+ {
+  "id": "rev-voice-c23-6",
+  "chapterId": "6-train",
+  "date": {
+   "start": "1917-04-01",
+   "precision": "month"
+  },
+  "regionId": "r-12",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Берн, Народный дом: тридцать едут в Россию",
+  "context": "В бернском Народном доме собираются эмигранты, которые поедут через Германию. Крупская перечисляет попутчиков; с ними едет швейцарец Фриц Платтен.",
+  "excerpt": {
+   "text": "В бернский Народный дом стали съезжаться едущие в Россию товарищи. […] Всего ехало 30 человек, если не считать четырехлетнего сынишки бундовки, ехавшей с нами, — кудрявого Роберта. Сопровождал нас Фриц Платтен.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "krupskaya-1989-t2",
+   "citationDetail": "с. 227",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Берн, Народный дом",
+   "coord": {
+    "lat": 46.948,
+    "lng": 7.4474
+   }
+  },
+  "people": [
+   "lenin",
+   "krupskaya"
   ]
  },
  {

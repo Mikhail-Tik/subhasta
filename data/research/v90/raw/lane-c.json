@@ -1,0 +1,196 @@
+{
+ "group": "C23",
+ "editions": {
+  "bates-1910": {
+   "source_type": "memoir",
+   "author_or_institution": "Линдон Бейтс-младший (Lindon Bates, Jr.)",
+   "title": "The Russian Road to China. Boston; New York: Houghton Mifflin, 1910",
+   "year": 1910,
+   "url": "https://archive.org/details/russianroadtochi00bateuoft",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check."
+  },
+  "meakin-1901": {
+   "source_type": "memoir",
+   "author_or_institution": "Аннетт Микин (Annette M. B. Meakin)",
+   "title": "A Ribbon of Iron. Westminster: A. Constable; New York: E. P. Dutton, 1901",
+   "year": 1901,
+   "url": "https://archive.org/details/ribbonofiron00meak",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check."
+  },
+  "krupskaya-1989-t2": {
+   "source_type": "memoir",
+   "author_or_institution": "Н. К. Крупская",
+   "title": "Воспоминания о Ленине // Воспоминания о Владимире Ильиче Ленине. В 10 т. Т. 2. М.: Политиздат, 1989",
+   "year": 1989,
+   "url": "https://archive.org/details/B-001-032-141-ALL",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive (файл B-001-032-141-06); страница — по колонтитулу печатного листа, лист копии — в check."
+  }
+ },
+ "people": {},
+ "voices": [
+  {
+   "id": "rev-voice-c23-1",
+   "chapter": "3-duma",
+   "date_ns": "1910-01-01",
+   "precision": "year",
+   "region": "city",
+   "lens": "life",
+   "kind": "witness",
+   "headline": "Омск из окна поезда: «второй город Сибири»",
+   "context": "Американец Линдон Бейтс едет Сибирской дорогой в Китай; книга вышла в 1910 г. Поезд переходит Иртыш, и за степью встаёт город, куда идут переселенцы. Перевод редакции.",
+   "excerpt": {
+    "text": "Spires and gilt domes are visible, dark wooden houses, and bright white-painted churches with green roofs. Droshkies and carts are passing in the streets, and presently we draw up to the station of Omsk, the second city of Siberia.",
+    "lang": "en",
+    "ru": "Видны шпили и золочёные купола, тёмные деревянные дома, ярко-белые церкви с зелёными крышами. По улицам едут пролётки и телеги, и вот мы подходим к станции Омск, второго города Сибири"
+   },
+   "source": "bates-1910",
+   "citation_detail": "p. 49",
+   "flag": "V",
+   "place": {
+    "name": "Омск, станция Сибирской железной дороги",
+    "lat": 54.9885,
+    "lng": 73.3242
+   },
+   "check": "Изображение листа n74 (колонтитул «The Great Siberian Railway 49») сверено; дата поездки в книге не названа — голос датирован годом издания (май 1910 г., л. 12)."
+  },
+  {
+   "id": "rev-voice-c23-2",
+   "chapter": "3-duma",
+   "date_ns": "1910-01-01",
+   "precision": "year",
+   "region": "city",
+   "lens": "word",
+   "kind": "reflection",
+   "headline": "Бейтс: Омск — «бьющееся сердце» речных путей Сибири",
+   "context": "Тот же путешественник считает вёрсты по Иртышу, Оби и Енисею: от Омска пароход идёт к Тобольску и за Полярный круг, к Семипалатинску и почти до Китая. Перевод редакции.",
+   "excerpt": {
+    "text": "In all twenty-eight thousand miles are navigable by small craft, and seven thousand miles by steamer. Omsk is the pulsing heart of this mighty interior waterway system.",
+    "lang": "en",
+    "ru": "Всего лодки проходят двадцать восемь тысяч миль, пароходы — семь тысяч. Омск — бьющееся сердце этой могучей системы внутренних водных путей"
+   },
+   "source": "bates-1910",
+   "citation_detail": "p. 50",
+   "flag": "V",
+   "place": {
+    "name": "Омск, у Иртыша",
+    "lat": 54.9885,
+    "lng": 73.3242
+   },
+   "check": "Изображение листа n75 (с. 50) сверено."
+  },
+  {
+   "id": "rev-voice-c23-3",
+   "chapter": "p1-empire",
+   "date_ns": "1900-07-01",
+   "precision": "month",
+   "region": "city",
+   "lens": "life",
+   "kind": "witness",
+   "headline": "Владивосток, июль 1900-го: все пароходы — под войска",
+   "context": "Англичанка Аннетт Микин с матерью доехала по новой Уссурийской дороге до Владивостока. Идёт Боксёрское восстание: войска уходят в Китай, к Таку; 6 июля путешественницы уплыли в Японию на грузовом судне. Перевод редакции.",
+   "excerpt": {
+    "text": "At the post office I found a woman who spoke French. She informed me that every steamer that came into the bay was chartered to take troops to Taku, and that there was no knowing when our letters would go.",
+    "lang": "en",
+    "ru": "На почте я нашла женщину, говорившую по-французски. Она сказала, что каждый пароход, входящий в бухту, зафрахтован везти войска в Таку и никто не знает, когда уйдут наши письма"
+   },
+   "source": "meakin-1901",
+   "citation_detail": "p. 283",
+   "flag": "V",
+   "place": {
+    "name": "Владивосток, почта",
+    "lat": 43.1155,
+    "lng": 131.8855
+   },
+   "check": "Изображение листа n326 (колонтитул «Khilkovo — Vladivostok», с. 283) сверено; отъезд «в пятницу, 6 июля» — с. 298."
+  },
+  {
+   "id": "rev-voice-c23-4",
+   "chapter": "p1-empire",
+   "date_ns": "1900-07-01",
+   "precision": "month",
+   "region": "city",
+   "lens": "word",
+   "kind": "reflection",
+   "headline": "«Город будто в руках китайцев»: Владивосток без офицеров",
+   "context": "Жительница Владивостока объясняет гостье, почему город «сам на себя не похож»: военные уплыли в Китай. Её слова записала Аннетт Микин. Перевод редакции.",
+   "excerpt": {
+    "text": "“Now that all our gay officers are gone,” she added, “a stranger might well think that the town was in the hands of the Chinese.”",
+    "lang": "en",
+    "ru": "«Теперь, когда все наши весёлые офицеры уехали, — добавила она, — приезжий вполне может подумать, что город в руках китайцев»"
+   },
+   "source": "meakin-1901",
+   "citation_detail": "p. 283",
+   "flag": "V",
+   "place": {
+    "name": "Владивосток",
+    "lat": 43.1155,
+    "lng": 131.8855
+   },
+   "check": "Изображение листа n326 (с. 283) сверено."
+  },
+  {
+   "id": "rev-voice-c23-5",
+   "chapter": "6-train",
+   "date_ns": "1917-04-01",
+   "precision": "month",
+   "region": "abroad",
+   "lens": "life",
+   "kind": "witness",
+   "headline": "Цюрих: «Поедем с первым поездом»",
+   "context": "Крупская вспоминает, как из Берна пришла весть: Платтен договорился о проезде через Германию. На сборы у Ленина и Крупской в Цюрихе — два часа.",
+   "excerpt": {
+    "text": "Когда пришло письмо из Берна, что переговоры Платтена пришли к благополучному концу, что надо только подписать протокол и можно уже двигаться в Россию, Ильич моментально сорвался: «Поедем с первым поездом». До поезда оставалось два часа.",
+    "lang": "ru"
+   },
+   "source": "krupskaya-1989-t2",
+   "citation_detail": "с. 226",
+   "flag": "V",
+   "place": {
+    "name": "Цюрих, Шпигельгассе",
+    "lat": 47.3726,
+    "lng": 8.544
+   },
+   "people": [
+    "lenin",
+    "krupskaya"
+   ],
+   "check": "Изображение листа n245 (с. 226) сверено."
+  },
+  {
+   "id": "rev-voice-c23-6",
+   "chapter": "6-train",
+   "date_ns": "1917-04-01",
+   "precision": "month",
+   "region": "abroad",
+   "lens": "life",
+   "kind": "witness",
+   "headline": "Берн, Народный дом: тридцать едут в Россию",
+   "context": "В бернском Народном доме собираются эмигранты, которые поедут через Германию. Крупская перечисляет попутчиков; с ними едет швейцарец Фриц Платтен.",
+   "excerpt": {
+    "text": "В бернский Народный дом стали съезжаться едущие в Россию товарищи. […] Всего ехало 30 человек, если не считать четырехлетнего сынишки бундовки, ехавшей с нами, — кудрявого Роберта. Сопровождал нас Фриц Платтен.",
+    "lang": "ru"
+   },
+   "source": "krupskaya-1989-t2",
+   "citation_detail": "с. 227",
+   "flag": "V",
+   "place": {
+    "name": "Берн, Народный дом",
+    "lat": 46.948,
+    "lng": 7.4474
+   },
+   "people": [
+    "lenin",
+    "krupskaya"
+   ],
+   "check": "Изображение листа n246 (с. 227) сверено."
+  }
+ ],
+ "not_found": [
+  "Москва 2-1905, документ власти: постановлений Дубасова и Особого присутствия декабря 1905 г. в изданиях типа «документ эпохи» на archive.org с текстовым слоем не нашёл (искал: «Декабрьское восстание», «Москва 1905», Annual Register 1905–1906).",
+  "Тобольск и Екатеринбург 9-yekaterinburg, документ власти: телеграммы Белобородова и Яковлева напечатаны внутри следствия Соколова (переиздание 1991 г., B-001-039-950-ALL) — это книга следователя, а не сборник документов; «Красный архив» по указателю 1960 г. даёт дневник Николая II (свидетель), но не документы Уралсовета.",
+  "Царёво-Займище (для полосы C, F-19): «Списки населённых мест… Смоленская губерния, 1859» (spiskinaselennyhmestrossijskojimperiiso92), № 3374 — село и почтовая станция Вяземского уезда, у переправы через Сежу на тракте к Гжатску; координат в издании нет."
+ ]
+}

@@ -30,6 +30,16 @@
   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, где его нет — лист копии (номер изображения page/nN). Путеводитель эпохи; о монетной системе после 1897 г. — отметка S (не очевидец реформы)."
  },
  {
+  "id": "bates-1910",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Линдон Бейтс-младший (Lindon Bates, Jr.)",
+  "title": "The Russian Road to China. Boston; New York: Houghton Mifflin, 1910",
+  "year": 1910,
+  "url": "https://archive.org/details/russianroadtochi00bateuoft",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check."
+ },
+ {
   "id": "bloc-trial-1938",
   "sourceType": "archival_doc",
   "authorOrInstitution": "People's Commissariat of Justice of the U.S.S.R.",
@@ -400,6 +410,16 @@
   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, где его нет — лист копии (номер изображения page/nN)."
  },
  {
+  "id": "krupskaya-1989-t2",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Н. К. Крупская",
+  "title": "Воспоминания о Ленине // Воспоминания о Владимире Ильиче Ленине. В 10 т. Т. 2. М.: Политиздат, 1989",
+  "year": 1989,
+  "url": "https://archive.org/details/B-001-032-141-ALL",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive (файл B-001-032-141-06); страница — по колонтитулу печатного листа, лист копии — в check."
+ },
+ {
   "id": "kudryavtsev-1934",
   "sourceType": "memoir",
   "authorOrInstitution": "И. Н. Кудрявцев",
@@ -538,6 +558,16 @@
   "url": "https://archive.org/details/the-translation-of-karl-marxs-capital_202510",
   "host": "facsimile",
   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, где его нет — лист копии (номер изображения page/nN). Аннотация загрузчика и вклеенная им страница (оценки перевода) источником не служат; использованы только титул (л. 0) и текст издания."
+ },
+ {
+  "id": "meakin-1901",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Аннетт Микин (Annette M. B. Meakin)",
+  "title": "A Ribbon of Iron. Westminster: A. Constable; New York: E. P. Dutton, 1901",
+  "year": 1901,
+  "url": "https://archive.org/details/ribbonofiron00meak",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check."
  },
  {
   "id": "mehring-1936",

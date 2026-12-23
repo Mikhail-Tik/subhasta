@@ -48,9 +48,8 @@ describe('the revolution cartridge', () => {
       const m = /правило трёх свидетельств: у региона «([^»]+)» в главе «([^»]+)»/.exec(e);
       return m ? `${regions.get(m[1]) ?? m[1]} · ${m[2]}` : e;
     }).sort();
-    expect(open).toEqual([
-      'Берн · 6-train', 'Владивосток · p1-empire', 'Екатеринбург · 9-yekaterinburg', 'Москва · 2-1905', 'Омск · 3-duma',
-      'Тобольск · 9-yekaterinburg', 'Цюрих · 6-train',
-    ]);
+    // Берн и Цюрих (Крупская, 1989, с. 226–227), Омск (Л. Бейтс, 1910, с. 49–50) и Владивосток (А. Микин, 1901, с. 283) закрыты
+    // голосами data/research/v90/raw/lane-c.json (C-23, 23 дек 2026); открыты три ячейки без документа власти
+    expect(open).toEqual(['Екатеринбург · 9-yekaterinburg', 'Москва · 2-1905', 'Тобольск · 9-yekaterinburg']);
   });
 });
