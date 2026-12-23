@@ -9850,6 +9850,45 @@
   ]
  },
  {
+  "id": "louis-xviii-wounds-of-state-1814",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1814-10-27",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "letter",
+  "headline": "Париж: Людовик XVIII — Талейрану: армию готовить к походу",
+  "context": "27 октября 1814 года, Париж, за пять дней до открытия конгресса. Король пишет Талейрану в Вену о спорах из-за Саксонии и Польши и велит привести армию в готовность.",
+  "excerpt": {
+   "text": "Dieu m’est témoin que loin de vouloir la guerre, mon désir serait d’avoir quelques années de calme pour panser à loisir les plaies de l’État; mais je veux par-dessus tout conserver intact l’honneur de la France… Ma vie, ma couronne, ne sont rien pour moi à côté d’intérêts aussi majeurs.",
+   "lang": "fr",
+   "speaker": "Людовик XVIII",
+   "addressee": "Ш.-М. Талейран",
+   "translation": {
+    "text": "Бог мне свидетель: я не только не хочу войны — я желал бы нескольких лет покоя, чтобы не спеша залечить раны государства; но прежде всего я хочу сохранить в целости честь Франции… Моя жизнь, моя корона — ничто для меня рядом со столь важными интересами.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "talleyrand-louis-xviii-1881",
+   "citationDetail": "№ XII «Le Roi au prince de Talleyrand», с. 82–84: «Paris, 27 octobre 1814»; выдержка — с. 83, о Саксонии и Польше — с. 84.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Париж",
+   "coord": {
+    "lat": 48.8566,
+    "lng": 2.3522
+   }
+  },
+  "people": [
+   "talleyrand"
+  ]
+ },
+ {
   "id": "c10-lauer-congress-jeton-1814",
   "chapterId": "vienna",
   "date": {
@@ -9950,6 +9989,47 @@
   }
  },
  {
+  "id": "talleyrand-requiem-salieri-1815",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1815-01-21",
+   "precision": "day"
+  },
+  "regionId": "vienna",
+  "lens": "arts",
+  "kind": "official",
+  "form": "letter",
+  "headline": "Вена: Талейран — о панихиде по Людовику XVI, музыка Сальери",
+  "context": "21 января 1815 года, Вена, на другой день после экзамена в Царскосельском лицее. В годовщину казни Людовика XVI Талейран устроил заупокойную службу в соборе и в тот же день докладывает о ней королю.",
+  "excerpt": {
+   "text": "Seul de tous les Souverains, l’Empereur François y a assisté en noir: les autres étaient en uniforme. … La musique a été trouvée fort belle. Elle est de M. Neukomm, qui en a dirigé l’exécution, conjointement avec le premier maître de chapelle de la Cour, M. Salieri.",
+   "lang": "fr",
+   "speaker": "Ш.-М. Талейран",
+   "addressee": "Людовик XVIII",
+   "translation": {
+    "text": "Из всех государей один император Франц был на службе в чёрном; остальные — в мундирах. … Музыку нашли очень красивой. Она написана г-ном Нейкомом, который и дирижировал ею вместе с первым придворным капельмейстером г-ном Сальери.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "talleyrand-louis-xviii-1881",
+   "citationDetail": "№ XLIV (письмо № 23), с. 235–238; выдержка — с. 237. В заголовке письма опечатка «21 janvier 1814», в подписи и оглавлении — 1815; что служба будет в соборе, — письмо № 21 от 10 января 1815, с. 224.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Вена",
+   "coord": {
+    "lat": 48.2082,
+    "lng": 16.3738
+   }
+  },
+  "people": [
+   "talleyrand",
+   "francis-i",
+   "louis-xvi"
+  ]
+ },
+ {
   "id": "niles-glory-new-orleans-1815",
   "chapterId": "vienna",
   "date": {
@@ -10021,6 +10101,47 @@
   },
   "people": [
    "napoleon"
+  ]
+ },
+ {
+  "id": "talleyrand-elba-escape-1815",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1815-03-07",
+   "precision": "day"
+  },
+  "regionId": "vienna",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "letter",
+  "headline": "Вена: Талейран узнаёт, что Наполеон покинул Эльбу",
+  "context": "7 марта 1815 года, Вена, через шесть дней после высадки в бухте Жуан. Талейран сообщает королю о бегстве с Эльбы: первым новость ему прислал Меттерних. Куда плывёт Наполеон, в Вене ещё гадают.",
+  "excerpt": {
+   "text": "Je dois croire que Votre Majesté sait déjà, ou qu’Elle aura appris avant de recevoir cette lettre, que Buonaparte a quitté l’île d’Elbe. … C’est le 26, à neuf heures du soir, que Buonaparte s’est embarqué à Porto-Ferrajo. … Je ne puis croire qu’il ose rien tenter sur nos provinces méridionales.",
+   "lang": "fr",
+   "speaker": "Ш.-М. Талейран",
+   "addressee": "Людовик XVIII",
+   "translation": {
+    "text": "Я должен полагать, что Ваше Величество уже знает или узнает раньше, чем получит это письмо, что Буонапарте покинул остров Эльбу. … 26-го, в девять часов вечера, Буонапарте сел на корабль в Порто-Феррайо. … Не могу поверить, что он осмелится что-либо предпринять против наших южных провинций.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "talleyrand-louis-xviii-1881",
+   "citationDetail": "№ LXIV (письмо № 32), с. 318–322: «Vienne, 7 mars 1815»; выдержка — с. 318–319.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Вена",
+   "coord": {
+    "lat": 48.2082,
+    "lng": 16.3738
+   }
+  },
+  "people": [
+   "talleyrand",
+   "napoleon",
+   "metternich"
   ]
  },
  {
@@ -10155,6 +10276,46 @@
   ]
  },
  {
+  "id": "napoleon-avesnes-coalition-1815",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1815-06-14",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "manifesto",
+  "headline": "Авен: Наполеон — армии в годовщину Маренго",
+  "context": "14 июня 1815 года, Авен, через пять дней после Заключительного акта Венского конгресса и за четыре дня до Ватерлоо. Наполеон обращается к армии накануне вступления в Бельгию.",
+  "excerpt": {
+   "text": "Soldats, c’est aujourd’hui l’anniversaire de Marengo et de Friedland, qui décidèrent deux fois du destin de l’Europe. … Ils savent que cette coalition est insatiable. Après avoir dévoré douze millions de Polonais, douze millions d’Italiens, un million de Saxons, six millions de Belges, elle devra dévorer les États de deuxième ordre de l’Allemagne.",
+   "lang": "fr",
+   "speaker": "Наполеон",
+   "addressee": "армия",
+   "translation": {
+    "text": "Солдаты, сегодня годовщина Маренго и Фридланда, дважды решивших судьбу Европы. … Они знают, что эта коалиция ненасытна. Проглотив двенадцать миллионов поляков, двенадцать миллионов итальянцев, миллион саксонцев, шесть миллионов бельгийцев, она должна будет проглотить и второразрядные государства Германии.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t28",
+   "citationDetail": "т. 28, № 22052 «A l’armée», с. 281: «Avesnes, 14 juin 1815»; «D’après la copie. Dépôt de la guerre» (так в издании).",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Авен",
+   "coord": {
+    "lat": 50.1236,
+    "lng": 3.9276
+   },
+   "modernName": "Авен-сюр-Эльп"
+  },
+  "people": [
+   "napoleon"
+  ]
+ },
+ {
   "id": "niles-napoleon-st-helena-1815",
   "chapterId": "vienna",
   "date": {
@@ -10187,6 +10348,43 @@
     "lat": 39.2904,
     "lng": -76.6122
    }
+  }
+ },
+ {
+  "id": "beethoven-doebling-woods-1815",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1815-09-24",
+   "precision": "day"
+  },
+  "regionId": "vienna",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Дёблинг: Бетховен бродит по полуувядшим лесам",
+  "context": "24 сентября 1815 года, Дёблинг под Веной, за два дня до Священного союза. Бетховен пишет Фридриху Трейчке, почему не смог увидеться с ним на этой неделе.",
+  "excerpt": {
+   "text": "Lieber werther Freund! Es war mir nicht möglich sie diese Woche zu sehen, sehr beschäftigt bin ich eben heute hier, um noch etwas von der immer noch abwesenden schönen Zeit zu genießen und durch schon halb welkende Wälder zu streichen.",
+   "lang": "de",
+   "speaker": "Людвиг ван Бетховен",
+   "addressee": "Фридрих Трейчке",
+   "translation": {
+    "text": "Любезный достойный друг! Мне не удалось увидеть вас на этой неделе: я очень занят — как раз сегодня я здесь, чтобы ещё немного насладиться всё никак не наступающей хорошей порой и побродить по уже полуувядшим лесам.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "beethoven-briefe-kalischer-2",
+   "citationDetail": "Bd. 2, № 462, с. 298–299: «Döbling am 24. Septr. 1815»; выдержка — с. 298.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Дёблинг",
+   "coord": {
+    "lat": 48.2566,
+    "lng": 16.3436
+   },
+   "modernName": "Вена, район Дёблинг"
   }
  },
  {
@@ -10256,5 +10454,44 @@
     "lng": -76.6122
    }
   }
+ },
+ {
+  "id": "beethoven-ries-brother-1815",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1815-11-22",
+   "precision": "day"
+  },
+  "regionId": "vienna",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Вена: Бетховен — Рису о смерти брата и «Победе Веллингтона»",
+  "context": "22 ноября 1815 года, Вена, через два дня после второго Парижского мира. Бетховен пишет Фердинанду Рису в Лондон: брат Каспар Карл умер 15 ноября, ноты «Победы Веллингтона» уже должны быть в Лондоне.",
+  "excerpt": {
+   "text": "Mein armer, unglücklicher Bruder (Carl) ist eben gestorben… Wellington’s Sieg in der Schlacht bei Vittoria muß längst angekommen sein bei Th. Couts & Comp.",
+   "lang": "de",
+   "speaker": "Людвиг ван Бетховен",
+   "addressee": "Фердинанд Рис",
+   "translation": {
+    "text": "Мой бедный, несчастный брат (Карл) только что умер… «Победа Веллингтона в битве при Витории» давно уже должна была прийти к Т. Куттсу и компании.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "beethoven-briefe-kalischer-2",
+   "citationDetail": "Bd. 2, № 476, с. 314–315: «Wien, Mittwoch am 22. November 1815»; выдержка — с. 315; дата смерти брата — примечание к № 474, с. 313.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Вена",
+   "coord": {
+    "lat": 48.2082,
+    "lng": 16.3738
+   }
+  },
+  "people": [
+   "wellington"
+  ]
  }
 ]

@@ -128,6 +128,16 @@
   "note": "Постраничная копия Internet Archive; строки сверены по изображению страницы, орфография осовременена."
  },
  {
+  "id": "beethoven-briefe-kalischer-2",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Л. ван Бетховен; изд. А. Х. Калишер",
+  "title": "Beethovens sämtliche Briefe. Kritische Ausgabe mit Erläuterungen von Dr. Alfr. Chr. Kalischer. Bd. 2. Berlin und Leipzig: Schuster & Loeffler, 1907",
+  "year": 1907,
+  "url": "https://archive.org/details/beethovenssmtl02beet",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive; набор — фрактура. Орфография писем — по изданию."
+ },
+ {
   "id": "bulgakov-rosarkhiv-2011",
   "sourceType": "memoir",
   "authorOrInstitution": "А. Я. Булгаков",
@@ -1362,6 +1372,16 @@
   "url": "https://feb-web.ru/feb/irl/il0/il5/il523152.htm?cmd=p",
   "host": "academic_edition",
   "note": "Журнал прочитан в цитате академической «Истории русской литературы», а не в самом номере."
+ },
+ {
+  "id": "talleyrand-louis-xviii-1881",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Ш.-М. Талейран, Людовик XVIII; изд. Ж. Паллен",
+  "title": "Correspondance inédite du prince de Talleyrand et du roi Louis XVIII pendant le Congrès de Vienne, publiée sur les manuscrits conservés au Dépôt des affaires étrangères, avec préface, éclaircissements et notes par M. G. Pallain. Paris: E. Plon et Cie, 1881",
+  "year": 1881,
+  "url": "https://archive.org/details/correspondancein0000vari",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. Письма напечатаны по рукописям Архива министерства иностранных дел."
  },
  {
   "id": "talleyrand-memoires-1891",
