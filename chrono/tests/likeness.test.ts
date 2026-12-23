@@ -49,11 +49,10 @@ describe('the likeness of a historical person', () => {
         expect(scene.year, `${id}/${f.id}`).toBeLessThanOrEqual(l.died ?? l.born + 95);
       }
     }
-    /* an alias names one figure of one scene: a second scene with a «poet» or a «nicholas» must give its figure an id of its own */
+    /* an alias stands for the person only in the scenes the record names: a new scene with a «poet» or a «nicholas» of its own
+       must give its figure another id, or be named here after a look at who it is */
     for (const l of LIKENESSES) for (const a of l.aliases ?? []) {
-      let scenes = 0;
-      for (const load of Object.values(ROOM_SCENES)) if (((await load()).people ?? []).some((f) => f.id === a)) scenes++;
-      expect(scenes, `${l.id}: ${a}`).toBeLessThanOrEqual(1);
+      for (const [id, load] of Object.entries(ROOM_SCENES)) if (((await load()).people ?? []).some((f) => f.id === a)) expect(l.aliasIn ?? [], `${l.id}: «${a}» in ${id}`).toContain(id);
     }
     /* Nicholas II in the Pskov carriage is «nicholas» there */
     expect(likenessOf('nicholas')?.id).toBe('nicholas-ii');

@@ -38,6 +38,8 @@ export interface Likeness {
   died?: number;
   /** other ids the 1:1 scenes give the person (Pskov 1917 calls Nicholas II «nicholas») */
   aliases?: string[];
+  /** the scenes where an alias stands for the person: a test fails when a new scene uses the alias and is not named here */
+  aliasIn?: string[];
   /** metres */
   height: number;
   /** 0 lean … 1 stout */
@@ -239,7 +241,7 @@ export const LIKENESSES: readonly Likeness[] = [
     ],
   },
   {
-    id: 'nicholas-ii', name: 'Николай II', born: 1868, seen: 1917, died: 1918, aliases: ['nicholas'], height: 1.7, stout: 0.1,
+    id: 'nicholas-ii', name: 'Николай II', born: 1868, seen: 1917, died: 1918, aliases: ['nicholas'], aliasIn: ['pskov-1917', 'ipatiev-1918'], height: 1.7, stout: 0.1,
     /* a narrow face, light eyes, a straight nose; short hair parted on the left; a short trimmed beard and moustache */
     face: { wide: 0.96, long: 1.02, jaw: 0.98, chin: 0, noseLen: 1.03, hook: 0.05, noseW: 0.98, lips: 0.9, mouth: 0.96, eyeSize: 1.04, lid: 0.35, browH: 0.15, browThick: 0.9, forehead: 0.5, cheek: 0.3 },
     hair: { colour: 0x6e5034, grey: 0.15, part: 0.9, temple: 0.4, bald: 0.2, burn: 0.7 },
@@ -317,7 +319,7 @@ export const LIKENESSES: readonly Likeness[] = [
   },
   /* P-5: the named people of the other 1:1 scenes */
   {
-    id: 'pushkin', name: 'А. С. Пушкин', born: 1799, seen: 1825, died: 1837, height: 1.66, stout: 0, aliases: ['poet'],
+    id: 'pushkin', name: 'А. С. Пушкин', born: 1799, seen: 1825, died: 1837, height: 1.66, stout: 0, aliases: ['poet'], aliasIn: ['pushkin-mikhailovskoe-1825'],
     /* dark curls standing round the head; side-whiskers down the cheeks to the jaw, the chin shaven; full lips, a long straight nose */
     face: { wide: 0.98, long: 1.01, jaw: 0.97, chin: 0.1, noseLen: 1.06, hook: 0.08, noseW: 1.06, bulb: 0.2, lips: 1.25, mouth: 1.04, eyeSize: 1.06, lid: 0.25, browH: 0.15, browThick: 1, forehead: 0.65, cheek: 0.3 },
     hair: { colour: 0x2e2218, grey: 0, volume: 0.95, curl: 1, temple: 0.15, nape: 0.3, burn: 1, burnW: 1.15 },
