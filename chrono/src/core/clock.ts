@@ -8,6 +8,9 @@ import { type EraIndex } from './era';
 import { type Frame, type Pose, flyPose, keyAt, sampleFrame } from './frame';
 import { clamp, lerp, smoother } from './math';
 
+/** how many seconds into a scene «back» starts the scene again, rather than going to the one before */
+const RESTART_S = 2;
+
 interface Flight { t0: number; t1: number; from: Pose; elapsed: number; seconds: number }
 interface Glide { t0: number; t1: number; elapsed: number; seconds: number }
 
@@ -67,7 +70,10 @@ export class Clock {
     const here = b[i]!.t;
     /* «next» in the last scene goes to the film's end, never back to that scene's start */
     if (dir > 0 && i >= b.length - 1) { this.flyTo(1); return; }
-    const j = dir > 0 ? i + 1 : this.target - here > 0.004 ? i : Math.max(0, i - 1);
+    /* «back» more than RESTART_S seconds into a scene goes to its start; nearer its start, to the scene before. Counted in the scene's
+       own seconds, not in a share of the film: as the film grows a share grew with it (0.004 of 2533 s is 10 s, more than half of
+       most scenes, D-39) */
+    const j = dir > 0 ? i + 1 : (this.target - here) * this.pace(here) > RESTART_S ? i : Math.max(0, i - 1);
     this.flyTo(b[j]!.t);
   }
 

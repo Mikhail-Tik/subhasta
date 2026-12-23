@@ -61,15 +61,16 @@ describe('the clock at the ends of the film', () => {
     expect(end.busy).toBe(false);
   });
   it('«back» from the middle of a scene goes to its start, and from its start to the scene before', () => {
-    /* a scene long enough to have a middle past the clock's restart margin (0.004 of the film): the film grows, so the
-       first such scene from the fourth on, and a point just past that margin rather than the scene's half */
-    const past = 0.0045;
-    const k = ix.beats.findIndex((b, j) => j >= 3 && j + 1 < ix.beats.length && ix.beats[j + 1]!.t - b.t > past + 0.0005);
-    expect(k).toBeGreaterThanOrEqual(3);
+    /* the middle of every scene of eight seconds and more goes back to that scene's start, however long the film (D-39) */
+    const long = ix.beats.map((_b, j) => j).filter((j) => j + 1 < ix.beats.length && ix.beats[j]!.seconds >= 8);
+    expect(long.length).toBeGreaterThan(10);
+    for (const j of long) {
+      const b = ix.beats[j]!, m = new Clock(ix, (b.t + ix.beats[j + 1]!.t) / 2);
+      m.step(-1);
+      expect(m.aim, `scene ${j}`).toBe(b.t);
+    }
+    const k = long.find((j) => j >= 3)!;
     const b3 = ix.beats[k]!.t;
-    const mid = new Clock(ix, b3 + past);
-    mid.step(-1);
-    expect(mid.aim).toBe(b3);
     const at = new Clock(ix, b3);
     at.step(-1);
     expect(at.aim).toBe(ix.beats[k - 1]!.t);
