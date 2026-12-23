@@ -1156,8 +1156,11 @@
 - accept: на том же кадре тень дома — не длиннее, чем даёт солнце часа; клиньев нет; на Москве, Смоленске и Париже тени не изменились, кроме исправленного.
 
 ### L-40 P1 Казаки и ополченцы поля — с непокрытой головой, в сером, как заготовки
-- status: open
-- files: `chrono/src/field3d/army.ts`, `chrono/src/field3d/geometry.ts` (`Headgear`), данные мундиров — `tools/` и `chrono/src/data/eras/1812/uniforms.generated.json` (полоса C)
+- status: claimed
+- owner: codex-opus · 2026-12-23 UTC
+- branch: `codex-opus/L-40-cossacks`
+- files: `chrono/src/field3d/army.ts`, `chrono/src/field3d/geometry.ts` (`Headgear`, `Cut`), `chrono/src/field3d/crowd.ts`, `chrono/src/field3d/shared/manform.ts` (борода), `chrono/tests/`; данные не меняются:
+  листы `ru-don-cossack-1812`, `ru-ratnik-moscow-1812` и `ru-foot-artillery-1812` (Висковатов, V) в пакете уже есть, поле их не брало
 - evidence: codex-opus, 23 дек: Бородино, 10:30, казаки Карпова с семи метров: лысая голова, белые рейтузы, серая куртка (`army.ts:170`: род войск
   `cossacks` и `militia` без листа мундира → `headgear: 'none'`; цвета — `NEUTRAL`). Снимок `audit/2026-12-22/img/l36-after.jpg`, справа внизу.
 - accept: казаки в шапках и чекменях, ополченцы в фуражках с крестом и кафтанах — по листам эпохи из открытых собраний (Висковатов, лубок и гравюры 1812–1814 гг.) с
