@@ -1550,7 +1550,7 @@
   источника нет — без изменений.
 
 ### C-14 P2 Шлифовка текстов (находки codex-fable F-16 … F-21, F-23)
-- status: claimed
+- status: done (схема 2.6: тесак `sidearm`, `dateStyle` шапки главы и `formatSpan`, роды источника `encyclopedia` и `web_page` через `tools/source_kind.py`; тест `schema-26`)
 - owner: claude (поток «Тексты, источники и права») · 2026-12-22 UTC
 - branch: `chrono/texts-sources`
 - files: `tools/screen_1812.py` (одно написание имён на экране), `tools/gen_depth_1812.py`, `data/research/v39/editorial_1812.json`, `data/research/v54/frame_1812.json` (подписи, зачины), `data/research/v70/epoch_1789_1815.json` (только тексты узлов и событий, не их состав), выходы генераторов, `chrono/tests/screen-text.test.ts`; добавлено 22 дек: `data/research/v74/quizzes_1789_1815.json` (ссылки), `data/research/v76/**`, `data/research/v79/**` (новый), `tools/gen_lessons_1812.py`, `chrono/src/data/eras/europe/reading.ts` (только даты Тильзита), `chrono/tests/exam-days.test.ts` (новый)
@@ -1611,10 +1611,10 @@
 - accept: тесак образца 1807 г. на полке оружия; двойная дата в шапке главы только у концов, где участвует Россия; энциклопедии и страницы порталов не называются исследованиями; схема 2.6, тесты и проход в браузере зелёные.
 
 ### C-19 P1 Первый слой текстов короче и живее (принцип автора 23 дек, AGENTS.md «Как мы рассказываем»)
-- status: claimed
+- status: in progress — сделано: штамп сцены (`core/stamp.ts`, 53 сцены начинаются с события, день и место — строкой над словами); описание тесака короче, подробности в ссылке на каталог; правило первое и сторож `no-removal`. Дальше: длинные подписи сцен с цифрами, повторы между подписью и карточкой
 - owner: claude (поток «Тексты, источники и права») · 2026-12-23 UTC
 - branch: `chrono/texts-sources`
-- files: `data/research/v54/frame_1812.json`, `data/research/v70/epoch_1789_1815.json` (только тексты), `data/research/v39/editorial_1812.json`, `data/research/v72/screen_ru.json`, генераторы и их выходы
+- files: `data/research/v54/frame_1812.json`, `data/research/v70/epoch_1789_1815.json` (только тексты), `data/research/v39/editorial_1812.json`, `data/research/v72/screen_ru.json`, генераторы и их выходы; `chrono/src/core/stamp.ts`, `chrono/src/ui/shell.ts` (подпись сцены), `chrono/src/ui/styles/film.css` и `dock.css` (`.cg-stamp`), тесты `stamp`, `no-removal`, `chrono/tests/floor/`
 - evidence: подписи сцен рамки до 170 знаков с двумя датами и цифрами; повтор одного факта в подписи, «Источнике» и карточке.
 - accept: ни одного потерянного факта: подробности уходят в «Подробнее» / «Источник»; первый слой читается за время показа.
 
