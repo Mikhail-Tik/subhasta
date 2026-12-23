@@ -58,7 +58,7 @@ const region = z.strictObject({
   state: z.array(z.strictObject({ chapterId: id, text: z.string().min(1).max(200), provenance })).optional(),
 });
 const excerpt = z.strictObject({
-  text: z.string().min(1).max(360), lang: z.enum(['ru', 'fr', 'de', 'en', 'pl', 'it']), speaker: text.optional(), addressee: text.optional(),
+  text: z.string().min(1).max(360), lang: z.enum(['ru', 'fr', 'de', 'en', 'pl', 'it', 'es', 'sv']), speaker: text.optional(), addressee: text.optional(),
   translation: z.strictObject({ text, translator: text }).optional(),
 });
 const node = z.strictObject({
@@ -260,7 +260,7 @@ const archiveSheet = z.strictObject({
 });
 
 export const eraSchema = z.strictObject({
-  schemaVersion: z.enum(['2.0', '2.1', '2.2', '2.3', '2.4']), eraId: id, title: text, curriculumStandard: text,
+  schemaVersion: z.enum(['2.0', '2.1', '2.2', '2.3', '2.4', '2.5']), eraId: id, title: text, curriculumStandard: text,
   globalTimelineRange: z.strictObject({ startDate: isoDate, endDate: isoDate }),
   locale: z.literal('ru'), calendar: z.enum(['julian-gregorian', 'gregorian']),
   chapters: z.array(chapter).min(1), regions: z.array(region), synchrony: z.array(node), artworks: z.array(artwork),

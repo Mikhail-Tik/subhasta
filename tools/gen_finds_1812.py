@@ -86,9 +86,12 @@ for n in sorted(nodes, key=lambda n: (n['date']['start'], n['id'])):
     per_chapter[n['chapterId']] = per_chapter.get(n['chapterId'], 0) + 1
     shown = ex['translation']['text'] if ex['lang'] != 'ru' and ex.get('translation') else ex['text']
     who = re.sub(r'\s*[,(].*$', '', ex.get('speaker') or '')
+    # a speaker named in Latin letters (a periodical such as The Annual Register) is said in Russian on the screen, or not named
+    who = {'The Annual Register': 'английский ежегодник'}.get(who, who)
+    if re.search(r'[A-Za-z]{3,}', re.sub(r'«[^»]*»', '', who)): who = ''
     text = '«%s»%s' % (cut(shown, 170).replace('«', '„').replace('»', '“'), ' — ' + who if who else '')
     if ex['lang'] != 'ru' and ex.get('translation'):   # say from which language; who translated stays in the record the find points to
-        text += ' (%s)' % {'fr': 'перевод с французского', 'en': 'перевод с английского', 'de': 'перевод с немецкого'}.get(ex['lang'], 'перевод')
+        text += ' (%s)' % {'fr': 'перевод с французского', 'en': 'перевод с английского', 'de': 'перевод с немецкого', 'pl': 'перевод с польского', 'it': 'перевод с итальянского', 'es': 'перевод с испанского', 'sv': 'перевод со шведского'}.get(ex['lang'], 'перевод')
     evidence = 'documented' if n['kind'] == 'official' and not n.get('later') else 'mentioned'
     add('words', 'w-' + n['id'], LABEL[n['kind']] + (' · записано позже' if n.get('later') else ''), text, n['place']['coord'], n['chapterId'], n['date']['start'], evidence, n['provenance'],
         {'kind': 'node', 'id': n['id']}, 'synchrony/' + n['id'], battle_at(n['place']['coord'], n['date']['start'], n['date'].get('end')), n['date'].get('end'))

@@ -7,10 +7,9 @@ import { sameTimeOf } from '../src/core/sametime';
 import { checkEra } from '../src/core/validate';
 import { era1812 } from '../src/data/eras/1812';
 
-const OPEN = [
-  // ждут решения автора о языках выдержек (es, sv — изменение схемы): узлы сверены и лежат в разделе `held` файла v76
-  'spain × smolensk', 'stockholm × neman', 'stockholm × smolensk',
-];
+// последние три пары (Испания × Смоленск, Стокгольм × Неман и Смоленск) закрыты выдержками по-испански и по-шведски — схема 2.5,
+// решение автора проекта 23 дек 2026 г.
+const OPEN: string[] = [];
 
 describe('правило трёх', () => {
   const verdict = checkEra(era1812, { release: true });

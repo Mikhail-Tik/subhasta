@@ -85,7 +85,7 @@ const parisDay = {
 
 /** Untyped on purpose: JSON becomes a SynchronyCartridge only by passing through the loader. */
 export const era1812: unknown = {
-  ...era, schemaVersion: '2.4', sources: [...sources, ...authorities, ...gridSources, ...depthSources, ...lessonSources, ...frameSources, ...senateSources, ...austerlitzSources], regions, synchrony, artworks,
+  ...era, schemaVersion: '2.5', sources: [...sources, ...authorities, ...gridSources, ...depthSources, ...lessonSources, ...frameSources, ...senateSources, ...austerlitzSources], regions, synchrony, artworks,
   vectors: [...generated, ...authored, ...columns], chapters: [p0, p1, p2, p3, p4, c1, c2, c3, c4, c5, c6, c7, e1, e2, e3, e4],
   people, forces, arms, equipment, uniforms, chronicle: [...chronicle, ...frameChronicle],
   lessons: lessonPack.lessons, fires: lessonPack.fires, archive: lessonPack.archive, battles: [...battles, austerlitz, senate, parisDay],

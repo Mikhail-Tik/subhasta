@@ -1020,6 +1020,16 @@
   "host": "facsimile"
  },
  {
+  "id": "mesonero-memorias-1881-t1",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Ramón de Mesonero Romanos",
+  "title": "Memorias de un setenton, natural y vecino de Madrid. Tomo primero, 1808–1823. Nueva edición, con notas y adiciones. Madrid: Oficinas de La Ilustración Española y Americana, 1881",
+  "year": 1881,
+  "url": "https://archive.org/details/memoriasdeunsete00meso",
+  "host": "facsimile",
+  "note": "Орфография издания 1881 г. (без ударений во многих словах) сохранена."
+ },
+ {
   "id": "met-goya-desastres-7",
   "sourceType": "museum_catalog",
   "authorOrInstitution": "The Metropolitan Museum of Art",
@@ -1305,6 +1315,16 @@
   "note": "Сведения о предметах — записи самого музея. Изображения на портале защищены: для публикации нужно письменное разрешение музея, поэтому здесь приведены только музейные титры."
  },
  {
+  "id": "schinkel-bihang-3-1883-letters",
+  "sourceType": "memoir",
+  "authorOrInstitution": "B. von Schinkel (collection); utg. S. J. Boëthius",
+  "title": "Minnen ur Sveriges nyare historia, samlade af B. von Schinkel. Bihang, III. Upsala: Akademiska boktryckeriet, 1883",
+  "year": 1883,
+  "url": "https://archive.org/details/minnenursveriges03schi",
+  "host": "academic_edition",
+  "note": "Сборник писем 1812–1815 гг.; французские оригиналы даны в шведском переводе издателя (помета «Öfversättning…» под каждым письмом). Отдельная запись для писем-свидетельств (род источника «воспоминания и письма»), как c10-dubrovin-1882-letters."
+ },
+ {
   "id": "severnaya-pochta-1812-ruza",
   "sourceType": "archival_doc",
   "authorOrInstitution": "«Северная почта»; «Русский вестник»",
@@ -1351,6 +1371,16 @@
   "year": 1891,
   "url": "https://archive.org/details/mmoirespubli01talluoft",
   "host": "facsimile"
+ },
+ {
+  "id": "tegner-ss-1919-t2",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "Esaias Tegnér; utg. Ewert Wrangel, Fredrik Böök",
+  "title": "Samlade skrifter. Bd. 2 (1808–1816). Stockholm: Norstedt, 1919",
+  "year": 1919,
+  "url": "https://archive.org/details/samladeskrifter02tegnuoft",
+  "host": "academic_edition",
+  "note": "Критическое издание; редакция «Svea» 1812 г. печатается по изданию «Smärre samlade dikter» 1828 г. (комментарий издателей)."
  },
  {
   "id": "tilsit-treaty-1807",

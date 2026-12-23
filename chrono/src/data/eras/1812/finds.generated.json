@@ -3,119 +3,119 @@
  "eraId": "war-1812",
  "finds": [
   {
-   "id": "w-rights-of-man-art1-1789",
+   "id": "w-karamzin-strasbourg-1789",
    "kind": "words",
-   "label": "Документ",
-   "text": "«Статья 1. Люди рождаются и остаются свободными и равными в правах. Общественные различия могут основываться лишь на общей пользе.» (перевод с французского)",
+   "label": "Слово очевидца",
+   "text": "«А в Стразбурге начинается новый бунт. Весь здешний гарнизон взволновался. Солдаты не слушаются Офицеров, пьют в трактирах даром, бегают с шумом по улицам, ругают своих…» — Н. М. Карамзин",
    "at": {
-    "lat": 48.805,
-    "lng": 2.12
+    "lat": 48.5734,
+    "lng": 7.7521
    },
    "chapterId": "roots",
-   "day": "1789-08-20",
-   "evidence": "documented",
+   "day": "1789-08-06",
+   "evidence": "mentioned",
    "provenance": {
-    "sourceId": "archives-parlementaires-t8",
-    "citationDetail": "с. 463 (заседание 20 августа 1789 г.)",
+    "sourceId": "karamzin-letters-1984",
+    "citationDetail": "с. 93–94: письмо «Стразбург, Августа 6.»; выдержка, кокарды и «Путешествуй, кто только может!» — с. 94; за границей Карамзин датирует письма по новому стилю (примечания издания, к с. 5).",
     "certainty": "V"
    },
    "about": {
     "kind": "node",
-    "id": "rights-of-man-art1-1789"
+    "id": "karamzin-strasbourg-1789"
    },
-   "record": "synchrony/rights-of-man-art1-1789"
+   "record": "synchrony/karamzin-strasbourg-1789"
   },
   {
-   "id": "w-ermolov-austerlitz-tsar",
+   "id": "w-napoleon-elchingen-josephine-1805",
    "kind": "words",
-   "label": "Слово очевидца",
-   "text": "«При государе почти никого не было из приближенных, на лице его изображалась величайшая горесть, глаза были наполнены слезами. Здесь можно было видеть части почти всей…» — А. П. Ермолов",
+   "label": "Документ",
+   "text": "«Я, моя добрая Жозефина, устал больше, чем следовало. Восемь дней с утра до вечера вода на теле и холодные ноги немного мне повредили… Я исполнил свой замысел: я…» — Наполеон (перевод с французского)",
    "at": {
-    "lat": 49.128,
-    "lng": 16.762
+    "lat": 48.4497,
+    "lng": 10.0994
    },
    "chapterId": "austerlitz",
-   "day": "1805-12-02",
-   "evidence": "mentioned",
+   "day": "1805-10-19",
+   "evidence": "documented",
    "provenance": {
-    "sourceId": "ermolov-1991",
-    "citationDetail": "с. 57; дата — подпись к иллюстрации и примеч. 42 издания",
+    "sourceId": "napoleon-corr-t11",
+    "citationDetail": "№ 9393, «A l’impératrice Joséphine. Abbaye d’Elchingen, 27 vendémiaire an XIV (19 octobre 1805)», с. 336.",
     "certainty": "V"
    },
    "about": {
     "kind": "node",
-    "id": "ermolov-austerlitz-tsar"
+    "id": "napoleon-elchingen-josephine-1805"
    },
-   "record": "synchrony/ermolov-austerlitz-tsar"
+   "record": "synchrony/napoleon-elchingen-josephine-1805"
   },
   {
-   "id": "w-c10-order-in-council-1807-01-07",
+   "id": "w-boulogne-rockets-1806",
    "kind": "words",
    "label": "Документ",
-   "text": "«Поскольку французское правительство издало некие приказы, которые вопреки обычаям войны притязают запретить торговлю всех нейтральных народов с владениями его…» — Георг III в Тайном совете (перевод с английского)",
+   "text": "«Этой ночью попытались уничтожить флотилию в Булони. Ущерб, как выясняется, очень значителен, хотя выпущено не больше 300 ракет. Один из курьеров, приехавших с лордом…» — английский ежегодник (перевод с английского)",
    "at": {
-    "lat": 51.5014,
-    "lng": -0.1419
+    "lat": 50.7264,
+    "lng": 1.6147
    },
    "chapterId": "tilsit",
-   "day": "1807-01-07",
+   "day": "1806-10-08",
    "evidence": "documented",
    "provenance": {
-    "sourceId": "c10-ar-1807",
-    "citationDetail": "раздел «State Papers», с. *267 (Order of Council … at the Queen's Palace, the 7th of January, 1807)",
+    "sourceId": "annual-register-1806",
+    "citationDetail": "Chronicle, October, с. *140 (запись под 8-м).",
     "certainty": "V"
    },
    "about": {
     "kind": "node",
-    "id": "c10-order-in-council-1807-01-07"
+    "id": "boulogne-rockets-1806"
    },
-   "record": "synchrony/c10-order-in-council-1807-01-07"
+   "record": "synchrony/boulogne-rockets-1806"
   },
   {
-   "id": "w-c10-seville-junta-declares-war-1808",
-   "kind": "words",
-   "label": "Документ",
-   "text": "«Посему именем нашего короля Фердинанда VII и всей испанской нации мы объявляем войну на суше и на море императору Наполеону I и Франции; […] Сверх того мы заявляем, что…» — Верховная хунта Севильи (перевод с английского)",
-   "at": {
-    "lat": 37.3891,
-    "lng": -5.9845
-   },
-   "chapterId": "finland",
-   "day": "1808-06-06",
-   "evidence": "documented",
-   "provenance": {
-    "sourceId": "annual-register-1808-v50",
-    "citationDetail": "т. 50, «State Papers», с. 321 (декларация начинается на с. 320)",
-    "certainty": "V"
-   },
-   "about": {
-    "kind": "node",
-    "id": "c10-seville-junta-declares-war-1808"
-   },
-   "record": "synchrony/c10-seville-junta-declares-war-1808"
-  },
-  {
-   "id": "w-c10-bausset-roi-de-rome-1811",
+   "id": "w-goethe-russian-singers-1808",
    "kind": "words",
    "label": "Слово очевидца",
-   "text": "«…закончились в восемь часов, и сто один пушечный выстрел возвестил столице и всей Франции, что родился принц… […] я увидел его: госпожа де Монтескью несла его на подушке…» — Л.-Ф.-Ж. де Боссе (перевод с французского)",
+   "text": "«На эту Пасху здесь как раз проезжали восемь церковных певчих, из Петербурга в Париж, к капелле русского посланника. Оба праздничных дня они пели в здешней греческой…» — И. В. Гёте (перевод с немецкого)",
    "at": {
-    "lat": 48.8634,
-    "lng": 2.3275
+    "lat": 50.9795,
+    "lng": 11.3235
    },
-   "chapterId": "eve",
-   "day": "1811-03-20",
+   "chapterId": "finland",
+   "day": "1808-04-20",
    "evidence": "mentioned",
    "provenance": {
-    "sourceId": "c10-bausset-memoires-t2-1827",
-    "citationDetail": "т. 2, с. 41",
+    "sourceId": "goethe-zelter-1833-t1",
+    "citationDetail": "Th. 1, № 121, S. 312–313: «Weimar, den 20. April 1808»; выдержка — S. 312–313.",
     "certainty": "V"
    },
    "about": {
     "kind": "node",
-    "id": "c10-bausset-roi-de-rome-1811"
+    "id": "goethe-russian-singers-1808"
    },
-   "record": "synchrony/c10-bausset-roi-de-rome-1811"
+   "record": "synchrony/goethe-russian-singers-1808"
+  },
+  {
+   "id": "w-vienna-earthquake-1810",
+   "kind": "words",
+   "label": "Документ",
+   "text": "«14 января, в пятьдесят три минуты шестого вечера, по всей Вене и её предместьям прошёл сильный подземный толчок: в большинстве домов попадало всё, что стояло нетвёрдо…» — английский ежегодник (перевод с английского)",
+   "at": {
+    "lat": 48.2082,
+    "lng": 16.3738
+   },
+   "chapterId": "eve",
+   "day": "1810-01-14",
+   "evidence": "documented",
+   "provenance": {
+    "sourceId": "annual-register-1810",
+    "citationDetail": "Chronicle, January, с. 311 (запись под 14-м).",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "node",
+    "id": "vienna-earthquake-1810"
+   },
+   "record": "synchrony/vienna-earthquake-1810"
   },
   {
    "id": "w-us-congress-war-act-1812",
@@ -1980,27 +1980,27 @@
    "battleId": "paris"
   },
   {
-   "id": "w-golfe-juan-1815",
+   "id": "w-latour-new-orleans-1815",
    "kind": "words",
-   "label": "Документ",
-   "text": "«Победа двинется беглым шагом. Орёл с национальными цветами полетит с колокольни на колокольню до самых башен Нотр-Дам.» — Наполеон (перевод с французского)",
+   "label": "Слово очевидца",
+   "text": "«Наконец рассвет открыл нам неприятеля, занявшего две трети пространства между лесом и Миссисипи. Тотчас с опушки леса в сторону реки взвилась конгривова ракета. Это был…» — майор А. Лакарьер Латур (перевод с английского)",
    "at": {
-    "lat": 43.567,
-    "lng": 7.074
+    "lat": 29.9425,
+    "lng": -89.9897
    },
    "chapterId": "vienna",
-   "day": "1815-03-01",
-   "evidence": "documented",
+   "day": "1815-01-08",
+   "evidence": "mentioned",
    "provenance": {
-    "sourceId": "napoleon-corr-t28",
-    "citationDetail": "№ 21682 «A l’armée», с. 4 (Golfe Jouan, 1er mars 1815; «D’après le placard primitif»)",
+    "sourceId": "latour-memoir-1816",
+    "citationDetail": "p. 153–154: глава «Battle of the Eighth of January»; выдержка и «Half the troops passed the night behind the breastwork» — p. 154; на титульном листе — «Written originally in French, and translated for the author, by H. P. Nugent»; имя автора — «Arsene Lacarriere Latour» в свидетельстве о праве на обороте титула.",
     "certainty": "V"
    },
    "about": {
     "kind": "node",
-    "id": "golfe-juan-1815"
+    "id": "latour-new-orleans-1815"
    },
-   "record": "synchrony/golfe-juan-1815"
+   "record": "synchrony/latour-new-orleans-1815"
   }
  ]
 }

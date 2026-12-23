@@ -523,6 +523,33 @@
    "url": "https://archive.org/details/correspondancede24napouoft",
    "host": "facsimile",
    "note": "Скан Университета Торонто на Internet Archive. Документы печатаются «d'après l'original. Dépôt de la guerre»."
+  },
+  "mesonero-memorias-1881-t1": {
+   "source_type": "memoir",
+   "author_or_institution": "Ramón de Mesonero Romanos",
+   "title": "Memorias de un setenton, natural y vecino de Madrid. Tomo primero, 1808–1823. Nueva edición, con notas y adiciones. Madrid: Oficinas de La Ilustración Española y Americana, 1881",
+   "year": 1881,
+   "url": "https://archive.org/details/memoriasdeunsete00meso",
+   "host": "facsimile",
+   "note": "Орфография издания 1881 г. (без ударений во многих словах) сохранена."
+  },
+  "tegner-ss-1919-t2": {
+   "source_type": "literary_work",
+   "author_or_institution": "Esaias Tegnér; utg. Ewert Wrangel, Fredrik Böök",
+   "title": "Samlade skrifter. Bd. 2 (1808–1816). Stockholm: Norstedt, 1919",
+   "year": 1919,
+   "url": "https://archive.org/details/samladeskrifter02tegnuoft",
+   "host": "academic_edition",
+   "note": "Критическое издание; редакция «Svea» 1812 г. печатается по изданию «Smärre samlade dikter» 1828 г. (комментарий издателей)."
+  },
+  "schinkel-bihang-3-1883-letters": {
+   "source_type": "memoir",
+   "author_or_institution": "B. von Schinkel (collection); utg. S. J. Boëthius",
+   "title": "Minnen ur Sveriges nyare historia, samlade af B. von Schinkel. Bihang, III. Upsala: Akademiska boktryckeriet, 1883",
+   "year": 1883,
+   "url": "https://archive.org/details/minnenursveriges03schi",
+   "host": "academic_edition",
+   "note": "Сборник писем 1812–1815 гг.; французские оригиналы даны в шведском переводе издателя (помета «Öfversättning…» под каждым письмом). Отдельная запись для писем-свидетельств (род источника «воспоминания и письма»), как c10-dubrovin-1882-letters."
   }
  },
  "nodes": [
@@ -3414,212 +3441,178 @@
     "note": "Запись музея (через API Europeana): dcCreator «Sergel, Johan Tobias»; dcTitle и dcDescription «\"Porla Brunsgäster 1812 i augusti.\" Teckning av J. T. Sergel.»; тема «Konst : Teckning»; тип «Photo». Превью изображения (Europeana thumbnail, 400 px) осмотрено: лист с двумя рядами карикатурных фигур с палками и в накидках, вверху надпись пером, читается как «Porla Brunsgäster 1812 i Augusti» — при малом разрешении сверены дата и слово «Augusti», остальное по записи. Выдержки нет (шведский язык не разрешён). Месяц — по надписи; день не указан, date_ns — середина месяца. Координаты Порлы — по записи Шведского управления по наследию (RAA, источник Porla, через Europeana). Пребывание Сергеля в Порле в записи не утверждается."
    },
    "evidence": "documented"
+  },
+  {
+   "id": "c10-mesonero-madrid-12-aug-1812",
+   "chapter": "smolensk",
+   "region": "spain",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "memoir",
+   "date_ns": "1812-08-12",
+   "date_precision": "day",
+   "headline": "Мадрид в коврах: город ждёт союзную армию",
+   "context": "12 августа 1812 года, за четыре дня до Смоленского сражения, союзники входят в Мадрид. Девятилетний Р. Месонеро Романос с родителями идёт к Пуэрта-дель-Соль; воспоминания он издаст в 1880-х.",
+   "excerpt": {
+    "text": "Un gran gentío esperaba la llegada del ejército aliado: los balcones de las casas de Correos, Aduana y Academia, y todos los particulares en general, estaban engalanados con sendas colgaduras, y la alegría y animacion del pueblo contrastaban sobremanera con el lúgubre cuadro que ofrecia los dias anteriores.",
+    "lang": "es",
+    "speaker": "Р. Месонеро Романос",
+    "translation": "Огромная толпа ждала прихода союзной армии: балконы Почтамта, Таможни и Академии и вообще всех частных домов были убраны коврами, и радость и оживление народа разительно отличались от мрачной картины прежних дней.",
+    "translator": "перевод редакции"
+   },
+   "source": "mesonero-memorias-1881-t1",
+   "citation_detail": "т. 1, гл. «Los aliados en Madrid», с. 96",
+   "flag": "V",
+   "place": {
+    "name": "Мадрид, Пуэрта-дель-Соль",
+    "lat": 40.4169,
+    "lng": -3.7035
+   },
+   "read_url": "https://archive.org/details/memoriasdeunsete00meso/page/n103",
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Лист n103, колонтитул «96 MEMORIAS DE UN SETENTON». Выдержка совпадает слово в слово; в издании пробел перед двоеточием («aliado :») убран; написание «animacion», «ofrecia», «dias» без ударений — так в издании. Дата: на с. 97 приказ «Quartel general de Madrid, 12 de agosto de 1812»."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "c10-madrid-song-velinton-1812",
+   "chapter": "smolensk",
+   "region": "spain",
+   "lens": "literature",
+   "kind": "reflection",
+   "form": "song",
+   "date_ns": "1812-08-25",
+   "date_precision": "month",
+   "headline": "Мадридская песенка: «Да здравствует Велинтон!»",
+   "context": "Конец августа 1812 года, Мадрид. По улицам поют о победе при Арапилях (Саламанка, 22 июля): Веллингтон «угостил» маршала Мармона. Песню приводит в мемуарах Р. Месонеро Романос.",
+   "excerpt": {
+    "text": "«Velintón en Arapíles / Á Marmon y á sus parciales / Para almorzar les dispuso / Un gran pisto de tomaááátes. / Y tanto les dió, / Que les fastidió; / Y á contarlo fueron / Á Napoleon: / ¡Y viva la nacion! / ¡Y viva Velintón!»",
+    "lang": "es",
+    "speaker": "народная песня (в записи Р. Месонеро Романоса)",
+    "translation": "«Велинтон при Арапилях / Мармону и его сторонникам / приготовил на завтрак / большое писто из помидо-о-оров (овощное рагу). / И так их угостил, / что им опостылело; / и пошли они рассказать / Наполеону: / Да здравствует нация! / Да здравствует Велинтон!»",
+    "translator": "перевод редакции"
+   },
+   "source": "mesonero-memorias-1881-t1",
+   "citation_detail": "т. 1, гл. «Los aliados en Madrid», с. 99",
+   "flag": "V",
+   "place": {
+    "name": "Мадрид",
+    "lat": 40.4168,
+    "lng": -3.7038
+   },
+   "read_url": "https://archive.org/details/memoriasdeunsete00meso/page/n106",
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Лист n106, колонтитул «LOS ALIADOS EN MADRID. 99»; песня проверена по увеличенному фрагменту строка за строкой, ударения и «tomaááátes» как в издании. Время: автор пишет, что август подходил к концу («ya iba de remate el mes de Agosto») и песню «solia oirse repetir por las calles y paseos»."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "c10-skjoldebrand-stockholm-22-june-1812",
+   "chapter": "neman",
+   "region": "stockholm",
+   "lens": "geopolitics",
+   "kind": "witness",
+   "form": "letter",
+   "date_ns": "1812-06-22",
+   "date_precision": "day",
+   "headline": "Стокгольм, 22 июня: «мы умерли бы с голоду»",
+   "context": "22 июня 1812 года, за два дня до перехода Наполеона через Неман 12 (24) июня. Генерал-майор А. Ф. Шёльдебранд пишет наследному принцу Карлу Юхану, почему Швеция не могла встать на сторону Франции.",
+   "excerpt": {
+    "text": "Om vi för ett år sedan hade bestämdt omfattat Frankrikes parti, skulle England bränt eller åtminstone blockerat våra hamnar; Ryssland skulle hafva nekat oss spanmål, och vi skulle hafva svultit ihjäl.",
+    "lang": "sv",
+    "speaker": "А. Ф. Шёльдебранд",
+    "addressee": "наследный принц Карл Юхан",
+    "translation": "Если бы год назад мы решительно встали на сторону Франции, Англия сожгла бы или по меньшей мере заблокировала наши гавани; Россия отказала бы нам в хлебе, и мы умерли бы с голоду.",
+    "translator": "перевод редакции (со шведского перевода издателя; оригинал письма французский)"
+   },
+   "source": "schinkel-bihang-3-1883-letters",
+   "citation_detail": "Бихан, т. 3, № 23, с. 61–62",
+   "flag": "S",
+   "place": {
+    "name": "Стокгольм",
+    "lat": 59.3293,
+    "lng": 18.0686
+   },
+   "read_url": "https://archive.org/details/minnenursveriges03schi/page/n79",
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Заголовок письма № 23 «Generalmajor A. F. Skjöldebrand till H. K. H. Kronprinsen Karl Johan, Stockholm den 22 juni 1812» — лист n78, с. 61; выдержка — лист n79, с. 62, совпадает слово в слово. Шведский текст — перевод издателя с французского автографа (так помечены письма этого собрания)."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "c10-tegner-svea-1812",
+   "chapter": "neman",
+   "region": "stockholm",
+   "lens": "literature",
+   "kind": "reflection",
+   "form": "poem",
+   "date_ns": "1812-06-15",
+   "date_precision": "month",
+   "headline": "Тегнер, «Свеа»: «в границах Швеции вновь завоюй Финляндию»",
+   "context": "Весной 1812 года Э. Тегнер переделывает премированную оду «Свеа» и в июне, во время риксдага в Эребру, передаёт новую редакцию в Шведскую академию. Финляндия потеряна в 1809-м; поэт зовёт возместить её трудом.",
+   "excerpt": {
+    "text": "Gråt, Svea, hvad du mist; men skydda hvad du äger. […] Låt, Svea, dina berg fördubblad ge sin skatt, / låt skörden blomstra opp i dina skogars natt. / Led flodens böljor kring som tamda undersåter, / och inom Sverges gräns eröfra Finland åter.",
+    "lang": "sv",
+    "speaker": "Эсайас Тегнер",
+    "translation": "Плачь, Свеа, о потерянном, но храни то, чем владеешь. […] Пусть, Свеа, горы твои вдвое отдадут свои сокровища, пусть нива расцветёт во тьме твоих лесов. Веди волны рек, как укрощённых подданных, и в границах Швеции вновь завоюй Финляндию.",
+    "translator": "перевод редакции"
+   },
+   "source": "tegner-ss-1919-t2",
+   "citation_detail": "т. 2, с. 77, стихи 138, 143–146 (редакция 1812 г.); комментарий к с. 73",
+   "flag": "S",
+   "place": {
+    "name": "Эребру",
+    "lat": 59.2753,
+    "lng": 15.2134
+   },
+   "read_url": "https://archive.org/details/samladeskrifter02tegnuoft/page/n90",
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Лист n90, внизу «— 77 —», над текстом «1808—1816»; стихи совпадают слово в слово. Комментарий (лист n501): переработка весной 1812 г. на Рэмене и передача Адлербету «i juni 1812 under riksdagen i Örebro»; текст редакции 1812 г. дан по изданию 1828 г."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "c10-karl-johan-to-alexander-11-aug-1812",
+   "chapter": "smolensk",
+   "region": "stockholm",
+   "lens": "geopolitics",
+   "kind": "witness",
+   "form": "letter",
+   "date_ns": "1812-08-11",
+   "date_precision": "day",
+   "headline": "Бернадот — Александру I: «пятую битву вы выиграете»",
+   "context": "11 августа 1812 года, за пять дней до Смоленского сражения. Наследный принц Швеции Карл Юхан соглашается на встречу с царём в Або и гадает об исходе войны. Шведский перевод французского письма.",
+   "excerpt": {
+    "text": "[…] innehafva E. M:s trupper utan tvifvel redan Smolensk och invänta der fienden, beslutna att strida tappert. […] Det är möjligt att han vunnit den första, den andra, ja den tredje bataljen; den fjerde skall blifva oafgjord liksom den vid Eylau, och om E. M. framhärdar är det otvifvelaktigt, att ni skall vinna den femte.",
+    "lang": "sv",
+    "speaker": "наследный принц Карл Юхан (Ж.-Б. Бернадот)",
+    "addressee": "император Александр I",
+    "translation": "[…] войска Вашего Величества, без сомнения, уже занимают Смоленск и ждут там неприятеля, решившись драться храбро. […] Возможно, он выиграл первое, второе, даже третье сражение; четвёртое останется нерешённым, как при Эйлау, и если Ваше Величество будет упорствовать, вы несомненно выиграете пятое.",
+    "translator": "перевод редакции (со шведского перевода издателя)"
+   },
+   "source": "schinkel-bihang-3-1883-letters",
+   "citation_detail": "Бихан, т. 3, № 29, с. 74",
+   "flag": "S",
+   "place": {
+    "name": "Эребру",
+    "lat": 59.2753,
+    "lng": 15.2134
+   },
+   "read_url": "https://archive.org/details/minnenursveriges03schi/page/n91",
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Лист n91, с. 74, письмо № 29, «den 11 augusti 1812»; выдержка совпадает слово в слово. В заголовке издания опечатка «Kejsar Alexander I af Tyskland». Пометка издателя: перевод с французского письма, напечатанного у Капфига (т. XVII, с. 20). Места в письме нет; Эребру — по заседавшему там риксдагу (Годовой регистр 1812, с. [187])."
+   },
+   "evidence": "documented"
   }
- ],
- "held": {
-  "why": "Выдержки по-испански и по-шведски: в схеме картриджа язык цитаты — только ru, fr, de, en, pl, it. Добавить языки — изменение схемы, нужно одобрение автора проекта (AGENTS.md). До тех пор узлы ждут здесь, сверенные.",
-  "nodes": [
-   {
-    "id": "c10-mesonero-madrid-12-aug-1812",
-    "chapter": "smolensk",
-    "region": "spain",
-    "lens": "everyday",
-    "kind": "witness",
-    "form": "memoir",
-    "date_ns": "1812-08-12",
-    "date_precision": "day",
-    "headline": "Мадрид в коврах: город ждёт союзную армию",
-    "context": "12 августа 1812 года, за четыре дня до Смоленского сражения, союзники входят в Мадрид. Девятилетний Р. Месонеро Романос с родителями идёт к Пуэрта-дель-Соль; воспоминания он издаст в 1880-х.",
-    "excerpt": {
-     "text": "Un gran gentío esperaba la llegada del ejército aliado: los balcones de las casas de Correos, Aduana y Academia, y todos los particulares en general, estaban engalanados con sendas colgaduras, y la alegría y animacion del pueblo contrastaban sobremanera con el lúgubre cuadro que ofrecia los dias anteriores.",
-     "lang": "es",
-     "speaker": "Р. Месонеро Романос",
-     "translation": "Огромная толпа ждала прихода союзной армии: балконы Почтамта, Таможни и Академии и вообще всех частных домов были убраны коврами, и радость и оживление народа разительно отличались от мрачной картины прежних дней.",
-     "translator": "перевод редакции"
-    },
-    "source": "mesonero-memorias-1881-t1",
-    "citation_detail": "т. 1, гл. «Los aliados en Madrid», с. 96",
-    "flag": "V",
-    "place": {
-     "name": "Мадрид, Пуэрта-дель-Соль",
-     "lat": 40.4169,
-     "lng": -3.7035
-    },
-    "read_url": "https://archive.org/details/memoriasdeunsete00meso/page/n103",
-    "check": {
-     "status": "confirmed",
-     "by": "page image",
-     "note": "Лист n103, колонтитул «96 MEMORIAS DE UN SETENTON». Выдержка совпадает слово в слово; в издании пробел перед двоеточием («aliado :») убран; написание «animacion», «ofrecia», «dias» без ударений — так в издании. Дата: на с. 97 приказ «Quartel general de Madrid, 12 de agosto de 1812»."
-    },
-    "evidence": "documented"
-   },
-   {
-    "id": "c10-madrid-song-velinton-1812",
-    "chapter": "smolensk",
-    "region": "spain",
-    "lens": "literature",
-    "kind": "reflection",
-    "form": "song",
-    "date_ns": "1812-08-25",
-    "date_precision": "month",
-    "headline": "Мадридская песенка: «Да здравствует Велинтон!»",
-    "context": "Конец августа 1812 года, Мадрид. По улицам поют о победе при Арапилях (Саламанка, 22 июля): Веллингтон «угостил» маршала Мармона. Песню приводит в мемуарах Р. Месонеро Романос.",
-    "excerpt": {
-     "text": "«Velintón en Arapíles / Á Marmon y á sus parciales / Para almorzar les dispuso / Un gran pisto de tomaááátes. / Y tanto les dió, / Que les fastidió; / Y á contarlo fueron / Á Napoleon: / ¡Y viva la nacion! / ¡Y viva Velintón!»",
-     "lang": "es",
-     "speaker": "народная песня (в записи Р. Месонеро Романоса)",
-     "translation": "«Велинтон при Арапилях / Мармону и его сторонникам / приготовил на завтрак / большое писто из помидо-о-оров (овощное рагу). / И так их угостил, / что им опостылело; / и пошли они рассказать / Наполеону: / Да здравствует нация! / Да здравствует Велинтон!»",
-     "translator": "перевод редакции"
-    },
-    "source": "mesonero-memorias-1881-t1",
-    "citation_detail": "т. 1, гл. «Los aliados en Madrid», с. 99",
-    "flag": "V",
-    "place": {
-     "name": "Мадрид",
-     "lat": 40.4168,
-     "lng": -3.7038
-    },
-    "read_url": "https://archive.org/details/memoriasdeunsete00meso/page/n106",
-    "check": {
-     "status": "confirmed",
-     "by": "page image",
-     "note": "Лист n106, колонтитул «LOS ALIADOS EN MADRID. 99»; песня проверена по увеличенному фрагменту строка за строкой, ударения и «tomaááátes» как в издании. Время: автор пишет, что август подходил к концу («ya iba de remate el mes de Agosto») и песню «solia oirse repetir por las calles y paseos»."
-    },
-    "evidence": "documented"
-   },
-   {
-    "id": "c10-skjoldebrand-stockholm-22-june-1812",
-    "chapter": "neman",
-    "region": "stockholm",
-    "lens": "geopolitics",
-    "kind": "witness",
-    "form": "letter",
-    "date_ns": "1812-06-22",
-    "date_precision": "day",
-    "headline": "Стокгольм, 22 июня: «мы умерли бы с голоду»",
-    "context": "22 июня 1812 года, за два дня до перехода Наполеона через Неман 12 (24) июня. Генерал-майор А. Ф. Шёльдебранд пишет наследному принцу Карлу Юхану, почему Швеция не могла встать на сторону Франции.",
-    "excerpt": {
-     "text": "Om vi för ett år sedan hade bestämdt omfattat Frankrikes parti, skulle England bränt eller åtminstone blockerat våra hamnar; Ryssland skulle hafva nekat oss spanmål, och vi skulle hafva svultit ihjäl.",
-     "lang": "sv",
-     "speaker": "А. Ф. Шёльдебранд",
-     "addressee": "наследный принц Карл Юхан",
-     "translation": "Если бы год назад мы решительно встали на сторону Франции, Англия сожгла бы или по меньшей мере заблокировала наши гавани; Россия отказала бы нам в хлебе, и мы умерли бы с голоду.",
-     "translator": "перевод редакции (со шведского перевода издателя; оригинал письма французский)"
-    },
-    "source": "schinkel-bihang-3-1883",
-    "citation_detail": "Бихан, т. 3, № 23, с. 61–62",
-    "flag": "S",
-    "place": {
-     "name": "Стокгольм",
-     "lat": 59.3293,
-     "lng": 18.0686
-    },
-    "read_url": "https://archive.org/details/minnenursveriges03schi/page/n79",
-    "check": {
-     "status": "confirmed",
-     "by": "page image",
-     "note": "Заголовок письма № 23 «Generalmajor A. F. Skjöldebrand till H. K. H. Kronprinsen Karl Johan, Stockholm den 22 juni 1812» — лист n78, с. 61; выдержка — лист n79, с. 62, совпадает слово в слово. Шведский текст — перевод издателя с французского автографа (так помечены письма этого собрания)."
-    },
-    "evidence": "documented"
-   },
-   {
-    "id": "c10-tegner-svea-1812",
-    "chapter": "neman",
-    "region": "stockholm",
-    "lens": "literature",
-    "kind": "reflection",
-    "form": "poem",
-    "date_ns": "1812-06-15",
-    "date_precision": "month",
-    "headline": "Тегнер, «Свеа»: «в границах Швеции вновь завоюй Финляндию»",
-    "context": "Весной 1812 года Э. Тегнер переделывает премированную оду «Свеа» и в июне, во время риксдага в Эребру, передаёт новую редакцию в Шведскую академию. Финляндия потеряна в 1809-м; поэт зовёт возместить её трудом.",
-    "excerpt": {
-     "text": "Gråt, Svea, hvad du mist; men skydda hvad du äger. […] Låt, Svea, dina berg fördubblad ge sin skatt, / låt skörden blomstra opp i dina skogars natt. / Led flodens böljor kring som tamda undersåter, / och inom Sverges gräns eröfra Finland åter.",
-     "lang": "sv",
-     "speaker": "Эсайас Тегнер",
-     "translation": "Плачь, Свеа, о потерянном, но храни то, чем владеешь. […] Пусть, Свеа, горы твои вдвое отдадут свои сокровища, пусть нива расцветёт во тьме твоих лесов. Веди волны рек, как укрощённых подданных, и в границах Швеции вновь завоюй Финляндию.",
-     "translator": "перевод редакции"
-    },
-    "source": "tegner-ss-1919-t2",
-    "citation_detail": "т. 2, с. 77, стихи 138, 143–146 (редакция 1812 г.); комментарий к с. 73",
-    "flag": "S",
-    "place": {
-     "name": "Эребру",
-     "lat": 59.2753,
-     "lng": 15.2134
-    },
-    "read_url": "https://archive.org/details/samladeskrifter02tegnuoft/page/n90",
-    "check": {
-     "status": "confirmed",
-     "by": "page image",
-     "note": "Лист n90, внизу «— 77 —», над текстом «1808—1816»; стихи совпадают слово в слово. Комментарий (лист n501): переработка весной 1812 г. на Рэмене и передача Адлербету «i juni 1812 under riksdagen i Örebro»; текст редакции 1812 г. дан по изданию 1828 г."
-    },
-    "evidence": "documented"
-   },
-   {
-    "id": "c10-karl-johan-to-alexander-11-aug-1812",
-    "chapter": "smolensk",
-    "region": "stockholm",
-    "lens": "geopolitics",
-    "kind": "witness",
-    "form": "letter",
-    "date_ns": "1812-08-11",
-    "date_precision": "day",
-    "headline": "Бернадот — Александру I: «пятую битву вы выиграете»",
-    "context": "11 августа 1812 года, за пять дней до Смоленского сражения. Наследный принц Швеции Карл Юхан соглашается на встречу с царём в Або и гадает об исходе войны. Шведский перевод французского письма.",
-    "excerpt": {
-     "text": "[…] innehafva E. M:s trupper utan tvifvel redan Smolensk och invänta der fienden, beslutna att strida tappert. […] Det är möjligt att han vunnit den första, den andra, ja den tredje bataljen; den fjerde skall blifva oafgjord liksom den vid Eylau, och om E. M. framhärdar är det otvifvelaktigt, att ni skall vinna den femte.",
-     "lang": "sv",
-     "speaker": "наследный принц Карл Юхан (Ж.-Б. Бернадот)",
-     "addressee": "император Александр I",
-     "translation": "[…] войска Вашего Величества, без сомнения, уже занимают Смоленск и ждут там неприятеля, решившись драться храбро. […] Возможно, он выиграл первое, второе, даже третье сражение; четвёртое останется нерешённым, как при Эйлау, и если Ваше Величество будет упорствовать, вы несомненно выиграете пятое.",
-     "translator": "перевод редакции (со шведского перевода издателя)"
-    },
-    "source": "schinkel-bihang-3-1883",
-    "citation_detail": "Бихан, т. 3, № 29, с. 74",
-    "flag": "S",
-    "place": {
-     "name": "Эребру",
-     "lat": 59.2753,
-     "lng": 15.2134
-    },
-    "read_url": "https://archive.org/details/minnenursveriges03schi/page/n91",
-    "check": {
-     "status": "confirmed",
-     "by": "page image",
-     "note": "Лист n91, с. 74, письмо № 29, «den 11 augusti 1812»; выдержка совпадает слово в слово. В заголовке издания опечатка «Kejsar Alexander I af Tyskland». Пометка издателя: перевод с французского письма, напечатанного у Капфига (т. XVII, с. 20). Места в письме нет; Эребру — по заседавшему там риксдагу (Годовой регистр 1812, с. [187])."
-    },
-    "evidence": "documented"
-   }
-  ],
-  "editions": {
-   "mesonero-memorias-1881-t1": {
-    "source_type": "memoir",
-    "author_or_institution": "Ramón de Mesonero Romanos",
-    "title": "Memorias de un setenton, natural y vecino de Madrid. Tomo primero, 1808–1823. Nueva edición, con notas y adiciones. Madrid: Oficinas de La Ilustración Española y Americana, 1881",
-    "year": 1881,
-    "url": "https://archive.org/details/memoriasdeunsete00meso",
-    "host": "facsimile",
-    "note": "Орфография издания 1881 г. (без ударений во многих словах) сохранена."
-   },
-   "schinkel-bihang-3-1883": {
-    "source_type": "archival_doc",
-    "author_or_institution": "B. von Schinkel (collection); utg. S. J. Boëthius",
-    "title": "Minnen ur Sveriges nyare historia, samlade af B. von Schinkel. Bihang, III. Upsala: Akademiska boktryckeriet, 1883",
-    "year": 1883,
-    "url": "https://archive.org/details/minnenursveriges03schi",
-    "host": "academic_edition",
-    "note": "Сборник писем 1812–1815 гг.; французские оригиналы даны в шведском переводе издателя (помета «Öfversättning…» под каждым письмом)."
-   },
-   "tegner-ss-1919-t2": {
-    "source_type": "literary_work",
-    "author_or_institution": "Esaias Tegnér; utg. Ewert Wrangel, Fredrik Böök",
-    "title": "Samlade skrifter. Bd. 2 (1808–1816). Stockholm: Norstedt, 1919",
-    "year": 1919,
-    "url": "https://archive.org/details/samladeskrifter02tegnuoft",
-    "host": "academic_edition",
-    "note": "Критическое издание; редакция «Svea» 1812 г. печатается по изданию «Smärre samlade dikter» 1828 г. (комментарий издателей)."
-   }
-  }
- }
+ ]
 }
