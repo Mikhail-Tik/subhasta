@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, extname, join, normalize, sep } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const docs = join(here, '..', '..', 'docs');
+const docs = process.env.SMOOTH_DOCS || join(here, '..', '..', 'docs');   // SMOOTH_DOCS: another copy of the site (an unminified build, to read a profile)
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.mp4': 'audio/mp4', '.txt': 'text/plain; charset=utf-8' };
 
 const server = createServer((req, res) => {
@@ -41,7 +41,7 @@ const url = `${origin}/chrono/index.html`;
 const arg = (k, d) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : d);
 const phone = process.argv.includes('--phone');
 const size = (phone ? '390x844' : arg('--size', '1920x1080')).split('x').map(Number);
-const out = arg('--out', ''), against = arg('--against', '');
+const out = arg('--out', ''), against = arg('--against', ''), profile = arg('--profile', '');   // --profile <words|words>: a CPU profile of the paths whose name holds any of them
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const flags = ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--no-sandbox'];
@@ -75,10 +75,13 @@ const r1 = (x) => Math.round(x * 10) / 10;
 const results = {};
 /** One path: what `fn` does, timed from its start to its end. */
 const path = async (name, fn) => {
+  const cdp = profile && profile.split('|').some((w) => name.includes(w)) ? await page.context().newCDPSession(page) : null;
+  if (cdp) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 500 }); await cdp.send('Profiler.start'); }
   const from = await page.evaluate(() => window.__smooth.mark());
   const t0 = Date.now();
   let error = '';
   try { await fn(); } catch (e) { error = String(e).split('\n')[0].slice(0, 160); }
+  if (cdp) printProfile((await cdp.send('Profiler.stop')).profile);
   const { frames, longs } = await page.evaluate((f) => window.__smooth.read(f), from);
   const gaps = frames.slice(1).map((f, i) => f.ts - frames[i].ts), code = frames.map((f) => f.code);
   const worst = [...frames].sort((a, b) => b.code - a.code).slice(0, 3).map((f) => `${r1(f.code)} ms at +${((f.ts - from) / 1000).toFixed(1)} s`);
@@ -93,6 +96,24 @@ const path = async (name, fn) => {
   console.log(`${''.padEnd(34)}  code p50 ${r.code.p50} p95 ${r.code.p95} p99 ${r.code.p99} max ${r.code.max} (>16.7: ${r.code.over16}, >50: ${r.code.over50})  long tasks ${r.long.n}, longest ${r.long.max} ms${error ? '  ERROR ' + error : ''}`);
   console.log(`${''.padEnd(34)}  worst frames: ${worst.join(', ')}`);
 };
+/** where the main thread's time went: self time by function (its file and line), and the callers' total for the heaviest */
+function printProfile(pr) {
+  const byId = new Map(pr.nodes.map((n) => [n.id, n])), self = new Map(), dt = new Map();
+  pr.samples.forEach((id, i) => dt.set(id, (dt.get(id) ?? 0) + (pr.timeDeltas[i] ?? 0) / 1000));
+  const parent = new Map(); for (const n of pr.nodes) for (const c of n.children ?? []) parent.set(c, n.id);
+  const key = (n) => `${n.callFrame.functionName || '(anon)'} ${n.callFrame.url.split('/').pop()}:${n.callFrame.lineNumber + 1}`;
+  const total = new Map();
+  for (const [id, ms] of dt) {
+    const n = byId.get(id); self.set(key(n), (self.get(key(n)) ?? 0) + ms);
+    const seen = new Set();
+    for (let c = id; c != null; c = parent.get(c)) { const k = key(byId.get(c)); if (seen.has(k)) continue; seen.add(k); total.set(k, (total.get(k) ?? 0) + ms); }
+  }
+  const all = [...dt.values()].reduce((a, b) => a + b, 0);
+  console.log(`  profile: ${all.toFixed(0)} ms sampled; self time:`);
+  for (const [k, ms] of [...self].sort((a, b) => b[1] - a[1]).slice(0, 14)) console.log(`    ${ms.toFixed(0).padStart(7)} ms  ${k}`);
+  console.log('  total time (with callees), our code:');
+  for (const [k, ms] of [...total].filter(([k]) => /assets\/|src\//.test(k) || /\.js:/.test(k)).sort((a, b) => b[1] - a[1]).slice(0, 22)) console.log(`    ${ms.toFixed(0).padStart(7)} ms  ${k}`);
+}
 const mid = [size[0] / 2, size[1] / 2];
 const drag = async (dx, dy, steps, ms) => {
   if (phone) {
