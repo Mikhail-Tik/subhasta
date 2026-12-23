@@ -127,6 +127,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   caption is set in two lines when the name is long. tsc, vitest 1237, pack, walk clean (14 steps); the phone pass again: the
   sheet solid, «Полёт», two doors in the frame, the caption within the screen, no page errors.
   **Left to lane A:** on a phone the switcher's button lies over the second line of a scene's title (A-11).
+- **23 Dec 2026: ChronoGlobe — every scene of the prologue and epilogue opens on its own picture of the time (board N-39, lane «Ядро
+  1812 и параллели», Claude).** `806e9354`, `b7b86e14`. 52 new sheets from open collections (Brown, Met, AIC, Rijksmuseum) through
+  tools/harvest_pics.py; 58 of the 60 scenes of 1789–1811 and 1813–1815 have their «Картина к сцене» with the reason in
+  data/research/v77/scene_pics_1812.json; tests/scenepics.test.ts now checks the nine frame chapters. Still without: the storm of
+  Corfu and Karamzin's memorandum. measure: «files of the preview artifact» is 189 ≤ 185 since the revolution-1917 cartridge (R-2).
 - **23 Dec 2026: ChronoGlobe — every scene of the epoch hears at least two voices in «В это же время» (board N-38, lane «Ядро
   1812 и параллели», Claude).** `f6395de9`, `ad91bb83`, `7e1fd761`, `9369a61f`, `1449937e`, `84ed5eef`, `9b6a6a8a` (docs `2400ae1f`,
   `d1caa8f7`, `b3b07089`, `3310b36c`, `b1e8d80d`, `32d03a21`). 46 scenes of the prologue and epilogue heard one voice; now all 137
