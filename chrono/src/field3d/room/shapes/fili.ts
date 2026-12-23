@@ -36,6 +36,10 @@
      straps 1½ вершка wide, the manerka (water flask) tied on top in the middle with white straps (с. 210—211); (1) the flap open,
      what it held laid out: two shirts, footcloths, the forage cap, twelve flints, three brushes, the board for the buttons, chalk
      and blacking, a small case for thread and needles, rusks for three days (с. 211). Its measures and the flask's shape: ours.
+   - fili-skatka (B-51): a soldier's greatcoat rolled into a ring and hung on a wooden peg in the wall of the сени, its ends bound by
+     a whitened elk-hide strap: worn «черезъ лѣвое плечо, свернутую, и у концевъ, ниже праваго бока, связанную» (14 July 1808), rolled
+     «шириною въ 3½ вершка» (20 April 1809; Висковатов, ч. 10, с. 211, 213); (1) unrolled and hanging from the peg by its red collar.
+     The cloth's grey and the collar after the grenadier's greatcoat in plate 1314; the peg and the folds: ours.
 */
 
 import * as THREE from 'three';
@@ -415,6 +419,36 @@ export const SHAPES_FILI: Record<string, Shape> = {
     return k.done();
   },
 
+  /** B-51: a greatcoat rolled into a ring and hung on a peg; (1) unrolled, hanging by its collar */
+  'fili-skatka': (s) => {
+    const k = new Kit(), COAT = 0x8e897c, COAT_DARK = 0x77736a, COLLAR = 0xa3302a, STRAP = 0xe6e0d2, PEG = 0x6a4a2e;
+    const PY = 0.86;                                        // the peg's height above the item's foot
+    k.stick([0, PY, 0.1], [0, PY + 0.03, -0.09], 0.02, 0.016, PEG, 8).box(0.09, 0.12, 0.02, PEG, [0, PY, 0.1]);
+    if (!s) {
+      /* the ring, 3½ вершка thick, hanging from the peg; the roll's folds as bands round it */
+      const R = 0.27, T = 0.075, CY = PY - R + T * 0.4;
+      k.arc(R, T, COAT, [0, CY, -0.02], undefined, Math.PI * 2, 10, 40);
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * Math.PI * 2;
+        k.arc(T + 0.003, 0.006, COAT_DARK, [Math.cos(a) * R, CY + Math.sin(a) * R, -0.02], [0, Math.PI / 2, -a + Math.PI / 2], Math.PI * 2, 4, 14);
+      }
+      /* the ends bound at the bottom by the white strap and its brass buckle */
+      for (const dx of [-0.05, 0.05]) k.arc(T + 0.012, 0.008, STRAP, [dx, CY - R, -0.02], [0, Math.PI / 2, 0], Math.PI * 2, 4, 16);
+      k.box(0.03, 0.03, 0.01, BRASS, [0.05, CY - R - T - 0.01, -0.03]);
+      /* a corner of the red collar showing in the roll */
+      k.box(0.07, 0.03, 0.05, COLLAR, [0.18, CY + 0.19, -0.05], [0, 0, 0.7]);
+      return k.done();
+    }
+    /* unrolled: the coat hanging from the peg by its collar, the skirts folded up once at the foot */
+    k.box(0.2, 0.06, 0.06, COLLAR, [0, PY - 0.03, -0.06]);
+    k.put(new THREE.CylinderGeometry(0.16, 0.3, PY - 0.1, 16, 1, true, Math.PI * 0.08, Math.PI * 1.84).rotateY(Math.PI), COAT, [0, (PY - 0.1) / 2 + 0.06, -0.12]);
+    for (const x of [-0.25, 0.25]) k.stick([x * 0.62, PY - 0.08, -0.12], [x, 0.24, -0.16], 0.05, 0.06, COAT, 10);
+    for (let i = 0; i < 6; i++) k.box(0.012, PY - 0.2, 0.012, COAT_DARK, [-0.2 + i * 0.08, (PY - 0.2) / 2 + 0.08, -0.32 + Math.abs(i - 2.5) * 0.03]);
+    k.box(0.5, 0.08, 0.2, COAT, [0, 0.06, -0.14]);
+    for (const y of [0.32, 0.5, 0.68]) k.cyl(0.012, 0.012, 0.006, BRASS, [0.02, y, -0.3], [Math.PI / 2, 0, 0], 10);
+    return k.done();
+  },
+
   /** B-47: a grenadier's kiver of 1812 on its rim; (1) its black horsehair plume set in */
   'fili-kiver': (s) => {
     const k = new Kit(), H = 0.18, R0 = 0.094, R1 = 0.128;
@@ -510,6 +544,6 @@ export const SHAPES_FILI: Record<string, Shape> = {
 };
 
 export const FEEL_FILI: Record<string, Feel> = {
-  'fili-order': 'paper', 'fili-kiver': 'cloth', 'fili-ranets': 'cloth', 'fili-map': 'paper', 'fili-journal': 'paper', 'fili-candles': 'metal', 'fili-icons': 'wood', 'fili-pech': 'clay',
+  'fili-order': 'paper', 'fili-skatka': 'cloth', 'fili-kiver': 'cloth', 'fili-ranets': 'cloth', 'fili-map': 'paper', 'fili-journal': 'paper', 'fili-candles': 'metal', 'fili-icons': 'wood', 'fili-pech': 'clay',
   'fili-musket': 'metal', 'fili-bicorne': 'cloth', 'fili-afisha': 'paper',
 };

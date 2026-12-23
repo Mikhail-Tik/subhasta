@@ -312,6 +312,14 @@ export const fili1812: RoomScene = {
       action: { verb: 'Развязать ранец', done: 'Всё, что несёт солдат', states: 2 },
     },
     {
+      id: 'skatka', name: 'Шинель скаткой', shape: 'fili-skatka', space: 'seni', at: [-2.75, 0.7, -11.5], turn: 180, lenses: ['history', 'society'], feel: 'cloth',
+      caption: yes('Шинель солдаты скатывают и носят через левое плечо, а концы связывают у правого бока белым ремнём.',
+        at('viskovatov-10', 'с. 211', 'V')),
+      detail: yes('Так велено 14 июля 1808 года. Ширину скатки, 3½ вершка, около 15 см, назначили 20 апреля 1809 года.',
+        at('viskovatov-10', 'с. 211, 213', 'V')),
+      action: { verb: 'Раскатать шинель', done: 'Шинель висит на колышке', states: 2 },
+    },
+    {
       id: 'bicorne', name: 'Офицерская двууголка', shape: 'fili-bicorne', space: 'izba', at: [X0 + T + 0.2, 0.46, -1.7], turn: 90, lenses: ['history', 'art'], feel: 'cloth',
       caption: yes('Двууголка сменила громоздкую треуголку. Правее центра — чёрная шёлковая кокарда, над ней — султан из чёрных петушиных перьев.',
         at('smolensk-hat', 'запись музея')),

@@ -448,7 +448,8 @@
    "afisha",
    "order",
    "kiver",
-   "ranets"
+   "ranets",
+   "skatka"
   ],
   "eggs": [
    "malasha",
@@ -525,7 +526,8 @@
  },
  "scene tarutino-1812": {
   "spaces": [
-   "street"
+   "street",
+   "bivouac"
   ],
   "items": [
    "watch",
@@ -537,7 +539,8 @@
    "polushubok",
    "cap",
    "verses",
-   "market"
+   "market",
+   "chair"
   ],
   "eggs": [
    "weather",
@@ -555,7 +558,8 @@
  },
  "scene maloyaroslavets-1812": {
   "spaces": [
-   "gate"
+   "gate",
+   "bivouac"
   ],
   "items": [
    "canister",
@@ -567,7 +571,8 @@
    "plan",
    "report",
    "bench",
-   "notebook"
+   "notebook",
+   "suma"
   ],
   "eggs": [
    "gear",

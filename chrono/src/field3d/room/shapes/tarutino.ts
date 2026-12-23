@@ -28,7 +28,12 @@
    - tar-market (B-46): a sutler's tray of planks on two trestles at the camp's market: a striped watermelon, a bunch of grapes and a
      pineapple with its crown; (1) the watermelon cut, a half lying red side up and a slice before it. «Здесь сверх необходимых
      жизненных припасов можно покупать арбузы, виноград и даже ананасы!..» (Ф. Н. Глинка, «Письма русского офицера», письмо 30
-     сентября 1812 г.; М.: Правда, 1990, с. 84). The tray and the fruit's look: ours. */
+     сентября 1812 г.; М.: Правда, 1990, с. 84). The tray and the fruit's look: ours.
+   - tar-chair (B-51): a Voltaire armchair of mahogany from a manor house, its back high and slightly raked, its arms rolled, the seat
+     and back in striped silk, a gilt bead along the frame, a foreleg broken and charred where it lay in the fire; (1) a leg torn off
+     and burning in the embers before it. «На биваках у казаков сгорают диваны, вольтеровы кресла, шифоньерки, бонбоньерки, кушетки,
+     козетки и проч.» (Ф. Н. Глинка, письмо 9 октября 1812 г., дача Кусовникова близ Тарутина; М.: Правда, 1990, с. 87). The chair's
+     make and silk: ours, after the common Voltaire chair of the day. */
 
 import * as THREE from 'three';
 import { Kit } from '../props';
@@ -302,10 +307,53 @@ export const SHAPES_TARUTINO: Record<string, Shape> = {
     }
     return k.done();
   },
+
+  /** B-51: a Voltaire chair from a manor house at a bivouac fire; (1) a leg torn off and burning */
+  'tar-chair': (s) => {
+    const k = new Kit(), MAHOGANY = 0x5a2a1a, MAHOG_DARK = 0x3e1c12, GILT = 0xc9a24a, SILK = 0xc8b47a, STRIPE = 0x8a3a2e, CHAR = 0x1a1412;
+    const W = 0.66, D = 0.62, SH = 0.42;
+    /* the legs: turned at the front, plain and splayed at the back; the near foreleg broken and charred at its foot */
+    for (const [x, z, back] of [[-W / 2 + 0.05, -D / 2 + 0.05, 0], [W / 2 - 0.05, -D / 2 + 0.05, 0], [-W / 2 + 0.05, D / 2 - 0.05, 1], [W / 2 - 0.05, D / 2 - 0.05, 1]] as const) {
+      if (back) { k.stick([x, 0, z + 0.04], [x, SH - 0.06, z], 0.022, 0.026, MAHOGANY, 8); continue; }
+      const broken = x > 0 && s === 0;
+      if (broken) { k.stick([x, 0.12, z], [x, SH - 0.06, z], 0.024, 0.028, MAHOGANY, 8).stick([x, 0.05, z], [x, 0.12, z], 0.02, 0.024, CHAR, 8, 0.25); continue; }
+      if (x > 0 && s) { k.stick([x, 0.16, z], [x, SH - 0.06, z], 0.024, 0.028, MAHOGANY, 8).ball(0.025, CHAR, [x, 0.16, z], 0.6); continue; }
+      k.lathe([[0.016, 0], [0.024, 0.03], [0.018, 0.09], [0.028, 0.16], [0.02, 0.26], [0.03, SH - 0.06]], MAHOGANY, [x, 0, z], 0, 10);
+    }
+    /* the seat rail with its gilt bead, the cushion in striped silk */
+    k.box(W, 0.07, D, MAHOG_DARK, [0, SH - 0.035, 0]);
+    k.box(W + 0.006, 0.008, 0.008, GILT, [0, SH - 0.04, -D / 2 - 0.002]);
+    k.bevel(W - 0.08, 0.07, D - 0.08, 0.02, SILK, [0, SH + 0.03, 0.01]);
+    for (let i = -3; i <= 3; i++) k.box(0.022, 0.072, D - 0.1, STRIPE, [i * 0.08, SH + 0.031, 0.01]);
+    /* the high back, raked, framed in mahogany with a gilt bead, a rolled crest at its top */
+    k.group((g) => {
+      g.bevel(W - 0.1, 0.62, 0.08, 0.02, SILK, [0, 0.31, 0]);
+      for (let i = -2; i <= 2; i++) g.box(0.022, 0.6, 0.082, STRIPE, [i * 0.09, 0.31, 0]);
+      g.box(0.05, 0.66, 0.09, MAHOGANY, [-(W - 0.05) / 2, 0.33, 0]).box(0.05, 0.66, 0.09, MAHOGANY, [(W - 0.05) / 2, 0.33, 0]);
+      g.stick([-(W - 0.04) / 2, 0.67, 0], [(W - 0.04) / 2, 0.67, 0], 0.035, 0.035, MAHOGANY, 10);
+      g.box(W - 0.06, 0.008, 0.01, GILT, [0, 0.64, -0.045]);
+    }, [0, SH, D / 2 - 0.06], [-0.18, 0, 0]);
+    /* the rolled arms on their scrolled supports */
+    for (const x of [-W / 2 + 0.04, W / 2 - 0.04]) {
+      k.stick([x, SH + 0.22, -D / 2 + 0.06], [x, SH + 0.22, D / 2 - 0.08], 0.03, 0.03, MAHOGANY, 10);
+      k.stick([x, SH, -D / 2 + 0.08], [x, SH + 0.2, -D / 2 + 0.06], 0.022, 0.03, MAHOGANY, 8);
+      k.ball(0.034, MAHOGANY, [x, SH + 0.22, -D / 2 + 0.05]);
+      k.box(0.008, 0.008, D - 0.16, GILT, [x, SH + 0.252, 0]);
+    }
+    if (s) {
+      /* the leg torn off and laid in the embers: charred, its end glowing */
+      k.group((g) => {
+        g.lathe([[0.016, 0], [0.024, 0.03], [0.018, 0.09], [0.028, 0.16], [0.02, 0.26]], MAHOGANY, [0, 0, 0], 0, 10);
+        g.cyl(0.026, 0.024, 0.06, CHAR, [0, 0.03, 0], undefined, 10, 0.2);
+        g.ball(0.026, 0xff7a2a, [0, 0, 0], 0.5, 1);
+      }, [0.1, 0.03, -D / 2 - 0.35], [0, 0.4, Math.PI / 2]);
+    }
+    return k.done();
+  },
 };
 
 export const FEEL_TARUTINO: Record<string, Feel> = {
-  'tar-market': 'wood',
+  'tar-market': 'wood', 'tar-chair': 'wood',
   'tar-campfire': 'metal', 'tar-nagaika': 'cloth', 'tar-dividers': 'metal', 'tar-polushubok': 'cloth', 'tar-cap': 'cloth',
   'tar-plan': 'paper', 'tar-letter': 'paper', 'tar-verses': 'paper',
 };

@@ -30,7 +30,8 @@ const D2R = Math.PI / 180;
 const GATE = -34;                                         // the Kaluga gate, where the road enters the town
 const CHEST = { x: 3.4, z: -5.4, h: 0.62 };                // an ammunition chest behind the guns: the things on its lid
 const CRATE = { x: -6.9, z: -9.0, h: 0.7 };               // a crate by the road where Kutuzov stands
-const BIVOUAC = { x: -9.2, z: 27.8 };                     // the fire of his bivouac
+const BIVOUAC = { x: -9.2, z: 27.8 };
+const SUMA = { x: -11.5, z: 28.3 };                        // B-51: a cartridge box laid by the bivouac fire (the place: ours)                     // the fire of his bivouac
 const facing = (from: [number, number], to: [number, number]) => (Math.atan2(-(to[0] - from[0]), -(to[1] - from[1])) * 180) / Math.PI;
 
 function stream(seed: number): () => number {
@@ -199,7 +200,12 @@ export const maloyaroslavets1812: RoomScene = {
         ...LOTS.filter((l) => l.z > -96).map((l): [number, number, number, number] => [l.x - 3.7, l.x + 3.7, l.z - 4.2, l.z + 4.2]),
         [-40, -18.5, -64.5, -63.5], [-40, -31.5, -30.5, -29.5], [-27.5, -18.5, -30.5, -29.5], [-19.5, -18.5, -64.5, -46.5], [-19.5, -18.5, -42.5, -29.5],
       ],
-      eye: [1.4, 1.7, 1.5], aim: [-1.2, 3.0, -110], fov: 58, doors: [] },
+      eye: [1.4, 1.7, 1.5], aim: [-1.2, 3.0, -110], fov: 58, doors: [{ to: 'bivouac', at: [-6, 21.5], label: 'К биваку у дороги' }] },
+    /* B-51: the bivouac by the road, the grenadiers about their fire (the bench and the note-book stay with the gate's things) */
+    { id: 'bivouac', name: 'Бивак у дороги', kind: 'yard', bounds: [-20, 2, 18, 40], ceiling: 30,
+      blocks: [[BIVOUAC.x - 0.9, BIVOUAC.x + 0.9, BIVOUAC.z - 0.9, BIVOUAC.z + 0.9], [BIVOUAC.x - 1.0, BIVOUAC.x + 1.0, BIVOUAC.z - 2.6, BIVOUAC.z - 2.0],
+        [SUMA.x - 0.3, SUMA.x + 0.3, SUMA.z - 0.3, SUMA.z + 0.3]],
+      eye: [-4.5, 1.7, 33], aim: [-9.6, 0.8, 27.6], fov: 58, doors: [{ to: 'gate', at: [-6, 20.2], label: 'К Калужской заставе' }] },
   ],
   fabric: {
     parts: fabric,
@@ -294,6 +300,14 @@ export const maloyaroslavets1812: RoomScene = {
         'Ф. Н. Глинка, там же, с. 88. О своих записях он пишет: опишу подробно, «если останусь жив и записная книжка моя уцелеет».',
         at('glinka-1990', 'с. 88')),
       action: { verb: 'Раскрыть книжку', done: 'Набросок горящего города', states: 2 },
+    },
+    {
+      id: 'suma', name: 'Патронная сума', shape: 'mal-suma', space: 'bivouac', at: [SUMA.x, 0, SUMA.z], turn: -125, lenses: ['history', 'science'], feel: 'cloth',
+      caption: yes('Сума гренадера — из чёрной глянцевой кожи, на крышке медная граната «о трёх огнях»: так велено с 14 июля 1808 года.',
+        at('viskovatov-10', 'с. 211')),
+      detail: yes('Крышка — 5¾ вершка в длину и 4¼ в ширину, около 26 на 19 см. Такие же гранаты — на киверах гренадерских рот.',
+        at('viskovatov-10', 'с. 211')),
+      action: { verb: 'Открыть суму', done: 'Патроны на месте', states: 2 },
     },
   ],
   quest: {

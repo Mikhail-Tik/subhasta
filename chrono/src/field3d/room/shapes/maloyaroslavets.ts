@@ -22,7 +22,10 @@
    - mal-notebook (B-46): an officer's pocket notebook bound in green leather, a pencil in its loop; (1) open on pencil lines and
      a hasty sketch: the town on its hill burning, smoke over it. Glinka, in the vanguard, wrote of Maloyaroslavets «В глазах наших
      сгорел и разрушился Малый Ярославец» and of his notes «если останусь жив и записная книжка моя уцелеет» («Письма русского
-     офицера», письмо 23 октября 1812 г.; М.: Правда, 1990, с. 88). The book and its pages: ours. */
+     офицера», письмо 23 октября 1812 г.; М.: Правда, 1990, с. 88). The book and its pages: ours.
+   - mal-suma (B-51): a grenadier's cartridge box of the 1808 regulation lying on its white belt by the bivouac fire: black glossy
+     leather, the lid 5¾ × 4¼ вершка with the brass grenade of three flames of a grenadier company (Висковатов, ч. 10, 1900, с. 211);
+     (1) the lid lifted on the paper cartridges standing in their wooden block. The box's depth, the block and the cartridges: ours. */
 
 import * as THREE from 'three';
 import { Kit } from '../props';
@@ -214,9 +217,35 @@ export const SHAPES_MALOYAROSLAVETS: Record<string, Shape> = {
     pencil([0.02, y + 0.003, 0.055], 0.3);
     return k.done();
   },
+
+  /** B-51: a grenadier's cartridge box of 1808 on its white shoulder belt; (1) the lid lifted on the cartridges */
+  'mal-suma': (s) => {
+    const k = new Kit(), BLACK = 0x121214, GLOSS = 0x1e1e22, BELT = 0xe6e0d0, BRASS = 0xc2a052, CART = 0xe2d8bc, WOOD_BLOCK = 0x7a5838;
+    const W = 0.256, D = 0.06, H = 0.15;   // the lid 5¾ × 4¼ вершка (Висковатов, ч. 10, с. 211), the box's depth ours
+    k.bevel(W - 0.02, H, D, 0.008, BLACK, [0, H / 2 + 0.01, 0]);
+    /* the white belt it hangs by, looped round on the ground */
+    k.arc(0.24, 0.006, BELT, [0, 0.006, 0.2], [Math.PI / 2, 0, 0], Math.PI * 1.6, 4, 28);
+    for (const x of [-W / 2 + 0.03, W / 2 - 0.03]) k.box(0.05, 0.004, 0.08, BELT, [x, 0.012, D / 2 + 0.03]);
+    if (!s) {
+      /* the lid of black glossy leather over the front, the brass grenade of three flames on it */
+      k.box(W, 0.008, D + 0.01, GLOSS, [0, H + 0.014, 0]).box(W, H * 0.8, 0.006, GLOSS, [0, H * 0.6 + 0.014, -D / 2 - 0.004]);
+      k.ball(0.016, BRASS, [0, H * 0.52, -D / 2 - 0.012]);
+      for (const a of [-0.45, 0, 0.45]) k.put(new THREE.ConeGeometry(0.007, 0.034, 6).rotateZ(-a), BRASS, [Math.sin(a) * 0.018, H * 0.52 + 0.03, -D / 2 - 0.014]);
+      return k.done();
+    }
+    /* the lid lifted back; the cartridges standing in the wooden block, their paper ends twisted (the block's holes: ours) */
+    k.group((g) => {
+      g.box(W, 0.008, D + 0.01, GLOSS, [0, 0.004, -D / 2]).box(W, 0.006, H * 0.8, GLOSS, [0, 0.003, -D - H * 0.4]);
+      g.ball(0.016, BRASS, [0, 0.01, -D - H * 0.32], 0.5);
+    }, [0, H + 0.012, D / 2], [-2.2, 0, 0]);
+    k.box(W - 0.03, 0.03, D - 0.012, WOOD_BLOCK, [0, H - 0.005, 0]);
+    for (let i = 0; i < 9; i++) for (let j = 0; j < 2; j++) k.cyl(0.0085, 0.0085, 0.04, CART, [-0.1 + i * 0.025, H + 0.02, -0.012 + j * 0.024], undefined, 6).cyl(0.004, 0.0085, 0.01, CART, [-0.1 + i * 0.025, H + 0.045, -0.012 + j * 0.024], undefined, 6);
+    return k.done();
+  },
 };
 
 export const FEEL_MALOYAROSLAVETS: Record<string, Feel> = {
+  'mal-suma': 'cloth',
   'mal-notebook': 'paper',
   'mal-canister': 'metal', 'mal-linstock': 'wood', 'mal-ball': 'metal', 'mal-bayonet': 'metal', 'mal-note': 'paper',
   'mal-plan': 'paper', 'mal-bench': 'wood',

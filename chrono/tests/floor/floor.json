@@ -257,7 +257,8 @@
     "musket",
     "order",
     "pech",
-    "ranets"
+    "ranets",
+    "skatka"
    ],
    "eggs": 3,
    "people": 16,
@@ -302,6 +303,7 @@
   "tarutino-1812": {
    "items": [
     "cap",
+    "chair",
     "dividers",
     "kettle",
     "letter",
@@ -328,7 +330,8 @@
     "notebook",
     "plan",
     "report",
-    "spyglass"
+    "spyglass",
+    "suma"
    ],
    "eggs": 3,
    "people": 27,
