@@ -93,16 +93,11 @@ const fabric: FabricPart[] = [
   ...wallX(CZ0 - 0.05, HX + T, CX, CH, 0.1, [[26, 1.6, 'door']]),
   /* the table by the corridor's window where the telephone stands */
   box(-22, 0, CZ1 - 0.9, 1.6, 0.76, 0.8, 'oak'),
-  /* B-44: two tall many-branched light standards on either side of the stage (Reed 1919, p. 34): a bronze pole on a foot, three tiers
-     of arms, a lamp at each arm's end lit at night; their make is ours */
+  /* B-44: two tall many-branched light standards on either side of the stage (Reed 1919, p. 34): a bronze pole on its foot; the
+     branches and lamps at its top are a small chandelier of the hall's kind set on the pole (clutter); their make is ours */
   ...[-5.4, 5.4].flatMap((z) => [
     box(13.3, 0.9, z, 0.6, 0.18, 0.6, 'bronze'),
-    { kind: 'cylinder' as const, at: [13.3, 1.08, z] as [number, number, number], size: [0.14, 3.6, 0.14] as [number, number, number], material: 'bronze' as const },
-    ...[[3.2, 0.7], [3.9, 0.55], [4.5, 0.38]].flatMap(([y, r]) => [
-      box(13.3, 0.9 + y!, z, 2 * r!, 0.04, 0.04, 'bronze'), box(13.3, 0.9 + y!, z, 0.04, 0.04, 2 * r!, 'bronze'),
-      ...[[r!, 0], [-r!, 0], [0, r!], [0, -r!]].map(([dx, dz]) => box(13.3 + dx!, 0.9 + y! + 0.04, z + dz!, 0.1, 0.14, 0.1, 'glass', 1)),
-    ]),
-    box(13.3, 0.9 + 4.7, z, 0.12, 0.18, 0.12, 'glass', 1),
+    { kind: 'cylinder' as const, at: [13.3, 1.08, z] as [number, number, number], size: [0.16, 3.0, 0.16] as [number, number, number], material: 'bronze' as const },
   ]),
   /* B-43: a long table of the parties' literature for sale (Reed 1919, p. 33), heaped with pamphlets */
   box(3.2, 0, CZ1 - 0.85, 4.4, 0.8, 0.8, 'oak'),
@@ -338,6 +333,9 @@ export const petrograd1917: RoomScene = {
       note: ours('Делегаты и гости съезда на скамьях.', 'Зал переполнен: «А в Смольном толпа» (Маяковский, «Хорошо!», ПСС, т. 8, с. 262); заседание шло ночью (Луцкий 1947); одежда — «бушлаты, шинели, тулупы» (т. 8, с. 261). Число, места, цвет одежды и волос, фуражки, папахи и платки — допущение; фигуры толпы неподвижны и без лиц.', at('mayak8', 'т. 8, с. 261—262'), at('lutsky', 'начало статьи', 'S')) },
     { kind: 'stander', at: STANDERS,
       note: ours('Стоят в проходах вдоль колонн.', 'Мест на всех не хватало: «А в Смольном толпа» (Маяковский, «Хорошо!», ПСС, т. 8, с. 262). Число и места стоящих, их фуражки, папахи и платки — допущение; фигуры неподвижны и без лиц.', at('mayak8', 'т. 8, с. 262')) },
+    /* B-44: the heads of the two light standards by the stage — branches and lamps on the top of each pole (fabric) */
+    { kind: 'chandelier', at: [[13.3, -5.4, 0, 3.95], [13.3, 5.4, 0, 3.95]], scale: 0.5,
+      note: once('Высокие многоламповые светильники по сторонам сцены.', 'Дж. Рид, очевидец: «at one end a dais, flanked with two tall many-branched light standards» — Ten Days that Shook the World (1919), p. 34, перевод редакции. Их рисунок, высота и число ламп — наши.', at('reed1919', 'p. 34')) },
     { kind: 'chandelier', at: [[-11, 0, 0, 6.2], [-1, 0, 0, 6.2], [9, 0, 0, 6.2]],
       note: once('Электрические люстры зала, белые, в сотнях ламп.', 'Дж. Рид, очевидец: «A lofty white room lighted by glazed-white chandeliers holding hundreds of ornate electric bulbs, and divided by two rows of massive columns» — Ten Days that Shook the World (1919), p. 34, перевод редакции. Заседание шло ночью (Луцкий 1947). Число люстр и их рисунок — наши: фотографии зала 1917 года в пакете сцены нет.', at('reed1919', 'p. 34'), at('lutsky', 'начало статьи', 'S')) },
   ],
