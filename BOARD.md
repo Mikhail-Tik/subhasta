@@ -26,6 +26,13 @@
 `chrono/src/**`, `chrono/src/globe/labels.ts`, `chrono/src/globe/personcard.*`, `chrono/src/globe/pins.ts`,
 `chrono/index.html`, `chrono/src/brand.ts`.
 
+### A-10 P3 Сцены 1:1: «до н. / э.», «1812 / г.», «XIX / в.» рвутся по строкам
+- status: claimed
+- owner: claude-immersion · branch claude/A-10-room-typography · 2026-12-23 UTC
+- files: `chrono/src/ui/format.ts` (`tie`), `chrono/src/field3d/room/ui.ts` (тексты сцены через `tie`)
+- evidence: снимок «Эребуни» 23 дек на 1920: подпись героя «…правил в 785/780—756 годах до н.» и «э.» одна на следующей строке. Тексты сцен 1:1 идут на экран без `tie`, в данных пробелы обычные.
+- accept: «н. э.», «до н. э.», число с «г.», «гг.», «см», «м», «км», «кг», римское число с «в.», «вв.», «№» и «§» с числом не разрываются; все тексты сцены 1:1 проходят через `tie`; тест.
+
 ### A-9 P2 Тень под заголовком сцены 1:1 над светлым небом читается как тёмная туча
 - status: claimed
 - owner: Claude · поток «Погружение в сцены 1812 года» (поток вида стоит с 22 дек) · 2026-12-23 UTC
