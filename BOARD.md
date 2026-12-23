@@ -2352,7 +2352,7 @@
   Карла Верне, «Русский казак» ок. 1810, Александр I 1807 г. В «Финляндии» 9 сцен. tsc, vitest 1379 зелёные, кроме `relief.test.ts`:
   два места — в D-34.
 ### N-43 P2 «Тильзит» растёт ровно: Пултуск и русская эскадра в Лиссабоне
-- status: claimed
+- status: done · `bf469049` (сборка `72a02a6f`): tsc, vitest 1424, pack, walk чистые (первый экран 1432 из 1500 КБ); measure — только 186 файлов превью, как на `main` (D-33)
 - owner: Claude · поток «Ядро 1812 и параллели» · 2026-12-23 UTC
 - branch: `claude/N-43-tilsit` (поверх `claude/N-42-corfu`; сливается следом)
 - files: как у N-41 (`epoch_1789_1815.json` и генераторы, `scene_pics_1812.json`, `harvest_1812.json`, `wire_pics`, `rights_registry`),
@@ -2371,7 +2371,7 @@
   два голоса и своя картина. tsc, vitest 1379 зелёные, кроме `relief.test.ts`: Копенгаген и Лиссабон дописаны в D-32. В тесте
   `schema-26` шапка «Тильзита» теперь кончается 17 (29) ноября 1807 г.
 ### N-42 P2 Картина к «Штурму Корфу»: последняя сцена пролога без своей картины
-- status: claimed
+- status: done · `83cc9b3a`, `0f4c7960` (в `main` с `bf469049`)
 - owner: Claude · поток «Ядро 1812 и параллели» · 2026-12-23 UTC
 - branch: `claude/N-42-corfu` (поверх `claude/N-41-austerlitz`; сливается следом)
 - files: `data/research/v77/scene_pics_1812.json`, `data/research/v70/harvest_1812.json` (через `tools/harvest_pics.py`),
@@ -2383,7 +2383,7 @@
   сливается следом за N-41.
 
 ### N-41 P1 «Аустерлиц» растёт ровно: девять сцен вместо шести
-- status: claimed
+- status: done · `e5021826` (в `main` с `bf469049`)
 - owner: Claude · поток «Ядро 1812 и параллели» · 2026-12-23 UTC
 - branch: `claude/N-41-austerlitz` (поверх `claude/N-40-epilogue-seven`: те же сгенерированные файлы; сливается следом за N-40)
 - files: `data/research/v70/epoch_1789_1815.json` (новые сцены), запуск `tools/gen_frame_1812.py` и `tools/gen_synchrony_1812.py`
@@ -2398,7 +2398,7 @@
 - note: 23 дек: ветка `ea60e1b4` (поверх N-40) зелёная, кроме того же `relief.test.ts` из-за N-40; сливается следом за N-40.
 
 ### N-40 P1 Эпилог растёт ровно, второй круг: по семь сцен в «Кампании 1813», «Лейпциге» и «Париже»
-- status: claimed
+- status: done · `a1b38ff4`, `37500ff6` (в `main` с `bf469049`, сборка `72a02a6f`)
 - owner: Claude · поток «Ядро 1812 и параллели» · 2026-12-23 UTC
 - branch: `claude/N-40-epilogue-seven`
 - files: `data/research/v70/epoch_1789_1815.json` (новые сцены эпилога), запуск `tools/gen_frame_1812.py` и `tools/gen_synchrony_1812.py`

@@ -18,6 +18,18 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v158 (23 Dec 2026): ChronoGlobe — the prologue and epilogue grow evenly: fourteen new scenes, nine new voices, every scene its own
+  picture (board N-40…N-43, lane «Ядро 1812 и параллели», Claude).** Code `bf469049` (stack `a1b38ff4`…`bf469049`), docs `72a02a6f`.
+  N-40: six epilogue scenes from Bogdanovich t. 4 (Kutuzov's death at Bunzlau, the Pläswitz armistice, the Katzbach, Gossa, the Rhine
+  at Basel, Fère-Champenoise) and four voices (Napoleon t. 25 and t. 27, the frozen Thames of 1814). N-41: «Аустерлиц» from six scenes
+  to nine (Potsdam oath, Dürnstein, the eve of the battle; Mikhailovsky-Danilevsky 1844, read from the DjVu pages). N-42: the storm of
+  Corfu and Karamzin's memorandum get their pictures, so every scene of the frame opens on its own (`scenepics.test` WITHOUT = []).
+  N-43: «Тильзит» gets Pultusk, the bombardment of Copenhagen and Senyavin at Lisbon (Bogdanovich t. 2), five voices read from the page
+  images (Ipswich floods 1806, the Fonthill sale of 31 Aug 1807, Napoleon at Rambouillet sure that the English «ont manqué leur coup»
+  at Copenhagen, Kielder's sheepdogs, the Milan decree) and Eckersberg's burning Church of Our Lady. Copenhagen also keeps the camera
+  under 18 km a step between Tilsit and Lisbon. Beats 149, frame events 76; tsc, vitest 1424, pack and walk clean (first screen
+  1432 of 1500 KB); measure: only «files of the preview artifact 186 ≤ 185», as on main (D-33). Next: N-44 «Финляндия» (Kulnev at
+  Grisslehamn, the Diet of Borgå) on `claude/N-44-finland`, waiting for its relief (D-34).
 - **v157 (23 Dec 2026): ChronoGlobe — L-45, the streets of Petersburg live** (codex-opus; code `bf545e5d`, docs `ebd02b4d`).
   Only Moscow had a record of its street. `data/research/v59/petersburg_life.json` gives Petersburg its own days (Adams, de Staël) and the types of the same
   sheets (Atkinson and Walker), without what a source tells of Moscow alone (`omit`); `tools/gen_life_1812.py` writes both. `field3d/life.ts`: a phase
