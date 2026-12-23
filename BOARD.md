@@ -2732,18 +2732,21 @@
   старым и чужим файлам (неизвестное отбрасывается, не ломает); маршрут ↔ ссылка без потерь, только буквы, цифры и дефисы.
 
 ### U-1 Проигрыватель маршрута: лента остановок, пауза мира, указка, прожектор, затемнение
-- status: claimed
+- status: done · merge `ba5d84ae` (сборка `42ac602c`) — U-1, U-2, U-3 слиты одной веткой `claude/U-1-player`
 - owner: Claude · поток «Режим урока» · 2026-12-23 UTC
 - branch: `claude/U-1-player`
 - files: `chrono/src/lesson/{player,attention,keys,host}.ts`, `chrono/src/lesson/lesson.css`, `chrono/tests/lesson-player.test.ts`;
   `main.ts` (общий: хозяин урока и вкладка «Урок» — после R-2, которая ждала F-19; F-19 сделана), `field3d/room/index.ts`
-  (только `hold`: часы сцены стоят)
+  (только `hold`: часы сцены стоят). По факту ещё: `lesson/{home,index,wake}.ts`, `field3d/view.ts` (общий: `running` и
+  `eyesOf` — глаза урока на земле меняются на месте); `lesson.css` поднимает над полосой урока бары сцены 1:1 (`.rm-bar`,
+  `.rm-coach`, `.rm-sheet`) и подвал пилота (`.pg footer`), ничего не скрывая. `room/index.ts` свободен — F-21 может добавить
+  `sight`/`see` сцены 1:1.
 - accept: в режиме урока внизу — лента остановок маршрута вместо ленты фильма; ← → не нужны: PageUp/PageDown пульта ведут по
   остановкам в любом месте; мир на паузе по приходу; детали остановки — кнопками; указка, прожектор и затемнение работают поверх
   глобуса, поля, города и сцены 1:1; ни одного запроса наружу.
 
 ### U-2 Сборка своего маршрута и обмен
-- status: claimed
+- status: done · merge `ba5d84ae` (сборка `42ac602c`), ветка `claude/U-1-player`
 - owner: Claude · поток «Режим урока» · 2026-12-23 UTC
 - branch: `claude/U-2-builder`
 - files: `chrono/src/lesson/{builder,store,catalog}.ts`, `chrono/tests/lesson-builder.test.ts`
@@ -2752,7 +2755,7 @@
   ссылка и файл `.json`, открытие файла.
 
 ### U-3 Готовые маршруты по 1812 году как образцы
-- status: claimed
+- status: done · merge `ba5d84ae` (сборка `42ac602c`), ветка `claude/U-1-player`
 - owner: Claude · поток «Режим урока» · 2026-12-23 UTC
 - branch: `claude/U-3-routes-1812`
 - files: `chrono/src/lesson/routes/war-1812.ts`, `chrono/tests/lesson-routes.test.ts`

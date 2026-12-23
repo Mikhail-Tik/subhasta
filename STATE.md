@@ -18,6 +18,37 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **U-1, U-2, U-3 (23 Dec 2026): the lesson mode on the site — a teacher's route of stops over any place, the world held at each
+  stop, pointer, spotlight and blank screen, the teacher's own routes by link and file, four ready routes of 1812 (BOARD lane U;
+  Claude, thread «Режим урока»).** Merge `ba5d84ae`, docs `42ac602c`. The dock's «Урок» tab (it used to open the reading
+  room's short lessons; those stay one button away, «Короткие уроки на земле») opens «Маршруты урока»: our routes with «Начать
+  урок» / «Изменить копию», «Мои маршруты» (this browser) with «Изменить», «Ссылка», «Файл», «Удалить», «Собрать маршрут»,
+  «Открыть файл маршрута». In a lesson a band at the foot holds the stop's card (stop N of M and its day in both styles, title,
+  the line for the class, detail buttons, teacher's notes folded), the strip of stops ‹ 1 2 3 ›, and the tools: «Пустить мир»
+  (K), «Указка» (P), «Прожектор» (O, Shift+wheel for its size), «Затемнить» (B or «.»; any key gives the picture back),
+  «Лента фильма» (the film line, folded in a lesson, back on demand), «Свободно» (the band folds into a badge, the class walks
+  the place freely), the lesson's clock, ×. PageDown/PageUp step stops (a presenter's clicker), Home/End first and last, Esc
+  puts a tool or the list away and otherwise is the place's. On arrival the world stands — the film on its frame, the
+  ground's clock (`FieldView.hold`), the 1:1 room's people (`room/index.ts` `hold`, new, two lines) — unless a stop says
+  `run`. A stop is a film scene (chapter + number + day, found again by its day when scenes move), any page address
+  (a scene 1:1 with its state, a battle at an hour through named eyes — changed in place on the open ground
+  (`FieldView.eyesOf`, new), a plan, a painting's scene, a reading-room page) or a free view over the globe; details are a
+  person's page or road, a thing taken in hand, an hour, a sheet («В это же время», «Связи», «Картины», «Часы боя»), another
+  view. Nothing a place holds is hidden or taken off: the band only lifts the page's strips, sheets, the room's bars and
+  the pilot's footer above itself, measuring its own height. Builder: «+ Этот кадр» records where the teacher stands (a
+  recording bar stays at the top while they walk), «+ Из каталога» offers every film scene by chapter, every 1:1 place by
+  year, every painting's scene — read from the registries, so a new place is a stop the same day with no line in lane U;
+  per stop: title, the line for the class, notes, details, «Мир идёт по приходу», ↑ ↓ ×, «Показать»; saved on every edit.
+  A teacher's route goes as one link (`#lesson-x-z…`, deflate + base32, checked opening fresh: it plays from stop 1) or a
+  file `<id>.lesson.json`; ids from Russian titles in latin (`slug`). Ready routes (`lesson/routes/war-1812.ts`, lines are
+  questions and tasks, no new facts): «Отечественная война 1812 года: от Немана до Березины» (10 stops, 45 min),
+  «Бородино: один день глазами трёх людей» (6), «Москва 1812: оставить, чтобы сберечь армию» (6), «В это же время: мир вокруг 1812 года» (5). The lesson's
+  code is its own part of the page (60 KB js + 18 KB css), fetched on the tab or a lesson link only; the first screen grew
+  by 3 KB (`lesson/wake.ts` and the host). Tests: `lesson-player` (scene found by its day, the page's acts per stop and
+  detail, bookmarks, keys against the ground's), `lesson-builder` (store, refused storage, latin ids, catalog), `lesson-routes`
+  (every ready stop and detail lands: scene by number and day, eyes on their ground, things in their room, people,
+  paintings, link round trip). Walk clean. Next in lane U: U-4 presenter window, U-5 the camera's pose per stop on F-21's
+  `freeSight`/`ground.sight` (the 1:1 room's sight waits on F-21 now that `hold` is in `room/index.ts`), U-6 tablet/phone.
 - **v151 — 23 Dec 2026: who's who in the 1:1 scenes — the council at Fili by its sources, the groups of 1812 each man his own line, Mikhailovskoe 1825 (B-41).** Fili: Kutuzov has the generals speak «начиная с младшего в чине» after Barclay (Ermolov 1865, p. 211); Ermolov's vote for battle in his own later words (Bezotosny p. 143); Konovnitsyn's «Я не подавал голоса к сдаче Москвы…» (via Bezotosny p. 144); Toll for the retreat with Barclay and Ostermann, Dokhturov and Uvarov for battle with Bennigsen (MD 1840, ch. 2, p. 288) — no more «Толь.», «Дохтуров.», «Уваров.». Maloyaroslavets (Kutuzov's staff begging him out of the fire, the eight men of the 8th corps, the men at the fire), Tarutino (the officers, the militia in their sheepskins, the soldiers cooking kasha with meat), the Petrovsky palace (the refugees in the shafts, the grenadiers eating off porcelain), Poklonnaya (generals and sentries), Kronstadt 1803 (the four at the capstan), the Novgorod Torg (each seller and buyer) and Mikhailovskoe (Pushkin finishing Boris Godunov, the nanny, the seamstresses, the stoker, the coachman Pyotr): each figure has its own line; what each does is ours where no source says, and the card says so. Code 3eeb59b1, 2156078d, f65e3cec; docs a90c122a.
 - **v150 — 23 Dec 2026: Smolny 1917 — who's who after Reed, white chandeliers, the light standards by the stage, a class plaque under a committee's sign; the ranks of 1812 each man his own line (B-41 part 1, B-44).** Every person of the Smolny scene says what he is doing this minute, after Reed's Ten Days that Shook the World (1919): bearded soldiers, workmen in black blouses (p. 34), boots on the corridor floor (p. 33), the vote by raised cards (p. 132), the Land Decree at two o'clock (p. 137), smoke and men standing for hours (pp. 86, 139). The chandeliers are white-glazed with a third ring of lamps (p. 34); two tall many-branched light standards stand by the stage (p. 34); a new thing on the corridor's door: the Institute's enamel class plaque with a committee's sign lettered by hand over it (p. 32). The fifteen grenadiers on the Poklonnaya hill, the eight of the guard at the Petrovsky palace and the eight gunners at Maloyaroslavets each have their own line. Code 57cd80fb, f65ecf76, 62c2d6ed; docs 7f4065f0.
 - **R-2 (23 Dec 2026): ChronoGlobe — a second film: «Путь к революции и Великая российская революция», 1867–1922 (BOARD lane R,
