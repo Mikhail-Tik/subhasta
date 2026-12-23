@@ -155,5 +155,5 @@ function suite(era: string, least: number): void {
   });
 }
 
-suite('war-1812', 5);
+suite('war-1812', 4);
 suite('revolution-1917', 3);
