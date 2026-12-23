@@ -6,7 +6,7 @@
    large features of a palace), and comes straight down only when no bearing is clear. The camera flies the legs
    (field3d/room/camera.ts `arrive`); the engine switches the space when a leg crosses a threshold (field3d/room/index.ts). */
 
-import type { FabricPart, Feature, RoomScene, RoomSpace } from '../../types/sandbox';
+import type { FabricPart, Feature, Figure, RoomScene, RoomSpace } from '../../types/sandbox';
 import { EYE } from './camera';
 
 export type P3 = [number, number, number];
@@ -187,6 +187,13 @@ export function planArrival(scene: RoomScene, target: string, reduced = false): 
     b[1] = c[1] = lift;
     after.push({ path: [here, b, c, [...e]], look: [look, [...S.aim]], ms: reduced ? 400 : 1500 });
   }
+  /* the walk in from the door keeps a step's width from everyone standing or sitting in its rooms (board A-17): the eye never goes
+     through a person's head on its way to the first pose */
+  const rooms = new Set(chain.slice(1).map((r) => r.id));
+  const still = (scene.people ?? []).filter((f) => rooms.has(f.space) && !f.path?.length);
+  /* a leg that crosses a threshold stays straight: bent, it would cut the door's jamb */
+  const through = new Set(crossings.map((c) => c.at - 1));
+  for (let i = 0; i < after.length; i++) if (!through.has(i)) after[i] = { ...after[i]!, path: around(after[i]!.path, still, scene) };
   const height = arrivalHeight(land);
   /* the eye comes from behind the place it lands on (the scene ahead of it as it comes down); if that way is blocked, the nearest
      clear bearing round about; if none, straight down */
@@ -205,3 +212,40 @@ export function planArrival(scene: RoomScene, target: string, reduced = false): 
   /* a crossing ends the leg before it: indices count from the sky's leg */
   return { land: land.id, then: chain.length > 1 ? S.id : null, legs, crossings: crossings.map((c) => ({ at: c.at, space: c.space })), height };
 }
+
+/** How near the walking eye may pass a person who stands or sits (metres, on the floor plan). */
+export const PERSON_CLEAR = 0.7;
+
+/** A leg's path bent so that no point of it passes nearer than `PERSON_CLEAR` to a still person below the eye's height: the two
+ *  middle handles are pushed sideways, away from the nearest one, a few times over; the ends stay where they are (a door, a pose). */
+export function around(path: [P3, P3, P3, P3], people: readonly Figure[], scene?: RoomScene): [P3, P3, P3, P3] {
+  const out = path.map((p) => [...p] as P3) as [P3, P3, P3, P3];
+  const within = (f: Figure) => {
+    const sp = scene?.spaces.find((s) => s.id === f.space);
+    return sp ? sp.bounds : null;
+  };
+  for (let pass = 0; pass < 6; pass++) {
+    let worst: { f: Figure; d: number; u: number; x: number; z: number } | null = null;
+    for (let k = 2; k <= 46; k++) {
+      const u = k / 48, [x, y, z] = bez(out, u);
+      for (const f of people) {
+        if (y > (f.height ?? 1.75) + 0.25) continue;
+        const d = Math.hypot(x - f.at[0], z - f.at[1]);
+        if (d < PERSON_CLEAR && (!worst || d < worst.d)) worst = { f, d, u, x, z };
+      }
+    }
+    if (!worst) break;
+    /* sideways to the leg, on the side away from the person */
+    const [a, , , b] = out, lx = b[0] - a[0], lz = b[2] - a[2], len = Math.hypot(lx, lz) || 1;
+    let nx = -lz / len, nz = lx / len;
+    if ((worst.x - worst.f.at[0]) * nx + (worst.z - worst.f.at[1]) * nz < 0) { nx = -nx; nz = -nz; }
+    const push = (PERSON_CLEAR - worst.d + 0.15) * 1.6, bounds = within(worst.f);
+    for (const [i, w] of [[1, 1 - worst.u], [2, worst.u]] as const) {
+      const h = out[i];
+      h[0] += nx * push * (0.5 + w); h[2] += nz * push * (0.5 + w);
+      if (bounds) { h[0] = clamp(h[0], bounds[0] + 0.2, bounds[1] - 0.2); h[2] = clamp(h[2], bounds[2] + 0.2, bounds[3] - 0.2); }
+    }
+  }
+  return out;
+}
+
