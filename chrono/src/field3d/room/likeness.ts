@@ -670,7 +670,7 @@ export const LIKENESSES: readonly Likeness[] = [
     /* a broad heavy face, white hair standing up and back, small spectacles, a white moustache and a short white beard on the chin */
     face: { wide: 1.09, long: 0.98, jaw: 1.08, chin: -0.05, noseLen: 0.98, hook: 0, noseW: 1.1, bulb: 0.35, lips: 1, mouth: 1.02, eyeSize: 0.92, lid: 0.5, browH: 0.05, browThick: 1.1, forehead: 0.6, cheek: 0.15, jowl: 0.6, chin2: 0.3 },
     hair: { colour: 0xe0dcd2, grey: 1, volume: 0.6, temple: 0.25, curl: 0.2 },
-    beard: { len: 0.012, colour: 0xdcd8ce, thick: 0.8, span: 0.62, point: 0.3 },
+    beard: { len: 0.015, colour: 0xdcd8ce, thick: 0.8, span: 0.38, point: 0.3 },
     moustache: { k: 1.1, thick: 1.05, droop: 0.2 },
     pinceNez: true,
     basis: 'По снимку в альбоме «Члены Государственной думы» (1906): широкое тяжёлое лицо, белые волосы вверх и назад, очки, белые усы и короткая бородка.',
@@ -681,7 +681,7 @@ export const LIKENESSES: readonly Likeness[] = [
     /* young; thick dark hair thrown up and back in a wave; a strong jaw; shaven but for a thin moustache */
     face: { wide: 1.01, long: 1.03, jaw: 1.09, chin: 0.25, noseLen: 1, hook: 0.1, noseW: 1.02, lips: 0.95, mouth: 1, eyeSize: 0.98, lid: 0.35, browH: -0.2, browThick: 1.2, forehead: 0.35, cheek: 0.45 },
     hair: { colour: 0x2a2018, volume: 0.95, curl: 0.5, temple: 0, fringe: 0 },
-    moustache: { k: 0.8, thick: 0.55, droop: 0.1 },
+    moustache: { k: 0.7, thick: 0.4, droop: 0.05 },
     basis: 'По снимку в альбоме «Члены Государственной думы» (1906): молод, густые тёмные волосы волной вверх, сильная челюсть. Высокий рост — по воспоминаниям В. Н. Коковцова.',
     sources: [
       { kind: 'photo', text: `${DUMA1906}, с. 331`, url: `${DUMA1906_URL}/page/n366/mode/1up`, grade: 'V' },
