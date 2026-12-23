@@ -66,7 +66,7 @@ export class FieldView extends BaseView {
     this.elapsed += dt;
     const m = ((this.localMinute % 1440) + 1440) % 1440;
     if (this.decor?.update(this.elapsed, this.camera, m)) this.invalidateShadow();
-    this.streets?.update(this.elapsed, this.camera, m * 60);
+    this.streets?.update(this.elapsed, this.camera, m * 60, this.winter);
   }
 
   override setMinutes(m: number) {

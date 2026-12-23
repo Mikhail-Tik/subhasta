@@ -141,20 +141,22 @@ export function buildRoutine(scene:THREE.Scene, g:Ground, id:string, light?:Reco
 
   return {
     sound:sound.sound,
-    update(seconds:number,camera:THREE.Camera,timeOfDaySeconds=43200) {
+    /** `winter`: the date's snow (view.ts `inWinter`). B-50: Petersburg's summer morning by the Admiralty arch (the women in light
+     *  dress, the bread stall) is shown on the summer dates only; on the winter ones the street's own winter crowd (life.ts) stands there. */
+    update(seconds:number,camera:THREE.Camera,timeOfDaySeconds=43200,winter=false) {
       const {x,z}=camera.position;
       const d=Math.hypot(x-start.x,z-start.z);
       const h=((timeOfDaySeconds%86400)+86400)%86400/3600;
       const day=h>=6&&h<20;
       if (capital) {
-        group.visible=d<160;
+        group.visible=d<160 && !(winter && id==='petersburg');
         if (group.visible) {
           for (const run of animate) run(seconds,day);
           shadows?.commit();
         }
       }
       sound.update(seconds,camera,capital?Math.hypot(d,day?6:21):day?26:45,
-        capital&&day?Math.hypot(x-ox,z-oz):Infinity);
+        capital&&day&&group.visible?Math.hypot(x-ox,z-oz):Infinity);
     },
     dispose() {
       sound.dispose();
