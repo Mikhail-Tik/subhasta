@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v127 (23 Dec 2026): ChronoGlobe — L-31, a town's film opens on the town** (codex-opus; code `4ff46a55`, docs `dfee528b`). Smolensk's film began on a grey
+  meadow 7.4 km from its walls, Moscow's on an even haze, Paris's inside a wood. `field3d/citycut.ts bestSide`: the panorama goes round the town at
+  the distance the lens takes it in from and takes the side with a river or a height before it, the first minute's sun not ahead, the eye four
+  degrees over the town's middle; Moscow stays over the Sparrow Hills, 130 m up. `field3d/view.ts clearOf`: the air thickened for looks along
+  the streets thins with the eye's distance from the town's middle, nothing changes near it, the hour's rain and smoke add as before.
+  `tests/panorama.test.ts`; picture `audit/2026-12-22/img/l31-film.jpg`. Checks: tsc, vitest, pack, walk clean.
 - **v126 (23 Dec 2026): tools — B-30: the city plan generators run again** (Claude, thread «Погружение в сцены 1812 года»; `07531883`).
   - `tools/plan_moscow.py`, `plan_petersburg.py`, `tie_petersburg.py`, `tie_smolensk.py`, `plans_1812.py`, `survey_1812.py` read the ground
     through `tools/gridfile.py` (the ground has long been a grid PNG; `json.load` stopped them). `plans_1812.py --check` takes the unit
