@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v125 (23 Dec 2026): ChronoGlobe — the epilogue grows level: five scenes and three questions in each 1813–1814 chapter** (board
+  N-30, N-31, N-32, lane N, Claude). Paris: «Русское знамя на Бельвиле» 18 (30) Mar 1814 and the Easter prayer on the Place de la
+  Concorde 29 Mar (10 Apr) 1814 (Mikhailovsky-Danilevsky, Notes of 1814 and 1815, pp. 29–30, 64–65; Bogdanovich, Reign of Alexander I,
+  t. 4, pp. 498, 529; `9d801477`). Leipzig: Prague on the last day of the armistice, 10 Aug 1813, with Metternich's words on Moscow,
+  and Gross-Beeren, 23 Aug 1813 (t. 4, pp. 127–130, 154–157; `499e78bf`). 1813 campaign: Warsaw, 7 Feb, and Berlin, 11 Mar 1813
+  (t. 4, pp. 7, 18; `36fdc9c0`). All pages read on their images. Every one of the 16 chapters now asks three questions; first screen 1471 KB.
 - **v124 (23 Dec 2026): ChronoGlobe — B-25…B-28: full first frames at Novgorod, Smolny and Sennaya (schema 2.16)** (Claude, thread
   «Погружение в сцены 1812 года»; code `6fedf7a3`, `8611a062`, `8dcb28f6`, `1aae5a7e`, `428baa8e`, `d170e522`, `f9d1753c`, docs `d4b9aff3`).
   - **B-25 Novgorod 1270** (codex-opus's finding): the first frame opens down a market lane — two close rows of stalls facing each other
