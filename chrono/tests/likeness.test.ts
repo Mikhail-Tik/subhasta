@@ -24,7 +24,7 @@ describe('the likeness of a historical person', () => {
       for (const s of l.sources) { expect(s.text.length, l.id).toBeGreaterThan(20); expect(['V', 'S', 'U'], l.id).toContain(s.grade); if (s.url) expect(s.url, l.id).toMatch(/^https:\/\//); }
       expect(l.basis.length, l.id).toBeGreaterThan(30);
       expect(l.height, l.id).toBeGreaterThan(1.5); expect(l.height, l.id).toBeLessThan(1.95);
-      expect(l.seen - l.born, l.id).toBeGreaterThan(15); expect(l.seen - l.born, l.id).toBeLessThan(90);
+      expect(l.seen - l.born, l.id).toBeGreaterThan(10); expect(l.seen - l.born, l.id).toBeLessThan(90);
       /* no web encyclopaedia among them (CLAUDE.md §8) */
       for (const s of l.sources) expect(`${s.text} ${s.url ?? ''}`, l.id).not.toMatch(/wiki/i);
     }
@@ -45,7 +45,7 @@ describe('the likeness of a historical person', () => {
         const l = likenessOf(f.id);
         if (!l) continue;
         found++;
-        expect(scene.year, `${id}/${f.id}`).toBeGreaterThanOrEqual(l.born + 15);
+        expect(scene.year, `${id}/${f.id}`).toBeGreaterThanOrEqual(l.born + 10);
         expect(scene.year, `${id}/${f.id}`).toBeLessThanOrEqual(l.died ?? l.born + 95);
       }
     }

@@ -96,9 +96,14 @@ function looksOfPerson(l: Likeness, year?: number): Looks {
  *  The same figure has the same face in every scene and at every visit. */
 export function faceFor(fig: Pick<Figure, 'id' | 'dress'>, twin = 0, year?: number): Face {
   const like = likenessOf(fig.id), looks = like ? looksOfPerson(like, year) : looksOf(fig), seed = habit(fig.id, 21) * 60 + twin * 1.37 + 0.4;
-  return like ? { ...traitsOf(seed, looks!.old, 0), jowl: 0, chin2: 0, cheek: 0, hook: 0, bulb: 0, chin: 0, browH: 0, full: like.stout * 0.6, ...like.face }
+  const f = like ? { ...traitsOf(seed, looks!.old, 0), jowl: 0, chin2: 0, cheek: 0, hook: 0, bulb: 0, chin: 0, browH: 0, full: like.stout * 0.6, ...like.face }
     : traitsOf(seed, looks?.old ?? 0.3 * habit(fig.id, 23), looks?.stout ?? 0);
+  return WOMEN.has(fig.dress) ? feminine(f) : f;
 }
+/** a woman's face from the same traits: a narrower jaw, a smaller nose, fuller lips, a smooth brow, finer brows set higher */
+const feminine = (f: Face): Face => ({ ...f, jaw: f.jaw * 0.9, nose: f.nose * 0.75, brow: f.brow * 0.4, wide: (f.wide ?? 1) * 0.97, noseLen: (f.noseLen ?? 1) * 0.93,
+  noseW: (f.noseW ?? 1) * 0.9, hook: (f.hook ?? 0) * 0.5, bulb: (f.bulb ?? 0) * 0.4, lips: (f.lips ?? 1) * 1.05 + 0.08, browThick: (f.browThick ?? 1) * 0.55,
+  browH: Math.min(1, (f.browH ?? 0) + 0.3), eyeSize: (f.eyeSize ?? 1) * 1.04, cheek: (f.cheek ?? 0) * 0.75, chin: Math.min(f.chin ?? 0, 0.15), jowl: (f.jowl ?? 0) * 0.5 });
 /** What tells a nameless figure from its neighbours at a glance: its hair (colour and way) and its face's traits, as numbers (P-3, tested). */
 export function signatureOf(fig: Pick<Figure, 'id' | 'dress'>): number[] {
   const f = faceFor(fig), st = styleOf(fig, false), c = new THREE.Color(looksOf(fig)?.hair ?? hairTone(fig, DRESSES[fig.dress].hair));
@@ -624,10 +629,12 @@ function buildFigure(fig: Figure, index: number, twin: number, sits: Sit | null,
   brows(face, seed).forEach((g) => on(top(g), new THREE.Color(hair).multiplyScalar(looks && looks.grey > 0.5 ? 0.7 : 0.85).getHex()));
   now = STUFF.hair;
   if (d.hat !== 'hood' && d.hat !== 'kerchief' && d.hat !== 'bonnet') {
-    for (const side of [-1, 1]) made(STUFF.skin, () => on(top(ear(side, face)), skin));
+    /* a woman's hair is parted in the middle and laid smooth over the ears (P-3) */
+    const style: HairStyle = like ? like.hair : woman && d.hat !== 'wig' ? { ears: 1, centre: 1, volume: 0.25 * h(fig, 5) } : { burn: looks?.burn, bald: looks?.bald, ...styleOf(fig, d.hat === 'wig') };
+    if ((style.ears ?? 0) < 0.5) for (const side of [-1, 1]) made(STUFF.skin, () => on(top(ear(side, face)), skin));
     now = STUFF.hair;
     const cut = like?.hair.cut ?? (d.hat === 'wig' ? 'wig' : woman ? 'bun' : d.beard && d.hem !== 'hip' && fig.dress !== 'frockcoat-19c' ? 'long' : 'short');
-    hairOf(cut, face, seed, like ? like.hair : { burn: looks?.burn, bald: looks?.bald, ...styleOf(fig, woman || d.hat === 'wig') }, !!like).forEach((g) => on(top(g), hair));
+    hairOf(cut, face, seed, style, !!like).forEach((g) => on(top(g), hair));
   }
   if (like?.beard) beardOf(face, like.beard.len, seed, like.beard, like.moustache).forEach((g) => on(g, like.beard!.colour ?? hair));
   else if (like?.moustache) on(moustacheOf(face, like.moustache.k ?? 1, seed, like.moustache), hair);

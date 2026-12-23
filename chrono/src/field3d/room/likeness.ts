@@ -352,6 +352,56 @@ export const LIKENESSES: readonly Likeness[] = [
       { kind: 'portrait', text: 'A. F. de Krusenstern, né en 1772, engraving, between 1830(?) and 1880(?); Library of Congress, BIOG FILE — Krusenstern [P&P]', url: 'https://www.loc.gov/item/98507349/', grade: 'V' },
     ],
   },
+  /* the family in the Ipatiev house, July 1918 (ipatiev-1918; lane R): the faces after the photographs of 1914, the year's hair and
+     build after the witnesses in Sokolov */
+  {
+    id: 'alexandra', name: 'Александра Фёдоровна', born: 1872, seen: 1918, died: 1918, height: 1.74, stout: 0,
+    /* a long face, high cheekbones, a long straight nose, thin lips held tight, heavy lids; the hair up, greying */
+    face: { wide: 0.93, long: 1.06, jaw: 0.95, chin: 0.25, noseLen: 1.07, hook: 0.05, noseW: 0.94, lips: 0.78, mouth: 0.94, eyeSize: 1, lid: 0.5, browH: 0.1, browThick: 0.8, forehead: 0.6, cheek: 0.45 },
+    hair: { colour: 0x80654a, grey: 0.3, cut: 'bun', volume: 0.6, ears: 1, centre: 1 },
+    basis: 'Лицо — по снимку семьи 1914 года (Harris & Ewing, Библиотека Конгресса): длинное лицо, высокие скулы, прямой длинный нос, тонкие сжатые губы. Рост, худоба и седина — по словам свидетелей у Соколова.',
+    sources: [{ kind: 'photo', text: 'The Imperial Royal Family of Russia (seated: Olga, the Czar, Anastasia, Alexis, Tatiana; standing: Marie, the Czarina), 1914; Harris & Ewing; Library of Congress, LC-H261- 4383-A [P&P] (no known restrictions)', url: 'https://www.loc.gov/item/2016865807/', grade: 'V' }, { kind: 'words', text: 'Н. А. Соколов, «Убийство царской семьи» (1925), с. 130, 144, 147, по выпискам сцены «Екатеринбург: дом особого назначения» (ipatiev-1918)', grade: 'S' }],
+  },
+  {
+    id: 'olga', name: 'Великая княжна Ольга Николаевна', born: 1895, seen: 1918, died: 1918, height: 1.65, stout: 0.1,
+    /* a broad face, wide cheekbones, eyes set wide, a short tilted nose; fair hair grown to the shoulders */
+    face: { wide: 1.05, long: 0.97, jaw: 1, chin: 0, noseLen: 0.92, hook: -0.25, noseW: 1.04, lips: 1, mouth: 1, eyeSize: 1.05, eyeGap: 1.06, lid: 0.2, browH: 0.15, browThick: 0.75, forehead: 0.5, cheek: 0.45 },
+    hair: { colour: 0xa8895e, cut: 'long', volume: 0.5, nape: 0.6, ears: 1, centre: 1 },
+    basis: 'Лицо — по снимкам 1914 года (Библиотека Конгресса): широкое лицо, широко поставленные глаза, короткий вздёрнутый нос. Волосы, остриженные в 1917 году, «доходили сзади до уровня плеч» — по Соколову.',
+    sources: [{ kind: 'photo', text: 'The Imperial Royal Family of Russia (seated: Olga, the Czar, Anastasia, Alexis, Tatiana; standing: Marie, the Czarina), 1914; Harris & Ewing; Library of Congress, LC-H261- 4383-A [P&P] (no known restrictions)', url: 'https://www.loc.gov/item/2016865807/', grade: 'V' }, { kind: 'photo', text: 'The Czar\'s children: Grand Duchess Tatiana, Marie, Anastasia, Olga and the Czarevitch; Bain News Service; Library of Congress, LC-B2- 1257-15 [P&P]', url: 'https://www.loc.gov/item/2014686523/', grade: 'V' }, { kind: 'words', text: 'Н. А. Соколов, «Убийство царской семьи» (1925), с. 130, 144, 147, по выпискам сцены «Екатеринбург: дом особого назначения» (ipatiev-1918)', grade: 'S' }],
+  },
+  {
+    id: 'tatiana', name: 'Великая княжна Татьяна Николаевна', born: 1897, seen: 1918, died: 1918, height: 1.72, stout: 0,
+    /* a narrow oval, a straight nose, almond eyes; dark chestnut hair to the shoulders */
+    face: { wide: 0.93, long: 1.05, jaw: 0.94, chin: 0.15, noseLen: 1.03, hook: 0, noseW: 0.94, lips: 0.95, mouth: 0.97, eyeSize: 1.02, lid: 0.35, browH: 0.15, browThick: 0.8, forehead: 0.55, cheek: 0.35 },
+    hair: { colour: 0x5a3c2a, cut: 'long', volume: 0.5, nape: 0.6, ears: 1, centre: 1 },
+    basis: 'Лицо — по снимкам 1914 года (Библиотека Конгресса): узкий овал, прямой нос, тёмные волосы. Волосы до плеч — по Соколову.',
+    sources: [{ kind: 'photo', text: 'The Imperial Royal Family of Russia (seated: Olga, the Czar, Anastasia, Alexis, Tatiana; standing: Marie, the Czarina), 1914; Harris & Ewing; Library of Congress, LC-H261- 4383-A [P&P] (no known restrictions)', url: 'https://www.loc.gov/item/2016865807/', grade: 'V' }, { kind: 'photo', text: 'The Czar\'s children: Grand Duchess Tatiana, Marie, Anastasia, Olga and the Czarevitch; Bain News Service; Library of Congress, LC-B2- 1257-15 [P&P]', url: 'https://www.loc.gov/item/2014686523/', grade: 'V' }, { kind: 'words', text: 'Н. А. Соколов, «Убийство царской семьи» (1925), с. 130, 144, 147, по выпискам сцены «Екатеринбург: дом особого назначения» (ipatiev-1918)', grade: 'S' }],
+  },
+  {
+    id: 'maria', name: 'Великая княжна Мария Николаевна', born: 1899, seen: 1918, died: 1918, height: 1.68, stout: 0.35,
+    /* a round full face, large eyes, full lips; light brown hair to the shoulders */
+    face: { wide: 1.06, long: 0.97, jaw: 1.03, chin: 0, noseLen: 0.96, hook: -0.1, noseW: 1.02, lips: 1.12, mouth: 1, eyeSize: 1.12, lid: 0.15, browH: 0.2, browThick: 0.8, forehead: 0.5, cheek: 0.2 },
+    hair: { colour: 0x8a6a48, cut: 'long', volume: 0.55, nape: 0.6, ears: 1, centre: 1 },
+    basis: 'Лицо — по снимкам 1914 года (Библиотека Конгресса): круглое полное лицо, большие глаза, полные губы. Волосы до плеч — по Соколову.',
+    sources: [{ kind: 'photo', text: 'The Imperial Royal Family of Russia (seated: Olga, the Czar, Anastasia, Alexis, Tatiana; standing: Marie, the Czarina), 1914; Harris & Ewing; Library of Congress, LC-H261- 4383-A [P&P] (no known restrictions)', url: 'https://www.loc.gov/item/2016865807/', grade: 'V' }, { kind: 'photo', text: 'The Czar\'s children: Grand Duchess Tatiana, Marie, Anastasia, Olga and the Czarevitch; Bain News Service; Library of Congress, LC-B2- 1257-15 [P&P]', url: 'https://www.loc.gov/item/2014686523/', grade: 'V' }, { kind: 'words', text: 'Н. А. Соколов, «Убийство царской семьи» (1925), с. 130, 144, 147, по выпискам сцены «Екатеринбург: дом особого назначения» (ipatiev-1918)', grade: 'S' }],
+  },
+  {
+    id: 'anastasia', name: 'Великая княжна Анастасия Николаевна', born: 1901, seen: 1918, died: 1918, height: 1.6, stout: 0.25,
+    /* a round face, a small nose, a firm chin; light brown hair to the shoulders */
+    face: { wide: 1.03, long: 0.96, jaw: 1.01, chin: 0.15, noseLen: 0.92, hook: -0.15, noseW: 1, lips: 1, mouth: 0.98, eyeSize: 1.05, lid: 0.2, browH: 0.1, browThick: 0.8, forehead: 0.5, cheek: 0.25 },
+    hair: { colour: 0x95754e, cut: 'long', volume: 0.5, nape: 0.6, ears: 1, centre: 1 },
+    basis: 'Лицо — по снимкам 1914 года (Библиотека Конгресса): круглое лицо, небольшой нос, твёрдый подбородок. Волосы до плеч — по Соколову.',
+    sources: [{ kind: 'photo', text: 'The Imperial Royal Family of Russia (seated: Olga, the Czar, Anastasia, Alexis, Tatiana; standing: Marie, the Czarina), 1914; Harris & Ewing; Library of Congress, LC-H261- 4383-A [P&P] (no known restrictions)', url: 'https://www.loc.gov/item/2016865807/', grade: 'V' }, { kind: 'photo', text: 'The Czar\'s children: Grand Duchess Tatiana, Marie, Anastasia, Olga and the Czarevitch; Bain News Service; Library of Congress, LC-B2- 1257-15 [P&P]', url: 'https://www.loc.gov/item/2014686523/', grade: 'V' }, { kind: 'words', text: 'Н. А. Соколов, «Убийство царской семьи» (1925), с. 130, 144, 147, по выпискам сцены «Екатеринбург: дом особого назначения» (ipatiev-1918)', grade: 'S' }],
+  },
+  {
+    id: 'alexei', name: 'Цесаревич Алексей Николаевич', born: 1904, seen: 1918, died: 1918, height: 1.6, stout: 0,
+    /* a boy's narrow face, a straight nose; short fair-brown hair parted */
+    face: { wide: 0.96, long: 1, jaw: 0.95, chin: 0.1, noseLen: 0.98, hook: 0, noseW: 0.96, lips: 0.95, mouth: 0.96, eyeSize: 1.04, lid: 0.25, browH: 0.15, browThick: 0.8, forehead: 0.55, cheek: 0.2 },
+    hair: { colour: 0x7a5e40, cut: 'short', part: 0.8, volume: 0.35, temple: 0.1 },
+    basis: 'Лицо — по снимкам 1914 года (Библиотека Конгресса): узкое мальчишеское лицо, короткие волосы с пробором. Высокий рост — по Сторожеву у Соколова.',
+    sources: [{ kind: 'photo', text: 'The Imperial Royal Family of Russia (seated: Olga, the Czar, Anastasia, Alexis, Tatiana; standing: Marie, the Czarina), 1914; Harris & Ewing; Library of Congress, LC-H261- 4383-A [P&P] (no known restrictions)', url: 'https://www.loc.gov/item/2016865807/', grade: 'V' }, { kind: 'photo', text: 'The Czar\'s children: Grand Duchess Tatiana, Marie, Anastasia, Olga and the Czarevitch; Bain News Service; Library of Congress, LC-B2- 1257-15 [P&P]', url: 'https://www.loc.gov/item/2014686523/', grade: 'V' }, { kind: 'words', text: 'Н. А. Соколов, «Убийство царской семьи» (1925), с. 130, 144, 147, по выпискам сцены «Екатеринбург: дом особого назначения» (ipatiev-1918)', grade: 'S' }],
+  },
 ];
 
 const BY_ID = new Map(LIKENESSES.flatMap((l) => [l.id, ...(l.aliases ?? [])].map((id) => [id, l] as const)));
