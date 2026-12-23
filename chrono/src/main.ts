@@ -28,7 +28,7 @@ import type { PinSpec } from './globe/pins';
 import type { GroundRoute } from './data/eras';
 import { ROOM_SCENES } from './data/eras/timemachine';
 import { Latest } from './field3d/shared/latest';
-import { clipOf, doorAt, doorDistance, doorsOf, type Door } from './field3d/shared/doors';
+import { clipOf, doorAt, doorDistance, doorsOf, neighboursOf, type Door } from './field3d/shared/doors';
 import ERAS from 'virtual:chrono-eras';
 import type { See } from './core/fieldpauses';
 import type { FindsLayer } from './ui/finds';
@@ -1398,7 +1398,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         if (paris) { paris.wait(false); paris.route(); }
         else {
           const stops = routes.filter((r) => r.engine === 'room').map((r) => ({ id: r.id, title: r.title, year: r.year, place: r.place ?? '' }));
-          paris = mountRoom(rail.parentElement!, stage.renderer, data, calls => shown(id, calls), stops); standaloneId = id;
+          /* where one can go on from the scene: the grounds and the scenes of its year near it (field3d/shared/doors.ts) */
+          paris = mountRoom(rail.parentElement!, stage.renderer, data, calls => shown(id, calls), stops, neighboursOf(route, routes, placeOf)); standaloneId = id;
         }
         /* the scene is under its own haze now: the globe's cloud thins away over it */
         cloudOff();

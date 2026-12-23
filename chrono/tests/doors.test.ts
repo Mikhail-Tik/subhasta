@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { GROUND_ROUTES } from '../src/data/eras';
-import { clipOf, doorAt, doorDistance, doorsOf, type Land } from '../src/field3d/shared/doors';
+import { clipOf, doorAt, doorDistance, doorsOf, neighbourLine, neighboursOf, wayTo, windOf, type Land } from '../src/field3d/shared/doors';
 
 /* the grounds as the cartridge measures them (tools write this file): origin and the north-west corner of each square */
 const grounds = JSON.parse(readFileSync(join(__dirname, '..', 'src', 'data', 'eras', '1812', 'grounds.generated.json'), 'utf8')) as unknown;
@@ -103,5 +103,59 @@ describe('a door in the picture', () => {
     expect(doorDistance(994)).toBe('990\u00a0м');
     expect(doorDistance(1000)).toBe('1,0\u00a0км');
     expect(doorDistance(6449)).toBe('6,4\u00a0км');
+  });
+});
+
+describe('the neighbours of a 1:1 scene (F-18): where one can go on from it', () => {
+  /* where a stop stands: a scene's own point; a ground's centre, as the cartridge measures it */
+  const centre = (id: string): [number, number] | undefined => { try { const m = manifest(id); return [m.origin.lat, m.origin.lng]; } catch { return undefined; } };
+  const placeOf = (r: { id: string; at?: [number, number] }): [number, number] | undefined => r.at ?? centre(r.id);
+  const scene = (id: string) => routes.find((r) => r.id === id)!;
+
+  it('from Fili: Poklonnaya hill a kilometre to the south-west, the Petrovsky palace, and Moscow itself to the east', () => {
+    const near = neighboursOf(scene('fili-1812'), routes, placeOf);
+    expect(near.map((n) => n.id)).toEqual(['poklonnaya-1812', 'petrovsky-1812', 'moscow']);
+    const [hill, palace, town] = near;
+    expect(hill!.km).toBeGreaterThan(0.8); expect(hill!.km).toBeLessThan(1.2);
+    expect(windOf(hill!.bearing)).toBe('к юго-западу');
+    expect(hill!.kind).toBe('scene');
+    expect(town!.kind).toBe('ground');
+    expect(town!.km).toBeGreaterThan(6); expect(town!.km).toBeLessThan(7);
+    expect(windOf(town!.bearing)).toBe('к востоку');
+    /* six kilometres north and two east: north by the nearest of eight winds */
+    expect(windOf(palace!.bearing)).toBe('к северу');
+    expect(neighbourLine(hill!)).toBe('Поклонная гора · 970\u00a0м к юго-западу');
+    expect(neighbourLine(town!)).toMatch(/^Москва · 6,[0-9]\u00a0км к востоку$/);
+  });
+
+  it('the way back: every scene that is a door of a ground has that ground among its neighbours', () => {
+    for (const ground of ['moscow']) for (const door of doorsOf(routes, land(ground), 1812)) {
+      expect(neighboursOf(scene(door.id), routes, placeOf).map((n) => n.id), door.id).toContain(ground);
+    }
+  });
+
+  it('a place of another year or far away is no neighbour; a scene alone in its year has none', () => {
+    const fili = neighboursOf(scene('fili-1812'), routes, placeOf).map((n) => n.id);
+    /* the apothecary of 1755 stands in Moscow, eight kilometres off — in another year; Tarutino is eighty kilometres away */
+    expect(fili).not.toContain('moscow-university-1755');
+    expect(fili).not.toContain('tarutino-1812');
+    expect(fili).not.toContain('fili-1812');
+    expect(neighboursOf(scene('erebuni-782bc'), routes, placeOf)).toEqual([]);
+    /* a wider reach brings Tarutino in; no more than `most` are given, the nearest first */
+    expect(neighboursOf(scene('fili-1812'), routes, placeOf, 120).map((n) => n.id)).toContain('tarutino-1812');
+    const two = neighboursOf(scene('fili-1812'), routes, placeOf, 30, 2);
+    expect(two).toHaveLength(2);
+    expect(two[0]!.km).toBeLessThanOrEqual(two[1]!.km);
+    /* a stop that stands nowhere has no neighbours and is nobody's */
+    expect(neighboursOf({ id: 'x', title: 'X', year: 1812, engine: 'room' }, routes, placeOf)).toEqual([]);
+  });
+
+  it('the way between two points of the Earth: Moscow to Petersburg is 634 km to the north-west', () => {
+    const w = wayTo([55.751, 37.618], [59.9375, 30.3086]);
+    expect(w.km).toBeGreaterThan(625); expect(w.km).toBeLessThan(640);
+    expect(windOf(w.bearing)).toBe('к северо-западу');
+    expect(wayTo([55, 37], [55, 37]).km).toBe(0);
+    expect(['к северу', 'к востоку', 'к югу', 'к западу', 'к северу']).toEqual([0, 90, 180, 270, 359].map(windOf));
+    expect(windOf(-45)).toBe('к северо-западу');
   });
 });

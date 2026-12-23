@@ -61,3 +61,47 @@ export function doorDistance(metres: number): string {
   if (metres < 995) return `${Math.round(metres / 10) * 10}\u00a0м`;
   return `${(Math.round(metres / 100) / 10).toFixed(1).replace('.', ',')}\u00a0км`;
 }
+
+/* ───────── the neighbours of a 1:1 scene: where one can go on from it ─────────
+   A door leads from a town's ground into a scene; the way back, and the way on to the next scene, are the scene's neighbours:
+   the places of its own year that lie near it — the ground of the town it stands in, the scenes a walk or a ride away — each in
+   its true direction and at its distance. The scene shows them on its horizon under the open sky (field3d/room/index.ts) and
+   lists them in «В это же время». */
+
+/** A neighbour of a scene: a ground (a town, a battlefield) or another scene, how far it is and which way: `bearing` in degrees
+ *  from north clockwise. */
+export interface Neighbour { id: string; title: string; kind: 'ground' | 'scene'; km: number; bearing: number }
+
+const RAD = Math.PI / 180;
+/** The way from one point of the Earth to another: kilometres along the great circle and the bearing it starts on. */
+export function wayTo(from: readonly [number, number], to: readonly [number, number]): { km: number; bearing: number } {
+  const a = from[0] * RAD, b = to[0] * RAD, dl = (to[1] - from[1]) * RAD;
+  const h = Math.sin((b - a) / 2) ** 2 + Math.cos(a) * Math.cos(b) * Math.sin(dl / 2) ** 2;
+  const bearing = Math.atan2(Math.sin(dl) * Math.cos(b), Math.cos(a) * Math.sin(b) - Math.sin(a) * Math.cos(b) * Math.cos(dl)) / RAD;
+  return { km: 2 * 6371.0088 * Math.asin(Math.min(1, Math.sqrt(h))), bearing: (bearing + 360) % 360 };
+}
+
+/** The places one can go on to from a scene: the stops of the switcher of the scene's own year that stand within `reach`
+ *  kilometres of it, the nearest first, `most` at the most. `placeOf` says where a stop stands (a scene's own point, a ground's
+ *  centre). A stop of another year is no neighbour (the way there is through time: the switcher's), nor is the scene itself. */
+export function neighboursOf(route: GroundRoute, routes: readonly GroundRoute[], placeOf: (r: GroundRoute) => readonly [number, number] | undefined,
+  reach = 30, most = 5): Neighbour[] {
+  const here = placeOf(route);
+  if (!here) return [];
+  const out: Neighbour[] = [];
+  for (const r of routes) {
+    if (r.id === route.id || r.year !== route.year) continue;
+    const there = placeOf(r);
+    if (!there) continue;
+    const { km, bearing } = wayTo(here, there);
+    if (km <= reach) out.push({ id: r.id, title: r.title, kind: r.engine === 'room' ? 'scene' : 'ground', km, bearing });
+  }
+  return out.sort((a, b) => a.km - b.km).slice(0, most);
+}
+
+const WINDS = ['к северу', 'к северо-востоку', 'к востоку', 'к юго-востоку', 'к югу', 'к юго-западу', 'к западу', 'к северо-западу'] as const;
+/** Which way a neighbour lies, in words: one of eight winds. */
+export const windOf = (bearing: number): string => WINDS[Math.round((((bearing % 360) + 360) % 360) / 45) % 8]!;
+
+/** A neighbour as a line of a list: «Поклонная гора · 1,0 км к юго-западу». */
+export const neighbourLine = (n: Neighbour): string => `${n.title} · ${doorDistance(n.km * 1000) || 'рядом'} ${windOf(n.bearing)}`;

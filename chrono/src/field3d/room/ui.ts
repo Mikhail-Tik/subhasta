@@ -7,6 +7,7 @@ import { LENSES, LENS_NAMES } from '../../types/sandbox';
 import type { Horizon, SandboxState } from '../../core/sandbox';
 import { eggsFound, questStep } from '../../core/sandbox';
 import { controlsOf } from '../shared/keys';
+import { doorDistance, neighbourLine, type Neighbour } from '../shared/doors';
 import { tie } from '../../ui/format';
 /* the styles travel inside the scene's script: one file fewer in the preview artifact */
 import css from './room.css?inline';
@@ -25,6 +26,8 @@ export interface RoomUiOps {
   fly(): void;
   sound(on: boolean): void;
   quality(q: string): void;
+  /** on to a neighbour of the scene: a town's ground, another scene (the page makes the way there) */
+  go?(id: string): void;
 }
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] => {
@@ -70,7 +73,7 @@ function sourcesOf(scene: RoomScene, line: Sourced): HTMLElement {
 /** A stop of the time machine, for the line of epochs in «В это же время». */
 export interface Stop { id: string; title: string; year: number; place: string }
 
-export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal, ops: RoomUiOps, stops: Stop[] = [], heavy = new Set<string>()) {
+export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal, ops: RoomUiOps, stops: Stop[] = [], heavy = new Set<string>(), near: Neighbour[] = []) {
   const root = el('div', 'rm');
   const style = el('style');
   style.textContent = css;
@@ -174,7 +177,22 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
   const sightRow = el('div', 'rm-sight-row');
   sightRow.append(sightLabel, lower);
   sight.append(sightRow);
-  root.append(sight, head, marks, quest, sheet, toast, coach, bar);
+  /* the scene's neighbours on its horizon (field3d/shared/doors.ts): the ground of its town, the scenes near it — the globe's own
+     mark of a place with something to see, its name and how far it is; a touch goes there. The scene says each frame where each
+     stands in the picture (`nearby`); under a roof, or with a thing held, none is shown. */
+  const nearLayer = el('div', 'rm-near');
+  nearLayer.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:1';
+  const nearMarks = near.map((n) => {
+    const b = button('cg-spot', '', `${n.title}: перейти туда`, () => ops.go?.(n.id));
+    const far = el('em', '', doorDistance(n.km * 1000));
+    far.style.cssText = 'font:500 max(.6rem,9px)/1 var(--mono);font-style:normal;letter-spacing:.14em;color:rgba(242,236,225,.72)';
+    b.append(el('i'), el('span', '', n.title), far);
+    b.dataset.near = n.id;
+    b.hidden = true;
+    nearLayer.append(b);
+    return { b, at: '' };
+  });
+  root.append(sight, head, marks, nearLayer, quest, sheet, toast, coach, bar);
   let shields: { l: number; t: number; r: number; b: number }[] = [], shieldAge = 0;
   /* the bar's height (one row or two) keeps the line of the first seconds just above it */
   if (typeof ResizeObserver === 'function') new ResizeObserver(() => root.style.setProperty('--bar-h', `${bar.offsetHeight}px`)).observe(bar);
@@ -213,6 +231,18 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       for (const s of scene.sametime) {
         const row = el('div', 'rm-same');
         row.append(el('p', 'rm-mono', `${s.date.replace(/^-0*(\d+).*/, '$1 до н. э.')} · ${s.place}`), el('p', '', s.line.text), more(s.line));
+        sheet.append(row);
+      }
+      /* the neighbours: where one can go on from here in the same year — the town's ground, the scenes near by */
+      if (near.length) {
+        sheet.append(el('h3', '', 'Рядом · куда идти дальше'));
+        const row = el('div', 'rm-epochs');
+        for (const n of near) {
+          const a = el('a', 'rm-epoch');
+          a.href = '#ground-' + n.id;
+          a.append(el('b', 'rm-mono', n.kind === 'ground' ? 'земля 1:1' : 'сцена 1:1'), el('span', '', neighbourLine(n)));
+          row.append(a);
+        }
         sheet.append(row);
       }
       /* the line of epochs: every stop of the time machine, oldest first, this one marked; a touch goes there */
@@ -405,6 +435,16 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       sheet.hidden = false;
       sheet.dataset.figure = f.id;
       sheet.append(header('Кто это', () => { delete sheet.dataset.figure; close(); }), el('p', 'rm-cap', f.note.text), more(f.note));
+    },
+    /** where each neighbour stands in the picture this frame, in the order they were given; null — not in the picture */
+    nearby(points: ({ x: number; y: number } | null)[]) {
+      nearMarks.forEach((m, i) => {
+        const p = points[i] ?? null;
+        if (m.b.hidden !== !p) { m.b.hidden = !p; m.b.classList.toggle('cg-spot-on', !!p); }
+        if (!p) return;
+        const at = `translate3d(${p.x}px,${p.y}px,0)`;
+        if (at !== m.at) { m.at = at; m.b.style.transform = at; }
+      });
     },
     /** the touch fell on no one: a figure's card is put away (any other sheet stays) */
     hideFigure() { if (showing === 'figure') { delete sheet.dataset.figure; close(); } },

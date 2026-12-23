@@ -25,6 +25,7 @@ import { createRoomSound } from './sound';
 import { roomUi, type Stop } from './ui';
 import { buildPeople } from './people';
 import { figureAt } from './who';
+import type { Neighbour } from '../shared/doors';
 import { buildShafts, buildSky, buildSkyline, panesOf } from './atmosphere';
 import { buildNooks } from './nooks';
 import { surfaceSize } from './surfaces';
@@ -72,13 +73,13 @@ export const flicker = (t: number): number => 0.82 + 0.1 * Math.sin(t * 9.1) * M
 /** A 1:1 scene on the globe's canvas. A scene that fails while it is being built gives back everything it took from the globe
  *  (field3d/shared/borrow.ts) and takes its listeners off; the failure goes on as a PlaceBuildError, and the page shows the globe
  *  again with a line that says so — never a black screen. */
-export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomScene, onFrame: (calls: number) => void, stops: Stop[] = []) {
+export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomScene, onFrame: (calls: number) => void, stops: Stop[] = [], near: Neighbour[] = []) {
   const loan = borrow(renderer, parent), lifetime = new AbortController();
-  try { return build(parent, renderer, data, onFrame, stops, lifetime); }
+  try { return build(parent, renderer, data, onFrame, stops, lifetime, near); }
   catch (e) { lifetime.abort(); loan.giveBack(); throw placeBuildError(e); }
 }
 
-function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomScene, onFrame: (calls: number) => void, stops: Stop[], lifetime: AbortController) {
+function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomScene, onFrame: (calls: number) => void, stops: Stop[], lifetime: AbortController, near: Neighbour[] = []) {
   const title = document.title;
   document.title = `${data.title} · ${yearLabel(data.year)} | ${PRODUCT_NAME}`;
   const host = document.createElement('section');
@@ -491,7 +492,9 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
       if (sound) void (on ? sound.play() : sound.pause());
     },
     quality(q) { remember(q as Quality); resolution = new Resolution(q as Quality, software, touch); setShadow(); resize(); fabric.paint(surfaceSize(resolution.tier)); outdoors?.paint(surfaceSize(resolution.tier)); },
-  }, stops, heavy);
+    /* on to a neighbour: the page's address changes, and the page makes the way there under its haze (main.ts) */
+    go: (id) => { location.hash = '#ground-' + id; },
+  }, stops, heavy, near);
   ui.setQuality(preference());
   function setShadow() {
     const size = tiers[resolution.tier].shadow;
@@ -641,6 +644,19 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
       points.set(item.id, { x: (p.x * 0.5 + 0.5) * w, y: (-p.y * 0.5 + 0.5) * h, visible, seen, glow: glow(item, state.lens) });
     }
     ui.project(points, hover);
+    /* the neighbours on the horizon: each in its true direction from here (the scene's x is east, its z south), at the eye's own
+       height — under the open sky only, and not while a thing is held or the eye is still on its way down */
+    if (near.length) {
+      const open = spaceOf(state.space).kind !== 'interior' && !holding && !eye.arriving;
+      ui.nearby(near.map((n) => {
+        if (!open) return null;
+        /* a true bearing β is β − north in a scene whose axes are turned from north */
+        const b = (n.bearing - (data.north ?? 0)) * Math.PI / 180;
+        p.set(camera.position.x + Math.sin(b) * 300, camera.position.y + 4, camera.position.z - Math.cos(b) * 300).project(camera);
+        if (!(p.z < 1) || Math.abs(p.x) > 0.86 || p.y > 0.62 || p.y < -0.6) return null;
+        return { x: Math.round((p.x * 0.5 + 0.5) * w), y: Math.round((-p.y * 0.5 + 0.5) * h) };
+      }));
+    }
   }
 
   let warm = false;
