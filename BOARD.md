@@ -2014,7 +2014,7 @@
   `tests/relief.test.ts` и `globe_fine.py --check` зелёные; ядро подключает сцену без других правок.
 
 ### D-27 P1 Запас первого экрана: сцены прибывают (1469 из 1500)
-- status: claimed
+- status: done · `ec6a0eec` (сборка `aa856c49`): первый экран 1469 → 1459 КБ; walk чистый
 - owner: Claude · поток «Скорость и код» · 2026-12-23 UTC
 - branch: `claude/D-27-rows`
 - files: `chrono/src/core/shelves.ts` (`packInventory`, `openInventory`, `cutCartridge`), `chrono/src/core/load.ts` (`openEra`: опись

@@ -18,6 +18,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v91.10 (23 Dec 2026): ChronoGlobe — D-27, the core's chronicle as rows** (Claude, «Скорость и код»; code `ec6a0eec`, docs `aa856c49`).
+  The scenes keep arriving (first screen 1469 KB): the chronicle's 87 events in the core are rows, as the documents and roads are
+  (`EventRow`), and the library of sources (413 pairs of id and shelf) is two lines (`packLibrary`; `core/load.ts` opens either form).
+  Core −10 KB, first screen 1459 KB of 1500. What the page reads is the same (test). Checks: tsc, vitest 1144, pack, walk clean.
 - **v127 (23 Dec 2026): ChronoGlobe — L-31, a town's film opens on the town** (codex-opus; code `4ff46a55`, docs `dfee528b`). Smolensk's film began on a grey
   meadow 7.4 km from its walls, Moscow's on an even haze, Paris's inside a wood. `field3d/citycut.ts bestSide`: the panorama goes round the town at
   the distance the lens takes it in from and takes the side with a river or a height before it, the first minute's sun not ahead, the eye four
