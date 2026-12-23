@@ -18,6 +18,25 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v176 (23 Dec 2026): ChronoGlobe — the frame grows evenly to ten scenes a chapter: Krusenstern sails, Holitsch, Sävar, the Elbe
+  at Dresden, Hanau, Champaubert, Vienna hears of Elba (board N-49, N-50, lane «Ядро 1812 и параллели», Claude).** Code `aefa72c1`,
+  `57f9d3cd`, docs `b3bafbfa`; relief D-37. N-49: Kronstadt, 26 July (7 Aug.) 1803, the Nadezhda and Neva leave on the first Russian voyage
+  round the world, no man lost in three years (Bogdanovich t. 1, pp. 175–179); Holitsch, 23 Nov. (5 Dec.) 1805, Alexander to Francis's
+  envoy before dawn (Mikhailovsky-Danilevsky 1844, pp. 230–231); Sävar, 7 (19) Aug. 1809, the Swedish landing behind Kamensky, «сбросим
+  ранцы и пойдем в Россию через Лапландские горы» (M.-D., Finnish war 1841, pp. 466–476) — in place of Oravais, whose 3,400 km hop
+  from Bailén the camera cannot fly. Voices: Farington's Chelsea and Greathead (diary v. 2, pp. 128–129, 136); Bonaparte at Sedan
+  offering the United Irishmen 25,000 men (Correspondance t. 8, № 6994, p. 450); Zelter before Erfurt; Wellesley at Deleytosa, «a
+  starving army is actually worse than none» (Dispatches v. 5, 1838, p. 15); Napoleon on Walcheren, «des 15,000 Anglais… il n'en
+  restera pas 1,500» (t. 19, № 15666, pp. 349–350). N-50: Miloradovich's rearguard burning the Dresden bridges, a Schlisselburg
+  battalion swimming the Elbe, 25 Apr. (7 May) 1813 (Bogdanovich t. 4, p. 55); Hanau, 18 (30) Oct. 1813, Napoleon and Drouot under
+  grapeshot, Chernyshev on the flank (pp. 313–316); Champaubert, 29 Jan. (10 Feb.) 1814, Olsufiev's 3,690 without cavalry, «вас было,
+  по меньшей мере, 18,000» (pp. 380–383); Vienna, 23 Feb. (7 March) 1815, Alexander offering Francis «себя и свои армии» (t. 5, p. 50);
+  voice: Niles' Weekly Register, 18 Feb. 1815, «Who would not be an American?». Every page checked on its image. Fourteen prints:
+  LoC (Krusenstern's atlas of 1813, Gros/Delannoy), Rijksmuseum (Krusenstern, Alexander I by Canu), Brown (Swedish troops 1807 and
+  1809, the Dresden interim bridge burnt by the Russians 8 May 1813, Cossacks at Blasewitz, Hanau ×2, Charlet's «Le drapeau défendu»,
+  Troyes 1814, Campe's «Der Congress», Vernet's return from Elba). era.test 167 scenes, 94 frame events; lesson stop «Русские в Париже»
+  is scene 6 of «Париж»; hardening.test tries «back» just past the clock's restart margin (0.004 of the film ≈ 10 s now). Checks: tsc,
+  vitest 1728, pack, measure; walk clean on the base before P-7.
 - **v175 (23 Dec 2026): ChronoGlobe — P-7, the commanders on the field are the men of the 1:1 scenes** (Claude, «Портреты»; code `1b3a1a60`, docs `cf82d7ae`).
   A commander on the ground (`field3d/persons.ts`) now takes his height, his build, the colour of his hair, a bald crown, a beard and a moustache and the breadth of
   his face from his likeness record (`room/likeness.ts`), so that Kutuzov at Gorki is the stout bald man of Fili and Barclay the tall lean one; the uniform stays his
