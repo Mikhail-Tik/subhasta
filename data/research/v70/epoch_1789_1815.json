@@ -775,6 +775,15 @@
    "url": "https://archive.org/details/bub_gb_JSpCTsArELoC",
    "host": "facsimile",
    "note": "Постраничная копия (оцифровка Google) в Internet Archive. Дата и место письма — на полях страницы. Курсив выдержек — так в издании."
+  },
+  "vorontsov-archive-1876-kn8": {
+   "source_type": "memoir",
+   "author_or_institution": "Ф. В. Ростопчин; изд. П. И. Бартенев",
+   "title": "Архив князя Воронцова. Кн. 8: Бумаги графа Семена Романовича Воронцова, ч. 1 (письма графа Ф. В. Ростопчина к графу С. Р. Воронцову). М.: Типография Грачева и К°, 1876",
+   "year": 1876,
+   "url": "https://archive.org/details/arhivknjazjavorontsovakn8bumagigrafas81",
+   "host": "facsimile",
+   "note": "Постраничная копия в Internet Archive. Письма из России датированы по старому стилю; письма без места писаны из Петербурга (примечание П. Б. к оглавлению, с. XI). Русские письма — в дореформенной орфографии; в выдержках она модернизирована (ъ, ѣ, і сняты, приставки по нынешнему правописанию), пунктуация издания сохранена. Французские письма — по изданию."
   }
  },
  "beats": [
@@ -6178,6 +6187,156 @@
    "evidence": "documented",
    "kind": "witness",
    "form": "letter"
+  },
+  {
+   "id": "rostopchin-suvorov-called-1799",
+   "date_ns": "1799-02-20",
+   "people": [
+    "rostopchin",
+    "suvorov",
+    "paul-i"
+   ],
+   "headline": "Петербург: Суворова зовут командовать в Италию",
+   "context": "9 (20) февраля 1799 года, Петербург. Ф. В. Ростопчин пишет графу С. Р. Воронцову, послу в Лондоне, что обещает теперь сообщать ему новости раз в неделю. Первая — о Суворове; с армией в Италию волонтёром едет и великий князь Константин.",
+   "excerpt": {
+    "text": "Император Римский просил у Государя для командования армиею в Италии фельдмаршала Суворова. За ним послан был адъютант с письмом, и старик сего утра приехал, чувствуя, сколь лестно в конце жизни быть призвану и признану за способного генерала для восстановления упадшего духа и побед над Французами.",
+    "lang": "ru",
+    "speaker": "Ф. В. Ростопчин",
+    "addressee": "С. Р. Воронцов"
+   },
+   "citation_detail": "№ 32, с. 192: «9-го Февраля 1799»; места в письме нет — по примечанию П. Б. к оглавлению (с. XI) такие письма писаны из С.-Петербурга.",
+   "place": {
+    "name": "Санкт-Петербург",
+    "lat": 59.94,
+    "lng": 30.31
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (лист n209 — с. 192; оглавление — лист n12): дата и выдержка совпали."
+   },
+   "date_precision": "day",
+   "flag": "V",
+   "evidence": "documented",
+   "kind": "witness",
+   "form": "letter",
+   "region": "petersburg",
+   "chapter": "roots",
+   "lens": "geopolitics",
+   "source": "vorontsov-archive-1876-kn8"
+  },
+  {
+   "id": "rostopchin-thugut-assaults-1799",
+   "date_ns": "1799-06-01",
+   "people": [
+    "rostopchin",
+    "suvorov"
+   ],
+   "headline": "Павловск: «солдаты идут на штурм, как на горы в масленицу»",
+   "context": "21 мая (1 июня) 1799 года, Павловск. Ростопчин пересылает С. Р. Воронцову в Лондон реляцию Суворова и пишет, что в Вене министр барон Тугут недоволен: Суворов не берёт штурмом Мантую, Тортону и Александрию.",
+   "excerpt": {
+    "text": "En Italie le baron Thugut trouve mauvais que le c-te Souvorow ne prenne pas d’assaut Mantoue, Tortone, Alexandrie etc. Il sait que nos soldats vont à l’assaut comme aux montagnes pendant le carnaval; mais il n’est pas indifférent qu’on en tue des milliers. La guerre va supérieurement bien dans ce pays",
+    "lang": "fr",
+    "speaker": "Ф. В. Ростопчин",
+    "addressee": "С. Р. Воронцов",
+    "translation": "В Италии барон Тугут находит дурным, что граф Суворов не берёт штурмом Мантую, Тортону, Александрию и прочее. Он знает, что наши солдаты идут на штурм, как на катальные горы в масленицу; но не всё равно, что их убивают тысячами. Война в той стране идёт превосходно",
+    "translator": "перевод редакции"
+   },
+   "citation_detail": "№ 44, с. 213–214: «Du 21 Mai 1799. Pawlovsky.»; выдержка — с. 214.",
+   "place": {
+    "name": "Павловск",
+    "lat": 59.6863,
+    "lng": 30.429
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (листы n230–n231, колонтитул «214»): дата, место и выдержка совпали."
+   },
+   "date_precision": "day",
+   "flag": "V",
+   "evidence": "documented",
+   "kind": "witness",
+   "form": "letter",
+   "region": "petersburg",
+   "chapter": "roots",
+   "lens": "geopolitics",
+   "source": "vorontsov-archive-1876-kn8"
+  },
+  {
+   "id": "rostopchin-korsakov-fear-1799",
+   "date_ns": "1799-10-04",
+   "people": [
+    "rostopchin",
+    "suvorov"
+   ],
+   "headline": "Гатчина: Ростопчин боится за корпус Корсакова",
+   "context": "23 сентября (4 октября) 1799 года, Гатчина. Ростопчин пишет С. Р. Воронцову в Лондон: эрцгерцог Карл увёл австрийскую армию из Швейцарии, и Суворову велено действовать там одному.",
+   "excerpt": {
+    "text": "Vous verrez par la copie des ordres envoyés au prince maréchal qu’il doit agir seul, en Suisse, en France, si les esprits s’y remontent de nouveau. Mais avant que notre vieux héros y arrive, je crains que Massena ne tombe sur le corps de Korsacow. Il a 33 m. hommes de troupes superbes; mais l’ennemi en a le double…",
+    "lang": "fr",
+    "speaker": "Ф. В. Ростопчин",
+    "addressee": "С. Р. Воронцов",
+    "translation": "Из копии приказов, посланных князю-фельдмаршалу, вы увидите, что ему велено действовать одному — в Швейцарии, во Франции, если умы там снова поднимутся. Но прежде чем наш старый герой туда придёт, боюсь, как бы Массена не обрушился на корпус Корсакова. У того 33 тысячи превосходного войска, но у неприятеля вдвое больше…",
+    "translator": "перевод редакции"
+   },
+   "citation_detail": "№ 54, с. 240–241: «Du 23 Sept. 1799. Gatshino.»; об уходе эрцгерцога из Швейцарии — с. 240; выдержка — с. 241.",
+   "place": {
+    "name": "Гатчина",
+    "lat": 59.5764,
+    "lng": 30.1283
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (листы n257–n258, колонтитул «241»): дата, место и выдержка совпали."
+   },
+   "date_precision": "day",
+   "flag": "V",
+   "evidence": "documented",
+   "kind": "witness",
+   "form": "letter",
+   "region": "petersburg",
+   "chapter": "roots",
+   "lens": "geopolitics",
+   "source": "vorontsov-archive-1876-kn8"
+  },
+  {
+   "id": "napoleon-austerlitz-orphans-1805",
+   "chapter": "austerlitz",
+   "region": "army",
+   "lens": "everyday",
+   "kind": "official",
+   "form": "order",
+   "source": "napoleon-corr-t11",
+   "date_ns": "1805-12-07",
+   "people": [
+    "napoleon"
+   ],
+   "headline": "Аустерлиц: Наполеон усыновляет детей павших",
+   "context": "7 декабря 1805 года, императорский лагерь при Аустерлице. Наполеон подписывает два декрета подряд: вдовам павших — пожизненные пенсии, от 6000 франков генеральским до 200 солдатским, а их детей он усыновляет.",
+   "excerpt": {
+    "text": "Nous adoptons tous les enfants des généraux, officiers et soldats français morts à la bataille d’Austerlitz. … les garçons dans notre palais impérial de Rambouillet, et les filles dans notre palais impérial de Saint-Germain. … Indépendamment de leurs noms de baptême et de famille, ils auront le droit d’y joindre celui de Napoléon.",
+    "lang": "fr",
+    "speaker": "Наполеон I",
+    "translation": "Мы усыновляем всех детей генералов, офицеров и солдат-французов, павших в битве при Аустерлице. … мальчиков — в нашем императорском дворце в Рамбуйе, девочек — в нашем императорском дворце в Сен-Жермене. … Сверх своих имён и фамилий они будут вправе прибавить к ним имя Наполеон.",
+    "translator": "перевод редакции"
+   },
+   "citation_detail": "№ 9552, декрет, «Camp impérial d’Austerlitz, 16 frimaire an XIV (7 décembre 1805)», ст. 1–3, с. 465; о пенсиях вдовам — № 9551 того же дня, ст. 1, с. 465; оба декрета велено объявить в приказе по армии (ст. 2 и 4).",
+   "place": {
+    "name": "Аустерлиц",
+    "lat": 49.153,
+    "lng": 16.876,
+    "modern": "Славков-у-Брна"
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (лист n474, колонтитул «465»): даты декретов, суммы пенсий и выдержка совпали."
+   },
+   "date_precision": "day",
+   "flag": "V",
+   "evidence": "documented"
   }
  ]
 }
