@@ -144,7 +144,9 @@
   на ней; у сцены без своей картины кнопки нет; снимки на 1920 и 390.
 
 ### A-11 P1 Телефон: переключатель мест лежит на заголовке сцены 1:1
-- status: open
+- status: claimed
+- owner: Claude · поток «Вид ChronoGlobe на большом экране» · 2026-12-23 UTC
+- branch: `claude/A-11-phone-switch`
 - files: `chrono/src/ui/groundSwitcher.ts` и его стили; `field3d/room/room.css` (`.rm-head`, полоса F — по согласованию)
 - evidence: 390×844, сцена «Кронштадт: вокруг света»: кнопка «1:1 · Кронштадт: вокруг света · 1803 ▾» закрывает вторую строку
   заголовка «Кронштадтский рейд: „Надежда“ и „Нева“ ухо…» (проход codex-fable 23 дек, `main` `9a1ea90`). В `room.css` для телефона
@@ -186,7 +188,7 @@
 - accept: пока открыт лист справа, карточка места уступает ему (сворачивается или уходит влево); после закрытия возвращается.
 
 ### A-15 P1 Имена людей на глобусе: не «II» вместо «Николай II»; древко верхнего флажка не режет нижний
-- status: claimed
+- status: done · 69852215 (docs abbe840b)
 - owner: Claude · поток «Вид ChronoGlobe на большом экране» · 2026-12-23 UTC
 - branch: `claude/A-15-names-staffs`
 - files: `chrono/src/globe/figures.ts` (короткое имя метки), `chrono/src/globe/pins.ts` (порядок флажков), новый тест `chrono/tests/mark-names.test.ts`
