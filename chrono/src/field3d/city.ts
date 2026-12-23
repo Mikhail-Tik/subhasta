@@ -325,6 +325,18 @@ export class City {
       if ((b.kind !== 'rows' && b.kind !== 'hall') || Math.hypot(b.x - seat.x, b.z - seat.z) > 12) continue;
       const p = b.poly?.length === 4 ? b.poly : null, c = Math.cos(b.yaw), sn = Math.sin(b.yaw);
       const e = p ? { x: p[1]!.x - p[0]!.x, z: p[1]!.z - p[0]!.z } : { x: c * b.l, z: sn * b.l }, w = Math.hypot(e.x, e.z), d = p ? Math.hypot(p[2]!.x - p[1]!.x, p[2]!.z - p[1]!.z) : b.w;
+      /* B-37: a town of rows burns line by line, each on its own roof: no flame stands over a lane or a passage */
+      const town = b.arcade && p ? rowLines(p, b.h) : null;
+      if (town) {
+        for (const r of town.lines) {
+          const cx = r.ox + r.ux * r.len / 2 + r.nx * ROW_DEPTH / 2, cz = r.oz + r.uz * r.len / 2 + r.nz * ROW_DEPTH / 2;
+          const quad: XZ[] = [{ x: r.ox, z: r.oz }, { x: r.ox + r.ux * r.len, z: r.oz + r.uz * r.len },
+            { x: r.ox + r.ux * r.len + r.nx * ROW_DEPTH, z: r.oz + r.uz * r.len + r.nz * ROW_DEPTH }, { x: r.ox + r.nx * ROW_DEPTH, z: r.oz + r.nz * ROW_DEPTH }];
+          this.roofs.push({ x: cx, z: cz, y: this.floor(cx, cz, Math.max(r.len, ROW_DEPTH) / 2), top: town.H + 0.6, rise: ROW_DEPTH * 0.18, ux: r.ux, uz: r.uz,
+            w: r.len * 0.92, d: ROW_DEPTH * 0.92, wood: false, burn: seat.from, seat, long: true, quad });
+        }
+        continue;
+      }
       this.roofs.push({ x: b.x, z: b.z, y: g.heightAt(b.x, b.z), top: b.h + 0.6, rise: p && !(b.arcade && Math.min(w, d) > 30) ? b.h * 0.22 : 0, ux: e.x / w, uz: e.z / w, w: w * 0.92, d: d * 0.92, wood: false, burn: seat.from, seat, long: true, ...(p ? { quad: p } : {}) });
     }
     for (const w of m.walls) {
@@ -487,23 +499,18 @@ export class City {
     const L = Math.hypot(p1.x - p0.x, p1.z - p0.z), ux = (p1.x - p0.x) / L, uz = (p1.z - p0.z) / L;
     let nx = p3.x - p0.x, nz = p3.z - p0.z;
     const D = Math.hypot(nx, nz); nx /= D; nz /= D;
-    const H = Math.max(7, h);
-    if (D <= 30) {
+    const town = rowLines(poly, h);
+    if (!town) {
+      const H = Math.max(7, h);
       const f = new Frame(p0.x, p0.z, ux, uz, nx, nz, this.floor(p0.x + ux * L / 2 + nx * D / 2, p0.z + uz * L / 2 + nz * D / 2, Math.max(L, D) / 2));
       arcadeBlock(geo, f, L, D, H, WALLS[6]!, ROOFS[0]!, true);
       return false;
     }
-    const k = Math.max(2, Math.round((D + 8) / 20)), lane = (D - k * 12) / (k - 1), pass = 7;
-    const cuts = [0, L / 3 - pass / 2, L / 3 + pass / 2, (2 * L) / 3 - pass / 2, (2 * L) / 3 + pass / 2, L];
-    for (let i = 0; i < k; i++) {
-      const s = i * (12 + lane), outer = i === 0 || i === k - 1;
-      for (let q = 0; q < cuts.length; q += 2) {
-        const t0 = cuts[q]!, t1 = cuts[q + 1]!, ox = p0.x + ux * t0 + nx * s, oz = p0.z + uz * t0 + nz * s;
-        const f = new Frame(ox, oz, ux, uz, nx, nz, this.floor(ox + ux * (t1 - t0) / 2 + nx * 6, oz + uz * (t1 - t0) / 2 + nz * 6, Math.max(t1 - t0, 12) / 2));
-        arcadeBlock(geo, f, t1 - t0, 12, H, outer ? WALLS[6]! : WALLS[(i + q) % 3]!, ROOFS[outer ? 0 : 2]!, true);
-        this.addBox(f, t1 - t0, 12, H + 2, card);
-        this.stats.rows++;
-      }
+    for (const r of town.lines) {
+      const f = new Frame(r.ox, r.oz, r.ux, r.uz, r.nx, r.nz, this.floor(r.ox + r.ux * r.len / 2 + r.nx * ROW_DEPTH / 2, r.oz + r.uz * r.len / 2 + r.nz * ROW_DEPTH / 2, Math.max(r.len, ROW_DEPTH) / 2));
+      arcadeBlock(geo, f, r.len, ROW_DEPTH, town.H, r.outer ? WALLS[6]! : WALLS[r.tone % 3]!, ROOFS[r.outer ? 0 : 2]!, true);
+      this.addBox(f, r.len, ROW_DEPTH, town.H + 2, card);
+      this.stats.rows++;
     }
     return true;
   }
@@ -1605,6 +1612,34 @@ function awning(geo: Geo, F: Frame, L: number, seed: number): void {
 }
 
 /** Two storeys of shops: an arcade below (arches on piers), windows above, a cornice and an iron roof; arcades on the back too. */
+/** the depth of a line of the rows' shops, metres (reconstruction, B-29) */
+const ROW_DEPTH = 12;
+/** One line of a rows town: its corner on the outline, its run along the long side and its depth across, the long side's and the
+ *  depth's unit vectors; `outer` — a façade of the town; `tone` — the walls' turn inside it. */
+export interface RowLine { ox: number; oz: number; len: number; ux: number; uz: number; nx: number; nz: number; outer: boolean; tone: number }
+/** The lines of a deep rows outline (B-29): lines of shops ROW_DEPTH deep along the long side, lanes between them, and two passages
+ *  7 m broad across every line; null for a narrow outline (30 m and under), which is one arcade. Shared by the drawing, the walls
+ *  one walks along and the fire (B-37), so that the fire burns where the roofs are. */
+export function rowLines(poly: readonly XZ[], h: number): { H: number; lines: RowLine[] } | null {
+  const [a, b, c, d] = poly as [XZ, XZ, XZ, XZ];
+  const l1 = Math.hypot(b.x - a.x, b.z - a.z), l2 = Math.hypot(c.x - b.x, c.z - b.z);
+  const [p0, p1, p3] = l1 >= l2 ? [a, b, d] : [b, c, a];
+  const L = Math.hypot(p1.x - p0.x, p1.z - p0.z), ux = (p1.x - p0.x) / L, uz = (p1.z - p0.z) / L;
+  let nx = p3.x - p0.x, nz = p3.z - p0.z;
+  const D = Math.hypot(nx, nz); nx /= D; nz /= D;
+  if (D <= 30) return null;
+  const k = Math.max(2, Math.round((D + 8) / 20)), lane = (D - k * ROW_DEPTH) / (k - 1), pass = 7;
+  const cuts = [0, L / 3 - pass / 2, L / 3 + pass / 2, (2 * L) / 3 - pass / 2, (2 * L) / 3 + pass / 2, L], lines: RowLine[] = [];
+  for (let i = 0; i < k; i++) {
+    const s = i * (ROW_DEPTH + lane), outer = i === 0 || i === k - 1;
+    for (let q = 0; q < cuts.length; q += 2) {
+      const t0 = cuts[q]!, t1 = cuts[q + 1]!;
+      lines.push({ ox: p0.x + ux * t0 + nx * s, oz: p0.z + uz * t0 + nz * s, len: t1 - t0, ux, uz, nx, nz, outer, tone: i + q });
+    }
+  }
+  return { H: Math.max(7, h), lines };
+}
+
 function arcadeBlock(geo: Geo, F: Frame, L: number, D: number, H: number, wall: RGB, roof: RGB, full: boolean): void {
   box(geo, F, 0, L, 0, D, -1.4, 0.3, PLINTH, 3);
   box(geo, F, 0, L, 0, D, 0.3, H, wall, 3, false);

@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { GROUNDS } from '../src/data/eras';
 import { Blaze, LIGHTS, seatAt } from '../src/field3d/blaze';
-import { City } from '../src/field3d/city';
+import { City, rowLines } from '../src/field3d/city';
 import { airUniforms } from '../src/field3d/common';
 import { Ground, readGrounds } from '../src/field3d/ground';
 import { readPlan } from '../src/field3d/plan1812';
@@ -27,9 +27,24 @@ describe('the fire of a town', () => {
       expect(Math.hypot(r.x - r.seat.x, r.z - r.seat.z)).toBeLessThan(r.seat.r * 1.1 + 20);
       expect(r.burn).toBeGreaterThanOrEqual(r.seat.from);
     }
+    /* B-37: the register's rows are a town of lines (B-29), and each line burns on its own roof */
     const rows = city.roofs.filter((r) => r.long);
-    expect(rows).toHaveLength(1);
-    expect(rows[0]!.seat).toBe(plan.blazes[0]);
+    expect(rows.length).toBeGreaterThan(3);
+    for (const r of rows) { expect(r.seat).toBe(plan.blazes[0]); expect(r.quad).toHaveLength(4); }
+  });
+  it('sets the rows\' flames on the lines\' roofs, none over a lane or a passage (B-37)', () => {
+    /* the lines as the drawing lays them out, from the register's own outline */
+    const lines = plan.masonry!.buildings.filter((m) => m.arcade && m.poly?.length === 4).flatMap((m) => rowLines(m.poly!, m.h)?.lines ?? [])
+      .map((r) => [{ x: r.ox, z: r.oz }, { x: r.ox + r.ux * r.len, z: r.oz + r.uz * r.len }, { x: r.ox + r.ux * r.len + r.nx * 12, z: r.oz + r.uz * r.len + r.nz * 12 }, { x: r.ox + r.nx * 12, z: r.oz + r.nz * 12 }]);
+    expect(lines.length).toBeGreaterThan(3);
+    const b = made(), p = b.mesh.geometry.getAttribute('aPlace'), rows = city.roofs.filter((r) => r.long);
+    const inside = (x: number, z: number, q: readonly { x: number; z: number }[]): boolean => q.every((a, i) => {
+      const c = q[(i + 1) % 4]!; return (c.x - a.x) * (z - a.z) - (c.z - a.z) * (x - a.x) >= -1e-6;
+    }) || q.every((a, i) => { const c = q[(i + 1) % 4]!; return (c.x - a.x) * (z - a.z) - (c.z - a.z) * (x - a.x) <= 1e-6; });
+    let n = 0;
+    for (let i = 0; i < p.count; i++) if (p.getW(i) === 4) { n++; expect(lines.some((q) => inside(p.getX(i), p.getZ(i), q))).toBe(true); }
+    expect(n).toBeGreaterThan(rows.length * 2);
+    b.dispose();
   });
   it('sets the flames on the roofs, not on the ground inside the houses', () => {
     const b = made(), p = b.mesh.geometry.getAttribute('aPlace'), o = b.mesh.geometry.getAttribute('aOwn');
@@ -42,9 +57,9 @@ describe('the fire of a town', () => {
     const a = made(), b = made();
     expect([...a.mesh.geometry.getAttribute('aPlace').array]).toEqual([...b.mesh.geometry.getAttribute('aPlace').array]);
     expect((a.mesh.geometry as THREE.InstancedBufferGeometry).instanceCount).toBeLessThan(96 * 30 + 9000 + 3000);
-    const some = new Blaze(g, plan.blazes), list = city.roofs.slice(0, 5);
+    const houses = city.roofs.filter((r) => !r.long), some = new Blaze(g, plan.blazes), list = houses.slice(0, 5);
     some.on(list); some.update(0, 1, 0); const few = kinds(some).get(3)!;
-    list.push(...city.roofs.slice(5, 40)); some.update(0, 1, 0);
+    list.push(...houses.slice(5, 40)); some.update(0, 1, 0);
     expect(kinds(some).get(3)!).toBeGreaterThan(few);
     a.dispose(); b.dispose(); some.dispose();
   });
