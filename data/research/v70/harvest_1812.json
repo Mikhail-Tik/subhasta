@@ -6863,5 +6863,56 @@
     "ru": "Возвращение Наполеона с Эльбы, акварель с подписью «J. Vernet»"
    }
   }
+ },
+ {
+  "for": [
+   "frame-ney-dnieper-ice-1812"
+  ],
+  "pic": {
+   "key": "brown-239927-trauriges-bild-retirade-campe-1812",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:239927/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Campe, Friedrich, 1777-1846 (artist)",
+   "year": 1812,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:239927/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1319,
+   "w0": 3000,
+   "h0": 2474,
+   "date": "1812",
+   "title": "Trauriges Bild der Französischen Retirade von Moscau ...",
+   "cap": {
+    "en": "A sad picture of the French retreat from Moscow, a plate published by Campe, 1812",
+    "ru": "«Печальная картина французского отступления из Москвы», лист из издания Кампе, 1812"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-ney-dnieper-ice-1812"
+  ],
+  "pic": {
+   "key": "brown-248478-marshal-ney-mezzotint",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:248478/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:248478/full/full/0/default.jpg",
+   "w": 1101,
+   "h": 1600,
+   "w0": 2065,
+   "h0": 3000,
+   "title": "Marshal Ney",
+   "cap": {
+    "en": "Marshal Ney leading a charge, mezzotint",
+    "ru": "Маршал Ней ведёт атаку, меццо-тинто"
+   }
+  }
  }
 ]

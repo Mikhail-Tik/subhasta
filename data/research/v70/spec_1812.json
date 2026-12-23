@@ -4314,5 +4314,35 @@
   "date": "1815",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "Napoleon on deck with his followers, sailing from Elba."
+ },
+ {
+  "key": "brown-239927-trauriges-bild-retirade-campe-1812",
+  "src": "brown:239927",
+  "for": [
+   "frame-ney-dnieper-ice-1812"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "A sad picture of the French retreat from Moscow, a plate published by Campe, 1812",
+   "ru": "«Печальная картина французского отступления из Москвы», лист из издания Кампе, 1812"
+  },
+  "date": "1812",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Soldiers at a fire in the snow while Cossacks fall on the stragglers: Ney's men left fires burning and slipped away to the Dnieper."
+ },
+ {
+  "key": "brown-248478-marshal-ney-mezzotint",
+  "src": "brown:248478",
+  "for": [
+   "frame-ney-dnieper-ice-1812"
+  ],
+  "score": 1,
+  "cap": {
+   "en": "Marshal Ney leading a charge, mezzotint",
+   "ru": "Маршал Ней ведёт атаку, меццо-тинто"
+  },
+  "date": "",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Ney, who led the rearguard across the ice."
  }
 ]

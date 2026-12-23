@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 321,
-  "open": 321,
+  "pictures": 323,
+  "open": 323,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 181
+  "original_at_least_2000px": 183
  },
  "pictures": [
   {
@@ -2294,6 +2294,27 @@
    "status": "open"
   },
   {
+   "key": "brown-239927-trauriges-bild-retirade-campe-1812",
+   "file": "data/research/v35/pictures/brown-239927-trauriges-bild-retirade-campe-1812.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-ney-dnieper-ice-1812"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:239927/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:239927/full/full/0/default.jpg",
+   "title": "Trauriges Bild der Französischen Retirade von Moscau ...",
+   "author": "Campe, Friedrich, 1777-1846 (artist)",
+   "year": 1812,
+   "w0": 3000,
+   "h0": 2474,
+   "use": "website",
+   "w": 1600,
+   "h": 1319,
+   "kb": 473,
+   "status": "open"
+  },
+  {
    "key": "brown-239930-schlacht-bei-lutzen-2-may-1813",
    "file": "data/research/v35/pictures/brown-239930-schlacht-bei-lutzen-2-may-1813.jpg",
    "used": [
@@ -3103,6 +3124,25 @@
    "w": 1600,
    "h": 1242,
    "kb": 422,
+   "status": "open"
+  },
+  {
+   "key": "brown-248478-marshal-ney-mezzotint",
+   "file": "data/research/v35/pictures/brown-248478-marshal-ney-mezzotint.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-ney-dnieper-ice-1812"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:248478/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:248478/full/full/0/default.jpg",
+   "title": "Marshal Ney",
+   "w0": 2065,
+   "h0": 3000,
+   "use": "website",
+   "w": 1101,
+   "h": 1600,
+   "kb": 300,
    "status": "open"
   },
   {
