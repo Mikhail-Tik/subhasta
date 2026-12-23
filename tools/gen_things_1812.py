@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""tools/gen_things_1812.py — the things of the grounds of the 1812 cartridge (schema 2.7, `fieldThings`).
+
+    python3 -I tools/gen_things_1812.py
+
+Reads the research records data/research/v82/field_things_*.json (one file a ground) and the cartridge's own files
+(chrono/src/data/eras/1812/battles.generated.json, equipment.generated.json and its libraries) and writes
+chrono/src/data/eras/1812/things.generated.json. A generated file is never edited by hand.
+
+A thing adds no fact (the author's word of 23 Dec 2026: «Предметы бери по источникам»):
+  what it is     its words cite the shelf's record of the same thing (`equipment`): the first citation must name a source that
+                 record itself stands on; a further citation must be marked V in the research record;
+  where it lies  an anchor the cartridge already has — a landmark of the field (`feature`), a unit's place at an hour (`unit`,
+                 `time`) or both — and an offset from it in metres east and north. The anchor's own provenance is copied here
+                 (`placedBy`), never retyped; a page the research adds (`more`) follows it;
+  how sure       that the thing lay on this very spot no source says: `evidence` is «reconstruction» unless the record says
+                 otherwise, and `placed` tells the ground of the choice.
+The generator stops on a thing whose record, anchor or source is not there, and on a caption longer than a first layer may be."""
+import glob, json, math, os, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ERA = os.path.join(ROOT, 'chrono', 'src', 'data', 'eras', '1812')
+RESEARCH = os.path.join(ROOT, 'data', 'research', 'v82')
+def load(path):
+    with open(path, encoding='utf-8') as f: return json.load(f)
+
+battles = {b['id']: b for b in load(os.path.join(ERA, 'battles.generated.json'))}
+kit = {e['id']: e for e in load(os.path.join(ERA, 'equipment.generated.json'))}
+library = set()
+for name in sorted(os.listdir(ERA)):
+    if name.startswith('sources') or name.endswith('sources.generated.json'):
+        library |= {s['id'] for s in load(os.path.join(ERA, name)) if isinstance(s, dict) and 'id' in s}
+
+def stop(msg): sys.exit('gen_things_1812: ' + msg)
+def prov(p, where):
+    if p['sourceId'] not in library: stop(f"{where}: нет записи источника «{p['sourceId']}» в библиотеке картриджа")
+    if p['certainty'] not in ('V', 'S'): stop(f"{where}: отметка «{p['certainty']}» в выпуск не идёт")
+    return {'sourceId': p['sourceId'], 'citationDetail': p['citationDetail'], 'certainty': p['certainty']}
+
+out, seen = [], set()
+for path in sorted(glob.glob(os.path.join(RESEARCH, 'field_things_*.json'))):
+    rec = load(path)
+    b = battles.get(rec['ground']) or stop(f"{path}: нет сражения «{rec['ground']}»")
+    features = {f['id']: f for f in b['features']}
+    units = {u['id']: u for u in b['units']}
+    for t in rec['things']:
+        at = f"вещь «{t['id']}»"
+        if t['id'] in seen: stop(f'{at}: повторяется')
+        seen.add(t['id'])
+        e = kit.get(t['equipment']) or stop(f"{at}: нет записи полки «{t['equipment']}»")
+        own = {e['provenance']['sourceId']} | {s['provenance']['sourceId'] for s in e['specs']}
+        cites = [prov(p, at) for p in t['cite']]
+        if cites[0]['sourceId'] not in own: stop(f"{at}: первая ссылка не из записи полки «{t['equipment']}»")
+        for p in cites[1:]:
+            if p['sourceId'] not in own and p['certainty'] != 'V': stop(f'{at}: вторая ссылка вне записи полки должна быть сверена (V)')
+        # the anchor: a landmark, a unit's place at an hour, or both (the landmark gives the point)
+        a, placed_by, near, point = t['anchor'], [], None, None
+        if 'feature' in a:
+            f = features.get(a['feature']) or stop(f"{at}: нет ориентира «{a['feature']}»")
+            if 'point' not in f: stop(f"{at}: у ориентира «{a['feature']}» нет точки")
+            point, near = f['point'], f['name']
+            placed_by.append(prov(f['provenance'], at))
+        if 'unit' in a:
+            u = units.get(a['unit']) or stop(f"{at}: нет части «{a['unit']}»")
+            pos = next((p for p in u['positions'] if p['time'] == a['time']), None) or stop(f"{at}: у части «{a['unit']}» нет места на {a['time']}")
+            if point is None: point, near = pos['coord'], u['name']
+            placed_by.append(prov(pos['provenance'], at))
+        if point is None: stop(f'{at}: нет привязки')
+        placed_by += [prov(p, at) for p in t.get('more', [])]
+        east, north = t.get('offset', [0, 0])
+        lat = point['lat'] + north / 111320.0
+        lng = point['lng'] + east / (111320.0 * math.cos(math.radians(point['lat'])))
+        for key, most in (('caption', 140), ('detail', 600), ('placed', 400)):
+            if key in t and len(t[key]) > most: stop(f'{at}: «{key}» длиннее {most} знаков ({len(t[key])})')
+        thing = {'id': t['id'], 'battleId': b['id'], 'name': t['name'], 'shape': t['shape']}
+        if 'feel' in t: thing['feel'] = t['feel']
+        thing['at'] = {'lat': round(lat, 6), 'lng': round(lng, 6)}
+        if t.get('turn'): thing['turn'] = t['turn']
+        thing.update({'near': near, 'placed': t['placed'], 'placedBy': placed_by, 'evidence': t.get('evidence', 'reconstruction'),
+                      'equipmentId': t['equipment'], 'caption': t['caption']})
+        if 'detail' in t: thing['detail'] = t['detail']
+        thing['provenance'] = cites
+        if 'action' in t: thing['action'] = {k: t['action'][k] for k in ('label', 'undo', 'text')}
+        out.append(thing)
+
+with open(os.path.join(ERA, 'things.generated.json'), 'w', encoding='utf-8') as f:
+    json.dump(out, f, ensure_ascii=False, indent=1)
+    f.write('\n')
+by = {}
+for t in out: by[t['battleId']] = by.get(t['battleId'], 0) + 1
+print('things.generated.json:', len(out), 'вещей —', ', '.join(f'{k}: {v}' for k, v in by.items()))

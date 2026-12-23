@@ -1,0 +1,125 @@
+/* Схема 2.7 (F-4, 23 декабря 2026, по решению автора проекта: «Да, вводим предметы поля в схему картриджа, начни с Бородина.
+   Предметы бери по источникам, ничего прежнего не убирай»): вещи на земле сражений — `fieldThings`. */
+import { describe, expect, it } from 'vitest';
+import { era1812 as era } from '../src/data/eras/1812';
+import { checkEra } from '../src/core/validate';
+import { loadEra } from '../src/core/load';
+import { SHELVES, cutCartridge } from '../src/core/shelves';
+import { SHAPES, FEEL } from '../src/field3d/room/props';
+import type { FieldThing, SynchronyCartridge } from '../src/types/chronoglobe';
+
+const era1812 = era as unknown as SynchronyCartridge;
+const things = era1812.fieldThings ?? [];
+const copy = (): Record<string, unknown> & { fieldThings: FieldThing[] } => JSON.parse(JSON.stringify(era)) as never;
+/** the first error the check gives a cartridge whose first thing was changed */
+const edit = (change: (t: Record<string, unknown>) => void): string => {
+  const c = copy();
+  change(c.fieldThings[0] as unknown as Record<string, unknown>);
+  return checkEra(c).errors.join('\n');
+};
+
+describe('схема 2.7: вещи поля', () => {
+  it('картридж 1812 года — схема 2.7 и проходит проверку', () => {
+    expect(era1812.schemaVersion).toBe('2.7');
+    expect(checkEra(era).errors).toEqual([]);
+    expect(loadEra(era).pkg.fieldThings?.length).toBe(things.length);
+  });
+
+  it('ничего не убираем: первые вещи Бородина остаются, каждая под своим id', () => {
+    const ids = new Set(things.map((t) => t.id));
+    for (const id of ['borodino-musket-1808', 'borodino-bayonet-1808', 'borodino-tesak-1807', 'borodino-shot-12pdr', 'borodino-canister', 'borodino-shot-6pdr',
+      'borodino-fr-musket-1777', 'borodino-jaeger-rifle-1805', 'borodino-cossack-pike', 'borodino-pistol-1809']) expect(ids.has(id), id).toBe(true);
+    expect(things.filter((t) => t.battleId === 'borodino').length).toBeGreaterThanOrEqual(10);
+  });
+
+  it('вещь не добавляет фактов: её слова стоят на записи полки о той же вещи, место — на ориентире или месте части', () => {
+    const kit = new Map((era1812.equipment ?? []).map((e) => [e.id, e]));
+    const battles = new Map((era1812.battles ?? []).map((b) => [b.id, b]));
+    for (const t of things) {
+      const e = kit.get(t.equipmentId ?? '');
+      expect(e, `${t.id}: запись полки`).toBeTruthy();
+      const own = new Set([e!.provenance.sourceId, ...e!.specs.map((s) => s.provenance.sourceId)]);
+      expect(own.has(t.provenance[0]!.sourceId), `${t.id}: первая ссылка — из записи полки`).toBe(true);
+      /* the place: a provenance the battle's own records carry (a landmark's, a unit's place's) stands first */
+      const b = battles.get(t.battleId)!;
+      const anchors = new Set([...b.features.map((f) => JSON.stringify(f.provenance)), ...b.units.flatMap((u) => u.positions.map((p) => JSON.stringify(p.provenance)))]);
+      expect(anchors.has(JSON.stringify(t.placedBy[0])), `${t.id}: место — запись ориентира или части`).toBe(true);
+      for (const p of [...t.provenance, ...t.placedBy]) expect(p.certainty, t.id).not.toBe('U');
+    }
+  });
+
+  it('что вещь лежала именно здесь, источники не говорят: метка «реконструкция» и основание места', () => {
+    for (const t of things) {
+      expect(t.evidence, t.id).toBe('reconstruction');
+      expect(t.placed, t.id).toMatch(/редакци/);
+      expect(t.caption.length, t.id).toBeLessThanOrEqual(140);
+    }
+  });
+
+  it('каждая вещь лежит на своей земле и в стороне от соседних', () => {
+    const battles = new Map((era1812.battles ?? []).map((b) => [b.id, b]));
+    const metres = (a: FieldThing, b: FieldThing): number => Math.hypot((a.at.lat - b.at.lat) * 111320, (a.at.lng - b.at.lng) * 111320 * Math.cos((a.at.lat * Math.PI) / 180));
+    for (const t of things) {
+      const b = battles.get(t.battleId)!;
+      expect(Math.abs(t.at.lat - b.centre.lat) * 111.32, t.id).toBeLessThan(b.extentKm / 2);
+      for (const o of things) if (o !== t && o.battleId === t.battleId) expect(metres(t, o), `${t.id} и ${o.id}`).toBeGreaterThan(8);
+    }
+  });
+
+  it('у каждой вещи есть объём: движок строит её форму, а у действия — второе состояние', () => {
+    for (const t of things) {
+      const shape = SHAPES[t.shape];
+      expect(shape, `${t.id}: форма «${t.shape}»`).toBeTypeOf('function');
+      const g = shape!(0);
+      g.computeBoundingBox();
+      const size = g.boundingBox!.max.clone().sub(g.boundingBox!.min);
+      expect(Math.max(size.x, size.y, size.z), t.id).toBeGreaterThan(0.08);
+      expect(Math.max(size.x, size.y, size.z), t.id).toBeLessThan(3.5);
+      expect(g.boundingBox!.min.y, `${t.id}: лежит на земле`).toBeGreaterThan(-0.02);
+      expect(t.feel ?? FEEL[t.shape], t.id).toBeTruthy();
+      if (t.action) {
+        const done = shape!(1), a = Array.from(g.getAttribute('position').array as Float32Array), b = Array.from(done.getAttribute('position').array as Float32Array);
+        expect(a.length !== b.length || a.some((v, i) => Math.abs(v - b[i]!) > 1e-4), `${t.id}: «${t.action.label}» меняет вещь`).toBe(true);
+        done.dispose();
+      }
+      g.dispose();
+    }
+  });
+
+  it('размеры форм — по записям полки: ствол ружья, штык, тесак, штуцер с кортиком', () => {
+    const span = (shape: string, state = 0): number => { const g = SHAPES[shape]!(state); g.computeBoundingBox(); const b = g.boundingBox!; const d = b.max.x - b.min.x; g.dispose(); return d; };
+    /* the musket with its bayonet is longer by the blade and a part of the socket (Фёдоров, с. 349: 14 дм. 8½ лин. от трубки) */
+    expect(span('field-musket', 1) - span('field-musket', 0)).toBeGreaterThan(0.377);
+    expect(span('field-musket', 1) - span('field-musket', 0)).toBeLessThan(0.377 + 0.068);
+    /* the tesak: 913 mm in all (Петрова, кат. № 3) */
+    expect(span('field-tesak')).toBeGreaterThan(0.88); expect(span('field-tesak')).toBeLessThan(0.94);
+    /* the rifle with its sword-bayonet: 5 фут. 5,25 дм. = 1,657 м (Фёдоров, с. 348) */
+    expect(span('field-rifle')).toBeGreaterThan(1.62); expect(span('field-rifle')).toBeLessThan(1.69);
+    /* the French musket with its bayonet: 1,92 м (Musée de l'Armée) */
+    expect(span('pokl-musket', 1)).toBeGreaterThan(1.88); expect(span('pokl-musket', 1)).toBeLessThan(1.96);
+  });
+
+  it('проверка ловит вещь без земли, без записи полки, за краем поля и с длинной подписью', () => {
+    expect(edit((t) => { t.battleId = 'nowhere'; })).toMatch(/вещь поля «borodino-musket-1808»: нет сражения «nowhere»/);
+    expect(edit((t) => { t.equipmentId = 'no-such-thing'; })).toMatch(/нет оружия «no-such-thing»/);
+    expect(edit((t) => { (t.at as { lat: number }).lat += 0.2; })).toMatch(/лежит за краем земли «borodino»/);
+    expect(edit((t) => { (t.provenance as { sourceId: string }[])[0]!.sourceId = 'no-such-book'; })).toMatch(/нет записи источника «no-such-book»/);
+    expect(edit((t) => { t.caption = 'я'.repeat(141); })).not.toBe('');
+    expect(edit((t) => { t.placedBy = []; })).not.toBe('');
+    const twice = copy(); twice.fieldThings.push(twice.fieldThings[0]!);
+    expect(checkEra(twice).errors.join('\n')).toMatch(/fieldThings: повторяется идентификатор/);
+  });
+
+  it('прежние картриджи читаются как были: поле необязательно', () => {
+    const c = copy() as Record<string, unknown>;
+    delete c.fieldThings; c.schemaVersion = '2.6';
+    expect(checkEra(c).errors).toEqual([]);
+  });
+
+  it('вещи стоят на полке сражений, а не в ядре первого экрана', () => {
+    expect(SHELVES.battles).toContain('fieldThings');
+    const { core, shelves } = cutCartridge(JSON.parse(JSON.stringify(era)) as Record<string, unknown>);
+    expect(JSON.stringify(core)).not.toContain('borodino-musket-1808');
+    expect(JSON.stringify(shelves.battles)).toContain('borodino-musket-1808');
+  });
+});

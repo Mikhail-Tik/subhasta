@@ -1,0 +1,168 @@
+/* field3d/room/shapes/field1812.ts — the things of the grounds of 1812 (the cartridge's `fieldThings`, schema 2.7): what a walker
+   finds on the field of Borodino, takes up and turns in the hand. Each is a scheme built to the measures its record on the
+   cartridge's shelf gives (data/research/v82/field_things_1812.json names the edition and the page); what the record does not
+   measure — the furniture of a stock, the length of a shaft, the look of a canister — is ours, and the thing's card says so.
+
+   - field-musket: the Russian infantry musket of 1808 lying on its left side, lock up. The barrel 3 ft 8 in 9½ lines (1,142 m:
+     В. Г. Фёдоров, прилож. № 2, с. 349); the whole length is not in the table — a scheme. (1) the bayonet fixed: 14 in 8½ lines
+     from the socket (0,377 m), the socket 2 in 6⅔ lines (0,068 m).
+   - field-bayonet: that bayonet alone: the socket, the elbow, the three-edged blade.
+   - field-rifle: the jäger rifle with its sword-bayonet fixed, 5 ft 5,25 in in all (1,657 m), the barrel 2 ft 1,9 in (0,658 m),
+     the blade 2 ft 1,25 in (0,641 m) (Фёдоров, с. 348).
+   - field-tesak: the infantry tesak of 1807 by the museum's piece: 913 mm in all, the blade 767 × 32 mm, slightly curved, one edge,
+     one broad fuller; a brass hilt with a heart-shaped cup, a knuckle bow, a round pommel (Е. П. Петрова, кат. № 3, с. 13).
+   - field-shot-12, field-shot-6: a round shot of the 12-pounder (calibre 4,76 in) and of the 6-pounder (3,76 in) by Nilus's table
+     (с. 16); the shot a little under the bore — the windage is ours.
+   - field-canister: a canister for the ½-pood unicorn (calibre 6,102 in): a tin on a wooden foot; (1) the lid off, the cast-iron
+     balls in sight (Нилус, с. 20: «картечь съ чугунными пулями»). The tin is a scheme.
+   - field-pike: a Don Cossack's pike: the shaft red (Висковатов, ч. 18, с. 6); its length is not in the record — a scheme.
+   - field-pistol: the cavalry pistol of 1809: the barrel 10 in 5½ lines (0,268 m: Фёдоров, с. 351); the rest a scheme. */
+
+import * as THREE from 'three';
+import { Kit } from '../props';
+import type { Shape, Feel } from '../props';
+
+const WALNUT = 0x6a4428, STEEL = 0x8d9296, STEEL_DARK = 0x4a4c4e, IRON = 0x2f2c2a, IRON_WORN = 0x4a3f38, BRASS = 0xc2a052, BRASS_DARK = 0x8a6e34;
+const BUFF = 0xe2dccc, TIN = 0x9a9c98, TIN_DARK = 0x6e706c, WOOD = 0x8a6a48, RED = 0xa8302a, LEATHER = 0x3a2416;
+type V3 = [number, number, number];
+
+/** A long arm lying on its left side, lock up: the stock's outline drawn in the plane of the ground, `L` from butt to muzzle and
+ *  `B` of it the barrel. The butt is at −x, the muzzle at +x. Returns the muzzle's place. */
+function longarm(k: Kit, L: number, B: number): { muzzle: V3; mid: number; T: number } {
+  const T = 0.044, mid = T / 2, s = L / 1.52, x0 = -L / 2, xm = L / 2, xb = xm - B;
+  const p = new THREE.Shape();
+  /* the stock: butt, wrist, the swell at the lock, the fore-end running under the barrel almost to the muzzle */
+  const prof: [number, number][] = [[x0, 0], [x0 + 0.3 * s, 0.03], [xb + 0.06, 0.012], [xm - 0.1, 0.01], [xm - 0.1, 0.032], [xb + 0.19, 0.042], [xb + 0.04, 0.062], [xb - 0.08, 0.07], [x0, 0.14]];
+  p.moveTo(prof[0]![0], prof[0]![1]);
+  for (const [x, z] of prof.slice(1)) p.lineTo(x, z);
+  p.lineTo(prof[0]![0], prof[0]![1]);
+  k.put(new THREE.ExtrudeGeometry(p, { depth: T - 0.008, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 1 }).rotateX(Math.PI / 2), WALNUT, [0, T - 0.004, 0]);
+  /* the barrel; three bands; the ramrod under it; the butt plate */
+  k.stick([xb, mid, 0.004], [xm, mid, 0.004], 0.0158, 0.0125, STEEL, 14);
+  for (const f of [0.38, 0.65, 0.9]) k.box(0.018, T + 0.008, 0.046, STEEL_DARK, [xb + B * f, mid, 0.016]);
+  k.stick([xb + 0.16, mid, 0.026], [xm - 0.01, mid, 0.02], 0.0042, 0.0042, STEEL_DARK, 6);
+  k.box(0.006, T + 0.004, 0.142, STEEL_DARK, [x0 - 0.003, mid, 0.069]);
+  /* the lock facing up: its plate, the cock, the steel; the guard and the trigger under the wrist */
+  k.box(0.16, 0.005, 0.032, STEEL_DARK, [xb, T + 0.002, 0.022]);
+  k.box(0.014, 0.034, 0.012, STEEL_DARK, [xb - 0.05, T + 0.018, 0.012], [0, 0, 0.5]);
+  k.box(0.022, 0.028, 0.008, STEEL, [xb + 0.025, T + 0.016, 0.004]);
+  k.arc(0.036, 0.0032, STEEL_DARK, [xb + 0.07, mid, 0.06], [Math.PI / 2, 0, 0], Math.PI, 5, 14);
+  return { muzzle: [xm, mid, 0.004], mid, T };
+}
+/** a socket bayonet on a muzzle at `m`: the socket over the barrel, the elbow, the three-edged blade of `len` */
+function bayonet(k: Kit, m: V3, len: number, socket = 0.068) {
+  k.cyl(0.0175, 0.0175, socket, STEEL, [m[0] - socket / 2 + 0.01, m[1], m[2]], [0, 0, Math.PI / 2], 12);
+  k.rod([m[0] + 0.012, m[1], m[2]], [m[0] + 0.03, m[1], m[2] - 0.034], 0.008, STEEL);
+  k.stick([m[0] + 0.03, m[1], m[2] - 0.034], [m[0] + 0.03 + len, m[1], m[2] - 0.034], 0.0125, 0.0008, STEEL, 3);
+}
+
+export const SHAPES_FIELD1812: Record<string, Shape> = {
+  'field-musket': (s) => {
+    const k = new Kit(), a = longarm(k, 1.46, 1.142);
+    /* the sling, white leather, from the middle band to the butt */
+    k.rod([a.muzzle[0] - 0.42, a.mid, 0.04], [-0.1, a.mid, 0.108], 0.009, BUFF).rod([-0.1, a.mid, 0.108], [-0.56, a.mid, 0.1], 0.009, BUFF);
+    if (s) bayonet(k, a.muzzle, 0.377);
+    return k.done();
+  },
+
+  'field-bayonet': () => {
+    const k = new Kit(), y = 0.0175;
+    /* lying on the ground: the socket with its slot, the elbow, the blade's three edges tapering to the point */
+    k.cyl(0.0175, 0.0175, 0.068, STEEL, [-0.19, y, 0], [0, 0, Math.PI / 2], 14);
+    k.box(0.03, 0.004, 0.006, STEEL_DARK, [-0.2, y * 2, 0]);
+    k.rod([-0.156, y, 0], [-0.14, y, -0.034], 0.009, STEEL);
+    k.stick([-0.14, 0.0125, -0.034], [0.237, 0.004, -0.034], 0.0125, 0.0008, STEEL, 3);
+    return k.done();
+  },
+
+  'field-rifle': () => {
+    const k = new Kit(), a = longarm(k, 1.03, 0.658);
+    /* the sword-bayonet fixed at the muzzle's side: a brass grip against the barrel, a straight blade — 1,657 m in all */
+    const x = a.muzzle[0] - 0.014, z = -0.026;
+    k.box(0.1, 0.022, 0.018, BRASS, [x - 0.05, a.mid, z]);
+    k.box(0.012, 0.03, 0.05, BRASS_DARK, [x, a.mid, z + 0.006]);
+    const blade = new THREE.Shape();
+    blade.moveTo(0, -0.013); blade.lineTo(0.56, -0.013); blade.lineTo(0.641, 0); blade.lineTo(0.56, 0.013); blade.lineTo(0, 0.013); blade.lineTo(0, -0.013);
+    k.put(new THREE.ExtrudeGeometry(blade, { depth: 0.004, bevelEnabled: false }).rotateX(Math.PI / 2), STEEL, [x, a.mid + 0.002, z]);
+    return k.done();
+  },
+
+  'field-tesak': () => {
+    const k = new Kit(), y = 0.03;
+    /* the blade: 767 × 32 mm, a slight curve, the edge towards +z, one broad fuller; drawn flat on the ground */
+    const blade = new THREE.Shape(), n = 12, L = 0.767, bow = 0.022;
+    const back = (u: number): [number, number] => [u * L, -bow * Math.sin(Math.PI * u) - 0.016];
+    blade.moveTo(...back(0));
+    for (let i = 1; i <= n; i++) blade.lineTo(...back(i / n));
+    blade.lineTo(L, -0.012);
+    for (let i = n - 1; i >= 0; i--) { const [x, z] = back(i / n); blade.lineTo(x, z + 0.032 * Math.min(1, (1 - i / n) * 7 + 0.12)); }
+    k.put(new THREE.ExtrudeGeometry(blade, { depth: 0.005, bevelEnabled: false }).rotateX(Math.PI / 2), STEEL, [-0.31, y + 0.0025, 0]);
+    for (let i = 1; i < 9; i++) { const [x, z] = back(i / 10); k.flat(L / 10, 0.011, STEEL_DARK, [-0.31 + x, y + 0.0028, z + 0.012], [0, -Math.atan2(-bow * Math.PI * Math.cos(Math.PI * i / 10), L) , 0]); }
+    /* the hilt, brass: the ribbed grip, the round pommel with its button, the heart-shaped cup and the bow up to the pommel */
+    k.cyl(0.014, 0.016, 0.1, BRASS, [-0.37, y, -0.014], [0, 0, Math.PI / 2], 10);
+    for (const x of [-0.4, -0.38, -0.36, -0.34]) k.ring(0.0158, 0.0016, BRASS_DARK, [x, y, -0.014], [0, Math.PI / 2, 0]);
+    k.ball(0.02, BRASS, [-0.432, y, -0.014], 1.1).ball(0.006, BRASS_DARK, [-0.455, y, -0.014]);
+    k.put(new THREE.CylinderGeometry(0.03, 0.03, 0.006, 16).rotateZ(Math.PI / 2).scale(1, 1, 1.5), BRASS, [-0.314, y, -0.004]);
+    k.arc(0.062, 0.004, BRASS, [-0.372, y, 0.006], [Math.PI / 2, 0, 0], Math.PI, 6, 16);
+    /* it rests on its cup and on its point: the blade slopes down to the ground */
+    const g = k.done().rotateZ(-0.05);
+    g.computeBoundingBox();
+    g.translate(0, -g.boundingBox!.min.y, 0);
+    g.computeBoundingSphere();
+    return g;
+  },
+
+  'field-shot-12': () => new Kit().ball(0.0585, IRON, [0, 0.0585, 0]).ball(0.012, IRON_WORN, [0.03, 0.105, 0.012], 0.3).done(),
+  'field-shot-6': () => new Kit().ball(0.0465, IRON, [0, 0.0465, 0]).ball(0.01, IRON_WORN, [-0.022, 0.083, 0.01], 0.3).done(),
+
+  'field-canister': (s) => {
+    const k = new Kit(), R = 0.074, H = 0.19;
+    /* the wooden foot the charge is tied to, the tin above it with its soldered seam and two bands */
+    k.cyl(R, R, 0.03, WOOD, [0, 0.015, 0], undefined, 22);
+    k.cyl(R, R, H, TIN, [0, 0.03 + H / 2, 0], undefined, 22);
+    for (const y of [0.05, 0.03 + H - 0.02]) k.ring(R + 0.001, 0.0025, TIN_DARK, [0, y, 0], [Math.PI / 2, 0, 0]);
+    k.box(0.004, H, 0.004, TIN_DARK, [0, 0.03 + H / 2, R]);
+    if (s) {
+      /* opened: the lid lies beside it, and the top layer of cast-iron balls is in sight */
+      k.cyl(R, R, 0.006, TIN_DARK, [0.2, 0.003, 0.04], undefined, 22);
+      k.ball(0.021, IRON, [0, 0.03 + H - 0.006, 0]);
+      for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; k.ball(0.021, i % 2 ? IRON : IRON_WORN, [Math.cos(a) * 0.046, 0.03 + H - 0.008, Math.sin(a) * 0.046]); }
+    } else k.cyl(R + 0.001, R + 0.001, 0.008, TIN_DARK, [0, 0.03 + H + 0.004, 0], undefined, 22);
+    return k.done();
+  },
+
+  'field-pike': () => {
+    const k = new Kit(), y = 0.016, L = 2.9;
+    /* the red shaft; a narrow steel point with its socket; a leather loop for the arm at the middle, an iron shoe at the foot */
+    k.stick([-L / 2, y, 0], [L / 2 - 0.2, y, 0], 0.016, 0.014, RED, 10);
+    k.stick([L / 2 - 0.2, y, 0], [L / 2 - 0.08, y, 0], 0.013, 0.009, STEEL_DARK, 8);
+    k.stick([L / 2 - 0.08, y, 0], [L / 2, y, 0], 0.012, 0.0006, STEEL, 4);
+    k.arc(0.05, 0.004, LEATHER, [-0.1, y, 0.05], [Math.PI / 2, 0, 0], Math.PI * 2, 5, 16);
+    k.stick([-L / 2 - 0.05, y, 0], [-L / 2, y, 0], 0.008, 0.016, STEEL_DARK, 8);
+    return k.done();
+  },
+
+  'field-pistol': () => {
+    const k = new Kit(), T = 0.036, mid = T / 2;
+    /* lying on its left side, lock up: the stock with its drooping grip and brass butt cap, the barrel 0,268 m, the lock, the guard */
+    const p = new THREE.Shape();
+    const prof: [number, number][] = [[-0.21, 0.11], [-0.17, 0.125], [-0.1, 0.05], [-0.05, 0.036], [0.19, 0.03], [0.19, 0.012], [-0.07, 0.004], [-0.12, 0.012], [-0.2, 0.085]];
+    p.moveTo(prof[0]![0], prof[0]![1]);
+    for (const [x, z] of prof.slice(1)) p.lineTo(x, z);
+    p.lineTo(prof[0]![0], prof[0]![1]);
+    k.put(new THREE.ExtrudeGeometry(p, { depth: T - 0.008, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 1 }).rotateX(Math.PI / 2), WALNUT, [0, T - 0.004, 0]);
+    k.stick([-0.058, mid, 0.008], [0.21, mid, 0.008], 0.0135, 0.0115, STEEL, 12);
+    k.ball(0.024, BRASS, [-0.19, mid, 0.118], 0.8);
+    k.box(0.1, 0.005, 0.028, STEEL_DARK, [-0.06, T + 0.002, 0.02]);
+    k.box(0.012, 0.028, 0.01, STEEL_DARK, [-0.1, T + 0.015, 0.012], [0, 0, 0.5]);
+    k.box(0.018, 0.022, 0.007, STEEL, [-0.04, T + 0.013, 0.006]);
+    k.arc(0.028, 0.003, BRASS_DARK, [-0.06, mid, 0.05], [Math.PI / 2, 0, 0], Math.PI, 5, 14);
+    k.stick([-0.02, mid, 0.034], [0.19, mid, 0.03], 0.0036, 0.0036, WOOD, 6);
+    return k.done();
+  },
+};
+
+export const FEEL_FIELD1812: Record<string, Feel> = {
+  'field-musket': 'wood', 'field-bayonet': 'metal', 'field-rifle': 'wood', 'field-tesak': 'metal', 'field-shot-12': 'metal', 'field-shot-6': 'metal',
+  'field-canister': 'metal', 'field-pike': 'wood', 'field-pistol': 'wood',
+};

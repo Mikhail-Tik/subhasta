@@ -14,7 +14,8 @@ import type { ChronicleEvent, FactionId, Person, PersonFigure, PersonRealm, Pers
 export const SHELVES = {
   synchrony: ['synchrony', 'artworks'],
   people: ['people', 'chronicle'],
-  battles: ['battles'],
+  /* the things of the grounds lie where the grounds are read: with the battles (schema 2.7) */
+  battles: ['battles', 'fieldThings'],
   army: ['forces', 'arms', 'equipment', 'uniforms'],
   lessons: ['lessons', 'fires', 'archive'],
   /* the scenes' words (BEAT_SHELVES): no field of the cartridge whole; the page asks for it with the first frame and reads it right after (core/clock.ts) */

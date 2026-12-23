@@ -19,6 +19,8 @@
      sources.frame.generated.json · chronicle.frame.generated.json   their library records; one chronicle event a scene, naming people by id
    and, written by tools/gen_stops_1812.py from the battles and the chronicle: people.stops.generated.json — where a person whose road
    was not recorded is named on a field or in an event.
+   and, written by tools/gen_things_1812.py from the research of data/research/v82/ (schema 2.7, the things of the grounds):
+     things.generated.json   what lies on a field to be taken up: each cites the shelf's record of the thing and the landmark it lies by
    A generated file is never edited by hand. The page reads the cartridge cut into its core and shelves (core/shelves.ts). */
 import era from './era.json';
 import battles from './battles.generated.json';
@@ -31,6 +33,7 @@ import peopleStops from './people.stops.generated.json';
 import forces from './forces.generated.json';
 import arms from './arms.generated.json';
 import equipment from './equipment.generated.json';
+import fieldThings from './things.generated.json';
 import uniforms from './uniforms.generated.json';
 import chronicle from './chronicle.generated.json';
 import columns from './columns.generated.json';
@@ -85,8 +88,9 @@ const parisDay = {
 
 /** Untyped on purpose: JSON becomes a SynchronyCartridge only by passing through the loader. */
 export const era1812: unknown = {
-  ...era, schemaVersion: '2.6', sources: [...sources, ...authorities, ...gridSources, ...depthSources, ...lessonSources, ...frameSources, ...senateSources, ...austerlitzSources], regions, synchrony, artworks,
+  ...era, schemaVersion: '2.7', sources: [...sources, ...authorities, ...gridSources, ...depthSources, ...lessonSources, ...frameSources, ...senateSources, ...austerlitzSources], regions, synchrony, artworks,
   vectors: [...generated, ...authored, ...columns], chapters: [p0, p1, p2, p3, p4, c1, c2, c3, c4, c5, c6, c7, e1, e2, e3, e4],
   people, forces, arms, equipment, uniforms, chronicle: [...chronicle, ...frameChronicle],
   lessons: lessonPack.lessons, fires: lessonPack.fires, archive: lessonPack.archive, battles: [...battles, austerlitz, senate, parisDay],
+  fieldThings,
 };

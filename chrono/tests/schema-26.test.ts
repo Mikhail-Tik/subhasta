@@ -10,8 +10,9 @@ import authorities from '../src/data/eras/1812/sources.authorities.generated.jso
 const era1812 = era as unknown as SynchronyCartridge;
 
 describe('схема 2.6', () => {
-  it('картридж 1812 года — схема 2.6', () => {
-    expect(era1812.schemaVersion).toBe('2.6');
+  it('картридж 1812 года — схема не ниже 2.6', () => {
+    /* 2.7 (F-4, 23 декабря 2026) только добавила вещи поля: всё, что ввела 2.6, читается как было */
+    expect(['2.6', '2.7']).toContain(era1812.schemaVersion);
   });
   it('тесак пехотный образца 1807 г. стоит на полке оружия, с музейным предметом и размерами', () => {
     const t = (era1812.equipment ?? []).find((e) => e.id === 'ru-tesak-1807');
