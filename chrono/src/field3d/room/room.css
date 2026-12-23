@@ -148,6 +148,9 @@
   .rm-bar button:hover:not([aria-pressed=true]),.rm-bar button:focus-visible{color:var(--gold);background:rgba(212,175,55,.08)}
   .rm-bar button:focus-visible{box-shadow:inset 0 0 0 1px rgba(212,175,55,.7)}
   .rm-bar select{border-radius:6px;min-width:4.5rem}
+  /* many rooms: the buttons tighten before the bar takes a second row (ui.ts, board A-18) */
+  .rm-bar[data-dense]{gap:0;padding-inline:4px}
+  .rm-bar[data-dense] button{padding:0 6px;font-size:12px}
   .rm-clock .rm-mono{font:500 13px/1 var(--sans,system-ui);font-variant-numeric:tabular-nums;letter-spacing:.02em;color:rgba(242,236,225,.9)}
   .rm-sheet{border-radius:10px;background:rgba(9,12,18,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
   .rm-steps button{border-radius:6px}
