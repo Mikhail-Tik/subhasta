@@ -106,6 +106,12 @@ export function groundSwitcher(host: HTMLElement, routes: GroundRoute[], bundles
         b.setAttribute('aria-pressed', String(r.id === id));
         b.dataset.ground = r.id;
       }
+      /* a row wider than the screen (a phone) opens on the year one stands in (board A-20) */
+      requestAnimationFrame(() => {
+        const on = epochs.querySelector<HTMLElement>('[aria-pressed=true]');
+        const label = name.offsetWidth;
+        if (on && epochs.scrollWidth > epochs.clientWidth) epochs.scrollLeft = on.offsetLeft - label - (epochs.clientWidth - label - on.offsetWidth) / 2;
+      });
     }
   }
   active('');

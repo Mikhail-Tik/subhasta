@@ -48,6 +48,13 @@
    title never runs under the button (board A-11) */
 .cg-switch[data-mode=room]{top:max(10px,env(safe-area-inset-top));left:14px;right:14px}
 .cg-switch[data-mode=room] .cg-switch-toggle{max-width:100%;margin-left:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* a city of many years (Петербург · Петроград: eleven) keeps its row of epochs inside the screen: the row scrolls sideways, its name
+   stays at the left (board A-20); every year stays in it */
+.cg-switch-epochs{box-sizing:border-box;max-width:calc(100vw - 28px);overflow-x:auto;scrollbar-width:none;justify-content:flex-start;margin-left:auto}
+.cg-switch-epochs::-webkit-scrollbar{display:none}
+.cg-switch-epochs>*{flex:none}
+.cg-switch-epochs span{position:sticky;left:0;z-index:1;align-self:stretch;display:flex;align-items:center;opacity:1;color:rgba(212,175,55,.9);background:#090c12;border-radius:7px;box-shadow:-4px 0 0 #090c12}
+.cg-switch[data-mode=room] .cg-switch-epochs{margin-inline:auto}
 }
 @media(prefers-reduced-motion:reduce){.cg-switch[aria-busy=true]:after{animation:none}}
 /* on a wide screen the cities' switch stands in the strip's row at the left, in the strip's own glass and type: the destinations on the
