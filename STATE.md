@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v132 (23 Dec 2026): ChronoGlobe — L-33, the soft light of a 1:1 scene** (codex-opus; code `ee2975ca`, docs `0c0d31d8`). The light of the sky came from everywhere
+  alike: a table hung over its floor, a corner was as bright as the middle of a wall, a room as bright in its depth as at its windows.
+  `field3d/room/nooks.ts` cuts each space into cells once (35–160 ms in this container, under the opening haze) from what stands in it, and
+  counts for each how open it is within a pace and how much daylight comes to it from the panes, and from which side. Every standard material
+  reads the two small 3D textures: no pass, not one draw more, the same at every visit. A room is given back what its corners take, so its frame
+  stays as bright (−7…+9 % over eight rooms; the open scenes −7…−1 %, with two thirds of the shade); at night the panes give nothing; leaves, panes and the thing in the hand are left out, faces give
+  in by half. Streets and yards have the shade of walls and stalls too. `tests/nooks.test.ts`; picture `audit/2026-12-22/img/l33-rooms.jpg`.
+  Checks: tsc, vitest, pack, walk clean.
 - **v131 (23 Dec 2026): ChronoGlobe — B-33: «Источник +» says the country round four scenes of 1812 is ours** (Claude; `c391df0a`, docs `d12c05fd`).
   Poklonnaya, Petrovsky, Tarutino and Maloyaroslavets each gain one line in `reconstructed`: the fields, copses and hills round them
   (L-32, `field3d/room/country.ts`) are ours, beyond the scene's own plan there is no map of the ground, and they hide nothing the
