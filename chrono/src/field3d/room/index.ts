@@ -25,6 +25,7 @@ import { createRoomSound } from './sound';
 import { roomUi, type Stop } from './ui';
 import { buildPeople } from './people';
 import { buildShafts, buildSky, buildSkyline, panesOf } from './atmosphere';
+import { buildNooks } from './nooks';
 import { surfaceSize } from './surfaces';
 import { buildOutdoors, seasonOf } from './nature';
 import { FEEL } from './props';
@@ -189,6 +190,9 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     things.set(item.id, { mesh, state: 0, centre, size, flat: dims.y < 0.12 * Math.max(dims.x, dims.z) });
   }
 
+  /* the soft light: corners, the floor under a bench, a room's depth away from its windows (nooks.ts) */
+  const nooks = buildNooks(scene, [fabric.group, ...(outdoors ? [outdoors.group] : []), ...[...things.values()].filter((t) => t.size > 0.3).map((t) => t.mesh)], data.spaces, panes, people?.mesh);
+
   /* winter: snow, a function of time (no simulation state); one draw */
   let snow: THREE.Points | null = null;
   if (winter) {
@@ -333,6 +337,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     }
     sun.shadow.camera.updateProjectionMatrix();
     fabric.setLight(l.window, 0);
+    nooks.enter(state.space, inside ? THREE.MathUtils.smoothstep(l.window, 0.05, 0.6) : 0);
     renderer.shadowMap.needsUpdate = true;
     dirty = true;
   }
@@ -517,6 +522,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   host.dataset.arriving = 'true';
   let hazeGone = false, hazeStart = 0;
   if (plan) {
+    for (const c of plan.crossings) nooks.prepare(c.space);
     state = { ...state, space: plan.land };
     eye.arrive(boundsOf(plan.land), plan.legs.map((l) => ({ path: l.path, look: l.look, ms: l.ms })), spaceOf(plan.then ?? plan.land).fov, (i) => {
       /* across a threshold: the room's walls, its light, its things */
@@ -727,7 +733,9 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
         const background = scene.background;
         scene.background = null;
         camera.layers.set(1);
+        nooks.on(false);
         renderer.render(scene, camera);
+        nooks.on(true);
         camera.layers.set(0);
         scene.background = background;
         renderer.autoClear = autoClear;
@@ -758,7 +766,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     gate.dispose();
     clearTimeout(paintTimer);
     sound?.dispose();
-    fabric.dispose();
+    fabric.dispose(); nooks.dispose();
     sky.dispose(); shafts.dispose(); skyline?.dispose(); people?.dispose(); outdoors?.dispose();
     veil.geometry.dispose(); (veil.material as THREE.Material).dispose();
     if (focus) { focus.target.dispose(); focus.material.dispose(); (focus.scene.children[0] as THREE.Mesh).geometry.dispose(); focus = null; }

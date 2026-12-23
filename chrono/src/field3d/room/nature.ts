@@ -580,6 +580,7 @@ export function buildGroves(groves: Grove[], seedScene: string, at: { date?: str
     mesh.customDepthMaterial = shadow;
     mesh.receiveShadow = true;
     mesh.name = 'Деревья: ' + tree;
+    mesh.userData.soft = true;          // leaves neither shade the nooks of a scene nor take their shade (nooks.ts)
     group.add(mesh);
     meshes.push(mesh);
     triangles += (geometry.getAttribute('position').count / 3) * placed.length;

@@ -202,7 +202,7 @@ export function buildTurf(data: RoomScene, wind: [number, number], dry: number, 
   };
   material.customProgramCacheKey = () => 'room-turf';
   const mesh = new THREE.Mesh(g, material);
-  mesh.name = 'Трава'; mesh.frustumCulled = false; mesh.receiveShadow = true;
+  mesh.name = 'Трава'; mesh.userData.soft = true; mesh.frustumCulled = false; mesh.receiveShadow = true;
   return { mesh, draws: 1, update(t) { uniforms.uT.value = t; }, dispose() { g.dispose(); material.dispose(); map.dispose(); } };
 }
 
