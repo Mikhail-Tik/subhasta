@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 279,
-  "open": 279,
+  "pictures": 282,
+  "open": 282,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 140
+  "original_at_least_2000px": 143
  },
  "pictures": [
   {
@@ -2065,6 +2065,26 @@
    "status": "open"
   },
   {
+   "key": "brown-240640-la-veille-de-la-bataille-d-austerlitz",
+   "file": "data/research/v35/pictures/brown-240640-la-veille-de-la-bataille-d-austerlitz.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-austerlitz-eve-1805"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:240640/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:240640/full/full/0/default.jpg",
+   "title": "La Veille de la Bataille d'Austerlitz",
+   "author": "Gérard, François, 1770-1837 (artist)",
+   "w0": 3000,
+   "h0": 1760,
+   "use": "website",
+   "w": 1600,
+   "h": 939,
+   "kb": 249,
+   "status": "open"
+  },
+  {
    "key": "brown-240840-dom-st-severi-stift-paradeplatz-erfurt",
    "file": "data/research/v35/pictures/brown-240840-dom-st-severi-stift-paradeplatz-erfurt.jpg",
    "used": [
@@ -2428,6 +2448,27 @@
    "w": 1600,
    "h": 1248,
    "kb": 387,
+   "status": "open"
+  },
+  {
+   "key": "brown-247670-combat-de-dirnstein-pres-de-krems",
+   "file": "data/research/v35/pictures/brown-247670-combat-de-dirnstein-pres-de-krems.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-durnstein-1805"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:247670/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:247670/full/full/0/default.jpg",
+   "title": "Combat de Dirnstein pres de Krems",
+   "author": "Rugendas, Johann Lorenz, 1775-1826 (artist)",
+   "year": 1806,
+   "w0": 3000,
+   "h0": 2541,
+   "use": "website",
+   "w": 1600,
+   "h": 1355,
+   "kb": 409,
    "status": "open"
   },
   {
@@ -5332,6 +5373,27 @@
    "w": 1600,
    "h": 1069,
    "kb": 463,
+   "status": "open"
+  },
+  {
+   "key": "rijks-200789599-graf-van-frederik-de-grote-in-de-garnisonk",
+   "file": "data/research/v35/pictures/rijks-200789599-graf-van-frederik-de-grote-in-de-garnisonk.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-potsdam-oath-1805"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/200789599",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/keLMG/full/max/0/default.jpg",
+   "title": "Graf van Frederik de Grote in de Garnisonkirche in Potsdam",
+   "author": "drukker: P. Blommers (Steendrukkerij van) (vermeld op object), Den Haag",
+   "year": 1849,
+   "w0": 2306,
+   "h0": 3000,
+   "use": "website",
+   "w": 1230,
+   "h": 1600,
+   "kb": 484,
    "status": "open"
   },
   {

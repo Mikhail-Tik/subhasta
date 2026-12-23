@@ -5749,5 +5749,84 @@
     "ru": "Базель. Лист из «Liber Studiorum»"
    }
   }
+ },
+ {
+  "for": [
+   "frame-potsdam-oath-1805"
+  ],
+  "pic": {
+   "key": "rijks-200789599-graf-van-frederik-de-grote-in-de-garnisonk",
+   "page": "https://id.rijksmuseum.nl/200789599",
+   "inst": {
+    "en": "Rijksmuseum, Amsterdam",
+    "ru": "Рейксмузеум, Амстердам"
+   },
+   "author": "drukker: P. Blommers (Steendrukkerij van) (vermeld op object), Den Haag",
+   "year": 1849,
+   "lic": "Public Domain (Rijksmuseum)",
+   "u": "https://iiif.micr.io/keLMG/full/max/0/default.jpg",
+   "w": 1230,
+   "h": 1600,
+   "w0": 2306,
+   "h0": 3000,
+   "date": "1849",
+   "title": "Graf van Frederik de Grote in de Garnisonkirche in Potsdam",
+   "cap": {
+    "en": "The tomb of Frederick the Great in the Garrison Church, Potsdam",
+    "ru": "Гробница Фридриха Великого в Гарнизонной церкви Потсдама"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-durnstein-1805"
+  ],
+  "pic": {
+   "key": "brown-247670-combat-de-dirnstein-pres-de-krems",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:247670/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Rugendas, Johann Lorenz, 1775-1826 (artist)",
+   "year": 1806,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:247670/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1355,
+   "w0": 3000,
+   "h0": 2541,
+   "date": "1806",
+   "title": "Combat de Dirnstein pres de Krems",
+   "cap": {
+    "en": "Combat of Dürnstein near Krems",
+    "ru": "Бой при Дюрнштейне у Кремса"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-austerlitz-eve-1805"
+  ],
+  "pic": {
+   "key": "brown-240640-la-veille-de-la-bataille-d-austerlitz",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:240640/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Gérard, François, 1770-1837 (artist)",
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:240640/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 939,
+   "w0": 3000,
+   "h0": 1760,
+   "title": "La Veille de la Bataille d'Austerlitz",
+   "cap": {
+    "en": "The eve of the Battle of Austerlitz",
+    "ru": "Канун Аустерлицкого сражения"
+   }
+  }
  }
 ]

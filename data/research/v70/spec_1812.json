@@ -3686,5 +3686,49 @@
   "date": "1814",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "German print of 1814: the battle of La Fère-Champenoise, 25 March 1814."
+ },
+ {
+  "key": "rijks-200789599-graf-van-frederik-de-grote-in-de-garnisonk",
+  "src": "rijks:200789599",
+  "for": [
+   "frame-potsdam-oath-1805"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "The tomb of Frederick the Great in the Garrison Church, Potsdam",
+   "ru": "Гробница Фридриха Великого в Гарнизонной церкви Потсдама"
+  },
+  "date": "1849",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Lithograph of 1849: Frederick the Great's tomb in the Garrison Church at Potsdam."
+ },
+ {
+  "key": "brown-247670-combat-de-dirnstein-pres-de-krems",
+  "src": "brown:247670",
+  "for": [
+   "frame-durnstein-1805"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Combat of Dürnstein near Krems",
+   "ru": "Бой при Дюрнштейне у Кремса"
+  },
+  "date": "1806",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Rugendas's print of 1806: the combat of Dürnstein near Krems, 11 November 1805."
+ },
+ {
+  "key": "brown-240640-la-veille-de-la-bataille-d-austerlitz",
+  "src": "brown:240640",
+  "for": [
+   "frame-austerlitz-eve-1805"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "The eve of the Battle of Austerlitz",
+   "ru": "Канун Аустерлицкого сражения"
+  },
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Print after Gérard: the French camp on the eve of Austerlitz."
  }
 ]
