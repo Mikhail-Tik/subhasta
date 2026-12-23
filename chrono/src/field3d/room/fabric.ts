@@ -366,6 +366,17 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: ViewKind = '
   let painted = 0, disposed = false;
   /** open country; a palace's garden is laid out and kept: its beds stay bare and its lawns mown */
   const wild = !built?.groups.length;
+  /* a painted material is built with its maps from the start: a blank albedo (white, its alpha keeping the plain roughness: ×1.15
+     in the shader) and a flat normal, both one texel. The program it is compiled with before the first frame is then the one
+     its painted surface needs, and the surface arriving only swaps two textures. A map first given later compiled the material
+     anew on the frame that drew it: nine programs at once in a scene, the frame stopped while the viewer walked (D-42) */
+  const blank = (rgba: number[], srgb: boolean): THREE.DataTexture => {
+    const t = new THREE.DataTexture(new Uint8Array(rgba), 1, 1, THREE.RGBAFormat);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.needsUpdate = true;
+    textures.push(t);
+    return t;
+  };
+  const blankMap = blank([255, 255, 255, Math.round(255 / 1.15)], true), blankNormal = blank([128, 128, 255, 255], false);
   /** the material of a name, once: its plain colour until its painted surface arrives; panes see the scene's view; water runs */
   const materialOf = (name: Material): THREE.MeshStandardMaterial => {
     const have = materials.get(name);
@@ -375,6 +386,7 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: ViewKind = '
       color: m.color, vertexColors: true, roughness: m.rough, metalness: m.metal,
       transparent: name === 'glass', opacity: name === 'glass' ? 0.9 : 1, depthWrite: name !== 'glass',
       envMapIntensity: name === 'water' ? 0.45 : m.metal > 0.5 ? 1 : name === 'foliage' || name === 'grass' ? 0.2 : 0.35,
+      ...(TILE[name] ? { map: blankMap, normalMap: blankNormal } : {}),
     });
     const glows = name === 'glass' || name === 'brick' || name === 'iron' || name === 'stone';
     const ground = GROUND.has(name);
@@ -537,7 +549,8 @@ ${GROUND_NOISE}`);
           const t = texturesOf(surface);
           textures.push(t.map, t.normalMap);
           const fresh = !material.map || !material.normalMap;
-          material.map?.dispose(); material.normalMap?.dispose();
+          if (material.map !== blankMap) material.map?.dispose();
+          if (material.normalMap !== blankNormal) material.normalMap?.dispose();
           material.map = t.map;
           material.normalMap = t.normalMap;
           /* a true sun rakes the ground: its grain is drawn a little shallower than a wall's */
