@@ -142,6 +142,9 @@ const out = join(root, 'dist-artifact');
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'tex', 'field'), { recursive: true });
 besides(out);
+/* the preview opens the default cartridge only (its page has no address to choose another, `?era=` is the website's): the other
+   cartridges' files stay on the website, so the preview's count of files does not grow with each new era (tools/measure.mjs) */
+for (const d of eraDirs) if (d !== firstEra) rmSync(join(out, 'era', d), { recursive: true, force: true });
 writeFileSync(join(out, 'index.html'), `<title>${title}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n${notices}\n${style}\n${body('tex/', 'audio/')}\n`);
 /* the relief of the globe as its pyramid (tools/globe_tiles.py: level 0 for the first frame, level 1's 45° tiles of the whole earth,
    level 2's tiles of the cartridges' theatre), read by globe/earth.ts as the camera wants them */
