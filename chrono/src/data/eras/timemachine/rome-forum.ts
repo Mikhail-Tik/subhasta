@@ -34,6 +34,8 @@ const r1 = (n: number) => Math.round(n * 100) / 100;
 const P = (s: number, t: number): [number, number] => [r1(s * C - t * S), r1(s * S + t * C)];
 /** a point of the plan at height y: [x, y, z] */
 const xyz = (s: number, y: number, t: number): [number, number, number] => { const [x, z] = P(s, t); return [x, y, z]; };
+/** the turn (degrees) of a figure at a looking at b: figures face −z at turn 0 */
+const facing = (a: [number, number], b: [number, number]): number => r1((Math.atan2(-(b[0] - a[0]), -(b[1] - a[1])) * 180) / Math.PI);
 type M = FabricPart['material'];
 /** a box aligned with the road: ls along it, lt across */
 const sbox = (s: number, y: number, t: number, ls: number, h: number, lt: number, material: M, more: Partial<FabricPart> = {}): FabricPart => {
@@ -81,7 +83,7 @@ function temple(o: TempleSpec): FabricPart[] {
   }
   const inset = o.side ? 3 * o.dia : 0.6, deep = o.side ? o.d - 6 * o.dia : o.d * 0.62;
   put('box', at(o.side ? 0 : -(o.d - deep) / 2, 0, top), [o.w - 2 * inset, o.col, deep], o.cella ?? 'marble', o.face);
-  put('gable', at(0, 0, top + o.col), [o.w + 0.6, o.roof, o.d + 0.6], 'roof', o.face);
+  put('gable', at(0, 0, top + o.col), [o.w + 0.6, o.roof, o.d + 0.6], 'tile', o.face);
   if (o.stair) put('stair', at(o.d / 2 + o.stair / 2, 0, y), [o.w * 0.7, o.pod, o.stair], 'marble', o.face, { count: Math.round(o.pod / 0.3) });
   return out;
 }
@@ -138,15 +140,15 @@ const fabric: FabricPart[] = [
   /* the Temple of Concord at the foot of the Capitoline, its wide cella across */
   ...temple({ s: -214, t: -26, w: 40, d: 24, face: '+s', pod: 6, col: 13, dia: 1.3, order: 'corinthian', front: 6, roof: 4, stair: 4 }),
   /* the Curia: the senate house on the north side, its bronze door to the Comitium */
-  on('box', -165, 0, -50, [21, 20, 27], 'brick', '+s', { tint: 0xd8cdb8, dress: { style: 'classical', floors: 1, bays: 3, roof: 'gable', roofMaterial: 'roof', plinth: 1 } }),
+  on('box', -165, 0, -50, [21, 20, 27], 'brick', '+s', { tint: 0xd8cdb8, dress: { style: 'classical', floors: 1, bays: 3, roof: 'gable', roofMaterial: 'tile', plinth: 1 } }),
   sbox(-165, 0, -36.4, 4, 7, 0.3, 'bronze'),
   /* the Basilica Aemilia (north): the hall and its two storeys of arcades to the Forum; the step before them */
-  on('box', -100, 0, -60, [90, 18, 30], 'marble', '-t', { dress: { style: 'classical', floors: 0, roof: 'gable', roofMaterial: 'roof' } }),
+  on('box', -100, 0, -60, [90, 18, 30], 'marble', '-t', { dress: { style: 'classical', floors: 0, roof: 'gable', roofMaterial: 'tile' } }),
   on('arcade', -100, 0, -41.5, [90, 9, 6], 'marble', '-t', { order: 'tuscan', count: 16 }),
   on('arcade', -100, 9, -41.5, [90, 7.5, 6], 'marble', '-t', { order: 'ionic', count: 16 }),
   sbox(-100, 0, -37.6, 90, 0.45, 1.2, 'stone'),
   /* the Basilica Julia (south): the hall and its two storeys of arcades; the step */
-  on('box', -100, 0, 58, [100, 18, 39], 'marble', '+t', { dress: { style: 'classical', floors: 0, roof: 'gable', roofMaterial: 'roof' } }),
+  on('box', -100, 0, 58, [100, 18, 39], 'marble', '+t', { dress: { style: 'classical', floors: 0, roof: 'gable', roofMaterial: 'tile' } }),
   on('arcade', -100, 0, 35.5, [100, 9, 6], 'marble', '+t', { order: 'tuscan', count: 18 }),
   on('arcade', -100, 9, 35.5, [100, 8, 6], 'marble', '+t', { order: 'tuscan', count: 18 }),
   sbox(-100, 0, 31.8, 100, 0.45, 1.2, 'stone'),
@@ -214,6 +216,7 @@ export const romeForum: RoomScene = {
       'Палатин и Капитолий — холмы с гладкой вершиной. На Палатине — терраса и дом Тиберия (Domus Tiberiana — часть дворцового комплекса Домициана: Д. Ночера, 2018); его объём и цвет — допущение. На Капитолии — площадка и храм Юпитера, восстановленный Домицианом из пентелийского мрамора (Романо и соавт., 2012); размеры, ордер и ориентация храма — допущение.',
       'Храм Весты круглый, как на ауреусах Веспасиана с храмом Весты (С. Арсенас и Дж. Уотсон, 2023); круглая целла, число колонн и их ордер — допущение.',
       'Храмы Божественного Юлия (освящён в 29 году до н. э.: Д. Филлипс, 2011) и Согласия (обновлён при Августе: Ж. Кисс, 2024) — по общему типу римского храма на подиуме; их размеры, ордер и ориентация — допущение.',
+      'Кровли храмов, базилик и курии — черепичные, по общему типу римских построек; материал и цвет черепицы — допущение (B-31: прежде они были тёмными, как кровельное железо XIX века).',
       'Дым над храмом Весты — огонь её культа (Миддлтон, 1886, о храме и культе Весты); дым у жертвенника перед храмом Юпитера — допущение.',
       'День и час (15 апреля 90 года по григорианскому счёту, 10:00) выбраны для света.',
     ],
@@ -356,6 +359,37 @@ export const romeForum: RoomScene = {
       note: ours('Гражданин читает свиток у курии.', 'Лавки книготорговцев в Аргилете, между базиликой Эмилия и курией, — у Марциала (см. пасхалку «Книжные лавки Марциала»); человек со свитком и его место — допущение. Тога — по статуе 04.15 (Метрополитен-музей).') },
     { id: 'buyer', space: 'forum', dress: 'roman-stola', pose: 'talk', at: P(-112, 27.5), turn: -125, palette: [0x5a6a7a, 0xe0d4bb, 0xb89a5a], height: 1.6,
       note: ours('Горожанка торгуется у ступеней базилики Юлия.', 'Причёска и драпировка — по портрету Коминии Тихе (Метрополитен-музей, 38.27); торговля на ступенях — допущение, как и у торговца рядом.') },
+    /* B-31: the square ahead of the eye at its business (all ours: who stood here on 15 April 90 is not recorded) */
+    { id: 'group-1', space: 'forum', dress: 'roman-toga', pose: 'talk', at: P(-112, -10), turn: facing(P(-112, -10), P(-109.5, -11)), palette: [0xe8e1cd, 0xd5c9b0, 0x6b2737], height: 1.71,
+      note: ours('Трое граждан в тогах спорят посреди площади.', 'Тога — по мраморной статуе тогата I века (Метрополитен-музей, 04.15); спор и цвета — допущение.') },
+    { id: 'group-2', space: 'forum', dress: 'roman-toga', pose: 'talk', at: P(-109.5, -12.5), turn: facing(P(-109.5, -12.5), P(-111, -10)), palette: [0xe2dac5, 0xd2c6ac, 0x7b6a4c], height: 1.68,
+      note: ours('Второй из троих.', 'Тога — по мраморной статуе тогата I века (Метрополитен-музей, 04.15); цвета — допущение.') },
+    { id: 'group-3', space: 'forum', dress: 'roman-tunic', pose: 'stand', at: P(-108.5, -9.2), turn: facing(P(-108.5, -9.2), P(-111, -11)), palette: [0x6f5b80, 0xd6c8a6, 0x5a4a32], height: 1.66,
+      note: ours('Третий, в тунике, слушает.', 'Туника — по статуе тогата (Метрополитен-музей, 04.15), где она видна под тогой; цвет — допущение.') },
+    { id: 'lady', space: 'forum', dress: 'roman-stola', pose: 'walk', at: P(-118, 15), path: [P(-118, 15), P(-60, 21), P(-12, 25)], palette: [0x3f5d6e, 0xe6dac2, 0xb89a5a], height: 1.62,
+      note: ours('Горожанка идёт к храму Весты.', 'Причёска и драпировка — по портрету Коминии Тихе на погребальном алтаре ок. 90—100 гг. (Метрополитен-музей, 38.27); путь и цвета — допущение.') },
+    { id: 'maid', space: 'forum', dress: 'roman-tunic', pose: 'carry', holds: 'basket', at: P(-120, 16.6), path: [P(-120, 16.6), P(-62, 22.6), P(-14, 26.6)], palette: [0xa8896a, 0xd8caa8, 0x5a4a32], height: 1.56,
+      note: ours('Служанка с корзиной идёт следом.', 'Туника — по статуе тогата (Метрополитен-музей, 04.15), где она видна под тогой; ноша и путь — допущение.') },
+    { id: 'carrier-1', space: 'forum', dress: 'roman-tunic', pose: 'carry', holds: 'sack', at: P(-30, -3), path: [P(-30, -3), P(-126, -1.5)], palette: [0x8d7350, 0xcbb991, 0x4d3f2b], height: 1.69,
+      note: ours('Носильщик с мешком идёт с Велии к рострам.', 'Туника — по статуе тогата (Метрополитен-музей, 04.15), где она видна под тогой; ноша и путь — допущение.') },
+    { id: 'carrier-2', space: 'forum', dress: 'roman-tunic', pose: 'carry', holds: 'sack', at: P(-27.5, -4.6), path: [P(-27.5, -4.6), P(-123.5, -3.1)], palette: [0x7a6448, 0xc7b58c, 0x4d3f2b], height: 1.72,
+      note: ours('Второй носильщик.', 'Туника — по статуе тогата (Метрополитен-музей, 04.15), где она видна под тогой; ноша и путь — допущение.') },
+    { id: 'sitter', space: 'forum', dress: 'roman-tunic', pose: 'sit', at: P(-97, 29.2), turn: facing(P(-97, 29.2), P(-97, 0)), palette: [0x5b6e56, 0xd3c5a2, 0x5a4a32], height: 1.67,
+      note: ours('Человек отдыхает на ящике у ступеней базилики Юлия.', 'Ступени базилики (Томас, 2001); туника — по статуе тогата (метрополитен-музей, 04.15), где она видна под тогой; поза и цвет — допущение.') },
+    { id: 'seller-2', space: 'forum', dress: 'roman-tunic', pose: 'work', at: P(-104, -27), turn: facing(P(-104, -27), P(-104, 0)), palette: [0x86523a, 0xd1c29e, 0x5a4a32], height: 1.66,
+      note: ours('Торговец на ступенях базилики Эмилия.', 'Туника — по статуе тогата (Метрополитен-музей, 04.15), где она видна под тогой; торговля на ступенях и облик — допущение.') },
+    { id: 'buyer-2', space: 'forum', dress: 'roman-toga', pose: 'talk', at: P(-103.5, -24.6), turn: facing(P(-103.5, -24.6), P(-104, -27)), palette: [0xe6dfcc, 0xd6cbb2, 0x7b6a4c], height: 1.7,
+      note: ours('Покупатель приценивается.', 'Тога — по мраморной статуе тогата I века (Метрополитен-музей, 04.15); торговля — допущение.') },
+    { id: 'reader-2', space: 'forum', dress: 'roman-toga', pose: 'read', at: P(-63, 8.5), turn: facing(P(-63, 8.5), P(-140, 6)), palette: [0xe9e2d0, 0xd8cdb6, 0x6b2737], height: 1.69,
+      note: ours('Гражданин читает свиток у ступеней храма Божественного Юлия.', 'Тога — по мраморной статуе тогата I века (Метрополитен-музей, 04.15); свиток и место — допущение.') },
+    { id: 'comer', space: 'forum', dress: 'roman-toga', pose: 'walk', at: P(60, 1), path: [P(60, 1), P(-118, 2.5)], palette: [0xe3dbc7, 0xd1c5ab, 0x6b2737], height: 1.73,
+      note: ours('Гражданин идёт от арки Тита к рострам.', 'Тога — по мраморной статуе тогата I века (Метрополитен-музей, 04.15); маршрут и цвет — допущение.') },
+    { id: 'pair-3', space: 'forum', dress: 'roman-toga', pose: 'talk', at: P(-76, -8), turn: facing(P(-76, -8), P(-73.6, -9.6)), palette: [0xe7e0cc, 0xd5cab0, 0x7b6a4c], height: 1.7,
+      note: ours('Двое беседуют у дороги.', 'Тога — по мраморной статуе тогата I века (Метрополитен-музей, 04.15); беседа и цвета — допущение.') },
+    { id: 'pair-4', space: 'forum', dress: 'roman-stola', pose: 'talk', at: P(-73.6, -9.6), turn: facing(P(-73.6, -9.6), P(-76, -8)), palette: [0x7d3b46, 0xe3d6bd, 0xb89a5a], height: 1.61,
+      note: ours('Его собеседница.', 'Причёска и драпировка — по портрету Коминии Тихе на погребальном алтаре ок. 90—100 гг. (Метрополитен-музей, 38.27); цвета — допущение.') },
+    { id: 'matron-2', space: 'forum', dress: 'roman-stola', pose: 'walk', at: P(-92, -19), path: [P(-92, -19), P(-40, -14), P(10, -12)], palette: [0x9a7b3e, 0xe2d5bb, 0xb89a5a], height: 1.63,
+      note: ours('Горожанка идёт вдоль базилики Эмилия.', 'Причёска и драпировка — по портрету Коминии Тихе на погребальном алтаре ок. 90—100 гг. (Метрополитен-музей, 38.27); путь и цвета — допущение.') },
   ],
   view: 'city',
   /* 2.6: the trees, the things about the street, the road and the smoke */
@@ -384,7 +418,7 @@ export const romeForum: RoomScene = {
         at('brown2020', 'аннотация', 'S')) },
     { kind: 'sack', at: [spot(152, 8), spot(153.1, 8.5), spot(30, -10.4)],
       note: ours('Мешки с поклажей носильщика.', 'Носильщик в сцене — допущение (см. «Люди»); груз — тоже.') },
-    { kind: 'crate', at: [spot(151, 9.3), spot(154.6, 9.1)],
+    { kind: 'crate', at: [spot(151, 9.3), spot(154.6, 9.1), spot(-97, 29.5)],
       note: ours('Ящики у лавки.', 'Лавки Священной дороги (Ричмонд и Паттерсон, OCD); ящики — допущение.', at('richmond2016', 'статья «via Sacra», аннотация', 'S')) },
   ],
   roads: [
