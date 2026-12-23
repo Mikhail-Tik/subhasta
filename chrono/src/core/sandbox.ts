@@ -151,7 +151,9 @@ export function checkScene(scene: RoomScene, mode: 'draft' | 'release'): Issue[]
   if (scene.lede.text.length > 200) err('lede', `вступление ${scene.lede.text.length} знаков (> 200)`);
   /* the sandbox's own shape */
   for (const i of scene.items) if (i.sight && (!i.action || i.sight.fov < 2 || i.sight.fov > 20)) err(i.id, 'подзорная труба без действия или с полем зрения вне 2–20°');
-  if (scene.items.length < 6 || scene.items.length > 10) err('items', `предметов ${scene.items.length}: нужно от 6 до 10`);
+  /* B-43: six things at least, and up to ten for each space (owner's rule of 23 Dec 2026: things are only ever added) */
+  const most = 10 * Math.max(1, scene.spaces.length);
+  if (scene.items.length < 6 || scene.items.length > most) err('items', `предметов ${scene.items.length}: нужно от 6 до ${most}`);
   if (scene.eggs.length < 2 || scene.eggs.length > 3) err('eggs', `пасхалок ${scene.eggs.length}: нужно 2–3`);
   if (scene.quest.steps.length !== 3) err('quest', 'квест — ровно три шага');
   const spaces = new Set(scene.spaces.map((s) => s.id)), items = new Set(scene.items.map((i) => i.id));
@@ -161,7 +163,10 @@ export function checkScene(scene: RoomScene, mode: 'draft' | 'release'): Issue[]
     const sp = scene.spaces.find((s) => s.id === i.space);
     if (sp) {
       const [x0, x1, z0, z1] = sp.bounds, [x, , z] = i.at;
-      if (x < x0 - 3 || x > x1 + 3 || z < z0 - 3 || z > z1 + 3) err(i.id, 'предмет вне досягаемости из своего пространства');
+      /* within an arm's reach of where one walks; a thing hung on a wall or set up on a stage (its foot 1.2 m or more above the
+         floor) is looked at across the floor before it, from up to 7 m (B-43: the empty frame behind the dais) */
+      const r = i.at[1] >= 1.2 ? 7 : 3;
+      if (x < x0 - r || x > x1 + r || z < z0 - r || z > z1 + r) err(i.id, 'предмет вне досягаемости из своего пространства');
     }
   }
   for (const lens of LENSES) if (!scene.items.some((i) => i.lenses.includes(lens))) warn('lenses', `линза «${lens}» ничего не подсвечивает`);

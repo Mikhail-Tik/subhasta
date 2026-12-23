@@ -84,6 +84,9 @@ const fabric: FabricPart[] = [
   ...wallX(CZ0 - 0.05, HX + T, CX, CH, 0.1, [[26, 1.6, 'door']]),
   /* the table by the corridor's window where the telephone stands */
   box(-22, 0, CZ1 - 0.9, 1.6, 0.76, 0.8, 'oak'),
+  /* B-43: a long table of the parties' literature for sale (Reed 1919, p. 33), heaped with pamphlets */
+  box(3.2, 0, CZ1 - 0.85, 4.4, 0.8, 0.8, 'oak'),
+  ...[[1.4, 0.06], [3.6, 0.1], [4.6, 0.05], [5.0, 0.08]].map(([x, h]) => box(x!, 0.8, CZ1 - 0.85, 0.36, h!, 0.5, 'paper')),
 ];
 
 export const petrograd1917: RoomScene = {
@@ -172,6 +175,82 @@ export const petrograd1917: RoomScene = {
         at('mayak1', 'т. 1, с. 25')),
       action: { verb: 'Открыть книжку', done: 'Книжка открыта', states: 2 },
     },
+    /* B-43: things of the night after John Reed, an eyewitness (Ten Days that Shook the World, 1919): the card of a vote, the refectory's
+       tea and ticket, a stamp for small change, a pamphlet, a rifle among the delegates, the empty frame of the dais, a bundle of papers,
+       the sign of the corridors. Only added: the things above stay as they were */
+    {
+      id: 'mandate', name: 'Мандат делегата', shape: 'smolny-card', space: 'hall', at: [-12.4, 0.45, -0.72], turn: 90, feel: 'paper', lenses: ['history', 'society'],
+      caption: once('Голосовали мандатами: в 22:35 Каменев попросил поднять карточки тех, кто «за» обращение о мире. Принято единогласно.',
+        'Американский журналист Джон Рид, очевидец съезда: «It was exactly 10:35 when Kameniev asked all in favour of the proclamation to hold up their cards… Unanimous» — Ten Days that Shook the World (1919), p. 132, перевод редакции. Вид мандата — наш.',
+        at('reed1919', 'p. 132')),
+      detail: once('В два часа ночи так же голосовали Декрет о земле: против — один делегат, крестьянские депутаты не помнили себя от радости.',
+        'Американский журналист Джон Рид, очевидец съезда: «At two o’clock the Land Decree was put to vote, with only one against and the peasant delegates wild with joy» — p. 137, перевод редакции.',
+        at('reed1919', 'p. 137')),
+      action: { verb: 'Поднять мандат', done: 'Мандат поднят', states: 2 },
+    },
+    {
+      id: 'rifle', name: 'Винтовка со штыком', shape: 'smolny-rifle', space: 'hall', at: [-15.6, 0, -5.62], feel: 'metal', lenses: ['history'],
+      caption: once('В зале штыки — у стен и между делегатами: Военно-революционный комитет вооружал всех против наступавшего Керенского.',
+        'Американский журналист Джон Рид, очевидец съезда: «There were bayonets at the edges of the room, bayonets pricking up among the delegates; the Military Revolutionary Committee was arming everybody» — p. 139, перевод редакции. Образец винтовки (трёхлинейка со штыком) — наше допущение.',
+        at('reed1919', 'p. 139')),
+    },
+    {
+      id: 'frame', name: 'Пустая рама', shape: 'smolny-frame', space: 'hall', at: [18.93, 1.35, 0], turn: 90, feel: 'wood', lenses: ['history', 'art'],
+      caption: once('Позади сцены — золочёная рама, из которой вырезан императорский портрет. В этом бальном зале прежде бывали великие княжны.',
+        'Американский журналист Джон Рид, очевидец съезда: «at one end a dais… and a gold frame behind, from which the Imperial portrait had been cut. Here on festal occasions… a setting for Grand Duchesses» — p. 34, перевод редакции. Размер и резьба рамы — наши.',
+        at('reed1919', 'p. 34')),
+      detail: once('Смольный институт до революции — знаменитое училище для дочерей русской знати под покровительством императрицы. Теперь в его белых классах — комитеты Советов и партий.',
+        'Американский журналист Джон Рид, очевидец съезда: «Under the old regime a famous convent-school for the daughters of the Russian nobility, patronised by the Tsarina herself, the Institute had been taken over by the revolutionary organisations» — p. 32, перевод редакции.',
+        at('reed1919', 'p. 32')),
+    },
+    {
+      id: 'tea', name: 'Жестяная кружка', shape: 'smolny-tincup', space: 'corridor', at: [-22.65, 0.76, CZ1 - 1.15], feel: 'metal', lenses: ['society'],
+      caption: once('Внизу, в столовой Смольного, чай в жестяной кружке стоил пять копеек; к щам и каше давали ложку из корзины.',
+        'Американский журналист Джон Рид, очевидец съезда: «Five kopeks paid for tea in a tin cup. From a basket one grabbed a greasy wooden spoon» — p. 33, перевод редакции. Вид кружки — наш.',
+        at('reed1919', 'p. 33')),
+      detail: once('Наверху был буфет для ЦИК — туда ходили все: хлеб, густо намазанный маслом, и бесконечные стаканы чаю.',
+        'Американский журналист Джон Рид, очевидец съезда: «Upstairs was another eating-place, reserved for the Tsay-ee-kah — though every one went there. Here could be had bread thickly buttered and endless glasses of tea» — p. 33, перевод редакции.',
+        at('reed1919', 'p. 33')),
+      action: { verb: 'Налить чаю', done: 'Чай налит', states: 2 },
+    },
+    {
+      id: 'ticket', name: 'Талон на обед', shape: 'smolny-ticket', space: 'corridor', at: [-22.2, 0.76, CZ1 - 0.6], turn: 12, feel: 'paper', lenses: ['society'],
+      caption: once('Талон на обед в столовой Смольного — два рубля: щи, мясо, каша, ломти чёрного хлеба. В очереди стояла тысяча человек.',
+        'Американский журналист Джон Рид, очевидец съезда: «For two rubles I bought a ticket entitling me to dinner, and stood in line with a thousand others… cabbage soup, hunks of meat and piles of kasha, slabs of black bread» — p. 33, перевод редакции. Вид талона — наш.',
+        at('reed1919', 'p. 33')),
+    },
+    {
+      id: 'pamphlet', name: 'Брошюра Ленина', shape: 'smolny-pamphlet', space: 'corridor', at: [2.2, 0.8, CZ1 - 0.85], turn: -8, feel: 'paper', lenses: ['history', 'society'],
+      caption: once('Брошюру Ленина о том, удержат ли большевики власть, Джон Рид купил на Невском за день до восстания.',
+        'Американский журналист Джон Рид, очевидец съезда: «I bought a pamphlet by Lenin, “Will the Bolsheviki be Able to Hold the Power?”» — p. 59, перевод редакции; русское заглавие брошюры по изданию 1917 года не сверено, поэтому не приводится. Обложка — наша.',
+        at('reed1919', 'p. 59')),
+      detail: once('На лестничных площадках Смольного стояли длинные столы, заваленные брошюрами и литературой разных партий, — их продавали.',
+        'Американский журналист Джон Рид, очевидец съезда: «Long tables stood at the head of the stairs on every floor, and on the landings, heaped with pamphlets and the literature of the different political parties, for sale» — p. 33, перевод редакции.',
+        at('reed1919', 'p. 33')),
+      action: { verb: 'Раскрыть брошюру', done: 'Брошюра раскрыта', states: 2 },
+    },
+    {
+      id: 'stamp', name: 'Марка вместо мелочи', shape: 'smolny-stamp', space: 'corridor', at: [2.75, 0.8, CZ1 - 0.75], turn: 20, feel: 'paper', lenses: ['society', 'history'],
+      caption: once('Разменной монеты не было: за брошюру Рид заплатил почтовой маркой — марки ходили вместо мелочи.',
+        'Американский журналист Джон Рид, очевидец съезда: «paying for it with one of the stamps which did duty for small change» — p. 59, перевод редакции. Рисунок и цвет марки — наши.',
+        at('reed1919', 'p. 59')),
+    },
+    {
+      id: 'bundle', name: 'Пачка газет', shape: 'smolny-bundle', space: 'corridor', at: [5.2, 0, CZ1 - 0.75], turn: 6, feel: 'paper', lenses: ['history', 'society'],
+      caption: once('По коридорам спешат солдаты и рабочие, согнувшись под огромными пачками газет и прокламаций; сапоги гремят по полу.',
+        'Американский журналист Джон Рид, очевидец съезда: «thronged with hurrying shapes of soldiers and workmen, some bent under the weight of huge bundles of newspapers, proclamations… The sound of their heavy boots made a deep and incessant thunder on the wooden floor» — pp. 32–33, перевод редакции.',
+        at('reed1919', 'pp. 32—33')),
+      detail: once('«Рабочий и солдат» — газета Петроградского совета, орган большевиков. Накануне съезда она звала делегатов не верить слухам, будто съезда не будет.',
+        'Американский журналист Джон Рид, очевидец съезда: «Rabotchi i Soldat (Worker and Soldier), organ of the Bolshevik Petrograd Soviet» — p. 23; призыв к делегатам — pp. 34—35, перевод редакции.',
+        at('reed1919', 'p. 23'), at('reed1919', 'pp. 34—35')),
+      action: { verb: 'Развязать пачку', done: 'Пачка развязана', states: 2 },
+    },
+    {
+      id: 'sign', name: 'Объявление на стене', shape: 'smolny-sign', space: 'corridor', at: [9.5, 1.25, CZ0 + 0.06], turn: 180, feel: 'paper', lenses: ['society', 'art'],
+      caption: once('«Товарищи, для вашего-же здоровья, соблюдайте чистоту» — такие листы висели в Смольном повсюду.',
+        'Американский журналист Джон Рид, очевидец съезда: лист напечатан в его книге по-русски (p. 33): «Signs were posted up everywhere». Размер листа — наш.',
+        at('reed1919', 'p. 33')),
+    },
   ],
   quest: {
     title: 'Ночь, когда меняется власть',
@@ -256,6 +335,9 @@ export const petrograd1917: RoomScene = {
   ],
   view: 'city',
   sources: [
+    { id: 'reed1919', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'Джон Рид (John Reed)', year: 1919,
+      title: 'Ten Days that Shook the World. New York: Boni and Liveright, 1919', url: 'https://archive.org/details/B-001-003-825',
+      note: 'Американский журналист, очевидец заседаний II съезда Советов в Смольном. Страницы сверены по снимку издания 1919 года (Google, archive.org), 23.12.2026; цитаты — в переводе редакции, оригинал — в основании каждой строки.' },
     { id: 'mayak1', sourceType: 'memoir', host: 'academic_edition', authorOrInstitution: 'В. В. Маяковский',
       title: 'Я сам // Полное собрание сочинений: В 13 т. Т. 1. М.: Гос. изд-во худож. лит., 1955. Подготовка текста и примечания В. А. Катаняна',
       year: 1955, url: 'https://feb-web.ru/feb/mayakovsky/texts/ms0/ms1/ms1-007-.htm' },
