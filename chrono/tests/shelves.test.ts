@@ -29,8 +29,22 @@ describe.each(Object.entries(CARTRIDGES))('the cut of %s', (_, raw) => {
   it('keeps the chapters\' later fields (the exam, the questions) out of the core: the first screen does not carry them', () => {
     for (const [, fields] of Object.entries(CHAPTER_SHELVES)) for (const c of (core.cartridge.chapters ?? []) as Record<string, unknown>[])
       for (const f of fields) expect(c[f], `${String(c.id)}.${f}`).toBeUndefined();
-    for (const [, fields] of Object.entries(BEAT_SHELVES)) for (const c of (core.cartridge.chapters ?? []) as { narrativeBeats?: Record<string, unknown>[] }[])
-      for (const b of c.narrativeBeats ?? []) for (const f of fields) expect(b[f]).toBeUndefined();
+    /* the scenes' later fields too; the first chapter, which the page opens on, keeps its scenes' words, and every chapter its first scene's */
+    const list = (core.cartridge.chapters ?? []) as { order: number; narrativeBeats?: Record<string, unknown>[] }[];
+    const opening = [...list].sort((x, y) => x.order - y.order)[0];
+    for (const [shelf, fields] of Object.entries(BEAT_SHELVES)) for (const c of list)
+      for (const [i, b] of (c.narrativeBeats ?? []).entries()) for (const f of fields) {
+        if ((c === opening || i === 0) && shelf === 'story') expect(b[f]).toBeDefined();
+        else expect(b[f]).toBeUndefined();
+      }
+  });
+
+  it('keeps of the grid only its counts in the core: how many documents each region has in a chapter, and no document\'s id', () => {
+    const grid = core.inventory.grid, nodes = (whole.synchrony ?? []) as { id: string; chapterId: string; regionId: string }[];
+    expect(Object.values(grid).flatMap((by) => Object.values(by)).reduce((a, n) => a + n, 0)).toBe(nodes.length);
+    for (const n of nodes) expect(grid[n.chapterId]?.[n.regionId], n.id).toBeGreaterThan(0);
+    const text = JSON.stringify(core.inventory);
+    for (const n of nodes.slice(0, 40)) expect(text.includes(`"${n.id}"`), n.id).toBe(false);
   });
 
   it('keeps the shelves\' fields out of the core, but for the documents its scenes quote', () => {
@@ -66,6 +80,12 @@ describe.each(Object.entries(CARTRIDGES))('the cut of %s', (_, raw) => {
     const days = [0.1, 0.35, 0.5, 0.65, 0.9].map((t) => full.dayOfT(t));
     const roads = (x: typeof ix) => [...full.roster.keys()].flatMap((id) => days.map((d) => x.personAt(id, d)?.at ?? null));
     const before = roads(ix);
+    /* the scenes' words: the first chapter's and every chapter's first from the start, the rest once `story` is in, on the very
+       scenes the film holds */
+    const words = (x: typeof ix) => x.beats.map((k) => k.beat.caption ?? null);
+    const early = (x: typeof ix, i: number) => x.beats[i]!.chapterIndex === 0 || x.beats[i]!.beatInChapter === 0;
+    expect(words(ix).filter((_w, i) => early(ix, i))).toEqual(words(full).filter((_w, i) => early(full, i)));
+    expect(words(ix).filter((w, i) => w && !early(ix, i))).toEqual([]);
     expect(ix.has('people')).toBe(false);
     await ix.need('battles', 'people');
     await ix.need('people');                  /* read once */
@@ -73,6 +93,7 @@ describe.each(Object.entries(CARTRIDGES))('the cut of %s', (_, raw) => {
     expect(roads(ix)).toEqual(before);
     await ix.need(...SHELF_NAMES);
     expect(ix.has(...SHELF_NAMES)).toBe(true);
+    expect(words(ix)).toEqual(words(full));
     expect(ix.pkg).toEqual(full.pkg);
     expect(ix.people.size).toBe(full.people.size);
     expect(ix.battles.size).toBe(full.battles.size);
@@ -80,6 +101,21 @@ describe.each(Object.entries(CARTRIDGES))('the cut of %s', (_, raw) => {
     expect(ix.chapters.map((_, i) => ix.nodesOf(i).map((n) => n.id))).toEqual(full.chapters.map((_, i) => full.nodesOf(i).map((n) => n.id)));
     expect(roads(ix)).toEqual(roads(full));
     for (const s of full.pkg.sources) expect(ix.source(s.id), s.id).toEqual(s);
+  });
+
+  it('reads a shelf asked for `soon` after the frame being drawn, once, and does not ask a shelf that failed again at once', async () => {
+    const asked: ShelfName[] = [];
+    let fail = true;
+    const ix = openEra(copy(core), (name) => { asked.push(name); return fail ? Promise.reject(new Error('offline')) : Promise.resolve(copy(shelves[name]) as Shelf); });
+    ix.soon('story'); ix.soon('story');
+    expect(asked).toEqual([]);                                       /* not while the frame is drawn */
+    await new Promise((r) => setTimeout(r, 5));
+    expect(asked).toEqual(['story']);
+    ix.soon('story'); await new Promise((r) => setTimeout(r, 5));
+    expect(asked).toEqual(['story']);                                /* the failed shelf waits before it is asked for again */
+    fail = false;
+    await ix.need('story');                                          /* a reader that waits for it still gets it */
+    expect(ix.has('story')).toBe(true);
   });
 
   it('carries the epoch on the grid\'s shelf, as the page\'s cut does (vite.config.ts): none in the first screen, all after', async () => {

@@ -93,7 +93,7 @@ export function sameTimeOf(ix: EraIndex, day: number, here: LatLng | null, chapt
   /* the grid's documents (their headlines: the grid's shelf holds them) and the chronicle's events of the very day, elsewhere; the
      scene's own chapter first, then the rest of the grid, so that a seam between chapters does not cut the same days apart */
   const order = ix.chapters.map((_, i) => i).sort((a, b) => (a === chapterIndex ? -1 : b === chapterIndex ? 1 : a - b));
-  const grid = ix.has('synchrony') ? order.flatMap((i) => ix.gridOf(i)).map((e) => ix.nodes.get(e.id)).filter((n) => !!n) : [];
+  const grid = ix.has('synchrony') ? order.flatMap((i) => ix.nodesOf(i)) : [];
   /* the nearest day of a record's span to the scene's day: where a touch sends the film */
   const dayOf = (h: HistoricalDate): number => {
     const [a, z] = span(h);

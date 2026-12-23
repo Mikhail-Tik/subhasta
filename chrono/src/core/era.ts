@@ -15,7 +15,7 @@ import type {
 import { hoursOf, isoToJdn } from './calendar';
 import { type Epoch, readEpoch } from './epoch';
 import { type LatLng, type Vec3, EARTH_KM, angleBetween, clamp, distanceKm, lerp, llToVec, normalize, slerp, vecToLl } from './math';
-import { type BattleEntry, type EraCore, type EventEntry, type NodeEntry, type PersonEntry, type Shelf, type ShelfName, type StopEntry, SHELF_NAMES, inventoryOf, openInventory, putGrounds, putShelf } from './shelves';
+import { type BattleEntry, type EraCore, type EventEntry, type GridEntry, type NodeEntry, type PersonEntry, type Shelf, type ShelfName, type StopEntry, SHELF_NAMES, inventoryOf, openInventory, putGrounds, putShelf } from './shelves';
 
 /** A scene on the timeline. */
 export interface BeatKey {
@@ -102,8 +102,8 @@ export interface EraIndex {
   events: EventEntry[];
   /** the battles drawn by the hour: a name, a day, a place, the sides */
   fields: Map<string, BattleEntry>;
-  /** the documents of a chapter's grid, in the grid's order: which region, which day */
-  gridOf(chapterIndex: number): NodeEntry[];
+  /** the documents of a chapter's grid, one entry each: from which region (the pins count them; the documents are `nodesOf`) */
+  gridOf(chapterIndex: number): GridEntry[];
 
   /* the shelves */
   /** whether these shelves are read */
@@ -112,6 +112,8 @@ export interface EraIndex {
   need(...shelves: ShelfName[]): Promise<void>;
   /** the shelves, not read yet, that carry these sources */
   shelvesOf(sourceIds: Iterable<string>): ShelfName[];
+  /** reads these shelves once the frame being drawn is done (a shelf asked for while the first frame is drawn comes after it) */
+  soon(...shelves: ShelfName[]): void;
   /** a shelf came in; returns the way to stop listening */
   onShelf(listener: (shelf: ShelfName) => void): () => void;
 }
@@ -307,6 +309,9 @@ export const styleWidthKm = (style: TrajectoryStyle): number => STYLE_WIDTH[styl
 const gridOrder = (a: NodeEntry, b: NodeEntry): number =>
   Number(a.later ?? false) - Number(b.later ?? false) || isoToJdn(a.date.start) - isoToJdn(b.date.start) || a.id.localeCompare(b.id);
 
+/** how soon a shelf that did not come is asked for again by `soon` */
+const RETRY_MS = 4000;
+
 export function indexEra(pkg: HistoricalEraPackage, supply?: ShelfSupply, epochRaw?: unknown): EraIndex {
   const chapters = [...pkg.chapters].sort((a, b) => a.order - b.order);
   const beats = beatsOf(chapters);
@@ -339,7 +344,7 @@ export function indexEra(pkg: HistoricalEraPackage, supply?: ShelfSupply, epochR
   const inv = supply ? openInventory(supply.core.inventory) : inventoryOf(pkg);
   const byDate = (a: EventEntry, b: EventEntry): number => isoToJdn(a.date.start) - isoToJdn(b.date.start) || a.id.localeCompare(b.id);
   const roster = new Map(inv.people.map((p) => [p.id, p])), events = [...inv.events].sort(byDate), fields = new Map(inv.battles.map((b) => [b.id, b]));
-  const gridEntries = chapters.map((c) => inv.nodes.filter((n) => n.chapterId === c.id).sort(gridOrder));
+  const gridEntries = chapters.map((c) => inv.nodes.filter((n) => n.chapterId === c.id));
 
   /* the records, filled again in place whenever a shelf comes in */
   const people = new Map<string, Person>(), forces = new Map<string, ForceUnit>(), equipment = new Map<string, EquipmentItem>();
@@ -374,7 +379,7 @@ export function indexEra(pkg: HistoricalEraPackage, supply?: ShelfSupply, epochR
   let epoch = readEpoch(epochRaw ?? supply?.core.epoch);
   const order = new Map((supply?.core.library ?? pkg.sources.map((x) => [x.id, ''] as const)).map(([id], i) => [id, i]));
   const carrier = new Map(supply?.core.library ?? []);
-  const pending = new Map<ShelfName, Promise<void>>(), listeners = new Set<(shelf: ShelfName) => void>();
+  const asked = new Set<ShelfName>(), failed = new Map<ShelfName, number>(), pending = new Map<ShelfName, Promise<void>>(), listeners = new Set<(shelf: ShelfName) => void>();
   const read = (name: ShelfName): Promise<void> => {
     let p = pending.get(name);
     if (!p) {
@@ -424,6 +429,14 @@ export function indexEra(pkg: HistoricalEraPackage, supply?: ShelfSupply, epochR
     has: (...names) => names.every((n) => loaded.has(n)),
     need: (...names) => (!supply ? Promise.resolve() : Promise.all(names.filter((n) => !loaded.has(n)).map(read)).then(() => undefined)),
     shelvesOf: (ids) => { const out = new Set<ShelfName>(); for (const id of ids) { const n = carrier.get(id); if (n && !loaded.has(n)) out.add(n); } return [...out]; },
+    soon: (...names) => {
+      if (!supply) return;
+      /* a shelf that did not come is asked for again, but not more than once in RETRY_MS (a page offline does not ask every frame) */
+      for (const n of names) if (!loaded.has(n) && !pending.has(n) && !asked.has(n) && !(Date.now() - (failed.get(n) ?? -Infinity) < RETRY_MS)) {
+        asked.add(n);
+        setTimeout(() => { asked.delete(n); read(n).catch(() => { failed.set(n, Date.now()); }); }, 0);
+      }
+    },
     onShelf: (f) => { listeners.add(f); return () => listeners.delete(f); },
   };
 }

@@ -23,6 +23,8 @@ export class Clock {
   constructor(private readonly ix: EraIndex, start = 0) {
     this.t = this.target = clamp(start);
     this.last = sampleFrame(ix, this.t);
+    /* a page opened on a scene past the first chapter (by its address) needs that scene's words for its first frame: their shelf at once */
+    if (this.last.caption === undefined && !ix.has('story')) ix.need('story').catch(() => {});
   }
 
   get frame(): Frame { return this.last; }
@@ -76,6 +78,9 @@ export class Clock {
   }
 
   update(dt: number): Frame {
+    /* the scenes' words from the second chapter on stand on a shelf (core/shelves.ts BEAT_SHELVES): the clock runs only once the page
+       draws, so the shelf is asked for with the first frame and read right after it, long before the film can reach the next chapter */
+    if (!this.ix.has('story')) this.ix.soon('story');
     const step = Math.min(0.1, Math.max(0, dt));
     if (this.flight) {
       const f = this.flight;

@@ -17,6 +17,8 @@ export const SHELVES = {
   battles: ['battles'],
   army: ['forces', 'arms', 'equipment', 'uniforms'],
   lessons: ['lessons', 'fires', 'archive'],
+  /* the scenes' words (BEAT_SHELVES): no field of the cartridge whole; the page asks for it with the first frame and reads it right after (core/clock.ts) */
+  story: [],
 } as const satisfies Record<string, readonly string[]>;
 export type ShelfName = keyof typeof SHELVES;
 /** Fields of every chapter that only a later view reads (the exam and the lessons' curriculum, the chapter's own questions): they stand
@@ -25,7 +27,12 @@ export type ShelfName = keyof typeof SHELVES;
 export const CHAPTER_SHELVES = { lessons: ['fgosMarker', 'quizzes'] } as const satisfies Partial<Record<ShelfName, readonly string[]>>;
 /** Fields of every scene (narrative beat) that only a later view reads: the records behind a scene (its provenance, ≈ 40 KB, and the
  *  sources only they name) are read by «Связи» and the reading room, which wait for every shelf; the titles show the scene's words. */
-export const BEAT_SHELVES = { synchrony: ['provenance'] } as const satisfies Partial<Record<ShelfName, readonly string[]>>;
+export const BEAT_SHELVES = { synchrony: ['provenance'], story: ['caption'] } as const satisfies Partial<Record<ShelfName, readonly string[]>>;
+/** …but the first chapter, which the page opens on, keeps its scenes' words in the core, and so does the first scene of every chapter,
+ *  where a link to a chapter (…#borodino) opens the page: a first frame never waits for words. Every other scene's caption (≈ 30 KB of
+ *  1812's core, and more with every new scene) waits on `story`, which is read right after the first frame, long before the film comes
+ *  to the next scene. */
+const FIRST_CHAPTER_BEATS = { synchrony: BEAT_SHELVES.synchrony } as const satisfies Partial<Record<ShelfName, readonly string[]>>;
 type Part = { order: string[]; fields: Record<string, unknown> };
 type ChapterParts = Record<string, Part & { beats?: (Part | null)[] }>;
 /** a record without the fields a shelf carries; what it gave up goes to `put(shelf, part)` */
@@ -67,17 +74,20 @@ export type EventEntry = Pick<ChronicleEvent, 'id' | 'kind' | 'date' | 'title' |
 export type NodeEntry = Pick<SynchronyNode, 'id' | 'chapterId' | 'regionId' | 'date' | 'later'>;
 /** A battle drawn by the hour: its name, day, place, the sides on its field and how many phases the sources give it. */
 export type BattleEntry = Pick<TacticalBattle, 'id' | 'name' | 'chapterId' | 'date' | 'centre' | 'extentKm'> & { sides: FactionId[]; phases: number };
-export interface Inventory { people: PersonEntry[]; events: EventEntry[]; nodes: NodeEntry[]; battles: BattleEntry[] }
-/** A document of the inventory as the core's file holds it: a row, not an object (the grid has hundreds; their keys were a tenth of
- *  the first screen's core). [id, chapter, region, first day, precision, last day or '', 1 when written later]. */
-export type NodeRow = [string, string, string, string, string, string?, 1?];
+/** A document of the grid as the globe needs it before the grid's shelf: in which chapter, from which region (the pins count them). */
+export type GridEntry = Pick<NodeEntry, 'chapterId' | 'regionId'>;
+export interface Inventory { people: PersonEntry[]; events: EventEntry[]; nodes: GridEntry[]; battles: BattleEntry[] }
+/** The grid's documents as the core's file holds them: how many each region has in each chapter, nothing more (the pins on the globe
+ *  and the counts on the «В это же время» button read no other field; the documents themselves stand on the grid's shelf). A new voice
+ *  adds no byte to the first screen. { chapter: { region: count } } */
+export type GridCounts = Record<string, Record<string, number>>;
 /** The inventory as the core's file holds it. */
 /** A stop of a road as the core's file holds it: [first day, last day or '', place, lat, lng]. */
 export type StopRow = [string, string, string, number, number];
 export type PackedPerson = Omit<PersonEntry, 'stops'> & { stops?: StopRow[] };
 /** An event of the chronicle as the core's file holds it: [id, kind, date, title, battle or '', place, lat, lng] (no place: five long). */
 export type EventRow = [string, EventEntry['kind'], EventEntry['date'], string, string, string?, number?, number?];
-export type PackedInventory = Omit<Inventory, 'nodes' | 'people' | 'events'> & { nodes: NodeRow[]; people: PackedPerson[]; events: EventRow[] };
+export type PackedInventory = Omit<Inventory, 'nodes' | 'people' | 'events'> & { grid: GridCounts; people: PackedPerson[]; events: EventRow[] };
 /** The library as the core's file holds it: the ids one a line, and for each its shelf as one letter of `SHELF_NAMES` ('-' the core). */
 export interface PackedLibrary { ids: string; at: string }
 export function packLibrary(lib: [string, ShelfName | ''][]): PackedLibrary {
@@ -95,21 +105,19 @@ export function packInventory(inv: Inventory): PackedInventory {
     if (e.place) row.push(e.place.name, e.place.coord.lat, e.place.coord.lng);
     return row;
   });
-  return { ...inv, people, events, nodes: inv.nodes.map((n) => {
-    const row: NodeRow = [n.id, n.chapterId, n.regionId, n.date.start, n.date.precision];
-    if (n.date.end || n.later) row.push(n.date.end ?? '');
-    if (n.later) row.push(1);
-    return row;
-  }) };
+  const grid: GridCounts = {};
+  for (const n of inv.nodes) { const c = (grid[n.chapterId] ??= {}); c[n.regionId] = (c[n.regionId] ?? 0) + 1; }
+  const { nodes: _, ...rest } = inv;
+  return { ...rest, people, events, grid };
 }
 export function openInventory(inv: PackedInventory): Inventory {
   const people = inv.people.map(({ stops, ...p }): PersonEntry => (stops ? { ...p, stops: stops.map(([from, to, name, lat, lng]) => ({ from, ...(to ? { to } : {}), place: { name, coord: { lat, lng } } }) as StopEntry) } : p));
   const events = inv.events.map(([id, kind, date, title, battleId, name, lat, lng]): EventEntry => ({
     id, kind, date, title, ...(battleId ? { battleId } : {}), ...(name !== undefined ? { place: { name, coord: { lat: lat!, lng: lng! } } } : {}),
   }));
-  return { ...inv, people, events, nodes: inv.nodes.map(([id, chapterId, regionId, start, precision, end, later]) => ({
-    id, chapterId, regionId, date: { start, precision, ...(end ? { end } : {}) } as NodeEntry['date'], ...(later ? { later: true } : {}),
-  })) };
+  const { grid, ...rest } = inv;
+  const nodes: GridEntry[] = Object.entries(grid).flatMap(([chapterId, by]) => Object.entries(by).flatMap(([regionId, n]) => Array.from({ length: n }, () => ({ chapterId, regionId }))));
+  return { ...rest, people, events, nodes };
 }
 
 /** The core file of a cartridge. */
@@ -154,7 +162,7 @@ export function inventoryOf(pkg: { people?: Person[]; chronicle?: ChronicleEvent
       ...(p.stops?.length ? { stops: p.stops.map((s) => ({ ...pick(s, ['from', 'to']), place: placeOf(s.place) })) } : {}),
     })),
     events: (pkg.chronicle ?? []).map((e) => ({ ...pick(e, ['id', 'kind', 'date', 'title', 'battleId']), ...(e.place ? { place: placeOf(e.place) } : {}) })),
-    nodes: (pkg.synchrony ?? []).map((n) => pick(n, ['id', 'chapterId', 'regionId', 'date', 'later'])),
+    nodes: (pkg.synchrony ?? []).map((n) => pick(n, ['chapterId', 'regionId'])),
     battles: (pkg.battles ?? []).map((b) => ({ ...pick(b, ['id', 'name', 'chapterId', 'date', 'centre', 'extentKm']), sides: [...new Set(b.units.map((u) => u.side))], phases: b.phases.length })),
   };
 }
@@ -179,13 +187,15 @@ export function cutCartridge(whole: Record<string, unknown>): { core: EraCore; s
   /* the chapters' later fields leave the core for their shelf (CHAPTER_SHELVES) */
   const parts = {} as Record<ShelfName, ChapterParts>;
   if (Array.isArray(whole.chapters)) {
-    cartridge.chapters = (whole.chapters as Record<string, unknown>[]).map((c) => {
+    const list = whole.chapters as Record<string, unknown>[];
+    const opening = [...list].sort((x, y) => Number(x.order) - Number(y.order))[0];
+    cartridge.chapters = list.map((c) => {
       const id = String(c.id);
       const slot = (shelf: ShelfName) => ((parts[shelf] ??= {})[id] ??= { order: Object.keys(c), fields: {} });
       const kept = strip(c, CHAPTER_SHELVES, (shelf, part) => { slot(shelf).fields = part.fields; });
       if (Array.isArray(kept.narrativeBeats)) {
         const beats = kept.narrativeBeats as Record<string, unknown>[];
-        kept.narrativeBeats = beats.map((b, i) => strip(b, BEAT_SHELVES, (shelf, part) => { const at = slot(shelf); (at.beats ??= new Array(beats.length).fill(null))[i] = part; }));
+        kept.narrativeBeats = beats.map((b, i) => strip(b, c === opening || i === 0 ? FIRST_CHAPTER_BEATS : BEAT_SHELVES, (shelf, part) => { const at = slot(shelf); (at.beats ??= new Array(beats.length).fill(null))[i] = part; }));
       }
       return kept;
     });
