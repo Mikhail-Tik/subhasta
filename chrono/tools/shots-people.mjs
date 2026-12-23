@@ -31,7 +31,8 @@ page.setDefaultTimeout(300000);
 page.on('pageerror', (e) => errors.push(String(e).slice(0, 300)));
 const frames = async (n) => {
   const start = await page.evaluate(() => Number(document.querySelector('.rm-host canvas')?.dataset.frame || 0));
-  await page.waitForFunction((k) => Number(document.querySelector('.rm-host canvas')?.dataset.frame || 0) >= k, start + n);
+  /* a still scene may stop drawing: wait for the frames, or for a while */
+  await page.waitForFunction((k) => Number(document.querySelector('.rm-host canvas')?.dataset.frame || 0) >= k, start + n, { timeout: 60000 }).catch(() => {});
 };
 for (const spec of scenes) {
   const [where, plan = ''] = spec.split(':'), id = where.split('~')[0], tag = where.replace(/[~=&]/g, '-');

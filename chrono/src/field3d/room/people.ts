@@ -17,7 +17,7 @@ import { gaitAt, habit, LEG } from './gait';
 import { regards } from './regard';
 import { buildShade } from './shade';
 import { CLOTH_EDGE, CLOTH_METAL, CLOTH_ROUGH, CLOTH_VERTEX, clothColor, clothNormal, clothPars, FOLD, STUFF, stuffOf, type Fold, type Stuff } from './cloth';
-import { atDetail, band, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lids, limbOf, mantle, moustacheOf, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, toga, traitsOf, trunk, veilOf } from './figure';
+import { atDetail, band, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lids, limbOf, mantle, moustacheOf, mouth, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, toga, traitsOf, trunk, veilOf } from './figure';
 import { ageOf, likenessOf, type Likeness } from './likeness';
 
 export { placeAt } from './gait';
@@ -615,6 +615,9 @@ function buildFigure(fig: Figure, index: number, twin: number, sits: Sit | null,
   /* the upper lids over them (they stay when the eyes close under them in a blink) */
   now = STUFF.skin;
   lids(face).forEach((g) => on(top(g), new THREE.Color(skin).multiplyScalar(0.9).getHex()));
+  /* the mouth: the parting of the lips and their red, drawn over the painted skin (figure.ts) */
+  const lipRed = new THREE.Color(skin).multiply(new THREE.Color(0.9, 0.6, 0.58)).getHex(), parting = new THREE.Color(skin).multiplyScalar(0.4).getHex();
+  mouth(face).forEach((g, i) => on(top(g), i === 0 ? parting : lipRed));
   if (like?.pinceNez) { now = STUFF.metal; pinceNez(face).forEach((g) => on(top(g), 0x8a8478)); }
   /* the brows: grey hair keeps its brows a little darker */
   now = STUFF.hair;

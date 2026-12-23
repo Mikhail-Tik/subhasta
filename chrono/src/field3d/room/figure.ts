@@ -269,8 +269,20 @@ export function frontZ(face: Face, x: number, y: number): number {
   const m = (lo + hi) / 2;
   return headAt(y, Math.cos(m), Math.sin(m), face)[2];
 }
-/** the rings of a head: close together at the eyes, the nose and the mouth */
-const headY = (v: number): number => -0.114 + 0.228 * (0.5 - 0.5 * Math.cos(v * Math.PI) + 0.045 * Math.sin(v * TAU));
+/** the rings of a head: close together at the eyes, the nose and the mouth, so that the lips and the lids are drawn, not smudged —
+ *  even steps of g(y) = y + 1.7·w·tanh((y − m)/w), m between the eyes and the mouth, read back by halving (and kept once read) */
+const RING_M = -0.03, RING_W = 0.036, ringG = (y: number): number => y + 1.7 * RING_W * Math.tanh((y - RING_M) / RING_W);
+const RINGS = new Map<number, number>();
+const headY = (v: number): number => {
+  const kept = RINGS.get(v);
+  if (kept !== undefined) return kept;
+  const g0 = ringG(-0.114), g1 = ringG(0.114), want = g0 + (g1 - g0) * v;
+  let lo = -0.114, hi = 0.114;
+  for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (ringG(m) < want) lo = m; else hi = m; }
+  const y = v <= 0 ? -0.114 : v >= 1 ? 0.114 : (lo + hi) / 2;
+  RINGS.set(v, y);
+  return y;
+};
 
 /** The head about its own middle: the skin with the redness of cheeks and lips, the brows in the hair's colour (`skin`, `hair`: linear). */
 export function head(face: Face, skin: THREE.Color, hair: THREE.Color, fine = false): THREE.BufferGeometry {
@@ -334,6 +346,34 @@ export function brows(face: Face, seed: number): THREE.BufferGeometry[] {
     return p;
   }, (u, v) => 0.8 + 0.3 * Math.sin(u * 40 + v * 3 + seed), { open: true }));
   return out;
+}
+/** The mouth drawn, not only painted: the dark parting of the lips and the red of the upper and the lower lip, laid on the face just
+ *  above its skin, so that the mouth reads sharp from a few metres. [the parting, the upper lip, the lower lip] */
+export function mouth(face: Face): THREE.BufferGeometry[] {
+  const mw = face.mouth ?? 1, lp = face.lips ?? 1, half = 0.0205 * mw;
+  const on = (x: number, y: number, off: number): P3 => {
+    let lo = -Math.PI / 2, hi = 0;
+    for (let i = 0; i < 16; i++) { const m = (lo + hi) / 2; if (headAt(y, Math.cos(m), Math.sin(m), face)[0] < Math.abs(x)) lo = m; else hi = m; }
+    const m = (lo + hi) / 2, p = headAt(y, Math.cos(m), Math.sin(m), face, off);
+    return [Math.sign(x) * Math.abs(p[0]), p[1], p[2]];
+  };
+  /* t: 1 in the middle of the mouth, 0 at its corners */
+  const t = (u: number): number => 1 - (2 * u - 1) ** 2;
+  const line = surface(12, 1, (u, v) => {
+    const x = (u - 0.5) * 2 * half, k = t(u), y = -0.0586 + 0.0012 * (1 - k) + (v - 0.5) * (0.0007 + 0.0007 * k);
+    return on(x || 1e-5, y, 0.0011);
+  }, () => 1, { open: true });
+  const upper = surface(12, 1, (u, v) => {
+    const x = (u - 0.5) * 2 * half * 0.94, k = t(u), bow = 0.0007 * bell(u, 0.5, 0.07);
+    const y = -0.0583 + 0.0012 * (1 - k) + v * ((0.0028 + 0.0012 * lp) * (0.35 + 0.65 * Math.sqrt(k)) - bow);
+    return on(x || 1e-5, y, 0.0008);
+  }, () => 1, { open: true });
+  const lower = surface(12, 1, (u, v) => {
+    const x = (u - 0.5) * 2 * half * 0.86, k = t(u);
+    const y = -0.0589 + 0.0012 * (1 - k) - v * (0.0036 + 0.0016 * lp) * (0.3 + 0.7 * Math.sqrt(k));
+    return on(x || 1e-5, y, 0.0008);
+  }, () => 1, { open: true });
+  return [line, upper, lower];
 }
 /** The upper lids over the eyes: a skin laid on the eye's own almond from its top down to the lashes; how far it comes down is the
  *  face's (heavy lids, years, a narrowed eye). The lashes are the dark line at its edge. */
