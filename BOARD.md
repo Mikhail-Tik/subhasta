@@ -3518,7 +3518,7 @@
 - files: `data/research/v90/people.json`, генератор, выходы
 
 ### R-7 «В это же время»: сетка синхронии и правило трёх
-- status: claimed · 25 из 32 ячеек «регион × глава» закрыты (97321c9d, затем голоса H в 9cb1996d); семь открытых названы поимённо в `tests/revolution.test.ts` (Москва 1905, Цюрих и Берн 1917, Тобольск и Екатеринбург 1918, Омск, Владивосток); что искали и не нашли — `not_found` в `raw/G.json` и `raw/H.json`
+- status: done · 32 из 32 ячеек «регион × глава» (голоса G, H, J и C-23; J — 589ae147); проверка выпуска без ошибок, тест `tests/revolution.test.ts` требует errors == []
 - owner: Claude · поток «Эпоха революции в России» · 2026-12-23 UTC
 - files: `data/research/v90/synchrony.json`, генератор, выходы
 
@@ -3528,7 +3528,7 @@
 - files: `data/research/v90/life.json`, генератор, выходы
 
 ### R-9 Сцены 1:1 эпохи: псковский вагон 2 (15) марта 1917, Финляндский вокзал, хлебная очередь, Зимний, дом Ипатьева
-- status: claimed · в main восемь сцен: pskov-1917 (0aa422db), vyborg-bread-1917, finland-station-1917, winter-palace-1917, ipatiev-1918 (docs 4036ec8d); khodynka-1896, bloody-sunday-1905, tauride-duma-1906 (docs 1fa5ab78). Для полосы P: в «Таврическом дворце» стоят Муромцев, Петрункевич, Фриш, Икскуль, Коковцов, Короленко (id по сцене) — записей облика у них пока нет
+- status: claimed · в main 19 сцен эпохи, у каждой главы есть своя: khodynka-1896, bloody-sunday-1905, portsmouth-1905, tauride-duma-1906, winter-palace-1914, vyborg-bread-1917, tauride-february-1917, zurich-1917, pskov-1917, sealed-train-1917, finland-station-1917, petrograd-1917, winter-palace-1917, constituent-1918, brest-1918, ipatiev-1918, sukharevka-1922 (+ marx-london, dostoevsky-1866 и др. в пучке). Последние слиты d59f6051, docs 9b985a53. Для полосы P: Родзянко, Милюков, Керенский, Палеолог, Чернов, Крупская, Зиновьев, Платтен — записей облика нет
 - owner: Claude · поток «Эпоха революции в России» · 2026-12-23 UTC
 - files: новые файлы в `chrono/src/data/eras/timemachine/`, строки в `timemachine/index.ts` и `data/eras/index.ts`
 - branch: `claude/R-9-pskov` (первая сцена: салон-вагон царского поезда, Псков, 2 (15) марта 1917 г.)

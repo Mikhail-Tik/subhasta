@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+
+### 23 Dec 2026 — lane R: a 1:1 scene for every chapter of the revolution film; rule of three 32/32 (589ae147…d59f6051, docs 9b985a53)
+- Eight more 1:1 scenes, each also a secondary door in the 1812 film: `portsmouth-1905` (the signing, 15:47; Korostovetz's diary, The Sun), `winter-palace-1914` (the war manifesto in the Nicholas Hall, by the official account of 1914; Paléologue says St George's Hall), `tauride-february-1917` (the Duma Committee and the Soviet in one palace, near midnight of 27 Feb), `zurich-1917` (Spiegelgasse 14, the news, 15 March), `sealed-train-1917` (the carriage at a Berlin stop; Krupskaya, Platten, Zweig marked as literature), `constituent-1918` (4:40 a.m., «караул устал»), `brest-1918` (28 Jan (10 Feb), «ни мира, ни войны»; the stenograms of 1920), `sukharevka-1922` (NEP market, money in millions; the chervonets only in the Vector). Bundle «Путь к революции» in date order, 21 scenes.
+- `raw/J.json`: the rule of three holds in all 32 cells; the release check of the cartridge has no errors and the test requires that.
+- `doors.test.ts`: the three places of 1918 lead to one another; five places of Petrograd 1917 lead to the four others; 1905 has Petersburg and Portsmouth.
+- Winter Palace 1914: the palace's own paved ground between the square and the quay, so the country beyond (L-49) goes round the Neva.
+- Owner's principle (23 Dec, 20:47 UTC): links are not literal or forced; each event and period also stands on its own; the many sides of each grain of history, only real, sourced links. Now: perfect the historical layer.
+
 - **v185 (23 Dec 2026): ChronoGlobe — L-3, the weather of the 1:1 scenes; room schema 2.18** (codex-opus; code `e76a42a8`, `de2b71d4`, docs `cbee371d`).
   Schema approved by the project's author on 23 Dec: optional `weather` (cloud cover, rain/snow/rime, mist, wind, lying snow, a sourced line) and the
   `rain` sound. `ROOM_SCHEMA_READS` keeps 2.17 scenes valid as they stand. Engine: `room/weather.ts` — grey light by the fields' own table, rain and
