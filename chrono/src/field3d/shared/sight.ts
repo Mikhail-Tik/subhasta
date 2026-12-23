@@ -60,7 +60,7 @@ export function sightFrom(code: string): GroundSight | null {
  *  z south, y the eye's height over the scene's zero), which way it looks in the scene's own axes (degrees clockwise from −z)
  *  and how far up or down, the lens. An eye higher than a man stands is in a flight, and comes back to it. */
 export interface RoomSight { mode: 'room'; space: string; x: number; y: number; z: number; bearing: number; tilt: number; lens: number }
-export type PlaceSight = GroundSight | RoomSight;
+export type PlaceSight = GroundSight | RoomSight | PilotSight;
 
 /** The eye's view in a scene as a sight: `yaw` and `pitch` as the eye keeps them (radians; a turn to the left is a greater yaw). */
 export function roomSight(space: string, at: { x: number; y: number; z: number }, yaw: number, pitch: number, lens: number): RoomSight {
@@ -68,7 +68,7 @@ export function roomSight(space: string, at: { x: number; y: number; z: number }
     lens: fix(clamp(lens, 8, 90), 1) };
 }
 /** The point a sight looks at, ten metres before the eye: what the eye's flight to the sight is aimed at. */
-export function aimOf(s: RoomSight): [number, number, number] {
+export function aimOf(s: RoomSight | PilotSight): [number, number, number] {
   const b = (s.bearing * Math.PI) / 180, t = (s.tilt * Math.PI) / 180;
   return [s.x + Math.sin(b) * Math.cos(t) * 10, s.y + Math.sin(t) * 10, s.z - Math.cos(b) * Math.cos(t) * 10];
 }
@@ -86,4 +86,20 @@ export function roomSightFrom(code: string): RoomSight | null {
   const [kind, space, ...rest] = code.split(','), v = rest.map(Number);
   if (kind !== 'r' || !space || v.length !== 6 || v.some((x) => !Number.isFinite(x))) return null;
   return readRoomSight({ mode: 'room', space, x: v[0], y: v[1], z: v[2], bearing: v[3], tilt: v[4], lens: v[5] });
+}
+
+/* ───────── the pilot (a quarter of a town walked through its named views) ───────── */
+
+/** The pilot seen from the eye's place: the named view whose ground the eye stands on (its `space`: «street», «moat», «nave»…),
+ *  where the eye is in the quarter's own metres, which way it looks, the lens — as a 1:1 scene's sight, of another engine. */
+export interface PilotSight extends Omit<RoomSight, 'mode'> { mode: 'pilot' }
+export function pilotSight(view: string, at: { x: number; y: number; z: number }, yaw: number, pitch: number, lens: number): PilotSight {
+  return { ...roomSight(view, at, yaw, pitch, lens), mode: 'pilot' };
+}
+/** A pilot's sight as a short string, and back: «p,view,x,y,z,bearing,tilt,lens». */
+export function pilotSightCode(s: PilotSight): string { return ['p', s.space, s.x, s.y, s.z, s.bearing, s.tilt, s.lens].join(','); }
+export function pilotSightFrom(code: string): PilotSight | null {
+  if (!code.startsWith('p,')) return null;
+  const s = roomSightFrom('r' + code.slice(1));
+  return s ? { ...s, mode: 'pilot' } : null;
 }

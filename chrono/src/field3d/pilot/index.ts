@@ -10,7 +10,8 @@ import { buildFortress } from './fortress';
 import { buildCathedral } from './cathedral';
 import { buildQuarter } from './distance';
 import { daylight } from './daylight';
-import { fromHash, interior, pilotHash, type Place, type View } from './views';
+import { details, fromHash, interior, pilotHash, views, type Place, type View } from './views';
+import type { PilotSight } from '../shared/sight';
 import { pilotCamera } from './camera';
 import { guide } from './guide';
 import './pilot.css';
@@ -271,5 +272,19 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, plan: unknown
   }
   window.addEventListener('pagehide', e => { if (!e.persisted) dispose(); }, { signal });
   visibility();
-  return { draw, dispose, wait: (on: boolean) => { switching = on; }, route: () => go(fromHash()) };
+  return {
+    draw, dispose, wait: (on: boolean) => { switching = on; }, route: () => go(fromHash()),
+    /** The eye's view as a few plain numbers, and the way back to a recorded one (field3d/shared/sight.ts; task F-28): the named
+     *  view opens if it is another (its quarter with it), and the eye flies on to where it stood and looks where it looked.
+     *  False for a view the pilot does not have. */
+    get sight(): PilotSight { return eye.sight; },
+    see(s: PilotSight): boolean {
+      const to = [...views, ...details].find((v) => v.id === s.space);
+      if (!to) return false;
+      if (to.id !== view.id) go(to);
+      eye.see(s);
+      dirty = true;
+      return true;
+    },
+  };
 }

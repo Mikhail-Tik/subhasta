@@ -10,6 +10,7 @@
 import * as THREE from 'three';
 import { createEye, EYE, type Terrain } from '../shared/eye';
 import { constrain, interior, type View } from './views';
+import { aimOf, pilotSight, type PilotSight } from '../shared/sight';
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 /** a look-out in the air: arrived there the eye hovers as in a flight */
@@ -78,6 +79,17 @@ export function pilotCamera(canvas: HTMLCanvasElement, initial: View, signal: Ab
   const motion = { walking: false, moving: false };
   return {
     camera, go,
+    /** the eye's view as a few plain numbers (field3d/shared/sight.ts): the named view whose ground it stands on, where it is,
+     *  which way it looks, the lens — what a lesson's stop records of the pilot */
+    get sight(): PilotSight { return pilotSight(view.id, eye.position, eye.yaw, eye.pitch, eye.lens); },
+    /** to a recorded view within the ground of the view now open: the eye flies there on its curve and looks where it looked;
+     *  a view from over the roofs is come to as a flight that stays in the air */
+    see(s: PilotSight) {
+      const to = aimOf(s);
+      at.set(s.x, s.y, s.z); aim.set(to[0], to[1], to[2]);
+      eye.enter(land, at, aim, s.lens, aloft(view) || s.y > levelOf(view) + EYE + 0.6);
+      if (reduced.matches) eye.settle();
+    },
     /** the picture stops on the view (a pause, another hour): a flight under way ends where it leads */
     land() { eye.settle(); },
     get flying() { return eye.flying; },

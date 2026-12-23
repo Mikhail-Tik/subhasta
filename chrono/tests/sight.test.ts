@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { aimOf, readRoomSight, readSight, roomSight, roomSightCode, roomSightFrom, sightCode, sightFrom, sightOf, type GroundRig } from '../src/field3d/shared/sight';
+import { aimOf, pilotSight, pilotSightCode, pilotSightFrom, readRoomSight, readSight, roomSight, roomSightCode, roomSightFrom, sightCode, sightFrom, sightOf, type GroundRig } from '../src/field3d/shared/sight';
 
 const src = (file: string): string => readFileSync(join(__dirname, '..', 'src', file), 'utf8');
 const rig = (more: Partial<GroundRig>): GroundRig => ({ mode: 'orbit', tx: 0, tz: 0, dist: 6000, pitch: 34, bearing: 290, wx: 0, wz: 0, wb: 0, wt: -2, eye: 1.7, ...more });
@@ -100,5 +100,26 @@ describe('the sight of a 1:1 scene (F-22)', () => {
     /* a view from the air is come to as a flight that stays in the air */
     expect(room).toMatch(/s\.y > \(to\.floor \?\? 0\) \+ EYE \+ 0\.6\)/);
     expect(src('field3d/room/camera.ts')).toContain('room.enter = (b, at, aim, lens, hover) => eye.enter(spaceTerrain(b), at, aim, lens, hover);');
+  });
+});
+
+describe('the sight of the pilot (F-28)', () => {
+  it('is the named view, the eye\'s place, where it looks and the lens — and goes through an address the same', () => {
+    const s = pilotSight('moat', { x: 1.1, y: 1.7, z: -4.2 }, -1.4, -0.3, 61);
+    expect(s).toEqual({ mode: 'pilot', space: 'moat', x: 1.1, y: 1.7, z: -4.2, bearing: 80.2, tilt: -17.2, lens: 61 });
+    expect(pilotSightCode(s)).toBe('p,moat,1.1,1.7,-4.2,80.2,-17.2,61');
+    expect(pilotSightFrom(pilotSightCode(s))).toEqual(s);
+    /* a scene's code is not a pilot's, and the other way round */
+    expect(pilotSightFrom('r,moat,1.1,1.7,-4.2,80.2,-17.2,61')).toBeNull();
+    expect(roomSightFrom(pilotSightCode(s))).toBeNull();
+    for (const bad of ['', 'p', 'p,moat', 'p,,1,2,3,4,5,6', 'p,moat,1,2,x,4,5,6']) expect(pilotSightFrom(bad), bad).toBeNull();
+  });
+  it('the pilot gives its sight and flies to one: another named view opens first, a view from over the roofs stays in the air', () => {
+    const index = src('field3d/pilot/index.ts'), camera = src('field3d/pilot/camera.ts');
+    expect(index).toMatch(/get sight\(\): PilotSight \{ return eye\.sight; \}/);
+    expect(index).toMatch(/see\(s: PilotSight\): boolean \{[\s\S]{0,220}if \(to\.id !== view\.id\) go\(to\);\s+eye\.see\(s\);/);
+    expect(camera).toMatch(/eye\.enter\(land, at, aim, s\.lens, aloft\(view\) \|\| s\.y > levelOf\(view\) \+ EYE \+ 0\.6\);/);
+    /* every named view the guide offers can be recorded and come back to */
+    expect(index).toMatch(/\[\.\.\.views, \.\.\.details\]\.find\(\(v\) => v\.id === s\.space\)/);
   });
 });
