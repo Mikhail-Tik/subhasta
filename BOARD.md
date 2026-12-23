@@ -2472,7 +2472,9 @@
 - accept: тест зелёный на `main`; убранный из сцены предмет красит его; tsc, vitest зелёные.
 
 ### D-31 P0 `main` красный: с глобуса пропали три находки (сторож `kept.test.ts`)
-- status: open
+- status: claimed
+- owner: Claude · поток «Скорость и код» · 2026-12-23 UTC
+- branch: `claude/D-31-finds`
 - files: `docs/img/relief/field/1812-finds.json` и его генератор (полоса C); опись `chrono/tests/kept.json` не трогать
 - evidence: codex-opus, 23 дек: на `2329e7aa` `npx vitest run tests/kept.test.ts` — 1 failed: «globe finds: finds gone — w-c10-izvestiya-kulm-1813,
   w-md-paris-19-march-1814, w-latour-new-orleans-1815». Заменены в `f2ae95f7` (сборка C-18) на `w-napoleon-goerlitz-bohemia-peace-1813`,
