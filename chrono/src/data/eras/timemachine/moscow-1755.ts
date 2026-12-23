@@ -123,7 +123,7 @@ export const moscow1755: RoomScene = {
     { id: 'hall', name: 'Зал акта', kind: 'interior', bounds: [X0 + 0.4, X1 - 0.4, Z0 + 0.4, Z1 - 0.4], ceiling: H,
       blocks: [[table.x - table.w / 2, table.x + table.w / 2, table.z - 1.2, table.z + table.d / 2], [cabinet.x - cabinet.w / 2, X0 + 1.1, cabinet.z - cabinet.d / 2, cabinet.z + cabinet.d / 2],
         ...benches.flatMap((z) => [-1, 1].map((side) => [side * 3.6 - 2.1, side * 3.6 + 2.1, z - 0.2, z + 0.2] as [number, number, number, number]))],
-      eye: [7.2, 1.7, 4.5], aim: [-1.0, 1.3, -3.9], fov: 60,   /* B-33: a step back from the last bench, the seated student off the lens */ doors: [{ to: 'square', at: [0, Z1 - 0.4], label: 'На площадь' }] },
+      eye: [7.2, 1.7, 4.5], aim: [-1.0, 1.3, -3.9], fov: 60,   /* B-34: a step back from the last bench, the seated student off the lens */ doors: [{ to: 'square', at: [0, Z1 - 0.4], label: 'На площадь' }] },
     { id: 'square', name: 'У Воскресенских ворот', kind: 'street', bounds: [-30, 44, Z1 + T + 0.6, 40], ceiling: 120,
       blocks: [[gate.x - gate.w / 2, gate.x + gate.w / 2, gate.z - gate.d / 2 - 0.2, gate.z + gate.d / 2 + 0.2], [gate.x - 2.3, gate.x + 2.3, gate.z + gate.d / 2, 60],
         [gate.x - 2.3, gate.x + 2.3, -30, gate.z - gate.d / 2], [-38.5, -29.5, 23, 37]],
