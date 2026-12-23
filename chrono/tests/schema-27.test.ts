@@ -34,6 +34,9 @@ describe('схема 2.7: вещи поля', () => {
     for (const id of ['smolensk-musket-1808', 'smolensk-shot-12pdr', 'smolensk-fr-musket-1777', 'smolensk-dragoon-musket-1809', 'moscow-fr-musket-1777', 'moscow-sabre-klingenthal']) expect(ids.has(id), id).toBe(true);
     expect(things.filter((t) => t.battleId === 'smolensk').length).toBeGreaterThanOrEqual(4);
     expect(things.filter((t) => t.battleId === 'moscow').length).toBeGreaterThanOrEqual(2);
+    /* F-29: the grenadier's kit, after Viskovatov (lane B's record B-47) */
+    for (const id of ['borodino-kiver-1812', 'borodino-ranets-1808']) expect(ids.has(id), id).toBe(true);
+    expect(things.filter((t) => !t.equipmentId).map((t) => t.id).sort()).toEqual(['borodino-kiver-1812', 'borodino-ranets-1808']);
     /* F-27: Paris, 1814 */
     for (const id of ['paris-shot-12pdr', 'paris-shot-6pdr']) expect(ids.has(id), id).toBe(true);
   });
@@ -41,11 +44,18 @@ describe('схема 2.7: вещи поля', () => {
   it('вещь не добавляет фактов: её слова стоят на записи полки о той же вещи, место — на ориентире или месте части', () => {
     const kit = new Map((era1812.equipment ?? []).map((e) => [e.id, e]));
     const battles = new Map((era1812.battles ?? []).map((b) => [b.id, b]));
+    const library = new Set(era1812.sources.map((x) => x.id));
     for (const t of things) {
-      const e = kit.get(t.equipmentId ?? '');
-      expect(e, `${t.id}: запись полки`).toBeTruthy();
-      const own = new Set([e!.provenance.sourceId, ...e!.specs.map((s) => s.provenance.sourceId)]);
-      expect(own.has(t.provenance[0]!.sourceId), `${t.id}: первая ссылка — из записи полки`).toBe(true);
+      if (t.equipmentId) {
+        const e = kit.get(t.equipmentId);
+        expect(e, `${t.id}: запись полки`).toBeTruthy();
+        const own = new Set([e!.provenance.sourceId, ...e!.specs.map((s) => s.provenance.sourceId)]);
+        expect(own.has(t.provenance[0]!.sourceId), `${t.id}: первая ссылка — из записи полки`).toBe(true);
+      } else {
+        /* a thing the shelf of weapons does not have (a soldier's kit): every citation is an edition of the cartridge's
+           library read on the page (F-29) */
+        for (const p of t.provenance) { expect(p.certainty, `${t.id}: сверено по странице`).toBe('V'); expect(library.has(p.sourceId), t.id).toBe(true); expect(p.citationDetail, t.id).toMatch(/с\. \d/); }
+      }
       /* the place: a provenance the battle's own records carry (a landmark's, a unit's place's) stands first */
       const b = battles.get(t.battleId)!;
       const anchors = new Set([...b.features.map((f) => JSON.stringify(f.provenance)), ...b.units.flatMap((u) => u.positions.map((p) => JSON.stringify(p.provenance)))]);

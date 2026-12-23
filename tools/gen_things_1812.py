@@ -9,7 +9,9 @@ chrono/src/data/eras/1812/things.generated.json. A generated file is never edite
 
 A thing adds no fact (the author's word of 23 Dec 2026: «Предметы бери по источникам»):
   what it is     its words cite the shelf's record of the same thing (`equipment`): the first citation must name a source that
-                 record itself stands on; a further citation must be marked V in the research record;
+                 record itself stands on; a further citation must be marked V in the research record. A thing the shelf does
+                 not have (a soldier's kit: the shelf is of weapons) cites an edition of the cartridge's library directly, and
+                 every such citation must be marked V (read on the page);
   where it lies  an anchor the cartridge already has — a landmark of the field (`feature`), a unit's place at an hour (`unit`,
                  `time`) or both — and an offset from it in metres east and north. The anchor's own provenance is copied here
                  (`placedBy`), never retyped; a page the research adds (`more`) follows it;
@@ -47,12 +49,18 @@ for path in sorted(glob.glob(os.path.join(RESEARCH, 'field_things_*.json'))):
         at = f"вещь «{t['id']}»"
         if t['id'] in seen: stop(f'{at}: повторяется')
         seen.add(t['id'])
-        e = kit.get(t['equipment']) or stop(f"{at}: нет записи полки «{t['equipment']}»")
-        own = {e['provenance']['sourceId']} | {s['provenance']['sourceId'] for s in e['specs']}
         cites = [prov(p, at) for p in t['cite']]
-        if cites[0]['sourceId'] not in own: stop(f"{at}: первая ссылка не из записи полки «{t['equipment']}»")
-        for p in cites[1:]:
-            if p['sourceId'] not in own and p['certainty'] != 'V': stop(f'{at}: вторая ссылка вне записи полки должна быть сверена (V)')
+        if not cites: stop(f'{at}: нет ссылки')
+        if 'equipment' in t:
+            e = kit.get(t['equipment']) or stop(f"{at}: нет записи полки «{t['equipment']}»")
+            own = {e['provenance']['sourceId']} | {s['provenance']['sourceId'] for s in e['specs']}
+            if cites[0]['sourceId'] not in own: stop(f"{at}: первая ссылка не из записи полки «{t['equipment']}»")
+            for p in cites[1:]:
+                if p['sourceId'] not in own and p['certainty'] != 'V': stop(f'{at}: вторая ссылка вне записи полки должна быть сверена (V)')
+        else:
+            # a thing the shelf does not have: every word of it stands on a page that was read
+            for p in cites:
+                if p['certainty'] != 'V': stop(f'{at}: вещь без записи полки ссылается только на сверенное издание (V)')
         # the anchor: a landmark, a unit's place at an hour, or both (the landmark gives the point)
         a, placed_by, near, point = t['anchor'], [], None, None
         if 'feature' in a:
@@ -76,8 +84,9 @@ for path in sorted(glob.glob(os.path.join(RESEARCH, 'field_things_*.json'))):
         if 'feel' in t: thing['feel'] = t['feel']
         thing['at'] = {'lat': round(lat, 6), 'lng': round(lng, 6)}
         if t.get('turn'): thing['turn'] = t['turn']
-        thing.update({'near': near, 'placed': t['placed'], 'placedBy': placed_by, 'evidence': t.get('evidence', 'reconstruction'),
-                      'equipmentId': t['equipment'], 'caption': t['caption']})
+        thing.update({'near': near, 'placed': t['placed'], 'placedBy': placed_by, 'evidence': t.get('evidence', 'reconstruction')})
+        if 'equipment' in t: thing['equipmentId'] = t['equipment']
+        thing['caption'] = t['caption']
         if 'detail' in t: thing['detail'] = t['detail']
         thing['provenance'] = cites
         if 'action' in t: thing['action'] = {k: t['action'][k] for k in ('label', 'undo', 'text')}
