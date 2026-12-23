@@ -428,6 +428,15 @@
   "host": "official_site"
  },
  {
+  "id": "korobkov-kutuzov-1947",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "М. И. Кутузов; под ред. Н. М. Коробкова",
+  "title": "Фельдмаршал Кутузов: Сборник документов и материалов. М.: Госполитиздат, 1947",
+  "year": 1947,
+  "url": "https://archive.org/details/feldmarshalkutuzov174518139",
+  "host": "facsimile"
+ },
+ {
   "id": "md-1841-finland",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "А. И. Михайловский-Данилевский",

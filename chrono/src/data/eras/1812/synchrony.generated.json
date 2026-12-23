@@ -7040,6 +7040,39 @@
   }
  },
  {
+  "id": "kutuzov-mlawa-carts-1813",
+  "chapterId": "campaign-1813",
+  "date": {
+   "start": "1813-02-02",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "order",
+  "headline": "Млава: подводы — не дальше одного перехода",
+  "context": "2 февраля 1813 года, Млава; через пять дней Варшава встретит Милорадовича хлебом и солью. Кутузов приказывает армиям: подводы жителей тотчас отпускать домой, провиант брать «без малейшего впрочем насилия» и под печатные квитанции.",
+  "excerpt": {
+   "text": "…Подвод обывательских, взимаемых полками и командами по данному позволению, для подвоза больных, также излишней аммуниции и других необходимых тяжестей, предписывается один раз на всегда, отнюдь не употреблять далее одного перехода, и по прибытии на место тотчас отпускать, доставляя подводчикам все средства возвращаться в домы…",
+   "lang": "ru",
+   "speaker": "М. И. Кутузов, генерал-фельдмаршал",
+   "addressee": "армии"
+  },
+  "provenance": {
+   "sourceId": "korobkov-kutuzov-1947",
+   "citationDetail": "док. № 207 (из приказа по армиям № 16, 21 января [2 февраля] 1813 г., г. Млава), с. 259–260; выдержка — с. 259; «без малейшего впрочем насилия… с выдачею печатных квитанций» — с. 260.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Млава",
+   "coord": {
+    "lat": 53.1122,
+    "lng": 20.3846
+   },
+   "modernName": "Млава (Польша)"
+  }
+ },
+ {
   "id": "kutuzov-dresden-1813",
   "chapterId": "campaign-1813",
   "date": {
@@ -7168,6 +7201,112 @@
    "coord": {
     "lat": 50.6404,
     "lng": 13.8245
+   }
+  }
+ },
+ {
+  "id": "lake-erie-perry-1813",
+  "chapterId": "leipzig",
+  "date": {
+   "start": "1813-09-10",
+   "precision": "day"
+  },
+  "regionId": "washington",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "letter",
+  "headline": "Озеро Эри: «Мы встретили неприятеля, и он наш»",
+  "context": "10 сентября 1813 года, четыре часа дня; в Саксонии и Богемии две недели как отгремели Дрезден и Кульм. Коммодор Перри пишет с брига «Ниагара»: британская эскадра на озере Эри сдалась. В тот же час он доносит морскому министру о «знаменательной победе».",
+  "excerpt": {
+   "text": "We have met the enemy; and they are ours. Two ships, two brigs, one schooner and one sloop.",
+   "lang": "en",
+   "speaker": "О. Х. Перри, коммодор",
+   "addressee": "генерал",
+   "translation": {
+    "text": "Мы встретили неприятеля — и он наш. Два корабля, два брига, одна шхуна и один шлюп.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "weekly-register-1813-09-25",
+   "citationDetail": "p. 60: записка «Dear General» с пометой «U. S. brig Niagara, off the Western Sister, Head of Lake Erie, September 10th, 1813, 4. P. M.», подпись «O. H. Perry»; выше на той же странице — его письмо морскому министру У. Джонсу того же часа: «It has pleased the Almighty to give to the arms of the United States a signal victory over their enemies on this lake».",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Озеро Эри, у острова Уэст-Систер",
+   "coord": {
+    "lat": 41.7378,
+    "lng": -83.1067
+   }
+  }
+ },
+ {
+  "id": "parsons-lake-erie-1813",
+  "chapterId": "leipzig",
+  "date": {
+   "start": "1813-09-10",
+   "precision": "day"
+  },
+  "regionId": "washington",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Озеро Эри: час тишины перед первым выстрелом",
+  "context": "10 сентября 1813 года, флагманский бриг «Лоуренс». Доктор Ашер Парсонс ждёт раненых в каюте лекаря вровень с водой. Перед боем Перри отдал ему пакет с бумагами и свинцовым грузом: если коммодор падёт, бросить за борт. Рассказ 1852 года — «по личному знанию».",
+  "excerpt": {
+   "text": "…a profound silence reigned for more than one hour, the most trying part of the whole scene. It was like the stillness of the atmosphere that precedes the hurricane, while the fleet moved on steadily till a quarter before meridian, when the awful suspense was relieved by a cannon-shot aimed at us from the flag-ship Detroit, one mile distant.",
+   "lang": "en",
+   "speaker": "доктор А. Парсонс",
+   "translation": {
+    "text": "…больше часа стояла глубокая тишина — самая тяжкая часть всего дела. Она была как затишье перед ураганом; эскадра ровно шла вперёд, пока без четверти полдень томительное ожидание не прервал пушечный выстрел по нам с флагманского «Детройта» за милю.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "parsons-lake-erie-1853",
+   "citationDetail": "p. 9: выдержка; там же — пакет с бумагами и свинцом («gave orders in the event of his falling, to throw the papers overboard») и каюта лекаря, пол которой «on a level with the surface of the water outside»; p. 3 — «I could speak of it from personal knowledge»; p. 17 — «Dr. Parsons»; дата речи — титульный лист.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Озеро Эри, бриг «Лоуренс»",
+   "coord": {
+    "lat": 41.7378,
+    "lng": -83.1067
+   }
+  }
+ },
+ {
+  "id": "laurels-lake-erie-1813",
+  "chapterId": "leipzig",
+  "date": {
+   "start": "1813-10-02",
+   "precision": "day"
+  },
+  "regionId": "washington",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "newspaper",
+  "headline": "Филадельфия: листья стали лаврами",
+  "context": "2 октября 1813 года, за две недели до Лейпцига. Балтиморский Weekly Register перепечатывает из филадельфийской газеты Democratic Press заметку о победе Перри на озере Эри: его бриги «Лоуренс» и «Ниагара» весной ещё стояли деревьями в лесу.",
+  "excerpt": {
+   "text": "The Lawrence and Niagara were both of them growing in the woods last spring on the banks of lake Erie. Within six months they have descended from the forest to the lake, changed from trees to vessels of war, and as commodore Perry says, “by the blessing of the Almighty,” been covered with a luxuriance of laurels, thicker than their natural foliage.",
+   "lang": "en",
+   "speaker": "филадельфийская газета Democratic Press (перепечатка Weekly Register)",
+   "translation": {
+    "text": "Ещё прошлой весной и «Лоуренс», и «Ниагара» росли в лесу на берегу озера Эри. За шесть месяцев они спустились из леса к озеру, из деревьев стали военными кораблями и, как говорит коммодор Перри, «благословением Всевышнего» покрылись лаврами гуще их природной листвы.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "weekly-register-1813-10-02",
+   "citationDetail": "p. 78: заметка «Leaves changed to laurels» с пометой «[D. Press.»; в следующей заметке газета названа полностью («says the Democratic Press»).",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Филадельфия",
+   "coord": {
+    "lat": 39.9526,
+    "lng": -75.1652
    }
   }
  },
@@ -7504,6 +7643,44 @@
   }
  },
  {
+  "id": "alexander-pulteney-balcony-1814",
+  "chapterId": "paris",
+  "date": {
+   "start": "1814-06-07",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Лондон: Александр I кланяется с балкона Пултни-отеля",
+  "context": "7 июня 1814 года, Лондон, через восемь дней после Парижского мира. Александр I приезжает из Дувра в карете посла графа Ливена без провожатых и проходит Пултни-отель неузнанным; на лестнице его встречает сестра. Улица кричит «Long live the Emperor».",
+  "excerpt": {
+   "text": "His Imperial Majesty appeared shortly afterwards at the balcony, and bowed in the most condescending manner, which he continued to do occasionally, till eleven o’clock at night, the people shouting their applause.",
+   "lang": "en",
+   "speaker": "хроника Annual Register",
+   "translation": {
+    "text": "Вскоре его императорское величество показался на балконе и с величайшей благосклонностью кланялся, и так время от времени до одиннадцати часов ночи, а народ кричал ему славу.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "annual-register-1814",
+   "citationDetail": "Chronicle, June: p. 42 — «8. Arrival of their Majesties the Emperor of Russia and King of Prussia» (из Булони «on the 6th»); p. 43 — «Nine o’clock yesterday morning was the time fixed on by their Majesties, for proceeding from Dover to the capital»; p. 44 — карета графа Ливена «without a single attendant», «passed through the lower apartments without being recognised»; выдержка — p. 44.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон, Пултни-отель",
+   "coord": {
+    "lat": 51.5066,
+    "lng": -0.1446
+   }
+  },
+  "people": [
+   "alexander-i"
+  ]
+ },
+ {
   "id": "pushkin-v-parizhe-ross",
   "chapterId": "paris",
   "date": {
@@ -7563,6 +7740,114 @@
    }
   },
   "artworkId": "c10-lauer-congress-jeton-1814"
+ },
+ {
+  "id": "latour-new-orleans-1815",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1815-01-08",
+   "precision": "day"
+  },
+  "regionId": "washington",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Новый Орлеан: ракета над лесом — сигнал к атаке",
+  "context": "8 января 1815 года, рассвет ниже Нового Орлеана. Майор Арсен Лакарьер Латур, главный инженер округа, ночью видел половину войск за бруствером, утром — британцев между лесом и Миссисипи. Записки он написал по-французски; в 1816 году они вышли по-английски.",
+  "excerpt": {
+   "text": "At last the dawn of day discovered to us the enemy occupying two-thirds of the space between the wood and the Mississippi. Immediately a Congreve rocket went off from the skirt of the wood, in the direction of the river. This was the signal for the attack.",
+   "lang": "en",
+   "speaker": "майор А. Лакарьер Латур",
+   "translation": {
+    "text": "Наконец рассвет открыл нам неприятеля, занявшего две трети пространства между лесом и Миссисипи. Тотчас с опушки леса в сторону реки взвилась конгривова ракета. Это был сигнал к атаке.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "latour-memoir-1816",
+   "citationDetail": "p. 153–154: глава «Battle of the Eighth of January»; выдержка и «Half the troops passed the night behind the breastwork» — p. 154; на титульном листе — «Written originally in French, and translated for the author, by H. P. Nugent»; имя автора — «Arsene Lacarriere Latour» в свидетельстве о праве на обороте титула.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Новый Орлеан, линия Джексона",
+   "coord": {
+    "lat": 29.9425,
+    "lng": -89.9897
+   },
+   "modernName": "Шалметт (Луизиана, США)"
+  }
+ },
+ {
+  "id": "jackson-new-orleans-1815",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1815-01-09",
+   "precision": "day"
+  },
+  "regionId": "washington",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "report",
+  "headline": "Новый Орлеан: Джексон доносит о штурме 8 января",
+  "context": "9 января 1815 года, лагерь в четырёх милях ниже Нового Орлеана. Генерал Эндрю Джексон пишет военному министру: накануне утром британцы под градом бомб и конгривовых ракет пошли колоннами на штурм его укреплений. В Балтиморе письмо напечатают через месяц.",
+  "excerpt": {
+   "text": "Twice the column which approached me on my left, was repulsed by the troops of general Carroll, those of general Coffee, and a division of the Kentucky militia, and twice they formed again and renewed the assault. At length, however, cut to pieces, they fled in confusion from the field, leaving it covered with their dead and wounded.",
+   "lang": "en",
+   "speaker": "Э. Джексон, генерал-майор",
+   "addressee": "военный министр США",
+   "translation": {
+    "text": "Дважды колонну, что шла на мой левый фланг, отбрасывали войска генерала Кэрролла, генерала Коффи и дивизия кентуккийского ополчения, и дважды она снова строилась и возобновляла штурм. Наконец, разбитая наголову, она в беспорядке бежала с поля, оставив его покрытым своими убитыми и ранеными.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "niles-register-1815-02-11",
+   "citationDetail": "p. 373: «Copy of a letter from major-general Jackson to the secretary of war, dated Camp, 4 miles below Orleans, 9th Jan. 1815»; «early on the morning of the 8th, the enemy after throwing a heavy shower of bombs and Congreve rockets, advanced their columns on my right and left, to storm my entrenchments»; дата номера — колонтитул p. 372.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Новый Орлеан, линия Джексона",
+   "coord": {
+    "lat": 29.9425,
+    "lng": -89.9897
+   },
+   "modernName": "Шалметт (Луизиана, США)"
+  }
+ },
+ {
+  "id": "niles-glory-new-orleans-1815",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1815-02-11",
+   "precision": "day"
+  },
+  "regionId": "washington",
+  "lens": "geopolitics",
+  "kind": "reflection",
+  "form": "newspaper",
+  "headline": "Балтимор: «Слава Джексону» — весть из Нового Орлеана",
+  "context": "11 февраля 1815 года, Балтимор, за три недели до высадки Наполеона в бухте Жуан. Издатель Х. Найлс открывает письма из Нового Орлеана заголовком «Glorious from New-Orleans» и строками шекспировского «Генриха VI» о спасённом от англичан Орлеане.",
+  "excerpt": {
+   "text": "Glory to Jackson, Carroll and Coffee, and the hardy and gallant Tennesseeans, Kentuckians and Louisianians who “seized opportunity by the forelock” to “demonstrate” what freemen can do in defence of their altars and firesides.",
+   "lang": "en",
+   "speaker": "Х. Найлс, издатель",
+   "translation": {
+    "text": "Слава Джексону, Кэрроллу и Коффи, и закалённым, отважным теннессийцам, кентуккийцам и луизианцам, что «ухватили случай за вихор», чтобы «показать», на что способны свободные люди, защищая свои алтари и очаги.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "niles-register-1815-02-11",
+   "citationDetail": "p. 372: раздел «Events of the War», эпиграф «Advance our waving colors on the walls, Rescued is Orleans from the English wolves» (Shakespeare, Henry VI) и заголовок «Glorious from New-Orleans»; выдержка — p. 373.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Балтимор",
+   "coord": {
+    "lat": 39.2904,
+    "lng": -76.6122
+   }
+  }
  },
  {
   "id": "golfe-juan-1815",
@@ -7735,6 +8020,41 @@
   ]
  },
  {
+  "id": "niles-napoleon-st-helena-1815",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1815-09-23",
+   "precision": "day"
+  },
+  "regionId": "washington",
+  "lens": "geopolitics",
+  "kind": "reflection",
+  "form": "newspaper",
+  "headline": "Балтимор: Наполеон отправлен на остров Святой Елены",
+  "context": "23 сентября 1815 года, Балтимор, за три дня до акта Священного союза. Из лондонских газет Америка узнаёт: Наполеон отправлен на остров Святой Елены. Найлс перепечатывает о нём всё — и плимутскую заметку: пленник запросто заговаривает с матросами.",
+  "excerpt": {
+   "text": "As every thing that belongs to the fate of this extraordinary man is interesting, we copy from the London papers each article calculated to gratify present curiosity or future research.",
+   "lang": "en",
+   "speaker": "Х. Найлс, издатель",
+   "translation": {
+    "text": "Раз всё, что касается судьбы этого необыкновенного человека, интересно, мы перепечатываем из лондонских газет каждую статью, способную утолить нынешнее любопытство или послужить будущему исследованию.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "niles-register-1815-09-23",
+   "citationDetail": "p. 58: раздел «Foreign Articles» — лондонские газеты «as late as Aug 7» о Наполеоне, «who has been sent to the island of St. Helena»; заметка «Of Napoleon Bonaparte» — выдержка; ниже — «London, August 1.—A Plymouth paper…»: «his curiosity on every point is unbounded… he often freely addresses the seamen and marines».",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Балтимор",
+   "coord": {
+    "lat": 39.2904,
+    "lng": -76.6122
+   }
+  }
+ },
+ {
   "id": "holy-alliance-art-2",
   "chapterId": "vienna",
   "date": {
@@ -7766,5 +8086,40 @@
   "people": [
    "alexander-i"
   ]
+ },
+ {
+  "id": "niles-st-helena-cats-1815",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1815-11-11",
+   "precision": "day"
+  },
+  "regionId": "washington",
+  "lens": "everyday",
+  "kind": "reflection",
+  "form": "newspaper",
+  "headline": "Балтимор: кошки для острова Святой Елены",
+  "context": "11 ноября 1815 года, Балтимор, за девять дней до второго Парижского мира. Найлс перепечатывает английскую историю о розыгрыше в Честере: незнакомец скупал кошек для острова Святой Елены, где будто бы полно крыс. На третий вечер в город понесли мешки с кошками.",
+  "excerpt": {
+   "text": "…he publicly offered in his handbills, 16s. for every athletic full grown tom-cat, 10s. for every adult female puss, and half-a-crown for every thriving, vigorous kitten, that could swill milk, pursue a ball of thread, or fasten its young fangs in a dying mouse.",
+   "lang": "en",
+   "speaker": "заметка «Hoax at Chester» (перепечатка Weekly Register)",
+   "translation": {
+    "text": "…в листовках он открыто предлагал 16 шиллингов за каждого крепкого взрослого кота, 10 шиллингов за взрослую кошку и полкроны за всякого бойкого, резвого котёнка, который умеет лакать молоко, гоняться за клубком ниток или вонзить молодые зубки в умирающую мышь.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "niles-register-1815-11-11",
+   "citationDetail": "p. 182: заметка «Hoax at Chester» («a curious trick lately played off in that town»): листовки о семьях, которые поедут с полком, «appointed to accompany Bonaparte to St. Helena», и об острове, «dreadfully infested with rats»; выдержка; «On the evening of the third day… an irruption of a multitude of old women, boys and girls… every one of whom carried on their shoulders either a bag or sack».",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Балтимор",
+   "coord": {
+    "lat": 39.2904,
+    "lng": -76.6122
+   }
+  }
  }
 ]

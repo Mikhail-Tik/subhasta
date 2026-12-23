@@ -40,6 +40,16 @@
   "note": "«Новое издание» тома за 1812 год; год перепечатки на титуле не указан. Раздел «General History»."
  },
  {
+  "id": "annual-register-1814",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Annual Register (Лондон)",
+  "title": "The Annual Register, or a View of the History, Politics, and Literature, for the Year 1814. London: printed for Baldwin, Cradock, and Joy [и др.], 1815",
+  "year": 1815,
+  "url": "https://archive.org/details/s25id13212080",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive (экземпляр Wellcome Library). Раздел Chronicle по дням пересказывает и перепечатывает лондонские газеты."
+ },
+ {
   "id": "archives-parlementaires-t8",
   "sourceType": "archival_doc",
   "authorOrInstitution": "Национальное собрание Франции",
@@ -751,15 +761,6 @@
   "note": "Первое издание."
  },
  {
-  "id": "korobkov-kutuzov-1947",
-  "sourceType": "archival_doc",
-  "authorOrInstitution": "М. И. Кутузов; под ред. Н. М. Коробкова",
-  "title": "Фельдмаршал Кутузов: Сборник документов и материалов. М.: Госполитиздат, 1947",
-  "year": 1947,
-  "url": "https://archive.org/details/feldmarshalkutuzov174518139",
-  "host": "facsimile"
- },
- {
   "id": "krylov-pss",
   "sourceType": "literary_work",
   "authorOrInstitution": "И. А. Крылов",
@@ -776,6 +777,16 @@
   "url": "https://www.borodino.ru/wp-content/uploads/2021/12/13-Bezotosnyj.pdf",
   "host": "museum",
   "note": "Статья ссылается на «Бумаги, относящиеся до Отечественной войны 1812 года» П. И. Щукина (ч. I. М., 1897. С. 95) и на сборник документов «М. И. Кутузов»; по этим изданиям ещё не сверено."
+ },
+ {
+  "id": "latour-memoir-1816",
+  "sourceType": "memoir",
+  "authorOrInstitution": "А. Лакарьер Латур (A. Lacarrière Latour), майор, главный инженер Седьмого военного округа армии США",
+  "title": "Historical Memoir of the War in West Florida and Louisiana in 1814–15. With an Atlas. By Major A. Lacarrière Latour… Written originally in French, and translated for the author, by H. P. Nugent, Esq. Philadelphia: John Conrad and Co., 1816",
+  "year": 1816,
+  "url": "https://archive.org/details/historicalmemoirwf00lato",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive (экземпляр Нью-Йоркской публичной библиотеки). Английский текст — перевод, сделанный для автора; перевод редакции — с этого английского текста."
  },
  {
   "id": "lermontov-ss4",
@@ -937,6 +948,36 @@
   "host": "facsimile"
  },
  {
+  "id": "niles-register-1815-02-11",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Х. Найлс (издатель)",
+  "title": "Niles' Weekly Register. Baltimore: H. Niles. Saturday, February 11, 1815 (vol. VII)",
+  "year": 1815,
+  "url": "https://archive.org/details/sim_niles-national-register_1815-02-11_7_180",
+  "host": "facsimile",
+  "note": "Постраничная копия номера в Internet Archive; в записи — напечатанные колонтитулы страниц."
+ },
+ {
+  "id": "niles-register-1815-09-23",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Х. Найлс (издатель)",
+  "title": "Niles' Weekly Register. Baltimore: H. Niles. Saturday, September 23, 1815 (vol. IX)",
+  "year": 1815,
+  "url": "https://archive.org/details/sim_niles-national-register_1815-09-23_9_212",
+  "host": "facsimile",
+  "note": "Постраничная копия номера в Internet Archive; в записи — напечатанные колонтитулы страниц."
+ },
+ {
+  "id": "niles-register-1815-11-11",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Х. Найлс (издатель)",
+  "title": "Niles' Weekly Register. Baltimore: H. Niles. Saturday, November 11, 1815 (vol. IX)",
+  "year": 1815,
+  "url": "https://archive.org/details/sim_niles-national-register_1815-11-11_9_219",
+  "host": "facsimile",
+  "note": "Постраничная копия номера в Internet Archive; в записи — напечатанные колонтитулы страниц."
+ },
+ {
   "id": "paris-capitulation-1814",
   "sourceType": "archival_doc",
   "authorOrInstitution": "М. Ф. Орлов; маршалы Мармон и Мортье",
@@ -945,6 +986,16 @@
   "url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand60",
   "host": "facsimile",
   "note": "Текст условий приведён так, как его даёт Богданович; орфография осовременена."
+ },
+ {
+  "id": "parsons-lake-erie-1853",
+  "sourceType": "memoir",
+  "authorOrInstitution": "А. Парсонс (Usher Parsons), участник боя на озере Эри",
+  "title": "Battle of Lake Erie. A Discourse, Delivered before the Rhode-Island Historical Society, on the Evening of Monday, February 16, 1852. By Usher Parsons. Providence: Benjamin T. Albro, printer, 1853",
+  "year": 1853,
+  "url": "https://archive.org/details/battleoflakeerie01pars",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive (экземпляр Библиотеки Конгресса)."
  },
  {
   "id": "psz-1-t32",
@@ -1146,6 +1197,26 @@
   "url": "https://tile.loc.gov/storage-services/service/ll/llsl/llsl-c12/llsl-c12.pdf#page=89",
   "host": "facsimile",
   "note": "На печатной с. 755 тома II отдельный заголовок главы CII и строка утверждения под её текстом. Постраничный скан того же закона на GovInfo: https://www.govinfo.gov/content/pkg/STATUTE-2/pdf/STATUTE-2-Pg755.pdf"
+ },
+ {
+  "id": "weekly-register-1813-09-25",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Х. Найлс (издатель)",
+  "title": "The Weekly Register. Baltimore: H. Niles. Saturday, September 25, 1813 (vol. V)",
+  "year": 1813,
+  "url": "https://archive.org/details/sim_niles-national-register_1813-09-25_5_108",
+  "host": "facsimile",
+  "note": "Постраничная копия номера в Internet Archive; в записи — напечатанные колонтитулы страниц."
+ },
+ {
+  "id": "weekly-register-1813-10-02",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Х. Найлс (издатель)",
+  "title": "The Weekly Register. Baltimore: H. Niles. Saturday, October 2, 1813 (vol. V)",
+  "year": 1813,
+  "url": "https://archive.org/details/sim_niles-national-register_1813-10-02_5_109",
+  "host": "facsimile",
+  "note": "Постраничная копия номера в Internet Archive; в записи — напечатанные колонтитулы страниц."
  },
  {
   "id": "weekly-register-v2-1812",
