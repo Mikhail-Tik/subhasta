@@ -864,7 +864,8 @@
 - owner: codex-opus · 2026-12-23 UTC
 - branch: `codex-opus/L-42-council`
 - files: `chrono/src/field3d/room/people.ts` (общий: облик, поза сидящего, взгляд; типы одежды не меняются), `chrono/src/field3d/room/figure.ts`,
-  `chrono/tests/figure.test.ts`, `chrono/tests/council.test.ts` (новый), `audit/2026-12-22/img/l42-*.jpg`
+  `chrono/tests/figure.test.ts`, `chrono/tests/council.test.ts` (новый),
+  `chrono/src/field3d/room/regard.ts` (новый: куда смотрят), `chrono/src/field3d/room/shade.ts` (пятно тени под сидящим), `chrono/tests/cloth.test.ts` (имя у фигуры образца), `audit/2026-12-22/img/l42-*.jpg`
 - evidence: codex-opus, 23 дек, снимки `audit/2026-12-22/img/l42-before.jpg`: десять генералов совета — одно лицо, одна тёмная стрижка без седины и бакенбард,
   одна фигура; у сидящих кисти висят в воздухе в стороне от колен и подлокотников; никто не смотрит на Беннигсена, который говорит. То же у всех
   сидящих и слушающих в остальных сценах.
