@@ -12,6 +12,7 @@
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
+import { packVoices } from './voicepack.mjs';
 import { dirname, join } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -184,6 +185,10 @@ for (const f of files) copyFileSync(join(relief, f), join(out, 'tex', f));
 /* the narrator's recordings (tools/narrate.py), fetched one phase at a time when the voice is on */
 const audioDir = join(root, '..', 'docs', 'audio');
 if (existsSync(audioDir)) cpSync(audioDir, join(out, 'audio'), { recursive: true });
+/* …but the preview holds at most 185 files (tools/measure.mjs), and a field's voice was one file a phase and a language (Borodino 58):
+   in the preview each language of a field is one file, its phases one after another, and the manifest says where each lies
+   (`pack`: file, first byte, bytes); field3d/narrator.ts takes the phase's piece. The website keeps one file a phase. */
+packVoices(join(out, 'audio'));
 const size = (dir, f) => statSync(join(dir, f)).size / 1024;
 const kb = (n) => `${n.toFixed(0)} KB`;
 const parts = assets.filter((f) => f.endsWith('.js')).map((f) => `${f === entry ? '*' : ''}${f.replace(/-[\w-]{8}\.js$/, '')} ${kb(size(join(dist, 'assets'), f))}`);

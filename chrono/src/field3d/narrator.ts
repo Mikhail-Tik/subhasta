@@ -9,7 +9,8 @@
 import { battleClock } from '../core/battle';
 import type { TacticalBattle } from '../types/chronoglobe';
 
-interface Line { file: string; seconds: number; text: string }
+/** A phase's recording: its own file (the website), or a piece of its language's one file (`pack`: the preview, tools/pack.mjs) */
+interface Line { file: string; seconds: number; text: string; pack?: { file: string; at: number; bytes: number } }
 interface Manifest {
   battle: string; basis: string;
   voices: Record<'ru' | 'en', { name: string; engine: string; author: string; licence: string; url: string }>;
@@ -25,6 +26,9 @@ export class Narrator {
   private voice: Voice = 'off';
   private playing = -1;
   private lastMinute = Number.NaN;
+  /** a language's one file, read once (the preview); the piece now playing, given back when the next one comes */
+  private readonly packs = new Map<string, Promise<Blob>>();
+  private piece = '';
   readonly caption = document.createElement('p');
   /** the film (field3d/director.ts) names the phase on the screen (−1: none, a night crossed in the dark); null — the phase
    *  in force at the minute */
@@ -81,19 +85,51 @@ export class Narrator {
       this.audio.pause();
       if (k < 0) { this.caption.hidden = true; return; }
       const line = m.phases[k]![this.voice];
-      this.audio.src = this.base + `${this.b.id}/` + line.file;
       this.caption.textContent = line.text;
       this.caption.hidden = false;
-      if (rate > 0) void this.audio.play().catch(() => { /* the browser refused sound: the caption stays */ });
+      if (!line.pack) {
+        this.audio.src = this.base + `${this.b.id}/` + line.file;
+        if (rate > 0) void this.audio.play().catch(() => { /* the browser refused sound: the caption stays */ });
+        return;
+      }
+      /* the preview: the phase is a piece of its language's file; it plays once the file is in, if the phase is still the same */
+      const want = k, voice = this.voice, pack = line.pack;
+      this.audio.removeAttribute('src');
+      void this.pieceOf(pack).then((url) => {
+        if (this.lifetime.signal.aborted || this.playing !== want || this.voice !== voice) return;
+        this.audio.src = url;
+        if (this.rate > 0) void this.audio.play().catch(() => {});
+      }, () => { /* no file: the caption stays */ });
+      this.rate = rate;
       return;
     }
+    this.rate = rate;
     if (rate > 0 && this.audio.paused && !this.audio.ended && this.audio.src && this.audio.currentTime > 0) void this.audio.play().catch(() => {});
     if (rate === 0 && !this.audio.paused) this.audio.pause();
+  }
+
+  private rate = 0;
+  private async pieceOf(pack: { file: string; at: number; bytes: number }): Promise<string> {
+    let whole = this.packs.get(pack.file);
+    if (!whole) {
+      whole = fetch(`${this.base}${this.b.id}/${pack.file}`, { signal: this.lifetime.signal }).then((r) => {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.blob();
+      });
+      this.packs.set(pack.file, whole);
+      whole.catch(() => this.packs.delete(pack.file));   /* a file that did not come may be asked for again */
+    }
+    const blob = await whole;
+    if (this.piece) URL.revokeObjectURL(this.piece);
+    this.piece = URL.createObjectURL(blob.slice(pack.at, pack.at + pack.bytes, 'audio/mp4'));
+    return this.piece;
   }
 
   dispose(): void {
     if (this.lifetime.signal.aborted) return;
     this.lifetime.abort();
+    if (this.piece) URL.revokeObjectURL(this.piece);
+    this.packs.clear();
     this.manifest = null;
     this.audio.pause();
     this.audio.removeAttribute('src');
