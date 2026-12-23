@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **U-7 (23 Dec 2026): a lesson stop keeps a field's thing in hand (BOARD lane U; Claude, thread «Режим урока»).** Merge
+  `c60e39c2`, docs `5d00eb7b`. On F-25's `ground.thing`/`showThing`: a stop's optional `hand` (the ground's own thing code,
+  read in `lesson/view.ts` without the ground's engine, a test holds the two codes together) is recorded with the view by
+  «+ Этот кадр» and «Записать вид»; on arrival, after the view, the thing's card opens and, if it was held, it rises into the
+  hand (checked: Borodino 10:00, the 1808 musket in hand). The detail «вещь» now works on a field too: «+ Деталь…» lists the
+  things laid on that ground. `lesson-routes` checks a route's field things lie on its field. 1745 tests, walk clean.
 - **v182 (24 Dec 2026): ChronoGlobe — lane P: faces ready for lane R's new scenes** (Claude, «Портреты»; code `67b8432c`, `b91a6565`, docs `464940a9`).
   Six records in `room/likeness.ts` for the scenes on lane R's branches: Count Czernin at Brest-Litovsk (Bain, 1917); Witte, Baron Rosen, Komura and Takahira at
   Portsmouth (the envoys' postcard of 1905 and photographs, Library of Congress); Grand Duke Nikolai Nikolaevich at the Winter Palace in 1914 (LoC, 1914). They take
