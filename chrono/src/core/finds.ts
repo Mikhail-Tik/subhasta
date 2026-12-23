@@ -10,7 +10,8 @@ import { isoToJdn } from './calendar';
 import type { EraIndex } from './era';
 import { type EntityRef, type Link, entityOf, linksOf, shortList } from './links';
 
-export type FindKind = 'words' | 'air' | 'place' | 'post' | 'fire' | 'weather' | 'sheet';
+/** 'thing': a thing lying on a ground (the cartridge's `fieldThings`), found on the globe and the plan as well as at 1:1 */
+export type FindKind = 'words' | 'air' | 'place' | 'post' | 'fire' | 'weather' | 'sheet' | 'thing';
 export interface Find {
   id: string;
   kind: FindKind;

@@ -18,8 +18,10 @@ Where a find comes from, and how its evidence label is read:
            perspective gives the same post;
   fire     a fire record: what was seen, from where the observer stood — the record's own label;
   weather  a chapter's weather record (Minard's scale of 1869, drawn after the events: «mentioned»);
-  sheet    an archive sheet tied to a feature of a field: what the sheet shows — «documented» (the object itself).
-Uniform details, objects and horses' names are not here: the cartridge has no record that ties one to a place and a minute."""
+  sheet    an archive sheet tied to a feature of a field: what the sheet shows — «documented» (the object itself);
+  thing    a thing lying on a ground (`fieldThings`, schema 2.7: its place, the source of the place and of its words): the thing's
+           own caption, where it lies, and its own label — most are «reconstruction», the place being the editors' choice.
+Uniform details and horses' names are not here: the cartridge has no record that ties one to a place and a minute."""
 import json, math, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -28,6 +30,7 @@ def load(name):
     with open(os.path.join(ERA, name), encoding='utf-8') as f: return json.load(f)
 
 battles, nodes, lessons = load('battles.generated.json'), load('synchrony.generated.json'), load('lessons.generated.json')
+things = load('things.generated.json') if os.path.exists(os.path.join(ERA, 'things.generated.json')) else []
 chapters = [load(os.path.join('chapters', f)) for f in sorted(os.listdir(os.path.join(ERA, 'chapters')))]
 chapters.sort(key=lambda c: c['order'])
 source_ids = set()
@@ -174,6 +177,14 @@ for a in lessons.get('archive', []):
     f = next(f for f in b['features'] if f['id'] == a['featureId'])
     add('sheet', 's-' + a['id'], 'Архивный лист · ' + a['date'], cut('%s. %s' % (a['title'].rstrip('.'), sheet_line(a['shot'])), 210), f['point'], b['chapterId'], b['date']['start'], 'documented', a['provenance'],
         {'kind': 'sheet', 'id': a['id']}, 'archive/' + a['id'], b, b['date'].get('end'))
+
+# things: each thing of a ground, where it lies — its caption (the record's own words, never reworded) and the place it lies at
+by_battle = {b['id']: b for b in battles}
+for t in things:
+    b = by_battle.get(t['battleId'])
+    if not b or not t.get('provenance'): continue
+    add('thing', 't-' + t['id'], 'Вещь поля · ' + t['name'], t['caption'], t['at'], b['chapterId'], b['date']['start'], t['evidence'], t['provenance'][0],
+        {'kind': 'battle', 'id': b['id']}, 'fieldThings/' + t['id'], b, b['date'].get('end'))
 
 finds.sort(key=lambda f: (f['day'], f.get('fromMin', 0), f['id']))
 out = {'_generated': 'by tools/gen_finds_1812.py from the cartridge\'s own records; do not edit', 'eraId': 'war-1812', 'finds': finds}

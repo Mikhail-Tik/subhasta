@@ -383,6 +383,106 @@
    "battleId": "smolensk"
   },
   {
+   "id": "t-smolensk-dragoon-musket-1809",
+   "kind": "thing",
+   "label": "Вещь поля · Драгунское ружьё образца 1809 г.",
+   "text": "Ружьё драгуна — короче пехотного: ствол около 94 см, без штыка весит около 3,7 кг. Штык к нему полагался тот же, трёхгранный.",
+   "at": {
+    "lat": 54.779227,
+    "lng": 32.051163
+   },
+   "chapterId": "smolensk",
+   "day": "1812-08-16",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "v-g-fedorov-gvardii-polkovni-2e0a37",
+    "citationDetail": "с. 23; приложение № 2, с. 350: «Таблица главныхъ данныхъ драгунскаго и кирасирскаго ружья»",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "smolensk"
+   },
+   "record": "fieldThings/smolensk-dragoon-musket-1809",
+   "dayEnd": "1812-08-18",
+   "battleId": "smolensk"
+  },
+  {
+   "id": "t-smolensk-fr-musket-1777",
+   "kind": "thing",
+   "label": "Вещь поля · Французское пехотное ружьё образца 1777 года",
+   "text": "Ружьё французского пехотинца: 1,52 м и 4,6 кг. Точный огонь — до 150 м; в среднем один выстрел из пятнадцати даёт осечку.",
+   "at": {
+    "lat": 54.778517,
+    "lng": 32.050413
+   },
+   "chapterId": "smolensk",
+   "day": "1812-08-16",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "mus-e-de-l-arm-e-paris-0b5a51",
+    "citationDetail": "Inv. M 459; «Il mesure 1,52 m (1,14 m pour le canon)»; «pèse 4,6 kg»; «le tir est juste jusqu'à 150 m, efficace jusqu'à 200 ou 250 m»; «sujette aux ratés (1 coup sur quinze en moyenne)»",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "smolensk"
+   },
+   "record": "fieldThings/smolensk-fr-musket-1777",
+   "dayEnd": "1812-08-18",
+   "battleId": "smolensk"
+  },
+  {
+   "id": "t-smolensk-musket-1808",
+   "kind": "thing",
+   "label": "Вещь поля · Пехотное ружьё образца 1808 г.",
+   "text": "Ружьё русского пехотинца: калибр 7 линий (17,8 мм), ствол около 114 см, без штыка — около 4,5 кг. С таким оружием держали бастион.",
+   "at": {
+    "lat": 54.782013,
+    "lng": 32.039852
+   },
+   "chapterId": "smolensk",
+   "day": "1812-08-16",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "v-g-fedorov-gvardii-polkovni-2e0a37",
+    "citationDetail": "с. 25–26; приложение № 2, с. 349: «Таблица главныхъ данныхъ пѣхотнаго ружья»",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "smolensk"
+   },
+   "record": "fieldThings/smolensk-musket-1808",
+   "dayEnd": "1812-08-18",
+   "battleId": "smolensk"
+  },
+  {
+   "id": "t-smolensk-shot-12pdr",
+   "kind": "thing",
+   "label": "Вещь поля · Ядро 12-фунтовой пушки",
+   "text": "Снаряд батарейной 12-фунтовой пушки: 14 фунтов, заряд пороха — 4 фунта. В батарейной роте восемь таких пушек и четыре единорога.",
+   "at": {
+    "lat": 54.782175,
+    "lng": 32.039509
+   },
+   "chapterId": "smolensk",
+   "day": "1812-08-16",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "a-a-nilus-3f4082",
+    "citationDetail": "с. 16: «Таблица сравнительныхъ данныхъ Русской, Французской, Прусской, Австрійской и Англійской полевыхъ артиллерій»; с. 20 (состав батарейной роты)",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "smolensk"
+   },
+   "record": "fieldThings/smolensk-shot-12pdr",
+   "dayEnd": "1812-08-18",
+   "battleId": "smolensk"
+  },
+  {
    "id": "h-smolensk-0",
    "kind": "post",
    "label": "Кто здесь стоял · 09:00",
@@ -827,6 +927,246 @@
    "battleId": "borodino"
   },
   {
+   "id": "t-borodino-bayonet-1808",
+   "kind": "thing",
+   "label": "Вещь поля · Трёхгранный штык пехотного ружья",
+   "text": "Трёхгранный штык пехотного ружья: от трубки — около 38 см, сама трубка — около 7 см, вес — 64 золотника (273 г).",
+   "at": {
+    "lat": 55.507841,
+    "lng": 35.827785
+   },
+   "chapterId": "borodino",
+   "day": "1812-09-07",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "v-g-fedorov-gvardii-polkovni-2e0a37",
+    "citationDetail": "приложение № 2, с. 349: «Таблица главныхъ данныхъ пѣхотнаго ружья»",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "borodino"
+   },
+   "record": "fieldThings/borodino-bayonet-1808",
+   "battleId": "borodino"
+  },
+  {
+   "id": "t-borodino-canister",
+   "kind": "thing",
+   "label": "Вещь поля · Картечь батарейного орудия",
+   "text": "Картечь с чугунными пулями: после кампании 1805 года ими заменили свинцовые, и дальность выросла вдвое — до 300 сажен у батарейных орудий.",
+   "at": {
+    "lat": 55.518575,
+    "lng": 35.825143
+   },
+   "chapterId": "borodino",
+   "day": "1812-09-07",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "a-a-nilus-3f4082",
+    "citationDetail": "с. 20 (картечь с чугунными пулями, дальность); с. 16 (таблица орудий)",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "borodino"
+   },
+   "record": "fieldThings/borodino-canister",
+   "battleId": "borodino"
+  },
+  {
+   "id": "t-borodino-cossack-pike",
+   "kind": "thing",
+   "label": "Вещь поля · Казачья пика",
+   "text": "Пика донского казака. По положению 1801 года о форме Донского войска пики оставлены, как прежде, «съ красными древками».",
+   "at": {
+    "lat": 55.533572,
+    "lng": 35.81189
+   },
+   "chapterId": "borodino",
+   "day": "1812-09-07",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "a-v-viskovatov-122be2",
+    "citationDetail": "с. 6",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "borodino"
+   },
+   "record": "fieldThings/borodino-cossack-pike",
+   "battleId": "borodino"
+  },
+  {
+   "id": "t-borodino-fr-musket-1777",
+   "kind": "thing",
+   "label": "Вещь поля · Французское пехотное ружьё образца 1777 года",
+   "text": "Ружьё французского пехотинца: 1,52 м и 4,6 кг. Точный огонь — до 150 м; в среднем один выстрел из пятнадцати даёт осечку.",
+   "at": {
+    "lat": 55.525545,
+    "lng": 35.820448
+   },
+   "chapterId": "borodino",
+   "day": "1812-09-07",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "mus-e-de-l-arm-e-paris-0b5a51",
+    "citationDetail": "Inv. M 459; «Il mesure 1,52 m (1,14 m pour le canon)»; «pèse 4,6 kg»; «le tir est juste jusqu'à 150 m, efficace jusqu'à 200 ou 250 m»; «sujette aux ratés (1 coup sur quinze en moyenne)»",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "borodino"
+   },
+   "record": "fieldThings/borodino-fr-musket-1777",
+   "battleId": "borodino"
+  },
+  {
+   "id": "t-borodino-jaeger-rifle-1805",
+   "kind": "thing",
+   "label": "Вещь поля · Егерский штуцер с кортиком образца 1805 г.",
+   "text": "Штуцер с кортиком: по Фёдорову, им стреляли унтер-офицеры и лучшие стрелки егерей — по двенадцать на роту. С кортиком — около 166 см.",
+   "at": {
+    "lat": 55.52568,
+    "lng": 35.820765
+   },
+   "chapterId": "borodino",
+   "day": "1812-09-07",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "v-g-fedorov-gvardii-polkovni-2e0a37",
+    "citationDetail": "с. 23, 25; приложение № 2, с. 348: «Таблица главныхъ данныхъ егерскаго штуцера съ кортикомъ»",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "borodino"
+   },
+   "record": "fieldThings/borodino-jaeger-rifle-1805",
+   "battleId": "borodino"
+  },
+  {
+   "id": "t-borodino-musket-1808",
+   "kind": "thing",
+   "label": "Вещь поля · Пехотное ружьё образца 1808 г.",
+   "text": "Основное ружьё русского пехотинца 1812 года. Калибр — 7 линий (17,8 мм), ствол — около 114 см, без штыка весит около 4,5 кг.",
+   "at": {
+    "lat": 55.50593,
+    "lng": 35.826046
+   },
+   "chapterId": "borodino",
+   "day": "1812-09-07",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "v-g-fedorov-gvardii-polkovni-2e0a37",
+    "citationDetail": "с. 25–26; приложение № 2, с. 349: «Таблица главныхъ данныхъ пѣхотнаго ружья»",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "borodino"
+   },
+   "record": "fieldThings/borodino-musket-1808",
+   "battleId": "borodino"
+  },
+  {
+   "id": "t-borodino-pistol-1809",
+   "kind": "thing",
+   "label": "Вещь поля · Кавалерийский пистолет образца 1809 г.",
+   "text": "Кавалерийский пистолет: у кирасир и драгун — пара на каждого нижнего чина. Ствол — около 27 см, весь пистолет — около 1,5 кг.",
+   "at": {
+    "lat": 55.505504,
+    "lng": 35.826482
+   },
+   "chapterId": "borodino",
+   "day": "1812-09-07",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "v-g-fedorov-gvardii-polkovni-2e0a37",
+    "citationDetail": "с. 23; приложение № 2, с. 351: «Таблица главныхъ данныхъ гусарскаго ружья и пистолета, утвержденныхъ 23 Сентября 1809 года»",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "borodino"
+   },
+   "record": "fieldThings/borodino-pistol-1809",
+   "battleId": "borodino"
+  },
+  {
+   "id": "t-borodino-shot-12pdr",
+   "kind": "thing",
+   "label": "Вещь поля · Ядро 12-фунтовой пушки",
+   "text": "Снаряд батарейной 12-фунтовой пушки: по таблице Нилуса весит 14 фунтов, пороховой заряд к нему — 4 фунта. Само орудие — 50 пудов.",
+   "at": {
+    "lat": 55.518665,
+    "lng": 35.824873
+   },
+   "chapterId": "borodino",
+   "day": "1812-09-07",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "a-a-nilus-3f4082",
+    "citationDetail": "с. 16: «Таблица сравнительныхъ данныхъ Русской, Французской, Прусской, Австрійской и Англійской полевыхъ артиллерій» (вес снаряда, заряда и орудия); с. 20 (состав батарейной роты)",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "borodino"
+   },
+   "record": "fieldThings/borodino-shot-12pdr",
+   "battleId": "borodino"
+  },
+  {
+   "id": "t-borodino-shot-6pdr",
+   "kind": "thing",
+   "label": "Вещь поля · Ядро 6-фунтовой пушки",
+   "text": "Снаряд лёгкой 6-фунтовой пушки — 7 фунтов, заряд — 2 фунта: вдвое легче батарейного. В лёгкой пешей роте таких пушек восемь.",
+   "at": {
+    "lat": 55.529246,
+    "lng": 35.837939
+   },
+   "chapterId": "borodino",
+   "day": "1812-09-07",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "a-a-nilus-3f4082",
+    "citationDetail": "с. 16: «Таблица сравнительныхъ данныхъ Русской, Французской, Прусской, Австрійской и Англійской полевыхъ артиллерій»; с. 20 (состав лёгкой и конной рот)",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "borodino"
+   },
+   "record": "fieldThings/borodino-shot-6pdr",
+   "battleId": "borodino"
+  },
+  {
+   "id": "t-borodino-tesak-1807",
+   "kind": "thing",
+   "label": "Вещь поля · Тесак пехотный солдатский образца 1807 г.",
+   "text": "Тесак нижних чинов пехоты: однолезвийный клинок с широким долом и латунный эфес. Музейный экземпляр — 913 мм, клинок — 767 мм.",
+   "at": {
+    "lat": 55.508367,
+    "lng": 35.826171
+   },
+   "chapterId": "borodino",
+   "day": "1812-09-07",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "e-p-petrova-gosudarstvennyi-18a7d4",
+    "citationDetail": "введение, с. 5; кат. № 3 «Тесак пехотный солдатский образца 1807 г.», с. 13; В-6300/2091, О-36: «Общая длина 913 мм», «Длина клинка 767 мм»",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "borodino"
+   },
+   "record": "fieldThings/borodino-tesak-1807",
+   "battleId": "borodino"
+  },
+  {
    "id": "w-bulgakov-moscow-26-aug",
    "kind": "words",
    "label": "Слово очевидца · записано позже",
@@ -1245,6 +1585,56 @@
     "id": "loc-spassky-gate-1890s"
    },
    "record": "archive/loc-spassky-gate-1890s",
+   "dayEnd": "1812-09-20",
+   "battleId": "moscow"
+  },
+  {
+   "id": "t-moscow-fr-musket-1777",
+   "kind": "thing",
+   "label": "Вещь поля · Французское пехотное ружьё образца 1777 года",
+   "text": "Ружьё французского пехотинца: 1,52 м и 4,6 кг, со штыком — 1,92 м. В горящей Москве батальон гвардии остался охранять Кремль.",
+   "at": {
+    "lat": 55.750635,
+    "lng": 37.618288
+   },
+   "chapterId": "moscow",
+   "day": "1812-09-14",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "mus-e-de-l-arm-e-paris-0b5a51",
+    "citationDetail": "Inv. M 459; «Il mesure 1,52 m (1,14 m pour le canon)»; «pèse 4,6 kg»; «Prolongé de sa baïonnette à douille, il atteint la longueur impressionnante de 1,92 m»; «sujette aux ratés (1 coup sur quinze en moyenne)»",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "moscow"
+   },
+   "record": "fieldThings/moscow-fr-musket-1777",
+   "dayEnd": "1812-09-20",
+   "battleId": "moscow"
+  },
+  {
+   "id": "t-moscow-sabre-klingenthal",
+   "kind": "thing",
+   "label": "Вещь поля · Сабля с ножнами, фабрика в Клингентале, клинок 1812 г.",
+   "text": "Сабля императорской фабрики в Клингентале, клинок 1812 года: 102 см, в ножнах — 105 см. Подлинная вещь из собрания Музеев Кремля.",
+   "at": {
+    "lat": 55.750833,
+    "lng": 37.61781
+   },
+   "chapterId": "moscow",
+   "day": "1812-09-14",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "muzei-moskovskogo-kremlya-70cbae",
+    "citationDetail": "Ор-4539; «Total length: 102,0 cm»; «Total length of the sword in a scabbard: 105,0 cm»; «length of the sword-blade: 88,0 cm»; «width of the sword-blade base: 3,5 cm»; «Length of the scabbard: 92,0 cm»",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "moscow"
+   },
+   "record": "fieldThings/moscow-sabre-klingenthal",
    "dayEnd": "1812-09-20",
    "battleId": "moscow"
   },

@@ -203,7 +203,7 @@
    "coats"
   ],
   "people": 11,
-  "clutter": 259,
+  "clutter": 261,
   "groves": 0,
   "water": 0,
   "roads": 0,
@@ -667,7 +667,23 @@
    "w-latour-new-orleans-1815",
    "w-napoleon-goerlitz-bohemia-peace-1813",
    "w-napoleon-saint-dizier-partisans-1814",
-   "w-louis-xviii-wounds-of-state-1814"
+   "w-louis-xviii-wounds-of-state-1814",
+   "t-smolensk-dragoon-musket-1809",
+   "t-smolensk-fr-musket-1777",
+   "t-smolensk-musket-1808",
+   "t-smolensk-shot-12pdr",
+   "t-borodino-bayonet-1808",
+   "t-borodino-canister",
+   "t-borodino-cossack-pike",
+   "t-borodino-fr-musket-1777",
+   "t-borodino-jaeger-rifle-1805",
+   "t-borodino-musket-1808",
+   "t-borodino-pistol-1809",
+   "t-borodino-shot-12pdr",
+   "t-borodino-shot-6pdr",
+   "t-borodino-tesak-1807",
+   "t-moscow-fr-musket-1777",
+   "t-moscow-sabre-klingenthal"
   ]
  },
  "painting scene bastille-1789": {
@@ -846,7 +862,14 @@
    "rijks-200266295-portret-van-alexander-i-tsaar-van-ruslan",
    "nga-107481-cossack-horses-in-a-courtyard",
    "nga-58189-death-of-a-russian-general-le-mort-d-un",
-   "nga-58192-cossacks-before-a-fireplace-les-cosaques"
+   "nga-58192-cossacks-before-a-fireplace-les-cosaques",
+   "rijks-200445900-gezicht-op-de-stad-warschau-aan-de-wisla",
+   "brown-248263-ersten-kosaken-in-berlin-20-februar-1813",
+   "met-195901-the-brandenburg-gate",
+   "brown-242019-kutusoff",
+   "brown-227723-batailles-de-wurtchen-et-bautzen",
+   "brown-239930-schlacht-bei-lutzen-2-may-1813",
+   "rijks-200183636-portret-van-armand-augustin-louis-de-caul"
   ]
  },
  "pictures chapters leipzig": {
@@ -856,7 +879,16 @@
    "loc-2003680677-pursuit-of-the-french-through-leipsic-on",
    "loc-2021669858-retreat-of-napoleon-from-leipzig-1813",
    "rijks-200435467-bleeding-warm-water-or-the-allied-doctor",
-   "brown-232136-cossack-extinguisher"
+   "brown-232136-cossack-extinguisher",
+   "rijks-200115680-eerste-samenkomst-der-geallieerde-monarch",
+   "brown-226190-schlacht-bei-gross-beeren-23-august-1813",
+   "rijks-200306356-portret-van-jean-baptiste-jules-bernadotte",
+   "brown-239944-schlacht-an-der-katzbach-den-26en-august-1813",
+   "brown-248137-death-of-general-moreau-battle-of-dresden",
+   "aic-149492-view-of-dresden-from-pieschen",
+   "brown-228174-vandamme-s-gefangennehmung-schlacht-bey-kulm",
+   "brown-225635-kuriers-einzug-in-wien-4-september-1813-kulm",
+   "brown-239939-deutschlands-rettung-volkerschlacht-bei-leipzig"
   ]
  },
  "pictures chapters paris": {
@@ -867,7 +899,14 @@
    "cma-1943-645-portrait-of-a-man-possibly-alexander-i-e",
    "brown-242082-alexander",
    "nga-124702-russian-soldiers-with-a-barber",
-   "nga-103354-peace-of-1814-reverse"
+   "nga-103354-peace-of-1814-reverse",
+   "met-382910-basle-liber-studiorum",
+   "brown-239973-schlacht-von-la-fere-champenoise-25-marz-1814",
+   "brown-231516-montmartre",
+   "met-437080-the-mill-of-montmartre",
+   "brown-240015-napoleons-entthronung-zu-fontainebleau-1814",
+   "met-788300-nap-dreading-his-doleful-doom",
+   "met-631822-fete-pour-la-paix-generale-place-de-la-concorde"
   ]
  },
  "pictures chapters vienna": {
@@ -879,7 +918,14 @@
    "nga-10160-retreat-at-waterloo",
    "rijks-200307633-terugtocht-van-een-bataljon-bij-waterloo",
    "rijks-200428393-veldslag-bij-waterloo-den-18-juny-1815",
-   "met-363422-exhibition-at-bullock-s-museum-of-bonapa"
+   "met-363422-exhibition-at-bullock-s-museum-of-bonapa",
+   "brown-240016-wiener-congress-feierlichkeiten-iii",
+   "met-384266-la-colonnade-du-palais-a-tzarskoe-selo",
+   "brown-245005-debarquement-de-napoleon-golfe-juan-1815",
+   "met-364145-the-royal-allied-oak-and-self-created-mushroom",
+   "brown-239994-einzug-der-deutschen-in-paris-1815",
+   "rijks-200519169-les-allies-a-paris-en-1815-l-aimable-pruss",
+   "rijks-200729389-gezicht-op-het-lazienki-park-te-warschau"
   ]
  },
  "pictures chapters roots": {
@@ -888,7 +934,19 @@
    "met-341740-coronation-of-the-czar-alexander-i-mosco",
    "met-371641-devil-s-bridge-toward-the-gothard-mounta",
    "aic-140067-portrait-of-paul-i-emperor-of-russia",
-   "met-210063-jugate-busts-of-czarevitch-paul-and-mari"
+   "met-210063-jugate-busts-of-czarevitch-paul-and-mari",
+   "met-384288-the-storming-of-the-bastille-on-14-july-1789",
+   "met-370278-catafalque-of-the-empress-catherine",
+   "aic-82226-catherine-ii-empress-of-russia",
+   "rijks-200331899-gezicht-op-de-oude-vesting-in-korfoe",
+   "brown-227733-genl-swallow-destroying-the-french-army",
+   "brown-247130-general-swarrow-towing-the-french-directory",
+   "brown-240919-passage-of-the-alps-by-russian-troops",
+   "rijks-200177565-gezicht-op-het-kasteel-van-vincennes",
+   "brown-227953-duc-d-enghien",
+   "brown-243961-sacre-de-napoleon",
+   "brown-247609-couronnement-de-ll-majestes-2-decembre-1804",
+   "rijks-200323489-gezicht-op-de-nieuwe-vesting-in-korfoe"
   ]
  },
  "pictures chapters austerlitz": {
@@ -899,14 +957,32 @@
    "brown-231437-alexander-i-kaiser-von-russland",
    "rijks-200621016-tu-vois-austerlitz-au-moment-du-tremblem",
    "loc-2021666651-admiral-nelson-s-victory-over-the-combin",
-   "rijks-200176302-slag-bij-trafalgar-met-de-dood-van-horat"
+   "rijks-200176302-slag-bij-trafalgar-met-de-dood-van-horat",
+   "brown-405579-prise-d-ulm-1805",
+   "brown-232371-surrender-of-ulm-buonaparte-and-genl-mack",
+   "rijks-200789599-graf-van-frederik-de-grote-in-de-garnisonk",
+   "brown-247670-combat-de-dirnstein-pres-de-krems",
+   "brown-240922-prince-bagrathion-leading-on-the-cossacks",
+   "brown-240640-la-veille-de-la-bataille-d-austerlitz"
   ]
  },
  "pictures chapters tilsit": {
   "pictures": [
    "brown-226402-zusammenkunft-des-kaisers-von-frankreich",
    "brown-232387-imperial-embrace-on-the-raft-or-boneys-n",
-   "brown-231437-alexander-i-kaiser-von-russland"
+   "brown-231437-alexander-i-kaiser-von-russland",
+   "brown-228032-bataille-d-jena-14-octobre-1806",
+   "brown-225564-parade-der-franzosischen-garde-lustgarten-berlin",
+   "brown-232443-battle-of-pul-tusk",
+   "brown-250366-vue-de-constantinople-vaisseaux-anglais",
+   "rijks-20026451-gezicht-op-constantinopel-en-het-serail",
+   "brown-239920-schlacht-bei-preus-eylau",
+   "brown-228039-visite-du-champ-de-bataille-de-pruss-eylau",
+   "brown-246517-bataille-de-friedland-14-juin-1807",
+   "loc-2021670533-fire-church-of-our-lady",
+   "met-377599-harbor-of-copenhagen",
+   "aic-38992-view-on-the-tagus",
+   "rijks-200204995-gezicht-op-lissabon"
   ]
  },
  "pictures chapters eve": {
@@ -915,7 +991,16 @@
    "met-343511-crowd-in-front-of-the-tuileries-palace-d",
    "rijks-200266295-portret-van-alexander-i-tsaar-van-ruslan",
    "met-341740-coronation-of-the-czar-alexander-i-mosco",
-   "met-786821-the-arch-duchess-maria-louisa-going-to-t"
+   "met-786821-the-arch-duchess-maria-louisa-going-to-t",
+   "brown-240862-vue-de-la-parade-et-du-palais-imperial-st-petersbourg",
+   "rijks-200333465-gezicht-op-het-birzhevaya-ploshchad",
+   "rijks-200188931-portret-van-peter-friedrich-ludwig-von-o",
+   "loc-99615580-nikolai-mikhailovich-karamzin-portrait",
+   "aic-122354-the-church-at-the-tsarskoe-selo-palace",
+   "brown-242019-kutusoff",
+   "brown-231437-alexander-i-kaiser-von-russland",
+   "rijks-200162160-portret-van-karel-xiv-johan-als-kroonprin",
+   "aic-48553-general-assembly-of-the-boyards-bucharest"
   ]
  },
  "pictures chapters finland": {
@@ -924,7 +1009,14 @@
    "met-333964-plate-44-from-the-disasters-of-war-i-saw",
    "met-361851-plate-26-from-the-disasters-of-war-one-c",
    "met-391837-spanish-patriots-attacking-the-french-ba",
-   "rijks-200560661-slag-van-wagram-bataille-de-wagram"
+   "rijks-200560661-slag-van-wagram-bataille-de-wagram",
+   "brown-240840-dom-st-severi-stift-paradeplatz-erfurt",
+   "brown-233666-gustav-iv-konig-von-schweden",
+   "brown-246361-cosaque-d-urale",
+   "brown-247124-russian-cossack",
+   "brown-232869-alexander-i-imperator-russorum",
+   "brown-233674-schweden-finnland-1809-artillerie-trompeter",
+   "brown-250360-entree-de-napoleon-au-chateau-de-schoenbrunn"
   ]
  },
  "pictures beats frame-baylen-1808": {
@@ -948,7 +1040,9 @@
  },
  "pictures beats frame-paris-1815": {
   "pictures": [
-   "met-363422-exhibition-at-bullock-s-museum-of-bonapa"
+   "met-363422-exhibition-at-bullock-s-museum-of-bonapa",
+   "brown-239994-einzug-der-deutschen-in-paris-1815",
+   "rijks-200519169-les-allies-a-paris-en-1815-l-aimable-pruss"
   ]
  },
  "pictures beats frame-paris-treaty-1814": {
@@ -969,7 +1063,8 @@
  },
  "pictures beats frame-swiss-1799": {
   "pictures": [
-   "met-371641-devil-s-bridge-toward-the-gothard-mounta"
+   "met-371641-devil-s-bridge-toward-the-gothard-mounta",
+   "brown-240919-passage-of-the-alps-by-russian-troops"
   ]
  },
  "pictures beats frame-trafalgar-1805": {
@@ -992,19 +1087,19 @@
   ]
  },
  "war-1812 chapter roots": {
-  "scenes": 7,
+  "scenes": 9,
   "questions": 3
  },
  "war-1812 chapter austerlitz": {
-  "scenes": 6,
+  "scenes": 9,
   "questions": 3
  },
  "war-1812 chapter tilsit": {
-  "scenes": 7,
+  "scenes": 10,
   "questions": 3
  },
  "war-1812 chapter finland": {
-  "scenes": 7,
+  "scenes": 9,
   "questions": 3
  },
  "war-1812 chapter eve": {
@@ -1040,15 +1135,15 @@
   "questions": 3
  },
  "war-1812 chapter campaign-1813": {
-  "scenes": 5,
+  "scenes": 7,
   "questions": 3
  },
  "war-1812 chapter leipzig": {
-  "scenes": 5,
+  "scenes": 7,
   "questions": 3
  },
  "war-1812 chapter paris": {
-  "scenes": 5,
+  "scenes": 7,
   "questions": 3
  },
  "war-1812 chapter vienna": {
@@ -1378,7 +1473,21 @@
    "beethoven-doebling-woods-1815",
    "holy-alliance-art-2",
    "niles-st-helena-cats-1815",
-   "beethoven-ries-brother-1815"
+   "beethoven-ries-brother-1815",
+   "napoleon-arcole-bridge-1796",
+   "loyalty-loan-full-1796",
+   "lauriston-carriage-london-1801",
+   "napoleon-alexander-coronation-1801",
+   "ipswich-thames-floods-1806",
+   "fonthill-sale-ends-1807",
+   "napoleon-copenhagen-failed-1807",
+   "kielder-sheepdogs-1807",
+   "napoleon-milan-decree-1807",
+   "joseph-everything-to-do-1809",
+   "napoleon-bunzlau-actors-1813",
+   "napoleon-thorn-inquiry-1813",
+   "napoleon-joseph-hunting-guns-1814",
+   "thames-frozen-booths-1814"
   ],
   "events": [
    "kobrin",
@@ -1478,7 +1587,23 @@
    "frame-waterloo-1815",
    "frame-vienna-2",
    "frame-paris-1815",
-   "frame-poland-charter-1815"
+   "frame-poland-charter-1815",
+   "frame-catherine-death-1796",
+   "frame-coronation-1801",
+   "frame-potsdam-oath-1805",
+   "frame-durnstein-1805",
+   "frame-austerlitz-eve-1805",
+   "frame-pultusk-1806",
+   "frame-copenhagen-1807",
+   "frame-lisbon-senyavin-1807",
+   "frame-kulnev-grisslehamn-1809",
+   "frame-borga-diet-1809",
+   "frame-kutuzov-bunzlau-1813",
+   "frame-plaswitz-1813",
+   "frame-katzbach-1813",
+   "frame-gossa-1813",
+   "frame-rhine-basel-1814",
+   "frame-fere-champenoise-1814"
   ],
   "people": [
    "kutuzov",
@@ -1614,5 +1739,795 @@
    "c10-hulls-victory-song-1812",
    "c10-sergel-porla-brunnsgaster-aug-1812"
   ]
+ },
+ "scene pskov-1917": {
+  "spaces": [
+   "salon",
+   "dining",
+   "tracks"
+  ],
+  "items": [
+   "akt",
+   "nabrosok",
+   "watch",
+   "ink",
+   "ukaz",
+   "telegrams",
+   "zakony"
+  ],
+  "eggs": [
+   "trucks",
+   "house",
+   "road"
+  ],
+  "people": 12,
+  "clutter": 50,
+  "groves": 4,
+  "water": 0,
+  "roads": 0,
+  "smoke": 1,
+  "sametime": 5,
+  "sound": 4
+ },
+ "scene finland-station-1917": {
+  "spaces": [
+   "square",
+   "tsar-room",
+   "platform"
+  ],
+  "items": [
+   "banner",
+   "notebook",
+   "pravda",
+   "platten",
+   "perron-ticket",
+   "theses",
+   "clock"
+  ],
+  "eggs": [
+   "hat",
+   "lights",
+   "pascha"
+  ],
+  "people": 31,
+  "clutter": 539,
+  "groves": 0,
+  "water": 0,
+  "roads": 0,
+  "smoke": 1,
+  "sametime": 7,
+  "sound": 4
+ },
+ "scene vyborg-bread-1917": {
+  "spaces": [
+   "street",
+   "bakery"
+  ],
+  "items": [
+   "obyavlenie",
+   "kartochka",
+   "vesy",
+   "kreditka",
+   "marka",
+   "gazeta",
+   "listok",
+   "uzelok",
+   "znamya"
+  ],
+  "eggs": [
+   "dvadcatka",
+   "ayvaz",
+   "dedication"
+  ],
+  "people": 32,
+  "clutter": 64,
+  "groves": 0,
+  "water": 0,
+  "roads": 0,
+  "smoke": 3,
+  "sametime": 6,
+  "sound": 4
+ },
+ "scene winter-palace-1917": {
+  "spaces": [
+   "stolovaya",
+   "phone",
+   "karaul",
+   "corridor",
+   "dvor"
+  ],
+  "items": [
+   "protokol",
+   "watch",
+   "telephone",
+   "gazeta",
+   "pepelnitsa",
+   "nabroski",
+   "ultimatum",
+   "bilet",
+   "vintovka"
+  ],
+  "eggs": [
+   "katorga",
+   "coat",
+   "parole"
+  ],
+  "people": 31,
+  "clutter": 107,
+  "groves": 0,
+  "water": 0,
+  "roads": 0,
+  "smoke": 1,
+  "sametime": 5,
+  "sound": 5
+ },
+ "scene ipatiev-1918": {
+  "spaces": [
+   "zal",
+   "dining",
+   "knyazhny",
+   "spalnya",
+   "sad",
+   "prospekt"
+  ],
+  "items": [
+   "icons",
+   "french",
+   "samovar",
+   "pyaltsy",
+   "fedorovskaya",
+   "monpansie",
+   "books",
+   "playbill",
+   "averchenko",
+   "candles"
+  ],
+  "eggs": [
+   "clock",
+   "tatiana",
+   "molitva"
+  ],
+  "people": 27,
+  "clutter": 50,
+  "groves": 19,
+  "water": 0,
+  "roads": 3,
+  "smoke": 1,
+  "sametime": 5,
+  "sound": 5
+ },
+ "pictures beats frame-austerlitz-eve-1805": {
+  "pictures": [
+   "brown-240640-la-veille-de-la-bataille-d-austerlitz"
+  ]
+ },
+ "pictures beats frame-belleville-1814": {
+  "pictures": [
+   "brown-231516-montmartre",
+   "met-437080-the-mill-of-montmartre"
+  ]
+ },
+ "pictures beats frame-berlin-1813": {
+  "pictures": [
+   "brown-248263-ersten-kosaken-in-berlin-20-februar-1813",
+   "met-195901-the-brandenburg-gate"
+  ]
+ },
+ "pictures beats frame-berlin-decree-1806": {
+  "pictures": [
+   "brown-225564-parade-der-franzosischen-garde-lustgarten-berlin"
+  ]
+ },
+ "pictures beats frame-borga-diet-1809": {
+  "pictures": [
+   "brown-232869-alexander-i-imperator-russorum"
+  ]
+ },
+ "pictures beats frame-catherine-death-1796": {
+  "pictures": [
+   "met-370278-catafalque-of-the-empress-catherine",
+   "aic-82226-catherine-ii-empress-of-russia"
+  ]
+ },
+ "pictures beats frame-congress-opens-1814": {
+  "pictures": [
+   "brown-240016-wiener-congress-feierlichkeiten-iii"
+  ]
+ },
+ "pictures beats frame-copenhagen-1807": {
+  "pictures": [
+   "loc-2021670533-fire-church-of-our-lady",
+   "met-377599-harbor-of-copenhagen"
+  ]
+ },
+ "pictures beats frame-corfu-1799": {
+  "pictures": [
+   "rijks-200331899-gezicht-op-de-oude-vesting-in-korfoe",
+   "rijks-200323489-gezicht-op-de-nieuwe-vesting-in-korfoe"
+  ]
+ },
+ "pictures beats frame-dresden-1813": {
+  "pictures": [
+   "brown-248137-death-of-general-moreau-battle-of-dresden",
+   "aic-149492-view-of-dresden-from-pieschen"
+  ]
+ },
+ "pictures beats frame-durnstein-1805": {
+  "pictures": [
+   "brown-247670-combat-de-dirnstein-pres-de-krems"
+  ]
+ },
+ "pictures beats frame-enghien-1804": {
+  "pictures": [
+   "brown-227953-duc-d-enghien",
+   "rijks-200177565-gezicht-op-het-kasteel-van-vincennes"
+  ]
+ },
+ "pictures beats frame-eylau-1807": {
+  "pictures": [
+   "brown-239920-schlacht-bei-preus-eylau",
+   "brown-228039-visite-du-champ-de-bataille-de-pruss-eylau"
+  ]
+ },
+ "pictures beats frame-fere-champenoise-1814": {
+  "pictures": [
+   "brown-239973-schlacht-von-la-fere-champenoise-25-marz-1814"
+  ]
+ },
+ "pictures beats frame-golfe-juan-1815": {
+  "pictures": [
+   "brown-245005-debarquement-de-napoleon-golfe-juan-1815"
+  ]
+ },
+ "pictures beats frame-gossa-1813": {
+  "pictures": [
+   "brown-239939-deutschlands-rettung-volkerschlacht-bei-leipzig"
+  ]
+ },
+ "pictures beats frame-grossbeeren-1813": {
+  "pictures": [
+   "brown-226190-schlacht-bei-gross-beeren-23-august-1813",
+   "rijks-200306356-portret-van-jean-baptiste-jules-bernadotte"
+  ]
+ },
+ "pictures beats frame-italy-1799": {
+  "pictures": [
+   "brown-227733-genl-swallow-destroying-the-french-army",
+   "brown-247130-general-swarrow-towing-the-french-directory"
+  ]
+ },
+ "pictures beats frame-jena-1806": {
+  "pictures": [
+   "brown-228032-bataille-d-jena-14-octobre-1806"
+  ]
+ },
+ "pictures beats frame-karamzin-1811": {
+  "pictures": [
+   "loc-99615580-nikolai-mikhailovich-karamzin-portrait"
+  ]
+ },
+ "pictures beats frame-katzbach-1813": {
+  "pictures": [
+   "brown-239944-schlacht-an-der-katzbach-den-26en-august-1813"
+  ]
+ },
+ "pictures beats frame-kulnev-grisslehamn-1809": {
+  "pictures": [
+   "brown-246361-cosaque-d-urale",
+   "brown-247124-russian-cossack"
+  ]
+ },
+ "pictures beats frame-lisbon-senyavin-1807": {
+  "pictures": [
+   "aic-38992-view-on-the-tagus",
+   "rijks-200204995-gezicht-op-lissabon"
+  ]
+ },
+ "pictures beats frame-lyceum-1811": {
+  "pictures": [
+   "aic-122354-the-church-at-the-tsarskoe-selo-palace"
+  ]
+ },
+ "pictures beats frame-oldenburg-1811": {
+  "pictures": [
+   "rijks-200188931-portret-van-peter-friedrich-ludwig-von-o"
+  ]
+ },
+ "pictures beats frame-paris-easter-1814": {
+  "pictures": [
+   "met-631822-fete-pour-la-paix-generale-place-de-la-concorde"
+  ]
+ },
+ "pictures beats frame-plaswitz-1813": {
+  "pictures": [
+   "rijks-200183636-portret-van-armand-augustin-louis-de-caul"
+  ]
+ },
+ "pictures beats frame-poland-charter-1815": {
+  "pictures": [
+   "rijks-200729389-gezicht-op-het-lazienki-park-te-warschau"
+  ]
+ },
+ "pictures beats frame-potsdam-oath-1805": {
+  "pictures": [
+   "rijks-200789599-graf-van-frederik-de-grote-in-de-garnisonk"
+  ]
+ },
+ "pictures beats frame-prague-1813": {
+  "pictures": [
+   "rijks-200115680-eerste-samenkomst-der-geallieerde-monarch"
+  ]
+ },
+ "pictures beats frame-pultusk-1806": {
+  "pictures": [
+   "brown-232443-battle-of-pul-tusk"
+  ]
+ },
+ "pictures beats frame-pushkin-derzhavin-1815": {
+  "pictures": [
+   "met-384266-la-colonnade-du-palais-a-tzarskoe-selo"
+  ]
+ },
+ "pictures beats frame-rhine-basel-1814": {
+  "pictures": [
+   "met-382910-basle-liber-studiorum"
+  ]
+ },
+ "pictures beats frame-schonbrunn-1809": {
+  "pictures": [
+   "brown-250360-entree-de-napoleon-au-chateau-de-schoenbrunn"
+  ]
+ },
+ "pictures beats frame-schongrabern-1805": {
+  "pictures": [
+   "brown-240922-prince-bagrathion-leading-on-the-cossacks"
+  ]
+ },
+ "pictures beats frame-state-council-1810": {
+  "pictures": [
+   "brown-240862-vue-de-la-parade-et-du-palais-imperial-st-petersbourg"
+  ]
+ },
+ "pictures beats frame-turkey-1806": {
+  "pictures": [
+   "brown-250366-vue-de-constantinople-vaisseaux-anglais",
+   "rijks-20026451-gezicht-op-constantinopel-en-het-serail"
+  ]
+ },
+ "pictures beats frame-ulm-1805": {
+  "pictures": [
+   "brown-405579-prise-d-ulm-1805",
+   "brown-232371-surrender-of-ulm-buonaparte-and-genl-mack"
+  ]
+ },
+ "pictures beats frame-warsaw-1813": {
+  "pictures": [
+   "rijks-200445900-gezicht-op-de-stad-warschau-aan-de-wisla"
+  ]
+ },
+ "revolution-1917 chapter p0-capital": {
+  "scenes": 8,
+  "questions": 2
+ },
+ "revolution-1917 chapter p1-empire": {
+  "scenes": 8,
+  "questions": 2
+ },
+ "revolution-1917 chapter 1-japan": {
+  "scenes": 8,
+  "questions": 2
+ },
+ "revolution-1917 chapter 2-1905": {
+  "scenes": 9,
+  "questions": 2
+ },
+ "revolution-1917 chapter 3-duma": {
+  "scenes": 8,
+  "questions": 2
+ },
+ "revolution-1917 chapter 4-war": {
+  "scenes": 8,
+  "questions": 2
+ },
+ "revolution-1917 chapter 5-february": {
+  "scenes": 8,
+  "questions": 2
+ },
+ "revolution-1917 chapter 6-train": {
+  "scenes": 8,
+  "questions": 2
+ },
+ "revolution-1917 chapter 7-october": {
+  "scenes": 8,
+  "questions": 2
+ },
+ "revolution-1917 chapter 8-brest": {
+  "scenes": 8,
+  "questions": 2
+ },
+ "revolution-1917 chapter 9-yekaterinburg": {
+  "scenes": 8,
+  "questions": 2
+ },
+ "revolution-1917 chapter e1-after": {
+  "scenes": 8,
+  "questions": 2
+ },
+ "revolution-1917 records": {
+  "voices": [
+   "rev-voice-p0-capital-2",
+   "rev-p0-capital-1-life",
+   "rev-voice-p0-capital-1",
+   "rev-voice-life-1",
+   "rev-voice-life-2",
+   "rev-voice-g-1",
+   "rev-voice-g-3",
+   "rev-voice-p0-capital-3",
+   "rev-voice-g-2",
+   "rev-voice-p1-empire-1",
+   "rev-p1-empire-1-life",
+   "rev-voice-p0-capital-4",
+   "rev-p1-empire-2-life",
+   "rev-voice-g-4",
+   "rev-p1-empire-3-life",
+   "rev-voice-p1-empire-2",
+   "rev-voice-g-5",
+   "rev-voice-g-6",
+   "rev-p1-empire-4-life",
+   "rev-voice-p1-empire-3",
+   "rev-voice-life-3",
+   "rev-voice-life-4",
+   "rev-voice-life-5",
+   "rev-voice-p1-empire-4",
+   "rev-voice-g-7",
+   "rev-voice-g-8",
+   "rev-voice-1-japan-1",
+   "rev-voice-1-japan-2",
+   "rev-voice-life-6",
+   "rev-voice-g-9",
+   "rev-voice-life-7",
+   "rev-voice-g-10",
+   "rev-voice-2-1905-1",
+   "rev-voice-life-8",
+   "rev-2-1905-1-life",
+   "rev-voice-1-japan-3",
+   "rev-voice-1-japan-4",
+   "rev-voice-life-9",
+   "rev-voice-g-11",
+   "rev-voice-g-12",
+   "rev-voice-2-1905-2",
+   "rev-voice-2-1905-3",
+   "rev-voice-2-1905-4",
+   "rev-voice-3-duma-1",
+   "rev-voice-3-duma-2",
+   "rev-3-duma-3-life",
+   "rev-voice-3-duma-3",
+   "rev-voice-life-10",
+   "rev-voice-3-duma-4",
+   "rev-3-duma-6-life",
+   "rev-voice-g-18",
+   "rev-voice-life-11",
+   "rev-voice-life-12",
+   "rev-voice-4-war-1",
+   "rev-voice-g-19",
+   "rev-voice-g-21",
+   "rev-voice-life-13",
+   "rev-voice-4-war-2",
+   "rev-voice-life-14",
+   "rev-4-war-6-life",
+   "rev-voice-life-15",
+   "rev-voice-4-war-3",
+   "rev-voice-g-20",
+   "rev-voice-4-war-4",
+   "rev-voice-life-16",
+   "rev-voice-5-february-1",
+   "rev-voice-life-17",
+   "rev-voice-5-february-2",
+   "rev-voice-g-13",
+   "rev-voice-5-february-4",
+   "rev-voice-5-february-3",
+   "rev-voice-g-14",
+   "rev-voice-g-15",
+   "rev-voice-life-18",
+   "rev-voice-6-train-1",
+   "rev-6-train-1-life",
+   "rev-voice-6-train-2",
+   "rev-6-train-3-life",
+   "rev-voice-6-train-3",
+   "rev-voice-life-19",
+   "rev-voice-life-20",
+   "rev-voice-life-21",
+   "rev-voice-6-train-4",
+   "rev-voice-life-22",
+   "rev-voice-7-october-1",
+   "rev-7-october-2-life",
+   "rev-voice-7-october-2",
+   "rev-voice-7-october-3",
+   "rev-voice-7-october-4",
+   "rev-voice-g-22",
+   "rev-voice-life-23",
+   "rev-voice-life-24",
+   "rev-voice-g-23",
+   "rev-voice-life-25",
+   "rev-voice-8-brest-2",
+   "rev-8-brest-1-life",
+   "rev-voice-8-brest-1",
+   "rev-voice-life-26",
+   "rev-voice-8-brest-3",
+   "rev-8-brest-2-life",
+   "rev-8-brest-3-life",
+   "rev-8-brest-4-life",
+   "rev-voice-8-brest-4",
+   "rev-8-brest-5-life",
+   "rev-8-brest-6-life",
+   "rev-voice-life-27",
+   "rev-voice-9-yekaterinburg-1",
+   "rev-voice-life-28",
+   "rev-voice-9-yekaterinburg-2",
+   "rev-voice-9-yekaterinburg-3",
+   "rev-voice-9-yekaterinburg-4",
+   "rev-voice-g-24",
+   "rev-voice-e1-after-1",
+   "rev-voice-g-16",
+   "rev-voice-g-17",
+   "rev-e1-after-2-life",
+   "rev-voice-e1-after-2",
+   "rev-e1-after-3-life",
+   "rev-e1-after-4-life",
+   "rev-voice-e1-after-3",
+   "rev-voice-life-29",
+   "rev-voice-life-30",
+   "rev-voice-e1-after-4",
+   "rev-e1-after-5-life"
+  ],
+  "events": [
+   "rev-p0-capital-1",
+   "rev-p0-capital-2",
+   "rev-p0-capital-3",
+   "rev-p0-capital-g1",
+   "rev-p0-capital-4",
+   "rev-p0-capital-g2",
+   "rev-p1-empire-1",
+   "rev-p0-capital-5",
+   "rev-p1-empire-2",
+   "rev-p1-empire-g1",
+   "rev-p1-empire-3",
+   "rev-p1-empire-4",
+   "rev-p1-empire-5",
+   "rev-p1-empire-g2",
+   "rev-p1-empire-g3",
+   "rev-p1-empire-6",
+   "rev-1-japan-1",
+   "rev-1-japan-2",
+   "rev-1-japan-3",
+   "rev-1-japan-g1",
+   "rev-1-japan-g2",
+   "rev-1-japan-g3",
+   "rev-1-japan-g4",
+   "rev-1-japan-4",
+   "rev-2-1905-1",
+   "rev-1-japan-5",
+   "rev-1-japan-6",
+   "rev-2-1905-2",
+   "rev-1-japan-7",
+   "rev-2-1905-3",
+   "rev-2-1905-4",
+   "rev-2-1905-5",
+   "rev-2-1905-6",
+   "rev-3-duma-1",
+   "rev-3-duma-2",
+   "rev-3-duma-3",
+   "rev-3-duma-4",
+   "rev-3-duma-5",
+   "rev-3-duma-6",
+   "rev-3-duma-7",
+   "rev-3-duma-8",
+   "rev-4-war-1",
+   "rev-4-war-2",
+   "rev-4-war-3",
+   "rev-4-war-4",
+   "rev-4-war-5",
+   "rev-4-war-6",
+   "rev-4-war-7",
+   "rev-4-war-8",
+   "rev-5-february-1",
+   "rev-5-february-g1",
+   "rev-5-february-2",
+   "rev-5-february-3",
+   "rev-5-february-g2",
+   "rev-5-february-4",
+   "rev-5-february-5",
+   "rev-5-february-6",
+   "rev-6-train-g1",
+   "rev-6-train-1",
+   "rev-6-train-2",
+   "rev-6-train-3",
+   "rev-6-train-4",
+   "rev-6-train-5",
+   "rev-6-train-6",
+   "rev-6-train-7",
+   "rev-7-october-1",
+   "rev-7-october-2",
+   "rev-7-october-g1",
+   "rev-7-october-3",
+   "rev-7-october-4",
+   "rev-7-october-g2",
+   "rev-7-october-5",
+   "rev-7-october-6",
+   "rev-8-brest-g1",
+   "rev-8-brest-1",
+   "rev-8-brest-g2",
+   "rev-8-brest-2",
+   "rev-8-brest-3",
+   "rev-8-brest-4",
+   "rev-8-brest-5",
+   "rev-8-brest-6",
+   "rev-9-yekaterinburg-1",
+   "rev-9-yekaterinburg-2",
+   "rev-9-yekaterinburg-g1",
+   "rev-9-yekaterinburg-3",
+   "rev-9-yekaterinburg-4",
+   "rev-9-yekaterinburg-5",
+   "rev-9-yekaterinburg-g2",
+   "rev-9-yekaterinburg-6",
+   "rev-e1-after-1",
+   "rev-e1-after-g1",
+   "rev-e1-after-2",
+   "rev-e1-after-3",
+   "rev-e1-after-g2",
+   "rev-e1-after-4",
+   "rev-e1-after-5",
+   "rev-e1-after-6"
+  ],
+  "people": [
+   "alekseev",
+   "alexander-ii",
+   "alexandra-feodorovna",
+   "alexei-nikolaevich",
+   "alexeyev",
+   "anastasia-nikolaevna",
+   "antonov-ovseenko",
+   "avdeev",
+   "beloborodov",
+   "blok",
+   "bogrov",
+   "botkin",
+   "botkina-melnik",
+   "brusilov",
+   "buchanan",
+   "bukharin",
+   "bykov",
+   "chernov",
+   "chicherin",
+   "chkheidze",
+   "dan",
+   "danielson",
+   "demidova",
+   "diterikhs",
+   "dmitry-pavlovich",
+   "dosser",
+   "dubasov",
+   "elizabeth-feodorovna",
+   "engels",
+   "fedorov-mp",
+   "feldman",
+   "fredericks",
+   "gapon",
+   "georgy-lvov",
+   "gilyarovsky",
+   "gippius",
+   "goloshchyokin",
+   "goremykin",
+   "guchkov",
+   "gvozdev",
+   "hoffmann",
+   "igor-konstantinovich",
+   "ioann-konstantinovich",
+   "kalinin",
+   "kamenev",
+   "karakhan",
+   "kayurov",
+   "kerensky",
+   "khabalov",
+   "kharitonov",
+   "khokhryakov",
+   "khrustalev-nosar",
+   "kobylinsky",
+   "kokovtsov",
+   "kolchak",
+   "kollontai",
+   "komura",
+   "konovalov",
+   "konstantin-konstantinovich-jr",
+   "kornilov",
+   "kropotkin",
+   "krupskaya",
+   "krymov",
+   "kuhlmann",
+   "kuropatkin",
+   "lemke",
+   "lenin",
+   "li-hongzhang",
+   "linevich",
+   "lomov",
+   "lopatin",
+   "makarov",
+   "makarov-aa",
+   "manukhin",
+   "maria-feodorovna",
+   "maria-nikolaevna",
+   "martov",
+   "marx",
+   "mary-anne-walkley",
+   "maslov-va",
+   "mikhail-alexandrovich",
+   "milyukov",
+   "mundel",
+   "muromtsev",
+   "nametkin",
+   "nicholas-ii",
+   "nikolai-nikolaevich",
+   "nozhin",
+   "olga-nikolaevna",
+   "onipko",
+   "otto-meissner",
+   "paleologue",
+   "paley",
+   "petrovsky",
+   "platten",
+   "plehve",
+   "plekhanov",
+   "pourtales",
+   "preobrazhensky",
+   "purishkevich",
+   "rashevsky",
+   "raskolnikov",
+   "rasputin",
+   "reed",
+   "rodzianko",
+   "roosevelt",
+   "rosen",
+   "rozhestvensky",
+   "rudnev",
+   "ruzsky",
+   "rysakov",
+   "samsonov",
+   "sazonov",
+   "sedova",
+   "semenov-vladimir",
+   "sergei-alexandrovich",
+   "sergei-mikhailovich",
+   "shulgin",
+   "sipyagin",
+   "smidovich",
+   "sokolnikov",
+   "sokolov",
+   "sokolov-nd",
+   "stalin",
+   "stessel",
+   "stolypin",
+   "storozhev",
+   "sukhanov",
+   "sverdlov",
+   "tatiana-nikolaevna",
+   "tereshchenko",
+   "trepov",
+   "trotsky",
+   "trupp",
+   "tsereteli",
+   "tyrkova-williams",
+   "uritsky",
+   "vakulenchuk",
+   "varvara-yakovleva",
+   "wilhelm-liebknecht",
+   "witte",
+   "yakimov-anatoly",
+   "yakovlev-myachin",
+   "yurovsky",
+   "yusupov",
+   "zinoviev"
+  ],
+  "battles": [],
+  "artworks": []
  }
 }
