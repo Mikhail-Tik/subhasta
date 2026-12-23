@@ -39,6 +39,7 @@ export function savedNow(): Now | null {
 export class LessonPlayer {
   readonly element = el('section', 'cg-ls');
   private readonly card = el('div', 'cg-ls-card');
+  private readonly foldB = button('cg-ls-fold', '▾');
   private readonly kick = el('p', 'cg-ls-kick');
   private readonly title = el('h2', 'cg-ls-title');
   private readonly say = el('p', 'cg-ls-say');
@@ -76,7 +77,17 @@ export class LessonPlayer {
     this.element.setAttribute('role', 'region');
     this.element.setAttribute('aria-label', `Урок: ${r.title}`);
     this.note.append(el('summary', '', 'Заметки учителя'), this.noteText);
-    this.card.append(this.kick, this.title, this.say, this.looks, this.note);
+    /* on a tablet or a phone the card folds to its title, so the class sees the place (U-6); the band measures itself again */
+    this.foldB.addEventListener('click', () => {
+      const on = !this.element.classList.contains('cg-ls-folded');
+      this.element.classList.toggle('cg-ls-folded', on);
+      this.foldB.setAttribute('aria-expanded', String(!on));
+      this.foldB.textContent = on ? '▴' : '▾';
+      this.foldB.title = on ? 'Показать вопрос и детали остановки' : 'Свернуть карточку: больше места картине';
+    });
+    this.foldB.setAttribute('aria-expanded', 'true');
+    this.foldB.title = 'Свернуть карточку: больше места картине';
+    this.card.append(this.foldB, this.kick, this.title, this.say, this.looks, this.note);
 
     this.routeB.append(el('b', '', 'Урок'), el('span', '', r.title));
     this.routeB.title = 'Все остановки маршрута';
