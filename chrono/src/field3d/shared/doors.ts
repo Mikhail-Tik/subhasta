@@ -59,6 +59,8 @@ export function doorAt(clip: { x: number; y: number; z: number }, w: number, h: 
 export function doorDistance(metres: number): string {
   if (!(metres >= 30)) return '';
   if (metres < 995) return `${Math.round(metres / 10) * 10}\u00a0м`;
+  /* a day's ride and more is told in whole kilometres */
+  if (metres >= 9950) return `${Math.round(metres / 1000)}\u00a0км`;
   return `${(Math.round(metres / 100) / 10).toFixed(1).replace('.', ',')}\u00a0км`;
 }
 
@@ -70,7 +72,7 @@ export function doorDistance(metres: number): string {
 
 /** A neighbour of a scene: a ground (a town, a battlefield) or another scene, how far it is and which way: `bearing` in degrees
  *  from north clockwise. */
-export interface Neighbour { id: string; title: string; kind: 'ground' | 'scene'; km: number; bearing: number }
+export interface Neighbour { id: string; title: string; kind: 'ground' | 'scene'; km: number; bearing: number; /** not near by: the way on from a scene that stands alone */ far?: true }
 
 const RAD = Math.PI / 180;
 /** The way from one point of the Earth to another: kilometres along the great circle and the bearing it starts on. */
@@ -83,9 +85,11 @@ export function wayTo(from: readonly [number, number], to: readonly [number, num
 
 /** The places one can go on to from a scene: the stops of the switcher of the scene's own year that stand within `reach`
  *  kilometres of it, the nearest first, `most` at the most. `placeOf` says where a stop stands (a scene's own point, a ground's
- *  centre). A stop of another year is no neighbour (the way there is through time: the switcher's), nor is the scene itself. */
+ *  centre). A stop of another year is no neighbour (the way there is through time: the switcher's), nor is the scene itself.
+ *  A scene that stands alone — none of its year within `reach` (the carriage at Pskov, the camp at Tarutino) — is still given
+ *  the way on: the `onward` nearest stops of its year at whatever distance, marked `far`. */
 export function neighboursOf(route: GroundRoute, routes: readonly GroundRoute[], placeOf: (r: GroundRoute) => readonly [number, number] | undefined,
-  reach = 30, most = 5): Neighbour[] {
+  reach = 30, most = 5, onward = 2): Neighbour[] {
   const here = placeOf(route);
   if (!here) return [];
   const out: Neighbour[] = [];
@@ -94,9 +98,11 @@ export function neighboursOf(route: GroundRoute, routes: readonly GroundRoute[],
     const there = placeOf(r);
     if (!there) continue;
     const { km, bearing } = wayTo(here, there);
-    if (km <= reach) out.push({ id: r.id, title: r.title, kind: r.engine === 'room' ? 'scene' : 'ground', km, bearing });
+    out.push({ id: r.id, title: r.title, kind: r.engine === 'room' ? 'scene' : 'ground', km, bearing });
   }
-  return out.sort((a, b) => a.km - b.km).slice(0, most);
+  out.sort((a, b) => a.km - b.km);
+  const near = out.filter((n) => n.km <= reach);
+  return near.length ? near.slice(0, most) : out.slice(0, onward).map((n) => ({ ...n, far: true as const }));
 }
 
 const WINDS = ['к северу', 'к северо-востоку', 'к востоку', 'к юго-востоку', 'к югу', 'к юго-западу', 'к западу', 'к северо-западу'] as const;

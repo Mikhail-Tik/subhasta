@@ -103,6 +103,10 @@ describe('a door in the picture', () => {
     expect(doorDistance(994)).toBe('990\u00a0м');
     expect(doorDistance(1000)).toBe('1,0\u00a0км');
     expect(doorDistance(6449)).toBe('6,4\u00a0км');
+    /* a day's ride and more: whole kilometres */
+    expect(doorDistance(9940)).toBe('9,9\u00a0км');
+    expect(doorDistance(36700)).toBe('37\u00a0км');
+    expect(doorDistance(264600)).toBe('265\u00a0км');
   });
 });
 
@@ -157,5 +161,37 @@ describe('the neighbours of a 1:1 scene (F-18): where one can go on from it', ()
     expect(wayTo([55, 37], [55, 37]).km).toBe(0);
     expect(['к северу', 'к востоку', 'к югу', 'к западу', 'к северу']).toEqual([0, 90, 180, 270, 359].map(windOf));
     expect(windOf(-45)).toBe('к северо-западу');
+  });
+});
+
+describe('a scene that stands alone is given the way on (F-26)', () => {
+  const at = (r: { at?: [number, number] } | undefined): readonly [number, number] | undefined => r?.at;
+  const of = (era: string, id: string) => { const list = GROUND_ROUTES[era]!; return neighboursOf(list.find((r) => r.id === id)!, list, at); };
+  it('the carriage at Pskov: no place of 1917 within 30 km — the two nearest of its year, marked far, with their distance', () => {
+    const near = of('revolution-1917', 'pskov-1917');
+    expect(near.length).toBe(2);
+    expect(near.every((n) => n.far === true)).toBe(true);
+    for (const n of near) { expect(n.km).toBeGreaterThan(250); expect(n.km).toBeLessThan(280); expect(windOf(n.bearing)).toBe('к северо-востоку'); }
+    expect(neighbourLine(near[0]!)).toMatch(/ · 26\d\u00a0км к северо-востоку$/);
+  });
+  it('Tarutino and Maloyaroslavets lead to one another: the next step of the same autumn', () => {
+    expect(of('war-1812', 'tarutino-1812')[0]).toMatchObject({ id: 'maloyaroslavets-1812', far: true });
+    expect(of('war-1812', 'maloyaroslavets-1812')[0]).toMatchObject({ id: 'tarutino-1812', far: true });
+    expect(neighbourLine(of('war-1812', 'tarutino-1812')[0]!)).toMatch(/^Малоярославец · 3\d\u00a0км к /);
+  });
+  it('a scene in a town keeps its neighbours as they were: none of them far, the far ones not added', () => {
+    for (const id of ['finland-station-1917', 'vyborg-bread-1917', 'winter-palace-1917', 'petrograd-1917']) {
+      const near = of('revolution-1917', id);
+      expect(near.length, id).toBe(3);
+      expect(near.some((n) => n.far), id).toBe(false);
+      expect(near.map((n) => n.id), id).not.toContain('pskov-1917');
+    }
+  });
+  it('a scene with no other place of its year has no way on: the way through time is the switcher\'s', () => {
+    expect(of('revolution-1917', 'ipatiev-1918')).toEqual([]);
+    expect(of('war-1812', 'kyiv-988')).toEqual([]);
+  });
+  it('the list says «Куда идти дальше» when nothing is near', () => {
+    expect(readFileSync(join(__dirname, '..', 'src', 'field3d', 'room', 'ui.ts'), 'utf8')).toMatch(/near\.every\(\(n\) => n\.far\) \? 'Куда идти дальше' : 'Рядом · куда идти дальше'/);
   });
 });

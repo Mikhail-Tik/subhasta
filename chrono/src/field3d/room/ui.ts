@@ -257,7 +257,8 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       }
       /* the neighbours: where one can go on from here in the same year — the town's ground, the scenes near by */
       if (near.length) {
-        sheet.append(el('h3', '', 'Рядом · куда идти дальше'));
+        /* a scene that stands alone names the way on, not what is near */
+        sheet.append(el('h3', '', near.every((n) => n.far) ? 'Куда идти дальше' : 'Рядом · куда идти дальше'));
         const row = el('div', 'rm-epochs');
         for (const n of near) {
           const a = el('a', 'rm-epoch');
