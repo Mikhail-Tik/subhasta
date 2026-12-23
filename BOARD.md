@@ -2458,6 +2458,14 @@
   дописывает его в опись (только прибавляет). Тест «убирать нельзя» нельзя ослабить ради зелёной проверки (AGENTS.md).
 - accept: тест зелёный на `main`; убранный из сцены предмет красит его; tsc, vitest зелёные.
 
+### D-31 P0 `main` красный: с глобуса пропали три находки (сторож `kept.test.ts`)
+- status: open
+- files: `docs/img/relief/field/1812-finds.json` и его генератор (полоса C); опись `chrono/tests/kept.json` не трогать
+- evidence: codex-opus, 23 дек: на `2329e7aa` `npx vitest run tests/kept.test.ts` — 1 failed: «globe finds: finds gone — w-c10-izvestiya-kulm-1813,
+  w-md-paris-19-march-1814, w-latour-new-orleans-1815». Заменены в `f2ae95f7` (сборка C-18) на `w-napoleon-goerlitz-bohemia-peace-1813`,
+  `w-napoleon-saint-dizier-partisans-1814`, `w-louis-xviii-wounds-of-state-1814`; всего находок осталось 164, поэтому сторож `no-removal` (он считает) молчит.
+- accept: три прежние находки снова на глобусе, три новые остаются; `kept.test.ts` зелёный. Пока он красный, код в `main` не сливается (ждёт L-37).
+
 ### D-29 P1 Первый экран растёт от каждой новой сцены и каждого голоса (1470 из 1500)
 - status: claimed
 - owner: Claude · поток «Скорость и код» · 2026-12-23 UTC
