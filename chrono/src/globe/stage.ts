@@ -298,11 +298,22 @@ export class Stage {
     this.hand.idle = 9;
     this.onFree(false);
   }
-  /** A flight to a point: a damped spring that rises over a long way and comes down to the place. */
-  flyFree(lat: number, lng: number, distance?: number, pitch?: number): void {
+  /** The pose the viewer's free flight is at or is going to (null outside free flight): what a lesson's stop records of the
+   *  globe (lane U). Kilometres and degrees to what the eye can tell apart, so a pose written down and flown to again is the
+   *  same picture. */
+  get freeSight(): Pose | null {
+    const p = this.free?.want;
+    if (!p) return null;
+    const r = (v: number, d: number): number => Number(v.toFixed(d));
+    return { lat: r(p.lat, 4), lng: r(p.lng, 4), distance: r(p.distance, p.distance < 100 ? 2 : 0), pitch: r(p.pitch, 1), bearing: r(((p.bearing % 360) + 360) % 360, 1), fov: r(p.fov, 1) };
+  }
+  /** A flight to a point: a damped spring that rises over a long way and comes down to the place. With a `bearing` the camera
+   *  turns to look along it as it comes (a recorded pose: `freeSight`). */
+  flyFree(lat: number, lng: number, distance?: number, pitch?: number, bearing?: number): void {
     this.enterFree();
     const f = this.free;
     if (!f) return;
+    if (bearing !== undefined && Number.isFinite(bearing)) f.want.bearing = bearing;
     Object.assign(f.want, { lat, lng, distance: clamp(distance ?? f.want.distance, FREE_MIN_KM, FREE_MAX_KM), pitch: pitch ?? f.want.pitch });
     f.want.pitch = Math.min(f.want.pitch, this.maxPitch(f.want.distance));
     f.tau = 0.55; f.rise = true;

@@ -52,6 +52,7 @@ import { CASTS, contactTexture, SunShadow } from './sunshadow';
 import { EYE_CODES, bezier, createEye, easeFlight, hopOver, spring, type EyeHost, type Terrain } from './shared/eye';
 import { say } from './shared/keys';
 import { descentTo } from './shared/descent';
+import { sightOf, type GroundSight } from './shared/sight';
 import { Horizon, readFar } from './horizon';
 import { readPlan, type CityView, type PlanLayer } from './plan1812';
 import { evidenceRu, Persons } from './persons';
@@ -1960,6 +1961,16 @@ export class FieldView {
   orbitAt(x: number, z: number, dist: number, pitch: number, bearing: number): void {
     if (this.film) this.setFilm(false);
     Object.assign(this.rig, { mode: 'orbit', tx: x, tz: z, dist, pitch, bearing }); this.lens(45); this.hopAsk = true;
+  }
+  /** The view as it stands now, in a few plain numbers (field3d/shared/sight.ts): what a lesson's stop records. On the way down
+   *  to a view, or on a hop to one, it is the view the camera is going to. */
+  get sight(): GroundSight { return sightOf(this.rig, this.lensWant); }
+  /** To a recorded view, by the curve every commanded view takes (a hop over the field, the eye's flight on foot) — never a
+   *  jump; the film, if it plays, lets the camera go. */
+  see(s: GroundSight): void {
+    if (s.mode === 'walk') { this.lookFrom(s.x, s.z, s.bearing, s.tilt, s.eye, s.lens); return; }
+    this.orbitAt(s.x, s.z, s.dist, s.pitch, s.bearing);
+    this.lens(s.lens);
   }
   /** The lens wanted, degrees: the camera comes to it on a spring (no jump of the picture's scale). */
   lens(fov: number): void { this.lensWant = fov; this.lensAsked = true; }
