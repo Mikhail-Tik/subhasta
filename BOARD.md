@@ -358,7 +358,7 @@
 - accept: дыма над котлом нет, пока костёр не разложен (точка убрана из `smoke`; если нужен дым по состоянию предмета — задача полосе L).
 
 ### B-29 P1 Красная площадь 1812: Торговые ряды, Арсенал и Сенат — глухие коробки под одной крышей-пирамидой
-- status: claimed
+- status: done · `18015cdc`, `f971ea96` (сборка `c896a426`); STATE v128; снимки — `shots/immersion/moscow-red-square-first-1920.png`, `moscow-senate-rows-1920.png`
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-23 UTC
 - branch: `claude/B-29-red-square`
 - files: `chrono/src/field3d/works.ts` (`b.poly`: «a hall on the plan's own footprint»)

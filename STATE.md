@@ -18,6 +18,19 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v128 (23 Dec 2026): ChronoGlobe — B-29: Red Square's plan buildings get bodies** (Claude, thread «Погружение в сцены 1812 года»;
+  code `18015cdc`, `f971ea96`, docs `c896a426`). The plan's outlines are unchanged; what stands on them is reconstruction, and the cards say so.
+  - **Торговые ряды** (120 × 167 m, one arcade block under one pyramid roof): a town of shop lines — two-storey arcades 12 m deep along
+    the long side, the outer two its façades to the square and the street, lanes between, two passages across every line; each line its
+    own footprint, so one walks the lanes (`city.ts rowsOn`). Kitay-gorod's hatched rows keep 4 m clear of it (`besideTown`): the two
+    named the same ground and crossed. The fire over the rows burns at the lines' eaves (`rise` 0).
+  - **Сенат**: wings round a closed court (`works.ts`, an outline wide enough: the inset ring), windows to each storey outside and in, a
+    white cornice, an iron roof to a ridge over the wings, an arch through the shortest side. The register's «Купол Сената» (a tall
+    rotunda) is now a drum with a cornice and twelve windows under an iron dome and a gilt knob, not a white cone.
+  - **Арсенал** (the sheet's strip, 28 × 230 m): one body with windows under a hipped roof.
+  - Shots: `shots/immersion/moscow-red-square-first-1920.png`, `moscow-senate-rows-1920.png`, `moscow-rows-town-1920.png`
+    (before: `audit/2026-12-22/img/b29-rows.jpg`). Checks: tsc, vitest 1147, pack, walk clean. New shot script: field views at 1920
+    (`window.__chrono.field(id, undefined, { ground: true })`, then `ground().orbitAt` from `ground().world.local(lat, lng)`).
 - **v91.10 (23 Dec 2026): ChronoGlobe — D-27, the core's chronicle as rows** (Claude, «Скорость и код»; code `ec6a0eec`, docs `aa856c49`).
   The scenes keep arriving (first screen 1469 KB): the chronicle's 87 events in the core are rows, as the documents and roads are
   (`EventRow`), and the library of sources (413 pairs of id and shelf) is two lines (`packLibrary`; `core/load.ts` opens either form).
