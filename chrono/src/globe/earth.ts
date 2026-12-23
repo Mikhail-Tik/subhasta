@@ -39,8 +39,27 @@ export function tileAt(k: number, lat: number, lng: number): { c: number; r: num
 export interface Theatre { west: number; east: number; south: number; north: number }
 
 
+/** A picture of the relief as a texture. Decoded off the page's thread where the browser can (createImageBitmap, turned over as
+ *  an image is for WebGL, so the texture keeps `flipY` off and reads the same): an <img> was decoded and turned over on the page's
+ *  thread on the frame that sent it to the GPU, a stop of the globe each time a tile came in while it turned (D-42). */
+let bitmaps = typeof createImageBitmap === 'function';
 function load(url: string): Promise<THREE.Texture> {
-  return new THREE.TextureLoader().loadAsync(url).then((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; });
+  const done = (t: THREE.Texture): THREE.Texture => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+  const img = (): Promise<THREE.Texture> => new THREE.TextureLoader().loadAsync(url).then(done);
+  if (!bitmaps) return img();
+  return fetchRetry(url).then((r) => { if (!r.ok) throw new Error(`${r.status} ${url}`); return r.blob(); })
+    .then((blob) => createImageBitmap(blob, { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }).then((bmp) => {
+      const t = new THREE.Texture(bmp);
+      t.flipY = false;
+      t.needsUpdate = true;
+      return done(t);
+    }, () => { bitmaps = false; return img(); }));   /* a browser without these options: the <img> way, from then on */
+}
+/** A texture let go, and its decoded picture with it (a bitmap holds its pixels until closed). */
+function free(t: THREE.Texture): void {
+  t.dispose();
+  const bmp = t.image as { close?: () => void } | null;
+  if (bmp && typeof bmp.close === 'function') bmp.close();
 }
 
 /** A rectangle in uv (u0, v0, u1, v1), v from the south. */
@@ -145,7 +164,7 @@ export class Earth {
     const whole = this.target(2048, 1024, true);
     /* the look-round of the water and the rivers covers the same ground as at 4096 px: half the pixels at 2048 */
     this.bake(whole, { x: 0, y: 0, w: 2048, h: 1024 }, pic, pic, [0, 1 / 3, 1, 1], [0, 0, 1, 1], [0, 0, 1, 1], [0, 0, 0.5, 1 / 3], [1 / 2048, 1 / 1536], 1.1);
-    pic.dispose();
+    free(pic);
     this.material.uniforms.baked!.value = whole.texture;
     const max = renderer.capabilities.maxTextureSize;
     /* level 1 where the device has the room for a 4096 × 2048 picture */
@@ -233,7 +252,7 @@ export class Earth {
     for (const t of [...this.tiles.values()]) if (t.level >= 2 && !t.want && t.slot === undefined && !t.reading) { this.drop(t); this.tiles.delete(t.key); }
     return moved;
   }
-  private drop(t: Tile): void { t.src?.dispose(); t.src = null; }
+  private drop(t: Tile): void { if (t.src) free(t.src); t.src = null; }
 
   /** The uniforms of the fine places, coarse to fine, so that a finer tile is drawn over a coarser one. */
   private writeSlots(): void {
@@ -329,7 +348,7 @@ export class Earth {
     const url = t.level === 1 ? `${this.base}globe/1/${t.c}_${t.r}.jpg` : `${this.base}globe/fine/${t.level}/${t.c}_${t.r}.jpg`;
     void Promise.resolve().then(() => load(url)).then((tex) => {
       t.reading = false;
-      if (t.level >= 2 && !this.tiles.has(t.key)) { tex.dispose(); return; }   /* forgotten on the way */
+      if (t.level >= 2 && !this.tiles.has(t.key)) { free(tex); return; }   /* forgotten on the way */
       t.src = tex;
       if (t.want && !t.baked) this.tryBake(t);
       if (!t.baked) this.release(t);
@@ -356,7 +375,7 @@ export class Earth {
     if (t.level >= 2) this.writeSlots();
   }
   private release(t: Tile): void {
-    if (t.src) { t.src.dispose(); t.src = null; }
+    if (t.src) { free(t.src); t.src = null; }
   }
   private clear(t: Tile): void {
     if (this.high) this.draw(this.high, t.px, this.clearMat);
