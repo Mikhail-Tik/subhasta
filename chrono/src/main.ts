@@ -50,6 +50,7 @@ import { loadScenes, type SceneRecord } from './core/scenes';
 import { loadPictures, picturesOf, titleOf } from './core/pictures';
 import type { PictureViewer } from './ui/pictures';
 import { sceneArtIndex, sceneIdOf } from './ui/sceneart';
+import { hereDoor, hereTitle, type HereRoute } from './ui/here';
 import { SHOT, artistPose, lensFor, orbitPose, poseAt, sheetAt, sheetRect, type Pose } from './field3d/sceneshot';
 import type { SceneStage } from './field3d/scene';
 import type { ScenePanel } from './ui/scene';
@@ -107,7 +108,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       pick: (regionId) => (regionId.startsWith('tm:') ? void (location.hash = '#ground-' + regionId.slice(3)) : withRoom((r) => r.openAt(regionId))),
       swipe: (dy) => scroll?.drag(dy),
       swipeEnd: (velocity) => scroll?.dragEnd(velocity),
-      pickFigure: (p) => { if (p.kind === 'scene') { openScene(p.id); return; } if (p.kind === 'moment') { const e = ix.chronicle.find((x) => x.id === p.id); if (e) seekDay(dayOfDate(e.date)); return; } withRoom((r) => r.go(p.kind === 'person' ? { kind: 'person', id: p.id } : p.kind === 'unit' ? { kind: 'unit', id: p.id } : { kind: 'event', id: p.id })); },
+      pickFigure: (p) => { if (p.kind === 'here') { hereGo(); return; } if (p.kind === 'scene') { openScene(p.id); return; } if (p.kind === 'moment') { const e = ix.chronicle.find((x) => x.id === p.id); if (e) seekDay(dayOfDate(e.date)); return; } withRoom((r) => r.go(p.kind === 'person' ? { kind: 'person', id: p.id } : p.kind === 'unit' ? { kind: 'unit', id: p.id } : { kind: 'event', id: p.id })); },
       pickBattleUnit: (u, b) => { ix.need('army').then(() => withRoom((r) => r.go(u.unitId && ix.forces.has(u.unitId) ? { kind: 'unit', id: u.unitId } : { kind: 'battle', id: b.id })), () => {}); },
       spot: (s) => openSpot(s),
       tap: () => closeSpot(),
@@ -855,6 +856,32 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     const list = pictureViewer.pictures, i = sceneArtIndex(list, id), p = list[i];
     shell.sceneArt(p ? { thumb: tex + (p.th ?? p.src), title: titleOf(p) } : null);
   };
+  /* a measured ground stands where its field's centre is (the time machine's doors carry their own point) */
+  let hereList: HereRoute[] | null = null;
+  const hereRoutes = (): HereRoute[] => hereList ??= routes.map((r) => {
+    const c = r.at ? null : ix.fields.get(r.id)?.centre;
+    return c ? { ...r, at: [c.lat, c.lng] as [number, number] } : r;
+  });
+  /* the scene's gold place name leads on (board A-9): into the 1:1 place of this spot and these years, else to the day's documents */
+  const hereNow = (): HereRoute | null => {
+    const f = clock.frame;
+    return hereDoor(hereRoutes(), f.where?.coord, jdnToGregorian(Math.floor(f.day + 0.5)).y);
+  };
+  function hereGo(): void {
+    const door = hereNow();
+    if (door) location.hash = '#ground-' + door.id;
+    else shell.onSources();
+  }
+  let hereShown = '';
+  const hereMark = (): void => {
+    const all = document.querySelectorAll<HTMLElement>('.cg-fig-where');
+    const k = `${clock.frame.where?.name ?? ''}|${Math.floor(clock.frame.day)}|${all.length}`;
+    if (k === hereShown) return;
+    hereShown = k;
+    /* the globe keeps the names of earlier scenes' places, unseen; whichever stands now says the same — where the present one leads */
+    const t = hereTitle(hereNow());
+    for (const el of all) { el.title = t; el.setAttribute('aria-label', `${el.textContent ?? ''}: ${t}`); }
+  };
   shell.onSceneArt = () => {
     const i = pictureViewer ? sceneArtIndex(pictureViewer.pictures, sceneArtShown) : -1;
     if (i >= 0) pictureViewer!.open(i);
@@ -1064,6 +1091,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     altimeter.height(stage.distanceKm);
     finds?.frame();
     sceneArt(frame.key);
+    hereMark();
     if (frame.chapterIndex !== chapter) {
       chapter = frame.chapterIndex;
       showPictures();

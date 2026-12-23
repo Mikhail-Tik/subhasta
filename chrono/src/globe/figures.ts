@@ -16,7 +16,7 @@ import { scenePlace, type Box } from './labels';
 import { cameo, PersonCard } from './personcard';
 import { scenesRead, type SceneFile } from '../core/scenes';
 
-export interface FigurePick { kind: 'person' | 'unit' | 'event' | 'scene' | 'moment'; id: string }
+export interface FigurePick { kind: 'person' | 'unit' | 'event' | 'scene' | 'moment' | 'here'; id: string }
 interface Mark { key: string; pick: FigurePick; el: HTMLButtonElement; rank: number; w: number; h: number; shown: boolean; x: number; y: number; scale: number }
 
 /* the leaders who are always marked, and those marked only from near */
@@ -134,7 +134,8 @@ export class Figures {
       const fight = want.find((w) => w.m.pick.kind === 'event' && w.m.el.textContent === name);
       if (fight) { fight.m.rank = -1; whereKey = fight.m.key; }
       else {
-        const m = this.mark(`w:${name}`, { kind: 'moment', id: '' }, 'cg-fig-where', name, -1);
+        /* the name leads on (board A-9): main.ts sends it into the 1:1 place of this spot, else to the day's documents */
+        const m = this.mark(`w:${name}`, { kind: 'here', id: name }, 'cg-fig-where', name, -1);
         m.rank = -1; whereKey = m.key;
         want.push({ m, lat: frame.where.coord.lat, lng: frame.where.coord.lng });
       }
