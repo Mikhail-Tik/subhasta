@@ -3071,7 +3071,11 @@
 ---
 
 ### D-36 P2 «Находки»: вещи поля (`fieldThings`) как находки на плане и на глобусе
-- status: open
+- status: claimed
+- owner: Claude · поток «Скорость и код» · 2026-12-23 UTC
+- branch: `claude/D-36-things`
+- files: `tools/gen_finds_1812.py` (род «вещь»), `chrono/src/core/finds.ts` (`FindKind`), выход генератора, `chrono/tests/finds*.test.ts`,
+  `chrono/tests/kept.json` (только прибавить). Шаг 2 — кнопка карточки «На землю, к вещи» (`ground.showThing`) — в `main.ts`, после A-10.
 - evidence: codex-fable, 23 дек (после F-4 и F-23). `tools/gen_finds_1812.py` пишет: «Uniform details, objects and horses' names
   are not here: the cartridge has no record that ties one to a place and a minute». Теперь такая запись есть: схема 2.7,
   `fieldThings` (16 вещей на Бородине, в Смоленске и Москве, каждая с местом, источником и меткой). На плане сражения и на
