@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v146 (23 Dec 2026): ChronoGlobe — L-38, the gun and its limber near the eye** (codex-opus; code `dd24d009`, docs `faeeb5ed`). The wheel was two bands without
+  sides, the trail one beam hanging in the air at the wrong slant, the barrel a grey pipe. The barrel now follows the package's table (Nilus: the
+  12-pounder of 4.76 in and 16½ calibres, the 6-pounder of 3.76 in and 17) with its reinforces, muzzle swell, bore, cascabel and trunnions, handles on
+  the heavy piece, and is of bronze; the carriage has two cheeks drawing together to the trail on the ground, transoms, iron straps, the elevating
+  screw, the handspike and the bucket; the wheels a felloe with its tyre, twelve spokes and a nave, dished; the limber its chest with a pitched lid. The
+  carriage and the limber are a scheme (no table of them in the base), the height is the museum's. The recoil and the rolling are as they were. 2 480
+  triangles near the eye (928 before), 1 444 beyond 90 m; the cost on a real graphics card is not measured (D-11). `tests/gun.test.ts`; pictures
+  `audit/2026-12-22/img/l38-*.jpg`. Checks: tsc, vitest, pack, walk clean.
 - **v145 (23 Dec 2026): ChronoGlobe — L-37, the foot soldier of the fields near the eye** (codex-opus; code `7317a3dd`, docs `2d3bff49`). Sleeves and legs were
   pipes, the cross belts flat bars hung before the chest. The man is now one form (`shared/manform.ts`): trousers that fold at the knee, a sleeve in one
   cloth over the elbow, hands with fingers round the stock, a head with a brow, a nose, lips and whiskers; belts, straps and lapels lie on the coat and go
