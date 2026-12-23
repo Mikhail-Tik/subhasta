@@ -18,6 +18,15 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **23 Dec 2026: ChronoGlobe — every scene of the epoch hears at least two voices in «В это же время» (board N-38, lane «Ядро
+  1812 и параллели», Claude).** `f6395de9`, `ad91bb83`, `7e1fd761`, `9369a61f`, `1449937e`, `84ed5eef`, `9b6a6a8a` (docs `2400ae1f`,
+  `d1caa8f7`, `b3b07089`, `3310b36c`, `b1e8d80d`, `32d03a21`). 46 scenes of the prologue and epilogue heard one voice; now all 137
+  hear two or three (83 three, 54 two). 40 voices in `data/research/v70/epoch_1789_1815.json` from 21 new editions, each excerpt
+  checked on the page image: Napoleon's Correspondance (Jaffa, Cairo, Tilsit, Saint-Dizier, Görlitz, Löwenberg — the fête of
+  15 August kept Paris two hours from its fireworks), King Joseph (Spain 1808–1809, Orléans on the day of the Russian Easter),
+  Eugène at Posen and Berlin, Talleyrand and Louis XVIII at the Congress, Beethoven in autumn 1815, Wellington in Madrid, Arthur
+  Young, Farington, the Annual Register 1801, Niles in Baltimore learning of the Kremlin blown up three months late. The rule of
+  three opens no pair (London enters the prologue with all three kinds). vitest 1236, walk clean.
 - **F-13 (23 Dec 2026): one sky — the clouds over a field, a town and the Paris pilot are the scenes' clouds, and they drift
   (BOARD F-13; codex-fable).** `b679044`, docs `97f813b`. The field's sky dome (`field3d/common.ts` `skyDome`) and the pilot's
   (`pilot/daylight.ts`) take their clouds from `field3d/shared/clouds.ts`, as the 1:1 scenes do since L-8: heaped fair-weather
