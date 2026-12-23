@@ -9424,6 +9424,84 @@
   }
  },
  {
+  "id": "napoleon-bunzlau-actors-1813",
+  "chapterId": "campaign-1813",
+  "date": {
+   "start": "1813-06-08",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "letter",
+  "headline": "Бунцлау: Наполеон зовёт в Дрезден актёров, чтобы провести Лондон",
+  "context": "8 июня 1813 года, утро, Бунцлау, через четыре дня после перемирия в Плесвице. Наполеон пишет в Париж Камбасересу: шесть-семь актёров везти тихо, а в Париже пусть просят так, будто едет вся трагическая труппа, и пусть болтают.",
+  "excerpt": {
+   "text": "Le grand écuyer doit avoir écrit au comte Remusat pour demander des comédiens pour Dresde. Je désire assez que cela fasse du bruit dans Paris, puisque cela ne pourra faire qu’un bon effet à Londres et en Espagne, en y faisant croire que nous nous amusons à Dresde.",
+   "lang": "fr",
+   "speaker": "Наполеон",
+   "addressee": "Ж.-Ж. Камбасерес",
+   "translation": {
+    "text": "Обер-шталмейстер, должно быть, уже написал графу Ремюза, чтобы прислали актёров в Дрезден. Мне весьма желательно, чтобы об этом пошёл шум в Париже: это может произвести лишь хорошее впечатление в Лондоне и в Испании, где поверят, что мы в Дрездене развлекаемся.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t25",
+   "citationDetail": "т. 25, № 20105 «Au prince Cambacérès, archichancelier de l’Empire, à Paris», с. 374: «Bunzlau, 8 juin 1813, au matin»; «D’après la copie comm. par M. le duc de Cambacérès».",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Бунцлау",
+   "coord": {
+    "lat": 51.2633,
+    "lng": 15.5697
+   }
+  },
+  "people": [
+   "napoleon"
+  ]
+ },
+ {
+  "id": "napoleon-thorn-inquiry-1813",
+  "chapterId": "campaign-1813",
+  "date": {
+   "start": "1813-06-19",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "letter",
+  "headline": "Дрезден: Наполеон в гневе на сдачу Торна",
+  "context": "19 июня 1813 года, Дрезден, перемирие. Торн, ключи которого Кутузов вручил Александру I, сдался, хотя, по словам письма, ни одно его передовое укрепление не было взято. Наполеон велит Бертье собрать новое следствие из трёх дивизионных генералов.",
+  "excerpt": {
+   "text": "Avant qu’une place puisse capituler, les ouvrages avancés doivent être pris et la ligne magistrale attaquée ; le fossé doit être passé et la place doit avoir soutenu plusieurs assauts. En un mot, une place doit se défendre jusqu’à ce qu’il n’y ait plus ni pain ni munitions…",
+   "lang": "fr",
+   "speaker": "Наполеон",
+   "addressee": "маршал Л.-А. Бертье",
+   "translation": {
+    "text": "Прежде чем крепость может капитулировать, должны быть взяты передовые укрепления и атакована главная ограда; ров должен быть пройден, а крепость должна выдержать несколько штурмов. Одним словом, крепость обязана защищаться, пока в ней не останется ни хлеба, ни боеприпасов…",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t25",
+   "citationDetail": "т. 25, № 20155 «Au prince de Neuchâtel et de Wagram, major général de la Grande Armée, à Dresde», с. 408–409: «Dresde, 19 juin 1813»; выдержка — с. 409; «D’après l’original. Dépôt de la guerre». О ключах Торна — Богданович, т. 4, с. 29–30.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Дрезден",
+   "coord": {
+    "lat": 51.0504,
+    "lng": 13.7373
+   }
+  },
+  "people": [
+   "napoleon"
+  ]
+ },
+ {
   "id": "napoleon-goerlitz-bohemia-peace-1813",
   "chapterId": "leipzig",
   "date": {
@@ -9804,6 +9882,80 @@
    "certainty": "V"
   },
   "later": true
+ },
+ {
+  "id": "napoleon-joseph-hunting-guns-1814",
+  "chapterId": "paris",
+  "date": {
+   "start": "1814-01-24",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "order",
+  "headline": "Париж: Наполеон оставляет столицу Жозефу, а гвардии нечем стрелять",
+  "context": "24 января 1814 года, Париж. Союзники уже за Рейном. Наполеон назначает брата Жозефа своим наместником и командиром национальной гвардии Парижа: двенадцать легионов, пушки у тридцати главных застав — и нет ружей.",
+  "excerpt": {
+   "text": "Le roi Joseph, en qualité de mon lieutenant général, commandera la garde nationale de Paris, comme je la commandais. … La grande difficulté pour la garde nationale est les armes ; nous n’en avons pas. On essaye dans ce moment l’établissement d’un atelier pour la garde nationale. Elle doit s’armer de tous les fusils de chasse qu’on pourra trouver.",
+   "lang": "fr",
+   "speaker": "Наполеон",
+   "addressee": "Жозеф Бонапарт",
+   "translation": {
+    "text": "Король Жозеф как мой наместник будет командовать национальной гвардией Парижа, как командовал ею я. … Главная трудность для национальной гвардии — оружие: его у нас нет. Сейчас пробуют завести для неё мастерскую. Она должна вооружиться всеми охотничьими ружьями, какие удастся найти.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t27",
+   "citationDetail": "т. 27, № 21134 «Instructions pour le roi Joseph», с. 72–73: «Paris, 24 janvier 1814»; выдержка — с. 72 и 73; о двенадцати легионах и тридцати заставах — с. 73.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Париж",
+   "coord": {
+    "lat": 48.8566,
+    "lng": 2.3522
+   }
+  },
+  "people": [
+   "napoleon"
+  ]
+ },
+ {
+  "id": "thames-frozen-booths-1814",
+  "chapterId": "paris",
+  "date": {
+   "start": "1814-02-01",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Лондон: Темза замёрзла, на льду палатки и толпы",
+  "context": "1 февраля 1814 года, Лондон. С начала января Англию держат морозы, каких, по словам хроники, не помнят много лет; почта опаздывает на дни. По Темзе между мостами ходят толпы, а 6 февраля лёд тронется и унесёт около сорока барж.",
+  "excerpt": {
+   "text": "The Thames, between Blackfriars and London bridges, continued to present the novel scene of persons moving on the ice in all directions, and in greatly increased numbers. The ice, however, from its roughness and inequalities, is totally unfit for amusement, though we observed several booths erected upon it for the sale of small wares…",
+   "lang": "en",
+   "speaker": "хроника «Annual Register»",
+   "translation": {
+    "text": "Темза между мостами Блэкфрайерс и Лондонским по-прежнему являла невиданное зрелище: люди ходили по льду во всех направлениях, и всё в большем числе. Лёд, впрочем, так неровен и бугрист, что для забав совсем не годится, хотя мы видели на нём несколько палаток, где торговали мелочами…",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "annual-register-1814",
+   "citationDetail": "Chronicle, February, 1: с. 11–12; там же — о трактирщиках и торговцах спиртным, у которых «most in the receipt of custom»; о ледоходе 6 февраля — с. 12 (запись от 7 февраля); о морозах января — с. 5–7.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон, Темза у Куинхита",
+   "coord": {
+    "lat": 51.5105,
+    "lng": -0.0952
+   }
+  }
  },
  {
   "id": "napoleon-saint-dizier-partisans-1814",

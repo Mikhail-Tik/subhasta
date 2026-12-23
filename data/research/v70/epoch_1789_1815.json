@@ -964,6 +964,14 @@
    "year": 1868,
    "url": "https://archive.org/details/correspondancede26napouoft",
    "host": "facsimile"
+  },
+  "napoleon-corr-t25": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Наполеон I",
+   "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 25. Paris: H. Plon; J. Dumaine, 1868",
+   "year": 1868,
+   "url": "https://archive.org/details/correspondancede25napouoft",
+   "host": "facsimile"
   }
  },
  "beats": [
@@ -3052,6 +3060,256 @@
      "napoleon"
     ],
     "kind": "diplomacy"
+   }
+  },
+  {
+   "chapter": "campaign-1813",
+   "beat": {
+    "id": "frame-kutuzov-bunzlau-1813",
+    "caption": "Апрель 1813 года, Бунцлау. Больной Кутузов на смертном одре вручает Александру I ключи взятого Торна. 16 (28) апреля его не стало — царь велит скрыть весть от войск.",
+    "what": "Смерть Кутузова",
+    "where": {
+     "name": "Бунцлау",
+     "coord": {
+      "lat": 51.2633,
+      "lng": 15.5697
+     },
+     "modernName": "Болеславец"
+    },
+    "date": "1813-04-28",
+    "time": "12:00",
+    "camera": {
+     "target": {
+      "lat": 51.263,
+      "lng": 15.57
+     },
+     "distance": 420,
+     "pitch": 60,
+     "bearing": 200,
+     "transitionMs": 3500
+    },
+    "durationSec": 14,
+    "sources": [
+     {
+      "edition": "bogdanovich-alexander-t4",
+      "cite": "с. 29–30: по прибытии главной квартиры в Бунцлау, 6 (18) апреля, «болезнь князя Кутузова, усилившаяся от простуды, не позволила ему ехать далее»; Государь и Король ежедневно навещали «старого полководца, который, уже на одре смерти, вручил Государю последний трофей вверенной ему армии — ключи крепости Торна»; «Кутузов скончался 16 (28) апреля»; «Государь, узнав о смерти его накануне Люценского сражения, приказал оставить в тайне весть прискорбную для русских воинов»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "kutuzov",
+     "alexander-i",
+     "frederick-william-iii",
+     "barclay"
+    ],
+    "kind": "people"
+   }
+  },
+  {
+   "chapter": "campaign-1813",
+   "beat": {
+    "id": "frame-plaswitz-1813",
+    "caption": "23 мая (4 июня) 1813 года, Плесвиц. Перемирие до 8 (20) июля: Наполеон ждёт мира, союзники выигрывают время и Австрию. Пруссаки негодуют — в тот же день Бюлов отбил Удино у Луккау.",
+    "what": "Перемирие в Плесвице",
+    "where": {
+     "name": "Плесвиц",
+     "coord": {
+      "lat": 51.0442,
+      "lng": 16.5106
+     },
+     "modernName": "Пеляшковице"
+    },
+    "date": "1813-06-04",
+    "time": "12:00",
+    "camera": {
+     "target": {
+      "lat": 51.044,
+      "lng": 16.511
+     },
+     "distance": 420,
+     "pitch": 60,
+     "bearing": 330,
+     "transitionMs": 3500
+    },
+    "durationSec": 14,
+    "sources": [
+     {
+      "edition": "bogdanovich-alexander-t4",
+      "cite": "с. 85–88: совещания уполномоченных «с 20 мая (1 июня) в Плесвице, около 15-ти вёрст» от Стригау; «23-го мая (4-го июня), было заключено перемирие до 8-го (20-го) июля»; оно дало время Союзникам «значительно увеличить» силы «и привлечь на свою сторону Австрию»; Наполеон «заключил перемирие, надеясь, что оно поведёт к миру»; «Жители Пруссии негодовали на прервание действий, тем более, что в самый тот день, когда было заключено перемирие, Бюлов блистательно отразил нападение Удино при Лукау»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "napoleon",
+     "oudinot",
+     "barclay"
+    ],
+    "kind": "diplomacy"
+   }
+  },
+  {
+   "chapter": "leipzig",
+   "beat": {
+    "id": "frame-katzbach-1813",
+    "caption": "14 (26) августа 1813 года, Кацбах. Ливень, армий не видно. Сакен шлёт Блюхеру одно слово: «ура!» К пяти часам русская конница бьёт с трёх сторон — французов сбрасывают в реки.",
+    "what": "Кацбах",
+    "where": {
+     "name": "плато у Вальштатта на Кацбахе",
+     "coord": {
+      "lat": 51.1442,
+      "lng": 16.2429
+     },
+     "modernName": "Легницке-Поле"
+    },
+    "date": "1813-08-26",
+    "time": "17:00",
+    "camera": {
+     "target": {
+      "lat": 51.144,
+      "lng": 16.243
+     },
+     "distance": 440,
+     "pitch": 60,
+     "bearing": 330,
+     "transitionMs": 3500
+    },
+    "durationSec": 14,
+    "sources": [
+     {
+      "edition": "bogdanovich-alexander-t4",
+      "cite": "с. 203–208: «дождь шёл ливмя; всякое обозрение сделалось невозможно. Армии двигались на встречу одна другой, не видя неприятеля»; Сакен поручил офицеру Блюхера «сказать в ответ: ура!»; «Около пяти часов по полудни, русская кавалерия Васильчикова атаковала неприятеля с трёх сторон»; Французы «были оттеснены и сброшены с плато к Вютенде-Нейссе и Кацбаху, с потерею тридцати орудий»; «от внезапной прибыли вод броды оказались неудобными и снесены были все мосты»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "macdonald",
+     "neverovsky"
+    ],
+    "kind": "battle"
+   }
+  },
+  {
+   "chapter": "leipzig",
+   "beat": {
+    "id": "frame-gossa-1813",
+    "caption": "4 (16) октября 1813 года, Госса. Конница Мюрата в 800 шагах от холма монархов. Орлов-Денисов ведёт лейб-казаков через узкую гать и бьёт во фланг. А в Лейпциге уже звонят о победе.",
+    "what": "Лейб-казаки у Госсы",
+    "where": {
+     "name": "Госса у Лейпцига",
+     "coord": {
+      "lat": 51.2571,
+      "lng": 12.446
+     },
+     "modernName": "Гюльденгосса"
+    },
+    "date": "1813-10-16",
+    "time": "15:00",
+    "camera": {
+     "target": {
+      "lat": 51.257,
+      "lng": 12.446
+     },
+     "distance": 420,
+     "pitch": 60,
+     "bearing": 300,
+     "transitionMs": 3500
+    },
+    "durationSec": 14,
+    "sources": [
+     {
+      "edition": "bogdanovich-alexander-t4",
+      "cite": "с. 274–276: Французы «достигли прудов и селения Госсы, в восьмистах шагах от высоты, на которой находились Союзные Монархи»; Александр Сухозанету: «видишь, теперь тот лучше, кто прежде сюда поспеет»; «генерал-адъютант граф Орлов-Денисов быстро перевёл, находившийся в конвое Государя, Лейб-казачий полк чрез весьма узкую гать между прудами и развернув первый эскадрон, ударил во фланг неприятелю»; Наполеон, «получив донесение о прорыве Мюрата к Госсе, приказал поздравить с победою Короля Саксонского и звонить во все колокола в Лейпциге»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "alexander-i",
+     "murat",
+     "napoleon"
+    ],
+    "kind": "battle"
+   }
+  },
+  {
+   "chapter": "paris",
+   "beat": {
+    "id": "frame-rhine-basel-1814",
+    "caption": "1 (13) января 1814 года, ровно через год после Немана, армия переходит Рейн у Базеля. Приказ: «понесём к ним не месть и злобу, но дружелюбие и простёртую для примирения руку».",
+    "what": "Переход через Рейн",
+    "where": {
+     "name": "Базель",
+     "coord": {
+      "lat": 47.5596,
+      "lng": 7.5886
+     }
+    },
+    "date": "1814-01-13",
+    "time": "12:00",
+    "camera": {
+     "target": {
+      "lat": 47.56,
+      "lng": 7.589
+     },
+     "distance": 460,
+     "pitch": 60,
+     "bearing": 260,
+     "transitionMs": 3500
+    },
+    "durationSec": 14,
+    "sources": [
+     {
+      "edition": "bogdanovich-alexander-t4",
+      "cite": "с. 348–349: российско-прусские резервы «собрались у Лёрраха к 1-му (13-му) генваря 1814 года и в тот же день перешли через Рейн в Базеле»; в Фрейбурге «в день Рождества Христова ст. ст.» отдан приказ: «Воины! Мужество и храбрость ваши привели вас от Оки на Рейн»; «Забудем дела их; понесём к ним не месть и злобу, но дружелюбие и простёртую для примирения руку» (прочитано по изображению страницы)",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "alexander-i",
+     "frederick-william-iii",
+     "schwarzenberg"
+    ],
+    "kind": "movement"
+   }
+  },
+  {
+   "chapter": "paris",
+   "beat": {
+    "id": "frame-fere-champenoise-1814",
+    "caption": "13 (25) марта 1814 года, Фер-Шампенуаз. Каре Пакто под картечью не сдаётся. Кавалергарды врываются в него; Александр I сам въезжает туда с лейб-казаками: «Хочу пощадить их».",
+    "what": "Фер-Шампенуаз",
+    "where": {
+     "name": "Фер-Шампенуаз",
+     "coord": {
+      "lat": 48.7536,
+      "lng": 3.9905
+     }
+    },
+    "date": "1814-03-25",
+    "time": "17:00",
+    "camera": {
+     "target": {
+      "lat": 48.754,
+      "lng": 3.99
+     },
+     "distance": 440,
+     "pitch": 60,
+     "bearing": 40,
+     "transitionMs": 3500
+    },
+    "durationSec": 14,
+    "sources": [
+     {
+      "edition": "bogdanovich-alexander-t4",
+      "cite": "с. 477–480: «в пять часов по полудни, Государь, заметив колебание в рядах Французов, послал кавалерии приказание — атаковать их»; Пакто сказал, «что переговоры никогда не ведутся под картечью»; «Кавалергарды, Лейб-уланы и Северские драгуны первыми ворвались в каре. Сам Александр, с своим Лейб-казачьим конвоем, въехав туда, остановил Кавалергардов»; «„Хочу пощадить их“ — отвечал он» (прочитано по изображению страницы); захвачено «более трёх тысяч» пленных",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "alexander-i",
+     "frederick-william-iii",
+     "schwarzenberg"
+    ],
+    "kind": "battle"
    }
   }
  ],
@@ -8001,6 +8259,151 @@
     "note": "Сверено по изображениям страниц (лист n342, колонтитул «335»; дата номера — лист n328): выдержка совпала слово в слово."
    },
    "evidence": "documented"
+  },
+  {
+   "id": "napoleon-bunzlau-actors-1813",
+   "date_ns": "1813-06-08",
+   "region": "army",
+   "kind": "official",
+   "form": "letter",
+   "source": "napoleon-corr-t25",
+   "people": [
+    "napoleon"
+   ],
+   "headline": "Бунцлау: Наполеон зовёт в Дрезден актёров, чтобы провести Лондон",
+   "context": "8 июня 1813 года, утро, Бунцлау, через четыре дня после перемирия в Плесвице. Наполеон пишет в Париж Камбасересу: шесть-семь актёров везти тихо, а в Париже пусть просят так, будто едет вся трагическая труппа, и пусть болтают.",
+   "excerpt": {
+    "text": "Le grand écuyer doit avoir écrit au comte Remusat pour demander des comédiens pour Dresde. Je désire assez que cela fasse du bruit dans Paris, puisque cela ne pourra faire qu’un bon effet à Londres et en Espagne, en y faisant croire que nous nous amusons à Dresde.",
+    "lang": "fr",
+    "speaker": "Наполеон",
+    "addressee": "Ж.-Ж. Камбасерес",
+    "translation": "Обер-шталмейстер, должно быть, уже написал графу Ремюза, чтобы прислали актёров в Дрезден. Мне весьма желательно, чтобы об этом пошёл шум в Париже: это может произвести лишь хорошее впечатление в Лондоне и в Испании, где поверят, что мы в Дрездене развлекаемся.",
+    "translator": "перевод редакции"
+   },
+   "citation_detail": "т. 25, № 20105 «Au prince Cambacérès, archichancelier de l’Empire, à Paris», с. 374: «Bunzlau, 8 juin 1813, au matin»; «D’après la copie comm. par M. le duc de Cambacérès».",
+   "place": {
+    "name": "Бунцлау",
+    "lat": 51.2633,
+    "lng": 15.5697
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (лист n383, колонтитул «374»): дата, адресат и выдержка совпали; год тома — титул, лист n8 (MDCCCLXVIII)."
+   },
+   "date_precision": "day",
+   "flag": "V",
+   "evidence": "documented",
+   "chapter": "campaign-1813",
+   "lens": "geopolitics"
+  },
+  {
+   "id": "napoleon-thorn-inquiry-1813",
+   "date_ns": "1813-06-19",
+   "region": "army",
+   "kind": "official",
+   "form": "letter",
+   "source": "napoleon-corr-t25",
+   "people": [
+    "napoleon"
+   ],
+   "headline": "Дрезден: Наполеон в гневе на сдачу Торна",
+   "context": "19 июня 1813 года, Дрезден, перемирие. Торн, ключи которого Кутузов вручил Александру I, сдался, хотя, по словам письма, ни одно его передовое укрепление не было взято. Наполеон велит Бертье собрать новое следствие из трёх дивизионных генералов.",
+   "excerpt": {
+    "text": "Avant qu’une place puisse capituler, les ouvrages avancés doivent être pris et la ligne magistrale attaquée ; le fossé doit être passé et la place doit avoir soutenu plusieurs assauts. En un mot, une place doit se défendre jusqu’à ce qu’il n’y ait plus ni pain ni munitions…",
+    "lang": "fr",
+    "speaker": "Наполеон",
+    "addressee": "маршал Л.-А. Бертье",
+    "translation": "Прежде чем крепость может капитулировать, должны быть взяты передовые укрепления и атакована главная ограда; ров должен быть пройден, а крепость должна выдержать несколько штурмов. Одним словом, крепость обязана защищаться, пока в ней не останется ни хлеба, ни боеприпасов…",
+    "translator": "перевод редакции"
+   },
+   "citation_detail": "т. 25, № 20155 «Au prince de Neuchâtel et de Wagram, major général de la Grande Armée, à Dresde», с. 408–409: «Dresde, 19 juin 1813»; выдержка — с. 409; «D’après l’original. Dépôt de la guerre». О ключах Торна — Богданович, т. 4, с. 29–30.",
+   "place": {
+    "name": "Дрезден",
+    "lat": 51.0504,
+    "lng": 13.7373
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (листы n417 и n418, колонтитулы «408» и «409»): дата, адресат и выдержка совпали."
+   },
+   "date_precision": "day",
+   "flag": "V",
+   "evidence": "documented",
+   "chapter": "campaign-1813",
+   "lens": "geopolitics"
+  },
+  {
+   "id": "napoleon-joseph-hunting-guns-1814",
+   "date_ns": "1814-01-24",
+   "region": "paris",
+   "kind": "official",
+   "form": "order",
+   "source": "napoleon-corr-t27",
+   "people": [
+    "napoleon"
+   ],
+   "headline": "Париж: Наполеон оставляет столицу Жозефу, а гвардии нечем стрелять",
+   "context": "24 января 1814 года, Париж. Союзники уже за Рейном. Наполеон назначает брата Жозефа своим наместником и командиром национальной гвардии Парижа: двенадцать легионов, пушки у тридцати главных застав — и нет ружей.",
+   "excerpt": {
+    "text": "Le roi Joseph, en qualité de mon lieutenant général, commandera la garde nationale de Paris, comme je la commandais. … La grande difficulté pour la garde nationale est les armes ; nous n’en avons pas. On essaye dans ce moment l’établissement d’un atelier pour la garde nationale. Elle doit s’armer de tous les fusils de chasse qu’on pourra trouver.",
+    "lang": "fr",
+    "speaker": "Наполеон",
+    "addressee": "Жозеф Бонапарт",
+    "translation": "Король Жозеф как мой наместник будет командовать национальной гвардией Парижа, как командовал ею я. … Главная трудность для национальной гвардии — оружие: его у нас нет. Сейчас пробуют завести для неё мастерскую. Она должна вооружиться всеми охотничьими ружьями, какие удастся найти.",
+    "translator": "перевод редакции"
+   },
+   "citation_detail": "т. 27, № 21134 «Instructions pour le roi Joseph», с. 72–73: «Paris, 24 janvier 1814»; выдержка — с. 72 и 73; о двенадцати легионах и тридцати заставах — с. 73.",
+   "place": {
+    "name": "Париж",
+    "lat": 48.8566,
+    "lng": 2.3522
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (листы n81 и n82, колонтитулы «72» и «73»): дата и выдержка совпали."
+   },
+   "date_precision": "day",
+   "flag": "V",
+   "evidence": "documented",
+   "chapter": "paris",
+   "lens": "geopolitics"
+  },
+  {
+   "id": "thames-frozen-booths-1814",
+   "date_ns": "1814-02-01",
+   "region": "london",
+   "kind": "official",
+   "form": "record",
+   "source": "annual-register-1814",
+   "people": [],
+   "headline": "Лондон: Темза замёрзла, на льду палатки и толпы",
+   "context": "1 февраля 1814 года, Лондон. С начала января Англию держат морозы, каких, по словам хроники, не помнят много лет; почта опаздывает на дни. По Темзе между мостами ходят толпы, а 6 февраля лёд тронется и унесёт около сорока барж.",
+   "excerpt": {
+    "text": "The Thames, between Blackfriars and London bridges, continued to present the novel scene of persons moving on the ice in all directions, and in greatly increased numbers. The ice, however, from its roughness and inequalities, is totally unfit for amusement, though we observed several booths erected upon it for the sale of small wares…",
+    "lang": "en",
+    "speaker": "хроника «Annual Register»",
+    "translation": "Темза между мостами Блэкфрайерс и Лондонским по-прежнему являла невиданное зрелище: люди ходили по льду во всех направлениях, и всё в большем числе. Лёд, впрочем, так неровен и бугрист, что для забав совсем не годится, хотя мы видели на нём несколько палаток, где торговали мелочами…",
+    "translator": "перевод редакции"
+   },
+   "citation_detail": "Chronicle, February, 1: с. 11–12; там же — о трактирщиках и торговцах спиртным, у которых «most in the receipt of custom»; о ледоходе 6 февраля — с. 12 (запись от 7 февраля); о морозах января — с. 5–7.",
+   "place": {
+    "name": "Лондон, Темза у Куинхита",
+    "lat": 51.5105,
+    "lng": -0.0952
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (листы n250 и n251, колонтитулы «11» и «12»): дата и выдержка совпали."
+   },
+   "date_precision": "day",
+   "flag": "V",
+   "evidence": "documented",
+   "chapter": "paris",
+   "lens": "everyday"
   }
  ]
 }

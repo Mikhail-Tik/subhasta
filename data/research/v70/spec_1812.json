@@ -3611,5 +3611,80 @@
   "date": "1815",
   "why": "French caricature of 1815: the allies in Paris.",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept"
+ },
+ {
+  "key": "rijks-200183636-portret-van-armand-augustin-louis-de-caul",
+  "src": "rijks:200183636",
+  "for": [
+   "frame-plaswitz-1813"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Armand-Augustin-Louis de Caulaincourt",
+   "ru": "Арман-Огюстен-Луи де Коленкур"
+  },
+  "date": "1818",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Delpech's lithograph portrait (1818) of Caulaincourt, who negotiated and signed the armistice of Pläswitz for Napoleon."
+ },
+ {
+  "key": "brown-239944-schlacht-an-der-katzbach-den-26en-august-1813",
+  "src": "brown:239944",
+  "for": [
+   "frame-katzbach-1813"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Battle on the Katzbach, 26 August 1813",
+   "ru": "Битва на Кацбахе 26 августа 1813 года"
+  },
+  "date": "1813",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "German print of 1813: the battle on the Katzbach, 26 August 1813."
+ },
+ {
+  "key": "brown-239939-deutschlands-rettung-volkerschlacht-bei-leipzig",
+  "src": "brown:239939",
+  "for": [
+   "frame-gossa-1813"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Germany's deliverance from the foreign yoke: the three-day Battle of the Nations at Leipzig",
+   "ru": "«Избавление Германии от чужого ига»: трёхдневная Битва народов под Лейпцигом"
+  },
+  "date": "1813",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Campe's print of 1813: the three-day Battle of the Nations at Leipzig."
+ },
+ {
+  "key": "met-382910-basle-liber-studiorum",
+  "src": "met:382910",
+  "for": [
+   "frame-rhine-basel-1814"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Basle, from the Liber Studiorum",
+   "ru": "Базель. Лист из «Liber Studiorum»"
+  },
+  "date": "1807",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Turner's Liber Studiorum plate of 1807: the Rhine at Basel, where the allies crossed on 13 January 1814."
+ },
+ {
+  "key": "brown-239973-schlacht-von-la-fere-champenoise-25-marz-1814",
+  "src": "brown:239973",
+  "for": [
+   "frame-fere-champenoise-1814"
+  ],
+  "score": 4,
+  "cap": {
+   "en": "Battle of La Fère-Champenoise, 25 March 1814",
+   "ru": "Битва при Фер-Шампенуазе 25 марта 1814 года"
+  },
+  "date": "1814",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "German print of 1814: the battle of La Fère-Champenoise, 25 March 1814."
  }
 ]

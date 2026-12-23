@@ -5614,5 +5614,140 @@
     "ru": "Союзники в Париже в 1815 году: любезный пруссак"
    }
   }
+ },
+ {
+  "for": [
+   "frame-plaswitz-1813"
+  ],
+  "pic": {
+   "key": "rijks-200183636-portret-van-armand-augustin-louis-de-caul",
+   "page": "https://id.rijksmuseum.nl/200183636",
+   "inst": {
+    "en": "Rijksmuseum, Amsterdam",
+    "ru": "Рейксмузеум, Амстердам"
+   },
+   "author": "drukker: veuve Delpech (Naudet) (vermeld op object), Parijs",
+   "year": 1818,
+   "lic": "Public Domain (Rijksmuseum)",
+   "u": "https://iiif.micr.io/KePyX/full/max/0/default.jpg",
+   "w": 1115,
+   "h": 1600,
+   "w0": 2090,
+   "h0": 3000,
+   "date": "1818",
+   "title": "Portret van Armand-Augustin-Louis de Caulaincourt",
+   "cap": {
+    "en": "Armand-Augustin-Louis de Caulaincourt",
+    "ru": "Арман-Огюстен-Луи де Коленкур"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-katzbach-1813"
+  ],
+  "pic": {
+   "key": "brown-239944-schlacht-an-der-katzbach-den-26en-august-1813",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:239944/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Campe, Friedrich, 1777-1846 (artist)",
+   "year": 1813,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:239944/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1257,
+   "w0": 3000,
+   "h0": 2356,
+   "date": "1813",
+   "title": "Schlacht an der Katzbach den 26en August 1813",
+   "cap": {
+    "en": "Battle on the Katzbach, 26 August 1813",
+    "ru": "Битва на Кацбахе 26 августа 1813 года"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-gossa-1813"
+  ],
+  "pic": {
+   "key": "brown-239939-deutschlands-rettung-volkerschlacht-bei-leipzig",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:239939/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Campe, Friedrich, 1777-1846 (artist)",
+   "year": 1813,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:239939/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 967,
+   "w0": 3000,
+   "h0": 1813,
+   "date": "1813",
+   "title": "Deutschlands Rettung vom fremden Ioch, durch die 3. tägige grosse Völkerschlacht bei Leipzig",
+   "cap": {
+    "en": "Germany's deliverance from the foreign yoke: the three-day Battle of the Nations at Leipzig",
+    "ru": "«Избавление Германии от чужого ига»: трёхдневная Битва народов под Лейпцигом"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-fere-champenoise-1814"
+  ],
+  "pic": {
+   "key": "brown-239973-schlacht-von-la-fere-champenoise-25-marz-1814",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:239973/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Campe, Friedrich, 1777-1846 (artist)",
+   "year": 1814,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:239973/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1331,
+   "w0": 3000,
+   "h0": 2496,
+   "date": "1814",
+   "title": "Schlacht von La Fere champenoise, den 25 März 1814 ...",
+   "cap": {
+    "en": "Battle of La Fère-Champenoise, 25 March 1814",
+    "ru": "Битва при Фер-Шампенуазе 25 марта 1814 года"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-rhine-basel-1814"
+  ],
+  "pic": {
+   "key": "met-382910-basle-liber-studiorum",
+   "page": "https://www.metmuseum.org/art/collection/search/382910",
+   "inst": {
+    "en": "The Metropolitan Museum of Art",
+    "ru": "Метрополитен-музей"
+   },
+   "author": "Joseph Mallord William Turner",
+   "year": 1807,
+   "lic": "CC0 (The Met Open Access)",
+   "u": "https://images.metmuseum.org/CRDImages/dp/original/DP821308.jpg",
+   "w": 1600,
+   "h": 1182,
+   "w0": 2771,
+   "h0": 2047,
+   "date": "1807",
+   "title": "Basle, part I, plate 5 from \"Liber Studiorum\"",
+   "cap": {
+    "en": "Basle, from the Liber Studiorum",
+    "ru": "Базель. Лист из «Liber Studiorum»"
+   }
+  }
  }
 ]

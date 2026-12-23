@@ -1162,6 +1162,15 @@
   "host": "facsimile"
  },
  {
+  "id": "napoleon-corr-t25",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Наполеон I",
+  "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 25. Paris: H. Plon; J. Dumaine, 1868",
+  "year": 1868,
+  "url": "https://archive.org/details/correspondancede25napouoft",
+  "host": "facsimile"
+ },
+ {
   "id": "napoleon-corr-t26",
   "sourceType": "archival_doc",
   "authorOrInstitution": "Наполеон I",

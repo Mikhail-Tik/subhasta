@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 274,
-  "open": 274,
+  "pictures": 279,
+  "open": 279,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 135
+  "original_at_least_2000px": 140
  },
  "pictures": [
   {
@@ -1923,6 +1923,27 @@
    "status": "open"
   },
   {
+   "key": "brown-239939-deutschlands-rettung-volkerschlacht-bei-leipzig",
+   "file": "data/research/v35/pictures/brown-239939-deutschlands-rettung-volkerschlacht-bei-leipzig.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-gossa-1813"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:239939/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:239939/full/full/0/default.jpg",
+   "title": "Deutschlands Rettung vom fremden Ioch, durch die 3. tägige grosse Völkerschlacht bei Leipzig",
+   "author": "Campe, Friedrich, 1777-1846 (artist)",
+   "year": 1813,
+   "w0": 3000,
+   "h0": 1813,
+   "use": "website",
+   "w": 1600,
+   "h": 967,
+   "kb": 307,
+   "status": "open"
+  },
+  {
    "key": "brown-239940-heilige-augenblick-nach-der-schlacht-von",
    "file": "data/research/v35/pictures/brown-239940-heilige-augenblick-nach-der-schlacht-von.jpg",
    "used": [
@@ -1942,6 +1963,48 @@
    "w": 2000,
    "h": 1573,
    "kb": 640,
+   "status": "open"
+  },
+  {
+   "key": "brown-239944-schlacht-an-der-katzbach-den-26en-august-1813",
+   "file": "data/research/v35/pictures/brown-239944-schlacht-an-der-katzbach-den-26en-august-1813.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-katzbach-1813"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:239944/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:239944/full/full/0/default.jpg",
+   "title": "Schlacht an der Katzbach den 26en August 1813",
+   "author": "Campe, Friedrich, 1777-1846 (artist)",
+   "year": 1813,
+   "w0": 3000,
+   "h0": 2356,
+   "use": "website",
+   "w": 1600,
+   "h": 1257,
+   "kb": 445,
+   "status": "open"
+  },
+  {
+   "key": "brown-239973-schlacht-von-la-fere-champenoise-25-marz-1814",
+   "file": "data/research/v35/pictures/brown-239973-schlacht-von-la-fere-champenoise-25-marz-1814.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-fere-champenoise-1814"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:239973/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:239973/full/full/0/default.jpg",
+   "title": "Schlacht von La Fere champenoise, den 25 März 1814 ...",
+   "author": "Campe, Friedrich, 1777-1846 (artist)",
+   "year": 1814,
+   "w0": 3000,
+   "h0": 2496,
+   "use": "website",
+   "w": 1600,
+   "h": 1331,
+   "kb": 439,
    "status": "open"
   },
   {
@@ -4136,6 +4199,27 @@
    "status": "open"
   },
   {
+   "key": "met-382910-basle-liber-studiorum",
+   "file": "data/research/v35/pictures/met-382910-basle-liber-studiorum.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-rhine-basel-1814"
+   ],
+   "inst": "The Metropolitan Museum of Art",
+   "page": "https://www.metmuseum.org/art/collection/search/382910",
+   "rights": "CC0 (The Met Open Access)",
+   "original": "https://images.metmuseum.org/CRDImages/dp/original/DP821308.jpg",
+   "title": "Basle, part I, plate 5 from \"Liber Studiorum\"",
+   "author": "Joseph Mallord William Turner",
+   "year": 1807,
+   "w0": 2771,
+   "h0": 2047,
+   "use": "website",
+   "w": 1600,
+   "h": 1182,
+   "kb": 409,
+   "status": "open"
+  },
+  {
    "key": "met-384266-la-colonnade-du-palais-a-tzarskoe-selo",
    "file": "data/research/v35/pictures/met-384266-la-colonnade-du-palais-a-tzarskoe-selo.jpg",
    "used": [
@@ -4814,6 +4898,27 @@
    "w": 1385,
    "h": 954,
    "kb": 387,
+   "status": "open"
+  },
+  {
+   "key": "rijks-200183636-portret-van-armand-augustin-louis-de-caul",
+   "file": "data/research/v35/pictures/rijks-200183636-portret-van-armand-augustin-louis-de-caul.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-plaswitz-1813"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/200183636",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/KePyX/full/max/0/default.jpg",
+   "title": "Portret van Armand-Augustin-Louis de Caulaincourt",
+   "author": "drukker: veuve Delpech (Naudet) (vermeld op object), Parijs",
+   "year": 1818,
+   "w0": 2090,
+   "h0": 3000,
+   "use": "website",
+   "w": 1115,
+   "h": 1600,
+   "kb": 190,
    "status": "open"
   },
   {
