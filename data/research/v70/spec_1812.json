@@ -4464,5 +4464,20 @@
   "date": "1812",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "Drawn on the spot the day after: the wall and the burning town the icon left."
+ },
+ {
+  "key": "brown-238485-victory-of-vittoria-wright",
+  "src": "brown:238485",
+  "for": [
+   "frame-beethoven-wellingtons-victory-1813"
+  ],
+  "score": 1,
+  "cap": {
+   "en": "The Victory of Vittoria, colour aquatint by H. Moses and F. C. Lewis after J. M. Wright, published 1 June 1814",
+   "ru": "«Победа при Витории», цветная акватинта Г. Мозеса и Ф. К. Льюиса по рисунку Дж. М. Райта, 1 июня 1814"
+  },
+  "date": "1814",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "The battle of 21 June 1813 that «Wellington's Victory» sets to music."
  }
 ]

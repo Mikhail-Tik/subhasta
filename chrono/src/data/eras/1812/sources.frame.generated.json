@@ -609,6 +609,15 @@
   "note": "книга, частью которой является глава, на листах PDF не названа; страницы — по колонтитулам"
  },
  {
+  "id": "thayer-krehbiel-1921-v2",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "A. W. Thayer; ed. H. E. Krehbiel",
+  "title": "The Life of Ludwig van Beethoven. Vol. II. New York: The Beethoven Association, 1921",
+  "year": 1921,
+  "url": "https://archive.org/details/lifeofludwigvanb02thay",
+  "host": "facsimile"
+ },
+ {
   "id": "webster-congress-1919",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Ч. К. Вебстер (C. K. Webster)",

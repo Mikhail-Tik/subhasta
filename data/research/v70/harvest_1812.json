@@ -7123,5 +7123,32 @@
     "ru": "«Смоленск, 18 августа»: башня городской стены над дымом, набросок тушью Фабер дю Фора, 1812"
    }
   }
+ },
+ {
+  "for": [
+   "frame-beethoven-wellingtons-victory-1813"
+  ],
+  "pic": {
+   "key": "brown-238485-victory-of-vittoria-wright",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:238485/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Wright, John Massey, 1777-1866 (artist); Hassell & Rickards (publisher); Moses, Henry, 1782-1870 (engraver); Lewis, Frederick Christian, 1779-1856 (engraver)",
+   "year": 1814,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:238485/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1159,
+   "w0": 3000,
+   "h0": 2174,
+   "date": "1814",
+   "title": "Victory of Vittoria = La Victoire de Vittoria",
+   "cap": {
+    "en": "The Victory of Vittoria, colour aquatint by H. Moses and F. C. Lewis after J. M. Wright, published 1 June 1814",
+    "ru": "«Победа при Витории», цветная акватинта Г. Мозеса и Ф. К. Льюиса по рисунку Дж. М. Райта, 1 июня 1814"
+   }
+  }
  }
 ]
