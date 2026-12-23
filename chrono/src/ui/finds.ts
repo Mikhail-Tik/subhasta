@@ -26,6 +26,8 @@ export interface FindsActions {
   heightKm(): number;
   /** «Куда дальше»: the page opens «Связи» there */
   next(to: EntityRef, link: Link): void;
+  /** a thing of a ground (a find of kind «thing»): the page goes onto that ground, to the thing, its card open */
+  toThing?(battleId: string, thingId: string): void;
   /** something changed that the page must draw */
   dirty(): void;
   /** a touch that belongs to someone else now (a question waits for an answer on the map) */
@@ -158,7 +160,14 @@ export function mountFinds(host: HTMLElement, ix: EraIndex, finds: Find[], act: 
     line.append(sourceButton(ix, { about: f.label, provenance: [f.provenance], evidence: f.evidence }));
     card.append(el('p', 'cg-find-kick', `Находка · ${f.label}`), shut, el('p', 'cg-find-text', f.text), line);
     const foot = el('div', 'cg-find-foot');
-    if (next) {
+    /* a thing lying on a ground: the one way on is onto the ground, to the thing itself */
+    const thing = f.kind === 'thing' && f.battleId && act.toThing ? f.record.split('/')[1] : undefined;
+    if (thing) {
+      const b = el('button', 'cg-find-next', 'На землю, к вещи');
+      b.type = 'button';
+      b.addEventListener('click', () => { close(); act.toThing!(f.battleId!, thing); });
+      foot.append(b);
+    } else if (next) {
       const to = entityOf(ix, next.to), b = el('button', 'cg-find-next', `Куда дальше · ${next.label}: ${to?.title ?? ''}`);
       b.type = 'button';
       b.addEventListener('click', () => { close(); act.next(next.to, next); });

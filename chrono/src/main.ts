@@ -267,6 +267,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   /* the grid's headlines come with its shelf: the ribbons read the moment again */
   ix.onShelf((shelf) => { if (shelf !== 'synchrony') return; globeSameKey = ''; if (filming) filmSameAt(fieldBar.value); });
   /** The ground at 1:1; `film`: the battle's film from its first phase once the ground is up. */
+  /** a thing of a ground asked for by its find (toThing, below): its card opens when that ground is up */
+  let thingWant: string | null = null;
   let groundAsk = 0, fieldEngine: typeof import('./field3d/atlasView') | null = null;
   const openGround = (film = false): void => {
     const b = stage.battle, m = b ? grounds.find((g) => g.battleId === b.id) : undefined;
@@ -310,6 +312,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     });
     shell.element.classList.add('cg-on-ground');
     ground.setLesson(lesson);
+    /* a find of a thing asked for this ground (toThing): its card opens once the things are laid */
+    if (thingWant) { ground.showThing({ id: thingWant, hand: false, used: false }); thingWant = null; }
     refresh();
     const g = ground;
     g.load().then(() => {
@@ -622,6 +626,14 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     dock.renew('links');
     return l;
   }, (e: unknown) => { linksAsk = null; throw e; }));
+  /* a find of a thing (D-36): onto its ground, the thing's card open; a ground already up comes to it at once, another is opened and
+     comes to it once its things are laid (field3d/view.ts showThing) */
+  const toThing = (battleId: string, thingId: string): void => {
+    if (ground && stage.battle?.id === battleId) { ground.showThing({ id: thingId, hand: false, used: false }); return; }
+    thingWant = thingId;
+    if (stage.battle?.id === battleId) openGround();
+    else enterField(battleId, undefined, { ground: true });
+  };
   const showLinks = (ref: EntityRef): void => { readyLinks().then((l) => { l.show(ref); if (l.current) dock.open('links'); }, () => {}); };
   /* ───── «Находки» (ui/finds.ts): the list is read from a file beside the page; without it the film plays as it did ───── */
   let finds: FindsLayer | null = null;
@@ -635,6 +647,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       finds = mountFinds(shell.element, ix, list, {
         camera: stage.camera, canvas: shell.canvas, heightKm: () => (stage.battle ? 0 : stage.distanceKm),
         next: (to) => showLinks(to), dirty: () => { dirty = true; }, busy: () => !!takeTouch || !!pauses?.open,
+        toThing: (battleId, thingId) => toThing(battleId, thingId),
       });
       findsMoment(); finds.filming(filming); if (ground) finds.ground(ground.world);
     }).catch(() => { /* no finds: nothing else depends on them */ });
