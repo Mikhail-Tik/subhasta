@@ -647,6 +647,77 @@
   "artworkId": "versailles-entrevue-austerlitz-1805"
  },
  {
+  "id": "boulogne-rockets-1806",
+  "chapterId": "tilsit",
+  "date": {
+   "start": "1806-10-08",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Булонь: ракеты против флотилии",
+  "context": "8 октября 1806 года, Булонь. Англичане обстреливают ракетами французскую флотилию — выпущено не больше трёхсот. Хроника года пишет: ракеты переносные, и любой город, к которому можно подойти на две мили, теперь под угрозой.",
+  "excerpt": {
+   "text": "This night an attempt was made to destroy the flotilla at Boulogne. The damage done proves to be very considerable; though not more than 300 rockets were discharged. One of the messengers who came over with lord Lauderdale, saw three houses which had been set on fire and burnt by the rockets. … The rockets or arrows are portable",
+   "lang": "en",
+   "speaker": "The Annual Register",
+   "translation": {
+    "text": "Этой ночью попытались уничтожить флотилию в Булони. Ущерб, как выясняется, очень значителен, хотя выпущено не больше 300 ракет. Один из курьеров, приехавших с лордом Лодердейлом, видел три дома, подожжённых и сгоревших от ракет. … Ракеты, или стрелы, переносные",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "annual-register-1806",
+   "citationDetail": "Chronicle, October, с. *140 (запись под 8-м).",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Булонь",
+   "coord": {
+    "lat": 50.7264,
+    "lng": 1.6147
+   },
+   "modernName": "Булонь-сюр-Мер"
+  }
+ },
+ {
+  "id": "eternal-war-coachmen-1806",
+  "chapterId": "tilsit",
+  "date": {
+   "start": "1806-11-08",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Английские деревни: «Вечная война лучше бесчестного мира!»",
+  "context": "Хроника года под 8 ноября 1806 года: почтовые кучера разносят по деревням весть о возвращении из Парижа лорда Лодердейла, и жители встречают их криками одобрения.",
+  "excerpt": {
+   "text": "The mail coachmen, on communicating the intelligence of the return of lord Lauderdale from Paris, at the villages as they passed along, were cheered by the inhabitants with shouts of applause; and the general cry was, “eternal war, rather than a dishonourable peace!”",
+   "lang": "en",
+   "speaker": "The Annual Register",
+   "translation": {
+    "text": "Почтовых кучеров, которые сообщали в деревнях на своём пути о возвращении лорда Лодердейла из Парижа, жители встречали криками одобрения; и общий крик был: «Вечная война лучше бесчестного мира!»",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "annual-register-1806",
+   "citationDetail": "Chronicle, November, с. *146 (запись под 8-м).",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Англия",
+   "coord": {
+    "lat": 51.5074,
+    "lng": -0.1278
+   }
+  }
+ },
+ {
   "id": "c10-order-in-council-1807-01-07",
   "chapterId": "tilsit",
   "date": {
@@ -1300,6 +1371,41 @@
   "artworkId": "c10-goya-que-valor"
  },
  {
+  "id": "vienna-earthquake-1810",
+  "chapterId": "eve",
+  "date": {
+   "start": "1810-01-14",
+   "precision": "day"
+  },
+  "regionId": "vienna",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Вена: землетрясение в пятьдесят три минуты шестого",
+  "context": "14 января 1810 года, Вена. Лондонская хроника года пересказывает венское известие: вечером город и предместья тряхнуло подземным толчком; в обсерватории остановился один из астрономических маятников.",
+  "excerpt": {
+   "text": "On the 14th of January, at fifty-three minutes after five in the evening, a violent shock of an earthquake was felt throughout Vienna and its suburbs: in most of the houses, objects that did not stand firm were thrown down, the bells rang… One of the astronomical pendulums at the Observatory was stopped suddenly",
+   "lang": "en",
+   "speaker": "The Annual Register",
+   "translation": {
+    "text": "14 января, в пятьдесят три минуты шестого вечера, по всей Вене и её предместьям прошёл сильный подземный толчок: в большинстве домов попадало всё, что стояло нетвёрдо, зазвонили колокола… Один из астрономических маятников обсерватории внезапно остановился",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "annual-register-1810",
+   "citationDetail": "Chronicle, January, с. 311 (запись под 14-м).",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Вена",
+   "coord": {
+    "lat": 48.2082,
+    "lng": 16.3738
+   }
+  }
+ },
+ {
   "id": "c10-percier-tuileries-wedding-1810",
   "chapterId": "eve",
   "date": {
@@ -1327,6 +1433,41 @@
   "artworkId": "c10-percier-tuileries-wedding-1810"
  },
  {
+  "id": "burdett-magna-carta-1810",
+  "chapterId": "eve",
+  "date": {
+   "start": "1810-04-09",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Лондон: Бердетта берут в окно, пока сын переводит Хартию",
+  "context": "9 апреля 1810 года, Лондон. Палата общин отправляет в Тауэр депутата сэра Фрэнсиса Бердетта за письмо, где он оспорил её право сажать людей в тюрьму. Ордер он назвал незаконным и три дня не открывал дверь; в понедельник за ним лезут по лестнице в окно.",
+  "excerpt": {
+   "text": "Breakfast was finished, and Sir Francis was employed in hearing his son (who had just come from Eton school) read and translate Magna Charta, when Mr. O’Connor observed a man’s face at one of the windows: he had mounted by a ladder, had already thrown up the sash, and was in the act of entering… Serjeant.—“Sir Francis, you are my prisoner.”",
+   "lang": "en",
+   "speaker": "The Annual Register",
+   "translation": {
+    "text": "Завтрак кончился, и сэр Фрэнсис слушал, как его сын (только что приехавший из Итона) читает и переводит Великую хартию вольностей, когда мистер О’Коннор заметил в одном из окон лицо: человек влез по лестнице, уже поднял раму и забирался внутрь… Пристав: «Сэр Фрэнсис, вы мой арестант»",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "annual-register-1810",
+   "citationDetail": "Appendix to the Chronicle, «April 6. — Narrative of Sir F. Burdett’s commitment to the Tower», с. 477–484; ордер спикера от 6 апреля и письмо Бердетта шерифам «Piccadilly, April 7, 1810» — с. 480–481; «On Monday morning…» и выдержка — с. 481.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон, Пикадилли",
+   "coord": {
+    "lat": 51.5072,
+    "lng": -0.142
+   }
+  }
+ },
+ {
   "id": "c10-schmidt-marie-louise-1810",
   "chapterId": "eve",
   "date": {
@@ -1352,6 +1493,76 @@
    }
   },
   "artworkId": "c10-schmidt-marie-louise-1810"
+ },
+ {
+  "id": "lucien-plymouth-1810",
+  "chapterId": "eve",
+  "date": {
+   "start": "1810-12-20",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Плимут: Люсьен Бонапарт и 33 тонны багажа",
+  "context": "Хроника года под 20 декабря 1810 года: во вторник в Плимуте сошёл на берег Люсьен Бонапарт, брат Наполеона, с семьёй и свитой — в Англию их доставил фрегат «Президент». Трактирщики Плимута спорят, кому их принимать.",
+  "excerpt": {
+   "text": "Lucian Buonaparte, his family, and suite, landed at the Victualling Office, Plymouth, on Tuesday… The baggage of Lucian Buonapart, and his attendants is stated to weigh 33 tons. There was a perfect squabble among the innkeepers of Plymouth and Dock, to know which of them should have the honour of lodging these persons under his roof.",
+   "lang": "en",
+   "speaker": "The Annual Register",
+   "translation": {
+    "text": "Люсьен Бонапарт с семьёй и свитой высадился во вторник у Провиантского двора в Плимуте… Багаж Люсьена Бонапарта и его спутников весит, говорят, 33 тонны. Трактирщики Плимута и Дока устроили настоящую свару: кому выпадет честь принять этих особ под своим кровом",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "annual-register-1810",
+   "citationDetail": "Chronicle, December, с. 397 (запись под 20-м).",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Плимут",
+   "coord": {
+    "lat": 50.3755,
+    "lng": -4.1427
+   }
+  }
+ },
+ {
+  "id": "regent-carlton-house-1811",
+  "chapterId": "eve",
+  "date": {
+   "start": "1811-02-05",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Лондон: принц Уэльский присягает регентом",
+  "context": "5 февраля 1811 года, Лондон. Лорд-председатель Тайного совета объявляет о болезни и неспособности короля Георга III, и принц Уэльский присягает регентом в своём дворце Карлтон-хаус; во дворе гренадерский оркестр играет «Боже, храни короля».",
+  "excerpt": {
+   "text": "This being the day appointed for swearing in the Prince of Wales as Regent, about twelve o’clock a party of the flank companies of the grenadiers… marched into the court-yard of Carlton-house… The band struck up “God save the King”… a long table was prepared, covered with crimson velvet, with massy silver ink-stands, which originally belonged to Queen Anne.",
+   "lang": "en",
+   "speaker": "The Annual Register",
+   "translation": {
+    "text": "В этот день, назначенный для присяги принца Уэльского как регента, около полудня отряд фланговых рот гренадер… вошёл во двор Карлтон-хауса… Оркестр заиграл «Боже, храни короля»… приготовили длинный стол под малиновым бархатом, с массивными серебряными чернильницами, принадлежавшими некогда королеве Анне",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "annual-register-1811",
+   "citationDetail": "Chronicle, February, с. 15–16 (запись под 5-м); о «болезни и неспособности короля» — с. 16.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон, Карлтон-хаус",
+   "coord": {
+    "lat": 51.5063,
+    "lng": -0.1323
+   }
+  }
  },
  {
   "id": "c10-bausset-roi-de-rome-1811",
@@ -1500,6 +1711,41 @@
   ]
  },
  {
+  "id": "nottingham-frames-1811",
+  "chapterId": "eve",
+  "date": {
+   "start": "1811-11-18",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Ноттингем: ткачи ломают «широкие станы»",
+  "context": "Ноябрь 1811 года, Ноттингемшир. Чулочники громят «широкие станы» — машины, которые сберегают ручной труд. Хроника года называет это первым известием о серии бунтов, которые к концу года так и не подавлены.",
+  "excerpt": {
+   "text": "the trade having brought into use a certain wide frame for the manufacture of stockings and gaiters, which was a considerable saving in manual labour… On Wednesday morning the rioters assembled in open day, and again repaired to Sutton, where they destroyed in all fifty-three frames and a corn-mill.",
+   "lang": "en",
+   "speaker": "The Annual Register",
+   "translation": {
+    "text": "…в ремесле завели некий широкий стан для чулок и гетр, который сильно сберегал ручной труд… В среду утром бунтовщики собрались средь бела дня, снова пошли в Саттон и разбили там всего пятьдесят три стана и мельницу",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "annual-register-1811",
+   "citationDetail": "Chronicle, November, с. 129–130: «18. Riots at Nottingham»; о «серии бунтов… не подавленных к концу года» — с. 130.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Ноттингем",
+   "coord": {
+    "lat": 52.9548,
+    "lng": -1.1581
+   }
+  }
+ },
+ {
   "id": "austro-french-alliance-14-march-1812",
   "chapterId": "eve",
   "date": {
@@ -1530,6 +1776,41 @@
    "francis-i",
    "schwarzenberg"
   ]
+ },
+ {
+  "id": "french-prisoners-cart-1812",
+  "chapterId": "eve",
+  "date": {
+   "start": "1812-03-28",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Кент: фургон для беглых французов",
+  "context": "Март 1812 года, Кент. За войну из Англии бежали больше тысячи французских пленных. Под Кентербери ловят фургон «ситценабойщика» с сиденьями внутри: четверо французов в нём — офицеры, нарушившие слово, данное в Эшби-де-ла-Зуш.",
+  "excerpt": {
+   "text": "Upwards of 1,000 French prisoners have escaped from this country during the war… those concerned have had a vehicle made for the conveyance of Frenchmen… exactly resembling a covered cart used by calico-printers with strong doors at each end, but with seats in the inside to hold a number of men.",
+   "lang": "en",
+   "speaker": "The Annual Register",
+   "translation": {
+    "text": "За войну из страны бежали более тысячи французских пленных… для перевозки французов их пособники завели особую повозку… точь-в-точь крытый фургон ситценабойщиков, с крепкими дверями с обоих концов, но с сиденьями внутри на несколько человек",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "annual-register-1812-v54",
+   "citationDetail": "Chronicle, March, с. 41–42: «28. French Prisoners»; об офицерах, нарушивших слово в Эшби-де-ла-Зуш, — с. 41.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Кентербери",
+   "coord": {
+    "lat": 51.2802,
+    "lng": 1.0789
+   }
+  }
  },
  {
   "id": "hansard-perceval-11-may-1812",

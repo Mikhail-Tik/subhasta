@@ -20,6 +20,16 @@
   "note": "Постраничная копия Google Books; выдержка сверена по изображению страницы."
  },
  {
+  "id": "annual-register-1806",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Annual Register (Лондон)",
+  "title": "The Annual Register, or a View of the History, Politics, and Literature, for the Year 1806. New series. London: printed for F. C. and J. Rivington, by Law and Gilbert, без года",
+  "year": 1806,
+  "url": "https://archive.org/details/s25id13211780",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. Раздел Chronicle по дням пересказывает газеты; страницы хроники помечены звёздочкой (*139); длинное s передано как s."
+ },
+ {
   "id": "annual-register-1808-v50",
   "sourceType": "archival_doc",
   "authorOrInstitution": "The Annual Register",
@@ -28,6 +38,26 @@
   "url": "https://archive.org/details/s25id13211810",
   "host": "facsimile",
   "note": "Скан без титульного листа; издатель по метаданным архива — J. Dodsley. Год — год тома (вышел позже). Раздел «State Papers», английский перевод испанских документов."
+ },
+ {
+  "id": "annual-register-1810",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Annual Register (Лондон)",
+  "title": "The Annual Register, or a View of the History, Politics, and Literature, for the Year 1810. London: printed for F. C. and J. Rivington, без года",
+  "year": 1810,
+  "url": "https://archive.org/details/s25id13211850",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. Раздел Chronicle по дням пересказывает и перепечатывает газеты; длинное s передано как s. Год на титуле не указан; в адресе издателя — Waterloo-Place, значит, это более поздняя перепечатка тома."
+ },
+ {
+  "id": "annual-register-1811",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Annual Register (Лондон)",
+  "title": "The Annual Register, or a View of the History, Politics, and Literature, for the Year 1811. London: printed for W. Otridge and Son [и др.], 1812",
+  "year": 1812,
+  "url": "https://archive.org/details/s25id13211870",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. Раздел Chronicle по дням пересказывает и перепечатывает газеты; длинное s передано как s."
  },
  {
   "id": "annual-register-1812-v54",
