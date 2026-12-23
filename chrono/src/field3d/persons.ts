@@ -16,19 +16,24 @@ import type { EraIndex } from '../core/era';
 import type { Evidence, Person, PersonFigure, Provenance, TacticalBattle } from '../types/chronoglobe';
 import { AIR_GLSL, MATERIAL } from './common';
 import { B, Builder, JOINT, P, horseBody, manArms, manLegs, rider } from './geometry';
+import { likenessOf } from './room/likeness';
 
 /* parts of a single figure beyond the regiment's palette */
-const X = { over: 20, sash: 21, hair: 22, star: 23, mane: 24, seat: 25, cockWhite: 26, cockBlue: 27, cockRed: 28, whip: 29, leather: 30, lip: 31, brow: 32 } as const;
+const X = { over: 20, sash: 21, hair: 22, star: 23, mane: 24, seat: 25, cockWhite: 26, cockBlue: 27, cockRed: 28, whip: 29, leather: 30, lip: 31, brow: 32, beard: 33 } as const;
 const EVIDENCE_RU: Record<Evidence, string> = { documented: 'подтверждено', mentioned: 'упоминается', reconstruction: 'реконструкция' };
 type Pose = 'standing' | 'seated' | 'mounted';
 type V3 = [number, number, number];
 type Colours = Map<number, string | null>;
 
 /** What the engine draws of a look. */
-interface Look {
+export interface Look {
   colours: Colours; hat: 'bicorne' | 'cap' | 'none'; cockade: boolean; epaulettes: boolean; over: boolean; sash: boolean; star: boolean; whip: boolean;
   girth: number; height: number; hair: boolean; horse: string | null; surtout: boolean;
+  /* from the person's likeness record (room/likeness.ts), the same as in the 1:1 scenes (P-7): how far the hair has gone from the crown
+     (0..1), a beard's length below the chin (m), a moustache, the breadth of the face (1) */
+  bald: number; beard: number; tash: boolean; wide: number;
 }
+const hex = (n: number): string => `#${n.toString(16).padStart(6, '0')}`;
 
 /** A figure standing on the ground during its hours. */
 export interface Actor {
@@ -38,8 +43,10 @@ export interface Actor {
 
 const named = (c?: string | null): string | null => (!c || c === 'unknown' ? null : c.split('/')[0] ?? null);
 
-function lookOf(f: PersonFigure | undefined): Look {
-  const d = f?.drawing, c: Colours = new Map();
+/** The look of a commander on the ground: the uniform from his record in the package; the head, the height and the build from his
+ *  likeness record where there is one, so that he is the man of the 1:1 scenes (P-7). */
+export function lookOf(f: PersonFigure | undefined, personId?: string): Look {
+  const d = f?.drawing, c: Colours = new Map(), like = personId ? likenessOf(personId) : undefined;
   const coat = named(d?.coat);
   c.set(P.coat, coat); c.set(P.collar, named(d?.collar ?? d?.facing) ?? null); c.set(P.cuffs, named(d?.cuffs) ?? coat); c.set(P.lapels, named(d?.lapels) ?? coat);
   c.set(P.trousers, named(d?.trousers)); c.set(P.headgear, named(d?.headgearColour)); c.set(P.epaulettes, named(d?.epaulettesColour));
@@ -52,12 +59,19 @@ function lookOf(f: PersonFigure | undefined): Look {
   c.set(X.lip, '#9a6456'); c.set(X.brow, named(f?.hair?.colour) ?? '#4a4038');
   c.set(X.cockWhite, '#f2f0ea'); c.set(X.cockBlue, '#27408b'); c.set(X.cockRed, '#b3261e');
   const g = f?.build?.girth;
+  c.set(X.beard, named(f?.hair?.colour) ?? '#4a4038');
+  if (like) {
+    c.set(X.hair, hex(like.hair.colour)); c.set(X.brow, hex(like.hair.colour)); c.set(X.beard, hex(like.beard?.colour ?? like.hair.colour));
+  }
   return {
     colours: c, hat: d?.headgear === 'bicorne' ? 'bicorne' : d?.headgear === 'forage-cap' ? 'cap' : d ? 'none' : 'bicorne',
     cockade: d?.headgear === 'bicorne' && !!f?.parts.some((q) => q.part === 'headgear' && /кокард/i.test(q.text)),
     epaulettes: !!d?.epaulettes, over: !!f?.over, sash: f?.sash?.worn === 'shoulder', star: !!f?.stars, whip: f?.carried === 'nagaika',
     girth: g === 'stout' ? 1.2 : g === 'slender' ? 0.93 : 1, height: f?.build?.heightCm ? f.build.heightCm / 170 : f?.build?.tall ? 1.05 : 1,
     hair: !!named(f?.hair?.colour), horse: named(f?.horse?.colour), surtout: d?.body === 'surtout',
+    bald: 0, beard: 0, tash: false, wide: 1,
+    ...(like ? { height: like.height / 1.7, girth: 0.93 + 0.27 * like.stout, hair: true, bald: Math.max(like.hair.bald ?? 0, like.hair.crown ?? 0),
+      beard: like.beard?.len ?? 0, tash: !!(like.moustache ?? like.beard), wide: like.face.wide ?? 1 } : {}),
   };
 }
 
@@ -101,10 +115,10 @@ function hat(b: Builder, look: Look, top: number, z: number): void {
 /** The head: a face without caricature, of rounded pieces — skull and jaw, the nose with its wings, brows, eyes with their
  *  whites, lips, ears; fuller in a stout man. The crown stands at y0 + 1.695. */
 function head(b: Builder, look: Look, y0 = 0, z = 0): void {
-  const y = (v: number): number => v + y0, H = B.head, S = P.skin, full = look.girth > 1.1 ? 1.1 : 1;
+  const y = (v: number): number => v + y0, H = B.head, S = P.skin, full = look.girth > 1.1 ? 1.1 : 1, w = look.wide;
   b.cap([0, y(1.45), z], [0, y(1.53), z + 0.005], 0.052 * full, 0.05 * full, H, S, 12, 0);
-  b.ell([0, y(1.6), z], [0.076, 0.098, 0.092], H, S, 18, 12);                                              // the skull
-  b.ell([0, y(1.545), z - 0.018], [0.064 * full, 0.062, 0.076], H, S, 16, 8);                              // the jaw
+  b.ell([0, y(1.6), z], [0.076 * w, 0.098, 0.092], H, S, 18, 12);                                          // the skull
+  b.ell([0, y(1.545), z - 0.018], [0.064 * full * w, 0.062, 0.076], H, S, 16, 8);                          // the jaw
   b.ell([0, y(1.512), z - 0.066], [0.03 * full, 0.022, 0.022], H, S, 10, 5);                               // the chin
   if (full > 1) b.ell([0, y(1.49), z - 0.035], [0.05, 0.026, 0.045], H, S, 10, 5);                         // a full throat
   for (const s of [-1, 1]) {
@@ -117,6 +131,13 @@ function head(b: Builder, look: Look, y0 = 0, z = 0): void {
   }
   b.cap([0, y(1.612), z - 0.086], [0, y(1.572), z - 0.106], 0.0085, 0.0125, H, S, 8, 2);                  // the nose
   b.cap([-0.017, y(1.547), z - 0.087], [0.017, y(1.547), z - 0.087], 0.0045, 0.0045, H, X.lip, 6, 1);     // the lips
+  if (look.tash) b.cap([-0.024, y(1.556), z - 0.091], [0.024, y(1.556), z - 0.091], 0.0062, 0.0062, H, X.beard, 6, 1);   // the moustache
+  if (look.beard > 0) b.ell([0, y(1.528 - look.beard * 0.45), z - 0.052], [0.056 * full * w, 0.034 + look.beard * 0.55, 0.046], H, X.beard, 12, 6);   // the beard
+}
+/** The hair over the skull: a bald man's leaves the brow and the crown bare, and keeps to the back and the sides. */
+function hairCap(b: Builder, look: Look, y: number, z: number): void {
+  if (!look.hair) return;
+  b.ell([0, y - 0.014 * look.bald, z + 0.022 + 0.03 * look.bald], [0.081 * look.wide, 0.098 * (1 - 0.32 * look.bald), 0.082 * (1 - 0.15 * look.bald)], B.head, X.hair, 12, 7);
 }
 
 /** A man on foot, standing or seated on a folding stool: an officer's trunk without a soldier's kit, with what his record adds. */
@@ -162,7 +183,7 @@ function manOnFoot(b: Builder, look: Look, how: 'standing' | 'seated'): void {
   }
   manArms(b, 'hero');
   head(b, look);
-  if (look.hair) b.ell([0, 1.585, 0.022], [0.081, 0.098, 0.082], B.head, X.hair, 12, 7);
+  hairCap(b, look, 1.585, 0);
   hat(b, look, 1.695, 0);
   /* the pose: every bone about its joint */
   const m = new Map<number, THREE.Matrix4>();
@@ -230,7 +251,7 @@ function horseAndMan(b: Builder, look: Look, ridden: boolean): void {
   }
   if (look.star) b.ell([-0.085, 2.04, z - (0.124 + pad)], [0.032, 0.032, 0.007], B.torso, X.star, 10, 3);
   if (look.whip) { b.cap([0.225, 1.6, z - 0.02], [0.25, 1.42, z - 0.1], 0.012, 0.01, B.foreArmR, X.whip, 6, 1); b.cap([0.25, 1.42, z - 0.1], [0.27, 1.2, z - 0.06], 0.006, 0.003, B.foreArmR, X.whip, 5, 0); }
-  if (look.hair) b.ell([0, 2.37, z + 0.022], [0.081, 0.098, 0.082], B.head, X.hair, 12, 7);
+  hairCap(b, look, 2.37, z);
   hat(b, look, 2.48, z);
   /* hands to the reins; a stout man's girth */
   const m = new Map<number, THREE.Matrix4>();
@@ -309,7 +330,7 @@ export class Persons {
     for (const who of whos) {
       const recs = b.hq.filter((q) => q.who === who).sort((p, q) => at(p.time, p.date) - at(q.time, q.date));
       const person = recs.map((q) => (q.personId ? o.ix.people.get(q.personId) : undefined)).find((p) => p) ?? this.byName(who);
-      const fig = person?.figure, look = lookOf(fig);
+      const fig = person?.figure, look = lookOf(fig, person?.id);
       recs.forEach((rec, i) => {
         /* a record stands from its hour (the first of them from the battle's morning) to the next */
         const a0 = i === 0 ? Math.min(at(rec.time, rec.date), 180) - 600 : at(rec.time, rec.date), a1 = i + 1 < recs.length ? at(recs[i + 1]!.time, recs[i + 1]!.date) : end;
@@ -348,7 +369,7 @@ export class Persons {
             const side = slot % 2 ? 1 : -1, ring = Math.floor(slot / 2), ang = side * (0.55 + ring * 0.42), r = 3.4 + ring * 0.9 + (slot % 3) * 0.35;
             const sx = cx + Math.sin(yaw + Math.PI + ang) * r, sz = cz - Math.cos(yaw + Math.PI + ang) * r;
             const other = q.personId ? o.ix.people.get(q.personId) : undefined;
-            const tall = this.put(body, shade, lookOf(other?.figure), 'standing', sx, sz, yaw - side * 0.25 * (1 + ring * 0.4), f, e, slot * 2.3 + 0.7);
+            const tall = this.put(body, shade, lookOf(other?.figure, other?.id), 'standing', sx, sz, yaw - side * 0.25 * (1 + ring * 0.4), f, e, slot * 2.3 + 0.7);
             this.actors.push({ who, personId: other?.id, name: q.name, chief: false, x: sx, y: o.heightAt(sx, sz), z: sz, from: f, to: e, pose: 'standing', text: q.text, evidence: q.evidence, provenance: q.provenance, tall });
           }
         }

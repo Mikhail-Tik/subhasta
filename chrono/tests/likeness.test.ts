@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { ROOM_SCENES } from '../src/data/eras/timemachine';
 import { LIKENESSES, likenessOf, type Likeness } from '../src/field3d/room/likeness';
 import { buildPeople, DRESSES, inScene, signatureOf } from '../src/field3d/room/people';
+import { lookOf as fieldLook } from '../src/field3d/persons';
 import type { Figure } from '../src/types/sandbox';
 
 /* lane P (the owner's decision of 23 Dec 2026): the historical people of the 1:1 scenes are drawn to their portraits, one record a
@@ -153,5 +154,28 @@ describe('the historical people of all the scenes', () => {
       const here = new Set(((await ROOM_SCENES[scene]!()).people ?? []).map((f) => f.id));
       for (const id of ids) { expect(here.has(id), `${scene}: ${id}`).toBe(true); expect(likenessOf(id), id).toBeDefined(); }
     }
+  });
+});
+
+describe('the commanders on the field (P-7)', () => {
+  it('are the men of the 1:1 scenes: the height, the build, the hair, the beard of the likeness record', () => {
+    for (const id of ['kutuzov', 'napoleon', 'bagration', 'barclay', 'raevsky', 'bennigsen', 'konovnitsyn', 'uvarov', 'dokhturov', 'alexander-i']) {
+      const like = likenessOf(id)!, look = fieldLook(undefined, id);
+      expect(look.height, id).toBeCloseTo(like.height / 1.7, 5);
+      expect(look.girth, id).toBeCloseTo(0.93 + 0.27 * like.stout, 5);
+      expect(look.hair, id).toBe(true);
+      expect(look.bald, id).toBe(Math.max(like.hair.bald ?? 0, like.hair.crown ?? 0));
+      expect(look.beard, id).toBe(like.beard?.len ?? 0);
+      expect(look.colours.get(22), id).toBe(`#${like.hair.colour.toString(16).padStart(6, '0')}`);
+    }
+    /* Kutuzov is stout and bald, Barclay tall and lean: not one figure twice */
+    const k = fieldLook(undefined, 'kutuzov'), b = fieldLook(undefined, 'barclay');
+    expect(k.girth).toBeGreaterThan(b.girth);
+    expect(k.bald).toBeGreaterThan(0.5);
+  });
+  it('a man without a record keeps the look of his package', () => {
+    const look = fieldLook(undefined, 'someone-unknown');
+    expect(look.height).toBe(1);
+    expect(look.bald).toBe(0);
   });
 });
