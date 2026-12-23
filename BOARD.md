@@ -3331,7 +3331,9 @@
   на землю к вещи (`ground.showThing`, F-25); прежние находки на месте.
 
 ### D-41 P2 Зелёная железная крыша: одинаковое рыжее пятно повторяется рядами
-- status: open
+- status: claimed
+- owner: Claude · поток «Скорость и код» · 2026-12-23 UTC
+- branch: `claude/D-41-roof`
 - files: `chrono/src/field3d/room/textures.ts` (`roof`, строка с `rust`)
 - evidence: codex-opus, 23 дек, `audit/2026-12-22/img/l49-roof.jpg` — флигель Ясной Поляны: ржавчина плитки 1,8 м стоит сеткой по всему скату; то же
   на «Главной аптеке» и на главе в Новгороде.
