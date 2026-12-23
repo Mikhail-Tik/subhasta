@@ -4194,5 +4194,125 @@
   "date": "1809",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "Swedish troops of 1809; the title is the cataloguer's."
+ },
+ {
+  "key": "brown-235610-dresden-interim-bridge-burnt-1813",
+  "src": "brown:235610",
+  "for": [
+   "frame-elbe-dresden-1813"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "The wooden interim bridge at Dresden, burnt by the Russians on 8 May 1813, engraving by Klette",
+   "ru": "Деревянный временный мост в Дрездене, сожжённый русскими 8 мая 1813 года, гравюра Клетте"
+  },
+  "date": "1813",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "The bridge the Russian rearguard burnt behind it at Dresden."
+ },
+ {
+  "key": "brown-237788-russians-recross-elbe-blasewitz-1813",
+  "src": "brown:237788",
+  "for": [
+   "frame-elbe-dresden-1813"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "Russian troops recross the Elbe between Dresden and Blasewitz after Lützen, 8 May 1813, engraving after Sauerweid",
+   "ru": "Русские войска после Люцена уходят за Эльбу между Дрезденом и Блазевицем, 8 мая 1813, гравюра по Зауэрвейду"
+  },
+  "date": "1813",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Cossacks covering the crossing of the Elbe."
+ },
+ {
+  "key": "brown-239933-schlacht-bei-hanau-campe-1813",
+  "src": "brown:239933",
+  "for": [
+   "frame-hanau-1813"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "The battle of Hanau, 30 October 1813, a plate published by Campe",
+   "ru": "Сражение при Ганау 30 октября 1813 года, лист из издания Кампе"
+  },
+  "date": "1813",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "The battle of Hanau itself, printed the same year."
+ },
+ {
+  "key": "brown-227735-schlacht-von-hanau-31-oct-1813",
+  "src": "brown:227735",
+  "for": [
+   "frame-hanau-1813"
+  ],
+  "score": 1,
+  "cap": {
+   "en": "The battle of Hanau, 31 October 1813, aquatint",
+   "ru": "Сражение при Ганау 31 октября 1813 года, акватинта"
+  },
+  "date": "",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "The second day at Hanau, Austrian infantry in the burning town."
+ },
+ {
+  "key": "brown-243947-drapeau-defendu-charlet",
+  "src": "brown:243947",
+  "for": [
+   "frame-champaubert-1814"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "The defended flag: French grenadiers and Russian infantry, lithograph after Charlet, 1818",
+   "ru": "«Защищённое знамя»: французские гренадеры и русская пехота, литография по Шарле, 1818"
+  },
+  "date": "1818",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "A hand-to-hand fight over a flag between French grenadiers and Russian infantry; Olsufiev's corps fought with the bayonet and Kornilov brought out all its colours."
+ },
+ {
+  "key": "brown-248459-sturm-von-troyes-1814",
+  "src": "brown:248459",
+  "for": [
+   "frame-champaubert-1814"
+  ],
+  "score": 1,
+  "cap": {
+   "en": "The storm of Troyes, 3 March 1814, lithograph",
+   "ru": "Штурм Труа 3 марта 1814 года, литография"
+  },
+  "date": "1814",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Russian infantry against French grenadiers in the same winter campaign of 1814."
+ },
+ {
+  "key": "brown-240010-congress-campe-1815",
+  "src": "brown:240010",
+  "for": [
+   "frame-elba-news-vienna-1815"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "Congress: the rulers of Russia, Austria and Prussia over a map, Napoleon on his island behind them, a plate published by Campe, 1815",
+   "ru": "«Конгресс»: государи России, Австрии и Пруссии над картой, а позади, на островке, Наполеон, лист из издания Кампе, 1815"
+  },
+  "date": "1815",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "The three monarchs at their map while Napoleon waits on Elba."
+ },
+ {
+  "key": "brown-224698-napoleon-return-elba-vernet",
+  "src": "brown:224698",
+  "for": [
+   "frame-elba-news-vienna-1815"
+  ],
+  "score": 1,
+  "cap": {
+   "en": "Napoleon's return from Elba, watercolour signed J. Vernet",
+   "ru": "Возвращение Наполеона с Эльбы, акварель с подписью «J. Vernet»"
+  },
+  "date": "1815",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Napoleon on deck with his followers, sailing from Elba."
  }
 ]

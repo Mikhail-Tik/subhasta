@@ -11193,6 +11193,41 @@
   }
  },
  {
+  "id": "niles-peace-ghent-1815",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1815-02-18",
+   "precision": "day"
+  },
+  "regionId": "washington",
+  "lens": "geopolitics",
+  "kind": "reflection",
+  "form": "newspaper",
+  "headline": "Балтимор: «Кто не захочет быть американцем?» — мир подписан в Генте",
+  "context": "18 февраля 1815 года, Балтимор. Неделю назад английский шлюп «Фейворит» привёз в Нью-Йорк договор, подписанный в Генте ещё 24 декабря. Издатель Х. Найлс открывает номер орлом и заголовком «Славные вести! Орлеан спасён, и мир заключён».",
+  "excerpt": {
+   "text": "The enemy has retired in disgrace from New-Orleans, and peace was signed at Ghent on the 24th December, on honorable terms… Who would not be an American? Long live the republic! All hail! last asylum of oppressed humanity! Peace is signed in the arms of victory!",
+   "lang": "en",
+   "speaker": "Х. Найлс, издатель",
+   "translation": {
+    "text": "Неприятель с позором ушёл от Нового Орлеана, а мир подписан в Генте 24 декабря на почётных условиях… Кто не захочет быть американцем? Да здравствует республика! Слава тебе, последнее прибежище угнетённого человечества! Мир подписан в объятиях победы!",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "niles-register-1815-02-18",
+   "citationDetail": "первая страница номера (с. 385, лист n0): «Glorious News! Orleans saved and peace concluded»; о шлюпе — «Important from Europe», с. 393 (лист n8): «The British sloop of war Favorite arrived at New-York on Saturday evening last».",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Балтимор",
+   "coord": {
+    "lat": 39.2904,
+    "lng": -76.6122
+   }
+  }
+ },
+ {
   "id": "golfe-juan-1815",
   "chapterId": "vienna",
   "date": {

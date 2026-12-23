@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 313,
-  "open": 313,
+  "pictures": 321,
+  "open": 321,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 173
+  "original_at_least_2000px": 181
  },
  "pictures": [
   {
@@ -1208,6 +1208,26 @@
    "status": "open"
   },
   {
+   "key": "brown-224698-napoleon-return-elba-vernet",
+   "file": "data/research/v35/pictures/brown-224698-napoleon-return-elba-vernet.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-elba-news-vienna-1815"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:224698/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:224698/full/full/0/default.jpg",
+   "title": "Napoleon's return from Elba",
+   "author": "Vernet, Jules, 1792-1843 (artist)",
+   "w0": 3000,
+   "h0": 2269,
+   "use": "website",
+   "w": 1600,
+   "h": 1210,
+   "kb": 494,
+   "status": "open"
+  },
+  {
    "key": "brown-225564-parade-der-franzosischen-garde-lustgarten-berlin",
    "file": "data/research/v35/pictures/brown-225564-parade-der-franzosischen-garde-lustgarten-berlin.jpg",
    "used": [
@@ -1420,6 +1440,26 @@
    "w": 1600,
    "h": 1133,
    "kb": 473,
+   "status": "open"
+  },
+  {
+   "key": "brown-227735-schlacht-von-hanau-31-oct-1813",
+   "file": "data/research/v35/pictures/brown-227735-schlacht-von-hanau-31-oct-1813.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-hanau-1813"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:227735/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:227735/full/full/0/default.jpg",
+   "title": "Schlacht von Hanau den 31ten Octbr. 1813",
+   "author": "Begersche Buch- und Kunsthandlung Dresden, active 1785-1840 (publisher)",
+   "w0": 3000,
+   "h0": 1888,
+   "use": "website",
+   "w": 1600,
+   "h": 1007,
+   "kb": 362,
    "status": "open"
   },
   {
@@ -1983,6 +2023,27 @@
    "status": "open"
   },
   {
+   "key": "brown-235610-dresden-interim-bridge-burnt-1813",
+   "file": "data/research/v35/pictures/brown-235610-dresden-interim-bridge-burnt-1813.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-elbe-dresden-1813"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:235610/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:235610/full/full/0/default.jpg",
+   "title": "Dresdner hölzerne Interims Brücke am 8. May 1813, von denen Russen verbrennt",
+   "author": "Klette (artist)",
+   "year": 1813,
+   "w0": 3000,
+   "h0": 2298,
+   "use": "website",
+   "w": 1600,
+   "h": 1226,
+   "kb": 451,
+   "status": "open"
+  },
+  {
    "key": "brown-235614-konigl-schwedische-infanterie",
    "file": "data/research/v35/pictures/brown-235614-konigl-schwedische-infanterie.jpg",
    "used": [
@@ -2041,6 +2102,27 @@
    "w": 1214,
    "h": 1600,
    "kb": 239,
+   "status": "open"
+  },
+  {
+   "key": "brown-237788-russians-recross-elbe-blasewitz-1813",
+   "file": "data/research/v35/pictures/brown-237788-russians-recross-elbe-blasewitz-1813.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-elbe-dresden-1813"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:237788/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:237788/full/full/0/default.jpg",
+   "title": "Russischen Truppen gehen nach der Schlacht bei Lützen, am 8ten. May 1813, zwischen Dresden und Blasewitz wider über die Elbe zurück",
+   "author": "Zauerveid, Aleksander, 1783-1844 (artist); Morasch, Christian Gottfried, 1749-1815 (publisher); Waltherschen Hof (publisher)",
+   "year": 1813,
+   "w0": 3000,
+   "h0": 2347,
+   "use": "website",
+   "w": 1600,
+   "h": 1252,
+   "kb": 407,
    "status": "open"
   },
   {
@@ -2231,6 +2313,27 @@
    "status": "open"
   },
   {
+   "key": "brown-239933-schlacht-bei-hanau-campe-1813",
+   "file": "data/research/v35/pictures/brown-239933-schlacht-bei-hanau-campe-1813.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-hanau-1813"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:239933/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:239933/full/full/0/default.jpg",
+   "title": "Schlacht bei Hanau den 30n October 1813 ...",
+   "author": "Campe, Friedrich, 1777-1846 (artist)",
+   "year": 1813,
+   "w0": 3000,
+   "h0": 1842,
+   "use": "website",
+   "w": 1600,
+   "h": 982,
+   "kb": 302,
+   "status": "open"
+  },
+  {
    "key": "brown-239939-deutschlands-rettung-volkerschlacht-bei-leipzig",
    "file": "data/research/v35/pictures/brown-239939-deutschlands-rettung-volkerschlacht-bei-leipzig.jpg",
    "used": [
@@ -2353,6 +2456,27 @@
    "w": 1600,
    "h": 1278,
    "kb": 429,
+   "status": "open"
+  },
+  {
+   "key": "brown-240010-congress-campe-1815",
+   "file": "data/research/v35/pictures/brown-240010-congress-campe-1815.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-elba-news-vienna-1815"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:240010/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:240010/full/full/0/default.jpg",
+   "title": "Congress",
+   "author": "Campe, Friedrich, 1777-1846 (artist)",
+   "year": 1815,
+   "w0": 2430,
+   "h0": 3000,
+   "use": "website",
+   "w": 1296,
+   "h": 1600,
+   "kb": 424,
    "status": "open"
   },
   {
@@ -2638,6 +2762,27 @@
    "w": 1324,
    "h": 1600,
    "kb": 244,
+   "status": "open"
+  },
+  {
+   "key": "brown-243947-drapeau-defendu-charlet",
+   "file": "data/research/v35/pictures/brown-243947-drapeau-defendu-charlet.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-champaubert-1814"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:243947/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:243947/full/full/0/default.jpg",
+   "title": "drapeau défendu",
+   "author": "Charlet, Nicolas-Toussaint, 1792-1845 (artist); Lasteyrie, Charles-Philibert de, 1759-1849 (lithographer)",
+   "year": 1818,
+   "w0": 3000,
+   "h0": 2090,
+   "use": "website",
+   "w": 1600,
+   "h": 1115,
+   "kb": 367,
    "status": "open"
   },
   {
@@ -2938,6 +3083,26 @@
    "w": 1163,
    "h": 1600,
    "kb": 272,
+   "status": "open"
+  },
+  {
+   "key": "brown-248459-sturm-von-troyes-1814",
+   "file": "data/research/v35/pictures/brown-248459-sturm-von-troyes-1814.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-champaubert-1814"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:248459/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:248459/full/full/0/default.jpg",
+   "title": "Sturm von Troyes den 3ten März 1814",
+   "year": 1814,
+   "w0": 3000,
+   "h0": 2328,
+   "use": "website",
+   "w": 1600,
+   "h": 1242,
+   "kb": 422,
    "status": "open"
   },
   {

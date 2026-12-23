@@ -6651,5 +6651,217 @@
     "ru": "Шведская кавалерия и пехота, акватинта Й. Б. Хёсселя по Рамбергу, 1809"
    }
   }
+ },
+ {
+  "for": [
+   "frame-elbe-dresden-1813"
+  ],
+  "pic": {
+   "key": "brown-235610-dresden-interim-bridge-burnt-1813",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:235610/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Klette (artist)",
+   "year": 1813,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:235610/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1226,
+   "w0": 3000,
+   "h0": 2298,
+   "date": "1813",
+   "title": "Dresdner hölzerne Interims Brücke am 8. May 1813, von denen Russen verbrennt",
+   "cap": {
+    "en": "The wooden interim bridge at Dresden, burnt by the Russians on 8 May 1813, engraving by Klette",
+    "ru": "Деревянный временный мост в Дрездене, сожжённый русскими 8 мая 1813 года, гравюра Клетте"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-elbe-dresden-1813"
+  ],
+  "pic": {
+   "key": "brown-237788-russians-recross-elbe-blasewitz-1813",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:237788/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Zauerveid, Aleksander, 1783-1844 (artist); Morasch, Christian Gottfried, 1749-1815 (publisher); Waltherschen Hof (publisher)",
+   "year": 1813,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:237788/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1252,
+   "w0": 3000,
+   "h0": 2347,
+   "date": "1813",
+   "title": "Russischen Truppen gehen nach der Schlacht bei Lützen, am 8ten. May 1813, zwischen Dresden und Blasewitz wider über die Elbe zurück",
+   "cap": {
+    "en": "Russian troops recross the Elbe between Dresden and Blasewitz after Lützen, 8 May 1813, engraving after Sauerweid",
+    "ru": "Русские войска после Люцена уходят за Эльбу между Дрезденом и Блазевицем, 8 мая 1813, гравюра по Зауэрвейду"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-hanau-1813"
+  ],
+  "pic": {
+   "key": "brown-239933-schlacht-bei-hanau-campe-1813",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:239933/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Campe, Friedrich, 1777-1846 (artist)",
+   "year": 1813,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:239933/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 982,
+   "w0": 3000,
+   "h0": 1842,
+   "date": "1813",
+   "title": "Schlacht bei Hanau den 30n October 1813 ...",
+   "cap": {
+    "en": "The battle of Hanau, 30 October 1813, a plate published by Campe",
+    "ru": "Сражение при Ганау 30 октября 1813 года, лист из издания Кампе"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-hanau-1813"
+  ],
+  "pic": {
+   "key": "brown-227735-schlacht-von-hanau-31-oct-1813",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:227735/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Begersche Buch- und Kunsthandlung Dresden, active 1785-1840 (publisher)",
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:227735/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1007,
+   "w0": 3000,
+   "h0": 1888,
+   "title": "Schlacht von Hanau den 31ten Octbr. 1813",
+   "cap": {
+    "en": "The battle of Hanau, 31 October 1813, aquatint",
+    "ru": "Сражение при Ганау 31 октября 1813 года, акватинта"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-champaubert-1814"
+  ],
+  "pic": {
+   "key": "brown-243947-drapeau-defendu-charlet",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:243947/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Charlet, Nicolas-Toussaint, 1792-1845 (artist); Lasteyrie, Charles-Philibert de, 1759-1849 (lithographer)",
+   "year": 1818,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:243947/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1115,
+   "w0": 3000,
+   "h0": 2090,
+   "date": "1818",
+   "title": "drapeau défendu",
+   "cap": {
+    "en": "The defended flag: French grenadiers and Russian infantry, lithograph after Charlet, 1818",
+    "ru": "«Защищённое знамя»: французские гренадеры и русская пехота, литография по Шарле, 1818"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-champaubert-1814"
+  ],
+  "pic": {
+   "key": "brown-248459-sturm-von-troyes-1814",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:248459/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "year": 1814,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:248459/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1242,
+   "w0": 3000,
+   "h0": 2328,
+   "date": "1814",
+   "title": "Sturm von Troyes den 3ten März 1814",
+   "cap": {
+    "en": "The storm of Troyes, 3 March 1814, lithograph",
+    "ru": "Штурм Труа 3 марта 1814 года, литография"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-elba-news-vienna-1815"
+  ],
+  "pic": {
+   "key": "brown-240010-congress-campe-1815",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:240010/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Campe, Friedrich, 1777-1846 (artist)",
+   "year": 1815,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:240010/full/full/0/default.jpg",
+   "w": 1296,
+   "h": 1600,
+   "w0": 2430,
+   "h0": 3000,
+   "date": "1815",
+   "title": "Congress",
+   "cap": {
+    "en": "Congress: the rulers of Russia, Austria and Prussia over a map, Napoleon on his island behind them, a plate published by Campe, 1815",
+    "ru": "«Конгресс»: государи России, Австрии и Пруссии над картой, а позади, на островке, Наполеон, лист из издания Кампе, 1815"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-elba-news-vienna-1815"
+  ],
+  "pic": {
+   "key": "brown-224698-napoleon-return-elba-vernet",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:224698/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Vernet, Jules, 1792-1843 (artist)",
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:224698/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1210,
+   "w0": 3000,
+   "h0": 2269,
+   "date": "1815",
+   "title": "Napoleon's return from Elba",
+   "cap": {
+    "en": "Napoleon's return from Elba, watercolour signed J. Vernet",
+    "ru": "Возвращение Наполеона с Эльбы, акварель с подписью «J. Vernet»"
+   }
+  }
  }
 ]
