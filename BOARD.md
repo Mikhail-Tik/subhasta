@@ -1683,8 +1683,9 @@
   pack, measure, walk чистые.
 
 ### N-29 P2 Рельеф уровня 6 вокруг Симы для сцены «Смерть Багратиона» (открыта, для того, у кого есть scipy)
-- status: open
-- owner: —
+- status: claimed
+- owner: Claude · поток «Погружение в сцены 1812 года» (scipy есть) · 2026-12-23 UTC
+- branch: `claude/N-29-sima-relief`
 - files: `data/globe/places-epoch.json` (строка «Сима», 56.61, 39.42); плитки `docs/img/relief/globe/fine/6/*` и
   `docs/img/relief/globe/fine.json` через `tools/globe_fine.py --levels 6`
 - evidence: сцена «Смерть Багратиона» (12 (24) сентября 1812 года, село Сима, запись летописи `bagration-death-1812`, БРЭ) готова у
