@@ -545,35 +545,49 @@ export class City {
       if (length < 60) continue;
       /* the water's surface (as buildWater lays it) and the quay's height over it: the land 14 m back, smoothed along the bank */
       const water = pts.map((p) => { const L = bilerp(level, cols, rows, p.gx, p.gz); return (Number.isNaN(L) ? g.heightAt(p.x, p.z) - LIFT : L) + LIFT - g.curve * (p.x * p.x + p.z * p.z); });
+      /* each vertex's normal to the land: across the line through its two neighbours (a mitre of its two lengths), turned away from
+         the water; one turn for the whole line, so that it never flips between two vertices */
+      let side = 0;
       const land = pts.map((p, i) => {
         const a = pts[Math.max(0, i - 1)]!, b = pts[Math.min(pts.length - 1, i + 1)]!, L = Math.hypot(b.x - a.x, b.z - a.z) || 1;
-        let nx = -(b.z - a.z) / L, nz = (b.x - a.x) / L;
-        if (g.waterAt(p.x + nx * 8, p.z + nz * 8) > g.waterAt(p.x - nx * 8, p.z - nz * 8)) { nx = -nx; nz = -nz; }
-        return { nx, nz, h: g.heightAt(p.x + nx * 14, p.z + nz * 14) - water[i]! };
+        const nx = -(b.z - a.z) / L, nz = (b.x - a.x) / L;
+        side += g.waterAt(p.x - nx * 8, p.z - nz * 8) - g.waterAt(p.x + nx * 8, p.z + nz * 8);
+        return { nx, nz, h: 0 };
       });
+      for (const [i, n] of land.entries()) {
+        if (side < 0) { n.nx = -n.nx; n.nz = -n.nz; }
+        n.h = g.heightAt(pts[i]!.x + n.nx * 14, pts[i]!.z + n.nz * 14) - water[i]!;
+      }
       const Q = land.map((_, i) => {
         let s = 0, n = 0;
         for (let k = Math.max(0, i - 3); k <= Math.min(land.length - 1, i + 3); k++) { s += land[k]!.h; n++; }
         return Math.min(7.5, Math.max(2.6, s / n));
       });
+      /* the quay is one strip along the bank: every vertex of the water's line has its own land-ward normal (the mean of its two
+         lengths'), so the wall, the parapet and the paving of two lengths meet without a gap or a fold at a bend */
+      const V = (x: number, y: number, z: number): THREE.Vector3 => new THREE.Vector3(x, y, z);
+      const at = (i: number, b: number, h: number): THREE.Vector3 => { const p = pts[i]!, n = land[i]!; return V(p.x + n.nx * b, water[i]! + h, p.z + n.nz * b); };
+      const ground = (i: number): number => { const p = pts[i]!, n = land[i]!; return g.heightAt(p.x + n.nx * QUAY_DEPTH, p.z + n.nz * QUAY_DEPTH) - water[i]! + 0.05; };
+      const up = V(0, 1, 0);
       for (let i = 1; i < pts.length; i++) {
         const a = pts[i - 1]!, b = pts[i]!, L = Math.hypot(b.x - a.x, b.z - a.z);
         if (L < 0.5 || L > 80) continue;
+        const j = i - 1, qa = Q[j]!, qb = Q[i]!, toWater = V(-(land[j]!.nx + land[i]!.nx), 0, -(land[j]!.nz + land[i]!.nz));
+        /* the wall from under the water up to the quay, faced to the river */
+        geo.face([at(j, 0, -2.2), at(i, 0, -2.2), at(i, 0, qb), at(j, 0, qa)], STONE, 3, null, toWater);
+        /* the parapet: its face to the river, its top, its back to the quay; the coping a little broader over it */
+        geo.face([at(j, 0, qa), at(i, 0, qb), at(i, 0, qb + 0.95), at(j, 0, qa + 0.95)], STONE, 3, null, toWater);
+        geo.face([at(j, 0.55, qa), at(i, 0.55, qb), at(i, 0.55, qb + 0.95), at(j, 0.55, qa + 0.95)], STONE, 3, null, toWater.clone().negate());
+        geo.face([at(j, -0.08, qa + 1.08), at(i, -0.08, qb + 1.08), at(i, 0.63, qb + 1.08), at(j, 0.63, qa + 1.08)], COPING, 3, null, up);
+        geo.face([at(j, -0.08, qa + 0.95), at(i, -0.08, qb + 0.95), at(i, -0.08, qb + 1.08), at(j, -0.08, qa + 1.08)], COPING, 3, null, toWater);
+        geo.face([at(j, 0.63, qa + 0.95), at(i, 0.63, qb + 0.95), at(i, 0.63, qb + 1.08), at(j, 0.63, qa + 1.08)], COPING, 3, null, toWater.clone().negate());
+        /* the quay's paving, from the parapet's foot back to the street */
+        geo.face([at(j, 0.55, qa), at(i, 0.55, qb), at(i, QUAY_DEPTH, ground(i)), at(j, QUAY_DEPTH, ground(j))], PAVE, 0, null, up);
+        /* one solid a length: no house on the quay, and one does not walk onto it */
         const ux = (b.x - a.x) / L, uz = (b.z - a.z) / L;
-        /* the land's side: away from the water */
         let nx = -uz, nz = ux;
-        const mx = (a.x + b.x) / 2, mz = (a.z + b.z) / 2;
-        if (g.waterAt(mx + nx * 8, mz + nz * 8) > g.waterAt(mx - nx * 8, mz - nz * 8)) { nx = -nx; nz = -nz; }
-        const yw = (water[i - 1]! + water[i]!) / 2, q = (Q[i - 1]! + Q[i]!) / 2;
-        /* the frame's depth axis points to the land. The wall faces the water from under it up to the quay; the quay's paving runs
-           QUAY_DEPTH back, from the parapet's height down (or up) to the street where the land is: a quay, then the houses */
-        const F = new Frame(a.x, a.z, ux, uz, nx, nz, yw), back = (s: number): number => g.heightAt(a.x + ux * s + nx * QUAY_DEPTH, a.z + uz * s + nz * QUAY_DEPTH) - yw + 0.05;
-        const toWater = new THREE.Vector3(-nx, 0, -nz), up = new THREE.Vector3(0, 1, 0);
-        geo.face([F.P(-0.15, 0, -2.2), F.P(L + 0.15, 0, -2.2), F.P(L + 0.15, 0, q), F.P(-0.15, 0, q)], STONE, 3, null, toWater);
-        geo.face([F.P(-0.15, 0.55, q), F.P(L + 0.15, 0.55, q), F.P(L + 0.15, QUAY_DEPTH, back(L + 0.15)), F.P(-0.15, QUAY_DEPTH, back(-0.15))], PAVE, 0, null, up);
-        box(geo, F, -0.15, L + 0.15, 0, 0.55, q, q + 0.95, STONE, 3);
-        box(geo, F, -0.2, L + 0.2, -0.08, 0.63, q + 0.95, q + 1.08, COPING, 3);
-        this.addBox(F, L, QUAY_DEPTH, q + 1.1, card);
+        if (nx * land[i]!.nx + nz * land[i]!.nz < 0) { nx = -nx; nz = -nz; }
+        this.addBox(new Frame(a.x, a.z, ux, uz, nx, nz, (water[j]! + water[i]!) / 2), L, QUAY_DEPTH, (qa + qb) / 2 + 1.1, card);
         this.stats.quays++;
       }
     }
