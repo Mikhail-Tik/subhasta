@@ -7070,5 +7070,32 @@
     "ru": "«Князь Кутузов-Смоленский, русский фельдмаршал», пунктирная гравюра Луиджи Радоса по рисунку Брамати"
    }
   }
+ },
+ {
+  "for": [
+   "frame-napoleon-yakovlev-throne-hall-1812"
+  ],
+  "pic": {
+   "key": "brown-248591-napoleon-mezzotint-1812",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:248591/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "R., G. T. (artist)",
+   "year": 1812,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:248591/full/full/0/default.jpg",
+   "w": 1003,
+   "h": 1600,
+   "w0": 1880,
+   "h0": 3000,
+   "date": "1812",
+   "title": "Napoleon",
+   "cap": {
+    "en": "Napoleon, front and profile, mezzotint signed G. T. R. and dated 8 March 1812",
+    "ru": "Наполеон в фас и в профиль, меццо-тинто с подписью «G. T. R.», помеченное 8 марта 1812 года"
+   }
+  }
  }
 ]

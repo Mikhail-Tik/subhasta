@@ -842,6 +842,15 @@
   "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение). Ссылка — по столбцам издания."
  },
  {
+  "id": "herzen-byloe-1969",
+  "sourceType": "memoir",
+  "authorOrInstitution": "А. И. Герцен",
+  "title": "Былое и думы. Части 1–5. М.: Художественная литература, 1969 (Библиотека всемирной литературы, серия вторая, т. 73)",
+  "year": 1969,
+  "url": "https://archive.org/details/bvl-tom-73",
+  "host": "facsimile"
+ },
+ {
   "id": "joseph-memoires-t10",
   "sourceType": "memoir",
   "authorOrInstitution": "Жозеф Бонапарт; изд. А. дю Касс",

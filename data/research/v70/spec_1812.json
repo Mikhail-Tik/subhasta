@@ -4434,5 +4434,20 @@
   "date": "",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "Kutuzov in the field."
+ },
+ {
+  "key": "brown-248591-napoleon-mezzotint-1812",
+  "src": "brown:248591",
+  "for": [
+   "frame-napoleon-yakovlev-throne-hall-1812"
+  ],
+  "score": 1,
+  "cap": {
+   "en": "Napoleon, front and profile, mezzotint signed G. T. R. and dated 8 March 1812",
+   "ru": "Наполеон в фас и в профиль, меццо-тинто с подписью «G. T. R.», помеченное 8 марта 1812 года"
+  },
+  "date": "1812",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Napoleon as he looked in the year he received Yakovlev."
  }
 ]
