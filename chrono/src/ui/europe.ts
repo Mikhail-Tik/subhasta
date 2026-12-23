@@ -11,7 +11,8 @@ import './styles/europe.css';
 import './styles/street.css';
 
 type Screen = 'read' | 'film' | 'century' | 'day';
-export const isBattle = (id: string) => ['borodino','smolensk','austerlitz'].includes(id);
+import { isBattle } from './battles';
+export { isBattle };
 const study = (id: string) => id === 'bastille' ? 'bastille-1789' : id;
 const years: [string, string, string][] = [
   ['austerlitz','1805','Аустерлиц'], ['tilsit','1807','Тильзит'], ['borodino','1812','Бородино'],

@@ -22,7 +22,8 @@ import { FINDS } from './data/eras/page';
 import { groundAddress, readGroundAddress } from './core/groundAddress';
 import { readAddress, readPlace } from './core/address';
 import { onComparisonDay, comparisonMinute } from './core/comparison';
-import { europe, isBattle } from './ui/europe';
+import { isBattle } from './ui/battles';
+import type { europe as Europe } from './ui/europe';
 import { groundSwitcher } from './ui/groundSwitcher';
 import type { PinSpec } from './globe/pins';
 import type { GroundRoute } from './data/eras';
@@ -799,7 +800,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     /* the browser's rest, but no later than three seconds: a page that draws without pause has no rest to give */
     const idle = (f: () => void): number => (window.requestIdleCallback ? window.requestIdleCallback(f, { timeout: 3000 }) : window.setTimeout(f, 1500));
     /* and the synchrony grid's shelf: the ribbon «В это же время» reads its headlines */
-    idle(() => { import('./ui/contents').catch(() => {}); import('./ui/room').catch(() => {}); ix.need('synchrony').catch(() => {}); void loadScenes(tex, ix.pkg.eraId).then(() => { dirty = true; }); warmPictures(); });   /* the scenes' marks and the chapters' pictures come after the first frame */
+    idle(() => { import('./ui/contents').catch(() => {}); import('./ui/room').catch(() => {}); ix.need('synchrony').catch(() => {}); void loadScenes(tex, ix.pkg.eraId).then(() => { dirty = true; }); warmPictures(); readyGuide().catch(() => {}); });   /* the scenes' marks and the chapters' pictures come after the first frame */
   };
   /** Something asks the room for a page: at once when it is in, when it comes otherwise. */
   function withRoom(fn: (r: Room) => void): void {
@@ -1331,7 +1332,27 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     ground?.setFilm(true);
     if (filming && stage.battle) relink('#film-' + stage.battle.id);
   }
-  const guide = europe(host, ix, routes, {
+  /* the guide over the ground of Europe is a part of its own, read after the globe's first frame (warm) or the moment a place of
+     Europe asks for it, whichever is first (D-40); till then it reads nothing, draws nothing and holds no place open */
+  type Guide = ReturnType<typeof Europe>;
+  let guideIn: Guide | null = null, guideAsk: Promise<Guide> | null = null, guideWant: Parameters<Guide['select']> | null = null;
+  const readyGuide = (): Promise<Guide> => guideAsk ??= import('./ui/europe').then(({ europe }) => {
+    guideIn = europe(host, ix, routes, guideOps);
+    if (guideWant) { guideIn.select(...guideWant); guideWant = null; }
+    return guideIn;
+  }, (e: unknown) => { guideAsk = null; throw e; });
+  const guide = {
+    get reading(): boolean { return guideIn?.reading ?? false; },
+    project: (...a: Parameters<Guide['project']>): void => { guideIn?.project(...a); },
+    select: (...a: Parameters<Guide['select']>): void => {
+      if (guideIn) { guideIn.select(...a); return; }
+      guideWant = a;
+      if (a[0]) readyGuide().catch((e: unknown) => console.error(e));
+    },
+    open: (...a: Parameters<Guide['open']>): ReturnType<Guide['open']> => readyGuide().then((g) => g.open(...a)),
+    close: (): void => { guideIn?.close(); },
+  };
+  const guideOps: Parameters<typeof Europe>[3] = {
     visit: (route, action) => void switchTo(route, undefined, action),
     sound: on => ground?.sound(on),
     walk, film: playBattle,
@@ -1355,7 +1376,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       fieldBar.setMinutes(m);
       touched();
     },
-  });
+  };
   function selection(id: string, walking = true) {
     guide.select(id, !!id && comparing === id, walking);
     picker.active(id);
