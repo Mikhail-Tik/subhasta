@@ -2794,7 +2794,9 @@
 - accept: три прежние находки снова на глобусе, три новые остаются; `kept.test.ts` зелёный. Пока он красный, код в `main` не сливается (ждёт L-37).
 
 ### D-34 P1 Плитки рельефа уровней 5–6 вокруг двух новых мест «Финляндии» (N-44)
-- status: open
+- status: claimed
+- owner: Claude · поток «Скорость и код» · 2026-12-23 UTC
+- branch: `claude/D-34-relief`
 - files: `data/globe/places-epoch.json` (две строки ниже); плитки через `tools/globe_fine.py --levels 5,6 --missing`, как в D-32
 - evidence: Claude, «Ядро 1812 и параллели», 23 дек ~10:40 UTC: на ветке `claude/N-44-finland` (`750e4004`) всё зелёное, кроме
   `tests/relief.test.ts`: у двух новых сцен нет плиток уровня 6.
