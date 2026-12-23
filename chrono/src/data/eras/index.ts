@@ -61,7 +61,7 @@ export const GROUND_BUNDLES: Record<string, GroundBundle[]> = {
   ],
   /* lane R: the 1:1 scenes the film of the revolution opens on its globe (the scenes themselves belong to the immersion lane) */
   'revolution-1917': [
-    { id: 'road-to-revolution', title: 'Путь к революции', routes: ['dostoevsky-1866', 'marx-london', 'mendeleev-1869', 'yasnaya-polyana-1873', 'vyborg-bread-1917', 'pskov-1917', 'finland-station-1917', 'petrograd-1917', 'winter-palace-1917', 'ipatiev-1918'] },
+    { id: 'road-to-revolution', title: 'Путь к революции', routes: ['dostoevsky-1866', 'marx-london', 'mendeleev-1869', 'yasnaya-polyana-1873', 'tauride-duma-1906', 'vyborg-bread-1917', 'pskov-1917', 'finland-station-1917', 'petrograd-1917', 'winter-palace-1917', 'ipatiev-1918'] },
   ],
 };
 export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
@@ -97,6 +97,7 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
     { id: 'moscow-university-1755', title: 'Главная аптека', year: 1755, engine: 'room', secondary: true, place: 'Москва', at: [55.7553, 37.6178] },
     { id: 'marx-london', title: 'Читальный зал', year: 1867, engine: 'room', secondary: true, place: 'Лондон', at: [51.5194, -0.1269] },
     { id: 'mendeleev-1869', title: 'Кабинет Менделеева', year: 1869, engine: 'room', secondary: true, place: 'Петербург', at: [59.9415, 30.2995] },
+    { id: 'tauride-duma-1906', title: 'Первая Дума', year: 1906, engine: 'room', secondary: true, place: 'Петроград', at: [59.9458, 30.3780] },
     { id: 'petrograd-1917', title: 'Петроград', year: 1917, engine: 'room', secondary: true, place: 'Петербург', at: [59.9464, 30.3964] },
     { id: 'pskov-1917', title: 'Отречение во Пскове', year: 1917, engine: 'room', secondary: true, place: 'Псков', at: [57.8128, 28.3498] },
     { id: 'finland-station-1917', title: 'Финляндский вокзал', year: 1917, engine: 'room', secondary: true, place: 'Петроград', at: [59.9556, 30.3560] },
@@ -125,6 +126,7 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
     { id: 'marx-london', title: 'Читальный зал', year: 1867, engine: 'room', place: 'Лондон', at: [51.5194, -0.1269] },
     { id: 'mendeleev-1869', title: 'Кабинет Менделеева', year: 1869, engine: 'room', secondary: true, place: 'Петербург', at: [59.9415, 30.2995] },
     { id: 'yasnaya-polyana-1873', title: 'Ясная Поляна', year: 1873, engine: 'room', secondary: true, place: 'Ясная Поляна', at: [54.072993, 37.530206] },
+    { id: 'tauride-duma-1906', title: 'Первая Дума', year: 1906, engine: 'room', place: 'Петроград', at: [59.9458, 30.3780] },
     { id: 'vyborg-bread-1917', title: 'Хлебный хвост', year: 1917, engine: 'room', place: 'Петроград', at: [59.9590, 30.3490] },
     { id: 'pskov-1917', title: 'Отречение во Пскове', year: 1917, engine: 'room', place: 'Псков', at: [57.8128, 28.3498] },
     { id: 'finland-station-1917', title: 'Финляндский вокзал', year: 1917, engine: 'room', place: 'Петроград', at: [59.9556, 30.3560] },
