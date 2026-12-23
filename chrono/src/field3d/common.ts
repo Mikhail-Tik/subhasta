@@ -1,6 +1,7 @@
 /* field3d/common.ts — what the drill ground and the battlefield share: the sun of the hour, the sky, the colours of the plates. */
 import * as THREE from 'three';
 import { NOISE_GLSL, SUN_GLSL } from './shared/finish';
+import { CLOUDS_GLSL } from './shared/clouds';
 import { D2R } from '../core/math';
 import { sunDirection } from '../core/sun';
 import type { UniformDrawing } from '../types/chronoglobe';
@@ -115,10 +116,18 @@ export function airOf(sun: THREE.Vector3, w: Weather = { smoke: 0, haze: 0, rain
 
 /** The sky: deeper overhead, the horizon warm on the sun's side and cool opposite (the earth's shadow at dusk), a glow round the
  *  sun, and a town's fire on the low sky in its direction. */
-export function skyDome(): { mesh: THREE.Mesh; u: Record<string, THREE.IUniform>; set(air: Air): void; veil(k: number, colour: THREE.Color): void; fire(dir: THREE.Vector3, k: number): void; dispose(): void } {
+/** The share of the sky clouded on a fair day (ours, as in the 1:1 scenes: field3d/room/atmosphere.ts FAIR), and under rain:
+ *  the clouds close over as the rain of the hour grows, to an overcast at a steady rain. */
+export const FAIR_SKY = 0.34;
+export const cloudCover = (rain: number): number => Math.min(1, FAIR_SKY + 1.4 * Math.max(0, rain));
+
+export function skyDome(): { mesh: THREE.Mesh; u: Record<string, THREE.IUniform>; set(air: Air): void; veil(k: number, colour: THREE.Color): void; fire(dir: THREE.Vector3, k: number): void;
+  /** the clouds at the scene's second (they drift and change by it alone) and the share of the sky they cover, 0..1 */
+  clouds(seconds: number, cover: number): void; dispose(): void } {
   const uniforms = {
     uSun: { value: new THREE.Vector3(0, 1, 0) }, uTop: { value: new THREE.Color() }, uHor: { value: new THREE.Color() }, uAnti: { value: new THREE.Color() }, uGlow: { value: new THREE.Color() },
     uVeil: { value: 0 }, uVeilColour: { value: new THREE.Color() }, uFireDir: { value: new THREE.Vector4(1, 0, 0, 0) }, uFireSky: { value: FIRE_SKY.clone() },
+    uCloudT: { value: 0 }, uCloud: { value: FAIR_SKY },
   };
   const material = new THREE.ShaderMaterial({
     uniforms,
@@ -128,24 +137,10 @@ export function skyDome(): { mesh: THREE.Mesh; u: Record<string, THREE.IUniform>
     fragmentShader: `varying vec3 vD; uniform vec3 uSun; uniform vec3 uTop; uniform vec3 uHor; uniform vec3 uAnti; uniform vec3 uGlow; uniform float uVeil; uniform vec3 uVeilColour;
       ${SUN_GLSL}
       ${NOISE_GLSL}
-      // Project the view ray on a high deck. A second displaced sample
-      // distinguishes the sunlit rim from the cooler underside.
-      vec3 highClouds(vec3 sky, vec3 ray, vec3 horizon, float facing) {
-        float coverage = smoothstep(.012,.15,ray.y) * (1.-.8*uVeil);
-        if (coverage < .003) return sky;
-        vec2 st = ray.xz / (ray.y + .16) * vec2(2.28,2.45);
-        st += .37 * vec2(surfNoise(st.yx*1.7),surfNoise(st*2.3));
-        float broad = surfNoise(st);
-        vec2 curl = vec2(st.x*.86-st.y*.51, st.x*.51+st.y*.86)*2.4;
-        float wisps = surfNoise(curl+broad)*.245 + surfNoise(st*7.+broad)*.14;
-        float mass = broad*.615+wisps;
-        float under = smoothstep(.49,.82,mass);
-        float sunward = surfNoise(st + .19*uSun.xz);
-        float crest = clamp(.52+1.8*(broad-sunward)-.46*under,0.,1.);
-        vec3 shade = mix(sky,horizon*.85,.62);
-        vec3 cloud = shade + uGlow*(.21+.32*facing)*crest;
-        return mix(sky, cloud, coverage*.89*smoothstep(.41,.69,mass));
-      }
+      /* the clouds: one sky for every engine (field3d/shared/clouds.ts) — where a cloud is and how the sun falls on it; the
+         colours are the field's own: the shade of the air under it, the sun's colour of the hour on its crown */
+      uniform float uCloudT; uniform float uCloud;
+      ${CLOUDS_GLSL}
       uniform vec4 uFireDir; uniform vec3 uFireSky;
       void main(){ vec3 d = normalize(vD); float up = max(d.y, 0.0), k = pow(up, 0.55);
         vec2 dh = normalize(d.xz + vec2(1e-5)), sh = normalize(uSun.xz + vec2(1e-5));
@@ -154,10 +149,12 @@ export function skyDome(): { mesh: THREE.Mesh; u: Record<string, THREE.IUniform>
         vec3 hor = mix(uAnti, uHor, mix(0.55 + 0.25 * side, side * side * (3.0 - 2.0 * side), low));
         vec3 c = mix(hor, uTop, pow(up, mix(0.42, 0.32, low * (1.0 - side))));
         float g = max(dot(d, uSun), 0.0);
-        c = highClouds(c, d, hor, g*g);
+        vec3 cl = clouds(d, normalize(uSun), uCloudT, uCloud);
+        float hide = cl.x * (1.0 - 0.8 * uVeil);
+        c = mix(c, mix(c, hor * 0.85, 0.62) + uGlow * (0.21 + 0.32 * g * g) * cl.y, hide * 0.89);
         c = mix(c, uVeilColour, uVeil * (1.0 - 0.55 * k));
         c += sunlitHaze(d, uSun, uGlow, uSun.y) * (1.0 - 0.7 * uVeil);
-        c += uGlow * (pow(g, 10.0) * 0.20 * (1.0 + uVeil) + pow(g, 3.0) * 0.16 * low * (1.0 - up) + pow(g, 1400.0) * 1.4 * (1.0 - 0.85 * uVeil));
+        c += uGlow * (pow(g, 10.0) * 0.20 * (1.0 + uVeil) + pow(g, 3.0) * 0.16 * low * (1.0 - up) + pow(g, 1400.0) * 1.4 * (1.0 - 0.85 * uVeil) * (1.0 - 0.9 * hide));
         if (uFireDir.w > 0.0) { float t = dot(dh, normalize(uFireDir.xz + vec2(1e-5))) * 0.5 + 0.5; c += uFireSky * uFireDir.w * pow(t, 4.0) * exp(-up * 5.0); }
         gl_FragColor = vec4(c, 1.0); }`,
     side: THREE.BackSide, depthWrite: false,
@@ -169,6 +166,7 @@ export function skyDome(): { mesh: THREE.Mesh; u: Record<string, THREE.IUniform>
     set(air) { uniforms.uSun.value.copy(air.sun); uniforms.uTop.value.copy(air.top); uniforms.uHor.value.copy(air.horizon); uniforms.uAnti.value.copy(air.anti); uniforms.uGlow.value.copy(air.sunColour); },
     veil(k, colour) { uniforms.uVeil.value = k; uniforms.uVeilColour.value.copy(colour); },
     fire(dir, k) { uniforms.uFireDir.value.set(dir.x, 0, dir.z, k); },
+    clouds(seconds, cover) { uniforms.uCloudT.value = seconds; uniforms.uCloud.value = cover; },
     dispose() { mesh.geometry.dispose(); material.dispose(); },
   };
 }

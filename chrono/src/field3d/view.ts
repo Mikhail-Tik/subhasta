@@ -28,7 +28,7 @@ import type { ArchiveSheet, AtmosphereSpan, BattleUnit, Evidence, FieldFeature, 
 import { GroundLesson, type Seen } from './lesson';
 import { GroundTactics } from './tactics';
 import { sight } from './sight';
-import { AIR_GLSL, type Air, airOf, dayOfYear, localSun, MATERIAL, skyDome } from './common';
+import { AIR_GLSL, type Air, airOf, cloudCover, dayOfYear, localSun, MATERIAL, skyDome } from './common';
 import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec } from './crowd';
 import { ARMY_NOTES, Army } from './army';
 import { brookGeometry, BrookMap, brookMaterial, courses, crossings, townBrooks } from './brook';
@@ -880,6 +880,8 @@ export class FieldView {
     this.grass!.update(this.camera.position, above);
     this.shadow!.bake(r, this.sunNow);
     this.sky.mesh.position.copy(this.camera.position);
+    /* the clouds drift by the battle's own clock and close over as the rain of the hour grows (field3d/shared/clouds.ts) */
+    this.sky.clouds(this.sec, cloudCover(this.airNow?.rain ?? 0));
     if (this.cull.length) {
       this.camera.updateMatrixWorld();
       for (const mesh of this.cull) mesh.update(this.compact ? this.camera : null);

@@ -1,5 +1,10 @@
 import * as THREE from 'three';
 import { SUN_GLSL } from '../shared/finish';
+import { CLOUDS_GLSL } from '../shared/clouds';
+
+/** The share of the pilot's sky that is clouded: an illustrative July day with broken cloud (ours — no weather observation
+ *  stands behind it), a number as in the other engines. */
+export const PILOT_SKY = 0.42;
 
 /** An illustrative July day, not a weather observation. A sky dome keeps the
  * horizon matched to distance fog even when the camera turns or enters the nave. */
@@ -33,29 +38,20 @@ export function daylight(scene: THREE.Scene) {
       uniform vec3 haze,zenith,sunDir,sunlight;
       uniform float time;
       ${SUN_GLSL}
-      float hash(vec2 p){
-        vec3 c=fract(p.xyx*vec3(.1031,.1030,.0973));
-        c+=dot(c,c.yzx+33.33);
-        return fract((c.x+c.y)*c.z);
-      }
-      float noise(vec2 p) {
-        vec2 a=floor(p), f=fract(p);
-        f=f*f*(3.-2.*f);
-        return mix(mix(hash(a),hash(a+vec2(1,0)),f.x),
-          mix(hash(a+vec2(0,1)),hash(a+1.),f.x),f.y);
-      }
+      ${CLOUDS_GLSL}
       void main(){
         vec3 r=normalize(v);
         float g=max(0.,dot(sunDir,r));
         float h=smoothstep(-.02,.57,r.y);
-        vec2 p=r.xz*vec2(1.48,2.19)/(.13+max(.0,r.y))+vec2(.003*time,0.);
-        float n=noise(p)*.52+noise(2.3*p)*.26+noise(5.4*p)*.14+noise(13.*p)*.08;
+        /* the clouds: one sky for every engine (field3d/shared/clouds.ts) — where a cloud is and how the sun falls on it, by the
+           quarter's own clock; the colours stay the pilot's */
+        vec3 cl=clouds(r,normalize(sunDir),time,${PILOT_SKY.toFixed(2)});
         float day=smoothstep(0.,.44,sunDir.y);
-        float cloud=smoothstep(.44,.70,n)*smoothstep(.01,.22,r.y);
+        float cloud=cl.x;
         float aureole=pow(g,12.);
         vec3 air=mix(haze,zenith,sqrt(h));
         // Warm, sun-facing edge and cooler, denser underside in one layer.
-        vec3 vapour=haze*(.46+day*.33)+sunlight*(1.-smoothstep(.46,.86,n))*(.9+aureole)*day;
+        vec3 vapour=haze*(.46+day*.33)+sunlight*cl.y*(.9+aureole)*day;
         air=mix(air,vapour,cloud);
         air+=sunlitHaze(r,sunDir,sunlight,sunDir.y);
         air+=sunlight*(.22*aureole+2.8*pow(g,760.))*(1.-.81*cloud);
