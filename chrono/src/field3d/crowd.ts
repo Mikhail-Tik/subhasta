@@ -27,7 +27,7 @@
    not name is drawn as an uncoloured engraving, hatched, never guessed. */
 import * as THREE from 'three';
 import { AIR_GLSL, airUniforms, NEUTRAL } from './common';
-import { B, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, gun, horseAndRider, infantryman, officer, teamHorse } from './geometry';
+import { B, BEARD, BEARDED, OWN_SASH, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, gun, horseAndRider, infantryman, officer, teamHorse } from './geometry';
 import { extentOf, hash11, mirror, oslotOf, slotOf, type Lines } from './drill';
 /** The shader's hash, on the CPU (field3d/drill.ts): so the smoke of a gun leaves its muzzle at the instant the shader fires it. */
 export { hash11 };
@@ -56,6 +56,8 @@ export interface UnitSpec {
   headgear: Headgear;
   cuirass?: boolean;
   lance?: boolean;
+  /** a pike in a foot soldier's hands instead of the musket */
+  pike?: boolean;
   calibre?: 'heavy' | 'light';
   /** the cut of the coat by the plate (lapels, epaulettes, a plume): drawn by the hero figure */
   cut?: Cut;
@@ -170,10 +172,13 @@ vec4 manOf(float seed, float part, vec2 tint) {
     vec3 c = vec3(0.78, 0.624, 0.51) * mix(vec3(1.05, 1.03, 1.02), vec3(0.87, 0.8, 0.74), sunburnt * sunburnt);
     return vec4(mix(c, vec3(0.62, 0.33, 0.28), tint.y * 0.62), 1.0);
   }
+  if (tint.y > ${(OWN_SASH - 0.5).toFixed(1)}) { float h = hash11(seed * 43.7); return vec4((h < 0.3 ? vec3(0.36, 0.13, 0.1) : h < 0.46 ? vec3(0.17, 0.2, 0.27) : h < 0.68 ? vec3(0.31, 0.24, 0.17) : h < 0.78 ? vec3(0.2, 0.25, 0.18) : vec3(0.52, 0.47, 0.39)) * (0.85 + 0.3 * hash11(seed * 11.9)), 1.0); }
   if (part < ${P.hide - 0.5} || part > ${P.hide + 0.5}) return vec4(0.0);
   float h = hash11(seed * 73.7), t = 0.85 + 0.3 * hash11(seed * 11.9);
   return vec4((h < 0.3 ? vec3(0.13, 0.095, 0.075) : h < 0.62 ? vec3(0.23, 0.155, 0.105) : h < 0.82 ? vec3(0.36, 0.25, 0.16) : h < 0.94 ? vec3(0.52, 0.4, 0.26) : vec3(0.47, 0.45, 0.43)) * t, 1.0);
 }
+/* the beard's sheet, sunk under the skin of a man who has none */
+vec3 shaven(vec3 p, vec3 n, float mark, float seed) { return abs(mark - ${BEARD.toFixed(1)}) < 0.5 && hash11(seed * 19.7) > ${BEARDED.toFixed(2)} ? p - n * 0.05 : p; }
 vec3 rx(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(v.x, c * v.y - s * v.z, s * v.y + c * v.z); }
 vec3 ry(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(c * v.x - s * v.z, v.y, s * v.x + c * v.z); }
 vec3 rz(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(c * v.x - s * v.y, s * v.x + c * v.y, v.z); }
@@ -443,7 +448,7 @@ void main() {
   int b = int(bone + 0.5);
   /* men are not of one height: 1.61 to 1.76 m to the crown */
   float tall = 0.95 + 0.09 * hash11(seed * 23.7);
-  vec3 p = position, n = normal;
+  vec3 n = normal, p = shaven(position, n, tint.y, seed);
 
   /* the gait: whether he walks (with his unit, or by himself to a new place), and how */
   bool unitWalks = gait > 0.5 && gait < 3.5;
@@ -642,7 +647,7 @@ void main() {
   vec4 u2 = U(2, row);
   float gait = u2.x, seed = aSlot.z;
   int b = int(bone + 0.5);
-  vec3 p = position, n = normal;
+  vec3 n = normal, p = shaven(position, n, tint.y, seed);
   /* a team's off horse (the right of a pair) carries no driver and no saddle */
   bool team = abs(U(0, row).w - 6.0) < 0.5;
   if (team && mod(aSlot.y, 2.0) > 0.5 && (b == ${B.seat} || b == ${B.torso} || b == ${B.head} || (b >= ${B.upperArmL} && b <= ${B.musket}))) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
@@ -795,7 +800,7 @@ void main() {
   float age = uTime - aBody.w;
   if (age < 0.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
   int b = int(bone + 0.5);
-  vec3 p = position, n = normal;
+  vec3 n = normal, p = shaven(position, n, tint.y, aWho.z);
   float seed = aWho.z, k = min(1.0, age / 0.75);
   float fall = k * k;
   if (aWho.w > 0.5) {
@@ -1253,14 +1258,14 @@ export class Crowd {
   private model(spec: UnitSpec): string {
     const cut = cutKey(spec.cut ?? PLAIN);
     if (spec.team) return `team:${spec.headgear}`;
-    return spec.kind === 'gun' ? `gun:${spec.calibre ?? 'heavy'}` : spec.kind === 'horse' ? `horse:${spec.headgear}:${spec.cuirass ? 1 : 0}:${spec.lance ? 1 : 0}:${cut}` : `foot:${spec.headgear}:${cut}:${spec.crewPerGun ? 1 : 0}`;
+    return spec.kind === 'gun' ? `gun:${spec.calibre ?? 'heavy'}` : spec.kind === 'horse' ? `horse:${spec.headgear}:${spec.cuirass ? 1 : 0}:${spec.lance ? 1 : 0}:${cut}` : `foot:${spec.headgear}:${cut}:${spec.crewPerGun ? 1 : 0}${spec.pike ? 1 : 0}`;
   }
   private geometryOf(spec: UnitSpec, lod: -1 | 0 | 1, officers = false): THREE.InstancedBufferGeometry {
     const d = lod === -1 ? 'hero' : lod === 0 ? 'near' : 'far', cut = spec.cut ?? PLAIN;
     if (officers) return officer(d, spec.headgear, { cut });
     if (spec.team) return teamHorse(d, spec.headgear);
     return spec.kind === 'gun' ? gun(spec.calibre ?? 'heavy', lod === 1) : spec.kind === 'horse' ? horseAndRider(d, spec.headgear, { cuirass: spec.cuirass, lance: spec.lance, cut })
-      : infantryman(d, spec.headgear, { cut, crew: !!spec.crewPerGun });
+      : infantryman(d, spec.headgear, { cut, crew: !!spec.crewPerGun, pike: spec.pike });
   }
 
   /* a bucket: one model in one detail; `dyn` for the man-by-man figures near the eye (refilled every frame), else the units

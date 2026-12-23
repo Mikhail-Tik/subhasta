@@ -15,8 +15,8 @@ import * as THREE from 'three';
 import { DRILL, legPlan, metres, QUICK_SPEED, type Stage, unitsAt, type UnitAt } from '../core/battle';
 import type { EraIndex } from '../core/era';
 import { isoToJdn } from '../core/calendar';
-import type { BattleUnit, FactionId, TacticalBattle, Provenance, UniformPlate } from '../types/chronoglobe';
-import { fromPlate, MATERIAL } from './common';
+import type { BattleUnit, FactionId, TacticalBattle, Provenance, UniformDrawing, UniformPlate } from '../types/chronoglobe';
+import { fromPlate, MATERIAL, type Palette } from './common';
 import { type Crowd, type Fallen, type Formation, type Gait, hash11, seedOf, type UnitPose, type UnitSpec } from './crowd';
 import { BATTALION_INTERVAL, depthOf, mirror, slotOf } from './drill';
 import { SHOT_LIFE, type Shot } from './fire';
@@ -42,6 +42,8 @@ export interface ArmyUnit {
   /** the strength's source, or null when the figure is the scheme's */
   source: { what: string; men: number; provenance: Provenance } | null;
   plate: UniformPlate | null;
+  /** the plate of the men at its guns (the artillery's of its side), or null */
+  crew: UniformPlate | null;
   parts: Part[];
   /** the batteries drawn with it (a scheme): guns and their crews, not counted in `men` */
   guns: number; gunners: number;
@@ -76,7 +78,13 @@ const VOLLEY = 24, SHOT = 40, VOLLEY_RANGE = 600, GUN_RANGE = 1000, SKIRMISH_RAN
 /* a horse's whole stride at each gait, m (ours): the walk 1.7, the trot 2.6, the gallop 3.6, the charge 4.6 */
 const HORSE_STRIDE = { walk: 1.7, trot: 2.6, gallop: 3.6, charge: 4.6 } as const;
 const RUN_STEP = 1.05;
-const HEADGEAR: Record<string, Headgear> = { shako: 'shako', kiver: 'kiver', bearskin: 'bearskin', 'helmet-crest': 'helmet', bicorne: 'bicorne' };
+const HEADGEAR: Record<string, Headgear> = { shako: 'shako', kiver: 'kiver', bearskin: 'bearskin', 'helmet-crest': 'helmet', bicorne: 'bicorne', 'cossack-cap': 'cossack', 'militia-cap': 'cap' };
+/** The palette of a plate. A kaftan has no facings: what the plate does not colour of its collar and cuffs, and a cap of cloth, is of the
+ *  coat's own cloth; the piping (the cossacks' stripe, the top of their cap) takes the place of the epaulettes it does not wear. */
+const dressOf = (d: UniformDrawing): Palette => {
+  const p = fromPlate(d), named = (c?: string): string | null => (!c || c === 'unknown' ? null : c);
+  return d.body !== 'kaftan' ? p : { ...p, collar: p.collar ?? p.coat, cuffs: p.cuffs ?? p.coat, headgear: p.headgear ?? (d.headgear === 'militia-cap' ? p.coat : null), epaulettes: named(d.piping) ?? p.coat };
+};
 
 /** What the card «Что здесь точно, а что — нет» says of the armies (the engine's own account, kept with the engine). */
 /* men to a company, for the count of officers drawn (three to a company): ours — a round figure between the establishments */
@@ -153,7 +161,7 @@ export class Army {
     let paletteRow = firstRow;
     const rowOf = (p: UniformPlate | null): number => {
       const k = p?.id ?? '-';
-      if (!rows.has(k)) { crowd.palette(paletteRow, p ? fromPlate(p.drawing) : { ...MATERIAL }); rows.set(k, paletteRow++); }
+      if (!rows.has(k)) { crowd.palette(paletteRow, p ? dressOf(p.drawing) : { ...MATERIAL }); rows.set(k, paletteRow++); }
       return rows.get(k)!;
     };
     this.clock = (time, date) => (date ? isoToJdn(date) - day0 : 0) * 1440 + Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
@@ -168,10 +176,10 @@ export class Army {
       const horse = u.arm === 'cavalry' || u.arm === 'cossacks';
       const plate = this.plateFor(u, plates);
       const head: Headgear = plate ? HEADGEAR[plate.drawing.headgear] ?? 'none' : u.arm === 'militia' || u.arm === 'cossacks' ? 'none' : u.side === 'russia' ? 'kiver' : 'shako';
-      const palette = rowOf(plate);
+      const palette = rowOf(plate), crew = plates.find((p) => p.side === u.side && p.arm === 'artillery') ?? null;
       const cut = cutOf(plate?.drawing);
       const parts: Part[] = [];
-      const a: ArmyUnit = { u, men: 0, source, plate, parts, guns: 0, gunners: 0 };
+      const a: ArmyUnit = { u, men: 0, source, plate, crew, parts, guns: 0, gunners: 0 };
       if (u.arm === 'artillery') {
         /* a battery that stands in a work keeps its guns close behind the parapet (5.5 m a gun); in the open, 18 m */
         const inWork = u.positions.some((q) => q.state === 'defending' && this.works.some((w) => { const l = g.toLocal(q.coord.lat, q.coord.lng); return Math.hypot(w.x - l.x, w.z - l.z) < 600; }));
@@ -184,10 +192,10 @@ export class Army {
       } else {
         const n = source ? Math.max(1, Math.min(40, Math.round(source.men / 520))) : SCHEME_BATTALIONS[u.level];
         const men = source ? Math.round(source.men / n) : 500;
-        this.lines(a, n, men, 'foot', 230, palette, head, false, false, u.arm === 'infantry' || u.arm === 'guard', cut);
+        this.lines(a, n, men, 'foot', 230, palette, head, false, plate?.drawing.weapon === 'lance', u.arm === 'infantry' || u.arm === 'guard', cut);
         /* the unit's guns: a battery ahead of a division, two ahead of a corps (a scheme: the order of battle is not in the package) */
         const guns = u.level === 'corps' || u.level === 'army' ? 2 : u.level === 'division' ? 1 : 0;
-        for (let k = 0; k < guns; k++) this.battery(a, 12, (k - (guns - 1) / 2) * 260, -110, rowOf(null), u.side === 'russia' ? 'kiver' : 'shako');
+        for (let k = 0; k < guns; k++) this.battery(a, 12, (k - (guns - 1) / 2) * 260, -110, rowOf(crew), u.side === 'russia' ? 'kiver' : 'shako');
       }
       a.men = parts.reduce((n, p) => n + (p.kind === 'foot' || p.kind === 'horse' || p.kind === 'skirm' ? p.men : 0), 0);
       a.guns = parts.reduce((n, p) => n + (p.kind === 'gun' ? p.men : 0), 0);
@@ -222,6 +230,7 @@ export class Army {
     const mine = plates.filter((p) => p.side === u.side);
     if (u.arm === 'infantry') return mine.find((p) => (p.arm === 'infantry' || p.arm === 'grenadiers') && p.drawing.weapon === 'musket') ?? null;
     if (u.arm === 'guard') return mine.find((p) => p.arm === 'guard' && p.drawing.weapon === 'musket') ?? null;
+    if (u.arm === 'cossacks' || u.arm === 'militia' || u.arm === 'artillery') return mine.find((p) => p.arm === u.arm) ?? null;
     if (u.arm === 'cavalry') return mine.find((p) => p.arm === 'heavy-cavalry') ?? mine.find((p) => p.arm === 'light-cavalry') ?? null;
     return null;
   }
@@ -243,7 +252,7 @@ export class Army {
       const gap = kind === 'foot' ? front + BATTALION_INTERVAL : a.u.arm === 'cossacks' ? 85 : 75;
       const ox = (at - (inLine - 1) / 2) * gap, oz = first ? 0 : depth;
       const spec: Omit<UnitSpec, 'id' | 'name'> = kind === 'foot'
-        ? { kind: 'foot', men: own, files: Math.ceil(own / 3), ranks: 3, fileSpacing: 0.62, rankSpacing: 0.66, columnFiles: Math.max(12, Math.ceil(own / 9)), headgear: head, palette, stride: DRILL.pace, officers: 6 * Math.max(1, Math.min(6, Math.round(own / COMPANY))), ...(cut ? { cut } : {}) }
+        ? { kind: 'foot', men: own, files: Math.ceil(own / 3), ranks: 3, fileSpacing: 0.62, rankSpacing: 0.66, columnFiles: Math.max(12, Math.ceil(own / 9)), headgear: head, palette, ...(lance ? { pike: true } : {}), stride: DRILL.pace, officers: 6 * Math.max(1, Math.min(6, Math.round(own / COMPANY))), ...(cut ? { cut } : {}) }
         : { kind: 'horse', men: own, files: Math.ceil(own / 2), ranks: 2, fileSpacing: 1.0, rankSpacing: 3.2, columnFiles: 12, headgear: head, palette, stride: HORSE_STRIDE.walk, cuirass, lance, ...(cut ? { cut } : {}) };
       const { row, spec: full } = this.add(spec, a, a.parts.length);
       const part: Part = { row, kind, ox, oz, men: own, first, seed: hash11(row * 7.31 + 0.5), front, spec: full, weight: own * (first ? 1.4 : 0.6), falls: [] };
@@ -733,7 +742,7 @@ export class Army {
     const { a, part } = best, u = a.u, ix = this.ix;
     /* the card says the story in short lines; the editions, pages and marks, and what of it is ours, are behind «Источник»
        (решение автора проекта 8 декабря 2026 г.) */
-    const what = part.kind === 'gun' ? 'орудие батареи' : part.kind === 'crew' ? 'прислуга батареи' : part.kind === 'team' ? 'упряжка орудия' : part.kind === 'skirm' ? 'стрелок' : part.kind === 'horse' ? (u.arm === 'cossacks' ? 'казак' : 'всадник') : 'пехотинец';
+    const what = part.kind === 'gun' ? 'орудие батареи' : part.kind === 'crew' ? 'прислуга батареи' : part.kind === 'team' ? 'упряжка орудия' : part.kind === 'skirm' ? 'стрелок' : part.kind === 'horse' ? (u.arm === 'cossacks' ? 'казак' : u.arm === 'cossacks' ? 'казак' : 'всадник') : u.arm === 'militia' ? 'ратник ополчения' : 'пехотинец';
     const lines: { label: string; text: string }[] = [], provenance: Provenance[] = [], notes: string[] = [];
     lines.push({ label: 'Кто', text: `${what} · ${a.parts.indexOf(part) + 1}-я из ${a.parts.length} частей на земле` });
     if (part.kind === 'team') notes.push('Упряжка: четыре лошади, ездовой на левой лошади каждой пары — реконструкция.');
@@ -743,8 +752,8 @@ export class Army {
       lines.push({ label: 'Офицеры', text: `по ${part.spec.officers / 6 * 3} офицеров и унтер-офицеров при батальоне: капитан — на правом фланге роты, поручики и сержанты — за третьей шеренгой` });
       notes.push(`Офицеры и унтер-офицеры: места в строю — по французскому уставу 1 августа 1791 г., с. 8–9 (поручик и подпоручик — в двух шагах за третьей шеренгой, фельдфебель — за правым флангом второго отделения, сержанты держат ружьё в правой руке). Реконструкция: одна рота на ${COMPANY} человек; шпага, шарф и эполеты офицера; цвет шарфа таблицы мундиров не называют — он дан нейтральным тоном.`);
     }
-    const plate = a.plate;
-    if (plate && part.kind !== 'gun' && part.kind !== 'crew' && part.kind !== 'team') {
+    const served = part.kind === 'gun' || part.kind === 'crew' || part.kind === 'team', plate = served ? a.crew : a.plate;
+    if (plate) {
       const dress = plate.parts.filter((x) => ['coat', 'collar', 'cuffs', 'lapels', 'trousers', 'headgear'].includes(x.part)).map((x) => x.text).slice(0, 4).join('; ');
       /* on the card the plate's name and the first of what it says, in one breath; the whole reading under «Источник» */
       const short = dress.length > 110 ? `${dress.slice(0, dress.lastIndexOf(' ', 108))}…` : dress;
@@ -752,8 +761,9 @@ export class Army {
       if (dress.length > 110) notes.push(`Мундир по листу: ${dress}.`);
       provenance.push(plate.provenance);
       notes.push(`Мундир: лист «${plate.name}» (${plate.army}, ${plate.year}) — образец рода войск, не форма именно этой части. Чего лист не называет (ранец, чепрак, этишкет, шарф офицера), — нейтральный тон: реконструкция.`);
+      if (plate.drawing.body === 'kaftan') notes.push(`Бороды у большей части людей${part.spec.pike ? ', длина пики и цвета кушаков' : ''} — реконструкция: лист их не описывает.`);
     } else notes.push('Мундир: образца для этой части в альбоме пакета нет — сукно, кожа и металл даны нейтральными тонами (реконструкция).');
-    const kinds = part.kind === 'gun' || part.kind === 'crew' || part.kind === 'team' ? ['cannon', 'unicorn'] : part.kind === 'horse' ? (plate?.drawing.weapon === 'lance' ? ['lance'] : ['sword', 'sabre']) : ['musket'];
+    const kinds = served ? ['cannon', 'unicorn'] : part.kind === 'foot' && plate?.drawing.weapon === 'lance' ? [] : part.kind === 'horse' ? (plate?.drawing.weapon === 'lance' ? ['lance'] : ['sword', 'sabre']) : ['musket'];
     const arm = [...ix.equipment.values()].find((e) => kinds.includes(e.kind) && e.sides.includes(u.side));
     if (arm) { lines.push({ label: 'Оружие', text: `«${arm.name}»${arm.year ? `, ${arm.year}` : ''}` }); provenance.push(arm.provenance); }
     lines.push({ label: 'Выбыло к этой минуте', text: `${this.fallenBy(u.id, sec).toLocaleString('ru-RU')} из ${(a.men + a.gunners).toLocaleString('ru-RU')}` });

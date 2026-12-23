@@ -115,6 +115,15 @@ export const scales = (y0: number, z0: number): Spot[][] => {
   const way = [[24, 86], [10, 85], [-4, 82], [-17, 76], [-29, 67], [-39, 53], [-46, 35], [-50, 16], [-52, 0]] as const;
   return [-1, 1].map((e) => way.map(([el, az], i) => { const { p, n } = onHead(el, az + e * (i < 5 ? 6.5 : 1), 0.004 + 0.003 * (i % 2)), q = i < 5 ? 0 : e * 0.008; return { p: [p[0], p[1] + y0 + q, p[2] + z0] as V3, n: [n[0], n[1] + (i % 2 ? 0.45 : -0.45), n[2]] as V3 }; }));
 };
+/** A full beard, from ear to ear under the mouth, its lower edge hanging free of the chin: a sheet over the skin, in locks. */
+export const beard = (detail: 'hero' | 'near'): Spot[][] => once(`beard ${detail}`, () => {
+  const n = detail === 'hero' ? 13 : 7, rows = detail === 'hero' ? 5 : 3;
+  return Array.from({ length: rows }, (_, r) => Array.from({ length: n }, (_q, i): Spot => {
+    const u = (2 * i) / (n - 1) - 1, a = Math.abs(u), t = r / (rows - 1), top = a < 0.28 ? -31 : -31 + 31 * ((a - 0.28) / 0.72) ** 0.8, low = -62 + 34 * a ** 2, lock = i % 2 ? 1 : 0.55, thick = Math.sin(Math.PI * Math.min(1, 0.12 + t * 0.62)) * (1 - 0.72 * a * a);
+    const { p, n: o } = onHead(top + (low - top) * t, 84 * a, 0.002 + 0.02 * thick), s = Math.sign(u) || 1, hang = t * t * (1 - a * a) ** 0.6 * (0.014 + 0.014 * lock);
+    return { p: [p[0] * s * (1 - 0.12 * t * t), p[1] - hang, p[2] - hang * 0.35], n: [o[0] * s, o[1] + 0.25 * (lock - 0.8), o[2]] };
+  }));
+});
 /** How red the skin is: the lips, the end of the nose, the cheeks, the ears (0…1). */
 export const blush = (x: number, y: number, z: number): number => {
   const ax = Math.abs(x), near = (px: number, py: number, pz: number, r: number): number => step(r, r * 0.3, Math.hypot(ax - px, (y - py) * 1.2, z - pz));
