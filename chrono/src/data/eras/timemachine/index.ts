@@ -22,6 +22,7 @@ export const ROOM_SCENES: Readonly<Record<string, () => Promise<RoomScene>>> = {
   'finland-station-1917': () => import('./finland-station-1917').then((m) => m.finlandStation1917),
   'khodynka-1896': () => import('./khodynka-1896').then((m) => m.khodynka1896),
   'vyborg-bread-1917': () => import('./vyborg-bread-1917').then((m) => m.vyborgBread1917),
+  'tauride-february-1917': () => import('./tauride-february-1917').then((m) => m.tauride1917),
   'winter-palace-1917': () => import('./winter-palace-1917').then((m) => m.winterPalace1917),
   'constituent-1918': () => import('./constituent-1918').then((m) => m.constituent1918),
   'brest-1918': () => import('./brest-1918').then((m) => m.brest1918),
