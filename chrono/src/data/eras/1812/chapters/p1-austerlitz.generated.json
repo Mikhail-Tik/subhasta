@@ -3,7 +3,7 @@
   "order": 2,
   "title": "Аустерлиц",
   "subtitle": "Пролог. Россия в третьей коалиции",
-  "dateDisplay": "7 октября — 14 декабря (19 октября — 26 декабря) 1805 г.",
+  "dateDisplay": "19 октября 1805 г. — 14 (26) декабря 1805 г.",
   "timelineStart": 0.054908,
   "timelineEnd": 0.102527,
   "mood": "winter-fog",
@@ -531,5 +531,9 @@
       "rank": 2,
       "modernName": "Братислава"
     }
-  ]
+  ],
+  "dateStyle": {
+    "start": "gregorian",
+    "end": "dual"
+  }
 }

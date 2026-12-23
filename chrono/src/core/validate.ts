@@ -7,7 +7,7 @@
    Not part of the page: the page trusts a cartridge that has passed here. */
 import { z } from 'zod';
 import type { ClockTime, HexColor, IsoDate, Provenance, SynchronyCartridge, Trajectory } from '../types/chronoglobe';
-import { formatDual, formatMonths, isoToJdn, jdnToIso } from './calendar';
+import { formatMonths, formatSpan, isoToJdn, jdnToIso } from './calendar';
 import { dayOfDate, indexEra } from './era';
 import { judgeHost, namesBannedSource } from './whitelist';
 
@@ -42,7 +42,7 @@ const mood = z.strictObject({
 });
 
 /* provenance */
-const sourceType = z.enum(['memoir', 'archival_doc', 'academic_monograph', 'fipi_codifier', 'museum_catalog', 'literary_work', 'state_standard', 'map_dataset']);
+const sourceType = z.enum(['memoir', 'archival_doc', 'academic_monograph', 'encyclopedia', 'web_page', 'fipi_codifier', 'museum_catalog', 'literary_work', 'state_standard', 'map_dataset']);
 const sourceRecord = z.strictObject({
   id, sourceType, authorOrInstitution: text, title: text, year: z.number().int().optional(), url: https.optional(),
   host: z.enum(['academic_edition', 'facsimile', 'state_archive', 'museum', 'library', 'official_site']).optional(), note: text.optional(),
@@ -134,6 +134,7 @@ const beat = z.strictObject({
 });
 const chapter = z.strictObject({
   id, order: z.number().int().positive(), title: text, subtitle: text, dateDisplay: text, timelineStart: unit, timelineEnd: unit, mood: text,
+  dateStyle: z.strictObject({ start: z.enum(['dual', 'gregorian']), end: z.enum(['dual', 'gregorian']) }).optional(),
   sensorySummary: z.strictObject({
     weather: z.string(), smellAndSound: z.string(), colorPaletteHex: z.array(hex),
     weatherRecord: z.strictObject({
@@ -194,7 +195,7 @@ const force = z.strictObject({
 const armRecord = z.strictObject({ id, side: id, arm, name: text, nameOriginal: text.optional(), role: z.string().min(1).max(600), numbers: text.optional(), provenance });
 const equipment = z.strictObject({
   id, sides: z.array(id).min(1),
-  kind: z.enum(['musket', 'rifle', 'carbine', 'pistol', 'sabre', 'sword', 'lance', 'bayonet', 'cannon', 'unicorn', 'howitzer', 'mortar']),
+  kind: z.enum(['musket', 'rifle', 'carbine', 'pistol', 'sabre', 'sword', 'sidearm', 'lance', 'bayonet', 'cannon', 'unicorn', 'howitzer', 'mortar']),
   name: text, nameOriginal: text.optional(), system: text.optional(), year: text.optional(), description: z.string().min(1).max(500), usedBy: text.optional(),
   specs: z.array(z.strictObject({ what: text, value: text, unit: text.optional(), provenance })),
   museumObject: z.strictObject({ museum: text, title: text, inventory: text.optional(), url: https.optional() }).optional(),
@@ -260,7 +261,7 @@ const archiveSheet = z.strictObject({
 });
 
 export const eraSchema = z.strictObject({
-  schemaVersion: z.enum(['2.0', '2.1', '2.2', '2.3', '2.4', '2.5']), eraId: id, title: text, curriculumStandard: text,
+  schemaVersion: z.enum(['2.0', '2.1', '2.2', '2.3', '2.4', '2.5', '2.6']), eraId: id, title: text, curriculumStandard: text,
   globalTimelineRange: z.strictObject({ startDate: isoDate, endDate: isoDate }),
   locale: z.literal('ru'), calendar: z.enum(['julian-gregorian', 'gregorian']),
   chapters: z.array(chapter).min(1), regions: z.array(region), synchrony: z.array(node), artworks: z.array(artwork),
@@ -301,7 +302,7 @@ const FITS: Record<string, readonly string[]> = {
   official: ['archival_doc'],
   witness: ['memoir'],
   reflection: ['literary_work', 'museum_catalog', 'archival_doc', 'memoir'],
-  context: ['academic_monograph', 'state_standard', 'map_dataset', 'museum_catalog', 'archival_doc', 'fipi_codifier'],
+  context: ['academic_monograph', 'encyclopedia', 'web_page', 'state_standard', 'map_dataset', 'museum_catalog', 'archival_doc', 'fipi_codifier'],
 };
 
 /** Shapes first; the rules only if the shapes hold. `release` turns what is unverified or incomplete from a warning into an error. */
@@ -362,7 +363,7 @@ export function checkEra(input: unknown, opts: { release?: boolean } = {}): Verd
     if (next && Math.abs(next.timelineStart - c.timelineEnd) > 1e-9) err(`${at}: между главами разрыв или наложение на ленте времени`);
     if (!moods.has(c.mood)) err(`${at}: настроение «${c.mood}» не описано в картридже`);
     /* two independent writings of one date must agree */
-    const made = c.date.precision === 'day' || c.date.precision === 'hour' ? formatDual(c.date.start, c.date.end, ' г.', dual) : null;
+    const made = c.date.precision === 'day' || c.date.precision === 'hour' ? formatSpan(c.date.start, c.date.end, ' г.', dual, c.dateStyle) : null;
     if (made && made !== c.dateDisplay) err(`${at}: dateDisplay «${c.dateDisplay}» расходится с датой — должно быть «${made}»`);
     if (!made && c.dateDisplay !== formatMonths(c.date.start, c.date.end, ' г.', dual)) warnings.push(`${at}: dateDisplay «${c.dateDisplay}» не совпадает с месяцами даты «${formatMonths(c.date.start, c.date.end, ' г.', dual)}»`);
     if (c.date.end && isoToJdn(c.date.end) < isoToJdn(c.date.start)) err(`${at}: конец даты раньше начала`);
@@ -454,7 +455,7 @@ export function checkEra(input: unknown, opts: { release?: boolean } = {}): Verd
     if (n.artworkId && !artworks.has(n.artworkId)) err(`${at}: нет полотна «${n.artworkId}»`);
     const kind = sources.get(n.provenance.sourceId)?.sourceType;
     /* a work of art or a building may be described by scholarship where the museum's own record could not be read; a text may not */
-    const scholarlyRecordOfAThing = n.kind === 'reflection' && kind === 'academic_monograph' && !!n.artworkId && !n.excerpt;
+    const scholarlyRecordOfAThing = n.kind === 'reflection' && (kind === 'academic_monograph' || kind === 'encyclopedia') && !!n.artworkId && !n.excerpt;
     if (kind && !FITS[n.kind]!.includes(kind) && !scholarlyRecordOfAThing) err(`${at}: роду свидетельства «${n.kind}» не отвечает род источника «${kind}»`);
     /* a date is a span: a year or a month counts as a whole, so «1812 год» stands near every chapter of that year */
     const w = span.get(n.chapterId)!, y = n.date.start.slice(0, 4), m = n.date.start.slice(5, 7);

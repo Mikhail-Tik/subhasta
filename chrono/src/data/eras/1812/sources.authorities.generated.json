@@ -1,7 +1,7 @@
 [
  {
   "id": "bre-1812",
-  "sourceType": "academic_monograph",
+  "sourceType": "encyclopedia",
   "authorOrInstitution": "Большая российская энциклопедия",
   "title": "Отечественная война 1812 (статья портала БРЭ)",
   "url": "https://bigenc.ru/c/otechestvennaia-voina-1812-30a318",
@@ -9,7 +9,7 @@
  },
  {
   "id": "bre-borodino",
-  "sourceType": "academic_monograph",
+  "sourceType": "encyclopedia",
   "authorOrInstitution": "Большая российская энциклопедия",
   "title": "Бородинское сражение 1812 (статья портала БРЭ)",
   "url": "https://bigenc.ru/c/borodinskoe-srazhenie-1812-f96ce2",
@@ -17,7 +17,7 @@
  },
  {
   "id": "bre-maloyaroslavets",
-  "sourceType": "academic_monograph",
+  "sourceType": "encyclopedia",
   "authorOrInstitution": "Д. В. Гордиенко; Большая российская энциклопедия",
   "title": "Малоярославецкое сражение 1812 // Большая российская энциклопедия. Т. 18. М., 2011",
   "year": 2011,
@@ -52,7 +52,7 @@
  },
  {
   "id": "prlib-day",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "Президентская библиотека имени Б. Н. Ельцина",
   "title": "«День в истории»: справочные страницы библиотеки о событиях 1812 года",
   "host": "library",
@@ -60,7 +60,7 @@
  },
  {
   "id": "prlib-exhibitions",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "Президентская библиотека имени Б. Н. Ельцина",
   "title": "Электронные выставки из фондов библиотеки: «210 лет со дня Бородинской битвы»; «Кутузов М. И.: к 275-летию со дня рождения»",
   "host": "library"
@@ -77,7 +77,7 @@
  },
  {
   "id": "rvio-history-rf",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "Российское военно-историческое общество",
   "title": "Портал «История.РФ»: статьи о войне 1812 года",
   "host": "official_site",
@@ -85,7 +85,7 @@
  },
  {
   "id": "fondation-napoleon",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "Fondation Napoléon (Париж)",
   "title": "Napoleon’s Russian Campaign: The Retreat (хронология на сайте фонда, 2015)",
   "year": 2015,

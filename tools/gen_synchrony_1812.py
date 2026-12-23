@@ -16,6 +16,7 @@ active in a chapter when the grid holds at least one confirmed voice from it the
 three kinds of evidence that region still lacks. Never edit the outputs by hand.
 """
 import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from source_kind import retype  # schema 2.6: encyclopedia and web_page
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'data', 'research', 'v39', 'synchrony_1812.json')
@@ -150,7 +151,7 @@ def save(name, value):
         json.dump(value, f, ensure_ascii=False, indent=1); f.write('\n')
 nodes.sort(key=lambda n: (CHAPTERS.index(n['chapterId']), n['date']['start'], n['id']))
 save('synchrony.generated.json', nodes)
-save('sources.generated.json', sorted(sources.values(), key=lambda s: s['id']))
+save('sources.generated.json', retype(sorted(sources.values(), key=lambda s: s['id'])))
 save('artworks.generated.json', artworks)
 save('regions.generated.json', regions)
 print('wrote %d nodes, %d sources, %d artworks, %d regions; left out %d (%s)' % (

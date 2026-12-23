@@ -29,7 +29,7 @@ export interface SourceNote {
 export const SOURCE_EVENT = 'cg-source';
 
 export const SOURCE_NAME: Record<SourceType, string> = {
-  memoir: 'Воспоминания и письма', archival_doc: 'Документ эпохи', academic_monograph: 'Исследование, справочник', fipi_codifier: 'ФИПИ',
+  memoir: 'Воспоминания и письма', archival_doc: 'Документ эпохи', academic_monograph: 'Исследование, справочник', encyclopedia: 'Энциклопедия', web_page: 'Страница музея или портала', fipi_codifier: 'ФИПИ',
   museum_catalog: 'Музей', literary_work: 'Академическое издание', state_standard: 'Программа и стандарт', map_dataset: 'Карта и данные',
 };
 export const MARK_NAME: Record<Certainty, string> = { V: 'сверено по изданию', S: 'по надёжному изданию', U: 'ещё не сверено' };

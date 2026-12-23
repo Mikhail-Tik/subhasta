@@ -51,7 +51,7 @@
  },
  {
   "id": "bre-continental-blockade",
-  "sourceType": "academic_monograph",
+  "sourceType": "encyclopedia",
   "authorOrInstitution": "Большая российская энциклопедия",
   "title": "Континентальная блокада",
   "url": "https://bigenc.ru/c/kontinental-naia-blokada-55a8d0",
@@ -59,7 +59,7 @@
  },
  {
   "id": "bre-corfu-1799",
-  "sourceType": "academic_monograph",
+  "sourceType": "encyclopedia",
   "authorOrInstitution": "Большая российская энциклопедия",
   "title": "Корфу штурм 1799",
   "url": "https://old.bigenc.ru/military_science/text/2100526",
@@ -67,7 +67,7 @@
  },
  {
   "id": "bre-eylau",
-  "sourceType": "academic_monograph",
+  "sourceType": "encyclopedia",
   "authorOrInstitution": "Большая российская энциклопедия",
   "title": "Прёйсиш-Эйлауское сражение 1807",
   "url": "https://old.bigenc.ru/military_science/text/3175667",
@@ -75,7 +75,7 @@
  },
  {
   "id": "bre-gorchakov",
-  "sourceType": "academic_monograph",
+  "sourceType": "encyclopedia",
   "authorOrInstitution": "Большая российская энциклопедия",
   "title": "Горчаков Александр Михайлович",
   "url": "https://bigenc.ru/c/gorchakov-aleksandr-mikhailovich-996022",
@@ -83,7 +83,7 @@
  },
  {
   "id": "bre-italian-1799",
-  "sourceType": "academic_monograph",
+  "sourceType": "encyclopedia",
   "authorOrInstitution": "Большая российская энциклопедия",
   "title": "Итальянский поход 1799",
   "url": "https://old.bigenc.ru/military_science/text/2027558",
@@ -91,7 +91,7 @@
  },
  {
   "id": "bre-paul-i",
-  "sourceType": "academic_monograph",
+  "sourceType": "encyclopedia",
   "authorOrInstitution": "Большая российская энциклопедия",
   "title": "Павел I",
   "url": "https://old.bigenc.ru/domestic_history/text/2311432",
@@ -99,7 +99,7 @@
  },
  {
   "id": "bre-russo-turkish-wars",
-  "sourceType": "academic_monograph",
+  "sourceType": "encyclopedia",
   "authorOrInstitution": "Большая российская энциклопедия",
   "title": "Русско-турецкие войны",
   "url": "https://old.bigenc.ru/military_science/text/3522580",
@@ -107,7 +107,7 @@
  },
  {
   "id": "bre-state-council",
-  "sourceType": "academic_monograph",
+  "sourceType": "encyclopedia",
   "authorOrInstitution": "Большая российская энциклопедия",
   "title": "Государственный совет в России (1810–1917)",
   "url": "https://bigenc.ru/c/gosudarstvennyi-sovet-1810-1917-29572c",
@@ -115,7 +115,7 @@
  },
  {
   "id": "bre-swiss-1799",
-  "sourceType": "academic_monograph",
+  "sourceType": "encyclopedia",
   "authorOrInstitution": "Большая российская энциклопедия",
   "title": "Швейцарский поход 1799",
   "url": "https://old.bigenc.ru/military_science/text/4692452",
@@ -123,7 +123,7 @@
  },
  {
   "id": "bre-tauroggen",
-  "sourceType": "academic_monograph",
+  "sourceType": "encyclopedia",
   "authorOrInstitution": "Большая российская энциклопедия",
   "title": "Таурогенская конвенция 1812",
   "url": "https://bigenc.ru/c/taurogenskaia-konventsiia-1812-9032ba",
@@ -131,7 +131,7 @@
  },
  {
   "id": "bre-war-1806-1807",
-  "sourceType": "academic_monograph",
+  "sourceType": "encyclopedia",
   "authorOrInstitution": "Большая российская энциклопедия",
   "title": "Русско-прусско-французская война 1806–1807",
   "url": "https://bigenc.ru/c/russko-prussko-frantsuzskaia-voina-1806-1807-13b6aa",
@@ -148,7 +148,7 @@
  },
  {
   "id": "fn-1813-timeline",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "Fondation Napoléon (Париж)",
   "title": "1813 and the lead up to the Battle of Leipzig (timeline)",
   "url": "https://www.napoleon.org/en/history-of-the-two-empires/timelines/1813-and-the-lead-up-to-the-battle-of-leipzig/",
@@ -156,7 +156,7 @@
  },
  {
   "id": "fn-1814-paris-treaty",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "Fondation Napoléon (Париж)",
   "title": "Mars-avril-mai 1814 : de la capitulation au traité de Paris",
   "url": "https://www.napoleon.org/histoire-des-2-empires/chronologies/mars-avril-mai-1814-de-la-capitulation-au-traite-de-paris/",
@@ -164,7 +164,7 @@
  },
  {
   "id": "fn-austerlitz-timeline",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "Fondation Napoléon (Париж)",
   "title": "Austerlitz, 2 December, 1805: a timeline",
   "url": "https://www.napoleon.org/en/history-of-the-two-empires/timelines/austerlitz-2-december-1805-a-timeline/",
@@ -188,7 +188,7 @@
  },
  {
   "id": "fn-continental-system",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "Fondation Napoléon (Париж)",
   "title": "A close-up on: the «Continental system or Blockade»",
   "url": "https://www.napoleon.org/en/history-of-the-two-empires/close-up/a-close-up-on-the-continental-system-or-blockade/",
@@ -220,7 +220,7 @@
  },
  {
   "id": "fn-jena",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "Fondation Napoléon (Париж)",
   "title": "Jena-Auerstedt, 14 October, 1806",
   "url": "https://www.napoleon.org/en/magazine/itineraries/jena-auerstedt-14-october-1806/",
@@ -228,7 +228,7 @@
  },
  {
   "id": "fn-marie-louise",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "Fondation Napoléon (Париж)",
   "title": "The marriage of Napoleon I and Marie-Louise of Austria (timeline)",
   "url": "https://www.napoleon.org/en/history-of-the-two-empires/timelines/the-marriage-of-napoleon-i-and-marie-louise-of-austria/",
@@ -236,7 +236,7 @@
  },
  {
   "id": "fn-moreau",
-  "sourceType": "academic_monograph",
+  "sourceType": "encyclopedia",
   "authorOrInstitution": "Fondation Napoléon (Париж)",
   "title": "Moreau, Jean-Victor (1763–1813), général",
   "url": "https://www.napoleon.org/histoire-des-2-empires/biographies/moreau-jean-victor-1763-1813-general",
@@ -260,7 +260,7 @@
  },
  {
   "id": "fn-route-napoleon",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "Fondation Napoléon (Париж)",
   "title": "The Route Napoléon",
   "url": "https://www.napoleon.org/en/magazine/places/the-route-napoleon/",
@@ -324,7 +324,7 @@
  },
  {
   "id": "fondation-napoleon-timeline",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "Fondation Napoléon (Париж)",
   "title": "Timeline: Consulate / 1st French Empire (хронология на сайте фонда)",
   "url": "https://www.napoleon.org/en/young-historians/napodoc/timeline-consulate1st-french-empire/",
@@ -333,7 +333,7 @@
  },
  {
   "id": "hr-bucharest",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "Портал «История.РФ»",
   "title": "Бухарестский мир с Османской империей",
   "url": "https://history.ru/read/articles/bukhariestskii-mir-s-osmanskoi-impieriiei-event",
@@ -341,7 +341,7 @@
  },
  {
   "id": "hr-hundred-days",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "Портал «История.РФ»",
   "title": "Сто дней Наполеона",
   "url": "https://history.ru/read/articles/sto-dney-napoleona",
@@ -349,7 +349,7 @@
  },
  {
   "id": "hr-karamzin",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "Портал «История.РФ»",
   "title": "«Император уехал от него, не попрощавшись». Что мы не знали о Карамзине?",
   "url": "https://history.ru/read/articles/chto-my-nie-znali-o-karamzinie",
@@ -357,7 +357,7 @@
  },
  {
   "id": "hr-ow1812",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "Портал «История.РФ» (энциклопедия)",
   "title": "Отечественная война 1812",
   "url": "https://history.ru/encyclopedia/otechestvennaya-voyna-1812",
@@ -365,7 +365,7 @@
  },
  {
   "id": "hr-poland-in-russia",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "Портал «История.РФ»",
   "title": "Краткий курс истории. Польша в составе Российской империи",
   "url": "https://history.ru/read/articles/kratkii-kurs-istorii-polsha-v-sostavie-rossiiskoi-impierii",
@@ -373,7 +373,7 @@
  },
  {
   "id": "hr-slobodzeya",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "Портал «История.РФ»",
   "title": "Слободзейская операция",
   "url": "https://history.ru/read/articles/slobodzieiskaia-opieratsiia-event",
@@ -381,7 +381,7 @@
  },
  {
   "id": "hr-speransky-bio",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "Российское военно-историческое общество, портал «История.РФ»",
   "title": "Сперанский Михаил Михайлович (биография)",
   "url": "https://histrf.ru/read/biographies/mihail-mihaylovich-speranskiy",
@@ -389,7 +389,7 @@
  },
  {
   "id": "hr-speransky-enc",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "Портал «История.РФ» (энциклопедия)",
   "title": "Сперанский, Михаил Михайлович",
   "url": "https://history.ru/encyclopedia/speranskiy-mihail-mihaylovich-2",
@@ -397,7 +397,7 @@
  },
  {
   "id": "hr-speransky-made",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "Портал «История.РФ»",
   "title": "Сам себя сделал. Михаил Сперанский как государственный деятель и преобразователь",
   "url": "https://history.ru/read/articles/sam-siebia-sdielal-mikhail-spieranskii-kak-ghosudarstviennyi-dieiatiel-i-prieobrazovatiel",
@@ -405,7 +405,7 @@
  },
  {
   "id": "hr-trafalgar",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "А. В. Чудинов; Российское историческое общество, портал «История.РФ»",
   "title": "Трафальгар (энциклопедия)",
   "url": "https://history.ru/encyclopedia/trafalgar",
@@ -413,7 +413,7 @@
  },
  {
   "id": "hr-vienna-congress",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "П. П. Черкасов; портал «История.РФ» (энциклопедия)",
   "title": "Венский конгресс 1814–1815",
   "url": "https://history.ru/encyclopedia/venskiy-kongress-1814-1815",
@@ -421,7 +421,7 @@
  },
  {
   "id": "hr-waterloo",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "Портал «История.РФ»",
   "title": "Краткий курс истории. Ватерлоо и конец славы Наполеона",
   "url": "https://history.ru/read/articles/kratkii-kurs-istorii-vatierloo-koniets-slavy-napolieona",
@@ -504,7 +504,7 @@
  },
  {
   "id": "prlib-eylau",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "Президентская библиотека им. Б. Н. Ельцина",
   "title": "Состоялось решающее сражение в битве при Прейсиш-Эйлау",
   "url": "https://www.prlib.ru/history/619015",
@@ -512,7 +512,7 @@
  },
  {
   "id": "prlib-lyceum",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "Президентская библиотека им. Б. Н. Ельцина",
   "title": "Открыт Императорский Царскосельский лицей",
   "url": "https://www.prlib.ru/history/619677",
@@ -520,7 +520,7 @@
  },
  {
   "id": "rio-lyceum",
-  "sourceType": "academic_monograph",
+  "sourceType": "web_page",
   "authorOrInstitution": "Российское историческое общество",
   "title": "19 октября 1811 года состоялось открытие Императорского Царскосельского лицея",
   "url": "https://historyrussia.org/sobytiya/19-oktyabrya-otmechaetsya-den-tsarskoselskogo-litseya.html",

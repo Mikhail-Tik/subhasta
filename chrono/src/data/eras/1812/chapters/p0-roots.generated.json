@@ -3,7 +3,7 @@
   "order": 1,
   "title": "Корни",
   "subtitle": "Пролог. Революция, походы Суворова, восхождение Наполеона",
-  "dateDisplay": "24 июля (4 августа) 1789 г. — 20 ноября (2 декабря) 1804 г.",
+  "dateDisplay": "4 августа 1789 г. — 2 декабря 1804 г.",
   "timelineStart": 0,
   "timelineEnd": 0.054908,
   "mood": "autumn-maneuver",
@@ -578,5 +578,9 @@
       "kind": "city",
       "rank": 1
     }
-  ]
+  ],
+  "dateStyle": {
+    "start": "gregorian",
+    "end": "gregorian"
+  }
 }

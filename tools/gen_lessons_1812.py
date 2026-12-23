@@ -14,6 +14,7 @@ Writes chrono/src/data/eras/1812/lessons.generated.json and lessons.sources.gene
 Run: python3 tools/gen_lessons_1812.py
 """
 import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from source_kind import retype  # schema 2.6: encyclopedia and web_page
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V51 = os.path.join(ROOT, 'data', 'research', 'v51')
@@ -97,5 +98,5 @@ _screen.apply('lessons', lessons); _screen.apply('fires', fires); _screen.apply(
 with open(os.path.join(ERA, 'lessons.generated.json'), 'w', encoding='utf-8') as fh:
     json.dump({'lessons': lessons, 'fires': fires, 'archive': archive}, fh, ensure_ascii=False, indent=1); fh.write('\n')
 with open(os.path.join(ERA, 'lessons.sources.generated.json'), 'w', encoding='utf-8') as fh:
-    json.dump(sources, fh, ensure_ascii=False, indent=1); fh.write('\n')
+    json.dump(retype(sources), fh, ensure_ascii=False, indent=1); fh.write('\n')
 print('lessons %d, fires %d, archive sheets %d, sources %d' % (len(lessons), len(fires), len(archive), len(sources)))

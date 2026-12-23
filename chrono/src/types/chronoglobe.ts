@@ -136,7 +136,9 @@ export interface MoodPreset {
 export type SourceType =
   | 'memoir'              // воспоминания, дневники, частные письма
   | 'archival_doc'        // акты власти, приказы, донесения, афиши, архивные дела, печать эпохи
-  | 'academic_monograph'  // исследования, документальные публикации с комментарием, академические энциклопедии
+  | 'academic_monograph'  // исследования, документальные публикации с комментарием
+  | 'encyclopedia'        // + статья энциклопедии (БРЭ, литовская энциклопедия) — с 2.6
+  | 'web_page'            // + страница учреждения или портала: хронологии фонда, «День в истории», порталы — с 2.6
   | 'fipi_codifier'       // кодификаторы и спецификации ФИПИ
   | 'museum_catalog'      // запись музея или Госкаталога о предмете
   | 'literary_work'       // + стихотворение, басня, проза в академическом издании
@@ -565,6 +567,8 @@ export interface ChronoChapter {
   title: string;                 // короткий кинематографический заголовок (2–4 слова)
   subtitle: string;              // подзаголовок по учебнику
   dateDisplay: string;           // «26 августа (7 сентября) 1812 г.»
+  /** + 2.6: стиль каждого конца даты в шапке; нет поля — оба конца в двух стилях (где календарь картриджа двойной) */
+  dateStyle?: { start: 'dual' | 'gregorian'; end: 'dual' | 'gregorian' };
   timelineStart: Unit01;         // позиция на общей ленте времени
   timelineEnd: Unit01;
   mood: MoodId;
@@ -713,7 +717,7 @@ export interface StrengthFigure {
 export interface EquipmentItem {
   id: Id;
   sides: FactionId[];
-  kind: 'musket' | 'rifle' | 'carbine' | 'pistol' | 'sabre' | 'sword' | 'lance' | 'bayonet' | 'cannon' | 'unicorn' | 'howitzer' | 'mortar';
+  kind: 'musket' | 'rifle' | 'carbine' | 'pistol' | 'sabre' | 'sword' | 'sidearm' | 'lance' | 'bayonet' | 'cannon' | 'unicorn' | 'howitzer' | 'mortar';  // sidearm — тесак, с 2.6
   name: string;                  // «½-пудовый единорог образца 1805 года»
   nameOriginal?: string;
   system?: string;               // «система 1805 года (аракчеевская)»
@@ -852,7 +856,7 @@ export interface ChronicleEvent {
 }
 
 export interface SynchronyCartridge {
-  schemaVersion: '2.0' | '2.1' | '2.2' | '2.3' | '2.4' | '2.5';  // 2.5 — выдержки по-испански и по-шведски; 2.4 — облик человека и глава державы (предложение); меняется только вместе с миграцией картриджей; 2.1 добавляет глубину эпохи, 2.2 — метку
+  schemaVersion: '2.0' | '2.1' | '2.2' | '2.3' | '2.4' | '2.5' | '2.6';  // 2.6 — тесак, род источника «энциклопедия» и «страница», стиль даты в шапке главы; 2.5 — выдержки по-испански и по-шведски; 2.4 — облик человека и глава державы (предложение); меняется только вместе с миграцией картриджей; 2.1 добавляет глубину эпохи, 2.2 — метку
                                          // достоверности и воздух сражения, 2.3 — уроки, пожары и архивные листы; ни одна не отнимает прежнего
   eraId: string;
   title: string;

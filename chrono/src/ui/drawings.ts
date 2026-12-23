@@ -212,7 +212,7 @@ export function weaponSvg(item: EquipmentItem, mmPerPx?: number): { svg: string;
     parts.push(`<path d="M${x1 - 70} ${y} L${x1 - 140} ${y - 18} L${x1 - 140} ${y} Z" fill="#b3262a" ${line(.6)}/><path d="M${x1 - 70} ${y} L${x1 - 140} ${y} L${x1 - 140} ${y + 18} Z" fill="#efeae0" ${line(.6)}/>`);
   } else {
     /* a blade: straight for a broadsword or a bayonet, curved for a sabre */
-    const curve = g.curve ?? (k === 'sabre' ? 0.06 : 0);
+    const curve = g.curve ?? (k === 'sabre' ? 0.06 : k === 'sidearm' ? 0.02 : 0);   // тесак: «клинок незначительной кривизны»
     const hilt = Math.min(140, (x1 - x0) * 0.16), sag = (x1 - x0) * curve;
     parts.push(`<path d="M${x0 + hilt} ${y - 4} Q${(x0 + x1) / 2} ${y - 4 + sag} ${x1} ${y + sag * 0.4 - 6} Q${(x0 + x1) / 2} ${y + 6 + sag} ${x0 + hilt} ${y + 5} Z" fill="${STEEL}" ${line(.8)}/>`);
     parts.push(`<rect x="${x0}" y="${y - 5}" width="${hilt}" height="10" rx="4" fill="${LEATHER}" ${line(.7)}/><path d="M${x0 + hilt - 4} ${y - 16} q10 16 0 32" fill="none" stroke="${BRASS}" stroke-width="3"/>`);

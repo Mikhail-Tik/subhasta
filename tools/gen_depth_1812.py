@@ -23,6 +23,7 @@ shown on the screen, a summary cut at a word to the field's length. Words, numbe
 every record keeps its provenance. Never edit the outputs by hand.
 """
 import glob, hashlib, json, os, re, runpy, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from source_kind import retype  # schema 2.6: encyclopedia and web_page
 from urllib.parse import urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -496,7 +497,7 @@ for a in M.get('arms', []):
     if a.get('numbers_ru'): r['numbers'] = cut(a['numbers_ru'], 300)
     arms.append(r)
 
-KINDS = {'musket', 'rifle', 'carbine', 'pistol', 'sabre', 'sword', 'lance', 'bayonet', 'cannon', 'unicorn', 'howitzer', 'mortar'}
+KINDS = {'musket', 'rifle', 'carbine', 'pistol', 'sabre', 'sword', 'sidearm', 'lance', 'bayonet', 'cannon', 'unicorn', 'howitzer', 'mortar'}  # sidearm (тесак) — schema 2.6
 def number(v):
     m = re.search(r'(\d+(?:[.,]\d+)?)', str(v or '').replace(' ', '').replace(' ', ''))
     return float(m.group(1).replace(',', '.')) if m else None
@@ -974,7 +975,7 @@ for sid in merged:
     if keep is not None and 'year' not in keep and 'year' in library[sid]: keep['year'] = library[sid]['year']
     del library[sid]
 log.append('one address, one record: %d copies merged' % len(merged))
-save('depth.sources.generated.json', sorted(library.values(), key=lambda s: s['id']))
+save('depth.sources.generated.json', retype(sorted(library.values(), key=lambda s: s['id'])))
 save('people.generated.json', people); save('forces.generated.json', forces); save('arms.generated.json', arms)
 save('equipment.generated.json', equipment); save('uniforms.generated.json', uniforms); save('battles.generated.json', battles)
 save('chronicle.generated.json', chronicle); save('columns.generated.json', columns)

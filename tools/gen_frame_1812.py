@@ -21,7 +21,8 @@ tile the timeline by the seconds of their scenes) and the scenes the register in
 chapter its day belongs to); the epoch's scenes of 1812 the same way), and each chapter's `fgosMarker.causeEffect`:
 the passages that lead into it. Run again at will. The grid's nodes of the register are built by tools/gen_synchrony_1812.py.
 """
-import glob, json, os, sys
+import glob, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from source_kind import retype  # schema 2.6: encyclopedia and web_page
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REG = os.path.join(ROOT, 'data', 'research', 'v54', 'frame_1812.json')
@@ -42,6 +43,26 @@ def dual_day(iso):
     if o[1] != n[1]: return '%d %s (%d %s) %d г.' % (o[2], GEN[o[1] - 1], n[2], GEN[n[1] - 1], n[0])
     return '%d (%d) %s %d г.' % (o[2], n[2], GEN[o[1] - 1], n[0])
 def span(a, b): return '%d–%d %s' % (a[2], b[2], GEN[a[1] - 1]) if a[1] == b[1] else '%d %s — %d %s' % (a[2], GEN[a[1] - 1], b[2], GEN[b[1] - 1])
+def style_of(b):
+    # schema 2.6 (F-16): an end of the header keeps both styles where its scene does — the scene's caption writes Russia's
+    # days in both styles and another country's (Paris 1789, Ulm, Jena, Madrid) in the new style alone; the header follows it
+    if b.get('precision') == 'month': return 'dual'
+    n, cap = ymd(b['date']), b['caption']
+    if dual_day(b['date']).rsplit(' ', 2)[0] in cap: return 'dual'
+    if re.search(r'(?<![\d(])%d %s(?!\s*\()' % (n[2], GEN[n[1] - 1]), cap): return 'gregorian'
+    return 'dual'
+def greg_day(iso):
+    n = ymd(iso); return '%d %s %d г.' % (n[2], GEN[n[1] - 1], n[0])
+def greg(start, end):
+    if not end or end == start: return greg_day(start)
+    a, b = ymd(start), ymd(end)
+    return '%s %d г.' % (span(a, b), a[0]) if a[0] == b[0] else '%s — %s' % (greg_day(start), greg_day(end))
+def header(first, last):
+    s, e = style_of(first), style_of(last)
+    if s == e == 'dual': return dual(first['date'], last['date']), None
+    st = {'start': s, 'end': e}
+    if s == e: return greg(first['date'], last['date']), st
+    return '%s — %s' % (dual_day(first['date']) if s == 'dual' else greg_day(first['date']), dual_day(last['date']) if e == 'dual' else greg_day(last['date'])), st
 def dual(start, end):
     if not end or end == start: return dual_day(start)
     n1, n2, o1, o2 = ymd(start), ymd(end), julian(jdn(start)), julian(jdn(end))
@@ -103,7 +124,7 @@ for c in reg['chapters']:
     beats, offs = c['beats'], offsets(c['beats'])
     x = c['exam']
     ch = {
-        'id': c['id'], 'order': 0, 'title': c['title'], 'subtitle': c['subtitle'], 'dateDisplay': dual(beats[0]['date'], beats[-1]['date']) if not shown(beats[0]) else '%s — %s' % (shown(beats[0]), shown(beats[-1]) or dual_day(beats[-1]['date'])),
+        'id': c['id'], 'order': 0, 'title': c['title'], 'subtitle': c['subtitle'], 'dateDisplay': header(beats[0], beats[-1])[0] if not shown(beats[0]) else '%s — %s' % (shown(beats[0]), shown(beats[-1]) or dual_day(beats[-1]['date'])),
         'timelineStart': 0, 'timelineEnd': 0, 'mood': c['mood'],
         'sensorySummary': {'weather': '', 'smellAndSound': '', 'colorPaletteHex': ['#07090D', '#F2ECE1', '#D4AF37']},
         'camera': beats[0]['camera'], 'vectors': [], 'narrativeBeats': [scene(b, o) for b, o in zip(beats, offs)],
@@ -116,6 +137,7 @@ for c in reg['chapters']:
                     **({'modernName': p['modern']} if p.get('modern') else {}), **({'emphasis': True} if p.get('emphasis') else {})} for p in c['places']],
     }
     if not ch['places']: del ch['places']
+    if not shown(beats[0]) and header(beats[0], beats[-1])[1]: ch['dateStyle'] = header(beats[0], beats[-1])[1]
     for i, b in enumerate(beats, 1): event(c['id'], i, b)
     made[c['part']].append(ch)
 
@@ -232,7 +254,7 @@ for sid in sorted(used):
     for k in ('year', 'url', 'host', 'note'):
         if e.get(k): rec[k] = e[k]
     lib.append(rec)
-save(os.path.join(ERA, 'sources.frame.generated.json'), lib, 1)
+save(os.path.join(ERA, 'sources.frame.generated.json'), retype(lib), 1)
 save(os.path.join(ERA, 'chronicle.frame.generated.json'), chronicle, 1)
 print('wrote %d chapters (%s), %d library records, %d chronicle events; %d chapters tile %d s of film' % (
     len(names), ', '.join(names), len(lib), len(chronicle), len(every), total))

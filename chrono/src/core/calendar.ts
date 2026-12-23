@@ -70,6 +70,16 @@ export function formatDual(start: string, end?: string, suffix: YearSuffix = ' �
   if (o1.m === o2.m && n1.m === n2.m && o1.m === n1.m) return `${o1.d}–${o2.d} (${n1.d}–${n2.d}) ${GEN[o1.m - 1]} ${n1.y}${suffix}`;
   return `${span(o1, o2)} (${span(n1, n2)}) ${n1.y}${suffix}`;
 }
+/** Which style each end of a chapter's span is written in (schema 2.6): both styles where Russia takes part, the new style alone
+    where the scene is another country's (Paris in 1789, Ulm, Jena, Madrid). */
+export interface DateStyle { start: 'dual' | 'gregorian'; end: 'dual' | 'gregorian' }
+/** A chapter's span with each end in its own style: «14 октября 1806 г. — 25 июня (7 июля) 1807 г.». */
+export function formatSpan(start: string, end: string | undefined, suffix: YearSuffix = ' г.', dual = true, style?: DateStyle): string {
+  if (!style || !dual || !end || end === start) return formatDual(start, end, suffix, dual && style?.start !== 'gregorian');
+  const a = style.start === 'dual', b = style.end === 'dual';
+  if (a === b) return formatDual(start, end, suffix, a);
+  return `${formatDualDay(start, suffix, a)} — ${formatDualDay(end, suffix, b)}`;
+}
 /** A month or a run of months, by the old style: «сентябрь — октябрь 1812 г.». */
 export function formatMonths(start: string, end?: string, suffix: YearSuffix = ' г.', dual = true): string {
   const a = dual ? oldStyle(start) : parseIso(start), b = dual ? oldStyle(end ?? start) : parseIso(end ?? start);

@@ -10,7 +10,7 @@
    it takes the screen. Nothing is typed here that is not read from the cartridge. The room is a part of its own, with its styles:
    the first frame does not wait for it (main.ts reads it on first use or when the browser is idle; roomdoor.ts answers the
    address and the pins before it comes). */
-import { formatDual, formatMonths, isoToJdn, jdnToIso } from '../core/calendar';
+import { formatDual, formatMonths, formatSpan, isoToJdn, jdnToIso } from '../core/calendar';
 import type { EraIndex } from '../core/era';
 import { type EpochRef, passagesOf, threadsOf } from '../core/epoch';
 import { SHELF_NAMES, type ShelfName } from '../core/shelves';
@@ -58,7 +58,7 @@ const FORM_NAME: Record<EvidenceForm, string> = {
   painting: 'картина', drawing: 'рисунок', portrait: 'портрет', medal: 'медальон', object: 'вещь', building: 'зал',
 };
 export const SOURCE_NAME: Record<SourceType, string> = {
-  memoir: 'Воспоминания и письма', archival_doc: 'Документ эпохи', academic_monograph: 'Исследование, справочник', fipi_codifier: 'ФИПИ',
+  memoir: 'Воспоминания и письма', archival_doc: 'Документ эпохи', academic_monograph: 'Исследование, справочник', encyclopedia: 'Энциклопедия', web_page: 'Страница музея или портала', fipi_codifier: 'ФИПИ',
   museum_catalog: 'Музей', literary_work: 'Академическое издание', state_standard: 'Программа и стандарт', map_dataset: 'Карта и данные',
 };
 export const MARK_NAME: Record<Certainty, string> = { V: 'сверено по изданию', S: 'по надёжному изданию', U: 'ещё не сверено' };
@@ -67,12 +67,12 @@ const LEVEL_NAME: Record<ForceUnit['level'], string> = {
   detachment: 'отряд', militia: 'ополчение',
 };
 const WEAPON_KIND: Record<EquipmentItem['kind'], string> = {
-  musket: 'ружьё', rifle: 'штуцер', carbine: 'карабин', pistol: 'пистолет', sabre: 'сабля', sword: 'палаш', lance: 'пика', bayonet: 'штык',
+  musket: 'ружьё', rifle: 'штуцер', carbine: 'карабин', pistol: 'пистолет', sabre: 'сабля', sword: 'палаш', sidearm: 'тесак', lance: 'пика', bayonet: 'штык',
   cannon: 'пушка', unicorn: 'единорог', howitzer: 'гаубица', mortar: 'мортира',
 };
 const WEAPON_GROUP: [string, EquipmentItem['kind'][]][] = [
   ['Артиллерия', ['cannon', 'unicorn', 'howitzer', 'mortar']], ['Огнестрельное оружие', ['musket', 'rifle', 'carbine', 'pistol']],
-  ['Холодное оружие', ['sabre', 'sword', 'lance', 'bayonet']],
+  ['Холодное оружие', ['sabre', 'sword', 'sidearm', 'lance', 'bayonet']],
 ];
 const ARM_GROUP: [string, string[]][] = [
   ['Пехота', ['infantry', 'light-infantry', 'grenadiers', 'guard']], ['Кавалерия', ['cavalry', 'heavy-cavalry', 'light-cavalry']],
@@ -908,11 +908,11 @@ export class Room {
       case 'articles': {
         this.head('Статьи и исследования', 'Что пишут учёные и музеи', 'Энциклопедия, исследования, монографии и музейные каталоги, по которым сверено всё на экране. Каждая строка открывает само издание.');
         const refs = this.references(), seen = new Set<string>();
-        const all = pkg.sources.filter((x) => (x.sourceType === 'academic_monograph' || x.sourceType === 'museum_catalog') && !seen.has(x.url ?? x.title) && !!seen.add(x.url ?? x.title));
-        const enc = (x: (typeof all)[number]): boolean => /bigenc\.ru/.test(x.url ?? '');
+        const all = pkg.sources.filter((x) => (x.sourceType === 'academic_monograph' || x.sourceType === 'encyclopedia' || x.sourceType === 'web_page' || x.sourceType === 'museum_catalog') && !seen.has(x.url ?? x.title) && !!seen.add(x.url ?? x.title));
         const groups: [string, (x: (typeof all)[number]) => boolean][] = [
-          ['Исследования и монографии', (x) => x.sourceType === 'academic_monograph' && !enc(x)],
-          ['Большая российская энциклопедия', enc],
+          ['Исследования и монографии', (x) => x.sourceType === 'academic_monograph'],
+          ['Энциклопедии', (x) => x.sourceType === 'encyclopedia'],
+          ['Страницы музеев, фондов и порталов', (x) => x.sourceType === 'web_page'],
           ['Музеи и их каталоги', (x) => x.sourceType === 'museum_catalog'],
         ];
         groups.forEach(([name, test], i) => {
@@ -1176,7 +1176,7 @@ export class Room {
     }
     const c = this.ix.chapters.find((x) => x.id === r.id), row = el('p', 'cg-r-row');
     if (!c) return row;
-    row.append(el('span', 'cg-r-date', formatDual(c.date.start, c.date.end, '', this.ix.dual)), this.action(`Глава «${c.title}»`, () => this.seekTo(c.narrativeBeats[0]?.date?.start ?? c.date.start), 'cg-a'));
+    row.append(el('span', 'cg-r-date', formatSpan(c.date.start, c.date.end, '', this.ix.dual, c.dateStyle)), this.action(`Глава «${c.title}»`, () => this.seekTo(c.narrativeBeats[0]?.date?.start ?? c.date.start), 'cg-a'));
     return row;
   }
   /** What a thing grew from and what it led to, each passage in its own words with the source it rests on; and its lines. */
@@ -1232,7 +1232,7 @@ function sectionOf(r: Route): IndexKind | 'day' | null {
 }
 const FAMILY: Record<EquipmentItem['kind'], string> = {
   cannon: 'gun', unicorn: 'gun', howitzer: 'gun', mortar: 'gun', musket: 'fire', rifle: 'fire', carbine: 'fire', pistol: 'pistol',
-  sabre: 'blade', sword: 'blade', bayonet: 'bayonet', lance: 'lance',
+  sabre: 'blade', sword: 'blade', sidearm: 'blade', bayonet: 'bayonet', lance: 'lance',
 };
 const sameFamily = (a: EquipmentItem['kind'], b: EquipmentItem['kind']): boolean => FAMILY[a] === FAMILY[b];
 const armGroup = (arm: string): string => ARM_GROUP.find(([, list]) => list.includes(arm))?.[0] ?? arm;
