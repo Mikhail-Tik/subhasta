@@ -590,6 +590,46 @@
   ]
  },
  {
+  "id": "napoleon-elchingen-josephine-1805",
+  "chapterId": "austerlitz",
+  "date": {
+   "start": "1805-10-19",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "letter",
+  "headline": "Эльхинген: Наполеон — «уничтожил австрийскую армию одними маршами»",
+  "context": "19 октября 1805 года, аббатство Эльхинген под Ульмом, за два дня до Трафальгара. Наполеон пишет Жозефине: неделю под дождём, 60 тысяч пленных, и теперь он идёт на русских.",
+  "excerpt": {
+   "text": "J’ai été, ma bonne Joséphine, plus fatigué qu’il ne le fallait. Huit jours toute la journée l’eau sur le corps et les pieds froids m’ont fait un peu de mal… J’ai rempli mon dessein; j’ai détruit l’armée autrichienne par de simples marches… Je vais me porter sur les Russes. Ils sont perdus.",
+   "lang": "fr",
+   "speaker": "Наполеон",
+   "addressee": "императрица Жозефина",
+   "translation": {
+    "text": "Я, моя добрая Жозефина, устал больше, чем следовало. Восемь дней с утра до вечера вода на теле и холодные ноги немного мне повредили… Я исполнил свой замысел: я уничтожил австрийскую армию одними маршами… Иду на русских. Они погибли.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t11",
+   "citationDetail": "№ 9393, «A l’impératrice Joséphine. Abbaye d’Elchingen, 27 vendémiaire an XIV (19 octobre 1805)», с. 336.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Эльхинген",
+   "coord": {
+    "lat": 48.4497,
+    "lng": 10.0994
+   },
+   "modernName": "Обер-Эльхинген"
+  },
+  "people": [
+   "napoleon"
+  ]
+ },
+ {
   "id": "kutuzov-braunau-ulm-1805",
   "chapterId": "austerlitz",
   "date": {
@@ -623,6 +663,44 @@
   "people": [
    "kutuzov",
    "alexander-i"
+  ]
+ },
+ {
+  "id": "napoleon-linz-traun-boats-1805",
+  "chapterId": "austerlitz",
+  "date": {
+   "start": "1805-11-05",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "bulletin",
+  "headline": "Линц: драгуны переплывают Траун в лодках",
+  "context": "5 ноября 1805 года, Линц, через 17 дней после Ульма. Бюллетень Великой армии: Мюрат гонит австрийцев и русских вниз по Дунаю к Вене, оба моста через Энс восстановлены.",
+  "excerpt": {
+   "text": "L’ennemi avait laissé dans Ebelsberg 3 ou 400 hommes pour retarder le passage de la Traun; mais les dragons du général Walther se jetèrent dans des bateaux, et, sous la protection de l’artillerie, attaquèrent avec impétuosité la ville. Le lieutenant Billaudel, du 13e régiment de dragons, a passé le premier dans une petite barque.",
+   "lang": "fr",
+   "speaker": "Наполеон",
+   "translation": {
+    "text": "Неприятель оставил в Эбельсберге 300 или 400 человек, чтобы задержать переправу через Траун; но драгуны генерала Вальтера бросились в лодки и под прикрытием артиллерии стремительно атаковали город. Лейтенант Бийодель, 13-го драгунского полка, переправился первым в маленькой лодке.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t11",
+   "citationDetail": "№ 9454, 18e Bulletin de la Grande Armée, «Linz, 14 brumaire an XIV (5 novembre 1805)», с. 379.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Линц",
+   "coord": {
+    "lat": 48.3069,
+    "lng": 14.2858
+   }
+  },
+  "people": [
+   "napoleon"
   ]
  },
  {
@@ -870,6 +948,85 @@
   ]
  },
  {
+  "id": "napoleon-schonbrunn-bravery-1805",
+  "chapterId": "austerlitz",
+  "date": {
+   "start": "1805-12-14",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "bulletin",
+  "headline": "Шёнбрунн: «помоги снять ранец и беги мстить за меня»",
+  "context": "14 декабря 1805 года, Шёнбрунн, через 12 дней после Аустерлица. Бюллетень Великой армии собирает «черты храбрости» с поля боя; с озера, где тонули русские, спустили воду и подняли сорок пушек.",
+  "excerpt": {
+   "text": "Un carabinier du 10e régiment d’infanterie légère a le bras gauche emporté par un boulet de canon: «Aide-moi, dit-il à son camarade, à ôter mon sac, et cours me venger. Je n’ai pas besoin d’autres secours.» Il met ensuite son sac sur son bras droit et marche seul vers l’ambulance.",
+   "lang": "fr",
+   "speaker": "Наполеон",
+   "translation": {
+    "text": "Карабинеру 10-го лёгкого пехотного полка ядром оторвало левую руку. «Помоги мне, — говорит он товарищу, — снять ранец, и беги мстить за меня. Мне другой помощи не нужно». Потом он вешает ранец на правую руку и один идёт к лазарету.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t11",
+   "citationDetail": "№ 9574, 36e Bulletin de la Grande Armée, «Schœnbrunn, 23 frimaire an XIV (14 décembre 1805)», с. 478–479; выдержка и об озере — с. 479.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Шёнбрунн",
+   "coord": {
+    "lat": 48.1845,
+    "lng": 16.3122
+   },
+   "modernName": "Вена"
+  },
+  "people": [
+   "napoleon"
+  ]
+ },
+ {
+  "id": "napoleon-munich-naples-1805",
+  "chapterId": "austerlitz",
+  "date": {
+   "start": "1805-12-31",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "letter",
+  "headline": "Мюнхен: Наполеон посылает брата Жозефа на Неаполь",
+  "context": "31 декабря 1805 года, Мюнхен, через пять дней после Пресбургского мира. Наполеон ждёт здесь ратификации и пишет брату Жозефу. В тот же день он сообщает, что сосватал принцу Евгению баварскую принцессу Августу.",
+  "excerpt": {
+   "text": "Mon Frère, je suis arrivé à Munich. J’y resterai quelques jours pour recevoir la ratification de la paix… Mon intention est de m’emparer du royaume de Naples. Le maréchal Masséna et le général Saint-Cyr sont en marche avec deux corps d’armée sur ce royaume. Je vous ai nommé mon lieutenant commandant en chef l’armée de Naples.",
+   "lang": "fr",
+   "speaker": "Наполеон",
+   "addressee": "Жозеф Бонапарт",
+   "translation": {
+    "text": "Брат мой, я прибыл в Мюнхен. Пробуду здесь несколько дней, чтобы получить ратификацию мира… Я намерен завладеть Неаполитанским королевством. Маршал Массена и генерал Сен-Сир идут на это королевство с двумя корпусами. Я назначил вас своим наместником, главнокомандующим Неаполитанской армией.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t11",
+   "citationDetail": "№ 9633, «Au prince Joseph. Munich, 10 nivôse an XIV (31 décembre 1805)», с. 519; о браке принца Евгения — № 9634, с. 519, и № 9636, с. 520.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Мюнхен",
+   "coord": {
+    "lat": 48.1374,
+    "lng": 11.5755
+   }
+  },
+  "people": [
+   "napoleon",
+   "eugene"
+  ]
+ },
+ {
   "id": "boulogne-rockets-1806",
   "chapterId": "tilsit",
   "date": {
@@ -906,6 +1063,44 @@
   }
  },
  {
+  "id": "napoleon-frederick-tomb-1806",
+  "chapterId": "tilsit",
+  "date": {
+   "start": "1806-10-26",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "bulletin",
+  "headline": "Потсдам: Наполеон у гроба Фридриха Великого",
+  "context": "26 октября 1806 года, Потсдам, через 12 дней после Йены. Бюллетень Великой армии: Наполеон смотрит гвардию и спускается к гробу Фридриха Великого, а шпагу короля отправляет в парижский Дом инвалидов.",
+  "excerpt": {
+   "text": "L’Empereur a été voir le tombeau du grand Frédéric. Les restes de ce grand homme sont enfermés dans un cercueil de bois recouvert en cuivre, placé dans un caveau sans ornements, sans trophées… L’Empereur a fait présent à l’hôtel des Invalides de Paris de l’épée de Frédéric, de son cordon de l’Aigle Noir, de sa ceinture de général",
+   "lang": "fr",
+   "speaker": "Наполеон",
+   "translation": {
+    "text": "Император ходил смотреть гробницу великого Фридриха. Останки этого великого человека лежат в деревянном гробу, обитом медью, в склепе без украшений, без трофеев… Император подарил парижскому Дому инвалидов шпагу Фридриха, его ленту Чёрного орла, его генеральский пояс",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t13",
+   "citationDetail": "№ 11094, 18e Bulletin de la Grande Armée, «Potsdam, 26 octobre 1806», с. 420.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Потсдам",
+   "coord": {
+    "lat": 52.3906,
+    "lng": 13.0645
+   }
+  },
+  "people": [
+   "napoleon"
+  ]
+ },
+ {
   "id": "eternal-war-coachmen-1806",
   "chapterId": "tilsit",
   "date": {
@@ -939,6 +1134,87 @@
     "lng": -0.1278
    }
   }
+ },
+ {
+  "id": "napoleon-posen-warsaw-1806",
+  "chapterId": "tilsit",
+  "date": {
+   "start": "1806-11-28",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "bulletin",
+  "headline": "Позен: Наполеон принимает поляков, Мюрат входит в Варшаву",
+  "context": "28 ноября 1806 года, Позен, через неделю после Берлинского декрета. Бюллетень Великой армии: Наполеон уехал из Берлина в Польшу, а Мюрат, великий герцог Бергский, вошёл в Варшаву, которую оставил Беннигсен.",
+  "excerpt": {
+   "text": "L’Empereur est parti de Berlin le 25, à deux heures du matin… et à Posen le 27, à dix heures du soir. Le lendemain, Sa Majesté a reçu les différents ordres des Polonais. … Le grand-duc de Berg… est entré à Varsovie. Le général russe Bennigsen, qui avait occupé la ville avant l’approche des Français, l’a évacuée",
+   "lang": "fr",
+   "speaker": "Наполеон",
+   "translation": {
+    "text": "Император выехал из Берлина 25-го, в два часа ночи… и прибыл в Позен 27-го, в десять вечера. Назавтра Его Величество принял разные сословия поляков. … Великий герцог Бергский… вступил в Варшаву. Русский генерал Беннигсен, занимавший город до подхода французов, оставил его",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t13",
+   "citationDetail": "№ 11317, 35e Bulletin de la Grande Armée, «Posen, 28 novembre 1806», с. 579.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Позен",
+   "coord": {
+    "lat": 52.4064,
+    "lng": 16.9252
+   },
+   "modernName": "Познань"
+  },
+  "people": [
+   "napoleon",
+   "murat",
+   "bennigsen"
+  ]
+ },
+ {
+  "id": "napoleon-golymin-porte-1806",
+  "chapterId": "tilsit",
+  "date": {
+   "start": "1806-12-29",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "letter",
+  "headline": "Голымин: Наполеон — война Порты с Россией идёт всерьёз",
+  "context": "29 декабря 1806 года, Голымин. В пять утра Наполеон пишет жене из «дрянного сарая»: русские разбиты, но «грязь по колено». В тот же день — архиканцлеру Камбасересу в Париж.",
+  "excerpt": {
+   "text": "Mon Cousin, vous verrez par les bulletins les brillants succès que nous avons obtenus sur l’armée russe. … Je crois la campagne finie. L’ennemi a mis entre nous des marais et des déserts. Je vais prendre mes quartiers d’hiver. La guerre entre la Porte et la Russie a pris un caractère très-régulier.",
+   "lang": "fr",
+   "speaker": "Наполеон",
+   "addressee": "Ж.-Ж. Р. де Камбасерес",
+   "translation": {
+    "text": "Любезный брат, из бюллетеней вы увидите, каких блестящих успехов мы добились над русской армией. … Думаю, кампания окончена. Неприятель поставил между нами болота и пустыни. Я ухожу на зимние квартиры. Война Порты с Россией приняла вполне правильный ход.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t14",
+   "citationDetail": "№ 11518, «A M. Cambacérès. Golymin, 29 décembre 1806», с. 120; письмо императрице того же утра — № 11517, с. 120.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Голымин",
+   "coord": {
+    "lat": 52.8128,
+    "lng": 20.8689
+   },
+   "modernName": "Голымин-Осьродек"
+  },
+  "people": [
+   "napoleon"
+  ]
  },
  {
   "id": "c10-order-in-council-1807-01-07",
@@ -1010,6 +1286,46 @@
     "lng": -0.1278
    }
   }
+ },
+ {
+  "id": "napoleon-osterode-bal-masque-1807",
+  "chapterId": "tilsit",
+  "date": {
+   "start": "1807-02-23",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "letter",
+  "headline": "Остероде: Наполеон рад, что в Париже ездят на маскарады",
+  "context": "23 февраля 1807 года, Остероде, через две недели после Эйлау. Ставка со вчерашнего дня здесь, армия на зимних квартирах. Жене Наполеон пишет: «я в походе уже месяц, погода ужасная», а архиканцлеру — две строки.",
+  "excerpt": {
+   "text": "Mon Cousin, j’ai reçu vos lettres des 7, 8 et 11 février. J’ai vu avec plaisir que vous vous amusez à Paris, que vous allez au bal masqué.",
+   "lang": "fr",
+   "speaker": "Наполеон",
+   "addressee": "Ж.-Ж. Р. де Камбасерес",
+   "translation": {
+    "text": "Любезный брат, я получил ваши письма от 7, 8 и 11 февраля. С удовольствием увидел, что вы развлекаетесь в Париже, что ездите на бал-маскарад.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t14",
+   "citationDetail": "№ 11859, «A M. Cambacérès. Osterode, 23 février 1807», с. 325; о ставке в Остероде — № 11857, с. 325; письмо императрице того же дня — № 11858, с. 325.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Остероде",
+   "coord": {
+    "lat": 53.6981,
+    "lng": 19.9645
+   },
+   "modernName": "Оструда"
+  },
+  "people": [
+   "napoleon"
+  ]
  },
  {
   "id": "davydov-1812-at-tilsit",
@@ -1108,6 +1424,46 @@
     "lng": 21.888
    },
    "modernName": "Советск"
+  },
+  "people": [
+   "napoleon",
+   "alexander-i"
+  ]
+ },
+ {
+  "id": "napoleon-konigsberg-tilsit-1807",
+  "chapterId": "tilsit",
+  "date": {
+   "start": "1807-07-12",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "bulletin",
+  "headline": "Кёнигсберг: «двадцать дней в Тильзите, на одной улице»",
+  "context": "12 июля 1807 года, Кёнигсберг. Бюллетень Великой армии: императоры расстались в Тильзите 9 июля; Наполеон приехал сюда в четыре утра 10-го, осмотрел порт с гвардейскими моряками и назавтра едет в Дрезден.",
+  "excerpt": {
+   "text": "Les empereurs de France et de Russie, après avoir séjourné pendant vingt jours à Tilsit, où les deux maisons impériales, situées dans la même rue, étaient à peu de distance l’une de l’autre, se sont séparés le 9, à trois heures après midi, en se donnant les plus grandes marques d’amitié.",
+   "lang": "fr",
+   "speaker": "Наполеон",
+   "translation": {
+    "text": "Императоры Франции и России, пробыв двадцать дней в Тильзите, где оба императорских дома стояли на одной улице, неподалёку друг от друга, расстались 9-го, в три часа пополудни, выказав друг другу величайшие знаки дружбы.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t15",
+   "citationDetail": "№ 12899, 87e Bulletin de la Grande Armée, «Kœnigsberg, 12 juillet 1807», с. 415.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Кёнигсберг",
+   "coord": {
+    "lat": 54.7104,
+    "lng": 20.4522
+   },
+   "modernName": "Калининград"
   },
   "people": [
    "napoleon",

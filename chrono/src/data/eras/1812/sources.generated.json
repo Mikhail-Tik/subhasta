@@ -999,6 +999,33 @@
   "host": "facsimile"
  },
  {
+  "id": "napoleon-corr-t13",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Наполеон I",
+  "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 13. Paris: H. Plon; J. Dumaine, 1863",
+  "year": 1863,
+  "url": "https://archive.org/details/correspondanced13napo",
+  "host": "facsimile"
+ },
+ {
+  "id": "napoleon-corr-t14",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Наполеон I",
+  "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 14. Paris: H. Plon; J. Dumaine, 1863",
+  "year": 1863,
+  "url": "https://archive.org/details/correspondancede14napouoft",
+  "host": "facsimile"
+ },
+ {
+  "id": "napoleon-corr-t15",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Наполеон I",
+  "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 15. Paris: H. Plon; J. Dumaine, 1864",
+  "year": 1864,
+  "url": "https://archive.org/details/correspondancede15napouoft",
+  "host": "facsimile"
+ },
+ {
   "id": "napoleon-corr-t22",
   "sourceType": "archival_doc",
   "authorOrInstitution": "Наполеон I",
