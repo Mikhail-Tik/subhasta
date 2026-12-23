@@ -18,6 +18,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v182 (24 Dec 2026): ChronoGlobe — lane P: faces ready for lane R's new scenes** (Claude, «Портреты»; code `67b8432c`, `b91a6565`, docs `464940a9`).
+  Six records in `room/likeness.ts` for the scenes on lane R's branches: Count Czernin at Brest-Litovsk (Bain, 1917); Witte, Baron Rosen, Komura and Takahira at
+  Portsmouth (the envoys' postcard of 1905 and photographs, Library of Congress); Grand Duke Nikolai Nikolaevich at the Winter Palace in 1914 (LoC, 1914). They take
+  effect when those scenes reach main. No free photograph found for Joffe, Hoffmann, Chernov, Krupskaya. Checks: tsc clean, vitest 1728 passed, pack ok, walk clean.
 - **v181 (23 Dec 2026): ChronoGlobe — L-49, the ground of a 1:1 scene goes on into the haze** (codex-opus; code `ca08e381`, docs `cee51214`).
   In flight the Apothecary of 1755, Lomonosov's laboratory, the Smolny and the Winter Palace stood on a slab in the void: `apronOf` (`room/land.ts`)
   continued only turf and earth and only a sheet of 180 m. It now continues snow and paving too, from a court of 45 m, in the sheet's own wash, and
