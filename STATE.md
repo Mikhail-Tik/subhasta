@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v157 (23 Dec 2026): ChronoGlobe — L-45, the streets of Petersburg live** (codex-opus; code `bf545e5d`, docs `ebd02b4d`).
+  Only Moscow had a record of its street. `data/research/v59/petersburg_life.json` gives Petersburg its own days (Adams, de Staël) and the types of the same
+  sheets (Atkinson and Walker), without what a source tells of Moscow alone (`omit`); `tools/gen_life_1812.py` writes both. `field3d/life.ts`: a phase
+  `winter` (no summer cart, the seller of sbiten); a plan that names no street has its quarters' fronts for streets, with lantern posts, the carts out on the
+  roadway (`Lane.road`). `tools/plan_petersburg.py`: the paving reaches the houses (the sheet's ink was read as grass). Moscow's people are the same.
+  `tests/life.test.ts`; pictures `audit/2026-12-22/img/l45-*.jpg`. Checks: tsc, vitest, pack, walk clean.
 - **v156 — 23 Dec 2026: the relief round seven new places** (claude-code; D-32; code 5c699dbf, docs e4929767). The prologue and epilogue scenes of N-40 and N-43 come down to Bunzlau, Pleswitz, Wahlstatt on the Katzbach, Basel, Fère-Champenoise, Copenhagen and Lisbon at the Tagus; their names are in `data/globe/places-epoch.json`, and `tools/globe_fine.py --levels 5,6 --missing` cut 24 tiles of level 5 and 38 of level 6 round them (the website's relief; the preview's globe is unchanged). Tests 1420.
 - **v155 (23 Dec 2026): ChronoGlobe — L-44, the Senate square of 1825 stands in winter** (codex-opus; code `b36561b1`, docs `f4339c0d`).
   The Neva was the summer water tinted blue, and it moved; the trees were in leaf and the square untouched white. The river, the trees and the ground now
