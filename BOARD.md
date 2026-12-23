@@ -716,9 +716,9 @@
 - accept: на зимних датах у арки — зимняя одежда и торг по записи (Аткинсон, лист о сбитне уже в базе) или эта сцена утра показана только
   летом; карточка не противоречит картине. Ничего не убрано на летних датах.
 
-### B-49 P2 Ещё вещи в руки в Тарутине, Малоярославце и Филях; по второму месту — бивак у костра
+### B-51 P2 Ещё вещи в руки в Тарутине, Малоярославце и Филях; по второму месту — бивак у костра
 - status: in progress
-- owner: claude-immersion · branch claude/B-49-bivouac · 2026-12-23 UTC
+- owner: claude-immersion · branch claude/B-51-bivouac · 2026-12-23 UTC
 - files: `chrono/src/data/eras/timemachine/{tarutino,maloyaroslavets,fili}-1812.ts`, `chrono/src/field3d/room/shapes/{tarutino,maloyaroslavets,fili}.ts`,
   `chrono/tests/kept.json`, `chrono/tests/floor/floor.json`
 - evidence: в Тарутине и Малоярославце по 10 вещей на одно место — предел проверки (10 на место); сверены Глинка, с. 87 (9 октября,
