@@ -141,6 +141,11 @@ const KAFTAN: [number, number, number] = [0x7d786a, 0x6e695e, 0x8a3a2a];
 const ARMYAK: [number, number, number] = [0x6a5a48, 0x5e5448, 0x7a3a2a];
 const TULUP: [number, number, number] = [0x9a8466, 0x6e695e, 0x6a4a2a];
 
+/* B-41: what each officer and each man at the far fires is doing (ours) */
+const OFFICER_WHO = ['Офицер главной квартиры слушает Кутузова: с французами — только «о дожде и погоде».', 'Генерал кивает, запоминая наказ главнокомандующего.', 'Офицер оглядывается на дорогу, откуда ждут французского посланца.'];
+const MILITIA_WHO = ['Ополченец в сером кафтане греется у огня.', 'Ополченец сидит у костра, медный крест на шапке блестит в огне.', 'Ополченец в полушубке подбрасывает в огонь дрова.', 'Ополченец сидит, завернувшись в полушубок: их выдали в лагере.'];
+const SOLDIER_WHO = ['Солдат варит кашу с мясом: так велено по всей армии.', 'Солдат сидит у огня: армии велено разложить множество огней.', 'Солдат стоит у костра с котелком в руке.', 'Солдат сушит у огня отсыревшую шинель.'];
+
 export const tarutino1812: RoomScene = {
   schemaVersion: '2.17',
   id: 'tarutino-1812',
@@ -391,7 +396,7 @@ export const tarutino1812: RoomScene = {
     ...([[3.2, 13.6], [2.4, 12.0], [4.0, 14.6]] as [number, number][]).map(([x, z], i) => ({
       id: `officer-${i + 1}`, space: 'street', dress: 'general-1812' as const, pose: (i === 1 ? 'talk' : 'stand') as 'talk' | 'stand', at: [x, z] as [number, number],
       turn: facing([x, z], [5.3, 11.6]), height: 1.72 + i * 0.04,
-      note: ours('Генералы и офицеры главной квартиры слушают Кутузова.', GENERAL + 'Кто был среди «окружавших его», источник не называет.', GENERAL_AT(), MD('77')) })),
+      note: ours(OFFICER_WHO[i]!, GENERAL + 'Кто был среди «окружавших его», источник не называет; чем занят каждый — наше допущение. Слова Кутузова — Михайловский-Данилевский, ч. 3, с. 77.', GENERAL_AT(), MD('77')) })),
     ...([[6.4, 3.2], [6.4, 13.4]] as [number, number][]).map(([x, z], i) => ({
       id: `sentry-${i + 1}`, space: 'street', dress: 'grenadier-1812' as const, pose: 'stand' as const, at: [x, z] as [number, number], turn: 270 + (i ? 6 : -4), height: 1.76,
       note: ours('Часовые у избы главнокомандующего.', SOLDIER + 'Часовые у дверей фельдмаршала — у Михайловского-Данилевского (ч. 3, с. 127); их места наши.', SOLDIER_AT(), MD('127')) })),
@@ -427,7 +432,7 @@ export const tarutino1812: RoomScene = {
       return { id: `camp-${g + 1}-${k + 1}`, space: 'street', dress: (g ? 'grenadier-1812' : 'militia-1812') as 'grenadier-1812' | 'militia-1812',
         pose: (k % 2 ? 'sit' : 'stand') as 'sit' | 'stand', at: [x, z] as [number, number], turn: facing([x, z], [cx, cz]), height: 1.66 + k * 0.03,
         ...(g === 0 ? { palette: k === 2 ? TULUP : KAFTAN } : {}),
-        note: ours(g ? 'Солдаты у бивачного огня.' : 'Ополченцы у бивачного огня.', g ? SOLDIER : MILITIA, g ? SOLDIER_AT() : MILITIA_AT()) };
+        note: ours(g ? SOLDIER_WHO[k]! : MILITIA_WHO[k]!, (g ? SOLDIER : MILITIA) + ' Чем занят каждый у огня — наше допущение; «Армии велено было разложить множество огней… варить кашу с мясом» — Михайловский-Данилевский, ч. 3, с. 76—77; «Людей снабдили сапогами, валенками, полушубками» — там же, с. 125.', (g ? SOLDIER_AT() : MILITIA_AT()), MD('76'), MD('125')) };
     })),
   ],
   gaps: [

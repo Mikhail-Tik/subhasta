@@ -104,6 +104,9 @@ const fabric: FabricPart[] = [
 
 const CABIN = 'cabin', DECK = 'deck', QUAY = 'quay';
 
+/* B-41: the four men at the capstan, each with his own line (ours, after the list of the crew) */
+const CAPSTAN_WHO = ['Матрос налегает на вымбовку шпиля: выбирают якорный канат.', 'Матрос шагает по кругу у шпиля, упираясь в вымбовку.', 'Матрос, один из тридцати охотников «Надежды», на вымбовке шпиля.', 'Матрос у шпиля в новой одежде, заказанной для команды в Англии.'];
+
 export const kronstadt1803: RoomScene = {
   schemaVersion: '2.17',
   id: 'kronstadt-1803',
@@ -310,7 +313,7 @@ export const kronstadt1803: RoomScene = {
     ...[[2.0, -4.6, 0], [-2.0, -4.6, 180], [0, -2.6, 90], [0, -6.6, 270]].map(([x, z, turn], i) => ({
       id: `capstan-${i + 1}`, space: DECK, dress: 'sailor-19c' as const, pose: 'work' as const, at: [x!, z!] as [number, number], turn: turn!,
       palette: [0x2e3a4c, 0xe4dccb, 0x7a2e26] as [number, number, number], height: 1.66 + 0.03 * (i % 3),
-      note: ours('Матрос на вымбовке шпиля.', 'Матросов на «Надежде» тридцать, молодые охотники (с. 18); одежду для них заказывали в Англии (с. 18). Облик — по типу.', K('18')) })),
+      note: ours(CAPSTAN_WHO[i]!, 'Матросов на «Надежде» тридцать, молодые охотники (с. 18); одежду для них заказывали в Англии (с. 18). Облик — по типу.', K('18')) })),
     { id: 'porter-deck', space: DECK, dress: 'sailor-19c', pose: 'carry', at: [-2.3, 8.0], path: [[-2.3, 8.0], [-2.3, 2.2], [-1.4, 2.3]], height: 1.7,
       note: ours('Матрос несёт ящик к люку.', 'Грузы компании и подарки для Японии пришли, когда корабли уже стояли на рейде (с. 20).', K('20')) },
     { id: 'rower-1', space: DECK, dress: 'sailor-19c', pose: 'row', at: [5.25, -1.4], turn: 0, depth: 2.25, height: 1.68,
