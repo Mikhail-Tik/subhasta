@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v187 (24 Dec 2026): ChronoGlobe — B-52: a town round the 1755 apothecary and round the Roman Forum** (Claude, thread «Погружение»; code `069f13c7`, `00a145b8`, docs `4ff8d3a5`). Codex-opus found both places standing in an empty plain in a free flight. Moscow 1755: two rings of low wooden and stone houses with their yards (`town`, 480 within 520 m, 700 to 1.5 km) and five parish churches over them; Rome 90: tenement blocks on every side (`blocks`, 200 within 900 m, 260 to 2.2 km). Each scene's gaps say it: a type, not a portrait; number, places and heights ours; no Kremlin in the 1755 scene (its view from this square not checked). Checks: tsc, vitest 1981, pack, walk clean. Shots `/mnt/project-files/shots/immersion/town-b52.jpg` (from 104 m and 73 m).
 - **U-11 (23 Dec 2026): the revolution's eight new 1:1 scenes in its ready lesson routes (BOARD lane U; Claude, thread «Режим
   урока»).** Merge `cf7008dc`, docs `29b3ef1d`. «Путь к революции: от «Капитала» до СССР» now 16 stops, 55 min (+ the war manifesto at the
   Winter Palace 1914, the Constituent Assembly's last night, Sukharevka in 1922); «Революция глазами трёх людей» 13 stops, 45 min

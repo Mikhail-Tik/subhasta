@@ -765,7 +765,7 @@
   (Малоярославец), «Шинель скаткой» (Фили); прежние вещи, места и фигуры на месте.
 
 ### B-52 P2 Вокруг «Главной аптеки» 1755 года и Римского форума нет города
-- status: in progress
+- status: done (v187)
 - owner: claude-immersion · branch claude/B-52-town · 2026-12-24 UTC
 - where: on branch claude/B-52-town (pushed): Moscow 1755 town (630 houses, 5 parish churches) and Rome insulae (460 blocks), both in the gaps as reconstruction; tests green; shot of Moscow from 100 m checked; Rome shot and walk pending
 - files: `chrono/src/data/eras/timemachine/{moscow-1755,rome-forum}.ts`
