@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v185 (23 Dec 2026): ChronoGlobe — L-3, the weather of the 1:1 scenes; room schema 2.18** (codex-opus; code `e76a42a8`, `de2b71d4`, docs `cbee371d`).
+  Schema approved by the project's author on 23 Dec: optional `weather` (cloud cover, rain/snow/rime, mist, wind, lying snow, a sourced line) and the
+  `rain` sound. `ROOM_SCHEMA_READS` keeps 2.17 scenes valid as they stand. Engine: `room/weather.ts` — grey light by the fields' own table, rain and
+  snow round the eye in one draw and never under a roof, wet ground with pools, wind by its bearing and strength. Twenty scenes carry their weather: the
+  Petrovsky palace in Labaume's rain, the Narva gate in frost and sun (its snowfall contradicted three sources and is now a glitter of rime), Kronstadt
+  with Krusenstern's wind. «Источник +» has a line «Погода», which says so when no record exists. Tests `room-weather.test.ts`; pictures
+  `audit/2026-12-22/img/l3-before.jpg`, `l3-after.jpg`. Checks: tsc, vitest, pack, walk clean. Open: L-50 (fields and globe), B-53 (other scenes).
 - **23 Dec 2026: ChronoGlobe — place names on the globe read over its lines (board A-19, lane A, Claude; code `0e696101`, docs `00e8dd65`).**
   `ui/styles/depth.css`: a soft dark ground under the words of an event's place and a scene's gold place name, so an army's line or a
   link's arc passes under them (revolution film «Октябрь» at 390 and 1920). Tests 1754, walk clean.
