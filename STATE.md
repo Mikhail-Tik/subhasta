@@ -18,6 +18,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **23 Dec 2026: ChronoGlobe — the scene's gold place name leads on (board A-9, lane A, Claude; code `3aa51073`, docs `24009433`).**
+  A touch on the gold name of the scene's place goes into the 1:1 place of the same spot and years (a time-machine scene or a measured
+  ground within 25 km and five years: «Тарутино» → «Тарутинский лагерь»), else opens the day's documents; the title under the pointer
+  says where. `ui/here.ts`, `tests/here-goes.test.ts`. With it, A-7 by rule one: an old line's arrowhead and front only dim (`8d568b8a`).
 - **v149 (23 Dec 2026): ChronoGlobe — L-41, the snow of the globe lies along the ranges** (codex-opus; code `bbca7656`, docs `f80efaf3`). White rings lay about the
   Carpathians and near Bucharest in December 1806: the noise that tears the snow's edge shifted a place's latitude by up to three degrees, and a range half
   a degree wide was found along the noise's own contours. The noise is now added to the cold of the place (`core/season.ts` `snowCover(…, torn, rough)`),
