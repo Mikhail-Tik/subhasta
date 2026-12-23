@@ -6,72 +6,12 @@
    horse has dark points, a blaze or white socks goes by its place. Anatomy after the common proportions of a riding horse (the head a
    little under 0.6 m, the leg to the elbow half the height); the breeds of 1812 are not told apart. */
 import * as THREE from 'three';
+import { along, field, loop as round, reach, rings, slope, step, type V3, type Volume } from '../shared/form';
+import { BACK, BODY, CREST, FACE, FORE, FORELEG, FRONT, HEAD, HINDLEG, HOOFS, LEG, NAPE, SPINE, TAIL, WHOLE } from '../shared/horseform';
 
-type V3 = readonly [number, number, number];
-/** a volume: a tapering limb from `a` to `b`, or an egg about `a` with the half-axes `e`; `k` — how softly it runs into the rest */
-interface Volume { a: V3; b?: V3; r0?: number; r1?: number; flat?: number; e?: V3; k: number }
-const limb = (a: V3, b: V3, r0: number, r1: number, k = 0.05, flat = 1): Volume => ({ a, b, r0, r1, k, flat });
-const egg = (a: V3, e: V3, k = 0.07): Volume => ({ a, e, k });
-
-/* x is the distance from the middle: both sides are one */
-const TRUNK: Volume[] = [
-  egg([0, 1.17, -0.16], [0.262, 0.325, 0.5], 0.09), egg([0, 1.145, 0.24], [0.268, 0.285, 0.42], 0.09),
-  limb([0, 1.45, -0.44], [0, 1.37, -0.08], 0.07, 0.075, 0.08), limb([0, 1.36, -0.05], [0, 1.4, 0.48], 0.085, 0.11, 0.08),
-  egg([0.085, 1.27, 0.57], [0.165, 0.225, 0.29], 0.07), egg([0.18, 1.355, 0.44], [0.05, 0.05, 0.07], 0.06),
-  egg([0, 1.12, -0.56], [0.2, 0.25, 0.2], 0.07), egg([0.085, 1.11, -0.67], [0.085, 0.14, 0.08], 0.07),
-  limb([0.115, 1.4, -0.42], [0.185, 1.1, -0.62], 0.07, 0.085, 0.05, 0.8), limb([0.185, 1.08, -0.62], [0.17, 0.96, -0.46], 0.082, 0.075, 0.05),
-  limb([0.13, 1.08, 0.24], [0.15, 0.965, 0.4], 0.09, 0.06, 0.07, 0.8),
-];
-const THIGH: Volume[] = [
-  limb([0.135, 1.2, 0.56], [0.165, 0.87, 0.48], 0.185, 0.1, 0.06, 0.72), limb([0.095, 1.24, 0.77], [0.135, 0.9, 0.7], 0.12, 0.075, 0.05, 0.85),
-];
-const NECK: Volume[] = [
-  limb([0, 1.26, -0.6], [0, 1.5, -0.82], 0.235, 0.165, 0.07, 0.62), limb([0, 1.5, -0.82], [0, 1.77, -1.0], 0.165, 0.105, 0.05, 0.6),
-  limb([0, 1.41, -0.56], [0, 1.82, -0.97], 0.068, 0.055, 0.06, 0.7),
-];
-const HEAD: Volume[] = [
-  egg([0, 1.8, -1.06], [0.082, 0.095, 0.11], 0.04), egg([0.042, 1.685, -1.085], [0.038, 0.095, 0.095], 0.035),
-  limb([0, 1.77, -1.15], [0, 1.47, -1.375], 0.078, 0.05, 0.035, 0.82), limb([0, 1.63, -1.13], [0, 1.41, -1.335], 0.058, 0.036, 0.035, 0.8),
-  egg([0, 1.43, -1.39], [0.053, 0.058, 0.062], 0.03), egg([0, 1.378, -1.352], [0.03, 0.024, 0.032], 0.02),
-  egg([0.066, 1.762, -1.165], [0.026, 0.03, 0.036], 0.02), limb([0.052, 1.7, -1.215], [0.036, 1.58, -1.3], 0.016, 0.012, 0.025), egg([0.036, 1.435, -1.43], [0.018, 0.024, 0.02], 0.015),
-];
-const FORE: Volume[] = [
-  limb([0.17, 0.98, -0.48], [0.158, 0.56, -0.5], 0.082, 0.044, 0.04, 0.86), egg([0.155, 0.495, -0.507], [0.043, 0.06, 0.05], 0.03),
-  limb([0.154, 0.46, -0.505], [0.15, 0.19, -0.5], 0.031, 0.028, 0.02), limb([0.153, 0.47, -0.475], [0.15, 0.19, -0.472], 0.019, 0.019, 0.02),
-  egg([0.15, 0.163, -0.492], [0.038, 0.043, 0.046], 0.025), limb([0.15, 0.14, -0.5], [0.15, 0.07, -0.548], 0.032, 0.039, 0.025),
-];
-const HIND: Volume[] = [
-  limb([0.165, 0.9, 0.5], [0.15, 0.63, 0.735], 0.105, 0.046, 0.05, 0.78), egg([0.15, 0.585, 0.765], [0.039, 0.07, 0.055], 0.03), limb([0.15, 0.78, 0.74], [0.15, 0.625, 0.81], 0.02, 0.026, 0.03),
-  limb([0.15, 0.56, 0.765], [0.146, 0.19, 0.71], 0.036, 0.031, 0.025), limb([0.15, 0.56, 0.802], [0.146, 0.19, 0.74], 0.018, 0.019, 0.02),
-  egg([0.146, 0.163, 0.716], [0.039, 0.044, 0.047], 0.025), limb([0.146, 0.14, 0.705], [0.146, 0.07, 0.655], 0.033, 0.04, 0.025),
-];
-
-/** how far the point is from the form, less than nothing inside it */
-function field(list: readonly Volume[], x: number, y: number, z: number): number {
-  let d = 9; x = Math.abs(x);
-  for (const v of list) {
-    let q: number;
-    if (v.e) {
-      const px = (x - v.a[0]) / v.e[0], py = (y - v.a[1]) / v.e[1], pz = (z - v.a[2]) / v.e[2], n = Math.sqrt(px * px + py * py + pz * pz), gx = px / v.e[0], gy = py / v.e[1], gz = pz / v.e[2];
-      q = n < 1e-6 ? -Math.min(...v.e) : (n * (n - 1)) / Math.sqrt(gx * gx + gy * gy + gz * gz);
-    } else {
-      const b = v.b!, f = v.flat!, bx = (b[0] - v.a[0]) / f, by = b[1] - v.a[1], bz = b[2] - v.a[2], px = (x - v.a[0]) / f, py = y - v.a[1], pz = z - v.a[2];
-      const t = Math.min(1, Math.max(0, (px * bx + py * by + pz * bz) / (bx * bx + by * by + bz * bz)));
-      const cx = px - bx * t, cy = py - by * t, cz = pz - bz * t;
-      q = Math.sqrt(cx * cx + cy * cy + cz * cz) - (v.r0! + (v.r1! - v.r0!) * t);
-    }
-    const h = Math.max(0, v.k - Math.abs(d - q)) / v.k;
-    d = Math.min(d, q) - h * h * v.k * 0.25;
-  }
-  return d;
-}
-
-const BODY = [...TRUNK, ...NECK], LEG = [...THIGH, ...HIND], FRONT = [...TRUNK, ...FORE], BACK = [...TRUNK, ...LEG], WHOLE = [...BODY, ...THIGH, FORE[0]!], NAPE = [...HEAD, ...NECK];
 /** what a vertex is: the coat, the hair of the mane and the tail, a hoof, leather, an eye, an ear */
 export const PART = { coat: 0, hair: 1, hoof: 2, leather: 3, eye: 4, ear: 5 } as const;
 const COAT = new THREE.Color(0xf2efe9), MUZZLE = new THREE.Color(0x574a42), HAIR = new THREE.Color(0x3a302a), HOOF = new THREE.Color(0x3a332c), STRAP = new THREE.Color(0x3a2a1e), EYE = new THREE.Color(0x120d0a);
-const step = (a: number, b: number, x: number): number => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-
 class Skin {
   readonly pos: number[] = []; readonly nrm: number[] = []; readonly col: number[] = []; readonly part: number[] = []; readonly idx: number[] = [];
   put(p: V3, n: V3, c: THREE.Color, part: number, u = 0, v = 0, shade = 1): number {
@@ -87,54 +27,15 @@ class Skin {
   }
 }
 
-/** a point of a smooth line through the given ones, and its direction (both in the plane of x = const) */
-function along(line: readonly V3[], t: number): { p: V3; y: number; z: number } {
-  const s = Math.min(line.length - 1.0001, Math.max(0, t * (line.length - 1))), i = Math.floor(s), f = s - i;
-  const P = (k: number): V3 => line[Math.min(line.length - 1, Math.max(0, k))]!, [a, b, c, d] = [P(i - 1), P(i), P(i + 1), P(i + 2)];
-  const at = (k: 0 | 1 | 2): number => 0.5 * (2 * b[k] + (c[k] - a[k]) * f + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * f * f + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * f ** 3);
-  const go = (k: 1 | 2): number => 0.5 * (c[k] - a[k] + 2 * (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * f + 3 * (3 * b[k] - a[k] - 3 * c[k] + d[k]) * f * f);
-  const y = go(1), z = go(2), n = Math.hypot(y, z) || 1;
-  return { p: [at(0), at(1), at(2)], y: y / n, z: z / n };
-}
-/** from inside the form outwards until its surface, at most `far` */
-function reach(list: readonly Volume[], p: V3, dx: number, dy: number, dz: number, far: number): number {
-  let t = 0;
-  for (let i = 0; i < 40; i++) {
-    const d = field(list, p[0] + dx * t, p[1] + dy * t, p[2] + dz * t);
-    if (d > -0.0008) break;
-    t += Math.max(0.001, -d * 0.85);
-    if (t > far) return far;
-  }
-  return t;
-}
-function slope(list: readonly Volume[], x: number, y: number, z: number): V3 {
-  const e = 0.007, gx = field(list, x + e, y, z) - field(list, x - e, y, z), gy = field(list, x, y + e, z) - field(list, x, y - e, z), gz = field(list, x, y, z + e) - field(list, x, y, z - e), n = Math.hypot(gx, gy, gz) || 1;
-  return [gx / n, gy / n, gz / n];
-}
-
-/** the skin of the form about an axis: rings of `seg` points square to it, and at an end where it is `round` a fan of rings that closes over it.
- *  An axis in the middle plane is laid for one half and mirrored; a limb is laid once and put down on both sides */
-function skin(k: Skin, list: readonly Volume[], about: readonly Volume[], line: readonly V3[], rings: number, seg: number, far: number, round: readonly [number, number]): void {
-  const middle = line[0]![0] === 0, rows: { p: V3; n: V3; c: THREE.Color; u: number; v: number; shade: number }[][] = [];
-  const ring = (t: number, tilt: number): void => {
-    const { p, y, z } = along(line, t), row: (typeof rows)[number] = [], ct = Math.cos(tilt), st = Math.sin(tilt);
-    for (let i = 0; i < seg; i++) {
-      if (middle && i > seg / 2) { const m = row[seg - i]!; row.push({ ...m, p: [-m.p[0], m.p[1], m.p[2]], n: [-m.n[0], m.n[1], m.n[2]] }); continue; }
-      /* a half begins at the top, goes round by one side and ends below */
-      const a = (i / seg) * Math.PI * 2, up = Math.cos(a) * ct, dx = Math.sin(a) * ct, dy = up * -z + y * st, dz = up * y + z * st, r = reach(list, p, dx, dy, dz, !middle && dx < 0 ? Math.min(far, (p[0] - 0.004) / -dx) : far);
-      const [x, h, w]: V3 = [p[0] + dx * r, p[1] + dy * r, p[2] + dz * r], n = slope(about, x, h, w);
-      const free = (d: number): number => Math.min(1, Math.max(0, field(about, x + n[0] * d, h + n[1] * d, w + n[2] * d) / d)), open = 0.5 * free(0.07) + 0.5 * free(0.2);
-      const face = list === HEAD ? step(1.55, 1.43, h) : 0, leg = !middle, c = COAT.clone().lerp(MUZZLE, face * 0.85);
-      /* u: a dark point's share (the lower legs); v: where a white mark would be — the blaze down the face, a sock */
-      const u = leg ? step(0.66, 0.42, h) : 0, v = leg ? step(0.27, 0.21, h) : list === HEAD ? step(0.034, 0.018, x) * step(1.42, 1.47, h) * step(1.84, 1.78, h) * step(-0.2, -0.5, n[2]) : 0;
-      row.push({ p: [x, h, w], n, c, u, v, shade: 0.42 + 0.58 * open });
-    }
-    rows.push(row);
-  };
-  for (let i = 0; i < round[0]; i++) ring(0, -(Math.PI / 2) * (1 - i / round[0]));
-  for (let i = 0; i < rings; i++) ring(i / (rings - 1), 0);
-  for (let i = 1; i <= round[1]; i++) ring(1, (Math.PI / 2) * (i / round[1]));
-  for (const side of middle ? [1] : [1, -1]) {
+/** the skin of a part of the form, coloured: how open each point is to the sky, the dark points of the legs, the marks */
+function skin(k: Skin, list: readonly Volume[], about: readonly Volume[], line: readonly V3[], count: number, seg: number, far: number, ends: readonly [number, number]): void {
+  const leg = line[0]![0] !== 0, rows = rings(list, about, line, count, seg, far, ends).map((row) => row.map(({ p, n }) => {
+    const [x, h, w] = p, free = (d: number): number => Math.min(1, Math.max(0, field(about, x + n[0] * d, h + n[1] * d, w + n[2] * d) / d)), face = list === HEAD ? step(1.55, 1.43, h) : 0;
+    /* u: a dark point's share (the lower legs); v: where a white mark would be — the blaze down the face, a sock */
+    const u = leg ? step(0.66, 0.42, h) : 0, v = leg ? step(0.27, 0.21, h) : list === HEAD ? step(0.034, 0.018, Math.abs(x)) * step(1.42, 1.47, h) * step(1.84, 1.78, h) * step(-0.2, -0.5, n[2]) : 0;
+    return { p, n, c: COAT.clone().lerp(MUZZLE, face * 0.85), u, v, shade: 0.42 + 0.58 * (0.5 * free(0.07) + 0.5 * free(0.2)) };
+  }));
+  for (const side of leg ? [1, -1] : [1]) {
     const first = k.pos.length / 3;
     for (const row of rows) for (const q of row) k.put([side * q.p[0], q.p[1], q.p[2]], [side * q.n[0], q.n[1], q.n[2]], q.c, PART.coat, q.u, q.v, q.shade);
     k.sheet(first, rows.length, seg, true, side < 0);
@@ -146,15 +47,13 @@ let built: THREE.BufferGeometry | null = null;
 export function horseGeometry(): THREE.BufferGeometry {
   if (built) return built.clone();
   const k = new Skin();
-  /* the trunk and the neck: from the dock along the back's middle to the poll */
-  const spine: V3[] = [[0, 1.24, 0.6], [0, 1.21, 0.45], [0, 1.18, 0.2], [0, 1.19, -0.18], [0, 1.24, -0.5], [0, 1.4, -0.72], [0, 1.58, -0.87], [0, 1.77, -1.0]];
-  skin(k, BODY, WHOLE, spine, 30, 22, 0.6, [6, 3]);
-  skin(k, HEAD, NAPE, [[0, 1.8, -1.03], [0, 1.72, -1.12], [0, 1.57, -1.235], [0, 1.44, -1.36]], 14, 16, 0.2, [3, 5]);
-  skin(k, FORE, FRONT, [[0.17, 0.96, -0.48], [0.162, 0.72, -0.49], [0.155, 0.5, -0.502], [0.152, 0.34, -0.492], [0.15, 0.165, -0.49], [0.15, 0.06, -0.55]], 17, 10, 0.12, [0, 0]);
-  skin(k, LEG, BACK, [[0.12, 1.22, 0.6], [0.14, 1.04, 0.58], [0.155, 0.88, 0.56], [0.158, 0.75, 0.63], [0.15, 0.6, 0.76], [0.148, 0.4, 0.745], [0.146, 0.165, 0.715], [0.146, 0.06, 0.65]], 24, 12, 0.24, [0, 0]);
+  skin(k, BODY, WHOLE, SPINE, 30, 22, 0.6, [6, 3]);
+  skin(k, HEAD, NAPE, FACE, 14, 16, 0.2, [3, 5]);
+  skin(k, FORE, FRONT, FORELEG, 17, 10, 0.12, [0, 0]);
+  skin(k, LEG, BACK, HINDLEG, 24, 12, 0.24, [0, 0]);
   for (const side of [1, -1]) {
     /* the hoofs: a wall that widens to the ground */
-    for (const [x, z] of [[0.15, -0.557], [0.146, 0.648]] as const) {
+    for (const [x, z] of HOOFS) {
       const first = k.pos.length / 3, N = 10, wall: [number, number, number][] = [[0.092, 0.038, 0.016], [0.082, 0.047, 0.006], [0, 0.058, -0.012]];
       for (const [y, r, dz] of wall) for (let i = 0; i < N; i++) { const a = (i / N) * Math.PI * 2, c = Math.sin(a), s = Math.cos(a); k.put([side * (x + c * r), y, z + dz - s * r * 1.12], [side * c, 0.25, -s], HOOF, PART.hoof, 0, 0, 0.8 + 0.4 * y / 0.09); }
       k.sheet(first, wall.length, N, true, side > 0);
@@ -180,9 +79,9 @@ export function horseGeometry(): THREE.BufferGeometry {
   }
   /* the mane: a sheet laid over the crest to the right side, its lower edge in locks */
   {
-    const first = k.pos.length / 3, cols = 38, rows = 6, crest: V3[] = [[0, 1.34, -0.62], [0, 1.5, -0.8], [0, 1.66, -0.93], [0, 1.8, -1.02]];
+    const first = k.pos.length / 3, cols = 38, rows = 6;
     for (let r = 0; r < rows; r++) for (let i = 0; i < cols; i++) {
-      const t = i / (cols - 1), { p, y, z } = along(crest, t), lock = 0.75 * Math.abs(Math.sin(i * 0.55 + 0.7 * Math.sin(i * 0.31))) ** 0.7 + 0.25 * Math.sin(i * 0.17 + 1) ** 2, len = (1.15 + 0.62 * lock) * step(-0.06, 0.16, t), a = -0.42 + (r / (rows - 1)) * (len + 0.2);
+      const t = i / (cols - 1), { p, y, z } = along(CREST, t), lock = 0.75 * Math.abs(Math.sin(i * 0.55 + 0.7 * Math.sin(i * 0.31))) ** 0.7 + 0.25 * Math.sin(i * 0.17 + 1) ** 2, len = (1.15 + 0.62 * lock) * step(-0.06, 0.16, t), a = -0.42 + (r / (rows - 1)) * (len + 0.2);
       const dx = Math.sin(a), up = Math.cos(a), dy = up * -z, dz = up * y, far = reach(BODY, p, dx, dy, dz, 0.5), off = 0.014 + 0.016 * Math.sin((r / (rows - 1)) * Math.PI * 0.85), q: V3 = [p[0] + dx * (far + off), p[1] + dy * (far + off) - 0.02 * (r / (rows - 1)), p[2] + dz * (far + off)];
       const n = slope(BODY, ...q); k.put(q, n, HAIR, PART.hair, i / 5, r / (rows - 1), 0.7 + 0.45 * lock);
     }
@@ -196,9 +95,9 @@ export function horseGeometry(): THREE.BufferGeometry {
   }
   /* the tail: the dock and the hair about it, gathered into locks, thin at the end */
   {
-    const first = k.pos.length / 3, rows = 14, n = 12, fall: V3[] = [[0, 1.37, 0.84], [0, 1.33, 0.96], [0, 1.12, 1.03], [0, 0.84, 1.05], [0, 0.58, 1.04], [0, 0.36, 1.0]];
+    const first = k.pos.length / 3, rows = 14, n = 12;
     for (let r = 0; r < rows; r++) {
-      const t = r / (rows - 1), { p, y, z } = along(fall, t), w = 0.03 + 0.052 * step(0.05, 0.55, t) - 0.078 * step(0.6, 1, t);
+      const t = r / (rows - 1), { p, y, z } = along(TAIL, t), w = 0.03 + 0.052 * step(0.05, 0.55, t) - 0.078 * step(0.6, 1, t);
       for (let i = 0; i < n; i++) {
         const a = (i / n) * Math.PI * 2, lock = 1 + 0.2 * step(0.15, 0.5, t) * Math.sin(a * 4 + t * 2.2), dx = Math.sin(a), up = Math.cos(a), q: V3 = [p[0] + dx * w * lock, p[1] + up * -z * w * lock * 0.8, p[2] + up * y * w * lock * 0.8];
         k.put(q, [dx, up * -z, up * y], HAIR, PART.hair, (i / n) * 5, t, 0.8 + 0.5 * (lock - 1) + 0.15 * t);
@@ -212,11 +111,7 @@ export function horseGeometry(): THREE.BufferGeometry {
     for (const w of [-0.5, 0.5]) points.forEach((p, i) => k.put([p[0] + out[i]![0] * 0.006 + width[0] * w, p[1] + out[i]![1] * 0.006 + width[1] * w, p[2] + out[i]![2] * 0.006 + width[2] * w], out[i]!, STRAP, PART.leather));
     k.sheet(first, 2, points.length, round, false);
   };
-  const loop = (t: number, line: readonly V3[], wide: number): void => {
-    const { p, y, z } = along(line, t), pts: V3[] = [], out: V3[] = [];
-    for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2, dx = Math.sin(a), up = Math.cos(a), far = reach(HEAD, p, dx, up * -z, up * y, 0.2); pts.push([p[0] + dx * far, p[1] + up * -z * far, p[2] + up * y * far]); out.push([dx, up * -z, up * y]); }
-    strap(pts, out, [0, y * wide, z * wide], true);
-  };
+  const loop = (t: number, line: readonly V3[], wide: number): void => { const l = round(HEAD, line, t, 16, 0.2); strap(l.at, l.out, [0, l.along[1] * wide, l.along[2] * wide], true); };
   const face: V3[] = [[0, 1.8, -1.03], [0, 1.72, -1.12], [0, 1.57, -1.235], [0, 1.43, -1.37]];
   loop(0.7, face, 0.026); loop(0.1, face, 0.024);
   for (const side of [1, -1]) {

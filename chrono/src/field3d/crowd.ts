@@ -134,7 +134,27 @@ vec4 U(int col, int row) { return texelFetch(uUnits, ivec2(col, row), 0); }
    change of detail (0 none; 1 the hero fading out, 2 the near figure fading in; 3 the near fading out, 4 the simplified in) */
 float slotKind(vec4 s) { return mod(s.w + 0.01, 10.0) - 0.01; }
 float slotCode(vec4 s) { return floor(s.w / 10.0 + 0.01); }
+/* a horse's own colour: bay, dark bay, chestnut, black, a few greys — which horses stood in which regiment the sources here do not say, so the
+   coat goes by the horse (its seed) alone and is one at every distance, alive and fallen; w — how dark its legs are */
+vec4 coatOf(float seed);
 float hash11(float p) { p = fract(p * 0.1031); p *= p + 33.33; p *= p + p; return fract(p); }
+vec4 coatOf(float seed) {
+  float h = hash11(seed * 43.1), t = 0.88 + 0.24 * hash11(seed * 17.9);
+  if (h < 0.4) return vec4(vec3(0.3, 0.185, 0.12) * t, 0.92);
+  if (h < 0.62) return vec4(vec3(0.19, 0.13, 0.095) * t, 0.9);
+  if (h < 0.83) return vec4(vec3(0.39, 0.235, 0.14) * t, 0.2);
+  if (h < 0.94) return vec4(vec3(0.115, 0.1, 0.095) * t, 0.6);
+  return vec4(vec3(0.62, 0.6, 0.57) * t, 0.7);
+}
+/* what a vertex of a horse shows: its hide with the dark legs, its hair, or leather in place of the part's own colour */
+vec4 hideOf(float seed, float part, vec2 tint) {
+  if (tint.y > 1.5) return vec4(0.1, 0.082, 0.07, 1.0);
+  bool hair = part > ${P.boots - 0.5} && part < ${P.boots + 0.5} && tint.y > 0.5;
+  if (!hair && (part < ${P.hide - 0.5} || part > ${P.hide + 0.5})) return vec4(0.0);
+  vec4 c = coatOf(seed);
+  if (hair) return vec4(c.w > 0.5 && c.w < 0.95 ? (c.w > 0.65 && c.w < 0.75 ? c.rgb * 0.6 : vec3(0.075, 0.065, 0.06)) : c.rgb * 0.85, 1.0);
+  return vec4(mix(c.rgb, vec3(0.085, 0.072, 0.065), tint.y * c.w), 1.0);
+}
 vec3 rx(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(v.x, c * v.y - s * v.z, s * v.y + c * v.z); }
 vec3 ry(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(c * v.x - s * v.z, v.y, s * v.x + c * v.z); }
 vec3 rz(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(c * v.x - s * v.y, s * v.x + c * v.y, v.z); }
@@ -369,6 +389,9 @@ ${COMMON}
 ${FADE}
 attribute float bone;
 attribute float part;
+attribute vec2 tint;
+varying float vOpen;
+varying vec4 vOwn;
 attribute vec4 aSlot;
 varying vec3 vN;
 varying vec3 vW;
@@ -544,7 +567,7 @@ void main() {
   vec3 w = ry(p, yaw) + at;
   vN = ry(n, yaw);
   vW = w;
-  vPart = part;
+  vPart = part; vOpen = tint.x; vOwn = vec4(0.0);
   vRow = u2.w;
   vFlash = flash;
   vTone = 0.9 + 0.2 * hash11(seed * 31.7);
@@ -558,6 +581,9 @@ ${COMMON}
 ${FADE}
 attribute float bone;
 attribute float part;
+attribute vec2 tint;
+varying float vOpen;
+varying vec4 vOwn;
 attribute vec4 aSlot;
 varying vec3 vN;
 varying vec3 vW;
@@ -600,8 +626,10 @@ void main() {
     float o = leg == 0 ? off.x : leg == 1 ? off.y : leg == 2 ? off.z : off.w;
     float s = fract(ph - o);
     vec2 f = goes ? foot(s, beta, d, lift) : vec2(0.0);
-    float zr = fore ? ${HORSE.fore.z} : ${HORSE.hind.z}, top = fore ? ${HORSE.fore.top} : ${HORSE.hind.top}, knee = fore ? ${HORSE.fore.knee} : ${HORSE.hind.knee};
-    float kz = fore ? zr : zr + ${HORSE.hind.hockBack};
+    float zr = fore ? ${HORSE.fore.z.toFixed(3)} : ${HORSE.hind.z.toFixed(3)}, top = fore ? ${HORSE.fore.top.toFixed(3)} : ${HORSE.hind.top.toFixed(3)}, knee = fore ? ${HORSE.fore.knee.toFixed(3)} : ${HORSE.hind.knee.toFixed(3)};
+    /* the knee stands a little behind the line of the leg: an angle taken from an exact nought came out as a half turn in some drivers,
+       and the forelegs stood up inside the horse */
+    float kz = zr + (fore ? ${HORSE.fore.kneeBack.toFixed(3)} : ${HORSE.hind.hockBack.toFixed(3)});
     vec3 P0 = vec3(0.0, top, zr), K0 = vec3(0.0, knee, kz), F0 = vec3(0.0, 0.0, zr - 0.02);
     /* the joint where the leg leaves the body, carried by the body's rock and bounce */
     vec3 P1 = rx(P0 - piv, pitch) + piv + vec3(0.0, bob, 0.0);
@@ -618,18 +646,19 @@ void main() {
     limb(p, n, P0, tu);
     p += P1 - P0;
   } else {
-    if (b == ${B.hhead}) limb(p, n, vec3(0.0, 1.88, -0.98), nod * 0.6);
-    if (b == ${B.neck} || b == ${B.hhead}) limb(p, n, vec3(0.0, 1.38, -0.6), nod);
+    if (b == ${B.hhead}) limb(p, n, vec3(0.0, 1.8, -1.0), nod * 0.6);
+    if (b == ${B.neck} || b == ${B.hhead}) limb(p, n, vec3(0.0, 1.36, -0.58), nod);
     if (b == ${B.tail}) limb(p, n, vec3(0.0, 1.36, 0.86), -0.35 * (g > 1.5 && goes ? 1.0 : 0.2) + 0.08 * sin(uTime * 0.8 + seed * 9.0));
     /* the rider: the sabre at the shoulder, forward at the charge; he leans into it */
     float charge = goes && g > 2.5 ? 1.0 : 0.0;
     if (b == ${B.foreArmR}) limb(p, n, vec3(0.22, 1.88, 0.05), 0.9 + charge * 0.4);
     if (b == ${B.upperArmR} || b == ${B.foreArmR}) limb(p, n, vec3(0.2, 2.15, 0.05), 0.3 + charge * 1.0);
-    if (b == ${B.foreArmL}) limb(p, n, vec3(-0.22, 1.88, 0.05), 1.15);
-    if (b == ${B.upperArmL} || b == ${B.foreArmL}) limb(p, n, vec3(-0.2, 2.15, 0.05), 0.35);
+    if (b == ${B.foreArmL}) limb(p, n, vec3(-0.22, 1.88, 0.05), 1.25 + charge * 0.2);
+    if (b == ${B.upperArmL} || b == ${B.foreArmL}) limb(p, n, vec3(-0.2, 2.15, 0.05), 0.12 + charge * 0.3);
     if (b == ${B.musket}) {
-      float a = charge > 0.5 ? -1.4 : -0.12;
-      vec3 t = charge > 0.5 ? vec3(0.27, 2.0, -0.42) : vec3(0.27, 1.66, -0.3);
+      /* the grip stays in the hand, wherever the arm has taken it */
+      vec3 e = vec3(0.22, 1.88, 0.05), sh = vec3(0.2, 2.15, 0.05), t = rx(rx(vec3(0.225, 1.6, 0.03) - e, 0.9 + charge * 0.4) + e - sh, 0.3 + charge) + sh;
+      float a = charge > 0.5 ? -1.4 : -0.1;
       p = rx(p, a) + t; n = rx(n, a);
     }
     if (b == ${B.torso} || b == ${B.head} || (b >= ${B.upperArmL} && b <= ${B.musket})) { p = rx(p - vec3(0.0, 1.7, 0.05), -0.16 * charge) + vec3(0.0, 1.7, 0.05); n = rx(n, -0.16 * charge); }
@@ -639,7 +668,7 @@ void main() {
   vec3 w = ry(p, yaw) + at;
   vN = ry(n, yaw);
   vW = w;
-  vPart = part;
+  vPart = part; vOpen = tint.x; vOwn = hideOf(seed, part, tint);
   vRow = u2.w;
   vFlash = 0.0;
   vTone = 0.85 + 0.3 * hash11(seed * 31.7);
@@ -654,6 +683,9 @@ varying float vFade;
 varying float vFadeMode;
 attribute float bone;
 attribute float part;
+attribute vec2 tint;
+varying float vOpen;
+varying vec4 vOwn;
 attribute vec4 aSlot;
 varying vec3 vN;
 varying vec3 vW;
@@ -684,7 +716,7 @@ void main() {
   vec3 w = ry(p, yaw) + at;
   vN = ry(n, yaw);
   vW = w;
-  vPart = part;
+  vPart = part; vOpen = tint.x; vOwn = vec4(0.0);
   vRow = u2.w;
   vFlash = flash;
   vTone = 1.0;
@@ -699,6 +731,9 @@ varying float vFade;
 varying float vFadeMode;
 attribute float bone;
 attribute float part;
+attribute vec2 tint;
+varying float vOpen;
+varying vec4 vOwn;
 attribute vec4 aBody;   // x, z, his facing as he fell, the second he fell
 attribute vec4 aWho;    // palette row, how he lies (0 on his back, 1 face down), his seed, 1 for a horse
 varying vec3 vN;
@@ -739,7 +774,7 @@ void main() {
   w = vec3(xz.x, ground(aBody.xy) + w.y, xz.y);
   vN = ry(n, aBody.z);
   vW = w;
-  vPart = part;
+  vPart = part; vOpen = tint.x; vOwn = aWho.w > 0.5 ? hideOf(seed, part, tint) : vec4(0.0);
   vRow = aWho.x;
   vFlash = 0.0;
   vTone = 0.82 + 0.15 * hash11(seed * 31.7);
@@ -764,6 +799,8 @@ uniform float uShadeOn;
 varying vec3 vN;
 varying vec3 vW;
 varying float vPart;
+varying float vOpen;
+varying vec4 vOwn;
 varying float vRow;
 varying float vFlash;
 varying float vTone;
@@ -787,6 +824,7 @@ void main() {
   vec3 base = pc.rgb;
   /* a colour the source does not name came in as a neutral tone of its material (alpha 128): drawn as it is */
   if (pc.a < 0.25) base = vec3(0.44, 0.42, 0.39);
+  if (vOwn.w > 0.5) base = vOwn.rgb;
   /* cloth is not new: a little wear and dust from man to man */
   base *= vTone;
   vec3 n = normalize(vN);
@@ -794,10 +832,26 @@ void main() {
   vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
   /* sky light all round, the low sun on one side, a little light back from the ground on the shaded side; a soft dark at the
      feet, where the ground and the man's own body shade him */
-  vec3 key = uSunColour * sun * 0.95 * sunShadow(vW + vN * 0.08);
-  vec3 col = base * (amb * 1.05 + (key + edgeLight(n, vW)) * sunlit(vW.xz));
+  float open = 0.3 + 0.7 * vOpen, d = length(vW - uEye);
+  vec3 v = (uEye - vW) / max(d, 1e-3), light = uSunColour * sunShadow(vW + vN * 0.08) * sunlit(vW.xz);
+  vec3 col = base * (amb * 1.12 * open + light * sun * 0.95 * (0.55 + 0.45 * vOpen) + edgeLight(n, vW) * sunlit(vW.xz));
+  /* what the sun and the sky draw on a surface: a blade, a barrel, a cuirass and brass mirror the sky over the ground; the coat of a horse
+     and blacked leather shine; cloth only pales at its edge. Near the eye alone: farther off it would be a glitter of single points */
+  float near = 1.0 - smoothstep(45.0, 90.0, d);
+  if (near > 0.0) {
+    int part = int(vPart + 0.5);
+    float h = max(dot(n, normalize(v + uSun)), 0.0), edge = pow(1.0 - max(dot(n, v), 0.0), 4.0);
+    if (vOwn.w < 0.5 && (part == ${P.steel} || part == ${P.metal} || part == ${P.armour} || part == ${P.epaulettes})) {
+      vec3 r = reflect(-v, n);
+      vec3 sky = mix(uGround * 0.4, uSky * (0.85 + 0.6 * max(r.y, 0.0)), smoothstep(-0.12, 0.22, r.y));
+      vec3 bright = base * (0.25 * amb + 1.15 * sky) * open + light * (pow(h, 60.0) * (0.35 + base) * 1.4 + 0.25 * sun * base);
+      col = mix(col, bright, (part == ${P.epaulettes} ? 0.35 : 0.85) * near);
+    } else {
+      bool hide = vOwn.w > 0.5, leather = part == ${P.boots} && !hide;
+      col += near * open * (light * (hide ? 0.13 * pow(h, 18.0) : leather ? 0.2 * pow(h, 34.0) : 0.0) + uSky * edge * (hide ? 0.12 : leather ? 0.14 : 0.07));
+    }
+  }
   if (vPart > ${P.flash - 0.5} && vPart < ${P.flash + 0.5}) col = vec3(1.0, 0.78, 0.38) * 1.6;
-  float d = length(vW - uEye);
   col = inAir(col, vW, d);
   gl_FragColor = vec4(col, 1.0);
 }`;
@@ -842,7 +896,7 @@ ${COMMON}
 attribute vec4 aSlot;
 uniform vec3 uEye;
 uniform vec4 uView;          // x: pixels per unit of tan (the screen's height over 2·tan(fov/2))
-varying vec2 vUv; varying float vKind; varying float vRow; varying vec3 vW; varying float vCov; varying float vSide; varying float vPhase; varying float vGait; varying float vFlash; varying float vTone; varying float vPx;
+varying vec2 vUv; varying float vKind; varying float vRow; varying vec3 vW; varying float vCov; varying float vSide; varying float vPhase; varying float vGait; varying float vFlash; varying float vTone; varying float vPx; varying vec3 vCoat;
 void main() {
   vec3 at; float yaw; float rank; float own; float walking;
   if (!place(aSlot, at, yaw, rank, own, walking)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
@@ -869,6 +923,7 @@ void main() {
   float tau = uTime - u3.w - hash11(aSlot.z * 3.1) * 0.35;
   vFlash = u2.x > 3.5 && u2.x < 4.5 ? smoothstep(1.2, 1.24, tau) * (1.0 - smoothstep(1.24, 1.5, tau)) : 0.0;
   vTone = 0.88 + 0.24 * hash11(aSlot.z * 31.7);
+  vCoat = coatOf(aSlot.z).rgb * 0.7;
   vUv = position.xy; vKind = kind; vRow = u2.w; vW = p;
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
 }`;
@@ -877,7 +932,7 @@ uniform sampler2D uPalette;
 uniform vec3 uSun; uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uFog; uniform float uFogDensity; uniform vec3 uEye;
 ${AIR_GLSL}
 uniform sampler2D uShade; uniform vec4 uHRect; uniform float uShadeOn;
-varying vec2 vUv; varying float vKind; varying float vRow; varying vec3 vW; varying float vCov; varying float vSide; varying float vPhase; varying float vGait; varying float vFlash; varying float vTone; varying float vPx;
+varying vec2 vUv; varying float vKind; varying float vRow; varying vec3 vW; varying float vCov; varying float vSide; varying float vPhase; varying float vGait; varying float vFlash; varying float vTone; varying float vPx; varying vec3 vCoat;
 vec3 pal(int part, vec3 none) { vec4 c = texelFetch(uPalette, ivec2(part, int(vRow + 0.5)), 0); return c.a < 0.25 ? none : c.rgb; }
 float box(vec2 p, vec2 c, vec2 h) { vec2 q = abs(p - c) - h; return max(q.x, q.y); }
 float seg(vec2 p, vec2 a, vec2 b, float r) { vec2 pa = p - a, ba = b - a; float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0); return length(pa - ba * h) - r; }
@@ -921,7 +976,7 @@ void main() {
     float rider = box(p, vec2(0.0, 0.7 + gallop), vec2(0.06, 0.12));
     float rhead = length(p - vec2(0.0, 0.88 + gallop)) - 0.04;
     d = min(min(horse * 0.1, neck), min(min(legs, rider), rhead));
-    col = vec3(0.24, 0.17, 0.12) * vTone;                   /* a bay: horses' colours are not in the sources here */
+    col = vCoat;                                            /* the same coat as near the eye (coatOf) */
     if (rider < 0.0) col = pal(0, grey * 0.8);
     if (rhead < 0.0) col = pal(5, vec3(0.15));
   } else {

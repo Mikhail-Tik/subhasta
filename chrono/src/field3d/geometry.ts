@@ -19,6 +19,8 @@
    together from the same pieces. */
 import * as THREE from 'three';
 import type { UniformDrawing } from '../types/chronoglobe';
+import { along, loop, reach, rings, slope, step, type Spot, type V3 as P3 } from './shared/form';
+import { BACK, BODY, CREST, FACE, FORE, FORELEG, FRONT, HEAD, HINDLEG, HOOFS, LEG, NAPE, SPINE, TAIL, WHOLE } from './shared/horseform';
 
 /* bones of a man (the foot soldier, the gunner and the rider share them) */
 export const B = {
@@ -58,10 +60,12 @@ export const JOINT = {
 } as const;
 /* the horse's joints: the elbow and the stifle (where a leg leaves the body), the knee and the hock, the fetlock */
 export const HORSE = {
-  fore: { x: 0.155, z: -0.56, top: 1.04, knee: 0.5, fetlock: 0.15 },
-  hind: { x: 0.165, z: 0.6, top: 1.08, knee: 0.56, fetlock: 0.15, hockBack: 0.1 },
-  withers: 1.52,
+  fore: { x: 0.155, z: -0.52, top: 1.0, knee: 0.5, fetlock: 0.163, kneeBack: 0.015 },
+  hind: { x: 0.15, z: 0.67, top: 1.06, knee: 0.585, fetlock: 0.163, hockBack: 0.095 },
+  withers: 1.53,
 } as const;
+/** what the second number of `tint` says of a vertex: 0…1 on the hide — how much of a dark leg it is; else hair, or leather whatever its part */
+export const HAIR = 1, LEATHER = 2;
 
 /** The figure's builder: rounded pieces with their own normals, each vertex with its bone and part. */
 export class Builder {
@@ -69,11 +73,13 @@ export class Builder {
   readonly nrm: number[] = [];
   readonly bone: number[] = [];
   readonly part: number[] = [];
+  /** see HAIR, LEATHER */
+  readonly mark: number[] = [];
   readonly idx: number[] = [];
 
-  private push(p: readonly number[], n: readonly number[], bone: number, part: number): number {
+  private push(p: readonly number[], n: readonly number[], bone: number, part: number, mark = 0): number {
     const i = this.pos.length / 3;
-    this.pos.push(p[0]!, p[1]!, p[2]!); this.nrm.push(n[0]!, n[1]!, n[2]!); this.bone.push(bone); this.part.push(part);
+    this.pos.push(p[0]!, p[1]!, p[2]!); this.nrm.push(n[0]!, n[1]!, n[2]!); this.bone.push(bone); this.part.push(part); this.mark.push(mark);
     return i;
   }
 
@@ -119,6 +125,31 @@ export class Builder {
       this.idx.push(a, c, b, b, c, d);
     }
   }
+
+  /** A sheet of the skin of a form (shared/form.ts), each ring on the bone and with the mark it is given; `side` −1 lays it on the other side. */
+  sheet(rows: readonly (readonly Spot[])[], bone: number | ((row: number) => number), part: number, o: { closed?: boolean; side?: 1 | -1; mark?: number | ((at: P3) => number) } = {}): this {
+    const first = this.pos.length / 3, seg = rows[0]!.length, side = o.side ?? 1, mark = o.mark ?? 0;
+    rows.forEach((row, r) => { for (const { p, n } of row) this.push([side * p[0], p[1], p[2]], [side * n[0], n[1], n[2]], typeof bone === 'number' ? bone : bone(r), part, typeof mark === 'number' ? mark : mark(p)); });
+    for (let r = 0; r < rows.length - 1; r++) for (let i = 0; i < (o.closed === false ? seg - 1 : seg); i++) {
+      const a = first + r * seg + i, b = first + r * seg + ((i + 1) % seg), c = a + seg, d = b + seg;
+      this.idx.push(...(side < 0 ? [a, c, b, b, c, d] : [a, b, c, b, d, c]));
+    }
+    return this;
+  }
+
+  /** A strap or a rein from a point of one bone to a point of another: it follows both. */
+  link(a: V3, boneA: number, b: V3, boneB: number, r: number, part: number, mark = 0, seg = 3): this {
+    const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize(), u = new THREE.Vector3(1, 0, 0).cross(d).normalize(), v = d.clone().cross(u), first = this.pos.length / 3;
+    for (const [q, bone] of [[a, boneA], [b, boneB]] as const) for (let i = 0; i < seg; i++) {
+      const t = (i / seg) * Math.PI * 2, n = u.clone().multiplyScalar(Math.cos(t)).addScaledVector(v, Math.sin(t));
+      this.push([q[0] + n.x * r, q[1] + n.y * r, q[2] + n.z * r], [n.x, n.y, n.z], bone, part, mark);
+    }
+    for (let i = 0; i < seg; i++) { const p = first + i, q = first + ((i + 1) % seg); this.idx.push(p, q, p + seg, q, q + seg, p + seg); }
+    return this;
+  }
+
+  /** marks every vertex laid since `from` */
+  marked(from: number, mark: number): this { this.mark.fill(mark, from); return this; }
 
   /** An ellipsoid of radii r round c, `seg` round and `rings` from pole to pole. */
   ell(c: V3, r: V3, bone: number, part: number, seg = 8, rings = 6): this {
@@ -267,9 +298,45 @@ export class Builder {
     g.setAttribute('normal', new THREE.Float32BufferAttribute(this.nrm, 3));
     g.setAttribute('bone', new THREE.Float32BufferAttribute(this.bone, 1));
     g.setAttribute('part', new THREE.Float32BufferAttribute(this.part, 1));
+    /* how open the point is to the sky and the air about it, and its mark (HAIR, LEATHER, a dark leg) */
+    const open = openness(this), tint = new Float32Array(open.length * 2);
+    for (let i = 0; i < open.length; i++) { tint[i * 2] = open[i]!; tint[i * 2 + 1] = this.mark[i]!; }
+    g.setAttribute('tint', new THREE.Float32BufferAttribute(tint, 2));
     g.setIndex(this.idx);
     return g;
   }
+}
+
+/* what is carried is drawn at the origin of its bone, not where it is held: it neither shades the figure nor is shaded by it */
+const LOOSE = new Set<number>([B.musket, B.rammer]);
+const CELL = 0.045;
+/** How open each vertex of a figure is, 0…1: the figure is laid into cells of 4.5 cm, and ten rays from the point count the cells they
+ *  meet within 35 cm and the ground. An arm shades the side of the coat, a rider his saddle, the horse its own belly. */
+export function openness(b: Builder): Float32Array {
+  const n = b.pos.length / 3, out = new Float32Array(n).fill(1), lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity], free = (i: number): boolean => LOOSE.has(b.bone[i]!) || b.part[i] === P.flash;
+  for (let i = 0; i < n; i++) if (!free(i)) for (let k = 0; k < 3; k++) { const v = b.pos[i * 3 + k]!; lo[k] = Math.min(lo[k]!, v); hi[k] = Math.max(hi[k]!, v); }
+  if (!Number.isFinite(lo[0]!)) return out;
+  const size = [0, 1, 2].map((k) => Math.ceil((hi[k]! - lo[k]!) / CELL) + 1) as V3, full = new Uint8Array(size[0] * size[1] * size[2]), [nx, ny, nz] = size;
+  const cell = (x: number, y: number, z: number): number => { const i = Math.floor((x - lo[0]!) / CELL), j = Math.floor((y - lo[1]!) / CELL), k = Math.floor((z - lo[2]!) / CELL); return i < 0 || j < 0 || k < 0 || i >= nx || j >= ny || k >= nz ? -1 : i + nx * (j + ny * k); };
+  for (let t = 0; t < b.idx.length; t += 3) {
+    const [i, j, k] = [b.idx[t]! * 3, b.idx[t + 1]! * 3, b.idx[t + 2]! * 3]; if (free(i / 3)) continue;
+    const P0 = b.pos, e = Math.max(Math.hypot(P0[j]! - P0[i]!, P0[j + 1]! - P0[i + 1]!, P0[j + 2]! - P0[i + 2]!), Math.hypot(P0[k]! - P0[i]!, P0[k + 1]! - P0[i + 1]!, P0[k + 2]! - P0[i + 2]!), Math.hypot(P0[k]! - P0[j]!, P0[k + 1]! - P0[j + 1]!, P0[k + 2]! - P0[j + 2]!)), m = Math.min(24, Math.ceil(e / (CELL * 0.8)));
+    for (let u = 0; u <= m; u++) for (let v = 0; v <= m - u; v++) { const a = u / m, c = v / m, w = 1 - a - c, at = cell(P0[i]! * w + P0[j]! * a + P0[k]! * c, P0[i + 1]! * w + P0[j + 1]! * a + P0[k + 1]! * c, P0[i + 2]! * w + P0[j + 2]! * a + P0[k + 2]! * c); if (at >= 0) full[at] = 1; }
+  }
+  const N = new THREE.Vector3(), T = new THREE.Vector3(), S = new THREE.Vector3(), d = new THREE.Vector3();
+  for (let i = 0; i < n; i++) {
+    if (free(i)) continue;
+    N.set(b.nrm[i * 3]!, b.nrm[i * 3 + 1]!, b.nrm[i * 3 + 2]!); T.set(0, 1, 0); if (Math.abs(N.y) > 0.9) T.set(1, 0, 0); T.cross(N).normalize(); S.crossVectors(N, T);
+    const x = b.pos[i * 3]! + N.x * 0.055, y = b.pos[i * 3 + 1]! + N.y * 0.055, z = b.pos[i * 3 + 2]! + N.z * 0.055;
+    let shut = 0;
+    for (let r = 0; r < 10; r++) {
+      const a = r * 2.399, up = r === 0 ? 1 : 0.92 - 0.058 * r, side = Math.sqrt(1 - up * up);
+      d.copy(N).multiplyScalar(up).addScaledVector(T, side * Math.cos(a)).addScaledVector(S, side * Math.sin(a));
+      for (const far of [0.045, 0.1, 0.18, 0.3]) { const h = y + d.y * far, at = cell(x + d.x * far, h, z + d.z * far); if ((at >= 0 && full[at]) || h < 0) { shut += h < 0 ? 0.6 : 1 - far * 1.6; break; } }
+    }
+    out[i] = 1 - shut / 10;
+  }
+  return out;
 }
 
 export type Headgear = 'shako' | 'kiver' | 'bearskin' | 'bicorne' | 'helmet' | 'none';
@@ -286,6 +353,11 @@ export function cutOf(d: UniformDrawing | null | undefined): Cut {
 }
 export const cutKey = (c: Cut): string => `${+c.lapels}${+c.epaulettes}${+c.plume}${+c.tails}`;
 
+/** a peak: a leaf round the brow, dropping towards its edge */
+function visor(b: Builder, y: number, rx: number, rz: number, z: number, out: number, drop: number, bone: number, part: number, hero: boolean): void {
+  const n = hero ? 9 : 5;
+  b.sheet([0, 1].map((r) => Array.from({ length: n }, (_, i): Spot => { const a = ((i / (n - 1)) * 2 - 1) * 1.15, k = r * Math.cos(a * 1.3) ** 0.6 || 0; return { p: [Math.sin(a) * (rx + out * 0.35 * k), y - drop * k, z - Math.cos(a) * (rz + out * k)], n: [Math.sin(a) * 0.4, 0.82, -Math.cos(a) * 0.4] }; })), bone, part, { closed: false });
+}
 /** The headgear on a head whose crown is at `top`: shako (bell-topped, peaked), kiver (taller, straighter), bearskin, helmet,
  *  bicorne; the hero's with its plate, chin scales and, where the plate names one, its plume. */
 export function headgear(b: Builder, kind: Headgear, top: number, detail: Detail | boolean, bone: number, z = 0, cut: Cut = PLAIN): void {
@@ -295,7 +367,7 @@ export function headgear(b: Builder, kind: Headgear, top: number, detail: Detail
     const h = kind === 'shako' ? 0.19 : 0.2, flare = kind === 'shako' ? 1.12 : 1.05;
     b.lathe([[brow, 0.098, 0.106, z + 0.004], [brow + h * 0.55, 0.101 * (1 + (flare - 1) * 0.5), 0.108 * (1 + (flare - 1) * 0.5), z + 0.004], [brow + h, 0.101 * flare, 0.108 * flare, z + 0.004]], 0, bone, P.headgear, hero ? 16 : near ? 10 : 5, true, near);
     if (near) {
-      b.box(0.17, 0.012, 0.075, [0, brow + 0.006, z - 0.135], bone, P.boots, [1, 1], -0.22);             // the peak
+      visor(b, brow + 0.004, 0.098, 0.106, z + 0.004, 0.056, 0.03, bone, P.boots, hero);
       b.box(0.075, 0.075, 0.012, [0, brow + h * 0.48, z - 0.112], bone, P.metal);                         // the plate
       b.box(0.2, 0.014, 0.21, [0, brow + h - 0.008, z + 0.004], bone, P.boots, [1.06, 1.06]);              // the top band
       if (cut.plume && hero) b.cap([0, brow + h + 0.02, z - 0.09], [0, brow + h + 0.26, z - 0.1], 0.022, 0.03, bone, P.plume, 7, 2);
@@ -316,13 +388,30 @@ export function headgear(b: Builder, kind: Headgear, top: number, detail: Detail
     b.lathe([[brow, 0.1, 0.11, z], [brow + 0.18, 0.13, 0.135, z], [brow + 0.33, 0.11, 0.115, z], [brow + 0.36, 0.06, 0.06, z]], 0, bone, P.headgear, hero ? 14 : near ? 10 : 6);
     if (near) b.cyl(0.018, 0.024, 0.22, [0.11, brow + 0.22, z + 0.03], bone, P.plume, 5);
   } else if (kind === 'bicorne') {
-    b.box(0.42, 0.15, 0.08, [0, brow + 0.08, z], bone, P.headgear, [0.5, 1]);
+    /* two leaves of felt joined at the ends, worn across: the crown stands up in the middle, the points droop */
+    if (!near) b.box(0.42, 0.15, 0.08, [0, brow + 0.08, z], bone, P.headgear, [0.5, 1]);
+    else {
+      const n = hero ? 13 : 9, rows = hero ? 5 : 3;
+      for (const f of [-1, 1] as const) b.sheet(Array.from({ length: rows }, (_, r) => Array.from({ length: n }, (_q, i): Spot => {
+        const u = (i / (n - 1)) * 2 - 1, v = r / (rows - 1), low = -0.012 - 0.045 * u * u, high = 0.185 - 0.16 * Math.abs(u) ** 1.7, round = Math.sqrt(Math.max(0, 1 - u * u)), dz = f * ((0.112 - 0.06 * v) * round ** 0.8 + 0.006 * (1 - v)), k = Math.hypot(u * 0.5, 0.45, 1);
+        return { p: [0.215 * u, brow + low + (high - low) * v, z + dz], n: [(u * 0.5) / k, 0.45 / k, f / k] };
+      })), bone, P.headgear, { closed: false });
+      const w = 0.03; b.box(w, 0.075, 0.008, [0.07, brow + 0.1, z - 0.082], bone, P.metal, [1, 1], 0.3);                     // the loop of the cockade
+      if (cut.plume && hero) b.cap([0.072, brow + 0.13, z - 0.075], [0.075, brow + 0.36, z - 0.065], 0.02, 0.03, bone, P.plume, 7, 2);
+    }
   } else if (kind === 'helmet') {
-    b.ell([0, brow + 0.04, z], [0.11, 0.1, 0.12], bone, P.headgear, hero ? 14 : near ? 10 : 6, hero ? 7 : near ? 5 : 3);
+    b.ell([0, brow + 0.035, z + 0.004], [0.105, 0.115, 0.12], bone, P.headgear, hero ? 12 : near ? 9 : 6, hero ? 6 : near ? 5 : 3);
     if (near) {
-      b.box(0.035, 0.1, 0.24, [0, brow + 0.15, z + 0.02], bone, P.metal);                                  // the crest
-      b.cap([0, brow + 0.17, z - 0.08], [0, brow + 0.08, z + 0.24], 0.03, 0.05, bone, P.plume, 6, 1);     // the horsehair
-      b.box(0.2, 0.012, 0.06, [0, brow - 0.02, z - 0.12], bone, P.metal, [1, 1], -0.2);                    // the peak
+      /* the band with the plate, the peak, the comb over the crown and the horsehair along it */
+      b.lathe([[brow - 0.004, 0.104, 0.12, z + 0.004], [brow + 0.028, 0.107, 0.122, z + 0.004]], 0, bone, P.metal, hero ? 14 : 9, false, false);
+      visor(b, brow, 0.1, 0.115, z + 0.004, 0.05, 0.028, bone, P.boots, hero);
+      const n = hero ? 5 : 4, over = (t: number, r: number): V3 => { const a = -1.0 + 2.75 * t; return [0, brow + 0.03 + Math.cos(a) * r, z + 0.004 + Math.sin(a) * r * 1.04]; };
+      for (let i = 0; i < n; i++) {
+        const t = i / n, u = (i + 1) / n;
+        b.cap(over(t, 0.118), over(u, 0.118), 0.016, 0.016, bone, P.metal, 4, 0);
+        b.cap(over(t, 0.15), over(u, 0.15), 0.026 + 0.012 * Math.sin(Math.PI * t), 0.026 + 0.012 * Math.sin(Math.PI * u), bone, P.plume, hero ? 6 : 5, i === 0 || i === n - 1 ? 1 : 0);
+      }
+      if (hero) for (const s of [-1, 1]) for (let i = 0; i < 3; i++) b.ell([s * 0.093, brow - 0.016 - i * 0.04, z - 0.03 + i * 0.008], [0.012, 0.021, 0.012], bone, P.metal, 4, 2);   // the chin scales
     }
   }
 }
@@ -512,126 +601,207 @@ export function infantryman(detail: Detail | 0 | 1, hat: Headgear, opts: { pack?
   return b.geometry();
 }
 
-/** A troop horse (withers at about 1.52 m), facing −z, without its rider: barrel, neck and head lofted to the horse's own
- *  profile (the crest rising from the withers to the poll, the throat, the jowl, the face narrowing to the muzzle), ears, eyes,
- *  nostrils, mane and forelock, the tail's dock and hair, four legs of two bones with the knee or the hock, the fetlock and a
- *  hoof; the tack by `tack`: a cavalry saddle on its shabraque with the breast strap and the girth ('cavalry'), or a draught
- *  collar with the traces ('team' — the saddle of the driver who rides the near horse is on bone `seat`). The far horse keeps the
- *  silhouette: a head on a neck, the legs with their joints, never a slab. */
+/* the skin of the horse in each detail, laid once and copied into every figure */
+interface Hide { body: Spot[][]; neckFrom: number; head: Spot[][]; fore: Spot[][]; hind: Spot[][]; mane: Spot[][]; tail: Spot[][] }
+const HIDES = new Map<Detail, Hide>();
+const mirrored = (at: P3, n: P3): Spot => ({ p: at, n });
+function hide(detail: 'hero' | 'near'): Hide {
+  const had = HIDES.get(detail); if (had) return had;
+  const hero = detail === 'hero', pick = (a: number, b: number): number => (hero ? a : b);
+  const body = rings(BODY, WHOLE, SPINE, pick(17, 13), pick(14, 10), 0.6, hero ? [4, 1] : [3, 1]), middle = (row: readonly Spot[]): number => row.reduce((z, q) => z + q.p[2], 0) / row.length;
+  const mane: Spot[][] = [], tail: Spot[][] = [];
+  { /* the mane: a sheet over the crest to the right side, its lower edge in locks */
+    const cols = pick(25, 13), rows = 3;
+    for (let r = 0; r < rows; r++) mane.push(Array.from({ length: cols }, (_, i) => {
+      const t = i / (cols - 1), { p, y, z } = along(CREST, t), v = r / (rows - 1), lock = i % 2 ? 0.75 + 0.25 * Math.sin(i * 1.3) : 0.42 + 0.3 * Math.sin(i * 1.7), a = -0.5 + v * ((1.3 + 0.55 * (v > 0.9 ? lock : 0.6)) * step(-0.06, 0.16, t) + 0.28);
+      const dx = Math.sin(a), up = Math.cos(a), dy = up * -z, dz = up * y, d = reach(BODY, p, dx, dy, dz, 0.5) + 0.02 + 0.012 * Math.sin(v * Math.PI * 0.85), q: P3 = [p[0] + dx * d, p[1] + dy * d - 0.02 * v, p[2] + dz * d];
+      return mirrored(q, slope(BODY, ...q));
+    }));
+  }
+  { /* the tail: the dock and the hair about it, thin at the end */
+    const rows = pick(8, 6), n = pick(8, 6);
+    for (let r = 0; r < rows; r++) {
+      const t = r / (rows - 1), { p, y, z } = along(TAIL, t), w = 0.03 + 0.052 * step(0.05, 0.55, t) - 0.074 * step(0.6, 1, t);
+      tail.push(Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2, k = w * (1 + 0.16 * step(0.15, 0.5, t) * (i % 2 ? 1 : -1)), dx = Math.sin(a), up = Math.cos(a); return mirrored([p[0] + dx * k, p[1] + up * -z * k * 0.8, p[2] + up * y * k * 0.8], [dx, up * -z, up * y]); }));
+    }
+  }
+  const made: Hide = { body, neckFrom: body.findIndex((row) => middle(row) < -0.66), head: rings(HEAD, NAPE, FACE, pick(10, 6), pick(12, 8), 0.2, hero ? [2, 3] : [1, 2]),
+    fore: rings(FORE, FRONT, FORELEG, pick(10, 9), pick(8, 6), 0.12, [0, 0]), hind: rings(LEG, BACK, HINDLEG, pick(14, 11), pick(8, 7), 0.24, [0, 0]), mane, tail };
+  HIDES.set(detail, made);
+  return made;
+}
+/* a strap round the form: a band of its width, lying on the skin */
+function strapped(l: { at: P3[]; out: P3[]; along: P3 }, wide: number, off = 0.007): Spot[][] {
+  return [-0.5, 0.5].map((w) => l.at.map((p, i) => { const o = l.out[i]!; return mirrored([p[0] + o[0] * off + l.along[0] * wide * w, p[1] + o[1] * off + l.along[1] * wide * w, p[2] + o[2] * off + l.along[2] * wide * w], o); }));
+}
+/* where the reins leave the bit and where they lie before the withers */
+const BIT: V3 = [0.052, 1.475, -1.335], REINS: V3 = [0.05, 1.575, -0.56];
+
+/** A troop horse (withers at about 1.53 m), facing −z, without its rider. Near the eye it is one living form (shared/horseform.ts, as in the
+ *  1:1 scenes): each ring of its skin turns with one bone, so the neck nods and a knee folds without a gap. Ears, eyes, nostrils, a mane in
+ *  locks, the tail; the tack by `tack`: a cavalry saddle on its shabraque with the cloak rolled before it, the breast strap and the girth
+ *  ('cavalry'), or a draught collar with the traces ('team' — the saddle of the driver who rides the near horse is on bone `seat`). The far
+ *  horse keeps the silhouette: a head on a neck, the legs with their joints, never a slab. */
 export function horseBody(b: Builder, detail: Detail, opts: { tack?: 'cavalry' | 'team' } = {}): void {
-  const near = detail !== 'far', hero = detail === 'hero', H = HORSE, cp = near ? 1 : 0, tack = opts.tack ?? 'cavalry';
-  const sg = hero ? 16 : near ? 11 : 6;
-  /* the barrel: chest, belly, flank, quarters (sections along z: half-width, half-height, height of the centre) */
-  b.loft(near
-    ? [[-0.9, 0.08, 0.09, 1.24], [-0.84, 0.215, 0.235, 1.2], [-0.66, 0.25, 0.3, 1.2], [-0.3, 0.265, 0.32, 1.22], [0.05, 0.272, 0.322, 1.22],
-      [0.4, 0.265, 0.31, 1.245], [0.62, 0.25, 0.29, 1.265], [0.78, 0.195, 0.23, 1.27], [0.88, 0.08, 0.1, 1.24]]
-    : [[-0.86, 0.1, 0.12, 1.22], [-0.62, 0.22, 0.28, 1.2], [0.05, 0.25, 0.3, 1.23], [0.62, 0.23, 0.27, 1.27], [0.86, 0.1, 0.12, 1.24]], B.body, P.hide, sg);
-  /* the neck: from the withers and the breast up to the poll, the crest convex, the throat rising to the jaw */
-  b.loft(near
-    ? [[-1.03, 0.078, 0.105, 1.84], [-0.97, 0.088, 0.14, 1.765], [-0.87, 0.1, 0.185, 1.64], [-0.76, 0.12, 0.235, 1.5], [-0.63, 0.145, 0.27, 1.38], [-0.46, 0.16, 0.26, 1.3]]
-    : [[-1.02, 0.08, 0.11, 1.83], [-0.86, 0.1, 0.19, 1.63], [-0.66, 0.14, 0.27, 1.39], [-0.46, 0.16, 0.26, 1.3]], B.neck, P.hide, hero ? 14 : near ? 10 : 5);
-  /* the head: the poll and the jowl, the flat of the face, the muzzle */
-  b.loft(near
-    ? [[-1.53, 0.048, 0.06, 1.59], [-1.47, 0.06, 0.09, 1.615], [-1.34, 0.066, 0.105, 1.7], [-1.21, 0.08, 0.122, 1.775], [-1.09, 0.096, 0.15, 1.81], [-0.98, 0.085, 0.14, 1.845]]
-    : [[-1.5, 0.05, 0.07, 1.6], [-1.3, 0.068, 0.105, 1.71], [-1.08, 0.095, 0.15, 1.81], [-0.98, 0.085, 0.14, 1.845]], B.hhead, P.hide, hero ? 14 : near ? 10 : 5);
-  for (const s of [-1, 1]) b.cap([s * 0.05, 1.96, -1.0], [s * 0.072, 2.11, -0.965], near ? 0.03 : 0.03, 0.006, B.hhead, P.hide, hero ? 7 : near ? 5 : 3, 0, [0.7, 1]);   // the ears
-  if (near) {
-    b.ell([0, 1.585, -1.47], [0.06, 0.07, 0.065], B.hhead, P.hide, hero ? 10 : 7, hero ? 6 : 4);                          // the muzzle
-    for (const s of [-1, 1]) {
-      b.ell([s * 0.089, 1.865, -1.115], [0.017, 0.021, 0.026], B.hhead, P.boots, hero ? 8 : 5, hero ? 5 : 3);             // the eyes
-      b.ell([s * 0.03, 1.585, -1.525], [0.011, 0.017, 0.008], B.hhead, P.boots, 6, 3);                                    // the nostrils
+  const H = HORSE, tack = opts.tack ?? 'cavalry', limbs = [[-1, B.legFL, B.legFLlow, B.hoofFL, true], [1, B.legFR, B.legFRlow, B.hoofFR, true], [-1, B.legHL, B.legHLlow, B.hoofHL, false], [1, B.legHR, B.legHRlow, B.hoofHR, false]] as const;
+  if (detail === 'far') {
+    b.loft([[-0.8, 0.1, 0.12, 1.16], [-0.6, 0.21, 0.27, 1.17], [0.05, 0.255, 0.29, 1.17], [0.6, 0.22, 0.26, 1.23], [0.84, 0.09, 0.13, 1.26]], B.body, P.hide, 6);
+    b.loft([[-1.03, 0.078, 0.1, 1.79], [-0.87, 0.095, 0.165, 1.58], [-0.68, 0.13, 0.25, 1.36], [-0.46, 0.15, 0.25, 1.25]], B.neck, P.hide, 5);
+    b.loft([[-1.44, 0.045, 0.055, 1.43], [-1.28, 0.06, 0.09, 1.56], [-1.12, 0.08, 0.125, 1.73], [-1.0, 0.075, 0.1, 1.8]], B.hhead, P.hide, 5);
+    for (const s of [-1, 1]) b.cap([s * 0.045, 1.86, -1.03], [s * 0.065, 2.0, -1.045], 0.028, 0.006, B.hhead, P.hide, 3, 0, [0.7, 1]);   // the ears
+    const from = b.bone.length; b.cap([0, 1.36, 0.86], [0, 0.55, 1.04], 0.055, 0.06, B.tail, P.boots, 4, 0, [0.6, 1]); b.marked(from, HAIR);
+    for (const [s, up, low, hoof, fore] of limbs) {
+      const L = fore ? H.fore : H.hind, x = L.x * s, back = fore ? 0 : H.hind.hockBack;
+      b.cap([x, L.top + (fore ? 0.18 : 0.14), L.z - (fore ? 0.02 : 0.12)], [x, L.knee, L.z + back], fore ? 0.12 : 0.14, 0.05, up, P.hide, 4, 0, [1, 0.8]);
+      const at = b.bone.length; b.cap([x, L.knee, L.z + back], [x, L.fetlock, L.z + back * 0.4], 0.044, 0.036, low, P.hide, 4, 0, [1, 1.12]); b.marked(at, 0.9);
+      b.lathe([[0.0, 0.05, 0.055, L.z - 0.04], [0.15, 0.04, 0.04, L.z - 0.02]], x, hoof, P.boots, 4);
     }
-    /* the mane along the crest, the forelock between the ears */
-    for (let i = 0; i < 6; i++) { const t = i / 5, z = -0.5 - t * 0.49, y = 1.58 + t * 0.38; b.cap([0, y, z], [0, y + 0.03, z - 0.1], 0.03, 0.025, B.neck, P.boots, 5, 1, [0.45, 1]); }
-    b.cap([0, 2.0, -1.0], [0, 1.9, -1.1], 0.03, 0.018, B.hhead, P.boots, 5, 1, [0.6, 1]);
-    /* the tail: the dock, and the hair falling from it */
-    b.cap([0, 1.43, 0.84], [0, 1.22, 1.0], 0.06, 0.045, B.tail, P.hide, 7, 1);
-    b.cap([0, 1.26, 0.99], [0, 0.6, 1.07], 0.045, 0.085, B.tail, P.boots, hero ? 10 : 7, 2, [0.55, 1]);
-    /* the bridle: browband, cheek straps, noseband; the reins to the withers */
-    b.cap([-0.085, 1.94, -1.02], [0.085, 1.94, -1.02], 0.008, 0.008, B.hhead, P.belts, 4, 0);
-    for (const s of [-1, 1]) {
-      b.cap([s * 0.088, 1.93, -1.03], [s * 0.065, 1.62, -1.4], 0.008, 0.008, B.hhead, P.belts, 4, 0);
-      b.cap([s * 0.066, 1.62, -1.4], [s * 0.2, 1.58, -0.45], 0.006, 0.006, B.neck, P.belts, 4, 0);
-    }
-    b.cap([-0.07, 1.66, -1.4], [0.07, 1.66, -1.4], 0.012, 0.012, B.hhead, P.belts, 4, 0);
-  } else {
-    b.cap([0, 1.4, 0.85], [0, 0.75, 1.02], 0.055, 0.06, B.tail, P.boots, 4, 0, [0.6, 1]);
-  }
-  /* four legs: forearm (or gaskin), cannon, hoof; the knee, the hock and the fetlock round */
-  const legs = [[-1, 'fore', B.legFL, B.legFLlow, B.hoofFL], [1, 'fore', B.legFR, B.legFRlow, B.hoofFR], [-1, 'hind', B.legHL, B.legHLlow, B.hoofHL], [1, 'hind', B.legHR, B.legHRlow, B.hoofHR]] as const;
-  for (const [s, kind, up, low, hoof] of legs) {
-    const L = kind === 'fore' ? H.fore : H.hind, x = L.x * s, back = kind === 'hind' ? H.hind.hockBack : 0, ls = hero ? 10 : near ? 7 : 4;
-    if (kind === 'fore') b.cap([x, L.top + 0.18, L.z - 0.05], [x, L.knee, L.z], 0.125, 0.052, up, P.hide, ls, cp, [1, 0.85]);
-    else b.cap([x, L.top + 0.14, L.z - 0.1], [x, L.knee, L.z + back], 0.14, 0.054, up, P.hide, ls, cp, [1, 0.78]);
-    b.cap([x, L.knee, L.z + back], [x, L.fetlock + 0.02, L.z + back * 0.3], 0.046, 0.036, low, P.hide, ls, cp, [1, 1.12]);
-    if (near) {
-      b.ell([x, L.knee, L.z + back * (kind === 'hind' ? 1.25 : 1) + 0.008], [0.048, 0.06, 0.055], low, P.hide, ls, 4);              // the knee or the hock
-      b.ell([x, L.fetlock, L.z + back * 0.3 + 0.006], [0.042, 0.048, 0.05], low, P.hide, ls, 4);                                 // the fetlock
-      b.cap([x, L.fetlock, L.z + back * 0.3], [x, 0.075, L.z - 0.03], 0.034, 0.036, hoof, P.hide, ls, 1);                        // the pastern
-      b.lathe([[0.0, 0.052, 0.058, L.z - 0.045], [0.04, 0.048, 0.054, L.z - 0.042], [0.085, 0.04, 0.043, L.z - 0.034]], x, hoof, P.boots, hero ? 10 : 7);   // the hoof
-    } else b.lathe([[0.0, 0.05, 0.055, L.z - 0.04], [0.15, 0.04, 0.04, L.z - 0.02]], x, hoof, P.boots, 4);
-  }
-  if (!near) {
-    if (tack === 'cavalry') b.box(0.5, 0.08, 0.6, [0, 1.56, 0.0], B.body, P.cloth, [0.85, 1]);
+    if (tack === 'cavalry') b.box(0.52, 0.1, 0.66, [0, 1.5, 0.0], B.body, P.cloth, [0.7, 1]);
     return;
   }
+  const hero = detail === 'hero', K = hide(detail);
+  b.sheet(K.body, (r) => (r >= K.neckFrom ? B.neck : B.body), P.hide);
+  b.sheet(K.head, B.hhead, P.hide, { mark: (p) => 0.75 * step(1.52, 1.42, p[1]) });
+  for (const [s, up, low, hoof, fore] of limbs) {
+    const rows = fore ? K.fore : K.hind, L = fore ? H.fore : H.hind, height = (r: number): number => rows[r]!.reduce((y, q) => y + q.p[1], 0) / rows[r]!.length;
+    b.sheet(rows, (r) => { const y = height(r); return y > L.knee + 0.02 ? up : y > L.fetlock + 0.01 ? low : hoof; }, P.hide, { side: s, mark: (p) => step(0.66, 0.42, p[1]) });
+    const [x, z] = HOOFS[fore ? 0 : 1], from = b.bone.length;
+    b.lathe([[0.0, 0.058, 0.064, z - 0.012], [0.08, 0.047, 0.052, z + 0.006], [0.092, 0.036, 0.04, z + 0.014]], s * x, hoof, P.boots, hero ? 8 : 6);
+    b.marked(from, LEATHER);
+  }
+  b.sheet(K.mane, B.neck, P.boots, { closed: false, side: 1, mark: HAIR });
+  b.sheet(K.tail, B.tail, P.boots, { mark: HAIR });
+  for (const s of [-1, 1] as const) {
+    /* the ears: a leaf rolled about its own hollow */
+    const rows = hero ? 4 : 3, n = hero ? 5 : 3;
+    b.sheet(Array.from({ length: rows }, (_, r) => { const t = r / (rows - 1), w = 0.034 * Math.sqrt(Math.max(0, 1 - t)) * (0.75 + 0.9 * t * (1 - t)) + 0.0015; return Array.from({ length: n }, (_q, i) => { const a = -2.2 + (4.4 * i) / (n - 1), c = Math.sin(a), k = Math.cos(a); return mirrored([0.045 + 0.018 * t + c * w, 1.865 + 0.135 * t, -1.035 - 0.012 * t + 0.02 * t * t + k * w * 0.9], [c, 0.1, k]); }); }), B.hhead, P.hide, { closed: false, side: s, mark: 0.3 });
+    const from = b.bone.length;
+    b.ell([s * 0.079, 1.758, -1.172], [0.015, 0.017, 0.021], B.hhead, P.boots, hero ? 7 : 5, hero ? 4 : 3);                 // the eyes
+    if (hero) b.ell([s * 0.043, 1.44, -1.436], [0.01, 0.019, 0.011], B.hhead, P.boots, 6, 3);                              // the nostrils
+    b.marked(from, LEATHER);
+  }
+  { const from = b.bone.length; b.cap([0, 1.9, -1.05], [0.008, 1.78, -1.19], 0.03, 0.012, B.hhead, P.boots, 5, 1, [1, 0.5]); b.marked(from, HAIR); }   // the forelock
+  /* the bridle: headpiece, noseband, cheek straps, the bit's rings, the reins to the withers (the rider's hand takes them on: rider) */
+  const around = hero ? 10 : 8;
+  b.sheet(strapped(loop(HEAD, FACE, 0.12, around, 0.2), 0.022), B.hhead, P.belts, { mark: LEATHER });
+  b.sheet(strapped(loop(HEAD, FACE, 0.66, around, 0.2), 0.024), B.hhead, P.belts, { mark: LEATHER });
+  for (const s of [-1, 1] as const) {
+    const n = hero ? 5 : 3, side = Array.from({ length: n }, (_, i) => { const { p } = along(FACE, 0.12 + (0.66 / (n - 1)) * i); return [reach(HEAD, p, 1, 0, 0, 0.2), p[1], p[2]] as P3; });
+    b.sheet(strapped({ at: side, out: side.map((): P3 => [1, 0, 0]), along: [0, 0.55, 0.83] }, 0.02), B.hhead, P.belts, { closed: false, side: s, mark: LEATHER });
+    if (hero) b.ell([s * BIT[0], BIT[1], BIT[2]], [0.008, 0.024, 0.024], B.hhead, P.steel, 7, 3);
+    b.link([s * BIT[0], BIT[1], BIT[2]], B.hhead, [s * REINS[0], REINS[1], REINS[2]], B.neck, 0.0065, P.belts, LEATHER);
+  }
+  const trunk = (z: number, from: number, to: number, n: number, off: number): Spot[] => Array.from({ length: n }, (_, i) => {
+    const a = from + ((to - from) * i) / (n - 1), d = reach(WHOLE, [0, 1.2, z], Math.sin(a), Math.cos(a), 0, 0.5) + off, q: P3 = [Math.sin(a) * d, 1.2 + Math.cos(a) * d, z]; return mirrored(q, slope(WHOLE, ...q));
+  });
+  const girth = (z: number, off: number, part: number, mark: number): void => { b.sheet([trunk(z + 0.03, 1.2, 5.08, hero ? 12 : 8, off), trunk(z - 0.03, 1.2, 5.08, hero ? 12 : 8, off)], B.body, part, { closed: false, mark }); };
   if (tack === 'cavalry') {
-    /* the shabraque over the back and down both flanks, the saddle with its pommel and cantle, the holsters, the breast strap,
-       the girth */
-    b.box(0.42, 0.035, 0.64, [0, 1.548, 0.0], B.body, P.cloth);
-    for (const s of [-1, 1]) b.box(0.03, 0.34, 0.64, [s * 0.236, 1.39, 0.0], B.body, P.cloth, [1, 1], 0, 0, s * 0.32);
-    b.ell([0, 1.6, 0.0], [0.16, 0.055, 0.24], B.body, P.boots, hero ? 12 : 8, 4);
-    b.ell([0, 1.64, -0.2], [0.09, 0.06, 0.05], B.body, P.boots, 7, 4);
-    b.ell([0, 1.66, 0.22], [0.12, 0.07, 0.05], B.body, P.boots, 7, 4);
-    b.cap([-0.2, 1.55, -0.62], [0.2, 1.55, -0.62], 0.05, 0.05, B.body, P.cloth, 6, 1);
-    b.cap([-0.21, 1.3, -0.6], [0, 1.2, -0.85], 0.012, 0.012, B.body, P.belts, 4, 0); b.cap([0, 1.2, -0.85], [0.21, 1.3, -0.6], 0.012, 0.012, B.body, P.belts, 4, 0);
-    b.loft([[-0.33, 0.256, 0.307, 1.23], [-0.28, 0.256, 0.307, 1.23]], B.body, P.belts, hero ? 14 : 10);
-    if (hero) for (const s of [-1, 1]) {
-      b.box(0.012, 0.5, 0.025, [s * 0.25, 1.36, -0.04], B.body, P.boots);                                 // the stirrup leathers
-      b.box(0.07, 0.015, 0.11, [s * 0.27, 1.1, -0.24], B.body, P.steel);                                   // the stirrups
+    /* the shabraque over the back and down both flanks, longer behind; the saddle with its pommel and cantle; the cloak rolled before
+       it; the breast strap, the girth, the stirrups on their leathers */
+    const cols = hero ? 6 : 4, n = hero ? 13 : 9;
+    b.sheet(Array.from({ length: cols }, (_, c) => { const t = c / (cols - 1), end = 1.62 + 0.34 * step(0.35, 1, t) - 0.16 * (c === 0 || c === cols - 1 ? 1 : 0); return trunk(0.44 - 0.82 * (1 - t) + 0.02 * (t - 0.5), -end, end, n, 0.017); }).reverse(), B.body, P.cloth, { closed: false });
+    b.ell([0, 1.545, 0.02], [0.17, 0.1, 0.27], B.body, P.boots, hero ? 10 : 7, 4);
+    b.ell([0, 1.62, -0.2], [0.085, 0.075, 0.05], B.body, P.boots, 7, 4);
+    b.ell([0, 1.64, 0.25], [0.13, 0.075, 0.05], B.body, P.boots, 7, 4);
+    for (const s of [-1, 1]) b.cap([0, 1.635, -0.29], [s * 0.21, 1.47, -0.32], 0.058, 0.05, B.body, P.cloth, hero ? 7 : 6, 1);
+    girth(-0.24, 0.021, P.belts, LEATHER);
+    const breast = (w: number): Spot[] => Array.from({ length: hero ? 11 : 7 }, (_, i) => { const u = i / (hero ? 10 : 6) * 2 - 1, a = u * 1.5, y = 1.22 + 0.12 * u * u + w, d = reach(WHOLE, [0, y, -0.45], Math.sin(a), 0, -Math.cos(a), 0.6) + 0.02, q: P3 = [Math.sin(a) * d, y, -0.45 - Math.cos(a) * d]; return mirrored(q, slope(WHOLE, ...q)); });
+    b.sheet([breast(0.014), breast(-0.014)], B.body, P.belts, { closed: false, mark: LEATHER });
+    for (const s of [-1, 1]) {
+      if (hero) b.box(0.012, 0.5, 0.028, [s * 0.292, 1.34, -0.14], B.body, P.boots, [1, 1], 0.12);                       // the stirrup leathers
+      b.box(0.1, 0.014, 0.05, [s * 0.292, 1.02, -0.25], B.body, P.steel);                                             // the stirrups
+      if (hero) for (const d of [-0.048, 0.048]) b.cap([s * 0.292 + d, 1.02, -0.25], [s * 0.292, 1.15, -0.22], 0.006, 0.006, B.body, P.steel, 4, 0);
     }
   } else {
     /* a draught horse's collar round the base of the neck, the hames on it, the traces back along both flanks; a pad and girth;
        the driver's saddle (bone `seat`: only the near horse of a pair carries one) */
-    const N = hero ? 12 : 8, cz = -0.68, cy = 1.36, ry = 0.25, rx = 0.17, tilt = 0.55;
-    const ring = (k: number): V3 => { const a = (k / N) * Math.PI * 2, v = Math.sin(a) * ry; return [Math.cos(a) * rx, cy + v * Math.cos(tilt), cz - v * Math.sin(tilt)]; };
-    for (let k = 0; k < N; k++) b.cap(ring(k), ring(k + 1), 0.034, 0.034, B.neck, P.boots, 5, 0);
+    const N = hero ? 12 : 8, ring = loop(BODY, SPINE, 0.725, N, 0.5), at = (k: number): V3 => { const p = ring.at[k % N]!, o = ring.out[k % N]!; return [p[0] + o[0] * 0.016, p[1] + o[1] * 0.016, p[2] + o[2] * 0.016]; };
+    for (let k = 0; k < N; k++) b.cap(at(k), at(k + 1), 0.036, 0.036, B.neck, P.boots, 5, 0);
     for (const s of [-1, 1]) {
-      b.cap([s * 0.2, 1.22, -0.62], [s * 0.26, 1.18, 0.5], 0.011, 0.011, B.body, P.boots, 4, 0);
-      b.cap([s * 0.26, 1.18, 0.5], [s * 0.3, 1.0, 1.4], 0.011, 0.011, B.body, P.boots, 4, 0);
+      const side = (z: number): V3 => [s * (reach(WHOLE, [0, 1.19, z], 1, 0, 0, 0.5) + 0.013), 1.19, z], line: V3[] = [[s * 0.2, 1.2, -0.66], side(-0.4), side(-0.1), side(0.25), [s * 0.285, 1.17, 0.55]];
+      for (let k = 0; k < line.length - 1; k++) b.cap(line[k]!, line[k + 1]!, 0.011, 0.011, B.body, P.boots, 4, 0);
+      b.cap([s * 0.285, 1.17, 0.55], [s * 0.3, 1.0, 1.4], 0.011, 0.011, B.body, P.boots, 4, 0);
     }
-    b.loft([[-0.33, 0.256, 0.307, 1.23], [-0.26, 0.256, 0.307, 1.23]], B.body, P.boots, 10);
-    b.ell([0, 1.58, -0.02], [0.15, 0.05, 0.22], B.seat, P.boots, 8, 4);
-    b.box(0.4, 0.03, 0.5, [0, 1.545, -0.02], B.seat, P.cloth);
+    girth(-0.24, 0.01, P.boots, LEATHER);
+    b.ell([0, 1.535, 0.0], [0.16, 0.09, 0.24], B.seat, P.boots, hero ? 10 : 7, 4);
+    b.sheet([trunk(-0.27, -1.25, 1.25, 9, 0.014), trunk(0.27, -1.25, 1.25, 9, 0.014)], B.seat, P.cloth, { closed: false });
   }
 }
 
-/** The rider on a horse: thighs along the flanks, boots, the torso upright, arms, head and headgear; a cuirass where the plate
- *  names one; the sabre (or the lance) in the right hand, carried by the shader. */
+/* the rider's trunk: heights, half-widths, half-depths, the middle */
+const RIDER: [number, number, number, number][] = [[1.6, 0.175, 0.15, 0.06], [1.68, 0.165, 0.125, 0.055], [1.78, 0.15, 0.108, 0.05], [1.92, 0.168, 0.117, 0.045], [2.06, 0.187, 0.122, 0.045], [2.15, 0.19, 0.1, 0.05], [2.2, 0.13, 0.078, 0.05], [2.235, 0.072, 0.066, 0.05]];
+/* a point of the trunk at a height, `a` round from the front to the right */
+function onTrunk(at: readonly [number, number, number, number][], y: number, a: number, off: number): Spot {
+  let i = 0; while (i < at.length - 2 && y > at[i + 1]![0]) i++;
+  const p = at[i]!, q = at[i + 1]!, t = Math.min(1, Math.max(0, (y - p[0]) / (q[0] - p[0]))), m = (k: 1 | 2 | 3): number => p[k] + (q[k] - p[k]) * t, rx = m(1), rz = m(2), dx = Math.sin(a) / rx, dz = -Math.cos(a) / rz, n = Math.hypot(dx, dz);
+  return { p: [Math.sin(a) * rx + (dx / n) * off, y, m(3) - Math.cos(a) * rz + (dz / n) * off], n: [dx / n, 0, dz / n] };
+}
+/** A belt over one shoulder to the other hip: the cut of the trunk by a leaning plane, `wide` across, lying on the coat all the way round. */
+export function sling(at: readonly [number, number, number, number][], shoulder: V3 | readonly number[], hip: readonly number[], wide: number, n: number, off = 0.009): Spot[][] {
+  const m = (shoulder[1]! - hip[1]!) / (shoulder[0]! - hip[0]!), low = at[0]![0], high = at[at.length - 1]![0], w = (wide / 2) * Math.hypot(1, m);
+  return [w, -w].map((d) => Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * Math.PI * 2, f = (y: number): number => shoulder[1]! + d + m * (onTrunk(at, y, a, 0).p[0] - shoulder[0]!) - y;
+    let lo = low, hi = high; for (let k = 0; k < 22; k++) { const y = (lo + hi) / 2; if (f(y) > 0) lo = y; else hi = y; }
+    return onTrunk(at, (lo + hi) / 2, a, off);
+  }));
+}
+/** A piece of cloth on the trunk — lapels, a plastron: from the angle −a to a at each height, narrowing as `half` says. */
+export function plastron(at: readonly [number, number, number, number][], y0: number, y1: number, half: (t: number) => number, rows: number, n: number, off = 0.007): Spot[][] {
+  return Array.from({ length: rows }, (_, r) => { const t = r / (rows - 1), y = y1 + (y0 - y1) * t; return Array.from({ length: n }, (_q, i) => onTrunk(at, y, (1 - (2 * i) / (n - 1)) * half(t), off)); });
+}
+
+/** The rider on a horse: the thighs along the flanks, high boots in the stirrups, the torso upright with its collar, breast, shoulder
+ *  belt and sword belt; the reins from the horse's withers in his left hand; a cuirass where the plate names one; the sabre (or the
+ *  lance) in the right hand, carried by the shader, its scabbard at the left side. */
 export function rider(b: Builder, detail: Detail, hat: Headgear, cut: Cut = PLAIN, opts: { cuirass?: boolean; lance?: boolean; unarmed?: boolean; seat?: number } = {}): void {
-  const near = detail !== 'far', hero = detail === 'hero', cp = near ? 1 : 0, sg = hero ? 9 : near ? 6 : 4, legs = opts.seat ?? B.body;
+  const near = detail !== 'far', hero = detail === 'hero', cp = near ? 1 : 0, sg = hero ? 8 : near ? 6 : 4, legs = opts.seat ?? B.body, inner = near ? 0.13 : 0;
   for (const s of [-1, 1]) {
-    b.cap([s * 0.15, 1.72, 0.08], [s * 0.27, 1.52, -0.28], 0.075, 0.06, legs, P.trousers, sg, cp);
-    b.cap([s * 0.262, 1.548, -0.25], [s * 0.28, 1.08, -0.18], 0.068, 0.05, legs, P.boots, sg, cp);   // the boot, over the knee
-    if (near) b.ell([s * 0.28, 1.05, -0.24], [0.045, 0.04, 0.12], legs, P.boots, 5, 3);
+    b.cap([s * 0.115, 1.715, 0.07], [s * 0.275, 1.51, -0.27], 0.094, 0.07, legs, P.trousers, sg, cp);
+    if (near) {
+      /* the boot: its stiff top over the knee, the calf, the foot in the stirrup, the heel */
+      b.cap([s * 0.282, 1.56, -0.285], [s * 0.288, 1.38, -0.225], 0.086, 0.069, legs, P.boots, sg, 0);
+      b.cap([s * 0.288, 1.38, -0.225], [s * 0.292, 1.08, -0.175], 0.069, 0.046, legs, P.boots, sg, 0);
+      b.ell([s * 0.294, 1.062, -0.232], [0.043, 0.038, 0.128], legs, P.boots, hero ? 7 : 5, 3);
+    } else b.cap([s * 0.275, 1.548, -0.26], [s * 0.288, 1.08, -0.2], 0.074, 0.05, legs, P.boots, sg, 0);
   }
   if (near) {
-    b.lathe([[1.68, 0.17, 0.12, 0.05], [1.85, 0.16, 0.11, 0.05], [2.0, 0.18, 0.12, 0.045], [2.12, 0.2, 0.11, 0.05], [2.2, 0.11, 0.07, 0.05]], 0, B.torso, P.coat, hero ? 14 : 9);
-    b.lathe([[2.18, 0.068, 0.066, 0.05], [2.24, 0.066, 0.064, 0.05]], 0, B.torso, P.collar, 7, false, false);
-  } else b.lathe([[1.68, 0.17, 0.12, 0.05], [2.12, 0.19, 0.11, 0.05], [2.2, 0.1, 0.07, 0.05]], 0, B.torso, P.coat, 5);
-  if (opts.cuirass) b.lathe([[1.82, 0.185, 0.132, 0.05], [2.0, 0.198, 0.138, 0.045], [2.13, 0.205, 0.125, 0.05]], 0, B.torso, P.armour, hero ? 14 : near ? 9 : 5, false, false);
-  else if (near) b.box(0.22, 0.3, 0.02, [0, 2.0, -0.075], B.torso, P.lapels, [1.1, 1]);
-  if (near && cut.epaulettes) for (const s of [-1, 1]) b.ell([s * 0.19, 2.2, 0.05], [0.06, 0.018, 0.055], B.torso, P.epaulettes, 6, 3);
-  for (const [s, upper, fore] of [[-1, B.upperArmL, B.foreArmL], [1, B.upperArmR, B.foreArmR]] as const) {
-    b.cap([s * 0.2, 2.15, 0.05], [s * 0.22, 1.88, 0.05], 0.055, 0.046, upper, P.coat, sg, cp);
-    b.cap([s * 0.22, 1.88, 0.05], [s * 0.22, 1.64, 0.04], 0.046, 0.04, fore, P.cuffs, sg, cp);
-    if (near) b.ell([s * 0.22, 1.6, 0.04], [0.032, 0.045, 0.04], fore, P.skin, 5, 3);
+    b.lathe(RIDER, 0, B.torso, P.coat, hero ? 14 : 10);
+    b.lathe([[2.195, 0.073, 0.071, 0.05], [2.255, 0.069, 0.068, 0.048]], 0, B.torso, P.collar, hero ? 10 : 7, false, false);
+    b.lathe([[1.725, 0.166, 0.124, 0.052], [1.765, 0.163, 0.121, 0.051]], 0, B.torso, P.belts, hero ? 14 : 9, false, false);          // the sword belt
+    if (opts.cuirass) b.lathe([[1.76, 0.172, 0.125, 0.05], [1.8, 0.166, 0.125, 0.049], [1.94, 0.186, 0.143, 0.044], [2.06, 0.2, 0.146, 0.044], [2.14, 0.187, 0.118, 0.05]], 0, B.torso, P.armour, hero ? 14 : 10, false, false);
+    else {
+      b.sheet(plastron(RIDER, 1.8, 2.15, (t) => (cut.lapels ? 0.98 - 0.42 * t : 0.62 - 0.12 * t), hero ? 5 : 3, hero ? 7 : 5), B.torso, P.lapels, { closed: false });
+      if (hero) for (const s of [-1, 1]) for (let i = 0; i < 5; i++) { const { p } = onTrunk(RIDER, 1.84 + i * 0.065, s * ((cut.lapels ? 0.6 : 0.4) + i * 0.05), 0.009); b.ell([...p] as V3, [0.01, 0.01, 0.007], B.torso, P.metal, 4, 2); }
+      if (!opts.unarmed) b.sheet(sling(RIDER, [0.1, 2.2, 0], [-0.17, 1.76, 0], 0.045, hero ? 18 : 10, 0.013), B.torso, P.belts);        // the cartridge box's belt
+    }
+  } else {
+    b.lathe([[1.66, 0.17, 0.12, 0.05], [2.12, 0.19, 0.11, 0.05], [2.2, 0.1, 0.07, 0.05]], 0, B.torso, P.coat, 5);
+    if (opts.cuirass) b.lathe([[1.82, 0.185, 0.132, 0.05], [2.0, 0.198, 0.138, 0.045], [2.13, 0.205, 0.125, 0.05]], 0, B.torso, P.armour, 5, false, false);
   }
+  if (near && cut.epaulettes) for (const s of [-1, 1]) {
+    b.ell([s * 0.185, 2.205, 0.05], [0.062, 0.02, 0.057], B.torso, P.epaulettes, hero ? 8 : 6, 3);
+    if (hero) b.lathe([[2.135, 0.07, 0.061, 0.05], [2.205, 0.056, 0.051, 0.05]], s * 0.2, B.torso, P.epaulettes, 8, false, false);
+  }
+  for (const [s, upper, fore] of [[-1, B.upperArmL, B.foreArmL], [1, B.upperArmR, B.foreArmR]] as const) {
+    /* the forearm of the bridle hand comes in before the body: the hand is over the pommel when the shader lifts it */
+    const hx = s < 0 ? -0.22 + inner : 0.22;
+    b.cap([s * 0.195, 2.14, 0.05], [s * 0.22, 1.88, 0.05], 0.063, 0.047, upper, P.coat, sg, cp);
+    b.cap([s * 0.22, 1.88, 0.05], [hx, 1.655, 0.04], 0.047, 0.037, fore, P.coat, sg, 0);
+    if (near) {
+      const k = (t: number): V3 => [s * 0.22 + (hx - s * 0.22) * t, 1.88 - 0.225 * t, 0.05 - 0.01 * t];
+      b.cap(k(0.66), k(0.98), 0.05, 0.047, fore, P.cuffs, sg, 0);
+      b.ell([hx, 1.61, 0.036], [0.034, 0.046, 0.041], fore, P.skin, hero ? 7 : 5, hero ? 4 : 3);
+      if (hero) b.cap([hx - s * 0.02, 1.625, 0.0], [hx - s * 0.03, 1.59, -0.008], 0.013, 0.011, fore, P.skin, 5, 1);                 // the thumb
+    }
+  }
+  if (near) for (const s of [-1, 1]) b.link([s * REINS[0], REINS[1], REINS[2]], B.neck, [-0.22 + inner + s * 0.012, 1.6, 0.03], B.foreArmL, 0.0065, P.belts, LEATHER);
   manHead(b, detail, 0.05, 0.785);
   if (hat !== 'none') headgear(b, hat, 2.48, detail, B.head, 0.05, cut);
   if (opts.unarmed) return;
-  if (opts.lance) b.box(0.025, 2.9, 0.025, [0, 1.45, 0], B.musket, P.wood);
-  else { b.box(0.028, 0.86, 0.012, [0, 0.47, 0], B.musket, P.steel, [0.5, 1]); if (near) b.box(0.04, 0.14, 0.03, [0, 0.03, 0], B.musket, P.metal); }
+  if (near) b.cap([-0.2, 1.7, 0.08], [-0.33, 0.98, 0.36], 0.02, 0.013, legs, P.steel, 5, hero ? 1 : 0, [0.6, 1.2]);                     // the scabbard
+  if (opts.lance) b.cap([0, -0.75, 0], [0, 1.95, 0], 0.014, 0.012, B.musket, P.wood, near ? 5 : 3, 0).cap([0, 1.95, 0], [0, 2.17, 0], 0.017, 0.002, B.musket, P.steel, near ? 4 : 3, 0);
+  else if (near) sword(b, detail);
+  else b.box(0.028, 0.86, 0.012, [0, 0.47, 0], B.musket, P.steel, [0.5, 1]);
 }
 
 /** A horse of a gun's team in harness, facing −z, with its driver in the saddle: the shader shows the driver and his saddle on
