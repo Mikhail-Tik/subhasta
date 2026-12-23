@@ -7,6 +7,7 @@ import type { BeatKey, EraIndex } from '../core/era';
 import { formatDualDay, isoToJdn, jdnToIso } from '../core/calendar';
 import type { GroundRoute } from '../data/eras';
 import type { LessonStop, PageRef, SheetName, StopLook, StopPlace } from './route';
+import type { StopView } from './view';
 
 /** Where the page stands now, for «+ Этот кадр»: its address as the page writes it, the film's scene when the globe plays the
  *  film, and a title the teacher may keep or change. */
@@ -55,6 +56,11 @@ export interface LessonHost {
   openSheet(): void;
   /** the reading room's shelf of the cartridge's short lessons («Урок за три минуты») */
   shortLessons(): void;
+  /** the camera's view on the screen as a stop records it (lesson/view.ts), null where the place has no view of its own to give
+   *  (the film's camera, a battle's plan, the reading room) */
+  view(): StopView | null;
+  /** the camera to a recorded view, on its curve; false while the place is not ready for it or is of another kind */
+  see(v: StopView): boolean;
 }
 
 /** A field's dated bookmark (core/groundAddress.ts): the battle, the minute from its first day's midnight, the eyes. */

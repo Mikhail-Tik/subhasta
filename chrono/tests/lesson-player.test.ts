@@ -34,6 +34,8 @@ function fakeHost(over: Partial<LessonHost> = {}): { host: LessonHost; calls: st
     closeSheet: () => calls.push('close'),
     openSheet: () => calls.push('sheet lessons'),
     shortLessons: () => calls.push('short'),
+    view: () => null,
+    see: () => false,
     ...over,
   };
   return { host, calls };

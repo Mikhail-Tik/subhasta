@@ -14,6 +14,7 @@ import { lessonAct, LESSON_KEYS, type LessonAct } from './keys';
 import { plannedMinutes, readRoute, stopsWord, type LessonRoute, type StopLook } from './route';
 
 import { NOW_KEY } from './wake';
+import { readView } from './view';
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] => {
   const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e;
@@ -63,6 +64,7 @@ export class LessonPlayer {
   private free = false;
   private want = true;              // the world held (true) or running, as the stop or the teacher last asked
   private applied = false;          // that wish is given to the place now on the screen
+  private viewWant = '';            // the stop's recorded view, until the place on the screen has gone to it
   private placeKey = '';
   private tick = 0;
   private sized: ResizeObserver | null = null;
@@ -157,6 +159,7 @@ export class LessonPlayer {
     const s = this.route.stops[i]!;
     this.want = !s.run;
     this.applied = false; this.placeKey = '';
+    this.viewWant = s.view ?? '';
     this.showList(false);
     this.draw();
     this.save();
@@ -228,6 +231,9 @@ export class LessonPlayer {
       if (held !== this.want) this.host.hold(this.want);
       this.applied = true;
     }
+    /* the view the teacher recorded: once the place can take it (a scene that has drawn its rooms, a ground that has come down);
+       a place of another kind than the view's (the stop's place changed since) does not take it, and is left as it opens */
+    if (this.viewWant && key && !this.free) { const v = readView(this.viewWant); if (!v || this.host.see(v)) this.viewWant = ''; }
     const now = held ?? null;
     this.worldB.disabled = now === null;
     this.worldB.textContent = now === null ? 'Мир' : now ? '▶ Пустить мир' : '❚❚ Остановить мир';
