@@ -18,6 +18,26 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **F-4, steps 1–2 (23 Dec 2026): schema 2.7 — the things of the grounds (`fieldThings`), the first ten on Borodino (BOARD F-4;
+  codex-fable; on the author's word of 23 Dec: «Да, вводим предметы поля в схему картриджа (F-4), начни с Бородина. Предметы
+  бери по источникам, ничего прежнего не убирай»).** `6928909`, docs `222c490`.
+  **Schema 2.7 (additive; a cartridge of 2.0–2.6 reads as before; the 1812 cartridge moved to '2.7'):** `FieldThing` in
+  `types/chronoglobe.ts` — a thing lying on a battle's or a town's ground. It adds no fact: its words cite the shelf's record of
+  the same thing (`provenance`, `equipmentId`), its place is a landmark's or a unit's place with that record's own provenance
+  (`placedBy`, `near`), and how sure it is that it lay on this very spot is said by `evidence` with the ground of the choice in
+  `placed`; `shape` names the geometry, `action` what is done with it in the hand. `core/validate.ts` checks the ground, the
+  square, the shelf's record and every citation; `core/shelves.ts` carries the things on the battles shelf (the first screen's
+  core does not grow: 1426 KB of 1500).
+  **Data:** `data/research/v82/field_things_1812.json` → `tools/gen_things_1812.py` → `things.generated.json` (never edited by
+  hand). Borodino: the musket of 1808, its bayonet and the tesak of 1807 on the three works of the flèches; a 12-pounder's shot
+  and a canister on Raevsky's battery; a 6-pounder's shot on the Gorki battery; the French musket of 1777 and the jäger rifle by
+  Borodino village (the fight for the bridge at six: Bogdanovich, vol. 2, pp. 179–180); a Cossack pike where Platov's raid
+  struck; a cavalry pistol where the cuirassiers charged. Every measure is the shelf's (V); every place is «реконструкция».
+  **Shapes:** `field3d/room/shapes/field1812.ts`, nine schemes to the records' measures. `tests/schema-27.test.ts` (10: sources,
+  places, shapes, the validator's catches, the shelf, ids that stay); `tests/schema-26.test.ts` now asks «not below 2.6».
+  tsc, vitest 1418, pack, walk clean. **Open in the record:** which companies stood on the Kurgan and Gorki batteries; a
+  knapsack, a kiver, a sponge and a linstock wait for an edition on the white list. **Next (step 3):** the things on the
+  ground of the field and «взять в руки» there; then Moscow and the other fields.
 - **R-6…R-11 (23 Dec 2026): the revolution film gets its people, questions, daily life, pictures and a first 1:1 scene (lane R,
   Claude).** `0aa422db` (preview fix `6b6c82bb`). 24 people with roles, dates and 160 stops (Nicholas II from his wedding to
   Tobolsk, Lenin from Zurich through the train, the Finland station and Smolny, Trotsky from 1905 to the train of 1918, Bukharin …),
