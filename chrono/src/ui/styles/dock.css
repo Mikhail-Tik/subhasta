@@ -298,6 +298,7 @@ a.cg-crumb:hover,button.cg-crumb:hover{color:var(--gold)}
 
 /* ───────── the scene first: one line; depth by steps (Подробнее → Источники) ───────── */
 .cg-brief .cg-triad,.cg-brief .cg-air,.cg-brief .cg-quote{display:none!important}
+.cg:not(.cg-brief) .cg-stamp{display:none}
 .cg-depth{display:flex;gap:.45rem;margin:0 0 1.2rem;pointer-events:auto}
 .cg-brief .cg-depth{margin-bottom:0}
 .cg-depth-btn{appearance:none;margin:0;padding:.42rem .85rem;cursor:pointer;font:500 max(.74rem,11.5px)/1 var(--sans);color:rgba(242,236,225,.8);background:rgba(9,12,18,.45);

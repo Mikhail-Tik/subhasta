@@ -6,6 +6,7 @@ import { formatDual, formatMonths } from '../core/calendar';
 import type { EraIndex } from '../core/era';
 import type { Frame } from '../core/frame';
 import { clamp } from '../core/math';
+import { splitStamp } from '../core/stamp';
 import type { Box } from '../globe/labels';
 import type { SynchronyNode } from '../types/chronoglobe';
 import { coords, men, roman, tie } from './format';
@@ -180,6 +181,15 @@ export class Shell {
 
   touched(): void { this.hint.classList.add('cg-off'); }
 
+  /** the scene's words: its day and place, where the caption opens with them, as a small stamp over what happens (core/stamp.ts) */
+  private caption(text: string): void {
+    if (this.cache.get(this.cap) === text) return;
+    this.cache.set(this.cap, text);
+    const { stamp, text: words } = splitStamp(text);
+    if (!stamp) { this.cap.textContent = tie(text); return; }
+    const s = h('span', 'cg-stamp', tie(stamp));
+    this.cap.replaceChildren(s, document.createTextNode(tie(words)));
+  }
   private set(el: HTMLElement, text: string): void {
     if (this.cache.get(el) === text) return;
     this.cache.set(el, text); el.textContent = tie(text);
@@ -203,7 +213,7 @@ export class Shell {
       this.shownKey = key.index;
       /* the chapter's weather is the weather of its own place: a scene elsewhere does not carry it */
       this.air.hidden = !chapter.sensorySummary.weather || frame.where.name !== chapter.place.name;
-      this.set(this.cap, frame.caption);
+      this.caption(frame.caption);
       this.set(this.what, frame.what);
       this.set(this.whereName, frame.where.modernName ? `${frame.where.name} · ныне ${frame.where.modernName}` : frame.where.name);
       this.setQuote(frame.quote);

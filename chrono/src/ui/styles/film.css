@@ -57,6 +57,7 @@ body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(
 
 /* the line of story and the three answers */
 .cg-film{position:absolute;left:var(--side);right:var(--side);bottom:calc(var(--bottom) + 5.6rem);pointer-events:none}
+.cg-stamp{display:block;margin:0 0 .45rem;font:600 .8rem/1.35 var(--sans);letter-spacing:.07em;text-transform:uppercase;opacity:.7;text-wrap:balance}
 .cg-cap{max-width:38rem;margin:0 0 1.1rem;font:500 max(1.76rem,19px)/1.22 var(--serif);letter-spacing:.005em;text-wrap:balance;translate:0 calc((1 - var(--cg-in,1)) * .5rem)}
 .cg-air{max-width:46rem;margin:0 0 2rem;font:400 max(.9rem,12px)/1.5 var(--sans);color:rgba(242,236,225,.66)}
 .cg-air b{font:500 max(.64rem,9px)/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--lazurite);margin-right:.9rem}

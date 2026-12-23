@@ -1,0 +1,364 @@
+{
+ "rooms": {
+  "lomonosov-lab-1752": {
+   "items": [
+    "balance",
+    "bellows",
+    "crucible",
+    "hearth",
+    "journal",
+    "mortar",
+    "retort",
+    "smalt",
+    "table",
+    "thermometer"
+   ],
+   "eggs": 3,
+   "people": 9,
+   "clutter": 0,
+   "sametime": 5
+  },
+  "erebuni-782bc": {
+   "items": [
+    "altar",
+    "granary",
+    "helmet",
+    "inscription",
+    "karas",
+    "paint",
+    "shield",
+    "spear"
+   ],
+   "eggs": 3,
+   "people": 16,
+   "clutter": 5,
+   "sametime": 4
+  },
+  "rome-forum": {
+   "items": [
+    "aureus",
+    "bust",
+    "coin-titus",
+    "inkwell",
+    "lamp",
+    "marble",
+    "scroll"
+   ],
+   "eggs": 3,
+   "people": 29,
+   "clutter": 5,
+   "sametime": 6
+  },
+  "moscow-university-1755": {
+   "items": [
+    "books",
+    "candle",
+    "decree",
+    "desk",
+    "flasks",
+    "inkwell",
+    "letter",
+    "mortar"
+   ],
+   "eggs": 3,
+   "people": 10,
+   "clutter": 4,
+   "sametime": 5
+  },
+  "marx-london": {
+   "items": [
+    "catalogue",
+    "desk",
+    "kapital",
+    "manuscript",
+    "register",
+    "shelves",
+    "tickets",
+    "tribune"
+   ],
+   "eggs": 3,
+   "people": 11,
+   "clutter": 0,
+   "sametime": 5
+  },
+  "mendeleev-1869": {
+   "items": [
+    "balance",
+    "barometer",
+    "cards",
+    "inkwell",
+    "journal",
+    "phials",
+    "sheet",
+    "textbook"
+   ],
+   "eggs": 3,
+   "people": 3,
+   "clutter": 0,
+   "sametime": 4
+  },
+  "petrograd-1917": {
+   "items": [
+    "chair",
+    "decree-land",
+    "decrees",
+    "inkwell",
+    "map",
+    "notebook",
+    "presidium",
+    "telephone"
+   ],
+   "eggs": 3,
+   "people": 11,
+   "clutter": 3,
+   "sametime": 5
+  },
+  "dostoevsky-1866": {
+   "items": [
+    "hay",
+    "journal",
+    "newspaper",
+    "notebook",
+    "plan",
+    "samovar",
+    "tray",
+    "tub",
+    "yoke"
+   ],
+   "eggs": 3,
+   "people": 24,
+   "clutter": 12,
+   "sametime": 4
+  },
+  "novgorod-1270": {
+   "items": [
+    "bark-349",
+    "bark-351",
+    "bark-377",
+    "grivna",
+    "log",
+    "pisalo",
+    "route",
+    "scales",
+    "seal"
+   ],
+   "eggs": 3,
+   "people": 28,
+   "clutter": 10,
+   "sametime": 4
+  },
+  "kyiv-988": {
+   "items": [
+    "censer",
+    "codex",
+    "dirham",
+    "encolpion",
+    "icon",
+    "oar",
+    "pot",
+    "srebrenik",
+    "sword",
+    "whorl"
+   ],
+   "eggs": 3,
+   "people": 25,
+   "clutter": 10,
+   "sametime": 5
+  },
+  "pushkin-mikhailovskoe-1825": {
+   "items": [
+    "candle",
+    "fair-copy",
+    "inkwell",
+    "kamin",
+    "karamzin",
+    "letter",
+    "menaion",
+    "notebook",
+    "pyaltsy",
+    "quills"
+   ],
+   "eggs": 3,
+   "people": 9,
+   "clutter": 7,
+   "sametime": 5
+  },
+  "yasnaya-polyana-1873": {
+   "items": [
+    "copy",
+    "easel",
+    "inkwell",
+    "letter",
+    "manuscript",
+    "pushkin",
+    "schopenhauer",
+    "sofa",
+    "warpeace",
+    "weights"
+   ],
+   "eggs": 3,
+   "people": 9,
+   "clutter": 5,
+   "sametime": 5
+  },
+  "kronstadt-1803": {
+   "items": [
+    "chart",
+    "chronometer",
+    "circle",
+    "compass",
+    "globe",
+    "logbook",
+    "pocket",
+    "sextant",
+    "tables",
+    "telescope"
+   ],
+   "eggs": 3,
+   "people": 15,
+   "clutter": 10,
+   "sametime": 5
+  },
+  "vienna-belvedere-1759": {
+   "items": [
+    "book",
+    "easel",
+    "gazette",
+    "ode",
+    "orange",
+    "plan",
+    "posthorn",
+    "snuffbox"
+   ],
+   "eggs": 3,
+   "people": 8,
+   "clutter": 0,
+   "sametime": 7
+  },
+  "fili-1812": {
+   "items": [
+    "afisha",
+    "bicorne",
+    "candles",
+    "icons",
+    "journal",
+    "map",
+    "musket",
+    "pech"
+   ],
+   "eggs": 3,
+   "people": 16,
+   "clutter": 9,
+   "sametime": 5
+  },
+  "poklonnaya-1812": {
+   "items": [
+    "bearskin",
+    "gun",
+    "musket",
+    "plan",
+    "sketchbook",
+    "spyglass",
+    "watch"
+   ],
+   "eggs": 3,
+   "people": 23,
+   "clutter": 4,
+   "sametime": 4
+  },
+  "petrovsky-1812": {
+   "items": [
+    "bearskin",
+    "bundle",
+    "letter",
+    "musket",
+    "plan",
+    "plate",
+    "spyglass",
+    "tallcap",
+    "watch"
+   ],
+   "eggs": 3,
+   "people": 22,
+   "clutter": 9,
+   "sametime": 3
+  },
+  "tarutino-1812": {
+   "items": [
+    "cap",
+    "dividers",
+    "kettle",
+    "letter",
+    "nagaika",
+    "plan",
+    "polushubok",
+    "verses",
+    "watch"
+   ],
+   "eggs": 3,
+   "people": 25,
+   "clutter": 14,
+   "sametime": 3
+  },
+  "maloyaroslavets-1812": {
+   "items": [
+    "ball",
+    "bayonet",
+    "bench",
+    "canister",
+    "linstock",
+    "note",
+    "plan",
+    "report",
+    "spyglass"
+   ],
+   "eggs": 3,
+   "people": 27,
+   "clutter": 13,
+   "sametime": 3
+  }
+ },
+ "era1812": {
+  "equipment": [
+   "fr-12pdr",
+   "fr-4pdr",
+   "fr-6pdr-an-xi",
+   "fr-8pdr",
+   "fr-cannon-1792-kremlin",
+   "fr-howitzer-24-an-xi",
+   "fr-howitzer-6in",
+   "fr-musket-1777",
+   "fr-sabre-klingenthal-1812-kremlin",
+   "it-howitzer-1804-kremlin",
+   "ru-12pdr-medium-1805",
+   "ru-12pdr-small-1805",
+   "ru-6pdr-1805",
+   "ru-bayonet-1808",
+   "ru-cavalry-rifle-1803",
+   "ru-cossack-pike",
+   "ru-cuirassier-carbine-1809",
+   "ru-dragoon-musket-1809",
+   "ru-dragoon-palash",
+   "ru-hussar-carbine-1809",
+   "ru-hussar-sabre-1809",
+   "ru-jaeger-rifle-1805",
+   "ru-musket-1808",
+   "ru-pistol-1809",
+   "ru-tesak-1807",
+   "ru-uhlan-pike",
+   "ru-unicorn-half-pud-1805",
+   "ru-unicorn-quarter-pud-1805",
+   "ru-unicorn-quarter-pud-horse-1805",
+   "sax-4pdr-quickloading",
+   "wurt-cannon-1800-kremlin"
+  ],
+  "spots": 23,
+  "uniforms": 23,
+  "beats": 137,
+  "finds": 82,
+  "synchrony": 322,
+  "chronicle": 98,
+  "people": 70,
+  "battles": 16
+ }
+}
