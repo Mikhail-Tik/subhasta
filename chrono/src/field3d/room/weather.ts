@@ -69,7 +69,7 @@ export function weatherLine(data: Pick<RoomScene, 'weather' | 'date' | 'lat'>): 
 const SIDE = 72, HIGH = 26, UNDER = 8;
 const KIND = {
   /** how many at the thickest, how fast they fall (metres a second), how far the wind carries them, metres a second at a light wind */
-  rain: { most: 9000, fall: 8.5, drift: 1.1 }, snow: { most: 3400, fall: 1.1, drift: 0.55 }, rime: { most: 1100, fall: 0.22, drift: 0.12 },
+  rain: { most: 9000, fall: 8.5, drift: 1.1 }, snow: { most: 3400, fall: 1.1, drift: 0.55 }, rime: { most: 6000, fall: 0.22, drift: 0.12 },
 } as const;
 
 export interface Falls {
@@ -120,12 +120,12 @@ export function buildFalls(day: DayWeather, spaces: RoomScene['spaces']): Falls 
         #endif
         #ifdef RIME
           /* needles of ice in hard frost: seen only as they turn to the light, and by day */
-          vA *= pow(max(0., sin(uT * (1.4 + aOwn.x) + aOwn.x * 91.)), 18.) * uDay;
+          vA *= pow(max(0., sin(uT * (1.4 + aOwn.x) + aOwn.x * 911.)), 9.) * uDay;
         #endif
         vec4 v = viewMatrix * vec4(p, 1.);
         gl_Position = roofed > .5 ? vec4(2., 2., 2., 1.) : projectionMatrix * v;
         #ifndef RAIN
-          gl_PointSize = clamp(${kind === 'rime' ? '16.' : '(38. + 34. * aOwn.x)'} / max(.6, -v.z), 1., ${kind === 'rime' ? '3.' : '9.'});
+          gl_PointSize = clamp(${kind === 'rime' ? '(26. + 22. * aOwn.x)' : '(38. + 34. * aOwn.x)'} / max(.6, -v.z), ${kind === 'rime' ? '1.6, 4.5' : '1., 9.'});
         #endif
       }`,
     fragmentShader: /* glsl */ `
