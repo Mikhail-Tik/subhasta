@@ -742,7 +742,7 @@ export class Army {
     const { a, part } = best, u = a.u, ix = this.ix;
     /* the card says the story in short lines; the editions, pages and marks, and what of it is ours, are behind «Источник»
        (решение автора проекта 8 декабря 2026 г.) */
-    const what = part.kind === 'gun' ? 'орудие батареи' : part.kind === 'crew' ? 'прислуга батареи' : part.kind === 'team' ? 'упряжка орудия' : part.kind === 'skirm' ? 'стрелок' : part.kind === 'horse' ? (u.arm === 'cossacks' ? 'казак' : u.arm === 'cossacks' ? 'казак' : 'всадник') : u.arm === 'militia' ? 'ратник ополчения' : 'пехотинец';
+    const what = part.kind === 'gun' ? 'орудие батареи' : part.kind === 'crew' ? 'прислуга батареи' : part.kind === 'team' ? 'упряжка орудия' : part.kind === 'skirm' ? 'стрелок' : part.kind === 'horse' ? (u.arm === 'cossacks' ? 'казак' : 'всадник') : u.arm === 'militia' ? 'ратник ополчения' : 'пехотинец';
     const lines: { label: string; text: string }[] = [], provenance: Provenance[] = [], notes: string[] = [];
     lines.push({ label: 'Кто', text: `${what} · ${a.parts.indexOf(part) + 1}-я из ${a.parts.length} частей на земле` });
     if (part.kind === 'team') notes.push('Упряжка: четыре лошади, ездовой на левой лошади каждой пары — реконструкция.');
