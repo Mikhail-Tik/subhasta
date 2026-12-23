@@ -867,6 +867,42 @@
    "year": 1860,
    "url": "https://archive.org/details/correspondancede05napouoft",
    "host": "facsimile"
+  },
+  "young-travels-1892": {
+   "source_type": "memoir",
+   "author_or_institution": "Артур Юнг; изд. М. Бетем-Эдвардс",
+   "title": "Arthur Young’s Travels in France during the years 1787, 1788, 1789. With an introduction, biographical sketch, and notes, edited by Miss Betham-Edwards. 4th ed., corrected and revised. London: George Bell & Sons, 1892",
+   "year": 1892,
+   "url": "https://archive.org/details/arthuryoungstrav00youn",
+   "host": "facsimile",
+   "note": "Постраничная копия в Internet Archive. Путевой дневник: запись помечена числом, месяц и год — в колонтитуле страницы."
+  },
+  "annual-register-1801": {
+   "source_type": "archival_doc",
+   "author_or_institution": "The Annual Register (Лондон)",
+   "title": "The Annual Register, or a View of the History, Politics, and Literature, for the Year 1801. New series. London: printed for F. C. and J. Rivington, by Bye and Law, без года",
+   "year": 1801,
+   "url": "https://archive.org/details/s25id13211660",
+   "host": "facsimile",
+   "note": "Постраничная копия в Internet Archive. Раздел Chronicle по дням пересказывает газеты; страницы хроники помечены звёздочкой (*18); длинное s передано как s."
+  },
+  "farington-diary-v2": {
+   "source_type": "memoir",
+   "author_or_institution": "Джозеф Фарингтон; изд. Джеймс Грейг",
+   "title": "The Farington Diary, by Joseph Farington, R.A. Edited by James Greig. Vol. II (August 28, 1802, to September 13, 1804). 2nd ed. London: Hutchinson & Co., 1923",
+   "year": 1923,
+   "url": "https://archive.org/details/faringtondiary0002jame",
+   "host": "facsimile",
+   "note": "Постраничная копия в Internet Archive. В квадратных скобках — пояснения издателя; сокращения (sd., abt.) — так в дневнике."
+  },
+  "farington-diary-v3": {
+   "source_type": "memoir",
+   "author_or_institution": "Джозеф Фарингтон; изд. Джеймс Грейг",
+   "title": "The Farington Diary, by Joseph Farington, R.A. Edited by James Greig. Vol. III (September 14, 1804, to September 19, 1806). London: Hutchinson & Co., 1924",
+   "year": 1924,
+   "url": "https://archive.org/details/faringtondiary0003fari",
+   "host": "facsimile",
+   "note": "Постраничная копия в Internet Archive. В квадратных скобках — пояснения издателя."
   }
  },
  "beats": [
@@ -7206,6 +7242,182 @@
     "napoleon"
    ],
    "source": "napoleon-corr-t5"
+  },
+  {
+   "id": "young-moulins-no-newspaper-1789",
+   "date_ns": "1789-08-07",
+   "region": "paris",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "diary",
+   "source": "young-travels-1892",
+   "headline": "Мулен: Артур Юнг не может найти ни одной газеты",
+   "context": "7 августа 1789 года, Мулен, через три дня после ночи 4 августа. Английский агроном Артур Юнг объезжает Францию и в столице провинции Бурбонне ищет газету, чтобы узнать, что происходит в Париже.",
+   "excerpt": {
+    "text": "I went to the coffee-house of Madame Bourgeau… where I found near twenty tables set for company, but, as to a newspaper, I might as well have demanded an elephant. … In the capital of a great province… with a National Assembly voting a revolution, and not a newspaper to inform the people whether Fayette, Mirabeau, or Louis XVI. is on the throne.",
+    "lang": "en",
+    "speaker": "Артур Юнг",
+    "translation": "Я пошёл в кофейню мадам Бурже… и нашёл там почти двадцать накрытых столов, но газету с тем же успехом можно было требовать, как слона. … В столице большой провинции… когда Национальное собрание голосует за революцию, — и ни одной газеты, чтобы люди знали, Лафайет, Мирабо или Людовик XVI на троне.",
+    "translator": "перевод редакции"
+   },
+   "citation_detail": "с. 229: запись «The 7th.» (колонтитул «1789.] Moulins»; месяц — в колонтитуле с. 230: «[August»).",
+   "place": {
+    "name": "Мулен",
+    "lat": 46.5646,
+    "lng": 3.3326
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (листы n288, n289; колонтитулы «229», «230»): дата и выдержка совпали."
+   },
+   "date_precision": "day",
+   "flag": "V",
+   "evidence": "documented",
+   "chapter": "roots",
+   "people": []
+  },
+  {
+   "id": "annual-register-king-hops-1801",
+   "date_ns": "1801-03-12",
+   "region": "london",
+   "lens": "everyday",
+   "kind": "official",
+   "form": "record",
+   "source": "annual-register-1801",
+   "people": [
+    "george-iii"
+   ],
+   "headline": "Лондон: Георг III выздоравливает на подушке из хмеля",
+   "context": "12 марта 1801 года, Лондон, за 12 дней до смерти Павла I. Хроника года пишет, что король Георг III после тяжёлой болезни гуляет в саду и читает депеши, и рассказывает, чем сбили жар.",
+   "excerpt": {
+    "text": "The King walked in the gardens of the Queen’s palace, and was some time engaged in reading dispatches. The remedy to which, under Providence, the abatement of his fever is attributed, was a bag of hops, placed under his head, which, acting as a soporific, produced repose after several opiates had been tried in vain.",
+    "lang": "en",
+    "speaker": "The Annual Register",
+    "translation": "Король гулял в садах Королевиного дворца и некоторое время читал депеши. Средством, которому, с Божьей помощью, приписывают спад жара, был мешочек хмеля под головой: как снотворное он дал покой после того, как напрасно испробовали несколько опиатов.",
+    "translator": "перевод редакции"
+   },
+   "citation_detail": "Chronicle, March, с. *18 (запись под 12-м).",
+   "place": {
+    "name": "Лондон",
+    "lat": 51.5074,
+    "lng": -0.1278
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (лист n379, колонтитул «18*»): число на полях и выдержка совпали."
+   },
+   "date_precision": "day",
+   "flag": "V",
+   "evidence": "documented",
+   "chapter": "roots"
+  },
+  {
+   "id": "pye-ode-island-reign-1801",
+   "date_ns": "1801-01-19",
+   "region": "london",
+   "lens": "literature",
+   "kind": "reflection",
+   "form": "poem",
+   "source": "annual-register-1801",
+   "people": [
+    "george-iii"
+   ],
+   "headline": "Лондон: ода поэта-лауреата — Свобода выбирает остров",
+   "context": "19 января 1801 года, Сент-Джеймсский дворец. При дворе исполняют новогоднюю оду поэта-лауреата Генри Джеймса Пая; балдахин над троном расшит гербом нового союза Великобритании и Ирландии. В оде говорит Свобода.",
+   "excerpt": {
+    "text": "Let the vast Continent obey\nA ruthless Master’s iron sway,\nUncheck’d by aught from pole to pole,\nWhere swell’d Ambition’s torrents roll;\nThose seats to tyrants I resign,\nHere be my blest abode, the Island reign be mine!",
+    "lang": "en",
+    "speaker": "Генри Джеймс Пай",
+    "translation": "Пусть необъятный Континент покорствует\nжелезной власти беспощадного Владыки,\nничем не сдержанной от полюса до полюса,\nгде катятся вздувшиеся потоки Честолюбия;\nте престолы я оставляю тиранам —\nздесь будет моя блаженная обитель, мне — царство Острова!",
+    "translator": "перевод редакции"
+   },
+   "citation_detail": "Poetry, с. 193: «Ode for the New Year, 1801. By Henry James Pye, Esq.» (реплика Свободы; в издании кавычки в начале каждой строки); исполнение при дворе — Chronicle, January, с. *3 (запись под 19-м).",
+   "place": {
+    "name": "Лондон, Сент-Джеймсский дворец",
+    "lat": 51.5045,
+    "lng": -0.1373
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (листы n1004 и n364; колонтитулы «193» и «*3»): текст оды и запись хроники совпали."
+   },
+   "date_precision": "day",
+   "flag": "V",
+   "evidence": "documented",
+   "chapter": "roots"
+  },
+  {
+   "id": "farington-conde-chaise-1804",
+   "date_ns": "1804-04-07",
+   "region": "london",
+   "lens": "geopolitics",
+   "kind": "witness",
+   "form": "diary",
+   "source": "farington-diary-v2",
+   "headline": "Лондон: мимо Фарингтона проезжает отец герцога Энгиенского",
+   "context": "7 апреля 1804 года, Лондон, у кофейни близ Сомерсет-хауса. Художник Джозеф Фарингтон видит в наёмной карете принца Конде с сыном. Герцога Энгиенского он называет приговорённым; расстрелян тот 21 марта.",
+   "excerpt": {
+    "text": "At the time a Hack Chaise passed in which were the Prince of Conde and His Son the Duke of Bourbon, the latter father to the Duke de Engien [sic] now a condemned prisoner in France.",
+    "lang": "en",
+    "speaker": "Джозеф Фарингтон",
+    "translation": "В это время проехала наёмная карета, в которой сидели принц Конде и его сын герцог Бурбон, отец герцога Энгиенского [так в рукописи], ныне приговорённого узника во Франции.",
+    "translator": "перевод редакции"
+   },
+   "citation_detail": "т. 2, с. 221–222: запись «April 7»; выдержка — с. 222 ([sic] — пометка издателя).",
+   "place": {
+    "name": "Лондон",
+    "lat": 51.5074,
+    "lng": -0.1278
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (листы n272, n273; колонтитулы «221», «222»): дата записи и выдержка совпали."
+   },
+   "date_precision": "day",
+   "flag": "V",
+   "evidence": "documented",
+   "chapter": "roots",
+   "people": []
+  },
+  {
+   "id": "farington-carr-russia-1804",
+   "date_ns": "1804-12-16",
+   "region": "london",
+   "lens": "geopolitics",
+   "kind": "witness",
+   "form": "diary",
+   "source": "farington-diary-v3",
+   "people": [
+    "alexander-i"
+   ],
+   "headline": "Лондон: путешественник Карр — об Александре I",
+   "context": "16 декабря 1804 года, Лондон, через две недели после коронации Наполеона. К Фарингтону заходит литератор Джон Карр, вернувшийся из семимесячной поездки по России, Швеции, Дании и Пруссии.",
+   "excerpt": {
+    "text": "He spoke highly of the character of the Emperor of Russia, whose chief pleasure is to do good. The Duke Constantine, His Brother, is a man of a very opposite character. He said that where He travelled, the invasion of England by Buonaparte was treated with ridicule.",
+    "lang": "en",
+    "speaker": "Джозеф Фарингтон",
+    "translation": "Он высоко отзывался о характере российского императора, чьё главное удовольствие — делать добро. Великий князь Константин, его брат, — человек совсем противоположного нрава. Он сказал, что там, где он ездил, над вторжением Буонапарте в Англию смеются.",
+    "translator": "перевод редакции"
+   },
+   "citation_detail": "т. 3, с. 34: запись «December 16».",
+   "place": {
+    "name": "Лондон",
+    "lat": 51.5074,
+    "lng": -0.1278
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (лист n63, колонтитул «34»): дата записи и выдержка совпали."
+   },
+   "date_precision": "day",
+   "flag": "V",
+   "evidence": "documented",
+   "chapter": "roots"
   }
  ]
 }

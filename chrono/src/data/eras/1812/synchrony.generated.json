@@ -34,6 +34,41 @@
   ]
  },
  {
+  "id": "young-moulins-no-newspaper-1789",
+  "chapterId": "roots",
+  "date": {
+   "start": "1789-08-07",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Мулен: Артур Юнг не может найти ни одной газеты",
+  "context": "7 августа 1789 года, Мулен, через три дня после ночи 4 августа. Английский агроном Артур Юнг объезжает Францию и в столице провинции Бурбонне ищет газету, чтобы узнать, что происходит в Париже.",
+  "excerpt": {
+   "text": "I went to the coffee-house of Madame Bourgeau… where I found near twenty tables set for company, but, as to a newspaper, I might as well have demanded an elephant. … In the capital of a great province… with a National Assembly voting a revolution, and not a newspaper to inform the people whether Fayette, Mirabeau, or Louis XVI. is on the throne.",
+   "lang": "en",
+   "speaker": "Артур Юнг",
+   "translation": {
+    "text": "Я пошёл в кофейню мадам Бурже… и нашёл там почти двадцать накрытых столов, но газету с тем же успехом можно было требовать, как слона. … В столице большой провинции… когда Национальное собрание голосует за революцию, — и ни одной газеты, чтобы люди знали, Лафайет, Мирабо или Людовик XVI на троне.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "young-travels-1892",
+   "citationDetail": "с. 229: запись «The 7th.» (колонтитул «1789.] Moulins»; месяц — в колонтитуле с. 230: «[August»).",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Мулен",
+   "coord": {
+    "lat": 46.5646,
+    "lng": 3.3326
+   }
+  }
+ },
+ {
   "id": "rights-of-man-art1-1789",
   "chapterId": "roots",
   "date": {
@@ -498,6 +533,82 @@
   ]
  },
  {
+  "id": "pye-ode-island-reign-1801",
+  "chapterId": "roots",
+  "date": {
+   "start": "1801-01-19",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "poem",
+  "headline": "Лондон: ода поэта-лауреата — Свобода выбирает остров",
+  "context": "19 января 1801 года, Сент-Джеймсский дворец. При дворе исполняют новогоднюю оду поэта-лауреата Генри Джеймса Пая; балдахин над троном расшит гербом нового союза Великобритании и Ирландии. В оде говорит Свобода.",
+  "excerpt": {
+   "text": "Let the vast Continent obey\nA ruthless Master’s iron sway,\nUncheck’d by aught from pole to pole,\nWhere swell’d Ambition’s torrents roll;\nThose seats to tyrants I resign,\nHere be my blest abode, the Island reign be mine!",
+   "lang": "en",
+   "speaker": "Генри Джеймс Пай",
+   "translation": {
+    "text": "Пусть необъятный Континент покорствует\nжелезной власти беспощадного Владыки,\nничем не сдержанной от полюса до полюса,\nгде катятся вздувшиеся потоки Честолюбия;\nте престолы я оставляю тиранам —\nздесь будет моя блаженная обитель, мне — царство Острова!",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "annual-register-1801",
+   "citationDetail": "Poetry, с. 193: «Ode for the New Year, 1801. By Henry James Pye, Esq.» (реплика Свободы; в издании кавычки в начале каждой строки); исполнение при дворе — Chronicle, January, с. *3 (запись под 19-м).",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон, Сент-Джеймсский дворец",
+   "coord": {
+    "lat": 51.5045,
+    "lng": -0.1373
+   }
+  },
+  "people": [
+   "george-iii"
+  ]
+ },
+ {
+  "id": "annual-register-king-hops-1801",
+  "chapterId": "roots",
+  "date": {
+   "start": "1801-03-12",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Лондон: Георг III выздоравливает на подушке из хмеля",
+  "context": "12 марта 1801 года, Лондон, за 12 дней до смерти Павла I. Хроника года пишет, что король Георг III после тяжёлой болезни гуляет в саду и читает депеши, и рассказывает, чем сбили жар.",
+  "excerpt": {
+   "text": "The King walked in the gardens of the Queen’s palace, and was some time engaged in reading dispatches. The remedy to which, under Providence, the abatement of his fever is attributed, was a bag of hops, placed under his head, which, acting as a soporific, produced repose after several opiates had been tried in vain.",
+   "lang": "en",
+   "speaker": "The Annual Register",
+   "translation": {
+    "text": "Король гулял в садах Королевиного дворца и некоторое время читал депеши. Средством, которому, с Божьей помощью, приписывают спад жара, был мешочек хмеля под головой: как снотворное он дал покой после того, как напрасно испробовали несколько опиатов.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "annual-register-1801",
+   "citationDetail": "Chronicle, March, с. *18 (запись под 12-м).",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон",
+   "coord": {
+    "lat": 51.5074,
+    "lng": -0.1278
+   }
+  },
+  "people": [
+   "george-iii"
+  ]
+ },
+ {
   "id": "c10-psz-manifest-12-marta-1801",
   "chapterId": "roots",
   "date": {
@@ -597,6 +708,41 @@
    "coord": {
     "lat": 59.94,
     "lng": 30.31
+   }
+  }
+ },
+ {
+  "id": "farington-conde-chaise-1804",
+  "chapterId": "roots",
+  "date": {
+   "start": "1804-04-07",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Лондон: мимо Фарингтона проезжает отец герцога Энгиенского",
+  "context": "7 апреля 1804 года, Лондон, у кофейни близ Сомерсет-хауса. Художник Джозеф Фарингтон видит в наёмной карете принца Конде с сыном. Герцога Энгиенского он называет приговорённым; расстрелян тот 21 марта.",
+  "excerpt": {
+   "text": "At the time a Hack Chaise passed in which were the Prince of Conde and His Son the Duke of Bourbon, the latter father to the Duke de Engien [sic] now a condemned prisoner in France.",
+   "lang": "en",
+   "speaker": "Джозеф Фарингтон",
+   "translation": {
+    "text": "В это время проехала наёмная карета, в которой сидели принц Конде и его сын герцог Бурбон, отец герцога Энгиенского [так в рукописи], ныне приговорённого узника во Франции.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "farington-diary-v2",
+   "citationDetail": "т. 2, с. 221–222: запись «April 7»; выдержка — с. 222 ([sic] — пометка издателя).",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон",
+   "coord": {
+    "lat": 51.5074,
+    "lng": -0.1278
    }
   }
  },
@@ -701,6 +847,44 @@
    "coord": {
     "lat": 59.9399,
     "lng": 30.3146
+   }
+  },
+  "people": [
+   "alexander-i"
+  ]
+ },
+ {
+  "id": "farington-carr-russia-1804",
+  "chapterId": "roots",
+  "date": {
+   "start": "1804-12-16",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Лондон: путешественник Карр — об Александре I",
+  "context": "16 декабря 1804 года, Лондон, через две недели после коронации Наполеона. К Фарингтону заходит литератор Джон Карр, вернувшийся из семимесячной поездки по России, Швеции, Дании и Пруссии.",
+  "excerpt": {
+   "text": "He spoke highly of the character of the Emperor of Russia, whose chief pleasure is to do good. The Duke Constantine, His Brother, is a man of a very opposite character. He said that where He travelled, the invasion of England by Buonaparte was treated with ridicule.",
+   "lang": "en",
+   "speaker": "Джозеф Фарингтон",
+   "translation": {
+    "text": "Он высоко отзывался о характере российского императора, чьё главное удовольствие — делать добро. Великий князь Константин, его брат, — человек совсем противоположного нрава. Он сказал, что там, где он ездил, над вторжением Буонапарте в Англию смеются.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "farington-diary-v3",
+   "citationDetail": "т. 3, с. 34: запись «December 16».",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон",
+   "coord": {
+    "lat": 51.5074,
+    "lng": -0.1278
    }
   },
   "people": [

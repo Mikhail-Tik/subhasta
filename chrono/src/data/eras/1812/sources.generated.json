@@ -20,6 +20,16 @@
   "note": "Постраничная копия Google Books; выдержка сверена по изображению страницы."
  },
  {
+  "id": "annual-register-1801",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Annual Register (Лондон)",
+  "title": "The Annual Register, or a View of the History, Politics, and Literature, for the Year 1801. New series. London: printed for F. C. and J. Rivington, by Bye and Law, без года",
+  "year": 1801,
+  "url": "https://archive.org/details/s25id13211660",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. Раздел Chronicle по дням пересказывает газеты; страницы хроники помечены звёздочкой (*18); длинное s передано как s."
+ },
+ {
   "id": "annual-register-1806",
   "sourceType": "archival_doc",
   "authorOrInstitution": "The Annual Register (Лондон)",
@@ -710,6 +720,26 @@
   "url": "https://archive.org/details/lifelettersoffar01joneiala",
   "host": "facsimile",
   "note": "Постраничная копия в Internet Archive. Письма Фарадея напечатаны по подлинникам, с сокращениями издателя (отточия)."
+ },
+ {
+  "id": "farington-diary-v2",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Джозеф Фарингтон; изд. Джеймс Грейг",
+  "title": "The Farington Diary, by Joseph Farington, R.A. Edited by James Greig. Vol. II (August 28, 1802, to September 13, 1804). 2nd ed. London: Hutchinson & Co., 1923",
+  "year": 1923,
+  "url": "https://archive.org/details/faringtondiary0002jame",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. В квадратных скобках — пояснения издателя; сокращения (sd., abt.) — так в дневнике."
+ },
+ {
+  "id": "farington-diary-v3",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Джозеф Фарингтон; изд. Джеймс Грейг",
+  "title": "The Farington Diary, by Joseph Farington, R.A. Edited by James Greig. Vol. III (September 14, 1804, to September 19, 1806). London: Hutchinson & Co., 1924",
+  "year": 1924,
+  "url": "https://archive.org/details/faringtondiary0003fari",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. В квадратных скобках — пояснения издателя."
  },
  {
   "id": "gershenzon-batyushkov",
@@ -1418,6 +1448,16 @@
   "url": "https://archive.org/details/dispatchesoffie09welluoft",
   "host": "facsimile",
   "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение)."
+ },
+ {
+  "id": "young-travels-1892",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Артур Юнг; изд. М. Бетем-Эдвардс",
+  "title": "Arthur Young’s Travels in France during the years 1787, 1788, 1789. With an introduction, biographical sketch, and notes, edited by Miss Betham-Edwards. 4th ed., corrected and revised. London: George Bell & Sons, 1892",
+  "year": 1892,
+  "url": "https://archive.org/details/arthuryoungstrav00youn",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. Путевой дневник: запись помечена числом, месяц и год — в колонтитуле страницы."
  },
  {
   "id": "zhukovsky-ss4",
