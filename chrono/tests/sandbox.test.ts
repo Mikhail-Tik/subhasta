@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Vector3 } from 'three';
 import { act, checkScene, eggsFound, emptyState, glow, look, questStep, readState, writeState } from '../src/core/sandbox';
 import { bezier, flightPath, spring } from '../src/field3d/room/camera';
-import { epochsOf } from '../src/data/eras/timemachine';
+import { cityOf, epochsOf } from '../src/data/eras/timemachine';
 import { GROUND_ROUTES } from '../src/data/eras';
 import type { RoomScene, Sourced } from '../src/types/sandbox';
 
@@ -112,7 +112,7 @@ describe('the eye of a 1:1 scene', () => {
 describe('the time machine', () => {
   it('lists a city’s years oldest first, one stop a year', () => {
     const routes = GROUND_ROUTES['war-1812']!;
-    expect(epochsOf(routes, 'petersburg').map(r => r.year)).toEqual([...new Set(routes.filter(r => r.place === 'Петербург').map(r => r.year))].sort());
+    expect(epochsOf(routes, 'petersburg').map(r => r.year)).toEqual([...new Set(routes.filter(r => r.place && cityOf(r.place) === 'Петербург').map(r => r.year))].sort());
     expect(epochsOf(routes, 'paris-1812').map(r => r.year)).toEqual([1789, 1812, 1814]);
     expect(epochsOf(routes, 'borodino')).toHaveLength(1);
     expect(epochsOf(routes, 'nowhere')).toEqual([]);
@@ -138,7 +138,9 @@ describe('the time machine’s scenes', async () => {
       expect(scene.id).toBe(id);
       expect(checkScene(scene, 'release')).toEqual([]);
       const route = GROUND_ROUTES['war-1812']!.find(r => r.id === id)!;
-      expect(route).toMatchObject({ engine: 'room', year: scene.year, place: scene.place });
+      expect(route).toMatchObject({ engine: 'room', year: scene.year });
+      /* the same city, though a scene may call it by its name of the day (Петроград in 1917) */
+      expect(cityOf(route.place!)).toBe(cityOf(scene.place));
       /* the diamond on the globe stands where the scene does, and the scene is of the approved schema */
       expect(route.at![0]).toBeCloseTo(scene.lat, 3);
       expect(route.at![1]).toBeCloseTo(scene.lng, 3);

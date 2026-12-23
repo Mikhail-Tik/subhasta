@@ -18,3 +18,14 @@ describe('the capital on the Neva by its name of the day', () => {
     expect(wrong).toEqual([]);
   });
 });
+
+describe('one row of epochs for the city under all its names', async () => {
+  const { GROUND_ROUTES } = await import('../src/data/eras');
+  const { epochsOf } = await import('../src/data/eras/timemachine');
+  it('the revolution film: from Smolny 1917 the row runs back to 1905 and 1906, and Smolny holds its own year', () => {
+    const row = epochsOf(GROUND_ROUTES['revolution-1917']!, 'petrograd-1917');
+    expect(row.map((r) => r.year)).toEqual(expect.arrayContaining([1866, 1905, 1906, 1917]));
+    expect(row.find((r) => r.year === 1917)!.id).toBe('petrograd-1917');
+    expect(epochsOf(GROUND_ROUTES['revolution-1917']!, 'winter-palace-1917').find((r) => r.year === 1917)!.id).toBe('winter-palace-1917');
+  });
+});

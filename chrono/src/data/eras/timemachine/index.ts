@@ -35,12 +35,19 @@ export const ROOM_SCENES: Readonly<Record<string, () => Promise<RoomScene>>> = {
   'maloyaroslavets-1812': () => import('./maloyaroslavets-1812').then((m) => m.maloyaroslavets1812),
 };
 
+/** One city under the names it has had (board A-16): the capital on the Neva was Петербург, Петроград from 1914, Ленинград from
+ *  1924, and its scenes stand in one row of epochs whatever the scene calls it in its year. */
+export function cityOf(place: string): string {
+  return /^(Петроград|Ленинград)$/.test(place) ? 'Петербург' : place;
+}
+
 /** The stops of one city across the years, oldest first: the row of epochs under the switcher. One stop a year (the first). */
 export function epochsOf(routes: GroundRoute[], id: string): GroundRoute[] {
   const place = routes.find((r) => r.id === id)?.place;
   if (!place) return [];
-  const seen = new Set<number>();
-  return routes.filter((r) => r.place === place)
-    .sort((a, b) => a.year - b.year || Number(!!a.secondary) - Number(!!b.secondary))
+  const seen = new Set<number>(), city = cityOf(place);
+  /* the scene one stands in keeps its own year's place in the row (four scenes of 1917 in Petrograd) */
+  return routes.filter((r) => r.place && cityOf(r.place) === city)
+    .sort((a, b) => a.year - b.year || Number(b.id === id) - Number(a.id === id) || Number(!!a.secondary) - Number(!!b.secondary))
     .filter((r) => (seen.has(r.year) ? false : (seen.add(r.year), true)));
 }
