@@ -153,7 +153,7 @@
   заголовками.
 
 ### A-9 P1 Золотое имя места сцены ведёт дальше: в сцену 1:1 этого места или к документам дня
-- status: claimed
+- status: done · 8b4e5deb (docs 1b279b0e)
 - owner: Claude · поток «Вид ChronoGlobe на большом экране» · 2026-12-23 UTC
 - branch: `claude/A-9-here-goes`
 - files: `chrono/src/globe/figures.ts`, `chrono/src/main.ts` (общий: строка выбора фигуры), `chrono/src/ui/styles/depth.css`,
@@ -3055,6 +3055,7 @@
 - note: двери пяти сцен 1:1 в фильме эпохи — в main (`GROUND_ROUTES['revolution-1917']`, 0616dfd9). Дверь из фильма 1812 г. в фильм эпохи — вопрос вида (полоса A).
 - files: `data/research/v90/raw/quizzes.json`, генератор, выходы; `chrono/src/data/eras/index.ts` (строки эпохи)
 
+- note: 23 дек, поток «Вид»: дверь между фильмами в «Что посмотреть» — A-10 (`8b4e5deb`). Заодно: фильм эпохи просит `img/relief/field/scenes-revolution-1917.json` и получает 404 (сцен по картинам у эпохи пока нет) — файл-пустышку или проверку стоит добавить в полосе R.
 ---
 
 ## Полоса U — Режиссура и режим урока: маршруты учителя

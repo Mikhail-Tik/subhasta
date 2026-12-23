@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **23 Dec 2026: ChronoGlobe — a door between the films of the page (board A-10, lane A, Claude; code `8b4e5deb`, docs `1b279b0e`).**
+  «Что посмотреть» opens with a card «Другая эпоха на том же глобусе» under the film's figures: from 1812 to «Путь к революции и Великая
+  российская революция, 1867–1924» (`?era=revolution-1917`) and back. `ui/epochs.ts` (titles and years held to each era.json by
+  `tests/epoch-door.test.ts`). A film with no battles on the hour no longer shows «0». Also: a click test of every mark, flag and name
+  on the globe in five chapters found no button that does nothing.
 - **v159 (23 Dec 2026): ChronoGlobe — «Финляндия» gets Finland, «Корни» gets 1796 and 1801 (board N-44, N-45, lane «Ядро 1812 и
   параллели», Claude).** Code `2f50cf52`, `1de4f193`, docs `7246f3d6`. N-44: Kulnev at Grisslehamn, 7 (19) March 1809 (Bogdanovich t. 2,
   pp. 398, 401–403: 230 Cossacks, not the OCR's 280) and the Diet of Borgå, 7 (19) July 1809 (pp. 425–426), with Joseph Bonaparte's
