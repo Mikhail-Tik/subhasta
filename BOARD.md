@@ -2452,7 +2452,7 @@
   tsc, vitest 1183, pack, measure, walk чистые. В прологе одни правители ещё в 26 сценах — N-37.
 
 ### N-48 P2 «Лейпциг» и «Вена» растут ровно: Александр входит во Франкфурт первым, смотр при Вертю
-- status: claimed
+- status: done · `f39c8038` (сборка `92db77cf`): tsc, vitest 1591, pack, measure, walk чистые (первый экран 1440 из 1500 КБ)
 - owner: Claude · поток «Ядро 1812 и параллели» · 2026-12-23 UTC
 - branch: `claude/N-48-frankfurt-vertus` (поверх `claude/N-47-paris`; сливается следом)
 - files: как у N-47 (`epoch_1789_1815.json` и генераторы, `scene_pics_1812.json`, `harvest_1812.json`, `spec_1812.json`, `wire_pics`,
@@ -2466,7 +2466,7 @@
 - accept: по 9 сцен в «Лейпциге» и «Вене»; у каждой новой два голоса и своя картина; тесты, pack, measure, walk.
 
 ### N-47 P2 «Париж» растёт ровно: снег у Ла-Ротьера и каре Воронцова под Краоном
-- status: claimed
+- status: done · `6f34978c` (сборка `92db77cf`)
 - owner: Claude · поток «Ядро 1812 и параллели» · 2026-12-23 UTC
 - branch: `claude/N-47-paris` (поверх `claude/N-46-epilogue-third`; сливается следом)
 - files: как у N-46 (`epoch_1789_1815.json` и генераторы, `scene_pics_1812.json`, `harvest_1812.json`, `spec_1812.json`, `wire_pics`,
@@ -2480,7 +2480,7 @@
 - accept: 9 сцен в «Париже»; у каждой новой два голоса и своя картина; тесты, pack, measure, walk.
 
 ### N-46 P2 Эпилог, третий круг: Гамбург, костры Давыдова у Дрездена, Чернышёв в Касселе
-- status: claimed
+- status: done · `f5bf398c` (сборка `92db77cf`; рельеф D-35)
 - owner: Claude · поток «Ядро 1812 и параллели» · 2026-12-23 UTC
 - branch: `claude/N-46-epilogue-third`
 - files: как у N-45 (`epoch_1789_1815.json` и генераторы, `scene_pics_1812.json`, `harvest_1812.json`, `spec_1812.json`, `wire_pics`,

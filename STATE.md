@@ -18,6 +18,22 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v166 (23 Dec 2026): ChronoGlobe — the frame grows evenly to nine scenes a chapter: Hamburg, Dresden, Kassel, La Rothière,
+  Craonne, Frankfurt, Vertus (board N-46, N-47, N-48, lane «Ядро 1812 и параллели», Claude).** Code `f5bf398c`, `6f34978c`,
+  `f39c8038`, docs `92db77cf`; relief D-35 (`9f2a993a`). N-46, Bogdanovich t. 4: Tettenborn's 1,300 Cossacks in Hamburg, 6 (18) March
+  1813, the crowd drawing his carriage from the theatre (pp. 20–21); Davydov's 700 and their fires on the heights, Durutte giving up
+  Neustadt with 3,000 Saxons, 9 (21) March (pp. 22–23); Chernyshev in Kassel declaring the end of Westphalia, 19 Sept. (1 Oct.)
+  (pp. 240, 243); voice: Napoleon from Trianon, 11 March 1813, «l'objet des risées de nos alliés à Vienne et de nos ennemis à Londres
+  et à Saint-Pétersbourg» (Correspondance t. 25, № 19696, pp. 59, 61). N-47: snow, drums and the Dnieper regiment's songs at La
+  Rothière, Blücher's «Vorwärts Kinder! Paschol!», 20 Jan. (1 Feb.) 1814 (pp. 368–370); Vorontsov's 18,000 and 96 guns holding the
+  plateau of Craonne and withdrawing in squares «как манёвры на учебном поле», 23 Feb. (7 March) (pp. 432–435); voice: the Stock
+  Exchange hoax of 21 Feb. 1814, a false officer at Dover announcing Bonaparte's death (Annual Register 1814, Chronicle p. 19). N-48:
+  Alexander reaching Frankfurt a day before Emperor Francis, 7,500 horsemen on parade, 24 Oct. (5 Nov.) 1813 (pp. 318–319); the review
+  of 150,000 men and 540 guns at Vertus, the smoke darkening the sun, Wellington thoughtful at the rail, 29 Aug. (10 Sept.) 1815
+  (t. 5, pp. 89–92; p. 90 misprints «17 (29) августа», p. 92 puts the review on the eve of 30 August). All read on the page images.
+  Twelve prints (Brown: Suhr, Orlovsky/Dubourg, Dighton ×2, Kinsoen/van Senus, Campe, Kay, Legros after Isabey, Finart ×2, Hess,
+  Cook after Hoppner). Every frame chapter now has 9 scenes (Tilsit and Eve 10), every scene at least two voices; the lesson stop
+  «Русские в Париже» names its scene's new number (5). Tests 1591, pack, measure, walk clean (first screen 1440 of 1500 KB).
 - **v165 (23 Dec 2026): ChronoGlobe — lane P, portraits: the historical people of the 1:1 scenes are known at a glance, and no two
   of the others share a face** (Claude, thread «Портреты»; on the author's word of 23 Dec: «надо доводить до детализации каждого из
   важных персонажей, прически, рост, форма и черты лица и опознавательные приметы… Наполеон, Кутузов, царь… в 20 веке… Маркс, Ленин и
