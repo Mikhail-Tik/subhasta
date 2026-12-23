@@ -665,7 +665,7 @@
 
 
 ### B-47 P2 Снаряжение пехотинца 1812 года по Висковатову: кивер, ранец, манерка, сума — источник для сцен и для предметов поля
-- status: in progress
+- status: done (v168)
 - owner: claude-immersion · branch claude/B-47-kit · 2026-12-23 UTC
 - files: `data/research/v91/viskovatov_kit_1812.json`, `chrono/src/data/eras/timemachine/fili-1812.ts`, `chrono/src/field3d/room/shapes/fili.ts`,
   `chrono/tests/kept.json`, `chrono/tests/floor/floor.json`
@@ -676,7 +676,7 @@
   руки с карточкой; полосе F (F-4) — строка в «open» снята только её владельцем, здесь лишь запись; прежние вещи на месте.
 
 ### B-48 P2 Сцены 1812 года: подписи к фигурам о лицах после портретов полосы P
-- status: in progress
+- status: done (v168)
 - owner: claude-immersion · branch claude/B-47-kit · 2026-12-23 UTC
 - files: `chrono/src/data/eras/timemachine/{fili,maloyaroslavets,petrovsky,poklonnaya,tarutino}-1812.ts`
 - evidence: v165 (полоса P) — лица названных лиц по карточкам `room/likeness.ts`, безымянные лица все разные; в заметках к фигурам
