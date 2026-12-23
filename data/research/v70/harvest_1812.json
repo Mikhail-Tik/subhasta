@@ -6491,5 +6491,165 @@
     "ru": "Герцог Веллингтон по портрету Джона Хоппнера"
    }
   }
+ },
+ {
+  "for": [
+   "frame-krusenstern-1803"
+  ],
+  "pic": {
+   "key": "loc-2018688727-petropavlovsk-harbour-tilesius",
+   "page": "https://www.loc.gov/item/2018688727/",
+   "inst": {
+    "en": "Library of Congress",
+    "ru": "Библиотека Конгресса США"
+   },
+   "author": "Cheskiĭ, Kozʹma Vasilʹevich, 1776-1813",
+   "year": 1813,
+   "lic": "The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collection.",
+   "u": "https://tile.loc.gov/storage-services/public/gdc/2018688727/na0001_02101u.jp2",
+   "w": 1600,
+   "h": 1238,
+   "w0": 2117,
+   "h0": 1638,
+   "date": "1813",
+   "title": "Vid Petro-Pavlovskoĭ Gavani s morskoĭ storony",
+   "cap": {
+    "en": "The harbour of Petropavlovsk seen from the sea, a plate of the atlas to Krusenstern's voyage, 1813",
+    "ru": "Петропавловская гавань с моря, лист атласа к путешествию Крузенштерна, 1813"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-krusenstern-1803"
+  ],
+  "pic": {
+   "key": "rijks-200218953-krusenstern-portrait",
+   "page": "https://id.rijksmuseum.nl/200218953",
+   "inst": {
+    "en": "Rijksmuseum, Amsterdam",
+    "ru": "Рейксмузеум, Амстердам"
+   },
+   "author": "prentmaker: Friedrich Leonhard Lehmann (vermeld op object)",
+   "year": 1797,
+   "lic": "Public Domain (Rijksmuseum)",
+   "u": "https://iiif.micr.io/UQCqu/full/max/0/default.jpg",
+   "w": 1277,
+   "h": 1600,
+   "w0": 2394,
+   "h0": 3000,
+   "title": "Portret van Adam Johann von Krusenstern",
+   "cap": {
+    "en": "Adam Johann von Krusenstern, engraving by Friedrich Leonhard Lehmann",
+    "ru": "Иван Фёдорович Крузенштерн, гравюра Фридриха Леонарда Леманна"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-holitsch-1805"
+  ],
+  "pic": {
+   "key": "loc-2003665068-napoleon-francis-austerlitz",
+   "page": "https://www.loc.gov/item/2003665068/",
+   "inst": {
+    "en": "Library of Congress",
+    "ru": "Библиотека Конгресса США"
+   },
+   "author": "Delannoy, Ferdinand, approximately 1822-approximately 1887, engraver",
+   "year": 1838,
+   "lic": "No known restrictions on publication.",
+   "u": "https://tile.loc.gov/storage-services/master/pnp/pga/08700/08760u.tif",
+   "w": 1600,
+   "h": 1246,
+   "w0": 11904,
+   "h0": 9272,
+   "date": "1838",
+   "title": "Entrevue de Napoleon et de François II après la bataille d'Austerlitz (4 décembre 1805) / peint par le baron Gros ; gravé par E. [sic] Delannoy.",
+   "cap": {
+    "en": "Meeting of Napoleon and Francis II after Austerlitz, 4 December 1805, engraving by Delannoy after Baron Gros",
+    "ru": "Свидание Наполеона и Франца II после Аустерлица, 4 декабря 1805, гравюра Делануа по картине барона Гро"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-holitsch-1805"
+  ],
+  "pic": {
+   "key": "rijks-200168859-alexander-i-canu",
+   "page": "https://id.rijksmuseum.nl/200168859",
+   "inst": {
+    "en": "Rijksmuseum, Amsterdam",
+    "ru": "Рейксмузеум, Амстердам"
+   },
+   "author": "prentmaker: Jean Dominique Etienne Canu (vermeld op object), Frankrijk",
+   "year": 1797,
+   "lic": "Public Domain (Rijksmuseum)",
+   "u": "https://iiif.micr.io/gyonI/full/max/0/default.jpg",
+   "w": 1028,
+   "h": 1600,
+   "w0": 1914,
+   "h0": 2980,
+   "title": "Portret van keizer Alexander I van Rusland",
+   "cap": {
+    "en": "Emperor Alexander I of Russia, engraving by Etienne Canu",
+    "ru": "Император Александр I, гравюра Этьена Кану"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-savar-1809"
+  ],
+  "pic": {
+   "key": "brown-235614-konigl-schwedische-infanterie",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:235614/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Gillberg, C. G. (artist); Laurens (engraver); Schiavonetti, J. B., active 1800-1840 (publisher)",
+   "year": 1807,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:235614/full/full/0/default.jpg",
+   "w": 983,
+   "h": 1600,
+   "w0": 1843,
+   "h0": 3000,
+   "date": "1807",
+   "title": "Königl. Schwedische Infanterie",
+   "cap": {
+    "en": "Royal Swedish infantry, engraving by Laurens after Gillberg, Berlin, 1807",
+    "ru": "Шведская королевская пехота, гравюра Лорана по рисунку Гилльберга, Берлин, 1807"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-savar-1809"
+  ],
+  "pic": {
+   "key": "brown-226557-swedish-cavalry-infantry",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:226557/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Ramberg, Johann Heinrich, 1763-1840 (artist); Hoessel, Johann Baptiste, died 1824 (engraver)",
+   "year": 1809,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:226557/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1219,
+   "w0": 3000,
+   "h0": 2285,
+   "date": "1809",
+   "title": "Swedish cavalry and infantry",
+   "cap": {
+    "en": "Swedish cavalry and infantry, aquatint by J. B. Hössel after Ramberg, 1809",
+    "ru": "Шведская кавалерия и пехота, акватинта Й. Б. Хёсселя по Рамбергу, 1809"
+   }
+  }
  }
 ]

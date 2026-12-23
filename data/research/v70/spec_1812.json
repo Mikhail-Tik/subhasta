@@ -4104,5 +4104,95 @@
   "date": "",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "Wellington, who stood lost in thought at the rail after the review at Vertus until Alexander touched his arm."
+ },
+ {
+  "key": "loc-2018688727-petropavlovsk-harbour-tilesius",
+  "src": "loc:2018688727",
+  "for": [
+   "frame-krusenstern-1803"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "The harbour of Petropavlovsk seen from the sea, a plate of the atlas to Krusenstern's voyage, 1813",
+   "ru": "Петропавловская гавань с моря, лист атласа к путешествию Крузенштерна, 1813"
+  },
+  "date": "1813",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Kamchatka, where the Nadezhda anchored in July 1804 and sugar and vodka at once grew cheaper (Bogdanovich, vol. 1); the atlas plates were made after drawings by Tilesius, who sailed with Krusenstern."
+ },
+ {
+  "key": "rijks-200218953-krusenstern-portrait",
+  "src": "rijks:200218953",
+  "for": [
+   "frame-krusenstern-1803"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "Adam Johann von Krusenstern, engraving by Friedrich Leonhard Lehmann",
+   "ru": "Иван Фёдорович Крузенштерн, гравюра Фридриха Леонарда Леманна"
+  },
+  "date": "",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Krusenstern, who commanded the Nadezhda."
+ },
+ {
+  "key": "loc-2003665068-napoleon-francis-austerlitz",
+  "src": "loc:2003665068",
+  "for": [
+   "frame-holitsch-1805"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "Meeting of Napoleon and Francis II after Austerlitz, 4 December 1805, engraving by Delannoy after Baron Gros",
+   "ru": "Свидание Наполеона и Франца II после Аустерлица, 4 декабря 1805, гравюра Делануа по картине барона Гро"
+  },
+  "date": "1838",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Francis met Napoleon between the outposts; before dawn next day his envoys reached Alexander at Holitsch."
+ },
+ {
+  "key": "rijks-200168859-alexander-i-canu",
+  "src": "rijks:200168859",
+  "for": [
+   "frame-holitsch-1805"
+  ],
+  "score": 1,
+  "cap": {
+   "en": "Emperor Alexander I of Russia, engraving by Etienne Canu",
+   "ru": "Император Александр I, гравюра Этьена Кану"
+  },
+  "date": "",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Alexander in his first years on the throne."
+ },
+ {
+  "key": "brown-235614-konigl-schwedische-infanterie",
+  "src": "brown:235614",
+  "for": [
+   "frame-savar-1809"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "Royal Swedish infantry, engraving by Laurens after Gillberg, Berlin, 1807",
+   "ru": "Шведская королевская пехота, гравюра Лорана по рисунку Гилльберга, Берлин, 1807"
+  },
+  "date": "1807",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Swedish infantry of the years when the landing force came ashore at Ratan behind Kamensky."
+ },
+ {
+  "key": "brown-226557-swedish-cavalry-infantry",
+  "src": "brown:226557",
+  "for": [
+   "frame-savar-1809"
+  ],
+  "score": 1,
+  "cap": {
+   "en": "Swedish cavalry and infantry, aquatint by J. B. Hössel after Ramberg, 1809",
+   "ru": "Шведская кавалерия и пехота, акватинта Й. Б. Хёсселя по Рамбергу, 1809"
+  },
+  "date": "1809",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Swedish troops of 1809; the title is the cataloguer's."
  }
 ]

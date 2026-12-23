@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 307,
-  "open": 307,
+  "pictures": 313,
+  "open": 313,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 167
+  "original_at_least_2000px": 173
  },
  "pictures": [
   {
@@ -1326,6 +1326,27 @@
    "status": "open"
   },
   {
+   "key": "brown-226557-swedish-cavalry-infantry",
+   "file": "data/research/v35/pictures/brown-226557-swedish-cavalry-infantry.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-savar-1809"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:226557/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:226557/full/full/0/default.jpg",
+   "title": "Swedish cavalry and infantry",
+   "author": "Ramberg, Johann Heinrich, 1763-1840 (artist); Hoessel, Johann Baptiste, died 1824 (engraver)",
+   "year": 1809,
+   "w0": 3000,
+   "h0": 2285,
+   "use": "website",
+   "w": 1600,
+   "h": 1219,
+   "kb": 522,
+   "status": "open"
+  },
+  {
    "key": "brown-226869-jerome-napoleon-roi-de-westphalie",
    "file": "data/research/v35/pictures/brown-226869-jerome-napoleon-roi-de-westphalie.jpg",
    "used": [
@@ -1959,6 +1980,27 @@
    "w": 1243,
    "h": 1600,
    "kb": 512,
+   "status": "open"
+  },
+  {
+   "key": "brown-235614-konigl-schwedische-infanterie",
+   "file": "data/research/v35/pictures/brown-235614-konigl-schwedische-infanterie.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-savar-1809"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:235614/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:235614/full/full/0/default.jpg",
+   "title": "Königl. Schwedische Infanterie",
+   "author": "Gillberg, C. G. (artist); Laurens (engraver); Schiavonetti, J. B., active 1800-1840 (publisher)",
+   "year": 1807,
+   "w0": 1843,
+   "h0": 3000,
+   "use": "website",
+   "w": 983,
+   "h": 1600,
+   "kb": 229,
    "status": "open"
   },
   {
@@ -3656,6 +3698,27 @@
    "status": "open"
   },
   {
+   "key": "loc-2003665068-napoleon-francis-austerlitz",
+   "file": "data/research/v35/pictures/loc-2003665068-napoleon-francis-austerlitz.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-holitsch-1805"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2003665068/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/pga/08700/08760u.tif",
+   "title": "Entrevue de Napoleon et de François II après la bataille d'Austerlitz (4 décembre 1805) / peint par le baron Gros ; gravé par E. [sic] Delannoy.",
+   "author": "Delannoy, Ferdinand, approximately 1822-approximately 1887, engraver",
+   "year": 1838,
+   "w0": 11904,
+   "h0": 9272,
+   "use": "website",
+   "w": 1600,
+   "h": 1246,
+   "kb": 250,
+   "status": "open"
+  },
+  {
    "key": "loc-2003666852-bivouac-de-cavalerie-en-russie",
    "file": "data/research/v35/pictures/loc-2003666852-bivouac-de-cavalerie-en-russie.jpg",
    "used": [
@@ -4271,6 +4334,27 @@
    "w": 2000,
    "h": 1680,
    "kb": 600,
+   "status": "open"
+  },
+  {
+   "key": "loc-2018688727-petropavlovsk-harbour-tilesius",
+   "file": "data/research/v35/pictures/loc-2018688727-petropavlovsk-harbour-tilesius.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-krusenstern-1803"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2018688727/",
+   "rights": "The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collection.",
+   "original": "https://tile.loc.gov/storage-services/public/gdc/2018688727/na0001_02101u.jp2",
+   "title": "Vid Petro-Pavlovskoĭ Gavani s morskoĭ storony",
+   "author": "Cheskiĭ, Kozʹma Vasilʹevich, 1776-1813",
+   "year": 1813,
+   "w0": 2117,
+   "h0": 1638,
+   "use": "website",
+   "w": 1600,
+   "h": 1238,
+   "kb": 511,
    "status": "open"
   },
   {
@@ -5355,6 +5439,27 @@
    "status": "open"
   },
   {
+   "key": "rijks-200168859-alexander-i-canu",
+   "file": "data/research/v35/pictures/rijks-200168859-alexander-i-canu.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-holitsch-1805"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/200168859",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/gyonI/full/max/0/default.jpg",
+   "title": "Portret van keizer Alexander I van Rusland",
+   "author": "prentmaker: Jean Dominique Etienne Canu (vermeld op object), Frankrijk",
+   "year": 1797,
+   "w0": 1914,
+   "h0": 2980,
+   "use": "website",
+   "w": 1028,
+   "h": 1600,
+   "kb": 481,
+   "status": "open"
+  },
+  {
    "key": "rijks-200176302-slag-bij-trafalgar-met-de-dood-van-horat",
    "file": "data/research/v35/pictures/rijks-200176302-slag-bij-trafalgar-met-de-dood-van-horat.jpg",
    "used": [
@@ -5453,6 +5558,27 @@
    "w": 1600,
    "h": 1347,
    "kb": 622,
+   "status": "open"
+  },
+  {
+   "key": "rijks-200218953-krusenstern-portrait",
+   "file": "data/research/v35/pictures/rijks-200218953-krusenstern-portrait.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-krusenstern-1803"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/200218953",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/UQCqu/full/max/0/default.jpg",
+   "title": "Portret van Adam Johann von Krusenstern",
+   "author": "prentmaker: Friedrich Leonhard Lehmann (vermeld op object)",
+   "year": 1797,
+   "w0": 2394,
+   "h0": 3000,
+   "use": "website",
+   "w": 1277,
+   "h": 1600,
+   "kb": 294,
    "status": "open"
   },
   {

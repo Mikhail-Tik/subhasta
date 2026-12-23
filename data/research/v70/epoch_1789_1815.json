@@ -1008,6 +1008,31 @@
    "url": "https://archive.org/details/annualregisteror38lond",
    "host": "facsimile",
    "note": "Постраничная копия в Internet Archive; год издания — титул, лист n6 (1807). Раздел Chronicle по дням пересказывает газеты; длинное s передано как s."
+  },
+  "napoleon-corr-t8": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Наполеон I",
+   "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 8. Paris: H. Plon; J. Dumaine, 1861",
+   "year": 1861,
+   "url": "https://archive.org/details/correspondancede08napouoft",
+   "host": "facsimile"
+  },
+  "wellington-dispatches-v5": {
+   "source_type": "archival_doc",
+   "author_or_institution": "А. Уэлсли, герцог Веллингтон; сост. Дж. Гарвуд",
+   "title": "The Dispatches of Field Marshal the Duke of Wellington, during his various campaigns in India, Denmark, Portugal, Spain, the Low Countries, and France. Compiled… by Lieut. Colonel Gurwood. Vol. V. A new edition. London: John Murray, 1838",
+   "year": 1838,
+   "url": "https://archive.org/details/dukedispatches05welluoft",
+   "host": "facsimile",
+   "note": "Постраничная копия в Internet Archive. На титуле: «compiled from official and authentic documents», «a new edition»."
+  },
+  "napoleon-corr-t19": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Наполеон I",
+   "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 19. Paris: H. Plon; J. Dumaine, 1866",
+   "year": 1866,
+   "url": "https://archive.org/details/correspondancede19napouoft",
+   "host": "facsimile"
   }
  },
  "beats": [
@@ -3628,6 +3653,44 @@
   {
    "chapter": "finland",
    "beat": {
+    "id": "frame-savar-1809",
+    "caption": "7 (19) августа 1809 года, Севар. Шведский десант зашёл русским в тыл. Перед штыковой Каменский говорит: «Если не пробьёмся, сбросим ранцы и пойдём в Россию через Лапландские горы».",
+    "what": "Бой при Севаре",
+    "where": {
+     "name": "Севар",
+     "coord": {
+      "lat": 63.8986,
+      "lng": 20.552
+     },
+     "modernName": "Сэвар"
+    },
+    "date": "1809-08-19",
+    "time": "11:00",
+    "camera": {
+     "target": {
+      "lat": 63.8986,
+      "lng": 20.552
+     },
+     "distance": 420,
+     "pitch": 58,
+     "bearing": 20,
+     "transitionMs": 3500
+    },
+    "durationSec": 16,
+    "sources": [
+     {
+      "edition": "md-1841-finland",
+      "cite": "с. 466: шведы отправили «в Ратань 9 линейных кораблей и 100 перевозных судов с 8,000 человек сухопутных войск», чтобы «атаковать Графа Каменского с тыла»; с. 471–472: «Настало 7-е Августа, день решительный»; «7-го Августа, в 6 часов утра, тронулись Русские войска из Тефтео большою дорогою на Севар»; с. 473: Готовцов «испросил позволения ударить в штыки», Каменский сказал: «Если не пробьемся, сбросим ранцы и пойдем в Россию через Лапландские горы»; с. 476: «Кровопролитное сражение при Севаре продолжалось от 7-ми часов утра до 4-х по полудни»",
+      "flag": "S"
+     }
+    ],
+    "people": [],
+    "kind": "battle"
+   }
+  },
+  {
+   "chapter": "finland",
+   "beat": {
     "id": "frame-kulnev-grisslehamn-1809",
     "caption": "7 (19) марта 1809 года, Гриссельгам. Кульнев с 400 казаками и гусарами восемь часов идёт по льду пролива и доносит: «Честь и слава российского воинства на берегах Швеции».",
     "what": "Кульнев на шведском берегу",
@@ -4013,6 +4076,84 @@
      "alexander-i"
     ],
     "kind": "culture"
+   }
+  },
+  {
+   "chapter": "roots",
+   "beat": {
+    "id": "frame-krusenstern-1803",
+    "caption": "26 июля (7 августа) 1803 года, Кронштадт. «Надежда» Крузенштерна и «Нева» Лисянского уходят в первое русское плавание вокруг света. За три года на них не умрёт ни один человек.",
+    "what": "Крузенштерн уходит вокруг света",
+    "where": {
+     "name": "Кронштадтский рейд",
+     "coord": {
+      "lat": 59.993,
+      "lng": 29.73
+     }
+    },
+    "date": "1803-08-07",
+    "time": "10:00",
+    "camera": {
+     "target": {
+      "lat": 59.993,
+      "lng": 29.73
+     },
+     "distance": 440,
+     "pitch": 56,
+     "bearing": 270,
+     "transitionMs": 3500
+    },
+    "durationSec": 20,
+    "sources": [
+     {
+      "edition": "bogdanovich-alexander-t1",
+      "cite": "с. 175: корабли, купленные в Лондоне, названы «Надежда» и «Нева», командиры — капитан-лейтенанты Крузенштерн и Лисянский; с. 176: «Русские корабли, отплыв с кронштадтского рейда, 26 июля ст. ст. 1803 года, достигли Фальмута, 15 сентября»; с. 177–178: Нукагива, Камчатка, посольство Резанова в Японию; с. 179: «первое кругосветное плавание русских моряков продолжалось три года. Во все это время не умер ни один человек из экипажей обоих кораблей»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "alexander-i"
+    ],
+    "kind": "movement"
+   }
+  },
+  {
+   "chapter": "austerlitz",
+   "beat": {
+    "id": "frame-holitsch-1805",
+    "caption": "23 ноября (5 декабря) 1805 года, Голич. Александр — посланцу Франца: «Я привёл Мою армию на помощь Австрии, и отправлю её назад, если Монарх ваш желает обойтись без Моей помощи».",
+    "what": "Голич: армия уходит домой",
+    "where": {
+     "name": "Голич",
+     "coord": {
+      "lat": 48.8122,
+      "lng": 17.1625
+     }
+    },
+    "date": "1805-12-05",
+    "time": "05:00",
+    "camera": {
+     "target": {
+      "lat": 48.8122,
+      "lng": 17.1625
+     },
+     "distance": 420,
+     "pitch": 58,
+     "bearing": 20,
+     "transitionMs": 3500
+    },
+    "durationSec": 16,
+    "sources": [
+     {
+      "edition": "md-1844-1805",
+      "cite": "с. 230: Император Франц «22-го встретился с Наполеоном между передовыми цепями армий. Разговор их продолжался два часа»; с. 231: «В 5-м часу темного утра, 23-го Ноября, приехали они [Савари и Стутергейм] в Голич, и застали Государя уже одетым»; «Государь отвечал: „Я привел Мою армию на помощь Австрии, и отправлю ее назад, если Монарх ваш желает обойтись без Моей помощи“»; перемирие подписано 26 ноября",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "alexander-i"
+    ],
+    "kind": "decision"
    }
   }
  ],
@@ -7330,6 +7471,41 @@
    "form": "letter"
   },
   {
+   "id": "zelter-erfurt-hopes-1808",
+   "date_ns": "1808-09-30",
+   "region": "europe",
+   "source": "goethe-zelter-1833-t1",
+   "headline": "Берлин: Цельтер ждёт вестей и шлёт список увезённого в Париж",
+   "context": "30 сентября 1808 года, Берлин. Композитор Карл Фридрих Цельтер пишет Гёте в Веймар, рядом с которым вот-вот встретятся Наполеон и Александр. Он ждёт добрых вестей и шлёт обещанный список произведений искусства, увезённых в Париж.",
+   "excerpt": {
+    "text": "Wir sind hier jetzt voll Hoffnung und Erwartung der Dinge die uns aus Ihrem Lande kommen sollen. Wir bedürfen aber des Guten viel und es ist keinem zu verdenken wenn er das Beste für sich behält… Ich sende die Comödienzettel dieses Jahres, bis zum 1. October mit und das längst versprochene Verzeichniß der nach Paris verführten Kunstsachen.",
+    "lang": "de",
+    "speaker": "К. Ф. Цельтер",
+    "addressee": "И. В. Гёте",
+    "translation": "Мы здесь теперь полны надежды и ожидания того, что придёт к нам из вашей земли. Но нам нужно много хорошего, и никого не упрекнёшь, если он лучшее оставит себе… Посылаю театральные афиши этого года по 1 октября и давно обещанный список произведений искусства, увезённых в Париж.",
+    "translator": "перевод редакции"
+   },
+   "citation_detail": "Th. 1, № 127, S. 337–339: «Berlin, den 30. September 1808»; выдержки — S. 337 и 339.",
+   "place": {
+    "name": "Берлин",
+    "lat": 52.52,
+    "lng": 13.405
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (листы n381, n383; колонтитулы «337», «339»): дата и выдержки совпали."
+   },
+   "date_precision": "day",
+   "flag": "V",
+   "evidence": "documented",
+   "chapter": "finland",
+   "kind": "reflection",
+   "form": "letter",
+   "lens": "geopolitics",
+   "people": []
+  },
+  {
    "id": "rostopchin-suvorov-called-1799",
    "date_ns": "1799-02-20",
    "people": [
@@ -9393,6 +9569,78 @@
    ]
   },
   {
+   "id": "wellesley-starving-army-1809",
+   "chapter": "finland",
+   "region": "spain",
+   "lens": "everyday",
+   "kind": "official",
+   "form": "letter",
+   "date_ns": "1809-08-08",
+   "date_precision": "day",
+   "headline": "Испания: Уэлсли — брату: «голодная армия хуже, чем никакой»",
+   "context": "8 августа 1809 года, Делейтоса. Две недели назад англичане и испанцы выстояли при Талавере, а теперь английскую армию нечем кормить. Сэр Артур Уэлсли, будущий Веллингтон, пишет брату-маркизу: голод разлагает войско хуже поражения.",
+   "excerpt": {
+    "text": "But a starving army is actually worse than none. The soldiers lose their discipline and their spirit. They plunder even in the presence of their officers. The officers are discontented, and are almost as bad as the men; and with the army which a fortnight ago beat double their numbers, I should now hesitate to meet a French corps of half their strength.",
+    "lang": "en",
+    "speaker": "сэр Артур Уэлсли (будущий герцог Веллингтон)",
+    "addressee": "маркиз Уэлсли",
+    "translation": "Но голодная армия, право, хуже, чем никакой. Солдаты теряют дисциплину и дух. Они грабят даже на глазах у своих офицеров. Офицеры недовольны и почти так же плохи, как солдаты; и с армией, которая две недели назад разбила вдвое сильнейшего противника, я теперь не решился бы встретить французский корпус вдвое слабее её.",
+    "translator": "перевод редакции"
+   },
+   "source": "wellington-dispatches-v5",
+   "citation_detail": "т. 5, с. 15: «To his Excellency Marquis Wellesley, K.P. … Deleytosa, 8th August, 1809»; о Талавере — письмо того же дня на с. 14 («the actions of the 27th and 28th July»).",
+   "flag": "V",
+   "place": {
+    "name": "Делейтоса",
+    "lat": 39.6436,
+    "lng": -5.6458
+   },
+   "people": [],
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (лист n24, колонтитул «15»): адресат, дата и выдержка совпали слово в слово."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "napoleon-walcheren-hospitals-1809",
+   "chapter": "finland",
+   "region": "europe",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "letter",
+   "date_ns": "1809-08-16",
+   "date_precision": "day",
+   "headline": "Шёнбрунн: Наполеон о Валхерене: «из 15 000 не останется и 1 500»",
+   "context": "16 августа 1809 года, Шёнбрунн. Англичане высадили в устье Шельды 26–27 тысяч человек и осаждают Флиссинген. Наполеон диктует Фуше заметку для «Монитёра», будто от военного: шлюзы затопят остров, а войско сляжет по госпиталям.",
+   "excerpt": {
+    "text": "Mais enfin, s’ils en approchent à 200 toises, on peut lever les écluses et inonder l’île. Il y a des vivres pour un an ; la place peut donc tenir un an, et avant six semaines, des 15,000 Anglais qui sont dans l’île de Walcheren il n’en restera pas 1,500 ; le reste sera aux hôpitaux.",
+    "lang": "fr",
+    "speaker": "Наполеон I",
+    "addressee": "Жозеф Фуше",
+    "translation": "Наконец, если они подойдут к крепости на 200 туазов, можно поднять шлюзы и затопить остров. Провианта там на год; значит, крепость может продержаться год, а через шесть недель из 15 000 англичан, что стоят на острове Валхерен, не останется и 1 500: остальные будут в госпиталях.",
+    "translator": "перевод редакции"
+   },
+   "source": "napoleon-corr-t19",
+   "citation_detail": "т. 19, № 15666, с. 349–350: «Schœnbrunn, 16 août 1809», Фуше: поместить в «Монитёр» «en forme de lettres ou de réflexions d’un militaire»; выдержка и численность десанта («26 ou 27,000 hommes») — с. 350.",
+   "flag": "V",
+   "place": {
+    "name": "дворец Шёнбрунн, Вена",
+    "lat": 48.1845,
+    "lng": 16.3122
+   },
+   "people": [
+    "napoleon"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (листы n358, n359; колонтитулы «349», «350»): дата и текст совпали слово в слово."
+   },
+   "evidence": "documented"
+  },
+  {
    "id": "napoleon-arcole-bridge-1796",
    "date_ns": "1796-11-19",
    "region": "paris",
@@ -9534,6 +9782,111 @@
    "evidence": "documented",
    "chapter": "roots",
    "lens": "everyday"
+  },
+  {
+   "id": "farington-invasion-feasible-1803",
+   "date_ns": "1803-08-07",
+   "region": "london",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "diary",
+   "source": "farington-diary-v2",
+   "headline": "Лондон: в Париже высадку считают выполнимой, а Челси гуляет",
+   "context": "7 августа 1803 года, Лондон. Англия снова воюет с Францией и ждёт высадки. Поэт Гиффорд рассказывает художнику Джозефу Фарингтону, что в Париже её считают делом выполнимым, а Фарингтон идёт гулять по Челси.",
+   "excerpt": {
+    "text": "The account he brought was, that the people of Paris thought that an Invasion was a very feasable undertaking… I had a very agreeable walk through Chelsea. Crowds were in motion in every direction availing themselves of the fine weather. The apprehension of Invasion has certainly at present very little effect upon the public mind.",
+    "lang": "en",
+    "speaker": "Джозеф Фарингтон",
+    "translation": "По его рассказу, в Париже полагают, что высадка — дело вполне выполнимое… Я очень приятно прогулялся по Челси. Толпы двигались во всех направлениях, пользуясь прекрасной погодой. Опасение высадки сейчас, без сомнения, очень мало действует на умы.",
+    "translator": "перевод редакции"
+   },
+   "citation_detail": "т. 2, с. 128–129: запись «August 7» (1803), раздел «Invasion Feasible»; выдержки — с. 128 и 129 (feasable — так в дневнике).",
+   "place": {
+    "name": "Лондон, Челси",
+    "lat": 51.4875,
+    "lng": -0.1687
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (листы n169, n170; колонтитулы «128», «129»): дата записи и выдержки совпали."
+   },
+   "date_precision": "day",
+   "flag": "V",
+   "evidence": "documented",
+   "chapter": "roots",
+   "people": []
+  },
+  {
+   "id": "napoleon-sedan-irish-1803",
+   "chapter": "roots",
+   "region": "paris",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "letter",
+   "date_ns": "1803-08-08",
+   "date_precision": "day",
+   "headline": "Седан: Бонапарт обещает ирландцам 25 000 солдат против Англии",
+   "context": "8 августа 1803 года, Седан. Первый консул объезжает северные департаменты; из Ирландии идут вести о восстании. Морскому министру Декре он велит передать вождям «Объединённых ирландцев» в Париже: Франция не помирится с Англией без свободы Ирландии.",
+   "excerpt": {
+    "text": "Les affaires d’Irlande, Citoyen Ministre, font sentir l’importance d’avoir des conférences particulières avec les chefs des Irlandais-Unis… Vous pouvez leur dire qu’on leur offrira 25,000 hommes, 40,000 fusils et toute l’artillerie… ; que le Gouvernement s’engage à ne pas faire la paix avec l’Angleterre que l’indépendance de l’Irlande ne soit constatée…",
+    "lang": "fr",
+    "speaker": "Наполеон Бонапарт",
+    "addressee": "контр-адмирал Декре",
+    "translation": "Дела Ирландии, гражданин министр, показывают, как важно провести особые совещания с вождями «Объединённых ирландцев»… Можете сказать им, что им предложат 25 000 человек, 40 000 ружей и всю артиллерию…; что Правительство обязуется не заключать мира с Англией, пока не будет признана независимость Ирландии…",
+    "translator": "перевод редакции"
+   },
+   "source": "napoleon-corr-t8",
+   "citation_detail": "т. 8, № 6994, с. 450: «Sedan, 20 thermidor an XI (8 août 1803)», хранение — Archives de l’Empire; о восстании — письмо Талейрану того же дня, № 6985, с. 444 («les nouveaux détails sur l’insurrection d’Irlande»).",
+   "flag": "V",
+   "place": {
+    "name": "Седан",
+    "lat": 49.7019,
+    "lng": 4.9403
+   },
+   "people": [
+    "napoleon"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (лист n459, колонтитул «450»): дата и текст письма совпали слово в слово."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "farington-greathead-corregio-1803",
+   "date_ns": "1803-08-20",
+   "region": "london",
+   "lens": "arts",
+   "kind": "witness",
+   "form": "diary",
+   "source": "farington-diary-v2",
+   "headline": "Лондон: сын Гритхеда копирует Корреджо в Париже под конвоем",
+   "context": "20 августа 1803 года, Лондон. Фарингтон узнаёт: семья Гритхедов не успела уехать из Франции вместе с послом и задержана в Париже. Сын-художник ходит в картинную галерею копировать «Святого Иеронима» Корреджо, и при нём всегда солдат.",
+   "excerpt": {
+    "text": "Mr. Greathead of Guys-Cliff, near Warwick, with Mrs. Greathead & His Son are all, prisoners in Paris.—He neglected to come away with the Ambassader… His Son is permitted to proceed in his study of painting, and goes to the Picture gallery where He is copying the St. Jerom of Corregio.—He is always attended by a Soldier on these occasions.",
+    "lang": "en",
+    "speaker": "Джозеф Фарингтон",
+    "translation": "Мистер Гритхед из Гайс-Клиффа близ Уорика, миссис Гритхед и их сын — все пленники в Париже. Он не позаботился уехать вместе с послом… Сыну позволено продолжать учиться живописи, и он ходит в картинную галерею, где копирует «Святого Иеронима» Корреджо. В этих случаях при нём всегда солдат.",
+    "translator": "перевод редакции"
+   },
+   "citation_detail": "т. 2, с. 136: запись «August 20» (1803), раздел «Buonaparte and the Ambassador»; выдержка — с. 136 (Ambassader, Jerom, Corregio — так в дневнике).",
+   "place": {
+    "name": "Лондон",
+    "lat": 51.5074,
+    "lng": -0.1278
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (лист n177; с. 136, начало главы XXXVIII): дата записи и выдержка совпали."
+   },
+   "date_precision": "day",
+   "flag": "V",
+   "evidence": "documented",
+   "chapter": "roots",
+   "people": []
   }
  ]
 }

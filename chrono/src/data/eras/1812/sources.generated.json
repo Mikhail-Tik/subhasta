@@ -1156,6 +1156,15 @@
   "note": "Постраничная копия в Internet Archive. На титуле этой копии напечатано «Tome dix-septième», от руки исправлено на «Seizième»; письма с сентября 1807 г."
  },
  {
+  "id": "napoleon-corr-t19",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Наполеон I",
+  "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 19. Paris: H. Plon; J. Dumaine, 1866",
+  "year": 1866,
+  "url": "https://archive.org/details/correspondancede19napouoft",
+  "host": "facsimile"
+ },
+ {
   "id": "napoleon-corr-t2",
   "sourceType": "archival_doc",
   "authorOrInstitution": "Наполеон I",
@@ -1244,6 +1253,15 @@
   "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 7. Paris: H. Plon; J. Dumaine, 1861",
   "year": 1861,
   "url": "https://archive.org/details/correspondancede07napouoft",
+  "host": "facsimile"
+ },
+ {
+  "id": "napoleon-corr-t8",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Наполеон I",
+  "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 8. Paris: H. Plon; J. Dumaine, 1861",
+  "year": 1861,
+  "url": "https://archive.org/details/correspondancede08napouoft",
   "host": "facsimile"
  },
  {
@@ -1586,6 +1604,16 @@
   "url": "https://archive.org/details/dukedispatches12welluoft",
   "host": "facsimile",
   "note": "Постраничная копия в Internet Archive. На титуле: «compiled from official and authentic documents»."
+ },
+ {
+  "id": "wellington-dispatches-v5",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "А. Уэлсли, герцог Веллингтон; сост. Дж. Гарвуд",
+  "title": "The Dispatches of Field Marshal the Duke of Wellington, during his various campaigns in India, Denmark, Portugal, Spain, the Low Countries, and France. Compiled… by Lieut. Colonel Gurwood. Vol. V. A new edition. London: John Murray, 1838",
+  "year": 1838,
+  "url": "https://archive.org/details/dukedispatches05welluoft",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. На титуле: «compiled from official and authentic documents», «a new edition»."
  },
  {
   "id": "wellington-dispatches-v9",
