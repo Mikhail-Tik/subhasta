@@ -27,14 +27,14 @@
 `chrono/index.html`, `chrono/src/brand.ts`.
 
 ### A-10 P3 Сцены 1:1: «до н. / э.», «1812 / г.», «XIX / в.» рвутся по строкам
-- status: claimed
+- status: done · d975d559 (сборка `docs` 15266e18); STATE v133
 - owner: claude-immersion · branch claude/A-10-room-typography · 2026-12-23 UTC
 - files: `chrono/src/ui/format.ts` (`tie`), `chrono/src/field3d/room/ui.ts` (тексты сцены через `tie`)
 - evidence: снимок «Эребуни» 23 дек на 1920: подпись героя «…правил в 785/780—756 годах до н.» и «э.» одна на следующей строке. Тексты сцен 1:1 идут на экран без `tie`, в данных пробелы обычные.
 - accept: «н. э.», «до н. э.», число с «г.», «гг.», «см», «м», «км», «кг», римское число с «в.», «вв.», «№» и «§» с числом не разрываются; все тексты сцены 1:1 проходят через `tie`; тест.
 
 ### A-9 P2 Тень под заголовком сцены 1:1 над светлым небом читается как тёмная туча
-- status: claimed
+- status: done · d68647f9 (сборка `docs` 15266e18); STATE v133
 - owner: Claude · поток «Погружение в сцены 1812 года» (поток вида стоит с 22 дек) · 2026-12-23 UTC
 - branch: `claude/A-9-title-shade`
 - files: `chrono/src/field3d/room/room.css` (`.rm-head::before`, A-4)
@@ -153,14 +153,14 @@
 (схема — только с одобрения автора), исследования сцен `data/research/*-1812/`.
 
 ### B-37 P2 «Москва 1812», пожар: языки огня над Торговыми рядами висят в воздухе над проходами
-- status: claimed
+- status: done · 650c4dd4 (сборка `docs` 15266e18); STATE v133
 - owner: claude-immersion · branch claude/B-37-rows-fire · 2026-12-23 UTC
 - files: `chrono/src/field3d/city.ts` (крыши, что горят: по линиям рядов)
 - evidence: снимок ночи 23 дек (Красная площадь, 25 ч): после B-29 ряды стали линиями лавок с проходами, а горящая «крыша» осталась одной на весь контур — языки стоят и над проходами, на высоте кровли.
 - accept: у каждой линии рядов своя горящая крыша по её четырём углам; над проходами огня нет; число карточек огня не выросло.
 
 ### B-36 P2 «Эребуни»: снежная шапка Арарата — вертикальные белые полосы по всему склону, как занавес дождя
-- status: claimed
+- status: done · 3562a760 (сборка `docs` 15266e18); STATE v133
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-23 UTC
 - branch: `claude/B-36-snowcap`
 - files: `chrono/src/field3d/room/atmosphere.ts` (`buildSkyline`)
@@ -199,7 +199,7 @@
   каждый с оговоркой «реконструкция» и основанием; кровли храмов и базилик — черепица; не больше 32 людей; снимок того же кадра.
 
 ### B-35 P2 «Петроград, 1917»: у сидящих и стоящих в зале вместо голов чёрные шары
-- status: claimed
+- status: done · de73188c, a6c543ff, 5a8ae1a1 (сборка `docs` 15266e18); STATE v133
 - owner: Claude · поток «Погружение в сцены 1812 года» (зал — его же B-26) · 2026-12-23 UTC
 - branch: `claude/B-35-crowd-heads`
 - files: `chrono/src/field3d/room/streets.ts` (предметы `sitter`, `stander`), при нужде `chrono/src/data/eras/timemachine/petrograd-1917.ts`
