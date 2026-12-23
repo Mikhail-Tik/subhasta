@@ -182,6 +182,19 @@ function carried(fig: Figure, k: Tools): void {
       add(ball(0.06, c.clone().add(V(0.22, 0.08, 0.055)), 1.05, 0.8, 1.05, 10), 0xe2dccc, ROOT); break;
     case 'bricks': for (let i = 0; i < 4; i++) box(0.36, 0.075, 0.2, c.clone().add(V(0, -0.06 + i * 0.078, 0)), [0xb07c52, 0xa87450, 0xb88660, 0xa06c48][i]!, (i % 2 ? 0.05 : -0.04)); break;
     case 'jar': add(new THREE.LatheGeometry([[0.001, 0], [0.09, 0.02], [0.15, 0.14], [0.14, 0.25], [0.07, 0.33], [0.06, 0.38], [0.075, 0.4], [0.001, 0.4]].map(([r, y]) => new THREE.Vector2(r! * s, y! * s)), 14).translate(c.x, c.y - 0.2 * s, c.z), 0xa8643e, ROOT); break;
+    case 'books': {
+      /* 2.17: a stack of five books, the largest under, each turned a little; the pages' edges pale between the boards */
+      const sizes = [[0.34, 0.06, 0.25], [0.3, 0.05, 0.22], [0.28, 0.045, 0.21], [0.25, 0.05, 0.18], [0.22, 0.04, 0.16]] as const;
+      const covers = [0x5a2a22, 0x2e3a2c, 0x6a4a2e, 0x2a3048, 0x7a3a2a];
+      let y = -0.08;
+      sizes.forEach(([w, h, d], i) => {
+        const turn = (i % 2 ? 1 : -1) * 0.06 * (i + 1);
+        box(w, h, d, c.clone().add(V(0, y + h / 2, 0)), covers[i]!, turn);
+        box(w - 0.02, h - 0.012, d - 0.012, c.clone().add(V(0.012, y + h / 2, 0)), 0xe8dfc8, turn);
+        y += h;
+      });
+      break;
+    }
     case 'basket': add(new THREE.CylinderGeometry(0.2 * s, 0.15 * s, 0.2 * s, 16, 1, true).translate(c.x, c.y, c.z), 0xb08a52, ROOT);
       add(new THREE.CylinderGeometry(0.15 * s, 0.15 * s, 0.01 * s, 16).translate(c.x, c.y - 0.1 * s, c.z), 0x9a7442, ROOT);
       add(new THREE.TorusGeometry(0.17 * s, 0.01 * s, 5, 16, Math.PI).translate(c.x, c.y + 0.1 * s, c.z), 0x8a6a3a, ROOT); break;

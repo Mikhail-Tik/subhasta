@@ -52,6 +52,7 @@ export const MATERIALS: Record<Material, { color: number; rough: number; metal: 
   log: { color: 0x6f5638, rough: 0.88, metal: 0, grain: 0.16 },
   shingle: { color: 0x7a6e5e, rough: 0.86, metal: 0, grain: 0.14 },
   thatch: { color: 0xa08a58, rough: 1, metal: 0, grain: 0.16 },
+  books: { color: 0x5a3a2a, rough: 0.75, metal: 0, grain: 0.04 },
   limestone: { color: 0xe2d9c4, rough: 0.88, metal: 0, grain: 0.05 },
   sand: { color: 0xcdb78f, rough: 1, metal: 0, grain: 0.06 },
   /* the Baroque garden: clipped box and yew, the raked gravel of the walks */

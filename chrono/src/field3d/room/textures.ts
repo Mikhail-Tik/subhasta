@@ -19,14 +19,14 @@ export const TILE: Partial<Record<Material, number>> = {
   plaster: 2.4, brick: 1, stone: 2, tuff: 1.8, mudbrick: 1.8, marble: 2.4, travertine: 2.4, wallpaper: 0.53, parquet: 0.84,
   oak: 1.2, timber: 1.5, board: 2, fresco: 3, cobble: 1.2, earth: 3, grass: 5, snow: 4, roof: 1.8, tile: 1.2,
   copper: 1, bronze: 1, iron: 1, gilt: 1, paper: 0.6, cloth: 0.5, foliage: 1.2, gravel: 1.6,
-  log: 1.56, shingle: 1.4, thatch: 2, limestone: 2.4, sand: 3,
+  log: 1.56, shingle: 1.4, thatch: 2, limestone: 2.4, sand: 3, books: 1.4,
 };
 /** How deep the relief reads (normal map scale). */
 export const RELIEF: Partial<Record<Material, number>> = {
   plaster: 0.7, brick: 1.1, stone: 0.9, tuff: 1.2, mudbrick: 1, marble: 0.35, travertine: 0.8, wallpaper: 0.45, parquet: 0.5,
   oak: 1, timber: 0.8, board: 0.6, fresco: 0.5, cobble: 1.3, earth: 0.9, grass: 0.4, snow: 0.5, roof: 0.6, tile: 1.1,
   copper: 0.5, bronze: 0.6, iron: 0.6, gilt: 0.4, paper: 0.2, cloth: 0.6, foliage: 1.4, gravel: 1.2,
-  log: 1.2, shingle: 1, thatch: 1.1, limestone: 0.7, sand: 0.6,
+  log: 1.2, shingle: 1, thatch: 1.1, limestone: 0.7, sand: 0.6, books: 1.2,
 };
 export const PAINTED: readonly Material[] = Object.keys(TILE) as Material[];
 
@@ -421,6 +421,39 @@ const PAINTERS: Partial<Record<Material, Painter>> = {
     const grey = smooth(0.5, 0.78, fbm(u, v, 3, 3, 284));
     const col = lerp3(lerp3([232, 224, 206], [218, 208, 186], c.id), [176, 172, 160], 0.45 * grey);
     set(o, 0.4 + 0.45 * joint + 0.12 * n - 0.22 * pit, col, (0.88 + 0.14 * n) * (1 - 0.25 * pit) * (0.72 + 0.28 * joint), 0.88);
+  },
+  books(u, v, o) {
+    /* 2.17: the backs of books on their shelves — four shelves a tile (35 cm apart), forty-four books a shelf of their own width,
+       height and binding (calf, morocco, cloth: browns, reds, a green, a dark blue, vellum), gilt bands at a spine's head and foot
+       and a darker title label, each spine rounded; the shelf's front edge under them and the dark of the case over the shorter
+       ones. v = 0 is the foot (fabric.ts boxUv: walls read v upward). */
+    const y = v * 4, row = Math.floor(y), fy = y - row, r = mod(row, 4);
+    const U = u * 44, k0 = Math.floor(U), edge = (k: number) => k + 0.36 * (hash(mod(k, 44), r, 301) - 0.5);
+    const k = U < edge(k0) ? k0 - 1 : U >= edge(k0 + 1) ? k0 + 1 : k0, b0 = edge(k), fx = (U - b0) / (edge(k + 1) - b0);
+    const id = hash(mod(k, 44), r, 302), top = 0.6 + 0.32 * hash(mod(k, 44), r, 303), shelf = 0.075;
+    const n = fbm(u, v, 12, 2, 304);
+    if (fy < shelf) {
+      /* the shelf's front: oak, its upper edge catching the light */
+      const lip = smooth(shelf - 0.02, shelf, fy);
+      set(o, 0.55 + 0.1 * lip, lerp3([104, 72, 44], [150, 112, 72], lip), 0.9 + 0.15 * n, 0.7);
+      return;
+    }
+    const gap = fx < 0.05 || fx > 0.95;
+    if (fy > top || gap) {
+      /* the case's dark back over a short book, the slit between two */
+      set(o, 0.08, [34, 26, 20], 0.8 + 0.2 * n, 0.95);
+      return;
+    }
+    const BIND: [number, number, number][] = [[98, 34, 28], [122, 76, 44], [78, 54, 34], [46, 66, 50], [38, 46, 70], [150, 118, 76], [88, 30, 42], [62, 42, 30]];
+    let col = BIND[Math.floor(id * BIND.length) % BIND.length]!;
+    col = lerp3(col, [20, 14, 10], 0.25 * hash(mod(k, 44), r, 305));
+    const h0 = (fy - shelf) / (top - shelf);                  /* 0 at the foot of the spine, 1 at its head */
+    const label = h0 > 0.66 && h0 < 0.8 && id > 0.3;
+    if (label) col = lerp3(col, [24, 16, 12], 0.45);
+    const gilt = [0.06, 0.1, 0.9, 0.94].some((g) => Math.abs(h0 - g) < 0.012) || (label && (Math.abs(h0 - 0.66) < 0.008 || Math.abs(h0 - 0.8) < 0.008));
+    if (gilt) col = [196, 158, 80];
+    const round = Math.sin(Math.PI * fx);
+    set(o, 0.3 + 0.35 * round + (gilt ? 0.05 : 0), col, (0.75 + 0.35 * round) * (0.92 + 0.12 * n), gilt ? 0.45 : 0.72);
   },
   sand(u, v, o) {
     /* river sand: wind ripples, fine grains, a broken shell now and then */

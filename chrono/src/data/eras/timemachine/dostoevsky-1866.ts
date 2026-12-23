@@ -147,7 +147,7 @@ const facing = (from: [number, number], to: [number, number]) => (Math.atan2(-(t
 const CARRICK = 'Уильям Каррик, фотопортреты уличных торговцев и работников, около 1870 года (The Metropolitan Museum of Art)';
 
 export const dostoevsky1866: RoomScene = {
-  schemaVersion: '2.16',
+  schemaVersion: '2.17',
   id: 'dostoevsky-1866',
   place: 'Петербург',
   title: 'Петербург Достоевского: Сенная и Столярный переулок',

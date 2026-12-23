@@ -107,7 +107,7 @@ const fabric: FabricPart[] = [
 ];
 
 export const erebuni782: RoomScene = {
-  schemaVersion: '2.16',
+  schemaVersion: '2.17',
   id: 'erebuni-782bc',
   place: 'Ереван',
   title: 'Эребуни: крепость Аргишти I',

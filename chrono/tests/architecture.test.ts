@@ -155,7 +155,7 @@ describe('the architecture of a 1:1 scene', () => {
 
 describe('the new painted surfaces', () => {
   it('paint logs, shingles, thatch, white limestone and sand with a real pattern and relief, in good time', () => {
-    for (const kind of ['log', 'shingle', 'thatch', 'limestone', 'sand'] as const) {
+    for (const kind of ['log', 'shingle', 'thatch', 'limestone', 'sand', 'books'] as const) {
       const s = paintSurface(kind, 64)!;
       expect(s).not.toBeNull();
       let sum = 0, sq = 0, tilt = 0;

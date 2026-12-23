@@ -142,7 +142,7 @@ const ARMYAK: [number, number, number] = [0x6a5a48, 0x5e5448, 0x7a3a2a];
 const TULUP: [number, number, number] = [0x9a8466, 0x6e695e, 0x6a4a2a];
 
 export const tarutino1812: RoomScene = {
-  schemaVersion: '2.16',
+  schemaVersion: '2.17',
   id: 'tarutino-1812',
   place: 'Тарутино',
   title: 'Тарутино: огни для посла',

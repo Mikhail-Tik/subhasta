@@ -87,7 +87,7 @@ const fabric: FabricPart[] = [
 ];
 
 export const petrograd1917: RoomScene = {
-  schemaVersion: '2.16',
+  schemaVersion: '2.17',
   id: 'petrograd-1917',
   place: 'Петербург',
   title: 'Смольный: ночь II съезда Советов',

@@ -194,7 +194,7 @@ const FILI_CARTS: [number, number, number][] = [[-24, 10.2, 92], [-31, 11, 86], 
 const VILLAGE = 'Допущение по облику подмосковной деревни: описания Филей 1812 года и плана деревни мы не нашли.';
 
 export const fili1812: RoomScene = {
-  schemaVersion: '2.16',
+  schemaVersion: '2.17',
   id: 'fili-1812',
   place: 'Фили',
   title: 'Фили: оставить Москву, сберечь армию',

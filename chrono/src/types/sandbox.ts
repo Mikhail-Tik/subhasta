@@ -25,7 +25,9 @@
    the scene, for Volkonsky's droshky at Tarutino and the towns of the 19th century; additive. Schema 2.16 (23 Dec 2026): a crowd and
    its light among the streets' things — `sitter` and `stander` (a seated and a standing person in a long coat, no face, one draw for
    hundreds, the coat's colour by its place), for an assembly too large for the 32 living figures, and `chandelier` (an electric
-   chandelier with its lamps lit at night); additive. A module
+   chandelier with its lamps lit at night); additive. Schema 2.17 (23 Dec 2026): the backs of books on their shelves as a painted
+   material (`books`) and a stack of books carried in both hands (`holds: 'books'`), for the Reading Room of the British Museum;
+   additive. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
    src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
@@ -37,7 +39,7 @@
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
 /** The schema of the time machine's scenes: 2.16 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
-export const ROOM_SCHEMA_VERSION = '2.16' as const;
+export const ROOM_SCHEMA_VERSION = '2.17' as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -153,7 +155,9 @@ export type Material = 'plaster' | 'brick' | 'timber' | 'board' | 'iron' | 'copp
   /* 2.6: a log house's walls, shingles (тёс), thatch, white limestone (белый камень), river sand */
   | 'log' | 'shingle' | 'thatch' | 'limestone' | 'sand'
   /* the Baroque garden (field3d/room/baroque.ts): clipped box and yew, the raked gravel of the walks */
-  | 'foliage' | 'gravel';
+  | 'foliage' | 'gravel'
+  /* 2.17: the backs of books on their shelves (field3d/room/textures.ts) */
+  | 'books';
 /** 2.6: how the engine dresses a box as a building (field3d/room/architecture.ts): the stepped plinth, the cornice, the windows with
  *  their surrounds, the roof with its ridge, merlons on a wall, pilasters, a porch. The box stays the building's mass (and its block
  *  for walking); the dressing is drawn around it, merged into the per-material meshes (no draw a building). */
@@ -227,7 +231,9 @@ export type Dress =
   | 'guard-horse-gunner-1812' | 'guard-horse-officer-1812';
 
 /** 2.8: the things a figure can carry. */
-export type Holds = 'bundle' | 'sack' | 'infant' | 'bricks' | 'jar' | 'basket' | 'firewood' | 'buckets';
+export type Holds = 'bundle' | 'sack' | 'infant' | 'bricks' | 'jar' | 'basket' | 'firewood' | 'buckets'
+  /* 2.17: a stack of books in both hands */
+  | 'books';
 
 /** The most figures a scene may hold: the engine draws them in one call with their places in uniform arrays of this length
  *  (raised from 16 on 21 Dec 2026, a limit of the engine, not of the schema). */

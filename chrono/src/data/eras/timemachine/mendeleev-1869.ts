@@ -103,7 +103,7 @@ const fabric: FabricPart[] = [
 ];
 
 export const mendeleev1869: RoomScene = {
-  schemaVersion: '2.16',
+  schemaVersion: '2.17',
   id: 'mendeleev-1869',
   place: 'Петербург',
   title: 'Кабинет Менделеева',
