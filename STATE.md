@@ -27,8 +27,8 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   his squint; Trotsky's and Ruzsky's glasses), what he wears on the day (Kutuzov's frock coat without epaulettes, the sash over the
   shoulder, the white forage cap out of doors only, after Toll), the portrait or photograph it is drawn from with its mark (V/S/U) and a
   link. A figure stands for a person when its id is his (`kutuzov` in Fili, Tarutino and Maloyaroslavets) or one of the record's aliases
-  (`nicholas` in the Pskov carriage, `poet` in Mikhailovskoye); a test keeps an alias to one scene and every borrowed face within its
-  person's life. 25 records: 12 people of the 1812 scenes after the Military Gallery plates (Voronovsky 1912; OVRO 1912, archive.org) and the words of
+  (`nicholas` in the Pskov carriage and the Ipatiev house, `poet` in Mikhailovskoye; Lenin at the Finland Station by his own id); a
+  test keeps an alias to the scenes its record names and every borrowed face within its person's life. 25 records: 12 people of the 1812 scenes after the Military Gallery plates (Voronovsky 1912; OVRO 1912, archive.org) and the words of
   Toll and Constant, and Alexander I and Bagration ready for theirs; Marx, Alexander II (Levitsky), Nicholas II, Lenin, Trotsky,
   Ruzsky after photographs at the Library of Congress; Fredericks and Danilov by Shulgin's words (their moustaches reconstruction);
   Pushkin after Kiprensky (a lithograph at the LoC), Tolstoy after the photograph of 1868, Krusenstern after an engraving.
