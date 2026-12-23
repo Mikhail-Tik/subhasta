@@ -38,18 +38,9 @@ describe('the revolution cartridge', () => {
     expect(pkg.chapters.find((c) => c.id === '7-october')!.dateDisplay).toBe('24–26 октября (6–8 ноября) 1917 г.');
   });
 
-  /* C-22: the release check holds every rule but the rule of three, and the cells still open are named here, so a new gap fails
-     the test and a closed one shortens the list (Moscow 1905; Zurich and Bern in 1917; Tobolsk and Yekaterinburg 1918; Omsk 1910;
-     Vladivostok 1891). */
-  it('the release check: only the named open cells of the rule of three', () => {
-    const rel = checkEra(eraRevolution1917, { release: true });
-    const regions = new Map((rel.pkg?.regions ?? verdict.pkg!.regions).map((r) => [r.id, r.name]));
-    const open = rel.errors.map((e) => {
-      const m = /правило трёх свидетельств: у региона «([^»]+)» в главе «([^»]+)»/.exec(e);
-      return m ? `${regions.get(m[1]) ?? m[1]} · ${m[2]}` : e;
-    }).sort();
-    // Берн и Цюрих (Крупская, 1989, с. 226–227), Омск (Л. Бейтс, 1910, с. 49–50) и Владивосток (А. Микин, 1901, с. 283) закрыты
-    // голосами data/research/v90/raw/lane-c.json (C-23, 23 дек 2026); открыты три ячейки без документа власти
-    expect(open).toEqual(['Екатеринбург · 9-yekaterinburg', 'Москва · 2-1905', 'Тобольск · 9-yekaterinburg']);
+  /* C-22, R-7: the release check holds every rule, the rule of three included: in each region of each chapter a document of power,
+     a witness and a response (32 of 32 cells, 23 Dec 2026) */
+  it('the release check passes: the rule of three holds in every cell', () => {
+    expect(checkEra(eraRevolution1917, { release: true }).errors).toEqual([]);
   });
 });
