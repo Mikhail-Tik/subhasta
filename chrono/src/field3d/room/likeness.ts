@@ -229,8 +229,8 @@ export const LIKENESSES: readonly Likeness[] = [
     /* a long face, large eyes, a straight nose; the hair receding at the temples, combed back; bushy whiskers grown down the cheeks
        into the great moustache, the chin shaved */
     face: { wide: 1, long: 1.05, jaw: 1.02, chin: 0.25, noseLen: 1.06, hook: 0.1, noseW: 1, lips: 0.95, mouth: 1, eyeSize: 1.08, lid: 0.25, browH: 0.1, browThick: 1, forehead: 0.8, cheek: 0.3 },
-    hair: { colour: 0x5e4a36, grey: 0.15, bald: 0.15, temple: 0.7, volume: 0.75, nape: 0.2, burn: 1, burnW: 0.9 },
-    beard: { len: 0.012, colour: 0x5e4a36, thick: 1.25, chops: true, span: 0.92 },
+    hair: { colour: 0x5e4a36, grey: 0.15, bald: 0.2, temple: 0.6, volume: 0.55, nape: 0.1, burn: 0.6, burnW: 0.5 },
+    beard: { len: 0.008, colour: 0x5e4a36, thick: 0.75, chops: true, span: 0.86 },
     moustache: { k: 1.35, droop: 0.35, thick: 1.45 },
     eyes: 0x5a6a7a,
     basis: 'По снимку С. Л. Левицкого (визитная карточка, Библиотека Конгресса): высокий лоб с залысинами, волосы назад, пышные бакенбарды, переходящие в усы, бритый подбородок.',
