@@ -18,6 +18,32 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v163 (23 Dec 2026): ChronoGlobe — lane P, portraits: the historical people of the 1:1 scenes are known at a glance, and no two
+  of the others share a face** (Claude, thread «Портреты»; on the author's word of 23 Dec: «надо доводить до детализации каждого из
+  важных персонажей, прически, рост, форма и черты лица и опознавательные приметы… Наполеон, Кутузов, царь… в 20 веке… Маркс, Ленин и
+  Александр 2»; CLAUDE.md §8 records the decision, replacing the line of 16 Dec «лица названных лиц не рисуются»). Code `13d86541` (from `ff775bad`), docs `ff76842c`.
+  **One record a person (`field3d/room/likeness.ts`):** height, build, the year he is shown in (and of his death, so that no scene after
+  it borrows the face), the face's measures, hair and its colour, whiskers, moustache and beard, marks (Kutuzov's wound by the right eye,
+  his squint; Trotsky's and Ruzsky's glasses), what he wears on the day (Kutuzov's frock coat without epaulettes, the sash over the
+  shoulder, the white forage cap out of doors only, after Toll), the portrait or photograph it is drawn from with its mark (V/S/U) and a
+  link. A figure stands for a person when its id is his (`kutuzov` in Fili, Tarutino and Maloyaroslavets) or one of the record's aliases
+  (`nicholas` in the Pskov carriage, `poet` in Mikhailovskoye); a test keeps an alias to one scene and every borrowed face within its
+  person's life. 25 records: 12 people of the 1812 scenes after the Military Gallery plates (Voronovsky 1912; OVRO 1912, archive.org) and the words of
+  Toll and Constant, and Alexander I and Bagration ready for theirs; Marx, Alexander II (Levitsky), Nicholas II, Lenin, Trotsky,
+  Ruzsky after photographs at the Library of Congress; Fredericks and Danilov by Shulgin's words (their moustaches reconstruction);
+  Pushkin after Kiprensky (a lithograph at the LoC), Tolstoy after the photograph of 1868, Krusenstern after an engraving.
+  **The head (`room/figure.ts`):** the face's breadth, cheekbones, jowls and double chin, chin, nose (length, hump, breadth, bulb),
+  eyes set in their sockets with lids and lashes, a squint, brows of their own, the mouth drawn (the parting and the red of the lips),
+  rings close together between the eyes and the mouth; hair with a bald crown and its fringe, receding temples, a lock forward, curls,
+  a parting, the nape; whiskers, chops, beards of more shapes; a pince-nez. A known face gets the finer head and hair; the triangle
+  budget of a figure (17,500) holds. **The nameless (P-3):** traits, cut, beard, moustache, hair colour and iris from the figure's name;
+  a test keeps every two nameless faces of a scene apart (`signatureOf`), and more than three hair colours in a crowd of six.
+  **«Облик +» (P-6)** in the card «Кто это»: what portrait or photograph the person is drawn from, its mark and link (`room/ui.ts`).
+  **Tools:** the portrait stand (`tools/stand`, `tools/shots-stand.mjs`), scene shots from a docs build (`tools/shots-people.mjs`).
+  Pictures `audit/2026-12-22/img/p-*.jpg` (the stand before and after; the council at Fili in the scene). Open: the words «лица не изображены» in the 1812 scenes' notes (B-45, B-46, claude-immersion)
+  and «Лицо не изображено» in Pskov (R-9) now say what is no longer so — their owners change them; Guchkov, Shulgin, Naryshkin,
+  S. A. Tolstaya, Kramskoy, the other officers of the «Nadezhda», Prince Vladimir; the commanders on the battlefields (P-7).
+  Checks: tsc, vitest (1464), pack, walk clean.
 - **v164 — 23 Dec 2026: the relief round Hamburg, Kassel and Frankfurt** (claude-code; D-35; code 9f2a993a, docs fa0d086d). The new scenes of 1813 (N-46: Tettenborn in Hamburg, Chernyshev in Kassel; N-48: Alexander in Frankfurt) have their places in `data/globe/places-epoch.json`, and `tools/globe_fine.py --levels 5,6 --missing` cut 1 tile of level 5 and 20 of level 6 round them. Tests 1583.
 - **R-9, R-3…R-7 (23 Dec 2026): four more 1:1 scenes of the revolution, and the film's chapters at eight scenes each (lane R,
   Claude).** `97321c9d` … `cbda8021`, docs `4036ec8d`. Scenes: «Выборгская сторона: хлебный хвост» (23 February (8 March)
