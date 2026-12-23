@@ -118,6 +118,8 @@ const COLS = 8;
    drawn in the fragment shader, never smaller than about a pixel and a half), and the unit's block. Each has a budget of figures
    a frame, nearest units first; a unit over budget drops to the next kind. */
 const NEAR = 110, MID = 260, FAR = 2800;
+/* a battery nearer than this has its guns in full; beyond it, to MID, in fewer faces */
+const GUN_NEAR = 90;
 /* near the eye the detail is chosen man by man, not unit by unit: the nearest men in the hero's detail (within HERO_MAX m, as
    many as the hero's budget allows), the next in the full figure (within NEAR_MAX m and the near budget), the rest of a near unit
    simplified. At each boundary a man is drawn by both figures for a few metres, each keeping its share of the screen's pixels
@@ -761,7 +763,8 @@ void main() {
   vec3 w = ry(p, yaw) + at;
   vN = ry(n, yaw);
   vW = w;
-  vPart = part; vOpen = tint.x; /* the barrel is of bronze whatever the unit's buttons are (Nilus; the pieces of the Kremlin and of the Musée de l'Armée) */
+  vPart = part; vOpen = tint.x;
+  /* the barrel is of bronze whatever the unit's buttons are (Nilus; the pieces of the Kremlin and of the Musée de l'Armée) */
   vOwn = b == ${B.barrel} && part > ${P.metal - 0.5} && part < ${P.metal + 0.5} ? vec4(0.62, 0.44, 0.2, 0.75) : vec4(0.0);
   vRow = u2.w;
   vFlash = flash;
@@ -1256,7 +1259,7 @@ export class Crowd {
     const d = lod === -1 ? 'hero' : lod === 0 ? 'near' : 'far', cut = spec.cut ?? PLAIN;
     if (officers) return officer(d, spec.headgear, { cut });
     if (spec.team) return teamHorse(d, spec.headgear);
-    return spec.kind === 'gun' ? gun(spec.calibre ?? 'heavy') : spec.kind === 'horse' ? horseAndRider(d, spec.headgear, { cuirass: spec.cuirass, lance: spec.lance, cut })
+    return spec.kind === 'gun' ? gun(spec.calibre ?? 'heavy', lod === 1) : spec.kind === 'horse' ? horseAndRider(d, spec.headgear, { cuirass: spec.cuirass, lance: spec.lance, cut })
       : infantryman(d, spec.headgear, { cut, crew: !!spec.crewPerGun });
   }
 
@@ -1399,8 +1402,8 @@ export class Crowd {
     let mid = 0, far = 0;
     for (const r of order) {
       const was = this.lodOf[r]!, dist = this.dist[r]!, s = this.units[r]!, men = s.men;
-      let lod: Lod = s.kind === 'gun' ? (dist < MID ? 0 : dist < FAR ? 2 : 3) : dist < SPLIT ? -2 : dist < MID ? 1 : dist < FAR ? 2 : 3;
-      if (lod === 1 && mid + men > this.budget.mid) lod = 2;
+      let lod: Lod = s.kind === 'gun' ? (dist < GUN_NEAR ? 0 : dist < MID ? 1 : dist < FAR ? 2 : 3) : dist < SPLIT ? -2 : dist < MID ? 1 : dist < FAR ? 2 : 3;
+      if (lod === 1 && s.kind !== 'gun' && mid + men > this.budget.mid) lod = 2;
       if (lod === 2 && far + men > this.budget.far) lod = 3;
       if (lod === 1) mid += men; else if (lod === 2) far += men;
       if (lod !== was) { this.lodOf[r] = lod; this.dirty = true; }
