@@ -45,6 +45,14 @@ def ll(px):
     dx, dy = (px[0] - ax) * s, (px[1] - ay) * s
     e, n = dx * math.cos(th) + dy * math.sin(th), dx * math.sin(th) - dy * math.cos(th)
     return [round(lat0 + n / R, 6), round(lng0 + e / (R * math.cos(math.radians(lat0))), 6)]
+def keep_png(img, path):
+    """the picture written only where its pixels differ from the file's: a PNG coder of another version writes other bytes for the
+    same picture, and a run on the same data changes no file"""
+    if os.path.exists(path):
+        old = Image.open(path)
+        if old.mode == img.mode and old.size == img.size and np.array_equal(np.asarray(old), np.asarray(img)):
+            return
+    img.save(path, optimize=True)
 def local(la_ln): return ((la_ln[1] - o['lng']) * kx, (o['lat'] - la_ln[0]) * kz)
 def back(x, z): return [round(o['lat'] - z / kz, 6), round(o['lng'] + x / kx, 6)]
 
@@ -122,6 +130,44 @@ buildings.append({'kind': 'gothic', 'name': 'Собор Парижской Бо�
 buildings.append({'kind': 'column', 'name': 'Вандомская колонна', 'at': ll((1890, 2385)), 'w': 4.0, 'l': 4.0, 'h': 44.0, 'yaw': 0, 'since': '1814-03-30', 'evidence': 'mentioned',
                   'placed': 'посреди Вандомской площади (площади Людовика Великого на плане 1705 г.); высота и облик — реконструкция',
                   'sources': [cite(SRC14, 'md-zapiski-1814-1815', '58', '«на которой воздвигнута огромная колонна со статуею Наполеона»')]})
+# ── the bridges over the Seine (BOARD B-38). A guide of 1814 names sixteen: what each joins, of what it is built, and when
+# (Marchant de Beaumont, «Le conducteur de l'étranger à Paris», 1814, pp. 115–119). Those the plan of 1705 already draws are
+# placed by their marks on the sheet (the strip across the river between two bodies of water, the bridge's name engraved along
+# it), bank to bank; the Pont des Arts (not on the sheet) on the axis the guide gives it, from the Louvre to the Palais des Arts:
+# the middle of the Louvre's square court to the dome of the Collège des Quatre-Nations on the sheet. The Pont au Change is «le
+# plus large de Paris», the Pont-Neuf thirteen toises broad; the other widths, the arches and the piers are a scheme.
+MB = 'marchant-1814'
+def bridge(name, a_px, b_px, w, stone, sheet, says, page, placed=None, frm=None, to=None, ev='documented'):
+    a, b = ll(a_px), ll(b_px)
+    (xa, za), (xb, zb) = local(a), local(b)
+    src = ([DF(sheet)] if sheet else []) + [cite(SRC14, MB, page, says)]
+    r = {'kind': 'bridge', 'name': name, 'w': w, 'h': 1 if stone else 0, 'evidence': ev,
+         'placed': placed or ('по знаку плана Парижа 1705 г. (де Фер), привязанного по Сене ±%d м: от берега до берега; '
+                              'ширина, пролёты и быки — схема' % T['error_m']),
+         'at': a, 'yaw': round(math.degrees(math.atan2(zb - za, xb - xa)), 1), 'to': b, 'sources': src}
+    if frm: r['since'] = frm
+    if to: r['until'] = to
+    buildings.append(r)
+bridge('Королевский мост', (2290, 3088), (2290, 3204), 17, True, 'Pont Royal', '«communiquant de la rue du Bac au quai des Tuileries… cinq arches à plein cintre»', '118')
+# the Pont-Neuf: one deck over both arms of the river and the island's point between them (the terre-plein, where the statue stood).
+# The survey's river is read by the cell, and the island's narrow point is water in it: so the bridge is drawn bank to bank
+bridge('Новый мост', (3262, 2898), (3262, 3172), 25, True, 'Pont Neuf', '«s’étend sur les deux bras de la Seine… il a douze arches; sa longueur est de cent soixante-dix toises; sa largeur de treize toises»', '117')
+bridge('Мост Менял', (3641, 2870), (3641, 2963), 27, True, 'P. au Change', '«communiquant de la Cité à la place du Châtelet… C’est le plus large de Paris»', '117')
+bridge('Мост Нотр-Дам', (3822, 2850), (3822, 2958), 20, True, 'P. N. Dame', '«Ce pont communique de la Cité au quai Pelletier»', '117')
+bridge('Мост Сен-Мишель', (3639, 3210), (3639, 3274), 18, True, 'P.t St Michel', '«de la Cité à la rue de la Vieille-Bouclerie… Les maisons que l’on avait bâties dessus viennent d’être démolies»', '117')
+bridge('Малый мост', (3860, 3220), (3860, 3274), 15, True, 'Petit Pont', '«communique de la rue S.-Jacques à la Cité»', '116–117')
+bridge('Мост Мари', (4610, 2866), (4610, 2943), 22, True, 'P. Marie', '«il unit l’île S.-Louis au port S.-Paul»', '116')
+bridge('Мост Турнель', (4605, 3155), (4605, 3255), 14, True, 'P.t de la Tournelle', '«pour servir de communication du quai de la Tournelle à l’île S.-Louis. Ses six arches»', '116')
+# The Pont Rouge (the plan of 1705) and the Pont de la Cité that replaced it join the Cité to the île Saint-Louis across a channel
+# that the survey's river, read by the cell, does not keep: on the ground there is no bank for them there, and they are not drawn.
+# Nor are the bridges the plan does not show and the guide places only by streets the plan does not have (d'Austerlitz, de la
+# Concorde, d'Iéna), the wooden Pont Grammont to the île Louviers, the Pont aux Doubles and the Hôtel-Dieu's own Pont Saint-Charles.
+# the Pont des Arts: not on the sheet; on the guide's axis, from the middle of the Louvre's square court to the dome of the Collège
+LC, DOME = (2879, 2800), (2945, 3195)
+def on_axis(y): return (round(LC[0] + (DOME[0] - LC[0]) * (y - LC[1]) / (DOME[1] - LC[1])), y)
+bridge('Мост Искусств', on_axis(2998), on_axis(3133), 10, False, None, '«Ce joli pont, qui joint le Louvre au Palais des Arts… ses piles sont en pierre, ses neuf arches en fer et son plancher en bois… Il ne sert qu’aux piétons»', '118',
+       placed='по описанию путеводителя 1814 г.: от Лувра к Дворцу искусств — на оси от середины Квадратного двора Лувра к куполу Коллежа Четырёх наций на плане 1705 г.; '
+              'на плане его ещё нет; настил — схема', frm='1805-01-01', ev='mentioned')
 F89 = {f['id']: f for f in R89['battle']['features']}
 # ── the town: the quarters of the plan of 1705 read off the scan (tools/blocks_paris.py), its streets' paper as the paving ──
 BS = json.load(open(os.path.join(V63, 'paris_blocks.json'), encoding='utf-8'))
@@ -166,7 +212,7 @@ mask_path = os.path.join(ROOT, 'docs', 'img', 'relief', 'field', 'paris-city1705
 band = int(round(15 * tpx)) * 2 + 1
 near = np.asarray(Image.fromarray(inq.astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(band))) > 127
 # the castle's ring and the two streets are paved even where the reading put a quarter over them (the plan draws the castle there)
-Image.fromarray(np.stack([((street | near) & ~inq) | paved, np.zeros_like(street), inq & ~paved], -1).astype(np.uint8) * 255, 'RGB').save(mask_path, optimize=True)
+keep_png(Image.fromarray(np.stack([((street | near) & ~inq) | paved, np.zeros_like(street), inq & ~paved], -1).astype(np.uint8) * 255, 'RGB'), mask_path)
 city = {
     'blocks': blocks, 'rows': [],
     'blocksNote': BS['what'] + ' ' + BS['limits'],

@@ -181,3 +181,47 @@ describe('the quays of the Seine', async () => {
     old.dispose();
   });
 });
+
+/* B-38: the bridges of Paris (the plan of 1705 and the guide of 1814, pp. 115–119) */
+describe('the bridges of Paris', async () => {
+  const m = readGrounds(GROUNDS['war-1812']).find((x) => x.battleId === 'paris')!;
+  const { heights, marks } = await groundOf(m);
+  const g = new Ground(m, heights, marks);
+  g.fitRiver();
+  const raw = read(planOf(m.files.ground));
+  const bridgesOn = (day: string) => readPlan(raw, g, day)!.masonry!.buildings.filter((b) => b.kind === 'bridge');
+  it('stands the bridges of the day over the Seine, each across the river with its card', () => {
+    const b14 = bridgesOn('1814-03-30'), names = b14.map((b) => b.name);
+    expect(b14.length).toBe(9);
+    for (const n of ['Новый мост', 'Королевский мост', 'Мост Менял', 'Мост Нотр-Дам', 'Мост Сен-Мишель', 'Малый мост', 'Мост Мари', 'Мост Турнель', 'Мост Искусств']) expect(names).toContain(n);
+    /* across the water: its middle in the river, and the bank within sixty metres of each end along it (works.ts carries the deck on) */
+    for (const b of b14) {
+      const L = Math.hypot(b.to!.x - b.x, b.to!.z - b.z), ux = (b.to!.x - b.x) / L, uz = (b.to!.z - b.z) / L;
+      const bank = (x: number, z: number, s: number): number => { let d = 0; while (d < 120 && g.waterAt(x + ux * s * d, z + uz * s * d) > 0.36) d += 3; return d; };
+      expect(g.waterAt((b.x + b.to!.x) / 2, (b.z + b.to!.z) / 2), b.name).toBeGreaterThan(0.45);
+      expect(bank(b.x, b.z, -1), b.name).toBeLessThan(60);
+      expect(bank(b.to!.x, b.to!.z, 1), b.name).toBeLessThan(60);
+    }
+    /* the Pont des Arts stands from 1805, so not on the day of the Bastille */
+    const old = bridgesOn('1789-07-14').map((b) => b.name);
+    expect(old).toContain('Новый мост');
+    expect(old).not.toContain('Мост Искусств');
+  });
+  it('gives each bridge a card that names the guide, and the quays give way at their heads', () => {
+    const plan = readPlan(raw, g, '1814-03-30')!;
+    const part = { ...plan.city!, blocks: plan.city!.blocks.filter((b) => b.p.some((q) => g.waterAt(q.x, q.z) > 0.05)).slice(0, 40) };
+    const c = new City(g, part, plan.masonry, new THREE.MeshBasicMaterial(), { uTime: { value: 0 } });
+    const cards = (c as unknown as { cards: { title: string; lines: { text: string }[] }[] }).cards;
+    const pont = cards.find((k) => k.title === 'Королевский мост')!;
+    expect(pont.lines.map((l) => l.text).join(' ')).toMatch(/Marchant de Beaumont.*с\. 118/);
+    const solids = (c as unknown as { solids: { poly: number[] | null; card: number }[] }).solids;
+    const quay = cards.findIndex((k) => k.title === 'Набережная Сены');
+    const royal = plan.masonry!.buildings.find((b) => b.name === 'Королевский мост')!;
+    for (const s of solids.filter((q) => q.card === quay)) {
+      const P = s.poly!, x = (P[0]! + P[2]!) / 2, z = (P[1]! + P[3]!) / 2;
+      const d = Math.hypot(x - royal.x, z - royal.z), e = Math.hypot(x - royal.to!.x, z - royal.to!.z);
+      expect(Math.min(d, e)).toBeGreaterThan(royal.w / 2 + 5);
+    }
+    c.dispose();
+  });
+});

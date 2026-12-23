@@ -378,7 +378,18 @@ export class City {
     }
     const KIND: Record<string, string> = { cathedral: 'Собор', belltower: 'Колокольня', hall: 'Здание', tentchurch: 'Собор', rows: 'Торговые ряды', bridge: 'Мост', rotunda: 'Постройка', spire: 'Башня со шпилем', domed: 'Церковь' };
     for (const b of m.buildings) {
-      if (b.kind === 'bridge') continue;
+      /* a bridge of the plan (B-38): its deck is a card to touch, not a wall (works.ts draws it) */
+      if (b.kind === 'bridge') {
+        if (!b.to) continue;
+        const L = Math.hypot(b.to.x - b.x, b.to.z - b.z) || 1, ux = (b.to.x - b.x) / L, uz = (b.to.z - b.z) / L, hw = b.w / 2;
+        const lines = [{ head: 'Что это', text: b.h > 0 ? 'Каменный мост через реку.' : 'Мост через реку с дощатым настилом.' }, { head: 'Где', text: b.placed ?? 'по знаку плана' }];
+        if (b.note) lines.push({ head: 'Достоверность', text: b.note });
+        if (b.sources?.length) lines.push({ head: 'Источник', text: b.sources.map((s) => this.cite(s)).join('; ') });
+        const card = this.card({ kick: 'По плану и источнику', title: b.name, lines, evidence: ev(b.evidence), evidenceText: 'место и имя' });
+        const P = [b.x - uz * hw, b.z + ux * hw, b.to.x - uz * hw, b.to.z + ux * hw, b.to.x + uz * hw, b.to.z - ux * hw, b.x + uz * hw, b.z - ux * hw];
+        this.add(P, (b.x + b.to.x) / 2, (b.z + b.to.z) / 2, 0, this.g.heightAt((b.x + b.to.x) / 2, (b.z + b.to.z) / 2) + 12, card, -1);
+        continue;
+      }
       const lines = [{ head: 'Что это', text: `${KIND[b.kind] ?? 'Постройка'} по плану` }, { head: 'Где', text: b.placed ?? 'по знаку плана' }];
       if (b.note) lines.push({ head: 'Достоверность', text: b.note });
       else if (b.arcade && b.poly?.length === 4) lines.push({ head: 'Облик', text: 'Очертание — по листу плана. Линии двухэтажных лавок с аркадой, проходы между ними и высота — реконструкция: план не рисует, что внутри рядов.' });
@@ -536,6 +547,14 @@ export class City {
       { head: 'Облик', text: 'Линия стены идёт по краю воды съёмки рельефа; её высота, парапет и мостовая — реконструкция. Какой участок был портом со спуском, план не показывает: здесь везде стена.' },
     ], evidence: 'mentioned', evidenceText: 'набережные' });
     const STONE: RGB = [0.76, 0.72, 0.64], COPING: RGB = [0.83, 0.79, 0.71], PAVE: RGB = [0.55, 0.53, 0.49];
+    /* a bridge's head is its own (works.ts: its abutment and the ramp up to its deck): the quay gives way within six metres of its
+       sides, from forty metres before one end to forty past the other (B-38) */
+    const bridges = (this.masonry?.buildings ?? []).filter((b) => b.kind === 'bridge' && b.to);
+    const atBridge = (x: number, z: number): boolean => bridges.some((b) => {
+      const L = Math.hypot(b.to!.x - b.x, b.to!.z - b.z) || 1, ux = (b.to!.x - b.x) / L, uz = (b.to!.z - b.z) / L;
+      const along = (x - b.x) * ux + (z - b.z) * uz, across = Math.abs(-(x - b.x) * uz + (z - b.z) * ux);
+      return along > -40 && along < L + 40 && across < b.w / 2 + 6;
+    });
     for (const line of lines) {
       /* inside the town only, a stretch long enough to be a quay */
       const pts = line.filter((p) => this.fringe(p.x, p.z) > 0.6);
@@ -571,7 +590,7 @@ export class City {
       const up = V(0, 1, 0);
       for (let i = 1; i < pts.length; i++) {
         const a = pts[i - 1]!, b = pts[i]!, L = Math.hypot(b.x - a.x, b.z - a.z);
-        if (L < 0.5 || L > 80) continue;
+        if (L < 0.5 || L > 80 || atBridge((a.x + b.x) / 2, (a.z + b.z) / 2)) continue;
         const j = i - 1, qa = Q[j]!, qb = Q[i]!, toWater = V(-(land[j]!.nx + land[i]!.nx), 0, -(land[j]!.nz + land[i]!.nz));
         /* the wall from under the water up to the quay, faced to the river */
         geo.face([at(j, 0, -2.2), at(i, 0, -2.2), at(i, 0, qb), at(j, 0, qa)], STONE, 3, null, toWater);
