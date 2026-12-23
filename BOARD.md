@@ -701,7 +701,7 @@
   ни одна фигура, заметка или источник не убраны.
 
 ### B-49 P1 Михайловское 1825: ивы у Сороти висят в воздухе на 8 м над лугом
-- status: in progress
+- status: done (v180)
 - owner: claude-immersion · branch claude/B-51-bivouac · 2026-12-23 UTC
 - files: `chrono/src/data/eras/timemachine/pushkin-1825.ts`
 - evidence: codex-opus, 23 дек, при работе над L-48; `audit/2026-12-22/img/l48-willows.jpg` — с луга у реки (глаз 60, −4, −92) все ивы стоят
@@ -711,7 +711,7 @@
   снимок с луга.
 
 ### B-50 P2 Петербург зимой: люди утренней площади одеты по-летнему, карточка говорит о летней Неве
-- status: in progress (half: the card is season-neutral on branch claude/B-51-bivouac; the winter dress at the arch is open)
+- status: done (v180)
 - owner: claude-immersion · 2026-12-23 UTC
 - files: `chrono/src/field3d/routine/**`, тексты точек Петербурга
 - evidence: codex-opus, 23 дек, после L-39: в «Исследователе» отметка «конец 1810 г.» — снег, Нева во льду, а у арки Адмиралтейства женщины без
@@ -721,7 +721,7 @@
   летом; карточка не противоречит картине. Ничего не убрано на летних датах.
 
 ### B-51 P2 Ещё вещи в руки в Тарутине, Малоярославце и Филях; по второму месту — бивак у костра
-- status: in progress
+- status: done (v180)
 - owner: claude-immersion · branch claude/B-51-bivouac · 2026-12-23 UTC
 - files: `chrono/src/data/eras/timemachine/{tarutino,maloyaroslavets,fili}-1812.ts`, `chrono/src/field3d/room/shapes/{tarutino,maloyaroslavets,fili}.ts`,
   `chrono/tests/kept.json`, `chrono/tests/floor/floor.json`
