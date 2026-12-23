@@ -180,9 +180,12 @@ describe('a scene that stands alone is given the way on (F-26)', () => {
     expect(neighbourLine(of('war-1812', 'tarutino-1812')[0]!)).toMatch(/^Малоярославец · 3\d\u00a0км к /);
   });
   it('a scene in a town keeps its neighbours as they were: none of them far, the far ones not added', () => {
-    for (const id of ['finland-station-1917', 'vyborg-bread-1917', 'winter-palace-1917', 'petrograd-1917']) {
+    const town = ['finland-station-1917', 'vyborg-bread-1917', 'winter-palace-1917', 'petrograd-1917', 'tauride-february-1917'];
+    for (const id of town) {
       const near = of('revolution-1917', id);
-      expect(near.length, id).toBe(3);
+      /* the five places of Petrograd in 1917 (the Tauride Palace in February added, R-9): each leads to the four others */
+      expect(near.length, id).toBe(4);
+      expect(near.map((n) => n.id).sort(), id).toEqual(town.filter((t) => t !== id).sort());
       expect(near.some((n) => n.far), id).toBe(false);
       expect(near.map((n) => n.id), id).not.toContain('pskov-1917');
     }

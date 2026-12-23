@@ -61,7 +61,7 @@ export const GROUND_BUNDLES: Record<string, GroundBundle[]> = {
   ],
   /* lane R: the 1:1 scenes the film of the revolution opens on its globe (the scenes themselves belong to the immersion lane) */
   'revolution-1917': [
-    { id: 'road-to-revolution', title: 'Путь к революции', routes: ['dostoevsky-1866', 'marx-london', 'mendeleev-1869', 'yasnaya-polyana-1873', 'khodynka-1896', 'bloody-sunday-1905', 'portsmouth-1905', 'tauride-duma-1906', 'winter-palace-1914', 'vyborg-bread-1917', 'zurich-1917', 'pskov-1917', 'finland-station-1917', 'petrograd-1917', 'winter-palace-1917', 'constituent-1918', 'brest-1918', 'ipatiev-1918', 'sukharevka-1922'] },
+    { id: 'road-to-revolution', title: 'Путь к революции', routes: ['dostoevsky-1866', 'marx-london', 'mendeleev-1869', 'yasnaya-polyana-1873', 'khodynka-1896', 'bloody-sunday-1905', 'portsmouth-1905', 'tauride-duma-1906', 'winter-palace-1914', 'vyborg-bread-1917', 'tauride-february-1917', 'zurich-1917', 'pskov-1917', 'finland-station-1917', 'petrograd-1917', 'winter-palace-1917', 'constituent-1918', 'brest-1918', 'ipatiev-1918', 'sukharevka-1922'] },
   ],
 };
 export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
@@ -107,6 +107,7 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
     { id: 'pskov-1917', title: 'Отречение во Пскове', year: 1917, engine: 'room', secondary: true, place: 'Псков', at: [57.8128, 28.3498] },
     { id: 'finland-station-1917', title: 'Финляндский вокзал', year: 1917, engine: 'room', secondary: true, place: 'Петроград', at: [59.9556, 30.3560] },
     { id: 'vyborg-bread-1917', title: 'Хлебный хвост', year: 1917, engine: 'room', secondary: true, place: 'Петроград', at: [59.9590, 30.3490] },
+    { id: 'tauride-february-1917', title: 'Таврический: два правительства', year: 1917, engine: 'room', secondary: true, place: 'Петроград', at: [59.9458, 30.3780] },
     { id: 'winter-palace-1917', title: 'Зимний дворец', year: 1917, engine: 'room', secondary: true, place: 'Петроград', at: [59.9405, 30.3135] },
     { id: 'constituent-1918', title: 'Учредительное собрание', year: 1918, engine: 'room', secondary: true, place: 'Петроград', at: [59.9458, 30.3780] },
     { id: 'brest-1918', title: 'Брест-Литовск: ни мира, ни войны', year: 1918, engine: 'room', secondary: true, place: 'Брест-Литовск', at: [52.0833, 23.6540] },
@@ -140,6 +141,7 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
     { id: 'portsmouth-1905', title: 'Портсмут: мир с Японией', year: 1905, engine: 'room', place: 'Портсмут', at: [43.0806, -70.7441] },
     { id: 'winter-palace-1914', title: 'Манифест о войне', year: 1914, engine: 'room', place: 'Петербург', at: [59.9399, 30.3146] },
     { id: 'vyborg-bread-1917', title: 'Хлебный хвост', year: 1917, engine: 'room', place: 'Петроград', at: [59.9590, 30.3490] },
+    { id: 'tauride-february-1917', title: 'Таврический: два правительства', year: 1917, engine: 'room', place: 'Петроград', at: [59.9458, 30.3780] },
     { id: 'zurich-1917', title: 'Цюрих: весть о революции', year: 1917, engine: 'room', place: 'Цюрих', at: [47.3722, 8.5442] },
     { id: 'pskov-1917', title: 'Отречение во Пскове', year: 1917, engine: 'room', place: 'Псков', at: [57.8128, 28.3498] },
     { id: 'finland-station-1917', title: 'Финляндский вокзал', year: 1917, engine: 'room', place: 'Петроград', at: [59.9556, 30.3560] },
