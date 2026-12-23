@@ -37,6 +37,7 @@ const D2R = Math.PI / 180;
 const SQ = { x: 11, z: 6, w: 8, d: 7 };                 // Kutuzov's izba, its front to the street (−x)
 const TABLE = { x: 6.2, z: 8.6, h: 0.74 };
 const FIRE = { x: -4.2, z: 10.2 };
+const CHAIR = { x: -38.4, z: 26.6 };                       // B-51: a Voltaire chair at the bivouac fire west of the village (the place: ours)
 const MARKET = { x: 4.6, z: 31.4 };                       // B-46: a sutler's tray by the merchants' cart (the place: ours)                        // the fire with the kettle, on the street's west verge
 const facing = (from: [number, number], to: [number, number]) => (Math.atan2(-(to[0] - from[0]), -(to[1] - from[1])) * 180) / Math.PI;
 
@@ -174,7 +175,11 @@ export const tarutino1812: RoomScene = {
         ...WEST.filter((z) => z > -45 && z < 50).map((z): [number, number, number, number] => [-15.5, -7.5, z - 4.5, z + 4.5]),
         ...EAST.filter((z) => z > -45 && z < 50).map((z): [number, number, number, number] => [7.5, 15.5, z - 4.5, z + 4.5]),
       ],
-      eye: [0.9, 1.7, 0.5], aim: [2.4, 1.25, 30], fov: 56, doors: [] },
+      eye: [0.9, 1.7, 0.5], aim: [2.4, 1.25, 30], fov: 56, doors: [{ to: 'bivouac', at: [-28.6, 27], label: 'К биваку за деревней' }] },
+    /* B-51: the bivouac fire west of the village, with its shelters (the fire and the shelters as in `clutter`: the places ours) */
+    { id: 'bivouac', name: 'Бивак за деревней', kind: 'yard', bounds: [-50, -28, 12, 42], ceiling: 30,
+      blocks: [[-36.9, -35.1, 25.1, 26.9], [-42.6, -39.3, 30.1, 33.3], [-38.5, -35.3, 20.3, 23.5], [CHAIR.x - 0.4, CHAIR.x + 0.4, CHAIR.z - 0.4, CHAIR.z + 0.4]],
+      eye: [-31, 1.7, 29.5], aim: [-37, 0.7, 26.2], fov: 58, doors: [{ to: 'street', at: [-29.4, 27], label: 'На улицу Тарутина' }] },
   ],
   fabric: {
     parts: fabric,
@@ -277,6 +282,15 @@ export const tarutino1812: RoomScene = {
         at('glinka-1990', 'с. 84')),
       action: { verb: 'Разрезать арбуз', done: 'Арбуз с тарутинского рынка', states: 2 },
     },
+    {
+      id: 'chair', name: 'Вольтерово кресло', shape: 'tar-chair', space: 'bivouac', at: [CHAIR.x, 0, CHAIR.z], turn: -76, lenses: ['society', 'art'], feel: 'wood',
+      caption: once('«На биваках у казаков сгорают диваны, вольтеровы кресла, шифоньерки…» — запишет Ф. Н. Глинка под Тарутином.',
+        'Один очевидец, и через четыре дня после вечера сцены: письмо 9 октября с дачи Кусовникова близ Тарутина, из авангарда Милорадовича. Кресло у этого костра — наше допущение.',
+        at('glinka-1990', 'с. 87')),
+      detail: once('Дежурство авангарда стоит в огромном каменном доме: он «был некогда убран богатою рукою. Теперь всё изломано и разорено».',
+        'Ф. Н. Глинка, письмо 9 октября 1812 г.', at('glinka-1990', 'с. 87')),
+      action: { verb: 'Отломать ножку', done: 'Красное дерево в огне', states: 2 },
+    },
   ],
   quest: {
     title: 'Посол Наполеона',
@@ -342,7 +356,7 @@ export const tarutino1812: RoomScene = {
     { id: 'glinka-1990', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'Ф. Н. Глинка', year: 1990,
       title: 'Письма русского офицера / сост., вступ. ст. и примеч. Г. А. Галина. М.: Правда, 1990 (письма 1812 года)',
       url: 'https://archive.org/details/B-001-038-828-ALL',
-      note: 'Ф. Н. Глинка (1786—1880) — поручик, с 1 октября 1812 года в авангарде Милорадовича; «Письма русского офицера» впервые изданы в 1815—1816 гг. Страницы с. 84 прочитаны по снимкам страниц (лист = страница + 1).' },
+      note: 'Ф. Н. Глинка (1786—1880) — поручик, с 1 октября 1812 года в авангарде Милорадовича; «Письма русского офицера» впервые изданы в 1815—1816 гг. Страницы с. 84 и 87 прочитаны по снимкам страниц (лист = страница + 1).' },
     { id: 'md-1840-3', sourceType: 'academic_monograph', host: 'facsimile', authorOrInstitution: 'А. И. Михайловский-Данилевский', year: 1840,
       title: 'Описание Отечественной войны 1812 года, по высочайшему повелению сочиненное. Ч. 3. СПб., 1840 (гл. I, IV, VII, XII)',
       url: 'https://archive.org/details/opisanieotechestvennojvojny1812godapovy97',
