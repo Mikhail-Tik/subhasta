@@ -205,8 +205,8 @@ export const romeForum: RoomScene = {
     /* B-52: the Forum lies in the middle of the city: tenement blocks (insulae, several storeys) on every side beyond the hills, seen
        in a free flight — a type, not a plan; the gap below says so */
     features: [{ kind: 'skyline', id: 'roma-90', items: [
-      { type: 'blocks', bearing: [0, 360], distance: [260, 900], count: 260, height: [10, 18], seed: 90 },
-      { type: 'blocks', bearing: [0, 360], distance: [900, 2200], count: 340, height: [9, 16], seed: 91 },
+      { type: 'blocks', bearing: [0, 360], distance: [260, 900], count: 200, height: [10, 18], seed: 90 },
+      { type: 'blocks', bearing: [0, 360], distance: [900, 2200], count: 260, height: [9, 16], seed: 91 },
     ] }],
     measure: yes('Колизей — овал 187,75 × 155,60 м, фасад из травертина 48,5 м: три яруса аркад с полуколоннами тосканского, ионического и коринфского ордеров и аттик с коринфскими пилястрами. На Форуме — курия, базилики Юлия и Эмилия, ростры, храмы Кастора, Сатурна, Весты, Согласия и Божественного Юлия (освящён в 29 году до н. э.).',
       at('beste2016', 'статья «Colosseum», аннотация', 'S'), at('thomas2001', 'аннотация диссертации', 'S'),

@@ -134,8 +134,8 @@ export const moscow1755: RoomScene = {
     /* B-52: the town round the square, seen in a free flight from 60—100 m — low houses of wood and stone with their yards, and a
        few parish churches over them (a type, not a portrait: their number and places ours; the gap below says so) */
     features: [{ kind: 'skyline', id: 'moscow-1755', items: [
-      { type: 'town', bearing: [0, 360], distance: [70, 520], count: 150, seed: 1755, height: [5, 11] },
-      { type: 'town', bearing: [0, 360], distance: [520, 1500], count: 170, seed: 1756, height: [5, 12] },
+      { type: 'town', bearing: [0, 360], distance: [70, 520], count: 480, seed: 1755, height: [5, 11] },
+      { type: 'town', bearing: [0, 360], distance: [520, 1500], count: 700, seed: 1756, height: [5, 12] },
       { type: 'onion-church', bearing: 30, distance: 260, height: 30, width: 12, heads: 5, belfry: 26 },
       { type: 'onion-church', bearing: 115, distance: 420, height: 24, width: 10, heads: 1, belfry: 20 },
       { type: 'onion-church', bearing: 205, distance: 340, height: 27, width: 11, heads: 5, gilt: true, belfry: 24 },
