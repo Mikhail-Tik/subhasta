@@ -38,9 +38,17 @@ const TRIM: RGB = [0.95, 0.94, 0.9], PLINTH: RGB = [0.6, 0.57, 0.52], GLASS: RGB
 const LOG: RGB = [0.47, 0.37, 0.27], LOG_OLD: RGB = [0.53, 0.47, 0.39], TES: RGB = [0.43, 0.39, 0.34], FENCE: RGB = [0.5, 0.42, 0.33];
 const BRICK: RGB = [0.62, 0.34, 0.25], IRON: RGB = [0.14, 0.14, 0.15], DARK: RGB = [0.09, 0.08, 0.08];
 /* Paris (CityLayer.style 'paris'): limestone and its plaster, slate and old tile, the shops' woodwork, stone walls between yards */
-const P_WALLS: RGB[] = [[0.86, 0.83, 0.76], [0.9, 0.87, 0.8], [0.82, 0.79, 0.72], [0.88, 0.84, 0.74], [0.78, 0.75, 0.69]];
-const P_ROOFS: RGB[] = [[0.31, 0.33, 0.37], [0.36, 0.38, 0.42], [0.27, 0.29, 0.33], [0.52, 0.32, 0.25]];
-const P_STONE: RGB = [0.74, 0.71, 0.65], P_SHOP: RGB = [0.3, 0.22, 0.16];
+const P_WALLS: RGB[] = [[0.82, 0.77, 0.67], [0.86, 0.81, 0.71], [0.76, 0.71, 0.62], [0.81, 0.74, 0.62], [0.71, 0.67, 0.6]];
+const P_ROOFS: RGB[] = [[0.35, 0.35, 0.355], [0.41, 0.405, 0.4], [0.3, 0.3, 0.31], [0.47, 0.33, 0.26], [0.42, 0.31, 0.25]];
+const P_STONE: RGB = [0.74, 0.71, 0.65], P_SHOP: RGB = [0.3, 0.22, 0.16], P_SHUT: RGB = [0.66, 0.67, 0.62];
+/* A wall drawn whole with its windows (BOARD L-43): one quad a side, the windows found in the shader and thinned out to an even tone where
+   they grow smaller than a pixel. The kind says whose wall it is; the quad's colour carries the place on it (red along, green up, 0..1)
+   and in blue what it is made of: windows in a row, rows, the colour of the wall (wallCode). */
+const FRONT = 7, TOWN = 8, PARTY = 9, LOGS = 10, BACK = 11, WING = 12, WING_P = 13, YARD = 14;
+/** windows in a row 1..8, rows 1..4, the wall's colour 0..7 of its palette */
+const wallCode = (n: number, rows: number, wall: number): number => (Math.max(0, Math.min(8, n) - 1) + 8 * (Math.min(4, rows) - 1) + 32 * wall) / 255;
+/** a Paris house keeps shutters at its windows (reconstruction): the shader and the near detail say so alike */
+const shuttered = (n: number, wall: number): boolean => (Math.min(8, n) + wall) % 2 === 0;
 /** a fixed hash in [0, 1): the same house on every load */
 const rnd = (a: number, b: number, c = 0): number => { const h = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return h - Math.floor(h); };
 
@@ -96,6 +104,22 @@ class Geo {
     const c = this.ctx, nx = Math.round(this.n.x * 127), ny = Math.round(this.n.y * 127), nz = Math.round(this.n.z * 127), r = Math.round(rgb[0] * 255), gr = Math.round(rgb[1] * 255), bl = Math.round(rgb[2] * 255);
     for (const q of p) { this.pos.push(q.x, q.y, q.z); this.nor.push(nx, ny, nz); this.col.push(r, gr, bl); this.kind.push(k); this.burn.push(c[0], c[1], c[2], c[3]); }
     for (let i = 1; i < p.length - 1; i++) { if (flip) this.idx.push(base, base + i + 1, base + i); else this.idx.push(base, base + i, base + i + 1); }
+  }
+  /** The glass of one window of the house being drawn: its red carries one of sixteen turns to be lit in the evening (cityMaterial, turnOf), the
+      same for the window drawn by the shader far off and for the one built near the eye. */
+  glass(x: number, y: number): RGB {
+    const f = (v: number): number => v - Math.floor(v), t = Math.floor(f(f(x * 0.37 + y * 0.71 + f(Math.fround(this.ctx[1]) * 7.31)) * 43.7) * 16);
+    return [(15 + t) / 255, GLASS[1], GLASS[2]];
+  }
+  /** A wall with its windows, a quad given by its four corners — along the foot, back along the top: see wallCode. */
+  wall(p: [THREE.Vector3, THREE.Vector3, THREE.Vector3, THREE.Vector3], k: number, code: number, out: THREE.Vector3): void {
+    const base = this.pos.length / 3, c = this.ctx, b = Math.round(code * 255);
+    this.n.crossVectors(this.e1.subVectors(p[1], p[0]), this.e2.subVectors(p[3], p[0])).normalize();
+    const flip = this.n.dot(out) < 0;
+    if (flip) this.n.negate();
+    const nx = Math.round(this.n.x * 127), ny = Math.round(this.n.y * 127), nz = Math.round(this.n.z * 127);
+    p.forEach((q, i) => { this.pos.push(q.x, q.y, q.z); this.nor.push(nx, ny, nz); this.col.push(i === 1 || i === 2 ? 255 : 0, i > 1 ? 255 : 0, b); this.kind.push(k); this.burn.push(c[0], c[1], c[2], c[3]); });
+    for (const [i, j] of [[1, 2], [2, 3]] as const) { if (flip) this.idx.push(base, base + j, base + i); else this.idx.push(base, base + i, base + j); }
   }
   get tris(): number { return this.idx.length / 3; }
   build(): THREE.BufferGeometry {
@@ -784,6 +808,7 @@ export class City {
         const st0 = blk.kg ? (seed > 0.45 ? 5 : 4) : seed > 0.65 ? 4 : seed > 0.25 ? 3 : 2, st = Math.max(2, st0 - (f < 0.5 ? 2 : f < 0.85 ? 1 : 0)), H = parisH(st);
         geo.ctx = [geo.ctx[0], y0, H, 0];
         parisHouse(geo, F, w, D, st, seed, near);
+        { const ctx = geo.ctx; this.job(mx, mz, (q) => { q.ctx = ctx; parisDetail(q, F, w, st, seed, near); }); }
         { const c = F.P(seed > 0.5 ? 0.25 : w - 0.25, D * 0.5, H + 4.4); this.chimneys.push({ x: c.x, z: c.z, y: c.y, burn: geo.ctx[0] }); }
         this.addBox(F, w, D, H + 3.4, cards.paris);
         this.alight(F, w, D, H + 2, false, geo.ctx[0], caught);
@@ -1133,7 +1158,14 @@ export class City {
     if (seat && burn < 1e8) this.roofs.push({ x: F.ox + (F.ux * w + F.nx * D) / 2, z: F.oz + (F.uz * w + F.nz * D) / 2, y: F.y0, top, ux: F.ux, uz: F.uz, w, d: D, wood, burn, seat });
   }
   /** The town's minute: the houses burn by it. */
-  setMinute(m: number): void { this.material.uniforms.uMinute!.value = m; }
+  setMinute(m: number): void {
+    const u = this.material.uniforms, sun = u.uSun?.value as THREE.Vector3 | undefined, hr = (((m / 60) % 24) + 24) % 24;
+    u.uMinute!.value = m;
+    /* candles in the windows once it is dark: about every fourth window of a peaceful town till eleven, few afterwards; hardly any in a town the
+       records set on fire (reconstruction). Where the street's life is on record it gives the share itself, after this (field3d/life.ts) */
+    const dusk = Math.min(1, Math.max(0, (-0.04 - (sun?.y ?? 1)) / 0.06));   // from some two degrees under the horizon to six
+    u.uWinLit!.value = (this.seats.length ? 0.03 : 0.27) * (hr >= 23 || hr < 5 ? 0.3 : 1) * dusk;
+  }
   private cite(s: string): string {
     const [ed, ...rest] = s.split(', с. ');
     return this.c.editions[ed!] ? `${this.c.editions[ed!]}${rest.length ? `, с. ${rest.join(', с. ')}` : ''}` : s;
@@ -1289,6 +1321,16 @@ function box(geo: Geo, F: Frame, a0: number, a1: number, b0: number, b1: number,
   for (let i = 0; i < 4; i++) geo.face([q[i]!, q[(i + 1) % 4]!, Q[(i + 1) % 4]!, Q[i]!], rgb, k, c);
   if (top) geo.face([Q[0]!, Q[1]!, Q[2]!, Q[3]!], rgb, k, c);
 }
+/** A house's four walls, a0..a1 along and b0..b1 in (0 the street, 1 the far end, 2 the yard, 3 the near end), from h0 to h1: a wall of a kind
+    above nought is drawn with its windows by the shader (Geo.wall), the others are plain. */
+function body(geo: Geo, F: Frame, a0: number, a1: number, b0: number, b1: number, h0: number, h1: number, rgb: RGB, k: number, kinds: readonly number[], code: number, side = code): void {
+  const q: [number, number][] = [[a0, b0], [a1, b0], [a1, b1], [a0, b1]], outs = [F.dir(0, -1), F.dir(1, 0), F.dir(0, 1), F.dir(-1, 0)];
+  for (let i = 0; i < 4; i++) {
+    const [a, b] = q[i]!, [c, d] = q[(i + 1) % 4]!, w: [THREE.Vector3, THREE.Vector3, THREE.Vector3, THREE.Vector3] = [F.P(a, b, h0), F.P(c, d, h0), F.P(c, d, h1), F.P(a, b, h1)];
+    if (kinds[i]) geo.wall(w, kinds[i]!, i % 2 ? side : code, outs[i]!);
+    else geo.face(w, rgb, k, null, outs[i]!);
+  }
+}
 /** a thin slab seen from both sides (a fence's planks) */
 function slab(geo: Geo, F: Frame, a0: number, a1: number, b0: number, b1: number, h0: number, h1: number, rgb: RGB, k: number): void {
   const out = F.dir(0, -1), back = F.dir(0, 1);
@@ -1309,9 +1351,14 @@ function hipRoof(geo: Geo, F: Frame, a0: number, a1: number, b0: number, b1: num
   if (along) { geo.face([Q[0]!, Q[1]!, r1, r0], rgb, 4, c); geo.face([Q[2]!, Q[3]!, r0, r1], rgb, 4, c); geo.face([Q[1]!, Q[2]!, r1], rgb, 4, c); geo.face([Q[3]!, Q[0]!, r0], rgb, 4, c); }
   else { geo.face([Q[1]!, Q[2]!, r1, r0], rgb, 4, c); geo.face([Q[3]!, Q[0]!, r0, r1], rgb, 4, c); geo.face([Q[0]!, Q[1]!, r0], rgb, 4, c); geo.face([Q[2]!, Q[3]!, r1], rgb, 4, c); }
 }
+/** The walls of a building in a yard: plaster and brick with their windows (Geo.wall), logs plain. */
+function wingWalls(geo: Geo, F: Frame, L: number, D: number, H: number, st: number, wall: RGB, k: number): void {
+  const p = P_WALLS.indexOf(wall), w = wall === BRICK ? 7 : p >= 0 ? p : WALLS.indexOf(wall), kind = k === 1 || w < 0 ? 0 : p >= 0 ? WING_P : WING;
+  body(geo, F, 0, L, 0, D, -1.2, H, wall, k, [kind, kind, kind, kind], wallCode(Math.floor(L / 3.1), st, Math.max(0, w)), wallCode(Math.floor(D / 3.1), st, Math.max(0, w)));
+}
 /** An outbuilding: walls (logs, plaster or brick) to the eaves at H and a gable roof along its longer side. */
 function outbuilding(geo: Geo, F: Frame, L: number, D: number, H: number, wall: RGB, kWall: number, roof: RGB, kRoof: number): void {
-  box(geo, F, 0, L, 0, D, -1.2, H, wall, kWall, false);
+  wingWalls(geo, F, L, D, H, 1, wall, kWall);
   const c = F.P(L / 2, D / 2, H - 1), along = L >= D, R = H + Math.min(L, D) * 0.34;
   if (along) {
     geo.face([F.P(-0.3, -0.35, H - 0.15), F.P(L + 0.3, -0.35, H - 0.15), F.P(L + 0.3, D / 2, R), F.P(-0.3, D / 2, R)], roof, kRoof, c);
@@ -1326,7 +1373,7 @@ function outbuilding(geo: Geo, F: Frame, L: number, D: number, H: number, wall: 
 /** A yard wing: a plastered body of `st` storeys on a plinth under a hipped iron roof (its windows are near detail, wingWindows). */
 function yardWing(geo: Geo, F: Frame, L: number, D: number, st: number, wall: RGB, roof: RGB): void {
   const H = 0.9 + st * 3.6;
-  box(geo, F, 0, L, 0, D, -1.2, H, wall, 3, false);
+  wingWalls(geo, F, L, D, H, st, wall, 3);
   hipRoof(geo, F, -0.25, L + 0.25, -0.25, D + 0.25, H, roof, 0.26);
 }
 /** The wing's windows on its long side facing the yard (near detail). */
@@ -1339,9 +1386,9 @@ function wingWindows(geo: Geo, F: Frame, L: number, D: number, st: number, onLef
   }
 }
 /** a window in a facade: its white surround, the dark glass, and (upper storeys) a little cornice over it */
-function windowAt(geo: Geo, F: Frame, ac: number, hb: number, w: number, h: number, b: number, sandrik: boolean, out?: THREE.Vector3): void {
+function windowAt(geo: Geo, F: Frame, ac: number, hb: number, w: number, h: number, b: number, sandrik: boolean, out?: THREE.Vector3, cell: readonly [number, number] = [Math.round(ac * 10), Math.round(hb * 10)]): void {
   onFront(geo, F, ac - w / 2 - 0.17, ac + w / 2 + 0.17, hb - 0.17, hb + h + 0.17, b - 0.025, TRIM, 3, out);
-  onFront(geo, F, ac - w / 2, ac + w / 2, hb, hb + h, b - 0.05, GLASS, 4, out);
+  onFront(geo, F, ac - w / 2, ac + w / 2, hb, hb + h, b - 0.05, geo.glass(cell[0], cell[1]), 4, out);
   if (sandrik) {
     /* the little cornice over the window: its face and its top (its ends and underside are too small to see) */
     onFront(geo, F, ac - w / 2 - 0.32, ac + w / 2 + 0.32, hb + h + 0.22, hb + h + 0.38, b - 0.2, TRIM, 3, out);
@@ -1375,14 +1422,14 @@ function stoneStorey(geo: Geo, F: Frame, L: number, D: number, seed: number): vo
   box(geo, F, 0, L, 0, D, -1.6, 3.4, WALLS[Math.floor(seed * 7.3) % WALLS.length]!, 3, false);
   box(geo, F, -0.1, L + 0.1, -0.1, D + 0.1, 3.25, 3.4, TRIM, 3);
   const n = Math.max(2, Math.floor((L - 1) / 2.6));
-  for (let i = 0; i < n; i++) { const c = (L * (i + 0.5)) / n; onFront(geo, F, c - 0.5, c + 0.5, 1.05, 2.55, -0.02, GLASS, 4); }
+  for (let i = 0; i < n; i++) { const c = (L * (i + 0.5)) / n; onFront(geo, F, c - 0.5, c + 0.5, 1.05, 2.55, -0.02, geo.glass(i, 7), 4); }
 }
 /** A mezzanine over the middle of a house's roof: its own walls, three windows and a hipped roof. */
 function mezzanine(geo: Geo, F: Frame, L: number, D: number, st0: number, seed: number): void {
   const lay = layout(L, st0, seed), H = (lay.v === 'pediment' ? 1.7 : 0.9) + lay.st * 3.7 + 0.42, mw = Math.min(7.5, L * 0.42), a = L / 2 - mw / 2;
   const wall = WALLS[Math.floor(seed * WALLS.length)]!, roof = ROOFS[Math.floor(seed * 13) % ROOFS.length]!;
   box(geo, F, a, a + mw, 0.5, D * 0.55, H - 0.6, H + 3.0, wall, 3, false);
-  for (let i = 0; i < 3; i++) { const c = a + (mw * (i + 0.5)) / 3; onFront(geo, F, c - 0.42, c + 0.42, H + 0.7, H + 2.2, 0.48, GLASS, 4); }
+  for (let i = 0; i < 3; i++) { const c = a + (mw * (i + 0.5)) / 3; onFront(geo, F, c - 0.42, c + 0.42, H + 0.7, H + 2.2, 0.48, geo.glass(i, 9), 4); }
   hipRoof(geo, F, a - 0.3, a + mw + 0.3, 0.2, D * 0.55 + 0.3, H + 3.0, roof, 0.35);
 }
 /** A stone town house: plinth, plastered walls, quoins, bands, windows with surrounds, a cornice, a hipped iron roof, chimneys. */
@@ -1392,14 +1439,14 @@ function stoneHouse(geo: Geo, F: Frame, L: number, D: number, st0: number, seed:
   const brick = seed > 0.86;   /* now and then an older house of bare brick with white details (палаты) */
   const plinth = lay.v === 'pediment' ? 1.7 : 0.9, H = plinth + st * 3.7;
   if (!full) {
-    box(geo, F, 0, L, 0, D, -1.6, H, brick ? BRICK : wall, brick ? 5 : 3, false);
+    /* farther out: the same body and roof, the windows drawn by the shader, on the street and on the yard */
+    const code = wallCode(Math.floor((L - 1.4) / 2.9), st, brick ? 7 : Math.floor(seed * WALLS.length));
+    body(geo, F, 0, L, 0, D, -1.6, H, brick ? BRICK : wall, brick ? 5 : 3, [TOWN, 0, TOWN, 0], code);
     hipRoof(geo, F, -0.35, L + 0.35, -0.3, D + 0.35, H, roof, 0.28);
-    /* farther out: the rows of windows as dark bands, the same body and roof */
-    for (let s = 0; s < st; s++) onFront(geo, F, 0.8, L - 0.8, 0.9 + s * 3.7 + 0.9, 0.9 + s * 3.7 + 2.6, -0.02, GLASS, 4);
     return;
   }
   box(geo, F, 0, L, 0, D, -1.6, plinth, PLINTH, 3, false);
-  box(geo, F, 0.02, L - 0.02, 0.12, D, plinth, H, brick ? BRICK : wall, brick ? 5 : 3, false);
+  body(geo, F, 0.02, L - 0.02, 0.12, D + 0.02, plinth, H, brick ? BRICK : wall, brick ? 5 : 3, [0, 0, YARD, 0], wallCode(Math.floor((L - 1.4) / 2.9), st, brick ? 7 : Math.floor(seed * WALLS.length)));
   box(geo, F, -0.25, L + 0.25, -0.15, D + 0.25, H, H + 0.42, TRIM, 3);
   hipRoof(geo, F, -0.45, L + 0.45, -0.35, D + 0.45, H + 0.42, roof, 0.28);
   box(geo, F, 0, 0.6, 0.04, 0.75, plinth, H, TRIM, 3, false); box(geo, F, L - 0.6, L, 0.04, 0.75, plinth, H, TRIM, 3, false);
@@ -1437,7 +1484,7 @@ function stoneHouse(geo: Geo, F: Frame, L: number, D: number, st0: number, seed:
     const bc = 0.8 + (i + 0.5) * ((D - 1.6) / m), hb = 0.9 + s * 3.7 + 0.75;
     const sgn = a === 0 ? -1 : 1;
     geo.face([F.P(a + sgn * 0.03, bc - 0.68, hb - 0.17), F.P(a + sgn * 0.03, bc + 0.68, hb - 0.17), F.P(a + sgn * 0.03, bc + 0.68, hb + 1.92), F.P(a + sgn * 0.03, bc - 0.68, hb + 1.92)], TRIM, 3, null, out);
-    geo.face([F.P(a + sgn * 0.05, bc - 0.5, hb), F.P(a + sgn * 0.05, bc + 0.5, hb), F.P(a + sgn * 0.05, bc + 0.5, hb + 1.75), F.P(a + sgn * 0.05, bc - 0.5, hb + 1.75)], GLASS, 4, null, out);
+    geo.face([F.P(a + sgn * 0.05, bc - 0.5, hb), F.P(a + sgn * 0.05, bc + 0.5, hb), F.P(a + sgn * 0.05, bc + 0.5, hb + 1.75), F.P(a + sgn * 0.05, bc - 0.5, hb + 1.75)], geo.glass(i + 20 + sgn, s), 4, null, out);
   }
   /* chimneys */
   const f = seed > 0.5 ? 0.3 : 0.7;
@@ -1458,19 +1505,19 @@ function mansard(geo: Geo, F: Frame, a0: number, a1: number, b0: number, b1: num
     carriage gate to the yard), rows of tall windows with a long iron balcony on the first storey of some, a cornice, a mansard of slate
     or old tile with dormers, a chimney stack on the party wall. Farther out: the same body and roof, the windows as dark bands. */
 function parisHouse(geo: Geo, F: Frame, L: number, D: number, st: number, seed: number, full: boolean): void {
-  const wall = P_WALLS[Math.floor(seed * 5.3) % P_WALLS.length]!, roof = P_ROOFS[Math.floor(seed * 11.7) % P_ROOFS.length]!;
-  const H = parisH(st), g1 = 4.6, left = seed > 0.5;
-  box(geo, F, 0, L, 0, D, -1.6, H, wall, 3, false);
+  const w = Math.floor(seed * 5.3) % P_WALLS.length, roof = P_ROOFS[Math.floor(seed * 11.7) % P_ROOFS.length]!;
+  const H = parisH(st), n = Math.max(2, Math.floor((L - 0.6) / 2.6)), side = wallCode(Math.floor(D / 3.4), st - 1, w);
+  body(geo, F, 0, L, 0, D, -1.6, H, P_WALLS[w]!, 3, [full ? 0 : FRONT, PARTY, BACK, PARTY], wallCode(n, st - 1, w), side);
   mansard(geo, F, -0.15, L + 0.15, -0.3, D + 0.2, H, roof);
-  const n = Math.max(2, Math.floor((L - 0.6) / 2.6)), step = (L - 0.6) / n;
-  if (!full) {
-    onFront(geo, F, 0.4, L - 0.4, 0.7, 3.7, -0.02, P_SHOP, 1);
-    for (let s = 1; s < st; s++) onFront(geo, F, 0.5, L - 0.5, g1 + (s - 1) * 3.1 + 0.55, g1 + (s - 1) * 3.1 + 2.45, -0.02, GLASS, 4);
-    return;
-  }
   /* the stack on the party wall, above the mansard */
-  const sa = left ? 0 : L - 0.7;
-  box(geo, F, sa, sa + 0.7, D * 0.3, D * 0.7, H, H + 4.4, P_STONE, 3);
+  const sa = seed > 0.5 ? 0 : L - 0.7;
+  box(geo, F, sa, sa + 0.7, D * 0.3, D * 0.7, H + 0.6, H + 4.4, P_STONE, 3);
+  if (full) parisFront(geo, F, L, st, seed);
+}
+/** The front of a Paris house in full: the shops behind their woodwork, the storeys' windows, a balcony, the dormers in the mansard. */
+function parisFront(geo: Geo, F: Frame, L: number, st: number, seed: number): void {
+  const H = parisH(st), g1 = 4.6, n = Math.max(2, Math.floor((L - 0.6) / 2.6)), step = (L - 0.6) / n;
+  const roof = P_ROOFS[Math.floor(seed * 11.7) % P_ROOFS.length]!;
   /* the band over the shops and the cornice */
   box(geo, F, -0.02, L + 0.02, -0.14, 0.2, g1 - 0.3, g1, TRIM, 3);
   box(geo, F, -0.15, L + 0.15, -0.3, 0.3, H - 0.4, H, TRIM, 3);
@@ -1480,12 +1527,12 @@ function parisHouse(geo: Geo, F: Frame, L: number, D: number, st: number, seed: 
     const c = 0.3 + (i + 0.5) * sw;
     if (gate && Math.abs(c - L / 2) < sw / 2) { arch(geo, F, L / 2, 3.1, 3.4, DARK, -0.02); continue; }
     onFront(geo, F, c - sw / 2 + 0.25, c + sw / 2 - 0.25, 0.6, 3.75, -0.05, P_SHOP, 1);
-    onFront(geo, F, c - sw / 2 + 0.45, c + sw / 2 - 0.45, 1.0, 3.45, -0.07, GLASS, 4);
+    onFront(geo, F, c - sw / 2 + 0.45, c + sw / 2 - 0.45, 1.0, 3.45, -0.07, geo.glass(i, -1), 4);
   }
   /* the storeys: tall windows; a long iron balcony on the first storey of some houses */
   for (let s = 1; s < st; s++) for (let i = 0; i < n; i++) {
     const ac = 0.3 + (i + 0.5) * step, hb = g1 + (s - 1) * 3.1 + 0.5, h = s === st - 1 ? 1.75 : 2.05;
-    windowAt(geo, F, ac, hb, 1.05, h, 0.1, s === 1);
+    windowAt(geo, F, ac, hb, 1.05, h, 0, s === 1, undefined, [i, s - 1]);
   }
   if (seed > 0.55 && st >= 3) {
     box(geo, F, 0.4, L - 0.4, -0.75, 0, g1 + 0.35, g1 + 0.47, P_STONE, 3, true);
@@ -1495,7 +1542,7 @@ function parisHouse(geo: Geo, F: Frame, L: number, D: number, st: number, seed: 
   for (let i = 0; i < n; i += 2) {
     const ac = 0.3 + (i + 0.5) * step, b0 = 0.25;
     box(geo, F, ac - 0.55, ac + 0.55, b0, b0 + 1.0, H + 0.3, H + 2.0, TRIM, 3, false);
-    onFront(geo, F, ac - 0.35, ac + 0.35, H + 0.55, H + 1.75, b0 - 0.02, GLASS, 4);
+    onFront(geo, F, ac - 0.35, ac + 0.35, H + 0.55, H + 1.75, b0 - 0.02, geo.glass(i, 8), 4);
     const pc = F.P(ac, b0 + 0.5, H + 1.8);
     geo.face([F.P(ac - 0.65, b0 - 0.05, H + 2.0), F.P(ac + 0.65, b0 - 0.05, H + 2.0), F.P(ac, b0 - 0.05, H + 2.5)], TRIM, 3, pc);
     geo.face([F.P(ac - 0.65, b0 - 0.05, H + 2.0), F.P(ac, b0 - 0.05, H + 2.5), F.P(ac, b0 + 1.0, H + 2.5), F.P(ac - 0.65, b0 + 1.0, H + 2.0)], roof, 4, pc);
@@ -1520,7 +1567,7 @@ function manor(geo: Geo, F: Frame, L: number, seed: number, full: boolean): void
   const Lm = Math.min(L - 16, 30), b0 = 14, wall = WALLS[1 + (Math.floor(seed * 5) % 3)]!, roof = ROOFS[seed > 0.5 ? 0 : 4]!;
   const M = F.shift(mid - Lm / 2, b0), H = 0.9 + 2 * 3.9;
   box(geo, M, 0, Lm, 0, 16, -1.6, 0.9, PLINTH, 3);
-  box(geo, M, 0.02, Lm - 0.02, 0.1, 16, 0.9, H, wall, 3, false);
+  body(geo, M, 0.02, Lm - 0.02, 0.1, 16.02, 0.9, H, wall, 3, [0, 0, YARD, 0], wallCode(Math.floor((Lm - 2) / 3), 2, WALLS.indexOf(wall)));
   box(geo, M, -0.3, Lm + 0.3, -0.2, 16.3, H, H + 0.5, TRIM, 3);
   hipRoof(geo, M, -0.5, Lm + 0.5, -0.4, 16.5, H + 0.5, roof, 0.24);
   const n = Math.max(4, Math.floor((Lm - 2) / 3));
@@ -1528,7 +1575,7 @@ function manor(geo: Geo, F: Frame, L: number, seed: number, full: boolean): void
     const ac = 1 + (i + 0.5) * ((Lm - 2) / n);
     if (Math.abs(ac - Lm / 2) < 6) continue;
     if (full) windowAt(geo, M, ac, 0.9 + s * 3.9 + 0.7, 1.1, s === 1 ? 2.1 : 1.8, 0.1, s === 1);
-    else onFront(geo, M, ac - 0.55, ac + 0.55, 0.9 + s * 3.9 + 0.7, 0.9 + s * 3.9 + 2.6, 0.08, GLASS, 4);
+    else onFront(geo, M, ac - 0.55, ac + 0.55, 0.9 + s * 3.9 + 0.7, 0.9 + s * 3.9 + 2.6, 0.08, geo.glass(i, s), 4);
   }
   /* the portico: a platform, columns, the entablature, the pediment */
   const cols = Lm > 24 ? 6 : 4, span = (cols - 1) * 2.6, a0 = Lm / 2 - span / 2;
@@ -1555,14 +1602,14 @@ function woodHouse(geo: Geo, F: Frame, L: number, D: number, seed: number, full:
   const logs = seed > 0.5 ? LOG : LOG_OLD, Hw = 3.55, R = Hw + L * 0.45;
   if (L >= 10.5 && seed > 0.62) { mezzanineHouse(geo, F, L, D, seed, full); return; }
   if (full) { box(geo, F, 0, L, 0.3, D, -1.4, 0.7, seed > 0.3 ? BRICK : PLINTH, seed > 0.3 ? 5 : 3); box(geo, F, 0.05, L - 0.05, 0.35, D - 0.05, 0.7, Hw, logs, 1, false); }
-  else box(geo, F, 0.05, L - 0.05, 0.35, D - 0.05, -1.4, Hw, logs, 1, false);
+  else body(geo, F, 0.05, L - 0.05, 0.35, D - 0.05, -1.4, Hw, logs, 1, [LOGS, 0, 0, 0], wallCode(Math.min(4, Math.floor(L / 2.4)), 1, logs === LOG ? 0 : 1));
   const c = F.P(L / 2, D / 2, Hw - 1);
   /* the gables, front and back */
   for (const b of [0.35, D - 0.05]) geo.face([F.P(0.05, b, Hw), F.P(L - 0.05, b, Hw), F.P(L / 2, b, R - 0.25)], logs, 1, c);
   /* the roof's two slopes, overhanging */
   geo.face([F.P(-0.5, -0.1, Hw - 0.3), F.P(L / 2, -0.1, R), F.P(L / 2, D + 0.5, R), F.P(-0.5, D + 0.5, Hw - 0.3)], TES, 1, c);
   geo.face([F.P(L + 0.5, -0.1, Hw - 0.3), F.P(L / 2, -0.1, R), F.P(L / 2, D + 0.5, R), F.P(L + 0.5, D + 0.5, Hw - 0.3)], TES, 1, c);
-  if (!full) { onFront(geo, F, 0.8, L - 0.8, 1.55, 2.75, 0.3, GLASS, 4); return; }
+  if (!full) return;
   /* corner boards and the gable's planked face with its little window */
   onFront(geo, F, 0, 0.28, 0.7, Hw, 0.3, TRIM, 3); onFront(geo, F, L - 0.28, L, 0.7, Hw, 0.3, TRIM, 3);
   onFront(geo, F, -0.1, L + 0.1, Hw - 0.18, Hw + 0.05, 0.27, TRIM, 3);
@@ -1582,7 +1629,7 @@ function woodHouse(geo: Geo, F: Frame, L: number, D: number, seed: number, full:
 function mezzanineHouse(geo: Geo, F: Frame, L: number, D: number, seed: number, full: boolean): void {
   const wall = seed > 0.8 ? WALLS[1]! : seed > 0.7 ? LOG_OLD : LOG, k = wall === LOG || wall === LOG_OLD ? 1 : 3, Hw = 4.1, roof = seed > 0.75 ? ROOFS[0]! : TES;
   box(geo, F, 0, L, 0.3, D, -1.4, 1.1, PLINTH, 3);
-  box(geo, F, 0.05, L - 0.05, 0.35, D - 0.05, 1.1, Hw, wall, k, false);
+  body(geo, F, 0.05, L - 0.05, 0.35, D - 0.05, 1.1, Hw, wall, k, [full ? 0 : LOGS, 0, 0, 0], wallCode(Math.max(3, Math.floor((L - 1.2) / 2.1)), 2, wall === LOG ? 0 : wall === LOG_OLD ? 1 : 2));
   /* the roof: two slopes to the street and the yard, the gables at the ends */
   const R = Hw + D * 0.32, c = F.P(L / 2, D / 2, Hw - 1);
   geo.face([F.P(-0.45, -0.15, Hw - 0.2), F.P(L + 0.45, -0.15, Hw - 0.2), F.P(L + 0.45, D / 2, R), F.P(-0.45, D / 2, R)], roof, roof === TES ? 1 : 4, c);
@@ -1595,7 +1642,7 @@ function mezzanineHouse(geo: Geo, F: Frame, L: number, D: number, seed: number, 
   geo.face([F.P(m0 - 0.2, mb - 0.1, Hm), F.P(m1 + 0.2, mb - 0.1, Hm), F.P(L / 2, mb - 0.1, Hm + 1.3)], TRIM, 3, mc);
   geo.face([F.P(m0 - 0.3, mb - 0.2, Hm), F.P(L / 2, mb - 0.2, Hm + 1.3), F.P(L / 2, D * 0.55 + 0.2, Hm + 1.3), F.P(m0 - 0.3, D * 0.55 + 0.2, Hm)], roof, roof === TES ? 1 : 4, mc);
   geo.face([F.P(m1 + 0.3, mb - 0.2, Hm), F.P(L / 2, mb - 0.2, Hm + 1.3), F.P(L / 2, D * 0.55 + 0.2, Hm + 1.3), F.P(m1 + 0.3, D * 0.55 + 0.2, Hm)], roof, roof === TES ? 1 : 4, mc);
-  if (!full) { onFront(geo, F, 0.8, L - 0.8, 1.7, 3.1, 0.3, GLASS, 4); return; }
+  if (!full) return;
   onFront(geo, F, 0, 0.28, 1.1, Hw, 0.3, TRIM, 3); onFront(geo, F, L - 0.28, L, 1.1, Hw, 0.3, TRIM, 3);
   const n = Math.max(3, Math.floor((L - 1.2) / 2.1));
   for (let i = 0; i < n; i++) windowAt(geo, F, 0.6 + (i + 0.5) * ((L - 1.2) / n), 1.75, 0.85, 1.4, 0.33, true);
@@ -1631,7 +1678,7 @@ function stoneDetail(geo: Geo, F: Frame, L: number, D: number, st0: number, seed
     for (let s = 1; s < st0; s++) onFront(geo, F, 0.6, L - 0.6, 0.9 + s * 3.7 - 0.12, 0.9 + s * 3.7 + 0.12, -0.08, TRIM, 3);
     for (let s = 0; s < st0; s++) for (let i = 0; i < n; i++) {
       const ac = 0.7 + (i + 0.5) * ((L - 1.4) / n), hb = 0.9 + s * 3.7 + (s === 0 ? 0.8 : 0.65), h = s === 1 ? 2.0 : 1.7;
-      windowAt(geo, F, ac, hb, 1.02, h, -0.06, s >= 1); frameAt(geo, F, ac, hb, 1.02, h, -0.06);
+      windowAt(geo, F, ac, hb, 1.02, h, -0.06, s >= 1, undefined, [i, s]); frameAt(geo, F, ac, hb, 1.02, h, -0.06);
     }
     drainpipe(geo, F, 0.32, H, -0.05); drainpipe(geo, F, L - 0.32, H, -0.05);
     return;
@@ -1655,6 +1702,32 @@ function stoneDetail(geo: Geo, F: Frame, L: number, D: number, st0: number, seed
   drainpipe(geo, F, 0.32, H, 0.12); drainpipe(geo, F, L - 0.32, H, 0.12);
   for (let a = 0.5; a < L - 0.4; a += 0.55) box(geo, F, a - 0.08, a + 0.08, -0.12, 0.12, H - 0.18, H, TRIM, 3, false);
 }
+/** The near detail of a Paris house: far from the old centre its drawn front gives way to the front in full; everywhere the windows get
+    their sills, the cross of the frame, the shutters laid open on the wall, and the shops their signs' board, sill and glazing bars. */
+function parisDetail(geo: Geo, F0: Frame, L: number, st: number, seed: number, full: boolean): void {
+  const w = Math.floor(seed * 5.3) % P_WALLS.length, H = parisH(st), g1 = 4.6, n = Math.max(2, Math.floor((L - 0.6) / 2.6)), step = (L - 0.6) / n;
+  const F = full ? F0 : F0.shift(0, -0.06), shut = shuttered(n, w);
+  if (!full) { onFront(geo, F, 0, L, 0, H, 0, P_WALLS[w]!, 3); parisFront(geo, F, L, st, seed); }
+  for (let s = 1; s < st; s++) for (let i = 0; i < n; i++) {
+    const ac = 0.3 + (i + 0.5) * step, hb = g1 + (s - 1) * 3.1 + 0.5, h = s === st - 1 ? 1.75 : 2.05;
+    box(geo, F, ac - 0.78, ac + 0.78, -0.2, 0, hb - 0.3, hb - 0.17, P_STONE, 3);
+    onFront(geo, F, ac - 0.04, ac + 0.04, hb, hb + h, -0.07, TRIM, 3);
+    for (const t of [0.34, 0.68]) onFront(geo, F, ac - 0.525, ac + 0.525, hb + h * t - 0.025, hb + h * t + 0.025, -0.065, TRIM, 3);
+    if (shut && step > 2.55) for (const sg of [-1, 1]) {
+      const a = ac + sg * 0.96;
+      box(geo, F, a - 0.25, a + 0.25, -0.08, 0, hb - 0.05, hb + h + 0.05, P_SHUT, 1, false);
+    }
+  }
+  const gate = L >= 11 && seed < 0.35, m = Math.max(1, Math.floor((L - 0.6) / 3.4)), sw = (L - 0.6) / m;
+  for (let i = 0; i < m; i++) {
+    const c = 0.3 + (i + 0.5) * sw;
+    if (gate && Math.abs(c - L / 2) < sw / 2) continue;
+    box(geo, F, c - sw / 2 + 0.2, c + sw / 2 - 0.2, -0.3, 0, 3.5, 4.05, P_SHOP, 1);
+    box(geo, F, c - sw / 2 + 0.25, c + sw / 2 - 0.25, -0.22, 0, 0.6, 1.0, P_SHOP, 1);
+    const g = Math.max(2, Math.round((sw - 0.9) / 0.6));
+    for (let q = 1; q < g; q++) { const a = c - sw / 2 + 0.45 + (q * (sw - 0.9)) / g; onFront(geo, F, a - 0.03, a + 0.03, 1.0, 3.45, -0.085, P_SHOP, 1); }
+  }
+}
 /** The near detail of a log house: shutters at its windows, and in some yards a woodpile against the side wall, a well with its
     roof, a cart (reconstruction). */
 function woodDetail(geo: Geo, F: Frame, L: number, D: number, seed: number, full = true): void {
@@ -1665,7 +1738,7 @@ function woodDetail(geo: Geo, F: Frame, L: number, D: number, seed: number, full
     if (L >= 10.5 && seed > 0.62) onFront(geo, F, 0.6, L - 0.6, 1.5, 3.3, 0.27, logs, 1);
     else onFront(geo, F, 0.6, L - 0.6, 1.4, 2.9, 0.27, logs, 1);
     const n = L >= 10.5 && seed > 0.62 ? Math.max(3, Math.floor((L - 1.2) / 2.1)) : Math.max(2, Math.min(4, Math.floor(L / 2.4)));
-    for (let i = 0; i < n; i++) windowAt(geo, F, 0.6 + (i + 0.5) * ((L - 1.2) / n), L >= 10.5 && seed > 0.62 ? 1.75 : 1.55, 0.82, 1.2, 0.25, false);
+    for (let i = 0; i < n; i++) windowAt(geo, F, 0.6 + (i + 0.5) * ((L - 1.2) / n), L >= 10.5 && seed > 0.62 ? 1.75 : 1.55, 0.82, 1.2, 0.25, false, undefined, [i, 0]);
   }
   if (L >= 10.5 && seed > 0.62) {
     const n = Math.max(3, Math.floor((L - 1.2) / 2.1));
@@ -1889,6 +1962,88 @@ function polysTouch(A: number[], B: number[]): boolean {
   return false;
 }
 
+const glslRGB = (c: RGB): string => `vec3(${c.map((v) => v.toFixed(3)).join(',')})`;
+/** A wall drawn whole with its windows (Geo.wall): every edge is a box as wide as the pixel laid over the pattern (`pulses`, `band`), so near by
+    the windows stand sharp, and far off they thin out to the wall's own even tone instead of running together into a dark strip. */
+const FACADE_GLSL = /* glsl */ `
+      const vec3 PARIS_WALLS[8] = vec3[8](${[...P_WALLS, P_WALLS[0]!, P_WALLS[1]!, P_WALLS[2]!].map(glslRGB).join(',')});
+      const vec3 TOWN_WALLS[8] = vec3[8](${[...WALLS, BRICK].map(glslRGB).join(',')});
+      const vec3 LOG_WALLS[3] = vec3[3](${[LOG, LOG_OLD, WALLS[1]!].map(glslRGB).join(',')});
+      const vec3 cTrim = ${glslRGB(TRIM)}, cGlass = ${glslRGB(GLASS)};
+      /* a window's turn to be lit, one of sixteen (Geo.glass reckons the same) */
+      float turnOf(vec2 cell, float house) { return (floor(fract(fract(cell.x*.37 + cell.y*.71 + fract(house*7.31))*43.7)*16.) + .5)/16.; }
+      float hash1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      /* the share of a stretch w wide round x that lies in [a,b] of every unit */
+      float pulses(float x, float w, float a, float b) {
+        w = max(w, 1e-4); vec2 e = vec2(x - .5*w, x + .5*w), s = floor(e)*(b-a) + clamp(fract(e)-a, 0., b-a);
+        return clamp((s.y-s.x)/w, 0., 1.);
+      }
+      float band(float x, float w, float a, float b) { return clamp((min(b,x+.5*w)-max(a,x-.5*w))/max(w,1e-4), 0., 1.); }
+      vec3 wallTone(float k, float code, out float kind) {
+        int w = int(floor(floor(code*255.+.5)/32.));
+        kind = 3.;
+        if (k > 9.5 && k < 10.5) { w = min(w,2); kind = w == 2 ? 3. : 1.; return LOG_WALLS[w]; }
+        if ((k > 7.5 && k < 8.5) || (k > 11.5 && k < 12.5) || k > 13.5) { if (w == 7) kind = 5.; return TOWN_WALLS[w]; }
+        return PARIS_WALLS[w];
+      }
+      /* p: the place on the wall, wp: the pixel's width there; panes: the share of glass in the pixel, cell: which window */
+      vec3 windows(vec3 c, vec2 p, vec2 wp, float k, float code8, out float panes, out vec2 cell) {
+        float code = floor(code8*255.+.5), n = mod(code,8.)+1., rows = mod(floor(code/8.),4.)+1., tone = floor(code/32.);
+        bool front = k < 7.5, party = k > 8.5 && k < 9.5, logs = k > 9.5 && k < 10.5, yard = k > 13.5, wing = k > 11.5, plain = party || k > 10.5, paris = front || party || (k > 10.5 && !wing);
+        /* the wall in metres up (h), in windows along (x) and storeys up (y) */
+        float H = paris ? 4.6+3.1*rows : logs ? (rows < 1.5 ? 3.55 : 4.1) : .9+(wing ? 3.6 : 3.7)*rows;
+        float foot = logs ? (rows < 1.5 ? -1.4 : 1.1) : yard ? .9 : wing ? -1.2 : -1.6, h = foot + p.y*(H-foot), wh = wp.y*(H-foot);
+        float over = paris ? .23 : .48, x = p.x*(n+over) - .5*over, wx = wp.x*(n+over);
+        float storey = paris ? 3.1 : logs ? 20. : wing ? 3.6 : 3.7, base = paris ? 4.6 : logs ? 0. : .9, y = (h-base)/storey, wy = wh/storey;
+        float a = paris ? .185 : logs ? .19 : .176, b0 = paris ? .16 : logs ? (rows < 1.5 ? .0775 : .0875) : .19, b1 = paris ? .79 : logs ? (rows < 1.5 ? .1375 : .1575) : .676;
+        cell = vec2(floor(x), floor(y));
+        float blur = smoothstep(.35, 1., max(wx,wy)), id = hash1(vec2(vHouse*1.37, code)), one = hash1(cell + vHouse + code*.31);
+        float up = band(h, wh, base, H), along = band(x, wx, 0., n);
+        float there = 1., frame = .065;
+        if (party) there = id > .62 ? 1. : mix(step(.8,one), .2, blur);           // a party wall: blind but for a window here and there
+        else if (plain) there = mix(step(.12,one), .88, blur);
+        float inX = pulses(x,wx,.5-a,.5+a), inY = pulses(y,wy,b0,b1)*up*along*there;
+        float set = pulses(x,wx,.5-a-frame,.5+a+frame) * pulses(y,wy,b0-(logs ? .008 : .05),b1+(logs ? .008 : .05))*up*along*there;
+        float glass = inX*inY;
+        vec3 trim = plain ? c*.88 : cTrim;
+        if (!paris && !logs && !wing) {
+          c = mix(c, ${glslRGB(PLINTH)}, band(h,wh,-2.,.9));
+          c = mix(c, cTrim, max(pulses(y,wy,0.,.05)*step(1.,cell.y)*up, band(h,wh,H-.4,H+1.)));
+          c = mix(c, cTrim, pulses(x,wx,.5-a-.11,.5+a+.11)*pulses(y,wy,.74,.79)*up*step(1.,cell.y));
+        }
+        if (logs) c = mix(c, cTrim, max(band(p.x,wp.x,-1.,.03), band(p.x,wp.x,.97,2.)));
+        if (front) {
+          c = mix(c, cTrim, .8*max(band(h,wh,4.3,4.6), pulses(y,wy,0.,.045)*up));
+          c *= 1. - .3*band(h,wh,H-.9,H-.4);
+          c = mix(c, cTrim, band(h,wh,H-.4,H+1.));
+          if (mod(n+tone,2.) < .5) c = mix(c, ${glslRGB(P_SHUT)}*(.86+.14*pulses(y*28.,wy*28.,.3,1.)), (pulses(x,wx,.5-a-.19,.5-a-.02)+pulses(x,wx,.5+a+.02,.5+a+.19))*pulses(y,wy,b0,b1)*up*along);
+        }
+        if (party) c *= 1. - .16*pulses(p.x*3.+id,wp.x*3.,.42,.58)*step(id,.62);     // the flues' soot down a blind wall
+        c = mix(c, trim, set);
+        /* the glass: darker under the head of the opening, a blind or a curtain here and there; the bars of the frame */
+        float lx = (fract(x)-.5+a)/(2.*a), ly = (fract(y)-b0)/(b1-b0);
+        vec3 g = cGlass * mix(1.35 - .7*smoothstep(.55,1.,ly), 1., blur);
+        g = mix(g, vec3(.5,.47,.4), mix(step(.72,one)*step(1.-fract(one*17.)*.8,ly), .1, blur));
+        float bars = max(pulses(lx,wx/(2.*a),.46,.54), pulses(ly*3.,3.*wy/(b1-b0),.0,.06))*(1.-.6*blur);
+        c = mix(c, g, glass);
+        c = mix(c, cTrim*.86, glass*bars*(1.-smoothstep(.3,.8,wx*3.)));
+        panes = glass*(1.-.5*bars);
+        if (front) {
+          /* the ground floor: shops behind their woodwork, a carriage gate in some houses */
+          float m = max(1., floor(n*.76+.1)), s = p.x*m, ws = wp.x*m, wood = pulses(s,ws,.07,.93)*band(h,wh,.55,3.95), open = pulses(s,ws,.14,.86)*band(h,wh,1.,3.4);
+          float shop = hash1(vec2(floor(s)+.5, vHouse + code)), gate = step(4.,n)*step(.65,id)*step(abs(floor(s)-floor(m*.5)),.1)*(1.-smoothstep(.3,.8,ws));
+          vec3 paint = shop < .3 ? ${glslRGB(P_SHOP)} : shop < .55 ? vec3(.2,.27,.22) : shop < .75 ? vec3(.36,.2,.15) : vec3(.42,.38,.3);
+          paint = mix(paint, vec3(.29,.25,.2), smoothstep(.3,.9,ws));
+          c = mix(c, paint, wood);
+          float bar = pulses(s*6.,ws*6.,.0,.1);
+          c = mix(c, mix(cGlass*1.25, paint, bar), open*(1.-gate));
+          c = mix(c, ${glslRGB(DARK)}, open*gate);
+          panes += open*(1.-gate)*(1.-bar);
+          if (h < 4.) cell = vec2(floor(s), -1.);
+        }
+        return c;
+      }`;
+
 /** The town's material: the works' surfaces and light (field3d/materials.ts), and the fire of the records by the minute — a wooden
     house chars and sags as it burns and glows at night while it burns; a stone house keeps its walls, sooted, and loses its roof.
     Everything is a function of the minute (uMinute) and of the house's own minute of catching (aBurn.x). */
@@ -1897,8 +2052,9 @@ function cityMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMater
     uniforms: { ...shared, uMinute: { value: 0 }, uWinLit: { value: 0 } },
     side: THREE.DoubleSide,
     vertexShader: /* glsl */ `attribute vec3 color; attribute float aKind; attribute vec4 aBurn; uniform float uMinute;
-      varying vec3 vC; varying vec3 vN; varying vec3 vW; varying float vK; varying float vB; varying float vWood; varying float vRoof; varying float vUp;
+      varying vec3 vC; varying vec3 vN; varying vec3 vW; varying float vK; varying float vB; varying float vWood; varying float vRoof; varying float vUp; flat varying float vHouse;
       void main() {
+        vHouse = aBurn.y;
         vC = color; vN = normal; vK = aKind;
         float b = clamp((uMinute - aBurn.x) / 90.0, 0.0, 1.0);
         vec3 p = position;
@@ -1913,7 +2069,8 @@ function cityMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMater
       uniform sampler2D uShade; uniform float uShadeOn; uniform vec4 uHRect; uniform float uMinute; uniform float uWinLit;
       ${AIR_GLSL}
       ${SURFACE_GLSL}
-      varying vec3 vC; varying vec3 vN; varying vec3 vW; varying float vK; varying float vB; varying float vWood; varying float vRoof; varying float vUp;
+      varying vec3 vC; varying vec3 vN; varying vec3 vW; varying float vK; varying float vB; varying float vWood; varying float vRoof; varying float vUp; flat varying float vHouse;
+      ${FACADE_GLSL}
       /* the age of a town's surfaces, procedurally (no texture in the page): the limewash uneven in tone, stained down from the
          sills and from under the cornice, the plinth knocked to the brick and splashed with the street's mud; boards and logs
          with their grain, gone silver-grey on the side of the weather, moss on the north slopes of plank roofs; the seams of
@@ -1962,8 +2119,12 @@ function cityMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMater
         if (!gl_FrontFacing) n = -n;
         float d = length(vW - uEye);
         // Project wall courses using the geometric normal, before adding relief.
-        c = aged(c, n, vW, vK, vWood, d, vUp);
-        c = weathered(c, n, vW, vK, d);
+        float kind = vK, panes = 0.; vec2 cell = vec2(0.), place = fwidth(vC.xy);
+        bool drawn = vK > 6.5;
+        if (drawn) c = wallTone(vK, vC.b, kind);
+        c = aged(c, n, vW, kind, vWood, d, vUp);
+        c = weathered(c, n, vW, kind, d);
+        if (drawn) c = windows(c, vC.xy, place, vK, vC.b, panes, cell);
         /* soot and char: the wood goes black, the stone sooted from the windows up */
         float charK = vWood > 0.5 ? smoothstep(0.08, 0.6, vB) : 0.7 * smoothstep(0.15, 0.8, vB) * (0.45 + 0.55 * smoothstep(0.2, 0.9, vUp));
         /* a burnt stone house: soot in plumes up the face from the windows the fire came out of */
@@ -1985,21 +2146,23 @@ function cityMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMater
         // The panes pick up a narrow band of horizon even in the shade.
         // Keep the candle mask independent of the view and the glass response.
         bool pane = vK > 3.5 && vK < 4.5 && abs(n.y) < .3 && vC.b > vC.r + .025 && dot(vC,vec3(1.)) < .45 && vB < .05;
-        if (pane && d < 300.) {
+        if (pane) panes = 1.;
+        if (panes > 0. && vB < .05 && d < 300.) {
           vec3 ray = reflect((vW-uEye)/max(.001,d),n);
           float reflected = smoothstep(-.12,.24,ray.y) * (1.-smoothstep(110.,300.,d));
           vec2 face = vec2(dot(vW.xz,normalize(vec2(-n.z,n.x))), vW.y);
           vec2 paneUV = abs(fract(face*vec2(2.25,1.72))-.5);
           float frame = smoothstep(.40,.49,max(paneUV.x,paneUV.y)) * (1.-smoothstep(24.,68.,d));
           float gleam = pow(max(dot(ray,uSun),0.),104.)*lit;
-          col = mix(col,mix(uFog,uSky,.62),.43*reflected);
-          col = mix(col + uSunColour*.55*gleam, uSky*.62, .68*frame);
+          col = mix(col,mix(uFog,uSky,.62),.43*reflected*panes);
+          col += uSunColour*.55*gleam*panes;
+          if (pane) col = mix(col, uSky*.62, .68*frame);
         }
-        /* a candle in a window at night, where the street's record leaves people in the houses (field3d/life.ts, windows) */
-        if (uWinLit > .001 && pane) {
-          vec2 t2 = normalize(vec2(-n.z, n.x) + 1e-5); float up2 = vW.y - groundUnder(vW.xz);
-          float h = fract(sin(dot(floor(vec2(dot(vW.xz, t2) / 1.7, up2 / 3.7)) + floor(vW.xz / 30.0) * 0.37, vec2(127.1, 311.7))) * 43758.5453);
-          if (h < uWinLit) col += vec3(1.0, 0.64, 0.28) * (0.4 + 0.06 * sin(uMinute * 3.0 + h * 50.0));
+        /* a candle in a window at night: the share of them by the street's record (field3d/life.ts, windows), else by the hour (City.setMinute) */
+        if (panes > 0. && uWinLit > .001 && vB < .05) {
+          float turn = drawn ? turnOf(cell, vHouse) : (floor(vC.r*255.+.5) - 14.5)/16., far = drawn ? smoothstep(.4,1.2,max(place.x*8.,place.y*4.)) : 0.;
+          float flame = (.3 + .2*fract(turn*9.9)) * (1. + .1*sin(uMinute*3. + turn*50.));
+          col += vec3(1., .64, .28) * panes * mix(step(turn,uWinLit)*flame, .4*uWinLit, far);
         }
         gl_FragColor = vec4(inAir(col, vW, d), 1.0);
       }`,
