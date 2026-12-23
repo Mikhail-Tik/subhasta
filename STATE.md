@@ -63,7 +63,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   Pushkin after Kiprensky (a lithograph at the LoC), Tolstoy after the photograph of 1868, Krusenstern after an engraving.
   Second pass: the family in the Ipatiev house (Alexandra Feodorovna, Olga, Tatiana, Maria, Anastasia, Alexei) after the family photograph
   of 1914 (Harris & Ewing, LoC) and the witnesses in Sokolov; a woman's face in every scene softer (jaw, nose, lips, brow) and her hair
-  parted in the middle and laid over the ears; Kamenev after Clare Sheridan's bust (a Bain photograph, LoC). Code `e10e8175` … `6ebfa1dd`, docs `06e19de6`.
+  parted in the middle and laid over the ears; Kamenev after Clare Sheridan's bust (a Bain photograph, LoC). Code `10ea50ea` … `4ccef671`, docs `c9a32142`.
   **The head (`room/figure.ts`):** the face's breadth, cheekbones, jowls and double chin, chin, nose (length, hump, breadth, bulb),
   eyes set in their sockets with lids and lashes, a squint, brows of their own, the mouth drawn (the parting and the red of the lips),
   rings close together between the eyes and the mouth; hair with a bald crown and its fringe, receding temples, a lock forward, curls,
