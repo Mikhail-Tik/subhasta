@@ -15,6 +15,7 @@ import type { Dress, Figure, Holds, Pose } from '../../types/sandbox';
 import { MAX_PEOPLE } from '../../types/sandbox';
 import { gaitAt, LEG } from './gait';
 import { buildShade } from './shade';
+import { CLOTH_EDGE, CLOTH_METAL, CLOTH_ROUGH, CLOTH_VERTEX, clothColor, clothNormal, clothPars, FOLD, STUFF, stuffOf, type Fold, type Stuff } from './cloth';
 import { atDetail, band, beardOf, bicorne, bootTop, ear, eyes, faceOf, frontAt, furCap, hairOf, hand, head, limbOf, mantle, moustacheOf, neckband, panel, peaked, shoe, skirt, softBox, strapOn, toga, trunk, veilOf } from './figure';
 
 export { placeAt } from './gait';
@@ -256,7 +257,7 @@ function dress1812(d: DressSpec, fig: Figure, k: Tools): void {
   if (has('bullion')) for (const side of [-1, 1]) {
     /* the epaulette: the strap from the collar, the crescent and the heavy gold fringe over the shoulder */
     add(new THREE.BoxGeometry(0.1 * s, 0.01 * s, 0.045 * s).rotateZ(-side * 0.38).translate(side * 0.13 * s, (shoulder + 0.025) * s, 0), accent, ROOT);
-    add(new THREE.CylinderGeometry(0.064 * s, 0.07 * s, 0.065 * s, 18, 1, true).translate(side * 0.2 * s, (shoulder - 0.012) * s, 0), accent, ROOT);
+    add(of(STUFF.braid, new THREE.CylinderGeometry(0.064 * s, 0.07 * s, 0.065 * s, 18, 1, true).translate(side * 0.2 * s, (shoulder - 0.012) * s, 0)), accent, ROOT);
     add(new THREE.TorusGeometry(0.062 * s, 0.009 * s, 5, 18).rotateX(Math.PI / 2).translate(side * 0.2 * s, (shoulder + 0.02) * s, 0), accent, ROOT);
   }
   if (has('scarf')) {
@@ -275,7 +276,7 @@ function dress1812(d: DressSpec, fig: Figure, k: Tools): void {
   }
   if (has('crossbelts')) {
     /* two white belts crossed on the chest and the back: the pouch belt over the left shoulder, the side-arm belt over the right */
-    for (const side of [-1, 1]) add(put(strapOn(side, 0.052)), 0xe9e6de, ROOT);
+    for (const side of [-1, 1]) add(of(STUFF.plain, put(strapOn(side, 0.052))), 0xe9e6de, ROOT);
     add(new THREE.CylinderGeometry(0.02 * s, 0.02 * s, 0.006 * s, 12).rotateX(Math.PI / 2).translate(0, 1.15 * s, front(1.15, 0.018) * s), BRASS, ROOT);
   }
   if (has('knapsack')) {
@@ -292,7 +293,7 @@ function dress1812(d: DressSpec, fig: Figure, k: Tools): void {
   }
   if (has('pouchbelt')) {
     /* the white pouch belt over the left shoulder to the black pouch behind the right hip, its brass plate */
-    add(put(strapOn(-1, 0.05)), 0xe9e6de, ROOT);
+    add(of(STUFF.plain, put(strapOn(-1, 0.05))), 0xe9e6de, ROOT);
     add(put(softBox(0.17, 0.12, 0.055).rotateY(-0.5).translate(0.16, waist - 0.035, 0.1)), BLACK, ROOT);
     add(ball(0.018, V(0.192, waist - 0.03, 0.135), 1, 1, 0.4, 8), BRASS, ROOT);
   }
@@ -329,7 +330,10 @@ function dress1812(d: DressSpec, fig: Figure, k: Tools): void {
   }
 }
 
-interface Piece { g: THREE.BufferGeometry; color: number; bone: number; j1: THREE.Vector3; j2: THREE.Vector3 }
+/** say what a piece is made of */
+const of = (stuff: Stuff, g: THREE.BufferGeometry, fold?: Fold): THREE.BufferGeometry => { g.userData.stuff = stuff; g.userData.fold = fold; return g; };
+const foldOf = (bone: number): Fold => bone === HEAD ? FOLD.hat : bone === ROOT ? FOLD.body : bone === SKIRT ? FOLD.skirt : bone <= FORE_R ? FOLD.sleeve : FOLD.leg;
+interface Piece { g: THREE.BufferGeometry; color: number; bone: number; j1: THREE.Vector3; j2: THREE.Vector3; stuff: Stuff; fold: Fold }
 
 function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
   const d = DRESSES[fig.dress], H = THREE.MathUtils.clamp(fig.height ?? 1.68, 1.5, 1.9), s = H / 1.7;
@@ -341,7 +345,13 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
   const pieces: Piece[] = [];
   const V = (x: number, y: number, z: number) => new THREE.Vector3(x * s, y * s, z * s);
   const zero = new THREE.Vector3();
-  const add = (g: THREE.BufferGeometry, color: number, bone: number, j1 = zero, j2 = zero): void => { pieces.push({ g, color, bone, j1, j2 }); };
+  /* what the pieces being added are made of, where their colour does not tell it (cloth.ts) */
+  let now: Stuff | null = null;
+  const made = (stuff: Stuff | null, make: () => void): void => { now = stuff; make(); now = null; };
+  const add = (g: THREE.BufferGeometry, color: number, bone: number, j1 = zero, j2 = zero): void => {
+    const where = bone === HEAD ? 'head' : bone >= SHIN_L && bone !== THIGH_R && bone !== SKIRT || bone === ROOT ? 'low' : 'body';
+    pieces.push({ g, color, bone, j1, j2, stuff: now ?? (g.userData.stuff as Stuff | undefined) ?? stuffOf(color, where, skin), fold: (g.userData.fold as Fold | undefined) ?? foldOf(bone) });
+  };
   const woman = WOMEN.has(fig.dress);
   /* key heights for a 1.7 m figure, scaled */
   const { hip, knee, ankle, hipX } = LEG, waist = 1.0, shoulder = 1.395, neck = 1.47, headY = 1.585;
@@ -408,15 +418,15 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
     add(put(band(waist, 0.085, 0.016, seed, woman, 1)), accent, ROOT);
     for (const k of [0, 1]) add(put(softBox(0.05, 0.24 - 0.05 * k, 0.012).rotateZ(0.05 - 0.12 * k).translate(-0.105 + 0.03 * k, waist - 0.12, -0.115)), accent, ROOT);
   }
-  if (has('toga')) add(put(toga(seed)), outer, SKIRT, V(0, waist, 0), V(hipX, hip, 0));
+  if (has('toga')) add(of(STUFF.wool, put(toga(seed)), FOLD.toga), outer, SKIRT, V(0, waist, 0), V(hipX, hip, 0));
   if (has('cloak')) {
     /* the korzno: over the left arm and the back, pinned at the right shoulder, the right side open */
-    add(put(mantle((a) => 0.36 + 0.05 * Math.cos(a), -0.35, -0.35 - Math.PI * 1.62, 0.09, seed)), accent, ROOT);
+    add(of(STUFF.wool, put(mantle((a) => 0.36 + 0.05 * Math.cos(a), -0.35, -0.35 - Math.PI * 1.62, 0.09, seed)), FOLD.cloak), accent, ROOT);
     add(ball(0.02, V(0.075, 1.405, -0.078), 1, 1, 0.5, 10), 0xc9a24a, ROOT);
   }
   if (has('stole')) add(put(panel(0.085, 1.42, 0.24, (y) => (y > 1 ? frontAt(y) : (rTop + (rBot - rTop) * ((1 - y) / (1 - hemY)) ** 0.85) * (0.6 + (deep - 0.6) * ((1 - y) / (1 - hemY)) ** 0.6)) + 0.02, seed)), accent, SKIRT, V(0, waist, 0), V(hipX, hip, 0));
   if (has('epaulettes')) for (const side of [-1, 1]) add(ball(0.045, V(side * 0.185, shoulder + 0.022, 0), 1.2, 0.35, 1, 10), accent, ROOT);
-  if (has('shawl')) add(put(mantle((a) => 1.13 - 0.14 * Math.max(0, Math.sin(a)), -Math.PI / 2 + 0.22, Math.PI * 1.5 - 0.22, 0.05, seed)), accent, ROOT);
+  if (has('shawl')) add(of(STUFF.wool, put(mantle((a) => 1.13 - 0.14 * Math.max(0, Math.sin(a)), -Math.PI / 2 + 0.22, Math.PI * 1.5 - 0.22, 0.05, seed)), FOLD.cloak), accent, ROOT);
   /* the garment's own neck, where no collar covers it */
   if (!has('collar') && !has('cravat') && d.hat !== 'hood' && !fig.dress.includes('1812') && !fig.dress.startsWith('fr-') && !fig.dress.startsWith('roman')) add(put(neckband(1.436, fig.dress.startsWith('greatcoat') || fig.dress.startsWith('kaftan') ? 0.04 : 0.018, woman ? 0.052 : 0.0575, 0.004)), coat, ROOT);
   if (has('collar')) add(put(neckband(1.438, 0.032, 0.056)), woman || accent === LIGHT ? 0xeeeae2 : LIGHT, ROOT);
@@ -426,7 +436,7 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
     for (const side of [-1, 1]) add(put(softBox(0.026, 0.075, 0.012).rotateZ(side * 0.18).translate(side * 0.012, 1.392, -0.092)), 0xe6e2d8, ROOT);
   }
   dress1812(d, fig, { add, ball, limb, V, s, outer, under, accent, hip, knee, waist, shoulder, neck, headY, hipX });
-  carried(fig, { add, ball, limb, V, s, outer, under, accent, hip, knee, waist, shoulder, neck, headY, hipX });
+  made(fig.holds && /sack|infant|bundle/.test(fig.holds) || !fig.holds ? STUFF.linen : STUFF.plain, () => carried(fig, { add, ball, limb, V, s, outer, under, accent, hip, knee, waist, shoulder, neck, headY, hipX }));
   /* arms: upper arm from the shoulder, forearm from the elbow, the hand */
   /* a pike stands in the right hand; the militia carry theirs only standing or on the march, and lay it down to sit, talk or work */
   const pike = has('spear') && !(fig.dress === 'militia-1812' && (fig.pose !== 'stand' && fig.pose !== 'walk' || !!fig.holds));
@@ -448,7 +458,7 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
     if (L && d.extras.includes('armband')) add(put(limbOf([side * (shoulderX + 0.012), shoulder - 0.12, 0.004], [side * (shoulderX + 0.02), shoulder - 0.2, 0.006], [[0, 0.057, 0.061, 0], [1, 0.0545, 0.058, 0]], { rings: 3 })), accent, up, js);
     if (L && d.extras.includes('shield')) {
       /* a round shield, a little domed, its rim and its boss */
-      const at = (g: THREE.BufferGeometry, c: number): void => add(put(g.rotateZ(Math.PI / 2)).translate(jw.x - 0.055 * s, je.y - 0.08 * s, je.z), c, fo, js, je), boss = fig.dress === 'rus-warrior' ? STEEL : 0x8a6a34;
+      const at = (g: THREE.BufferGeometry, c: number): void => add(of(c === boss ? STUFF.metal : STUFF.plain, put(g.rotateZ(Math.PI / 2)).translate(jw.x - 0.055 * s, je.y - 0.08 * s, je.z)), c, fo, js, je), boss = fig.dress === 'rus-warrior' ? STEEL : 0x8a6a34;
       at(new THREE.LatheGeometry([[0.33, 0], [0.33, 0.012], [0.22, 0.03], [0.07, 0.042]].map(([r, y]) => new THREE.Vector2(r!, y!)), 30), accent);
       at(new THREE.TorusGeometry(0.33, 0.009, 6, 34).rotateX(Math.PI / 2), 0x4a3524);
       at(new THREE.SphereGeometry(0.075, 14, 6, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.7, 1).translate(0, 0.036, 0), boss);
@@ -460,16 +470,20 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
   const nk = V(0, neck - 0.02, 0), hair = vary(d.hair, 7), hc = V(0, headY, -0.005), white = 0xffffff;
   const on = (g: THREE.BufferGeometry, color: number): void => { add(put(g).translate(hc.x, hc.y, hc.z), color, HEAD, nk); };
   const small = woman ? 0.95 : 1, top = (g: THREE.BufferGeometry): THREE.BufferGeometry => g.scale(small, small, small);
-  on(top(head(face, new THREE.Color(skin), new THREE.Color(hair).multiplyScalar(0.8))), white);
+  made(STUFF.skin, () => on(top(head(face, new THREE.Color(skin), new THREE.Color(hair).multiplyScalar(0.8))), white));
   const look = eyes(face);
+  now = STUFF.eye;
   look.white.forEach((g) => on(top(g), 0xb9ada0));
   look.iris.forEach((g) => on(top(g), [0x2e2018, 0x33404a, 0x2a2a22, 0x3a2a1c][index % 4]!));
+  now = STUFF.hair;
   if (d.hat !== 'hood' && d.hat !== 'kerchief' && d.hat !== 'bonnet') {
-    for (const side of [-1, 1]) on(top(ear(side, face)), skin);
+    for (const side of [-1, 1]) made(STUFF.skin, () => on(top(ear(side, face)), skin));
+    now = STUFF.hair;
     hairOf(d.hat === 'wig' ? 'wig' : woman ? 'bun' : d.beard && d.hem !== 'hip' && fig.dress !== 'frockcoat-19c' ? 'long' : 'short', face, seed).forEach((g) => on(top(g), hair));
   }
   if (d.beard) beardOf(face, fig.dress === 'frockcoat-19c' || fig.dress === 'worker-19c' ? 0.012 : 0.045, seed).forEach((g) => on(g, hair));
   else if (has('moustache')) on(moustacheOf(face, 1, seed), hair);
+  now = d.hat === 'papakha' || d.hat === 'bearskin' || d.hat === 'furcap' ? STUFF.fur : d.hat === 'wig' ? STUFF.hair : d.hat === 'helmet' ? STUFF.metal : null;
   const hat = (g: THREE.BufferGeometry, c: number) => add(g, c, HEAD, nk);
   switch (d.hat) {
     case 'wig': for (const side of [-1, 1]) for (const k of [0, 1]) hat(new THREE.CapsuleGeometry(0.0135 * s, 0.045 * s, 4, 10).rotateX(Math.PI / 2).translate(side * 0.088 * s, (headY - 0.004 - 0.029 * k) * s, (0.02 + 0.006 * k) * s), hair);
@@ -493,7 +507,7 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
     case 'kerchief': hat(put(veilOf(face, 0.011, 0.052, -0.1, -0.135, seed).translate(0, headY, -0.005)), accent);
       hat(ball(0.016, V(0, headY - 0.137, -0.066), 1.5, 0.9, 0.7, 8), accent); break;
     case 'hood': hat(put(veilOf(face, 0.017, 0.058, -0.095, -0.13, seed).translate(0, headY, -0.003)), outer);
-      add(put(mantle((a) => 1.24 - 0.05 * Math.sin(a), -Math.PI / 2 + 0.1, Math.PI * 1.5 - 0.1, 0.03, seed)), outer, ROOT); break;
+      add(of(STUFF.wool, put(mantle((a) => 1.24 - 0.05 * Math.sin(a), -Math.PI / 2 + 0.1, Math.PI * 1.5 - 0.1, 0.03, seed)), FOLD.cloak), outer, ROOT); break;
     case 'bescozyrka':
       /* the sailor's cap: a band about the brow, a soft low crown a little wider than it, two ribbons down the nape */
       peaked(0.042, 0.02, seed, false).forEach((g) => hat(put(g.translate(0, headY, 0)), DARK));
@@ -512,7 +526,7 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
       hat(new THREE.CylinderGeometry(0.105 * s, 0.105 * s, 0.01 * s, 14, 1, false, Math.PI * 0.62, Math.PI * 0.76).scale(1, 1, 1.2).rotateX(0.32).translate(0, (y0 + 0.012) * s, -0.02 * s), BLACK);
       hat(ball(0.022, V(0, y0 + 0.085, -0.118), 1, 1, 0.5, 10), BRASS);
       for (const k of [-1, 0, 1]) hat(new THREE.ConeGeometry(0.009 * s, 0.05 * s, 6).rotateZ(-k * 0.45).translate(k * 0.016 * s, (y0 + 0.125) * s, -0.117 * s), BRASS);
-      hat(ball(0.042, V(0, y0 + 0.37, -0.03), 0.75, 4.2, 0.75, 10), 0x141210);
+      made(STUFF.fur, () => hat(ball(0.042, V(0, y0 + 0.37, -0.03), 0.75, 4.2, 0.75, 10), 0x141210));
       hat(limb(0.012, 0.01, V(0, y0 + 0.19, -0.04), V(0, y0 + 0.24, -0.035), 6), 0x141210);
       break;
     }
@@ -536,6 +550,7 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
       hat(limb(0.004, 0.004, V(-0.105, y0 + 0.16, -0.06), V(0.02, y0 + 0.06, -0.118), 4), cords);
       hat(limb(0.004, 0.004, V(0.02, y0 + 0.06, -0.118), V(0.112, y0 + 0.14, -0.05), 4), cords);
       for (const side of [-1, 1]) hat(limb(0.006, 0.005, V(side * 0.104, y0 + 0.03, 0.005), V(side * 0.06, y0 - 0.115, -0.045), 4), BRASS);
+      now = STUFF.fur;
       hat(ball(0.026, V(0, y0 + H + 0.035, -0.035), 0.8, 1.6, 0.8, 8), 0x1c1a18);
       hat(ball(0.022, V(0, y0 + H + 0.075, -0.035), 0.85, 0.9, 0.85, 8), 0xc8742a);
       hat(ball(0.03, V(0, y0 + H + 0.285, -0.035), 0.8, 6.7, 0.8, 10), 0xe8e4da);
@@ -564,16 +579,17 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
     default: break;
   }
 
-  /* one geometry: the colour, the bone, the joints and the figure's index as attributes */
+  now = null;
+  /* one geometry: the colour, the bone, the joints, the stuff and the figure's index as attributes */
   const parts = pieces.map((p) => {
     const g = p.g, tint = g.getAttribute('tint') as THREE.BufferAttribute | undefined;
     const n = g.getAttribute('position').count, c = new THREE.Color(p.color);
     if (!g.index) g.setIndex(Array.from({ length: n }, (_, i) => i));
     const col = new Float32Array(n * 3), bone = new Float32Array(n).fill(p.bone), fi = new Float32Array(n).fill(index);
-    const j1 = new Float32Array(n * 3), j2 = new Float32Array(n * 3);
+    const j1 = new Float32Array(n * 3), j2 = new Float32Array(n * 3), stuff = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) {
       col.set(tint ? [c.r * tint.getX(i), c.g * tint.getY(i), c.b * tint.getZ(i)] : [c.r, c.g, c.b], i * 3);
-      j1.set([p.j1.x, p.j1.y, p.j1.z], i * 3); j2.set([p.j2.x, p.j2.y, p.j2.z], i * 3);
+      j1.set([p.j1.x, p.j1.y, p.j1.z], i * 3); j2.set([p.j2.x, p.j2.y, p.j2.z], i * 3); stuff.set([p.stuff, p.fold, s], i * 3);
     }
     for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
     g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
@@ -581,6 +597,7 @@ function buildFigure(fig: Figure, index: number): THREE.BufferGeometry {
     g.setAttribute('aFig', new THREE.Float32BufferAttribute(fi, 1));
     g.setAttribute('aJ1', new THREE.Float32BufferAttribute(j1, 3));
     g.setAttribute('aJ2', new THREE.Float32BufferAttribute(j2, 3));
+    g.setAttribute('aStuff', new THREE.Float32BufferAttribute(stuff, 3));
     return g;
   });
   const merged = mergeGeometries(parts, false)!;
@@ -760,12 +777,20 @@ export function buildPeople(figures: Figure[]): BuiltPeople | null {
     material.onBeforeCompile = (shader) => {
       Object.assign(shader.uniforms, uniforms);
       shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', '#include <common>\n' + POSE_GLSL)
+        .replace('#include <common>', '#include <common>\n' + POSE_GLSL + CLOTH_VERTEX.pars)
         .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
           mat3 turnN = mat3(1.); vec3 posed = vec3(0.);
           if (distance(cameraPosition.xz, uPlace[int(aFig + .5)].xy) ${near ? '<' : '>='} ${NEAR.toFixed(1)}) posed = deform(position, turnN);
           objectNormal = turnN * objectNormal;`)
-        .replace('#include <begin_vertex>', 'vec3 transformed = posed;');
+        .replace('#include <begin_vertex>', 'vec3 transformed = posed; ' + CLOTH_VERTEX.main);
+      /* what each piece is made of (cloth.ts): the light figure far off has the shine of its stuff, not its folds */
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', '#include <common>\n' + clothPars(near))
+        .replace('#include <color_fragment>', '#include <color_fragment>\n' + clothColor(near, NEAR))
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + CLOTH_ROUGH)
+        .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n' + CLOTH_METAL)
+        .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + clothNormal(near))
+        .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + CLOTH_EDGE);
     };
     material.customProgramCacheKey = () => `room-people-${near ? 'near' : 'far'}`;
     return material;

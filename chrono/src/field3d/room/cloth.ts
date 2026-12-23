@@ -1,0 +1,133 @@
+/* BOARD L-34: what the people of a 1:1 scene are made of. A figure is one mesh and one draw; each of its pieces carries a mark of its
+   stuff, and one shader answers for all of them: wool with a nap and a pale edge, linen, polished leather, brass, gold thread, fur,
+   hair, skin. The folds lie where a sleeve bends, a coat is drawn in and a skirt hangs. They are a height in metres over the figure at
+   rest, so they go with the limb and never swim; they fade out before they are finer than a pixel, and before the light figure takes
+   over (people.ts, NEAR). */
+
+export const STUFF = { skin: 0, hair: 1, wool: 2, linen: 3, leather: 4, metal: 5, braid: 6, fur: 7, plain: 8, eye: 9 } as const;
+export type Stuff = (typeof STUFF)[keyof typeof STUFF];
+
+/** how a cloth lies: gathered at an elbow, at a knee, drawn in at the waist, hanging from it, falling from the shoulders, wound aslant */
+export const FOLD = { hat: 0, sleeve: 1, leg: 2, body: 3, skirt: 4, cloak: 5, toga: 6 } as const;
+export type Fold = (typeof FOLD)[keyof typeof FOLD];
+
+/** the colours that are only ever metal: silver thread, steel, brass and gilding, bronze */
+const BRAID = new Set([0xcfd0cc]), METAL = new Set([0x8c8f94, 0x8d9196, 0xb89a4c, 0xc9a24a, 0xc19a45, 0x9c8038, 0x8a6a34, 0xb08a4a]);
+const HIDE = new Set([0x1c1a18, 0x2a1f18]), WOOD = new Set([0x5a3a22, 0x6a4a2e]), PELT = new Set([0x2b211b, 0x32271f, 0x7a5c40]);
+const DARK = 0x24211f;
+
+/** what a piece is made of, by its colour and the limb it hangs on, where it does not say so itself: `low` for a shin or a foot, `head` for a hat */
+export function stuffOf(color: number, where: 'head' | 'low' | 'body', skin: number): Stuff {
+  if (color === skin) return STUFF.skin;
+  if (BRAID.has(color)) return STUFF.braid;
+  if (METAL.has(color)) return STUFF.metal;
+  if (HIDE.has(color) || (color === DARK && where !== 'head')) return STUFF.leather;
+  if (WOOD.has(color)) return STUFF.plain;
+  if (PELT.has(color)) return STUFF.fur;
+  /* what is nearly white is linen: shirts, cravats, breeches, head-cloths */
+  return ((color >> 16) + ((color >> 8) & 255) + (color & 255)) / 765 > 0.77 ? STUFF.linen : STUFF.wool;
+}
+
+/** roughness and metalness of each stuff, in the order of STUFF */
+const ROUGH = [0.6, 0.5, 0.94, 0.84, 0.34, 0.3, 0.46, 1, 0.74, 0.12], METALNESS = [0, 0, 0, 0, 0, 0.55, 0.5, 0, 0, 0];
+const table = (name: string, of: readonly number[]): string =>
+  `float ${name}(float s) { return ${of.map((v, i) => (i < of.length - 1 ? `s < ${i}.5 ? ${v.toFixed(2)} : ` : v.toFixed(2))).join('')}; }`;
+
+export const CLOTH_VERTEX = { pars: 'attribute vec3 aStuff; varying vec3 vRest; varying vec4 vCloth;', main: 'vRest = position / aStuff.z; vCloth = vec4(aStuff.xy, aFig, aStuff.z);' };
+
+/** vCloth: the stuff, how it lies (FOLD), the figure, its height over 1.7 m */
+export const clothPars = (near: boolean): string => /* glsl */ `
+varying vec3 vRest; varying vec4 vCloth;
+${table('clRough', ROUGH)}
+${table('clMetal', METALNESS)}
+float clNear = 0.;
+${near ? /* glsl */ `
+float clHash(vec3 p) { p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
+float clNoise(vec3 p) {
+  vec3 i = floor(p), f = p - i; f *= f * (3. - 2. * f);
+  return mix(mix(mix(clHash(i), clHash(i + vec3(1., 0., 0.)), f.x), mix(clHash(i + vec3(0., 1., 0.)), clHash(i + vec3(1., 1., 0.)), f.x), f.y),
+    mix(mix(clHash(i + vec3(0., 0., 1.)), clHash(i + vec3(1., 0., 1.)), f.x), mix(clHash(i + vec3(0., 1., 1.)), clHash(i + vec3(1.)), f.x), f.y), f.z);
+}
+/* folds gather in one place and are lost in the next, never a row of equal ones: counted once a pixel */
+float clSoft = 1.;
+float clBell(float x, float at, float w) { x = (x - at) / w; return exp(-x * x); }
+/* a fold: a round back and a narrow valley, 0 … 1 */
+float clFold(float x) { float s = sin(x); return sqrt(s * s + .03); }
+/* the height of the stuff over the body (m) at the point p of the figure at rest, 1.7 m tall; fine: how much of the nap a pixel still shows */
+float clHeight(vec3 p, float stuff, float lies, float fig, float fine) {
+  float h = 0., g = fig * 2.4;
+  if (stuff > 1.5 && stuff < 3.5) {
+    float k;
+    if (lies > .5 && lies < 1.5) {
+      /* a sleeve: gathered at the elbow, most on its inner side, and under the arm */
+      k = .22 + clBell(p.y, 1.085, .075) * (1. - 9. * clamp(p.z, -.05, .05)) + .5 * clBell(p.y, 1.31, .05);
+      h = .0058 * k * clFold(p.y * 58. + 2.1 * sin(p.x * 27. + p.y * 9. + g) + 1.7 * sin(p.z * 31. - p.y * 13. + g * 1.7));
+    } else if (lies > 1.5 && lies < 2.5) {
+      k = .16 + clBell(p.y, .5, .07) + .8 * clBell(p.y, .13, .08) + .55 * clBell(p.y, .86, .06);
+      h = .0046 * k * clFold(p.y * 50. + 1.9 * sin(p.x * 26. + p.y * 7. + g) + 2. * sin(p.z * 25. - p.y * 9. + g));
+    } else if (lies > 5.5) {
+      /* a toga is wound: long folds from the left shoulder down to the right */
+      h = .0062 * clFold(p.x * 30. + p.y * 24. + 1.6 * sin(p.y * 5. + g) + 1.2 * sin(p.z * 9. + p.x * 7.));
+    } else if (lies > 4.5) {
+      /* a cloak falls straight from the shoulders and opens below */
+      float a = atan(p.z, p.x);
+      h = .0075 * smoothstep(1.46, 1.1, p.y) * clFold(a * 6.5 + .7 * sin(p.y * 4. + g) + 1.2 * sin(a * 3. + g));
+    } else if (lies > 3.5) {
+      /* a skirt hangs: its folds run down and open towards the hem */
+      float a = atan(p.z, p.x);
+      h = .005 * smoothstep(1.02, .7, p.y) * clFold(a * 9. + 1.2 * sin(p.y * 6. + g) + 1.1 * sin(a * 4. + g));
+    } else if (lies > 2.5) {
+      /* the body: drawn in at the waist, pulled aslant from under the arms */
+      float side = abs(p.x);
+      k = .24 + .75 * clBell(p.y, 1.05, .045) + .9 * clBell(p.y, 1.27, .08) * smoothstep(.07, .15, side);
+      h = .0046 * k * clFold(p.y * 52. - side * 40. + 1.8 * sin(p.x * 15. + p.y * 8. + g) + 1.4 * sin(p.z * 21. + g));
+    } else h = .0014 * clFold(p.y * 48. + 2. * sin(p.x * 25. + g) + 1.5 * sin(p.z * 29.));
+    h *= clSoft;
+    if (fine > 0.) h += .00034 * fine * clNoise(p * vec3(210., 260., 210.) + fig);
+  } else if (stuff < .5) { if (fine > 0.) h = .00014 * fine * clNoise(p * 330.); }
+  else if (stuff < 1.5) { float a = atan(p.z, p.x); h = .0009 * clFold(a * 34. + 3. * sin(p.y * 26. + g) + 1.3 * sin(a * 9. + g)); }
+  else if (stuff < 4.5) h = .0022 * clBell(p.y, .13, .05) * clFold(p.y * 105. + 1.2 * sin(p.x * 40. + g) + 1.3 * sin(p.z * 30.)) + .0005 * clNoise(p * 60.);
+  else if (stuff > 5.5 && stuff < 6.5) { float a = atan(p.z, abs(p.x) - .2); h = .0011 * abs(sin(a * 36.)); }
+  else if (stuff > 6.5 && stuff < 7.5) h = .005 * clNoise(p * vec3(120., 46., 120.) + fig);
+  return h;
+}` : ''}
+`;
+
+/** after `<color_fragment>`: how near the figure is, and what the hollows and the nap do to its colour */
+export const clothColor = (near: boolean, NEAR: number): string => near ? /* glsl */ `
+{
+  float s = floor(vCloth.x + .5), px = length(fwidth(vRest));
+  clNear = 1. - smoothstep(${(NEAR * 0.6).toFixed(1)}, ${(NEAR * 0.97).toFixed(2)}, length(vViewPosition));
+  if (clNear > 0. && (s < 4.5 || (s > 5.5 && s < 7.5))) {
+    if (s > 1.5 && s < 3.5) clSoft = (s > 2.5 ? 1.15 : 1.) * (.3 + 1.1 * smoothstep(.25, .7, clNoise(vRest * vec3(11., 15., 11.) + vCloth.z * 2.4)));
+    float h = clHeight(vRest, s, floor(vCloth.y + .5), vCloth.z, 0.);
+    /* the hollow between two folds gives less light back; hair and fur are never of one tone */
+    float hollow = s < .5 ? 0. : s < 1.5 ? h / .0009 - .7 : s < 3.5 ? min(0., h / .0036 - .3) * smoothstep(.0002, .0012, h + .0006) : s > 6.5 ? h / .005 - .5 : 0.;
+    float mottle = s > 1.5 && s < 3.5 ? clNoise(vRest * 34. + vCloth.z) - .5 : 0.;
+    diffuseColor.rgb *= 1. + clNear * (.32 * hollow * (1. - smoothstep(.006, .02, px)) + .1 * mottle);
+  }
+}` : '';
+
+/** after `<normal_fragment_maps>`: the slope of that height, in metres on both sides, so that a fold is as deep near by as farther off */
+export const clothNormal = (near: boolean): string => near ? /* glsl */ `
+{
+  float s = floor(vCloth.x + .5), b = floor(vCloth.y + .5);
+  vec3 dx = dFdx(vRest), dy = dFdy(vRest), px3 = dFdx(-vViewPosition), py3 = dFdy(-vViewPosition);
+  if (clNear > 0. && (s < 4.5 || (s > 5.5 && s < 7.5))) {
+    float px = max(length(dx), length(dy));
+    float fine = 1. - smoothstep(.0012, .0026, px), h0 = clHeight(vRest, s, b, vCloth.z, fine);
+    vec2 dh = vec2(clHeight(vRest + dx, s, b, vCloth.z, fine), clHeight(vRest + dy, s, b, vCloth.z, fine)) - h0;
+    dh *= vCloth.w * clNear * (1. - smoothstep(.007, .02, px));
+    vec3 r1 = cross(py3, normal), r2 = cross(normal, px3);
+    float det = dot(px3, r1);
+    normal = normalize(abs(det) * normal - sign(det) * (dh.x * r1 + dh.y * r2));
+  }
+}` : '';
+
+export const CLOTH_ROUGH = 'roughnessFactor = clRough(floor(vCloth.x + .5));', CLOTH_METAL = 'metalnessFactor = clMetal(floor(vCloth.x + .5));';
+/** after `<lights_fragment_end>`: the nap of wool stands up at the edge of a sleeve and catches the light there */
+export const CLOTH_EDGE = /* glsl */ `
+if (vCloth.x > 1.5 && vCloth.x < 3.5) {
+  float edge = 1. - clamp(dot(normal, geometryViewDir), 0., 1.); edge *= edge * edge;
+  reflectedLight.indirectDiffuse += (vCloth.x < 2.5 ? .05 : .025) * edge * irradiance * RECIPROCAL_PI * (.4 + diffuseColor.rgb);
+}`;
