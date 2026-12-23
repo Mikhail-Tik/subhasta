@@ -61,7 +61,7 @@ export const GROUND_BUNDLES: Record<string, GroundBundle[]> = {
   ],
   /* lane R: the 1:1 scenes the film of the revolution opens on its globe (the scenes themselves belong to the immersion lane) */
   'revolution-1917': [
-    { id: 'road-to-revolution', title: 'Путь к революции', routes: ['dostoevsky-1866', 'marx-london', 'mendeleev-1869', 'yasnaya-polyana-1873', 'pskov-1917', 'petrograd-1917'] },
+    { id: 'road-to-revolution', title: 'Путь к революции', routes: ['dostoevsky-1866', 'marx-london', 'mendeleev-1869', 'yasnaya-polyana-1873', 'pskov-1917', 'finland-station-1917', 'petrograd-1917'] },
   ],
 };
 export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
@@ -99,6 +99,7 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
     { id: 'mendeleev-1869', title: 'Кабинет Менделеева', year: 1869, engine: 'room', secondary: true, place: 'Петербург', at: [59.9415, 30.2995] },
     { id: 'petrograd-1917', title: 'Петроград', year: 1917, engine: 'room', secondary: true, place: 'Петербург', at: [59.9464, 30.3964] },
     { id: 'pskov-1917', title: 'Отречение во Пскове', year: 1917, engine: 'room', secondary: true, place: 'Псков', at: [57.8128, 28.3498] },
+    { id: 'finland-station-1917', title: 'Финляндский вокзал', year: 1917, engine: 'room', secondary: true, place: 'Петроград', at: [59.9556, 30.3560] },
     { id: 'dostoevsky-1866', title: 'Петербург Достоевского', year: 1866, engine: 'room', secondary: true, place: 'Петербург', at: [59.92691, 30.31821] },
     { id: 'novgorod-1270', title: 'Новгород', year: 1270, engine: 'room', secondary: true, place: 'Великий Новгород', at: [58.51841, 31.284312] },
     { id: 'kyiv-988', title: 'Крещение Руси', year: 988, engine: 'room', secondary: true, place: 'Киев', at: [50.4592, 30.5253] },
@@ -122,6 +123,7 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
     { id: 'mendeleev-1869', title: 'Кабинет Менделеева', year: 1869, engine: 'room', secondary: true, place: 'Петербург', at: [59.9415, 30.2995] },
     { id: 'yasnaya-polyana-1873', title: 'Ясная Поляна', year: 1873, engine: 'room', secondary: true, place: 'Ясная Поляна', at: [54.072993, 37.530206] },
     { id: 'pskov-1917', title: 'Отречение во Пскове', year: 1917, engine: 'room', place: 'Псков', at: [57.8128, 28.3498] },
+    { id: 'finland-station-1917', title: 'Финляндский вокзал', year: 1917, engine: 'room', place: 'Петроград', at: [59.9556, 30.3560] },
     { id: 'petrograd-1917', title: 'Смольный', year: 1917, engine: 'room', place: 'Петроград', at: [59.9464, 30.3964] },
   ],
 };
