@@ -131,6 +131,17 @@ export const moscow1755: RoomScene = {
   ],
   fabric: {
     parts: fabric,
+    /* B-52: the town round the square, seen in a free flight from 60—100 m — low houses of wood and stone with their yards, and a
+       few parish churches over them (a type, not a portrait: their number and places ours; the gap below says so) */
+    features: [{ kind: 'skyline', id: 'moscow-1755', items: [
+      { type: 'town', bearing: [0, 360], distance: [70, 520], count: 150, seed: 1755, height: [5, 11] },
+      { type: 'town', bearing: [0, 360], distance: [520, 1500], count: 170, seed: 1756, height: [5, 12] },
+      { type: 'onion-church', bearing: 30, distance: 260, height: 30, width: 12, heads: 5, belfry: 26 },
+      { type: 'onion-church', bearing: 115, distance: 420, height: 24, width: 10, heads: 1, belfry: 20 },
+      { type: 'onion-church', bearing: 205, distance: 340, height: 27, width: 11, heads: 5, gilt: true, belfry: 24 },
+      { type: 'onion-church', bearing: 290, distance: 300, height: 22, width: 9, heads: 1, belfry: 18 },
+      { type: 'onion-church', bearing: 330, distance: 700, height: 26, width: 10, heads: 1 },
+    ] }],
     measure: ours('Мер здания Главной аптеки мы не нашли. Достоверно место — у Воскресенских ворот, где теперь стоит Исторический музей; зал, фасад и кровля — реконструкция.',
       'Место — по статье «Московский университет» (КЭС, с. 111); обмеров, планов и изображений здания 1755 года мы не читали.',
       at('kes', 'с. 111', 'S')),
@@ -358,5 +369,6 @@ export const moscow1755: RoomScene = {
     'Погода 26 апреля 1755 года в Москве не найдена.',
     'Неглинной у стен Кремля и моста через неё у Воскресенских ворот в сцене нет: источника о них для 1755 года мы не прочитали.',
     'Ломоносова в сцене нет: в день открытия он был в Петербурге.',
+    'Город вокруг площади, его дома и приходские церкви — реконструкция, тип, а не портрет: их число, места и высоты наши (B-52). Кремля в сцене нет: его вид от этой площади в 1755 году мы по источнику не сверяли.',
   ],
 };
