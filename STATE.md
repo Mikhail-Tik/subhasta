@@ -18,6 +18,30 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **F-4, step 3 (23 Dec 2026): things in the hand on a field — the ten things of Borodino lie on the ground, are looked at, taken
+  up, turned and used (BOARD F-4; codex-fable).** `ea54a78`, docs `a7e4181`. «Наблюдать → Взять в руки → Покрутить → Применить» works on
+  a ground as in a 1:1 scene.
+  **On the ground** (`field3d/things.ts`): the cartridge's `fieldThings` of the open ground are laid on the relief under the
+  light of the hour (their own turned faces lit as the works are, a thin gilt edge near the eye); a thing more than 260 m off
+  costs no draw call. The engine knows no thing by name; the shapes are read only by a ground that has things.
+  **Finding one:** a gilt ring where a thing lies (from 700 m; with its name from 60 m), and the row «Вещи в руки» in the
+  ground's panel. A touch on the ring, on the thing or on its name brings the eye to it by the commanded view's curve
+  (`lookFrom`: two metres short, looking down at it) and opens its card: two or three sentences, «В руки · E», the thing's
+  action («Примкнуть штык», «Открыть»), «Подробнее», «Источник» (the editions and pages of what it is and of where it lies,
+  the mark «реконструкция» and its ground). Esc or × puts it back and closes the card.
+  **In the hand** (`field3d/shared/hand.ts`, shared): the thing rises from its place to before the eye on a critically damped
+  spring, a drag turns it (the turn runs on and settles), the wheel or a pinch brings it nearer, it goes back by the same
+  spring; it is lit by the hand itself (the same at dawn and at noon), the world is dimmed behind it, it is drawn over the
+  picture, and it is fitted to the part of the picture its card leaves free — at the side on a wide screen, at the foot on a
+  phone. The walker stands still meanwhile. `shared/keys.ts`: E is the hand on a field too, and «Управление» says so.
+  **Data:** the French musket and the jäger rifle now lie on the dry bank by the bridge at Borodino village (checked in the
+  engine against the relief, the brooks and the roads).
+  `tests/hand.test.ts` (6), `tests/things.test.ts` (11). tsc, vitest 1448, pack, walk clean (first screen 1426 KB).
+  In a browser at 1920 and on a phone (390×844): each of the ten things is come to, its card opens, E or «В руки» takes it up,
+  a drag turns it, the action changes it and its card, Esc puts it back; no page errors.
+  **How another lane adds a thing:** a record in `data/research/v82/field_things_<ground>.json`, then
+  `python3 -I tools/gen_things_1812.py` (BOARD F-4, note). **Next:** F-23 (Moscow and the other grounds; the infantry kit after
+  B-47), F-24 (the Paris pilot).
 - **v160 — 23 Dec 2026: new things to take in the hand in five scenes of 1812, by Bourgogne, Labaume, Glinka and Ermolov (B-45, B-46).**
   Code `82bed4f`…`076569a`, docs `eaecaf2`. **Poklonnaya:** a drum of the Guard («Un roulement de tous les tambours de la Garde…
   C'est le signal d'entrer en ville. Il était trois heures», Mémoires du sergent Bourgogne, 6e éd., Hachette 1910, p. 14) and a
