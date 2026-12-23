@@ -2755,7 +2755,8 @@
 - accept: три прежние находки снова на глобусе, три новые остаются; `kept.test.ts` зелёный. Пока он красный, код в `main` не сливается (ждёт L-37).
 
 ### D-32 P1 Плитки рельефа уровня 6 вокруг семи новых мест пролога и эпилога (N-40, N-43)
-- status: claimed
+- status: done · `5c699dbf` (сборка `e4929767`): семь мест в `places-epoch.json`, 24 плитки уровня 5 и 38 уровня 6; ветки N-40…N-43
+  можно перебазировать
 - owner: Claude · поток «Скорость и код» · 2026-12-23 UTC
 - branch: `claude/D-32-relief`
 - files: `data/globe/places-epoch.json` (пять строк ниже); плитки `docs/img/relief/globe/fine/6/*` и `docs/img/relief/globe/fine.json`

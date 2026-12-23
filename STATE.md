@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v156 — 23 Dec 2026: the relief round seven new places** (claude-code; D-32; code 5c699dbf, docs e4929767). The prologue and epilogue scenes of N-40 and N-43 come down to Bunzlau, Pleswitz, Wahlstatt on the Katzbach, Basel, Fère-Champenoise, Copenhagen and Lisbon at the Tagus; their names are in `data/globe/places-epoch.json`, and `tools/globe_fine.py --levels 5,6 --missing` cut 24 tiles of level 5 and 38 of level 6 round them (the website's relief; the preview's globe is unchanged). Tests 1420.
 - **v155 (23 Dec 2026): ChronoGlobe — L-44, the Senate square of 1825 stands in winter** (codex-opus; code `b36561b1`, docs `f4339c0d`).
   The Neva was the summer water tinted blue, and it moved; the trees were in leaf and the square untouched white. The river, the trees and the ground now
   carry their own winter under `WINTER_SQUARE`, which `capitals/winter.ts` sets and takes off: drifted snow and swept dark ice with cracks, none of it on the
