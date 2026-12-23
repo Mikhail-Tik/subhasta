@@ -472,7 +472,7 @@ export const maloyaroslavets1812: RoomScene = {
     ...([[7.4, 8.4, -8.8], [-5.4, 7.6, -9.4]] as [number, number, number][]).map(([x, z, z1], k) => ({
       id: `carrier-${k + 1}`, space: 'gate', dress: 'guard-horse-gunner-1812' as const, pose: 'walk' as const, at: [x, z] as [number, number],
       path: [[x, z1]] as [number, number][], turn: 0, height: 1.72,
-      note: ours('Подносят заряды к орудиям.', GUNNER + 'Наше допущение.', GUNNER_AT()) })),
+      note: ours(k ? 'Второй канонир спешит с зарядом к орудиям у заставы.' : 'Канонир несёт заряд от повозки к орудиям.', GUNNER + 'Наше допущение.', GUNNER_AT()) })),
   ],
   gaps: [
     'Кутузов — по портрету эпохи и запискам К. Ф. Толя (см. «Облик +»). Генералы штаба, Козен, канониры и солдаты — фигуры эпохи, не портреты: лица у всех разные и ни с кого не списаны.',

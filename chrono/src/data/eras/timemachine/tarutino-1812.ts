@@ -431,7 +431,7 @@ export const tarutino1812: RoomScene = {
       note: ours(OFFICER_WHO[i]!, GENERAL + 'Кто был среди «окружавших его», источник не называет; чем занят каждый — наше допущение. Слова Кутузова — Михайловский-Данилевский, ч. 3, с. 77.', GENERAL_AT(), MD('77')) })),
     ...([[6.4, 3.2], [6.4, 13.4]] as [number, number][]).map(([x, z], i) => ({
       id: `sentry-${i + 1}`, space: 'street', dress: 'grenadier-1812' as const, pose: 'stand' as const, at: [x, z] as [number, number], turn: 270 + (i ? 6 : -4), height: 1.76,
-      note: ours('Часовые у избы главнокомандующего.', SOLDIER + 'Часовые у дверей фельдмаршала — у Михайловского-Данилевского (ч. 3, с. 127); их места наши.', SOLDIER_AT(), MD('127')) })),
+      note: ours(i ? 'Часовой у избы главнокомандующего смотрит вдоль улицы на лагерь.' : 'Часовой у дверей избы главнокомандующего: к Кутузову ждут французского посла.', SOLDIER + 'Часовые у дверей фельдмаршала — у Михайловского-Данилевского (ч. 3, с. 127); их места наши.', SOLDIER_AT(), MD('127')) })),
     /* the militia at the fire with the kettle */
     { id: 'cook', space: 'street', dress: 'militia-1812', pose: 'work', at: [FIRE.x + 1.0, FIRE.z - 0.5], turn: facing([FIRE.x + 1.0, FIRE.z - 0.5], [FIRE.x, FIRE.z]), height: 1.7, palette: KAFTAN,
       note: ours('Ополченец мешает кашу с мясом в солдатском котле.', MILITIA, MILITIA_AT(), MD('77')) },
