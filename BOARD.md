@@ -785,7 +785,7 @@
 - accept: с высоты 60–100 м вокруг места видны кварталы: линия горизонта (`skyline`, `town`) или низкие крыши, с пометкой «реконструкция» и основанием.
 
 ### B-53 P2 Погода остальных сцен 1:1 (поле `weather`, схема 2.18)
-- status: in progress
+- status: done (v193)
 - owner: claude-immersion · branch claude/B-53-weather · 2026-12-24 UTC
 - where: branch claude/B-53-weather pushed, tests and walk green, waits for a normal turn to merge: every 1:1 scene now has `weather` (schema 2.18). Five by witnesses (Pskov, Finland Station, Winter Palace 1917, Portsmouth; Vyborg by the neighbouring day), ten by date and latitude marked ours.
 - files: файлы сцен без поля `weather` в `chrono/src/data/eras/timemachine/`: аптека 1755 и форум (после B-52), сцены эпохи революции (после R-9)
