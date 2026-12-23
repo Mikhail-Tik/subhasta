@@ -1042,6 +1042,25 @@
   ]
  },
  {
+  "id": "garin-mikhailovsky",
+  "name": "Николай Георгиевич Гарин-Михайловский, инженер-путеец и писатель",
+  "short": "Н. Г. Гарин-Михайловский",
+  "side": "civil",
+  "role": "Голос эпохи: «Гарин-Михайловский: «Это уж не Сибирь»».",
+  "roleProvenance": {
+   "sourceId": "garin-korea-1949",
+   "citationDetail": "с. 73",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "garin-korea-1949",
+    "citationDetail": "с. 73",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
   "id": "georgy-lvov",
   "name": "Георгий Евгеньевич Львов",
   "short": "Князь Г. Е. Львов",
@@ -3313,6 +3332,26 @@
    }
   ],
   "nameOriginal": "John Reed"
+ },
+ {
+  "id": "richardson-wright",
+  "name": "Ричардсон Литтл Райт, американский журналист, соавтор Бассетта Дигби по книге о Сибири",
+  "short": "Ричардсон Райт",
+  "side": "civil",
+  "role": "Голос эпохи: «Омск: гора американских жаток на берегу Иртыша».",
+  "roleProvenance": {
+   "sourceId": "wright-digby-1913",
+   "citationDetail": "p. 10; Перевод редакции",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "wright-digby-1913",
+    "citationDetail": "p. 10; Перевод редакции",
+    "certainty": "V"
+   }
+  ],
+  "nameOriginal": "Richardson L. Wright"
  },
  {
   "id": "rodzianko",
