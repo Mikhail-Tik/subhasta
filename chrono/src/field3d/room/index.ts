@@ -136,7 +136,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   scene.add(hemi, sun, sun.target, fire, lamp, handLight, handLight.target, handRim, handRim.target);
   /* what stands beyond the panes, in the season of the scene's date */
   const year = seasonOf(data.date, data.lat);
-  const fabric = buildFabric(data.fabric, true, data.view ?? 'city', { autumn: year.season === 'autumn' ? year.k : 0, bare: year.season === 'bare', snow: winter, open: !!data.groves?.length });
+  const fabric = buildFabric(data.fabric, true, data.view ?? 'city', { autumn: year.season === 'autumn' ? year.k : 0, bare: year.season === 'bare', snow: winter, open: !!data.groves?.length }, data);
   scene.add(fabric.group);
   /* 2.6: water, trees, the streets' things, roads, smoke — one draw a class, seen from the yard and through the windows */
   const outdoors = buildOutdoors(data);

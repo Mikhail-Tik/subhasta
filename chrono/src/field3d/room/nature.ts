@@ -13,11 +13,13 @@ import { buildStars } from '../shared/stars';
 import { clock, FAIR } from './atmosphere';
 import { buildTurf } from './land';
 import { LEAF_CUT_GLSL, leafSheet, onSheet, type Tile } from './leaves';
-import type { Grove, RoomScene, Tree } from '../../types/sandbox';
+import type { FabricPart, Grove, RoomScene, Tree, Water } from '../../types/sandbox';
 import { buildOpenFires, buildSmoke } from './smoke';
 import { buildClutter, buildRoads } from './streets';
+import { moundAt } from './land';
+import { bendsOf } from './shore';
 import { buildWater, surfaced } from './water';
-import { GUST_GLSL, rng, seedOf, wh, windOf } from './wind';
+import { GUST_GLSL, rng, seedOf, smooth, wh, windOf } from './wind';
 
 export { buildOpenFires, buildSmoke } from './smoke';
 export { buildWater, foamAt, shoreDistance, surfaced } from './water';
@@ -532,14 +534,33 @@ export interface BuiltGroves {
 /** One instanced draw a kind of tree: the shape built once, the instances placed, turned, scaled and tinted; the wind sways the
  *  crowns in the vertex shader (a function of the clock and of the tree's place, so a gust travels through a wood); autumn turns
  *  the leaves tree by tree. */
-export function buildGroves(groves: Grove[], seedScene: string, at: { date?: string; lat?: number } = {}): BuiltGroves | null {
+/** a tree on a hill stands on the hill's own slope, whatever level its grove was given (one level for a whole hillside) */
+const uphill = (parts: readonly FabricPart[]) => (p: Placed): Placed => {
+  const hills = parts.filter((h) => h.kind === 'mound' && !h.turn && Math.min(h.size[0], h.size[2]) > 60);
+  const on = Math.max(...hills.map((h) => moundAt(h, p.x, p.z) ?? -Infinity), -Infinity);
+  if (on === -Infinity) return p;
+  const level = parts.filter((b) => b.kind === 'box' && !b.turn && (b.material === 'grass' || b.material === 'earth') && Math.abs(p.x - b.at[0]) <= b.size[0] / 2 && Math.abs(p.z - b.at[2]) <= b.size[2] / 2).map((b) => b.at[1] + b.size[1]);
+  return { ...p, y: Math.max(on, ...level) };
+};
+/** the trees on the banks of a stream that winds go with their bank, less and less up to forty metres from it */
+const banked = (water: Water[], bends: ReadonlyMap<string, (along: number) => number>) => (p: Placed): Placed => {
+  for (const w of water) {
+    const bend = bends.get(w.id), [x0, x1, z0, z1] = w.bounds, flat = x1 - x0 > z1 - z0;
+    if (!bend) continue;
+    const d = Math.hypot(Math.max(x0 - p.x, 0, p.x - x1), Math.max(z0 - p.z, 0, p.z - z1)), k = 1 - smooth(12, 40, d);
+    if (k > 0) return flat ? { ...p, z: p.z + k * bend(p.x) } : { ...p, x: p.x + k * bend(p.z) };
+  }
+  return p;
+};
+
+export function buildGroves(groves: Grove[], seedScene: string, at: { date?: string; lat?: number } = {}, moved: (p: Placed) => Placed = (p) => p): BuiltGroves | null {
   if (!groves.length) return null;
   const { season, k: autumn, month } = seasonOf(at.date ?? '2000-06-21', at.lat ?? 50);
   const wind = windOf(seedScene), base = seedOf(seedScene);
   const byKind = new Map<Tree, Placed[]>();
   groves.forEach((g, i) => {
     const list = byKind.get(g.tree) ?? [];
-    list.push(...placeGrove(g, (base + Math.imul(i + 1, 0x9e3779b1)) >>> 0));
+    list.push(...placeGrove(g, (base + Math.imul(i + 1, 0x9e3779b1)) >>> 0).map(moved));
     byKind.set(g.tree, list);
   });
   const group = new THREE.Group();
@@ -686,8 +707,8 @@ function buildNight(data: RoomScene) {
 /** The water, the trees, the streets' things, the roads and the smoke of a scene, as one group; null when it has none. */
 export function buildOutdoors(data: RoomScene): Outdoors | null {
   const wind = windOf(data.id);
-  const water = buildWater(surfaced(data.water ?? [], data.fabric), wind);
-  const groves = buildGroves(data.groves ?? [], data.id, { date: data.date, lat: data.lat });
+  const bends = bendsOf(data), water = buildWater(surfaced(data.water ?? [], data.fabric), wind, bends);
+  const groves = buildGroves(data.groves ?? [], data.id, { date: data.date, lat: data.lat }, ((bank, hill) => (p: Placed) => hill(bank(p)))(banked(data.water ?? [], bends), uphill(data.fabric?.parts ?? [])));
   const clutter = buildClutter(data.clutter ?? []);
   const roads = buildRoads(data.roads ?? []);
   const fires = buildOpenFires(data.clutter ?? [], clutter?.group ?? null);

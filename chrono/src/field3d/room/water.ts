@@ -88,7 +88,8 @@ export function surfaced(water: Water[], fabric?: Fabric): LaidWater[] {
     for (const p of fabric?.parts ?? []) {
       if (p.kind !== 'box' || p.turn || !LAND.has(p.material) || Math.abs(x - p.at[0]) > p.size[0] / 2 || Math.abs(z - p.at[2]) > p.size[2] / 2) continue;
       const y = p.at[1] + p.size[1];
-      if (y > w.level - 0.02 && y < w.level + 0.25) top = Math.max(top, y);
+      /* (or a few fingers over it, as the Sorot and its lakes are given; a basin that stands higher keeps its walls) */
+      if (y > w.level - (w.kind === 'river' || w.kind === 'pond' ? 0.06 : 0.02) && y < w.level + 0.25) top = Math.max(top, y);
     }
     return top > -Infinity ? { ...w, level: Math.max(w.level, top + 0.03), laid: true } : w;
   });
@@ -102,23 +103,39 @@ export const mirrorShare = (d: number, h: number, wide: number): number => {
   return h < 0.05 ? 0 : 1 - smooth(near, near * 1.8, d);
 };
 
+/** Where another water of the same level comes in at one of the sides there is no bank: the side (0 n, 1 s, 2 e, 3 w; −1 none) and the
+ *  mouth's two ends along it. */
+export function mouthOf(w: Water, all: readonly Water[]): [number, number, number] {
+  const [x0, x1, z0, z1] = w.bounds;
+  for (const o of all) {
+    if (o === w || Math.abs(o.level - w.level) > 0.05) continue;
+    const [a0, a1, b0, b1] = o.bounds, u0 = Math.max(x0, a0), u1 = Math.min(x1, a1), v0 = Math.max(z0, b0), v1 = Math.min(z1, b1), side = (w.shores ?? []).find((s) =>
+      (s === 'n' ? Math.abs(b1 - z0) < 0.5 && u1 > u0 : s === 's' ? Math.abs(b0 - z1) < 0.5 && u1 > u0 : s === 'e' ? Math.abs(a0 - x1) < 0.5 && v1 > v0 : Math.abs(a1 - x0) < 0.5 && v1 > v0));
+    if (side) return side === 'n' || side === 's' ? [side === 'n' ? 0 : 1, u0, u1] : [side === 'e' ? 2 : 3, v0, v1];
+  }
+  return [-1, 0, 0];
+}
+
 /** All the water of a scene as one mesh: each rectangle a grid (fine enough for the fog and the varyings), its own bounds, shores,
  *  current and colour carried in attributes. */
-export function buildWater(water: LaidWater[], wind: [number, number] = [1, 0]): BuiltWater | null {
+export function buildWater(water: LaidWater[], wind: [number, number] = [1, 0], bends: ReadonlyMap<string, (along: number) => number> = new Map()): BuiltWater | null {
   if (!water.length) return null;
-  const pos: number[] = [], box: number[] = [], shore: number[] = [], flow: number[] = [], tint: number[] = [], kind: number[] = [], laid: number[] = [];
+  const pos: number[] = [], box: number[] = [], shore: number[] = [], flow: number[] = [], tint: number[] = [], kind: number[] = [], laid: number[] = [], line: number[] = [], mouth: number[] = [];
   const index: number[] = [];
   for (const w of water) {
     const [minX, maxX, minZ, maxZ] = w.bounds;
-    const nx = Math.max(1, Math.min(32, Math.ceil((maxX - minX) / 16))), nz = Math.max(1, Math.min(32, Math.ceil((maxZ - minZ) / 16)));
+    /* a stream that winds (shore.ts bendsOf) has a joint every few metres of its length */
+    const bend = bends.get(w.id), flat = maxX - minX > maxZ - minZ, cells = (long: number, on: boolean): number => (bend && on ? Math.ceil(long / 5) : Math.max(1, Math.min(32, Math.ceil(long / 16))));
+    const nx = cells(maxX - minX, flat), nz = cells(maxZ - minZ, !flat);
     const [fx, fz, sp] = flowOf(w);
     /* still water ripples down the wind */
     const dir = sp > 0 ? [fx, fz] : wind;
     const c = new THREE.Color(w.tint ?? WATER_TINT[w.kind]);
     const sh = ['n', 's', 'e', 'w'].map((s) => (w.shores ?? []).includes(s as 'n') ? 1 : 0);
-    const base = pos.length / 3;
+    const open = mouthOf(w, water), base = pos.length / 3;
     for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) {
-      pos.push(minX + ((maxX - minX) * i) / nx, w.level, minZ + ((maxZ - minZ) * j) / nz);
+      const x = minX + ((maxX - minX) * i) / nx, z = minZ + ((maxZ - minZ) * j) / nz;
+      pos.push(x + (bend && !flat ? bend(z) : 0), w.level, z + (bend && flat ? bend(x) : 0)); line.push(x, z); mouth.push(...open);
       box.push(minX, maxX, minZ, maxZ);
       shore.push(...sh);
       flow.push(dir[0]!, dir[1]!, sp);
@@ -138,6 +155,8 @@ export function buildWater(water: LaidWater[], wind: [number, number] = [1, 0]):
   g.setAttribute('aTint', new THREE.Float32BufferAttribute(tint, 3));
   g.setAttribute('aKind', new THREE.Float32BufferAttribute(kind, 1));
   g.setAttribute('aLaid', new THREE.Float32BufferAttribute(laid, 1));
+  g.setAttribute('aLine', new THREE.Float32BufferAttribute(line, 2));
+  g.setAttribute('aMouth', new THREE.Float32BufferAttribute(mouth, 3));
   g.setIndex(index);
   g.computeBoundingSphere();
   const uniforms = THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {
@@ -146,13 +165,15 @@ export function buildWater(water: LaidWater[], wind: [number, number] = [1, 0]):
     uMirror: { value: null }, uMirrorM: { value: new THREE.Matrix4() }, uMirrorK: { value: 0 }, uLevel: { value: 0 }, uMirrorPx: { value: new THREE.Vector2(1, 1) },
   }]) as Record<string, THREE.IUniform>;
   const material = new THREE.ShaderMaterial({
-    uniforms, transparent: true, depthWrite: true, fog: true, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2,
+    uniforms, transparent: true, depthWrite: true, fog: true,
+    /* only a stream that lies on the turf, a finger's breadth over it, must be drawn before it; a river in its bed would run over its low banks */
+    polygonOffset: water.some((w) => w.laid), polygonOffsetFactor: -1, polygonOffsetUnits: -2,
     vertexShader: /* glsl */ `
-      attribute vec4 aBox; attribute vec4 aShore; attribute vec3 aFlow; attribute vec3 aTint; attribute float aKind; attribute float aLaid; uniform mat4 uMirrorM; varying float vLaid;
+      attribute vec4 aBox; attribute vec4 aShore; attribute vec3 aFlow; attribute vec3 aTint; attribute float aKind; attribute float aLaid; attribute vec2 aLine; attribute vec3 aMouth; uniform mat4 uMirrorM; varying float vLaid; varying vec2 vLine; varying vec3 vMouth;
       varying vec4 vBox; varying vec4 vShore; varying vec3 vFlow; varying vec3 vTint; varying float vKind; varying vec3 vWorld; varying vec4 vMirror; varying float vP11;
       #include <fog_pars_vertex>
       void main(){
-        vBox = aBox; vShore = aShore; vFlow = aFlow; vTint = aTint; vKind = aKind; vLaid = aLaid;
+        vBox = aBox; vShore = aShore; vFlow = aFlow; vTint = aTint; vKind = aKind; vLaid = aLaid; vLine = aLine; vMouth = aMouth;
         vec4 w = modelMatrix * vec4(position, 1.); vWorld = w.xyz; vMirror = uMirrorM * w; vP11 = projectionMatrix[1][1];
         vec4 mvPosition = viewMatrix * w;
         gl_Position = projectionMatrix * mvPosition;
@@ -160,7 +181,7 @@ export function buildWater(water: LaidWater[], wind: [number, number] = [1, 0]):
       }`,
     fragmentShader: /* glsl */ `
       uniform float uT, uSunK, uDay, uMirrorK, uLevel; uniform vec3 uTop, uHorizon, uSun; uniform vec4 uMoon; uniform sampler2D uMirror; uniform vec2 uMirrorPx;
-      varying vec4 vBox; varying vec4 vShore; varying vec3 vFlow; varying vec3 vTint; varying float vKind; varying float vLaid; varying vec3 vWorld; varying vec4 vMirror; varying float vP11;
+      varying vec4 vBox; varying vec4 vShore; varying vec3 vFlow; varying vec3 vTint; varying float vKind; varying float vLaid; varying vec2 vLine; varying vec3 vMouth; varying vec3 vWorld; varying vec4 vMirror; varying float vP11;
       #include <fog_pars_fragment>
       ${SURFACE_GLSL}
       ${NOISE_GLSL}
@@ -187,7 +208,10 @@ export function buildWater(water: LaidWater[], wind: [number, number] = [1, 0]):
         vec3 toEye = cameraPosition - vWorld; float dist = length(toEye); vec3 V = toEye / dist;
         int ki = int(vKind + .5);
         vec2 p = vWorld.xz, dir = normalize(vFlow.xy); vec3 flow = vec3(dir, vFlow.z);
-        float d = shoreDist(p, vBox, vShore);
+        /* how far the land is, measured in the rectangle as it was before the stream was bent */
+        vec4 banks = vShore; float mAt = vMouth.x < 1.5 ? vLine.x : vLine.y;
+        if (vMouth.x > -.5 && mAt > vMouth.y && mAt < vMouth.z) banks *= 1. - vec4(equal(vec4(0., 1., 2., 3.), vec4(floor(vMouth.x + .5))));
+        float d = shoreDist(vLine, vBox, banks);
         /* no ruled lines on the land: a pond is round-cornered and lobed, a stream's bank wanders */
         if (vLaid > .5) {
           vec2 half2 = .5 * vec2(vBox.y - vBox.x, vBox.w - vBox.z), c = p - .5 * vec2(vBox.x + vBox.y, vBox.z + vBox.w); float small = min(half2.x, half2.y);
@@ -231,7 +255,7 @@ export function buildWater(water: LaidWater[], wind: [number, number] = [1, 0]):
           vec3 silt = vec3(.074, .055, .031) * (.8 + .35 * wn(p * 3.7)) * (.1 + .9 * uDay) * (.55 + .45 * sunUp);
           col = mix(col, silt + refl * .035, wetSilt * .95);
         }
-        float foam = foamAt(p, d, flow, uT) * (ki == 3 ? 1. : ki == 0 ? .42 : .15);
+        float foam = foamAt(p, d, flow, uT) * (ki == 3 ? 1. : (ki == 0 ? .42 : .15) * (1. - smoothstep(20., 80., dist)));
         col = mix(col, vec3(.84, .87, .86) * (.1 + .9 * uDay), foam * .8);
         /* mud hides the turf under it and thins out into the grass over a hand's breadth */
         float cover = max(max(mix(.72, .98, smoothstep(0., 1.8, d)), foam), bank);

@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import { dryness } from '../../core/season';
 import type { Fabric, FabricPart, Material, Road, RoomScene } from '../../types/sandbox';
+import { bendsOf, sheet } from './shore';
 
 type V3 = [number, number, number];
 
@@ -131,11 +132,15 @@ export function planOf(data: RoomScene, geometries: ReadonlyMap<Material, THREE.
   }
   if (g !== turf) g.dispose();
   const spots = [...data.items.map((i) => [i.at[0], i.at[2]] as const), ...(data.clutter ?? []).flatMap((s) => s.at.map((a) => [a[0], a[1]] as const))];
+  const bends = bendsOf(data);
   for (let j = 0; j < nz; j++) for (let k = 0; k < nx; k++) {
     const c = j * nx + k, y = plan.top[c]!, x = plan.x0 + (k + 0.5) * cell, z = plan.z0 + (j + 0.5) * cell;
     if (Number.isNaN(y)) continue;
     if ((data.roads ?? []).some((r) => Math.abs((r.y ?? 0) - y) < 0.6 && nearLine(r.line, x, z) < r.width / 2 + (r.surface === 'dirt' && !r.kerbs ? -0.3 : 0.15))
-      || (data.water ?? []).some((w) => w.level > y - 0.15 && x > w.bounds[0] - 0.4 && x < w.bounds[1] + 0.4 && z > w.bounds[2] - 0.4 && z < w.bounds[3] + 0.4 && !(w.kind === 'pond' && offCorner(w.bounds, x, z)))
+      || (data.water ?? []).some((w) => {
+        const bend = bends.get(w.id), flat = w.bounds[1] - w.bounds[0] > w.bounds[3] - w.bounds[2], u = x - (bend && !flat ? bend(z) : 0), v = z - (bend && flat ? bend(x) : 0);
+        return w.level > y - 0.15 && u > w.bounds[0] - 0.4 && u < w.bounds[1] + 0.4 && v > w.bounds[2] - 0.4 && v < w.bounds[3] + 0.4 && !(w.kind === 'pond' && offCorner(w.bounds, x, z));
+      })
       || spots.some(([sx, sz]) => Math.abs(sx - x) < 0.45 && Math.abs(sz - z) < 0.45)) plan.top[c] = NaN;
     else plan.turf += cell * cell;
   }
@@ -266,16 +271,6 @@ export function apronOf(parts: readonly FabricPart[], proxy?: number): { materia
   });
   const count = pos.length / 3;
   return { material: base.material as 'grass' | 'earth', geometry: sheet(pos, Array.from({ length: count * 3 }, (_, i) => (i % 3 === 1 ? 1 : 0))) };
-}
-
-/** ground of one plain colour, ready to join the parts of its material */
-function sheet(pos: number[], normal: number[]): THREE.BufferGeometry {
-  const geometry = new THREE.BufferGeometry(), count = pos.length / 3;
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normal, 3));
-  geometry.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(count * 3).fill(1), 3));
-  geometry.setAttribute('glow', new THREE.Float32BufferAttribute(new Float32Array(count), 1));
-  return geometry;
 }
 
 /** The height of a mound's ground at a place (the rings of moundGeometry, fabric.ts), or null beyond its foot. */

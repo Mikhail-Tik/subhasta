@@ -7,7 +7,7 @@
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import type { Fabric, FabricPart, Material } from '../../types/sandbox';
+import type { Fabric, FabricPart, Material, RoomScene } from '../../types/sandbox';
 import { RELIEF, TILE } from './textures';
 import { expandArchitecture, LIT_GLOW, type Piece } from './architecture';
 import { separateTops } from './layers';
@@ -17,6 +17,8 @@ import { buildCountry, takeLand } from './country';
 import { buildSkyfire, takeFires } from './skyfire';
 import { FAIR } from './atmosphere';
 import { VIEW_GLSL, VIEW_KIND, viewSeason, type ViewKind, type ViewSeason } from './windowview';
+import { shoresOf, undercut } from './shore';
+import { surfaced } from './water';
 import { apronOf, brimsOf, notePlan, plateauGeometry, straw, SWARD_GLSL, TRODDEN_GLSL } from './land';
 
 /** Colour, roughness and metalness of each material, read as 18th–19th-century surfaces: lime plaster, red brick, larch, iron. */
@@ -330,11 +332,11 @@ const GROUND_MAP = /* glsl */ `
 #endif`;
 
 /** One mesh a material. The glow attribute lifts the emissive of a pane by the sky's light and of a furnace's mouth by its fire. */
-export function buildFabric(fabric: Fabric, shadows: boolean, view: ViewKind = 'city', season: ViewSeason = { autumn: 0, bare: false, snow: false }): BuiltFabric {
+export function buildFabric(fabric: Fabric, shadows: boolean, view: ViewKind = 'city', season: ViewSeason = { autumn: 0, bare: false, snow: false }, scene?: Pick<RoomScene, 'water' | 'people' | 'items' | 'clutter'>): BuiltFabric {
   const group = new THREE.Group();
   group.name = 'Здание';
   const byMaterial = new Map<Material, THREE.BufferGeometry[]>();
-  for (const part of expandArchitecture(separateTops(fabric.parts))) {
+  for (const part of expandArchitecture(separateTops(undercut(fabric.parts, isLand)))) {
     const list = byMaterial.get(part.material) ?? [];
     list.push(partGeometry(part));
     byMaterial.set(part.material, list);
@@ -352,7 +354,7 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: ViewKind = '
   /* the ground goes on beyond the scene's own sheet of it */
   const proxies = (fabric.features ?? []).flatMap((f) => ('proxy' in f && typeof f.proxy === 'number' ? [f.proxy] : []));
   const apron = apronOf(fabric.parts, proxies.length ? Math.min(...proxies) : undefined);
-  for (const more of [...(apron ? [apron] : []), ...brimsOf(fabric.parts)]) { boxUv(more.geometry, TILE[more.material] ?? 1); byMaterial.get(more.material)!.push(more.geometry); }
+  for (const more of [...(apron ? [apron] : []), ...brimsOf(fabric.parts), ...(built?.groups.length ? [] : shoresOf(fabric.parts, { ...scene, water: surfaced(scene?.water ?? [], fabric) }))]) { boxUv(more.geometry, TILE[more.material] ?? 1); byMaterial.get(more.material)!.push(more.geometry); }
   const uniforms = {
     uSky: { value: 1 }, uFire: { value: 0 }, uSkyTop: { value: new THREE.Color(0x9aa9b4) }, uSkyLow: { value: new THREE.Color(0xc9cdd0) }, uSkyAnti: { value: new THREE.Color(0xc9cdd0) },
     uViewKind: { value: VIEW_KIND[view] }, uSeason: { value: viewSeason(season) }, uClear: { value: season.open ? 1 : 0 }, uViewSun: { value: new THREE.Vector3(0.3, 0.6, 0.4) }, uViewTime: { value: 0 }, uViewCover: { value: FAIR }, uInside: { value: 1 }, uTime: { value: 0 }, uHaze: { value: new THREE.Color(0x9aa9b4) },
