@@ -133,12 +133,36 @@ body:has(.cg-lesson){--ls-min:max(10.4rem,150px)}
 .cg-att-blank.cg-att-blank-on{display:grid}
 @media (prefers-reduced-motion:reduce){.cg-att-trail{display:none!important}}
 
-/* ── a narrow screen (board U-6 will make it a finger's) ── */
+/* ── the card's fold: on a wide screen the card is short enough, the fold shows on a tablet and a phone (U-6) ── */
+.cg-ls-card{position:relative}
+.cg-ls-fold{display:none;position:absolute;right:0;top:-.15rem;appearance:none;margin:0;padding:0;width:2.2rem;height:2.2rem;border:1px solid var(--hair);border-radius:50%;
+  background:rgba(9,12,18,.55);color:var(--parchment);font:500 1rem/1 var(--sans);cursor:pointer}
+.cg-ls-folded .cg-ls-say,.cg-ls-folded .cg-ls-looks,.cg-ls-folded .cg-ls-note{display:none}
+
+/* ── a narrow screen: a tablet, an interactive board's half, a phone (U-6) ── */
 @media (max-width:1100px){
   .cg-ls{grid-template-columns:minmax(0,1fr);grid-template-areas:"card" "strip" "tools";padding-left:1rem;padding-right:1rem;row-gap:.5rem}
   .cg-ls-strip{max-width:none;justify-self:stretch}
-  .cg-ls-tools{justify-self:stretch;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}
-  :root{--ls-min:max(13rem,196px)}
+  .cg-ls-tools{justify-self:stretch;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  .cg-ls-tools::-webkit-scrollbar{display:none}
+  .cg-ls-fold{display:block}
+  .cg-ls-kick,.cg-ls-title{padding-right:2.8rem}
+  :root{--ls-min:max(9rem,132px)}
+}
+/* a phone: the stops scroll under the finger with the current one in the middle; the route's name is in the list of stops */
+@media (max-width:600px){
+  .cg-ls{padding-left:.75rem;padding-right:.75rem;row-gap:.4rem}
+  .cg-ls-route{display:none}
+  .cg-ls-title{font-size:max(1.25rem,18px)}
+  .cg-ls-say{font-size:max(.95rem,14px)}
+  .cg-ls-clock{display:none}
+}
+/* a finger: every button of the band at least 44 px high, the stops and details as tall as a fingertip; with the pointer or the
+   spotlight on, the finger points and the place under it does not turn (put the tool away to walk or turn again) */
+@media (pointer:coarse){
+  .cg-ls button{min-height:44px}
+  .cg-ls-fold{width:44px;height:44px}
+  .cg-att-pointer,.cg-att-spotlight{pointer-events:auto;touch-action:none}
 }
 
 /* ── the sheet «Урок»: routes, the teacher's own, the short lessons (inside the page's sheet) ── */
