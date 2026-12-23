@@ -678,6 +678,14 @@ export const LIKENESSES: readonly Likeness[] = [
     basis: 'По Шульгину: «сухой, маленький, бритый, с лицом, как бывает у куплетистов скверных шантанов». Черты — реконструкция по этим словам.',
     sources: [{ kind: 'words', text: `${SHUL}, с. 119`, url: SHUL_URL, grade: 'S' }],
   },
+  {
+    id: 'zinoviev', name: 'Г. Е. Зиновьев', born: 1883, seen: 1917, died: 1936, height: 1.72, stout: 0.35,
+    /* a thick shock of dark curly hair, a full shaven face, heavy lids */
+    face: { wide: 1.05, long: 1, jaw: 1.04, chin: -0.05, noseLen: 1, hook: 0.1, noseW: 1.06, lips: 1.05, mouth: 1, eyeSize: 0.95, lid: 0.55, browH: -0.1, browThick: 1.1, forehead: 0.5, cheek: 0.2, jowl: 0.3 },
+    hair: { colour: 0x2a221c, volume: 1, curl: 0.85, temple: 0.05, nape: 0.4 },
+    basis: 'По снимку Bain News Service (около 1915—1920, Библиотека Конгресса): густые тёмные курчавые волосы шапкой, полное бритое лицо, тяжёлые веки.',
+    sources: [{ kind: 'photo', text: 'G. Zinoviev, ок. 1915–1920; Bain News Service; Library of Congress, LC-B2- 4931-12 [P&P] (no known restrictions)', url: 'https://www.loc.gov/item/2014709060/', grade: 'S' }],
+  },
   /* the Tauride Palace, February 1917 (lane R's scene): the Duma's men from the album of the fourth convocation (1913) */
   {
     id: 'rodzianko', name: 'М. В. Родзянко', born: 1859, seen: 1917, died: 1924, height: 1.85, stout: 0.85,
