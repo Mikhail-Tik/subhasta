@@ -615,6 +615,21 @@
 - accept: два высоких светильника по сторонам сцены; у двери коридора табличка класса с вывеской комитета над ней — предмет с
   карточкой и источником; прежние вещи и детали на месте.
 
+### B-45 P2 Поклонная гора и Петровский дворец: вещи и голос сержанта гвардии Бургоня
+- status: in progress
+- owner: claude-immersion · branch claude/B-45-bourgogne · 2026-12-23 UTC
+- files: `chrono/src/data/eras/timemachine/poklonnaya-1812.ts`, `chrono/src/data/eras/timemachine/petrovsky-1812.ts`,
+  `chrono/src/field3d/room/shapes/poklonnaya.ts`, `chrono/src/field3d/room/shapes/petrovsky.ts`, `data/research/v91/bourgogne_1812.json`,
+  `chrono/tests/kept.json`, `chrono/tests/floor/floor.json`
+- evidence: Mémoires du sergent Bourgogne (1812–1813), 6e éd., Paris: Hachette, 1910 (скан BnF на archive.org), сверено по страницам:
+  с. 13 — «l'ordre de se mettre en grande tenue arrive», «douze cents lieues»; с. 14 — пленный священник объясняет имя горы,
+  «Un roulement de tous les tambours de la Garde… le signal d'entrer en ville. Il était trois heures»; с. 27 — гвардия встаёт у
+  «château de Péterskoé», батальон 2-го егерского остаётся в Кремле; с. 30 — меха, «Rostopchin avait fait emmener toutes les pompes».
+  На Поклонной семь вещей, у Петровского дворца девять; голоса солдата гвардии в обеих сценах нет.
+- accept: на Поклонной барабан гвардии и ранец гренадера с карточками по Бургоню, имя горы подтверждено вторым очевидцем,
+  яйцо о пленном священнике; у Петровского дворца меха на биваке и строка «В это же время» о батальоне в Кремле; прежние вещи,
+  точки и детали на месте.
+
 ---
 
 ## Полоса L — Живой мир: свет, вода, огонь, дым, погода, день и ночь, движение людей и войск
