@@ -18,6 +18,19 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **R-9, R-3…R-7 (23 Dec 2026): four more 1:1 scenes of the revolution, and the film's chapters at eight scenes each (lane R,
+  Claude).** `97321c9d` … `cbda8021`, docs `4036ec8d`. Scenes: «Выборгская сторона: хлебный хвост» (23 February (8 March)
+  1917, morning: the queue, the bakery, the tram, the column of women; Shlyapnikov and the police summaries of the day),
+  «Финляндский вокзал: возвращение Ленина» (3 (16) April: the square, the armoured cars, the platform guard, the tsar's room;
+  Raskolnikov, Krupskaya, Trotsky after Sukhanov), «Зимний дворец: Малая столовая» (the night of 26 October (8 November): the
+  ministers' room, the telephone, the guard room, the corridor and the yard; Malyantovich in «Былое» 1918, Antonov-Ovseenko,
+  Reed), «Екатеринбург: дом особого назначения» (14 July 1918, evening: the rooms by Nametkin's inventory as Sokolov quotes it;
+  no violence shown, the night of 17 July is not staged). Every scene: no faces of named people, 7–10 things in hand, a quest,
+  «Вектор», «В это же время»; each discrepancy of the witnesses is written in its gaps. The film: +20 scenes (Marx on the
+  Commune, Kropotkin's escape, Ulyanov's arrest 1895, Plehve, Lyaoyang, the 203 metre hill, Khabalov's telegram, Wilson 1917 and
+  1918, Lenin in a wig at Smolny, the Red Army decree, the Czechoslovak revolt, Kronstadt 1921 …), 97 in all, 8–9 a chapter;
+  +24 voices (102), the rule of three closed in 17 of 32 cells «region × chapter». `field/scenes-revolution-1917.json` (empty)
+  answers the page's request. tsc, vitest 1580, pack, walk clean (first screen 1439 KB).
 - **F-25 (23 Dec 2026): a thing's state — a ground gives the open thing's state and goes to a recorded one (BOARD F-25;
   codex-fable; for a lesson's stops, U-5, and for links to a thing).** `87bd2d2`, docs `7014bbc`. `ground.thing` — which thing's card
   is open, whether it is in the hand, whether its action is done (null: none). `ground.showThing(state)` — the card opens, the
