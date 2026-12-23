@@ -194,7 +194,8 @@
    "pamphlet",
    "stamp",
    "bundle",
-   "sign"
+   "sign",
+   "plaque"
   ],
   "eggs": [
    "blok",

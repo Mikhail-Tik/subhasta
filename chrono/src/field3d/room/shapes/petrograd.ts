@@ -20,7 +20,10 @@
      «bent under the weight of huge bundles of newspapers, proclamations» (pp. 32–33). Its size: ours.
    - smolny-sign: a printed sheet pinned to the wall, three lines of heavy type: «ТОВАРИЩИ, ДЛЯ ВАШЕГО-ЖЕ ЗДОРОВЬЯ, СОБЛЮДАЙТЕ ЧИСТОТУ»
      — reproduced in Russian in the book (p. 33); «Signs were posted up everywhere». Drawn as bars for the lines of type; the size
-     of the sheet is ours. */
+     of the sheet is ours.
+   - smolny-plaque: a door's enamel plaque of the old Institute, white with a blue rim and lines, and over it a sheet with a committee's
+     name in crude letters. «on their doors enamelled plaques still informing the passerby that within was „Ladies' Class-room Number
+     4“ or „Teachers' Bureau“; but over these hung crudely-lettered signs» (p. 32). The lettering is drawn as bars; both sizes ours. */
 
 import * as THREE from 'three';
 import { Kit } from '../props';
@@ -193,9 +196,26 @@ export const SHAPES_PETROGRAD: Record<string, Shape> = {
     for (const x of [-W / 2 + 0.02, W / 2 - 0.02]) k.ball(0.006, 0x8a8a86, [x, H - 0.02, -0.004]);
     return k.done();
   },
+  /** a door's enamel plaque and over it a committee's sign lettered by hand; made upright in the xy plane, its face towards −z */
+  'smolny-plaque': () => {
+    const k = new Kit(), ENAMEL = 0xf1efe8, BLUE = 0x2c3f78, BRUSH = 0x1e1c1a;
+    k.box(0.32, 0.12, 0.006, BLUE, [0, 0.06, 0]).box(0.3, 0.1, 0.008, ENAMEL, [0, 0.06, -0.001]);
+    for (const [y, w] of [[0.08, 0.22], [0.045, 0.16]] as const) k.box(w, 0.012, 0.002, BLUE, [0, y, -0.006]);
+    for (const x of [-0.14, 0.14]) k.ball(0.005, 0x8a8a86, [x, 0.06, -0.006]);
+    /* the sheet above, pinned askew: two lines of uneven brush letters */
+    k.group((s) => {
+      s.box(0.7, 0.28, 0.002, PAPER, [0, 0.14, 0]);
+      for (const [y, n] of [[0.19, 14], [0.09, 10]] as const) for (let i = 0; i < n; i++) {
+        if (hash(y * 50 + i) < 0.1) continue;
+        const h = 0.06 + 0.02 * hash(i * 3.1 + y);
+        s.box(0.028 + 0.01 * hash(i + y * 9), h, 0.002, BRUSH, [-0.3 + i * (0.6 / (n - 1)), y, -0.002], [0, 0, (hash(i * 7.7) - 0.5) * 0.25]);
+      }
+    }, [0.02, 0.2, -0.004], [0, 0, -0.035]);
+    return k.done();
+  },
 };
 
 export const FEEL_PETROGRAD: Record<string, Feel> = {
   'smolny-card': 'paper', 'smolny-tincup': 'metal', 'smolny-ticket': 'paper', 'smolny-stamp': 'paper', 'smolny-pamphlet': 'paper',
-  'smolny-rifle': 'metal', 'smolny-frame': 'wood', 'smolny-bundle': 'paper', 'smolny-sign': 'paper',
+  'smolny-rifle': 'metal', 'smolny-frame': 'wood', 'smolny-bundle': 'paper', 'smolny-sign': 'paper', 'smolny-plaque': 'metal',
 };

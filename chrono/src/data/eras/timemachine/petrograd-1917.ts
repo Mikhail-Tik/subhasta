@@ -93,6 +93,17 @@ const fabric: FabricPart[] = [
   ...wallX(CZ0 - 0.05, HX + T, CX, CH, 0.1, [[26, 1.6, 'door']]),
   /* the table by the corridor's window where the telephone stands */
   box(-22, 0, CZ1 - 0.9, 1.6, 0.76, 0.8, 'oak'),
+  /* B-44: two tall many-branched light standards on either side of the stage (Reed 1919, p. 34): a bronze pole on a foot, three tiers
+     of arms, a lamp at each arm's end lit at night; their make is ours */
+  ...[-5.4, 5.4].flatMap((z) => [
+    box(13.3, 0.9, z, 0.6, 0.18, 0.6, 'bronze'),
+    { kind: 'cylinder' as const, at: [13.3, 1.08, z] as [number, number, number], size: [0.14, 3.6, 0.14] as [number, number, number], material: 'bronze' as const },
+    ...[[3.2, 0.7], [3.9, 0.55], [4.5, 0.38]].flatMap(([y, r]) => [
+      box(13.3, 0.9 + y!, z, 2 * r!, 0.04, 0.04, 'bronze'), box(13.3, 0.9 + y!, z, 0.04, 0.04, 2 * r!, 'bronze'),
+      ...[[r!, 0], [-r!, 0], [0, r!], [0, -r!]].map(([dx, dz]) => box(13.3 + dx!, 0.9 + y! + 0.04, z + dz!, 0.1, 0.14, 0.1, 'glass', 1)),
+    ]),
+    box(13.3, 0.9 + 4.7, z, 0.12, 0.18, 0.12, 'glass', 1),
+  ]),
   /* B-43: a long table of the parties' literature for sale (Reed 1919, p. 33), heaped with pamphlets */
   box(3.2, 0, CZ1 - 0.85, 4.4, 0.8, 0.8, 'oak'),
   ...[[1.4, 0.06], [3.6, 0.1], [4.6, 0.05], [5.0, 0.08]].map(([x, h]) => box(x!, 0.8, CZ1 - 0.85, 0.36, h!, 0.5, 'paper')),
@@ -253,6 +264,15 @@ export const petrograd1917: RoomScene = {
         'Американский журналист Джон Рид, очевидец съезда: «Rabotchi i Soldat (Worker and Soldier), organ of the Bolshevik Petrograd Soviet» — p. 23; призыв к делегатам — pp. 34—35, перевод редакции.',
         at('reed1919', 'p. 23'), at('reed1919', 'pp. 34—35')),
       action: { verb: 'Развязать пачку', done: 'Пачка развязана', states: 2 },
+    },
+    {
+      id: 'plaque', name: 'Табличка класса', shape: 'smolny-plaque', space: 'corridor', at: [-26, 1.55, CZ0 + 0.07], turn: 180, feel: 'metal', lenses: ['history', 'society'],
+      caption: once('На дверях ещё висят эмалевые таблички Института с номерами классов, а над ними от руки — вывески комитетов: ЦИК, Петроградского совета.',
+        'Американский журналист Джон Рид, очевидец съезда: «on their doors enamelled plaques still informing the passerby that within was “Ladies’ Class-room Number 4” or “Teachers’ Bureau”; but over these hung crudely-lettered signs… “Central Committee of the Petrograd Soviet” and “Tsay-ee-kah”» — Ten Days that Shook the World (1919), p. 32, перевод редакции; надписи на табличках по-русски источник не приводит. Вид таблички и вывески — наш.',
+        at('reed1919', 'p. 32')),
+      detail: once('В Смольном больше сотни огромных комнат, белых и пустых. В бывших классах — комитеты партий, профсоюзов, фабрично-заводских комитетов и армии.',
+        'Дж. Рид: «Within were more than a hundred huge rooms, white and bare… “Union of Socialist Soldiers,” “Central Committee of the All-Russian Trade Unions,” “Factory-Shop Committees,” “Central Army Committee”» — p. 32, перевод редакции.',
+        at('reed1919', 'p. 32')),
     },
     {
       id: 'sign', name: 'Объявление на стене', shape: 'smolny-sign', space: 'corridor', at: [9.5, 1.25, CZ0 + 0.06], turn: 180, feel: 'paper', lenses: ['society', 'art'],
