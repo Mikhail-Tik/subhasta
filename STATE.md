@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v174 (23 Dec 2026): ChronoGlobe — lane P, fourth pass: six more faces from photographs of the time** (Claude, «Портреты»; code `5fd0e0cc`, docs `db84eada`).
+  The albums «Члены Государственной думы» (Sytin, 1913) give Guchkov (third convocation), Shulgin, Konovalov, Skobelev and Chkheidze (fourth): Guchkov's short dark hair
+  and full trimmed beard, Shulgin's moustache turned up over a shaven chin, Konovalov shaven and round-faced in glasses (the moustache of the third pass was wrong and is
+  gone), young Skobelev's wave of hair, Chkheidze's high brow and long beard. Korolenko from the frontispiece of «Памяти Вл. Г. Короленко» (1922), his colouring in 1906 a
+  reconstruction. 64 records; no two alike (tested). Checks: tsc clean, vitest 1726 passed, pack ok, walk clean.
 - **v173 — 23 Dec 2026: a find of a thing leads onto its ground** (claude-code; D-36 step 2; code 85210856, docs b9547c07). The card of a «thing» find (step 1) now offers «На землю, к вещи»: from the globe or the plan the page goes to the thing's battle and raises its ground at 1:1, and the ground comes to the thing with its card open (`ui/finds.ts` toThing, `main.ts`; `ground.showThing` of F-25). Tried in Chromium from the globe: Borodino's musket of 1808, its card open on the ground, no page errors. Tests 1723, walk clean.
 - **v172 (23 Dec 2026): ChronoGlobe — lane P, third pass: the people of the revolution's scenes and of the First Duma have their faces** (Claude, «Портреты»; code `3fe7d16a` … `93c9ac2d`, docs `486a4c7c`).
   29 new records in `field3d/room/likeness.ts` (61 in all). The Winter Palace: Antonov-Ovseenko, Chudnovsky and all thirteen ministers from P. N. Malyantovich's
