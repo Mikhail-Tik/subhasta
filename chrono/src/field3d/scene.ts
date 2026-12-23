@@ -21,7 +21,7 @@ import * as THREE from 'three';
 import type { UniformDrawing } from '../types/chronoglobe';
 import type { SceneGroup, SceneRecord } from '../core/scenes';
 import { AIR_GLSL, MATERIAL, NEUTRAL, fromPlate, type Palette } from './common';
-import { B, Builder, HORSE, JOINT, P, PLAIN, cutOf, gun, headgear, horseBody, manArms, manHead, manLegs, manTrunk, musket, rider, type Headgear } from './geometry';
+import { B, Builder, HAIR, HORSE, JOINT, P, PLAIN, cutOf, gun, headgear, horseBody, manArms, manHead, manLegs, manTrunk, musket, rider, type Headgear } from './geometry';
 
 /** What the scene needs of the ground (FieldView.world). */
 export interface SceneWorld {
@@ -471,6 +471,8 @@ export class SceneStage {
     const world = (p: readonly number[]): V3 => [x + (p[0]! * cs - p[2]! * sn), y0 + p[1]!, z + (p[0]! * sn + p[2]! * cs)];
     const dir = (p: readonly number[]): V3 => [p[0]! * cs - p[2]! * sn, p[1]!, p[0]! * sn + p[2]! * cs];
     const base = body.pos.length / 3, c = new THREE.Color();
+    /* a horse whose coat the sheet does not name: a bay, each a shade darker or lighter */
+    const coat = horseCoat ?? BAYS[Math.floor(hash(seed, 3) * BAYS.length)]!, grey = c.set(coat).g > 0.3;
     for (let i = 0; i < b.bone.length; i++) {
       const part = b.part[i]!, bone = b.bone[i]!;
       /* the musket's flash is the army's (its shader scales it at the shot): a sheet's still has none — folded away under the ground */
@@ -479,11 +481,15 @@ export class SceneStage {
       body.nrm.push(...dir([b.nrm[i * 3]!, b.nrm[i * 3 + 1]!, b.nrm[i * 3 + 2]!]));
       /* a horse whose coat the sheet does not name: a tone of its own, as the sheet's dark and grey horses (seeded) */
       const tone = tones?.[part];
-      /* a horse whose coat the sheet does not name: a bay, each a shade darker or lighter (as the army's horses, common.ts) */
-      const coat = horseCoat ?? BAYS[Math.floor(hash(seed, 3) * BAYS.length)]!;
       const named = tone !== undefined ? null : part === P.hide ? coat : OWN[part] ?? (palette[PART_NAME[part]!] ?? null);
       /* a colour a source names; else the tone the sheet gives (an engraving's hatching): 0.72 where it gives none of its own */
-      if (named) { c.set(named); body.col.push(c.r, c.g, c.b); body.hatch.push(0); } else { body.col.push(0.6, 0.58, 0.55); body.hatch.push(Math.max(0.04, tone ?? 0.72)); }
+      if (named) {
+        c.set(named);
+        /* one horse, one coat: a grey's mane and tail are grey, a bay's legs darken to the hoof (as the army's horses, crowd.ts) */
+        if (big && grey && part === P.boots && b.mark[i] === HAIR) c.set(coat).multiplyScalar(0.5);
+        else if (big && !grey && part === P.hide) c.multiplyScalar(1 - 0.72 * Math.min(1, b.mark[i]!));
+        body.col.push(c.r, c.g, c.b); body.hatch.push(0);
+      } else { body.col.push(0.6, 0.58, 0.55); body.hatch.push(Math.max(0.04, tone ?? 0.72)); }
       if (waves === 'head' && bone === B.head) { body.pivot.push(...world(JOINT.neck)); body.axis.push(0, 1, 0); body.wave.push(0.2, 0.31, seed * 1.3); }
       else if (waves === 'horse' && (bone === B.neck || bone === B.hhead)) { body.pivot.push(...world([0, 1.38, -0.62])); body.axis.push(...dir([1, 0, 0])); body.wave.push(0.09, 0.8, seed * 0.7); }
       else if (waves === 'bob') { body.pivot.push(0, 0, 0); body.axis.push(0, 2, 0); body.wave.push(0.08, 5.2, seed * 0.9); }

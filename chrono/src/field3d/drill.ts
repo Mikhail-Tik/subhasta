@@ -57,6 +57,21 @@ export function slotOf(form: Formation, n: number, seed: number, alive: number, 
   return { x: 0, z: 0, turn: 0, rank: 0 };
 }
 
+/** The ground a formation covers in its own frame: from the left to the right of its centre, from its front to its rear (m). Every place
+ *  slotOf gives lies inside it (tests/cavalry.test.ts). */
+export function extentOf(form: Formation, alive: number, g: Lines): [number, number, number, number] {
+  const R = Math.max(g.ranks, 1), sf = g.fileSpacing, sr = g.rankSpacing, side = (w: number, z0: number, z1: number): [number, number, number, number] => [-w, w, z0, z1];
+  if (form === 'line') return side((Math.ceil(alive / R) - 1) * 0.5 * sf + 0.1, -0.1, (R - 1) * sr + 0.1);
+  if (form === 'column') return side((Math.max(g.columnFiles, 1) - 1) * 0.5 * sf + 0.1, -0.1, depthOf(form, alive, g) + 0.1);
+  if (form === 'march') return side(3.5 * Math.max(sf, 0.7) + 0.15, -0.2, depthOf(form, alive, g) + 0.2);
+  if (form === 'open') { const k = sf / 0.62; return side(((Math.ceil(alive / 2) - 1) * 4.5 + 1.95) * k, -1.5 * k, 7.5 * k); }
+  if (form === 'square') { const along = Math.ceil(Math.ceil(g.men / 4) / Math.max(R, 2)), h = along * sf * 0.5 + Math.max(R, 2) * sr; return side(h, -h, h); }
+  const w = (g.files - 1) * 0.5 * sf;
+  if (form === 'team') return side(w + 0.7, Math.min(...TEAM) - 0.1, Math.max(...TEAM) + 0.1);
+  const last = Math.floor(Math.max(0, Math.max(g.crewPerGun, 1) - 1 - (form === 'crew' ? 7 : 0)) / 2);
+  return form === 'escort' ? side(w + 1.7, -0.8 - last * 1.5, -0.4) : side(w + 1.6, -2.5, LIMBER + last * 0.9);
+}
+
 /** The same place with the files counted from the left: the man keeps to his gun, the gun goes to the other side. */
 export function mirror(form: Formation, n: number, x: number, g: Lines): number {
   const per = form === 'team' ? 4 : form === 'crew' || form === 'escort' ? Math.max(g.crewPerGun, 1) : 0;

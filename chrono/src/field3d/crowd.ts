@@ -28,7 +28,7 @@
 import * as THREE from 'three';
 import { AIR_GLSL, airUniforms, NEUTRAL } from './common';
 import { B, type Cut, cutKey, type Headgear, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, gun, horseAndRider, infantryman, officer, teamHorse } from './geometry';
-import { hash11, mirror, oslotOf, slotOf, type Lines } from './drill';
+import { extentOf, hash11, mirror, oslotOf, slotOf, type Lines } from './drill';
 /** The shader's hash, on the CPU (field3d/drill.ts): so the smoke of a gun leaves its muzzle at the instant the shader fires it. */
 export { hash11 };
 
@@ -105,6 +105,11 @@ export interface UnitPose {
 /** A man (or a horse with its rider) where he fell: when, and which unit's dress and figure he wears. */
 export interface Fallen { x: number; z: number; yaw: number; t: number; row: number; variant: number; seed: number }
 
+/** how far a point (from a formation's own point, m) stands from the ground it covers; 0 inside */
+const outside = (x: number, z: number, yaw: number, e: readonly number[]): number => {
+  const c = Math.cos(yaw), s = Math.sin(yaw), lx = x * c + z * s, lz = z * c - x * s;
+  return Math.hypot(Math.max(e[0]! - lx, 0, lx - e[1]!), Math.max(e[2]! - lz, 0, lz - e[3]!));
+};
 /* a gun with its limber, and its team: each turns as one body */
 const rigid = (s: UnitSpec): boolean => s.kind === 'gun' || !!s.team;
 
@@ -1328,13 +1333,17 @@ export class Crowd {
       d[o + 16] = s.columnFiles; d[o + 17] = s.crewPerGun ?? 8; d[o + 18] = s.men; d[o + 19] = p.free ? 1 : 0;
       d[o + 20] = p.yawTo ?? p.yaw; d[o + 21] = p.toX ?? 0; d[o + 22] = p.toZ ?? 0; d[o + 23] = p.span ?? 6;
       d[o + 24] = p.cycle ?? 0; d[o + 25] = s.officers ?? 0; d[o + 26] = (p.flip ? 1 : 0) + (rigid(s) ? 2 : 0) + (s.kind === 'horse' ? 4 : 0); d[o + 27] = p.flipTo ? 1 : 0;
-      /* the distance to the unit's nearest man, not to its middle: the eye at a battalion's flank is as near as the eye at its
-         centre (the half-width is the formation's own, so it depends on the second and on nothing else); the height over the
-         ground under the unit, not over the sea */
-      const half = p.formTo ? 0 : p.form === 'line' ? Math.ceil(alive / Math.max(s.ranks, 1)) * s.fileSpacing * 0.5 : p.form === 'column' ? s.columnFiles * s.fileSpacing * 0.5 : 0;
-      const ex = eye.x - p.x, ez = eye.z - p.z, cy = Math.cos(p.yaw), sy = Math.sin(p.yaw);
-      const along = Math.max(-half, Math.min(half, ex * cy + ez * sy));
-      this.dist[r] = Math.hypot(ex - cy * along, eye.y - this.groundAt(p.x, p.z), ez - sy * along);
+      /* the distance to the unit's nearest man, not to its middle: the eye at the flank of a battalion, or among the last pairs of an
+         open order half a kilometre wide, is as near as the eye at its centre (the ground a formation covers is its own, so it depends
+         on the second and on nothing else); the height over the ground under the unit, not over the sea. While a unit changes its
+         formation its men are between the two: the nearest of the grounds on the way */
+      const a = extentOf(p.form, alive, this.lines[r]!), up = eye.y - this.groundAt(p.x, p.z);
+      let near = outside(eye.x - p.x, eye.z - p.z, p.yaw, a);
+      if (p.formTo) {
+        const b = extentOf(p.formTo, alive, this.lines[r]!), turn = (p.yawTo ?? p.yaw) - p.yaw, dy = turn - 2 * Math.PI * Math.floor((turn + Math.PI) / (2 * Math.PI));
+        for (let i = 1; i <= 4; i++) { const e = i / 4; near = Math.min(near, outside(eye.x - p.x - (p.toX ?? 0) * e, eye.z - p.z - (p.toZ ?? 0) * e, p.yaw + dy * e, a.map((v, k) => v + (b[k]! - v) * e))); }
+      }
+      this.dist[r] = Math.hypot(near, up);
       const on = alive > 0;
       if (on !== this.shown[r]) { this.shown[r] = on; this.dirty = true; }
       this.alive[r] = alive;

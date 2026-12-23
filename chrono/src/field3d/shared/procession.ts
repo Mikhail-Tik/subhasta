@@ -73,8 +73,7 @@ function mount(parent: THREE.Group, draught: boolean) {
   for (const s of [-1, 1]) {
     for (let k = 0; k < 4; k++) b.ell([s * .078, 1.89 + .07 * k, -.085], [.011, .011, .01], B.body, P.metal, 6, 3);
     b.cap([s * .048, 2.36, .137], [s * .05, 2.23, .151], .047, .036, B.head, P.belts);
-    b.cap([s * .2, 1.58, -.45], [s * .22, 1.87, -.25], .008, .008, B.body, P.belts, 5, 0);
-    b.ell([s * .098, 1.93, -1.03], [.013, .025, .023], B.hhead, P.metal, 6, 4);
+    b.ell([s * .088, 1.845, -1.06], [.013, .025, .023], B.hhead, P.metal, 6, 4);
   }
   const g = b.geometry();
   const mesh = instances(parent, draught ? 'Carter' : 'Mounted escort', g, 1,
