@@ -904,6 +904,11 @@
      "sourceId": "fn-1814-paris-treaty",
      "citationDetail": "«le traité de Paris préfigurait dans son article 32 la tenue d’un congrès, à Vienne»",
      "certainty": "S"
+    },
+    {
+     "sourceId": "webster-congress-1919",
+     "citationDetail": "с. 45: «It was agreed by Article XXXII of the public treaty that “all the Powers engaged on either side in the present war shall within the space of two months send plenipotentiaries to Vienna for the purpose of regulating in General Congress the arrangements which are to complete the present treaty.”»",
+     "certainty": "V"
     }
    ]
   },
@@ -942,6 +947,11 @@
      "sourceId": "hr-vienna-congress",
      "citationDetail": "«Россия получила значит. часть Польши с Варшавой (Царство Польское)»",
      "certainty": "S"
+    },
+    {
+     "sourceId": "webster-congress-1919",
+     "citationDetail": "с. 120: «the mass of Polish territory remained intact under Russian sovereignty; and, though the idea of associating with the Duchy of Warsaw any portion of the old Polish territories now incorporated in the Russian Empire was abandoned, the rest was made into a kingdom which was soon to be endowed with a Constitution»",
+     "certainty": "V"
     }
    ]
   },
