@@ -2569,7 +2569,8 @@
 Не трогать парольный доступ (`.github/workflows/`, `tools/lock_site.js`) и видимость репозитория без слова автора.
 
 ### D-33 P1 Превью: 186 файлов при пределе 185 (`tools/measure.mjs`, `previewFiles`)
-- status: claimed
+- status: done · `fc116ea2` (сборка `07e221f6`): превью 130 файлов из 185; голос Бородина в превью — два файла, все 58 фаз играют
+- rule: голос нового поля (`tools/narrate.py`) в превью склеивается сам — ничего делать не нужно; на сайте файлы по фазам
 - owner: Claude · поток «Скорость и код» · 2026-12-23 UTC
 - branch: `claude/D-33-files`
 - files: `chrono/tools/pack.mjs` (голоса поля в превью — по файлу на язык), `chrono/src/field3d/narrator.ts` (читает такой файл),

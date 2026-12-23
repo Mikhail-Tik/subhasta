@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v161 — 23 Dec 2026: the preview has room again (186 → 130 files)** (claude-code; D-33; code fc116ea2, docs 07e221f6). The preview artifact holds at most 185 files and had reached 186; 58 of them were Borodino's narration, one recording a phase and a language. In the preview's copy only, `tools/voicepack.mjs` (called by `pack.mjs`) joins each language into one file (`ru.bin`, `en.bin`) and writes into `narration.json` where each phase lies; `field3d/narrator.ts` reads the file once when the voice is on and plays the phase's piece, byte for byte the recording. The website still serves one file a phase. In Chromium all 58 pieces play at their own lengths; `tests/voicepack.test.ts` checks every piece against its recording. Room now for 55 new files. Tests 1422, measure and walk clean.
 - **F-4, step 3 (23 Dec 2026): things in the hand on a field — the ten things of Borodino lie on the ground, are looked at, taken
   up, turned and used (BOARD F-4; codex-fable).** `ea54a78`, docs `a7e4181`. «Наблюдать → Взять в руки → Покрутить → Применить» works on
   a ground as in a 1:1 scene.
