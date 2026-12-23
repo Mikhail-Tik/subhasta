@@ -7,7 +7,6 @@ import { buildPeople } from '../../src/field3d/room/people';
 import { likenessOf } from '../../src/field3d/room/likeness';
 
 const q = new URLSearchParams(location.search);
-if (q.get('nolids')) (globalThis as { NOLIDS?: boolean }).NOLIDS = true;
 const who = (q.get('who') ?? 'kutuzov:general-1812').split(',').filter(Boolean).map((w) => { const [id, dress, hgt] = w.split(':'); return { id: id!, dress: (dress ?? 'general-1812') as Dress, height: hgt ? Number(hgt) : undefined }; });
 const view = q.get('view') ?? 'face', yaws = (q.get('turn') ?? '0').split(',').map((t) => Number(t) * Math.PI / 180);
 const tiles = who.flatMap((w, i) => yaws.map((yaw) => ({ w, i, yaw })));

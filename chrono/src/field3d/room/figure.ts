@@ -409,7 +409,7 @@ export function beardOf(face: Face, len: number, seed: number, o: BeardStyle = {
   if (len > 0) out.push(surface(34, 14, (u, v) => {
     /* round the front half of the jaw, ear to ear */
     const a = Math.PI * (1.5 + (u - 0.5) * 0.96 * span), c = Math.cos(a), s = Math.sin(a), mid = Math.abs(c), top = -0.07 + 0.072 * smooth(0.5, 0.97, mid) + 0.012 * bell(mid, 0.45, 0.16);
-    const y = top + (-0.1125 - top) * Math.min(1, v * 1.25), k = Math.sin(Math.min(1, v * 1.6) * Math.PI / 2) * smooth(1.02, 0.86, mid), p = headAt(y, c, s, face, 0.0012 + 0.0155 * th * k * (1 + 0.16 * strand(a, v)));
+    const bottom = o.chops ? -0.07 - 0.012 * (1 - mid) : -0.1125, y = top + (bottom - top) * Math.min(1, v * 1.25), k = Math.sin(Math.min(1, v * 1.6) * Math.PI / 2) * smooth(1.02, 0.86, mid) * (o.chops ? 1 - 0.6 * smooth(0.7, 1, v) : 1), p = headAt(y, c, s, face, 0.0012 + 0.0155 * th * k * (1 + 0.16 * strand(a, v)));
     const drop = smooth(0.55, 1, v) * len * (1 - 0.75 * mid ** 1.5) * (1 - point * 0.6 * smooth(0, 0.5, mid)), wide = 1 + spread * 0.5 * smooth(0.5, 1, v);
     return [p[0] * (1 - (0.35 - 0.3 * spread) * smooth(0.75, 1, v) - 0.4 * point * smooth(0.6, 1, v)) * wide, p[1] - drop, p[2] + 0.02 * smooth(0.8, 1, v) - spread * 0.012 * smooth(0.6, 1, v)];
   }, (u, v) => 0.85 + 0.2 * strand(u * 3, v), { open: true, ...(o.chops ? { keep: (u: number) => Math.abs(u - 0.5) > 0.2 } : {}) }));

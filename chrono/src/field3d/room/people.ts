@@ -614,7 +614,7 @@ function buildFigure(fig: Figure, index: number, twin: number, sits: Sit | null,
   look.iris.forEach((g) => on(top(g), like?.eyes ?? [0x2e2018, 0x33404a, 0x2a2a22, 0x3a2a1c, 0x4a5a3a, 0x50606e][Math.floor(habit(fig.id, 22) * 6)]!, lid));
   /* the upper lids over them (they stay when the eyes close under them in a blink) */
   now = STUFF.skin;
-  if (!(globalThis as { NOLIDS?: boolean }).NOLIDS) lids(face).forEach((g) => on(top(g), new THREE.Color(skin).multiplyScalar(0.9).getHex()));
+  lids(face).forEach((g) => on(top(g), new THREE.Color(skin).multiplyScalar(0.9).getHex()));
   if (like?.pinceNez) { now = STUFF.metal; pinceNez(face).forEach((g) => on(top(g), 0x8a8478)); }
   /* the brows: grey hair keeps its brows a little darker */
   now = STUFF.hair;

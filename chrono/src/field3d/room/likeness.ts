@@ -34,6 +34,10 @@ export interface Likeness {
   born: number;
   /** the year in which the 1:1 scenes show the person, until the scene passes its own */
   seen: number;
+  /** the year of death, so that a scene after it cannot borrow the face */
+  died?: number;
+  /** other ids the 1:1 scenes give the person (Pskov 1917 calls Nicholas II «nicholas») */
+  aliases?: string[];
   /** metres */
   height: number;
   /** 0 lean … 1 stout */
@@ -63,7 +67,7 @@ const CONSTANT = 'Констан (L. Constant Wairy). Mémoires. Paris, 1830; п
 
 export const LIKENESSES: readonly Likeness[] = [
   {
-    id: 'kutuzov', name: 'М. И. Кутузов', born: 1747, seen: 1812, height: 1.68, stout: 1,
+    id: 'kutuzov', name: 'М. И. Кутузов', born: 1747, seen: 1812, died: 1813, height: 1.68, stout: 1,
     /* a broad fleshy face, heavy jowls and a double chin, a small mouth, a short round nose; the right eye narrowed since the wounds */
     face: { wide: 1.1, long: 0.97, full: 1, jowl: 0.9, chin2: 0.9, chin: -0.2, jaw: 1.08, noseLen: 0.94, hook: -0.1, noseW: 1.15, bulb: 0.6, lips: 0.9, mouth: 0.9,
       eyeGap: 1.02, eyeSize: 0.92, lid: 0.55, squint: [0.62, 0.08], browH: -0.2, browThick: 0.7, forehead: 0.6, scar: 1, cheek: 0.2 },
@@ -79,7 +83,7 @@ export const LIKENESSES: readonly Likeness[] = [
     ],
   },
   {
-    id: 'napoleon', name: 'Наполеон I', born: 1769, seen: 1812, height: 1.69, stout: 0.6,
+    id: 'napoleon', name: 'Наполеон I', born: 1769, seen: 1812, died: 1821, height: 1.69, stout: 0.6,
     /* the face of 1812: full, a strong square chin, a straight nose, a thin wide mouth, deep-set blue-grey eyes, a high open forehead */
     face: { wide: 1.03, full: 0.55, jowl: 0.25, chin2: 0.2, chin: 0.55, jaw: 1.05, noseLen: 1.04, hook: 0.15, noseW: 0.95, bulb: 0, lips: 0.7, mouth: 1.04,
       eyeGap: 1.03, eyeSize: 1, lid: 0.2, browH: -0.35, browThick: 0.9, forehead: 0.9, cheek: 0.15 },
@@ -94,7 +98,7 @@ export const LIKENESSES: readonly Likeness[] = [
     ],
   },
   {
-    id: 'barclay', name: 'М. Б. Барклай-де-Толли', born: 1761, seen: 1812, height: 1.82, stout: 0,
+    id: 'barclay', name: 'М. Б. Барклай-де-Толли', born: 1761, seen: 1812, died: 1818, height: 1.82, stout: 0,
     /* tall and lean; a long narrow face under a high bald dome, a long straight nose, thin lips; long side whiskers */
     face: { wide: 0.93, long: 1.07, jaw: 0.95, chin: 0.2, noseLen: 1.14, hook: 0.25, noseW: 0.9, lips: 0.7, mouth: 0.95, eyeGap: 0.98, lid: 0.35, browH: 0.2, browThick: 0.8, forehead: 1, cheek: 0.45, full: 0 },
     hair: { colour: 0x6b5a48, grey: 0.25, crown: 0.85, bald: 1, burn: 1, burnW: 0.35 },
@@ -103,7 +107,7 @@ export const LIKENESSES: readonly Likeness[] = [
     sources: [{ kind: 'portrait', text: `Барклай-де-Толли, с портрета из «Военной галереи 1812 г.» (Дж. Доу; Эрмитаж, ГЭ-7809); ${VORONOVSKY}, ил. 4 к с. 76`, url: plate(97), grade: 'V' }],
   },
   {
-    id: 'bennigsen', name: 'Л. Л. Беннигсен', born: 1745, seen: 1812, height: 1.8, stout: 0,
+    id: 'bennigsen', name: 'Л. Л. Беннигсен', born: 1745, seen: 1812, died: 1826, height: 1.8, stout: 0,
     /* an old man's long thin face, a long nose, thin smiling lips; white hair brushed up, no whiskers */
     face: { wide: 0.93, long: 1.05, jaw: 0.94, chin: 0.15, noseLen: 1.12, hook: 0.35, noseW: 0.95, lips: 0.7, mouth: 1, eyeSize: 0.95, lid: 0.45, browH: 0.3, browThick: 0.8, forehead: 0.5, cheek: 0.55 },
     hair: { colour: 0xd8d4cc, grey: 1, bald: 0.55, temple: 0.4, volume: 0.25, burn: 0.15 },
@@ -112,7 +116,7 @@ export const LIKENESSES: readonly Likeness[] = [
     sources: [{ kind: 'portrait', text: `Л. Л. Беннигсен, портрет в очерке В. П. Федорова; ${OVRO3}, с. 167 по листу`, url: ovro3(167), grade: 'V' }],
   },
   {
-    id: 'ermolov', name: 'А. П. Ермолов', born: 1777, seen: 1812, height: 1.88, stout: 0.25,
+    id: 'ermolov', name: 'А. П. Ермолов', born: 1777, seen: 1812, died: 1861, height: 1.88, stout: 0.25,
     /* a big head, broad face, heavy brows over deep-set eyes, a fleshy nose; a thick tousled mane and long side whiskers */
     face: { wide: 1.1, long: 1.03, jaw: 1.1, chin: 0.35, noseLen: 1.06, hook: 0.2, noseW: 1.25, bulb: 0.35, lips: 1, mouth: 1, eyeGap: 1.02, eyeSize: 0.92, lid: 0.3, browH: -0.6, browThick: 1.6, forehead: 0.2, cheek: 0.5 },
     hair: { colour: 0x2a2018, grey: 0, volume: 1, curl: 0.9, fringe: 0.25, burn: 1, burnW: 0.6, nape: 0.25 },
@@ -121,7 +125,7 @@ export const LIKENESSES: readonly Likeness[] = [
     sources: [{ kind: 'portrait', text: `А. П. Ермолов, с портрета из «Военной галереи 1812 г.»; ${VORONOVSKY}, ил. 6 к с. 84`, url: plate(111), grade: 'V' }],
   },
   {
-    id: 'raevsky', name: 'Н. Н. Раевский', born: 1771, seen: 1812, height: 1.74, stout: 0.15,
+    id: 'raevsky', name: 'Н. Н. Раевский', born: 1771, seen: 1812, died: 1829, height: 1.74, stout: 0.15,
     /* a broad face with a short broad nose, heavy brows, a square jaw; dark tousled hair and thick whiskers */
     face: { wide: 1.06, jaw: 1.1, chin: 0.25, noseLen: 0.97, hook: -0.1, noseW: 1.25, bulb: 0.45, lips: 0.95, mouth: 1.02, eyeGap: 1.04, lid: 0.25, browH: -0.4, browThick: 1.4, forehead: 0.3, cheek: 0.6 },
     hair: { colour: 0x231a14, grey: 0.05, volume: 0.55, curl: 0.7, fringe: 0.35, burn: 1, burnW: 0.5 },
@@ -130,7 +134,7 @@ export const LIKENESSES: readonly Likeness[] = [
     sources: [{ kind: 'portrait', text: `Раевский, с портрета из «Военной галереи 1812 г.»; ${VORONOVSKY}, ил. 9 к с. 100`, url: plate(137), grade: 'V' }],
   },
   {
-    id: 'dokhturov', name: 'Д. С. Дохтуров', born: 1756, seen: 1812, height: 1.63, stout: 0.85,
+    id: 'dokhturov', name: 'Д. С. Дохтуров', born: 1756, seen: 1812, died: 1816, height: 1.63, stout: 0.85,
     /* a round full face, heavy jowls, a fleshy nose, small eyes; the hair gone back from the brow */
     face: { wide: 1.08, full: 0.9, jowl: 0.6, chin2: 0.5, chin: -0.1, jaw: 1.02, noseLen: 0.98, noseW: 1.2, bulb: 0.55, lips: 1, mouth: 0.95, eyeSize: 0.88, lid: 0.45, browH: 0.1, browThick: 1, forehead: 0.7, cheek: 0.1 },
     hair: { colour: 0x5a4a3c, grey: 0.4, bald: 0.85, temple: 0.6, burn: 0.55, burnW: 0.2, fringe: 0.2 },
@@ -139,7 +143,7 @@ export const LIKENESSES: readonly Likeness[] = [
     sources: [{ kind: 'portrait', text: `Дохтуров, с портрета из «Военной галереи 1812 г.»; ${VORONOVSKY}, ил. 12 к с. 118`, url: plate(161), grade: 'V' }],
   },
   {
-    id: 'konovnitsyn', name: 'П. П. Коновницын', born: 1764, seen: 1812, height: 1.76, stout: 0.1,
+    id: 'konovnitsyn', name: 'П. П. Коновницын', born: 1764, seen: 1812, died: 1822, height: 1.76, stout: 0.1,
     /* a long face with high cheekbones and a long straight nose, a firm mouth; light hair, wavy, gone back at the temples */
     face: { wide: 0.98, long: 1.04, jaw: 1.02, chin: 0.3, noseLen: 1.08, hook: 0.1, noseW: 1, lips: 0.8, mouth: 0.98, eyeGap: 1, lid: 0.3, browH: 0.1, browThick: 0.9, forehead: 0.6, cheek: 0.7 },
     hair: { colour: 0xa8a090, grey: 0.55, bald: 0.4, temple: 0.6, volume: 0.35, curl: 0.45, burn: 0.45 },
@@ -148,7 +152,7 @@ export const LIKENESSES: readonly Likeness[] = [
     sources: [{ kind: 'portrait', text: `Коновницын, с портрета из «Военной галереи 1812 г.»; ${VORONOVSKY}, ил. 13 к с. 120`, url: plate(165), grade: 'V' }],
   },
   {
-    id: 'ostermann', name: 'А. И. Остерман-Толстой', born: 1770, seen: 1812, height: 1.78, stout: 0,
+    id: 'ostermann', name: 'А. И. Остерман-Толстой', born: 1770, seen: 1812, died: 1857, height: 1.78, stout: 0,
     /* a profile with a long straight nose and a strong chin; light hair brushed up and back */
     face: { wide: 0.96, long: 1.04, jaw: 1, chin: 0.5, noseLen: 1.12, hook: 0.05, noseW: 0.92, lips: 0.85, mouth: 0.98, eyeSize: 1.05, lid: 0.15, browH: 0.2, browThick: 0.8, forehead: 0.4, cheek: 0.4 },
     hair: { colour: 0xb3a58e, grey: 0.2, volume: 0.6, curl: 0.25, bald: 0.15, burn: 0.3 },
@@ -157,7 +161,7 @@ export const LIKENESSES: readonly Likeness[] = [
     sources: [{ kind: 'portrait', text: `Гр. А. И. Остерман-Толстой; ${OVRO3}, лист «Вожди русской армии», с. 17 по нумерации листа`, url: ovro3(190), grade: 'V' }],
   },
   {
-    id: 'toll', name: 'К. Ф. Толь', born: 1777, seen: 1812, height: 1.72, stout: 0.45,
+    id: 'toll', name: 'К. Ф. Толь', born: 1777, seen: 1812, died: 1842, height: 1.72, stout: 0.45,
     /* a young round full face, small smiling mouth, a short nose; fair hair gone back from the brow, short whiskers */
     face: { wide: 1.05, full: 0.7, jowl: 0.2, chin2: 0.15, chin: 0.1, noseLen: 0.95, hook: -0.15, noseW: 1.05, bulb: 0.3, lips: 0.95, mouth: 0.95, eyeSize: 1, lid: 0.15, browH: 0.2, browThick: 0.8, forehead: 0.5, cheek: 0.1 },
     hair: { colour: 0x8a7050, grey: 0, bald: 0.55, temple: 0.5, volume: 0.25, fringe: 0.2, burn: 0.6, burnW: 0.1 },
@@ -169,7 +173,7 @@ export const LIKENESSES: readonly Likeness[] = [
     ],
   },
   {
-    id: 'uvarov', name: 'Ф. П. Уваров', born: 1769, seen: 1812, height: 1.84, stout: 0.4,
+    id: 'uvarov', name: 'Ф. П. Уваров', born: 1769, seen: 1812, died: 1824, height: 1.84, stout: 0.4,
     /* tall; a broad full face, a straight nose; dark hair, whiskers */
     face: { wide: 1.04, full: 0.5, jowl: 0.3, chin2: 0.2, chin: 0.1, noseLen: 1.02, hook: 0.05, noseW: 1.08, bulb: 0.25, lips: 1.05, mouth: 1, eyeSize: 0.98, lid: 0.3, browH: -0.1, browThick: 1.1, forehead: 0.3, cheek: 0.25 },
     hair: { colour: 0x2e231b, grey: 0.15, bald: 0.25, volume: 0.35, fringe: 0.3, burn: 0.8, burnW: 0.3 },
@@ -178,7 +182,7 @@ export const LIKENESSES: readonly Likeness[] = [
     sources: [{ kind: 'words', text: 'Портрет не сверен; черты подобраны, чтобы отличить его от соседей по совету (реконструкция)', grade: 'U' }],
   },
   {
-    id: 'berthier', name: 'Л.-А. Бертье', born: 1753, seen: 1812, height: 1.66, stout: 0.35,
+    id: 'berthier', name: 'Л.-А. Бертье', born: 1753, seen: 1812, died: 1815, height: 1.66, stout: 0.35,
     /* a heavy head, a short snub nose, a wide mouth; thick frizzy hair going grey */
     face: { wide: 1.06, full: 0.4, jowl: 0.35, chin: 0, jaw: 1.04, noseLen: 0.92, hook: -0.35, noseW: 1.15, bulb: 0.4, lips: 1.05, mouth: 1.08, eyeSize: 0.96, lid: 0.4, browH: 0, browThick: 1.1, forehead: 0.3, cheek: 0.3 },
     hair: { colour: 0x6a5a48, grey: 0.45, volume: 0.75, curl: 1, fringe: 0.3, burn: 0.35 },
@@ -187,7 +191,7 @@ export const LIKENESSES: readonly Likeness[] = [
     sources: [{ kind: 'portrait', text: `Бертье, на листе «Вице-король. Мюрат, Мортье, Бертье»; ${VORONOVSKY}, ил. 39 к с. 212`, url: plate(311), grade: 'V' }],
   },
   {
-    id: 'alexander-i', name: 'Александр I', born: 1777, seen: 1812, height: 1.78, stout: 0.2,
+    id: 'alexander-i', name: 'Александр I', born: 1777, seen: 1812, died: 1825, height: 1.78, stout: 0.2,
     /* a round soft face, a straight nose, a small full mouth, blue eyes; fair hair thin over the brow, curls brought forward at the
        temples, short whiskers */
     face: { wide: 1.02, full: 0.35, chin: 0.15, jaw: 0.98, noseLen: 1.02, hook: 0, noseW: 0.95, lips: 1.05, mouth: 0.92, eyeSize: 1.06, lid: 0.15, browH: 0.3, browThick: 0.7, forehead: 0.9, cheek: 0.1 },
@@ -200,7 +204,7 @@ export const LIKENESSES: readonly Likeness[] = [
     ],
   },
   {
-    id: 'bagration', name: 'П. И. Багратион', born: 1769, seen: 1812, height: 1.68, stout: 0,
+    id: 'bagration', name: 'П. И. Багратион', born: 1769, seen: 1812, died: 1812, height: 1.68, stout: 0,
     /* a long face with the long aquiline nose, dark eyes; black curling hair and long whiskers */
     face: { wide: 0.97, long: 1.05, jaw: 1, chin: 0.25, noseLen: 1.2, hook: 1, noseW: 1.02, bulb: 0.1, lips: 0.9, mouth: 0.96, eyeSize: 1.04, lid: 0.3, browH: -0.1, browThick: 1.3, forehead: 0.4, cheek: 0.45 },
     hair: { colour: 0x1c1612, grey: 0.05, volume: 0.55, curl: 0.85, fringe: 0.3, burn: 1, burnW: 0.4, nape: 0.1 },
@@ -208,10 +212,76 @@ export const LIKENESSES: readonly Likeness[] = [
     basis: 'По портрету Дж. Доу и мастерской из Военной галереи 1812 г. (Эрмитаж, ГЭ-7818) в издании 1912 г.: длинный орлиный нос, чёрные вьющиеся волосы, бакенбарды.',
     sources: [{ kind: 'portrait', text: `Багратион, с портрета из «Военной галереи 1812 г.» (Дж. Доу и мастерская; Эрмитаж, ГЭ-7818); ${VORONOVSKY}, ил. 5 к с. 80`, url: plate(103), grade: 'V' }],
   },
+  /* ———— the 19th and 20th centuries: from photographs (the Library of Congress, the Bain collection: no known restrictions) ———— */
+  {
+    id: 'marx', name: 'К. Маркс', born: 1818, seen: 1867, died: 1883, height: 1.75, stout: 0.4,
+    /* a broad face behind the beard, a broad nose, dark brows under the white of the hair; the mane swept back to the collar */
+    face: { wide: 1.07, full: 0.4, jaw: 1.06, chin: 0.1, noseLen: 1.02, hook: 0.1, noseW: 1.2, bulb: 0.35, lips: 1, mouth: 1, eyeSize: 0.95, lid: 0.3, browH: -0.3, browThick: 1.5, forehead: 0.7, cheek: 0.3 },
+    hair: { colour: 0x8f8a82, grey: 0.6, volume: 1, curl: 0.55, nape: 0.75, bald: 0.2, burn: 1, burnW: 0.6 },
+    beard: { len: 0.12, colour: 0xa49e94, thick: 1.6, spread: 0.85, span: 1 },
+    moustache: { k: 1.1, droop: 0.6, thick: 1.4 },
+    eyes: 0x3a2e26,
+    basis: 'По гравюре из архива Библиотеки Конгресса: густая грива назад, большая борода с проседью, тёмные брови.',
+    sources: [{ kind: 'portrait', text: 'Karl Marx, гравюра на дереве, без даты; Library of Congress, Prints and Photographs Division, BIOG FILE - Marx, Karl [item] [P&P] (no known restrictions)', url: 'https://www.loc.gov/item/2004672075/', grade: 'V' }],
+  },
+  {
+    id: 'alexander-ii', name: 'Александр II', born: 1818, seen: 1866, died: 1881, height: 1.85, stout: 0.15,
+    /* a long face, large eyes, a straight nose; bald over the brow; the whiskers grown down to the great moustache, the chin shaved */
+    face: { wide: 1, long: 1.05, jaw: 1.02, chin: 0.25, noseLen: 1.06, hook: 0.1, noseW: 1, lips: 0.95, mouth: 1, eyeSize: 1.08, lid: 0.25, browH: 0.1, browThick: 1, forehead: 0.8, cheek: 0.3 },
+    hair: { colour: 0x6e5a44, grey: 0.25, bald: 0.85, temple: 0.6, crown: 0.35, burn: 1, burnW: 0.5 },
+    beard: { len: 0.02, colour: 0x6e5a44, thick: 1.2, chops: true, span: 1 },
+    moustache: { k: 1.25, droop: 0.35, thick: 1.4 },
+    eyes: 0x5a6a7a,
+    basis: 'Облик по многочисленным фотографиям 1860-х годов; запись фотографии в нашей базе ещё не сверена: высокий, лысеющий, бакенбарды, переходящие в усы.',
+    sources: [{ kind: 'photo', text: 'Фотография в базе проекта не сверена (полоса P, задача P-4): черты по общеизвестной иконографии 1860-х годов, реконструкция', grade: 'U' }],
+  },
+  {
+    id: 'nicholas-ii', name: 'Николай II', born: 1868, seen: 1917, died: 1918, aliases: ['nicholas'], height: 1.7, stout: 0.1,
+    /* a narrow face, light eyes, a straight nose; short hair parted on the left; a short trimmed beard and moustache */
+    face: { wide: 0.96, long: 1.02, jaw: 0.98, chin: 0, noseLen: 1.03, hook: 0.05, noseW: 0.98, lips: 0.9, mouth: 0.96, eyeSize: 1.04, lid: 0.35, browH: 0.15, browThick: 0.9, forehead: 0.5, cheek: 0.3 },
+    hair: { colour: 0x6e5034, grey: 0.15, part: 0.9, temple: 0.4, bald: 0.2, burn: 0.7 },
+    beard: { len: 0.03, colour: 0x7a5636, thick: 0.85, span: 0.96, spread: 0.1 },
+    moustache: { k: 1.05, droop: 0.15, thick: 1 },
+    eyes: 0x6a7f92,
+    basis: 'По снимкам Bain News Service (Библиотека Конгресса): узкое лицо, светлые глаза, пробор слева, короткая борода и усы.',
+    sources: [
+      { kind: 'photo', text: 'Czar at age when he inherited throne, 1894; Bain News Service; Library of Congress, LC-B2- 792-3 [P&P] (no known restrictions)', url: 'https://www.loc.gov/item/2014683867/', grade: 'V' },
+      { kind: 'photo', text: 'Николай II и цесаревич Алексей, 1917; Bain News Service; Library of Congress, LC-B2- 3681-1 [P&P]', url: 'https://www.loc.gov/item/2014700375/', grade: 'V' },
+    ],
+  },
+  {
+    id: 'lenin', name: 'В. И. Ленин', born: 1870, seen: 1917, died: 1924, height: 1.65, stout: 0.15,
+    /* a great bald dome over a broad forehead, high cheekbones, narrowed eyes; reddish hair left at the sides; a small pointed beard */
+    face: { wide: 1.04, long: 0.98, jaw: 1, chin: 0.1, noseLen: 0.98, hook: -0.1, noseW: 1.1, bulb: 0.25, lips: 0.95, mouth: 1, eyeSize: 0.9, lid: 0.45, squint: [0.18, 0.18], browH: -0.2, browThick: 1, forehead: 1, cheek: 0.75 },
+    hair: { colour: 0x7a4e30, grey: 0, crown: 1, burn: 0.5, burnW: 0.2 },
+    beard: { len: 0.032, colour: 0x8a5634, thick: 0.75, span: 0.62, point: 0.7 },
+    moustache: { k: 0.95, droop: 0.1, thick: 0.9 },
+    eyes: 0x4a3a2c,
+    basis: 'По снимкам Bain News Service (Библиотека Конгресса): лысый купол, рыжеватые волосы по бокам, прищур, бородка клинышком.',
+    sources: [
+      { kind: 'photo', text: 'Lenin, ок. 1915–1920; Bain News Service; Library of Congress, LC-B2- 5239-8 [P&P] (no known restrictions)', url: 'https://www.loc.gov/item/2014710954/', grade: 'V' },
+      { kind: 'photo', text: 'Lenin, ок. 1920–1925; Bain News Service; Library of Congress, LC-B2- 5834-15 [P&P]', url: 'https://www.loc.gov/item/2014715123/', grade: 'V' },
+    ],
+  },
+  {
+    id: 'trotsky', name: 'Л. Д. Троцкий', born: 1879, seen: 1917, died: 1940, height: 1.74, stout: 0,
+    /* a high forehead under a shock of dark hair brushed up; a small pointed beard and moustache; the pince-nez */
+    face: { wide: 1, long: 1.04, jaw: 0.98, chin: 0.2, noseLen: 1.05, hook: 0.25, noseW: 1.02, lips: 1, mouth: 0.98, eyeSize: 1, lid: 0.2, browH: 0.1, browThick: 1.1, forehead: 0.8, cheek: 0.35 },
+    hair: { colour: 0x2a2018, grey: 0, volume: 1, curl: 0.85, nape: 0.2, temple: 0.2 },
+    beard: { len: 0.036, colour: 0x2a2018, thick: 0.8, span: 0.55, point: 0.85 },
+    moustache: { k: 1, droop: 0.1, thick: 1 },
+    pinceNez: true, eyes: 0x4a5a68,
+    basis: 'По снимкам Bain News Service (Библиотека Конгресса): густые тёмные волосы вверх, бородка и усы, пенсне.',
+    sources: [
+      { kind: 'photo', text: 'Trotzky [Trotsky], ок. 1920–1925; Bain News Service; Library of Congress, LC-B2- 5858-2 [P&P] (no known restrictions)', url: 'https://www.loc.gov/item/2014715282/', grade: 'V' },
+      { kind: 'photo', text: 'Trotsky, ок. 1915–1920 (снимок с рисованного портрета); Bain News Service; Library of Congress, LC-B2- 4931-8 [P&P]', url: 'https://www.loc.gov/item/2014709056/', grade: 'V' },
+    ],
+  },
 ];
 
-const BY_ID = new Map(LIKENESSES.map((l) => [l.id, l]));
-/** The person whose figure this is, if any: a figure stands for a person when its id is the person's. */
+const BY_ID = new Map(LIKENESSES.flatMap((l) => [l.id, ...(l.aliases ?? [])].map((id) => [id, l] as const)));
+/** The person whose figure this is, if any: a figure stands for a person when its id is the person's
+ *  or one of the record's aliases. */
 export const likenessOf = (id: string): Likeness | undefined => BY_ID.get(id);
 /** A person's age in a year: the scene's, or the year the record shows the person in. */
 export const ageOf = (l: Likeness, year = l.seen): number => year - l.born;

@@ -37,6 +37,23 @@ describe('the likeness of a historical person', () => {
     for (const id of named) { expect(ids.has(id), id).toBe(true); expect(likenessOf(id), id).toBeDefined(); }
   });
 
+  it('a scene borrows a face only within the life of its person: every figure a record names stands in a year he lived', async () => {
+    let found = 0;
+    for (const [id, load] of Object.entries(ROOM_SCENES)) {
+      const scene = await load();
+      for (const f of scene.people ?? []) {
+        const l = likenessOf(f.id);
+        if (!l) continue;
+        found++;
+        expect(scene.year, `${id}/${f.id}`).toBeGreaterThanOrEqual(l.born + 15);
+        expect(scene.year, `${id}/${f.id}`).toBeLessThanOrEqual(l.died ?? l.born + 95);
+      }
+    }
+    /* Nicholas II in the Pskov carriage is «nicholas» there */
+    expect(likenessOf('nicholas')?.id).toBe('nicholas-ii');
+    expect(found).toBeGreaterThanOrEqual(16);
+  });
+
   it('is one man in every scene: the same head whatever he does and wherever he stands', () => {
     const a = headOf(man('kutuzov', { space: 'izba', pose: 'sit' })), b = headOf(man('kutuzov', { space: 'izba', pose: 'talk', at: [4, -2], turn: 90 }));
     expect(a.length).toBeGreaterThan(1000); expect(b).toEqual(a);
