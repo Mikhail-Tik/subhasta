@@ -286,7 +286,7 @@ const clutter: Scatter[] = [
 ];
 
 export const winterPalace1914: RoomScene = {
-  schemaVersion: '2.17',
+  schemaVersion: '2.18',
   id: 'winter-palace-1914',
   place: 'Петербург',
   title: 'Зимний дворец: манифест о войне',
@@ -586,6 +586,8 @@ export const winterPalace1914: RoomScene = {
       title: 'The Study of the Great Russian Revolution in the Light of Historical and Cultural Standard and the Newest Educational Literature on History in Secondary School',
       year: 2017, note: 'DOI 10.5281/zenodo.1116638; заглавие и аннотация прочитаны (OpenAlex) 16.12.2026 для сцены «Смольный»; здесь — только заглавие.' },
   ],
+  weather: { cover: 0.35, snow: false,
+    note: ours('Летний день — по дате.', 'Погоды 2 августа 1914 года в Петербурге прочитанные источники не записали.') },
   gaps: [
     'Зал. Задание проекта и Палеолог называют его Георгиевским («salle de Saint-Georges», фр. т. 1, с. 45; англ. — «St. George\'s gallery», с. 50), но Палеолог же пишет, что он тянется вдоль набережной Невы. Отчёт «Высочайший выход» 1914 года четырежды называет Николаевский зал (с. 11, 13). Сцена идёт за отчётом; дневника Николая II за 1914 год на archive.org мы не нашли (там издание 1890—1906 гг.).',
     'Порядок службы: по отчёту сначала прочитан манифест, затем отслужен молебен (с. 13); по Палеологу — сначала служба, потом манифест (англ., с. 51). Сцена показывает минуту после молебна — клятву.',
