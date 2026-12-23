@@ -588,7 +588,7 @@
   восьми одинаковых подписей подряд; проверка в `tests/who.test.ts` поднята с 3 знаков до согласованной длины.
 
 ### B-42 P1 Толпа Смольного: у всех одна причёска — шапка волос одной формы
-- status: claimed
+- status: done · 9937dd76 (сборка `docs` ec40dc7c); STATE v147
 - owner: claude-immersion · branch claude/B-42-crowd-hair · 2026-12-23 UTC
 - files: `chrono/src/field3d/room/streets.ts` (`crowdHead` и шейдер толпы), `chrono/tests/nature.test.ts`
 - evidence: Михаил, 23 дек: «Почему причёски и цвет волос у всех одинаковые?» С B-35 у толпы пять цветов волос, фуражки, папахи
@@ -597,8 +597,8 @@
   узел на затылке у женщин без платка), усы и борода у части мужчин, седина чаще у лысых; одна отрисовка на класс, как прежде.
 
 ### B-43 P1 Смольный 1917: вещи времени в руки
-- status: claimed
-- owner: claude-immersion · branch claude/B-43-smolny-things · 2026-12-23 UTC
+- status: done · f59fb287, 30bd71a3 (сборка `docs` ec40dc7c); STATE v147
+- owner: claude-immersion · branch claude/B-42-crowd-hair (вместе с B-42) · 2026-12-23 UTC
 - files: `chrono/src/data/eras/timemachine/petrograd-1917.ts` (`items`), `chrono/src/field3d/room/props.ts` (новые формы), тесты
 - note: остальное содержание эпохи революции (новые сцены, лица, Февраль, Октябрь, Екатеринбург) — у полосы эпохи революции.
 - evidence: Михаил, 23 дек: «Что можно взять в руки?» В зале и коридоре семь вещей: декрет, газета декретов, стол, чернильница,
