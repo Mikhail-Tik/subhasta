@@ -616,7 +616,7 @@
   карточкой и источником; прежние вещи и детали на месте.
 
 ### B-45 P2 Поклонная гора и Петровский дворец: вещи и голос сержанта гвардии Бургоня
-- status: in progress
+- status: done · `82bed4f`…`076569a` (сборка `docs` eaecaf2); STATE v160
 - owner: claude-immersion · branch claude/B-45-bourgogne · 2026-12-23 UTC
 - files: `chrono/src/data/eras/timemachine/poklonnaya-1812.ts`, `chrono/src/data/eras/timemachine/petrovsky-1812.ts`,
   `chrono/src/field3d/room/shapes/poklonnaya.ts`, `chrono/src/field3d/room/shapes/petrovsky.ts`, `data/research/v91/bourgogne_1812.json`,
@@ -631,7 +631,7 @@
   точки и детали на месте.
 
 ### B-46 P2 Тарутино, Фили, Малоярославец: вещи по Глинке и Ермолову
-- status: in progress
+- status: done · `d917620` (сборка `docs` eaecaf2); STATE v160
 - owner: claude-immersion · branch claude/B-46-glinka · 2026-12-23 UTC
 - files: `chrono/src/data/eras/timemachine/tarutino-1812.ts`, `chrono/src/data/eras/timemachine/fili-1812.ts`,
   `chrono/src/data/eras/timemachine/maloyaroslavets-1812.ts`, `chrono/src/field3d/room/shapes/tarutino.ts`,

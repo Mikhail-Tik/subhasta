@@ -18,6 +18,23 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v160 — 23 Dec 2026: new things to take in the hand in five scenes of 1812, by Bourgogne, Labaume, Glinka and Ermolov (B-45, B-46).**
+  Code `82bed4f`…`076569a`, docs `eaecaf2`. **Poklonnaya:** a drum of the Guard («Un roulement de tous les tambours de la Garde…
+  C'est le signal d'entrer en ville. Il était trois heures», Mémoires du sergent Bourgogne, 6e éd., Hachette 1910, p. 14) and a
+  grenadier's pack («l'ordre de se mettre en grande tenue arrive», «plus de douze cents lieues», p. 13; white gaiters and gloves after
+  the Musée de l'Armée record); the hill's name is now confirmed by two eyewitnesses (Ségur p. 31, Bourgogne's Russian priest p. 14);
+  under «В это же время» Kutuzov's redoubt on the same hill the day before and Ermolov's «Здоров ли ты?» (Записки, 1865, с. 208).
+  **Petrovsky:** furs by the soldiers' fire (Labaume 1814, p. 205 + Bourgogne p. 30: confirmed), with «Rostopchin avait fait emmener
+  toutes les pompes» (p. 30); the battalion of the 2nd chasseurs that kept the Kremlin palace (p. 27). **Tarutino:** a sutler's tray
+  with a watermelon, grapes and a pineapple («можно покупать арбузы, виноград и даже ананасы!», Ф. Н. Глинка, «Письма русского офицера»,
+  М.: Правда, 1990, с. 84; he came to the camp six days after the scene's evening, the card says so). **Fili:** Kutuzov's order of
+  29 August to the governor of Kaluga to send the provision transports to the Ryazan road (Ермолов, с. 210) and Rostopchin's «…увидите
+  её пылающую!» (с. 209). **Maloyaroslavets:** Glinka's notebook («В глазах наших сгорел и разрушился Малый Ярославец»; Miloradovich
+  «крылатый», с. 88). Every page read on its image; records `data/research/v91/bourgogne_1812.json`, `glinka_ermolov_1812.json`.
+  Nothing removed: `tests/kept.json` and `tests/floor/floor.json` extended. tsc, vitest 1431, pack, walk clean (14 ok). Shots:
+  `/mnt/project-files/shots/immersion/new-things-b45-b46.jpg`. Unused finds kept in the records: Glinka p. 87 (Cossacks burn sofas and
+  Voltaire chairs near Tarutino, 9 Oct), Labaume p. 230 (a pelisse bartered for sugar and coffee), Bourgogne's «Revue de mon sac»
+  (20 Oct) for a retreat scene.
 - **v159 — 23 Dec 2026: the relief round Grisslehamn and Borgå** (claude-code; D-34; code 71d51b22, docs 46d61c35). The two new scenes of «Финляндия» (N-44) — Kulnev on the Swedish shore at Grisslehamn, 7 (19) March 1809, and the Diet of Borgå (Porvoo) — have their places in `data/globe/places-epoch.json`, and `tools/globe_fine.py --levels 5,6 --missing` cut 5 tiles of level 5 and 16 of level 6 round them. Tests 1425.
 - **v158 (23 Dec 2026): ChronoGlobe — the prologue and epilogue grow evenly: fourteen new scenes, nine new voices, every scene its own
   picture (board N-40…N-43, lane «Ядро 1812 и параллели», Claude).** Code `bf469049` (stack `a1b38ff4`…`bf469049`), docs `72a02a6f`.
