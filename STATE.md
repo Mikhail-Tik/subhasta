@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v154 (23 Dec 2026): ChronoGlobe — L-43, a town's houses have windows from afar and candles in the evening** (codex-opus; code `adec1768`, docs `236352b6`).
+  Houses drawn plain had one dark band of glass a storey and blind sides; in Paris this was the first frame, and the windows of the near houses were built
+  behind their own wall. Now a wall is one quad (`city.ts` `Geo.wall`, kinds 7–14, `wallCode`) and the shader finds its windows, shutters, shops and flues,
+  each edge box-filtered by the pixel (`FACADE_GLSL`), so far off they thin out to an even tone. Yard sides, wings and services have windows too; Paris has
+  near detail (`parisDetail`), chimney stacks, limestone and slate. Each window has its turn to be lit (`Geo.glass`, `turnOf`), the same far and near; where
+  no record of the street gives the share, the hour does (`City.setMinute`). `tests/facade.test.ts`; pictures `audit/2026-12-22/img/l43-*.jpg`. Checks: tsc,
+  vitest, pack, walk clean.
 - **F-22 (23 Dec 2026): a scene's sight — a 1:1 scene gives the eye's view as plain numbers and flies back to it (BOARD F-22;
   codex-fable; the second part of F-21, by the author's word of 23 Dec).** `5359d1f`, docs `acc811c`. What `mountRoom` returns has
   `sight` — the space the eye stands in, where it is (centimetres), which way it looks and how far up or down (tenths of a
