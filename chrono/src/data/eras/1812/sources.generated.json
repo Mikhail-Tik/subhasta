@@ -701,6 +701,16 @@
   "note": "Орфография современная — так в издании."
  },
  {
+  "id": "goethe-zelter-1833-t1",
+  "sourceType": "memoir",
+  "authorOrInstitution": "И. В. Гёте, К. Ф. Цельтер; изд. Ф. В. Ример",
+  "title": "Briefwechsel zwischen Goethe und Zelter in den Jahren 1796 bis 1832. Th. 1: Die Jahre 1796 bis 1811. Berlin: Duncker und Humblot, 1833",
+  "year": 1833,
+  "url": "https://archive.org/details/briefwechselzwi02unkngoog",
+  "host": "facsimile",
+  "note": "Постраничная копия (оцифровка Google) в Internet Archive; титульный лист — лист n7. Орфография издания; длинное s передано как s."
+ },
+ {
   "id": "goethe-zelter-1833-t2",
   "sourceType": "memoir",
   "authorOrInstitution": "И. В. Гёте, К. Ф. Цельтер; изд. Ф. В. Ример",
@@ -945,6 +955,15 @@
   "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 22. Paris: H. Plon; J. Dumaine, 1867",
   "year": 1867,
   "url": "https://archive.org/details/correspondancede22napouoft",
+  "host": "facsimile"
+ },
+ {
+  "id": "napoleon-corr-t7",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Наполеон I",
+  "title": "Correspondance de Napoléon Ier, publiée par ordre de l’empereur Napoléon III. T. 7. Paris: H. Plon; J. Dumaine, 1861",
+  "year": 1861,
+  "url": "https://archive.org/details/correspondancede07napouoft",
   "host": "facsimile"
  },
  {

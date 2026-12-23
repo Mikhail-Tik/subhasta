@@ -1,5 +1,39 @@
 [
  {
+  "id": "karamzin-strasbourg-1789",
+  "chapterId": "roots",
+  "date": {
+   "start": "1789-08-06",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Страсбург: пиво «за здоровье нации»",
+  "context": "6 августа 1789 года, Страсбург, через два дня после ночи 4 августа, когда отменены сословные привилегии. Карамзин только что въехал во Францию: в Эльзасе вооружаются целые деревни, у поселян на шляпах кокарды. В том же письме — «Путешествуй, кто только может!»",
+  "excerpt": {
+   "text": "А в Стразбурге начинается новый бунт. Весь здешний гарнизон взволновался. Солдаты не слушаются Офицеров, пьют в трактирах даром, бегают с шумом по улицам, ругают своих начальников и пр. В глазах моих толпа пьяных солдат остановила ехавшего в карете Прелата, и принудила его пить пиво, из одной кружки с его кучером, за здоровье нации.",
+   "lang": "ru",
+   "speaker": "Н. М. Карамзин"
+  },
+  "provenance": {
+   "sourceId": "karamzin-letters-1984",
+   "citationDetail": "с. 93–94: письмо «Стразбург, Августа 6.»; выдержка, кокарды и «Путешествуй, кто только может!» — с. 94; за границей Карамзин датирует письма по новому стилю (примечания издания, к с. 5).",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Страсбург",
+   "coord": {
+    "lat": 48.5734,
+    "lng": 7.7521
+   }
+  },
+  "people": [
+   "karamzin"
+  ]
+ },
+ {
   "id": "rights-of-man-art1-1789",
   "chapterId": "roots",
   "date": {
@@ -260,6 +294,46 @@
   }
  },
  {
+  "id": "napoleon-paul-apoplexy-1801",
+  "chapterId": "roots",
+  "date": {
+   "start": "1801-04-12",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "letter",
+  "headline": "Париж: Бонапарт — брату: Павел I умер «от апоплексии»",
+  "context": "12 апреля 1801 года, Париж. Первый консул пишет брату Жозефу о смерти Павла I — в той версии, что объявлена в Петербурге: апоплексический удар. Ночь смерти он называет на сутки позже, чем она была.",
+  "excerpt": {
+   "text": "L’empereur de Russie est mort, dans la nuit du 24 au 25 mars, d’une attaque d’apoplexie. La vive douleur que je ressens de la mort d’un prince auquel je portais tant d’estime ne me permet pas d’entrer dans de plus grands développements. Son fils aîné lui a succédé et a reçu le serment de l’armée et de la capitale.",
+   "lang": "fr",
+   "speaker": "Наполеон Бонапарт",
+   "addressee": "Жозеф Бонапарт",
+   "translation": {
+    "text": "Император России умер в ночь с 24 на 25 марта от апоплексического удара. Живая скорбь, которую я испытываю о смерти государя, к которому питал столько уважения, не позволяет мне распространяться далее. Ему наследовал старший сын; армия и столица ему присягнули.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t7",
+   "citationDetail": "т. 7, № 5522, с. 115: «Paris, 22 germinal an IX (12 avril 1801)»; хранение — Dépôt de la guerre (так в издании).",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Париж",
+   "coord": {
+    "lat": 48.8566,
+    "lng": 2.3522
+   }
+  },
+  "people": [
+   "napoleon",
+   "paul-i"
+  ]
+ },
+ {
   "id": "c10-maistre-traur-enghien-1804",
   "chapterId": "roots",
   "date": {
@@ -329,6 +403,79 @@
   },
   "people": [
    "napoleon"
+  ]
+ },
+ {
+  "id": "kutuzov-braunau-ulm-1805",
+  "chapterId": "austerlitz",
+  "date": {
+   "start": "1805-10-22",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "report",
+  "headline": "Браунау: Кутузов — «единая защита» для Вены",
+  "context": "22 октября 1805 года, Браунау-на-Инне. Три дня назад армия Макка сдалась Наполеону у Ульма. Кутузов доносит царю: русская армия осталась одна перед втрое сильнейшим неприятелем, и за ней — сама Вена.",
+  "excerpt": {
+   "text": "…Соделавшись теперь, так сказать, единою защитою для самой Вены, если вдамся вперед, могу быть отрезан неприятелем, который троекратно сильнее меня, оставаясь здесь, равномерно должен ожидать, что буду атакован, и легко быть может, что принужденным найдусь ретироваться к самой Вене.",
+   "lang": "ru",
+   "speaker": "М. И. Кутузов",
+   "addressee": "Александр I"
+  },
+  "provenance": {
+   "sourceId": "korobkov-kutuzov-1947",
+   "citationDetail": "док. № 51 (из донесения Александру I, 10 [22] октября 1805 г., Браунау), с. 88; капитуляция армии Макка 7 (19) октября — примечание редакции там же.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Браунау-на-Инне",
+   "coord": {
+    "lat": 48.2565,
+    "lng": 13.0349
+   }
+  },
+  "people": [
+   "kutuzov",
+   "alexander-i"
+  ]
+ },
+ {
+  "id": "kutuzov-krems-whole-1805",
+  "chapterId": "austerlitz",
+  "date": {
+   "start": "1805-11-14",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "report",
+  "headline": "Эбершбрюн: «спасти должно целое»",
+  "context": "14 ноября 1805 года, за 18 дней до Аустерлица. Кутузов доносит царю: под Кремсом разбита целая дивизия Мортье, но накануне французы перешли Дунай у Вены и идут ему в тыл.",
+  "excerpt": {
+   "text": "Люди наши весьма утомлены; я должен перейти 5 миль в Эцельздорф, чтобы хотя несколько перейти те дороги, которые ведут мне в тыл. … Я от себя не скрываю, что могу на сем маршу потерять усталых может быть до тысячи человек, но спасти должно целое, буде возможно будет.",
+   "lang": "ru",
+   "speaker": "М. И. Кутузов",
+   "addressee": "Александр I"
+  },
+  "provenance": {
+   "sourceId": "korobkov-kutuzov-1947",
+   "citationDetail": "док. № 56 (донесение Александру I о сражении при Кремсе, 2 [14] ноября 1805 г., Эбершбрюн), с. 92–93; выдержка — с. 93.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Эбершбрюн, к северо-востоку от Кремса",
+   "coord": {
+    "lat": 48.52,
+    "lng": 15.86
+   },
+   "modernName": "Эберсбрунн (Нижняя Австрия)"
+  },
+  "people": [
+   "kutuzov",
+   "alexander-i"
   ]
  },
  {
@@ -741,6 +888,78 @@
   ]
  },
  {
+  "id": "goethe-russian-singers-1808",
+  "chapterId": "finland",
+  "date": {
+   "start": "1808-04-20",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "arts",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Веймар: петербургские певчие едут в Париж",
+  "context": "20 апреля 1808 года, Веймар. Гёте пишет берлинскому другу, композитору К. Ф. Цельтеру: на Пасху через город проехали восемь церковных певчих из Петербурга в Париж, к капелле русского посла, и оба праздничных дня пели в здешней греческой капелле.",
+  "excerpt": {
+   "text": "Dieses Osterfest gingen eben acht Kirchensänger hier durch, von Petersburg nach Paris, zur Capelle des Russischen Gesandten. Sie sangen in der hiesigen Griechischen Capelle die beyden Festtage, an welchen sie … nur noch allein ganz ächte alte Musikstücke aufführen. Das ähnlichste was ich davon gehört habe ist der Canto fermo der Italiäner",
+   "lang": "de",
+   "speaker": "И. В. Гёте",
+   "addressee": "К. Ф. Цельтер",
+   "translation": {
+    "text": "На эту Пасху здесь как раз проезжали восемь церковных певчих, из Петербурга в Париж, к капелле русского посланника. Оба праздничных дня они пели в здешней греческой капелле, а в эти дни у них исполняют одни лишь совсем подлинные старинные песнопения. Ближе всего к этому из того, что я слышал, — canto fermo итальянцев",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "goethe-zelter-1833-t1",
+   "citationDetail": "Th. 1, № 121, S. 312–313: «Weimar, den 20. April 1808»; выдержка — S. 312–313.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Веймар",
+   "coord": {
+    "lat": 50.9795,
+    "lng": 11.3235
+   }
+  }
+ },
+ {
+  "id": "zelter-weltwesen-1808",
+  "chapterId": "finland",
+  "date": {
+   "start": "1808-05-08",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "geopolitics",
+  "kind": "reflection",
+  "form": "letter",
+  "headline": "Берлин: Цельтер — о «безумной мировой суете»",
+  "context": "8 мая 1808 года, Берлин. Цельтер отвечает Гёте на письмо от 3 мая: тот пишет из Веймара, что надежду на возвращение старого, видно, придётся оставить совсем. Цельтер — о тлеющих обломках прежнего порядка и о «бедственных днях последних восемнадцати месяцев».",
+  "excerpt": {
+   "text": "Je mehr sich das tolle Weltwesen durcheinander wirrt, je — ruhiger, möcht' ich sagen, erhebt sich meine Natur aus den verkohlenden Bruchstücken einer Verfassungsmäßigkeit, woran Gewohnheit und Furcht festhalten. … ja ich erhole mich daran von den mühseligen, nothvollen Tagen der letzten achtzehn Monate",
+   "lang": "de",
+   "speaker": "К. Ф. Цельтер",
+   "addressee": "И. В. Гёте",
+   "translation": {
+    "text": "Чем больше запутывается безумная мировая суета, тем — я бы сказал — спокойнее поднимается моя натура из тлеющих обломков былого государственного порядка, за который держатся привычка и страх. … этим я отдыхаю от тяжких, бедственных дней последних восемнадцати месяцев",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "goethe-zelter-1833-t1",
+   "citationDetail": "Th. 1, № 123, S. 314–315: «Berlin, den 8. May 1808»; письмо Гёте № 122 («Weimar, den 3. May 1808») — S. 313–314; выдержка — S. 314–315.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Берлин",
+   "coord": {
+    "lat": 52.52,
+    "lng": 13.405
+   }
+  }
+ },
+ {
   "id": "c10-seville-junta-declares-war-1808",
   "chapterId": "finland",
   "date": {
@@ -945,6 +1164,114 @@
   "artworkId": "c10-brepols-wagram-1809"
  },
  {
+  "id": "zelter-professor-1809",
+  "chapterId": "finland",
+  "date": {
+   "start": "1809-07-10",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "arts",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Берлин: Цельтер стал профессором музыки",
+  "context": "10 июля 1809 года, Берлин. Композитор Цельтер дописывает Гёте письмо, начатое 12 июня: из газеты тот, верно, уже узнал, что Цельтер теперь профессор музыки при Академии искусств. 14 июля он уедет в Кёнигсберг.",
+  "excerpt": {
+   "text": "Aus der Zeitung werden Sie gesehn haben, daß ich Professor der Musik bey der Akademie der Künste geworden bin. … Hoffentlich wird unser Unglück uns den Nutzen bringen uns die theuren fremden Schmarotzer mit ihren Geschmäcken zu vertreiben.",
+   "lang": "de",
+   "speaker": "К. Ф. Цельтер",
+   "addressee": "И. В. Гёте",
+   "translation": {
+    "text": "Из газеты вы, верно, уже узнали, что я стал профессором музыки при Академии искусств. … Надеюсь, наше несчастье принесёт нам ту пользу, что прогонит дорогих чужеземных нахлебников с их вкусами.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "goethe-zelter-1833-t1",
+   "citationDetail": "Th. 1, № 135 («Berlin, den 12. Junius 1809», S. 362); приписки «Den 10. Julius» и «Den 14. Julius» (отъезд в Кёнигсберг) — S. 365.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Берлин",
+   "coord": {
+    "lat": 52.52,
+    "lng": 13.405
+   }
+  }
+ },
+ {
+  "id": "goethe-turnips-order-1809",
+  "chapterId": "finland",
+  "date": {
+   "start": "1809-09-16",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Йена: Гёте заказывает бранденбургскую репку",
+  "context": "16 сентября 1809 года, Йена. Гёте пишет Цельтеру, уехавшему летом в Кёнигсберг, — и пишет о нём в третьем лице, на случай, если тот ещё не вернулся. Просьба: шеффель настоящей бранденбургской репки, вовремя, до морозов.",
+  "excerpt": {
+   "text": "Wenn Herr Professor Zelter wieder nach Berlin zurückgekehrt ist, so ersuche ich ihn freundlichst mir von sich, sodann von unserm Eberwein Nachricht zu geben. … Zugleich wünschte ich daß Sie die Gefälligkeit hätten, mir einen Scheffel ächte Märkische Rübchen, zu rechter Zeit, vor dem Froste zu übersenden.",
+   "lang": "de",
+   "speaker": "И. В. Гёте",
+   "addressee": "К. Ф. Цельтер",
+   "translation": {
+    "text": "Если господин профессор Цельтер уже вернулся в Берлин, прошу его покорнейше известить меня о себе, а затем о нашем Эбервейне. … Заодно я хотел бы, чтобы вы были так любезны прислать мне шеффель настоящей бранденбургской репки, вовремя, до морозов.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "goethe-zelter-1833-t1",
+   "citationDetail": "Th. 1, № 137, S. 367–368: «Jena, den 16. September 1809»; выдержка — S. 367.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Йена",
+   "coord": {
+    "lat": 50.9271,
+    "lng": 11.5892
+   }
+  }
+ },
+ {
+  "id": "zelter-elective-affinities-1809",
+  "chapterId": "finland",
+  "date": {
+   "start": "1809-10-27",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "letter",
+  "headline": "Берлин: заглавие нового романа Гёте — «сенсация»",
+  "context": "27 октября 1809 года, Берлин. Цельтер прочёл новый роман Гёте «Избирательное сродство»: даже друзья не могут разгадать заглавие — «как, почему, откуда, куда?». А в конце — дошла ли репка? Гёте ответит 30 октября: дошла.",
+  "excerpt": {
+   "text": "So geht mir's wenn ich Ihre Romane lese und so ist mir's geworden, wie ich heute Ihre Wahlverwandtschaften las. … Der Titel Ihres Romans macht eine ganz besondere Sensation auch unter Ihren Freunden. Manche können gar nicht darüber wegkommen, daß ihnen alles Urtheil wie abgeschnitten ist … Ihre Rübchen sind hoffentlich angekommen",
+   "lang": "de",
+   "speaker": "К. Ф. Цельтер",
+   "addressee": "И. В. Гёте",
+   "translation": {
+    "text": "Так бывает со мной, когда я читаю ваши романы, и так стало со мной сегодня, когда я читал ваше «Избирательное сродство». … Заглавие вашего романа производит совершенно особую сенсацию и среди ваших друзей. Иные никак не могут смириться с тем, что у них словно отнято всякое суждение … Ваша репка, надеюсь, дошла",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "goethe-zelter-1833-t1",
+   "citationDetail": "Th. 1, № 139, S. 373–374: «Berlin, den 27. October 1809»; выдержка — S. 373–374; ответ Гёте «Weimar, den 30. October 1809» (№ 140, S. 375–376): «die Rübchen sind glücklich angekommen».",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Берлин",
+   "coord": {
+    "lat": 52.52,
+    "lng": 13.405
+   }
+  }
+ },
+ {
   "id": "c10-goya-que-valor",
   "chapterId": "finland",
   "date": {
@@ -1135,6 +1462,42 @@
     "lng": -0.1278
    }
   }
+ },
+ {
+  "id": "kutuzov-slobodzeya-vizier-1811",
+  "chapterId": "eve",
+  "date": {
+   "start": "1811-10-22",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "letter",
+  "headline": "Слободзея: визирь бежал на лодочке",
+  "context": "22 октября 1811 года, бивак у Малой Слободзеи на Дунае; через девять дней в Царском Селе откроется Лицей. Кутузов окружил турецкую армию на левом берегу и пишет военному министру Барклаю: пропитания к окружённым он «не пропустит».",
+  "excerpt": {
+   "text": "…визирь на другую ночь после победы, одержанной на правом берегу Дуная, прокрался сам-пять на маленькой лодочке в Рущук; ночь была весьма темная и дождливая… Положение войск турецких на сей стороне пребедственное — 8-й день как уже они не имеют хлеба и питаются лошадиным мясом без соли…",
+   "lang": "ru",
+   "speaker": "М. И. Кутузов",
+   "addressee": "М. Б. Барклай-де-Толли"
+  },
+  "provenance": {
+   "sourceId": "korobkov-kutuzov-1947",
+   "citationDetail": "док. № 84 (сообщение М. Б. Барклаю-де-Толли № 802, 10 [22] октября 1811 г., бивуаки при Малой Слободзее), с. 128–129; «пропитания к нему я не пропущу» — с. 128; выдержка — с. 129.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Малая Слободзея, бивак на Дунае",
+   "coord": {
+    "lat": 43.87,
+    "lng": 25.9
+   }
+  },
+  "people": [
+   "kutuzov",
+   "barclay"
+  ]
  },
  {
   "id": "austro-french-alliance-14-march-1812",
