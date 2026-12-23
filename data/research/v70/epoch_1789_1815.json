@@ -7967,6 +7967,40 @@
    "evidence": "documented",
    "form": "letter",
    "region": "army"
+  },
+  {
+   "id": "niles-kremlin-news-1813",
+   "chapter": "berezina",
+   "region": "washington",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "newspaper",
+   "date_ns": "1813-01-23",
+   "date_precision": "day",
+   "headline": "Балтимор: через три месяца узнают о взрыве Кремля",
+   "context": "23 января 1813 года, Балтимор, через 17 дней после манифеста об окончании войны. Еженедельник Найлса пересказывает только что пришедшие бюллетени Великой армии с 26-го по 29-й; последний помечен Смоленском, 11 ноября.",
+   "excerpt": {
+    "text": "The marshal duke of Treviso [Mortier] with the garrison, remained at Moscow, and on the 23d, at 2 o’clock in the morning, blew up the Kremlin, and finished the destruction of the proud city of the Czars, which the Russians themselves had begun, and nearly accomplished. Of the 4000 stone houses that stood in Moscow only 200 remain…",
+    "lang": "en",
+    "speaker": "The Weekly Register (Балтимор), изд. Х. Найлс",
+    "translation": "Маршал герцог Тревизский [Мортье] с гарнизоном остался в Москве и 23-го, в 2 часа ночи, взорвал Кремль и довершил разрушение гордого города царей, начатое и почти доведённое до конца самими русскими. Из 4000 каменных домов, стоявших в Москве, уцелело лишь 200…",
+    "translator": "перевод редакции"
+   },
+   "source": "weekly-register-v3-1812",
+   "citation_detail": "Vol. III, № 21 (Baltimore, Saturday, January 23, 1813), p. 335: заметка «French and Russians»; выдержка — там же.",
+   "flag": "V",
+   "place": {
+    "name": "Балтимор",
+    "lat": 39.2904,
+    "lng": -76.6122
+   },
+   "people": [],
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (лист n342, колонтитул «335»; дата номера — лист n328): выдержка совпала слово в слово."
+   },
+   "evidence": "documented"
   }
  ]
 }
