@@ -42,7 +42,7 @@ for (const spec of scenes) {
   await page.selectOption('.rm-tools select', 'high').catch(() => {});
   await page.waitForFunction(() => Number(document.querySelector('.rm-host canvas')?.dataset.painted || 0) >= 4, null, { timeout: 120000 }).catch(() => {});
   /* a scene that opens in a room comes down before its door and walks in: wait till the walk is over */
-  await page.waitForFunction(() => !document.querySelector('.rm-host')?.hasAttribute('data-arriving'), null, { timeout: 600000 }).catch(() => {});
+  await page.waitForFunction(() => document.querySelector('.rm-host canvas')?.dataset.arriving === 'false' && !document.querySelector('.rm-host')?.hasAttribute('data-arriving'), null, { timeout: 900000 }).catch(() => {});
   await page.waitForTimeout(1500); await frames(40);
   await page.screenshot({ path: join(out, `${tag}-0.png`) }); console.log('shot', id, 0);
   /* the plan: w/a/s/d steps and ←/→ turns, each letter held for a moment; '|' takes a shot */
