@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v142 — 23 Dec 2026: Petersburg 1825 — the works of St Isaac's and the stone yard by the Neva (B-40).** Rinaldi's church stands until 26 June (8 July) 1819, when the first stone of the renewal was laid (Pushkarev 1839, pp. 175–179). From then on the Senate square carries the new cathedral's works behind a plank hoarding (outline after Roth's plan of 1776 and Presnyakov's words: the hoarding «почти доходили до угла позднейшего здания синода», firewood behind it, 1926, pp. 117–118; Korff 1857, p. 208) and the stone yard at the corner of the Admiralty boulevard and the Neva, fifty paces from the monument (Presnyakov, p. 118). The Horse Guards' right flank rests on the stone, as Presnyakov writes. Foundation courses, hoists, heaps and sheds are a reconstruction and the cards say so. The plan generator takes outlines (poly_px, poly_ll); a card may carry its own «Что это». Code ee31291f, docs 648ec0dc.
 - **U-0 (23 Dec 2026): the format of a lesson's route and its link — lane U, the lesson mode (BOARD U-0; claude-lesson).**
   `439a9973`. `chrono/LESSONS.md` says what a teacher sees in the lesson mode (the route's strip at the foot in place of the film's
   line, folded and one click back; the world held at each stop; details on the stop's card; pointer, spotlight, blackout over every
