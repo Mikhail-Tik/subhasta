@@ -53,3 +53,37 @@ export function sightFrom(code: string): GroundSight | null {
   if (kind === 'w') return readSight({ mode: 'walk', x: v[0], z: v[1], bearing: v[2], tilt: v[3], eye: v[4], lens: v[5] });
   return null;
 }
+
+/* ───────── a 1:1 scene of the time machine ───────── */
+
+/** A 1:1 scene seen from the eye's place: the space of the scene it stands in, where the eye is (the scene's own metres: x east,
+ *  z south, y the eye's height over the scene's zero), which way it looks in the scene's own axes (degrees clockwise from −z)
+ *  and how far up or down, the lens. An eye higher than a man stands is in a flight, and comes back to it. */
+export interface RoomSight { mode: 'room'; space: string; x: number; y: number; z: number; bearing: number; tilt: number; lens: number }
+export type PlaceSight = GroundSight | RoomSight;
+
+/** The eye's view in a scene as a sight: `yaw` and `pitch` as the eye keeps them (radians; a turn to the left is a greater yaw). */
+export function roomSight(space: string, at: { x: number; y: number; z: number }, yaw: number, pitch: number, lens: number): RoomSight {
+  return { mode: 'room', space, x: fix(at.x, 2), y: fix(at.y, 2), z: fix(at.z, 2), bearing: fix(turn((-yaw * 180) / Math.PI), 1), tilt: fix(clamp((pitch * 180) / Math.PI, -85, 85), 1),
+    lens: fix(clamp(lens, 8, 90), 1) };
+}
+/** The point a sight looks at, ten metres before the eye: what the eye's flight to the sight is aimed at. */
+export function aimOf(s: RoomSight): [number, number, number] {
+  const b = (s.bearing * Math.PI) / 180, t = (s.tilt * Math.PI) / 180;
+  return [s.x + Math.sin(b) * Math.cos(t) * 10, s.y + Math.sin(t) * 10, s.z - Math.cos(b) * Math.cos(t) * 10];
+}
+/** A scene's sight read from outside: its numbers made safe; null when it is not one (no space, no place). */
+export function readRoomSight(v: unknown): RoomSight | null {
+  if (!v || typeof v !== 'object') return null;
+  const s = v as Record<string, unknown>, n = (k: string): number => (typeof s[k] === 'number' ? (s[k] as number) : Number.NaN);
+  if (s.mode !== 'room' || typeof s.space !== 'string' || !/^[\w-]{1,64}$/.test(s.space) || ![n('x'), n('y'), n('z')].every(Number.isFinite)) return null;
+  const rad = Math.PI / 180;
+  return roomSight(s.space, { x: n('x'), y: n('y'), z: n('z') }, -(Number.isFinite(n('bearing')) ? n('bearing') : 0) * rad, (Number.isFinite(n('tilt')) ? n('tilt') : 0) * rad, Number.isFinite(n('lens')) ? n('lens') : 55);
+}
+/** A scene's sight as a short string, and back: «r,space,x,y,z,bearing,tilt,lens». */
+export function roomSightCode(s: RoomSight): string { return ['r', s.space, s.x, s.y, s.z, s.bearing, s.tilt, s.lens].join(','); }
+export function roomSightFrom(code: string): RoomSight | null {
+  const [kind, space, ...rest] = code.split(','), v = rest.map(Number);
+  if (kind !== 'r' || !space || v.length !== 6 || v.some((x) => !Number.isFinite(x))) return null;
+  return readRoomSight({ mode: 'room', space, x: v[0], y: v[1], z: v[2], bearing: v[3], tilt: v[4], lens: v[5] });
+}

@@ -26,6 +26,7 @@ import { roomUi, type Stop } from './ui';
 import { buildPeople } from './people';
 import { figureAt } from './who';
 import type { Neighbour } from '../shared/doors';
+import { aimOf, roomSight, type RoomSight } from '../shared/sight';
 import { buildShafts, buildSky, buildSkyline, panesOf } from './atmosphere';
 import { buildNooks } from './nooks';
 import { surfaceSize } from './surfaces';
@@ -590,6 +591,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     return figureAt(all, seconds, ray.ray.origin, ray.ray.direction, seenNow, undefined, reach, wall ? wall.distance + 0.25 : Infinity)?.figure ?? null;
   };
   let hoverWho = false;
+  let flyingShown = false;
   canvas.addEventListener('pointermove', (e) => {
     if (e.buttons) return;
     const id = pick(e), who = !id && !holding && !!whoAt(e, false);
@@ -724,6 +726,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
       dirty = true;
     }
     ui.altitude(eye.flying ? camera.position.y : null);
+    /* the button «Полёт» / «Пешком» follows the eye however it came into the air or down (the key, the button, a recorded view) */
+    if (eye.flying !== flyingShown) { flyingShown = eye.flying; ui.setFlying(flyingShown); }
     /* in flight the eye is high above the roofs: the near plane moves out with the height, so floors laid a few millimetres apart
        (layers.ts) and the roofs' ridges keep their depth from a hundred metres up */
     const near = eye.flying || eye.arriving ? THREE.MathUtils.clamp(camera.position.y * 0.008, groundNear, 1.5) : groundNear;
@@ -852,5 +856,22 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     /** the scene's clock held (the lesson's «Мир»), or let run; a scene opened with less motion asked for holds always */
     hold: (on: boolean) => { held = on; },
     get held() { return paused || held; },
+    /** The eye's view as a few plain numbers (field3d/shared/sight.ts): the space it stands in, where it is, which way it looks,
+     *  the lens — what a lesson's stop records of a scene (the scene's state is in its address already). */
+    get sight(): RoomSight { return roomSight(state.space, eye.position, eye.yaw, eye.pitch, eye.lens); },
+    /** To a recorded view: the eye flies there on its curve — into another space of the scene if the view is in one, up into a
+     *  flight if the view is from the air — and looks where the view looks. A thing held is put back first. A view whose space
+     *  the scene does not have is not gone to. */
+    see(s: RoomSight): boolean {
+      if (!data.spaces.some((x) => x.id === s.space)) return false;
+      if (inHand) putBack();
+      if (holding) { holding = ''; eye.release(); }
+      if (s.space !== state.space) commit({ ...state, space: s.space }, false);
+      const to = spaceOf(s.space), aim = aimOf(s);
+      eye.enter(boundsOf(to.id), new THREE.Vector3(s.x, s.y, s.z), new THREE.Vector3(aim[0], aim[1], aim[2]), s.lens, s.y > (to.floor ?? 0) + EYE + 0.6);
+      ui.show(state, holding, inHand);
+      dirty = true;
+      return true;
+    },
   };
 }

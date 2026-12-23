@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { readSight, sightCode, sightFrom, sightOf, type GroundRig } from '../src/field3d/shared/sight';
+import { aimOf, readRoomSight, readSight, roomSight, roomSightCode, roomSightFrom, sightCode, sightFrom, sightOf, type GroundRig } from '../src/field3d/shared/sight';
 
 const src = (file: string): string => readFileSync(join(__dirname, '..', 'src', file), 'utf8');
 const rig = (more: Partial<GroundRig>): GroundRig => ({ mode: 'orbit', tx: 0, tz: 0, dist: 6000, pitch: 34, bearing: 290, wx: 0, wz: 0, wb: 0, wt: -2, eye: 1.7, ...more });
@@ -56,5 +56,49 @@ describe('the engines give and take a sight', () => {
     expect(view).toMatch(/orbitAt\([^)]*\): void \{[\s\S]{0,220}this\.hopAsk = true;/);
     expect(stage).toContain('get freeSight(): Pose | null');
     expect(stage).toContain('flyFree(lat: number, lng: number, distance?: number, pitch?: number, bearing?: number): void');
+  });
+});
+
+describe('the sight of a 1:1 scene (F-22)', () => {
+  it('is the space, the eye\'s place, where it looks and the lens — centimetres and tenths of a degree', () => {
+    /* in the hut at Fili, looking a little to the right of north and slightly down */
+    const s = roomSight('izba', { x: 1.2345, y: 1.7, z: -0.4567 }, -0.35, -0.1, 55);
+    expect(s).toEqual({ mode: 'room', space: 'izba', x: 1.23, y: 1.7, z: -0.46, bearing: 20.1, tilt: -5.7, lens: 55 });
+    /* a turn to the left is a greater yaw for the eye, a smaller bearing for the sight */
+    expect(roomSight('izba', { x: 0, y: 1.7, z: 0 }, Math.PI / 2, 0, 55).bearing).toBe(270);
+    expect(roomSight('izba', { x: 0, y: 1.7, z: 0 }, 0, 2, 200)).toMatchObject({ tilt: 85, lens: 90 });
+  });
+
+  it('looks ten metres before the eye, along its bearing and its tilt', () => {
+    const north = aimOf({ mode: 'room', space: 's', x: 1, y: 1.7, z: 2, bearing: 0, tilt: 0, lens: 55 });
+    expect(north[0]).toBeCloseTo(1, 9); expect(north[1]).toBeCloseTo(1.7, 9); expect(north[2]).toBeCloseTo(-8, 9);
+    const east = aimOf({ mode: 'room', space: 's', x: 1, y: 1.7, z: 2, bearing: 90, tilt: 0, lens: 55 });
+    expect(east[0]).toBeCloseTo(11, 9); expect(east[2]).toBeCloseTo(2, 9);
+    const down = aimOf({ mode: 'room', space: 's', x: 0, y: 30, z: 0, bearing: 0, tilt: -30, lens: 55 });
+    expect(down[1]).toBeCloseTo(25, 9); expect(down[2]).toBeCloseTo(-8.66, 2);
+    /* the aim read back by the eye's own rule (yaw from −x, −z; pitch from the height) gives the sight's bearing and tilt */
+    const s = roomSight('s', { x: 3, y: 2, z: -4 }, 1.1, 0.2, 40), a = aimOf(s);
+    const dx = a[0] - s.x, dy = a[1] - s.y, dz = a[2] - s.z;
+    expect((((-Math.atan2(-dx, -dz) * 180) / Math.PI) + 360) % 360).toBeCloseTo(s.bearing, 6);
+    expect((Math.atan2(dy, Math.hypot(dx, dz)) * 180) / Math.PI).toBeCloseTo(s.tilt, 6);
+  });
+
+  it('goes through an address and comes back the same; what is not a sight is not read as one', () => {
+    const s = roomSight('izba-frolova', { x: -2.5, y: 1.7, z: 3.25 }, 2.2, 0.05, 48), code = roomSightCode(s);
+    expect(code).toBe('r,izba-frolova,-2.5,1.7,3.25,233.9,2.9,48');
+    expect(roomSightFrom(code)).toEqual(s);
+    expect(roomSightCode(roomSightFrom(code)!)).toBe(code);
+    for (const bad of ['', 'r,izba', 'o,1,2,3,4,5,6', 'r,,1,2,3,4,5,6', 'r,izba,1,2,x,4,5,6', 'r,izba,1,2,3,4,5,6,7']) expect(roomSightFrom(bad)).toBeNull();
+    for (const bad of [null, {}, { mode: 'room' }, { mode: 'room', space: 'a b', x: 0, y: 0, z: 0 }, { mode: 'room', space: 'ok', x: 0, y: 'z', z: 0 }, { mode: 'orbit', space: 'ok', x: 0, y: 0, z: 0 }]) expect(readRoomSight(bad)).toBeNull();
+    expect(readRoomSight({ mode: 'room', space: 'yard', x: 1, y: 1.7, z: 2 })).toEqual({ mode: 'room', space: 'yard', x: 1, y: 1.7, z: 2, bearing: 0, tilt: 0, lens: 55 });
+  });
+
+  it('a scene gives its sight and flies to one, into another space and into the air', () => {
+    const room = src('field3d/room/index.ts');
+    expect(room).toContain('get sight(): RoomSight { return roomSight(state.space, eye.position, eye.yaw, eye.pitch, eye.lens); }');
+    expect(room).toMatch(/see\(s: RoomSight\): boolean \{[\s\S]{0,420}commit\(\{ \.\.\.state, space: s\.space \}, false\)[\s\S]{0,260}eye\.enter\(boundsOf\(to\.id\)/);
+    /* a view from the air is come to as a flight that stays in the air */
+    expect(room).toMatch(/s\.y > \(to\.floor \?\? 0\) \+ EYE \+ 0\.6\)/);
+    expect(src('field3d/room/camera.ts')).toContain('room.enter = (b, at, aim, lens, hover) => eye.enter(spaceTerrain(b), at, aim, lens, hover);');
   });
 });

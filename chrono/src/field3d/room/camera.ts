@@ -48,7 +48,7 @@ type Legs = Parameters<Eye['arrive']>[1];
 /** The shared eye with a space given as its Bounds, as the scene's engine has always called it. */
 export type RoomEye = Omit<Eye, 'enter' | 'start' | 'arrive' | 'setTerrain'> & {
   /** a new space: its walls, its ceiling; the eye flies to its first pose */
-  enter(b: Bounds, eye: THREE.Vector3, aim: THREE.Vector3, lens: number): void;
+  enter(b: Bounds, eye: THREE.Vector3, aim: THREE.Vector3, lens: number, hover?: boolean): void;
   /** the first frame of a visit: the eye starts a few metres back and comes forward (no cut into the scene) */
   start(b: Bounds, eye: THREE.Vector3, aim: THREE.Vector3, lens: number): void;
   /** the arrival from the globe (field3d/room/arrival.ts): the legs flown one after another */
@@ -63,7 +63,7 @@ export function roomCamera(canvas: HTMLCanvasElement, signal: AbortSignal): Room
   eye.setTerrain(spaceTerrain({ minX: -5, maxX: 5, minZ: -5, maxZ: 5, ceiling: 3 }));
   /* the eye's own handle stays the prototype: its getters (flying, arriving, descended, dragged…) go on reading its state */
   const room = Object.create(eye) as RoomEye;
-  room.enter = (b, at, aim, lens) => eye.enter(spaceTerrain(b), at, aim, lens);
+  room.enter = (b, at, aim, lens, hover) => eye.enter(spaceTerrain(b), at, aim, lens, hover);
   room.start = (b, at, aim, lens) => eye.start(spaceTerrain(b), at, aim, lens);
   room.arrive = (b, legs, lens, crossed) => eye.arrive(spaceTerrain(b), legs, lens, crossed);
   room.setBounds = (b) => eye.setTerrain(spaceTerrain(b));
