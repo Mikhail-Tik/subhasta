@@ -421,22 +421,35 @@ export const SHAPES_FILI: Record<string, Shape> = {
 
   /** B-51: a greatcoat rolled into a ring and hung on a peg; (1) unrolled, hanging by its collar */
   'fili-skatka': (s) => {
-    const k = new Kit(), COAT = 0x8e897c, COAT_DARK = 0x77736a, COLLAR = 0xa3302a, STRAP = 0xe6e0d2, PEG = 0x6a4a2e;
+    const k = new Kit(), COAT = 0x6c675e, COAT_DARK = 0x4a463f, COLLAR = 0x9a3028, STRAP = 0xe6e0d2, PEG = 0x6a4a2e;
     const PY = 0.86;                                        // the peg's height above the item's foot
     k.stick([0, PY, 0.1], [0, PY + 0.03, -0.09], 0.02, 0.016, PEG, 8).box(0.09, 0.12, 0.02, PEG, [0, PY, 0.1]);
     if (!s) {
-      /* the ring, 3½ вершка thick, hanging from the peg; the roll's folds as bands round it */
-      const R = 0.27, T = 0.075, CY = PY - R + T * 0.4;
-      k.arc(R, T, COAT, [0, CY, -0.02], undefined, Math.PI * 2, 10, 40);
-      for (let i = 0; i < 16; i++) {
-        const a = (i / 16) * Math.PI * 2;
-        k.arc(T + 0.003, 0.006, COAT_DARK, [Math.cos(a) * R, CY + Math.sin(a) * R, -0.02], [0, Math.PI / 2, -a + Math.PI / 2], Math.PI * 2, 4, 14);
+      /* the roll hung on the peg by its inner edge: its own weight pulls the loop into a pear, narrow at the peg, the ends
+         overlapping at the bottom; the coat's edge wound round the roll in a spiral as it was rolled */
+      const T = 0.068, H = 0.31, Y0 = PY - H + T + 0.02;
+      const pts: THREE.Vector3[] = [];
+      for (let i = 0; i <= 26; i++) {
+        const a = -0.32 + (i / 26) * (Math.PI * 2 + 0.64), w = 0.25 * (0.86 + 0.3 * Math.cos(a));
+        pts.push(new THREE.Vector3(w * Math.sin(a), Y0 - H * Math.cos(a), -0.03 + 0.05 * (i / 26 - 0.5) - 0.03 * Math.cos(a)));
       }
-      /* the ends bound at the bottom by the white strap and its brass buckle */
-      for (const dx of [-0.05, 0.05]) k.arc(T + 0.012, 0.008, STRAP, [dx, CY - R, -0.02], [0, Math.PI / 2, 0], Math.PI * 2, 4, 16);
-      k.box(0.03, 0.03, 0.01, BRASS, [0.05, CY - R - T - 0.01, -0.03]);
-      /* a corner of the red collar showing in the roll */
-      k.box(0.07, 0.03, 0.05, COLLAR, [0.18, CY + 0.19, -0.05], [0, 0, 0.7]);
+      const path = new THREE.CatmullRomCurve3(pts), tube = new THREE.TubeGeometry(path, 110, T, 10, false);
+      k.put(tube, COAT, [0, 0, 0]);
+      for (let i = 0; i < 170; i++) {
+        const at = (j: number): [number, number, number] => {
+          const u = j / 170, p = path.getPointAt(u), f = Math.min(110, Math.round(u * 110)), b = u * Math.PI * 2 * 7;
+          const n = tube.normals[f]!, bi = tube.binormals[f]!, c = Math.cos(b) * T * 1.02, d = Math.sin(b) * T * 1.02;
+          return [p.x + n.x * c + bi.x * d, p.y + n.y * c + bi.y * d, p.z + n.z * c + bi.z * d];
+        };
+        k.rod(at(i), at(i + 1), 0.006, COAT_DARK);
+      }
+      /* the roll's two ends, their cut cloth showing, and the white strap round both with its brass buckle */
+      for (const u of [0, 1]) { const p = path.getPointAt(u); k.put(new THREE.CircleGeometry(T * 0.98, 10).rotateY(Math.PI / 2), COAT_DARK, [p.x, p.y, p.z]); }
+      const zb = (path.getPointAt(0.046).z + path.getPointAt(0.954).z) / 2;
+      for (const dx of [-0.045, 0.045]) k.put(new THREE.TorusGeometry(T + 0.03, 0.009, 4, 18).rotateY(Math.PI / 2).scale(1, 0.78, 1), STRAP, [dx, Y0 - H, zb]);
+      k.box(0.028, 0.028, 0.01, BRASS, [0.045, Y0 - H - (T + 0.03) * 0.78, zb - 0.02]);
+      /* a sliver of the red collar at one end of the roll */
+      k.box(0.03, 0.018, 0.05, COLLAR, [path.getPointAt(0).x + 0.01, Y0 - H + T * 0.7, -0.05]);
       return k.done();
     }
     /* unrolled: the coat hanging from the peg by its collar, the skirts folded up once at the foot */
