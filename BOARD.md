@@ -1545,6 +1545,22 @@
 `data/research/v70/epoch_1789_1815.json` (раздел `nodes`, `editions`), тесты `chrono/tests/core1812.test.ts`, `quizzes.test.ts`, `voices.test.ts`.
 Полоса C (тексты и права) — соседняя: перед правкой общих файлов смотреть её взятые задачи.
 
+### C-18 P2 Схема 2.6 по решению автора (23 дек): тесак, дата шапки главы, вид источника для веб-страниц
+- status: claimed
+- owner: claude (поток «Тексты, источники и права») · 2026-12-23 UTC
+- branch: `chrono/texts-sources`
+- files: `chrono/src/core/validate.ts`, `chrono/src/types/chronoglobe.ts`, `chrono/src/core/load.ts`, `chrono/src/core/calendar.ts` (дата шапки), `chrono/src/data/eras/1812/index.ts` (версия), `chrono/src/ui/source.ts` и `chrono/src/ui/room.ts` (только названия родов источника и полка «Статьи и исследования», названия видов оружия), `tools/gen_depth_1812.py`, `tools/gen_frame_1812.py`, `tools/gen_synchrony_1812.py`, `tools/gen_lessons_1812.py`, выходы генераторов, новые тесты
+- evidence: F-16, F-22, `data/research/v74/material_ru.json` open «sidearm»; решение автора проекта 23 дек 2026 («если уверен больше, чем нет… внедряй»).
+- accept: тесак образца 1807 г. на полке оружия; двойная дата в шапке главы только у концов, где участвует Россия; энциклопедии и страницы порталов не называются исследованиями; схема 2.6, тесты и проход в браузере зелёные.
+
+### C-19 P1 Первый слой текстов короче и живее (принцип автора 23 дек, AGENTS.md «Как мы рассказываем»)
+- status: claimed
+- owner: claude (поток «Тексты, источники и права») · 2026-12-23 UTC
+- branch: `chrono/texts-sources`
+- files: `data/research/v54/frame_1812.json`, `data/research/v70/epoch_1789_1815.json` (только тексты), `data/research/v39/editorial_1812.json`, `data/research/v72/screen_ru.json`, генераторы и их выходы
+- evidence: подписи сцен рамки до 170 знаков с двумя датами и цифрами; повтор одного факта в подписи, «Источнике» и карточке.
+- accept: ни одного потерянного факта: подробности уходят в «Подробнее» / «Источник»; первый слой читается за время показа.
+
 ### N-1 P1 Бородино: сцены фильма до уровня «Кануна» (первая часть C-16)
 - status: done · `e921d1c1` (сборка — `f0ea23cb`)
 - owner: Claude · поток «Ядро 1812 и параллели» · 2026-12-22 UTC
