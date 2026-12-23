@@ -24,6 +24,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   «+ Этот кадр» and «Записать вид»; on arrival, after the view, the thing's card opens and, if it was held, it rises into the
   hand (checked: Borodino 10:00, the 1808 musket in hand). The detail «вещь» now works on a field too: «+ Деталь…» lists the
   things laid on that ground. `lesson-routes` checks a route's field things lie on its field. 1745 tests, walk clean.
+- **v183 (23 Dec 2026): ChronoGlobe — «Березина»: Ney crosses the Dnieper on the ice near Syrokorenye (board N-51, lane «Ядро 1812
+  и параллели», Claude).** Code `bde06d7d`, docs `6e296dc4`. Night of 6–7 (18–19) Nov. 1812: Ney with three thousand men by a bad map, a lame
+  peasant as guide, fires left burning, the crossing near midnight between Syrokorenye and Gusino, guns and wounded left, men crawling
+  «по едва-державшемуся льду на четвереньках»; the soldiers' «Bah! il saura bien nous tirer de ce chien de pays» (Bogdanovich, History
+  of the Patriotic War, t. 3, 1860, pp. 138–140, read on the page images). The library's t. 3 is cited through the alias
+  `bogdanovich-1859-t3-epoch`. Three voices of «В это же время»; prints (Brown): Campe's «Trauriges Bild der Französischen Retirade von
+  Moscau» (1812), Marshal Ney mezzotint. Lesson stops «Переправа через Березину» and «Манифест» are scenes 5 and 13 of «Березина».
+  era.test 168 scenes, 95 frame events. Checks: tsc, vitest 1745, pack, measure, walk clean (on the base before A-16…U-7).
 - **v182 (24 Dec 2026): ChronoGlobe — lane P: faces ready for lane R's new scenes** (Claude, «Портреты»; code `67b8432c`, `b91a6565`, docs `464940a9`).
   Six records in `room/likeness.ts` for the scenes on lane R's branches: Count Czernin at Brest-Litovsk (Bain, 1917); Witte, Baron Rosen, Komura and Takahira at
   Portsmouth (the envoys' postcard of 1905 and photographs, Library of Congress); Grand Duke Nikolai Nikolaevich at the Winter Palace in 1914 (LoC, 1914). They take

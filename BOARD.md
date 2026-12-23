@@ -2684,7 +2684,7 @@
   tsc, vitest 1183, pack, measure, walk чистые. В прологе одни правители ещё в 26 сценах — N-37.
 
 ### N-51 P2 «Березина»: Ней переходит Днепр по льду у Сырокоренья
-- status: claimed · ветка запушена (`claude/N-51-ney-ice`), тесты 1736 и сборка зелёные, идёт walk перед слиянием
+- status: done · `bde06d7d` (сборка `6e296dc4`)
 - owner: Claude · поток «Ядро 1812 и параллели» · 2026-12-23 UTC
 - branch: `claude/N-51-ney-ice`
 - files: `epoch_1789_1815.json` (бит главы berezina, алиас `bogdanovich-1859-t3-epoch`), генераторы, `scene_pics_1812.json`,
