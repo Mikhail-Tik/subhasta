@@ -1752,7 +1752,7 @@
   источника нет — без изменений.
 
 ### C-14 P2 Шлифовка текстов (находки codex-fable F-16 … F-21, F-23)
-- status: done (схема 2.6: тесак `sidearm`, `dateStyle` шапки главы и `formatSpan`, роды источника `encyclopedia` и `web_page` через `tools/source_kind.py`; тест `schema-26`)
+- status: claimed
 - owner: claude (поток «Тексты, источники и права») · 2026-12-22 UTC
 - branch: `chrono/texts-sources`
 - files: `tools/screen_1812.py` (одно написание имён на экране), `tools/gen_depth_1812.py`, `data/research/v39/editorial_1812.json`, `data/research/v54/frame_1812.json` (подписи, зачины), `data/research/v70/epoch_1789_1815.json` (только тексты узлов и событий, не их состав), выходы генераторов, `chrono/tests/screen-text.test.ts`; добавлено 22 дек: `data/research/v74/quizzes_1789_1815.json` (ссылки), `data/research/v76/**`, `data/research/v79/**` (новый), `tools/gen_lessons_1812.py`, `chrono/src/data/eras/europe/reading.ts` (только даты Тильзита), `chrono/tests/exam-days.test.ts` (новый)
@@ -1804,8 +1804,9 @@
 `data/research/v70/epoch_1789_1815.json` (раздел `nodes`, `editions`), тесты `chrono/tests/core1812.test.ts`, `quizzes.test.ts`, `voices.test.ts`.
 Полоса C (тексты и права) — соседняя: перед правкой общих файлов смотреть её взятые задачи.
 
-### C-18 P2 Схема 2.6 по решению автора (23 дек): тесак, дата шапки главы, вид источника для веб-страниц
-- status: claimed
+### C-21 P2 Схема 2.6 по решению автора (23 дек): тесак, дата шапки главы, вид источника для веб-страниц
+- note: в коммитах 23 дек назван C-18 — номер был уже занят (мосты через Колочу), переименовано.
+- status: done (схема 2.6: тесак `sidearm`, `dateStyle` шапки главы и `formatSpan`, роды источника `encyclopedia` и `web_page` через `tools/source_kind.py`; тест `schema-26`)
 - owner: claude (поток «Тексты, источники и права») · 2026-12-23 UTC
 - branch: `chrono/texts-sources`
 - files: `chrono/src/core/validate.ts`, `chrono/src/types/chronoglobe.ts`, `chrono/src/core/load.ts`, `chrono/src/core/calendar.ts` (дата шапки), `chrono/src/data/eras/1812/index.ts` (версия), `chrono/src/ui/source.ts` и `chrono/src/ui/room.ts` (только названия родов источника и полка «Статьи и исследования», названия видов оружия), `tools/gen_depth_1812.py`, `tools/gen_frame_1812.py`, `tools/gen_synchrony_1812.py`, `tools/gen_lessons_1812.py`, выходы генераторов, новые тесты
@@ -1821,7 +1822,8 @@
 - accept: ни одного потерянного факта: подробности уходят в «Подробнее» / «Источник»; первый слой читается за время показа.
 
 ### C-20 P2 Лист донского казака: белый султан назван в тексте, но не в рисунке
-- status: open
+- status: done — `gen_depth_1812.py` берёт цвет султана из слов о шапке, когда отдельной части `plume` нет; у `ru-don-cossack-1812` `plume` #ece7da (белый); тест `uniform-plume`
+- owner: claude (поток «Тексты, источники и права») · 2026-12-23 UTC
 - files: генератор мундиров в `tools/`, `chrono/src/data/eras/1812/uniforms.generated.json`
 - evidence: codex-opus, 23 дек: `ru-don-cossack-1812`, часть `headgear`: «белым султаном, у корня чёрным и оранжевым» (Висковатов, с. 5–7, V), а в `drawing`
   нет `plume`, и поле рисует шапку без султана. Поле `plume` в схеме есть, движок его уже умеет (L-40).

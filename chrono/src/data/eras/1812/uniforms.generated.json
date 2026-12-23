@@ -1659,7 +1659,8 @@
    "headgearColour": "#1b1a18",
    "metal": "gold",
    "weapon": "lance",
-   "piping": "#b22b2b"
+   "piping": "#b22b2b",
+   "plume": "#ece7da"
   },
   "provenance": {
    "sourceId": "a-v-viskovatov-122be2",

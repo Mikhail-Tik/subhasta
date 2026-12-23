@@ -586,6 +586,10 @@ for u in M.get('uniforms', []):
         if c: d[key] = c
     hc = colour(by.get('headgear'))
     if hc: d['headgearColour'] = hc
+    if 'plume' not in d:
+        # C-20: a sheet may name the plume inside the headgear's words («с … белым султаном, у корня чёрным и оранжевым»); its colour is the word before it
+        pm = re.search(r'(\S+)\s+султан', by.get('headgear') or '')
+        if pm and colour(pm.group(1)): d['plume'] = colour(pm.group(1))
     if by.get('armour') or re.search(r'кирас', allt):
         a = (by.get('armour') or allt).lower()
         d['armour'] = 'cuirass-black' if re.search(r'чёрн|черн', a) else 'cuirass-brass' if re.search(r'медн|латун|жёлт|желт', a) else 'cuirass-steel'
