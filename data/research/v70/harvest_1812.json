@@ -5882,5 +5882,31 @@
     "ru": "Новая крепость Корфу"
    }
   }
+ },
+ {
+  "for": [
+   "frame-karamzin-1811"
+  ],
+  "pic": {
+   "key": "loc-99615580-nikolai-mikhailovich-karamzin-portrait",
+   "page": "https://www.loc.gov/item/99615580/",
+   "inst": {
+    "en": "Library of Congress",
+    "ru": "Библиотека Конгресса США"
+   },
+   "year": 1880,
+   "lic": "The Library of Congress and its Meeting of Frontiers partners believe that many of the materials in Meeting of Frontiers are in the public domain or have no known copyright restrictions and are free t",
+   "u": "https://tile.loc.gov/storage-services/master/pnp/ppmsc/01500/01513u.tif",
+   "w": 968,
+   "h": 1600,
+   "w0": 3098,
+   "h0": 5120,
+   "date": "1880",
+   "title": "[Nikolai̦ Mikhai̦lovich Karamzin, head-and-shoulders portrait, facing slightly right]",
+   "cap": {
+    "en": "Nikolai Mikhailovich Karamzin, head-and-shoulders portrait",
+    "ru": "Николай Михайлович Карамзин, погрудный портрет"
+   }
+  }
  }
 ]

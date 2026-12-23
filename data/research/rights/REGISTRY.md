@@ -2,7 +2,7 @@
 
 Written by `tools/rights_registry.py` from the harvest records; do not edit by hand. Every picture is taken only where the holding institution itself marks it free to reuse, and the line below is its own wording. "Original" is the institution's full-resolution file; the website shows a web copy.
 
-**284 pictures**: 284 open, 0 to check, 0 without a file; 131 web copies of 2000 px or more, 145 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
+**285 pictures**: 285 open, 0 to check, 0 without a file; 131 web copies of 2000 px or more, 146 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
 
 | Picture | Institution | Rights, as the institution gives them | Web copy | Used in |
 |---|---|---|---|---|
@@ -208,6 +208,7 @@ Written by `tools/rights_registry.py` from the harvest records; do not edit by h
 | [Retreat of Napoleon from Leipzig, 1813.](https://www.loc.gov/item/2021669858/) · Atkinson, John Augustus, 1775-1833? Arti | Library of Congress | The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collect | 2000×1379, 630 KB | data/research/v70/harvest_1812.json → ch:e2-leipzig |
 | [The Military Procession.](https://www.loc.gov/item/2021669866/) · Opitz, Georg Emanuel, 1775-1841 Artist. | Library of Congress | The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collect | 1485×2000, 436 KB | data/research/v70/harvest_1812.json → ch:e3-paris |
 | [Ouverture des Etats-généraux á Versailles (5 Mai 1789) / peint par Couder ; grav](https://www.loc.gov/item/90708647/) · Prudhomme, Hippolyte, 1793-1853, engrave | Library of Congress | No known restrictions on publication. | 2000×1414, 342 KB | data/research/v70/harvest_1812.json → ch:p0-roots |
+| [[Nikolai̦ Mikhai̦lovich Karamzin, head-and-shoulders portrait, facing slightly r](https://www.loc.gov/item/99615580/) | Library of Congress | The Library of Congress and its Meeting of Frontiers partners believe that many of the materials in Meeting of | 968×1600, 227 KB | data/research/v70/harvest_1812.json → frame-karamzin-1811 |
 | [The Brandenburg Gate](https://www.metmuseum.org/art/collection/search/195901) · Carl von Scheidt | The Metropolitan Museum of Art | CC0 (The Met Open Access) | 1358×1600, 221 KB | data/research/v70/harvest_1812.json → frame-berlin-1813 |
 | [Jugate busts of Czarevitch Paul and Maria Feodorovna of Russia](https://www.metmuseum.org/art/collection/search/210063) · James Tassie | The Metropolitan Museum of Art | CC0 (The Met Open Access) | 1600×2000, 166 KB | data/research/v70/harvest_1812.json → frame-paul-1801 |
 | [Moscow, Domes of Churches in the Kremlin](https://www.metmuseum.org/art/collection/search/283157) · Roger Fenton | The Metropolitan Museum of Art | CC0 (The Met Open Access) | 2000×1674, 355 KB | data/research/v36/stories_1812.json; data/research/v70/harvest_1812.json → war-and-peace-1 |

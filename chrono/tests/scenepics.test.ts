@@ -56,7 +56,7 @@ describe.runIf(!!raw)('a picture of the epoch for every scene of 1812', () => {
    only the scenes named in WITHOUT have none yet (no open-collection picture of them was found). A new scene there, or a scene
    that loses its picture, makes this fail. */
 const FRAME = ['roots', 'austerlitz', 'tilsit', 'finland', 'eve', 'campaign-1813', 'leipzig', 'paris', 'vienna'];
-const WITHOUT = ['eve@1811-03-27T12:00'];   // «Записка Карамзина» («Штурм Корфу» открывается Старой крепостью Корфу, N-42)
+const WITHOUT: string[] = [];   // since N-42 every scene of the frame has its own picture («Штурм Корфу», «Записка Карамзина» were the last)
 
 describe.runIf(!!raw)('a picture of the epoch for every scene of the prologue and the epilogue (N-39)', () => {
   const chapters = loadEra(era1812).chapters.filter((c) => FRAME.includes(c.id));

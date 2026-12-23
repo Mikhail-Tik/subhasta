@@ -3760,5 +3760,20 @@
   "date": "1860",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "Photograph of c. 1860: the New Fortress of Corfu."
+ },
+ {
+  "key": "loc-99615580-nikolai-mikhailovich-karamzin-portrait",
+  "src": "loc:99615580",
+  "for": [
+   "frame-karamzin-1811"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Nikolai Mikhailovich Karamzin, head-and-shoulders portrait",
+   "ru": "Николай Михайлович Карамзин, погрудный портрет"
+  },
+  "date": "1880",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Portrait of Karamzin (Library of Congress), author of the 1811 memoir on ancient and modern Russia."
  }
 ]

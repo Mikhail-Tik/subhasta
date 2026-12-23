@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 284,
-  "open": 284,
+  "pictures": 285,
+  "open": 285,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 145
+  "original_at_least_2000px": 146
  },
  "pictures": [
   {
@@ -4007,6 +4007,26 @@
    "w": 2000,
    "h": 1414,
    "kb": 342,
+   "status": "open"
+  },
+  {
+   "key": "loc-99615580-nikolai-mikhailovich-karamzin-portrait",
+   "file": "data/research/v35/pictures/loc-99615580-nikolai-mikhailovich-karamzin-portrait.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-karamzin-1811"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/99615580/",
+   "rights": "The Library of Congress and its Meeting of Frontiers partners believe that many of the materials in Meeting of Frontiers are in the public domain or have no known copyright restrictions and are free t",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/ppmsc/01500/01513u.tif",
+   "title": "[Nikolai̦ Mikhai̦lovich Karamzin, head-and-shoulders portrait, facing slightly right]",
+   "year": 1880,
+   "w0": 3098,
+   "h0": 5120,
+   "use": "website",
+   "w": 968,
+   "h": 1600,
+   "kb": 227,
    "status": "open"
   },
   {
