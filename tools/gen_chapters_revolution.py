@@ -53,7 +53,11 @@ def dual(start, end):
         if o[0] != n[0]: return '%d %s %d г. (%d %s %d г.)' % (o[2], GEN[o[1] - 1], o[0], n[2], GEN[n[1] - 1], n[0])
         if o[1] != n[1]: return '%d %s (%d %s) %d г.' % (o[2], GEN[o[1] - 1], n[2], GEN[n[1] - 1], n[0])
         return '%d (%d) %s %d г.' % (o[2], n[2], GEN[o[1] - 1], n[0])
-    if not end or end == start: return dd(start)
+    if not end or end == start: return dd(start) if start < REFORM else one_day(start)
+    if end >= REFORM:   # core/calendar.ts: from 14 February 1918 one style
+        if start < REFORM: return '%s — %s' % (dd(start), one_day(end))
+        a, b = ymd(start), ymd(end)
+        return '%s %d г.' % (span_days(a, b), a[0]) if a[0] == b[0] else '%s — %s' % (one_day(start), one_day(end))
     n1, n2, o1, o2 = ymd(start), ymd(end), julian(jdn(start)), julian(jdn(end))
     if o1[0] != n2[0] or o1[0] != o2[0] or n1[0] != n2[0]: return '%s — %s' % (dd(start), dd(end))
     if o1[1] == o2[1] and n1[1] == n2[1] and o1[1] == n1[1]: return '%d–%d (%d–%d) %s %d г.' % (o1[2], o2[2], n1[2], n2[2], GEN[o1[1] - 1], n1[0])
