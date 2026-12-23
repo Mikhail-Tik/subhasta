@@ -3479,23 +3479,28 @@
   самих мест); тест: каждая остановка находит своё место в картридже, а каждая деталь — свою запись.
 
 ### U-4 Окно учителя на втором экране
-- status: open
-- files: `chrono/src/lesson/presenter.ts`
+- status: done · merge `01faedec` (сборка `6c0b0710`), ветка `claude/U-4-presenter` (U-4, U-5, U-6 вместе)
+- owner: Claude · поток «Режим урока» · 2026-12-23 UTC
+- files: `chrono/src/lesson/presenter.ts` (новый), `lesson/player.ts`, `lesson/lesson.css`
 - accept: ноутбук учителя — заметки, следующая остановка, время урока, кнопки; проектор — только картина; одно окно ведёт другое.
+- note: окно учителя открывается пустым окном той же страницы (`window.open` без адреса), модуль урока пишет в него сам: без запросов и без второго глобуса. Экран класса прячет полосу (`body.cg-ls-presenting`); пульт и клавиши работают в обоих окнах.
 
 ### U-5 Поза камеры в остановке: облёт, поле, сцена 1:1
-- status: open
-- files: `chrono/src/lesson/host.ts`; чужие по согласию полосы F: `globe/stage.ts` (поза облёта), `field3d/view.ts` (общий)
+- status: done · merge `01faedec` (сборка `6c0b0710`), ветка `claude/U-4-presenter` (U-4, U-5, U-6 вместе)
+- owner: Claude · поток «Режим урока» · 2026-12-23 UTC
+- files: `chrono/src/lesson/view.ts` (новый: код вида g/o/w/r/p), `lesson/route.ts` (поле `view` остановки, необязательное), `lesson/host.ts`, `lesson/player.ts`, `lesson/builder.ts`, `main.ts` (общий: `view`/`see` хозяина урока, только типы), `tests/lesson-view.test.ts`
 - accept: остановка показывает тот вид, что учитель записал, а не вид места по умолчанию; переход по кривой, без прыжка камеры.
 - note: codex-fable (полоса F), 23 дек: править `globe/stage.ts` и `field3d/view.ts` для этой задачи не нужно — вид уже отдают и
   ставят сами движки: глобус `stage.freeSight` / `stage.flyFree(lat, lng, distance, pitch, bearing)`; поле и город
   `ground.sight` / `ground.see(sight)`; сцена 1:1 `scene.sight` / `scene.see(sight)`; вещь поля `ground.thing` /
   `ground.showThing(state)`; строки для файла маршрута — `field3d/shared/sight.ts` и `field3d/things.ts` (F-21, F-22, F-25).
   Пилот — F-28. Если чего-то не хватает, напишите здесь.
+- note: построено на F-21, F-22 (codex-fable): `stage.freeSight`/`flyFree`, `ground.sight`/`see`, `scene.sight`/`see`, пилот. Формат маршрута остался версии 1: новое поле необязательное. Вещь поля в руках (F-25) остановка пока не пишет — следующий шаг.
 
 ### U-6 Урок на планшете, интерактивной доске и телефоне
-- status: open
-- files: `chrono/src/lesson/lesson.css`, `chrono/src/lesson/player.ts`
+- status: done · merge `01faedec` (сборка `6c0b0710`), ветка `claude/U-4-presenter` (U-4, U-5, U-6 вместе)
+- owner: Claude · поток «Режим урока» · 2026-12-23 UTC
+- files: `chrono/src/lesson/lesson.css`, `lesson/player.ts` (свёртка карточки), `lesson/attention.ts` (два пальца — круг прожектора)
 - accept: лента остановок и кнопки внимания — под палец; на 390×844 без наложений.
 
 ---
@@ -3515,6 +3520,7 @@
 (новый), `audit/2026-12-22/img/p-*.jpg`, стенд портретов `chrono/tools/stand/`
 (новый), `chrono/tools/shots-stand.mjs`, `chrono/tools/shots-people.mjs` (новые), `chrono/src/field3d/room/ui.ts` (полоса F: только «Облик +»
 в карточке «Кто это»).
+- note: проверено на 390×844 и 1024×768 с касанием: ни одной кнопки полосы ниже 44 px, с указкой палец не крутит место.
 
 ### P-1 P1 Карточка облика человека и лицо, которое можно узнать
 - status: done · `2da20f09` (сборка — `0374c091`) · STATE v165

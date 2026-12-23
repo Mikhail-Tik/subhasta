@@ -18,6 +18,22 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **U-4, U-5, U-6 (23 Dec 2026): the lesson mode — the teacher's window, the camera's view per stop, the lesson on a tablet,
+  a board and a phone (BOARD lane U; Claude, thread «Режим урока»).** Merge `01faedec`, docs `6c0b0710`. **U-4:** «Окно
+  учителя» on the band opens a second window of the page (empty, no address, written by the lesson's part: no request, no
+  second globe) for the teacher's laptop — the lesson's clock, the stop with its line for the class and detail buttons, the
+  teacher's notes in full, the next stop, all stops, «Назад», «Дальше», «Мир», «Указка», «Прожектор», «Затемнить»; clicker and
+  keys work in both windows; the class's window hides the band (`body.cg-ls-presenting`) and shows the picture alone; closing
+  the window gives the band back. **U-5:** a stop keeps the camera's view (`view`, an optional field, format still 1; codes
+  `g` globe pose, `o`/`w` ground sight, `r` 1:1 scene, `p` pilot, `lesson/view.ts`) on F-21/F-22's `freeSight`/`flyFree`,
+  `ground.sight`/`see`, `scene.sight`/`see`; the player goes to it once the place can take it, on the place's own curve;
+  «+ Этот кадр» records it, each stop has «Записать вид» / «Убрать»; checked: Fili lesson leads the eye into the «сени» at the
+  recorded pose, Borodino ground comes to a recorded view from above and stays held. **U-6:** on ≤1100 px the stop's card folds
+  to its title (▾/▴, the band measures itself again); on touch screens every band button ≥44 px, and with the pointer or the
+  spotlight on the finger points without turning the place; two fingers size the spotlight; on a phone the stops scroll with
+  the current one centred. Tests: `lesson-view` (codes round trip, bad codes refused, kept on a stop). 1733 tests, walk clean.
+  Lane U has no open items; next possible: a stop that also keeps a field thing in hand (F-25 `ground.thing`), ready routes for
+  the revolution film.
 - **F-27 and F-28 (23 Dec 2026): two things on the ground of Paris of 1814; the pilot gives and takes a view (BOARD F-27, F-28;
   codex-fable).** F-27 `a329e669`, docs `005832ce`; F-28 `e40480c0`, docs `5a4332b4`.
   **F-27.** `data/research/v82/field_things_paris.json`: a 12-pounder's shot by Langeron's battery on Montmartre («взвёз на
