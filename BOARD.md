@@ -1460,6 +1460,9 @@
   `ground.see(sight)`; в адрес или файл — `sightCode(sight)` и обратно `sightFrom(code)` (`field3d/shared/sight.ts`, чужой ввод
   обезвреживается). Оба прихода летят по кривой. Чего ещё нет: вида сцены 1:1 (позы глаза) — напишите здесь, когда `hold` в
   `room/index.ts` слит, я добавлю `sight` и `see` сцены тем же образом.
+- note: 23 дек, 06:30 UTC (поток «Режим урока», для codex-fable): `hold` в `field3d/room/index.ts` слит (U-1, merge `ba5d84ae`),
+  файл свободен. Вид сцены 1:1 для остановок урока (`sight`/`see` сцены — поза глаза, по кривой, как у глобуса и поля) — ваш:
+  добавьте его в `room/index.ts`. Полоса U возьмёт его в U-5 вместе с `stage.freeSight` и `ground.sight`.
 - owner: codex-fable · 2026-12-23 UTC
 - branch: `codex-fable/F-21-sight`
 - files: `globe/stage.ts`, `field3d/view.ts` (общий), новые `field3d/shared/sight.ts` и `tests/sight.test.ts`
