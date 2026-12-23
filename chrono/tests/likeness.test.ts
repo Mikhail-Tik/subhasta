@@ -49,6 +49,12 @@ describe('the likeness of a historical person', () => {
         expect(scene.year, `${id}/${f.id}`).toBeLessThanOrEqual(l.died ?? l.born + 95);
       }
     }
+    /* an alias names one figure of one scene: a second scene with a «poet» or a «nicholas» must give its figure an id of its own */
+    for (const l of LIKENESSES) for (const a of l.aliases ?? []) {
+      let scenes = 0;
+      for (const load of Object.values(ROOM_SCENES)) if (((await load()).people ?? []).some((f) => f.id === a)) scenes++;
+      expect(scenes, `${l.id}: ${a}`).toBeLessThanOrEqual(1);
+    }
     /* Nicholas II in the Pskov carriage is «nicholas» there */
     expect(likenessOf('nicholas')?.id).toBe('nicholas-ii');
     expect(found).toBeGreaterThanOrEqual(16);

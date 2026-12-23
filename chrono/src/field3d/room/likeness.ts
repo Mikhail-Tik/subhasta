@@ -312,6 +312,41 @@ export const LIKENESSES: readonly Likeness[] = [
       { kind: 'words', text: 'В. В. Шульгин, «Дни» (1925), с. 177, 179, по выписке сцены «Отречение во Пскове» (pskov-1917)', grade: 'S' },
     ],
   },
+  /* P-5: the named people of the other 1:1 scenes */
+  {
+    id: 'pushkin', name: 'А. С. Пушкин', born: 1799, seen: 1825, died: 1837, height: 1.66, stout: 0, aliases: ['poet'],
+    /* dark curls standing round the head; side-whiskers down the cheeks to the jaw, the chin shaven; full lips, a long straight nose */
+    face: { wide: 0.98, long: 1.01, jaw: 0.97, chin: 0.1, noseLen: 1.06, hook: 0.08, noseW: 1.06, bulb: 0.2, lips: 1.25, mouth: 1.04, eyeSize: 1.06, lid: 0.25, browH: 0.15, browThick: 1, forehead: 0.65, cheek: 0.3 },
+    hair: { colour: 0x2e2218, grey: 0, volume: 0.95, curl: 1, temple: 0.15, nape: 0.3, burn: 1, burnW: 1.15 },
+    beard: { len: 0.004, colour: 0x2e2218, chops: true, thick: 0.8, span: 0.82 },
+    basis: 'По литографии с портрета О. А. Кипренского (1827), снятой фотографией Везенберга и К° (Библиотека Конгресса): тёмные кудри, бакенбарды до челюсти, бритый подбородок, полные губы.',
+    sources: [
+      { kind: 'portrait', text: 'Aleksandr Sergeevich Pushkin, half-length portrait; photographic reproduction of a lithograph, Vezenberg & Co., St. Petersburg, 1880–1886; Library of Congress, LOT 13255-4, no. 48 [P&P]', url: 'https://www.loc.gov/item/99615588/', grade: 'V' },
+    ],
+  },
+  {
+    id: 'tolstoy', name: 'Л. Н. Толстой', born: 1828, seen: 1873, died: 1910, height: 1.78, stout: 0.2,
+    /* thick dark wavy hair thrown back; a full dark beard and moustache; heavy brows over deep-set eyes; a broad nose */
+    face: { wide: 1.04, long: 1.02, jaw: 1.03, chin: 0, noseLen: 1.02, hook: 0, noseW: 1.16, bulb: 0.45, lips: 1, mouth: 1, eyeSize: 0.92, lid: 0.5, browH: -0.15, browThick: 1.45, forehead: 0.55, cheek: 0.4 },
+    hair: { colour: 0x33261b, grey: 0.03, volume: 1, curl: 0.65, temple: 0.1, nape: 0.55 },
+    beard: { len: 0.06, colour: 0x2e2218, thick: 1.15, span: 1, spread: 0.3 },
+    moustache: { k: 1.1, droop: 0.4, thick: 1.2 },
+    basis: 'По снимку 1868 года (Библиотека Конгресса): густые тёмные волнистые волосы назад, полная тёмная борода, тяжёлые брови, глубоко посаженные глаза, широкий нос; к 1873 году — та же внешность, на пять лет старше.',
+    sources: [
+      { kind: 'photo', text: 'Tolstoi, Lev Nikolaevich, graf, 1828–1910, photograph, 1868; Library of Congress, LOT 6609 [P&P]', url: 'https://www.loc.gov/item/2004668360/', grade: 'V' },
+      { kind: 'photo', text: 'Л. Н. Толстой в кабинете, Ясная Поляна, май 1908; С. М. Прокудин-Горский; Library of Congress (черты лица в старости)', url: 'https://www.loc.gov/item/2018679015/', grade: 'V' },
+    ],
+  },
+  {
+    id: 'krusenstern', name: 'И. Ф. Крузенштерн', born: 1770, seen: 1803, died: 1846, height: 1.76, stout: 0,
+    /* an oval clean-shaven face; thick curly hair brushed forward over the temples; a straight nose */
+    face: { wide: 0.99, long: 1.03, jaw: 1, chin: 0.15, noseLen: 1.04, hook: 0, noseW: 1, lips: 1, mouth: 0.98, eyeSize: 1.02, lid: 0.3, browH: 0.1, browThick: 1, forehead: 0.6, cheek: 0.3 },
+    hair: { colour: 0x5a4030, grey: 0, volume: 0.9, curl: 0.85, fringe: 0.4, temple: 0.1, burn: 0.6, nape: 0.2 },
+    basis: 'По гравюре «A. F. de Krusenstern, né en 1772» (Библиотека Конгресса): овальное бритое лицо, густые кудри, зачёсанные на виски, прямой нос.',
+    sources: [
+      { kind: 'portrait', text: 'A. F. de Krusenstern, né en 1772, engraving, between 1830(?) and 1880(?); Library of Congress, BIOG FILE — Krusenstern [P&P]', url: 'https://www.loc.gov/item/98507349/', grade: 'V' },
+    ],
+  },
 ];
 
 const BY_ID = new Map(LIKENESSES.flatMap((l) => [l.id, ...(l.aliases ?? [])].map((id) => [id, l] as const)));
