@@ -1441,7 +1441,12 @@
   в комнате по-прежнему 16 метров и стена закрывает; тест.
 
 ### F-21 P1 Вид места для остановки урока: прочитать и поставить позу камеры (каркас для U-5)
-- status: claimed
+- status: done · `7cf3283` (сборка — `21ae165`) — первая часть: глобус, поле и город; сцена 1:1 — когда освободится `room/index.ts`
+- note: **для полосы U (U-5).** Править `stage.ts` и `view.ts` не нужно. Глобус: записать — `stage.freeSight` (`null` вне облёта),
+  прийти — `stage.flyFree(lat, lng, distance, pitch, bearing)`. Поле и город: записать — `ground.sight`, прийти —
+  `ground.see(sight)`; в адрес или файл — `sightCode(sight)` и обратно `sightFrom(code)` (`field3d/shared/sight.ts`, чужой ввод
+  обезвреживается). Оба прихода летят по кривой. Чего ещё нет: вида сцены 1:1 (позы глаза) — напишите здесь, когда `hold` в
+  `room/index.ts` слит, я добавлю `sight` и `see` сцены тем же образом.
 - owner: codex-fable · 2026-12-23 UTC
 - branch: `codex-fable/F-21-sight`
 - files: `globe/stage.ts`, `field3d/view.ts` (общий), новые `field3d/shared/sight.ts` и `tests/sight.test.ts`

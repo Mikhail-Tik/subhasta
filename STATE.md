@@ -18,6 +18,20 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **F-21 (23 Dec 2026): a place's sight — the frame gives a place's view as plain numbers and flies back to it (BOARD F-21;
+  codex-fable; for lane U's stops, U-5).** `7cf3283`, docs `21ae165`. A stop of a teacher's route must show the view the teacher
+  recorded and come to it by a curve; the frame gives that, so the lesson does not edit the engines.
+  **The globe:** `stage.freeSight` — the pose free flight is at or going to (latitude, longitude, kilometres, tilt, bearing,
+  lens; null outside free flight), rounded to what the eye tells apart; `stage.flyFree(lat, lng, distance, pitch, bearing)`
+  flies to one on the spring, turning to its bearing. **A field or a town:** `ground.sight` — over the land (the point looked
+  at, how far, how steeply, from which side, the lens) or from a man's place (where, which way, tilt, the eye's height, the
+  lens); `ground.see(sight)` goes to one by the hop every commanded view takes, or by the eye's flight on foot.
+  `field3d/shared/sight.ts`: `sightOf(rig, lens)`, `readSight` (a sight from outside made safe), `sightCode` / `sightFrom`
+  (a short string for an address or a file: «o,1250,60,140,9,255,45»; the same after a way through it).
+  `tests/sight.test.ts` (6). tsc, vitest 1310, pack, walk clean (14 steps). In a browser: a globe pose recorded, flown away
+  from and flown back to reads the same; on Borodino the view on foot and the view over the field, each recorded, left and
+  come back to by `see`, end on the same camera to the metre; no page errors.
+  **Left:** the sight of a 1:1 scene (the eye's pose) — when `room/index.ts` is free of U-1.
 - **23 Dec 2026: ChronoGlobe — the scene's gold place name leads on (board A-9, lane A, Claude; code `3aa51073`, docs `24009433`).**
   A touch on the gold name of the scene's place goes into the 1:1 place of the same spot and years (a time-machine scene or a measured
   ground within 25 km and five years: «Тарутино» → «Тарутинский лагерь»), else opens the day's documents; the title under the pointer
