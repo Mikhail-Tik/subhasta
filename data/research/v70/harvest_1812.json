@@ -6176,5 +6176,137 @@
     "ru": "Екатерина II, императрица всероссийская"
    }
   }
+ },
+ {
+  "for": [
+   "frame-hamburg-tettenborn-1813"
+  ],
+  "pic": {
+   "key": "brown-236139-einzug-der-kosaken-tettenborn",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:236139/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Suhr, Peter, 1788-1857 (artist)",
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:236139/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1047,
+   "w0": 3000,
+   "h0": 1963,
+   "date": "1813",
+   "title": "Einzug der Kosakenunter Anführung des Obrist von Tettenborn am 18ten Mäz 1813",
+   "cap": {
+    "en": "Entry of the Cossacks led by Colonel von Tettenborn, 18 March 1813",
+    "ru": "Вступление казаков под началом полковника Тетенборна, 18 марта 1813 года"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-hamburg-tettenborn-1813"
+  ],
+  "pic": {
+   "key": "brown-242083-major-general-tettenbourn",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:242083/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Dighton, Denis, 1792-1827 (artist); Palser, Thomas, active 1803-1843 (publisher)",
+   "year": 1815,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:242083/full/full/0/default.jpg",
+   "w": 1324,
+   "h": 1600,
+   "w0": 2482,
+   "h0": 3000,
+   "date": "1815",
+   "title": "Major General Tettenbourn",
+   "cap": {
+    "en": "Major General Tettenborn",
+    "ru": "Генерал-майор Тетенборн"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-davydov-dresden-1813"
+  ],
+  "pic": {
+   "key": "brown-240925-colonel-denis-davidoff",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:240925/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Orlovsky, Aleksandr, 1777-1832 (artist); Dubourg, Matthew, active 1786-1838 (engraver); Orme, Edward, 1775-1848 (publisher)",
+   "year": 1814,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:240925/full/full/0/default.jpg",
+   "w": 1190,
+   "h": 1600,
+   "w0": 2232,
+   "h0": 3000,
+   "date": "1814",
+   "title": "Colonel Denis Davidoff, surnamed the Black Captain, Colonel of the Russian Aghtir Hussars",
+   "cap": {
+    "en": "Colonel Denis Davidoff, surnamed the Black Captain, Colonel of the Russian Aghtir Hussars",
+    "ru": "Полковник Денис Давыдов, прозванный Чёрным капитаном, полковник Ахтырского гусарского полка"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-davydov-dresden-1813"
+  ],
+  "pic": {
+   "key": "brown-231443-denis-davidoff-black-captain",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:231443/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Dighton, Denis, 1792-1827 (artist); Palser, Thomas, active 1789-1843 (publisher)",
+   "year": 1814,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:231443/full/full/0/default.jpg",
+   "w": 1121,
+   "h": 1600,
+   "w0": 2102,
+   "h0": 3000,
+   "date": "1814",
+   "title": "Denis Davidoff, the Black Captain",
+   "cap": {
+    "en": "Denis Davidoff, the Black Captain",
+    "ru": "Денис Давыдов, Чёрный капитан"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-kassel-chernyshev-1813"
+  ],
+  "pic": {
+   "key": "brown-226869-jerome-napoleon-roi-de-westphalie",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:226869/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Kinsoen, François Josephe, 1771-1839 (artist); Senus, Willem van, ca. 1772-1851 (engraver); Maaskamp, Evert, 1769-1834 (publisher)",
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:226869/full/full/0/default.jpg",
+   "w": 1225,
+   "h": 1600,
+   "w0": 2297,
+   "h0": 3000,
+   "title": "Jérome Napoléon. Roi de Westphalie. Ne le 15 Nov. 1784",
+   "cap": {
+    "en": "Jérôme Napoléon, King of Westphalia",
+    "ru": "Жером Наполеон, король Вестфалии"
+   }
+  }
  }
 ]

@@ -9693,6 +9693,46 @@
   ]
  },
  {
+  "id": "napoleon-trianon-risees-1813",
+  "chapterId": "campaign-1813",
+  "date": {
+   "start": "1813-03-11",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "letter",
+  "headline": "Трианон: над нашей армией смеются в Вене, Лондоне и Петербурге",
+  "context": "11 марта 1813 года, Трианон. Пасынок Наполеона Евгений с остатками Великой армии ушёл из Берлина и готов оставить Дрезден. Наполеон требует перестать пятиться перед лёгкими отрядами. Через десять дней у Дрездена Дюрютт сдаст Нейштадт кострам Давыдова.",
+  "excerpt": {
+   "text": "Il est bien fâcheux qu’on ait livré Berlin et Dresde à quelques troupes légères… Nos opérations militaires sont l’objet des risées de nos alliés à Vienne et de nos ennemis à Londres et à Saint-Pétersbourg, parce que constamment l’armée s’en va huit jours avant que l’infanterie ennemie soit arrivée, à l’approche des troupes légères et sur de simples bruits.",
+   "lang": "fr",
+   "speaker": "Наполеон",
+   "addressee": "Евгений Богарне, вице-король Италии",
+   "translation": {
+    "text": "Очень досадно, что Берлин и Дрезден отдали нескольким лёгким отрядам… Над нашими военными действиями смеются наши союзники в Вене и наши враги в Лондоне и Петербурге, потому что армия всякий раз уходит за восемь дней до прихода неприятельской пехоты, при одном приближении лёгких войск и по одним слухам.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t25",
+   "citationDetail": "т. 25, № 19696 «A Eugène Napoléon, vice-roi d’Italie, commandant en chef la Grande Armée, à Leipzig», с. 59–61: «Trianon, 11 mars 1813»; выдержки — с. 59 и 61; «D’après la copie comm. par S. A. I. Mme la duchesse de Leuchtenberg». О кострах Давыдова и сдаче Нейштадта — Богданович, т. 4, с. 22–23.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Трианон, Версаль",
+   "coord": {
+    "lat": 48.8146,
+    "lng": 2.1046
+   }
+  },
+  "people": [
+   "napoleon",
+   "eugene"
+  ]
+ },
+ {
   "id": "kutuzov-dresden-1813",
   "chapterId": "campaign-1813",
   "date": {

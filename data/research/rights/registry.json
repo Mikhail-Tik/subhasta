@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 295,
-  "open": 295,
+  "pictures": 300,
+  "open": 300,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 155
+  "original_at_least_2000px": 160
  },
  "pictures": [
   {
@@ -1326,6 +1326,26 @@
    "status": "open"
   },
   {
+   "key": "brown-226869-jerome-napoleon-roi-de-westphalie",
+   "file": "data/research/v35/pictures/brown-226869-jerome-napoleon-roi-de-westphalie.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-kassel-chernyshev-1813"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:226869/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:226869/full/full/0/default.jpg",
+   "title": "Jérome Napoléon. Roi de Westphalie. Ne le 15 Nov. 1784",
+   "author": "Kinsoen, François Josephe, 1771-1839 (artist); Senus, Willem van, ca. 1772-1851 (engraver); Maaskamp, Evert, 1769-1834 (publisher)",
+   "w0": 2297,
+   "h0": 3000,
+   "use": "website",
+   "w": 1225,
+   "h": 1600,
+   "kb": 310,
+   "status": "open"
+  },
+  {
    "key": "brown-227723-batailles-de-wurtchen-et-bautzen",
    "file": "data/research/v35/pictures/brown-227723-batailles-de-wurtchen-et-bautzen.jpg",
    "used": [
@@ -1514,6 +1534,27 @@
    "w": 1567,
    "h": 2000,
    "kb": 534,
+   "status": "open"
+  },
+  {
+   "key": "brown-231443-denis-davidoff-black-captain",
+   "file": "data/research/v35/pictures/brown-231443-denis-davidoff-black-captain.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-davydov-dresden-1813"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:231443/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:231443/full/full/0/default.jpg",
+   "title": "Denis Davidoff, the Black Captain",
+   "author": "Dighton, Denis, 1792-1827 (artist); Palser, Thomas, active 1789-1843 (publisher)",
+   "year": 1814,
+   "w0": 2102,
+   "h0": 3000,
+   "use": "website",
+   "w": 1121,
+   "h": 1600,
+   "kb": 321,
    "status": "open"
   },
   {
@@ -1816,6 +1857,26 @@
    "w": 1290,
    "h": 1600,
    "kb": 300,
+   "status": "open"
+  },
+  {
+   "key": "brown-236139-einzug-der-kosaken-tettenborn",
+   "file": "data/research/v35/pictures/brown-236139-einzug-der-kosaken-tettenborn.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-hamburg-tettenborn-1813"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:236139/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:236139/full/full/0/default.jpg",
+   "title": "Einzug der Kosakenunter Anführung des Obrist von Tettenborn am 18ten Mäz 1813",
+   "author": "Suhr, Peter, 1788-1857 (artist)",
+   "w0": 3000,
+   "h0": 1963,
+   "use": "website",
+   "w": 1600,
+   "h": 1047,
+   "kb": 236,
    "status": "open"
   },
   {
@@ -2287,6 +2348,27 @@
    "status": "open"
   },
   {
+   "key": "brown-240925-colonel-denis-davidoff",
+   "file": "data/research/v35/pictures/brown-240925-colonel-denis-davidoff.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-davydov-dresden-1813"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:240925/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:240925/full/full/0/default.jpg",
+   "title": "Colonel Denis Davidoff, surnamed the Black Captain, Colonel of the Russian Aghtir Hussars",
+   "author": "Orlovsky, Aleksandr, 1777-1832 (artist); Dubourg, Matthew, active 1786-1838 (engraver); Orme, Edward, 1775-1848 (publisher)",
+   "year": 1814,
+   "w0": 2232,
+   "h0": 3000,
+   "use": "website",
+   "w": 1190,
+   "h": 1600,
+   "kb": 307,
+   "status": "open"
+  },
+  {
    "key": "brown-240925-colonel-denis-davidoff-surnamed-the-blac",
    "file": "data/research/v35/pictures/brown-240925-colonel-denis-davidoff-surnamed-the-blac.jpg",
    "used": [
@@ -2350,6 +2432,27 @@
    "w": 1418,
    "h": 2000,
    "kb": 385,
+   "status": "open"
+  },
+  {
+   "key": "brown-242083-major-general-tettenbourn",
+   "file": "data/research/v35/pictures/brown-242083-major-general-tettenbourn.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-hamburg-tettenborn-1813"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:242083/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:242083/full/full/0/default.jpg",
+   "title": "Major General Tettenbourn",
+   "author": "Dighton, Denis, 1792-1827 (artist); Palser, Thomas, active 1803-1843 (publisher)",
+   "year": 1815,
+   "w0": 2482,
+   "h0": 3000,
+   "use": "website",
+   "w": 1324,
+   "h": 1600,
+   "kb": 244,
    "status": "open"
   },
   {

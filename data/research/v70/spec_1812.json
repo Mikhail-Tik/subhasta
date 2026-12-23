@@ -3924,5 +3924,80 @@
   "date": "1785",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "Bartolozzi's engraved portrait of Catherine II, 1785."
+ },
+ {
+  "key": "brown-236139-einzug-der-kosaken-tettenborn",
+  "src": "brown:236139",
+  "for": [
+   "frame-hamburg-tettenborn-1813"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Entry of the Cossacks led by Colonel von Tettenborn, 18 March 1813",
+   "ru": "Вступление казаков под началом полковника Тетенборна, 18 марта 1813 года"
+  },
+  "date": "1813",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "A German print of the very day: Tettenborn's Cossacks ride into Hamburg on 18 March 1813."
+ },
+ {
+  "key": "brown-242083-major-general-tettenbourn",
+  "src": "brown:242083",
+  "for": [
+   "frame-hamburg-tettenborn-1813"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "Major General Tettenborn",
+   "ru": "Генерал-майор Тетенборн"
+  },
+  "date": "1815",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "The colonel who took Hamburg with 1,300 Cossacks, two years later as a major general."
+ },
+ {
+  "key": "brown-240925-colonel-denis-davidoff",
+  "src": "brown:240925",
+  "for": [
+   "frame-davydov-dresden-1813"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Colonel Denis Davidoff, surnamed the Black Captain, Colonel of the Russian Aghtir Hussars",
+   "ru": "Полковник Денис Давыдов, прозванный Чёрным капитаном, полковник Ахтырского гусарского полка"
+  },
+  "date": "1814",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "An English print of 1814 of Davydov, whose 700 Cossacks and Akhtyrka hussars lit fires on the heights above Dresden."
+ },
+ {
+  "key": "brown-231443-denis-davidoff-black-captain",
+  "src": "brown:231443",
+  "for": [
+   "frame-davydov-dresden-1813"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "Denis Davidoff, the Black Captain",
+   "ru": "Денис Давыдов, Чёрный капитан"
+  },
+  "date": "1814",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Davydov as London saw him a year after Dresden."
+ },
+ {
+  "key": "brown-226869-jerome-napoleon-roi-de-westphalie",
+  "src": "brown:226869",
+  "for": [
+   "frame-kassel-chernyshev-1813"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Jérôme Napoléon, King of Westphalia",
+   "ru": "Жером Наполеон, король Вестфалии"
+  },
+  "date": "",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "The king who fled Kassel when Chernyshev came."
  }
 ]
