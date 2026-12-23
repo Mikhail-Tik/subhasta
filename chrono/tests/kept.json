@@ -1,0 +1,1599 @@
+{
+ "scene lomonosov-lab-1752": {
+  "spaces": [
+   "hall",
+   "yard"
+  ],
+  "items": [
+   "hearth",
+   "balance",
+   "retort",
+   "crucible",
+   "mortar",
+   "thermometer",
+   "bellows",
+   "table",
+   "journal",
+   "smalt"
+  ],
+  "eggs": [
+   "glass-verse",
+   "caravan",
+   "hands"
+  ],
+  "people": 9,
+  "clutter": 0,
+  "groves": 0,
+  "water": 0,
+  "roads": 0,
+  "smoke": 0,
+  "sametime": 5,
+  "sound": 6
+ },
+ "scene erebuni-782bc": {
+  "spaces": [
+   "court",
+   "temple"
+  ],
+  "items": [
+   "inscription",
+   "granary",
+   "karas",
+   "paint",
+   "helmet",
+   "spear",
+   "shield",
+   "altar"
+  ],
+  "eggs": [
+   "bell",
+   "song",
+   "ararat"
+  ],
+  "people": 16,
+  "clutter": 17,
+  "groves": 0,
+  "water": 1,
+  "roads": 1,
+  "smoke": 2,
+  "sametime": 4,
+  "sound": 4
+ },
+ "scene rome-forum": {
+  "spaces": [
+   "forum"
+  ],
+  "items": [
+   "coin-titus",
+   "aureus",
+   "bust",
+   "lamp",
+   "inkwell",
+   "scroll",
+   "marble"
+  ],
+  "eggs": [
+   "colossus",
+   "pius",
+   "bookshop"
+  ],
+  "people": 29,
+  "clutter": 28,
+  "groves": 22,
+  "water": 0,
+  "roads": 1,
+  "smoke": 2,
+  "sametime": 6,
+  "sound": 3
+ },
+ "scene moscow-university-1755": {
+  "spaces": [
+   "hall",
+   "square"
+  ],
+  "items": [
+   "decree",
+   "letter",
+   "books",
+   "candle",
+   "inkwell",
+   "desk",
+   "mortar",
+   "flasks"
+  ],
+  "eggs": [
+   "twenty",
+   "plaque",
+   "rewards"
+  ],
+  "people": 10,
+  "clutter": 11,
+  "groves": 6,
+  "water": 0,
+  "roads": 2,
+  "smoke": 5,
+  "sametime": 5,
+  "sound": 5
+ },
+ "scene marx-london": {
+  "spaces": [
+   "room"
+  ],
+  "items": [
+   "desk",
+   "shelves",
+   "catalogue",
+   "register",
+   "tickets",
+   "tribune",
+   "manuscript",
+   "kapital"
+  ],
+  "eggs": [
+   "seat",
+   "eliot",
+   "russian"
+  ],
+  "people": 11,
+  "clutter": 0,
+  "groves": 0,
+  "water": 0,
+  "roads": 0,
+  "smoke": 0,
+  "sametime": 5,
+  "sound": 3
+ },
+ "scene mendeleev-1869": {
+  "spaces": [
+   "study",
+   "hall"
+  ],
+  "items": [
+   "sheet",
+   "cards",
+   "journal",
+   "textbook",
+   "phials",
+   "balance",
+   "barometer",
+   "inkwell"
+  ],
+  "eggs": [
+   "nap",
+   "tabled",
+   "icon"
+  ],
+  "people": 3,
+  "clutter": 0,
+  "groves": 0,
+  "water": 0,
+  "roads": 0,
+  "smoke": 0,
+  "sametime": 4,
+  "sound": 5
+ },
+ "scene petrograd-1917": {
+  "spaces": [
+   "hall",
+   "corridor"
+  ],
+  "items": [
+   "decree-land",
+   "decrees",
+   "presidium",
+   "inkwell",
+   "chair",
+   "telephone",
+   "map",
+   "notebook"
+  ],
+  "eggs": [
+   "blok",
+   "anthem",
+   "coats"
+  ],
+  "people": 11,
+  "clutter": 259,
+  "groves": 0,
+  "water": 0,
+  "roads": 0,
+  "smoke": 0,
+  "sametime": 5,
+  "sound": 3
+ },
+ "scene dostoevsky-1866": {
+  "spaces": [
+   "street",
+   "yard",
+   "garret"
+  ],
+  "items": [
+   "journal",
+   "notebook",
+   "newspaper",
+   "plan",
+   "hay",
+   "tray",
+   "tub",
+   "samovar",
+   "yoke"
+  ],
+  "eggs": [
+   "steps",
+   "gogol",
+   "perov"
+  ],
+  "people": 24,
+  "clutter": 45,
+  "groves": 0,
+  "water": 1,
+  "roads": 3,
+  "smoke": 4,
+  "sametime": 4,
+  "sound": 6
+ },
+ "scene novgorod-1270": {
+  "spaces": [
+   "torg",
+   "pier",
+   "izba"
+  ],
+  "items": [
+   "bark-377",
+   "bark-351",
+   "bark-349",
+   "pisalo",
+   "seal",
+   "grivna",
+   "scales",
+   "route",
+   "log"
+  ],
+  "eggs": [
+   "semnitsa",
+   "neva",
+   "twins"
+  ],
+  "people": 28,
+  "clutter": 62,
+  "groves": 76,
+  "water": 1,
+  "roads": 4,
+  "smoke": 5,
+  "sametime": 4,
+  "sound": 5
+ },
+ "scene kyiv-988": {
+  "spaces": [
+   "shore",
+   "tent"
+  ],
+  "items": [
+   "encolpion",
+   "codex",
+   "censer",
+   "icon",
+   "sword",
+   "dirham",
+   "srebrenik",
+   "pot",
+   "oar",
+   "whorl"
+  ],
+  "eggs": [
+   "perun",
+   "sophia",
+   "necropolis"
+  ],
+  "people": 25,
+  "clutter": 22,
+  "groves": 466,
+  "water": 3,
+  "roads": 2,
+  "smoke": 5,
+  "sametime": 5,
+  "sound": 4
+ },
+ "scene pushkin-mikhailovskoe-1825": {
+  "spaces": [
+   "study",
+   "nanny",
+   "yard"
+  ],
+  "items": [
+   "fair-copy",
+   "notebook",
+   "quills",
+   "inkwell",
+   "candle",
+   "karamzin",
+   "menaion",
+   "letter",
+   "kamin",
+   "pyaltsy"
+  ],
+  "eggs": [
+   "voronich",
+   "ducks",
+   "abbot"
+  ],
+  "people": 9,
+  "clutter": 26,
+  "groves": 295,
+  "water": 5,
+  "roads": 4,
+  "smoke": 4,
+  "sametime": 5,
+  "sound": 6
+ },
+ "scene yasnaya-polyana-1873": {
+  "spaces": [
+   "study",
+   "front",
+   "yard"
+  ],
+  "items": [
+   "manuscript",
+   "pushkin",
+   "letter",
+   "inkwell",
+   "warpeace",
+   "easel",
+   "sofa",
+   "weights",
+   "schopenhauer",
+   "copy"
+  ],
+  "eggs": [
+   "seven-copies",
+   "stuffed-blouse",
+   "levin-sofa"
+  ],
+  "people": 9,
+  "clutter": 12,
+  "groves": 180,
+  "water": 3,
+  "roads": 6,
+  "smoke": 3,
+  "sametime": 5,
+  "sound": 5
+ },
+ "scene kronstadt-1803": {
+  "spaces": [
+   "deck",
+   "cabin",
+   "quay"
+  ],
+  "items": [
+   "chronometer",
+   "pocket",
+   "sextant",
+   "circle",
+   "tables",
+   "logbook",
+   "compass",
+   "chart",
+   "telescope",
+   "globe"
+  ],
+  "eggs": [
+   "atlas",
+   "monument",
+   "compass"
+  ],
+  "people": 15,
+  "clutter": 56,
+  "groves": 0,
+  "water": 1,
+  "roads": 3,
+  "smoke": 4,
+  "sametime": 5,
+  "sound": 5
+ },
+ "scene vienna-belvedere-1759": {
+  "spaces": [
+   "terrace",
+   "middle",
+   "lower",
+   "bellotto"
+  ],
+  "items": [
+   "easel",
+   "gazette",
+   "posthorn",
+   "snuffbox",
+   "plan",
+   "book",
+   "ode",
+   "orange"
+  ],
+  "eggs": [
+   "laudon",
+   "library",
+   "turc"
+  ],
+  "people": 8,
+  "clutter": 0,
+  "groves": 0,
+  "water": 0,
+  "roads": 0,
+  "smoke": 0,
+  "sametime": 7,
+  "sound": 5
+ },
+ "scene fili-1812": {
+  "spaces": [
+   "izba",
+   "seni",
+   "street"
+  ],
+  "items": [
+   "map",
+   "journal",
+   "candles",
+   "icons",
+   "pech",
+   "musket",
+   "bicorne",
+   "afisha"
+  ],
+  "eggs": [
+   "malasha",
+   "barclay",
+   "ostermann"
+  ],
+  "people": 16,
+  "clutter": 35,
+  "groves": 155,
+  "water": 0,
+  "roads": 3,
+  "smoke": 1,
+  "sametime": 5,
+  "sound": 4
+ },
+ "scene poklonnaya-1812": {
+  "spaces": [
+   "hill"
+  ],
+  "items": [
+   "spyglass",
+   "plan",
+   "gun",
+   "musket",
+   "bearskin",
+   "sketchbook",
+   "watch"
+  ],
+  "eggs": [
+   "pushkin",
+   "murat",
+   "tolstoy"
+  ],
+  "people": 23,
+  "clutter": 9,
+  "groves": 44,
+  "water": 0,
+  "roads": 0,
+  "smoke": 0,
+  "sametime": 4,
+  "sound": 3
+ },
+ "scene petrovsky-1812": {
+  "spaces": [
+   "court"
+  ],
+  "items": [
+   "spyglass",
+   "plan",
+   "letter",
+   "watch",
+   "musket",
+   "bearskin",
+   "plate",
+   "tallcap",
+   "bundle"
+  ],
+  "eggs": [
+   "pushkin",
+   "scythes",
+   "masquerade"
+  ],
+  "people": 22,
+  "clutter": 39,
+  "groves": 120,
+  "water": 0,
+  "roads": 1,
+  "smoke": 2,
+  "sametime": 3,
+  "sound": 3
+ },
+ "scene tarutino-1812": {
+  "spaces": [
+   "street"
+  ],
+  "items": [
+   "watch",
+   "kettle",
+   "nagaika",
+   "plan",
+   "dividers",
+   "letter",
+   "polushubok",
+   "cap",
+   "verses"
+  ],
+  "eggs": [
+   "weather",
+   "climate",
+   "moon"
+  ],
+  "people": 25,
+  "clutter": 319,
+  "groves": 425,
+  "water": 1,
+  "roads": 1,
+  "smoke": 16,
+  "sametime": 3,
+  "sound": 3
+ },
+ "scene maloyaroslavets-1812": {
+  "spaces": [
+   "gate"
+  ],
+  "items": [
+   "canister",
+   "linstock",
+   "spyglass",
+   "note",
+   "ball",
+   "bayonet",
+   "plan",
+   "report",
+   "bench"
+  ],
+  "eggs": [
+   "gear",
+   "scythe",
+   "warm"
+  ],
+  "people": 27,
+  "clutter": 245,
+  "groves": 230,
+  "water": 0,
+  "roads": 1,
+  "smoke": 13,
+  "sametime": 3,
+  "sound": 3
+ },
+ "globe finds": {
+  "finds": [
+   "w-karamzin-strasbourg-1789",
+   "w-napoleon-elchingen-josephine-1805",
+   "w-boulogne-rockets-1806",
+   "w-goethe-russian-singers-1808",
+   "w-vienna-earthquake-1810",
+   "w-us-congress-war-act-1812",
+   "w-bagration-report-mir-1812-06-28",
+   "w-shishkov-manifest-opolchenie",
+   "h-saltanovka-0",
+   "w-wellington-salamanca-24-july-1812",
+   "h-ostrovno-0",
+   "w-jqa-te-deum-bucharest-26-july-1812",
+   "w-volkonsky-diary-sloboda-15-july",
+   "w-vyazemsky-journal-kobrin-15-july",
+   "h-klyastitsy-0",
+   "s-loc-smolensk-nikolsky-1912",
+   "h-smolensk-0",
+   "h-smolensk-2",
+   "h-smolensk-3",
+   "h-smolensk-1",
+   "a-smolensk-fire-17",
+   "a-smolensk-calm-night",
+   "h-valutina-gora-0",
+   "w-ricardo-silver-29-aug-1812",
+   "w-c10-tolstoy-pierre-afishi",
+   "w-davydov-borodino-rodnoe-selo",
+   "w-goethe-beethoven-1812",
+   "a-rain-night-24-25",
+   "p-borodino-fleche-south",
+   "p-borodino-fleches",
+   "p-borodino-semenovskoye",
+   "p-borodino-shevardino-redoubt",
+   "p-borodino-utitsa",
+   "s-loc-shevardino-1911",
+   "w-bulgakov-moscow-26-aug",
+   "w-volkonsky-diary-moscow-26-aug",
+   "a-fog-morning-26",
+   "h-borodino-1",
+   "h-borodino-0",
+   "a-smoke-dims-sun",
+   "a-haze-evening-26",
+   "a-rain-evening-26",
+   "w-rostopchin-afisha-16-31-aug-1812",
+   "w-volkonsky-diary-fili-1-sept",
+   "f-moscow-fire-first-14",
+   "f-moscow-fire-tally",
+   "s-loc-ilyinsky-square-1890s",
+   "s-loc-ivan-veliky-1890s",
+   "s-loc-iversky-gate-1890s",
+   "s-loc-kremlin-moskvoretsky-1890s",
+   "s-loc-spassky-gate-1890s",
+   "w-bulgakov-moscow-2-sept",
+   "w-c10-williams-wellington-welcome-madrid",
+   "w-volkonsky-diary-moscow-2-sept",
+   "a-moscow-smoke-14",
+   "f-moscow-bourse-15",
+   "f-moscow-calm-15-evening",
+   "w-c10-napoleon-order-kremlin-1812",
+   "a-moscow-smoke-15",
+   "h-moscow-0",
+   "f-moscow-glow-petrovsky",
+   "f-moscow-kremlin-16-noon",
+   "f-moscow-napoleon-out-16",
+   "f-moscow-night-16-17",
+   "f-moscow-wind-16-dawn",
+   "f-volkonsky-glow-4-sept",
+   "a-moscow-smoke-16",
+   "h-moscow-1",
+   "w-volkonsky-diary-podolsk-5-sept",
+   "a-moscow-smoke-17",
+   "f-moscow-fire-rain-18",
+   "a-moscow-smoke-18",
+   "a-moscow-rain-18",
+   "h-moscow-2",
+   "w-c10-constantinople-plague-report-10-oct-1812",
+   "c-maloyaroslavets",
+   "w-davydov-lyakhovo",
+   "c-berezina",
+   "w-batyushkov-neman-1813",
+   "w-c10-izvestiya-kulm-1813",
+   "w-md-paris-19-march-1814",
+   "w-latour-new-orleans-1815"
+  ]
+ },
+ "painting scene bastille-1789": {
+  "people": 0,
+  "groups": 7
+ },
+ "painting scene austerlitz-1805": {
+  "people": 4,
+  "groups": 0
+ },
+ "painting scene tilsit-1807": {
+  "people": 3,
+  "groups": 0
+ },
+ "painting scene smolensk-1812-08-16": {
+  "people": 6,
+  "groups": 7
+ },
+ "painting scene borodino-semenovskoye": {
+  "people": 4,
+  "groups": 10
+ },
+ "painting scene moscow-after-fire": {
+  "people": 1,
+  "groups": 5
+ },
+ "painting scene berezina-1812-11-28": {
+  "people": 5,
+  "groups": 0
+ },
+ "pictures chapters neman": {
+  "pictures": [
+   "brown-239913-er-ffnung-des-franz-sisch-russischen-kri",
+   "loc-2018680074-kovno-dom-v-kotorom-zhil-napoleon-na-pra",
+   "loc-2018588067-tableau-des-op-rations-de-la-grande-arm",
+   "brown-239899-berfall-der-russen-aus-dem-verschantzen",
+   "brown-231437-alexander-i-kaiser-von-russland",
+   "brown-246565-gen-platow-his-cossacks-pursuing-the-ene",
+   "brown-242082-alexander",
+   "brown-264548-cavalier-et-fantassin-russe-de-la-nouvel",
+   "nga-39194-the-gun-in-action",
+   "brown-239898-treffen-von-ostrowna-vor-wittepsk-den-25",
+   "brown-m5kt3tdv-auf-dem-schlachtenfeld-von-ostrown",
+   "loc-2015591084-advance-of-the-french-army-to-moscow",
+   "aic-117971-bivouac-of-the-italian-guard-dragoons-ne"
+  ]
+ },
+ "pictures chapters smolensk": {
+  "pictures": [
+   "brown-m5kt3tdv-auf-dem-schlachtenfeld-von-ostrown",
+   "nga-48961-infantry-ambush-against-the-cosacks",
+   "brown-240913-his-excellency-count-wittgenstein-with-m",
+   "loc-2018680022-chudotvornaia-ikona-bozhiei-materi-odigi",
+   "loc-2018588067-tableau-des-op-rations-de-la-grande-arm",
+   "loc-2018680088-krasny-general-view-from-the-east-the-sv",
+   "loc-2018680026-krepostnaya-stena-s-bashnei-veselukha-sm",
+   "loc-2018680029-the-dnieper-from-the-veselukha-tower-smo",
+   "brown-228007-einnahme-von-smolensk-den-18-august-1812",
+   "brown-ufvcjhjd-smolensk-18-aug",
+   "brown-247818-entree-de-la-division-polonais-a-smolens",
+   "nga-39194-the-gun-in-action",
+   "loc-2015591084-advance-of-the-french-army-to-moscow",
+   "rijks-200266295-portret-van-alexander-i-tsaar-van-ruslan",
+   "loc-2018680025-smolensk-the-fortress-wall",
+   "loc-2018680036-vitebsk-part-of-the-town-with-the-wester"
+  ]
+ },
+ "pictures chapters borodino": {
+  "pictures": [
+   "brown-242019-kutusoff",
+   "brown-240925-colonel-denis-davidoff-surnamed-the-blac",
+   "brown-mvujkhc9-vor-sharvardino-bei-mojaisk-17-sept-1812",
+   "loc-2018679973-the-shevardino-redoubt-seen-from-the-bel",
+   "nga-46114-the-emperor-napoleon-in-his-study-at-the",
+   "aic-117961-army-march-on-the-vyazma-plain-on-28-aug",
+   "loc-2003672987-bataille-de-la-moscowa",
+   "loc-2018679997-the-utitsa-fl-che-where-a-monument-is-to",
+   "brown-228172-auf-dem-schlachtfelde-an-der-moskowa-vor",
+   "loc-2018679981-from-the-convent-bell-tower-the-ground-o",
+   "brown-240901-russian-cavalry-attacking-french-infantr",
+   "loc-2018679982-from-the-bell-tower-of-the-spaso-borodin",
+   "loc-2018679974-gorki-village-the-place-from-which-kutuz",
+   "loc-2018679975-tatarinovo-village-where-the-dressing-st",
+   "loc-2015591084-advance-of-the-french-army-to-moscow",
+   "loc-2018679972-bagration-s-grave-beside-the-monument-on",
+   "loc-2018679977-remains-of-the-piles-of-the-french-bridg",
+   "loc-2018679993-a-piece-of-iron-with-a-shot-hole-kept-in",
+   "nga-39194-the-gun-in-action"
+  ]
+ },
+ "pictures chapters moscow": {
+  "pictures": [
+   "aic-118017-general-view-of-moscow-from-the-sparrow",
+   "brown-224467-entr-e-fran-aise-dans-la-ville-de-moscou",
+   "brown-248744-incendie-de-moscau",
+   "brown-239911-triumphzug-napoleons-in-moscau-d-14-sept",
+   "rijks-200466187-de-inneming-en-verbranding-van-moscou-la",
+   "loc-2018688654-general-naia-karta-moskovskoi-gubernii-s",
+   "aic-118018-the-kremlin-from-the-stone-bridge-from-v",
+   "loc-2018679972-bagration-s-grave-beside-the-monument-on",
+   "rijks-20025769-cossack-bivouac-1813-kozakkennachtleger",
+   "brown-9s4evktb-moskwa-25-sept",
+   "loc-2003666852-bivouac-de-cavalerie-en-russie",
+   "loc-2015591084-advance-of-the-french-army-to-moscow",
+   "aic-118020-the-view-from-the-foundling-house-from-v",
+   "aic-118019-the-former-palace-of-the-tsars-from-view",
+   "loc-2021641558-from-sparrow-hills-napoleon-s-first-view",
+   "nga-57504-a-hired-coachman-in-winter"
+  ]
+ },
+ "pictures chapters tarutino": {
+  "pictures": [
+   "brown-232412-warm-winter-quarters-or-moscow-well-aire",
+   "rijks-20025769-cossack-bivouac-1813-kozakkennachtleger",
+   "brown-232062-russian-peasants-teach-boney-how-to-danc",
+   "met-337191-drummer-boy-attacked-by-a-cossack",
+   "nypl-510d47df-8351-a3d9-e040-e00a18064a99-pobeda-pri-tarutine-6-oktiabria-1812-god",
+   "brown-240913-his-excellency-count-wittgenstein-with-m",
+   "rijks-200549164-de-vlucht-uit-moskouw-napoleon-vlucht-ui",
+   "brown-242019-kutusoff",
+   "aic-118019-the-former-palace-of-the-tsars-from-view",
+   "brown-240925-colonel-denis-davidoff-surnamed-the-blac",
+   "nga-48961-infantry-ambush-against-the-cosacks",
+   "loc-2018688654-general-naia-karta-moskovskoi-gubernii-s"
+  ]
+ },
+ "pictures chapters maloyaroslavets": {
+  "pictures": [
+   "nypl-510d47df-8353-a3d9-e040-e00a18064a99-begstvo-frantsuzov-iz-moskvy-v-1812-godu",
+   "loc-2018680100-muzhsk-chernoostrovskii-monastyr-vkhodny",
+   "nypl-510d47df-8354-a3d9-e040-e00a18064a99-pobeda-pri-malom-iaroslavtse-12-oktiabri",
+   "loc-2018680096-g-malo-iaroslavets-obshchii-vid-polia-bi",
+   "brown-246557-retreat-of-the-french-grand-army-from-mo",
+   "brown-264548-cavalier-et-fantassin-russe-de-la-nouvel",
+   "loc-2018680092-vyazma-the-town-from-the-west-from-the-c",
+   "loc-2018680036-vitebsk-part-of-the-town-with-the-wester",
+   "cma-1931-48-return-from-russia",
+   "brown-246563-halt-of-cossacks-peasantry-at-the-door-o",
+   "loc-2018680025-smolensk-the-fortress-wall",
+   "brown-240913-his-excellency-count-wittgenstein-with-m",
+   "brown-246565-gen-platow-his-cossacks-pursuing-the-ene"
+  ]
+ },
+ "pictures chapters berezina": {
+  "pictures": [
+   "loc-2018680088-krasny-general-view-from-the-east-the-sv",
+   "loc-2018680026-krepostnaya-stena-s-bashnei-veselukha-sm",
+   "brown-232178-general-frost-shaveing-little-boney",
+   "loc-2018680080-the-bridge-over-the-berezina-at-borisov",
+   "loc-2018680081-der-studenka-v-20-v-ot-g-borisova-miesto",
+   "brown-246561-barbarous-inhuman-conduct-of-bonaparte-i",
+   "nypl-510d47df-835b-a3d9-e040-e00a18064a99-razbitie-napoleona-pri-pereprave-cherez",
+   "loc-2018680083-general-view-of-the-site-of-the-battle-a",
+   "rijks-20028005-bivouac-at-molodechno-3-4-december-1812",
+   "brown-232202-boney-returning-from-russia-covered-with",
+   "yuag-169132-the-retreat-of-napoleon-s-army-from-russ",
+   "nga-40248-retreat-from-russia-retour-de-russie",
+   "brown-242019-kutusoff",
+   "loc-2002715332-boney-hatching-a-bulletin-or-snug-winter",
+   "brown-242082-alexander",
+   "cma-1931-48-return-from-russia",
+   "rijks-200130639-retour-de-russie-terugkeer-uit-rusland",
+   "rijks-200549164-de-vlucht-uit-moskouw-napoleon-vlucht-ui",
+   "nga-57620-cart-filled-with-wounded-soldiers-chario",
+   "loc-2018680082-the-berezina-at-studenka",
+   "nga-59174-wounded-french-soldier-attacked-by-a-cos",
+   "loc-2003666852-bivouac-de-cavalerie-en-russie"
+  ]
+ },
+ "pictures chapters campaign-1813": {
+  "pictures": [
+   "rijks-20025769-cossack-bivouac-1813-kozakkennachtleger",
+   "rijks-20025949-cossacks-on-a-country-road-near-bergen-i",
+   "rijks-200435467-bleeding-warm-water-or-the-allied-doctor",
+   "nga-124702-russian-soldiers-with-a-barber",
+   "rijks-200266295-portret-van-alexander-i-tsaar-van-ruslan",
+   "nga-107481-cossack-horses-in-a-courtyard",
+   "nga-58189-death-of-a-russian-general-le-mort-d-un",
+   "nga-58192-cossacks-before-a-fireplace-les-cosaques"
+  ]
+ },
+ "pictures chapters leipzig": {
+  "pictures": [
+   "brown-238188-marktplatz-von-leipzig-am-19ten-october",
+   "brown-239940-heilige-augenblick-nach-der-schlacht-von",
+   "loc-2003680677-pursuit-of-the-french-through-leipsic-on",
+   "loc-2021669858-retreat-of-napoleon-from-leipzig-1813",
+   "rijks-200435467-bleeding-warm-water-or-the-allied-doctor",
+   "brown-232136-cossack-extinguisher"
+  ]
+ },
+ "pictures chapters paris": {
+  "pictures": [
+   "brown-238183-entrance-of-the-allied-sovereigns-into-p",
+   "brown-239364-bivuac-of-cossacks-at-champs-elys-es-at",
+   "loc-2021669866-the-military-procession-le-d-fil",
+   "cma-1943-645-portrait-of-a-man-possibly-alexander-i-e",
+   "brown-242082-alexander",
+   "nga-124702-russian-soldiers-with-a-barber",
+   "nga-103354-peace-of-1814-reverse"
+  ]
+ },
+ "pictures chapters vienna": {
+  "pictures": [
+   "brown-226195-grosse-wiener-friedens-congres-zur-welde",
+   "cma-1943-645-portrait-of-a-man-possibly-alexander-i-e",
+   "brown-239940-heilige-augenblick-nach-der-schlacht-von",
+   "brown-242082-alexander",
+   "nga-10160-retreat-at-waterloo",
+   "rijks-200307633-terugtocht-van-een-bataljon-bij-waterloo",
+   "rijks-200428393-veldslag-bij-waterloo-den-18-juny-1815",
+   "met-363422-exhibition-at-bullock-s-museum-of-bonapa"
+  ]
+ },
+ "pictures chapters roots": {
+  "pictures": [
+   "loc-90708647-ouverture-des-etats-g-n-raux-versailles",
+   "met-341740-coronation-of-the-czar-alexander-i-mosco",
+   "met-371641-devil-s-bridge-toward-the-gothard-mounta",
+   "aic-140067-portrait-of-paul-i-emperor-of-russia",
+   "met-210063-jugate-busts-of-czarevitch-paul-and-mari"
+  ]
+ },
+ "pictures chapters austerlitz": {
+  "pictures": [
+   "met-391797-tiddy-doll-the-great-french-gingerbread",
+   "rijks-200437414-kaart-van-oorlogs-tooneel-in-1805-kaart",
+   "brown-226181-kaiserlich-russisch-kriegsgefangene",
+   "brown-231437-alexander-i-kaiser-von-russland",
+   "rijks-200621016-tu-vois-austerlitz-au-moment-du-tremblem",
+   "loc-2021666651-admiral-nelson-s-victory-over-the-combin",
+   "rijks-200176302-slag-bij-trafalgar-met-de-dood-van-horat"
+  ]
+ },
+ "pictures chapters tilsit": {
+  "pictures": [
+   "brown-226402-zusammenkunft-des-kaisers-von-frankreich",
+   "brown-232387-imperial-embrace-on-the-raft-or-boneys-n",
+   "brown-231437-alexander-i-kaiser-von-russland"
+  ]
+ },
+ "pictures chapters eve": {
+  "pictures": [
+   "nga-46114-the-emperor-napoleon-in-his-study-at-the",
+   "met-343511-crowd-in-front-of-the-tuileries-palace-d",
+   "rijks-200266295-portret-van-alexander-i-tsaar-van-ruslan",
+   "met-341740-coronation-of-the-czar-alexander-i-mosco",
+   "met-786821-the-arch-duchess-maria-louisa-going-to-t"
+  ]
+ },
+ "pictures chapters finland": {
+  "pictures": [
+   "rijks-200499112-moord-op-spaanse-patriotten-door-franse",
+   "met-333964-plate-44-from-the-disasters-of-war-i-saw",
+   "met-361851-plate-26-from-the-disasters-of-war-one-c",
+   "met-391837-spanish-patriots-attacking-the-french-ba",
+   "rijks-200560661-slag-van-wagram-bataille-de-wagram"
+  ]
+ },
+ "pictures beats frame-baylen-1808": {
+  "pictures": [
+   "met-391837-spanish-patriots-attacking-the-french-ba",
+   "met-333964-plate-44-from-the-disasters-of-war-i-saw"
+  ]
+ },
+ "pictures beats frame-madrid-1808": {
+  "pictures": [
+   "rijks-200499112-moord-op-spaanse-patriotten-door-franse",
+   "met-333964-plate-44-from-the-disasters-of-war-i-saw",
+   "met-361851-plate-26-from-the-disasters-of-war-one-c"
+  ]
+ },
+ "pictures beats frame-marie-louise-1810": {
+  "pictures": [
+   "met-343511-crowd-in-front-of-the-tuileries-palace-d",
+   "met-786821-the-arch-duchess-maria-louisa-going-to-t"
+  ]
+ },
+ "pictures beats frame-paris-1815": {
+  "pictures": [
+   "met-363422-exhibition-at-bullock-s-museum-of-bonapa"
+  ]
+ },
+ "pictures beats frame-paris-treaty-1814": {
+  "pictures": [
+   "nga-103354-peace-of-1814-reverse"
+  ]
+ },
+ "pictures beats frame-paul-1801": {
+  "pictures": [
+   "aic-140067-portrait-of-paul-i-emperor-of-russia",
+   "met-210063-jugate-busts-of-czarevitch-paul-and-mari"
+  ]
+ },
+ "pictures beats frame-speransky-fall-1812": {
+  "pictures": [
+   "nga-46114-the-emperor-napoleon-in-his-study-at-the"
+  ]
+ },
+ "pictures beats frame-swiss-1799": {
+  "pictures": [
+   "met-371641-devil-s-bridge-toward-the-gothard-mounta"
+  ]
+ },
+ "pictures beats frame-trafalgar-1805": {
+  "pictures": [
+   "loc-2021666651-admiral-nelson-s-victory-over-the-combin",
+   "rijks-200176302-slag-bij-trafalgar-met-de-dood-van-horat"
+  ]
+ },
+ "pictures beats frame-wagram-1809": {
+  "pictures": [
+   "rijks-200560661-slag-van-wagram-bataille-de-wagram"
+  ]
+ },
+ "pictures beats frame-waterloo-1815": {
+  "pictures": [
+   "nga-10160-retreat-at-waterloo",
+   "rijks-200307633-terugtocht-van-een-bataljon-bij-waterloo",
+   "rijks-200428393-veldslag-bij-waterloo-den-18-juny-1815",
+   "met-363422-exhibition-at-bullock-s-museum-of-bonapa"
+  ]
+ },
+ "war-1812 chapter roots": {
+  "scenes": 7,
+  "questions": 3
+ },
+ "war-1812 chapter austerlitz": {
+  "scenes": 6,
+  "questions": 3
+ },
+ "war-1812 chapter tilsit": {
+  "scenes": 7,
+  "questions": 3
+ },
+ "war-1812 chapter finland": {
+  "scenes": 7,
+  "questions": 3
+ },
+ "war-1812 chapter eve": {
+  "scenes": 10,
+  "questions": 3
+ },
+ "war-1812 chapter neman": {
+  "scenes": 9,
+  "questions": 3
+ },
+ "war-1812 chapter smolensk": {
+  "scenes": 11,
+  "questions": 3
+ },
+ "war-1812 chapter borodino": {
+  "scenes": 12,
+  "questions": 3
+ },
+ "war-1812 chapter moscow": {
+  "scenes": 11,
+  "questions": 3
+ },
+ "war-1812 chapter tarutino": {
+  "scenes": 9,
+  "questions": 3
+ },
+ "war-1812 chapter maloyaroslavets": {
+  "scenes": 12,
+  "questions": 3
+ },
+ "war-1812 chapter berezina": {
+  "scenes": 13,
+  "questions": 3
+ },
+ "war-1812 chapter campaign-1813": {
+  "scenes": 5,
+  "questions": 3
+ },
+ "war-1812 chapter leipzig": {
+  "scenes": 5,
+  "questions": 3
+ },
+ "war-1812 chapter paris": {
+  "scenes": 5,
+  "questions": 3
+ },
+ "war-1812 chapter vienna": {
+  "scenes": 8,
+  "questions": 3
+ },
+ "war-1812 records": {
+  "voices": [
+   "karamzin-strasbourg-1789",
+   "young-moulins-no-newspaper-1789",
+   "rights-of-man-art1-1789",
+   "karamzin-paris-1790",
+   "radishchev-lyubani-1790",
+   "c10-chereau-federation-1790",
+   "c10-bolotov-louis-xvi-news",
+   "c10-paul-manifesto-barshchina",
+   "rostopchin-suvorov-called-1799",
+   "napoleon-jaffa-hideous-1799",
+   "rostopchin-thugut-assaults-1799",
+   "napoleon-cairo-suez-india-1799",
+   "rostopchin-korsakov-fear-1799",
+   "napoleon-aix-cloak-boat-1799",
+   "derzhavin-snigir-1800",
+   "pye-ode-island-reign-1801",
+   "annual-register-king-hops-1801",
+   "c10-psz-manifest-12-marta-1801",
+   "napoleon-paul-apoplexy-1801",
+   "derzhavin-zvanka-memoirs-1804",
+   "farington-conde-chaise-1804",
+   "c10-maistre-traur-enghien-1804",
+   "remusat-coronation-1804",
+   "derzhavin-ozerov-oedipus-1804",
+   "farington-carr-russia-1804",
+   "napoleon-elchingen-josephine-1805",
+   "kutuzov-braunau-ulm-1805",
+   "napoleon-linz-traun-boats-1805",
+   "kutuzov-krems-whole-1805",
+   "ermolov-austerlitz-tsar",
+   "tolstoy-austerlitz-sky",
+   "bulletin-30-austerlitz",
+   "napoleon-austerlitz-proclamation",
+   "versailles-entrevue-austerlitz-1805",
+   "napoleon-austerlitz-orphans-1805",
+   "napoleon-schonbrunn-bravery-1805",
+   "napoleon-munich-naples-1805",
+   "boulogne-rockets-1806",
+   "napoleon-frederick-tomb-1806",
+   "eternal-war-coachmen-1806",
+   "napoleon-posen-warsaw-1806",
+   "napoleon-golymin-porte-1806",
+   "c10-order-in-council-1807-01-07",
+   "c10-bessborough-letter-1807-02-06",
+   "napoleon-osterode-bal-masque-1807",
+   "davydov-1812-at-tilsit",
+   "davydov-tilsit-raft",
+   "tilsit-treaty-art-4",
+   "napoleon-konigsberg-tilsit-1807",
+   "london-dinner-at-tilsit-1807",
+   "pushkin-napoleon-tilsit",
+   "goethe-russian-singers-1808",
+   "zelter-weltwesen-1808",
+   "c10-seville-junta-declares-war-1808",
+   "joseph-vitoria-no-spaniard-1808",
+   "joseph-madrid-89-93-1808",
+   "joseph-romana-gijon-1808",
+   "c10-erfurt-convention-art5-1808",
+   "talleyrand-erfurt-1808",
+   "rocca-spain-1808",
+   "marbot-saragossa-1809",
+   "joseph-soult-oporto-1809",
+   "c10-brepols-wagram-1809",
+   "zelter-professor-1809",
+   "joseph-palace-silver-1809",
+   "goethe-turnips-order-1809",
+   "joseph-ney-farewell-1809",
+   "zelter-elective-affinities-1809",
+   "c10-goya-que-valor",
+   "vienna-earthquake-1810",
+   "napoleon-armstrong-berlin-decree-1810",
+   "napoleon-compiegne-francis-1810",
+   "c10-percier-tuileries-wedding-1810",
+   "burdett-magna-carta-1810",
+   "c10-schmidt-marie-louise-1810",
+   "lucien-plymouth-1810",
+   "napoleon-livrets-russia-1811",
+   "regent-carlton-house-1811",
+   "c10-bausset-roi-de-rome-1811",
+   "napoleon-to-alexander-1811",
+   "c10-barbauld-1811",
+   "kutuzov-slobodzeya-vizier-1811",
+   "nottingham-frames-1811",
+   "napoleon-barbier-lithuania-1811",
+   "austro-french-alliance-14-march-1812",
+   "french-prisoners-cart-1812",
+   "napoleon-probably-sweden-1812",
+   "hansard-perceval-11-may-1812",
+   "c10-tolstoy-vilna-smotry",
+   "c10-volkonsky-vilna-spring-1812",
+   "metternich-dresden-may-1812",
+   "bucharest-treaty-1812",
+   "byron-awoke-famous-1812",
+   "barclay-order-troops-june-1812",
+   "c10-tegner-svea-1812",
+   "us-congress-war-act-1812",
+   "madison-proclamation-war-1812",
+   "c10-skjoldebrand-stockholm-22-june-1812",
+   "c10-reskript-saltykovu-1812",
+   "jqa-niemen-news-28-june-1812",
+   "c10-cruikshank-madison-1812",
+   "pushchin-litsey-provody-gvardii",
+   "vyazemsky-journal-war-22-june",
+   "volkonsky-diary-news-neman-24-june",
+   "c10-ode-fourth-of-july-1812",
+   "c10-randolph-to-quincy-1812-07-08",
+   "hull-proclamation-sandwich-1812",
+   "c10-rostopchin-afisha-chikhirin",
+   "c10-tolstoy-karpushka-afishi",
+   "orebro-sweden-britain-18-july-1812",
+   "klauber-perekhod-cherez-neman",
+   "pushkin-byla-pora",
+   "luchaninov-blagoslovenie-opolchentsa",
+   "pushchin-litsey-relyatsii",
+   "bagration-report-mir-1812-06-28",
+   "shishkov-manifest-opolchenie",
+   "wellington-salamanca-24-july-1812",
+   "jqa-te-deum-bucharest-26-july-1812",
+   "volkonsky-diary-sloboda-15-july",
+   "vyazemsky-journal-kobrin-15-july",
+   "manifest-1812-07-18-militia-districts",
+   "jqa-us-war-news-6-aug-1812",
+   "c10-karl-johan-to-alexander-11-aug-1812",
+   "c10-mesonero-madrid-12-aug-1812",
+   "vyazemsky-journal-gorodechna-31-july",
+   "c10-glinka-soldatskaya-pesn-smolensk",
+   "c10-madrid-song-velinton-1812",
+   "c10-sergel-porla-brunnsgaster-aug-1812",
+   "hull-detroit-capitulation-1812",
+   "wellington-madrid-16-aug-1812",
+   "c10-madison-to-jefferson-1812-08-17",
+   "c10-charles-xiii-closes-orebro-diet",
+   "c10-faber-smolensk-sketch-1812",
+   "c10-hulls-victory-song-1812",
+   "c10-voronenko-smolensk-report",
+   "stendhal-smolensk-pozhar",
+   "c10-glinka-tsurikovo-smolensk",
+   "barclay-report-smolensk-1812-08-09",
+   "c10-bulletin13-smolensk-1812",
+   "volkonsky-diary-smolensk-news-11-aug",
+   "abo-karl-johan-alexander-1812",
+   "tolstoy-narodnoe-opolchenie",
+   "pushkin-roslavlev-gostinye",
+   "stael-kutuzov-kazansky-sobor",
+   "stael-kutuzov-nakanune-otezda",
+   "c10-bear-bulldog-monkey-1812",
+   "ricardo-silver-29-aug-1812",
+   "c10-tolstoy-pierre-afishi",
+   "davydov-borodino-rodnoe-selo",
+   "goethe-beethoven-1812",
+   "bulgakov-moscow-26-aug",
+   "c10-adam-eugene-moskova",
+   "volkonsky-diary-moscow-26-aug",
+   "c10-rostopchin-afisha-borodino",
+   "kutuzov-report-borodino",
+   "c10-bulletin18-moskova-1812",
+   "c10-severnaya-pochta-borodino",
+   "c10-cathcart-gazette-borodino-1812",
+   "pushkin-vospominaniya-borodino",
+   "tolstoy-bitva-borodinskaya",
+   "lermontov-borodino",
+   "rostopchin-afisha-16-31-aug-1812",
+   "volkonsky-diary-fili-1-sept",
+   "bulgakov-moscow-2-sept",
+   "c10-campe-triumphzug-moskau-1812",
+   "c10-williams-wellington-welcome-madrid",
+   "volkonsky-diary-moscow-2-sept",
+   "c10-izveshchenie-o-moskve-1812",
+   "c10-kincaid-madrid-autumn-1812",
+   "c10-napoleon-order-kremlin-1812",
+   "c10-tolstoy-misho-kamenny-ostrov",
+   "c10-zhukovsky-pevets-moskva",
+   "kutuzov-order-1812-09-03",
+   "kutuzov-report-moscow-1812-09-04",
+   "volkonsky-diary-fire-4-sept",
+   "wellington-burgos-20-sept-1812",
+   "vyazemsky-journal-moscow-news-12-sept",
+   "jqa-moscow-rumours-25-sept-1812",
+   "faraday-saturn-28-sept-1812",
+   "stendhal-moskva-volter",
+   "c10-gm-moscow-no-wavering-1812",
+   "c10-rejected-addresses-buonaparte-fire-1812",
+   "batyushkov-k-dashkovu",
+   "terebenev-napoleon-s-satanoy",
+   "james-ruiny-moskvy",
+   "pushkin-vospominaniya-moskva",
+   "pushkin-onegin-napoleon",
+   "batyushkov-nizhny-navodnen-moskvoyu",
+   "shiflyar-starostikha-vasilisa",
+   "terebenev-russky-stsevola",
+   "davydov-kaftan-boroda",
+   "davydov-vorota-zaperty",
+   "rostopchin-appeal-peasants-1812-09",
+   "volkonsky-diary-podolsk-5-sept",
+   "c10-psz-pochtovye-trakty-1812",
+   "c10-faber-moskwa-25-sept",
+   "c10-satirist-french-eagles-1812",
+   "c10-williams-josephs-flight",
+   "kutuzov-order-1812-09-20",
+   "vlastov-report-zhartsy-1812-09-21",
+   "journal-hq-1812-09-24-borovsk-peasants",
+   "journal-hq-1812-09-24-moscow-outposts",
+   "c10-tomkinson-death-of-cocks-burgos",
+   "journal-hq-1812-09-29-figner",
+   "c10-order-in-council-reprisals-1812-10-13",
+   "c10-tolycheva-napoleon-novodevichy",
+   "syn-otechestva-kirillovtsy",
+   "zhukovsky-pevets",
+   "faraday-bookbinder-18-oct-1812",
+   "wellington-burgos-18-oct-1812",
+   "krylov-volk-na-psarne",
+   "journal-hq-1812-10-08-peasants-hunted",
+   "kutuzov-wittgenstein-tarutino-1812-10-08",
+   "c10-adams-pushki-krepost-tarutino",
+   "c10-terebenev-peasants-dance",
+   "krylov-oboz",
+   "c10-constantinople-plague-report-10-oct-1812",
+   "andreossy-plague-constantinople-1812",
+   "malet-pismo-iz-parizha",
+   "newspaper-ruza-peasants-1812-10-11",
+   "c10-grenier-motte-malojaroslawez",
+   "c10-eugene-report-maloyaroslavets-1812",
+   "davydov-uznal-ot-plennyh-16-oct",
+   "konovnitsyn-wittgenstein-maloyaroslavets-1812-10-16",
+   "volkonsky-diary-maloyaroslavets-news-19-oct",
+   "c10-odental-letter-moscow-ruins",
+   "davydov-smolenskaya-doroga-21-oct",
+   "goethe-zelter-3-nov-1812",
+   "c10-levashev-kremlin-explosion",
+   "c10-adams-maloyaroslavets-izvestie",
+   "kutuzov-order-1812-10-29",
+   "c10-psz-manifest-3-noyabrya-1812",
+   "venetsianov-izgnanie-aktris",
+   "c10-pertusier-chuma-konstantinopol-1812",
+   "tolstoy-boy-pri-malom-yaroslavtse",
+   "c10-derzhavin-gimn-pod-peplom-moskva",
+   "krylov-shchuka-i-kot",
+   "terebenev-napoleon-v-russkoy-bane",
+   "davydov-lyakhovo",
+   "journal-hq-1812-10-29-lyakhovo",
+   "c10-seaton-madison-dinner-1812-11-12",
+   "kutuzov-wittgenstein-1812-11-02",
+   "c10-kaverin-vyazma-report",
+   "c10-turgenev-lejeune-smolensk-peasants",
+   "davydov-krasny-gvardiya",
+   "vyazemsky-journal-road-7-nov",
+   "miloradovich-report-krasny-1812-11-07",
+   "c10-augustin-report-monasteries",
+   "c10-alexandria-gazette-state-of-war-in-russia-1812-11-27",
+   "krylov-vorona-i-kuritsa",
+   "volkonsky-diary-moscow-return-15-nov",
+   "seslavin-report-borisov-1812-11-16",
+   "prince-regent-speech-30-nov-1812",
+   "berg-report-berezina-1812-11-19",
+   "c10-general-frost-1812-12-01",
+   "bulletin-29",
+   "c10-maistre-berezina-molebstvie",
+   "stendhal-vilna",
+   "volkonsky-diary-prisoners-25-nov",
+   "naval-ball-washington-dec-1812",
+   "berthier-vilna",
+   "c10-farington-1812-12-11",
+   "rimskaya-korsakova-dom-tsel",
+   "kutuzov-order-1812-12-21",
+   "manifest-1812-12-25",
+   "niles-kremlin-news-1813",
+   "ivanov-postoy-ka",
+   "terebenev-smotr-smolensk",
+   "ifz-chashka-kutuzov",
+   "tolstoy-srazhenie-pri-berezine",
+   "tolstoy-begstvo-napoleona-za-neman",
+   "c10-charlet-nil-beresina",
+   "dawe-voennaya-galereya",
+   "pushkin-onegin-groza-1812",
+   "pushkin-pered-grobnitseyu",
+   "pushkin-polkovodets",
+   "batyushkov-neman-1813",
+   "kutuzov-mlawa-carts-1813",
+   "eugene-posen-music-1813",
+   "eugene-berlin-cossacks-1813",
+   "kutuzov-dresden-1813",
+   "glinka-bunzlau-1813",
+   "glinka-lutzen-1813",
+   "napoleon-goerlitz-bohemia-peace-1813",
+   "napoleon-loewenberg-fete-1813",
+   "c10-izvestiya-kulm-1813",
+   "lake-erie-perry-1813",
+   "parsons-lake-erie-1813",
+   "laurels-lake-erie-1813",
+   "londonderry-leipzig-1813",
+   "jqa-leipzig-news-2-nov-1813",
+   "c10-izvestiya-leipzig-v-peterburge",
+   "c10-derzhavin-na-pobedu-pri-leiptsige",
+   "batyushkov-perekhod-cherez-rein",
+   "napoleon-saint-dizier-partisans-1814",
+   "md-paris-19-march-1814",
+   "paris-capitulation-art-1",
+   "joseph-orleans-no-bourbons-1814",
+   "c10-prince-regent-to-louis-1814-04-20",
+   "london-allies-entering-paris-1814",
+   "c10-burney-grillons-1814-04-22",
+   "wellington-madrid-constitution-1814",
+   "alexander-pulteney-balcony-1814",
+   "pushkin-v-parizhe-ross",
+   "louis-xviii-wounds-of-state-1814",
+   "c10-lauer-congress-jeton-1814",
+   "latour-new-orleans-1815",
+   "jackson-new-orleans-1815",
+   "talleyrand-requiem-salieri-1815",
+   "niles-glory-new-orleans-1815",
+   "golfe-juan-1815",
+   "talleyrand-elba-escape-1815",
+   "c10-martinet-champ-de-mai-1815",
+   "c10-hobhouse-champ-de-mai-1815",
+   "md-vienna-etiquette",
+   "vienna-congress-act-art-1",
+   "napoleon-avesnes-coalition-1815",
+   "niles-napoleon-st-helena-1815",
+   "beethoven-doebling-woods-1815",
+   "holy-alliance-art-2",
+   "niles-st-helena-cats-1815",
+   "beethoven-ries-brother-1815"
+  ],
+  "events": [
+   "kobrin",
+   "gorodechna",
+   "mir",
+   "saltanovka",
+   "ostrovno",
+   "smolensk",
+   "polotsk-1",
+   "valutina-gora",
+   "shevardino",
+   "borodino",
+   "torchin",
+   "dubrovitsy",
+   "chirikovo",
+   "voronovo",
+   "spas-kupl",
+   "vinkovo-oct4",
+   "tarutino",
+   "polotsk-2",
+   "maloyaroslavets",
+   "vyazma",
+   "smoliany",
+   "borisov",
+   "berezina",
+   "krasnoe-aug",
+   "krasnoe-nov",
+   "vilkomir",
+   "klyastitsy",
+   "mozhaysk",
+   "dorokhov-raid",
+   "vilna",
+   "chashniki",
+   "vitebsk-nov",
+   "armies-join-smolensk-1812",
+   "bagration-death-1812",
+   "frame-roots-1",
+   "frame-corfu-1799",
+   "frame-italy-1799",
+   "frame-swiss-1799",
+   "frame-paul-1801",
+   "frame-enghien-1804",
+   "frame-roots-2",
+   "frame-ulm-1805",
+   "frame-trafalgar-1805",
+   "frame-schongrabern-1805",
+   "frame-austerlitz-1",
+   "frame-austerlitz-2",
+   "frame-pressburg-1805",
+   "frame-jena-1806",
+   "frame-berlin-decree-1806",
+   "frame-turkey-1806",
+   "frame-eylau-1807",
+   "frame-tilsit-1",
+   "frame-tilsit-2",
+   "frame-tilsit-3",
+   "frame-madrid-1808",
+   "frame-baylen-1808",
+   "frame-finland-1",
+   "frame-finland-2",
+   "frame-wagram-1809",
+   "frame-finland-3",
+   "frame-schonbrunn-1809",
+   "frame-state-council-1810",
+   "frame-marie-louise-1810",
+   "frame-eve-1",
+   "frame-oldenburg-1811",
+   "frame-karamzin-1811",
+   "frame-lyceum-1811",
+   "frame-slobodzeya-1811",
+   "frame-speransky-fall-1812",
+   "frame-eve-2",
+   "frame-eve-3",
+   "frame-smolensk-3",
+   "frame-1812-kremlin-blown",
+   "frame-smorgon-1812",
+   "frame-tauroggen-1812",
+   "frame-campaign-1813-1",
+   "frame-warsaw-1813",
+   "frame-campaign-1813-2",
+   "frame-berlin-1813",
+   "frame-campaign-1813-3",
+   "frame-prague-1813",
+   "frame-grossbeeren-1813",
+   "frame-dresden-1813",
+   "frame-leipzig-1",
+   "frame-leipzig-2",
+   "frame-belleville-1814",
+   "frame-paris-1",
+   "frame-paris-2",
+   "frame-paris-easter-1814",
+   "frame-paris-treaty-1814",
+   "frame-congress-opens-1814",
+   "frame-pushkin-derzhavin-1815",
+   "frame-golfe-juan-1815",
+   "frame-vienna-1",
+   "frame-waterloo-1815",
+   "frame-vienna-2",
+   "frame-paris-1815",
+   "frame-poland-charter-1815"
+  ],
+  "people": [
+   "kutuzov",
+   "bagration",
+   "murat",
+   "davout",
+   "ney",
+   "eugene",
+   "poniatowski",
+   "oudinot",
+   "macdonald",
+   "schwarzenberg",
+   "wittgenstein",
+   "barclay",
+   "platov",
+   "chichagov",
+   "tormasov",
+   "raevsky",
+   "n-tuchkov",
+   "a-tuchkov",
+   "baggovut",
+   "uvarov",
+   "konovnitsyn",
+   "osterman",
+   "victor",
+   "saint-cyr",
+   "reynier",
+   "rostopchin",
+   "napoleon",
+   "alexander-i",
+   "bennigsen",
+   "miloradovich",
+   "francis-i",
+   "frederick-william-iii",
+   "charles-xiii",
+   "karl-johan",
+   "mahmud-ii",
+   "prince-regent",
+   "madison",
+   "suvorov",
+   "ushakov",
+   "speransky",
+   "karamzin",
+   "pushkin",
+   "zhukovsky",
+   "neverovsky",
+   "kulnev",
+   "nelson",
+   "wellington",
+   "moreau",
+   "yorck",
+   "diebitsch",
+   "talleyrand",
+   "metternich",
+   "dokhturov",
+   "davydov",
+   "seslavin",
+   "figner",
+   "kozhina",
+   "kurin",
+   "catherine-ii",
+   "paul-i",
+   "louis-xvi",
+   "frederick-william-ii",
+   "george-iii",
+   "george-washington",
+   "john-adams",
+   "thomas-jefferson",
+   "gustav-iii",
+   "gustav-iv-adolf",
+   "selim-iii",
+   "mustafa-iv"
+  ],
+  "battles": [
+   "borodino",
+   "maloyaroslavets",
+   "krasnoe",
+   "berezina",
+   "moscow",
+   "smolensk",
+   "klyastitsy",
+   "ostrovno",
+   "saltanovka",
+   "valutina-gora",
+   "petersburg",
+   "bastille",
+   "paris",
+   "austerlitz",
+   "senate-1825",
+   "paris-1812"
+  ],
+  "artworks": [
+   "klauber-perekhod-cherez-neman",
+   "luchaninov-blagoslovenie-opolchentsa",
+   "tolstoy-narodnoe-opolchenie",
+   "tolstoy-bitva-borodinskaya",
+   "terebenev-napoleon-s-satanoy",
+   "james-ruiny-moskvy",
+   "shiflyar-starostikha-vasilisa",
+   "terebenev-russky-stsevola",
+   "venetsianov-izgnanie-aktris",
+   "tolstoy-boy-pri-malom-yaroslavtse",
+   "terebenev-napoleon-v-russkoy-bane",
+   "ivanov-postoy-ka",
+   "terebenev-smotr-smolensk",
+   "ifz-chashka-kutuzov",
+   "tolstoy-srazhenie-pri-berezine",
+   "tolstoy-begstvo-napoleona-za-neman",
+   "dawe-voennaya-galereya",
+   "london-dinner-at-tilsit-1807",
+   "london-allies-entering-paris-1814",
+   "versailles-entrevue-austerlitz-1805",
+   "c10-faber-moskwa-25-sept",
+   "c10-terebenev-peasants-dance",
+   "c10-chereau-federation-1790",
+   "c10-percier-tuileries-wedding-1810",
+   "c10-martinet-champ-de-mai-1815",
+   "c10-brepols-wagram-1809",
+   "c10-faber-smolensk-sketch-1812",
+   "c10-adam-eugene-moskova",
+   "c10-campe-triumphzug-moskau-1812",
+   "c10-grenier-motte-malojaroslawez",
+   "c10-charlet-nil-beresina",
+   "c10-general-frost-1812-12-01",
+   "c10-cruikshank-madison-1812",
+   "c10-schmidt-marie-louise-1810",
+   "c10-lauer-congress-jeton-1814",
+   "c10-goya-que-valor",
+   "c10-williams-wellington-welcome-madrid",
+   "c10-williams-josephs-flight",
+   "c10-bear-bulldog-monkey-1812",
+   "c10-satirist-french-eagles-1812",
+   "c10-hulls-victory-song-1812",
+   "c10-sergel-porla-brunnsgaster-aug-1812"
+  ]
+ }
+}
