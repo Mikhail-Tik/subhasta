@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v155 (23 Dec 2026): ChronoGlobe — L-44, the Senate square of 1825 stands in winter** (codex-opus; code `b36561b1`, docs `f4339c0d`).
+  The Neva was the summer water tinted blue, and it moved; the trees were in leaf and the square untouched white. The river, the trees and the ground now
+  carry their own winter under `WINTER_SQUARE`, which `capitals/winter.ts` sets and takes off: drifted snow and swept dark ice with cracks, none of it on the
+  water's clock; broadleaf trees bare, firs under snow; the plan's streets and squares trodden grey. No mesh added; the shaders of the other towns run the
+  text they ran before. `tests/winter-ice.test.ts`; pictures `audit/2026-12-22/img/l44-*.jpg`. Checks: tsc, vitest, pack, walk clean.
 - **F-4, steps 1–2 (23 Dec 2026): schema 2.7 — the things of the grounds (`fieldThings`), the first ten on Borodino (BOARD F-4;
   codex-fable; on the author's word of 23 Dec: «Да, вводим предметы поля в схему картриджа (F-4), начни с Бородина. Предметы
   бери по источникам, ничего прежнего не убирай»).** `6928909`, docs `222c490`.
