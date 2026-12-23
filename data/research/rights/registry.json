@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 303,
-  "open": 303,
+  "pictures": 307,
+  "open": 307,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 163
+  "original_at_least_2000px": 167
  },
  "pictures": [
   {
@@ -1346,6 +1346,26 @@
    "status": "open"
   },
   {
+   "key": "brown-227439-duke-of-wellington-hoppner",
+   "file": "data/research/v35/pictures/brown-227439-duke-of-wellington-hoppner.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-vertus-1815"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:227439/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:227439/full/full/0/default.jpg",
+   "title": "Duke of Wellington",
+   "author": "Hoppner, John, 1758-1810 (artist); Cook, Henry R., active 19th century (engraver)",
+   "w0": 1999,
+   "h0": 3000,
+   "use": "website",
+   "w": 1066,
+   "h": 1600,
+   "kb": 403,
+   "status": "open"
+  },
+  {
    "key": "brown-227723-batailles-de-wurtchen-et-bautzen",
    "file": "data/research/v35/pictures/brown-227723-batailles-de-wurtchen-et-bautzen.jpg",
    "used": [
@@ -1579,6 +1599,26 @@
    "status": "open"
   },
   {
+   "key": "brown-231514-alexander-i-in-a-german-town",
+   "file": "data/research/v35/pictures/brown-231514-alexander-i-in-a-german-town.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-frankfurt-1813"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:231514/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:231514/full/full/0/default.jpg",
+   "title": "Alexander I in a German town",
+   "author": "Hess, Johann Michael, 1768-1833 (artist)",
+   "w0": 3000,
+   "h0": 2078,
+   "use": "website",
+   "w": 1600,
+   "h": 1108,
+   "kb": 384,
+   "status": "open"
+  },
+  {
    "key": "brown-231516-montmartre",
    "file": "data/research/v35/pictures/brown-231516-montmartre.jpg",
    "used": [
@@ -1594,6 +1634,26 @@
    "w": 1290,
    "h": 1600,
    "kb": 359,
+   "status": "open"
+  },
+  {
+   "key": "brown-231518-tsar-alexander-i-and-russian-officers",
+   "file": "data/research/v35/pictures/brown-231518-tsar-alexander-i-and-russian-officers.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-vertus-1815"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:231518/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:231518/full/full/0/default.jpg",
+   "title": "Tsar Alexander I and Russian officers, c. 1815",
+   "author": "Finart, David Noël Dieudonné, 1797-1852 (artist)",
+   "w0": 3000,
+   "h0": 2054,
+   "use": "website",
+   "w": 1600,
+   "h": 1095,
+   "kb": 330,
    "status": "open"
   },
   {
@@ -1919,6 +1979,26 @@
    "w": 1600,
    "h": 1047,
    "kb": 236,
+   "status": "open"
+  },
+  {
+   "key": "brown-237144-cuirassier-garde-imperiale-russe",
+   "file": "data/research/v35/pictures/brown-237144-cuirassier-garde-imperiale-russe.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-frankfurt-1813"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:237144/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:237144/full/full/0/default.jpg",
+   "title": "Cuirassier dela Garde Impériale Russe",
+   "author": "Finart, David Noël Dieudonné, 1797-1852 (artist)",
+   "w0": 2277,
+   "h0": 3000,
+   "use": "website",
+   "w": 1214,
+   "h": 1600,
+   "kb": 239,
    "status": "open"
   },
   {

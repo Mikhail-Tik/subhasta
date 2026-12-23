@@ -4044,5 +4044,65 @@
   "date": "1817",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "Vorontsov in Legros's stipple engraving after Isabey, three years after his 18,000 held the plateau of Craonne."
+ },
+ {
+  "key": "brown-237144-cuirassier-garde-imperiale-russe",
+  "src": "brown:237144",
+  "for": [
+   "frame-frankfurt-1813"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Cuirassier of the Russian Imperial Guard",
+   "ru": "Кирасир русской императорской гвардии"
+  },
+  "date": "1815",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "A Guard cuirassier in Finart's watercolour of 1815: the Guard cavalry and cuirassiers, over 7,500 horsemen, paraded through Frankfurt before Alexander."
+ },
+ {
+  "key": "brown-231514-alexander-i-in-a-german-town",
+  "src": "brown:231514",
+  "for": [
+   "frame-frankfurt-1813"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "Alexander I in a German town",
+   "ru": "Александр I в немецком городе"
+  },
+  "date": "",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Johann Michael Hess's drawing of Alexander I on horseback greeting a priest in a German town square; the catalogue does not say which town."
+ },
+ {
+  "key": "brown-231518-tsar-alexander-i-and-russian-officers",
+  "src": "brown:231518",
+  "for": [
+   "frame-vertus-1815"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Tsar Alexander I and Russian officers, c. 1815",
+   "ru": "Император Александр I с русскими офицерами, около 1815 года"
+  },
+  "date": "1815",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Alexander with a map by a tent among his officers, a watercolour of about 1815, the year he showed 150,000 men to Europe's monarchs at Vertus."
+ },
+ {
+  "key": "brown-227439-duke-of-wellington-hoppner",
+  "src": "brown:227439",
+  "for": [
+   "frame-vertus-1815"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "The Duke of Wellington, after John Hoppner",
+   "ru": "Герцог Веллингтон по портрету Джона Хоппнера"
+  },
+  "date": "",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Wellington, who stood lost in thought at the rail after the review at Vertus until Alexander touched his arm."
  }
 ]

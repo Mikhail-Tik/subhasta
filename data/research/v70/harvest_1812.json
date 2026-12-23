@@ -6389,5 +6389,107 @@
     "ru": "Генерал-лейтенант граф Михаил Воронцов, генерал-адъютант императора всероссийского"
    }
   }
+ },
+ {
+  "for": [
+   "frame-frankfurt-1813"
+  ],
+  "pic": {
+   "key": "brown-237144-cuirassier-garde-imperiale-russe",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:237144/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Finart, David Noël Dieudonné, 1797-1852 (artist)",
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:237144/full/full/0/default.jpg",
+   "w": 1214,
+   "h": 1600,
+   "w0": 2277,
+   "h0": 3000,
+   "date": "1815",
+   "title": "Cuirassier dela Garde Impériale Russe",
+   "cap": {
+    "en": "Cuirassier of the Russian Imperial Guard",
+    "ru": "Кирасир русской императорской гвардии"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-frankfurt-1813"
+  ],
+  "pic": {
+   "key": "brown-231514-alexander-i-in-a-german-town",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:231514/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Hess, Johann Michael, 1768-1833 (artist)",
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:231514/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1108,
+   "w0": 3000,
+   "h0": 2078,
+   "title": "Alexander I in a German town",
+   "cap": {
+    "en": "Alexander I in a German town",
+    "ru": "Александр I в немецком городе"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-vertus-1815"
+  ],
+  "pic": {
+   "key": "brown-231518-tsar-alexander-i-and-russian-officers",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:231518/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Finart, David Noël Dieudonné, 1797-1852 (artist)",
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:231518/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1095,
+   "w0": 3000,
+   "h0": 2054,
+   "date": "1815",
+   "title": "Tsar Alexander I and Russian officers, c. 1815",
+   "cap": {
+    "en": "Tsar Alexander I and Russian officers, c. 1815",
+    "ru": "Император Александр I с русскими офицерами, около 1815 года"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-vertus-1815"
+  ],
+  "pic": {
+   "key": "brown-227439-duke-of-wellington-hoppner",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:227439/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Hoppner, John, 1758-1810 (artist); Cook, Henry R., active 19th century (engraver)",
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:227439/full/full/0/default.jpg",
+   "w": 1066,
+   "h": 1600,
+   "w0": 1999,
+   "h0": 3000,
+   "title": "Duke of Wellington",
+   "cap": {
+    "en": "The Duke of Wellington, after John Hoppner",
+    "ru": "Герцог Веллингтон по портрету Джона Хоппнера"
+   }
+  }
  }
 ]
