@@ -22,6 +22,18 @@ interface Mark { key: string; pick: FigurePick; el: HTMLButtonElement; rank: num
 /* the leaders who are always marked, and those marked only from near */
 const FIRST = new Set(['napoleon', 'alexander-i', 'kutuzov']);
 
+/** The name a person's mark carries on the globe (board A-15): the surname of a short name («Н. С. Чхеидзе» → «Чхеидзе»,
+ *  «Генерал Н. В. Рузский» → «Рузский»), but the whole short name where its last word is no surname — a monarch's number
+ *  («Николай II»), a patronymic («Александра Фёдоровна», «Николай Николаевич») — or where it is one word. */
+export function markName(short: string): string {
+  const words = short.trim().split(/\s+/);
+  const last = words[words.length - 1] ?? short;
+  if (words.length < 2) return short.trim();
+  if (/^[IVXLC]+$/.test(last)) return short.trim();
+  if (/(?:ович|евич|ьич|ич|овна|евна|ична|инична)$/u.test(last)) return short.trim();
+  return last;
+}
+
 export class Figures {
   private readonly marks = new Map<string, Mark>();
   private readonly v = new THREE.Vector3();
@@ -88,7 +100,7 @@ export class Figures {
         if (!fix && !head) continue;
         const side = this.ix.pkg.factions.find((f) => f.id === p.side);
         const m = this.mark(`p:${p.id}`, { kind: 'person', id: p.id }, `cg-fig-person cg-fig-${side?.color ?? 'parchment'}${head ? ' cg-fig-medal' : ''}`,
-          head ? p.short : p.short.split(' ').pop() ?? p.short, FIRST.has(p.id) ? 0 : head ? 1 : 2, head ? cameo(p, p.id) : undefined);
+          head ? p.short : markName(p.short), FIRST.has(p.id) ? 0 : head ? 1 : 2, head ? cameo(p, p.id) : undefined);
         if (head) { m.el.classList.toggle('cg-fig-seat', !fix); if (m.scale !== grow) { m.scale = grow; m.el.style.setProperty('--m', grow.toFixed(2)); } }
         const at = fix ? fix.at : p.realm!.seat.coord;   // head ⇒ realm
         want.push({ m, lat: at.lat, lng: at.lng });

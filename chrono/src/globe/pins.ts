@@ -82,7 +82,8 @@ export class Pins {
           taken.push(box);
           pin.el.style.transform = `translate3d(${cx.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
           pin.el.style.setProperty('--staff', `${(half + x - cx).toFixed(1)}px`);
-          if (lift !== pin.lift) { pin.lift = lift; pin.el.style.setProperty('--lift', `${(lift * (pin.h + 5)).toFixed(0)}px`); }
+          /* a flag lifted over another stands behind it: the lower flag covers the higher one's staff (board A-15) */
+          if (lift !== pin.lift) { pin.lift = lift; pin.el.style.setProperty('--lift', `${(lift * (pin.h + 5)).toFixed(0)}px`); pin.el.style.zIndex = String(3 - lift); }
         }
       }
       pin.el.style.opacity = show ? opacity.toFixed(3) : '0';
