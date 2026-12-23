@@ -173,7 +173,7 @@
   каждый с оговоркой «реконструкция» и основанием; кровли храмов и базилик — черепица; не больше 32 людей; снимок того же кадра.
 
 ### B-33 P2 «Источник +» четырёх сцен 1812 года: сказать, что поля и леса вокруг — реконструкция
-- status: claimed
+- status: done · `c391df0a` (сборка `d12c05fd`); STATE v131
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-23 UTC
 - branch: `claude/B-33-country-note`
 - files: `chrono/src/data/eras/timemachine/{poklonnaya,petrovsky,tarutino,maloyaroslavets}-1812.ts` (только список `reconstructed`)

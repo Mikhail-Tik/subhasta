@@ -18,6 +18,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v131 (23 Dec 2026): ChronoGlobe — B-33: «Источник +» says the country round four scenes of 1812 is ours** (Claude; `c391df0a`, docs `d12c05fd`).
+  Poklonnaya, Petrovsky, Tarutino and Maloyaroslavets each gain one line in `reconstructed`: the fields, copses and hills round them
+  (L-32, `field3d/room/country.ts`) are ours, beyond the scene's own plan there is no map of the ground, and they hide nothing the
+  sources show. Two lines of Rome's and the Reading Room's lists carried board ids and a note for us, which a reader would see: gone.
 - **v130 (23 Dec 2026): ChronoGlobe — B-31 Rome's Forum peopled and tiled, B-32 the backs of books (schema 2.17), B-34 Moscow 1755's eye**
   (Claude, thread «Погружение в сцены 1812 года»; code `80c7ee06`, `8f37826c`, `d4e20585`, `99c4ee17`, `1f80717f`, `1b1368f8`, docs `1198524c`).
   - **B-31 «Римский форум»**: of eleven people nine stood behind the eye or at the frame's edge. Eighteen more (29 of 32), all
