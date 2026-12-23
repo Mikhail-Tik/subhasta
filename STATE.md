@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v149 (23 Dec 2026): ChronoGlobe — L-41, the snow of the globe lies along the ranges** (codex-opus; code `bbca7656`, docs `f80efaf3`). White rings lay about the
+  Carpathians and near Bucharest in December 1806: the noise that tears the snow's edge shifted a place's latitude by up to three degrees, and a range half
+  a degree wide was found along the noise's own contours. The noise is now added to the cold of the place (`core/season.ts` `snowCover(…, torn, rough)`),
+  and in the mountains the relief itself has a say: the ridges and the slopes lit from the north-west hold the snow. The arc of the Carpathians, the
+  Balkan range, Rila and the Dinaric mountains joined the table of heights (ours, a reconstruction like the line itself). `tests/season.test.ts`; pictures
+  `audit/2026-12-22/img/l41-*.jpg`. Checks: tsc, vitest, pack, walk clean.
 - **v148 (23 Dec 2026): ChronoGlobe — L-40, cossacks and militia of the field in the dress of their plates** (codex-opus; code `344a79c6`, docs `543e20a4`). They stood
   bareheaded, bald, in grey coats with a soldier's belts: `army.ts` lent no plate to these arms, though the package has Viskovatov's (V). Karpov's Don
   cossacks now wear the dark blue coat with red piping, wide trousers with a stripe and the lambskin cap five vershoks high with its cords; the Moscow
