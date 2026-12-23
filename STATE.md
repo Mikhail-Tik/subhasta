@@ -23,6 +23,16 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   stands on stop 1, the band has measured itself, the teacher's window opens and its PageDown leads the class's window to stop 2
   while the class's band is hidden, closing it gives the band back, PageUp returns to stop 1, × ends the lesson, and the page then
   holds no more than the globe alone. A break in the lesson mode now fails the walk. Tool only, no rebuild of the site.
+- **v189 (23 Dec 2026): ChronoGlobe — «Москва»: Napoleon receives Yakovlev in the throne hall, and his son Herzen's voice
+  (board N-54, lane «Ядро 1812 и параллели», Claude).** Code `8bbca2da`, docs `e215c10e`. Bogdanovich, History of the Patriotic War,
+  t. 2 (1859), pp. 320–323, read on the page images: 9 (21) Sept. 1812 Napoleon, angered by the smoking ruins, tells I. A. Yakovlev
+  «А вы сами решились сжечь Москву, Москву священную…» and gives him his letter of peace to Alexander I; next day Yakovlev walks out
+  of Moscow with more than five hundred people. The scene quotes on screen Herzen, Yakovlev's son, «Былое и думы», part 1, ch. 1 (БВЛ,
+  t. 73, 1969, pp. 29–30, page images): «…без парика, в сапогах, несколько дней нечищенных… явился в тронную залу…» — one man and one
+  day, history and literature about the same thing, not a link made up (the owner's principle of 23 Dec). New edition
+  herzen-byloe-1969; voice herzen-father-throne-hall-1812 (region moscow, lens literature). Picture (Brown): a mezzotint of Napoleon
+  dated 8 March 1812. «Москва» 11 → 12 scenes; era.test 173 scenes, 100 frame events. Checks: tsc, vitest 1981, pack, walk clean;
+  measure only D-43's row.
 - **v188 (23 Dec 2026): ChronoGlobe — «Тарутино»: Vereya stormed, and the dawn the attack was put off (board N-53, lane «Ядро 1812
   и параллели», Claude).** Code `8f095b20`, docs `539d5dc2`. Bogdanovich, History of the Patriotic War, t. 2 (1859), read on the page
   images: pp. 386–387 — 28 Sept. (10 Oct.) before dawn Dorokhov's detachment takes Vereya on its hill «без выстрела, штыками», five
