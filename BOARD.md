@@ -369,7 +369,9 @@
   в `city.ts` (`collideMasonry`, задача L-29): если крыша меняется, поправить их там же.
 
 ### B-30 P2 Генераторы полей не запускаются: ждут рельеф в JSON, а он давно сетка PNG
-- status: open
+- status: claimed
+- owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-23 UTC
+- branch: `claude/B-30-grid-readers`
 - files: `tools/plan_moscow.py`, `tools/plan_petersburg.py`, `tools/plans_1812.py`, `tools/survey_1812.py`, `tools/tie_petersburg.py`, `tools/tie_smolensk.py`
 - evidence: codex-opus, 23 дек: `python3 tools/plan_moscow.py` и `tools/plan_petersburg.py` останавливаются на `UnicodeDecodeError` (запущены); в остальных
   четырёх та же строка чтения (`json.load` файла рельефа или `borodino-ground.json`), они прочитаны, но не запускались. Правку плана Москвы
