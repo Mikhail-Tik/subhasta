@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v150 — 23 Dec 2026: Smolny 1917 — who's who after Reed, white chandeliers, the light standards by the stage, a class plaque under a committee's sign; the ranks of 1812 each man his own line (B-41 part 1, B-44).** Every person of the Smolny scene says what he is doing this minute, after Reed's Ten Days that Shook the World (1919): bearded soldiers, workmen in black blouses (p. 34), boots on the corridor floor (p. 33), the vote by raised cards (p. 132), the Land Decree at two o'clock (p. 137), smoke and men standing for hours (pp. 86, 139). The chandeliers are white-glazed with a third ring of lamps (p. 34); two tall many-branched light standards stand by the stage (p. 34); a new thing on the corridor's door: the Institute's enamel class plaque with a committee's sign lettered by hand over it (p. 32). The fifteen grenadiers on the Poklonnaya hill, the eight of the guard at the Petrovsky palace and the eight gunners at Maloyaroslavets each have their own line. Code 57cd80fb, f65ecf76, 62c2d6ed; docs 7f4065f0.
 - **R-2 (23 Dec 2026): ChronoGlobe — a second film: «Путь к революции и Великая российская революция», 1867–1922 (BOARD lane R,
   Claude, thread «Эпоха революции в России»).** `ccc82bb3`, docs `4b6e1344`. A new cartridge `revolution-1917` by
   `chrono/ERA_TEMPLATE.md` (no schema change, no new engine): twelve chapters — «Призрак» (Marx, «Капитал», 1 March 1881),

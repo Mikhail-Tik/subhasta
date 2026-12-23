@@ -575,7 +575,7 @@
   вместе с ним; `tests/puffs.test.ts` и `tests/nature.test.ts` зелёные.
 
 ### B-41 P1 Карточки людей в сценах 1:1: 83 подписи из 320 — три слова («Его собеседник.», «Уваров.»)
-- status: claimed
+- status: claimed · часть 1 слита: 57cd80fb (Смольный, Поклонная гора, Петровский дворец, Малоярославец), STATE v150; часть 2 на ветке claude/B-41-who-cards-2
 - owner: claude-immersion · branch claude/B-41-who-cards · 2026-12-23 UTC (сначала Смольный 1917 и строи 1812 года: Поклонная гора, Петровский дворец, Малоярославец)
 - files: файлы сцен `chrono/src/data/eras/timemachine/*.ts` (поле `people[].note`)
 - evidence: с F-10 касание фигуры открывает «Кто это» с текстом `note.text`. Из 320 фигур в 19 сценах у 83 текст короче 25 знаков:
@@ -607,7 +607,7 @@
 - accept: не меньше четырёх новых вещей времени, каждая с подписью, источником с местом в издании и меткой достоверности.
 
 ### B-44 P2 Смольный 1917: светильники у сцены и таблички классов под вывесками комитетов (по Риду)
-- status: claimed
+- status: done · f65ecf76, 62c2d6ed (сборка `docs` 7f4065f0); STATE v150
 - owner: claude-immersion · branch claude/B-44-smolny-signs · 2026-12-23 UTC
 - files: `chrono/src/data/eras/timemachine/petrograd-1917.ts` (fabric, items), `chrono/src/field3d/room/shapes/petrograd.ts`
 - evidence: J. Reed, Ten Days that Shook the World (1919): у сцены «two tall many-branched light standards» (p. 34); на дверях
