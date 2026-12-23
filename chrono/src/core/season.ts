@@ -19,7 +19,10 @@ export const HEIGHTS: readonly (readonly [lat: number, lng: number, dLat: number
   [45.3, 6.9, 0.9, 0.9, 36], [46.5, 9.4, 0.6, 1.8, 36], [47.0, 12.6, 0.55, 1.8, 34],        // the Alps, west to east
   [42.7, 0.6, 0.35, 1.3, 30],                                                             // the Pyrenees
   [43.3, 42.2, 0.5, 1.3, 36], [42.5, 45.2, 0.5, 1.3, 36], [39.8, 42.8, 1.2, 2.4, 18],        // the Caucasus, the Armenian highland
-  [49.2, 20.0, 0.35, 0.9, 20], [47.7, 24.7, 0.5, 0.9, 14], [45.5, 24.6, 0.3, 1.5, 20],       // the Carpathians
+  [49.2, 20.0, 0.35, 0.9, 20], [48.4, 23.7, 0.4, 0.9, 13], [47.4, 25.0, 0.6, 0.55, 14],     // the Carpathians, round their arc
+  [46.4, 26.0, 0.6, 0.4, 12], [45.5, 25.2, 0.28, 0.8, 18], [45.4, 23.4, 0.3, 0.8, 19],
+  [42.7, 24.7, 0.22, 1.3, 15], [42.0, 23.6, 0.35, 0.5, 19],                                 // the Balkan range, Rila
+  [44.3, 16.7, 0.45, 0.8, 13], [42.9, 19.2, 0.5, 0.8, 17],                                  // the Dinaric mountains
   [61.3, 8.2, 1.2, 1.3, 18], [67.0, 16.0, 1.8, 2.2, 14],                                   // the Scandinavian mountains
   [61.0, 59.2, 4.0, 1.2, 6],                                                              // the Urals
 ];
@@ -54,13 +57,16 @@ export function sceneSnow(dayOfYear: number, lat: number, lng: number, wish: num
 }
 
 const f = (x: number): string => (Number.isInteger(x) ? `${x}.` : `${x}`);
-/** The same for the globe's shader: `snowCover(lat, lng, line)`, from the same numbers. */
+/** The same for the globe's shader: `snowCover(lat, lng, line, torn, rough)`, from the same numbers. `torn` (degrees) tears the edge of the
+ *  cover; it is added to the cold of the place, never to its latitude: a mountain range is narrower than the tear, and a shifted latitude
+ *  finds the range along the noise's own contours, as rings (BOARD L-41). `rough` (degrees) is the relief's say, in the mountains only:
+ *  the ridges and the slopes lit from the north-west hold snow longer than the valleys. */
 export const SNOW_GLSL = /* glsl */ `
-float snowCover(float lat, float lng, float line){
+float snowCover(float lat, float lng, float line, float torn, float rough){
   vec2 e = vec2((lng - ${f(MILD.lng)}) / ${f(MILD.width)}, 0.);
-  float c = lat - ${f(MILD.by)} * exp(-e.x * e.x);
-${HEIGHTS.map(([y, x, dy, dx, by]) => `  e = vec2((lat - ${f(y)}) / ${f(dy)}, (lng - ${f(x)}) / ${f(dx)}); c += ${f(by)} * exp(-dot(e, e));`).join('\n')}
-  return smoothstep(line - ${f(BELT)}, line + ${f(BELT)}, c);
+  float c = lat - ${f(MILD.by)} * exp(-e.x * e.x), m = 0.;
+${HEIGHTS.map(([y, x, dy, dx, by]) => `  e = vec2((lat - ${f(y)}) / ${f(dy)}, (lng - ${f(x)}) / ${f(dx)}); m += ${f(by)} * exp(-dot(e, e));`).join('\n')}
+  return smoothstep(line - ${f(BELT)}, line + ${f(BELT)}, c + m + torn + rough * min(m * .1, 1.));
 }`;
 
 /** How burnt and gone to straw the grass of the open country is on a day of the year, 0..1, in the middle latitudes of the north: green

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { dayOfYear } from '../src/core/calendar';
 import { loadEra } from '../src/core/load';
 import { sampleFrame } from '../src/core/frame';
+import { EARTH_FRAG } from '../src/globe/shaders';
 import { HEIGHTS, SNOW_GLSL, coldOf, coverAt, sceneSnow, snowLine } from '../src/core/season';
 import { era1812 } from '../src/data/eras/1812';
 
@@ -28,6 +29,9 @@ describe('season', () => {
   });
   it('the shader reads the same numbers', () => {
     expect(SNOW_GLSL.match(/exp\(-dot/g)).toHaveLength(HEIGHTS.length);
+    /* the torn edge is added to the cold, never to the latitude: a range half a degree wide would else come out as rings (BOARD L-41) */
+    expect(SNOW_GLSL).toMatch(/c \+ m \+ torn \+ rough/);
+    expect(EARTH_FRAG).toContain('snowCover(vUv.y * 180. - 90., vUv.x * 360. - 180., snowLine,');
     expect(coldOf(46.5, 9.4)).toBeGreaterThan(coldOf(48.1, 11.6) + 25);
   });
   it('the film: Madrid and Bailén without snow, the Gulf of Bothnia and Eylau under it', () => {

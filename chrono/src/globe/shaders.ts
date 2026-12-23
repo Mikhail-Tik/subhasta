@@ -153,7 +153,7 @@ void main(){
   float snow = 0.;
   if (snowLine < 86.) {
     float broad = seaNoise(n * 70.), near = seaNoise(n * 260.);
-    snow = ${WHITE} * snowCover(vUv.y * 180. - 90. + (broad - .5) * 4. + (near - .5) * 2.6, vUv.x * 360. - 180., snowLine);
+    snow = ${WHITE} * snowCover(vUv.y * 180. - 90., vUv.x * 360. - 180., snowLine, (broad - .5) * 4. + (near - .5) * 2.6, (l - .2) * 60.);
     vec3 snowc = mix(vec3(.2, .25, .335), vec3(.8, .86, .94), smoothstep(.03, .42, l)) * (.8 + .2 * broad + .2 * near);
     land = mix(land, snowc, snow);
   }
