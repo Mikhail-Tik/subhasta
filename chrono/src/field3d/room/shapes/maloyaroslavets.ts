@@ -18,7 +18,11 @@
      and Serpukhov, the Russian lines to the south, the French on the heights of the left bank; (1) a red arrow north — the way
      Napoleon will have to take. Drawn after plan № 61 of the atlas to part 3 (лист в скане), simplified: not a copy.
    - mal-bench: a plain wooden bench. On the halt five versts short of the town Kutuzov «сел посреди колонн на скамейку»
-     (там же, с. 286). This bench is ours. */
+     (там же, с. 286). This bench is ours.
+   - mal-notebook (B-46): an officer's pocket notebook bound in green leather, a pencil in its loop; (1) open on pencil lines and
+     a hasty sketch: the town on its hill burning, smoke over it. Glinka, in the vanguard, wrote of Maloyaroslavets «В глазах наших
+     сгорел и разрушился Малый Ярославец» and of his notes «если останусь жив и записная книжка моя уцелеет» («Письма русского
+     офицера», письмо 23 октября 1812 г.; М.: Правда, 1990, с. 88). The book and its pages: ours. */
 
 import * as THREE from 'three';
 import { Kit } from '../props';
@@ -27,6 +31,7 @@ import type { Shape, Feel } from '../props';
 const TIN = 0x9a9890, IRON = 0x2b2a28, IRON2 = 0x3a3834, WOOD = 0x7a5838, OAK = 0x5e4630, PAPER = 0xe8dfc6, LEAD = 0x6c6a66;
 const RIVER = 0x6a8494, INK = 0x2e2a24, RED = 0xa8302a, RU = 0x2f4a30, FR = 0x3a4e86, TOWN = 0x8a6a4a, FIELD = 0xd8cba6, HACH = 0x9a8a6a;
 const MATCH = 0x8a7a5a, EMBER = 0xff6a20;
+const COVER = 0x2f4a36, COVER_EDGE = 0x22362a, LEAF_PAPER = 0xefe6cf, PENCIL = 0x5e5a54, PENCIL_WOOD = 0x9a3a2a, PENCIL_TIP = 0xd8c090;
 
 /** a line drawn on a sheet lying face up: flat strips through the points [x, z] */
 function line(k: Kit, pts: [number, number][], y: number, w: number, color: number, dashed = false) {
@@ -175,9 +180,44 @@ export const SHAPES_MALOYAROSLAVETS: Record<string, Shape> = {
     k.box(1.0, 0.04, 0.03, WOOD, [0, 0.18, 0]);
     return k.done();
   },
+
+  /** B-46: an officer's notebook in green leather with a pencil; (1) open on pencil lines and a sketch of the town burning */
+  'mal-notebook': (s) => {
+    const k = new Kit(), W = 0.095, D = 0.15, T = 0.016;
+    const pencil = (at: [number, number, number], turn: number) => k.group((g) => {
+      g.cyl(0.0035, 0.0035, 0.13, PENCIL_WOOD, [0, 0, 0], [0, 0, Math.PI / 2], 6);
+      g.put(new THREE.ConeGeometry(0.0035, 0.012, 6).rotateZ(-Math.PI / 2), PENCIL_TIP, [0.071, 0, 0]);
+      g.put(new THREE.ConeGeometry(0.0012, 0.004, 6).rotateZ(-Math.PI / 2), PENCIL, [0.078, 0, 0]);
+    }, at, [0, turn, 0]);
+    if (!s) {
+      k.box(W, T, D, LEAF_PAPER, [0, T / 2, 0]);
+      k.box(W + 0.004, 0.0025, D + 0.004, COVER, [0, T + 0.0012, 0]).box(W + 0.004, 0.0025, D + 0.004, COVER, [0, 0.0012, 0]);
+      k.box(0.008, T + 0.004, D + 0.004, COVER_EDGE, [-W / 2 - 0.001, T / 2 + 0.001, 0]);
+      /* the loop on the spine and the pencil in it */
+      k.box(0.006, 0.006, 0.02, COVER_EDGE, [-W / 2 - 0.005, T / 2, 0.03]);
+      pencil([-W / 2 - 0.006, T / 2, 0.03], Math.PI / 2);
+      /* the clasp strap across the cover */
+      k.box(W + 0.006, 0.003, 0.012, COVER_EDGE, [0, T + 0.0028, -0.04]);
+      return k.done();
+    }
+    /* open: two leaves side by side on the covers, the pencil laid across */
+    k.box(2 * W + 0.012, 0.003, D + 0.004, COVER, [0, 0.0015, 0]);
+    for (const side of [-1, 1]) k.box(W - 0.002, 0.008, D - 0.004, LEAF_PAPER, [side * (W / 2 + 0.002), 0.007, 0]);
+    const y = 0.0115;
+    /* the left leaf: lines of pencil writing */
+    for (let i = 0; i < 12; i++) line(k, [[-W + 0.012, -D / 2 + 0.014 + i * 0.0105], [-0.012 - (i % 4) * 0.008, -D / 2 + 0.014 + i * 0.0105 + 0.001]], y, 0.0009, PENCIL);
+    /* the right leaf: the town on its hill, a church and roofs, fire and smoke over them */
+    line(k, [[0.008, 0.03], [0.03, 0.02], [0.05, 0.008], [0.07, 0.012], [0.088, 0.03]], y, 0.0012, PENCIL);
+    for (const [x, h] of [[0.03, 0.012], [0.042, 0.016], [0.06, 0.014], [0.074, 0.01]] as const) line(k, [[x - 0.005, 0.016 - h * 0.2], [x - 0.005, 0.016 - h], [x + 0.005, 0.016 - h], [x + 0.005, 0.016 - h * 0.2]], y, 0.001, PENCIL);
+    line(k, [[0.05, 0.0], [0.05, -0.022], [0.054, -0.022], [0.054, 0.0]], y, 0.001, PENCIL);
+    for (let i = 0; i < 9; i++) line(k, [[0.03 + i * 0.006, -0.0], [0.026 + i * 0.006 + (i % 3) * 0.004, -0.03 - (i % 4) * 0.008], [0.032 + i * 0.006, -0.055 - (i % 3) * 0.006]], y, 0.0009, PENCIL);
+    pencil([0.02, y + 0.003, 0.055], 0.3);
+    return k.done();
+  },
 };
 
 export const FEEL_MALOYAROSLAVETS: Record<string, Feel> = {
+  'mal-notebook': 'paper',
   'mal-canister': 'metal', 'mal-linstock': 'wood', 'mal-ball': 'metal', 'mal-bayonet': 'metal', 'mal-note': 'paper',
   'mal-plan': 'paper', 'mal-bench': 'wood',
 };

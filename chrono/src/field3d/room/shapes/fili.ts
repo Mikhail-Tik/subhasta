@@ -21,7 +21,13 @@
      little right of the middle, a narrow gilt loop with a button over it, a plume of black cock's feathers above (the hat of Col.
      Е. А. Реад, Смоленский исторический музей, as its record describes it).
    - fili-afisha: Rostopchin's broadsheet № XVI of 31 August 1812: a printed sheet, the number and a rule at its head, the lines of
-     type under it; (1) folded. Blocks of type, not a reading. */
+     type under it; (1) folded. Blocks of type, not a reading.
+   - fili-order (B-46): Kutuzov's order to the governor of Kaluga, written out by a clerk and signed: a sheet with its heading, the
+     lines in a clerk's hand, the signature with its flourish, the red seal broken at the head; (1) folded into a packet, tied
+     crosswise and sealed, the address in two lines. «…и 29-го числа Августа имъ подписано повелѣніе Калужскому Губернатору о
+     направленіи транспортовъ съ продовольствіемъ изъ Калуги на Рязанскую дорогу» (Записки А. П. Ермолова, 1865, с. 210). The
+     document itself was not seen: its hand, sheet and seal are ours.
+*/
 
 import * as THREE from 'three';
 import { Kit } from '../props';
@@ -361,9 +367,47 @@ export const SHAPES_FILI: Record<string, Shape> = {
     }
     return k.done();
   },
+
+  /** B-46: the order to the governor of Kaluga, open on its lines; (1) folded into a packet, tied and sealed */
+  'fili-order': (s) => {
+    const k = new Kit(), W = 0.21, D = 0.34, y = 0.0016;
+    /* a line of handwriting: short strokes rising and falling along the line, gaps between the words */
+    const hand = (x0: number, z: number, len: number, seed: number, w = 0.0011, color = INK) => {
+      let x = x0;
+      for (let j = 0; x < x0 + len; j++) {
+        const word = 0.012 + hash(seed + j) * 0.026;
+        for (let c = 0; c * 0.004 < word && x + c * 0.004 < x0 + len; c++) k.flat(0.0045, w, color, [x + c * 0.004, y, z + (c % 2 ? -0.0012 : 0.0012)], [0, (c % 2 ? 0.5 : -0.5), 0]);
+        x += word + 0.006;
+      }
+    };
+    if (!s) {
+      k.box(W, 0.0014, D, PAPER, [0, 0.0007, 0]);
+      /* the heading: two short lines in the middle, a rule under them */
+      hand(-0.04, -D / 2 + 0.03, 0.08, 11, 0.0016);
+      hand(-0.055, -D / 2 + 0.042, 0.11, 23);
+      k.flat(0.07, 0.0008, INK, [0, y, -D / 2 + 0.052]);
+      /* the body of the order */
+      for (let i = 0; i < 15; i++) hand(-W / 2 + (i % 5 === 0 ? 0.034 : 0.02), -D / 2 + 0.07 + i * 0.0135, W - (i % 5 === 4 ? 0.09 : 0.04), 40 + i * 7);
+      /* the signature with its flourish, and the date line at the left */
+      hand(0.01, D / 2 - 0.055, 0.07, 301, 0.0018, INK);
+      for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 1.6; k.flat(0.008, 0.0013, INK, [0.06 + 0.03 * Math.cos(a), y, D / 2 - 0.044 + 0.008 * Math.sin(a)], [0, -a, 0]); }
+      hand(-W / 2 + 0.02, D / 2 - 0.03, 0.06, 333, 0.0011, INK_FADED);
+      /* the seal broken at the head: two pieces of red wax */
+      k.cyl(0.011, 0.011, 0.003, LAMP_RED, [-0.006, 0.0025, -D / 2 + 0.01], undefined, 12).cyl(0.008, 0.008, 0.003, LAMP_RED, [0.012, 0.0025, -D / 2 + 0.013], [0, 0.6, 0], 7);
+    } else {
+      /* folded into a packet: the sheet in thirds, tied crosswise with string, the seal at the crossing, the address */
+      const PW = 0.21, PD = 0.12, PT = 0.006;
+      k.box(PW, PT, PD, PAPER_OLD, [0, PT / 2, 0]);
+      k.box(PW, 0.0012, 0.004, PAPER, [0, PT + 0.0006, -PD / 2 + 0.025]);
+      k.box(0.0025, 0.0025, PD + 0.004, BUFF, [0, PT + 0.0013, 0]).box(PW + 0.004, 0.0025, 0.0025, BUFF, [0, PT + 0.0013, 0]);
+      k.cyl(0.014, 0.014, 0.004, LAMP_RED, [0, PT + 0.003, 0], undefined, 14);
+      k.group((g) => { for (let i = 0; i < 2; i++) for (let c = 0; c < 15 - i * 3; c++) g.flat(0.0045, 0.0012, INK, [-0.085 + i * 0.01 + c * 0.0045, 0, 0.025 + i * 0.013 + (c % 2 ? -0.0012 : 0.0012)], [0, c % 2 ? 0.5 : -0.5, 0]); }, [0, PT + 0.0008, 0]);
+    }
+    return k.done();
+  },
 };
 
 export const FEEL_FILI: Record<string, Feel> = {
-  'fili-map': 'paper', 'fili-journal': 'paper', 'fili-candles': 'metal', 'fili-icons': 'wood', 'fili-pech': 'clay',
+  'fili-order': 'paper', 'fili-map': 'paper', 'fili-journal': 'paper', 'fili-candles': 'metal', 'fili-icons': 'wood', 'fili-pech': 'clay',
   'fili-musket': 'metal', 'fili-bicorne': 'cloth', 'fili-afisha': 'paper',
 };

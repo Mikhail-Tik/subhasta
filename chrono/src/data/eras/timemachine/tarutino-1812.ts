@@ -36,7 +36,8 @@ const VILLAGE = 'Облик Тарутина 1812 года, его улица и
 const D2R = Math.PI / 180;
 const SQ = { x: 11, z: 6, w: 8, d: 7 };                 // Kutuzov's izba, its front to the street (−x)
 const TABLE = { x: 6.2, z: 8.6, h: 0.74 };
-const FIRE = { x: -4.2, z: 10.2 };                        // the fire with the kettle, on the street's west verge
+const FIRE = { x: -4.2, z: 10.2 };
+const MARKET = { x: 4.6, z: 31.4 };                       // B-46: a sutler's tray by the merchants' cart (the place: ours)                        // the fire with the kettle, on the street's west verge
 const facing = (from: [number, number], to: [number, number]) => (Math.atan2(-(to[0] - from[0]), -(to[1] - from[1])) * 180) / Math.PI;
 
 function stream(seed: number): () => number {
@@ -168,6 +169,7 @@ export const tarutino1812: RoomScene = {
         [SQ.x - SQ.w / 2 - 1.2, SQ.x + SQ.w / 2, SQ.z - SQ.d / 2, SQ.z + SQ.d / 2],
         [TABLE.x - 0.75, TABLE.x + 0.95, TABLE.z - 0.55, TABLE.z + 1.0],
         [FIRE.x - 0.9, FIRE.x + 0.9, FIRE.z - 0.9, FIRE.z + 0.9],
+        [MARKET.x - 0.5, MARKET.x + 0.5, MARKET.z - 0.32, MARKET.z + 0.32],
         ...WEST.filter((z) => z > -45 && z < 50).map((z): [number, number, number, number] => [-15.5, -7.5, z - 4.5, z + 4.5]),
         ...EAST.filter((z) => z > -45 && z < 50).map((z): [number, number, number, number] => [7.5, 15.5, z - 4.5, z + 4.5]),
       ],
@@ -263,6 +265,17 @@ export const tarutino1812: RoomScene = {
         at('zhukovsky-1835', 'т. 1, примечания, с. 289')),
       action: { verb: 'Развернуть лист', done: 'Певец во стане', states: 2 },
     },
+    {
+      id: 'market', name: 'Лоток маркитанта', shape: 'tar-market', space: 'street', at: [MARKET.x, 0, MARKET.z], turn: 70,
+      lenses: ['society', 'history'], feel: 'wood',
+      caption: once('«Здесь сверх необходимых жизненных припасов можно покупать арбузы, виноград и даже ананасы!» — пишет о лагере Ф. Н. Глинка.',
+        'Ф. Н. Глинка, «Письма русского офицера», письмо 30 сентября 1812 г. (М., 1990), с. 84. Глинка приехал в лагерь 29 сентября, через шесть дней после вечера сцены; лоток и его место — наши.',
+        at('glinka-1990', 'с. 84')),
+      detail: once('«…тогда как французы едят одну пареную рожь и, как говорят, даже конское мясо!» Солдаты продают отнятые у французов «серебро, платье, часы, перстни».',
+        'Ф. Н. Глинка, там же, с. 84: в лагере, «которого граждане — солдаты, а дома — шалаши и землянки», есть «улицы, площади и рынки»; «Маркитанты торгуют винами и водкою».',
+        at('glinka-1990', 'с. 84')),
+      action: { verb: 'Разрезать арбуз', done: 'Арбуз с тарутинского рынка', states: 2 },
+    },
   ],
   quest: {
     title: 'Посол Наполеона',
@@ -325,6 +338,10 @@ export const tarutino1812: RoomScene = {
     { id: 'wind', space: '*', gain: 0.2, note: ours('Слабый ветер.', 'Погода вечера 23 сентября в прочитанных источниках не записана; звук синтезирован.') },
   ],
   sources: [
+    { id: 'glinka-1990', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'Ф. Н. Глинка', year: 1990,
+      title: 'Письма русского офицера / сост., вступ. ст. и примеч. Г. А. Галина. М.: Правда, 1990 (письма 1812 года)',
+      url: 'https://archive.org/details/B-001-038-828-ALL',
+      note: 'Ф. Н. Глинка (1786—1880) — поручик, с 1 октября 1812 года в авангарде Милорадовича; «Письма русского офицера» впервые изданы в 1815—1816 гг. Страницы с. 84 прочитаны по снимкам страниц (лист = страница + 1).' },
     { id: 'md-1840-3', sourceType: 'academic_monograph', host: 'facsimile', authorOrInstitution: 'А. И. Михайловский-Данилевский', year: 1840,
       title: 'Описание Отечественной войны 1812 года, по высочайшему повелению сочиненное. Ч. 3. СПб., 1840 (гл. I, IV, VII, XII)',
       url: 'https://archive.org/details/opisanieotechestvennojvojny1812godapovy97',

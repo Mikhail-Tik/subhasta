@@ -254,6 +254,7 @@
     "journal",
     "map",
     "musket",
+    "order",
     "pech"
    ],
    "eggs": 3,
@@ -302,6 +303,7 @@
     "dividers",
     "kettle",
     "letter",
+    "market",
     "nagaika",
     "plan",
     "polushubok",
@@ -321,6 +323,7 @@
     "canister",
     "linstock",
     "note",
+    "notebook",
     "plan",
     "report",
     "spyglass"

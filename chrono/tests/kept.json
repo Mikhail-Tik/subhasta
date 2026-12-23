@@ -445,7 +445,8 @@
    "pech",
    "musket",
    "bicorne",
-   "afisha"
+   "afisha",
+   "order"
   ],
   "eggs": [
    "malasha",
@@ -458,7 +459,7 @@
   "water": 0,
   "roads": 3,
   "smoke": 1,
-  "sametime": 5,
+  "sametime": 6,
   "sound": 4
  },
  "scene poklonnaya-1812": {
@@ -533,7 +534,8 @@
    "letter",
    "polushubok",
    "cap",
-   "verses"
+   "verses",
+   "market"
   ],
   "eggs": [
    "weather",
@@ -562,7 +564,8 @@
    "bayonet",
    "plan",
    "report",
-   "bench"
+   "bench",
+   "notebook"
   ],
   "eggs": [
    "gear",

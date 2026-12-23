@@ -24,7 +24,11 @@
      Lauriston, «Moscou, le 3 octobre, 1812» (там же, с. 79). The sheet and the seal are ours.
    - tar-verses: a sheet of verses in a fair hand, folded once; (1) open. Zhukovsky's «Певец во стане русских воинов», written «после
      отдачи Москвы, перед сражением при Тарутине, находясь в Московском Ополчении» (Стихотворения, т. 1, 1835, с. 289). The sheet is
-     ours, not his manuscript. */
+     ours, not his manuscript.
+   - tar-market (B-46): a sutler's tray of planks on two trestles at the camp's market: a striped watermelon, a bunch of grapes and a
+     pineapple with its crown; (1) the watermelon cut, a half lying red side up and a slice before it. «Здесь сверх необходимых
+     жизненных припасов можно покупать арбузы, виноград и даже ананасы!..» (Ф. Н. Глинка, «Письма русского офицера», письмо 30
+     сентября 1812 г.; М.: Правда, 1990, с. 84). The tray and the fruit's look: ours. */
 
 import * as THREE from 'three';
 import { Kit } from '../props';
@@ -33,6 +37,8 @@ import type { Shape, Feel } from '../props';
 const PAPER = 0xebe2c8, INK = 0x2e2a24, RED = 0xa8302a, WAX = 0x9a1f1a, RIVER = 0x6a8494, WOOD_WASH = 0xb4b896;
 const POLE = 0x6a5238, IRON = 0x2a2826, SOOT = 0x1c1a18, LOG = 0x5a3e26, EMBER = 0xc2401a, FLAME = 0xffa040, KASHA = 0xc9b48a;
 const LEATHER = 0x3a2618, WOOD = 0x7a5232, BRASS = 0xc2a052, STEEL = 0x9a9ea2, FLEECE = 0xe4d8bc, HIDE = 0xa07850, CLOTH = 0x7d786a;
+const RIND = 0x3e6a2e, RIND_DARK = 0x1f3a1a, FLESH = 0xd23a3a, PIP = 0x1a1410, GRAPE = 0x4a2a4a, GRAPE_BLOOM = 0x6a4a6e, STALK = 0x5a4a2a;
+const PINE = 0xb08a3a, PINE_DARK = 0x7a5a22, LEAF = 0x4a7a3a, PLANK = 0x8a6a45;
 
 /** a line drawn on a sheet lying face up: flat strips through the points [x, z] */
 function line(k: Kit, pts: [number, number][], y: number, w: number, color: number, dashed = false) {
@@ -250,9 +256,56 @@ export const SHAPES_TARUTINO: Record<string, Shape> = {
     k.flat(0.05, 0.0024, INK, [-0.066, top - 0.0006, -0.092]);
     return k.done();
   },
+
+  /** B-46: a sutler's tray at the market: a watermelon, grapes and a pineapple; (1) the watermelon cut */
+  'tar-market': (s) => {
+    const k = new Kit(), H = 0.62, W = 0.9, D = 0.5;
+    /* two trestles and the planks over them, a low rim at the front */
+    for (const x of [-0.34, 0.34]) {
+      for (const z of [-0.16, 0.16]) k.rod([x, 0, z * 1.4], [x, H - 0.03, z * 0.6], 0.035, WOOD);
+      k.box(0.06, 0.05, 0.3, WOOD, [x, H - 0.05, 0]);
+    }
+    for (let i = 0; i < 4; i++) k.box(W, 0.024, D / 4 - 0.006, PLANK, [0, H, -D / 2 + D / 8 + (i * D) / 4]);
+    k.box(W, 0.04, 0.018, WOOD, [0, H + 0.03, -D / 2 + 0.01]);
+    const top = H + 0.012;
+    /* the watermelon whole, its dark stripes running pole to pole */
+    const R = 0.13, wx = -0.22, wz = 0.04;
+    if (!s) {
+      k.put(new THREE.SphereGeometry(R, 22, 16).scale(1.2, 1, 1), RIND, [wx, top + R * 0.95, wz]);
+      for (let i = 0; i < 10; i++) k.arc(R * 1.005, 0.007, RIND_DARK, [wx, top + R * 0.95, wz], [0, (i * Math.PI) / 10, Math.PI / 2], Math.PI * 2, 4, 28);
+      k.stick([wx - R * 1.2, top + R, wz], [wx - R * 1.2 - 0.03, top + R + 0.02, wz], 0.006, 0.004, STALK, 6);
+    } else {
+      /* cut: a half lying red side up, its pips, and a slice standing before it */
+      k.put(new THREE.SphereGeometry(R, 22, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2).scale(1.2, 1, 1), RIND, [wx, top + R, wz]);
+      k.put(new THREE.CircleGeometry(R * 0.96, 24).scale(1.2, 1, 1).rotateX(-Math.PI / 2), FLESH, [wx, top + R + 0.001, wz]);
+      for (let i = 0; i < 14; i++) { const a = i * 2.4, r = 0.03 + (i % 4) * 0.018; k.box(0.008, 0.002, 0.013, PIP, [wx + 1.2 * r * Math.cos(a), top + R + 0.003, wz + r * Math.sin(a)], [0, a, 0]); }
+      k.put(new THREE.CylinderGeometry(R, R, 0.03, 18, 1, false, 0, Math.PI * 0.35).rotateZ(Math.PI / 2), FLESH, [wx + 0.06, top + 0.016, wz - 0.17]);
+      k.put(new THREE.CylinderGeometry(R + 0.006, R + 0.006, 0.032, 18, 1, true, 0, Math.PI * 0.35).rotateZ(Math.PI / 2), RIND, [wx + 0.06, top + 0.016, wz - 0.17]);
+    }
+    /* a bunch of grapes lying on a leaf */
+    k.flat(0.16, 0.12, LEAF, [0.05, top + 0.002, 0.1], [0, 0.6, 0]);
+    for (let i = 0; i < 22; i++) {
+      const row = Math.floor(i / 5), r = 0.016;
+      k.ball(r, i % 3 ? GRAPE : GRAPE_BLOOM, [0.02 + row * 0.022, top + r + (i % 2) * 0.012, 0.07 + ((i % 5) - 2) * 0.02 * (1 - row * 0.18)]);
+    }
+    k.stick([-0.01, top + 0.02, 0.07], [-0.05, top + 0.035, 0.06], 0.004, 0.003, STALK, 5);
+    /* the pineapple: a gold ovoid set with its scales, the crown of stiff leaves */
+    const px = 0.26, pz = -0.04, PH = 0.2;
+    k.lathe([[0.001, 0], [0.05, 0.005], [0.07, 0.05], [0.075, 0.1], [0.066, 0.16], [0.04, PH], [0.001, PH + 0.006]], PINE, [px, top, pz], 0, 18);
+    for (let r = 0; r < 6; r++) for (let i = 0; i < 9; i++) {
+      const a = (i / 9) * Math.PI * 2 + (r % 2) * 0.35, y = 0.025 + r * 0.03, rad = [0.06, 0.071, 0.076, 0.074, 0.066, 0.052][r]!;
+      k.box(0.016, 0.014, 0.006, PINE_DARK, [px + rad * Math.cos(a), top + y, pz + rad * Math.sin(a)], [0, -a + Math.PI / 2, Math.PI / 4]);
+    }
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2, lean = 0.25 + (i % 3) * 0.18, len = 0.09 + (i % 4) * 0.025;
+      k.stick([px, top + PH, pz], [px + Math.sin(lean) * len * Math.cos(a), top + PH + Math.cos(lean) * len, pz + Math.sin(lean) * len * Math.sin(a)], 0.009, 0.002, LEAF, 4);
+    }
+    return k.done();
+  },
 };
 
 export const FEEL_TARUTINO: Record<string, Feel> = {
+  'tar-market': 'wood',
   'tar-campfire': 'metal', 'tar-nagaika': 'cloth', 'tar-dividers': 'metal', 'tar-polushubok': 'cloth', 'tar-cap': 'cloth',
   'tar-plan': 'paper', 'tar-letter': 'paper', 'tar-verses': 'paper',
 };
