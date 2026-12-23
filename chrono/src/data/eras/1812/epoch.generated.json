@@ -440,6 +440,11 @@
      "sourceId": "fn-trafalgar-rose",
      "citationDetail": "«he was, nevertheless, compelled henceforth to systematize his warfare against British commerce»; «revived his earlier plan of warring against it by the land»",
      "certainty": "S"
+    },
+    {
+     "sourceId": "napoleon-corr-t13",
+     "citationDetail": "с. 556, Берлинский декрет 21 ноября 1806 г.: блокада Англии, по его словам, служит тому, чтобы «élever le commerce et l’industrie de l’Angleterre sur la ruine de l’industrie et du commerce du continent»; «Nous avons résolu d’appliquer à l’Angleterre les usages qu’elle a consacrés dans sa législation maritime», пока она не признает, «que le droit de la guerre est un et le même sur terre que sur mer». Трафальгар в декрете не назван: декрет показывает войну против английской торговли на суше, а не её причину",
+     "certainty": "S"
     }
    ]
   },
@@ -459,6 +464,11 @@
      "sourceId": "bre-war-1806-1807",
      "citationDetail": "«27 октября французы заняли Берлин»",
      "certainty": "S"
+    },
+    {
+     "sourceId": "napoleon-corr-t13",
+     "citationDetail": "с. 555: в письме того же дня Наполеон пишет, что Дании, «n’ayant plus rien à craindre de la Prusse ou de la Russie», столько войск не нужно; там же — «11283. — Décret. Camp impérial de Berlin, 21 novembre 1806»; с. 556: «Article 1er. — Les îles britanniques sont déclarées en état de blocus»",
+     "certainty": "V"
     }
    ]
   },
