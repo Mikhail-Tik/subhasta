@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **F-30 (23 Dec 2026): the grenadier's pouch on Borodino (BOARD F-30; codex-fable; the tail of F-29).** `2f6f1ad4`, docs
+  `eb87b927`. By the regulation of 14 July 1808 pouches were made «изъ черной глянцевой кожи и меньшаго противъ прежнихъ
+  размѣра, полагая длину крышки (вверху) въ 5¾, а ширину (по срединѣ) въ 4¼ вершка», with the brass grenade on them
+  (Viskovatov, part 10, p. 211 — read on the page in lane B's record B-47). The thing lies where the grenadiers of the Prince
+  of Mecklenburg counter-attacked Semyonovskoye; what lay in it and what belt it hung on the page does not say — the box and
+  the belt are a scheme, and there is no «Открыть». Shape `field-pouch` (the lid 25,6 cm, tested). Borodino has 13 things,
+  the cartridge 21 on four grounds. tsc, vitest 1746, pack, walk clean; in a browser it lies on dry ground and comes into the
+  hand. **Left of the kit:** the sponge and the linstock (Viskovatov's part on the artillery).
 - **U-7 (23 Dec 2026): a lesson stop keeps a field's thing in hand (BOARD lane U; Claude, thread «Режим урока»).** Merge
   `c60e39c2`, docs `5d00eb7b`. On F-25's `ground.thing`/`showThing`: a stop's optional `hand` (the ground's own thing code,
   read in `lesson/view.ts` without the ground's engine, a test holds the two codes together) is recorded with the view by
