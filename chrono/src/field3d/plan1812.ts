@@ -49,6 +49,8 @@ export interface Building {
   to?: { x: number; z: number };
   /** what the file says of it, for its card: the evidence label, where it stands and why, its sources (edition, page) */
   evidence?: Evidence; placed?: string; sources?: string[]; note?: string;
+  /** what happened there that the card tells (its sources among `sources`) */
+  story?: string;
   /** trading rows with an arcade on the ground floor */
   arcade?: boolean;
 }
@@ -161,7 +163,7 @@ export function readPlan(raw: unknown, g: Ground, on?: string): PlanLayer | null
 export function readMasonry(raw: unknown, L: (p: number[]) => { x: number; z: number }, on?: string): Masonry | null {
   type Said = { evidence?: Evidence; placed?: string; sources?: string[]; since?: string; until?: string };
   const stood = (q: Said): boolean => !on || ((!q.since || q.since <= on) && (!q.until || q.until >= on));
-  type RawB = Said & { kind: Building['kind']; name: string; at: number[]; yaw?: number; w?: number; l?: number; h?: number; poly?: number[][]; to?: number[]; note?: string; arcade?: boolean };
+  type RawB = Said & { kind: Building['kind']; name: string; at: number[]; yaw?: number; w?: number; l?: number; h?: number; poly?: number[][]; to?: number[]; note?: string; story?: string; arcade?: boolean };
   type RawC = Said & { id: string; name: string; towers: { name: string; n: number; at: number[]; r: number }[]; body: number[][]; courts: number[][][]; height: number; moatDepth: number; outerWall: number;
     moat: number[][]; bastion: number[][]; garden: number[]; bridges: { a: number[]; b: number[]; width: number; up: boolean }[]; note?: string };
   const m = raw as { walls?: (Said & { id: string; name: string; line: number[][]; height: number; thickness: number })[]; towers?: (Said & { name: string; at: number[]; shape: string; height: number; gate?: boolean; tent?: number })[]; buildings?: RawB[]; castles?: RawC[] } | undefined;
@@ -169,7 +171,7 @@ export function readMasonry(raw: unknown, L: (p: number[]) => { x: number; z: nu
   return {
     walls: m.walls.filter(stood).map((w) => ({ id: w.id, name: w.name, pts: w.line.map(L), height: w.height, thickness: w.thickness })),
     towers: (m.towers ?? []).filter(stood).map((t) => ({ name: t.name, ...L(t.at), shape: t.shape === 'round' ? 'round' : 'square', height: t.height, gate: !!t.gate, tent: t.tent, evidence: t.evidence, placed: t.placed, sources: t.sources })),
-    buildings: (m.buildings ?? []).filter(stood).map((b) => ({ kind: b.kind, name: b.name, ...L(b.at), yaw: ((b.yaw ?? 0) * Math.PI) / 180, w: b.w ?? 20, l: b.l ?? 30, h: b.h ?? 12, poly: b.poly?.map(L), to: b.to ? L(b.to) : undefined, evidence: b.evidence, placed: b.placed, sources: b.sources, note: b.note, arcade: !!b.arcade })),
+    buildings: (m.buildings ?? []).filter(stood).map((b) => ({ kind: b.kind, name: b.name, ...L(b.at), yaw: ((b.yaw ?? 0) * Math.PI) / 180, w: b.w ?? 20, l: b.l ?? 30, h: b.h ?? 12, poly: b.poly?.map(L), to: b.to ? L(b.to) : undefined, evidence: b.evidence, placed: b.placed, sources: b.sources, note: b.note, ...(b.story ? { story: b.story } : {}), arcade: !!b.arcade })),
     castles: (m.castles ?? []).filter(stood).map((c) => ({ id: c.id, name: c.name, towers: c.towers.map((t) => ({ name: t.name, n: t.n, r: t.r, ...L(t.at) })), body: c.body.map(L), courts: c.courts.map((q) => q.map(L)),
       height: c.height, moatDepth: c.moatDepth, outerWall: c.outerWall, moat: c.moat.map(L), bastion: c.bastion.map(L), garden: L(c.garden),
       bridges: c.bridges.map((b) => ({ a: L(b.a), b: L(b.b), width: b.width, up: b.up })), evidence: c.evidence, placed: c.placed, sources: c.sources, note: c.note })),

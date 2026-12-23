@@ -105,12 +105,12 @@ class Builder {
   finial(a: number, b: number, y: number, s: number): void {
     this.lathe(a, b, y, [[s * 0.08, 0], [s * 0.08, s * 0.6], [s * 0.32, s * 0.75], [s * 0.36, s * 1.0], [s * 0.3, s * 1.25], [s * 0.06, s * 1.4], [s * 0.04, s * 2.6], [0, s * 2.7]], 10, GOLD, K_METAL);
   }
-  /** a gilt cross on a little stem */
+  /** a gilt cross on a little stem, its foot at `y` over the building's foot (as every height of the frame) */
   cross(a: number, b: number, y: number, s: number): void {
     const w = s * 0.06;
-    this.box(a - w, a + w, b - w, b + w, 0 + y - this.oy, y - this.oy + s * 1.5, GOLD, K_METAL);
-    this.box(a - w, a + w, b - s * 0.42, b + s * 0.42, y - this.oy + s * 1.0, y - this.oy + s * 1.12, GOLD, K_METAL);
-    this.box(a - s * 0.42, a + s * 0.42, b - w, b + w, y - this.oy + s * 1.0, y - this.oy + s * 1.12, GOLD, K_METAL);
+    this.box(a - w, a + w, b - w, b + w, y, y + s * 1.5, GOLD, K_METAL);
+    this.box(a - w, a + w, b - s * 0.42, b + s * 0.42, y + s * 1.0, y + s * 1.12, GOLD, K_METAL);
+    this.box(a - s * 0.42, a + s * 0.42, b - w, b + w, y + s * 1.0, y + s * 1.12, GOLD, K_METAL);
   }
   /** a tent on `n` sides, tiled in bands, with its little head */
   tent(a: number, b: number, y: number, r: number, h: number, n: number, tile: RGB, rib: RGB, head: Paint | null = GOLD, turn = Math.PI / n, cross = true): number {
@@ -223,6 +223,60 @@ class Builder {
     geo.computeBoundingSphere();
     return geo;
   }
+}
+
+/* ───────── the Kazan cathedral (Petersburg, 1801–1811) ─────────
+   The plan and the north elevation are A. B. Granville's («St. Petersburgh», vol. 2, London, 1828, the two plates at pp. 184 and
+   186), measured off the scan; their scale is set by I. Pushkarev's length of the cross, 34 sazhens (72.5 m; «Описание
+   Санкт-Петербурга…», ч. 1, 1839, с. 171), and the height with the cross, 33 sazhens 8 vershoks (70.8 m, с. 174). The heights of the
+   lower order follow Granville's columns of 35 feet (p. 186) and his elevation; the drum, the dome, the lantern and the cross keep
+   his elevation's proportions among themselves, stretched to Pushkarev's height (his plate draws them lower). The frame: `a` along the long arm,
+   west (portico) to east (apse); `v` across it, to the side of the colonnade (the Nevsky); Builder's b is −v. */
+interface KazanParts {
+  /** boxes [a0, a1, v0, v1, top] of the body, its porticoes' blocks and the colonnade's end pavilions */
+  body: [number, number, number, number, number][];
+  /** the apse's half-round: its middle on the axis and its radius */
+  apse: { a: number; r: number };
+  /** the colonnade: the middle of its arcs on the axis, its stylobate's radii (street side, body side), the four rows' radii,
+      the arc of each arm from the axis (radians: where the arm leaves the portico, where it meets the end pavilion) */
+  arc: { v: number; r0: number; r1: number; rows: number[]; t0: number; t1: number };
+  /** the pavilions at the arms' ends: [a0, a1] on each side, [v0, v1] */
+  end: { a0: number; a1: number; v0: number; v1: number };
+}
+function kazanParts(l: number): KazanParts {
+  const f = l / 72.5;
+  const S = (x: number): number => x * f;
+  return {
+    body: [
+      [S(-44.5), S(-35.8), S(-12.8), S(12.8), S(15)],   // the west portico (its order to the cornice)
+      [S(-35.8), S(-13), S(-14), S(14), S(15)],         // the west arm
+      [S(-13), S(13), S(-21.5), S(21.5), S(15)],        // the transverse arm
+      [S(-13), S(13), S(21.5), S(33.75), S(15)],        // the north portico, to the colonnade
+      [S(-13), S(13), S(-33.75), S(-21.5), S(15)],      // the south portico
+      [S(13), S(19.6), S(-14), S(14), S(15)],           // the east arm
+    ],
+    apse: { a: S(19.6), r: S(8.6) },
+    arc: { v: S(58.4), r0: S(34.5), r1: S(45.6), rows: [S(36.0), S(38.6), S(41.2), S(43.8)], t0: 0.33, t1: 1.117 },
+    end: { a0: S(39.5), a1: S(49.5), v0: S(37.6), v1: S(63.3) },
+  };
+}
+/** Where the Kazan cathedral and its colonnade stand, in the ground's frame: outlines the town keeps clear of houses. */
+export function kazanFoot(b: { x: number; z: number; yaw: number; l: number }): { x: number; z: number }[][] {
+  const K = kazanParts(b.l), c = Math.cos(b.yaw), s = Math.sin(b.yaw);
+  /* Builder's frame: b = −v */
+  const W = (a: number, v: number): { x: number; z: number } => ({ x: b.x + c * a + s * v, z: b.z + s * a - c * v });
+  const out: { x: number; z: number }[][] = [];
+  for (const [a0, a1, v0, v1] of K.body) out.push([W(a0, v0), W(a1, v0), W(a1, v1), W(a0, v1)]);
+  out.push([W(K.apse.a, -K.apse.r), W(K.apse.a + K.apse.r, -K.apse.r), W(K.apse.a + K.apse.r, K.apse.r), W(K.apse.a, K.apse.r)]);
+  for (const sd of [-1, 1]) {
+    const ring: { x: number; z: number }[] = [], n = 12, A = K.arc;
+    for (let i = 0; i <= n; i++) { const t = A.t0 + ((A.t1 - A.t0) * i) / n; ring.push(W(sd * A.r1 * Math.sin(t), A.v - A.r1 * Math.cos(t))); }
+    for (let i = n; i >= 0; i--) { const t = A.t0 + ((A.t1 - A.t0) * i) / n; ring.push(W(sd * A.r0 * Math.sin(t), A.v - A.r0 * Math.cos(t))); }
+    out.push(ring);
+    const E = K.end;
+    out.push([W(sd * E.a0, E.v0), W(sd * E.a1, E.v0), W(sd * E.a1, E.v1), W(sd * E.a0, E.v1)]);
+  }
+  return out;
 }
 
 /* ───────── the landmarks ───────── */
@@ -474,6 +528,120 @@ const HEROES: Hero[] = [
       B.finial(0, 0, H + 47, 1.2);
     },
   },
+  {
+    match: /^Казанский собор/,
+    note: 'План собора, четыре ряда колонн полукруглой колоннады к Невскому с павильонами на концах, портики и их фронтоны — по плану и северному фасаду в книге A. B. Granville (1828); длина креста 34 сажени и высота с крестом 33 сажени 8 вершков — по И. Пушкарёву (1839, с. 171, 174), колонны в 35 футов — по Гранвиллу (с. 186). Стены и колонны из пудожского камня, жёлто-серого, — по Пушкарёву. Барабан, купол, фонарь и крест — в пропорциях гравюры Гранвилла, вытянутых до высоты Пушкарёва (на гравюре они ниже); окна, балюстрада и цвет кровли — реконструкция.',
+    build(B, s) {
+      const K = kazanParts(s.l > 30 ? s.l : 72.5), f = (s.l > 30 ? s.l : 72.5) / 72.5;
+      const STONE: RGB = [0.8, 0.75, 0.62], STONE2: RGB = [0.86, 0.82, 0.7], ROOF: RGB = [0.44, 0.47, 0.48], TIN: RGB = [0.66, 0.69, 0.71], TIN2: RGB = [0.58, 0.61, 0.64];
+      const Pv = (a: number, v: number, h: number): THREE.Vector3 => B.P(a, -v, h);
+      const H0 = 1.3 * f, COL = 10.67 * f, H1 = H0 + COL, H2 = 15 * f, ATT = 17.5 * f;
+      /* a Corinthian column from the stylobate: base, a shaft narrowing upward, the capital's bell */
+      const column = (a: number, v: number): void => {
+        const r = 0.6 * f;
+        B.lathe(a, -v, H0, [[r * 1.2, 0], [r * 1.2, 0.45 * f], [r, 0.6 * f], [r * 0.86, COL - 1.2 * f], [r * 0.95, COL - 1.1 * f], [r * 1.3, COL], [0, COL]], 8, STONE2, K_WHITE);
+      };
+      /* the stylobate under the body, the walls to the cornice, the attic over them under a flat roof */
+      for (const [a0, a1, v0, v1] of K.body) {
+        B.box(a0 - 0.8 * f, a1 + 0.8 * f, -(v1 + 0.8 * f), -(v0 - 0.8 * f), 0, H0, STONE, K_WHITE);
+      }
+      const walls: [number, number, number, number][] = [K.body[1]!, K.body[2]!, K.body[5]!].map(([a0, a1, v0, v1]) => [a0, a1, v0, v1]);
+      for (const [a0, a1, v0, v1] of walls) {
+        B.box(a0, a1, -v1, -v0, H0, H2, STONE, K_WHITE, null);
+        B.box(a0 - 0.35 * f, a1 + 0.35 * f, -(v1 + 0.35 * f), -(v0 - 0.35 * f), H2 - 1.1 * f, H2, STONE2, K_WHITE, null);
+        B.box(a0 + 0.3 * f, a1 - 0.3 * f, -(v1 - 0.3 * f), -(v0 + 0.3 * f), H2, ATT, STONE, K_WHITE, ROOF);
+      }
+      /* the arms' tall windows, one to each ≈ 6 m of the walls that face out (a scheme: the plates give no windows) */
+      for (const [a0, a1, v0, v1] of walls) for (const [x0, x1, y, out] of [[a0, a1, v1, 1], [a0, a1, v0, -1]] as const) {
+        const L = x1 - x0, k = Math.max(1, Math.floor(L / (6 * f)));
+        for (let i = 0; i < k; i++) {
+          const u = x0 + ((i + 0.5) * L) / k, yy = y + out * 0.08 * f, w = 0.9 * f;
+          B.plate(Pv(u - w, yy, 4.2 * f), Pv(u + w, yy, 4.2 * f), Pv(u + w, yy, 10.4 * f), Pv(u - w, yy, 10.4 * f), DARK, K_METAL);
+        }
+      }
+      /* the apse: a half-round wall and its half-dome of the roof */
+      B.lathe(K.apse.a, 0, H0, [[K.apse.r, 0], [K.apse.r, H2 - H0], [K.apse.r * 0.96, H2 - H0], [K.apse.r * 0.8, H2 - H0 + 1.6 * f], [K.apse.r * 0.45, H2 - H0 + 3 * f], [0, H2 - H0 + 3.4 * f]], 16, STONE, K_WHITE);
+      /* the porticoes: two rows of six columns, the entablature on them, the pediment and its roof */
+      const portico = (u0: number, u1: number, w0: number, w1: number, along: boolean): void => {
+        /* along: the portico's front runs along v at a = u0 (the west), else along a at v = w1 (north or south, w1 the outer face) */
+        const P2 = (x: number, y: number, h: number): THREE.Vector3 => (along ? Pv(x, y, h) : Pv(y, x, h));
+        const box2 = (x0: number, x1: number, y0: number, y1: number, h0: number, h1: number, rgb: RGB, top: RGB | null): void => {
+          if (along) B.box(x0, x1, -y1, -y0, h0, h1, rgb, K_WHITE, top); else B.box(y0, y1, -x1, -x0, h0, h1, rgb, K_WHITE, top);
+        };
+        const front = u0, back = u1, sgn = Math.sign(back - front), span = w1 - w0;
+        for (const row of [0.9 * f, 3.6 * f]) for (let i = 0; i < 6; i++) {
+          const w = w0 + span * (0.07 + (0.86 * i) / 5), u = front + sgn * row;
+          if (along) column(u, w); else column(w, u);
+        }
+        box2(Math.min(front, back), Math.max(front, back), w0, w1, H1, H2, STONE2, null);
+        /* the pediment: a gable over the front, its roof back to the wall */
+        const apex = H2 + 4.5 * f, mid = (w0 + w1) / 2;
+        const g0 = P2(front, w0, H2), g1 = P2(front, w1, H2), g2 = P2(front, mid, apex), h0 = P2(back, w0, H2), h1 = P2(back, w1, H2), h2 = P2(back, mid, apex);
+        B.plate(g0, g1, g2, g2, STONE2, K_WHITE); B.plate(h0, h1, h2, h2, STONE2, K_WHITE);
+        B.plate(g0, g2, h2, h0, ROOF, K_METAL); B.plate(g2, g1, h1, h2, ROOF, K_METAL);
+      };
+      portico(K.body[0]![0], K.body[0]![1], K.body[0]![2], K.body[0]![3], true);
+      portico(K.body[3]![3], K.body[3]![2], K.body[3]![0], K.body[3]![1], false);
+      portico(K.body[4]![2], K.body[4]![3], K.body[4]![0], K.body[4]![1], false);
+      /* the crossing rises to an attic under the drum's steps */
+      B.box(-13 * f, 13 * f, -14 * f, 14 * f, H0, 20.5 * f, STONE, K_WHITE, ROOF);
+      B.lathe(0, 0, 20.5 * f, [[11.6 * f, 0], [11.6 * f, 1.5 * f], [10.4 * f, 1.5 * f], [10.4 * f, 2.8 * f], [9.4 * f, 2.8 * f], [9.4 * f, 4.1 * f]], 32, STONE, K_WHITE);
+      /* the drum: sixteen faces between sixteen pilasters, a window in each (Pushkarev, с. 171), its entablature, two steps of an
+         attic; then the dome, the lantern, the ball and the cross, in the elevation's proportions up to 70.8 m */
+      const D0 = 24.6 * f, D1 = 36.1 * f, R = 8.3 * f;
+      B.lathe(0, 0, D0, [[R, 0], [R, D1 - D0]], 16, STONE, K_WHITE, 0);
+      for (let i = 0; i < 16; i++) {
+        const t = (i / 16) * Math.PI * 2, ca = Math.cos(t), sa = Math.sin(t), tm = ((i + 0.5) / 16) * Math.PI * 2, cm = Math.cos(tm), sm = Math.sin(tm);
+        const rr = R + 0.12 * f, rf = R * Math.cos(Math.PI / 16) + 0.06 * f, w = 0.42 * f, ww = 0.75 * f;
+        const pl = (u: number, h: number): THREE.Vector3 => B.P(ca * rr - sa * u, sa * rr + ca * u, D0 + h);
+        B.plate(pl(-w, 0), pl(w, 0), pl(w, D1 - D0), pl(-w, D1 - D0), STONE2, K_WHITE);
+        const wn = (u: number, h: number): THREE.Vector3 => B.P(cm * rf - sm * u, sm * rf + cm * u, D0 + h);
+        B.plate(wn(-ww, 2.4 * f), wn(ww, 2.4 * f), wn(ww, 8.4 * f), wn(-ww, 8.4 * f), DARK, K_METAL);
+      }
+      B.lathe(0, 0, D1, [[R * 1.07, 0], [R * 1.07, 1.5 * f], [R * 1.03, 1.5 * f], [R * 1.03, 5.1 * f], [R * 0.99, 5.1 * f], [R * 0.99, 7.6 * f]], 32, STONE2, K_WHITE);
+      /* the dome: an oval vault of tin (Granville, p. 185; Pushkarev, с. 174), ribbed, then the lantern, the gilt ball and cross */
+      const Y = D1 + 7.6 * f, r = R * 0.99;
+      B.lathe(0, 0, Y, [[r, 0], [r * 0.99, 1.9 * f], [r * 0.94, 3.8 * f], [r * 0.85, 5.6 * f], [r * 0.7, 7.3 * f], [r * 0.5, 8.8 * f], [r * 0.3, 9.9 * f], [1.6 * f, 10.4 * f], [1.6 * f, 10.5 * f]], 32, (i) => (i % 2 ? TIN : TIN2), K_METAL);
+      const L0 = Y + 10.5 * f;
+      B.lathe(0, 0, L0, [[1.6 * f, 0], [1.6 * f, 4.9 * f], [1.85 * f, 4.9 * f], [1.3 * f, 6.2 * f], [0.32 * f, 7.7 * f], [0, 7.8 * f]], 12, TIN, K_METAL);
+      B.arches(0, 0, L0 + 0.6 * f, L0 + 4.4 * f, 1.62 * f, 8, 0.5);
+      B.lathe(0, 0, L0 + 7.7 * f, [[0.2 * f, 0], [0.7 * f, 0.4 * f], [0.82 * f, 0.85 * f], [0.62 * f, 1.35 * f], [0.18 * f, 1.6 * f], [0, 1.62 * f]], 12, GOLD, K_METAL);
+      B.cross(0, 0, L0 + 9.3 * f, (70.8 * f - (L0 + 9.3 * f)) / 1.5);
+      /* the colonnade: two arms of four rows of columns on a stylobate, the entablature over them and a balustrade along both
+         edges; each arm ends in a pavilion at the street */
+      const A = K.arc, n = 12, SEG = 16;
+      const at = (sd: number, rr: number, t: number, h: number): THREE.Vector3 => Pv(sd * rr * Math.sin(t), A.v - rr * Math.cos(t), h);
+      const band = (sd: number, r0: number, r1: number, h0: number, h1: number, rgb: RGB, top: boolean): void => {
+        for (let i = 0; i < SEG; i++) {
+          const t0 = A.t0 + ((A.t1 - A.t0) * i) / SEG, t1 = A.t0 + ((A.t1 - A.t0) * (i + 1)) / SEG;
+          for (const rr of [r0, r1]) B.plate(at(sd, rr, t0, h0), at(sd, rr, t1, h0), at(sd, rr, t1, h1), at(sd, rr, t0, h1), rgb, K_WHITE);
+          if (top) { B.plate(at(sd, r0, t0, h1), at(sd, r1, t0, h1), at(sd, r1, t1, h1), at(sd, r0, t1, h1), rgb, K_WHITE); B.plate(at(sd, r0, t0, h0), at(sd, r1, t0, h0), at(sd, r1, t1, h0), at(sd, r0, t1, h0), rgb, K_WHITE); }
+        }
+        for (const t of [A.t0, A.t1]) B.plate(at(sd, r0, t, h0), at(sd, r1, t, h0), at(sd, r1, t, h1), at(sd, r0, t, h1), rgb, K_WHITE);
+      };
+      for (const sd of [-1, 1]) {
+        band(sd, A.r0, A.r1, 0, H0, STONE, true);
+        for (const rr of A.rows) for (let i = 0; i < n; i++) {
+          const t = A.t0 + 0.035 + ((A.t1 - A.t0 - 0.07) * i) / (n - 1);
+          column(sd * rr * Math.sin(t), A.v - rr * Math.cos(t));
+        }
+        band(sd, A.r0 + 0.6 * f, A.r1 - 0.6 * f, H1, H2, STONE2, true);
+        band(sd, A.r0 + 0.6 * f, A.r0 + 1.1 * f, H2, H2 + 1.6 * f, STONE2, true);
+        band(sd, A.r1 - 1.1 * f, A.r1 - 0.6 * f, H2, H2 + 1.6 * f, STONE2, true);
+        /* the pavilion at the arm's end, and the short way from the arm into it */
+        const E = K.end, a0 = sd > 0 ? E.a0 : -E.a1, a1 = sd > 0 ? E.a1 : -E.a0;
+        B.box(a0 - 0.6 * f, a1 + 0.6 * f, -(E.v1 + 0.6 * f), -(E.v0 - 0.6 * f), 0, H0, STONE, K_WHITE);
+        B.box(a0, a1, -E.v1, -E.v0, H0, H2, STONE, K_WHITE, null);
+        B.box(a0 + 0.4 * f, a1 - 0.4 * f, -(E.v1 - 0.4 * f), -(E.v0 + 0.4 * f), H2, 19.5 * f, STONE2, K_WHITE, ROOF);
+        const ea = sd * A.r0 * Math.sin(A.t1), eb = sd * A.r1 * Math.sin(A.t1), ev = A.v - A.r0 * Math.cos(A.t1);
+        B.box(Math.min(ea, eb, sd * E.a0), Math.max(ea, eb, sd * E.a0), -(ev + 4 * f), -(E.v0 - 0.5 * f), H0, H2, STONE, K_WHITE, ROOF);
+        /* on the street front: four columns and the passage between them */
+        for (const u of [0.12, 0.3, 0.7, 0.88]) column(a0 + (a1 - a0) * u, E.v1 + 1.1 * f);
+        B.box(a0, a1, -(E.v1 + 1.7 * f), -E.v1, H1, H2, STONE2, K_WHITE, ROOF);
+        B.plate(Pv(a0 + (a1 - a0) * 0.4, E.v1 + 0.05 * f, H0), Pv(a0 + (a1 - a0) * 0.6, E.v1 + 0.05 * f, H0), Pv(a0 + (a1 - a0) * 0.6, E.v1 + 0.05 * f, H1 - 1 * f), Pv(a0 + (a1 - a0) * 0.4, E.v1 + 0.05 * f, H1 - 1 * f), DARK, K_METAL);
+      }
+    },
+  },
 ];
 
 /** The landmark of a name in the plan's file, or none. */
@@ -482,6 +650,12 @@ function heroOf(name: string): Hero | null { return HEROES.find((h) => h.match.t
 export function isLandmark(name: string): boolean { return heroOf(name) !== null; }
 /** The card's words on a landmark's look (what is reconstruction, what a source says changed after 1812). */
 export function landmarkNote(name: string): string | null { return heroOf(name)?.note ?? null; }
+
+/** What ground a landmark of the plan's file covers beyond its length and width (the Kazan cathedral's colonnade and pavilions), as
+ *  outlines in the ground's frame; none for the rest. */
+export function landmarkFoot(b: { name: string; x: number; z: number; yaw: number; l: number }): { x: number; z: number }[][] | null {
+  return /^Казанский собор/.test(b.name) ? kazanFoot(b) : null;
+}
 
 /** Petersburg's two landmarks by their names in a plan's file: a building named so in its masonry is drawn here (works.ts leaves
  *  it), at the file's place, turn and size. */

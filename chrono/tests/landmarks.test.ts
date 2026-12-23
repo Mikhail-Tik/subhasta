@@ -40,4 +40,32 @@ describe('the landmarks', () => {
     for (let k = 1; k < p.length; k += 3) top = Math.max(top, p[k]!);
     expect(top - g.heightAt(0, 0)).toBeGreaterThan(60);
   });
+  it('builds the Kazan cathedral of Petersburg to its height with the cross, its colonnade toward the Nevsky', async () => {
+    const pm = readGrounds(GROUNDS['war-1812']).find((x) => x.battleId === 'petersburg')!;
+    const pg = await groundOf(pm);
+    const pgr = new Ground(pm, pg.heights, pg.marks);
+    const pp = readPlan(file(planOf(pm.files.ground)), pgr, '1812-08-01')!;
+    const k = pp.masonry!.buildings.find((b) => b.name === 'Казанский собор')!;
+    expect(isLandmark(k.name)).toBe(true);
+    expect(landmarkNote(k.name)).toMatch(/Granville.*Пушкарёв.*реконструкция/s);
+    const out = buildLandmarks(pgr, { walls: [], towers: [], buildings: [k] })!;
+    expect(out.names).toEqual(['Казанский собор']);
+    const p = out.geometry.getAttribute('position').array, foot = pgr.heightAt(k.x, k.z) - 0.6;
+    let top = -Infinity, far = 0, side = 0;
+    const c = Math.cos(k.yaw), s = Math.sin(k.yaw);
+    for (let i = 0; i + 2 < p.length; i += 3) {
+      top = Math.max(top, p[i + 1]!);
+      const dx = p[i]! - k.x, dz = p[i + 2]! - k.z, v = s * dx - c * dz;
+      far = Math.max(far, v); side = Math.min(side, v);
+    }
+    /* 33 sazhens 8 vershoks with the cross (Pushkarev, с. 174): the cross stands on the ball, not over or under it */
+    expect(top - foot).toBeGreaterThan(70.6);
+    expect(top - foot).toBeLessThan(71.0);
+    /* the colonnade reaches to the street, sixty-odd metres from the dome to the north; the south portico some thirty-five */
+    expect(far).toBeGreaterThan(62);
+    expect(far).toBeLessThan(66);
+    expect(-side).toBeGreaterThan(33);
+    expect(-side).toBeLessThan(37);
+    expect(p.length / 9).toBeLessThan(60000);
+  });
 });

@@ -61,7 +61,7 @@ fort_px = F['peter-paul-fortress']['line_px']
 # the buildings: a hall from one end of its axis to the other, or a body at its sign turned along two points of the sheet
 buildings, foot = [], []
 for b in reg['buildings']:
-    r = {k: b[k] for k in ('kind', 'name', 'w', 'h', 'evidence', 'placed') if k in b}
+    r = {k: b[k] for k in ('kind', 'name', 'w', 'h', 'evidence', 'placed', 'since', 'until', 'story', 'note', 'sources') if k in b}
     if 'from_px' in b:
         (xa, za), (xb, zb) = L(b['from_px']), L(b['to_px'])
         r['at'] = ll([(b['from_px'][0] + b['to_px'][0]) / 2, (b['from_px'][1] + b['to_px'][1]) / 2])
@@ -75,12 +75,16 @@ for b in reg['buildings']:
             (xa, za), (xb, zb) = L(b['yaw_from_px'][0]), L(b['yaw_from_px'][1])
             r['yaw'] = round(math.degrees(math.atan2(zb - za, xb - xa)), 1)
     cx, cz = local(r['at'])
-    foot.append((cx, cz, r.get('yaw', 0.0), r.get('l', r['w']) / 2 + 6, r['w'] / 2 + 6))
+    # the ground it covers: [a0, a1, v0, v1] in metres along its turn and across it to its left (a cathedral with its colonnade),
+    # or its length and width round its middle; 6 m round either
+    a0, a1, v0, v1 = b['foot_m'] if 'foot_m' in b else (-r.get('l', r['w']) / 2, r.get('l', r['w']) / 2, -r['w'] / 2, r['w'] / 2)
+    foot.append((cx, cz, r.get('yaw', 0.0), a0 - 6, a1 + 6, v0 - 6, v1 + 6))
     buildings.append(r)
 def under_building(x, z):
-    for cx, cz, yaw, hl, hw in foot:
+    for cx, cz, yaw, a0, a1, v0, v1 in foot:
         c, sn = math.cos(math.radians(yaw)), math.sin(math.radians(yaw)); dx, dz = x - cx, z - cz
-        if abs(c * dx + sn * dz) < hl and abs(-sn * dx + c * dz) < hw: return True
+        a, v = c * dx + sn * dz, sn * dx - c * dz          # v: to the left of the turn (the field's b is −v)
+        if a0 < a < a1 and v0 < v < v1: return True
     return False
 fort_local = [L(q) for q in fort_px]
 # the quarters: off the water of today, out of the fortress, off the main buildings, not thinner than ≈ 15 m
@@ -125,7 +129,10 @@ city = {
     'blocks': blocks, 'rows': [],
     'blocksNote': BS['what'] + ' ' + BS['limits'],
     'paving': {'file': 'field/petersburg-city1776.png', 'rect': rect, 'note': 'Улицы — бумага плана 1776 г. между кварталами; мощение — реконструкция: чем были мощены улицы Петербурга в 1812 г., источники пакета не говорят.'},
-    'streets': [], 'squares': [], 'views': [], 'editions': {}, 'planDate': '1776',
+    'streets': [], 'squares': [], 'views': [], 'planDate': '1776',
+    # the editions the buildings' sources name ('<edition>, с. N'), as their cards print them
+    'editions': {e: '%s. %s' % (reg['editions_battle'][e]['author_or_institution'], reg['editions_battle'][e]['title'])
+                 for e in sorted({s.split(', с. ')[0] for b in buildings for s in b.get('sources', [])})},
     # the plan washes stone houses red and wooden ones yellow: a red quarter is mostly stone, a yellow one mostly wooden
     'stone': [0.08, 0.9],
     'planName': 'плану Петербурга 1776 г. (Х. М. Рот; привязка ±%d м)' % T['error_m'],

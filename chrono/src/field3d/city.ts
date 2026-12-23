@@ -21,6 +21,7 @@ import { AIR_GLSL } from './common';
 import { SURFACE_GLSL } from './materials';
 import { SURFACE_GLSL as PILOT_SURFACES } from './shared/surfaces';
 import { cityVisits } from './cityVisit';
+import { landmarkFoot } from './landmarks';
 import type { Ground } from './ground';
 import type { BlazeSeat, CityLayer, Masonry } from './plan1812';
 import { EDGE, LIFT, riverOf } from './river';
@@ -175,6 +176,8 @@ export class City {
    *  own building the seat stands in (the trading rows), which burns through the record's hours */
   readonly roofs: Roof[] = [];
   private readonly solids: Solid[] = [];
+  /** the ground a landmark keeps to itself beyond its walls (a colonnade, its pavilions): no fence of a lot runs across it */
+  private readonly clear: number[][] = [];
   private readonly grid = new Map<number, number[]>();
   private readonly cards: CityCard[] = [];
   private readonly owned: { dispose(): void }[] = [];
@@ -391,6 +394,7 @@ export class City {
         continue;
       }
       const lines = [{ head: 'Что это', text: `${KIND[b.kind] ?? 'Постройка'} по плану` }, { head: 'Где', text: b.placed ?? 'по знаку плана' }];
+      if (b.story) lines.push({ head: 'История', text: b.story });
       if (b.note) lines.push({ head: 'Достоверность', text: b.note });
       else if (b.arcade && b.poly?.length === 4) lines.push({ head: 'Облик', text: 'Очертание — по листу плана. Линии двухэтажных лавок с аркадой, проходы между ними и высота — реконструкция: план не рисует, что внутри рядов.' });
       else if (b.poly && b.poly.length >= 3) lines.push({ head: 'Облик', text: `Контур — по листу плана. Корпуса, окна по этажам, кровля и высота — реконструкция: фасадов и чисел в сверенных источниках пакета нет.` });
@@ -399,7 +403,9 @@ export class City {
       const card = this.card({ kick: 'По плану и источнику', title: b.name, lines, evidence: ev(b.evidence), evidenceText: 'место и имя' });
       const top = this.g.heightAt(b.x, b.z) + b.h * 1.6 + 12;
       const town = !!b.arcade && b.poly?.length === 4 && this.rowsOn(geo, b.poly, b.h, card);
+      const foot = landmarkFoot(b);
       if (town) { /* the rows' lines stand each in its own footprint, and one walks down the lanes between them */ }
+      else if (foot) for (const q of foot) { const P: number[] = []; for (const p of q) P.push(p.x, p.z); this.add(P, b.x, b.z, 0, top, card); this.clear.push(P); }
       else if (b.poly && b.poly.length >= 3) { const P: number[] = []; for (const q of b.poly) P.push(q.x, q.z); this.add(P, b.x, b.z, 0, top, card); }
       else if (b.kind === 'belltower' || b.kind === 'rotunda' || b.kind === 'tentchurch') this.add(null, b.x, b.z, b.w / 2 + (b.kind === 'tentchurch' ? 2 : 0.5), top + (b.kind === 'belltower' ? b.h : 0), card);
       else {
@@ -810,6 +816,7 @@ export class City {
     if (L < 1.5) return;
     const ox = A.x + ux * t0 + nx * 0.4, oz = A.z + uz * t0 + nz * 0.4;
     if (this.wet([ox, oz, ox + ux * L, oz + uz * L], ox + ux * L / 2, oz + uz * L / 2)) return;
+    if (this.clear.some((P) => insideArr(ox + ux * L / 2, oz + uz * L / 2, P) || insideArr(ox, oz, P) || insideArr(ox + ux * L, oz + uz * L, P))) return;
     const F = new Frame(ox, oz, ux, uz, nx, nz, this.floor(ox + ux * L / 2, oz + uz * L / 2, L / 2));
     const hgt = 2.1 + rnd(seed, t0) * 0.3;
     const keep = geo.ctx;

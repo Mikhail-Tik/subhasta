@@ -225,3 +225,46 @@ describe('the bridges of Paris', async () => {
     c.dispose();
   });
 });
+
+/* B-39: the Kazan cathedral of 1811 on the Nevsky (Granville's plan of 1828, Pushkarev's sizes of 1839) */
+describe('the Kazan cathedral in Petersburg', async () => {
+  const m = readGrounds(GROUNDS['war-1812']).find((x) => x.battleId === 'petersburg')!;
+  const { heights, marks } = await groundOf(m);
+  const g = new Ground(m, heights, marks);
+  const raw = read(planOf(m.files.ground));
+  it('stands in 1812 and in 1825 with its card, and no house of the plan stands on it or on its colonnade', async () => {
+    const { landmarkFoot } = await import('../src/field3d/landmarks');
+    for (const day of ['1810-12-31', '1812-08-01', '1825-12-26']) expect(readPlan(raw, g, day)!.masonry!.buildings.map((b) => b.name), day).toContain('Казанский собор');
+    const plan = readPlan(raw, g, '1812-08-01')!;
+    const k = plan.masonry!.buildings.find((b) => b.name === 'Казанский собор')!;
+    const foot = landmarkFoot(k)!;
+    expect(foot.length).toBeGreaterThanOrEqual(10);
+    const near = { ...plan.city!, blocks: plan.city!.blocks.filter((b) => b.p.some((q) => Math.hypot(q.x - k.x, q.z - k.z) < 400)) };
+    expect(near.blocks.length).toBeGreaterThan(3);
+    const c = new City(g, near, plan.masonry, new THREE.MeshBasicMaterial(), { uTime: { value: 0 } });
+    const cards = (c as unknown as { cards: { title: string; lines: { head: string; text: string }[] }[] }).cards;
+    const card = cards.findIndex((q) => q.title === 'Казанский собор');
+    const text = cards[card]!.lines.map((l) => `${l.head}: ${l.text}`).join(' ');
+    expect(text).toMatch(/История: .*Кутузов/);
+    expect(text).toMatch(/Пушкарёв.*с\. 170–174/);
+    expect(text).toMatch(/Granville.*с\. 184–188/);
+    const solids = (c as unknown as { solids: { poly: number[] | null; cx: number; cz: number; card: number }[] }).solids;
+    expect(solids.filter((s) => s.card === card).length).toBe(foot.length);
+    const inside = (x: number, z: number, P: { x: number; z: number }[]): boolean => {
+      let on = false;
+      for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i]!.z > z) !== (P[j]!.z > z) && x < ((P[j]!.x - P[i]!.x) * (z - P[i]!.z)) / (P[j]!.z - P[i]!.z) + P[i]!.x) on = !on;
+      return on;
+    };
+    let others = 0;
+    for (const s of solids) {
+      if (s.card === card || !s.poly) continue;
+      others++;
+      let x = 0, z = 0;
+      for (let i = 0; i < s.poly.length; i += 2) { x += s.poly[i]!; z += s.poly[i + 1]!; }
+      x /= s.poly.length / 2; z /= s.poly.length / 2;
+      for (const P of foot) expect(inside(x, z, P), cards[s.card]?.title).toBe(false);
+    }
+    expect(others).toBeGreaterThan(20);
+    c.dispose();
+  });
+});
