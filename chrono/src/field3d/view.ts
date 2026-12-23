@@ -57,6 +57,8 @@ import { Horizon, readFar } from './horizon';
 import { readPlan, type CityView, type PlanLayer } from './plan1812';
 import { evidenceRu, Persons } from './persons';
 import { sourceButton } from '../ui/source';
+import { tie } from '../ui/format';
+import { FieldThings, lookDown, standBy, type Placed } from './things';
 import { settle, type Village } from './village';
 import { buildRoads, buildWorks, castleCut, roadMaterial, worksMaterial, type Work } from './works';
 import './view.css';
@@ -165,6 +167,12 @@ export class FieldView {
   private tapTimer = 0;
   /** the commanders themselves where the records put their headquarters, and those beside them (field3d/persons.ts) */
   private persons: Persons | null = null;
+  /** the things lying on this ground (the cartridge's `fieldThings`); the one whose card is open; the one asked into the hand
+   *  while the eye is still on its way to it; whether the walker is held still for the hand */
+  private things: FieldThings | null = null;
+  private thingOn = '';
+  private handAsk = '';
+  private handHolds = false;
   /** the battle's time in seconds: everything on the ground is a function of it; it runs at `rate` × real time when live */
   private sec = 0;
   private rate = 1;
@@ -504,6 +512,15 @@ export class FieldView {
     this.persons = new Persons({ battle: this.o.battle, ix: this.o.ix, heightAt: (x, z) => g.heightAt(x, z), toLocal: (la, ln) => g.toLocal(la, ln), facing: (x, z, side) => this.facing(x, z, side), shared: lightShared });
     this.scene.add(this.persons.group);
     this.owned.push(this.persons);
+    /* F-4: what lies on this ground to be taken up (schema 2.7) — under the light of the hour, on the relief */
+    const lying = (this.o.ix.pkg.fieldThings ?? []).filter((t) => t.battleId === this.o.battle.id);
+    if (lying.length) {
+      const things = new FieldThings({ things: lying, scene: this.scene, camera: this.camera, light: lightShared, toLocal: (la, ln) => g.toLocal(la, ln),
+        heightAt: (x, z) => g.heightAt(x, z), exposure: () => this.post.exposure * 1.22, frame: () => this.handFrame() });
+      this.things = things;
+      this.owned.push(things);
+      void things.build().then(() => { if (!this.dead) this.fillThings(); });
+    }
     this.setQuality(preference());
     if (this.compact) this.cull.push(new VisibleFaces(land.geometry, 64, g));
     {
@@ -825,6 +842,7 @@ export class FieldView {
     const above = this.camera.position.y - g.heightAt(this.camera.position.x, this.camera.position.z);
     this.camera.near = Math.min(150, Math.max(0.25, above * 0.2));
     this.camera.updateProjectionMatrix();
+    if (this.things) this.thingsFrame(dt);
     (crowd.uniforms.uEye!.value as THREE.Vector3).copy(this.camera.position);
     (crowd.uniforms.uView!.value as THREE.Vector4).x = h / (2 * Math.tan((this.camera.fov * D2R) / 2));
     {
@@ -1502,6 +1520,24 @@ export class FieldView {
       if (on || (!lesson && fits(left, s[0] + 9, s[0] - 9, tw) && free(box))) labels.push(`<text class="${cls}" data-k="place:${esc(f.id)}"${left ? ' text-anchor="end"' : ''} x="${(left ? s[0] - 9 : s[0] + 9).toFixed(1)}" y="${(s[1] - 9).toFixed(1)}">${esc(name)}</text>`);
       out.push('</g>');
     }
+    /* things to take up (F-4): a gilt ring where one lies, from as far as one would walk to it; none in the lesson's clean field
+       and none over the tactics' board */
+    if (this.things && !lesson && !this.tactics) for (const p of this.things.list) {
+      const on = this.thingOn === p.thing.id;
+      if (this.things.holding === p.thing.id) continue;
+      const d = Math.hypot(p.x - cam.position.x, p.y - cam.position.y, p.z - cam.position.z);
+      if (!on && d > 700) continue;
+      const s = project(p.x, p.y + 0.12, p.z);
+      if (!s) continue;
+      const behind = hidden(p.x, p.y, p.z, 't:' + p.thing.id), r = d < 12 ? 11 : d < 60 ? 8 : 6;
+      out.push(`<g class="cg-g-thing${behind ? ' cg-g-behind' : ''}${on ? ' cg-g-on' : ''}" data-k="thing:${esc(p.thing.id)}"><title>${esc(p.thing.name)}</title>`
+        + `<circle class="cg-g-thing-hit" cx="${s[0].toFixed(1)}" cy="${s[1].toFixed(1)}" r="18"/><circle cx="${s[0].toFixed(1)}" cy="${s[1].toFixed(1)}" r="${r}"/>`
+        + `<circle class="cg-g-thing-dot" cx="${s[0].toFixed(1)}" cy="${s[1].toFixed(1)}" r="1.7"/></g>`);
+      if (on || d < 60) {
+        const name = short(p.thing.name), tw = name.length * 6.2 + 6, left = flip(s[0] + r + 6, tw), box = { x: left ? s[0] - r - 5 - tw : s[0] + r + 5, y: s[1] - 9, w: tw, h: 16 };
+        if (on || (fits(left, s[0] + r + 6, s[0] - r - 6, tw) && free(box))) labels.push(`<text class="cg-g-thing-name${on ? ' cg-g-on' : ''}" data-k="thing:${esc(p.thing.id)}"${left ? ' text-anchor="end"' : ''} x="${(left ? s[0] - r - 6 : s[0] + r + 6).toFixed(1)}" y="${s[1].toFixed(1)}">${esc(name)}</text>`);
+      }
+    }
     /* units: a sign on a pole over the spot the record puts them at; the signs are reserved first, so no name covers one */
     for (const x of this.units) {
       const q = g.toLocal(x.lat, x.lng), s = project(q.x, g.heightAt(q.x, q.z), q.z);
@@ -1750,6 +1786,7 @@ export class FieldView {
     c.className = 'cg-g-card';
     c.innerHTML = `<p class="cg-g-kick">Земля 1:1</p><h3></h3>
       <details class="cg-g-menu" open><summary>Куда смотреть</summary><div class="cg-g-views" role="group" aria-label="Виды"></div></details>
+      <details class="cg-g-menu cg-g-things-menu" hidden><summary>Вещи в руки</summary><div class="cg-g-things" role="group" aria-label="Вещи поля"></div></details>
       <details class="cg-g-menu"><summary>Слои</summary>
         <div class="cg-g-toggles">
           <label><input type="checkbox" data-t="contours"> горизонтали через 2,5 м</label>
@@ -2090,6 +2127,117 @@ export class FieldView {
     } else this.walkTo(rig.tx, rig.tz, rig.bearing, 1.7);
   }
   /** A double tap on the ground: stand there, at the eye's height, looking on the way the camera looked. */
+  /* ───────── the things of the ground (F-4) ───────── */
+  /** the things' row in the ground's panel: one touch brings the eye to a thing and opens its card */
+  private fillThings(): void {
+    const menu = this.card.querySelector('.cg-g-things-menu') as HTMLElement | null, box = menu?.querySelector('.cg-g-things');
+    if (!menu || !box || !this.things?.list.length) return;
+    box.replaceChildren();
+    for (const p of this.things.list) {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.textContent = short(p.thing.name); btn.title = `${p.thing.name} · ${p.thing.near}`;
+      btn.addEventListener('click', () => this.openThing(p.thing.id));
+      box.append(btn);
+    }
+    menu.hidden = false;
+  }
+  /** A thing's card («Наблюдать»); unless the eye already stands by the thing, it comes to it by the curve every commanded view
+   *  takes and looks down at it. */
+  private openThing(id: string): void {
+    const p = this.things?.byId(id);
+    if (!p) return;
+    if (this.thingOn && this.thingOn !== id) { this.things!.put(); this.handAsk = ''; }
+    this.thingOn = id;
+    this.drawThing();
+    if (!this.nearThing(p)) this.goToThing(p);
+  }
+  private nearThing(p: Placed): boolean {
+    const c = this.camera.position;
+    return this.walkerOn && !this.walker!.arriving && !this.walker!.flying && Math.hypot(p.x - c.x, p.z - c.z) < Math.max(5, p.size * 2 + 2.5);
+  }
+  private goToThing(p: Placed): void {
+    const back = Math.max(1.9, p.size * 1.2 + 1.3), s = standBy(p, this.camera.position, back), eye = 1.7;
+    this.lookFrom(s.x, s.z, s.bearing, lookDown(eye, back, this.ground!.heightAt(s.x, s.z) - p.y), eye, 55);
+  }
+  /** «Взять в руки» and back: by the eye when it stands by the thing; from afar the eye comes to it first */
+  private toHand(): void {
+    const p = this.things?.byId(this.thingOn);
+    if (!p) return;
+    if (this.things!.holding === p.thing.id || this.handAsk) { this.putThing(); return; }
+    if (this.nearThing(p)) this.things!.take(p.thing.id);
+    else { this.handAsk = p.thing.id; this.goToThing(p); }
+    this.drawThing();
+  }
+  private putThing(): void { this.things?.put(); this.handAsk = ''; this.drawThing(); }
+  private closeThing(): void {
+    this.things?.put(); this.handAsk = ''; this.thingOn = '';
+    const box = this.inspectBox;
+    if (box.dataset.kind === 'thing') { box.hidden = true; box.replaceChildren(); delete box.dataset.kind; }
+  }
+  /** The part of the picture free of the thing's card, for the hand: on a wide screen the card stands at the right, on a narrow
+   *  one at the foot. The page already turns the camera to the part its sheets leave free (`inset`): only what that leaves
+   *  uncounted is shifted here. */
+  private handFrame(): { w: number; h: number; x: number; y: number } {
+    const box = this.inspectBox, w = this.layer.clientWidth || 1, h = this.layer.clientHeight || 1;
+    if (box.hidden) return { w: 1, h: 1, x: 0, y: 0 };
+    const r = box.getBoundingClientRect(), inset = this.clean ? { left: 0, bottom: 0, right: 0 } : this.o.inset();
+    /* a card as wide as the screen lies at its foot; a narrower one stands at its side */
+    if (r.width > 0.8 * w) return { w: 1, h: Math.max(0.3, 1 - r.height / h), x: 0, y: Math.max(0, r.height - inset.bottom) / h };
+    return { w: Math.max(0.3, 1 - r.width / w), h: 1, x: -Math.max(0, r.width - (inset.right ?? 0)) / w, y: 0 };
+  }
+  /** once a frame: the hand's spring; the thing asked for rises when the eye has come to it; the walker stands still meanwhile */
+  private thingsFrame(dt: number): void {
+    const things = this.things!;
+    if (this.handAsk) {
+      const p = things.byId(this.handAsk);
+      if (!p || this.rig.mode !== 'walk') this.handAsk = '';
+      else if (this.nearThing(p)) { things.take(p.thing.id); this.handAsk = ''; this.drawThing(); }
+    }
+    this.camera.updateMatrixWorld();
+    const busy = things.update(dt);
+    if (busy !== this.handHolds) {
+      this.handHolds = busy;
+      this.walker?.freeze(busy);
+      this.layer.classList.toggle('cg-g-handling', busy);
+      if (!busy) this.drawThing();
+    }
+    /* the eye was taken elsewhere (a view from above, the film) with a thing up: it goes back to its place */
+    if (busy && things.holding && (!this.walkerOn || this.rig.mode !== 'walk')) this.putThing();
+  }
+  private drawThing(): void {
+    const p = this.things?.byId(this.thingOn), box = this.inspectBox;
+    if (!p) return;
+    const t = p.thing, up = this.things!.holding === t.id || this.handAsk === t.id, coarse = matchMedia('(pointer: coarse)').matches;
+    const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = ''): HTMLElementTagNameMap[K] => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+    box.hidden = false; box.dataset.kind = 'thing';
+    const x = el('button', 'cg-g-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Закрыть');
+    x.addEventListener('click', () => this.closeThing());
+    const acts = el('div', 'cg-g-views cg-g-thing-acts');
+    const hand = el('button', '', up ? (coarse ? 'Положить' : 'Положить · E') : (coarse ? 'В руки' : 'В руки · E'));
+    hand.type = 'button'; hand.setAttribute('aria-pressed', String(up));
+    hand.addEventListener('click', () => this.toHand());
+    acts.append(hand);
+    const nodes: HTMLElement[] = [x, el('p', 'cg-g-kick', tie(`Вещь поля · ${t.near}`)), el('h4', '', t.name), el('p', 'cg-g-thing-cap', tie(t.caption)), acts];
+    if (t.action) {
+      const use = el('button', '', p.state ? t.action.undo : t.action.label);
+      use.type = 'button'; use.setAttribute('aria-pressed', String(!!p.state));
+      use.addEventListener('click', () => { this.things!.use(t.id); this.drawThing(); });
+      acts.append(use);
+      if (p.state) nodes.push(el('p', 'cg-g-thing-done', tie(t.action.text)));
+    }
+    if (up) nodes.push(el('p', 'cg-g-thing-hint', coarse ? 'Поворачивайте вещь пальцем; щипок — ближе и дальше.' : 'Поворачивайте вещь мышью; колесо — ближе и дальше; E — положить.'));
+    if (t.detail) {
+      const more = el('details', 'cg-g-thing-more'), was = box.querySelector('.cg-g-thing-more') as HTMLDetailsElement | null;
+      more.append(el('summary', '', 'Подробнее'), el('p', '', tie(t.detail)));
+      if (was?.open) more.open = true;
+      nodes.push(more);
+    }
+    /* the editions, pages and marks of what it is and of where it lies, and what of it is ours: one touch away */
+    const src = el('p', 'cg-g-src');
+    src.append(sourceButton(this.o.ix, { about: t.name, provenance: [...t.provenance, ...t.placedBy], evidence: t.evidence, note: t.placed }));
+    nodes.push(src);
+    box.replaceChildren(...nodes);
+  }
   private standAt(p: THREE.Vector3): void {
     const c = this.camera.position;
     const bearing = (Math.atan2(p.x - c.x, -(p.z - c.z)) / D2R + 360) % 360;
@@ -2116,6 +2264,14 @@ export class FieldView {
     if (!typing && e.code === 'KeyF') {
       if (this.walkerOn) { this.walker!.toggleFly(); e.stopPropagation(); e.preventDefault(); return; }
       if (this.rig.mode === 'orbit' && !this.tactics && !this.shotPose && !this.film?.directing) { this.stand(); e.stopPropagation(); e.preventDefault(); return; }
+    }
+    /* a thing's card is open (F-4): E takes it up and puts it back, Esc puts it back and then closes the card; with it in the
+       hand the walker's keys wait */
+    if (!typing && this.thingOn) {
+      if (e.code === 'KeyE') { this.toHand(); e.stopPropagation(); e.preventDefault(); return; }
+      /* Esc puts the thing back and closes its card (the page's dock closes an engine's card by its own ×: ui/dock.ts) */
+      if (k === 'escape') { this.closeThing(); e.stopPropagation(); e.preventDefault(); return; }
+      if (this.things?.holding && EYE_CODES.includes(e.code)) { e.stopPropagation(); e.preventDefault(); return; }
     }
     /* the walker's keys (field3d/shared/eye.ts): steps, turns, Shift to run; in a flight Space and C for height */
     if (!typing && this.walkerOn && EYE_CODES.includes(e.code) && (e.code !== 'Space' || this.walker!.flying)) {
@@ -2155,12 +2311,23 @@ export class FieldView {
       this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       this.drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey || !!this.tactics, moved: 0 };
       this.hop = null;
-      if (this.walkerOn) this.tell('pad:pointerdown', e);
+      if (this.walkerOn && !this.things?.holding) this.tell('pad:pointerdown', e);
     });
     L.addEventListener('pointermove', (e) => {
       const d = this.drag;
       if (!d || !this.pointers.has(e.pointerId)) return;
       const was = this.pointers.get(e.pointerId)!;
+      if (this.things?.holding) {
+        /* a thing in the hand: a drag turns it; two fingers apart or together bring it nearer or farther (shared/hand.ts) */
+        if (this.pointers.size === 2) {
+          const other = [...this.pointers.entries()].find(([id]) => id !== e.pointerId)![1];
+          this.things.zoom(Math.hypot(was.x - other.x, was.y - other.y) / Math.max(1, Math.hypot(e.clientX - other.x, e.clientY - other.y)));
+        } else this.things.turn(e.clientX - was.x, e.clientY - was.y);
+        d.moved += Math.abs(e.clientX - was.x) + Math.abs(e.clientY - was.y);
+        d.x = e.clientX; d.y = e.clientY;
+        this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        return;
+      }
       if (this.walkerOn) {
         /* the walker's own hand: a drag looks about; two fingers walk, or bring the lens nearer (field3d/shared/eye.ts) */
         d.moved += Math.abs(e.clientX - was.x) + Math.abs(e.clientY - was.y) + (this.pointers.size > 1 ? 10 : 0);
@@ -2206,6 +2373,8 @@ export class FieldView {
       }
       this.drag = null;
       if (!d || d.moved >= 6 || e.type === 'pointercancel') return;
+      /* with a thing in the hand a touch on the picture is the hand's, not a step and not a look at a man */
+      if (this.things?.holding) return;
       if (this.bat.placing) {
         const hit = this.hit(e);
         if (hit) { this.bat.x = hit.x; this.bat.z = hit.z; this.bat.yaw = this.facing(hit.x, hit.z); if (this.bat.march >= 0) this.bat.march = this.drill; }
@@ -2244,6 +2413,8 @@ export class FieldView {
       e.stopPropagation();                       /* the film's scroll does not see a wheel over the ground */
       if ((e.target as Element).closest('.cg-g-card,.cg-g-pick,.cg-g-inspect,.cg-person-card')) return;
       e.preventDefault();
+      /* a thing in the hand: the wheel brings it nearer or farther */
+      if (this.things?.holding) { this.things.zoom(e.deltaY > 0 ? 1.08 : 0.926); return; }
       /* the walker's wheel, as in a 1:1 scene: the lens on foot, the height in a flight */
       if (this.walkerOn) { this.tell('pad:wheel', e); return; }
       this.hop = null;
@@ -2282,8 +2453,13 @@ export class FieldView {
   private inspect(e: MouseEvent): boolean {
     const r = this.layer.getBoundingClientRect(), ray = new THREE.Raycaster();
     ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), this.camera);
+    /* a thing lying on the ground under the touch (F-4): its card; nearer than a man behind it, it is the thing that is meant */
+    const lying = this.things?.at(ray.ray.origin, ray.ray.direction, this.walkerOn ? 45 : 160);
+    if (lying) { this.openThing(lying.thing.id); return true; }
     const card = this.army?.inspect(ray.ray.origin, ray.ray.direction, this.sec) ?? null, box = this.inspectBox;
-    if (!card && box.dataset.kind === 'city') return false;
+    /* a touch on the bare ground leaves a town's card and a thing's card where they are (one walks on with them open) */
+    if (!card && (box.dataset.kind === 'city' || box.dataset.kind === 'thing')) return false;
+    if (card && this.thingOn) this.closeThing();
     box.hidden = !card;
     box.replaceChildren();
     if (!card) return false;
@@ -2317,6 +2493,7 @@ export class FieldView {
       const q = [...b.hq].reverse().find((y) => y.who === id);
       if (q) this.picked = { kind: 'hq', who: q.who, place: q.place, placed: q.placed, prov: q.provenance };
     }
+    else if (kind === 'thing') { this.openThing(id); return; }
     this.ring();
     this.drawPick();
   }

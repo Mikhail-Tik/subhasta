@@ -64,9 +64,9 @@ export const CONTROLS: readonly Control[] = [
   { id: 'height', what: 'Высота в полёте', fine: 'пробел — выше, C — ниже; колесо — высота', coarse: '', codes: ['Space', 'KeyC'], where: PLACES, when: ['air'] },
   { id: 'lens', what: 'Объектив', fine: 'на земле колесо приближает и отдаляет', coarse: 'щипок двумя пальцами', codes: [], where: PLACES, when: ['foot'] },
 
-  /* ── things (field3d/room/index.ts) ── */
+  /* ── things (field3d/room/index.ts; on a ground — field3d/things.ts and the shared hand) ── */
   { id: 'hand', what: 'Взять в руки', fine: 'E или щелчок по золотой точке; вещь в руках поворачивается мышью, колесо — ближе',
-    coarse: 'коснитесь золотой точки; вещь в руках поворачивается пальцем, щипок — ближе', codes: ['KeyE'], where: ['scene'] },
+    coarse: 'коснитесь золотой точки; вещь в руках поворачивается пальцем, щипок — ближе', codes: ['KeyE'], where: ['scene', 'field'] },
 
   /* ── the battle's clock (field3d/view.ts, main.ts) ── */
   { id: 'clock', what: 'Время', fine: 'пробел — пуск и пауза; ×¼ … ×60 — скорость часов боя', coarse: '×¼ … ×60 — скорость часов боя',
@@ -76,8 +76,8 @@ export const CONTROLS: readonly Control[] = [
 
   /* ── the screen ── */
   { id: 'back', what: 'Назад',
-    fine: { globe: 'Esc — закрыть лист; из облёта — к фильму', field: 'Esc — закрыть лист', pilot: 'Esc — закрыть лист', scene: 'Esc — положить вещь, закрыть лист' },
-    coarse: { globe: '× — закрыть лист; «К фильму» — из облёта', field: '× — закрыть лист', pilot: '× — закрыть лист', scene: '× — положить вещь, закрыть лист' },
+    fine: { globe: 'Esc — закрыть лист; из облёта — к фильму', field: 'Esc — положить вещь, закрыть лист', pilot: 'Esc — закрыть лист', scene: 'Esc — положить вещь, закрыть лист' },
+    coarse: { globe: '× — закрыть лист; «К фильму» — из облёта', field: '× — положить вещь, закрыть лист', pilot: '× — закрыть лист', scene: '× — положить вещь, закрыть лист' },
     codes: ['Escape'], where: EVERYWHERE },
   { id: 'projector', what: 'Проектор', fine: 'H — крупно, для класса', coarse: 'кнопка «Проектор» — крупно, для класса', codes: ['KeyH'], where: ['globe', 'field'] },
 ];

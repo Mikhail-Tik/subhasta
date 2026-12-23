@@ -1,0 +1,191 @@
+/* field3d/things.ts — the things of a ground (the cartridge's `fieldThings`, schema 2.7): what lies on a field to be looked at,
+   taken up, turned and used (task F-4; the author's word of 23 Dec 2026: «вводим предметы поля в схему картриджа, начни с
+   Бородина. Предметы бери по источникам»).
+
+   A thing is a record of the cartridge, nothing here knows one by name: its shape is built by the engine's shapes
+   (field3d/room/props.ts — the same that build a scene's things, read only when a ground has things), it lies on the relief at
+   the record's place under the light of the hour, and in the hand it is the shared hand's (field3d/shared/hand.ts). What is
+   seen of a thing is a function of the record and of two states the viewer sets: taken up or not, used or not. */
+import * as THREE from 'three';
+import type { FieldThing } from '../types/chronoglobe';
+import { AIR_GLSL } from './common';
+import { SURFACE_GLSL } from './materials';
+import { createHand, measure, type Hand } from './shared/hand';
+
+export interface Placed {
+  thing: FieldThing;
+  mesh: THREE.Mesh;
+  /** where it lies on the ground (the ground's own metres) and the height of the land under it */
+  x: number; y: number; z: number;
+  /** its bounding radius, m */
+  size: number;
+  /** 0 as it lies, 1 with its action done (a bayonet fixed, a canister opened) */
+  state: number;
+}
+
+/** The thing a look falls on: the nearest of those whose middle the ray passes within a hand's breadth of — and a little more
+ *  with distance, so that a thing some way off is found by a finger as one at the feet is. −1: none within `reach`. */
+export function thingAt(list: readonly Pick<Placed, 'x' | 'y' | 'z' | 'size'>[], origin: { x: number; y: number; z: number }, dir: { x: number; y: number; z: number }, reach = 45): number {
+  let best = -1, bestD = Infinity;
+  for (let i = 0; i < list.length; i++) {
+    const t = list[i]!, cy = t.y + Math.min(0.25, t.size * 0.5);
+    const ox = t.x - origin.x, oy = cy - origin.y, oz = t.z - origin.z;
+    const along = ox * dir.x + oy * dir.y + oz * dir.z;
+    if (along <= 0 || along > reach) continue;
+    const off = Math.sqrt(Math.max(0, ox * ox + oy * oy + oz * oz - along * along));
+    if (off <= Math.max(0.35, t.size * 0.7) + along * 0.014 && along < bestD) { best = i; bestD = along; }
+  }
+  return best;
+}
+
+/** Where a man stands to look at a thing: `back` metres from it, on the side he comes from, turned to it. */
+export function standBy(thing: { x: number; z: number }, eye: { x: number; z: number }, back = 2): { x: number; z: number; bearing: number } {
+  let dx = eye.x - thing.x, dz = eye.z - thing.z;
+  const d = Math.hypot(dx, dz);
+  /* straight over it (or on it): he steps back to the south, as a map is read */
+  if (d < 0.05) { dx = 0; dz = 1; } else { dx /= d; dz /= d; }
+  const x = thing.x + dx * back, z = thing.z + dz * back;
+  return { x, z, bearing: ((Math.atan2(thing.x - x, -(thing.z - z)) * 180) / Math.PI + 360) % 360 };
+}
+
+/** How far down (degrees, negative) an eye `eye` metres over the land looks at a thing `back` metres off and `drop` metres lower. */
+export function lookDown(eye: number, back: number, drop = 0): number {
+  return -Math.min(70, Math.max(8, (Math.atan2(eye + drop, back) * 180) / Math.PI));
+}
+
+export interface ThingsOptions {
+  things: readonly FieldThing[];
+  scene: THREE.Scene;
+  camera: THREE.PerspectiveCamera;
+  /** the ground's light and air (the uniforms its works are drawn with) */
+  light: Record<string, THREE.IUniform>;
+  toLocal(lat: number, lng: number): { x: number; z: number };
+  heightAt(x: number, z: number): number;
+  exposure(): number;
+  /** the part of the picture free of the thing's card (field3d/shared/hand.ts) */
+  frame?(): { w: number; h: number; x: number; y: number };
+}
+
+/** The light of a thing lying on the ground: the ground's own — the sun and the sky of the hour, the shade of the relief, the air
+ *  between — as its works are lit (field3d/works.ts), on the thing's own turned faces; metal catches the sun; and near the eye a
+ *  thin gilt edge says that it can be taken up. */
+export function thingMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    uniforms: shared, side: THREE.DoubleSide,
+    vertexShader: /* glsl */ `attribute vec3 color; attribute float aKind; varying vec3 vC; varying vec3 vN; varying vec3 vW; varying float vK;
+      void main() { vC = color; vN = normalize(mat3(modelMatrix) * normal); vK = aKind; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uSun; uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uFog; uniform float uFogDensity; uniform vec3 uEye;
+      uniform sampler2D uShade; uniform float uShadeOn; uniform vec4 uHRect;
+      ${AIR_GLSL}
+      ${SURFACE_GLSL}
+      varying vec3 vC; varying vec3 vN; varying vec3 vW; varying float vK;
+      void main() {
+        vec3 n = normalize(vN), e = normalize(uEye - vW), c = vC * 1.25;
+        if (dot(n, e) < 0.0) n = -n;
+        float d = length(vW - uEye);
+        if (vK > 3.5) c *= 0.9 + 0.45 * pow(max(dot(n, normalize(uSun + e)), 0.0), 14.0);
+        float lit = 1.0;
+        if (uShadeOn > 0.5) { vec2 s = vec2(textureSize(uShade, 0)); lit = texture(uShade, ((vW.xz - uHRect.xy) / uHRect.zw + 0.5) / s).r; }
+        vec3 col = matt(c, n, vW, lit);
+        col += vec3(0.83, 0.69, 0.22) * 0.09 * pow(1.0 - max(dot(n, e), 0.0), 2.0) * (1.0 - smoothstep(12.0, 90.0, d));
+        gl_FragColor = vec4(inAir(col, vW, d), 1.0);
+      }`,
+  });
+}
+
+/** how far off (m) a thing is drawn: beyond it a musket is less than a pixel, and its draw call is not spent */
+const SEEN = 260;
+const KIND = { metal: 4, other: 3 } as const;
+
+export class FieldThings {
+  readonly list: Placed[] = [];
+  readonly group = new THREE.Group();
+  private readonly material: THREE.ShaderMaterial;
+  private readonly hand: Hand;
+  private shapes: Record<string, (state: number) => THREE.BufferGeometry> | null = null;
+  private dead = false;
+
+  constructor(private readonly o: ThingsOptions) {
+    this.group.name = 'Вещи поля';
+    this.material = thingMaterial(o.light);
+    this.hand = createHand({ scene: o.scene, camera: o.camera, exposure: o.exposure, ...(o.frame ? { frame: o.frame } : {}) });
+    o.scene.add(this.group);
+  }
+
+  /** The shapes are read (a part of the page that a ground without things never asks for) and the things laid on the land. */
+  async build(): Promise<void> {
+    if (!this.o.things.length) return;
+    const { SHAPES, FEEL } = await import('./room/props');
+    if (this.dead) return;
+    this.shapes = SHAPES;
+    for (const thing of this.o.things) {
+      const build = SHAPES[thing.shape];
+      if (!build) continue;
+      const q = this.o.toLocal(thing.at.lat, thing.at.lng), y = this.o.heightAt(q.x, q.z);
+      const mesh = new THREE.Mesh(this.dress(build(0), thing.feel ?? FEEL[thing.shape]), this.material);
+      mesh.position.set(q.x, y + 0.012, q.z);
+      mesh.rotation.y = ((thing.turn ?? 0) * Math.PI) / 180;
+      mesh.name = thing.id;
+      mesh.visible = false;
+      this.group.add(mesh);
+      this.list.push({ thing, mesh, x: q.x, y, z: q.z, size: measure(mesh.geometry).size, state: 0 });
+    }
+  }
+  /** a shape's geometry made fit for the ground's light: which of its faces are metal (they catch the sun) */
+  private dress(g: THREE.BufferGeometry, feel: string | undefined): THREE.BufferGeometry {
+    const n = g.getAttribute('position').count;
+    g.setAttribute('aKind', new THREE.Float32BufferAttribute(new Float32Array(n).fill(feel === 'metal' ? KIND.metal : KIND.other), 1));
+    return g;
+  }
+
+  byId(id: string): Placed | undefined { return this.list.find((p) => p.thing.id === id); }
+  /** the thing under a look, among those near enough to be seen */
+  at(origin: THREE.Vector3, dir: THREE.Vector3, reach = 45): Placed | null {
+    const i = thingAt(this.list, origin, dir, reach);
+    return i < 0 ? null : this.list[i]!;
+  }
+  /** the id of the thing in the hand ('' when none is up) */
+  get holding(): string { return this.hand.holding ? this.hand.held?.name ?? '' : ''; }
+  /** a thing is up, or on its way back to its place */
+  get busy(): boolean { return this.hand.held !== null; }
+
+  take(id: string): boolean {
+    const p = this.byId(id);
+    if (!p) return false;
+    this.hand.take({ mesh: p.mesh, ...measure(p.mesh.geometry) });
+    return true;
+  }
+  put(): void { this.hand.put(); }
+  turn(dx: number, dy: number): void { this.hand.turn(dx, dy); }
+  zoom(f: number): void { this.hand.zoom(f); }
+  /** «Применить»: the thing's action done, or undone; its shape is built anew in that state. Returns the state it now has. */
+  use(id: string): number {
+    const p = this.byId(id), build = p && this.shapes?.[p.thing.shape];
+    if (!p || !build || !p.thing.action) return 0;
+    p.state = p.state ? 0 : 1;
+    const was = p.mesh.geometry;
+    p.mesh.geometry = this.dress(build(p.state), p.thing.feel ?? (p.thing.shape.includes('shot') ? 'metal' : undefined));
+    was.dispose();
+    p.size = measure(p.mesh.geometry).size;
+    /* in the hand it stays in the hand, now measured anew (a musket with its bayonet is held a little farther) */
+    if (this.hand.held === p.mesh) this.hand.take({ mesh: p.mesh, ...measure(p.mesh.geometry) });
+    return p.state;
+  }
+
+  /** Once a frame, after the camera stands. True while a thing is in the hand or on its way. */
+  update(dt: number): boolean {
+    const c = this.o.camera.position, held = this.hand.held;
+    for (const p of this.list) p.mesh.visible = p.mesh === held || Math.hypot(p.x - c.x, p.y - c.y, p.z - c.z) < SEEN;
+    return this.hand.update(dt);
+  }
+
+  dispose(): void {
+    this.dead = true;
+    this.hand.dispose();
+    this.o.scene.remove(this.group);
+    for (const p of this.list) p.mesh.geometry.dispose();
+    this.material.dispose();
+    this.list.length = 0;
+  }
+}
