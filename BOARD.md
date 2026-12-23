@@ -1411,7 +1411,7 @@
   клавишу; над Москвой видны все метки входов, что попадают в кадр; подпись в дымке переносится, а не уходит за край.
 
 ### F-20 P1 Люди вдали: под открытым небом карточка фигуры открывается только с 16 метров (хвост F-10)
-- status: claimed
+- status: done · `88a4dc7` (сборка — `0a117dc`)
 - owner: codex-fable · 2026-12-23 UTC
 - branch: `codex-fable/F-20-people-far`
 - files: `field3d/room/who.ts`, `field3d/room/index.ts` (одна строка), `tests/who.test.ts`

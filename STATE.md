@@ -18,6 +18,18 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **F-20 (23 Dec 2026): a sweep of every place, and people far off (BOARD F-20; codex-fable).** `88a4dc7`, docs `0a117dc`.
+  **The sweep:** all 29 stops of the switcher opened one after another on `main` `49e8b34` at 1920×1080 (software drawing), each
+  checked for: the place ready and the haze gone; the way down ended; F up into a flight and down again; a figure found under
+  the pointer and its card (scenes); page errors. Result: 29 opened, 29 landed, the flight up and down in every ground and
+  scene (34 m in the open, the ceiling under a roof), no page error anywhere; a figure's card in 16 of the 19 scenes — and in
+  three (the Roman forum, Erebuni, the Belvedere garden) no one answered from where one arrives: the people stand 15–60 m off
+  over the square and a touch reached 16 m.
+  **The mend:** under the open sky a touch on a figure reaches 70 m (16 m under a roof, as before; a wall or the ground the
+  ray meets first still hides a figure), and a figure far off is a target no narrower than a little over half a degree to
+  each side (`room/who.ts` `HALF_ANGLE`), so a finger finds a man across a square. `tests/who.test.ts` +1. tsc, vitest 1284,
+  pack, walk clean (14 steps); in the Roman forum a group of three across the square answers from the place of arrival.
+  The sweep's script is not in the repository (a throwaway of this session); what it checked is listed above.
 - **v147 — 23 Dec 2026: Smolny 1917 — six cuts of hair in the crowd and nine things of the night after John Reed (B-42, B-43).** The crowd of the hall keeps one of six cuts by its place (the usual crop, a short crop, hair to the collar, a bald crown with a fringe, hair high over the brow, a woman's knot), grey more often on a bald crown, and some men a beard or a moustache; still one draw for the class. Nine new things, each with its page and the English original in its basis, from Reed's Ten Days that Shook the World (New York: Boni and Liveright, 1919; archive.org B-001-003-825, pages checked on the scans): a delegate's card raised at the vote on peace at 10:35 (p. 132), a rifle with its bayonet by a column (p. 139), the empty gilt frame behind the dais from which the Imperial portrait had been cut (p. 34), the refectory's tin cup of tea for five kopeks and the two-ruble dinner ticket (p. 33), Lenin's pamphlet and a stamp paid for small change (p. 59) on a long table of the parties' literature (p. 33), a bundle of newspapers (pp. 32–33), and the sign «Товарищи, для вашего-же здоровья, соблюдайте чистоту», printed in Russian in the book (p. 33). Every thing that was stays (the guards kept.json and floor.json carry the new ones; a scene may now hold ten things a space, and a thing on a wall or a stage may stand 7 m from where one walks). The commit message of f59fb287 names a tests/kept-things.json: it was dropped in the rebase for the guards already on main. Code 9937dd76, f59fb287, 30bd71a3; docs ec40dc7c.
 - **v146 (23 Dec 2026): ChronoGlobe — L-38, the gun and its limber near the eye** (codex-opus; code `dd24d009`, docs `faeeb5ed`). The wheel was two bands without
   sides, the trail one beam hanging in the air at the wrong slant, the barrel a grey pipe. The barrel now follows the package's table (Nilus: the
