@@ -1117,7 +1117,8 @@
 - status: claimed
 - owner: codex-opus · 2026-12-23 UTC
 - branch: `codex-opus/L-37-foot`
-- files: `chrono/src/field3d/geometry.ts`, `chrono/src/field3d/crowd.ts`, `chrono/src/field3d/persons.ts`, `chrono/src/field3d/scene.ts` (кто берёт те же ноги, руки и мундир), `chrono/tests/`
+- files: `chrono/src/field3d/geometry.ts`, `chrono/src/field3d/crowd.ts`, `chrono/src/field3d/persons.ts`, `chrono/src/field3d/scene.ts` (кто берёт те же ноги, руки и мундир), `chrono/src/field3d/shared/manform.ts` (новый: форма
+  человека), `chrono/src/field3d/shared/form.ts`, `chrono/src/field3d/shared/citizens.ts`, `chrono/src/field3d/life.ts` (те же лица у горожан), `chrono/tests/`
 - evidence: codex-opus, 23 дек: 5-я дивизия Компана и расчёты 27-й дивизии с пяти метров: перевязи — плоские бруски крестом перед грудью, не идут через плечо
   и по спине; кисть — эллипсоид без пальцев; гетра врезана в штанину рваным краем (`geometry.ts` `manTrunk`, `manArms`, `manLegs`). После L-36.
 - accept: перевязи, пояс и лацканы лежат на мундире и идут через плечо на спину; плечо, локоть и колено — форма, а не стык двух трубок; кисть держит ружьё;
