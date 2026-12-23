@@ -3999,5 +3999,50 @@
   "date": "",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "The king who fled Kassel when Chernyshev came."
+ },
+ {
+  "key": "brown-239972-schlacht-bei-brienne-1814",
+  "src": "brown:239972",
+  "for": [
+   "frame-la-rothiere-1814"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "The glorious battle of Brienne, 1 February 1814",
+   "ru": "Славная битва при Бриенне, 1 февраля 1814 года"
+  },
+  "date": "1814",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Friedrich Campe's plate of 1814 of the battle the Germans named after Brienne and the Russians after La Rothière: a burning village behind the lines."
+ },
+ {
+  "key": "brown-233795-field-marshal-bluecher",
+  "src": "brown:233795",
+  "for": [
+   "frame-la-rothiere-1814"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "Field Marshal Blücher",
+   "ru": "Фельдмаршал Блюхер"
+  },
+  "date": "1814",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "John Kay's etching of 1814 of Blücher, who led the attack on La Rothière shouting «Vorwärts Kinder! Paschol!»."
+ },
+ {
+  "key": "brown-231466-comte-michel-woronzow",
+  "src": "brown:231466",
+  "for": [
+   "frame-craonne-1814"
+  ],
+  "score": 3,
+  "cap": {
+   "en": "Lieutenant General Count Michel Woronzow, Aide-de-camp General of His Majesty the Emperor of Russia",
+   "ru": "Генерал-лейтенант граф Михаил Воронцов, генерал-адъютант императора всероссийского"
+  },
+  "date": "1817",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Vorontsov in Legros's stipple engraving after Isabey, three years after his 18,000 held the plateau of Craonne."
  }
 ]

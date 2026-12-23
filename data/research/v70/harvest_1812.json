@@ -6308,5 +6308,86 @@
     "ru": "Жером Наполеон, король Вестфалии"
    }
   }
+ },
+ {
+  "for": [
+   "frame-la-rothiere-1814"
+  ],
+  "pic": {
+   "key": "brown-239972-schlacht-bei-brienne-1814",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:239972/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Campe, Friedrich, 1777-1846 (artist)",
+   "year": 1814,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:239972/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1260,
+   "w0": 3000,
+   "h0": 2363,
+   "date": "1814",
+   "title": "glorreiche Schlacht bei Brienne, den in Februar 1814 ...",
+   "cap": {
+    "en": "The glorious battle of Brienne, 1 February 1814",
+    "ru": "Славная битва при Бриенне, 1 февраля 1814 года"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-la-rothiere-1814"
+  ],
+  "pic": {
+   "key": "brown-233795-field-marshal-bluecher",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:233795/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Kay, John, 1742-1826 (artist)",
+   "year": 1814,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:233795/full/full/0/default.jpg",
+   "w": 1243,
+   "h": 1600,
+   "w0": 2330,
+   "h0": 3000,
+   "date": "1814",
+   "title": "Field Marshal Blücher",
+   "cap": {
+    "en": "Field Marshal Blücher",
+    "ru": "Фельдмаршал Блюхер"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-craonne-1814"
+  ],
+  "pic": {
+   "key": "brown-231466-comte-michel-woronzow",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:231466/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Isabey, Jean-Baptiste, 1767-1855 (artist); Legros, Saveur, 1754-1834 (engraver)",
+   "year": 1817,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:231466/full/full/0/default.jpg",
+   "w": 1157,
+   "h": 1600,
+   "w0": 2169,
+   "h0": 3000,
+   "date": "1817",
+   "title": "Lieut. Général Comte Michel Woronzow",
+   "cap": {
+    "en": "Lieutenant General Count Michel Woronzow, Aide-de-camp General of His Majesty the Emperor of Russia",
+    "ru": "Генерал-лейтенант граф Михаил Воронцов, генерал-адъютант императора всероссийского"
+   }
+  }
  }
 ]

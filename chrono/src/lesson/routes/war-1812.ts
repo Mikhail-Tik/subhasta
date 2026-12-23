@@ -126,7 +126,7 @@ const synchrony: LessonRoute = {
     { id: 'moscow', title: 'Москва горит', at: { kind: 'film', chapter: 'moscow', beat: 2, date: '1812-09-14' },
       say: 'Как вести о пожаре доходят до Петербурга и до Европы? Сколько дней идёт письмо?',
       look: [{ kind: 'sheet', label: 'В это же время', sheet: 'sync' }, { kind: 'sheet', label: 'Связи', sheet: 'links' }] },
-    { id: 'paris', title: 'Русские в Париже', at: { kind: 'film', chapter: 'paris', beat: 3, date: '1814-03-31' },
+    { id: 'paris', title: 'Русские в Париже', at: { kind: 'film', chapter: 'paris', beat: 5, date: '1814-03-31' },
       say: 'От Москвы до Парижа — за полтора года. Проследите по «Связям», что к этому привело.',
       look: [{ kind: 'sheet', label: 'Связи', sheet: 'links' }, { kind: 'page', label: 'Александр I', ref: { kind: 'person', id: 'alexander-i' } }] },
   ],

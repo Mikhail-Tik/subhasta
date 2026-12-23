@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 300,
-  "open": 300,
+  "pictures": 303,
+  "open": 303,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 160
+  "original_at_least_2000px": 163
  },
  "pictures": [
   {
@@ -1558,6 +1558,27 @@
    "status": "open"
   },
   {
+   "key": "brown-231466-comte-michel-woronzow",
+   "file": "data/research/v35/pictures/brown-231466-comte-michel-woronzow.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-craonne-1814"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:231466/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:231466/full/full/0/default.jpg",
+   "title": "Lieut. Général Comte Michel Woronzow",
+   "author": "Isabey, Jean-Baptiste, 1767-1855 (artist); Legros, Saveur, 1754-1834 (engraver)",
+   "year": 1817,
+   "w0": 2169,
+   "h0": 3000,
+   "use": "website",
+   "w": 1157,
+   "h": 1600,
+   "kb": 256,
+   "status": "open"
+  },
+  {
    "key": "brown-231516-montmartre",
    "file": "data/research/v35/pictures/brown-231516-montmartre.jpg",
    "used": [
@@ -1860,6 +1881,27 @@
    "status": "open"
   },
   {
+   "key": "brown-233795-field-marshal-bluecher",
+   "file": "data/research/v35/pictures/brown-233795-field-marshal-bluecher.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-la-rothiere-1814"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:233795/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:233795/full/full/0/default.jpg",
+   "title": "Field Marshal Blücher",
+   "author": "Kay, John, 1742-1826 (artist)",
+   "year": 1814,
+   "w0": 2330,
+   "h0": 3000,
+   "use": "website",
+   "w": 1243,
+   "h": 1600,
+   "kb": 512,
+   "status": "open"
+  },
+  {
    "key": "brown-236139-einzug-der-kosaken-tettenborn",
    "file": "data/research/v35/pictures/brown-236139-einzug-der-kosaken-tettenborn.jpg",
    "used": [
@@ -2128,6 +2170,27 @@
    "w": 1600,
    "h": 1257,
    "kb": 445,
+   "status": "open"
+  },
+  {
+   "key": "brown-239972-schlacht-bei-brienne-1814",
+   "file": "data/research/v35/pictures/brown-239972-schlacht-bei-brienne-1814.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-la-rothiere-1814"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:239972/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:239972/full/full/0/default.jpg",
+   "title": "glorreiche Schlacht bei Brienne, den in Februar 1814 ...",
+   "author": "Campe, Friedrich, 1777-1846 (artist)",
+   "year": 1814,
+   "w0": 3000,
+   "h0": 2363,
+   "use": "website",
+   "w": 1600,
+   "h": 1260,
+   "kb": 457,
    "status": "open"
   },
   {

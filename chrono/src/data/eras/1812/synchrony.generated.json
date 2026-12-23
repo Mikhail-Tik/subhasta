@@ -10368,6 +10368,41 @@
   }
  },
  {
+  "id": "stock-exchange-hoax-1814",
+  "chapterId": "paris",
+  "date": {
+   "start": "1814-02-21",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Лондон: «офицер» из Дувра объявляет, что Бонапарт убит",
+  "context": "21 февраля 1814 года, Лондон. Ночью в Дувре на берег сходит «офицер» в алом с золотом, со звездой на груди, и сообщает о смерти Бонапарта. Бумаги на бирже взлетают в цене, но гонец к правительству так и не доезжает. Наполеон жив и воюет во Франции.",
+  "excerpt": {
+   "text": "Never, perhaps, was greater agitation produced in the metropolis by any foreign news, than was yesterday occasioned by a fraud of the most impudent and nefarious description. An express arrived from Dover… an officer, apparently of the French staff… announced in the most positive terms, the death of Buonaparte… The Stock-Exchange was instantly in a bustle.",
+   "lang": "en",
+   "speaker": "хроника «Annual Register»",
+   "translation": {
+    "text": "Пожалуй, никогда ещё иностранные известия не производили в столице такого волнения, какое вчера наделал обман самого наглого и гнусного рода. Из Дувра прибыл нарочный… офицер, по виду из французского штаба… самым решительным образом объявил о смерти Бонапарта… Биржа мгновенно пришла в движение.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "annual-register-1814",
+   "citationDetail": "Chronicle, February, запись под 22-м числом («yesterday» — 21 февраля): с. 19; о мнимом офицере в алом с золотом и о ночи с воскресенья на понедельник — там же, правый столбец, и с. 20; продано не меньше чем на полмиллиона — с. 19.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон, Фондовая биржа",
+   "coord": {
+    "lat": 51.5142,
+    "lng": -0.087
+   }
+  }
+ },
+ {
   "id": "napoleon-saint-dizier-partisans-1814",
   "chapterId": "paris",
   "date": {
