@@ -13,8 +13,13 @@
 
    Usage, after `npm run pack`:
      CHROME_PATH=/path/to/chromium node tools/smooth.mjs [--size 1920x1080 | --phone] [--out now.json] [--against before.json]
+   The WebGL calls that hold the page's thread on any GPU are timed one by one as well: sending pictures and buffers (upload,
+   buffer) and waiting for shader programs (shader). These are the steadiest numbers here: the frames are few in software
+   (seconds apart at 1920), so their p95 moves from run to run; --size 960x540 gives more of them.
+
    With --against it prints each path's change against an earlier run and exits with 1 where the code's p95 or its longest frame
-   grew by more than half (and by more than 8 ms): a guard, for any lane, that a change did not bring a new stutter. */
+   grew by more than half (and by more than 8 ms): a guard, for any lane, that a change did not bring a new stutter. Compare runs
+   at one size, on one machine, and run twice before believing a change in the frames. */
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -58,9 +63,23 @@ await page.addInitScript(() => {
     const t0 = performance.now();
     try { cb(ts); } finally { const f = frames.get(ts); const d = performance.now() - t0; if (f) f.code += d; else frames.set(ts, { ts, code: d }); }
   });
+  /* the WebGL calls that can hold the page's thread on any GPU: sending a picture or a buffer, and waiting for a shader program
+     (its status read, its log, its uniforms: the first read waits until the driver has linked it) */
+  const calls = [];
+  const KIND = { texImage2D: 'upload', texSubImage2D: 'upload', texImage3D: 'upload', texSubImage3D: 'upload', compressedTexImage2D: 'upload',
+    bufferData: 'buffer', bufferSubData: 'buffer', getProgramParameter: 'shader', getProgramInfoLog: 'shader', getShaderParameter: 'shader',
+    getShaderInfoLog: 'shader', getUniformLocation: 'shader', getActiveUniform: 'shader', linkProgram: 'shader', compileShader: 'shader' };
+  for (const C of [window.WebGLRenderingContext, window.WebGL2RenderingContext]) {
+    if (!C) continue;
+    for (const [m, kind] of Object.entries(KIND)) {
+      const f = C.prototype[m];
+      if (typeof f !== 'function') continue;
+      C.prototype[m] = function (...a) { const t0 = performance.now(); try { return f.apply(this, a); } finally { const d = performance.now() - t0; if (d > 0.05) calls.push([t0, kind, d]); } };
+    }
+  }
   window.__smooth = {
-    mark() { frames.clear(); longs.length = 0; return performance.now(); },
-    read(from) { return { frames: [...frames.values()].filter((f) => f.ts >= from).sort((a, b) => a.ts - b.ts), longs: longs.filter((l) => l[0] >= from) }; },
+    mark() { frames.clear(); longs.length = 0; calls.length = 0; return performance.now(); },
+    read(from) { return { frames: [...frames.values()].filter((f) => f.ts >= from).sort((a, b) => a.ts - b.ts), longs: longs.filter((l) => l[0] >= from), calls: calls.filter((c) => c[0] >= from) }; },
   };
   try { new PerformanceObserver((l) => { for (const e of l.getEntries()) longs.push([e.startTime, e.duration]); }).observe({ type: 'longtask', buffered: true }); } catch { /* none here */ }
 });
@@ -82,18 +101,22 @@ const path = async (name, fn) => {
   let error = '';
   try { await fn(); } catch (e) { error = String(e).split('\n')[0].slice(0, 160); }
   if (cdp) printProfile((await cdp.send('Profiler.stop')).profile);
-  const { frames, longs } = await page.evaluate((f) => window.__smooth.read(f), from);
+  const { frames, longs, calls } = await page.evaluate((f) => window.__smooth.read(f), from);
+  const gl = {};
+  for (const [, kind, d] of calls) { const k = (gl[kind] ??= { n: 0, ms: 0, max: 0 }); k.n++; k.ms += d; k.max = Math.max(k.max, d); }
+  for (const k of Object.values(gl)) { k.ms = r1(k.ms); k.max = r1(k.max); }
   const gaps = frames.slice(1).map((f, i) => f.ts - frames[i].ts), code = frames.map((f) => f.code);
   const worst = [...frames].sort((a, b) => b.code - a.code).slice(0, 3).map((f) => `${r1(f.code)} ms at +${((f.ts - from) / 1000).toFixed(1)} s`);
   const r = {
     seconds: r1((Date.now() - t0) / 1000), frames: frames.length,
     gap: { p50: r1(q(gaps, 0.5)), p95: r1(q(gaps, 0.95)), p99: r1(q(gaps, 0.99)), max: r1(Math.max(0, ...gaps)), over33: gaps.filter((g) => g > 33.4).length, over50: gaps.filter((g) => g > 50).length },
     code: { p50: r1(q(code, 0.5)), p95: r1(q(code, 0.95)), p99: r1(q(code, 0.99)), max: r1(Math.max(0, ...code)), over16: code.filter((c) => c > 16.7).length, over50: code.filter((c) => c > 50).length },
-    long: { n: longs.length, max: r1(Math.max(0, ...longs.map((l) => l[1]))) }, worst, error,
+    long: { n: longs.length, max: r1(Math.max(0, ...longs.map((l) => l[1]))) }, gl, worst, error,
   };
   results[name] = r;
   console.log(`${name.padEnd(34)} ${String(r.frames).padStart(5)} frames  gap p50 ${r.gap.p50} p95 ${r.gap.p95} p99 ${r.gap.p99} max ${r.gap.max} (>33: ${r.gap.over33}, >50: ${r.gap.over50})`);
   console.log(`${''.padEnd(34)}  code p50 ${r.code.p50} p95 ${r.code.p95} p99 ${r.code.p99} max ${r.code.max} (>16.7: ${r.code.over16}, >50: ${r.code.over50})  long tasks ${r.long.n}, longest ${r.long.max} ms${error ? '  ERROR ' + error : ''}`);
+  console.log(`${''.padEnd(34)}  GL waits: ${['upload', 'buffer', 'shader'].map((k) => `${k} ${gl[k]?.ms ?? 0} ms (${gl[k]?.n ?? 0} calls, longest ${gl[k]?.max ?? 0})`).join('; ')}`);
   console.log(`${''.padEnd(34)}  worst frames: ${worst.join(', ')}`);
 };
 /** where the main thread's time went: self time by function (its file and line), and the callers' total for the heaviest */
@@ -191,7 +214,8 @@ if (against) {
   for (const [k, r] of Object.entries(results)) {
     const w = was[k]; if (!w) continue;
     const grew = (a, b) => b > a * 1.5 && b - a > 8;
-    console.log(`${k.padEnd(34)} p95 ${w.code.p95} → ${r.code.p95}   longest ${w.code.max} → ${r.code.max}   gap p95 ${w.gap.p95} → ${r.gap.p95}`);
+    const up = (x) => `${x.gl?.upload?.ms ?? 0}/${x.gl?.upload?.max ?? 0}`, sh = (x) => `${x.gl?.shader?.ms ?? 0}/${x.gl?.shader?.max ?? 0}`;
+    console.log(`${k.padEnd(34)} p95 ${w.code.p95} → ${r.code.p95}   longest ${w.code.max} → ${r.code.max}   upload ${up(w)} → ${up(r)}   shader ${sh(w)} → ${sh(r)}`);
     if (grew(w.code.p95, r.code.p95) || grew(w.code.max, r.code.max)) worse.push(k);
   }
   if (worse.length) { console.log('\nnew stutter on: ' + worse.join(', ')); process.exitCode = 1; }
