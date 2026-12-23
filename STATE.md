@@ -18,6 +18,18 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **U-8, U-9 (23 Dec 2026): ready lesson routes for the revolution film, and the lesson checked in its 1:1 scenes (BOARD lane
+  U; Claude, thread «Режим урока»).** Merge `f2058aed`, docs `fffdba24`. `lesson/routes/revolution-1917.ts`, registered for the
+  cartridge `revolution-1917`: «Путь к революции: от «Капитала» до СССР» (13 stops, 45 min: the reading room, the first translation,
+  1 March 1881, Khodynka at dawn, 9 January at the Narva Gate, the Manifesto of 17 October, the First Duma, the bread line of
+  23 February, Pskov, the Finland Station, the Winter Palace at 2 a.m., the Smolny, the fates of 1924), «Революция глазами трёх
+  людей: Николай II, Ленин, Керенский» (10, 35 min), «В это же время: мир вокруг русской революции» (7, 25 min: the Commune, Port
+  Arthur, Portsmouth, August 1914, Wilson, Brest, the USSR). Lines are questions and tasks, the notes say where the answer is
+  (a thing's card, a scene's caption); the Ipatiev house is one stop of one route, the evening of 14 July, a question on evidence
+  and memory. `lesson-routes` now runs for every cartridge with routes. U-9: in the browser, in the revolution cartridge, the
+  lesson held the world, came to a recorded view in another space of the scene and put the detail's thing in hand in 10 of its
+  1:1 scenes; nothing needed fixing. U-10 (a route across 1789–1917 from the 1812 film) not made: no sourced «led to» link from
+  1814 to 1825 in the cartridge, and the author asked (23 Dec) that links not be forced — each event stands on its own too.
 
 ### 23 Dec 2026 — lane R: a 1:1 scene for every chapter of the revolution film; rule of three 32/32 (589ae147…d59f6051, docs 9b985a53)
 - Eight more 1:1 scenes, each also a secondary door in the 1812 film: `portsmouth-1905` (the signing, 15:47; Korostovetz's diary, The Sun), `winter-palace-1914` (the war manifesto in the Nicholas Hall, by the official account of 1914; Paléologue says St George's Hall), `tauride-february-1917` (the Duma Committee and the Soviet in one palace, near midnight of 27 Feb), `zurich-1917` (Spiegelgasse 14, the news, 15 March), `sealed-train-1917` (the carriage at a Berlin stop; Krupskaya, Platten, Zweig marked as literature), `constituent-1918` (4:40 a.m., «караул устал»), `brest-1918` (28 Jan (10 Feb), «ни мира, ни войны»; the stenograms of 1920), `sukharevka-1922` (NEP market, money in millions; the chervonets only in the Vector). Bundle «Путь к революции» in date order, 21 scenes.
