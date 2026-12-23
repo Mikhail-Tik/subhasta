@@ -1671,7 +1671,12 @@
   с основанием); на Бородине — снаряжение пехотинца по B-47; прежние вещи на месте (`tests/schema-27.test.ts`).
 
 ### F-25 P1 Вещь поля в остановке урока и в ссылке: прочитать и поставить (каркас для U-5)
-- status: claimed
+- status: done · `87bd2d2` (сборка — `7014bbc`)
+- note: **для полосы U (U-5) и для находок (D-36).** Поле (то, что отдаёт `ground()`): записать — `ground.thing` (`null` или
+  `{ id, hand, used }`), прийти — `ground.showThing(state)` (`false`, если такой вещи на этой земле нет; `null` — положить и
+  закрыть); в адрес или файл — `thingCode(state)` и обратно `thingFrom(code)` (`field3d/things.ts`). Спросить можно с первого
+  кадра земли: состояние ставится, когда вещи разложены и глаз встал. Вместе с видом (`ground.sight`, F-21) остановка
+  записывает и «где стоим», и «что в руках».
 - owner: codex-fable · 2026-12-23 UTC
 - branch: `codex-fable/F-25-thing-state`
 - files: `chrono/src/field3d/view.ts` (общий), `chrono/src/field3d/things.ts`, `chrono/tests/things.test.ts`

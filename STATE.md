@@ -18,6 +18,18 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **F-25 (23 Dec 2026): a thing's state — a ground gives the open thing's state and goes to a recorded one (BOARD F-25;
+  codex-fable; for a lesson's stops, U-5, and for links to a thing).** `87bd2d2`, docs `7014bbc`. `ground.thing` — which thing's card
+  is open, whether it is in the hand, whether its action is done (null: none). `ground.showThing(state)` — the card opens, the
+  eye comes to the thing by the commanded view's curve, the action is done or undone, the thing rises when the eye has come;
+  `null` puts it back and closes the card; false when this ground has no such thing. Asked before the things are laid (a
+  stop at the ground's first frame) it is done when they are; when another flight takes the eye first (the ground's opening),
+  the eye is sent again once it stands — three times at most, never against the viewer's own hand. `thingCode` / `thingFrom`
+  (`field3d/things.ts`): the state as a short string («borodino-musket-1808,h,u»), the same after a way through it.
+  `tests/things.test.ts` (+3, 14 in all). tsc, vitest 1463, pack, walk clean. In a browser: asked at the page's first
+  moment on Borodino, the musket ends in the hand with its bayonet fixed; a second state moves the eye to the canister and
+  opens it; `null` closes the card; no page errors. With `sight` (F-21, F-22) a stop records both where one stands and what
+  one holds.
 - **v163 (23 Dec 2026): ChronoGlobe — L-47, bare trees of the 1:1 scenes** (codex-opus; code `cb0d7235`, docs `7f5b1fc8`).
   In Mikhailovskoe in November the birches carried dark balls at the ends of their boughs and the lime walk was bundles of thick poles (Pskov's birches
   in March 1917 too). `nature.ts`, `bareTree`: a leader, limbs one above another filling the outline the leaves had, sprays of fine twigs and hanging
