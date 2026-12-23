@@ -467,12 +467,42 @@
   "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы, орфография осовременена."
  },
  {
+  "id": "mikhailovsky-danilevsky-1840-1",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "А. И. Михайловский-Данилевский",
+  "title": "Описание Отечественной войны 1812 года, по высочайшему повелению сочиненное генерал-лейтенантом Михайловским-Данилевским. Ч. 1. 2-е изд. СПб., 1840",
+  "year": 1840,
+  "url": "https://archive.org/details/opisanieotechestvennojvojny1812godapovy65",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. Номера страниц в распознанном тексте Internet Archive не совпадают с напечатанными; в записи — напечатанные колонтитулы."
+ },
+ {
+  "id": "mikhailovsky-danilevsky-1840-2",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "А. И. Михайловский-Данилевский",
+  "title": "Описание Отечественной войны 1812 года, по высочайшему повелению сочиненное генерал-лейтенантом Михайловским-Данилевским. Ч. 2. 2-е изд. СПб.: Типография Штаба Отдельного корпуса внутренней стражи, 1840",
+  "year": 1840,
+  "url": "https://archive.org/details/opisanieotechestvennojvojny1812godapovy10",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. Номера страниц в распознанном тексте Internet Archive не совпадают с напечатанными; в записи — напечатанные колонтитулы."
+ },
+ {
   "id": "mikhailovsky-danilevsky-1840-3",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "А. И. Михайловский-Данилевский",
   "title": "Описание Отечественной войны 1812 года, по высочайшему повелению сочиненное генерал-лейтенантом Михайловским-Данилевским. Ч. 3. СПб.: Военная типография, 1840",
   "year": 1840,
   "url": "https://archive.org/details/opisanieotechestvennojvojny1812godapovy97",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. Номера страниц в распознанном тексте Internet Archive не совпадают с напечатанными; в записи — напечатанные колонтитулы."
+ },
+ {
+  "id": "mikhailovsky-danilevsky-1840-4",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "А. И. Михайловский-Данилевский",
+  "title": "Описание Отечественной войны 1812 года, по высочайшему повелению сочиненное генерал-лейтенантом Михайловским-Данилевским. Ч. 4. СПб., 1840",
+  "year": 1840,
+  "url": "https://archive.org/details/opisanieotechestvennojvojny1812godapovy46",
   "host": "facsimile",
   "note": "Постраничная копия в Internet Archive. Номера страниц в распознанном тексте Internet Archive не совпадают с напечатанными; в записи — напечатанные колонтитулы."
  },
