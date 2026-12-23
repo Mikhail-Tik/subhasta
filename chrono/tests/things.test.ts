@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { lookDown, standBy, thingAt } from '../src/field3d/things';
+import { lookDown, standBy, thingAt, thingCode, thingFrom } from '../src/field3d/things';
 import { controlsOf, meaning } from '../src/field3d/shared/keys';
 
 const src = (file: string): string => readFileSync(join(__dirname, '..', 'src', file), 'utf8');
@@ -84,5 +84,30 @@ describe('the field view and its things', () => {
     expect(controlsOf('field', false).map(([what]) => what)).toContain('Взять в руки');
     expect(controlsOf('field', true).map(([what]) => what)).toContain('Взять в руки');
     expect(view).toMatch(/if \(e\.code === 'KeyE'\) \{ this\.toHand\(\);/);
+  });
+});
+
+describe('a thing\'s state for a lesson\'s stop and a link (F-25)', () => {
+  it('goes into a short string and comes back the same', () => {
+    for (const s of [{ id: 'borodino-musket-1808', hand: false, used: false }, { id: 'borodino-musket-1808', hand: true, used: false }, { id: 'borodino-canister', hand: false, used: true }, { id: 'moscow-sabre-klingenthal', hand: true, used: true }]) {
+      expect(thingFrom(thingCode(s))).toEqual(s);
+    }
+    expect(thingCode({ id: 'borodino-musket-1808', hand: true, used: true })).toBe('borodino-musket-1808,h,u');
+    expect(thingFrom('borodino-canister,u,h')).toEqual({ id: 'borodino-canister', hand: true, used: true });
+  });
+  it('what is not a state is not read as one', () => {
+    for (const bad of ['', ',h', 'Musket', 'a b', 'borodino-musket-1808,x', 'borodino-musket-1808,h,h', 'borodino-musket-1808,h,u,h', '<script>']) expect(thingFrom(bad), bad).toBeNull();
+  });
+  it('the ground gives the open thing\'s state and goes to a recorded one — also when asked before the things are laid', () => {
+    const view = src('field3d/view.ts');
+    expect(view).toMatch(/get thing\(\): ThingState \| null \{/);
+    expect(view).toMatch(/showThing\(s: ThingState \| null\): boolean \{[\s\S]{0,700}this\.openThing\(s\.id\);[\s\S]{0,200}this\.things!\.use\(s\.id\);[\s\S]{0,200}this\.toHand\(\);/);
+    expect(view).toMatch(/if \(known\) this\.thingWant = \{ \.\.\.s \};/);
+    expect(view).toMatch(/const want = this\.thingWant; this\.thingWant = null; if \(want\) this\.showThing\(want\);/);
+    /* another flight may take the eye first (the ground's opening): the eye is sent again when it stands, three times at most,
+       and never against the viewer's own hand */
+    expect(view).toMatch(/else if \(this\.stoodFor > 0\.7\) \{ this\.thingTries\+\+; this\.goToThing\(p\); \}/);
+    expect(view).toMatch(/this\.thingTries >= 3\) this\.thingGo = '';/);
+    expect(view).toMatch(/this\.thingGo = '';\s+\/\* the viewer's own hand on the picture/);
   });
 });

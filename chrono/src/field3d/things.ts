@@ -53,6 +53,17 @@ export function lookDown(eye: number, back: number, drop = 0): number {
   return -Math.min(70, Math.max(8, (Math.atan2(eye + drop, back) * 180) / Math.PI));
 }
 
+/** A thing's state as a ground gives and takes it (a lesson's stop, a link): which thing's card is open, whether the thing is in
+ *  the hand, whether its action is done. */
+export interface ThingState { id: string; hand: boolean; used: boolean }
+/** The state as a short string for an address or a file, and back: «borodino-musket-1808», «…,h», «…,u», «…,h,u». */
+export function thingCode(s: ThingState): string { return [s.id, ...(s.hand ? ['h'] : []), ...(s.used ? ['u'] : [])].join(','); }
+export function thingFrom(code: string): ThingState | null {
+  const [id, ...flags] = code.split(',');
+  if (!id || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || flags.length > 2 || flags.some((f) => f !== 'h' && f !== 'u') || new Set(flags).size !== flags.length) return null;
+  return { id, hand: flags.includes('h'), used: flags.includes('u') };
+}
+
 export interface ThingsOptions {
   things: readonly FieldThing[];
   scene: THREE.Scene;
