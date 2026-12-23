@@ -49,7 +49,7 @@ function figure(kind: 'man' | 'woman' | 'soldier' | 'monk'): THREE.InstancedBuff
   const b = new Builder(), soldier = kind === 'soldier';
   if (kind === 'woman' || kind === 'monk') skirtShoes(b);
   else manLegs(b, 'near');
-  manTrunk(b, 'near', soldier ? PLAIN : CIVIL, { pack: soldier });
+  manTrunk(b, 'near', soldier ? PLAIN : CIVIL, { pack: soldier, belts: soldier });
   manArms(b, 'near');
   manHead(b, 'hero');
   if (kind === 'woman') {

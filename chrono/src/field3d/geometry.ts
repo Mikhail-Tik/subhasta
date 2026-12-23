@@ -463,7 +463,7 @@ const strap = (n: number): Spot[][] => {
 
 /** The coat and the kit on it: trunk, collar, breast (lapels where the plate draws them), tails, epaulettes; the two cross belts over the
  *  shoulders with the cartridge box and the bayonet, the knapsack on its straps with the greatcoat rolled over it. */
-export function manTrunk(b: Builder, detail: Detail, cut: Cut = PLAIN, opts: { pack?: boolean; officer?: boolean } = {}): void {
+export function manTrunk(b: Builder, detail: Detail, cut: Cut = PLAIN, opts: { pack?: boolean; officer?: boolean; belts?: boolean } = {}): void {
   const near = detail !== 'far', hero = detail === 'hero', officer = !!opts.officer;
   if (!near) {
     b.lathe([[0.84, 0.165, 0.115], [1.12, 0.165, 0.118], [1.38, 0.2, 0.112], [1.46, 0.1, 0.07]], 0, B.torso, P.coat, 5);
@@ -491,7 +491,7 @@ export function manTrunk(b: Builder, detail: Detail, cut: Cut = PLAIN, opts: { p
     for (const dx of [0, 0.035]) b.cap([-0.15 - dx, 0.96, 0.02 + dx], [-0.17 - dx, 0.7, 0.03 + dx], 0.014, 0.024, B.root, P.sash, 6, 1);
     b.cap([-0.18, 0.92, -0.03], [-0.23, 0.2, 0.2], 0.017, 0.011, B.root, P.boots, hero ? 7 : 5, 1, [1, 0.6]);
     if (hero) b.cap([-0.229, 0.22, 0.195], [-0.233, 0.15, 0.213], 0.013, 0.008, B.root, P.metal, 6, 1, [1, 0.6]);
-  } else {
+  } else if (opts.belts !== false) {
     /* the cross belts, the cartridge box's from the left shoulder, the bayonet's from the right: each lies on the coat all the way round */
     b.sheet(sling(MAN, [-0.088, 1.42, 0], [0.155, 0.93, 0], 0.056, hero ? 16 : 10, cut.lapels ? 0.0125 : 0.008), B.torso, P.belts);
     b.sheet(sling(MAN, [0.088, 1.42, 0], [-0.155, 0.93, 0], 0.056, hero ? 16 : 10, cut.lapels ? 0.0165 : 0.012), B.torso, P.belts);
