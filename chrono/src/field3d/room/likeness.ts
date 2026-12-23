@@ -678,6 +678,16 @@ export const LIKENESSES: readonly Likeness[] = [
     basis: 'По Шульгину: «сухой, маленький, бритый, с лицом, как бывает у куплетистов скверных шантанов». Черты — реконструкция по этим словам.',
     sources: [{ kind: 'words', text: `${SHUL}, с. 119`, url: SHUL_URL, grade: 'S' }],
   },
+  /* Brest-Litovsk, 1918 (lane R's scene): the delegations at the table */
+  {
+    id: 'czernin', name: 'граф О. Чернин', born: 1872, seen: 1918, died: 1932, height: 1.86, stout: 0.1,
+    /* a lean face, a long straight nose, a full moustache hanging over the lip, the chin shaven and firm; short hair going grey */
+    face: { wide: 0.95, long: 1.07, jaw: 1.02, chin: 0.3, noseLen: 1.12, hook: 0.15, noseW: 0.95, lips: 0.85, mouth: 0.98, eyeSize: 0.96, lid: 0.45, browH: 0, browThick: 1, forehead: 0.6, cheek: 0.35 },
+    hair: { colour: 0x5a5048, grey: 0.4, temple: 0.35, volume: 0.25, part: 0.6 },
+    moustache: { k: 1.15, thick: 1.2, droop: 0.45 },
+    basis: 'По снимку Bain News Service (1917, Библиотека Конгресса): худое лицо, длинный прямой нос, густые усы над губой, бритый твёрдый подбородок.',
+    sources: [{ kind: 'photo', text: 'Count Czernin, 1917; Bain News Service; Library of Congress, LC-B2- 4187-2 [P&P] (no known restrictions)', url: 'https://www.loc.gov/item/2014704413/', grade: 'S' }],
+  },
   /* the Tauride Palace, 27 April 1906: the album of the First Duma's members (Moscow: Sytin, 1906) printed a photograph of each */
   {
     id: 'korolenko', name: 'В. Г. Короленко', born: 1853, seen: 1906, died: 1921, height: 1.72, stout: 0.35,
