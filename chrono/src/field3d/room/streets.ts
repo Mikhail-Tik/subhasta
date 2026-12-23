@@ -230,18 +230,20 @@ export const CLUTTER: Record<Clutter, () => THREE.BufferGeometry> = {
     return k.done();
   },
   chandelier() {
-    /* 2.16: an electric chandelier of the early 20th century hung from the ceiling (its foot at y = 0, set at its height by the
-       scene): a gilt bowl, the rod to the ceiling, two rings on curved arms, lamps in small cups lit at night, steady (they do not
-       flicker like a flame) */
-    const k = new Kit(), GILT = 0xb8923e, LAMP = 0xfff1d0;
-    k.lathe([[0, 0], [0.12, 0.02], [0.3, 0.14], [0.36, 0.26], [0.3, 0.32], [0, 0.32]], GILT, [0, 0, 0], 0, 14);
-    k.stick([0, 0.3, 0], [0, 3.2, 0], 0.03, 0.03, GILT, 6);
-    for (const [r, y, n] of [[0.95, 0.5, 14], [0.6, 1.05, 9]] as const) {
-      k.ring(r, 0.025, GILT, [0, y, 0], [H, 0, 0]);
+    /* 2.16, B-43: an electric chandelier of the early 20th century hung from the ceiling (its foot at y = 0, set at its height by the
+       scene): a bowl and arms in white glaze, as Reed saw those of the Smolny hall — «glazed-white chandeliers holding hundreds of
+       ornate electric bulbs» (Ten Days that Shook the World, 1919, p. 34) — a brass rod to the ceiling, three rings of lamps in small
+       cups lit at night, steady (they do not flicker like a flame) */
+    const k = new Kit(), GLAZE = 0xece8de, BRASS = 0xb8923e, LAMP = 0xfff1d0;
+    k.lathe([[0, 0], [0.12, 0.02], [0.3, 0.14], [0.36, 0.26], [0.3, 0.32], [0, 0.32]], GLAZE, [0, 0, 0], 0, 14);
+    k.ring(0.33, 0.018, BRASS, [0, 0.27, 0], [H, 0, 0]);
+    k.stick([0, 0.3, 0], [0, 3.2, 0], 0.03, 0.03, BRASS, 6);
+    for (const [r, y, n] of [[1.25, 0.24, 20], [0.95, 0.5, 14], [0.6, 1.05, 9]] as const) {
+      k.ring(r, 0.025, GLAZE, [0, y, 0], [H, 0, 0]);
       for (let i = 0; i < n; i++) {
-        const a = (i / n) * TAU + (r < 0.7 ? 0.2 : 0), x = Math.cos(a) * r, z = Math.sin(a) * r;
-        if (i % 2 === 0) k.stick([0, y + 0.25, 0], [x * 0.55, y + 0.12, z * 0.55], 0.014, 0.014, GILT, 4).stick([x * 0.55, y + 0.12, z * 0.55], [x, y, z], 0.014, 0.014, GILT, 4);
-        k.cyl(0.03, 0.045, 0.05, GILT, [x, y + 0.03, z], undefined, 6);
+        const a = (i / n) * TAU + (r < 0.7 ? 0.2 : r > 1.1 ? 0.1 : 0), x = Math.cos(a) * r, z = Math.sin(a) * r;
+        if (i % 2 === 0) k.stick([0, y + 0.25, 0], [x * 0.55, y + 0.12, z * 0.55], 0.014, 0.014, GLAZE, 4).stick([x * 0.55, y + 0.12, z * 0.55], [x, y, z], 0.014, 0.014, GLAZE, 4);
+        k.cyl(0.03, 0.045, 0.05, GLAZE, [x, y + 0.03, z], undefined, 6);
         k.put(new THREE.IcosahedronGeometry(0.045, 1).scale(1, 1.25, 1), LAMP, [x, y + 0.1, z], undefined, 1);
       }
     }
