@@ -2486,7 +2486,8 @@
 - accept: тест зелёный на `main`; убранный из сцены предмет красит его; tsc, vitest зелёные.
 
 ### D-31 P0 `main` красный: с глобуса пропали три находки (сторож `kept.test.ts`)
-- status: claimed
+- status: done · `4fcfdaa9` (сборка `cc126704`): три находки снова на глобусе, три новые остаются (85); `main` зелёный
+- note: генератор `tools/gen_finds_1812.py` теперь держит каждую находку, которую уже писал; лимит главы — только для новых
 - owner: Claude · поток «Скорость и код» · 2026-12-23 UTC
 - branch: `claude/D-31-finds`
 - files: `docs/img/relief/field/1812-finds.json` и его генератор (полоса C); опись `chrono/tests/kept.json` не трогать

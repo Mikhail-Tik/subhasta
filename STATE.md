@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v144 — 23 Dec 2026: three finds back on the globe** (claude-code; D-31; code 4fcfdaa9, docs cc126704). The guard of D-30 caught `main` red: C-18 had pushed three finds off the globe (the Kulm bulletin of 1813, Paris on 19 March 1814, New Orleans in 1815), because `tools/gen_finds_1812.py` gives each lesser chapter one find and earlier new voices took the place. They are back, the three of C-18 stay (85 finds), and the generator now keeps every find it has ever written: a chapter's limit counts only new ones. `kept.test.ts` green, tests 1283.
 - **23 Dec 2026: ChronoGlobe — schema 2.6 on the author's word, rule one «ничего не убираем», the scene's stamp (board C-18, C-19,
   lane «Тексты, источники и права», Claude).** The 1807 infantry tesak is its own weapon kind (`sidearm`) and stands on the shelf
   (ГВСМЗ catalogue 2015, V; its description shorter, the rest of the catalogue's words in its citation). A chapter's header writes an
