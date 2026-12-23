@@ -18,6 +18,18 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **F-26 (23 Dec 2026): the five new scenes of the revolution checked in the frame; a scene that stands alone is given the way on
+  (BOARD F-26; codex-fable).** `7fb945af`, docs `69e40e3a`. **The check** (a browser at 1920×1080; the table is in BOARD F-26): «Отречение
+  во Пскове», «Хлебный хвост», «Финляндский вокзал», «Зимний дворец: Малая столовая», «Дом особого назначения» — each is entered
+  from the globe through the haze by the arrival's curve, walked, flown over (to the ceiling indoors, +32 m out of doors), its
+  view recorded and come back to (`sight` / `see`), a figure answers «Кто это» with a source, its things come into the hand; no
+  page errors, 64–99 draw calls. The scenes', people's and portraits' files (lanes R and P) were not touched.
+  **The one thing missing, fixed in the frame:** a scene with no place of its year within 30 km had no «куда идти дальше» —
+  Pskov, and in 1812 Tarutino and Maloyaroslavets. `neighboursOf` (`field3d/shared/doors.ts`) now gives such a scene the two
+  nearest stops of its own year at whatever distance, marked `far`: a mark on the horizon in the true direction («Финляндский
+  вокзал · 265 км»), a line in the list, then headed «Куда идти дальше». A scene in a town keeps its neighbours; a scene with
+  no other place of its year (the Ipatiev house, 1918) has none. Ten kilometres and more are told in whole kilometres.
+  `tests/doors.test.ts` (+5, 16 in all). tsc, vitest 1612, pack, walk clean.
 - **v170 — 23 Dec 2026: the relief round Sävar** (claude-code; D-37; code effb1b77, docs bc27fb4f). The places are in `data/globe/places-epoch.json`; `tools/globe_fine.py --levels 5,6 --missing` cut 15 tiles of level 5 and 9 of level 6 round them.
 - **v169 (23 Dec 2026): ChronoGlobe — L-48, the shores of the 1:1 scenes** (codex-opus; code `6cdab169`, docs `7a4e5282`).
   The rivers were canals drawn along a ruler and sand, grass and earth met in straight lines with square corners. New `field3d/room/shore.ts`: banks
