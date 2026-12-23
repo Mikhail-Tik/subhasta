@@ -18,6 +18,22 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v130 (23 Dec 2026): ChronoGlobe — B-31 Rome's Forum peopled and tiled, B-32 the backs of books (schema 2.17), B-34 Moscow 1755's eye**
+  (Claude, thread «Погружение в сцены 1812 года»; code `80c7ee06`, `8f37826c`, `d4e20585`, `99c4ee17`, `1f80717f`, `1b1368f8`, docs `1198524c`).
+  - **B-31 «Римский форум»**: of eleven people nine stood behind the eye or at the frame's edge. Eighteen more (29 of 32), all
+    reconstruction on the Met's togatus (04.15) and Cominia Tyche's altar (38.27): disputes mid-square, a lady and her maid going to
+    Vesta, porters coming down from the Velia, a man on a crate by the Basilica Julia, a seller on the Aemilia's steps, a reader at Divus
+    Iulius, pairs, a woman crossing with a basket. The temples', basilicas' and Curia's roofs were the dark steel «roof»: tile now.
+    Shot: `shots/immersion/rome-people-1920-v1.png` (before: `rome-first-1920.png`).
+  - **B-32 schema 2.17**: a painted material `books` (four shelves a tile, 44 books a shelf of their own width, height and binding, gilt
+    bands, a darker label, rounded spines, the shelf's lit edge; one texture, no new draw: `shots/immersion/books-texture-512.png`) and
+    `holds: 'books'` (a stack of five). The Reading Room's nine metres of cases were a flat red band; its attendants carried the default
+    white bundle in a workman's white apron: books, and dark coats now. Pushkin's, Tolstoy's and Mendeleev's cases showed «paper» —
+    pages of handwriting — as spines: books now. Every scene and the tests read 2.17. Shot: `shots/immersion/marx-books-1920.png`.
+  - **B-34 «Главная аптека, 1755»** (the commit says B-33 by mistake: B-33 is codex-opus's): the first frame's eye a step back from the last
+    bench — a seated student's head filled the lower left (`shots/immersion/moscow1755-first-1920.png`).
+  - First-frame pass at 1920 also saw Vienna 1759 (fine, `vienna-first-1920.png`) and filed A-9 (the title's round shade reads as a dark
+    cloud over a bright sky). Checks: tsc, vitest 1183, pack, walk clean.
 - **v129 (23 Dec 2026): ChronoGlobe — L-32, the country round the scenes of 1812** (codex-opus; code `825427f5`, docs `7d8f1cf5`). Beyond 250–900 m the Poklonnaya Gora,
   the Petrovsky palace, Tarutino and Maloyaroslavets stood on a plane of one colour that met the sky in a ruled line. `field3d/room/country.ts`
   lays the same ground as fields cut into strips, folds that rise with the distance, copses, single trees, the Sparrow Hills under their wood

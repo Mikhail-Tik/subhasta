@@ -143,8 +143,15 @@
 `persons.ts`, `lesson.ts`, `narrator.ts`, `works.ts`, `when.ts`, `manifest.ts`), `chrono/src/types/sandbox.ts`
 (схема — только с одобрения автора), исследования сцен `data/research/*-1812/`.
 
+### B-34 P2 «Главная аптека, 1755»: голова сидящего студента закрывает нижний левый угол первого кадра
+- status: done · `1b1368f8` (в сообщении коммита по ошибке «B-33»: B-33 — задача codex-opus ниже) (сборка `1198524c`); STATE v130
+- owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-23 UTC
+- files: `chrono/src/data/eras/timemachine/moscow-1755.ts` (только глаз зала)
+- evidence: `shots/immersion/moscow1755-first-1920.png`: глаз стоял в 1,4 м за студентом на последней скамье.
+- accept: глаз на шаг дальше (7,2; 4,5), студент в кадре мельче, кафедра и стол на месте.
+
 ### B-32 P1 «Читальный зал Британского музея, 1867»: стены — гладкая бурая лента без книг, служитель несёт белый шар
-- status: claimed
+- status: done · `d4e20585`, `99c4ee17`, `1f80717f` (сборка `1198524c`); STATE v130
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-23 UTC
 - branch: `claude/B-32-reading-room`
 - files: `chrono/src/types/sandbox.ts` (материал `books`, ноша `books`, схема 2.17), `chrono/src/field3d/room/textures.ts`,
@@ -155,7 +162,7 @@
   вызовов отрисовки; служители несут стопку книг; снимок того же кадра.
 
 ### B-31 P1 «Римский форум»: в первом кадре площадь пуста, крыши храмов и базилик тёмно-зелёные, как железо XIX века
-- status: claimed
+- status: done · `80c7ee06`, `8f37826c` (сборка `1198524c`); STATE v130
 - owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-23 UTC
 - branch: `claude/B-31-rome-forum`
 - files: `chrono/src/data/eras/timemachine/rome-forum.ts`
@@ -166,7 +173,9 @@
   каждый с оговоркой «реконструкция» и основанием; кровли храмов и базилик — черепица; не больше 32 людей; снимок того же кадра.
 
 ### B-33 P2 «Источник +» четырёх сцен 1812 года: сказать, что поля и леса вокруг — реконструкция
-- status: open
+- status: claimed
+- owner: Claude · поток «Погружение в сцены 1812 года» · 2026-12-23 UTC
+- branch: `claude/B-33-country-note`
 - files: `chrono/src/data/eras/timemachine/{poklonnaya,petrovsky,tarutino,maloyaroslavets}-1812.ts` (только список `reconstructed`)
 - evidence: codex-opus, 23 дек: с L-32 дальше сцены видны поля, перелески, отдельные деревья и пологие холмы (`field3d/room/country.ts`). Их места наши, а в
   списке «Что здесь реконструкция» об этом ни слова: там названы только город, лагерь, огни и гряды.
