@@ -196,7 +196,7 @@ function A_TOP(): number { return 23.2 + 1.4; }
 export const bloodySunday1905: RoomScene = {
   schemaVersion: '2.17',
   id: 'bloody-sunday-1905',
-  place: 'Петроград',
+  place: 'Петербург',
   title: 'Кровавое воскресенье: у Нарвских ворот',
   year: 1905,
   date: '1905-01-22',

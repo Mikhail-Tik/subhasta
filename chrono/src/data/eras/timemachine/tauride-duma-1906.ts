@@ -322,7 +322,7 @@ const DEP = 'Лицо не изображено; одежда — по опис�
 export const taurideDuma1906: RoomScene = {
   schemaVersion: '2.17',
   id: 'tauride-duma-1906',
-  place: 'Петроград',
+  place: 'Петербург',
   title: 'Таврический дворец: первая Дума',
   year: 1906,
   date: '1906-05-10',
