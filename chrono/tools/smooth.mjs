@@ -1,0 +1,177 @@
+/* Smoothness (D-42): how evenly the page draws on every path a viewer takes — the globe spun and zoomed, the scenes of the film one
+   after another, the film playing, the flight from the globe to a battle's plan, its ground at 1:1 walked and flown, a 1:1 scene
+   entered, walked and flown, and back to the globe.
+
+   For each path: the frames' spacing (p50, p95, p99, the longest; how many over 33 and 50 ms), the page's own code in each frame
+   (every requestAnimationFrame callback of one frame summed: the scene's update and the WebGL calls it makes, the drawing aside),
+   the main thread's long tasks, and the worst frames by the code's time, so a hitch (a shader compiled, a texture sent, a tile
+   baked, a collection) can be named.
+
+   Here the browser draws in software (SwiftShader, no GPU): the frames' spacing is mostly the CPU rasterising, so its absolute
+   numbers are rough and say little about a real screen. The code's time per frame and its spikes do carry over — they are the
+   page's own work on the main thread — and so does every comparison between two builds on the same machine. Read it that way.
+
+   Usage, after `npm run pack`:
+     CHROME_PATH=/path/to/chromium node tools/smooth.mjs [--size 1920x1080 | --phone] [--out now.json] [--against before.json]
+   With --against it prints each path's change against an earlier run and exits with 1 where the code's p95 or its longest frame
+   grew by more than half (and by more than 8 ms): a guard, for any lane, that a change did not bring a new stutter. */
+import { createServer } from 'node:http';
+import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { dirname, extname, join, normalize, sep } from 'node:path';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const docs = join(here, '..', '..', 'docs');
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.mp4': 'audio/mp4', '.txt': 'text/plain; charset=utf-8' };
+
+const server = createServer((req, res) => {
+  const rel = normalize(decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname)).replace(/^[/\\]+/, '');
+  let file = join(docs, rel);
+  if (file !== docs && !file.startsWith(docs + sep)) { res.writeHead(403).end(); return; }
+  if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
+  if (!existsSync(file)) { res.writeHead(404).end(); return; }
+  res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' });
+  createReadStream(file).pipe(res);
+}).listen(0, '127.0.0.1');
+await new Promise((r) => server.once('listening', r));
+const origin = `http://127.0.0.1:${server.address().port}`;
+const url = `${origin}/chrono/index.html`;
+
+const arg = (k, d) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : d);
+const phone = process.argv.includes('--phone');
+const size = (phone ? '390x844' : arg('--size', '1920x1080')).split('x').map(Number);
+const out = arg('--out', ''), against = arg('--against', '');
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+const flags = ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--no-sandbox'];
+const browser = await chromium.launch({ ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), args: flags });
+const page = await browser.newPage(phone
+  ? { viewport: { width: size[0], height: size[1] }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }
+  : { viewport: { width: size[0], height: size[1] } });
+page.setDefaultTimeout(240000);
+/* every animation frame: its time (the callbacks' shared timestamp) and the code its callbacks ran; and the long tasks */
+await page.addInitScript(() => {
+  const frames = new Map(), longs = [];
+  const raf = window.requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = (cb) => raf((ts) => {
+    const t0 = performance.now();
+    try { cb(ts); } finally { const f = frames.get(ts); const d = performance.now() - t0; if (f) f.code += d; else frames.set(ts, { ts, code: d }); }
+  });
+  window.__smooth = {
+    mark() { frames.clear(); longs.length = 0; return performance.now(); },
+    read(from) { return { frames: [...frames.values()].filter((f) => f.ts >= from).sort((a, b) => a.ts - b.ts), longs: longs.filter((l) => l[0] >= from) }; },
+  };
+  try { new PerformanceObserver((l) => { for (const e of l.getEntries()) longs.push([e.startTime, e.duration]); }).observe({ type: 'longtask', buffered: true }); } catch { /* none here */ }
+});
+const problems = [];
+page.on('pageerror', (e) => problems.push(`page error: ${String(e).slice(0, 200)}`));
+const until = (fn, a) => page.waitForFunction(fn, a ?? null);
+const settle = (ms = 1500) => page.waitForTimeout(ms);
+const toGlobe = async () => { await page.evaluate(() => { const c = window.__chrono; if (c.ground()) c.leaveField(); location.hash = '#' + c.ix.chapters[0].id; }); await settle(3000); };
+
+const q = (xs, p) => { if (!xs.length) return 0; const s = [...xs].sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.floor(p * (s.length - 1) + 0.5))]; };
+const r1 = (x) => Math.round(x * 10) / 10;
+const results = {};
+/** One path: what `fn` does, timed from its start to its end. */
+const path = async (name, fn) => {
+  const from = await page.evaluate(() => window.__smooth.mark());
+  const t0 = Date.now();
+  let error = '';
+  try { await fn(); } catch (e) { error = String(e).split('\n')[0].slice(0, 160); }
+  const { frames, longs } = await page.evaluate((f) => window.__smooth.read(f), from);
+  const gaps = frames.slice(1).map((f, i) => f.ts - frames[i].ts), code = frames.map((f) => f.code);
+  const worst = [...frames].sort((a, b) => b.code - a.code).slice(0, 3).map((f) => `${r1(f.code)} ms at +${((f.ts - from) / 1000).toFixed(1)} s`);
+  const r = {
+    seconds: r1((Date.now() - t0) / 1000), frames: frames.length,
+    gap: { p50: r1(q(gaps, 0.5)), p95: r1(q(gaps, 0.95)), p99: r1(q(gaps, 0.99)), max: r1(Math.max(0, ...gaps)), over33: gaps.filter((g) => g > 33.4).length, over50: gaps.filter((g) => g > 50).length },
+    code: { p50: r1(q(code, 0.5)), p95: r1(q(code, 0.95)), p99: r1(q(code, 0.99)), max: r1(Math.max(0, ...code)), over16: code.filter((c) => c > 16.7).length, over50: code.filter((c) => c > 50).length },
+    long: { n: longs.length, max: r1(Math.max(0, ...longs.map((l) => l[1]))) }, worst, error,
+  };
+  results[name] = r;
+  console.log(`${name.padEnd(34)} ${String(r.frames).padStart(5)} frames  gap p50 ${r.gap.p50} p95 ${r.gap.p95} p99 ${r.gap.p99} max ${r.gap.max} (>33: ${r.gap.over33}, >50: ${r.gap.over50})`);
+  console.log(`${''.padEnd(34)}  code p50 ${r.code.p50} p95 ${r.code.p95} p99 ${r.code.p99} max ${r.code.max} (>16.7: ${r.code.over16}, >50: ${r.code.over50})  long tasks ${r.long.n}, longest ${r.long.max} ms${error ? '  ERROR ' + error : ''}`);
+  console.log(`${''.padEnd(34)}  worst frames: ${worst.join(', ')}`);
+};
+const mid = [size[0] / 2, size[1] / 2];
+const drag = async (dx, dy, steps, ms) => {
+  if (phone) {
+    const cdp = await page.context().newCDPSession(page);
+    const pt = (x, y) => [{ x, y }];
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: pt(mid[0], mid[1]) });
+    for (let i = 1; i <= steps; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: pt(mid[0] + dx * i / steps, mid[1] + dy * i / steps) }); await page.waitForTimeout(ms / steps); }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    return;
+  }
+  await page.mouse.move(mid[0], mid[1]); await page.mouse.down();
+  for (let i = 1; i <= steps; i++) { await page.mouse.move(mid[0] + dx * i / steps, mid[1] + dy * i / steps); await page.waitForTimeout(ms / steps); }
+  await page.mouse.up();
+};
+
+await page.goto(url, { waitUntil: 'load' });
+await until(() => !!window.__chrono?.firstFrame);
+await settle(8000);   // the first screen's parts and the globe's relief, read after the first frame, come in
+console.log(`smoothness at ${size.join('×')}${phone ? ' (phone, 3× pixels, touch)' : ''}; the browser draws in software here`);
+await path('globe, still', () => settle(4000));
+await path('globe, spun', async () => { await drag(size[0] * 0.3, 0, 30, 3000); await drag(-size[0] * 0.3, size[1] * 0.05, 30, 3000); await settle(800); });
+await path('globe, zoomed in and out', async () => {
+  if (phone) { await page.evaluate(() => window.__chrono.seek(0.5)); await settle(3000); return; }
+  await page.mouse.move(mid[0], mid[1]);
+  for (let i = 0; i < 12; i++) { await page.mouse.wheel(0, -240); await page.waitForTimeout(180); }
+  await settle(1200);
+  for (let i = 0; i < 12; i++) { await page.mouse.wheel(0, 240); await page.waitForTimeout(180); }
+  await settle(1200);
+});
+await path('scene to scene (six steps)', async () => {
+  await page.evaluate(() => window.__chrono.seek(0.1)); await settle(1500);
+  for (let i = 0; i < 6; i++) { await page.evaluate(() => window.__chrono.clock.step(1)); await settle(1800); }
+});
+await path('the film plays', async () => {
+  await page.mouse.move(mid[0], mid[1]);
+  await page.evaluate(() => window.__chrono.seek(0.3)); await settle(1000);
+  await page.evaluate(() => window.__chrono.clock.play()); await settle(10000); await page.evaluate(() => window.__chrono.clock.pause?.());
+});
+await path('globe to Borodino’s plan', async () => {
+  await page.evaluate(() => window.__chrono.field('borodino'));
+  await until(() => !!document.querySelector('.cg-in-field')); await settle(3000);
+});
+await path('Borodino’s ground at 1:1: in', async () => {
+  await page.evaluate(() => window.__chrono.openGround(true));
+  await until(() => !!document.querySelector('.cg-g-ready')); await settle(3000);
+});
+await path('Borodino’s ground: walked and flown', async () => {
+  await page.mouse.move(mid[0], mid[1]);
+  await page.keyboard.down('KeyW'); await settle(3000); await page.keyboard.up('KeyW');
+  await drag(size[0] * 0.15, 0, 20, 1500);
+  await page.keyboard.press('KeyF'); await settle(1000);
+  await page.keyboard.down('KeyW'); await settle(3000); await page.keyboard.up('KeyW');
+  await page.keyboard.press('KeyF'); await settle(1000);
+});
+await path('back to the globe', () => toGlobe());
+await path('a 1:1 scene (Lomonosov’s laboratory): in', async () => {
+  await page.evaluate(() => { location.hash = '#ground-lomonosov-lab-1752'; });
+  await until(() => Number(document.querySelector('.rm-host canvas')?.dataset.frame || 0) > 5); await settle(2000);
+});
+await path('the 1:1 scene: walked and flown', async () => {
+  await page.mouse.move(mid[0], mid[1]);
+  await page.keyboard.down('KeyW'); await settle(2500); await page.keyboard.up('KeyW');
+  await drag(size[0] * 0.15, 0, 20, 1500);
+  await page.keyboard.press('KeyF'); await settle(2500); await page.keyboard.press('KeyF'); await settle(800);
+});
+await path('back to the globe again', async () => { await toGlobe(); await until(() => !document.querySelector('.rm-host')); });
+if (problems.length) console.log('page errors:\n  ' + problems.slice(0, 5).join('\n  '));
+await browser.close(); server.close();
+
+const { writeFileSync, readFileSync } = await import('node:fs');
+if (out) writeFileSync(out, JSON.stringify({ size, phone, results }, null, 1));
+if (against) {
+  const was = JSON.parse(readFileSync(against, 'utf8')).results, worse = [];
+  console.log('\nagainst ' + against + ' (code per frame, ms: p95 then the longest)');
+  for (const [k, r] of Object.entries(results)) {
+    const w = was[k]; if (!w) continue;
+    const grew = (a, b) => b > a * 1.5 && b - a > 8;
+    console.log(`${k.padEnd(34)} p95 ${w.code.p95} → ${r.code.p95}   longest ${w.code.max} → ${r.code.max}   gap p95 ${w.gap.p95} → ${r.gap.p95}`);
+    if (grew(w.code.p95, r.code.p95) || grew(w.code.max, r.code.max)) worse.push(k);
+  }
+  if (worse.length) { console.log('\nnew stutter on: ' + worse.join(', ')); process.exitCode = 1; }
+}
