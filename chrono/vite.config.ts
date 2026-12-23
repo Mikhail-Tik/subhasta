@@ -141,7 +141,11 @@ export default defineConfig({
           /* …the scenes of the epoch on show (1789–1815, by the year in the file's name: Fili, Poklonnaya, the Petrovsky Palace,
              Kronstadt, and the next ones of 1812) in a part of their own, so opening one reads ≈ 120 KB, not every era's 480 */
           { name: 'timescenes-1812', test: /src[\\/]data[\\/]eras[\\/]timemachine[\\/](?!index)[^\\/]*-(1789|179\d|180\d|181[0-5])\.ts$/ },
-          { name: 'timescenes', test: /src[\\/]data[\\/]eras[\\/]timemachine[\\/](?!index)(?![^\\/]*-(1789|179\d|180\d|181[0-5])\.ts$)/ },
+          /* …the scenes of the revolution's road (1867–1916) and of the revolution itself (1917–1922), each period a part: one part
+             for every scene but 1812's outgrew its 1000 KB once the revolution had its scenes (D-43) */
+          { name: 'timescenes-1905', test: /src[\\/]data[\\/]eras[\\/]timemachine[\\/](?!index)[^\\/]*-(186[7-9]|18[7-9]\d|190\d|191[0-6])\.ts$/ },
+          { name: 'timescenes-1917', test: /src[\\/]data[\\/]eras[\\/]timemachine[\\/](?!index)[^\\/]*-(191[7-9]|192[0-2])\.ts$/ },
+          { name: 'timescenes', test: /src[\\/]data[\\/]eras[\\/]timemachine[\\/](?!index)(?![^\\/]*-(1789|179\d|180\d|181[0-5]|186[7-9]|18[7-9]\d|19[01]\d|192[0-2])\.ts$)/ },
           /* the small parts read after the first frame (contents, finds, links, pauses, tactics, the scene card, the line of sight, the
              field on the globe, «same day»): one part and one stylesheet instead of fourteen files and four (the preview's file limit) */
           { name: 'parts', test: /src[\\/](ui[\\/](contents|finds|links|pause|tactics|scene)\.ts|ui[\\/]styles[\\/](finds|links|tactics|scene)\.css|core[\\/](finds|links|pauses|fieldpauses|battle|tactics)\.ts|globe[\\/](field|findmarks|tactics)\.ts|field3d[\\/]sight\.ts|data[\\/]eras[\\/]europe[\\/]sameday\.ts)$/ }] },
