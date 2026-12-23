@@ -373,16 +373,108 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
           for (const [u, v, w] of [[a, p, a1], [c, q, c1]] as const) { m.tri(u, v, w, rgb, stone ? 3 : 1); m.tri(w, v, u, rgb, stone ? 3 : 1); }
         }
       } else if (b.poly && b.poly.length >= 3) {
-        /* a hall on the plan's own footprint: plastered walls, an iron roof gathered to the middle */
-        const n = b.poly.length;
-        let cx = 0, cz = 0;
-        for (const q of b.poly) { cx += q.x / n; cz += q.z / n; }
-        const top = V(cx, y0 + b.h * 1.22, cz), wall: [number, number, number] = b.kind === 'rows' ? WHITE : [0.87, 0.8, 0.62];
+        /* a hall on the plan's own footprint (the outline is the sheet's, what stands on it reconstruction: the plan gives no façade
+           and no height). Where the outline is wide enough, wings round a closed court: plastered walls with a row of windows to
+           each storey outside and in, a white cornice, an iron roof from the outer eaves up to a ridge over the wings' middle and
+           down to the court, an arch through the middle of the shortest side; a triangle keeps a round hall under a dome in the
+           corner opposite that side (the Senate's, as its building stands to this day). Where the outline is narrow, one long body
+           under a hipped roof (the Arsenal's strip, as the sheet draws it). */
+        const P = b.poly, n = P.length, H = b.h, wall: [number, number, number] = b.kind === 'rows' ? WHITE : [0.87, 0.8, 0.62];
+        const both = (p0: THREE.Vector3, p1: THREE.Vector3, p2: THREE.Vector3, p3: THREE.Vector3, rgb: [number, number, number], k: number): void => { m.quad(p0, p1, p2, p3, rgb, k); m.quad(p3, p2, p1, p0, rgb, k); };
+        let area2 = 0;
+        for (let i = 0; i < n; i++) { const a = P[i]!, c2 = P[(i + 1) % n]!; area2 += a.x * c2.z - c2.x * a.z; }
+        const sg = area2 >= 0 ? 1 : -1;
+        /* the inward unit normal of the edge from a to c */
+        const inward = (a: { x: number; z: number }, c2: { x: number; z: number }): { x: number; z: number } => { const L = Math.hypot(c2.x - a.x, c2.z - a.z) || 1; return { x: (-sg * (c2.z - a.z)) / L, z: (sg * (c2.x - a.x)) / L }; };
+        /* the outline moved in by t: each corner along its mitre */
+        const inset = (t: number): { x: number; z: number }[] => P.map((p, i) => {
+          const n1 = inward(P[(i + n - 1) % n]!, p), n2 = inward(p, P[(i + 1) % n]!), k = t / (1 + n1.x * n2.x + n1.z * n2.z);
+          return { x: p.x + (n1.x + n2.x) * k, z: p.z + (n1.z + n2.z) * k };
+        });
+        let width = Infinity, short = 0;
         for (let i = 0; i < n; i++) {
-          const a = b.poly[i]!, c2 = b.poly[(i + 1) % n]!;
-          const A0 = V(a.x, y0, a.z), B0 = V(c2.x, y0, c2.z), A1 = V(a.x, y0 + b.h, a.z), B1 = V(c2.x, y0 + b.h, c2.z);
-          m.quad(B0, A0, A1, B1, wall, 3); m.quad(A0, B0, B1, A1, wall, 3);
-          m.tri(A1, B1, top, IRON, 4); m.tri(B1, A1, top, IRON, 4);
+          const a = P[i]!, c2 = P[(i + 1) % n]!, q = inward(a, c2);
+          let far = 0;
+          for (const v of P) far = Math.max(far, (v.x - a.x) * q.x + (v.z - a.z) * q.z);
+          width = Math.min(width, far);
+          if (Math.hypot(c2.x - a.x, c2.z - a.z) < Math.hypot(P[(short + 1) % n]!.x - P[short]!.x, P[(short + 1) % n]!.z - P[short]!.z)) short = i;
+        }
+        const foot = (p: { x: number; z: number }): number => Math.min(y0, g.heightAt(p.x, p.z) - 0.6);
+        const top = y0 + H;
+        /* a wall from a to c with its face to (ox, oz): plaster, the cornice, a row of windows to each storey (one every ≈ 4.2 m, a
+           scheme); `gap` keeps the ground storeys clear over an arch */
+        const facade = (a: { x: number; z: number }, c2: { x: number; z: number }, ox: number, oz: number, gap = 0): void => {
+          both(V(a.x, foot(a), a.z), V(c2.x, foot(c2), c2.z), V(c2.x, top, c2.z), V(a.x, top, a.z), wall, 3);
+          const L = Math.hypot(c2.x - a.x, c2.z - a.z), ux = (c2.x - a.x) / L, uz = (c2.z - a.z) / L;
+          const Q = (u: number, h: number, o: number): THREE.Vector3 => V(a.x + ux * u + ox * o, y0 + h, a.z + uz * u + oz * o);
+          both(Q(0, H - 0.7, 0.18), Q(L, H - 0.7, 0.18), Q(L, H, 0.18), Q(0, H, 0.18), WHITE, 3);
+          both(Q(0, H - 0.7, 0.18), Q(L, H - 0.7, 0.18), Q(L, H - 0.7, 0), Q(0, H - 0.7, 0), WHITE, 3);
+          if (L < 9) return;
+          const storeys = Math.max(1, Math.floor(H / 5)), nw = Math.floor((L - 6) / 4.2);
+          for (let i = 0; i < nw; i++) for (let st = 0; st < storeys; st++) {
+            const u = 3 + (i + 0.5) * ((L - 6) / nw), h0 = 1.6 + st * 5 + (H - 0.7 - storeys * 5) / 2, h1 = h0 + 2.6;
+            if (gap && st < 2 && Math.abs(u - L / 2) < gap) continue;
+            both(Q(u - 0.85, h0 - 0.2, 0.06), Q(u + 0.85, h0 - 0.2, 0.06), Q(u + 0.85, h1 + 0.25, 0.06), Q(u - 0.85, h1 + 0.25, 0.06), WHITE, 3);
+            both(Q(u - 0.6, h0, 0.09), Q(u + 0.6, h0, 0.09), Q(u + 0.6, h1, 0.09), Q(u - 0.6, h1, 0.09), [0.1, 0.11, 0.13], 4);
+          }
+        };
+        /* an arch through a wing at the middle of the wall from a to c: a dark opening with a white ring, on the face (ox, oz) */
+        const arch = (a: { x: number; z: number }, c2: { x: number; z: number }, ox: number, oz: number, w: number, h: number): void => {
+          const L = Math.hypot(c2.x - a.x, c2.z - a.z), ux = (c2.x - a.x) / L, uz = (c2.z - a.z) / L, mid = L / 2, r = w / 2;
+          const Q = (u: number, hh: number, o: number): THREE.Vector3 => V(a.x + ux * u + ox * o, y0 + hh, a.z + uz * u + oz * o);
+          both(Q(mid - r, 0, 0.1), Q(mid + r, 0, 0.1), Q(mid + r, h - r, 0.1), Q(mid - r, h - r, 0.1), [0.08, 0.08, 0.09], 4);
+          for (let j = 0; j < 10; j++) {
+            const t0 = Math.PI - (j / 10) * Math.PI, t1 = Math.PI - ((j + 1) / 10) * Math.PI;
+            both(Q(mid + Math.cos(t0) * r, h - r + Math.sin(t0) * r, 0.1), Q(mid + Math.cos(t1) * r, h - r + Math.sin(t1) * r, 0.1), Q(mid, h - r, 0.1), Q(mid, h - r, 0.1), [0.08, 0.08, 0.09], 4);
+            both(Q(mid + Math.cos(t0) * r, h - r + Math.sin(t0) * r, 0.14), Q(mid + Math.cos(t1) * r, h - r + Math.sin(t1) * r, 0.14), Q(mid + Math.cos(t1) * (r + 0.7), h - r + Math.sin(t1) * (r + 0.7), 0.14), Q(mid + Math.cos(t0) * (r + 0.7), h - r + Math.sin(t0) * (r + 0.7), 0.14), WHITE, 3);
+          }
+        };
+        const dep = Math.min(20, Math.max(14, width * 0.15));
+        if (width >= dep * 2 + 24) {
+          const I = inset(dep), M = inset(dep / 2), ridge = top + 0.3 + dep * 0.22;
+          for (let i = 0; i < n; i++) {
+            const k2 = (i + 1) % n, a = P[i]!, c2 = P[k2]!, q = inward(a, c2), gap = i === short ? 5 : 0;
+            facade(a, c2, -q.x, -q.z, gap);
+            facade(I[i]!, I[k2]!, q.x, q.z, gap);
+            if (gap) { arch(a, c2, -q.x, -q.z, 6, 7.5); arch(I[i]!, I[k2]!, q.x, q.z, 6, 7.5); }
+            both(V(a.x, top + 0.3, a.z), V(c2.x, top + 0.3, c2.z), V(M[k2]!.x, ridge, M[k2]!.z), V(M[i]!.x, ridge, M[i]!.z), IRON, 4);
+            both(V(M[i]!.x, ridge, M[i]!.z), V(M[k2]!.x, ridge, M[k2]!.z), V(I[k2]!.x, top + 0.3, I[k2]!.z), V(I[i]!.x, top + 0.3, I[i]!.z), IRON, 4);
+          }
+          if (n === 3) {
+            /* the round hall in the corner opposite the shortest side: a drum over the roof, its cornice, an iron dome, a knob */
+            const k = (short + 2) % 3, cx = (I[0]!.x + I[1]!.x + I[2]!.x) / 3, cz = (I[0]!.z + I[1]!.z + I[2]!.z) / 3, R = 12.5;
+            const dx = cx - I[k]!.x, dz = cz - I[k]!.z, dl = Math.hypot(dx, dz) || 1, hx = I[k]!.x + (dx / dl) * R * 0.7, hz = I[k]!.z + (dz / dl) * R * 0.7;
+            const hy = Math.min(y0, g.heightAt(hx, hz) - 0.6), dh = top + 7 - hy;
+            lathe(hx, hz, hy, [[R, 0], [R, dh], [R + 0.6, dh], [R + 0.6, dh + 0.8], [R, dh + 0.8]], 24, WHITE, 3);
+            lathe(hx, hz, hy + dh + 0.8, [[R, 0], [R * 0.94, R * 0.3], [R * 0.78, R * 0.55], [R * 0.52, R * 0.73], [R * 0.2, R * 0.82], [0, R * 0.84]], 24, IRON, 4);
+            lathe(hx, hz, hy + dh + 0.8 + R * 0.82, [[0.9, 0], [1.1, 0.9], [0.6, 1.8], [0, 2.1]], 8, GOLD, 4);
+            for (let i = 0; i < 12; i++) {
+              const a0 = (i / 12) * Math.PI * 2, ca = Math.cos(a0), sa = Math.sin(a0), tx = -sa, tz = ca, o = R + 0.06;
+              both(V(hx + ca * o - tx * 0.9, top + 1.6, hz + sa * o - tz * 0.9), V(hx + ca * o + tx * 0.9, top + 1.6, hz + sa * o + tz * 0.9), V(hx + ca * o + tx * 0.9, top + 5.4, hz + sa * o + tz * 0.9), V(hx + ca * o - tx * 0.9, top + 5.4, hz + sa * o - tz * 0.9), [0.1, 0.11, 0.13], 4);
+            }
+          }
+        } else if (n === 4) {
+          /* one long body: its two short ends are the hips, the ridge runs between them half the body's width in from each */
+          const len = (i: number): number => Math.hypot(P[(i + 1) % 4]!.x - P[i]!.x, P[(i + 1) % 4]!.z - P[i]!.z);
+          const e = len(0) + len(2) <= len(1) + len(3) ? 0 : 1, mid = (i: number): { x: number; z: number } => ({ x: (P[i]!.x + P[(i + 1) % 4]!.x) / 2, z: (P[i]!.z + P[(i + 1) % 4]!.z) / 2 });
+          const m0 = mid(e), m1 = mid(e + 2), L = Math.hypot(m1.x - m0.x, m1.z - m0.z) || 1, half = Math.min(width / 2, L / 2 - 0.5), ridge = top + 0.3 + half * 0.5;
+          const R0 = V(m0.x + ((m1.x - m0.x) / L) * half, ridge, m0.z + ((m1.z - m0.z) / L) * half), R1 = V(m1.x - ((m1.x - m0.x) / L) * half, ridge, m1.z - ((m1.z - m0.z) / L) * half);
+          const E = (i: number): THREE.Vector3 => V(P[i % 4]!.x, top + 0.3, P[i % 4]!.z);
+          for (let i = 0; i < 4; i++) { const q = inward(P[i]!, P[(i + 1) % 4]!); facade(P[i]!, P[(i + 1) % 4]!, -q.x, -q.z); }
+          m.tri(E(e), E(e + 1), R0, IRON, 4); m.tri(R0, E(e + 1), E(e), IRON, 4);
+          m.tri(E(e + 2), E(e + 3), R1, IRON, 4); m.tri(R1, E(e + 3), E(e + 2), IRON, 4);
+          both(E(e + 1), E(e + 2), R1, R0, IRON, 4);
+          both(E(e + 3), E(e + 4), R0, R1, IRON, 4);
+        } else {
+          /* any other outline: the walls with their windows, an iron roof gathered to the middle */
+          let cx = 0, cz = 0;
+          for (const q of P) { cx += q.x / n; cz += q.z / n; }
+          const apex = V(cx, top + H * 0.22, cz);
+          for (let i = 0; i < n; i++) {
+            const a = P[i]!, c2 = P[(i + 1) % n]!, q = inward(a, c2);
+            facade(a, c2, -q.x, -q.z);
+            m.tri(V(a.x, top + 0.3, a.z), V(c2.x, top + 0.3, c2.z), apex, IRON, 4); m.tri(V(c2.x, top + 0.3, c2.z), V(a.x, top + 0.3, a.z), apex, IRON, 4);
+          }
         }
       } else {
         boxOn(b.x, b.z, b.yaw, -b.l / 2, b.l / 2, -b.w / 2, b.w / 2, y0, 0, b.h, b.kind === 'rows' ? WHITE : [0.87, 0.8, 0.62], 3, IRON);

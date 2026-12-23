@@ -325,7 +325,7 @@ export class City {
       if ((b.kind !== 'rows' && b.kind !== 'hall') || Math.hypot(b.x - seat.x, b.z - seat.z) > 12) continue;
       const p = b.poly?.length === 4 ? b.poly : null, c = Math.cos(b.yaw), sn = Math.sin(b.yaw);
       const e = p ? { x: p[1]!.x - p[0]!.x, z: p[1]!.z - p[0]!.z } : { x: c * b.l, z: sn * b.l }, w = Math.hypot(e.x, e.z), d = p ? Math.hypot(p[2]!.x - p[1]!.x, p[2]!.z - p[1]!.z) : b.w;
-      this.roofs.push({ x: b.x, z: b.z, y: g.heightAt(b.x, b.z), top: b.h + 0.6, rise: p ? b.h * 0.22 : 0, ux: e.x / w, uz: e.z / w, w: w * 0.92, d: d * 0.92, wood: false, burn: seat.from, seat, long: true, ...(p ? { quad: p } : {}) });
+      this.roofs.push({ x: b.x, z: b.z, y: g.heightAt(b.x, b.z), top: b.h + 0.6, rise: p && !(b.arcade && Math.min(w, d) > 30) ? b.h * 0.22 : 0, ux: e.x / w, uz: e.z / w, w: w * 0.92, d: d * 0.92, wood: false, burn: seat.from, seat, long: true, ...(p ? { quad: p } : {}) });
     }
     for (const w of m.walls) {
       const card = this.card({ kick: 'Стена по плану', title: w.name, lines: [{ head: 'Что это', text: `Крепостная стена: высота ${w.height} м, толщина ${w.thickness} м.` }, { head: 'Откуда', text: 'След стены — по плану; высота и толщина — по файлу плана, где назван их источник.' }], evidence: 'documented', evidenceText: 'след стены — по плану; высота и толщина — по файлу плана, там же сказано, откуда они' });
@@ -368,18 +368,21 @@ export class City {
       if (b.kind === 'bridge') continue;
       const lines = [{ head: 'Что это', text: `${KIND[b.kind] ?? 'Постройка'} по плану` }, { head: 'Где', text: b.placed ?? 'по знаку плана' }];
       if (b.note) lines.push({ head: 'Достоверность', text: b.note });
+      else if (b.arcade && b.poly?.length === 4) lines.push({ head: 'Облик', text: 'Очертание — по листу плана. Линии двухэтажных лавок с аркадой, проходы между ними и высота — реконструкция: план не рисует, что внутри рядов.' });
+      else if (b.poly && b.poly.length >= 3) lines.push({ head: 'Облик', text: `Контур — по листу плана. Корпуса, окна по этажам, кровля и высота — реконструкция: фасадов и чисел в сверенных источниках пакета нет.${b.poly.length === 3 ? ' Купол круглого зала в углу двора — по зданию, которое стоит поныне.' : ''}` });
       else lines.push({ head: 'Облик', text: 'Высота, кровля и детали — реконструкция: чисел в сверенных источниках пакета нет.' });
       if (b.sources?.length) lines.push({ head: 'Источник', text: b.sources.map((s) => this.cite(s)).join('; ') });
       const card = this.card({ kick: 'По плану и источнику', title: b.name, lines, evidence: ev(b.evidence), evidenceText: 'место и имя' });
       const top = this.g.heightAt(b.x, b.z) + b.h * 1.6 + 12;
-      if (b.poly && b.poly.length >= 3) { const P: number[] = []; for (const q of b.poly) P.push(q.x, q.z); this.add(P, b.x, b.z, 0, top, card); }
+      const town = !!b.arcade && b.poly?.length === 4 && this.rowsOn(geo, b.poly, b.h, card);
+      if (town) { /* the rows' lines stand each in its own footprint, and one walks down the lanes between them */ }
+      else if (b.poly && b.poly.length >= 3) { const P: number[] = []; for (const q of b.poly) P.push(q.x, q.z); this.add(P, b.x, b.z, 0, top, card); }
       else if (b.kind === 'belltower' || b.kind === 'rotunda' || b.kind === 'tentchurch') this.add(null, b.x, b.z, b.w / 2 + (b.kind === 'tentchurch' ? 2 : 0.5), top + (b.kind === 'belltower' ? b.h : 0), card);
       else {
         const cy = Math.cos(b.yaw), sy = Math.sin(b.yaw), P: number[] = [];
         for (const [a, d] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) P.push(b.x + cy * (a * b.l / 2) - sy * (d * b.w / 2), b.z + sy * (a * b.l / 2) + cy * (d * b.w / 2));
         this.add(P, b.x, b.z, 0, top, card);
       }
-      if (b.arcade && b.poly && b.poly.length === 4) this.rowsOn(geo, b.poly, b.h, card);
     }
     /* a castle in its moat (works.ts draws it): no house on its moat or its bastion, and one does not walk into the moat */
     for (const c of m.castles ?? []) {
@@ -443,17 +446,37 @@ export class City {
       }
     }
   }
-  /** A register's rows on its four corners (Торговые ряды, the shops along the wall): one two-storey arcade along its long side. */
-  private rowsOn(geo: Geo, poly: XZ[], h: number, card: number): void {
+  /** A register's rows on its four corners (Торговые ряды, the shops along the wall). A narrow outline is one two-storey arcade
+   *  along its long side. A deep one is a town of shops: lines of two-storey arcades 12 m deep along the long side, the outer two
+   *  its façades, lanes between them, and two passages across every line, so that one sees and walks into the lanes (the lines,
+   *  the lanes and the passages are reconstruction: the plan gives the rows' outline, not their inside). Returns whether it placed
+   *  the lines' own footprints. */
+  private rowsOn(geo: Geo, poly: XZ[], h: number, card: number): boolean {
     const [a, b, c, d] = poly as [XZ, XZ, XZ, XZ];
     const l1 = Math.hypot(b.x - a.x, b.z - a.z), l2 = Math.hypot(c.x - b.x, c.z - b.z);
     const [p0, p1, p3] = l1 >= l2 ? [a, b, d] : [b, c, a];
     const L = Math.hypot(p1.x - p0.x, p1.z - p0.z), ux = (p1.x - p0.x) / L, uz = (p1.z - p0.z) / L;
     let nx = p3.x - p0.x, nz = p3.z - p0.z;
     const D = Math.hypot(nx, nz); nx /= D; nz /= D;
-    const f = new Frame(p0.x, p0.z, ux, uz, nx, nz, this.floor(p0.x + ux * L / 2 + nx * D / 2, p0.z + uz * L / 2 + nz * D / 2, Math.max(L, D) / 2));
-    arcadeBlock(geo, f, L, D, Math.max(7, h), WALLS[6]!, ROOFS[0]!, true);
-    void card;
+    const H = Math.max(7, h);
+    if (D <= 30) {
+      const f = new Frame(p0.x, p0.z, ux, uz, nx, nz, this.floor(p0.x + ux * L / 2 + nx * D / 2, p0.z + uz * L / 2 + nz * D / 2, Math.max(L, D) / 2));
+      arcadeBlock(geo, f, L, D, H, WALLS[6]!, ROOFS[0]!, true);
+      return false;
+    }
+    const k = Math.max(2, Math.round((D + 8) / 20)), lane = (D - k * 12) / (k - 1), pass = 7;
+    const cuts = [0, L / 3 - pass / 2, L / 3 + pass / 2, (2 * L) / 3 - pass / 2, (2 * L) / 3 + pass / 2, L];
+    for (let i = 0; i < k; i++) {
+      const s = i * (12 + lane), outer = i === 0 || i === k - 1;
+      for (let q = 0; q < cuts.length; q += 2) {
+        const t0 = cuts[q]!, t1 = cuts[q + 1]!, ox = p0.x + ux * t0 + nx * s, oz = p0.z + uz * t0 + nz * s;
+        const f = new Frame(ox, oz, ux, uz, nx, nz, this.floor(ox + ux * (t1 - t0) / 2 + nx * 6, oz + uz * (t1 - t0) / 2 + nz * 6, Math.max(t1 - t0, 12) / 2));
+        arcadeBlock(geo, f, t1 - t0, 12, H, outer ? WALLS[6]! : WALLS[(i + q) % 3]!, ROOFS[outer ? 0 : 2]!, true);
+        this.addBox(f, t1 - t0, 12, H + 2, card);
+        this.stats.rows++;
+      }
+    }
+    return true;
   }
 
   /* ───────── the quarters' houses ───────── */
