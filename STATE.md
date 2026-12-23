@@ -22,7 +22,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   (board N-33…N-37, C-18, lane N, Claude). N-33: «Аустерлиц» gains Schöngrabern and the Pressburg peace (`bfa46d6d`); N-34: Dresden's
   old-style dates read in Bogdanovich, not recomputed (`fb091484`); N-35: Bagration's death at Sima, with Prokudin-Gorsky's picture
   (`1f656b89`, after D-26's relief); C-18: the Kolocha bridges on the morning of Borodino, for lane L (`d2879f1f`). N-36 (`01e08619`) and
-  N-37 (`988387ae`, `53d5255e`, `951e284f`, `f07fbbb8`): 35 of the 64 prologue and epilogue scenes heard only rulers; 39 new voices,
+  N-37 (`988387ae`, `53d5255e`, `951e284f`, `f07fbbb8`): 35 of the 64 prologue and epilogue scenes heard only rulers; 36 new voices,
   each read on its page image (Kutuzov, Perry, Niles, Jackson, Karamzin, Goethe and Zelter, the Annual Register's chronicle, Derzhavin,
   King Joseph, Rostopchin to Vorontsov, Napoleon's Austerlitz decrees), so every one of the 137 scenes now hears at least one voice;
   the rule of three opens no pair. Found on the way: the caption of «Русские в Варшаве» put the entry on 26 Jan (7 Feb) — it was the
