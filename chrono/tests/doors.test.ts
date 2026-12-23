@@ -192,9 +192,12 @@ describe('a scene that stands alone is given the way on (F-26)', () => {
     expect(of('revolution-1917', 'khodynka-1896')).toEqual([]);
     expect(of('war-1812', 'kyiv-988')).toEqual([]);
   });
-  it('Ekaterinburg and the Tauride Palace of 1918 lead to one another, far: the two places of that year (R-9)', () => {
-    expect(of('revolution-1917', 'ipatiev-1918')).toMatchObject([{ id: 'constituent-1918', far: true }]);
-    expect(of('revolution-1917', 'constituent-1918')).toMatchObject([{ id: 'ipatiev-1918', far: true }]);
+  it('the three places of 1918 (the Tauride Palace, Brest-Litovsk, Yekaterinburg) lead to one another, far (R-9)', () => {
+    const ids = (id: string) => of('revolution-1917', id).map((n) => n.id).sort();
+    expect(ids('ipatiev-1918')).toEqual(['brest-1918', 'constituent-1918']);
+    expect(ids('brest-1918')).toEqual(['constituent-1918', 'ipatiev-1918']);
+    expect(ids('constituent-1918')).toEqual(['brest-1918', 'ipatiev-1918']);
+    for (const id of ['ipatiev-1918', 'brest-1918', 'constituent-1918']) expect(of('revolution-1917', id).every((n) => n.far)).toBe(true);
   });
   it('the list says «Куда идти дальше» when nothing is near', () => {
     expect(readFileSync(join(__dirname, '..', 'src', 'field3d', 'room', 'ui.ts'), 'utf8')).toMatch(/near\.every\(\(n\) => n\.far\) \? 'Куда идти дальше' : 'Рядом · куда идти дальше'/);
