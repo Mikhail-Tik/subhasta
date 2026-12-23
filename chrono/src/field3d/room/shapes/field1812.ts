@@ -19,6 +19,9 @@
    - field-pistol: the cavalry pistol of 1809: the barrel 10 in 5½ lines (0,268 m: Фёдоров, с. 351); the rest a scheme.
    - field-dragoon-musket: the dragoon musket of 1809, shorter than the infantry's: the barrel 3 ft 1 in 1 line (0,942 m: Фёдоров,
      с. 350); the whole length a scheme. (1) its bayonet fixed, the same 14 in 8½ lines.
+   - field-pouch: a grenadier's pouch by the regulation of 14 July 1808, lying on its back: black glossy leather, the lid 5¾ vershoks
+     long at the top and 4¼ wide in the middle (25,6 × 18,9 cm), on it the brass grenade of three flames (Висковатов, ч. 10, с. 211).
+     The box under the lid and the white belt are a scheme: the page says nothing of them.
    - field-sabre: the sabre of the Klingenthal works kept in the Moscow Kremlin Museums (Ор-4539): in its scabbard 105 cm in all;
      (1) drawn — 102 cm, the blade 88 × 3,5 cm — with the scabbard of 92 cm beside it. Steel, wood, iron by the record; the hilt's
      form and the blade's curve are not in it — a scheme. */
@@ -103,6 +106,23 @@ export const SHAPES_FIELD1812: Record<string, Shape> = {
       strip(0.92, 0.042, 0.03, 0.014, SCABBARD, [0, y + 0.007, -0.003]);
       for (const u of [0.06, 0.34]) { const [x, z] = back(u, 0.92); k.ring(0.012, 0.0025, STEEL, [x, y + 0.006, z - 0.01], [Math.PI / 2, 0, 0]); }
     }
+    return k.done();
+  },
+
+  'field-pouch': () => {
+    const k = new Kit(), W = 0.256, H = 0.189, BLACK = 0x17181a, GLOSS = 0x2c2e33;
+    /* the box, lying on its back; the lid over it: its upper edge the full 5¾ vershoks, its lower edge rounded in a little */
+    k.box(0.23, 0.07, 0.13, BLACK, [0, 0.035, -0.02]);
+    const lid = new THREE.Shape();
+    lid.moveTo(-W / 2, -H / 2); lid.lineTo(W / 2, -H / 2); lid.lineTo(W / 2, H / 2 - 0.035);
+    lid.quadraticCurveTo(W / 2 - 0.004, H / 2, W / 2 - 0.045, H / 2); lid.lineTo(-W / 2 + 0.045, H / 2);
+    lid.quadraticCurveTo(-W / 2 + 0.004, H / 2, -W / 2, H / 2 - 0.035); lid.lineTo(-W / 2, -H / 2);
+    k.put(new THREE.ExtrudeGeometry(lid, { depth: 0.006, bevelEnabled: false }).rotateX(Math.PI / 2), GLOSS, [0, 0.078, 0.01]);
+    /* the brass grenade of three flames: the ball, and the flames rising towards the lid's upper edge */
+    k.ball(0.019, BRASS, [0, 0.082, 0.028], 0.45);
+    for (const [dx, len] of [[-0.02, 0.034], [0, 0.046], [0.02, 0.034]] as const) k.stick([dx * 0.4, 0.082, 0.016], [dx, 0.082, 0.016 - len], 0.007, 0.001, BRASS, 5);
+    /* the belt it hung on, whitened: two ends from the box's corners */
+    k.box(0.05, 0.004, 0.2, BUFF, [-0.09, 0.004, -0.17], [0, 0.25, 0]).box(0.05, 0.004, 0.2, BUFF, [0.09, 0.004, -0.17], [0, -0.25, 0]);
     return k.done();
   },
 
@@ -205,5 +225,5 @@ export const SHAPES_FIELD1812: Record<string, Shape> = {
 
 export const FEEL_FIELD1812: Record<string, Feel> = {
   'field-musket': 'wood', 'field-bayonet': 'metal', 'field-rifle': 'wood', 'field-tesak': 'metal', 'field-shot-12': 'metal', 'field-shot-6': 'metal',
-  'field-canister': 'metal', 'field-pike': 'wood', 'field-pistol': 'wood', 'field-dragoon-musket': 'wood', 'field-sabre': 'metal',
+  'field-canister': 'metal', 'field-pike': 'wood', 'field-pistol': 'wood', 'field-dragoon-musket': 'wood', 'field-sabre': 'metal', 'field-pouch': 'cloth',
 };

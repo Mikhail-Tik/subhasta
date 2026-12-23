@@ -36,7 +36,9 @@ describe('схема 2.7: вещи поля', () => {
     expect(things.filter((t) => t.battleId === 'moscow').length).toBeGreaterThanOrEqual(2);
     /* F-29: the grenadier's kit, after Viskovatov (lane B's record B-47) */
     for (const id of ['borodino-kiver-1812', 'borodino-ranets-1808']) expect(ids.has(id), id).toBe(true);
-    expect(things.filter((t) => !t.equipmentId).map((t) => t.id).sort()).toEqual(['borodino-kiver-1812', 'borodino-ranets-1808']);
+    /* F-30: and the pouch */
+    expect(ids.has('borodino-suma-1808')).toBe(true);
+    expect(things.filter((t) => !t.equipmentId).map((t) => t.id).sort()).toEqual(['borodino-kiver-1812', 'borodino-ranets-1808', 'borodino-suma-1808']);
     /* F-27: Paris, 1814 */
     for (const id of ['paris-shot-12pdr', 'paris-shot-6pdr']) expect(ids.has(id), id).toBe(true);
   });
@@ -111,6 +113,8 @@ describe('схема 2.7: вещи поля', () => {
     expect(span('field-tesak')).toBeGreaterThan(0.88); expect(span('field-tesak')).toBeLessThan(0.94);
     /* the rifle with its sword-bayonet: 5 фут. 5,25 дм. = 1,657 м (Фёдоров, с. 348) */
     expect(span('field-rifle')).toBeGreaterThan(1.62); expect(span('field-rifle')).toBeLessThan(1.69);
+    /* the pouch's lid: 5¾ vershoks long at the top — 25,6 cm (Висковатов, ч. 10, с. 211); the widest part of the shape */
+    expect(span('field-pouch')).toBeGreaterThan(0.25); expect(span('field-pouch')).toBeLessThan(0.3);
     /* the Kremlin's sabre: 105 cm in its scabbard, 102 cm drawn (Музеи Московского Кремля, Ор-4539) */
     expect(span('field-sabre', 0)).toBeGreaterThan(1.02); expect(span('field-sabre', 0)).toBeLessThan(1.08);
     /* the dragoon musket is shorter than the infantry's by the difference of the barrels (Фёдоров, с. 349–350) */
