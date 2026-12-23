@@ -1,0 +1,142 @@
+/* lesson.css — the lesson mode (lane U): the band of the route at the foot, the badge of «Свободно», the teacher's pointer,
+   spotlight and blank screen. The look is the page's own (CLAUDE.md §4: obsidian, parchment, gold, hairlines, frosted glass;
+   a serif for titles, a grotesque for words, a mono for dates). The band lives outside the page's root (it stays over a 1:1 scene,
+   which hides that root), so its sizes are set here and its [hidden] is its own.
+
+   While the band is up the page's foot is lifted by its height: the film's line, a battle's hours, a scene's buttons and the
+   sheets stand above it, whole (nothing of a place is hidden by the lesson). The film's line folds while a route plays and comes
+   back with «Лента фильма». */
+:root{--ls-h:max(8.6rem,128px)}
+.cg-ls,.cg-ls-pill,.cg-att{box-sizing:border-box;font-family:var(--sans);color:var(--parchment)}
+.cg-ls *,.cg-ls-pill *{box-sizing:border-box}
+.cg-ls [hidden],.cg-ls-pill[hidden]{display:none!important}
+
+/* ── the page's foot, lifted ── */
+body.cg-ls-on:not(.cg-ls-free) .cg{--bottom:calc(max(2.4rem,env(safe-area-inset-bottom,0px)) + var(--ls-h))}
+body.cg-ls-on:not(.cg-ls-free):not(.cg-ls-film) .cg .cg-tl{visibility:hidden;pointer-events:none}
+body.cg-ls-on:not(.cg-ls-free) .cg .cg-sheet,
+body.cg-ls-on:not(.cg-ls-free) .cg .cg-g-inspect,
+body.cg-ls-on:not(.cg-ls-free) .cg .cg-person-card:not(.cg-sheet .cg-person-card){bottom:var(--ls-h)}
+/* a 1:1 scene and the Paris pilot keep their own foot: lifted the same way */
+body.cg-ls-on:not(.cg-ls-free) .rm-bar{bottom:calc(max(16px,env(safe-area-inset-bottom)) + var(--ls-h))}
+body.cg-ls-on:not(.cg-ls-free) .rm-coach{bottom:calc(max(16px,env(safe-area-inset-bottom)) + var(--bar-h,46px) + 12px + var(--ls-h))}
+body.cg-ls-on:not(.cg-ls-free) .rm-sheet{bottom:calc(max(84px,calc(env(safe-area-inset-bottom) + 76px)) + var(--ls-h))}
+body.cg-ls-on:not(.cg-ls-free) .pg footer{bottom:calc(max(22px,env(safe-area-inset-bottom)) + var(--ls-h))}
+
+/* ── the band ── */
+.cg-ls{position:fixed;z-index:70;left:0;right:0;bottom:0;min-height:var(--ls-h);
+  padding:1rem max(5rem,env(safe-area-inset-right,0px)) max(.9rem,env(safe-area-inset-bottom,0px)) max(5rem,env(safe-area-inset-left,0px));
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);grid-template-areas:"card strip" "card tools";column-gap:3rem;row-gap:.7rem;align-items:start;
+  background:linear-gradient(to top,rgba(7,9,13,.94),rgba(7,9,13,.86) 70%,rgba(7,9,13,.72));
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--hair);user-select:none;-webkit-user-select:none}
+body.cg-ls-free .cg-ls{display:none}
+
+.cg-ls-card{grid-area:card;min-width:0;display:grid;gap:.28rem;align-content:start}
+.cg-ls-kick{margin:0;font:500 max(.66rem,10px)/1.3 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:rgba(212,175,55,.92)}
+.cg-ls-title{margin:0;font:500 max(1.9rem,26px)/1.05 var(--serif);letter-spacing:.01em;color:var(--parchment);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cg-ls-say{margin:.1rem 0 0;max-width:62rem;font:400 max(1.05rem,15px)/1.38 var(--sans);color:rgba(242,236,225,.9)}
+.cg-ls-looks{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.45rem}
+.cg-ls-look{appearance:none;margin:0;display:inline-flex;align-items:center;gap:.5rem;padding:.42rem .8rem .42rem .45rem;border:1px solid var(--hair);border-radius:999px;
+  background:rgba(9,12,18,.55);color:var(--parchment);font:500 max(.86rem,13px)/1.1 var(--sans);cursor:pointer;transition:border-color .2s,color .2s}
+.cg-ls-look i{display:inline-grid;place-items:center;width:1.45em;height:1.45em;border-radius:50%;border:1px solid rgba(212,175,55,.7);font:600 .78em/1 var(--mono);font-style:normal;color:var(--gold)}
+.cg-ls-look:hover,.cg-ls-look:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
+.cg-ls-note{margin-top:.35rem;max-width:62rem}
+.cg-ls-note summary{cursor:pointer;list-style:none;font:500 max(.62rem,9.5px)/1.3 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:rgba(242,236,225,.5)}
+.cg-ls-note summary::-webkit-details-marker{display:none}
+.cg-ls-note summary::before{content:"+ "}
+.cg-ls-note[open] summary::before{content:"− "}
+.cg-ls-note-text{margin:.35rem 0 0;white-space:pre-line;font:400 max(.92rem,13px)/1.42 var(--sans);color:rgba(242,236,225,.78)}
+
+/* the route: its title, the stops, the steps */
+.cg-ls-strip{grid-area:strip;display:flex;align-items:center;gap:.4rem;min-width:0;max-width:min(58rem,52vw);justify-self:end}
+.cg-ls-route{appearance:none;margin:0 .4rem 0 0;padding:.35rem .7rem;flex:0 1 auto;min-width:0;max-width:15rem;display:grid;text-align:left;gap:.12rem;border:1px solid var(--hair);border-radius:2px;
+  background:rgba(9,12,18,.5);color:var(--parchment);cursor:pointer}
+.cg-ls-route b{font:500 max(.56rem,9px)/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.cg-ls-route span{font:500 max(.86rem,12.5px)/1.15 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cg-ls-route[aria-expanded=true],.cg-ls-route:hover{border-color:rgba(212,175,55,.7)}
+.cg-ls-step{appearance:none;margin:0;flex:none;width:max(2.3rem,34px);height:max(2.3rem,34px);display:grid;place-items:center;border:1px solid var(--hair);border-radius:50%;
+  background:rgba(9,12,18,.5);color:var(--parchment);font:400 max(1.25rem,18px)/1 var(--serif);cursor:pointer;padding:0 0 .12rem}
+.cg-ls-step:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+.cg-ls-step:disabled{opacity:.3;cursor:default}
+.cg-ls-stops{list-style:none;margin:0;padding:.15rem .1rem;display:flex;gap:.3rem;min-width:0;overflow-x:auto;scrollbar-width:none}
+.cg-ls-stops::-webkit-scrollbar{display:none}
+.cg-ls-stop{appearance:none;margin:0;display:inline-flex;align-items:center;gap:.4rem;max-width:11.5rem;padding:.38rem .6rem .38rem .38rem;border:1px solid transparent;border-radius:999px;
+  background:none;color:rgba(242,236,225,.66);font:500 max(.8rem,12px)/1.1 var(--sans);cursor:pointer;white-space:nowrap}
+.cg-ls-stop i{flex:none;display:inline-grid;place-items:center;min-width:1.55em;height:1.55em;padding:0 .2em;border-radius:999px;border:1px solid rgba(255,255,255,.28);font:600 .76em/1 var(--mono);font-style:normal}
+.cg-ls-stop span{overflow:hidden;text-overflow:ellipsis}
+.cg-ls-stop.cg-ls-done i{border-color:rgba(212,175,55,.55);color:rgba(212,175,55,.8)}
+.cg-ls-stop[aria-current=step]{border-color:rgba(212,175,55,.75);background:rgba(212,175,55,.1);color:var(--parchment)}
+.cg-ls-stop[aria-current=step] i{background:var(--gold);border-color:var(--gold);color:var(--obsidian)}
+.cg-ls-stop:hover{color:var(--parchment)}
+/* a route with many stops: the others show their numbers, the current one its name */
+.cg-ls-stops:has(li:nth-child(8)) .cg-ls-stop:not([aria-current=step]) span{display:none}
+.cg-ls-stops:has(li:nth-child(8)) .cg-ls-stop:not([aria-current=step]){padding:.38rem .25rem}
+
+/* the teacher's tools */
+.cg-ls-tools{grid-area:tools;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:.4rem;justify-self:end}
+.cg-ls-tool{appearance:none;margin:0;padding:.42rem .8rem;border:1px solid var(--hair);border-radius:999px;background:rgba(9,12,18,.5);color:rgba(242,236,225,.86);
+  font:500 max(.8rem,12px)/1.1 var(--sans);cursor:pointer;white-space:nowrap;transition:border-color .2s,color .2s}
+.cg-ls-tool:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+.cg-ls-tool[aria-pressed=true]{border-color:var(--gold);color:var(--obsidian);background:var(--gold)}
+.cg-ls-tool:disabled{opacity:.38;cursor:default}
+.cg-ls-world{min-width:11.5em}
+.cg-ls-world[aria-pressed=true]{background:rgba(212,175,55,.14);color:var(--gold)}
+.cg-ls-clock{padding:0 .4rem;font:500 max(.72rem,11px)/1 var(--mono);letter-spacing:.08em;color:rgba(242,236,225,.62)}
+.cg-ls-exit{appearance:none;margin:0;width:max(2.2rem,32px);height:max(2.2rem,32px);border:1px solid var(--hair);border-radius:50%;background:none;color:rgba(242,236,225,.72);
+  font:300 max(1.2rem,17px)/1 var(--sans);cursor:pointer;padding:0}
+.cg-ls-exit:hover{border-color:var(--vermilion);color:#ff8f7a}
+
+/* all the stops at once, over the band */
+.cg-ls-list{position:absolute;right:max(5rem,env(safe-area-inset-right,0px));bottom:calc(100% + .6rem);width:min(34rem,calc(100vw - 2rem));max-height:min(62vh,40rem);overflow:auto;
+  padding:1rem 1.1rem 1.1rem;background:rgba(9,12,18,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--hair)}
+.cg-ls-list header h3{margin:0;font:500 max(1.5rem,21px)/1.1 var(--serif)}
+.cg-ls-list header p{margin:.3rem 0 .8rem;font:500 max(.66rem,10px)/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(242,236,225,.6)}
+.cg-ls-list ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem;border-top:1px solid var(--hair)}
+.cg-ls-list-it{appearance:none;margin:0;width:100%;display:grid;grid-template-columns:2rem 1fr;column-gap:.6rem;row-gap:.15rem;padding:.6rem .3rem;border:0;border-bottom:1px solid rgba(255,255,255,.07);
+  background:none;color:var(--parchment);text-align:left;cursor:pointer}
+.cg-ls-list-it i{grid-row:span 3;font:600 max(.8rem,12px)/1.6 var(--mono);font-style:normal;color:var(--gold)}
+.cg-ls-list-it b{font:500 max(1rem,14px)/1.25 var(--sans)}
+.cg-ls-list-it em{font:500 max(.64rem,9.5px)/1.3 var(--mono);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,236,225,.55)}
+.cg-ls-list-it span{font:400 max(.86rem,12.5px)/1.35 var(--sans);color:rgba(242,236,225,.72)}
+.cg-ls-list-it[aria-current=step]{background:rgba(212,175,55,.08)}
+.cg-ls-list-it:hover b{color:var(--gold)}
+.cg-ls-keys{margin:.9rem 0 0;font:400 max(.72rem,11px)/1.5 var(--sans);color:rgba(242,236,225,.55)}
+
+/* «Свободно»: the badge that brings the stop back */
+.cg-ls-pill{position:fixed;z-index:70;right:max(1.4rem,env(safe-area-inset-right,0px));bottom:max(6.2rem,calc(env(safe-area-inset-bottom,0px) + 5.6rem));appearance:none;margin:0;
+  display:grid;gap:.15rem;justify-items:start;padding:.6rem .95rem;border:1px solid rgba(212,175,55,.7);border-radius:2px;background:rgba(9,12,18,.82);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);cursor:pointer;text-align:left}
+.cg-ls-pill b{font:500 max(.58rem,9px)/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.cg-ls-pill span{font:500 max(.95rem,14px)/1.1 var(--sans)}
+.cg-ls-pill em{font:400 max(.72rem,11px)/1.2 var(--sans);font-style:normal;color:rgba(242,236,225,.6)}
+.cg-ls-pill:hover{border-color:var(--gold)}
+
+/* the projector (H): larger for the back of the class */
+body:has(.cg-lesson) .cg-ls-title{font-size:max(2.6rem,32px)}
+body:has(.cg-lesson) .cg-ls-say{font-size:max(1.5rem,19px)}
+body:has(.cg-lesson) .cg-ls-look{font-size:max(1.05rem,15px)}
+body:has(.cg-lesson){--ls-h:max(10.4rem,150px)}
+
+/* ── the teacher's hand ── */
+.cg-att{position:fixed;inset:0;z-index:80;pointer-events:none}
+.cg-att-trail{position:absolute;left:0;top:0;display:none}
+.cg-att-dot{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;display:none;
+  background:radial-gradient(circle,#fff6ef 0 18%,#ff6a4d 30%,rgba(255,70,40,.55) 56%,rgba(255,70,40,0) 72%);box-shadow:0 0 18px 6px rgba(255,80,50,.45)}
+.cg-att-pointer .cg-att-trail,.cg-att-pointer .cg-att-dot{display:block}
+.cg-att-spot{position:absolute;inset:0;display:none;
+  background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(7,9,13,0) 0,rgba(7,9,13,0) var(--r,170px),rgba(7,9,13,.8) calc(var(--r,170px) + 46px))}
+.cg-att-spot::after{content:"";position:absolute;left:var(--x,50%);top:var(--y,50%);width:calc(2*var(--r,170px));height:calc(2*var(--r,170px));translate:-50% -50%;border-radius:50%;
+  box-shadow:0 0 0 1px rgba(212,175,55,.42)}
+.cg-att-spotlight .cg-att-spot{display:block}
+.cg-att-blank{position:absolute;inset:0;display:none;place-items:end center;padding-bottom:3rem;background:#000;pointer-events:auto;cursor:pointer}
+.cg-att-blank p{margin:0;font:500 max(.66rem,10px)/1.3 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:rgba(242,236,225,.22)}
+.cg-att-blanked .cg-att-blank{display:grid;z-index:2}
+@media (prefers-reduced-motion:reduce){.cg-att-trail{display:none!important}}
+
+/* ── a narrow screen (board U-6 will make it a finger's) ── */
+@media (max-width:1100px){
+  .cg-ls{grid-template-columns:minmax(0,1fr);grid-template-areas:"card" "strip" "tools";padding-left:1rem;padding-right:1rem;row-gap:.5rem}
+  .cg-ls-strip{max-width:none;justify-self:stretch}
+  .cg-ls-tools{justify-self:stretch;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}
+  :root{--ls-h:max(13rem,196px)}
+}

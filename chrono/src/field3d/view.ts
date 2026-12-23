@@ -1998,6 +1998,16 @@ export class FieldView {
   /** the screen's width over its height, as the camera sees it */
   get aspect(): number { return this.camera.aspect; }
   hold(): void { this.setRate(0); }
+  /** whether the battle's clock runs (the lesson's «Мир», lesson/host.ts) */
+  get running(): boolean { return this.rate > 0; }
+  /** The lesson's eyes from outside (a stop of a lesson's route, board U-1): as a touch on their button in «Урок» does — the hour
+   *  stays. False when the ground has no such eyes. */
+  eyesOf(id: string): boolean {
+    const l = this.groundLesson;
+    if (!l) return false;
+    l.choose(id);
+    return l.perspective === id;
+  }
   /** The record's sheet was put away by the page (× or Esc): nothing is picked. */
   unpick(): void { this.picked = null; this.ring(); this.drawPick(); }
   /** Hook for «Находки» and the questions on the ground (ui/finds.ts, ui/pause.ts): the ground's scene and camera for a layer another

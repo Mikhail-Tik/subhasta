@@ -272,6 +272,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   let sound: ReturnType<typeof createRoomSound> | undefined, audible = false;
   let switching = false, seconds = 0, previous = 0, frame = 0, maxCalls = 0, dirty = true, doorAt = 0;
   const paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* the lesson's «Мир» (board U-1): the scene's clock stands — its people, its fire, its cloth — while the eye still walks and flies */
+  let held = false;
 
   const spaceOf = (id: string) => data.spaces.find((s) => s.id === id) ?? data.spaces[0]!;
   /** an obstacle's height: the tallest part of the fabric standing over it (a flight passes over a house, not through it) */
@@ -667,7 +669,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     if (!gate.ready() || !warm) return;
     const dt = previous ? Math.min(0.1, (now - previous) / 1000) : 0;
     previous = now;
-    if (!paused) seconds += dt;
+    if (!paused && !held) seconds += dt;
     const { walking, moving } = eye.update(now, dt);
     clearHaze(now);
     /* doors: walking up to one passes into its space without a cut */
@@ -847,5 +849,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     take: (id: string) => take(id),
     hand: () => { if (holding) toHand(); },
     get eyeHeight() { return EYE; },
+    /** the scene's clock held (the lesson's «Мир»), or let run; a scene opened with less motion asked for holds always */
+    hold: (on: boolean) => { held = on; },
+    get held() { return paused || held; },
   };
 }
