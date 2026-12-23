@@ -369,7 +369,7 @@ export class City {
       const lines = [{ head: 'Что это', text: `${KIND[b.kind] ?? 'Постройка'} по плану` }, { head: 'Где', text: b.placed ?? 'по знаку плана' }];
       if (b.note) lines.push({ head: 'Достоверность', text: b.note });
       else if (b.arcade && b.poly?.length === 4) lines.push({ head: 'Облик', text: 'Очертание — по листу плана. Линии двухэтажных лавок с аркадой, проходы между ними и высота — реконструкция: план не рисует, что внутри рядов.' });
-      else if (b.poly && b.poly.length >= 3) lines.push({ head: 'Облик', text: `Контур — по листу плана. Корпуса, окна по этажам, кровля и высота — реконструкция: фасадов и чисел в сверенных источниках пакета нет.${b.poly.length === 3 ? ' Купол круглого зала в углу двора — по зданию, которое стоит поныне.' : ''}` });
+      else if (b.poly && b.poly.length >= 3) lines.push({ head: 'Облик', text: `Контур — по листу плана. Корпуса, окна по этажам, кровля и высота — реконструкция: фасадов и чисел в сверенных источниках пакета нет.` });
       else lines.push({ head: 'Облик', text: 'Высота, кровля и детали — реконструкция: чисел в сверенных источниках пакета нет.' });
       if (b.sources?.length) lines.push({ head: 'Источник', text: b.sources.map((s) => this.cite(s)).join('; ') });
       const card = this.card({ kick: 'По плану и источнику', title: b.name, lines, evidence: ev(b.evidence), evidenceText: 'место и имя' });
@@ -435,8 +435,7 @@ export class City {
           cuts.push((px - ox) * ux + (pz - oz) * uz);
         }
         cuts.sort((p, q) => p - q);
-        for (let i = 0; i + 1 < cuts.length; i += 2) {
-          const t0 = cuts[i]! + 3, t1 = cuts[i + 1]! - 3;
+        for (let i = 0; i + 1 < cuts.length; i += 2) for (const [t0, t1] of this.besideTown(ox - nx * 6, oz - nz * 6, ux, uz, nx, nz, cuts[i]! + 3, cuts[i + 1]! - 3)) {
           if (t1 - t0 < 10) continue;
           const f = new Frame(ox + ux * t0 - nx * 6, oz + uz * t0 - nz * 6, ux, uz, nx, nz, this.floor(ox + ux * (t0 + t1) / 2, oz + uz * (t0 + t1) / 2, 6));
           arcadeBlock(geo, f, t1 - t0, 12, 8.6, WALLS[Math.abs(i + Math.round(s)) % 3]!, ROOFS[2]!, true);
@@ -446,6 +445,36 @@ export class City {
       }
     }
   }
+  /** The pieces of a line of shops 12 m deep (from o along u, t0 to t1, its depth along n) that stay clear of a register's rows drawn
+   *  as a town of lines (rowsOn): the hatch and the register can name the same rows, and the town stands there in their place. */
+  private besideTown(ox: number, oz: number, ux: number, uz: number, nx: number, nz: number, t0: number, t1: number): [number, number][] {
+    let out: [number, number][] = [[t0, t1]];
+    for (const b of this.masonry?.buildings ?? []) {
+      const P = b.poly;
+      if (!b.arcade || !P || P.length !== 4 || Math.min(Math.hypot(P[1]!.x - P[0]!.x, P[1]!.z - P[0]!.z), Math.hypot(P[2]!.x - P[1]!.x, P[2]!.z - P[1]!.z)) <= 30) continue;
+      let area2 = 0;
+      for (let k = 0; k < 4; k++) area2 += P[k]!.x * P[(k + 1) % 4]!.z - P[(k + 1) % 4]!.x * P[k]!.z;
+      const sg = area2 >= 0 ? 1 : -1;
+      /* where the line's 12 m strip overlaps the outline grown by 4 m: both of its edges (d = 0 and d = 12) clipped, the union kept */
+      let lo = Infinity, hi = -Infinity;
+      for (const d of [0, 6, 12]) {
+        let a = -Infinity, z = Infinity;
+        const px = ox + nx * d, pz = oz + nz * d;
+        for (let k = 0; k < 4; k++) {
+          const A = P[k]!, B = P[(k + 1) % 4]!, L = Math.hypot(B.x - A.x, B.z - A.z) || 1, qx = (-sg * (B.z - A.z)) / L, qz = (sg * (B.x - A.x)) / L;
+          const c0 = (px - A.x) * qx + (pz - A.z) * qz + 4, c1 = ux * qx + uz * qz;
+          if (Math.abs(c1) < 1e-9) { if (c0 < 0) { a = Infinity; z = -Infinity; } continue; }
+          const r = -c0 / c1;
+          if (c1 > 0) a = Math.max(a, r); else z = Math.min(z, r);
+        }
+        if (a < z) { lo = Math.min(lo, a); hi = Math.max(hi, z); }
+      }
+      if (lo >= hi) continue;
+      out = out.flatMap(([s0, s1]): [number, number][] => (hi <= s0 || lo >= s1 ? [[s0, s1]] : [[s0, Math.min(s1, lo)], [Math.max(s0, hi), s1]]).filter(([u0, u1]) => u1 - u0 > 0) as [number, number][]);
+    }
+    return out;
+  }
+
   /** A register's rows on its four corners (Торговые ряды, the shops along the wall). A narrow outline is one two-storey arcade
    *  along its long side. A deep one is a town of shops: lines of two-storey arcades 12 m deep along the long side, the outer two
    *  its façades, lanes between them, and two passages across every line, so that one sees and walks into the lanes (the lines,

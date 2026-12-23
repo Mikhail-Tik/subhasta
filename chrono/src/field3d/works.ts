@@ -307,7 +307,17 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
         const a = (23 / 24) * Math.PI * 2 + b.yaw, ca = Math.cos(a), sa = Math.sin(a);
         for (let k = 0; k < 6; k++) boxOn(b.x + ca * (r + 0.5 + k * 0.45), b.z + sa * (r + 0.5 + k * 0.45), a, -0.25, 0.25, -1.4, 1.4, y0, 0, b.h + 0.6 - k * (b.h + 0.6) / 6, WHITE, 3);
       } else if (b.kind === 'rotunda') {
-        lathe(b.x, b.z, y0, [[b.w / 2, 0], [b.w / 2, b.h], [b.w * 0.46, b.h * 1.05], [b.w * 0.3, b.h * 1.3], [0, b.h * 1.42]], 16, WHITE, 3);
+        /* a tall one is a round hall under an iron dome (the Senate's), a low one a stone ring all white (the Lobnoye Mesto) */
+        if (b.h >= 8) {
+          lathe(b.x, b.z, y0, [[b.w / 2, 0], [b.w / 2, b.h], [b.w * 0.53, b.h], [b.w * 0.53, b.h + 0.8], [b.w / 2, b.h + 0.8]], 24, WHITE, 3);
+          lathe(b.x, b.z, y0 + b.h + 0.8, [[b.w / 2, 0], [b.w * 0.47, b.w * 0.15], [b.w * 0.39, b.w * 0.27], [b.w * 0.26, b.w * 0.36], [b.w * 0.1, b.w * 0.41], [0, b.w * 0.42]], 24, IRON, 4);
+          lathe(b.x, b.z, y0 + b.h + 0.8 + b.w * 0.41, [[0.8, 0], [1, 0.8], [0.5, 1.6], [0, 1.9]], 8, GOLD, 4);
+          for (let i = 0; i < 12; i++) {
+            const a = (i / 12) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a), o = b.w / 2 + 0.06, h0 = b.h - 5.5, h1 = b.h - 1.5;
+            const P = (s: number, h: number): THREE.Vector3 => V(b.x + ca * o - sa * s, y0 + h, b.z + sa * o + ca * s);
+            m.quad(P(-0.9, h0), P(0.9, h0), P(0.9, h1), P(-0.9, h1), [0.1, 0.11, 0.13], 4); m.quad(P(-0.9, h1), P(0.9, h1), P(0.9, h0), P(-0.9, h0), [0.1, 0.11, 0.13], 4);
+          }
+        } else lathe(b.x, b.z, y0, [[b.w / 2, 0], [b.w / 2, b.h], [b.w * 0.46, b.h * 1.05], [b.w * 0.3, b.h * 1.3], [0, b.h * 1.42]], 16, WHITE, 3);
       } else if (b.kind === 'spire') {
         /* a Petersburg tower under a gilt needle: a square shaft in three narrowing tiers, a small cupola, the needle to b.h
            (a reconstruction: the plan gives the place, not the height) */
@@ -376,9 +386,9 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
         /* a hall on the plan's own footprint (the outline is the sheet's, what stands on it reconstruction: the plan gives no façade
            and no height). Where the outline is wide enough, wings round a closed court: plastered walls with a row of windows to
            each storey outside and in, a white cornice, an iron roof from the outer eaves up to a ridge over the wings' middle and
-           down to the court, an arch through the middle of the shortest side; a triangle keeps a round hall under a dome in the
-           corner opposite that side (the Senate's, as its building stands to this day). Where the outline is narrow, one long body
-           under a hipped roof (the Arsenal's strip, as the sheet draws it). */
+           down to the court, an arch through the middle of the shortest side (the Senate's dome is the register's own rotunda in
+           the triangle's corner). Where the outline is narrow, one long body under a hipped roof (the Arsenal's strip, as the sheet
+           draws it). */
         const P = b.poly, n = P.length, H = b.h, wall: [number, number, number] = b.kind === 'rows' ? WHITE : [0.87, 0.8, 0.62];
         const both = (p0: THREE.Vector3, p1: THREE.Vector3, p2: THREE.Vector3, p3: THREE.Vector3, rgb: [number, number, number], k: number): void => { m.quad(p0, p1, p2, p3, rgb, k); m.quad(p3, p2, p1, p0, rgb, k); };
         let area2 = 0;
@@ -439,19 +449,6 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
             if (gap) { arch(a, c2, -q.x, -q.z, 6, 7.5); arch(I[i]!, I[k2]!, q.x, q.z, 6, 7.5); }
             both(V(a.x, top + 0.3, a.z), V(c2.x, top + 0.3, c2.z), V(M[k2]!.x, ridge, M[k2]!.z), V(M[i]!.x, ridge, M[i]!.z), IRON, 4);
             both(V(M[i]!.x, ridge, M[i]!.z), V(M[k2]!.x, ridge, M[k2]!.z), V(I[k2]!.x, top + 0.3, I[k2]!.z), V(I[i]!.x, top + 0.3, I[i]!.z), IRON, 4);
-          }
-          if (n === 3) {
-            /* the round hall in the corner opposite the shortest side: a drum over the roof, its cornice, an iron dome, a knob */
-            const k = (short + 2) % 3, cx = (I[0]!.x + I[1]!.x + I[2]!.x) / 3, cz = (I[0]!.z + I[1]!.z + I[2]!.z) / 3, R = 12.5;
-            const dx = cx - I[k]!.x, dz = cz - I[k]!.z, dl = Math.hypot(dx, dz) || 1, hx = I[k]!.x + (dx / dl) * R * 0.7, hz = I[k]!.z + (dz / dl) * R * 0.7;
-            const hy = Math.min(y0, g.heightAt(hx, hz) - 0.6), dh = top + 7 - hy;
-            lathe(hx, hz, hy, [[R, 0], [R, dh], [R + 0.6, dh], [R + 0.6, dh + 0.8], [R, dh + 0.8]], 24, WHITE, 3);
-            lathe(hx, hz, hy + dh + 0.8, [[R, 0], [R * 0.94, R * 0.3], [R * 0.78, R * 0.55], [R * 0.52, R * 0.73], [R * 0.2, R * 0.82], [0, R * 0.84]], 24, IRON, 4);
-            lathe(hx, hz, hy + dh + 0.8 + R * 0.82, [[0.9, 0], [1.1, 0.9], [0.6, 1.8], [0, 2.1]], 8, GOLD, 4);
-            for (let i = 0; i < 12; i++) {
-              const a0 = (i / 12) * Math.PI * 2, ca = Math.cos(a0), sa = Math.sin(a0), tx = -sa, tz = ca, o = R + 0.06;
-              both(V(hx + ca * o - tx * 0.9, top + 1.6, hz + sa * o - tz * 0.9), V(hx + ca * o + tx * 0.9, top + 1.6, hz + sa * o + tz * 0.9), V(hx + ca * o + tx * 0.9, top + 5.4, hz + sa * o + tz * 0.9), V(hx + ca * o - tx * 0.9, top + 5.4, hz + sa * o - tz * 0.9), [0.1, 0.11, 0.13], 4);
-            }
           }
         } else if (n === 4) {
           /* one long body: its two short ends are the hips, the ridge runs between them half the body's width in from each */
