@@ -140,6 +140,11 @@
           "sourceId": "fn-moreau",
           "citationDetail": "Моро «meurt à Lahn, (en Bohème) le 2 septembre 1813»",
           "certainty": "S"
+        },
+        {
+          "sourceId": "bogdanovich-alexander-t4",
+          "citationDetail": "с. 165: «14 (26) августа, на рассвете, войска Наполеона двинулись к Дрездену»; с. 174: «Утром 15 (27) августа, продолжался сильный дождь» (старый стиль дат сверен по изображениям страниц)",
+          "certainty": "S"
         }
       ]
     },
