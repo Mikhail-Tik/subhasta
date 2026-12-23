@@ -305,7 +305,7 @@ export const SHAPES_POKLONNAYA: Record<string, Shape> = {
     /* the body lying on its back: calfskin with the hair on, the lighter patches of the hide */
     k.bevel(W, T, D, 0.02, CALF, [0, T / 2, 0]);
     for (let i = 0; i < 7; i++) k.put(new THREE.CircleGeometry(0.035 + (i % 3) * 0.014, 9).scale(1.5, 1, 1).rotateX(-Math.PI / 2), CALF_LIGHT, [-0.14 + (i * 0.047) % 0.28, T + 0.0012, -0.11 + ((i * 41) % 19) * 0.012], [0, i * 0.9, 0]);
-    for (let i = 0; i < 4; i++) k.put(new THREE.CircleGeometry(0.03 + (i % 2) * 0.012, 9).scale(1.4, 1, 1), CALF_LIGHT, [-0.15 + i * 0.1, T * 0.55, -D / 2 - 0.0012], [0, Math.PI, 0]);
+    for (let i = 0; i < 3; i++) k.put(new THREE.CircleGeometry(0.018 + (i % 2) * 0.008, 9).scale(1.7, 0.8, 1), CALF_LIGHT, [-0.12 + i * 0.13, T * (0.4 + (i % 2) * 0.25), -D / 2 - 0.0012], [0, Math.PI, 0]);
     /* the white straps over the body, the buckles */
     for (const x of [-0.12, 0.12]) {
       k.box(0.03, 0.004, D + 0.004, BUFF, [x, T + 0.002, 0]);

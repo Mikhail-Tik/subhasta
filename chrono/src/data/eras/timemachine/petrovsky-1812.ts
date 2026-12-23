@@ -108,7 +108,7 @@ const FIRES: V2[] = [[24, 34], [36, 27], [49, 40], [31, 50], [62, 31], [45, 60],
 const MESS = { x: 7.6, z: 8.4 };
 const BUNDLE = ahead(-3.6, 1.9);
 /* B-45: furs brought from the burning town, thrown down by the soldiers' fire (the place: ours) */
-const FURS = { x: 6.2, z: 8.6 };
+const FURS = { x: 5.3, z: 7.2 };
 /** a point of the palace in its own axes: u along its front (south-west to north-east), n out of its front towards the camp */
 const PAL = (u: number, n: number, y: number): [number, number, number] => [-38 + (u + n) * Math.SQRT1_2, y, -38 + (n - u) * Math.SQRT1_2];
 /** the domes are green on Martens's sheet */
