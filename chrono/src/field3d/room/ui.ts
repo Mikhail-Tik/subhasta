@@ -9,6 +9,7 @@ import { choiceOpen, eggsFound, questStep } from '../../core/sandbox';
 import { controlsOf } from '../shared/keys';
 import { doorDistance, neighbourLine, type Neighbour } from '../shared/doors';
 import { tie } from '../../ui/format';
+import { WOMEN } from './people';
 import { likenessOf, type Likeness } from './likeness';
 import { weatherLine } from './weather';
 /* the styles travel inside the scene's script: one file fewer in the preview artifact */
@@ -72,6 +73,23 @@ function sourcesOf(scene: RoomScene, line: Sourced): HTMLElement {
     box.append(row);
   }
   return box;
+}
+
+/** H-2: what a figure of the scene is busy with, where it is going and why, what is on its mind, what it says — as the sources have it;
+ *  a doing that is our guess says so beside it. */
+function dayOf(f: Figure): HTMLElement[] {
+  if (!f.does?.length) return [];
+  const box = el('dl', 'rm-day'), row = (k: string, v: string, ours = false): void => {
+    const dd = el('dd', '', v);
+    if (ours) dd.append(' ', el('span', 'rm-ours', 'реконструкция'));
+    box.append(el('dt', '', k), dd);
+  };
+  f.does.forEach((d, i) => row(i ? '' : WOMEN.has(f.dress) ? 'Чем занята' : 'Чем занят', d.note.text, d.note.evidence === 'reconstruction'));
+  const all = (k: 'goal' | 'mind' | 'says'): string[] => [...new Set(f.does!.map((d) => d[k]).filter((x): x is string => !!x))];
+  for (const x of all('goal')) row('Куда и зачем', x);
+  for (const x of all('mind')) row('Что на душе', x);
+  for (const x of all('says')) row('Говорит', x);
+  return [box];
 }
 
 /** lane P: what a historical person's face, hair and build are drawn from — the portraits and photographs of the likeness record
@@ -238,9 +256,11 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     h.append(el('h2', '', text), button('rm-x', '×', 'Закрыть', onClose));
     return h;
   }
-  function more(line: Sourced): HTMLElement {
+  function more(line: Sourced, ...rest: Sourced[]): HTMLElement {
     const d = el('details', 'rm-more');
     d.append(el('summary', '', 'Источник +'), sourcesOf(scene, line));
+    /* a person's doings are vouched for one by one, under their own words */
+    for (const r of rest) d.append(el('p', 'rm-src-of', r.text), sourcesOf(scene, r));
     return d;
   }
   function open(what: 'same' | 'sources' | 'keys') {
@@ -486,7 +506,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       sheet.replaceChildren();
       sheet.hidden = false;
       sheet.dataset.figure = f.id;
-      sheet.append(header('Кто это', () => { delete sheet.dataset.figure; close(); }), el('p', 'rm-cap', f.note.text), more(f.note));
+      sheet.append(header('Кто это', () => { delete sheet.dataset.figure; close(); }), el('p', 'rm-cap', f.note.text), ...dayOf(f), more(f.note, ...(f.does ?? []).map((d) => d.note)));
       const like = likenessOf(f.id);
       if (like) sheet.append(lookOf(like));
     },

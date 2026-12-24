@@ -8,10 +8,13 @@ type P3 = [number, number, number];
 const TAU = Math.PI * 2;
 const clamp01 = (x: number): number => Math.min(1, Math.max(0, x));
 const smooth = (a: number, b: number, x: number): number => { const k = clamp01((x - a) / (b - a)); return k * k * (3 - 2 * k); };
-const bell = (x: number, at: number, w: number): number => Math.exp(-(((x - at) / w) ** 2));
+/* past four widths a bell is nothing (under a millionth): most points of a head are past most of its bells */
+const bell = (x: number, at: number, w: number): number => { const d = (x - at) / w, q = d * d; return q > 14 ? 0 : Math.exp(-q); };
+/** two bells at once, over the height and across */
+const both = (x: number, at: number, w: number, y: number, to: number, v: number): number => { const d = (x - at) / w, e = (y - to) / v, q = d * d + e * e; return q > 14 ? 0 : Math.exp(-q); };
 const own = (n: number): number => { const v = Math.sin(n * 12.9898) * 43758.5453; return v - Math.floor(v); };
 /** a table of rows [y, …values] read between its rows, eased so that no ring shows */
-function read(rows: readonly (readonly number[])[], y: number, k: number): number {
+export function read(rows: readonly (readonly number[])[], y: number, k: number): number {
   if (y <= rows[0]![0]!) return rows[0]![k]!;
   for (let i = 1; i < rows.length; i++) {
     const a = rows[i - 1]!, b = rows[i]!;
@@ -36,22 +39,49 @@ export function atDetail<T>(share: number, make: () => T): T {
 export function surface(nu0: number, nv0: number, f: (u: number, v: number) => P3, tint: (u: number, v: number) => number | P3 = () => 1,
   o: { open?: boolean; keep?: (u: number, v: number) => boolean; least?: number } = {}): THREE.BufferGeometry {
   const nu = Math.min(nu0, Math.max(6, Math.round(nu0 * detail))), nv = Math.min(nv0, Math.max(o.least ?? 3, Math.round(nv0 * detail)));
-  const pos: number[] = [], col: number[] = [], idx: number[] = [], cols = o.open ? nu + 1 : nu;
-  for (let j = 0; j <= nv; j++) for (let i = 0; i < cols; i++) {
-    const u = i / nu, v = j / nv, t = tint(u, v);
-    pos.push(...f(u, v)); col.push(...(typeof t === 'number' ? [t, t, t] : t));
+  const cols = o.open ? nu + 1 : nu, n = cols * (nv + 1), pos = new Float32Array(3 * n), col = new Float32Array(3 * n), nm = new Float32Array(3 * n), idx = new (n > 65535 ? Uint32Array : Uint16Array)(6 * nu * nv);
+  for (let j = 0, k = 0; j <= nv; j++) for (let i = 0; i < cols; i++, k += 3) {
+    const u = i / nu, v = j / nv, t = tint(u, v), p = f(u, v);
+    pos[k] = p[0]; pos[k + 1] = p[1]; pos[k + 2] = p[2];
+    if (typeof t === 'number') col[k] = col[k + 1] = col[k + 2] = t; else { col[k] = t[0]; col[k + 1] = t[1]; col[k + 2] = t[2]; }
   }
+  let e = 0;
   for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) {
     if (o.keep && !o.keep((i + 0.5) / nu, (j + 0.5) / nv)) continue;
     const a = j * cols + i, b = j * cols + ((i + 1) % cols), c = a + cols, d = b + cols;
-    idx.push(a, c, b, b, c, d);
+    idx[e] = a; idx[e + 1] = idx[e + 4] = c; idx[e + 2] = idx[e + 3] = b; idx[e + 5] = d; e += 6;
   }
+  const index = e < idx.length ? idx.slice(0, e) : idx;
+  /* the normals, each the sum of its triangles by their area */
+  for (let i = 0; i < e; i += 3) {
+    const a = 3 * index[i]!, b = 3 * index[i + 1]!, c = 3 * index[i + 2]!;
+    const x1 = pos[c]! - pos[b]!, y1 = pos[c + 1]! - pos[b + 1]!, z1 = pos[c + 2]! - pos[b + 2]!, x2 = pos[a]! - pos[b]!, y2 = pos[a + 1]! - pos[b + 1]!, z2 = pos[a + 2]! - pos[b + 2]!;
+    const x = y1 * z2 - z1 * y2, y = z1 * x2 - x1 * z2, z = x1 * y2 - y1 * x2;
+    nm[a]! += x; nm[a + 1]! += y; nm[a + 2]! += z; nm[b]! += x; nm[b + 1]! += y; nm[b + 2]! += z; nm[c]! += x; nm[c + 1]! += y; nm[c + 2]! += z;
+  }
+  for (let k = 0; k < nm.length; k += 3) { const l = Math.sqrt(nm[k]! * nm[k]! + nm[k + 1]! * nm[k + 1]! + nm[k + 2]! * nm[k + 2]!) || 1; nm[k]! /= l; nm[k + 1]! /= l; nm[k + 2]! /= l; }
+  outward(pos, nm, index, cols, nv);
   const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute('tint', new THREE.Float32BufferAttribute(col, 3));
-  g.setIndex(idx);
-  g.computeVertexNormals();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(nm, 3));
+  g.setAttribute('tint', new THREE.BufferAttribute(col, 3));
+  g.setIndex(new THREE.BufferAttribute(index, 1));
   return g;
+}
+/** A form drawn from its top down winds the other way: turned, so that every normal looks out of it (a shadow is asked for a little way
+ *  along the normal, and one that looked in would shade its own cloth). */
+function outward(pos: Float32Array, nm: Float32Array, idx: Uint16Array | Uint32Array, cols: number, nv: number): void {
+  let out = 0;
+  for (let j = 0; j <= nv; j++) {
+    let x = 0, y = 0, z = 0;
+    const from = 3 * j * cols, to = from + 3 * cols;
+    for (let k = from; k < to; k += 3) { x += pos[k]!; y += pos[k + 1]!; z += pos[k + 2]!; }
+    x /= cols; y /= cols; z /= cols;
+    for (let k = from; k < to; k += 3) out += (pos[k]! - x) * nm[k]! + (pos[k + 1]! - y) * nm[k + 1]! + (pos[k + 2]! - z) * nm[k + 2]!;
+  }
+  if (out >= 0) return;
+  for (let i = 0; i < idx.length; i += 3) { const b = idx[i + 1]!; idx[i + 1] = idx[i + 2]!; idx[i + 2] = b; }
+  for (let k = 0; k < nm.length; k++) nm[k] = -nm[k]!;
 }
 /** the angle of u about the body: 0 at the figure's right (+x), a quarter turn on at the back (+z), so −z is the front */
 const round = (u: number): [number, number] => [Math.cos(u * TAU), Math.sin(u * TAU)];
@@ -62,11 +92,11 @@ const oval = (c: number, s: number, w: number, d: number, n: number): [number, n
 /* ———— the trunk ———— */
 
 /** height, half the breadth, how deep the front and the back stand from the axis: a man's coat, a woman's dress */
-const MAN: readonly (readonly number[])[] = [
+export const MAN: readonly (readonly number[])[] = [
   [0.80, 0.125, 0.07, 0.078], [0.845, 0.15, 0.084, 0.094], [0.935, 0.153, 0.088, 0.097], [1.0, 0.141, 0.082, 0.084], [1.08, 0.149, 0.087, 0.088],
-  [1.17, 0.166, 0.094, 0.098], [1.27, 0.182, 0.101, 0.106], [1.33, 0.192, 0.099, 0.104], [1.37, 0.188, 0.09, 0.096], [1.4, 0.169, 0.079, 0.086],
-  [1.425, 0.127, 0.066, 0.074], [1.45, 0.076, 0.054, 0.062], [1.465, 0.055, 0.047, 0.053]];
-const WOMAN: readonly (readonly number[])[] = [
+  [1.17, 0.166, 0.094, 0.098], [1.27, 0.182, 0.101, 0.106], [1.33, 0.192, 0.099, 0.104], [1.37, 0.189, 0.09, 0.096], [1.4, 0.172, 0.079, 0.087],
+  [1.425, 0.134, 0.066, 0.076], [1.45, 0.076, 0.054, 0.062], [1.465, 0.055, 0.047, 0.053]];
+export const WOMAN: readonly (readonly number[])[] = [
   [0.80, 0.1, 0.06, 0.066], [0.845, 0.146, 0.084, 0.096], [0.935, 0.156, 0.09, 0.104], [1.0, 0.128, 0.077, 0.082], [1.05, 0.12, 0.073, 0.076],
   [1.15, 0.136, 0.089, 0.082], [1.235, 0.152, 0.113, 0.09], [1.3, 0.161, 0.1, 0.092], [1.35, 0.166, 0.084, 0.086], [1.385, 0.152, 0.073, 0.077],
   [1.415, 0.11, 0.06, 0.068], [1.445, 0.064, 0.05, 0.057], [1.465, 0.05, 0.043, 0.049]];
@@ -80,11 +110,11 @@ export function trunkAt(y: number, c: number, s: number, off = 0, woman = false)
 export const frontAt = (y: number, woman = false): number => read(woman ? WOMAN : MAN, y, 2);
 
 /** The trunk in its cloth from y0 to y1: the chest, the shoulders sloping to the neck, drawn in at the waist; creases at the waist. */
-export function trunk(y0: number, y1: number, seed: number, woman = false): THREE.BufferGeometry {
-  const fold = (u: number, y: number): number => Math.sin(u * TAU * 7 + seed * 9 + y * 31) * bell(y, 1.03, 0.05) + 0.7 * Math.sin(u * TAU * 5 - y * 47 + seed * 5) * bell(y, 1.2, 0.09);
+export function trunk(y0: number, y1: number, seed: number, woman = false, pad = 0): THREE.BufferGeometry {
+  const fold = (u: number, y: number): number => Math.sin(u * TAU * 7 + seed * 9 + y * 31) * bell(y, 1.03, 0.05) + 0.55 * Math.sin(u * TAU * 5 - y * 47 + seed * 5) * bell(y, 1.2, 0.09);
   return surface(26, y1 - y0 > 0.3 ? 20 : 8, (u, v) => {
     const y = y0 + (y1 - y0) * v, [c, s] = round(u), end = v === 0 || (v === 1 && y1 > 1.44) ? 0.001 : 1;
-    const [x, z] = trunkAt(y, c, s, 0.0022 * fold(u, y), woman);
+    const [x, z] = trunkAt(y, c, s, 0.0022 * fold(u, y) + pad * smooth(1.455, 1.39, y), woman);
     return [x * end, y, z * end];
   }, (u, v) => {
     const y = y0 + (y1 - y0) * v, [c, s] = round(u);
@@ -102,9 +132,9 @@ export function band(y: number, h: number, t: number, seed: number, woman = fals
 }
 
 /** A strap on the trunk: high at `side` (±1) near the neck, low at the other hip, w broad. */
-export function strapOn(side: number, w: number, yc = 1.18, tilt = 0.232): THREE.BufferGeometry {
+export function strapOn(side: number, w: number, yc = 1.182, tilt = 0.243): THREE.BufferGeometry {
   const mid = (u: number): THREE.Vector3 => {
-    const a = u * TAU, y = yc + tilt * Math.cos(a), [x, z] = trunkAt(y, side * Math.cos(a), Math.sin(a) * 0.8, 0.009 + 0.024 * smooth(1.015, 0.96, y));
+    const a = u * TAU, y = yc + tilt * Math.cos(a), [x, z] = trunkAt(y, side * Math.cos(a), Math.sin(a) * 0.8, 0.01 + 0.024 * smooth(1.015, 0.96, y) + 0.008 * smooth(1.3, 1.4, y));
     return new THREE.Vector3(x, y, z);
   };
   return surface(64, 1, (u, v) => {
@@ -130,6 +160,14 @@ export function skirt(top: number, hem: number, rTop: number, rBot: number, dept
   }, (u, v) => { const k = 1 - v; return (1 + 0.34 * fold(a0 + u * turn, k) * k ** 0.6) * (0.82 + 0.18 * smooth(0, 0.16, k)); }, { open: span < 1 });
 }
 
+/** A strip of cloth that hangs over a skirt (a sash's end, a ribbon): from y0 to y1 at `x`, w broad, its face where `z(y)` says. */
+export function strip(x: number, y0: number, y1: number, w: number, z: (y: number) => number, lean: number, seed: number): THREE.BufferGeometry {
+  return surface(8, 8, (u, v) => {
+    const [c, s] = round(u), y = y0 + (y1 - y0) * v, wave = 0.006 * Math.sin(v * 5 + seed) * v, half = (w / 2) * (0.62 + 0.38 * smooth(0, 0.35, v));
+    return [x + lean * v + c * half, y, z(y) + s * 0.005 + wave + 0.004 * Math.sin(c * 4 + seed)];
+  }, (u, v) => (0.8 + 0.2 * smooth(0, 0.2, v)) * (1 + 0.12 * Math.sin(u * 19 + seed)));
+}
+
 /* ———— limbs: the rest pose hangs them straight down, so their rings lie level ———— */
 
 /** the share of a limb's rings that round off an end */
@@ -152,7 +190,56 @@ export function limbOf(a: P3, b: P3, rows: readonly (readonly number[])[], o: { 
   }, { least: o.cap0 || o.cap1 ? 7 : 3 });
 }
 
-/** A hand at the wrist `w`, hanging, its palm to the thigh and the thumb in front; `curl` 0 open … 1 closed on a shaft. */
+/* the way of an arm at rest, from inside the shoulder over its round and down to the wrist: nodes 0 … 5, the elbow the fourth */
+const ARM_WAY = (side: number, out: number): THREE.CatmullRomCurve3 => new THREE.CatmullRomCurve3(([[-0.095, 1.368, 0.004], [-0.042, 1.369, 0.002], [0.0025, 1.336, 0], [0.0175, 1.262, 0.002], [0.035, 1.085, 0.01], [0.045, 0.83, -0.005]] as const)
+  .map(([x, y, z]) => new THREE.Vector3(side * (out + x), y, z)), false, 'catmullrom', 0.5);
+/** node, half breadth, half depth: an arm in its sleeve; a bare arm, the calf of the forearm and the narrow wrist */
+const SLEEVE: readonly (readonly number[])[] = [[0, 0.034, 0.046], [1, 0.0435, 0.06], [2, 0.0495, 0.0635], [3, 0.0495, 0.059], [3.5, 0.0485, 0.0545], [4, 0.0465, 0.0495], [4.3, 0.047, 0.05], [4.7, 0.0415, 0.0435], [5, 0.0385, 0.0405]];
+const BARE: readonly (readonly number[])[] = [[0, 0.034, 0.044], [1, 0.043, 0.054], [2, 0.0475, 0.0565], [3, 0.0445, 0.052], [3.5, 0.0425, 0.0465], [4, 0.036, 0.039], [4.25, 0.0395, 0.042], [4.6, 0.033, 0.036], [5, 0.0235, 0.0295]];
+/** The arm as one piece of cloth, or bare, from node `from` to `to`: over the shoulder, gathered at the elbow, open at its end with the
+ *  edge turned in. `k` its fulness; `flare` how much wider it opens at the end. */
+export function armOf(side: number, out: number, o: { from?: number; to?: number; k?: number; bare?: boolean; seed?: number; crease?: number; flare?: number; end?: boolean } = {}): THREE.BufferGeometry {
+  const way = ARM_WAY(side, out), from = o.from ?? 0, to = o.to ?? 5, k = o.k ?? 1, rows = o.bare ? BARE : SLEEVE, seed = o.seed ?? 0, much = o.crease ?? (o.bare ? 0 : 1);
+  /* the rings crowd over the shoulder and at the elbow */
+  const marks = [0, 0.7, 1.3, 1.9, 2.5, 3.1, 3.5, 3.75, 3.9, 4.02, 4.14, 4.3, 4.65, 5].filter((t) => t > from + 0.05 && t < to - 0.05), at = [from, ...marks, to], n = at.length - 1, turnIn = o.end ?? !o.bare;
+  const crease = (u: number, t: number): number => much * (0.18 + 1.2 * bell(t, 4, 0.32) + 0.8 * bell(t, 3, 0.35) + 0.5 * bell(t, 4.95, 0.2)) * Math.sin(t * 17 + 1.7 * Math.sin(u * TAU + seed) + seed * 7);
+  const node = (v: number): number => { const x = v * n, i = Math.min(n - 1, Math.floor(x)); return at[i]! + (at[i + 1]! - at[i]!) * (x - i); };
+  const rings = n + (turnIn ? 1 : 0);
+  return surface(o.bare ? 12 : 14, rings, (u, v) => {
+    const over = turnIn && v > n / rings + 1e-6, t = turnIn ? node(Math.min(1, (v * rings) / n)) : node(v), c = way.getPoint(t / 5), d = way.getTangent(t / 5), [a, b] = round(u);
+    /* across the arm in the plane of the shoulders, and along the way the figure faces */
+    const nx = -d.y, ny = d.x, l = Math.hypot(nx, ny) || 1, e = 0.0032 * crease(u, t), wide = 1 + (o.flare ?? 0) * smooth(to - 0.9, to, t);
+    const r1 = (read(rows, t, 1) * k * wide + e) * (over ? 0.82 : 1), r2 = (read(rows, t, 2) * k * wide + e) * (over ? 0.82 : 1);
+    return [c.x + a * r1 * nx / l, c.y + a * r1 * ny / l + (over ? 0.006 : 0), c.z + b * r2];
+  }, (u, v) => {
+    const over = turnIn && v > n / rings + 1e-6, t = turnIn ? node(Math.min(1, (v * rings) / n)) : node(v), [a] = round(u);
+    return over ? 0.4 : (1 + 0.15 * crease(u, t)) * (1 - 0.26 * Math.max(0, -a * side) * smooth(1.6, 2.8, t));
+  });
+}
+
+/* a leg from the hip to the ankle, its rings level: height, half breadth, how deep the front and the back stand from the middle of the bone */
+const LEGS = {
+  trousers: [[0.07, 0.0545, 0.06, 0.062], [0.095, 0.0535, 0.062, 0.061], [0.14, 0.0515, 0.0545, 0.061], [0.24, 0.0535, 0.0525, 0.066], [0.34, 0.056, 0.0535, 0.0715], [0.42, 0.0555, 0.057, 0.065], [0.485, 0.0565, 0.063, 0.061], [0.56, 0.0605, 0.065, 0.067], [0.67, 0.0695, 0.074, 0.0785], [0.78, 0.0775, 0.081, 0.0885], [0.86, 0.079, 0.079, 0.087], [0.935, 0.07, 0.066, 0.072]],
+  stockings: [[0.07, 0.034, 0.041, 0.041], [0.11, 0.0325, 0.035, 0.039], [0.17, 0.0365, 0.0365, 0.0475], [0.25, 0.0455, 0.0415, 0.06], [0.33, 0.0525, 0.0455, 0.0685], [0.4, 0.051, 0.0485, 0.0615], [0.45, 0.049, 0.053, 0.053], [0.485, 0.051, 0.056, 0.052], [0.53, 0.0525, 0.057, 0.055]],
+  boots: [[0.07, 0.042, 0.056, 0.05], [0.1, 0.0425, 0.05, 0.05], [0.17, 0.0455, 0.048, 0.054], [0.26, 0.0525, 0.0525, 0.066], [0.34, 0.0575, 0.0555, 0.072], [0.4, 0.056, 0.0565, 0.068], [0.45, 0.053, 0.0575, 0.058], [0.485, 0.0525, 0.058, 0.055], [0.53, 0.0525, 0.057, 0.055]],
+  bare: [[0.07, 0.034, 0.041, 0.041], [0.11, 0.0325, 0.035, 0.039], [0.17, 0.0365, 0.0365, 0.0475], [0.25, 0.0455, 0.0415, 0.06], [0.33, 0.0525, 0.0455, 0.0685], [0.4, 0.051, 0.0485, 0.0615], [0.45, 0.049, 0.054, 0.053], [0.49, 0.051, 0.058, 0.052], [0.56, 0.055, 0.06, 0.06], [0.67, 0.064, 0.069, 0.073], [0.78, 0.073, 0.077, 0.084], [0.86, 0.079, 0.08, 0.091], [0.935, 0.078, 0.072, 0.084]],
+} as const satisfies Record<string, readonly (readonly number[])[]>;
+export type LegIn = keyof typeof LEGS;
+/** where the middle of the leg stands at a height: the hip's, the knee's and the ankle's distance from the middle of the body */
+const legX = (y: number): number => (y > 0.485 ? 0.0846 + (0.092 - 0.0846) * Math.min(1, (y - 0.485) / 0.4) : 0.0782 + (0.0846 - 0.0782) * ((y - 0.075) / 0.41));
+export function legOf(side: number, what: LegIn, y1: number, y0: number, o: { k?: number; seed?: number; crease?: number } = {}): THREE.BufferGeometry {
+  const rows = LEGS[what], k = o.k ?? 1, seed = o.seed ?? 0, much = o.crease ?? (what === 'trousers' ? 1 : what === 'boots' ? 0.7 : 0);
+  const at = [y1, ...[0.9, 0.84, 0.76, 0.67, 0.59, 0.545, 0.515, 0.485, 0.455, 0.42, 0.37, 0.3, 0.22, 0.15, 0.105].filter((y) => y < y1 - 0.012 && y > y0 + 0.012), y0], n = at.length - 1;
+  const height = (v: number): number => { const x = v * n, i = Math.min(n - 1, Math.floor(x)); return at[i]! + (at[i + 1]! - at[i]!) * (x - i); };
+  const crease = (u: number, y: number): number => much * (0.25 + 0.9 * bell(y, 0.485, 0.08) + 0.9 * bell(y, 0.11, 0.07) + 0.5 * bell(y, 0.86, 0.06)) * Math.sin(y * 62 + 1.8 * Math.sin(u * TAU + seed) + seed * 7);
+  return surface(what === 'trousers' || what === 'bare' ? 14 : 12, n, (u, v) => {
+    const y = height(v), [c, s] = round(u), e = 0.0032 * crease(u, y);
+    return [side * legX(y) + c * (read(rows, y, 1) * k + e), y, 0.004 + s * (read(rows, y, s < 0 ? 2 : 3) * k + e)];
+  }, (u, v) => { const y = height(v), [c] = round(u); return (1 + 0.15 * crease(u, y)) * (1 - 0.3 * Math.max(0, -c * side) * (0.5 + 0.5 * smooth(0.4, 0.8, y))); });
+}
+
+/** A hand at the wrist `w`, hanging, its palm to the thigh and the thumb in front; `curl` 0 open … 1 closed on a shaft. The palm, the
+ *  four fingers, the thumb. */
 export function hand(w: P3, side: number, curl: number): THREE.BufferGeometry[] {
   const inn = -side, out: THREE.BufferGeometry[] = [];
   out.push(surface(10, 6, (u, v) => {
@@ -236,29 +323,29 @@ function headAt(y: number, c: number, s: number, face: Face, off = 0): P3 {
     const ax = Math.abs(x), eg = face.eyeGap ?? 1, bh = 0.004 * (face.browH ?? 0), L = face.noseLen ?? 1, nw = face.noseW ?? 1, hook = face.hook ?? 0;
     const lp = face.lips ?? 1, mw = face.mouth ?? 1;
     /* the brow ridge and the root of the nose under it, the sockets, the cheekbones, the forehead's dome */
-    z -= 0.005 * face.brow * bell(y, 0.021 + bh, 0.008) * bell(ax, 0.027 * eg, 0.022) - 0.002 * bell(y, 0.011 + bh, 0.006) * bell(ax, 0, 0.01);
+    z -= 0.005 * face.brow * both(y, 0.021 + bh, 0.008, ax, 0.027 * eg, 0.022) - 0.002 * both(y, 0.011 + bh, 0.006, ax, 0, 0.01);
     /* the sockets: flat at the bottom, as wide as the eye, so that the whole almond shows between the lids */
     const sx = (ax - 0.031 * eg) / 0.0135, sy = (y - 0.003 - 0.4 * bh) / 0.0085;
-    z += 0.0085 / (1 + sx ** 4) / (1 + sy ** 4) + 0.003 * bell(y, 0.004 + 0.4 * bh, 0.013) * bell(ax, 0.031 * eg, 0.02);
-    z -= (0.002 + 0.0045 * (face.cheek ?? 0)) * bell(y, -0.011, 0.012) * bell(ax, 0.048, 0.013) + 0.003 * bell(y, -0.028, 0.016) * bell(ax, 0.043, 0.016);
-    z -= 0.0045 * (face.forehead ?? 0) * bell(y, 0.06, 0.024) * bell(ax, 0, 0.05);
+    z += 0.0085 / (1 + sx ** 4) / (1 + sy ** 4) + 0.003 * both(y, 0.004 + 0.4 * bh, 0.013, ax, 0.031 * eg, 0.02);
+    z -= (0.002 + 0.0045 * (face.cheek ?? 0)) * both(y, -0.011, 0.012, ax, 0.048, 0.013) + 0.003 * both(y, -0.028, 0.016, ax, 0.043, 0.016);
+    z -= 0.0045 * (face.forehead ?? 0) * both(y, 0.06, 0.024, ax, 0, 0.05);
     /* the muzzle: the mouth stands forward of the eyes */
-    z -= 0.006 * bell(y, -0.056, 0.02) * bell(ax, 0, 0.028);
+    z -= 0.006 * both(y, -0.056, 0.02, ax, 0, 0.028);
     /* the nose: its bridge from the brow down to the tip, longer or shorter; a hump on the bridge, the wings and a round tip */
     const top = 0.016, down = clamp01((top - y) / (0.046 * L));
     const ridge = (0.0045 + 0.0205 * down ** 1.25 + 0.0036 * hook * bell(down, 0.45, 0.17) * (hook > 0 ? 1 : 0.7)) * face.nose * smooth(0.026, 0.008, y) * smooth(top - 0.0535 * L, top - 0.047 * L, y);
     z -= ridge * bell(ax, 0, (0.0078 + 0.005 * down) * nw);
     const tip = top - 0.046 * L;
-    z -= 0.0045 * face.nose * bell(y, tip + 0.003, 0.0055) * bell(ax, 0.0135 * nw, 0.0046) + 0.0045 * (face.bulb ?? 0) * face.nose * bell(y, tip + 0.002, 0.0065) * bell(ax, 0, 0.009 * nw);
+    z -= 0.0045 * face.nose * both(y, tip + 0.003, 0.0055, ax, 0.0135 * nw, 0.0046) + 0.0045 * (face.bulb ?? 0) * face.nose * both(y, tip + 0.002, 0.0065, ax, 0, 0.009 * nw);
     /* the lips over the line of the mouth; the chin and the hollow above it */
-    z -= ((0.004 * bell(y, -0.0535, 0.0042) + 0.0036 * bell(y, -0.0635, 0.0046)) * lp * bell(ax, 0, 0.02 * mw) - 0.003 * bell(y, -0.0585, 0.0024) * bell(ax, 0, 0.023 * mw));
-    z -= (0.005 + 0.006 * (face.chin ?? 0)) * bell(y, -0.094, 0.011) * bell(ax, 0, 0.02);
-    z += 0.0035 * bell(y, -0.077, 0.006) * bell(ax, 0, 0.02);
-    z -= 0.007 * full * bell(y, -0.104, 0.012) * bell(ax, 0, 0.04) + 0.0055 * full * bell(y, -0.043, 0.022) * bell(ax, 0.04, 0.019);
+    z -= ((0.004 * bell(y, -0.0535, 0.0042) + 0.0036 * bell(y, -0.0635, 0.0046)) * lp * bell(ax, 0, 0.02 * mw) - 0.003 * both(y, -0.0585, 0.0024, ax, 0, 0.023 * mw));
+    z -= (0.005 + 0.006 * (face.chin ?? 0)) * both(y, -0.094, 0.011, ax, 0, 0.02);
+    z += 0.0035 * both(y, -0.077, 0.006, ax, 0, 0.02);
+    z -= 0.007 * full * both(y, -0.104, 0.012, ax, 0, 0.04) + 0.0055 * full * both(y, -0.043, 0.022, ax, 0.04, 0.019);
     /* jowls hang at the jaw's corners; a double chin fills the angle under the jaw */
-    z -= 0.0045 * jowl * bell(y, -0.082, 0.016) * bell(ax, 0.042, 0.016) + 0.013 * (face.chin2 ?? 0) * smooth(-0.094, -0.114, y) * bell(ax, 0, 0.05);
+    z -= 0.0045 * jowl * both(y, -0.082, 0.016, ax, 0.042, 0.016) + 0.013 * (face.chin2 ?? 0) * smooth(-0.094, -0.114, y) * bell(ax, 0, 0.05);
     /* the scar's dent: by the outer corner of the right eye (the side +x) */
-    z += 0.0016 * (face.scar ?? 0) * bell(y, 0.0, 0.006) * bell(x, 0.05 * eg, 0.006);
+    z += 0.0016 * (face.scar ?? 0) * both(y, 0.0, 0.006, x, 0.05 * eg, 0.006);
   }
   return [x, y * face.long - 0.006 * (face.chin2 ?? 0) * smooth(-0.098, -0.114, y) * smooth(0.2, -0.6, s), z];
 }
@@ -291,23 +378,23 @@ export function head(face: Face, skin: THREE.Color, hair: THREE.Color, fine = fa
   return surface(fine ? 50 : 38, fine ? 42 : 32, (u, v) => { const [c, s] = round(turn(u)); return headAt(headY(v), c, s, face); }, (u, v) => {
     const y = headY(v), [c, s] = round(turn(u)), [x] = headAt(y, c, s, face), ax = Math.abs(x), front = s < 0 ? 1 : 0;
     const r = new THREE.Color().copy(skin), mul = (m: P3, k: number): void => { r.r *= 1 + (m[0] - 1) * k; r.g *= 1 + (m[1] - 1) * k; r.b *= 1 + (m[2] - 1) * k; };
-    mul([1.03, 0.82, 0.78], front * 0.8 * bell(y, -0.03, 0.02) * bell(ax, 0.046, 0.02));
-    mul([1.02, 0.84, 0.8], front * 0.8 * bell(y, -0.03, 0.008) * bell(ax, 0, 0.013));
+    mul([1.03, 0.82, 0.78], front * 0.8 * both(y, -0.03, 0.02, ax, 0.046, 0.02));
+    mul([1.02, 0.84, 0.8], front * 0.8 * both(y, -0.03, 0.008, ax, 0, 0.013));
     mul([0.9, 0.62, 0.6], front * 0.85 * smooth(0.0225, 0.012, ax) * Math.max(bell(y, -0.0538, 0.0032), bell(y, -0.0628, 0.0036)));
     mul([0.5, 0.34, 0.33], front * smooth(0.0245, 0.019, ax) * bell(y, -0.0585, 0.0022));
-    mul([0.62, 0.52, 0.5], front * bell(y, 0.004, 0.0105) * bell(ax, 0.031, 0.0145));
-    mul([0.7, 0.62, 0.6], front * bell(y, -0.039, 0.0035) * bell(ax, 0.004, 0.012));
+    mul([0.62, 0.52, 0.5], front * both(y, 0.004, 0.0105, ax, 0.031, 0.0145));
+    mul([0.7, 0.62, 0.6], front * both(y, -0.039, 0.0035, ax, 0.004, 0.012));
     mul([0.72, 0.64, 0.62], smooth(-0.085, -0.108, y));
     if (face.old) {
       /* from the wings of the nose to the corners of the mouth; under the eyes; a paler skin */
       mul([0.74, 0.62, 0.58], front * 0.75 * face.old * bell(ax, 0.017 + Math.max(0, -0.034 - y) * 0.42, 0.004) * smooth(-0.03, -0.038, y) * smooth(-0.074, -0.062, y));
-      mul([0.78, 0.66, 0.66], front * 0.6 * face.old * bell(y, -0.0125, 0.004) * bell(ax, 0.031, 0.013));
+      mul([0.78, 0.66, 0.66], front * 0.6 * face.old * both(y, -0.0125, 0.004, ax, 0.031, 0.013));
       mul([0.98, 1.05, 1.08], 0.5 * face.old);
     }
     /* the scars of a bullet: by the right eye's outer corner and at the left temple */
     if (face.scar) {
-      mul([1.06, 0.82, 0.8], face.scar * front * bell(y, 0.001, 0.0045) * bell(x, 0.05 * (face.eyeGap ?? 1), 0.0055));
-      mul([1.05, 0.84, 0.82], face.scar * bell(y, 0.02, 0.006) * bell(x, -0.066, 0.006) * smooth(0.4, -0.2, s));
+      mul([1.06, 0.82, 0.8], face.scar * front * both(y, 0.001, 0.0045, x, 0.05 * (face.eyeGap ?? 1), 0.0055));
+      mul([1.05, 0.84, 0.82], face.scar * both(y, 0.02, 0.006, x, -0.066, 0.006) * smooth(0.4, -0.2, s));
     }
     const bt = face.browThick ?? 1, bh = 0.004 * (face.browH ?? 0), eg = face.eyeGap ?? 1;
     const b = Math.min(1, front * (0.25 + 0.15 * bt) * bell(y, 0.0205 + bh + 0.004 * bell(ax, 0.034 * eg, 0.012), 0.0026 + 0.0014 * bt) * smooth(0.012 * eg - 0.002, 0.018 * eg - 0.002, ax) * smooth(0.055 * eg, 0.043 * eg, ax));
@@ -537,13 +624,36 @@ export function veilOf(face: Face, thick: number, brow: number, cheek: number, n
 }
 
 /** A cloth on the shoulders, its lower edge at `low(a)` metres, open between the angles about the front: a shawl, a cloak. */
-export function mantle(low: (a: number) => number, a0: number, a1: number, out: number, seed: number): THREE.BufferGeometry {
+export function mantle(low: (a: number) => number, a0: number, a1: number, out: number, seed: number, slant = 0): THREE.BufferGeometry {
   return surface(36, 16, (u, v) => {
-    const a = a0 + (a1 - a0) * u, c = Math.cos(a), s = Math.sin(a), y1 = low(a), y = 1.452 + (y1 - 1.452) * v, d = 1.452 - y, fold = Math.sin(a * 9 + seed * 5 + 0.6 * Math.sin(v * 4)) * smooth(0.05, 0.7, d);
+    const b0 = a0 + slant * smooth(0.08, 0.6, v), a = b0 + (a1 - b0) * u, c = Math.cos(a), s = Math.sin(a), y1 = low(a), y = 1.452 + (y1 - 1.452) * v, d = 1.452 - y, fold = Math.sin(a * 9 + seed * 5 + 0.6 * Math.sin(v * 4)) * smooth(0.05, 0.7, d);
     /* from the neck over the arms, then straight down and a little outward */
     const w = 0.068 + 0.212 * smooth(-0.02, 0.115, d) + out * d, dep = 0.058 + 0.075 * smooth(-0.02, 0.15, d) + out * 0.9 * d, [x, z] = oval(c, s, w + 0.014 * fold, dep + 0.014 * fold, 2.1);
     return [x, y, z + 0.008];
   }, (u, v) => (1 + 0.24 * Math.sin((a0 + (a1 - a0) * u) * 9 + seed * 5 + 0.6 * Math.sin(v * 4)) * smooth(0.05, 0.5, v)) * (0.9 + 0.1 * v), { open: true });
+}
+
+/** The leg wrapped in linen from the ankle to under the knee, the cord of the bast shoe wound crosswise about it: the wraps, the cord. */
+export function wraps(side: number, seed: number): THREE.BufferGeometry[] {
+  const rows = [[0.06, 0.043, 0.05, 0.05], [0.12, 0.041, 0.045, 0.048], [0.2, 0.048, 0.047, 0.06], [0.3, 0.056, 0.052, 0.072], [0.37, 0.055, 0.054, 0.068], [0.4, 0.05, 0.05, 0.06]], at = (a: number, y: number, off: number): P3 => {
+    const c = Math.cos(a), s = Math.sin(a); return [side * legX(y) + c * (read(rows, y, 1) + off), y, 0.004 + s * (read(rows, y, s < 0 ? 2 : 3) + off)]; };
+  const cloth = surface(14, 16, (u, v) => at(u * TAU, 0.4 - 0.34 * v, 0.0025 * Math.sin((0.4 - 0.34 * v) * 150 + u * TAU + seed)), (u, v) => 0.9 + 0.12 * Math.sin((0.4 - 0.34 * v) * 150 + u * TAU + seed));
+  const cord = (turn: number): THREE.BufferGeometry => surface(5, 44, (u, v) => { const y = 0.09 + 0.29 * v, p = at(turn * (v * TAU * 2.5) + (turn > 0 ? 0 : Math.PI), y, 0.004 + 0.003 * Math.cos(u * TAU)); return [p[0], p[1] + 0.004 * Math.sin(u * TAU), p[2]]; });
+  return [cloth, cord(1), cord(-1)];
+}
+
+/** A round hat on the crown: a low band of curled lamb rising to its flat top; a bowler with its curled brim. Its foot is at the brow. */
+export function lambCap(h: number, seed: number): THREE.BufferGeometry {
+  return surface(26, 9, (u, v) => {
+    const [c, s] = round(u), y = v < 0.7 ? (v / 0.7) * h : h + 0.006 * Math.sin(((v - 0.7) / 0.3) * Math.PI / 2), r = v < 0.7 ? 1.06 + 0.07 * Math.sin((v / 0.7) * Math.PI) : 1.06 * Math.cos(((v - 0.7) / 0.3) * Math.PI / 2) + 0.002, w = 0.0022 * Math.sin(u * 61 + v * 37 + seed);
+    return [c * (0.094 * r + w), y - 0.01 * Math.max(0, -s) * (v < 0.7 ? 1 - v / 0.7 : 0), 0.004 + s * (0.112 * r + w)];
+  }, (u, v) => 0.82 + 0.22 * Math.abs(Math.sin(u * 61 + v * 37 + seed)));
+}
+export function bowler(): THREE.BufferGeometry[] {
+  const crown = surface(26, 9, (u, v) => { const [c, s] = round(u), a = clamp01((v - 0.25) / 0.75) * Math.PI / 2, r = v < 0.25 ? 1 : Math.cos(a) ** 0.62 + 0.002, y = v < 0.25 ? v * 0.16 : 0.04 + 0.085 * Math.sin(a); return [c * 0.096 * r, y, 0.004 + s * 0.114 * r]; });
+  const brim = surface(30, 5, (u, v) => { const [c, s] = round(u), k = v <= 0.5 ? v * 2 : 2 - v * 2, out = 0.045 * k; return [c * (0.093 + out), 0.002 + 0.02 * k * k * Math.abs(c) - 0.006 * k * Math.abs(s) + (v > 0.5 ? -0.004 : 0.004), 0.004 + s * (0.11 + out)]; });
+  const ribbon = surface(26, 2, (u, v) => { const [c, s] = round(u); return [c * 0.0985, 0.004 + 0.026 * v, 0.004 + s * 0.1165]; });
+  return [crown, brim, ribbon];
 }
 
 /** The toga: wound from the left shoulder under the right arm and down to the shins, its folds running aslant. */

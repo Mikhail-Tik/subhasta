@@ -29,7 +29,10 @@
    material (`books`) and a stack of books carried in both hands (`holds: 'books'`), for the Reading Room of the British Museum;
    additive. Schema 2.18 (23 Dec 2026, approved by the project's author the same day): the weather of the scene's day (`weather`: how much
    of the sky is clouded, what falls, mist, the wind, whether snow lies, and the line that says what it rests on) and the sound of rain
-   (`rain`); additive — a scene of 2.17 is read as before (ROOM_SCHEMA_READS) and has no weather of its own. Schema 2.20
+   (`rain`); additive — a scene of 2.17 is read as before (ROOM_SCHEMA_READS) and has no weather of its own. Schema 2.19
+   (24 Dec 2026; the author gave schema decisions of this kind over on 23 Dec): what a person is busy with (`Figure.does`: one doing after
+   another — warming the hands, smoking, crossing oneself, counting money — with whom, for what, what is on their mind, each with its source
+   or marked a reconstruction); additive — a figure without it stands, talks and walks as before. Schema 2.20
    (24 Dec 2026, S-2; 2.19 is lane H's): a mill's looms, gas, beds and peat (`Clutter`), a room's lamplight (`RoomSpace.lamps`), a hall whose
    work stops by a thing's action (`RoomScene.halt`), the sounds of looms and of a clapper; additive. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
@@ -278,7 +281,7 @@ export type Holds = 'bundle' | 'sack' | 'infant' | 'bricks' | 'jar' | 'basket' |
 
 /** The most figures a scene may hold: the engine draws them in one call with their places in uniform arrays of this length
  *  (raised from 16 on 21 Dec 2026, a limit of the engine, not of the schema). */
-export const MAX_PEOPLE = 32;
+export const MAX_PEOPLE = 48;
 
 /** What a figure does. Each pose is a loop of a few seconds, a function of the scene's clock only (no state). */
 export type Pose = 'stand' | 'walk' | 'talk' | 'work' | 'read' | 'sit' | 'carry'
@@ -304,7 +307,46 @@ export interface Figure {
   /** 2.8: what the figure carries: in its arms when it carries (pose `carry`; a cloth bundle if none is named), or the buckets on a
    *  yoke over its shoulders whatever its pose */
   holds?: Holds;
+  /** 2.19: what is worn over the dress or on the head for the weather and the walk of life (field3d/room/people.ts WINTER) */
+  wears?: Wears;
+  /** 2.19: what the person is busy with, one doing after another; who they are is `note` */
+  does?: Doing[];
   note: Sourced;
+}
+
+/** 2.19: outer clothes over a dress: `overcoat` a town coat with a curled-lamb collar, `poddyovka` the hooked, waisted long coat of merchants and
+ *  artisans, `tulup` a sheepskin with the wool inside, `shuba` a cloth coat on fur with a broad fur collar, `salop` a woman's wadded winter coat. */
+export interface Wears {
+  coat?: 'overcoat' | 'poddyovka' | 'tulup' | 'shuba' | 'salop';
+  /** its colour, hex; the fur or lamb of its collar */
+  color?: number; fur?: number;
+  hat?: 'bare' | 'cap' | 'peakcap' | 'lamb' | 'furcap' | 'bowler' | 'tophat' | 'shawl' | 'kerchief';
+  hatColor?: number;
+  /** wadded mittens or gloves; felt boots */
+  hands?: 'mittens' | 'gloves'; feet?: 'valenki';
+  /** a sash over the coat, its colour */
+  sash?: number;
+}
+/** 2.19: the doings a figure knows how to move in (field3d/room/acts.ts); one it has no movement for is done by standing and looking on. */
+export type Act = 'wait' | 'stand-guard' | 'walk' | 'carry' | 'carry-two' | 'hold' | 'read' | 'read-aloud' | 'listen' | 'write' | 'type' | 'phone' | 'argue' | 'talk'
+  | 'shout' | 'applaud' | 'sing' | 'pray' | 'cross-self' | 'bow' | 'kneel' | 'warm' | 'smoke' | 'drink' | 'eat' | 'sleep' | 'doze' | 'sell' | 'buy' | 'count' | 'point'
+  | 'look-out' | 'knock' | 'sweep' | 'stoke' | 'sit-idle' | 'dress' | 'weep' | 'hand' | 'rise' | 'vote' | 'embrace' | 'signal' | 'sew' | 'make' | 'play' | 'mend' | 'link' | 'pick';
+/** 2.19: what is in the hands while a doing lasts; `banner`, `cross`, `poles` stand in the scene by themselves and the hands go to them; a `horugv` is a church banner and a `fonar` a church lantern, borne upright before one. */
+export type Prop = 'cigarette' | 'pipe' | 'cup' | 'glass' | 'spoon' | 'bread' | 'pen' | 'coins' | 'knife' | 'hammer' | 'broom' | 'poker' | 'receiver' | 'cap' | 'needle' | 'tray'
+  | 'book' | 'paper' | 'newspaper' | 'icon' | 'accordion' | 'flag' | 'banner' | 'cross' | 'poles' | 'portrait' | 'portrait-lady' | 'horugv' | 'fonar' | 'rifle' | 'none';
+export interface Doing {
+  act: Act;
+  /** what is done, in a line, with its source; a guess from the surroundings says so (`evidence: 'reconstruction'`) */
+  note: Sourced;
+  /** how long it takes before the next one, seconds */
+  for?: number;
+  /** whom it is done with or turned to (a figure of the scene), or a point of the floor (a fire, a door) */
+  with?: Id; at?: [number, number];
+  holds?: Prop;
+  /** where they are going and why; what is on their mind: in the source's words or close to them, and only where the source shows it */
+  goal?: string; mind?: string;
+  /** what is said, if a source has it */
+  says?: string;
 }
 
 /** 2.6: water — a river, a canal, a pond, a bay: a moving surface with ripples, the sky in it, foam at its shore. */

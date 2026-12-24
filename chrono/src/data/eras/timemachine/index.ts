@@ -4,8 +4,9 @@
 
 import type { GroundRoute } from '../index';
 import type { RoomScene } from '../../../types/sandbox';
+import { withDoings, type DoingRow } from '../../../core/doings';
 
-export const ROOM_SCENES: Readonly<Record<string, () => Promise<RoomScene>>> = {
+const FILES: Readonly<Record<string, () => Promise<RoomScene>>> = {
   'lomonosov-lab-1752': () => import('./lomonosov-1752').then((m) => m.lomonosov1752),
   'erebuni-782bc': () => import('./erebuni-782bc').then((m) => m.erebuni782),
   'rome-forum': () => import('./rome-forum').then((m) => m.romeForum),
@@ -47,6 +48,19 @@ export const ROOM_SCENES: Readonly<Record<string, () => Promise<RoomScene>>> = {
   'prechistenka-1919-06': () => import('./prechistenka-1919').then((m) => m.prechistenka1919june),
   'maloyaroslavets-1812': () => import('./maloyaroslavets-1812').then((m) => m.maloyaroslavets1812),
 };
+/** The scenes with their people at the doings the research records give them (BOARD R-13, H-2): read with the scene, once. */
+export const ROOM_SCENES: Readonly<Record<string, () => Promise<RoomScene>>> = Object.fromEntries(Object.entries(FILES).map(([id, load]) => [id, async () => {
+  const [scene, rows] = await Promise.all([load(), import('../../doings/people.generated.json')]);
+  return busy(id, scene, (rows.default as unknown as Record<string, DoingRow[]>)[id]);
+}]));
+const seen = new Map<string, RoomScene>();
+function busy(id: string, scene: RoomScene, rows: DoingRow[] | undefined): RoomScene {
+  const had = seen.get(id);
+  if (had) return had;
+  const out = withDoings(scene, rows);
+  seen.set(id, out);
+  return out;
+}
 
 /** One city under the names it has had (board A-16): the capital on the Neva was Петербург, Петроград from 1914, Ленинград from
  *  1924, and its scenes stand in one row of epochs whatever the scene calls it in its year. */

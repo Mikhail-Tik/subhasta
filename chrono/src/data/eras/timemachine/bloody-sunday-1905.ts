@@ -20,8 +20,9 @@
    прочитанном нет. Названные люди (Гапон, его телохранители, помощник пристава Жолткевич) в сцене не изображены: лиц названных
    людей сцена не рисует, их облик — потом из полосы «Портреты». */
 
-import type { FabricPart, RoomScene, Scatter, Sourced } from '../../../types/sandbox';
+import type { Doing, FabricPart, Figure, RoomScene, Scatter, Sourced } from '../../../types/sandbox';
 import type { Provenance } from '../../../types/chronoglobe';
+import { OTDEL_CLUTTER, OTDEL_DOOR, OTDEL_FABRIC, OTDEL_HOUSE, OTDEL_ITEMS, OTDEL_PEOPLE, OTDEL_SPACE } from './narva-otdel-1905';
 
 const at = (sourceId: string, citationDetail: string, certainty: 'V' | 'S' = 'V'): Provenance => ({ sourceId, citationDetail, certainty });
 const yes = (text: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'confirmed' });
@@ -89,6 +90,8 @@ function gate(): FabricPart[] {
       out.push(box(cx - 1.0, cx + 1.0, 0, 3.2, z - 1.0, z + 1.0, 'stone', { tint: GATE_DARK }));
       out.push({ kind: 'column', at: [cx, 3.2, z], size: [1.25, H - 3.2, 1.25], material: 'plaster', tint: GATE, order: 'corinthian' });
     }
+    /* the pedestals of the warriors between the columns */
+    for (const [z0, z1] of [[GS, GS + 1.75], [GN - 1.75, GN]] as const) out.push(box(s * (PX + PW / 2) - 0.95, s * (PX + PW / 2) + 0.95, 0, 4.6, z0, z1, 'stone', { tint: GATE_DARK }));
     /* the entablature breaking forward over the columns */
     for (const z of [GS + 1.3, GN - 1.3]) out.push(box(x0 - 0.3, x1 + 0.3, H, E, z - 1.1, z + 1.1, 'plaster', { tint: GATE_DARK }));
   }
@@ -109,6 +112,21 @@ function gate(): FabricPart[] {
   }
   /* Glory herself stands in the car as a robed figure with her arm raised (the sculpture `glory` among the features, A-23): before, a
      post with a cone for a head and a bar for arms read as a rocket on the attic */
+  return out;
+}
+
+/** block letters on a cloth that looks to −z (to the soldiers): each five squares by seven, its rows as runs; `x` the middle, `y` the foot */
+const LETTERS: Record<string, string> = {
+  А: '01110 10001 10001 11111 10001 10001 10001', В: '11110 10001 10001 11110 10001 10001 11110', Д: '00110 01010 01010 01010 01010 11111 10001', Е: '11111 10000 10000 11110 10000 10000 11111',
+  Й: '01010 00100 10001 10011 10101 11001 10001', Л: '00111 01001 01001 01001 01001 01001 10001', Н: '10001 10001 10001 11111 10001 10001 10001', О: '01110 10001 10001 10001 10001 10001 01110',
+  Р: '11110 10001 10001 11110 10000 10000 10000', С: '01110 10001 10000 10000 10000 10001 01110', Т: '11111 00100 00100 00100 00100 00100 00100', Ы: '10001 10001 10001 11101 10011 10011 11101',
+  Я: '01111 10001 10001 01111 00101 01001 10001', '!': '00100 00100 00100 00100 00100 00000 00100',
+};
+function lettered(words: string, x: number, y: number, z: number, d: number): FabricPart[] {
+  const out: FabricPart[] = [], wide = words.length * 6 * d - d;
+  [...words].forEach((c, n) => LETTERS[c]?.split(' ').forEach((row, j) => {
+    for (const run of row.matchAll(/1+/g)) { const right = x + wide / 2 - (n * 6 + run.index) * d; out.push(box(right - run[0].length * d, right, y + (6 - j) * d, y + (7 - j) * d, z - 0.012, z + 0.004, 'cloth', { tint: 0x26262a })); }
+  }));
   return out;
 }
 
@@ -134,7 +152,9 @@ const fabric: FabricPart[] = [
   house(-48, -FW, -8, 18, 14, 3, BRICK, 'plain', 'brick'),
   box(-FW - 0.4, -FW, 0, 3.2, 18, 40, 'brick', { tint: 0x8a4a38 }),
   house(-50, -26, 40, 70, 15.5, 4, OCHRE),
-  house(-46, -FW, 70, 92, 8.0, 2, 0x7a5e40, 'rus-wood', 'log'),
+  /* the house of the Narva section: its ground floor is the hall one can walk into (narva-otdel-1905.ts), its upper storey and its roof over it */
+  { ...house(OTDEL_HOUSE.x0, OTDEL_HOUSE.x1, OTDEL_HOUSE.z0, OTDEL_HOUSE.z1, 4.2, 1, 0x7a5e40, 'rus-wood', 'log'), dress: { style: 'rus-wood', floors: 1, bays: 7, roof: 'gable', roofMaterial: 'shingle', plinth: 0.05 }, at: [(OTDEL_HOUSE.x0 + OTDEL_HOUSE.x1) / 2, OTDEL_HOUSE.top, (OTDEL_HOUSE.z0 + OTDEL_HOUSE.z1) / 2] },
+  ...OTDEL_FABRIC,
   house(-52, -FW, 92, 130, 15.5, 4, STRAW),
   house(-52, -FW, 130, 170, 12, 3, PALE),
   { kind: 'cylinder', at: [-38, 0, 30], size: [2.8, 34, 2.8], material: 'brick', tint: 0x8a4a38 },
@@ -157,30 +177,13 @@ const fabric: FabricPart[] = [
   house(-72, -34, -76, -70, 15.5, 4, GREY),
   house(34, 70, -76, -70, 15.5, 4, ROSE),
 
-  /* ———— what the front rows carry, drawn as part of the scene (one cannot take them up): the large portrait of the tsar in a wide
-     frame raised on two poles (no face: a dark canvas), two small portraits, two more banners, small icons, the white flag ———— */
-  box(-0.75, 0.75, 1.55, 3.25, 19.38, 19.5, 'gilt'),
-  box(-0.6, 0.6, 1.7, 3.1, 19.34, 19.38, 'cloth', { tint: 0x2e3340 }),
-  box(-0.3, 0.3, 2.35, 2.95, 19.32, 19.34, 'cloth', { tint: 0x4a4a46 }),
-  ...[-0.7, 0.7].map((x) => box(x - 0.03, x + 0.03, 0.95, 1.6, 19.44, 19.5, 'timber', { tint: 0x4a3020 })),
-  ...([[-4.3, 21.2], [4.4, 21.6]] as const).flatMap(([x, z]) => [
-    box(x - 0.28, x + 0.28, 1.45, 2.15, z - 0.04, z, 'gilt'),
-    box(x - 0.2, x + 0.2, 1.53, 2.07, z - 0.06, z - 0.04, 'cloth', { tint: 0x30343e }),
-  ]),
-  ...([[-1.9, 24.6], [6.2, 25.2]] as const).flatMap(([x, z]) => [
-    box(x - 0.025, x + 0.025, 0, 3.4, z - 0.025, z + 0.025, 'timber', { tint: 0x4a3020 }),
-    box(x - 0.5, x + 0.5, 3.0, 3.05, z - 0.03, z + 0.03, 'gilt'),
-    box(x - 0.45, x + 0.45, 1.85, 3.0, z - 0.015, z + 0.015, 'cloth', { tint: 0x8c2a22 }),
-    box(x - 0.05, x + 0.05, 3.4, 3.62, z - 0.05, z + 0.05, 'gilt'),
-  ]),
-  ...([[-2.9, 21.7], [2.3, 22.1], [-0.4, 22.4]] as const).map(([x, z]) => box(x - 0.17, x + 0.17, 1.12, 1.56, z - 0.06, z - 0.03, 'gilt')),
+  /* what the front rows carry is in their hands: the portraits, the banners, the icons (people, items; H-3) */
   ...sledge(SLED.x, SLED.z),
-  /* the white flag «Солдаты! Не стреляйте в народ» on two poles in the third row; its letters as strokes, not read */
-  box(1.5, 1.55, 0, 3.6, 26.4, 26.45, 'timber', { tint: 0x4a3020 }),
-  box(5.25, 5.3, 0, 3.6, 26.4, 26.45, 'timber', { tint: 0x4a3020 }),
+  /* the white flag «Солдаты! Не стреляйте в народ» on two poles in the third row; its words are Gurevich's (p. 60), the hand that wrote them ours */
+  box(1.5, 1.55, 0.72, 3.6, 26.4, 26.45, 'timber', { tint: 0x4a3020 }),
+  box(5.25, 5.3, 0.72, 3.6, 26.4, 26.45, 'timber', { tint: 0x4a3020 }),
   box(1.55, 5.25, 2.2, 3.45, 26.41, 26.44, 'cloth', { tint: 0xf2efe6 }),
-  ...Array.from({ length: 8 }, (_, i) => box(2.45 + i * 0.24, 2.6 + i * 0.24, 3.05, 3.3, 26.38, 26.41, 'cloth', { tint: 0x26262a })),
-  ...Array.from({ length: 13 }, (_, i) => box(1.85 + i * 0.25, 1.97 + i * 0.25 + (i % 4 === 3 ? -0.08 : 0), 2.45, 2.68, 26.38, 26.41, 'cloth', { tint: 0x26262a })),
+  ...lettered('СОЛДАТЫ!', 3.4, 2.99, 26.4, 0.047), ...lettered('НЕ СТРЕЛЯЙТЕ В НАРОД', 3.4, 2.46, 26.4, 0.029),
 ];
 
 /* the crowd: the procession's tail filling the highway behind the living figures, still, facing the gate; the onlookers along the
@@ -202,6 +205,7 @@ const ALONG: [number, number, number][] = [-1, 1].flatMap((s) => Array.from({ le
 const TAIL_NOTE = 'Гапон: за первыми рядами шла толпа «около 20-ти тыс. человек мужчин, женщин, старых и молодых» («Записки», с. 71); очевидец в берлинской брошюре — «в 18 000 до 20 000 человек» (с. 17). Число фигур, их места и одежда — наши.';
 
 const clutter: Scatter[] = [
+  ...OTDEL_CLUTTER,
   { kind: 'stander', at: TAIL,
     note: once('Хвост шествия до самого поворота шоссе.', TAIL_NOTE + ' По Гапону и Гуревич, шли без шапок — так идёт и дальняя толпа; платки на женщинах — наше.',
       at('gapon1918', 'с. 71'), at('krov1905', 'с. 17')) },
@@ -228,8 +232,73 @@ const clutter: Scatter[] = [
 /** the top of the chariot's plinth on the attic, for the six horses (kept beside gate(): A + 1.4) */
 function A_TOP(): number { return 23.2 + 1.4; }
 
+/* ———— what each has on and is busy with (schema 2.19, H-3) ————
+   The clothes are ours, after Gapon's «одетые по праздничному» (p. 71) and the frost; the men are bareheaded, their caps in their hands.
+   Each doing says where it is from; the goal and the thought are the source's own or are left out. A staff stands 0.185 m before its bearer. */
+const NO_HAT = 'Шапка в руке: шли «без шапок» — Гапон (с. 71—72), Гуревич (с. 60—61).';
+const COATS = { black: 0x26252a, brown: 0x3c2c22, navy: 0x252c3c, grey: 0x4c4a46, green: 0x2e362e, sheep: 0x8c6b48, plum: 0x3a2c36, ash: 0x565a60 } as const;
+const cold = (coat: NonNullable<Figure['wears']>['coat'], color: number, more: Figure['wears'] = {}): Pick<Figure, 'wears'> => ({ wears: { coat, color, hat: 'bare', ...more } });
+const SINGS = (basis = 'Пели, по Гуревич (с. 61) и Гапону (с. 72); Троцкий пишет «без песен», но его там не было. Кто именно пел, не сказано.'): Doing =>
+  ({ act: 'sing', for: 24, note: once('Поёт со всеми «Спаси, Господи, люди Твоя».', basis, at('gurevich1906', 'с. 61', 'S'), at('gapon1918', 'с. 72')) });
+const CROSSES: Doing = { act: 'cross-self', note: ours('Крестится на ходу.', 'Шли крестным ходом, с иконами и крестом (Гуревич, с. 60—61); кто крестился и когда, не записано.', at('gurevich1906', 'с. 60—61', 'S')) };
+const BARE: Doing = { act: 'stand-guard', holds: 'cap', for: 20, note: once('Стоит с шапкой в руке.', NO_HAT, at('gapon1918', 'с. 71—72'), at('gurevich1906', 'с. 60—61', 'S')) };
+const DAY: Record<string, Partial<Figure>> = {
+  'pristav-1': { ...cold('overcoat', COATS.black), does: [
+    { act: 'signal', for: 9, goal: 'Расчищает шествию дорогу.', note: once('Машет встречным: дайте дорогу.', 'Гапон: два полицейских офицера, «также без шапок», шли впереди, расчищая дорогу (с. 72). Жест — наш.', at('gapon1918', 'с. 72')) }, BARE] },
+  'pristav-2': { ...cold('overcoat', COATS.black), does: [BARE, { act: 'look-out', for: 14, note: ours('Смотрит на цепь солдат у ворот.', 'Мостик с солдатами перед шествием — Гуревич, с. 62; куда он глядел, не записано.', at('gurevich1906', 'с. 62', 'S')) }] },
+  'starik-1': { ...cold('poddyovka', COATS.navy), at: [-0.7, 19.685], does: [{ act: 'hold', holds: 'poles', goal: 'Несёт портрет к царю, в Зимний дворец.', note: once('Держит шест: портрет вдвоём не опускают.', 'Царские портреты несли старики — Гуревич, с. 62; рама широкая — Гапон, с. 71. Шесты — наши.', at('gurevich1906', 'с. 62', 'S'), at('gapon1918', 'с. 71')) }] },
+  'starik-2': { ...cold('overcoat', COATS.brown), at: [0.7, 19.68], does: [{ act: 'hold', holds: 'poles', goal: 'Несёт портрет к царю, в Зимний дворец.', note: once('Держит второй шест.', 'Как и первый старик: Гуревич, с. 62.', at('gurevich1906', 'с. 62', 'S')) }] },
+  yunosha: { ...cold('overcoat', COATS.navy, { hands: 'gloves' }), does: [{ act: 'hold', holds: 'none', goal: 'Мать поставила его в первый ряд: пусть увидит царя.', note: once('Держит икону перед собой обеими руками.', 'Гапон: старушка дала икону 17-летнему сыну и поставила его в первый ряд (с. 71).', at('gapon1918', 'с. 71')) }] },
+  'pervyi-ryad-1': { ...cold('overcoat', COATS.black), at: [-6.2, 20.25] }, 'pervyi-ryad-2': { ...cold('tulup', COATS.sheep, { sash: 0x6a2a22 }), at: [-5.52, 20.2] },
+  'pervyi-ryad-3': { ...cold('poddyovka', COATS.navy), at: [5.4, 20.1] }, 'pervyi-ryad-4': { ...cold('overcoat', COATS.green), at: [6.06, 20.15] },
+  'zhenshchina-1': { ...cold('salop', COATS.plum, { hat: 'shawl', hatColor: 0x8a2e28, hands: 'mittens' }), does: [
+    { act: 'link', for: 22, goal: 'Просилась в первый ряд: «чтобы своими телами защищать» Гапона.', note: once('Стоит в первом ряду плечом к плечу с мужчинами.', 'Слова женщин передаёт Гапон (с. 72).', at('gapon1918', 'с. 72')) }, CROSSES] },
+  'zhenshchina-2': { ...cold('salop', 0x2c3c4c, { hat: 'shawl', hatColor: 0x77736c }), does: [SINGS(), CROSSES] },
+  horugvenosets: { ...cold('overcoat', COATS.brown), does: [{ act: 'hold', holds: 'banner', mind: 'Гапон предупреждал: кто понесёт хоругви, может пасть первым.', note: once('Держит древко хоругви.', 'Гапон, с. 71: желающих нести было больше, чем хоругвей. Кто этот человек, не сказано.', at('gapon1918', 'с. 71')) }] },
+  'portret-maly-1': { ...cold('overcoat', COATS.black), does: [{ act: 'hold', holds: 'portrait', note: once('Держит малый портрет царя.', 'Гуревич, с. 60: кроме большого, достали два небольших портрета — царя и царицы.', at('gurevich1906', 'с. 60', 'S')) }] },
+  'portret-maly-2': { ...cold('poddyovka', COATS.grey), does: [{ act: 'hold', holds: 'portrait-lady', note: once('Держит малый портрет царицы.', 'Гуревич, с. 60.', at('gurevich1906', 'с. 60', 'S')) }] },
+  chitatel: { ...cold('overcoat', COATS.grey), pose: 'stand', does: [{ act: 'read', holds: 'none', goal: 'Хочет сам прочесть, что подают царю.', note: once('Читает петицию по дороге.', 'Гапон: кто ещё не знал содержания петиции, брали, чтобы прочесть её (с. 70).', at('gapon1918', 'с. 70')) }] },
+  putilovets: { ...cold('tulup', COATS.sheep, { sash: 0x3a3a44 }), does: [{ act: 'read', holds: 'none', mind: 'Чернорабочему платят 60 копеек в день, а просят рубль.', note: once('Смотрит в расчётную книжку.', 'Требования путиловцев от 4 января — в записке департамента полиции (сборник «Путиловец…», с. 69); книжка у него в руках — наша.', at('okun1933', 'с. 69')) }] },
+  'flag-1': { ...cold('overcoat', COATS.black), at: [1.525, 26.62], does: [{ act: 'hold', holds: 'poles', goal: '«Солдаты! Не стреляйте в народ».', note: once('Держит древко белого флага.', 'Надпись на флаге — Гуревич, с. 60; кто нёс, не сказано.', at('gurevich1906', 'с. 60—61', 'S')) }] },
+  'flag-2': { ...cold('poddyovka', COATS.brown), at: [5.275, 26.61], does: [{ act: 'hold', holds: 'poles', goal: '«Солдаты! Не стреляйте в народ».', note: once('Держит второе древко.', 'Как и первый: Гуревич, с. 60.', at('gurevich1906', 'с. 60—61', 'S')) }] },
+  'rebenok-1': { wears: { coat: 'poddyovka', color: COATS.grey, hat: 'cap', feet: 'valenki' } }, 'rebenok-2': { wears: { coat: 'tulup', color: 0x7c6248, hat: 'furcap', feet: 'valenki', sash: 0x7a3a2a } },
+  dvornik: { wears: { coat: 'tulup', color: 0x84674a, hat: 'cap', hands: 'mittens', feet: 'valenki', sash: 0x4a4238 }, does: [
+    { act: 'sweep', for: 12, note: ours('Сметает снег от ворот.', 'Обычное занятие петербургского дворника; здесь — наше допущение.') }, { act: 'look-out', for: 18, note: ours('Оставил метлу и смотрит на шествие.', 'Наше допущение.') }] },
+  baryshnya: { dress: 'dress-1917', wears: { coat: 'salop', color: 0x4a2c34, fur: 0x2a201c, hat: 'shawl', hatColor: 0xcfc8b8, hands: 'gloves' }, does: [{ act: 'look-out', note: ours('Остановилась посмотреть.', 'Любопытных в толпе видел Витте — на другом конце города (т. 1, с. 281).', at('witte1923', 'т. 1, с. 281')) }] },
+  izvozchik: { wears: { coat: 'poddyovka', color: 0x26324a, hat: 'furcap', hands: 'mittens', sash: 0x8a2e28, feet: 'valenki' }, does: [
+    { act: 'cross-self', note: ours('Снял рукавицу и крестится на иконы.', 'Наше допущение: мимо несут иконы и хоругви.') }, { act: 'warm', for: 14, goal: 'Ждёт, пока шествие пройдёт.', note: once('Греет руки: сани стоят.', 'Гапон: «движение на санях и пешее продолжалось» (с. 71); что этот возчик ждал, — наше.', at('gapon1918', 'с. 71')) }] },
+  ...Object.fromEntries(Array.from({ length: 8 }, (_, i) => [`soldat-${i + 1}`, { wears: { hat: 'lamb' as const, hatColor: 0x1c1a19 },
+    does: [{ act: 'stand-guard' as const, holds: 'rifle' as const, ...(i === 2 ? { mind: 'Привезён этой ночью из Пскова.' } : {}), note: once('Стоит в цепи с винтовкой у ноги.', 'Пехота поперёк мостика — Гуревич, с. 62; солдат «нарочно привезли в эту ночь из Пскова» — она же, с. 49. Винтовка — пехотная трёхлинейная, барашковая шапка — зимняя: наше допущение.', at('gurevich1906', 'с. 49, 62', 'S')) }] }])),
+  ofitser: { wears: { hat: 'lamb', hatColor: 0x2a2826, hands: 'gloves' }, does: [{ act: 'shout', goal: 'Приказывает остановиться и мирно разойтись: «иначе он будет принужден стрелять».', note: once('Кричит толпе громким голосом.', 'Очевидец в берлинской брошюре: толпа была в 80 шагах от цепи (с. 17).', at('krov1905', 'с. 17')) }] },
+};
+/** the bearers and singers of the second and the third row, added with their things (H-3) */
+const BEARERS: Figure[] = [
+  ...([[-2.9, 21.9, COATS.green, 'overcoat', 1.7], [2.3, 22.4, COATS.black, 'poddyovka', 1.74], [-0.4, 22.7, COATS.ash, 'overcoat', 1.68]] as const).map(([x, z, c, coat, h], i): Figure => ({
+    id: `obraz-${i + 1}`, space: 'shosse', dress: i === 1 ? 'blouse-1880s' : 'suit-1917', pose: 'stand', at: [x, z], turn: (1 - i) * 5, palette: [c, 0x2a2826, 0xd8d0c0], height: h, ...cold(coat, c),
+    note: once('Рабочий с образом во втором ряду.', 'Гапон: «во втором ряду несли хоругви и образа» (с. 71). Кто нёс, не сказано.', at('gapon1918', 'с. 71')),
+    does: [{ act: 'hold', holds: 'icon', note: once('Держит образ перед грудью.', 'Гапон, с. 71; иконы принесли около десяти утра — Гуревич, с. 61.', at('gapon1918', 'с. 71'), at('gurevich1906', 'с. 60—61', 'S')) }],
+  })),
+  ...([[-1.9, 24.785, 0x7c1f1c, COATS.navy, 1.77], [6.2, 25.385, 0x27406a, COATS.brown, 1.73]] as const).map(([x, z, cloth, c, h], i): Figure => ({
+    id: `horugv-${i + 2}`, space: 'shosse', dress: i ? 'blouse-1880s' : 'suit-1917', pose: 'stand', at: [x, z], turn: 0, palette: [c, 0x2a2826, cloth], height: h, ...cold(i ? 'tulup' : 'overcoat', i ? COATS.sheep : c),
+    note: once('Хоругвеносец.', 'Гапон: «во втором ряду несли хоругви и образа» (с. 71). Кто нёс и сколько было хоругвей, не сказано.', at('gapon1918', 'с. 71')),
+    does: [{ act: 'hold', holds: 'horugv', note: once('Держит хоругвь.', 'Гапон, с. 71; цвет полотна и образ на нём — наши.', at('gapon1918', 'с. 71')) }],
+  })),
+  { id: 'fonar', space: 'shosse', dress: 'worker-1917', pose: 'stand', at: [-1.35, 21.3], turn: 0, palette: [0x3a3632, 0x3a3632, 0x6a2a2a], height: 1.5, wears: { coat: 'poddyovka', color: 0x3c3a44, hat: 'bare', feet: 'valenki' },
+    note: once('Мальчик с церковным фонарём.', 'Гуревич называет его среди убитых в первых рядах: «мальчик, несший церковный фонарь» (с. 62). Имени она не даёт; облик — наш.', at('gurevich1906', 'с. 62', 'S')),
+    does: [{ act: 'hold', holds: 'fonar', note: once('Держит фонарь обеими руками.', 'Гуревич, с. 62.', at('gurevich1906', 'с. 62', 'S')) }] },
+  { id: 'starushka', space: 'shosse', dress: 'dress-1917', pose: 'stand', at: [4.1, 21.0], turn: 8, palette: [0x34302e, 0xcfc4ae, 0x5e4736], height: 1.56, wears: { coat: 'salop', color: 0x2e2a2c, hat: 'shawl', hatColor: 0x4a4038, hands: 'mittens', feet: 'valenki' },
+    note: once('Старушка, мать юноши с иконой.', 'Гапон: «Одна старушка… дала ему в руки икону и поставила в первый ряд» (с. 71). Шла ли она сама и где, не сказано: место — наше.', at('gapon1918', 'с. 71')),
+    does: [{ act: 'pray', for: 20, mind: 'Пусть сын увидит царя.', note: once('Шепчет молитву и не сводит глаз с сына.', 'Зачем она поставила его вперёд, пишет Гапон (с. 71); остальное — наше.', at('gapon1918', 'с. 71')) }, CROSSES] },
+  { id: 'pevchiy', space: 'shosse', dress: 'frockcoat-19c', pose: 'stand', at: [-3.4, 26.4], turn: 6, palette: [COATS.ash, 0x2a2826, 0xe0dcd2], height: 1.76, ...cold('overcoat', COATS.ash),
+    note: once('Рабочий поёт со всеми.', 'Гуревич, с. 61; Гапон, с. 72. Облик — наш.', at('gurevich1906', 'с. 61', 'S'), at('gapon1918', 'с. 72')), does: [SINGS(), BARE] },
+  { id: 'pozhiloy', space: 'shosse', dress: 'peasant-19c', pose: 'stand', at: [-9.2, 26.8], turn: 10, palette: [COATS.sheep, 0x3a3632, 0x7a3a2a], height: 1.66, wears: { coat: 'tulup', color: 0x7e6044, hat: 'bare', sash: 0x7a3a2a, feet: 'valenki' },
+    note: ours('Пожилой рабочий, вчерашний крестьянин.', 'Многие путиловцы в полицейском списке — крестьяне Псковской, Тверской, Смоленской губерний (сборник «Путиловец…», с. 75—78); сам он — собирательный.', at('okun1933', 'с. 75—78')), does: [CROSSES, BARE] },
+  { id: 'zhena', space: 'shosse', dress: 'dress-1917', pose: 'stand', at: [-10.0, 26.5], turn: 4, palette: [0x40353f, 0xcfc4ae, 0xa07c42], height: 1.6, ...cold('salop', 0x3a3a44, { hat: 'shawl', hatColor: 0xa07c42 }),
+    note: once('Работница идёт рядом с мужем.', 'Гапон: в толпе были «мужчины, женщины, старые и молодые» (с. 71); что эти двое — муж и жена, — наше.', at('gapon1918', 'с. 71')), does: [SINGS(), { act: 'listen', for: 15, with: 'pozhiloy', note: ours('Слушает мужа.', 'Наше допущение.') }] },
+];
+
 export const bloodySunday1905: RoomScene = {
-  schemaVersion: '2.18',
+  schemaVersion: '2.19',
   id: 'bloody-sunday-1905',
   place: 'Петербург',
   title: 'Кровавое воскресенье: у Нарвских ворот',
@@ -248,7 +317,8 @@ export const bloodySunday1905: RoomScene = {
       blocks: [[-FW, -RW, SN, SS], [RW, FW, SN, SS], [-PX - PW - 1.2, -PX, GN - 2.4, GS + 2.4], [PX, PX + PW + 1.2, GN - 2.4, GS + 2.4],
         [-18.6, -15.8, -1.0, 8.4], [13.9, 15.3, 16.1, 21.9], [-FW, -FW + 0.6, 18, 40]],
       eye: [-6.8, 1.7, 9.6], aim: [2.4, 2.1, 24.0], fov: 54,
-      doors: [] },
+      doors: [OTDEL_DOOR] },
+    OTDEL_SPACE,
   ],
   fabric: {
     parts: fabric,
@@ -275,14 +345,16 @@ export const bloodySunday1905: RoomScene = {
       'Скульптура условная: воины и гении — общие фигуры каркаса, колесница и Слава — тёмные массы; кони — общие кони сцен, крупнее обычных; стоят в один ряд и смотрят на заставу, навстречу шествию — допущение.',
       'Шоссе шириной 24 м, укатанный санями снег и колеи — допущение. Стороны света приблизительные: ворота к северо-северо-востоку от шествия.',
       'Речка перед воротами подо льдом и каменный мостик с железными перилами — допущение: в источниках только «мостик» (Гуревич, с. 62) и «решётка за Нарвской заставой» (Гапон, с. 70); названия речки в прочитанном нет.',
+      'Нарвский отдел: «большой дом у Нарвской заставы» с залом на две тысячи человек (Гапон, с. 49) стоит у начала шествия, в деревянном доме на западной стороне; место, облик и обстановка — наши, что в нём делали утром 9 января — по Гапону (с. 43—44, 66—67, 70—71) и Гуревич (с. 12, 60).',
       'Дома и фабрика по сторонам — допущение по общему облику окраины (Бедекер, с. 183); фабричная труба не дымит: заводы стояли (дневник Николая II, с. 208).',
-      'Большой портрет царя, два малых, белый флаг и малые иконы — часть сцены, а не предметы в руки: их нельзя взять. Портреты без лиц, надпись на флаге — штрихами, слова не воспроизведены. Размеры — наши.',
+      'Портреты, хоругви и иконы — в руках у людей, как их и несли. Что было написано на портретах, источники не говорят: большой — поясной Николай II в мундире, малые — условные. Слова на белом флаге — по Гуревич (с. 60), буквы — наши. Размеры — наши.',
+      'Зимняя одежда — наша по слову Гапона «одетые по праздничному» (с. 71): пальто с мерлушковым воротником, поддёвки, тулупы, салопы и шали. Шапки мужчины держат в руках: «без шапок» пишут Гапон (с. 71—72) и Гуревич (с. 60—61). Кто чем занят в эту минуту — по строкам источников у каждого человека; где источника нет, это сказано.',
       'Час — около 11:35: очевидец увидел толпу в 11:15, а первые выстрелы раздались в 11:40 (брошюра, с. 17—18). В сцене миг, когда толпа «на мгновение приостановилась» (с. 17).',
     ],
   },
   items: [
     {
-      id: 'petitsiya', name: 'Петиция рабочих', shape: 'petr-letter', space: 'shosse', at: [8.6, 1.28, 24.6], turn: 200, feel: 'paper', lenses: ['history', 'society'],
+      id: 'petitsiya', name: 'Петиция рабочих', shape: 'petr-letter', space: 'shosse', at: [8.61, 1.23, 24.83], turn: 200, feel: 'paper', lenses: ['history', 'society'],
       caption: yes('Восемь часов, рубль в день, Учредительное собрание. «У нас только два пути: или к свободе и счастью, или в могилу».',
         at('krov1905', 'с. 7, 10—12')),
       detail: yes('Начало: «Государь! Мы, рабочие г. Петербурга, наши жены, дети и беспомощные старцы-родители пришли к тебе, Государь, искать правды и защиты». Те, кто ещё не знал петиции, брали её прочесть (Гапон).',
@@ -290,14 +362,23 @@ export const bloodySunday1905: RoomScene = {
       action: { verb: 'Сложить петицию', done: 'Её несут царю', states: 2 },
     },
     {
-      id: 'ikona', name: 'Икона в руках юноши', shape: 'kyiv-icon', space: 'shosse', at: [3.3, 1.16, 19.0], turn: 180, feel: 'wood', lenses: ['art', 'history'],
+      id: 'ikona', name: 'Икона в руках юноши', shape: 'narva-ikona', space: 'shosse', at: [3.3, 1.07, 19.27], turn: 0, feel: 'metal', lenses: ['art', 'history'],
       caption: once('Старушка дала икону своему 17-летнему сыну и поставила его в первый ряд: пусть увидит царя.',
         'Рассказ Гапона («Записки», с. 71); имени юноши и того, какая это была икона, он не пишет. Образ на доске — наш.', at('gapon1918', 'с. 71')),
       detail: yes('Около половины десятого рабочие спросили Гапона, можно ли поднять иконы и крест, чтобы идти крестным ходом. «У нас нет икон», — ответил он. Через сорок минут хоругви, крест и иконы принесли.',
         at('gurevich1906', 'с. 60—61', 'S')),
     },
     {
-      id: 'horugv', name: 'Хоругвь', shape: 'banner', space: 'shosse', at: [-2.4, 0, 22.4], turn: 0, feel: 'cloth', lenses: ['art', 'history'],
+      id: 'portret', name: 'Портрет царя в широкой раме', shape: 'narva-portret', space: 'shosse', at: [0, 0.8, 19.5], turn: 0, feel: 'wood', lenses: ['history', 'art'],
+      caption: once('Большой портрет царя идёт впереди, его несут старики: шествие мирное, идут просить.',
+        'Гапон: в первом ряду — «несшие царский портрет в широкой раме» (с. 71); Гуревич: большой портрет достали приближённые Гапона (с. 60), царские портреты несли старики (с. 62). Что было написано на холсте, не сказано: поясной портрет Николая II в мундире, рама и шесты — наши.',
+        at('gapon1918', 'с. 71'), at('gurevich1906', 'с. 60, 62', 'S')),
+      detail: once('Одного из несших Гапон называет: старик Лаврентьев. В полицейском списке убитых — Прокофий Лаврентьев, 46 лет, пильщик Путиловского завода.',
+        'Гапон, «Записки», с. 73; список, поданный царю 29 января (сборник «Путиловец…», с. 78). Что это один человек, прямо нигде не сказано: совпадают фамилия, день и место.',
+        at('gapon1918', 'с. 73'), at('okun1933', 'с. 78')),
+    },
+    {
+      id: 'horugv', name: 'Хоругвь', shape: 'narva-horugv', space: 'shosse', at: [-2.4, 0.74, 22.81], turn: 0, feel: 'cloth', lenses: ['art', 'history'],
       caption: once('Хоругви несли во втором ряду, за портретом царя. Гапон предупреждал: кто понесёт их, может пасть первым.',
         'Гапон, «Записки», с. 71: «во втором ряду несли хоругви и образа»; желающих нести было больше, чем хоругвей.', at('gapon1918', 'с. 71')),
       detail: once('Откуда хоругви, источники расходятся: по Гуревич, их взяли в часовне Болдыревской дачи; Гапон пишет, что в ближайшей церкви отказали и он послал сто человек взять их силой.',
@@ -322,7 +403,7 @@ export const bloodySunday1905: RoomScene = {
       action: { verb: 'Развернуть газету', done: 'Номер от 7 января — последний', states: 2 },
     },
     {
-      id: 'knizhka', name: 'Расчётная книжка и рабочий номер', shape: 'smolny-pamphlet', space: 'shosse', at: [-7.4, 1.12, 24.4], turn: 160, feel: 'paper', lenses: ['science', 'society'],
+      id: 'knizhka', name: 'Расчётная книжка и рабочий номер', shape: 'smolny-pamphlet', space: 'shosse', at: [-7.55, 1.23, 24.63], turn: 160, feel: 'paper', lenses: ['science', 'society'],
       caption: once('Путиловец получал расчётную книжку, металлический рабочий номер и пропуск. Сегодня номер не нужен: завод бастует.',
         'Правила внутреннего распорядка Путиловского завода утверждены 11 марта 1908 г. (сборник «Путиловец…», с. 165); были ли номер и книжка такими же в 1905 г., мы не читали. Забастовка — с 3 января (записка департамента полиции, там же, с. 69).',
         at('okun1933', 'с. 165, 69')),
@@ -338,6 +419,7 @@ export const bloodySunday1905: RoomScene = {
         at('okun1933', 'с. 70—71'), at('gapon1918', 'с. 70')),
       action: { verb: 'Сложить листок', done: 'Листок сложен', states: 2 },
     },
+    ...OTDEL_ITEMS,
   ],
   quest: {
     title: 'Минуты до залпа',
@@ -403,7 +485,7 @@ export const bloodySunday1905: RoomScene = {
     { id: 'steps', space: 'shosse', gain: 0.18, note: once('Шаги по снегу: на морозе он скрипит.', 'Гапон ночью слышал шаги солдат по пустым улицам и прохожего, «боязливо» шагавшего по снегу (с. 69); скрип — наше допущение по морозу, звук синтезирован.', at('gapon1918', 'с. 69')) },
     { id: 'wind', space: 'shosse', gain: 0.16, note: once('Морозный воздух.', 'Утро было «сухое, морозное» (Гапон, с. 71); Кавторин — «с легким морозцем» (с. 374). Температуры в прочитанном нет; звук синтезирован.', at('gapon1918', 'с. 71'), at('kavtorin1992', 'с. 374', 'S')) },
   ],
-  people: [
+  people: ([
     /* the two police officers walking ahead of the procession bareheaded (Gapon, p. 72) */
     ...([[-3.0, 16.6, 1.78], [3.2, 16.9, 1.74]] as const).map(([x, z, h], i) => ({
       id: `pristav-${i + 1}`, space: 'shosse', dress: 'frockcoat-19c' as const, pose: 'stand' as const, at: [x, z] as [number, number], turn: i ? -8 : 10,
@@ -469,7 +551,7 @@ export const bloodySunday1905: RoomScene = {
     { id: 'ofitser', space: 'shosse', dress: 'greatcoat-1917', pose: 'talk', at: [0, -45.4], turn: 180, palette: [0x4a4a46, 0x2a2a2c, 0x8a6a2a], height: 1.8,
       note: once('Начальник команды кричит толпе остановиться.', 'Очевидец: когда толпа была в 80 шагах от цепи, начальник команды «громким голосом приказал остановиться и мирно разойтись, так как иначе он будет принужден стрелять» (брошюра, с. 17). Имя офицера — капитан фон Гейн — даёт рапорт (Кавторин, с. 377); облик — наш.',
         at('krov1905', 'с. 17'), at('kavtorin1992', 'с. 377', 'S')) },
-  ],
+  ] as Figure[]).map((f) => ({ ...f, ...DAY[f.id] })).concat(BEARERS, OTDEL_PEOPLE),
   view: 'street',
   clutter,
   smoke: [[-36, 9.6, -24], [36, 16.4, -26], [-38, 16.4, 56], [36, 20, 30], [-40, 9.2, 82], [34, 16.4, 92]],
@@ -517,7 +599,7 @@ export const bloodySunday1905: RoomScene = {
   gaps: [
     'Гапон, его телохранители и помощник пристава Жолткевич в сцене не изображены: лица названных людей сцена не рисует.',
     'Стрельбы, раненых и убитых сцена не показывает: о них — только слова источников в квесте и «Векторе».',
-    'Портрета царя в руки взять нельзя: у каркаса нет формы портрета в раме, и он нарисован частью сцены — без лица.',
+    'Каким был портрет царя, в прочитанном не сказано: наш поясной портрет в мундире — реконструкция по облику, а не копия картины.',
     'Числа не сходятся. Полицейский список, поданный царю 29 января, — 130 убитых по всему городу, из них 42 путиловца (составитель сборника считает его преуменьшенным; В. И. Невский — 150—200 убитых и 450—800 раненых); Витте — «больше 200» убитых и раненых; Кавторин — около 500 убитых и тяжело раненых; Гапон — 600—900 убитых и не меньше 5 тысяч раненых. У одних Нарвских ворот: рапорт генерала — «более 40» убитыми и ранеными, Гуревич — несколько десятков убитых и больше сотни раненых, безымянный очевидец брошюры — около 300 убитых и столько же раненых. Официального сообщения правительства мы не нашли.',
     'Кто стоял в цепи, источники называют по-разному: роты 93-го Иркутского полка (рапорт, у Кавторина), солдаты, привезённые ночью из Пскова (Гуревич), гвардия и Измайловский полк (очевидец брошюры).',
     'Шло ли шествие с пением: да — по Гуревич и Гапону; «без песен, без знамён» — по Троцкому, которого в Петербурге не было.',

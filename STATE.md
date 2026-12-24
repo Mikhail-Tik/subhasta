@@ -18,6 +18,27 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v212 (24 Dec 2026): ChronoGlobe — the people of the 1:1 scenes have bodies, winter clothes and something to do (schema 2.19); the Narva Gate as the model scene**
+  (board H-0, H-1, H-2, H-3, lane «Дух времени», Claude; code `293afc1b`, docs `88d70abd`). The author's word of 24 Dec: «Мы не хотим видеть
+  роботов с острыми углами… не хватает разнообразия, прописанных сценариев… Задавай всегда вопрос: как было на самом деле?»
+  **Bodies (H-1):** fifteen bones a figure, solved once a frame on the page's thread and read by the shader from a small float texture
+  (`room/skeleton.ts`, `poses.ts`); sleeves and trousers of one cloth, hands with fingers that find what they hold, a stance and habits of each
+  person's own, lapels, collars, buttons, slits, bast shoes (`tailor.ts`, `figure.ts`). Heads, faces and hair are P-8's, the crowd is L-52's:
+  both kept; the crowd is sewn of the same bodies.
+  **Doings (H-2):** `Figure.does` — an act, its source, with whom, what is in the hand, where to and why, what is on the mind, what is said;
+  forty movements (`acts.ts`), some thirty things for the hand (`handthings.ts`); `Figure.wears` — overcoats, poddyovkas, sheepskins, salops, shawls,
+  felt boots. The research records of lane R (R-13) reach the figures by `tools/gen_doings.py` and `core/doings.ts` without a change to the
+  scenes' files: 15 scenes, 85 rows. The card «Кто это» says what one is busy with, where to and why, what is on the mind; a guess says so.
+  **Narva Gate, 9 (22) Jan 1905 (H-3):** the portrait on its poles (a painted likeness from the same record as the living tsar, `painted.ts`), the banners,
+  the icons and the flag «Солдаты! Не стреляйте в народ» are in people's hands; everybody in winter clothes, the men bareheaded with their caps in
+  their hands; the cordon with its rifles; 47 people, each with a doing by Gapon, Gurevich or the 1905 brochure. Nothing removed. The section's house on the
+  highway is open (`narva-otdel-1905.ts`): one walks into the hall the procession left — the pale place where the portrait hung, the last signatures, the
+  strikers' relief, the tea counter, the pail of paint of the white flag; five people, eight things.
+  `chrono/SPIRIT.md` — the bar for every lane: seven questions to a scene, how to use the above.
+  Speed: building a scene's people is faster than before (Narva 850 → 700 ms here), a frame of theirs costs 0.35–0.46 ms (was 0.03); `tools/smooth.mjs`
+  on the Narva Gate before and after: p95 of the code 16.4 → 16.1 ms on entering, 6.4 → 8.4 walking, the longest frame there 13 → 11 ms.
+  Checks: tsc, vitest 2104, pack, walk clean (first screen 1452 KB of 1500). `measure.mjs`: weights within the budgets; its film section did not end within
+  five minutes on this machine and was not read; the Narva Gate draws in at most 73 calls (stand).
 - **v211 (24 Dec 2026): ChronoGlobe — «Тарутино» 11 → 12: Winzingerode taken in Moscow** (board N-67, lane «Ядро 1812 и параллели», Claude; code `4b4f4b74`,
   docs `29057760`). 10 (22) Oct 1812: Winzingerode rides into Moscow by the Tverskaya with Captain Naryshkin, a Cossack with a white handkerchief
   on his lance in front of them; a Young Guard post at the governor-general's house stops them and sends them to Mortier in the Kremlin

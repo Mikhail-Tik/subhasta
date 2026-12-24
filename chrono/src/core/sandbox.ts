@@ -219,6 +219,15 @@ export function checkScene(scene: RoomScene, mode: 'draft' | 'release'): Issue[]
     const [x0, x1, z0, z1] = sp.bounds;
     for (const [x, z] of [f.at, ...(f.path ?? [])]) if (x < x0 - 2 || x > x1 + 2 || z < z0 - 2 || z > z1 + 2) err(`people.${f.id}`, 'фигура вне своего пространства');
     if (f.note.evidence === 'confirmed' && !f.note.provenance.length) err(`people.${f.id}`, 'фигура без источника');
+    /* 2.19: what a person is busy with: with somebody of the same space, a line for each, a source where it is told as known */
+    (f.does ?? []).forEach((d, n) => {
+      const where = `people.${f.id}.does.${n + 1}`;
+      if (!d.note.text.trim()) err(where, 'занятие без слов');
+      if (d.note.evidence === 'confirmed' && !d.note.provenance.length) err(where, 'занятие без источника');
+      if (d.for !== undefined && !(d.for >= 3)) err(where, 'занятие короче трёх секунд');
+      if (d.with !== undefined && !people.some((p) => p.id === d.with && p.id !== f.id && p.space === f.space)) err(where, `рядом нет человека ${d.with}`);
+      if (d.at && (d.at[0] < x0 - 4 || d.at[0] > x1 + 4 || d.at[1] < z0 - 4 || d.at[1] > z1 + 4)) err(where, 'занят тем, что вне пространства');
+    });
   }
   for (const k of scene.skyline ?? []) {
     if (!(k.bearing >= 0 && k.bearing < 360) || k.distanceKm <= 0 || k.heightM <= 0 || k.spread <= 0) err(`skyline.${k.label}`, 'азимут 0–360°, расстояние, высота и ширина больше нуля');

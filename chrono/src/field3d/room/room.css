@@ -90,6 +90,12 @@
 .rm-act[aria-pressed=true]{background:var(--gold);color:#07090d}
 .rm-more{margin-top:8px;border-top:var(--hair);padding-top:6px}
 .rm-more summary{cursor:pointer;font:500 11px/2.4 var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:rgba(242,236,225,.72)}
+/* H-2: a person's day on the card «Кто это» */
+.rm-day{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0 0 6px;font-size:13.5px;line-height:1.4}
+.rm-day dt{font:500 10.5px/1.8 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);max-width:92px}
+.rm-day dd{margin:0;color:rgba(242,236,225,.9)}
+.rm-ours{font:500 10px/1 var(--mono,monospace);letter-spacing:.06em;color:rgba(242,236,225,.55)}
+.rm-src-of{margin:12px 0 2px;font-size:13px;color:var(--parch)}
 .rm-src{font-size:12.5px;color:rgba(242,236,225,.82)}
 .rm-src p{margin:4px 0}
 .rm-src-tag{display:inline-block;padding:1px 6px;border:var(--hair);font:500 10.5px/1.5 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase}
