@@ -1,4 +1,4 @@
-/* field3d/room/furniture.ts — the furniture of a town house of about 1900–1918 (schema 2.21): soft armchairs and a sofa on short turned
+/* field3d/room/furniture.ts — the furniture of a town house of about 1900–1918 (schema 2.22): soft armchairs and a sofa on short turned
    feet, chairs with woven seats and carved backs, an armchair of the «modern» style with straight slats, a garden couch of cane, a Turkish
    divan with its bolsters, an iron bedstead with bars at its head and foot and a folding camp bed, tables on turned legs (a long dining
    table on carved legs drawn together, an octagonal one, a round one on a pillar and one on six legs, a card table, one under a cloth),
@@ -218,8 +218,8 @@ function armchairCretonne(cover: boolean): THREE.BufferGeometry {
   soft(k, W - 0.14, 0.4, 0.07, 0.03, CRETONNE, [0, 0.72, D / 2 - 0.01], 0.015, [-0.08, 0, 0]);
   if (cover) {
     /* a linen cover over the back, embroidered in red thread (p. 162): it hangs a little below the padding */
-    soft(k, W - 0.1, 0.46, 0.085, 0.03, LINEN, [0, 0.7, D / 2 - 0.005], 0.01, [-0.08, 0, 0]);
-    for (const y of [0.52, 0.86]) k.box(W - 0.16, 0.018, 0.09, CRETONNE, [0, y + 0.01, D / 2 - 0.005 - (y - 0.7) * 0.08], [-0.08, 0, 0]);
+    soft(k, W - 0.13, 0.42, 0.085, 0.04, LINEN, [0, 0.71, D / 2 - 0.005], 0.012, [-0.08, 0, 0]);
+    for (const y of [0.55, 0.85]) k.box(W - 0.2, 0.007, 0.088, 0xb8443c, [0, y, D / 2 - 0.005 - (y - 0.7) * 0.08], [-0.08, 0, 0]);
   }
   for (const x of [-0.16, 0, 0.16]) knob(k, 0.02, BLACK, [x, 0.99 + (x ? 0 : 0.02), D / 2 + 0.02]);
   return k.done();
@@ -279,7 +279,6 @@ export function bedIronGeometry(): THREE.BufferGeometry {
     for (const y of [0.32, h - 0.04]) k.stick([-W / 2, y, z], [W / 2, y, z], 0.013, 0.013, IRON, 6);
     k.put(new THREE.TorusGeometry(W / 2, 0.012, 5, 18, Math.PI).scale(1, 0.18, 1), IRON, [0, h - 0.04, z]);
     for (let i = 1; i <= bars; i++) { const x = -W / 2 + (i / (bars + 1)) * W; k.stick([x, 0.32, z], [x, h - 0.04, z], 0.007, 0.007, IRON, 5); }
-    for (const x of [-0.12, 0.12]) k.ring(0.05, 0.007, NICKEL, [x, (0.32 + h) / 2, z]);
   };
   end(L / 2, 1.22, 9); end(-L / 2, 0.92, 7);
   for (const s of [-1, 1]) k.stick([s * W / 2, 0.36, -L / 2], [s * W / 2, 0.36, L / 2], 0.014, 0.014, IRON, 6);
@@ -508,14 +507,17 @@ export function cupboardLowGeometry(): THREE.BufferGeometry {
   return k.done();
 }
 
-/** a walnut wardrobe: a plinth, two tall panelled doors, a cornice (the parents' room, p. 165) */
+/** a wardrobe finished as walnut: a plinth, two tall panelled leaves, a cornice (the parents' room, «гардеробъ съ двумя створчатыми дверками», p. 166) */
 export function wardrobeGeometry(): THREE.BufferGeometry {
   const k = new Kit(), W = 1.08, D = 0.58, h = 2.16, C = WALNUT;
   plank(k, W + 0.02, 0.1, D + 0.02, 0x3a2418, [0, 0.05, 0]);
   plank(k, W, h - 0.22, D, C, [0, 0.1 + (h - 0.22) / 2, 0]);
+  /* two tall leaves, each with a long panel over a short one */
   for (const s of [-1, 1]) {
-    door(k, W / 2 - 0.05, 0.86, [s * (W / 4), 0.14, -D / 2 + 0.005], C, 0x5a3a26, -s * (W / 4 - 0.06));
-    door(k, W / 2 - 0.05, 0.86, [s * (W / 4), 1.02, -D / 2 + 0.005], C, 0x5a3a26, -s * (W / 4 - 0.06));
+    k.box(W / 2 - 0.03, 1.76, 0.02, C, [s * (W / 4), 0.14 + 0.88, -D / 2 - 0.005]);
+    k.put(cushion(W / 2 - 0.13, 0.36, 0.02, 0.01), 0x5a3a26, [s * (W / 4), 0.36, -D / 2 - 0.017]);
+    k.put(cushion(W / 2 - 0.13, 1.2, 0.02, 0.01), 0x5a3a26, [s * (W / 4), 1.24, -D / 2 - 0.017]);
+    knob(k, 0.014, BRASS, [s * 0.05, 1.05, -D / 2 - 0.03]);
   }
   plank(k, W + 0.08, 0.06, D + 0.06, C, [0, h - 0.09, 0]);
   plank(k, W + 0.12, 0.05, D + 0.08, 0x3a2418, [0, h - 0.035, 0]);
@@ -579,7 +581,7 @@ export function dressingTableGeometry(): THREE.BufferGeometry {
   return k.done();
 }
 
-/** an oak washstand with a marble top and a marble back (the parents' room, p. 165) */
+/** an oak washstand with a marble top and a marble back (the parents' room, p. 166) */
 export function washstandGeometry(): THREE.BufferGeometry {
   const k = new Kit(), W = 0.9, D = 0.5, h = 0.8, C = 0x5a3a24;
   plank(k, W - 0.04, h - 0.18, D - 0.06, C, [0, 0.12 + (h - 0.18) / 2, 0.01]);
@@ -692,4 +694,139 @@ export function pianoCoveredGeometry(): THREE.BufferGeometry {
   const skirt = new THREE.CylinderGeometry(0.8, 0.82, 0.16, 18, 1, true).scale(1, 1, 1.32);
   k.put(skirt, 0xbcb08e, [0, 0.6, 0.25]);
   return k.done();
+}
+
+/* ———— pictures on the walls, painted by us in a general way: what the inventory names is drawn so that it reads (a landscape, a
+   figure), no particular picture copied; what it does not name is a canvas under dark old varnish ———— */
+
+type RGB = [number, number, number];
+const rgb = (h: number): RGB => [((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255];
+const lerp = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const sstep = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const wob = (x: number, s: number) => { const v = Math.sin(x * 12.9898 + s * 78.233) * 43758.5453; return v - Math.floor(v); };
+/** smooth noise along one axis, 0..1 */
+const ridge = (x: number, s: number) => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return wob(i, s) * (1 - u) + wob(i + 1, s) * u; };
+
+/** what a picture shows, as its colour at (u, v) of the canvas, u to the right and v up, 0..1 */
+const SUBJECTS = {
+  /* a forest's edge on the left and a field of standing grain stirred by the wind, a summer sky with a cloud: the kind of «Лѣсъ и
+     волнующаяся нива» the inventory names (a copy after Shishkin); ours, after no picture in particular */
+  field: (u: number, v: number): RGB => {
+    const sky = lerp(rgb(0xc4ccc8), rgb(0x7f97a8), sstep(0.45, 1, v)), cloud = sstep(0.5, 0.85, ridge(u * 4 + v * 1.5, 3)) * sstep(0.55, 0.75, v) * sstep(1, 0.85, v);
+    /* the forest's edge: high on the left, falling away to the right, its tops a soft broken line */
+    const edge = 0.66 - 0.32 * sstep(0.1, 0.8, u) + 0.05 * ridge(u * 7, 1) + 0.025 * ridge(u * 19, 2), wood = sstep(edge + 0.015, edge - 0.015, v) * sstep(0.85, 0.6, u);
+    const horizon = 0.38 + 0.02 * ridge(u * 3, 11), field = sstep(horizon + 0.01, horizon - 0.01, v);
+    /* the grain stirred by the wind: long light and dark bands across it, nearer and wider at the foot */
+    const waves = 0.5 + 0.5 * Math.sin(u * 6 - v * 18 + 2.5 * ridge(u * 3 + v * 2, 4));
+    const grain = lerp(lerp(rgb(0xd2b264), rgb(0xa8843e), 0.55 * waves * (1 - v / horizon) + 0.15 * ridge(u * 30, 5)), rgb(0xb8a070), 0.5 * sstep(0.5, 1, v / horizon));
+    const trees = lerp(rgb(0x2a3a24), rgb(0x4a5c3a), 0.5 * ridge(u * 22 + v * 6, 6) + 0.25 * sstep(edge - 0.2, edge, v));
+    const air = lerp(sky, rgb(0xeae6da), 0.75 * cloud);
+    return lerp(lerp(air, trees, wood), grain, field);
+  },
+  /* a forest: dark firs and their trunks, a clearing with light falling into it, a strip of sky over the tops (the forest landscapes of the
+     inventory, after no picture in particular) */
+  wood: (u: number, v: number): RGB => {
+    const tops = 0.74 + 0.12 * ridge(u * 9, 7) + 0.05 * ridge(u * 31, 12), clearing = sstep(0.22, 0, Math.abs(u - 0.55)) * sstep(0.55, 0.15, v);
+    const sky = lerp(rgb(0xb4beb8), rgb(0x84949e), v), trunk = sstep(0.78, 0.95, ridge(u * 24, 8)) * sstep(0.65, 0.5, v);
+    let c = lerp(rgb(0x1e2a1a), rgb(0x3a4a2e), 0.6 * ridge(u * 14 + v * 5, 9));
+    c = lerp(c, rgb(0x4a3a28), 0.7 * trunk);
+    c = lerp(c, rgb(0x9a9460), 0.6 * clearing);
+    c = lerp(c, rgb(0x5a5a32), 0.5 * sstep(0.14, 0.04, v));
+    return lerp(c, sky, sstep(tops - 0.012, tops + 0.012, v));
+  },
+  /* a canvas whose subject the inventory does not name: brown and olive under old varnish, a little lighter where the picture's middle
+     was, and fine cracks */
+  varnish: (u: number, v: number): RGB => {
+    const glow = sstep(0.75, 0.1, Math.hypot(u - 0.5, (v - 0.55) * 1.3));
+    return lerp(rgb(0x2a2214), rgb(0x5a4a2a), 0.55 * glow + 0.12 * ridge(u * 30 + v * 21, 10));
+  },
+};
+
+/** a framed picture: its canvas a grid painted by `subject`, a frame of four eased mouldings with a lighter lip inside, `f` wide; the
+ *  origin the middle of the frame's lower edge on the wall, its face to −z */
+function painting(subject: (u: number, v: number) => RGB, w: number, h: number, f: number, frame: number, lip: number, carved = false): THREE.BufferGeometry {
+  const k = new Kit(), cols = 56, rows = Math.max(12, Math.round((56 * h) / w));
+  const g = new THREE.PlaneGeometry(w, h, cols, rows).rotateY(Math.PI).toNonIndexed(), p = g.getAttribute('position'), c = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) {
+    const u = 0.5 - p.getX(i) / w, v = p.getY(i) / h + 0.5, [r, gg, b] = subject(Math.min(1, Math.max(0, u)), Math.min(1, Math.max(0, v)));
+    /* the colours of the painters are of the display; the vertex colour is linear */
+    const lin = new THREE.Color().setRGB(r, gg, b, THREE.SRGBColorSpace);
+    c.set([lin.r, lin.g, lin.b], i * 3);
+  }
+  g.translate(0, f + h / 2, -0.03);
+  g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3));
+  g.setAttribute('glow', new THREE.Float32BufferAttribute(new Float32Array(p.count), 1));
+  g.deleteAttribute('uv');
+  k.parts.push(g);
+  for (const s of [-1, 1]) {
+    plank(k, w + 2 * f, f, 0.05, frame, [0, s < 0 ? f / 2 : h + 1.5 * f, -0.025]);
+    plank(k, f, h, 0.05, frame, [s * (w / 2 + f / 2), f + h / 2, -0.025]);
+    k.box(w + 0.02, 0.012, 0.02, lip, [0, s < 0 ? f - 0.006 : f + h + 0.006, -0.045]);
+    k.box(0.012, h + 0.02, 0.02, lip, [s * (w / 2 + 0.006), f + h / 2, -0.045]);
+  }
+  if (carved) for (const [x, y] of [[-1, 0], [1, 0], [-1, 1], [1, 1]] as const) k.put(new THREE.SphereGeometry(f * 0.45, 8, 6).scale(1, 1, 0.5), frame, [x * (w / 2 + f / 2), y ? h + 1.5 * f : f / 2, -0.055]);
+  return k.done();
+}
+/** a big landscape of the hall in a wide gilt frame: the forest's edge and the waving field (1.6 by 1.1 m) */
+export const paintingFieldGeometry = () => painting(SUBJECTS.field, 1.6, 1.1, 0.09, 0xc9a85a, 0xe0c47a);
+/** a forest landscape in a wide gilt frame (1.5 by 1.05 m at scale 1) */
+export const paintingWoodGeometry = () => painting(SUBJECTS.wood, 1.5, 1.05, 0.085, 0xc9a85a, 0xe0c47a);
+/** a forest landscape in a black carved frame (0.9 by 0.7 m) */
+export const paintingWoodBlackGeometry = () => painting(SUBJECTS.wood, 0.9, 0.7, 0.08, 0x1a1614, 0x3a3028, true);
+/** a picture of unnamed subject under dark varnish in a gilt frame (0.6 by 0.45 m at scale 1) */
+export const paintingVarnishGeometry = () => painting(SUBJECTS.varnish, 0.6, 0.45, 0.06, 0xc9a85a, 0xe0c47a);
+
+/** a watercolour under glass in a thin dark frame: a Pierrot in white with a black cap, playing a mandolin («писаная акварельная
+ *  картина, изображающая паяца, играющаго на мандолинѣ», p. 158). Drawn by us in a few flat shapes; 0.35 by 0.45 m */
+export function paintingPierrotGeometry(): THREE.BufferGeometry {
+  const k = new Kit(), w = 0.3, h = 0.4, f = 0.025, z = -0.022;
+  k.box(w, h, 0.004, 0xe8e0c8, [0, f + h / 2, -0.014]);
+  const flat = (g: THREE.BufferGeometry, color: number, x: number, y: number, dz = 0) => k.put(g.rotateY(Math.PI), color, [x, f + y, z - dz]);
+  flat(new THREE.CircleGeometry(0.075, 16).scale(0.8, 1.25, 1), 0xf4f2ec, 0, 0.17);          // the white blouse
+  flat(new THREE.CircleGeometry(0.045, 14).scale(1.4, 0.35, 1), 0xf8f6f0, 0, 0.255, 0.001);   // the ruff
+  flat(new THREE.CircleGeometry(0.03, 14).scale(0.9, 1.1, 1), 0xe6c8b0, 0, 0.29, 0.002);      // the face, whitened
+  flat(new THREE.CircleGeometry(0.031, 14, 0, Math.PI), 0x141414, 0, 0.3, 0.003);              // the black cap
+  flat(new THREE.CircleGeometry(0.04, 14).scale(1, 0.8, 1), 0x8a5a2a, 0.02, 0.15, 0.003);      // the mandolin's body
+  flat(new THREE.PlaneGeometry(0.012, 0.11), 0x5a3a1a, 0.08, 0.195, 0.004);                    // its neck
+  for (const s of [-1, 1]) flat(new THREE.PlaneGeometry(0.03, 0.1), 0xf0eee6, s * 0.025, 0.06, 0.001);   // the wide trousers
+  flat(new THREE.PlaneGeometry(0.22, 0.03), 0xc8b8a0, 0, 0.02, -0.001);                         // a wash of floor under him
+  for (const s of [-1, 1]) {
+    k.box(w + 2 * f, f, 0.03, 0x2a2420, [0, s < 0 ? f / 2 : h + 1.5 * f, -0.015]);
+    k.box(f, h, 0.03, 0x2a2420, [s * (w / 2 + f / 2), f + h / 2, -0.015]);
+  }
+  return k.done();
+}
+
+/* ———— one draw for a whole house ———— */
+
+/** the kinds of this file (schema 2.22) */
+export const FURNITURE = new Set<string>(['armchair-silk', 'sofa-silk', 'armchair-modern', 'chair-cane', 'armchair-cane', 'chair-birch', 'chair-cretonne',
+  'armchair-cretonne', 'armchair-covered', 'couch-cane', 'divan-turkish', 'bed-iron', 'camp-bed', 'table-dining', 'table-oak', 'table-small', 'table-round',
+  'table-round6', 'table-octagon', 'table-card', 'table-cloth', 'desk-pedestal', 'desk-office', 'desk-lady', 'buffet', 'cupboard-low', 'wardrobe',
+  'bookcase', 'etagere', 'dressing-table', 'washstand', 'flower-stand', 'wheelchair', 'trumeau', 'fireplace', 'piano-covered', 'plank-fence',
+  'painting-wood', 'painting-wood-black', 'painting-varnish']);
+
+/** All the furniture of a scene in one batched draw (THREE.BatchedMesh): each kind's geometry once, each piece an instance with its own place,
+ *  turn, scale and shade, culled piece by piece. A house of thirty kinds of furniture costs one draw and one more in the shadow pass, where
+ *  one instanced mesh a kind would cost thirty (BOARD R-16: the Ipatiev house went from 66 to 113 calls a frame that way). */
+export function buildFurniture(list: { kind: string; at: [number, number, number?, number?]; scale: number }[], geometryOf: (kind: string) => THREE.BufferGeometry,
+  shade: (at: [number, number, number?, number?]) => number): { mesh: THREE.BatchedMesh; triangles: number } | null {
+  if (!list.length) return null;
+  const kinds = [...new Set(list.map((e) => e.kind))], geos = new Map(kinds.map((k) => [k, geometryOf(k)]));
+  const vertices = [...geos.values()].reduce((n, g) => n + g.getAttribute('position').count, 0);
+  const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82, metalness: 0.05, side: THREE.DoubleSide, envMapIntensity: 0.3 });
+  const mesh = new THREE.BatchedMesh(list.length, vertices, 0, material), ids = new Map<string, number>();
+  for (const [k, g] of geos) { ids.set(k, mesh.addGeometry(g)); g.dispose(); }
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color(), up = new THREE.Vector3(0, 1, 0);
+  let triangles = 0;
+  for (const e of list) {
+    const id = mesh.addInstance(ids.get(e.kind)!);
+    q.setFromAxisAngle(up, ((e.at[2] ?? 0) * Math.PI) / 180);
+    mesh.setMatrixAt(id, m.compose(new THREE.Vector3(e.at[0], e.at[3] ?? 0, e.at[1]), q, new THREE.Vector3(e.scale, e.scale, e.scale)));
+    mesh.setColorAt(id, c.setScalar(shade(e.at)));
+    triangles += mesh.getGeometryRangeAt(ids.get(e.kind)!)!.count / 3;
+  }
+  mesh.castShadow = mesh.receiveShadow = true;
+  mesh.name = 'Мебель';
+  return { mesh, triangles };
 }

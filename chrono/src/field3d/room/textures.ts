@@ -20,7 +20,7 @@ export const TILE: Partial<Record<Material, number>> = {
   oak: 1.2, timber: 1.5, board: 2, fresco: 3, cobble: 1.2, earth: 3, grass: 5, snow: 4, roof: 1.8, tile: 1.2,
   copper: 1, bronze: 1, iron: 1, gilt: 1, paper: 0.6, cloth: 0.5, foliage: 1.2, gravel: 1.6,
   log: 1.56, shingle: 1.4, thatch: 2, limestone: 2.4, sand: 3, books: 1.4,
-  'paper-stripe': 0.6, 'paper-emboss': 0.4, 'paper-sprig': 0.62, 'paper-vase': 0.9,
+  'paper-stripe': 0.6, 'paper-emboss': 0.4, 'paper-sprig': 0.62, 'paper-vase': 0.62,
 };
 /** How deep the relief reads (normal map scale). */
 export const RELIEF: Partial<Record<Material, number>> = {
@@ -249,7 +249,7 @@ const PAINTERS: Partial<Record<Material, Painter>> = {
     const weave = Math.sin(u * T * 128) * Math.sin(v * T * 128), worn = fbm(u, v, 3, 3, 191);
     set(o, 0.5 + 0.055 * m + 0.012 * weave, lerp3([100, 22, 32], [146, 46, 50], m), 0.95 + 0.05 * weave + 0.08 * (worn - 0.5), mix(0.86, 0.46, m));
   },
-  /* 2.21: the wallpapers of a town house of the 1910s (the Ipatiev house, Sokolov 1925, pp. 149—166; photographs Nos. 27—31): each
+  /* 2.22: the wallpapers of a town house of the 1910s (the Ipatiev house, Sokolov 1925, pp. 149—166; photographs Nos. 27—31): each
      drawn quiet, in a light neutral that the scene's tint carries to its colour, so the pattern does not shout */
   'paper-stripe'(u, v, o) {
     /* «полосатые одноцвѣтные»: stripes of one colour, a satin one and a matte one, a hairline between them */
@@ -287,7 +287,7 @@ const PAINTERS: Partial<Record<Material, Painter>> = {
     const handle = smooth(0.016, 0.006, Math.abs(len(fx - 0.15, fy - 0.05) - 0.045)) * (fx > 0.13 ? 1 : 0);
     const spray = smooth(0.02, 0.008, Math.abs(len(fx - 0.06, fy - 0.3) - 0.07)) * (fy > 0.24 ? 1 : 0), dot = smooth(0.03, 0.02, len(fx, fy - 0.38));
     const m = Math.max(body, neck, foot, handle, spray, dot), n = fbm(u, v, 6, 3, 256), weave = Math.sin(u * Math.PI * 2 * 90) * Math.sin(v * Math.PI * 2 * 90);
-    set(o, 0.45 + 0.22 * m + 0.01 * weave, lerp3([160, 142, 112], [128, 108, 80], m), 1 + 0.05 * (n - 0.5) + 0.02 * weave, mix(0.82, 0.6, m));
+    set(o, 0.45 + 0.18 * m + 0.01 * weave, lerp3([156, 138, 108], [140, 122, 94], m), 1 + 0.04 * (n - 0.5) + 0.02 * weave, mix(0.82, 0.66, m));
   },
   parquet(u, v, o) {
     /* squares of six oak staves, each square turned a quarter to its neighbours (набор «в шашку») */
