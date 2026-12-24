@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { SHAPES, FEEL, readingFace } from '../src/field3d/room/props';
 
 /** the hearth is a built platform, not a thing to take up: 4.27 m by the 1745 plan */
-const BUILT: Record<string, number> = { hearth: 4.3 };
+const BUILT: Record<string, number> = { hearth: 4.3, 'mal-holst': 3.6 };
 
 describe('the things of a 1:1 scene', () => {
   for (const [name, build] of Object.entries(SHAPES)) {
