@@ -9,7 +9,9 @@ import { scenePlace, type Box } from './labels';
 
 export interface PinSpec { id: string; name: string; count: number; lat: number; lng: number;
   /** a stop of the time machine (a 1:1 scene): its year in place of the count, a diamond in place of the dot */
-  badge?: string; kind?: 'time' }
+  badge?: string;
+  /** 'story': a picture of «Рассказ дня» (its number for a badge); 'path': where a real link of the story came from (C-32) */
+  kind?: 'time' | 'story' | 'path' }
 
 interface Pin { spec: PinSpec; el: HTMLButtonElement; v: THREE.Vector3; w: number; h: number; shown: boolean; lift: number }
 /** A-32: doors of the time machine that stand close on the screen gather under one flag with their count («5 мест 1:1»); a touch
@@ -39,10 +41,11 @@ export class Pins {
       this.groups.clear(); this.open = '';
       this.pins = specs.map((spec) => {
         const el = document.createElement('button');
-        el.type = 'button'; el.className = spec.kind === 'time' ? 'cg-pin cg-pin-time' : 'cg-pin';
-        el.setAttribute('aria-label', spec.kind === 'time' ? `Машина времени: ${spec.name}, ${spec.badge}` : `${spec.name}: в это же время, записей — ${spec.count}`);
+        el.type = 'button'; el.className = spec.kind === 'time' ? 'cg-pin cg-pin-time' : spec.kind ? `cg-pin cg-pin-${spec.kind}` : 'cg-pin';
+        el.setAttribute('aria-label', spec.kind === 'time' ? `Машина времени: ${spec.name}, ${spec.badge}` : spec.kind === 'story' ? `Рассказ дня, ${spec.badge}: ${spec.name}`
+          : spec.kind === 'path' ? spec.name : `${spec.name}: в это же время, записей — ${spec.count}`);
         const name = document.createElement('span'); name.textContent = spec.name;
-        const count = document.createElement('b'); count.textContent = spec.badge ?? String(spec.count);
+        const count = document.createElement('b'); count.textContent = spec.badge ?? (spec.kind === 'path' ? '' : String(spec.count));
         el.append(document.createElement('i'), name, count);
         el.addEventListener('click', (e) => { e.stopPropagation(); this.pick(spec.id); });
         el.addEventListener('pointerdown', (e) => e.stopPropagation());

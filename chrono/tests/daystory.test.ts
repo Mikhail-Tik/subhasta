@@ -32,3 +32,15 @@ describe('рассказ дня', () => {
     }
   });
 });
+
+describe('рассказ дня как фильм', () => {
+  it('настоящая связь рисуется линией с подписью; у «в тот же день» линии нет', () => {
+    const s = storyOf('borodino', '1812-09-07')!;
+    for (const st of s.stops) {
+      if (st.paths?.length) { expect(st.tie.kind, st.id).toBe('link'); for (const p of st.paths) expect(p.label.length, st.id).toBeGreaterThan(5); }
+      if (st.tie.kind === 'same-day') expect(st.paths ?? [], st.id).toEqual([]);
+      if (st.picture) expect(st.picture.caption, st.id).toMatch(/\d{4}/);   // a picture says what it is and when it was made
+    }
+    expect(s.stops.filter((x) => x.paths?.length).length).toBeGreaterThanOrEqual(3);
+  });
+});

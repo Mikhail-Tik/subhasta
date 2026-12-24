@@ -31,6 +31,12 @@ export interface StoryStop {
   certainty: 'V' | 'S';
   /** the day of the film the picture belongs to (ISO, new style); a picture of another day only turns the globe */
   day: string;
+  /** a real link drawn on the globe: a line from where it came, with its time on the road («37 дней в пути») */
+  paths?: readonly { from: { name: string; lat: number; lng: number }; label: string }[];
+  /** a picture of the epoch from «Картины» (its key there) that honestly shows this place or this day, with what it is */
+  picture?: { key: string; caption: string };
+  /** a way in: the battle's ground, or a 1:1 scene (an id of the time machine), with an honest label of its own day */
+  enter?: { kind: 'field' | 'scene'; id: string; time?: string; label: string };
 }
 export interface DayStory {
   /** the day it tells, new style */
@@ -60,6 +66,8 @@ export const DAY_STORIES: readonly DayStory[] = [{
       words: 'Боссе: «Я прибыл 6 сентября в девять утра к палатке Его Величества, после тридцати семи дней пути… Он велел поставить портрет перед палаткой на стул… Портрет простоял так весь день» (перевод редакции; «j’arrivai, le 6 septembre à neuf heures du matin, à la tente de S. M…»). Сегюр: «Вечером адъютант Мармона, выехавший с поля битвы при Арапилах, прибыл на поле Москвы-реки» (перевод редакции; «Dans la soirée, un aide-de-camp de Marmont, parti du champ de bataille des Aropyles, arriva sur celui de la Moskwa»).',
       tie: { kind: 'link', text: 'Настоящая связь: портрет везли из Сен-Клу 37 дней, гонец — из Испании, где французы только что проиграли.' },
       source: 'bausset-1827-2', page: 'т. 2, с. 76–77 (листы 89–90); Сегюр, т. 1, с. 388–389 (лист 398)', certainty: 'V',
+      paths: [{ from: { name: 'Сен-Клу', lat: 48.842, lng: 2.214 }, label: 'портрет: 37 дней в пути' }, { from: { name: 'Арапилы', lat: 40.905, lng: -5.597 }, label: 'гонец с поля под Саламанкой' }],
+      picture: { key: 'loc-2018679973-the-shevardino-redoubt-seen-from-the-bel', caption: 'Шевардинский редут — снимок С. М. Прокудина-Горского, 1911 год: место, не день' },
     },
     {
       id: 'dawn', place: 'Бородинское поле', lat: 55.52, lng: 35.82, day: '1812-09-07',
@@ -68,6 +76,8 @@ export const DAY_STORIES: readonly DayStory[] = [{
       words: '«Заря занялась, туман рассеялся, блеснул первый луч солнца»; Наполеон: «Это солнце Аустерлица!» (Михайловский-Данилевский). Воронцов о своей дивизии во флешах: сопротивление «прекратилось не прежде, как с уничтожением моей дивизии» (Богданович).',
       tie: { kind: 'link', text: 'Здесь начинается день.' },
       source: MD2, page: 'ч. 2, с. 205 (лист 212); Богданович, т. 2, с. 183 (лист 196)', certainty: 'V',
+      picture: { key: 'brown-228172-auf-dem-schlachtfelde-an-der-moskowa-vor', caption: 'Х. В. Фабер дю Фор, «На поле битвы у Москвы-реки, перед Семёновским, 7 сентября 1812» — очевидец, рисунок того дня' },
+      enter: { kind: 'field', id: 'borodino', time: '06:00', label: 'На поле в 6 утра' },
     },
     {
       id: 'valladolid', place: 'Вальядолид, мост через Писуэргу', lat: 41.656, lng: -4.731, day: '1812-09-07',
@@ -92,6 +102,8 @@ export const DAY_STORIES: readonly DayStory[] = [{
       words: '«В самый день Бородинской битвы, когда бывает крестный ход из Успенского собора в Сретенский монастырь, носили туда икону Смоленской Божией Матери… многие выходили за Дорогомиловскую заставу и останавливали курьеров… В два часа пополудни 26-го августа фельдмаршал послал к графу Ростопчину…: „прикажите к нам немедленно из арсенала прислать на 500 орудий комплектных зарядов“».',
       tie: { kind: 'link', text: 'Настоящая связь: курьеры и письмо Кутузова едут прямо с поля, за 124 километра.' },
       source: MD2, page: 'ч. 2, с. 304–305 (листы 315–316)', certainty: 'V',
+      paths: [{ from: { name: 'Бородинское поле', lat: 55.52, lng: 35.82 }, label: 'курьеры с поля: 124 км, в тот же день' }],
+      enter: { kind: 'scene', id: 'poklonnaya-1812', label: 'Сцена 1:1 рядом: Поклонная гора, 2 (14) сентября' },
     },
     {
       id: 'tula', place: 'Тула, оружейный завод', lat: 54.193, lng: 37.617, day: '1812-09-07',
@@ -108,6 +120,8 @@ export const DAY_STORIES: readonly DayStory[] = [{
       words: '«Донесение князя Кутузова получили в Петербурге в день святого Александра Невского… Хотя князь Кутузов вовсе не упоминал о победе… встречавшиеся на улицах обнимали друг друга, полагая, что Отечество спасено» (Михайловский-Данилевский). Богданович: «молва приписывала нам решительную победу».',
       tie: { kind: 'link', text: 'Настоящая связь: столько шла весть. Четыре дня Петербург не знал, что было под Бородином.' },
       source: MD2, page: 'ч. 2, с. 256–257 (листы 266–267); Богданович, т. 2, с. 231 (лист 244)', certainty: 'V',
+      paths: [{ from: { name: 'Бородинское поле', lat: 55.52, lng: 35.82 }, label: 'весть идёт четыре дня' }],
+      picture: { key: 'brown-242019-kutusoff', caption: 'Кутузов — гравюра Д. Дайтона, 1814: автор донесения, не сам день' },
     },
   ],
   more: [

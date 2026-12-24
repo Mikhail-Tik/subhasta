@@ -50,6 +50,8 @@ export interface RoomActions {
   ground?(battleId: string, time: string, eyes: string): void;
   /** where the page's archive copies are */
   textures?: string;
+  /** «Пройти по глобусу» of a day's story as a film over the whole screen (ui/storyfilm.ts), from its picture `from` */
+  storyFilm?(story: DayStory, from: number): void;
 }
 
 const LENSES: readonly Lens[] = ['geopolitics', 'literature', 'arts', 'everyday'];
@@ -257,6 +259,10 @@ export class Room {
     this.saveTabs(); this.render();
   }
   /** From a pin on the globe: the day's page at that region. */
+  /** after the story's film: the sheet open on the picture it stood at */
+  showStop(stopId: string): void {
+    requestAnimationFrame(() => this.body.querySelector<HTMLElement>(`[data-stop="${CSS.escape(stopId)}"]`)?.scrollIntoView({ block: 'center' }));
+  }
   openAt(regionId: string): void {
     /* a pin of the day's story (C-32) turns to its picture on the page, not to a region */
     if (regionId.startsWith('story-')) { this.body.querySelector<HTMLElement>(`[data-stop="${CSS.escape(regionId.slice(6))}"] .cg-r-stop-go`)?.click(); return; }
@@ -496,6 +502,7 @@ export class Room {
     };
     const walk = this.action('Пройти по глобусу', () => {
       window.clearTimeout(this.walkTimer);
+      if (this.act.storyFilm) { this.act.storyFilm(story, 0); return; }
       const step = (i: number): void => {
         if (!this.open || i >= story.stops.length) { this.walkTimer = 0; return; }
         show(story.stops[i]!, i);

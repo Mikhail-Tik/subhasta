@@ -827,6 +827,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     if (room || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.target instanceof HTMLInputElement) return;
     if (e.key === 's' || e.key === 'S' || e.key === 'ы' || e.key === 'Ы') { dock.open('sync'); e.preventDefault(); }
   });
+  let storyFilm: import('./ui/storyfilm').StoryFilm | null = null;
   const makeRoom = (RoomClass: typeof Room): Room => {
   const r = new RoomClass(shell.element, dock.button('sync')!, ix, {
     glance: (lat, lng) => stage.glance(lat, lng),
@@ -844,6 +845,28 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       enterField(id, time, { ground: true, eyes: who });
     },
     textures: window.__CHRONO_TEX ?? 'tex/',
+    /* C-32: a day's story as a film over the screen — the sheet folds away, the film's titles step back, the globe goes place
+       to place; on leaving, the sheet opens again on the picture it stood at */
+    storyFilm: (story, from) => {
+      dock.close();
+      void import('./ui/storyfilm').then(({ StoryFilm: F }) => {
+        storyFilm ??= new F(shell.element, {
+          glance: (lat, lng) => { stage.glance(lat, lng); dirty = true; },
+          pins: (specs, active) => {
+            stage.setPins([...(specs ?? pinsOf(ix, clock.frame.chapterIndex)), ...timePins()], specs ? active : null);
+            stage.measureLabels(); dirty = true;
+          },
+          arcs: (a, to) => { arcs.set(a, to.map((t) => ({ ...t, color: 'gold' as const }))); dirty = true; },
+          picture: (key) => loadPictures(tex, ix.pkg.eraId).then((file) => {
+            const pic = file ? [...Object.values(file.chapters), ...Object.values(file.beats)].flat().find((p) => p.key === key) : undefined;
+            return pic ? { pic, url: tex + pic.src } : null;
+          }),
+          enter: (e) => { if (e.kind === 'field') enterField(e.id, e.time); else location.hash = '#ground-' + e.id; },
+          left: (id) => { dock.open('sync'); if (id) withRoom((rr) => rr.showStop(id)); },
+        });
+        storyFilm.start(story, from);
+      });
+    },
   });
   /* the room opened by itself (a pin, a link, its key) or turned to another page: the strip marks the door it stands behind */
   r.onState = (open, route) => dock.mark(!open ? null : route.kind === 'day' ? 'sync' : 'library');
