@@ -71,10 +71,10 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
     { id: 'borodino', title: 'Бородино', year: 1812, engine: 'field', place: 'Бородино',
       /* B-66 (24 Dec): on foot among one's own — inside the northern lunette of the flèches, behind the guns of Colonel Boguslavsky's
          artillery («картечью артиллерии… занимавшей флеши», Bogdanovich t. 2, p. 178; the lunette held 7 guns, Novitsky 1902), at
-         ten to eight: the guns face the attack, Vorontsov's grenadiers about them, and at eight Razout's division bursts in (the
-         field's phase of 08:00, Zemtsov and Popov). The two views before it stay as views: before the flèches looking west at the
+         half past seven (a recorded phase of the field: a door lands on one): the guns face the attack, Vorontsov's grenadiers about
+         them, and at eight Razout's division bursts in (the field's phase of 08:00, Zemtsov and Popov). The two views before it stay as views: before the flèches looking west at the
          French lines (B-62, 08:00) and by Utitsa looking south (the first, 06:00); the night of the bivouac stays on the line. */
-      arrival: { date: '1812-09-07', time: '0750' }, eye: { x: 1140, z: -37, bearing: 236, tilt: 3 },
+      arrival: { date: '1812-09-07', time: '0730' }, eye: { x: 1140, z: -37, bearing: 236, tilt: 3 },
       views: [
         { title: 'Перед флешами', x: 1000, z: 250, bearing: 265, tilt: 2, fov: 45 },
         { title: 'У Утицы', x: 951, z: 1594, bearing: 205, tilt: 2, fov: 45 },

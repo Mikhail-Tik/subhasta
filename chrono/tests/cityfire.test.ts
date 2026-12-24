@@ -28,14 +28,23 @@ describe('the fire of a town', () => {
       expect(r.burn).toBeGreaterThanOrEqual(r.seat.from);
     }
     /* B-37: the register's rows are a town of lines (B-29), and each line burns on its own roof */
-    const rows = city.roofs.filter((r) => r.long);
-    expect(rows.length).toBeGreaterThan(3);
-    for (const r of rows) { expect(r.seat).toBe(plan.blazes[0]); expect(r.quad).toHaveLength(4); }
+    const rows = city.roofs.filter((r) => r.long), first = rows.filter((r) => r.seat === plan.blazes[0]);
+    expect(first.length).toBeGreaterThan(3);
+    for (const r of rows) { expect(r.quad).toHaveLength(4); expect(r.seat.from).toBeGreaterThanOrEqual(plan.blazes[0]!.from); }
+    /* B-61: the Gostiny Dvor flares again in the night to the 16th, «к утру весь объят был пламенем» (Popov 1876, p. 36): every
+       line of the first fire burns on, on its own roof, in the hours of that seat */
+    const dawn = rows.filter((r) => r.seat.from === 2880);
+    expect(dawn.length).toBe(first.length);
+    for (const r of dawn) expect(first.some((q) => Math.hypot(q.x - r.x, q.z - r.z) < 0.5)).toBe(true);
   });
   it('sets the rows\' flames on the lines\' roofs, none over a lane or a passage (B-37)', () => {
     /* the lines as the drawing lays them out, from the register's own outline */
-    const lines = plan.masonry!.buildings.filter((m) => m.arcade && m.poly?.length === 4).flatMap((m) => rowLines(m.poly!, m.h)?.lines ?? [])
-      .map((r) => [{ x: r.ox, z: r.oz }, { x: r.ox + r.ux * r.len, z: r.oz + r.uz * r.len }, { x: r.ox + r.ux * r.len + r.nx * 12, z: r.oz + r.uz * r.len + r.nz * 12 }, { x: r.ox + r.nx * 12, z: r.oz + r.nz * 12 }]);
+    /* a narrow register (the shops along the Kremlin wall, B-61) is one arcade: its own outline is its roof */
+    const lines = plan.masonry!.buildings.filter((m) => m.arcade && m.poly?.length === 4).flatMap((m) => {
+      const town = rowLines(m.poly!, m.h);
+      return town ? town.lines.map((r) => [{ x: r.ox, z: r.oz }, { x: r.ox + r.ux * r.len, z: r.oz + r.uz * r.len }, { x: r.ox + r.ux * r.len + r.nx * 12, z: r.oz + r.uz * r.len + r.nz * 12 }, { x: r.ox + r.nx * 12, z: r.oz + r.nz * 12 }])
+        : [m.poly!.map((q) => ({ x: q.x, z: q.z }))];
+    });
     expect(lines.length).toBeGreaterThan(3);
     const b = made(), p = b.mesh.geometry.getAttribute('aPlace'), rows = city.roofs.filter((r) => r.long);
     const inside = (x: number, z: number, q: readonly { x: number; z: number }[]): boolean => q.every((a, i) => {

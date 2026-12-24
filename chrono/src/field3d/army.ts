@@ -328,6 +328,12 @@ export class Army {
     });
     /* an attack over a step of a hundred metres or two (within the error of the records) does not turn the front */
     for (let i = 1; i < recs.length; i++) if (legs[i - 1]!.attack && legs[i - 1]!.D < 300) facing[i] = facing[i - 1]!;
+    /* B-66: a unit that stood where it stood and leaves straight from this record (no room to wheel in place first) keeps its
+       front until it moves: the turn is walked as the leg's departure, not jumped at the record (the flèche batteries at 9:45) */
+    for (let i = 1; i < recs.length; i++) {
+      const stood = legs[i - 1]!, goes = legs[i];
+      if (!(stood.D > 1) && goes && goes.D > 1 && goes.move0 - recs[i]!.m * 60 < 40) facing[i] = facing[i - 1]!;
+    }
     return { recs, facing, legs };
   }
 

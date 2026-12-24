@@ -79,11 +79,12 @@ describe('B-66: Borodino on foot among one’s own, in the northern lunette', ()
   const grounds1812 = grounds.grounds as unknown as GroundManifest[];
   const ground = async () => { const m = grounds1812.find((q) => q.battleId === 'borodino')!; const { heights, marks } = await groundOf(m); return new Ground(m, heights, marks); };
 
-  it('opens ten minutes before Razout bursts into the northern lunette (the phase of 08:00)', () => {
-    expect(r.arrival).toEqual({ date: '1812-09-07', time: '0750' });
+  it('opens on the phase of half past seven, before Razout bursts into the northern lunette (the phase of 08:00)', () => {
+    expect(r.arrival).toEqual({ date: '1812-09-07', time: '0730' });
     const at = minuteOf(b, r.arrival!.date, r.arrival!.time);
     const clock = battleClock(b), phases = b.phases.map((p) => clock(p.time, p.date));
-    expect(phases.some((m) => m - at > 0 && m - at <= 15)).toBe(true);
+    expect(phases).toContain(at);
+    expect(phases.some((m) => m - at > 0 && m - at <= 30)).toBe(true);
   });
 
   it('stands inside the lunette, behind its guns, facing the attack', async () => {
