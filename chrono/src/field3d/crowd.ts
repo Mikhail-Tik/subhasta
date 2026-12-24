@@ -1184,7 +1184,7 @@ export class Crowd {
     this.palTex.needsUpdate = true;
     this.uniforms = {
       uUnits: { value: this.tex }, uHeight: { value: height }, uHRect: { value: heightRect }, uCurve: { value: 0 }, uTime: { value: 0 },
-      uBare: { value: new THREE.Vector4() }, uShade: { value: null }, uShadeOn: { value: 0 },
+      uBare: { value: new THREE.Vector4(0, 0, 0, 0) }, uShade: { value: null }, uShadeOn: { value: 0 },
       uPalette: { value: this.palTex }, uSun: { value: new THREE.Vector3(0.6, 0.4, 0.5).normalize() }, uSunColour: { value: new THREE.Color(1.0, 0.93, 0.82) },
       uSky: { value: new THREE.Color(0.62, 0.68, 0.78) }, uGround: { value: new THREE.Color(0.36, 0.32, 0.25) }, uSkyHour: { value: new THREE.Color() }, uGroundHour: { value: new THREE.Color() }, uFog: { value: new THREE.Color(0.72, 0.75, 0.78) },
       uFogDensity: { value: 0.00022 }, uEye: { value: new THREE.Vector3() }, uCuts: { value: new THREE.Vector4(0, BAND_H, 0, BAND_N) }, uSize: { value: 0.55 }, uOpacity: { value: 0.32 }, uView: { value: new THREE.Vector4(800, 0, 0, 0) },

@@ -114,8 +114,8 @@ export const hair = (detail: 'hero' | 'near', hat: boolean): Spot[][] => once(`h
  *  the brow. Open sheets: the back of the head is under the hair. */
 export const crown = (detail: 'hero' | 'near'): { brow: Spot[][]; locks: Spot[][] } => {
   const hero = detail === 'hero', side = hero ? [16, 28, 44, 70] : [12, 32, 62], round = [...side.map((a) => -a).reverse(), 0, ...side], n = hero ? 9 : 6;
-  const lock = (el: number, edge: number): Spot[] => Array.from({ length: n }, (_, i) => { const az = edge + ((360 - 2 * edge) * i) / (n - 1), s = onHead(el, az > 180 ? 360 - az : az, edge && (i === 0 || i === n - 1) ? 0.0025 : 0.008); return az > 180 ? { p: [-s.p[0], s.p[1], s.p[2]], n: [-s.n[0], s.n[1], s.n[2]] } : s; });
-  return { brow: (hero ? [64, 36] : [60, 18]).map((el) => round.map((az) => onHead(el, az))), locks: [lock(86, 0), lock(55, 9), hair(detail, true)[0]!] };
+  const lock = (el: number, edge: number): Spot[] => Array.from({ length: n }, (_, i) => { const az = edge + ((360 - 2 * edge) * i) / (n - 1), s = onHead(el, az > 180 ? 360 - az : az, edge && (i === 0 || i === n - 1) ? 0.0055 : 0.0095); return az > 180 ? { p: [-s.p[0], s.p[1], s.p[2]], n: [-s.n[0], s.n[1], s.n[2]] } : s; });
+  return { brow: (hero ? [58, 36] : [58, 18]).map((el, r) => round.map((az) => onHead(el, az, r ? 0 : -0.004))), locks: [lock(89, 0), lock(55, 9), hair(detail, true)[0]!] };
 };
 /** The chin scales: from under the hat before the ear down the cheek to the chin; every other one stands a little off. */
 export const scales = (y0: number, z0: number): Spot[][] => {
