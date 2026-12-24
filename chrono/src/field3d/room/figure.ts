@@ -446,6 +446,8 @@ export function brows(face: Face, seed: number): THREE.BufferGeometry[] {
 }
 /** The mouth drawn, not only painted: the dark parting of the lips and the red of the upper and the lower lip, laid on the face just
  *  above its skin, so that the mouth reads sharp from a few metres. [the parting, the upper lip, the lower lip] */
+/** how far the lower lip goes down in a mouth wide open (m) */
+export const LIP_DROP = 0.017;
 export function mouth(face: Face): THREE.BufferGeometry[] {
   const mw = face.mouth ?? 1, lp = face.lips ?? 1, half = 0.0205 * mw;
   const on = (x: number, y: number, off: number): P3 => {
@@ -474,6 +476,8 @@ export function mouth(face: Face): THREE.BufferGeometry[] {
   const opens = (g: THREE.BufferGeometry, wide: number, share: (row: number) => number): THREE.BufferGeometry => {
     const at = g.getAttribute('position'), cols = 1 + Array.from({ length: at.count }, (_, i) => i).findIndex((i) => i + 1 < at.count && at.getX(i + 1) < at.getX(i)), rows = at.count / cols;
     g.userData.lip = Float32Array.from({ length: at.count }, (_, i) => share(Math.floor(i / cols) / (rows - 1)) * Math.sqrt(Math.max(0, 1 - (at.getX(i) / (half * wide)) ** 2)));
+    /* the face falls back under the lip and comes out again at the chin: how far a point goes in or out on its way down */
+    g.userData.lipZ = Float32Array.from({ length: at.count }, (_, i) => { const x = at.getX(i) || 1e-5, y = at.getY(i); return on(x, y - LIP_DROP * g.userData.lip[i], 0.0019)[2] - on(x, y, 0.0011)[2]; });
     return g;
   };
   return [opens(line, 1.01, (v) => 1 - v), upper, opens(lower, 1.01, () => 1)];

@@ -257,6 +257,13 @@ export function beatAt(fig: Figure, t: number): { does: number; since: number; l
   const from = act === 'walk' || act === 'carry' || act === 'carry-two' ? m.set : m.there;
   return u < from ? null : { does, since: u - from, left: m.to - u };
 }
+/** H-25: how long the hat has been in the hand of one who stands bareheaded before someone in a story, and how long it still will be */
+export function bareAt(fig: Figure, t: number): { since: number; left: number } | null {
+  if (!fig.part?.beats.some((b) => b.bare)) return null;
+  const plan = planOf(fig), u = clockOf(fig, plan, t), bare = plan.marks!.filter((m) => fig.part!.beats[m.beat]!.bare);
+  if (!bare.length || u < bare[0]!.there || u >= bare[bare.length - 1]!.to) return null;
+  return { since: u - bare[0]!.there, left: bare[bare.length - 1]!.to - u };
+}
 /** by how many seconds a part is behind its own story (0: everyone is in time) */
 export const lateOf = (fig: Figure): number => planOf(fig).late ?? 0;
 

@@ -463,6 +463,8 @@ export interface Beat {
   /** which of the person's doings (`Figure.does`, from 0) goes on there until the next beat; a thing carried (`carry`, `carry-two`) or a walk is done
    *  from the first step on */
   does?: number;
+  /** the hat is in the hand while it lasts, as before someone greater */
+  bare?: true;
 }
 
 /** 2.6: water — a river, a canal, a pond, a bay: a moving surface with ripples, the sky in it, foam at its shore. */
