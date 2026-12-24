@@ -221,3 +221,10 @@
 /* A-20: over a light wall (Цюрих 1917, Шпигельгассе) the hero's line and the date over the title read faint: a step more ink */
 .rm-head .rm-person{color:rgba(242,236,225,.86)}
 .rm-head .rm-kick{color:rgba(242,236,225,.8)}
+/* A-28: over a clear sky (Поклонная), an overcast one (Петровский) or evening leaves (улица Филей) the lede and the hero's line under
+   the title were lost in the light: each line of the small text gets a soft shade of its own, an ellipse that fades to nothing at its
+   ends, so the words stand out over any light and the picture round them is not darkened (no band, no cloud: A-4, A-9) */
+.rm-head .rm-ink{-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:.1em .5em .14em;margin:0 -.5em;border-radius:.7em;
+  background:radial-gradient(closest-side,rgba(7,9,13,.62),rgba(7,9,13,.48) 60%,rgba(7,9,13,0))}
+.rm-head .rm-lede{line-height:1.42;font-weight:500;color:rgba(242,236,225,.93)}
+.rm-head .rm-person{color:rgba(242,236,225,.95);font-weight:600}

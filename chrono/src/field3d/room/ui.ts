@@ -142,19 +142,22 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
   root.append(style);
   /* the title: serif name, mono date, a lede of one breath */
   const head = el('header', 'rm-head');
-  const kick = el('p', 'rm-kick', `${scene.place} · ${scene.dateLine}`);
+  /* A-28: the small lines carry their words in a span, so each line of them gets its own soft shade (room.css): legible over a white
+     sky or sunlit leaves with no cloud over the picture */
+  const lined = <E extends HTMLElement>(e: E, text: string): E => { e.replaceChildren(el('span', 'rm-ink', text)); return e; };
+  const kick = lined(el('p', 'rm-kick'), `${scene.place} · ${scene.dateLine}`);
   const title = el('h1', 'rm-title', scene.title);
-  const lede = el('p', 'rm-lede', scene.lede.text);
+  const lede = lined(el('p', 'rm-lede'), scene.lede.text);
   head.append(kick, title, lede);
-  if (scene.person) head.append(el('p', 'rm-person', `${scene.person.name} · ${scene.person.life}`));
+  if (scene.person) head.append(lined(el('p', 'rm-person'), `${scene.person.name} · ${scene.person.life}`));
   /* H-23: a house one goes into is a place of its own: while one is inside, the head says where one is (`RoomSpace.about`) */
   const headOf = (space: string): void => {
     const own = scene.spaces.find((s) => s.id === space)?.about;
     if (head.dataset.of === (own ? space : '')) return;
     head.dataset.of = own ? space : '';
-    kick.textContent = tie(`${own?.place ?? scene.place} · ${scene.dateLine}`);
+    lined(kick, tie(`${own?.place ?? scene.place} · ${scene.dateLine}`));
     title.textContent = tie(own?.title ?? scene.title);
-    lede.textContent = tie(own?.lede.text ?? scene.lede.text);
+    lined(lede, tie(own?.lede.text ?? scene.lede.text));
   };
   /* the item's mark: a small caption over the thing, shown under its lens or when pointed at */
   const marks = el('div', 'rm-marks');
@@ -481,7 +484,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     const steps = scene.quest.steps;
     const kick = el('p', 'rm-kick', `${scene.quest.title} · ${Math.min(n + 1, 3)}/3`);
     if (n >= 3) {
-      kick.textContent = `${scene.quest.title} · разгадано`;
+      lined(kick, `${scene.quest.title} · разгадано`);
       quest.append(kick, el('p', 'rm-quest-line', scene.quest.finale.text));
     } else {
       quest.append(kick, el('p', 'rm-quest-line', steps[n]!.prompt));
