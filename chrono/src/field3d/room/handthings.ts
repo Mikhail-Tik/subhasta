@@ -75,6 +75,14 @@ export function handThing(what: Prop, wrist: P3, cloth = 0x7c1f1c): HandThing[] 
       const bust = painted(lady ? TSARINA : TSAR, 1.2, 0.62, 0.5, 0.08); bust.setAttribute('tint', bust.getAttribute('color')); bust.deleteAttribute('color');
       put('chest', bust, [0, 1.135, -0.348], 0xffffff, STUFF.leather);
       break; }
+    case 'fonar': {
+      /* a church lantern on its staff: four panes between gilt posts, a candle, a little dome with a cross */
+      const Z = -0.185, B = 2.06;
+      put('chest', new THREE.CylinderGeometry(0.0145, 0.0155, 1.42, 10), [0, 1.36, Z], 0x4a3020); put('chest', new THREE.CylinderGeometry(0.1, 0.05, 0.05, 6), [0, B + 0.02, Z], 0xb08a3c, STUFF.metal);
+      for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; put('chest', new THREE.CylinderGeometry(0.007, 0.007, 0.26, 6), [0.096 * Math.cos(a), B + 0.17, Z + 0.096 * Math.sin(a)], 0xc9a24a, STUFF.metal); }
+      put('chest', new THREE.CylinderGeometry(0.084, 0.084, 0.24, 6, 1, true), [0, B + 0.17, Z], 0xcfd8d4, STUFF.eye); put('chest', new THREE.CylinderGeometry(0.011, 0.011, 0.12, 8), [0, B + 0.1, Z], 0xe6dcc0, STUFF.linen);
+      put('chest', new THREE.SphereGeometry(0.105, 12, 7, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.85, 1), [0, B + 0.3, Z], 0xb08a3c, STUFF.metal);
+      put('chest', new THREE.BoxGeometry(0.014, 0.12, 0.01), [0, B + 0.44, Z], 0xc9a24a, STUFF.metal); put('chest', new THREE.BoxGeometry(0.07, 0.013, 0.01), [0, B + 0.46, Z], 0xc9a24a, STUFF.metal); break; }
     case 'horugv': {
       /* a church banner on its pole, a hand over the other on it: the crossbar with its cords, the cloth in three tails, a gilt border, the icon in the middle */
       const Z = -0.185, F = Z - 0.03, W = 0.78, wave = (x: number, y: number): number => 0.016 * Math.sin(x * 9 + y * 3) + 0.01 * Math.sin(x * 21 - y * 5);

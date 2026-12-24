@@ -22,6 +22,7 @@
 
 import type { Doing, FabricPart, Figure, RoomScene, Scatter, Sourced } from '../../../types/sandbox';
 import type { Provenance } from '../../../types/chronoglobe';
+import { OTDEL_CLUTTER, OTDEL_DOOR, OTDEL_FABRIC, OTDEL_HOUSE, OTDEL_ITEMS, OTDEL_PEOPLE, OTDEL_SPACE } from './narva-otdel-1905';
 
 const at = (sourceId: string, citationDetail: string, certainty: 'V' | 'S' = 'V'): Provenance => ({ sourceId, citationDetail, certainty });
 const yes = (text: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'confirmed' });
@@ -147,7 +148,9 @@ const fabric: FabricPart[] = [
   house(-48, -FW, -8, 18, 14, 3, BRICK, 'plain', 'brick'),
   box(-FW - 0.4, -FW, 0, 3.2, 18, 40, 'brick', { tint: 0x8a4a38 }),
   house(-50, -26, 40, 70, 15.5, 4, OCHRE),
-  house(-46, -FW, 70, 92, 8.0, 2, 0x7a5e40, 'rus-wood', 'log'),
+  /* the house of the Narva section: its ground floor is the hall one can walk into (narva-otdel-1905.ts), its upper storey and its roof over it */
+  { ...house(OTDEL_HOUSE.x0, OTDEL_HOUSE.x1, OTDEL_HOUSE.z0, OTDEL_HOUSE.z1, 4.2, 1, 0x7a5e40, 'rus-wood', 'log'), dress: { style: 'rus-wood', floors: 1, bays: 7, roof: 'gable', roofMaterial: 'shingle', plinth: 0.05 }, at: [(OTDEL_HOUSE.x0 + OTDEL_HOUSE.x1) / 2, OTDEL_HOUSE.top, (OTDEL_HOUSE.z0 + OTDEL_HOUSE.z1) / 2] },
+  ...OTDEL_FABRIC,
   house(-52, -FW, 92, 130, 15.5, 4, STRAW),
   house(-52, -FW, 130, 170, 12, 3, PALE),
   { kind: 'cylinder', at: [-38, 0, 30], size: [2.8, 34, 2.8], material: 'brick', tint: 0x8a4a38 },
@@ -198,6 +201,7 @@ const ALONG: [number, number, number][] = [-1, 1].flatMap((s) => Array.from({ le
 const TAIL_NOTE = 'Гапон: за первыми рядами шла толпа «около 20-ти тыс. человек мужчин, женщин, старых и молодых» («Записки», с. 71); очевидец в берлинской брошюре — «в 18 000 до 20 000 человек» (с. 17). Число фигур, их места и одежда — наши.';
 
 const clutter: Scatter[] = [
+  ...OTDEL_CLUTTER,
   { kind: 'stander', at: TAIL,
     note: once('Хвост шествия до самого поворота шоссе.', TAIL_NOTE + ' По Гапону и Гуревич, шли без шапок — так идёт и дальняя толпа; платки на женщинах — наше.',
       at('gapon1918', 'с. 71'), at('krov1905', 'с. 17')) },
@@ -275,6 +279,12 @@ const BEARERS: Figure[] = [
     note: once('Хоругвеносец.', 'Гапон: «во втором ряду несли хоругви и образа» (с. 71). Кто нёс и сколько было хоругвей, не сказано.', at('gapon1918', 'с. 71')),
     does: [{ act: 'hold', holds: 'horugv', note: once('Держит хоругвь.', 'Гапон, с. 71; цвет полотна и образ на нём — наши.', at('gapon1918', 'с. 71')) }],
   })),
+  { id: 'fonar', space: 'shosse', dress: 'worker-1917', pose: 'stand', at: [-1.35, 21.3], turn: 0, palette: [0x3a3632, 0x3a3632, 0x6a2a2a], height: 1.5, wears: { coat: 'poddyovka', color: 0x3c3a44, hat: 'bare', feet: 'valenki' },
+    note: once('Мальчик с церковным фонарём.', 'Гуревич называет его среди убитых в первых рядах: «мальчик, несший церковный фонарь» (с. 62). Имени она не даёт; облик — наш.', at('gurevich1906', 'с. 62', 'S')),
+    does: [{ act: 'hold', holds: 'fonar', note: once('Держит фонарь обеими руками.', 'Гуревич, с. 62.', at('gurevich1906', 'с. 62', 'S')) }] },
+  { id: 'starushka', space: 'shosse', dress: 'dress-1917', pose: 'stand', at: [4.1, 21.0], turn: 8, palette: [0x34302e, 0xcfc4ae, 0x5e4736], height: 1.56, wears: { coat: 'salop', color: 0x2e2a2c, hat: 'shawl', hatColor: 0x4a4038, hands: 'mittens', feet: 'valenki' },
+    note: once('Старушка, мать юноши с иконой.', 'Гапон: «Одна старушка… дала ему в руки икону и поставила в первый ряд» (с. 71). Шла ли она сама и где, не сказано: место — наше.', at('gapon1918', 'с. 71')),
+    does: [{ act: 'pray', for: 20, mind: 'Пусть сын увидит царя.', note: once('Шепчет молитву и не сводит глаз с сына.', 'Зачем она поставила его вперёд, пишет Гапон (с. 71); остальное — наше.', at('gapon1918', 'с. 71')) }, CROSSES] },
   { id: 'pevchiy', space: 'shosse', dress: 'frockcoat-19c', pose: 'stand', at: [-3.4, 26.4], turn: 6, palette: [COATS.ash, 0x2a2826, 0xe0dcd2], height: 1.76, ...cold('overcoat', COATS.ash),
     note: once('Рабочий поёт со всеми.', 'Гуревич, с. 61; Гапон, с. 72. Облик — наш.', at('gurevich1906', 'с. 61', 'S'), at('gapon1918', 'с. 72')), does: [SINGS(), BARE] },
   { id: 'pozhiloy', space: 'shosse', dress: 'peasant-19c', pose: 'stand', at: [-9.2, 26.8], turn: 10, palette: [COATS.sheep, 0x3a3632, 0x7a3a2a], height: 1.66, wears: { coat: 'tulup', color: 0x7e6044, hat: 'bare', sash: 0x7a3a2a, feet: 'valenki' },
@@ -303,7 +313,8 @@ export const bloodySunday1905: RoomScene = {
       blocks: [[-FW, -RW, SN, SS], [RW, FW, SN, SS], [-PX - PW - 1.2, -PX, GN - 2.4, GS + 2.4], [PX, PX + PW + 1.2, GN - 2.4, GS + 2.4],
         [-18.6, -15.8, -1.0, 8.4], [13.9, 15.3, 16.1, 21.9], [-FW, -FW + 0.6, 18, 40]],
       eye: [-6.8, 1.7, 9.6], aim: [2.4, 2.1, 24.0], fov: 54,
-      doors: [] },
+      doors: [OTDEL_DOOR] },
+    OTDEL_SPACE,
   ],
   fabric: {
     parts: fabric,
@@ -330,6 +341,7 @@ export const bloodySunday1905: RoomScene = {
       'Скульптура условная: воины и гении — общие фигуры каркаса, колесница и Слава — тёмные массы; кони — общие кони сцен, крупнее обычных; стоят в один ряд и смотрят на заставу, навстречу шествию — допущение.',
       'Шоссе шириной 24 м, укатанный санями снег и колеи — допущение. Стороны света приблизительные: ворота к северо-северо-востоку от шествия.',
       'Речка перед воротами подо льдом и каменный мостик с железными перилами — допущение: в источниках только «мостик» (Гуревич, с. 62) и «решётка за Нарвской заставой» (Гапон, с. 70); названия речки в прочитанном нет.',
+      'Нарвский отдел: «большой дом у Нарвской заставы» с залом на две тысячи человек (Гапон, с. 49) стоит у начала шествия, в деревянном доме на западной стороне; место, облик и обстановка — наши, что в нём делали утром 9 января — по Гапону (с. 43—44, 66—67, 70—71) и Гуревич (с. 12, 60).',
       'Дома и фабрика по сторонам — допущение по общему облику окраины (Бедекер, с. 183); фабричная труба не дымит: заводы стояли (дневник Николая II, с. 208).',
       'Портреты, хоругви и иконы — в руках у людей, как их и несли. Что было написано на портретах, источники не говорят: большой — поясной Николай II в мундире, малые — условные. Слова на белом флаге — по Гуревич (с. 60), буквы — наши. Размеры — наши.',
       'Зимняя одежда — наша по слову Гапона «одетые по праздничному» (с. 71): пальто с мерлушковым воротником, поддёвки, тулупы, салопы и шали. Шапки мужчины держат в руках: «без шапок» пишут Гапон (с. 71—72) и Гуревич (с. 60—61). Кто чем занят в эту минуту — по строкам источников у каждого человека; где источника нет, это сказано.',
@@ -403,6 +415,7 @@ export const bloodySunday1905: RoomScene = {
         at('okun1933', 'с. 70—71'), at('gapon1918', 'с. 70')),
       action: { verb: 'Сложить листок', done: 'Листок сложен', states: 2 },
     },
+    ...OTDEL_ITEMS,
   ],
   quest: {
     title: 'Минуты до залпа',
@@ -534,7 +547,7 @@ export const bloodySunday1905: RoomScene = {
     { id: 'ofitser', space: 'shosse', dress: 'greatcoat-1917', pose: 'talk', at: [0, -45.4], turn: 180, palette: [0x4a4a46, 0x2a2a2c, 0x8a6a2a], height: 1.8,
       note: once('Начальник команды кричит толпе остановиться.', 'Очевидец: когда толпа была в 80 шагах от цепи, начальник команды «громким голосом приказал остановиться и мирно разойтись, так как иначе он будет принужден стрелять» (брошюра, с. 17). Имя офицера — капитан фон Гейн — даёт рапорт (Кавторин, с. 377); облик — наш.',
         at('krov1905', 'с. 17'), at('kavtorin1992', 'с. 377', 'S')) },
-  ] as Figure[]).map((f) => ({ ...f, ...DAY[f.id] })).concat(BEARERS),
+  ] as Figure[]).map((f) => ({ ...f, ...DAY[f.id] })).concat(BEARERS, OTDEL_PEOPLE),
   view: 'street',
   clutter,
   smoke: [[-36, 9.6, -24], [36, 16.4, -26], [-38, 16.4, 56], [36, 20, 30], [-40, 9.2, 82], [34, 16.4, 92]],
