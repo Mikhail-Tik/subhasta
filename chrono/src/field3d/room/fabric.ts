@@ -216,15 +216,24 @@ function uncovered(r: Rect, over: Rect[]): Rect[] {
   const us = [...new Set([r[0], r[1], ...over.flatMap((o) => [o[0], o[1]]).filter((u) => u > r[0] + EPS && u < r[1] - EPS)])].sort((a, b) => a - b);
   const vs = [...new Set([r[2], r[3], ...over.flatMap((o) => [o[2], o[3]]).filter((v) => v > r[2] + EPS && v < r[3] - EPS)])].sort((a, b) => a - b);
   const out: Rect[] = [];
+  /* the runs of the row below, by their ends along u: a run that goes on unchanged into this row grows upwards instead of starting anew */
+  let below = new Map<string, Rect>();
   for (let j = 0; j + 1 < vs.length; j++) {
-    const vm = (vs[j]! + vs[j + 1]!) / 2;
-    let run: Rect | null = null;
+    const vm = (vs[j]! + vs[j + 1]!) / 2, row = new Map<string, Rect>();
+    let run: [number, number] | null = null;
+    const end = () => {
+      if (!run) return;
+      const key = `${run[0]}|${run[1]}`, up = below.get(key);
+      if (up) { up[3] = vs[j + 1]!; row.set(key, up); } else { const r: Rect = [run[0], run[1], vs[j]!, vs[j + 1]!]; out.push(r); row.set(key, r); }
+      run = null;
+    };
     for (let i = 0; i + 1 < us.length; i++) {
       const um = (us[i]! + us[i + 1]!) / 2, hid = over.some((o) => um > o[0] && um < o[1] && vm > o[2] && vm < o[3]);
-      if (hid) { if (run) { out.push(run); run = null; } continue; }
-      if (run) run[1] = us[i + 1]!; else run = [us[i]!, us[i + 1]!, vs[j]!, vs[j + 1]!];
+      if (hid) { end(); continue; }
+      if (run) run[1] = us[i + 1]!; else run = [us[i]!, us[i + 1]!];
     }
-    if (run) out.push(run);
+    end();
+    below = row;
   }
   return out;
 }
