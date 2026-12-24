@@ -307,20 +307,25 @@
   },
   "tarutino-1812": {
    "items": [
+    "army-order",
     "cap",
     "chair",
     "dividers",
+    "izba-candles",
+    "izba-icons",
+    "izba-pech",
     "kettle",
     "letter",
     "market",
     "nagaika",
     "plan",
     "polushubok",
+    "report",
     "verses",
     "watch"
    ],
    "eggs": 3,
-   "people": 25,
+   "people": 26,
    "clutter": 14,
    "sametime": 6
   },
