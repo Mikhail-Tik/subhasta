@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v220 (24 Dec 2026): ChronoGlobe — three voices of F. N. Glinka's «Письма русского офицера» in «В это же время»** (board N-78, lane «Ядро 1812
+  и параллели», Claude; code `ba29d2c2`, docs `793ed73a`). «Аустерлиц»: his midnight entry of 19 Nov. (1 Dec.) 1805 sees «тысячи костров» of the
+  French camp across the valley, the night the eve scene shows Napoleon's bivouacs; his Holíč letter of 23 Nov. (5 Dec.) tells what he saw himself in
+  Miloradovich's fourth column, written where Alexander answers Francis's envoy. «Париж»: at Châlons-sur-Marne in late May O.S. 1814 he closes his picture
+  of the war with Parisians who fought on 30 March, the old man of Belleville told him by an eyewitness, Rittmeister Porokhovnikov. Pages 42, 43, 342 of
+  the 1990 edition checked on page images. Voices only; no scene, chapter or region added. Full suite 2322 green after the last rebase; walk clean on the
+  packed build; every budget holds.
 - **v219 (24 Dec 2026): ChronoGlobe — the people of every 1:1 scene notice the viewer: they turn the head, look up, bow the head — each in their own way and time**
   (board F-34, lane «Свобода действий и общий каркас мест», Claude; code `aa5ae7f1`…`7c31b407`, docs `d2902d8b`). The author's «Да» (24 Dec) to
   «отклик людей на зрителя: человек оборачивается, когда подходишь, уступает дорогу, отвечает жестом»; this is its first step — the look.
