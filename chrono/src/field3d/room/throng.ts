@@ -391,7 +391,17 @@ void main() {
 
 /** the seconds between two moments of someone at a few steps, of those near, of those farther off; the farthest keep still longer, the more
  *  the greater the crowd */
-const QUICK = 0.1, SOON = 0.2, LATER = 0.5, SLOW = 2.4, A_SECOND = 420;
+const QUICK = 0.1, SOON = 0.2, LATER = 0.75, SLOW = 2.4, A_SECOND = 420;
+/* D-54 (lane L's file, for L for now): the poses of a frame within a budget. A soul out of the eye's sight keeps its last two moments
+   until it comes into sight (its pose holds the second of them; it is drawn only into the sun's map meanwhile), at most PER_FRAME
+   moments of the far and the plain are written in a frame, the rest in the next frames, oldest first, and at most NEW_NEAR of the
+   people who have just come near get their close moments in a frame: the others are drawn from their far moments until their turn,
+   as they were drawn a frame before. Those near the eye are led at QUICK within NEAR metres and at SOON to AWAY metres as before;
+   from AWAY to MID (24 m) at AWAY_PACE. How close moments are written and led, and everyone in the crowd stay. */
+const PER_FRAME = 24, NEW_NEAR = 12, ALWAYS = 9, AWAY = 14, AWAY_PACE = 0.35;
+/** Where the eye looks along the ground: from `x, z` towards `fx, fz` (a unit vector), and the cosine of the half-angle it sees with
+ *  a margin for the shadows thrown into the picture. Without it, everyone counts as seen. */
+export interface Ahead { x: number; z: number; fx: number; fz: number; cos: number }
 interface Book {
   company: Company; texture: THREE.DataTexture;
   /** the first place that holds two moments */
@@ -399,8 +409,8 @@ interface Book {
   /** where the two moments of a soul lie */
   cell(i: number): number;
   /** who is near the eye, in the order of the slots, and who a little farther */
-  near(list: readonly { i: number; quick: boolean }[], later: readonly number[]): void;
-  update(t: number): void;
+  near(list: readonly { i: number; quick: boolean; away?: boolean }[], later: readonly number[]): void;
+  update(t: number, ahead?: Ahead): void;
   /** the texture is sent whole to a renderer that does not have it (a page that has lost its context) */
   whole(renderer?: THREE.WebGLRenderer): void;
 }
@@ -426,26 +436,47 @@ export function bookOf(data: Peopled, slots: number): Book {
   const rank = new Int32Array(count); souls.map((_, i) => i).sort((a, b) => key[a]! - key[b]! || a - b).forEach((i, n) => { rank[i] = n; });
   const cell = (i: number): number => nearby + 2 * rank[i]!, slow = Math.max(SLOW, count / A_SECOND), phase = Array.from(rank, (n) => ((n >> 2) * 0.381966) % 1);
   const at = new Float64Array(count).fill(NaN), later = new Uint8Array(count), kept = new Map<number, { n: number; pace: number; a: Float32Array; b: Float32Array }>();
-  let list: readonly { i: number; quick: boolean }[] = [];
+  let list: readonly { i: number; quick: boolean; away?: boolean }[] = [], start = 0;
+  const T = 4 * 31 + 2, view = (o: number): Float32Array => leaf.subarray(o, o + CELL);
+  const seen = (i: number, v: Ahead | undefined): boolean => {
+    if (!v) return true;
+    const s = souls[i]!, dx = s.x - v.x, dz = s.z - v.z, d2 = dx * dx + dz * dz;
+    return d2 < ALWAYS * ALWAYS || dx * v.fx + dz * v.fz >= v.cos * Math.sqrt(d2);
+  };
   return {
     company, texture, nearby, cell,
     near(now, some) {
       list = now; later.fill(0); for (const i of some) later[i] = 1;
       const here = new Set(now.map((q) => q.i)); for (const i of kept.keys()) if (!here.has(i)) kept.delete(i);
     },
-    update(t) {
-      for (let i = 0; i < count; i++) {
-        const pace = later[i] ? LATER : slow, n = Math.floor(t / pace + phase[i]!), k = 2 * n + later[i]!;
-        if (at[i] === k) continue;
+    update(t, ahead) {
+      let written = 0, next = -1;
+      for (let j = 0; j < count; j++) {
+        const i = (start + j) % count, pace = later[i] ? LATER : slow, n = Math.floor(t / pace + phase[i]!), k = 2 * n + later[i]!;
+        if (at[i] === k || !seen(i, ahead)) continue;
+        if (written >= PER_FRAME) { if (next < 0) next = i; continue; }
         const o = CELL * cell(i), t0 = (n - phase[i]!) * pace;
-        if (at[i] === k - 2) leaf.copyWithin(o, o + CELL, o + 2 * CELL); else company.write(i, t0, leaf, o);
-        company.write(i, t0 + pace, leaf, o + CELL);
+        if (at[i] === k - 2) leaf.copyWithin(o, o + CELL, o + 2 * CELL); else { company.write(i, t0, leaf, o); written++; }
+        company.write(i, t0 + pace, leaf, o + CELL); written++;
         at[i] = k; texture.addUpdateRange(o, 2 * CELL); texture.needsUpdate = true;
       }
-      list.forEach(({ i, quick }, slot) => {
-        const pace = quick ? QUICK : SOON, x = t / pace + phase[i]!, n = Math.floor(x);
+      if (next >= 0) start = next;
+      let fresh = 0;
+      list.forEach(({ i, quick, away }, slot) => {
+        const pace = quick ? QUICK : away ? AWAY_PACE : SOON, x = t / pace + phase[i]!, n = Math.floor(x);
+        /* out of sight: its slot keeps the pose it had */
+        if (!seen(i, ahead)) return;
         let q = kept.get(i);
-        if (!q) kept.set(i, (q = { n: NaN, pace, a: new Float32Array(CELL), b: new Float32Array(CELL) }));
+        if (!q) {
+          /* just come near: its close moments wait for their turn, and meanwhile it is drawn from its far ones, as a frame before */
+          if (fresh >= NEW_NEAR && Number.isFinite(at[i])) {
+            const o = CELL * cell(i), a = leaf[o + T]!, b = leaf[o + CELL + T]!, u = b > a ? Math.min(1, Math.max(0, (t - a) / (b - a))) : 0;
+            between(view(o), view(o + CELL), u * u * (3 - 2 * u), leaf, CELL * slot);
+            return;
+          }
+          fresh++;
+          kept.set(i, (q = { n: NaN, pace, a: new Float32Array(CELL), b: new Float32Array(CELL) }));
+        }
         if (q.n !== n || q.pace !== pace) {
           if (q.n === n - 1 && q.pace === pace) { const a = q.a; q.a = q.b; q.b = a; } else company.write(i, (n - phase[i]!) * pace, q.a, 0, true);
           company.write(i, (n + 1 - phase[i]!) * pace, q.b, 0, true); q.n = n; q.pace = pace;
@@ -467,7 +498,7 @@ export interface Throng {
   /** triangles of the frame seen from the eye's last place */
   triangles(): number;
   /** the scene's second, and where the eye is (in the scene) */
-  update(t: number, eye?: { x: number; y: number; z: number }): void;
+  update(t: number, eye?: { x: number; y: number; z: number }, ahead?: Ahead): void;
   dispose(): void;
 }
 
@@ -603,7 +634,7 @@ ${SCARF}`)(shader);
     for (let i = 0; i < count; i++) if (!taken[i]) others.push(i);
     const slot = new Map(picked.map((p, k) => [p.i, k]));
     mid.fill(some); far.fill(others, [...some, ...picked.map((p) => p.i)], (i) => slot.get(i) ?? book.cell(i)); distant = others.length;
-    book.near(picked.map((p, k) => ({ i: p.i, quick: k < FULL && p.d < NEAR })), some);
+    book.near(picked.map((p, k) => ({ i: p.i, quick: k < FULL && p.d < NEAR, away: p.d >= AWAY })), some);
     shown += some.length * mid.many + others.length * far.many;
   };
   place(undefined); book.update(0);
@@ -615,7 +646,7 @@ ${SCARF}`)(shader);
   return {
     group, draws: 4,
     triangles: () => shown + 2 * count,
-    update(t, eye) { uT.value = t; place(eye); book.update(t); },
+    update(t, eye, ahead) { uT.value = t; place(eye); book.update(t, ahead); },
     dispose() {
       group.removeFromParent();
       book.texture.dispose(); near.dispose(); mid.dispose(); far.dispose(); spots.dispose(); spotGeo.dispose(); cloth.dispose(); wool.dispose(); depth.dispose(); (spots.material as THREE.Material).dispose();

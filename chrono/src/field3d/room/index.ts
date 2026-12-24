@@ -35,6 +35,7 @@ import { buildShafts, buildSky, buildSkyline, panesOf } from './atmosphere';
 import { buildNooks } from './nooks';
 import { surfaceSize } from './surfaces';
 import { buildOutdoors, seasonOf } from './nature';
+import type { Ahead } from './throng';
 import { buildFalls, frostShade, weatherOf } from './weather';
 import { buildBreath } from './breath';
 import { FEEL } from './props';
@@ -739,6 +740,16 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     dirty = true;
   }
 
+  /** where the eye looks along the ground, for the crowd's poses (throng.ts, D-54): the half-width of the picture and 35° beyond it,
+   *  for the shadows thrown into it; looking down from the air (or nearly so), everyone counts as seen */
+  const aheadV = new THREE.Vector3();
+  const aheadOf = (): Ahead | undefined => {
+    camera.getWorldDirection(aheadV);
+    const l = Math.hypot(aheadV.x, aheadV.z);
+    if (l < 0.35) return undefined;
+    const half = Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * camera.aspect) + THREE.MathUtils.degToRad(35);
+    return half >= Math.PI ? undefined : { x: camera.position.x, z: camera.position.z, fx: aheadV.x / l, fz: aheadV.z / l, cos: Math.cos(half) };
+  };
   function draw(now: number, covered: boolean) {
     if (signal.aborted || switching || document.hidden || covered) { previous = 0; return; }
     if (!gate.ready() || !warm) return;
@@ -851,7 +862,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
       spin = spinAt < 0 ? spinTo : spinFrom + (spinTo - spinFrom) * THREE.MathUtils.smootherstep(seconds - spinAt, 0, 9);
       if (spin !== was) { disc.group.rotation.y = spin; dirty = true; if (spin === spinTo) renderer.shadowMap.needsUpdate = true; }
     }
-    const outdoorsLive = outdoors?.update(seconds, camera.position) ?? false;
+    const outdoorsLive = outdoors?.update(seconds, camera.position, aheadOf()) ?? false;
     if (!moving && !walking && !dirty && !pass && !adapt && !lit && !falls && !breath && !people && !outdoorsLive && !litLamp() && !shafts.mesh.visible && !(fabric.animated && !paused)) { gate.submit(0); return; }
     dirty = false;
     camera.updateMatrixWorld();
