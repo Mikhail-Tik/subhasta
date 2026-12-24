@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { DAY_STORIES, storyOf } from '../src/data/eras/1812/daystory';
 
 describe('рассказ дня', () => {
-  it('Бородино: семь картин и второй слой, у каждой источник, страница и место', () => {
-    const s = storyOf('borodino', '1812-09-07')!;
+  it.each([['borodino', '1812-09-07'], ['moscow', '1812-09-14']])('%s: пять–семь картин и второй слой, у каждой источник, страница и место', (chapter, day) => {
+    const s = storyOf(chapter, day)!;
     expect(s).toBeTruthy();
     expect(s.stops.length).toBeGreaterThanOrEqual(5);
     expect(s.stops.length).toBeLessThanOrEqual(7);
@@ -35,12 +35,11 @@ describe('рассказ дня', () => {
 
 describe('рассказ дня как фильм', () => {
   it('настоящая связь рисуется линией с подписью; у «в тот же день» линии нет', () => {
-    const s = storyOf('borodino', '1812-09-07')!;
-    for (const st of s.stops) {
+    for (const s of DAY_STORIES) for (const st of s.stops) {
       if (st.paths?.length) { expect(st.tie.kind, st.id).toBe('link'); for (const p of st.paths) expect(p.label.length, st.id).toBeGreaterThan(5); }
       if (st.tie.kind === 'same-day') expect(st.paths ?? [], st.id).toEqual([]);
       if (st.picture) expect(st.picture.caption, st.id).toMatch(/\d{4}/);   // a picture says what it is and when it was made
     }
-    expect(s.stops.filter((x) => x.paths?.length).length).toBeGreaterThanOrEqual(3);
+    expect(storyOf('borodino', '1812-09-07')!.stops.filter((x) => x.paths?.length).length).toBeGreaterThanOrEqual(3);
   });
 });
