@@ -44,8 +44,9 @@ const DECK = 0.35;                        // the deck a little over the water (o
 const SPAN = 4.6;                         // between the trestles (ours: some two dozen trestles over fifty sazhens)
 /** the Russian battery's crown on the heights beyond the stream (plan № 93): its middle and the height of its ground */
 const BAT = { x: 520, z: 1090, y: 14.2 };
-/** where the eye comes down: behind the throng, a little south of the road to the bridge, so that the crowd stands between it and the deck */
-const EYE = { x: 40, z: 21 };
+/** where the eye comes down: at the throng's southern edge, so that the crowd stands on the right, the deck and the pontonniers in the
+ *  water on the left, the right bank's forest beyond */
+const EYE = { x: 14, z: 22 };
 const SNOW = 0xe9ecef, TRODDEN = 0xc9c4ba, DUNG = 0x8a7d6c;
 
 function stream(seed: number): () => number {
@@ -55,6 +56,13 @@ function stream(seed: number): () => number {
 const facing = (from: [number, number], to: [number, number]) => (Math.atan2(-(to[0] - from[0]), -(to[1] - from[1])) * 180) / Math.PI;
 const box = (x: number, y: number, z: number, w: number, h: number, d: number, material: FabricPart['material'], more: Partial<FabricPart> = {}): FabricPart =>
   ({ kind: 'box', at: [x, y, z], size: [w, h, d], material, ...more });
+
+/* the ruts: two to a track, a wagon's breadth apart, from the bridge's head out to the road and over the fields */
+const RUTS: FabricPart[] = ([[0, SOUTH, 40, SOUTH], [14, SOUTH + 1, 40, SOUTH + 14], [14, SOUTH - 1, 40, SOUTH - 12], [40, SOUTH, 66, SOUTH - 6],
+  [40, SOUTH + 14, 58, SOUTH + 30], [40, SOUTH - 12, 62, SOUTH - 30]] as [number, number, number, number][]).flatMap(([x0, z0, x1, z1]) => {
+  const len = Math.hypot(x1 - x0, z1 - z0), ux = (x1 - x0) / len, uz = (z1 - z0) / len, turn = (-Math.atan2(z1 - z0, x1 - x0) * 180) / Math.PI;
+  return [-0.72, 0.72].map((o) => box((x0 + x1) / 2 - uz * o, -0.01, (z0 + z1) / 2 + ux * o, len, 0.035, 0.28, 'earth', { tint: DUNG, turn }));
+});
 
 /** a bridge on trestles from the left bank (x 0) to the right (x −W): legs from the bed to the deck, a cap, two braces, the deck of
  *  boards; `width` across, `z` its axis */
@@ -112,6 +120,8 @@ const fabric: FabricPart[] = [
   box(20, -0.02, SOUTH, 40, 0.03, 46, 'snow', { tint: TRODDEN }),
   box(70, -0.02, SOUTH - 14, 70, 0.03, 18, 'snow', { tint: TRODDEN, turn: 12 }),
   box(16, -0.02, NORTH, 30, 0.03, 30, 'snow', { tint: TRODDEN }),
+  /* the wheels' ruts in the trodden snow, from the road and the fields to the deck (ours: where each wheel ran) */
+  ...RUTS,
   ...bridge(SOUTH, 4.2, 7),
   ...bridge(NORTH, 3.4, 11),
   /* B-66: the broken bays of the bridge for the wagons, mended in the night (Bogdanovich, p. 268–270): new boards lie paler */
@@ -235,7 +245,7 @@ export const berezina1812: RoomScene = {
   spaces: [
     { id: 'bank', name: 'У моста для обозов', kind: 'yard', bounds: [-70, 90, -70, 70], ceiling: 40,
       blocks: [[-70, 1.2, -70, SOUTH - 2.2], [-70, 1.2, SOUTH + 2.2, 70], [BOX_BANK.x - 0.5, BOX_BANK.x + 0.5, BOX_BANK.z - 0.4, BOX_BANK.z + 0.4]],
-      eye: [EYE.x, 1.7, EYE.z], aim: [-50, 0.4, -46], fov: 56, doors: [{ to: 'battery', at: [60, 44], label: 'К русской батарее Властова' }] },
+      eye: [EYE.x, 1.7, EYE.z], aim: [-22, 0.3, -12], fov: 56, doors: [{ to: 'battery', at: [60, 44], label: 'К русской батарее Властова' }] },
     /* the Russian side: Vlastov's battery on the heights beyond the stream, its guns laid on the bridge */
     { id: 'battery', name: 'Батарея Властова', kind: 'yard', bounds: [BAT.x - 34, BAT.x + 34, BAT.z - 22, BAT.z + 22], ceiling: 40, floor: BAT.y,
       blocks: [[BOX.x - 0.55, BOX.x + 0.55, BOX.z - 0.4, BOX.z + 0.4]],
@@ -465,6 +475,10 @@ export const berezina1812: RoomScene = {
       note: once('Корпус Виктора перед Студянкой.', 'Виктор «отвел войска назад и поставил их в полукружие, имея мосты в своем тылу» — Михайловский-Данилевский, ч. 4, с. 175; строй и места по плану № 93, упрощённо.', MD('175'), PLAN()) },
     { kind: 'stander', at: LINES_RU.map(([x, z, t]): [number, number, number, number] => [x, z, t, 9]),
       note: once('Войска Властова и Берга за ручьём.', 'Михайловский-Данилевский, ч. 4, с. 174–175; строй и места по плану № 93, упрощённо.', MD('174–175'), PLAN()) },
+    { kind: 'sack', at: [[10.5, 17.2, 30], [9.8, 18.0, 110], [21, 19, 60], [6.2, 12.5, 200], [30, 16, 10], [26, -18, 140], [44, -20, 80]],
+      note: ours('Брошенная поклажа: мешки и узлы.', 'Наше допущение: у мостов скопилось «множество лошадей и повозок» (Богданович, т. 3, с. 270), поклажу бросали; где лежит каждый мешок — наше.', BGD('270')) },
+    { kind: 'barrel', at: [[12.4, 18.6, 0], [24, 21, 40], [38, 18, 0]],
+      note: ours('Бочки из обоза.', 'Наше допущение: что везли в обозах и где бросили, источники по месту не говорят; обозы у моста — Богданович, т. 3, с. 270.', BGD('270')) },
     { kind: 'woodpile', at: [[6.5, SOUTH - 9, 90], [6.8, SOUTH + 8.6, 90]],
       note: once('Брёвна и доски для починки моста.', 'Козлы строили из брёвен польских изб — Сегюр, t. II, p. 321; штабель и его место наши.', SEG('321')) },
   ],
