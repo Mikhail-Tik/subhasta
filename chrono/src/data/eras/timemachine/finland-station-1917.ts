@@ -53,6 +53,13 @@ const house = (x0: number, x1: number, z0: number, z1: number, h: number, floors
     dress: { style: 'tenement', floors, bays: Math.max(3, Math.round(Math.max(x1 - x0, z1 - z0) / 3.4)), roof: 'hip', roofMaterial: 'iron', plinth: 0.6 } });
 
 /** a wall along x at depth z, with windows (lit) and doors cut at the given centres */
+/** a double door of oak and glass: «сквозь крепко запертые стеклянные двери „царских“ комнат была хорошо видна вся площадь» (Sukhanov, book 3, p. 8); its pattern is ours */
+function glassDoor(c: number, z: number, w: number): FabricPart[] {
+  const O = 0x4a3020, leaf = w / 2;
+  return [box(c, 3.08, z, w, 0.12, 0.12, 'oak', O), box(c, 0, z, w, 0.62, 0.1, 'oak', O),
+    ...[-w / 2 + 0.06, -0.055, 0.055, w / 2 - 0.06].map((d) => box(c + d, 0, z, 0.11, 3.08, 0.12, 'oak', O)),
+    ...[-1, 1].flatMap((s) => [box(c + s * leaf / 2, 0.62, z, leaf - 0.2, 2.46, 0.03, 'glass', undefined, 0.85), ...[1.42, 2.24].map((y) => box(c + s * leaf / 2, y, z, leaf - 0.2, 0.05, 0.07, 'oak', O)), box(c + s * leaf / 2, 0.62, z, 0.045, 2.46, 0.07, 'oak', O)])];
+}
 function wallX(z: number, x0: number, x1: number, height: number, thick: number, cuts: [number, number, 'window' | 'door'][], tint: number, sill = 1.1, top = 4.6, lit = 0.85): FabricPart[] {
   const out: FabricPart[] = [];
   let cursor = x0;
@@ -60,7 +67,7 @@ function wallX(z: number, x0: number, x1: number, height: number, thick: number,
     const a = c - w / 2, b = c + w / 2;
     if (a > cursor) out.push(box((cursor + a) / 2, 0, z, a - cursor, height, thick, 'plaster', tint));
     if (kind === 'window') out.push(box(c, 0, z, w, sill, thick, 'plaster', tint), box(c, sill, z, w, top - sill, 0.08, 'glass', undefined, lit), box(c, top, z, w, height - top, thick, 'plaster', tint));
-    else out.push(box(c, 3.2, z, w, height - 3.2, thick, 'plaster', tint), box(c, 0, z, w, 3.2, 0.12, 'oak', 0x4a3020));
+    else out.push(box(c, 3.2, z, w, height - 3.2, thick, 'plaster', tint), ...glassDoor(c, z, w));
     cursor = b;
   }
   if (x1 > cursor) out.push(box((cursor + x1) / 2, 0, z, x1 - cursor, height, thick, 'plaster', tint));
@@ -280,7 +287,7 @@ const clutter: Scatter[] = [
 const DELEGATE = 'Лицо не изображено: облик придёт из полосы «Портреты». ';
 
 export const finlandStation1917: RoomScene = {
-  schemaVersion: '2.18',
+  schemaVersion: '2.33',
   id: 'finland-station-1917',
   place: 'Петроград',
   title: 'Финляндский вокзал: возвращение Ленина',
@@ -307,7 +314,7 @@ export const finlandStation1917: RoomScene = {
       doors: [{ to: 'square', at: [24, IZ1 - 0.4], label: 'На площадь' }, { to: 'platform', at: [24, IZ0 + 0.4], label: 'На перрон' }] },
     { id: 'platform', name: 'Перрон', kind: 'street', bounds: [-28, 34, -170, -48.6], ceiling: 5.4,
       blocks: [[-28, 5.6, -170, HEAD], [14.4, 34, -170, HEAD], [9.7, 10.4, -64.3, -61.7], [9.7, 10.4, -71.3, -68.7], [9.7, 10.4, -113.3, -110.7], [9.7, 10.4, -126.3, -123.7]],
-      eye: [10, 1.7, -60], aim: [12.5, 1.4, -100], fov: 58,
+      eye: [10, 1.7, -60], aim: [12.5, 1.4, -100], fov: 58, lamps: { color: 0xffd9a0, level: 1, at: [[12.0, 3.3, -100.9], [8.0, 3.3, -97.2], [8.0, 3.3, -64.5]] },
       doors: [{ to: 'square', at: [0, -49.2], label: 'Через вокзал на площадь' }, { to: 'tsar-room', at: [24, -49.2], label: 'В царскую комнату' }] },
   ],
   fabric: {
@@ -468,14 +475,15 @@ export const finlandStation1917: RoomScene = {
   people: [
     /* the square */
     { id: 'lenin', space: 'square', dress: 'suit-1917', pose: 'talk', at: [0, -0.5], turn: facing([0, -0.5], [6, 24]), depth: -2.05, palette: [0x2a2a2c, 0x2a2826, 0xe4e0d6], height: 1.66,
-      note: yes(DELEGATE + 'В. И. Ленин. «Солдаты потребовали, чтоб Ленин поместился на одном из броневиков»; с броневика он говорит толпе. Букет и шляпа не показаны.',
+      wears: { coat: 'overcoat', color: 0x33322f, fur: 0x2a2826, hat: 'bowler', hatColor: 0x1c1a1a },
+      note: yes('В. И. Ленин. «Солдаты потребовали, чтоб Ленин поместился на одном из броневиков»; с броневика он говорит толпе. Шляпа круглая, а не кепка: так его описал Суханов (кн. 3, с. 14); пальто — наше, по холоду.',
         at('trotsky1931', 'с. 331', 'S'), at('raskolnikov1925', 'с. 55'), at('krupskaya1989', 'с. 228')) },
     { id: 'gunner', space: 'square', dress: 'greatcoat-1917', pose: 'stand', at: [1.6, -3.4], turn: 160, palette: [0x55554a, 0x3e3c34, 0x2a2420], height: 1.74,
       note: ours('Солдат броневого дивизиона у машины.', 'Броневики выслал «дружественный броневой дивизион» (Троцкий, т. 1, с. 329); кто стоял у машины, не записано. Шинель и фуражка — облик 1917 года.', at('trotsky1931', 'с. 329', 'S')) },
     { id: 'soldier1', space: 'square', dress: 'greatcoat-1917', pose: 'stand', at: [1.6, 9.2], turn: facing([1.6, 9.2], CAR), palette: [0x6d6a5c, 0x4a4a40, 0x3a2a22], height: 1.78,
       note: ours('Солдат петроградского гарнизона слушает речь.', CROWD_NOTE, at('raskolnikov1925', 'с. 55')) },
     { id: 'soldier2', space: 'square', dress: 'greatcoat-1917', pose: 'talk', at: [-7.2, 12.8], turn: facing([-7.2, 12.8], [-5, 15]), palette: [0x77735f, 0x504c40, 0x302820], height: 1.7,
-      note: ours('Солдаты переговариваются в толпе.', CROWD_NOTE, at('raskolnikov1925', 'с. 55')) },
+      note: ours('Солдат, переговаривается с соседом в толпе.', CROWD_NOTE, at('raskolnikov1925', 'с. 55')) },
     { id: 'soldier3', space: 'square', dress: 'greatcoat-1917', pose: 'stand', at: [-5, 15], turn: facing([-5, 15], [-7.2, 12.8]), palette: [0x605e52, 0x46443a, 0x2c241c], height: 1.82,
       note: ours('Солдат с фронтовой выправкой.', CROWD_NOTE, at('raskolnikov1925', 'с. 55')) },
     { id: 'worker1', space: 'square', dress: 'worker-1917', pose: 'stand', at: [9.8, 9.2], turn: facing([9.8, 9.2], CAR), palette: [0x2e2b28, 0x3e3a36, 0xa82a22], height: 1.72,
@@ -513,7 +521,7 @@ export const finlandStation1917: RoomScene = {
     { id: 'railwayman', space: 'platform', dress: 'worker-1917', pose: 'stand', at: [13.4, HEAD - 3.2], turn: facing([13.4, HEAD - 3.2], [16.4, ENGINE_Z]), palette: [0x1d1d20, 0x26262a, 0x1d1d20], height: 1.7,
       note: ours('Железнодорожник у паровоза.', 'Форма кондуктора по Бедекеру (1914, с. xxi): «black blouse with belt, wide trousers tucked into the boots, and a round fur cap»; меховой шапки фигура не передаёт.', at('baedeker1914', 'с. xxi')) },
     { id: 'kamenev', space: 'platform', dress: 'suit-1917', pose: 'walk', at: [8.9, -104], path: [[8.9, -104], [9.0, -74], [8.9, -58]], palette: [0x2c2a28, 0x252321, 0xe4e0d6], height: 1.74,
-      note: yes(DELEGATE + 'Л. Б. Каменев: он ехал навстречу в Белоостров и вернулся с Лениным в одном вагоне.', at('raskolnikov1925', 'с. 52—54')) },
+      note: yes('Л. Б. Каменев: он ехал навстречу в Белоостров и вернулся с Лениным в одном вагоне.', at('raskolnikov1925', 'с. 52—54')) },
     { id: 'chugurin', space: 'platform', dress: 'worker-1917', pose: 'stand', at: [10.6, -101.5], turn: facing([10.6, -101.5], [TE, LENIN_CAR]), palette: [0x2a2826, 0x3c3832, 0xb0201a], height: 1.73,
       note: yes(DELEGATE + 'Чугурин, «ученик школы Лонжюмо», встречает Ленина на перроне — «с красной широкой перевязью через плечо… лицо его было мокро от слез».',
         at('krupskaya1989', 'с. 228')) },
@@ -521,12 +529,12 @@ export const finlandStation1917: RoomScene = {
       note: ours('Рабочий на перроне ждёт выхода приезжих.', 'Петроградский комитет мобилизовал рабочих и солдат «для торжественной встречи» (Троцкий, т. 1, с. 329); места на перроне наши.', at('trotsky1931', 'с. 329', 'S')) },
     /* the tsar's room: the Soviet's delegation */
     { id: 'chkheidze', space: 'tsar-room', dress: 'suit-1917', pose: 'stand', at: [24.6, -38.0], turn: facing([24.6, -38.0], [23, -34.6]), palette: [0x26262a, 0x2a2826, 0xe4e0d6], height: 1.68,
-      note: yes(DELEGATE + 'Н. С. Чхеидзе, председатель Петроградского совета, «не покидая своего прежнего угрюмого вида», произносит приветствие с «тоном нравоучения».',
+      note: yes('Н. С. Чхеидзе, председатель Петроградского совета, «не покидая своего прежнего угрюмого вида», произносит приветствие с «тоном нравоучения».',
         at('trotsky1931', 'с. 329—330', 'S'), at('krupskaya1989', 'с. 228')) },
     { id: 'skobelev', space: 'tsar-room', dress: 'suit-1917', pose: 'stand', at: [26.1, -38.3], turn: facing([26.1, -38.3], [23, -34.6]), palette: [0x343638, 0x2c2e30, 0xe6e2d8], height: 1.76,
-      note: yes(DELEGATE + 'М. И. Скобелев — вместе с Чхеидзе официальный представитель Петроградского совета на вокзале.', at('krupskaya1989', 'с. 228')) },
+      note: yes('М. И. Скобелев — вместе с Чхеидзе официальный представитель Петроградского совета на вокзале.', at('krupskaya1989', 'с. 228')) },
     { id: 'sukhanov', space: 'tsar-room', dress: 'suit-1917', pose: 'stand', at: [21.6, -37.6], turn: facing([21.6, -37.6], [23, -34.6]), palette: [0x3a3632, 0x2e2a26, 0xdcd8cc], height: 1.7,
-      note: yes(DELEGATE + 'Н. Н. Суханов, член Исполкома: «Я растерялся от неожиданности…» Его запись этой встречи — главная, по ней пишет Троцкий.',
+      note: yes('Н. Н. Суханов, член Исполкома: «Я растерялся от неожиданности…» Его запись этой встречи — главная, по ней пишет Троцкий.',
         at('trotsky1931', 'с. 329—330', 'S'), at('raskolnikov1925', 'с. 55')) },
     { id: 'delegate', space: 'tsar-room', dress: 'greatcoat-1917', pose: 'stand', at: [28.2, -36.4], turn: facing([28.2, -36.4], [23, -34.6]), palette: [0x5f5e52, 0x4a4638, 0x30291f], height: 1.74,
       note: ours('Солдат — делегат Исполнительного комитета.', 'Суханов пишет о «делегации Исполнительного комитета» (Троцкий, т. 1, с. 330); кто в неё входил, кроме Чхеидзе, Скобелева и его самого, не сказано.', at('trotsky1931', 'с. 330', 'S')) },
@@ -534,7 +542,17 @@ export const finlandStation1917: RoomScene = {
   view: 'street',
   clutter,
   smoke: [[TE, TRACK + 3.6, ENGINE_Z + 4.6]],
+  searchlights: [
+    { from: [-39, 4.2, 27], to: [12, 4.6, -11.5], radius: [0.28, 3.4], color: 0xfff0d2, level: 1, lights: true,
+      note: once('Прожектор освещает Ленина.', '«Освещаемый прожектором, Ленин вышел на парадное крыльцо»; ещё раньше «с боковой улицы двигалось на площадь... неведомое чудовище — прожектор, внезапно бросавший в бездонную пустую тьму огромные полосы живого города» (Суханов, кн. 3, с. 8, 17). Место, ширина и цвет луча — наши.', at('sukhanov1922', 'кн. 3, с. 8, 17')) },
+    { from: [0, 2.35, 1.0], to: [-14, 9, 62], radius: [0.16, 3.6], color: 0xf4ecd8, level: 0.8, sweep: { degrees: 26, period: 46 },
+      note: once('Прожектор на броневике шарит по площади.', '«Тьма прорезывалась ярким светом прожектора машины, на которой ехал Ленин» (Троцкий, т. 1, с. 331); «лучи их прожекторов... бросают длинные снопы света вдоль улиц Выборгской стороны» (Раскольников, с. 55). Ход луча — наш.', at('trotsky1931', 'с. 331', 'S'), at('raskolnikov1925', 'с. 55')) },
+  ],
   sources: [
+    { id: 'sukhanov1922', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'Н. Н. Суханов',
+      title: 'Записки о революции. Кн. 3. Берлин; Пб.; М.: Изд-во З. И. Гржебина, 1922', year: 1922,
+      url: 'https://archive.org/details/zapiskiorevoliut03sukhuoft',
+      note: 'Очевидец, член Исполкома Совета: ждал Ленина в «царских» комнатах вместе с Чхеидзе и Скобелевым. С. 7—21; с. 8, 13—15, 17 и 21 сверены по снимкам листов, 24.12.2026.' },
     { id: 'raskolnikov1925', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'Ф. Ф. Раскольников',
       title: 'Кронштадт и Питер в 1917 году. М.; Л.: Государственное издательство, 1925 (Истпарт)', year: 1925,
       url: 'https://archive.org/details/kronshtadtipiterv1917godu35',

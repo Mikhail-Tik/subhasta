@@ -205,6 +205,9 @@ export function buildBreath(data: Peopled & Pick<RoomScene, 'fabric'>, day: DayW
         float a = vKind > 1.5 ? vA : vA * (1. - r) * (1. - r) * mix(1., smoothstep(.2 + .3 * vK, .75, n) * 1.5, .75);
         vec3 air = mix(uHorizon, uTop, .45), sky = mix(air, dot(air, vec3(.2126, .7152, .0722)) * (vKind < .5 ? vec3(.86, .98, 1.24) : vec3(.78, .98, 1.4)), .85), sun = mix(vec3(1., .66, .38), vec3(1., .95, .87), smoothstep(0., .35, uSun.y)) * uSunK * smoothstep(-.03, .06, uSun.y);
         vec3 col = sky * .95 + sun * vLit * (.3 + 1.05 * vAgainst);
+        /* at night a breath is a little lit by whatever lamp is near: thin and pale, never darker than the air behind it */
+        float night = 1. - smoothstep(.015, .09, dot(air, vec3(.2126, .7152, .0722)));
+        col = mix(col, max(col, vec3(.2, .185, .165)), night); a *= mix(1., .4, night);
         gl_FragColor = vec4(col, min(1., a * (1. + .25 * vLit * vAgainst)));
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
