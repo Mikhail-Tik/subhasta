@@ -389,6 +389,7 @@
    "eve",
    "smolensk",
    "borodino",
+   "moscow",
    "tarutino",
    "maloyaroslavets",
    "berezina",
@@ -404,6 +405,16 @@
      "coord": {
       "lat": 55.07,
       "lng": 33.25
+     }
+    }
+   },
+   {
+    "chapterId": "moscow",
+    "place": {
+     "name": "Тамбов",
+     "coord": {
+      "lat": 52.7213,
+      "lng": 41.4523
      }
     }
    },
