@@ -5,7 +5,7 @@
    the things looked at — is written in the address after «~». A link gives the same scene in the same state; nothing lives anywhere
    else. The time of day is the scene's own (`RoomScene.hour`) unless the address carries `h=`. */
 
-import type { Lens, RoomItem, RoomScene, Sourced } from '../types/sandbox';
+import type { Quest, Lens, RoomItem, RoomScene, Sourced } from '../types/sandbox';
 import { LENSES, MAX_PEOPLE, ROOM_SCHEMA_READS, ROOM_SCHEMA_VERSION } from '../types/sandbox';
 import { judgeHost, namesBannedSource } from './whitelist';
 
@@ -85,10 +85,15 @@ export function look(state: SandboxState, id: string): SandboxState {
   return state.looked.includes(id) ? state : { ...state, looked: [...state.looked, id] };
 }
 
+/** H-30: the investigation of the place one is in: a house's own (`about.quest`), else the scene's. */
+export const questOf = (scene: RoomScene, space: string): Quest => scene.spaces.find((s) => s.id === space)?.about?.quest ?? scene.quest;
+/** The hour a place stands at until the reader moves the clock: a house's own (`about.hour`), else the scene's. */
+export const hourAt = (scene: RoomScene, space: string): number => scene.spaces.find((s) => s.id === space)?.about?.hour ?? scene.hour;
+
 /** How far the quest has gone: the steps are taken in order, each by its own need. */
-export function questStep(scene: RoomScene, state: SandboxState): number {
+export function questStep(scene: RoomScene, state: SandboxState, quest: Quest = questOf(scene, state.space)): number {
   let n = 0;
-  for (const step of scene.quest.steps) {
+  for (const step of quest.steps) {
     const need = step.need;
     const met = 'looked' in need ? state.looked.includes(need.looked)
       : 'lens' in need ? state.lens === need.lens
@@ -100,7 +105,7 @@ export function questStep(scene: RoomScene, state: SandboxState): number {
 }
 
 /** The scene's question stands when its step of the investigation is reached; an answer given earlier (a link) stands by itself. */
-export const choiceOpen = (scene: RoomScene, state: SandboxState): boolean => !!scene.choice && (!!state.choice || questStep(scene, state) >= scene.choice.step);
+export const choiceOpen = (scene: RoomScene, state: SandboxState): boolean => !!scene.choice && (!!state.choice || questStep(scene, state, scene.quest) >= scene.choice.step);
 /** The answer given, or taken back (the same one twice). */
 export function choose(scene: RoomScene, state: SandboxState, id: string): SandboxState {
   const { choice, ...rest } = state;
@@ -142,6 +147,7 @@ export function checkScene(scene: RoomScene, mode: 'draft' | 'release'): Issue[]
   for (const i of scene.items) { lines.push([`${i.id}.caption`, i.caption]); if (i.detail) lines.push([`${i.id}.detail`, i.detail]); }
   for (const s of scene.spaces) if (s.about) lines.push([`${s.id}.about`, s.about.lede]);
   scene.quest.steps.forEach((s, n) => lines.push([`quest.${n + 1}`, s.reveal]));
+  for (const s of scene.spaces) if (s.about?.quest) { s.about.quest.steps.forEach((q, n) => lines.push([`${s.id}.quest.${n + 1}`, q.reveal])); lines.push([`${s.id}.quest.finale`, s.about.quest.finale]); }
   for (const e of scene.eggs) lines.push([`egg.${e.id}`, e.reveal]);
   for (const s of scene.sametime) lines.push([`sametime.${s.id}`, s.line]);
   for (const s of scene.sound) lines.push([`sound.${s.id}`, s.note]);
@@ -196,6 +202,8 @@ export function checkScene(scene: RoomScene, mode: 'draft' | 'release'): Issue[]
   if (scene.items.length < 6 || scene.items.length > most) err('items', `предметов ${scene.items.length}: нужно от 6 до ${most}`);
   if (scene.eggs.length < 2 || scene.eggs.length > 3) err('eggs', `пасхалок ${scene.eggs.length}: нужно 2–3`);
   if (scene.quest.steps.length !== 3) err('quest', 'квест — ровно три шага');
+  for (const s of scene.spaces) if (s.about?.quest && s.about.quest.steps.length !== 3) err(s.id, 'квест места — ровно три шага');
+  for (const s of scene.spaces) if (s.about?.hour !== undefined && !(s.about.hour >= 0 && s.about.hour < 24)) err(s.id, 'час места 0–24');
   if (scene.choice) {
     const { step, options, prompt } = scene.choice;
     if (options.length < 2 || options.length > 4 || new Set(options.map((o) => o.id)).size !== options.length) err('choice', 'выбор: от двух до четырёх разных ответов');
@@ -218,13 +226,14 @@ export function checkScene(scene: RoomScene, mode: 'draft' | 'release'): Issue[]
   }
   for (const lens of LENSES) if (!scene.items.some((i) => i.lenses.includes(lens))) warn('lenses', `линза «${lens}» ничего не подсвечивает`);
   for (const s of scene.spaces) for (const d of s.doors) if (!spaces.has(d.to)) err(s.id, `дверь в несуществующее пространство ${d.to}`);
-  scene.quest.steps.forEach((step, n) => {
+  for (const [of, quest, space] of [['quest', scene.quest, ''], ...scene.spaces.filter((s) => s.about?.quest).map((s) => [`${s.id}.quest`, s.about!.quest!, s.id] as const)] as const) quest.steps.forEach((step, n) => {
     const need = step.need;
     const id = 'looked' in need ? need.looked : 'item' in need ? need.item : '';
-    if (id && !items.has(id)) err(`quest.${n + 1}`, `нет предмета ${id}`);
+    if (space && scene.items.find((i) => i.id === id)?.space !== space) err(`${of}.${n + 1}`, `предмет ${id} стоит не здесь: расследование места о его вещах`);
+    if (id && !items.has(id)) err(`${of}.${n + 1}`, `нет предмета ${id}`);
     if ('item' in need) {
       const item = scene.items.find((i) => i.id === need.item);
-      if (item && (!item.action || (need.state ?? 1) >= item.action.states)) err(`quest.${n + 1}`, `у ${need.item} нет такого состояния`);
+      if (item && (!item.action || (need.state ?? 1) >= item.action.states)) err(`${of}.${n + 1}`, `у ${need.item} нет такого состояния`);
     }
   });
   for (const e of scene.eggs) if (!items.has(e.item)) err(`egg.${e.id}`, `нет предмета ${e.item}`);

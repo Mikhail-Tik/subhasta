@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Vector3 } from 'three';
-import { act, checkScene, eggsFound, emptyState, glow, look, questStep, readState, writeState } from '../src/core/sandbox';
+import { act, checkScene, eggsFound, emptyState, glow, hourAt, look, questOf, questStep, readState, writeState } from '../src/core/sandbox';
 import { bezier, flightPath, spring } from '../src/field3d/room/camera';
 import { cityOf, epochsOf } from '../src/data/eras/timemachine';
 import { GROUND_ROUTES } from '../src/data/eras';
@@ -214,5 +214,30 @@ describe('people and the air of a 1:1 scene (schema 2.5)', async () => {
     const messages = checkScene(scene, 'release').map(i => i.message).join(' | ');
     expect(messages).toMatch(/вне своего пространства/);
     expect(messages).toMatch(/схема сцены/);
+  });
+
+  it('a house one goes into has its own investigation, hour and person: nothing of the square is asked or named in it', async () => {
+    const { ROOM_SCENES } = await import('../src/data/eras/timemachine');
+    let own = 0;
+    for (const load of Object.values(ROOM_SCENES)) {
+      const scene = await load();
+      for (const s of scene.spaces) {
+        if (!s.about) { expect(questOf(scene, s.id)).toBe(scene.quest); expect(hourAt(scene, s.id)).toBe(scene.hour); continue; }
+        own++;
+        const q = questOf(scene, s.id), things = scene.items.filter((i) => i.space === s.id).map((i) => i.id);
+        const asks = (step: (typeof q.steps)[number]): string => ('item' in step.need ? step.need.item : 'looked' in step.need ? step.need.looked : '');
+        /* the scene's own investigation leads into this house (the garret over the Sennaya): it is asked here too */
+        if (scene.quest.steps.some((step) => things.includes(asks(step)))) continue;
+        expect(q, s.id).not.toBe(scene.quest);
+        for (const step of q.steps) {
+          const id = asks(step);
+          expect(things, `${s.id}: ${step.prompt}`).toContain(id);
+          expect(step.reveal.provenance.length, s.id).toBeGreaterThan(0); expect(step.reveal.text.length, s.id).toBeLessThanOrEqual(150);
+        }
+        /* the scene names a person: the house names its own, unless it is the same one's */
+        if (scene.person && scene.person.name !== 'Наполеон I') expect(s.about.person?.name, s.id).toBeTruthy();
+      }
+    }
+    expect(own).toBeGreaterThanOrEqual(5);
   });
 });
