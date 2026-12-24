@@ -13,7 +13,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Act, Dress, Figure, Holds, Pose, RoomScene, Wears } from '../../types/sandbox';
 import { MAX_PEOPLE } from '../../types/sandbox';
-import { bareAt, drawnAs, gaitAt, habit, LEG, beatAt, shownAt } from './gait';
+import { bareAt, drawnAs, gaitAt, habit, LEG, beatAt, lowAt, risesOf, shownAt } from './gait';
 import { kneels, personOf, SHAFT, SITS, stanceOf, type Arms, type Person, type Sit } from './poses';
 import { answer, bared, createGreetings, doffOf, TO_CAP } from './greetings';
 import { regards } from './regard';
@@ -520,7 +520,7 @@ const WAYS = { officer: [5, 14, 13, 12], woman: [12, 5], man: [15, 5, 12, 13] } 
 function sitsOf(list: Figure[]): (Sit | null)[] {
   const seen = new Map<string, number>();
   return list.map((f) => {
-    if (f.pose !== 'sit') return null;
+    if (f.pose !== 'sit' && !f.part?.beats.some((b) => b.low === 'sit')) return null;
     const n = seen.get(f.space) ?? 0; seen.set(f.space, n + 1);
     const ways = officer(f) ? WAYS.officer : WOMEN.has(f.dress) ? WAYS.woman : WAYS.man;
     return sitOf(ways[n % ways.length]!);
@@ -1101,6 +1101,9 @@ vec3 clothed(vec3 p, int f, vec3 skin, float s, vec4 own, vec4 sat, out vec4 tur
   if (kind == ${KIND.skirt} && (int(skin.x + .5) & 15) == 0 && (skin.y <= 0. || sat.x > 0. && p.y < (${LEG.hip} + .092) * s)) {
     vec4 qp = boneAt(f, 0); vec3 P = boneAt(f, 1).xyz, J = boneAt(f, 2).xyz, q = p;
     float d = J.y + .092 * s - p.y;
+    /* 2.35: while one gets up or sits down the cloth goes from the one way of lying to the other */
+    float low = clamp(sat.x / (.345 * s), 0., 1.); low = low * low * (3. - 2. * low);
+    vec3 rest = p, laid = p; vec4 laidQ = vec4(0., 0., 0., 1.);
     if (sat.x > 0.) {
       /* sitting: the front of the skirt lies over the thighs and hangs from the knees, its back hangs behind to the floor */
       turnQ = vec4(0., 0., 0., 1.);
@@ -1110,8 +1113,10 @@ vec3 clothed(vec3 p, int f, vec3 skin, float s, vec4 own, vec4 sat, out vec4 tur
         q = mix(vec3(p.x, max(p.y, low0), p.z), vec3(lap.x, max(lap.y, low0), lap.z), w);
         float m = .7 * w * (1. - smoothstep(l - .05 * s, l + .05 * s, d)); turnQ = vec4(sin(m), 0., 0., cos(m));
       }
-      p = q + vec3(P.x, -sat.x, P.z);
-    } else {
+      p = q + vec3(P.x, -sat.x, P.z); laid = p; laidQ = turnQ;
+    }
+    if (low < .999) {
+      p = rest;
       /* below the hips the cloth hangs straight down, whichever hip bears */
       turnQ = qPart(qp, normalize(vec4(0., qp.y, 0., qp.w)), smoothstep(.95, .62, p.y / s));
       p = P + qTurn(turnQ, p - J);
@@ -1120,6 +1125,7 @@ vec3 clothed(vec3 p, int f, vec3 skin, float s, vec4 own, vec4 sat, out vec4 tur
       float z = p.z;
       p.z = drape(p, z, boneAt(f, 28).xyz, boneAt(f, 31).xyz, boneAt(f, 34).xyz, s, skin.z);
       p.z = drape(p, z, boneAt(f, 37).xyz, boneAt(f, 40).xyz, boneAt(f, 43).xyz, s, skin.z);
+      if (low > 0.) { p = mix(p, laid, low); turnQ = qPart(turnQ, laidQ, low); }
     }
   } else p = limbed(p, f, kind == ${KIND.lid} || kind == ${KIND.lip} ? vec3(${skinCode(2, 0)}., 0., 0.) : vec3(kind == ${KIND.skirt} ? skin.x - ${256 * KIND.skirt}. : skin.x, skin.yz), s, own, sat, turnQ);
   return p;
@@ -1216,7 +1222,7 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
   /* a man in breeches or trousers sits with the knees apart, one foot forward of the other; a skirt or a long coat hides the knees */
   const knees = list.map((f): [number, number, number] => {
     const d = DRESSES[f.dress];
-    if (f.pose !== 'sit' || !(d.hem === 'none' || d.hem === 'hip' || d.extras.includes('tails'))) return [0, 0, 0];
+    if ((f.pose !== 'sit' && !f.part?.beats.some((b) => b.low === 'sit')) || !(d.hem === 'none' || d.hem === 'hip' || d.extras.includes('tails'))) return [0, 0, 0];
     const k = habit(f.id, 31), step = (n: number): number => { const h = habit(f.id, n); return h < 0.35 ? 0 : h < 0.7 ? 0.26 * h : -0.2 * h; };
     return [step(32), step(33), 0.03 + 0.1 * k];
   });
@@ -1284,16 +1290,24 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
         move[i]!.set(pose[i]!, me, p.walking, shown);
         ankle[2 * i]!.set(...p.ankles[0]); ankle[2 * i + 1]!.set(...p.ankles[1]);
         if (!seen) return;
-        const knee = kneels(f), low = f.pose === 'sit' || f.pose === 'write' || f.pose === 'row', down = low ? (f.pose === 'row' ? THWART : SEAT) * s : 0;
+        /* 2.35: a story lets them sit down, kneel and get up */
+        const moves = risesOf(f) ? lowAt(f, t) : null;
+        const knee = moves ? moves.kneel > 0 : kneels(f), low = moves ? moves.sit > 0 : f.pose === 'sit' || f.pose === 'write' || f.pose === 'row', down = low ? (f.pose === 'row' ? THWART : SEAT) * s * (moves ? moves.sit : 1) : 0;
         /* H-25: whoever bows in a story takes the hat off for it, as the sources of the scene have it, and puts it on again */
-        const does = at(i, t), bare = doffs[i] && doffs[i] !== 'bow' ? bareAt(f, t) : null, hat = f.part && does?.doing.act === 'bow' ? doffs[i]! : null, now = hat || (bare && does?.doing.act === 'bow') ? { ...does!, laid: [] } : does, held = stanceOf(f, people[i]!, { t, gait: p, look: regard(i, t), me }, arms[i], sits[i], now);
+        const does = at(i, t), bare = doffs[i] && doffs[i] !== 'bow' ? bareAt(f, t) : null, hat = f.part && does?.doing.act === 'bow' ? doffs[i]! : null, now = hat || (bare && does?.doing.act === 'bow') ? { ...does!, laid: [] } : does, moment = { t, gait: p, look: regard(i, t), me }, held = !moves ? stanceOf(f, people[i]!, moment, arms[i], sits[i], now) : moves.sit >= 1 ? stanceOf(f, people[i]!, moment, arms[i], sits[i], now, 'sit') : stanceOf(f, people[i]!, moment, arms[i], null, now, 'stand');
+        if (moves && moves.sit > 0 && moves.sit < 1) {
+          /* half way: the back goes over the feet, the hands leave the lap or come back to it */
+          const seated = stanceOf(f, people[i]!, moment, arms[i], sits[i], null, 'sit').stance, k = moves.sit;
+          held.stance = leaning(held.stance, seated, k); held.stance.lean += 1.5 * k * (1 - k);
+          held.over.unshift({ gesture: { right: seated.right, left: seated.left }, k });
+        } else if (moves && moves.kneel > 0 && moves.kneel < 1) held.stance.lean += 0.7 * moves.kneel * (1 - moves.kneel);
         /* F-35: the hand that answers the viewer, over whatever the hands were doing (greetings.ts) */
         const greets = bare ? bared(bare.since, bare.left) : hat ? answer(hat, beatAt(f, t)!.since) : p.walking > 0.5 ? null : greet(f, t); if (greets) held.over.push(...greets.over);
         let st = held.stance;
         /* V-8: the breath drawn in before the line: the shoulders and the chest go up while the voice is coming */
         const comes = singing(f.id); if (comes > 0 && comes < 1) st = { ...st, shrug: st.shrug + 0.05 * comes * (1 - comes), lean: st.lean - 0.12 * comes * (1 - comes) };
         for (const { gesture: g, k } of held.over) if (g.body) st = leaning(st, { ...st, ...Object.fromEntries(Object.entries(g.body).map(([key, v]) => [key, st[key as 'lean'] + v])) }, k);
-        const seat: Seat | undefined = knee ? { down: KNEEL * s, feet: [0, 0], apart: 0.05, kneel: true } : low ? { down, feet: [knees[i]![0], knees[i]![1]], apart: knees[i]![2] } : undefined, b = bonesOf(st, p, s, wide[i]!, seat);
+        const seat: Seat | undefined = knee ? { down: KNEEL * s, feet: [0, 0], apart: 0.05, kneel: true, ...(moves && moves.kneel < 1 ? { k: moves.kneel } : {}) } : low ? { down: moves ? SEAT * s : down, feet: [knees[i]![0], knees[i]![1]], apart: knees[i]![2], ...(moves && moves.sit < 1 ? { k: moves.sit } : {}) } : undefined, b = bonesOf(st, p, s, wide[i]!, seat);
         for (const { gesture: g, k } of held.over) { if (g.left) led(b, -1, g.left, k, s, wide[i]!, st.shrug); if (g.right) led(b, 1, g.right, k, s, wide[i]!, st.shrug); }
         layOut(b, rows, row);
         const off = greets?.off ?? 0;

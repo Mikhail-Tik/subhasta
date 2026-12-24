@@ -57,6 +57,7 @@ export const TALES: Readonly<Record<string, () => Promise<{ STORIES: Readonly<Re
   'sukharevka-1922': () => import('../../stories/sukharevka-1922'),
   'khodynka-1896': () => import('../../stories/khodynka-1896'),
   'winter-palace-1914': () => import('../../stories/war-1914'),
+  'tauride-duma-1906': () => import('../../stories/duma-1906'),
   'finland-station-1917': () => import('../../stories/finland-1917'),
   'sealed-train-1917': () => import('../../stories/train-1917'),
   'vyborg-bread-1917': () => import('../../stories/february-1917'),
