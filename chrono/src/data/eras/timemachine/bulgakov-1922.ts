@@ -139,7 +139,7 @@ export const BUL_SPACE: RoomSpace = {
     [U, ROOM.x0, ROOM.z0, C0], [ROOM.x1, END, ROOM.z0, C0], [ROOM.x0, DOOR.x0, ROOM.z1 - 0.95, C0], [DOOR.x1, ROOM.x1, ROOM.z1 - 0.02, C0], [U, HALL.x1 + W, HALL.z1, KITCHEN.z1], [HALL.x1, KITCHEN.x0, C1, KITCHEN.z1], [KITCHEN.x0, WAY.x0, C1, KITCHEN.z0], [WAY.x1, KITCHEN.x1, C1, KITCHEN.z0], [KITCHEN.x1, END, C1, KITCHEN.z1],
     [DESK[0] - 0.62, DESK[0] + 0.62, ROOM.z0, DESK[1] + 1.2], [ROOM.x0, SOFA[0] + 0.42, -4.8, -2.7], [ROOM.x0, U + 4.8, -5.9, -5.2], [ROOM.x1 - 0.48, ROOM.x1, -3.9, -2.9], [STOVE[0] - 0.24, ROOM.x1, STOVE[1] - 0.3, STOVE[1] + 0.3], [U + 6.2, ROOM.x1, -1.7, ROOM.z1],
     [U + 0.35, U + 1.55, HALL.z1 - 0.62, HALL.z1], [U + 1.9, U + 2.8, HALL.z1 - 0.52, HALL.z1], [KITCHEN.x1 - 0.82, KITCHEN.x1, 1.95, 3.75], [KITCHEN.x0, KITCHEN.x0 + 0.75, 1.2, 3.5], [U + 6.9, U + 7.6, KITCHEN.z0, KITCHEN.z0 + 0.8], [U + 9.65, U + 10.25, 0.2, C1]],
-  eye: [U + 5.25, 1.62, -1.35], aim: [U + 6.0, 1.05, -5.6], fov: 62,
+  eye: [U + 5.25, 1.7, -1.35], aim: [U + 6.0, 1.05, -5.6], fov: 62,
   lamps: { color: 0xffca80, level: 0.42, at: [[U + 5.9, 2.2, -3.4], [U + 4.2, 2.4, 0], [KITCHEN.x1 - 0.6, 1.3, 2.9]] }, gloom: { light: 0.68, smoke: 0x7a7464, reach: 34 },
   doors: [{ to: 'square', at: [U + 0.55, -0.1], label: 'Трамваем по Садовой, к Сухаревой башне' }],
 };
