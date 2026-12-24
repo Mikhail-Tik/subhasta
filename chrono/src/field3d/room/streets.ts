@@ -8,7 +8,7 @@
 
 import * as THREE from 'three';
 import { horseGeometry, horseMaterial } from './horse';
-import type { Clutter, Material, Road, RoomSpace, Scatter } from '../../types/sandbox';
+import type { Clutter, Goods, Material, Road, RoomSpace, Scatter, StallRoof, TentCut } from '../../types/sandbox';
 import { Kit } from './props';
 import { MATERIALS, boxUv } from './fabric';
 import { TILE, RELIEF } from './textures';
@@ -18,6 +18,7 @@ import { WET_NOISE, WET_ROUGH, WET_SHINE, wetSurface } from './weather';
 import type { OutdoorLight } from './nature';
 import { bunkGeometry, gasJetGeometry, inHall, loomGeometry, loomMaterial, peatGeometry, wallLampGeometry } from './mill';
 import { curtainGeometry, floodlightGeometry, hallLampGeometry, portalGeometry, seatGeometry } from './theatre';
+import { stallGeometry, tentGeometry } from './trades';
 import { bronzeApples, bronzeGarland, bronzeRaised, bronzeStill, caryatidGeometry, chairGeometry, denisVaseGeometry, pianoGeometry } from './gallery';
 
 type V3 = [number, number, number];
@@ -553,12 +554,16 @@ export interface BuiltClutter {
 
 /** One instanced draw a kind: each entry of `at` an instance ([x, z, turn°, y]), at its scale, its wood a shade lighter or darker. */
 export function buildClutter(scatter: Scatter[], hall?: RoomSpace): BuiltClutter | null {
-  const byKind = new Map<Thing, { at: [number, number, number?, number?]; scale: number }[]>();
+  const byKind = new Map<string, { at: [number, number, number?, number?]; scale: number }[]>();
   for (const s of scatter) {
     if (s.kind === 'sitter' || s.kind === 'stander') continue;
-    const list = byKind.get(s.kind) ?? [];
-    for (const at of s.at) list.push({ at, scale: s.scale ?? 1 });
-    byKind.set(s.kind, list);
+    /* 2.21: a stall of a trade, a tent of a cut is a thing of its own: one draw for each */
+    s.at.forEach((at, i) => {
+      const key = s.kind === 'stall' && s.stall ? `stall/${s.stall.goods[i % s.stall.goods.length]}/${s.stall.roof}` : s.kind === 'tent' && s.tent ? `tent/${s.tent}` : s.kind;
+      const list = byKind.get(key) ?? [];
+      list.push({ at, scale: s.scale ?? 1 });
+      byKind.set(key, list);
+    });
   }
   if (![...byKind.values()].some((l) => l.length)) return null;
   const group = new THREE.Group();
@@ -568,9 +573,10 @@ export function buildClutter(scatter: Scatter[], hall?: RoomSpace): BuiltClutter
   let halted = false, lastT = -1;
   const meshes: THREE.InstancedMesh[] = [];
   let triangles = 0, animated = false;
-  for (const [kind, list] of byKind) {
+  for (const [key, list] of byKind) {
     if (!list.length) continue;
-    const geometry = CLUTTER[kind]();
+    const [first, goods, roof] = key.split('/'), kind = first as Thing;
+    const geometry = !goods ? CLUTTER[kind]() : kind === 'tent' ? tentGeometry(goods as TentCut) : stallGeometry(goods as Goods, roof as StallRoof);
     const glows = kind === 'torch' || kind === 'campfire' || steady(kind) || kind === 'lantern' || kind === 'gas-jet', horse = kind === 'horse', loom = kind === 'loom';
     animated ||= glows || horse || loom;
     const material = horse ? horseMaterial(uT) : loom ? loomMaterial(uRun) : new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82, metalness: 0.05, side: THREE.DoubleSide, envMapIntensity: 0.3 });

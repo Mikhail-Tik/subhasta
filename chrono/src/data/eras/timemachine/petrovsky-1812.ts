@@ -553,7 +553,7 @@ export const petrovsky1812: RoomScene = {
         at('labaume-1814', 'p. 222')) },
   ],
   clutter: [
-    { kind: 'tent', at: [[34, -30, 0], [44, -22, 15]],
+    { kind: 'tent', at: [[34, -30, 0], [44, -22, 15]], tent: 'army',
       note: ours('Палатки штаба.', 'Лабом пишет, что войска стояли биваком в поле (с. 221—222), а штабы — в садах при дворцах (с. 222); эти две палатки — наше допущение.',
         at('labaume-1814', 'p. 221–222')) },
     { kind: 'campfire', at: FIRES.map(([x, z], i): [number, number, number] => [x, z, i * 47]), scale: 1.1,

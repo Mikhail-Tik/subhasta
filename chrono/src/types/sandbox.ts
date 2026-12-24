@@ -419,8 +419,19 @@ export interface Scatter {
   at: [number, number, number?, number?][];
   /** scale (1 — the thing's own size) */
   scale?: number;
+  /** 2.21, a `stall` only: what is sold, one trade a counter in the order of `at` (from the first again when they run out), and the roof
+     over it (field3d/room/trades.ts). Without it the stall is the plain one with apples and onions */
+  stall?: { goods: Goods[]; roof: StallRoof };
+  /** 2.21, a `tent` only: its cut; without it the round pavilion in red and white stripes */
+  tent?: TentCut;
   note: Sourced;
 }
+/** 2.21: the trades of a market stall */
+export type Goods = 'fish' | 'crocks' | 'furs' | 'greens' | 'bronze' | 'fruit' | 'cloth' | 'thread' | 'bread' | 'gingerbread' | 'relics' | 'garments' | 'books';
+/** 2.21: a ridge tent of an army, a market booth put up for a day, a round tent of undyed cloth */
+export type TentCut = 'army' | 'booth' | 'plain';
+/** 2.21: a lean-to of boards, a sheet of undyed cloth on four poles, or a table under the sky */
+export type StallRoof = 'planks' | 'canvas' | 'open';
 
 /** 2.6: a road or a street: a ribbon on the ground with its kerbs and its ruts. */
 export interface Road {
