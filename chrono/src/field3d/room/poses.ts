@@ -4,14 +4,13 @@
    Everything is a function of the clock and of the figure's name (skeleton.ts turns a stance into bones). */
 
 import type { Dress, Figure } from '../../types/sandbox';
-import { habit, type Gait } from './gait';
+import { habit, nearWalk, type Gait } from './gait';
 import type { Regard } from './regard';
 import { hang, upright, type Arm, type Stance, type V3 } from './skeleton';
 
 const clamp = (x: number, a = 0, b = 1): number => Math.min(b, Math.max(a, x));
 const smooth = (x: number): number => { const t = clamp(x); return t * t * (3 - 2 * t); };
 const mix = (a: number, b: number, k: number): number => a + (b - a) * k;
-const along = (a: V3, b: V3, k: number): V3 => [mix(a[0], b[0], k), mix(a[1], b[1], k), mix(a[2], b[2], k)];
 
 /** Who it is, as far as the way they hold themselves goes. */
 export interface Person { id: string; woman: boolean;
@@ -25,6 +24,16 @@ export interface Person { id: string; woman: boolean;
 const DRILLED = /grenadier|gunner|warrior|greatcoat|chasseur/, OFFICER = /general|officer/;
 export function personOf(f: Pick<Figure, 'id' | 'dress'>, o: { old?: number; stout?: number; woman?: boolean; belted?: boolean; cold?: boolean } = {}): Person {
   return { id: f.id, woman: !!o.woman, old: o.old ?? 0.3 * habit(f.id, 23), stout: o.stout ?? 0, drilled: DRILLED.test(f.dress as Dress), officer: OFFICER.test(f.dress as Dress), belted: !!o.belted, cold: !!o.cold };
+}
+
+/** a habit of a person, 0 … 1 (gait.ts), kept once it is known: it is asked for in every frame */
+const known = new WeakMap<Person, Map<number, number>>();
+function own(p: Person, k: number): number {
+  let had = known.get(p);
+  if (!had) known.set(p, had = new Map());
+  let v = had.get(k);
+  if (v === undefined) had.set(k, v = habit(p.id, k));
+  return v;
 }
 
 /* ———— the hands: the right one's; the left is its mirror. Points are on the body at rest, metres of a figure 1.7 m tall ———— */
@@ -86,24 +95,25 @@ function leisure(p: Person): ((t: number) => Gesture)[] {
   return [...(p.belted ? [g('belt', 'belt'), g('belt')] : [g(undefined, 'hip')]), g('folded', 'foldedUnder'), behind, ...(p.cold ? [g('sleeve', 'sleeveUnder', { stoop: 0.1, shrug: 0.02 }), g('sleeveUnder', 'sleeve', { stoop: 0.08, shrug: 0.02 }), rubbing, blowing] : [clasp, chin]), rest];
 }
 
-/** The beats of a talk: where the right hand goes as one speaks; the left helps now and then. `u` 0 … 1 within the beat, `t` runs on. */
-function spoken(p: Person, beat: number, u: number, t: number): Gesture {
-  const what = Math.floor(habit(p.id, 500 + beat) * 7), w = smooth(u / 0.25) * (1 - smooth((u - 0.8) / 0.2)), small = 0.02 * Math.sin(t * 5.3), OPEN: V3 = [-0.1, 0.35, -0.93], UP: V3 = [-0.25, 0.94, 0.2];
-  const low = to([0.13, 1.09, -0.25], [-0.45, 0.1, -0.88], [-0.6, 0.55, 0.5], { curl: 0.3 });
+/** the hand raised before one, ready to speak */
+const READY = to([0.13, 1.09, -0.25], [-0.45, 0.1, -0.88], [-0.6, 0.55, 0.5], { curl: 0.3 });
+/** The beats of a talk: where the right hand goes as one speaks, from the hand made ready; the left helps now and then. `t` runs on. */
+function spoken(p: Person, beat: number, t: number): Gesture {
+  const what = Math.floor(own(p, 500 + beat) * 7), small = 0.02 * Math.sin(t * 5.3), OPEN: V3 = [-0.1, 0.35, -0.93], UP: V3 = [-0.25, 0.94, 0.2];
   switch (what) {
     /* the open palm put forward: «judge for yourself» */
-    case 0: { const a = to(along(low.at!, [0.2, 1.2, -0.42], w), along(low.fingers!, OPEN, w), along(low.palm!, UP, w), { curl: 0.12 }); return { right: a, body: { nod: -0.03 + small } }; }
+    case 0: return { right: to([0.2, 1.2, -0.42], OPEN, UP, { curl: 0.12 }), body: { nod: -0.03 + small } };
     /* both palms opened out: «what is there to do» */
-    case 1: { const a = to(along(low.at!, [0.26, 1.13, -0.34], w), along(low.fingers!, [0.35, 0.25, -0.9], w), along(low.palm!, UP, w), { curl: 0.14 }); return { right: a, left: a, body: { shrug: 0.03 * w, cock: 0.08 * w } }; }
+    case 1: { const a = to([0.26, 1.13, -0.34], [0.35, 0.25, -0.9], UP, { curl: 0.14 }); return { right: a, left: a, body: { shrug: 0.03, cock: 0.08 } }; }
     /* the hand to the heart */
-    case 2: return { right: to(along(low.at!, [0.0, 1.235, -0.165], w), along(low.fingers!, [-0.9, 0.38, 0.1], w), along(low.palm!, [0.1, 0, 1], w), { curl: 0.12 }), body: { nod: -0.06 * w, lean: 0.03 * w } };
+    case 2: return { right: to([0.0, 1.235, -0.165], [-0.9, 0.38, 0.1], [0.1, 0, 1], { curl: 0.12 }), body: { nod: -0.06, lean: 0.03 } };
     /* the finger raised, beating the words */
-    case 3: { const k = Math.max(0, Math.sin(t * 6.1)); return { right: to(along(low.at!, [0.16, 1.32 - 0.05 * k, -0.34], w), along(low.fingers!, [-0.1, 0.95, -0.3], w), along(low.palm!, [-0.75, 0.1, 0.6], w), { curl: 0.62 }), body: { nod: -0.05 * k * w } }; }
+    case 3: { const k = 0.5 + 0.5 * Math.sin(t * 5.2); return { right: to([0.16, 1.32 - 0.05 * k, -0.34], [-0.1, 0.95, -0.3], [-0.75, 0.1, 0.6], { curl: 0.62 }), body: { nod: -0.05 * k } }; }
     /* the edge of the hand cuts the air */
-    case 4: { const k = Math.max(0, Math.sin(t * 4.6)) ** 2; return { right: to(along(low.at!, [0.12, 1.2 - 0.1 * k, -0.36], w), along(low.fingers!, [-0.25, 0.25 - 0.4 * k, -0.95], w), along(low.palm!, [-0.95, 0, 0.2], w), { curl: 0.08 }), body: { nod: -0.06 * k * w } }; }
+    case 4: { const k = (0.5 + 0.5 * Math.sin(t * 4.6)) ** 2; return { right: to([0.12, 1.2 - 0.09 * k, -0.36], [-0.25, 0.25 - 0.4 * k, -0.95], [-0.95, 0, 0.2], { curl: 0.08 }), body: { nod: -0.06 * k } }; }
     /* the hand waved off to the side */
-    case 5: { const k = Math.sin(Math.PI * clamp((u - 0.2) / 0.5)); return { right: to(along(low.at!, [0.1 + 0.32 * k, 1.16 + 0.1 * k, -0.33 + 0.1 * k], w), along(low.fingers!, [0.2 + 0.7 * k, 0.1, -0.7], w), along(low.palm!, [-0.2, -0.2 - 0.5 * k, 0.9], w), { curl: 0.2 }) }; }
-    default: return { right: low, body: { nod: small } };
+    case 5: return { right: to([0.42, 1.24, -0.24], [0.75, 0.1, -0.65], [-0.35, -0.65, -0.65], { curl: 0.2 }) };
+    default: return { right: READY, body: { nod: small } };
   }
 }
 
@@ -114,11 +124,11 @@ export interface Moment { t: number; gait: Gait; look: Regard;
 /** A stance, and the hands led over it by a gesture: how far each has come. */
 export interface Held { stance: Stance; over: { gesture: Gesture; k: number }[] }
 
-const own = (x: number): number => { const v = Math.sin(x * 12.9898) * 43758.5453; return v - Math.floor(v); };
+const lot = (x: number): number => { const v = Math.sin(x * 12.9898) * 43758.5453; return v - Math.floor(v); };
 
 /** how a person stands when nothing is asked of them */
 function standing(p: Person, m: Moment, pose: Figure['pose']): Stance {
-  const { t, gait, me } = m, h = (k: number): number => habit(p.id, k), walk = gait.walking, sw = gait.swing, idle = 1 - walk, breath = Math.sin(t * 1.3 + me);
+  const { t, gait, me } = m, h = (k: number): number => own(p, k), walk = gait.walking, sw = gait.swing, idle = 1 - walk, breath = Math.sin(t * 1.3 + me);
   /* the weight lies on one foot for a while, then goes over to the other */
   const P = 13 + 10 * h(61), W = idle * Math.tanh(2.6 * Math.sin((t / P) * Math.PI * 2 + 6.3 * h(62))) * (p.drilled ? 0.22 : 0.75 + 0.35 * h(63));
   const old = p.old, square = p.drilled || p.officer ? 0.25 : 1;
@@ -200,13 +210,13 @@ const GRIP = {
 export type Arms = 'order' | 'shouldered' | 'pike' | 'borne';
 
 /** The stance of a figure at a moment, and what its hands are led to; `arms` what it is under, `sit` the way it sits. */
-export function stanceOf(f: Pick<Figure, 'pose' | 'holds' | 'path'>, p: Person, m: Moment, arms: Arms | null = null, sit: Sit | null = null): Held {
-  const { t, gait, look, me } = m, st = standing(p, m, f.pose), over: Held['over'] = [], mine = t * (0.9 + 0.2 * own(me + 0.3)) + me, low = !!sit || f.pose === 'write' || f.pose === 'row';
+export function stanceOf(f: Figure, p: Person, m: Moment, arms: Arms | null = null, sit: Sit | null = null): Held {
+  const { t, gait, look, me } = m, st = standing(p, m, f.pose), over: Held['over'] = [], mine = t * (0.9 + 0.2 * lot(me + 0.3)) + me, low = !!sit || f.pose === 'write' || f.pose === 'row';
   /* whoever has a load holds it, standing or going */
   posed(m, f.holds && f.holds !== 'buckets' && !low ? 'carry' : f.pose, st);
   if (low) { st.shift = 0; st.tilt = 0; st.hips = 0; st.roll *= 0.3; }
   if (sit) { st.lean = sit.lean + 0.012 * Math.sin(mine * 1.3); st.stoop = 0.04 + 0.5 * st.stoop; st.right = sit.right; st.left = sit.left; }
-  if (f.holds === 'buckets') st[habit(p.id, 83) < 0.5 ? 'left' : 'right'] = GRIP.yoke;
+  if (f.holds === 'buckets') st[own(p, 83) < 0.5 ? 'left' : 'right'] = GRIP.yoke;
   if (arms) { if (arms === 'shouldered') st.left = GRIP.shouldered; else st.right = GRIP[arms]; st.shrug += arms === 'shouldered' ? 0.006 : 0; }
   const free = (f.pose === 'stand' || f.pose === 'walk') && !f.holds && !arms, armed = !!arms;
   /* the eyes wander, or are held by someone (regard.ts) */
@@ -214,14 +224,15 @@ export function stanceOf(f: Pick<Figure, 'pose' | 'holds' | 'path'>, p: Person, 
   st.yaw = mix(wander, look.yaw, look.hold); st.nod = mix(level, 0.4 * level + look.pitch, look.hold); st.turn += look.chest * look.hold;
   if (f.pose === 'talk') {
     /* one beat after another; between the thoughts the hand rests */
-    const B = 2.1 + 1.1 * habit(p.id, 81), x = mine / B, beat = Math.floor(x), u = x - beat, quiet = (b: number): number => (habit(p.id, 700 + b) < 0.24 ? 0 : 1);
+    const B = 2.1 + 1.1 * own(p, 81), x = mine / B, beat = Math.floor(x), u = x - beat, quiet = (b: number): number => (own(p, 700 + b) < 0.24 ? 0 : 1);
     st.nod += 0.045 * Math.sin(mine * 2.1) * Math.sin(mine * 0.7); st.lean += 0.025 * Math.sin(mine * 0.9);
-    over.push({ gesture: spoken(p, beat, u, mine), k: Math.max(quiet(beat) * smooth(u / 0.22) * (quiet(beat + 1) ? 1 : 1 - smooth((u - 0.75) / 0.25)), quiet(beat - 1) * quiet(beat)) });
+    const on = quiet(beat) * (quiet(beat - 1) ? 1 : smooth(u / 0.24)) * (quiet(beat + 1) ? 1 : 1 - smooth((u - 0.74) / 0.26)), w = smooth(u / 0.32) * (1 - smooth((u - 0.7) / 0.3));
+    over.push({ gesture: { right: READY }, k: on }, { gesture: spoken(p, beat, mine), k: on * w });
   } else if (free) {
     /* now one thing, now another: each held for most of its time */
-    const all = leisure(p), P = 9 + 9 * habit(p.id, 82), x = mine / P, k = Math.floor(x), u = x - k, pick = (i: number): (typeof all)[number] => all[Math.floor(habit(p.id, 900 + i) * all.length)]!;
+    const all = leisure(p), P = 9 + 9 * own(p, 82), x = mine / P, k = Math.floor(x), u = x - k, pick = (i: number): (typeof all)[number] => all[Math.floor(own(p, 900 + i) * all.length)]!;
     const g = pick(k), same = pick(k + 1) === g, had = pick(k - 1) === g, on = (had ? 1 : smooth((u * P) / 0.9)) * (same ? 1 : 1 - smooth((u * P - (P - 0.9)) / 0.9));
-    over.push({ gesture: g(mine), k: on * (1 - smooth(gait.walking * 2)) });
+    over.push({ gesture: g(mine), k: on * (1 - nearWalk(f, t)) });
   }
   return { stance: st, over };
 }

@@ -198,6 +198,16 @@ export function placeAt(fig: Figure, t: number): { x: number; z: number; heading
   return { x: p.x, z: p.z, heading: span.to === undefined ? p.yaw : p.yaw + (span.to - p.yaw) * smooth((u - span.t0) / (span.t1 - span.t0)), walking: 0 };
 }
 
+/** How near a figure is to walking, 0 … 1: it grows within `before` seconds of a first step and is gone `after` seconds after the last, so
+ *  that what the hands were at has time to end. */
+export function nearWalk(fig: Figure, t: number, before = 0.9, after = 0.7): number {
+  if (!goes(fig)) return 0;
+  const plan = planOf(fig), u = clockOf(fig, plan, t);
+  let near = 0;
+  for (const s of plan.spans) if (s.line) for (const v of [u, u - plan.period, u + plan.period]) near = Math.max(near, v < s.t0 ? 1 - (s.t0 - v) / before : v > s.t1 ? 1 - (v - s.t1) / after : 1);
+  return smooth(near);
+}
+
 /** a foot at a moment: where its sole lies flat (x, z) and its heading, how high it is carried, its pitch (heel up > 0, toes up < 0),
  *  and whether it bears */
 export interface Foot { x: number; z: number; yaw: number; lift: number; pitch: number; planted: boolean; air: number }
