@@ -75,3 +75,16 @@ describe('the notes copied from the page (data/research/v93)', () => {
     expect(f.lines.map((l) => l.text)).toEqual(kama.text.flatMap((v) => [v.lead, v.choir]));
   });
 });
+
+describe('the notes copied for the next scenes', () => {
+  it.each(['gimn', 'spasi'])('%s: every bar of every voice is full, and the page is named', (id) => {
+    const n = read<{ bar: number; pickup?: number; source: { book: string; pages: string; url: string }; rights: string; voices: Record<string, string[]> }>('data', 'research', 'v93', `${id}.json`);
+    expect(n.source.pages.length).toBeGreaterThan(2);
+    expect(n.rights.length).toBeGreaterThan(20);
+    for (const [voice, parts] of Object.entries(n.voices)) for (const part of parts) part.split('|').forEach((bar, k) => {
+      const long = bar.trim().split(/\s+/).reduce((a, tok) => a + (/^z[\d.]+$/.test(tok) ? Number(tok.slice(1))
+        : tok.split(':').at(-1)!.split(',').reduce((b, note) => b + Number(/^[A-G][#=]?\d([\d.]+)$/.exec(note)?.[1] ?? NaN), 0)), 0);
+      expect(long, `${voice}, ${k + 1}`).toBe(k === 0 && n.pickup ? n.pickup : n.bar);
+    });
+  });
+});
