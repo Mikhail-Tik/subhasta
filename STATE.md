@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+
+### 24 Dec 2026 — S-1: the Morozovs, sources and the scenario of the first fate (865fd478; research only, no scenes, no code)
+`data/research/v92/`: 22 editions, 20 links with labels, 7 sums of money, 21 excerpts (20 read on the page), 14 things not confirmed;
+`scenario.md` walks nine places from the barrack at Nikolskoye (7/19 Jan 1885) to the Night Café at Yale, led by a rouble.
+Never mix the branches: the strike was at Timofey's mill (Orekhovo), Ivan's pictures were paid for from Tver. Building is S-2, waits for the owner and H-1/H-2.
 - **24 Dec 2026: ChronoGlobe — the Narva Gate of 1905 after Mikhail's shots (board A-23, lane A, Claude; code `f05826e1`, docs `2e0ce106`).**
   Glory on the attic is a robed bronze figure in her chariot (was a post with a cone); bronze weathers in soft streaks (was camouflage islands);
   far city blocks carry storeys of windows, a plinth and a cornice (were blind boxes). The crowd's mannequin look went to lane H (H-0). Tests 2038, walk clean.
