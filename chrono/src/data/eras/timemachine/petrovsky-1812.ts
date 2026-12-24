@@ -68,6 +68,17 @@ const fires: SkylineItem[] = scatter(1812, 52, 560, 3700).filter(([x, z]) => {
   return { type: 'blaze' as const, bearing: b, distance: d, base: BASE, size: 120 + 220 * R(), height: 260 + 520 * R(), wind: WIND, lean: LEAN, seed: i + 1 };
 });
 
+/* B-59: the heart of the fire, «une vaste trombe de feu qui s'élevait en tourbillonnant jusqu'au ciel» (Ségur, t. II, p. 55): a few
+   great blazes in the town about the Kremlin, their flames a front and their smoke one rising whirl over the scattered quarters on
+   fire. Their places and sizes: ours (a type of the fire, not its map); the line to the Kremlin stays open as above */
+const heart: SkylineItem[] = scatter(2012, 14, 650, 2300).filter(([x, z]) => {
+  const [b, d] = polar([x, z]);
+  return !(Math.abs(b - IVAN[0]) < 3.5 && d < IVAN[1]);
+}).slice(0, 8).map(([x, z], i) => {
+  const R = stream(i * 23 + 11), [b, d] = polar([x, z]);
+  return { type: 'blaze' as const, bearing: b, distance: d, base: BASE, size: 480 + 380 * R(), height: 950 + 650 * R(), wind: WIND, lean: LEAN * 0.8, seed: 101 + i };
+});
+
 const MOSCOW: SkylineItem[] = [
   { type: 'ground', bearing: [0, 359.9], distance: [250, 2600], base: BASE, tint: 0x8a8d5a },
   { type: 'ground', bearing: [170, 100], distance: [2600, 30000], base: BASE, tint: 0x7c8758 },
@@ -85,6 +96,7 @@ const MOSCOW: SkylineItem[] = [
   { type: 'onion-church', bearing: beside(-125, 30)[0], distance: beside(-125, 30)[1], base: BASE, height: 34, width: 22, heads: 5, gilt: true },
   { type: 'bell-tower', bearing: IVAN[0], distance: IVAN[1], base: BASE, height: 81, width: 16 },
   ...fires,
+  ...heart,
   { type: 'hills', bearing: [160, 192], distance: 9800, base: BASE, height: [30, 56], seed: 12 },
 ];
 

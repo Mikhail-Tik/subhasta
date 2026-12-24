@@ -410,6 +410,8 @@ export interface BuiltFabric {
   group: THREE.Group;
   /** the materials whose panes and mouths give light; set each frame from the sky and the fire */
   setLight(sky: number, fire: number): void;
+  /** B-59: how much the sun shines on the skyline's gilding (0 at night or under cloud, 1 in a clear sun), by the scene's light */
+  setGilt?(k: number): void;
   /** the colours of the sky seen through the panes (overhead, the horizon on the sun's side and away from it), the sun, and whether
    *  the eye is inside */
   setView(top: THREE.Color, low: THREE.Color, inside: boolean, sun?: THREE.Vector3, anti?: THREE.Color): void;
@@ -519,7 +521,7 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: ViewKind = '
   if (apron) { const c = apron.geometry.getAttribute('color'), wash = washOf(apron.like); for (let i = 0; i < c.count; i++) c.setXYZ(i, ...wash); }
   for (const more of [...(apron ? [apron] : []), ...brimsOf(fabric.parts), ...(built?.groups.length ? [] : shoresOf(fabric.parts, { ...scene, water: surfaced(scene?.water ?? [], fabric) }))]) { boxUv(more.geometry, TILE[more.material] ?? 1); byMaterial.get(more.material)!.push(more.geometry); }
   const uniforms = {
-    uSky: { value: 1 }, uFire: { value: 0 }, uSkyTop: { value: new THREE.Color(0x9aa9b4) }, uSkyLow: { value: new THREE.Color(0xc9cdd0) }, uSkyAnti: { value: new THREE.Color(0xc9cdd0) },
+    uSky: { value: 1 }, uFire: { value: 0 }, uGilt: { value: 0 }, uSkyTop: { value: new THREE.Color(0x9aa9b4) }, uSkyLow: { value: new THREE.Color(0xc9cdd0) }, uSkyAnti: { value: new THREE.Color(0xc9cdd0) },
     uViewKind: { value: VIEW_KIND[view] }, uSeason: { value: viewSeason(season) }, uClear: { value: season.open ? 1 : 0 }, uViewSun: { value: new THREE.Vector3(0.3, 0.6, 0.4) }, uViewTime: { value: 0 }, uViewCover: { value: weather.cover }, uWet: { value: weather.wet }, uInside: { value: 1 }, uTime: { value: 0 }, uHaze: { value: new THREE.Color(0x9aa9b4) },
   };
   const materials = new Map<Material, THREE.MeshStandardMaterial>(), geometries: THREE.BufferGeometry[] = [], area = new Map<Material, number>();
@@ -690,13 +692,20 @@ ${GROUND_NOISE}`);
     const sky = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0, fog: false });
     sky.onBeforeCompile = (shader) => {
       shader.uniforms.uHaze = uniforms.uHaze;
+      shader.uniforms.uGilt = uniforms.uGilt;
       shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute float glow;\nvarying float vHaze;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvHaze = glow;');
-      shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uHaze;\nvarying float vHaze;')
+      shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uHaze;\nuniform float uGilt;\nvarying float vHaze;')
         .replace('#include <fog_fragment>',
           /* a glow below zero is a fire's own light (2.10): its colour shines whatever the sun, hazed by −1 − glow. The haze is mixed in
              where the scene's fog is, after the colour is the screen's: it has to be the screen's too, or the distance darkens */
-          'vec3 air = linearToOutputTexel(vec4(uHaze, 1.0)).rgb;\ngl_FragColor.rgb = vHaze < 0.0 ? mix(vColor.rgb * 1.7, air, clamp(-vHaze - 1.0, 0.0, 1.0) * 0.55) : mix(gl_FragColor.rgb, air, vHaze);');
+          'vec3 air = linearToOutputTexel(vec4(uHaze, 1.0)).rgb;\n' +
+            /* B-59: a glow of 2 and over is gilding (russian.ts `gilded`): in the sun (uGilt, the scene's sun through its weather) it shines
+               gold, brighter than its light alone gives, and the haze takes less of it — «autant de globes lumineux» (Labaume, p. 178);
+               under cloud, at dusk and at night it is metal again */
+            'float sunK = uGilt, gold = vHaze >= 2.0 ? 1.0 : 0.0, gh = vHaze - 2.0;\n' +
+            'vec3 lit = mix(gl_FragColor.rgb, linearToOutputTexel(vec4(vColor.rgb * 1.6, 1.0)).rgb, 0.82 * sunK);\n' +
+            'gl_FragColor.rgb = vHaze < 0.0 ? mix(vColor.rgb * 1.7, air, clamp(-vHaze - 1.0, 0.0, 1.0) * 0.55) : gold > 0.5 ? mix(lit, air, gh * (1.0 - 0.5 * sunK)) : mix(gl_FragColor.rgb, air, vHaze);');
     };
     sky.customProgramCacheKey = () => 'room-skyline';
     extra.push(sky);
@@ -711,6 +720,7 @@ ${GROUND_NOISE}`);
   return {
     group,
     setLight(sky, fire) { uniforms.uSky.value = sky; uniforms.uFire.value = fire; },
+    setGilt(k) { uniforms.uGilt.value = k; },
     setView(top, low, inside, sun, anti = low) { uniforms.uSkyAnti.value.copy(anti); if (sun) uniforms.uViewSun.value.copy(sun); uniforms.uSkyTop.value.copy(top); uniforms.uSkyLow.value.copy(low); uniforms.uInside.value = inside ? 1 : 0; },
     paint(size) {
       const order = [...materials.keys()].filter((k) => TILE[k]).sort((a, b) => (area.get(b) ?? 0) - (area.get(a) ?? 0));

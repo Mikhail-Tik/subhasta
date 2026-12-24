@@ -51,6 +51,16 @@ function pressed(d: number, near: number, reach: number): number {
   return d <= near ? d : near + (d - near) * reach;
 }
 
+/** B-59: what is gilt shines in the sun: its glow is 2 + its haze, which the skyline's shader (fabric.ts) reads as gold lit by the
+ *  sun's height — «un millier de clochers dorés et arrondis, qui, frappés par les rayons du soleil, ressemblaient de loin à autant de
+ *  globes lumineux» (Labaume, p. 178; Ségur, t. II, p. 31: «le soleil faisait étinceler de mille couleurs cette grande cité»). */
+function gilded(w: Writer, draw: () => void) {
+  const haze = w.glow;
+  if (haze >= 0 && haze < 1) w.glow = 2 + haze;
+  draw();
+  w.glow = haze;
+}
+
 /** An onion dome on a drum: the drum from y0 to y1, the onion above it, a cross. */
 function onion(w: Writer, x: number, z: number, r: number, y0: number, y1: number, h: number, colour: number) {
   w.tint = WALL;
@@ -58,7 +68,8 @@ function onion(w: Writer, x: number, z: number, r: number, y0: number, y1: numbe
   w.tint = colour;
   const prof: V2[] = ([[1.06, 0.02], [1.3, 0.2], [1.36, 0.38], [1.16, 0.58], [0.66, 0.78], [0.24, 0.92], [0.06, 1]] as V2[])
     .map(([k, t]) => [r * k, y1 + t * h]);
-  w.lathe(prof, 10, [x, 0, z]);
+  if (colour === GILT) gilded(w, () => w.lathe(prof, 10, [x, 0, z]));
+  else w.lathe(prof, 10, [x, 0, z]);
   w.tint = DARK;
   w.box(x - r * 0.05, x + r * 0.05, y1 + h, y1 + h * 1.34, z - r * 0.05, z + r * 0.05, 'b');
   w.box(x - r * 0.24, x + r * 0.24, y1 + h * 1.2, y1 + h * 1.25, z - r * 0.05, z + r * 0.05);
@@ -93,7 +104,8 @@ function onionChurch(w: Writer, H: number, W: number, heads: 1 | 5, gilt: boolea
     w.tint = roof;
     w.loft([ring(s * 0.78, 0.76 * belfry, 8, bx, 0, Math.PI / 8), ring(0.05, 0.94 * belfry, 8, bx, 0, Math.PI / 8)]);
     w.tint = gilt ? GILT : DARK;
-    w.lathe([[0.14 * s, 0.94 * belfry], [0.3 * s, 0.96 * belfry], [0.05, belfry]], 8, [bx, 0, 0]);
+    if (gilt) gilded(w, () => w.lathe([[0.14 * s, 0.94 * belfry], [0.3 * s, 0.96 * belfry], [0.05, belfry]], 8, [bx, 0, 0]));
+    else w.lathe([[0.14 * s, 0.94 * belfry], [0.3 * s, 0.96 * belfry], [0.05, belfry]], 8, [bx, 0, 0]);
   }
   w.tint = null;
 }
@@ -148,7 +160,7 @@ function walls(w: Writer, outline: V2[], h: number, tall: [number, number][]) {
       w.tint = TENT;
       w.loft([ring(5, top * 0.7, 8, x, z, Math.PI / 8), ring(0.2, top * 0.97, 8, x, z, Math.PI / 8)]);
       w.tint = GILT;
-      w.box(x - 0.6, x + 0.6, top * 0.97, top, z - 0.6, z + 0.6, 'b');
+      gilded(w, () => w.box(x - 0.6, x + 0.6, top * 0.97, top, z - 0.6, z + 0.6, 'b'));
     } else {
       w.tint = KREMLIN;
       w.box(x - 6, x + 6, -2, h * 1.5, z - 6, z + 6, 'b');
