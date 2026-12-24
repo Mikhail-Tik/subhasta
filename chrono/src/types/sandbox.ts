@@ -40,7 +40,8 @@
    a stall's trade and roof, a tent's cut (`Clutter`, H-13); additive. Schema 2.22 (24 Dec 2026, H-8): a person or a thing out
    of a book says so (`fiction`: the book), and its card opens with it; leather boots under another dress (`Wears.feet`); additive. Schema 2.23 (24 Dec 2026, R-16; the
    author gave schema decisions of this kind over on 23 Dec): the furniture of a town house of 1900–1918 and a fence of upright boards
-   (`Clutter`, field3d/room/furniture.ts), four quiet wallpapers (`Material`); additive. A module
+   (`Clutter`, field3d/room/furniture.ts), four quiet wallpapers (`Material`); additive. Schema 2.24 (24 Dec 2026, R-18, under the same
+   leave): the furniture of the Tauride palace's halls and rooms of 1906–1918 (`Clutter`, field3d/room/halls.ts); additive. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
    src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
@@ -52,9 +53,9 @@
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
 /** The schema of the time machine's scenes: 2.16 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
-export const ROOM_SCHEMA_VERSION = '2.23' as const;
-/** The versions the engine reads as they stand: 2.18, 2.19 (lane H: what people are busy with, their winter clothes), 2.20 (S-2) and 2.21 (V-1), 2.22 (H-8) and 2.23 (R-16) only add to 2.17. */
-export const ROOM_SCHEMA_READS = ['2.17', '2.18', '2.19', '2.20', '2.21', '2.22', ROOM_SCHEMA_VERSION] as const;
+export const ROOM_SCHEMA_VERSION = '2.24' as const;
+/** The versions the engine reads as they stand: 2.18, 2.19 (lane H: what people are busy with, their winter clothes), 2.20 (S-2) and 2.21 (V-1), 2.22 (H-8), 2.23 (R-16) and 2.24 (R-18) only add to 2.17. */
+export const ROOM_SCHEMA_READS = ['2.17', '2.18', '2.19', '2.20', '2.21', '2.22', '2.23', ROOM_SCHEMA_VERSION] as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -485,7 +486,17 @@ export type Clutter = 'cart' | 'barrel' | 'amphora' | 'stele' | 'lantern' | 'tor
   | 'plank-fence'
   /* 2.21: pictures on a wall painted by us in a general way (furniture.ts): a forest landscape in a gilt frame or a black carved one, a canvas
      of unnamed subject under dark varnish */
-  | 'painting-wood' | 'painting-wood-black' | 'painting-varnish';
+  | 'painting-wood' | 'painting-wood-black' | 'painting-varnish'
+  /* 2.24: the furniture of a parliament's house, the Tauride palace of the State Duma in 1906–1918 (field3d/room/halls.ts; after the
+     memoirs of Shulgin, Sukhanov, Mstislavsky and Tyrkova-Williams, which each scene cites): a deputy's fixed armchair and his desk (one
+     with a clean notepad and a pencil on it), the chairman's high armchair and his desk with its bell, the orator's tribune, an oak
+     railing of turned balusters, a bench of the gallery, a big wall clock, a full-length portrait in a wide gilt frame and the same frame
+     empty, a long table and the committee's table under green cloth, a half-round table, leather armchairs, a leather sofa and chairs,
+     a red silk bench, a great mirror, a board laid on stools and a stool, a desk's telephone with its inkstand and papers, a heap of
+     papers, three rifles stood together and a soldier asleep under his greatcoat */
+  | 'duma-seat' | 'duma-desk' | 'duma-desk-pad' | 'chairman-chair' | 'chairman-desk' | 'kafedra' | 'rail-oak' | 'gallery-bench' | 'wall-clock'
+  | 'portrait-full' | 'frame-empty' | 'table-baize' | 'table-committee' | 'table-halfround' | 'armchair-leather' | 'sofa-leather' | 'chair-leather'
+  | 'bench-silk' | 'mirror-great' | 'board-bench' | 'stool' | 'desk-set' | 'paper-heap' | 'rifle-stack' | 'greatcoat-sleeper';
 export interface Scatter {
   kind: Clutter;
   /** [x, z] or [x, z, turn°] or [x, z, turn°, y] (a thing on a terrace or afloat) */
