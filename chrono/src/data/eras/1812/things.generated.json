@@ -491,6 +491,74 @@
   ]
  },
  {
+  "id": "austerlitz-fr-musket-1777",
+  "battleId": "austerlitz",
+  "name": "Французское пехотное ружьё образца 1777 года",
+  "shape": "pokl-musket",
+  "feel": "wood",
+  "at": {
+   "lat": 49.138937,
+   "lng": 16.757124
+  },
+  "turn": 70,
+  "near": "Пехота корпуса Сульта",
+  "placed": "Около девяти утра 20 ноября (2 декабря) 1805 года пехота корпуса Сульта поднималась на склон перед Праценом (место части — по картриджу, знак поставлен приблизительно). Ружьё на склоне — место выбрано редакцией.",
+  "placedBy": [
+   {
+    "sourceId": "stutterheim-1807",
+    "citationDetail": "С. 97–98. Четвёртая колонна и французская пехота перед Праценом.",
+    "certainty": "S"
+   }
+  ],
+  "evidence": "reconstruction",
+  "equipmentId": "fr-musket-1777",
+  "caption": "Ружьё французского пехотинца: 1,52 м и 4,6 кг, со штыком — 1,92 м. Главное оружие пехоты во всех войнах Революции и Империи.",
+  "detail": "По записи Музея армии в Париже (инв. M 459): кремнёвое, гладкоствольное, заряжается с дула; калибр 17,5 мм, ствол 1,14 м; точный огонь — до 150 м, действительный — до 200–250 м; в среднем один выстрел из пятнадцати даёт осечку.",
+  "provenance": [
+   {
+    "sourceId": "mus-e-de-l-arm-e-paris-0b5a51",
+    "citationDetail": "Inv. M 459; «Il mesure 1,52 m (1,14 m pour le canon)»; «pèse 4,6 kg»; «Prolongé de sa baïonnette à douille, il atteint la longueur impressionnante de 1,92 m»; «utilisé pendant la longue période des guerres de la Révolution et du Premier Empire»; «l'arme principale du fantassin»",
+    "certainty": "V"
+   }
+  ],
+  "action": {
+   "label": "Примкнуть штык",
+   "undo": "Отомкнуть штык",
+   "text": "Со штыком — 1,92 м."
+  }
+ },
+ {
+  "id": "austerlitz-fr-shot-4pdr",
+  "battleId": "austerlitz",
+  "name": "Ядро 4-фунтовой пушки системы Грибоваля",
+  "shape": "field-shot-4",
+  "feel": "metal",
+  "at": {
+   "lat": 49.135054,
+   "lng": 16.76289
+  },
+  "near": "Пехота корпуса Сульта",
+  "placed": "К концу боя за высоты пехота Сульта стояла между Праценом и вершиной (место части — по картриджу, знак поставлен приблизительно). Ядро на склоне и род орудия — допущение редакции: 4-фунтовая пушка — полевое орудие французской артиллерии эпохи.",
+  "placedBy": [
+   {
+    "sourceId": "stutterheim-1807",
+    "citationDetail": "Бой за высоты. Два часа борьбы и отход четвёртой колонны в сторону Waschan.",
+    "certainty": "S"
+   }
+  ],
+  "evidence": "reconstruction",
+  "equipmentId": "fr-4pdr",
+  "caption": "Ядро французской 4-фунтовой пушки: четыре ливра — около 2 кг, калибр около 84 мм. Бьёт примерно на километр, один-два выстрела в минуту.",
+  "detail": "По листу Музея армии в Париже (Inv. O 83; O 106): пушка системы Грибоваля длиной 1,46 м, ствол — 290 кг, в походе с передком — немного больше тонны, запряжка — четыре лошади; при орудии 18 готовых выстрелов: картузы с ядрами и картечные банки. Ливр — около 489,5 г. Какие орудия шли с пехотой Сульта, источники пакета не говорят.",
+  "provenance": [
+   {
+    "sourceId": "mus-e-de-l-arm-e-paris-9bfc37",
+    "citationDetail": "Inv. O 83 ; O 106; «un canon de 4 ... tirant un boulet de 4 livres»; «le calibre du canon de 4 est d'environ 84 mm»; «Vers 1760, la portée utile est de 1 000 m environ»; «La cadence de tir est de un à deux coups par minute»; «18 coups prêts à l'emploi»",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
   "id": "moscow-fr-musket-1777",
   "battleId": "moscow",
   "name": "Французское пехотное ружьё образца 1777 года",

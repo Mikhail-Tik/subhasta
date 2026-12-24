@@ -39,6 +39,8 @@ describe('схема 2.7: вещи поля', () => {
     /* F-30: and the pouch */
     expect(ids.has('borodino-suma-1808')).toBe(true);
     expect(things.filter((t) => !t.equipmentId).map((t) => t.id).sort()).toEqual(['borodino-kiver-1812', 'borodino-ranets-1808', 'borodino-suma-1808']);
+    /* F-31: Austerlitz */
+    for (const id of ['austerlitz-fr-musket-1777', 'austerlitz-fr-shot-4pdr']) expect(ids.has(id), id).toBe(true);
     /* F-27: Paris, 1814 */
     for (const id of ['paris-shot-12pdr', 'paris-shot-6pdr']) expect(ids.has(id), id).toBe(true);
   });
@@ -58,10 +60,17 @@ describe('схема 2.7: вещи поля', () => {
            library read on the page (F-29) */
         for (const p of t.provenance) { expect(p.certainty, `${t.id}: сверено по странице`).toBe('V'); expect(library.has(p.sourceId), t.id).toBe(true); expect(p.citationDetail, t.id).toMatch(/с\. \d/); }
       }
-      /* the place: a provenance the battle's own records carry (a landmark's, a unit's place's) stands first */
+      /* the place: a provenance the battle's own records carry (a landmark's, a unit's place's) stands first — and the thing
+         lies by that very landmark or place, not merely on a ground that cites the same book (a few hundred metres at most:
+         an anchor given in the research record by hand is held to the cartridge here) */
       const b = battles.get(t.battleId)!;
-      const anchors = new Set([...b.features.map((f) => JSON.stringify(f.provenance)), ...b.units.flatMap((u) => u.positions.map((p) => JSON.stringify(p.provenance)))]);
-      expect(anchors.has(JSON.stringify(t.placedBy[0])), `${t.id}: место — запись ориентира или части`).toBe(true);
+      const first = JSON.stringify(t.placedBy[0]);
+      const spots = [...b.features.filter((f) => f.point).map((f) => ({ at: f.point!, by: JSON.stringify(f.provenance) })),
+        ...b.units.flatMap((u) => u.positions.map((p) => ({ at: p.coord, by: JSON.stringify(p.provenance) })))];
+      const metres = (a: { lat: number; lng: number }, c: { lat: number; lng: number }): number => Math.hypot((a.lat - c.lat) * 111320, (a.lng - c.lng) * 111320 * Math.cos((a.lat * Math.PI) / 180));
+      const by = spots.filter((x) => x.by === first);
+      expect(by.length, `${t.id}: место — запись ориентира или части`).toBeGreaterThan(0);
+      expect(Math.min(...by.map((x) => metres(x.at, t.at))), `${t.id}: лежит у своего ориентира`).toBeLessThan(400);
       for (const p of [...t.provenance, ...t.placedBy]) expect(p.certainty, t.id).not.toBe('U');
     }
   });

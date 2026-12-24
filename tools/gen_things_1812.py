@@ -11,10 +11,15 @@ A thing adds no fact (the author's word of 23 Dec 2026: «Предметы бе�
   what it is     its words cite the shelf's record of the same thing (`equipment`): the first citation must name a source that
                  record itself stands on; a further citation must be marked V in the research record. A thing the shelf does
                  not have (a soldier's kit: the shelf is of weapons) cites an edition of the cartridge's library directly, and
-                 every such citation must be marked V (read on the page);
+                 every such citation must be marked V (read on the page); a piece of dress cites the uniforms shelf's plate
+                 (`uniform`) the same way as a weapon cites its record;
   where it lies  an anchor the cartridge already has — a landmark of the field (`feature`), a unit's place at an hour (`unit`,
                  `time`) or both — and an offset from it in metres east and north. The anchor's own provenance is copied here
-                 (`placedBy`), never retyped; a page the research adds (`more`) follows it;
+                 (`placedBy`), never retyped; a page the research adds (`more`) follows it. A ground whose battle is put
+                 together in the page's own code (Austerlitz, the Senate square) is not among the files read here: its
+                 anchor is `given` in the record — the point, the name and the provenance of a landmark or of a unit's place —
+                 and chrono/tests/schema-27.test.ts holds it to the cartridge (the same provenance, the thing within a few
+                 hundred metres of that point);
   how sure       that the thing lay on this very spot no source says: `evidence` is «reconstruction» unless the record says
                  otherwise, and `placed` tells the ground of the choice.
 The generator stops on a thing whose record, anchor or source is not there, and on a caption longer than a first layer may be."""
@@ -28,6 +33,7 @@ def load(path):
 
 battles = {b['id']: b for b in load(os.path.join(ERA, 'battles.generated.json'))}
 kit = {e['id']: e for e in load(os.path.join(ERA, 'equipment.generated.json'))}
+plates = {u['id']: u for u in load(os.path.join(ERA, 'uniforms.generated.json'))}
 library = set()
 for name in sorted(os.listdir(ERA)):
     if name.startswith('sources') or name.endswith('sources.generated.json'):
@@ -42,7 +48,8 @@ def prov(p, where):
 out, seen = [], set()
 for path in sorted(glob.glob(os.path.join(RESEARCH, 'field_things_*.json'))):
     rec = load(path)
-    b = battles.get(rec['ground']) or stop(f"{path}: нет сражения «{rec['ground']}»")
+    # a ground of battles.generated.json, or one the page's code puts together (then every anchor is `given`)
+    b = battles.get(rec['ground']) or {'id': rec['ground'], 'features': [], 'units': []}
     features = {f['id']: f for f in b['features']}
     units = {u['id']: u for u in b['units']}
     for t in rec['things']:
@@ -57,12 +64,27 @@ for path in sorted(glob.glob(os.path.join(RESEARCH, 'field_things_*.json'))):
             if cites[0]['sourceId'] not in own: stop(f"{at}: первая ссылка не из записи полки «{t['equipment']}»")
             for p in cites[1:]:
                 if p['sourceId'] not in own and p['certainty'] != 'V': stop(f'{at}: вторая ссылка вне записи полки должна быть сверена (V)')
+        elif 'uniform' in t:
+            # a piece of dress: the uniforms shelf's plate stands behind its words
+            u = plates.get(t['uniform']) or stop(f"{at}: нет мундира «{t['uniform']}»")
+            own = {u['provenance']['sourceId']} | {q['provenance']['sourceId'] for q in u['parts']}
+            if cites[0]['sourceId'] not in own: stop(f"{at}: первая ссылка не из записи мундира «{t['uniform']}»")
+            for p in cites[1:]:
+                if p['sourceId'] not in own and p['certainty'] != 'V': stop(f'{at}: вторая ссылка вне записи мундира должна быть сверена (V)')
         else:
-            # a thing the shelf does not have: every word of it stands on a page that was read
+            # a thing the shelves do not have: every word of it stands on a page that was read
             for p in cites:
                 if p['certainty'] != 'V': stop(f'{at}: вещь без записи полки ссылается только на сверенное издание (V)')
         # the anchor: a landmark, a unit's place at an hour, or both (the landmark gives the point)
         a, placed_by, near, point = t['anchor'], [], None, None
+        if 'given' in a:
+            g = a['given']
+            point, near = g['at'], g['near']
+            # its source may be one the page's code adds to the library: the cartridge's own check (core/validate.ts) finds it
+            p = g['provenance']
+            if p['certainty'] not in ('V', 'S'): stop(f"{at}: отметка «{p['certainty']}» в выпуск не идёт")
+            placed_by.append({'sourceId': p['sourceId'], 'citationDetail': p['citationDetail'], 'certainty': p['certainty']})
+        elif rec['ground'] not in battles: stop(f"{at}: земли «{rec['ground']}» нет среди файлов — привязка должна быть дана (`given`)")
         if 'feature' in a:
             f = features.get(a['feature']) or stop(f"{at}: нет ориентира «{a['feature']}»")
             if 'point' not in f: stop(f"{at}: у ориентира «{a['feature']}» нет точки")

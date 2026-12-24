@@ -13,6 +13,8 @@
      one broad fuller; a brass hilt with a heart-shaped cup, a knuckle bow, a round pommel (Е. П. Петрова, кат. № 3, с. 13).
    - field-shot-12, field-shot-6: a round shot of the 12-pounder (calibre 4,76 in) and of the 6-pounder (3,76 in) by Nilus's table
      (с. 16); the shot a little under the bore — the windage is ours.
+   - field-shot-4: a round shot of the French 4-pounder of Gribeauval's system: the bore about 84 mm (Musée de l'Armée, Inv. O 83;
+     O 106); the windage is ours.
    - field-canister: a canister for the ½-pood unicorn (calibre 6,102 in): a tin on a wooden foot; (1) the lid off, the cast-iron
      balls in sight (Нилус, с. 20: «картечь съ чугунными пулями»). The tin is a scheme.
    - field-pike: a Don Cossack's pike: the shaft red (Висковатов, ч. 18, с. 6); its length is not in the record — a scheme.
@@ -175,6 +177,7 @@ export const SHAPES_FIELD1812: Record<string, Shape> = {
 
   'field-shot-12': () => new Kit().ball(0.0585, IRON, [0, 0.0585, 0]).ball(0.012, IRON_WORN, [0.03, 0.105, 0.012], 0.3).done(),
   'field-shot-6': () => new Kit().ball(0.0465, IRON, [0, 0.0465, 0]).ball(0.01, IRON_WORN, [-0.022, 0.083, 0.01], 0.3).done(),
+  'field-shot-4': () => new Kit().ball(0.0408, IRON, [0, 0.0408, 0]).ball(0.009, IRON_WORN, [0.018, 0.073, -0.012], 0.3).done(),
 
   'field-canister': (s) => {
     const k = new Kit(), R = 0.074, H = 0.19;
@@ -225,5 +228,5 @@ export const SHAPES_FIELD1812: Record<string, Shape> = {
 
 export const FEEL_FIELD1812: Record<string, Feel> = {
   'field-musket': 'wood', 'field-bayonet': 'metal', 'field-rifle': 'wood', 'field-tesak': 'metal', 'field-shot-12': 'metal', 'field-shot-6': 'metal',
-  'field-canister': 'metal', 'field-pike': 'wood', 'field-pistol': 'wood', 'field-dragoon-musket': 'wood', 'field-sabre': 'metal', 'field-pouch': 'cloth',
+  'field-canister': 'metal', 'field-pike': 'wood', 'field-pistol': 'wood', 'field-dragoon-musket': 'wood', 'field-sabre': 'metal', 'field-pouch': 'cloth', 'field-shot-4': 'metal',
 };
