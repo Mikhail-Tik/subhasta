@@ -152,6 +152,12 @@ describe('the time machine’s scenes', async () => {
         const [x0, x1, z0, z1] = s.bounds;
         expect(d.at[0] >= x0 - 1 && d.at[0] <= x1 + 1 && d.at[1] >= z0 - 1 && d.at[1] <= z1 + 1).toBe(true);
       }
+      /* H-23: a house that is a place of its own says where one is, in a line that rests on the scene's sources */
+      for (const s of scene.spaces) if (s.about) {
+        expect(s.about.title).not.toBe(scene.title);
+        expect(s.about.lede.text.length).toBeLessThanOrEqual(200);
+        for (const p of s.about.lede.provenance) expect(scene.sources.map((q) => q.id)).toContain(p.sourceId);
+      }
       /* the eye height of every space's first pose is the walker's 1.7 m */
       for (const s of scene.spaces) expect(s.eye[1] - (s.floor ?? 0)).toBeCloseTo(1.7, 6);
     });
