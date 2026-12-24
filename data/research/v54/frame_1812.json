@@ -479,6 +479,15 @@
      "kind": "city",
      "rank": 2,
      "modern": "Братислава"
+    },
+    {
+     "id": "wischau",
+     "name": "Вишау",
+     "lat": 49.2775,
+     "lng": 16.9989,
+     "kind": "city",
+     "rank": 3,
+     "modern": "Вишков"
     }
    ],
    "beats": [
