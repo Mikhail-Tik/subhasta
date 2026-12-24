@@ -4153,8 +4153,15 @@
   читается с первой из поздних частей); строки шейдеров свёрнуты как в сборочном файле (все 145 сверены). Первый экран 1449 → 1361 КБ,
   файлов предпросмотра 137. Идёт проверка: тесты 2053 зелёные, снимки глобуса и сцен против main, обход.
 
+### D-51 P0 chrono-check красный на GitHub: тесты дольше 30 с на машине GitHub
+- status: done · `67668e19` (сборка `27ae239c`): `testTimeout` 30 → 120 с; проверки те же; chrono-check зелёный на `27ae239c`
+- owner: Claude · поток «Скорость и код» · 2026-12-24 UTC
+- evidence: проверка-напоминание, 24 дек 09:27 UTC: девять писем о падении chrono-check с 06:50 по 08:18. Аннотации GitHub: `heed.test.ts:404`
+  (до D-49), затем `throng.test.ts:90` — «Test timed out in 30000ms»; у нас тот же тест 25 с на четырёх ядрах.
+- files: `chrono/vite.config.ts`
+
 ### D-52 P1 Часть timemachine 1014 КБ при пределе 1000 (measure: «1 row over budget»)
-- status: claimed
+- status: done · `432cf49a` (сборка `fcacfe7a`): timemachine 866 + timeshapes 172 КБ; все части в пределе (тяжелейшая synchrony.json 948); обход 3/3 чистый
 - owner: Claude · поток «Скорость и код» · 2026-12-24 UTC
 - branch: `claude/D-52-split`
 - evidence: координатор, 24 дек 11:59 UTC (по отчёту ядра): со сборки `c85b9e5d` (H-18…H-20) `tools/measure.mjs` — timemachine 1014 КБ.

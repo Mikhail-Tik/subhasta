@@ -18,6 +18,16 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v251 (24 Dec 2026): ChronoGlobe — the 1:1 engine back under its 1000 KB: the scenes' own shapes in a part of their own (board D-52, lane «Скорость и код», Claude).** Code `432cf49a`, docs `fcacfe7a`.
+  Since H-18…H-20 `timemachine` was 1014–1038 KB. `vite.config.ts`: a group `timeshapes` (priority 1, `includeDependenciesRecursively: false`) takes
+  `field3d/room/shapes/*` alone (172 KB); the engine is 866 KB. Both are read when a scene opens, so a scene reads the same bytes; nothing removed.
+  measure: every part within its budget (heaviest now `synchrony.json` 948 KB of 1000), first screen 1373 of 1500, 155 preview files of 185. Walk 3/3
+  clean; Bloody Sunday, Nikolskoe, Petrograd, Tarutino, the Art Theatre and Kyiv open without errors. Reading the 1866–1922 shapes only when such a
+  scene opens would need `SHAPES` to wait in `props.ts`, `room/index.ts`, `things.ts` and four tests: a task of its own if wanted.
+- **v250 (24 Dec 2026): ChronoGlobe — chrono-check green again: a test may take 120 s (board D-51, lane «Скорость и код», Claude).** Code `67668e19`, docs `27ae239c`.
+  GitHub's two-core runner took over 30 s on `tests/throng.test.ts` (every crowd of every scene built; 25 s on four cores here), after `tests/heed.test.ts`
+  had done the same (given 180 s at D-49): chrono-check was red on every push of 24 Dec 06:45–08:11 UTC. `vite.config.ts` `testTimeout` 30 → 120 s; the
+  checks themselves unchanged. Also `land.sh` (the thread's own tool) runs the suite once, not twice.
 
 - **R-17, R-18 (24 Dec 2026): the Ipatiev house corrected; the Tauride palace furnished.** R-17: the "plank stove" in the Grand Duchesses'
   room was the painted metal screen of the inventory (Sokolov p. 162, photo No. 28), the stoves are flat and pink in the door's corners; the
