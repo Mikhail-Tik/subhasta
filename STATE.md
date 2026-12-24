@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v231 (24 Dec 2026): ChronoGlobe — three more voices, each read on its page images** (board N-83, N-84, N-85, lane «Ядро 1812 и параллели»,
+  Claude; code `ea84ea1e`, docs `e796b2c1`). «Париж»: Batyushkov at Vignory, 26 Feb. (10 March) 1814, an old man in a worn red cap by the castle ruins —
+  «Посадили дерево вольности… Дерево срубили» (Сочинения, 1955, pp. 318–319; the day from the 1989 edition's chronology). «Кампания 1813»: Glinka in the
+  Dresden gallery, April 1813 — Correggio's Magdalene hangs as a copy, «а подлинник вместе с Корреджиевою Ночью увезен от французов в Кенигштейн»
+  (Письма русского офицера, 1990, pp. 155–156; month only, as the 1990 heading «Апреля 23» stands between the 2 and 9 April entries), the chapter's
+  first «arts» voice. «Лейпциг»: Batyushkov on the field at Gossa, 5 (17) Oct. 1813, rain from noon, looking for his friend Petin — «За этим рвом, там,
+  где столько мертвых» («Воспоминание о Петине», pp. 351–352). Voices only, no new region pair. Full suite 2388 green after the last rebase onto
+  `5546ce0b`; walk clean on the packed stack before it; every budget holds.
 - **v230 (24 Dec 2026): ChronoGlobe — L-54, a man of the field without the thing the viewer has in hand** (codex-opus; code `02525521`, docs `fb743c37`). Every vertex of a hat, musket or pike, bayonet, knapsack with its straps,
   cartridge box with its belt and sidearm carries its mark (`WORN`, `geometry.ts`); `crowd.take({ row, man, what })` hides that one thing on that one man of the field, `take(null)` gives it back; `army.wearer` names him. Under a taken hat
   there is a brow and hair, without the musket the arms hang. One uniform; draws and triangles as before (Borodino 35 draws). Seen on the screen once F-36 calls it. Tests: `bare.test.ts`. Picture `audit/2026-12-22/img/l54-taken.jpg`.
