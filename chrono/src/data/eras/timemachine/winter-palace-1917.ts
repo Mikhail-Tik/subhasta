@@ -296,7 +296,7 @@ const CIVIL = ' Пиджачная пара — облик штатского 19
 const UNIFORM = ' Форма упрощена: погон, орденов и знаков различия фигура не передаёт.';
 
 export const winterPalace1917: RoomScene = {
-  schemaVersion: '2.18',
+  schemaVersion: '2.31',
   id: 'winter-palace-1917',
   place: 'Петроград',
   title: 'Зимний дворец: Малая столовая',
