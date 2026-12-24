@@ -2,7 +2,7 @@
 
 Written by `tools/rights_registry.py` from the harvest records; do not edit by hand. Every picture is taken only where the holding institution itself marks it free to reuse, and the line below is its own wording. "Original" is the institution's full-resolution file; the website shows a web copy.
 
-**341 pictures**: 341 open, 0 to check, 0 without a file; 131 web copies of 2000 px or more, 201 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
+**342 pictures**: 342 open, 0 to check, 0 without a file; 131 web copies of 2000 px or more, 202 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
 
 | Picture | Institution | Rights, as the institution gives them | Web copy | Used in |
 |---|---|---|---|---|
@@ -326,6 +326,7 @@ Written by `tools/rights_registry.py` from the harvest records; do not edit by h
 | [Kaart van het oorlogstoneel in 1805](https://id.rijksmuseum.nl/200437414) · prentmaker: Daniël Veelwaard (I) (vermel | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 2000×1527, 487 KB | data/research/v70/harvest_1812.json → ch:p1-austerlitz |
 | [Gezicht op de stad Warschau aan de rivier de Wisla](https://id.rijksmuseum.nl/200445900) · publisher: Louis-Joseph Mondhare (mentio | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 1600×1061, 282 KB | data/research/v70/harvest_1812.json → frame-warsaw-1813 |
 | [De inneming en verbranding van Moscou / La prise et l'incendie de Moscou](https://id.rijksmuseum.nl/200466187) · vendor: A.F. de Ruiter (mentioned on obj | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 1713×2000, 659 KB | data/research/v36/stories_1812.json; data/research/v70/harvest_1812.json → home-front-1812 |
+| [Kazankathedraal in Sint Petersburg](https://id.rijksmuseum.nl/200491466) · compiler (person in literature): Henry P | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 1600×1051, 207 KB | data/research/v70/harvest_1812.json → frame-alexander-kazan-cathedral-departure-1812 |
 | [Moord op Spaanse patriotten door Franse troepen bij het Prado in Madrid op 2 mei](https://id.rijksmuseum.nl/200499112) · publisher: Behrmann & Collmann (mentione | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 2000×1391, 274 KB | data/research/v70/harvest_1812.json → frame-madrid-1808 |
 | [Les Alliés à Paris en 1815 : L'Aimable Prussien](https://id.rijksmuseum.nl/200519169) · publisher: Basset (mentioned on object) | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 1074×1600, 254 KB | data/research/v70/harvest_1812.json → frame-paris-1815 |
 | [Napoleon vlucht uit Rusland, 1812](https://id.rijksmuseum.nl/200549164) · prentmaker: anoniem, Nederland | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 2000×1248, 509 KB | data/research/v36/stories_1812.json; data/research/v70/harvest_1812.json → home-front-1812 |

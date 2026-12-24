@@ -7389,5 +7389,32 @@
     "ru": "Граф Беннигсен, «императорский российский генерал-лейтенант», гравюра Мено Хааса по портрету К. Г. Шмейдлера, изд. Вейсса и Ко, Берлин"
    }
   }
+ },
+ {
+  "for": [
+   "frame-alexander-kazan-cathedral-departure-1812"
+  ],
+  "pic": {
+   "key": "rijks-200491466-kazan-cathedral-1898",
+   "page": "https://id.rijksmuseum.nl/200491466",
+   "inst": {
+    "en": "Rijksmuseum, Amsterdam",
+    "ru": "Рейксмузеум, Амстердам"
+   },
+   "author": "compiler (person in literature): Henry Pauw van Wieldrecht",
+   "year": 1898,
+   "lic": "Public Domain (Rijksmuseum)",
+   "u": "https://iiif.micr.io/PLLys/full/max/0/default.jpg",
+   "w": 1600,
+   "h": 1051,
+   "w0": 3000,
+   "h0": 1970,
+   "date": "1898",
+   "title": "Kazankathedraal in Sint Petersburg",
+   "cap": {
+    "en": "Kazan Cathedral in St Petersburg, photograph, 1898",
+    "ru": "Казанский собор в Петербурге, фотография 1898 года"
+   }
+  }
  }
 ]
