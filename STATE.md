@@ -18,6 +18,9 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **24 Dec 2026: ChronoGlobe — a figure at the eye thins out instead of showing its inside (board A-22, lane A, Claude; code `361eb8a2`, docs `6c0dcc72`).**
+  `field3d/room/people.ts`: within 0.55 m of the eye a figure drops out by a fine screen stipple and comes back as the eye moves on — a
+  walker crossing the way into a 1:1 scene (the Winter Palace patrol) no longer fills the screen. Everyone walks as before. Tests 1999, walk clean.
 - **v198 (24 Dec 2026): ChronoGlobe — L-51, the clear frost at the Narva gate** (codex-opus; code `2fe2bab4`, docs `2106f218`). Decided by the project's author:
   no snowfall there, since the sources give a clear day. New `field3d/room/breath.ts`: people, the standing crowd and living horses breathe vapour in every
   1:1 scene with snow under the open sky, one draw call, a function of the scene's clock; bronze horses (`alive()` in `horse.ts`) do not. A waiting horse

@@ -268,7 +268,7 @@
   0.5 м к стоящим и сидящим, не выходит за стены своей комнаты. Хвост: идущие люди (патруль) — для полосы F/L.
 
 ### A-22 P2 Камера и идущие люди: фигура у самого глаза не показывает изнанку
-- status: claimed
+- status: done · 361eb8a2 (docs 6c0dcc72)
 - owner: Claude · поток «Вид ChronoGlobe на большом экране» · 2026-12-24 UTC
 - branch: `claude/A-22-walkers`
 - files: `chrono/src/field3d/room/people.ts` (шейдер фигур: `CAM_CLEAR`)
