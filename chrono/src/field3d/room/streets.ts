@@ -206,9 +206,14 @@ export const CLUTTER: Record<Thing, () => THREE.BufferGeometry> = {
     return k.done();
   },
   amphora() {
+    const WOOD_STAND = 0x6a4e34;
     const k = new Kit();
     k.lathe([[0, 0], [0.04, 0.03], [0.07, 0.14], [0.17, 0.36], [0.21, 0.56], [0.2, 0.7], [0.12, 0.85], [0.06, 0.9], [0.055, 1.04], [0.075, 1.07], [0.06, 1.1], [0, 1.1]], CLAY, [0, 0, 0], 0, 14);
     for (const s of [-1, 1]) k.arc(0.1, 0.02, CLAY, [s * 0.12, 0.88, 0], [0, 0, s * -0.5], Math.PI, 5, 10);
+    /* A-30: an amphora does not stand on its pointed foot: it sits in a wooden ring stand on three legs (ours, after the common
+       ring stands of Roman shops and cellars) */
+    k.arc(0.165, 0.018, WOOD_STAND, [0, 0.3, 0], [Math.PI / 2, 0, 0], Math.PI * 2, 5, 18);
+    for (let i = 0; i < 3; i++) { const a = (i / 3) * Math.PI * 2; k.stick([Math.cos(a) * 0.165, 0.3, Math.sin(a) * 0.165], [Math.cos(a) * 0.26, 0, Math.sin(a) * 0.26], 0.018, 0.016, WOOD_STAND, 5); }
     return k.done();
   },
   stele() {

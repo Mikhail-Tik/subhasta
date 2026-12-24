@@ -162,8 +162,8 @@ const fabric: FabricPart[] = [
   cyl(2, 3, 30, 9.6, 7, 'marble'),
   cyl(2, 10, 30, 14, 0.8, 'marble'), { kind: 'cone', at: xyz(2, 10.8, 30), size: [15, 4, 15], material: 'bronze' },
   /* the shops along the Via Sacra up to the Velia, two storeys, and the porticoes before them */
-  sbox(95, 0, -19.5, 170, 8, 10, 'brick', { tint: 0xb9714f, dress: { style: 'plain', floors: 2, bays: 24, roof: 'flat', roofMaterial: 'tile' } }),
-  sbox(110, 0, 19.5, 140, 8, 10, 'brick', { tint: 0xb9714f, dress: { style: 'plain', floors: 2, bays: 20, roof: 'flat', roofMaterial: 'tile' } }),
+  sbox(95, 0, -19.5, 170, 8, 10, 'brick', { tint: 0xb9714f, dress: { style: 'roman', floors: 2, bays: 24, roof: 'flat', roofMaterial: 'tile' } }),
+  sbox(110, 0, 19.5, 140, 8, 10, 'brick', { tint: 0xb9714f, dress: { style: 'roman', floors: 2, bays: 20, roof: 'flat', roofMaterial: 'tile' } }),
   on('colonnade', 96, 0, -12.6, [164, 5.8, 0.55], 'travertine', '+t', { order: 'tuscan', count: 21 }),
   on('colonnade', 110, 0, 12.6, [136, 5.8, 0.55], 'travertine', '-t', { order: 'tuscan', count: 17 }),
   sbox(96, 5.8, -13.6, 166, 0.3, 2.6, 'tile'), sbox(110, 5.8, 13.6, 138, 0.3, 2.6, 'tile'),
