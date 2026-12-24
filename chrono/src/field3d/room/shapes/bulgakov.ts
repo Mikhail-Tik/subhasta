@@ -99,7 +99,7 @@ export const SHAPES_BULGAKOV: Record<string, Shape> = {
   'bul-boots': (s) => {
     const k = new Kit();
     shoe(k, -0.062, 0, -1);
-    if (s) k.group((b) => { const q = new Kit(); shoe(q, 0, 0, 1); for (const g of q.parts) b.parts.push(g); }, [0.15, 0.052, 0.02], [0, 0.35, 1.72]);
+    if (s) k.group((b) => { const q = new Kit(); shoe(q, 0, 0, 1); for (const g of q.parts) b.parts.push(g); }, [0.15, 0.056, 0.02], [0, 0.35, 1.72]);
     else shoe(k, 0.066, 0.02, 1);
     return k.done();
   },
