@@ -47,6 +47,8 @@ const LT = 0.22, FLOOR = 0.35, ICEIL = 2.62;
 const DOOR_Z = SQ.z + 1.16;                                 // the door in the street wall, between its windows
 const OVEN = { x0: IN.x0 + LT, x1: IN.x0 + LT + 1.98, z0: IN.z1 - LT - 1.48, z1: IN.z1 - LT, h: 1.9 };
 const ITABLE = { x: IN.x1 - LT - 1.37, z: IN.z0 + LT + 1.05, w: 1.9, d: 1.2, h: 0.78 };
+/* B-58: the field marshal's bed along the back wall, its head by the east bench (the place: ours) */
+const BED = { x: IN.x1 - LT - 0.45 - 0.975, z: IN.z1 - LT - 0.02 - 0.425, l: 1.95, w: 0.85 };
 /** the room's log lining: pieces round its openings, [centre, width, kind] along the wall; a window sits where the house's own
  *  window is drawn outside (three on each face), so its pane shows through */
 type Hole = [number, number, 'window' | 'door'];
@@ -276,6 +278,7 @@ export const tarutino1812: RoomScene = {
       blocks: [
         [OVEN.x0, OVEN.x1 + 0.1, OVEN.z0 - 0.1, OVEN.z1],
         [ITABLE.x - ITABLE.w / 2 - 0.1, ITABLE.x + ITABLE.w / 2 + 0.1, ITABLE.z - ITABLE.d / 2 - 0.1, ITABLE.z + ITABLE.d / 2 + 0.1],
+        [BED.x - BED.l / 2 - 0.1, BED.x + BED.l / 2 + 0.05, BED.z - BED.w / 2 - 0.1, BED.z + BED.w / 2],
       ],
       eye: [IN.x0 + LT + 1.0, FLOOR + 1.7, DOOR_Z - 0.55], aim: [ITABLE.x + 0.6, FLOOR + 1.1, ITABLE.z - 0.4], fov: 62,
       doors: [{ to: 'street', at: [IN.x0 + LT + 1.0, DOOR_Z - 0.55], label: 'На крыльцо, на улицу' }] },
@@ -429,12 +432,45 @@ export const tarutino1812: RoomScene = {
       action: { verb: 'Затеплить лампаду', done: 'Лампада теплится', states: 2 },
     },
     {
-      id: 'izba-pech', name: 'Русская печь', shape: 'fili-pech', space: 'izba', at: [OVEN.x1 + 0.01, FLOOR, (OVEN.z0 + OVEN.z1) / 2], turn: -90,
+      /* B-58: the stove alight (tar-pech): the orderly feeds it for the night; its fire lights the room (the engine's fire light) */
+      id: 'izba-pech', name: 'Русская печь', shape: 'tar-pech', space: 'izba', at: [OVEN.x1 + 0.01, FLOOR, (OVEN.z0 + OVEN.z1) / 2], turn: -90,
       lenses: ['society', 'science'], feel: 'clay',
       caption: ours('Белая печь с трубой — в углу у двери; на ней и на полатях спят. В этот вечер крестьянская изба — главная квартира армии.',
-        'По статье БРЭ «Русская печь»; печь этой избы не описана, она наша. Главная квартира стояла сперва в самом Тарутине, а через три дня перешла в Леташевку (Михайловский-Данилевский, ч. 3, с. 20—21).',
+        'По статье БРЭ «Русская печь»; печь этой избы не описана, она наша. Главная квартира стояла сперва в самом Тарутине, а через три дня перешла в Леташевку (Михайловский-Данилевский, ч. 3, с. 20—21). Огонь в устье в этот час — тоже наш: денщик топит к ночи.',
         at('bre-pech', 'статья'), MD('20–21')),
-      action: { verb: 'Открыть заслонку', done: 'В устье — угли', states: 2 },
+      action: { verb: 'Закрыть заслонку', done: 'Дрова прогорели — устье закрыто, тепло до утра', states: 2 },
+    },
+    {
+      /* B-58: the bed on which Bolgovsky found him in the night of 11 (23) October, in his coat: the same izba at Letashevka */
+      id: 'postel', name: 'Постель фельдмаршала', shape: 'tar-postel', space: 'izba', at: [BED.x, FLOOR, BED.z], turn: 0,
+      lenses: ['history', 'society'], feel: 'cloth',
+      caption: once('«Фельдмаршал сидел на постели, в сюртуке, потому что на войне никогда по ночам не раздевался».',
+        'Михайловский-Данилевский, ч. 3, с. 272, по запискам Болговского (сверено по снимку страницы): та же изба в Леташевке, ночь на 11 (23) октября, когда пришла весть, что Наполеон оставил Москву. Кровать и её убор — наши: в записках сказано только «на постели».',
+        MD('272')),
+      detail: once('Выслушав Болговского, Кутузов «захлипал от слёз» и, обратясь к образу Спасителя, сказал: «Боже, Создатель мой! наконец ты внял молитве нашей, и с сей минуты Россия спасена».',
+        'Михайловский-Данилевский, ч. 3, с. 272, с примечанием «Из Записок Болговского»; орфография осовременена.', MD('272')),
+      action: { verb: 'Отвернуть одеяло', done: 'Постель постлана на ночь', states: 2 },
+    },
+    {
+      /* B-58: the copy of the Kursk icon of the Sign that the citizens of Kursk presented to him, hung beside the red corner */
+      id: 'kursk-icon', name: 'Курская икона Знамения', shape: 'tar-znamenie', space: 'izba', at: [IN.x1 - LT - 0.02, FLOOR + 1.42, SQ.z - 1.38], turn: 90,
+      lenses: ['art', 'history'], feel: 'wood',
+      caption: once('Граждане Курска «по общему приговору» поднесли Кутузову список с чудотворной иконы Знамения Божией Матери, «некогда защитившей город их от врагов Отечества».',
+        'Михайловский-Данилевский, ч. 3, с. 127 (сверено по снимку страницы); когда поднесли и где икона стояла, не сказано. Письмо — наше, по типу «Знамение»: Богоматерь с воздетыми руками, на груди — Младенец в круге.',
+        MD('127')),
+      detail: once('«Духовные присылали ему в благословение образа и извещали о молитвах, возсылаемых ими об успехе его предначинаний».',
+        'Михайловский-Данилевский, ч. 3, с. 127; орфография осовременена.', MD('127')),
+    },
+    {
+      /* B-58: the crosses he gave to the peasant warriors who came to him, in a box on the table */
+      id: 'crosses', name: 'Знаки отличия Военного ордена', shape: 'tar-crosses', space: 'izba', at: [ITABLE.x - 0.6, FLOOR + ITABLE.h + 0.004, ITABLE.z - 0.25], turn: 10,
+      lenses: ['history', 'society'], feel: 'metal',
+      caption: once('«Часто приходили к нему воины-крестьяне и были награждаемы им знаками отличия Военного ордена, ибо он старался всеми средствами поддерживать и распространять народную войну».',
+        'Михайловский-Данилевский, ч. 3, с. 128 (сверено по снимку страницы); орфография осовременена. Шкатулка и облик знаков — наши: серебряный крест с кругом посередине на ленте орденских цветов, по общему облику знака 1807 года.',
+        MD('128')),
+      detail: once('«В избе его, в Леташевке, встречались и дети, лет 10, 12-ти»: не в силах владеть ружьём, они просили фельдмаршала, «называя его „дедушкою“», дать им пистолеты.',
+        'Михайловский-Данилевский, ч. 3, с. 128; орфография осовременена.', MD('128')),
+      action: { verb: 'Закрыть шкатулку', done: 'Шкатулка закрыта', states: 2 },
     },
     {
       /* B-57: the coat he took off to put on his uniform for the envoy, left folded on the bench under the street windows */
