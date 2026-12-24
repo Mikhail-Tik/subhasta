@@ -1075,6 +1075,16 @@ export const LIKENESSES: readonly Likeness[] = [
     basis: 'По фотографии в американской книге Станиславского: высокий лоб, прямые брови, подстриженная борода. Снимок поздний, седины убавили.',
     sources: [{ kind: 'photo', text: 'Vladimir Ivanovich Nemirovich-Danchenko; вклейка: K. Stanislavsky. My Life in Art. Boston, 1924', url: 'https://archive.org/details/mylifeinart00stanrich/page/n330/mode/1up', grade: 'V' }],
   },
+  {
+    id: 'bulgakov', name: 'М. А. Булгаков', born: 1891, seen: 1922, died: 1940, height: 1.77, stout: 0.05,
+    /* a long clean-shaven face with high cheekbones and a firm chin, a straight nose a little turned up at its end, thin wide lips, light narrow eyes under straight brows;
+       fair hair parted on the side and brushed back, a strand falling over the brow */
+    face: { wide: 0.98, long: 1.07, jaw: 1.03, chin: 0.25, full: 0.0, noseLen: 1.04, hook: -0.2, noseW: 1.02, bulb: 0.3, lips: 0.85, mouth: 1.08, eyeGap: 1.0, eyeSize: 0.98, lid: 0.35, browH: 0.05, browThick: 0.75, forehead: 0.55, cheek: 0.7 },
+    hair: { colour: 0x8a6a42, grey: 0, volume: 0.42, part: 0.62, temple: 0.25, burn: 0.08 },
+    eyes: 0x6a86a0,
+    basis: 'По фотографиям 1926 и 1928 годов: длинное бритое лицо, высокие скулы, светлые глаза, русые волосы на боковой пробор. К 1922 году убавили четыре года.',
+    sources: [{ kind: 'photo', text: 'М. А. Булгаков. 1926, Москва // Собрание сочинений в 5 т. Т. 1. М.: Художественная литература, 1989, фронтиспис', grade: 'V' }, { kind: 'photo', text: 'М. А. Булгаков. 1928, Москва // там же, т. 2, 1989, альбом', grade: 'V' }],
+  },
 ];
 
 
